@@ -285,6 +285,47 @@ const _debut = {
         wiki('A Place in This World', 'A_Place_in_This_World', 'song article: writing background'),
         ALBUM,
       ],
+      dossier: {
+        whyItMatters: [
+          "The song the debut was almost named after. A Place in This World was the album's working title before Taylor made the record self-titled, and the song itself dates to November 2003: she wrote it at 13, while still living in Pennsylvania and making regular trips to Nashville with her mother.",
+          "It keeps resurfacing on tour. She played it acoustic at the Reputation Stadium Tour's Pittsburgh show in 2018, on guitar as a surprise song on the second Houston night of the Eras Tour in April 2023, and as a mashup with New Romantics at the tour's final show in Vancouver on Dec. 8, 2024, a performance that made it into The Final Show concert film."
+        ],
+        meaning: {
+          confirmed: [
+            "Introducing it in Houston in 2023, Taylor called it a song she wrote around the age of 13 and said she might relate to it even more 20 years later."
+          ],
+          supported: [
+            "The song's documented background says a television special about Faith Hill, who moved to Nashville to become a country singer, set it off, at a time when Taylor was wondering whether her own career would ever happen."
+          ]
+        },
+        live: [
+          {
+            date: "August 7, 2018",
+            event: "Reputation Stadium Tour, Pittsburgh",
+            note: "An acoustic rendition that Rolling Stone's Andy Greene later picked as one of the ten best acoustic performances of the tour."
+          },
+          {
+            date: "April 22, 2023",
+            event: "The Eras Tour, Houston (NRG Stadium)",
+            note: "Played on acoustic guitar as a surprise song, introduced as one of her earliest songs."
+          },
+          {
+            date: "December 8, 2024",
+            event: "The Eras Tour, Vancouver (final show)",
+            note: "Performed as a mashup with New Romantics on the last night of the tour."
+          }
+        ],
+        sources: [
+          {
+            name: "All the Surprise Songs Taylor Swift Performed on The Eras Tour - Billboard",
+            url: "https://www.billboard.com/lists/taylor-swift-eras-tour-surprise-songs/"
+          },
+          {
+            name: "A Place in This World - Wikipedia",
+            url: "https://en.wikipedia.org/wiki/A_Place_in_This_World"
+          }
+        ]
+      },
     },
     {
       slug: 'cold-as-you',
@@ -604,6 +645,33 @@ const _debut = {
         'Fan reading: the home-video-style music video starred her real childhood best friend, cementing the friendship interpretation.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Taylor_Swift_(album)',
       sources: [ALBUM],
+      dossier: {
+        whyItMatters: [
+          "The oldest recording on the debut. The deluxe-edition version is the same take Taylor cut at 14, while she was still in a development deal with RCA Records, a label that turned the song down for being too pop. Fans hear it exactly as a 14-year-old sang it."
+        ],
+        meaning: {
+          confirmed: [
+            "Before playing it in Cincinnati in 2023, Taylor said she wrote it at 13, 'before I even thought I would ever have a first album,' and called it the self-titled/debut era's representation for the night, her 'middle school era.' 'This just takes me back,' she said."
+          ]
+        },
+        live: [
+          {
+            date: "June 30, 2023",
+            event: "The Eras Tour, Cincinnati (Paycor Stadium)",
+            note: "The first surprise song of the first Cincinnati night."
+          }
+        ],
+        sources: [
+          {
+            name: "All the Surprise Songs Taylor Swift Performed on The Eras Tour - Billboard",
+            url: "https://www.billboard.com/lists/taylor-swift-eras-tour-surprise-songs/"
+          },
+          {
+            name: "Taylor Swift (album) - Wikipedia",
+            url: "https://en.wikipedia.org/wiki/Taylor_Swift_(album)"
+          }
+        ]
+      },
     },
     {
       slug: 'invisible',
@@ -621,6 +689,33 @@ const _debut = {
       themes: ['invisibility', 'unrequited love', 'longing'],
       sourceUrl: 'https://en.wikipedia.org/wiki/Taylor_Swift_(album)',
       sources: [ALBUM],
+      dossier: {
+        whyItMatters: [
+          "A deluxe-edition deep cut that got one night on the Eras Tour: Taylor sang it as a surprise song at Gillette Stadium in Foxborough on May 20, 2023, in the rain. On the record it is the debut's other unseen-girl song next to Teardrops on My Guitar, slower and carried by a melancholy fiddle."
+        ],
+        meaning: {
+          supported: [
+            "The album's documented background ties it to a childhood crush who used to talk to Taylor about the other girls he liked."
+          ]
+        },
+        live: [
+          {
+            date: "May 20, 2023",
+            event: "The Eras Tour, Foxborough (Gillette Stadium)",
+            note: "Played as a surprise song during a rain-soaked show."
+          }
+        ],
+        sources: [
+          {
+            name: "All the Surprise Songs Taylor Swift Performed on The Eras Tour - Billboard",
+            url: "https://www.billboard.com/lists/taylor-swift-eras-tour-surprise-songs/"
+          },
+          {
+            name: "Taylor Swift (album) - Wikipedia",
+            url: "https://en.wikipedia.org/wiki/Taylor_Swift_(album)"
+          }
+        ]
+      },
     },
     {
       slug: 'a-perfectly-good-heart',
