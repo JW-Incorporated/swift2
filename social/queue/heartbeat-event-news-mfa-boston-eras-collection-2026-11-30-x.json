@@ -1,0 +1,46 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "dephisticate at https://www.flickr.com/photos/dephisticate (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_2011_2.jpg",
+  "altText": [
+    "Taylor Swift performing live on Speak Now tour in July 2011"
+  ],
+  "scheduledAt": "2026-11-30T23:00:00Z",
+  "campaign": "heartbeat:event-news:mfa-boston-eras-collection:2026-11-30",
+  "photoId": "wikimedia-15869937",
+  "media": [
+    "/social/library/photos/wikimedia-15869937.jpg"
+  ],
+  "body": "OMG her stage outfits get a whole MUSEUM show 😭 MFA Boston, April 10, 2027, and they have never given an entire exhibition to one musician before. i am counting down already https://www.longlivets.com/?item=vault-tloas-the-mfa-boston-announces-taylor-swift-the-eras-collection-it&utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Calendar beat 11-30, the only notable moment on the 11-23 new-on-site sheet (intake #6938). Facts from supabase/seed/content/the-life-of-a-showgirl.mjs MFA moment (WBUR + CBS Boston, Nov. 17, 2026): opens April 10, 2027, runs to Aug. 15, 50+ objects, first MFA show for a musician, Boston only stop, Tim McGraw to Fate of Ophelia bookends, tickets on sale Dec. 13. Not open yet and never written as if it were. Photo: Speak Now tour 2011, a stage costume plus guitar, the exact kind of object the show collects (original pick wikimedia-3214601 failed the same-picture check). X written first, as its own post.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 5
+    },
+    "total": 23,
+    "rationale": "Leads with the joy of her costumes going behind museum glass, then the dated facts: MFA Boston, The Eras Collection, opening April 10, 2027, its first show for a musician. The Speak Now tour photo, costume and guitar, is what the show collects.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-11-29T19:11:56.046Z",
+    "pr": 7210,
+    "message": "social-tree-approve run 46299461730",
+    "contentHash": "sha256:979c37828b771ac3b90179cad6bc91645a1ff3f9c0cbcf2b6152e37b5ba2db11",
+    "mediaDigest": "sha256:e60e5864e7dced54a93b8064b4bc87bcfa4bbe42e90be17f4b20bc1c766a722d",
+    "sig": "hmac-sha256:222e1108da227a1ffa5a5e2a654ec0c818781737a99c266d2095319b4c8f99cf"
+  }
+}
