@@ -4273,6 +4273,54 @@
       "sha256": "f3c1e5d3ed4b01ac254f25be9135f08534da54f008727305a90993406e97e043",
       "reason": "Distant night cityscape; performer tiny on a video screen",
       "date": "2026-11-27"
+    },
+    {
+      "id": "press-5a409f3a0bc0",
+      "sha256": "39859000e5ad52df47b8b9e0a8826f26877c3732b0c625680787228e51fc5e98",
+      "reason": "Two-photo collage with multiple people; no single main subject",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "press-3e75140f100b",
+      "sha256": "f06a17b40f61a9f76ffce914207afdb376c90c455b39bf8ea47c72bd3e0ae0bc",
+      "reason": "Product collage graphic (pillow, collagen, masks); no person shown",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "openverse-dd928ede-029e-4e99-a61a-54b59d15082c",
+      "sha256": "61ea225699b41b328d9071531d29c97aa396adb2b6e3b476c9dd52f21dc2e382",
+      "reason": "Back-view fans dominate; performers only tiny on a distant screen",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "openverse-960fc86a-b3e8-4f6e-9664-09c33a009a70",
+      "sha256": "fdb6e82d28cf0369c0d8af26ea8a1a5036c07f1cae666cefd8a734df78c5e527",
+      "reason": "Street scene with promo truck and several bystanders; no single main subject",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "openverse-52bbcc69-43ac-4f98-aa91-c5839e38dee8",
+      "sha256": "06f044d9e8eef4fd6afd1629a777da5c6af4f73a8b638c1c0b5f184cefc3493f",
+      "reason": "Photo of decorated cars, no person pictured; not a concert shot",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "openverse-31ea37eb-9cfa-4d55-af93-7c67ab2a40da",
+      "sha256": "d0b8eaecd0c845c8739686819a73f0db95c6a1bb3f23bbd5046f954165281b96",
+      "reason": "Photo of a street poster/wall ad, not a concert photo; text-heavy",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "openverse-bd7ee222-2f37-435a-bd1f-a44dfa5efd87",
+      "sha256": "8b4667e50f78e25f7b55b91fe19c3d9e0e548530e55fcd40b3423a157fd84a2c",
+      "reason": "Street scene, small group of walkers far away; not a concert close-up",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "openverse-3f10a576-e71c-4efd-af85-f0b2583e4303",
+      "sha256": "ca62cc5b796bd78b09ec2a49651c446373a3dbcd8aaf516a5db7635ddce675d8",
+      "reason": "Selfie of two fans in front of a merch truck poster, not a concert shot",
+      "date": "2026-11-29"
     }
   ]
 }
