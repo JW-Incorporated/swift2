@@ -73,10 +73,26 @@ export default {
         'The satire that ended the "boy-crazy" narrative by playing it to the hilt: a mansion romance curdles into golf-club-to-the-sports-car mania, with Taylor grinning through the tabloid caricature.',
       symbolism:
         'She is playing the media\'s version of Taylor Swift, not herself — the video is the song\'s joke made visible, and mainstream coverage read it exactly that way.',
-      easterEggs: [],
+      easterEggs: [
+        'The mansion is Oheka Castle in Huntington, Long Island, the Gatsby-era estate where Citizen Kane also filmed.',
+        'Two Oheka set pieces to look for: Taylor singing while standing on a horse along a tree-lined path styled after the gardens of Versailles, and the couple riding bicycles through the grand library.',
+      ],
       officialUrl: 'https://www.youtube.com/watch?v=e-ORhEE9VVg',
       media: [embed('e-ORhEE9VVg')],
-      sources: [yt('e-ORhEE9VVg', 'Taylor Swift - Blank Space'), wiki('Blank_Space', 'Blank Space')],
+      sources: [
+        yt('e-ORhEE9VVg', 'Taylor Swift - Blank Space'),
+        wiki('Blank_Space', 'Blank Space'),
+        {
+          source_url: 'https://patch.com/new-york/huntington/huntingtons-oheka-castle-plays-starring-role-new-taylor-swift-video-0',
+          source_title: "WATCH: Huntington's Oheka Castle Plays Starring Role in New Taylor Swift Video",
+          publisher: 'Patch',
+          source_type: 'reputable_press',
+          accessed_at: '2026-11-29',
+          reliability_score: 3,
+          excerpt: null,
+          notes: 'Adina Genn, Nov. 11, 2014; read directly 2026-11-29. Supports the Oheka location, horse, library and Citizen Kane details (#6917).',
+        },
+      ],
     },
     {
       slug: 'style-mv',
@@ -121,10 +137,26 @@ export default {
       summary:
         'Old-Hollywood safari melodrama: two co-stars fall for each other on a 1950s film set, and the premiere ends the romance the way the song promised it would end. Proceeds went to African Parks.',
       symbolism: null,
-      easterEggs: [],
+      easterEggs: [
+        'Joseph Kahn set the affair on a 1950 film shoot in Africa and modeled it on classic Hollywood romances like Elizabeth Taylor and Richard Burton\'s. Ten years later Taylor named a Showgirl single "Elizabeth Taylor."',
+        'Kahn named The African Queen, Out of Africa and The English Patient as the films it borrows from.',
+      ],
       officialUrl: 'https://www.youtube.com/watch?v=IdneKLhsWOQ',
       media: [embed('IdneKLhsWOQ')],
-      sources: [yt('IdneKLhsWOQ', 'Taylor Swift - Wildest Dreams'), wiki('Wildest_Dreams', 'Wildest Dreams')],
+      sources: [
+        yt('IdneKLhsWOQ', 'Taylor Swift - Wildest Dreams'),
+        wiki('Wildest_Dreams', 'Wildest Dreams'),
+        {
+          source_url: 'https://www.kuer.org/2015-09-02/director-of-taylor-swifts-new-video-defends-his-work',
+          source_title: "Director Of Taylor Swift's New Video Defends His Work",
+          publisher: 'NPR (via KUER)',
+          source_type: 'reputable_press',
+          accessed_at: '2026-11-29',
+          reliability_score: 4,
+          excerpt: null,
+          notes: "Marc Silver, Sept. 2, 2015; read directly 2026-11-29. Kahn's statement: 1950 period film crew, Taylor/Burton, the three films (#6917).",
+        },
+      ],
     },
     {
       slug: 'out-of-the-woods-mv',
