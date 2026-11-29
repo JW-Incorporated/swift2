@@ -1,0 +1,36 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoEra": "1989",
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_1989_Era_Set_(53108980722).jpg",
+  "altText": [
+    "Taylor Swift singing the 1989 set of the Eras Tour in Inglewood, 2023, in a sparkling crop top and skirt, with her close-up on the screen behind her."
+  ],
+  "scheduledAt": "2026-11-29T23:00:00Z",
+  "campaign": "heartbeat:era-deep-cut:i-dont-wanna-live-forever-zayn:2026-11-29",
+  "photoId": "1989-inglewood-2023-3-ig191",
+  "media": [
+    "/social/library/photos/taylor-1989-inglewood-2023-3-ig191.jpg"
+  ],
+  "body": "a Zayn duet for a Fifty Shades movie had no business being this good. and yet!!\n\nDec. 9, 2016. Taylor had gone fully quiet that year, no interviews, nothing, and then \"I Don't Wanna Live Forever\" just appeared. her first original song since 1989, written with Jack Antonoff and Sam Dew.\n\nit debuted at No. 6 on the Hot 100 and climbed all the way to No. 2. for most of that quiet year it was the only new Taylor vocal we had, and i wore it out.\n\nsend this to whoever had it on repeat with you that winter 🖤\n\n📷 Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/?item=vault-1989-i-dont-wanna-live-forever-breaks-the-silence-with-zayn&utm_source=instagram&utm_medium=social&utm_campaign=heartbeat",
+  "why": "News reserve 11-29: events.uncovered is empty and event mode is normal, so the calendar's named fallback runs. Facts from supabase/seed/content/1989.mjs moment \"I Don't Wanna Live Forever breaks the silence with Zayn\" (NME, Wikipedia): out Dec. 9, 2016, Fifty Shades Darker lead single, written with Jack Antonoff and Sam Dew, first original song since 1989, debuted No. 6 on the Hot 100, peaked No. 2. Photo from the 1989 era pool (photoEra). Share hook: send to whoever had it on repeat.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Opens on the surprise of a Zayn duet for a Fifty Shades soundtrack arriving in Taylor's quiet year, then the sourced chart fact: No. 6 debut, No. 2 peak. The 1989 Eras photo ties it to its era but is not the song's own image.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
