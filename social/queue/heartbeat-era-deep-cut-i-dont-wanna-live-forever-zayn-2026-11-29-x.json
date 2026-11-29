@@ -32,5 +32,16 @@
       "L002"
     ],
     "revision": 1
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-11-29T19:11:56.046Z",
+    "pr": 7210,
+    "message": "social-tree-approve run 46299461730",
+    "contentHash": "sha256:e4c29cb2d249eed0940531157a7c08102a9a09f73645220c7dc571ac0abaa2a9",
+    "mediaDigest": "sha256:f92cbca201b77930163edca2bd684566f94e97a3f6631a3614f3421ece958aee",
+    "sig": "hmac-sha256:5aefca86577e882918cbc871e972214cad0c5fcdf01629583fcc32a81d77db02"
   }
 }
