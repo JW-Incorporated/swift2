@@ -70,7 +70,11 @@ export default {
       summary:
         'The lead single\'s video premiered as the centerpiece of the release-party theatrical event: showgirl staging that pulls Ophelia out of the water and onto the stage, inverting the Hamlet ending.',
       symbolism: 'Rescue-by-love replaces the drowning — the era\'s glitter is framed as the survivable version of the tragedy.',
-      easterEggs: [],
+      easterEggs: [
+        'The opening shot, Taylor rising out of a painting, mirrors Friedrich Heyser\'s 1900 Ophelia. The finale restages Millais\'s 1851–52 Ophelia in a bathtub, except her eyes stay open and on the camera.',
+        'In the boat scene she wears the costume from Arthur Hughes\'s Ophelia inside a William Etty "Sirens and Ulysses" composition, which casts her as the one who survives the voyage, not the girl who drowns.',
+        'The YouTube upload went live on Oct. 5, 2025, which was Travis Kelce\'s 36th birthday.',
+      ],
       // Fix (issue #1140): was youtubeId/officialUrl null (dead card) despite
       // the correct, oEmbed-verified id already living on the track record
       // (tracks/the-life-of-a-showgirl.mjs). Re-verified via oEmbed this pass.
@@ -85,6 +89,26 @@ export default {
           'supports the music-video premiere timing and Swift directorial credit',
         ),
         yt('ko70cExuzZM', 'Taylor Swift - The Fate of Ophelia (Official Music Video)'),
+        {
+          source_url: 'https://www.aol.com/articles/every-art-reference-taylor-swifts-191447867.html',
+          source_title: 'Every Art Reference in Taylor Swift\'s "The Fate of Ophelia" Music Video, Decoded',
+          publisher: 'Elle Decor (via AOL)',
+          source_type: 'reputable_press',
+          accessed_at: '2026-11-29',
+          reliability_score: 4,
+          excerpt: null,
+          notes: 'Julia Cancilla, Oct. 6, 2025; read directly 2026-11-29. Supports the Heyser, Hughes/Etty and Millais painting references (#6917).',
+        },
+        {
+          source_url: 'https://en.wikipedia.org/wiki/Travis_Kelce',
+          source_title: 'Travis Kelce',
+          publisher: 'Wikipedia',
+          source_type: 'wiki',
+          accessed_at: '2026-11-29',
+          reliability_score: 2,
+          excerpt: null,
+          notes: 'birth date Oct. 5, 1989, for the release-day egg; the Oct. 5 upload date is the row\'s own releasedOn',
+        },
       ],
     },
     {
