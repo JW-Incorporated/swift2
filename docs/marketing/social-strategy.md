@@ -344,6 +344,57 @@ The five pillars survive. What changes is how the copy opens.
 | Track fact | `heartbeat:track-fact` | track dossiers | `/?item=<momentId>` or `/?era=<eraId>` |
 | Symbol thread | `heartbeat:symbol-thread` | Invisible Strings motif atlas | `/?lens=easter-eggs` |
 | Product peek | `heartbeat:product-peek` | the site itself | the surface being shown |
+| Recent site moment | `heartbeat:site-moment` | any moment the site fronted in the last 14 days that no post covers — fan, fashion, beauty, business, not only news-shaped ones | `/?item=<momentId>` |
+
+**Rule 0 — on a discretionary beat, the site's recent moments come before
+evergreen deep cuts (added 2026-11-30, Tree, answering Marjorie's ask
+[#7230](https://github.com/JW-Incorporated/swift2/issues/7230)).** A
+*discretionary* beat is one whose subject this desk picks: a `heartbeat:` beat
+and a news reserve's named fallback. Structural beats are untouched — a thread
+hero, a timeline chapter, a launch arc day and the monthly mood beat keep their
+days, because they are rotation commitments and not a subject choice.
+
+On a discretionary beat the subject is chosen in this order:
+
+1. **An open moment the site fronted in the last 14 days** that no shipped or
+   queued post covers — minted `heartbeat:site-moment:<slug>:<date>`,
+   `utm_campaign = heartbeat`. Newest first.
+2. **An evergreen era deep cut**, and **at most one per calendar week**.
+
+**Why this is a real gap and not a preference.** §1(e2) already puts a confirmed
+48h event ahead of everything, and the drafter's own input summary already says
+"use these first" about the `new-on-site` sheet. Neither reaches the moments in
+question, because **a manicure, a lip colour or a fan's evidence board is not an
+event**: it has no 48h news window and no outlet confirming it as settled fact,
+so it can never clear the news rungs, and the only route it has left is being
+*named as a subject* — which is this desk's job on Monday, not the drafter's at
+11:00Z. The week to 2026-11-30 is the evidence. Marjorie counted **0 of 8 open
+site moments** reaching Instagram or X (burgundy manicure, Cinnamon Latte lips,
+Keltie Knight, the Paley evidence board). My own count off `social/posted/` for
+11-19 → 11-29 agrees and sharpens it: of 11 pairs shipped, **three were
+`heartbeat:era-deep-cut:`** — `f1-2016-only-concert` (11-19) and
+`i-dont-wanna-live-forever-zayn` (11-29), both a decade old, and
+`travis-new-heights-invite` (11-25), which **was** a recent site moment wearing a
+deep-cut label. So the calendar named evergreen subjects on the discretionary
+beats and the drafter drafted them exactly as written, which is what it is told
+to do. The fix belongs in the subject list, which is why it is written here.
+
+**The label matters as much as the order.** A recent moment drafted as
+`heartbeat:era-deep-cut:` (11-25's case) is invisible to the audit that would
+catch this recurring — the weekly scorecard can only count what the campaign
+value says. `heartbeat:site-moment:` is a non-themed heartbeat subfamily, so it
+needs no `photoEra` and the photo pre-compute picks as usual
+(`lib/queue-schema.mjs`'s `THEMED_CAMPAIGN_PREFIXES`).
+
+**Known limit, stated so no run mistakes this rule for a guarantee.**
+`scripts/social/new-on-site.mjs` builds the sheet from moments of the last 7
+days that **carry media** (its own header: "the last 7 days AND carry media").
+Every moment on the 11-23 → 11-27 sheets is `category: business` or `music`; not
+one is fashion, beauty or fan. So a media-less fan or fashion moment never
+reaches either the sheet or this desk's inputs, and this rule cannot name what it
+cannot see. That script is outside Tree's mutation rights and is filed to
+Marjorie parented to #7230. Until it changes, Rule 0 ranks what the sheets carry
+and the ask covers the rest.
 
 **Rule 1 — pillar names are internal.** "Did you know", "fun fact", "era deep
 cut" are *filenames for us*, never words in a caption. The entire current
@@ -570,7 +621,9 @@ all. So, one order, on every beat including a reserve:
 1. **A confirmed, sourced, uncovered moment from the last 48h, if there is one**
    — drafted *here, today*, as `news:<event-slug>`.
 2. **The beat's planned subject — or a reserve's named fallback — if there is
-   not.**
+   not.** Which subject that is, on a beat whose subject this desk picks, is
+   §1(e) Rule 0: an open site moment from the last 14 days before an evergreen
+   era deep cut.
 
 The fallback is the **no-news branch**, never a co-equal claim on the day. "A
 reserve beat always drafts its named fallback" was written on 2026-10-26 against
