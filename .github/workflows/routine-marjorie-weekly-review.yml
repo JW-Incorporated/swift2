@@ -49,6 +49,7 @@ permissions:
   contents: read
   issues: write
   pull-requests: read
+  actions: write # #7226: Step 5b re-dispatches a stuck desk (routine-austin-build.yml)
   id-token: write
 
 jobs:
@@ -104,8 +105,19 @@ jobs:
       max_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'workflow_dispatch' && inputs.max_budget_usd > 0 && inputs.max_budget_usd || 12)) }}
       pre_run_artifact: marjorie-growth-data
       post_run_artifact: marjorie-weekly-review-out
+      # #7226: Step 5b starts the build desk itself. claude-code-action mints its
+      # own claude[bot] installation token, which carries no `actions: write`, so a
+      # dispatch from the agent 403s on the default GITHUB_TOKEN path no matter what
+      # this caller grants (routine-template.yml's expose_dispatch_token docs, #4223).
+      # The pair below is the proven fix routine-marjorie-ops.yml uses: the job's own
+      # SOCIAL_POSTER_PAT reaches the agent as GH_DISPATCH_TOKEN, which
+      # scripts/ops/dispatch-workflow.mjs reads. The agent's gh/git identity stays
+      # claude[bot], so every viewerDidAuthor marker check keeps working.
+      checkout_token_secret: SOCIAL_POSTER_PAT
+      expose_dispatch_token: true
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      SOCIAL_POSTER_PAT: ${{ secrets.SOCIAL_POSTER_PAT }}
 
   # The agent wrote `.scratch/out/for-tree-{1,2}.md`; each holds a `**Tree**`
   # heading and one `- For Tree:` line (loop-asks.mjs file-marjorie's input).

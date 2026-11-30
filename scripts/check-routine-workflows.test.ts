@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
   cronsInHeader,
   checkRoutineWorkflows,
+  dispatchTokenInputs,
   extractAllowedTools,
+  extractPromptFile,
   extractCron,
   extractHeaderComment,
   extractName,
@@ -207,5 +209,56 @@ describe("the Tree ask-response routine can run the repo's test runner (#6901)",
     expect(tools).toContain('Bash(npm:*)');
     expect(tools).toContain('Bash(npx:*)');
     expect(tools.some((t: string) => t.includes(' '))).toBe(false);
+  });
+});
+
+describe('a prompt that dispatches a workflow needs a dispatch-capable token (#7226)', () => {
+  const caller = (extra = '') =>
+    `# routine-a, cron 0 12 * * *\nname: routine-a\non:\n  schedule:\n    - cron: "0 12 * * *"\npermissions:\n  issues: write\njobs:\n  run:\n    uses: ./.github/workflows/routine-template.yml\n    with:\n      prompt_file: docs/agents/runner-prompts/a.md\n      allowed_tools: "Bash,Read"\n${extra}`;
+  const files = (extra = '') => ({ '.github/workflows/routine-a.yml': caller(extra) });
+  const dispatching = { 'docs/agents/runner-prompts/a.md': 'Start the desk: `node scripts/ops/dispatch-workflow.mjs routine-austin-build.yml`.\n' };
+  const pair = '      checkout_token_secret: SOCIAL_POSTER_PAT\n      expose_dispatch_token: true\n';
+
+  it('extractPromptFile reads the input', () => {
+    expect(extractPromptFile(caller())).toBe('docs/agents/runner-prompts/a.md');
+    expect(extractPromptFile('name: x\n')).toBeNull();
+  });
+
+  it('dispatchTokenInputs reports each half of the pair', () => {
+    expect(dispatchTokenInputs(caller())).toEqual({ exposed: false, pat: false });
+    expect(dispatchTokenInputs(caller(pair))).toEqual({ exposed: true, pat: true });
+  });
+
+  it('flags a dispatching prompt whose caller exposes no token at all', () => {
+    const { problems } = checkRoutineWorkflows(files(), dispatching);
+    expect(problems.some((p: string) => p.includes('expose_dispatch_token: true') && p.includes('checkout_token_secret: SOCIAL_POSTER_PAT'))).toBe(true);
+  });
+
+  it('flags the half-applied fix: the flag without the PAT is a silent no-op', () => {
+    const { problems } = checkRoutineWorkflows(files('      expose_dispatch_token: true\n'), dispatching);
+    expect(problems.some((p: string) => p.includes('checkout_token_secret: SOCIAL_POSTER_PAT'))).toBe(true);
+    expect(problems.some((p: string) => p.includes('`expose_dispatch_token: true`'))).toBe(false);
+  });
+
+  it('flags a bare `gh workflow run` in the prompt too', () => {
+    const { problems } = checkRoutineWorkflows(files(), {
+      'docs/agents/runner-prompts/a.md': 'Run `gh workflow run routine-austin-build.yml --ref main`.\n',
+    });
+    expect(problems.some((p: string) => p.includes('start another workflow'))).toBe(true);
+  });
+
+  it('passes the full pair, and ignores a prompt that never dispatches', () => {
+    expect(checkRoutineWorkflows(files(pair), dispatching).problems).toEqual([]);
+    expect(checkRoutineWorkflows(files(), { 'docs/agents/runner-prompts/a.md': 'Write the brief.\n' }).problems).toEqual([]);
+  });
+
+  it('skips invariant 5 when no prompt text was supplied', () => {
+    expect(checkRoutineWorkflows(files()).problems).toEqual([]);
+  });
+
+  it('the weekly review and the daily brief carry the pair (the two #7226 regressions)', () => {
+    for (const f of ['.github/workflows/routine-marjorie-weekly-review.yml', '.github/workflows/routine-marjorie-brief.yml']) {
+      expect(dispatchTokenInputs(readFileSync(f, 'utf8'))).toEqual({ exposed: true, pat: true });
+    }
   });
 });

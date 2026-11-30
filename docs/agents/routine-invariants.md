@@ -19,6 +19,7 @@ in git, issues, or CI while burning ~144 sessions/day.
 | 2 | **No trigger sets `persist_session: true`** | A persistent session re-reads a growing history every wake, so cost climbs each cycle. Scheduled work should boot clean. |
 | 3 | **Total enabled trigger count ≤ 35** | A ceiling, not a target. Crossing it means something is multiplying. |
 | 4 | **No trigger has `Task` in `allowed_tools`** unless its charter says why | `Task` is subagent fan-out: one scheduled run silently becomes ten. |
+| 5 | **A routine whose prompt starts another workflow passes `expose_dispatch_token: true` AND `checkout_token_secret: SOCIAL_POSTER_PAT`** | claude-code-action mints its own claude[bot] token, which has no `actions: write`, so the dispatch 403s whatever the caller's `permissions:` block says. The weekly review and the daily brief both told their agent to start the build desk without the pair, so BOTS-LOOP re-dispatches silently never happened (#4223, #7226). Dispatch with `node scripts/ops/dispatch-workflow.mjs <wf>.yml`, never a bare `gh workflow run`. Enforced by `scripts/check-routine-workflows.mjs` (`npm run check:routines`). |
 
 **2026-08-23 — removed:** an invariant restricting the `Claude_Code_Remote`
 connector (the ability to *create new triggers* via the API) to the Auditor
@@ -105,7 +106,10 @@ arithmetic on that same list, not a new capability or API call):
    the default answer; a script-and-summarize job is Sonnet, a deterministic
    poll is Haiku.
 4. Add a **Run discipline** block: do the work, open the PR, exit. No self-check-ins.
-5. Register it in `runners.md` **with a prompt file**. Nine runners drifted
+5. If its prompt starts another workflow, pass `expose_dispatch_token: true` +
+   `checkout_token_secret: SOCIAL_POSTER_PAT` and dispatch with
+   `node scripts/ops/dispatch-workflow.mjs <wf>.yml` (invariant 5).
+6. Register it in `runners.md` **with a prompt file**. Nine runners drifted
    precisely because their prompts lived only inside the trigger, where the
    "repo file is the source of truth" rule silently did not apply.
 

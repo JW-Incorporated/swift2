@@ -41,6 +41,17 @@
 //      enforced (Tree/Marjorie ask-response, runs 36828261914 / 36831500246). Use
 //      the space-free scoped form, e.g. `Bash(gh:*)`.
 //
+//   5. A routine whose PROMPT file prescribes starting another workflow must
+//      hand the agent a dispatch-capable token: `expose_dispatch_token: true`
+//      paired with `checkout_token_secret: SOCIAL_POSTER_PAT`. claude-code-action
+//      mints its own claude[bot] installation token, which carries no
+//      `actions: write`, so a dispatch from the agent 403s no matter what the
+//      caller's own `permissions:` block grants, and the default GITHUB_TOKEN
+//      path exposes a nonempty but equally under-permissioned token (#4223).
+//      The weekly review and the daily brief both told their agent to start the
+//      build desk while silently lacking the pair, so BOTS-LOOP re-dispatches
+//      403'd for weeks with nothing red (#7226).
+//
 // Deliberately NOT covered: `routine-template.yml` itself (the reusable
 // callee, not a routine) and anything that isn't `routine-*.yml` — this is
 // a workflow-file check, not a general CI auditor.
@@ -60,6 +71,9 @@ export const WORKFLOWS_DIR = '.github/workflows';
 export const ROUTINE_GLOB_PREFIX = 'routine-';
 export const TEMPLATE_FILE = 'routine-template.yml';
 export const REQUIRED_CALLER_PERMISSIONS = { issues: 'write' };
+export const DISPATCH_TOKEN_SECRET = 'SOCIAL_POSTER_PAT';
+/** Prompt text that means "this agent starts another workflow". */
+export const PROMPT_DISPATCH_RE = /dispatch-workflow\.mjs|gh workflow run/;
 
 /** Repo-relative paths of every `routine-*.yml` file, excluding the template. */
 export function listRoutineWorkflowFiles(dirents) {
@@ -91,6 +105,25 @@ export function extractAllowedTools(text) {
     .split(',')
     .map((t) => t.trim())
     .filter(Boolean);
+}
+
+/** Extracts the `prompt_file:` input value, or null. */
+export function extractPromptFile(text) {
+  const m = /^\s*prompt_file:\s*(\S+)\s*$/m.exec(text);
+  return m ? m[1].trim() : null;
+}
+
+/**
+ * Invariant 5: the `expose_dispatch_token: true` + `checkout_token_secret:
+ * SOCIAL_POSTER_PAT` pair, as the caller actually passes it. Both are needed:
+ * the flag alone on the default GITHUB_TOKEN path exposes a token with no
+ * `actions: write`, which 403s exactly like the installation token it replaced.
+ */
+export function dispatchTokenInputs(text) {
+  return {
+    exposed: /^\s*expose_dispatch_token:\s*true\b/m.test(text),
+    pat: new RegExp(`^\\s*checkout_token_secret:\\s*${DISPATCH_TOKEN_SECRET}\\b`, 'm').test(text),
+  };
 }
 
 /** Extracts a top-level workflow permission, or `none` when it is absent. */
@@ -199,8 +232,11 @@ export function cronsInHeader(header) {
  *
  * @param {Record<string, string>} files  repo-relative path -> file contents,
  *   for every `routine-*.yml` file (excluding the template)
+ * @param {Record<string, string>} prompts  repo-relative path -> file contents,
+ *   for every prompt file a routine's `prompt_file:` input points at. Empty
+ *   (the default) skips invariant 5 for callers that cannot read prompts.
  */
-export function checkRoutineWorkflows(files) {
+export function checkRoutineWorkflows(files, prompts = {}) {
   const problems = [];
   const report = [];
   let totalRunsPerWeek = 0;
@@ -240,6 +276,25 @@ export function checkRoutineWorkflows(files) {
           'silently becomes several. Add a comment explaining why (e.g. "Task is in ' +
           'allowed_tools deliberately... invariant #4 allows Task when the charter says why").',
       );
+    }
+
+    // ── 5. A prompt that dispatches needs a dispatch-capable token ────
+    const promptFile = extractPromptFile(text);
+    const prompt = promptFile ? prompts[promptFile] : undefined;
+    if (prompt !== undefined && PROMPT_DISPATCH_RE.test(prompt)) {
+      const { exposed, pat } = dispatchTokenInputs(text);
+      if (!exposed || !pat) {
+        const missing = [
+          !exposed ? '`expose_dispatch_token: true`' : null,
+          !pat ? `\`checkout_token_secret: ${DISPATCH_TOKEN_SECRET}\`` : null,
+        ].filter(Boolean);
+        problems.push(
+          `${path}: its prompt (${promptFile}) tells the agent to start another workflow, but the ` +
+            `caller is missing ${missing.join(' and ')}. claude-code-action's claude[bot] token has ` +
+            'no `actions: write`, so the dispatch 403s silently and the prescribed step never runs ' +
+            '(#4223, #7226). Dispatch with `node scripts/ops/dispatch-workflow.mjs <wf>.yml`.',
+        );
+      }
     }
 
     // ── 4. No allowed_tools entry containing a space ──────────────────────
@@ -295,7 +350,21 @@ function main() {
     files[`${WORKFLOWS_DIR}/${f}`] = readFileSync(join(dir, f), 'utf8');
   }
 
-  const { problems, report } = checkRoutineWorkflows(files);
+  // Invariant 5 needs each routine's prompt text. A prompt_file that does not
+  // exist is already a hard error in routine-template.yml's own load step, so it
+  // is skipped here rather than double-reported.
+  const prompts = {};
+  for (const text of Object.values(files)) {
+    const promptFile = extractPromptFile(text);
+    if (!promptFile || prompts[promptFile] !== undefined) continue;
+    try {
+      prompts[promptFile] = readFileSync(join(ROOT, promptFile), 'utf8');
+    } catch {
+      /* missing prompt_file: routine-template.yml fails the run on it */
+    }
+  }
+
+  const { problems, report } = checkRoutineWorkflows(files, prompts);
 
   for (const line of report) console.log(line);
 
