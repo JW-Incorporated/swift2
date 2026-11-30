@@ -16,7 +16,22 @@ import { fetchDispatchChaseState } from './dispatch-chase-state.mjs';
 import { failureDetail } from '../../lib/failure-reason.mjs';
 
 const execFileAsync = promisify(execFile);
-const shell = (command, args) => execFileAsync(command, args, { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+const LIMITS = { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 };
+const shell = (command, args) => execFileAsync(command, args, LIMITS);
+
+// #7221: the issue comment and label run on a different token from the git push and
+// `gh pr create`. GH_TOKEN (SOCIAL_POSTER_PAT) is required for the PR half — a PR
+// opened by GITHUB_TOKEN never triggers this repo's required `build` check — but it
+// is refused the issue `addComment` mutation, which failed every due item on every
+// run since the lane shipped. AUTO_DEFER_ISSUE_TOKEN is the job's own GITHUB_TOKEN,
+// which carries `issues: write`. The value is only handed to the child process, never
+// read or logged here; a failure reason still goes through `failureDetail`.
+const issueShell = (command, args) => execFileAsync(command, args, {
+  ...LIMITS,
+  ...(process.env.AUTO_DEFER_ISSUE_TOKEN
+    ? { env: { ...process.env, GH_TOKEN: process.env.AUTO_DEFER_ISSUE_TOKEN, GITHUB_TOKEN: process.env.AUTO_DEFER_ISSUE_TOKEN } }
+    : {}),
+});
 
 /** The stages a failure can be attributed to, in the order they run. */
 export const AUTO_DEFER_STAGES = ['git-fetch', 'git-checkout', 'fetch-state', 'plan', 'apply'];
@@ -38,16 +53,16 @@ export function autoDeferFailureLine(error) {
   return `auto-defer: ${stage} failed (${error?.name || 'Error'}): ${failureDetail(error)}`;
 }
 
-export async function runAutoDefer(repo, { exec = shell, fetchState = fetchDispatchChaseState, ...rest } = {}) {
+export async function runAutoDefer(repo, { exec = shell, issueExec = exec, fetchState = fetchDispatchChaseState, ...rest } = {}) {
   await at('git-fetch', () => exec('git', ['fetch', 'origin', 'main']));
   await at('git-checkout', () => exec('git', ['checkout', '--detach', 'origin/main']));
   const state = await at('fetch-state', () => fetchState(repo));
   const due = await at('plan', async () => planAutoDefers(state));
-  return at('apply', () => applyAutoDefers(repo, due, { exec, now: state.now, ...rest }));
+  return at('apply', () => applyAutoDefers(repo, due, { exec, issueExec, now: state.now, ...rest }));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  runAutoDefer(process.argv[2] || process.env.GITHUB_REPOSITORY)
+  runAutoDefer(process.argv[2] || process.env.GITHUB_REPOSITORY, { exec: shell, issueExec: issueShell })
     .then((result) => {
       console.log(JSON.stringify({ status: result.status, failed: result.failed ?? [] }));
       // Every due item erroring is a dead lane, not a quiet day: `none` + exit 0 is

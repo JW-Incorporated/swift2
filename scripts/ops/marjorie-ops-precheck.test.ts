@@ -297,8 +297,24 @@ describe('routine-marjorie-ops workflow safeguards', () => {
 
   it('restores the trusted auto-defer author on the precheck step', () => {
     const step = workflow.slice(workflow.indexOf('name: Deterministic signal collection'), workflow.indexOf('name: Record a precheck crash'));
-    expect(step).toContain('AUTO_DEFER_AUTHOR: sffan15-sys');
+    expect(step).toContain('AUTO_DEFER_AUTHOR: "github-actions[bot]"');
     expect(step).toContain('SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}');
+  });
+
+  // #7221: the gate and the apply step must agree on the author, or the gate stops
+  // recognising the marker the apply step just posted and the HA never gets closed.
+  it('uses one auto-defer author for both the gate and the apply step', () => {
+    const authors = [...workflow.matchAll(/^\s*AUTO_DEFER_AUTHOR: (.+)$/gm)].map((m) => m[1].trim());
+    expect(authors).toHaveLength(2);
+    expect(new Set(authors).size).toBe(1);
+  });
+
+  // #7221: the issue writes must run on GITHUB_TOKEN, not the PAT that is refused
+  // the issue addComment mutation; the PR half must keep the PAT so `build` fires.
+  it('gives the apply step a separate GITHUB_TOKEN for its issue writes', () => {
+    const step = workflow.slice(workflow.indexOf('name: Apply 7-day silence default'));
+    expect(step).toContain('GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}');
+    expect(step).toContain('AUTO_DEFER_ISSUE_TOKEN: ${{ github.token }}');
   });
 
   it('uploads a default fail-open artifact before checkout and overwrites it after precheck', () => {

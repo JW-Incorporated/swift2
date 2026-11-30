@@ -24,7 +24,10 @@ const MARKER = /^<!-- marjorie-chase-action: HA=(\d+) issue=(\d+) action=(\w+) m
 const labelsOf = (issue) => (issue?.labels || []).map((x) => (typeof x === 'string' ? x : x?.name)).filter(Boolean);
 
 // A typed reply's marker is only trusted from the bot, as chase-action.mjs already() does.
-// Our own auto marker is posted under the job's PAT, so it is trusted only from `author` (AUTO_DEFER_AUTHOR).
+// Our own auto marker is posted under the job's issue token, so it is trusted only from
+// `author` (AUTO_DEFER_AUTHOR) — `github-actions[bot]` since #7221 moved the issue
+// writes off the PAT. The 7-day gate in planAutoDefers still applies either way, so a
+// marker from that identity can only mark "already commented", never shorten the wait.
 function actionMarkers(issue, author) {
   return (issue?.comments || []).flatMap((c) => {
     const m = MARKER.exec(String(c.body || '').trimEnd().split(/\r?\n/).at(-1).trim());
@@ -81,8 +84,12 @@ async function freshIssue(repo, number, exec) {
   return { labels: issue.labels || [], comments: comments.map((c) => ({ body: c.body || '', author: { login: c.user?.login, type: c.user?.type } })) };
 }
 
-/** Applies the GitHub half per item, then closes the HAs as skip in one auto-merged PR. */
-export async function applyAutoDefers(repo, candidates, { exec, now = Date.now(), readFileImpl = readFile, writeFileImpl = writeFile, author = process.env.AUTO_DEFER_AUTHOR, fetchIssue = (number) => freshIssue(repo, number, exec) }) {
+/**
+ * Applies the GitHub half per item, then closes the HAs as skip in one auto-merged PR.
+ * `exec` runs the git/PR half (SOCIAL_POSTER_PAT); `issueExec` runs the issue writes
+ * (the job's GITHUB_TOKEN). They differ because one token can do each half, not both.
+ */
+export async function applyAutoDefers(repo, candidates, { exec, issueExec = exec, now = Date.now(), readFileImpl = readFile, writeFileImpl = writeFile, author = process.env.AUTO_DEFER_AUTHOR, fetchIssue = (number) => freshIssue(repo, number, exec) }) {
   const applied = [];
   const failed = [];
   for (const planned of candidates) {
@@ -93,8 +100,16 @@ export async function applyAutoDefers(repo, candidates, { exec, now = Date.now()
         continue;
       }
       const item = { ...planned, ...fresh };
-      if (!item.commented) await exec('gh', ['issue', 'comment', String(item.issue), '--repo', repo, '--body', autoDeferComment(item)]);
-      if (!item.labeled) await exec('gh', ['issue', 'edit', String(item.issue), '--repo', repo, '--add-label', 'deferred']);
+      // #7221: the two issue writes run on `issueExec`, not `exec`. `exec` carries
+      // SOCIAL_POSTER_PAT, which is needed for the git push and `gh pr create` (a
+      // GITHUB_TOKEN PR never triggers the required `build` check) but is refused
+      // the issue `addComment` mutation — the same mutation succeeds on a PR under
+      // that token, so the gap is the token's issue permission, not the API. Both
+      // `gh issue comment` and `gh issue edit` resolve the subject over GraphQL, so
+      // the label write has the same gap; `issueExec` carries the job's own
+      // GITHUB_TOKEN (`issues: write`), which this repo already comments with.
+      if (!item.commented) await issueExec('gh', ['issue', 'comment', String(item.issue), '--repo', repo, '--body', autoDeferComment(item)]);
+      if (!item.labeled) await issueExec('gh', ['issue', 'edit', String(item.issue), '--repo', repo, '--add-label', 'deferred']);
       applied.push(item);
     } catch (error) {
       // #7175: this used to slice `error.message`, which starts with the whole

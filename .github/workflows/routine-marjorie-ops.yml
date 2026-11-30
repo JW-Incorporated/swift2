@@ -137,7 +137,11 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
-          AUTO_DEFER_AUTHOR: sffan15-sys
+          # Must stay identical to the apply step's value below (#7221): the gate
+          # decides `autodefer` from the same marker trust the apply step writes
+          # under, so a mismatch would stop seeing a posted auto-7d marker and the
+          # HA would never reach its close.
+          AUTO_DEFER_AUTHOR: "github-actions[bot]"
           MARJORIE_LAST_HANDLED_FILE: .marjorie-state/last-handled.json
         run: node scripts/ops/marjorie-ops-precheck.mjs .scratch/marjorie-ops-precheck.json
       - name: Record a precheck crash as fail-open
@@ -194,15 +198,25 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
+      # #7221: two tokens, because no single one can do both halves. GH_TOKEN
+      # (SOCIAL_POSTER_PAT) opens and auto-merges the HA-closing PR — a PR opened
+      # by GITHUB_TOKEN never triggers the required `build` check — but GitHub
+      # refuses it the issue `addComment` mutation, which failed every due item on
+      # every run since the lane shipped (the lane had never once applied one).
+      # AUTO_DEFER_ISSUE_TOKEN is this job's GITHUB_TOKEN, whose `issues: write`
+      # above covers the comment and the `deferred` label. AUTO_DEFER_AUTHOR must
+      # name whoever posts the comment, since the auto-7d marker is trusted only
+      # from that login — now `github-actions[bot]`, a login GitHub fixes for this
+      # token, so it cannot drift the way the old `gh api user` check guarded.
       - name: Apply 7-day silence default to chase HAs
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+          AUTO_DEFER_ISSUE_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          AUTO_DEFER_AUTHOR: sffan15-sys
+          AUTO_DEFER_AUTHOR: "github-actions[bot]"
         run: |
           git config user.name "marjorie-auto-defer"
           git config user.email "noreply@github.com"
-          test "$(gh api user --jq .login)" = "$AUTO_DEFER_AUTHOR"
           node scripts/marjorie/lib/chase-auto-defer-run.mjs "$REPO"
 
   run:

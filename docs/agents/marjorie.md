@@ -634,8 +634,16 @@ only logs a `::warning::`. It posts the same chase-action marker (message id
 `auto-7d`) and `deferred` label as a typed `defer`, comments once on the issue,
 then closes the HA as `skip` ("auto-deferred after 7 days of silence") through
 one auto-merged PR. Re-runs are idempotent (marker, label, pending branch).
-The auto marker is trusted only from `AUTO_DEFER_AUTHOR` (the PAT owner); exception
-labels always win. Never defaulted: issues labelled `founder-decision`, `desk:founder` or
+The auto marker is trusted only from `AUTO_DEFER_AUTHOR`; exception
+labels always win. The job runs on two tokens (#7221): `GH_TOKEN`
+(`SOCIAL_POSTER_PAT`) opens and auto-merges the HA-closing PR, because a PR
+opened by `GITHUB_TOKEN` never triggers the required `build` check, while the
+issue comment and `deferred` label go out on `AUTO_DEFER_ISSUE_TOKEN` (the
+job's own `GITHUB_TOKEN`, `issues: write`) — the PAT is refused the issue
+`addComment` mutation, which failed every due item on every run from the
+lane's ship date until #7221. `AUTO_DEFER_AUTHOR` is therefore
+`github-actions[bot]`, and the gate step and the apply step must always set
+the same value or the gate stops recognising the marker it just posted. Never defaulted: issues labelled `founder-decision`, `desk:founder` or
 `founder-task` (`AUTO_DEFER_EXCEPTIONS`) keep asking. A chase with any typed
 reply, a `deferred` or `founder-assigned` label is left to the reply path. To
 re-open an auto-deferred chase, remove the `deferred` label and delete the

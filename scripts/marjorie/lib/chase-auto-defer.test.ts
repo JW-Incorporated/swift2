@@ -240,6 +240,51 @@ describe('auto-defer failure reporting', () => {
   });
 });
 
+// #7221: the issue comment and the `deferred` label must go out on the issue token
+// (the job's GITHUB_TOKEN), while the git push and PR stay on the PAT. Posting them
+// on the PAT is what 403'd every due item on every run since the lane shipped.
+describe('applyAutoDefers token split', () => {
+  const files = () => ({ 'HUMAN-ACTIONS.md': openMd(block(109, 4324, '2026-10-06')), 'HUMAN-ACTIONS-DONE.md': DONE });
+
+  it('routes the issue writes through issueExec and the git/PR half through exec', async () => {
+    const h = harness(files());
+    const issueCalls: string[][] = [];
+    const issueExec = async (cmd: string, args: string[]) => { issueCalls.push([cmd, ...args]); return ''; };
+    const out = await applyAutoDefers('o/r', [{ ha: 109, issue: 4324, commented: false, labeled: false }], {
+      ...h, issueExec, now: NOW, fetchIssue: async (n: number) => issue(n),
+    });
+    expect(out.status).toBe('auto-deferred');
+    expect(issueCalls.map((c) => c.slice(0, 3))).toEqual([
+      ['gh', 'issue', 'comment'],
+      ['gh', 'issue', 'edit'],
+    ]);
+    // The PAT-side exec must never carry an issue write...
+    expect(h.calls.filter((c) => c[0] === 'gh' && c[1] === 'issue')).toEqual([]);
+    // ...and must still own the push and the PR.
+    expect(h.calls.some((c) => c[0] === 'git' && c[1] === 'push')).toBe(true);
+    expect(h.calls.some((c) => c[0] === 'gh' && c[1] === 'pr' && c[2] === 'create')).toBe(true);
+  });
+
+  it('reports an issue-write failure as a failed item rather than a green no-op', async () => {
+    const h = harness(files());
+    const issueExec = async () => { throw Object.assign(new Error('Command failed: gh issue comment'), { stderr: 'gh: Resource not accessible by personal access token (addComment)' }); };
+    const out = await applyAutoDefers('o/r', [{ ha: 109, issue: 4324, commented: false, labeled: false }], {
+      ...h, issueExec, now: NOW, fetchIssue: async (n: number) => issue(n),
+    });
+    expect(out.status).toBe('failed');
+    expect(out.failed).toEqual([{ ha: 109, issue: 4324, reason: 'gh: Resource not accessible by personal access token (addComment)' }]);
+  });
+
+  it('defaults issueExec to exec so an injected exec still covers both halves', async () => {
+    const h = harness(files());
+    const out = await applyAutoDefers('o/r', [{ ha: 109, issue: 4324, commented: false, labeled: false }], {
+      ...h, now: NOW, fetchIssue: async (n: number) => issue(n),
+    });
+    expect(out.status).toBe('auto-deferred');
+    expect(h.calls.filter((c) => c[0] === 'gh' && c[1] === 'issue')).toHaveLength(2);
+  });
+});
+
 // #7175: every due item failing used to return `none` and exit 0, so a `gh issue
 // comment` that 403'd on every run for days reported the job green.
 describe('applyAutoDefers failure status', () => {
