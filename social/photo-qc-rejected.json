@@ -4321,6 +4321,24 @@
       "sha256": "ca62cc5b796bd78b09ec2a49651c446373a3dbcd8aaf516a5db7635ddce675d8",
       "reason": "Selfie of two fans in front of a merch truck poster, not a concert shot",
       "date": "2026-11-29"
+    },
+    {
+      "id": "press-4cd211da6fb5",
+      "sha256": "a2c9cacc7c6563636040cc381739b7a060aa6a55770c51bf32609d0ee413c3d2",
+      "reason": "Podcast graphic with \"Offline\" banner and hosts' photos; not a clean photo.",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "press-0957198e624a",
+      "sha256": "6668e38e1903efcd46899f6afb9da4082061fd0f3b0db8c4bb7c70372c664639",
+      "reason": "Two people equally prominent; man in cap is dominant, not a single subject",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "wikimedia-135976512",
+      "sha256": "da9ac810758d0c1ecf5b9f19be9ba46ed17daedea534187256804245e5192c26",
+      "reason": "Wide stage shot; many dancers, subject small, dark, foreground obstructions",
+      "date": "2026-11-30"
     }
   ]
 }
