@@ -11,7 +11,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-21T01:35:26.951Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "1384178548821",
@@ -25,7 +25,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-21T01:35:26.951Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "2607954526293",
@@ -39,7 +39,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "4734125899861",
@@ -53,7 +53,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "4734125965397",
@@ -62,12 +62,12 @@ export const OFFICIAL = [
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-in-the-trees-edition-deluxe-vinyl",
     "price": "$26.00",
-    "inStock": true,
+    "inStock": false,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/VWqBCz6CI25EFeX6ajwZYuZhy4OTHAvX.png?v=1749663788",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "4734125998165",
@@ -81,7 +81,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "4734127276117",
@@ -95,7 +95,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "6121307766984",
@@ -109,7 +109,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "6121307898056",
@@ -118,12 +118,12 @@ export const OFFICIAL = [
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/evermore-album-deluxe-edition-vinyl",
     "price": "$26.00",
-    "inStock": true,
+    "inStock": false,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/h073tUhjwDn4Oy9Xr7u5k4LvjIrkiFw7.png?v=1749665010",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "6240635879624",
@@ -137,7 +137,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "6240636043464",
@@ -151,7 +151,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "6240636109000",
@@ -165,7 +165,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "6989217923272",
@@ -179,7 +179,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "6989217988808",
@@ -193,7 +193,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7009261420744",
@@ -202,12 +202,12 @@ export const OFFICIAL = [
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/lover-vinyl",
     "price": "$25.00",
-    "inStock": true,
+    "inStock": false,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/j2uFYAJZ5fA40CgHb4ZzsjIc9K0SHAd6.png?v=1749666828",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7011967762632",
@@ -221,7 +221,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7143599309000",
@@ -235,7 +235,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7318313861320",
@@ -249,7 +249,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7318316024008",
@@ -263,7 +263,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7318318121160",
@@ -277,7 +277,7 @@ export const OFFICIAL = [
     "kind": "collectible",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7318323003592",
@@ -291,7 +291,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7318352560328",
@@ -305,7 +305,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7318359572680",
@@ -319,7 +319,7 @@ export const OFFICIAL = [
     "kind": "bag",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7318363406536",
@@ -333,7 +333,7 @@ export const OFFICIAL = [
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7422296424648",
@@ -347,7 +347,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7422296490184",
@@ -361,7 +361,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7422296588488",
@@ -375,7 +375,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7425769504968",
@@ -384,12 +384,12 @@ export const OFFICIAL = [
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/midnights-jade-green-edition-vinyl",
     "price": "$29.99",
-    "inStock": true,
+    "inStock": false,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/hUm0Rs6u4oSTwOZrJqsB6kZM24D3NRQo.png?v=1749677649",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7425769570504",
@@ -403,7 +403,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7425769603272",
@@ -417,7 +417,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7425769636040",
@@ -431,7 +431,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7425769668808",
@@ -445,7 +445,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7425769701576",
@@ -459,7 +459,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7464445706440",
@@ -473,7 +473,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7465888776392",
@@ -515,7 +515,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7480059297992",
@@ -529,7 +529,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7480059330760",
@@ -543,7 +543,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7480059363528",
@@ -557,7 +557,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7505580622024",
@@ -571,7 +571,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7505604411592",
@@ -585,7 +585,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7513408405704",
@@ -599,7 +599,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7517066002632",
@@ -613,7 +613,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7546589708488",
@@ -627,7 +627,49 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
+  },
+  {
+    "sourceId": "7546589741256",
+    "brand": "Taylor Swift Official",
+    "item": "Speak Now (Taylor's Version) 3LP Violet Marbled Vinyl",
+    "retailer": "store.taylorswift.com",
+    "url": "https://store.taylorswift.com/products/speak-now-taylors-version-3lp-vinyl",
+    "price": "$38.99",
+    "inStock": true,
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/3d1vz27EG2yGTIBXSoFr1.png?v=1795536623",
+    "kind": "other",
+    "discoveredVia": "shopify-sync",
+    "discoveredAt": "2026-11-30T01:59:38.078Z",
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
+  },
+  {
+    "sourceId": "7551603474632",
+    "brand": "Taylor Swift Official",
+    "item": "Midnights: Love Potion Purple Marbled Edition Vinyl",
+    "retailer": "store.taylorswift.com",
+    "url": "https://store.taylorswift.com/products/midnights-love-potion-purple-marbled-edition-vinyl",
+    "price": "$29.99",
+    "inStock": true,
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/L4zt4p5CAg1DPK9pzG4z-11.png?v=1795536581",
+    "kind": "other",
+    "discoveredVia": "shopify-sync",
+    "discoveredAt": "2026-11-30T01:59:38.078Z",
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
+  },
+  {
+    "sourceId": "7551603540168",
+    "brand": "Taylor Swift Official",
+    "item": "Midnights: Lavender Edition Vinyl",
+    "retailer": "store.taylorswift.com",
+    "url": "https://store.taylorswift.com/products/midnights-lavender-edition-vinyl",
+    "price": "$29.99",
+    "inStock": true,
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/L2BkajKd7PGZm4HNdOvA1.png?v=1795536553",
+    "kind": "other",
+    "discoveredVia": "shopify-sync",
+    "discoveredAt": "2026-11-30T01:59:38.078Z",
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7552665845960",
@@ -655,7 +697,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7570838126792",
@@ -711,7 +753,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7572049592520",
@@ -725,7 +767,7 @@ export const OFFICIAL = [
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7572049854664",
@@ -789,13 +831,13 @@ export const OFFICIAL = [
     "item": "How The Kingdom Lights Shined Cream Baby T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/how-the-kingdom-lights-shined-cream-baby-t-shirt",
-    "price": "$7.00",
+    "price": "$35.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/A7bdX9gDpVPOCyoW7aBi_1da71a69-5d6d-4bf8-82ce-873456a8b40c.png?v=1749665994",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7574937239752",
@@ -845,13 +887,13 @@ export const OFFICIAL = [
     "item": "Speak Now (Taylor's Version) Black T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/speak-now-taylors-version-black-t-shirt",
-    "price": "$5.18",
+    "price": "$25.90",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/svaol0Ir3bJjAfYb72lIXNFo5W6ynU1s.png?v=1752791845",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7574941171912",
@@ -963,7 +1005,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7590754025672",
@@ -977,7 +1019,35 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
+  },
+  {
+    "sourceId": "7593720086728",
+    "brand": "Taylor Swift Official",
+    "item": "1989 (Taylor's Version) Sunrise Boulevard Yellow Edition Vinyl",
+    "retailer": "store.taylorswift.com",
+    "url": "https://store.taylorswift.com/products/1989-taylors-version-sunrise-boulevard-yellow-edition-vinyl",
+    "price": "$31.89",
+    "inStock": false,
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/Th2VcGlVyxDyjyyHHkaiNRw4QRwRmZvQ_2_1.png?v=1795536465",
+    "kind": "other",
+    "discoveredVia": "shopify-sync",
+    "discoveredAt": "2026-11-30T01:59:38.078Z",
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
+  },
+  {
+    "sourceId": "7594535190728",
+    "brand": "Taylor Swift Official",
+    "item": "1989 (Taylor's Version) Aquamarine Green Edition Vinyl",
+    "retailer": "store.taylorswift.com",
+    "url": "https://store.taylorswift.com/products/1989-taylors-version-aquamarine-green-edition-vinyl",
+    "price": "$31.89",
+    "inStock": true,
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/y4RB9gU04cX1bzD8OOOfEuVEBktdGxXj_1_1.png?v=1795536330",
+    "kind": "other",
+    "discoveredVia": "shopify-sync",
+    "discoveredAt": "2026-11-30T01:59:38.078Z",
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7598036484296",
@@ -991,7 +1061,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7598036517064",
@@ -1005,7 +1075,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7598036582600",
@@ -1019,7 +1089,21 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
+  },
+  {
+    "sourceId": "7600649306312",
+    "brand": "Taylor Swift Official",
+    "item": "1989 (Taylor's Version) Rose Garden Pink Edition Vinyl",
+    "retailer": "store.taylorswift.com",
+    "url": "https://store.taylorswift.com/products/1989-taylors-version-rose-garden-pink-edition-vinyl",
+    "price": "$31.89",
+    "inStock": true,
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-2XpLVCDazk422YoWJPLhuAQ9SwJ95mKN_1_1.png?v=1795536196",
+    "kind": "other",
+    "discoveredVia": "shopify-sync",
+    "discoveredAt": "2026-11-30T01:59:38.078Z",
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7609636126920",
@@ -1089,7 +1173,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7611656339656",
@@ -1103,7 +1187,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7611656372424",
@@ -1117,7 +1201,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7611656437960",
@@ -1145,7 +1229,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7611656503496",
@@ -1173,7 +1257,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7611656634568",
@@ -1243,7 +1327,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7611656831176",
@@ -1271,7 +1355,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7622509396168",
@@ -1341,7 +1425,7 @@ export const OFFICIAL = [
     "kind": "hat",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7628622594248",
@@ -1383,7 +1467,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7628622790856",
@@ -1397,7 +1481,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7628622823624",
@@ -1405,13 +1489,13 @@ export const OFFICIAL = [
     "item": "From The Vault Light Yellow 1989 (Taylor's Version) Photo Crewneck",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/from-the-vault-light-yellow-1989-taylors-version-photo-crewneck",
-    "price": "$25.95",
+    "price": "$64.89",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/7oWP7B5qG9xbWnCQsZr0bY4YrsAfafnm.png?v=1752791036",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7628622889160",
@@ -1453,7 +1537,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7642848755912",
@@ -1475,13 +1559,13 @@ export const OFFICIAL = [
     "item": "Cause I Don't Know How It Gets Better Than This Black T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/cause-i-dont-know-how-it-gets-better-than-this-black-t-shirt",
-    "price": "$18.27",
+    "price": "$30.45",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/c7u2ybnehTbf9g2zpqfI6sEnogHXitoO_ef2ba2be-423f-41b8-b993-40e70e2f6116.png?v=1749664577",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7644668625096",
@@ -1537,7 +1621,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7705952321736",
@@ -1551,7 +1635,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7705952354504",
@@ -1565,7 +1649,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7705952387272",
@@ -1582,6 +1666,20 @@ export const OFFICIAL = [
     "verifiedAt": "2026-11-21T01:35:26.951Z"
   },
   {
+    "sourceId": "7715734061256",
+    "brand": "Taylor Swift Official",
+    "item": "The Tortured Poets Department Special Edition Vinyl + Bonus Track “The Bolter”",
+    "retailer": "store.taylorswift.com",
+    "url": "https://store.taylorswift.com/products/the-tortured-poets-department-special-edition-vinyl-bonus-track-the-bolter",
+    "price": "$34.99",
+    "inStock": true,
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/IKxzTd5ufovbAW2PwIca6HEbmDTFm21q_21.png?v=1795536124",
+    "kind": "other",
+    "discoveredVia": "shopify-sync",
+    "discoveredAt": "2026-11-30T01:59:38.078Z",
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
+  },
+  {
     "sourceId": "7720399732936",
     "brand": "Taylor Swift Official",
     "item": "The Tortured Poets Department Collector's Edition Deluxe CD + Bonus Track \"The Albatross\"",
@@ -1596,6 +1694,20 @@ export const OFFICIAL = [
     "verifiedAt": "2026-11-21T01:35:26.951Z"
   },
   {
+    "sourceId": "7720399765704",
+    "brand": "Taylor Swift Official",
+    "item": "The Tortured Poets Department Special Edition Vinyl + Bonus Track “The Albatross”",
+    "retailer": "store.taylorswift.com",
+    "url": "https://store.taylorswift.com/products/the-tortured-poets-department-vinyl-bonus-track-the-albatross",
+    "price": "$34.99",
+    "inStock": true,
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/GXrtDy0JDBEvJDkul3FP5UIO9GaSdGb6_21.png?v=1795536049",
+    "kind": "other",
+    "discoveredVia": "shopify-sync",
+    "discoveredAt": "2026-11-30T01:59:38.078Z",
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
+  },
+  {
     "sourceId": "7727201845448",
     "brand": "Taylor Swift Official",
     "item": "The Tortured Poets Department Collector's Edition Deluxe CD + Bonus Track \"The Black Dog\"",
@@ -1608,6 +1720,20 @@ export const OFFICIAL = [
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-20T01:49:18.261Z",
     "verifiedAt": "2026-11-21T01:35:26.951Z"
+  },
+  {
+    "sourceId": "7727201878216",
+    "brand": "Taylor Swift Official",
+    "item": "The Tortured Poets Department Special Edition Vinyl + Bonus Track “The Black Dog”",
+    "retailer": "store.taylorswift.com",
+    "url": "https://store.taylorswift.com/products/the-tortured-poets-department-vinyl-bonus-track-the-black-dog",
+    "price": "$34.99",
+    "inStock": false,
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/Zy4PpSbltUo4Stf2bKYDzPxL3huMJE161.png?v=1795535557",
+    "kind": "other",
+    "discoveredVia": "shopify-sync",
+    "discoveredAt": "2026-11-30T01:59:38.078Z",
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7734382657736",
@@ -1629,13 +1755,13 @@ export const OFFICIAL = [
     "item": "The Tortured Poets Department Beige Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-beige-hoodie",
-    "price": "$13.05",
+    "price": "$65.25",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/iU3SrKgPBElTgp0lXpKBfe30xDlYYtVH_1_5b248a58-e471-4b93-9a54-274100661727.png?v=1795537392",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7734386294984",
@@ -1649,7 +1775,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7734386491592",
@@ -1663,7 +1789,7 @@ export const OFFICIAL = [
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7734387278024",
@@ -1671,13 +1797,13 @@ export const OFFICIAL = [
     "item": "The Tortured Poets Department Black Crewneck",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-black-crewneck",
-    "price": "$13.00",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/M3R97JsFXC52gJppXQ5iPEjVZw11eMfm_e8a7c9d7-0c53-4c36-a64f-905c310b56b7.png?v=1749673368",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7734393897160",
@@ -1713,13 +1839,13 @@ export const OFFICIAL = [
     "item": "The Tortured Poets Department White T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-white-t-shirt",
-    "price": "$7.00",
+    "price": "$35.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/81InmXhYU11H5kDBBtrKSLJZieflM0MF_9613105d-f206-4253-b9ea-f5d40b6865ac.png?v=1749674400",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7734397862088",
@@ -1727,13 +1853,13 @@ export const OFFICIAL = [
     "item": "The Tortured Poets Department Ring",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-ring",
-    "price": "$7.00",
+    "price": "$35.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/qsAI9up4ZCg6sn7gREXIjwpCaS882fYM_966d628b-bcf0-415b-93d7-39899e891fc4.png?v=1749673926",
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7734401106120",
@@ -1741,13 +1867,13 @@ export const OFFICIAL = [
     "item": "The Tortured Poets Department Crewneck Sweater",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-crewneck-sweater",
-    "price": "$11.31",
+    "price": "$56.55",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/zzyAqQxeQ9H8iAVYKyvzpc2fNyzg67ue_97c8f814-3af9-48fd-bf6a-971a4f2133f5.png?v=1749673628",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7734402646216",
@@ -1755,13 +1881,13 @@ export const OFFICIAL = [
     "item": "The Tortured Poets Department Bracelet",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-bracelet",
-    "price": "$6.96",
+    "price": "$34.80",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/Co4YONgGtTFjVYnSLTmli4D7dUSVBFXH_caeba1c5-1b01-438d-a3e8-593217cb5248.png?v=1749673539",
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7734404513992",
@@ -1789,7 +1915,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7764540457160",
@@ -1803,7 +1929,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7767744676040",
@@ -1817,7 +1943,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7813571969224",
@@ -1840,12 +1966,12 @@ export const OFFICIAL = [
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-black-jacket-2-patch-set-bundle",
     "price": "$0.00",
-    "inStock": true,
+    "inStock": false,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/Lqmh4hhrLLhea1hoGl4v9OZPcsBMaW2e_c3f2d451-d8e3-4596-af86-e07df4d0d02e.png?v=1749673469",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7877853544648",
@@ -1853,13 +1979,13 @@ export const OFFICIAL = [
     "item": "The Tortured Poets Department Fleece Blanket",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-fleece-blanket",
-    "price": "$15.00",
+    "price": "$75.00",
     "inStock": false,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/JN1m7G9oDxsnZ3upODoVHPsgJDMcN1SI-2_146ecc49-3579-44a5-9c08-6f3cc9daf63c.png?v=1749673667",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-27T18:16:16.079Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7877864489160",
@@ -1867,13 +1993,13 @@ export const OFFICIAL = [
     "item": "The Tortured Poets Department Print",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-print",
-    "price": "$5.00",
+    "price": "$25.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/4At2nPcKu7kWcthm2E5r7US9CPVBFhOg-2_e5fe9599-2189-400a-ae6f-e91988058b38.png?v=1749673903",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7877868323016",
@@ -1895,13 +2021,13 @@ export const OFFICIAL = [
     "item": "The Tortured Poets Department Tumbler",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-tumbler",
-    "price": "$7.00",
+    "price": "$35.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/rTWcFPoupeskrMPaAeLGM0RbKwqQvTBL-2_1.png?v=1749674015",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7878086426824",
@@ -1937,13 +2063,13 @@ export const OFFICIAL = [
     "item": "I Love You, It's Ruining My Life Loose Baby T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/i-love-you-its-ruining-my-life-loose-baby-t-shirt",
-    "price": "$6.96",
+    "price": "$34.80",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/7ir3A17ZOxiLkOvOC2vo6lMdFda59Psr-2_ffa4e663-fbd0-44db-bcb5-8493d169d1e0.png?v=1749666155",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7878113296584",
@@ -1951,13 +2077,13 @@ export const OFFICIAL = [
     "item": "I Can Do It With A Broken Heart T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/i-can-do-it-with-a-broken-heart-t-shirt",
-    "price": "$6.75",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/BTbqIoGM7JH16RT2Di2V8uXcxOP4pcF1_73e8a05e-f807-4b01-9c2b-760ca8d05700.png?v=1749666036",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7878119522504",
@@ -1965,13 +2091,13 @@ export const OFFICIAL = [
     "item": "I Chose This Cyclone With You T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/i-chose-this-cyclone-with-you-t-shirt",
-    "price": "$7.83",
+    "price": "$39.15",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/DSZ7jFg0BB5dQcX1QFOCLxTav8rd4K2b-4_1.png?v=1749666077",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7878127321288",
@@ -1979,13 +2105,13 @@ export const OFFICIAL = [
     "item": "Who Are We To Fight The Alchemy T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/who-are-we-to-fight-the-alchemy-t-shirt",
-    "price": "$9.00",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/yyc3qhp3Bf4HrraVJ320mv2Rc3nNS7kn-3_7bc5ac40-f742-4f0a-b81c-928fbe2c8bb5.png?v=1749674844",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7878130696392",
@@ -1993,13 +2119,13 @@ export const OFFICIAL = [
     "item": "But Daddy I Love Him Long Sleeve T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/but-daddy-i-love-him-long-sleeve-t-shirt",
-    "price": "$11.00",
+    "price": "$55.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/GFFlyXRKhxld2BlfbQaKflwY77V3xzzE_807fb1b6-e371-4ebe-b0dc-9caea4305616.png?v=1749664548",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7878151274696",
@@ -2007,13 +2133,13 @@ export const OFFICIAL = [
     "item": "They Forgot To Come And Get Me Crewneck",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/they-forgot-to-come-and-get-me-crewneck",
-    "price": "$9.62",
+    "price": "$48.10",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/upda1vN9qJqNoW3F4Sa0t9YzMbtf2kfFruN-3_3_1.png?v=1749674468",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7881461268680",
@@ -2021,13 +2147,13 @@ export const OFFICIAL = [
     "item": "I Love You It's Ruining My Life Crewneck",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/i-love-you-its-ruining-my-life-crewneck",
-    "price": "$11.31",
+    "price": "$56.55",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/ZfOTELDGXqdocBJPrjTQj8mVCvFaJRZV_f772e884-c3e9-4244-b1ad-f9f9ff7b49ff.png?v=1749663460",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7881462382792",
@@ -2035,13 +2161,13 @@ export const OFFICIAL = [
     "item": "Who's Afraid Of Little Old Me? Dark Brown Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/whos-afraid-of-little-old-me-dark-brown-hoodie",
-    "price": "$11.10",
+    "price": "$55.50",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/vPshBse0OzxGXhp07x4g5VU60AKU1xcE_47047747-3a43-439c-9263-99cfd1273dc6.png?v=1749674866",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7881463136456",
@@ -2049,13 +2175,13 @@ export const OFFICIAL = [
     "item": "You Don't Get To Tell Me About Sad Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/you-dont-get-to-tell-me-about-sad-hoodie",
-    "price": "$11.10",
+    "price": "$55.50",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/523587EC-19BC-415A-8345-75BD181A4D98-3_2.png?v=1749674950",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7893387935944",
@@ -2063,13 +2189,13 @@ export const OFFICIAL = [
     "item": "The Tortured Poets Department: The Manuscript Edition Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-the-manuscript-edition-hoodie",
-    "price": "$15.00",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/p30BZyI7dtpwKHoKTmbMc6OHP6p97jyw_c5519b3c-7f18-470b-bae8-935572e71828.png?v=1749674445",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7893390000328",
@@ -2083,7 +2209,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7893390753992",
@@ -2091,13 +2217,13 @@ export const OFFICIAL = [
     "item": "The Tortured Poets Department Gray Photo Long Sleeve T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-gray-photo-long-sleeve-t-shirt",
-    "price": "$11.00",
+    "price": "$55.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/F5PMqoVM0nqK5uDqZObcJWmTdhoIEra2_075efe67-4f9e-4284-b2ec-d564483f289e.png?v=1749673745",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7893396652232",
@@ -2119,13 +2245,13 @@ export const OFFICIAL = [
     "item": "The Tortured Poets Department Black Photo T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-tortured-poets-department-black-photo-t-shirt",
-    "price": "$9.00",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/pZNCOZ3I4SCjX7OCL2nJzHjxVabZc1RT_509b0f05-bb77-4a44-b6b9-193e6818b2ce.png?v=1749673496",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7912347533512",
@@ -2133,13 +2259,13 @@ export const OFFICIAL = [
     "item": "I Can Fix Him Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/i-can-fix-him-hoodie",
-    "price": "$13.05",
+    "price": "$65.25",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/66NNhag3KYJ6FOVlMkLancauYw4UQZ8N_c079025f-1280-49f2-963c-fdf6c8da3570.png?v=1749666056",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7912355463368",
@@ -2147,13 +2273,13 @@ export const OFFICIAL = [
     "item": "But Daddy I Love Him Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/but-daddy-i-love-him-hoodie",
-    "price": "$13.05",
+    "price": "$65.25",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/V8NOZcXld6urCH44acm3OfmhThjUVgJV-2_2.png?v=1749664512",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7912359919816",
@@ -2161,13 +2287,13 @@ export const OFFICIAL = [
     "item": "And For A Fortnight There We Were Forever T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/and-for-a-fortnight-there-we-were-forever-t-shirt",
-    "price": "$9.00",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/T7DSFTC031pztdceVHPaWG0eHNppU3iI_babcee5a-fef4-4d18-a2e1-a7d6f626f413.png?v=1749664421",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "7915425890504",
@@ -2203,13 +2329,13 @@ export const OFFICIAL = [
     "item": "Self-Titled Stars That Shine Baby T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/self-titled-stars-that-shine-baby-t-shirt",
-    "price": "$21.00",
+    "price": "$35.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/c46hvOtN86sCXIivqpJTPw20bwd7z7mt-1_fe229690-7dd0-431f-a4b0-f37af06d185f.png?v=1749668281",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8017900699848",
@@ -2217,13 +2343,13 @@ export const OFFICIAL = [
     "item": "It's Been A Long Time Coming Cropped Longsleeve T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/its-been-a-long-time-coming-cropped-longsleeve-t-shirt",
-    "price": "$20.00",
+    "price": "$40.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/LqlA4xsypQrCgQbjjxFr62TYk4a9XyGE-1_69f4f030-f73e-4c2a-bb04-14501a54ede2.png?v=1749666269",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8017901912264",
@@ -2301,13 +2427,13 @@ export const OFFICIAL = [
     "item": "TTPD Black Embossed Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/ttpd-black-embossed-hoodie",
-    "price": "$15.00",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/lqmxDg27yn6BsR5ivHHaTX4PjXu8fJch_1_2e3a3b0c-7cd4-4b69-bade-b21662a8d64f.png?v=1795537361",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8018106187976",
@@ -2315,13 +2441,13 @@ export const OFFICIAL = [
     "item": "TTPD Gray Embossed Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/ttpd-gray-embossed-hoodie",
-    "price": "$13.05",
+    "price": "$65.25",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/egjztw5FOOIN4B1dZIv3w22F7QK7kkyM_1_9ff4e4cc-2187-404f-a325-7c56ba31da8e.png?v=1795537336",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8018107007176",
@@ -2329,13 +2455,13 @@ export const OFFICIAL = [
     "item": "TTPD Black Embossed Sweatpants",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/ttpd-black-embossed-sweatpants",
-    "price": "$13.00",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/sJBR0bemcIrAXsakLjZDRQexUbVtfTKk_077604f9-43c5-49f1-a518-ced49ba8e64f.png?v=1749674570",
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8018107564232",
@@ -2343,13 +2469,13 @@ export const OFFICIAL = [
     "item": "TTPD Gray Embossed Sweatpants",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/ttpd-gray-embossed-sweatpants",
-    "price": "$13.00",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/s6GnWp8e9g10GAl4sdhvyNbwSSa9A5fN_f3fa07f4-9d46-4947-acd5-dd7f8a3e4b84.png?v=1749674679",
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8018107990216",
@@ -2357,13 +2483,13 @@ export const OFFICIAL = [
     "item": "TTPD Crewneck Sweater",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/ttpd-crewneck-sweater",
-    "price": "$11.31",
+    "price": "$56.55",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/SA2FI7lAXayxyAsx3SleaZc2B3mAw9bn_82560346-8a14-459b-a9f3-8b7b89eee921_1.png?v=1749674604",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8030082891976",
@@ -2433,7 +2559,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8031735513288",
@@ -2461,7 +2587,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8037408997576",
@@ -2581,13 +2707,13 @@ export const OFFICIAL = [
     "item": "Sparking Up My Darkest Night Crewneck",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/sparking-up-my-darkest-night-crewneck",
-    "price": "$32.50",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/HGMZEN1r6djerevDLcNHQ14pzrPIy9ZL-1_64518324-6892-4be9-96a6-541f912e7931.png?v=1749668317",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8038636585160",
@@ -2595,13 +2721,13 @@ export const OFFICIAL = [
     "item": "1989 (Taylor's Version) Seagull Design Tee",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/1989-taylors-version-seagull-design-tee",
-    "price": "$24.00",
+    "price": "$40.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/DBRv9uErhKPxaftEMS3sR0OlpbF9UIKE-1_a19832ef-8968-4ce0-9b8a-1faf7ddf5b9e.png?v=1749664120",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8038640910536",
@@ -2623,13 +2749,13 @@ export const OFFICIAL = [
     "item": "Self-Titled Butterfly PJ Shirt Dress",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/self-titled-butterfly-pj-shirt-dress",
-    "price": "$33.00",
+    "price": "$55.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/XTay4jgsBDYoTSxIxzNFAtfFsYcDFvEf-1_5d9bd77a-81d2-4e2b-8f53-216a94bfab66.png?v=1749668212",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8038675939528",
@@ -2665,13 +2791,13 @@ export const OFFICIAL = [
     "item": "Are You Ever Dreaming Of Me? Compact Mirror",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/are-you-ever-dreaming-of-me-compact-mirror",
-    "price": "$18.00",
+    "price": "$30.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/pnDiXFZ2SRWxelvdq1GdDJyqBmYcKuys-1_03e655a0-5ef7-403b-a7b6-4381b267fc0a.png?v=1749664449",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8040221638856",
@@ -2679,13 +2805,13 @@ export const OFFICIAL = [
     "item": "Every Time You're Loving Me Oversized T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/every-time-youre-loving-me-oversized-t-shirt",
-    "price": "$8.00",
+    "price": "$40.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/UeBhDpuq38qJFBAAtVa6Fn8teDwCf1V7-1_cccdec22-9ba0-4229-8014-71759c1dca41.png?v=1749665041",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8045837353160",
@@ -2713,7 +2839,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-19T01:55:35.560Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8047049212104",
@@ -2769,7 +2895,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-20T01:49:18.261Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8051690373320",
@@ -2839,7 +2965,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8159859146952",
@@ -2853,7 +2979,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8159860392136",
@@ -2867,7 +2993,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8159860949192",
@@ -2881,7 +3007,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8159874941128",
@@ -2895,7 +3021,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8161331937480",
@@ -2909,7 +3035,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8168327119048",
@@ -2917,13 +3043,13 @@ export const OFFICIAL = [
     "item": "TTPD Eras Beige Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/ttpd-eras-beige-hoodie",
-    "price": "$30.00",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/K0gnmQKlhR63QusJslYJmVioygSJo18h-2_f19c9b36-f435-46fb-a21d-57e0cd2e7b51.png?v=1764099520",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8168328921288",
@@ -2959,13 +3085,13 @@ export const OFFICIAL = [
     "item": "1989 (Taylor’s Version) Seagull Blue Stripe Poplin Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/1989-taylor-s-version-seagull-blue-stripe-poplin-shirt",
-    "price": "$25.00",
+    "price": "$50.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/2sgfYqhdcG3c1VFo2kdes9wUoe3CwkiZ-2.png?v=1763060949",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8176423403720",
@@ -2973,13 +3099,13 @@ export const OFFICIAL = [
     "item": "TS Crest White Oxford Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/ts-crest-white-oxford-shirt",
-    "price": "$10.00",
+    "price": "$50.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/A3tvavZ62FF9e3xLCv2XUjz1s7UJPXuc-2.png?v=1763061013",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8176424157384",
@@ -2987,13 +3113,13 @@ export const OFFICIAL = [
     "item": "1989 (Taylor’s Version) Seagull Boxy T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/1989-taylor-s-version-seagull-boxy-t-shirt",
-    "price": "$20.00",
+    "price": "$40.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/Lhk19ECWAAVtrjFmC8WwNkEp90MVQNGE-2.png?v=1763060973",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8176424288456",
@@ -3001,13 +3127,13 @@ export const OFFICIAL = [
     "item": "TS Crest White Oxford Shorts",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/ts-crest-white-oxford-shorts",
-    "price": "$20.00",
+    "price": "$40.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/LxKFQQsxZ0SKZDAQj5DlyhjrD0mNwhYC-2.png?v=1763061033",
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8176424943816",
@@ -3015,13 +3141,13 @@ export const OFFICIAL = [
     "item": "1989 (Taylor’s Version) Blue Stripe Poplin Shorts",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/1989-taylor-s-version-blue-stripe-poplin-shorts",
-    "price": "$20.00",
+    "price": "$40.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/SL9YXxKmLj3rbl7u5cllcwcbXkKDlbES-2.png?v=1763061047",
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8176425828552",
@@ -3029,13 +3155,13 @@ export const OFFICIAL = [
     "item": "Cowboy Like Me Jogger",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/cowboy-like-me-jogger",
-    "price": "$32.50",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/J0oCnydawzATXs56pVJ7SOSCE5Zo7fHC-2.png?v=1763061042",
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8176427303112",
@@ -3043,13 +3169,13 @@ export const OFFICIAL = [
     "item": "Cowboy Like Me Crewneck",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/cowboy-like-me-crewneck",
-    "price": "$32.50",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/lZbBTmp0etxOXr3rDx87k95ZlyvzEeSK-2.png?v=1763061017",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8176428155080",
@@ -3057,13 +3183,13 @@ export const OFFICIAL = [
     "item": "Last Great American Dynasty Terry Cloth Jogger",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/last-great-american-dynasty-terry-cloth-jogger",
-    "price": "$32.50",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/pnAvo3yP011J14Z7TXXJnUTBoegE2M5F-2.png?v=1763061038",
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8176428679368",
@@ -3071,13 +3197,13 @@ export const OFFICIAL = [
     "item": "Last Great American Dynasty Terry Cloth Polo",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/last-great-american-dynasty-terry-cloth-polo",
-    "price": "$10.00",
+    "price": "$50.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/f14tm1Qi8r9jmNwuIAbzcNZzMvjMP4AN-2.png?v=1763060989",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8176431268040",
@@ -3105,7 +3231,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8176435790024",
@@ -3113,13 +3239,13 @@ export const OFFICIAL = [
     "item": "TS Crest Washed Navy Beach Bag",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/ts-crest-washed-navy-beach-bag",
-    "price": "$32.50",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/JKd5Cruc885nrYMxBJgsChCoTkwrQOkX-2.png?v=1763060979",
     "kind": "bag",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8176439427272",
@@ -3141,13 +3267,13 @@ export const OFFICIAL = [
     "item": "TS Crest Navy Hat",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/ts-crest-navy-hat",
-    "price": "$17.50",
+    "price": "$35.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/dCgtubdDm5dOcoPddGecfyfvOa7umgtz-2.png?v=1763061027",
     "kind": "hat",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8192758448328",
@@ -3161,7 +3287,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8192760053960",
@@ -3189,7 +3315,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8192761987272",
@@ -3217,7 +3343,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8196463362248",
@@ -3231,7 +3357,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8196463591624",
@@ -3245,7 +3371,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8232089747656",
@@ -3259,7 +3385,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8232089780424",
@@ -3273,7 +3399,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8232089813192",
@@ -3287,7 +3413,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8232908718280",
@@ -3295,13 +3421,13 @@ export const OFFICIAL = [
     "item": "Rooting For The Anti-Hero Knit Polo Dress",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/rooting-for-the-anti-hero-knit-polo-dress",
-    "price": "$76.00",
+    "price": "$95.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-PH8PN1AV.webp?v=1763048965",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8232909177032",
@@ -3309,13 +3435,13 @@ export const OFFICIAL = [
     "item": "Rooting For The Anti-Hero Knit Polo Top",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/rooting-for-the-anti-hero-knit-polo-top",
-    "price": "$48.00",
+    "price": "$60.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-MQDS299P.webp?v=1763049095",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8232910553288",
@@ -3329,7 +3455,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8233867706568",
@@ -3365,13 +3491,13 @@ export const OFFICIAL = [
     "item": "Big Reputation Album Bomber Jacket",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/big-reputation-album-bomber-jacket",
-    "price": "$120.00",
+    "price": "$150.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-A8DDOX38.webp?v=1763046687",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8233870295240",
@@ -3379,13 +3505,13 @@ export const OFFICIAL = [
     "item": "Reputation Precedes Me Black T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/reputation-precedes-me-black-t-shirt",
-    "price": "$40.00",
+    "price": "$50.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-9IH9VNLV.webp?v=1763048915",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234052387016",
@@ -3393,13 +3519,13 @@ export const OFFICIAL = [
     "item": "Reputation Album Snake Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/reputation-album-snake-hoodie",
-    "price": "$37.50",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-XOFWQCBP.webp?v=1763048863",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234052419784",
@@ -3421,13 +3547,13 @@ export const OFFICIAL = [
     "item": "All I Think About Is Karma Snake Necklace",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/all-i-think-about-is-karma-snake-necklace",
-    "price": "$16.00",
+    "price": "$40.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-GEMYV4FH.webp?v=1763046637",
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234052485320",
@@ -3435,13 +3561,13 @@ export const OFFICIAL = [
     "item": "Reputation Album Snake Ear Cuff",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/reputation-album-snake-ear-cuff",
-    "price": "$17.50",
+    "price": "$25.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-9M179E7T.webp?v=1763048838",
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234052583624",
@@ -3449,13 +3575,13 @@ export const OFFICIAL = [
     "item": "Reputation Album Handbag",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/reputation-album-handbag",
-    "price": "$38.50",
+    "price": "$55.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-YB2CMSSF.webp?v=1763048782",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234052616392",
@@ -3483,7 +3609,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234063888584",
@@ -3491,13 +3617,13 @@ export const OFFICIAL = [
     "item": "Folklore Album Gray Faux Shearling Jacket",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/folklore-album-gray-faux-shearling-jacket",
-    "price": "$120.00",
+    "price": "$150.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-TV4M9BTZ.webp?v=1763046911",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234064904392",
@@ -3519,13 +3645,13 @@ export const OFFICIAL = [
     "item": "'Tis The Damn Season Write This Down T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/tis-the-damn-season-write-this-down-t-shirt",
-    "price": "$31.50",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-SMI6MFOK.webp?v=1763046511",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234066641096",
@@ -3539,7 +3665,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234070081736",
@@ -3589,13 +3715,13 @@ export const OFFICIAL = [
     "item": "My My My Lover Photo T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/my-my-my-lover-photo-t-shirt",
-    "price": "$31.50",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-LTARO6M9.webp?v=1763048378",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234076438728",
@@ -3617,13 +3743,13 @@ export const OFFICIAL = [
     "item": "Who Could Ever Leave Me Darling? Crewneck Sweatshirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/who-could-ever-leave-me-darling-crewneck-sweatshirt",
-    "price": "$45.50",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-IST1CTX8.webp?v=1763050245",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234084008136",
@@ -3631,13 +3757,13 @@ export const OFFICIAL = [
     "item": "Lover Live From Paris Black Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/lover-live-from-paris-black-hoodie",
-    "price": "$45.00",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-D7PA2C6Y.webp?v=1763048126",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234085253320",
@@ -3659,13 +3785,13 @@ export const OFFICIAL = [
     "item": "Taylor Swift Album Heart Sweater",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/taylor-swift-album-heart-sweater",
-    "price": "$52.50",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-N6MW9STY.webp?v=1763049740",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234085875912",
@@ -3687,13 +3813,13 @@ export const OFFICIAL = [
     "item": "1989 (Taylor's Version) Seagull Puffer Jacket",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/1989-taylors-version-seagull-puffer-jacket",
-    "price": "$105.00",
+    "price": "$150.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-PKWKRA2B.webp?v=1763046569",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234089414856",
@@ -3701,13 +3827,13 @@ export const OFFICIAL = [
     "item": "Got Lovestruck Went Straight To My Head Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/got-lovestruck-went-straight-to-my-head-hoodie",
-    "price": "$52.50",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-MW360JGB.webp?v=1763046990",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234090627272",
@@ -3715,13 +3841,13 @@ export const OFFICIAL = [
     "item": "1989 (Taylor's Version) White T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/1989-taylors-version-white-t-shirt",
-    "price": "$36.00",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-E88EHBQ9.webp?v=1763046598",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234092363976",
@@ -3735,7 +3861,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234092429512",
@@ -3805,7 +3931,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-17T02:59:25.504Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234397696200",
@@ -3813,13 +3939,13 @@ export const OFFICIAL = [
     "item": "TTPD Knit Sweater",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/ttpd-knit-sweater",
-    "price": "$52.50",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-XTV192HG.webp?v=1763050147",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234404446408",
@@ -3841,13 +3967,13 @@ export const OFFICIAL = [
     "item": "You Belong With Me Junior Jewels Crewneck Sweatshirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/you-belong-with-me-junior-jewels-crewneck-sweatshirt",
-    "price": "$45.50",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-G8UC9521.webp?v=1763050296",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234405724360",
@@ -3855,13 +3981,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Violet Blue Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-violet-blue-hoodie",
-    "price": "$60.00",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/dk490q2im3f0v-q3-yt4q.webp?v=1760109700",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8234406052040",
@@ -3869,13 +3995,13 @@ export const OFFICIAL = [
     "item": "Fearless (Taylor's Version) Handbag",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/fearless-taylors-version-handbag",
-    "price": "$52.50",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-FMQXJJGF.webp?v=1763046828",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8235113119944",
@@ -3883,13 +4009,13 @@ export const OFFICIAL = [
     "item": "Speak Now (Taylor's Version) Black Crewneck Sweatshirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/speak-now-taylors-version-black-crewneck-sweatshirt",
-    "price": "$45.50",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-CDFNQI56.webp?v=1763049251",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8235118723272",
@@ -3903,7 +4029,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8235154538696",
@@ -3945,7 +4071,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8236044550344",
@@ -3959,7 +4085,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-21T01:35:26.951Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8236045009096",
@@ -3987,7 +4113,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8236045467848",
@@ -4057,7 +4183,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8236052480200",
@@ -4407,7 +4533,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8236254036168",
@@ -4659,7 +4785,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238944485576",
@@ -4667,13 +4793,13 @@ export const OFFICIAL = [
     "item": "I Like My Friends Cancelled! Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/i-like-my-friends-cancelled-hoodie",
-    "price": "$37.50",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/39sikqd9jfunvac0itq4_tv.webp?v=1771452672",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238944911560",
@@ -4681,13 +4807,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Film Strip Black Crewneck Sweatshirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-film-strip-black-crewneck-sweatshirt",
-    "price": "$52.00",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/yt76rvy8pvy6rc568e.webp?v=1760109719",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238945403080",
@@ -4695,13 +4821,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl It's Frightening Black Crewneck Sweatshirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-its-frightening-black-crewneck-sweatshirt",
-    "price": "$52.00",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/tf356gw3f3dw634.webp?v=1760109724",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238945927368",
@@ -4715,7 +4841,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238946222280",
@@ -4723,13 +4849,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Shorts",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-shorts",
-    "price": "$44.00",
+    "price": "$55.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/HNUTF4WU6_9DU384-YV8W45D613CV2YQ7.webp?v=1760117764",
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238946451656",
@@ -4743,7 +4869,7 @@ export const OFFICIAL = [
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238946943176",
@@ -4751,13 +4877,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Shiny Bug White Sweatpants",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-shiny-bug-white-sweatpants",
-    "price": "$52.00",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/HRCNUQ3-Y8DQX-3_CTV3.webp?v=1760117857",
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238947139784",
@@ -4771,7 +4897,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-20T01:49:18.261Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238947467464",
@@ -4779,13 +4905,13 @@ export const OFFICIAL = [
     "item": "Got A Wi$hli$t Bomber Jacket",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/got-a-wishlist-bomber-jacket",
-    "price": "$120.00",
+    "price": "$150.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/jrmvwi4gnu560dqm-f4gnwecsao_xcg.webp?v=1760109805",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238947926216",
@@ -4793,13 +4919,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl It's Rapturous T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-its-rapturous-t-shirt",
-    "price": "$36.00",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/NDJGNCHQU3-I4_DTU8CQ3-T4TDX.webp?v=1760118007",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238948221128",
@@ -4807,13 +4933,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl It's Beautiful T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-its-beautiful-t-shirt",
-    "price": "$36.00",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/DJ4UNFWHRGY8F92_3DFY_24.webp?v=1760118056",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238948614344",
@@ -4821,13 +4947,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Mint T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-mint-t-shirt",
-    "price": "$36.00",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/Tfsdguw4hdtnmqwcivet_u9u45w.webp?v=1760118157",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238949040328",
@@ -4841,7 +4967,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238950285512",
@@ -4855,7 +4981,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238950547656",
@@ -4863,13 +4989,13 @@ export const OFFICIAL = [
     "item": "I'm Immortal Now Baby Dolls Baby T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/im-immortal-now-baby-dolls-baby-t-shirt",
-    "price": "$32.00",
+    "price": "$40.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/evqy4q3sr3xwcsdvhbe7ib3.webp?v=1760118293",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238951137480",
@@ -4891,13 +5017,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Shiny Bug Hat",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-shiny-bug-hat",
-    "price": "$28.00",
+    "price": "$35.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/Tfg_esv5ywyfq3ybu7i43dwg.webp?v=1760118374",
     "kind": "hat",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238951301320",
@@ -4911,7 +5037,7 @@ export const OFFICIAL = [
     "kind": "hat",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238951563464",
@@ -4919,13 +5045,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Earbud Case",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-earbud-case",
-    "price": "$24.00",
+    "price": "$30.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-589BZDOZ.webp?v=1763049851",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238951661768",
@@ -4939,7 +5065,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238952218824",
@@ -4961,13 +5087,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Barrette",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-barrette",
-    "price": "$12.00",
+    "price": "$15.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/NFHUNWCQ39UCT.webp?v=1760117394",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8238952612040",
@@ -4994,7 +5120,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8239061434568",
@@ -5002,12 +5128,12 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Phone Case",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-phone-case",
-    "price": "$32.00",
+    "price": "$40.00",
     "inStock": true,
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8239061795016",
@@ -5021,7 +5147,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-20T01:49:18.261Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8239062089928",
@@ -5029,13 +5155,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl French Terry Crewneck Sweatshirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-french-terry-crewneck-sweatshirt",
-    "price": "$52.00",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-t2IqZW49_1.webp?v=1763383223",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8239062286536",
@@ -5049,7 +5175,7 @@ export const OFFICIAL = [
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8239062450376",
@@ -5063,7 +5189,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8239062515912",
@@ -5071,13 +5197,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Laundry Bag Backpack",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-laundry-bag-backpack",
-    "price": "$28.00",
+    "price": "$35.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-aefTq6oF.webp?v=1763383312",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8239062614216",
@@ -5085,13 +5211,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Notepad and Tray",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-notepad-and-tray",
-    "price": "$28.00",
+    "price": "$35.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-b1JnDcl2.webp?v=1763383350",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8239063040200",
@@ -5099,13 +5225,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Flat Weave Towel",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-flat-weave-towel",
-    "price": "$36.00",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-GZunepef.webp?v=1763383195",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8239063531720",
@@ -5141,13 +5267,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Signet Ring",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-signet-ring",
-    "price": "$28.00",
+    "price": "$35.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-Ug7B2J19.webp?v=1763383387",
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8239848653000",
@@ -5161,7 +5287,7 @@ export const OFFICIAL = [
     "kind": "music",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8240029728968",
@@ -5189,7 +5315,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8240068526280",
@@ -5197,13 +5323,13 @@ export const OFFICIAL = [
     "item": "The Life of a Showgirl Longsleeve Rugby T-Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-life-of-a-showgirl-longsleeve-rugby-t-shirt",
-    "price": "$56.00",
+    "price": "$70.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-2t0AmJAP.webp?v=1763383332",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8240654319816",
@@ -5217,7 +5343,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8242790760648",
@@ -5231,7 +5357,7 @@ export const OFFICIAL = [
     "kind": "shoes",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-20T01:49:18.261Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8245200683208",
@@ -5245,7 +5371,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8245685059784",
@@ -5253,13 +5379,13 @@ export const OFFICIAL = [
     "item": "Reputation Album Snake Cuff Bracelet",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/reputation-album-snake-cuff-bracelet",
-    "price": "$36.00",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1-8ZSQBWXT.webp?v=1763048819",
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8245763375304",
@@ -5281,13 +5407,13 @@ export const OFFICIAL = [
     "item": "I Was Midnight Rain Zip Hoodie",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/i-was-midnight-rain-zip-hoodie",
-    "price": "$69.60",
+    "price": "$80.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/IWMRHoodie1.webp?v=1781621668",
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269489733832",
@@ -5295,13 +5421,13 @@ export const OFFICIAL = [
     "item": "I Was Midnight Rain Sweat Shorts",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/i-was-midnight-rain-sweat-shorts",
-    "price": "$47.85",
+    "price": "$55.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/IWMRShorts1.webp?v=1781621704",
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269489799368",
@@ -5421,13 +5547,13 @@ export const OFFICIAL = [
     "item": "Baby, That's Show Business Cropped Tee",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/baby-thats-show-business-cropped-tee",
-    "price": "$32.00",
+    "price": "$40.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/BTSBTee1_133a9877-5917-435d-b61d-1daf0c18c072.webp?v=1781621487",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269562118344",
@@ -5435,13 +5561,13 @@ export const OFFICIAL = [
     "item": "Cry My Eyes Violet Tee",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/cry-my-eyes-violet-tee",
-    "price": "$39.15",
+    "price": "$45.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/CMEVTee1.webp?v=1781620943",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269562380488",
@@ -5449,13 +5575,13 @@ export const OFFICIAL = [
     "item": "The Fate of Ophelia Cropped Polo",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-fate-of-ophelia-cropped-polo",
-    "price": "$44.00",
+    "price": "$55.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/TFOShirt1.webp?v=1781621762",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269562642632",
@@ -5463,13 +5589,13 @@ export const OFFICIAL = [
     "item": "The Winding Road Leads to the Chateau Rugby",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-winding-road-leads-to-the-chateau-rugby",
-    "price": "$56.00",
+    "price": "$70.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/TWRLCShirt1.webp?v=1781620903",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269563461832",
@@ -5477,13 +5603,13 @@ export const OFFICIAL = [
     "item": "So Much for Summer Love Rugby",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/so-much-for-summer-love-rugby",
-    "price": "$65.25",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/SMSLShirt1.webp?v=1781620694",
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269566378184",
@@ -5519,13 +5645,13 @@ export const OFFICIAL = [
     "item": "1989 Seagull Mesh Coverup Dress",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/1989-seagull-mesh-coverup-dress",
-    "price": "$65.25",
+    "price": "$75.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1SMCDress1.webp?v=1781621414",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269590888648",
@@ -5533,13 +5659,13 @@ export const OFFICIAL = [
     "item": "Oh My, What A Marvelous Tune Button Down Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/oh-my-what-a-marvelous-tune-button-down-shirt",
-    "price": "$52.20",
+    "price": "$60.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/OMWAMTBDShirt1.webp?v=1781620831",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269591314632",
@@ -5547,13 +5673,13 @@ export const OFFICIAL = [
     "item": "Midnights Album Button Down Shirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/midnights-album-button-down-shirt",
-    "price": "$52.20",
+    "price": "$60.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/MABDShirt1.webp?v=1781621387",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269592559816",
@@ -5575,13 +5701,13 @@ export const OFFICIAL = [
     "item": "Debut Album Skirt",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/debut-album-skirt",
-    "price": "$56.55",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/DASkirt1.webp?v=1781621340",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269593215176",
@@ -5589,13 +5715,13 @@ export const OFFICIAL = [
     "item": "1989 Striped Seagull Hat",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/1989-striped-seagull-hat",
-    "price": "$32.00",
+    "price": "$40.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1SSHat1.webp?v=1781621300",
     "kind": "hat",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269593346248",
@@ -5645,13 +5771,13 @@ export const OFFICIAL = [
     "item": "Sitting There By the Water Beach Towel",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/sitting-there-by-the-water-beach-towel",
-    "price": "$47.85",
+    "price": "$55.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/STBWBeachTowel1.webp?v=1781621169",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269593641160",
@@ -5687,13 +5813,13 @@ export const OFFICIAL = [
     "item": "The Fate of Ophelia Pool Float",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-fate-of-ophelia-pool-float",
-    "price": "$43.50",
+    "price": "$50.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/TFOPFloat1.webp?v=1781621943",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269593837768",
@@ -5743,13 +5869,13 @@ export const OFFICIAL = [
     "item": "1989 Striped Bucket Bag",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/1989-striped-bucket-bag",
-    "price": "$56.55",
+    "price": "$65.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1SBBag1.webp?v=1781620794",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269594165448",
@@ -5758,12 +5884,12 @@ export const OFFICIAL = [
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/cruel-summer-throwback-belt-bag",
     "price": "$40.00",
-    "inStock": true,
+    "inStock": false,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/CSTBBag1.webp?v=1781620388",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-21T01:35:26.951Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269594198216",
@@ -5771,13 +5897,13 @@ export const OFFICIAL = [
     "item": "Oh My, What a Marvelous Tune Water Bottle",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/oh-my-what-a-marvelous-tune-water-bottle",
-    "price": "$34.80",
+    "price": "$40.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/OMWAMTWBottle1.webp?v=1781620302",
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269594263752",
@@ -5799,13 +5925,13 @@ export const OFFICIAL = [
     "item": "1989 Seagull Sandal",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/1989-seagull-sandal",
-    "price": "$32.00",
+    "price": "$40.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/1SSandal1.webp?v=1781620622",
     "kind": "shoes",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269594689736",
@@ -5841,13 +5967,13 @@ export const OFFICIAL = [
     "item": "The Sky is Opalite Choker Set",
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/the-sky-is-opalite-choker-set",
-    "price": "$28.00",
+    "price": "$35.00",
     "inStock": true,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/TSOCSet1.webp?v=1781620750",
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269595082952",
@@ -5856,12 +5982,12 @@ export const OFFICIAL = [
     "retailer": "store.taylorswift.com",
     "url": "https://store.taylorswift.com/products/reputation-multicolor-snake-ring",
     "price": "$0.00",
-    "inStock": true,
+    "inStock": false,
     "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/RMSRing1.webp?v=1781621009",
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8269595246792",
@@ -5973,7 +6099,7 @@ export const OFFICIAL = [
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8317865558216",
@@ -6043,7 +6169,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8317877354696",
@@ -6057,7 +6183,7 @@ export const OFFICIAL = [
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8317879091400",
@@ -6071,7 +6197,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8317880041672",
@@ -6085,7 +6211,7 @@ export const OFFICIAL = [
     "kind": "knitwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8317881843912",
@@ -6099,7 +6225,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318246191304",
@@ -6113,7 +6239,7 @@ export const OFFICIAL = [
     "kind": "knitwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318246289608",
@@ -6127,7 +6253,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318246387912",
@@ -6141,7 +6267,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318246584520",
@@ -6169,7 +6295,7 @@ export const OFFICIAL = [
     "kind": "collectible",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318247010504",
@@ -6183,7 +6309,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T23:59:31.647Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318250418376",
@@ -6197,7 +6323,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T23:59:31.647Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318251598024",
@@ -6253,7 +6379,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318369366216",
@@ -6281,7 +6407,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318369693896",
@@ -6309,7 +6435,7 @@ export const OFFICIAL = [
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318370185416",
@@ -6323,7 +6449,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318370316488",
@@ -6337,7 +6463,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318370349256",
@@ -6351,7 +6477,7 @@ export const OFFICIAL = [
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318370480328",
@@ -6365,7 +6491,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318370742472",
@@ -6393,7 +6519,7 @@ export const OFFICIAL = [
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318370873544",
@@ -6407,7 +6533,7 @@ export const OFFICIAL = [
     "kind": "jewelry",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318370939080",
@@ -6463,7 +6589,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318371332296",
@@ -6491,7 +6617,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318371594440",
@@ -6547,7 +6673,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8318372053192",
@@ -6561,7 +6687,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8319278547144",
@@ -6631,7 +6757,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8319710593224",
@@ -6645,7 +6771,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8319710855368",
@@ -6673,7 +6799,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8319710953672",
@@ -6687,7 +6813,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8319715311816",
@@ -6715,7 +6841,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8319715442888",
@@ -6743,7 +6869,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8319971721416",
@@ -6799,7 +6925,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8319972638920",
@@ -6827,7 +6953,7 @@ export const OFFICIAL = [
     "kind": "outerwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T23:59:31.647Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8320263389384",
@@ -6869,7 +6995,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8320746062024",
@@ -6883,7 +7009,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-08-30T14:21:23.757Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8322196537544",
@@ -6897,7 +7023,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T23:59:31.647Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8322197061832",
@@ -6925,7 +7051,7 @@ export const OFFICIAL = [
     "kind": "knitwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8322198733000",
@@ -6939,7 +7065,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8322199322824",
@@ -6953,7 +7079,7 @@ export const OFFICIAL = [
     "kind": "bottom",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8322199847112",
@@ -6981,7 +7107,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8322200338632",
@@ -6995,7 +7121,7 @@ export const OFFICIAL = [
     "kind": "knitwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8322200862920",
@@ -7009,7 +7135,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8322201485512",
@@ -7093,7 +7219,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8322204500168",
@@ -7107,7 +7233,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8322204893384",
@@ -7219,7 +7345,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8323480453320",
@@ -7247,7 +7373,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8323480879304",
@@ -7303,7 +7429,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8323481305288",
@@ -7415,7 +7541,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8323482779848",
@@ -7443,7 +7569,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8323483173064",
@@ -7457,7 +7583,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8323483238600",
@@ -7541,7 +7667,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8323484942536",
@@ -7569,7 +7695,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8323485434056",
@@ -7597,7 +7723,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8323485696200",
@@ -7611,7 +7737,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8323500245192",
@@ -7625,7 +7751,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8323945201864",
@@ -7667,7 +7793,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8323946086600",
@@ -8115,7 +8241,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T23:59:31.647Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8336058581192",
@@ -8185,7 +8311,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-10-06T01:21:06.994Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8344195399880",
@@ -8199,7 +8325,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-10-06T01:21:06.994Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8346225639624",
@@ -8255,7 +8381,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-10-10T00:05:55.086Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8346356842696",
@@ -8269,7 +8395,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-10-10T00:05:55.086Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8348189130952",
@@ -8283,7 +8409,7 @@ export const OFFICIAL = [
     "kind": "knitwear",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8348821684424",
@@ -8297,7 +8423,7 @@ export const OFFICIAL = [
     "kind": "other",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8349705896136",
@@ -8325,7 +8451,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8350698537160",
@@ -8339,7 +8465,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8350698733768",
@@ -8353,7 +8479,7 @@ export const OFFICIAL = [
     "kind": "top",
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-14T00:56:26.895Z",
-    "verifiedAt": "2026-11-29T17:00:29.261Z"
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   },
   {
     "sourceId": "8350710366408",
@@ -8368,6 +8494,20 @@ export const OFFICIAL = [
     "discoveredVia": "shopify-sync",
     "discoveredAt": "2026-11-18T02:29:30.532Z",
     "verifiedAt": "2026-11-18T17:20:01.355Z"
+  },
+  {
+    "sourceId": "8356902568136",
+    "brand": "Taylor Swift Official",
+    "item": "Fearless (Taylor’s Version) Red Vinyl",
+    "retailer": "store.taylorswift.com",
+    "url": "https://store.taylorswift.com/products/fearless-taylor-s-version-red-vinyl",
+    "price": "$39.99",
+    "inStock": true,
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0011/4651/9637/files/fearless_538d017d-faad-4616-85a2-279975027986.png?v=1795533855",
+    "kind": "other",
+    "discoveredVia": "shopify-sync",
+    "discoveredAt": "2026-11-30T01:59:38.078Z",
+    "verifiedAt": "2026-11-30T01:59:38.078Z"
   }
 ];
 
