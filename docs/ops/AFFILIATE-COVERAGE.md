@@ -24,6 +24,7 @@ The explanation column is required for every uncovered row. It reports only the 
 | "Patient Zero" Digital Download | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | "Patient Zero" Piano Version Digital Download | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Aquamarine Green Edition Deluxe CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| 1989 (Taylor's Version) Aquamarine Green Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Beige Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Blue Blanket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor’s Version) Blue Stripe Poplin Shorts | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -44,6 +45,7 @@ The explanation column is required for every uncovered row. It reports only the 
 | 1989 (Taylor's Version) Pink Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Pink Jogger Sweatpants | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Rose Garden Pink Edition Deluxe CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| 1989 (Taylor's Version) Rose Garden Pink Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor’s Version) Seagull Blue Stripe Poplin Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor’s Version) Seagull Boxy T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Seagull Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -52,6 +54,7 @@ The explanation column is required for every uncovered row. It reports only the 
 | 1989 (Taylor's Version) Seagull Puffer Jacket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Style Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Sunrise Boulevard Yellow Edition Deluxe CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| 1989 (Taylor's Version) Sunrise Boulevard Yellow Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Taupe Hat | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) White Picture Frame | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -160,6 +163,7 @@ The explanation column is required for every uncovered row. It reports only the 
 | Fearless (Taylor's Version) Dance In a Storm Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor's Version) Handbag | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor's Version) Head First, Fearless Journal | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Fearless (Taylor’s Version) Red Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor’s Version) Sweatpants | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor’s Version) Vault Glass Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor's Version) vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -324,6 +328,8 @@ The explanation column is required for every uncovered row. It reports only the 
 | Midnights: Blood Moon Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Jade Green Edition CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Jade Green Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Midnights: Lavender Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Midnights: Love Potion Purple Marbled Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Mahogany Edition CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Mahogany Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Moonstone Blue Edition CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -456,6 +462,7 @@ The explanation column is required for every uncovered row. It reports only the 
 | Sparking Up My Darkest Night Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) 13 Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) 3LP Orchid Marbled Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Speak Now (Taylor's Version) 3LP Violet Marbled Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) Bird Cage T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) Black Crewneck Sweatshirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) Black T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -658,6 +665,9 @@ The explanation column is required for every uncovered row. It reports only the 
 | The Tortured Poets Department Pin Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Print | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Ring | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department Special Edition Vinyl + Bonus Track “The Albatross” | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department Special Edition Vinyl + Bonus Track “The Black Dog” | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department Special Edition Vinyl + Bonus Track “The Bolter” | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department The Anthology T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Tumbler | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Vinyl + Bonus Track "The Manuscript" | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -725,9 +735,9 @@ The explanation column is required for every uncovered row. It reports only the 
 
 | status | count |
 | --- | ---: |
-| total | 711 |
+| total | 721 |
 | wrapped | 0 |
 | awin-apply | 7 |
 | pending-signup | 8 |
 | uncovered | 98 |
-| direct-by-policy | 598 |
+| direct-by-policy | 608 |
