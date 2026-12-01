@@ -5,7 +5,7 @@
   "lane": "merch",
   "createdAt": "2026-11-30T02:00:19.199Z",
   "deadline": "2026-12-03T02:00:19.199Z",
-  "status": "open",
+  "status": "declined",
   "facts": {
     "name": "1989 (Taylor's Version) Aquamarine Green Edition Vinyl",
     "price": "31.89",
@@ -23,5 +23,6 @@
   "links": {
     "pr": null,
     "issue": null
-  }
+  },
+  "declinedReason": "Fails the timely floor (scored 2 of 5, needs 4): an in-stock $31.89 catalogue vinyl variant with no drop window, sale or limit reads the same next month, so it has no claim on a calendar slot."
 }
