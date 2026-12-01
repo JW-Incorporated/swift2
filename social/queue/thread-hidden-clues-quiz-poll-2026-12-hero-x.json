@@ -1,0 +1,45 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaSource": "https://s.abcnews.com/images/GMA/taylor-swift-ama-mo_hpEmbed_20191124-220255_3x2_992.jpg?w=992",
+  "altText": [
+    "Taylor Swift: Artist of the Decade, and a record 29 AMA wins"
+  ],
+  "photoId": "site-lover-4149e7b8ba",
+  "media": [
+    "/social/library/photos/site-lover-4149e7b8ba.jpg"
+  ],
+  "scheduledAt": "2026-12-01T22:00:00Z",
+  "campaign": "thread:hidden-clues:quiz-poll:2026-12-hero",
+  "body": "my favorite feeling as a Swiftie is clocking a clue BEFORE it pays off 🏹\n\nquiz: in the You Need to Calm Down video, Hayley Kiyoko fires an arrow into a target. what number does it hit, and which Lover song did it point to?\n\nanswer's in Decode: https://www.longlivets.com/?lens=hidden-clues&utm_source=x&utm_medium=social&utm_campaign=thread",
+  "why": "Calendar beat 12-01 22:00Z, December Decode thread hero, angle quiz-poll. No spill: the MFA pair posted 2026-11-30T23:21Z, so 12-01 is free. Both answers are confirmed clues in supabase/seed/lenses/clue-pairs.mjs: X = clue-hayley-kiyoko-arrow-five (YNTCD video, June 2019, target marked 5, paid off as \"The Archer\", Lover track 5; Time + Teen Vogue). IG = clue-seven-palm-trees (Feb 2019 Instagram post, seven trees = TS7, i.e. Lover; EW + Time). Counts 42/24/18 from the pre-computed lens stats. Halves ask different questions. X written first. No experiment (12-01 not arm-eligible). Photo: pre-computed pick wikimedia-3214601 failed the same-picture check (#5990), swapped for the next never-used lover photo site-lover-4149e7b8ba, viewed: Taylor performing at the 2019 AMAs in the Lover era, the same era both quiz answers live in. Uncredited, so no credit line.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the first-person thrill of catching a clue early, then asks one concrete, checkable question (the arrow, the number, the song) whose answer sits in the Decode lens. The Lover-era 2019 AMAs photo puts Taylor in the exact era both answers come from.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-01T00:04:21.441Z",
+    "pr": 7249,
+    "message": "social-tree-approve run 46541981503",
+    "contentHash": "sha256:bc5dd8f530316fa1387ac8e15ef3f3ea6ae1f5347a4ef79554e392ce6d2ca277",
+    "mediaDigest": "sha256:16b4dc358fba8bda55bdf86a67de192b24446a0523c2d33fa584baba85e8ea34",
+    "sig": "hmac-sha256:5a43f0e31a74c3cddda4a226264f11c5a5db237633eb4b1ea5c843f54c52802f"
+  }
+}
