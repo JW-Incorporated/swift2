@@ -20,6 +20,40 @@ describe('photo ledger', () => {
     expect(ledger.used.get('c-lover-1')).toEqual([{ kind: 'open-pr', ref: 'PR #1' }]);
   });
 
+  // Issue #7251 — the pre-compute offered wikimedia-3214601 on 11-30 and again
+  // on 12-01 because "never used" was decided from the entry's OWN id, while the
+  // picture had already shipped under debut-live-2007-4. check-drafts' perceptual
+  // same-picture check (#5990) rejected it both times, costing a re-pick per run.
+  describe('a second copy of one photograph (duplicateOf)', () => {
+    const DUP_LIB = [...LIB, { ...photo('a-red-1-recompressed', ['red', 'eras-tour']), duplicateOf: 'a-red-1' }];
+
+    it('is never offered once the picture has shipped under its original id', () => {
+      const ledger = buildPhotoLedger(DUP_LIB, { posted: [entry('p', item('x', 'a-red-1', 'c1'))] });
+      const ids = ledger.eligible.map((e: { id: string }) => e.id);
+      expect(ids).not.toContain('a-red-1-recompressed');
+      expect(ids).not.toContain('a-red-1');
+      expect(assignBeatPhotos([{ date: 'd1' }, { date: 'd2' }, { date: 'd3' }], ledger).map((o: { photo: { photoId: string } | null }) => o.photo?.photoId))
+        .not.toContain('a-red-1-recompressed');
+      // The reverse binding too: posting the copy retires the original.
+      expect(buildPhotoLedger(DUP_LIB, { posted: [entry('p', item('x', 'a-red-1-recompressed', 'c1'))] }).eligible.map((e: { id: string }) => e.id))
+        .not.toContain('a-red-1');
+    });
+
+    it('never fills a second beat alongside its original, and is not counted as another photo', () => {
+      const ledger = buildPhotoLedger(DUP_LIB);
+      expect(ledger.total).toBe(LIB.length);
+      const ids = assignBeatPhotos([{ date: 'd1' }, { date: 'd2' }, { date: 'd3' }, { date: 'd4' }, { date: 'd5' }], ledger)
+        .map((o: { photo: { photoId: string } | null }) => o.photo?.photoId);
+      expect(ids.filter((id: string | undefined) => id === 'a-red-1' || id === 'a-red-1-recompressed')).toHaveLength(1);
+      expect(new Set(ids).size).toBe(ids.length);
+    });
+
+    it('is not offered as an era\'s next pick when its original already went to a beat', () => {
+      const ledger = buildPhotoLedger(DUP_LIB);
+      expect(eraAvailability(DUP_LIB, ledger, ['a-red-1']).red).toMatchObject({ total: 2, next: { photoId: 'a-red-2' } });
+    });
+  });
+
   it('identifies a used photo by its media path when photoId is absent', () => {
     expect(photoIdOf({ media: ['/social/library/photos/a-red-2.jpg'] }, LIB)).toBe('a-red-2');
     expect(photoIdOf({}, LIB)).toBeNull();

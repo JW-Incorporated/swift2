@@ -10,7 +10,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { contentHash } from './lib/queue.mjs';
-import { readActiveLessonIds, validateDir, validateLedgersDisjoint, validatePhotoLibrary } from './validate-queue.mjs';
+import { readActiveLessonIds, unlinkedDuplicateFindings, validateDir, validateLedgersDisjoint, validatePhotoLibrary } from './validate-queue.mjs';
 
 const validCritique = {
   v: 1,
@@ -112,6 +112,43 @@ describe('validatePhotoLibrary', () => {
     const bad = validatePhotoLibrary([{ ...photos[0], source: 'not-a-url' }]);
     expect(bad).toEqual([`${photos[0].id}: source must be an http(s) URL`]);
     expect(validatePhotoLibrary({} as never)).not.toEqual([]);
+  });
+});
+
+// Issue #7251 — the importers dedupe on `sha256`, so the same Wikimedia file
+// re-imported recompressed (wikimedia-3214601 vs the posted debut-live-2007-4)
+// entered the library as a second, "never-used" photo and the pre-compute
+// re-offered it every run until check-drafts rejected it. This is the invariant
+// that keeps the next one from getting in: the library auto-merges from the
+// photo-sourcing bot, so CI is its only reviewer.
+describe('unlinkedDuplicateFindings', () => {
+  const photo = (id: string, source: string, extra: Record<string, unknown> = {}) => ({
+    id, mediaPath: `/social/library/photos/${id}.jpg`, credit: 'Someone (CC BY 2.0)', source, alt: `alt ${id}`, ...extra,
+  });
+  const SRC = 'https://commons.wikimedia.org/wiki/File:One.jpg';
+
+  it('names two shippable entries that cite one source file without a link, and tells the bot what to add', () => {
+    const [finding, ...rest] = unlinkedDuplicateFindings([photo('original', SRC), photo('recompressed-copy', SRC)]);
+    expect(rest).toEqual([]);
+    expect(finding).toContain('recompressed-copy');
+    expect(finding).toContain('"duplicateOf": "original"');
+  });
+
+  it('accepts the pair once either link collapses them to one photograph', () => {
+    expect(unlinkedDuplicateFindings([photo('original', SRC), photo('copy', SRC, { duplicateOf: 'original' })])).toEqual([]);
+    expect(unlinkedDuplicateFindings([photo('original', SRC), photo('original-ig45', SRC, { variantOf: 'original' })])).toEqual([]);
+  });
+
+  it('refuses a duplicateOf chain, which canonicalPhotoId resolves only one level', () => {
+    const findings = unlinkedDuplicateFindings([
+      photo('original', SRC), photo('copy', SRC, { duplicateOf: 'original' }), photo('copy-of-copy', SRC, { duplicateOf: 'copy' }),
+    ]);
+    expect(findings.some((f) => f.includes('copy-of-copy') && f.includes('itself a duplicate'))).toBe(true);
+  });
+
+  it('exempts the official-video stills: many genuinely different frames share one watch?v= URL (#7111)', () => {
+    const frame = (n: number) => photo(`official-video-abc-maxres${n}`, 'https://www.youtube.com/watch?v=abc', { credit: 'Taylor Swift (official video)' });
+    expect(unlinkedDuplicateFindings([frame(1), frame(2), frame(3)])).toEqual([]);
   });
 });
 

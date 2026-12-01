@@ -6558,6 +6558,7 @@
     {
       "id": "wikimedia-135977642",
       "mediaPath": "/social/library/photos/wikimedia-135977642.jpg",
+      "duplicateOf": "folklore-inglewood-2023",
       "credit": "Paolo V (CC BY 2.0), via Wikimedia Commons",
       "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_(53109914795).jpg",
       "alt": "American singer-songwriter Taylor Swift on the Eras Tour concert at Sofi Stadium in Inglewood, CA, Aug 9 2023",
@@ -8051,6 +8052,7 @@
     {
       "id": "wikimedia-3214601",
       "mediaPath": "/social/library/photos/wikimedia-3214601.jpg",
+      "duplicateOf": "debut-live-2007-4",
       "credit": "minds-eye (CC BY-SA 2.0), via Wikimedia Commons",
       "source": "https://commons.wikimedia.org/wiki/File:Swift,_Taylor_(2007).jpg",
       "alt": "American musician Taylor Swift performing live.",

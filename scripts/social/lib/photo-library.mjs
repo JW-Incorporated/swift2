@@ -3,8 +3,26 @@
 // never made ineligible: a finite library must still be able to serve a valid
 // paired campaign after every entry has appeared.
 
-/** A variant (make-ig-variants.mjs) and its original are one photograph: both resolve to the original's id. */
-export const canonicalPhotoId = (entry) => (typeof entry?.variantOf === 'string' && entry.variantOf.trim() ? entry.variantOf.trim() : entry?.id);
+const linkedPhotoId = (value) => (typeof value === 'string' && value.trim() ? value.trim() : null);
+
+/**
+ * The id of the PHOTOGRAPH an entry depicts — its own id, unless the entry is
+ * an Instagram-ready padded copy of another (`variantOf`) or a second copy of a
+ * picture the library already holds under a different id (`duplicateOf`).
+ *
+ * `duplicateOf` exists because the importers dedupe on `sha256`, which a
+ * re-import recompressed at another size slips straight past: `wikimedia-3214601`
+ * and `debut-live-2007-4` are one Wikimedia file at one size and 57KB vs 225KB,
+ * so the ledger called the second one never-used and re-offered it every run
+ * until check-drafts' perceptual same-picture check (#5990) rejected it (#7251).
+ * Collapsing it here makes the whole L001 machinery — the pre-compute ledger,
+ * `samePhotoPaths`, per-photo history — treat the pair as the one photograph it is.
+ *
+ * `duplicateOf` is resolved before `variantOf` so a variant of a duplicate still
+ * lands on the one original; both must name a non-duplicate entry, which
+ * `validatePhotoLibrary` enforces across the library.
+ */
+export const canonicalPhotoId = (entry) => linkedPhotoId(entry?.duplicateOf) ?? linkedPhotoId(entry?.variantOf) ?? entry?.id;
 
 /**
  * True when a credit names no photographer: absent, null, blank, "unknown" or
@@ -105,6 +123,10 @@ export function validatePhotoEntry(entry) {
   // `variantOf` (Bots v2 W10): an Instagram-ready padded copy of another entry (make-ig-variants.mjs).
   if (entry.variantOf !== undefined && (typeof entry.variantOf !== 'string' || entry.variantOf.trim() === '' || entry.variantOf === entry.id)) {
     findings.push('variantOf, if present, must be the id of a different library entry');
+  }
+  // `duplicateOf` (#7251): this entry is the same photograph as another entry, under a second id.
+  if (entry.duplicateOf !== undefined && (typeof entry.duplicateOf !== 'string' || entry.duplicateOf.trim() === '' || entry.duplicateOf === entry.id)) {
+    findings.push('duplicateOf, if present, must be the id of a different library entry');
   }
   return findings;
 }

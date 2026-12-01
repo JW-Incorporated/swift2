@@ -24,7 +24,7 @@ import { validatePhotoInventoryBinding, validateQueueItem } from './lib/queue-sc
 import { approvalStatus } from './lib/queue.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { parseLessons } from './lib/lessons.mjs';
-import { validatePhotoEntry } from './lib/photo-library.mjs';
+import { canonicalPhotoId, isUnshippablePhotoEntry, validatePhotoEntry } from './lib/photo-library.mjs';
 import { readLedger, validateLedgerEntries } from './lib/image-ledger.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -63,7 +63,44 @@ export function validatePhotoLibrary(photos) {
       findings.push(`bytes ${photo.bytes} is over the ${MAX_LIBRARY_PHOTO_BYTES}-byte (1.5MB) library photo cap — normalize/downscale before import`);
     }
     return findings.map((finding) => `${photo?.id ?? `#${i}`}: ${finding}`);
-  });
+  }).concat(unlinkedDuplicateFindings(photos));
+}
+
+/**
+ * Two shippable entries citing the SAME `source` file are the same photograph,
+ * so one of them must carry `duplicateOf` (or `variantOf`) — otherwise the
+ * pre-compute ledger counts the second as never-used and re-offers it every run
+ * until check-drafts' perceptual same-picture check (#5990) rejects it (#7251).
+ *
+ * The importers dedupe on `sha256`, which a copy recompressed or cropped at
+ * another size slips past, so this cross-entry invariant is CI's only chance to
+ * catch the next one: the library auto-merges from the photo-sourcing bot.
+ * Unshippable entries are exempt — the official-video stills are many genuinely
+ * different frames of one `watch?v=` URL, and no draft can ship them anyway (#7111).
+ * A `duplicateOf` chain is refused too, because `canonicalPhotoId` resolves one level.
+ */
+export function unlinkedDuplicateFindings(photos) {
+  const shippable = photos.filter((photo) => photo?.id && photo.source && !isUnshippablePhotoEntry(photo));
+  const byId = new Map(shippable.map((photo) => [photo.id, photo]));
+  const findings = [];
+  const bySource = new Map();
+  for (const photo of shippable) {
+    const key = String(photo.source).trim();
+    if (!bySource.has(key)) bySource.set(key, []);
+    bySource.get(key).push(photo);
+    const target = photo.duplicateOf && byId.get(photo.duplicateOf.trim());
+    if (target?.duplicateOf) findings.push(`${photo.id}: duplicateOf points at ${target.id}, which is itself a duplicate — point it at the original instead`);
+  }
+  for (const [source, group] of bySource) {
+    const roots = [...new Set(group.map((photo) => canonicalPhotoId(photo)))];
+    if (roots.length < 2) continue;
+    findings.push(
+      `${roots.slice(1).join(', ')}: the same source file as ${roots[0]} (${source}) but not linked to it — ` +
+        'the same picture must never be offered twice (#7251). Add `"duplicateOf": "' + roots[0] + '"` to the redundant entry, ' +
+        'or correct its `source` if it really is a different file.',
+    );
+  }
+  return findings;
 }
 
 /** Reads `<root>/social/lessons.md` and returns its active rule ids —

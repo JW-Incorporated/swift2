@@ -60,7 +60,9 @@ export function buildPhotoLedger(library, { posted = [], queue = [], openDrafts 
   // An original outside the IG window whose variant is drawable is not blocked — the variant stands in for it.
   const hasDrawableVariant = (entry) => eligible.some((e) => e.variantOf === entry.id);
   const igBlockedUnused = unused.filter((entry) => !eligible.includes(entry) && !hasDrawableVariant(entry)).length;
-  return { used, eligible, total: valid.filter((entry) => !entry.variantOf).length, igBlockedUnused, byId: new Map(library.map((entry) => [entry.id, entry])) };
+  // One count per PHOTOGRAPH: an IG-ready variant and a `duplicateOf` second copy are not extra photos (#7251).
+  const distinct = valid.filter((entry) => canonicalPhotoId(entry) === entry.id);
+  return { used, eligible, total: distinct.length, igBlockedUnused, byId: new Map(library.map((entry) => [entry.id, entry])) };
 }
 
 const toPick = (entry, byId) => ({
@@ -94,13 +96,15 @@ function rankForBeat(entries, hintId) {
  * reports it rather than repeating a tile.
  */
 export function assignBeatPhotos(beats, ledger) {
+  // Keyed by PHOTOGRAPH, not entry id, so two entries of one picture (an
+  // IG-ready variant, or a `duplicateOf` second copy) never fill two beats (#7251).
   const taken = new Set();
   return beats.map((beat) => {
-    const pool = ledger.eligible.filter((entry) => !taken.has(entry.id));
+    const pool = ledger.eligible.filter((entry) => !taken.has(canonicalPhotoId(entry)));
     // A hint naming an out-of-window original applies to its IG-ready variant (the original is never drawable).
     const hintId = beat.hintId ? (pool.find((entry) => entry.id === beat.hintId || entry.variantOf === beat.hintId)?.id ?? beat.hintId) : undefined;
     const [best] = rankForBeat(pool, hintId);
-    if (best) taken.add(best.id);
+    if (best) taken.add(canonicalPhotoId(best));
     return { date: beat.date, photo: best ? toPick(best, ledger.byId) : null, ...(hintId && best?.id === hintId ? { fromCalendar: true } : {}) };
   });
 }
@@ -120,10 +124,12 @@ export function assignBeatPhotos(beats, ledger) {
 export function eraAvailability(library, ledger, assignedIds = []) {
   const eras = new Map();
   for (const entry of library) for (const tag of eraTagsOf(entry)) eras.set(tag, true);
+  // By photograph: a duplicate of a photo already handed to a beat is not a free pick either (#7251).
+  const assignedPhotos = new Set(assignedIds.map((id) => canonicalPhotoId(ledger.byId?.get(id)) ?? id));
   const out = {};
   for (const tag of [...eras.keys()].sort()) {
-    const all = library.filter((entry) => !entry.variantOf && !isUnshippablePhotoEntry(entry) && eraTagsOf(entry).includes(tag));
-    const free = ledger.eligible.filter((entry) => eraTagsOf(entry).includes(tag) && !assignedIds.includes(entry.id));
+    const all = library.filter((entry) => canonicalPhotoId(entry) === entry.id && !isUnshippablePhotoEntry(entry) && eraTagsOf(entry).includes(tag));
+    const free = ledger.eligible.filter((entry) => eraTagsOf(entry).includes(tag) && !assignedPhotos.has(canonicalPhotoId(entry)));
     const [next] = rankForBeat(free);
     out[tag] = { total: all.length, unused: free.length, exhausted: free.length === 0, next: next ? toPick(next, ledger.byId) : null };
   }
