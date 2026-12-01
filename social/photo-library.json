@@ -3312,6 +3312,20 @@
       "sha256": "c7164d25343e5424c02cefb373638d0067ffbda4ad1a43bba948384cfacb9d77"
     },
     {
+      "id": "press-24889fcea7dd",
+      "mediaPath": "/social/library/photos/press-24889fcea7dd.jpg",
+      "source": "https://www.cinemablend.com/streaming-news/the-incredible-amount-taylor-swift-gonna-owe-new-york-new-taxes",
+      "alt": "Taylor Swift in the news: The Incredible Amount Taylor Swift Is Gonna Owe Thanks To New York’s New Taxes",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via CinemaBlend",
+      "width": 2000,
+      "height": 1125,
+      "bytes": 116994,
+      "sha256": "88e9c3fd278f33fa600522ab6be82b33c4971d6eb89f64651b9250c8cebeeb8e"
+    },
+    {
       "id": "press-2aed23b54ae7",
       "mediaPath": "/social/library/photos/press-2aed23b54ae7.jpg",
       "source": "https://www.cinemablend.com/streaming-news/swifties-known-wild-theories-buying-into-taylor-swift-debut",
@@ -3828,6 +3842,20 @@
       "height": 630,
       "bytes": 105816,
       "sha256": "19195f97271a300d27ab77ff0cba163dcfb1855d512e01b706223bcedf9a0ee2"
+    },
+    {
+      "id": "press-e56243a3fc62",
+      "mediaPath": "/social/library/photos/press-e56243a3fc62.jpg",
+      "source": "https://www.usmagazine.com/shopping/news/taylor-swift-charlotte-tilbury-setting-powder-sale/",
+      "alt": "Taylor Swift in the news: Taylor Swift’s Stage-Proof Setting Powder Is on Sale on Amazon",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via Us Weekly",
+      "width": 1200,
+      "height": 678,
+      "bytes": 65484,
+      "sha256": "624bdf28091a3e7406ec673c94c9fd95e6b2be9a58a1765982c1e691f9514e4e"
     },
     {
       "id": "press-f2a339aeeea0",

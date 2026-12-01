@@ -4339,6 +4339,36 @@
       "sha256": "da9ac810758d0c1ecf5b9f19be9ba46ed17daedea534187256804245e5192c26",
       "reason": "Wide stage shot; many dancers, subject small, dark, foreground obstructions",
       "date": "2026-11-30"
+    },
+    {
+      "id": "press-a0e75b306e3f",
+      "sha256": "a12316c5018b4b6cad4cbd39e4d70ec276029f6c6dc6b3c081da5c2ff29db08a",
+      "reason": "Collage of three people plus jewelry product shots; not a single subject",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "press-c2a3f0d07895",
+      "sha256": "bb57d006c265b376a728cb765dba496320ecf392b3cc125b0da2cd4f4808ffb6",
+      "reason": "Collage of woman plus building photo; other people present; not single subject",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "press-554a84f65470",
+      "sha256": "21384443f470927219593a79ceeddae671e2c5c0da8465bbdb175f5f0b9c2f17",
+      "reason": "Side-by-side two-photo collage, not a single-subject photo",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "press-0b158a38ada4",
+      "sha256": "c95912390e89415937553f00a8b81af9d01e7d765e1bed7a24a457c6dc99e9b6",
+      "reason": "Two-person collage of two women; network logos visible; not a single subject",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "press-0acace7d3e3b",
+      "sha256": "4b6d668db76481a90f35d04eae8dd72c5614aaf2ac4ceb82eaeb3045cb67e243",
+      "reason": "Wide stage panorama, band of several small figures, no single prominent subject",
+      "date": "2026-12-01"
     }
   ]
 }
