@@ -309,4 +309,41 @@ describe('Current-tier row mappers', () => {
     expect(doc.tier).toBe('current');
     expect(doc.kind).toBe('current_item');
   });
+
+  it('decodes a stored &#038; image URL and normalises source labels at the map', () => {
+    const item = mapCurrentItem({
+      id: 'ci-live',
+      story_id: null,
+      observed_on: '2026-12-02',
+      era_id: 'life-of-a-showgirl',
+      category: 'award',
+      tags: [],
+      headline: 'h',
+      summary: 's',
+      detail: 'd',
+      status: 'reported',
+      confidence: 'reputable_reporting',
+      source_tier: 'established',
+      sources: [
+        { name: '', url: 'https://www.rollingstone.com/a', tier: 'established' },
+        { name: 'Deadline — Taylor Swift tag', url: 'https://deadline.com/b', tier: 'established' },
+        { name: 'BBC News — Taylor Swift topic', url: 'https://www.bbc.co.uk/c', tier: 'established' },
+      ],
+      location_level: null,
+      image_url: 'https://variety.com/i.jpg?w=1000&#038;h=563&#038;crop=1',
+      social_post: null,
+      symbols: [],
+      entities: [],
+      heat: 1,
+      promoted_to: null,
+      last_checked_on: '2026-12-02',
+      expires_at: '2027-03-01T00:00:00.000Z',
+      updated_at: '2026-12-02T00:00:00.000Z',
+      redline_ok: true,
+      countdown_target_at: null,
+      countdown_resolved_at: null,
+    });
+    expect(item.imageUrl).toBe('https://variety.com/i.jpg?w=1000&h=563&crop=1');
+    expect(item.sources.map((s) => s.name)).toEqual(['Rolling Stone', 'Deadline', 'BBC News']);
+  });
 });

@@ -24,6 +24,7 @@ export function judgeInputFor(row, { legacy = false } = {}) {
   const attributions = [...new Set(row.facts.map((f) => f.attribution.trim()).filter(Boolean))];
   return {
     observedOn: row.observedOn,
+    ...(row.headline ? { headline: row.headline } : {}),
     lead: row.lead,
     body: bodyText(row),
     facts: row.facts.map((f) => `[${f.id}] ${f.claim} (${f.attribution}, ${f.confidence})`),

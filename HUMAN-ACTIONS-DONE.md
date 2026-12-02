@@ -5,6 +5,8 @@
 
 - #155 · 2026-12-02 · done · Give the ops-fixer a turn budget it can finish in — "auto-closed: issue-closed 7217 passed 2026-12-02" · by auto-close
 - #154 · 2026-11-29 · done · Give SOCIAL_POSTER_PAT "Issues: Read and write" on swift2 — "auto-closed: workflow-green routine-marjorie-ops.yml passed 2026-11-29" · by auto-close
+- #133 · 2026-12-02 · skip · #5537 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=5537 -->
+- #123 · 2026-12-02 · skip · #5508 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=5508 -->
 - #147 · 2026-10-31 · done · routine-ops-fix hits its 80-turn cap and leaves issues ops-fix:stuck — "auto-closed: issue-closed 6350 passed 2026-10-31" · by auto-close
 - #143 · 2026-10-22 · done · Status page frozen 15 days — your monitoring is stale — "auto-closed: issue-closed 6151 passed 2026-10-22" · by auto-close
 - #142 · 2026-10-22 · done · alert-router.mjs missing a row for the news-pipeline-holding watchdog alert — "auto-closed: issue-closed 6182 passed 2026-10-22" · by auto-close

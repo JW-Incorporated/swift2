@@ -200,6 +200,7 @@ intentional cap overage.
 | Workflow | Trigger | Mutates production | Safety |
 |---|---|---|---|
 | [`tidewatch-retract.yml`](../.github/workflows/tidewatch-retract.yml) | **MANUAL** — story id, plan by default | apply hides the story card, kills its pending events, and records the decision | apply requires `RETRACT-<story_id>`; correction targets come only from instant deliveries and enqueue is separately default-off behind owner-only `TIDEWATCH_CORRECTIONS_LIVE` |
+| [`correct-current-item.yml`](../.github/workflows/correct-current-item.yml) | **MANUAL** — item id + new headline, plan by default | apply snapshots the old copy (`manual_correction`), updates `current_item.headline` and the mirrored `knowledge_doc` title | main only; headline must pass the redline screen and the 140-character cap; inputs reach the script only through `env:` |
 
 ### Security and standing reminders (3)
 
