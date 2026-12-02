@@ -516,6 +516,7 @@ device-identity schema — `platform='web'` devices reuse the entire Phase
 | `apps/worker/src/sources/relevance.ts` | Per-source required-mention filter; keeps shared label feeds Taylor-only in fast and normal cycles; `mentionScope: "title"` for the YouTube channel sources |
 | `apps/worker/src/sources/relevance.test.ts` | Label-feed Taylor mention and unfiltered official-channel coverage |
 | `apps/worker/src/pipeline/run-cycle.ts`, `ingest-stage.ts` | News-cycle orchestration with the bounded ingest stage split out; primary selection behavior is unchanged |
+| `apps/worker/src/pipeline/cluster-log.ts`, `cluster-log.test.ts` | Observe-only log lines for the cluster stage: why an item formed a new story (closest candidate, per-signal numbers) and the per-cycle split (#7328) |
 | `apps/worker/src/pipeline/story-sources.ts`, `story-sources.test.ts` | Single story-source identity plan: article and host normalization, best tier/URL choice, display labels, and distinct-article/outlet verification |
 | `apps/worker/src/pipeline/story-source-reopen.ts` | Re-opens a floor-held story (extracted, no current_item row) once its sources newly clear the tier floor; only with NEWS_WRITER_V2=on |
 | `apps/worker/src/extract/hold-log.ts` | One greppable cycle-log line per hold or LLM skip |
