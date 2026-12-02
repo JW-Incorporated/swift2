@@ -203,8 +203,12 @@ export async function postToX(item, creds, mediaBaseUrl) {
   return createTweet(payload, creds);
 }
 
-/** The tweet-create call itself, shared with the video path (lib/platforms-video.mjs). */
-export async function createTweet(payload, creds) {
+/**
+ * The tweet-create call itself, shared with the video path
+ * (lib/platforms-video.mjs), which alone passes `inspect` to read the answer
+ * more strictly. No image caller passes it.
+ */
+export async function createTweet(payload, creds, inspect) {
   const header = oauth1Header({
     method: 'POST',
     url: X_TWEET_URL,
@@ -221,6 +225,7 @@ export async function createTweet(payload, creds) {
     'X tweet create',
   );
   const { json: body, text } = await parseResponse(res);
+  inspect?.(res, text, body?.data?.id);
   if (!res.ok) throw new Error(`X post failed (${res.status}): ${text}`);
   if (!body?.data?.id) throw new Error(`X post returned ${res.status} with no data.id: ${text}`);
   return { id: body.data.id, url: `https://x.com/longlivetscom/status/${body.data.id}` };
@@ -315,14 +320,16 @@ async function createImageContainer(base, accessToken, imageUrl, caption, isCaro
 
 /** The actual publish moment for Instagram — wrapped in publishFetch (see its
  * docstring): a transport failure here means we don't know if the post went
- * live. */
-export async function publishContainer(base, accessToken, creationId) {
+ * live. `inspect` is the video path's stricter reading of the answer (see
+ * createTweet); no image caller passes it. */
+export async function publishContainer(base, accessToken, creationId, inspect) {
   const res = await publishFetch(
     `${base}/media_publish`,
     { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ creation_id: creationId, access_token: accessToken }) },
     'Instagram media_publish',
   );
   const { json: body, text } = await parseResponse(res);
+  inspect?.(res, text, body.id);
   if (!res.ok) throw new Error(`Instagram publish failed: ${text}`);
   if (!body.id) throw new Error(`Instagram publish returned ${res.status} with no id: ${text}`);
   return { id: body.id, url: `https://www.instagram.com/longlivetscom/` };

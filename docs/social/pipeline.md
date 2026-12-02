@@ -110,14 +110,21 @@ failure (one attempt per run, three attempts). If the video still fails on the
 third attempt, that same attempt posts the poster still as a photo instead, so
 a video problem never costs the day's post; the record carries
 `fallback: "poster"` and the platform's error as `fallbackReason`, and the run
-report says so with a warning. This covers every failure where the platform
-answered or nothing was published yet: container creation, Meta's processing
-(error or timeout), X's INIT/APPEND/FINALIZE/processing, and a publish call
-the platform rejected with a response. The one exception is unchanged from
-images: a **transport** failure on the final publish call (`media_publish`,
-tweet create) is `ambiguous` — the post may be live — so it goes straight to
-`social/failed/` and is never retried and never followed by a poster. If the
-poster itself fails, the item goes to `social/failed/` with both errors.
+report says so with a warning. If the poster itself fails, the item goes to
+`social/failed/` with both errors.
+
+| What fails for a video | What happens |
+|---|---|
+| Anything before the final publish call: container creation, Meta's processing (error or timeout), X's download/INIT/APPEND/FINALIZE/STATUS/processing | Retried; the poster on the third attempt |
+| The final publish call (`media_publish`, tweet create) answers **4xx with a parsed JSON error** — a definite "no" | Retried; the poster on the third attempt |
+| The final publish call fails in **transport**, answers **5xx**, answers with an **empty or unparseable body** on any status, or answers 2xx with **no post id** | `ambiguous`: straight to `social/failed/`, never retried, never followed by a poster |
+
+The last row is stricter than the image path on purpose. A retried image
+re-sends the same post, but a video's fallback is a *different* post, so a
+poster on top of a Reel or tweet that did go live would be a double post. For
+an image item only the transport failure is `ambiguous`, as before; the
+video-only reading lives in `definiteAnswerOrAmbiguous`
+(`scripts/social/lib/platforms-video.mjs`).
 
 *What is signed.* A `tree-auto` stamp's media digest covers the video file and
 then the poster, so the fallback picture is content the approver signed;

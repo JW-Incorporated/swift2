@@ -20,6 +20,7 @@ const X_TWEETS = 'https://api.twitter.com/2/tweets';
 function jsonResponse(status: number, body: unknown) {
   return { ok: status >= 200 && status < 300, status, text: async () => JSON.stringify(body), json: async () => body };
 }
+const textResponse = (status: number, text: string) => ({ ok: status >= 200 && status < 300, status, text: async () => text });
 const bytesResponse = (bytes: Uint8Array) => ({ ok: true, status: 200, arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) });
 const noWait = { sleep: async () => {} };
 
@@ -110,6 +111,25 @@ describe('postVideoToInstagram — Reels', () => {
     const err = await postVideoToInstagram(item, igCreds, SITE, noWait).catch((e) => e);
     expect(err.ambiguous).toBe(true);
     expect(err.message).toMatch(/Instagram media_publish: transport failure/);
+  });
+
+  it.each([
+    ['503 with a JSON error', jsonResponse(503, { error: { message: 'Service temporarily unavailable' } })],
+    ['502 with an HTML page', textResponse(502, '<html>Bad Gateway</html>')],
+    ['400 with an empty body', textResponse(400, '')],
+    ['200 with no id', jsonResponse(200, { success: true })],
+  ])('media_publish answering %s is AMBIGUOUS for a Reel', async (_name, publish) => {
+    stub(igRoute({ publish }));
+    const err = await postVideoToInstagram(item, igCreds, SITE, noWait).catch((e) => e);
+    expect(err.ambiguous).toBe(true);
+    expect(err.message).toMatch(/Instagram media_publish for a Reel answered \d{3} .*the video may be live/);
+  });
+
+  it('media_publish answering a 4xx with a parsed error is a definite rejection: retryable, not ambiguous', async () => {
+    stub(igRoute({ publish: jsonResponse(400, { error: { message: 'Media ID is not available', code: 9007 } }) }));
+    const err = await postVideoToInstagram(item, igCreds, SITE, noWait).catch((e) => e);
+    expect(err.ambiguous).toBeUndefined();
+    expect(err.message).toBe('Instagram publish failed: {"error":{"message":"Media ID is not available","code":9007}}');
   });
 
   it('refuses an item that is not exactly one library video', async () => {
@@ -213,6 +233,25 @@ describe('postVideoToX — chunked upload', () => {
     const err = await postVideoToX(item, xCreds, SITE, noWait).catch((e) => e);
     expect(err.ambiguous).toBe(true);
     expect(err.message).toMatch(/X tweet create: transport failure/);
+  });
+
+  it.each([
+    ['500 with a JSON error', jsonResponse(500, { title: 'Internal Server Error' })],
+    ['503 with an HTML page', textResponse(503, '<html>Service Unavailable</html>')],
+    ['403 with an empty body', textResponse(403, '')],
+    ['201 with no data.id', jsonResponse(201, { data: {} })],
+  ])('the tweet-create call answering %s is AMBIGUOUS for a video', async (_name, tweet) => {
+    stub(xRoute({ tweet }));
+    const err = await postVideoToX(item, xCreds, SITE, noWait).catch((e) => e);
+    expect(err.ambiguous).toBe(true);
+    expect(err.message).toMatch(/X tweet create for a video answered \d{3} .*the video may be live/);
+  });
+
+  it('the tweet-create call answering a 4xx with a parsed error is a definite rejection: retryable, not ambiguous', async () => {
+    stub(xRoute({ tweet: jsonResponse(403, { title: 'Forbidden', detail: 'You are not permitted to perform this action.' }) }));
+    const err = await postVideoToX(item, xCreds, SITE, noWait).catch((e) => e);
+    expect(err.ambiguous).toBeUndefined();
+    expect(err.message).toMatch(/^X post failed \(403\): /);
   });
 
   it('alt text is best-effort: a refusal or a network error is logged and the video still posts', async () => {

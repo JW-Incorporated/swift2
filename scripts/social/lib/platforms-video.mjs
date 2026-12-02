@@ -20,7 +20,8 @@
 // a failure in it is safe to retry and, once the retries are spent, safe to
 // answer with the poster still (post-queue.mjs). The last call on each
 // platform is the shared publish call in lib/platforms.mjs, which alone can
-// raise an `ambiguous` error.
+// raise an `ambiguous` error — and for a video it raises one on more than a
+// transport failure: see definiteAnswerOrAmbiguous below.
 
 import { oauth1Header } from './oauth1.mjs';
 import { waitForContainerReady } from './ig-container.mjs';
@@ -49,6 +50,33 @@ function requireVideo(item, platform) {
   if (!isVideoItem(item)) throw new Error(`${platform} video post needs exactly one library video in \`media\`.`);
 }
 
+/**
+ * Reads the platform's answer to a video's FINAL publish call; handed to the
+ * shared publish calls in lib/platforms.mjs as their `inspect` hook. A failed
+ * video is answered with a DIFFERENT post (the poster still), so anything short
+ * of a definite "no" has to stop the item. Only a 4xx carrying a parsed JSON
+ * error is a rejection, which may retry and then fall back. A 5xx, an empty or
+ * unparseable body on any status, or a 2xx with no post id can all mean the
+ * Reel or the tweet is live, so each is raised as `ambiguous`, exactly like a
+ * transport failure: no retry, no poster, straight to social/failed/.
+ */
+export function definiteAnswerOrAmbiguous(call) {
+  return (res, text, postId) => {
+    if (res.ok && postId) return;
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      parsed = null;
+    }
+    const parsedError = parsed !== null && typeof parsed === 'object' && Object.keys(parsed).length > 0;
+    if (res.status >= 400 && res.status < 500 && parsedError) return;
+    const err = new Error(`${call} answered ${res.status} with ${text ? `"${String(text).slice(0, 300)}"` : 'an empty body'} — not a definite rejection, so the video may be live.`);
+    err.ambiguous = true;
+    throw err;
+  };
+}
+
 /** Publishes `item`'s library video as an Instagram Reel shared to the feed. Returns `{ id, url }`. */
 export async function postVideoToInstagram(item, creds, mediaBaseUrl, options = {}) {
   requireVideo(item, 'Instagram');
@@ -69,7 +97,7 @@ export async function postVideoToInstagram(item, creds, mediaBaseUrl, options = 
   if (!res.ok) throw new Error(`Instagram Reels container failed: ${text}`);
   if (!body.id) throw new Error(`Instagram Reels container returned ${res.status} with no id: ${text}`);
   await waitForContainerReady(graphRoot, creds.accessToken, body.id, { ...REELS_POLL_DEFAULTS, ...options });
-  return publishContainer(base, creds.accessToken, body.id);
+  return publishContainer(base, creds.accessToken, body.id, definiteAnswerOrAmbiguous('Instagram media_publish for a Reel'));
 }
 
 /** One OAuth 1.0a user-context call to X's media API. Query `params` are signed; JSON and multipart bodies never are. */
@@ -160,5 +188,5 @@ export async function postVideoToX(item, creds, mediaBaseUrl, options = {}) {
   requireVideo(item, 'X');
   const mediaId = await uploadXVideo(item, creds, mediaBaseUrl, options);
   if (item.altText?.[0]) await trySetXVideoAltText(mediaId, item.altText[0], creds);
-  return createTweet({ text: item.body, media: { media_ids: [mediaId] } }, creds);
+  return createTweet({ text: item.body, media: { media_ids: [mediaId] } }, creds, definiteAnswerOrAmbiguous('X tweet create for a video'));
 }

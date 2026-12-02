@@ -6,6 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../../lib/generated-content.mjs';
 import { isLfsPointerBuffer } from './lfs-pointer.mjs';
@@ -105,18 +106,77 @@ describe('an image item is digested and hashed exactly as before video existed',
   });
 
   // Real stamps minted in production by social-tree-approve.yml and already posted.
-  it.each(['timeline-love-story-harry-styles-2026-11-27-ig.json', 'thread-the-proposal-behind-the-data-2026-11-26-x.json', '2026-10-19-fate-of-ophelia-live-debut-ig.json'])(
-    'the signed hashes on social/posted/%s still match',
-    (file) => {
-      const record = JSON.parse(readFileSync(join(ROOT, 'social', 'posted', file), 'utf8'));
+  describe.each(['timeline-love-story-harry-styles-2026-11-27-ig.json', 'thread-the-proposal-behind-the-data-2026-11-26-x.json', '2026-10-19-fate-of-ophelia-live-debut-ig.json'])('social/posted/%s', (file) => {
+    const record = JSON.parse(readFileSync(join(ROOT, 'social', 'posted', file), 'utf8'));
+    // The stamp was minted over the LFS pointer a CI checkout holds. A checkout
+    // that materialised the photo cannot reproduce it, so that one check is
+    // reported as SKIPPED there; the committed fixtures below always assert.
+    const holdsPointers = (record.media ?? []).every((m: string) => {
+      const local = mediaReader(ROOT, { chunkOverBytes: Infinity })(m);
+      return Buffer.isBuffer(local) && isLfsPointerBuffer(local);
+    });
+
+    it('the signed contentHash still matches', () => {
       expect(record.approval.v).toBe(4);
       expect(contentHash(record)).toBe(record.approval.contentHash);
-      // The stamp was minted over the LFS pointer a CI checkout holds; a checkout
-      // that materialised the photo itself cannot reproduce it, so skip there.
-      const local = readFileSync(join(ROOT, 'apps', 'web', 'public', record.media[0]));
-      if (isLfsPointerBuffer(local)) expect(mediaDigest(record, mediaReader(ROOT))).toBe(record.approval.mediaDigest);
-    },
-  );
+    });
+
+    it.skipIf(!holdsPointers)('the signed mediaDigest still matches (checkouts holding LFS pointers)', () => {
+      expect(mediaDigest(record, mediaReader(ROOT))).toBe(record.approval.mediaDigest);
+    });
+  });
+});
+
+describe('mediaDigest over committed fixture files, read with the real reader', () => {
+  // __fixtures__/media-digest mirrors apps/web/public: two LFS-pointer-style
+  // text files (a library photo, a video's poster) and a 44-byte binary
+  // stand-in for the video. The digests are literals, so this asserts on every
+  // checkout, whatever it holds for the real library. The pointer-style files
+  // carry a deliberately non-hex oid: git-lfs refuses to push a blob that
+  // parses as a real pointer to an object it does not have.
+  const FIXTURE_ROOT = fileURLToPath(new URL('./__fixtures__/media-digest', import.meta.url));
+  const PHOTO = '/social/library/photos/fixture-photo.jpg';
+  const CARD = '/social/library/video/fixture-card.mp4';
+  const CARD_POSTER = '/social/library/video/fixture-card.jpg';
+  // Identical under lib/queue.mjs as it was at c4eb56443, before any video code.
+  const IMAGE_GOLDEN = 'sha256:47d1fc40871f25cc851bbeb9e517c6d37c7b4d5ec94a35fd953a52918a1ea179';
+  const VIDEO_GOLDEN = 'sha256:d4c1faf06cec0e01a664cf05303ed31684b46e125361786c3c247cae9559f051';
+  const bytesOf = (m: string) => readFileSync(join(FIXTURE_ROOT, 'apps', 'web', 'public', m));
+  const fromFirstPrinciples = (paths: string[]) =>
+    `sha256:${createHash('sha256')
+      .update(paths.map((p) => `${p}\0${createHash('sha256').update(bytesOf(p)).digest('hex')}\n`).join(''))
+      .digest('hex')}`;
+
+  it('the fixtures are what they claim: two pointer-style files and one binary', () => {
+    expect(isLfsPointerBuffer(bytesOf(PHOTO))).toBe(true);
+    expect(isLfsPointerBuffer(bytesOf(CARD_POSTER))).toBe(true);
+    expect(isLfsPointerBuffer(bytesOf(CARD))).toBe(false);
+    expect(bytesOf(CARD)).toHaveLength(44);
+    expect(bytesOf(CARD).includes(0)).toBe(true);
+  });
+
+  it('an image item: one line, the golden digest', () => {
+    const item = { media: [PHOTO] };
+    expect(mediaDigest(item, mediaReader(FIXTURE_ROOT))).toBe(IMAGE_GOLDEN);
+    expect(fromFirstPrinciples([PHOTO])).toBe(IMAGE_GOLDEN);
+  });
+
+  it('a video item: the video and then its poster, the golden digest', () => {
+    const item = { media: [CARD] };
+    expect(isVideoItem(item)).toBe(true);
+    expect(mediaDigest(item, mediaReader(FIXTURE_ROOT))).toBe(VIDEO_GOLDEN);
+    expect(fromFirstPrinciples([CARD, CARD_POSTER])).toBe(VIDEO_GOLDEN);
+    // Chunk-hashed (how a real, large video is read) gives the same digest.
+    expect(mediaDigest(item, mediaReader(FIXTURE_ROOT, { chunkOverBytes: 8 }))).toBe(VIDEO_GOLDEN);
+    expect(VIDEO_GOLDEN).not.toBe(fromFirstPrinciples([CARD]));
+  });
+
+  it('a tree-auto stamp over the fixture video verifies with the real reader', () => {
+    const item = { ...video, media: [CARD], videoId: 'fixture-card', posterImage: CARD_POSTER };
+    const unsigned = { v: 4, kind: 'tree-auto', by: 'tree:auto', at: '2026-12-05T00:00:00Z', pr: 7, message: 'run 1', contentHash: contentHash(item), mediaDigest: VIDEO_GOLDEN };
+    const stamped = { ...item, approval: { ...unsigned, sig: signApproval(unsigned, KEY) } };
+    expect(approvalStatus(stamped, { key: KEY, readMedia: mediaReader(FIXTURE_ROOT) })).toEqual({ ok: true, kind: 'tree-auto' });
+  });
 });
 
 describe('mediaReader', () => {
