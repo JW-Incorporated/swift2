@@ -5,6 +5,7 @@ import type { CurrentItemCategory, CurrentItemStatus, SourceTier } from '@swift2
 
 export const WORTH_FLOOR_CATEGORIES: readonly CurrentItemCategory[] = ['release', 'tour', 'sighting'];
 const MIN_DISTINCT_HOSTS = 2;
+const GOOGLE_NEWS_HOST = 'news.google.com';
 
 export interface WorthSource {
   url: string;
@@ -24,7 +25,9 @@ export function hostOf(url: string): string | null {
 /** The source-only part of the floor: an official/established source, or at least two distinct hosts. */
 export function sourcesClearFloor(sources: readonly WorthSource[]): boolean {
   if (sources.some((source) => source.tier === 'official' || source.tier === 'established')) return true;
-  const hosts = new Set(sources.map((source) => hostOf(source.url)).filter((host): host is string => host !== null));
+  const hosts = new Set(
+    sources.map((source) => hostOf(source.url)).filter((host): host is string => host !== null && host !== GOOGLE_NEWS_HOST),
+  );
   return hosts.size >= MIN_DISTINCT_HOSTS;
 }
 

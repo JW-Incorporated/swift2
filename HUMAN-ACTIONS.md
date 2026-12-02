@@ -2,9 +2,19 @@
 
 <!-- ha-format: 2 -->
 
-> **15 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **16 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #158 🟡 [DECIDE] GitHub now blocks the workflows that judge social drafts and auto-merge content (~1 min)
+<!-- ha filed=2026-12-02 -->
+<!-- ha verify: workflow-green auto-merge-content.yml -->
+
+**Why:** Since 2026-12-02 GitHub blocks `pull_request_target` workflows on public repos. Ours are the social draft judge, the approval notice and content auto-merge. No draft can be judged, so no post goes out from 12-03, and content PRs stop landing on their own.
+**Steps:**
+1. Optional: read issue #7355 for the evidence and both options.
+2. Decide: `allow` — Claude re-allows that trigger for those 3 workflow files only (undo: delete the policy); `rebuild` — keep the block and rework them (days; posts need your ✅ meanwhile).
+**Worked if:** A new `auto-merge-content` run on a pull request starts and finishes green instead of `startup_failure`.
 
 ## #153 🟡 [DECIDE] Close or route Tree's 9 stuck draft PRs (stale-PR budget over for 26+ days) (~5 min)
 <!-- ha filed=2026-11-24 -->

@@ -15,6 +15,15 @@ describe('worthAPost', () => {
     expect(worthAPost({ sources: [fan('https://a.com/1'), fan('not a url')], category: 'lore', statusHint: 'reported' }).ok).toBe(false);
   });
 
+  it('does not count a Google News redirect host as an outlet', () => {
+    const below = { ok: false, reason: 'below_tier_floor' };
+    const unverified = (url: string): WorthSource => ({ url, tier: 'unverified' });
+    expect(worthAPost({ sources: [unverified('https://news.google.com/rss/articles/x'), unverified('https://sports.example.com/1')], category: 'lore', statusHint: 'reported' })).toEqual(below);
+    expect(worthAPost({ sources: [unverified('https://news.google.com/rss/articles/x'), unverified('https://news.google.com/rss/articles/y')], category: 'lore', statusHint: 'reported' })).toEqual(below);
+    expect(worthAPost({ sources: [unverified('https://a.example.com/1'), unverified('https://b.example.org/2')], category: 'lore', statusHint: 'reported' }).ok).toBe(true);
+    expect(worthAPost({ sources: [unverified('https://news.google.com/rss/articles/x'), { url: 'https://billboard.com/1', tier: 'established' }], category: 'lore', statusHint: 'reported' }).ok).toBe(true);
+  });
+
   it('passes a confirmed release, tour or sighting from one weak source', () => {
     for (const category of ['release', 'tour', 'sighting'] as const) {
       expect(worthAPost({ sources: [fan('https://a.com/1')], category, statusHint: 'confirmed' }).ok).toBe(true);
