@@ -863,6 +863,13 @@ export default {
       sourceUrl:
         'https://www.nbcnews.com/pop-culture/tv/taylor-swift-snl-host-dakota-johnson-rcna601364',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: SNL's own upload of the monologue
+      // (oEmbed-verified, author Saturday Night Live; uploaded the night it
+      // aired). Its description: Johnson is "joined by her friend Taylor Swift."
+      video: {
+        youtubeId: 'KTe9OatvQas',
+        title: 'Dakota Johnson Monologue - SNL',
+      },
       moment: {
         context:
           'Dakota Johnson returned to host Saturday Night Live on Oct. 3, 2026 — the eve of her 37th birthday — with Turnstile as the night’s musical guest, and she gave the cold open to a surprise. Deep into a monologue about her well-documented history of dating musicians, Johnson told the crowd she leans on supportive friends who "don’t judge me for dating these men," then introduced "my literal therapist." Out walked Taylor, who had co-starred in Johnson’s corner of the "Patient Zero" music video weeks earlier, to correct the record.\n\n"I’m not your therapist, actually," Taylor deadpanned. "You just show up once a week at my house with an empty bottle of wine and ask if I want some." She described their standing arrangement — Johnson flopping onto her couch to overshare while Taylor offers the occasional "Damn, that’s crazy" — before clarifying that the evenings end not with a sleepover but with a Pedialyte and a ride home courtesy of security.\n\nThe friendship got a second beat at the end of the night: Taylor reappeared during the goodnights carrying a blue-and-white birthday cake for Johnson, who turned 37 that Sunday. It was the latest public thread in a friendship the "Patient Zero" shoot had already put on screen, and it kept Taylor in the room during the Encore stretch of the Showgirl rollout without a performance or an announcement attached.',
@@ -920,6 +927,17 @@ export default {
             reliability_score: 4,
             notes:
               'Independent confirmation of the surprise cameo during the opening monologue.',
+          },
+          {
+            outlet: 'YouTube — Saturday Night Live',
+            url: 'https://www.youtube.com/watch?v=KTe9OatvQas',
+            source_title: 'Dakota Johnson Monologue - SNL',
+            publisher: 'Saturday Night Live',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "SNL's own upload of the monologue, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Saturday Night Live); its description has Johnson \"joined by her friend Taylor Swift.\"",
           },
         ],
       },
@@ -1619,6 +1637,13 @@ export default {
         'Teased by a 12:12 a.m. countdown, revealed on Travis and Jason Kelce\'s New Heights: a briefcase with an orange "TS," a title, and an Oct. 3 date. The episode set a Guinness World Record with 1.3 million concurrent YouTube viewers — the most ever for a podcast.',
       sourceUrl: 'https://www.nbcnews.com/pop-culture/pop-culture-news/taylor-swift-sets-guinness-world-record-new-heights-podcast-appearance-rcna227245',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the episode itself, on New Heights' own
+      // channel (oEmbed-verified; already this era's 'new-heights-podcast-2025'
+      // video record and this moment's hero still).
+      video: {
+        youtubeId: 'M2lX9XESvDE',
+        title: 'Taylor Swift on Reclaiming Her Masters, Wrapping The Eras Tour, and The Life of a Showgirl | NHTV',
+      },
       moment: {
         context:
           'A countdown on her website expired at 12:12 a.m. ET on Aug. 12, 2025, revealing the teaser; the full episode aired the next evening. On it she pulled the blurred mint-green briefcase from behind the desk — mint green with an orange "TS" — revealed the 12-track list ending in a Sabrina Carpenter feature, and talked through the era\'s orange-glitter look. It was her first-ever podcast appearance, staged on her boyfriend\'s own show, and it doubled as the most unguarded long-form interview she had given in years: two hours of album talk, football talk, and the couple\'s dynamic on camera.\n\nThe internet did not hold. The livestream crashed under the load about an hour and 44 minutes in, with the concurrent count peaking at 1.3 million viewers — a figure Guinness World Records certified as the most concurrent views ever for a podcast on YouTube. Within 24 hours the episode had roughly 13 million YouTube views, per Variety\'s tally. The announcement\'s mechanics became the era\'s template: every detail, from the 12:12 a.m. timestamp to the reveal\'s staging on the Kelce brothers\' set, was read by fans as deliberate.\n\nThe two hours ranged well past the reveal. Its most-quoted stretch was the masters buyback: she teared up recounting that she had finally bought back her catalog from Shamrock Capital, a deal she said she led "heart-first," sending her mother Andrea and brother Austin to make the case because "these are my handwritten diary entries from my whole life." She also walked through wrapping the Eras Tour, how she and Travis started dating, and homemaker life down to baking sourdough. On the number 12 she was firm the short tracklist was the whole album — "This is 12. There\'s not a 13th" — while the 12:12 timestamp fed a fan numerology her team never formally confirmed. The appearance moved the show itself: New Heights, on a $100M-plus Wondery deal, saw its female viewership jump more than 600% on Spotify and drew over 500 million cross-platform video views within days.\n\nThe details fans dissected fill in the mechanics. The Aug. 12 teaser did more than tease a briefcase — it already named the album, The Life of a Showgirl, over a blurred cover. The full episode, titled "Taylor Swift on Reclaiming Her Masters, Wrapping The Eras Tour, and The Life of a Showgirl," ran about two hours four minutes; past the crashed livestream, the complete cut lives on the New Heights YouTube channel and its Wondery/Amazon audio feeds, and it topped both Spotify\'s and Apple\'s podcast charts that week, unseating The Joe Rogan Experience. Two things the episode did not actually contain: the masters deal it recounted had been announced months earlier — May 30, 2025, in a handwritten letter on her site, the price never disclosed but reported around $360 million — and the story behind the Sabrina Carpenter title-track duet ("she\'s one of my favorite artists… she was like, \'I\'m dead, yes\'") surfaced only later, at the October release-party film.',
@@ -3394,6 +3419,12 @@ export default {
         'She approached George Michael\'s estate before release to clear the interpolation; hearing the track, they said they "had no hesitation" and believed "George would have felt the same." Her version recasts the title as music-industry patronage — the protégé outgrowing the patron.',
       sourceUrl: 'https://www.rollingstone.com/music/music-news/george-michael-taylor-swift-father-figure-song-1235439835/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the song's official lyric video, from her
+      // own channel (oEmbed-verified). Its frame is already the hero still.
+      video: {
+        youtubeId: '98SmlWOKuME',
+        title: 'Taylor Swift - Father Figure (Lyric Video)',
+      },
       moment: {
         context:
           'Michael\'s original gets a formal songwriting credit on the track — George Michael is listed as a writer alongside Taylor, Max Martin, and Shellback, since the song lifts the melody and the "I\'ll be your father figure" line directly. The estate\'s public statement framed it as an "association between two great artists," one of the warmest legacy-artist endorsements any of her interpolations has drawn, and pointedly noted they were approached before release rather than after.\n\nSwift\'s version flips the phrase from seduction to power: she has described the song as a mentor-and-protégé story told from the mentor\'s side, saying she drew on Succession\'s Logan Roy for the voice — though she added that she has lived the protégé\'s side of it. Critics heard the autobiography immediately, reading lines about finding someone young and profiting from their success as her Big Machine signing and the masters dispute retold from behind the boss\'s desk. Pitchfork singled it out as the album\'s most direct appraisal of her own power. She placed the reference-point herself, telling Jimmy Fallon (Oct. 6, 2025) she\'d drawn the mentor\'s voice from Succession\'s Logan Roy.\n\nMechanically it is an interpolation, not a sample: the hook and melody were re-recorded rather than lifted from Michael\'s master, so only his songwriting rights — not the recording, which Sony controls — had to be cleared, and the estate collects as a credited co-writer rather than through the label. The liner-note credits bear out the rebuilt-not-sampled reading: beyond producers Taylor, Max Martin and Shellback, the arrangement was reassembled by Max Martin\'s Stockholm circle — Mattias Bylund on orchestra arrangements and Hammond organ over a live string section (violinist Erik Arvinder, cellist David Bukovinsky among others), with Shellback playing bass, drums, guitar and Omnichord — recorded at the MXM and Shellback studios, mixed by Serban Ghenea and mastered by Randy Merrill. Never worked to radio as its own single, it still debuted at No. 4 on both the Hot 100 and the Global 200 and reached the top five in Australia, Canada, Germany, Sweden and Greece, going Platinum in Australia and Canada and later certified Silver in the UK and Gold in New Zealand.\n\nMichael\'s publishing is administered by Warner Chappell Music, but the clearance itself came from the estate — George Michael Entertainment, the company David Austin has run since Michael\'s 2016 death — and the interpolation added no living co-writer, crediting Michael alone alongside Taylor, Martin and Shellback. The statement read partly as generosity because the estate is otherwise fiercely protective of the catalog: in 2022 it had Tory Lanez\'s unauthorized "Careless Whisper" sample pulled from streaming after formally declining permission the year before, and moved on other uncleared samples too. The "no hesitation" message itself was posted on the estate\'s Instagram and signed "George Michael Entertainment," not attributed to any one person by name. Past the debut the song drew only a lyric video and a visualizer — no standalone narrative clip, no dedicated single push, no live performance to date — and no further public word from Austin or the estate reacting to the finished record has surfaced.',
@@ -3509,6 +3540,12 @@ export default {
         'The album\'s track five — the slot fans expect to hurt — names "eldest daughter syndrome," the firstborn\'s job of holding everything together. But unlike every track five before it, this one resolves into reassurance instead of grief.',
       sourceUrl: 'https://time.com/7322849/taylor-swift-eldest-daughter-the-life-of-a-showgirl-track-5/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the song's official lyric video, from her
+      // own channel (oEmbed-verified). Its frame is already the hero still.
+      video: {
+        youtubeId: 'HwQnW_ZRKhc',
+        title: 'Taylor Swift - Eldest Daughter (Lyric Video)',
+      },
       moment: {
         context:
           'At 4:06 it\'s the longest song on the album — a minor-key piano ballad in a tracklist otherwise built on Max Martin bounce. The lyric plays directly on "eldest daughter syndrome": the firstborn who calls herself the "first lamb to the slaughter," dressed up as a wolf so nobody worries. Taylor\'s own track commentary framed it as a song about the gap between the public self and the private one — "the life you show to others... and the \'you\' that only those closest know."\n\nIt plays as a deliberate turn in the track-five tradition she once described discovering by accident — the vulnerable song instinctively sequenced fifth, a slot fans treat as canon and Taylor has admitted has become a "pressurized decision" (Time made the same read). It keeps the confessional register of its predecessors while, for the first time in the tradition\'s history, landing on being taken care of rather than being wrecked: the eldest daughter gets to put the wolf costume down — the grief lineage the page threads back to "So Long, London."\n\nFor all that it stands apart on the record, its credits don\'t: like the rest of the album it\'s a Taylor / Max Martin / Shellback three-way co-write and production, the lone minor-key piano ballad on an otherwise up-tempo Max Martin set rather than a solo departure. Spotify\'s published runtimes confirm the 4:06 length is the longest of the twelve tracks (the Sabrina Carpenter–featuring title track is next at 4:01). On the Hot 100 dated Oct. 18, 2025 it both debuted and peaked at No. 9 — its slot inside the album\'s record top-12 sweep — and had slipped to No. 29 by its fourth week. No official music video was made: only the lyric/visualizer clip lives on Taylor\'s channel, and with the Eras Tour already closed in Vancouver in December 2024, she has not performed it live.\n\nCritics split sharply on it. Maya Georgi\'s Rolling Stone review praised its "brutal admissions" and RTÉ\'s Sarah McIntyre called it "gorgeously vulnerable," while a cluster of reviewers made it the album\'s low point over its internet-slang lyrics — News.com.au\'s Nick Bond found lines "cringeworthy," Paste\'s Casey Epstein-Gross wrote it "collapses into secondhand embarrassment," and The A.V. Club\'s Mary Kate Carr and The New Yorker each singled it out among the weakest tracks. Several tied it to Taylor\'s earlier perseverance-and-perfectionism songs, "The Archer" and "mirrorball."',
@@ -3605,6 +3642,12 @@ export default {
         'The album\'s only feature closes it: Sabrina Carpenter — who opened the Eras Tour\'s first leg before her own breakout — duets on "The Life of a Showgirl," a showgirl passing hard-won stage wisdom to the next one up.',
       sourceUrl: 'https://en.wikipedia.org/wiki/The_Life_of_a_Showgirl',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the song's official lyric video, from her
+      // own channel (oEmbed-verified). Its frame is already the hero still.
+      video: {
+        youtubeId: 'OU6362Nggg0',
+        title: 'Taylor Swift - The Life of a Showgirl (Feat. Sabrina Carpenter) (Lyric Video)',
+      },
       moment: {
         context:
           'The song tells the story of a veteran performer named Kitty and the young singer studying her, and the casting does the subtext: Carpenter went from Eras Tour opener in 2023-24 to arena headliner in her own right by the time the album dropped. It was the pairing fans most wanted from the tracklist reveal on New Heights, and the reason the feature stayed the announcement\'s biggest talking point through release week.\n\nThe track doubles as the album\'s mission statement — the "life of a showgirl" the title promises turns out to be Kitty\'s hard-won stage wisdom, handed down the way the real Taylor-Carpenter relationship played out in stadium wings for two years. The lyric sheet closes on a scripted curtain-call exchange between the two of them — Taylor\'s "Give it up for the band / And the dancers / And of course, Sabrina," answered by Carpenter\'s "I love you, Taylor!" — laid over real crowd noise recorded at the final Eras Tour show in Vancouver, folding the tour\'s actual sound into the album\'s closing minutes. Ending the record on a duet with her own former opener made the succession theme explicit: the album about being a showgirl closes by introducing the next one.\n\nOn the Hot 100 dated Oct. 18, 2025 the title track debuted and peaked at No. 8 inside the album\'s record top-12 sweep, credited to Taylor with Max Martin and Shellback — Carpenter a featured vocalist, not a co-writer. Taylor confirmed the closing crowd roar is real: her Amazon Music intro says it "transports me back" to standing onstage for the last time on the Eras Tour (the Vancouver/BC Place date is tour record, not something she names in the audio). Rolling Stone heard the succession theme plainly, calling it Taylor "passing the torch to the next generation of showgirls as she takes a bow" and noting Carpenter "takes a full verse and even harmonizes with her idol" on the sped-up, showtune-y bridge; Variety set it beside "Clara Bow" as a "narrative tale of weathered entertainers passing down homespun and hard-fought wisdom," "an outlier, but an anthemic one to go out on." (Pitchfork and The Guardian reviewed the album without singling the closer out.) "Kitty," the veteran who "made her money being pretty and witty," reads as an invented persona — no source ties the name to a specific real showgirl or film — and Taylor framed the song as a warning that fame is "not all flowers and magic." Carpenter, the album\'s only feature, expanded on it in a December Variety cover story: hearing their voices together was something "ten-year-old me... could not believe," and though she\'d never have asked — "I would have never been like, \'Hey, bestie, put me on a song\'" — Taylor was "so gracious to think of me." As of this writing the two had not performed the duet live together, though Carpenter had opened the Eras Tour\'s 2023–24 legs before her own headline breakout. Closing on a guest duet isn\'t new (evermore ended on its Bon Iver title track), but doing it with a former tour opener is.',
@@ -3912,6 +3955,12 @@ export default {
         'A song about the high-school kiss she never risked — with a devastating final verse at a funeral. Fans traced it to her classmate Jeff Lang, who died in 2010; his mother told The Tennessean she wished she could thank Taylor for "keeping his name alive."',
       sourceUrl: 'https://en.wikipedia.org/wiki/Ruin_the_Friendship',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the song's official lyric video, from her
+      // own channel (oEmbed-verified). Its frame is already the hero still.
+      video: {
+        youtubeId: 'WQCPl5rTMDQ',
+        title: 'Taylor Swift - Ruin The Friendship (Lyric Video)',
+      },
       moment: {
         context:
           'Taylor has not named the song\'s subject — the Lang connection is fan interpretation, labeled as such, but it rests on public record: she sang at a close friend\'s funeral in 2010 and thanked "Jeff Lang" from the BMI Country Awards stage that year, saying she used to play him her songs first. Fans lined those facts up with the song\'s Hendersonville high-school setting and its final verse — the narrator getting the news of his death and singing at his grave, regretting she never kissed him and admitting "we\'ll never know why" — within hours of release.\n\nWhat elevated the theory beyond lyric forensics was the family\'s response. Lang\'s mother told The Tennessean she wished she could thank Taylor for "keeping his name alive," effectively blessing the reading without Taylor ever confirming it. The lyric\'s advice — ruin the friendship, kiss your friend while you can — lands as the album\'s quietest gut-punch, a country-storytelling move (the twist verse, the moral) smuggled onto her glossiest pop record.\n\nThe song was written and produced by Taylor with Max Martin and Shellback — Showgirl was the first album the three made with no outside collaborators, cut at Shellback\'s Stockholm studio on days off from the Eras Tour\'s European leg, as Taylor recounted on the New Heights podcast in August 2025. For all its hush it was one of the album\'s bigger hits: it debuted and peaked at No. 11 on the Hot 100 — part of Showgirl\'s unprecedented sweep of the chart\'s entire top 12 — hit No. 12 on the Global 200, and went top-20 in Australia, Canada, New Zealand and Sweden.\n\nCritics singled it out as the best song on the album — Billboard\'s Jason Lipshutz\'s pick, hearing a track that "bridges Swift\'s past and present as a songwriter" and calling it "a summation of her strengths." Taylor herself, at the theatrical release party, framed it plainly as a high-school regret — "It would\'ve been fine to take chances I didn\'t take. I was so disciplined in high school. It\'s very wistful and very nostalgic" — while pointedly not naming anyone, leaving the Lang reading to the fans.\n\nShe later cut a stripped "Ruin the Friendship (My Advice Version)" with new vocals, one of eight acoustic recordings sold as bonus tracks on limited-edition Showgirl CDs. The track has only an official lyric video, not a cinematic one, and — with no tour since the Eras Tour closed in December 2024 — it had not been documented performed live as of mid-2026.',
@@ -4059,6 +4108,12 @@ export default {
         'Her own track intro: it\'s about "realizing that someone else has kind of had a one-sided adversarial relationship with you" — living "in their head rent free." Critics near-unanimously read it as an answer to Charli XCX\'s "Sympathy is a knife."',
       sourceUrl: 'https://en.wikipedia.org/wiki/Actually_Romantic',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the song's official lyric video, from her
+      // own channel (oEmbed-verified). Its frame is already the hero still.
+      video: {
+        youtubeId: 'FnEg1RgmqO4',
+        title: 'Taylor Swift - Actually Romantic (Lyric Video)',
+      },
       moment: {
         context:
           'Track 7 of the album\'s twelve and, at 2:43, one of its briskest, "Actually Romantic" is a Taylor / Max Martin / Shellback co-write from the three-person core team that made the whole record — bright, up-tempo pop carrying a barbed lyric, a contrast reviewers kept noting (Pitchfork heard "diet indie rock," the New York Times praised its "cascading verses"). When the album swept the entire top 12 of the Billboard Hot 100 in its debut week, "Actually Romantic" entered at No. 7 — which is also its peak.\n\nSwift never names Charli — the reading is critic and fan interpretation, labeled as such, built from the "Boring Barbie" opening line and the two artists\' overlapping 1975 chapters. Her own framing, in the album\'s track-by-track commentary on Amazon Music, is studiously subject-free: someone has been carrying on a "one-sided adversarial relationship" she didn\'t know about, and the song reframes that obsession as flattery — hate as a form of attention, attention as a form of love. At the theatrical release party she called it "sort of a love letter to someone who hates you," and still didn\'t confirm a subject.\n\nWhat critics point to is a documented professional arc. Charli XCX opened Taylor\'s 2018 Reputation Stadium Tour; a year later she told Pitchfork the billing "kind of felt like I was getting up on stage and waving to 5-year-olds." On Brat (2024) came "Sympathy Is a Knife," which Charli said was "about me and my feelings and my anxiety" — declining, when asked, to say whether Taylor was in it ("People are gonna think what they want to think"). Taylor, for her part, had publicly praised Charli\'s writing in a 2024 profile and was filmed cheering her 2025 Grammys set. "Actually Romantic" — its title read as a nod to Brat\'s "Everything Is Romantic," its sharpest line "wrote me a song saying it makes you sick to see my face" — is the entry critics treat as her reply.\n\nIt became the album\'s most-argued-about track. Variety published a full timeline of the perceived Taylor-Charli history, from tour-opener days through "Sympathy Is a Knife," treating the song as the latest entry in a documented arc; Rolling Stone ran a commentary questioning whether the biggest pop star on earth punching laterally at a fellow artist was a good look at all, and Pitchfork, the Guardian and Slate panned the concept while the Times singled out its vocal as the album\'s most inspired. Charli, asked directly in an October 2025 Vanity Fair cover, declined to comment — a non-answer that, like the deniable target itself, kept the track in the discourse long after release week. As of mid-2026 Taylor has not performed it live or added to the record since.',
@@ -9843,6 +9898,13 @@ export default {
         'In the first New Heights episode released after the wedding — though taped before it — Travis told the proposal story, confirming he was already planning to ask Taylor to marry him during their August 2025 podcast taping — the podcast that announced the album now bookending the era\'s whole arc.',
       sourceUrl: 'https://www.eonline.com/news/1433765/taylor-swift-travis-kelce-wedding-travis-details-proposal',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the July 8 episode itself (EP 198), on New
+      // Heights' own channel (oEmbed-verified). Its frame is already the hero
+      // still. The upload's title names its guest, not the proposal story.
+      video: {
+        youtubeId: 'LnpmnyCIbNQ',
+        title: 'Tom Brady on Favorite Super Bowl, Kelce v Gronk, Belichick Debate & Why the NFL is Hard | EP 198',
+      },
       moment: {
         context:
           'The July 8 episode closed a loop the era opened: New Heights hosted the album reveal in August 2025, the engagement announcement followed two weeks later, and eleven months on, Kelce used the same desk to finally tell the proposal story — confirming that during that August 2025 taping, he was already planning to ask Taylor to marry him. Per E!\'s recap, he called starting the podcast season with her "pretty epic."\n\nThe episode\'s existence was itself notable. The wedding itself remains publicly unrecounted — no interviews, no magazine exclusive, no official photos — but the proposal finally got its telling, characteristically, through the podcast that has functioned as the relationship\'s official record since 2023: the show that started it (the failed friendship-bracelet handoff), announced the album, and now got the proposal\'s own origin story.\n\nWhat Kelce actually described on July 8 was narrow: throughout that August 2025 taping he was already planning to propose, and he led Taylor outside to ask her right after they finished recording. The fuller staging that outlets have reported — a backyard secretly transformed into what was called a "secret garden" of roses, peonies, hydrangeas and delphinium, with blackout drapes hung over every window so Taylor couldn\'t see the setup in progress — comes not from this episode but from Taylor\'s own October 2025 Tonight Show interview with Jimmy Fallon and the couple\'s August 2025 engagement photos. This July 8 episode itself was New Heights\' season-four finale, taped with Tom Brady as guest, on which co-host Jason Kelce called the August 2025 Taylor episode "by far our most viewed episode of all time," though no outlet paired that claim with an exact number against the ~1.3 million concurrent viewers Guinness certified for that episode. The episode did not touch the wedding at all — taped before the July 3 ceremony and released July 8, it had no wedding yet to recount, so Travis spoke only about the proposal and the relationship\'s beginning — and Taylor did not appear on or corroborate this particular episode; her own on-record account of the friendship-bracelet mishap ("such a wild romantic gesture," like "an \'80s John Hughes movie") comes from her own August 2025 appearance, a separate story from the proposal itself. On timing: the August 2025 taping preceded the Aug. 26, 2025 public engagement announcement by roughly two weeks, matching Kelce\'s "started the season" framing; no outlet has published the exact taping date separate from the episode\'s Aug. 13 air date.',
@@ -11262,6 +11324,14 @@ export default {
       sourceUrl:
         'https://www.justjared.com/2026/08/21/all-about-taylor-swifts-secret-show-in-l-a-this-week-who-was-invited-to-attend/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: her own channel's upload of the night's
+      // performance, the three-song mashup the context describes
+      // (oEmbed-verified; already this era's
+      // 'icon-sessions-grammy-museum-medley' video record).
+      video: {
+        youtubeId: '_9jaJtmraXA',
+        title: 'Taylor Swift Performance - The Icon Sessions at the Grammy Museum',
+      },
       significance: 'notable',
       // Cross-link (Vault Run 2026-08-24, crosslink-opportunity): the 2026
       // songwriting-craft cluster — this Recording Academy Songwriters &
@@ -11336,6 +11406,12 @@ export default {
           {
             outlet: 'YouTube — Good Morning America',
             url: 'https://www.youtube.com/watch?v=MIl_HilQz8M',
+          },
+          // Her own channel's upload of the performance, the moment's `video`
+          // (oEmbed-verified 2026-12-02, author Taylor Swift).
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=_9jaJtmraXA',
           },
           // Songwriting anecdote — the ballad→dubstep origin of "I Knew You
           // Were Trouble" and the country-roots remarks, from the conversation
@@ -13629,14 +13705,26 @@ export default {
       snippet:
         'Her first US late-night appearance since 2022: ~20 minutes on the album, the engagement, and getting her masters back — plus why she isn\'t playing the 2026 Super Bowl halftime show. An extended cut aired as its own NBC special four days later.',
       sourceUrl: 'https://www.hollywoodreporter.com/music/music-news/taylor-swift-jimmy-fallon-tonight-show-life-of-a-showgirl-1236394527/',
-      thumbnailUrl: 'https://i.ytimg.com/vi/GzjZqH0WRwE/hqdefault.jpg',
+      // Video backfill 2026-12-02: the upload this moment pointed at
+      // (GzjZqH0WRwE) is now a private video, and its thumbnail, this card's
+      // lead image, returned 404. Both now point at the show's own live upload
+      // of the same interview (oEmbed-verified, author The Tonight Show
+      // Starring Jimmy Fallon; 20:53, posted 2026-10-06; its chapter list runs
+      // from the album and the proposal to "On Performing at the Super Bowl").
+      // Thumbnail downloaded and viewed: HTTP 200 image/jpeg, Taylor on the
+      // Tonight Show set over a "TAYLOR SWIFT" lower third.
+      thumbnailUrl: 'https://i.ytimg.com/vi/9qDW_ZKpvxI/hqdefault.jpg',
+      video: {
+        youtubeId: '9qDW_ZKpvxI',
+        title: "Taylor Swift Talks Travis Kelce's Proposal, Addresses Selena Gomez, Ed Sheeran & Super Bowl Rumors",
+      },
       moment: {
         context:
           'Three days after The Life of a Showgirl arrived, the Tonight Show stop anchored the US leg of the promo run. The conversation ranged from the record and the engagement to the masters buyback, and she addressed the halftime-show question directly, pointing to the Jay-Z/Roc Nation relationship that produces the show. NBC aired an extended cut as a primetime special on Oct. 10; the interview is on the show\'s official channel.',
         sources: [
           { outlet: 'The Hollywood Reporter', url: 'https://www.hollywoodreporter.com/music/music-news/taylor-swift-jimmy-fallon-tonight-show-life-of-a-showgirl-1236394527/' },
           { outlet: 'NBC Insider', url: 'https://www.nbc.com/nbc-insider/how-to-watch-taylor-swift-extended-tonight-show-interview' },
-          { outlet: 'YouTube — The Tonight Show Starring Jimmy Fallon', url: 'https://www.youtube.com/watch?v=GzjZqH0WRwE' },
+          { outlet: 'YouTube — The Tonight Show Starring Jimmy Fallon', url: 'https://www.youtube.com/watch?v=9qDW_ZKpvxI' },
         ],
         // Rumor Desk 2026-10-24: the same halftime question, a year on. Tiered
         // tabloid: read via Heavy's Yahoo syndication, which relays Puck; Puck
@@ -13660,8 +13748,9 @@ export default {
             },
           },
         ],
-        // Photo pass #762 (2026-08-14): the YouTube thumbnail above is a
-        // title-card graphic, not an actual video still. This NBC press photo
+        // Photo pass #762 (2026-08-14): the YouTube thumbnail the card had then
+        // (since replaced, see above) was a title-card graphic, not an actual
+        // video still. This NBC press photo
         // (Todd Owyoung/NBC, Oct. 6, 2025 taping) is downloaded and vision-
         // confirmed: Taylor in the silver dress, guest chair opposite Fallon's
         // desk, the show's NYC-skyline set. Rehosted by an entertainment-news
@@ -13689,7 +13778,16 @@ export default {
       snippet:
         'Apple Music\'s extended sit-down, conducted via FaceTime mid-promo-run: a song-by-song walk through the writing process behind The Life of a Showgirl.',
       sourceUrl: 'https://www.youtube.com/watch?v=mUZ9T-hstUI',
-      thumbnailUrl: 'https://i.ytimg.com/vi/mUZ9T-hstUI/hqdefault.jpg',
+      // Video backfill 2026-12-02: the interview itself, on Apple Music's own
+      // channel (oEmbed-verified; already this era's
+      // 'zane-lowe-apple-music-2025' video record). The thumbnail now uses the
+      // same maxresdefault frame as the photo below instead of the hqdefault
+      // copy of it, so the page holds one frame of the video it plays, not two.
+      thumbnailUrl: 'https://i.ytimg.com/vi/mUZ9T-hstUI/maxresdefault.jpg',
+      video: {
+        youtubeId: 'mUZ9T-hstUI',
+        title: 'Taylor Swift: The Life of a Showgirl and Writing Process | The Zane Lowe Interview',
+      },
       moment: {
         context:
           'The Apple Music conversation slotted between the Fallon and Seth Meyers stops in release week — a long-form craft interview focused on the writing itself rather than the promo beats, conducted over FaceTime rather than in a studio. The full interview is on Apple Music\'s official channel.',
@@ -13725,7 +13823,16 @@ export default {
       snippet:
         'Meyers handed her the whole episode — a sole-guest night billed as a "TAY/kover," covering the album, the engagement, and more, capping a four-stop release-week media run.',
       sourceUrl: 'https://variety.com/2025/music/news/taylor-swift-extended-interview-late-night-with-seth-meyers-1236534347/',
-      thumbnailUrl: 'https://i.ytimg.com/vi/Wd7S1wZqkbI/hqdefault.jpg',
+      // Video backfill 2026-12-02: the interview itself, on Late Night's own
+      // channel (oEmbed-verified; already this era's
+      // 'late-night-seth-meyers-2025' video record). The thumbnail now uses the
+      // same maxresdefault frame as the photo below instead of the hqdefault
+      // copy of it, so the page holds one frame of the video it plays, not two.
+      thumbnailUrl: 'https://img.youtube.com/vi/Wd7S1wZqkbI/maxresdefault.jpg',
+      video: {
+        youtubeId: 'Wd7S1wZqkbI',
+        title: 'Taylor Swift and Seth Talk The Life of a Showgirl, Travis Kelce and More',
+      },
       moment: {
         context:
           'The last of the October late-night stops (after Graham Norton, Fallon and the Zane Lowe interview), and the most unusual format: Late Night built the entire episode around her as its only guest — a sole-guest "TAY/kover," billed that way ahead of the broadcast per Variety. The interview is on the show\'s official channel.',
@@ -13764,6 +13871,13 @@ export default {
         'Promoting The End of an Era and The Final Show two days before their Disney+ arrival, she recapped a "good year" — engaged, masters back — and gamely started ranking her own top five Taylor Swift songs.',
       sourceUrl: 'https://www.rollingstone.com/music/music-news/taylor-swift-engagement-masters-showgirl-late-show-1235482380/',
       thumbnailUrl: 'https://i.ytimg.com/vi/qtyzac0JbS4/hqdefault.jpg',
+      // Video backfill 2026-12-02: the main interview segment, on The Late
+      // Show's own channel (oEmbed-verified; already this era's
+      // 'late-show-colbert-2025' video record and this card's thumbnail).
+      video: {
+        youtubeId: 'qtyzac0JbS4',
+        title: "Taylor Swift's Good Year: Engaged To The Love Of Her Life, In Control Of Her Music Masters",
+      },
       moment: {
         context:
           'Her first-ever Late Show sit-down closed out 2025\'s press cycle: the engagement, the masters buyback, the Eras docuseries and concert film, and Colbert\'s parlor-game challenge to name her five favorite of her own songs — a list she only partially committed to on air. The main interview segment is on the show\'s official channel, with the rest of the conversation split across further official clips.',
@@ -16696,15 +16810,20 @@ export default {
         'The Life of a Showgirl: The Encore landed Friday, Sept. 25, adding four new songs — "Patient Zero," "Pink Clouding," "Babylon" and "Cleveland!" On day one, Spotify said Taylor became the most-streamed female artist in a single day in 2026, and "Patient Zero" the most-streamed song by a female artist in a day this year.',
       sourceUrl: 'https://www.youtube.com/watch?v=BpR280fXISA',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official lyric video that came out with
+      // the song, from her own channel (oEmbed-verified). It was already this
+      // moment's sourceUrl and hero still.
+      video: {
+        youtubeId: 'BpR280fXISA',
+        title: 'Taylor Swift - Patient Zero (Official Lyric Video)',
+      },
       moment: {
         context:
           'The Life of a Showgirl: The Encore — the expanded edition Taylor teased on Sept. 22 and named on Sept. 23 — arrived Friday, Sept. 25, 2026, adding four brand-new songs to the 2025 album: "Patient Zero," "Pink Clouding," "Babylon" and "Cleveland!" "Patient Zero" led the release, and the numbers came in fast.\n\nSpotify reported two 2026 firsts off the drop: Taylor became the platform\'s most-streamed female artist in a single day this year, and "Patient Zero" became the most-streamed song by a female artist in a single day in 2026. Spotify framed both as year-to-date records and did not publish the underlying stream counts.\n\nThe rollout came with visuals to match. An official lyric video for "Patient Zero" — sparkle-lettered title card, the song\'s name wrapped around a parenthetical "Taylor Swift" — posted to her YouTube channel the same weekend. The full music video is a bigger production still to come: per Deadline and other trades, it was directed by Taylor and features Colin Farrell and Dakota Johnson, and is set to premiere during the 2026 MTV VMAs on Sept. 27 — the same night she receives the inaugural Artist Director Honor.\n\nThe critics were cooler than the counters. Reviewing the four new tracks for Consequence, Cassidy Sollazzo landed on a shrug — "the encore sounds a lot like the show we just sat through" — and argued Taylor had drifted into "a predictable, bordering-on-bland caricature." The split is the story of the weekend: a record-setting single day on Spotify and a lukewarm critical reception, arriving together.\n\nThe commercial run kept building abroad. On the ARIA chart dated Oct. 2, 2026, the Encore sent The Life of a Showgirl back to No. 1 in Australia — a jump from No. 23 the week before — while "Patient Zero" debuted at No. 1 on the ARIA Singles Chart, and all four new Encore songs took four of the top five singles spots. A clean Australian chart double a week on from the release.',
-        // No `video` field on purpose: the lyric-video frame is used as a plain
-        // credited photo (and the video is cited as a source below). Declaring
-        // it as `video` here would make the ytimg-still-as-hero the moment's own
-        // video frame, which the #2080/#2081 feed-card rule suppresses on the
-        // card and which the video-affordance real-vault count tests (issue
-        // #4134) treat as a tripwire — a seed-only lane cannot move those counts.
+        // Until 2026-12-02 this moment carried no `video`: the count of
+        // video-carrying moments was hard-locked in video-affordance.test.ts
+        // (issue #4134). That test is a floor now, so the lyric video is the
+        // moment's `video` above and this frame of it is the hero still.
         photos: [
           {
             url: 'https://i.ytimg.com/vi/BpR280fXISA/maxresdefault.jpg',
@@ -17097,16 +17216,19 @@ export default {
         'Alongside "Cleveland!," one of four new songs on The Life of a Showgirl: The Encore, Taylor posted a lyric video built from never-before-seen home footage of the road trip she and Travis Kelce took through his Cleveland Heights, Ohio hometown — Kelce at the wheel, Taylor filming from the passenger seat, and a closing shot of a white dress and roller skates marked with 13 hearts.',
       sourceUrl: 'https://www.youtube.com/watch?v=jfVVXYTZykw',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the lyric video this moment is about, from
+      // her own channel (oEmbed-verified).
+      video: {
+        youtubeId: 'jfVVXYTZykw',
+        title: 'Taylor Swift - Cleveland! (Official Lyric Video)',
+      },
       moment: {
         context:
           'When The Life of a Showgirl: The Encore arrived on Friday, Sept. 25, 2026, one of its four new songs came with an unusually personal visual. The lyric video for "Cleveland!" — posted to Taylor\'s official YouTube — is stitched together from home footage of a road trip she and Travis Kelce took through Cleveland Heights, Ohio, the suburb where he grew up. E! News and Just Jared both walked through the clips: Kelce at the wheel in a blue striped shirt, black cap and gold chain, a big grin on his face; a highway sign pointing them toward Cleveland; Taylor turning the camera on herself in the passenger seat; a shopping strip and a tree-lined neighborhood; and a return to Cleveland Heights High School, which Kelce attended.\n\nThe song itself maps the trip — Taylor sings about her love taking her to Cleveland and showing her "The Heights," and by the final chorus the city has led her to wearing white. A lyric-by-lyric read of the song in Sports Illustrated finds a wink at the New Heights podcast and a nod to the porch of the house where Kelce grew up, and notes that the chorus shifts to refer to their marriage. The video closes on the image that matches that line: a woman, seemingly Taylor, in a white dress and roller skates decorated with 13 hearts, her favorite number. The footage is city-level and self-published — Cleveland Heights is named, but no addresses or venues — and it belongs to the current era because that is when the video dropped, even though the trip it documents came earlier.\n\nThe Kelce family answered in public within days. On the Sept. 30 episode of New Heights, Travis said "Cleveland is rocking right now!" and thanked Taylor for giving the city "a little more life," while Jason called it "incredible" and said he and his wife, Kylie, had been playing it a lot at home (PinkNews).',
-        // No `video` field on purpose (same reasoning as
-        // 'patient-zero-released-spotify-records' above): the official lyric-video
-        // frame is used as a plain credited photo and the video is cited as a
-        // source. Declaring `video` here would make the ytimg still the moment's
-        // own video frame, which the #2080/#2081 feed-card rule suppresses and
-        // the video-affordance real-vault count tests (#4134) treat as a
-        // tripwire a seed-only lane cannot move.
+        // Until 2026-12-02 this moment carried no `video`, for the same reason
+        // as 'patient-zero-released-spotify-records' above (the count test in
+        // issue #4134, now a floor). The lyric video is the moment's `video`
+        // above and this frame of it is the hero still.
         photos: [
           {
             url: 'https://i.ytimg.com/vi/jfVVXYTZykw/maxresdefault.jpg',
@@ -17211,6 +17333,13 @@ export default {
       sourceUrl:
         'https://www.nbcnews.com/pop-culture/pop-culture-news/taylor-swift-mtv-vmas-2026-breaks-beyonce-tie-debuts-patient-zero-rcna600112',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: MTV's own upload of the Video of the Year
+      // win and the Dolly Parton dedication (oEmbed-verified, author MTV;
+      // uploaded the night of the show).
+      video: {
+        youtubeId: 'd-uYZWQRPI0',
+        title: 'Taylor Swift Wins Video of the Year for "The Fate of Ophelia" | 2026 VMAs',
+      },
       moment: {
         context:
           'The 2026 MTV Video Music Awards, held Sunday, Sept. 27 at the Peacock Theater in Los Angeles and hosted by Snoop Dogg, turned into a record-setting night for Taylor. She accepted the inaugural Artist Director Honors — the award MTV created for her and announced five days earlier — presented on stage by Dakota Johnson, then won Best Direction for "Opalite" and, in the night\'s marquee category, Video of the Year for the self-directed "The Fate of Ophelia."\n\nThe two competitive Moon Persons lifted her career total to 32, moving her past Beyoncé (30) as the most-awarded artist the show has ever had; counted with the honorary Artist Director trophy, she left the Peacock Theater with 33 VMAs, more than anyone in the ceremony\'s history. Madonna led the field on the night with a haul that included Artist of the Year.\n\nAccepting Video of the Year, Taylor turned the moment into a tribute. She dedicated the award to "the ultimate showgirl," the late Dolly Parton — who had died the month before — praising the vividness of her storytelling: "Every single song that she wrote, her storytelling was so vivid and so rich... I think we were all very lucky to share this planet with Dolly Parton for a time." Kacey Musgraves paid her own tribute to Parton during the broadcast.\n\nThe night also delivered the visual the Encore rollout had been building toward: the full "Patient Zero" music video, which Taylor directed with cinematography by Emmanuel Lubezki, had its world premiere during the show. The star-filled cut features Dakota Johnson and Colin Farrell, with a cameo from Cara Delevingne as the "other woman" and a black-tie-party appearance by Rams quarterback Matthew Stafford and his wife, Kelly.',
@@ -17317,6 +17446,17 @@ export default {
             accessed_at: '2026-09-28',
             reliability_score: 4,
             notes: 'Source for the Matthew Stafford (and wife Kelly) black-tie-party cameo in the "Patient Zero" video.',
+          },
+          {
+            outlet: 'YouTube — MTV',
+            url: 'https://www.youtube.com/watch?v=d-uYZWQRPI0',
+            source_title: 'Taylor Swift Wins Video of the Year for "The Fate of Ophelia" | 2026 VMAs',
+            publisher: 'MTV',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "MTV's own upload of the acceptance, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author MTV); its description gives the dedication to Dolly Parton.",
           },
         ],
       },

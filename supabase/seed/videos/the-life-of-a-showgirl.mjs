@@ -41,6 +41,43 @@ const embed = (id) => ({
   oembed_fetched_at: '2026-07-09',
   attribution: 'Taylor Swift — official YouTube channel',
 });
+// Dated variants of yt()/embed() for records added after the 2026-07-09 pass:
+// the citation and the embed carry the day the upload was actually re-checked.
+const ytOn = (id, title, checkedOn) => ({
+  source_url: `https://www.youtube.com/watch?v=${id}`,
+  source_title: title,
+  publisher: 'Taylor Swift (official YouTube channel)',
+  source_type: 'official',
+  accessed_at: checkedOn,
+  reliability_score: 5,
+  excerpt: null,
+  notes: `official upload on the verified Taylor Swift channel — oEmbed-verified ${checkedOn}`,
+});
+const embedOn = (id, fetchedOn) => ({
+  kind: 'oembed',
+  rights: 'platform_tos',
+  provider: 'youtube',
+  post_url: `https://www.youtube.com/watch?v=${id}`,
+  oembed_fetched_at: fetchedOn,
+  attribution: 'Taylor Swift — official YouTube channel',
+});
+// One official upload from her own channel that is a work with no director
+// credit of its own (lyric video, visualizer): the upload is the whole record.
+const channelVideo = ({ slug, kind, title, releasedOn, song, summary, id, uploadTitle }) => ({
+  slug,
+  kind,
+  title,
+  director: null,
+  releasedOn,
+  relatedSongs: [song],
+  tags: ['Music'],
+  summary,
+  symbolism: null,
+  easterEggs: [],
+  officialUrl: `https://www.youtube.com/watch?v=${id}`,
+  media: [embedOn(id, '2026-12-02')],
+  sources: [ytOn(id, uploadTitle, '2026-12-02')],
+});
 
 import { appearance, pressSource, upload } from './_appearance-helpers.mjs';
 
@@ -455,15 +492,20 @@ export default {
       releasedOn: '2025-10-06',
       summary:
         'Roughly twenty minutes with Fallon on the new album, the engagement and regaining her masters — including why she is not playing the 2026 Super Bowl halftime show. An extended cut aired as its own special four days later.',
-      youtubeId: 'GzjZqH0WRwE',
+      // 2026-12-02: the upload this record first embedded (GzjZqH0WRwE) is now
+      // a private video (oEmbed 403, thumbnail 404). Repointed to the show's
+      // own live upload of the same interview: 20:53, posted 2026-10-06, its
+      // chapter list running from the album to the Super Bowl question.
+      youtubeId: '9qDW_ZKpvxI',
       channel: 'The Tonight Show Starring Jimmy Fallon',
       tags: ['Music', 'Relationship'],
       sources: [
         upload({
-          youtubeId: 'GzjZqH0WRwE',
+          youtubeId: '9qDW_ZKpvxI',
           title:
-            'Taylor Swift Stops by The Tonight Show | The Tonight Show Starring Jimmy Fallon',
+            "Taylor Swift Talks Travis Kelce's Proposal, Addresses Selena Gomez, Ed Sheeran & Super Bowl Rumors",
           channel: 'The Tonight Show Starring Jimmy Fallon',
+          note: "official upload on The Tonight Show Starring Jimmy Fallon's own channel — oEmbed-verified 2026-12-02 (HTTP 200, author_name matches); replaces GzjZqH0WRwE, which is now a private video",
         }),
         pressSource(
           'https://www.hollywoodreporter.com/music/music-news/taylor-swift-jimmy-fallon-tonight-show-life-of-a-showgirl-1236394527/',
@@ -585,5 +627,399 @@ export default {
         wiki('Opalite_(song)', 'Opalite (song)', 'documents the BUNT. remix and its release date'),
       ],
     },
+    // ── Video backfill (2026-12-02) ─────────────────────────────────────────
+    // Every id below was checked on 2026-12-02 two ways: YouTube oEmbed (HTTP
+    // 200, author on the channel allowlist in
+    // packages/shared/src/youtube-channels.mjs) and the watch page's own
+    // channel id, title and upload timestamp. On a work, releasedOn is that
+    // upload timestamp read in US Eastern time; on an appearance it is the day
+    // of the appearance. Nobody watched the videos end to end, so summaries
+    // claim only what the upload's title and description, or a press report
+    // read the same day, say.
+    {
+      // Issue #5508. Upload timestamp 2026-09-29T15:00:19-07:00. The premiere
+      // at the VMAs two days earlier, the directing credit, the
+      // cinematographer and the cast are from the NBC News report.
+      slug: 'patient-zero-mv',
+      kind: 'music_video',
+      title: 'Patient Zero',
+      director: 'Taylor Swift',
+      releasedOn: '2026-09-29',
+      relatedSongs: ['Patient Zero'],
+      tags: ['Music'],
+      summary:
+        'The video for the song that leads The Encore: directed by Taylor, shot by Emmanuel Lubezki, with Dakota Johnson and Colin Farrell. She introduced its premiere at the MTV VMAs on Sept. 27, 2026, and it reached her channel two days later.',
+      symbolism: null,
+      easterEggs: [],
+      officialUrl: 'https://www.youtube.com/watch?v=mw3kSNIxjqo',
+      media: [embedOn('mw3kSNIxjqo', '2026-12-02')],
+      sources: [
+        ytOn('mw3kSNIxjqo', 'Taylor Swift - Patient Zero (Official Music Video)', '2026-12-02'),
+        {
+          source_url:
+            'https://www.nbcnews.com/pop-culture/pop-culture-news/taylor-swift-mtv-vmas-2026-breaks-beyonce-tie-debuts-patient-zero-rcna600112',
+          source_title:
+            'Taylor Swift surpasses Beyoncé to become most decorated solo artist in MTV VMAs history',
+          publisher: 'NBC News',
+          source_type: 'reputable_press',
+          accessed_at: '2026-12-02',
+          reliability_score: 4,
+          excerpt: null,
+          notes:
+            'read directly 2026-12-02. Supports the premiere during the Sept. 27, 2026 VMAs, "directed by Swift," Johnson and Colin Farrell co-starring, and Emmanuel Lubezki on cinematography.',
+        },
+      ],
+    },
+    {
+      // Issue #5508 (the Oct. 5 cut, intake #5241). Upload timestamp
+      // 2026-10-04T21:00:36-07:00, midnight Eastern on Oct. 5. Kind follows
+      // the upload's own description ("Behind the scenes of 'Patient Zero'"),
+      // the same call the Shake It Off outtakes got in 1989.mjs. Runtime read
+      // off the watch page: 8:12, against 5:12 for the music video.
+      slug: 'patient-zero-expanded-video',
+      kind: 'documentary',
+      title: 'Patient Zero (Expanded Video)',
+      director: null,
+      releasedOn: '2026-10-05',
+      relatedSongs: ['Patient Zero'],
+      tags: ['Music'],
+      summary:
+        'An eight-minute "Expanded Video" for "Patient Zero," posted to her channel six days after the music video. The upload\'s own description calls it behind the scenes of the video.',
+      symbolism: null,
+      easterEggs: [],
+      officialUrl: 'https://www.youtube.com/watch?v=j8pR1tyoRFc',
+      media: [embedOn('j8pR1tyoRFc', '2026-12-02')],
+      sources: [ytOn('j8pR1tyoRFc', 'Taylor Swift - Patient Zero (Expanded Video)', '2026-12-02')],
+    },
+    {
+      // Issue #6891 (intake #7013). The tloas moment
+      // 'showgirl-cma-awards-2026-night' already embeds this id, so the feed
+      // shows it once; this row is what puts it on the Videos rail. Upload
+      // timestamp 2026-11-19T03:00:19-08:00, the morning after the show.
+      slug: 'cma-awards-2026-performance',
+      kind: 'performance',
+      title: 'I Knew It, I Knew You x Our Song (Live From The 60th CMA Awards)',
+      director: null,
+      releasedOn: '2026-11-18',
+      relatedSongs: ['I Knew It, I Knew You', 'Our Song'],
+      tags: ['Music'],
+      summary:
+        'Her first CMA Awards performance in 13 years: "I Knew It, I Knew You" into "Our Song," live from the 60th CMA Awards on Nov. 18, 2026, and on her own channel the next morning.',
+      symbolism: null,
+      easterEggs: [],
+      officialUrl: 'https://www.youtube.com/watch?v=LJC7mgjp5FQ',
+      media: [embedOn('LJC7mgjp5FQ', '2026-12-02')],
+      sources: [
+        ytOn(
+          'LJC7mgjp5FQ',
+          'Taylor Swift - I Knew It, I Knew You x Our Song (Live From The 60th CMA Awards)',
+          '2026-12-02',
+        ),
+        {
+          source_url:
+            'https://www.goodmorningamerica.com/culture/story/cma-awards-2026-taylor-swift-attends-performs-138221036',
+          source_title: 'Taylor Swift performs at CMAs for 1st time in 13 years',
+          publisher: 'Good Morning America',
+          source_type: 'reputable_press',
+          accessed_at: '2026-12-02',
+          reliability_score: 4,
+          excerpt: null,
+          notes: 'page loaded 2026-12-02. Supports the first CMA performance in 13 years.',
+        },
+      ],
+    },
+    // Appearances. Same shape and same rule as the 2026-08-12 block above:
+    // the upload on the channel that owns the footage, cited first.
+    appearance({
+      slug: 'icon-sessions-grammy-museum-conversation',
+      kind: 'interview',
+      title: 'The Icon Sessions with Taylor Swift — the Grammy Museum conversation',
+      releasedOn: '2026-08-18',
+      summary:
+        'The Recording Academy\'s full recording of her 20-year retrospective for its Songwriters & Composers Wing: CEO Harvey Mason jr. across from her at the Grammy Museum, two decades of songwriting on the table. Recorded Aug. 18, 2026 and released six days later.',
+      youtubeId: 'VJ0LV0T8C1E',
+      channel: 'GRAMMYS',
+      attribution: "GRAMMYs — the Recording Academy's official YouTube channel",
+      tags: ['Music'],
+      sources: [
+        upload({
+          youtubeId: 'VJ0LV0T8C1E',
+          title:
+            "The Icon Sessions with Taylor Swift — Presented by Recording Academy's Songwriters & Composers Wing",
+          channel: 'GRAMMYS',
+          note: "official upload on the Recording Academy's own channel (48:52, upload timestamp 2026-08-24T15:01:22-07:00) — oEmbed-verified 2026-12-02 (HTTP 200, author_name matches). Its description names the event, the Clive Davis Theater at the Grammy Museum, and Harvey Mason jr. as the interviewer. The Aug. 18 event date is from the tloas moment 'showgirl-grammy-museum-icon-sessions-retrospective'.",
+        }),
+      ],
+    }),
+    appearance({
+      slug: 'vmas-2026-artist-director-honors',
+      kind: 'award_speech',
+      title: 'Accepting the first Artist Director Honors — 2026 VMAs',
+      releasedOn: '2026-09-27',
+      summary:
+        'MTV\'s new Artist Director Honors, for a body of self-directed videos, goes to its first recipient. Dakota Johnson presented it.',
+      youtubeId: 'nUQ3fg3DA50',
+      channel: 'MTV',
+      tags: ['Music'],
+      sources: [
+        upload({
+          youtubeId: 'nUQ3fg3DA50',
+          title: 'Taylor Swift Receives the MTV VMA Artist Director Honors | 2026 VMAs',
+          channel: 'MTV',
+          note: "official upload on MTV's own channel, the broadcaster of the ceremony (upload timestamp 2026-09-27T19:13:53-07:00) — oEmbed-verified 2026-12-02 (HTTP 200, author_name matches). Its description: she accepts the inaugural honors, celebrating her self-directed music videos.",
+        }),
+        pressSource(
+          'https://www.nbcnews.com/pop-culture/pop-culture-news/taylor-swift-mtv-vmas-2026-breaks-beyonce-tie-debuts-patient-zero-rcna600112',
+          'Taylor Swift surpasses Beyoncé to become most decorated solo artist in MTV VMAs history',
+          'NBC News',
+          'read directly 2026-12-02. Supports the inaugural Artist Director Honors and Dakota Johnson presenting it.',
+        ),
+      ],
+    }),
+    appearance({
+      slug: 'vmas-2026-video-of-the-year',
+      kind: 'award_speech',
+      title: 'Accepting Video of the Year for "The Fate of Ophelia" — 2026 VMAs',
+      releasedOn: '2026-09-27',
+      summary:
+        'Video of the Year for "The Fate of Ophelia," her sixth win in the category by MTV\'s count. She dedicates it to the late Dolly Parton, "the ultimate showgirl."',
+      youtubeId: 'd-uYZWQRPI0',
+      channel: 'MTV',
+      tags: ['Music'],
+      sources: [
+        upload({
+          youtubeId: 'd-uYZWQRPI0',
+          title: 'Taylor Swift Wins Video of the Year for "The Fate of Ophelia" | 2026 VMAs',
+          channel: 'MTV',
+          note: "official upload on MTV's own channel, the broadcaster of the ceremony (upload timestamp 2026-09-27T19:34:10-07:00) — oEmbed-verified 2026-12-02 (HTTP 200, author_name matches). Its description gives the sixth career win in the category and the dedication to Dolly Parton.",
+        }),
+        pressSource(
+          'https://www.nbcnews.com/pop-culture/pop-culture-news/taylor-swift-mtv-vmas-2026-breaks-beyonce-tie-debuts-patient-zero-rcna600112',
+          'Taylor Swift surpasses Beyoncé to become most decorated solo artist in MTV VMAs history',
+          'NBC News',
+          'read directly 2026-12-02. Supports the Video of the Year win, the dedication and the "ultimate showgirl" quote.',
+        ),
+      ],
+    }),
+    appearance({
+      // Intake #7014. The clip went up on Nov. 19; the nominations themselves
+      // were announced Nov. 16 (tloas moment 'showgirl-2027-grammy-nominations').
+      slug: 'grammys-2027-nominations-announcement',
+      kind: 'press_event',
+      title: 'Announcing the 2027 GRAMMY nominees for Album and Song of the Year',
+      releasedOn: '2026-11-16',
+      summary:
+        'Taylor reads out the nominees for Album of the Year and Song of the Year at the 69th GRAMMY Awards, two categories her own work is up for.',
+      youtubeId: 'iRqlxTEgNlY',
+      channel: 'GRAMMYS',
+      attribution: "GRAMMYs — the Recording Academy's official YouTube channel",
+      tags: ['Music'],
+      sources: [
+        upload({
+          youtubeId: 'iRqlxTEgNlY',
+          title:
+            'TAYLOR SWIFT announces nominees for ALBUM OF THE YEAR & SONG OF THE YEAR for the 69th GRAMMY AWARDS',
+          channel: 'GRAMMYS',
+          note: "official upload on the Recording Academy's own channel (upload timestamp 2026-11-19T11:44:09-08:00) — oEmbed-verified 2026-12-02 (HTTP 200, author_name matches). That her own work is nominated in both categories is from the tloas moment 'showgirl-2027-grammy-nominations' and its sources.",
+        }),
+      ],
+    }),
+    // Lyric videos, all from her own channel. The album's went up together on
+    // Oct. 5, 2025 (upload timestamps 16:15 to 17:10 Pacific), two days after
+    // release; The Encore's four went up at 2026-09-25T17:01:38-07:00, the
+    // evening the edition came out. Ids for the album tracks are the ones the
+    // track records already carry (tracks/the-life-of-a-showgirl.mjs).
+    channelVideo({
+      slug: 'the-fate-of-ophelia-lyric-video',
+      kind: 'lyric_video',
+      title: 'The Fate of Ophelia (Lyric Video)',
+      releasedOn: '2025-10-05',
+      song: 'The Fate of Ophelia',
+      summary:
+        'The official lyric video for the lead single, posted to her channel on Oct. 5, 2025, the same day as the music video.',
+      id: 'rbmdfEQODOw',
+      uploadTitle: 'Taylor Swift - The Fate of Ophelia (Lyric Video)',
+    }),
+    channelVideo({
+      slug: 'father-figure-lyric-video',
+      kind: 'lyric_video',
+      title: 'Father Figure (Lyric Video)',
+      releasedOn: '2025-10-05',
+      song: 'Father Figure',
+      summary:
+        'The official lyric video for "Father Figure," posted to her channel on Oct. 5, 2025, two days after the album.',
+      id: '98SmlWOKuME',
+      uploadTitle: 'Taylor Swift - Father Figure (Lyric Video)',
+    }),
+    channelVideo({
+      slug: 'eldest-daughter-lyric-video',
+      kind: 'lyric_video',
+      title: 'Eldest Daughter (Lyric Video)',
+      releasedOn: '2025-10-05',
+      song: 'Eldest Daughter',
+      summary:
+        'The official lyric video for "Eldest Daughter," posted to her channel on Oct. 5, 2025, two days after the album.',
+      id: 'HwQnW_ZRKhc',
+      uploadTitle: 'Taylor Swift - Eldest Daughter (Lyric Video)',
+    }),
+    channelVideo({
+      slug: 'ruin-the-friendship-lyric-video',
+      kind: 'lyric_video',
+      title: 'Ruin the Friendship (Lyric Video)',
+      releasedOn: '2025-10-05',
+      song: 'Ruin the Friendship',
+      summary:
+        'The official lyric video for "Ruin the Friendship," posted to her channel on Oct. 5, 2025, two days after the album.',
+      id: 'WQCPl5rTMDQ',
+      uploadTitle: 'Taylor Swift - Ruin The Friendship (Lyric Video)',
+    }),
+    channelVideo({
+      slug: 'actually-romantic-lyric-video',
+      kind: 'lyric_video',
+      title: 'Actually Romantic (Lyric Video)',
+      releasedOn: '2025-10-05',
+      song: 'Actually Romantic',
+      summary:
+        'The official lyric video for "Actually Romantic," posted to her channel on Oct. 5, 2025, two days after the album.',
+      id: 'FnEg1RgmqO4',
+      uploadTitle: 'Taylor Swift - Actually Romantic (Lyric Video)',
+    }),
+    channelVideo({
+      slug: 'wish-list-lyric-video',
+      kind: 'lyric_video',
+      title: 'Wish List (Lyric Video)',
+      releasedOn: '2025-10-05',
+      song: 'Wish List',
+      summary:
+        'The official lyric video for "Wish List," posted to her channel on Oct. 5, 2025, two days after the album.',
+      id: 'wqgUzLHgNMI',
+      uploadTitle: 'Taylor Swift - Wi$h Li$t (Lyric Video)',
+    }),
+    channelVideo({
+      slug: 'wood-lyric-video',
+      kind: 'lyric_video',
+      title: 'Wood (Lyric Video)',
+      releasedOn: '2025-10-05',
+      song: 'Wood',
+      summary:
+        'The official lyric video for "Wood," posted to her channel on Oct. 5, 2025, two days after the album.',
+      id: '6m50keINEOI',
+      uploadTitle: 'Taylor Swift - Wood (Lyric Video)',
+    }),
+    channelVideo({
+      slug: 'cancelled-lyric-video',
+      kind: 'lyric_video',
+      title: 'Cancelled! (Lyric Video)',
+      releasedOn: '2025-10-05',
+      song: 'Cancelled!',
+      summary:
+        'The official lyric video for "Cancelled!," posted to her channel on Oct. 5, 2025, two days after the album.',
+      id: 'F-5XoUZ42Tc',
+      uploadTitle: 'Taylor Swift - CANCELLED! (Lyric Video)',
+    }),
+    channelVideo({
+      slug: 'honey-lyric-video',
+      kind: 'lyric_video',
+      title: 'Honey (Lyric Video)',
+      releasedOn: '2025-10-05',
+      song: 'Honey',
+      summary:
+        'The official lyric video for "Honey," posted to her channel on Oct. 5, 2025, two days after the album.',
+      id: '4-EzK5UB40U',
+      uploadTitle: 'Taylor Swift - Honey (Lyric Video)',
+    }),
+    channelVideo({
+      slug: 'the-life-of-a-showgirl-title-track-lyric-video',
+      kind: 'lyric_video',
+      title: 'The Life of a Showgirl (Lyric Video)',
+      releasedOn: '2025-10-05',
+      song: 'The Life of a Showgirl',
+      summary:
+        'The official lyric video for the title track, her duet with Sabrina Carpenter, posted to her channel on Oct. 5, 2025, two days after the album.',
+      id: 'OU6362Nggg0',
+      uploadTitle: 'Taylor Swift - The Life of a Showgirl (Feat. Sabrina Carpenter) (Lyric Video)',
+    }),
+    channelVideo({
+      slug: 'patient-zero-lyric-video',
+      kind: 'lyric_video',
+      title: 'Patient Zero (Lyric Video)',
+      releasedOn: '2026-09-25',
+      song: 'Patient Zero',
+      summary:
+        'The official lyric video for "Patient Zero," posted to her channel on Sept. 25, 2026, the day The Encore came out and four days before the music video.',
+      id: 'BpR280fXISA',
+      uploadTitle: 'Taylor Swift - Patient Zero (Official Lyric Video)',
+    }),
+    channelVideo({
+      slug: 'cleveland-lyric-video',
+      kind: 'lyric_video',
+      title: 'Cleveland! (Lyric Video)',
+      releasedOn: '2026-09-25',
+      song: 'Cleveland!',
+      summary:
+        'The official lyric video for "Cleveland!," one of the four new songs on The Encore, posted to her channel on Sept. 25, 2026, the day the edition came out.',
+      id: 'jfVVXYTZykw',
+      uploadTitle: 'Taylor Swift - Cleveland! (Official Lyric Video)',
+    }),
+    channelVideo({
+      // Intake #5237.
+      slug: 'pink-clouding-lyric-video',
+      kind: 'lyric_video',
+      title: 'Pink Clouding (Lyric Video)',
+      releasedOn: '2026-09-25',
+      song: 'Pink Clouding',
+      summary:
+        'The official lyric video for "Pink Clouding," one of the four new songs on The Encore, posted to her channel on Sept. 25, 2026, the day the edition came out.',
+      id: 'kXOKQCtttbw',
+      uploadTitle: 'Taylor Swift - Pink Clouding (Official Lyric Video)',
+    }),
+    channelVideo({
+      // Intake #5238.
+      slug: 'babylon-lyric-video',
+      kind: 'lyric_video',
+      title: 'Babylon (Lyric Video)',
+      releasedOn: '2026-09-25',
+      song: 'Babylon',
+      summary:
+        'The official lyric video for "Babylon," one of the four new songs on The Encore, posted to her channel on Sept. 25, 2026, the day the edition came out.',
+      id: 'tZnNLoPKriU',
+      uploadTitle: 'Taylor Swift - Babylon (Official Lyric Video)',
+    }),
+    // The other three "Opalite" remix visualizers. Her channel posted all four
+    // within seconds of each other (upload timestamps 2026-02-23T11:30 Pacific),
+    // the BUNT. remix above among them.
+    channelVideo({
+      slug: 'opalite-chris-lake-remix-visualizer',
+      kind: 'visualizer',
+      title: 'Opalite (Chris Lake Remix) (Visualizer)',
+      releasedOn: '2026-02-23',
+      song: 'Opalite',
+      summary:
+        'Official visualizer for the Chris Lake remix of "Opalite," posted to her channel on Feb. 23, 2026.',
+      id: 'ZeiAo9SeDE8',
+      uploadTitle: 'Taylor Swift - Opalite (Chris Lake Remix) (Visualizer)',
+    }),
+    channelVideo({
+      slug: 'opalite-skream-remix-visualizer',
+      kind: 'visualizer',
+      title: 'Opalite (Skream Remix) (Visualizer)',
+      releasedOn: '2026-02-23',
+      song: 'Opalite',
+      summary:
+        'Official visualizer for the Skream remix of "Opalite," posted to her channel on Feb. 23, 2026.',
+      id: 'K3jkKvnemws',
+      uploadTitle: 'Taylor Swift - Opalite (Skream Remix) (Visualizer)',
+    }),
+    channelVideo({
+      slug: 'opalite-ely-oaks-remix-visualizer',
+      kind: 'visualizer',
+      title: 'Opalite (Ely Oaks Remix) (Visualizer)',
+      releasedOn: '2026-02-23',
+      song: 'Opalite',
+      summary:
+        'Official visualizer for the Ely Oaks remix of "Opalite," posted to her channel on Feb. 23, 2026.',
+      id: 'wNYl89BsIyg',
+      uploadTitle: 'Taylor Swift - Opalite (Ely Oaks Remix) (Visualizer)',
+    }),
   ],
 };
