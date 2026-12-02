@@ -24,11 +24,14 @@ import { validatePhotoInventoryBinding, validateQueueItem } from './lib/queue-sc
 import { approvalStatus } from './lib/queue.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { parseLessons } from './lib/lessons.mjs';
-import { validatePhotoEntry } from './lib/photo-library.mjs';
+import { isBlockedPhotoEntry, validatePhotoEntry } from './lib/photo-library.mjs';
+import { altTextFindings } from './lib/alt-text-ratchet.mjs';
 import { readLedger, validateLedgerEntries } from './lib/image-ledger.mjs';
+import { VIDEO_LIBRARY_RELATIVE, loadVideoLibrary, validateVideoBinding, validateVideoLibrary } from './lib/video-library.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const photoLibrary = JSON.parse(await readFile(path.join(ROOT, 'social', 'photo-library.json'), 'utf8')).photos;
+const videoLibrary = loadVideoLibrary(ROOT);
 
 /** 1.5 MB cap on library photos, enforced from the recorded `bytes` because the
  * auto-merge-content.yml Contents-API size check sees only the ~131-byte LFS
@@ -51,8 +54,11 @@ const OVERSIZE_GRANDFATHERED = new Set([
  * 2026-10-06), so CI is its only reviewer. Returns `id: reason` strings. */
 export function validatePhotoLibrary(photos) {
   if (!Array.isArray(photos)) return ['photo-library.json: `photos` must be an array'];
+  const blockedIds = new Set(photos.filter((photo) => isBlockedPhotoEntry(photo)).map((photo) => photo.id));
   return photos.flatMap((photo, i) => {
     const findings = validatePhotoEntry(photo ?? {});
+    // A padded variant is the same photograph as its original (make-ig-variants.mjs), so a block covers both.
+    if (blockedIds.has(photo?.variantOf) && !isBlockedPhotoEntry(photo)) findings.push(`variantOf ${photo.variantOf} is blocked — copy its "blocked" reason onto this variant`);
     // Photos are Git LFS pointers in CI, so every tool relies on these recorded
     // file facts instead of reading the binary (docs/decisions.md 2026-10-07).
     if (!/^[0-9a-f]{64}$/.test(photo?.sha256 ?? '')) findings.push('sha256 is required (64 hex chars of the stored file)');
@@ -105,7 +111,7 @@ export async function validateDir(dir, activeLessonIds = []) {
       failures.push({ file, findings: [`unparseable JSON: ${err.message ?? err}`] });
       continue;
     }
-    const findings = [...validateQueueItem(data, { activeLessonIds }), ...validatePhotoInventoryBinding(data, photoLibrary)];
+    const findings = [...validateQueueItem(data, { activeLessonIds }), ...validatePhotoInventoryBinding(data, photoLibrary), ...validateVideoBinding(data, videoLibrary)];
     if (findings.length) failures.push({ file, findings });
     // docs/social/RULINGS-SOCIAL.md A6 ("validate-queue prints unstamped drafts as
     // warnings") — every draft legitimately arrives with no `approval` at
@@ -178,11 +184,18 @@ async function main() {
     }
   }
 
-  const libraryFindings = validatePhotoLibrary(photoLibrary);
+  const libraryFindings = [...validatePhotoLibrary(photoLibrary), ...altTextFindings(photoLibrary)];
   if (libraryFindings.length) {
     console.error('\nFAIL social/photo-library.json');
     for (const finding of libraryFindings) console.error(`  - ${finding}`);
     console.error(`\nvalidate-queue: ${libraryFindings.length} photo-library finding(s) — see above.`);
+    process.exit(1);
+  }
+
+  const videoFindings = validateVideoLibrary(videoLibrary);
+  if (videoFindings.length) {
+    console.error(`\nFAIL ${VIDEO_LIBRARY_RELATIVE}`);
+    for (const finding of videoFindings) console.error(`  - ${finding}`);
     process.exit(1);
   }
 

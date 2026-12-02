@@ -8,7 +8,9 @@ is in the reviewing/approving business, not the rule-making business.
 **Signed off by the owner in chat 2026-10-01** (rows 1–5 as written; row 6
 reworded at his request). **Row 2 reworded by the owner in chat 2026-10-01**
 (uncredited photos are fine — see the normative text below; edited here on his
-explicit instruction, `docs/decisions.md` 2026-10-01).
+explicit instruction, `docs/decisions.md` 2026-10-01). **Row 5 amended on the
+owner's decision in chat 2026-12-02** (video on Instagram and X is allowed —
+`docs/decisions.md` 2026-12-02, issue #7318).
 
 **Everything not listed here is Tree's and Marjorie's to decide** — format
 (photo, card, screenshot, text), cadence, hooks, pillars, experiments, targets,
@@ -23,7 +25,7 @@ Marjorie owns growth goals; **Fable rules** on any taste dispute between them
 | 2 | **Rights.** Credit the photographer whenever we know who they are; when we don't, the photo may post with no credit line; takedown on request, no argument; no watermarked images and no fan edits without the creator's permission; no lyrics in cards | known credit bound to the library entry, `mediaSource` required: `check-drafts.mjs` `checkMedia` + `lib/queue-schema.mjs` (hard-coded, not in `strategy-params.json`); no-lyrics: Tree's rubric gate (`notEmbarrassed` ≥4) and takedown on request (not machine-checkable) |
 | 3 | **No AI-generated images of Taylor** | `check-drafts.mjs` media-kind/inventory gate (`era-art`/uncleared images rejected); Tree's rubric gate |
 | 4 | **Sensitive personal-life topics are confirmed-only**; no fabricated facts; never speak as Taylor; always labelled fan-made. **Extended by the owner, 2026-10-14 (Tidewatch D5): confirmed-only also governs the site's live feed and push**, under a stricter bar | the normative text below (moved here from the strategy doc, which Tree can edit); `check-drafts.mjs` voice rules; Tree's rubric gate; live feed and push: the Tidewatch fact-check's personal-life bar (not built yet, P2-03) |
-| 5 | **Platform limits.** X 280 weighted characters; Instagram needs an image in its aspect window; a story-unique `campaign` on every item; no Reels/video (not automatable) | `check-drafts.mjs` `checkLength`/`checkMedia`/`checkCampaignPair`, `lib/queue-schema.mjs`, `lib/platforms.mjs` |
+| 5 | **Platform limits.** X 280 weighted characters; Instagram needs an image in its aspect window; a story-unique `campaign` on every item. **Amended by the owner, 2026-12-02: video is allowed on Instagram and X** (replaces "no Reels/video (not automatable)"). Only our own silent render of the live site, kept as a library video that a draft references by id, with a poster still that posts instead if the video cannot; never downloaded or re-uploaded official or broadcast footage, never music. Every other row applies to a video post unchanged; `SOCIAL_VIDEO_ENABLED` is the kill switch. Posting video is not built yet (issue #7318, slices 2–4): today the gates refuse every video draft | `check-drafts.mjs` `checkLength`/`checkMedia`/`checkCampaignPair`, `lib/queue-schema.mjs`, `lib/platforms.mjs`; video: `lib/video-item.mjs`, `lib/video-library.mjs`, `social/library/videos.json` |
 | 6 | **Replies and DMs are human — for now.** The owner answers every reply and DM himself and must be notified of each one. Automated replies to real people are expected once the account is big enough; switching them on is an owner decision, not a ban. No new channel, account, payment or spend without the owner (paid X API metrics declined 2026-10-01). Never tease an unshipped feature | `docs/agents/tree.md` rails; `scripts/check-routine-workflows.mjs`; owner ✅ |
 
 Guardrail checks live in code and have **no parameter**: `social/strategy-params.json`

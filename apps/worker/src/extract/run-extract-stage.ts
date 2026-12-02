@@ -12,6 +12,7 @@ import {
 } from './extract-stage-data';
 import { emptyResult, recordDiscard, recordV2Hold, type ExtractStageResult } from './extract-stage-result';
 import { finishExtractStage } from './extract-stage-finish';
+import { logExtractOutcome } from './hold-log';
 import { extractWithLLM } from './haiku-client';
 import { resolveImageUrl, youtubeThumbnail } from './image-resolve';
 import { resolveYouTubeEmbed } from './youtube-embed';
@@ -22,7 +23,7 @@ import {
   createSignificanceStore, runSignificanceStep, significanceMode, type SignificanceAssessment, type SignificanceStep,
 } from './significance-stage';
 import {
-  composeV2Item, createJudgeStore, createWriterStore, DEFERRED_HOLDS, hasFacts, rewriteMergedOriginal, tierFloorHold, writerMode,
+  composeForStory, createJudgeStore, createWriterStore, hasFacts, rewriteMergedForStory, tierFloorHold, writerMode,
 } from './v2-stage';
 import { loadPendingStories, recordV2Attempt } from './v2-retry';
 import { runShadow } from './v2-shadow';
@@ -119,6 +120,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
       }
       if (extracted.kind === 'skip') {
         result.skipped += 1;
+        logExtractOutcome('skipped', extracted.skipReason ?? 'unspecified', story.id, story.canonical_title, sources);
       } else {
         const currentItem = extracted.currentItem;
         if (writerV2 && currentItem && !hasFacts(currentItem)) {
@@ -150,9 +152,11 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           }
           if (floorHold) {
             recordV2Hold(result, 'below_tier_floor');
+            logExtractOutcome('held', 'below_tier_floor', story.id, currentItem.headline, sources);
           } else if (decision.action === 'hold') {
             result.dedupeHeld += 1;
             errors.push(`dedupe gate held story ${story.id}: ${decision.reason}`);
+            logExtractOutcome('held', `same_event_gate:${decision.reason}`, story.id, currentItem.headline, sources);
             continue;
           } else if (decision.action === 'attach_video') {
             result.attachedToVideo += 1;
@@ -177,20 +181,14 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
               }
               const rewritten = decision.action === 'merge' && decision.needsRewrite && decision.mergedFacts
                 && writerV2 && v2Stores && hasFacts(currentItem)
-                ? await rewriteMergedOriginal(
-                  db,
-                  v2Stores,
+                ? await rewriteMergedForStory(
+                  db, result, v2Stores, story,
                   { ...currentItem, headline: original.headline as string, facts: decision.mergedFacts },
                   decision.mergedSources ?? sources,
                   CURRENT_ERA_ID,
                 )
                 : undefined;
-              if (rewritten?.deferred) {
-                result.dedupeMerged -= 1;
-                result.v2Deferred += 1;
-                await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');
-                continue;
-              }
+              if (rewritten === 'retry') continue;
               await mergeNewFactsIntoOriginal(
                 db,
                 decision.candidateId,
@@ -235,12 +233,8 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
               if (capHold) {
                 v2Write = capHold;
               } else if (writerV2 && v2Stores && hasFacts(currentItem)) {
-                const composed = await composeV2Item(db, v2Stores, currentItem, sources, CURRENT_ERA_ID);
-                if (composed.v2.holdReason && DEFERRED_HOLDS.includes(composed.v2.holdReason)) {
-                  result.v2Deferred += 1;
-                  await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');
-                  continue;
-                }
+                const composed = await composeForStory(db, result, v2Stores, story, currentItem, sources, CURRENT_ERA_ID);
+                if (!composed) continue;
                 toWrite = composed.item;
                 v2Write = composed.v2;
               } else if (mode === 'shadow' && v2Stores && hasFacts(currentItem)) {
@@ -262,8 +256,10 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                 sig.verdict,
               );
               if (!written.redlineOk) {
-                if (v2Write?.holdReason) recordV2Hold(result, v2Write.holdReason);
-                else result.screenedOut += 1;
+                if (v2Write?.holdReason) {
+                  recordV2Hold(result, v2Write.holdReason);
+                  logExtractOutcome('held', v2Write.holdReason, story.id, toWrite.headline, sources);
+                } else result.screenedOut += 1;
               }
               else {
                 result.extracted += 1;

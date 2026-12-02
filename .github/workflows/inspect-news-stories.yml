@@ -1,0 +1,60 @@
+# Read-only news pipeline inspector (issue #7328): SELECTs the news_story,
+# news_story_source, news_raw_item and current_item rows from the last N days
+# and writes ONE JSON document to the job log between the markers
+# ===NEWS-STORIES-JSON-BEGIN=== / ===NEWS-STORIES-JSON-END=== and to the
+# `news-stories` artifact. No writes, no LLM calls. The repo is PUBLIC and so
+# are the log and artifact, so only already-public news metadata is read.
+name: inspect-news-stories
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Look-back window in days (integer, 1-30)'
+        type: string
+        required: false
+        default: '14'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: inspect-news-stories
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout (resolve local composite actions)
+        uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-repo
+        with:
+          npm-ci: 'true'
+
+      - name: Validate inputs
+        env:
+          INPUT_DAYS: ${{ inputs.days }}
+        run: |
+          if ! [[ "$INPUT_DAYS" =~ ^[0-9]+$ ]] || [ "$INPUT_DAYS" -lt 1 ] || [ "$INPUT_DAYS" -gt 30 ]; then
+            echo "::error::days must be an integer from 1 to 30"
+            exit 1
+          fi
+
+      - name: Inspect the news rows
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          INSPECT_DAYS: ${{ inputs.days }}
+          NEWS_STORIES_OUT: ${{ runner.temp }}/news-stories.json
+        run: node scripts/news/inspect-news-stories.mjs
+
+      - name: Upload the JSON
+        uses: actions/upload-artifact@v7
+        with:
+          name: news-stories
+          path: ${{ runner.temp }}/news-stories.json
+          retention-days: 3
+          if-no-files-found: error

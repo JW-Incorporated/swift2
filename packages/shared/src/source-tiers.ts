@@ -63,6 +63,21 @@ export const OUTLET_TIER_MAP: Record<string, OutletTierEntry> = {
   'tennessean.com': { name: 'The Tennessean', tier: 'established' },
   'kansascity.com': { name: 'The Kansas City Star', tier: 'established' },
   'pitchfork.com': { name: 'Pitchfork', tier: 'established' },
+  'forbes.com': { name: 'Forbes', tier: 'established' },
+  'nbcnews.com': { name: 'NBC News', tier: 'established' },
+  'cbsnews.com': { name: 'CBS News', tier: 'established' },
+  'today.com': { name: 'Today', tier: 'established' },
+  'apnews.com': { name: 'The Associated Press', tier: 'established' },
+  'reuters.com': { name: 'Reuters', tier: 'established' },
+  'usatoday.com': { name: 'USA Today', tier: 'established' },
+  'snopes.com': { name: 'Snopes', tier: 'established' },
+  'abcnews.go.com': { name: 'ABC News', tier: 'established' },
+  'abcnews.com': { name: 'ABC News', tier: 'established' },
+  'bostonglobe.com': { name: 'The Boston Globe', tier: 'established' },
+  'boston.com': { name: 'Boston.com', tier: 'established' },
+  'washingtonpost.com': { name: 'The Washington Post', tier: 'established' },
+  'pollstar.com': { name: 'Pollstar', tier: 'established' },
+  'cnn.com': { name: 'CNN', tier: 'established' },
 };
 
 /** Case-insensitive, `www.`-stripped lookup. Unknown domain -> undefined (caller must keep the item unverified). */
@@ -70,6 +85,16 @@ export function lookupOutletTier(domain: string): OutletTierEntry | undefined {
   const normalized = domain.toLowerCase().replace(/^www\./, '');
   return OUTLET_TIER_MAP[normalized];
 }
+
+const outletNameKey = (name: string): string => name.trim().toLowerCase().replace(/^the\s+/, '');
+
+/** Publisher-site URL for an exact outlet NAME on the map (case-insensitive, a leading "The" ignored); an unlisted name -> undefined, never a guess. Identity only: the tier still comes from a resolved URL. */
+export function lookupOutletUrl(name: string): string | undefined {
+  return OUTLET_URL_BY_NAME.get(outletNameKey(name));
+}
+// Built once; walked in reverse so a name listed under several domains keeps its first one.
+const OUTLET_URL_BY_NAME = new Map<string, string>();
+for (const [domain, outlet] of Object.entries(OUTLET_TIER_MAP).reverse()) OUTLET_URL_BY_NAME.set(outletNameKey(outlet.name), `https://${domain}`);
 
 // ── Corroboration -> verification_status (rules-first credibility model) ───
 // Pure function of a story's corroboration breakdown — the base signal is
@@ -157,15 +182,12 @@ export const OFFICIAL_TICKETING_IDS: ReadonlySet<string> = new Set([
   'K8vZ9175dV7',
 ]);
 
-/** Direct-publisher domains that earn `established` on their own. */
-export const ESTABLISHED_DOMAINS: ReadonlySet<string> = new Set([
-  'billboard.com', 'variety.com', 'rollingstone.com', 'hollywoodreporter.com',
-  'wwd.com', 'deadline.com', 'stereogum.com', 'theguardian.com', 'bbc.co.uk',
-  'bbc.com', 'nytimes.com', 'people.com', 'etonline.com', 'vogue.com',
-  'elle.com', 'harpersbazaar.com', 'tennessean.com', 'kansascity.com',
-  'pitchfork.com', 'forbes.com', 'nbcnews.com', 'cbsnews.com', 'today.com',
-  'apnews.com', 'reuters.com', 'usatoday.com', 'snopes.com',
-]);
+/** Direct-publisher domains that earn `established` on their own. Derived from OUTLET_TIER_MAP so the worker and the rumor gate share one list. */
+export const ESTABLISHED_DOMAINS: ReadonlySet<string> = new Set(
+  Object.entries(OUTLET_TIER_MAP)
+    .filter(([, entry]) => entry.tier === 'established')
+    .map(([domain]) => domain),
+);
 
 /** Outlet NAMES (lowercase) that earn `established` when they appear as the
  * PRIMARY or "via"-carrier component of a rumor's `reportedBy` — see

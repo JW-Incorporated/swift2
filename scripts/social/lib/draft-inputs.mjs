@@ -8,6 +8,7 @@
 import { keywordsOf, textMatches } from '../../marjorie/lib/growth-coverage.mjs';
 import { parseLessons } from './lessons.mjs';
 import { assignBeatPhotos, buildPhotoLedger, eraAvailability } from './photo-ledger.mjs';
+import { refusedToday } from './rescue-marker.mjs';
 
 export const DAY_MS = 86_400_000;
 /** Step 3 of the prompt: at this many queued/open items the calendar has runway — skip calendar drafting. */
@@ -235,13 +236,16 @@ export function hiddenCluesFacts(cluePairs) {
  * Assembles the model's inputs. `data`: `{ now, library, calendarMd, lessonsMd,
  * posted, queue, openDrafts, closedPrs, intents, intakeIssues, eventStatus,
  * cluePairs (the hidden-clues lens seed, or null = unread),
- * igUsable (Set of Instagram-acceptable photo ids, or null = unchecked), warnings }` — each of posted/queue/openDrafts an array of `{ ref, data }`.
+ * igUsable (Set of Instagram-acceptable photo ids, or null = unchecked),
+ * samePictureAsPosted (Set of library ids that are the same picture as an already
+ * posted image, or null = unchecked — see draft-photo-offer.mjs), warnings }`
+ * — each of posted/queue/openDrafts an array of `{ ref, data }`.
  */
 export function buildDraftInputs(d) {
   const nowMs = Date.parse(d.now);
   const today = utcDay(nowMs);
   const days = [today, utcDay(nowMs + DAY_MS)];
-  const ledger = buildPhotoLedger(d.library, { posted: d.posted, queue: d.queue, openDrafts: d.openDrafts }, { igUsable: d.igUsable ?? null });
+  const ledger = buildPhotoLedger(d.library, { posted: d.posted, queue: d.queue, openDrafts: d.openDrafts }, { igUsable: d.igUsable ?? null, samePictureAsPosted: d.samePictureAsPosted ?? null });
   const held = [...d.queue, ...d.openDrafts];
   const hints = parsePhotoHints(d.calendarMd);
   const beats = parseCalendarBeats(d.calendarMd, days).map((b) => {
@@ -274,12 +278,14 @@ export function buildDraftInputs(d) {
       library: ledger.total,
       neverUsed: ledger.eligible.length,
       neverUsedButNotInstagramSized: ledger.igBlockedUnused,
+      samePictureAsPosted: ledger.samePictureDropped,
       heldInOpenPrs: [...ledger.used.entries()].filter(([, w]) => w.some((x) => x.kind === 'open-pr')).map(([id]) => id),
       eras: eraAvailability(d.library, ledger, assignedIds),
     },
     ...(hiddenClues ? { lenses: { 'hidden-clues': hiddenClues } } : {}),
     rules: activeRules(d.lessonsMd),
     rejections: recentRejections(d.closedPrs, nowMs),
+    refusedToday: refusedToday(d.closedPrs, nowMs),
     events: { status: d.eventStatus ?? null, ...uncoveredEvents(d.intakeIssues, social, nowMs, { scheduled: parseScheduledEvents(d.calendarMd) }) },
     inbox: inboxSummary(d.intents, nowMs),
     warnings: d.warnings ?? [],
@@ -296,7 +302,7 @@ export function summarizeInputs(inputs) {
     ...inputs.beats.map((b) => `  ${beatLine(b)}`),
     ...inputs.redrafts.map((r) => `  re-draft ask #${r.ask} by ${r.by}: ${r.alreadyDrafted ? 'already drafted' : r.items.slice(0, 80)}`),
     ...inputs.events.uncovered.filter((e) => e.source === 'calendar-scheduled').map((e) => `  scheduled event ${e.scheduledFor} (intake #${e.number}), nothing covers it: ${e.headline.slice(0, 80)}`),
-    `  photos: ${inputs.photos.neverUsed}/${inputs.photos.library} drawable (never used AND Instagram-sized; ${inputs.photos.neverUsedButNotInstagramSized} more never-used are outside IG's 0.8-1.91 aspect window); held by open PRs: ${inputs.photos.heldInOpenPrs.join(', ') || 'none'}; era-exhausted: ${exhausted.join(', ') || 'none'}`,
+    `  photos: ${inputs.photos.neverUsed}/${inputs.photos.library} drawable (never used AND Instagram-sized; ${inputs.photos.neverUsedButNotInstagramSized} more never-used are outside IG's 0.8-1.91 aspect window); held by open PRs: ${inputs.photos.heldInOpenPrs.join(', ') || 'none'};${inputs.photos.samePictureAsPosted?.length ? ` dropped as the same picture as an already posted image: ${inputs.photos.samePictureAsPosted.join(', ')};` : ''} era-exhausted: ${exhausted.join(', ') || 'none'}`,
     ...(inputs.lenses?.['hidden-clues']
       ? [`  hidden-clues lens: ${inputs.lenses['hidden-clues'].clues} clues (${inputs.lenses['hidden-clues'].confirmed} confirmed), earliest plant ${inputs.lenses['hidden-clues'].earliestPlant}, densest era ${inputs.lenses['hidden-clues'].densestEra.eraId} (${inputs.lenses['hidden-clues'].densestEra.clues}) — from ${inputs.lenses['hidden-clues'].sources.join(', ')}`]
       : ['  hidden-clues lens: not counted (seed unread) — do not assert a count']),

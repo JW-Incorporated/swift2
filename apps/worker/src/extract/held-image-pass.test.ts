@@ -101,7 +101,7 @@ describe('reresolveHeldImages', () => {
     expect(fetchImpl).toHaveBeenCalledWith(BILLBOARD, expect.anything());
     expect(updates[0]).toMatchObject({
       image_url: 'https://www.billboard.com/wp-content/og.jpg',
-      sources: [{ name: 'unknown', url: BILLBOARD, tier: 'established' }],
+      sources: [{ name: 'Billboard', url: BILLBOARD, tier: 'established' }],
     });
     expect(updates[0]).toMatchObject({ image_attempts: 1 });
     expect(updates[1]).toEqual({ redline_ok: true, quality_hold_reason: null });

@@ -26,6 +26,9 @@
 //     already a PR GitHub's native auto-merge is willing to land unattended —
 //     this job does not expand who/what may merge, it only keeps eligible
 //     branches from going stale before they get the chance to.
+//   - ALSO refreshes a PR (any branch name) that a known identity has already
+//     armed for auto-merge — refreshing only merges main in; landing it is
+//     still gated by the required checks.
 //   - Skips PARKED_LABELS (hold, cie:escalate, founder-decision) — same three
 //     labels watchdog.yml and auto-merge-content.yml already treat as "a
 //     human deliberately wants eyes on this", mirrored here for the same
@@ -44,15 +47,24 @@
 //   node scripts/automerge-keepup.mjs --prs-json /tmp/prs.json [--max 8]
 // prs-json is the JSON array from:
 //   gh pr list --state open --json number,headRefName,baseRefName,isDraft,\
-//     mergeStateStatus,labels,createdAt,author --limit 100
+//     mergeStateStatus,labels,createdAt,author,autoMergeRequest --limit 100
 // Prints one JSON array of { number, headRefName } candidates to refresh,
 // oldest-open first, to stdout. Exit 0 always (an empty array is a normal,
 // good outcome, not a failure) unless the input itself is unreadable/invalid
 // (exit 2 — the check itself is broken, not "nothing to do").
 
 import { readFileSync } from 'node:fs';
-import { evaluateBranchAuthorGate } from './automerge-branch-author-gate.mjs';
+import { evaluateBranchAuthorGate, isKnownContentAuthor } from './automerge-branch-author-gate.mjs';
 import { runMain } from './lib/cli.mjs';
+
+/**
+ * `gh pr list --json author` renders the Claude GitHub App as `app/claude`;
+ * the gate's lists hold `claude[bot]` (what `pull_request.user.login` returns
+ * in auto-merge-content.yml). Normalise here, never in the gate.
+ */
+export function normalizeAuthorLogin(login) {
+  return login === 'app/claude' ? 'claude[bot]' : login;
+}
 
 // Mirrors watchdog.yml's PARKED_LABELS and auto-merge-content.yml's own
 // `hold`/`cie:escalate` handling — a PR deliberately held for a founder is
@@ -65,7 +77,11 @@ export const PARKED_LABELS = ['hold', 'cie:escalate', 'founder-decision'];
  *
  * Pure so it is unit-testable without gh or a network. `pr` is one element
  * of `gh pr list --json number,headRefName,baseRefName,isDraft,
- * mergeStateStatus,labels,author`.
+ * mergeStateStatus,labels,author,autoMergeRequest`.
+ *
+ * Eligible via EITHER the content-lane branch/author gate, OR auto-merge being
+ * armed on the PR by a known identity (any branch name). tree/draft/* and
+ * `social-draft`-labelled PRs are excluded on both.
  */
 export function isRefreshCandidate(pr) {
   if (pr.isDraft) return false;
@@ -86,8 +102,17 @@ export function isRefreshCandidate(pr) {
   if (pr.mergeStateStatus !== 'BEHIND' && pr.mergeStateStatus !== 'BLOCKED') return false;
   const labelNames = (pr.labels || []).map((l) => (typeof l === 'string' ? l : l.name));
   if (labelNames.some((l) => PARKED_LABELS.includes(l))) return false;
-  const { ok } = evaluateBranchAuthorGate({ branch: pr.headRefName, author: pr.author?.login });
-  return ok;
+  // Tree drafts are landed solely by social-tree-approve.yml, which reads the
+  // PR head while the judge and the stamp are still writing to it; a keepup
+  // merge commit there moves the head mid-approval. Never on either path.
+  if (String(pr.headRefName || '').startsWith('tree/draft/')) return false;
+  if (labelNames.includes('social-draft')) return false;
+  const author = normalizeAuthorLogin(pr.author?.login);
+  if (evaluateBranchAuthorGate({ branch: pr.headRefName, author }).ok) return true;
+  // Second path: a code PR a trusted identity has ALREADY armed for auto-merge.
+  // Refreshing grants nothing (merging stays gated by `build` + `parity-gate`);
+  // it only stops one inherited red run from stranding it.
+  return Boolean(pr.autoMergeRequest) && isKnownContentAuthor(author);
 }
 
 /**

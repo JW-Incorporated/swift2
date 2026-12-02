@@ -7,6 +7,7 @@ import {
   isEstablishedName,
   isOfficialDomain,
   lookupOutletTier,
+  lookupOutletUrl,
   OFFICIAL_DOMAINS,
   OUTLET_TIER_MAP,
   RUMOR_SOURCE_TIERS,
@@ -57,6 +58,18 @@ describe('lookupOutletTier / OUTLET_TIER_MAP', () => {
 
   it('returns undefined for an unlisted domain', () => {
     expect(lookupOutletTier('some-random-blog.example')).toBeUndefined();
+  });
+
+  it('maps an exact outlet name back to its listed site, and never guesses', () => {
+    expect(lookupOutletUrl('Billboard')).toBe('https://billboard.com');
+    expect(lookupOutletUrl(' the hollywood reporter ')).toBe('https://hollywoodreporter.com');
+    expect(lookupOutletUrl('Hollywood Reporter')).toBe('https://hollywoodreporter.com');
+    for (const name of ['', 'Billboard Japan', 'People.com', 'TV Insider', 'Google News']) {
+      expect(lookupOutletUrl(name)).toBeUndefined();
+    }
+    for (const entry of Object.values(OUTLET_TIER_MAP)) {
+      expect(lookupOutletTier(new URL(lookupOutletUrl(entry.name) ?? '').hostname)?.name).toBe(entry.name);
+    }
   });
 
   it('the map only ever grants the established tier', () => {
@@ -124,6 +137,26 @@ describe('reputable-source allowlist (official/established domains + names)', ()
     expect(OFFICIAL_DOMAINS.size).toBeGreaterThan(0);
     expect(ESTABLISHED_DOMAINS.size).toBeGreaterThan(0);
     expect(ESTABLISHED_SOURCE_NAMES.length).toBeGreaterThan(0);
+  });
+
+  it('worker tier map treats every established domain as established', () => {
+    for (const domain of ESTABLISHED_DOMAINS) {
+      expect(lookupOutletTier(domain)?.tier).toBe('established');
+    }
+    for (const domain of ['forbes.com', 'nbcnews.com', 'cbsnews.com', 'today.com', 'apnews.com', 'reuters.com', 'usatoday.com', 'snopes.com']) {
+      expect(lookupOutletTier(`www.${domain}`)?.tier).toBe('established');
+    }
+  });
+
+  it('adds the mainstream desks and never the gossip or shopping outlets', () => {
+    for (const domain of ['abcnews.go.com', 'abcnews.com', 'bostonglobe.com', 'boston.com', 'washingtonpost.com', 'pollstar.com', 'cnn.com']) {
+      expect(lookupOutletTier(domain)?.tier).toBe('established');
+      expect(ESTABLISHED_DOMAINS.has(domain)).toBe(true);
+    }
+    for (const domain of ['yahoo.com', 'eonline.com', 'instyle.com', 'pagesix.com', 'cosmopolitan.com', 'tmz.com', 'dailymail.co.uk']) {
+      expect(lookupOutletTier(domain)).toBeUndefined();
+      expect(ESTABLISHED_DOMAINS.has(domain)).toBe(false);
+    }
   });
 });
 

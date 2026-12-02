@@ -8,6 +8,10 @@ import {
   type StorySourceCandidate,
   type StorySourceRow,
 } from './story-sources';
+import { reopenNewlyWorthy, supabaseReopenUnpublished } from './story-source-reopen';
+import { normalizedOutletHost } from './story-source-identity';
+import { readPublisher } from '../sources/rss';
+import { writerMode } from '../extract/v2-stage';
 
 export interface RawItemRow {
   id: string;
@@ -40,9 +44,11 @@ export interface StorySourceStore {
     id: string,
     update: { verification_status: VerificationStatus; verified_at: string; source_count: number },
   ): Promise<void>;
+  /** Clears extracted_at on stories that were extracted without producing any current_item row; returns how many. */
+  reopenUnpublished?(storyIds: string[]): Promise<number>;
 }
 
-function supabaseStore(db: SupabaseClient): StorySourceStore {
+export function supabaseStore(db: SupabaseClient): StorySourceStore {
   return {
     async loadRawItems(ids) {
       if (ids.length === 0) return [];
@@ -78,10 +84,16 @@ function supabaseStore(db: SupabaseClient): StorySourceStore {
       const { error } = await db.from('news_story').update(update).eq('id', id);
       if (error) throw new Error(error.message);
     },
+    reopenUnpublished: supabaseReopenUnpublished(db),
   };
 }
 
 export function candidateFromRaw(storyId: string, raw: RawItemRow): StorySourceCandidate {
+  const { publisher, publisherUrl } = readPublisher(
+    { _: raw.publisher ?? undefined, url: raw.publisher_url ?? undefined },
+    raw.news_source.source_type === 'google_news' ? raw.title : undefined,
+  );
+  const unresolvedGoogle = normalizedOutletHost(raw.url) === 'news.google.com';
   return {
     storyId,
     rawItemId: raw.id,
@@ -90,8 +102,9 @@ export function candidateFromRaw(storyId: string, raw: RawItemRow): StorySourceC
     snippet: raw.snippet,
     author: raw.author,
     sourceType: raw.news_source.source_type,
-    outletName: raw.publisher?.trim() || raw.news_source.name,
-    publisherUrl: raw.publisher_url,
+    outletName: publisher || raw.news_source.name,
+    publisherUrl: unresolvedGoogle ? null : raw.publisher_url,
+    labelUrl: publisherUrl ?? null,
     articleUrl: raw.url,
     url: raw.url,
     tier: raw.resolved_tier ?? raw.news_source.tier,
@@ -157,6 +170,7 @@ export async function recordStorySourcesWithStore(
         .map((row) => row.id),
     )];
     if (deleteIds.length > 0) await store.deleteSources(deleteIds);
+    await reopenNewlyWorthy(store, existing, rows);
   } catch (error) {
     errors.push(`recordStorySources failed: ${(error as Error).message}`);
   }
@@ -167,7 +181,12 @@ export async function recordStorySources(
   attachments: { storyId: string; rawItem: { id: string } }[],
   errors: string[],
 ): Promise<void> {
-  await recordStorySourcesWithStore(supabaseStore(db), attachments, errors);
+  const store = supabaseStore(db);
+  await recordStorySourcesWithStore(
+    writerMode() === 'on' ? store : { ...store, reopenUnpublished: undefined },
+    attachments,
+    errors,
+  );
 }
 
 /** Keeps the earliest source-published timestamp ever observed for each story. */

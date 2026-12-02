@@ -2,7 +2,8 @@ import type { Metadata, ResolvingMetadata } from 'next';
 
 import { LongLive } from '@/components/longlive/LongLive';
 import { OG_IMAGE_SIZE } from '@/lib/longlive/og-card';
-import { resolveShareTarget, type ShareParams } from '@/lib/longlive/share-target';
+import { resolveShareTargetWithLive } from '@/lib/longlive/live-share';
+import type { ShareParams } from '@/lib/longlive/share-target';
 
 // The "cool feature only" fix (social-strategy.md §2, PR #3922 2026-09-06):
 // a shared deep link must unfurl showing that target, not the generic brand
@@ -22,7 +23,7 @@ export async function generateMetadata(
   const params = await searchParams;
   const resolved = await parent;
   const siteTitle = typeof resolved.title === 'string' ? resolved.title : resolved.title?.absolute;
-  const target = resolveShareTarget(params);
+  const target = await resolveShareTargetWithLive(params);
 
   if (!target) {
     if (!siteTitle) return {};
@@ -36,7 +37,9 @@ export async function generateMetadata(
   // moment share into the home card. `alternates.canonical` stays `/` (from
   // the layout): every deep link serves the same shell, so a per-query
   // canonical would read as duplicate pages.
-  const images = [{ url: `/api/og?${target.param}`, ...OG_IMAGE_SIZE, alt: target.imageAlt }];
+  const images = target.imageUrl
+    ? [{ url: target.imageUrl, alt: target.imageAlt }]
+    : [{ url: `/api/og?${target.param}`, ...OG_IMAGE_SIZE, alt: target.imageAlt }];
   const title = `${target.title} — Long Live`;
   return {
     title,

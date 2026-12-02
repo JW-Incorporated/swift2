@@ -81,12 +81,44 @@ jobs:
       max_turns: 80
       max_budget_usd: ${{ fromJSON(format('{0}', github.event_name == 'workflow_dispatch' && inputs.max_budget_usd || 0)) }}
       checkout_token_secret: SOCIAL_POSTER_PAT
+      post_run_artifact: marjorie-brief-out
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       SOCIAL_POSTER_PAT: ${{ secrets.SOCIAL_POSTER_PAT }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+
+  # #7226: step 9b asks for the build desk by saving
+  # .scratch/out/start-build-desk.json; this plain job starts it on the workflow
+  # token (`actions: write`) — the agent's claude[bot] token cannot dispatch. The
+  # file is read as data and only an allowlisted workflow name is dispatched
+  # (scripts/ops/start-build-desk.mjs). A green no-op when nothing was saved.
+  start-build-desk:
+    needs: run
+    if: always() && needs.run.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Download the agent's output files (same run)
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: marjorie-brief-out
+          path: .scratch/out
+      - name: Start the build desk if asked (data only)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/ops/start-build-desk.mjs
 
   # Marjorie Overhaul C2 (docs/specs/marjorie-overhaul/c2-brief.md):
   # delivery is a second, plain (non-agent) job, not a final step in `run` —

@@ -1,6 +1,6 @@
 // W2a tests for outletLabel and dedupeSourcesByOutlet.
 import { describe, expect, it } from 'vitest';
-import { dedupeSourcesByOutlet, outletLabel } from './outlet-label';
+import { dedupeSourcesByOutlet, isPlaceholderOutletName, outletLabel } from './outlet-label';
 
 describe('outletLabel', () => {
   it('returns a non-empty name unchanged', () => {
@@ -30,6 +30,55 @@ describe('outletLabel', () => {
 
   it('falls back to a generic label when both name and URL are unusable', () => {
     expect(outletLabel({ name: '', url: '' })).toBe('Source');
+  });
+
+  it('strips a trailing feed-label suffix from the live seed names', () => {
+    expect(outletLabel({ name: 'Deadline — Taylor Swift tag', url: 'https://deadline.com/x' })).toBe('Deadline');
+    expect(outletLabel({ name: 'BBC News — Taylor Swift topic', url: 'https://www.bbc.co.uk/x' })).toBe('BBC News');
+    expect(outletLabel({ name: 'NYT — Taylor Swift spotlight', url: 'https://www.nytimes.com/x' })).toBe('NYT');
+    expect(outletLabel({ name: 'The Guardian – Taylor Swift tag', url: 'https://www.theguardian.com/x' })).toBe('The Guardian');
+    expect(outletLabel({ name: 'Rolling Stone - Taylor Swift tag', url: 'https://www.rollingstone.com/x' })).toBe('Rolling Stone');
+  });
+
+  it('uses the host label for the artist own store and site', () => {
+    expect(outletLabel({ name: 'Taylor Swift — official store', url: 'https://store.taylorswift.com/x' })).toBe('taylorswift.com');
+    expect(outletLabel({ name: 'Taylor Swift — official site', url: 'https://www.taylorswift.com/x' })).toBe('taylorswift.com');
+    expect(outletLabel({ name: 'Taylor Swift — official store', url: '' })).toBe('Taylor Swift');
+  });
+
+  it('turns a raw page title into its leading outlet name', () => {
+    expect(outletLabel({ name: 'ABC News - Breaking News, Latest News and Videos', url: 'https://news.google.com/rss/articles/x' })).toBe('ABC News');
+    expect(outletLabel({ name: 'Latest News and Videos from Around the World, All Day Long, Updated Hourly', url: 'https://www.reuters.com/x' })).toBe('Reuters');
+  });
+
+  it('leaves legitimate names alone', () => {
+    for (const name of ['102.7 Coyote Country', 'People.com', 'ABC7 Los Angeles', 'The Hollywood Reporter', 'AOL.com', 'Ratings Game Music', 'Go Fug Yourself']) {
+      expect(outletLabel({ name, url: 'https://news.google.com/rss/articles/x' })).toBe(name);
+    }
+  });
+
+  it('credits the publisher the link names when the stored name is a placeholder', () => {
+    for (const name of ['unknown', 'Google News', 'Google News — "Taylor Swift" search']) {
+      expect(isPlaceholderOutletName(name)).toBe(true);
+      expect(outletLabel({ name, url: 'https://www.billboard.com/music/x' })).toBe('Billboard');
+      expect(outletLabel({ name, url: 'https://www.tvinsider.com/1/x' })).toBe('tvinsider.com');
+    }
+    expect(isPlaceholderOutletName('  ')).toBe(true);
+    expect(isPlaceholderOutletName('Unknown Mortal Orchestra')).toBe(false);
+  });
+
+  it('treats only the exact placeholders as placeholders, never an outlet whose name starts the same', () => {
+    for (const name of ['Google News - Taylor Swift', 'google news', 'Google News – fast lane', 'UNKNOWN']) {
+      expect(isPlaceholderOutletName(name)).toBe(true);
+    }
+    for (const name of ['Google News Initiative', 'Google Newsroom', 'Google News-Leader', 'Unknown Mortal Orchestra']) {
+      expect(isPlaceholderOutletName(name)).toBe(false);
+    }
+    expect(outletLabel({ name: 'Google News Initiative', url: 'https://newsinitiative.withgoogle.com/a' })).toBe('Google News Initiative');
+  });
+
+  it('cannot name a publisher from an opaque aggregator link alone', () => {
+    expect(outletLabel({ name: 'unknown', url: 'https://news.google.com/rss/articles/AU_x' })).toBe('Google News');
   });
 });
 
