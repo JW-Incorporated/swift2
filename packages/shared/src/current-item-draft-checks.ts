@@ -46,6 +46,11 @@ export const PROCESS_TEXT: readonly DraftPattern[] = [
 /** Passive hedges the existing counter misses; counted toward the existing hedge thresholds. */
 const SAID_TO = /\b(?:is|are|was|were) (?:said|reported|believed) to (?:be|have)\b|\breported as\b(?! of\b)/gi;
 
+/** Advisory reasons may ask for the rewrite but never hold a post; process text stays strict. */
+export function isAdvisoryDraftReason(reason: string): boolean {
+  return reason === 'hedge_said_to' || reason.startsWith('stock_closer:');
+}
+
 /** Removes double-quoted spans (straight or curly): someone's own words are never the draft's filler. */
 export function stripQuoted(text: string): string {
   return text.replace(/"[^"\n]*"|“[^”\n]*”/g, ' ');

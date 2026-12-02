@@ -3,8 +3,9 @@
 // single-pass path exactly; unset or anything unrecognised means off; shadow runs v2 beside it; only 'on' enables v2.
 
 import type { SupabaseClient } from '@supabase/supabase-js';
-import type { DraftCheckHit } from '@swift2/shared';
 import { composePost, type ComposeTrace } from './compose-post';
+import { recordDraftChecks, type ExtractStageResult } from './extract-stage-result';
+import { recordV2Attempt } from './v2-retry';
 import { buildContextPack, type ContextPack } from './context-pack';
 import { loadEraContext, loadPriorItems } from './context-loader';
 import type { ExtractedCurrentItem, ExtractedFact } from './types';
@@ -108,15 +109,44 @@ export async function rewriteMergedOriginal(
   item: V2Item,
   sources: readonly ClusterSource[],
   eraId: string,
-): Promise<{ deferred?: true; mergedSummary?: string; mergedDetail?: string; mergedFacts?: ExtractedFact[]; writingScore?: number; draftChecks?: DraftCheckHit[] }> {
+  onTrace?: (trace: ComposeTrace) => void,
+): Promise<{ deferred?: true; mergedSummary?: string; mergedDetail?: string; mergedFacts?: ExtractedFact[]; writingScore?: number }> {
   const { item: written, v2, trace } = await composeV2Item(db, stores, item, sources, eraId);
-  const checks = trace.draftChecks ? { draftChecks: trace.draftChecks } : {};
-  if (v2.holdReason) return DEFERRED_HOLDS.includes(v2.holdReason) ? { deferred: true, ...checks } : checks;
+  onTrace?.(trace);
+  if (v2.holdReason) return DEFERRED_HOLDS.includes(v2.holdReason) ? { deferred: true } : {};
   return {
-    ...checks,
     mergedSummary: written.summary,
     mergedDetail: written.detail,
     mergedFacts: v2.facts as ExtractedFact[],
     ...(v2.writingScore !== undefined ? { writingScore: v2.writingScore } : {}),
   };
+}
+
+type Stores = { writer: ExtractUsageStore; judge: ExtractUsageStore };
+type StoryAttempts = { id: string; v2_attempts?: number };
+
+/** Live path for one story: compose, record the draft-check stats, and on a deferral count it and record the attempt (undefined = retry next cycle). */
+export async function composeForStory(
+  db: SupabaseClient, result: ExtractStageResult, stores: Stores, story: StoryAttempts, item: V2Item, sources: readonly ClusterSource[], eraId: string,
+): Promise<{ item: ExtractedCurrentItem; v2: WriterV2Write } | undefined> {
+  const composed = await composeV2Item(db, stores, item, sources, eraId);
+  recordDraftChecks(result, story.id, composed.trace);
+  if (composed.v2.holdReason && DEFERRED_HOLDS.includes(composed.v2.holdReason)) {
+    result.v2Deferred += 1;
+    await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');
+    return undefined;
+  }
+  return { item: composed.item, v2: composed.v2 };
+}
+
+/** Merge path for one story: rewriteMergedOriginal plus the draft-check stats; 'retry' when it deferred (the merge is taken back out of the counts). */
+export async function rewriteMergedForStory(
+  db: SupabaseClient, result: ExtractStageResult, stores: Stores, story: StoryAttempts, item: V2Item, sources: readonly ClusterSource[], eraId: string,
+): Promise<Awaited<ReturnType<typeof rewriteMergedOriginal>> | 'retry'> {
+  const rewritten = await rewriteMergedOriginal(db, stores, item, sources, eraId, (trace) => recordDraftChecks(result, story.id, trace));
+  if (!rewritten.deferred) return rewritten;
+  result.dedupeMerged -= 1;
+  result.v2Deferred += 1;
+  await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');
+  return 'retry';
 }

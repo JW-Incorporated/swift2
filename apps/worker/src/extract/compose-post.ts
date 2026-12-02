@@ -1,15 +1,19 @@
 // Two-pass writer orchestration for one published candidate (docs/decisions.md
 // 2026-11-03): writer -> deterministic writing gate -> judge, with exactly one
 // rewrite across all three steps. Any deferral or second failure is a hold; the
-// pass-A summary/detail text is never a fallback.
+// pass-A summary/detail text is never a fallback. Exception (decisions 2026-12-02
+// "Fresh-draft checks"): a draft whose only gate trips are advisory keeps itself
+// as the fallback, judged as before, if its rewrite does not publish.
 
-import { evaluateCurrentItemWriting, factGrounding, leadFlags, type DraftCheckHit } from '@swift2/shared';
+import { evaluateCurrentItemWriting, factGrounding, isAdvisoryDraftReason, leadFlags, type DraftCheckHit } from '@swift2/shared';
 import type { ContextPack } from './context-pack';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORES, type JudgeDimension } from './judge-prompt';
 import { judgeWriting } from './judge-client';
 import type { ExtractedFact } from './types';
 import type { ExtractUsageStore } from './usage-store';
-import { writePost, type WriterCitation, type WriterParagraph } from './writer-client';
+import { writePost, type WriterAttempt, type WriterCitation, type WriterParagraph } from './writer-client';
+
+type Failure = { hold: string; reasons: string[] };
 
 export interface ComposeInput {
   headline: string;
@@ -36,6 +40,10 @@ export interface ComposeTrace {
   leadFlags?: string[];
   /** Fresh-draft check trips across every attempt (stock closer, process text, said-to hedge). */
   draftChecks?: DraftCheckHit[];
+  /** Advisory reasons the rewrite still tripped; ignored, never a hold. */
+  advisoryAfterRewrite?: string[];
+  /** The rewrite of an advisory-only draft did not publish, so the original draft was judged instead. */
+  fellBackToOriginal?: boolean;
   rewrites: number;
   /** judgeAll only: the rejected attempt had no usable lead and sentences to score. */
   unjudgeable?: boolean;
@@ -117,7 +125,43 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
     if (flags.length > 0) console.log(`news-worker: lead flags=${flags.join(',')} headline=${JSON.stringify(input.headline)}`);
   };
 
+  const judgeDraft = async (d: WriterAttempt): Promise<{ result: ComposeResult } | { failure: Failure }> => {
+    const verdict = await judge(deps.judge, {
+      observedOn: input.observedOn,
+      headline: input.headline,
+      lead: d.lead,
+      body: d.body,
+      facts: factLines,
+      attributions: factAttributions,
+      context: input.context.text,
+      citations: d.paragraphs.flatMap((p) => p.sentences),
+    });
+    if (verdict.status === 'deferred') return { result: { status: 'hold', reason: 'judge_deferred', trace } };
+    trace.judgeScores = verdict.scores;
+    trace.judgeReasons = verdict.reasons;
+    if (verdict.pass) return { result: { status: 'ok', lead: d.lead, body: d.body, writingScore: verdict.writingScore, trace } };
+    return {
+      failure: {
+        hold: `writing_quality:${lowestDimension(verdict.scores)}`,
+        reasons: JUDGE_DIMENSIONS
+          .filter((d) => verdict.scores[d] < JUDGE_MIN_SCORES[d])
+          .map((d) => `${d} scored ${verdict.scores[d]}/5: ${verdict.reasons[d] || 'no reason given'}`),
+      },
+    };
+  };
+
+  /** The rewrite of an advisory-only draft did not publish: judge the original exactly as it was judged before the advisory checks existed. */
+  const fallBackTo = async (original: WriterAttempt): Promise<ComposeResult> => {
+    Object.assign(trace, { ...original, gateReasons: undefined, judgeScores: undefined, judgeReasons: undefined, unjudgeable: undefined, fellBackToOriginal: true });
+    recordLeadFlags(original.lead);
+    const judged = await judgeDraft(original);
+    return 'result' in judged ? judged.result : { status: 'hold', reason: judged.failure.hold, trace };
+  };
+
+  /** D0, kept only when its sole gate trips were advisory: an advisory check may improve a post, never cost one. */
+  let original: WriterAttempt | undefined;
   for (;;) {
+    const isRewrite = rewriteReasons !== undefined;
     const written = await write(deps.writer, {
       headline: input.headline,
       statusHint: input.statusHint,
@@ -126,9 +170,9 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
       ...(input.writerModel ? { model: input.writerModel } : {}),
       ...(rewriteReasons ? { rewriteReasons } : {}),
     });
-    if (written.status === 'deferred') return { status: 'hold', reason: 'writer_deferred', trace };
+    if (written.status === 'deferred') return original ? fallBackTo(original) : { status: 'hold', reason: 'writer_deferred', trace };
 
-    let failure: { hold: string; reasons: string[] } | undefined;
+    let failure: Failure | undefined;
     if (written.status === 'invalid') {
       const { lead, body, citations, paragraphs } = written.attempt ?? {};
       Object.assign(trace, { lead, body, citations, paragraphs, gateReasons: written.reasons, judgeScores: undefined, judgeReasons: undefined, unjudgeable: undefined });
@@ -156,37 +200,27 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
         factClaims,
         sentenceRefs: paragraphs.flatMap((p) => p.sentences.map((sentence) => sentence.refs)),
       }, { draft });
-      if (!gate.ok) {
-        trace.gateReasons = gate.reasons;
-        if (gate.draftHits) trace.draftChecks = [...(trace.draftChecks ?? []), ...gate.draftHits];
+      const all = gate.ok ? [] : gate.reasons;
+      if (!gate.ok && gate.draftHits) trace.draftChecks = [...(trace.draftChecks ?? []), ...gate.draftHits];
+      const advisory = all.filter(isAdvisoryDraftReason);
+      // Advisory reasons ask for the one rewrite; they never block a rewrite (or a no-rewrite harness draft) from the judge.
+      const blocking = isRewrite || deps.noRewrite ? all.filter((r) => !isAdvisoryDraftReason(r)) : all;
+      if (isRewrite && advisory.length > 0) trace.advisoryAfterRewrite = advisory;
+      if (blocking.length > 0) {
+        trace.gateReasons = all;
         if (deps.judgeAll) await scoreAnyway(lead, body, paragraphs.flatMap((p) => p.sentences));
-        failure = { hold: `writing_quality:${gate.reasons[0]}`, reasons: feedback(gate.reasons, gate.draftHits) };
+        if (!isRewrite && advisory.length === all.length) original = written.draft;
+        failure = { hold: `writing_quality:${blocking[0]}`, reasons: feedback(blocking, gate.ok ? [] : gate.draftHits) };
       } else {
-        const verdict = await judge(deps.judge, {
-          observedOn: input.observedOn,
-          headline: input.headline,
-          lead,
-          body,
-          facts: factLines,
-          attributions: factAttributions,
-          context: input.context.text,
-          citations: paragraphs.flatMap((p) => p.sentences),
-        });
-        if (verdict.status === 'deferred') return { status: 'hold', reason: 'judge_deferred', trace };
-        trace.judgeScores = verdict.scores;
-        trace.judgeReasons = verdict.reasons;
-        if (verdict.pass) return { status: 'ok', lead, body, writingScore: verdict.writingScore, trace };
-        const lowest = lowestDimension(verdict.scores);
-        failure = {
-          hold: `writing_quality:${lowest}`,
-          reasons: JUDGE_DIMENSIONS
-            .filter((d) => verdict.scores[d] < JUDGE_MIN_SCORES[d])
-            .map((d) => `${d} scored ${verdict.scores[d]}/5: ${verdict.reasons[d] || 'no reason given'}`),
-        };
+        if (all.length > 0) trace.gateReasons = all;
+        const judged = await judgeDraft(written.draft);
+        if ('result' in judged) return judged.result.status === 'hold' && original ? fallBackTo(original) : judged.result;
+        failure = judged.failure;
       }
     }
 
-    if (rewriteReasons || deps.noRewrite) return { status: 'hold', reason: failure.hold, trace };
+    if (original && isRewrite) return fallBackTo(original);
+    if (isRewrite || deps.noRewrite) return { status: 'hold', reason: failure.hold, trace };
     rewriteReasons = failure.reasons;
     trace.rewrites = 1;
   }

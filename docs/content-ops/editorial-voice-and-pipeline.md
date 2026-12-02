@@ -106,9 +106,12 @@ things this guide and the writer prompt already forbid; the list lives in
   as", counted with the existing hedge counter under its existing limits
   (none in the lead, two in the body).
 
-Quoted words are never checked. A trip sends the draft back once with the
-phrase named; a second trip holds it. Stored, already-live items are not
-re-checked. Teaser leads are judged by the model, not by code (decision
+Quoted words are never checked. Process text is **strict**: a trip sends the
+draft back once with the phrase named, and a second trip holds it. Stock
+closers and said-to hedges are **advisory: they can improve a post, but they
+can never hold one**. The draft is sent back once to cut the phrase. If the
+rewrite does not make it, the original draft is judged as it always was.
+Stored, already-live items are not re-checked. Teaser leads are judged by the model, not by code (decision
 2026-12-02).
 
 ### Before / after

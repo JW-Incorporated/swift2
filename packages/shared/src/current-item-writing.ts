@@ -14,6 +14,7 @@ import { voiceCitationReasons } from './current-item-voice.ts';
 import rules from './voice/rules.json' with { type: 'json' };
 
 export type { DraftCheckHit };
+export { isAdvisoryDraftReason } from './current-item-draft-checks.ts';
 
 export const WRITING_THRESHOLDS = rules.thresholds.writing;
 

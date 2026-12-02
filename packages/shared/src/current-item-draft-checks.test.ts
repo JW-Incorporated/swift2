@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findDraftPhrases, findSaidToHedges } from './current-item-draft-checks';
+import { findDraftPhrases, findSaidToHedges, isAdvisoryDraftReason } from './current-item-draft-checks';
 import { evaluateCurrentItemQuality } from './current-item-quality';
 import { evaluateCurrentItemWriting, type WritingInput } from './current-item-writing';
 
@@ -57,6 +57,16 @@ describe('process text', () => {
     'Ticket alerts went out on Monday morning.',
   ])('leaves alone: %s', (sentence) => {
     expect(reasons(sentence)).toEqual([]);
+  });
+});
+
+describe('isAdvisoryDraftReason', () => {
+  it('stock closers and said-to hedges are advisory; process text and every older reason are not', () => {
+    expect(isAdvisoryDraftReason('stock_closer:hard time picking a favorite')).toBe(true);
+    expect(isAdvisoryDraftReason('hedge_said_to')).toBe(true);
+    for (const strict of ['process_text:automated monitoring', 'hedge_overuse', 'ai_tell:it seems', 'body_too_short']) {
+      expect(isAdvisoryDraftReason(strict)).toBe(false);
+    }
   });
 });
 

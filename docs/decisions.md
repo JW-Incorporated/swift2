@@ -15,7 +15,18 @@ Format: date, decision, why, alternatives considered, who approved.
 - `hedge_said_to`: "is/was said/reported/believed to be/have" and "reported as" in the lead or body, added to the existing hedge count under the existing limits (lead 0, body 2). The headline is not counted, because the writer cannot rewrite it.
 The phrases live in `packages/shared/src/current-item-draft-checks.ts`, not `voice/rules.json`, because the social and content gates read that file. Quoted spans are never checked.
 
-**On a trip.** This is the existing gate path, with no new step. The draft gets the one existing rewrite, and its feedback names the reason and the matched text. A second failure of the gate holds as `writing_quality:<reason>`, and so does a judge failure after the rewrite. Each trip logs `news-worker: draft check story=<id> check=<reason> matched="<text>"`, and the cycle stats gain `draftCheckTrips`. The check adds no LLM calls: the rewrite comes out of the existing budget of one rewrite per story, and a draft that fails the gate is not sent to the judge.
+**Strict vs advisory (coordinator ruling, same day).** `process_text` is strict. `stock_closer` and `hedge_said_to` are advisory: they can improve a post, but they can never hold one, because stories are scarce.
+- **Strict.** `process_text`, or any older gate reason, takes the existing path: the one rewrite with every reason named, then `writing_quality:<reason>` on a second failure.
+- **Advisory only.** When the original draft (D0) trips only advisory checks, it gets the one rewrite with the phrase named (D1). D1 is gated with advisory reasons ignored.
+  - If D1 passes the gate and the judge, D1 publishes.
+  - If D1 fails a strict gate reason, is invalid, defers, or fails the judge, `composePost` judges D0 exactly as it would have been judged before this change. D0 publishes if it passes; otherwise it is held with D0's judge reason.
+- **On any rewrite, advisory reasons are ignored.** So no hold reason is ever `writing_quality:stock_closer:*` or `writing_quality:hedge_said_to`.
+
+**Calls per story.** A story still gets at most two writer calls and two judge calls. The fallback branch is D0 write, D1 write, D1 judge, D0 judge; today's worst case is D0 write, D0 judge, D1 write, D1 judge. Each call reserves once on its own ledger (`usage_daily` writer/judge, per-run and daily caps), so the ledgers see the same per-story maximum.
+
+**Visible.** Each trip logs `news-worker: draft check story=<id> check=<reason> matched="<text>"`. An advisory trip that survives the rewrite logs `advisory_after_rewrite=...`, and a fallback logs one line. The cycle stats gain `draftCheckTrips` (per reason) and `draftFallbacksToOriginal`.
+
+**Known limit.** If D0 fails the judge in the fallback, it is held. Without this change, D0 would have had a judge-feedback rewrite. That case is not strictly "never worse": it would need a third writer call, which the budget does not allow.
 
 **Stored rows are untouched.** Read-time callers (`evaluateCurrentItemQuality`, the feed filters, the watchdog) never pass `draft`, so a live item can never disappear because of these checks. A test proves this.
 
