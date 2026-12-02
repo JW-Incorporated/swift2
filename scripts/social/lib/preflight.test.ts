@@ -107,3 +107,26 @@ describe('mediaUrlsReachable', () => {
     expect(result.reason).toMatch(/timed out/);
   });
 });
+
+describe('mediaUrlsReachable — a library video (#7318)', () => {
+  const mp4 = 'https://media.example.com/social/library/video/red-card.mp4';
+  const jpg = 'https://media.example.com/social/library/video/red-card.jpg';
+
+  it.each(['video/mp4', 'application/octet-stream', undefined])('accepts an .mp4 served as %s, with its poster as an image', async (contentType) => {
+    const fetchImpl = fakeFetch({ [mp4]: { ok: true, contentType }, [jpg]: { ok: true, contentType: 'image/jpeg' } });
+    expect(await mediaUrlsReachable([mp4, jpg], fetchImpl)).toEqual({ ok: true, reason: null });
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it.each(['text/html; charset=utf-8', 'text/plain', 'image/jpeg'])('refuses an .mp4 URL answering with %s', async (contentType) => {
+    const result = await mediaUrlsReachable([mp4], fakeFetch({ [mp4]: { ok: true, contentType } }));
+    expect(result.ok).toBe(false);
+    expect(result.reason).toContain('not a video');
+  });
+
+  it('a missing video or a missing poster is not reachable, and a video content-type on an image URL is still refused', async () => {
+    expect((await mediaUrlsReachable([mp4, jpg], fakeFetch({ [mp4]: { ok: false, status: 404 }, [jpg]: { ok: true } }))).reason).toContain('returned 404');
+    expect((await mediaUrlsReachable([mp4, jpg], fakeFetch({ [mp4]: { ok: true, contentType: 'video/mp4' }, [jpg]: { ok: false, status: 404 } }))).reason).toContain('red-card.jpg returned 404');
+    expect((await mediaUrlsReachable([jpg], fakeFetch({ [jpg]: { ok: true, contentType: 'video/mp4' } }))).reason).toContain('not an image');
+  });
+});
