@@ -120,7 +120,7 @@ export async function startupFailures(gh, repo, now) {
   const workflows = [];
   for (const w of byId.values()) {
     const recent = runsOf(await jsonOf(gh, ['api', `repos/${repo}/actions/workflows/${w.id}/runs?per_page=${T.W1_RECENT_RUNS}`]));
-    const started = recent.find((r) => r?.conclusion !== 'startup_failure');
+    const started = recent.find((r) => r?.conclusion !== 'startup_failure' && w.events.has(String(r?.event)));
     workflows.push({ file: w.file, failures: w.failures, events: [...w.events].sort(), firstAt: w.firstAt, lastAt: w.lastAt, lastStartedAt: started?.created_at ?? null });
   }
   return { capped, total: runs.length, workflows };

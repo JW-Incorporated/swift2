@@ -55,11 +55,25 @@ describe('startupFailures collector', () => {
     return { gh, calls };
   };
   it('filters by status and window, groups per workflow, and finds the newest started run', async () => {
-    const { gh, calls } = fake([[run({ created_at: iso(3 * H) }), run({ created_at: iso(H), event: 'push' })]], [run({}), { conclusion: 'success', created_at: iso(10 * H) }]);
+    const { gh, calls } = fake([[run({ created_at: iso(3 * H) }), run({ created_at: iso(H), event: 'push' })]], [run({}), { event: 'push', conclusion: 'success', created_at: iso(10 * H) }]);
     const out = await startupFailures(gh, 'o/r', NOW);
     expect(calls[0]).toBe('repos/o/r/actions/runs?status=startup_failure&created=%3E%3D2026-12-01T12:00:00Z&per_page=100&page=1');
     expect(calls[1]).toBe('repos/o/r/actions/workflows/7/runs?per_page=30');
     expect(out).toEqual({ capped: false, total: 2, workflows: [{ file: 'a.yml', failures: 2, events: ['pull_request_target', 'push'], firstAt: iso(3 * H), lastAt: iso(H), lastStartedAt: iso(10 * H) }] });
+  });
+  it('is red when only a different event started since: a later schedule run does not clear a dead pull_request_target', async () => {
+    const fails = [run({ created_at: iso(3 * H) }), run({ created_at: iso(2 * H) })];
+    const { gh } = fake([fails], [{ event: 'schedule', conclusion: 'success', created_at: iso(0.5 * H) }, ...fails, { event: 'pull_request_target', conclusion: 'success', created_at: iso(30 * H) }]);
+    const out = await startupFailures(gh, 'o/r', NOW);
+    expect(out.workflows[0].lastStartedAt).toBe(iso(30 * H));
+    expect(w1(out, NOW).level).toBe('red');
+  });
+  it('is yellow with ", ran since" when the failing event itself started again', async () => {
+    const fails = [run({ created_at: iso(3 * H) }), run({ created_at: iso(2 * H) })];
+    const { gh } = fake([fails], [{ event: 'pull_request_target', conclusion: 'success', created_at: iso(0.5 * H) }, ...fails]);
+    const r = w1(await startupFailures(gh, 'o/r', NOW), NOW);
+    expect(r.level).toBe('yellow');
+    expect(r.line).toContain(', ran since');
   });
   it('pages while a page is full and stops at 5 pages, marking the result capped', async () => {
     const full = Array.from({ length: 100 }, () => run({}));
