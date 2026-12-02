@@ -19,7 +19,7 @@ picking a winner.
   schedules. The old Claude desk-routine fleet has **0 enabled triggers** as
   of 2026-09-06; its work is retired or superseded by Actions callers such as
   the four quality-and-integrity workflows listed below.
-- **Manual-only: 11 workflows**, `workflow_dispatch` and nothing else, badged
+- **Manual-only: 12 workflows**, `workflow_dispatch` and nothing else, badged
   **MANUAL** below. They never fire by themselves and are **not** counted as
   scheduled routines; most sit behind a typed confirmation because they spend
   money, call a vision model, or delete something live. Indexed anyway,
@@ -71,7 +71,7 @@ Instant per-tier stops: repo variable `SOCIAL_FREEZE` halts all posting;
 
 ---
 
-## Tier 1 — GitHub Actions (30 automatic + 11 manual)
+## Tier 1 — GitHub Actions (30 automatic + 12 manual)
 
 Cadences are UTC. "LLM" = does this workflow itself call a model. Minute
 offsets are deliberately non-`:00`/`:30` — see `watchdog.yml`'s header on this
@@ -187,13 +187,14 @@ intentional cap overage.
 | [`merch-awin-directory-shortlist.yml`](../.github/workflows/merch-awin-directory-shortlist.yml) | E0 join | **MANUAL** + typed confirmation | no | artifacts only |
 | [`merch-awin-directory-recommendations.yml`](../.github/workflows/merch-awin-directory-recommendations.yml) | E0 join | **MANUAL** + typed confirmation | no | artifacts only |
 
-### Database operations (2 automatic + 1 manual)
+### Database operations (2 automatic + 2 manual)
 
 | Workflow | Trigger | Mutates production |
 |---|---|---|
 | [`db-migrate.yml`](../.github/workflows/db-migrate.yml) | dispatch + push to `main` touching `supabase/migrations/**` | **yes** — applies migrations, then re-runs to prove idempotency |
 | [`db-seed.yml`](../.github/workflows/db-seed.yml) | **MANUAL** — `target` from a fixed allowlist | **yes** — operator-triggered seeds |
 | [`db-connectivity-check.yml`](../.github/workflows/db-connectivity-check.yml) | dispatch + PR touching itself | no — `SELECT 1` |
+| [`inspect-news-stories.yml`](../.github/workflows/inspect-news-stories.yml) | **MANUAL** — `days` (1-30, default 14), `main` only | no — SELECT-only dump of the last N days of `news_story`, `news_story_source`, `news_raw_item` and `current_item` as one JSON document between `===NEWS-STORIES-JSON-BEGIN===`/`END` markers in the job log and the 3-day `news-stories` artifact (issue #7328) |
 
 ### Retraction operations (1 manual)
 
