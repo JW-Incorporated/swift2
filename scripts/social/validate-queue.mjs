@@ -24,7 +24,8 @@ import { validatePhotoInventoryBinding, validateQueueItem } from './lib/queue-sc
 import { approvalStatus } from './lib/queue.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { parseLessons } from './lib/lessons.mjs';
-import { validatePhotoEntry } from './lib/photo-library.mjs';
+import { isBlockedPhotoEntry, validatePhotoEntry } from './lib/photo-library.mjs';
+import { altTextFindings } from './lib/alt-text-ratchet.mjs';
 import { readLedger, validateLedgerEntries } from './lib/image-ledger.mjs';
 import { VIDEO_LIBRARY_RELATIVE, loadVideoLibrary, validateVideoBinding, validateVideoLibrary } from './lib/video-library.mjs';
 
@@ -53,8 +54,11 @@ const OVERSIZE_GRANDFATHERED = new Set([
  * 2026-10-06), so CI is its only reviewer. Returns `id: reason` strings. */
 export function validatePhotoLibrary(photos) {
   if (!Array.isArray(photos)) return ['photo-library.json: `photos` must be an array'];
+  const blockedIds = new Set(photos.filter((photo) => isBlockedPhotoEntry(photo)).map((photo) => photo.id));
   return photos.flatMap((photo, i) => {
     const findings = validatePhotoEntry(photo ?? {});
+    // A padded variant is the same photograph as its original (make-ig-variants.mjs), so a block covers both.
+    if (blockedIds.has(photo?.variantOf) && !isBlockedPhotoEntry(photo)) findings.push(`variantOf ${photo.variantOf} is blocked — copy its "blocked" reason onto this variant`);
     // Photos are Git LFS pointers in CI, so every tool relies on these recorded
     // file facts instead of reading the binary (docs/decisions.md 2026-10-07).
     if (!/^[0-9a-f]{64}$/.test(photo?.sha256 ?? '')) findings.push('sha256 is required (64 hex chars of the stored file)');
@@ -180,7 +184,7 @@ async function main() {
     }
   }
 
-  const libraryFindings = validatePhotoLibrary(photoLibrary);
+  const libraryFindings = [...validatePhotoLibrary(photoLibrary), ...altTextFindings(photoLibrary)];
   if (libraryFindings.length) {
     console.error('\nFAIL social/photo-library.json');
     for (const finding of libraryFindings) console.error(`  - ${finding}`);

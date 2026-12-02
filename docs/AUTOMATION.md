@@ -202,6 +202,7 @@ intentional cap overage.
 |---|---|---|---|
 | [`tidewatch-retract.yml`](../.github/workflows/tidewatch-retract.yml) | **MANUAL** — story id, plan by default | apply hides the story card, kills its pending events, and records the decision | apply requires `RETRACT-<story_id>`; correction targets come only from instant deliveries and enqueue is separately default-off behind owner-only `TIDEWATCH_CORRECTIONS_LIVE` |
 | [`correct-current-item.yml`](../.github/workflows/correct-current-item.yml) | **MANUAL** — item id + new headline, plan by default | apply snapshots the old copy (`manual_correction`), updates `current_item.headline` and the mirrored `knowledge_doc` title | main only; headline must pass the redline screen and the 140-character cap; inputs reach the script only through `env:` |
+| [`heal-source-labels.yml`](../.github/workflows/heal-source-labels.yml) | **MANUAL** — one-off, plan by default | apply renames source credits that name the aggregator ("Google News", `unknown`, empty) to the publisher re-derived from the stored raw item, in `current_item.sources`, the mirrored `knowledge_doc` and `news_story_source` | main only; names only — never deletes a row, never changes a url or tier; a credit with no derivable publisher is reported and left alone; a row that changed since it was read, or a rename onto a name the story already has, is logged and skipped; the run log lists every written credit old -> new and the step summary carries the counts |
 
 ### Security and standing reminders (3)
 
