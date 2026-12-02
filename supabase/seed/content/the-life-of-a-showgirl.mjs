@@ -629,7 +629,22 @@ export default {
           'Two weeks after the Encore pushed it back to the top, "The Life of a Showgirl" kept going: on the Billboard 200 dated Oct. 24, 2026, it logged a 15th nonconsecutive week at No. 1 — up from 13 when "Patient Zero" debuted atop the Hot 100.\n\nAcross the Atlantic, "Patient Zero" held No. 1 on the Official Singles Chart on Oct. 16 for a third consecutive week. The song had already been her eighth UK No. 1 single when it debuted, and the hat-trick left Taylor the only artist with three UK No. 1 singles in 2026.',
         // No `video` field, same reasoning as the 13th-week moment: the
         // official-video frame is a plain credited photo.
+        // Distinct-image pass (2026-12-02): the video thumbnail led three
+        // cards and stays on the No. 1 debut card. New lead here is the photo
+        // Variety ran atop its 15th-week report (cited below): alt text
+        // "Taylor Swift at the 6th Annual Academy Museum Gala held at Academy
+        // Museum of Motion Pictures on October 17, 2026 in Los Angeles,
+        // California", credited "Gilbert Flores". Downloaded and viewed:
+        // Taylor in a pale strapless gown with a jewelled brooch.
         photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2026/10/GF2_8744-e1792352715384.jpg?crop=0px%2C21px%2C1200px%2C675px&resize=1000%2C563',
+            focalPoint: '52% 28%',
+            credit: 'Gilbert Flores, via Variety',
+            caption:
+              'Taylor at the Academy Museum Gala in Los Angeles on Oct. 17, 2026 — the photo Variety ran with its report of the album\'s 15th week at No. 1.',
+            kind: 'primary',
+          },
           {
             url: 'https://i.ytimg.com/vi/j8pR1tyoRFc/maxresdefault.jpg',
             // 1280x720, curl-verified 2026-10-19 HTTP 200 image/jpeg (177KB)
@@ -639,7 +654,7 @@ export default {
             credit: 'Taylor Swift (official "Patient Zero" video, YouTube)',
             caption:
               'A frame from the official "Patient Zero" video — the single that spent a third straight week at No. 1 in the UK.',
-            kind: 'primary',
+            kind: 'archival',
           },
         ],
         sources: [
@@ -2436,16 +2451,10 @@ export default {
             reliability_score: 4,
           },
         ],
+        // Distinct-image pass (2026-12-02): order swapped. The poster already
+        // leads the release-party card two days earlier, so this card leads
+        // with the THR promo still, which no other card carries.
         photos: [
-          {
-            url: 'https://upload.wikimedia.org/wikipedia/en/2/26/Taylor_Swift_The_Official_Release_Party_of_a_Showgirl_poster.png',
-            credit: 'Official theatrical release poster / AMC Theatres Distribution, via Wikipedia',
-            caption:
-              'The poster for the event that topped the weekend box office — an album release party billed, sold, and reported like a feature film.',
-            kind: 'archival',
-            // Focal point set 2026-07-18 by viewing: face upper-middle-left.
-            focalPoint: '46% 32%',
-          },
           // Added 2026-07-18 (photo-enrichment run 2, #762): the album-era
           // promo still The Hollywood Reporter ran with its box-office story,
           // hosted on THR's own CDN. Verified HTTP 200 + image/jpeg, downloaded
@@ -2459,6 +2468,15 @@ export default {
               'The album-era promo image that ran with the box-office coverage: the showgirl in her dressing room, feathers and all.',
             kind: 'archival',
             focalPoint: '53% 22%',
+          },
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/en/2/26/Taylor_Swift_The_Official_Release_Party_of_a_Showgirl_poster.png',
+            credit: 'Official theatrical release poster / AMC Theatres Distribution, via Wikipedia',
+            caption:
+              'The poster for the event that topped the weekend box office — an album release party billed, sold, and reported like a feature film.',
+            kind: 'archival',
+            // Focal point set 2026-07-18 by viewing: face upper-middle-left.
+            focalPoint: '46% 32%',
           },
         ],
       },
@@ -2612,7 +2630,21 @@ export default {
             reliability_score: 4,
           },
         ],
+        // Distinct-image pass (2026-12-02): the album cover leads the release-
+        // day card and led two more. The Billboard press image below already
+        // leads another card, so the new lead is the image Variety ran atop
+        // its report of the 4-million week (cited above), credited there to
+        // "TAS Rights Management". Downloaded and viewed: Taylor seated at a
+        // green toy piano in a jewelled halter, from the album-era shoot.
         photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2025/10/Life-is-a-Song-1-e1759690401502.jpg?w=1000&h=563&crop=1',
+            credit: 'TAS Rights Management, via Variety',
+            caption:
+              'Taylor at a green toy piano in an album-era promo image — the picture Variety ran with its report of the record 4-million-unit debut week.',
+            kind: 'archival',
+            focalPoint: '26% 22%',
+          },
           {
             url: 'https://upload.wikimedia.org/wikipedia/en/f/f4/Taylor_Swift_%E2%80%93_The_Life_of_a_Showgirl_%28album_cover%29.png',
             credit: 'Album cover photographed by Mert Alas & Marcus Piggott / Republic Records, via Wikipedia',
@@ -2742,7 +2774,21 @@ export default {
         ],
         // Official MV thumbnail for the song that set the single-day song
         // record; id ko70cExuzZM verified against @TaylorSwift via oEmbed.
+        // Distinct-image pass (2026-12-02): the default thumbnail below is the
+        // poster the AMAs card plays and led two more cards. This card now
+        // leads with another frame of the same official video, maxres1 (id
+        // oEmbed-verified against @TaylorSwift this pass; 1280x720, downloaded
+        // and viewed: Taylor in a white bell-sleeved gown walking backstage
+        // beside a man in suspenders). Used nowhere else in the seed.
         photos: [
+          {
+            url: 'https://i.ytimg.com/vi/ko70cExuzZM/maxres1.jpg',
+            credit: 'Taylor Swift / Republic Records (official "The Fate of Ophelia" music video frame, YouTube)',
+            caption:
+              'Taylor in a white bell-sleeved gown backstage, a frame from the official "The Fate of Ophelia" video — the song that set Spotify\'s single-day streaming record on Oct. 3.',
+            kind: 'archival',
+            focalPoint: '50% 28%',
+          },
           {
             url: 'https://i.ytimg.com/vi/ko70cExuzZM/hqdefault.jpg',
             credit: 'Taylor Swift / Republic Records (official "The Fate of Ophelia" music video thumbnail, YouTube)',
@@ -9212,15 +9258,10 @@ export default {
             reliability_score: 5,
           },
         ],
+        // Distinct-image pass (2026-12-02): order swapped. The album cover
+        // leads the release-day card, so this card leads with Billboard's
+        // year-end artwork, which no other card carries.
         photos: [
-          {
-            url: 'https://upload.wikimedia.org/wikipedia/en/f/f4/Taylor_Swift_%E2%80%93_The_Life_of_a_Showgirl_%28album_cover%29.png',
-            credit: 'Album cover photographed by Mert Alas & Marcus Piggott / Republic Records, via Wikipedia',
-            caption:
-              'Luminate\'s most-consumed album of 2025 in the US — on 13 weeks of availability.',
-            kind: 'archival',
-            focalPoint: '45% 25%',
-          },
           // Photo pass #762 run 4 (2026-07-18): Billboard's 2025 Year-End
           // Charts hero — the branded artwork for the ranking this moment is
           // about. curl-verified 200 image/jpeg (942x628), vision-confirmed.
@@ -9230,6 +9271,14 @@ export default {
             caption: 'Billboard\'s 2025 Year-End Charts artwork — Showgirl topped the year-end Billboard 200 on the same math.',
             kind: 'archival',
             focalPoint: '58% 20%',
+          },
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/en/f/f4/Taylor_Swift_%E2%80%93_The_Life_of_a_Showgirl_%28album_cover%29.png',
+            credit: 'Album cover photographed by Mert Alas & Marcus Piggott / Republic Records, via Wikipedia',
+            caption:
+              'Luminate\'s most-consumed album of 2025 in the US — on 13 weeks of availability.',
+            kind: 'archival',
+            focalPoint: '45% 25%',
           },
         ],
       },
@@ -10492,16 +10541,10 @@ export default {
         // (from Toy Story 5)"); 1280x720 maxres curl-verified 200 image/jpeg,
         // downloaded and viewed (a Jessie frame — the video is cut from Toy
         // Story film clips, per the announcement coverage).
+        // Distinct-image pass (2026-12-02): the maxresdefault thumbnail led
+        // eight cards at once. This card now leads with its own maxres2 frame
+        // (used nowhere else); the shared thumbnail stays as the second photo.
         photos: [
-          {
-            url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
-            credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video thumbnail, YouTube)',
-            caption:
-              'The official video for "I Knew It, I Knew You," cut from Toy Story film clips with Jessie at its center.',
-            kind: 'primary',
-            // Jessie's face dead-center between the outstretched arms.
-            focalPoint: '48% 35%',
-          },
           // Photo pass 2026-08-06 (vault-run): reaches 2/2. A second, distinct
           // frame from the SAME official video (maxres2, unused elsewhere) —
           // curl 200 image/jpeg, 1280x720, downloaded and vision-confirmed: a
@@ -10512,8 +10555,17 @@ export default {
             focalPoint: '34% 40%',
             credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video frame, YouTube)',
             caption:
-              'A quieter beat from the same video: Jessie, the cowgirl whose story the song tells, downcast beside Woody.',
+              'A quiet beat from the official "I Knew It, I Knew You" video: Jessie, the cowgirl whose story the song tells, downcast beside Woody.',
+            kind: 'primary',
+          },
+          {
+            url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
+            credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video thumbnail, YouTube)',
+            caption:
+              'The official video for "I Knew It, I Knew You," cut from Toy Story film clips with Jessie at its center.',
             kind: 'archival',
+            // Jessie's face dead-center between the outstretched arms.
+            focalPoint: '48% 35%',
           },
         ],
         // Rumor Desk 2026-07-20: the moment above holds the confirmed line
@@ -10672,7 +10724,23 @@ export default {
         // Photo pass (#762, 2026-08-07): added a second, distinct still from
         // Disney's own Toy Story 5 press page (Jessie peeking through a
         // doorway) — downloaded and vision-confirmed.
+        // Distinct-image pass (2026-12-02): the video thumbnail led eight
+        // cards. New lead is the image Variety ran atop this very story (the
+        // primary source above): a four-panel collage whose alt text reads
+        // "Ella Langley, Morgan Wallen, Taylor Swift and Stella Lefty
+        // billboard hot 100 chart number one", credited "Getty, Penske".
+        // Downloaded and viewed; Taylor is the third panel. The Disney press
+        // still below was tried first and rejected as a lead: it returns 200
+        // to curl but fails to load in a browser from the site's Referer.
         photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2026/08/MixCollage-03-Aug-2026-02-28-PM-4409.jpg?w=1000&h=563&crop=1',
+            focalPoint: '62% 28%',
+            credit: 'Getty Images / Penske Media, via Variety',
+            caption:
+              'Ella Langley, Morgan Wallen, Taylor Swift and Stella Lefty, the four acts behind the first all-country Hot 100 top five, in the collage Variety ran with the news.',
+            kind: 'archival',
+          },
           {
             url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
             focalPoint: '48% 33%',
@@ -12788,7 +12856,7 @@ export default {
         'On her podcast "Not Gonna Lie," Kylie Kelce clarified why Jason Kelce cried at Travis and Taylor\'s July 3 wedding: not the vows, but watching his own daughters serve as flower girls. She called the night "touching" and "very loving."',
       sourceUrl:
         'https://www.today.com/popculture/news/kylie-kelce-reacts-jason-comments-crying-travis-taylor-wedding-rcna591280',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/60/JasonKelce.jpg',
+      thumbnailUrl: 'https://www.billboard.com/wp-content/uploads/2026/08/P1068KQV-e1786026515917.jpg?w=1024',
       moment: {
         context:
           'When word got out that Jason Kelce had cried at his younger brother\'s wedding — harder, he said, than he had at other family milestones — the easy reading was that watching Travis marry Taylor had undone him. On her podcast "Not Gonna Lie," Kylie Kelce set the record straight: the tears came from watching his own daughters serve as flower girls. "It was touching. It was very loving to see all of the things that were happening," she said, and admitted Jason wasn\'t the only adult in their family who cried that night — she was "guilty," too.\n\nIt is a small correction that reframes a viral moment. The emotion at the Madison Square Garden ceremony, in her telling, was as much about the Kelces\' own family as about the couple at the altar — a father watching his children in the middle of someone else\'s wedding.',
@@ -12837,20 +12905,24 @@ export default {
         // Kelce herself — the moment's actual source (her podcast comments) —
         // Billboard's own CDN (already allowlisted), curl 200 image/jpeg,
         // downloaded and vision-confirmed.
+        // Distinct-image pass (2026-12-02): the Jason Kelce portrait also leads
+        // the "new audience" card, so this card now leads with Kylie Kelce,
+        // whose account it is. Order swapped and thumbnailUrl repointed to her
+        // photo; nothing removed.
         photos: [
-          {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/60/JasonKelce.jpg',
-            focalPoint: '50% 24%',
-            credit: 'Joe Glorioso / All-Pro Reels, via Wikimedia Commons (CC BY-SA 2.0)',
-            caption: 'Jason Kelce.',
-            kind: 'archival',
-          },
           {
             url: 'https://www.billboard.com/wp-content/uploads/2026/08/P1068KQV-e1786026515917.jpg?w=1024',
             // Face upper third, slightly left of center.
             focalPoint: '46% 18%',
             credit: 'Getty Images, via Billboard',
             caption: 'Kylie Kelce — the source of the on-record correction that it was the flower girls, not the vows, that moved Jason to tears.',
+            kind: 'archival',
+          },
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/6/60/JasonKelce.jpg',
+            focalPoint: '50% 24%',
+            credit: 'Joe Glorioso / All-Pro Reels, via Wikimedia Commons (CC BY-SA 2.0)',
+            caption: 'Jason Kelce.',
             kind: 'archival',
           },
         ],
@@ -13357,7 +13429,20 @@ export default {
         // frame (already in this file on the Emmy item), re-downloaded and
         // vision-confirmed this session: Taylor alone at the mic, left-of-centre.
         // Caption stays honest (a tour performance, not the gala).
+        // Distinct-image pass (2026-12-02): order swapped. The Lover-set frame
+        // leads the Emmy-nominations card, so this card leads with the photo
+        // Variety ran with this very story, which no other card carries. Now
+        // that it leads a feed card it is requested at Variety's own 1000px
+        // rendition: the bare URL is the 6000x4000, 3 MB original.
         photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2024/12/taylorguitar-GettyImages-2184874504.jpg?w=1000&h=667&crop=1',
+            focalPoint: '46% 20%',
+            credit: 'Emma McIntyre/TAS24/Getty Images for TAS Rights Management, via Variety',
+            caption:
+              "Taylor performing on the Eras Tour in Toronto in November 2024 — the photo Variety used to illustrate its report naming her the Nashville hall's youngest-ever inductee.",
+            kind: 'reference',
+          },
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg/1280px-Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg',
             // Re-verified this session: full-length figure left-of-center, face/torso
@@ -13366,14 +13451,6 @@ export default {
             credit: 'Paolo V, CC BY 2.0, via Wikimedia Commons',
             caption:
               'Taylor performing on the Eras Tour — the writing behind that catalog is what the Nashville Songwriters Hall of Fame honored, naming her its youngest-ever inductee in August 2026.',
-            kind: 'reference',
-          },
-          {
-            url: 'https://variety.com/wp-content/uploads/2024/12/taylorguitar-GettyImages-2184874504.jpg',
-            focalPoint: '46% 20%',
-            credit: 'Emma McIntyre/TAS24/Getty Images for TAS Rights Management, via Variety',
-            caption:
-              "Taylor performing on the Eras Tour in Toronto in November 2024 — the photo Variety used to illustrate its report naming her the Nashville hall's youngest-ever inductee.",
             kind: 'reference',
           },
         ],
@@ -14165,15 +14242,10 @@ export default {
         // on the Oscar-conversation moment for this song), curl-verified 200
         // image/jpeg, downloaded and vision-confirmed this session — Jessie the
         // cowgirl, the character the song is written for.
+        // Distinct-image pass (2026-12-02): Billboard's premiere photo now
+        // leads (kind primary) and the video thumbnail, shared with seven
+        // other cards, follows it as an archival frame.
         photos: [
-          {
-            url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
-            focalPoint: '50% 32%',
-            credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video thumbnail, YouTube)',
-            caption:
-              'A frame from the official "I Knew It, I Knew You" video — the Toy Story 5 song that became her 16th Adult Pop Airplay No. 1, an all-time record.',
-            kind: 'primary',
-          },
           {
             // Photo pass (issue #1721, 2026-08-25): Billboard's own image for this exact chart story.
             url: 'https://www.billboard.com/wp-content/uploads/2026/06/taylor-swift-jessie-toy-story-5-premiere-2026-billboard-1800.jpg?w=1024',
@@ -14182,7 +14254,15 @@ export default {
             focalPoint: '78% 28%',
             credit: 'Billboard',
             caption: 'Taylor Swift at the Toy Story 5 Los Angeles premiere, June 2026 — Billboard\'s image for its Adult Pop Airplay chart-record story.',
-            kind: 'reference',
+            kind: 'primary',
+          },
+          {
+            url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
+            focalPoint: '50% 32%',
+            credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video thumbnail, YouTube)',
+            caption:
+              'A frame from the official "I Knew It, I Knew You" video — the Toy Story 5 song that became her 16th Adult Pop Airplay No. 1, an all-time record.',
+            kind: 'archival',
           },
         ],
       },
@@ -14273,14 +14353,28 @@ export default {
         // curl-verified HTTP 200 image/jpeg and vision-confirmed as Jessie the
         // cowgirl, the character the song is written for. A chart week has no
         // photography of its own; the official MV frame is the connected visual.
+        // Distinct-image pass (2026-12-02): the thumbnail above led eight cards.
+        // New lead is the Beth Garrabrant portrait Billboard ran with its radio
+        // coverage of this song (lead image of its Radio Songs No. 1 and Country
+        // Airplay debut stories; figcaption "Taylor Swift / Beth Garrabrant").
+        // Downloaded and viewed: Taylor lying on a lawn among cut tulips, face
+        // right of centre. Loads in a browser from the site's Referer (1024px).
         photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/06/02-taylor-swift-toy-story-5-cr-Beth-Garrabrant-billboard-1800.jpg?w=1024',
+            focalPoint: '60% 35%',
+            credit: 'Beth Garrabrant, via Billboard',
+            caption:
+              'Taylor on a lawn among cut tulips, photographed by Beth Garrabrant — the portrait Billboard ran with its radio-chart coverage of "I Knew It, I Knew You."',
+            kind: 'primary',
+          },
           {
             url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
             focalPoint: '50% 32%',
             credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video thumbnail, YouTube)',
             caption:
               'A frame from the official "I Knew It, I Knew You" video — the Toy Story 5 song that became her record-extending 16th Pop Airplay No. 1.',
-            kind: 'primary',
+            kind: 'archival',
           },
         ],
       },
@@ -14552,15 +14646,10 @@ export default {
         // carpet, no press event), and the only fresh imagery is Madonna/other
         // nominees' coverage, off-topic for this page. Stays reviewed-sparse
         // at one photo.
+        // Distinct-image pass (2026-12-02): the video thumbnail is the poster
+        // the AMAs card plays and led two more cards, so AP's photo for the
+        // nominations story now leads (kind primary) and the frame follows it.
         photos: [
-          {
-            url: 'https://i.ytimg.com/vi/ko70cExuzZM/maxresdefault.jpg',
-            credit: 'Taylor Swift / Republic Records (official "The Fate of Ophelia" music video thumbnail, YouTube)',
-            caption:
-              'A frame from the self-directed "The Fate of Ophelia" video — up for Video of the Year and six craft awards at the 2026 VMAs.',
-            kind: 'primary',
-            focalPoint: '50% 40%',
-          },
           {
             // Photo pass (issue #1721, 2026-08-25): the prior "stays sparse"
             // call is superseded — an AP photo for the nominations story
@@ -14572,7 +14661,15 @@ export default {
             focalPoint: '74% 35%',
             credit: 'AP Photo',
             caption: 'Coverage of the 2026 MTV VMA nominations, in which Taylor Swift earned 9 nods led by "The Fate of Ophelia."',
-            kind: 'reference',
+            kind: 'primary',
+          },
+          {
+            url: 'https://i.ytimg.com/vi/ko70cExuzZM/maxresdefault.jpg',
+            credit: 'Taylor Swift / Republic Records (official "The Fate of Ophelia" music video thumbnail, YouTube)',
+            caption:
+              'A frame from the self-directed "The Fate of Ophelia" video — up for Video of the Year and six craft awards at the 2026 VMAs.',
+            kind: 'archival',
+            focalPoint: '50% 40%',
           },
         ],
       },
@@ -14679,7 +14776,7 @@ export default {
         'Toy Story 5 hit home release on Aug. 18, and the exclusive debut of the "I Knew It, I Knew You" music video came with it — Taylor\'s original song for the film, cut to footage from the movie, before it landed on her own YouTube channel.',
       sourceUrl:
         'https://www.animationmagazine.net/2026/08/toy-story-5-launches-on-fandango-with-taylor-swift-mv-debut/',
-      thumbnailUrl: "https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg",
+      thumbnailUrl: "https://i.ytimg.com/vi/hDU4GB1PTxc/maxres3.jpg",
       moment: {
         context:
           'On Aug. 18, 2026, Toy Story 5 arrived for home viewing — available to buy for $29.99 or rent for $24.99 on Fandango at Home — and Taylor\'s corner of the release was the music video. Fandango carried the exclusive debut of the clip for "I Knew It, I Knew You," her original song from the film, cut together with footage from the movie itself. It landed on her own YouTube channel soon after, titled "Taylor Swift - I Knew It, I Knew You (from Toy Story 5)."\n\nThe song had already outrun its soundtrack origins by the time the video arrived: written and produced with Jack Antonoff, it opened at No. 1 on the Hot 100, reached the Country Airplay top 10, and ran up a string of adult-pop radio records across the summer. The video ties all of that back to where it started — Woody, Buzz and the rest — and gives the track its first proper visual after months of living on the charts. A 4K, Blu-ray and DVD physical release was set to follow on Sept. 22.',
@@ -14703,12 +14800,25 @@ export default {
             reliability_score: 5,
           },
         ],
+        // Distinct-image pass (2026-12-02): the default thumbnail is what the
+        // newest card carrying this video plays, and it led seven other cards.
+        // This card is about the video itself, so it leads with another frame
+        // of it: maxres3 (id oEmbed-verified against @TaylorSwift this pass),
+        // 1280x720, downloaded and viewed: Woody lifting Jessie in a hug while
+        // Bullseye looks on. Used nowhere else in the seed.
         photos: [
+          {
+            url: "https://i.ytimg.com/vi/hDU4GB1PTxc/maxres3.jpg",
+            credit: "Taylor Swift / Walt Disney Records (official \"I Knew It, I Knew You\" video frame, YouTube)",
+            caption: "Woody sweeps Jessie into a hug while Bullseye looks on, a frame from the official \"I Knew It, I Knew You\" music video.",
+            kind: "primary",
+            focalPoint: "58% 40%",
+          },
           {
             url: "https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg",
             credit: "Taylor Swift / Walt Disney Records (official YouTube video thumbnail)",
             caption: "Jessie in the official \"I Knew It, I Knew You\" music video.",
-            kind: "primary",
+            kind: "archival",
             focalPoint: "50% 40%",
           },
         ],
@@ -15557,7 +15667,7 @@ export default {
         'On its first week at country radio, the Toy Story 5 ballad became the first song by a woman to close out Mediabase\'s entire country reporting panel on impact — every station adding it at once — and, per trade reporting, the first female artist to debut inside Billboard\'s Country Airplay top 10 in the chart\'s history.',
       sourceUrl:
         'https://www.countryinsider.com/news/most-added-taylor-swift-closes-the-country-panel/article_cf99907b-2591-46e5-8c83-312c3520ae86.html',
-      thumbnailUrl: "https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg",
+      thumbnailUrl: "https://www.rollingstone.com/wp-content/uploads/2026/06/taylor-swift-back-to-country.jpg?w=1600&h=900&crop=1",
       moment: {
         context:
           'When "I Knew It, I Knew You" went for adds at country radio, it did something no song by a woman had done before: it closed the panel. On its impact date — the Monday of its first promotional week, in early June 2026 — every country station reporting to Mediabase added the song at once, the full reporting panel signing on in a single week. The country-radio trades (Country Insider, Inside Radio, Headline Planet) framed it as an add record: the first country single by a woman to wrap the entire impact panel on its first day out.\n\nThe chart caught up to the adds. Per trade reporting the song debuted inside Billboard\'s Country Airplay top 10 — the first time a female artist had launched directly into the top 10 in the chart\'s history, which runs back to 1990 — before climbing to No. 7. That was the stranger half of the story given where the record came from: it isn\'t a Showgirl track, and not really a country song either, but Taylor\'s original for the Toy Story 5 soundtrack, written and produced with Jack Antonoff and issued as a single on June 5, 2026.\n\nIts country-radio welcome became one thread in a wider "is she going back to country?" conversation the outlets kept returning to — reported pre-release meetings with country programmers, a CMA Single of the Year campaign, her self-titled debut turning twenty that October — every write-up careful to stress that nothing had been announced. What was concrete was the add sheet: for one week, every country station in the panel was playing the same movie song about a cowgirl.',
@@ -15608,12 +15718,26 @@ export default {
             reliability_score: 4,
           },
         ],
+        // Distinct-image pass (2026-12-02): the video thumbnail led eight cards.
+        // New lead is the image Rolling Stone ran atop its feature on her
+        // return to country radio, already cited below. RS's own caption credits
+        // Ashok Kumar/TAS24/Getty Images for TAS Rights Management and places
+        // it at the Eras Tour, National Stadium, Singapore, March 2, 2024.
+        // Downloaded and viewed: Taylor in a cream gown playing an acoustic
+        // guitar on the cabin set. Loads in a browser from the site's Referer.
         photos: [
+          {
+            url: "https://www.rollingstone.com/wp-content/uploads/2026/06/taylor-swift-back-to-country.jpg?w=1600&h=900&crop=1",
+            credit: "Ashok Kumar/TAS24/Getty Images for TAS Rights Management, via Rolling Stone",
+            caption: "Taylor with an acoustic guitar on the Eras Tour in Singapore, March 2024 — the photo Rolling Stone ran with its feature on her return to country radio.",
+            kind: "primary",
+            focalPoint: "50% 28%",
+          },
           {
             url: "https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg",
             credit: "Taylor Swift / Walt Disney Records (official YouTube video thumbnail)",
             caption: "Jessie in the official video for \"I Knew It, I Knew You,\" the song reaching country radio.",
-            kind: "primary",
+            kind: "archival",
             focalPoint: "50% 40%",
           },
         ],
@@ -15682,13 +15806,28 @@ export default {
         // host, curl 200 image/jpeg) is a genuinely connected, honestly-
         // captioned photo for this story: Taylor performing the very song
         // she is explaining in these interviews.
+        // Distinct-image pass (2026-12-02): that thumbnail led eight cards.
+        // New lead is the photo Billboard ran atop this very story (the
+        // primary source above). Billboard's caption: "Taylor Swift attends
+        // the Songwriters Hall of Fame 55th Annual Induction and Awards Gala
+        // at Marriott Marquis Hotel on June 11, 2026 in New York City. Jamie
+        // McCarthy/Getty Images". Downloaded and viewed: Taylor in a black
+        // strapless gown before the Songwriters Hall of Fame step-and-repeat.
         photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/09/taylor-swift-june-2026-billboard-1800.jpg?w=1024',
+            credit: 'Jamie McCarthy/Getty Images, via Billboard',
+            caption:
+              'Taylor at the Songwriters Hall of Fame gala in New York, June 11, 2026 — the photo Billboard ran with its report on her country-radio interviews about the song\'s wordplay.',
+            kind: 'primary',
+            focalPoint: '48% 28%',
+          },
           {
             url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
             credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video thumbnail, YouTube)',
             caption:
               'The song at the center of the interviews: the official "I Knew It, I Knew You" video, cut from Toy Story 5 footage with Jessie at its center.',
-            kind: 'primary',
+            kind: 'archival',
             focalPoint: '48% 35%',
           },
         ],
@@ -15774,7 +15913,7 @@ export default {
       sourceUrl:
         'https://headlineplanet.com/home/2026/09/06/taylor-swifts-i-knew-it-i-knew-you-officially-reaches-1-at-country-radio/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg/1280px-Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
+        'https://headlineplanet.com/home/wp-content/uploads/2026/06/Taylor-I-Knew-It-I-Knew-You-1024x1018.png',
       moment: {
         context:
           'Nearly two decades after country radio launched her, Taylor was back at the top of it. "I Knew It, I Knew You" — the song she wrote and produced with Jack Antonoff for Disney and Pixar\'s Toy Story 5, released June 5, 2026 — reached No. 1 on Mediabase\'s country-radio singles chart for the tracking week ending Sept. 6, 2026, ranking as the single most-played song on the Mediabase country panel that week. It was her first time leading country radio in more than a decade, a return to the format that made her before pop did.\n\nThe path there was already historic on the chart\'s own terms. When it arrived, "I Knew It, I Knew You" debuted at No. 8 on Billboard\'s Country Airplay chart — the first song by a female artist ever to debut inside that chart\'s top 10, and her own first Country Airplay top-10 entry since "Red" back in December 2013, the gap that makes "more than a decade" literal rather than a flourish. On Hot Country Songs, the genre chart that folds streaming and sales in with radio, it went all the way to No. 1, her 10th chart-topper there.\n\nThe one wrinkle worth stating plainly is which "country No. 1" this is, because the panels don\'t all agree. Mediabase ranks by raw spins, and by spins it was the week\'s most-played country song. By audience impressions — the other ruler, the one Billboard\'s Country Airplay chart uses on that same radio universe — it finished the week second, behind Luke Combs\' "Be By You," kept just short of the top; that near-miss is the one some chart columnists led with. Both are true at once: No. 1 for spins, runner-up for impressions, the same song on two rulers. The much-syndicated radio-wire framing that called it her "14th career" or "13th solo" country No. 1 is a count this page can\'t independently stand behind against the chart record, so it is left out; what is solid is the Mediabase No. 1, the record-setting top-10 Country Airplay debut, and the Hot Country Songs No. 1.',
@@ -15813,14 +15952,23 @@ export default {
               'Chart record: Country Airplay top-10 debut at No. 8 (first female to debut in the top 10; first Country Airplay top 10 since "Red," Dec. 2013), Hot Country Songs No. 1 (her 10th), writers/producers, Toy Story 5, June 5, 2026 release.',
           },
         ],
+        // Distinct-image pass (2026-12-02): this card led with the BC Place
+        // exterior photo that belongs to the Final Show card, under a caption
+        // and credit that did not match the picture (it shows the stadium, not
+        // a performance), so that reference is removed from this card only.
+        // Replacement is the single's cover art as published by Headline
+        // Planet, this card's primary source, which captions it "Taylor Swift
+        // - I Knew It, I Knew You audio cover". 1024x1018 WordPress rendition,
+        // downloaded and viewed: Jessie's shirt, braid and sheriff's star
+        // behind the song title and the Toy Story 5 logo.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg/1280px-Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
-            credit: 'Ronald Woan, Wikimedia Commons (CC BY-SA 2.0)',
+            url: 'https://headlineplanet.com/home/wp-content/uploads/2026/06/Taylor-I-Knew-It-I-Knew-You-1024x1018.png',
+            credit: 'Disney / Pixar (official "I Knew It, I Knew You" single artwork), via Headline Planet',
             caption:
-              'Reference photo: Taylor performing on the Eras Tour at BC Place, Vancouver, Dec. 2024 — not the country-radio chart week itself.',
-            kind: 'reference',
-            focalPoint: '50% 32%',
+              'The cover art for "I Knew It, I Knew You": Jessie\'s western shirt and sheriff\'s star behind the song title and the Toy Story 5 logo.',
+            kind: 'primary',
+            focalPoint: '50% 45%',
           },
         ],
       },
@@ -15965,7 +16113,7 @@ export default {
       sourceUrl:
         'https://www.yahoo.com/entertainment/music/articles/luminate-report-taylor-swift-fans-105828417.html',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+        'https://variety.com/wp-content/uploads/2025/08/538429520_1326293905529091_8265958371857620387_n-e1756152870692.jpg?w=1000&h=563&crop=1',
       moment: {
         context:
           'A Luminate Intelligence report — Luminate is the industry data firm behind the official US sales and streaming counts — characterized Taylor\'s approach to physical formats as "trust the fans," and the numbers it cited make the case. Album-to-date physical sales it reported run 3.3 million for Midnights, 3.7 million for The Tortured Poets Department and 4.1 million for The Life of a Showgirl: each album outselling the last on physical alone, in an era when physical is a rounding error for most artists. Yahoo Entertainment reported those album-to-date figures and the "trust the fans" framing.\n\nThe Showgirl figure was built on a deliberate variant strategy: the report counted 11 separate vinyl editions of the album released between August and November 2025, and a completist chasing every one would have spent more than $330 before tax. That breadth carried through to Luminate\'s year-end accounting, where — as Billboard and Variety both reported — The Life of a Showgirl finished 2025 as the top-selling album in the United States and helped push US vinyl to its 19th straight year of growth, the year\'s top vinyl release.',
@@ -16002,6 +16150,23 @@ export default {
             reliability_score: 4,
             notes:
               'Independent coverage of Luminate\'s 2025 year-end vinyl data — US vinyl up for a 19th straight year, led by Taylor Swift, with Showgirl the year\'s top vinyl release.',
+          },
+        ],
+        // Distinct-image pass (2026-12-02): this card carried only a bare
+        // thumbnailUrl, a 2019 red-carpet portrait shared with three other
+        // cards and unrelated to vinyl. Replaced with the lead image of the
+        // Variety vinyl report cited above: Variety's alt text reads "taylor
+        // swift vinyl variant edition life of a showgirl limited color" and
+        // its credit line "TAS Rights Management". Downloaded and viewed:
+        // Taylor in a crystal star headpiece against red ostrich feathers.
+        photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2025/08/538429520_1326293905529091_8265958371857620387_n-e1756152870692.jpg?w=1000&h=563&crop=1',
+            credit: 'TAS Rights Management, via Variety',
+            caption:
+              'Artwork for a limited vinyl variant of The Life of a Showgirl: Taylor in a crystal headpiece against red ostrich feathers. Variety ran it with Luminate\'s vinyl sales findings.',
+            kind: 'primary',
+            focalPoint: '48% 42%',
           },
         ],
       },
@@ -16081,7 +16246,7 @@ export default {
       sourceUrl:
         'https://www.justjared.com/2026/09/17/brad-pitt-lost-ines-de-ramon-taylor-swift-travis-kelce-wedding/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png/1280px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
+        'https://images.hellomagazine.com/horizon/landscape/1200/f6f49ae25952-gettyimages-2221775647.jpg',
       moment: {
         context:
           'Working the red carpet at the Nashville premiere of his film "Heart of the Beast" on Sept. 16, 2026, Brad Pitt gave Entertainment Tonight a guest\'s-eye postcard from the July 3 wedding at Madison Square Garden. He and girlfriend Ines de Ramon were there, and somewhere in a reception that big he lost track of her: "It was big, and yeah, at one point, I lost her in the melee, on the dance floor," he said, adding that they found each other again "not long" after — in a room where, as he told it, "there\'s always someone to go, \'She went that way.\'"\n\nPitt put the celebration at roughly "10 hours, maybe 12," called it "such an amazing night" and reached for the same superlative a lot of guests have: "the wedding of the century." The Vault keeps this to what Pitt himself said — his own vantage on his own evening — and leaves out the framings some coverage bolted on around it. It sits alongside the other guest accounts already on the record (Jonathan Thomas\'s podcast recollection, best man Jason Kelce\'s), adding one more sightline onto a night that produced no official photos rather than any new claim about the couple.',
@@ -16120,7 +16285,23 @@ export default {
               'Fetched 2026-10-26. Third outlet quoting the same ET interview: "such an amazing night," "10 hours, maybe 12," "so thoughtful and well-planned and really moving and great fun," and "I lost her in the melee on the dance floor."',
           },
         ],
+        // Distinct-image pass (2026-12-02): this card led with a 2023 VMAs
+        // portrait of Taylor that also leads the Spotify music-videos card. It
+        // now leads with the two people the story is about: the lead image of
+        // the Hello! report cited above, which Hello! captions "Brad Pitt with
+        // Ines de Ramon" (a Getty image on Hello!'s own image host; Hello!
+        // gives no date for it, so the caption gives none). Downloaded and
+        // viewed: a man in a green suit and tinted aviators beside a woman in
+        // a sequinned halter dress on a carpet.
         photos: [
+          {
+            url: 'https://images.hellomagazine.com/horizon/landscape/1200/f6f49ae25952-gettyimages-2221775647.jpg',
+            credit: 'Getty Images, via Hello!',
+            caption:
+              'Brad Pitt and Ines de Ramon on a red carpet — the photo Hello! ran with its report of his story about losing her on the wedding dance floor.',
+            kind: 'primary',
+            focalPoint: '52% 30%',
+          },
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png/1280px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
             credit: 'iHeartRadioCA / Wikimedia Commons, CC BY 3.0',
@@ -16399,13 +16580,28 @@ export default {
         // Video of the Year and six craft VMAs — is the apt visual. Same
         // official upload (id ko70cExuzZM) verified elsewhere in this file;
         // maxresdefault re-verified this run: HTTP 200, image/jpeg, 1280x720.
+        // Distinct-image pass (2026-12-02): that thumbnail is the poster the
+        // AMAs card plays and led two more cards. New lead is the photo
+        // Variety ran atop its report of the honor (this card's primary
+        // source): alt text "Taylor Swift at the 2022 MTV Video Music Awards
+        // held at Prudential Center on August 28, 2022 in Newark, New Jersey",
+        // credited "Bryan Bedder for Variety". Downloaded and viewed: Taylor
+        // in a crystal halter dress before the VMAs step-and-repeat.
         photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2022/08/082822_BBedder_PMC_240-e1661741688284.jpg?w=1000&h=563&crop=1',
+            credit: 'Bryan Bedder for Variety',
+            caption:
+              'Taylor on the carpet at the 2022 MTV Video Music Awards in Newark — the photo Variety ran with news of the Artist Director Honor.',
+            kind: 'primary',
+            focalPoint: '45% 28%',
+          },
           {
             url: 'https://i.ytimg.com/vi/ko70cExuzZM/maxresdefault.jpg',
             credit: 'Taylor Swift / Republic Records (official "The Fate of Ophelia" music video thumbnail, YouTube)',
             caption:
               'A frame from the self-directed "The Fate of Ophelia" — the kind of directorial work the new Artist Director Honor recognizes.',
-            kind: 'primary',
+            kind: 'archival',
             focalPoint: '50% 40%',
           },
         ],
@@ -17260,7 +17456,22 @@ export default {
         // and-repeat, blue/iridescent sequin dress). Same archival-portrait
         // route the Bebe Rexha entry above uses for a dateless recognition item
         // where no event photo exists; CC BY 3.0, credited.
+        // Distinct-image pass (2026-12-02): that 2019 portrait led four cards.
+        // New lead is the photo Billboard ran atop this nominations list (the
+        // primary source above), captioned there "Taylor Swift and Travis
+        // Kelce at the 2026 iHeartRadio Music Awards held at Dolby Theatre on
+        // March 26, 2026, in Los Angeles. Christopher Polk/Billboard Español".
+        // Downloaded and viewed: the two walking through the arena crowd, her
+        // in a pale green corset dress, face left of centre.
         photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/05/P1055G9G-e1783438236552.jpg?w=1024',
+            focalPoint: '38% 28%',
+            credit: 'Christopher Polk/Billboard Español, via Billboard',
+            caption:
+              'Taylor and Travis Kelce at the 2026 iHeartRadio Music Awards in Los Angeles, March 26, 2026 — the photo Billboard ran atop its Kids’ Choice Awards nominations list.',
+            kind: 'primary',
+          },
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
             focalPoint: '50% 25%',
@@ -17868,13 +18079,28 @@ export default {
         // `video` field for the same feed-card reason given there. Re-verified
         // 2026-10-26: curl 200 image/jpeg (177KB), oEmbed title "Taylor Swift
         // - Patient Zero (Expanded Video)", author Taylor Swift; viewed.
+        // Distinct-image pass (2026-12-02): the default thumbnail led three
+        // cards and stays on the No. 1 debut card. This one now leads with
+        // another frame of the same official upload, maxres1 (oEmbed re-run
+        // this pass: "Taylor Swift - Patient Zero (Expanded Video)", author
+        // Taylor Swift; 1280x720, downloaded and viewed: two women embracing
+        // on a soundstage, one holding a paper coffee cup, crew behind them).
+        // Nobody in the frame is named in the caption because the frame
+        // itself does not identify them.
         photos: [
+          {
+            url: 'https://i.ytimg.com/vi/j8pR1tyoRFc/maxres1.jpg',
+            focalPoint: '48% 30%',
+            credit: 'Taylor Swift (official "Patient Zero" video, YouTube)',
+            caption: 'An embrace on the soundstage, a frame from the official "Patient Zero (Expanded Video)" — the song whose three-week Hot 100 run at No. 1 ended this week.',
+            kind: 'primary',
+          },
           {
             url: 'https://i.ytimg.com/vi/j8pR1tyoRFc/maxresdefault.jpg',
             focalPoint: '50% 45%',
             credit: 'Taylor Swift (official "Patient Zero" video, YouTube)',
             caption: 'A frame from the official "Patient Zero" video, the song that held No. 1 on the Hot 100 for three weeks.',
-            kind: 'primary',
+            kind: 'archival',
           },
         ],
       },

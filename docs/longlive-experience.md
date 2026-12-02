@@ -69,6 +69,14 @@ with **two modes**:
   `landing` mode; deep links (`?item=`/`?lens=`/`?era=`, routed by
   `lib/longlive/deepLink.ts`) retarget the stream, and `goHome` (the wordmark)
   returns to the current era at the top, not a separate home screen.
+  `?item=<live news uuid>` is resolved in a second step: the store reads
+  `?item=` once on mount (vault id, then video slug) and leaves the URL alone
+  when neither matches; when the live feed first arrives,
+  `useEraCurrentFeed` (`packages/ui/src/reader/lib/use-era-current-feed.ts`)
+  opens the live item whose id matches, cleaning the URL through the same
+  `stripDeepLinkParams` (`lib/deep-link-url.ts`) the vault path uses. An id in
+  neither place opens nothing, quietly. The reader itself shows no share
+  affordance on a live item's sheet, so it does not yet produce such links.
 - **Threads mode** (`mode: 'threads'`) — a cross-era "vault" that reads one
   narrative *through-line* across her whole career (love story, fashion,
   re-recordings, etc.), laid on a shared 2006→now axis. Threads mode uses a
