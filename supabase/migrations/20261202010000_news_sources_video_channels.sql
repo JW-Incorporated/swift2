@@ -14,10 +14,21 @@
 -- Swift in the TITLE; these channels cover many people, and their descriptions
 -- list every segment of an episode.
 --
+-- last_polled_at starts at now(). Ingest reads it as the last success and
+-- treats null as stale (apps/worker/src/pipeline/ingest-stage.ts, `stale`), so
+-- without the seed a new row whose first poll fails upstream is an ERROR,
+-- "(no success in >48h)", and the run is red. The seed gives a new row the 48h
+-- grace an established row has; ingest writes the column on success only.
+-- What it does not hide: a channel that never works is a warning on every run,
+-- and from its 24th consecutive failure (DEAD_SOURCE_FAILURES, last_ok_at
+-- still null) the "presumed dead" WARNING, which is checked before `stale`.
+-- It is an ERROR only if the 48h pass before that 24th failure. A 403 block
+-- or a non-upstream failure is an error as before.
+--
 -- scripts/migrate.mjs re-applies this file on every run: a row is inserted only
 -- when neither its name nor its channel id exists, so an operator's later
 -- edits (disable, re-tier, rename) are never reset.
-insert into public.news_source (name, source_type, tier, config, is_enabled)
+insert into public.news_source (name, source_type, tier, config, is_enabled, last_polled_at)
 select
   v.name,
   'rss',
@@ -28,7 +39,8 @@ select
     'requiredMention', 'Taylor Swift',
     'mentionScope', 'title'
   ),
-  true
+  true,
+  now()
 from (values
   ('GRAMMYs — YouTube channel', 'UCq4isO8ZYOZfmvGJ-_1UdIA'),
   ('MTV — YouTube channel', 'UCxAICW_LdkfFYwTqTHHE0vg'),
