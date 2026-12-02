@@ -34,7 +34,7 @@ import { resolveTarget, VIEWPORTS } from './lib/capture-targets.mjs';
 import { captureItemFrames, encodeFrames, frameFile, graySample, probeFile, writePoster } from './lib/video-capture.mjs';
 import { VIDEO_BOUNDS, VIDEO_LIBRARY_RELATIVE } from './lib/video-library.mjs';
 import {
-  DEFAULT_BASE_URL, LIBRARY_VIDEO_DIR, buildEntry, hasCurrentVideo, isBlankFrame, mp4Layout, parseItemIds,
+  DEFAULT_BASE_URL, LIBRARY_VIDEO_DIR, SHEET_CHROME_SELECTORS, buildEntry, hasCurrentVideo, isBlankFrame, mp4Layout, parseItemIds,
   pickNewest, upsertEntry, validatePoster, validateProbe, videoIdFor,
 } from './lib/video-render.mjs';
 import { latestFeedFile } from './new-on-site.mjs';
@@ -71,7 +71,7 @@ async function renderOne(browser, itemId, { baseUrl, outDir }) {
   const work = await mkdtemp(path.join(os.tmpdir(), 'site-video-'));
   let page;
   try {
-    page = await openSitePage(browser, { baseUrl, target: resolveTarget({ item: itemId }), viewport: VIEWPORTS.reel }).catch((err) => {
+    page = await openSitePage(browser, { baseUrl, target: resolveTarget({ item: itemId }), viewport: VIEWPORTS.reel, hide: SHEET_CHROME_SELECTORS }).catch((err) => {
       throw new Error(`no item sheet opened at ${baseUrl}/?item=${itemId} (${String(err.message).split('\n')[0]})`);
     });
     const { title, frames } = await captureItemFrames(page, work);

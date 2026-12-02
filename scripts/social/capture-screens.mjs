@@ -116,7 +116,7 @@ export async function waitForReady(page, readiness) {
  * page loaded to network idle, the opt-out widgets hidden, the surface settled.
  * Shared with render-site-video.mjs so screenshots and videos cannot drift.
  */
-export async function openSitePage(browser, { baseUrl, target, viewport }) {
+export async function openSitePage(browser, { baseUrl, target, viewport, hide = [] }) {
   // bypassCSP: the site's nonce-based style-src refuses addStyleTag's inline
   // sheet, which made every capture throw before it reached the screenshot.
   const context = await browser.newContext({
@@ -132,8 +132,9 @@ export async function openSitePage(browser, { baseUrl, target, viewport }) {
   // hero content instead of empty space below it — not something a
   // marketing image should ship with. Opt in via `data-social-hide` on the
   // element itself (see FeedbackButton.tsx) rather than hardcoding a
-  // selector here.
-  await page.addStyleTag({ content: '[data-social-hide]{display:none!important}' });
+  // selector here. `hide` is the caller's own extra list (the video renderer
+  // hides the item sheet's control row); screenshots pass none.
+  await page.addStyleTag({ content: `${['[data-social-hide]', ...hide].join(',')}{display:none!important}` });
   await waitForReady(page, target.readiness);
   return page;
 }

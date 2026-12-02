@@ -85,9 +85,20 @@ after `?item=`) it opens the moment's sheet on `https://www.longlivets.com` in
 Playwright's chromium at a 9:16 phone viewport (432x768 CSS, captured at
 1080x1920), through the same page-opening helper `capture-screens.mjs` uses,
 waits until the sheet is up and its lead image has loaded, then steps the sheet
-through a fixed timeline one screenshot per frame: 1.2 s on the settled card, an
-eased scroll 1.25 screens down, a hold at the end, 8 to 8.5 s in all. It never
-clicks, so a YouTube player on the sheet is never played. ffmpeg encodes the
+through a timeline one screenshot per frame: 2.5 s on the lead image and
+headline, one slow eased scroll, a hold of at least 2 s, 8 to 10 s in all. The
+scroll ends where the first in-body picture (a video thumbnail or second photo)
+is whole in the frame with only its caption and the first lines of text under
+it, never more than one screen down, and is pulled back until pictures cover at
+least 30% of the final frame's height; with no in-body picture that keeps the
+lead image in view. A video never ends on a text-only frame, and a sheet whose
+opening frame is under 30% picture is refused. The picture is content only: the
+sheet's own row of round controls (home, favourite, share, save, close) is
+hidden for the capture through the same injected style as the
+`data-social-hide` widgets (`SHEET_CHROME_SELECTORS`; the site is not
+changed), and the render fails if a control, a pinned bar or anything outside
+the sheet is still over the opening or final frame. It never clicks, so a
+YouTube player on the sheet is never played. ffmpeg encodes the
 frames to a silent 720x1280 H.264 mp4 (yuv420p, 30 fps, moov atom first, no edit
 list, no audio stream); 720x1280 because X's upload limits stop at 1280x1024
 and name it as the portrait size. ffprobe then gates the file against

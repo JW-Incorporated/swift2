@@ -5,8 +5,8 @@ import { VIEWPORTS } from './capture-targets.mjs';
 import { VIDEO_ID_RE } from './video-item.mjs';
 import { VIDEO_BOUNDS, validateVideoEntry, validateVideoLibrary } from './video-library.mjs';
 import {
-  OUTPUT_SIZE, POSTER_SIZE, RENDERER_VERSION, buildEntry, descriptionFor, hasCurrentVideo, isBlankFrame, mp4Layout,
-  parseItemIds, pickNewest, scrollPlan, upsertEntry, validatePoster, validateProbe, videoIdFor,
+  MIN_PICTURE_SHARE, OUTPUT_SIZE, POSTER_SIZE, RENDERER_VERSION, SHEET_CHROME_SELECTORS, buildEntry, descriptionFor, hasCurrentVideo, isBlankFrame,
+  mp4Layout, parseItemIds, pickNewest, pictureShare, scrollPlan, upsertEntry, validatePoster, validateProbe, videoIdFor,
 } from './video-render.mjs';
 
 const ITEM = 'vault-tloas-back-on-the-cma-stage';
@@ -45,7 +45,7 @@ describe('videoIdFor', () => {
     expect(videoIdFor(ITEM, '2')).toBe(`${ITEM}-r2`);
     expect(videoIdFor(ITEM)).toBe(videoIdFor(ITEM));
     expect(VIDEO_ID_RE.test(videoIdFor('vault-tloas-ends-with-a-hyphen-'))).toBe(true);
-    expect(new Set([videoIdFor('vault-a'), videoIdFor('vault-a', '2'), videoIdFor('vault-a-r1'), videoIdFor('vault-a-r1', '2')]).size).toBe(4);
+    expect(new Set([videoIdFor('vault-a', '1'), videoIdFor('vault-a', '2'), videoIdFor('vault-a-r1', '1'), videoIdFor('vault-a-r1', '2')]).size).toBe(4);
   });
 
   it('refuses an item id outside the strict pattern or a version that breaks the id', () => {
@@ -56,32 +56,89 @@ describe('videoIdFor', () => {
 
 describe('descriptionFor', () => {
   it('is one factual sentence built from the headline alone', () => {
-    expect(descriptionFor('  Back on the\n CMA stage ')).toBe('Silent screen recording of the Long Live page for the moment: Back on the CMA stage. It scrolls from the lead image down into the story.');
-    expect(descriptionFor('Is "Our Song" back?')).toBe('Silent screen recording of the Long Live page for the moment: Is "Our Song" back? It scrolls from the lead image down into the story.');
+    expect(descriptionFor('  Back on the\n CMA stage ')).toBe('Silent screen recording of the Long Live page for the moment: Back on the CMA stage. It opens on the lead image and headline, then scrolls slowly down the page.');
+    expect(descriptionFor('Is "Our Song" back?')).toBe('Silent screen recording of the Long Live page for the moment: Is "Our Song" back? It opens on the lead image and headline, then scrolls slowly down the page.');
     expect(() => descriptionFor('  ')).toThrow(/no headline/);
   });
 });
 
+describe('pictureShare', () => {
+  const pictures = [{ top: 0, bottom: 323 }, { top: 600, bottom: 819 }];
+  it('is the visible picture height over the frame height, overlaps counted once', () => {
+    expect(pictureShare(pictures, 0, 768)).toBeCloseTo((323 + 168) / 768, 5);
+    expect(pictureShare(pictures, 281, 768)).toBeCloseTo((42 + 219) / 768, 5);
+    expect(pictureShare(pictures, 900, 768)).toBe(0);
+    expect(pictureShare([{ top: 0, bottom: 300 }, { top: 100, bottom: 300 }], 0, 600)).toBe(0.5);
+    expect(pictureShare([], 0, 768)).toBe(0);
+  });
+});
+
 describe('scrollPlan', () => {
-  it('holds on the settled card, eases down, holds at the end, inside the bounds', () => {
-    const plan = scrollPlan({ maxScroll: 4000, viewportHeight: 768 });
-    expect(plan.distance).toBe(960);
-    expect(plan.positions.slice(0, 36).every((p) => p === 0)).toBe(true);
-    expect(plan.positions.at(-1)).toBe(960);
-    expect(plan.positions.slice(-45).every((p) => p === 960)).toBe(true);
+  const VH = 768;
+  const lead = { top: 0, bottom: 323 };
+  const check = (plan: ReturnType<typeof scrollPlan>) => {
+    expect(plan.positions.slice(0, 75).every((p: number) => p === 0)).toBe(true);
+    expect(plan.positions.slice(-60).every((p: number) => p === plan.distance)).toBe(true);
     for (let i = 1; i < plan.positions.length; i++) expect(plan.positions[i]).toBeGreaterThanOrEqual(plan.positions[i - 1]!);
     expect(plan.durationSec).toBeGreaterThanOrEqual(8);
-    expect(plan.durationSec).toBeLessThanOrEqual(12);
+    expect(plan.durationSec).toBeLessThanOrEqual(10);
     expect(plan.positions.length).toBe(Math.round(plan.durationSec * VIDEO_BOUNDS.fps));
+    expect(plan.finalPictureShare).toBeGreaterThanOrEqual(MIN_PICTURE_SHARE);
+  };
+
+  it('with in-body media: ends with that picture whole in the frame and only the first lines under it', () => {
+    const media = { top: 600, bottom: 819 };
+    const plan = scrollPlan({ maxScroll: 4000, viewportHeight: VH, pictures: [lead, media] });
+    check(plan);
+    expect(plan.distance).toBe(281);
+    expect(plan.distance).toBeLessThanOrEqual(media.top);
+    expect(plan.distance + VH - media.bottom).toBeLessThanOrEqual(VH * 0.3);
+    expect(plan.durationSec).toBe(8);
   });
 
-  it('a sheet that cannot scroll still makes an 8 second video', () => {
+  it('pulls back until the final frame is at least 30% picture, even when that keeps the media lower', () => {
+    const plan = scrollPlan({ maxScroll: 4000, viewportHeight: VH, pictures: [lead, { top: 900, bottom: 1010 }] });
+    check(plan);
+    expect(plan.distance).toBeLessThan(323);
+    expect(pictureShare([lead, { top: 900, bottom: 1010 }], plan.distance + 1, VH)).toBeLessThan(MIN_PICTURE_SHARE);
+  });
+
+  it('a tall in-body picture can carry the frame alone, up to one screen down', () => {
+    const plan = scrollPlan({ maxScroll: 4000, viewportHeight: VH, pictures: [lead, { top: 700, bottom: 1250 }] });
+    check(plan);
+    expect(plan.distance).toBe(700);
+    expect(plan.durationSec).toBe(10);
+  });
+
+  it('without in-body media: scrolls less, so the lead image is still 30% of the last frame', () => {
+    const plan = scrollPlan({ maxScroll: 4000, viewportHeight: VH, pictures: [lead] });
+    check(plan);
+    expect(plan.distance).toBe(92);
+    expect(plan.finalPictureShare).toBeCloseTo((323 - 92) / VH, 5);
+  });
+
+  it('a very short item scrolls only as far as the sheet goes, or not at all, and is still 8 seconds', () => {
     for (const maxScroll of [0, -5, 40]) {
-      const plan = scrollPlan({ maxScroll, viewportHeight: 768 });
+      const plan = scrollPlan({ maxScroll, viewportHeight: VH, pictures: [lead] });
+      check(plan);
       expect(plan.distance).toBe(Math.max(0, maxScroll));
-      expect(plan.durationSec).toBeGreaterThanOrEqual(8);
-      expect(plan.durationSec).toBeLessThanOrEqual(12);
+      expect(plan.durationSec).toBe(8);
     }
+  });
+
+  it('never ends on a text-only frame: the last frame of every plan is checked, and a sheet with no real lead image throws', () => {
+    for (const pictures of [[lead], [lead, { top: 600, bottom: 819 }], [lead, { top: 2000, bottom: 2400 }], [{ top: 0, bottom: 768 }]]) {
+      const plan = scrollPlan({ maxScroll: 4000, viewportHeight: VH, pictures });
+      expect(pictureShare(pictures, plan.positions.at(-1)!, VH)).toBeGreaterThanOrEqual(MIN_PICTURE_SHARE);
+    }
+    expect(() => scrollPlan({ maxScroll: 4000, viewportHeight: VH, pictures: [] })).toThrow(/opening frame is only 0% picture/);
+    expect(() => scrollPlan({ maxScroll: 4000, viewportHeight: VH, pictures: [{ top: 0, bottom: 120 }] })).toThrow(/no lead image big enough/);
+  });
+});
+
+describe('the capture-only hide list', () => {
+  it('targets the sheet control row by its Close button, inside the item dialog only', () => {
+    expect(SHEET_CHROME_SELECTORS).toEqual(['[role="dialog"] div:has(> button[aria-label="Close"])']);
   });
 });
 
@@ -186,7 +243,7 @@ describe('the index helpers', () => {
   it('hasCurrentVideo matches the item at this renderer version only', () => {
     const videos = [entryOf()];
     expect(hasCurrentVideo(videos, ITEM)).toBe(true);
-    expect(hasCurrentVideo(videos, ITEM, '2')).toBe(false);
+    expect(hasCurrentVideo(videos, ITEM, '1')).toBe(false);
     expect(hasCurrentVideo(videos, 'vault-other-item')).toBe(false);
     expect(hasCurrentVideo(undefined, ITEM)).toBe(false);
   });

@@ -8,7 +8,7 @@ import { VIDEO_ID_RE, posterPathFor, videoPathFor } from './video-item.mjs';
 import { VIDEO_BOUNDS, validateVideoEntry } from './video-library.mjs';
 
 /** Bump when the capture or the encode changes what a video looks like: it is part of every video id. */
-export const RENDERER_VERSION = '1';
+export const RENDERER_VERSION = '2';
 export const DEFAULT_BASE_URL = 'https://www.longlivets.com';
 export const LIBRARY_VIDEO_DIR = 'apps/web/public/social/library/video';
 
@@ -46,27 +46,64 @@ export const hasCurrentVideo = (videos, itemId, rendererVersion = RENDERER_VERSI
 export function descriptionFor(title) {
   const headline = String(title ?? '').replace(/\s+/g, ' ').trim();
   if (!headline) throw new Error('the item sheet has no headline to describe the video with');
-  return `Silent screen recording of the Long Live page for the moment: ${headline}${/[.!?]$/.test(headline) ? '' : '.'} It scrolls from the lead image down into the story.`;
+  return `Silent screen recording of the Long Live page for the moment: ${headline}${/[.!?]$/.test(headline) ? '' : '.'} It opens on the lead image and headline, then scrolls slowly down the page.`;
 }
 
 /**
- * The capture timeline: one scroll offset (CSS px) per 30 fps frame — hold on
- * the settled card, ease down the sheet, hold at the end. 8 to about 8.5 s.
- * The scroll stops 1.25 screens down, at reading pace: far enough to show the
- * story under the lead image, not so far that half the video is a wall of text.
+ * Capture-only hide list, added to the `[data-social-hide]` sheet: the sheet's
+ * own row of round controls (home, favourite, share, save, close — MomentHero's
+ * `heroControls`, CurrentItemDetail's top-right row). They sit on the lead
+ * photo, and a video is content, not app chrome. Matched by the Close button's
+ * label, so a class rename on the site cannot quietly bring them back.
  */
-export function scrollPlan({ maxScroll, viewportHeight, fps = VIDEO_BOUNDS.fps }) {
-  const distance = Math.max(0, Math.min(maxScroll, viewportHeight * 1.25));
-  const scrollSec = distance === 0 ? 0 : Math.min(6, Math.max(3, distance / (viewportHeight * 0.22)));
-  const startHold = 1.2;
-  const endHold = Math.max(1.5, 8 - startHold - scrollSec);
+export const SHEET_CHROME_SELECTORS = Object.freeze(['[role="dialog"] div:has(> button[aria-label="Close"])']);
+
+/** The final frame must still be a picture: lead image and in-body media together cover this much of its height. */
+export const MIN_PICTURE_SHARE = 0.3;
+/** Under the in-body media the final frame shows at most this much of the frame: its caption and the first lines. */
+const MAX_BELOW_MEDIA = 0.3;
+
+/** Share of a frame's height covered by pictures (`{ top, bottom }` in sheet px) when scrolled to `top`. */
+export function pictureShare(pictures, top, viewportHeight) {
+  const spans = (pictures ?? []).map((p) => [Math.max(p.top, top), Math.min(p.bottom, top + viewportHeight)]).filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);
+  let covered = 0;
+  let edge = -Infinity;
+  for (const [a, b] of spans) {
+    covered += Math.max(0, b - Math.max(a, edge));
+    edge = Math.max(edge, b);
+  }
+  return covered / viewportHeight;
+}
+
+/**
+ * The capture timeline: one scroll offset (CSS px) per 30 fps frame — 2.5 s on
+ * the lead image and headline, one slow eased scroll, a hold of 2 s or more.
+ * 8 to 10 s. `pictures` is the lead image first, then the in-body media.
+ *
+ * The scroll ends where the first in-body picture is whole in the frame with
+ * only its caption and the first lines of text under it, never further than
+ * one screen, and is then pulled back until the frame is at least
+ * MIN_PICTURE_SHARE picture. With no in-body media that keeps the lead image
+ * in view. A sheet whose opening frame is already short of that share throws.
+ */
+export function scrollPlan({ maxScroll, viewportHeight, pictures = [], fps = VIDEO_BOUNDS.fps }) {
+  const share = (top) => pictureShare(pictures, top, viewportHeight);
+  if (share(0) < MIN_PICTURE_SHARE) throw new Error(`the opening frame is only ${Math.round(share(0) * 100)}% picture — the sheet has no lead image big enough to make a video of`);
+  const cap = Math.max(0, Math.min(maxScroll, viewportHeight));
+  const media = pictures.slice(1).find((p) => p.top < cap + viewportHeight);
+  const wanted = media ? Math.min(cap, media.top, media.bottom + viewportHeight * MAX_BELOW_MEDIA - viewportHeight) : cap;
+  let distance = Math.max(0, Math.floor(wanted));
+  while (distance > 0 && share(distance) < MIN_PICTURE_SHARE) distance -= 1;
+  const scrollSec = distance === 0 ? 0 : Math.min(5.5, Math.max(3.5, distance / (viewportHeight * 0.12)));
+  const startHold = 2.5;
+  const endHold = Math.max(2, 8 - startHold - scrollSec);
   const scrollFrames = Math.round(scrollSec * fps);
   const eased = Array.from({ length: scrollFrames }, (_, i) => {
     const t = (i + 1) / scrollFrames;
     return Math.round(distance * (0.5 - 0.5 * Math.cos(Math.PI * t)) * 100) / 100;
   });
   const positions = [...Array(Math.round(startHold * fps)).fill(0), ...eased, ...Array(Math.round(endHold * fps)).fill(distance)];
-  return { positions, distance, durationSec: positions.length / fps };
+  return { positions, distance, durationSec: positions.length / fps, finalPictureShare: share(distance) };
 }
 
 /** A captured frame is blank when its grey samples barely vary (a white or one-colour screen). */
