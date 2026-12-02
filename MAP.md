@@ -522,6 +522,8 @@ device-identity schema — `platform='web'` devices reuse the entire Phase
 | `apps/worker/src/pipeline/story-source-store.ts`, `story-source-store.pglite.test.ts` | Conflict-key collapse, guarded upsert-then-delete, persisted-row status recompute, and real-migration PGlite coverage |
 | `scripts/lib/reputable-sources.test.ts` | Shared/script official-source parity, including channel-id and ticketing-id URL rules |
 | `supabase/migrations/20261015000000_news_sources_primary.sql` | Seeds five first-party rows plus a distinct newest-first Google News fast-lane row; label feeds are established and Taylor-filtered |
+| `supabase/migrations/20261202000000_news_source_retire_umg.sql` | Retires the dead UMG press feed (disabled and out of the primary lane); one-shot via `config.retiredAt`, so a later re-enable is never reset |
+| `apps/worker/src/sources/source-migrations.pglite.test.ts` | PGlite run of the `news_source` data migrations, twice: end state and that operator edits survive a re-run |
 
 
 

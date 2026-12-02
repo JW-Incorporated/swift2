@@ -7,6 +7,14 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — News worker: the UMG press feed is retired
+
+**Decision (Claude, reversible):** `Universal Music Group — press feed` is no longer a worker source. `20261202000000_news_source_retire_umg.sql` sets `is_enabled = false` and `config.primary = false` (primary mode bypasses `is_enabled`), and the row leaves `PRIMARY_SOURCES`. The row and its history stay.
+
+**Why.** `universalmusic.com/feed/` answers 403 from a bot wall (404 to the Actions runner; checked 2026-12-02). The source has failed every `news-worker` run for two weeks (#7062) and was the only error left in those runs (`realErrors: 1`, run 46933910641). Nothing in this repo can fix an upstream block. The Republic Records press feed stays a source.
+
+**Reversal.** Set `is_enabled = true` (and `config.primary = true`) on the row. The migration is one-shot (`config.retiredAt`), so it never undoes that.
+
 ## 2026-12-02 — social-tree-approve: a draft the judge has not scored yet is a green no-op, not a red run
 
 **Decision (Claude, reversible):** with `SOCIAL_JUDGE_KEY` set, when no queue file

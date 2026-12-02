@@ -149,8 +149,8 @@ describe('primary fast cycle', () => {
         id: 'umg',
         name: 'Universal Music Group — press feed',
         source_type: 'rss',
-        config: { primary: true, requiredMention: 'Taylor Swift' },
-        is_enabled: true,
+        config: { primary: false, requiredMention: 'Taylor Swift', retiredAt: '2026-12-02' },
+        is_enabled: false,
       },
     ];
     const sourceQuery = chain({ data: migratedSources, error: null });
@@ -183,8 +183,20 @@ describe('primary fast cycle', () => {
       }),
     });
 
-    expect(fetched).toEqual(['youtube', 'site', 'store', 'republic', 'umg']);
+    expect(fetched).toEqual(['youtube', 'site', 'store', 'republic']);
     expect(fetched).not.toContain('fast');
+
+    fetched.length = 0;
+    await runCycle(db, {
+      primary: true,
+      adapterFor: () => ({
+        fetch: async (source) => {
+          fetched.push(source.id);
+          return [];
+        },
+      }),
+    });
+    expect(fetched).toEqual(['youtube', 'site', 'store', 'fast', 'republic']);
   });
 
   it('polls only primary rows and stops before classification/extraction', async () => {
