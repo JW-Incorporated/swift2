@@ -3,7 +3,7 @@
 // rewrite across all three steps. Any deferral or second failure is a hold; the
 // pass-A summary/detail text is never a fallback.
 
-import { evaluateCurrentItemWriting, factGrounding, leadFlags } from '@swift2/shared';
+import { evaluateCurrentItemWriting, factGrounding, leadFlags, type DraftCheckHit } from '@swift2/shared';
 import type { ContextPack } from './context-pack';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORES, type JudgeDimension } from './judge-prompt';
 import { judgeWriting } from './judge-client';
@@ -34,6 +34,8 @@ export interface ComposeTrace {
   judgeReasons?: Record<JudgeDimension, string>;
   /** Measurement only (docs/decisions.md 2026-12-02): lead-style flags for the last attempt; never read by any decision. */
   leadFlags?: string[];
+  /** Fresh-draft check trips across every attempt (stock closer, process text, said-to hedge). */
+  draftChecks?: DraftCheckHit[];
   rewrites: number;
   /** judgeAll only: the rejected attempt had no usable lead and sentences to score. */
   unjudgeable?: boolean;
@@ -52,6 +54,29 @@ export interface ComposeDeps {
   noRewrite?: boolean;
   /** Tuning harness only: also judge a draft the writing gate rejected; the hold outcome is unchanged. */
   judgeAll?: boolean;
+  /** Tests only: the environment the NEWS_WRITER_DRAFT_CHECKS switch is read from. */
+  env?: NodeJS.ProcessEnv;
+}
+
+const OFF_WORDS = new Set(['off', '0', 'false', 'disabled', 'no']);
+
+/** NEWS_WRITER_DRAFT_CHECKS set to off, 0, false, disabled or no (any case) turns the fresh-draft checks off; unset or anything else leaves them on. */
+export function draftChecksEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+  return !OFF_WORDS.has((env.NEWS_WRITER_DRAFT_CHECKS ?? '').trim().toLowerCase());
+}
+
+const DRAFT_FIX: Record<string, string> = {
+  stock_closer: 'a stock line that could end any story; cut it and end on a stated fact',
+  process_text: 'the post describes how the news was gathered; cut that sentence, readers only get the news',
+  hedge_said_to: 'a hedge on a fact the FACTS state; state it plainly',
+};
+
+/** Rewrite feedback: a draft-check reason also names the matched text and the fix. */
+function feedback(reasons: readonly string[], hits: readonly DraftCheckHit[] = []): string[] {
+  return reasons.map((reason) => {
+    const hit = hits.find((h) => h.reason === reason);
+    return hit ? `${reason}: "${hit.match}" is ${DRAFT_FIX[reason.split(':')[0]!]}` : reason;
+  });
 }
 
 function lowestDimension(scores: Record<JudgeDimension, number>): JudgeDimension {
@@ -66,6 +91,7 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
   const sources = input.sources.map((s) => ({ name: s.outletName, url: s.url }));
   const { factAttributions, factClaims } = factGrounding(input.facts);
   const factLines = input.facts.map((f) => `[${f.id}] ${f.claim} (${f.attribution}, ${f.confidence})`);
+  const draft = draftChecksEnabled(deps.env);
 
   /** Harness only (judgeAll): score a draft the gate or validation rejected; the hold outcome is unchanged. */
   const scoreAnyway = async (lead: string, body: string, citations: WriterParagraph['sentences']): Promise<void> => {
@@ -129,11 +155,12 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
         factAttributions,
         factClaims,
         sentenceRefs: paragraphs.flatMap((p) => p.sentences.map((sentence) => sentence.refs)),
-      });
+      }, { draft });
       if (!gate.ok) {
         trace.gateReasons = gate.reasons;
+        if (gate.draftHits) trace.draftChecks = [...(trace.draftChecks ?? []), ...gate.draftHits];
         if (deps.judgeAll) await scoreAnyway(lead, body, paragraphs.flatMap((p) => p.sentences));
-        failure = { hold: `writing_quality:${gate.reasons[0]}`, reasons: gate.reasons };
+        failure = { hold: `writing_quality:${gate.reasons[0]}`, reasons: feedback(gate.reasons, gate.draftHits) };
       } else {
         const verdict = await judge(deps.judge, {
           observedOn: input.observedOn,

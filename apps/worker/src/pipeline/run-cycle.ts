@@ -96,6 +96,7 @@ export async function runCycle(
       embedPassWarnings: 0,
       theoryHoldReasons: {},
       heldPassReasons: {},
+      draftCheckTrips: {},
       errors: [],
     },
     errors,

@@ -9,8 +9,11 @@
 // and the "Cut on sight" list in docs/content-ops/editorial-voice-and-pipeline.md.
 
 import { allowedOutlets, unknownAttributions } from './current-item-attribution.ts';
+import { findDraftPhrases, findSaidToHedges, type DraftCheckHit } from './current-item-draft-checks.ts';
 import { voiceCitationReasons } from './current-item-voice.ts';
 import rules from './voice/rules.json' with { type: 'json' };
+
+export type { DraftCheckHit };
 
 export const WRITING_THRESHOLDS = rules.thresholds.writing;
 
@@ -39,9 +42,11 @@ export interface WritingInput {
 export interface WritingOptions {
   /** Skip the citation checks (eval harness, backfill comparison of legacy rows). */
   legacy?: boolean;
+  /** Fresh writer draft only: also run the stock-closer, process-text and said-to hedge checks. Never set on stored rows. */
+  draft?: boolean;
 }
 
-export type WritingResult = { ok: true } | { ok: false; reasons: string[] };
+export type WritingResult = { ok: true } | { ok: false; reasons: string[]; draftHits?: DraftCheckHit[] };
 
 const HEDGE_WORDS = /\b(?:reportedly|according to|allegedly|sources say|it is said|rumou?red)\b/gi;
 const HEDGE_PER = /\b[Pp]er [A-Z]\w+/g;
@@ -227,6 +232,20 @@ export function evaluateCurrentItemWriting(
   ) {
     reasons.push('hedge_overuse');
   }
+  const draftHits: DraftCheckHit[] = [];
+  if (options.draft) {
+    // The writer does not write the headline, so only the lead and body count: a rewrite can fix them.
+    const saidTo = [lead, body].map(findSaidToHedges);
+    if (
+      !reasons.includes('hedge_overuse')
+      && (countHedges(lead) + saidTo[0]!.length > t.leadMaxHedges
+        || countHedges(body) + saidTo[1]!.length > t.bodyMaxHedges)
+    ) {
+      draftHits.push({ reason: 'hedge_said_to', match: saidTo.flat().join(' | ') });
+    }
+    draftHits.push(...findDraftPhrases(`${lead}\n\n${body}`));
+    reasons.push(...draftHits.map((hit) => hit.reason));
+  }
 
   if (containment(shingles(lead), shingles(body)) >= t.leadBodyOverlapMax) {
     reasons.push('lead_body_overlap');
@@ -270,5 +289,6 @@ export function evaluateCurrentItemWriting(
     reasons.push(...voiceCitationReasons(body, cited, splitSentences));
   }
 
-  return reasons.length === 0 ? { ok: true } : { ok: false, reasons };
+  if (reasons.length === 0) return { ok: true };
+  return draftHits.length > 0 ? { ok: false, reasons, draftHits } : { ok: false, reasons };
 }

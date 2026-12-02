@@ -50,6 +50,8 @@ export interface ExtractStageResult {
   embedPassWarnings: number;
   theoryHoldReasons: Record<string, number>;
   heldPassReasons: Record<string, number>;
+  /** Fresh-draft check trips by gate reason (stock_closer:*, process_text:*, hedge_said_to), every attempt counted. */
+  draftCheckTrips: Record<string, number>;
   errors: string[];
 }
 
@@ -89,6 +91,7 @@ export function emptyResult(): ExtractStageResult {
     embedPassWarnings: 0,
     theoryHoldReasons: {},
     heldPassReasons: {},
+    draftCheckTrips: {},
     errors: [],
   };
 }
@@ -96,6 +99,18 @@ export function emptyResult(): ExtractStageResult {
 export function recordDiscard(result: ExtractStageResult, decision: { reason?: string; momentId?: string }): void {
   const reason = decision.momentId ? 'duplicate_of_moment' : (decision.reason ?? 'no_new_info');
   result.dedupeDiscardReasons[reason] = (result.dedupeDiscardReasons[reason] ?? 0) + 1;
+}
+
+/** One log line and one count per fresh-draft check trip. */
+export function recordDraftChecks(
+  result: ExtractStageResult,
+  storyId: string,
+  hits: readonly { reason: string; match: string }[] | undefined,
+): void {
+  for (const hit of hits ?? []) {
+    result.draftCheckTrips[hit.reason] = (result.draftCheckTrips[hit.reason] ?? 0) + 1;
+    console.log(`news-worker: draft check story=${storyId} check=${hit.reason} matched=${JSON.stringify(hit.match)}`);
+  }
 }
 
 export function recordV2Hold(result: ExtractStageResult, reason: string): void {

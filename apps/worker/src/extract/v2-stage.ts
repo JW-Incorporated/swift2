@@ -3,6 +3,7 @@
 // single-pass path exactly; unset or anything unrecognised means off; shadow runs v2 beside it; only 'on' enables v2.
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { DraftCheckHit } from '@swift2/shared';
 import { composePost, type ComposeTrace } from './compose-post';
 import { buildContextPack, type ContextPack } from './context-pack';
 import { loadEraContext, loadPriorItems } from './context-loader';
@@ -107,10 +108,12 @@ export async function rewriteMergedOriginal(
   item: V2Item,
   sources: readonly ClusterSource[],
   eraId: string,
-): Promise<{ deferred?: true; mergedSummary?: string; mergedDetail?: string; mergedFacts?: ExtractedFact[]; writingScore?: number }> {
-  const { item: written, v2 } = await composeV2Item(db, stores, item, sources, eraId);
-  if (v2.holdReason) return DEFERRED_HOLDS.includes(v2.holdReason) ? { deferred: true } : {};
+): Promise<{ deferred?: true; mergedSummary?: string; mergedDetail?: string; mergedFacts?: ExtractedFact[]; writingScore?: number; draftChecks?: DraftCheckHit[] }> {
+  const { item: written, v2, trace } = await composeV2Item(db, stores, item, sources, eraId);
+  const checks = trace.draftChecks ? { draftChecks: trace.draftChecks } : {};
+  if (v2.holdReason) return DEFERRED_HOLDS.includes(v2.holdReason) ? { deferred: true, ...checks } : checks;
   return {
+    ...checks,
     mergedSummary: written.summary,
     mergedDetail: written.detail,
     mergedFacts: v2.facts as ExtractedFact[],

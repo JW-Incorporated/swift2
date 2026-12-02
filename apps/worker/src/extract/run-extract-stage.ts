@@ -10,7 +10,7 @@ import {
   resolveClusterSources,
   type PendingStory,
 } from './extract-stage-data';
-import { emptyResult, recordDiscard, recordV2Hold, type ExtractStageResult } from './extract-stage-result';
+import { emptyResult, recordDiscard, recordDraftChecks, recordV2Hold, type ExtractStageResult } from './extract-stage-result';
 import { finishExtractStage } from './extract-stage-finish';
 import { logExtractOutcome } from './hold-log';
 import { extractWithLLM } from './haiku-client';
@@ -189,6 +189,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                   CURRENT_ERA_ID,
                 )
                 : undefined;
+              recordDraftChecks(result, story.id, rewritten?.draftChecks);
               if (rewritten?.deferred) {
                 result.dedupeMerged -= 1;
                 result.v2Deferred += 1;
@@ -240,6 +241,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                 v2Write = capHold;
               } else if (writerV2 && v2Stores && hasFacts(currentItem)) {
                 const composed = await composeV2Item(db, v2Stores, currentItem, sources, CURRENT_ERA_ID);
+                recordDraftChecks(result, story.id, composed.trace.draftChecks);
                 if (composed.v2.holdReason && DEFERRED_HOLDS.includes(composed.v2.holdReason)) {
                   result.v2Deferred += 1;
                   await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');

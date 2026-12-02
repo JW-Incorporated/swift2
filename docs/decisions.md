@@ -7,6 +7,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — Fresh-draft checks: stock closers, process text and said-to hedges send a news draft back
+
+**Decision (Claude, reversible).** `evaluateCurrentItemWriting` gains a `draft` option, off by default. Only `composePost` sets it, on the writer's fresh two-pass draft. With it on, the gate also reports:
+- `stock_closer:<label>`: a closer that could end any story (writer prompt: "Never write a stock closer that could follow any story"), from a short list seeded from the live feed.
+- `process_text:<label>`: the pipeline describing itself ("automated monitoring", "alerts do not specify", "the provided facts", a leaked `[f1]` id).
+- `hedge_said_to`: "is/was said/reported/believed to be/have" and "reported as" in the lead or body, added to the existing hedge count under the existing limits (lead 0, body 2). The headline is not counted, because the writer cannot rewrite it.
+The phrases live in `packages/shared/src/current-item-draft-checks.ts`, not `voice/rules.json`, because the social and content gates read that file. Quoted spans are never checked.
+
+**On a trip.** This is the existing gate path, with no new step. The draft gets the one existing rewrite, and its feedback names the reason and the matched text. A second failure of the gate holds as `writing_quality:<reason>`, and so does a judge failure after the rewrite. Each trip logs `news-worker: draft check story=<id> check=<reason> matched="<text>"`, and the cycle stats gain `draftCheckTrips`. The check adds no LLM calls: the rewrite comes out of the existing budget of one rewrite per story, and a draft that fails the gate is not sent to the judge.
+
+**Stored rows are untouched.** Read-time callers (`evaluateCurrentItemQuality`, the feed filters, the watchdog) never pass `draft`, so a live item can never disappear because of these checks. A test proves this.
+
+**Not covered.** Teaser leads stay with the judge: `leadFlags` remains measurement only, per the decision below. Cross-item repetition was dropped, with one live hit. Hedging a fact its own sources confirm is out of scope, because the gate does not receive fact confidence. Self-contradiction and stale tense are not covered either.
+
+**Off switch.** Set the env var `NEWS_WRITER_DRAFT_CHECKS` to `off` (or `0`, `false`, `disabled` or `no`) for the worker. Unset means on. Reversal: revert the commit.
+
 ## 2026-12-02 — Live items gain a late official video; the curated lane owns a video once it is curated
 
 **Decision (reversible).** The news worker runs an embed pass at the end of every cycle (`apps/worker/src/extract/embed-pass.ts`, #7320). The lane rule is the one set in the build brief for #7320; the slice 6 entry below had left it open as an owner call.

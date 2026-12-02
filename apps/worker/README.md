@@ -77,6 +77,15 @@ npm run news --workspace @swift2/worker
   curated seed now cites is removed. At most 5 attached per cycle; the
   `cycle complete` log carries `embeds*` counters and each change logs the item
   id, video id and channel.
+- Fresh-draft checks (`NEWS_WRITER_DRAFT_CHECKS`, on unless `off`, `0`,
+  `false`, `disabled` or `no`; read by `src/extract/compose-post.ts`, not set
+  in the workflow): the two-pass writer's draft is also checked for stock
+  closers, process text and "is said to"-style hedges
+  (`packages/shared/src/current-item-draft-checks.ts`). A trip is a writing-gate
+  failure: the one existing rewrite names the check and the matched text, and a
+  second trip holds as `writing_quality:<reason>`. Each trip logs
+  `news-worker: draft check story=... check=... matched=...` and the
+  `cycle complete` log carries `draftCheckTrips`. Stored rows are never checked.
 
 - Extract stage (`src/extract/`, PLAN.md Stage 3): Claude Code runs
   `claude-haiku-5-5` through the subscription wrapper with structured output.
