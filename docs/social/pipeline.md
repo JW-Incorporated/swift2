@@ -72,12 +72,51 @@ indexed in `social/library/videos.json`) that a draft references by `videoId`;
 the poster posts as a photo if the video cannot; the judge, the signed stamp,
 the caps (1 per run, 1 per platform per day, 48h staleness) and `SOCIAL_FREEZE`
 apply unchanged; `SOCIAL_VIDEO_ENABLED` is the kill switch. What exists today
-is slice 1 only: the `video` media kind, the empty index and the gates
-(`scripts/social/lib/video-item.mjs`, `lib/video-library.mjs`). The index is
-empty and `social/strategy-params.json` does not list the kind, so
+is slices 1 and 2: the `video` media kind, the index and the gates
+(`scripts/social/lib/video-item.mjs`, `lib/video-library.mjs`), and the
+renderer below. `social/strategy-params.json` does not list the kind, so
 `check-drafts.mjs` and `validate-queue.mjs` refuse every video draft. Nothing
-renders, offers or posts a video until slices 2–4 land (renderer; the poster's
-Reels and X upload paths; the offer in Tree's daily inputs).
+offers or posts a video until slices 3–4 land (the poster's Reels and X upload
+paths; the offer in Tree's daily inputs).
+
+**How a library video is made.** `scripts/social/render-site-video.mjs` is the
+only thing that adds one, and it posts nothing. For each site item id (the value
+after `?item=`) it opens the moment's sheet on `https://www.longlivets.com` in
+Playwright's chromium at a 9:16 phone viewport (432x768 CSS, captured at
+1080x1920), through the same page-opening helper `capture-screens.mjs` uses,
+waits until the sheet is up and its lead image has loaded, then steps the sheet
+through a fixed timeline one screenshot per frame: 1.2 s on the settled card, an
+eased scroll 1.25 screens down, a hold at the end, 8 to 8.5 s in all. It never
+clicks, so a YouTube player on the sheet is never played. ffmpeg encodes the
+frames to a silent 720x1280 H.264 mp4 (yuv420p, 30 fps, moov atom first, no edit
+list, no audio stream); 720x1280 because X's upload limits stop at 1280x1024
+and name it as the portrait size. ffprobe then gates the file against
+`VIDEO_BOUNDS` and the render is thrown away with a specific message if it is
+outside them, if a sampled frame is blank, or if the poster fails the image
+rules. The poster is the settled first frame, cropped from the top to 1080x1350
+(inside Instagram's image window, under the 1.5MB social image cap). Output:
+`apps/web/public/social/library/video/<videoId>.mp4` and `<videoId>.jpg`, and
+the entry in `social/library/videos.json`; `videoId` is
+`<itemId>-r<RENDERER_VERSION>` and `description` (the alt text) is one sentence
+built from the sheet's own headline. A re-run for an item that already has a
+video at the current renderer version does nothing unless `--force`; bump
+`RENDERER_VERSION` in `lib/video-render.mjs` when the capture or the encode
+changes what a video looks like. `--out-dir <elsewhere>` is a trial render
+that leaves the index alone. It needs ffmpeg and ffprobe on PATH.
+
+**Where a library video lives.** The `.mp4` and its poster are Git LFS objects
+like the library photos (`.gitattributes`, `.lfsconfig` fetchexclude,
+`apps/web/.vercelignore`), never served by the site: `next.config.mjs`
+redirects `/social/library/video/*` to GitHub's LFS media endpoint, which is
+where the platforms must fetch them from. `.github/workflows/social-video-render.yml`
+runs the renderer on `main` only: by hand with item ids, and weekly (Sunday
+09:14 UTC) for the newest moments in the latest `social/inbox/new-on-site-*.json`
+that have no library video yet, at most 3 a run. It checks out without LFS, runs
+`npm run validate:social`, then opens one ordinary PR (branch
+`social/video-render`) in which the new files become LFS pointers through the
+clean filter; a step fails the run if any landed as a raw blob. That PR is not
+auto-merged: someone looks at the poster and the video before a library video
+exists on `main`.
 
 **Facebook Page cross-posting (2026-07-17):** every Instagram post also
 posts to the linked Facebook Page's own feed as a genuinely separate post —
