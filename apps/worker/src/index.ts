@@ -7,10 +7,13 @@
 
 import { createWorkerDbClient } from './db/client';
 import { hasClaudeSubscriptionToken } from './claude-call';
+import { writeCycleStats } from './cycle-stats-out';
 import { detectExtractDegraded } from './extract/degraded';
 import { runCycle } from './pipeline/run-cycle';
 import { gnewsResolutionWarning, runStats } from './run-stats';
 import { PRIMARY_SOURCES } from './sources/registry';
+
+let statsWritten = false;
 
 async function main() {
   const primary = process.argv.includes('--primary');
@@ -45,7 +48,7 @@ async function main() {
   const pendingErrors = result.errors.filter(isSchemaPending);
   const realErrors = result.errors.filter((e) => !isSchemaPending(e));
 
-  console.log('news-worker: cycle complete', {
+  const cycleStats = {
     sourcesPolled: result.sourcesPolled,
     itemsIngested: result.itemsIngested,
     newStories: result.newStories,
@@ -71,6 +74,8 @@ async function main() {
     heldImagesChecked: result.extract.heldImagesChecked,
     heldImagesPublished: result.extract.heldImagesPublished,
     heldPassReasons: result.extract.heldPassReasons,
+    draftCheckTrips: result.extract.draftCheckTrips,
+    draftFallbacksToOriginal: result.extract.draftFallbacksToOriginal,
     embedsChecked: result.extract.embedsChecked,
     embedsAttached: result.extract.embedsAttached,
     embedsCleared: result.extract.embedsCleared,
@@ -89,6 +94,11 @@ async function main() {
     realErrors: realErrors.length,
     sourceWarnings: result.warnings.length,
     mode: primary ? 'primary' : 'all',
+  };
+  console.log('news-worker: cycle complete', cycleStats);
+  statsWritten = writeCycleStats(process.env.NEWS_CYCLE_STATS_OUT, {
+    ok: realErrors.length === 0,
+    stats: { ...cycleStats, warningCount: result.warnings.length },
   });
   const gnewsWarning = gnewsResolutionWarning(runStats);
   if (gnewsWarning) console.warn(`::warning title=gnews-unresolved::${gnewsWarning}`);
@@ -122,5 +132,6 @@ async function main() {
 
 main().catch((err) => {
   console.error('news-worker: cycle crashed:', err);
+  if (!statsWritten) writeCycleStats(process.env.NEWS_CYCLE_STATS_OUT, { ok: false, stats: {} });
   process.exitCode = 1;
 });

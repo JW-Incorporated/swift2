@@ -42,14 +42,19 @@ const gh = (runs: unknown[] | Error) => vi.fn(() => {
   return JSON.stringify(runs);
 });
 
-async function run(stage: string, { message = founderMessage(), runs = [] as unknown[] | Error, extra = {} } = {}) {
+const withIssues = (runs: unknown[], titles: string[]) => vi.fn((cmd: string, args: string[]) => {
+  void cmd;
+  return JSON.stringify(args[0] === 'issue' ? titles.map((title) => ({ title })) : runs);
+});
+
+async function run(stage: string, { message = founderMessage(), runs = [] as unknown[] | Error, extra = {}, execImpl = undefined as unknown } = {}) {
   const outFile = join(mkdtempSync(join(tmpdir(), 'chat-alarm-')), 'out');
   writeFileSync(outFile, '');
   const { fetchImpl, calls } = discord(message, extra);
   const logged: string[] = [];
   const spy = vi.spyOn(console, 'log').mockImplementation((line: string) => { logged.push(String(line)); });
   const env = { STAGE: stage, BOT: 'marjorie', MESSAGE_ID: MID, CHANNEL_ID: MARJ, THREAD_ID: '', DISCORD_BOT_TOKEN: 'bot', REPO: 'JW-Incorporated/swift2', GITHUB_OUTPUT: outFile, RUN_URL: RUN };
-  const code = await check({ env, fetchImpl, sleepImpl: vi.fn().mockResolvedValue(undefined), execImpl: gh(runs), now: NOW });
+  const code = await check({ env, fetchImpl, sleepImpl: vi.fn().mockResolvedValue(undefined), execImpl: execImpl ?? gh(runs), now: NOW });
   spy.mockRestore();
   const text = readFileSync(outFile, 'utf8');
   const outputs: Record<string, string> = {};
@@ -119,6 +124,33 @@ describe('check', () => {
     expect(outputs.body).toContain('chat run: could not be listed');
     expect(calls).toEqual([`GET ${DISCORD_API}/channels/${MARJ}`]);
     expect(raw).not.toContain(FOUNDER_TEXT);
+  });
+
+  const STUCK = `Chat reply stuck · Marjorie · ${MID}`;
+  const DISPATCH = 'Doorbell dispatch is failing';
+  const answered = () => founderMessage({ reactions: [{ me: true, emoji: { name: '✅' } }] });
+  const chatRun = [{ displayTitle: runTitle('marjorie', MID), status: 'completed', conclusion: 'success', url: RUN }];
+
+  it('stuck and answered with its own alert open: asks to close exactly that title, with a dated comment', async () => {
+    const { outputs, code } = await run('stuck', { message: answered(), execImpl: withIssues([], [STUCK, DISPATCH]) });
+    expect(code).toBe(0);
+    expect(outputs.alert).toBe('false');
+    expect(outputs.action).toBe('close');
+    expect(outputs.title).toBe(STUCK);
+    expect(outputs.body).toMatch(/^cleared: the message is \w+ as of \d{4}-\d\d-\d\dT/);
+    expect(outputs.body).not.toContain(FOUNDER_TEXT);
+  });
+
+  it('stuck and answered but no matching alert open: closes nothing', async () => {
+    const { outputs } = await run('stuck', { message: answered(), execImpl: withIssues([], [`Chat reply stuck · Tree · ${MID}`, 'Doorbell is not answering']) });
+    expect(outputs).toEqual({ alert: 'false' });
+  });
+
+  it.each([[[]], [chatRun]])('doorbell-dispatch-failed still opens the alert whether or not a chat run exists now (the poll dispatches one right after raising it)', async (runs) => {
+    const { outputs } = await run('doorbell-dispatch-failed', { execImpl: withIssues(runs, [DISPATCH]) });
+    expect(outputs.alert).toBe('true');
+    expect(outputs.action).toBe('open');
+    expect(outputs.title).toBe(DISPATCH);
   });
 
   it('refuses bad input', async () => {

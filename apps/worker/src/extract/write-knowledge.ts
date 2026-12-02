@@ -141,7 +141,7 @@ export function unionSources(
   return merged;
 }
 
-function bestSourceTier(tiers: readonly SourceTier[]): SourceTier {
+export function bestSourceTier(tiers: readonly SourceTier[]): SourceTier {
   for (const tier of SOURCE_TIERS) if (tiers.includes(tier)) return tier;
   return 'unverified';
 }
