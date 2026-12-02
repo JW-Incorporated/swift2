@@ -1929,7 +1929,7 @@ export default {
           // distinct from the display_05 crop above (display_05 is the only other Songbook file
           // used in this seed, so no cross-page duplicate).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/21/Taylor_Swift_Songbook_Trail_Fortnight_display_01.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Taylor_Swift_Songbook_Trail_Fortnight_display_01.jpg/1280px-Taylor_Swift_Songbook_Trail_Fortnight_display_01.jpg',
             credit: '14GTR / Wikimedia Commons (CC0)',
             caption:
               "The full Fortnight stop on the V&A's Songbook Trail: the Elena Velez gown staged on a plinth of antique books, with the typewriter and neon wiring completing the scene.",
@@ -2635,7 +2635,7 @@ export default {
         // the outlet-own-CDN rule. Deliberately left at one photo.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/8e/Arrowhead_Stadium_%28October_27%2C_2019_-_2%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Arrowhead_Stadium_%28October_27%2C_2019_-_2%29.jpg/1280px-Arrowhead_Stadium_%28October_27%2C_2019_-_2%29.jpg',
             credit: 'Kj1595 via Wikimedia Commons, CC BY-SA 4.0',
             caption: 'Reference image: Arrowhead Stadium (2019 file photo). No photos of Taylor surfaced from this game — she attended unseen, confirmed by a source to E!.',
             kind: 'reference',
@@ -2744,7 +2744,7 @@ export default {
         // HTTP 200 + image/jpeg; visually confirmed (saucer + beam onstage).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/29/Taylor_Swift_Eras_Tour_TTPD_Set_Down_Bad.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Taylor_Swift_Eras_Tour_TTPD_Set_Down_Bad.jpg/1280px-Taylor_Swift_Eras_Tour_TTPD_Set_Down_Bad.jpg',
             credit: 'Vixy13 via Wikimedia Commons, CC BY 4.0',
             caption: 'The "Down Bad" staging in the Eras Tour\'s TTPD set (Paris, May 2024): a flying saucer beams its light down on the abandoned narrator.',
             kind: 'archival',
@@ -2801,7 +2801,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25).
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg/1280px-Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
             // Photo pass #762 (2026-08-29): downloaded + vision-confirmed — a
             // wide, distant crowd shot of Wembley; the stage and screens
             // showing Taylor sit left-of-center, a little above the frame's
@@ -2850,7 +2850,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25): the song's named co-writer/producer.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Aaron_Dessner_at_Way_Out_West_2014.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Aaron_Dessner_at_Way_Out_West_2014.jpg/1280px-Aaron_Dessner_at_Way_Out_West_2014.jpg',
             focalPoint: '56% 18%',
             credit: 'Wikimedia Commons / Kim Metso (CC BY-SA 4.0)',
             caption: 'Aaron Dessner, "loml"\'s co-writer and producer, performing at Way Out West festival, Gothenburg, 2014.',
@@ -2931,7 +2931,7 @@ export default {
           // Photo pass #762 (2026-08-03): Wikimedia Commons, CC BY 4.0,
           // curl-verified 200 image/jpeg, downloaded and vision-confirmed.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/84/Taylor_Swift_TTPD_Dress.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Taylor_Swift_TTPD_Dress.jpg/1280px-Taylor_Swift_TTPD_Dress.jpg',
             focalPoint: '46% 38%',
             credit: 'Wikithebeavr / Wikimedia Commons, CC BY 4.0',
             caption: 'A custom Eras Tour gown printed with "Fortnight"\'s "I love you, it\'s ruining my life" — the breakup grief TTPD turned into a 31-song double album, worn live on stage.',
@@ -2990,7 +2990,7 @@ export default {
           {
             // Photo pass (issue #1721, 2026-08-25): the song's producer, at
             // one of the same studios cited in this item's own context.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Jack_Antonoff_at_Electric_Lady_Studios_2023_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Jack_Antonoff_at_Electric_Lady_Studios_2023_%28cropped%29.jpg/1280px-Jack_Antonoff_at_Electric_Lady_Studios_2023_%28cropped%29.jpg',
             focalPoint: '50% 22%',
             credit: 'Wikimedia Commons / Alex Lockett (CC BY-SA 4.0)',
             caption: 'Jack Antonoff, the song\'s producer, at Electric Lady Studios, 2023.',
@@ -3035,7 +3035,7 @@ export default {
             focalPoint: '50% 45%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/fc/The_Eras_Tour_The_Tortured_Poets_Department_Performance.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/The_Eras_Tour_The_Tortured_Poets_Department_Performance.png/1280px-The_Eras_Tour_The_Tortured_Poets_Department_Performance.png',
             credit: 'Sally-Marie Böhm, CC BY-SA 4.0, via Wikimedia Commons',
             caption: 'The song\'s Tortured Poets set staging on the Eras Tour — Taylor and dancer Jan Ravnik on the hydraulic platforms (Gelsenkirchen, July 2024).',
             kind: 'archival',
@@ -3644,7 +3644,7 @@ export default {
             focalPoint: '43% 45%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/e/ea/Travis_kelce_2017_training_camp_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Travis_kelce_2017_training_camp_%28cropped%29.jpg/1280px-Travis_kelce_2017_training_camp_%28cropped%29.jpg',
             credit: 'U.S. Air Force Master Sgt. April Wickes, public domain, via Wikimedia Commons',
             caption: 'Travis Kelce at Chiefs training camp in 2017 — the song\'s widely read subject.',
             kind: 'reference',
@@ -5623,7 +5623,7 @@ export default {
             // other additions it pushed that image's reuse past
             // content.image-overuse's >3-moments threshold, so this Eras Tour
             // gown from the same era is used instead.)
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/84/Taylor_Swift_TTPD_Dress.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Taylor_Swift_TTPD_Dress.jpg/1280px-Taylor_Swift_TTPD_Dress.jpg',
             credit: 'Wikithebeavr / Wikimedia Commons, CC BY 4.0',
             caption: 'A custom Eras Tour gown from The Tortured Poets Department era.',
             kind: 'reference',

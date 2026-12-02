@@ -245,7 +245,7 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/38/Taylor_Swift_-_Reputation_Tour_Seattle_-_Look_What_You_Made_Me_Do.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Taylor_Swift_-_Reputation_Tour_Seattle_-_Look_What_You_Made_Me_Do.jpg/1280px-Taylor_Swift_-_Reputation_Tour_Seattle_-_Look_What_You_Made_Me_Do.jpg',
             // Photo pass #762 (2026-08-01): viewed (1200x800 downsized from
             // 5472x3648). Taylor performs front-right on the gilded stage
             // platform, lower-right of frame; the snake set dominates the rest.
@@ -291,7 +291,7 @@ export default {
         // adding an unverified replacement.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/aa/Taylor_Swift_Sports_Authority_Field_05.25.18_%2842328420702%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Taylor_Swift_Sports_Authority_Field_05.25.18_%2842328420702%29.jpg/1280px-Taylor_Swift_Sports_Authority_Field_05.25.18_%2842328420702%29.jpg',
             focalPoint: '36% 33%',
             credit: 'Julio Enriquez / Wikimedia Commons',
           },
@@ -671,7 +671,7 @@ export default {
         // jacket sleeves, lace-up boots) this run.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Taylor_Swift_-_Reputation_Tour_Seattle_-_Ready_for_It.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Taylor_Swift_-_Reputation_Tour_Seattle_-_Ready_for_It.jpg/1280px-Taylor_Swift_-_Reputation_Tour_Seattle_-_Ready_for_It.jpg',
             credit: 'Ronald Woan / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'Taylor Swift performing the "...Ready For It?" opening number in the reworked bodysuit-and-jacket set, Reputation Stadium Tour, 2018.',
             kind: 'archival',
@@ -1818,7 +1818,7 @@ export default {
           // hosts (Variety/Rolling Stone art is wire/Getty), and a second tour
           // frame would only repeat the era context this one already carries.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/58/Taylor_Swift_-_Reputation_Tour_Seattle_-_I_Did_Something_Bad.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Taylor_Swift_-_Reputation_Tour_Seattle_-_I_Did_Something_Bad.jpg/1280px-Taylor_Swift_-_Reputation_Tour_Seattle_-_I_Did_Something_Bad.jpg',
             credit: 'Ronald Woan / Wikimedia Commons (CC BY-SA 2.0)',
             caption: 'On the reputation Stadium Tour in May 2018 — the final album cycle recorded under the Big Machine contract she was leaving.',
             kind: 'archival',
@@ -1852,7 +1852,7 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/88/Umgheadquarters.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Umgheadquarters.jpg/1280px-Umgheadquarters.jpg',
             // Photo pass #762 (2026-08-01): viewed (1200x900 downsized from
             // 4608x3456). Building facade fills the frame, roughly centered
             // with palm trees flanking both sides.
@@ -2088,14 +2088,14 @@ export default {
         // written immediately after url per the 2026-07-20 field-order rule.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/29/Taylor_Swift_-_Reputation_Tour_Seattle_-_End_Game.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Taylor_Swift_-_Reputation_Tour_Seattle_-_End_Game.jpg/1280px-Taylor_Swift_-_Reputation_Tour_Seattle_-_End_Game.jpg',
             focalPoint: '62% 44%',
             credit: 'Ronald Woan via Wikimedia Commons, CC BY-SA 2.0',
             caption: 'Performing "End Game" in black-and-gold sequins on the Reputation Stadium Tour, Seattle, May 2018.',
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/70/Taylor_Swift_Reputation_Tour_stage_in_Minneapolis_2018.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Taylor_Swift_Reputation_Tour_stage_in_Minneapolis_2018.jpg/1280px-Taylor_Swift_Reputation_Tour_stage_in_Minneapolis_2018.jpg',
             focalPoint: '46% 40%',
             credit: 'Michael Hicks via Wikimedia Commons, CC BY 2.0',
             caption: 'The stadium-scale stage and a packed house in Minneapolis, August 2018 — the tour that reset her live records.',

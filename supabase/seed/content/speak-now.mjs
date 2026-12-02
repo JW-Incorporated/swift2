@@ -87,7 +87,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Taylor_Swift_2011crop.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Taylor_Swift_2011crop.jpg/1280px-Taylor_Swift_2011crop.jpg',
             credit: 'Eva Rinaldi / Wikimedia Commons',
           },
         ],
@@ -279,35 +279,35 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/db/Taylor_Swift_holding_banjo_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Taylor_Swift_holding_banjo_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg/1280px-Taylor_Swift_holding_banjo_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg',
             credit: 'Andy L / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'The cream lace dress and banjo from the "Mean" performance, Vancouver, Sept. 2011.',
             kind: 'archival',
             focalPoint: '50% 25%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/9e/Taylor_Swift_-_Our_Song_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Taylor_Swift_-_Our_Song_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg/1280px-Taylor_Swift_-_Our_Song_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg',
             credit: 'Andy L / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'The full seven-piece band on the tour\'s wooden veranda-style B-stage during "Our Song," Vancouver, Sept. 2011.',
             kind: 'reference',
             focalPoint: '58% 55%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/57/Taylor_Swift_-_Sparks_Fly_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Taylor_Swift_-_Sparks_Fly_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg/1280px-Taylor_Swift_-_Sparks_Fly_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg',
             credit: 'Andy L / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'A gold fringed dress and knee-high boots on the extended catwalk during "Sparks Fly," Vancouver, Sept. 2011.',
             kind: 'archival',
             focalPoint: '48% 55%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f5/Taylor_Swift_-_Long_Live_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Taylor_Swift_-_Long_Live_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg/1280px-Taylor_Swift_-_Long_Live_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg',
             credit: 'Andy L / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'A sparkling guitar and tall boots on the extended runway stage during "Long Live," Vancouver, Sept. 2011.',
             kind: 'archival',
             focalPoint: '47% 45%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/22/Taylor_Swift_-_Speak_Now_Tour_in_Pittsburgh_-_Whole_main_stage_with_the_flying_bacolny.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Taylor_Swift_-_Speak_Now_Tour_in_Pittsburgh_-_Whole_main_stage_with_the_flying_bacolny.jpg/1280px-Taylor_Swift_-_Speak_Now_Tour_in_Pittsburgh_-_Whole_main_stage_with_the_flying_bacolny.jpg',
             credit: 'Ronald Woan / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'The suspended balcony finale descending over the crowd, with aerialists on trapezes either side, Pittsburgh, 2011.',
             kind: 'reference',
@@ -1141,7 +1141,7 @@ export default {
       snippet:
         'With Scholastic, Taylor quietly gave about 6,000 children\'s and young-adult books to the library in Reading, Pennsylvania, a struggling city next to the town she grew up in.',
       sourceUrl: 'https://www.cbsnews.com/philadelphia/news/taylor-swift-donates-6000-books-to-berks-county-library/',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Taylor_Swift_2011crop.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Taylor_Swift_2011crop.jpg/1280px-Taylor_Swift_2011crop.jpg',
       moment: {
         context:
           'On October 13, 2011, librarians in Reading, Pennsylvania unveiled about 6,000 books for children and young adults, a gift from Taylor made with the publisher Scholastic. Local librarians picked the titles, and every donated book carries a white star on its spine and a sticker inside.\n\nReading is right next to Wyomissing, where she grew up, and the city had been struggling economically. Taylor didn\'t make it to the unveiling. Her representatives told library officials she wanted to help libraries going through tough times.',
@@ -1162,7 +1162,7 @@ export default {
             // a labeled reference photo from the same season. Commons
             // "Taylor Swift 2011crop.jpg", CC BY 2.0, Flickr user dephisticate,
             // taken July 2011. curl 200 image/jpeg, 1297px wide, vision-checked.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Taylor_Swift_2011crop.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Taylor_Swift_2011crop.jpg/1280px-Taylor_Swift_2011crop.jpg',
             credit: 'dephisticate (Flickr) / Wikimedia Commons, CC BY 2.0',
             caption: 'For reference: Taylor on the Speak Now World Tour in July 2011, three months before the library gift.',
             kind: 'reference',
@@ -1307,7 +1307,7 @@ export default {
           // release-day story whose main visual asset is the cover already
           // shown as thumbnailUrl.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/24/Taylor_Swift_2011_2.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Taylor_Swift_2011_2.jpg/1280px-Taylor_Swift_2011_2.jpg',
             // Photo pass #762 (2026-08-01): viewed (1200x947 downsized from
             // 3119x2462). Seated center with the teal guitar, face upper-center.
             focalPoint: '46% 23%',
@@ -1455,7 +1455,7 @@ export default {
         'Nov. 21, 2011: a CD-plus-DVD of the North American leg arrives — the full show on film, plus tour covers of Train\'s "Drops of Jupiter," "Bette Davis Eyes," and the Jackson 5\'s "I Want You Back."',
       sourceUrl: 'https://en.wikipedia.org/wiki/Speak_Now_World_Tour_%E2%80%93_Live',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/c/c8/Taylor_Swift_-_Long_Live_-_Speak_Now_Tour_in_Vancouver.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Taylor_Swift_-_Long_Live_-_Speak_Now_Tour_in_Vancouver.jpg/1280px-Taylor_Swift_-_Long_Live_-_Speak_Now_Tour_in_Vancouver.jpg',
       moment: {
         context:
           'Her first live album, released through Big Machine while the era was still running; it debuted at No. 11 on the Billboard 200 with 77,000 first-week copies.\n\nThe package ran 79 minutes on CD and two hours on the DVD, directed by Ryan Polito from footage shot across the tour\'s North American leg. Beyond the Billboard 200 debut it climbed to No. 2 on Top Country Albums — and it preserved the tour\'s cover-song habit on record, from Train\'s "Drops of Jupiter" to the Jackson 5\'s "I Want You Back," years before surprise covers hardened into a formal nightly slot on her tours.',
@@ -1476,7 +1476,7 @@ export default {
         // downloaded and vision-confirmed (full band mid-song on the tour stage).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/Taylor_Swift_-_Long_Live_-_Speak_Now_Tour_in_Vancouver.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Taylor_Swift_-_Long_Live_-_Speak_Now_Tour_in_Vancouver.jpg/1280px-Taylor_Swift_-_Long_Live_-_Speak_Now_Tour_in_Vancouver.jpg',
             credit: 'Andy (agroove) / Wikimedia Commons, CC BY-SA 2.0',
             caption:
               'Taylor and her band mid-set in Vancouver, Sept. 11, 2011 — the North American leg whose footage became Speak Now World Tour Live.',
@@ -1573,7 +1573,7 @@ export default {
             focalPoint: '54% 15%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/bf/Taylor_Swift_-_Speak_Now_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Taylor_Swift_-_Speak_Now_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg/1280px-Taylor_Swift_-_Speak_Now_-_Speak_Now_World_Tour_2011_in_Vancouver.jpg',
             credit: 'Andy (agroove) / Wikimedia Commons, CC BY-SA 2.0',
             caption:
               "The song's wedding scene, staged live: Taylor in purple with gloved dancers before a stained-glass chapel screen, performing 'Speak Now' in Vancouver on the 2011 tour.",
@@ -2081,7 +2081,7 @@ export default {
         // HTTP 200 image/jpeg.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a6/Taylor_Swift_-_RED_Tour_-_Singapore_-_Mean_%28night_1%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Taylor_Swift_-_RED_Tour_-_Singapore_-_Mean_%28night_1%29.jpg/1280px-Taylor_Swift_-_RED_Tour_-_Singapore_-_Mean_%28night_1%29.jpg',
             focalPoint: '42% 12%',
             credit: 'Weslam123 / Wikimedia Commons (CC BY-SA 4.0)',
             caption: 'Taylor performs "Mean" on banjo during the Red Tour.',

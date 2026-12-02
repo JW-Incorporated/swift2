@@ -1,0 +1,58 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-47090271",
+  "media": [
+    "/social/library/photos/wikimedia-47090271.jpg"
+  ],
+  "mediaCredit": "Flower Black (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_Piano_Enchanted%2BWildest_Dream_(3)_(23868310930).jpg",
+  "altText": [
+    "Taylor Swift Piano Enchanted+Wildest Dream (3)"
+  ],
+  "scheduledAt": "2026-12-02T22:00:00Z",
+  "campaign": "heartbeat:site-moment:voice-trademark:2026-12-02",
+  "body": "i'm obsessed with the fact that Taylor had to file actual paperwork to own the sound of her own voice saying her own name 😭\n\ntwo sound marks, filed april 24: \"Hey, it's Taylor Swift\" and \"Hey, it's Taylor.\"\n\n📸 Flower Black, CC BY 2.0\nhttps://www.longlivets.com/?item=vault-tloas-hey-its-taylor-swift-taylor-files-to-trademark-her-voice-and&utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Calendar beat 12-02, Rule 0 site moment (newest open, 11-27 new-on-site sheet). The 12-01 run never drafted it and this run started at 16:01Z, after the 16:00Z variant slot, so per the calendar's own clean-day fallback it runs as an ordinary beat at 22:00Z with NO experiment object (a missed slot cannot test an hour); nothing posted 12-02 yet. Facts from the linked moment (supabase/seed/content/the-life-of-a-showgirl.mjs, AP via PBS NewsHour 2026-04-28 + Variety): TAS Rights Management filed 2026-04-24, two sound marks quoted exactly. No legal commentary. X written first. Photo = pre-computed pick, viewed: Taylor smiling into a gold mic at the piano, a voice photo for a voice story. No share hook forced: the absurdity is the share.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Leads with the first-person delight that Taylor needed paperwork to own her own voice saying her own name, then quotes both filed sound marks and the date exactly. The photo is Taylor mid-song at a mic, so the image carries the voice idea.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-02T16:06:29.878Z",
+      "bodyHash": "sha256:6baba0c4b3b7dddd9e7147548114ffc138e2d92692091c6c985f81b81622710a",
+      "sig": "3f99471a103bbda157455b847ad841a67b95620e76d62342943288a2206f48b4"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-02T16:07:20.181Z",
+    "pr": 7297,
+    "message": "social-tree-approve run 46922464435",
+    "contentHash": "sha256:7d369d6b3594a10a89a5a6222188cdb3b857392d438316e6c6013219c5edf3c7",
+    "mediaDigest": "sha256:938ad700c71caa685bea4b9c3a499d131cfc871d7ee60f3a6c53133c5e6203cb",
+    "sig": "hmac-sha256:e3379db5f427df7e142618799d9e01010a60c541c340cd7c2310a40a23256a17"
+  }
+}
