@@ -27,6 +27,62 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Clarifies Inspiration Behind Her Songs
+
+- first seen: 2026-12-02 22:31 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift addresses rumors regarding her songs that are inspired by former relationships, providing clarity on the topic.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-sets-record-straight-183003757.html
+
+## Taylor Swift Wears Pastel-Pink Minidress Inspired by 'Lover' Era
+
+- first seen: 2026-12-02 22:31 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift was spotted in a pastel-pink minidress reminiscent of her 'Lover' era, as reported by Harper's BAZAAR.
+- sources:
+  - [established] Harper's BAZAAR — https://www.harpersbazaar.com/celebrity/latest/a74591423/taylor-swift-pink-valentino-minidress-women-in-entertainment-gala-red-carpet-photos-easter-eggs/
+
+## Taylor Swift Showcases Icy Pink Look at Hollywood Reporter Event
+
+- first seen: 2026-12-02 22:31 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: At a recent Hollywood Reporter event, Taylor Swift wore a monochromatic ice pink outfit, highlighting her stylish winter glam. The look demonstrates her flair for fashion even in colder months.
+- sources:
+  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-icy-pink-glam-thr-breakfast-gala-1239476607/
+
+## Taylor Swift Shows Off Her Latest Manicure in Vogue
+
+- first seen: 2026-12-02 22:31 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift's recent manicure has garnered attention, as featured in Vogue. The style reflects her current aesthetic and adds to her public persona.
+- sources:
+  - [established] Vogue — https://www.vogue.com/article/taylor-swift-daisy-nails
+
+## Taylor Swift Addresses Concerns About AI and the Internet
+
+- first seen: 2026-12-02 22:31 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift expresses her views on the impact of artificial intelligence and the internet. Her comments highlight her stance on these contemporary issues.
+- sources:
+  - [established] CNN — https://www.cnn.com/2026/12/02/entertainment/taylor-swift-ai-wedding-dress
+
+## Taylor Swift Opens Up About Wedding Dress Discourse
+
+- first seen: 2026-12-02 22:31 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift discusses the public conversation surrounding her wedding dress and related photos, highlighting her perspective on the matter.
+- sources:
+  - [unverified] Entertainment Weekly — https://ew.com/taylor-swift-finally-gives-update-on-feature-film-directing-debut-12295249
+
+## Taylor Swift Discusses Challenges for Women Leaders in Hollywood
+
+- first seen: 2026-12-02 22:31 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: At the THR's Women in Entertainment gala, Taylor Swift accepted the Sherry Lansing Leadership Award and spoke on the scrutiny faced by successful women in leadership roles, emphasizing the resistance to those who challenge traditional systems.
+- sources:
+  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/news/general-news/taylor-swift-sherry-lansing-award-speech-1236765150/
+
 ## Julia Roberts Discusses Joining Taylor Swift on Stage During 1989 Tour
 
 - first seen: 2026-12-02 21:31 UTC | category: tour | importance: 5
@@ -223,10 +279,11 @@ Stories: 120
 ## Taylor Swift discusses wedding photos and upcoming projects
 
 - first seen: 2026-12-02 16:36 UTC | category: tour | importance: 7
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: In a recent interview, Taylor Swift shared insights regarding her wedding photos, her upcoming tour, and plans for future film projects. Details on these topics reflect her ongoing engagement with fans and the media.
 - sources:
   - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/02/taylor-swift-tour-hollywood-reporter-wedding-photos/93048484007/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-dazzles-light-pink-215740230.html
 
 ## Taylor Swift Responds to Requests for Dior Wedding Dress Preview
 
@@ -955,60 +1012,3 @@ Stories: 120
 - summary: A new list from Literary Hub highlights 13 new books released in paperback this December, including works by Julian Barnes and others that mention Taylor Swift. These titles are set to capture the interest of avid readers.
 - sources:
   - [unverified] Literary Hub — https://lithub.com/julian-barnes-and-poets-on-taylor-swift-13-new-books-out-in-paperback-this-december/
-
-## Taylor Swift News Updates During Chiefs vs Bills Game
-
-- first seen: 2026-11-30 07:54 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: News about Taylor Swift was released during the Chiefs' loss to the Bills, capturing attention amid the sports event. Fans are curious to see how her presence impacts discussions around the game.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-news-emerges-amid-loss-to-bills/
-
-## Exploring Taylor Swift's Influence on Media Relations
-
-- first seen: 2026-11-30 06:56 UTC | category: business | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: An article by Liz Carolan discusses Taylor Swift and Vanity Fair, examining the evolving dynamics of media engagement. It highlights how Swift's presence reshapes public perceptions and interactions with media outlets.
-- sources:
-  - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234974881/taylor-swift-vanity-fair-new-response__trashed/
-  - [unverified] The Irish Times — https://www.irishtimes.com/opinion/2026/11/30/liz-carolan-what-taylor-swift-and-vanity-fair-tell-us-about-our-changing-relationship-with-the-media/
-
-## Taylor Swift Celebrates 20th Birthday
-
-- first seen: 2026-11-30 04:56 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift marks her 20th birthday, as noted in a post by Stereogum. Fans and media recognize this milestone in the singer's life.
-- sources:
-  - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2514834/taylor-swift-turns-20/reviews/the-anniversary/
-
-## Taylor Swift News Reported During Chiefs vs. Bills Game
-
-- first seen: 2026-11-30 04:56 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was mentioned in news reports following the Kansas City Chiefs' loss to the Buffalo Bills. The story highlights her connection to the event.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-news-emerges-amid-033225088.html
-
-## Swift's Transformation Sparks Discussion Among Fans
-
-- first seen: 2026-11-30 03:01 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent transformation has gone viral, leading to discussions among fans regarding an alleged harsh comment from her mother about her diet. Some fans express sympathy for Swift in light of these comments.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swifts-transformation-goes-viral-023047023.html
-
-## Analysis of Taylor Swift Coverage by Sarah Breen
-
-- first seen: 2026-11-29 22:51 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Sarah Breen discusses the implications of a recent article about Taylor Swift in the Irish Independent, suggesting that the motivations behind the writing are clear. The commentary sheds light on the media's portrayal of the artist.
-- sources:
-  - [unverified] unknown — https://www.independent.ie/comment/opinion/sarah-breen-it-doesnt-take-a-mastermind-to-work-out-whats-really-going-on-with-that-taylor-swift-article/a/165089596.html
-
-## Omnichord OM-108 Discounted: $100 Off the 80s Instrument
-
-- first seen: 2026-11-29 22:51 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The Omnichord OM-108, a modern reboot of the classic '80s instrument used on Taylor Swift's records, is currently available for $100 off. This instrument's unique sound has featured in various tracks, highlighting its lasting influence in music.
-- sources:
-  - [unverified] MusicRadar — https://www.musicradar.com/music-tech/synths/someone-call-taylor-swift-and-damon-albarn-because-theres-usd100-off-the-omnichord-om-108-a-reboot-of-the-80s-instrument-youve-heard-on-their-records-without-even-knowing-it
