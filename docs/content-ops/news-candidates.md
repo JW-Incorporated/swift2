@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 106
+Stories: 108
+
+## The O2 Issues Apology to Phoebe Bridgers Concert Goers
+
+- first seen: 2026-12-02 18:36 UTC | category: tour | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The O2 venue has issued an apology to fans attending Phoebe Bridgers' concert who had to wait for extended periods to check their phones. The incident has raised concerns among attendees regarding the venue's policies.
+- sources:
+  - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2524722/the-o2-apologizes-to-phoebe-bridgers-fans-waiting-hours-to-check-their-phones/news/
+
+## Taylor Swift Mentions Husband Travis Kelce's Dog Wendy in Interview
+
+- first seen: 2026-12-02 18:36 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: In a recent interview, Taylor Swift made a subtle reference to her husband Travis Kelce's dog, Wendy. The mention highlights the personal aspects of her life that she shares with fans.
+- sources:
+  - [established] People — https://people.com/taylor-swift-addresses-husband-travis-kelce-s-dog-in-new-interview-my-dog-12012744
+
+## Taylor Swift Discusses Coping with Misunderstandings
+
+- first seen: 2026-12-02 18:36 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent statement, Taylor Swift expressed her comfort with being misunderstood and mentioned that she has developed coping mechanisms to handle the situation.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-admits-she-ok-181026279.html
 
 ## Taylor Swift Shares Question Asked on First Date with Travis Kelce
 
@@ -75,14 +99,6 @@ Stories: 106
 - sources:
   - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-on-ai-wedding-dress-criticism-1235667933/
 
-## Taylor Swift discusses wedding photos and upcoming projects
-
-- first seen: 2026-12-02 16:36 UTC | category: tour | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: In a recent interview, Taylor Swift shared insights regarding her wedding photos, her upcoming tour, and plans for future film projects. Details on these topics reflect her ongoing engagement with fans and the media.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/02/taylor-swift-tour-hollywood-reporter-wedding-photos/93048484007/
-
 ## Taylor Swift Discusses Her Views on AI
 
 - first seen: 2026-12-02 16:36 UTC | category: business | importance: 6
@@ -107,6 +123,14 @@ Stories: 106
 - sources:
   - [unverified] Extra — https://extratv.com/2026/12/02/taylor-swift-reveals-wedding-detail-that-had-guests-calling-her-big-day-the-night-of-my-life/
   - [unverified] unknown — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-finally-addresses-fake-153540646.html
+
+## Taylor Swift discusses wedding photos and upcoming projects
+
+- first seen: 2026-12-02 16:36 UTC | category: tour | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: In a recent interview, Taylor Swift shared insights regarding her wedding photos, her upcoming tour, and plans for future film projects. Details on these topics reflect her ongoing engagement with fans and the media.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/02/taylor-swift-tour-hollywood-reporter-wedding-photos/93048484007/
 
 ## Taylor Swift Responds to Requests for Dior Wedding Dress Preview
 
@@ -172,14 +196,6 @@ Stories: 106
 - sources:
   - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-features/taylor-swift-interview-julia-roberts-1236766228/
 
-## Taylor Swift Featured in Hollywood Reporter Cover Shoot
-
-- first seen: 2026-12-02 14:36 UTC | category: fashion | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is highlighted in a new cover shoot for the Hollywood Reporter, showcasing her style and presence. The feature captures her stunning looks and is set to attract significant attention.
-- sources:
-  - [established] The Tennessean — https://www.tennessean.com/picture-gallery/entertainment/music/taylor-swift/2026/12/02/taylor-swift-stuns-in-new-hollywood-reporter-cover-shoot/93048702007/
-
 ## Taylor Swift Shares Uncertainty About Future Tour Plans
 
 - first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
@@ -191,14 +207,23 @@ Stories: 106
 ## Taylor Swift Discusses 2028 Concert Lineup Speculation
 
 - first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 6
 - summary: Amid ongoing speculation regarding a potential 2028 concert lineup, Taylor Swift has finally addressed the rumors surrounding her upcoming tour plans. Fans eagerly await further details as she clarifies her position on the matter.
 - sources:
   - [unverified] Digg — https://digg.com/entertainment/jnlujph9
+  - [unverified] E! News — https://www.eonline.com/news/1438547/taylor-swift-steps-out-in-new-hairstyle-at-women-in-entertainment-gala-2026
   - [unverified] Page Six — https://pagesix.com/2026/12/02/entertainment/taylor-swift-finally-addresses-tour-rumors-amid-rampant-speculation-about-2028-concert-lineup/
   - [established] People — https://people.com/taylor-swift-speaks-out-about-her-wedding-to-travis-kelce-for-the-first-time-12294340
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318357456.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-suits-hollywood-reporter-143537825.html
+
+## Taylor Swift Featured in Hollywood Reporter Cover Shoot
+
+- first seen: 2026-12-02 14:36 UTC | category: fashion | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift is highlighted in a new cover shoot for the Hollywood Reporter, showcasing her style and presence. The feature captures her stunning looks and is set to attract significant attention.
+- sources:
+  - [established] The Tennessean — https://www.tennessean.com/picture-gallery/entertainment/music/taylor-swift/2026/12/02/taylor-swift-stuns-in-new-hollywood-reporter-cover-shoot/93048702007/
 
 ## Taylor Swift Faces Over 120,000 Euros in Taxes for NYC Homes
 
@@ -888,11 +913,3 @@ Stories: 106
 - summary: The Omnichord OM-108, a modern reboot of the classic '80s instrument used on Taylor Swift's records, is currently available for $100 off. This instrument's unique sound has featured in various tracks, highlighting its lasting influence in music.
 - sources:
   - [unverified] MusicRadar — https://www.musicradar.com/music-tech/synths/someone-call-taylor-swift-and-damon-albarn-because-theres-usd100-off-the-omnichord-om-108-a-reboot-of-the-80s-instrument-youve-heard-on-their-records-without-even-knowing-it
-
-## Taylor Swift Faces Financial News Amid Travis Kelce's Injury
-
-- first seen: 2026-11-29 18:01 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been reported to have encountered financial news as concerns grow regarding Travis Kelce’s injury. The implications of this situation on her ventures remain unclear.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-financial-hit-travis-kelce-injury/
