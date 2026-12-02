@@ -63,42 +63,83 @@ export class CrossOutletSimilarityProvider implements SimilarityProvider {
   }
 
   similarity(keyA: string, keyB: string): number {
-    if (!keyA || !keyB) return 0;
-    let a: Signature, b: Signature;
-    try {
-      a = JSON.parse(keyA);
-      b = JSON.parse(keyB);
-    } catch {
-      return 0;
-    }
-
-    // 1. Canonical URL match.
-    if (a.url && b.url && a.url === b.url) return 1;
-
-    // 2. Cheap-embedding cosine within a 48h window.
-    if (
-      a.publishedAtMs !== undefined &&
-      b.publishedAtMs !== undefined &&
-      Math.abs(a.publishedAtMs - b.publishedAtMs) <= COSINE_WINDOW_MS
-    ) {
-      if (cosine(a.vector, b.vector) >= COSINE_THRESHOLD) return 1;
-    }
-
-    // 3. Shared named entities + same date.
-    if (
-      a.dateISO &&
-      b.dateISO &&
-      a.dateISO === b.dateISO &&
-      a.publishedAtMs !== undefined &&
-      b.publishedAtMs !== undefined &&
-      Math.abs(a.publishedAtMs - b.publishedAtMs) <= ENTITY_DATE_WINDOW_MS &&
-      sharedEntitySignal(a.entities, b.entities)
-    ) {
-      return 1;
-    }
-
+    const pair = parsePair(keyA, keyB);
+    if (!pair) return 0;
+    const [a, b] = pair;
+    if (urlSignal(a, b) || cosineSignal(a, b) || entitySignal(a, b)) return 1;
     return 0;
   }
+}
+
+/** Why two similarity keys did or did not match: the raw numbers behind each of the three signals. */
+export interface PairExplanation {
+  sameUrl: boolean;
+  /** Bag-of-words cosine of title+snippet, whether or not the 48h window applies. */
+  cosine: number;
+  /** Absolute gap between publish times, or null when either is unknown. */
+  hoursApart: number | null;
+  /** Both items have a publish date and the UTC dates are equal. */
+  sameDate: boolean;
+  /** Named entities present in both titles. */
+  sharedEntities: string[];
+  /** Which signals fire, exactly as `similarity()` evaluates them. */
+  fires: { url: boolean; cosine: boolean; entity: boolean };
+}
+
+/** Diagnostic twin of `similarity()`: reuses its signal helpers, so the two cannot drift. */
+export function explain(keyA: string, keyB: string): PairExplanation | null {
+  const pair = parsePair(keyA, keyB);
+  if (!pair) return null;
+  const [a, b] = pair;
+  const gap = timeGapMs(a, b);
+  return {
+    sameUrl: urlSignal(a, b),
+    cosine: cosine(a.vector, b.vector),
+    hoursApart: gap === undefined ? null : gap / 3_600_000,
+    sameDate: sameDate(a, b),
+    sharedEntities: a.entities.filter((e) => b.entities.includes(e)),
+    fires: { url: urlSignal(a, b), cosine: cosineSignal(a, b), entity: entitySignal(a, b) },
+  };
+}
+
+function parsePair(keyA: string, keyB: string): [Signature, Signature] | null {
+  if (!keyA || !keyB) return null;
+  try {
+    return [JSON.parse(keyA) as Signature, JSON.parse(keyB) as Signature];
+  } catch {
+    return null;
+  }
+}
+
+function timeGapMs(a: Signature, b: Signature): number | undefined {
+  if (a.publishedAtMs === undefined || b.publishedAtMs === undefined) return undefined;
+  return Math.abs(a.publishedAtMs - b.publishedAtMs);
+}
+
+function sameDate(a: Signature, b: Signature): boolean {
+  return Boolean(a.dateISO && b.dateISO && a.dateISO === b.dateISO);
+}
+
+/** 1. Canonical URL match. */
+function urlSignal(a: Signature, b: Signature): boolean {
+  return Boolean(a.url && b.url && a.url === b.url);
+}
+
+/** 2. Cheap-embedding cosine within a 48h window. */
+function cosineSignal(a: Signature, b: Signature): boolean {
+  const gap = timeGapMs(a, b);
+  return gap !== undefined && gap <= COSINE_WINDOW_MS && cosine(a.vector, b.vector) >= COSINE_THRESHOLD;
+}
+
+/** 3. Shared named entities + same date. */
+function entitySignal(a: Signature, b: Signature): boolean {
+  const gap = timeGapMs(a, b);
+  return (
+    sameDate(a, b) &&
+    gap !== undefined &&
+    gap <= ENTITY_DATE_WINDOW_MS &&
+    sharedEntitySignal(a.entities, b.entities)
+  );
 }
 
 /**

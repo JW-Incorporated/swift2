@@ -66,7 +66,7 @@ describe('renderStatusPage', () => {
   });
   it('treats the empty-note placeholder as no note', () => {
     expect(readPreserved(body).note).toEqual({ text: '', date: '' });
-    expect(readPreserved('no markers at all')).toEqual({ note: { text: '', date: '' }, ping: null, held: '' });
+    expect(readPreserved('no markers at all')).toEqual({ note: { text: '', date: '' }, ping: null, held: '', health: null });
   });
   it('filters noise from Shipped and counts it', () => {
     const out = renderStatusPage({ ...base(), mergedPrs: [pr(1), pr(3, { title: 'growth-snapshot: x' })] }, { now: NOW, repo: REPO });

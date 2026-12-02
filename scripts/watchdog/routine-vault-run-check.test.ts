@@ -55,17 +55,60 @@ describe('evaluate', () => {
     expect(result.status).toBe('missed-schedule');
   });
 
-  it('does not report healthy when a failure sits within the lookback window even alongside recent successes', () => {
+  it('reports healthy once the two newest runs succeeded, whatever is older in the window', () => {
     const result = evaluate({
       runs: [
         run('2026-09-12T16:07:00Z', 'success'),
         run('2026-09-11T16:07:00Z', 'success'),
         run('2026-09-10T16:07:00Z', 'failure'),
+        run('2026-09-09T16:07:00Z', 'success'),
+        run('2026-09-08T16:07:00Z', 'success'),
       ],
       now: NOW,
     });
-    // With LOOKBACK=5 all three are considered, so a failure among them should NOT be healthy.
+    expect(result.status).toBe('healthy');
+  });
+
+  it('is not yet healthy for fail-then-success (newest success, one before failed)', () => {
+    const result = evaluate({
+      runs: [
+        run('2026-09-12T16:07:00Z', 'success'),
+        run('2026-09-11T16:07:00Z', 'failure'),
+        run('2026-09-10T16:07:00Z', 'success'),
+      ],
+      now: NOW,
+    });
     expect(result.status).toBe('failing');
+    expect(result.reason).toContain('1 of the last 3');
+    expect(result.reason).toContain('The last success was 2026-09-12T16:07:00Z');
+  });
+
+  it('is unhealthy for success-then-fail (newest run failed)', () => {
+    const result = evaluate({
+      runs: [
+        run('2026-09-12T16:07:00Z', 'failure'),
+        run('2026-09-11T16:07:00Z', 'success'),
+        run('2026-09-10T16:07:00Z', 'success'),
+      ],
+      now: NOW,
+    });
+    expect(result.status).toBe('failing');
+  });
+
+  it('a single success after a failure (short history) is not yet healthy', () => {
+    const result = evaluate({
+      runs: [
+        run('2026-09-12T16:07:00Z', 'success'),
+        run('2026-09-11T16:07:00Z', 'failure'),
+      ],
+      now: NOW,
+    });
+    expect(result.status).toBe('failing');
+  });
+
+  it('a single successful run is healthy', () => {
+    const result = evaluate({ runs: [run('2026-09-12T16:07:00Z', 'success')], now: NOW });
+    expect(result.status).toBe('healthy');
   });
 
   it('reports healthy with a clean run history', () => {

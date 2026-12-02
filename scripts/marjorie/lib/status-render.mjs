@@ -2,6 +2,7 @@
 // Pure: same input, same output; the clock is a parameter.
 import { neutralizeHtmlComments } from './html-safe.mjs';
 import { renderForFans } from './status-fans.mjs';
+import { healthMarker, readHealth, renderHealthLines } from '../../ops/pipeline-health/verdict.mjs';
 import { renderNeedsYou } from './status-ha.mjs';
 import { pingMarker } from './status-ping.mjs';
 import { renderShipped, SHIPPED_WINDOW_DAYS } from './status-shipped.mjs';
@@ -27,6 +28,7 @@ export function readPreserved(body) {
     note: { text: noteText, date: note && note[1] !== 'none' ? note[1] : '' },
     ping: ping ? { date: ping[1], msg: ping[2] || '' } : null,
     held: readHeldRegion(text),
+    health: readHealth(text),
   };
 }
 
@@ -55,11 +57,12 @@ function compose(data, now, repo, behindLines) {
   const warnings = data.warnings || [];
   const updated = new Date(now);
   const strategy = renderStrategy({ bullets: data.strategy?.bullets, changedAt: data.strategy?.changedAt }, { repo });
-  const markers = [PAGE_MARKER, ...(data.pingState ? [pingMarker(data.pingState)] : []), ...(data.traffic ? [trafficMarker(data.traffic)] : [])];
+  const markers = [PAGE_MARKER, ...(data.pingState ? [pingMarker(data.pingState)] : []), ...(data.traffic ? [trafficMarker(data.traffic)] : []), ...(data.health ? [healthMarker(data.health)] : [])];
   const parts = [
     markers.join('\n'),
     '# 📋 Long Live — Status',
     `_Updated ${updated.toISOString().slice(0, 16).replace('T', ' ')} UTC · ${pt(updated)} PT_`,
+    ...(data.health !== undefined ? [renderHealthLines(data.health, now).join('\n')] : []),
     glance({ items, shipped, prs: inFlight }),
     ...(warnings.length ? [`⚠️ Couldn't read: ${warnings.join(', ')} — those sections may be incomplete.`] : []),
     warnings.includes('HUMAN-ACTIONS.md')

@@ -1335,6 +1335,12 @@ export default {
         'The apology song becomes the second single in November 2010 — the first time she\'d ever sent an "I\'m sorry" to country radio.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Back_to_December',
       thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/en/0/0f/Back_to_December.png',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'QUwxKWT6m7U',
+        title: 'Taylor Swift - Back To December',
+      },
       moment: {
         context:
           'Chosen as the follow-up to "Mine" within weeks of the album\'s release; the apology\'s recipient stayed officially unnamed until Taylor Lautner confirmed, years later, that it was him.\n\nIt went to country radio on November 15, 2010 — five days after she premiered it at the CMA Awards at Nashville\'s Bridgestone Arena, a stripped-back performance the Los Angeles Times graded a B+. The single climbed to No. 6 on the Hot 100 and No. 3 on Hot Country Songs, and its Yoann Lemoine-directed video — all snow and distance, built, in the director\'s words, "to work on the coldness of feelings in a very visual way" — premiered that January.',
@@ -1347,6 +1353,17 @@ export default {
             source_type: 'wiki',
             accessed_at: '2026-07-08',
             reliability_score: 2,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=QUwxKWT6m7U',
+            source_title: 'Taylor Swift - Back To December',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         photos: [
@@ -1418,6 +1435,12 @@ export default {
         'July 18, 2011: a song written at 16 and bootlegged from 2007 bar shows becomes the album\'s fifth single — because fans simply would not stop asking for it.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Sparks_Fly_(song)',
       thumbnailUrl: 'https://i.ytimg.com/vi/oKar-tF__ac/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'oKar-tF__ac',
+        title: 'Taylor Swift - Sparks Fly',
+      },
       moment: {
         context:
           'A fan-filmed 2007 performance circulated online for years, and backstage requests at the 2010 CMA Music Festival pushed her to rework the song for Speak Now. The single just made official what tour setlists already knew.\n\nThe studio version kept the original arrangement while retouching lyrics she\'d written at 16. As the album\'s fifth single it reached No. 17 on the Hot 100 and went all the way to No. 1 on Hot Country Songs that November, eventually certified platinum — and, fittingly for a song the live shows kept alive, its Christian Lamb-directed video was cut entirely from Speak Now World Tour concert footage.',
@@ -1430,6 +1453,17 @@ export default {
             source_type: 'wiki',
             accessed_at: '2026-07-08',
             reliability_score: 2,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=oKar-tF__ac',
+            source_title: 'Taylor Swift - Sparks Fly',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         photos: [

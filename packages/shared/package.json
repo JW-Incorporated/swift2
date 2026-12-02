@@ -12,6 +12,7 @@
     "./community": "./src/community.ts",
     "./redline": "./src/redline.ts",
     "./youtube-channels": "./src/youtube-channels.mjs",
+    "./youtube-video-ids": "./src/youtube-video-ids.mjs",
     "./tidewatch/types": "./src/tidewatch/types.ts",
     "./llm/anthropic-messages": "./src/llm/anthropic-messages.ts",
     "./jev/client": "./src/jev/client.ts",

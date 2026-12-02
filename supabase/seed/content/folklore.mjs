@@ -139,10 +139,29 @@ export default {
       // clearly discernible at this size, vs. indistinct at 250px).
       thumbnailUrl:
         'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Holiday_House_on_Watch_Hill.jpg/1280px-Holiday_House_on_Watch_Hill.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: '2s5xdY6MCeI',
+        title: 'Taylor Swift - the last great american dynasty (Official Lyric Video)',
+      },
       moment: {
         context:
           "Rebekah Harkness was a middle-class divorcée from St. Louis who married Standard Oil heir William Harkness in 1947, inherited his fortune at his death in 1954, and spent it loudly — funding her own ballet company and filling Holiday House, the Watch Hill mansion Taylor would buy decades later, with parties the town never stopped talking about.\n\nThe song plays a classic country-storytelling trick: three verses of someone else's scandal, then the reveal — \"and then it was bought by me\" — folding Taylor's own tabloid-magnet Rhode Island summers into Harkness's story of a loud woman blamed for ruining everything. It peaked at No. 13 on the Hot 100, and critics at Pitchfork, Billboard, and American Songwriter ranked it among the year's best songs.",
-        sources: [{ outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/The_Last_Great_American_Dynasty' }],
+        sources: [
+          { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/The_Last_Great_American_Dynasty' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=2s5xdY6MCeI',
+            source_title: 'Taylor Swift - the last great american dynasty (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
+        ],
         photos: [
           {
             // Image-fix pass (2026-07-10): ticket #233 — same fix as the
@@ -177,10 +196,29 @@ export default {
       snippet: 'Her grandfather at Guadalcanal in 1942, a nurse on a COVID ward in 2020 — two kinds of trauma nobody comes home able to talk about.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Epiphany_(Taylor_Swift_song)',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'DUnDkI7l9LQ',
+        title: 'Taylor Swift – epiphany (Official Lyric Video)',
+      },
       moment: {
         context:
           'Her grandfather Dean fought at the Battle of Guadalcanal and never spoke about what he saw there — Taylor said she wrote the song by trying "to imagine what would happen in order to make you never be able to speak about something," then drew the line straight to 2020\'s hospital wards, where medical workers were absorbing the same unspeakable weight in twenty-minute breaks between shifts.\n\nAaron Dessner built the ambient, chamber-style arrangement by slowing and reversing instrument recordings into glacial drones under piano and strings, leaving Taylor\'s vocal hanging in the middle like a hymn. The quietest song on the album still hit No. 57 on the Hot 100 in folklore\'s all-16-tracks chart week.',
-        sources: [{ outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Epiphany_(Taylor_Swift_song)' }],
+        sources: [
+          { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Epiphany_(Taylor_Swift_song)' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=DUnDkI7l9LQ',
+            source_title: 'Taylor Swift – epiphany (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
+        ],
         // Real-photo pass (2026-07-09): public-domain U.S. Marine Corps photo
         // from Wikimedia Commons (license verified on the file page this
         // session). Verified HTTP 200 + image/jpeg.
@@ -207,10 +245,29 @@ export default {
       snippet: 'A seven-year-old\'s memory of a friend in a house she calls "haunted" — too young to understand why, old enough to want to run away with her.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Seven_(Taylor_Swift_song)',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'pEY-GPsru_E',
+        title: 'Taylor Swift – seven (Official Lyric Video)',
+      },
       moment: {
         context:
           'Written and produced with Aaron Dessner, who described it as "wistful and nostalgic — looking back at childhood and those childhood feelings," the song watches a friend\'s frightening home life through a seven-year-old\'s eyes in Pennsylvania: the anger she can\'t name, the offer to run away together, folded into tree swings and make-believe.\n\nIn the Long Pond Studio Sessions, Taylor described looking back at that age: "picture me in the trees before I learned civility, I used to scream ferociously anytime I wanted." She\'s never confirmed whether the friend was real or a composite. It debuted at No. 35 on the Hot 100, and critics repeatedly singled it out as one of folklore\'s most moving songs for handling the subject with that light a touch.',
-        sources: [{ outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Seven_(Taylor_Swift_song)' }],
+        sources: [
+          { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Seven_(Taylor_Swift_song)' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=pEY-GPsru_E',
+            source_title: 'Taylor Swift – seven (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
+        ],
         // Real-photo pass (2026-07-09): CC BY 2.0 concert photo from Wikimedia
         // Commons, used on the song's own Wikipedia article (license verified
         // this session). Verified HTTP 200 + image/jpeg.
@@ -644,10 +701,29 @@ export default {
         "Taylor and Jack Antonoff wrote mirrorball after her Lover Fest tour was cancelled for the pandemic — her own words: \"a metaphor for celebrity,\" but also for anyone who feels they have to be a different version of themselves for different people.",
       sourceUrl: 'https://en.wikipedia.org/wiki/Mirrorball_(song)',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'KaM1bCuG4xo',
+        title: 'Taylor Swift – mirrorball (Official Lyric Video)',
+      },
       moment: {
         context:
           'In the Long Pond Studio Sessions documentary, Taylor explained the song\'s meaning directly: "It\'s a metaphor for celebrity, but it\'s also a metaphor for so many people who feel like they have to be different versions of themselves for different people." She wrote it with Jack Antonoff after her planned Lover Fest tour was cancelled at the start of the pandemic, channeling how fans find "solace on the dance floor" against her own anxiety about staying relevant.\n\nAntonoff\'s production wraps the idea in reverb-heavy guitars, pedal steel colors, and live drums — critics kept reaching for words like "warm" and "sparkling" to describe the glow. It reached No. 26 on the Hot 100 in the album\'s opening week and kept growing in stature from there: it became a fixture of critics\' album-highlight picks, and in 2025 Taylor herself named it among her five best songs.',
-        sources: [{ outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Mirrorball_(song)' }],
+        sources: [
+          { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Mirrorball_(song)' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=KaM1bCuG4xo',
+            source_title: 'Taylor Swift – mirrorball (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
+        ],
         // Real-photo pass (2026-07-09): thumbnail from the official lyric
         // video on the Taylor Swift YouTube channel — id verified via YouTube
         // oEmbed (title + author "Taylor Swift") this session.
@@ -674,6 +750,12 @@ export default {
         'Written with Aaron Dessner about "female rage," mad woman targets the gaslighting Taylor said she felt during her masters dispute — a connection she confirmed herself in a December 2020 interview, comparing the fallout to a divorce.',
       sourceUrl: 'https://www.nme.com/news/music/taylor-swift-says-her-dispute-with-scooter-braun-felt-like-a-divorce-2834880',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: '6DP4q_1EgQQ',
+        title: 'Taylor Swift – mad woman (Official Lyric Video)',
+      },
       moment: {
         context:
           'In a December 2020 Entertainment Weekly interview, Taylor confirmed "mad woman" (along with "my tears ricochet") grew out of her 2019 masters dispute with Scooter Braun and former label boss Scott Borchetta, saying the fallout from the 15-year professional relationship left her "very triggered by any stories, movies, or narratives revolving around divorce."\n\nOn the song itself, co-written and produced with Aaron Dessner, Taylor said its theme of gaslighting was "the most rage-provoking element of being a female." The track works the accusation in circles — a woman called crazy acting exactly as crazy as she\'s been told she is — and it sits directly before "epiphany" in the tracklist, two of the album\'s heaviest songs back to back.',
@@ -683,6 +765,17 @@ export default {
             url: 'https://www.nme.com/news/music/taylor-swift-says-her-dispute-with-scooter-braun-felt-like-a-divorce-2834880',
           },
           { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Mad_Woman' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=6DP4q_1EgQQ',
+            source_title: 'Taylor Swift – mad woman (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
         ],
         // Real-photo pass (2026-07-09): thumbnail from the official lyric
         // video on the Taylor Swift YouTube channel — id verified via YouTube
@@ -720,10 +813,29 @@ export default {
         'Taylor built the song around one image from her album announcement — "a single thread that, for better or for worse, ties you to your fate" — tracing years of near-misses back to a Nashville park where she read as a girl.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Invisible_String',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'OuFnpmGwg5k',
+        title: 'Taylor Swift – invisible string (Official Lyric Video)',
+      },
       moment: {
         context:
           'Co-written and produced with Aaron Dessner, the song grew from an idea Taylor described in her folklore announcement: "a single thread that, for better or for worse, ties you to your fate." Its lyrics recall reading as a girl at Nashville\'s Centennial Park — "green was the color of the grass where I used to read at Centennial Park" — years before meeting the person the song is about; critics have read those details as tracing the path to her relationship with Joe Alwyn.\n\nIt landed at No. 22 on NPR\'s 100 best songs of 2020, which praised "all the beautiful detail, all the muscular melody and immaculately placed acoustic production details." On an album of invented characters, it was the track fans treated as the plainly happy autobiographical one — the rare folklore song where the string holds.',
-        sources: [{ outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Invisible_String' }],
+        sources: [
+          { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Invisible_String' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=OuFnpmGwg5k',
+            source_title: 'Taylor Swift – invisible string (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
+        ],
         // Real-photo pass (2026-07-09): CC BY 3.0 photo of Centennial Park
         // from Wikimedia Commons, used on the song's own Wikipedia article
         // (license verified this session). Verified HTTP 200 + image/jpeg.
@@ -760,10 +872,29 @@ export default {
         'Taylor wrote hoax\'s lyrics just days before folklore\'s surprise release, then told Aaron Dessner not to overthink the production — the last song finished became the one that closes the record.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Hoax_(song)',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'ryLGxpjwAhM',
+        title: 'Taylor Swift – hoax (Official Lyric Video)',
+      },
       moment: {
         context:
           'According to Wikipedia\'s sourcing, "hoax" was the final track written for folklore — Taylor wrote its lyrics only days before the July 24, 2020 release, and she and Aaron Dessner agreed it should close the album. On direction, she told him not to "try to give it any other space other than what feels natural" to him.\n\nDessner recorded the instrumentation (piano, acoustic and electric guitars, OP-1, synth bass) at Long Pond Studio in the Hudson Valley, with Rob Moose adding orchestration, violin, and viola. The result is the album\'s starkest ending: a piano ballad that refuses resolution, closing the standard edition on a bruise rather than a bow.',
-        sources: [{ outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Hoax_(song)' }],
+        sources: [
+          { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Hoax_(song)' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=ryLGxpjwAhM',
+            source_title: 'Taylor Swift – hoax (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
+        ],
         // Real-photo pass (2026-07-09): thumbnail from the official lyric
         // video on the Taylor Swift YouTube channel — id verified via YouTube
         // oEmbed (title + author "Taylor Swift") this session.

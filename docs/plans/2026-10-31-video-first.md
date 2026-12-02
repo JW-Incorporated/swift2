@@ -46,8 +46,15 @@ Routing rule (owner, 2026-10-31): quality first, local compute second.
 | 3 | Schema: `current_item.embed` + `media_kind` migration, types, mappers, `lib/current.ts` | **Claude** (migration and types); Quen (mapper and test boilerplate) | owns it | Typecheck green; round-trip test; old rows unaffected |
 | 4 | Worker: YouTube RSS → `embed` (oEmbed verify, channel-id match), thumbnail kept as poster, `Videos` tag | Quen | specs the fetch and timeouts; security review | A fixture RSS entry gives a row with embed and poster; a bad channel is rejected |
 | 5 | Render: `CurrentItemCard`/`CurrentItemDetail` play embeds (reuse VideoPoster plus the gate) | Quen | browser check: every state and viewport; click-to-mount; stops when hidden | Owner-visible video cards in Live now |
-| 6 | Registry expansion: the 28 appearance-discovery channels become worker sources with tiers; discover.mjs skips anything already published | Quen (move and dedupe); `lc` audits the channel ids | **Claude signs off the tier list** (it is the trust list) | No videoId appears twice across live and curated |
+| 6 | Registry expansion: the 28 appearance-discovery channels become worker sources with tiers; discover.mjs skips anything already published. **Shipped in part 2026-12-02** (see the note under this table) | Quen (move and dedupe); `lc` audits the channel ids | **Claude signs off the tier list** (it is the trust list) | No videoId appears twice across live and curated |
 | 7 | `content-shift.md`: allow the interview/speech/press kinds the schema already has (if Q3 is yes) | **Claude** | owns it | The doc matches the schema |
+
+**Slice 6 status (2026-12-02, `docs/decisions.md`).**
+- [x] 11 of the 13 non-Taylor channels on the committed list (14 channels, not 28) are worker sources, tier `established`, title-filtered. Apple Music and New Heights wait on an owner tier call.
+- [x] The worker never ingests a video the curated seed already cites, and never ingests the same upload twice.
+- [ ] `discover.mjs` skipping what is already live: not built. It would also stop permanent curation, Tree's fact sheet and the `official_youtube` notification for the same video. A video curated after it went live can still be in both lanes.
+- [x] The live side yields instead (2026-12-02, `docs/decisions.md`, `apps/worker/src/extract/embed-pass.ts`): the worker removes a live item's embed once the seed cites that video, and attaches a late official upload to the live item its story already has.
+- Supply measured: a little over one candidate a week from these channels, before the significance, cap, writer and same-event gates. The §4 target is out of reach on this slice alone.
 
 **Order and parallelism.** Quen takes at most 4 parts at once.
 - Wave A (parallel, disjoint files): 0, 1, 2.

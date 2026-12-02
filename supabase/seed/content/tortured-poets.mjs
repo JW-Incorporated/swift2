@@ -123,6 +123,12 @@ export default {
       sourceUrl: 'https://en.wikipedia.org/wiki/Fortnight_(song)',
       thumbnailUrl:
         'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Taylor_Swift_Eras_Tour_TTPD_Set_Fortnight.jpg/1280px-Taylor_Swift_Eras_Tour_TTPD_Set_Fortnight.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'HzsQHfBA3MY',
+        title: 'Taylor Swift - Fortnight (feat Post Malone) (Official Lyric Video)',
+      },
       moment: {
         context:
           'Written with Post Malone and Jack Antonoff, the downtempo synth-pop opener carries what Taylor called the album\'s fatalism — "You ended up not with the person that you loved and now you just have to live with that every day" — with Malone recording his harmonies and bridge hooks at his home studio in Los Angeles.\n\nThe video, which Taylor directed herself with cinematographer Rodrigo Prieto shooting in black and white, casts Malone as her lover and reunites Dead Poets Society co-stars Ethan Hawke and Josh Charles as mad scientists administering her electroshock therapy; critics caught echoes of Poor Things, Frankenstein, and silent-era German Expressionism. The song debuted at No. 1 on the Hot 100 — her 12th chart-topper and Post Malone\'s fifth — after breaking Spotify\'s single-day streaming record, and its video went on to take Video of the Year at the 2024 VMAs.',
@@ -131,6 +137,17 @@ export default {
           {
             outlet: 'Billboard',
             url: 'https://www.billboard.com/lists/taylor-swift-hot-100-top-14-fortnight-post-malone-record/',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=HzsQHfBA3MY',
+            source_title: 'Taylor Swift - Fortnight (feat Post Malone) (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         photos: [
@@ -294,10 +311,29 @@ export default {
       snippet: '"You look like Clara Bow in this light... Stevie Nicks in \'75" — then, in the last verse, the label pitches the same line about her.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Clara_Bow_(song)',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'fcVUbmdQfaE',
+        title: 'Taylor Swift - Clara Bow (Official Lyric Video)',
+      },
       moment: {
         context:
           'Written and produced with Aaron Dessner at Long Pond Studios, "Clara Bow" closes the standard album at track 16 by walking through the lineage of women the industry anoints and then swaps out: the narrator is told she looks like Clara Bow — the silent-film star who defined the 1920s "It girl" — then "Stevie Nicks in \'75," before the final verse turns the machine on its own author, with an executive pitching the next new girl as looking like Taylor Swift. Her own explanation: "I picked women who have done great things in the past and have been these archetypes of greatness in the entertainment industry" — then showed how the industry sells every new woman as a replacement for the last.\n\nBow\'s descendants embraced the closer: her family called the song a "testament" to the actress\'s legacy and its lyrics "hauntingly beautiful," despite Taylor never consulting them beforehand. Critics highlighted the track\'s self-aware framing of fame\'s churn — NPR later named it among the best songs of 2024 — and it reached No. 21 on the Hot 100 in TTPD\'s record-sweeping first week.',
-        sources: [{ outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Clara_Bow_(song)' }],
+        sources: [
+          { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Clara_Bow_(song)' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=fcVUbmdQfaE',
+            source_title: 'Taylor Swift - Clara Bow (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
+        ],
         // T16 photo pass (2026-07-09): official lyric-video still — video ID
         // verified via YouTube oEmbed (author @TaylorSwift) this session.
         // Photo pass #762 run 9 (2026-07-18): added the 1927 Paramount
@@ -340,6 +376,12 @@ export default {
       // vision-confirmed (green folklore-style gown on wooden stage steps).
       thumbnailUrl:
         'https://imgix.bustle.com/uploads/getty/2024/2/22/9b7b54e9-11ab-43f1-90fa-51af4b2737da-getty-2015053197.jpg?w=1200&fit=max',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'bAi80EylyXQ',
+        title: 'Taylor Swift - The Bolter (Official Lyric Video)',
+      },
       moment: {
         context:
           'Lady Idina Sackville, part of the scandalous "Happy Valley set" in 1930s colonial Kenya, earned the "bolter" nickname after leaving her husband for another man; her own great-granddaughter, Frances Osborne, wrote a 2008 biography by the same title. Taylor has never confirmed the connection.\n\nThe Anthology track itself — written and produced with Aaron Dessner — sketches "an endearing and mischievous woman" who charms the "trophy hunters" pursuing her and escapes at every turn. Literary-minded listeners also point to Nancy Mitford\'s 1945 novel The Pursuit of Love, whose absentee mother figure is nicknamed "the Bolter" for serially abandoning her marriages; like the Sackville theory, it remains an interpretation fans and critics supplied, not one Taylor has endorsed.',
@@ -351,6 +393,17 @@ export default {
           {
             outlet: 'Wikipedia',
             url: 'https://en.wikipedia.org/wiki/The_Bolter_(song)',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=bAi80EylyXQ',
+            source_title: 'Taylor Swift - The Bolter (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         photos: [
@@ -2027,6 +2080,12 @@ export default {
       sourceUrl: 'https://www.eonline.com/news/1412664/grammys-2025-taylor-swift-red-carpet-fashion-moment',
       thumbnailUrl:
         'https://assets2.cbsnewsstatic.com/hub/i/r/2025/02/03/d575db15-2694-4564-97b4-2a9bd88ac338/thumbnail/1240x1860/4ae6b2706602461f95e8f081252d5450/gettyimages-2197310399.jpg',
+      // Video backfill 2026-12-02: the official upload on GRAMMYS's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'CReGebxw4Ko',
+        title: 'TAYLOR SWIFT | Red Carpet Fashion Cam | 2025 GRAMMYs',
+      },
       moment: {
         context:
           'The custom one-shoulder Vivienne Westwood mini read as a message: Chiefs red, worn Feb. 2 at Crypto.com Arena exactly one week before Kansas City\'s Super Bowl LIX matchup with the Eagles, with the Lorraine Schwartz diamond thigh chain dangling a single "T" fans immediately read as Travis, absent while he prepared for the game.\n\nCasadei heels finished the look as she carried six nominations into the night, including her record seventh Album of the Year nod for The Tortured Poets Department.',
@@ -2038,6 +2097,17 @@ export default {
           {
             outlet: 'CBS News Los Angeles',
             url: 'https://www.cbsnews.com/losangeles/news/grammys-red-carpet-2025-highlights/',
+          },
+          {
+            outlet: 'YouTube — GRAMMYS',
+            url: 'https://www.youtube.com/watch?v=CReGebxw4Ko',
+            source_title: 'TAYLOR SWIFT | Red Carpet Fashion Cam | 2025 GRAMMYs',
+            publisher: 'GRAMMYS',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author GRAMMYS).",
           },
         ],
         photos: [
@@ -2778,6 +2848,12 @@ export default {
         'Track five — and the album\'s goodbye to the six-year Joe Alwyn relationship, written as the antithesis of Lover\'s giddy "London Boy." It upholds the vulnerable-track-five tradition even as it closes the love that "London Boy" opened.',
       sourceUrl: 'https://www.billboard.com/lists/taylor-swift-track-fives-ranked/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'CCUr2pNJft4',
+        title: 'Taylor Swift - So Long, London (Official Lyric Video)',
+      },
       moment: {
         context:
           '"So Long, London" is the sound of a six-year love ending. Taylor and Joe Alwyn, together since late 2016, split in the spring of 2023 after more than six and a half years — and this is the song that grieves it: a deliberate mirror of "London Boy," the 2019 Lover track that once celebrated falling for an Englishman in his own city. Critics read the two as opposites — where "London Boy" was giddy, this is the long exhale of leaving.\n\nIt also keeps a tradition alive. On a 2019 Instagram Live, Taylor explained the pattern fans had spotted across her albums: "instinctively I was just kind of putting a very vulnerable, personal, honest, emotional song as track five... the songs that were really honest and emotional and vulnerable and personal." "So Long, London," written and produced with Aaron Dessner at Long Pond, is TTPD\'s track five and holds that line — it peaked at No. 5 on the Hot 100 and No. 4 on the Billboard Global 200.',
@@ -2785,6 +2861,17 @@ export default {
           { outlet: 'Billboard', url: 'https://www.billboard.com/lists/taylor-swift-track-fives-ranked/' },
           { outlet: 'E! News', url: 'https://www.eonline.com/news/1399781/untangling-taylor-swifts-heartbreaking-goodbye-to-joe-alwyn-in-so-long-london' },
           { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/So_Long,_London' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=CCUr2pNJft4',
+            source_title: 'Taylor Swift - So Long, London (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
         ],
         // T16 photo pass (2026-07-09): official lyric-video still — video ID
         // verified via YouTube oEmbed (author @TaylorSwift) this session.
@@ -2828,12 +2915,29 @@ export default {
         'A piano ballad written and produced with Aaron Dessner that spends four minutes setting up "love of my life" before the final lines invert it: "You\'re the loss of my life." "What we thought was for all time, was momentary."',
       sourceUrl: 'https://en.wikipedia.org/wiki/Loml',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'GZ4vaTRn0HU',
+        title: 'Taylor Swift - loml (Official Lyric Video)',
+      },
       moment: {
         context:
           'Recorded at Long Pond Studios with vocals captured at Electric Lady (New York) and Prime Recording (Nashville), and mixed by Serban Ghenea, "loml" builds as a conventional "love of my life" ballad until its closing lines reveal the title\'s other reading — one of the album\'s starkest elegies for the six-year Joe Alwyn relationship it mourns.\n\nCritics singled out the reversal: The A.V. Club and Uproxx both praised the lyrical twist on the phrase, calling the final line a "perfectly simple epitaph."',
         sources: [
           { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Loml' },
           { outlet: 'Yahoo Entertainment', url: 'https://www.yahoo.com/entertainment/every-song-taylor-swift-wrote-025849543.html' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=GZ4vaTRn0HU',
+            source_title: 'Taylor Swift - loml (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
         ],
         // T16 photo pass (2026-07-09): official lyric-video still — video ID
         // verified via YouTube oEmbed (author @TaylorSwift) this session.
@@ -2965,6 +3069,12 @@ export default {
         'Written and produced with Jack Antonoff, built on tremolo guitars and Old West imagery — a confident chorus that cracks by the final line into: "Whoa, maybe I can\'t."',
       sourceUrl: 'https://en.wikipedia.org/wiki/I_Can_Fix_Him_(No_Really_I_Can)',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'OKWfv-x2rdU',
+        title: 'Taylor Swift - I Can Fix Him (No Really I Can) (Official Lyric Video)',
+      },
       moment: {
         context:
           'Recorded across Conway (Los Angeles), Electric Lady (New York), and Rue Boyer A (Paris), the track leans on Western and Americana textures — tremolo guitars, Moog Voyager, Mellotron — that critics described as sounding "like it comes straight out of an Old West saloon."\n\nThe lyrics track a narrator convinced she can reform an unreliable partner despite everyone\'s warnings, before the chorus\'s title refrain buckles into doubt on the final repeat.',
@@ -2972,6 +3082,17 @@ export default {
           {
             outlet: 'Wikipedia',
             url: 'https://en.wikipedia.org/wiki/I_Can_Fix_Him_(No_Really_I_Can)',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=OKWfv-x2rdU',
+            source_title: 'Taylor Swift - I Can Fix Him (No Really I Can) (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // T16 photo pass (2026-07-09): official lyric-video still — video ID
@@ -3009,6 +3130,12 @@ export default {
         'A hushed piano ballad in 7/4 time that detonates into a distorted-vocal rock bridge — and the song that filled the No. 14 slot when TTPD became the first album ever to hold the entire top 14 of the Hot 100 at once.',
       sourceUrl: 'https://en.wikipedia.org/wiki/The_Smallest_Man_Who_Ever_Lived',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'Atdzfj8LcuY',
+        title: 'Taylor Swift - The Smallest Man Who Ever Lived (Official Lyric Video)',
+      },
       moment: {
         context:
           'Written and produced with Aaron Dessner and recorded partly in Biarritz, France, the song switches from a 7/4 verse-and-chorus meter to 4/4 for a bridge that swaps its piano ballad restraint for distorted vocals and a rock climax.\n\nThe Nation\'s Stephanie Burt called it "the harshest, most dismissive, most condemnatory song that Swift has ever written" — and it belongs on anyone\'s list of her best breakup songs, Rolling Stone\'s Rob Sheffield included. On the Hot 100 dated May 4, 2024, it landed at No. 14 — the closing slot the week TTPD\'s 31 tracks filled the entire top 14, a first for any artist, with "Cruel Summer" charting too for 32 songs on the Hot 100 at once.',
@@ -3017,6 +3144,17 @@ export default {
           {
             outlet: 'Forbes',
             url: 'https://www.forbes.com/sites/mollybohannon/2024/04/29/taylor-swift-becomes-first-artist-to-take-top-14-spots-on-billboard-hot-100-chart/',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=Atdzfj8LcuY',
+            source_title: 'Taylor Swift - The Smallest Man Who Ever Lived (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // T16 photo pass (2026-07-09): official lyric-video still — video ID
@@ -3242,6 +3380,12 @@ export default {
         '"Fortnight" debuted at No. 1 while the next 13 spots filled with the rest of the album — the first artist ever to hold the Hot 100\'s entire top 14, topping her own Midnights top-10 sweep.',
       sourceUrl: 'https://www.billboard.com/lists/taylor-swift-hot-100-top-14-fortnight-post-malone-record/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on TODAY's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'Hr-zSMzyrdo',
+        title: 'Taylor Swift’s ‘TTPD’ album takes top 14 spots on Billboard Hot 100',
+      },
       moment: {
         context:
           'The May 4, 2024 chart put 32 of Taylor\'s songs on the Hot 100 at once — a record for a woman, breaking her own 26 (Red (Taylor\'s Version), 2021); only Morgan Wallen, with 36, has ever charted more simultaneously. At the very top she did something no act had: held all fourteen of the highest positions. Ranked by streaming rather than the album\'s running order, the block ran "Fortnight" (No. 1), "Down Bad," "I Can Do It With a Broken Heart," "The Tortured Poets Department," "So Long, London," "My Boy Only Breaks His Favorite Toys," "But Daddy I Love Him," "Florida!!!," "Who\'s Afraid of Little Old Me?," "Guilty as Sin?," "Fresh Out the Slammer," "loml," "The Alchemy" and "The Smallest Man Who Ever Lived."\n\nThe feat was the flip side of the release strategy: a surprise 31-track double album with multiple vinyl and digital variants and no advance singles, so the entire tracklist\'s streams landed in one week. It stretched a ceiling she had already raised — the Beatles held the top five in April 1964, and no one passed it until Taylor swept the full top 10 with Midnights in 2022; TTPD pushed the block four slots deeper.\n\n"Fortnight," at 76.2 million first-week streams, was her 12th Hot 100 No. 1 — and, for guest Post Malone, a fifth career chart-topper but his first as a featured act. It held No. 1 for two weeks before the block collapsed: by the next chart only three TTPD songs were left in the top 10, and on May 18 Kendrick Lamar\'s "Not Like Us" took over. The full fourteen-deep lock was a Hot 100 record; on the global chart she came close but not level, holding the top nine of the Billboard Global 200 that same week.',
@@ -3304,6 +3448,17 @@ export default {
             reliability_score: 5,
             notes: 'Held the top nine of the Global 200 — near-monopoly, not a full top-14',
           },
+          {
+            outlet: 'YouTube — TODAY',
+            url: 'https://www.youtube.com/watch?v=Hr-zSMzyrdo',
+            source_title: 'Taylor Swift’s ‘TTPD’ album takes top 14 spots on Billboard Hot 100',
+            publisher: 'TODAY',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author TODAY).",
+          },
         ],
         // T16 photo pass (2026-07-09): the No. 1 single's cover art from
         // Wikipedia's stable upload.wikimedia.org copy. Verified HTTP 200.
@@ -3356,6 +3511,12 @@ export default {
         'The stray capitals spell KIM, and fans connected the rest — a song about outlasting a schoolyard bully, filed under grudges from 2016. By August, a live version was restyled "thank You aimEe."',
       sourceUrl: 'https://www.today.com/popculture/music/taylor-swift-kim-kardashian-thank-you-aimee-lyrics-rcna148523',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'oaBJlKXBvjk',
+        title: 'Taylor Swift - thanK you aIMee (Official Lyric Video)',
+      },
       moment: {
         context:
           'Taylor has never named the subject — the Kim Kardashian reading is fan and critic interpretation, labeled as such, built on the title\'s capitals (which spell KIM) and the 2016 phone-call feud; the name "Aimee" is even flagged as a pseudonym inside the song.\n\nIt is track 24 of The Tortured Poets Department: The Anthology — a bonus cut on the 31-song edition, not on the standard sixteen — written by Taylor with Aaron Dessner and produced by the two of them with Jack Antonoff. In the album\'s record-setting week it debuted and peaked at No. 23 on the Billboard Hot 100. Critics read it as the album\'s clearest diss track and routinely paired it with "Cassandra," the other Anthology song tied to the same 2016 feud.\n\nShe played it live once: June 22, 2024 at Wembley, on guitar, as a surprise-song mashup with "Mean" (2010) — the throughline being two songs fourteen years apart about outlasting a bully. On Aug. 15, 2024 a Taylor Nation email released a recording of that performance restyled "thank You aimEe," the capitals now spelling YE (Kanye), and fans re-litigated the whole thing overnight. Neither Kim Kardashian nor Kanye West responded publicly to the song or the restyle; Kardashian, reported to be "over" the feud, later offered only a generic compliment about Taylor as an artist.',
@@ -3427,6 +3588,17 @@ export default {
             accessed_at: '2026-07-24',
             reliability_score: 3,
             notes: 'Release-week Instagram follower drop of 120,000+ as reception',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=oaBJlKXBvjk',
+            source_title: 'Taylor Swift - thanK you aIMee (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // T16 photo pass (2026-07-09): official lyric-video still — video ID
@@ -3569,6 +3741,12 @@ export default {
         'The "marry, kiss, or kill me" line traces to a viral 2016 Travis interview clip, and fans caught the nod to his impressions of his dad — the album\'s one openly giddy chapter.',
       sourceUrl: 'https://www.today.com/popculture/music/so-high-school-taylor-swift-lyrics-meaning-rcna148574',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'w-FkV0EM_CU',
+        title: 'Taylor Swift -  So High School (Official Lyric Video)',
+      },
       moment: {
         context:
           'Taylor hasn\'t confirmed the subject on the record — but the reading is barely a theory: in the resurfaced clip Kelce picks "kiss" for Taylor in a game of marry-kiss-kill years before they met, and fans and outlets read "I feel like laughing in the middle of practice" as a nod to his impressions of his dad, Ed Kelce (Today itself hedges the mapping with "if the reference is indeed pointed at Kelce").\n\nWhen the song joined the Eras Tour setlist, the staging added on-stage bleachers and football-field visuals, and fans took the hint as confirmation enough. Credited to Taylor and Aaron Dessner, it sits on the Anthology\'s Dessner-led second half rather than among Jack Antonoff\'s tracks; reviewers heard the album\'s guitar-forward pop-rock outlier — an obvious back-half highlight (Billboard\'s words for its electric-guitar arrival), with critics reaching for Sheryl Crow, Third Eye Blind and Avril Lavigne comparisons. It debuted and peaked at No. 24 on the Hot 100 in May 2024 — just below the record top 14 the standard tracks monopolized, part of Taylor\'s 19-of-the-top-25 showing that week.\n\nIt became a permanent part of the revamped "Female Rage" TTPD set from May 2024 and surfaced once as a surprise-song mashup with "Mary\'s Song" and "Everything Has Changed" in Amsterdam on July 6, 2024. Taylor underscored the relationship reading herself in August 2025, soundtracking her engagement announcement with the song — captioned "Your English teacher and your gym teacher are getting married" — which drove a 394% single-day streaming spike.',
@@ -3620,6 +3798,17 @@ export default {
             accessed_at: '2026-07-24',
             reliability_score: 2,
             notes: 'Swift/Dessner writing-production credit; live history (permanent set from May 2024; Amsterdam July 6 mashup)',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=w-FkV0EM_CU',
+            source_title: 'Taylor Swift -  So High School (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // T16 photo pass (2026-07-09): official lyric-video still — video ID
@@ -3787,6 +3976,12 @@ export default {
         'She marked the milestone by confirming what fans dreaded: the Eras Tour closes for good in December. "The most exhausting, all-encompassing, but most joyful... thing that has ever happened in my life."',
       sourceUrl: 'https://abcnews.go.com/GMA/Culture/taylor-swift-announces-end-eras-tour-milestone-100th/story?id=111150191',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on TODAY's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'Ft_JkGz5mhs',
+        title: 'Taylor Swift confirms the end of the ‘Eras Tour’ at 100th show',
+      },
       moment: {
         context:
           'June 13, 2024, Anfield — home of Liverpool FC — and night one of a three-night stand (June 13–15, Paramore opening). "You know, this is actually the 100th show of the tour. That blows my mind," she told the crowd, before making the admission fans dreaded: "this is the very first time I\'ve ever acknowledged to myself and admitted that this tour is going to end in December." She gave only "December" from the stage; a spokesperson supplied ABC News the specific finale — Vancouver, Dec. 8, the 149th and last show, 149 dates after Glendale, with no further extensions.\n\nThe milestone night carried two rarities: a "Cornelia Street" / "Maroon" mashup on piano and an "I Can See You" / "Mine" mashup on guitar — the first a nod to Liverpool, where the "I Can See You" video was filmed. The city met her halfway: Culture Liverpool and the social enterprise Make CIC turned the centre into a "Taylor Town" trail of eleven era-themed art installations (June 8–16) — a moss-covered "evermore" piano, a "Red" room, "Lover" hearts, a Fearless "13" mural. Night one drew about 62,000, which Taylor said broke Anfield\'s attendance record — the 61,905 set at a 1952 FA Cup tie — though a concert pitch packs in more standing fans than a match ever did.\n\nNights two and three (June 14–15) added four more mashups — among them a first-person twist on "The Great War" that fans seized on, and the live debuts of "Carolina" and "The Manuscript" — with Paramore opening all three nights and no surprise guest. VoucherCodes valued the stand at about £26.3m for the city (~£523 a fan across ~144,000 attendees), with local hotel and Airbnb prices forecast to surge 115%, the steepest of any UK stop; Music Week called the night "extraordinary… an artist at the peak of her powers."',
@@ -3919,6 +4114,17 @@ export default {
             reliability_score: 4,
             notes: 'Council-led "Taylor Town" trail curated by Culture Liverpool with Make CIC and regional makers; St George\'s Hall "Liverpool Loves Taylor" banner.',
           },
+          {
+            outlet: 'YouTube — TODAY',
+            url: 'https://www.youtube.com/watch?v=Ft_JkGz5mhs',
+            source_title: 'Taylor Swift confirms the end of the ‘Eras Tour’ at 100th show',
+            publisher: 'TODAY',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author TODAY).",
+          },
         ],
         // T16 photo pass (2026-07-09): photo from ABC News' coverage of the
         // Liverpool stand (image dated June 15, 2024, on ABC's own CDN).
@@ -3971,6 +4177,12 @@ export default {
         'In white tie and a top hat, he carried her onto the stage during "I Can Do It With a Broken Heart" at Wembley — his idea, he later admitted, with choreography studied from Dumb and Dumber.',
       sourceUrl: 'https://www.rollingstone.com/music/music-news/taylor-swift-travis-kelce-eras-tour-debut-london-show-1235045292/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Good Morning America's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'JVrVzEOGGCY',
+        title: 'Taylor Swift surprises London concertgoers with Travis Kelce onstage appearance',
+      },
       moment: {
         context:
           'June 23, 2024, the third London night at Wembley — and originally a very different bit. On New Heights, Kelce said he first floated rolling out on a bike during the "1989" set ("How funny would it be if I just rolled out on one of the bikes"); Taylor redirected him somewhere safer — the "I Can Do It With a Broken Heart" vaudeville intro, where top-hatted dancers revive her "fainted" showgirl.\n\nIn white tie, tails and a top hat — a costume built by Eras designer Jessica Jones and styled by Joseph Cassell — the 6-foot-5 Kelce carried Taylor to the couch, dusted her face with a makeup brush once she was "revived," and slipped in a comedic step he later said he lifted from Jim Carrey in "Dumb and Dumber." He had a single night of rehearsal and one rule for himself: "Do not drop Taylor." The crowd took a beat to clock who the extra dancer was; Taylor called the experience "jarring" in the best way, posted that she was "cracking up and swooning," and in the End of an Era docuseries said it was "the loudest it ever got on the Eras Tour."\n\nHe teased that it "might not be the last time," but it stayed a one-off — his only onstage turn before the tour closed in Vancouver that December. The tuxedo got a second life, though: he wore it again to Taylor\'s Eras Tour wrap party.\n\nThe bit came from the tour\'s own vocabulary: lead choreographer Mandy Moore built the "I Can Do It" intro, and Kelce filled the slot dancers Kam Saunders and Jan Ravnik usually work. It was a new kind of guest — the tour\'s other walk-ons sang; none had played a costumed skit — and it was widely treated as a first. No hard view figures were published, but the cameo won Favorite Surprise Guest at the 2025 iHeartRadio Music Awards, and Patrick Mahomes needled Kelce by wearing a matching top hat to Taylor\'s December 2024 birthday.',
@@ -4082,6 +4294,17 @@ export default {
             accessed_at: '2026-07-24',
             reliability_score: 3,
             notes: 'Mahomes wore a matching top hat and tails to Swift\'s December 2024 birthday party to needle Kelce over the cameo.',
+          },
+          {
+            outlet: 'YouTube — Good Morning America',
+            url: 'https://www.youtube.com/watch?v=JVrVzEOGGCY',
+            source_title: 'Taylor Swift surprises London concertgoers with Travis Kelce onstage appearance',
+            publisher: 'Good Morning America',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Good Morning America).",
           },
         ],
         // Photo passes verified HTTP 200 + image/jpeg and vision-confirmed
@@ -4336,6 +4559,12 @@ export default {
         'Austrian police arrested suspects planning an attack on the Ernst Happel shows, and all three nights were scrapped. She later wrote the cancellations left her with "a new sense of fear" and "tremendous guilt."',
       sourceUrl: 'https://www.nbcnews.com/news/world/taylor-swift-concert-terror-plot-austria-foiled-2-men-arrested-shows-w-rcna165591',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Good Morning America's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'cMVcfIy4Zws',
+        title: "Taylor Swift's Vienna concerts canceled after 2 arrested for alleged terror plot",
+      },
       moment: {
         context:
           'The Aug. 8–10, 2024 shows were called off after authorities said a foiled plot targeted the crowds at Ernst Happel Stadium; promoter Barracuda Music scrapped all three sold-out nights. Authorities attributed the plan to ISIS; the main suspect, a 19-year-old who had pledged allegiance to the group, was one of three people arrested in Austria at the time, and in May 2026 a Vienna court convicted him and imposed a 15-year sentence (a co-defendant received 12). The three dates were never rescheduled.\n\nThe cancellation had a counter-story the venue photos captured: on Aug. 8, the night the first show should have opened, thousands of fans gathered anyway — many on Vienna\'s Corneliusgasse, chosen because its name echoes "Cornelia Street" — trading friendship bracelets and singing together, including a pointed "Cruel Summer." One couple got engaged in the street as the crowd sang "Love Story," and nearby churches and shops opened their doors, one posting: "Dear Swifties, we sympathize with you. You\'re welcome to come and sing your sadness away."\n\nAll three nights were automatically refunded within 10 working days through the original point of purchase, per Barracuda Music and Austrian ticketer oeticket (StubHub buyers were offered a 120% voucher or a full cash refund). The Austrian Press Agency estimated the shows would have drawn more than 170,000 fans and roughly €100 million to the city, lost to the cancellation.\n\nTaylor stayed publicly silent until the tour\'s London dates were safely done. On Aug. 21, 2024 — the day after her final Wembley show — she addressed it on Instagram, calling the cancellation "devastating" and writing that it "filled me with a new sense of fear, and a tremendous amount of guilt because so many people had planned on coming to those shows," adding that her "priority was finishing our European tour safely." Her silence, she said, had been "showing restraint." The Wembley run had resumed days earlier, and the tour finished without further incident.',
@@ -4467,6 +4696,17 @@ export default {
             accessed_at: '2026-07-24',
             reliability_score: 4,
             notes: 'Islamic State attribution: the lead suspect had sworn allegiance to IS; IS propaganda and bomb-making chemicals recovered.',
+          },
+          {
+            outlet: 'YouTube — Good Morning America',
+            url: 'https://www.youtube.com/watch?v=cMVcfIy4Zws',
+            source_title: "Taylor Swift's Vienna concerts canceled after 2 arrested for alleged terror plot",
+            publisher: 'Good Morning America',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Good Morning America).",
           },
         ],
         // T16 photo pass (2026-07-09): the shows never happened, so no event
@@ -5189,6 +5429,12 @@ export default {
         'The ending the Taylor\'s Versions were building toward: she bought her first six albums back from Shamrock Capital — masters, videos, artwork, unreleased songs, everything.',
       sourceUrl: 'https://www.billboard.com/pro/taylor-swift-regains-control-master-recordings-shamrock/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Good Morning America's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'dVEuKR1lKtQ',
+        title: 'Taylor Swift buys back masters for her first 6 albums',
+      },
       moment: {
         context:
           'Announced May 30, 2025 in a letter on her website. The terms were never officially disclosed — the going estimate lands around $360 million (Billboard), close to what Shamrock Capital itself had paid when it bought the catalog from Scooter Braun\'s Ithaca Holdings in November 2020, a 2020 purchase price variously reported at roughly $300 million (Rolling Stone/Variety) to $405 million (Billboard/Music Business Worldwide). As her letter enumerated it, the purchase swept up everything: "all my music videos. All the concert films. The album art and photography. The unreleased songs... Every single era. My entire life\'s work."\n\nShe had been offered the catalog directly in 2020 and walked away — Braun\'s team, she said, wanted an "ironclad" NDA barring her from ever speaking critically of him before she could even see the financials. This time the deal was struck directly with Shamrock through her Nashville management team, a source adding it happened "in spite of Scooter Braun, not because of him." Braun told reporters he was "happy for her."\n\nThe buyback gave Taylor ownership of her entire recorded catalog for the first time — the reclaimed first six albums plus Lover through The Tortured Poets Department, which she already owned — quietly ending her long campaign urging fans to stream only the re-records. The market moved at once: per Luminate, her catalog streaming jumped 55.1% on announcement day and each of the six original albums at least doubled. On the two unfinished re-records the letter was candid: of reputation she wrote, "Full transparency: I haven\'t even re-recorded a quarter of it," explaining the album "was so specific to that time in my life" that she "kept hitting a stopping point" trying to remake it, and said both it and the debut "can still have their moments to re-emerge when the time is right." As of mid-2026 the debut Taylor\'s Version remained finished but unreleased, and reputation (Taylor\'s Version) stayed shelved.',
@@ -5309,6 +5555,17 @@ export default {
             accessed_at: '2026-07-24',
             reliability_score: 4,
             notes: 'Catalog streaming +55.1% on announcement day; catalog album sales +235% that week',
+          },
+          {
+            outlet: 'YouTube — Good Morning America',
+            url: 'https://www.youtube.com/watch?v=dVEuKR1lKtQ',
+            source_title: 'Taylor Swift buys back masters for her first 6 albums',
+            publisher: 'Good Morning America',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Good Morning America).",
           },
         ],
         // T16 photo pass (2026-07-09): the celebration photo released with
@@ -6495,8 +6752,8 @@ export default {
           { outlet: 'Billboard', url: 'https://www.billboard.com/music/music-news/taylor-swift-red-coat-chiefs-game-dec-21-2024-1235863757' },
         ],
         photos: [{
-          url: 'https://www.usatoday.com/gcdn/authoring/authoring-images/2024/12/21/PNAS/77131684007-usatsi-25039857.jpg?crop=3608,2031,x0,y514&width=3200&height=1802&format=pjpg&auto=webp',
-          focalPoint: '50% 42%', credit: 'Jay Biggerstaff/Imagn Images, via USA Today',
+          url: 'https://www.billboard.com/wp-content/uploads/2024/12/taylor-swift-dec-21-2024-kansas-city-chiefs-game-billboard-1548.jpg?w=1024',
+          focalPoint: '50% 20%', credit: 'Scott Winters/Icon Sportswire via Getty Images, via Billboard',
           caption: 'Taylor arrives at Arrowhead in a red faux-fur coat on December 21, 2024.', kind: 'primary',
         }],
       },
