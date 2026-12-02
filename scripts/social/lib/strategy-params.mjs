@@ -16,7 +16,9 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-export const KNOWN_MEDIA_KINDS = ['photo', 'site-screen', 'card'];
+// `video` (#7318) is a kind the file may list, and is in neither the defaults
+// nor the committed file: until it is listed, check-drafts refuses it.
+export const KNOWN_MEDIA_KINDS = ['photo', 'site-screen', 'card', 'video'];
 export const PHOTO_REUSE_SCOPES = ['other-campaigns', 'none'];
 
 export const DEFAULT_PARAMS = Object.freeze({
