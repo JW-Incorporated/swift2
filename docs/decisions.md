@@ -7,6 +7,23 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — Video-first slice 6: allowlisted YouTube channels become worker sources; supply measured
+
+**Decision (Claude, reversible; the tier list is the owner's to sign off).** Plan: `docs/plans/2026-10-31-video-first.md` slice 6.
+- **Sources.** `20261202010000_news_sources_video_channels.sql` adds 11 `news_source` rows, each keyed on a channel id already in `packages/shared/src/youtube-channels.mjs`: GRAMMYs, MTV, American Music Awards, The Tonight Show, Late Night with Seth Meyers, The Late Show, Saturday Night Live, The Graham Norton Show, TODAY, Good Morning America, Jimmy Kimmel Live. All are `rss`, tier `established` (broadcast-network shows and major award shows), enabled, and filtered to uploads that name Taylor Swift in the title (`requiredMention` plus the new `mentionScope: "title"`). The plan says 28 channels; the committed list has 14, and no channel outside it was added.
+- **Left out, pending an owner call:** Apple Music (a streaming service's own channel, neither a broadcaster nor an award show) and New Heights (a podcast; its Taylor-titled uploads are mostly relationship talk, which the 2026-11-08 ruling restricts). Both stay on the embed allowlist.
+- **Lane.** Normal cycle only, no `config.primary`. The primary lane detects first-party announcements, makes no LLM calls and so can never publish, and is not scheduled today.
+- **Dedupe on video id.** Ingest drops any upload whose id the curated seed already cites (`apps/worker/src/sources/curated-videos.ts`, the same matcher appearance discovery uses for "already-in-seed", now in `packages/shared/src/youtube-video-ids.mjs`). An upload already ingested is never ingested again (`news_raw_item` is unique on source and external id). The LLM same-event gate is unchanged.
+- **Run health (amends 2026-11-10).** YouTube sources that fail in a feed outage sit out of the "more than half the sources failed" rule on both sides: 12 of about 26 enabled sources are now YouTube feeds (15 polled in run 46933910641, plus these 11), so an outage plus two unrelated misses would otherwise fail the run. New rows start with `last_polled_at = now()` so a first poll that lands in an outage is not "no success in >48h".
+
+**Not built: `discover.mjs` skipping what the worker already published.** The plan line would stop the intake issue for a video that is already live, and the intake issue is what carries three other lanes: permanent curation (a Vault video record or moment; a live item expires), Tree's `social/inbox` fact sheet, and the `official_youtube` notification. For Taylor's own channel, already a worker source, that would end all three whenever the worker polls first. A video curated after it went live can therefore still appear in both lanes; the fix belongs on the live side (the live item yields to the curated record) and needs an owner call.
+
+**Measured supply (2026-12-02).** The appearance-discovery ledger covers the same channels and title rule since 2026-08-14: 24 matching uploads from the 13 non-Taylor channels in 110 days (22 from the 11 added here), 5 in the last 30 days (all from the 11). That is a little over one candidate a week before any gate, against 52 live items, so this slice cannot reach the 30% target of plan §4 by itself. The architect's early warning (under one new video per three days means supply is the bottleneck) applies.
+
+**What still stops a candidate (unchanged, by design).** The significance rules hold another celebrity remarking on her, which is how several of those titles read. A tier-2 video counts against the 4-a-day tier-2 cap like any other item. The writer needs a 120-word body in which every sentence cites a fact, and a YouTube feed entry gives the extractor a title and nothing else. A clip of an event that already has a live item is merged or discarded by the same-event gate, and a merge does not carry the embed across. Taylor's own CMA performance upload (2026-11-19, her only upload in 30 days) is on none of the 52 live items: six of them cover that night with images, and the video sits on a curated moment.
+
+**Reversal.** Set `is_enabled = false` on a row (the migration never resets it); revert the commit for the code.
+
 ## 2026-12-02 — News worker: the UMG press feed is retired
 
 **Decision (Claude, reversible):** `Universal Music Group — press feed` is no longer a worker source. `20261202000000_news_source_retire_umg.sql` sets `is_enabled = false` and `config.primary = false` (primary mode bypasses `is_enabled`), and the row leaves `PRIMARY_SOURCES`. The row and its history stay.

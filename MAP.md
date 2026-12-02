@@ -513,7 +513,7 @@ device-identity schema — `platform='web'` devices reuse the entire Phase
 | Path | What |
 |---|---|
 | `apps/worker/src/sources/registry.test.ts` | Primary source inventory/adapter coverage and deliberate GDELT exclusion |
-| `apps/worker/src/sources/relevance.ts` | Per-source required-mention filter; keeps shared label feeds Taylor-only in fast and normal cycles |
+| `apps/worker/src/sources/relevance.ts` | Per-source required-mention filter; keeps shared label feeds Taylor-only in fast and normal cycles; `mentionScope: "title"` for the YouTube channel sources |
 | `apps/worker/src/sources/relevance.test.ts` | Label-feed Taylor mention and unfiltered official-channel coverage |
 | `apps/worker/src/pipeline/run-cycle.ts`, `ingest-stage.ts` | News-cycle orchestration with the bounded ingest stage split out; primary selection behavior is unchanged |
 | `apps/worker/src/pipeline/story-sources.ts`, `story-sources.test.ts` | Single story-source identity plan: article and host normalization, best tier/URL choice, display labels, and distinct-article/outlet verification |
@@ -524,6 +524,9 @@ device-identity schema — `platform='web'` devices reuse the entire Phase
 | `supabase/migrations/20261015000000_news_sources_primary.sql` | Seeds five first-party rows plus a distinct newest-first Google News fast-lane row; label feeds are established and Taylor-filtered |
 | `supabase/migrations/20261202000000_news_source_retire_umg.sql` | Retires the dead UMG press feed (disabled and out of the primary lane); one-shot via `config.retiredAt`, so a later re-enable is never reset |
 | `apps/worker/src/sources/source-migrations.pglite.test.ts` | PGlite run of the `news_source` data migrations, twice: end state and that operator edits survive a re-run |
+| `supabase/migrations/20261202010000_news_sources_video_channels.sql` | Video-first slice 6: eleven allowlisted talk-show and awards YouTube channels as `established`, title-filtered, normal-cycle sources; keyed on channel id, insert-only |
+| `apps/worker/src/sources/curated-videos.ts`, `packages/shared/src/youtube-video-ids.mjs` (+ `.d.mts`, subpath `@swift2/shared/youtube-video-ids`) | Ingest never stores a YouTube video the curated seed already cites; the id matcher is the one appearance discovery uses (`scripts/appearance-discovery/lib/dedupe.mjs` re-exports it) |
+| `apps/worker/src/pipeline/ingest-video-sources.test.ts`, `apps/worker/src/extract/run-extract-stage-video-source.test.ts` | Slice 6 end to end: title-only ingest, curated and repeat uploads dropped, a channel upload published with embed and poster, the tier-2 cap still applies, a YouTube outage cannot tip the majority rule |
 
 
 

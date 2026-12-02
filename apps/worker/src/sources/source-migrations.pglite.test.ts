@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
+import { CHANNELS, feedUrl } from '@swift2/shared/youtube-channels';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const MIGRATIONS = [
   '20261015000000_news_sources_primary.sql',
   '20261202000000_news_source_retire_umg.sql',
+  '20261202010000_news_sources_video_channels.sql',
 ].map((name) =>
   readFileSync(
     path.resolve(import.meta.dirname, '..', '..', '..', '..', 'supabase', 'migrations', name),
@@ -80,5 +82,69 @@ describe('news_source data migrations', () => {
     const umg = await source(UMG);
     expect(umg?.is_enabled).toBe(true);
     expect(umg?.config.primary).toBe(true);
+  });
+});
+
+describe('video-first slice 6: YouTube channel sources', () => {
+  /** Left out of the worker lane pending an owner tier call (docs/decisions.md 2026-12-02). */
+  const NOT_SOURCES = ['Apple Music', 'New Heights'];
+
+  async function channelSources(): Promise<SourceRow[]> {
+    const { rows } = await db.query<SourceRow>(
+      `select name, source_type, tier, config, is_enabled from public.news_source
+       where config ? 'channelId' order by name`,
+    );
+    return rows;
+  }
+
+  it('seeds one established, title-filtered, normal-cycle source per allowlisted channel', async () => {
+    await migrate();
+    const rows = await channelSources();
+    const expected = CHANNELS.filter(
+      (channel) => !channel.allUploads && !NOT_SOURCES.includes(channel.name),
+    );
+    expect(expected).toHaveLength(11);
+    expect(rows.map((row) => row.name).sort()).toEqual(
+      expected.map((channel) => `${channel.name} — YouTube channel`).sort(),
+    );
+    for (const row of rows) {
+      const channel = CHANNELS.find((entry) => entry.channelId === row.config.channelId);
+      expect(channel, row.name).toBeDefined();
+      expect(channel?.allUploads).toBeFalsy();
+      expect(row).toMatchObject({ source_type: 'rss', tier: 'established', is_enabled: true });
+      expect(row.config).toEqual({
+        url: feedUrl(channel!.channelId),
+        channelId: channel!.channelId,
+        requiredMention: 'Taylor Swift',
+        mentionScope: 'title',
+      });
+    }
+  });
+
+  it('starts each row inside the 48h no-success window', async () => {
+    await migrate();
+    const { rows } = await db.query<{ fresh: boolean }>(
+      `select bool_and(last_polled_at > now() - interval '1 hour') as fresh
+       from public.news_source where config ? 'channelId'`,
+    );
+    expect(rows[0]?.fresh).toBe(true);
+  });
+
+  it('inserts nothing on a re-run and keeps an operator edit', async () => {
+    await migrate();
+    await db.exec(`
+      update public.news_source set is_enabled = false, tier = 'unverified'
+      where config ->> 'channelId' = 'UChDKyKQ59fYz3JO2fl0Z6sg';
+      update public.news_source set name = 'SNL (renamed)'
+      where config ->> 'channelId' = 'UCqFzWxSCi39LnW1JKFR3efg';
+    `);
+    await migrate();
+    const rows = await channelSources();
+    expect(rows).toHaveLength(11);
+    expect(rows.find((row) => row.config.channelId === 'UChDKyKQ59fYz3JO2fl0Z6sg')).toMatchObject({
+      is_enabled: false,
+      tier: 'unverified',
+    });
+    expect(rows.some((row) => row.name === 'SNL (renamed)')).toBe(true);
   });
 });

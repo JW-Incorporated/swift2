@@ -44,6 +44,18 @@ npm run news --workspace @swift2/worker
   `20260823010000_news_sources_seed_wave2.sql`) — run `npm run db:migrate`
   to apply. Validation: `docs/audits/2026-08-23-news-source-feed-validation.md`
   (`node scripts/validate-news-source-feeds.mjs` to re-check).
+- First-party sources (Taylor's YouTube channel, site and store, the Republic
+  Records press feed) come from `20261015000000_news_sources_primary.sql`. The
+  UMG press feed is retired (`20261202000000_news_source_retire_umg.sql`).
+- Eleven talk-show and awards YouTube channels are sources too
+  (`20261202010000_news_sources_video_channels.sql`, video-first slice 6):
+  tier `established`, normal cycle only, and only uploads that name Taylor
+  Swift in the title (`requiredMention` + `mentionScope: "title"`,
+  `src/sources/relevance.ts`). Every channel id is on the embed allowlist
+  (`packages/shared/src/youtube-channels.mjs`), so the extract stage attaches a
+  verified embed with the thumbnail as poster. Ingest drops a video the curated
+  seed already cites (`src/sources/curated-videos.ts`). A channel is a source
+  only once a migration adds its row; adding it to the allowlist is not enough.
 - Clustering matches cross-outlet coverage of the same event, not just
   near-identical titles: canonical URL match, cheap-embedding cosine within
   48h, or shared named entity + date
