@@ -79,6 +79,20 @@ npm run news --workspace @swift2/worker
   id, video id and channel. Both it and the manual `scripts/news/attach-live-video.mjs`
   (`video_pairs` input of the `correct-current-item` workflow, dry run unless `apply_video`)
   write through `src/extract/embed-attach.ts`.
+- Fresh-draft checks (`NEWS_WRITER_DRAFT_CHECKS`, on unless `off`, `0`,
+  `false`, `disabled` or `no`; read by `src/extract/compose-post.ts`, not set
+  in the workflow; the hourly live cycle only: `composeForStory` and
+  `rewriteMergedForStory` opt in with `draftChecks: true`, while backfill,
+  shadow and the harness never run them): the two-pass writer's draft is also checked for stock
+  closers, process text and "is said to"-style hedges
+  (`packages/shared/src/current-item-draft-checks.ts`). Process text is strict:
+  the one existing rewrite names it, and a second trip holds as
+  `writing_quality:<reason>`. Stock closers and said-to hedges are advisory:
+  they can improve a post but never hold one. If the rewrite does not publish,
+  `composePost` judges the original draft as before. Each trip logs
+  `news-worker: draft check story=... check=... matched=...`, and the
+  `cycle complete` log carries `draftCheckTrips` and `draftFallbacksToOriginal`.
+  Stored rows are never checked.
 
 - Extract stage (`src/extract/`, PLAN.md Stage 3): Claude Code runs
   `claude-haiku-5-5` through the subscription wrapper with structured output.

@@ -71,6 +71,8 @@ async function main() {
     heldImagesChecked: result.extract.heldImagesChecked,
     heldImagesPublished: result.extract.heldImagesPublished,
     heldPassReasons: result.extract.heldPassReasons,
+    draftCheckTrips: result.extract.draftCheckTrips,
+    draftFallbacksToOriginal: result.extract.draftFallbacksToOriginal,
     embedsChecked: result.extract.embedsChecked,
     embedsAttached: result.extract.embedsAttached,
     embedsCleared: result.extract.embedsCleared,
