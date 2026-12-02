@@ -59,7 +59,11 @@ npm run news --workspace @swift2/worker
 - Clustering matches cross-outlet coverage of the same event, not just
   near-identical titles: canonical URL match, cheap-embedding cosine within
   48h, or shared named entity + date
-  (`packages/shared/src/news/cross-outlet-similarity.ts`).
+  (`packages/shared/src/news/cross-outlet-similarity.ts`). Each cycle logs
+  `news-worker: cluster: new_story ...` (closest candidate, cosine, shared
+  entities, hours apart, same date) per item that formed a new story, then one
+  `news-worker: cluster: summary ...`; same-event-gate holds log
+  `held reason=same_event_gate:<reason>`.
 - Google News redirect links are resolved to the real publisher URL at
   ingest and re-tiered from `packages/shared/src/news/outlet-tiers.ts`'s
   domain→tier map (`src/sources/resolve-google-news.ts`); unresolved items
