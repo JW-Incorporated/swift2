@@ -60,6 +60,33 @@ describe('lookupOutletTier / OUTLET_TIER_MAP', () => {
     expect(lookupOutletTier('some-random-blog.example')).toBeUndefined();
   });
 
+  it('falls back to parent domains for subdomains, exact key first', () => {
+    expect(lookupOutletTier('ftw.usatoday.com')?.name).toBe('USA Today');
+    expect(lookupOutletTier('amp.axios.com')?.name).toBe('Axios');
+    expect(lookupOutletTier('m.news.billboard.com')?.name).toBe('Billboard');
+    expect(lookupOutletTier('abcnews.go.com')?.name).toBe('ABC News');
+    expect(lookupOutletTier('news.bbc.co.uk')?.name).toBe('BBC News');
+    expect(lookupOutletTier('news.independent.co.uk')?.name).toBe('The Independent');
+  });
+
+  it('never matches a bare public suffix or an unknown host', () => {
+    expect(lookupOutletTier('something.co.uk')).toBeUndefined();
+    expect(lookupOutletTier('co.uk')).toBeUndefined();
+    expect(lookupOutletTier('com')).toBeUndefined();
+    expect(lookupOutletTier('news.some-random-blog.example')).toBeUndefined();
+    expect(lookupOutletTier('notusatoday.com')).toBeUndefined();
+    expect(lookupOutletTier('constructor.com')).toBeUndefined();
+  });
+
+  it('lists the clear-case outlets as established, and ew.com and yahoo stay unlisted', () => {
+    for (const domain of ['foxnews.com', 'independent.co.uk', 'the-independent.com', 'irishtimes.com', 'latimes.com', 'wsj.com', 'barrons.com', 'telegraph.co.uk', 'cbc.ca', 'scmp.com', 'upi.com', 'axios.com', 'thewrap.com', 'musicweek.com', 'musicrow.com']) {
+      expect(lookupOutletTier(domain)?.tier).toBe('established');
+    }
+    for (const domain of ['ew.com', 'vulture.com', 'yahoo.com', 'sports.yahoo.com']) {
+      expect(lookupOutletTier(domain)).toBeUndefined();
+    }
+  });
+
   it('maps an exact outlet name back to its listed site, and never guesses', () => {
     expect(lookupOutletUrl('Billboard')).toBe('https://billboard.com');
     expect(lookupOutletUrl(' the hollywood reporter ')).toBe('https://hollywoodreporter.com');
