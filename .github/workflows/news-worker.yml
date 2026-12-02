@@ -99,6 +99,7 @@ jobs:
           # gains a verified official video afterwards gets it as its embed, and an embed whose video
           # is now a curated record is removed. Rollback: 'off' (the pass does nothing).
           NEWS_EMBED_PASS: 'on'
+          # NEWS_CLUSTER_V2: 'shadow' # Story-grouping v2 (docs/decisions.md 2026-12-02); unset = shadow. 'on' = v2 decides; 'off' = not computed.
           NEWS_V2_SHADOW_FILE: ${{ runner.temp }}/news-v2-shadow.jsonl
         run: npm run news --workspace @swift2/worker
 

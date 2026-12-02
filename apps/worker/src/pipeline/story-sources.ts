@@ -21,6 +21,9 @@ const TIER_RANK: Record<SourceTier, number> = {
 
 const UNKNOWN_OUTLET_KEY = 'unknown:';
 
+/** Google News's trailing " - Outlet" / " | Outlet" on a headline. */
+export const OUTLET_SUFFIX_PATTERN = /\s+(?:-|\|)\s+[^-|]+$/u;
+
 export interface StorySourceCandidate {
   storyId: string;
   rawItemId: string | null;
@@ -86,7 +89,7 @@ function normalizedTitle(raw?: string | null): string | undefined {
   const normalized = raw
     ?.trim()
     .replace(/^(?:AP|Reuters|AFP)\s*:\s*/i, '')
-    .replace(/\s+(?:-|\|)\s+[^-|]+$/u, '')
+    .replace(OUTLET_SUFFIX_PATTERN, '')
     .toLocaleLowerCase('en-US')
     .replace(/[\p{P}\p{S}]+/gu, ' ')
     .replace(/\s+/g, ' ')

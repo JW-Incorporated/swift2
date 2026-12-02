@@ -1,0 +1,857 @@
+{
+ "rarityTable": {
+  "n": 553,
+  "df": {
+   "2028": 6,
+   "5th": 1,
+   "abuse": 3,
+   "add": 1,
+   "addresse": 4,
+   "adorable": 1,
+   "again": 3,
+   "against": 6,
+   "ai": 5,
+   "album": 8,
+   "alone": 1,
+   "among": 5,
+   "antonoff": 1,
+   "around": 11,
+   "artist": 11,
+   "attend": 2,
+   "attendance": 2,
+   "auto": 3,
+   "award": 80,
+   "baby": 7,
+   "bad": 8,
+   "better": 2,
+   "bill": 25,
+   "billboard": 12,
+   "blake": 5,
+   "bombshell": 1,
+   "brad": 2,
+   "break": 5,
+   "brenda": 20,
+   "bts": 2,
+   "bunny": 4,
+   "calling": 2,
+   "cameron": 3,
+   "cardinal": 7,
+   "carpet": 11,
+   "celeb": 2,
+   "celebrate": 10,
+   "chao": 1,
+   "chart": 9,
+   "chastain": 1,
+   "cheer": 10,
+   "chief": 50,
+   "choosin": 3,
+   "christma": 18,
+   "claim": 5,
+   "cma": 99,
+   "collection": 5,
+   "come": 4,
+   "comment": 9,
+   "concert": 8,
+   "context": 1,
+   "crown": 2,
+   "dadasaheb": 4,
+   "decision": 3,
+   "diamond": 13,
+   "didn": 6,
+   "doesn": 3,
+   "dollar": 2,
+   "dominate": 3,
+   "donna": 1,
+   "earn": 1,
+   "easter": 8,
+   "egg": 8,
+   "elder": 3,
+   "ella": 21,
+   "end": 6,
+   "entire": 2,
+   "epic": 1,
+   "era": 20,
+   "even": 3,
+   "ex": 12,
+   "expose": 10,
+   "extend": 1,
+   "eye": 2,
+   "face": 6,
+   "fair": 63,
+   "family": 3,
+   "fifth": 4,
+   "finn": 1,
+   "flower": 5,
+   "friendship": 7,
+   "full": 4,
+   "gaga": 1,
+   "game": 37,
+   "getting": 5,
+   "girl": 10,
+   "give": 2,
+   "glen": 2,
+   "global": 3,
+   "going": 8,
+   "good": 1,
+   "goransson": 2,
+   "grand": 5,
+   "guitar": 4,
+   "gushe": 2,
+   "hailee": 3,
+   "head": 2,
+   "heavy": 2,
+   "highlight": 1,
+   "hilariously": 1,
+   "hit": 34,
+   "hollywood": 9,
+   "home": 7,
+   "honor": 3,
+   "host": 3,
+   "hour": 2,
+   "hundred": 1,
+   "husband": 5,
+   "influence": 1,
+   "injury": 2,
+   "interaction": 2,
+   "internet": 2,
+   "jack": 1,
+   "jame": 3,
+   "jennifer": 7,
+   "jessica": 1,
+   "join": 3,
+   "joined": 1,
+   "joke": 7,
+   "karlie": 5,
+   "kelce": 82,
+   "kloss": 5,
+   "knew": 8,
+   "kylie": 5,
+   "lady": 1,
+   "lainey": 8,
+   "langley": 22,
+   "lawrence": 6,
+   "lee": 20,
+   "lineup": 1,
+   "list": 6,
+   "lively": 5,
+   "lose": 4,
+   "ludwig": 2,
+   "mamdani": 2,
+   "mastermind": 8,
+   "mean": 8,
+   "media": 6,
+   "megan": 8,
+   "message": 3,
+   "milestone": 5,
+   "misogyny": 1,
+   "misse": 1,
+   "mocked": 2,
+   "moment": 11,
+   "moroney": 8,
+   "much": 2,
+   "music": 17,
+   "named": 3,
+   "nfl": 4,
+   "nice": 2,
+   "niece": 5,
+   "note": 4,
+   "nyc": 5,
+   "once": 5,
+   "outsell": 1,
+   "owe": 2,
+   "owing": 1,
+   "paisley": 2,
+   "parent": 4,
+   "perform": 10,
+   "performance": 21,
+   "personal": 4,
+   "phalke": 4,
+   "piece": 24,
+   "pied": 6,
+   "plan": 5,
+   "plaque": 9,
+   "powell": 2,
+   "president": 2,
+   "profile": 6,
+   "question": 4,
+   "rampant": 1,
+   "rare": 2,
+   "react": 7,
+   "recalling": 1,
+   "record": 13,
+   "red": 13,
+   "reign": 3,
+   "resume": 1,
+   "resurface": 1,
+   "return": 24,
+   "reuniting": 1,
+   "rib": 1,
+   "rift": 2,
+   "rockin": 9,
+   "rumor": 2,
+   "score": 2,
+   "seem": 2,
+   "sending": 2,
+   "sent": 1,
+   "seven": 2,
+   "share": 10,
+   "showdown": 2,
+   "slam": 3,
+   "something": 1,
+   "song": 23,
+   "source": 4,
+   "speak": 5,
+   "speculation": 1,
+   "spot": 2,
+   "spotify": 7,
+   "stage": 7,
+   "steinfeld": 3,
+   "story": 8,
+   "streamed": 3,
+   "stunning": 2,
+   "supported": 2,
+   "surprise": 19,
+   "sweep": 7,
+   "sweet": 5,
+   "sweetest": 2,
+   "take": 9,
+   "tax": 11,
+   "teacher": 7,
+   "terre": 6,
+   "texa": 4,
+   "thank": 1,
+   "thanksgiving": 19,
+   "theft": 3,
+   "thousand": 1,
+   "throwback": 1,
+   "top": 16,
+   "touchdown": 8,
+   "tour": 22,
+   "travis": 81,
+   "treatment": 1,
+   "tree": 11,
+   "trump": 3,
+   "trying": 1,
+   "turn": 6,
+   "ugg": 9,
+   "vanity": 63,
+   "ve": 3,
+   "venue": 1,
+   "vi": 4,
+   "vs": 7,
+   "wait": 1,
+   "wedding": 32,
+   "weigh": 2,
+   "weird": 5,
+   "wife": 12,
+   "wilson": 9,
+   "win": 7,
+   "winner": 5,
+   "without": 4,
+   "wrapped": 6,
+   "wyatt": 5
+  }
+ },
+ "pairs": [
+  {
+   "class": "same-event",
+   "expectJoin": true,
+   "reason": "same event, joins: cma.looks",
+   "a": {
+    "title": "CMA Awards 2026 Red Carpet: Taylor Swift, Glen Powell, Jessica Chastain & More",
+    "publishedAt": "2026-11-19T00:34:00.000Z",
+    "host": "deadline.com"
+   },
+   "b": {
+    "title": "CMA Awards 2026 Live Updates: Taylor Swift Hits the Red Carpet Ahead of Her Performance and More",
+    "publishedAt": "2026-11-19T00:19:55.000Z",
+    "host": "people.com"
+   }
+  },
+  {
+   "class": "same-event",
+   "expectJoin": true,
+   "reason": "same event, joins: tg.pre",
+   "a": {
+    "title": "Will Taylor Swift be at the Chiefs vs Bills game? What we know about her attendance for the Thanksgiving game",
+    "publishedAt": "2026-11-26T14:17:01.000Z",
+    "host": "marca.com"
+   },
+   "b": {
+    "title": "Taylor Swift’s Thanksgiving Plans in Question Hours Before Chiefs-Bills Game",
+    "publishedAt": "2026-11-26T21:01:01.000Z",
+    "host": "yahoo.com"
+   }
+  },
+  {
+   "class": "same-event",
+   "expectJoin": true,
+   "reason": "same event, joins: spotify.wrapped",
+   "a": {
+    "title": "Spotify Wrapped 2026: Bad Bunny Top Global Artist For Record Fifth Year",
+    "publishedAt": "2026-12-02T13:26:55.000Z",
+    "host": "deadline.com"
+   },
+   "b": {
+    "title": "Spotify Wrapped 2026: Bad Bunny Dominates Once Again in a Throwback-Heavy Year",
+    "publishedAt": "2026-12-02T13:00:00.000Z",
+    "host": "hollywoodreporter.com"
+   }
+  },
+  {
+   "class": "same-event",
+   "expectJoin": true,
+   "reason": "same event, joins: cma.roundup",
+   "a": {
+    "title": "Ella Langley dominates CMA Awards with major wins as Taylor Swift makes stunning return to stage",
+    "publishedAt": "2026-11-19T02:16:34.000Z",
+    "host": "foxnews.com"
+   },
+   "b": {
+    "title": "CMA Awards 2026 Highlights: Ella Langley Sweeps with 6 Wins, Taylor Swift Performs and More",
+    "publishedAt": "2026-11-19T04:15:19.000Z",
+    "host": "people.com"
+   }
+  },
+  {
+   "class": "same-event",
+   "expectJoin": true,
+   "reason": "same event, joins: vf.piece",
+   "a": {
+    "title": "Vanity Fair Taylor Swift Profile ‘The Mastermind:’ Mean Girl Or Misogyny?",
+    "publishedAt": "2026-11-25T15:20:22.000Z",
+    "host": "forbes.com"
+   },
+   "b": {
+    "title": "You can’t be Taylor Swift without being a mean girl",
+    "publishedAt": "2026-11-25T17:47:00.000Z",
+    "host": "telegraph.co.uk"
+   }
+  },
+  {
+   "class": "same-event",
+   "expectJoin": true,
+   "reason": "same event, joins: chiefs1122.niece",
+   "a": {
+    "title": "Taylor Swift Celebrates Travis Kelce’s Milestone Touchdowns During Sweet Moment With Niece Wyatt Kelce",
+    "publishedAt": "2026-11-22T21:17:00.000Z",
+    "host": "eonline.com"
+   },
+   "b": {
+    "title": "Taylor Swift Shares the Sweetest Moment With Her Niece After Travis Kelce Scores Epic Touchdown",
+    "publishedAt": "2026-11-23T19:04:34.000Z",
+    "host": "billboard.com"
+   }
+  },
+  {
+   "class": "same-event",
+   "expectJoin": true,
+   "reason": "same event, joins: brendalee.plaque",
+   "a": {
+    "title": "Taylor Swift surprises Brenda Lee with Diamond award",
+    "publishedAt": "2026-11-23T17:51:00.000Z",
+    "host": "tennessean.com"
+   },
+   "b": {
+    "title": "Taylor Swift surprises Brenda Lee with honor for her hit ‘Rockin’ Around the Christmas Tree’",
+    "publishedAt": "2026-11-24T01:06:00.000Z",
+    "host": "ky3.com"
+   }
+  },
+  {
+   "class": "same-event",
+   "expectJoin": true,
+   "reason": "same event, joins: thr.interview",
+   "a": {
+    "title": "Taylor Swift Speaks Out About Her Wedding to Travis Kelce for the First Time, Slams ‘Weird’ AI Photos",
+    "publishedAt": "2026-12-02T15:16:54.000Z",
+    "host": "people.com"
+   },
+   "b": {
+    "title": "Taylor Swift speaks out against AI — and the internet?",
+    "publishedAt": "2026-12-02T19:30:00.000Z",
+    "host": "channel3000.com"
+   }
+  },
+  {
+   "class": "same-event",
+   "expectJoin": true,
+   "reason": "same event, joins: billboard.yearend",
+   "a": {
+    "title": "Taylor Swift Breaks Record as She’s Named Billboard’s Top Artist of the Year for 5th Time",
+    "publishedAt": "2026-11-30T17:46:59.000Z",
+    "host": "parade.com"
+   },
+   "b": {
+    "title": "Billboard 2026 Year-End Charts: Taylor Swift Tops Artists",
+    "publishedAt": "2026-12-01T14:18:50.000Z",
+    "host": "indieboulevard.com"
+   }
+  },
+  {
+   "class": "same-event",
+   "expectJoin": true,
+   "reason": "same event, joins: chiefs1122.attend",
+   "a": {
+    "title": "Taylor Swift joins family at Chiefs game to cheer on Travis Kelce",
+    "publishedAt": "2026-11-22T19:39:00.000Z",
+    "host": "usatoday.com"
+   },
+   "b": {
+    "title": "Taylor Swift Cheers on Travis Kelce at Chiefs Game With Kylie Kelce, Donna Kelce & Her Parents – See Photos!",
+    "publishedAt": "2026-11-22T21:24:58.000Z",
+    "host": "imdb.com"
+   }
+  },
+  {
+   "class": "same-event",
+   "expectJoin": true,
+   "reason": "same event, joins: cma.moroney",
+   "a": {
+    "title": "Megan Moroney Shares Sweet Note From Taylor Swift After Sending Her Flowers at CMA Awards 2026",
+    "publishedAt": "2026-11-22T03:47:58.000Z",
+    "host": "imdb.com"
+   },
+   "b": {
+    "title": "Megan Moroney Sent Taylor Swift Flowers at the CMA Awards, but What She Got in Return Was Even Better",
+    "publishedAt": "2026-11-22T16:22:41.000Z",
+    "host": "americansongwriter.com"
+   }
+  },
+  {
+   "class": "same-event",
+   "expectJoin": true,
+   "reason": "same event, joins: tax.w2",
+   "a": {
+    "title": "Taylor Swift, President Trump, among those getting bills from NYC pied-à-terre tax",
+    "publishedAt": "2026-12-01T15:00:18.000Z",
+    "host": "abc7ny.com"
+   },
+   "b": {
+    "title": "Trump, Taylor Swift among celebs owing hundreds of thousands of dollars thanks to Mamdani’s pied-a-terre tax",
+    "publishedAt": "2026-12-01T16:44:00.000Z",
+    "host": "nypost.com"
+   }
+  },
+  {
+   "class": "known-miss",
+   "expectJoin": false,
+   "reason": "same event, recall gap: cma.roundup",
+   "a": {
+    "title": "CMA Awards 2026 live updates: Taylor Swift performs ‘I Knew It, I Knew You’ as Ella Langley takes home Album of the Year",
+    "publishedAt": "2026-11-19T03:19:00.000Z",
+    "host": "yahoo.com"
+   },
+   "b": {
+    "title": "Taylor Swift makes CMA Awards return, Ella Langley's \"Choosin' Texas\" wins big",
+    "publishedAt": "2026-11-19T12:41:00.000Z",
+    "host": "cbsnews.com"
+   }
+  },
+  {
+   "class": "known-miss",
+   "expectJoin": false,
+   "reason": "same event, recall gap: cma.performance",
+   "a": {
+    "title": "Taylor Swift returns to the CMA Awards",
+    "publishedAt": "2026-11-19T09:17:00.000Z",
+    "host": "cnn.com"
+   },
+   "b": {
+    "title": "All the Easter Eggs in Taylor Swift’s 2026 CMA Awards Performance",
+    "publishedAt": "2026-11-19T12:33:00.000Z",
+    "host": "holler.country"
+   }
+  },
+  {
+   "class": "known-miss",
+   "expectJoin": false,
+   "reason": "same event, recall gap: vf.piece",
+   "a": {
+    "title": "Vanity Fair’s Taylor Swift Exposé Mocked for Calling Out Singer’s Ugg Collection: 'Hilariously Bad'",
+    "publishedAt": "2026-11-24T00:02:02.000Z",
+    "host": "thewrap.com"
+   },
+   "b": {
+    "title": "Taylor Swift: What Was Vanity Fair Trying to Expose?",
+    "publishedAt": "2026-11-25T18:22:39.000Z",
+    "host": "miscelana.com"
+   }
+  },
+  {
+   "class": "known-miss",
+   "expectJoin": false,
+   "reason": "same event, recall gap: vf.teachers",
+   "a": {
+    "title": "Taylor Swift’s ex-teacher says Vanity Fair comments were out of context",
+    "publishedAt": "2026-11-25T14:16:44.000Z",
+    "host": "news.google.com"
+   },
+   "b": {
+    "title": "Taylor Swift’s Guitar Teacher Makes Bombshell Claim About Vanity Fair Story",
+    "publishedAt": "2026-11-27T15:35:26.000Z",
+    "host": "yahoo.com"
+   }
+  },
+  {
+   "class": "known-miss",
+   "expectJoin": false,
+   "reason": "same event, recall gap: brendalee.plaque",
+   "a": {
+    "title": "Taylor Swift Gives Brenda Lee a Diamond Plaque for ‘Rockin’ Around the Christmas Tree’",
+    "publishedAt": "2026-11-25T20:07:56.000Z",
+    "host": "backstagecountry.com"
+   },
+   "b": {
+    "title": "Taylor Swift Surprises Brenda Lee as Christmas Hit Earns New Milestone",
+    "publishedAt": "2026-11-27T21:05:13.000Z",
+    "host": "williamsonsource.com"
+   }
+  },
+  {
+   "class": "known-miss",
+   "expectJoin": false,
+   "reason": "same event, recall gap: billboard.yearend",
+   "a": {
+    "title": "Taylor Swift and BTS Add Billboard Year-End Crowns to Their Resumes",
+    "publishedAt": "2026-11-30T18:45:18.000Z",
+    "host": "ratingsgamemusic.com"
+   },
+   "b": {
+    "title": "Taylor Swift Extends Her Billboard Reign With a Record Fifth Crown",
+    "publishedAt": "2026-12-01T19:41:10.000Z",
+    "host": "mix93.com"
+   }
+  },
+  {
+   "class": "hard-negative",
+   "expectJoin": false,
+   "reason": "different events, never join: solo vs vf.piece",
+   "a": {
+    "title": "Opinion | Taylor Swift Was Nice to Me",
+    "publishedAt": "2026-11-23T11:17:00.000Z",
+    "host": "wsj.com"
+   },
+   "b": {
+    "title": "Now’s a Good Time to Say Something Nice About Taylor Swift",
+    "publishedAt": "2026-11-25T20:09:31.000Z",
+    "host": "vulture.com"
+   }
+  },
+  {
+   "class": "hard-negative",
+   "expectJoin": false,
+   "reason": "different events, never join: gta.report vs solo",
+   "a": {
+    "title": "Grand Theft Auto VI could outsell Taylor Swift’s entire Eras Tour in its first week, report says",
+    "publishedAt": "2026-11-19T20:28:00.000Z",
+    "host": "kptv.com"
+   },
+   "b": {
+    "title": "Some Taylor Swift Songs That Should’ve Been in Grand Theft Auto 6",
+    "publishedAt": "2026-11-21T21:55:18.000Z",
+    "host": "vulture.com"
+   }
+  },
+  {
+   "class": "hard-negative",
+   "expectJoin": false,
+   "reason": "different events, never join: vf.kelce vs tg.pre",
+   "a": {
+    "title": "Travis Kelce Reacts to Taylor Swift Hit Piece Before Chiefs-Bills Showdown",
+    "publishedAt": "2026-11-24T23:00:18.000Z",
+    "host": "yahoo.com"
+   },
+   "b": {
+    "title": "Taylor Swift News Resurfaces Before Chiefs-Bills Thanksgiving Showdown",
+    "publishedAt": "2026-11-27T03:52:00.000Z",
+    "host": "sports.yahoo.com"
+   }
+  },
+  {
+   "class": "precision-gap",
+   "expectJoin": true,
+   "reason": "different events, pair test joins: kelcepod.firstgame vs chiefs1122.pre",
+   "a": {
+    "title": "Travis Kelce Gushes Recalling Taylor Swift's First Chiefs Game",
+    "publishedAt": "2026-11-20T18:15:00.000Z",
+    "host": "si.com"
+   },
+   "b": {
+    "title": "Is Taylor Swift Going to Travis Kelce’s Chiefs Game Today?",
+    "publishedAt": "2026-11-22T17:04:58.000Z",
+    "host": "imdb.com"
+   }
+  },
+  {
+   "class": "hard-negative",
+   "expectJoin": false,
+   "reason": "different events, never join: tg.pre vs solo",
+   "a": {
+    "title": "Hailee Steinfeld Makes Rare Taylor Swift Comment Before Chiefs-Bills Game",
+    "publishedAt": "2026-11-24T08:47:05.000Z",
+    "host": "yahoo.com"
+   },
+   "b": {
+    "title": "Why Hailee Steinfeld Doesn’t Get The Taylor Swift Treatment At NFL Games",
+    "publishedAt": "2026-11-27T00:00:00.000Z",
+    "host": "sheknows.com"
+   }
+  },
+  {
+   "class": "precision-gap",
+   "expectJoin": true,
+   "reason": "different events, pair test joins: billboard.yearend vs spotify.wrapped",
+   "a": {
+    "title": "Taylor Swift Is the Top Artist of 2026",
+    "publishedAt": "2026-11-30T15:28:37.000Z",
+    "host": "billboard.com"
+   },
+   "b": {
+    "title": "Spotify Wrapped reveals most-streamed artists of 2026 – and Taylor Swift misses out on top spot",
+    "publishedAt": "2026-12-02T13:55:00.000Z",
+    "host": "independent.co.uk"
+   }
+  },
+  {
+   "class": "precision-gap",
+   "expectJoin": true,
+   "reason": "different events, pair test joins: blake.rift vs vf.blake",
+   "a": {
+    "title": "Blake Lively Eyes Lady Gaga Friendship After Taylor Swift Rift — Report",
+    "publishedAt": "2026-12-01T14:33:50.000Z",
+    "host": "yahoo.com"
+   },
+   "b": {
+    "title": "Vanity Fair Eyes Blake Lively After Taylor Swift Chaos — Source",
+    "publishedAt": "2026-12-02T14:08:07.000Z",
+    "host": "yahoo.com"
+   }
+  },
+  {
+   "class": "hard-negative",
+   "expectJoin": false,
+   "reason": "different events, never join: tour2028.report vs thr.interview",
+   "a": {
+    "title": "Wait, Is Taylor Swift Actually Going on Tour in 2028? What You Need to Know About the Rumors",
+    "publishedAt": "2026-12-02T13:31:00.000Z",
+    "host": "cosmopolitan.com"
+   },
+   "b": {
+    "title": "Taylor Swift finally addresses tour rumors amid rampant speculation about 2028 concert lineup",
+    "publishedAt": "2026-12-02T14:30:00.000Z",
+    "host": "pagesix.com"
+   }
+  },
+  {
+   "class": "hard-negative",
+   "expectJoin": false,
+   "reason": "different events, never join: kelce.injury vs tg.pre",
+   "a": {
+    "title": "Travis Kelce’s Personal Decision With Wife Taylor Swift Amid Chiefs Star’s Injury Turns Heads",
+    "publishedAt": "2026-11-19T19:30:05.000Z",
+    "host": "sports.yahoo.com"
+   },
+   "b": {
+    "title": "Will Taylor Swift Attend Chiefs-Bills Thanksgiving Game? Travis Kelce’s Wife Faces Decision",
+    "publishedAt": "2026-11-22T16:55:59.000Z",
+    "host": "sports.yahoo.com"
+   }
+  },
+  {
+   "class": "hard-negative",
+   "expectJoin": false,
+   "reason": "different events, never join: cma.kelce vs chiefs1122.attend",
+   "a": {
+    "title": "How Travis Kelce supported Taylor Swift’s CMA Awards return",
+    "publishedAt": "2026-11-21T21:23:26.000Z",
+    "host": "yahoo.com"
+   },
+   "b": {
+    "title": "Taylor Swift Cheers on Husband Travis Kelce’s Chiefs Game Days After 2026 CMAs Return",
+    "publishedAt": "2026-11-22T19:02:03.000Z",
+    "host": "usmagazine.com"
+   }
+  },
+  {
+   "class": "hard-negative",
+   "expectJoin": false,
+   "reason": "different events, never join: chiefs1122.pre vs tg.pre",
+   "a": {
+    "title": "Is Taylor Swift at Chiefs-Cardinals game today? Latest on Travis Kelce’s wife’s attendance",
+    "publishedAt": "2026-11-22T18:29:25.000Z",
+    "host": "yahoo.com"
+   },
+   "b": {
+    "title": "Will Taylor Swift Attend Chiefs-Bills Thanksgiving Game? Travis Kelce’s Wife Faces Decision",
+    "publishedAt": "2026-11-22T16:55:59.000Z",
+    "host": "sports.yahoo.com"
+   }
+  },
+  {
+   "class": "hard-negative",
+   "expectJoin": false,
+   "reason": "different events, never join: kelcepod.firstgame vs chiefs1122.attend",
+   "a": {
+    "title": "Travis Kelce Gushes Recalling Taylor Swift's First Chiefs Game",
+    "publishedAt": "2026-11-20T18:15:00.000Z",
+    "host": "si.com"
+   },
+   "b": {
+    "title": "Taylor Swift and Travis Kelce: Seven photos from Chiefs-Cardinals game",
+    "publishedAt": "2026-11-23T15:24:49.000Z",
+    "host": "kansascity.com"
+   }
+  },
+  {
+   "class": "hard-negative",
+   "expectJoin": false,
+   "reason": "different events, never join: hmma.win vs phalke.list",
+   "a": {
+    "title": "Taylor Swift & Jack Antonoff, Ludwig Göransson Win at 2026 Hollywood Music in Media Awards: Full Winners List",
+    "publishedAt": "2026-11-19T06:01:39.000Z",
+    "host": "billboard.com"
+   },
+   "b": {
+    "title": "Taylor Swift to James Cameron: Full list of Dadasaheb Phalke Awards 2026 winners",
+    "publishedAt": "2026-11-20T17:25:05.000Z",
+    "host": "indiatoday.in"
+   }
+  },
+  {
+   "class": "hard-negative",
+   "expectJoin": false,
+   "reason": "different events, never join: solo vs tax.w1",
+   "a": {
+    "title": "Do fans have too much influence?",
+    "publishedAt": "2026-11-19T17:00:00.000Z",
+    "host": "bbc.co.uk"
+   },
+   "b": {
+    "title": "How much Taylor Swift owes in pied-à-terre tax",
+    "publishedAt": "2026-11-21T11:00:01.000Z",
+    "host": "yahoo.com"
+   }
+  },
+  {
+   "class": "current-false-join",
+   "expectJoin": false,
+   "reason": "current rule false join: cma.hostjoke vs kelce.injury",
+   "a": {
+    "title": "Lainey Wilson, Brad Paisley rib Taylor Swift, Travis Kelce’s wedding venue at CMAs",
+    "publishedAt": "2026-11-19T13:21:59.000Z",
+    "host": "yahoo.com"
+   },
+   "b": {
+    "title": "Travis Kelce’s Personal Decision With Wife Taylor Swift Amid Chiefs Star’s Injury Turns Heads",
+    "publishedAt": "2026-11-19T19:30:05.000Z",
+    "host": "sports.yahoo.com"
+   }
+  },
+  {
+   "class": "current-false-join",
+   "expectJoin": false,
+   "reason": "current rule false join: kelce.injury vs cma.hostjoke",
+   "a": {
+    "title": "Travis Kelce’s Personal Decision With Wife Taylor Swift Amid Chiefs Star’s Injury Turns Heads",
+    "publishedAt": "2026-11-19T19:30:05.000Z",
+    "host": "sports.yahoo.com"
+   },
+   "b": {
+    "title": "Taylor Swift loses it at CMA hosts’ joke about her wedding to Travis Kelce",
+    "publishedAt": "2026-11-19T12:22:00.000Z",
+    "host": "the-independent.com"
+   }
+  },
+  {
+   "class": "current-false-join",
+   "expectJoin": false,
+   "reason": "current rule false join: kelce.injury vs cma.kelce",
+   "a": {
+    "title": "Travis Kelce’s Personal Decision With Wife Taylor Swift Amid Chiefs Star’s Injury Turns Heads",
+    "publishedAt": "2026-11-19T19:30:05.000Z",
+    "host": "sports.yahoo.com"
+   },
+   "b": {
+    "title": "Travis Kelce Shares Message to Taylor Swift Before CMA Awards",
+    "publishedAt": "2026-11-19T01:52:22.000Z",
+    "host": "sports.yahoo.com"
+   }
+  },
+  {
+   "class": "current-false-join",
+   "expectJoin": false,
+   "reason": "current rule false join: jlaw.karlie vs chiefs1122.attend",
+   "a": {
+    "title": "Jennifer Lawrence Weighs in on Taylor Swift Reuniting With Karlie Kloss at Chiefs Game: ‘It Just Seems Like Elder Abuse to Me",
+    "publishedAt": "2026-11-22T02:33:00.000Z",
+    "host": "ca.style.yahoo.com"
+   },
+   "b": {
+    "title": "Taylor Swift Joined by Her Parents, Kylie Kelce and Baby Finn to Cheer on Husband Travis Kelce at Chiefs Game",
+    "publishedAt": "2026-11-22T19:18:31.000Z",
+    "host": "nz.news.yahoo.com"
+   }
+  },
+  {
+   "class": "current-false-join",
+   "expectJoin": false,
+   "reason": "current rule false join: chiefs1122.niece vs tg.pre",
+   "a": {
+    "title": "‘The sweetest interaction’: Taylor Swift celebrates Travis Kelce touchdown with niece in adorable video",
+    "publishedAt": "2026-11-22T20:40:58.000Z",
+    "host": "sports.yahoo.com"
+   },
+   "b": {
+    "title": "Will Taylor Swift Attend Chiefs-Bills Thanksgiving Game? Travis Kelce’s Wife Faces Decision",
+    "publishedAt": "2026-11-22T16:55:59.000Z",
+    "host": "sports.yahoo.com"
+   }
+  },
+  {
+   "class": "current-false-join",
+   "expectJoin": false,
+   "reason": "current rule false join: chiefs1122.attend vs tg.pre",
+   "a": {
+    "title": "Taylor Swift joins family at Chiefs game to cheer on Travis Kelce",
+    "publishedAt": "2026-11-22T19:39:00.000Z",
+    "host": "usatoday.com"
+   },
+   "b": {
+    "title": "Will Taylor Swift Attend Chiefs-Bills Thanksgiving Game? Travis Kelce’s Wife Faces Decision",
+    "publishedAt": "2026-11-22T16:55:59.000Z",
+    "host": "sports.yahoo.com"
+   }
+  },
+  {
+   "class": "current-false-join",
+   "expectJoin": false,
+   "reason": "current rule false join: chiefs1122.pre vs tg.pre",
+   "a": {
+    "title": "Is Taylor Swift Going to Travis Kelce’s Chiefs Game Today?",
+    "publishedAt": "2026-11-22T17:04:58.000Z",
+    "host": "imdb.com"
+   },
+   "b": {
+    "title": "Will Taylor Swift Attend Chiefs-Bills Thanksgiving Game? Travis Kelce’s Wife Faces Decision",
+    "publishedAt": "2026-11-22T16:55:59.000Z",
+    "host": "sports.yahoo.com"
+   }
+  },
+  {
+   "class": "current-false-join",
+   "expectJoin": false,
+   "reason": "current rule false join: tg.pre vs chiefs1122.attend",
+   "a": {
+    "title": "Will Taylor Swift Attend Chiefs-Bills Thanksgiving Game? Travis Kelce’s Wife Faces Decision",
+    "publishedAt": "2026-11-22T16:55:59.000Z",
+    "host": "sports.yahoo.com"
+   },
+   "b": {
+    "title": "Taylor Swift Is at Travis Kelce’s Chiefs-Cardinals Game—and Didn’t Come Alone",
+    "publishedAt": "2026-11-22T19:05:00.000Z",
+    "host": "elle.com"
+   }
+  }
+ ]
+}
