@@ -14,6 +14,25 @@ import { fingerprintsMatch } from './image-fingerprint.mjs';
 const campaignOf = (item) => (typeof item?.campaign === 'string' && item.campaign.trim() ? item.campaign.trim() : null);
 
 /**
+ * Is `mediaPath` the same picture as an image already posted? `{ match, unreadable }`
+ * — `match` is the earlier ledger entry (null when none), `unreadable` is true when the
+ * path could not be fingerprinted (no sharp, or bytes that will not decode).
+ *
+ * The offer-side half of #5990: `check-drafts` asks this of a DRAFT's media at merge
+ * time, and `prepare-draft-inputs.mjs` asks it of a library photo BEFORE offering it,
+ * so Tree is never handed a photo the checker will then reject. No campaign/own-post
+ * exemption applies here: a library photo being offered has no post of its own, so the
+ * strictest reading is the right one. A path match still works without a fingerprint
+ * (the library's padded variants are linked by path, not pixels), which is why
+ * `unreadable` is reported separately rather than folded into `match`.
+ */
+export async function samePicturePostedAs(mediaPath, { ledger, library = [], fingerprintOf, now = new Date() }) {
+  const fp = await fingerprintOf(mediaPath);
+  const match = findLedgerMatch(fp, ledger, { paths: samePhotoPaths(mediaPath, library), now });
+  return { match: match ?? null, unreadable: !fp };
+}
+
+/**
  * `{ findings, unreadable }` for `item` (queue file name `file`).
  * `ledger`: posted-image entries; `queue`: `{ file, data }[]` (all queued items);
  * `fingerprintOf(mediaPath)`: async, fingerprint or null; `library`: photo-library `photos`.
