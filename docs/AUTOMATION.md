@@ -19,7 +19,7 @@ picking a winner.
   schedules. The old Claude desk-routine fleet has **0 enabled triggers** as
   of 2026-09-06; its work is retired or superseded by Actions callers such as
   the four quality-and-integrity workflows listed below.
-- **Manual-only: 11 workflows**, `workflow_dispatch` and nothing else, badged
+- **Manual-only: 12 workflows**, `workflow_dispatch` and nothing else, badged
   **MANUAL** below. They never fire by themselves and are **not** counted as
   scheduled routines; most sit behind a typed confirmation because they spend
   money, call a vision model, or delete something live. Indexed anyway,
@@ -71,7 +71,7 @@ Instant per-tier stops: repo variable `SOCIAL_FREEZE` halts all posting;
 
 ---
 
-## Tier 1 — GitHub Actions (30 automatic + 11 manual)
+## Tier 1 — GitHub Actions (30 automatic + 12 manual)
 
 Cadences are UTC. "LLM" = does this workflow itself call a model. Minute
 offsets are deliberately non-`:00`/`:30` — see `watchdog.yml`'s header on this
@@ -188,13 +188,14 @@ intentional cap overage.
 | [`merch-awin-directory-shortlist.yml`](../.github/workflows/merch-awin-directory-shortlist.yml) | E0 join | **MANUAL** + typed confirmation | no | artifacts only |
 | [`merch-awin-directory-recommendations.yml`](../.github/workflows/merch-awin-directory-recommendations.yml) | E0 join | **MANUAL** + typed confirmation | no | artifacts only |
 
-### Database operations (2 automatic + 1 manual)
+### Database operations (2 automatic + 2 manual)
 
 | Workflow | Trigger | Mutates production |
 |---|---|---|
 | [`db-migrate.yml`](../.github/workflows/db-migrate.yml) | dispatch + push to `main` touching `supabase/migrations/**` | **yes** — applies migrations, then re-runs to prove idempotency |
 | [`db-seed.yml`](../.github/workflows/db-seed.yml) | **MANUAL** — `target` from a fixed allowlist | **yes** — operator-triggered seeds |
 | [`db-connectivity-check.yml`](../.github/workflows/db-connectivity-check.yml) | dispatch + PR touching itself | no — `SELECT 1` |
+| [`inspect-news-stories.yml`](../.github/workflows/inspect-news-stories.yml) | **MANUAL** — `days` (1-30, default 14), `main` only | no — SELECT-only dump of the last N days of `news_story`, `news_story_source`, `news_raw_item` and `current_item` as one JSON document between `===NEWS-STORIES-JSON-BEGIN===`/`END` markers in the job log and the 3-day `news-stories` artifact (issue #7328) |
 
 ### Retraction operations (1 manual)
 
@@ -202,6 +203,7 @@ intentional cap overage.
 |---|---|---|---|
 | [`tidewatch-retract.yml`](../.github/workflows/tidewatch-retract.yml) | **MANUAL** — story id, plan by default | apply hides the story card, kills its pending events, and records the decision | apply requires `RETRACT-<story_id>`; correction targets come only from instant deliveries and enqueue is separately default-off behind owner-only `TIDEWATCH_CORRECTIONS_LIVE` |
 | [`correct-current-item.yml`](../.github/workflows/correct-current-item.yml) | **MANUAL** — item id + new headline, plan by default | apply snapshots the old copy (`manual_correction`), updates `current_item.headline` and the mirrored `knowledge_doc` title | main only; headline must pass the redline screen and the 140-character cap; inputs reach the script only through `env:` |
+| [`correct-current-item.yml`](../.github/workflows/correct-current-item.yml) with `video_pairs` | **MANUAL** — up to 25 `itemId:videoId` pairs (comma or newline separated), dry run unless `apply_video` is true; leave `id` and `headline` empty | apply writes only `embed`, a credit in `sources` and `updated_at` on each accepted live item (`scripts/news/attach-live-video.mjs`) | main only; each pair must pass the embed pass's rules (live item without an embed, video not curated, not on another live item, `resolveYouTubeEmbed`); a refused pair never stops the rest and is not a failure; undo with `update current_item set embed = null where id = '<id>'` (decisions 2026-12-02) |
 | [`heal-source-labels.yml`](../.github/workflows/heal-source-labels.yml) | **MANUAL** — one-off, plan by default | apply renames source credits that name the aggregator ("Google News", `unknown`, empty) to the publisher re-derived from the stored raw item, in `current_item.sources`, the mirrored `knowledge_doc` and `news_story_source` | main only; names only — never deletes a row, never changes a url or tier; a credit with no derivable publisher is reported and left alone; a row that changed since it was read, or a rename onto a name the story already has, is logged and skipped; the run log lists every written credit old -> new and the step summary carries the counts |
 
 ### Security and standing reminders (3)

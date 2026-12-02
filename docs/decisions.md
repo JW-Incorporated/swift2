@@ -7,6 +7,15 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — A supervised path attaches a checked official video to an existing live item
+
+**Decision (reversible).** The `correct-current-item` workflow (main only, dispatch only) takes a `video_pairs` input: up to 25 `itemId:videoId` pairs, with `apply_video` false by default (a dry run that writes nothing). It runs `scripts/news/attach-live-video.mjs`; the headline correction is unchanged. This is for backfilling the live items the embed pass will not reach (#7320).
+- **Rules enforced, by calling the embed pass's own code.** The item must be a live item by `liveItems` (redline ok, not retracted, promoted or merged, unexpired) and have no embed; the video must not be in the curated seed (`readCuratedVideoIds`) and must not be on another live item; it must pass `resolveYouTubeEmbed` (allowlisted channel and oEmbed, no second verifier). A pair that fails any rule is refused with a reason and the other pairs still run; a refusal is not a job failure. Bad ids, more than 25 pairs, or a database or network error fail the job before or at the point of error.
+- **What it may write.** Only `embed`, a credit appended to `sources` when the video is not already credited, and `updated_at`, through `attachVerifiedEmbed` (shared with the pass, guarded on `id`, `embed is null`, `retracted_at is null`). It cannot publish, un-hold, re-rank or edit anything else, and never writes `news_story`.
+- **Reversal.** `update current_item set embed = null where id = '<id>'` for the item (the log lists every item id, video id and channel); the credit it added to `sources` is harmless and can be removed by hand.
+
+---
+
 ## 2026-12-02 — Live items gain a late official video; the curated lane owns a video once it is curated
 
 **Decision (reversible).** The news worker runs an embed pass at the end of every cycle (`apps/worker/src/extract/embed-pass.ts`, #7320). The lane rule is the one set in the build brief for #7320; the slice 6 entry below had left it open as an owner call.
