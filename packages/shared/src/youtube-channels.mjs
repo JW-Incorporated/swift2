@@ -1,6 +1,9 @@
 // Curated YouTube channel list shared by appearance discovery (scripts/appearance-discovery/channels.mjs,
 // which documents the verification and relevance rules) and the news worker's embed allowlist
 // (apps/worker/src/extract/youtube-embed.ts). Plain .mjs so plain node can import it.
+// The worker also polls most of these as ingest sources, but only the channels a migration
+// seeds into news_source (supabase/migrations/20261202010000_news_sources_video_channels.sql,
+// each with its tier). Adding a channel here does not make it a worker source.
 
 export const CHANNELS = [
   {

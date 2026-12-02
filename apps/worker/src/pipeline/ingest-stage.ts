@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { dropCuratedVideos } from '../sources/curated-videos';
 import { getAdapter } from '../sources/registry';
 import { filterRelevantItems } from '../sources/relevance';
 import { resolveGoogleNewsItem } from '../sources/resolve-google-news';
@@ -142,7 +143,7 @@ export async function runIngestStage(
       continue;
     }
     try {
-      const relevant = filterRelevantItems(source.config ?? {}, fetched);
+      const relevant = dropCuratedVideos(filterRelevantItems(source.config ?? {}, fetched));
       if (relevant.length > 0) {
         const items = source.source_type === 'google_news' && !options.primary
           ? await Promise.all(relevant.map((item) => resolveGoogleNewsItem(item)))
