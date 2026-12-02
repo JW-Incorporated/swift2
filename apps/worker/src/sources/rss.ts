@@ -8,6 +8,7 @@
 
 import Parser from 'rss-parser';
 import type { NormalizedNewsItem } from '@swift2/shared/news';
+import { decodeUrlEntities } from '@swift2/shared';
 import {
   isFeedOutageError,
   retryOptionsFor,
@@ -100,7 +101,7 @@ export const rssAdapter: SourceAdapter = {
         snippet: (item.contentSnippet ?? item.summary ?? item.content ?? '').slice(0, 2000),
         author: item.creator ?? item.author,
         publishedAt: item.isoDate,
-        imageUrl: item.enclosure?.url,
+        imageUrl: item.enclosure?.url ? decodeUrlEntities(item.enclosure.url) : undefined,
         ...readPublisher(item.source),
       }))
       .filter((i) => i.externalId && i.url && i.title);

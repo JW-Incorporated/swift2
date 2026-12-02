@@ -25,6 +25,7 @@ import type {
   Technique,
   TechniqueReliability,
 } from '@swift2/shared';
+import { decodeUrlEntities, outletLabel } from '@swift2/shared';
 
 const asStringArray = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [];
@@ -38,7 +39,8 @@ function asKnowledgeSources(value: unknown): KnowledgeSource[] {
       url: String(s['url'] ?? ''),
       tier: (s['tier'] as SourceTier) ?? 'unverified',
     }))
-    .filter((s) => s.url !== '');
+    .filter((s) => s.url !== '')
+    .map((s) => ({ ...s, name: outletLabel(s) }));
 }
 
 function asCurrentEmbed(value: unknown): CurrentItemEmbed | undefined {
@@ -106,7 +108,7 @@ export function mapCurrentItem(row: CurrentItemRow): CurrentItem {
     sourceTier: row.source_tier as SourceTier,
     sources: asKnowledgeSources(row.sources),
     ...(row.location_level ? { locationLevel: row.location_level as LocationLevel } : {}),
-    ...(row.image_url ? { imageUrl: row.image_url } : {}),
+    ...(row.image_url ? { imageUrl: decodeUrlEntities(row.image_url) } : {}),
     ...(asCurrentEmbed(row.embed) ? { embed: asCurrentEmbed(row.embed) } : {}),
     ...(row.media_kind === 'video' || row.media_kind === 'image' || row.media_kind === 'text'
       ? { mediaKind: row.media_kind }
@@ -239,7 +241,7 @@ export function mapLiveTheory(row: LiveTheoryRow): LiveTheory {
       ? { stance: row.stance }
       : {}),
     ...(row.persistent ? { persistent: true } : {}),
-    ...(row.image_url ? { imageUrl: row.image_url } : {}),
+    ...(row.image_url ? { imageUrl: decodeUrlEntities(row.image_url) } : {}),
   };
 }
 

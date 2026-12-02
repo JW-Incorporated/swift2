@@ -24,7 +24,7 @@
 // write-knowledge.ts stores that as a null `image_url`; Card 3 is what turns
 // "no image" into a publish-gate hold, not this module.
 
-import { extractYouTubeId, isAllowlistedImageHost } from '@swift2/shared';
+import { decodeUrlEntities, extractYouTubeId, isAllowlistedImageHost } from '@swift2/shared';
 import { PHOTO_HOST_LEGACY, hostOf } from '../../../../scripts/lib/photo-host-gate.mjs';
 import { runStats } from '../run-stats';
 import type { ClusterSource } from './write-knowledge';
@@ -49,7 +49,7 @@ function metaContent(html: string, names: readonly string[]): string | null {
     const key = /\b(?:property|name)\s*=\s*["']([^"']+)["']/i.exec(tag)?.[1]?.toLowerCase();
     if (!key || !names.includes(key)) continue;
     const content = /\bcontent\s*=\s*["']([^"']*)["']/i.exec(tag)?.[1];
-    if (content) return content.replace(/&amp;/g, '&').trim();
+    if (content) return decodeUrlEntities(content).trim();
   }
   return null;
 }

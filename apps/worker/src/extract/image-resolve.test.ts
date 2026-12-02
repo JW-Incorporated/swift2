@@ -59,6 +59,13 @@ describe('extractPageImage', () => {
     );
   });
 
+  it('decodes the numeric &#038; ampersand WordPress/PMC pages emit', () => {
+    const html = '<meta property="og:image" content="https://variety.com/i.jpg?w=1000&#038;h=563&#038;crop=1">';
+    expect(extractPageImage(html, 'https://variety.com/a1')).toBe(
+      'https://variety.com/i.jpg?w=1000&h=563&crop=1',
+    );
+  });
+
   it('returns null when neither tag exists', () => {
     expect(extractPageImage('<meta property="og:title" content="X">', 'https://news.example.com/a1')).toBeNull();
   });
