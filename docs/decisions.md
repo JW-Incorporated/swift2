@@ -7,6 +7,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — Social photo alt text must describe the picture; `validate:social` fails a title in its place
+
+**Decision (Claude, reversible):** (1) A library photo's `alt` (`social/photo-library.json`) is what Instagram, X and Facebook read aloud, and a draft must copy it exactly, so `validate:social` now fails any shippable entry whose alt is a title rather than a description: the source file's name, a counter ending, under 40 characters, an importer placeholder round a headline / Reddit post title / file title / site item title, a pasted multi-line or 200-character-cut page description, or one caption shared by different photographs (`scripts/social/lib/alt-text-quality.mjs`). (2) The shrink-only `TITLE_ALT_LEGACY` list (`lib/alt-text-ratchet.mjs`) holds what is left: one photo bound by a queued, approved item. (3) `concert-photo-sourcing.yml` drops such candidates before its 300 cap and warns with the count, so its bot PR stays green.
+
+**Why:** the importers never see the image, so 298 of 425 shippable photos carried a title as alt and the next twelve picks would have posted `IMG_0701_edited`-style text. All but the queued one were rewritten from the real bytes on 2026-12-02.
+
+**Cost accepted:** press, Openverse and Reddit candidates carry placeholder alts by construction, so the sourcing run stops importing them (and any Wikimedia file whose page description is a title) until a description is written. 355 never-used shippable photos are in the library today.
+
+**Alternatives:** let them in and keep them out of the pool until described (needs a pool change and still leaves undescribed entries piling up); have the import-time vision QC write the description (a new LLM output per photo — needs its own cost model before it ships). Either can replace (3) later without touching (1).
+
+**Not checked:** official-video stills, which the pool never offers (#7111). Making them shippable makes them fail the gate.
+
+---
+
 ## 2026-12-02 — News worker: one established-outlet list, mainstream desks added, floor holds logged and re-opened (editorial bar unchanged)
 
 **Decision (Claude, reversible):** (1) The worker's outlet tiers (`OUTLET_TIER_MAP`) now carry every domain the repo already called established (`ESTABLISHED_DOMAINS` is derived from the map, one list): forbes, nbcnews, cbsnews, today, apnews, reuters, usatoday, snopes. (2) Added as established: abcnews.go.com, abcnews.com, bostonglobe.com, boston.com, washingtonpost.com, pollstar.com, cnn.com — mainstream news desks and the touring trade paper that were being treated as unverified. (3) Each tier-floor hold, significance hold and LLM skip now logs one line (reason, story id, tiers, hosts, headline). (4) A story held by the tier floor (extracted, no `current_item` row) is re-extracted once when its sources newly clear the floor (established/official source, or two distinct hosts), only with `NEWS_WRITER_V2=on`.

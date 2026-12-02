@@ -25,6 +25,7 @@ import { approvalStatus } from './lib/queue.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { parseLessons } from './lib/lessons.mjs';
 import { validatePhotoEntry } from './lib/photo-library.mjs';
+import { altTextFindings } from './lib/alt-text-ratchet.mjs';
 import { readLedger, validateLedgerEntries } from './lib/image-ledger.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -178,7 +179,7 @@ async function main() {
     }
   }
 
-  const libraryFindings = validatePhotoLibrary(photoLibrary);
+  const libraryFindings = [...validatePhotoLibrary(photoLibrary), ...altTextFindings(photoLibrary)];
   if (libraryFindings.length) {
     console.error('\nFAIL social/photo-library.json');
     for (const finding of libraryFindings) console.error(`  - ${finding}`);
