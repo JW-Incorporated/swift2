@@ -1506,6 +1506,12 @@ export default {
       snippet: 'A strapless white Schiaparelli gown with a thigh-high slit — and a choker shaped like a clock face set to midnight.',
       sourceUrl: 'https://wwd.com/pop-culture/celebrity-news/taylor-swift-schiaparelli-dress-2024-grammys-1236164497/',
       thumbnailUrl: 'https://www.hollywoodreporter.com/wp-content/uploads/2024/02/GettyImages-1986392520-EMBED-2024.jpg?w=408',
+      // Video backfill 2026-12-02: the official upload on GRAMMYS's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: '3rU71idaTZk',
+        title: 'TAYLOR SWIFT | Fashion Cam | 2024 GRAMMYs',
+      },
       moment: {
         context:
           'Schiaparelli\'s Daniel Roseberry adapted the design for her from the house\'s fall 2023 ready-to-wear, and stylist Joseph Cassell finished it with black opera-length gloves — but the choker was the story: a Lorraine Schwartz piece holding over 300 carats of black and white diamonds around a vintage watch, its hands set to midnight for the album she was nominated for.\n\nShe played it up on the red carpet, asking publicist Tree Paine, "Do you need to set my watch?" ("Nope, it\'s already perfect. Midnight.") The black-and-white palette had fans betting on a reputation (Taylor\'s Version) announcement that night; the actual reveal turned out to be The Tortured Poets Department.',
@@ -1517,6 +1523,17 @@ export default {
           {
             outlet: 'The Hollywood Reporter',
             url: 'https://www.hollywoodreporter.com/lifestyle/style/taylor-swift-2024-grammys-dress-schiaparelli-1235815411/',
+          },
+          {
+            outlet: 'YouTube — GRAMMYS',
+            url: 'https://www.youtube.com/watch?v=3rU71idaTZk',
+            source_title: 'TAYLOR SWIFT | Fashion Cam | 2024 GRAMMYs',
+            publisher: 'GRAMMYS',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author GRAMMYS).",
           },
         ],
         photos: [
@@ -2322,6 +2339,12 @@ export default {
       sourceUrl: 'https://www.redcarpet-fashionawards.com/2023/02/06/taylor-swift-wore-roberto-cavalli-to-the-2023-grammy-awards/',
       thumbnailUrl:
         'https://www.redcarpet-fashionawards.com/wp-content/uploads/2023/02/Taylor-Swift-Wore-Roberto-Cavalli-To-The-2023-Grammy-Awards.jpeg',
+      // Video backfill 2026-12-02: the official upload on GRAMMYS's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'uN2F6gGL2w8',
+        title: 'TAYLOR SWIFT | Fashion Cam | 2023 GRAMMYs',
+      },
       moment: {
         context:
           'Worn to the Feb. 5, 2023 ceremony at Crypto.com Arena, the custom Roberto Cavalli two-piece — designed by the house\'s Fausto Puglisi — was paired with statement earrings of diamonds, purple sapphires and turquoise-blue paraiba tourmalines from Lorraine Schwartz, coordinated blue eye makeup, and a matching blue manicure, with her regular team of stylist Joseph Cassell Falconer, hairstylist Jemma Muradian, and makeup artist Lorrie Turk behind the look.\n\nThe design worked as a double reference: the midnight-blue base read as Midnights itself, while the scatter of silvery-white embellishment across the crop top and skirt was widely taken as a nod to "Midnight Rain." Red Carpet Fashion Awards called the whole thing "a fashion equivalent of a homerun" — an album cover translated into eveningwear on the night Midnights\' campaign hit the Grammys.',
@@ -2333,6 +2356,17 @@ export default {
           {
             outlet: 'WWD',
             url: 'https://wwd.com/pop-culture/celebrity-news/taylor-swift-roberto-cavalli-2023-grammy-awards-1235509202/',
+          },
+          {
+            outlet: 'YouTube — GRAMMYS',
+            url: 'https://www.youtube.com/watch?v=uN2F6gGL2w8',
+            source_title: 'TAYLOR SWIFT | Fashion Cam | 2023 GRAMMYs',
+            publisher: 'GRAMMYS',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author GRAMMYS).",
           },
         ],
         photos: [
@@ -2370,6 +2404,12 @@ export default {
       sourceUrl:
         'https://www.rollingstone.com/music/music-news/taylor-swift-award-winning-director-best-music-video-grammys-2023-1234674183/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on GRAMMYS's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: '7cGYdBr7JeU',
+        title: 'TAYLOR SWIFT Wins Best Music Video For "ALL TOO WELL" | 2023 GRAMMYs Acceptance Speech',
+      },
       moment: {
         context:
           'The win landed early — announced at the afternoon Premiere Ceremony, before the telecast — so it was the film’s co-producer Saul Germaine who accepted, thanking Taylor from the podium: “It was an incredible honor to tell this story with you.” The history in it: Grammy voters had never before handed Best Music Video to an artist with a sole directing credit on their own video. She wrote, directed, and starred in the short film alongside Sadie Sink and Dylan O’Brien.\n\nHer posted response drew the line fans drew too, from the directing credit straight back to the rerecording project the ten-minute “All Too Well” anchors: “For the Recording Academy and my peers to acknowledge me as a director, and in doing so, acknowledge my work to try and reclaim my music… I’m blown away.” She spent the evening ceremony in the star-scattered midnight-blue Cavalli from that afternoon’s red carpet — Midnights’ own Grammy night, the record fourth Album of the Year, was still a year away.',
@@ -2402,6 +2442,17 @@ export default {
             source_type: 'official',
             accessed_at: '2026-07-15',
             reliability_score: 5,
+          },
+          {
+            outlet: 'YouTube — GRAMMYS',
+            url: 'https://www.youtube.com/watch?v=7cGYdBr7JeU',
+            source_title: 'TAYLOR SWIFT Wins Best Music Video For "ALL TOO WELL" | 2023 GRAMMYs Acceptance Speech',
+            publisher: 'GRAMMYS',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author GRAMMYS).",
           },
         ],
         // Photo-enrichment pass (2026-07-18): two frames of the midnight-blue
@@ -2929,6 +2980,12 @@ export default {
         "Joe Alwyn's songwriting pseudonym — borrowed from a great-grandfather who composed film scores and the New York neighborhood where he first lived — turns up again, on a quiet song built from real domestic memories.",
       sourceUrl: 'https://www.thethings.com/why-did-taylor-swift-credit-joe-alwyn-as-william-bowery/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'rn0brgg2BpI',
+        title: 'Taylor Swift - Sweet Nothing (Official Lyric Video)',
+      },
       moment: {
         context:
           '"Sweet Nothing" is credited to Taylor and William Bowery — the pseudonym Alwyn had already used on folklore and evermore — with Jack Antonoff co-producing. He explained the name\'s origin on The Kelly Clarkson Show: "It was a combination of William... my great-grandfather — who I actually never met — [who] was a composer. He wrote a lot of classical music, and he wrote a lot of film scores. And then Bowery is the area in New York that I spent a lot of time in when I first moved over there."\n\nHe and Taylor chose to write under a shared pseudonym, he said, "so the people, first and foremost, would listen to the music first before dissecting the fact that we did it together." The song itself leans into small, sheltered domestic memories — a pebble collected on a trip to Wicklow, quiet moments at home — as a refuge from "cunning" outsiders and her own critical inner voice.',
@@ -2940,6 +2997,17 @@ export default {
           {
             outlet: 'Wikipedia',
             url: 'https://en.wikipedia.org/wiki/Sweet_Nothing_(Taylor_Swift_song)',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=rn0brgg2BpI',
+            source_title: 'Taylor Swift - Sweet Nothing (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Real-photo pass (2026-07-09): "Sweet Nothing" has no single artwork; a
@@ -2967,11 +3035,28 @@ export default {
         'A track producer Sounwave built with Keanu Beats and passed to Jack Antonoff was, in Sounwave\'s words, "too perfect not to send" to Taylor — she recorded her vocals and finished the song the next day.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Karma_(Taylor_Swift_song)',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'rg18Kf4en2o',
+        title: 'Taylor Swift - Karma (Lyric Video)',
+      },
       moment: {
         context:
           'Taylor described her state of mind writing it in an Apple Music interview: "I wrote \'Karma\' from a perspective of feeling really happy, really proud of the way your life is, feeling like this must be a reward for doing stuff right."\n\nSeven months after release, she brought the song full circle: Ice Spice\'s team reached out asking to collaborate, Taylor said yes, and on May 26, 2023 — the Eras Tour\'s first New Jersey show — a remix dropped with a new Ice Spice verse written with RiotUSA, premiered live at MetLife Stadium.',
         sources: [
           { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Karma_(Taylor_Swift_song)' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=rg18Kf4en2o',
+            source_title: 'Taylor Swift - Karma (Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
         ],
         // Real-photo pass (2026-07-09): the remix single artwork from Wikipedia's
         // stable upload.wikimedia.org copy. Verified HTTP 200 + image/png.
@@ -3008,6 +3093,12 @@ export default {
       sourceUrl:
         'https://www.rollingstone.com/music/music-news/lana-del-rey-taylor-swift-snow-on-the-beach-interview-1234892236/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'ycE7bUq3-2k',
+        title: 'Taylor Swift - Snow On The Beach (Lyric Video) ft. Lana Del Rey',
+      },
       moment: {
         context:
           'Del Rey, who co-wrote the song with Taylor and Jack Antonoff: "I am all over the first version of \'Snow on the Beach.\' I layer and match her vocals perfectly, so you would never even know that I was completely all over that first song... I had no idea I was the only feature [on that song]. Had I known, I would have sung the entire second verse like she wanted."\n\nTaylor has described the song\'s concept as "falling in love with someone at the same time as they\'re falling in love with you... this cataclysmic, fated moment where you realize someone feels exactly the same way that you feel." A "More Lana Del Rey" version, with Del Rey singing the full second verse, followed as part of the Til Dawn Edition in May 2023.',
@@ -3017,6 +3108,17 @@ export default {
             url: 'https://www.rollingstone.com/music/music-news/lana-del-rey-taylor-swift-snow-on-the-beach-interview-1234892236/',
           },
           { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Snow_on_the_Beach' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=ycE7bUq3-2k',
+            source_title: 'Taylor Swift - Snow On The Beach (Lyric Video) ft. Lana Del Rey',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
         ],
         // Real-photo pass (2026-07-09): no free image of the two together exists;
         // a freely licensed contemporaneous photo of the track's only featured
@@ -3045,6 +3147,12 @@ export default {
         'A rewatch of Paul Thomas Anderson\'s Phantom Thread gave her the idea for a closing track that owns up to orchestrating her own love story — reclaiming a word she says has been "thrown at me like a dagger."',
       sourceUrl: 'https://www.bustle.com/entertainment/taylor-swift-mastermind-inspired-by-phantom-thread',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'Tmz1lz0zcLQ',
+        title: 'Taylor Swift - Mastermind (Official Lyric Video)',
+      },
       moment: {
         context:
           'In her December 2023 Time Person of the Year cover interview, Taylor traced "Mastermind" back to the twist ending of Phantom Thread: "Wouldn\'t it be fun to have a lyric about being calculated..."\n\nOn the "calculated" label she\'s carried for years, she said: "It\'s something that\'s been thrown at me like a dagger, but now I take it as a compliment." Antonoff co-wrote and co-produced the track with her, closing out the standard edition of Midnights.',
@@ -3054,6 +3162,17 @@ export default {
             url: 'https://www.bustle.com/entertainment/taylor-swift-mastermind-inspired-by-phantom-thread',
           },
           { outlet: 'Songfacts', url: 'https://www.songfacts.com/facts/taylor-swift/mastermind' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=Tmz1lz0zcLQ',
+            source_title: 'Taylor Swift - Mastermind (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
         ],
         // Real-photo pass (2026-07-09): album artwork (the track closes the
         // standard edition); Wikipedia's stable copy, verified HTTP 200 + image/png.
@@ -3091,6 +3210,12 @@ export default {
         'The week "Anti-Hero" debuted at No. 1, the other nine Midnights tracks filled out the rest of the top 10 — the first time in Hot 100 history one artist held the entire top 10 in a single week.',
       sourceUrl: 'https://www.billboard.com/music/chart-beat/taylor-swift-all-hot-100-top-10-anti-hero-1235163664/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on TODAY's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'T5nDMw3prq8',
+        title: 'Taylor Swift Becomes First Artist To Hold Top 10 Spots On Billboard',
+      },
       moment: {
         context:
           'On the chart dated Nov. 5, 2022, Taylor became, in Billboard\'s words, "the first artist to claim the survey\'s entire top 10 in a single frame" in the Hot 100\'s 64-year history, passing Drake, who\'d held nine of the top 10 in September 2021. The sweep also passed both Drake and the Beatles — each of whom had managed only the top five, in 2021 and on the chart dated April 4, 1964 — for the most titles ever stacked at the top of the chart in a single week.\n\nAll ten belonged to Midnights, and they were only the crest: all 20 of the album\'s songs (13 from the standard edition, seven from the 3am Edition) charted on the Hot 100 that week. "Anti-Hero" led at No. 1 on 59.7 million U.S. streams — Taylor\'s ninth career Hot 100 No. 1 — trailed by "Lavender Haze" (41.4M streams), "Maroon" (37.6M), "Snow on the Beach" feat. Lana Del Rey (37.2M), "Midnight Rain" (36.9M), "Bejeweled" (35.5M), "Question...?" (31M), "You\'re on Your Own, Kid" (34.1M), "Karma" (33M) and "Vigilante Shit" (32.2M). Every one was a fresh, streaming-driven debut before radio had caught up; sales reshuffled the lower rungs ("Question...?" sold 21,400, "Bejeweled" 16,100) but streams set the order.\n\nThe takeover made Midnights the first album ever to hold ten Hot 100 top 10s at once — one better than the nine from Drake\'s Certified Lover Boy in 2021 — and lifted Taylor to 40 career top 10s, the most of any woman (past Madonna\'s 38) and behind only Drake\'s 59. It landed the same week Midnights opened at No. 1 on the Billboard 200 with the biggest week for any album in seven years, rewriting the top of the songs and albums charts in one frame. Taylor, watching it happen, wrote that she was "in shambles."',
@@ -3108,6 +3233,17 @@ export default {
             url: 'https://www.today.com/popculture/music/taylor-swift-top-10-billboard-hot-100-midnights-rcna54887',
           },
           { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Anti-Hero_(song)' },
+          {
+            outlet: 'YouTube — TODAY',
+            url: 'https://www.youtube.com/watch?v=T5nDMw3prq8',
+            source_title: 'Taylor Swift Becomes First Artist To Hold Top 10 Spots On Billboard',
+            publisher: 'TODAY',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author TODAY).",
+          },
         ],
         // Real-photo pass (2026-07-09): the No. 1 single's artwork; Wikipedia's
         // stable copy (same file the Anti-Hero video item uses), verified 200.
@@ -3215,6 +3351,12 @@ export default {
         'Her warning, not ours. Laura Dern as the wicked stepmother, HAIM as the stepsisters, an elevator button for floor three glowing purple — the Cinderella video that quietly announced Speak Now was next.',
       sourceUrl: 'https://www.goodmorningamerica.com/culture/story/watch-taylor-swifts-music-video-bejeweled-off-album-92029478',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'b7QlX3yR2xs',
+        title: 'Taylor Swift - Bejeweled (Official Music Video)',
+      },
       moment: {
         context:
           'Taylor wrote and directed the video — a comic Cinderella riff shot by cinematographer Rina Yang — and stacked the cast like a wink: Laura Dern as the wicked stepmother, the three HAIM sisters as stepsisters, burlesque legend Dita Von Teese as the "fairy goddess" in the martini glass, producer Jack Antonoff as a blink-and-miss Prince Charming, and makeup artist Pat McGrath in the transformation scene. Von Teese\'s martini-glass turn was a deliberate homage to her signature act — she used glasses from her own show and taught Taylor the routine herself, later thanking Taylor for "acknowledging burlesque, an American art form."\n\nIts self-described "psychotic amount" of easter eggs faced a single direction — Speak Now. Dern\'s "Speak not, you tacky, tired wench," an "Enchanted" instrumental at the open, a floor-three elevator button glowing the purple of the Speak Now cover (her third album), an "SN" hair clip, and an orchestral "Long Live" over the closing castle. The video even dropped Oct. 25, 2022 — the calendar date Speak Now first arrived in 2010. Taylor framed the whole clip as a Midnights-driven fairy tale ("where do we hear about midnights a lot? … the Cinderella fairy tale … what if we did a little twist"), and fans catalogued still more clues — the recurring number three (her third album), heart-shaped "S" and "N" hair clips, and a closing balcony echoing the Speak Now tour set.\n\nSwift had told Jimmy Fallon to expect that egg pile, so the density was deliberate; whether Speak Now specifically was the target stayed fan inference — a call the fandom banked and the May 2023 Nashville announcement of Speak Now (Taylor\'s Version) confirmed.',
@@ -3277,6 +3419,17 @@ export default {
             accessed_at: '2026-07-24',
             reliability_score: 4,
           },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=b7QlX3yR2xs',
+            source_title: 'Taylor Swift - Bejeweled (Official Music Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
         ],
         // Real-photo pass (2026-07-09): the single's artwork; Wikipedia's stable
         // copy, verified HTTP 200 + image/png this session.
@@ -3313,6 +3466,12 @@ export default {
         'Artist of the Year for the seventh time, plus wins for Red (Taylor\'s Version) and the All Too Well short film — bringing her career total to a record 40 American Music Awards.',
       sourceUrl: 'https://www.rollingstone.com/music/music-news/taylor-swift-sweeps-2022-amas-1234634191/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on American Music Awards's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'GynHDQ0oD4I',
+        title: 'Taylor Swift Wins Artist of the Year | AMAs 2022',
+      },
       moment: {
         context:
           'The Nov. 20, 2022 sweep at the Microsoft Theater covered favorite female pop artist, favorite female country artist, favorite pop album, favorite country album, and favorite music video — a re-recorded 2012 album and its ten-minute short film winning a full month into the Midnights era, alongside a seventh Artist of the Year. Accepting, she pointed the credit outward: "I have the fans to thank, essentially, for my happiness," signing off with "thank you, underlined with 13 exclamation points."\n\nThe re-record project got its own acceptance-speech paragraph — "I cannot tell you how much my re-recorded albums mean to me" — and the six-for-six night pushed her career total to 40 American Music Awards, extending her lead as the most-awarded artist in the show\'s history. The timing added subtext: the sweep landed five days after the Eras Tour presale had melted Ticketmaster down.\n\nEach trophy had a work behind it: Red (Taylor\'s Version) took both album categories, favorite pop album and favorite country album, while All Too Well: The Short Film — which she wrote and directed — won favorite music video; the two favorite-female artist prizes and the seventh Artist of the Year completed a literal six-for-six, six nominations converted to six wins. She was not billed to appear and did not perform, arriving as a surprise guest to collect the awards in a gold beaded halter jumpsuit by The Blonds, styled by Joseph Cassell. She had first passed Michael Jackson\'s all-time record of 24 at the 2019 ceremony, where she was also named Artist of the Decade; this sweep carried the record to 40, and with no AMAs held in 2023 or 2024 it stood unchallenged until the show returned in 2025.',
@@ -3361,6 +3520,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-21',
             reliability_score: 4,
+          },
+          {
+            outlet: 'YouTube — American Music Awards',
+            url: 'https://www.youtube.com/watch?v=GynHDQ0oD4I',
+            source_title: 'Taylor Swift Wins Artist of the Year | AMAs 2022',
+            publisher: 'American Music Awards',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author American Music Awards).",
           },
         ],
         // Real-photo pass (2026-07-09): Rolling Stone's lead photo of the night,
@@ -3411,6 +3581,12 @@ export default {
         '2.4 million tickets in one day, the most ever sold for an artist — while millions more fans sat in crashed queues until Ticketmaster canceled the public on-sale entirely.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Taylor_Swift%E2%80%93Ticketmaster_controversy',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Good Morning America's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'XmN55g7_wWU',
+        title: "Presale tickets for Taylor Swift’s 'The Eras' tour crashes website l GMA",
+      },
       moment: {
         context:
           'The TaylorSwiftTix presale, powered by Verified Fan, drew more than 3.5 million registrations — the largest in Ticketmaster\'s history. About 1.5 million fans were sent codes for the 52 shows; the other 2 million were waitlisted. When it opened Nov. 15, 2022, the site buckled within the hour under what Ticketmaster called a "staggering number of bot attacks" and 3.5 billion system requests — four times its prior peak. It still moved more than 2 million tickets that day (2.4 million across all presales), the most ever sold for one artist in a single day.\n\nOn Nov. 17 the company scrapped the Nov. 18 general public sale outright, citing "extraordinarily high demands" and too little remaining inventory; shut-out fans turned to resale, where seats were listed as high as $22,500–$28,350 on StubHub.\n\nTaylor answered Nov. 18: it was "excruciating for me to just watch mistakes happen with no recourse," and "we asked them, multiple times, if they could handle this kind of demand and we were assured they could." The reckoning outlived the tour. Fans sued in Los Angeles in December 2022 for fraud and antitrust; a judge dismissed the fraud claims but let the antitrust case proceed, and in 2024 the Ninth Circuit refused to push those claims into arbitration, keeping them in court. The bigger case grew from the two-year probe the presale set off: in May 2024 the Justice Department and more than 30 states sued to break up Live Nation-Ticketmaster. It reached trial in 2026 — the DOJ settled in March (a 15% fee cap, rival ticketing at Live Nation\'s amphitheaters, a $280M fund), while a coalition of 34 states pressed on and won an April 2026 jury verdict finding the companies liable on every antitrust count. The outcry drove reform too: the FTC\'s "junk fees" rule banning hidden drip pricing took effect in May 2025, and the TICKET Act cleared the House 409-15 that April, still awaiting the Senate.',
@@ -3521,6 +3697,17 @@ export default {
             accessed_at: '2026-07-24',
             reliability_score: 5,
           },
+          {
+            outlet: 'YouTube — Good Morning America',
+            url: 'https://www.youtube.com/watch?v=XmN55g7_wWU',
+            source_title: "Presale tickets for Taylor Swift’s 'The Eras' tour crashes website l GMA",
+            publisher: 'Good Morning America',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Good Morning America).",
+          },
         ],
         // Real-photo pass (2026-07-09): the official tour poster fans were queuing
         // for; Wikipedia's stable copy, verified HTTP 200 + image/png.
@@ -3581,6 +3768,12 @@ export default {
         'Senators quoted her lyrics while grilling Live Nation over the Eras Tour on-sale collapse — a three-hour bipartisan airing of the monopoly question, with Swifties rallying outside the Capitol.',
       sourceUrl: 'https://www.npr.org/2023/01/24/1150942804/taylor-swift-ticketmaster-senate-hearing-live-nation',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Good Morning America's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'Vio36nOcy1g',
+        title: 'Senate Judiciary Committee holds hearing on Ticketmaster debacle',
+      },
       moment: {
         context:
           'The Jan. 24, 2023 Senate Judiciary hearing — "That\'s the Ticket" — put six witnesses before the committee: Live Nation president and CFO Joe Berchtold, the company under scrutiny; SeatGeek CEO Jack Groetzinger; independent promoter Jerry Mickelson of Jam Productions; the American Antitrust Institute\'s Kathleen Bradish; the James Madison Institute\'s Sal Nuzzo, the lone free-market voice; and singer-songwriter Clyde Lawrence, testifying as an artist squeezed by the fees. Berchtold apologized under oath — "We apologize to the fans. We apologize to Ms. Swift. We need to do better, and we will do better" — but pinned the meltdown on a bot "cyberattack" and argued that venues, not Ticketmaster, set the fees.\n\nThe senators weren\'t buying it, across party lines. Amy Klobuchar opened on consolidation people know "all too well" (the firm controls ~70% of major-venue ticketing plus much of the promotion pipeline); Richard Blumenthal told Live Nation to look in the mirror and say "I\'m the problem. It\'s me," calling the whole system "a monopolistic mess"; Mike Lee slipped in three lyrics ("a nightmare dressed like a daydream," "cheer captain… bleachers," "Karma\'s a relaxing thought"); John Kennedy skipped the puns for "I\'m not against big, but I am against dumb." Groetzinger\'s proposed fix was blunt — break up the Live Nation-Ticketmaster merger.\n\nOutside, roughly 40–50 fans organized by attorney Jennifer Kinder rallied (about 700 more on a TikTok livestream) with signs reading "Ticketswindle" and "your reputation has never been worse." The hearing had teeth: Klobuchar forwarded its evidence to the Justice Department and, with colleagues, introduced the Unlock Ticketing Markets Act and the bipartisan Fans First Act — groundwork for the DOJ\'s May 2024 antitrust suit to break up Live Nation.',
@@ -3640,6 +3833,17 @@ export default {
             source_type: 'official',
             accessed_at: '2026-07-24',
             reliability_score: 5,
+          },
+          {
+            outlet: 'YouTube — Good Morning America',
+            url: 'https://www.youtube.com/watch?v=Vio36nOcy1g',
+            source_title: 'Senate Judiciary Committee holds hearing on Ticketmaster debacle',
+            publisher: 'Good Morning America',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Good Morning America).",
           },
         ],
         // Real-photo pass (2026-07-09): NPR's lead photo of the Swiftie protest
@@ -3798,6 +4002,12 @@ export default {
         'Taylor Lautner backflipping through a heist to free her from a vault — she premiered the video live in Kansas City with Lautner, Joey King, and Presley Cash walking out onstage.',
       sourceUrl: 'https://variety.com/2023/music/news/taylor-swift-lautner-i-can-see-you-music-video-joey-king-presley-cash-1235664478/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'lVkKLf4DCn8',
+        title: 'Taylor Swift - I Can See You (Taylor’s Version) (From The Vault) (Official Video)',
+      },
       moment: {
         context:
           'Premiered July 7, 2023 at the first Kansas City show, hours after Speak Now (Taylor\'s Version) dropped. Taylor wrote and directed the vault-heist clip — shot in Liverpool in April 2023 at the Cunard Building, the Stanley Dock Tobacco Warehouse and the former NatWest bank, with cinematographer Jonathan Sela, producer Jane Lloyd, editor Chancler Haynes, production designer Ethan Tobman and fight choreographer Charlie Mayhew. She said she wanted it to depict "how her fans helped her reclaim her music" — the vault stuffed with Speak Now-era memorabilia, a barely-veiled masters-reclamation metaphor critics read the same way.\n\nThe cast was a reunion. Taylor Lautner — the acknowledged inspiration for "Back to December" and, Taylor told the crowd, now among her "closest friends" along with his wife, Tay Lautner — did every stunt himself; Joey King and Presley Cash, the kids from the 2010 "Mean" video, returned grown up as the heist crew. Overwhelmed, Lautner backflipped onstage at the premiere ("when I freak out … I just go straight to backflip") and reprised the flips at an Eras Tour film screening months later.\n\nThe song rewarded the moment: "I Can See You" debuted and peaked at No. 5 on the Hot 100 (dated July 22, 2023) — the highest-charting of Speak Now (Taylor\'s Version)\'s six From the Vault tracks, on 24.7 million first-week streams — in the week all 22 of the album\'s songs charted at once. It\'s the vault cut fans point to as the biggest curveball of the batch — "the most surprising of the new tracks," per Rolling Stone — and Slant wrote that Taylor "takes control" in the action-packed clip.',
@@ -3858,6 +4068,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-24',
             reliability_score: 4,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=lVkKLf4DCn8',
+            source_title: 'Taylor Swift - I Can See You (Taylor’s Version) (From The Vault) (Official Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Real-photo pass (2026-07-09): official music-video still hosted on
@@ -4604,6 +4825,12 @@ export default {
         'The vault title everyone braced for arrived as a dreamy synth-pop ballad about a romance worth the name-calling — she\'d once had to choose between it and "Blank Space" for the original 1989.',
       sourceUrl: 'https://en.wikipedia.org/wiki/%22Slut!%22',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'qrxsceexTBw',
+        title: 'Taylor Swift - "Slut!" (Taylor\'s Version) (From The Vault) (Lyric Video)',
+      },
       moment: {
         context:
           'Written and produced by Taylor Swift with Jack Antonoff and Swedish writer-producer Patrik Berger, "Slut!" was cut from the original 1989 in 2014 and held nine years. Taylor explained the choice in a short audio clip during the 2023 vault reveal: both "Slut!" and "Blank Space" grew from the same tabloid narrative about her dating life, but she picked the sharper "Blank Space" because "Slut!" had a warmer, "California" feel that clashed with 1989\'s New York sound.\n\nThe title everyone braced for arrived as a dreamy synth-pop love song that reclaims the slut-shaming era with tenderness rather than anger — "if they call me a slut, you know it might be worth it for once." It debuted and peaked at No. 3 on the Hot 100 the week the three 1989 (Taylor\'s Version) vault cuts swept the chart\'s top three ("Is It Over Now?" No. 1, "Now That We Don\'t Talk" No. 2, "Slut!" No. 3), part of seven Taylor songs in that week\'s top 10.\n\nReviews split on the gentle turn: "a stunner," per Rolling Stone critic Angie Martoccio, and The Line of Best Fit found the softness empowering, while Pitchfork ("aimless") and The New York Times ("half-baked") felt the tender execution undersold a strong concept. She first performed it Nov. 12, 2023 in Buenos Aires — solo at the piano in the Eras Tour acoustic set — and later folded it into "False God" mashups in Singapore and Germany.',
@@ -4646,6 +4873,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-24',
             reliability_score: 4,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=qrxsceexTBw',
+            source_title: 'Taylor Swift - "Slut!" (Taylor\'s Version) (From The Vault) (Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Real-photo pass (2026-07-09): the vault track's parent album artwork;
@@ -4764,6 +5002,12 @@ export default {
         'The Midnights bonus track fans treated as the Alwyn-breakup rosetta stone went wide on Nov. 29 — her thank-you for being named Spotify\'s top global artist of 2023.',
       sourceUrl: 'https://en.wikipedia.org/wiki/You%27re_Losing_Me',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'pQq9eP5OFhw',
+        title: "Taylor Swift - You're Losing Me (From The Vault)",
+      },
       moment: {
         context:
           'Previously locked to a CD-only Late Night Edition sold at Eras Tour merch stands from late May 2023, the downtempo Taylor/Antonoff ballad — twinkling synthesizers over a sparse, steady pulse widely heard as a sampled heartbeat, a trick fans trace back to "Wildest Dreams," though Taylor has never confirmed whose it is — runs 4:38 and never appeared on a standard Midnights edition, only the digital Til Dawn Edition. Going wide on Nov. 29 as her thank-you for Spotify\'s 2023 global-artist crown, it entered the Hot 100 at No. 46 on two days of tracking and rose to No. 27 — remarkable for a six-month-old bonus track — while debuting atop Digital Song Sales, her record-extending 28th No. 1 there, and hitting No. 20 in the UK.\n\nAntonoff pinned the origin himself, posting that it was "written and recorded at home on 12/5/21" — well over a year before the Alwyn breakup became public, which only deepened the fan forensics: the song reads in hindsight as a relationship\'s decline documented in real time. Taylor has never narrated its meaning on the record, so the Alwyn attribution, however universally held, stays a fan reading.\n\nFor all its devotion it stayed off the setlist until Melbourne on Feb. 16, 2024, when Taylor finally played it as a piano surprise song — "I\'ve never played this one before" — returning to it in a Liverpool mashup and again at the Toronto tour finale in late 2024. It made Rolling Stone\'s best-songs-of-2023 list at No. 86; it drew no Grammy nomination.',
@@ -4805,6 +5049,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-24',
             reliability_score: 4,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=pQq9eP5OFhw',
+            source_title: "Taylor Swift - You're Losing Me (From The Vault)",
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Real-photo pass (2026-07-09): the track's artwork; Wikipedia's stable
@@ -5026,6 +5281,12 @@ export default {
         'moment:vault-midnights-every-spot-in-the-hot-100-top-10-all-at-once',
       ],
       snippet: "A return to pop as a diary of midnights across her life.",
+      // Video backfill 2026-12-02: the official upload on Good Morning America's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'mdMSpIecxLk',
+        title: "Taylor Swift drops 10th studio album 'Midnights' l GMA",
+      },
       moment: {
         context:
           'Announced at the Aug. 28, 2022 MTV VMAs — minutes after she won Video of the Year for the "All Too Well" short film — under a "Meet Me At Midnight" tagline, Taylor called the album "the stories of 13 sleepless nights scattered throughout my life." She built it almost entirely with Jack Antonoff, who co-wrote 11 of the 13 tracks, with additional production from Sounwave, Jahaan Sweet and Keanu Beats; the surprise "3am Edition" added seven more songs, several co-produced by Aaron Dessner. Its retro-glam synth-pop swapped the folklore/evermore woods for a 1970s bedroom-diary mood, and Beth Garrabrant — her cover photographer since folklore — shot the lighter-flame cover on film. The album\'s lone standard-edition guest is Lana Del Rey on "Snow on the Beach," later reissued as a "feat. More Lana Del Rey" mix after fans wanted her louder. Four collectible vinyl variants — Moonstone Blue, Jade Green, Mahogany and Blood Moon — were designed so their back covers assemble into a clock face. Critics received it warmly (Metacritic 85; Pitchfork 7.0), and it rewrote records: the first album to hold all ten of the Hot 100\'s top spots at once, and, at the 2024 Grammys, Album of the Year — Taylor\'s record fourth, more than any artist in history. It opened at No. 1 with 1.578 million first-week units — the biggest week for any album since Adele\'s 25 in 2015 — and spun off four hits: "Anti-Hero" (a No. 1 that ruled the Hot 100 for eight weeks, her longest solo reign to that point), "Lavender Haze" and "Karma" (both No. 2), and "Snow on the Beach" (No. 4).',
@@ -5083,6 +5344,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-24',
             reliability_score: 5,
+          },
+          {
+            outlet: 'YouTube — Good Morning America',
+            url: 'https://www.youtube.com/watch?v=mdMSpIecxLk',
+            source_title: "Taylor Swift drops 10th studio album 'Midnights' l GMA",
+            publisher: 'Good Morning America',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Good Morning America).",
           },
         ],
         // Depth pass (ledger #1269, 2026-07-24): the album cover is the exact
@@ -5545,6 +5817,12 @@ export default {
       sourceUrl: 'https://www.cbsnews.com/news/taylor-swift-announces-new-album-the-tortured-poets-department-grammys-2024/',
       thumbnailUrl:
         'https://assets1.cbsnewsstatic.com/hub/i/r/2024/02/05/8edd48b7-d5d3-4f41-9abc-73224e5a7012/thumbnail/620x413/c9004cfb98e90e6a93cd1764340a1057/gettyimages-1986514177.jpg',
+      // Video backfill 2026-12-02: the official upload on GRAMMYS's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'fEj9F9zsAxc',
+        title: "TAYLOR SWIFT Wins Best Pop Vocal Album For 'MIDNIGHTS' | 2024 GRAMMYs Acceptance Speech",
+      },
       moment: {
         context:
           'Accepting Best Pop Vocal Album for Midnights — her 13th career Grammy — she told the room: "I want to say thank you to the fans by telling you a secret that I\'ve been keeping from you for the last two years, which is that my brand new album comes out April 19th."\n\nFans primed by her lucky number 13 had bet on a reputation (Taylor\'s Version) reveal; instead, a black-and-white cover photo of her lying in bed hit Instagram minutes later, captioned with lines about muses and love bombs. By the end of the night she had Album of the Year for Midnights too, making her the first artist ever to win the category four times.',
@@ -5556,6 +5834,17 @@ export default {
           {
             outlet: 'Rolling Stone',
             url: 'https://www.rollingstone.com/music/music-news/taylor-swift-grammys-tortured-poets-department-1234960908/',
+          },
+          {
+            outlet: 'YouTube — GRAMMYS',
+            url: 'https://www.youtube.com/watch?v=fEj9F9zsAxc',
+            source_title: "TAYLOR SWIFT Wins Best Pop Vocal Album For 'MIDNIGHTS' | 2024 GRAMMYs Acceptance Speech",
+            publisher: 'GRAMMYS',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author GRAMMYS).",
           },
         ],
         photos: [
