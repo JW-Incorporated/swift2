@@ -472,7 +472,7 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Selena_Gomez_at_White_House.jpg/960px-Selena_Gomez_at_White_House.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/3/34/Selena_Gomez_at_White_House.jpg',
             focalPoint: '50% 28%',
             credit: 'The White House, public domain, via Wikimedia Commons',
             caption: 'Selena Gomez in a 2022 White House video appearance, years before her Rare Impact Fund Benefit remarks about Taylor and marriage.',
@@ -1071,7 +1071,7 @@ export default {
         // (curly hair, the signature “S” wrist tattoo). CC BY 2.0, credited.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/53/Sombr%2C_Islington_Academy%2C_London_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sombr%2C_Islington_Academy%2C_London_%28cropped%29.jpg/1280px-Sombr%2C_Islington_Academy%2C_London_%28cropped%29.jpg',
             focalPoint: '50% 30%',
             credit: 'Drew de F Fawkes, CC BY 2.0, via Wikimedia Commons',
             caption:
@@ -2085,7 +2085,7 @@ export default {
           // real, verified photos of the people and the exact painting this
           // item's own context names directly. All curl 200.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg',
             focalPoint: '38% 52%',
             credit: 'John Everett Millais, 1852 (public domain, Google Art Project)',
             caption: 'Millais\'s "Ophelia" (1852) — the painting the album cover directly restages.',
@@ -3288,7 +3288,7 @@ export default {
             // painting Webber names, and the one the era's cover and lead single
             // restage. Same allowlisted Wikimedia/Google Art Project asset the
             // album-cover moment carries; caption re-pointed to this moment.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg',
             focalPoint: '52% 50%',
             credit: 'John Everett Millais, 1852 (public domain, Google Art Project)',
             caption:
@@ -3438,7 +3438,7 @@ export default {
             focalPoint: '78% 28%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/ce/George_Michael_%28cropped%29.jpeg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/George_Michael_%28cropped%29.jpeg/1280px-George_Michael_%28cropped%29.jpeg',
             credit: 'University of Houston Digital Library, public domain, via Wikimedia Commons',
             caption:
               'George Michael on the Faith World Tour in Houston, 1988 — the era of the original "Father Figure" his estate cleared Taylor to rebuild.',
@@ -3659,7 +3659,7 @@ export default {
             focalPoint: '50% 32%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/2d/Sabrina_Carpenter%2C_The_Eras_Tour%2C_Singapore_National_Stadium%2C_9_March_2024.jpeg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Sabrina_Carpenter%2C_The_Eras_Tour%2C_Singapore_National_Stadium%2C_9_March_2024.jpeg/1280px-Sabrina_Carpenter%2C_The_Eras_Tour%2C_Singapore_National_Stadium%2C_9_March_2024.jpeg',
             credit: 'TenthAvenueFreezeOut, CC BY-SA 4.0, via Wikimedia Commons',
             caption:
               'Sabrina Carpenter opening the Eras Tour at Singapore National Stadium, March 2024 — the stadium-wings apprenticeship the title track turns into its closing duet.',
@@ -3978,7 +3978,7 @@ export default {
             focalPoint: '50% 38%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/7c/Hendersonville_HS_Hendersonville_TN_USA.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Hendersonville_HS_Hendersonville_TN_USA.JPG/1280px-Hendersonville_HS_Hendersonville_TN_USA.JPG',
             credit: 'Ed! (English Wikipedia), CC BY-SA 3.0, via Wikimedia Commons',
             caption:
               'Hendersonville High School in Hendersonville, Tennessee — the school Taylor attended, and the setting of the song\'s never-risked kiss.',
@@ -4109,7 +4109,7 @@ export default {
             focalPoint: '46% 40%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Charli_XCX_-_Birmingham%2C_UK_%28November_29%2C_2024%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Charli_XCX_-_Birmingham%2C_UK_%28November_29%2C_2024%29.jpg/1280px-Charli_XCX_-_Birmingham%2C_UK_%28November_29%2C_2024%29.jpg',
             credit: 'Junefreund, CC BY-SA 4.0, via Wikimedia Commons',
             caption:
               'Charli XCX on the Brat arena tour in Birmingham, November 2024 — the artist critics near-unanimously read the song as answering, a reading Taylor has never confirmed.',
@@ -4326,7 +4326,7 @@ export default {
         // dated to Vancouver. Both images viewed for focal points.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg/1280px-Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
             credit: 'JazzHandsIncarnate, CC BY-SA 4.0, via Wikimedia Commons',
             caption:
               'BC Place in Vancouver dressed for the Eras Tour\'s final dates, December 2024 — a giant friendship bracelet reading "TAYLOR SWIFT THE ERAS TOUR" wrapped along the stadium.',
@@ -4620,7 +4620,7 @@ export default {
         // 200 image/jpeg. Both images downloaded and viewed for focal points.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/The_Black_Dog%2C_Vauxhall_-_geograph.org.uk_-_4576579.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/The_Black_Dog%2C_Vauxhall_-_geograph.org.uk_-_4576579.jpg/1280px-The_Black_Dog%2C_Vauxhall_-_geograph.org.uk_-_4576579.jpg',
             credit: 'Chris Whippet / geograph.org.uk, CC BY-SA 2.0, via Wikimedia Commons',
             caption:
               'The Black Dog in Vauxhall, London — the real gastropub fans decided the song is about, photographed in 2015, years before it became a pilgrimage site.',
@@ -5166,7 +5166,7 @@ export default {
         // image/jpeg, downloaded and vision-confirmed as the Electric Lady
         // Studios storefront (mirrored window signage, oval entry porthole).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/7a/Electric_Lady_Studios_2013.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Electric_Lady_Studios_2013.jpg/1280px-Electric_Lady_Studios_2013.jpg',
             // Signage sits left-of-center, upper-middle of the frame.
             focalPoint: '45% 35%',
             credit: 'Jhsounds / Wikimedia Commons, CC BY-SA 3.0',
@@ -5814,7 +5814,7 @@ export default {
           {
             // Photo pass (issue #1721, 2026-08-25): the named hospital itself,
             // since no second photo of the gown was found on an allowlisted host.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f3/Children%27s_Mercy_Hospital_Adele_Hall_Campus%2C_Kansas_City%2C_Mo.%2C_2014.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Children%27s_Mercy_Hospital_Adele_Hall_Campus%2C_Kansas_City%2C_Mo.%2C_2014.jpg/1280px-Children%27s_Mercy_Hospital_Adele_Hall_Campus%2C_Kansas_City%2C_Mo.%2C_2014.jpg',
             // Photo pass #762 (2026-08-26): downloaded and vision-confirmed —
             // brick hospital building with entrance sign, roughly centered.
             focalPoint: '45% 55%',
@@ -5845,7 +5845,7 @@ export default {
       sourceUrl:
         'https://www.aol.com/articles/taylor-swift-travis-kelce-wedding-163000000.html',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/a/a8/Maren_Morris_2019_by_Glenn_Francis_%28cropped%29.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Maren_Morris_2019_by_Glenn_Francis_%28cropped%29.jpg/1280px-Maren_Morris_2019_by_Glenn_Francis_%28cropped%29.jpg',
       moment: {
         context:
           'Among the roughly 1,000 guests at Madison Square Garden on July 3 was country singer Maren Morris, and in early August she became one of the few to describe the couple\'s self-written vows on the record. Speaking to People, she kept the private lines private but named what the exchange revealed — "a closer look into their love for each other and their sense of humor" — and called witnessing it "an honor."\n\nHer account restores the lighter register the fuller guest reports had left out: those dwelt on how long and how emotional the vows ran; Morris caught the jokes the two wrote into them. Billboard\'s July 4 roundup of guest accounts points the same way: ABC\'s George Stephanopoulos called the vows "serious and silly," and guests said the couple read their self-written vows to each other from "little books." Any figures on the vows\' length trace to reporting around her comments, not to Morris.',
@@ -5930,7 +5930,7 @@ export default {
         // image/jpeg, 2155x2529, vision-confirmed as Maren Morris.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a8/Maren_Morris_2019_by_Glenn_Francis_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Maren_Morris_2019_by_Glenn_Francis_%28cropped%29.jpg/1280px-Maren_Morris_2019_by_Glenn_Francis_%28cropped%29.jpg',
             // Field-order fix + re-verified this session: tight portrait crop,
             // eyes sit just above the vertical midline, not up at 22%.
             focalPoint: '50% 38%',
@@ -5944,7 +5944,7 @@ export default {
           // solo portrait, 2024 Library of Congress Gershwin Prize red carpet —
           // distinct sourcing from the 2019 iHeartRadio photo above.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Maren_Morris_Gershwin_Prize_2024_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Maren_Morris_Gershwin_Prize_2024_%28cropped%29.jpg/1280px-Maren_Morris_Gershwin_Prize_2024_%28cropped%29.jpg',
             focalPoint: '48% 24%',
             credit: 'UKinUSA (UK Embassy Washington), CC BY-SA 2.0, via Wikimedia Commons',
             caption: 'Maren Morris at the 2024 Gershwin Prize ceremony in Washington, D.C.',
@@ -6023,7 +6023,7 @@ export default {
         // panel.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/0/01/Adam_Scott_-_Severance.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Adam_Scott_-_Severance.jpg/1280px-Adam_Scott_-_Severance.jpg',
             focalPoint: '48% 42%',
             credit: 'Kevin Paul, via Wikimedia Commons (CC BY 4.0)',
             caption: 'Reference image: Adam Scott, the wedding guest who described the night to TODAY — pictured at a March 2025 Severance FYC panel, not from the wedding itself.',
@@ -6086,7 +6086,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f9/Harry_Styles_%282026%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Harry_Styles_%282026%29.jpg/1280px-Harry_Styles_%282026%29.jpg',
             focalPoint: '50% 30%',
             credit: 'Wilnel José Verdú Guerrero, Wikimedia Commons (CC BY-SA 4.0)',
             caption:
@@ -6841,7 +6841,7 @@ export default {
         'Twain says she was honored by the invitation but had already committed to opening for Harry Styles at Wembley Stadium the same weekend as the July 3 ceremony.',
       sourceUrl: 'https://www.the-independent.com/arts-entertainment/music/news/taylor-swift-wedding-shania-twain-b3020210.html',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/3/30/Shania_Twain_Glaston2024_2806_300624_%2822_of_173%29_%2853838020769%29_%28cropped%29.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Shania_Twain_Glaston2024_2806_300624_%2822_of_173%29_%2853838020769%29_%28cropped%29.jpg/1280px-Shania_Twain_Glaston2024_2806_300624_%2822_of_173%29_%2853838020769%29_%28cropped%29.jpg',
       moment: {
         context:
           'Twain opened for Styles\'s 12-night London residency, which ran through July 4 — directly overlapping the wedding weekend. She gave the same explanation in two on-record appearances: to eTalk, that she\'d already committed to the Wembley booking and chose to honor it; on the July 22 Tonight Show, that she was honored to have been invited and planned to congratulate Taylor in person next time they met.\n\nHer own words filled it in. To eTalk (first reported July 14): "Taylor Swift invited me to her wedding. And I couldn\'t go because I was already committed to Harry\'s shows," adding she "would have done anything" to be there "but I was with Harry," and laughing off that the conflict was Taylor\'s own ex — "It\'s just kind of funny that that happened that way." On Fallon she praised the craft over the absence: "She\'s a fabulous performer… she does write her own songs. She sits down at home, plays the piano, plays the guitar. So I admire her musicianship and her commitment to telling her stories. I love everything about her." The history runs the other way too — Taylor has long named Twain among her formative country influences — though Twain did not invoke that in these appearances. No public gift or message was sent in lieu of attending; she framed the make-good as an in-person congratulations. She was one of several invited names who publicly explained missing the July 3 ceremony, alongside Ryan Seacrest (a work commitment), Robert Pattinson (a film shoot) and Charles Barkley (who declined outright).',
@@ -6911,7 +6911,7 @@ export default {
         // image/jpeg, 1595x2394, vision-confirmed as Shania.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/30/Shania_Twain_Glaston2024_2806_300624_%2822_of_173%29_%2853838020769%29_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Shania_Twain_Glaston2024_2806_300624_%2822_of_173%29_%2853838020769%29_%28cropped%29.jpg/1280px-Shania_Twain_Glaston2024_2806_300624_%2822_of_173%29_%2853838020769%29_%28cropped%29.jpg',
             focalPoint: '50% 22%',
             credit: 'Raph_PH / Wikimedia Commons, CC BY 2.0',
             caption: 'Shania Twain performing at Glastonbury Festival, June 30, 2024.',
@@ -7234,7 +7234,7 @@ export default {
             focalPoint: '47% 38%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/95/Dress_by_Jonathan_Anderson_for_Loewe_%2851444%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Dress_by_Jonathan_Anderson_for_Loewe_%2851444%29.jpg/1280px-Dress_by_Jonathan_Anderson_for_Loewe_%2851444%29.jpg',
             credit: 'Rhododendrites / CC BY-SA 4.0 via Wikimedia Commons',
             caption:
               "For reference — not the wedding gown. Jonathan Anderson working in white duchess silk satin at Loewe (autumn/winter 2023-24), before he took over Dior womenswear and haute couture — a feel for the designer's hand in bridal-adjacent white silk.",
@@ -7243,7 +7243,7 @@ export default {
             focalPoint: '50% 30%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f7/Christian_Dior%2C_30_Avenue_Montaigne%2C_Paris_2016.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Christian_Dior%2C_30_Avenue_Montaigne%2C_Paris_2016.jpg/1280px-Christian_Dior%2C_30_Avenue_Montaigne%2C_Paris_2016.jpg',
             credit: 'Frédéric BISSON / CC BY 2.0 via Wikimedia Commons',
             caption:
               "For reference — Dior's historic house at 30 Avenue Montaigne, Paris, home of the haute couture ateliers where the custom gown was made.",
@@ -7488,7 +7488,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25): a more recent, distinct Greta Lee photo.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/9b/Greta_Lee_by_Gage_Skidmore.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Greta_Lee_by_Gage_Skidmore.jpg/1280px-Greta_Lee_by_Gage_Skidmore.jpg',
             focalPoint: '50% 27%',
             credit: 'Gage Skidmore (CC BY-SA 3.0)',
             caption: 'Greta Lee speaking at San Diego Comic-Con International, July 25, 2025.',
@@ -7872,7 +7872,7 @@ export default {
         // with a second generic statuette.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/d2/Grammy_Award_trophies_-_Kenny_Rogers_%22The_Gambler%22_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Grammy_Award_trophies_-_Kenny_Rogers_%22The_Gambler%22_%28cropped%29.jpg/1280px-Grammy_Award_trophies_-_Kenny_Rogers_%22The_Gambler%22_%28cropped%29.jpg',
             credit: 'Photo by "Thank You (23 Millions+) views", CC BY 2.0, via Wikimedia Commons',
             caption:
               'For reference — Grammy statuettes on display (these are Kenny Rogers\'s, at the Country Music Hall of Fame). The 2026 window Showgirl missed closed Aug. 30, 2025.',
@@ -7883,7 +7883,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25).
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/fd/Crypto.com_Arena_exterior_2023.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Crypto.com_Arena_exterior_2023.jpg/1280px-Crypto.com_Arena_exterior_2023.jpg',
             // Photo pass #762 (2026-08-25): downloaded and vision-confirmed —
             // night exterior, "crypto.com ARENA" sign + glass facade top-center.
             focalPoint: '50% 24%',
@@ -8241,7 +8241,7 @@ export default {
         // b/w archival close-up of the real Elizabeth Taylor.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Elizabeth_Taylor%2C_late_1950s.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Elizabeth_Taylor%2C_late_1950s.jpg/1280px-Elizabeth_Taylor%2C_late_1950s.jpg',
             credit: 'MGM publicity still, public domain, via Wikimedia Commons',
             caption:
               'The real Elizabeth Taylor in an MGM publicity photo from the late 1950s — the violet-eyed star whose public life the song borrows as a mirror.',
@@ -9763,7 +9763,7 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Rock_and_Roll_Hall_of_Fame%2C_May_2016.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Rock_and_Roll_Hall_of_Fame%2C_May_2016.jpg/1280px-Rock_and_Roll_Hall_of_Fame%2C_May_2016.jpg',
             credit: 'MusikAnimal, CC BY-SA 4.0, via Wikimedia Commons',
             caption: 'The Rock & Roll Hall of Fame in Cleveland, home of the Legends of Rock exhibit where the display sits.',
             kind: 'archival',
@@ -10742,7 +10742,7 @@ export default {
         // confirmed.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Gracie_Abrams_%40_El_Rey_Theatre_03_05_2022_%2852297976064%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Gracie_Abrams_%40_El_Rey_Theatre_03_05_2022_%2852297976064%29.jpg/1280px-Gracie_Abrams_%40_El_Rey_Theatre_03_05_2022_%2852297976064%29.jpg',
             focalPoint: '55% 28%',
             credit: 'Justin Higuchi / Wikimedia Commons, CC BY 2.0',
             caption:
@@ -10844,7 +10844,7 @@ export default {
         // captioned reference — not a generic stand-in.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/79/Cannon2021_%28004%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Cannon2021_%28004%29.jpg/1280px-Cannon2021_%28004%29.jpg',
             // Photo pass #762 (2026-08-28): downloaded and vision-confirmed —
             // centered studio portrait, face dead-center.
             focalPoint: '50% 28%',
@@ -10853,7 +10853,7 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/84/Taylor_Swift_TTPD_Dress.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Taylor_Swift_TTPD_Dress.jpg/1280px-Taylor_Swift_TTPD_Dress.jpg',
             // Photo pass #762 (2026-08-28): downloaded and vision-confirmed —
             // Eras Tour performance shot, the gown's lyric print spans the
             // lower two-thirds of the frame, figure left-of-center.
@@ -11114,7 +11114,7 @@ export default {
         // captions keep them generic to the Eras Tour that earned the nods.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg/1280px-Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg',
             // Photo pass #762 (2026-08-03): re-viewed full-res — Taylor's full
             // figure sits left-of-center but well below the frame's vertical
             // midline (lots of dark stadium bowl above), not near the top.
@@ -11334,7 +11334,7 @@ export default {
         // reference, paired with a general Showgirl-era promo photo.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/92/LOW_RES_HM_Headshot_2024.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/LOW_RES_HM_Headshot_2024.jpg/1280px-LOW_RES_HM_Headshot_2024.jpg',
             // Photo pass #762 (2026-08-25): downloaded and vision-confirmed —
             // headshot, face just left of center, upper-third of frame.
             focalPoint: '47% 34%',
@@ -11472,7 +11472,7 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg/1280px-Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
             // Photo pass #762 (2026-08-25): downloaded and vision-confirmed —
             // wide stadium shot from the crowd, stage lit mid-frame.
             focalPoint: '50% 45%',
@@ -12921,7 +12921,7 @@ export default {
         // honest, subject-specific image, not a decorative stand-in.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Rogers_Centre.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Rogers_Centre.jpg/1280px-Rogers_Centre.jpg',
             // Focal point set 2026-08-31 (photo-enrichment, #762) by viewing:
             // the dome and "ROGERS CENTRE" sign carry the frame, centered,
             // upper-middle of the shot.
@@ -12931,7 +12931,7 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg/1280px-Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
             // Focal point set 2026-08-31 (photo-enrichment, #762) by viewing:
             // audience-POV stadium shot; the lit stage and screens sit
             // left-of-center, mid-frame.
@@ -13359,7 +13359,7 @@ export default {
         // Caption stays honest (a tour performance, not the gala).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg/1280px-Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg',
             // Re-verified this session: full-length figure left-of-center, face/torso
             // in the upper third — was mis-set to 62% (down near the knees).
             focalPoint: '37% 38%',
@@ -13442,7 +13442,7 @@ export default {
         // security arrangements or personnel (redline-safe per prior guidance).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/56/Holiday_House_on_Watch_Hill.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Holiday_House_on_Watch_Hill.jpg/1280px-Holiday_House_on_Watch_Hill.jpg',
             // Focal point set 2026-08-31 (photo-enrichment, #762) by viewing:
             // shoreline shot, the house cluster forms a horizontal band across
             // the middle third — center it, well below the sky.
@@ -13528,7 +13528,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25).
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/23/David%27s_Bridal_Shop_Ann_Arbor_Michigan.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/David%27s_Bridal_Shop_Ann_Arbor_Michigan.JPG/1280px-David%27s_Bridal_Shop_Ann_Arbor_Michigan.JPG',
             // Focal point set (photo pass #762): storefront sign band sits
             // just below center, with a wide band of blank sky above it.
             focalPoint: '50% 58%',
@@ -14618,7 +14618,7 @@ export default {
         // which expire and carry no permanent embeddable post.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/2021_Shaky_Knees_-_Phoebe_Bridgers_%2822%29_Nick_White.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/2021_Shaky_Knees_-_Phoebe_Bridgers_%2822%29_Nick_White.jpg/1280px-2021_Shaky_Knees_-_Phoebe_Bridgers_%2822%29_Nick_White.jpg',
             credit: 'Nick White, via Wikimedia Commons (CC0 1.0 / public domain)',
             caption:
               'Phoebe Bridgers performing at the 2021 Shaky Knees Festival — a longtime friend and collaborator Taylor cheered on.',
@@ -14787,7 +14787,7 @@ export default {
         // same pattern as the Gronkowski reference photos elsewhere in this file.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/6d/Dakota_Johnson_at_the_2025_Cannes_Film_Festival.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Dakota_Johnson_at_the_2025_Cannes_Film_Festival.jpg/1280px-Dakota_Johnson_at_the_2025_Cannes_Film_Festival.jpg',
             // Red-carpet portrait, looking back over her shoulder; face sits upper-center-right.
             focalPoint: '62% 32%',
             credit: 'Gabriel Hutchinson / WikiPortraits, via Wikimedia Commons (CC BY-SA 4.0)',
@@ -14886,7 +14886,7 @@ export default {
         // off-subject composites above.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Young-Dolly-Parton_%28higher_quality_scan%29_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Young-Dolly-Parton_%28higher_quality_scan%29_%28cropped%29.jpg/1280px-Young-Dolly-Parton_%28higher_quality_scan%29_%28cropped%29.jpg',
             // Downloaded and vision-confirmed: a black-and-white 1977 RCA
             // publicity portrait of a young Dolly Parton — signature blonde
             // curls, hoop earring, denim shirt, looking up. 2049x2633. License
@@ -15191,7 +15191,7 @@ export default {
         // vision-confirmed as Clark playing.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/1f/Caitlin_Clark_Fever_2026.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Caitlin_Clark_Fever_2026.jpg/1280px-Caitlin_Clark_Fever_2026.jpg',
             focalPoint: '55% 32%',
             credit: 'John Mac, Wikimedia Commons (CC BY-SA 4.0)',
             caption:
@@ -15267,7 +15267,7 @@ export default {
         // performing on stage.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/24/The_Eras_Tour_-_show_da_Taylor_Swift_no_Rio_de_Janeiro.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/The_Eras_Tour_-_show_da_Taylor_Swift_no_Rio_de_Janeiro.jpg/1280px-The_Eras_Tour_-_show_da_Taylor_Swift_no_Rio_de_Janeiro.jpg',
             focalPoint: '50% 30%',
             credit: 'Luidy Félix, Wikimedia Commons (CC BY-SA 4.0)',
             caption:
@@ -15774,7 +15774,7 @@ export default {
       sourceUrl:
         'https://headlineplanet.com/home/2026/09/06/taylor-swifts-i-knew-it-i-knew-you-officially-reaches-1-at-country-radio/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg/1280px-Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
       moment: {
         context:
           'Nearly two decades after country radio launched her, Taylor was back at the top of it. "I Knew It, I Knew You" — the song she wrote and produced with Jack Antonoff for Disney and Pixar\'s Toy Story 5, released June 5, 2026 — reached No. 1 on Mediabase\'s country-radio singles chart for the tracking week ending Sept. 6, 2026, ranking as the single most-played song on the Mediabase country panel that week. It was her first time leading country radio in more than a decade, a return to the format that made her before pop did.\n\nThe path there was already historic on the chart\'s own terms. When it arrived, "I Knew It, I Knew You" debuted at No. 8 on Billboard\'s Country Airplay chart — the first song by a female artist ever to debut inside that chart\'s top 10, and her own first Country Airplay top-10 entry since "Red" back in December 2013, the gap that makes "more than a decade" literal rather than a flourish. On Hot Country Songs, the genre chart that folds streaming and sales in with radio, it went all the way to No. 1, her 10th chart-topper there.\n\nThe one wrinkle worth stating plainly is which "country No. 1" this is, because the panels don\'t all agree. Mediabase ranks by raw spins, and by spins it was the week\'s most-played country song. By audience impressions — the other ruler, the one Billboard\'s Country Airplay chart uses on that same radio universe — it finished the week second, behind Luke Combs\' "Be By You," kept just short of the top; that near-miss is the one some chart columnists led with. Both are true at once: No. 1 for spins, runner-up for impressions, the same song on two rulers. The much-syndicated radio-wire framing that called it her "14th career" or "13th solo" country No. 1 is a count this page can\'t independently stand behind against the chart record, so it is left out; what is solid is the Mediabase No. 1, the record-setting top-10 Country Airplay debut, and the Hot Country Songs No. 1.',
@@ -15815,7 +15815,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg/1280px-Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
             credit: 'Ronald Woan, Wikimedia Commons (CC BY-SA 2.0)',
             caption:
               'Reference photo: Taylor performing on the Eras Tour at BC Place, Vancouver, Dec. 2024 — not the country-radio chart week itself.',
@@ -15843,7 +15843,7 @@ export default {
       sourceUrl:
         'https://www.today.com/popculture/news/taylor-swift-chiefs-broncos-nfl-game-2026-week-1-rcna597796',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg/1280px-Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
       moment: {
         context:
           'It was her first time back at Arrowhead as a wife. Taylor attended the Kansas City Chiefs\' 2026 season opener on Monday, Sept. 14, her first Chiefs game since she and Travis Kelce married at Madison Square Garden that July, and the cameras found her in the suite next to a face nobody had penciled in: Tom Cruise. The two were shown hugging and high-fiving as Kansas City scored, the kind of incidental double-take — the biggest pop star in the world and one of the last true movie stars sharing a football suite — that traveled faster than the game did.\n\nThe game itself gave the home crowd plenty to celebrate. The Chiefs handled the Broncos 31-10 in the primetime window that closed Week 1, an emphatic answer to a rocky prior season, with Patrick Mahomes back on the field in his return from a torn ACL. Kelce\'s wife in the stands, his quarterback healthy again, an AFC West rival dispatched by three scores — for a franchise coming off its first missed playoffs since 2014, it was the reset it wanted.\n\nThe Vault keeps this to what the coverage documents: the confirmed sighting, the company, and the score. The full guest list circulating around the suite and any read on why Cruise was there are left to the outlets that reported them; nothing here dresses the appearance up beyond her being present, at that game, on that night.',
@@ -15890,7 +15890,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg/1280px-Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
             credit: 'Paolo Villanueva, Wikimedia Commons (CC BY 2.0)',
             caption:
               'Reference photo: Taylor on the Eras Tour in London, Aug. 2024 — not the Sept. 14, 2026 game.',
@@ -15912,7 +15912,7 @@ export default {
       sourceUrl:
         'https://newsroom.spotify.com/2026-09-16/taylor-swift-music-videos-catalog-spotify/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png/1280px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
       moment: {
         context:
           'Spotify announced on September 16, 2026 that Taylor\'s complete catalog of 58 official music videos is now available to watch inside the app for Premium subscribers, spanning her whole run from 2006\'s "Tim McGraw" to the newest Showgirl-era clips. The rollout closes a brief gap earlier in the year when a handful of recent videos — "Opalite" among them — went up on YouTube first and skipped Spotify for a couple of days.\n\nAlongside the videos, Spotify restored the custom Eras-themed play/pause button animations across her catalog — the small per-album flourishes that light up the player when a song is paused and resumed. Spotify framed the move in its own newsroom post; Billboard and Music Business Worldwide covered it the same week, both noting the videos are a Premium-tier feature rather than something free listeners can watch.',
@@ -15965,7 +15965,7 @@ export default {
       sourceUrl:
         'https://www.yahoo.com/entertainment/music/articles/luminate-report-taylor-swift-fans-105828417.html',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
       moment: {
         context:
           'A Luminate Intelligence report — Luminate is the industry data firm behind the official US sales and streaming counts — characterized Taylor\'s approach to physical formats as "trust the fans," and the numbers it cited make the case. Album-to-date physical sales it reported run 3.3 million for Midnights, 3.7 million for The Tortured Poets Department and 4.1 million for The Life of a Showgirl: each album outselling the last on physical alone, in an era when physical is a rounding error for most artists. Yahoo Entertainment reported those album-to-date figures and the "trust the fans" framing.\n\nThe Showgirl figure was built on a deliberate variant strategy: the report counted 11 separate vinyl editions of the album released between August and November 2025, and a completist chasing every one would have spent more than $330 before tax. That breadth carried through to Luminate\'s year-end accounting, where — as Billboard and Variety both reported — The Life of a Showgirl finished 2025 as the top-selling album in the United States and helped push US vinyl to its 19th straight year of growth, the year\'s top vinyl release.',
@@ -16018,7 +16018,7 @@ export default {
       sourceUrl:
         'https://www.forbes.com/sites/kirkogunrinde/2026/09/17/a-record-590-us-billionaires-arent-rich-enough-to-make-the-forbes-400-list/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
       moment: {
         context:
           'The headline reads like a demotion and isn\'t one. When Forbes published its 2026 Forbes 400 — the annual ranking of the 400 richest Americans — the price of admission had climbed to $4.4 billion, up $600 million from a year earlier, and a record 590 US billionaires landed below that line. Taylor was one of them, named in Forbes\' own writeup next to Oprah Winfrey and OpenAI\'s Sam Altman: all billionaires, none of them rich enough this year to crack the top 400.\n\nThe bar moved, not Taylor. Forbes still pegs her fortune at around $2 billion, and she has been a billionaire since October 2023 — the first musician to reach ten figures primarily on the strength of her own songs and performances rather than an outside business, powered by the Eras Tour\'s record gross and the value of her re-recorded catalog. What changed is the top of the list: Forbes tied the higher cutoff to the AI and data-center boom and a stock market near record highs lifting the very largest fortunes, so the 400 now hold a combined $8 trillion, up from $6.6 trillion the year before. Being a billionaire simply buys less standing at the summit than it did a year ago.',
@@ -16059,7 +16059,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
             credit: 'Glenn Francis (CC BY-SA 4.0), via Wikimedia Commons',
             caption:
               'Reference photo: Taylor at the 2019 iHeartRadio Music Awards — not tied to the Sept. 2026 Forbes list.',
@@ -16081,7 +16081,7 @@ export default {
       sourceUrl:
         'https://www.justjared.com/2026/09/17/brad-pitt-lost-ines-de-ramon-taylor-swift-travis-kelce-wedding/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png/1280px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
       moment: {
         context:
           'Working the red carpet at the Nashville premiere of his film "Heart of the Beast" on Sept. 16, 2026, Brad Pitt gave Entertainment Tonight a guest\'s-eye postcard from the July 3 wedding at Madison Square Garden. He and girlfriend Ines de Ramon were there, and somewhere in a reception that big he lost track of her: "It was big, and yeah, at one point, I lost her in the melee, on the dance floor," he said, adding that they found each other again "not long" after — in a room where, as he told it, "there\'s always someone to go, \'She went that way.\'"\n\nPitt put the celebration at roughly "10 hours, maybe 12," called it "such an amazing night" and reached for the same superlative a lot of guests have: "the wedding of the century." The Vault keeps this to what Pitt himself said — his own vantage on his own evening — and leaves out the framings some coverage bolted on around it. It sits alongside the other guest accounts already on the record (Jonathan Thomas\'s podcast recollection, best man Jason Kelce\'s), adding one more sightline onto a night that produced no official photos rather than any new claim about the couple.',
@@ -16122,7 +16122,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png/1280px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
             credit: 'iHeartRadioCA / Wikimedia Commons, CC BY 3.0',
             caption:
               'Reference photo: Taylor at the 2023 MTV VMAs — no official photos of the July 3 wedding were released.',
@@ -16156,7 +16156,7 @@ export default {
       sourceUrl:
         'https://www.cosmopolitan.com/entertainment/music/a73835889/taylor-swift-instagram-bio-change-000-debutation-theories/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
       moment: {
         context:
           "On Sept. 22, 2026, Taylor swapped every \"o\" for a \"0\" in her Instagram and X bios—\"And, baby, that's sh0w business f0r y0u\"—across both her own account and Taylor Nation, then launched a new countdown on her official website set to expire at 2 p.m. ET. Cosmopolitan and Just Jared both covered the bio change same-day and cataloged the leading reads circulating among fans: the triple zero as angel-number \"000\" (fresh start/new beginnings), a nod to the Debut-album/Reputation \"fresh start\" arc, a possible new label or Taylor Swift (Taylor's Version) rollout, and 0:00-military-time readings pointing either to a midnight drop or a callback to how Midnights itself was announced at the 2022 VMAs.\n\nOn r/TaylorSwift's running September theory megathread, the discussion in the countdown's final minutes leaned hard toward Showgirl-adjacent outcomes rather than an entirely new era: fans traded predictions of a Life of a Showgirl deluxe or \"encore\" edition, a new music video, or a box set tied to the Eras Tour concert films, alongside jokes about a merch drop and the site crashing under load (an outcome several posters called before it happened, based on past countdown days). A vocal minority argued for a bigger swing—a full TS13 era teased through the same misdirection playbook the \"orange era\" clues used before The Life of a Showgirl was confirmed. Billboard's coverage tied the timing to Taylor's Emmys \"Read My Letter\" Easter egg and the newly visible, still-locked third page in that section, which other outlets (Just Jared, Zap Gossip) have separately linked to Debut (Taylor's Version) speculation and a rumored Nov. 10 date. The theories above were fans' and press pattern-matching on past rollouts, written before any official word.\n\nResolved: when the countdown ended at 2 p.m. ET, Taylor announced the new single \"Patient Zero,\" out September 25, in an Instagram post and on her website (Official Charts and local-TV newsrooms carried it the same day). The 000 bio and the countdown were the single's tease; none of the Debut (Taylor's Version), TS13 or VMA-reveal readings were what was announced.",
@@ -16214,7 +16214,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
             credit: 'Glenn Francis (CC BY-SA 4.0), via Wikimedia Commons',
             caption: 'Reference photo—not tied to the Sept. 22, 2026 bio change or countdown.',
             kind: 'reference',
@@ -17180,7 +17180,7 @@ export default {
         // tie, awards step-and-repeat behind). CC BY-SA 4.0, credited.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/b8/Bebe_Rexha_2019_-3_by_Glenn_Francis_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Bebe_Rexha_2019_-3_by_Glenn_Francis_%28cropped%29.jpg/1280px-Bebe_Rexha_2019_-3_by_Glenn_Francis_%28cropped%29.jpg',
             focalPoint: '50% 30%',
             credit: 'Glenn Francis, CC BY-SA 4.0, via Wikimedia Commons',
             caption:
@@ -17262,7 +17262,7 @@ export default {
         // where no event photo exists; CC BY 3.0, credited.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
             focalPoint: '50% 25%',
             credit: 'Glenn Francis (Pacific Pro Digital Photography), CC BY 3.0, via Wikimedia Commons',
             caption:
@@ -17586,7 +17586,7 @@ export default {
         // image/jpeg 2026-10-23, vision-confirmed (framed debut plaque).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/Taylor_Swift_at_Yahoo_2007.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Taylor_Swift_at_Yahoo_2007.jpg/1280px-Taylor_Swift_at_Yahoo_2007.jpg',
             focalPoint: '48% 30%',
             credit: 'Brian Cantoni / Wikimedia Commons, CC BY 2.0',
             caption: 'Then: Taylor holding up a certified-sales plaque for the debut album, May 2007.',

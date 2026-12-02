@@ -5,6 +5,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { recordV2Hold, type ExtractStageResult } from './extract-stage-result';
+import { logExtractOutcome } from './hold-log';
 import { recordV2Attempt, V2_MAX_ATTEMPTS } from './v2-retry';
 import { hostOf } from './worth-gate';
 import { judgeSignificance, type SignificanceVerdict } from './significance-client';
@@ -152,6 +153,7 @@ export async function runSignificanceStep(args: {
       { facts: item.facts ?? [], holdReason: assessment.holdReason }, undefined, assessment.verdict,
     );
     recordV2Hold(result, assessment.holdReason);
+    logExtractOutcome('held', assessment.holdReason, story.id, item.headline, sources);
     return { action: 'held', verdict: assessment.verdict };
   }
   return { action: 'proceed', verdict: assessment.verdict };
