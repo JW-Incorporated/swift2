@@ -1523,6 +1523,23 @@ jobs:
             echo "backstop: #$NUM posted to the founders channel"
           done 3< /tmp/open-alerts.tsv
 
+      # One alert for the pipeline-health verdict cached in the status issue
+      # (docs/ops/status-page.md): opens after two consecutive red computations
+      # or a stale cache, re-raises only when the set of red checks changes,
+      # closes on the first non-red one. Hourly, same env as the backstop above.
+      - name: Pipeline health alert
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/ops/pipeline-health-alert.mjs
+
   # BACKUP dispatcher for the clock table (scripts/ops/clock-table.json,
   # 2026-10-06). The primary clock is bot-chat-poll.yml (5-minute); GitHub drops
   # most scheduled runs in this repo (this workflow's hourly cron was observed
