@@ -3353,7 +3353,7 @@ export default {
             // Andrew Lloyd Webber himself — the collector making the comment.
             // Wikimedia Commons, CC BY-SA 2.0; downloaded and vision-confirmed
             // this session as a solo portrait of Webber (1256x1660 PNG).
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/b5/AndrewLloydWebber3_%28cropped%29.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/AndrewLloydWebber3_%28cropped%29.png/960px-AndrewLloydWebber3_%28cropped%29.png',
             focalPoint: '48% 32%',
             credit: 'Tracey Nolan (CC BY-SA 2.0, via Wikimedia Commons)',
             caption:
@@ -6677,7 +6677,7 @@ export default {
         // not @taylorswift's, so it fails the embed-verification bar.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/ae/Rob_Gronkowski_after_winning_Super_Bowl_LIII%2C_February_2019.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Rob_Gronkowski_after_winning_Super_Bowl_LIII%2C_February_2019.png/500px-Rob_Gronkowski_after_winning_Super_Bowl_LIII%2C_February_2019.png',
             focalPoint: '48% 22%',
             credit: 'FOX Sports broadcast capture, via Wikimedia Commons (CC BY 3.0)',
             caption:
@@ -7586,7 +7586,7 @@ export default {
         // photocall (the "Berlinale" backdrop is visible).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/72/Greta_Lee%2C_Berlinale_2023_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Greta_Lee%2C_Berlinale_2023_%28cropped%29.jpg/500px-Greta_Lee%2C_Berlinale_2023_%28cropped%29.jpg',
             focalPoint: '50% 34%',
             credit: 'Elena Ternovaja, CC BY-SA 3.0, via Wikimedia Commons',
             caption:
@@ -12836,7 +12836,7 @@ export default {
         'Charles Barkley said on the record that he was invited to Taylor and Travis\'s July 3 wedding and politely declined — "I don\'t go to weddings or funerals" — while insisting he loves the Kelces and meant no slight to "the bride\'s special day."',
       sourceUrl:
         'https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/charles-barkley-declined-invitation-to-attend-travis-kelce-taylor-swift-wedding',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Charles_Barkley_in_2026.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Charles_Barkley_in_2026.jpg/960px-Charles_Barkley_in_2026.jpg',
       moment: {
         context:
           'Among the roughly 1,000 names attached to the July 3 wedding, one belonged to someone who wasn\'t there by choice: Charles Barkley. The Hall of Famer and longtime NBA analyst said on the record that he had been invited and had turned it down, politely. His reasons were pure Barkley — "I don\'t go to weddings or funerals," a preference for hanging out and playing golf over dressing up, and a wish to keep the focus where it belonged: "That\'s the bride\'s special day, let her enjoy herself."\n\nHe was careful about the affection behind the no. Barkley said he loves both Travis and Jason Kelce, has met Taylor once, and found the invitation itself "pretty special." The comments first surfaced around the wedding in early July and recirculated in an early-August digest window; either way they read as friendly color — the guest list seen from an empty seat, alongside the other invited names (Shania Twain, Ryan Seacrest, Robert Pattinson) who explained their absences on the record.',
@@ -12897,7 +12897,7 @@ export default {
         // downloaded and vision-confirmed.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Charles_Barkley_in_2026.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Charles_Barkley_in_2026.jpg/960px-Charles_Barkley_in_2026.jpg',
             focalPoint: '52% 28%',
             credit: 'U.S. Air Force (public domain), via Wikimedia Commons',
             caption: 'Charles Barkley, 2026.',
