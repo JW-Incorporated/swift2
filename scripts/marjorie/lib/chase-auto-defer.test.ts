@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { applyAutoDefers, planAutoDefers, AUTO_DEFER_NOTE } from './chase-auto-defer.mjs';
-import { AUTO_DEFER_STAGES, autoDeferFailureLine, runAutoDefer } from './chase-auto-defer-run.mjs';
+import { AUTO_DEFER_STAGES, autoDeferFailureLine, autoDeferIssuesExec, runAutoDefer } from './chase-auto-defer-run.mjs';
 import { actionMarker } from './chase-action.mjs';
 
 const NOW = Date.parse('2026-10-13T12:00:00Z');
@@ -275,5 +275,86 @@ describe('applyAutoDefers failure status', () => {
     };
     const out = await applyAutoDefers('o/r', [cand(109, 4324), cand(110, 4720)], { ...h, exec, now: NOW, fetchIssue: async (n: number) => issue(n) });
     expect(out).toMatchObject({ status: 'auto-deferred', ha: [110], failed: [{ ha: 109, issue: 4324, reason: 'Error: boom' }] });
+  });
+});
+
+// #7265: every due item failed with `Resource not accessible by personal access
+// token (addComment)` — the whole job ran on the PAT, which has no issue-write
+// access. The two issue writes now use a separate exec carrying the workflow
+// GITHUB_TOKEN; git, push and PR calls stay on the PAT.
+describe('auto-defer issue writes use the issues token', () => {
+  const files = () => ({ 'HUMAN-ACTIONS.md': openMd(block(109, 4324, '2026-10-06')), 'HUMAN-ACTIONS-DONE.md': DONE });
+  const cand = (ha: number, number: number) => ({ ha, issue: number, commented: false, labeled: false });
+
+  it('sends the comment and the label through issuesExec, and git/PR through exec', async () => {
+    const h = harness(files());
+    const issueCalls: string[][] = [];
+    const issuesExec = async (cmd: string, args: string[]) => { issueCalls.push([cmd, ...args]); return ''; };
+    const out = await applyAutoDefers('o/r', [cand(109, 4324)], { ...h, issuesExec, now: NOW, fetchIssue: async (n: number) => issue(n) });
+    expect(out.status).toBe('auto-deferred');
+    expect(issueCalls.map((c) => c.slice(0, 3))).toEqual([['gh', 'issue', 'comment'], ['gh', 'issue', 'edit']]);
+    expect(h.calls.some((c) => c[1] === 'issue')).toBe(false);
+    expect(h.calls.some((c) => c[1] === 'pr' && c[2] === 'create')).toBe(true);
+    expect(h.calls.some((c) => c[0] === 'git' && c[1] === 'push')).toBe(true);
+  });
+
+  it('a PAT that cannot addComment no longer fails the item once issuesExec is used', async () => {
+    const h = harness(files());
+    const exec = async (cmd: string, args: string[]) => {
+      if (cmd === 'gh' && args[0] === 'issue') throw Object.assign(new Error('x'), { stderr: 'GraphQL: Resource not accessible by personal access token (addComment)' });
+      return h.exec(cmd, args);
+    };
+    const out = await applyAutoDefers('o/r', [cand(109, 4324)], { ...h, exec, issuesExec: h.exec, now: NOW, fetchIssue: async (n: number) => issue(n) });
+    expect(out).toMatchObject({ status: 'auto-deferred', ha: [109], failed: [] });
+  });
+
+  it('defaults issuesExec to exec, so a caller that passes neither is unchanged', async () => {
+    const h = harness(files());
+    await applyAutoDefers('o/r', [cand(109, 4324)], { ...h, now: NOW, fetchIssue: async (n: number) => issue(n) });
+    expect(h.calls.filter((c) => c[1] === 'issue')).toHaveLength(2);
+  });
+
+  it('runAutoDefer builds the issues exec from AUTO_DEFER_ISSUES_TOKEN and leaves exec alone', () => {
+    const fallback = async () => '';
+    expect(autoDeferIssuesExec(fallback, '')).toBe(fallback);
+    expect(autoDeferIssuesExec(fallback, undefined)).toBe(fallback);
+    expect(autoDeferIssuesExec(fallback, 'ghs_x')).not.toBe(fallback);
+  });
+
+  it('runAutoDefer routes the issue writes through the issues exec it was given', async () => {
+    const h = harness(files());
+    const issueCalls: string[][] = [];
+    const issuesExec = async (cmd: string, args: string[]) => { issueCalls.push([cmd, ...args]); return ''; };
+    const state = { issues: [issue(4324)], openActions: h.files['HUMAN-ACTIONS.md'], pendingHaPrs: [], now: NOW };
+    const out = await runAutoDefer('o/r', { exec: h.exec, issuesExec, fetchState: async () => state, readFileImpl: h.readFileImpl, writeFileImpl: h.writeFileImpl, fetchIssue: async (n: number) => issue(n) });
+    expect(out.status).toBe('auto-deferred');
+    expect(issueCalls).toHaveLength(2);
+    expect(h.calls.some((c) => c[1] === 'issue')).toBe(false);
+  });
+
+  // The comment's author changes with the token, so the marker it carries has to
+  // stay trusted on the next run or the lane re-comments on every fire.
+  it('trusts the auto marker from github-actions[bot], not only from the PAT login', () => {
+    const body = `x\n\n${actionMarker({ ha: 109, issue: 4324, action: 'defer', messageId: 'auto-7d' })}`;
+    const actions = { login: 'github-actions[bot]', type: 'Bot' };
+    const due = planAutoDefers({ issues: [issue(4324, ['deferred'], [{ body, author: actions }])], openActions: openMd(block(109, 4324, '2026-10-06')), now: NOW, author: 'sffan15-sys' });
+    expect(due).toEqual([{ ha: 109, issue: 4324, commented: true, labeled: true }]);
+  });
+
+  it('still refuses an auto marker from an unrelated login', () => {
+    const body = `x\n\n${actionMarker({ ha: 109, issue: 4324, action: 'defer', messageId: 'auto-7d' })}`;
+    const due = planAutoDefers({ issues: [issue(4324, [], [{ body, author: { login: 'random-user', type: 'User' } }])], openActions: openMd(block(109, 4324, '2026-10-06')), now: NOW, author: 'sffan15-sys' });
+    expect(due).toEqual([{ ha: 109, issue: 4324, commented: false, labeled: false }]);
+  });
+});
+
+describe('routine-marjorie-ops auto-defer job token wiring', () => {
+  it('gives the auto-defer step an issues token while git keeps the PAT', async () => {
+    const { readFileSync } = await import('node:fs');
+    const wf = readFileSync('.github/workflows/routine-marjorie-ops.yml', 'utf8').replace(/\r\n/g, '\n');
+    const job = wf.slice(wf.indexOf('  auto-defer:'), wf.indexOf('\n  run:'));
+    expect(job).toContain('issues: write');
+    expect(job).toContain('GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}');
+    expect(job).toContain('AUTO_DEFER_ISSUES_TOKEN: ${{ github.token }}');
   });
 });
