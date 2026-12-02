@@ -125,6 +125,26 @@ describe('reputable-source allowlist (official/established domains + names)', ()
     expect(ESTABLISHED_DOMAINS.size).toBeGreaterThan(0);
     expect(ESTABLISHED_SOURCE_NAMES.length).toBeGreaterThan(0);
   });
+
+  it('worker tier map treats every established domain as established', () => {
+    for (const domain of ESTABLISHED_DOMAINS) {
+      expect(lookupOutletTier(domain)?.tier).toBe('established');
+    }
+    for (const domain of ['forbes.com', 'nbcnews.com', 'cbsnews.com', 'today.com', 'apnews.com', 'reuters.com', 'usatoday.com', 'snopes.com']) {
+      expect(lookupOutletTier(`www.${domain}`)?.tier).toBe('established');
+    }
+  });
+
+  it('adds the mainstream desks and never the gossip or shopping outlets', () => {
+    for (const domain of ['abcnews.go.com', 'abcnews.com', 'bostonglobe.com', 'boston.com', 'washingtonpost.com', 'pollstar.com', 'cnn.com']) {
+      expect(lookupOutletTier(domain)?.tier).toBe('established');
+      expect(ESTABLISHED_DOMAINS.has(domain)).toBe(true);
+    }
+    for (const domain of ['yahoo.com', 'eonline.com', 'instyle.com', 'pagesix.com', 'cosmopolitan.com', 'tmz.com', 'dailymail.co.uk']) {
+      expect(lookupOutletTier(domain)).toBeUndefined();
+      expect(ESTABLISHED_DOMAINS.has(domain)).toBe(false);
+    }
+  });
 });
 
 describe('VAULT_SOURCE_TIER_BY_TYPE', () => {

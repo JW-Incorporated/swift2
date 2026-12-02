@@ -2,30 +2,9 @@
 
 <!-- ha-format: 2 -->
 
-> **17 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **15 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
-
-## #155 🔴 [BLOCKING] Give the ops-fixer a turn budget it can finish in (~5 min)
-<!-- ha filed=2026-11-29 -->
-<!-- ha verify: issue-closed 7217 -->
-
-**Why:** The ops-fixer could not fix #7217 and needs a session with more reach.
-**Steps:**
-1. Open Claude Code in Documents\Claude\Projects\Swift2.
-2. Paste the prompt from issue #7217 (copy button on the code block).
-**Worked if:** issue #7217 is closed by a merged PR.
-
-## #154 🔴 [BLOCKING] Give SOCIAL_POSTER_PAT "Issues: Read and write" on swift2 (~3 min)
-<!-- ha filed=2026-11-27 -->
-<!-- ha verify: workflow-green routine-marjorie-ops.yml -->
-
-**Why:** The 7-day auto-defer lane has posted nothing since at least Nov 26: `gh issue comment` fails on every run under this token, so silent chase HAs are never closed. Every other fix is in; only the token's permission is left.
-**Steps:**
-1. Open https://github.com/settings/tokens — find the token used for SOCIAL_POSTER_PAT (identity `sffan15-sys`).
-2. If it is under "Fine-grained tokens": click it, go to Repository permissions, set `Issues` to "Read and write", Save.
-3. If it is instead a "classic" token with the `repo` scope, change nothing — reply here saying so, since then the cause is something else.
-**Worked if:** The next `routine-marjorie-ops` run's `auto-defer` job is green (it is red today, on purpose).
 
 ## #153 🟡 [DECIDE] Close or route Tree's 9 stuck draft PRs (stale-PR budget over for 26+ days) (~5 min)
 <!-- ha filed=2026-11-24 -->

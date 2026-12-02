@@ -36,7 +36,14 @@ export const ESTABLISHED_DOMAINS = new Set([
   "apnews.com",
   "reuters.com",
   "usatoday.com",
-  "snopes.com"
+  "snopes.com",
+  "abcnews.go.com",
+  "abcnews.com",
+  "bostonglobe.com",
+  "boston.com",
+  "washingtonpost.com",
+  "pollstar.com",
+  "cnn.com"
 ]);
 
 export const ESTABLISHED_SOURCE_NAMES = [
@@ -167,6 +174,66 @@ export const OUTLET_TIER_MAP = {
   },
   "pitchfork.com": {
     "name": "Pitchfork",
+    "tier": "established"
+  },
+  "forbes.com": {
+    "name": "Forbes",
+    "tier": "established"
+  },
+  "nbcnews.com": {
+    "name": "NBC News",
+    "tier": "established"
+  },
+  "cbsnews.com": {
+    "name": "CBS News",
+    "tier": "established"
+  },
+  "today.com": {
+    "name": "Today",
+    "tier": "established"
+  },
+  "apnews.com": {
+    "name": "The Associated Press",
+    "tier": "established"
+  },
+  "reuters.com": {
+    "name": "Reuters",
+    "tier": "established"
+  },
+  "usatoday.com": {
+    "name": "USA Today",
+    "tier": "established"
+  },
+  "snopes.com": {
+    "name": "Snopes",
+    "tier": "established"
+  },
+  "abcnews.go.com": {
+    "name": "ABC News",
+    "tier": "established"
+  },
+  "abcnews.com": {
+    "name": "ABC News",
+    "tier": "established"
+  },
+  "bostonglobe.com": {
+    "name": "The Boston Globe",
+    "tier": "established"
+  },
+  "boston.com": {
+    "name": "Boston.com",
+    "tier": "established"
+  },
+  "washingtonpost.com": {
+    "name": "The Washington Post",
+    "tier": "established"
+  },
+  "pollstar.com": {
+    "name": "Pollstar",
+    "tier": "established"
+  },
+  "cnn.com": {
+    "name": "CNN",
     "tier": "established"
   }
 };

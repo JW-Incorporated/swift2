@@ -251,13 +251,13 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/ce/MistyCopeland-byPhilipRomano.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/MistyCopeland-byPhilipRomano.jpg/1280px-MistyCopeland-byPhilipRomano.jpg',
             credit: 'Philip Romano, Wikimedia Commons (CC BY-SA 4.0)',
             caption: 'Ballet dancer Misty Copeland, who performed with Taylor in the same AMA medley.',
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/13/Carole_King_2002_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Carole_King_2002_%28cropped%29.jpg/1280px-Carole_King_2002_%28cropped%29.jpg',
             credit: 'John Mathew Smith, Wikimedia Commons (CC BY-SA 2.0)',
             caption: 'Carole King, who presented Taylor with the Artist of the Decade award at that AMAs ceremony.',
             kind: 'reference',
@@ -1674,14 +1674,14 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/fb/Panic_at_the_Disco_Im_Park_2016_%2811_von_11%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Panic_at_the_Disco_Im_Park_2016_%2811_von_11%29.jpg/1280px-Panic_at_the_Disco_Im_Park_2016_%2811_von_11%29.jpg',
             focalPoint: '50% 13%',
             credit: 'pitpony.photography / Frederik Ranninger (CC BY-SA 3.0)',
             caption: 'Brendon Urie of Panic! at the Disco, the featured artist on lead single "ME!"',
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/ac/Eras_Tour_-_Arlington%2C_TX_-_Lover_Act_1_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Eras_Tour_-_Arlington%2C_TX_-_Lover_Act_1_%28cropped%29.jpg/1280px-Eras_Tour_-_Arlington%2C_TX_-_Lover_Act_1_%28cropped%29.jpg',
             focalPoint: '52% 15%',
             credit: 'Ronald Woan, Wikimedia Commons (CC BY-SA 2.0)',
             caption: 'The Lover Act on the Eras Tour, years later — the album still opening the show she\'d go on to headline as its sole owner.',
@@ -2104,7 +2104,7 @@ export default {
         // pastel look that opened the Lover rollout.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
             credit: 'Glenn Francis via Wikimedia Commons, CC BY-SA 4.0',
             caption: 'Iridescent sequins at the 2019 iHeartRadio Music Awards — the pastel palette arriving weeks before "ME!".',
             focalPoint: '48% 22%',

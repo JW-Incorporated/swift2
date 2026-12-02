@@ -157,7 +157,7 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c2/Rebekah_Harkness_publicity_photo.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Rebekah_Harkness_publicity_photo.jpg/1280px-Rebekah_Harkness_publicity_photo.jpg',
             // Photo pass #762 (2026-08-08): downloaded and viewed — face is
             // upper-left of frame, gaze turned toward camera.
             focalPoint: '38% 32%',
@@ -701,7 +701,7 @@ export default {
           // (photographer Bruce Baker), URL verified HTTP 200 + image/jpeg,
           // downloaded and visually confirmed. Per-image focal points by eye.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/17/Aaron_Dessner_%28March_25%2C_2016%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Aaron_Dessner_%28March_25%2C_2016%29.jpg/1280px-Aaron_Dessner_%28March_25%2C_2016%29.jpg',
             credit: 'Bruce Baker (CC BY 2.0), via Wikimedia Commons',
             caption: 'For reference — Aaron Dessner, who co-wrote and produced "mad woman," on stage in March 2016.',
             kind: 'reference',
@@ -784,7 +784,7 @@ export default {
             focalPoint: '48% 40%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Aaron_Dessner_at_Way_Out_West_2014.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Aaron_Dessner_at_Way_Out_West_2014.jpg/1280px-Aaron_Dessner_at_Way_Out_West_2014.jpg',
             credit: 'Kim Metso (CC BY-SA 4.0), via Wikimedia Commons',
             caption: 'For reference — Aaron Dessner, who Taylor told not to overthink the production of the album\'s last-written song.',
             kind: 'reference',
@@ -1732,7 +1732,7 @@ export default {
           // page's text for the song's ticking pulse (CC BY 2.0,
           // extmetadata checked this session; subject vision-confirmed).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Justin_Vernon_at_Jazz_Fest_2012.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Justin_Vernon_at_Jazz_Fest_2012.jpg/1280px-Justin_Vernon_at_Jazz_Fest_2012.jpg',
             credit: 'Nikko Russano (CC BY 2.0), via Wikimedia Commons',
             caption: 'Justin Vernon of Bon Iver, whose ticking pulse runs under "peace," at Jazz Fest 2012.',
             kind: 'archival',
@@ -1828,7 +1828,7 @@ export default {
           // EXIF description — months before Ithaca's Big Machine purchase
           // started the masters saga).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
             credit: 'Glenn Francis (CC BY-SA 4.0), via Wikimedia Commons',
             caption: 'Taylor in March 2019, months before the first sale of her masters set the whole saga in motion.',
             kind: 'archival',
