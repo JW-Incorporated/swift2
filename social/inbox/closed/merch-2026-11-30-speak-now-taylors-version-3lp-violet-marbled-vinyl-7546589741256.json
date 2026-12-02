@@ -5,7 +5,7 @@
   "lane": "merch",
   "createdAt": "2026-11-30T02:00:19.199Z",
   "deadline": "2026-12-03T02:00:19.199Z",
-  "status": "open",
+  "status": "declined",
   "facts": {
     "name": "Speak Now (Taylor's Version) 3LP Violet Marbled Vinyl",
     "price": "38.99",
@@ -23,5 +23,6 @@
   "links": {
     "pr": null,
     "issue": null
-  }
+  },
+  "declinedReason": "Back-catalog vinyl listed in stock at its regular price: it would read the same next month, so timely scores 2, under the fast lane's hard floor of 4 (Tree daily draft 2026-12-02)."
 }
