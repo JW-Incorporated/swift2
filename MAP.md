@@ -58,6 +58,7 @@ docs `CLAUDE.md` points at:
 | `scripts/` | Repo automation: `check:*`, `validate:*`, `sync:*`, seeds, migrations | Don't re-do a chore by hand twice — codify it (Workflow rule 8) |
 | `scripts/social/` | Social pipeline. **`post-queue.mjs` and `delete-media.mjs` hit the LIVE accounts** | Don't invoke those two, ever. `guard.sh` denies it |
 | `scripts/content-engine/` | Content engine (`npm run karen` / `cie`) | — |
+| `scripts/content/wikimedia-thumbs.mjs`, `wikimedia-known-small.json`, `scripts/lib/wikimedia-thumbs.mjs`, `wikimedia-original-gate.mjs` (+ `wikimedia-thumbs.test.ts`) | Rewrites hot-linked Wikimedia Commons originals in `supabase/seed/**` to the Commons API's 1280px `/thumb/` URL (`--apply`; default dry run; `--check` offline). The allowlist JSON (originals <=1280px or missing from Commons) is written by `--apply`; `validate-content.mjs` runs the offline gate so a new original or unserved thumb width is a hard error | Wikimedia 429s hot-linked originals and 400s non-standard thumb widths; never hand-build thumb URLs; API only, >=1s apart, stops on 429 |
 | `social/` | Queue/posted/failed/metrics content + `calendar.md` | Don't hand-edit `posted/` — it is the ledger the poster dedupes against |
 | `supabase/` | Database project (migrations, config) | — |
 | `e2e/` | Playwright specs (`npm run test:e2e`) | — |

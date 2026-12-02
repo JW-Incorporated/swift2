@@ -125,35 +125,35 @@ export default {
             focalPoint: '39% 23%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/Grand_Ole_Opry_%2897056906%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Grand_Ole_Opry_%2897056906%29.jpg/1280px-Grand_Ole_Opry_%2897056906%29.jpg',
             credit: 'Ken Lund / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'The Grand Ole Opry House exterior, Feb. 2006 — seven months before her debut on this stage.',
             kind: 'reference',
             focalPoint: '50% 35%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/64/Dolly_parton_grand_ole_opry.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Dolly_parton_grand_ole_opry.jpg/1280px-Dolly_parton_grand_ole_opry.jpg',
             credit: 'Tech. Sgt. Cherie A. Thurlby, USAF (public domain)',
             caption: 'Dolly Parton performing on the actual Grand Ole Opry stage, under the same "GRAND OLE OPRY" roundel — the same stage Taylor debuted on, a different night.',
             kind: 'reference',
             focalPoint: '78% 55%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/52/101207-Nashville-GrandOleOpry-001.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/101207-Nashville-GrandOleOpry-001.JPG/1280px-101207-Nashville-GrandOleOpry-001.JPG',
             credit: "Bobak Ha'Eri / Wikimedia Commons, CC BY 3.0",
             caption: 'The Opry House grounds and garden entrance, October 2007.',
             kind: 'reference',
             focalPoint: '50% 40%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Grand_Ole_Opry_House_%28entrance_sign%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Grand_Ole_Opry_House_%28entrance_sign%29.jpg/1280px-Grand_Ole_Opry_House_%28entrance_sign%29.jpg',
             credit: 'Abbie Myers / Wikimedia Commons, CC BY-SA 4.0',
             caption: 'The Opry House\'s lit entrance sign, 2008.',
             kind: 'reference',
             focalPoint: '50% 60%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/Taylor_Swift_at_Yahoo_2007.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Taylor_Swift_at_Yahoo_2007.jpg/1280px-Taylor_Swift_at_Yahoo_2007.jpg',
             credit: 'Brian Cantoni / Wikimedia Commons, CC BY 2.0',
             caption: 'Holding a certified-sales plaque for the debut album at a Yahoo event, May 16, 2007.',
             kind: 'archival',
@@ -198,14 +198,14 @@ export default {
         // freely licensed photos; thumbnail repointed to the Aug. 2007 shot.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/bf/Gaylord_Entertainment_Center_2005-12-07.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Gaylord_Entertainment_Center_2005-12-07.jpg/1280px-Gaylord_Entertainment_Center_2005-12-07.jpg',
             credit: 'Wonderdawg777 / Wikimedia Commons, CC BY 2.0',
             caption: 'An aerial view of the Gaylord Entertainment Center — renamed Sommet Center in 2007, the arena where the 41st CMA Awards were held — Dec. 2005.',
             kind: 'reference',
             focalPoint: '35% 45%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/1f/Bridgestone_Arena_%2897058907%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Bridgestone_Arena_%2897058907%29.jpg/1280px-Bridgestone_Arena_%2897058907%29.jpg',
             credit: 'Ken Lund / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'A street-level view of the same downtown Nashville arena, Feb. 2006.',
             kind: 'reference',
@@ -219,14 +219,14 @@ export default {
             focalPoint: '50% 25%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/47/TaylorSwift4.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/TaylorSwift4.jpg/1280px-TaylorSwift4.jpg',
             credit: 'Brian Cantoni / Wikimedia Commons, CC BY 2.0',
             caption: 'Performing at a separate May 16, 2007 Yahoo appearance the same year.',
             kind: 'archival',
             focalPoint: '48% 25%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/16/Terry_%26_Filo_honor_country_music_star_Taylor_Swift_1.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Terry_%26_Filo_honor_country_music_star_Taylor_Swift_1.jpg/1280px-Terry_%26_Filo_honor_country_music_star_Taylor_Swift_1.jpg',
             credit: 'Yahoo! (CC BY 2.0), via Wikimedia Commons',
             caption: 'Onstage with Yahoo co-founder David Filo and then-CEO Terry Semel at the same May 16, 2007 appearance.',
             kind: 'archival',
@@ -882,7 +882,7 @@ export default {
             // replacement rather than removal. Replaced with an already-verified 2007 Commons
             // photo (curl 200, image/jpeg; opened and viewed — Taylor Swift on stage at a mic
             // stand holding a gold-record plaque, white dress, era-correct; CC BY 2.0, Brian Cantoni).
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg/1280px-Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg',
             credit: 'Brian Cantoni, Wikimedia Commons (CC BY 2.0) — Taylor Swift, 2007 (archival, era context; not the Rascal Flatts tour)',
             kind: 'archival',
             // Focal point set 2026-07-18 by viewing (1409x1995 portrait): her
@@ -944,7 +944,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg/1280px-Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg',
             credit: 'Wikimedia Commons — Taylor Swift, 2007 (archival, era context; not the Strait tour)',
             kind: 'archival',
             // Focal point set 2026-07-18 by viewing (1409x1995 portrait): face
@@ -959,7 +959,7 @@ export default {
           // API-verified CC BY 2.0; curl 200 image/jpeg 1786x2011, EXIF-dated
           // 2007-05-16, vision-confirmed distinct from the plaque shot.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a8/Taylor_Swift_at_Yahoo_2007_%282%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Taylor_Swift_at_Yahoo_2007_%282%29.jpg/1280px-Taylor_Swift_at_Yahoo_2007_%282%29.jpg',
             credit: 'Brian Cantoni, Wikimedia Commons (CC BY 2.0) — Taylor Swift performing, May 2007',
             caption: 'Mid-song in profile, spring 2007 — deep in the opening-act year that started with the Strait arenas in January.',
             kind: 'archival',
@@ -1690,7 +1690,7 @@ export default {
           // API-verified CC BY 2.0; curl 200 image/jpeg 2816x2112, EXIF-dated
           // 2007-05-16, vision-confirmed (sunglasses, white sundress).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/47/TaylorSwift4.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/TaylorSwift4.jpg/1280px-TaylorSwift4.jpg',
             credit: 'Brian Cantoni, Wikimedia Commons (CC BY 2.0) — Taylor Swift performing, May 2007',
             caption: 'Five years after writing "The Outside" alone at 12, the outsider is the one on stage — May 2007.',
             kind: 'archival',
@@ -1737,7 +1737,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg/1280px-Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg',
             focalPoint: '50% 24%',
             credit: 'Wikimedia Commons — Taylor Swift, 2007 (archival, era context; not the NSAI ceremony)',
             kind: 'archival',
@@ -1992,7 +1992,7 @@ export default {
         // pictured is not Taylor.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/8d/Jamie_Meyer_at_Bluebird_Cafe%2C_Nashville.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Jamie_Meyer_at_Bluebird_Cafe%2C_Nashville.jpg/1280px-Jamie_Meyer_at_Bluebird_Cafe%2C_Nashville.jpg',
             focalPoint: '37% 44%',
             credit: 'Uppsalaelle, CC BY-SA 4.0, via Wikimedia Commons',
             caption:
@@ -2573,7 +2573,7 @@ export default {
         // connected archival visual.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/69/DefLappardO2061218-24_%2849913647568%29_Cropped.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/DefLappardO2061218-24_%2849913647568%29_Cropped.jpg/1280px-DefLappardO2061218-24_%2849913647568%29_Cropped.jpg',
             focalPoint: '50% 28%',
             credit: 'Raph_PH, CC BY 2.0, via Wikimedia Commons',
             caption:
