@@ -149,11 +149,14 @@ export default {
       ],
     },
     {
+      // Date corrected 2026-12-02: this record said 2026-01-12. The video's own
+      // watch page gives the upload as 2026-02-08T05:00:02-08:00, two days after
+      // its Feb. 6 Apple Music premiere (see the "Opalite" song card).
       slug: 'opalite-mv',
       kind: 'music_video',
       title: 'Opalite',
       director: null,
-      releasedOn: '2026-01-12',
+      releasedOn: '2026-02-08',
       relatedSongs: ['Opalite'],
       tags: ['Music'],
       summary:
@@ -473,15 +476,20 @@ export default {
       releasedOn: '2025-10-02',
       summary:
         'On the Graham Norton couch as The Life of a Showgirl lands: album promo that detours into wedding plans, and an invitation for the host.',
-      youtubeId: 'NlOdFJmkEls',
-      channel: 'BBC',
+      // 2026-12-02: repointed from the BBC's upload of the same clip
+      // (NlOdFJmkEls), a channel that is not on the allowlist in
+      // packages/shared/src/youtube-channels.mjs, to the show's own upload:
+      // 1:42, posted 2025-10-04, channel id UC4PziMH5MvvsmqM0VCZTy-g.
+      youtubeId: 'dlEw0e2XJJU',
+      channel: 'The Graham Norton Show',
+      attribution: 'The Graham Norton Show — official YouTube channel',
       tags: ['Music', 'Relationship'],
       sources: [
         upload({
-          youtubeId: 'NlOdFJmkEls',
-          title: 'Taylor Swift Invites Graham Norton To Her Wedding - BBC',
-          channel: 'BBC',
-          note: "official upload on the BBC's own channel — oEmbed-verified 2026-08-12",
+          youtubeId: 'dlEw0e2XJJU',
+          title: 'Taylor Swift Invites Graham To Her Wedding | The Graham Norton Show',
+          channel: 'The Graham Norton Show',
+          note: "official upload on The Graham Norton Show's own channel, published 2025-10-04 — oEmbed-verified 2026-12-02 (HTTP 200, author_name matches)",
         }),
       ],
     }),
@@ -598,18 +606,22 @@ export default {
     }),
     {
       // Official visualizer for the BUNT. remix of "Opalite", posted to the
-      // verified Taylor Swift channel 2026-10-15 (youtube.com/watch?v=vZJXqv48lIc,
+      // verified Taylor Swift channel 2026-02-23 (youtube.com/watch?v=vZJXqv48lIc,
       // oEmbed-verified 2026-10-22). First video in the Showgirl era with kind
       // "visualizer" — the new WORKS value added for this slot (#6082).
+      // Date corrected 2026-12-02: this record said 2026-10-15, the day a
+      // content run first logged the video. The watch page's own upload
+      // timestamp is 2026-02-23T11:30:18-08:00, the same day as the other three
+      // remix visualizers below.
       slug: 'opalite-bunt-remix-visualizer',
       kind: 'visualizer',
       title: 'Opalite (BUNT. Remix) (Visualizer)',
       director: null,
-      releasedOn: '2026-10-15',
+      releasedOn: '2026-02-23',
       relatedSongs: ['Opalite'],
       tags: ['Music'],
       summary:
-        'Official visualizer for the BUNT. remix of "Opalite", released on the verified Taylor Swift channel 2026-10-15 — the first official Taylor video to carry the visualizer kind.',
+        'Official visualizer for the BUNT. remix of "Opalite", released on the verified Taylor Swift channel 2026-02-23 — the first official Taylor video to carry the visualizer kind.',
       symbolism: null,
       easterEggs: [],
       officialUrl: 'https://www.youtube.com/watch?v=vZJXqv48lIc',
