@@ -11,7 +11,8 @@
 // The file is DATA: only `v === 1` and a `workflow` that EXACTLY equals an
 // allowlisted name count. The dispatched name comes from ALLOWED, never from the
 // file; `reason` is never read into a command. A missing or garbled file, or an
-// unknown workflow, is a no-op (exit 0): this must never turn a routine red.
+// unknown workflow, is a no-op (exit 0). A valid request whose dispatch fails
+// exits 1: a silent failure here is what hid #7226 for two Sundays.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -49,7 +50,8 @@ export function run({ file = DEFAULT_FILE, repo = process.env.GITHUB_REPOSITORY 
     gh(args);
     log(`start-build-desk: dispatched ${workflow}.`);
   } catch (err) {
-    log(`::warning::start-build-desk: dispatch of ${workflow} failed: ${String(err?.message ?? err).split('\n')[0].slice(0, 200)}`);
+    log(`::error::start-build-desk: dispatch of ${workflow} failed: ${String(err?.message ?? err).split('\n')[0].slice(0, 200)}`);
+    return 1;
   }
   return 0;
 }

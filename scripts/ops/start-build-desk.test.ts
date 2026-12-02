@@ -54,12 +54,12 @@ describe('start-build-desk', () => {
     expect(JSON.stringify(log.mock.calls)).not.toContain('evil');
   });
 
-  it('turns a gh failure into a warning, exit 0', () => {
+  it('fails loudly when a valid request cannot be dispatched', () => {
     const log = vi.fn();
     const gh = vi.fn(() => {
       throw new Error('HTTP 403\nsecond line');
     });
-    expect(run({ file: fileWith(ok()), gh, log })).toBe(0);
-    expect(log.mock.calls[0][0]).toMatch(/^::warning::/);
+    expect(run({ file: fileWith(ok()), gh, log })).toBe(1);
+    expect(log.mock.calls[0][0]).toMatch(/^::error::/);
   });
 });
