@@ -177,6 +177,9 @@ jobs:
   # Founder decision 2026-10-06: plain deterministic job (no LLM), so a due
   # auto-defer never starts the Sonnet `run` job. The PAT is needed so the
   # auto-merge PR can trigger the required `build` check (GITHUB_TOKEN cannot).
+  # #7265: the PAT has no issue-write access, so the two issue writes (comment,
+  # label) run under this job's GITHUB_TOKEN via AUTO_DEFER_ISSUES_TOKEN; git,
+  # push and PR calls stay on the PAT.
   auto-defer:
     needs: gate
     if: needs.gate.outputs.autodefer == 'yes'
@@ -197,6 +200,7 @@ jobs:
       - name: Apply 7-day silence default to chase HAs
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+          AUTO_DEFER_ISSUES_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           AUTO_DEFER_AUTHOR: sffan15-sys
         run: |
