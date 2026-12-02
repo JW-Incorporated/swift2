@@ -7,6 +7,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — ops-fixer: max_turns 80 to 120, a stop rule, and the turn count on the stuck comment (#7217)
+
+**Decision (Claude, reversible).** `routine-ops-fix.yml` raises `max_turns` 80 to 120 (inside `timeout_minutes: 60`). `ops-fix.md` gains a stop rule in observable terms (about 60 tool calls or no named root cause after step 2: decide; about 90: stop editing and escalate). The existing `finish` job's stuck comment now names the cause: it downloads the run's `routine-usage` artifact and `scripts/ops/ops-fix-run-note.mjs` turns it into the reason ("hit its turn budget (error_max_turns: 81 of 80 turns, 15.9 min)"). Same label, same comment, same `ops-fix:stuck` once-per-issue guard; no second mechanism.
+
+**Why.** Usage telemetry for the last 13 runs (2026-11-26 to 12-02): turns 30, 33, 36, 43, 47, 66, 70, 70, 73, 79, 81, 81, 81. Three reached the cap (two failed `error_max_turns`, run 46187583446 among them, about 16-18 min and ~$7), five more used 66-79, so 80 sat on the edge of normal work and the cap killed runs that were still progressing. 120 is the same +50% step the Tree daily took (50 to 75, 2026-10-21) and the longest observed run (25 min at 81 turns) projects to about 37 min.
+
+**Alternatives.** Stop rule only (leaves legitimate 80-turn fixes failing); a larger cap with no stop rule (a truly stuck run burns more for nothing).
+
+**Reversal.** Revert the commit.
+
+Approved by: not yet — reversible.
+
+---
+
 ## 2026-11-11 — YouTube feed fetches fall back to the uploads-playlist feed; appearance-discovery stops failing on a YouTube outage
 
 **Decision (Claude, reversible):** after a YouTube channel feed's retries end in

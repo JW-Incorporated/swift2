@@ -101,7 +101,7 @@ jobs:
       model: claude-opus-5
       allowed_tools: "Bash,Read,Grep,Glob,Write,Edit"
       timeout_minutes: 60
-      max_turns: 80
+      max_turns: 120 # raised 80 -> 120 on 2026-12-02 (#7217): of the last 13 runs (11-26..12-02) 3 reached 81 turns (2 failed error_max_turns, ~16-18 min, ~$7 each) and 5 more used 66-79; the rest 30-47. 120 stays inside timeout_minutes 60 (docs/decisions.md 2026-12-02)
       checkout_token_secret: SOCIAL_POSTER_PAT
       concurrency_key: ${{ inputs.issue }}
       pre_run_artifact: ops-fix-issue
@@ -127,6 +127,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
+      - name: Fetch this run's usage telemetry (best-effort, for the stuck comment)
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: routine-usage
+          path: .scratch/usage
       - name: Guard the agent's PR from main's copy; escalate on failure
         env:
           GH_TOKEN: ${{ github.token }}
@@ -161,7 +167,7 @@ jobs:
               fi
             done
             if [ -z "$STUCK" ] && [ "$RUN_RESULT" != success ]; then
-              STUCK="the ops-fixer run ended $RUN_RESULT"
+              STUCK=$(node scripts/ops/ops-fix-run-note.mjs .scratch/usage/routine-usage.json "$RUN_RESULT") || STUCK="the ops-fixer run ended $RUN_RESULT"
             fi
           fi
           [ -z "$STUCK" ] && exit 0
