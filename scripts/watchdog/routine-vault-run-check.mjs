@@ -17,7 +17,7 @@
 // --event schedule` (server-side filtered, so a burst of manual
 // workflow_dispatch runs can never displace scheduled history out of the
 // fetched window):
-//   1. Any of the last N *scheduled* runs failed.
+//   1. Any of the last N *scheduled* runs failed (until the 2 newest succeed).
 //   2. No scheduled run has started in the last ~26h (missed schedule) —
 //      the cron fires daily at 16:07 UTC (routine-vault-run.yml), so 26h
 //      gives a comfortable grace window past the next expected fire without
@@ -48,6 +48,9 @@ export const WORKFLOW = 'routine-vault-run.yml';
 // not "audit the whole history" — that's what docs/agents/vault-run-plan.md
 // is for.
 export const LOOKBACK = 5;
+// Failures in the window stop counting once this many of the newest scheduled
+// runs have all succeeded, so the alert closes itself after recovery.
+export const RECOVERY_STREAK = 2;
 // The cron fires daily at 16:07 UTC. 26h is a full day plus a couple hours'
 // grace for ordinary GitHub Actions scheduling jitter (documented to slip
 // during high load — see watchdog.yml's own header) before calling a missed
@@ -93,13 +96,28 @@ export function evaluate({ runs, now = new Date() }) {
   const failures = recent.filter((r) => r.conclusion && r.conclusion !== 'success');
   const pending = recent.filter((r) => !r.conclusion);
 
+  const recovered =
+    scheduled.length >= RECOVERY_STREAK &&
+    scheduled.slice(0, RECOVERY_STREAK).every((r) => r.conclusion === 'success');
+
+  if (failures.length > 0 && recovered) {
+    return {
+      status: 'healthy',
+      reason: `The ${RECOVERY_STREAK} most recent scheduled run(s) of \`${WORKFLOW}\` succeeded (newest: ${newest.createdAt}), so the ${failures.length} earlier failure(s) among the last ${recent.length} no longer count. No missed schedule (newest run ${Math.round(ageH)}h ago).`,
+    };
+  }
+
   if (failures.length > 0) {
     const lines = failures
       .map((r) => `- ${r.createdAt}: \`${r.conclusion}\` — ${r.url || ''}`)
       .join('\n');
+    const lastSuccess = recent.find((r) => r.conclusion === 'success');
+    const lastSuccessText = lastSuccess
+      ? `The last success was ${lastSuccess.createdAt}.`
+      : `No success among the last ${recent.length}.`;
     return {
       status: 'failing',
-      reason: `${failures.length} of the last ${recent.length} scheduled run(s) of \`${WORKFLOW}\` did not succeed:\n${lines}`,
+      reason: `${failures.length} of the last ${recent.length} scheduled run(s) of \`${WORKFLOW}\` did not succeed. ${lastSuccessText} It clears once the ${RECOVERY_STREAK} most recent scheduled runs both succeed.\n${lines}`,
       failures,
     };
   }

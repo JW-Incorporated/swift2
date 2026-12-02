@@ -19,9 +19,40 @@ Format: date, decision, why, alternatives considered, who approved.
 - **Third gold edit (stock closers):** the first run that really tested this branch (11 of 11 negatives, 30 of 30 legacy) failed gold on `voice`: `3048a3491cb0` in all three passes and `9cad19630278` in one, each time naming a "Swifties will happily ..." closing line, the stock closer the writer's draft checks have rejected since "Fresh-draft checks" above. Gold must model the current rules, so both closers are now specific to the story, and the `3048a3491cb0` lead (flattened by the first gold edit) reads "Taylor's official site has given her debut album its own archive section as the record turns 20. Fans spotted the new section in late October, ..." (same edits in the negatives that copy those lines).
 - **`code_ref` never took effect:** `writer-tune.yml` checked out `code_ref`, then `setup-repo` checked out the dispatch ref again, so every "branch" run tested the dispatch ref (the summary's `codeSha` and the negative count show it). `setup-repo` now gets the same ref. Until this is on `main`, test a branch by dispatching the workflow on that branch.
 
-**Calibration (required before merge).** The run required by "News leads state the news" must pass on this branch before merge: `writer-tune.yml` dispatched on this branch, `calibrate_models=claude-opus-5-5`, 11 of 11 negatives failing on their named dimension. The coordinator runs it.
+**Calibration (required before merge).** The run required by "News leads state the news" must pass on this branch before merge: `writer-tune.yml` dispatched on this branch, `calibrate_models=claude-opus-5-5`, 11 of 11 negatives failing on their named dimension. **Passed 2026-12-02** (run 46980965817 on commit `1b843ddaf`): gold 5, 5, 5 of 5; negatives 11 of 11; legacy 30 of 30.
 
 **Reversal.** Revert the commit.
+
+---
+
+## 2026-12-02 — Fresh-draft checks: stock closers, process text and said-to hedges send a news draft back
+
+**Decision (Claude, reversible).** `evaluateCurrentItemWriting` gains a `draft` option, off by default. `composePost` sets it only when its caller opts in with `draftChecks: true`. The only callers that opt in are the hourly live cycle's two compose paths in `apps/worker/src/extract/v2-stage.ts`: `composeForStory` (new items) and `rewriteMergedForStory` (the merge rewrite). Backfill (`backfill-force.ts`, `backfill-rewrite.ts`), shadow mode, the tuning and calibration harness, and every read-time caller never run the checks. With the option on, the gate also reports:
+- `stock_closer:<label>`: a closer that could end any story (writer prompt: "Never write a stock closer that could follow any story"), from a short list seeded from the live feed.
+- `process_text:<label>`: the pipeline describing itself ("automated monitoring", "alerts do not specify", "the provided facts", a leaked `[f1]` id).
+- `hedge_said_to`: "is/was said/reported/believed to be/have" and "reported as" in the lead or body, added to the existing hedge count under the existing limits (lead 0, body 2). The headline is not counted, because the writer cannot rewrite it.
+The phrases live in `packages/shared/src/current-item-draft-checks.ts`, not `voice/rules.json`, because the social and content gates read that file. Quoted spans are never checked.
+
+**Strict vs advisory (coordinator ruling, same day).** `process_text` is strict. `stock_closer` and `hedge_said_to` are advisory: they can improve a post, but they can never hold one, because stories are scarce.
+- **Strict.** `process_text`, or any older gate reason, takes the existing path: the one rewrite with every reason named, then `writing_quality:<reason>` on a second failure.
+- **Advisory only.** When the original draft (D0) trips only advisory checks, it gets the one rewrite with the phrase named (D1). D1 is gated with advisory reasons ignored.
+  - If D1 passes the gate and the judge, D1 publishes.
+  - If D1 fails a strict gate reason, is invalid, defers, or fails the judge, `composePost` judges D0 exactly as it would have been judged before this change. D0 publishes if it passes; otherwise it is held with D0's judge reason.
+- **On any rewrite, advisory reasons are ignored.** So no hold reason is ever `writing_quality:stock_closer:*` or `writing_quality:hedge_said_to`.
+
+**Calls per story.** A story still gets at most two writer calls and two judge calls. The fallback branch is D0 write, D1 write, D1 judge, D0 judge; today's worst case is D0 write, D0 judge, D1 write, D1 judge. Each call reserves once on its own ledger (`usage_daily` writer/judge, per-run and daily caps), so the ledgers see the same per-story maximum.
+
+**Budget effect.** No single story spends more than today's worst case. But a story whose first draft trips any check now spends a second writer call where it used to spend one: the current copy of 16 of the 53 live items trips one. So the per-run writer cap (`WRITER_PER_RUN_CAP`, 40) is reached sooner. Once it is spent, the rest of the cycle's stories defer (`writerBudgetExhausted`). A deferral also counts toward `V2_MAX_ATTEMPTS = 3`, after which a story is given up. Watch `draftCheckTrips`, `draftFallbacksToOriginal` and `writerBudgetExhausted` in the `cycle complete` log for the first days. If the cap bites, set `NEWS_WRITER_DRAFT_CHECKS=off`.
+
+**Visible.** Each trip logs `news-worker: draft check story=<id> check=<reason> matched="<text>"`. An advisory trip that survives the rewrite logs `advisory_after_rewrite=...`, and a fallback logs one line. The cycle stats gain `draftCheckTrips` (per reason) and `draftFallbacksToOriginal`.
+
+**Known limit.** If D0 fails the judge in the fallback, it is held. Without this change, D0 would have had a judge-feedback rewrite. That case is not strictly "never worse": it would need a third writer call, which the budget does not allow.
+
+**Stored rows are untouched.** Read-time callers (`evaluateCurrentItemQuality`, the feed filters, the watchdog) never pass `draft`, so a live item can never disappear because of these checks. A test proves this.
+
+**Not covered.** Teaser leads stay with the judge: `leadFlags` remains measurement only, per the decision below. Cross-item repetition was dropped, with one live hit. Hedging a fact its own sources confirm is out of scope, because the gate does not receive fact confidence. Self-contradiction and stale tense are not covered either.
+
+**Off switch.** Set the env var `NEWS_WRITER_DRAFT_CHECKS` to `off` (or `0`, `false`, `disabled` or `no`) for the worker. Unset means on. Reversal: revert the commit.
 
 ---
 
