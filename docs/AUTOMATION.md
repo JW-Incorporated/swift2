@@ -104,7 +104,7 @@ Logic in `scripts/marjorie/routine-failure-triage.mjs`. Skipped, no issue: a can
 
 | Workflow | Trigger | LLM | Mutates | Docs |
 |---|---|---|---|---|
-| [`watchdog.yml`](../.github/workflows/watchdog.yml) | daily 14:35 + **hourly :05** | no | opens/closes `watchdog-alert` issues, emails founders; hourly step also keeps the single `Pipeline health is red` alert in step with the cached verdict (`scripts/ops/pipeline-health-alert.mjs`) | header (very thorough); `docs/ops/status-page.md` |
+| [`watchdog.yml`](../.github/workflows/watchdog.yml) | daily 14:35 + **hourly :05** | no | opens/closes `watchdog-alert` issues, emails founders; its daily chat-alarm sweep also closes stale `bot-chat-alarm` issues (`chat-alarm.mjs sweep`); hourly step also keeps the single `Pipeline health is red` alert in step with the cached verdict (`scripts/ops/pipeline-health-alert.mjs`) | header (very thorough); `docs/ops/status-page.md` |
 | [`e2e.yml`](../.github/workflows/e2e.yml) | daily 13:05 + dispatch | no | nothing (Playwright against live prod) | header |
 | [`a11y.yml`](../.github/workflows/a11y.yml) | daily 16:10 | no | nothing (axe/pa11y artifacts, non-blocking) | [`agents/laura.md`](agents/laura.md) |
 | [`unowned-sweep.yml`](../.github/workflows/unowned-sweep.yml) | issue events + daily 15:20 | no | applies `needs-triage`, refreshes one ledger issue | [`ops/unowned-queues.md`](ops/unowned-queues.md) |
@@ -138,7 +138,7 @@ displace one of those, not add a third.
 |---|---|---|---|---|
 | [`appearance-discovery.yml`](../.github/workflows/appearance-discovery.yml) | daily 13:40 **and 21:40** | no | files `intake` issues; stages templated `social/queue/*.json` drafts | Content Shift / Vault Run lane 1 |
 | [`cie-scan.yml`](../.github/workflows/cie-scan.yml) | daily 09:09 | no | files/dedupes `cie` tickets, commits the dated report to `docs/audits/engine/` | Karen (judgment half) |
-| [`news-worker.yml`](../.github/workflows/news-worker.yml) | every 4h (`10 1,5,9,13,17,21`) | optional (OpenAI classifier; rule-based fallback) | `news_*` tables, `news-digest` branch | News Triage routine |
+| [`news-worker.yml`](../.github/workflows/news-worker.yml) | every 4h (`10 1,5,9,13,17,21`) | optional (OpenAI classifier; rule-based fallback) | `news_*` tables, `news-digest` branch (candidate digest, plus rolling counts-only `news-cycle-stats.json`, never failing the job) | News Triage routine |
 
 These three are the clearest illustration of the two-tier model: each is the
 deterministic detector for a desk that supplies the judgment.

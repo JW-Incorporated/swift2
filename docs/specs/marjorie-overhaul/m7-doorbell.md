@@ -183,8 +183,28 @@ and there is still exactly one Marjorie and one Tree.
        runs now rather than at :18;
      - for `stuck` with no run at all, `gh workflow run bot-chat-poll.yml`.
 
-     Marjorie's hourly sweep closes the alert once it is resolved, as for
-     every watchdog alert.
+     **The closer is the sweep**, `chat-alarm.mjs sweep`
+     (`scripts/marjorie/lib/chat-alarm-sweep.mjs`), run by `watchdog.yml`'s
+     daily step (`continue-on-error`, `issues: write` already held) and after
+     every `alert` step. Through `upsert-alert.sh close` (exact title plus the
+     `watchdog-alert` label; at most 5 closes per run; a failure warns and
+     never fails the run) it closes:
+     - an open `Chat reply stuck` issue whose message is older than the
+       poll's 👀 claim window (`CLAIM_WINDOW_MS`, 7 days): `cleared: the
+       message is outside the alarm's window; reopen by hand if it still needs
+       a reply`;
+     - an open `Doorbell is not answering` / `Doorbell dispatch is failing`
+       issue not raised again for that long (the newest comment whose first
+       line is the title, else its creation time; `updatedAt` is not used,
+       since ops comments move it): `cleared: not raised again for <N> days;
+       the alarm reopens it if the doorbell fails again`.
+
+     The clock-silent alert closes itself. Separately, `check` asks to close a
+     `stuck` message's issue when it finds the message answered, but only if the
+     alarm is raised again for that same message, so it is not the closer. A
+     chat run existing for a `doorbell-dispatch-failed` message is not evidence
+     the doorbell recovered (the poll dispatches one right after raising the
+     alarm), so that stage always opens.
 
    *(Amended at build: a `[chat failed]` notice already there also ends a
    `stuck` check with no alert, since the founder has an answer. The
