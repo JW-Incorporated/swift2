@@ -41,7 +41,8 @@ PR/issue numbers and platform names only, never headlines, captions, URLs or use
 | S4 | `SOCIAL_FREEZE`, `CONTENT_AUTOMERGE_FREEZE`, `ROUTINES_PAUSED` set (repo variables) | any set (named) / never |
 | V1 | Age of the newest merged `vault/*` PR | over 36h / over 60h |
 | P1 | Non-draft PRs with auto-merge armed, by arm time (skips `hold`, `cie:escalate`, `founder-decision`) | oldest over 6h / over 24h |
-| A1 | Open `watchdog-alert` issues, by age | any over 48h / any over 5 days |
+| A1 | Open `watchdog-alert` issues that nobody is waiting on the owner for, by age (see below) | any over 48h / any over 5 days |
+| A1H | Info only, never counted: how many alerts wait on the owner, as HA numbers | never |
 | H1 | The cached verdict itself is stale (checked by the renderer) | never / over 26h, or never computed |
 
 Roll-up: red if any red; yellow if any yellow or unknown; info never counts. The same
@@ -54,7 +55,32 @@ render, `continue-on-error`, 3 minutes max, no secret) runs `pipeline-health.mjs
 which stores the verdict in a hidden `<!-- status-health {...} -->` marker in this issue's
 body, the same way the traffic numbers are cached. It recomputes at most every 6 hours while
 green and on every hourly run while not green. The renderer only reads the cache, so a dead
-compute step shows up as red (H1) instead of a stale green. v1 pings and files nothing.
+compute step shows up as red (H1) instead of a stale green.
+
+**A1 and the owner.** An open alert counts as *waiting on the owner* when an open entry in
+`HUMAN-ACTIONS.md` mentions the alert's issue number (for example `watchdog #6624` in
+HA #150). Those alerts are already tracked, so they do not turn A1 red; A1H lists them
+("2 alerts wait on the owner: HA #144, HA #150"). A1's thresholds apply only to the rest. The
+alert below is excluded from A1 by its exact title. If `HUMAN-ACTIONS.md` cannot be read, every
+alert counts and A1H says so. An entry that does not name the alert's number (it must appear in
+the entry text) does not match.
+
+**The alert.** The `watchdog` workflow's hourly "Pipeline health alert" step
+(`scripts/ops/pipeline-health-alert.mjs`, through `scripts/watchdog/upsert-alert.sh`, same
+environment and permissions as the held-alert backstop beside it, `continue-on-error`) keeps
+ONE `watchdog-alert` issue titled `Pipeline health is red`:
+
+- **Opens** when the cached verdict was red on two computations in a row (`overallRedStreak`
+  in the cache), or the cache is stale (over 26h: a dead compute step is red at once).
+- **Re-raises** (a comment) only when the set of red check ids changes. The issue body and each
+  re-raise carry a `Red check ids:` line, which is what the next run compares against.
+- **Closes** on the first computation that is not red ("cleared: all checks are green or
+  yellow as of ..."). The body lists the red lines as the page shows them (counts, ages,
+  numbers, platform and workflow names only) and the status issue number.
+- Marjorie's alert router does not know the title: the Discord line on open stays loud (unknown
+  titles are founder-facing) and her ops routine takes no action on it.
+- **Turn it off**: delete the "Pipeline health alert" step from `.github/workflows/watchdog.yml`
+  and close the issue by hand.
 
 - **Preview**: `node scripts/ops/pipeline-health.mjs --dry-run` (the default) prints the
   verdict from the public feed, git and `gh`, writing nothing. Never run `--apply` by hand.

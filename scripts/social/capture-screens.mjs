@@ -27,6 +27,7 @@
 import { chromium } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { isMain } from '../lib/is-main.mjs';
 import { resolveTarget, VIEWPORTS } from './lib/capture-targets.mjs';
 
 function parseArgs(argv) {
@@ -78,7 +79,7 @@ Options:
  * shipped as the mobile nav — found while regenerating the ig-portrait
  * library (#3157). These now wait on BottomNav's own mobile-visible buttons
  * instead. */
-async function waitForReady(page, readiness) {
+export async function waitForReady(page, readiness) {
   if (readiness === 'era') {
     await page.getByRole('slider', { name: /timeline scrubber$/i }).waitFor({ state: 'visible' });
     // First-visit-only "Got it" hint over the timeline ridge
@@ -108,6 +109,34 @@ async function waitForReady(page, readiness) {
   // Settle CSS transitions/animations (mode switches, dialog open, era-skin
   // theme swap) before the pixels are captured.
   await page.waitForTimeout(600);
+}
+
+/**
+ * The one way a capture opens the site: a fresh context at `viewport`, the
+ * page loaded to network idle, the opt-out widgets hidden, the surface settled.
+ * Shared with render-site-video.mjs so screenshots and videos cannot drift.
+ */
+export async function openSitePage(browser, { baseUrl, target, viewport, hide = [] }) {
+  // bypassCSP: the site's nonce-based style-src refuses addStyleTag's inline
+  // sheet, which made every capture throw before it reached the screenshot.
+  const context = await browser.newContext({
+    viewport: { width: viewport.width, height: viewport.height },
+    deviceScaleFactor: viewport.deviceScaleFactor,
+    bypassCSP: true,
+  });
+  const page = await context.newPage();
+  await page.goto(new URL(target.path, baseUrl).toString(), { waitUntil: 'networkidle' });
+  // Floating widgets that follow the viewport (FeedbackButton's "report an
+  // issue" bubble + its session-dismiss ×) are real, always-on site chrome
+  // for a visitor, but at the short ig-portrait frame they land on top of
+  // hero content instead of empty space below it — not something a
+  // marketing image should ship with. Opt in via `data-social-hide` on the
+  // element itself (see FeedbackButton.tsx) rather than hardcoding a
+  // selector here. `hide` is the caller's own extra list (the video renderer
+  // hides the item sheet's control row); screenshots pass none.
+  await page.addStyleTag({ content: `${['[data-social-hide]', ...hide].join(',')}{display:none!important}` });
+  await waitForReady(page, target.readiness);
+  return page;
 }
 
 async function main() {
@@ -146,21 +175,7 @@ async function main() {
 
   const browser = await chromium.launch();
   try {
-    const context = await browser.newContext({
-      viewport: { width: viewport.width, height: viewport.height },
-      deviceScaleFactor: viewport.deviceScaleFactor,
-    });
-    const page = await context.newPage();
-    await page.goto(new URL(target.path, baseUrl).toString(), { waitUntil: 'networkidle' });
-    // Floating widgets that follow the viewport (FeedbackButton's "report an
-    // issue" bubble + its session-dismiss ×) are real, always-on site chrome
-    // for a visitor, but at the short ig-portrait frame they land on top of
-    // hero content instead of empty space below it — not something a
-    // marketing image should ship with. Opt in via `data-social-hide` on the
-    // element itself (see FeedbackButton.tsx) rather than hardcoding a
-    // selector here.
-    await page.addStyleTag({ content: '[data-social-hide]{display:none!important}' });
-    await waitForReady(page, target.readiness);
+    const page = await openSitePage(browser, { baseUrl, target, viewport });
 
     await mkdir(path.dirname(args.out), { recursive: true });
     // fullPage: false — a fixed IG-frame crop of exactly the viewport, no
@@ -174,7 +189,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exitCode = 1;
-});
+if (isMain(import.meta.url, process.argv[1])) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}
