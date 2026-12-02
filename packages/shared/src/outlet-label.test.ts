@@ -31,6 +31,31 @@ describe('outletLabel', () => {
   it('falls back to a generic label when both name and URL are unusable', () => {
     expect(outletLabel({ name: '', url: '' })).toBe('Source');
   });
+
+  it('strips a trailing feed-label suffix from the live seed names', () => {
+    expect(outletLabel({ name: 'Deadline — Taylor Swift tag', url: 'https://deadline.com/x' })).toBe('Deadline');
+    expect(outletLabel({ name: 'BBC News — Taylor Swift topic', url: 'https://www.bbc.co.uk/x' })).toBe('BBC News');
+    expect(outletLabel({ name: 'NYT — Taylor Swift spotlight', url: 'https://www.nytimes.com/x' })).toBe('NYT');
+    expect(outletLabel({ name: 'The Guardian – Taylor Swift tag', url: 'https://www.theguardian.com/x' })).toBe('The Guardian');
+    expect(outletLabel({ name: 'Rolling Stone - Taylor Swift tag', url: 'https://www.rollingstone.com/x' })).toBe('Rolling Stone');
+  });
+
+  it('uses the host label for the artist own store and site', () => {
+    expect(outletLabel({ name: 'Taylor Swift — official store', url: 'https://store.taylorswift.com/x' })).toBe('taylorswift.com');
+    expect(outletLabel({ name: 'Taylor Swift — official site', url: 'https://www.taylorswift.com/x' })).toBe('taylorswift.com');
+    expect(outletLabel({ name: 'Taylor Swift — official store', url: '' })).toBe('Taylor Swift');
+  });
+
+  it('turns a raw page title into its leading outlet name', () => {
+    expect(outletLabel({ name: 'ABC News - Breaking News, Latest News and Videos', url: 'https://news.google.com/rss/articles/x' })).toBe('ABC News');
+    expect(outletLabel({ name: 'Latest News and Videos from Around the World, All Day Long, Updated Hourly', url: 'https://www.reuters.com/x' })).toBe('Reuters');
+  });
+
+  it('leaves legitimate names alone', () => {
+    for (const name of ['102.7 Coyote Country', 'People.com', 'ABC7 Los Angeles', 'The Hollywood Reporter', 'AOL.com', 'Ratings Game Music', 'Go Fug Yourself']) {
+      expect(outletLabel({ name, url: 'https://news.google.com/rss/articles/x' })).toBe(name);
+    }
+  });
 });
 
 describe('dedupeSourcesByOutlet', () => {
