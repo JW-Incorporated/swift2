@@ -6752,8 +6752,8 @@ export default {
           { outlet: 'Billboard', url: 'https://www.billboard.com/music/music-news/taylor-swift-red-coat-chiefs-game-dec-21-2024-1235863757' },
         ],
         photos: [{
-          url: 'https://www.usatoday.com/gcdn/authoring/authoring-images/2024/12/21/PNAS/77131684007-usatsi-25039857.jpg?crop=3608,2031,x0,y514&width=3200&height=1802&format=pjpg&auto=webp',
-          focalPoint: '50% 42%', credit: 'Jay Biggerstaff/Imagn Images, via USA Today',
+          url: 'https://www.billboard.com/wp-content/uploads/2024/12/taylor-swift-dec-21-2024-kansas-city-chiefs-game-billboard-1548.jpg?w=1024',
+          focalPoint: '50% 20%', credit: 'Scott Winters/Icon Sportswire via Getty Images, via Billboard',
           caption: 'Taylor arrives at Arrowhead in a red faux-fur coat on December 21, 2024.', kind: 'primary',
         }],
       },
