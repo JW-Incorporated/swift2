@@ -7,6 +7,7 @@ import {
   isEstablishedName,
   isOfficialDomain,
   lookupOutletTier,
+  lookupOutletUrl,
   OFFICIAL_DOMAINS,
   OUTLET_TIER_MAP,
   RUMOR_SOURCE_TIERS,
@@ -57,6 +58,18 @@ describe('lookupOutletTier / OUTLET_TIER_MAP', () => {
 
   it('returns undefined for an unlisted domain', () => {
     expect(lookupOutletTier('some-random-blog.example')).toBeUndefined();
+  });
+
+  it('maps an exact outlet name back to its listed site, and never guesses', () => {
+    expect(lookupOutletUrl('Billboard')).toBe('https://billboard.com');
+    expect(lookupOutletUrl(' the hollywood reporter ')).toBe('https://hollywoodreporter.com');
+    expect(lookupOutletUrl('Hollywood Reporter')).toBe('https://hollywoodreporter.com');
+    for (const name of ['', 'Billboard Japan', 'People.com', 'TV Insider', 'Google News']) {
+      expect(lookupOutletUrl(name)).toBeUndefined();
+    }
+    for (const entry of Object.values(OUTLET_TIER_MAP)) {
+      expect(lookupOutletTier(new URL(lookupOutletUrl(entry.name) ?? '').hostname)?.name).toBe(entry.name);
+    }
   });
 
   it('the map only ever grants the established tier', () => {

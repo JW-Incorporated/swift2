@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "policy": "Own-rendered, silent screen captures of the live site only (docs/decisions.md 2026-12-02, issue #7318): no downloaded or re-uploaded official or broadcast footage, no audio track. Entries are added only by the renderer, through its own PR; a draft references one by id. Bounds: scripts/social/lib/video-library.mjs VIDEO_BOUNDS.",
+  "videos": []
+}

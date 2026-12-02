@@ -1,0 +1,51 @@
+# Manual-only, one-off repair for source credits that name the aggregator
+# ("Google News", "unknown", or no name) instead of the publisher. Main only.
+# plan is a dry run that prints old -> new per row; apply renames the credit in
+# current_item.sources (+ the mirrored knowledge_doc) and news_story_source.
+# Names only: it never deletes a row and never changes a url or a tier.
+name: heal-source-labels
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'plan prints every change; apply writes them'
+        required: true
+        default: plan
+        type: choice
+        options:
+          - plan
+          - apply
+
+permissions:
+  contents: read
+
+concurrency:
+  group: heal-source-labels
+  cancel-in-progress: false
+
+jobs:
+  heal:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-repo
+        with:
+          npm-ci: 'true'
+
+      - name: Plan or apply source-credit repair
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = "apply" ]; then
+            npx --no-install tsx scripts/news/heal-source-labels.mjs --apply
+          else
+            npx --no-install tsx scripts/news/heal-source-labels.mjs
+          fi
