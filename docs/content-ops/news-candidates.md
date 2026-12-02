@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 106
+
+## Taylor Swift Shares Question Asked on First Date with Travis Kelce
+
+- first seen: 2026-12-02 17:36 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, Taylor Swift disclosed a lighthearted question she posed to Travis Kelce during their first date. The anecdote sheds light on their chemistry and playful nature as a couple.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-reveals-dumb-she-171246336.html
+
+## Taylor Swift Comments on Future Plans After Eras Tour
+
+- first seen: 2026-12-02 17:36 UTC | category: tour | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: In a recent statement, Taylor Swift expressed that she currently has 'no ideas' regarding a follow-up to her Eras Tour. This comment comes as fans speculate about her future projects and performances.
+- sources:
+  - [established] People — https://people.com/taylor-swift-has-no-ideas-about-follow-up-eras-tour-12294693
+
+## Taylor Swift Discusses Fame and Control with Julia Roberts
+
+- first seen: 2026-12-02 17:36 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: In a recent Billboard interview, Taylor Swift converses with Julia Roberts about navigating fame and the scrutiny that comes with it. Their discussion delves into Swift's experiences and her approach to maintaining control over her narrative.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-interview-julia-roberts-favorite-album-song-control-1236392986/
+
+## Taylor Swift Delays Movie Plans, Report Says
+
+- first seen: 2026-12-02 17:36 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: According to a report, Taylor Swift has decided not to pursue making her movie in the near future. This news comes amidst her busy schedule and other commitments.
+- sources:
+  - [unverified] Vulture — https://www.vulture.com/article/taylor-swift-movie-scripts-update.html
 
 ## Key Insights from Taylor Swift's Hollywood Reporter Interview
 
@@ -42,14 +74,6 @@ Stories: 102
 - summary: In an interview with Julia Roberts, Taylor Swift emphasized the need for protections against AI in the music industry, highlighting the importance of safeguarding her albums and personal images.
 - sources:
   - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-on-ai-wedding-dress-criticism-1235667933/
-
-## Taylor Swift Talks About Fake Wedding Photos of Travis Kelce
-
-- first seen: 2026-12-02 16:36 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift has commented on the fake pictures circulating regarding a wedding with Travis Kelce, stating that the situation is 'weird.'
-- sources:
-  - [unverified] unknown — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-finally-addresses-fake-153540646.html
 
 ## Taylor Swift discusses wedding photos and upcoming projects
 
@@ -74,6 +98,15 @@ Stories: 102
 - summary: Taylor Swift has publicly responded to false wedding photos making the rounds, expressing her displeasure and emphasizing her desire to see her dress featured in the images. The statement highlights her stance on personal misrepresentation.
 - sources:
   - [unverified] E! News — https://www.eonline.com/news/1438549/taylor-swift-addresses-fake-travis-kelce-wedding-dress-photos-backlash
+
+## Taylor Swift Talks About Fake Wedding Photos of Travis Kelce
+
+- first seen: 2026-12-02 16:36 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has commented on the fake pictures circulating regarding a wedding with Travis Kelce, stating that the situation is 'weird.'
+- sources:
+  - [unverified] Extra — https://extratv.com/2026/12/02/taylor-swift-reveals-wedding-detail-that-had-guests-calling-her-big-day-the-night-of-my-life/
+  - [unverified] unknown — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-finally-addresses-fake-153540646.html
 
 ## Taylor Swift Responds to Requests for Dior Wedding Dress Preview
 
@@ -139,14 +172,6 @@ Stories: 102
 - sources:
   - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-features/taylor-swift-interview-julia-roberts-1236766228/
 
-## Taylor Swift Shares Uncertainty About Future Tour Plans
-
-- first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In a recent statement, Taylor Swift expressed that she currently has no ideas regarding her next tour. This comment raises questions about her upcoming performances.
-- sources:
-  - [unverified] Consequence of Sound — https://consequence.net/2026/12/taylor-swift-next-tour-no-idea/
-
 ## Taylor Swift Featured in Hollywood Reporter Cover Shoot
 
 - first seen: 2026-12-02 14:36 UTC | category: fashion | importance: 7
@@ -155,16 +180,25 @@ Stories: 102
 - sources:
   - [established] The Tennessean — https://www.tennessean.com/picture-gallery/entertainment/music/taylor-swift/2026/12/02/taylor-swift-stuns-in-new-hollywood-reporter-cover-shoot/93048702007/
 
+## Taylor Swift Shares Uncertainty About Future Tour Plans
+
+- first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: In a recent statement, Taylor Swift expressed that she currently has no ideas regarding her next tour. This comment raises questions about her upcoming performances.
+- sources:
+  - [unverified] Consequence of Sound — https://consequence.net/2026/12/taylor-swift-next-tour-no-idea/
+
 ## Taylor Swift Discusses 2028 Concert Lineup Speculation
 
 - first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: Amid ongoing speculation regarding a potential 2028 concert lineup, Taylor Swift has finally addressed the rumors surrounding her upcoming tour plans. Fans eagerly await further details as she clarifies her position on the matter.
 - sources:
   - [unverified] Digg — https://digg.com/entertainment/jnlujph9
   - [unverified] Page Six — https://pagesix.com/2026/12/02/entertainment/taylor-swift-finally-addresses-tour-rumors-amid-rampant-speculation-about-2028-concert-lineup/
   - [established] People — https://people.com/taylor-swift-speaks-out-about-her-wedding-to-travis-kelce-for-the-first-time-12294340
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318357456.html
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-suits-hollywood-reporter-143537825.html
 
 ## Taylor Swift Faces Over 120,000 Euros in Taxes for NYC Homes
 
