@@ -26,7 +26,7 @@ import { weightedTweetLength } from './x-length.mjs';
 import { MAX_X_IMAGES } from './platforms.mjs';
 import { SOCIAL_APPROVERS } from './approvers.mjs';
 import { approvalStatus } from './queue.mjs';
-import { creditsMatch } from './photo-library.mjs';
+import { creditsMatch, isBlockedPhotoEntry } from './photo-library.mjs';
 import { validateVideoItem } from './video-item.mjs';
 
 /** Platforms the poster can actually publish to (post-queue.mjs's postOne). */
@@ -183,6 +183,7 @@ export function validatePhotoInventoryBinding(item, photoLibrary) {
   }
   const photo = photoLibrary.find((entry) => entry.id === item.photoId);
   if (!photo) return [`photoId: ${JSON.stringify(item.photoId)} is not in social/photo-library.json.`];
+  if (isBlockedPhotoEntry(photo)) return [`photoId: ${JSON.stringify(item.photoId)} is blocked in social/photo-library.json and can never be posted — ${photo.blocked.trim()}`];
   if (photoTiles.length !== 1 || photoTiles[0] !== photo.mediaPath || !creditsMatch(item.mediaCredit, photo.credit) || item.mediaSource !== photo.source) {
     return ['photoId: must use its inventory media path, exact credit, and exact source so attribution cannot drift.'];
   }
