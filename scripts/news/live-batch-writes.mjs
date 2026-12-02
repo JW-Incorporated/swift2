@@ -1,9 +1,11 @@
 // The database writes behind scripts/news/correct-live-batch.mjs. Every current_item update is guarded
-// on the updated_at the run last saw and on retracted_at staying null, so a row that changed under the
-// run is refused, never overwritten. The knowledge_doc mirror (id `current:<item id>`) is best effort:
-// a missing doc is reported, not an error.
+// on the updated_at the run last saw and on retracted_at and merged_into staying null, so a row that
+// changed under the run is refused, never overwritten. Each write function pushes the name of every
+// step it completes onto `steps`, so a throw mid-op can report exactly what was already written. The
+// knowledge_doc mirror (id `current:<item id>`) is best effort: a missing doc is reported, not an error.
 
-import { markDuplicateMerged, unionSources } from '../../apps/worker/src/extract/write-knowledge.ts';
+import { bestSourceTier, markDuplicateMerged, unionSources } from '../../apps/worker/src/extract/write-knowledge.ts';
+import { feedItems } from './live-batch-load.mjs';
 import { CORRECTION_SNAPSHOT_REASON } from './correct-current-item.mjs';
 
 function guarded(query, entry) {
@@ -26,12 +28,10 @@ async function mirrorDoc(db, id, payload) {
   return (data ?? []).length > 0;
 }
 
-async function hideDoc(db, id, iso) {
-  const { data, error } = await db.from('knowledge_doc').select('id,expires_at').eq('id', `current:${id}`).maybeSingle();
+export async function readDoc(db, id) {
+  const { data, error } = await db.from('knowledge_doc').select('id,expires_at,sources').eq('id', `current:${id}`).maybeSingle();
   if (error) throw new Error(`load knowledge_doc current:${id}: ${error.message}`);
-  if (!data) return { docFound: false, docPrevious: null };
-  await mirrorDoc(db, id, { expires_at: iso, updated_at: iso });
-  return { docFound: true, docPrevious: data.expires_at ?? null };
+  return data ? { found: true, expires_at: data.expires_at ?? null, sources: data.sources ?? null } : { found: false, expires_at: null, sources: null };
 }
 
 async function snapshotOnce(db, entry) {
@@ -49,32 +49,43 @@ async function snapshotOnce(db, entry) {
   entry.snapshotted = true;
 }
 
-export async function writeEdit(db, entry, plan, iso) {
-  await snapshotOnce(db, entry);
+export async function writeEdit(db, entry, plan, iso, steps) {
+  if (!entry.snapshotted) { await snapshotOnce(db, entry); steps.push('snapshot'); }
   if (!(await updateItem(db, entry, { [plan.field]: plan.value, updated_at: iso }))) return null;
+  steps.push(`current_item.${plan.field}`);
   const doc = plan.field === 'headline' ? { title: plan.value }
     : plan.field === 'facts' ? null
       : { text: `${entry.cur.summary} ${entry.cur.detail}`.trim() };
   const mirrored = doc ? await mirrorDoc(db, entry.id, { ...doc, updated_at: iso }) : false;
+  if (doc) steps.push('knowledge_doc mirror');
   return { mirrored };
 }
 
-export async function writeMerge(db, dup, survivor, iso) {
-  const kept = survivor.cur.sources ?? [];
-  const sources = unionSources(kept, dup.cur.sources ?? []);
-  const before = { sources: kept, heat: survivor.cur.heat };
-  let docSources = false;
-  if (sources.length > kept.length) {
-    if (!(await updateItem(db, survivor, { sources, heat: sources.length, updated_at: iso }))) return null;
-    docSources = await mirrorDoc(db, survivor.id, { sources, updated_at: iso });
-  }
-  await markDuplicateMerged(db, dup.id, survivor.id);
-  const doc = await hideDoc(db, dup.id, iso);
-  return { before, carried: sources.length - kept.length, docSources, previousExpiresAt: dup.cur.expires_at, ...doc };
+export function mergedSurvivorColumns(survivor, dup, iso) {
+  const sources = unionSources(survivor.cur.sources ?? [], dup.cur.sources ?? []);
+  return { sources, heat: sources.length, source_tier: bestSourceTier(sources.map((source) => source.tier)), last_checked_on: iso.slice(0, 10), updated_at: iso };
 }
 
-export async function writeRetire(db, entry, iso) {
-  const previousExpiresAt = entry.cur.expires_at;
+export async function writeMerge(db, dup, survivor, iso, now, steps) {
+  const { data: fresh, error } = await feedItems(db, dup.eraId, now, 'id,updated_at').eq('id', dup.id).maybeSingle();
+  if (error) throw new Error(`re-read duplicate ${dup.id}: ${error.message}`);
+  if (!fresh || (fresh.updated_at ?? null) !== (dup.cur.updated_at ?? null)) return null;
+  const columns = mergedSurvivorColumns(survivor, dup, iso);
+  const carried = columns.sources.length - (survivor.cur.sources ?? []).length;
+  if (!(await updateItem(db, survivor, columns))) return null;
+  steps.push('survivor sources, heat, source_tier, last_checked_on');
+  if (await mirrorDoc(db, survivor.id, { sources: columns.sources, updated_at: iso })) steps.push('survivor knowledge_doc sources');
+  await markDuplicateMerged(db, dup.id, survivor.id);
+  steps.push('duplicate merged_into and expires_at');
+  const docHidden = await mirrorDoc(db, dup.id, { expires_at: iso, updated_at: iso });
+  if (docHidden) steps.push('duplicate knowledge_doc expires_at');
+  return { carried, docHidden };
+}
+
+export async function writeRetire(db, entry, iso, steps) {
   if (!(await updateItem(db, entry, { expires_at: iso, updated_at: iso }))) return null;
-  return { previousExpiresAt, ...(await hideDoc(db, entry.id, iso)) };
+  steps.push('current_item.expires_at');
+  const docHidden = await mirrorDoc(db, entry.id, { expires_at: iso, updated_at: iso });
+  if (docHidden) steps.push('knowledge_doc expires_at');
+  return { docHidden };
 }

@@ -14,11 +14,15 @@ const noScreen = () => null;
 type Op = Record<string, any>;
 const edit = (over: Op = {}): Op => ({ op: 'edit', id: A, field: 'summary', old: 'Lead sentence.', new: 'Corrected sentence.', ...over });
 
-async function run(ops: Op[], rows: Record<string, Record<string, unknown>[]>, apply = false, screen = noScreen) {
-  const fake = fakeDb(rows);
+type Extra = { gate?: (cur: Record<string, unknown>) => string; fail?: (call: { table: string; op: string; payload?: Record<string, unknown> }) => boolean };
+
+async function run(ops: Op[], rows: Record<string, Record<string, unknown>[]>, apply = false, screen: (text: string) => string | null = noScreen, extra: Extra = {}) {
+  const fake = fakeDb(rows, { fail: extra.fail });
   const lines: string[] = [];
-  const summary = await correctLiveBatch(fake.db as never, ops, { apply, now: NOW, screen, log: (line: string) => lines.push(line) });
-  return { ...fake, summary, lines, text: lines.join('\n') };
+  const writesAtLine: number[] = [];
+  const log = (line: string) => { lines.push(line); writesAtLine.push(fake.calls.length); };
+  const summary = await correctLiveBatch(fake.db as never, ops, { apply, now: NOW, screen, log, gate: extra.gate ?? (() => 'ok') });
+  return { ...fake, summary, lines, writesAtLine, text: lines.join('\n') };
 }
 const world = () => ({ current_item: [item(A), item(B), item(C)], knowledge_doc: [{ id: `current:${A}`, title: 't', text: 'x', sources: [], expires_at: '2027-02-01T00:00:00.000Z' }, { id: `current:${B}`, title: 't', text: 'x', sources: [], expires_at: '2027-02-01T00:00:00.000Z' }], current_item_copy_snapshot: [] });
 const writes = (calls: { op: string }[]) => calls.filter((call) => call.op !== 'select');
@@ -33,7 +37,7 @@ describe('dry run', () => {
     expect(r.text).toContain('old: "Lead sentence."');
     expect(r.text).toContain('new: "Corrected sentence."');
     expect(r.text).toContain(`would apply #3 merge ${B}`);
-    expect(r.text).toContain('dry run summary: applied 0, would apply 3, refused 1');
+    expect(r.text).toContain('dry run summary: applied 0, would apply 3, refused 1, failed 0');
   });
 });
 
@@ -81,7 +85,7 @@ describe('apply edits', () => {
       return original(table);
     }) as never;
     const lines: string[] = [];
-    const summary = await correctLiveBatch(fake.db as never, [edit()], { apply: true, now: NOW, screen: noScreen, log: (l: string) => lines.push(l) });
+    const summary = await correctLiveBatch(fake.db as never, [edit()], { apply: true, now: NOW, screen: noScreen, log: (l: string) => lines.push(l), gate: () => 'ok' });
     expect(summary.refused[0].reason).toContain('changed during the run');
     expect(rows.current_item[0].summary).toBe('Lead sentence. Second sentence.');
   });
@@ -134,7 +138,7 @@ describe('merge', () => {
     expect(new Date(String(r.rows.current_item[1].expires_at)).getTime()).toBeGreaterThan(0);
     expect(r.rows.knowledge_doc[1].expires_at).toBe(NOW.toISOString());
     expect(r.rows.knowledge_doc[0].sources).toHaveLength(2);
-    expect(r.text).toContain(`undo merge of ${B}: set current_item.merged_into = null and expires_at = "2027-02-01T00:00:00.000Z"`);
+    expect(r.text).toContain(`UNDO merge ${B} into ${A}: on ${B} set merged_into = null, expires_at = "2027-02-01T00:00:00.000Z"`);
   });
 
   const refusals: [string, Op[], Record<string, unknown>, string][] = [
@@ -163,7 +167,7 @@ describe('retire', () => {
     expect(r.rows.current_item[0]).toMatchObject({ expires_at: NOW.toISOString(), updated_at: NOW.toISOString(), redline_ok: true });
     expect(r.rows.knowledge_doc[0].expires_at).toBe(NOW.toISOString());
     expect(r.text).toContain('expires_at: "2027-02-01T00:00:00.000Z" ->');
-    expect(r.text).toContain(`undo retire of ${A}: set expires_at = "2027-02-01T00:00:00.000Z"`);
+    expect(r.text).toContain(`UNDO retire ${A}: set expires_at = "2027-02-01T00:00:00.000Z"`);
     expect(r.calls.map((call) => `${call.table}:${call.op}`)).toEqual(['current_item:update', 'knowledge_doc:update']);
   });
 });
@@ -209,10 +213,10 @@ describe('main', () => {
   it('runs a dry run by default and applies only on APPLY_BATCH=true', async () => {
     const dir = await dirWith(JSON.stringify([edit()]));
     const dry = fakeDb(world());
-    await main([], { env: env(), client: dry.db, batchDir: dir, now: NOW, screen: noScreen, log: () => {} });
+    await main([], { env: env(), client: dry.db, batchDir: dir, now: NOW, screen: noScreen, log: () => {}, gate: () => 'ok' });
     expect(writes(dry.calls)).toEqual([]);
     const live = fakeDb(world());
-    await main([], { env: env({ APPLY_BATCH: 'true' }), client: live.db, batchDir: dir, now: NOW, screen: noScreen, log: () => {} });
+    await main([], { env: env({ APPLY_BATCH: 'true' }), client: live.db, batchDir: dir, now: NOW, screen: noScreen, log: () => {}, gate: () => 'ok' });
     expect(writes(live.calls).length).toBeGreaterThan(0);
   });
 

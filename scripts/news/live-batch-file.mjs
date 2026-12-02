@@ -25,6 +25,7 @@ function validateOp(op, where) {
   const fail = (message) => { throw new Error(`malformed batch: op ${where}: ${message}`); };
   if (!op || typeof op !== 'object' || Array.isArray(op)) fail('not an object');
   if (!UUID.test(op.id ?? '')) fail('id must be a uuid');
+  if ('carry' in op) fail('carry is not supported; put carried facts in an edit on the survivor');
   if (op.verified !== undefined && typeof op.verified !== 'boolean') fail('verified must be true or false');
   if (op.op === 'edit') {
     if (TEXT_FIELDS.includes(op.field)) {
@@ -38,7 +39,6 @@ function validateOp(op, where) {
   } else if (op.op === 'merge') {
     if (!UUID.test(op.into ?? '')) fail('into must be a uuid');
     if (!text(op.reason)) fail('reason must be a non-empty string');
-    if (op.carry !== undefined && (!Array.isArray(op.carry) || !op.carry.every((entry) => typeof entry === 'string'))) fail('carry must be an array of strings');
   } else if (op.op === 'retire') {
     if (!text(op.reason)) fail('reason must be a non-empty string');
   } else fail(`unknown op ${JSON.stringify(op.op)}`);

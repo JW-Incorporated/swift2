@@ -1,25 +1,6 @@
 [
   {
     "op": "edit",
-    "id": "37074cfc-8245-4669-8e48-375fed0a357a",
-    "field": "detail",
-    "old": "at the 60th CMA Awards on November 18 at Music City Center in Nashville",
-    "new": "at the 60th CMA Awards on November 18 at Bridgestone Arena in Nashville",
-    "basis": "Deadline red-carpet gallery (source on #9): \"Taylor Swift attends the 60th CMA Awards held on Nov. 18, 2026 at the Bridgestone Arena in Nashville, Tennessee.\" Billboard's \"Music City Center\" appears only in a Getty photo caption.",
-    "verified": true
-  },
-  {
-    "op": "edit",
-    "id": "37074cfc-8245-4669-8e48-375fed0a357a",
-    "field": "facts",
-    "factId": "f1",
-    "old": "Taylor presented Brooks & Dunn with the Willie Nelson Lifetime Achievement Award at the 60th CMA Awards on November 18, 2026, at Music City Center in Nashville.",
-    "new": "Taylor presented Brooks & Dunn with the Willie Nelson Lifetime Achievement Award at the 60th CMA Awards on November 18, 2026, at Bridgestone Arena in Nashville.",
-    "basis": "Deadline gallery caption: \"held on Nov. 18, 2026 at the Bridgestone Arena in Nashville, Tennessee.\"",
-    "verified": true
-  },
-  {
-    "op": "edit",
     "id": "16c4c046-f30b-4ec2-a95f-83a4c3faf434",
     "field": "detail",
     "old": "Kloss's mom Andrea and Donna Kelce were also in the suite",
@@ -59,26 +40,17 @@
     "op": "edit",
     "id": "9d5ab76a-d5b2-4196-bd5a-1a01b981f3ea",
     "field": "summary",
-    "old": "An expanded edition did exactly what Swifties hoped it would, sending Taylor's current album right back to the summit of the albums chart. The return stretches a run that now trails just one other record in her catalog, and the new single may be headed for the top as well.",
-    "new": "The Life of a Showgirl returned to No. 1 on the Billboard 200 for a 13th week after The Encore added four new songs, earning 173,000 equivalent units. Only The Tortured Poets Department, with 17 weeks, has spent longer on top among her albums.",
+    "old": "An expanded edition did exactly what Swifties hoped it would, sending Taylor's current album right back to the summit of the albums chart.",
+    "new": "Taylor's current album returned to the top of the Billboard 200 for a 13th week after its expanded edition added four bonus songs.",
     "basis": "Variety: \"The deluxe edition collected 173,000 equivalent units in its first week\"; \"Her record for that is held by \\\"The Tortured Poets Department,\\\" which spent 17 weeks atop the chart.\"",
-    "verified": true
-  },
-  {
-    "op": "edit",
-    "id": "3e793257-a7f7-4818-b3e1-a4afa8daae32",
-    "field": "summary",
-    "old": "The year-end streaming recaps are rolling in, and they do not tell the same story about Taylor's year. One service puts her at the very top, another has her a couple of steps down, and the gap between them says a lot about who is pressing play on which app. That makes the full picture more interesting than any single chart.",
-    "new": "Amazon Music named Taylor its artist of the year for 2026, while Spotify Wrapped ranks her third worldwide and second in the US.",
-    "basis": "BBC: \"Amazon Music gave that title to Taylor Swift.\" Deadline: \"Drake and Taylor Swift are second and third music artists globally\"; US: \"Drake, Taylor Swift and Morgan Wallen are the top 3 artists\".",
     "verified": true
   },
   {
     "op": "edit",
     "id": "e437aa0e-77fe-497c-bc07-34c81aebc7e1",
     "field": "summary",
-    "old": "The year-end chart recap is out, and it gives its biggest artist crown to a very familiar name. Swifties will care most about the history behind this one: nobody else has won this honor anywhere near as often, and the Showgirl run did a lot to get her there.",
-    "new": "Billboard named Taylor its Top Artist of 2026, a record-extending fifth year-end win; no other act has topped the recap even four times.",
+    "old": "The year-end chart recap is out, and it gives its biggest artist crown to a very familiar name.",
+    "new": "The year-end Top Artists recap puts Taylor first for the fifth time, and no other act has led it even four times.",
     "basis": "Billboard: \"She's the year-end Top Artist for a record-extending fifth time.\" \"Swift is the only act to lead the year-end Top Artists recap for a fifth (or even fourth) time.\"",
     "verified": true
   },
@@ -93,19 +65,10 @@
   },
   {
     "op": "edit",
-    "id": "72016e58-b563-447b-89e3-10ffa13036f0",
-    "field": "summary",
-    "old": "Magazine profiles of Taylor usually start arguments about her. This one has people arguing about the magazine instead, and the doubts over whether it holds up as journalism have spread well beyond the fandom, from critics' columns to podcast studios.",
-    "new": "Vanity Fair's \"The Mastermind\" never names Taylor, calling her \"The Star,\" and Variety's Chris Willman argues it is not reported journalism in the way the magazine presents it.",
-    "basis": "Variety (Willman): \"euphemize Swift as \\\"The Star\\\"\"; headline \"Is Vanity Fair's Hit Piece on Taylor Swift Really Journalism?\"",
-    "verified": true
-  },
-  {
-    "op": "edit",
     "id": "be82db77-ac7d-4fbc-a593-56091821d797",
     "field": "summary",
-    "old": "Taylor walked back into country music's biggest night with a nominated song, but the trophy went home with someone else. The winner had something warm to say about Taylor, though, and that is the part Swifties will hang on to after a night that felt like a homecoming.",
-    "new": "Ella Langley's \"Choosin' Texas\" beat Taylor's \"I Knew It, I Knew You\" for Single of the Year at the 60th CMA Awards, and Langley said she is a fan of how hard Taylor fights for her artistry.",
+    "old": "Taylor walked back into country music's biggest night with a nominated song, but the trophy went home with someone else.",
+    "new": "Single of the Year at the 60th annual CMA Awards went to Langley's 'Choosin' Texas', which beat Taylor's nominated Toy Story 5 song.",
     "basis": "Rolling Stone: \"Ella Langley beat out Taylor Swift for Single of the Year at the 60th annual CMA Awards\"; \"I'm a fan of how hard she fights for her artistry\".",
     "verified": true
   },
@@ -113,8 +76,8 @@
     "op": "edit",
     "id": "37074cfc-8245-4669-8e48-375fed0a357a",
     "field": "summary",
-    "old": "Taylor came back to country music's biggest night as a nominee, but the moment Swifties will replay is the one where she stood at the mic to honor someone else. The duo in question is one she credits with helping her along the way, and for fans who met her in her Nashville days, that makes it a full-circle scene.",
-    "new": "Taylor presented Brooks & Dunn with the Willie Nelson Lifetime Achievement Award at the 2026 CMAs, saying the duo have mentored and supported many artists over the years, herself included.",
+    "old": "Taylor came back to country music's biggest night as a nominee, but the moment Swifties will replay is the one where she stood at the mic to honor someone else.",
+    "new": "Taylor gave Brooks & Dunn the lifetime achievement honor at the 60th CMA Awards on November 18.",
     "basis": "Billboard: \"They've mentored and supported so many over artists over the years, like me,\" she said.",
     "verified": true
   },
@@ -122,8 +85,8 @@
     "op": "edit",
     "id": "11d9087d-954d-458a-a1ed-c6b23b539223",
     "field": "summary",
-    "old": "A copy of the cowboy boots from her earliest days carried Taylor back onto country music's biggest stage, and here is why that detail hit home. The night paired her newest movie song with a throwback fans almost never get live, right in the city where her career started.",
-    "new": "Taylor played the CMA Awards stage for the first time in 13 years, performing \"I Knew It, I Knew You\" and working in a chorus of \"Our Song\" with Keith Urban.",
+    "old": "A copy of the cowboy boots from her earliest days carried Taylor back onto country music's biggest stage, and here is why that detail hit home.",
+    "new": "Taylor returned to the CMA Awards stage in a replica of her Debut-era cowboy boots, her first time on that ceremony stage in 13 years.",
     "basis": "Rolling Stone: \"returned to the awards ceremony stage after 13 years, alongside Keith Urban\"; Stereogum: \"she also worked in one chorus of her early smash \\\"Our Song\\\"\".",
     "verified": true
   },
@@ -131,8 +94,8 @@
     "op": "edit",
     "id": "f52244bc-395d-4d59-8777-f8f3eec187f7",
     "field": "summary",
-    "old": "Taylor's long-awaited return to the CMA stage was a big moment for the fans in the room, and the ratings picture suggests a lot more people tuned in from home. For Swifties who remember her Nashville beginnings, this is a sweet extra chapter to a homecoming night.",
-    "new": "The 2026 CMA Awards drew 7.62 million viewers, the show's biggest audience in seven years, on the night Taylor returned to its stage for the first time in 13 years.",
+    "old": "Taylor's long-awaited return to the CMA stage was a big moment for the fans in the room, and the ratings picture suggests a lot more people tuned in from home.",
+    "new": "Nielsen counted 7.62 million viewers for the 60th CMA Awards, the show's best viewership in seven years, with Taylor making her first CMA stage appearance in 13 years.",
     "basis": "Deadline: \"The 60th annual ceremony hit a seven-year audience high with 7.62 million total live + same-day viewers\".",
     "verified": true
   },
@@ -140,8 +103,8 @@
     "op": "edit",
     "id": "48011e9b-8463-4fbb-8385-83ce8edfed97",
     "field": "summary",
-    "old": "Stage costumes and instruments from Taylor's own archive are headed behind museum glass, and the setting is what makes it special. A storied Boston institution is building a whole show around her career, walking through it era by era, and it marks a first for the house. Swifties planning a pilgrimage now have a reason to start saving.",
-    "new": "Boston's Museum of Fine Arts will open \"Taylor Swift: The Eras Collection\" on April 10, 2027, with more than 50 objects from her archive, including outfits and instruments.",
+    "old": "Stage costumes and instruments from Taylor's own archive are headed behind museum glass, and the setting is what makes it special.",
+    "new": "The Museum of Fine Arts in Boston is putting more than 50 pieces from Taylor's archive, outfits and instruments among them, on view starting April 2027.",
     "basis": "WBUR: \"More than 50 objects from Swift's archive, including dresses and instruments, will be on view at the Museum of Fine Arts\"; \"opens April 10, 2027\".",
     "verified": true
   },
@@ -158,8 +121,8 @@
     "op": "edit",
     "id": "aab9842c-8521-4cc7-a25b-df41d6d66aa1",
     "field": "summary",
-    "old": "Taylor is back in the biggest races at the Grammys, and she helped reveal some of them herself. A surprise cameo in the announcement stream, a piece of jewelry fans are already decoding and a milestone in the all-genre categories make this one worth a closer look for every Showgirl-era fan.",
-    "new": "Taylor picked up five 2027 Grammy nominations, including Album, Record and Song of the Year, and announced the album and song of the year categories herself in a surprise livestream appearance.",
+    "old": "Taylor is back in the biggest races at the Grammys, and she helped reveal some of them herself.",
+    "new": "The Life of a Showgirl, \"The Fate of Ophelia\" and \"I Knew It, I Knew You\" are up for album, record and song of the year at the 2027 Grammys.",
     "basis": "The Hollywood Reporter: \"Swift made a surprise appearance to announce the last two categories, album and song of the year.\"",
     "verified": true
   },
@@ -167,27 +130,9 @@
     "op": "edit",
     "id": "e35397bf-2db0-4d90-8664-0690355a6d7f",
     "field": "summary",
-    "old": "Another honor is headed Taylor's way, and this one rewards leadership rather than a single song or video. It carries the name of a Hollywood pioneer, it puts her on a list of past winners full of icons, and the praise behind it centers on what she has changed for the artists coming up after her.",
-    "new": "Taylor will receive The Hollywood Reporter's 2026 Sherry Lansing Leadership Award at its Women in Entertainment gala in Los Angeles, with Greta Gerwig presenting it.",
+    "old": "Another honor is headed Taylor's way, and this one rewards leadership rather than a single song or video.",
+    "new": "Greta Gerwig is set to present Taylor with a 2026 leadership honor at a breakfast gala in Los Angeles attended by about 600 industry leaders and VIPs.",
     "basis": "The Hollywood Reporter: \"Taylor Swift will receive this year's prestigious Sherry Lansing Leadership Award during its annual Women in Entertainment breakfast gala in Los Angeles.\" \"Greta Gerwig will give the award to Taylor Swift at the gala\".",
-    "verified": true
-  },
-  {
-    "op": "edit",
-    "id": "16c4c046-f30b-4ec2-a95f-83a4c3faf434",
-    "field": "summary",
-    "old": "Squad-era nostalgia has reached the Arrowhead suite. One of Taylor's longest-standing friends is said to have taken the seat right beside her on game day, and for fans who remember the music-video cameos and stadium walk-ons, the pairing feels like a reunion worth replaying.",
-    "new": "Karlie Kloss sat beside Taylor in her box at the Chiefs' November 8 home game, a 35-12 win over the Jets.",
-    "basis": "Deadline: Kloss seated with Taylor in her box; \"Taylor Swift watches the Kansas City Chiefs play the New York Jets with Karlie Kloss\"; fact f2 (Deadline) gives the 35-12 score.",
-    "verified": true
-  },
-  {
-    "op": "edit",
-    "id": "8b692918-6eeb-4feb-9aff-36b098378d67",
-    "field": "summary",
-    "old": "Taylor's latest chart-topper hit a quiet sales week, and the newest US singles tally shows it stepping down from the summit, with fresh acoustic takes offering only a small cushion. For Swifties tracking every turn of this Showgirl-era single's run, it's the first week it hasn't been sitting on top.",
-    "new": "\"Patient Zero\" fell from No. 1 to No. 5 on the Hot 100, ending a three-week run on top as its physical sales dropped from 151,000 to 26,000.",
-    "basis": "Variety: \"\\\"Patient Zero\\\" falls from No. 1 to No. 5\"; \"physical sales dropped from 151,000 the previous week to 26,000 this week\".",
     "verified": true
   },
   {
@@ -200,131 +145,40 @@
     "verified": true
   },
   {
-    "op": "edit",
-    "id": "ef25861d-32c6-484a-aec2-7aaebce0e2ba",
-    "field": "summary",
-    "old": "A small theater, a career-spanning conversation and a solo turn at the piano: that is the picture painted of Taylor's latest sit-down with the music industry. For fans who love hearing how the songs actually get built, and then hearing them stripped back to keys and voice, this one sounds like an evening worth clearing.",
-    "new": "Taylor sat down with Recording Academy CEO Harvey Mason Jr. for a 42-minute Grammy Museum Q&A, then played a solo piano mashup of \"All Too Well,\" \"I Knew It, I Knew You\" and \"August.\"",
-    "basis": "Variety: \"in the 42-minute Q&A preceding the surprise performance\"; \"Sings Mashup of 'All Too Well,' 'I Knew It, I Knew You' and 'August'\".",
-    "verified": true
-  },
-  {
     "op": "merge",
     "id": "cc91b933-8e7a-4684-842e-4b63abea54d0",
     "into": "2c2b0970-5ede-43bd-8d27-69beabab21bd",
-    "reason": "Same wedding as #51; also states the wrong date (\"July 4, 2026\") — BBC video page was published 4 July UK time, the wedding was July 3.",
-    "carry": []
+    "reason": "Same wedding as #51; also states the wrong date (\"July 4, 2026\") — BBC video page was published 4 July UK time, the wedding was July 3."
   },
   {
     "op": "merge",
     "id": "398ef777-5523-450f-8d59-868ba2cc159b",
     "into": "2c2b0970-5ede-43bd-8d27-69beabab21bd",
-    "reason": "Same wedding as #51; source is a BBC relationship-timeline explainer, and the curated vault moment covers the event too.",
-    "carry": []
-  },
-  {
-    "op": "merge",
-    "id": "a292c1cf-0899-4b7a-9d04-05792b47c739",
-    "into": "e1e8eb7b-337d-4187-8c9d-e11d60017f1a",
-    "reason": "Same THR / Julia Roberts interview as #1; headline promises tour and film plans the body never covers; lead hedges (\"is said to\").",
-    "carry": []
+    "reason": "Same wedding as #51; source is a BBC relationship-timeline explainer, and the curated vault moment covers the event too."
   },
   {
     "op": "merge",
     "id": "81ab31f2-6225-4c2c-be69-5f6222e21fc3",
     "into": "11d9087d-954d-458a-a1ed-c6b23b539223",
-    "reason": "Same CMA performance as #10; headline (\"reportedly set to perform\") is out of date — the body already says she performed and lost.",
-    "carry": []
+    "reason": "Same CMA performance as #10; headline (\"reportedly set to perform\") is out of date — the body already says she performed and lost."
   },
   {
     "op": "merge",
     "id": "106d92d3-a057-40c4-a15a-a660b92da71b",
     "into": "11d9087d-954d-458a-a1ed-c6b23b539223",
-    "reason": "CMA nomination/attendance preview, overtaken by the event (#10); 10 of 11 source links are news.google.com redirects.",
-    "carry": []
-  },
-  {
-    "op": "merge",
-    "id": "123f3a0e-685d-4cb3-8fcb-71af8654ee94",
-    "into": "aab9842c-8521-4cc7-a25b-df41d6d66aa1",
-    "reason": "Same Grammy nominations livestream as #13; the \"zero for eight\" joke folded into #13.",
-    "carry": [
-      "Taylor joked she is \"zero for eight\" in song of the year while presenting the nominees (Billboard) — edit on #13 detail"
-    ]
-  },
-  {
-    "op": "merge",
-    "id": "ddd76e07-fdba-43fd-a372-aeeafef31ce3",
-    "into": "acc08707-27cf-422d-894c-9f2dd11e15f0",
-    "reason": "Same Academy Museum gala as #26; item is about a Guardian photo gallery, not news.",
-    "carry": []
-  },
-  {
-    "op": "merge",
-    "id": "66d7f24b-4f92-4ad7-a52e-696da94fd09a",
-    "into": "acc08707-27cf-422d-894c-9f2dd11e15f0",
-    "reason": "Pre-event booking story for the Academy Museum gala (#26), overtaken; one source is a Facebook post.",
-    "carry": []
-  },
-  {
-    "op": "merge",
-    "id": "05024934-5073-4991-b91e-3af2b2c1994a",
-    "into": "acc08707-27cf-422d-894c-9f2dd11e15f0",
-    "reason": "Pre-event booking story for the Academy Museum gala (#26), overtaken.",
-    "carry": []
-  },
-  {
-    "op": "merge",
-    "id": "89ec656d-cb7d-477a-9c58-bc40737933f0",
-    "into": "be84025d-dad8-4673-9e58-a9224d58cf43",
-    "reason": "Same SNL cameo (Oct 3) as #43; Vogue outfit detail folded into #43.",
-    "carry": [
-      "Simkhai off-the-shoulder plaid minidress with knee-high Burberry boots (Vogue) — edit on #43 detail"
-    ]
-  },
-  {
-    "op": "merge",
-    "id": "a35d76cc-40f5-4808-b307-24665d4d9206",
-    "into": "be84025d-dad8-4673-9e58-a9224d58cf43",
-    "reason": "Same SNL cameo as #43; headline asserts an \"approval\" the body says is unverified.",
-    "carry": []
-  },
-  {
-    "op": "merge",
-    "id": "51447585-d713-41e5-8e89-6ed3e2e49972",
-    "into": "be84025d-dad8-4673-9e58-a9224d58cf43",
-    "reason": "Same SNL cameo as #43; says \"October 4 episode\" — Deadline and Stereogum date the episode Oct 3, 2026.",
-    "carry": []
-  },
-  {
-    "op": "merge",
-    "id": "456cc8de-9c27-4c24-af60-2e946f7fd880",
-    "into": "9d5ab76a-d5b2-4196-bd5a-1a01b981f3ea",
-    "reason": "Same Encore / No. 1 return as #42 and cites the same Variety URL; headline is vague; \"expected to debut at No. 1\" is out of date; carries an off-topic source (The Zoe Report SNL dress page).",
-    "carry": []
+    "reason": "CMA nomination/attendance preview, overtaken by the event (#10); 10 of 11 source links are news.google.com redirects."
   },
   {
     "op": "merge",
     "id": "f8a7238c-b830-4bf3-bada-0f1347d54733",
     "into": "fdec3496-3878-4af4-8ef0-9f775cde8cab",
-    "reason": "Same milestone (100 weeks at No. 1 on the Billboard 200) as #27.",
-    "carry": []
-  },
-  {
-    "op": "merge",
-    "id": "c681dd54-236b-4be3-9e95-86371e8963c6",
-    "into": "ef25861d-32c6-484a-aec2-7aaebce0e2ba",
-    "reason": "Same Grammy Museum Icon Sessions Q&A as #37 (status wrongly set to rumor); ballad anecdote folded into #37.",
-    "carry": [
-      "\"I Knew You Were Trouble\" began as a \"really sad ballad\" before she was encouraged to try dubstep (Variety) — edit on #37 detail"
-    ]
+    "reason": "Same milestone (100 weeks at No. 1 on the Billboard 200) as #27."
   },
   {
     "op": "merge",
     "id": "85f84ef7-f195-4536-a284-c154bf04475e",
     "into": "262d1938-1138-4227-974a-02488ec456f0",
-    "reason": "Pre-ceremony announcement of the Artist Director honor (#44), overtaken; its \"nine nominations, second only to Madonna's 11\" contradicts Deadline's 11 vs 13.",
-    "carry": []
+    "reason": "Pre-ceremony announcement of the Artist Director honor (#44), overtaken; its \"nine nominations, second only to Madonna's 11\" contradicts Deadline's 11 vs 13."
   },
   {
     "op": "retire",
