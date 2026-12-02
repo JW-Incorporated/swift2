@@ -1,0 +1,40 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-47090271",
+  "media": [
+    "/social/library/photos/wikimedia-47090271.jpg"
+  ],
+  "mediaCredit": "Flower Black (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_Piano_Enchanted%2BWildest_Dream_(3)_(23868310930).jpg",
+  "altText": [
+    "Taylor Swift Piano Enchanted+Wildest Dream (3)"
+  ],
+  "scheduledAt": "2026-12-02T16:00:00Z",
+  "campaign": "heartbeat:site-moment:voice-trademark:2026-12-02",
+  "body": "the sound of Taylor saying her own name now has paperwork 😭 her company filed \"Hey, it's Taylor Swift\" and \"Hey, it's Taylor\" as sound marks with the US trademark office on april 24, 2026. i am giggling at my desk https://www.longlivets.com/?item=vault-tloas-hey-its-taylor-swift-taylor-files-to-trademark-her-voice-and&utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Dec 2 heartbeat site-moment beat (calendar VARIANT 1, 16:00Z), the newest open site moment from new-on-site-2026-11-27. Facts from supabase/seed/content/the-life-of-a-showgirl.mjs (showgirl-voice-trademark-filings-us), sourced to AP via PBS NewsHour and Variety, Apr 28 2026: TAS Rights Management filed Apr 24 2026 with the USPTO, two sound marks (\"Hey, it's Taylor Swift\", \"Hey, it's Taylor\") plus a Lover-set Eras Tour stage photo. No legal commentary, no claim about what the filing achieves. The 12-01 run did not draft this ahead, so it is drafted same morning; social/posted/ holds nothing for 12-02, so the clean-day precondition holds and the experiment object rides verbatim (its own metric discards a late post). Photo: the pre-computed general pick (wikimedia-22985355, GMA 2012) failed check-drafts as a same-picture match of a posted 11-22 image, so this uses the never-used general pick (wikimedia-47090271): Taylor smiling into a microphone, which is the point of a post about her voice.",
+  "experiment": {
+    "hypothesis": "Experiment 02's arms never went out at their assigned hours - five of five shipped items posted within 25 minutes of 00:00Z, held by the one-per-platform-per-UTC-day cap; the hour is still the one variable never varied",
+    "variant": "hour-16z-b",
+    "metric": "instagram reach per post, read as 0 vs non-zero, and only for items whose postedAt is within 30 minutes of scheduledAt"
+  },
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Leads on the giddy absurdity of trademarking your own hello, then the two exact filed phrases and the April 24 date as the checkable detail. First person, no legal commentary, and a photo of Taylor at a microphone for a post about her voice.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
