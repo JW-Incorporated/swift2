@@ -33,7 +33,10 @@
 // against a real pending draft, per this track's brief.
 
 import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { MEDIA_BASE_URL } from './lib/queue.mjs';
+import { loadVideoLibrary } from './lib/video-library.mjs';
 import { DISCORD_MESSAGE_HARD_CAP } from './lib/approval-text.mjs';
 import { suppressPreviews } from '../community/discord-delivery.mjs';
 import { buildPostMessage, groupPosts } from './lib/approval-post.mjs';
@@ -63,9 +66,11 @@ export const TREE_AVATAR_URL = `${MEDIA_BASE_URL}/social/tree-avatar.png`;
  *
  * `options.facebookCrosspost` (A4) — when true, an Instagram caption's
  * heading gets the cross-post disclosure. `options.headSha`/`repo` build the
- * full-draft link and the ref line.
+ * full-draft link and the ref line. `options.videos` is the video library
+ * index: a video draft (#7318) embeds its poster still and gets a
+ * "VIDEO, N s" line linking the .mp4 (lib/approval-post.mjs).
  */
-export function buildApprovalPrompt(pr, drafts, { now = new Date(), headSha, repo, facebookCrosspost = false } = {}) {
+export function buildApprovalPrompt(pr, drafts, { now = new Date(), headSha, repo, facebookCrosspost = false, videos = [] } = {}) {
   if (!headSha) {
     throw new Error('buildApprovalPrompt: headSha is required — every brief message must carry a verifiable ref: line (RULINGS-SOCIAL-2.md B1)');
   }
@@ -76,7 +81,7 @@ export function buildApprovalPrompt(pr, drafts, { now = new Date(), headSha, rep
   const skipped = [];
   for (const post of groupPosts(drafts)) {
     try {
-      messages.push(buildPostMessage(post, pr, { now, headSha, repo, facebookCrosspost }));
+      messages.push(buildPostMessage(post, pr, { now, headSha, repo, facebookCrosspost, videos }));
     } catch (err) {
       const files = post.map((d) => String(d?.file ?? '').slice(0, 120));
       skipped.push({ files, error: String(err?.message ?? err) });
@@ -171,7 +176,13 @@ async function main() {
     );
   }
   const drafts = JSON.parse(await readFile(manifestPath, 'utf-8'));
-  const messages = buildApprovalPrompt({ number: prNumber, url: prUrl }, drafts, { headSha, repo, facebookCrosspost });
+  let videos = [];
+  try {
+    videos = loadVideoLibrary(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'));
+  } catch {
+    // An unreadable index costs a video draft only the length on its "VIDEO" line.
+  }
+  const messages = buildApprovalPrompt({ number: prNumber, url: prUrl }, drafts, { headSha, repo, facebookCrosspost, videos });
   const result = await sendApprovalPrompt(messages);
   if (result.status === 'unconfigured') {
     console.log('approval-prompt: SOCIAL_APPROVAL_WEBHOOK_URL is not configured -- skipping (clean no-op).');

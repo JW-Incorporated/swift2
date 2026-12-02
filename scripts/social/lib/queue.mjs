@@ -9,6 +9,7 @@
 // like post-queue.mjs's own helpers.
 
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
+import { VIDEO_PREFIX, posterOf } from './video-item.mjs';
 
 /** The live site origin queued media paths are resolved against — the
  * single export both post-queue.mjs (publishing) and approval-prompt.mjs
@@ -22,12 +23,21 @@ export const MEDIA_BASE_URL = 'https://www.longlivets.com';
 
 /** Social photo library binaries live in Git LFS and are excluded from the
  * Vercel deploy (apps/web/.vercelignore), so they are NOT served from
- * MEDIA_BASE_URL — platforms fetch them from GitHub's LFS media endpoint. */
+ * MEDIA_BASE_URL — platforms fetch them from GitHub's LFS media endpoint.
+ * Library videos and their poster stills (#7318) are stored and served the
+ * same way. */
 export const PHOTO_MEDIA_BASE_URL = 'https://media.githubusercontent.com/media/JW-Incorporated/swift2/main/apps/web/public';
 
 /** The public URL a platform should fetch `p` (a /social/... path) from. */
 export function mediaUrlFor(p, mediaBaseUrl = MEDIA_BASE_URL) {
-  return p.startsWith('/social/library/photos/') ? `${PHOTO_MEDIA_BASE_URL}${p}` : `${mediaBaseUrl}${p}`;
+  return p.startsWith('/social/library/photos/') || p.startsWith(VIDEO_PREFIX) ? `${PHOTO_MEDIA_BASE_URL}${p}` : `${mediaBaseUrl}${p}`;
+}
+
+/** Every file a post can send: `media`, plus a video item's poster still (its fallback photo). */
+function sendableMediaOf(item) {
+  const media = Array.isArray(item?.media) ? item.media : [];
+  const poster = posterOf(item);
+  return poster ? [...media, poster] : media;
 }
 
 /** Hard per-run and per-platform-per-day backstops (charter rail 3: caps are
@@ -419,9 +429,10 @@ export function needsMediaPreflight(item) {
   return Boolean(item.media?.length) && (item.platform === 'instagram' || item.platform === 'x');
 }
 
-/** Full media URLs for `item`, for the deploy-lag preflight to HEAD-check. */
+/** Full media URLs for `item`, for the deploy-lag preflight to HEAD-check —
+ * for a video item the video and its poster, since either may be sent. */
 export function mediaUrlsFor(item, mediaBaseUrl) {
-  return (item.media ?? []).map((p) => mediaUrlFor(p, mediaBaseUrl));
+  return sendableMediaOf(item).map((p) => mediaUrlFor(p, mediaBaseUrl));
 }
 
 /**
@@ -540,14 +551,23 @@ export const TREE_AUTO_BY = 'tree:auto';
  * (`path NUL sha256(bytes) LF` per file). A v4 stamp signs this, so swapping an
  * image after the stamp (the content hash covers only the path string) voids it.
  * `readMedia(mediaPath)` returns a Buffer, or null when the file is missing — in
- * which case this returns null (nothing can be vouched for).
+ * which case this returns null (nothing can be vouched for). It may instead
+ * return `{ sha256 }`, the hex digest of a file it hashed in chunks
+ * (lib/media-file.mjs), which gives the same result as its bytes would.
+ *
+ * A video item's digest also covers its poster still (#7318), after the video:
+ * the poster is what posts when the video cannot, so it is signed with it. An
+ * item without a library video is digested exactly as before.
  */
 export function mediaDigest(item, readMedia) {
   const hash = createHash('sha256');
-  for (const media of Array.isArray(item?.media) ? item.media : []) {
+  for (const media of sendableMediaOf(item)) {
     const bytes = typeof media === 'string' ? readMedia(media) : null;
     if (!bytes) return null;
-    hash.update(media + String.fromCharCode(0) + createHash('sha256').update(bytes).digest('hex') + String.fromCharCode(10), 'utf8');
+    const prehashed = !ArrayBuffer.isView(bytes) && typeof bytes.sha256 === 'string';
+    if (prehashed && !/^[0-9a-f]{64}$/.test(bytes.sha256)) return null;
+    const fileHash = prehashed ? bytes.sha256 : createHash('sha256').update(bytes).digest('hex');
+    hash.update(media + String.fromCharCode(0) + fileHash + String.fromCharCode(10), 'utf8');
   }
   return `sha256:${hash.digest('hex')}`;
 }

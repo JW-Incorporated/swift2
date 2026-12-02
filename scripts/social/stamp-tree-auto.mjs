@@ -27,6 +27,7 @@ import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkJudge } from './lib/judge-rubric.mjs';
+import { mediaReader } from './lib/media-file.mjs';
 import { TREE_AUTO_BY, TREE_AUTO_KIND, approvalStatus, contentHash, mediaDigest, signApproval } from './lib/queue.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -128,15 +129,7 @@ export function stampTreeAuto(
   }
 
   // Digest of the media BYTES, signed into the stamp (the content hash only covers the path strings).
-  const readMedia =
-    readMediaImpl ??
-    ((media) => {
-      try {
-        return readFileSync(path.join(root, 'apps', 'web', 'public', media));
-      } catch {
-        return null;
-      }
-    });
+  const readMedia = readMediaImpl ?? mediaReader(root);
   const digests = [];
   for (let i = 0; i < items.length; i += 1) {
     const digest = mediaDigest(items[i], readMedia);
