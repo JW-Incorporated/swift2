@@ -139,6 +139,11 @@ describe('merge parity and partial failure', () => {
 });
 
 describe('batch file', () => {
+  it('rejects an unknown key, such as a misspelt verified, naming the key', () => {
+    const op = { op: 'retire', id: A, reason: 'r', verfied: true };
+    expect(() => parseBatch(JSON.stringify([op]))).toThrow(/unknown key "verfied"/);
+  });
+
   it('rejects a carry key with a clear message', () => {
     const op = { op: 'merge', id: A, into: B, reason: 'r', carry: ['x'] };
     expect(() => parseBatch(JSON.stringify([op]))).toThrow(/carry is not supported; put carried facts in an edit on the survivor/);

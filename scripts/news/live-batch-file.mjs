@@ -12,6 +12,14 @@ export const MAX_OPS = 200;
 export const TEXT_FIELDS = ['headline', 'summary', 'detail'];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+const COMMON_KEYS = ['op', 'id', 'basis', 'verified'];
+const KEYS = {
+  text: [...COMMON_KEYS, 'field', 'old', 'new'],
+  facts: [...COMMON_KEYS, 'field', 'factId', 'old', 'new', 'claim'],
+  merge: [...COMMON_KEYS, 'into', 'reason'],
+  retire: [...COMMON_KEYS, 'reason'],
+};
+
 const text = (value) => typeof value === 'string' && value.trim().length > 0;
 
 export function checkBatchName(name) {
@@ -27,6 +35,9 @@ function validateOp(op, where) {
   if (!UUID.test(op.id ?? '')) fail('id must be a uuid');
   if ('carry' in op) fail('carry is not supported; put carried facts in an edit on the survivor');
   if (op.verified !== undefined && typeof op.verified !== 'boolean') fail('verified must be true or false');
+  const kind = op.op === 'edit' ? (op.field === 'facts' ? 'facts' : 'text') : op.op;
+  const unknown = KEYS[kind] ? Object.keys(op).find((key) => !KEYS[kind].includes(key)) : undefined;
+  if (unknown !== undefined) fail(`unknown key ${JSON.stringify(unknown)} (allowed: ${KEYS[kind].join(', ')})`);
   if (op.op === 'edit') {
     if (TEXT_FIELDS.includes(op.field)) {
       if (!text(op.old) || !text(op.new)) fail('old and new must be non-empty strings');

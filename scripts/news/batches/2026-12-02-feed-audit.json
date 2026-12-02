@@ -13,7 +13,7 @@
     "id": "8b692918-6eeb-4feb-9aff-36b098378d67",
     "field": "headline",
     "old": "Taylor's \"Patient Zero\" acoustic versions land at No. 5 on the Hot 100 as Tate McRae's \"Housewife\" takes No. 2",
-    "new": "Taylor's 'Patient Zero' falls from No. 1 to No. 5 on the Hot 100 after three weeks on top",
+    "new": "Taylor's \"Patient Zero\" falls from No. 1 to No. 5 on the Hot 100 after three weeks on top",
     "basis": "Variety: \"\\\"Patient Zero\\\" falls from No. 1 to No. 5\" and \"after three weeks of dominance, it has relinquished the slot\".",
     "verified": true
   },
@@ -47,6 +47,15 @@
   },
   {
     "op": "edit",
+    "id": "9d5ab76a-d5b2-4196-bd5a-1a01b981f3ea",
+    "field": "summary",
+    "old": "catalog, and the new single may be headed for the top as well.",
+    "new": "catalog.",
+    "basis": "Deletion only: the new lead already reports the return to No. 1, and the stale \"may be headed for the top\" clause is dropped.",
+    "verified": true
+  },
+  {
+    "op": "edit",
     "id": "e437aa0e-77fe-497c-bc07-34c81aebc7e1",
     "field": "summary",
     "old": "The year-end chart recap is out, and it gives its biggest artist crown to a very familiar name.",
@@ -56,10 +65,19 @@
   },
   {
     "op": "edit",
+    "id": "e437aa0e-77fe-497c-bc07-34c81aebc7e1",
+    "field": "summary",
+    "old": "nobody else has won this honor anywhere near as often, and the Showgirl",
+    "new": "the Showgirl",
+    "basis": "Deletion only: the new lead already says no other act has led the recap even four times.",
+    "verified": true
+  },
+  {
+    "op": "edit",
     "id": "72016e58-b563-447b-89e3-10ffa13036f0",
     "field": "headline",
     "old": "Variety columnist questions whether Vanity Fair's unnamed profile of Taylor Swift, \"The Mastermind,\" counts as real journalism",
-    "new": "Variety's Chris Willman questions whether Vanity Fair's 'The Mastermind,' which never names Taylor, counts as real journalism",
+    "new": "Variety's Chris Willman questions whether Vanity Fair's \"The Mastermind,\" which never names Taylor, counts as real journalism",
     "basis": "Variety, \"Is Vanity Fair's Hit Piece on Taylor Swift Really Journalism? By Chris Willman\"; \"she still feels compelled to euphemize Swift as \\\"The Star\\\"\".",
     "verified": true
   },
@@ -68,7 +86,7 @@
     "id": "be82db77-ac7d-4fbc-a593-56091821d797",
     "field": "summary",
     "old": "Taylor walked back into country music's biggest night with a nominated song, but the trophy went home with someone else.",
-    "new": "Single of the Year at the 60th annual CMA Awards went to Langley's 'Choosin' Texas', which beat Taylor's nominated Toy Story 5 song.",
+    "new": "Single of the Year at the 60th annual CMA Awards went to Ella Langley's \"Choosin' Texas,\" which beat Taylor's nominated Toy Story 5 song.",
     "basis": "Rolling Stone: \"Ella Langley beat out Taylor Swift for Single of the Year at the 60th annual CMA Awards\"; \"I'm a fan of how hard she fights for her artistry\".",
     "verified": true
   },
@@ -86,7 +104,7 @@
     "id": "11d9087d-954d-458a-a1ed-c6b23b539223",
     "field": "summary",
     "old": "A copy of the cowboy boots from her earliest days carried Taylor back onto country music's biggest stage, and here is why that detail hit home.",
-    "new": "Taylor returned to the CMA Awards stage in a replica of her Debut-era cowboy boots, her first time on that ceremony stage in 13 years.",
+    "new": "Taylor returned to the CMA Awards stage in a replica of her Debut-era cowboy boots for her first performance at the ceremony in 13 years.",
     "basis": "Rolling Stone: \"returned to the awards ceremony stage after 13 years, alongside Keith Urban\"; Stereogum: \"she also worked in one chorus of her early smash \\\"Our Song\\\"\".",
     "verified": true
   },
@@ -95,7 +113,7 @@
     "id": "f52244bc-395d-4d59-8777-f8f3eec187f7",
     "field": "summary",
     "old": "Taylor's long-awaited return to the CMA stage was a big moment for the fans in the room, and the ratings picture suggests a lot more people tuned in from home.",
-    "new": "Nielsen counted 7.62 million viewers for the 60th CMA Awards, the show's best viewership in seven years, with Taylor making her first CMA stage appearance in 13 years.",
+    "new": "Nielsen counted 7.62 million viewers for the 60th CMA Awards, the show's best viewership in seven years, with Taylor making her first CMA Awards performance in 13 years.",
     "basis": "Deadline: \"The 60th annual ceremony hit a seven-year audience high with 7.62 million total live + same-day viewers\".",
     "verified": true
   },
@@ -140,7 +158,7 @@
     "id": "ef25861d-32c6-484a-aec2-7aaebce0e2ba",
     "field": "headline",
     "old": "Taylor Discusses Songwriting and Performs at Recording Academy Event",
-    "new": "Taylor talks songwriting with Harvey Mason Jr. and plays an 'All Too Well' piano mashup at the Grammy Museum",
+    "new": "Taylor talks songwriting with Harvey Mason Jr. and plays an \"All Too Well\" piano mashup at the Grammy Museum",
     "basis": "Variety: \"Taylor Swift Sings Mashup of 'All Too Well,' 'I Knew It, I Knew You' and 'August' in Grammy Museum...\"; THR: Q&A with Recording Academy CEO Harvey Mason Jr.",
     "verified": true
   },
@@ -164,15 +182,9 @@
   },
   {
     "op": "merge",
-    "id": "106d92d3-a057-40c4-a15a-a660b92da71b",
-    "into": "11d9087d-954d-458a-a1ed-c6b23b539223",
-    "reason": "CMA nomination/attendance preview, overtaken by the event (#10); 10 of 11 source links are news.google.com redirects."
-  },
-  {
-    "op": "merge",
     "id": "f8a7238c-b830-4bf3-bada-0f1347d54733",
     "into": "fdec3496-3878-4af4-8ef0-9f775cde8cab",
-    "reason": "Same milestone (100 weeks at No. 1 on the Billboard 200) as #27."
+    "reason": "Same milestone: Taylor reaching 100 weeks at No. 1 on the Billboard 200 albums chart."
   },
   {
     "op": "merge",
@@ -184,5 +196,10 @@
     "op": "retire",
     "id": "2783a07f-5800-4aee-9169-145347f433df",
     "reason": "Store-monitoring item: exposes pipeline internals (\"Automated monitoring flagged about twenty alerts...\") and is not news."
+  },
+  {
+    "op": "retire",
+    "id": "106d92d3-a057-40c4-a15a-a660b92da71b",
+    "reason": "CMA nomination and attendance preview, overtaken by the ceremony."
   }
 ]

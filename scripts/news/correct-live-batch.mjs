@@ -78,7 +78,7 @@ export async function correctLiveBatch(db, ops, { apply = false, now = new Date(
         if (apply) {
           const dupDoc = await readDoc(db, op.id);
           const survivorDoc = await readDoc(db, op.into);
-          log(`UNDO merge ${op.id} into ${op.into}: on ${op.id} set merged_into = null, expires_at = ${quote(entry.cur.expires_at)}; on ${op.into} set sources = ${quote(survivor.cur.sources)}, heat = ${quote(survivor.cur.heat)}, source_tier = ${quote(survivor.cur.source_tier)}, last_checked_on = ${quote(survivor.cur.last_checked_on)}; knowledge_doc current:${op.id} expires_at = ${quote(dupDoc.expires_at)} (found ${dupDoc.found}), current:${op.into} sources = ${quote(survivorDoc.sources)} (found ${survivorDoc.found})`);
+          log(`UNDO merge ${op.id} into ${op.into}: on ${op.id} set merged_into = null, expires_at = ${quote(entry.cur.expires_at)}; on ${op.into} set updated_at = ${quote(survivor.cur.updated_at)}, sources = ${quote(survivor.cur.sources)}, heat = ${quote(survivor.cur.heat)}, source_tier = ${quote(survivor.cur.source_tier)}, last_checked_on = ${quote(survivor.cur.last_checked_on)}; knowledge_doc current:${op.id} expires_at = ${quote(dupDoc.expires_at)} (found ${dupDoc.found}), current:${op.into} sources = ${quote(survivorDoc.sources)} (found ${survivorDoc.found})`);
           const written = await writeMerge(db, entry, survivor, iso, now, steps);
           if (!written) { refuse('duplicate or survivor changed (or the duplicate is no longer live); nothing merged'); continue; }
           extra = `\n  knowledge_doc hidden: ${written.docHidden}`;

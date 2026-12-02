@@ -139,6 +139,7 @@ describe('merge', () => {
     expect(r.rows.knowledge_doc[1].expires_at).toBe(NOW.toISOString());
     expect(r.rows.knowledge_doc[0].sources).toHaveLength(2);
     expect(r.text).toContain(`UNDO merge ${B} into ${A}: on ${B} set merged_into = null, expires_at = "2027-02-01T00:00:00.000Z"`);
+    expect(r.text).toMatch(new RegExp(`on ${A} set updated_at = "[^"]+", sources = `));
   });
 
   const refusals: [string, Op[], Record<string, unknown>, string][] = [
@@ -186,6 +187,7 @@ describe('main', () => {
       'not json', '[]', '{}', JSON.stringify([{ op: 'edit', id: 'nope', field: 'summary', old: 'a', new: 'b' }]),
       JSON.stringify([edit(), { op: 'zap', id: A }]), JSON.stringify([edit({ field: 'body' })]), JSON.stringify([edit({ old: '' })]),
       JSON.stringify([{ op: 'merge', id: A, into: 'x', reason: 'r' }]), JSON.stringify([{ op: 'retire', id: A, reason: ' ' }]),
+      JSON.stringify([edit(), { op: 'retire', id: B, reason: 'r', verfied: true }]),
     ];
     for (const content of bad) {
       await expect(main([], { env: env(), client: noDb, batchDir: await dirWith(content), screen: noScreen, log: () => {} })).rejects.toThrow(/malformed batch/);
