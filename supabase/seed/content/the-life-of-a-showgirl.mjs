@@ -4671,9 +4671,15 @@ export default {
       snippet:
         'Courtside for NBA Finals Game 4 with Este and Alana Haim, in homemade Knicks-pun tees — hers reads "Stevie Knicks" — Taylor watches New York erase a 29-point deficit and steal it on a put-back with 1.2 seconds left. Three weeks later, same building: the wedding.',
       sourceUrl: 'https://www.billboard.com/music/pop/taylor-swift-nba-finals-game-4-haim-stevie-knicks-shirt-1236270180/',
-      // Photo pass (#762 run 6, 2026-07-18): thumbnail = the courtside group
-      // photo added below; page previously had no images.
-      thumbnailUrl: 'https://cdn.nba.com/manage/2026/06/GettyImages_TSwift.jpg',
+      // Media fix 2026-12-02: the cdn.nba.com Getty hot-link that was the
+      // thumbnail and photos[0] no longer loads in a browser, so both are
+      // gone. In its place, the NBA's own Game 4 highlights: oEmbed 200,
+      // author_name "NBA", published 2026-06-10, embeddable.
+      thumbnailUrl: null,
+      video: {
+        youtubeId: '4WzuI2GntPc',
+        title: '#2 SPURS at #3 KNICKS | NBA FINALS GAME 4 HIGHLIGHTS | June 10, 2026',
+      },
       moment: {
         context:
           'The shirts were Alana Haim\'s craft project — $3 Gildan blanks from Michaels, the lettering cut in Knicks orange on a Cricut she had bought after HAIM\'s last tour: "Stevie Knicks" for Taylor, "Knickleback" for Alana, "Knickol Kidman" for Este. The "Stevie Knicks" pun doubled as a wink at a real touchstone: outlets tied it to Taylor\'s documented mentorship from Stevie Nicks, one of the few peers she has said she can turn to about navigating fame at her scale.\n\nThe game earned the outfit: New York trailed San Antonio 81-52 in the third quarter and won 107-106 on OG Anunoby\'s put-back with 1.2 seconds left — the largest comeback in NBA Finals history, breaking the 24-point mark the Boston Celtics had set against the Lakers in 2008, on the way to the Knicks\' first title in 53 years. Then the hindsight arrived: twenty-three days later, Taylor and Travis were married in that same building, with Stevie Nicks herself singing at the reception.\n\nThe wordplay was a collaboration: Taylor coined "Stevie Knicks" and asked Alana to make it ("She said, \'I want to wear this shirt to the game. Can you make it for me?\'"), the two riffing the rest between them before Alana screen-printed all three. Courtside put Taylor in a packed MSG celebrity row — Jerry Seinfeld, Jimmy Fallon, Timothée Chalamet and Ben Stiller among them, with Mariska Hargitay in a matching "Stevie Knicks" tee — though which organization hosted her seats went unreported. It was not her first Knicks game, but it was unusual footing for her: her public sports attendance skews overwhelmingly to the NFL, and this was only her second NBA game of the 2026 postseason, after she sat the Eastern Conference finals alongside Kelce three weeks earlier. Travis, held at minicamp, liked the courtside posts from afar and left camp early on June 11 to meet her at her Songwriters Hall of Fame induction — but never commented publicly on the game or the shirt.\n\nOne aside from the night outlived the game. ESPN analyst Monica McNutt, working the Knicks radio broadcast, was caught on a hot mic before her segment was live: "She\'s not a Knicks fan. Get out of here, girl." The clip went viral and Swifties let her hear about it. In October, on The Pivot podcast, McNutt said she was still "mystified" about how the audio "got to the masses" and called it "a throwaway comment," explaining she had last seen Taylor at a Knicks game "with your man in no Knicks gear."\n\nIn November the doubt came from inside the locker room, and the team itself answered it. On an NBA 2K livestream posted by Deflected on Nov. 5, guards Tyler Kolek and Miles "Deuce" McBride were asked to name the fakest celebrity Knicks fan. "Maybe Taylor Swift," Kolek said, and McBride agreed. "I don\'t know if I\'ve seen her at any other games. I\'m gonna get some hate from the Swifties," Kolek added. "I guess she\'s got a lot going on, so she can\'t come all the time. But it\'s a little performative." The two singled out Ben Stiller and Tracy Morgan as the regulars. The Knicks did not let it stand: a team spokesperson told Billboard that "Taylor Swift has been a Knicks fan for many years, has a long history with Madison Square Garden, and we are incredibly appreciative of her support of the organization."\n\nTwo days later Kolek changed his tune. After the Knicks beat Cleveland 109-97 on Saturday, Nov. 7, teammate Jordan Clarkson posted locker-room footage of him singing "Blank Space" ("He\'s a Swiftie"), with the players playing her songs after the game. Kolek told The New York Times that people had been sending him old photos of her at Knicks games and that he "wasn\'t up to date on my Taylor Swift Knicks fandom, so that\'s on me." As for the clip: "For me, it\'s just a question that was asked to me that maybe I answered in the wrong way. I take that on the chin. But I love her music. We were just playing it five minutes ago and I\'m singing every word to every song. Nothing against her at all."',
@@ -4818,22 +4824,14 @@ export default {
             reliability_score: 4,
           },
         ],
-        // Photo pass (#762 run 6, 2026-07-18): both photos hotlinked from the
-        // outlets' own CDNs, curl-verified HTTP 200 + image/jpeg, downloaded
-        // and visually confirmed this session (the hand-lettered pun tees are
-        // legible in both). Billboard's other frame and Rolling Stone's lead
-        // are tighter crops of the same Dustin Satloff photo used below —
-        // rejected as near-duplicates.
+        // Photo pass (#762 run 6, 2026-07-18): hotlinked from the outlet's own
+        // CDN, curl-verified HTTP 200 + image/jpeg, downloaded and visually
+        // confirmed that session (the hand-lettered pun tee is legible).
+        // Billboard's other frame and Rolling Stone's lead are tighter crops
+        // of the same Dustin Satloff photo used below — rejected as
+        // near-duplicates. The NBA.com courtside group photo from that pass
+        // was removed 2026-12-02 (dead in a browser).
         photos: [
-          {
-            url: 'https://cdn.nba.com/manage/2026/06/GettyImages_TSwift.jpg',
-            credit: 'Getty Images, via NBA.com',
-            caption:
-              'Courtside at Game 4: Taylor, center, cheering the comeback with companions in the matching hand-made Knicks-pun tees.',
-            kind: 'primary',
-            // Swift stands just right of center; the three faces run along the upper quarter.
-            focalPoint: '54% 22%',
-          },
           {
             url: 'https://www.billboard.com/wp-content/uploads/2026/06/taylor-swift-knicks-2026-billboard-embed.jpg?w=1024',
             credit: 'Dustin Satloff/Getty Images, via Billboard',
@@ -17617,6 +17615,14 @@ export default {
       sourceUrl:
         'https://www.harpersbazaar.com/celebrity/latest/a74237434/prince-william-talks-taylor-swift-travis-kelce-eras-tour-selfie-during-surprise-appearance-graham-norton-show/',
       thumbnailUrl: null,
+      // Media fix 2026-12-02: the Instagram embed below renders on the story
+      // page only, so the feed card had nothing to show. This is the New
+      // Heights clip already cited in sources (Travis answering William):
+      // oEmbed 200, author_name "New Heights", embeddable.
+      video: {
+        youtubeId: 'aVF6UiGPQQs',
+        title: 'Prince William Tried to Kick Travis Out of His Photo With Taylor Swift',
+      },
       moment: {
         context:
           'In June 2024, after the first of her Wembley Eras Tour shows, Taylor posted a backstage selfie with Prince William, Prince George and Princess Charlotte. Travis was in the frame too, which made it the first photo of the two of them on her own Instagram.\n\nOn Oct. 23, 2026, William made a surprise appearance on The Graham Norton Show and told the other side of it. "I hadn\'t appreciated the significance," he said. "Actually, I was trying to move him out of the photo, but Travis kept coming back in. I couldn\'t work out why he kept coming back in. I was trying to move him out so it was just me and Taylor and the children." When Norton pointed out that this was the photo where they went "photo official," William answered, "Apparently."\n\nThere was no falling-out behind the joke. William later went on New Heights himself, in the episode that came out on July 3, 2026. Travis answered on the Oct. 28 episode: "I get it, man. I was just a boyfriend at that point. I wasn\'t her husband yet."',
@@ -18087,6 +18093,21 @@ export default {
               'The film\'s end-credit song; oEmbed-verified 2026-11-01 (HTTP 200, author_name "Taylor Swift"). The visual for this moment, not a source for the screening.',
           },
         ],
+        // Media fix 2026-12-02: the feed plays hDU4GB1PTxc from the newest
+        // card that carries it, so this card rendered with no media. A frame
+        // of Pixar's official trailer (c51ND9Hdbw0: oEmbed 200, author_name
+        // "Pixar"), 1280x720, downloaded and viewed: a child playing on a
+        // lawn with toys. No character is named because none was verified.
+        photos: [
+          {
+            url: 'https://i.ytimg.com/vi/c51ND9Hdbw0/maxres1.jpg',
+            credit: 'Disney/Pixar (official "Toy Story 5" trailer frame, YouTube)',
+            caption: 'A frame from Pixar\'s official "Toy Story 5" trailer, the film Taylor screened and talked through with Andrew Stanton.',
+            kind: 'primary',
+            // The child's face sits at center frame, just above the mid-line.
+            focalPoint: '50% 45%',
+          },
+        ],
       },
     },
     {
@@ -18160,6 +18181,22 @@ export default {
             reliability_score: 5,
             notes:
               'The nominated song; oEmbed re-checked 2026-11-02 (HTTP 200). The visual for this moment, not a source for the nomination.',
+          },
+        ],
+        // Media fix 2026-12-02: the feed plays hDU4GB1PTxc from the newest
+        // card that carries it, so this card rendered with no media. The
+        // title card of the song's official lyric video (mRFDNwDrW5w: oEmbed
+        // 200, author_name "DisneyMusicVEVO"), 1280x720, downloaded and
+        // viewed: the song title and "Taylor Swift" beside an illustration of
+        // a sleeping child holding a cowgirl doll.
+        photos: [
+          {
+            url: 'https://i.ytimg.com/vi/mRFDNwDrW5w/maxresdefault.jpg',
+            credit: 'DisneyMusicVEVO (official "I Knew It, I Knew You" lyric video frame, YouTube)',
+            caption: 'The title card of the official lyric video for "I Knew It, I Knew You," the song the nomination and the win were for.',
+            kind: 'primary',
+            // Illustration on the left, title on the right: keep the crop centered.
+            focalPoint: '50% 50%',
           },
         ],
       },
@@ -18645,6 +18682,22 @@ export default {
             accessed_at: '2026-11-14',
             reliability_score: 5,
             notes: 'The song being campaigned. oEmbed-verified 2026-11-14 (author_name "Taylor Swift").',
+          },
+        ],
+        // Media fix 2026-12-02: the feed plays hDU4GB1PTxc from the newest
+        // card that carries it, so this card rendered with no media. A frame
+        // of the piano-version video on her own channel (XwCWKSO0F8s: oEmbed
+        // 200, author_name "Taylor Swift"), 1280x720, downloaded and viewed:
+        // an autumn tree with a tire swing and a small red-haired figure
+        // sitting beneath it.
+        photos: [
+          {
+            url: 'https://i.ytimg.com/vi/XwCWKSO0F8s/maxresdefault.jpg',
+            credit: 'Taylor Swift (official "I Knew It, I Knew You (Piano Version)" video frame, YouTube)',
+            caption: 'A frame from the official video for the piano version of "I Knew It, I Knew You," the song Taylor was campaigning for.',
+            kind: 'primary',
+            // Tree at center, the figure and tire swing just below it.
+            focalPoint: '48% 58%',
           },
         ],
       },
