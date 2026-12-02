@@ -6,7 +6,9 @@ import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { entriesWithVerify } from '../../human-actions/auto-close.mjs';
 import { SLUG_TO_ERA_ID } from '../../lib/longlive-sync-shared.mjs';
+import { HUMAN_ACTIONS_PATH } from '../../marjorie/human-actions.mjs';
 import { CURRENT_ERA_ID, SITE_ORIGIN } from '../../watchdog/feed-quality-check.mjs';
 import * as T from './thresholds.mjs';
 
@@ -125,7 +127,9 @@ export function makeCollectors({ fetchImpl = fetch, gh, env = process.env, root,
       .then((rows) => rows.filter((r) => String(r.headRefName).startsWith('vault/'))),
     openPrs: async () => (await jsonOf(gh, ['pr', 'list', '--repo', repo, '--state', 'open', '--limit', '200', '--json', 'number,isDraft,labels,autoMergeRequest']))
       .map((p) => ({ number: p.number, isDraft: p.isDraft, labels: (p.labels ?? []).map((l) => l.name), autoMergeRequest: p.autoMergeRequest })),
-    alerts: async () => jsonOf(gh, ['issue', 'list', '--repo', repo, '--state', 'open', '--label', T.A1_LABEL, '--limit', '100', '--json', 'number,createdAt']),
+    alerts: async () => jsonOf(gh, ['issue', 'list', '--repo', repo, '--state', 'open', '--label', T.A1_LABEL, '--limit', '100', '--json', 'number,createdAt,title']),
+    humanActions: async () => entriesWithVerify(readFileSync(path.join(root, HUMAN_ACTIONS_PATH), 'utf8'))
+      .map((e) => ({ number: e.number, text: [e.title, ...e.block].join('\n') })),
   };
 }
 

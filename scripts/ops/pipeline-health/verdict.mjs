@@ -29,8 +29,11 @@ export function rollup(results, prevCache, now) {
   });
   const counted = rows.filter((r) => r.level !== 'info');
   const level = counted.some((r) => r.level === 'red') ? 'red' : counted.some((r) => r.level !== 'green') ? 'yellow' : 'green';
-  return { v: 1, asOf: new Date(now).toISOString(), level, results: rows };
+  const overallRedStreak = level === 'red' ? (Number.isInteger(prevCache?.overallRedStreak) ? prevCache.overallRedStreak : 0) + 1 : 0;
+  return { v: 1, asOf: new Date(now).toISOString(), level, overallRedStreak, results: rows };
 }
+
+const streakOf = (c) => (Number.isInteger(c?.overallRedStreak) && c.overallRedStreak > 0 ? c.overallRedStreak : 0);
 
 export function readHealth(body) {
   const m = MARKER.exec(String(body || ''));
@@ -40,7 +43,7 @@ export function readHealth(body) {
     if (!c || !Number.isFinite(Date.parse(c.asOf)) || !Array.isArray(c.results)) return null;
     const ok = (l) => (LEVELS.includes(l) ? l : 'unknown');
     return {
-      v: 1, asOf: c.asOf, level: ['green', 'yellow', 'red'].includes(c.level) ? c.level : 'red',
+      v: 1, asOf: c.asOf, level: ['green', 'yellow', 'red'].includes(c.level) ? c.level : 'red', overallRedStreak: streakOf(c),
       results: c.results.filter((r) => r && typeof r.id === 'string').map((r) => ({
         id: r.id, stage: String(r.stage ?? ''), level: ok(r.level), raw: ok(r.raw ?? r.level), line: String(r.line ?? ''), since: String(r.since ?? ''),
       })),
@@ -60,6 +63,14 @@ export function replaceHealth(body, cache) {
   const [first, ...rest] = src.split('\n');
   return [first, marker, ...rest].join('\n');
 }
+
+/** The red rows exactly as the page lists them: the stale-verdict row first when the cache is over 26h old, then every counted red check. */
+export function redRows(cache, now) {
+  const stale = h1(cache, now);
+  return [...(stale.level === 'red' ? [stale] : []), ...(cache?.results ?? []).filter((r) => r.level === 'red')];
+}
+
+export const redLine = (r) => `- ${ICON.red} ${esc(r.line)}`;
 
 /** The page section as an array of lines. The stale check (H1) runs here, so a dead compute step still shows red. */
 export function renderHealthLines(cache, now) {

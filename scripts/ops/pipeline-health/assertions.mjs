@@ -119,16 +119,42 @@ export function p1(prs, now) {
   return res('P1', 'PRs', level, `PRs: ${armed.length} armed for auto-merge, oldest ${ageText(armed[0].hours)}${tail}`);
 }
 
-export function a1(issues, now) {
+const mentions = (text, n) => Number.isInteger(n) && new RegExp(`(?<![0-9])#${n}(?![0-9])`).test(String(text ?? ''));
+
+/** `entries` = open human actions [{ number, text }], or null/undefined when HUMAN-ACTIONS.md could not be read. */
+function splitAlerts(issues, entries) {
+  const readable = Array.isArray(entries);
+  const waiting = [];
+  const counting = [];
+  for (const i of issues.filter((x) => x?.title !== T.HEALTH_ALERT_TITLE)) {
+    const has = readable ? entries.filter((e) => mentions(e?.text, i.number)).map((e) => e.number) : [];
+    if (has.length) waiting.push({ ...i, ha: has });
+    else counting.push(i);
+  }
+  return { readable, waiting, counting };
+}
+
+export function a1(issues, now, entries) {
   if (!Array.isArray(issues)) return unknown('A1', 'Alerts', 'Open watchdog alerts');
-  const open = issues
+  const { waiting, counting } = splitAlerts(issues, entries);
+  const open = counting
     .map((i) => ({ number: i.number, hours: (now - ms(i?.createdAt)) / HOUR }))
     .filter((i) => Number.isFinite(i.hours))
     .sort((a, b) => b.hours - a.hours);
-  if (!open.length) return res('A1', 'Alerts', 'green', 'Alerts: no open watchdog alerts');
+  if (!open.length) return res('A1', 'Alerts', 'green', waiting.length ? 'Alerts: no open watchdog alerts beyond those waiting on the owner' : 'Alerts: no open watchdog alerts');
   const level = byAge(open[0].hours, T.A1_YELLOW_H, T.A1_RED_H);
   const old = open.filter((i) => i.hours > T.A1_YELLOW_H);
   return res('A1', 'Alerts', level, `Alerts: ${open.length} open watchdog alert${open.length === 1 ? '' : 's'}, oldest ${ageText(open[0].hours)}${old.length ? `: ${nums(old)}` : ''}`);
+}
+
+export function a1h(issues, entries) {
+  if (!Array.isArray(issues)) return res('A1H', 'Alerts', 'info', 'Alerts: which alerts wait on the owner could not be told this run');
+  const { readable, waiting } = splitAlerts(issues, entries);
+  if (!readable) return res('A1H', 'Alerts', 'info', 'Alerts: HUMAN-ACTIONS.md could not be read, so every open alert is counted');
+  if (!waiting.length) return res('A1H', 'Alerts', 'info', 'Alerts: no open alert waits on the owner');
+  const has = [...new Set(waiting.flatMap((w) => w.ha))].sort((a, b) => a - b);
+  const n = waiting.length;
+  return res('A1H', 'Alerts', 'info', `Alerts: ${n} alert${n === 1 ? ' waits' : 's wait'} on the owner: ${has.map((h) => `HA #${h}`).join(', ')}`);
 }
 
 export function h1(cache, now) {
@@ -144,6 +170,7 @@ export function runAssertions(inputs, now) {
   return [
     n1(inputs.feed, now), n2(inputs.feed), n3(inputs.era), n3l(inputs.feed, now),
     s1(inputs.social, now), s2(inputs.queue, now), s3(inputs.social, now), s4(inputs.switches),
-    v1(inputs.vaultPrs, now), p1(inputs.openPrs, now), a1(inputs.alerts, now),
+    v1(inputs.vaultPrs, now), p1(inputs.openPrs, now),
+    a1(inputs.alerts, now, inputs.humanActions), a1h(inputs.alerts, inputs.humanActions),
   ];
 }
