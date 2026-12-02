@@ -672,8 +672,10 @@ never a bare month+year label, which is indistinguishable from a masked
 day-precision date (#682; a test in `content.test.ts` enforces this for
 curated items).
 
-**Add a music video to a moment:** add `video` to that `ContentItem`. Verify
-the ID. It renders automatically in `MomentDetail`.
+**Add a video to a moment:** add `video` to that `ContentItem`. Verify
+the ID. It renders automatically in `MomentDetail`, captioned
+`Official video · <title> · YouTube` (the moment `video` has no kind, so the
+caption never claims "music video").
 
 **Add shoppable products to a fashion or beauty moment:** add `moment.products` to the
 seed item (`supabase/seed/content/<era>.mjs`):

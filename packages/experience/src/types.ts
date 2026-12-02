@@ -449,7 +449,7 @@ export interface ContentItem {
   rumors?: RumorNote[];
   /** Optional hidden clue — renders the glint treatment when present. */
   hiddenClue?: HiddenClue;
-  /** Optional official music video, embedded via YouTube in the detail view. */
+  /** Optional official video (any kind), embedded via YouTube in the detail view. */
   video?: MomentVideo;
   /** A post this moment is about, embedded via facade (issue #1074). */
   socialPost?: SocialPost;
@@ -594,7 +594,7 @@ export function hasDisplayablePhoto(item: ContentItem): boolean {
   return item.images.some((i) => !isEraArtFallback(i.url));
 }
 
-/** An official music video embedded (never re-hosted) from YouTube. */
+/** An official video embedded (never re-hosted) from YouTube. */
 /**
  * A social post a moment is ABOUT, embedded rather than re-hosted (issue #1074).
  *
