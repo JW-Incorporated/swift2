@@ -39,6 +39,12 @@ When only the founder's own hands can unblock it (a secret value, a login), writ
 
 When the escalation is a prompt, also file the HA item (BLOCKING) so the founder is told: add `"ha":<N>,"date":"YYYY-MM-DD"` to the JSON and run `node scripts/marjorie/ops-fix-escalate.mjs ha .scratch/escalate.json`. Its steps are exactly "1. Open Claude Code in <project>. 2. Paste the prompt from issue #N (copy button on the code block)."
 
+## Stop rule: report before the budget runs out
+
+You have roughly 120 turns and cannot see a counter, so count what you can observe. If you have made about 60 tool calls, or finished step 2 with no root cause you can name in one sentence, stop exploring and decide: fix now if the cause is named, otherwise escalate. After about 90 tool calls, stop editing and escalate whatever is unfinished.
+
+Escalating means the issue comment above, written BEFORE you run out: what you read, what you ruled out, and the single next thing to check. A run that dies at the turn cap with no comment is the worst outcome. If it does, the workflow posts a plain note with the run link and turn count, but only you know where you got stuck.
+
 ## Run discipline
 
 Do your work, open the PR, arm auto-merge, comment, and EXIT. No self-check-ins, `send_later`, Monitors, or PR-activity subscriptions. If something needs a human, say so once and exit.

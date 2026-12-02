@@ -43,9 +43,28 @@ export const VIDEO_THUMBNAIL_CREDIT_RE = /thumbnail|youtube|video/i;
  * This does NOT decide whether official-video stills may ship — that is the
  * open founder-level collision between #3584 and "frames yes". It only stops
  * the pool from offering what the gate, as it stands today, always refuses.
+ *
+ * A `blocked` entry (below) is unshippable too: the gate refuses it by name.
  */
 export function isUnshippablePhotoEntry(entry) {
-  return VIDEO_THUMBNAIL_CREDIT_RE.test(`${entry?.credit ?? ''} ${entry?.source ?? ''}`);
+  return isBlockedPhotoEntry(entry) || VIDEO_THUMBNAIL_CREDIT_RE.test(`${entry?.credit ?? ''} ${entry?.source ?? ''}`);
+}
+
+/**
+ * `blocked: "<reason>"` on a library entry: a person looked at the picture and
+ * it must never be posted (not Taylor Swift, a second copy of another entry, a
+ * professional image filed as a fan photo). The reason is the record of why.
+ *
+ * The entry is kept, not deleted, because the library's ids are the sourcing
+ * run's memory of what it has already imported (concert-photo-sourcing.yml
+ * drops known ids): a deleted entry comes straight back. Blocked entries are
+ * never offered (`isUnshippablePhotoEntry`, `selectSocialPhoto`) and a draft
+ * bound to one fails `validatePhotoInventoryBinding`. A padded variant is the
+ * same photograph, so it carries the same field (validate-queue.mjs
+ * `validatePhotoLibrary` enforces it). To unblock, delete the field.
+ */
+export function isBlockedPhotoEntry(entry) {
+  return typeof entry?.blocked === 'string' && entry.blocked.trim() !== '';
 }
 
 /** A draft's `mediaCredit` matches its library entry's `credit`: identical, or both unknown (the draft then omits it). */
@@ -105,6 +124,9 @@ export function validatePhotoEntry(entry) {
   // `variantOf` (Bots v2 W10): an Instagram-ready padded copy of another entry (make-ig-variants.mjs).
   if (entry.variantOf !== undefined && (typeof entry.variantOf !== 'string' || entry.variantOf.trim() === '' || entry.variantOf === entry.id)) {
     findings.push('variantOf, if present, must be the id of a different library entry');
+  }
+  if (entry.blocked !== undefined && !isBlockedPhotoEntry(entry)) {
+    findings.push('blocked, if present, must be a non-blank string saying why the photo can never be posted (delete the field to unblock)');
   }
   return findings;
 }
@@ -167,7 +189,7 @@ export function photoMatchesRequiredTags(entry, requiredTags) {
  * select-photo.mjs for the two call sites that enforce this.
  */
 export function selectSocialPhoto(library, history = [], options = {}) {
-  const eligible = library.filter((entry) => validatePhotoEntry(entry).length === 0);
+  const eligible = library.filter((entry) => validatePhotoEntry(entry).length === 0 && !isBlockedPhotoEntry(entry));
   if (!eligible.length) return null;
 
   const requiredTags = Array.isArray(options.requiredTags)
