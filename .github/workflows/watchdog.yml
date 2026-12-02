@@ -1048,6 +1048,23 @@ jobs:
             echo "vault-run cadence ALARM"
           fi
 
+      # Chat alarm closer: bot-chat-alarm.yml is dispatch-only, so nothing
+      # re-checks its issues once raised. This daily step closes stuck-reply
+      # alerts older than the claim window and standing doorbell alerts not
+      # raised again for that long (scripts/marjorie/lib/chat-alarm-sweep.mjs,
+      # upsert-alert.sh close). Never fails the watchdog.
+      - name: Chat alarm sweep (close stale chat alerts)
+        if: (!cancelled()) && ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+        run: node scripts/marjorie/chat-alarm.mjs sweep
+
       # Social posting-gap alarm (#5881). Everything the watchdog already
       # watches on the social lane is an INPUT — a failed daily-draft run
       # (#5697), a poster that errored. Nothing watched the OUTCOME: a lane

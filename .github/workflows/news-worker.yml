@@ -100,6 +100,9 @@ jobs:
           # is now a curated record is removed. Rollback: 'off' (the pass does nothing).
           NEWS_EMBED_PASS: 'on'
           NEWS_V2_SHADOW_FILE: ${{ runner.temp }}/news-v2-shadow.jsonl
+          # Counts-only cycle stats (apps/worker/README.md), rolled into news-cycle-stats.json by the
+          # publish step below. Rollback: remove this line; the worker then writes nothing.
+          NEWS_CYCLE_STATS_OUT: ${{ runner.temp }}/news-cycle-stats.json
         run: npm run news --workspace @swift2/worker
 
       # Shadow drafts: public news text and model output only (no secrets, no PII). The repo is
@@ -151,13 +154,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
+          NEWS_CYCLE_STATS_OUT: ${{ runner.temp }}/news-cycle-stats.json
         run: |
           set -euo pipefail
           FILE=docs/content-ops/news-candidates.md
-          if [ ! -f "$FILE" ]; then
-            echo "no digest produced (missing credentials or empty window) — nothing to publish"
-            exit 0
-          fi
+          STATS_FILE=docs/content-ops/news-cycle-stats.json
 
           # Retry transient GitHub failures (503/502/504, rate limits, network
           # resets). Deliberately retries ANY non-zero exit rather than parsing
@@ -177,6 +178,61 @@ jobs:
               delay=$((delay * 3))
             done
           }
+
+          # Rolling counts-only cycle stats (7 days, max 300 cycles, max 800 KB) for the daily pipeline-health
+          # verdict. Runs before the digest's early exit so a dead cycle ({ok:false}) is recorded
+          # even when no digest exists. Unlike the digest this NEVER fails the job: every failure
+          # path returns 0 with a warning annotation, and the call below is ||-guarded as well.
+          publish_cycle_stats() {
+            local new="$NEWS_CYCLE_STATS_OUT"
+            local existing="$RUNNER_TEMP/news-cycle-stats-existing.json"
+            local rolled="$RUNNER_TEMP/news-cycle-stats-rolled.json"
+            local body="$RUNNER_TEMP/news-cycle-stats-put-body.json"
+            if [ -z "$new" ] || [ ! -s "$new" ]; then
+              echo "no cycle stats produced — nothing to publish"
+              return 0
+            fi
+            if ! gh api "repos/$REPO/git/ref/heads/news-digest" >/dev/null 2>&1; then
+              gh api -X POST "repos/$REPO/git/refs" -f ref=refs/heads/news-digest -f sha="$GITHUB_SHA" >/dev/null || return 1
+            fi
+            local attempt=1 sha
+            while [ $attempt -le 3 ]; do
+              sha=$(gh api "repos/$REPO/contents/$STATS_FILE?ref=news-digest" --jq .sha 2>/dev/null || true)
+              : > "$existing"
+              : > "$rolled"
+              if [ -n "$sha" ]; then
+                # History exists: never roll over a failed read, that would reset it.
+                if ! gh api "repos/$REPO/contents/$STATS_FILE?ref=news-digest" --jq .content 2>/dev/null | base64 -d > "$existing" || [ ! -s "$existing" ]; then
+                  echo "could not read existing cycle stats (attempt $attempt/3)" >&2
+                  attempt=$((attempt + 1))
+                  sleep 5
+                  continue
+                fi
+              fi
+              node scripts/news/roll-cycle-stats.mjs "$existing" "$new" "$rolled" || return 1
+              if [ ! -s "$rolled" ]; then
+                echo "roller produced nothing — nothing to publish"
+                return 0
+              fi
+              # The PUT body goes through a file: one argv string is capped at 128 KiB on Linux.
+              node scripts/news/roll-cycle-stats.mjs --put-body "$rolled" "$body" "$sha" || return 1
+              if gh api -X PUT "repos/$REPO/contents/$STATS_FILE" --input "$body" >/dev/null; then
+                echo "published cycle stats to news-digest"
+                return 0
+              fi
+              # A failed PUT is usually a push race (stale sha): re-read and re-roll.
+              echo "cycle stats push failed (attempt $attempt/3), re-reading" >&2
+              attempt=$((attempt + 1))
+              sleep 5
+            done
+            return 1
+          }
+          publish_cycle_stats || echo "::warning title=cycle-stats::cycle stats were not published; the job is unaffected"
+
+          if [ ! -f "$FILE" ]; then
+            echo "no digest produced (missing credentials or empty window) — nothing to publish"
+            exit 0
+          fi
 
           # Create the branch from the current commit if it does not exist yet.
           if ! gh api "repos/$REPO/git/ref/heads/news-digest" >/dev/null 2>&1; then

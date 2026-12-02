@@ -23,6 +23,47 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — A reviewed batch of corrections can be applied to published live items
+
+**Decision (reversible).** The `correct-current-item` workflow (main only, dispatch only) takes `batch` (a file name in `scripts/news/batches/`, matched against `^[a-z0-9][a-z0-9-]{0,80}\.json$`) and `apply_batch` (false by default, a dry run that writes nothing). It runs `scripts/news/correct-live-batch.mjs`; the headline and video modes are unchanged, and the three modes refuse to run together. The first batch is `2026-12-02-feed-audit.json`, from an editor's audit of the 53 live items.
+- **What a batch may change.** Only: `headline`, `summary` or `detail` by one exact replacement (`old` must occur exactly once in the item's current value, applied in file order against the running text, headline at most 140 characters, replacement text through the redline output screen); one fact's `claim`; a duplicate's `merged_into` and `expires_at` with the survivor's `sources`, `heat`, `source_tier` and `last_checked_on` (the worker's `markDuplicateMerged`, `unionSources` and `bestSourceTier`, the same columns `mergeNewFactsIntoOriginal` sets; facts are not carried, as in the worker's discard path; there is no `carry` key, carried facts go in an edit on the survivor); a retired item's `expires_at`. Edits snapshot the old copy once per item per run (`manual_correction`) and mirror the `current:<id>` `knowledge_doc` (title for the headline, text for summary and detail); merge and retire also hide the duplicate's or retired item's doc by `expires_at` and merge mirrors the survivor's doc `sources`. Sources are never added or removed by hand and images never change.
+- **Guards.** A malformed file (including a `carry` key) fails the whole run before any query. An item must be one the site serves: the filters of `getCurrentItems` (era, redline ok, not retracted, promoted or merged, unexpired), not `liveItems`, whose extra 90-day `observed_on` window would refuse the July wedding items the feed still serves. **Publish gate:** the feed drops any item failing `passesCurrentItemQualityGate`, so the planner applies all of an item's edits in order to a scratch copy and runs `evaluateCurrentItemQuality` (built the way `current-map.ts` builds the feed's item); an item that passes today and would fail after, or already fails, has every edit refused, and a merge survivor whose combined sources would fail is refused. The dry run prints `gate <id>: before ok, after ok` per edited item. Each write is guarded on the `updated_at` the run last saw, `retracted_at` and `merged_into` null; a merge also re-reads the duplicate first and refuses if it changed. A refused op never stops the others and is not a job failure. A database error mid-op marks that op `failed`, the remaining ops still run, and the job exits non-zero.
+- **Retire is quiet.** It sets `expires_at` to now, which the feed already filters on. Nothing deletes expired `current_item` rows and no notification reads the column. It was chosen over the worker's `retireRow` (hold reason `retired_*` plus `--clear-retired` as the undo) because `retireRow` leaves the item a dedupe candidate, and a later same-event story's `mergeNewFactsIntoOriginal` recomputes `redline_ok` and can re-show a retired row; an expired item is not a candidate. The cost is a manual undo. Not a retraction (`tidewatch-retract.yml` notifies and is for public retractions). A story already extracted is not re-extracted (`news_story.extracted_at` stays set and `reopenUnpublished` skips stories that have an item row), but a new story cluster about the same event can write a new item once the retired one has expired.
+- **Reversal.** Apply prints one `UNDO ...` line per op before its first write. Edits: the `manual_correction` snapshot row, `node scripts/news/restore-copy-snapshot.mjs --id <id> --no-dry-run` (it does not restore doc title/text; re-run an edit to re-mirror). Merge: the line gives the duplicate's previous `expires_at` (set it back and `merged_into = null`), the survivor's previous `sources`, `heat`, `source_tier`, `last_checked_on`, and the docs' previous `expires_at` and `sources`. Retire: set `expires_at` back on the item and its doc to the printed value.
+
+---
+
+## 2026-12-02 — Fresh-draft checks: stock closers, process text and said-to hedges send a news draft back
+
+**Decision (Claude, reversible).** `evaluateCurrentItemWriting` gains a `draft` option, off by default. `composePost` sets it only when its caller opts in with `draftChecks: true`. The only callers that opt in are the hourly live cycle's two compose paths in `apps/worker/src/extract/v2-stage.ts`: `composeForStory` (new items) and `rewriteMergedForStory` (the merge rewrite). Backfill (`backfill-force.ts`, `backfill-rewrite.ts`), shadow mode, the tuning and calibration harness, and every read-time caller never run the checks. With the option on, the gate also reports:
+- `stock_closer:<label>`: a closer that could end any story (writer prompt: "Never write a stock closer that could follow any story"), from a short list seeded from the live feed.
+- `process_text:<label>`: the pipeline describing itself ("automated monitoring", "alerts do not specify", "the provided facts", a leaked `[f1]` id).
+- `hedge_said_to`: "is/was said/reported/believed to be/have" and "reported as" in the lead or body, added to the existing hedge count under the existing limits (lead 0, body 2). The headline is not counted, because the writer cannot rewrite it.
+The phrases live in `packages/shared/src/current-item-draft-checks.ts`, not `voice/rules.json`, because the social and content gates read that file. Quoted spans are never checked.
+
+**Strict vs advisory (coordinator ruling, same day).** `process_text` is strict. `stock_closer` and `hedge_said_to` are advisory: they can improve a post, but they can never hold one, because stories are scarce.
+- **Strict.** `process_text`, or any older gate reason, takes the existing path: the one rewrite with every reason named, then `writing_quality:<reason>` on a second failure.
+- **Advisory only.** When the original draft (D0) trips only advisory checks, it gets the one rewrite with the phrase named (D1). D1 is gated with advisory reasons ignored.
+  - If D1 passes the gate and the judge, D1 publishes.
+  - If D1 fails a strict gate reason, is invalid, defers, or fails the judge, `composePost` judges D0 exactly as it would have been judged before this change. D0 publishes if it passes; otherwise it is held with D0's judge reason.
+- **On any rewrite, advisory reasons are ignored.** So no hold reason is ever `writing_quality:stock_closer:*` or `writing_quality:hedge_said_to`.
+
+**Calls per story.** A story still gets at most two writer calls and two judge calls. The fallback branch is D0 write, D1 write, D1 judge, D0 judge; today's worst case is D0 write, D0 judge, D1 write, D1 judge. Each call reserves once on its own ledger (`usage_daily` writer/judge, per-run and daily caps), so the ledgers see the same per-story maximum.
+
+**Budget effect.** No single story spends more than today's worst case. But a story whose first draft trips any check now spends a second writer call where it used to spend one: the current copy of 16 of the 53 live items trips one. So the per-run writer cap (`WRITER_PER_RUN_CAP`, 40) is reached sooner. Once it is spent, the rest of the cycle's stories defer (`writerBudgetExhausted`). A deferral also counts toward `V2_MAX_ATTEMPTS = 3`, after which a story is given up. Watch `draftCheckTrips`, `draftFallbacksToOriginal` and `writerBudgetExhausted` in the `cycle complete` log for the first days. If the cap bites, set `NEWS_WRITER_DRAFT_CHECKS=off`.
+
+**Visible.** Each trip logs `news-worker: draft check story=<id> check=<reason> matched="<text>"`. An advisory trip that survives the rewrite logs `advisory_after_rewrite=...`, and a fallback logs one line. The cycle stats gain `draftCheckTrips` (per reason) and `draftFallbacksToOriginal`.
+
+**Known limit.** If D0 fails the judge in the fallback, it is held. Without this change, D0 would have had a judge-feedback rewrite. That case is not strictly "never worse": it would need a third writer call, which the budget does not allow.
+
+**Stored rows are untouched.** Read-time callers (`evaluateCurrentItemQuality`, the feed filters, the watchdog) never pass `draft`, so a live item can never disappear because of these checks. A test proves this.
+
+**Not covered.** Teaser leads stay with the judge: `leadFlags` remains measurement only, per the decision below. Cross-item repetition was dropped, with one live hit. Hedging a fact its own sources confirm is out of scope, because the gate does not receive fact confidence. Self-contradiction and stale tense are not covered either.
+
+**Off switch.** Set the env var `NEWS_WRITER_DRAFT_CHECKS` to `off` (or `0`, `false`, `disabled` or `no`) for the worker. Unset means on. Reversal: revert the commit.
+
+---
+
 ## 2026-12-02 — A supervised path attaches a checked official video to an existing live item
 
 **Decision (reversible).** The `correct-current-item` workflow (main only, dispatch only) takes a `video_pairs` input: up to 25 `itemId:videoId` pairs, with `apply_video` false by default (a dry run that writes nothing). It runs `scripts/news/attach-live-video.mjs`; the headline correction is unchanged. This is for backfilling the live items the embed pass will not reach (#7320).
