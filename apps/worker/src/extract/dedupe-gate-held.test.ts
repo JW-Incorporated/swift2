@@ -60,15 +60,20 @@ const LOG_LINE = /^news-worker: dedupe: [a-z_]+( [a-z_]+=[A-Za-z0-9_:-]+)+$/;
 afterEach(() => vi.restoreAllMocks());
 
 describe('loadDedupeCandidates hold state', () => {
-  it('marks held rows and keeps them as candidates', async () => {
+  it('marks held and retracted rows and keeps them as candidates', async () => {
     const db = tableDb([
       { id: 'a', era_id: 'tloas', headline: 'h', summary: 's', detail: 'd', sources: [], redline_ok: true, quality_hold_reason: null },
       { id: 'b', era_id: 'tloas', headline: 'h', summary: 's', detail: 'd', sources: [], redline_ok: false, quality_hold_reason: 'sighting_no_event' },
+      {
+        id: 'c', era_id: 'tloas', headline: 'h', summary: 's', detail: 'd', sources: [], redline_ok: false,
+        quality_hold_reason: null, retracted_at: '2026-12-01T00:00:00Z',
+      },
     ]);
     const rows = await loadDedupeCandidates(db, 'tloas');
-    expect(rows.map((row) => [row.id, row.redlineOk, row.holdReason])).toEqual([
-      ['a', true, null],
-      ['b', false, 'sighting_no_event'],
+    expect(rows.map((row) => [row.id, row.redlineOk, row.holdReason, row.retracted])).toEqual([
+      ['a', true, null, false],
+      ['b', false, 'sighting_no_event', false],
+      ['c', false, null, true],
     ]);
   });
 });

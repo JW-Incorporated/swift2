@@ -33,6 +33,8 @@ export interface DedupeCandidateRow extends DedupeCandidate {
   /** false when the row is held (redline_ok = false); a held row never absorbs a new story. */
   redlineOk?: boolean;
   holdReason?: string | null;
+  /** true when retract.mjs retracted the row; a retracted row keeps absorbing same-event stories. */
+  retracted?: boolean;
 }
 
 export async function loadDedupeCandidates(
@@ -46,7 +48,7 @@ export async function loadDedupeCandidates(
   const nowIso = new Date().toISOString();
   const { data, error } = await db
     .from('current_item')
-    .select('id, headline, summary, detail, sources, image_url, heat, entities, facts, observed_on, redline_ok, quality_hold_reason')
+    .select('id, headline, summary, detail, sources, image_url, heat, entities, facts, observed_on, redline_ok, quality_hold_reason, retracted_at')
     .eq('era_id', eraId)
     .is('promoted_to', null)
     .is('merged_into', null)
@@ -68,6 +70,7 @@ export async function loadDedupeCandidates(
     facts: (row.facts as ExtractedFact[] | null) ?? null,
     redlineOk: row.redline_ok !== false,
     holdReason: (row.quality_hold_reason as string | null) ?? null,
+    retracted: (row.retracted_at ?? null) !== null,
   }));
 }
 

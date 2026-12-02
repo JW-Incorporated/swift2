@@ -69,6 +69,7 @@ const HELD = {
   redlineOk: false, holdReason: 'redline_failed',
 };
 const VISIBLE = { ...HELD, id: 'visible-1', redlineOk: true, holdReason: null };
+const RETRACTED = { ...HELD, id: 'retracted-1', holdReason: null, retracted: true };
 
 function chain(result: { data?: unknown; error?: unknown }) {
   const query: Record<string, unknown> = { then: (resolve: (value: typeof result) => void) => resolve(result) };
@@ -95,7 +96,7 @@ describe('runExtractStage same-event match on a held row', () => {
     vi.stubEnv('CLAUDE_CODE_OAUTH_TOKEN', '');
     mocks.sigMode.value = 'off';
     mocks.extractWithLLM.mockReset().mockResolvedValue({ kind: 'current_item', currentItem: ITEM, redlineFlags: [] });
-    mocks.loadDedupeCandidates.mockReset().mockResolvedValue([HELD, VISIBLE]);
+    mocks.loadDedupeCandidates.mockReset().mockResolvedValue([HELD, VISIBLE, RETRACTED]);
     mocks.evaluateSameEventGate.mockReset();
     mocks.settleHeldMatch.mockReset().mockResolvedValue('visible');
     mocks.writeCurrentItem.mockReset().mockResolvedValue({ id: 'ci-new', redlineOk: true, expiresAt: 'x' });
@@ -158,6 +159,29 @@ describe('runExtractStage same-event match on a held row', () => {
 
     expect(result.errors).toEqual(['dedupe held-match settle failed for story story-1: boom']);
     expect(result.extracted).toBe(1);
+  });
+
+  it('absorbs a story that matches a retracted row as before, with no new item and no bypass', async () => {
+    mocks.evaluateSameEventGate.mockResolvedValue({ action: 'merge', candidateId: 'retracted-1', mergedSummary: 'm', mergedDetail: 'm' });
+    mocks.mergeNewFactsIntoOriginal.mockResolvedValue({ redlineOk: false });
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const result = await runExtractStage(fakeDb());
+
+    expect(mocks.writeCurrentItem).not.toHaveBeenCalled();
+    expect(mocks.settleHeldMatch).not.toHaveBeenCalled();
+    expect(mocks.mergeNewFactsIntoOriginal.mock.calls[0]?.[1]).toBe('retracted-1');
+    expect(result.dedupeMerged).toBe(1);
+    const lines = log.mock.calls.map((call) => String(call[0])).filter((line) => line.includes('dedupe:'));
+    expect(lines).toEqual(['news-worker: dedupe: merged story=story-1 into=retracted-1 target_visible=false']);
+  });
+
+  it('absorbs a no-new-info discard into a retracted row as before', async () => {
+    mocks.evaluateSameEventGate.mockResolvedValue({ action: 'discard', candidateId: 'retracted-1' });
+    await runExtractStage(fakeDb());
+
+    expect(mocks.writeCurrentItem).not.toHaveBeenCalled();
+    expect(mocks.settleHeldMatch).not.toHaveBeenCalled();
+    expect(mocks.mergeNewFactsIntoOriginal.mock.calls[0]?.[1]).toBe('retracted-1');
   });
 
   it('merges into a visible match as before and logs ids and a boolean only', async () => {

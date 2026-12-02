@@ -154,7 +154,9 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           const matchId = decision.action === 'merge' || (decision.action === 'discard' && !decision.momentId)
             ? decision.candidateId
             : undefined;
-          const heldTarget = candidates.find((candidate) => candidate.id === matchId && candidate.redlineOk === false);
+          const heldTarget = candidates.find(
+            (candidate) => candidate.id === matchId && candidate.redlineOk === false && !candidate.retracted,
+          );
           if (floorHold) {
             recordV2Hold(result, 'below_tier_floor');
             logExtractOutcome('held', 'below_tier_floor', story.id, currentItem.headline, sources);
