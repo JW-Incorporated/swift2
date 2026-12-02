@@ -324,7 +324,7 @@ export async function mergeNewFactsIntoOriginal(
   originalId: string,
   original: { summary: string; detail: string; headline: string; sources: readonly ClusterSource[]; imageUrl?: string | null },
   input: MergeIntoOriginalInput,
-): Promise<{ redlineOk: boolean; holdReason?: QualityHoldReason | string }> {
+): Promise<{ redlineOk: boolean; holdReason?: string }> {
   const { data: current, error: readError } = await db.from('current_item')
     .select('redline_ok, quality_hold_reason')
     .eq('id', originalId)
