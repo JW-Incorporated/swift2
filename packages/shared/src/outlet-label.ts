@@ -132,7 +132,7 @@ const FEED_LABEL_TAIL = /\s+[—–-]\s+[^—–]*?\b(?:tag|topic|spotlight|sect
 const PAGE_TITLE_WORDS = /\b(?:breaking news|latest news)\b/i;
 const PAGE_TITLE_MAX = 60;
 const PAGE_TITLE_LEAD_MAX = 40;
-const PLACEHOLDER_NAME = /^(?:unknown$|google news\b)/i;
+const PLACEHOLDER_NAME = /^(?:unknown|google news(?:\s+[—–-].*)?)$/i;
 
 /** True for a stored name that credits no publisher: empty, the story-source plan's "unknown", or the aggregator's own name. */
 export function isPlaceholderOutletName(name: string | null | undefined): boolean {

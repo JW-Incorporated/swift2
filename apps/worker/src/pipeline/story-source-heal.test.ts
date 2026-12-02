@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { sourcesClearFloor } from '../extract/worth-gate';
 import {
   candidateFromRaw,
+  recomputeVerificationWithStore,
   recordStorySourcesWithStore,
   type ExistingSourceRow,
   type RawItemRow,
@@ -35,6 +37,8 @@ function stored(id: string, outletName: string, rawItemId: string, overrides: Pa
 /** In-memory store with the table's (story_id, outlet_name) unique key. */
 function memoryStore(raws: RawItemRow[], rows: ExistingSourceRow[]) {
   const deleted: string[] = [];
+  const reopened: string[][] = [];
+  const verified: { id: string; status: string; count: number }[] = [];
   let nextId = 0;
   const store: StorySourceStore = {
     loadRawItems: async (ids) => raws.filter((row) => ids.includes(row.id)),
@@ -52,9 +56,15 @@ function memoryStore(raws: RawItemRow[], rows: ExistingSourceRow[]) {
       deleted.push(...ids);
       for (const id of ids) rows.splice(rows.findIndex((row) => row.id === id), 1);
     },
-    updateStory: async () => {},
+    async updateStory(id, update) {
+      verified.push({ id, status: update.verification_status, count: update.source_count });
+    },
+    async reopenUnpublished(storyIds) {
+      reopened.push(storyIds);
+      return storyIds.length;
+    },
   };
-  return { store, rows, deleted };
+  return { store, rows, deleted, reopened, verified };
 }
 
 async function attach(store: StorySourceStore, rawIds: string[]): Promise<string[]> {
@@ -69,18 +79,17 @@ describe('candidateFromRaw publisher', () => {
   it('names a Google News item by its title suffix and the outlet list, never by the feed', () => {
     const candidate = candidateFromRaw(STORY, raw('a'));
     expect(candidate.outletName).toBe('Billboard');
-    expect(candidate.publisherUrl).toBe('https://billboard.com');
-    expect(candidate.tier).toBe('unverified');
+    expect(candidate).toMatchObject({ publisherUrl: null, labelUrl: 'https://billboard.com', tier: 'unverified' });
   });
 
   it('prefers the stored <source> name and url over the title', () => {
     const candidate = candidateFromRaw(STORY, raw('a', { publisher: ' TV Insider ', publisher_url: 'https://www.tvinsider.com' }));
-    expect(candidate).toMatchObject({ outletName: 'TV Insider', publisherUrl: 'https://www.tvinsider.com' });
+    expect(candidate).toMatchObject({ outletName: 'TV Insider', publisherUrl: 'https://www.tvinsider.com', labelUrl: 'https://www.tvinsider.com' });
   });
 
-  it('maps a stored name with no url through the outlet list', () => {
-    expect(candidateFromRaw(STORY, raw('a', { publisher: 'The Hollywood Reporter', title: 'No suffix here' })).publisherUrl)
-      .toBe('https://hollywoodreporter.com');
+  it('maps a stored name with no url through the outlet list, for the label only', () => {
+    expect(candidateFromRaw(STORY, raw('a', { publisher: 'The Hollywood Reporter', title: 'No suffix here' })))
+      .toMatchObject({ publisherUrl: null, labelUrl: 'https://hollywoodreporter.com' });
   });
 
   it('leaves a direct feed alone: no title parsing, the feed is the outlet', () => {
@@ -89,7 +98,70 @@ describe('candidateFromRaw publisher', () => {
       resolved_tier: null,
       news_source: { name: 'Variety — Music', tier: 'established', source_type: 'rss' },
     }));
-    expect(candidate).toMatchObject({ outletName: 'Variety — Music', publisherUrl: null, tier: 'established' });
+    expect(candidate).toMatchObject({ outletName: 'Variety — Music', publisherUrl: null, labelUrl: null, tier: 'established' });
+  });
+});
+
+describe('naming an unresolved Google News publisher changes nothing downstream', () => {
+  const people = raw('p', { title: 'Story p - People.com', publisher: 'People.com', publisher_url: 'https://people.com' });
+  const tvInsider = raw('t', { title: 'Story t - TV Insider', publisher: 'TV Insider', publisher_url: 'https://www.tvinsider.com' });
+  const resolvedVariety = raw('v', {
+    url: 'https://variety.com/2026/music/news/v',
+    title: 'Story v - Variety',
+    publisher: 'Variety',
+    publisher_url: 'https://variety.com',
+    resolved_tier: 'established',
+  });
+
+  it('keeps the tier and the worth floor of the unresolved links', async () => {
+    const { store, rows } = memoryStore([people, tvInsider], []);
+    expect(await attach(store, ['p', 't'])).toEqual([]);
+    expect(rows.map((row) => [row.outlet_name, row.tier, new URL(row.url).hostname])).toEqual([
+      ['People.com', 'unverified', 'news.google.com'],
+      ['TV Insider', 'unverified', 'news.google.com'],
+    ]);
+    expect(sourcesClearFloor(rows)).toBe(false);
+    expect(sourcesClearFloor([stored('main-row', 'unknown', 'p')])).toBe(false);
+  });
+
+  it('stores the verification main stores: nothing counted without a resolved link', async () => {
+    const { store, verified } = memoryStore([people, tvInsider], [stored('r1', 'People.com', 'p'), stored('r2', 'TV Insider', 't')]);
+    const errors: string[] = [];
+    await recomputeVerificationWithStore(store, [STORY], errors);
+    expect(errors).toEqual([]);
+    expect(verified).toEqual([{ id: STORY, status: 'single_source', count: 0 }]);
+  });
+
+  it('counts a resolved established article beside them once, as main does', async () => {
+    const { store, verified } = memoryStore(
+      [people, resolvedVariety],
+      [stored('r1', 'People.com', 'p'), stored('r2', 'Variety', 'v', { url: resolvedVariety.url, tier: 'established' })],
+    );
+    await recomputeVerificationWithStore(store, [STORY], []);
+    expect(verified).toEqual([{ id: STORY, status: 'single_source', count: 1 }]);
+  });
+
+  it('does not count a publisher known only by name, even on a resolved link, as main does not', async () => {
+    const nameOnly = raw('n', { url: 'https://variety.com/2026/music/news/n', title: 'Story n - Variety', publisher: 'Variety', resolved_tier: 'established' });
+    const { store, verified } = memoryStore(
+      [nameOnly, people],
+      [stored('r1', 'Variety', 'n', { url: nameOnly.url, tier: 'established' }), stored('r2', 'People.com', 'p')],
+    );
+    await recomputeVerificationWithStore(store, [STORY], []);
+    expect(verified).toEqual([{ id: STORY, status: 'single_source', count: 0 }]);
+  });
+
+  it('does not re-open a held story whose rows were only renamed or joined by another unresolved link', async () => {
+    const { store, rows, reopened } = memoryStore([people, tvInsider], [stored('row-old', 'unknown', 'p')]);
+    expect(await attach(store, ['t'])).toEqual([]);
+    expect(names(rows)).toEqual(['People.com', 'TV Insider']);
+    expect(reopened).toEqual([]);
+  });
+
+  it('still re-opens it when a resolved established article arrives', async () => {
+    const { store, reopened } = memoryStore([people, resolvedVariety], [stored('row-old', 'unknown', 'p')]);
+    expect(await attach(store, ['v'])).toEqual([]);
+    expect(reopened).toEqual([[STORY]]);
   });
 });
 

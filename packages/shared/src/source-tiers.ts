@@ -90,10 +90,11 @@ const outletNameKey = (name: string): string => name.trim().toLowerCase().replac
 
 /** Publisher-site URL for an exact outlet NAME on the map (case-insensitive, a leading "The" ignored); an unlisted name -> undefined, never a guess. Identity only: the tier still comes from a resolved URL. */
 export function lookupOutletUrl(name: string): string | undefined {
-  const wanted = outletNameKey(name);
-  const domain = Object.keys(OUTLET_TIER_MAP).find((d) => outletNameKey(OUTLET_TIER_MAP[d]?.name ?? '') === wanted);
-  return wanted && domain ? `https://${domain}` : undefined;
+  return OUTLET_URL_BY_NAME.get(outletNameKey(name));
 }
+// Built once; walked in reverse so a name listed under several domains keeps its first one.
+const OUTLET_URL_BY_NAME = new Map<string, string>();
+for (const [domain, outlet] of Object.entries(OUTLET_TIER_MAP).reverse()) OUTLET_URL_BY_NAME.set(outletNameKey(outlet.name), `https://${domain}`);
 
 // ── Corroboration -> verification_status (rules-first credibility model) ───
 // Pure function of a story's corroboration breakdown — the base signal is

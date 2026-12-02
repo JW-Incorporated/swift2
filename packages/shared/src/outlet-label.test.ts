@@ -67,6 +67,16 @@ describe('outletLabel', () => {
     expect(isPlaceholderOutletName('Unknown Mortal Orchestra')).toBe(false);
   });
 
+  it('treats only the exact placeholders as placeholders, never an outlet whose name starts the same', () => {
+    for (const name of ['Google News - Taylor Swift', 'google news', 'Google News – fast lane', 'UNKNOWN']) {
+      expect(isPlaceholderOutletName(name)).toBe(true);
+    }
+    for (const name of ['Google News Initiative', 'Google Newsroom', 'Google News-Leader', 'Unknown Mortal Orchestra']) {
+      expect(isPlaceholderOutletName(name)).toBe(false);
+    }
+    expect(outletLabel({ name: 'Google News Initiative', url: 'https://newsinitiative.withgoogle.com/a' })).toBe('Google News Initiative');
+  });
+
   it('cannot name a publisher from an opaque aggregator link alone', () => {
     expect(outletLabel({ name: 'unknown', url: 'https://news.google.com/rss/articles/AU_x' })).toBe('Google News');
   });

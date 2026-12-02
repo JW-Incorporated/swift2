@@ -32,6 +32,8 @@ export interface StorySourceCandidate {
   sourceType?: string;
   outletName: string;
   publisherUrl?: string | null;
+  /** Publisher site read off the outlet's name alone: names and folds rows, never counted. */
+  labelUrl?: string | null;
   articleUrl: string;
   url: string;
   tier: SourceTier;
@@ -124,7 +126,7 @@ function identityTokens(candidate: StorySourceCandidate): Set<string> {
 
 function outletMatchKey(candidate: StorySourceCandidate): string {
   const articleHost = normalizedHost(candidate.articleUrl);
-  const publisherHost = normalizedHost(candidate.publisherUrl);
+  const publisherHost = normalizedHost(candidate.publisherUrl || candidate.labelUrl);
   if (
     !publisherHost &&
     (candidate.sourceType === 'google_news' || articleHost === 'news.google.com')
@@ -205,12 +207,21 @@ export function storySourceOutletDomain(candidate: StorySourceCandidate): string
   return key.startsWith('host:') ? key.slice(5) : undefined;
 }
 
+/**
+ * What counting may see. A publisher site known only from the outlet's name, or beside a link that
+ * is still a Google News redirect, names and folds stored rows but never corroborates.
+ */
+function countedIdentity(candidate: StorySourceCandidate): StorySourceCandidate {
+  const unresolved = normalizedHost(candidate.articleUrl) === 'news.google.com';
+  return { ...candidate, labelUrl: null, publisherUrl: unresolved ? null : candidate.publisherUrl };
+}
+
 export function independentStorySources(
   candidates: StorySourceCandidate[],
   ownerOf: (candidate: StorySourceCandidate) => string | undefined = () => undefined,
 ): NormalizedCandidate[] {
   const owners = new Map<string, NormalizedCandidate[]>();
-  for (const winner of sourceWinners(candidates)) {
+  for (const winner of sourceWinners(candidates.map(countedIdentity))) {
     const owner = ownerOf(winner) ?? winner.outletKey;
     const key = `${winner.storyId}\u0000${owner}`;
     owners.set(key, [...(owners.get(key) ?? []), winner]);

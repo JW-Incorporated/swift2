@@ -64,11 +64,15 @@ function readSourceElement(raw: unknown): { publisher?: string; publisherUrl?: s
   return {};
 }
 
-/** The outlet in an aggregator headline: Google News ends every title " - Publisher". */
+/**
+ * The outlet in an aggregator headline: Google News ends every title " - Publisher".
+ * Only a plausible name is returned (has a letter or digit, at most 80 characters), and only as a
+ * display name: it gets a publisher URL solely through an exact match in the outlet list.
+ */
 function publisherFromTitle(title: string): string | undefined {
   const at = title.lastIndexOf(' - ');
   const name = at > 0 ? title.slice(at + 3).trim() : '';
-  return name && name.length <= 80 ? name : undefined;
+  return name.length <= 80 && /[\p{L}\p{N}]/u.test(name) ? name : undefined;
 }
 
 /**
@@ -134,7 +138,11 @@ export const rssAdapter: SourceAdapter = {
         author: item.creator ?? item.author,
         publishedAt: item.isoDate,
         imageUrl: item.enclosure?.url ? decodeUrlEntities(item.enclosure.url) : undefined,
-        ...readPublisher(item.source, aggregated ? item.title ?? '' : undefined),
+        // A direct feed's own host is its outlet; its <source url> names an origin feed, so only
+        // the name is kept there.
+        ...(aggregated
+          ? readPublisher(item.source, item.title ?? '')
+          : { publisher: readPublisher(item.source).publisher }),
       }))
       .filter((i) => i.externalId && i.url && i.title);
     const unresolved = aggregated ? items.filter((i) => !i.publisher || !i.publisherUrl) : [];

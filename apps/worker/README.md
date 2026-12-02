@@ -79,8 +79,11 @@ its `<source url="…">Name</source>` element (name and site), else from the
 ` - Publisher` title suffix with the site looked up by exact name in
 `packages/shared/src/source-tiers.ts`; `candidateFromRaw` applies the same
 `readPublisher` to stored raw items, so the feed's own name is never the outlet
-when a publisher can be derived. Tier is unaffected: only a resolved publisher
-link earns one.
+when a publisher can be derived. That name and site only label and fold the
+stored rows. Tier, `source_count` and `verification_status` are unaffected:
+counting (`independentStorySources`) ignores a site known only by name and any
+item whose link is still a Google News redirect, so only a resolved publisher
+link earns a tier or corroborates.
 
 Before writing, planned rows collapse again by the database conflict key
 `(story_id, outlet_name)`. The worker upserts those winners, then deletes only

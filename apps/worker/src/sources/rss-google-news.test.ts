@@ -1,6 +1,6 @@
 import Parser from 'rss-parser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { rssAdapter } from './rss';
+import { readPublisher, rssAdapter } from './rss';
 
 // Three items captured from the live "Taylor Swift" Google News search feed on
 // 2026-12-02 (descriptions dropped, article ids shortened). Every live item
@@ -59,11 +59,23 @@ describe('Google News items resolve their real publisher', () => {
     expect(warn.mock.calls[0]?.[0]).toMatch(/^news-worker: publisher unresolved for 2 of 3 item\(s\) from "Google News/);
   });
 
-  it('does not read a publisher out of a direct feed title', async () => {
+  it('does not read a publisher out of a direct feed title, and stores only the name of its <source>', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const [item] = await fetchItems([withoutSource(THR)], 'rss');
-    expect(item?.publisher).toBeUndefined();
-    expect(item?.publisherUrl).toBeUndefined();
+    const [untitled, sourced] = await fetchItems([withoutSource(THR), PEOPLE], 'rss');
+    expect(untitled?.publisher).toBeUndefined();
+    expect(untitled?.publisherUrl).toBeUndefined();
+    expect(sourced?.publisher).toBe('People.com');
+    expect(sourced?.publisherUrl).toBeUndefined();
     expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('never gives a title-only publisher a url unless the outlet list knows the exact name', () => {
+    expect(readPublisher(undefined, 'A headline - Billboard')).toEqual({ publisher: 'Billboard', publisherUrl: 'https://billboard.com' });
+    for (const name of ['Billboard Japan', 'Some Unlisted Blog', 'billboard.com.evil.example']) {
+      expect(readPublisher(undefined, `A headline - ${name}`)).toEqual({ publisher: name, publisherUrl: undefined });
+    }
+    for (const title of ['No suffix at all', 'Trailing dash - ', 'Only punctuation - …', `Too long - ${'x'.repeat(81)}`]) {
+      expect(readPublisher(undefined, title)).toEqual({ publisher: undefined, publisherUrl: undefined });
+    }
   });
 });

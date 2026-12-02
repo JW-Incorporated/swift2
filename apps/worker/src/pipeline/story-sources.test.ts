@@ -154,6 +154,46 @@ describe('story source invariant', () => {
     expect(storyVerification(candidates)).toEqual({ status: 'single_source', sourceCount: 1 });
   });
 
+  describe('an unresolved Google News link with a known publisher site', () => {
+    const unresolved = (id: string, outletName: string, publisherUrl: string | null) => source({
+      rawItemId: id,
+      externalId: id,
+      sourceType: 'google_news',
+      outletName,
+      publisherUrl,
+      articleUrl: `https://news.google.com/rss/articles/${id}?oc=5`,
+      url: `https://news.google.com/rss/articles/${id}?oc=5`,
+    });
+    const variety = source({
+      rawItemId: 'resolved',
+      externalId: 'resolved',
+      sourceType: 'google_news',
+      outletName: 'Variety',
+      publisherUrl: 'https://variety.com',
+      articleUrl: 'https://variety.com/news/resolved',
+      url: 'https://variety.com/news/resolved',
+      tier: 'established',
+    });
+    const named = [unresolved('a', 'People.com', 'https://people.com'), unresolved('b', 'TV Insider', 'https://www.tvinsider.com')];
+    const asOnMain = [unresolved('a', 'People.com', null), unresolved('b', 'TV Insider', null)];
+
+    it('case 3a: two publishers are stored by name but counted exactly as main counts them', () => {
+      expect(planStorySources(named).rows.map((row) => [row.outlet_name, row.tier])).toEqual([
+        ['People.com', 'unverified'],
+        ['TV Insider', 'unverified'],
+      ]);
+      expect(storyVerification(asOnMain)).toEqual({ status: 'single_source', sourceCount: 0 });
+      expect(storyVerification(named)).toEqual({ status: 'single_source', sourceCount: 0 });
+    });
+
+    it('case 3b: beside a resolved established article only the resolved one counts', () => {
+      expect(storyVerification([variety, asOnMain[0]!])).toEqual({ status: 'single_source', sourceCount: 1 });
+      expect(storyVerification([variety, named[0]!])).toEqual({ status: 'single_source', sourceCount: 1 });
+      expect(storyVerification([variety, { ...variety, rawItemId: 'r2', externalId: 'r2', outletName: 'Deadline', publisherUrl: 'https://deadline.com', articleUrl: 'https://deadline.com/2026/a', url: 'https://deadline.com/2026/a' }]))
+        .toEqual({ status: 'corroborated', sourceCount: 2 });
+    });
+  });
+
   it('case 4: preserves a publisher display name while matching outlets by normalized host', () => {
     const plan = planStorySources([
       source({
@@ -208,6 +248,8 @@ describe('story source invariant', () => {
         externalId: 'billboard-report',
         title: 'Billboard reports on the announcement',
         snippet: 'The statement was also shared with the Associated Press.',
+        articleUrl: 'https://www.billboard.com/music/announcement',
+        url: 'https://www.billboard.com/music/announcement',
       }),
       source({
         rawItemId: 'raw-2',
