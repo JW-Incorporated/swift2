@@ -13,7 +13,7 @@ import { selectCrossLaneCandidates, type CrossLaneCandidate, type CrossLaneInput
 import { buildShortlist, MAX_CANDIDATES_TO_LLM, MAX_SHORTLIST_UNION } from './dedupe-shortlist';
 import type { ExtractedCurrentItem, ExtractedFact } from './types';
 import type { ExtractUsageStore } from './usage-store';
-import { markDuplicateMerged, mergeNewFactsIntoOriginal, type ClusterSource } from './write-knowledge';
+import type { ClusterSource } from './write-knowledge';
 
 export { mergeOutputWithinLimits } from './dedupe-gate-llm';
 export type { DedupeCandidate, GateLLMResult, MergeLLMResult } from './dedupe-gate-llm';
@@ -30,11 +30,6 @@ export interface DedupeCandidateRow extends DedupeCandidate {
   heat: number;
   entities?: readonly string[];
   facts?: readonly ExtractedFact[] | null;
-  /** false when the row is held (redline_ok = false); a held row never absorbs a new story. */
-  redlineOk?: boolean;
-  holdReason?: string | null;
-  /** true when retract.mjs retracted the row; a retracted row keeps absorbing same-event stories. */
-  retracted?: boolean;
 }
 
 export async function loadDedupeCandidates(
@@ -48,7 +43,7 @@ export async function loadDedupeCandidates(
   const nowIso = new Date().toISOString();
   const { data, error } = await db
     .from('current_item')
-    .select('id, headline, summary, detail, sources, image_url, heat, entities, facts, observed_on, redline_ok, quality_hold_reason, retracted_at')
+    .select('id, headline, summary, detail, sources, image_url, heat, entities, facts, observed_on')
     .eq('era_id', eraId)
     .is('promoted_to', null)
     .is('merged_into', null)
@@ -68,58 +63,7 @@ export async function loadDedupeCandidates(
     observedOn: (row.observed_on as string | null) ?? null,
     entities: (row.entities as string[] | null) ?? [],
     facts: (row.facts as ExtractedFact[] | null) ?? null,
-    redlineOk: row.redline_ok !== false,
-    holdReason: (row.quality_hold_reason as string | null) ?? null,
-    retracted: (row.retracted_at ?? null) !== null,
   }));
-}
-
-/**
- * The incoming story matched a HELD row and was written as its own item instead of merging into it.
- * A visible new item hides the held row behind it; a held new item folds into the held row (sources
- * union, duplicate hidden), which keeps its own hold. `written` null means a significance hold wrote
- * the new row without returning its id, so it is looked up by story.
- */
-export async function settleHeldMatch(
-  db: SupabaseClient,
-  storyId: string,
-  held: DedupeCandidateRow,
-  written: { id: string; redlineOk: boolean } | null,
-  duplicate: { sources: readonly ClusterSource[]; imageUrl: string | null },
-): Promise<'visible' | 'held'> {
-  let row = written;
-  if (!row) {
-    const { data, error } = await db
-      .from('current_item')
-      .select('id')
-      .eq('story_id', storyId)
-      .eq('redline_ok', false)
-      .is('merged_into', null)
-      .neq('id', held.id)
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    if (error) throw new Error(`settleHeldMatch lookup failed: ${error.message}`);
-    row = data ? { id: data.id as string, redlineOk: false } : null;
-  }
-  const result = row?.redlineOk ? 'visible' : 'held';
-  console.log(
-    `news-worker: dedupe: held_match_bypassed story=${storyId} held=${held.id} hold=${held.holdReason ?? 'none'} result=${result}`,
-  );
-  if (!row) return result;
-  if (row.redlineOk) {
-    await markDuplicateMerged(db, held.id, row.id);
-    console.log(`news-worker: dedupe: held_row_hidden held=${held.id} behind=${row.id}`);
-    return result;
-  }
-  await mergeNewFactsIntoOriginal(
-    db,
-    held.id,
-    { headline: held.headline, summary: held.summary, detail: held.detail, sources: held.sources, imageUrl: held.imageUrl },
-    { duplicateSources: duplicate.sources, duplicateImageUrl: duplicate.imageUrl },
-  );
-  await markDuplicateMerged(db, row.id, held.id);
-  return result;
 }
 
 /** current_item.sources is persisted as {name, url, tier}; the cluster shape names the outlet outletName. */

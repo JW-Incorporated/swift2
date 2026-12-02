@@ -64,12 +64,11 @@ npm run news --workspace @swift2/worker
   entities, hours apart, same date) per item that formed a new story, then one
   `news-worker: cluster: summary ...`; same-event-gate holds log
   `held reason=same_event_gate:<reason>`.
-  A held item never absorbs a new story: a same-event match on a held,
-  non-retracted row is written as its own item through every gate (if it
-  publishes the held row is hidden behind it, if it is held too it folds into
-  the held row), a retracted row still absorbs the story, and a merge never
-  un-holds its target. Each logs `news-worker: dedupe: merged ...`,
-  `held_match_bypassed ...` or `held_row_hidden ...` with ids only.
+  A merge may clear only a hold the copy-quality gate itself sets
+  (`isQualityHoldReason`); a target held for significance, a cap, a retire or
+  any other reason stays held. Each merge logs `news-worker: dedupe: merged ...`
+  and a kept hold `merge_kept_hold ...` (ids and reason codes only); a held item
+  still absorbs new stories about its event (#7350).
 - Google News redirect links are resolved to the real publisher URL at
   ingest and re-tiered from `packages/shared/src/news/outlet-tiers.ts`'s
   domain→tier map (`src/sources/resolve-google-news.ts`); unresolved items

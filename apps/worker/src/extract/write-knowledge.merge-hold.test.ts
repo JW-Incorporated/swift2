@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mergeNewFactsIntoOriginal } from './write-knowledge';
 
 type Row = Record<string, unknown>;
@@ -52,10 +52,18 @@ const PASSING_MERGE = {
   duplicateImageUrl: IMAGE,
 };
 
-describe('mergeNewFactsIntoOriginal on a held original', () => {
-  for (const reason of ['sighting_no_event', 'daily_tier2_cap', 'missing_image']) {
+function heldRow(reason: string | null): Row {
+  return { id: 'item-orig', redline_ok: false, quality_hold_reason: reason, retracted_at: null, image_url: null };
+}
+
+afterEach(() => vi.restoreAllMocks());
+
+describe('mergeNewFactsIntoOriginal keeps a hold the quality gate did not set', () => {
+  const kept = ['sighting_no_event', 'daily_tier2_cap', 'retired_below_floor', 'writing_quality:grounding', 'some_future_reason'];
+  for (const reason of kept) {
     it(`stays held for ${reason} even when the merged copy passes and brings an image`, async () => {
-      const row: Row = { id: 'item-orig', redline_ok: false, quality_hold_reason: reason, retracted_at: null, image_url: null };
+      const row = heldRow(reason);
+      const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
       const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(null), PASSING_MERGE);
 
       expect(result).toEqual({ redlineOk: false, holdReason: reason });
@@ -68,8 +76,41 @@ describe('mergeNewFactsIntoOriginal on a held original', () => {
         heat: 2,
       });
       expect(row.sources).toHaveLength(2);
+      expect(log.mock.calls.map((call) => String(call[0]))).toEqual([
+        `news-worker: dedupe: merge_kept_hold item=item-orig hold=${reason}`,
+      ]);
     });
   }
+
+  it('stays held with a null reason and logs hold=none', async () => {
+    const row = heldRow(null);
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(null), PASSING_MERGE);
+
+    expect(result).toEqual({ redlineOk: false });
+    expect(row).toMatchObject({ redline_ok: false, quality_hold_reason: null, image_url: IMAGE });
+    expect(log.mock.calls.map((call) => String(call[0]))).toEqual([
+      'news-worker: dedupe: merge_kept_hold item=item-orig hold=none',
+    ]);
+  });
+});
+
+describe('mergeNewFactsIntoOriginal may cure a hold the quality gate set', () => {
+  it('cures a missing_image hold when the merge brings an image and passing copy', async () => {
+    const row = heldRow('missing_image');
+    const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(null), PASSING_MERGE);
+
+    expect(result).toEqual({ redlineOk: true });
+    expect(row).toMatchObject({ redline_ok: true, quality_hold_reason: null, image_url: IMAGE });
+  });
+
+  it('cures a writing_quality hold with a passing rewrite', async () => {
+    const row = heldRow('writing_quality');
+    const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(IMAGE), PASSING_MERGE);
+
+    expect(result).toEqual({ redlineOk: true });
+    expect(row).toMatchObject({ redline_ok: true, quality_hold_reason: null, summary: MERGED_SUMMARY });
+  });
 });
 
 describe('mergeNewFactsIntoOriginal on a visible original', () => {
