@@ -244,3 +244,33 @@ describe('triage bot1 sender, cadence entries and the human action', () => {
     expect(charter).not.toContain('launch tracker shows a gate moved');
   });
 });
+
+describe('build-desk dispatch is asked for, not performed, by the agent (#7226)', () => {
+  const brief = read('.github/workflows/routine-marjorie-brief.yml');
+  const briefPrompt = read('docs/agents/runner-prompts/marjorie-brief.md');
+  for (const [label, wf, artifact] of [
+    ['weekly review', review, 'marjorie-weekly-review-out'],
+    ['daily brief', brief, 'marjorie-brief-out'],
+  ] as const) {
+    it(`${label}: a plain start-build-desk job holds only actions: write + contents: read and no PAT`, () => {
+      const j = job(wf, 'start-build-desk').replace(/^ *#.*\n/gm, '');
+      expect(j).toMatch(/needs: run\n/);
+      expect(j).toContain(`name: ${artifact}`);
+      expect(j).toContain('node scripts/ops/start-build-desk.mjs');
+      expect(j).toContain('GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}');
+      expect(j).toMatch(/permissions:\n {6}contents: read\n {6}actions: write\n/);
+      expect(j).not.toMatch(/SOCIAL_POSTER_PAT|GH_DISPATCH_TOKEN|claude-code-action|issues: write/);
+      expect(job(wf, 'run')).not.toContain('expose_dispatch_token');
+    });
+  }
+  it('the agent job uploads the brief artifact the dispatch job reads', () => {
+    expect(job(brief, 'run')).toContain('post_run_artifact: marjorie-brief-out');
+  });
+  it('neither prompt tells the agent to dispatch the desk itself', () => {
+    for (const p of [prompt, briefPrompt]) {
+      expect(p).toContain('.scratch/out/start-build-desk.json');
+      expect(p).not.toMatch(/dispatch-workflow\.mjs routine-austin-build/);
+      expect(p).not.toMatch(/`gh workflow run routine-austin-build/);
+    }
+  });
+});

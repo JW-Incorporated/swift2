@@ -311,6 +311,8 @@ const MIN_TOKENS_FOR_SIMILARITY = 4;
 // for THIS check: "is nearly everything in the shorter draft also in the
 // longer one," which is exactly what "trimmed the IG caption down for X"
 // looks like, and is far less fooled by the length asymmetry than Jaccard.
+export const CROSS_POST_SIMILARITY_THRESHOLD = PARAMS.crossPost.similarityThreshold;
+
 export function bodySimilarity(a, b) {
   const A = tokenSet(a);
   const B = tokenSet(b);
