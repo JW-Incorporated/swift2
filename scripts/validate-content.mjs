@@ -72,6 +72,7 @@ import {
   surfaceMediaPublicationVerdict,
 } from './lib/moment-media-gate.mjs';
 import { textOnlyRatchetFindings } from './lib/text-only-ratchet.mjs';
+import { loadKnownSmall, loadSeedFiles, wikimediaOriginalFindings } from './lib/wikimedia-original-gate.mjs';
 import { CONFIG } from './content-engine/config.mjs';
 import { runMain } from './lib/cli.mjs';
 import { runwaySourceErrors } from './lib/runway-sources-gate.mjs';
@@ -1314,6 +1315,17 @@ for (const finding of surfaceMediaLegacyFindings(SURFACE_MEDIA_LEGACY, {
     console.warn(`WARN  scripts/lib/moment-media-gate.mjs: ${finding.message}`);
     warnings += 1;
   }
+}
+
+// -- Wikimedia hot-link gate --
+// A full-size Commons original (or an unserved thumb width) 429s / 400s for
+// visitors; seed content must hot-link a /thumb/ URL (scripts/lib/wikimedia-original-gate.mjs).
+for (const finding of wikimediaOriginalFindings(
+  loadSeedFiles(seed),
+  loadKnownSmall(join(here, 'content', 'wikimedia-known-small.json')),
+)) {
+  console.error(`ERROR scripts/lib/wikimedia-original-gate.mjs: ${finding.message}`);
+  errors += 1;
 }
 
 console.log(`\nvalidated ${checked} content item(s) — ${errors} error(s), ${warnings} warning(s)`);

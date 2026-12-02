@@ -26,7 +26,11 @@
 # job is willing to silently keep fresh is, by definition, already a PR
 # GitHub's own auto-merge is willing to land unattended once green. This
 # workflow does not widen who/what may merge; it only keeps eligible branches
-# from drifting stale before auto-merge gets the chance to land them.
+# from drifting stale before auto-merge gets the chance to land them. It also
+# refreshes any PR (whatever its branch name) that a known identity has already
+# armed for auto-merge (`autoMergeRequest`), except tree/draft/* and
+# `social-draft` PRs. The ancestry check below keeps an already-current,
+# genuinely-red PR from being "refreshed" on every tick.
 #
 # A genuine merge conflict is left completely alone (git merge --no-commit
 # --no-ff dry-run first; abort and skip on any conflict) — that PR needs a
@@ -83,7 +87,7 @@ jobs:
         run: |
           set -euo pipefail
           gh pr list --repo "$REPO" --state open --limit 100 \
-            --json number,headRefName,baseRefName,isDraft,mergeStateStatus,labels,createdAt,author \
+            --json number,headRefName,baseRefName,isDraft,mergeStateStatus,labels,createdAt,author,autoMergeRequest \
             > /tmp/open-prs.json
           echo "count=$(jq 'length' /tmp/open-prs.json)" >> "$GITHUB_OUTPUT"
 

@@ -125,35 +125,35 @@ export default {
             focalPoint: '39% 23%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/Grand_Ole_Opry_%2897056906%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Grand_Ole_Opry_%2897056906%29.jpg/1280px-Grand_Ole_Opry_%2897056906%29.jpg',
             credit: 'Ken Lund / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'The Grand Ole Opry House exterior, Feb. 2006 — seven months before her debut on this stage.',
             kind: 'reference',
             focalPoint: '50% 35%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/64/Dolly_parton_grand_ole_opry.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Dolly_parton_grand_ole_opry.jpg/1280px-Dolly_parton_grand_ole_opry.jpg',
             credit: 'Tech. Sgt. Cherie A. Thurlby, USAF (public domain)',
             caption: 'Dolly Parton performing on the actual Grand Ole Opry stage, under the same "GRAND OLE OPRY" roundel — the same stage Taylor debuted on, a different night.',
             kind: 'reference',
             focalPoint: '78% 55%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/52/101207-Nashville-GrandOleOpry-001.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/101207-Nashville-GrandOleOpry-001.JPG/1280px-101207-Nashville-GrandOleOpry-001.JPG',
             credit: "Bobak Ha'Eri / Wikimedia Commons, CC BY 3.0",
             caption: 'The Opry House grounds and garden entrance, October 2007.',
             kind: 'reference',
             focalPoint: '50% 40%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Grand_Ole_Opry_House_%28entrance_sign%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Grand_Ole_Opry_House_%28entrance_sign%29.jpg/1280px-Grand_Ole_Opry_House_%28entrance_sign%29.jpg',
             credit: 'Abbie Myers / Wikimedia Commons, CC BY-SA 4.0',
             caption: 'The Opry House\'s lit entrance sign, 2008.',
             kind: 'reference',
             focalPoint: '50% 60%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/Taylor_Swift_at_Yahoo_2007.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Taylor_Swift_at_Yahoo_2007.jpg/1280px-Taylor_Swift_at_Yahoo_2007.jpg',
             credit: 'Brian Cantoni / Wikimedia Commons, CC BY 2.0',
             caption: 'Holding a certified-sales plaque for the debut album at a Yahoo event, May 16, 2007.',
             kind: 'archival',
@@ -198,14 +198,14 @@ export default {
         // freely licensed photos; thumbnail repointed to the Aug. 2007 shot.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/bf/Gaylord_Entertainment_Center_2005-12-07.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Gaylord_Entertainment_Center_2005-12-07.jpg/1280px-Gaylord_Entertainment_Center_2005-12-07.jpg',
             credit: 'Wonderdawg777 / Wikimedia Commons, CC BY 2.0',
             caption: 'An aerial view of the Gaylord Entertainment Center — renamed Sommet Center in 2007, the arena where the 41st CMA Awards were held — Dec. 2005.',
             kind: 'reference',
             focalPoint: '35% 45%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/1f/Bridgestone_Arena_%2897058907%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Bridgestone_Arena_%2897058907%29.jpg/1280px-Bridgestone_Arena_%2897058907%29.jpg',
             credit: 'Ken Lund / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'A street-level view of the same downtown Nashville arena, Feb. 2006.',
             kind: 'reference',
@@ -219,14 +219,14 @@ export default {
             focalPoint: '50% 25%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/47/TaylorSwift4.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/TaylorSwift4.jpg/1280px-TaylorSwift4.jpg',
             credit: 'Brian Cantoni / Wikimedia Commons, CC BY 2.0',
             caption: 'Performing at a separate May 16, 2007 Yahoo appearance the same year.',
             kind: 'archival',
             focalPoint: '48% 25%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/16/Terry_%26_Filo_honor_country_music_star_Taylor_Swift_1.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Terry_%26_Filo_honor_country_music_star_Taylor_Swift_1.jpg/1280px-Terry_%26_Filo_honor_country_music_star_Taylor_Swift_1.jpg',
             credit: 'Yahoo! (CC BY 2.0), via Wikimedia Commons',
             caption: 'Onstage with Yahoo co-founder David Filo and then-CEO Terry Semel at the same May 16, 2007 appearance.',
             kind: 'archival',
@@ -882,7 +882,7 @@ export default {
             // replacement rather than removal. Replaced with an already-verified 2007 Commons
             // photo (curl 200, image/jpeg; opened and viewed — Taylor Swift on stage at a mic
             // stand holding a gold-record plaque, white dress, era-correct; CC BY 2.0, Brian Cantoni).
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg/1280px-Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg',
             credit: 'Brian Cantoni, Wikimedia Commons (CC BY 2.0) — Taylor Swift, 2007 (archival, era context; not the Rascal Flatts tour)',
             kind: 'archival',
             // Focal point set 2026-07-18 by viewing (1409x1995 portrait): her
@@ -944,7 +944,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg/1280px-Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg',
             credit: 'Wikimedia Commons — Taylor Swift, 2007 (archival, era context; not the Strait tour)',
             kind: 'archival',
             // Focal point set 2026-07-18 by viewing (1409x1995 portrait): face
@@ -959,7 +959,7 @@ export default {
           // API-verified CC BY 2.0; curl 200 image/jpeg 1786x2011, EXIF-dated
           // 2007-05-16, vision-confirmed distinct from the plaque shot.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a8/Taylor_Swift_at_Yahoo_2007_%282%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Taylor_Swift_at_Yahoo_2007_%282%29.jpg/1280px-Taylor_Swift_at_Yahoo_2007_%282%29.jpg',
             credit: 'Brian Cantoni, Wikimedia Commons (CC BY 2.0) — Taylor Swift performing, May 2007',
             caption: 'Mid-song in profile, spring 2007 — deep in the opening-act year that started with the Strait arenas in January.',
             kind: 'archival',
@@ -1465,9 +1465,9 @@ export default {
             reportedOn: '2026-06-19',
             status: 'unconfirmed',
             url: 'https://popculture.com/celebrity/news/taylor-swift-spotted-at-recording-studio-amidst-new-taylors-version-speculation/',
-            note: 'A quantified betting-market probability with a hard deadline, distinct from the easter-egg and restock reads. The debut re-record is on record as finished (May 2025); only the release is unannounced. Resolves by 2026-12-31, otherwise fades. Re-checked 2026-11-12: still unannounced, deadline ahead. No location.',
+            note: 'A quantified betting-market probability with a hard deadline, distinct from the easter-egg and restock reads. The debut re-record is on record as finished (May 2025); only the release is unannounced. Resolves by 2026-12-31, otherwise fades. Re-checked 2026-11-12 and 2026-11-26: still unannounced (the Nov. 18 CMA set only fan readings), deadline ahead. No location.',
             sourceTier: 'social',
-            lastCheckedOn: '2026-11-12',
+            lastCheckedOn: '2026-11-26',
           },
         ],
       },
@@ -1690,7 +1690,7 @@ export default {
           // API-verified CC BY 2.0; curl 200 image/jpeg 2816x2112, EXIF-dated
           // 2007-05-16, vision-confirmed (sunglasses, white sundress).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/47/TaylorSwift4.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/TaylorSwift4.jpg/1280px-TaylorSwift4.jpg',
             credit: 'Brian Cantoni, Wikimedia Commons (CC BY 2.0) — Taylor Swift performing, May 2007',
             caption: 'Five years after writing "The Outside" alone at 12, the outsider is the one on stage — May 2007.',
             kind: 'archival',
@@ -1737,7 +1737,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg/1280px-Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg',
             focalPoint: '50% 24%',
             credit: 'Wikimedia Commons — Taylor Swift, 2007 (archival, era context; not the NSAI ceremony)',
             kind: 'archival',
@@ -1992,7 +1992,7 @@ export default {
         // pictured is not Taylor.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/8d/Jamie_Meyer_at_Bluebird_Cafe%2C_Nashville.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Jamie_Meyer_at_Bluebird_Cafe%2C_Nashville.jpg/1280px-Jamie_Meyer_at_Bluebird_Cafe%2C_Nashville.jpg',
             focalPoint: '37% 44%',
             credit: 'Uppsalaelle, CC BY-SA 4.0, via Wikimedia Commons',
             caption:
@@ -2059,6 +2059,61 @@ export default {
             caption: 'Performing at the Maverick Saloon & Grill in Santa Maria, California, June 16, 2006 — the earliest dated photo of her on Commons; not the MySpace launch.',
             kind: 'archival',
             focalPoint: '50% 18%',
+          },
+        ],
+      },
+    },
+    {
+      // Authored 2026-11-25 (Vault Run, Content Shift lane) from experience
+      // ticket #6116 (Debut 2005 gap). Both sources read directly this run.
+      // "First artist" is left out on purpose: sources disagree on whether
+      // Taylor or Jack Ingram/Danielle Peck signed first.
+      slug: 'big-machine-opens-2005',
+      year: 2005,
+      month: 9,
+      day: 1,
+      category: 'business',
+      title: 'Big Machine opens for business, with a 15-year-old on the roster',
+      snippet:
+        'Sept. 1, 2005: a day after Scott Borchetta and Toby Keith announced their new labels on a Nashville stage, Big Machine opened, with Taylor on its roster beside Danielle Peck and Jack Ingram. Her first single was still nine months away.',
+      sourceUrl: 'https://musicrow.com/2015/09/borchetta-holds-90-percent-of-big-machine-at-10-year-anniversary/',
+      thumbnailUrl: null,
+      video: { youtubeId: 'GkD20ajVxnY', title: 'Taylor Swift - Tim McGraw' },
+      moment: {
+        context:
+          'The Bluebird night ended with an offer from a label that didn\'t exist yet. On Aug. 31, 2005, that label got a start date. Scott Borchetta and Toby Keith took the stage at Nashville\'s Global Cafe to announce two new labels at once, Keith\'s Show Dog and Borchetta\'s Big Machine, and both opened the next day, sharing a promotion team and office staff. Big Machine\'s roster at the time included Danielle Peck, Jack Ingram and the teenager Borchetta had heard at the Bluebird.\n\nKeith\'s part in her story often gets overstated. He put money into Big Machine and stayed on as an investor, but Taylor was signed to Big Machine, never to Show Dog, and the two labels formally split in 2006, shortly after her first single.\n\n"I made sure that when Big Machine opened we had records out," Borchetta said, looking back ten years later. Hers wasn\'t one of them yet. "Tim McGraw" went to country radio in June 2006, and the album followed that October.',
+        sources: [
+          {
+            outlet: 'MusicRow',
+            url: 'https://musicrow.com/2015/09/borchetta-holds-90-percent-of-big-machine-at-10-year-anniversary/',
+            source_title: 'Borchetta Holds 90 Percent Of Big Machine At 10 Year Anniversary',
+            publisher: 'MusicRow',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-25',
+            reliability_score: 4,
+            notes:
+              'By Eric T. Parker, Sept. 1, 2015; page text read directly. Primary for the Aug. 31, 2005 Global Cafe announcement, the next-day launch, the shared promotion/admin staff, the roster "which at the time included Danielle Peck, Taylor Swift, and Jack Ingram," the Borchetta quote, and the June 2006 single / October 2006 album dates.',
+          },
+          {
+            outlet: 'Saving Country Music',
+            url: 'https://savingcountrymusic.com/did-toby-keith-really-help-launch-taylor-swifts-career/',
+            source_title: "Did Toby Keith Really Help Launch Taylor Swift's Career?",
+            publisher: 'Saving Country Music',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-25',
+            reliability_score: 3,
+            notes:
+              'By Trigger, Feb. 9, 2024; page text read directly. Primary for Keith as a financial backer of Big Machine, "Taylor Swift was never signed to Show Dog," the 2006 split shortly after her first single, and Keith keeping his stake.',
+          },
+          {
+            outlet: 'Taylor Swift (YouTube)',
+            url: 'https://www.youtube.com/watch?v=GkD20ajVxnY',
+            source_title: 'Taylor Swift - Tim McGraw',
+            publisher: 'Taylor Swift (official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-11-25',
+            reliability_score: 5,
+            notes: 'oEmbed-verified this run (HTTP 200, author_name "Taylor Swift"). Her first release on Big Machine, and the visual for this moment: no freely licensed photo of the 2005 launch exists on Commons.',
           },
         ],
       },
@@ -2518,7 +2573,7 @@ export default {
         // connected archival visual.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/69/DefLappardO2061218-24_%2849913647568%29_Cropped.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/DefLappardO2061218-24_%2849913647568%29_Cropped.jpg/1280px-DefLappardO2061218-24_%2849913647568%29_Cropped.jpg',
             focalPoint: '50% 28%',
             credit: 'Raph_PH, CC BY 2.0, via Wikimedia Commons',
             caption:

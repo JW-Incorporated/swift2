@@ -97,7 +97,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'The 69th Grammy nominations were announced on Nov. 16, 2026, and the album that missed the previous cycle\'s eligibility window by five weeks came back into the race at full strength. Taylor earned five nominations: Album of the Year for The Life of a Showgirl, Record of the Year for "The Fate of Ophelia," Song of the Year and Best Song Written for Visual Media for "I Knew It, I Knew You," and Best Pop Duo/Group Performance for the title track with Sabrina Carpenter.\n\nIt is her eighth Album of the Year nomination, and Showgirl makes five studio albums in a row to land in the category, after folklore, evermore, Midnights and The Tortured Poets Department. Its Album of the Year competition is Phoebe Bridgers, Olivia Dean, Ella Langley, Bruno Mars, Raye, Olivia Rodrigo and Rosalía. The album did not make the Best Pop Vocal Album field.\n\n"I Knew It, I Knew You," written after she screened an early cut of Toy Story 5 and built around the cowgirl doll Jessie, is her ninth Song of the Year nomination, a run that started with "You Belong With Me" at the 2010 Grammys. She has never won the category. Jack Antonoff, who co-wrote and produced the song, picks up his own ninth nod there; the pair were nominated together before for "Anti-Hero" and "Fortnight." The 69th Grammy Awards air Feb. 7, 2027.\n\nThe Encore isn\'t on the ballot, and that is the calendar again. The four new songs ("Patient Zero," "Pink Clouding," "Babylon" and "Cleveland!") came out Sept. 25, 2026, about four weeks after this cycle\'s window closed on Aug. 28. The deluxe edition is unlikely to get its own Album of the Year shot next year either. The Recording Academy requires new recordings to make up at least 66 percent of an album, down from 75 percent, and four songs added to a finished record fall well short of that. The new tracks will be eligible individually at the 2028 Grammys in the song-level categories.',
+          'The 69th Grammy nominations were announced on Nov. 16, 2026, and the album that missed the previous cycle\'s eligibility window by five weeks came back into the race at full strength. Taylor earned five nominations: Album of the Year for The Life of a Showgirl, Record of the Year for "The Fate of Ophelia," Song of the Year and Best Song Written for Visual Media for "I Knew It, I Knew You," and Best Pop Duo/Group Performance for the title track with Sabrina Carpenter.\n\nIt is her eighth Album of the Year nomination, and Showgirl makes five studio albums in a row to land in the category, after folklore, evermore, Midnights and The Tortured Poets Department. Its Album of the Year competition is Phoebe Bridgers, Olivia Dean, Ella Langley, Bruno Mars, Raye, Olivia Rodrigo and Rosalía. The album did not make the Best Pop Vocal Album field.\n\n"I Knew It, I Knew You," written after she screened an early cut of Toy Story 5 and built around the cowgirl doll Jessie, is her ninth Song of the Year nomination, a run that started with "You Belong With Me" at the 2010 Grammys. She has never won the category. Jack Antonoff, who co-wrote and produced the song, picks up his own ninth nod there; the pair were nominated together before for "Anti-Hero" and "Fortnight." The 69th Grammy Awards air Feb. 7, 2027.\n\nThe Encore isn\'t on the ballot, and that is the calendar again. The four new songs ("Patient Zero," "Pink Clouding," "Babylon" and "Cleveland!") came out Sept. 25, 2026, about four weeks after this cycle\'s window closed on Aug. 28. The deluxe edition is unlikely to get its own Album of the Year shot next year either. The Recording Academy requires new recordings to make up at least 66 percent of an album, down from 75 percent, and four songs added to a finished record fall well short of that. The new tracks will be eligible individually at the 2028 Grammys in the song-level categories.\n\nTaylor was also part of the announcement itself. She read out the nominees for Album of the Year and Song of the Year, two categories her own work is in, and the Recording Academy posted the clip to its GRAMMYs channel. For it she skipped her signature red lip for a burnt-orange shade, close to the one she wore when she announced "Patient Zero" in September.',
         video: {
           youtubeId: 'hDU4GB1PTxc',
           title: 'Taylor Swift - I Knew It, I Knew You (from Toy Story 5)',
@@ -110,6 +110,18 @@ export default {
             publisher: 'Recording Academy',
             source_type: 'official',
             accessed_at: '2026-11-17',
+            reliability_score: 5,
+          },
+          {
+            // Content Shift (Vault Run 2026-11-19, intake #7014): enriched,
+            // not duplicated. oEmbed-verified this run (HTTP 200, author_name
+            // "GRAMMYS"); uploaded 2026-11-19, a re-post of the Nov. 16 reading.
+            outlet: 'GRAMMYs (YouTube)',
+            url: 'https://www.youtube.com/watch?v=iRqlxTEgNlY',
+            source_title: 'TAYLOR SWIFT announces nominees for ALBUM OF THE YEAR & SONG OF THE YEAR for the 69th GRAMMY AWARDS',
+            publisher: 'Recording Academy (official GRAMMYs YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-11-19',
             reliability_score: 5,
           },
           {
@@ -158,6 +170,18 @@ export default {
             accessed_at: '2026-11-17',
             reliability_score: 5,
             notes: 'oEmbed-verified this run: author_name "Taylor Swift". The Song of the Year nominee itself.',
+          },
+          {
+            // Content Shift (Vault Run 2026-12-02, intake #7039).
+            outlet: "Harper's Bazaar",
+            url: 'https://www.harpersbazaar.com/beauty/makeup/a74455988/taylor-swift-cinnamon-latte-lips/',
+            source_title: 'Taylor Swift Swaps Her Signature Red Lipstick for “Cinnamon Latte Lips”',
+            publisher: "Harper's Bazaar",
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-02',
+            reliability_score: 4,
+            notes:
+              'Published Nov. 17, 2026; page text read directly. Primary for the burnt-orange lip on the nominations livestream and its likeness to the "Patient Zero" announcement shade. The exact product is unconfirmed (the piece only guesses at NARS Morocco), so it is not named.',
           },
         ],
       },
@@ -252,7 +276,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Spanish singer Bad Gyal sat down with Marta Fort on the Fort Night Show, streamed by Argentina’s Blender, and was asked whose collaboration she would refuse even for “three million euros or three million dollars.” She named Taylor: “I’d never do it.” She added that she didn’t think Taylor would be interested in her either.\n\nThen she got specific about the music, pointing to the memes: “a rotten hard-boiled egg,” “a dry chicken with no spices. No salt, no oil. Just bland.” She stopped there: “I could make it more personal, but I’d rather not start beef with anyone.” Taylor hasn’t responded.',
+          'Spanish singer Bad Gyal sat down with Marta Fort on the Fort Night Show, streamed by Argentina’s Blender, and was asked whose collaboration she would refuse even for “three million euros or three million dollars.” She named Taylor: “I’d never do it.” She added that she didn’t think Taylor would be interested in her either.\n\nThen she got specific about the music, pointing to the memes: “a rotten hard-boiled egg,” “a dry chicken with no spices. No salt, no oil. Just bland.” She stopped there: “I could make it more personal, but I’d rather not start beef with anyone.” Taylor hasn’t responded.\n\nWeeks later she went back over it on Carter Gregory’s YouTube show. She said she thought she was only repeating memes everyone had already seen (“So, I didn’t thought it was a big deal”), called singling out another woman in music a mistake, and admitted the fan response caught her off guard: “I’m not gonna lie, it was tough for me too.”',
         sources: [
           {
             outlet: 'Complex',
@@ -273,6 +297,18 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-10-22',
             reliability_score: 2,
+          },
+          {
+            // Content Shift (Vault Run 2026-11-24, intake #7043): the follow-up.
+            outlet: 'Complex',
+            url: 'https://www.complex.com/music/a/alex-ocho/bad-gyal-taylor-swift-comments-clarification',
+            source_title: "Bad Gyal Says Reaction to Her Saying She Would Never Work With Taylor Swift Was 'Tough for Me'",
+            publisher: 'Complex',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-24',
+            reliability_score: 3,
+            notes:
+              'By Alex Ocho, Nov. 17, 2026; page text read directly. Primary for the Carter Gregory YouTube appearance, the memes explanation, the "mistake" of singling out another woman and the "tough for me too" quote. The show\'s air date is not given, so none is stated.',
           },
         ],
         // Photo: the interview has no free-licensed still, so like the Marx
@@ -436,7 +472,7 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Selena_Gomez_at_White_House.jpg/960px-Selena_Gomez_at_White_House.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/3/34/Selena_Gomez_at_White_House.jpg',
             focalPoint: '50% 28%',
             credit: 'The White House, public domain, via Wikimedia Commons',
             caption: 'Selena Gomez in a 2022 White House video appearance, years before her Rare Impact Fund Benefit remarks about Taylor and marriage.',
@@ -1035,7 +1071,7 @@ export default {
         // (curly hair, the signature “S” wrist tattoo). CC BY 2.0, credited.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/53/Sombr%2C_Islington_Academy%2C_London_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sombr%2C_Islington_Academy%2C_London_%28cropped%29.jpg/1280px-Sombr%2C_Islington_Academy%2C_London_%28cropped%29.jpg',
             focalPoint: '50% 30%',
             credit: 'Drew de F Fawkes, CC BY 2.0, via Wikimedia Commons',
             caption:
@@ -1059,7 +1095,7 @@ export default {
         'https://www.thewrap.com/wp-content/uploads/2026/09/taylor-swift-mariska-hargitay-emmys.jpg',
       moment: {
         context:
-          'The joke turns Swiftie clue-hunting into an SVU case, with Hargitay playing her detective Olivia Benson; this is a sketch for the September 14 awards broadcast, not a guest appearance in a regular episode.',
+          'The joke turns Swiftie clue-hunting into an SVU case, with Hargitay playing her detective Olivia Benson; this is a sketch for the September 14 awards broadcast, not a guest appearance in a regular episode. Two months later, the sketch\'s crime-scene evidence board went on display at the Paley Center for Media in New York.',
         sources: [
           {
             outlet: 'Television Academy',
@@ -1100,6 +1136,20 @@ export default {
             notes:
               'Official TODAY (NBC) YouTube upload, published Oct. 8, 2026; a former "SVU" cast member’s reflection on Taylor’s pre-taped 2026 Emmys sketch. oEmbed-verified (author_name "TODAY").',
           },
+          {
+            // Enrichment 2026-12-02 (Vault Run, Content Shift lane) from
+            // intake #7041: the sketch's evidence-board prop went on display
+            // at the Paley Center. Enriches this moment instead of a new one.
+            outlet: 'Variety',
+            url: 'https://variety.com/2026/tv/news/taylor-swift-svu-crime-evidence-board-emmys-paley-center-1236952681/',
+            source_title: "Taylor Swift's Emmys 'SVU' Crime Board on Display at the Paley Center",
+            publisher: 'Variety',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-02',
+            reliability_score: 4,
+            notes:
+              'Published Nov. 19, 2026. Body paywalled in this run; the lead and the page description confirm the board from the Emmys sketch is on display at the Paley Center for Media in New York. No exhibit dates cited.',
+          },
         ],
         photos: [
           {
@@ -1120,6 +1170,7 @@ export default {
       slug: 'chiefs-colts-2026-husband-touchdown',
       // End Game thread opt-in (#6842, Vault Run 2026-11-18).
       threadIds: ['the-proposal'],
+      relatedIds: ['moment:vault-tloas-taylor-returns-to-arrowhead-for-the-chiefs-season-opener-wit'],
       year: 2026,
       month: 9,
       day: 20,
@@ -1199,6 +1250,163 @@ export default {
             caption: 'Taylor in a Kansas City Chiefs tank in the Arrowhead suite for the Sept. 20, 2026 Chiefs-Colts win — the night she flashed her wedding ring for Kelce\'s first touchdown of the season.',
             kind: 'primary',
             focalPoint: '52% 24%',
+          },
+        ],
+      },
+    },
+    {
+      // Authored 2026-11-19 (Vault Run, Content Shift lane) from intake #7013
+      // (official upload, oEmbed-verified) and #7020. GMA read directly;
+      // Rolling Stone read via its Australian edition (rollingstone.com
+      // paywalls bots). The broadcast-booth wedding jokes are left out.
+      // 2026-11-24 (intake #7120): the Wilson/Paisley stage joke added from E!.
+      slug: 'showgirl-cma-awards-2026-night',
+      year: 2026,
+      month: 11,
+      day: 18,
+      category: 'music',
+      title: 'Back on the CMA stage: "I Knew It, I Knew You," "Our Song," and a toast to Brooks & Dunn',
+      snippet:
+        'At the 60th CMA Awards, Taylor performed for the first time in 13 years, pairing "I Knew It, I Knew You" with "Our Song," and presented Brooks & Dunn the Willie Nelson Lifetime Achievement Award. Single of the Year went to Ella Langley.',
+      sourceUrl: 'https://www.goodmorningamerica.com/culture/story/cma-awards-2026-taylor-swift-attends-performs-138221036',
+      thumbnailUrl: null,
+      video: {
+        youtubeId: 'LJC7mgjp5FQ',
+        title: 'Taylor Swift - I Knew It, I Knew You x Our Song (Live From The 60th CMA Awards)',
+      },
+      moment: {
+        context:
+          'On Nov. 18, 2026, Taylor came back to the CMA Awards stage in Nashville for the first time since 2013. Her slot paired "I Knew It, I Knew You," the Toy Story 5 song that brought her back to country radio, with "Our Song," the track she wrote in high school and last sang at the CMAs in 2007. Keith Urban played banjo beside her, and the number drew cameos from Brad Paisley, host Lainey Wilson, Jennifer Nettles, Kristian Bush and Little Big Town. The next morning her own channel posted the performance as "I Knew It, I Knew You x Our Song (Live From The 60th CMA Awards)."\n\nShe also handed out one of the night\'s honors, presenting Kix Brooks and Ronnie Dunn with the Willie Nelson Lifetime Achievement Award. She said the duo had "provided the world with eternal bangers" and still "approach their music with the mischief and excitement of little kids just discovering their love for this." She made it personal too: "They\'ve mentored and supported so many artists over the years, like me. Ronnie will provide you with sage advice and Kix will mercilessly tease you." And: "They don\'t take very much too seriously, except for all the important stuff: their families, their fans, and country music."\n\nThe one thing that didn\'t go her way was the award she came in nominated for. Single of the Year went to Ella Langley\'s "Choosin\' Texas," not "I Knew It, I Knew You." Langley, who had been the one dethroned when "Patient Zero" took over No. 1 on the Hot 100 in October, accepted alongside Miranda Lambert, the song\'s co-writer and producer, and called herself a longtime fan of the artist she beat: "I\'m a fan of how hard she works. I\'m a fan of how hard she fights for her artistry." The same night in Hollywood, though, the song won Song — Animated Film at the Hollywood Music in Media Awards.\n\nThe night was dressed for the occasion, too. Taylor walked the red carpet solo in a bright yellow Oscar de la Renta gown from the label\'s spring/summer 2027 collection, with a dramatic high-low hem and ruffles, and a glossy wine-red polish on both her short fingernails and her toes, a moodier red than her usual. Then the performance opened in a backstage dressing room hung with her own early-career wardrobe: the butter-yellow ballgown from the 2007 CMA Awards, the year of her first win there; a floral halter dress from the 2006 ACM Awards, one of her first big red carpets; and the teal ballgown from the "Teardrops on My Guitar" video, which she also wore to the 2007 CMT Awards when "Tim McGraw" won Breakthrough Video of the Year. A Jessie doll sat on the couch, her blue guitar carried Toy Story\'s white clouds, and a tire-swing tree on stage read "Jessie was here."\n\nThe room had a wedding joke waiting for her, too. Host Lainey Wilson, married herself in May, said she\'d never forget what her husband told her when they went looking for a wedding venue, then sang it with Brad Paisley to the tune of Lynn Anderson\'s "Rose Garden": "I beg your pardon, but I never promised you Madison Square Garden." Taylor buried her face in Brittany Mahomes\' shoulder laughing, then mouthed "That was good" back at the stage. Paisley, one of the guests at her July 3 wedding, kept the bit going: "Remember me?" he asked, as she nodded along. "I ate all the shrimp."',
+        photos: [
+          {
+            url: 'https://cdn.abcotvs.com/dip/images/20053709_111826-ap-taylor-swift-cmas-img.jpg?w=1600',
+            focalPoint: '55% 22%',
+            credit: 'AP, via ABC7',
+            caption:
+              'Performing "I Knew It, I Knew You" at the 60th CMA Awards on a stage dressed as a Toy Story backyard: the "Jessie was here" tree, a tire swing and a guitar covered in Toy Story clouds.',
+            kind: 'primary',
+          },
+        ],
+        sources: [
+          {
+            outlet: 'Good Morning America',
+            url: 'https://www.goodmorningamerica.com/culture/story/cma-awards-2026-taylor-swift-attends-performs-138221036',
+            source_title: 'Taylor Swift performs at CMAs for 1st time in 13 years',
+            publisher: 'Good Morning America (ABC)',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-19',
+            reliability_score: 4,
+            notes:
+              'By Katie Kindelan, Nov. 19, 2026; page text loaded directly. Primary for the medley, "Our Song" last at the CMAs in 2007, the cameo list and Keith Urban on banjo, the "mentored" quote, and Ella Langley\'s win.',
+          },
+          {
+            outlet: 'Rolling Stone',
+            url: 'https://au.rollingstone.com/music/music-news/taylor-swift-speech-cma-awards-brooks-and-dunn-103534/',
+            source_title: "'Eternal Bangers': See Taylor Swift's Speech Honoring Brooks & Dunn at 2026 CMA Awards",
+            publisher: 'Rolling Stone Australia',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-19',
+            reliability_score: 4,
+            notes:
+              'By CT Jones & Angie Martoccio, Nov. 19, 2026. Primary for the "eternal bangers," "mischief and excitement" and "important stuff" quotes. US original (intake #7020) and Billboard\'s write-up are paywalled to bots and were not read.',
+          },
+          {
+            outlet: 'Taylor Swift (YouTube)',
+            url: 'https://www.youtube.com/watch?v=LJC7mgjp5FQ',
+            source_title: 'Taylor Swift - I Knew It, I Knew You x Our Song (Live From The 60th CMA Awards)',
+            publisher: 'Taylor Swift (official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-11-19',
+            reliability_score: 5,
+            notes: 'Official upload, published 2026-11-19. oEmbed-verified this run (HTTP 200, author_name "Taylor Swift"). The visual for this moment.',
+          },
+          {
+            // Content Shift (Vault Run 2026-11-20, intake #7018).
+            outlet: 'Elle',
+            url: 'https://www.elle.com/culture/celebrities/a74426453/taylor-swift-red-carpet-photos-cma-awards-2026/',
+            source_title: "Taylor Swift's Yellow CMA Awards Gown Has a Dramatic High-Low Hem and Ruffles",
+            publisher: 'Elle',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-20',
+            reliability_score: 4,
+            notes:
+              'By Alyssa Bailey, Nov. 18, 2026; page text read directly. Primary for the yellow Oscar de la Renta SS27 gown, high-low hem, ruffles and the solo carpet walk. The pockets, the performance minidress and the hairstyle changes named in #7018 come from WWD and People, which block bots; not read, so cut.',
+          },
+          {
+            // Content Shift (Vault Run 2026-12-02, intake #7038).
+            outlet: 'Vogue',
+            url: 'https://www.vogue.com/article/taylor-swift-matching-mani-pedi-cma-awards-2026-11-19',
+            source_title: "Taylor Swift’s Matching Mani-Pedi Is a Perfect Pour of Fall’s Favorite Nail Color",
+            publisher: 'Vogue',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-02',
+            reliability_score: 4,
+            notes:
+              "Published Nov. 19, 2026; page text read directly. Primary for the glossy wine-red pedicure and matching short manicure with the yellow gown at the CMA Awards.",
+          },
+          {
+            // Content Shift (Vault Run 2026-12-02, intake #7038).
+            outlet: 'Elle',
+            url: 'https://www.elle.com/beauty/makeup-skin-care/a74481600/taylor-swift-burgundy-wine-nails/',
+            source_title: "Taylor Swift’s Burgundy Wine Manicure Is the Winter Nail Trend to Try",
+            publisher: 'Elle',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-02',
+            reliability_score: 4,
+            notes:
+              "Published Nov. 20, 2026; page text read directly. Corroborates the short deep-red/burgundy manicure at the CMA Awards. Trend commentary from nail educators not used.",
+          },
+          {
+            // Content Shift (Vault Run 2026-11-20, intake #7019).
+            outlet: 'E! News',
+            url: 'https://www.eonline.com/news/1438244/taylor-swift-cma-awards-performance-debut-easter-eggs',
+            source_title: 'Taylor Swift CMA Awards Performance: Cracking Open All the Hidden Easter Eggs',
+            publisher: 'E! News',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-20',
+            reliability_score: 4,
+            notes:
+              'By Olivia Evans, Nov. 19, 2026; page text read directly. Primary for the dressing-room dresses (2007 CMAs, 2006 ACMs, the teal "Teardrops" / 2007 CMT gown), the Jessie doll, the clouded guitar and the "Jessie was here" tree. The fan debut re-release read is left to the rumor layer, not this narrative.',
+          },
+          {
+            // Content Shift (Vault Run 2026-11-22, intake #7075).
+            outlet: 'Rolling Stone',
+            url: 'https://www.rollingstone.com/music/music-country/ella-langley-choosin-texas-single-of-the-year-cmas-1235658140/',
+            source_title: "Ella Langley's 'Choosin' Texas' Beats Taylor Swift's 'I Knew It, I Knew You' for Single of the Year at CMAs",
+            publisher: 'Rolling Stone',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-22',
+            reliability_score: 4,
+            notes:
+              'By Maya Georgi & Angie Martoccio, Nov. 18, 2026; page text read directly. Primary for the Single of the Year result, Miranda Lambert as co-writer and producer accepting with Langley, and Langley\'s "fan of how hard she works" quote.',
+          },
+          {
+            // Content Shift (Vault Run 2026-11-24, intake #7120).
+            outlet: 'E! News',
+            url: 'https://www.eonline.com/news/1438173/cma-awards-2026-taylor-swift-reacts-to-travis-kelce-wedding-joke',
+            source_title: 'See Taylor Swift Crack Up at CMAs Joke About Travis Kelce Wedding at Madison Square Garden',
+            publisher: 'E! News',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-24',
+            reliability_score: 4,
+            notes:
+              'By Gabrielle Chung, Nov. 19, 2026; page text read directly. Primary for Lainey Wilson\'s venue setup line, the "Madison Square Garden" lyric sung with Brad Paisley, Taylor laughing into Brittany Mahomes\' shoulder and mouthing "That was good," and Paisley\'s "Remember me?" / "I ate all the shrimp." E! dates the Lynn Anderson song to 1999; it is from 1970, so the year is left out.',
+          },
+        ],
+        rumors: [
+          {
+            // Rumor Desk 2026-11-20 (Vault Run) from intake #7019. Same open
+            // question as the Grammy Museum gown reading; this is the CMA data
+            // point, kept off the confirmed narrative above. No location.
+            claim:
+              'After her Nov. 18, 2026 CMA performance opened in a dressing room hung with debut-era dresses, fans read it as a hint at the long-promised re-release of her 2006 debut album, and some guessed the night\'s country guests could turn up on its vault tracks (per E! News). No debut re-release has been announced, titled or dated.',
+            reportedBy: 'E! News (Olivia Evans)',
+            reportedOn: '2026-11-19',
+            status: 'unconfirmed',
+            url: 'https://www.eonline.com/news/1438244/taylor-swift-cma-awards-performance-debut-easter-eggs',
+            note: 'A fan reading of staging, carried by an entertainment outlet, not a report of any plan, so it is held at tabloid tier. Taylor has said only that the debut will "re-emerge when the time is right" since buying her masters in May 2025. Resolves if the re-release is announced; fades if the thread goes quiet. E! itself notes she has long ties to the guest stars, which weakens the vault-track guess.',
+            sourceTier: 'tabloid',
+            lastCheckedOn: '2026-11-20',
           },
         ],
       },
@@ -1313,7 +1521,7 @@ export default {
       thumbnailUrl: "https://news.ucr.edu/sites/default/files/2026-09/swiftiephylus-taylorae-option-1.jpeg",
       moment: {
         context:
-          'In a study published Sept. 9, 2026 in the journal Insect Systematics and Evolution, UC Riverside entomologists Sarah Schroeder, a doctoral student, and Christiane Weirauch formally described a dozen Australian plant-feeding insect species and placed four of them in a new genus they named Swiftiephylus — a blend of "Swiftie," the term for Taylor\'s fans, and "-phylus," the ending common to this group of plant bugs.\n\nThe four species carry Latin forms that nod to the artist and her albums: Swiftiephylus taylorae (for Taylor herself), S. amator ("lover"), S. intrepidus ("fearless"), and S. poetorum (a wink at The Tortured Poets Department). The insects feed on Australian she-oaks and are harmless to people, animals and the trees. Schroeder said she hoped attaching Taylor\'s name would draw attention to the insects themselves, and to insect conservation more broadly.',
+          'In a study published Sept. 9, 2026 in the journal Insect Systematics and Evolution, UC Riverside entomologists Sarah Schroeder, a doctoral student, and Christiane Weirauch formally described a dozen Australian plant-feeding insect species and placed four of them in a new genus they named Swiftiephylus — a blend of "Swiftie," the term for Taylor\'s fans, and "-phylus," the ending common to this group of plant bugs.\n\nThe four species carry Latin forms that nod to the artist and her albums: Swiftiephylus taylorae (for Taylor herself), S. amator ("lover"), S. intrepidus ("fearless"), and S. poetorum (a wink at The Tortured Poets Department). The insects feed on Australian she-oaks and are harmless to people, animals and the trees. Schroeder said she hoped attaching Taylor\'s name would draw attention to the insects themselves, and to insect conservation more broadly.\n\nThe bugs are about the size of a pinhead, and the dozen new species were sorted into five genera by comparing body shape, color and genes. Schroeder picked these four for the Swift genus because of their yellow bodies with red accents, a nod to Taylor\'s signature red lip, and her formal description of the genus says it honors "show-stopping talent, heart-wrenching lyrics, and the joy and comfort she has brought to many." Her case for the whole exercise: "You can\'t protect what you don\'t know is there."',
         sources: [
           {
             outlet: 'UCR News',
@@ -1341,6 +1549,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-09-15',
             reliability_score: 3,
+          },
+          // Content Shift (Vault Run 2026-11-21, intake #7040): the Nov. 20
+          // follow-up feature; enriched here instead of a duplicate moment.
+          {
+            outlet: 'Science News Explores',
+            url: 'https://www.snexplores.org/article/new-taylor-swift-insects',
+            source_title: 'Meet Swiftiephylus, a group of insects named after Taylor Swift',
+            publisher: 'Society for Science',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-21',
+            reliability_score: 4,
           },
         ],
         photos: [
@@ -1866,7 +2085,7 @@ export default {
           // real, verified photos of the people and the exact painting this
           // item's own context names directly. All curl 200.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg',
             focalPoint: '38% 52%',
             credit: 'John Everett Millais, 1852 (public domain, Google Art Project)',
             caption: 'Millais\'s "Ophelia" (1852) — the painting the album cover directly restages.',
@@ -3069,7 +3288,7 @@ export default {
             // painting Webber names, and the one the era's cover and lead single
             // restage. Same allowlisted Wikimedia/Google Art Project asset the
             // album-cover moment carries; caption re-pointed to this moment.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg',
             focalPoint: '52% 50%',
             credit: 'John Everett Millais, 1852 (public domain, Google Art Project)',
             caption:
@@ -3219,7 +3438,7 @@ export default {
             focalPoint: '78% 28%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/ce/George_Michael_%28cropped%29.jpeg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/George_Michael_%28cropped%29.jpeg/1280px-George_Michael_%28cropped%29.jpeg',
             credit: 'University of Houston Digital Library, public domain, via Wikimedia Commons',
             caption:
               'George Michael on the Faith World Tour in Houston, 1988 — the era of the original "Father Figure" his estate cleared Taylor to rebuild.',
@@ -3440,7 +3659,7 @@ export default {
             focalPoint: '50% 32%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/2d/Sabrina_Carpenter%2C_The_Eras_Tour%2C_Singapore_National_Stadium%2C_9_March_2024.jpeg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Sabrina_Carpenter%2C_The_Eras_Tour%2C_Singapore_National_Stadium%2C_9_March_2024.jpeg/1280px-Sabrina_Carpenter%2C_The_Eras_Tour%2C_Singapore_National_Stadium%2C_9_March_2024.jpeg',
             credit: 'TenthAvenueFreezeOut, CC BY-SA 4.0, via Wikimedia Commons',
             caption:
               'Sabrina Carpenter opening the Eras Tour at Singapore National Stadium, March 2024 — the stadium-wings apprenticeship the title track turns into its closing duet.',
@@ -3759,7 +3978,7 @@ export default {
             focalPoint: '50% 38%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/7c/Hendersonville_HS_Hendersonville_TN_USA.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Hendersonville_HS_Hendersonville_TN_USA.JPG/1280px-Hendersonville_HS_Hendersonville_TN_USA.JPG',
             credit: 'Ed! (English Wikipedia), CC BY-SA 3.0, via Wikimedia Commons',
             caption:
               'Hendersonville High School in Hendersonville, Tennessee — the school Taylor attended, and the setting of the song\'s never-risked kiss.',
@@ -3890,7 +4109,7 @@ export default {
             focalPoint: '46% 40%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Charli_XCX_-_Birmingham%2C_UK_%28November_29%2C_2024%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Charli_XCX_-_Birmingham%2C_UK_%28November_29%2C_2024%29.jpg/1280px-Charli_XCX_-_Birmingham%2C_UK_%28November_29%2C_2024%29.jpg',
             credit: 'Junefreund, CC BY-SA 4.0, via Wikimedia Commons',
             caption:
               'Charli XCX on the Brat arena tour in Birmingham, November 2024 — the artist critics near-unanimously read the song as answering, a reading Taylor has never confirmed.',
@@ -3910,11 +4129,11 @@ export default {
               'Critics and fans near-unanimously read "Actually Romantic" as Taylor\'s answer to Charli XCX\'s 2024 "Sympathy Is a Knife," built from the "Boring Barbie" opening line, the title\'s echo of Brat\'s "Everything Is Romantic," and the two artists\' overlapping history. Taylor has never named a subject, and Charli, asked directly, declined to confirm it.',
             reportedBy: 'Variety',
             reportedOn: '2025-10-03',
-            status: 'unconfirmed',
+            status: 'faded',
             url: 'https://variety.com/2025/music/news/taylor-swift-charli-xcx-feud-actually-romantic-timeline-showgirl-1236538041/',
-            note: 'Public song-symbolism speculation (explicitly allowed by the redlines), labeled as critic/fan interpretation — Taylor has never confirmed a subject and Charli declined to comment (Vanity Fair, October 2025). Resolves only on an on-record confirmation or denial. No location. Re-checked 2026-10-22: still no on-record word from either artist.',
+            note: 'Public song-symbolism speculation (allowed by the redlines), labeled as critic/fan interpretation. Taylor never confirmed a subject; Charli declined to comment (Vanity Fair, Oct 2025). No location. Re-checked 2026-10-22 and 2026-11-22: faded. More than a year on, neither artist has confirmed or denied it on the record; 2026 coverage only reads Charli\'s social posts.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-10-22',
+            lastCheckedOn: '2026-11-22',
           },
         ],
       },
@@ -4107,7 +4326,7 @@ export default {
         // dated to Vancouver. Both images viewed for focal points.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg/1280px-Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
             credit: 'JazzHandsIncarnate, CC BY-SA 4.0, via Wikimedia Commons',
             caption:
               'BC Place in Vancouver dressed for the Eras Tour\'s final dates, December 2024 — a giant friendship bracelet reading "TAYLOR SWIFT THE ERAS TOUR" wrapped along the stadium.',
@@ -4166,12 +4385,18 @@ export default {
               'Speculation grew that Taylor could headline a major UK summer festival in 2027 after the festival\'s organiser, asked in mid-August 2026 whether Taylor was among next year\'s booked headliners, laughed and declined to confirm or deny — while cautioning that "pretty much 95%" of festival rumours turn out wrong.',
             reportedBy: 'NME',
             reportedOn: '2026-08-14',
-            status: 'unconfirmed',
+            status: 'debunked',
             url: 'https://www.nme.com/news/music/emily-eavis-confirms-glastonbury-2027-headliners-booked-as-she-responds-to-madonna-rumours-3962795',
             sourceTier: 'tabloid',
             locationSpecificity: 'region',
-            note: 'Forward-looking tour speculation. Held at region level (a country, no named festival or city) per the matrix, coarsened from the source. Resolves when the 2027 line-up is announced; fades if she is not on it. The organiser cautioned most such rumours are wrong. Re-checked 2026-10-24: line-up not announced yet. Still live.',
-            lastCheckedOn: '2026-10-24',
+            note: 'Forward-looking tour speculation, held at region level (a country, no named festival or city) per the matrix, coarsened from the source. The organiser cautioned most such rumours are wrong. Still live 2026-10-24. RESOLVED 2026-11-20 (Vault Run, Rumor Desk): the festival named its 2027 headliners on Nov. 18, 2026, and Taylor is not one of them.',
+            resolution: {
+              on: '2026-11-18',
+              url: 'https://www.musicweek.com/live/read/harry-styles-sam-fender-billie-eilish-cher-set-for-glastonbury-2027/095510',
+              outlet: 'Music Week',
+              note: 'The festival announced Sam Fender, Harry Styles and Billie Eilish as its three 2027 headliners, with Cher in the Sunday legends slot. Taylor is not on the bill, which settles the headline question the organiser declined to answer in August.',
+            },
+            lastCheckedOn: '2026-11-20',
           },
         ],
       },
@@ -4199,6 +4424,8 @@ export default {
       // first half of the pattern lives on that TTPD-era page.
       relatedIds: [
         'moment:vault-ttpd-back-in-the-family-suite-for-a-chiefs-texans-divisional-play',
+        // Cross-link: the next Arrowhead suite sighting of the same season, the Nov 23, 2025 overtime win.
+        'moment:vault-tloas-back-in-the-suite-window-for-an-overtime-nail-biter',
       ],
       moment: {
         context:
@@ -4393,7 +4620,7 @@ export default {
         // 200 image/jpeg. Both images downloaded and viewed for focal points.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/The_Black_Dog%2C_Vauxhall_-_geograph.org.uk_-_4576579.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/The_Black_Dog%2C_Vauxhall_-_geograph.org.uk_-_4576579.jpg/1280px-The_Black_Dog%2C_Vauxhall_-_geograph.org.uk_-_4576579.jpg',
             credit: 'Chris Whippet / geograph.org.uk, CC BY-SA 2.0, via Wikimedia Commons',
             caption:
               'The Black Dog in Vauxhall, London — the real gastropub fans decided the song is about, photographed in 2015, years before it became a pilgrimage site.',
@@ -4901,7 +5128,10 @@ export default {
             // standalone record; fan timelines now put a possible TS13 in 2027
             // and nothing is titled, dated, or confirmed. Banner stays
             // (confidence reputable_reporting); this records that someone looked.
-            accessed_at: '2026-10-04',
+            // Rumor Desk re-check 2026-11-22 (Vault Run): still no album 13
+            // announced, titled or dated; the Nov. 18 CMA performance and the
+            // Nov. 16 Grammy nominations came and went without one. Banner stays.
+            accessed_at: '2026-11-22',
             reliability_score: 4,
           },
         ],
@@ -4938,7 +5168,7 @@ export default {
         // image/jpeg, downloaded and vision-confirmed as the Electric Lady
         // Studios storefront (mirrored window signage, oval entry porthole).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/7a/Electric_Lady_Studios_2013.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Electric_Lady_Studios_2013.jpg/1280px-Electric_Lady_Studios_2013.jpg',
             // Signage sits left-of-center, upper-middle of the frame.
             focalPoint: '45% 35%',
             credit: 'Jhsounds / Wikimedia Commons, CC BY-SA 3.0',
@@ -4967,9 +5197,9 @@ export default {
             reportedOn: '2026-04-07',
             status: 'unconfirmed',
             url: 'https://www.aol.com/articles/source-speaks-taylor-swift-plans-131746555.html',
-            note: 'Forward-looking, unannounced-music speculation (allowed by the redlines), sourced to an anonymous Us Weekly tip — carried at tabloid tier. Resolves the day a new album is announced, and fades if the signs go dark. No location. Re-checked 2026-11-08: nothing announced; still live.',
+            note: 'Forward-looking, unannounced-music speculation (allowed by the redlines), sourced to an anonymous Us Weekly tip — tabloid tier. Resolves the day a new album is announced, fades if the signs go dark. No location. Re-checked 2026-11-08 and 2026-11-24: nothing announced; the thread keeps drawing fresh readings, so still live.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-08',
+            lastCheckedOn: '2026-11-24',
           },
           {
             claim:
@@ -4978,9 +5208,9 @@ export default {
             reportedOn: '2026-07-21',
             status: 'unconfirmed',
             url: 'https://www.yahoo.com/entertainment/music/articles/evidence-taylor-swift-next-album-185356681.html',
-            note: 'Tiers kept straight: the studio sighting is a documented fact, the number-13 numerology is pure fan reading. Forward-looking, unannounced-music speculation (allowed by the redlines). Resolves on an album announcement, fades if the signs go quiet. No location. Re-checked 2026-11-08: no album announced; still live.',
+            note: 'Tiers kept straight: the studio sighting is a documented fact, the number-13 numerology is pure fan reading. Forward-looking, unannounced-music speculation (allowed by the redlines). Resolves on an album announcement, fades if the signs go quiet. No location. Re-checked 2026-11-08: no album announced; still live. Re-checked 2026-11-24: still nothing announced; still live.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-08',
+            lastCheckedOn: '2026-11-24',
           },
           // Rumor Desk 2026-08-25 (news-digest, first-seen 2026-08-25): a
           // distinct next-project thread from the TS13 tips above — this one
@@ -4998,9 +5228,9 @@ export default {
             reportedOn: '2026-08-25',
             status: 'unconfirmed',
             url: 'https://www.yahoo.com/entertainment/music/articles/taylor-swift-romantic-green-dress-005404690.html',
-            note: "Fan color-symbolism reading carried by entertainment outlets, not a report of any plan — tabloid tier. Points at the debut re-record specifically (distinct from the TS13 tips above). Resolves if \"Taylor Swift (Taylor's Version)\" is announced; fades if quiet. No location. Still live 2026-09-02 (Icon Sessions easter-egg cluster: PureWow, Yardbarker) and 2026-11-08; nothing announced.",
+            note: "Fan color-symbolism reading carried by entertainment outlets, not a report of any plan, so tabloid tier. Points at the debut re-record (distinct from the TS13 tips). Resolves if \"Taylor Swift (Taylor's Version)\" is announced; fades if quiet. No location. Still live 2026-09-02, 2026-11-08 and 2026-11-20 (a fresh CMA-night reading, see the CMA night moment); nothing announced.",
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-08',
+            lastCheckedOn: '2026-11-20',
           },
           // Rumor Desk 2026-08-29 (news-digest, first-seen 2026-08-28): a fresh,
           // post-wedding data point on the same next-record thread as the TS13
@@ -5022,9 +5252,9 @@ export default {
             reportedOn: '2026-08-28',
             status: 'unconfirmed',
             url: 'https://www.contactmusic.com/story/467/3598464/taylor-swift-writing-new-music-as-she-and-travis-kelce-settle-into-married-life-amid-fresh-ts-teaser-sightings',
-            note: 'Forward-looking unannounced-music speculation (allowed by the redlines). Cluster originates with a Page Six item (Aug 27, 2026) calling Taylor "incredibly inspired creatively," picked up by Bustle, Cosmopolitan and others. Post-wedding thread, distinct from the April Us Weekly and July Electric Lady tips. Tabloid tier; no album No. 13 announced. Fades if quiet. No location.',
+            note: 'Forward-looking unannounced-music speculation (allowed by the redlines). Cluster originates with a Page Six item (Aug 27, 2026) calling Taylor "incredibly inspired creatively," picked up by Bustle and Cosmopolitan. Post-wedding thread, distinct from the April Us Weekly and July Electric Lady tips. Tabloid tier; no album No. 13 announced. Fades if quiet. No location. Still live at 2026-11-24.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-08',
+            lastCheckedOn: '2026-11-24',
           },
           // Rumor Desk 2026-10-10 (Vault Run lane 4, intake #4893): a distinct
           // thread from the TS13 / debut-TV tips above — the revived "lost
@@ -5039,11 +5269,11 @@ export default {
               'A fan theory resurfaced in late September 2026: that Taylor recorded a shelved pop album called "Karma" around 2016, dropped for Reputation during the Kardashian-West feud, and is teasing a "Karma" or Reputation (TV) release. Fans cite a "KARMA"/"MISSING" wall in "The Man" video, a Spotify montage that skips "Karma," and "Reputation" seemingly edited from her 2026 VMAs montage. Never confirmed.',
             reportedBy: 'Yahoo Entertainment',
             reportedOn: '2026-09-30',
-            status: 'unconfirmed',
+            status: 'faded',
             url: 'https://www.yahoo.com/entertainment/music/articles/fans-think-taylor-swift-lost-192409707.html',
-            note: 'Easter-egg / unannounced-music speculation (allowed by the redlines), anchored to specific citable clues, not pure vibes. Carried by established outlets reporting the fan theory — tabloid tier. Corroborated by Geo.tv (Oct 2026). Resolves if a "Karma" album or Reputation (TV) is announced; fades if the clues go quiet. No location. Re-checked 2026-11-08: still quiet.',
+            note: 'Easter-egg / unannounced-music speculation (allowed by the redlines), anchored to citable clues; outlets reporting a fan theory — tabloid tier. Corroborated by Geo.tv (Oct 2026). No location. Re-checked 2026-11-24 (web search): no coverage since early October, no "Karma" album or Reputation (TV) announced. Reported in September, never confirmed or denied: faded.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-08',
+            lastCheckedOn: '2026-11-24',
           },
         ],
       },
@@ -5361,7 +5591,7 @@ export default {
             reportedOn: '2026-06-29',
             status: 'partially_confirmed',
             url: 'https://www.foxnews.com/entertainment/taylor-swifts-wedding-rumors-spark-speculation-close-friends-infamous-fallouts-bridal-party',
-            note: 'Several rumored names were later photographed arriving — including, against the reporting, Karlie Kloss (Rolling Stone, July 6). The full list was never published. Re-checked 2026-11-04: still no published guest list. The only new wedding material since is the late-October leaked photos and renderings, which this desk does not use as sourcing, so nothing changes here.',
+            note: 'Several rumored names were later photographed arriving — including, against the reporting, Karlie Kloss (Rolling Stone, July 6). The full list was never published. Re-checked 2026-11-04 and 2026-11-24: still no published guest list; late-October leaked material is not used as sourcing, and later coverage (Paisley at the CMAs) confirms single guests only.',
             sourceTier: 'tabloid',
             // Lifecycle re-checks: 2026-08-10 no complete guest list published;
             // 2026-08-31 re-checked (news digest + web search) — still none.
@@ -5370,7 +5600,7 @@ export default {
             // (several rumored names verified by arrival photos), so a `faded`
             // terminal state would understate what is actually on the record.
             // The roster as a whole was never published.
-            lastCheckedOn: '2026-11-04',
+            lastCheckedOn: '2026-11-24',
           },
           {
             claim:
@@ -5586,7 +5816,7 @@ export default {
           {
             // Photo pass (issue #1721, 2026-08-25): the named hospital itself,
             // since no second photo of the gown was found on an allowlisted host.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f3/Children%27s_Mercy_Hospital_Adele_Hall_Campus%2C_Kansas_City%2C_Mo.%2C_2014.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Children%27s_Mercy_Hospital_Adele_Hall_Campus%2C_Kansas_City%2C_Mo.%2C_2014.jpg/1280px-Children%27s_Mercy_Hospital_Adele_Hall_Campus%2C_Kansas_City%2C_Mo.%2C_2014.jpg',
             // Photo pass #762 (2026-08-26): downloaded and vision-confirmed —
             // brick hospital building with entrance sign, roughly centered.
             focalPoint: '45% 55%',
@@ -5617,10 +5847,10 @@ export default {
       sourceUrl:
         'https://www.aol.com/articles/taylor-swift-travis-kelce-wedding-163000000.html',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/a/a8/Maren_Morris_2019_by_Glenn_Francis_%28cropped%29.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Maren_Morris_2019_by_Glenn_Francis_%28cropped%29.jpg/1280px-Maren_Morris_2019_by_Glenn_Francis_%28cropped%29.jpg',
       moment: {
         context:
-          'Among the roughly 1,000 guests at Madison Square Garden on July 3 was country singer Maren Morris, and in early August she became one of the few to describe the couple\'s self-written vows on the record. Speaking to People, she kept the private lines private but named what the exchange revealed — "a closer look into their love for each other and their sense of humor" — and called witnessing it "an honor."\n\nHer account restores the lighter register the fuller guest reports had left out: those dwelt on how long and how emotional the vows ran; Morris caught the jokes the two wrote into them. Any figures on the vows\' length trace to reporting around her comments, not to Morris.',
+          'Among the roughly 1,000 guests at Madison Square Garden on July 3 was country singer Maren Morris, and in early August she became one of the few to describe the couple\'s self-written vows on the record. Speaking to People, she kept the private lines private but named what the exchange revealed — "a closer look into their love for each other and their sense of humor" — and called witnessing it "an honor."\n\nHer account restores the lighter register the fuller guest reports had left out: those dwelt on how long and how emotional the vows ran; Morris caught the jokes the two wrote into them. Billboard\'s July 4 roundup of guest accounts points the same way: ABC\'s George Stephanopoulos called the vows "serious and silly," and guests said the couple read their self-written vows to each other from "little books." Any figures on the vows\' length trace to reporting around her comments, not to Morris.',
         // Intake #1780 (2026-08-04): re-authored after being held from the
         // 2026-08-04 Vault Run (#1784). It was held because, dated back then as
         // the newest TLOAS item, it rendered as a hero directly ahead of the
@@ -5642,6 +5872,15 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-08-04',
             reliability_score: 3,
+          },
+          {
+            outlet: 'Billboard',
+            url: 'https://ca.billboard.com/music/music-news/taylor-swift-travis-kelce-wedding-vows-1236287859/',
+            source_title: "Taylor Swift & Travis Kelce's Wedding Vows: What Guests Have Revealed",
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-28',
+            reliability_score: 4,
           },
           {
             outlet: 'TMZ',
@@ -5693,7 +5932,7 @@ export default {
         // image/jpeg, 2155x2529, vision-confirmed as Maren Morris.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a8/Maren_Morris_2019_by_Glenn_Francis_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Maren_Morris_2019_by_Glenn_Francis_%28cropped%29.jpg/1280px-Maren_Morris_2019_by_Glenn_Francis_%28cropped%29.jpg',
             // Field-order fix + re-verified this session: tight portrait crop,
             // eyes sit just above the vertical midline, not up at 22%.
             focalPoint: '50% 38%',
@@ -5707,7 +5946,7 @@ export default {
           // solo portrait, 2024 Library of Congress Gershwin Prize red carpet —
           // distinct sourcing from the 2019 iHeartRadio photo above.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Maren_Morris_Gershwin_Prize_2024_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Maren_Morris_Gershwin_Prize_2024_%28cropped%29.jpg/1280px-Maren_Morris_Gershwin_Prize_2024_%28cropped%29.jpg',
             focalPoint: '48% 24%',
             credit: 'UKinUSA (UK Embassy Washington), CC BY-SA 2.0, via Wikimedia Commons',
             caption: 'Maren Morris at the 2024 Gershwin Prize ceremony in Washington, D.C.',
@@ -5786,7 +6025,7 @@ export default {
         // panel.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/0/01/Adam_Scott_-_Severance.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Adam_Scott_-_Severance.jpg/1280px-Adam_Scott_-_Severance.jpg',
             focalPoint: '48% 42%',
             credit: 'Kevin Paul, via Wikimedia Commons (CC BY 4.0)',
             caption: 'Reference image: Adam Scott, the wedding guest who described the night to TODAY — pictured at a March 2025 Severance FYC panel, not from the wedding itself.',
@@ -5849,7 +6088,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f9/Harry_Styles_%282026%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Harry_Styles_%282026%29.jpg/1280px-Harry_Styles_%282026%29.jpg',
             focalPoint: '50% 30%',
             credit: 'Wilnel José Verdú Guerrero, Wikimedia Commons (CC BY-SA 4.0)',
             caption:
@@ -6604,7 +6843,7 @@ export default {
         'Twain says she was honored by the invitation but had already committed to opening for Harry Styles at Wembley Stadium the same weekend as the July 3 ceremony.',
       sourceUrl: 'https://www.the-independent.com/arts-entertainment/music/news/taylor-swift-wedding-shania-twain-b3020210.html',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/3/30/Shania_Twain_Glaston2024_2806_300624_%2822_of_173%29_%2853838020769%29_%28cropped%29.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Shania_Twain_Glaston2024_2806_300624_%2822_of_173%29_%2853838020769%29_%28cropped%29.jpg/1280px-Shania_Twain_Glaston2024_2806_300624_%2822_of_173%29_%2853838020769%29_%28cropped%29.jpg',
       moment: {
         context:
           'Twain opened for Styles\'s 12-night London residency, which ran through July 4 — directly overlapping the wedding weekend. She gave the same explanation in two on-record appearances: to eTalk, that she\'d already committed to the Wembley booking and chose to honor it; on the July 22 Tonight Show, that she was honored to have been invited and planned to congratulate Taylor in person next time they met.\n\nHer own words filled it in. To eTalk (first reported July 14): "Taylor Swift invited me to her wedding. And I couldn\'t go because I was already committed to Harry\'s shows," adding she "would have done anything" to be there "but I was with Harry," and laughing off that the conflict was Taylor\'s own ex — "It\'s just kind of funny that that happened that way." On Fallon she praised the craft over the absence: "She\'s a fabulous performer… she does write her own songs. She sits down at home, plays the piano, plays the guitar. So I admire her musicianship and her commitment to telling her stories. I love everything about her." The history runs the other way too — Taylor has long named Twain among her formative country influences — though Twain did not invoke that in these appearances. No public gift or message was sent in lieu of attending; she framed the make-good as an in-person congratulations. She was one of several invited names who publicly explained missing the July 3 ceremony, alongside Ryan Seacrest (a work commitment), Robert Pattinson (a film shoot) and Charles Barkley (who declined outright).',
@@ -6674,7 +6913,7 @@ export default {
         // image/jpeg, 1595x2394, vision-confirmed as Shania.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/30/Shania_Twain_Glaston2024_2806_300624_%2822_of_173%29_%2853838020769%29_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Shania_Twain_Glaston2024_2806_300624_%2822_of_173%29_%2853838020769%29_%28cropped%29.jpg/1280px-Shania_Twain_Glaston2024_2806_300624_%2822_of_173%29_%2853838020769%29_%28cropped%29.jpg',
             focalPoint: '50% 22%',
             credit: 'Raph_PH / Wikimedia Commons, CC BY 2.0',
             caption: 'Shania Twain performing at Glastonbury Festival, June 30, 2024.',
@@ -6997,7 +7236,7 @@ export default {
             focalPoint: '47% 38%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/95/Dress_by_Jonathan_Anderson_for_Loewe_%2851444%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Dress_by_Jonathan_Anderson_for_Loewe_%2851444%29.jpg/1280px-Dress_by_Jonathan_Anderson_for_Loewe_%2851444%29.jpg',
             credit: 'Rhododendrites / CC BY-SA 4.0 via Wikimedia Commons',
             caption:
               "For reference — not the wedding gown. Jonathan Anderson working in white duchess silk satin at Loewe (autumn/winter 2023-24), before he took over Dior womenswear and haute couture — a feel for the designer's hand in bridal-adjacent white silk.",
@@ -7006,7 +7245,7 @@ export default {
             focalPoint: '50% 30%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f7/Christian_Dior%2C_30_Avenue_Montaigne%2C_Paris_2016.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Christian_Dior%2C_30_Avenue_Montaigne%2C_Paris_2016.jpg/1280px-Christian_Dior%2C_30_Avenue_Montaigne%2C_Paris_2016.jpg',
             credit: 'Frédéric BISSON / CC BY 2.0 via Wikimedia Commons',
             caption:
               "For reference — Dior's historic house at 30 Avenue Montaigne, Paris, home of the haute couture ateliers where the custom gown was made.",
@@ -7251,7 +7490,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25): a more recent, distinct Greta Lee photo.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/9b/Greta_Lee_by_Gage_Skidmore.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Greta_Lee_by_Gage_Skidmore.jpg/1280px-Greta_Lee_by_Gage_Skidmore.jpg',
             focalPoint: '50% 27%',
             credit: 'Gage Skidmore (CC BY-SA 3.0)',
             caption: 'Greta Lee speaking at San Diego Comic-Con International, July 25, 2025.',
@@ -7635,7 +7874,7 @@ export default {
         // with a second generic statuette.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/d2/Grammy_Award_trophies_-_Kenny_Rogers_%22The_Gambler%22_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Grammy_Award_trophies_-_Kenny_Rogers_%22The_Gambler%22_%28cropped%29.jpg/1280px-Grammy_Award_trophies_-_Kenny_Rogers_%22The_Gambler%22_%28cropped%29.jpg',
             credit: 'Photo by "Thank You (23 Millions+) views", CC BY 2.0, via Wikimedia Commons',
             caption:
               'For reference — Grammy statuettes on display (these are Kenny Rogers\'s, at the Country Music Hall of Fame). The 2026 window Showgirl missed closed Aug. 30, 2025.',
@@ -7646,7 +7885,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25).
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/fd/Crypto.com_Arena_exterior_2023.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Crypto.com_Arena_exterior_2023.jpg/1280px-Crypto.com_Arena_exterior_2023.jpg',
             // Photo pass #762 (2026-08-25): downloaded and vision-confirmed —
             // night exterior, "crypto.com ARENA" sign + glass facade top-center.
             focalPoint: '50% 24%',
@@ -8004,7 +8243,7 @@ export default {
         // b/w archival close-up of the real Elizabeth Taylor.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/Elizabeth_Taylor%2C_late_1950s.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Elizabeth_Taylor%2C_late_1950s.jpg/1280px-Elizabeth_Taylor%2C_late_1950s.jpg',
             credit: 'MGM publicity still, public domain, via Wikimedia Commons',
             caption:
               'The real Elizabeth Taylor in an MGM publicity photo from the late 1950s — the violet-eyed star whose public life the song borrows as a mirror.',
@@ -8302,7 +8541,11 @@ export default {
       category: 'sighting',
       // Cross-link (candidate #1041): the game-day outfit she wore to this same
       // Nov 23, 2025 Colts game.
-      relatedIds: ['moment:vault-tloas-a-low-key-game-day-layer-for-the-colts-game'],
+      relatedIds: [
+        'moment:vault-tloas-a-low-key-game-day-layer-for-the-colts-game',
+        // Cross-link: the Oct 12, 2025 Arrowhead suite sighting that opened her season at Chiefs games.
+        'moment:vault-tloas-back-at-arrowhead-with-caitlin-clark-nine-days-after-her-alb',
+      ],
       title: 'Back in the suite window for an overtime nail-biter',
       snippet:
         'After weeks of slipping into Arrowhead unphotographed, she was visible celebrating the Colts game from the suite — playfully shaking her dad by the shoulders as Butker\'s kick won it 23-20 in OT.',
@@ -9522,7 +9765,7 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Rock_and_Roll_Hall_of_Fame%2C_May_2016.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Rock_and_Roll_Hall_of_Fame%2C_May_2016.jpg/1280px-Rock_and_Roll_Hall_of_Fame%2C_May_2016.jpg',
             credit: 'MusikAnimal, CC BY-SA 4.0, via Wikimedia Commons',
             caption: 'The Rock & Roll Hall of Fame in Cleveland, home of the Legends of Rock exhibit where the display sits.',
             kind: 'archival',
@@ -10115,7 +10358,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Taylor\'s original song for Toy Story 5, "I Knew It, I Knew You" (co-written with Jack Antonoff), has become part of the real conversation around the 2027 Best Original Song Oscar race — not because of hype, but because of who\'s saying so. At the July 7 premiere for Disney\'s live-action Moana, Lin-Manuel Miranda — writer of "Along the Way," his own new song for that film, and a two-time Best Original Song nominee himself for animated Moana\'s "How Far I\'ll Go" — told PEOPLE, "I love Taylor, and I love that song. I thought her song for \'Toy Story 5\' was really fun," adding that when writing for a character, "you\'re not thinking about the Oscars... you\'re thinking, \'How on earth do I pull this off? How can it feel honest and true?\'"\n\nThe song has real momentum behind that praise: it topped the Billboard Hot 100 for two weeks running. None of that makes it a nominee — the Academy hasn\'t ruled on eligibility, nothing has been shortlisted, and the formal submission window hasn\'t closed. What\'s real right now is that two of the year\'s highest-profile original songs, both written for existing franchise characters rather than as standalone singles, are being talked about in the same breath — including by the person who\'d be competing against it. The Academy\'s own 99th Oscars calendar dates the process precisely: the Original Song submission deadline is Oct. 14, 2026, the shortlist is announced Dec. 15, 2026, nominations land Jan. 21, 2027, and the ceremony airs March 14, 2027.\n\nIt is the film\'s end-credit song, written from cowgirl Jessie\'s point of view — a character Taylor has said she "adored" and dressed up as as a kid — and it doubled as a return to her country roots after years of pop. Released June 5, 2026 on Walt Disney Records and produced with Antonoff, it was recorded at Electric Lady Studios in New York and Tamarind Studios in Los Angeles. Taylor has described writing and basic-tracking it in a single roughly eight-hour stretch: after an 11 a.m. screening of the finished film left her with "the songwriter zoomies," she went home, wrote the song, and by evening was playing it for Disney CEO Bob Iger — "one of the most fun days of my life." The official video, released the same day, is cut entirely from Toy Story footage tracing Jessie\'s own story: her meeting Woody, flashbacks to being outgrown by original owner Emily, and her present life with Bonnie.\n\nBeyond its two weeks at Hot 100 No. 1 (Taylor\'s 15th chart-topper there), the song also opened at No. 1 on the Global 200, Hot Country Songs and, internationally, the UK, Australian, Canadian, German, Austrian and Belgian (Flanders) charts, reaching No. 2 in Ireland; it has been certified Silver in the UK, and it debuted at No. 1 on Billboard\'s Top Movie Songs chart, then held it four straight months, June through September 2026. Critics singled out the song on its own merits, calling it "some of Swift\'s loveliest and tightest songwriting" (The Guardian\'s Laura Snapes) and "blissful" (Rolling Stone). It extends a run of Taylor-written film songs going back to "Safe & Sound" (The Hunger Games, 2012) and including "Beautiful Ghosts" (Cats, 2019, Academy shortlisted) and "Carolina" (Where the Crawdads Sing, 2022, also shortlisted) — Taylor has never landed an actual nomination despite four Golden Globe bids, but this is her first Oscar-eligible movie song to top the Hot 100, and every prior Toy Story film has produced a Best Original Song nominee, giving this one institutional precedent the earlier songs didn\'t have.\n\nThen a different awards body made it official: on Sept. 10, 2026 the Country Music Association nominated "I Knew It, I Knew You" for Single of the Year at the 60th CMA Awards — Taylor\'s first CMA nomination in four years and her first in that category in over a decade. Within hours she said she would attend the Nov. 18 ceremony at Nashville\'s Bridgestone Arena, her first CMA Awards appearance in ten years, cementing the country-roots turn the song began.',
+          'Taylor\'s original song for Toy Story 5, "I Knew It, I Knew You" (co-written with Jack Antonoff), has become part of the real conversation around the 2027 Best Original Song Oscar race — not because of hype, but because of who\'s saying so. At the July 7 premiere for Disney\'s live-action Moana, Lin-Manuel Miranda — writer of "Along the Way," his own new song for that film, and a two-time Best Original Song nominee himself for animated Moana\'s "How Far I\'ll Go" — told PEOPLE, "I love Taylor, and I love that song. I thought her song for \'Toy Story 5\' was really fun," adding that when writing for a character, "you\'re not thinking about the Oscars... you\'re thinking, \'How on earth do I pull this off? How can it feel honest and true?\'"\n\nThe song has real momentum behind that praise: it topped the Billboard Hot 100 for two weeks running. None of that makes it a nominee — the Academy hasn\'t ruled on eligibility, nothing has been shortlisted, and the formal submission window hasn\'t closed. What\'s real right now is that two of the year\'s highest-profile original songs, both written for existing franchise characters rather than as standalone singles, are being talked about in the same breath — including by the person who\'d be competing against it. The Academy\'s own 99th Oscars calendar dates the process precisely: the Original Song submission deadline is Oct. 14, 2026, the shortlist is announced Dec. 15, 2026, nominations land Jan. 21, 2027, and the ceremony airs March 14, 2027.\n\nIt is the film\'s end-credit song, written from cowgirl Jessie\'s point of view — a character Taylor has said she "adored" and dressed up as a kid — and it doubled as a return to her country roots after years of pop. Released June 5, 2026 on Walt Disney Records and produced with Antonoff, it was recorded at Electric Lady Studios in New York and Tamarind Studios in Los Angeles. Taylor has described writing and basic-tracking it in a single roughly eight-hour stretch: after an 11 a.m. screening of the finished film left her with "the songwriter zoomies," she went home, wrote the song, and by evening was playing it for Disney CEO Bob Iger — "one of the most fun days of my life." The official video, released the same day, is cut entirely from Toy Story footage tracing Jessie\'s own story: her meeting Woody, flashbacks to being outgrown by original owner Emily, and her present life with Bonnie.\n\nBeyond its two weeks at Hot 100 No. 1 (Taylor\'s 15th chart-topper there), the song also opened at No. 1 on the Global 200, Hot Country Songs and, internationally, the UK, Australian, Canadian, German, Austrian and Belgian (Flanders) charts, reaching No. 2 in Ireland; it has been certified Silver in the UK, and it debuted at No. 1 on Billboard\'s Top Movie Songs chart, then held it four straight months, June through September 2026. Critics singled out the song on its own merits, calling it "some of Swift\'s loveliest and tightest songwriting" (The Guardian\'s Laura Snapes) and "blissful" (Rolling Stone). It extends a run of Taylor-written film songs going back to "Safe & Sound" (The Hunger Games, 2012) and including "Beautiful Ghosts" (Cats, 2019, Academy shortlisted) and "Carolina" (Where the Crawdads Sing, 2022, also shortlisted) — Taylor has never landed an actual nomination despite four Golden Globe bids, but this is her first Oscar-eligible movie song to top the Hot 100, and every prior Toy Story film has produced a Best Original Song nominee, giving this one institutional precedent the earlier songs didn\'t have.\n\nThen a different awards body made it official: on Sept. 10, 2026 the Country Music Association nominated "I Knew It, I Knew You" for Single of the Year at the 60th CMA Awards — Taylor\'s first CMA nomination in four years and her first in that category in over a decade. Within hours she said she would attend the Nov. 18 ceremony at Nashville\'s Bridgestone Arena, her first CMA Awards appearance in ten years, cementing the country-roots turn the song began.',
         sources: [
           {
             outlet: 'Variety',
@@ -10285,11 +10528,11 @@ export default {
               'Awards writers began handicapping "I Knew It, I Knew You" as a genuine 2027 Best Original Song Oscar (and Grammy) contender — Billboard: it "could also be in line for an Oscar nomination for best original song," the first for both Taylor and Antonoff.',
             reportedBy: 'Billboard (Paul Grein)',
             reportedOn: '2026-06-10',
-            status: 'unconfirmed',
+            status: 'partially_confirmed',
             url: 'https://www.billboard.com/music/awards/taylor-swift-jack-antonoff-toy-story-5-song-grammy-oscar-1236268865/',
-            note: 'A forward-looking prediction, not a nomination. Re-checked 2026-08-10, 2026-08-31 and 2026-10-08: still pending, not faded — the Academy\'s dates remain ahead (shortlist Dec. 15, 2026; nominations Jan. 21, 2027), so no ruling exists yet. The 45d-quiet rule does not apply while a scheduled resolution is ahead. Re-checked 2026-11-02: still live; open FYC campaigning, no Academy ruling.',
+            note: 'A forward-looking prediction, not a nomination. The 45d-quiet rule does not apply while the Academy\'s dates are ahead (shortlist Dec. 15, 2026; nominations Jan. 21, 2027). Re-checked 2026-11-20: PARTIAL. The Grammy half landed: Song of the Year and Best Song Written for Visual Media nominations on Nov. 16, 2026 (ABC News full list). The Oscar half is still pending.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-02',
+            lastCheckedOn: '2026-11-20',
           },
           {
             // Rumor Desk 2026-07-22 (news digest, The Tennessean via Yahoo): the
@@ -10326,9 +10569,9 @@ export default {
             reportedOn: '2026-10-01',
             status: 'partially_confirmed',
             url: 'https://theankler.com/taylor-swifts-oscar-campaign-hiding-in-plain-sight/',
-            note: 'Outlet analysis of intent, not on-record. Resolves at the Oscar shortlist (2026-12-15) and noms (2027-01-21). Tier capped at tabloid: theankler.com not allowlisted (RR5). 2026-11-02: PARTIAL. Taylor did a Q&A at a Nov. 1 FYC screening for guild voters (theankler.com/taylor-swift-wooing-oscar-voters-one-at-a-time; Showbiz411), so the push is real; the Patient Zero/VMA link is not.',
+            note: 'Outlet analysis of intent, not on-record. Resolves at the Oscar shortlist (2026-12-15) and noms (2027-01-21). Tier capped at tabloid (theankler.com not allowlisted, RR5). 2026-11-02: PARTIAL. Taylor did a Q&A at a Nov. 1 FYC screening for guild voters (The Ankler; Showbiz411), so the push is real; the Patient Zero/VMA link is not. Re-checked 2026-11-20: shortlist still pending.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-02',
+            lastCheckedOn: '2026-11-20',
           },
           // Added 2026-10-16 (Vault Run, Content Shift lane, intake #6003): the
           // two song-level October pre-nomination pieces, both pages loaded and
@@ -10352,11 +10595,17 @@ export default {
               '"I Knew It, I Knew You" made the predicted five for Best Country Song in Rolling Stone\'s 2027 Grammy forecast, alongside Kelsea Ballerini, Ella Langley, Megan Moroney and Kacey Musgraves — with Langley\'s "Choosin\' Texas" picked to win.',
             reportedBy: 'Rolling Stone (Marissa R. Moss)',
             reportedOn: '2026-10-16',
-            status: 'unconfirmed',
+            status: 'debunked',
             url: 'https://www.rollingstone.com/music/music-features/grammys-2027-best-country-song-predictions-nominees-1235643348/',
-            note: 'A pundit prediction, not a nomination. Resolves at the 69th Grammy nominations (Nov. 16, 2026). No location. Re-checked 2026-11-02: still pending. Grammy.com still lists the nominations for Monday, Nov. 16.',
+            note: 'A pundit prediction, not a nomination. No location. RESOLVED 2026-11-20 (Vault Run, Rumor Desk): the forecast missed. At the Nov. 16, 2026 nominations the song is not in the Best Country Song field; it was nominated for Song of the Year and Best Song Written for Visual Media instead.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-02',
+            resolution: {
+              on: '2026-11-16',
+              url: 'https://abcnews.com/GMA/Culture/grammy-nominations-2027-full-list/story?id=138113372',
+              outlet: 'ABC News',
+              note: 'The 69th Grammy Best Country Song nominees are "Beautiful Things," "Choosin\' Texas," "Dry Spell," "Hardwired" and "Phone, Keys, Wallet"; "I Knew It, I Knew You" is not among them.',
+            },
+            lastCheckedOn: '2026-11-20',
           },
         ],
       },
@@ -10495,7 +10744,7 @@ export default {
         // confirmed.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Gracie_Abrams_%40_El_Rey_Theatre_03_05_2022_%2852297976064%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Gracie_Abrams_%40_El_Rey_Theatre_03_05_2022_%2852297976064%29.jpg/1280px-Gracie_Abrams_%40_El_Rey_Theatre_03_05_2022_%2852297976064%29.jpg',
             focalPoint: '55% 28%',
             credit: 'Justin Higuchi / Wikimedia Commons, CC BY 2.0',
             caption:
@@ -10597,7 +10846,7 @@ export default {
         // captioned reference — not a generic stand-in.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/79/Cannon2021_%28004%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Cannon2021_%28004%29.jpg/1280px-Cannon2021_%28004%29.jpg',
             // Photo pass #762 (2026-08-28): downloaded and vision-confirmed —
             // centered studio portrait, face dead-center.
             focalPoint: '50% 28%',
@@ -10606,7 +10855,7 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/84/Taylor_Swift_TTPD_Dress.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Taylor_Swift_TTPD_Dress.jpg/1280px-Taylor_Swift_TTPD_Dress.jpg',
             // Photo pass #762 (2026-08-28): downloaded and vision-confirmed —
             // Eras Tour performance shot, the gown's lyric print spans the
             // lower two-thirds of the frame, figure left-of-center.
@@ -10867,7 +11116,7 @@ export default {
         // captions keep them generic to the Eras Tour that earned the nods.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg/1280px-Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg',
             // Photo pass #762 (2026-08-03): re-viewed full-res — Taylor's full
             // figure sits left-of-center but well below the frame's vertical
             // midline (lots of dark stadium bowl above), not near the top.
@@ -11087,7 +11336,7 @@ export default {
         // reference, paired with a general Showgirl-era promo photo.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/92/LOW_RES_HM_Headshot_2024.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/LOW_RES_HM_Headshot_2024.jpg/1280px-LOW_RES_HM_Headshot_2024.jpg',
             // Photo pass #762 (2026-08-25): downloaded and vision-confirmed —
             // headshot, face just left of center, upper-third of frame.
             focalPoint: '47% 34%',
@@ -11225,7 +11474,7 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg/1280px-Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
             // Photo pass #762 (2026-08-25): downloaded and vision-confirmed —
             // wide stadium shot from the crowd, stage lit mid-frame.
             focalPoint: '50% 45%',
@@ -12674,7 +12923,7 @@ export default {
         // honest, subject-specific image, not a decorative stand-in.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Rogers_Centre.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Rogers_Centre.jpg/1280px-Rogers_Centre.jpg',
             // Focal point set 2026-08-31 (photo-enrichment, #762) by viewing:
             // the dome and "ROGERS CENTRE" sign carry the frame, centered,
             // upper-middle of the shot.
@@ -12684,7 +12933,7 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg/1280px-Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
             // Focal point set 2026-08-31 (photo-enrichment, #762) by viewing:
             // audience-POV stadium shot; the lit stage and screens sit
             // left-of-center, mid-frame.
@@ -13112,7 +13361,7 @@ export default {
         // Caption stays honest (a tour performance, not the gala).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg/1280px-Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg',
             // Re-verified this session: full-length figure left-of-center, face/torso
             // in the upper third — was mis-set to 62% (down near the knees).
             focalPoint: '37% 38%',
@@ -13195,7 +13444,7 @@ export default {
         // security arrangements or personnel (redline-safe per prior guidance).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/56/Holiday_House_on_Watch_Hill.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Holiday_House_on_Watch_Hill.jpg/1280px-Holiday_House_on_Watch_Hill.jpg',
             // Focal point set 2026-08-31 (photo-enrichment, #762) by viewing:
             // shoreline shot, the house cluster forms a horizontal band across
             // the middle third — center it, well below the sky.
@@ -13281,7 +13530,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25).
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/23/David%27s_Bridal_Shop_Ann_Arbor_Michigan.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/David%27s_Bridal_Shop_Ann_Arbor_Michigan.JPG/1280px-David%27s_Bridal_Shop_Ann_Arbor_Michigan.JPG',
             // Focal point set (photo pass #762): storefront sign band sits
             // just below center, with a wide band of blank sky above it.
             focalPoint: '50% 58%',
@@ -14371,7 +14620,7 @@ export default {
         // which expire and carry no permanent embeddable post.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/2021_Shaky_Knees_-_Phoebe_Bridgers_%2822%29_Nick_White.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/2021_Shaky_Knees_-_Phoebe_Bridgers_%2822%29_Nick_White.jpg/1280px-2021_Shaky_Knees_-_Phoebe_Bridgers_%2822%29_Nick_White.jpg',
             credit: 'Nick White, via Wikimedia Commons (CC0 1.0 / public domain)',
             caption:
               'Phoebe Bridgers performing at the 2021 Shaky Knees Festival — a longtime friend and collaborator Taylor cheered on.',
@@ -14540,7 +14789,7 @@ export default {
         // same pattern as the Gronkowski reference photos elsewhere in this file.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/6d/Dakota_Johnson_at_the_2025_Cannes_Film_Festival.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Dakota_Johnson_at_the_2025_Cannes_Film_Festival.jpg/1280px-Dakota_Johnson_at_the_2025_Cannes_Film_Festival.jpg',
             // Red-carpet portrait, looking back over her shoulder; face sits upper-center-right.
             focalPoint: '62% 32%',
             credit: 'Gabriel Hutchinson / WikiPortraits, via Wikimedia Commons (CC BY-SA 4.0)',
@@ -14639,7 +14888,7 @@ export default {
         // off-subject composites above.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Young-Dolly-Parton_%28higher_quality_scan%29_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Young-Dolly-Parton_%28higher_quality_scan%29_%28cropped%29.jpg/1280px-Young-Dolly-Parton_%28higher_quality_scan%29_%28cropped%29.jpg',
             // Downloaded and vision-confirmed: a black-and-white 1977 RCA
             // publicity portrait of a young Dolly Parton — signature blonde
             // curls, hoop earring, denim shirt, looking up. 2049x2633. License
@@ -14944,7 +15193,7 @@ export default {
         // vision-confirmed as Clark playing.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/1f/Caitlin_Clark_Fever_2026.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Caitlin_Clark_Fever_2026.jpg/1280px-Caitlin_Clark_Fever_2026.jpg',
             focalPoint: '55% 32%',
             credit: 'John Mac, Wikimedia Commons (CC BY-SA 4.0)',
             caption:
@@ -15020,7 +15269,7 @@ export default {
         // performing on stage.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/24/The_Eras_Tour_-_show_da_Taylor_Swift_no_Rio_de_Janeiro.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/The_Eras_Tour_-_show_da_Taylor_Swift_no_Rio_de_Janeiro.jpg/1280px-The_Eras_Tour_-_show_da_Taylor_Swift_no_Rio_de_Janeiro.jpg',
             focalPoint: '50% 30%',
             credit: 'Luidy Félix, Wikimedia Commons (CC BY-SA 4.0)',
             caption:
@@ -15043,6 +15292,7 @@ export default {
       month: 9,
       day: 2,
       category: 'relationship',
+      relatedIds: ['moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden'],
       title: 'Travis finally recounts the wedding, on the New Heights season-five premiere',
       snippet:
         'For two months the most public couple alive had told no one the story of their own wedding. On the Sept. 2 season-five premiere of New Heights, Travis finally walked through it — building the whole account around Adam Sandler, who got ordained in New York State to officiate "in the very Sandman style."',
@@ -15121,6 +15371,160 @@ export default {
             caption:
               'The New Heights season-five premiere — Travis and Jason Kelce at the podcast desk for the episode where Travis first recounted the wedding.',
             kind: 'primary',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift (Vault Run 2026-11-26), experience #6843 (Nils: Showgirl
+      // Jan-May 2026 is thin). The night was only a clause inside the
+      // "Elizabeth Taylor" radio item. Read directly this run: iHeart's
+      // winners list (seven WINNER marks, four losses, Dolby/Ludacris) and
+      // iHeart's own speech write-up (Sarah Tate, Mar. 27, 2026: Alysa Liu
+      // presenting, every quote below). Cut: the nomination count (sources
+      // disagree, nine vs. eleven listed categories). The Kelce seating detail,
+      // cut here at first for one outlet, was restored in the second pass. Photo already
+      // in the corpus; re-downloaded and viewed this run.
+      slug: 'showgirl-iheartradio-2026-artist-of-the-year',
+      // End Game thread opt-in (#6843, Vault Run 2026-11-26 second pass): the
+      // Kelce detail cut this morning for having one outlet now has three
+      // (iHeart's own write-up, TODAY via NBC LA, Page Six via AOL), all read.
+      threadIds: ['the-proposal'],
+      year: 2026,
+      month: 3,
+      day: 26,
+      category: 'music',
+      title: 'Seven iHeartRadio awards, and a speech about protecting your hobby from the internet',
+      snippet:
+        'Taylor won Artist of the Year and six more at the 2026 iHeartRadio Music Awards, and told fans to give their passions time "completely unobserved."',
+      sourceUrl: 'https://news.iheart.com/featured/iheartradio-music-awards/content/2026-03-27-taylor-swift-urges-fans-to-nurture-your-hobby-with-artist-of-the-year-win/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'The 2026 iHeartRadio Music Awards were held on Thursday, March 26, at the Dolby Theatre in Los Angeles, with Ludacris hosting. Taylor was in the room, and she won seven awards: Artist of the Year, Album of the Year and Pop Album of the Year for The Life of a Showgirl, and Pop Song of the Year for "The Fate of Ophelia." The fan-voted categories gave her three more: Best Lyrics and Best Music Video for "Ophelia," and Favorite Tour Style for the Eras Tour. She lost Song of the Year to Alex Warren\'s "Ordinary" and Pop Artist of the Year to Sabrina Carpenter.\n\nIt was also the first awards show she and Travis Kelce attended together. They arrived separately and didn\'t walk the red carpet together, but he sat beside her in the front row, and when Pop Album of the Year was announced she kissed him before heading up to the stage.\n\nOlympic gold medalist Alysa Liu handed her Artist of the Year, and Taylor used the speech to talk about where it started. "I didn\'t think I was an artist when I first started doing this, it was a hobby," she said, describing "thousands of hours working at my craft, practicing making mistakes through trial and error ... all completely unobserved."\n\nThen she turned it to the audience. "If I had one hope for you, I would say that I hope that you can get to nurture your hobby and your passion just between you and that craft, and you give yourself time. Give yourself time to make mistakes, give yourself time to hone your craft." Her reason: "I\'m a firm believer that anything you feed your mind, it will internalize. Anything you feed the internet, it will attempt to kill, and I don\'t want that for your dreams." She closed by thanking fans "for allowing me to turn my hobby into a love, into a passion, into a dream, into a career."\n\nTwo months later the American Music Awards went the other way: she led their nominations with eight and won none.',
+        sources: [
+          {
+            outlet: 'iHeartRadio',
+            url: 'https://news.iheart.com/featured/iheartradio-music-awards/content/2026-03-27-taylor-swift-urges-fans-to-nurture-your-hobby-with-artist-of-the-year-win/',
+            source_title: "Taylor Swift Urges Fans To 'Nurture Your Hobby' With Artist Of The Year Win",
+            publisher: 'iHeartMedia',
+            source_type: 'official',
+            accessed_at: '2026-11-26',
+            reliability_score: 5,
+            notes: 'By Sarah Tate, Mar. 27, 2026; read in full. Primary for her attendance, Alysa Liu presenting, and every speech quote.',
+          },
+          {
+            outlet: 'iHeartRadio',
+            url: 'https://www.iheart.com/content/2026-03-25-2026-iheartradio-music-awards-see-the-complete-list-of-winners-revealed/',
+            source_title: '2026 iHeartRadio Music Awards: See The Complete List Of Winners',
+            publisher: 'iHeartMedia',
+            source_type: 'official',
+            accessed_at: '2026-11-26',
+            reliability_score: 5,
+            notes: 'Read in full this run. Primary for the seven categories marked WINNER, the Song of the Year and Pop Artist losses, the Dolby Theatre and Ludacris.',
+          },
+          {
+            outlet: 'TODAY (via NBC Los Angeles)',
+            url: 'https://www.nbclosangeles.com/entertainment/entertainment-news/taylor-swift-travis-kelce-2026-iheartradio-music-awards/3867410/',
+            source_title: 'Taylor Swift and Travis Kelce at the 2026 iHeartRadio Music Awards',
+            publisher: 'NBCUniversal',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-26',
+            reliability_score: 4,
+            notes: 'By Ariana Brockington, TODAY, Mar. 27, 2026; read this run. For: arrived separately, Kelce beside her in the first row, the kiss after Pop Album of the Year, first award show attended together.',
+          },
+          {
+            outlet: 'Page Six (via AOL)',
+            url: 'https://www.aol.com/lifestyle/taylor-swift-travis-kelce-awards-011820556.html',
+            source_title: 'Taylor Swift and Travis Kelce make their awards show debut at iHeartRadio Music Awards 2026',
+            publisher: 'Page Six',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-26',
+            reliability_score: 3,
+            notes: 'By Jolie Zenna, Mar. 27, 2026; read this run. Independent second source for: no joint red carpet, by her side in the audience, the kiss before she took the stage, awards-show debut as a couple.',
+          },
+        ],
+        // Re-downloaded and viewed 2026-11-26: HTTP 200, image/jpeg, 1000x667.
+        // Taylor on the iHeartRadio/FOX step-and-repeat. Same image the
+        // corpus already uses on the NYT songwriters item.
+        photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2026/04/tay.jpg',
+            focalPoint: '50% 38%',
+            credit: 'Phillip Faraone/Getty Images for iHeartRadio, via Variety',
+            caption: 'Taylor arriving at the 2026 iHeartRadio Music Awards at the Dolby Theatre, March 26, 2026.',
+            kind: 'sighting',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift (Vault Run 2026-11-26), experience #6843 (Nils: Showgirl
+      // May 2026 had zero items). Read directly this run: the AMAs' own
+      // nominations release (Apr. 14, 2026: the eight categories, the
+      // leader line, date/venue/host/network) and winners release (5/25/26:
+      // every winner in her eight categories), plus ABC Audio (Andrea
+      // Dresdale, May 22, 2026) citing People for her not attending. Cut:
+      // "second straight shutout" and her career AMA total (only seen in
+      // search snippets, never read). Redlines: clean; a televised awards
+      // show at a named venue, and she was not there.
+      slug: 'showgirl-amas-2026-eight-nominations-no-wins',
+      year: 2026,
+      month: 5,
+      day: 25,
+      category: 'music',
+      title: 'Eight nominations, the most of anyone, and no wins at the 2026 AMAs',
+      snippet:
+        'Taylor led the 52nd American Music Awards with eight nominations for Showgirl, "The Fate of Ophelia" and "Elizabeth Taylor," skipped the May 25 show in Las Vegas, and went home with nothing.',
+      sourceUrl: 'https://www.theamas.com/2026/05/winners-announced-for-the-52nd-american-music-awards/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'When the 52nd American Music Awards nominations came out on April 14, 2026, Taylor was at the top of the list with eight, one more than Morgan Wallen, Olivia Dean, Sabrina Carpenter and Sombr, who had seven each. Showgirl was up for Album of the Year and Best Pop Album. "The Fate of Ophelia" was up for Song of the Year, Best Pop Song and Best Music Video, and "Elizabeth Taylor" got a Song of the Summer nod. She was also nominated for Artist of the Year and Best Female Pop Artist.\n\nThe show aired live on CBS on Memorial Day, Monday, May 25, from the MGM Grand Garden Arena in Las Vegas, with Queen Latifah hosting. Taylor wasn\'t there: word that the lead nominee would skip it came three days earlier, via People, so anyone hoping for an announcement during the broadcast was out of luck.\n\nShe didn\'t win any of the eight. BTS took Artist of the Year and Song of the Summer (for "SWIM"). Sabrina Carpenter\'s Man\'s Best Friend won both Album of the Year and Best Pop Album, and Carpenter also won Best Female Pop Artist. HUNTR/X\'s "Golden" won Song of the Year and Best Pop Song, and KATSEYE\'s "Gnarly" won Best Music Video.\n\nIt was the same spring Showgirl had no Grammy shot at all, because the album came out after the eligibility window. It got that shot six months later, when it was nominated for the 2027 Grammys.',
+        video: {
+          youtubeId: 'ko70cExuzZM',
+          title: 'Taylor Swift - The Fate of Ophelia (Official Music Video)',
+        },
+        sources: [
+          {
+            outlet: 'American Music Awards',
+            url: 'https://www.theamas.com/2026/05/winners-announced-for-the-52nd-american-music-awards/',
+            source_title: 'Winners Announced for the 52nd American Music Awards',
+            publisher: 'American Music Awards (dick clark productions)',
+            source_type: 'official',
+            accessed_at: '2026-11-26',
+            reliability_score: 5,
+            notes: 'Read in full this run. Dated 5/25/26. Primary for every winner in her eight categories and the "led nominations with eight" line.',
+          },
+          {
+            outlet: 'American Music Awards',
+            url: 'https://www.theamas.com/2026/04/52nd-american-music-awards-nominations-revealed/',
+            source_title: '52nd American Music Awards Nominations Revealed',
+            publisher: 'American Music Awards (dick clark productions)',
+            source_type: 'official',
+            accessed_at: '2026-11-26',
+            reliability_score: 5,
+            notes: 'Read in full this run. Dated April 14, 2026. Primary for the eight categories, the seven-each runners-up, and the May 25 CBS/MGM Grand/Queen Latifah details.',
+          },
+          {
+            outlet: 'ABC Audio',
+            url: 'https://www.hits1053sanantonio.com/news/leading-nominee-taylor-swift-is-skipping-american-music-awards/7SY5ZYEQW47JZKVQ2PIN4VOOKQ/',
+            source_title: 'Leading nominee Taylor Swift is skipping the American Music Awards',
+            publisher: 'ABC Audio (syndicated)',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-26',
+            reliability_score: 4,
+            notes: 'By Andrea Dresdale, May 22, 2026; read in full. Attributes her non-attendance to People. No reason given, so none is stated.',
+          },
+          {
+            outlet: 'YouTube',
+            url: 'https://www.youtube.com/watch?v=ko70cExuzZM',
+            source_title: 'Taylor Swift - The Fate of Ophelia (Official Music Video)',
+            publisher: 'Taylor Swift (official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-11-26',
+            reliability_score: 5,
+            notes: 'oEmbed-verified this run: HTTP 200, author_name "Taylor Swift". The Best Music Video nominee itself.',
           },
         ],
       },
@@ -15372,7 +15776,7 @@ export default {
       sourceUrl:
         'https://headlineplanet.com/home/2026/09/06/taylor-swifts-i-knew-it-i-knew-you-officially-reaches-1-at-country-radio/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg/1280px-Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
       moment: {
         context:
           'Nearly two decades after country radio launched her, Taylor was back at the top of it. "I Knew It, I Knew You" — the song she wrote and produced with Jack Antonoff for Disney and Pixar\'s Toy Story 5, released June 5, 2026 — reached No. 1 on Mediabase\'s country-radio singles chart for the tracking week ending Sept. 6, 2026, ranking as the single most-played song on the Mediabase country panel that week. It was her first time leading country radio in more than a decade, a return to the format that made her before pop did.\n\nThe path there was already historic on the chart\'s own terms. When it arrived, "I Knew It, I Knew You" debuted at No. 8 on Billboard\'s Country Airplay chart — the first song by a female artist ever to debut inside that chart\'s top 10, and her own first Country Airplay top-10 entry since "Red" back in December 2013, the gap that makes "more than a decade" literal rather than a flourish. On Hot Country Songs, the genre chart that folds streaming and sales in with radio, it went all the way to No. 1, her 10th chart-topper there.\n\nThe one wrinkle worth stating plainly is which "country No. 1" this is, because the panels don\'t all agree. Mediabase ranks by raw spins, and by spins it was the week\'s most-played country song. By audience impressions — the other ruler, the one Billboard\'s Country Airplay chart uses on that same radio universe — it finished the week second, behind Luke Combs\' "Be By You," kept just short of the top; that near-miss is the one some chart columnists led with. Both are true at once: No. 1 for spins, runner-up for impressions, the same song on two rulers. The much-syndicated radio-wire framing that called it her "14th career" or "13th solo" country No. 1 is a count this page can\'t independently stand behind against the chart record, so it is left out; what is solid is the Mediabase No. 1, the record-setting top-10 Country Airplay debut, and the Hot Country Songs No. 1.',
@@ -15413,7 +15817,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg/1280px-Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
             credit: 'Ronald Woan, Wikimedia Commons (CC BY-SA 2.0)',
             caption:
               'Reference photo: Taylor performing on the Eras Tour at BC Place, Vancouver, Dec. 2024 — not the country-radio chart week itself.',
@@ -15427,7 +15831,10 @@ export default {
       slug: 'showgirl-chiefs-broncos-2026-opener-tom-cruise',
       // End Game thread opt-in (#6842, Vault Run 2026-11-18).
       threadIds: ['the-proposal'],
-      relatedIds: ['moment:vault-tloas-tom-cruise-says-taylor-was-schooling-him-on-football-at-the-'],
+      relatedIds: [
+        'moment:vault-tloas-tom-cruise-says-taylor-was-schooling-him-on-football-at-the-',
+        'moment:vault-tloas-thats-my-husband-a-wedding-ring-salute-for-kelces-first-td-o',
+      ],
       year: 2026,
       month: 9,
       day: 14,
@@ -15438,7 +15845,7 @@ export default {
       sourceUrl:
         'https://www.today.com/popculture/news/taylor-swift-chiefs-broncos-nfl-game-2026-week-1-rcna597796',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg/1280px-Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
       moment: {
         context:
           'It was her first time back at Arrowhead as a wife. Taylor attended the Kansas City Chiefs\' 2026 season opener on Monday, Sept. 14, her first Chiefs game since she and Travis Kelce married at Madison Square Garden that July, and the cameras found her in the suite next to a face nobody had penciled in: Tom Cruise. The two were shown hugging and high-fiving as Kansas City scored, the kind of incidental double-take — the biggest pop star in the world and one of the last true movie stars sharing a football suite — that traveled faster than the game did.\n\nThe game itself gave the home crowd plenty to celebrate. The Chiefs handled the Broncos 31-10 in the primetime window that closed Week 1, an emphatic answer to a rocky prior season, with Patrick Mahomes back on the field in his return from a torn ACL. Kelce\'s wife in the stands, his quarterback healthy again, an AFC West rival dispatched by three scores — for a franchise coming off its first missed playoffs since 2014, it was the reset it wanted.\n\nThe Vault keeps this to what the coverage documents: the confirmed sighting, the company, and the score. The full guest list circulating around the suite and any read on why Cruise was there are left to the outlets that reported them; nothing here dresses the appearance up beyond her being present, at that game, on that night.',
@@ -15485,7 +15892,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg/1280px-Taylor_Swift_Eras_Tour_London_20240819_1989era.jpg',
             credit: 'Paolo Villanueva, Wikimedia Commons (CC BY 2.0)',
             caption:
               'Reference photo: Taylor on the Eras Tour in London, Aug. 2024 — not the Sept. 14, 2026 game.',
@@ -15507,7 +15914,7 @@ export default {
       sourceUrl:
         'https://newsroom.spotify.com/2026-09-16/taylor-swift-music-videos-catalog-spotify/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png/1280px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
       moment: {
         context:
           'Spotify announced on September 16, 2026 that Taylor\'s complete catalog of 58 official music videos is now available to watch inside the app for Premium subscribers, spanning her whole run from 2006\'s "Tim McGraw" to the newest Showgirl-era clips. The rollout closes a brief gap earlier in the year when a handful of recent videos — "Opalite" among them — went up on YouTube first and skipped Spotify for a couple of days.\n\nAlongside the videos, Spotify restored the custom Eras-themed play/pause button animations across her catalog — the small per-album flourishes that light up the player when a song is paused and resumed. Spotify framed the move in its own newsroom post; Billboard and Music Business Worldwide covered it the same week, both noting the videos are a Premium-tier feature rather than something free listeners can watch.',
@@ -15560,7 +15967,7 @@ export default {
       sourceUrl:
         'https://www.yahoo.com/entertainment/music/articles/luminate-report-taylor-swift-fans-105828417.html',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
       moment: {
         context:
           'A Luminate Intelligence report — Luminate is the industry data firm behind the official US sales and streaming counts — characterized Taylor\'s approach to physical formats as "trust the fans," and the numbers it cited make the case. Album-to-date physical sales it reported run 3.3 million for Midnights, 3.7 million for The Tortured Poets Department and 4.1 million for The Life of a Showgirl: each album outselling the last on physical alone, in an era when physical is a rounding error for most artists. Yahoo Entertainment reported those album-to-date figures and the "trust the fans" framing.\n\nThe Showgirl figure was built on a deliberate variant strategy: the report counted 11 separate vinyl editions of the album released between August and November 2025, and a completist chasing every one would have spent more than $330 before tax. That breadth carried through to Luminate\'s year-end accounting, where — as Billboard and Variety both reported — The Life of a Showgirl finished 2025 as the top-selling album in the United States and helped push US vinyl to its 19th straight year of growth, the year\'s top vinyl release.',
@@ -15613,7 +16020,7 @@ export default {
       sourceUrl:
         'https://www.forbes.com/sites/kirkogunrinde/2026/09/17/a-record-590-us-billionaires-arent-rich-enough-to-make-the-forbes-400-list/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
       moment: {
         context:
           'The headline reads like a demotion and isn\'t one. When Forbes published its 2026 Forbes 400 — the annual ranking of the 400 richest Americans — the price of admission had climbed to $4.4 billion, up $600 million from a year earlier, and a record 590 US billionaires landed below that line. Taylor was one of them, named in Forbes\' own writeup next to Oprah Winfrey and OpenAI\'s Sam Altman: all billionaires, none of them rich enough this year to crack the top 400.\n\nThe bar moved, not Taylor. Forbes still pegs her fortune at around $2 billion, and she has been a billionaire since October 2023 — the first musician to reach ten figures primarily on the strength of her own songs and performances rather than an outside business, powered by the Eras Tour\'s record gross and the value of her re-recorded catalog. What changed is the top of the list: Forbes tied the higher cutoff to the AI and data-center boom and a stock market near record highs lifting the very largest fortunes, so the 400 now hold a combined $8 trillion, up from $6.6 trillion the year before. Being a billionaire simply buys less standing at the summit than it did a year ago.',
@@ -15654,7 +16061,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
             credit: 'Glenn Francis (CC BY-SA 4.0), via Wikimedia Commons',
             caption:
               'Reference photo: Taylor at the 2019 iHeartRadio Music Awards — not tied to the Sept. 2026 Forbes list.',
@@ -15676,7 +16083,7 @@ export default {
       sourceUrl:
         'https://www.justjared.com/2026/09/17/brad-pitt-lost-ines-de-ramon-taylor-swift-travis-kelce-wedding/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png/1280px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
       moment: {
         context:
           'Working the red carpet at the Nashville premiere of his film "Heart of the Beast" on Sept. 16, 2026, Brad Pitt gave Entertainment Tonight a guest\'s-eye postcard from the July 3 wedding at Madison Square Garden. He and girlfriend Ines de Ramon were there, and somewhere in a reception that big he lost track of her: "It was big, and yeah, at one point, I lost her in the melee, on the dance floor," he said, adding that they found each other again "not long" after — in a room where, as he told it, "there\'s always someone to go, \'She went that way.\'"\n\nPitt put the celebration at roughly "10 hours, maybe 12," called it "such an amazing night" and reached for the same superlative a lot of guests have: "the wedding of the century." The Vault keeps this to what Pitt himself said — his own vantage on his own evening — and leaves out the framings some coverage bolted on around it. It sits alongside the other guest accounts already on the record (Jonathan Thomas\'s podcast recollection, best man Jason Kelce\'s), adding one more sightline onto a night that produced no official photos rather than any new claim about the couple.',
@@ -15717,7 +16124,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png/1280px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
             credit: 'iHeartRadioCA / Wikimedia Commons, CC BY 3.0',
             caption:
               'Reference photo: Taylor at the 2023 MTV VMAs — no official photos of the July 3 wedding were released.',
@@ -15751,7 +16158,7 @@ export default {
       sourceUrl:
         'https://www.cosmopolitan.com/entertainment/music/a73835889/taylor-swift-instagram-bio-change-000-debutation-theories/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
       moment: {
         context:
           "On Sept. 22, 2026, Taylor swapped every \"o\" for a \"0\" in her Instagram and X bios—\"And, baby, that's sh0w business f0r y0u\"—across both her own account and Taylor Nation, then launched a new countdown on her official website set to expire at 2 p.m. ET. Cosmopolitan and Just Jared both covered the bio change same-day and cataloged the leading reads circulating among fans: the triple zero as angel-number \"000\" (fresh start/new beginnings), a nod to the Debut-album/Reputation \"fresh start\" arc, a possible new label or Taylor Swift (Taylor's Version) rollout, and 0:00-military-time readings pointing either to a midnight drop or a callback to how Midnights itself was announced at the 2022 VMAs.\n\nOn r/TaylorSwift's running September theory megathread, the discussion in the countdown's final minutes leaned hard toward Showgirl-adjacent outcomes rather than an entirely new era: fans traded predictions of a Life of a Showgirl deluxe or \"encore\" edition, a new music video, or a box set tied to the Eras Tour concert films, alongside jokes about a merch drop and the site crashing under load (an outcome several posters called before it happened, based on past countdown days). A vocal minority argued for a bigger swing—a full TS13 era teased through the same misdirection playbook the \"orange era\" clues used before The Life of a Showgirl was confirmed. Billboard's coverage tied the timing to Taylor's Emmys \"Read My Letter\" Easter egg and the newly visible, still-locked third page in that section, which other outlets (Just Jared, Zap Gossip) have separately linked to Debut (Taylor's Version) speculation and a rumored Nov. 10 date. The theories above were fans' and press pattern-matching on past rollouts, written before any official word.\n\nResolved: when the countdown ended at 2 p.m. ET, Taylor announced the new single \"Patient Zero,\" out September 25, in an Instagram post and on her website (Official Charts and local-TV newsrooms carried it the same day). The 000 bio and the countdown were the single's tease; none of the Debut (Taylor's Version), TS13 or VMA-reveal readings were what was announced.",
@@ -15809,7 +16216,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
             credit: 'Glenn Francis (CC BY-SA 4.0), via Wikimedia Commons',
             caption: 'Reference photo—not tied to the Sept. 22, 2026 bio change or countdown.',
             kind: 'reference',
@@ -15872,7 +16279,7 @@ export default {
           },
         ],
         context:
-          'Earlier on Sept. 22, 2026, Taylor\'s Instagram bio quietly changed to "And, baby, that\'s sh0w business f0r y0u. \u2764\ufe0f\u200d\ud83d\udd25" — the letter O in "show" and "for" swapped for zeroes — and a countdown clock appeared on her website. When the countdown ended that afternoon, she posted the reveal directly: "I\'ve been impatiently waiting to tell you that my brand new single \'Patient Zero\' will be out on September 25 (!!!!!!!!!!!!) and it\'s available to pre-order now on my website for 24 hours," alongside a photo of her in a black turtleneck.\\n\\nThree CD editions went up for pre-order on her store for the 24-hour window: a standard double-sided-cover CD, an acoustic version, and a piano version. It is her first new single since "I Knew It, I Knew You," her Toy Story 5 contribution from earlier in 2026, and her first release of any kind since The Life of a Showgirl (Oct. 3, 2025). The timing lines up with two other things on her calendar: she receives the inaugural Artist Director Honor at the 2026 MTV VMAs this Sunday, Sept. 27, and the reveal follows a cryptic Emmys sketch appearance earlier in September where she told host Mariska Hargitay to look for clues "hiding in plain sight" and rattled off phrases fans immediately flagged as Easter eggs: "Saccharide. Aries. From the vineyard. North or south."\\n\\nThe zero motif carried across platforms: fans also noticed Spotify added album-specific play/pause animations across her catalog that day (sparkles for The Life of a Showgirl, floating hearts for Lover), read by some as part of the same rollout.\\n\\nThe next day, Sept. 23, Taylor gave it a name and a shape: "The Life of a Showgirl: The Encore," an expanded edition of her 2025 album that adds four brand-new songs — "Patient Zero," "Pink Clouding," "Cleveland!" and "Babylon." She framed the release as a thank-you for the record-setting first week the original album posted, and said the new tracks were not leftovers from the Showgirl sessions but material she wrote afterward, during a celebratory trip to Sweden with her longtime collaborators Max Martin and Shellback. The Encore lands Friday, Sept. 25 — the same weekend she receives the inaugural Artist Director Honor at the 2026 MTV VMAs.',
+          'Earlier on Sept. 22, 2026, Taylor\'s Instagram bio quietly changed to "And, baby, that\'s sh0w business f0r y0u. \u2764\ufe0f\u200d\ud83d\udd25" — the letter O in "show" and "for" swapped for zeroes — and a countdown clock appeared on her website. When the countdown ended that afternoon, she posted the reveal directly: "I\'ve been impatiently waiting to tell you that my brand new single \'Patient Zero\' will be out on September 25 (!!!!!!!!!!!!) and it\'s available to pre-order now on my website for 24 hours," alongside a photo of her in a black turtleneck.\n\nThree CD editions went up for pre-order on her store for the 24-hour window: a standard double-sided-cover CD, an acoustic version, and a piano version. It is her first new single since "I Knew It, I Knew You," her Toy Story 5 contribution from earlier in 2026, and her first release of any kind since The Life of a Showgirl (Oct. 3, 2025). The timing lines up with two other things on her calendar: she receives the inaugural Artist Director Honor at the 2026 MTV VMAs this Sunday, Sept. 27, and the reveal follows a cryptic Emmys sketch appearance earlier in September where she told host Mariska Hargitay to look for clues "hiding in plain sight" and rattled off phrases fans immediately flagged as Easter eggs: "Saccharide. Aries. From the vineyard. North or south."\n\nThe zero motif carried across platforms: fans also noticed Spotify added album-specific play/pause animations across her catalog that day (sparkles for The Life of a Showgirl, floating hearts for Lover), read by some as part of the same rollout.\n\nThe next day, Sept. 23, Taylor gave it a name and a shape: "The Life of a Showgirl: The Encore," an expanded edition of her 2025 album that adds four brand-new songs — "Patient Zero," "Pink Clouding," "Cleveland!" and "Babylon." She framed the release as a thank-you for the record-setting first week the original album posted, and said the new tracks were not leftovers from the Showgirl sessions but material she wrote afterward, during a celebratory trip to Sweden with her longtime collaborators Max Martin and Shellback. The Encore lands Friday, Sept. 25 — the same weekend she receives the inaugural Artist Director Honor at the 2026 MTV VMAs.',
         socialPost: {
           platform: 'instagram',
           shortcode: 'DdmVHc2R30b',
@@ -15959,7 +16366,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'MTV announced that Taylor will receive the first-ever Artist Director Honor at the 2026 Video Music Awards, a newly created award the network describes as celebrating a sustained, influential body of work from an artist who has pushed creative boundaries and developed a clear directorial voice. She is the inaugural recipient — the award did not exist before her — and it lands on a résumé that already leads the category it honors: Taylor has won Best Direction four times, for "The Man," "All Too Well: The Short Film," "Anti-Hero" and "Fortnight," more Best Direction Moonmen than any other artist in VMA history.\\n\\nThe honor is separate from the competitive races, where Taylor goes into the night with eleven nominations, led by a Video of the Year run and six craft nods for the self-directed "The Fate of Ophelia" (see the nominations entry). The 2026 VMAs air live on Sunday, Sept. 27 from the Peacock Theater in Los Angeles — broadcast on CBS with an MTV simulcast, and hosted by Snoop Dogg. (The venue is the Peacock Theater; do not read that as the streaming service.) An honorary award is a different thing from the Moonmen counted in the all-time win tally, so this recognition sits alongside, not inside, the record chase that the competitive categories carry on Sept. 27.',
+          'MTV announced that Taylor will receive the first-ever Artist Director Honor at the 2026 Video Music Awards, a newly created award the network describes as celebrating a sustained, influential body of work from an artist who has pushed creative boundaries and developed a clear directorial voice. She is the inaugural recipient — the award did not exist before her — and it lands on a résumé that already leads the category it honors: Taylor has won Best Direction four times, for "The Man," "All Too Well: The Short Film," "Anti-Hero" and "Fortnight," more Best Direction Moonmen than any other artist in VMA history.\n\nThe honor is separate from the competitive races, where Taylor goes into the night with eleven nominations, led by a Video of the Year run and six craft nods for the self-directed "The Fate of Ophelia" (see the nominations entry). The 2026 VMAs air live on Sunday, Sept. 27 from the Peacock Theater in Los Angeles — broadcast on CBS with an MTV simulcast, and hosted by Snoop Dogg. (The venue is the Peacock Theater; do not read that as the streaming service.) An honorary award is a different thing from the Moonmen counted in the all-time win tally, so this recognition sits alongside, not inside, the record chase that the competitive categories carry on Sept. 27.',
         sources: [
           {
             outlet: 'Variety',
@@ -16021,7 +16428,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'The surtax that took effect on July 1, 2026 has drawn its first court challenge. In mid-August 2026, more than 40 Rhode Island homeowners — owners of second homes assessed above $1 million — filed suit in Newport County Superior Court through the law firm Hinckley Allen, asking the court to strike down the levy the press had already nicknamed the "Taylor Swift tax." The name comes from her Watch Hill estate, the most famous property the surtax reaches; Taylor herself is not a plaintiff and not a defendant, and the suit is not about her.\\n\\nThe tax adds $5 for every $1,000 of assessed value above $1 million on non-owner-occupied homes, with the revenue earmarked for the state\'s Low-Income Housing Tax Credit Fund. The homeowners\' core argument is a "no taxation without representation" one: most of the people who owe it are out-of-state residents who cannot vote in Rhode Island, and the plaintiffs contend the levy singles them out unconstitutionally and bears no reasonable relationship to its stated housing purpose. The filing itself is the news here — a documented legal challenge — not any claim about Taylor, whose only connection is that a state tax bill ended up carrying her name in headlines.',
+          'The surtax that took effect on July 1, 2026 has drawn its first court challenge. In mid-August 2026, more than 40 Rhode Island homeowners — owners of second homes assessed above $1 million — filed suit in Newport County Superior Court through the law firm Hinckley Allen, asking the court to strike down the levy the press had already nicknamed the "Taylor Swift tax." The name comes from her Watch Hill estate, the most famous property the surtax reaches; Taylor herself is not a plaintiff and not a defendant, and the suit is not about her.\n\nThe tax adds $5 for every $1,000 of assessed value above $1 million on non-owner-occupied homes, with the revenue earmarked for the state\'s Low-Income Housing Tax Credit Fund. The homeowners\' core argument is a "no taxation without representation" one: most of the people who owe it are out-of-state residents who cannot vote in Rhode Island, and the plaintiffs contend the levy singles them out unconstitutionally and bears no reasonable relationship to its stated housing purpose. The filing itself is the news here — a documented legal challenge — not any claim about Taylor, whose only connection is that a state tax bill ended up carrying her name in headlines.\n\nBy November the nickname had crossed state lines. On Nov. 17, 2026, a Maine property-tax task force closed out more than a year of work by asking the state\'s lawmakers to consider their own "Taylor Swift tax," a levy on high-value second homes modeled on Rhode Island\'s. The idea was a late addition, taken up in the last minutes of the meeting, and it came after a Maine Revenue Services lawyer had told the panel in September that the state constitution rules out taxing second homes differently from other property. Doing it would take a constitutional amendment: a two-thirds vote in both chambers, then a statewide ballot. In Maine the name is secondhand: it points back to Rhode Island\'s law.',
         sources: [
           {
             outlet: 'Bloomberg Tax',
@@ -16049,6 +16456,18 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-09-22',
             reliability_score: 3,
+          },
+          {
+            // Content Shift (Vault Run 2026-11-22, intake #7042).
+            outlet: 'Bangor Daily News',
+            url: 'https://www.bangordailynews.com/2026/11/17/politics/state-politics/maine-taylor-swift-luxury-home-tax/',
+            source_title: "Maine panel floats 'Taylor Swift' luxury home tax after being told it's unconstitutional",
+            publisher: 'Bangor Daily News',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-22',
+            reliability_score: 4,
+            notes:
+              'By Daniel O\'Connor, Nov. 17, 2026; page text read directly. Primary for the Maine task force recommendation, the late addition, the Maine Revenue Services lawyer\'s September advice, and the two-thirds amendment path. It names only the Watch Hill neighborhood for the Rhode Island estate, the same level this moment already uses.',
           },
         ],
         // Privacy: this item is about a tax and a lawsuit, never her home. No
@@ -16370,11 +16789,11 @@ export default {
               'In early October 2026 fans noticed the phrase "that\'s what friends are for" used three times in one week across Taylor-linked posts — her "Patient Zero" Instagram caption, Cara Delevingne\'s post about the shoot, and SNL\'s post about her cameo — and tied it to Dionne Warwick\'s 1985 single of the same name, theorizing an upcoming song or collaboration. Neither Taylor nor her team has confirmed it.',
             reportedBy: 'IBTimes UK',
             reportedOn: '2026-10-05',
-            status: 'unconfirmed',
+            status: 'faded',
             url: 'https://www.ibtimes.co.uk/taylor-swift-fans-phrase-next-song-theory-1823795',
-            note: 'Easter-egg / unannounced-music speculation (allowed by the redlines), built on a real pattern of public posts, not a blind item — tabloid tier. Corroborated by Bustle (Oct 2026). Resolves if a matching song or collaboration surfaces; fades if it leads nowhere. No location. Re-checked 2026-11-06: still live, nothing announced.',
+            note: 'Easter-egg / unannounced-music speculation (allowed by the redlines), built on a real pattern of public posts, not a blind item — tabloid tier. Corroborated by Bustle (Oct 2026). No location. Re-checked 2026-11-24 (web search): no matching song or collaboration and no new reporting since early October. Reported in October, never confirmed or denied: faded.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-06',
+            lastCheckedOn: '2026-11-24',
           },
         ],
       },
@@ -16486,7 +16905,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'When The Life of a Showgirl: The Encore arrived on Friday, Sept. 25, 2026, one of its four new songs came with an unusually personal visual. The lyric video for "Cleveland!" — posted to Taylor\'s official YouTube — is stitched together from home footage of a road trip she and Travis Kelce took through Cleveland Heights, Ohio, the suburb where he grew up. E! News and Just Jared both walked through the clips: Kelce at the wheel in a blue striped shirt, black cap and gold chain, a big grin on his face; a highway sign pointing them toward Cleveland; Taylor turning the camera on herself in the passenger seat; a shopping strip and a tree-lined neighborhood; and a return to Cleveland Heights High School, which Kelce attended.\n\nThe song itself maps the trip — Taylor sings about her love taking her to Cleveland and showing her "The Heights," and by the final chorus the city has led her to wearing white. The video closes on the image that matches that line: a woman, seemingly Taylor, in a white dress and roller skates decorated with 13 hearts, her favorite number. The footage is city-level and self-published — Cleveland Heights is named, but no addresses or venues — and it belongs to the current era because that is when the video dropped, even though the trip it documents came earlier.\n\nThe Kelce family answered in public within days. On the Sept. 30 episode of New Heights, Travis said "Cleveland is rocking right now!" and thanked Taylor for giving the city "a little more life," while Jason called it "incredible" and said he and his wife, Kylie, had been playing it a lot at home (PinkNews).',
+          'When The Life of a Showgirl: The Encore arrived on Friday, Sept. 25, 2026, one of its four new songs came with an unusually personal visual. The lyric video for "Cleveland!" — posted to Taylor\'s official YouTube — is stitched together from home footage of a road trip she and Travis Kelce took through Cleveland Heights, Ohio, the suburb where he grew up. E! News and Just Jared both walked through the clips: Kelce at the wheel in a blue striped shirt, black cap and gold chain, a big grin on his face; a highway sign pointing them toward Cleveland; Taylor turning the camera on herself in the passenger seat; a shopping strip and a tree-lined neighborhood; and a return to Cleveland Heights High School, which Kelce attended.\n\nThe song itself maps the trip — Taylor sings about her love taking her to Cleveland and showing her "The Heights," and by the final chorus the city has led her to wearing white. A lyric-by-lyric read of the song in Sports Illustrated finds a wink at the New Heights podcast and a nod to the porch of the house where Kelce grew up, and notes that the chorus shifts to refer to their marriage. The video closes on the image that matches that line: a woman, seemingly Taylor, in a white dress and roller skates decorated with 13 hearts, her favorite number. The footage is city-level and self-published — Cleveland Heights is named, but no addresses or venues — and it belongs to the current era because that is when the video dropped, even though the trip it documents came earlier.\n\nThe Kelce family answered in public within days. On the Sept. 30 episode of New Heights, Travis said "Cleveland is rocking right now!" and thanked Taylor for giving the city "a little more life," while Jason called it "incredible" and said he and his wife, Kylie, had been playing it a lot at home (PinkNews).',
         // No `video` field on purpose (same reasoning as
         // 'patient-zero-released-spotify-records' above): the official lyric-video
         // frame is used as a plain credited photo and the video is cited as a
@@ -16506,6 +16925,18 @@ export default {
             credit: 'Taylor Swift (official "Cleveland!" lyric video, YouTube)',
             caption:
               'The official lyric video for "Cleveland!," posted to Taylor\'s YouTube the day The Life of a Showgirl: The Encore arrived.',
+            kind: 'primary',
+          },
+          {
+            url: 'https://www.justjared.com/wp-content/uploads/2026/09/taylor-swift-cleveland-lyric-video.jpg',
+            // 1280x720 curl-verified 200 image/jpeg, downloaded and viewed: a
+            // split frame from the lyric video — Taylor's passenger-seat selfie
+            // beside Travis driving in a blue striped shirt and gold chain, the
+            // exact clips the sources describe. Unwatermarked.
+            focalPoint: '50% 35%',
+            credit: 'Just Jared (frame from the official "Cleveland!" lyric video)',
+            caption:
+              'Frames from the home footage: Taylor filming from the passenger seat, Travis at the wheel in a blue striped shirt and gold chain.',
             kind: 'primary',
           },
         ],
@@ -16542,6 +16973,17 @@ export default {
             reliability_score: 3,
             notes:
               'Fetched 2026-10-26. Independently describes the home footage of Travis driving Taylor into the city, road signs, a passenger-seat selfie, drone shots and two people roller-skating, and places the song on The Encore.',
+          },
+          {
+            outlet: 'Sports Illustrated',
+            url: 'https://www.si.com/onsi/athlete-lifestyle/every-travis-kelce-reference-in-taylor-swift-s-new-song-cleveland',
+            source_title: "Every Travis Kelce Reference in Taylor Swift's New Song 'Cleveland!'",
+            publisher: 'Sports Illustrated',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-24',
+            reliability_score: 4,
+            notes:
+              'Fetched 2026-11-24 (Sept. 25, 2026, Maggie MacKenzie). Lyrics-only read of the song: the New Heights nod, the porch of the childhood home, and the chorus referencing the marriage. Does not describe the lyric video.',
           },
           {
             outlet: 'PinkNews',
@@ -16740,7 +17182,7 @@ export default {
         // tie, awards step-and-repeat behind). CC BY-SA 4.0, credited.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/b8/Bebe_Rexha_2019_-3_by_Glenn_Francis_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Bebe_Rexha_2019_-3_by_Glenn_Francis_%28cropped%29.jpg/1280px-Bebe_Rexha_2019_-3_by_Glenn_Francis_%28cropped%29.jpg',
             focalPoint: '50% 30%',
             credit: 'Glenn Francis, CC BY-SA 4.0, via Wikimedia Commons',
             caption:
@@ -16822,12 +17264,78 @@ export default {
         // where no event photo exists; CC BY 3.0, credited.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
             focalPoint: '50% 25%',
             credit: 'Glenn Francis (Pacific Pro Digital Photography), CC BY 3.0, via Wikimedia Commons',
             caption:
               'Taylor on a red carpet — the most-nominated individual name on the 2026 Kids’ Choice Awards ballot.',
             kind: 'archival',
+          },
+        ],
+      },
+    },
+    {
+      // Authored 2026-11-27 (Vault Run, Content Shift lane) for experience
+      // #6843 (thin Showgirl spring: April had one item). The U.S. filings the
+      // Oct. 6 item below builds on, placed by their filing date (Fri. Apr. 24,
+      // 2026, per Variety). Business/IP facts only, no redline. Two
+      // independent outlets, both read directly this run: AP (via PBS
+      // NewsHour, Maria Sherman) and Variety (Todd Spangler). Fortune ran the
+      // AP copy, so it is not counted as a second source. Gerben's reading of
+      // what the marks are for is attributed, not asserted; Taylor's side did
+      // not comment.
+      slug: 'showgirl-voice-trademark-filings-us',
+      year: 2026,
+      month: 4,
+      day: 24,
+      category: 'business',
+      title: '"Hey, it\'s Taylor Swift": Taylor files to trademark her voice and an Eras Tour stage photo',
+      snippet:
+        'Her company filed two sound marks of her own voice and one stage photograph with the U.S. trademark office, a move a trademark lawyer read as armor against AI imitations.',
+      sourceUrl: 'https://www.pbs.org/newshour/arts/taylor-swift-files-new-trademark-applications-one-expert-says-it-is-to-curb-ai-threats',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'On Friday, April 24, 2026, Taylor\'s company TAS Rights Management filed three applications with the U.S. Patent and Trademark Office. Two are sound marks: short recordings of Taylor saying "Hey, it\'s Taylor Swift" and "Hey, it\'s Taylor." The third is a visual mark, a photograph of her on a pink stage holding a pink guitar with a black strap, in a multicolored iridescent bodysuit and silver boots. That is the Lover-set look from the Eras Tour.\n\nThe filings surfaced on April 27, when trademark attorney Josh Gerben wrote about them on his blog. He said the marks look "specifically designed to protect Taylor from threats posed by artificial intelligence." His argument was that right-of-publicity law already covers some misuse of a celebrity\'s likeness, but a registered mark could let her go after imitations that are merely "confusingly similar," not just exact copies. There was a recent precedent: Matthew McConaughey\'s lawyers secured similar trademarks in 2025. Neither Taylor\'s representatives nor Rebecca Liebowitz, the Venable partner listed as attorney on the filings, answered the AP\'s request for comment.\n\nNone of the three marks was registered at filing. The applications were waiting to be assigned to an examining attorney. In October her company took the same voice and image marks to the UK, the EU and Australia, all claiming this April 24 filing date as their priority date.',
+        sources: [
+          {
+            outlet: 'AP (via PBS NewsHour)',
+            url: 'https://www.pbs.org/newshour/arts/taylor-swift-files-new-trademark-applications-one-expert-says-it-is-to-curb-ai-threats',
+            source_title: 'Taylor Swift files new trademark applications. One expert says it is to curb AI threats',
+            publisher: 'PBS NewsHour (Associated Press)',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-27',
+            reliability_score: 4,
+            notes:
+              'Maria Sherman, AP, Apr. 28, 2026. Filed "Friday" on behalf of TAS Rights Management; the two sound marks and the stage-photo description; Gerben\'s blog quote; Rebecca Liebowitz (Venable) as attorney; requests for comment not returned.',
+          },
+          {
+            outlet: 'Variety',
+            url: 'https://variety.com/2026/music/news/taylor-swift-trademark-voice-likeness-ai-misuse-1236731401/',
+            source_title: 'Taylor Swift Files to Trademark Her Voice and Likeness, Apparently to Protect Against AI Misuse',
+            publisher: 'Variety',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-27',
+            reliability_score: 4,
+            notes:
+              'Todd Spangler, Apr. 28, 2026 (read via Variety Australia\'s syndicated copy). Independent confirmation of the Friday, April 24 filing date, the three applications and the McConaughey precedent.',
+          },
+        ],
+        // Visual (charter step 3b): the filed image lives only in the USPTO
+        // record, so this is a clearly labeled reference. Wikimedia Commons,
+        // upload.wikimedia.org original 798x1063: curl 200 image/jpeg this run,
+        // downloaded and vision-confirmed as Taylor at SoFi Stadium, Aug. 2023,
+        // with a pink acoustic guitar on a black strap, a sequined iridescent
+        // bodysuit, silver boots and a pink stage, the same look the filing
+        // describes. CC BY 2.0, credited. Not used elsewhere in the corpus.
+        photos: [
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/4/41/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853109384226%29.jpg',
+            focalPoint: '50% 35%',
+            credit: 'Paolo V, CC BY 2.0, via Wikimedia Commons',
+            caption:
+              'For reference: the Eras Tour Lover-set look the trademarked stage photo shows (pink guitar, iridescent bodysuit, silver boots), here at SoFi Stadium, August 2023. This is not the filed image.',
+            kind: 'reference',
           },
         ],
       },
@@ -17080,7 +17588,7 @@ export default {
         // image/jpeg 2026-10-23, vision-confirmed (framed debut plaque).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/Taylor_Swift_at_Yahoo_2007.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Taylor_Swift_at_Yahoo_2007.jpg/1280px-Taylor_Swift_at_Yahoo_2007.jpg',
             focalPoint: '48% 30%',
             credit: 'Brian Cantoni / Wikimedia Commons, CC BY 2.0',
             caption: 'Then: Taylor holding up a certified-sales plaque for the debut album, May 2007.',
@@ -17597,7 +18105,7 @@ export default {
       category: 'music',
       title: '"I Knew It, I Knew You" picks up a Hollywood Music in Media nod',
       snippet:
-        "Taylor's Toy Story 5 song is up for Song — Animated Film at the 17th Hollywood Music in Media Awards, with the winners named Nov. 18.",
+        "Taylor's Toy Story 5 song, nominated Nov. 2, won Song — Animated Film at the 17th Hollywood Music in Media Awards on Nov. 18, the same night it lost CMA Single of the Year in Nashville.",
       sourceUrl: 'https://www.thewrap.com/industry-news/awards/hollywood-music-in-media-nominations-the-odyssey-taylor-swift/',
       thumbnailUrl: null,
       video: {
@@ -17606,7 +18114,7 @@ export default {
       },
       moment: {
         context:
-          'On Nov. 2, 2026, the 17th annual Hollywood Music in Media Awards announced its nominees, and "I Knew It, I Knew You" was among them, in the Song — Animated Film category. Taylor wrote the Toy Story 5 end-credit song with Jack Antonoff.\n\nIt shares the category with four other animated-film songs: "Bottle Up" from Paw Patrol: The Dino Movie, performed by the Backstreet Boys; "BRB" from Forgotten Island, performed by H.E.R. and Liza Soberano; "Someone to Hold" from Steps, performed by JENNIE; and "The Better Part of Bravery" from Wildwood, performed by the Decemberists. The winners are announced Nov. 18 at the Avalon Hollywood. That is the same night as the CMA Awards in Nashville, where the song is up for Single of the Year. The Oscar race comes later: the Academy\'s Original Song shortlist is due Dec. 15.',
+          'On Nov. 2, 2026, the 17th annual Hollywood Music in Media Awards announced its nominees, and "I Knew It, I Knew You" was among them, in the Song — Animated Film category. Taylor wrote the Toy Story 5 end-credit song with Jack Antonoff.\n\nIt shares the category with four other animated-film songs: "Bottle Up" from Paw Patrol: The Dino Movie, performed by the Backstreet Boys; "BRB" from Forgotten Island, performed by H.E.R. and Liza Soberano; "Someone to Hold" from Steps, performed by JENNIE; and "The Better Part of Bravery" from Wildwood, performed by the Decemberists. The winners were announced Nov. 18 at the Avalon in Hollywood, and "I Knew It, I Knew You" took the category, credited to Taylor and Antonoff as writers and to Taylor as performer. The same night in Nashville the song lost CMA Single of the Year to Ella Langley\'s "Choosin\' Texas," while Taylor performed it on the CMA stage.\n\nThe HMMAs are a long way from the Oscars, but they are watched as an early signal: TheWrap notes that an HMMA song winner has gone on to win the Best Original Song Oscar five times in the last 12 years. The Academy\'s Original Song shortlist is due Dec. 15.',
         sources: [
           {
             outlet: 'TheWrap',
@@ -17618,6 +18126,29 @@ export default {
             reliability_score: 4,
             notes:
               'By Steve Pond, Nov. 2, 2026; loaded directly. Primary for the category name, the full slate of five, the 17th edition, and the Nov. 18 Avalon Hollywood ceremony. Intake #6549.',
+          },
+          {
+            // Content Shift (Vault Run 2026-11-19, intake #7021): the win.
+            // Page loaded directly this run; full winners list read.
+            outlet: 'TheWrap',
+            url: 'https://www.thewrap.com/industry-news/awards/taylor-swift-diane-warren-win-hollywood-music-in-media-awards/',
+            source_title: 'Hollywood Music in Media Awards Wins: Taylor Swift, Diane Warren',
+            publisher: 'TheWrap',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-19',
+            reliability_score: 4,
+            notes:
+              'Published Nov. 19, 2026. Primary for the Song — Animated Film win (written by Taylor Swift and Jack Antonoff, performed by Taylor Swift), the Avalon venue, and the five-of-12-years Oscar stat.',
+          },
+          {
+            outlet: 'Good Morning America',
+            url: 'https://www.goodmorningamerica.com/culture/story/cma-awards-2026-taylor-swift-attends-performs-138221036',
+            source_title: 'Taylor Swift performs at CMAs for 1st time in 13 years',
+            publisher: 'Good Morning America (ABC)',
+            source_type: 'reputable_press',
+            accessed_at: '2026-11-19',
+            reliability_score: 4,
+            notes: 'By Katie Kindelan, Nov. 19, 2026; loaded directly. Cited only for Ella Langley winning CMA Single of the Year the same night.',
           },
           {
             outlet: 'Taylor Swift (YouTube)',
@@ -17863,10 +18394,10 @@ export default {
             reportedOn: '2026-11-09',
             status: 'unconfirmed',
             url: 'https://ca.style.yahoo.com/taylor-swift-karlie-kloss-gotten-213357508.html',
-            note: 'A single anonymous source; neither Taylor nor Kloss has addressed it, and neither has ever said publicly what caused the falling-out. Adjudicable: either one confirming or denying a reconciliation settles it. Read in full via the OK! syndication (Taylor Camp, Nov. 12, 2026), which links the Page Six original.',
+            note: 'A single anonymous source; neither Taylor nor Kloss has addressed it, and neither has ever said publicly what caused the falling-out. Adjudicable: either one confirming or denying a reconciliation settles it. Read in full via the OK! syndication (Taylor Camp, Nov. 12, 2026), which links the Page Six original. Re-checked 2026-11-28: no new reporting, and no statement from either side.',
             sourceTier: 'tabloid',
             locationSpecificity: 'region',
-            lastCheckedOn: '2026-11-14',
+            lastCheckedOn: '2026-11-28',
           },
         ],
       },

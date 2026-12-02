@@ -17,7 +17,7 @@ export default {
       snippet: "A freshman-year memory, built around one line about her best friend Abigail's heartbreak.",
       sourceUrl: 'https://en.wikipedia.org/wiki/Fifteen_(song)',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/4/41/Taylor_Swift_en_Fifteen_cantando.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Taylor_Swift_en_Fifteen_cantando.jpg/1280px-Taylor_Swift_en_Fifteen_cantando.jpg',
       moment: {
         context:
           'The whole song grew backwards from one line — "Abigail gave everything she had to a boy who changed his mind" — which Taylor has said she wrote first, building everything else around it. Unsure how Abigail would take something so personal, Taylor played her the finished song and asked first. Abigail\'s answer: "If one girl can kind of learn from it or connect to a song like that, it\'s totally worth it."\n\nRecording it wrecked Taylor anyway — she\'s admitted she cried in the studio, "the things that make me cry are when the people I love have gone through pain and I\'ve seen it" — and when Roman White shot the surreal green-screen garden video, Abigail appeared in it as herself.',
@@ -27,7 +27,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/41/Taylor_Swift_en_Fifteen_cantando.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Taylor_Swift_en_Fifteen_cantando.jpg/1280px-Taylor_Swift_en_Fifteen_cantando.jpg',
             focalPoint: '68% 34%',
             credit: 'Flickr user 11001344@N02 (CC BY 2.0), via Wikimedia Commons',
             caption: 'Performing "Fifteen" on the Fearless Tour in June 2009.',
@@ -190,7 +190,7 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/db/Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg/1280px-Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg',
             credit: 'calmdownlove / Wikimedia Commons, CC BY 2.0',
             caption: 'The full band on the tour\'s round center stage, with a live jumbotron feed behind them, Portland.',
             kind: 'reference',
@@ -204,7 +204,7 @@ export default {
             focalPoint: '25% 30%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/47/Taylor_Swift_-_B-stage_-_Newark_-_Fearless_Tour_2010.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Taylor_Swift_-_B-stage_-_Newark_-_Fearless_Tour_2010.jpg/1280px-Taylor_Swift_-_B-stage_-_Newark_-_Fearless_Tour_2010.jpg',
             credit: 'Alexanhalasan / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'Seated on the B-stage in a teal dress and embroidered boots, her hand-painted "13" visible while playing acoustic guitar, Newark, May 13, 2010.',
             kind: 'archival',
@@ -386,7 +386,7 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f3/T-Swift_VMA_performance.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/T-Swift_VMA_performance.JPG/1280px-T-Swift_VMA_performance.JPG',
             focalPoint: '30% 25%',
             credit: 'Coldbread, via Wikimedia Commons',
             caption: 'Taylor steps down from the yellow taxi after completing her outdoor VMA performance on Sept. 13, 2009.',
@@ -1108,7 +1108,7 @@ export default {
       snippet: '56,868 fans and $3.7 million in ticket sales — the Fearless Tour\'s single highest-grossing night.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Fearless_Tour',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Taylor_Swift_-_You_Belong_With_Me_-_Fearless_Tour_2010_at_Gillette_Stadium.jpg/500px-Taylor_Swift_-_You_Belong_With_Me_-_Fearless_Tour_2010_at_Gillette_Stadium.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/b/b2/Taylor_Swift_-_You_Belong_With_Me_-_Fearless_Tour_2010_at_Gillette_Stadium.jpg',
       moment: {
         context:
           'On June 5, 2010, the Fearless Tour stop at Gillette Stadium in Foxborough, Massachusetts brought in $3.7 million in ticket sales from 56,868 concertgoers — the tour\'s highest-grossing show — and made Taylor the first female musician to headline and sell out Gillette Stadium.\n\nIt was also the tour\'s final US date, and Billboard\'s review caught her playing to the home crowd: she pulled on a No. 13 Patriots jersey mid-show, walked the stands hugging fans through an acoustic set, and closed under the waterfall effect that soaked her at the end of every night.',
@@ -1123,7 +1123,7 @@ export default {
         // the same June 5, 2010 Gillette show, curl-verified live.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Taylor_Swift_-_You_Belong_With_Me_-_Fearless_Tour_2010_at_Gillette_Stadium.jpg/500px-Taylor_Swift_-_You_Belong_With_Me_-_Fearless_Tour_2010_at_Gillette_Stadium.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/b/b2/Taylor_Swift_-_You_Belong_With_Me_-_Fearless_Tour_2010_at_Gillette_Stadium.jpg',
             focalPoint: '48% 25%',
             credit: 'Meltedheadaches / Wikimedia Commons, CC BY-SA 2.0',
             kind: 'primary',
@@ -1405,7 +1405,7 @@ export default {
       snippet:
         'Her Fearless Tour stop at the Garden on Aug. 27, 2009 — tickets had sold out in roughly 60 seconds when they went on sale that winter.',
       sourceUrl: 'https://www.countrystandardtime.com/news/newsitem.asp?xid=3395',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/db/Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg/1280px-Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg',
       moment: {
         context:
           'The sellout was near-instant — tickets moved in early 2009, per Country Standard Time — and by the time the tour reached New York that August, the show read like a coronation, per Rolling Stone\'s review — a two-hour, three-act "elaborate spectacle" that opened with "You Belong with Me" in marching-band gear and ended with a waterfall drenching her onstage.\n\nIn between she carried a guitar into the stands for an acoustic set, and told the crowd after "Tim McGraw": "As long as I live, I will never forget what you just did for me." Her own pre-show summary, per Rolling Stone: "I\'m freaking out."',
@@ -1445,7 +1445,7 @@ export default {
         // 2009) this run.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/db/Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg/1280px-Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg',
             // Photo pass #762 (2026-07-31): viewed (2345x1824, wide stage
             // shot). She's the small figure on the round stage, lower-center;
             // the big screen carries her face upper-left-of-center — keep the
@@ -1859,7 +1859,7 @@ export default {
         // Tour, Prudential Center, Newark (May 13, 2010).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/64/Taylor_Swift_-_Fearless_Tour_Prudential_Center_Newark_%28May_13%2C_2010%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Taylor_Swift_-_Fearless_Tour_Prudential_Center_Newark_%28May_13%2C_2010%29.jpg/1280px-Taylor_Swift_-_Fearless_Tour_Prudential_Center_Newark_%28May_13%2C_2010%29.jpg',
             credit: 'alexahalasan via Wikimedia Commons, CC BY-SA 2.0',
             caption: 'On the Fearless Tour with the koi-fish Taylor guitar — the album that filled arenas, Newark, 2010.',
             focalPoint: '48% 18%',

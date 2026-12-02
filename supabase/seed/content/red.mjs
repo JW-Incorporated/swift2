@@ -33,7 +33,7 @@ export default {
       snippet:
         "1.208 million copies in week one — the strongest opening week for any album since Eminem's The Eminem Show in 2002, and her second million-selling debut in a row.",
       sourceUrl: 'https://en.wikipedia.org/wiki/Red_(Taylor_Swift_album)',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/Taylor_Swift_-_Red_Tour_-_Sparks_Fly_-_Live_in_Los_Angeles.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Taylor_Swift_-_Red_Tour_-_Sparks_Fly_-_Live_in_Los_Angeles.jpg/1280px-Taylor_Swift_-_Red_Tour_-_Sparks_Fly_-_Live_in_Los_Angeles.jpg',
       moment: {
         context:
           "Nobody was supposed to sell like this anymore. Red's 1.208 million was the first opening week to clear 1.2 million since The Eminem Show moved 1.3 million in 2002 — and it landed in a market where, as Slate put it, even a very popular artist shipping 300,000 copies out of the gate counted as a huge success.\n\nRed roughly doubled the year's next-best debut, and unlike Lady Gaga's Born This Way, which cracked a million the year before with help from Amazon's 99-cent promotional pricing, it did so selling at $7.99. The week also made her the first female solo artist with two million-selling weeks (alongside Speak Now) and surpassed Garth Brooks's Double Live as the fastest-selling country album.\n\nBeyond the raw number, Red entered the Billboard 200 at No. 1 — her third studio album in a row to debut on top — and it did so almost entirely on full-price purchases at a moment the industry had already begun writing off blockbuster sales weeks. The 1.208-million total stayed the biggest week of Taylor's career until she broke her own record two years later, when 1989 opened to 1.287 million in 2014, and it stood among the largest opening weeks any album had posted since the CD era's peak. It also sharpened the pattern Slate marveled at: where a strong 2012 debut meant 300,000 copies, Taylor had cleared four times that, doubling the year's next-best debut and turning a release week into the kind of cultural event only a handful of artists in the world could still reliably command in a fragmenting market.",
@@ -64,21 +64,21 @@ export default {
         // era the record-setting week opened. All curl 200, image/jpeg.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/Taylor_Swift_-_Red_Tour_-_Sparks_Fly_-_Live_in_Los_Angeles.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Taylor_Swift_-_Red_Tour_-_Sparks_Fly_-_Live_in_Los_Angeles.jpg/1280px-Taylor_Swift_-_Red_Tour_-_Sparks_Fly_-_Live_in_Los_Angeles.jpg',
             focalPoint: '54% 30%',
             credit: 'Denielle (celestigirl25), Wikimedia Commons (CC BY-SA 2.0)',
             caption: 'The Red Tour\'s main stage in Los Angeles, August 2012 — the tour built around the record-setting album.',
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/41/Taylor_Swift_%26_Ed_Sheeran_on_B-stage_-_Red_Tour_-_Tacoma_-_Cut.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Taylor_Swift_%26_Ed_Sheeran_on_B-stage_-_Red_Tour_-_Tacoma_-_Cut.jpg/1280px-Taylor_Swift_%26_Ed_Sheeran_on_B-stage_-_Red_Tour_-_Tacoma_-_Cut.jpg',
             focalPoint: '46% 26%',
             credit: 'Ronald Woan, Wikimedia Commons (CC BY-SA 2.0)',
             caption: 'Taylor and opener Ed Sheeran on the Red Tour\'s B-stage, Tacoma, August 2013.',
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/1b/Taylor_Swift_RED_tour_2013_%288591000109%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Taylor_Swift_RED_tour_2013_%288591000109%29.jpg/1280px-Taylor_Swift_RED_tour_2013_%288591000109%29.jpg',
             focalPoint: '55% 33%',
             credit: 'Jana Zills, Wikimedia Commons (CC BY 2.0)',
             caption: 'Performing "Holy Ground" on the Red Tour, 2013.',
@@ -92,14 +92,14 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/41/Taylor_Swift_-_Red_Tour_08.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Taylor_Swift_-_Red_Tour_08.jpg/1280px-Taylor_Swift_-_Red_Tour_08.jpg',
             focalPoint: '53% 22%',
             credit: 'Jana Beamer (jazills), Wikimedia Commons (CC BY 2.0)',
             caption: 'Playing the title track on a red Les Paul, Red Tour, 2013.',
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/0/01/Taylor_Swift_RED_tour_2013_%288589120838%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Taylor_Swift_RED_tour_2013_%288589120838%29.jpg/1280px-Taylor_Swift_RED_tour_2013_%288589120838%29.jpg',
             focalPoint: '57% 42%',
             credit: 'Jana Zills, Wikimedia Commons (CC BY 2.0)',
             caption: 'The circus-ringmaster set piece for "22" and "Holy Ground," St. Louis, March 2013.',
@@ -200,7 +200,7 @@ export default {
         // not the liner-notes photo. Verified HTTP 200 + image/jpeg this session.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Robert_and_Ethel_Kennedy_%281%29.jpg/500px-Robert_and_Ethel_Kennedy_%281%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/b/bb/Robert_and_Ethel_Kennedy_%281%29.jpg',
             credit: 'Public domain, via Wikimedia Commons',
             caption: 'Robert and Ethel Kennedy — the couple whose 1940s photo inspired "Starlight" — shown here in 1968, not in the snapshot from Red\'s liner notes.',
             kind: 'reference',
@@ -296,42 +296,42 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/9e/Taylor_Swift_-_Red_Tour_06.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Taylor_Swift_-_Red_Tour_06.jpg/1280px-Taylor_Swift_-_Red_Tour_06.jpg',
             credit: 'jazills / Wikimedia Commons, CC BY 2.0',
             caption: 'The opening-number look — a black bowler hat and cream lace top — from an April 2013 tour stop.',
             kind: 'archival',
             focalPoint: '46% 28%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5d/Taylor_Swift_-_Red_Tour_13.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Taylor_Swift_-_Red_Tour_13.jpg/1280px-Taylor_Swift_-_Red_Tour_13.jpg',
             credit: 'jazills / Wikimedia Commons, CC BY 2.0',
             caption: 'In the black-and-cream ballgown worn for the tour\'s acoustic segment, April 2013.',
             kind: 'archival',
             focalPoint: '48% 30%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/e/e2/Taylor_Swift_-_Red_Tour_15.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Taylor_Swift_-_Red_Tour_15.jpg/1280px-Taylor_Swift_-_Red_Tour_15.jpg',
             credit: 'jazills / Wikimedia Commons, CC BY 2.0',
             caption: 'The red-and-white "State of Grace" opening costume, with bassist Amos Heller, April 2013.',
             kind: 'archival',
             focalPoint: '42% 32%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/37/Taylor_Swift_-_Red_Tour_19.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Taylor_Swift_-_Red_Tour_19.jpg/1280px-Taylor_Swift_-_Red_Tour_19.jpg',
             credit: 'jazills / Wikimedia Commons, CC BY 2.0',
             caption: 'The red sequined ringmaster jacket from the tour\'s circus-themed opening number, April 2013.',
             kind: 'archival',
             focalPoint: '48% 22%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/37/Taylor_Swift_-_Red_Tour_09.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Taylor_Swift_-_Red_Tour_09.jpg/1280px-Taylor_Swift_-_Red_Tour_09.jpg',
             credit: 'jazills / Wikimedia Commons, CC BY 2.0',
             caption: 'The full circus-costumed ensemble behind her during the ringmaster-jacket opening number, April 2013.',
             kind: 'archival',
             focalPoint: '55% 45%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Taylor_Swift_-_Red_Tour_-_Tacoma_Dome_-_Begin_Again_on_B-stage.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Taylor_Swift_-_Red_Tour_-_Tacoma_Dome_-_Begin_Again_on_B-stage.jpg/1280px-Taylor_Swift_-_Red_Tour_-_Tacoma_Dome_-_Begin_Again_on_B-stage.jpg',
             credit: 'Selbe Lynn / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'A wide shot of the elevated B-stage catwalk during the acoustic "Begin Again" set, Tacoma Dome, Aug. 31, 2013.',
             kind: 'reference',
@@ -1139,7 +1139,7 @@ export default {
             focalPoint: '45% 28%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a6/Taylor_Swift_-_RED_Tour_-_Singapore_-_Mean_%28night_1%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Taylor_Swift_-_RED_Tour_-_Singapore_-_Mean_%28night_1%29.jpg/1280px-Taylor_Swift_-_RED_Tour_-_Singapore_-_Mean_%28night_1%29.jpg',
             credit: 'Weslam123 / Wikimedia Commons (CC BY-SA 4.0)',
             focalPoint: '42% 12%',
           },
@@ -1178,7 +1178,7 @@ export default {
           // Photo pass 2026-07-19 (Tier 3): re-challenged — real photos of
           // the two artists who beat Red in each category this item names.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Daft_Punk_in_2013_2-_centered.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Daft_Punk_in_2013_2-_centered.jpg/1280px-Daft_Punk_in_2013_2-_centered.jpg',
             focalPoint: '50% 26%',
             credit: 'Sony Music Entertainment, Wikimedia Commons (CC BY 4.0)',
             caption: 'Daft Punk, whose Random Access Memories won Album of the Year over Red that night.',
@@ -2860,7 +2860,7 @@ export default {
             focalPoint: '62% 30%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Taylor_Swift_-_Red_Tour_-_Tacoma_Dome_-_Begin_Again_on_B-stage.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Taylor_Swift_-_Red_Tour_-_Tacoma_Dome_-_Begin_Again_on_B-stage.jpg/1280px-Taylor_Swift_-_Red_Tour_-_Tacoma_Dome_-_Begin_Again_on_B-stage.jpg',
             credit: 'Selbe Lynn / Wikimedia Commons (CC BY-SA 2.0)',
             caption: 'Performing "Begin Again" alone on the B-stage riser during the Red Tour at Tacoma Dome.',
             kind: 'primary',
@@ -2963,7 +2963,7 @@ export default {
         // on a stool). Wikimedia Commons, curl HTTP 200 image/jpeg.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Taylor_Swift_-_Red_Tour_-_Tacoma_Dome_-_Begin_Again_on_B-stage.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Taylor_Swift_-_Red_Tour_-_Tacoma_Dome_-_Begin_Again_on_B-stage.jpg/1280px-Taylor_Swift_-_Red_Tour_-_Tacoma_Dome_-_Begin_Again_on_B-stage.jpg',
             focalPoint: '50% 48%',
             credit: 'Selbe Lynn / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'Taylor plays "Begin Again" acoustic atop the Red Tour’s B-stage tower.',
