@@ -31,6 +31,13 @@ export const PENDING_LINKS = [
   { url: 'https://apps.apple.com/app/id6807657306', reason: 'iOS app not yet publicly listed (pre-launch); remove after store release' },
 ];
 const PENDING_URLS = new Set(PENDING_LINKS.map((p) => p.url));
+// Base-path constants that code appends a file name to: a GET on the bare prefix
+// 404s by design, so the prefix is not a page a visitor follows. Every entry
+// needs a `reason`.
+export const BASE_PREFIX_URLS = [
+  { url: 'https://media.githubusercontent.com/media/JW-Incorporated/swift2/main/apps/web/public', reason: 'PHOTO_MEDIA_BASE_URL in apps/web/next.config.mjs; photo file paths are appended' },
+];
+const BASE_PREFIXES = new Set(BASE_PREFIX_URLS.map((p) => p.url));
 const NON_LINK_URL =/\/api\/|\/oembed\b|\/rss\/articles\/|\/feed(?:s)?\/|[?&]$|=$|\/(?:ID|XXXXXXXXXXX)$|\$\{|\{|…|\.\.\./;
 const SCAN_ROOTS = { app: ['apps/web', 'apps/mobile', 'apps/worker', 'packages'] };
 const SKIP_DIRS = new Set(['node_modules', '.git', '.next', '.expo', 'dist', 'build', 'public', 'fixtures', 'generated']);
@@ -71,7 +78,7 @@ export function extractUrls(text) {
 export function isProbeable(url) {
   let parsed;
   try { parsed = new URL(url); } catch { return false; }
-  if (RESERVED_HOST.test(parsed.hostname) || PENDING_URLS.has(url)) return false;
+  if (RESERVED_HOST.test(parsed.hostname) || PENDING_URLS.has(url) || BASE_PREFIXES.has(url)) return false;
   if (!/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(parsed.hostname)) return false;
   if (IMG_EXT.test(url) || IMG_HOST.test(parsed.hostname) || IMG_PATH.test(parsed.pathname)) return false;
   if (NON_LINK_HOST.test(parsed.hostname) || NON_LINK_URL.test(url)) return false;

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { ExternalLink, ShoppingBag } from 'lucide-react';
 import { useHost } from '../../host/context';
 import type { Product } from '@swift2/experience';
@@ -36,7 +36,7 @@ export function ShopTheLook({
         <ShoppingBag className="h-4 w-4" />
         Shop the look
       </div>
-      {products.some((product) => renderer.isAmazonMoment(product, context)) && (
+      {products.some((product) => product.inStock !== false && renderer.isAmazonMoment(product, context)) && (
         <p className="mt-3 text-[10px] leading-relaxed text-[color:var(--era-ink-soft)] opacity-80">
           {AMAZON_DISCLOSURE}
         </p>
@@ -45,6 +45,48 @@ export function ShopTheLook({
         {products.map((p, i) => {
           const soldOut = p.inStock === false;
           const shopLink = renderMomentShopLink(p, context, renderer);
+          const row: ReactNode = (
+            <>
+              <span className="min-w-0">
+                <span className="block text-xs uppercase tracking-[0.12em] text-[color:var(--era-ink-soft)]">
+                  {p.brand}
+                </span>
+                <span className="mt-0.5 block text-[15px] leading-snug text-[color:var(--era-ink)] underline-offset-2 group-hover:underline">
+                  {p.item}
+                </span>
+                {soldOut && (
+                  <span
+                    className="mt-1 inline-block rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[color:var(--era-ink-soft)]"
+                    style={{ borderColor: 'var(--era-line)' }}
+                  >
+                    Sold out
+                  </span>
+                )}
+                {/* Never let a close match pass as the literal piece she
+                    wore (2026-07-20, docs/decisions.md) — same "Sold out"
+                    pill treatment, era-accent color so it doesn't read as
+                    a warning. */}
+                {p.isAlternative && (
+                  <span
+                    className="mt-1 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[color:var(--era-accent)]"
+                    style={{ borderColor: 'var(--era-accent)' }}
+                    title={p.altNote}
+                  >
+                    Similar style
+                  </span>
+                )}
+                {p.isAlternative && p.altNote && (
+                  <span className="mt-1 block max-w-[26rem] text-xs leading-snug text-[color:var(--era-ink-soft)]">
+                    {p.altNote}
+                  </span>
+                )}
+              </span>
+              <span className="flex shrink-0 items-center gap-1.5 text-sm text-[color:var(--era-ink-soft)]">
+                {p.price}
+                {!soldOut && <ExternalLink className="h-3.5 w-3.5" />}
+              </span>
+            </>
+          );
           return (
             // border-t on the li itself (not divide-y on the ul): the era-line
             // color must sit on the element that owns the border, since
@@ -54,59 +96,28 @@ export function ShopTheLook({
               className={`border-t first:border-t-0${soldOut ? ' opacity-50' : ''}`}
               style={{ borderColor: 'var(--era-line)' }}
             >
-              <a
-                href={shopLink.href}
-                target="_blank"
-                rel="nofollow sponsored noopener noreferrer"
-                className="group flex items-center justify-between gap-3 py-3"
-                aria-label={`Shop ${p.brand} ${p.item}${soldOut ? ' (sold out)' : ''}${p.isAlternative ? ' (similar style, not the exact piece)' : ''} at ${p.retailer}`}
-              >
-                <span className="min-w-0">
-                  <span className="block text-xs uppercase tracking-[0.12em] text-[color:var(--era-ink-soft)]">
-                    {p.brand}
-                  </span>
-                  <span className="mt-0.5 block text-[15px] leading-snug text-[color:var(--era-ink)] underline-offset-2 group-hover:underline">
-                    {p.item}
-                  </span>
-                  {soldOut && (
-                    <span
-                      className="mt-1 inline-block rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[color:var(--era-ink-soft)]"
-                      style={{ borderColor: 'var(--era-line)' }}
-                    >
-                      Sold out
-                    </span>
-                  )}
-                  {/* Never let a close match pass as the literal piece she
-                      wore (2026-07-20, docs/decisions.md) — same "Sold out"
-                      pill treatment, era-accent color so it doesn't read as
-                      a warning. */}
-                  {p.isAlternative && (
-                    <span
-                      className="mt-1 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[color:var(--era-accent)]"
-                      style={{ borderColor: 'var(--era-accent)' }}
-                      title={p.altNote}
-                    >
-                      Similar style
-                    </span>
-                  )}
-                  {p.isAlternative && p.altNote && (
-                    <span className="mt-1 block max-w-[26rem] text-xs leading-snug text-[color:var(--era-ink-soft)]">
-                      {p.altNote}
-                    </span>
-                  )}
-                </span>
-                <span className="flex shrink-0 items-center gap-1.5 text-sm text-[color:var(--era-ink-soft)]">
-                  {p.price}
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </span>
-              </a>
+              {soldOut ? (
+                <div className="group flex items-center justify-between gap-3 py-3">
+                  {row}
+                </div>
+              ) : (
+                <a
+                  href={shopLink.href}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
+                  className="group flex items-center justify-between gap-3 py-3"
+                  aria-label={`Shop ${p.brand} ${p.item}${p.isAlternative ? ' (similar style, not the exact piece)' : ''} at ${p.retailer}`}
+                >
+                  {row}
+                </a>
+              )}
             </li>
           );
         })}
       </ul>
       {/* Renders only once buildShopUrl actually returns affiliate links —
           wiring it now is what makes the affiliate flip a shop.ts-only change. */}
-      {products.some((product) => renderMomentShopLink(product, context, renderer).isAffiliate) && (
+      {products.some((product) => product.inStock !== false && renderMomentShopLink(product, context, renderer).isAffiliate) && (
         <p className="mt-3 text-[10px] leading-relaxed text-[color:var(--era-ink-soft)] opacity-80">
           {SHOP_DISCLOSURE}
         </p>

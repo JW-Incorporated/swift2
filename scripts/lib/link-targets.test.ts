@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { PENDING_LINKS, SOLD_OUT_DELISTED, classifyDelisted, enumerateTargets, extractUrls, isProbeable, stripComments } from './link-targets.mjs';
+import { BASE_PREFIX_URLS, PENDING_LINKS, SOLD_OUT_DELISTED, classifyDelisted, enumerateTargets, extractUrls, isProbeable, stripComments } from './link-targets.mjs';
 
 describe('extractUrls', () => {
   it('keeps an apostrophe inside a double-quoted URL', () => {
@@ -149,5 +149,16 @@ describe('sold-out delisted classification', () => {
     expect(out.map((r) => r.verdict)).toEqual([SOLD_OUT_DELISTED, SOLD_OUT_DELISTED, 'dead', 'ok', 'blocked']);
     expect(out[0]).toMatchObject({ probeVerdict: 'dead' });
     expect(out[2]).not.toHaveProperty('probeVerdict');
+  });
+});
+
+describe('base-prefix exclusions', () => {
+  it('never probes a bare base prefix, but still probes a page under it', () => {
+    for (const { url, reason } of BASE_PREFIX_URLS) {
+      expect(reason).toBeTruthy();
+      expect(isProbeable(url)).toBe(false);
+      expect(isProbeable(`${url}/page`)).toBe(true);
+    }
+    expect(isProbeable('https://media.githubusercontent.com/media/other/repo/main/page')).toBe(true);
   });
 });
