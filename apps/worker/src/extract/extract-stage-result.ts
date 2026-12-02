@@ -10,6 +10,9 @@ export interface ExtractStageResult {
   abandonedTheories: number;
   countdownsResolved: number;
   dedupeMerged: number;
+  /** Merges whose target was held before the merge; mergeReleased counts those that ended visible. */
+  mergedIntoHeld: number;
+  mergeReleased: number;
   dedupeDiscarded: number;
   dedupeHeld: number;
   attachedToVideo: number;
@@ -68,6 +71,8 @@ export function emptyResult(): ExtractStageResult {
     abandonedTheories: 0,
     countdownsResolved: 0,
     dedupeMerged: 0,
+    mergedIntoHeld: 0,
+    mergeReleased: 0,
     dedupeDiscarded: 0,
     dedupeHeld: 0,
     attachedToVideo: 0,

@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { mergeNewFactsIntoOriginal } from './write-knowledge';
+import { mergeMayClearHold, mergeNewFactsIntoOriginal } from './write-knowledge';
 
 type Row = Record<string, unknown>;
 
@@ -66,7 +66,7 @@ describe('mergeNewFactsIntoOriginal keeps a hold the quality gate did not set', 
       const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
       const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(null), PASSING_MERGE);
 
-      expect(result).toEqual({ redlineOk: false, holdReason: reason });
+      expect(result).toEqual({ redlineOk: false, holdReason: reason, targetWasHeld: true });
       expect(row).toMatchObject({
         redline_ok: false,
         quality_hold_reason: reason,
@@ -87,7 +87,7 @@ describe('mergeNewFactsIntoOriginal keeps a hold the quality gate did not set', 
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(null), PASSING_MERGE);
 
-    expect(result).toEqual({ redlineOk: false });
+    expect(result).toEqual({ redlineOk: false, targetWasHeld: true });
     expect(row).toMatchObject({ redline_ok: false, quality_hold_reason: null, image_url: IMAGE });
     expect(log.mock.calls.map((call) => String(call[0]))).toEqual([
       'news-worker: dedupe: merge_kept_hold item=item-orig hold=none',
@@ -100,7 +100,7 @@ describe('mergeNewFactsIntoOriginal may cure a hold the quality gate set', () =>
     const row = heldRow('missing_image');
     const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(null), PASSING_MERGE);
 
-    expect(result).toEqual({ redlineOk: true });
+    expect(result).toEqual({ redlineOk: true, targetWasHeld: true, released: true });
     expect(row).toMatchObject({ redline_ok: true, quality_hold_reason: null, image_url: IMAGE });
   });
 
@@ -108,8 +108,80 @@ describe('mergeNewFactsIntoOriginal may cure a hold the quality gate set', () =>
     const row = heldRow('writing_quality');
     const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(IMAGE), PASSING_MERGE);
 
-    expect(result).toEqual({ redlineOk: true });
+    expect(result).toEqual({ redlineOk: true, targetWasHeld: true, released: true });
     expect(row).toMatchObject({ redline_ok: true, quality_hold_reason: null, summary: MERGED_SUMMARY });
+  });
+});
+
+describe('mergeNewFactsIntoOriginal and a writing-judge hold', () => {
+  const JUDGED = { ...PASSING_MERGE, writingScore: 16 };
+
+  it('releases writing_quality:grounding when the merge writes a rewrite the judge passed', async () => {
+    const row = heldRow('writing_quality:grounding');
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(IMAGE), JUDGED);
+
+    expect(result).toEqual({ redlineOk: true, targetWasHeld: true, released: true });
+    expect(row).toMatchObject({ redline_ok: true, quality_hold_reason: null, summary: MERGED_SUMMARY });
+    expect(log.mock.calls.map((call) => String(call[0]))).toEqual([
+      'news-worker: dedupe: merge_released item=item-orig from=writing_quality:grounding',
+    ]);
+  });
+
+  it('keeps it when the merge has no rewrite', async () => {
+    const row = heldRow('writing_quality:grounding');
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(IMAGE), {
+      duplicateSources: JUDGED.duplicateSources, duplicateImageUrl: IMAGE, writingScore: 16,
+    });
+
+    expect(result).toEqual({ redlineOk: false, holdReason: 'writing_quality:grounding', targetWasHeld: true });
+    expect(row).toMatchObject({ redline_ok: false, quality_hold_reason: 'writing_quality:grounding' });
+  });
+
+  it('keeps it when the rewrite was not judged (the rewrite held, or a legacy merge)', async () => {
+    const row = heldRow('writing_quality:grounding');
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(IMAGE), PASSING_MERGE);
+
+    expect(result).toEqual({ redlineOk: false, holdReason: 'writing_quality:grounding', targetWasHeld: true });
+  });
+
+  it('keeps it when the judged rewrite fails the quality gate and the original text stays', async () => {
+    const row = heldRow('writing_quality:grounding');
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(IMAGE), {
+      ...JUDGED, mergedSummary: 'Short.', mergedDetail: 'Too thin.',
+    });
+
+    expect(result).toEqual({ redlineOk: false, holdReason: 'writing_quality:grounding', targetWasHeld: true });
+    expect(row).toMatchObject({ redline_ok: false, summary: SUMMARY });
+  });
+
+  it('keeps a not_notable:judge hold even with a judged rewrite', async () => {
+    const row = heldRow('not_notable:judge');
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(IMAGE), JUDGED);
+
+    expect(result).toEqual({ redlineOk: false, holdReason: 'not_notable:judge', targetWasHeld: true });
+  });
+
+  it('never releases a retracted target', async () => {
+    const row = { ...heldRow('writing_quality:grounding'), retracted_at: '2026-10-15T00:00:00Z' };
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(IMAGE), JUDGED);
+
+    expect(result).toEqual({ redlineOk: true, targetWasHeld: true });
+    expect(row).toMatchObject({ redline_ok: false, quality_hold_reason: 'writing_quality:grounding' });
+    expect(log).not.toHaveBeenCalled();
+  });
+
+  it('mergeMayClearHold decides by reason and judged rewrite', () => {
+    expect(mergeMayClearHold('missing_image', false)).toBe(true);
+    expect(mergeMayClearHold('writing_quality:grounding', false)).toBe(false);
+    expect(mergeMayClearHold('writing_quality:grounding', true)).toBe(true);
+    expect(mergeMayClearHold('not_notable:judge', true)).toBe(false);
+    expect(mergeMayClearHold(null, true)).toBe(false);
   });
 });
 
