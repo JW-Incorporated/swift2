@@ -81,7 +81,6 @@ export async function runIngestStage(
     : (sources ?? []);
   const adapterFor = options.adapterFor ?? getAdapter;
   let failedFetches = 0;
-  let flakyFetches = 0;
   for (const source of selected) {
     const adapter = adapterFor(source.source_type);
     if (!adapter) {
@@ -140,8 +139,7 @@ export async function runIngestStage(
           console.warn(`news-worker: could not record failure count for "${source.name}": ${counterError.message}`);
         }
       }
-      if (knownFlaky) flakyFetches++;
-      else failedFetches++;
+      failedFetches++;
       continue;
     }
     try {
@@ -186,14 +184,11 @@ export async function runIngestStage(
       result.errors.push(`ingest failed for "${source.name}": ${(stageError as Error).message}`);
     }
   }
-  // A YouTube feed outage fails every YouTube source at once (knownFlaky above). Those sit out of the
-  // majority rule on both sides, so an outage nobody can act on never tips the count.
-  const counted = selected.length - flakyFetches;
-  if (counted > 0 && failedFetches * 2 > counted) {
-    if (failedFetches === counted) {
-      result.errors.push(`all ${counted} source(s) failed to fetch this run`);
+  if (selected.length > 0 && failedFetches * 2 > selected.length) {
+    if (failedFetches === selected.length) {
+      result.errors.push(`all ${selected.length} source(s) failed to fetch this run`);
     } else {
-      result.errors.push(`${failedFetches} of ${counted} source(s) failed to fetch this run (${Math.round((failedFetches / counted) * 100)}%)`);
+      result.errors.push(`${failedFetches} of ${selected.length} source(s) failed to fetch this run (${Math.round((failedFetches / selected.length) * 100)}%)`);
     }
   }
   return selected.map((source) => source.id);

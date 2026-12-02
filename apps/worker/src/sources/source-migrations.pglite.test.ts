@@ -121,15 +121,6 @@ describe('video-first slice 6: YouTube channel sources', () => {
     }
   });
 
-  it('starts each row inside the 48h no-success window', async () => {
-    await migrate();
-    const { rows } = await db.query<{ fresh: boolean }>(
-      `select bool_and(last_polled_at > now() - interval '1 hour') as fresh
-       from public.news_source where config ? 'channelId'`,
-    );
-    expect(rows[0]?.fresh).toBe(true);
-  });
-
   it('inserts nothing on a re-run and keeps an operator edit', async () => {
     await migrate();
     await db.exec(`

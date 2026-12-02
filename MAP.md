@@ -526,7 +526,7 @@ device-identity schema — `platform='web'` devices reuse the entire Phase
 | `apps/worker/src/sources/source-migrations.pglite.test.ts` | PGlite run of the `news_source` data migrations, twice: end state and that operator edits survive a re-run |
 | `supabase/migrations/20261202010000_news_sources_video_channels.sql` | Video-first slice 6: eleven allowlisted talk-show and awards YouTube channels as `established`, title-filtered, normal-cycle sources; keyed on channel id, insert-only |
 | `apps/worker/src/sources/curated-videos.ts`, `packages/shared/src/youtube-video-ids.mjs` (+ `.d.mts`, subpath `@swift2/shared/youtube-video-ids`) | Ingest never stores a YouTube video the curated seed already cites; the id matcher is the one appearance discovery uses (`scripts/appearance-discovery/lib/dedupe.mjs` re-exports it) |
-| `apps/worker/src/pipeline/ingest-video-sources.test.ts`, `apps/worker/src/extract/run-extract-stage-video-source.test.ts` | Slice 6 end to end: title-only ingest, curated and repeat uploads dropped, a channel upload published with embed and poster, the tier-2 cap still applies, a YouTube outage cannot tip the majority rule |
+| `apps/worker/src/pipeline/ingest-video-sources.test.ts`, `apps/worker/src/extract/run-extract-stage-video-source.test.ts` | Slice 6 end to end: title-only ingest, curated and repeat uploads dropped, a channel upload published with embed and poster, the tier-2 cap still applies, the majority-failure rule is unchanged by the new source mix |
 
 
 

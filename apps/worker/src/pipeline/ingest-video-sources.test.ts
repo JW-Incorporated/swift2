@@ -1,6 +1,6 @@
 // Video-first slice 6: the allowlisted YouTube channels as worker sources.
 // Ingest keeps only Taylor-titled uploads, never one the curated seed already
-// carries, and a YouTube feed outage across all of them cannot fail the run.
+// carries, and the majority-failure rule is unchanged by the new source mix.
 import { readFileSync } from 'node:fs';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { describe, expect, it } from 'vitest';
@@ -174,24 +174,18 @@ describe('a YouTube feed outage across every channel source', () => {
     },
   });
 
-  it('plus two unrelated misses stays a set of warnings', async () => {
-    const result = fresh();
+  it('is not a majority while every other source succeeds, and all sources failing still is', async () => {
+    const outage = fresh();
     await runIngestStage(
       fakeDb(sources),
-      { adapterFor: failing((id) => id.startsWith('yt-') || id === 'rss-0' || id === 'rss-1') },
-      result,
+      { adapterFor: failing((id) => id.startsWith('yt-')) },
+      outage,
     );
-    expect(result.errors).toEqual([]);
-    expect(result.warnings).toHaveLength(14);
-  });
+    expect(outage.errors).toEqual([]);
+    expect(outage.warnings).toHaveLength(12);
 
-  it('does not hide a majority of the other sources failing', async () => {
-    const result = fresh();
-    await runIngestStage(
-      fakeDb(sources),
-      { adapterFor: failing((id) => id.startsWith('yt-') || Number(id.slice(4)) < 8) },
-      result,
-    );
-    expect(result.errors.join()).toMatch(/8 of 14 source\(s\) failed to fetch this run/);
+    const everything = fresh();
+    await runIngestStage(fakeDb(sources), { adapterFor: failing(() => true) }, everything);
+    expect(everything.errors).toContain('all 26 source(s) failed to fetch this run');
   });
 });

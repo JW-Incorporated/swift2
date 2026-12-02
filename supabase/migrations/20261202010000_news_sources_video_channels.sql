@@ -14,14 +14,10 @@
 -- Swift in the TITLE; these channels cover many people, and their descriptions
 -- list every segment of an episode.
 --
--- last_polled_at starts at now(): a brand-new row otherwise counts as "no
--- success in >48h" on its very first miss, and YouTube's feed server refuses
--- runner IPs for hours at a stretch (docs/decisions.md 2026-11-10).
---
 -- scripts/migrate.mjs re-applies this file on every run: a row is inserted only
 -- when neither its name nor its channel id exists, so an operator's later
 -- edits (disable, re-tier, rename) are never reset.
-insert into public.news_source (name, source_type, tier, config, is_enabled, last_polled_at)
+insert into public.news_source (name, source_type, tier, config, is_enabled)
 select
   v.name,
   'rss',
@@ -32,8 +28,7 @@ select
     'requiredMention', 'Taylor Swift',
     'mentionScope', 'title'
   ),
-  true,
-  now()
+  true
 from (values
   ('GRAMMYs — YouTube channel', 'UCq4isO8ZYOZfmvGJ-_1UdIA'),
   ('MTV — YouTube channel', 'UCxAICW_LdkfFYwTqTHHE0vg'),
