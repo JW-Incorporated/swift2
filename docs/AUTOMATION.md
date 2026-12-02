@@ -127,6 +127,8 @@ still firing daily — see [the review](automation/review-2026-08-31.md#rec-5).
 |---|---|---|---|---|
 | [`tree-mail.yml`](../.github/workflows/tree-mail.yml) | PR opened + dispatch | no | emails Tree's weekly plan; digest job applies `founder-mailed` | header — **but see [REC-5](automation/review-2026-08-31.md#rec-5), the header is stale** |
 
+| [`marjorie-status.yml`](../.github/workflows/marjorie-status.yml) | hourly `:07`, push to main touching HUMAN-ACTIONS.md/`social/**`, dispatch (`health_force`), owner comment | no | rewrites the pinned `status-page` issue body; its first section is the pipeline-health verdict (`scripts/ops/pipeline-health.mjs`, cached in the body, recomputed every 6h while green and every run while not) | [`ops/status-page.md`](ops/status-page.md) |
+
 Standing constraint (Joey, 2026-08-23): **at most 1–2 founder-facing report
 emails total** — the morning brief and Tree's weekly report. A new one must
 displace one of those, not add a third.
