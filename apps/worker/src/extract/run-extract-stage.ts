@@ -12,6 +12,7 @@ import {
 } from './extract-stage-data';
 import { emptyResult, recordDiscard, recordV2Hold, type ExtractStageResult } from './extract-stage-result';
 import { finishExtractStage } from './extract-stage-finish';
+import { logExtractOutcome } from './hold-log';
 import { extractWithLLM } from './haiku-client';
 import { resolveImageUrl, youtubeThumbnail } from './image-resolve';
 import { resolveYouTubeEmbed } from './youtube-embed';
@@ -119,6 +120,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
       }
       if (extracted.kind === 'skip') {
         result.skipped += 1;
+        logExtractOutcome('skipped', extracted.skipReason ?? 'unspecified', story.id, story.canonical_title, sources);
       } else {
         const currentItem = extracted.currentItem;
         if (writerV2 && currentItem && !hasFacts(currentItem)) {
@@ -150,6 +152,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           }
           if (floorHold) {
             recordV2Hold(result, 'below_tier_floor');
+            logExtractOutcome('held', 'below_tier_floor', story.id, currentItem.headline, sources);
           } else if (decision.action === 'hold') {
             result.dedupeHeld += 1;
             errors.push(`dedupe gate held story ${story.id}: ${decision.reason}`);
@@ -262,8 +265,10 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                 sig.verdict,
               );
               if (!written.redlineOk) {
-                if (v2Write?.holdReason) recordV2Hold(result, v2Write.holdReason);
-                else result.screenedOut += 1;
+                if (v2Write?.holdReason) {
+                  recordV2Hold(result, v2Write.holdReason);
+                  logExtractOutcome('held', v2Write.holdReason, story.id, toWrite.headline, sources);
+                } else result.screenedOut += 1;
               }
               else {
                 result.extracted += 1;
