@@ -3,8 +3,9 @@
 // social-draft-judge.yml) may run on, and which open Tree drafts still need it.
 //
 // WHY. Since 2026-12-02 GitHub refuses to start `pull_request_target` runs on
-// this public repo (#7355: startup_failure), and that trigger was the judge's
-// only entry point. Without a judge record social-tree-approve.yml refuses a
+// this public repo (#7355: startup_failure, observed on auto-merge-content.yml
+// from 22:46 UTC; inferred for the judge, which has had no pull request event
+// since), and that trigger was the judge's only entry point. Without a judge record social-tree-approve.yml refuses a
 // draft, so nothing posts. The judge can now also start from a trusted
 // `workflow_dispatch` with a PR number; this script is the gate both entry
 // points share (`resolve`) and the sweep that finds drafts nobody judged
@@ -110,14 +111,15 @@ export function judgeRunTitle(pr) {
 
 /**
  * The judge runs that count for this PR's head: created after the head commit, not a
- * `startup_failure` (the blocked pull_request_target start, #7355), and either a dispatch titled
+ * pull_request_target `startup_failure` (the blocked start, #7355), and either a dispatch titled
  * for this PR or a pull_request_target run on this PR's head branch. Calibration runs and runs
- * for other PRs never count.
+ * for other PRs never count. A dispatched run that fails to start counts as a failed attempt,
+ * so the two-runs-per-head cap holds.
  */
 export function runsForHead(judgeRuns, { pr, headRef, committedAt }) {
   return judgeRuns.filter(
     (run) =>
-      run?.conclusion !== 'startup_failure' &&
+      !(run?.event === 'pull_request_target' && run?.conclusion === 'startup_failure') &&
       Date.parse(run?.created_at ?? '') > committedAt &&
       ((run?.event === 'workflow_dispatch' && run?.display_title === judgeRunTitle(pr)) ||
         (run?.event === 'pull_request_target' && run?.head_branch === headRef)),
@@ -196,6 +198,11 @@ export function sweep({ repo, dispatch = false, ghApi = ghApiJson, gh = runGh, l
   return result;
 }
 
+/** The `resolve` step outputs, as appended to $GITHUB_OUTPUT. */
+export function formatOutputs(r) {
+  return `ok=${r.ok}\npr=${r.pr}\nhead_ref=${r.headRef}\nhead_sha=${r.headSha}\nreason=${r.reason}\n`;
+}
+
 function arg(argv, name) {
   const i = argv.indexOf(`--${name}`);
   return i === -1 ? undefined : argv[i + 1];
@@ -211,7 +218,7 @@ async function main(argv) {
   if (mode === 'resolve') {
     const r = resolveTarget({ repo, pr: arg(argv, 'pr') ?? '', event: process.env.EVENT_NAME ?? '', actor: process.env.TRIGGERING_ACTOR ?? '' });
     if (process.env.GITHUB_OUTPUT) {
-      appendFileSync(process.env.GITHUB_OUTPUT, `ok=${r.ok}\npr=${r.pr}\nhead_ref=${r.headRef}\nhead_sha=${r.headSha}\nreason=${r.reason}\n`);
+      appendFileSync(process.env.GITHUB_OUTPUT, formatOutputs(r));
     }
     console.log(`judge-target: pr=${r.pr || '-'} ok=${r.ok} reason=${r.reason}${r.ok ? ` head_ref=${r.headRef} head_sha=${r.headSha}` : ''}`);
     if (r.error) console.error(`::error::judge-target: ${r.detail}`);

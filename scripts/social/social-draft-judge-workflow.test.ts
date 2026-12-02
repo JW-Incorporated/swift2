@@ -112,6 +112,14 @@ describe('social-draft-judge.yml entry points', () => {
     expect(judge).toContain('HEAD_REF: ${{ needs.resolve.outputs.head_ref }}');
     expect(judge).toContain('pr: ${{ needs.resolve.outputs.pr }}');
   });
+  it('judge fails, after the machinery skip, when the fetched head is not the head resolve checked', () => {
+    const judge = job('judge');
+    expect(judge).toContain('RESOLVED_SHA: ${{ needs.resolve.outputs.head_sha }}');
+    const pin = at('if [ "$HEAD_SHA" != "$RESOLVED_SHA" ]; then');
+    expect(at('echo "count=0" >> "$GITHUB_OUTPUT"')).toBeLessThan(pin);
+    expect(pin).toBeLessThan(at('git worktree add --detach "$RUNNER_TEMP/pr"'));
+    expect(wf.slice(pin, wf.indexOf('fi', pin))).toMatch(/::error::[\s\S]*exit 1/);
+  });
   it('no event-payload PR fields remain in judge or rescue', () => {
     for (const name of ['judge', 'rescue']) {
       expect(job(name)).not.toContain('github.event.pull_request');

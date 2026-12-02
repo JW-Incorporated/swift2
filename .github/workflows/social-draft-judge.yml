@@ -13,17 +13,22 @@
 # Two entry points, one gate (#7355). `pull_request_target` on a tree/draft PR,
 # and `workflow_dispatch` on main with input `pr` (sent by social-judge-sweep.yml
 # on the 5-minute clock, or by the owner), because GitHub stopped starting
-# pull_request_target runs on this public repo on 2026-12-02. The `resolve` job
+# pull_request_target runs on this public repo on 2026-12-02 (observed on
+# auto-merge-content.yml from 22:46 UTC; inferred for this workflow, which has
+# had no pull request event since). The `resolve` job
 # (scripts/social/judge-target.mjs, no secrets) decides for both: PR open, base
 # main, same-repo head, tree/draft/* ref, PR author in TREE_PR_AUTHORS, every
 # commit author in TREE_COMMIT_AUTHORS, and for a dispatch a triggering actor
 # of sffan15-sys or github-actions[bot]. `judge` runs only on its ok and takes
-# the PR number and head ref from it. A draft is judged once with both paths
-# live: the sweep skips a PR whose head is already judged, or that has a judge
-# run for this PR newer than its head commit (a dispatch named
-# "social-draft-judge pr=<N>" by run-name, or a pull_request_target run on its
-# head branch; startup_failure runs do not count) that is still running or
-# succeeded. One failed run gets one retry, never more than two runs per head.
+# the PR number, head ref and head sha from it; a head that moved after
+# `resolve` checked it fails the run (one attempt) instead of being judged. A
+# draft is judged once with both paths live: the sweep skips a PR whose head is
+# already judged, or that has a judge run for this PR newer than its head
+# commit (a dispatch named "social-draft-judge pr=<N>" by run-name, or a
+# pull_request_target run on its head branch; a pull_request_target
+# startup_failure does not count, a dispatch that fails to start does) that is
+# still running or succeeded. One failed run gets one retry, never more than
+# two runs per head.
 # The per-PR concurrency group serialises the two paths, and a second run finds
 # the first run's judge commit at the head and skips (below).
 #
@@ -140,6 +145,7 @@ jobs:
       REPO: ${{ github.repository }}
       PR: ${{ needs.resolve.outputs.pr }}
       HEAD_REF: ${{ needs.resolve.outputs.head_ref }}
+      RESOLVED_SHA: ${{ needs.resolve.outputs.head_sha }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -183,6 +189,11 @@ jobs:
             echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."
             echo "count=0" >> "$GITHUB_OUTPUT"
             exit 0
+          fi
+          # Judge only the head `resolve` checked (commit authors included); a moved head is the next sweep's.
+          if [ "$HEAD_SHA" != "$RESOLVED_SHA" ]; then
+            echo "::error::PR head moved after resolve checked it ($RESOLVED_SHA -> $HEAD_SHA); not judging an unchecked head" >&2
+            exit 1
           fi
           git worktree add --detach "$RUNNER_TEMP/pr" "$HEAD_SHA"
           : > "$RUNNER_TEMP/files.txt"

@@ -1,12 +1,14 @@
 // judge-target: the gate both social-draft-judge.yml entry points share, and the sweep that
 // dispatches the judge for drafts nobody judged (#7355). The API is a fake; nothing here
 // reaches GitHub.
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../lib/generated-content.mjs';
 import { bodyHash } from './lib/judge-rubric.mjs';
-import { MACHINERY_EMAIL, MACHINERY_SUBJECT_RE, decidePr, isMachineryCommit, resolveTarget, sweep } from './judge-target.mjs';
+import { MACHINERY_EMAIL, MACHINERY_SUBJECT_RE, decidePr, formatOutputs, isMachineryCommit, resolveTarget, sweep } from './judge-target.mjs';
 
 const REPO = 'o/r';
 const SHA = 'a'.repeat(40);
@@ -107,6 +109,8 @@ describe('sweep', () => {
     ['two runs for this PR', [dispatchRun({ conclusion: 'failure' }), dispatchRun({ conclusion: 'timed_out' })], 'skip', 'judge-attempts-spent'],
     ['one successful run for this PR', [dispatchRun()], 'skip', 'judge-ran-after-head'],
     ['a successful pull_request_target run on the head branch', [prtRun()], 'skip', 'judge-ran-after-head'],
+    ['one dispatch run for this PR that failed to start (the retry)', [dispatchRun({ conclusion: 'startup_failure' })], 'needs-judge'],
+    ['two dispatch runs for this PR that failed to start', [dispatchRun({ conclusion: 'startup_failure' }), dispatchRun({ conclusion: 'startup_failure' })], 'skip', 'judge-attempts-spent'],
   ];
   for (const [name, runs, decision, reason] of runCases) {
     it(`run history: ${name} -> ${reason ?? decision}`, () => {
@@ -154,6 +158,28 @@ describe('sweep', () => {
     const { logs, res } = run({ [`repos/${REPO}/pulls?state=open&per_page=100&page=1`]: [] }, true);
     expect(logs).toEqual(['judge-target: no open Tree draft PRs']);
     expect(res.errors).toBe(0);
+  });
+});
+
+describe('resolve step outputs ($GITHUB_OUTPUT)', () => {
+  const keys = (s: string) => s.trimEnd().split('\n').map((l) => l.slice(0, l.indexOf('=')));
+  it('ok: exactly the five keys with the resolved values', () => {
+    const out = formatOutputs(resolve(world()));
+    expect(keys(out)).toEqual(['ok', 'pr', 'head_ref', 'head_sha', 'reason']);
+    expect(out).toBe(`ok=true\npr=12\nhead_ref=tree/draft/day-12\nhead_sha=${SHA}\nreason=eligible\n`);
+  });
+  it('not ok: the same five keys, head_ref and head_sha empty', () => {
+    const out = formatOutputs(resolve(world({ view: { state: 'closed' } })));
+    expect(out).toBe('ok=false\npr=12\nhead_ref=\nhead_sha=\nreason=not-open\n');
+  });
+  it('the CLI appends exactly those lines to $GITHUB_OUTPUT (no API needed for a bad number)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'judge-target-'));
+    const file = join(dir, 'out.txt');
+    writeFileSync(file, '');
+    const env = { ...process.env, GITHUB_OUTPUT: file, EVENT_NAME: '', TRIGGERING_ACTOR: '' };
+    execFileSync(process.execPath, [join(ROOT, 'scripts', 'social', 'judge-target.mjs'), 'resolve', '--pr', '12; rm', '--repo', 'o/r'], { env, stdio: 'pipe' });
+    expect(readFileSync(file, 'utf8')).toBe('ok=false\npr=\nhead_ref=\nhead_sha=\nreason=bad-pr-number\n');
+    rmSync(dir, { recursive: true, force: true });
   });
 });
 
