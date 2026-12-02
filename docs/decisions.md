@@ -7,6 +7,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — Social photo alt text must describe the picture; `validate:social` fails a title in its place
+
+**Decision (Claude, reversible):** (1) A library photo's `alt` (`social/photo-library.json`) is what Instagram, X and Facebook read aloud, and a draft must copy it exactly, so `validate:social` now fails any shippable entry whose alt is a title rather than a description: the source file's name, a counter ending, under 40 characters, an importer placeholder round a headline / Reddit post title / file title / site item title, a pasted multi-line or 200-character-cut page description, or one caption shared by different photographs (`scripts/social/lib/alt-text-quality.mjs`). (2) The shrink-only `TITLE_ALT_LEGACY` list (`lib/alt-text-ratchet.mjs`) holds what is left: one photo bound by a queued, approved item. (3) `concert-photo-sourcing.yml` drops such candidates before its 300 cap and warns with the count, so its bot PR stays green.
+
+**Why:** the importers never see the image, so 298 of 425 shippable photos carried a title as alt and the next twelve picks would have posted `IMG_0701_edited`-style text. All but the queued one were rewritten from the real bytes on 2026-12-02.
+
+**Cost accepted:** press, Openverse and Reddit candidates carry placeholder alts by construction, so the sourcing run stops importing them (and any Wikimedia file whose page description is a title) until a description is written. 355 never-used shippable photos were in the library at that point (326 after the blocks below).
+
+**Alternatives:** let them in and keep them out of the pool until described (needs a pool change and still leaves undescribed entries piling up); have the import-time vision QC write the description (a new LLM output per photo — needs its own cost model before it ships). Either can replace (3) later without touching (1).
+
+**Not checked:** official-video stills, which the pool never offers (#7111). Making them shippable makes them fail the gate.
+
+**Blocked photos (same day, owner-directed):** a library entry may carry `blocked: "<reason>"`. A blocked photo is never offered (`isUnshippablePhotoEntry` and `selectSocialPhoto` in `scripts/social/lib/photo-library.mjs`), a draft bound to one fails `validatePhotoInventoryBinding` with the reason, and a padded variant must carry the same field (`validatePhotoLibrary`). Blocked rather than deleted because the library's ids are the sourcing run's memory of what it imported; a deleted entry would be re-imported. Deleting the field unblocks. 35 photographs (47 entries with their variants) were blocked after every shippable photo was looked at: 1 that is not Taylor Swift (a street performer), 17 second copies of another entry (7 of them of a picture already posted), and all 17 Reddit-sourced photographs, which are photo-shoot, red-carpet, paparazzi or behind-the-scenes images filed as Eras Tour fan photos (16 credited `u/unknown`). Credits were not edited. The draw pool went from 167 to 160. 16 of the 17 Reddit photographs had already been posted before this change; whether those posts stay up is the owner's call and is not decided here.
+
+---
+
 ## 2026-12-02 — Video posts on Instagram and X are allowed (reverses "no Reels/video"); v1 rules, built in four slices
 
 **Decision (Joey, in chat, 2026-12-02).** "Video on IG and X is fine." Video
