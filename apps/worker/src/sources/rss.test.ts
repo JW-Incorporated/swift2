@@ -122,6 +122,15 @@ describe('readPublisher', () => {
     });
   });
 
+  it('reads the keepArray shape the parser is configured to return', () => {
+    expect(readPublisher([{ _: 'Forbes', $: { url: 'https://www.forbes.com' } }])).toEqual({
+      publisher: 'Forbes',
+      publisherUrl: 'https://www.forbes.com',
+    });
+    expect(readPublisher(['Billboard'])).toEqual({ publisher: 'Billboard' });
+    expect(readPublisher([])).toEqual({});
+  });
+
   it('reads a bare string element (no attributes)', () => {
     expect(readPublisher('Billboard')).toEqual({ publisher: 'Billboard' });
   });
