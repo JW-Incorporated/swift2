@@ -20,6 +20,7 @@ export const BOOL_SWITCHES = new Set([
   'COMMUNITY_SCAN_ENABLED',
   'CONCERT_PHOTO_SOURCING_ENABLED',
   'REPLY_NOTIFIER_ENABLED',
+  'SOCIAL_RESCUE_ENABLED',
 ]);
 export const INT_SWITCHES = new Set(['COMMUNITY_CRAWL_BUDGET']);
 // Brakes and safety nets: agents may engage them (freezes -> true, scanning

@@ -25,7 +25,9 @@
 # passes are named in a single PR comment, and only a pass-2 clean sweep
 # dispatches approval. A second failure changes nothing about what happens
 # next: the draft is not dispatched, goes stale and is retired by
-# scripts/social/retire-stale-drafts.mjs exactly as before. The bar itself is
+# scripts/social/retire-stale-drafts.mjs exactly as before — except that the
+# `rescue` job below closes it the same day and re-runs Tree once (at most one
+# rescue per UTC day, docs/decisions.md 2026-12-02). The bar itself is
 # untouched — every score still has to reach 4, scored by the same independent
 # judge, and a rewrite that fails the deterministic body gates (platform
 # length, the voice gates, the same link set) is discarded so the original
@@ -73,6 +75,8 @@ jobs:
       (github.event.pull_request.user.login == 'claude[bot]' || github.event.pull_request.user.login == 'sffan15-sys')
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      refused: ${{ steps.verdict.outputs.refused }}
     # main-only environment (pull_request_target runs on the base ref); it holds SOCIAL_JUDGE_KEY.
     environment: social
     permissions:
@@ -239,6 +243,64 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
         run: gh workflow run social-tree-approve.yml --repo "$REPO" --ref main -f pr="$PR"
+
+      # A refusal, not a failure: every earlier step succeeded (a judge/rewrite/sign/push error or a
+      # missing token fails its step, so this step never runs) and the last judge pass that ran
+      # still left a caption below the bar. Hands the judge summaries to the `rescue` job.
+      - name: Record that the judge refused
+        id: verdict
+        if: steps.pin.outputs.count != '0' && ((steps.judge2.outcome == 'success' && steps.judge2.outputs.all_pass == 'false') || (steps.judge2.outcome == 'skipped' && steps.judge.outputs.all_pass == 'false'))
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/refusal"
+          for f in judge-summary.md judge-summary-2.md; do
+            [ -s "$RUNNER_TEMP/$f" ] && cp "$RUNNER_TEMP/$f" "$RUNNER_TEMP/refusal/$f"
+          done
+          echo "refused=true" >> "$GITHUB_OUTPUT"
+      - name: Upload the judge summaries for the rescue job
+        if: steps.verdict.outputs.refused == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: judge-refusal
+          path: ${{ runner.temp }}/refusal
+          retention-days: 1
+          if-no-files-found: ignore
+
+  # Same-day rescue (docs/decisions.md 2026-12-02): a draft the judge still refuses after its one
+  # rewrite is closed unmerged and Tree is re-dispatched once. Its own job so one concurrency group
+  # serialises every rescue and the once-per-UTC-day budget (in the script) cannot be raced. Never
+  # merges, approves or posts; SOCIAL_POSTER_PAT is the identity the approve dispatch already uses.
+  rescue:
+    needs: judge
+    if: needs.judge.outputs.refused == 'true' && vars.SOCIAL_RESCUE_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    concurrency:
+      group: social-same-day-rescue
+      cancel-in-progress: false
+    env:
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@v8
+        with:
+          name: judge-refusal
+          path: ${{ runner.temp }}/refusal
+      - name: Close the refused draft and re-dispatch Tree once
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+          FREEZE: ${{ vars.SOCIAL_FREEZE }}
+          RESCUE_ENABLED: ${{ vars.SOCIAL_RESCUE_ENABLED }}
+          SUMMARY_DIR: ${{ runner.temp }}/refusal
+        run: node scripts/social/rescue-refused-draft.mjs --pr "$PR" --repo "$REPO" --summary "$SUMMARY_DIR/judge-summary.md" --summary "$SUMMARY_DIR/judge-summary-2.md" --apply
 
   calibrate:
     if: github.event_name == 'workflow_dispatch' && inputs.calibrate_models != ''

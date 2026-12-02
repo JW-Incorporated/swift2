@@ -7,6 +7,47 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — Same-day rescue for a daily draft the judge refuses after its one rewrite
+
+**Decision (Claude, reversible):** `social-draft-judge.yml` gains a `rescue` job.
+When every judge/rewrite/sign/push step succeeded and the last judge pass still
+leaves a caption below 4, `scripts/social/rescue-refused-draft.mjs --apply`
+closes that `tree/draft/*` PR unmerged (comment `retired: judge refused after
+one rewrite (rescue <UTC date>)` plus the below-bar dimensions and judge
+reasons), deletes its branch, and dispatches `routine-tree-daily-draft.yml`
+once. `prepare-draft-inputs.mjs` then hands Tree `refusedToday[]` (read back
+from that comment, stripped and capped at 600 chars) so the redraft fixes those
+reasons.
+
+**Why.** PRs #7272 and #7291 (2026-12-02): after the one rewrite the judge still
+refused, the PR sat open and "filled", Tree did not run again until 11:00Z the
+next day, and the day's post was lost until the owner closed it by hand and
+re-dispatched.
+
+**Bounds.** Never merges, never writes `approval` or `critique.judge`, never
+touches `social/queue/**` on main, never dispatches `social-poster.yml` or
+`social-tree-approve.yml`. At most ONE rescue per UTC day (a closed unmerged
+`tree/draft/*` PR carrying today's marker from a Tree dispatcher identity; the
+job's own concurrency group serialises racing PRs). Applies only to an open,
+same-repo, `social-draft`-labelled, non-`hold` PR on `tree/draft/*` authored by a
+`TREE_PR_AUTHORS` identity whose head carries a below-bar judge record. Refuses
+under `SOCIAL_FREEZE` (read as `social-tree-approve.yml` reads it), after 21:00Z
+(a Tree run is up to 30 min, then judge and approve, before the 23:00Z beat),
+or when `scheduledAt` is not today/tomorrow. A judge that errored, timed out or
+had no token fails its own step, so it is never a refusal. A rescue draft that
+is refused too is left open exactly as before (no loop). Uses
+`SOCIAL_POSTER_PAT`, the identity of the existing approve dispatch and merge.
+
+**Cost.** At most one extra Tree run per day: an Opus agent run of up to 75 turns
+(30 min cap).
+
+**Off switch.** Repo variable `SOCIAL_RESCUE_ENABLED=false` (on unless exactly
+`false`; allowlisted in `scripts/ops/set-switch.mjs`).
+
+**Alternatives.** Re-dispatching without closing (the open PR still counts the
+beat as filled); retiring only via the 48h sweep (the status quo, loses the
+day).
+
 ## 2026-11-11 — YouTube feed fetches fall back to the uploads-playlist feed; appearance-discovery stops failing on a YouTube outage
 
 **Decision (Claude, reversible):** after a YouTube channel feed's retries end in

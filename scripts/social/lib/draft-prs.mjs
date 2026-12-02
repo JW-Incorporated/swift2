@@ -17,7 +17,7 @@ function parse(text, fallback) {
 
 const FIELDS = 'number,createdAt,headRefOid,labels,files,statusCheckRollup,state';
 
-const toDraftPr = (pr) => ({
+export const toDraftPr =(pr) => ({
   number: pr.number,
   createdAt: pr.createdAt,
   headRefOid: pr.headRefOid,
