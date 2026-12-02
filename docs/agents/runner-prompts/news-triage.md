@@ -71,7 +71,11 @@ print a proposed comment in your final response. Read `GITHUB_RUN_ID` and
 Describe the window, link each issue filed, and give concrete reasons for
 rejected candidates. `no-items` means you read the digest and none cleared
 the bar; inability to read/verify it is `blocked`, never a healthy empty
-queue. If a tool, auth or rate limit stopped you, say THAT. Do not invent a
+queue. If a tool, auth or rate limit stopped you, say THAT. A `blocked`
+receipt deliberately keeps the run RED (`check-triage-receipt.mjs` accepts
+only `filed` or `no-items` as a pass) — the digest upstream is broken and
+someone has to fix it, so never write `filed` or `no-items` to turn the run
+green. Do not invent a
 count or claim to have consumed a digest you did not read. The workflow
 independently checks this receipt; silent exits fail even if Claude returns
 success. Never merge (deliberate: this desk files issues only and opens no PR); never author Vault content.
