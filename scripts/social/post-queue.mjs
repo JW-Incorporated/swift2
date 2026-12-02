@@ -65,6 +65,14 @@
 // while the item is still recoverable), and isStaleDue (48h, step 1 above)
 // retires it to social/failed/ a day later if nothing changed.
 //
+// Video (issue #7318). An item whose one media file is a library video is
+// sent as a Reel / an X video (lib/platforms-video.mjs) only while the repo
+// variable SOCIAL_VIDEO_ENABLED is exactly "true". Switch off, it posts its
+// poster still as a photo. Switch on, a video that fails on the item's last
+// attempt posts the poster in that same attempt; the posted record carries
+// `fallback: "poster"` and `fallbackReason` either way. Retries, the attempts
+// counter, social/failed/ and the `ambiguous` rule are otherwise unchanged.
+//
 // Environment overrides (all for tests only, never set in the workflow):
 //   SOCIAL_ROOT             — repo root to read social/** from.
 //   SOCIAL_POSTER_REPORT    — file to write the markdown report to.
@@ -75,7 +83,6 @@
 //                             instead of the real 90 seconds.
 
 import { readdir, readFile, writeFile, appendFile, rm } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -99,6 +106,9 @@ import {
 } from './lib/queue.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { postToX, postToInstagram, postToFacebookPage } from './lib/platforms.mjs';
+import { postVideoToX, postVideoToInstagram } from './lib/platforms-video.mjs';
+import { asPosterItem, isVideoItem } from './lib/video-item.mjs';
+import { mediaReader } from './lib/media-file.mjs';
 import { mediaUrlsReachable } from './lib/preflight.mjs';
 import {
   OUTCOME,
@@ -175,7 +185,17 @@ function igPollOptions() {
   return options;
 }
 
-async function postOne(item) {
+/**
+ * Video kill switch (#7318), a repo variable passed in by social-poster.yml.
+ * Anything but exactly "true" means no video is sent: a video item posts its
+ * poster still as a photo instead.
+ */
+function videoEnabled() {
+  return process.env.SOCIAL_VIDEO_ENABLED === 'true';
+}
+
+/** `video: true` sends the item's library video; otherwise the image path, which refuses a video file. */
+async function postOne(item, { video = false } = {}) {
   const creds = {
     apiKey: process.env.X_API_KEY,
     apiKeySecret: process.env.X_API_KEY_SECRET,
@@ -185,9 +205,9 @@ async function postOne(item) {
   };
   const igAccessToken = process.env.IG_ACCESS_TOKEN;
 
-  if (item.platform === 'x') return postToX(item, creds, MEDIA_BASE_URL);
+  if (item.platform === 'x') return (video ? postVideoToX : postToX)(item, creds, MEDIA_BASE_URL);
   if (item.platform === 'instagram') {
-    return postToInstagram(item, { ...creds, accessToken: igAccessToken }, MEDIA_BASE_URL, igPollOptions());
+    return (video ? postVideoToInstagram : postToInstagram)(item, { ...creds, accessToken: igAccessToken }, MEDIA_BASE_URL, igPollOptions());
   }
   throw new Error(`Unknown platform "${item.platform}"`);
 }
@@ -323,13 +343,7 @@ export async function main() {
     // reaches this branch without a CURRENTLY-VALID stamp is unapproved,
     // full stop, whether it never had a key or its content changed since.
     // readMedia: a v4 tree-auto stamp signs a digest of the media BYTES, re-computed here.
-    const readMedia = (media) => {
-      try {
-        return readFileSync(path.join(root, 'apps', 'web', 'public', media));
-      } catch {
-        return null;
-      }
-    };
+    const readMedia = mediaReader(root);
     const approval = approvalStatus(entry.data, { approvers: SOCIAL_APPROVERS, key: process.env.SOCIAL_APPROVAL_KEY ?? '', readMedia });
     if (!approval.ok) {
       if (isStaleDue(entry.data, now)) {
@@ -540,8 +554,15 @@ export async function main() {
     // Graph write, no attempt spent. See lib/preflight.mjs — and
     // lib/run-report.mjs's isStuck for the 24h bound that stops this state
     // from hiding forever.
+    // A video item (#7318) is sent as its video only while the kill switch is
+    // on; otherwise, and whenever the video cannot be published, `photoItem`
+    // (the poster still, same caption) is what posts. The preflight covers
+    // exactly the files this run may send.
+    const isVideo = isVideoItem(item);
+    const sendVideo = isVideo && videoEnabled();
+    const photoItem = isVideo ? asPosterItem(item) : item;
     if (needsMediaPreflight(item)) {
-      const preflight = await mediaUrlsReachable(mediaUrlsFor(item, MEDIA_BASE_URL));
+      const preflight = await mediaUrlsReachable(mediaUrlsFor(sendVideo ? item : photoItem, MEDIA_BASE_URL));
       if (!preflight.ok) {
         const reason = `its media is not live at ${MEDIA_BASE_URL} yet — ${preflight.reason}. The platform fetches media by URL, so publishing now would fail. Waiting for the image PR to merge and deploy; no attempt spent, still queued.`;
         console.error(`social-poster: WAITING ${entry.file} — ${reason}`);
@@ -583,8 +604,31 @@ export async function main() {
     attemptsThisRun++;
 
     try {
-      const result = await postOne(item);
-      const { result: facebook, error: facebookError } = await crosspostToFacebook(item);
+      // Poster fallback (#7318). A video that fails on the item's LAST attempt
+      // posts its poster still in this same attempt, so a video problem never
+      // costs the day's post. Earlier attempts retry the video as any failure
+      // retries. An `ambiguous` failure is rethrown untouched: the video may
+      // be live, and a poster on top of it would be a double post.
+      let result = null;
+      let fallback = isVideo && !sendVideo ? { fallback: 'poster', fallbackReason: 'video-disabled' } : null;
+      if (sendVideo) {
+        try {
+          result = await postOne(item, { video: true });
+        } catch (err) {
+          if (err.ambiguous || (item.attempts ?? 0) + 1 < MAX_ATTEMPTS) throw err;
+          fallback = { fallback: 'poster', fallbackReason: sanitizeLastError(err) };
+          console.error(`social-poster: ${entry.file} video failed on its last attempt — posting its poster still instead: ${err.message ?? err}`);
+        }
+      }
+      if (!result) {
+        try {
+          result = await postOne(photoItem);
+        } catch (err) {
+          if (sendVideo) err.message = `poster fallback failed: ${err.message} — after the video failed: ${fallback.fallbackReason}`;
+          throw err;
+        }
+      }
+      const { result: facebook, error: facebookError } = await crosspostToFacebook(photoItem);
       // Approval provenance is now the `approval` object already on
       // `item` (docs/social/RULINGS-SOCIAL-2.md B1) — it rode in via the `...item`
       // spread below, written once by social-approval-poll.yml reacting to
@@ -598,6 +642,7 @@ export async function main() {
         postedAt: now.toISOString(),
         platformPostId: result.id,
         url: result.url,
+        ...(fallback ?? {}),
         ...(facebook ? { facebookPostId: facebook.id, facebookUrl: facebook.url } : {}),
       };
       await writeFile(path.join(postedDir, entry.file), JSON.stringify(posted, null, 2) + '\n');
@@ -608,6 +653,7 @@ export async function main() {
         file: entry.file,
         platform: item.platform,
         url: result.url,
+        ...(fallback ?? {}),
         ...(facebook ? { facebookUrl: facebook.url } : {}),
         ...(facebookError ? { facebookError } : {}),
       });
