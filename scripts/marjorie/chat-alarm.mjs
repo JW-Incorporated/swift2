@@ -19,12 +19,13 @@
 // `alert` is the `alert` job's one step (`ops`): apply the open/close transition
 // through upsert-alert.sh. Opens also start Marjorie's ops routine and start the
 // poll when asked. Each open action is attempted whatever happened to the others;
-// any failure fails the step. It then runs `sweepAged`, which closes a stuck-reply
-// alert once its message is older than CLAIM_WINDOW_MS (warn and continue on failure).
+// any failure fails the step. It then runs the sweep (lib/chat-alarm-sweep.mjs).
 //
-// Closers, through upsert-alert.sh close (exact title + watchdog-alert label):
-// `check` emits action=close when a stuck message is answered now, or when a
-// doorbell-dispatch-failed message has a chat run now, and that issue is open.
+// `sweep` is the closer: watchdog.yml's daily run calls it (never fails), and the
+// alert step calls it too. It closes aged stuck-reply alerts and quiet standing
+// doorbell alerts through upsert-alert.sh close. `check` also emits action=close
+// when a stuck message is answered now, but only if the alarm is raised again for
+// that same message, so it is not the closer.
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { appendFileSync, mkdtempSync, writeFileSync } from 'node:fs';
@@ -36,6 +37,7 @@ import { listRuns } from './chat-poll.mjs';
 import { readDeliveryState } from './lib/chat-delivery.mjs';
 import { BOTS, CLAIM_WINDOW_MS, CLOCK_LIVE, CLOCK_LIVE_SINCE, SNOWFLAKE, findRuns, runTitle } from './lib/chat-inbox.mjs';
 import { DISCORD_API, defaultSleep, discordRequest, snowflakeMs } from './lib/discord-bot.mjs';
+import { sweepAged } from './lib/chat-alarm-sweep.mjs';
 
 import { CLOCK_TITLE, clockBody, clockRecoveryBody, readOpenClockAlert, readVerdict } from './lib/clock-watch.mjs';
 
@@ -88,8 +90,8 @@ export function alarmBody({ stage, bot, messageId, channelId, threadId = '', mes
   if (delivery) lines.push(`- Discord now: ${delivery.ok ? delivery.state : `unreadable (${delivery.detail})`}`);
   if (runUrl) lines.push(`- raised by: ${runUrl}`);
   lines.push('', stage === 'stuck'
-    ? `Marjorie's ops routine was started to look${runs && !runs.length ? ', and bot-chat-poll was started to pick the message up' : ''}. This closes itself when a later alarm run finds the message answered, or once the message is older than the alarm's window (${Math.round(CLAIM_WINDOW_MS / 86_400_000)} days).`
-    : "Marjorie's ops routine was started to look at the doorbell (docs/ops/doorbell.md). This alert stays open while the fault lasts; her sweep closes it once the doorbell rings again, and a dispatch-failed alarm closes its own issue once a chat run exists.");
+    ? `Marjorie's ops routine was started to look${runs && !runs.length ? ', and bot-chat-poll was started to pick the message up' : ''}. Her hourly sweep closes this once the message carries ✅ or ❌, and the daily alarm sweep closes it once the message is older than ${Math.round(CLAIM_WINDOW_MS / 86_400_000)} days.`
+    : `Marjorie's ops routine was started to look at the doorbell (docs/ops/doorbell.md). This alert stays open while the fault lasts; her sweep closes it once the doorbell rings again, and the daily alarm sweep closes it when it has not been raised again for ${Math.round(CLAIM_WINDOW_MS / 86_400_000)} days.`);
   return lines.join('\n');
 }
 
@@ -123,43 +125,6 @@ function offerClose({ env, execImpl, repo, title, body }) {
   output(env, 'title', title);
   output(env, 'body', body);
   output(env, 'dispatch_poll', 'false');
-}
-
-const STUCK_TITLE = /^Chat reply stuck · (.{1,32}) · (\d{17,20})$/;
-const STUCK_BOT_NAMES = new Set(Object.values(BOTS).map((cfg) => cfg.name));
-export const AGED_OUT_BODY = "cleared: the message is outside the alarm's window; reopen by hand if it still needs a reply";
-export const SWEEP_TIMEOUT_MS = 30_000;
-export const SWEEP_MAX_CLOSES = 3;
-
-/** Closes open "Chat reply stuck" alerts whose message is older than the 👀 claim window the poll watches (CLAIM_WINDOW_MS). Never fails the run. */
-export function sweepAged({ env = process.env, execImpl = execFileSync, now = Date.now() } = {}) {
-  const repo = env.REPO || '';
-  if (!repo) return 0;
-  let titles;
-  try {
-    titles = openAlertTitles(execImpl, repo);
-  } catch (err) {
-    console.log(`::warning::chat-alarm sweep: could not list open alerts (${err.message})`);
-    return 0;
-  }
-  const aged = titles.filter((title) => {
-    const m = STUCK_TITLE.exec(title);
-    return m && STUCK_BOT_NAMES.has(m[1]) && SNOWFLAKE.test(m[2]) && now - snowflakeMs(m[2]) > CLAIM_WINDOW_MS;
-  }).slice(0, SWEEP_MAX_CLOSES);
-  if (!aged.length) return 0;
-  const file = path.join(mkdtempSync(path.join(env.RUNNER_TEMP || tmpdir(), 'chat-alarm-')), 'aged.md');
-  writeFileSync(file, `${AGED_OUT_BODY}\n`);
-  let closed = 0;
-  for (const title of aged) {
-    try {
-      execImpl('bash', ['scripts/watchdog/upsert-alert.sh', 'close', title, file], { stdio: 'ignore', timeout: SWEEP_TIMEOUT_MS, killSignal: 'SIGKILL' });
-      closed += 1;
-      console.log('sweep: closed an aged-out stuck-reply alert');
-    } catch (err) {
-      console.log(`::warning::chat-alarm sweep: could not close an aged-out alert (${err.message})`);
-    }
-  }
-  return closed;
 }
 
 export function checkClock({ env = process.env, execImpl = execFileSync, now = Date.now(), since = CLOCK_LIVE_SINCE, live = CLOCK_LIVE } = {}) {
@@ -213,12 +178,6 @@ export async function check({ env = process.env, fetchImpl = fetch, sleepImpl = 
       return 0;
     }
   }
-  if (stage === 'doorbell-dispatch-failed' && Array.isArray(runs) && runs.length > 0) {
-    console.log(`${bot} message ${messageId} has a chat run now — dispatch is healthy, no alert`);
-    output(env, 'alert', 'false');
-    offerClose({ env, execImpl, repo, title: STANDING[stage], body: `cleared: dispatch succeeded at ${new Date(now).toISOString()}` });
-    return 0;
-  }
   const title = alarmTitle(stage, bot, messageId);
   const body = alarmBody({ stage, bot, messageId, channelId, threadId, messageUrl, runs, delivery, posted, now, runUrl: env.RUN_URL || '' });
   output(env, 'alert', 'true');
@@ -268,7 +227,11 @@ export async function main(argv = process.argv.slice(2), deps = {}) {
     sweepAged(deps);
     return code;
   }
-  console.log('usage: chat-alarm.mjs check | alert (inputs from the environment; see the header)');
+  if (argv[0] === 'sweep') {
+    sweepAged(deps);
+    return 0;
+  }
+  console.log('usage: chat-alarm.mjs check | alert | sweep (inputs from the environment; see the header)');
   return 2;
 }
 

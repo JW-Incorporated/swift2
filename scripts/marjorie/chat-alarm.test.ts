@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 // @ts-expect-error — plain .mjs module, no type declarations
-import { AGED_OUT_BODY, DISPATCH_TIMEOUT_MS, NOTICE_TIMEOUT_MS, STAGES, alarmBody, alarmTitle, alert, check, sweepAged } from './chat-alarm.mjs';
+import { DISPATCH_TIMEOUT_MS, NOTICE_TIMEOUT_MS, STAGES, alarmBody, alarmTitle, alert, check } from './chat-alarm.mjs';
 // @ts-expect-error — plain .mjs module, no type declarations
 import { runTitle } from './lib/chat-inbox.mjs';
 // @ts-expect-error — plain .mjs module, no type declarations
@@ -146,21 +146,8 @@ describe('check', () => {
     expect(outputs).toEqual({ alert: 'false' });
   });
 
-  it('doorbell-dispatch-failed with a chat run now: closes the standing alert, "cleared: dispatch succeeded at <time>"', async () => {
-    const { outputs } = await run('doorbell-dispatch-failed', { execImpl: withIssues(chatRun, [DISPATCH]) });
-    expect(outputs.alert).toBe('false');
-    expect(outputs.action).toBe('close');
-    expect(outputs.title).toBe(DISPATCH);
-    expect(outputs.body).toBe(`cleared: dispatch succeeded at ${new Date(NOW).toISOString()}`);
-  });
-
-  it('doorbell-dispatch-failed healthy but only an unrelated alert open: closes nothing', async () => {
-    const { outputs } = await run('doorbell-dispatch-failed', { execImpl: withIssues(chatRun, ['Doorbell is not answering']) });
-    expect(outputs).toEqual({ alert: 'false' });
-  });
-
-  it('doorbell-dispatch-failed with no chat run still opens as before', async () => {
-    const { outputs } = await run('doorbell-dispatch-failed', { execImpl: withIssues([], [DISPATCH]) });
+  it.each([[[]], [chatRun]])('doorbell-dispatch-failed still opens the alert whether or not a chat run exists now (the poll dispatches one right after raising it)', async (runs) => {
+    const { outputs } = await run('doorbell-dispatch-failed', { execImpl: withIssues(runs, [DISPATCH]) });
     expect(outputs.alert).toBe('true');
     expect(outputs.action).toBe('open');
     expect(outputs.title).toBe(DISPATCH);
@@ -238,69 +225,6 @@ describe('alert', () => {
     expect(alert({ env: env({ TITLE: '' }), execImpl })).toBe(2);
     expect(alert({ env: env({ ACTION: 'delete' }), execImpl })).toBe(2);
     expect(execImpl).not.toHaveBeenCalled();
-    quiet.mockRestore();
-  });
-});
-
-describe('sweepAged', () => {
-  const SWEPT_NOW = POSTED + 8 * 86_400_000;
-  const freshId = String((BigInt(SWEPT_NOW - 3_600_000) - 1420070400000n) << 22n);
-  const AGED = `Chat reply stuck · Marjorie · ${MID}`;
-  const sweepEnv = { REPO: 'JW-Incorporated/swift2', RUNNER_TEMP: mkdtempSync(join(tmpdir(), 'chat-alarm-')) };
-  function sweepExec(titles: string[], failClose = false) {
-    const calls: string[][] = [];
-    const execImpl = vi.fn((cmd: string, args: string[]) => {
-      calls.push([cmd, ...args]);
-      if (cmd === 'bash' && failClose) throw new Error('boom');
-      return JSON.stringify(titles.map((title) => ({ title })));
-    });
-    return { calls, execImpl };
-  }
-
-  it('closes only the aged stuck-reply alert, from the watchdog-alert label list, with the window comment', () => {
-    const quiet = vi.spyOn(console, 'log').mockImplementation(() => {});
-    const titles = [AGED, `Chat reply stuck · Marjorie · ${freshId}`, `Chat reply stuck · Nobody · ${MID}`, 'Doorbell is not answering', 'Doorbell dispatch is failing', `Other · ${MID}`];
-    const { calls, execImpl } = sweepExec(titles);
-    expect(sweepAged({ env: sweepEnv, execImpl, now: SWEPT_NOW })).toBe(1);
-    expect(calls[0]).toContain('--label');
-    expect(calls[0]).toContain('watchdog-alert');
-    const closes = calls.filter(([cmd]) => cmd === 'bash');
-    expect(closes).toHaveLength(1);
-    expect(closes[0].slice(1, 4)).toEqual(['scripts/watchdog/upsert-alert.sh', 'close', AGED]);
-    expect(readFileSync(closes[0][4], 'utf8')).toBe(`${AGED_OUT_BODY}\n`);
-    expect(AGED_OUT_BODY).toBe("cleared: the message is outside the alarm's window; reopen by hand if it still needs a reply");
-    quiet.mockRestore();
-  });
-
-  it('a failed close warns and the run goes on (and is idempotent: nothing aged, nothing run)', () => {
-    const quiet = vi.spyOn(console, 'log').mockImplementation(() => {});
-    const { execImpl } = sweepExec([AGED], true);
-    expect(sweepAged({ env: sweepEnv, execImpl, now: SWEPT_NOW })).toBe(0);
-    const none = sweepExec(['Doorbell is not answering']);
-    expect(sweepAged({ env: sweepEnv, execImpl: none.execImpl, now: SWEPT_NOW })).toBe(0);
-    expect(none.calls.some(([cmd]) => cmd === 'bash')).toBe(false);
-    quiet.mockRestore();
-  });
-
-  it('an unreadable issue list warns and does not throw', () => {
-    const quiet = vi.spyOn(console, 'log').mockImplementation(() => {});
-    const execImpl = vi.fn(() => { throw new Error('gh down'); });
-    expect(sweepAged({ env: sweepEnv, execImpl, now: SWEPT_NOW })).toBe(0);
-    quiet.mockRestore();
-  });
-
-  it('main alert: a failed sweep close never fails the alarm run', async () => {
-    const quiet = vi.spyOn(console, 'log').mockImplementation(() => {});
-    const { execImpl } = sweepExec([AGED], true);
-    // The open itself is the bash call here, so make only the sweep's close fail: alert() succeeds on a stub.
-    let first = true;
-    const wrapped = vi.fn((cmd: string, args: string[], ...rest: unknown[]) => {
-      if (cmd === 'bash' && first) { first = false; return ''; }
-      return execImpl(cmd, args, ...(rest as []));
-    });
-    const env = { ...sweepEnv, TITLE: 'Doorbell is not answering', BODY: 'x', ACTION: 'close' };
-    const { main } = await import('./chat-alarm.mjs');
-    expect(await main(['alert'], { env, execImpl: wrapped })).toBe(0);
     quiet.mockRestore();
   });
 });
