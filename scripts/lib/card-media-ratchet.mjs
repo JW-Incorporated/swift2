@@ -8,9 +8,7 @@
 // a build pass is forbidden — add a photo or video to the moment instead.
 import { momentMediaErrors } from './moment-media-gate.mjs';
 
-export const CARD_BARE_CEILING = {
-  'the-life-of-a-showgirl.mjs': 1,
-};
+export const CARD_BARE_CEILING = {};
 
 const MISSING = 'published moment needs';
 
