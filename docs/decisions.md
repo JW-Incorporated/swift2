@@ -7,6 +7,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — News outlets: subdomain tier lookup, Google News redirects never count as a host, 15 clear-case outlets added
+
+**Decision (Claude, reversible).** (1) `lookupOutletTier` falls back to parent domains (full host, then one leading label stripped at a time, never below two labels; an exact key always wins), so `ftw.usatoday.com` and `amp.axios.com` resolve like `usatoday.com` and `axios.com`; it now agrees with `isEstablishedDomain`. (2) `sourcesClearFloor` drops `news.google.com` from its host set, so an unresolved redirect is not one of the "two distinct hosts" (`apps/worker/README.md`: only a resolved publisher link earns a tier or corroborates). (3) Added as established: foxnews.com, independent.co.uk, the-independent.com, irishtimes.com, latimes.com, wsj.com, barrons.com, telegraph.co.uk, cbc.ca, scmp.com, upi.com, axios.com, thewrap.com, musicweek.com, musicrow.com (national news desks, a wire service, music and entertainment trade papers).
+
+**Why / measured.** On a 14-day dump the 15 outlets let about 11 more stories clear the floor, most of them duplicates of events already published; the lookup fix affects only subdomain links; the redirect-host fix would have changed one story (a `news.google.com` link plus one publisher subdomain cleared the floor).
+
+**Unchanged.** The floor rule (one official/established source, or two distinct hosts), and the refusals above (Yahoo, E! Online, InStyle, Page Six, Cosmopolitan, TMZ, Daily Mail, gossip and shopping outlets). `ew.com` and `vulture.com` are not added. The rumor `sourceTier` gate reads the same list, so it also accepts the 15 domains.
+
+**Follow-ups.** Same-publisher subdomains still count as two hosts (`yahoo.com` plus `sports.yahoo.com`). Stored rows keep their old tier until re-resolved.
+
+**Reversal.** Revert the commit.
+
+---
+
 ## 2026-12-02 — Fresh-draft checks: stock closers, process text and said-to hedges send a news draft back
 
 **Decision (Claude, reversible).** `evaluateCurrentItemWriting` gains a `draft` option, off by default. `composePost` sets it only when its caller opts in with `draftChecks: true`. The only callers that opt in are the hourly live cycle's two compose paths in `apps/worker/src/extract/v2-stage.ts`: `composeForStory` (new items) and `rewriteMergedForStory` (the merge rewrite). Backfill (`backfill-force.ts`, `backfill-rewrite.ts`), shadow mode, the tuning and calibration harness, and every read-time caller never run the checks. With the option on, the gate also reports:

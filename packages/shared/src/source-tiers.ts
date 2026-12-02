@@ -78,12 +78,31 @@ export const OUTLET_TIER_MAP: Record<string, OutletTierEntry> = {
   'washingtonpost.com': { name: 'The Washington Post', tier: 'established' },
   'pollstar.com': { name: 'Pollstar', tier: 'established' },
   'cnn.com': { name: 'CNN', tier: 'established' },
+  'foxnews.com': { name: 'Fox News', tier: 'established' },
+  'independent.co.uk': { name: 'The Independent', tier: 'established' },
+  'the-independent.com': { name: 'The Independent', tier: 'established' },
+  'irishtimes.com': { name: 'The Irish Times', tier: 'established' },
+  'latimes.com': { name: 'Los Angeles Times', tier: 'established' },
+  'wsj.com': { name: 'The Wall Street Journal', tier: 'established' },
+  'barrons.com': { name: "Barron's", tier: 'established' },
+  'telegraph.co.uk': { name: 'The Telegraph', tier: 'established' },
+  'cbc.ca': { name: 'CBC News', tier: 'established' },
+  'scmp.com': { name: 'South China Morning Post', tier: 'established' },
+  'upi.com': { name: 'UPI', tier: 'established' },
+  'axios.com': { name: 'Axios', tier: 'established' },
+  'thewrap.com': { name: 'TheWrap', tier: 'established' },
+  'musicweek.com': { name: 'Music Week', tier: 'established' },
+  'musicrow.com': { name: 'MusicRow', tier: 'established' },
 };
 
-/** Case-insensitive, `www.`-stripped lookup. Unknown domain -> undefined (caller must keep the item unverified). */
+/** Case-insensitive, `www.`-stripped lookup; an exact key wins, else parent domains down to two labels. Unknown domain -> undefined (caller must keep the item unverified). */
 export function lookupOutletTier(domain: string): OutletTierEntry | undefined {
-  const normalized = domain.toLowerCase().replace(/^www\./, '');
-  return OUTLET_TIER_MAP[normalized];
+  const labels = domain.toLowerCase().replace(/^www\./, '').split('.');
+  for (let i = 0; labels.length - i >= 2; i++) {
+    const candidate = labels.slice(i).join('.');
+    if (Object.hasOwn(OUTLET_TIER_MAP, candidate)) return OUTLET_TIER_MAP[candidate];
+  }
+  return undefined;
 }
 
 const outletNameKey = (name: string): string => name.trim().toLowerCase().replace(/^the\s+/, '');
