@@ -1758,6 +1758,7 @@ export default {
             kind: 'bottom',
             imageUrl: 'https://cdn.shopify.com/s/files/1/1747/6229/files/0000P013331_Black_FRONT.jpg?v=1699753216',
             price: '$298.00',
+            inStock: false,
             isAlternative: false,
             altNote: 'The exact AREA Crystal Slit Jean named in the look, currently marked down -- sourcing the jeans only (corset, jacket, boots, and jewelry not separately sourced).',
             verifiedAt: '2026-09-27T00:00:00.000Z'

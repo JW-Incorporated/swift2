@@ -971,6 +971,7 @@ export default {
             kind: 'outerwear',
             imageUrl: 'https://cdn.shopify.com/s/files/1/0865/9769/7873/files/ASHISHSequinTartanShirtMaroon1.jpg?v=1729856257',
             price: '£1,690.00',
+            inStock: false,
             isAlternative: true,
             altNote: 'Her exact 2015 Ashish houndstooth set is discontinued -- this is a current Ashish piece, same house, a tartan check rather than houndstooth.',
             verifiedAt: '2026-09-13T19:02:13.189Z'

@@ -674,7 +674,7 @@ seed item (`supabase/seed/content/<era>.mjs`):
 future affiliate-routing key), `url` is the exact retailer product-detail page
 (verify it resolves HTTP 200 before adding — never a search page, never
 guessed), `inStock: false` for a verified sold-out item (renders dimmed +
-"Sold out"). Re-run `npm run sync:content`; MomentDetail renders the "Shop the
+"Sold out"; on the Merch page `MerchCard` also drops the shop/alternate links). Re-run `npm run sync:content`; MomentDetail renders the "Shop the
 look" block automatically. The UI must always link via `buildShopUrl()`
 (`lib/longlive/shop.ts`) — never `product.url` directly — that function is
 the single seam where affiliate wrapping (keyed by `retailer`) gets injected

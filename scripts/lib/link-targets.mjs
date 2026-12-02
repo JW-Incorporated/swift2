@@ -98,9 +98,9 @@ export function productTargets(catalogue) {
       const productId = product.source
         ? `${product.source.eraId}:${product.source.momentId}:${index}`
         : `${product.category ?? 'merch'}:${index}`;
-      targets.push({ productId, url: product.url, imageUrl: product.imageUrl ?? null, listing: 'primary' });
+      targets.push({ productId, url: product.url, imageUrl: product.imageUrl ?? null, listing: 'primary', inStock: product.inStock });
       if (product.altListing?.url) {
-        targets.push({ productId, url: product.altListing.url, listing: 'alternative' });
+        targets.push({ productId, url: product.altListing.url, listing: 'alternative', inStock: product.inStock });
       }
     }
   }
@@ -120,8 +120,8 @@ export async function productTargetsFromSeed(root = process.cwd()) {
       const itemId = `${eraId}:${item.id ?? itemIndex}`;
       for (const [productIndex, product] of (item.moment?.products ?? []).entries()) {
         const productId = `${itemId}:${productIndex}`;
-        targets.push({ productId, url: product.url, imageUrl: product.imageUrl ?? null, listing: 'primary' });
-        if (product.altListing?.url) targets.push({ productId, url: product.altListing.url, listing: 'alternative' });
+        targets.push({ productId, url: product.url, imageUrl: product.imageUrl ?? null, listing: 'primary', inStock: product.inStock });
+        if (product.altListing?.url) targets.push({ productId, url: product.altListing.url, listing: 'alternative', inStock: product.inStock });
       }
     }
   }
@@ -144,7 +144,7 @@ export async function enumerateTargets(root, classes = LINK_CLASSES) {
   const byUrl = new Map();
   const add = (url, cls, file) => {
     if (!isProbeable(url)) return;
-    const row = byUrl.get(url) ?? { url, classes: new Set(), files: new Set() };
+    const row = byUrl.get(url) ?? { url, classes: new Set(), files: new Set(), listed: false, live: false };
     row.classes.add(cls);
     if (row.files.size < 3) row.files.add(file);
     byUrl.set(url, row);
@@ -162,7 +162,15 @@ export async function enumerateTargets(root, classes = LINK_CLASSES) {
     if (classes.includes('source')) {
       await scan(seedFiles.filter((f) => !f.split(sep).includes('candidates')), 'source');
     }
-    if (classes.includes('shop')) for (const p of await productTargetsFromSeed(root)) add(p.url, 'shop', 'supabase/seed (products)');
+    if (classes.includes('shop')) {
+      for (const p of await productTargetsFromSeed(root)) {
+        add(p.url, 'shop', 'supabase/seed (products)');
+        const row = byUrl.get(p.url);
+        if (!row) continue;
+        row.listed = true;
+        if (p.inStock !== false) row.live = true;
+      }
+    }
   }
   if (classes.includes('community')) await scan(await walk(join(root, 'data'), ['.json'], () => false), 'community');
   if (classes.includes('app')) {
@@ -170,5 +178,20 @@ export async function enumerateTargets(root, classes = LINK_CLASSES) {
       await scan(await walk(join(root, dir), ['.ts', '.tsx', '.js', '.mjs'], (n) => /\.(?:test|spec|generated)\./.test(n)), 'app');
     }
   }
-  return [...byUrl.values()].map((r) => ({ url: r.url, classes: [...r.classes].sort(), files: [...r.files] }));
+  return [...byUrl.values()].map((r) => ({ url: r.url, classes: [...r.classes].sort(), files: [...r.files], soldOut: r.listed && !r.live }));
+}
+
+export const SOLD_OUT_DELISTED = 'sold-out-delisted';
+
+/**
+ * A dead/soft-404 URL whose every product listing is already inStock:false is
+ * an expected disappearance (SPEC.merch-autonomy.md: "Disappearances →
+ * inStock: false"), not a dead link; it is reported under its own verdict and
+ * never counted by --fail-on-dead. A dead URL of an in-stock product keeps
+ * its verdict — that is the sync having missed something.
+ */
+export function classifyDelisted(results) {
+  return results.map((r) => (r.soldOut && (r.verdict === 'dead' || r.verdict === 'soft-404')
+    ? { ...r, probeVerdict: r.verdict, verdict: SOLD_OUT_DELISTED }
+    : r));
 }

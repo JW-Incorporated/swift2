@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { PENDING_LINKS, enumerateTargets, extractUrls, isProbeable, stripComments } from './link-targets.mjs';
+import { PENDING_LINKS, SOLD_OUT_DELISTED, classifyDelisted, enumerateTargets, extractUrls, isProbeable, stripComments } from './link-targets.mjs';
 
 describe('extractUrls', () => {
   it('keeps an apostrophe inside a double-quoted URL', () => {
@@ -116,5 +116,38 @@ describe('enumerateTargets', () => {
     const rows = await enumerateTargets(root, ['community']);
     expect(rows.map((r) => r.url)).toEqual(['https://forum.example.net/a']);
     expect(await enumerateTargets(root, ['shop'])).toEqual([]);
+  });
+});
+
+describe('sold-out delisted classification', () => {
+  let root = '';
+  afterEach(async () => { if (root) await rm(root, { recursive: true, force: true }); });
+
+  it('flags a URL only when every product listing of it is inStock:false', async () => {
+    root = await mkdtemp(join(tmpdir(), 'link-targets-'));
+    await mkdir(join(root, 'supabase/seed/merch'), { recursive: true });
+    await writeFile(join(root, 'supabase/seed/merch/official.mjs'), `export const OFFICIAL = [
+      { url: 'https://store.example.net/products/gone', inStock: false, category: 'tee' },
+      { url: 'https://store.example.net/products/live', inStock: true, category: 'tee' },
+      { url: 'https://store.example.net/products/unknown', category: 'tee' },
+      { url: 'https://store.example.net/products/both', inStock: false, category: 'tee' },
+      { url: 'https://store.example.net/products/both', inStock: true, category: 'tee' },
+    ];`);
+    const rows = await enumerateTargets(root, ['shop']);
+    const soldOut = Object.fromEntries(rows.map((r) => [r.url.split('/').pop(), r.soldOut]));
+    expect(soldOut).toEqual({ gone: true, live: false, unknown: false, both: false });
+  });
+
+  it('reclassifies dead sold-out rows, never an in-stock dead row or a live row', () => {
+    const out = classifyDelisted([
+      { url: 'a', verdict: 'dead', soldOut: true },
+      { url: 'b', verdict: 'soft-404', soldOut: true },
+      { url: 'c', verdict: 'dead', soldOut: false },
+      { url: 'd', verdict: 'ok', soldOut: true },
+      { url: 'e', verdict: 'blocked', soldOut: true },
+    ]);
+    expect(out.map((r) => r.verdict)).toEqual([SOLD_OUT_DELISTED, SOLD_OUT_DELISTED, 'dead', 'ok', 'blocked']);
+    expect(out[0]).toMatchObject({ probeVerdict: 'dead' });
+    expect(out[2]).not.toHaveProperty('probeVerdict');
   });
 });

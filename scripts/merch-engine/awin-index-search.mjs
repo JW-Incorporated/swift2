@@ -44,6 +44,7 @@ export async function searchAwinIndex({ descriptors, indexPath, limit = 10, open
     database = await open(indexPath);
   } catch (error) {
     if (error?.code === 'ENOENT' || error?.code === 'SQLITE_CANTOPEN') return [];
+    if (error?.code === 'ERR_SQLITE_ERROR' && /unable to open database file/i.test(error.message ?? '')) return [];
     throw error;
   }
   try {
