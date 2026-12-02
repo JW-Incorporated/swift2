@@ -8,6 +8,7 @@
 
 import Parser from 'rss-parser';
 import type { NormalizedNewsItem } from '@swift2/shared/news';
+import { lookupOutletUrl } from '@swift2/shared/news';
 import { decodeUrlEntities } from '@swift2/shared';
 import {
   isFeedOutageError,
@@ -32,7 +33,9 @@ export const USER_AGENT =
 
 const parser = new Parser<unknown, { source?: unknown; author?: string }>({
   timeout: 10_000,
-  customFields: { item: ['source'] },
+  // keepArray: without it rss-parser flattens the element to its text and the
+  // `url` attribute (the publisher's site) never reaches readPublisher.
+  customFields: { item: [['source', 'source', { keepArray: true }]] },
   headers: { 'User-Agent': USER_AGENT },
 });
 
@@ -40,11 +43,13 @@ const parser = new Parser<unknown, { source?: unknown; author?: string }>({
  * Pull publisher name/url out of an RSS `<source>` element.
  *
  * Shape depends on the parser's XML handling: a bare string when the element
- * has no attributes, or `{ _: 'Forbes', $: { url: '…' } }` when it does. Both
- * are handled, and anything unrecognised yields undefined rather than throwing
- * — a malformed element must not cost us the whole item.
+ * has no attributes, or `{ _: 'Forbes', $: { url: '…' } }` when it does, either
+ * one wrapped in an array under `keepArray`. All are handled, and anything
+ * unrecognised yields undefined rather than throwing — a malformed element
+ * must not cost us the whole item.
  */
-export function readPublisher(raw: unknown): { publisher?: string; publisherUrl?: string } {
+function readSourceElement(raw: unknown): { publisher?: string; publisherUrl?: string } {
+  if (Array.isArray(raw)) return readSourceElement(raw[0]);
   if (!raw) return {};
   if (typeof raw === 'string') {
     const name = raw.trim();
@@ -57,6 +62,36 @@ export function readPublisher(raw: unknown): { publisher?: string; publisherUrl?
     return { publisher: name || undefined, publisherUrl: url || undefined };
   }
   return {};
+}
+
+/**
+ * The outlet in an aggregator headline: Google News ends every title " - Publisher".
+ * Only a plausible name is returned (has a letter or digit, at most 80 characters), and only as a
+ * display name: it gets a publisher URL solely through an exact match in the outlet list.
+ */
+function publisherFromTitle(title: string): string | undefined {
+  const at = title.lastIndexOf(' - ');
+  const name = at > 0 ? title.slice(at + 3).trim() : '';
+  return name.length <= 80 && /[\p{L}\p{N}]/u.test(name) ? name : undefined;
+}
+
+/**
+ * The publisher of one feed item (or stored raw item). Pass `aggregatorTitle`
+ * only for an aggregator feed (Google News): a missing `<source>` name is then
+ * read from the title suffix, and a missing publisher URL from the one outlet
+ * list when the name is on it — so the aggregator is never credited itself.
+ */
+export function readPublisher(
+  raw: unknown,
+  aggregatorTitle?: string,
+): { publisher?: string; publisherUrl?: string } {
+  const read = readSourceElement(raw);
+  if (aggregatorTitle === undefined) return read;
+  const publisher = read.publisher ?? publisherFromTitle(aggregatorTitle);
+  return {
+    publisher,
+    publisherUrl: read.publisherUrl ?? (publisher ? lookupOutletUrl(publisher) : undefined),
+  };
 }
 
 /** Per-source item cap — config, not a deploy (proposal §6). */
@@ -92,7 +127,8 @@ export const rssAdapter: SourceAdapter = {
     if (feed.viaFallbackUrl) {
       console.warn(`news-worker: "${source.name}" channel feed failed; used uploads-playlist fallback ${feed.viaFallbackUrl}`);
     }
-    return (feed.items ?? [])
+    const aggregated = source.sourceType === 'google_news';
+    const items = (feed.items ?? [])
       .slice(0, MAX_ITEMS_PER_SOURCE)
       .map((item): NormalizedNewsItem => ({
         externalId: item.guid ?? item.link ?? item.title ?? '',
@@ -102,8 +138,17 @@ export const rssAdapter: SourceAdapter = {
         author: item.creator ?? item.author,
         publishedAt: item.isoDate,
         imageUrl: item.enclosure?.url ? decodeUrlEntities(item.enclosure.url) : undefined,
-        ...readPublisher(item.source),
+        // A direct feed's own host is its outlet; its <source url> names an origin feed, so only
+        // the name is kept there.
+        ...(aggregated
+          ? readPublisher(item.source, item.title ?? '')
+          : { publisher: readPublisher(item.source).publisher }),
       }))
       .filter((i) => i.externalId && i.url && i.title);
+    const unresolved = aggregated ? items.filter((i) => !i.publisher || !i.publisherUrl) : [];
+    if (unresolved[0]) {
+      console.warn(`news-worker: publisher unresolved for ${unresolved.length} of ${items.length} item(s) from "${source.name}" (first: "${unresolved[0].title}")`);
+    }
+    return items;
   },
 };
