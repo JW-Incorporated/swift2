@@ -2,27 +2,38 @@
 # 2026-12-02). Main only. plan is a dry run that prints old and new headline;
 # apply snapshots the old copy (reason manual_correction), updates the headline
 # and mirrors the knowledge_doc title. Undo: restore-copy-snapshot.mjs.
+# With video_pairs set it instead attaches verified official videos to live
+# items (scripts/news/attach-live-video.mjs); apply_video false is a dry run.
 name: correct-current-item
 
 on:
   workflow_dispatch:
     inputs:
       id:
-        description: 'current_item id (uuid) to correct'
-        required: true
+        description: 'Headline correction: current_item id (uuid); leave empty when attaching videos'
+        required: false
         type: string
       headline:
-        description: 'The corrected headline (max 140 characters, public text only)'
-        required: true
+        description: 'Headline correction: the corrected headline (max 140 characters, public text only)'
+        required: false
         type: string
       mode:
-        description: 'plan prints the change; apply writes it'
+        description: 'Headline correction: plan prints the change; apply writes it'
         required: true
         default: plan
         type: choice
         options:
           - plan
           - apply
+      video_pairs:
+        description: 'Video attach: itemId:videoId pairs, comma or newline separated, at most 25; leave id and headline empty'
+        required: false
+        type: string
+      apply_video:
+        description: 'Video attach: false prints what would change; true writes it'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -44,7 +55,25 @@ jobs:
         with:
           npm-ci: 'true'
 
+      - name: Attach verified videos (dry run unless apply_video)
+        if: inputs.video_pairs != ''
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PAIRS: ${{ inputs.video_pairs }}
+          APPLY: ${{ inputs.apply_video }}
+          ITEM_ID: ${{ inputs.id }}
+          NEW_HEADLINE: ${{ inputs.headline }}
+        run: |
+          set -euo pipefail
+          if [ -n "$ITEM_ID" ] || [ -n "$NEW_HEADLINE" ]; then
+            echo "give either video_pairs or id + headline, not both" >&2
+            exit 1
+          fi
+          npx --no-install tsx scripts/news/attach-live-video.mjs
+
       - name: Plan or apply headline correction
+        if: inputs.video_pairs == ''
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
