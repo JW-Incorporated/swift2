@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-47090271",
+  "media": [
+    "/social/library/photos/wikimedia-47090271.jpg"
+  ],
+  "mediaCredit": "Flower Black (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_Piano_Enchanted%2BWildest_Dream_(3)_(23868310930).jpg",
+  "altText": [
+    "Taylor Swift Piano Enchanted+Wildest Dream (3)"
+  ],
+  "scheduledAt": "2026-12-02T22:00:00Z",
+  "campaign": "heartbeat:site-moment:voice-trademark:2026-12-02",
+  "body": "my favorite paperwork of 2026: Taylor trademarking a recording of herself going \"Hey, it's Taylor Swift\" 😭\n\nthree applications went in on april 24 and two of them are literally just her saying hi\n\nhttps://www.longlivets.com/?item=vault-tloas-hey-its-taylor-swift-taylor-files-to-trademark-her-voice-and&utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Calendar beat 12-02, site moment (new-on-site 11-27): the voice trademark. Moved 16:00Z -> 22:00Z with NO experiment object: the 12-01 run did not draft it and this run started 15:37Z, too late for judge + approve before 16:00Z, so it cannot test the hour (same logic as the calendar clean-day precondition). 12-02 has no posted item on either platform. Facts only from the moment record (supabase/seed/content/the-life-of-a-showgirl.mjs, sources AP via PBS NewsHour and Variety, both Apr 28, 2026): TAS Rights Management filed Apr 24, 2026 with the USPTO, two sound marks (\"Hey, it's Taylor Swift\", \"Hey, it's Taylor\") and one stage photo of the Eras Tour Lover-set look. No legal commentary. Photo viewed: Taylor singing into a gold mic at the piano, smiling; it is not the filed image and the caption does not say it is. X written first. No share hook on X: length.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Leads with the delight of a legal filing that is just her hello, then the exact filed phrase, the date and the count of applications. The photo of Taylor singing into the mic puts her voice front and center.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
