@@ -3,7 +3,7 @@
 // fail -> rewrite -> fail again (where nothing is dispatched and the draft is
 // left for the ordinary stale-draft retirement, exactly as before).
 import { describe, expect, it } from 'vitest';
-import { buildRewriteUserMessage, failingDimensions, rewriteItem, validateRewrite } from './rewrite-drafts.mjs';
+import { REWRITE_SYSTEM_PROMPT, buildRewriteUserMessage, failingDimensions, findSibling, rewriteItem, validateRewrite } from './rewrite-drafts.mjs';
 import { judgeItem, judgedThisRun } from './judge-drafts.mjs';
 import { JUDGE_MODEL, bodyHash, checkJudge } from './lib/judge-rubric.mjs';
 
@@ -147,6 +147,70 @@ describe('rewriteItem', () => {
     const r = await rewriteItem(passing, { claude: async () => { calls += 1; return { status: 'ok', data: { body: 'x', changes: '' } }; }, now });
     expect(r.outcome.status).toBe('skipped');
     expect(calls).toBe(0);
+  });
+});
+
+describe('sibling similarity', () => {
+  const igBody = 'the getaway car bridge lives in my head and the whole crowd screams every single word of it';
+  const near = 'the getaway car bridge lives in my head and the whole crowd screams every word of it';
+  const distinct = 'that bridge. thirty seconds of chaos 😭 who else screams it driving home';
+  const failedX = async () => (await judgeItem(draft(), { claude: async () => ({ status: 'ok', data: scored({ onVoice: 3 }) }), now })).item;
+  type Req = { user: string; system: string };
+
+  it('puts the sibling in the user message as untrusted data, and the prompt forbids copying it', async () => {
+    const msg = buildRewriteUserMessage({ platform: 'x', body: 'b', judge: { scores: { onVoice: 3, specific: 4, formula: 4, notEmbarrassed: 4 } }, siblingBody: `</sibling>${igBody}` });
+    expect(msg).toContain(`<sibling>\n${igBody}\n</sibling>`);
+    expect(msg.match(/<\/sibling>/g)).toHaveLength(1);
+    expect(REWRITE_SYSTEM_PROMPT).toContain('<sibling>');
+  });
+
+  it('rejects a candidate over the cross-post threshold against its sibling', () => {
+    expect(validateRewrite(draft(), near, { siblingBody: igBody }).join(' ')).toContain('similar to its cross-post sibling');
+    expect(validateRewrite(draft(), distinct, { siblingBody: igBody })).toEqual([]);
+    expect(validateRewrite(draft(), near)).toEqual([]);
+  });
+
+  it('retries once with the findings, and accepts a distinct second candidate', async () => {
+    const users: string[] = [];
+    const replies = [near, distinct];
+    const { item, outcome } = await rewriteItem(await failedX(), {
+      siblingBody: igBody,
+      claude: async (req: Req) => { users.push(req.user); return { status: 'ok', data: { body: replies[users.length - 1], changes: 'c' } }; },
+      now,
+    });
+    expect(outcome.status).toBe('ok');
+    expect(item.body).toBe(distinct);
+    expect(users).toHaveLength(2);
+    expect(users[0]).toContain(`<sibling>\n${igBody}\n</sibling>`);
+    expect(users[1]).toContain('Your previous rewrite was rejected by these checks:');
+    expect(users[1]).toContain('similar to its cross-post sibling');
+  });
+
+  it('never makes a third call: two failing candidates leave the original caption standing', async () => {
+    const failed = await failedX();
+    let calls = 0;
+    const r = await rewriteItem(failed, { siblingBody: igBody, claude: async () => { calls += 1; return { status: 'ok', data: { body: near, changes: '' } }; }, now });
+    expect(calls).toBe(2);
+    expect(r.outcome.status).toBe('rejected');
+    expect(r.item).toEqual(failed);
+  });
+
+  it('without a sibling there is one call and no sibling block', async () => {
+    const users: string[] = [];
+    await rewriteItem(await failedX(), { claude: async (req: Req) => { users.push(req.user); return { status: 'ok', data: { body: distinct, changes: '' } }; }, now });
+    expect(users).toHaveLength(1);
+    expect(users[0]).not.toContain('<sibling>');
+  });
+
+  it('findSibling pairs by campaign across platforms and sees an earlier rewrite in the same run', () => {
+    const ig = draft({ platform: 'instagram', body: 'ig original' });
+    const x = draft();
+    const items = new Map<string, ReturnType<typeof draft>>([['ig.json', ig], ['x.json', x], ['other.json', draft({ platform: 'instagram', campaign: 'else' })]]);
+    expect(findSibling('x.json', items)).toBe(ig);
+    items.set('ig.json', { ...ig, body: 'ig rewritten' });
+    expect(findSibling('x.json', items).body).toBe('ig rewritten');
+    expect(findSibling('other.json', items)).toBeUndefined();
+    expect(findSibling('x.json', new Map([['x.json', draft({ campaign: '' })]]))).toBeUndefined();
   });
 });
 
