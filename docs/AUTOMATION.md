@@ -138,7 +138,7 @@ displace one of those, not add a third.
 |---|---|---|---|---|
 | [`appearance-discovery.yml`](../.github/workflows/appearance-discovery.yml) | daily 13:40 **and 21:40** | no | files `intake` issues; stages templated `social/queue/*.json` drafts | Content Shift / Vault Run lane 1 |
 | [`cie-scan.yml`](../.github/workflows/cie-scan.yml) | daily 09:09 | no | files/dedupes `cie` tickets, commits the dated report to `docs/audits/engine/` | Karen (judgment half) |
-| [`news-worker.yml`](../.github/workflows/news-worker.yml) | every 4h (`10 1,5,9,13,17,21`) | optional (OpenAI classifier; rule-based fallback) | `news_*` tables, `news-digest` branch | News Triage routine |
+| [`news-worker.yml`](../.github/workflows/news-worker.yml) | every 4h (`10 1,5,9,13,17,21`) | optional (OpenAI classifier; rule-based fallback) | `news_*` tables, `news-digest` branch (candidate digest, plus rolling counts-only `news-cycle-stats.json`, never failing the job) | News Triage routine |
 
 These three are the clearest illustration of the two-tier model: each is the
 deterministic detector for a desk that supplies the judgment.
