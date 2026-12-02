@@ -4,6 +4,8 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { composePost, type ComposeTrace } from './compose-post';
+import { recordDraftChecks, type ExtractStageResult } from './extract-stage-result';
+import { recordV2Attempt } from './v2-retry';
 import { buildContextPack, type ContextPack } from './context-pack';
 import { loadEraContext, loadPriorItems } from './context-loader';
 import type { ExtractedCurrentItem, ExtractedFact } from './types';
@@ -60,7 +62,7 @@ export interface ItemIdentity {
 /** Runs pass B + the writing gate + the judge. A hold keeps the pass-A text on the (unservable) row; it is never served. */
 export async function composeV2Item(
   db: SupabaseClient,
-  stores: { writer: ExtractUsageStore; judge: ExtractUsageStore },
+  stores: { writer: ExtractUsageStore; judge: ExtractUsageStore; draftChecks?: boolean },
   item: V2Item,
   sources: readonly ClusterSource[],
   eraId: string,
@@ -103,12 +105,14 @@ export async function composeV2Item(
 /** v2 merge: re-runs the writer once from the merged facts and returns the prose, facts and score for the shared merge write (one atomic update). A deferral is a retry (nothing written); a quality hold returns no rewrite so the original copy stays and only sources/heat are added. */
 export async function rewriteMergedOriginal(
   db: SupabaseClient,
-  stores: { writer: ExtractUsageStore; judge: ExtractUsageStore },
+  stores: { writer: ExtractUsageStore; judge: ExtractUsageStore; draftChecks?: boolean },
   item: V2Item,
   sources: readonly ClusterSource[],
   eraId: string,
+  onTrace?: (trace: ComposeTrace) => void,
 ): Promise<{ deferred?: true; mergedSummary?: string; mergedDetail?: string; mergedFacts?: ExtractedFact[]; writingScore?: number }> {
-  const { item: written, v2 } = await composeV2Item(db, stores, item, sources, eraId);
+  const { item: written, v2, trace } = await composeV2Item(db, stores, item, sources, eraId);
+  onTrace?.(trace);
   if (v2.holdReason) return DEFERRED_HOLDS.includes(v2.holdReason) ? { deferred: true } : {};
   return {
     mergedSummary: written.summary,
@@ -116,4 +120,33 @@ export async function rewriteMergedOriginal(
     mergedFacts: v2.facts as ExtractedFact[],
     ...(v2.writingScore !== undefined ? { writingScore: v2.writingScore } : {}),
   };
+}
+
+type Stores = { writer: ExtractUsageStore; judge: ExtractUsageStore };
+type StoryAttempts = { id: string; v2_attempts?: number };
+
+/** Live path for one story (the only callers that opt in to the fresh-draft checks, with the merge path below): compose, record the draft-check stats, and on a deferral count it and record the attempt (undefined = retry next cycle). */
+export async function composeForStory(
+  db: SupabaseClient, result: ExtractStageResult, stores: Stores, story: StoryAttempts, item: V2Item, sources: readonly ClusterSource[], eraId: string,
+): Promise<{ item: ExtractedCurrentItem; v2: WriterV2Write } | undefined> {
+  const composed = await composeV2Item(db, { ...stores, draftChecks: true }, item, sources, eraId);
+  recordDraftChecks(result, story.id, composed.trace);
+  if (composed.v2.holdReason && DEFERRED_HOLDS.includes(composed.v2.holdReason)) {
+    result.v2Deferred += 1;
+    await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');
+    return undefined;
+  }
+  return { item: composed.item, v2: composed.v2 };
+}
+
+/** Merge path for one story: rewriteMergedOriginal plus the draft-check stats; 'retry' when it deferred (the merge is taken back out of the counts). */
+export async function rewriteMergedForStory(
+  db: SupabaseClient, result: ExtractStageResult, stores: Stores, story: StoryAttempts, item: V2Item, sources: readonly ClusterSource[], eraId: string,
+): Promise<Awaited<ReturnType<typeof rewriteMergedOriginal>> | 'retry'> {
+  const rewritten = await rewriteMergedOriginal(db, { ...stores, draftChecks: true }, item, sources, eraId, (trace) => recordDraftChecks(result, story.id, trace));
+  if (!rewritten.deferred) return rewritten;
+  result.dedupeMerged -= 1;
+  result.v2Deferred += 1;
+  await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');
+  return 'retry';
 }

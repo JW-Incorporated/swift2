@@ -98,6 +98,8 @@ export async function runCycle(
       embedPassWarnings: 0,
       theoryHoldReasons: {},
       heldPassReasons: {},
+      draftCheckTrips: {},
+      draftFallbacksToOriginal: 0,
       errors: [],
     },
     cluster: emptyClusterV2Stats(),
