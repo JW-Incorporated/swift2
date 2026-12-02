@@ -7,6 +7,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — The judge scores the lead as if the headline were not shown; three teaser-lead negatives
+
+**Decision (Claude, reversible).** Follows "News leads state the news" below. The `context` rubric in `judge-prompt.ts` now says to judge the lead as if the HEADLINE line were not shown (a reader who sees only the lead must learn who did what), and a lead that only makes sense after the headline scores 2 or lower; the score-2 anchor gains the same case. No dimension, bar, schema or display order changed, and `leadFlags` stays measurement only.
+- **Fixtures:** three negatives added (11 total), each a gold copy differing only in `lead`: `neg-teaser-no-news` (base `b4e221b7a812`, an event with no news stated), `neg-teaser-needs-headline` (base `469929ed34a0`, "this" with no referent) and `neg-teaser-hint-only` (base `3048a3491cb0`, only hints that something changed). All must fail on `context`.
+- **Gold edit:** the `3048a3491cb0` lead said the site "has given it a room of its own" and never said an archive section was added. Its first sentence now reads "Taylor's official site has added an archive section for her debut album, which is turning 20." (facts f1, f3 unchanged). The same edit is applied to `neg-voice-mean`, which reused that lead verbatim. The other gold leads state the news and are unchanged.
+
+**Why.** The judge saw the headline before the lead, so a lead that only made sense after the headline could pass, and no fixture proved the judge catches a teaser lead.
+
+**Calibration (required before merge).** The run required by "News leads state the news" must pass on this branch before merge: `writer-tune.yml`, `calibrate_models=claude-opus-5-5`, `code_ref` this branch, 11 of 11 negatives failing on their named dimension. The coordinator runs it.
+
+**Reversal.** Revert the commit.
+
+---
+
 ## 2026-12-02 — A supervised path attaches a checked official video to an existing live item
 
 **Decision (reversible).** The `correct-current-item` workflow (main only, dispatch only) takes a `video_pairs` input: up to 25 `itemId:videoId` pairs, with `apply_video` false by default (a dry run that writes nothing). It runs `scripts/news/attach-live-video.mjs`; the headline correction is unchanged. This is for backfilling the live items the embed pass will not reach (#7320).

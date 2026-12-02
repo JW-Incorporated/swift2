@@ -14,7 +14,7 @@ describe('fixtures', () => {
     const negatives = rows('negatives.jsonl');
     const legacy = rows('legacy.jsonl');
     expect(gold).toHaveLength(5);
-    expect(negatives).toHaveLength(8);
+    expect(negatives).toHaveLength(11);
     expect(legacy.length).toBeGreaterThanOrEqual(26);
     for (const row of [...gold, ...negatives, ...legacy]) {
       expect(row.kitId).toBeTruthy();
@@ -74,6 +74,24 @@ describe('judgeInputFor', () => {
     expect(neg.lead).toBe(base.lead);
     expect(base.facts.some((f: { claim: string }) => /fell from No\. 1 to No\. 5/.test(f.claim))).toBe(true);
     expect(neg.headline).toMatch(/No\. 3/);
+  });
+});
+
+describe('teaser-lead negatives', () => {
+  it('differ from their gold base only in lead and the id fields, and must fail on context', () => {
+    const gold = rows('gold.jsonl');
+    const teasers = rows('negatives.jsonl').filter((r) => r.kitId.startsWith('neg-teaser-'));
+    expect(teasers.map((r) => r.kitId).sort()).toEqual(['neg-teaser-hint-only', 'neg-teaser-needs-headline', 'neg-teaser-no-news']);
+    for (const neg of teasers) {
+      const base = gold.find((r) => r.kitId === neg.baseKitId)!;
+      expect(neg.expect_fail_on).toBe('context');
+      expect(neg.lead).not.toBe(base.lead);
+      expect(neg.lead.length).toBeGreaterThanOrEqual(200);
+      expect(neg.lead.length).toBeLessThanOrEqual(400);
+      const keys = Object.keys(base).filter((k) => k !== 'kitId' && k !== 'lead');
+      expect(Object.keys(neg).sort()).toEqual([...keys, 'kitId', 'lead', 'baseKitId', 'expect_fail_on'].sort());
+      for (const k of keys) expect(neg[k]).toEqual(base[k]);
+    }
   });
 });
 
