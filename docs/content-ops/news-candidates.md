@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 113
+Stories: 116
+
+## Taylor Swift Receives Sherry Lansing Leadership Award
+
+- first seen: 2026-12-02 20:32 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has been honored with the Sherry Lansing Leadership Award, recognizing her contributions and leadership. The award highlights her influence in the entertainment industry and beyond.
+- sources:
+  - [unverified] Detroit Free Press — https://www.freep.com/videos/entertainment/celebrities/2026/12/02/taylor-swift-sherry-lansing-leadership-award/93056419007/
+
+## Taylor Swift Comments on AI and Internet Issues
+
+- first seen: 2026-12-02 20:32 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift addresses concerns regarding artificial intelligence and its impact on the internet in a recent statement. Her remarks highlight ongoing discussions in the entertainment industry about technology and creativity.
+- sources:
+  - [unverified] Channel 3000 — https://www.channel3000.com/news/taylor-swift-speaks-out-against-ai-and-the-internet/article_5f2c38ae-fc67-5cc3-9f22-78ce6cec5b1e.html
+
+## Mary Beth Barone's Speech References Taylor Swift's Wedding at Gala
+
+- first seen: 2026-12-02 20:32 UTC | category: fashion | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Mary Beth Barone kicked off The Hollywood Reporter's Women in Entertainment Gala with a comedic speech referencing Taylor Swift's wedding, among other topics. The event, attended by 600 industry leaders, highlighted women's contributions in Hollywood.
+- sources:
+  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/news/general-news/mary-beth-barone-jokes-taylor-swift-elizabeth-holmes-1236767689/
 
 ## Taylor Swift Addresses Lack of Wedding Dress Photos
 
