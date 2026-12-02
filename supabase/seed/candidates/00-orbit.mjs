@@ -802,13 +802,13 @@ export default {
       "title": "🏚️ Eras Tour — folklore set",
       "snippet": "A flowing layered chiffon gown in golden-beige tones with a moss-covered cabin set, evoking the album's woodland imagery. The dress draped and trailed romantically as she performed seated and standing.",
       "sourceUrl": null,
-      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_%2853108930977%29.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_%2853108930977%29.jpg/1280px-Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_%2853108930977%29.jpg",
       "moment": {
         "context": "A flowing layered chiffon gown in golden-beige tones with a moss-covered cabin set, evoking the album's woodland imagery. The dress draped and trailed romantically as she performed seated and standing. Pieces: layered chiffon gown.",
         "sources": [],
         "photos": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_%2853108930977%29.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_%2853108930977%29.jpg/1280px-Taylor_Swift_The_Eras_Tour_The_Folklore_Set_Era_%2853108930977%29.jpg",
             "credit": "Via Wikimedia Commons"
           }
         ]

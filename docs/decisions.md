@@ -7,6 +7,16 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — News worker: one established-outlet list, mainstream desks added, floor holds logged and re-opened (editorial bar unchanged)
+
+**Decision (Claude, reversible):** (1) The worker's outlet tiers (`OUTLET_TIER_MAP`) now carry every domain the repo already called established (`ESTABLISHED_DOMAINS` is derived from the map, one list): forbes, nbcnews, cbsnews, today, apnews, reuters, usatoday, snopes. (2) Added as established: abcnews.go.com, abcnews.com, bostonglobe.com, boston.com, washingtonpost.com, pollstar.com, cnn.com — mainstream news desks and the touring trade paper that were being treated as unverified. (3) Each tier-floor hold, significance hold and LLM skip now logs one line (reason, story id, tiers, hosts, headline). (4) A story held by the tier floor (extracted, no `current_item` row) is re-extracted once when its sources newly clear the floor (established/official source, or two distinct hosts), only with `NEWS_WRITER_V2=on`.
+
+**Refused:** yahoo, eonline, instyle, pagesix, cosmopolitan, tmz, dailymail and any gossip or shopping outlet — the owner's rule is no gossip-site sourcing, and an evidence study (2026-12-02, 198 clusters) showed adding them would release roughly 25-30 gossip stories.
+
+**Bar unchanged:** `worthAPost`, the significance gate, the judge, dedupe, tier caps and the image requirement are untouched; a re-opened story goes through all of them. The study found the floor mostly holds duplicates and gossip; the defects were invisible holds, a hold that absorbed later Reuters/Billboard-class coverage, and a split source list.
+
+**Side effect:** the rumor `sourceTier` gate (`scripts/lib/reputable-sources.mjs`) also accepts the seven added domains as established, since it reads the same list.
+
 ## 2026-12-02 — News leads state the news; the headline is judged against the facts (supersedes "lead teaser plus body detail", 2026-11-03 amendment)
 
 **Decision (Claude, reversible).** The first sentence of a news summary states the news: who did what, plainly, with the one key specific. The writer prompt, the judge prompt and a measurement-only flag now say so. This supersedes the 2026-11-03 rubric line "lead teaser plus body detail is not repetition" and its writer-prompt twin, "the lead is a teaser; the body carries the details".
