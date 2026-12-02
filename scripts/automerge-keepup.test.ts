@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { PARKED_LABELS, isRefreshCandidate, selectRefreshCandidates } from './automerge-keepup.mjs';
+import {
+  PARKED_LABELS,
+  isRefreshCandidate,
+  normalizeAuthorLogin,
+  selectRefreshCandidates,
+} from './automerge-keepup.mjs';
 
 const basePr = (over = {}) => ({
   number: 1,
@@ -50,6 +55,63 @@ describe('isRefreshCandidate', () => {
   it('rejects a branch/author that does not pass the content-lane gate', () => {
     expect(isRefreshCandidate(basePr({ headRefName: 'feature/looks-like-content' }))).toBe(false);
     expect(isRefreshCandidate(basePr({ author: { login: 'some-random-user' } }))).toBe(false);
+  });
+});
+
+describe('normalizeAuthorLogin', () => {
+  it('maps gh\'s app/claude to claude[bot] and leaves others alone', () => {
+    expect(normalizeAuthorLogin('app/claude')).toBe('claude[bot]');
+    expect(normalizeAuthorLogin('sffan15-sys')).toBe('sffan15-sys');
+    expect(normalizeAuthorLogin('app/other')).toBe('app/other');
+    expect(normalizeAuthorLogin(undefined)).toBeUndefined();
+  });
+});
+
+describe('isRefreshCandidate — app/claude and armed PRs', () => {
+  const armed = { enabledBy: { login: 'sffan15-sys' }, mergeMethod: 'SQUASH' };
+
+  it('selects a content-lane PR authored by app/claude', () => {
+    expect(isRefreshCandidate(basePr({ author: { login: 'app/claude' } }))).toBe(true);
+  });
+
+  it('selects an armed ops-fix/ PR by app/claude and an armed fix/ PR by a founder', () => {
+    expect(
+      isRefreshCandidate(
+        basePr({ headRefName: 'ops-fix/thing', author: { login: 'app/claude' }, autoMergeRequest: armed }),
+      ),
+    ).toBe(true);
+    expect(isRefreshCandidate(basePr({ headRefName: 'fix/thing', autoMergeRequest: armed }))).toBe(true);
+  });
+
+  it('rejects an UNARMED fix/ PR', () => {
+    expect(isRefreshCandidate(basePr({ headRefName: 'fix/thing', autoMergeRequest: null }))).toBe(false);
+    expect(isRefreshCandidate(basePr({ headRefName: 'fix/thing' }))).toBe(false);
+  });
+
+  it('rejects an armed PR by an unknown author', () => {
+    expect(
+      isRefreshCandidate(
+        basePr({ headRefName: 'fix/thing', author: { login: 'some-random-user' }, autoMergeRequest: armed }),
+      ),
+    ).toBe(false);
+  });
+
+  it('never selects an armed tree/draft/ or social-draft PR via the armed path', () => {
+    expect(
+      isRefreshCandidate(basePr({ headRefName: 'tree/draft/2026-12-02', autoMergeRequest: armed, author: { login: 'tree-bot' } })),
+    ).toBe(false);
+    expect(
+      isRefreshCandidate(
+        basePr({ headRefName: 'fix/thing', autoMergeRequest: armed, labels: [{ name: 'social-draft' }] }),
+      ),
+    ).toBe(false);
+  });
+
+  it('still excludes drafts, non-main bases, and parked labels on the armed path', () => {
+    expect(isRefreshCandidate(basePr({ headRefName: 'fix/x', autoMergeRequest: armed, isDraft: true }))).toBe(false);
+    expect(isRefreshCandidate(basePr({ headRefName: 'fix/x', autoMergeRequest: armed, baseRefName: 'dev' }))).toBe(false);
+    expect(isRefreshCandidate(basePr({ headRefName: 'fix/x', autoMergeRequest: armed, labels: ['hold'] }))).toBe(false);
+    expect(isRefreshCandidate(basePr({ headRefName: 'fix/x', autoMergeRequest: armed, mergeStateStatus: 'CLEAN' }))).toBe(false);
   });
 });
 
