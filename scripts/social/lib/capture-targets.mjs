@@ -15,6 +15,9 @@ export const VIEWPORTS = {
   // 0.8-1.91 window. The `mobile` preset's 390x844 (ratio 0.462) is rejected
   // by Instagram outright — this is the preset to capture IG feed images with.
   'ig-portrait': { width: 540, height: 675, deviceScaleFactor: 2 },
+  // Library video frames (render-site-video.mjs): a 9:16 phone viewport,
+  // 432x768 CSS @2.5 -> exactly 1080x1920 per frame.
+  reel: { width: 432, height: 768, deviceScaleFactor: 2.5 },
 };
 
 /**

@@ -25,3 +25,5 @@
 
 # Social photo library binaries live in Git LFS (docs/decisions.md 2026-10-07)
 apps/web/public/social/library/photos/** filter=lfs diff=lfs merge=lfs -text
+# The social video library (videos and their poster stills) is stored the same way (issue #7318)
+apps/web/public/social/library/video/** filter=lfs diff=lfs merge=lfs -text

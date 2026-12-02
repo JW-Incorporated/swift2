@@ -1,0 +1,150 @@
+# Renders library videos for social (issue #7318 slice 2; owner decision
+# 2026-12-02 in docs/decisions.md: video on Instagram and X is allowed, and v1
+# posts only our own silent render of the live site). Zero LLM. Posts nothing.
+#
+# WHY IT EXISTS. A video is a library asset, like a library photo: it has to be
+# on main, indexed in social/library/videos.json, before a draft may name it.
+# This workflow is the only thing that makes one. It runs
+# scripts/social/render-site-video.mjs (Playwright steps a moment's sheet on
+# longlivets.com through a scroll, ffmpeg encodes the frames, ffprobe gates the
+# result against VIDEO_BOUNDS), then opens ONE ordinary PR with the .mp4, its
+# poster .jpg and the index entries. Normal CI runs on that PR.
+#
+# WHAT IT RENDERS. A manual run renders the ids typed into `item_ids`. The
+# weekly run ('14 9 * * 0', Sunday 09:14 UTC, after the day's new-on-site feed)
+# takes the newest site moments from the latest social/inbox/new-on-site-*.json
+# that have no library video yet, at most 3. An item that already has a video
+# at the current renderer version is skipped unless `force` is ticked.
+#
+# REJECTED. (1) `lfs: true` on checkout: forbidden since 2026-10-07 and pinned
+# by scripts/social/lfs-media.test.ts. New files become LFS pointers through
+# the clean filter (`git lfs install --local` before the PR step commits with
+# the git CLI), exactly as concert-photo-sourcing.yml adds photos. (2) Arming
+# auto-merge: every bot-written social asset that lands unattended has its own
+# owner decision and allowlist entry; this one has neither, so the PR waits for
+# a person or a reviewing agent to look at the poster. (3) A live screen
+# recording: frame-stepping gives exactly 30 fps on any runner.
+#
+# The PAT is on the PR step only; the checkout and every script step run with
+# the read-only job token. Inputs reach the script through `env:` and the
+# script refuses any id outside its strict pattern.
+#
+# RETIRE WHEN video posts are switched off for good (SOCIAL_VIDEO_ENABLED
+# removed) or the library is rendered some other way.
+name: social-video-render
+
+on:
+  schedule:
+    - cron: '14 9 * * 0'
+  workflow_dispatch:
+    inputs:
+      item_ids:
+        description: 'Site item ids to render (the value after ?item=), comma-separated. Empty: the newest moments with no video yet, at most 3.'
+        required: false
+        type: string
+      force:
+        description: 'Re-render items that already have a video at the current renderer version'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: social-video-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout (no LFS; resolves the local composite action)
+        uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-repo
+        with:
+          npm-ci: 'true'
+
+      - name: Install Playwright chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: ffmpeg and ffprobe with libx264
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          fi
+          ffmpeg -version | head -1
+          ffmpeg -hide_banner -encoders | grep -q libx264
+
+      - name: Render
+        id: render
+        env:
+          ITEM_IDS: ${{ inputs.item_ids }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          args=(--items "$ITEM_IDS" --newest 3)
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          node scripts/social/render-site-video.mjs "${args[@]}"
+
+      # Runs even when one item failed to render, so the ones that did render
+      # still reach a PR; the failed step keeps the run red.
+      - name: Validate the library index
+        id: validate
+        if: ${{ !cancelled() && steps.render.outcome != 'skipped' }}
+        run: npm run validate:social
+
+      # Library videos and posters are Git LFS objects: the clean filter must be
+      # active before create-pull-request stages them (git-CLI mode, no
+      # sign-commits — API commits would bypass LFS).
+      - name: Enable Git LFS filters
+        if: ${{ !cancelled() && steps.validate.outcome == 'success' }}
+        run: |
+          git lfs version
+          git lfs install --local
+          git config lfs.locksverify false
+          git config "lfs.https://github.com/${GITHUB_REPOSITORY}.git/info/lfs.locksverify" false
+
+      - name: Open the video-library PR
+        id: open-pr
+        if: ${{ !cancelled() && steps.validate.outcome == 'success' }}
+        uses: peter-evans/create-pull-request@v8
+        with:
+          add-paths: |
+            social/library/videos.json
+            apps/web/public/social/library/video/**
+          branch: social/video-render
+          commit-message: 'social: add rendered site videos (social-video-render)'
+          title: 'social: add rendered site videos'
+          body: |
+            Automated social-video-render run (issue #7318): silent screen captures of
+            moments on longlivets.com, their poster stills and the index entries in
+            `social/library/videos.json`. Our own render only; nothing downloaded, no audio.
+
+            Nothing merges this PR by itself. Look at each poster (and play the video) before merging: a
+            library video may be offered to a daily draft once it is on main. Posts nothing.
+          token: ${{ secrets.SOCIAL_POSTER_PAT }}
+
+      # Correctness gate: every file this run added must be an LFS pointer on
+      # the PR branch. A raw blob here means the LFS filter was bypassed.
+      - name: Assert new videos and posters are Git LFS pointers
+        if: ${{ !cancelled() && steps.open-pr.outputs.pull-request-head-sha != '' }}
+        env:
+          PR_BRANCH: social/video-render
+        run: |
+          set -euo pipefail
+          git fetch --quiet origin "+refs/heads/main:refs/remotes/origin/main" "+refs/heads/$PR_BRANCH:refs/remotes/origin/video-render-head"
+          git diff --name-only --diff-filter=AM origin/main origin/video-render-head -- apps/web/public/social/library/video > "$RUNNER_TEMP/new-videos.txt"
+          git lfs ls-files origin/video-render-head --name-only > "$RUNNER_TEMP/lfs-files.txt"
+          missing=$(grep -vxFf "$RUNNER_TEMP/lfs-files.txt" "$RUNNER_TEMP/new-videos.txt" || true)
+          if [ -n "$missing" ]; then
+            echo "::error::New library videos or posters are not Git LFS pointers:"
+            echo "$missing"
+            exit 1
+          fi
+          echo "All $(wc -l < "$RUNNER_TEMP/new-videos.txt") new file(s) are LFS pointers."
