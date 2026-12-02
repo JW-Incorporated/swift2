@@ -1362,6 +1362,21 @@
       "sha256": "feadd1198b7503cc7846e5fa364f03333b2ec2428bdb255dec0cfd410f05a3cb"
     },
     {
+      "id": "official-video-j8pR1tyoRFc-maxres2",
+      "mediaPath": "/social/library/photos/official-video-j8pR1tyoRFc-maxres2.jpg",
+      "credit": "Taylor Swift (official video)",
+      "source": "https://www.youtube.com/watch?v=j8pR1tyoRFc",
+      "alt": "Still from Taylor Swift's official \"Patient Zero (Expanded Video)\" behind-the-scenes video.",
+      "tags": [
+        "official-video",
+        "the-life-of-a-showgirl"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 37558,
+      "sha256": "bb3af03f08732fb08b53633272d7644c6a35f363205ada3f371e0ac1df322816"
+    },
+    {
       "id": "official-video-K-a8s8OLBSE-maxres2",
       "mediaPath": "/social/library/photos/official-video-K-a8s8OLBSE-maxres2.jpg",
       "credit": "Taylor Swift (official video)",
@@ -1482,6 +1497,36 @@
       "sha256": "de6677e8e8c1493accc8f504991ad1ef7ebf58b864d004460c79d8e8ea2cb308"
     },
     {
+      "id": "official-video-LJC7mgjp5FQ-maxres2",
+      "mediaPath": "/social/library/photos/official-video-LJC7mgjp5FQ-maxres2.jpg",
+      "credit": "Taylor Swift (official video)",
+      "source": "https://www.youtube.com/watch?v=LJC7mgjp5FQ",
+      "alt": "Still from Taylor Swift's official \"I Knew It, I Knew You x Our Song (Live From The 60th CMA Awards)\" performance video.",
+      "tags": [
+        "official-video",
+        "the-life-of-a-showgirl"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 68578,
+      "sha256": "54de9c8537949916cde7a14ca5f015382d674caaf78c231572d7ca44851f8f20"
+    },
+    {
+      "id": "official-video-LJC7mgjp5FQ-maxres3",
+      "mediaPath": "/social/library/photos/official-video-LJC7mgjp5FQ-maxres3.jpg",
+      "credit": "Taylor Swift (official video)",
+      "source": "https://www.youtube.com/watch?v=LJC7mgjp5FQ",
+      "alt": "Still from Taylor Swift's official \"I Knew It, I Knew You x Our Song (Live From The 60th CMA Awards)\" performance video.",
+      "tags": [
+        "official-video",
+        "the-life-of-a-showgirl"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 66941,
+      "sha256": "68ef46b9ead74dff161a1a731d674313ef086a733df163e82c4eecc887c8878c"
+    },
+    {
       "id": "official-video-MA0HQG9J9Yk-maxres1",
       "mediaPath": "/social/library/photos/official-video-MA0HQG9J9Yk-maxres1.jpg",
       "credit": "Taylor Swift (official video)",
@@ -1570,6 +1615,21 @@
       "height": 720,
       "bytes": 61140,
       "sha256": "d836d2c69d13f3302cf177bc5da9982b2efadf3312a6a3b691518d9d1d44c402"
+    },
+    {
+      "id": "official-video-mw3kSNIxjqo-maxres3",
+      "mediaPath": "/social/library/photos/official-video-mw3kSNIxjqo-maxres3.jpg",
+      "credit": "Taylor Swift (official video)",
+      "source": "https://www.youtube.com/watch?v=mw3kSNIxjqo",
+      "alt": "Still from Taylor Swift's official \"Patient Zero\" music video.",
+      "tags": [
+        "official-video",
+        "the-life-of-a-showgirl"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 28431,
+      "sha256": "048f4d5906490d3719aa9956a934b966c426e76e455aa24e0945a5f267e613e8"
     },
     {
       "id": "official-video-nfWlot6h_JM-t102",
@@ -6245,6 +6305,82 @@
       "sha256": "69173c2d8dc16b1921265014c84e164c4a68d144e757fe7001e6ade1a2b0c636"
     },
     {
+      "id": "wikimedia-10910945",
+      "mediaPath": "/social/library/photos/wikimedia-10910945.jpg",
+      "credit": "Keith Lehwald (CC BY-SA 3.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_Cavendish.JPG",
+      "alt": "Taylor Swift performing at the Cavendish Beach Music Festival in Prince Edward Island, Canada.",
+      "tags": [
+        "fan-photo",
+        "eras-tour"
+      ],
+      "width": 1510,
+      "height": 2048,
+      "bytes": 293464,
+      "sha256": "66541905452742e20017a704eb0b9dde6e6aa9062da3d6672ab9ff9cfea359cf"
+    },
+    {
+      "id": "wikimedia-113081588",
+      "mediaPath": "/social/library/photos/wikimedia-113081588.jpg",
+      "credit": "Eva Rinaldi (CC BY-SA 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_-_Speak_Now_World_Tour_Sydney_2012.jpg",
+      "alt": "Taylor Swift performing on her Speak Now Tour in Sydney, Australia, March 2012",
+      "tags": [
+        "fan-photo",
+        "eras-tour",
+        "speak-now"
+      ],
+      "width": 900,
+      "height": 1234,
+      "bytes": 148003,
+      "sha256": "15f43b33943949d216d78109d9f26c10e476a54a4d116093b5ab4922bdb3da94"
+    },
+    {
+      "id": "wikimedia-131116283",
+      "mediaPath": "/social/library/photos/wikimedia-131116283.jpg",
+      "credit": "Jackie Vlogs (CC BY 3.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_performing_%22Cruel_Summer%22_on_The_Eras_Tour_(Tampa,_FL_-_Raymond_Jaymes_Stadium_-_April_2023).jpg",
+      "alt": "Taylor Swift performing \"Cruel Summer\" on the Eras Tour at Raymond Jaymes Stadium on Tampa, FL in April 2023",
+      "tags": [
+        "fan-photo",
+        "eras-tour"
+      ],
+      "width": 1080,
+      "height": 1254,
+      "bytes": 167949,
+      "sha256": "e3da34fc6d872d538fceba58729054e4580e08c696cfc1c86688e25247facd07"
+    },
+    {
+      "id": "wikimedia-131116894",
+      "mediaPath": "/social/library/photos/wikimedia-131116894.jpg",
+      "credit": "Jackie Vlogs (CC BY 3.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_performing_%22Enchanted%22_on_The_Eras_Tour_(Tampa,_FL_-_Raymond_Jaymes_Stadium_-_April_2023).jpg",
+      "alt": "Taylor Swift performing \"Enchanted\" on the Eras Tour at Raymond Jaymes Stadium on Tampa, FL in April 2023",
+      "tags": [
+        "fan-photo",
+        "eras-tour"
+      ],
+      "width": 818,
+      "height": 1048,
+      "bytes": 42209,
+      "sha256": "f5c707a0d25186202f7ee2b2d6a9734f1de7aaf6a08cdaab20febb172650fe78"
+    },
+    {
+      "id": "wikimedia-131117039",
+      "mediaPath": "/social/library/photos/wikimedia-131117039.jpg",
+      "credit": "Jackie Vlogs (CC BY 3.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_performing_%22Delicate%22_on_The_Eras_Tour_(Tampa,_FL_-_Raymond_Jaymes_Stadium_-_April_2023).jpg",
+      "alt": "Taylor Swift performing \"Delicate\" at the Eras Tour at Raymond Jaymes Stadium on Tampa, FL in April 2023",
+      "tags": [
+        "fan-photo",
+        "eras-tour"
+      ],
+      "width": 607,
+      "height": 894,
+      "bytes": 29063,
+      "sha256": "09075b337f09bbabbed236b545fd79d1ffeef3d1a1c8057207c2db77cd5ec550"
+    },
+    {
       "id": "wikimedia-131815769",
       "mediaPath": "/social/library/photos/wikimedia-131815769.jpg",
       "credit": "Ronald Woan from Redmond, WA, USA (CC BY-SA 2.0), via Wikimedia Commons",
@@ -6339,6 +6475,52 @@
       "height": 2048,
       "bytes": 157816,
       "sha256": "7bb718067c4af397a51f4c8f77dd8f96153adc21672a72b67a67fef97c754530"
+    },
+    {
+      "id": "wikimedia-134637835",
+      "mediaPath": "/social/library/photos/wikimedia-134637835.jpg",
+      "credit": "alexahalasan (CC BY-SA 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_-_Fearless_Tour_Prudential_Center_Newark_(May_13,_2010).jpg",
+      "alt": "American singer-songwriter Taylor Swift at the May 23, 2010, concert in Newark, as part of her Fearless Tour",
+      "tags": [
+        "fan-photo",
+        "eras-tour",
+        "fearless"
+      ],
+      "width": 1467,
+      "height": 2048,
+      "bytes": 236359,
+      "sha256": "dd27797a2b7e74a904bab81763b3898abeb109f4215bcd2ef5e38a01b8fb33df"
+    },
+    {
+      "id": "wikimedia-135212072",
+      "mediaPath": "/social/library/photos/wikimedia-135212072.jpg",
+      "credit": "Steve Jurvetson (CC BY 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_Eras_Tour_(53079631118).jpg",
+      "alt": "Taylor Swift in Santa Clara at Levi's Stadium.",
+      "tags": [
+        "fan-photo",
+        "eras-tour"
+      ],
+      "width": 1280,
+      "height": 964,
+      "bytes": 71420,
+      "sha256": "4b22371500bb6d32daec4b4bfccabd8fe2557657110d63f8bedd788216f1ff99"
+    },
+    {
+      "id": "wikimedia-135212073",
+      "mediaPath": "/social/library/photos/wikimedia-135212073.jpg",
+      "credit": "Steve Jurvetson (CC BY 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Swifties_March_(53079540385).jpg",
+      "alt": "Taylor Swift on The Eras Tour in Santa Clara. Keep in mind that at her Seattle performance, the crowd created a magnitude 2.3 earthquake on a nearby seismometer.  The NYT called it a \"Swift Quake.\"",
+      "tags": [
+        "fan-photo",
+        "eras-tour"
+      ],
+      "width": 741,
+      "height": 1070,
+      "bytes": 91975,
+      "sha256": "4c5ac40f8a70a78a85d5ed91a32a27b13aa6deae989a328869b0a1ce74e1f8ee"
     },
     {
       "id": "wikimedia-135862786",
@@ -6852,6 +7034,21 @@
       "sha256": "afb6a491e2e6104f9ca40189d92f27997445173a5565b43aea757d6e3cc94aed"
     },
     {
+      "id": "wikimedia-137561626",
+      "mediaPath": "/social/library/photos/wikimedia-137561626.jpg",
+      "credit": "Steve Jurvetson from Los Altos, USA (CC BY 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_up_close_(53078564252).jpg",
+      "alt": "on The Eras Tour in Santa Clara last night.",
+      "tags": [
+        "fan-photo",
+        "eras-tour"
+      ],
+      "width": 1280,
+      "height": 964,
+      "bytes": 89189,
+      "sha256": "242da080f92a0e162586efe4b39ee32763dfcf27430ab42cc953dc2898b5b163"
+    },
+    {
       "id": "wikimedia-141267998",
       "mediaPath": "/social/library/photos/wikimedia-141267998.jpg",
       "credit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
@@ -6866,6 +7063,38 @@
       "height": 1730,
       "bytes": 312459,
       "sha256": "ae24046c92c3e34895d1da5c48074c574d160757c3c7655de215ea7c7914fc41"
+    },
+    {
+      "id": "wikimedia-15472273",
+      "mediaPath": "/social/library/photos/wikimedia-15472273.jpg",
+      "credit": "WEZL (CC BY 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_Fearless_Tour_02.jpg",
+      "alt": "Country pop singer Taylor Swift performs on the Fearless Tour, wearing a violet dress.",
+      "tags": [
+        "fan-photo",
+        "eras-tour",
+        "fearless"
+      ],
+      "width": 768,
+      "height": 1024,
+      "bytes": 228790,
+      "sha256": "6dd31504769505935ea10e246126f0f24f4b4f1e9703c301da87467b02418485"
+    },
+    {
+      "id": "wikimedia-15472297",
+      "mediaPath": "/social/library/photos/wikimedia-15472297.jpg",
+      "credit": "WEZL (CC BY 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_Fearless_Tour_03.jpg",
+      "alt": "Country pop singer Taylor Swift performs \"Fifteen\" on the Fearless Tour in 2010, wearing a yellow dress.",
+      "tags": [
+        "fan-photo",
+        "eras-tour",
+        "fearless"
+      ],
+      "width": 1024,
+      "height": 768,
+      "bytes": 95365,
+      "sha256": "e2a9bcd3cb91b3344f5a35ed03d36d0364426132e56a023df68bbdaedfaae20c"
     },
     {
       "id": "wikimedia-15869843",
@@ -7261,6 +7490,22 @@
       "height": 2048,
       "bytes": 976236,
       "sha256": "30a12cc04ff05e8c021b507cfd1d60684a47b286d27fc1fcfc414963bc38d0f1"
+    },
+    {
+      "id": "wikimedia-22459689",
+      "mediaPath": "/social/library/photos/wikimedia-22459689.jpg",
+      "credit": "Graceeey1447 (CC BY-SA 3.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_in_Australia_for_her_Speak_Now_World_Tour.jpg",
+      "alt": "Swift performing for her Speak Now World Tour in Melbourne, Australia",
+      "tags": [
+        "fan-photo",
+        "eras-tour",
+        "speak-now"
+      ],
+      "width": 1536,
+      "height": 2048,
+      "bytes": 291320,
+      "sha256": "46f3b224085cc56a1c40a80665688a283f6f41ba5febe6e6b78eb85e12e7940b"
     },
     {
       "id": "wikimedia-22985343",
@@ -8123,6 +8368,38 @@
       "sha256": "4ff3f541a766686ab9fda476dc960308781404455244c8c6634a03376bd6623f"
     },
     {
+      "id": "wikimedia-25576612",
+      "mediaPath": "/social/library/photos/wikimedia-25576612.jpg",
+      "credit": "jazills (CC BY 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_-_Red_Tour_11.jpg",
+      "alt": "Taylor Swift during the Red Tour, March 2013, performing Red",
+      "tags": [
+        "fan-photo",
+        "eras-tour",
+        "red"
+      ],
+      "width": 1428,
+      "height": 1600,
+      "bytes": 178993,
+      "sha256": "4279274ed19f37b7a2afe2e24d7284ba0c776d52ff74160f0c21284d01be1982"
+    },
+    {
+      "id": "wikimedia-25687615",
+      "mediaPath": "/social/library/photos/wikimedia-25687615.jpg",
+      "credit": "Jana Zills (CC BY 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_Red_Tour_5,_2013.jpg",
+      "alt": "Taylor Swift performing Red Tour in St. Louis, Missouri, 25 March 2013",
+      "tags": [
+        "fan-photo",
+        "eras-tour",
+        "red"
+      ],
+      "width": 1230,
+      "height": 1464,
+      "bytes": 203004,
+      "sha256": "f0d95c0e0e054b844c404a5efdb10fef064a996e22976c2bbbcd9864b7957fed"
+    },
+    {
       "id": "wikimedia-3214601",
       "mediaPath": "/social/library/photos/wikimedia-3214601.jpg",
       "credit": "minds-eye (CC BY-SA 2.0), via Wikimedia Commons",
@@ -8217,6 +8494,22 @@
       "height": 667,
       "bytes": 71886,
       "sha256": "3d0663e5ac5dbc231cf4a9ecb8d0b9f74c86f96cfc168a7001d2bcd57662b3b7"
+    },
+    {
+      "id": "wikimedia-37013006",
+      "mediaPath": "/social/library/photos/wikimedia-37013006.jpg",
+      "credit": "Weslam123 (CC BY-SA 4.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_RED_Tour_2014,_Singapore.jpg",
+      "alt": "Taylor Swift performing at the Singapore Indoor Stadium, Republic of Singapore, on 9 June 2014, for the RED World Tour",
+      "tags": [
+        "fan-photo",
+        "eras-tour",
+        "red"
+      ],
+      "width": 1140,
+      "height": 2048,
+      "bytes": 229576,
+      "sha256": "b8637eac3ff7a90b03f1de3e597cacb8fe160babfa8edb9b51f783ea01d91100"
     },
     {
       "id": "wikimedia-40631809",
@@ -8389,6 +8682,22 @@
       "sha256": "da504d4e2349699f0fc6d87019bd083676bac025f5390dc9da81c00bbee25c8f"
     },
     {
+      "id": "wikimedia-52913868",
+      "mediaPath": "/social/library/photos/wikimedia-52913868.jpg",
+      "credit": "Alexanhalasan (CC BY-SA 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_-_B-stage_-_Newark_-_Fearless_Tour_2010.jpg",
+      "alt": "Taylor Swift Fearless Tour 2010 in Newark",
+      "tags": [
+        "fan-photo",
+        "eras-tour",
+        "fearless"
+      ],
+      "width": 1588,
+      "height": 2048,
+      "bytes": 209496,
+      "sha256": "14423c4d0421398a430e44e3a8940d30c3721572617d9b8661e5246f1892f2fa"
+    },
+    {
       "id": "wikimedia-54596670",
       "mediaPath": "/social/library/photos/wikimedia-54596670.jpg",
       "credit": "Eva Rinaldi (CC BY-SA 2.0), via Wikimedia Commons",
@@ -8403,6 +8712,22 @@
       "height": 1241,
       "bytes": 241019,
       "sha256": "6ca9d55818bf060e30a62b256ad7475c01d9a3fd43a56a63288d243e5cba8969"
+    },
+    {
+      "id": "wikimedia-54806315",
+      "mediaPath": "/social/library/photos/wikimedia-54806315.jpg",
+      "credit": "oouinouin from Nanterre, France (CC BY 2.0), via Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_-_Enchanted_-_Speak_Now_WORLD_Tour_-_PARIS.jpg",
+      "alt": "Taylor Swift performs Enchanted during Speak Now Tour in PARIS",
+      "tags": [
+        "fan-photo",
+        "eras-tour",
+        "speak-now"
+      ],
+      "width": 1536,
+      "height": 2048,
+      "bytes": 234758,
+      "sha256": "a62bd38decb7aac9af84158312d9171d6d4f434f6f22851d348ebef58cefbe4c"
     },
     {
       "id": "wikimedia-56086898",

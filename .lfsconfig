@@ -1,2 +1,2 @@
 [lfs]
-	fetchexclude = apps/web/public/social/library/photos/**
+	fetchexclude = apps/web/public/social/library/photos/**,apps/web/public/social/library/video/**

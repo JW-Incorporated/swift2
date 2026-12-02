@@ -4369,6 +4369,264 @@
       "sha256": "4b6d668db76481a90f35d04eae8dd72c5614aaf2ac4ceb82eaeb3045cb67e243",
       "reason": "Wide stage panorama, band of several small figures, no single prominent subject",
       "date": "2026-12-01"
+    },
+    {
+      "id": "official-video-mw3kSNIxjqo-maxres1",
+      "sha256": "de2b5633411416ff0e5909a9f959e3983e8ea47d4a5ca445f230790842f6c004",
+      "reason": "Framed photo of a couple, two people, dark and small in frame; not a single subject",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "official-video-mw3kSNIxjqo-maxres2",
+      "sha256": "8930ed956b85ee03f1f7f63f3f9914544b41e94bf1c97afdec8c10822185210f",
+      "reason": "Two people share the frame; a man is equally dominant, so no single subject.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "official-video-j8pR1tyoRFc-maxres1",
+      "sha256": "2f00957eeef9c68d0285d96e2b2de5b237ae960df03a71b23623be494a66c6c9",
+      "reason": "Two people hugging, one back-facing; no single clear subject",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "official-video-j8pR1tyoRFc-maxres3",
+      "sha256": "95f6f0ffbc40f2796c6b8e8f496ade4099a6a13d5655817aa9f3a2aa1864b6fd",
+      "reason": "Three people, a man hugging someone is the focus; dim, not a single subject",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "official-video-LJC7mgjp5FQ-maxres1",
+      "sha256": "3e6893b35986ed8fa4efd7fabf1c379589d0e468eed24a5fadeef2f6f564d120",
+      "reason": "Group backstage shot; five people share the frame, no single main subject.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-25555873",
+      "sha256": "0874363b58b3fd4f80af12493512facf5449d063ef85e8c4ef112d174c276317",
+      "reason": "Wide dark stage shot; performer small in frame, dim and soft.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-25576619",
+      "sha256": "3562c182b5f81f4640b73bbec06acb681e1e3ca89e904e5df38ba43028dee3a7",
+      "reason": "Guitarist is equally prominent; she's turned away, not a single clear subject",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-25576620",
+      "sha256": "99f4020eb654ca762308c1d0eaeaa3301615b6b44d945596fd77ff67e469b9b2",
+      "reason": "A second man in a suit is prominent beside her, so no single clear subject.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-50843919",
+      "sha256": "2dfd65bc3b109b5f78dba75b876fb298dd2cfcf325e992f29238c1430d787226",
+      "reason": "Distant stage shot; performer is small, dark, soft, crowd in foreground",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-48212695",
+      "sha256": "e3a8d899f97f734b4c1e536430cbb76f2586820c43765c37fffeeb4a9fdccd37",
+      "reason": "Tiny distant performer in a dark venue; blurry; credit text overlay at bottom",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-49069497",
+      "sha256": "4de995583399d921e5cd89ec2c50972f1e9d46bec8d292f01e6c9b51ccf677c7",
+      "reason": "Pyro stage panorama, no prominent person; dark; credit text overlay",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-50550106",
+      "sha256": "ae337b40c0dfba81e46744e4694db83ceda3063071af2856fd2b0de7b97b4fa7",
+      "reason": "Wide stage shot; performer small, with dancers and crowd competing for attention.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-151881858",
+      "sha256": "d6f324beb59d5d57f8a2082c8fdaffa466eece4f33999dda4ce52dde58e503f5",
+      "reason": "Museum display of hats, no person; dim and blurry",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-51057808",
+      "sha256": "e79740d3fa10b6b1bb7b81d1b95dbff502a96c1dc401eb87f049f39b236345fd",
+      "reason": "Wide stage panorama; performer small among dancers, band, and crowd.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-15472259",
+      "sha256": "5a269d395d4dbd9e641175361b5ce3615237d465a7fcf1947627e1b45eac414d",
+      "reason": "Wide stage shot, several musicians, subject small, soft and dim",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-15675656",
+      "sha256": "90f82157418ada4b99d1508e00e93d93592329b902a9fe62c59e3fdd06a2f5e1",
+      "reason": "Dark, soft, side/back view of performer; poor lighting and sharpness",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-7807038",
+      "sha256": "00cf71cf90472ab2bc2044e12272dd141694f8fad3cd7f0d82314c4f1995b3ba",
+      "reason": "Distant stage panorama; performer small, dark, grainy, crowd dominates",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-76540866",
+      "sha256": "f25311fd1121e77378fc9c82cdee87d715ab960d2b2d3cb5190a5ca9d749259f",
+      "reason": "Wide stage shot, several performers small, blurry, crowd in foreground",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-155164418",
+      "sha256": "e979583924346d6ab2235a58442c8b83fe72baa4adadd91203daba38013c4b26",
+      "reason": "Wide stage shot; second person (back view) is large; singer small in frame",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-131115652",
+      "sha256": "7eb9fd0e7c6b80a69d317e4547ef1ab093f2e7aa697e5986213504bbb3ab33ef",
+      "reason": "Stadium/stage panorama with crowd; no prominent single person",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-151399425",
+      "sha256": "54bddd5a059aea16db3153dfcebfa818e28e1cde2cd29f30efc318f669418e9d",
+      "reason": "Dark venue shot; performer is tiny on a distant screen",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-151533669",
+      "sha256": "d916a1008fe5ed5acf59642aabd9dbee3d16d4b3e7cd64007ee93f3543c7cfc8",
+      "reason": "Dark wide arena shot; performer tiny, only visible on screen",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-169419261",
+      "sha256": "3f4488010dfab2889e23351bbd97ea96393419260c9c4704374137fb8d21a8b7",
+      "reason": "Good concert shot, but PGE Narodowy sponsor signage is prominent in the frame.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-192743253",
+      "sha256": "4c87c7a640078bcadbfda095a026c5e158d6b7d212e7abfb9d95fb511401d954",
+      "reason": "Crowd scene under a bridge; no single prominent person.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-155457129",
+      "sha256": "f4ec3e403e05d75c36e6639970d2880c62b18e7ddcb59fdcd84d5561474cacef",
+      "reason": "Stadium panorama; performer is a tiny speck, crowd dominates",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-135426768",
+      "sha256": "62e94b339ecfdda988a68d407ffe30dc007305d4064130bcea80359e8780cf5a",
+      "reason": "Back view of performer; face not visible, so rejected",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-135862606",
+      "sha256": "3f0f8bb9c4d99d94b3316bd716ac5c0c1b205777d253d91d54518da2b2cbe9c7",
+      "reason": "Wide stage shot of many dancers; no single prominent subject",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-141337289",
+      "sha256": "3a6c6902a6cd447775ee0cdc4ac1059855f190eed658c028e2c0a3c191042e38",
+      "reason": "Close-up of fans' wrists with friendship bracelets; no person pictured.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-156652836",
+      "sha256": "51ab11f426851f9f417054c7aa61d6b5b3a4806ea35a04d92af0711016eab641",
+      "reason": "Building and statue scene with RED letters; no person is the main subject.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-156688302",
+      "sha256": "d93af17b47897b50121d4d265f543f9320e5b9543b73acc799f0ce1bc4c9d77a",
+      "reason": "Photo of a sign, no person pictured; object/scenery rather than a person",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-190712383",
+      "sha256": "34123eaa9d3e64231bb0605b0afe45b85005a0791e28adcfa69868e0a8dbf481",
+      "reason": "Stadium panorama; many tiny performers in a line, no single prominent subject",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-151719670",
+      "sha256": "d4efa9a46e737d1d0e070186019edaf3c9a5af0843427f1691a01efa23eded01",
+      "reason": "Venue exterior at night; no prominent person, just a building and crowd.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-200065247",
+      "sha256": "8a64ed24be53c7786cdc35518219d0459ef1349d0f16927e5bc4aeebf39ef29e",
+      "reason": "Stadium wide shot; performer small, crowd hands and phones dominate foreground",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-150481777",
+      "sha256": "675af0312c27e592b0a553e21e3207aaa409250e93b44c90383135eafa42a17c",
+      "reason": "Back view, small figure in huge stadium panorama; dim and grainy",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-150482072",
+      "sha256": "41acc902c96a9794bf69ba4e40ea5794b8f2c6021694fc95457e50addac75fc6",
+      "reason": "Wide stage shot; performer is tiny, with band, phone and heads in the frame.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-151921335",
+      "sha256": "e8aca30b74166a73482bde32f01ba671e83dd4952898029178c42c8ab2013797",
+      "reason": "Gown on a museum mannequin; no person shown, just an object",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-156652835",
+      "sha256": "484eba0d8c1a7c0425cb0109a01e8cacf7a01a96319346845ad2d9acf6191beb",
+      "reason": "Building/stadium exterior with bracelet banner; no person pictured.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-151921336",
+      "sha256": "985b1c7e10ce329c28a88688cb358d49d8a3a5ce41bcc3ff471c292f80f6ceae",
+      "reason": "Gown on a mannequin in a museum display, no person pictured as subject",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-156652830",
+      "sha256": "36b2f9b1a1e0a16aaea906a3724e58cb9dc5c715bb7884f7bb764cda8f35bd2a",
+      "reason": "Photo of letters and building; no prominent person pictured",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-156652838",
+      "sha256": "eeb6de0531cfc7627ca78da4132bfe125592a2fde0bd4e4f897c803d3ff5c72a",
+      "reason": "Street scene of letters/bike stands; no prominent person",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-156652839",
+      "sha256": "2d6b7e3e933ab7a30673e58ec74036490b8681841541bb6335aa5375856eb5a1",
+      "reason": "Wide shot of many statues in a park; no single person is the subject.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-156652840",
+      "sha256": "7da0ffbc6df4f890fc4b9504dc5ab1419cd97f91a6ef325c87cb2753df7b1997",
+      "reason": "Light-up letters and tree scene; no prominent person, objects/buildings.",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wikimedia-156652841",
+      "sha256": "68a075b4b49c2995cba148f245d44a253573cf142fc9d766a92a459bf4c6b868",
+      "reason": "Street/building scene with letters; no prominent person",
+      "date": "2026-12-02"
     }
   ]
 }
