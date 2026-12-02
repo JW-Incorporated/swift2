@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   canonicalArticleUrl,
+  OUTLET_SUFFIX_PATTERN,
   planStorySources,
   storyVerification,
   type StorySourceCandidate,
@@ -270,5 +271,12 @@ describe('story source invariant', () => {
     ];
 
     expect(storyVerification(candidates)).toEqual({ status: 'corroborated', sourceCount: 2 });
+  });
+});
+
+describe('OUTLET_SUFFIX_PATTERN', () => {
+  it('strips a trailing " - Outlet" or " | Outlet"', () => {
+    expect('Swift sings - Parade Magazine'.replace(OUTLET_SUFFIX_PATTERN, '')).toBe('Swift sings');
+    expect('Swift sings | Yahoo Sports'.replace(OUTLET_SUFFIX_PATTERN, '')).toBe('Swift sings');
   });
 });
