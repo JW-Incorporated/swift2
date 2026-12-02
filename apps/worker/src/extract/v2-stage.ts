@@ -62,7 +62,7 @@ export interface ItemIdentity {
 /** Runs pass B + the writing gate + the judge. A hold keeps the pass-A text on the (unservable) row; it is never served. */
 export async function composeV2Item(
   db: SupabaseClient,
-  stores: { writer: ExtractUsageStore; judge: ExtractUsageStore },
+  stores: { writer: ExtractUsageStore; judge: ExtractUsageStore; draftChecks?: boolean },
   item: V2Item,
   sources: readonly ClusterSource[],
   eraId: string,
@@ -105,7 +105,7 @@ export async function composeV2Item(
 /** v2 merge: re-runs the writer once from the merged facts and returns the prose, facts and score for the shared merge write (one atomic update). A deferral is a retry (nothing written); a quality hold returns no rewrite so the original copy stays and only sources/heat are added. */
 export async function rewriteMergedOriginal(
   db: SupabaseClient,
-  stores: { writer: ExtractUsageStore; judge: ExtractUsageStore },
+  stores: { writer: ExtractUsageStore; judge: ExtractUsageStore; draftChecks?: boolean },
   item: V2Item,
   sources: readonly ClusterSource[],
   eraId: string,
@@ -125,11 +125,11 @@ export async function rewriteMergedOriginal(
 type Stores = { writer: ExtractUsageStore; judge: ExtractUsageStore };
 type StoryAttempts = { id: string; v2_attempts?: number };
 
-/** Live path for one story: compose, record the draft-check stats, and on a deferral count it and record the attempt (undefined = retry next cycle). */
+/** Live path for one story (the only callers that opt in to the fresh-draft checks, with the merge path below): compose, record the draft-check stats, and on a deferral count it and record the attempt (undefined = retry next cycle). */
 export async function composeForStory(
   db: SupabaseClient, result: ExtractStageResult, stores: Stores, story: StoryAttempts, item: V2Item, sources: readonly ClusterSource[], eraId: string,
 ): Promise<{ item: ExtractedCurrentItem; v2: WriterV2Write } | undefined> {
-  const composed = await composeV2Item(db, stores, item, sources, eraId);
+  const composed = await composeV2Item(db, { ...stores, draftChecks: true }, item, sources, eraId);
   recordDraftChecks(result, story.id, composed.trace);
   if (composed.v2.holdReason && DEFERRED_HOLDS.includes(composed.v2.holdReason)) {
     result.v2Deferred += 1;
@@ -143,7 +143,7 @@ export async function composeForStory(
 export async function rewriteMergedForStory(
   db: SupabaseClient, result: ExtractStageResult, stores: Stores, story: StoryAttempts, item: V2Item, sources: readonly ClusterSource[], eraId: string,
 ): Promise<Awaited<ReturnType<typeof rewriteMergedOriginal>> | 'retry'> {
-  const rewritten = await rewriteMergedOriginal(db, stores, item, sources, eraId, (trace) => recordDraftChecks(result, story.id, trace));
+  const rewritten = await rewriteMergedOriginal(db, { ...stores, draftChecks: true }, item, sources, eraId, (trace) => recordDraftChecks(result, story.id, trace));
   if (!rewritten.deferred) return rewritten;
   result.dedupeMerged -= 1;
   result.v2Deferred += 1;

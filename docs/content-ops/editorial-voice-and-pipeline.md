@@ -92,7 +92,7 @@ string) are now matched by `content.voice.ai-tell` in the same checker.
 
 ### Enforced by code on fresh news drafts (2026-12-02)
 
-The news worker checks every fresh two-pass draft (lead and body) for three
+The hourly news worker cycle (not backfill runs) checks every fresh two-pass draft (lead and body) for three
 things this guide and the writer prompt already forbid; the list lives in
 `packages/shared/src/current-item-draft-checks.ts`:
 

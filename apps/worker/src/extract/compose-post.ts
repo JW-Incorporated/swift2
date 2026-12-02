@@ -62,6 +62,8 @@ export interface ComposeDeps {
   noRewrite?: boolean;
   /** Tuning harness only: also judge a draft the writing gate rejected; the hold outcome is unchanged. */
   judgeAll?: boolean;
+  /** Opt in to the fresh-draft checks. Only the hourly live cycle sets it (v2-stage `composeForStory`, `rewriteMergedForStory`); backfill, shadow and the harness leave it unset, so the checks stay off there. */
+  draftChecks?: boolean;
   /** Tests only: the environment the NEWS_WRITER_DRAFT_CHECKS switch is read from. */
   env?: NodeJS.ProcessEnv;
 }
@@ -99,7 +101,7 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
   const sources = input.sources.map((s) => ({ name: s.outletName, url: s.url }));
   const { factAttributions, factClaims } = factGrounding(input.facts);
   const factLines = input.facts.map((f) => `[${f.id}] ${f.claim} (${f.attribution}, ${f.confidence})`);
-  const draft = draftChecksEnabled(deps.env);
+  const draft = deps.draftChecks === true && draftChecksEnabled(deps.env);
 
   /** Harness only (judgeAll): score a draft the gate or validation rejected; the hold outcome is unchanged. */
   const scoreAnyway = async (lead: string, body: string, citations: WriterParagraph['sentences']): Promise<void> => {

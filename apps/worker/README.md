@@ -79,7 +79,9 @@ npm run news --workspace @swift2/worker
   id, video id and channel.
 - Fresh-draft checks (`NEWS_WRITER_DRAFT_CHECKS`, on unless `off`, `0`,
   `false`, `disabled` or `no`; read by `src/extract/compose-post.ts`, not set
-  in the workflow): the two-pass writer's draft is also checked for stock
+  in the workflow; the hourly live cycle only: `composeForStory` and
+  `rewriteMergedForStory` opt in with `draftChecks: true`, while backfill,
+  shadow and the harness never run them): the two-pass writer's draft is also checked for stock
   closers, process text and "is said to"-style hedges
   (`packages/shared/src/current-item-draft-checks.ts`). Process text is strict:
   the one existing rewrite names it, and a second trip holds as

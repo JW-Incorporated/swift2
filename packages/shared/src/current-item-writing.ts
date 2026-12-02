@@ -236,7 +236,7 @@ export function evaluateCurrentItemWriting(
   const draftHits: DraftCheckHit[] = [];
   if (options.draft) {
     // The writer does not write the headline, so only the lead and body count: a rewrite can fix them.
-    const saidTo = [lead, body].map(findSaidToHedges);
+    const saidTo = [lead, body].map((text) => findSaidToHedges(text, HEDGE_WORDS));
     if (
       !reasons.includes('hedge_overuse')
       && (countHedges(lead) + saidTo[0]!.length > t.leadMaxHedges

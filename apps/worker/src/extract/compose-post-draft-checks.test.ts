@@ -54,11 +54,12 @@ const PASS = verdict();
 const STOCK = 'stock_closer:a very <era> kind of';
 
 /** Fake writer returns the drafts in order; fake judge scores by draft: `d0` for the original (first) draft's body, `d1` for any other. */
-async function run(drafts: WriterAttempt[], judges: { d0?: unknown; d1?: unknown } = {}, env: NodeJS.ProcessEnv = {}) {
+async function run(drafts: (WriterAttempt | WriterResult)[], judges: { d0?: unknown; d1?: unknown } = {}, env: NodeJS.ProcessEnv = {}, draftChecks = true) {
   const write = vi.fn<(s: unknown, i: { rewriteReasons?: readonly string[] }) => Promise<WriterResult>>();
-  for (const d of drafts) write.mockResolvedValueOnce({ status: 'ok', draft: d });
-  const judgeFn = vi.fn(async (_s: unknown, i: JudgeInput) => (i.body === drafts[0]!.body && i.lead === drafts[0]!.lead ? judges.d0 ?? PASS : judges.d1 ?? PASS));
-  const result = await composePost({ writer: store, judge: store, write: write as never, judgeFn: judgeFn as never, env }, INPUT);
+  for (const d of drafts) write.mockResolvedValueOnce('status' in d ? d : { status: 'ok', draft: d });
+  const first = drafts[0] as WriterAttempt;
+  const judgeFn = vi.fn(async (_s: unknown, i: JudgeInput) => (i.body === first.body && i.lead === first.lead ? judges.d0 ?? PASS : judges.d1 ?? PASS));
+  const result = await composePost({ writer: store, judge: store, write: write as never, judgeFn: judgeFn as never, env, draftChecks }, INPUT);
   return { result, write, judgeFn, judgedBodies: judgeFn.mock.calls.map((c) => c[1].body) };
 }
 
@@ -112,6 +113,34 @@ describe('advisory checks (stock closer, said-to hedge): can improve a post, nev
     expect(judgedBodies).toEqual([d0.body]);
   });
 
+  it('D1 writer deferred: falls back to D0 (2 writer calls, 1 judge call)', async () => {
+    const d0 = draft([CLOSER]);
+    const { result, write, judgedBodies } = await run([d0, { status: 'deferred', reason: 'writer budget exhausted' }]);
+    expect(result).toMatchObject({ status: 'ok', body: d0.body });
+    expect(result.trace.fellBackToOriginal).toBe(true);
+    expect(write).toHaveBeenCalledTimes(2);
+    expect(judgedBodies).toEqual([d0.body]);
+  });
+
+  it('D1 judge deferred: falls back to D0 (2 writer calls, 2 judge calls)', async () => {
+    const d0 = draft([CLOSER]);
+    const { result, write, judgedBodies } = await run([d0, draft()], { d1: { status: 'deferred', reason: 'unavailable' } });
+    expect(result).toMatchObject({ status: 'ok', body: d0.body });
+    expect(result.trace.fellBackToOriginal).toBe(true);
+    expect(write).toHaveBeenCalledTimes(2);
+    expect(judgedBodies).toEqual([draft().body, d0.body]);
+  });
+
+  it('D1 invalid: falls back to D0 (2 writer calls, 1 judge call)', async () => {
+    const d0 = draft([CLOSER]);
+    const invalid: WriterResult = { status: 'invalid', reasons: ['lead is 9 characters; the minimum is 200'] };
+    const { result, write, judgedBodies } = await run([d0, invalid]);
+    expect(result).toMatchObject({ status: 'ok', body: d0.body });
+    expect(result.trace.fellBackToOriginal).toBe(true);
+    expect(write).toHaveBeenCalledTimes(2);
+    expect(judgedBodies).toEqual([d0.body]);
+  });
+
   it('never worse than with the checks off, for every judge outcome on D0 and D1', async () => {
     for (const d0Verdict of [PASS, verdict('voice')]) {
       for (const d1Verdict of [PASS, verdict('grounding')]) {
@@ -148,6 +177,14 @@ describe('strict and mixed paths', () => {
   it('NEWS_WRITER_DRAFT_CHECKS=off skips the checks: the same draft goes straight to the judge', async () => {
     const { result, write } = await run([draft([CLOSER])], {}, { NEWS_WRITER_DRAFT_CHECKS: 'off' });
     expect(write).toHaveBeenCalledTimes(1);
+    expect(result.status).toBe('ok');
+    expect(result.trace.draftChecks).toBeUndefined();
+  });
+
+  it('a caller that does not opt in (backfill, shadow, harness) never runs the checks: a process-text draft goes to the judge', async () => {
+    const { result, write, judgeFn } = await run([draft([PROCESS])], {}, {}, false);
+    expect(write).toHaveBeenCalledTimes(1);
+    expect(judgeFn).toHaveBeenCalledTimes(1);
     expect(result.status).toBe('ok');
     expect(result.trace.draftChecks).toBeUndefined();
   });

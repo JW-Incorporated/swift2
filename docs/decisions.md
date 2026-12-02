@@ -9,7 +9,7 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ## 2026-12-02 — Fresh-draft checks: stock closers, process text and said-to hedges send a news draft back
 
-**Decision (Claude, reversible).** `evaluateCurrentItemWriting` gains a `draft` option, off by default. Only `composePost` sets it, on the writer's fresh two-pass draft. With it on, the gate also reports:
+**Decision (Claude, reversible).** `evaluateCurrentItemWriting` gains a `draft` option, off by default. `composePost` sets it only when its caller opts in with `draftChecks: true`. The only callers that opt in are the hourly live cycle's two compose paths in `apps/worker/src/extract/v2-stage.ts`: `composeForStory` (new items) and `rewriteMergedForStory` (the merge rewrite). Backfill (`backfill-force.ts`, `backfill-rewrite.ts`), shadow mode, the tuning and calibration harness, and every read-time caller never run the checks. With the option on, the gate also reports:
 - `stock_closer:<label>`: a closer that could end any story (writer prompt: "Never write a stock closer that could follow any story"), from a short list seeded from the live feed.
 - `process_text:<label>`: the pipeline describing itself ("automated monitoring", "alerts do not specify", "the provided facts", a leaked `[f1]` id).
 - `hedge_said_to`: "is/was said/reported/believed to be/have" and "reported as" in the lead or body, added to the existing hedge count under the existing limits (lead 0, body 2). The headline is not counted, because the writer cannot rewrite it.
@@ -23,6 +23,8 @@ The phrases live in `packages/shared/src/current-item-draft-checks.ts`, not `voi
 - **On any rewrite, advisory reasons are ignored.** So no hold reason is ever `writing_quality:stock_closer:*` or `writing_quality:hedge_said_to`.
 
 **Calls per story.** A story still gets at most two writer calls and two judge calls. The fallback branch is D0 write, D1 write, D1 judge, D0 judge; today's worst case is D0 write, D0 judge, D1 write, D1 judge. Each call reserves once on its own ledger (`usage_daily` writer/judge, per-run and daily caps), so the ledgers see the same per-story maximum.
+
+**Budget effect.** No single story spends more than today's worst case. But a story whose first draft trips any check now spends a second writer call where it used to spend one: the current copy of 16 of the 53 live items trips one. So the per-run writer cap (`WRITER_PER_RUN_CAP`, 40) is reached sooner. Once it is spent, the rest of the cycle's stories defer (`writerBudgetExhausted`). A deferral also counts toward `V2_MAX_ATTEMPTS = 3`, after which a story is given up. Watch `draftCheckTrips`, `draftFallbacksToOriginal` and `writerBudgetExhausted` in the `cycle complete` log for the first days. If the cap bites, set `NEWS_WRITER_DRAFT_CHECKS=off`.
 
 **Visible.** Each trip logs `news-worker: draft check story=<id> check=<reason> matched="<text>"`. An advisory trip that survives the rewrite logs `advisory_after_rewrite=...`, and a fallback logs one line. The cycle stats gain `draftCheckTrips` (per reason) and `draftFallbacksToOriginal`.
 

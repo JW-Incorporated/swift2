@@ -28,6 +28,8 @@ describe('stock closers (sentences from the live feed, 2026-12-02)', () => {
     'Fans could buy the vinyl until Friday at midnight.',
     'Her self-directed video for "The Fate of Ophelia" is also up for Video of the Year.',
     'Homma called the set "a lovely way to close the season" in a statement.',
+    'Organizers said anyone could ask for a refund until Friday.',
+    'Fans could ask for a replacement wristband at the box office.',
     'It was the kind of night the museum plans a year ahead for.',
   ])('leaves alone: %s', (sentence) => {
     expect(reasons(sentence)).toEqual([]);
@@ -55,6 +57,10 @@ describe('process text', () => {
     'The storefront and the official site both picked up a wave of changes, with new listings for digital buyers.',
     'Fans flagged the tracklist change within hours.',
     'Ticket alerts went out on Monday morning.',
+    'Given context from the 2019 interview, the line reads differently now.',
+    'The settlement turns on the facts given by both sides.',
+    'Ticketmaster said automated checks flagged bot accounts during the presale.',
+    'NWS flagged severe-weather alerts for the stadium on Saturday.',
   ])('leaves alone: %s', (sentence) => {
     expect(reasons(sentence)).toEqual([]);
   });
@@ -83,6 +89,11 @@ describe('said-to hedges', () => {
     expect(findSaidToHedges('Travis and Jason Kelce said the couple skipped the sit-down portion.')).toEqual([]);
     expect(findSaidToHedges('Kelce joked that it "is said to be the best party" of the year.')).toEqual([]);
     expect(findSaidToHedges('What was said to him stayed private.')).toEqual([]);
+  });
+
+  it('skips a span the existing hedge counter already matched, so "it is said to be" counts once', () => {
+    expect(findSaidToHedges('It is said to be a demo session.', /\bit is said\b/gi)).toEqual([]);
+    expect(findSaidToHedges('It is said to be a demo, and she is said to have stayed late.', /\bit is said\b/gi)).toEqual(['is said to have']);
   });
 });
 
@@ -116,6 +127,11 @@ describe('fresh draft only: evaluateCurrentItemWriting({ draft: true })', () => 
       expect(evaluateCurrentItemWriting(input, { legacy: true })).toEqual({ ok: true });
     }
     expect(evaluateCurrentItemWriting(INPUT, { legacy: true, draft: true })).toEqual({ ok: true });
+  });
+
+  it('counts "it is said to be" once (existing counter), not twice, against the body limit of 2', () => {
+    const body = `${BODY} It is said to be a demo session. It is said to be a long one.`;
+    expect(evaluateCurrentItemWriting({ ...INPUT, body }, { legacy: true, draft: true })).toEqual({ ok: true });
   });
 
   it('does not count a said-to hedge in the headline, which the writer cannot rewrite', () => {
