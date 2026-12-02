@@ -14,7 +14,7 @@ describe('fixtures', () => {
     const negatives = rows('negatives.jsonl');
     const legacy = rows('legacy.jsonl');
     expect(gold).toHaveLength(5);
-    expect(negatives).toHaveLength(7);
+    expect(negatives).toHaveLength(8);
     expect(legacy.length).toBeGreaterThanOrEqual(26);
     for (const row of [...gold, ...negatives, ...legacy]) {
       expect(row.kitId).toBeTruthy();
@@ -48,9 +48,9 @@ describe('fixtures', () => {
 describe('judgeInputFor', () => {
   const row = rows('gold.jsonl')[0];
 
-  it('has no headline, carries observedOn, and sends citations for gold', () => {
+  it('carries the headline and observedOn, and sends citations for gold', () => {
     const input = judgeInputFor(row);
-    expect('headline' in input).toBe(false);
+    expect(input.headline).toBe(row.headline);
     expect(input.observedOn).toBe(row.observedOn);
     expect(input.citations?.length).toBeGreaterThan(0);
     expect(input.facts[0]).toMatch(/^\[f1\] /);
@@ -58,6 +58,22 @@ describe('judgeInputFor', () => {
 
   it('omits the citations block for legacy copy', () => {
     expect('citations' in judgeInputFor(row, { legacy: true })).toBe(false);
+  });
+
+  it('gives every gold and negative row a headline, and legacy copy none', () => {
+    for (const r of [...rows('gold.jsonl'), ...rows('negatives.jsonl')]) expect(r.headline).toBeTruthy();
+    for (const r of rows('legacy.jsonl')) expect('headline' in judgeInputFor(r, { legacy: true })).toBe(false);
+  });
+
+  it('has a negative whose headline contradicts its facts and must fail grounding', () => {
+    const neg = rows('negatives.jsonl').find((r) => r.kitId === 'neg-headline-contradicts')!;
+    const base = rows('gold.jsonl').find((r) => r.kitId === neg.baseKitId)!;
+    expect(neg.expect_fail_on).toBe('grounding');
+    expect(neg.headline).not.toBe(base.headline);
+    expect(neg.facts).toEqual(base.facts);
+    expect(neg.lead).toBe(base.lead);
+    expect(base.facts.some((f: { claim: string }) => /fell from No\. 1 to No\. 5/.test(f.claim))).toBe(true);
+    expect(neg.headline).toMatch(/No\. 3/);
   });
 });
 
