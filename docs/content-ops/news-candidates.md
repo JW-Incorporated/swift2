@@ -27,6 +27,46 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Shows Vintage Glam at Red Carpet Event
+
+- first seen: 2026-12-02 23:36 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: At a recent red carpet event, Taylor Swift showcased a vintage glam look featuring a bouncy ponytail and sparkly winter nails. The style drew attention for its elegant and festive touches.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-brings-vintage-glam-205958831.html
+
+## Taylor Swift addresses AI's impact on her music
+
+- first seen: 2026-12-02 23:36 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: In a recent statement, Taylor Swift expressed her commitment to protecting her music from the implications of artificial intelligence, asserting her willingness to take necessary actions for its safeguarding.
+- sources:
+  - [established] Billboard — https://www.billboard.com/pro/taylor-swift-talks-ai-music-new-interview-julia-roberts/
+
+## Taylor Swift Speaks at THR's Women in Entertainment Brunch
+
+- first seen: 2026-12-02 23:36 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift delivered an award speech at The Hollywood Reporter's Women in Entertainment Brunch, highlighting her views and experiences in the industry.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/awards/taylor-swift-speech-leadership-award-women-in-entertainment-1236393312/
+
+## Taylor Swift Advocates for Music Protection Against AI Legislation
+
+- first seen: 2026-12-02 23:36 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is voicing her concerns regarding the impact of AI on her music and supporting legislative measures aimed at protecting artists' rights. The discussion centers on various proposed bills that address these concerns.
+- sources:
+  - [unverified] Newsweek — https://www.newsweek.com/entertainment/taylor-swift-ai-music-no-fakes-train-act-12787723
+
+## Taylor Swift Accepts Leadership Award, Shares Insights on Leadership
+
+- first seen: 2026-12-02 23:36 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift received the Sherry Lansing Leadership Award at the Women in Entertainment Gala, where she shared her perspectives on effective leadership drawn from her experiences.
+- sources:
+  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-sherry-lansing-women-leadership-award-speech-1235667913/
+
 ## Taylor Swift discusses potential 2028 tour plans
 
 - first seen: 2026-12-02 22:40 UTC | category: tour | importance: 5
@@ -972,43 +1012,3 @@ Stories: 120
 - summary: At the 2026 CMA Awards, Taylor Swift showcased two pairs of Jimmy Choo shoes, beginning the evening in metallic gold sandals. She also presented the Willie Nelson Lifetime Achievement Award to Brooks & Dunn during the event.
 - sources:
   - [established] WWD — Taylor Swift tag — https://wwd.com/footwear-news/shoe-trends/taylor-swift-jimmy-choo-shoes-2026-cma-awards-1239427235/
-
-## New 6G Chip Design Aims to Enhance Connectivity for Large Crowds
-
-- first seen: 2026-11-30 12:46 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A new 6G chip design could improve connectivity for large crowds, such as those at Taylor Swift events. This advancement aims to facilitate better communication and internet access in high-density areas.
-- sources:
-  - [unverified] Tech Xplore — https://techxplore.com/news/2026-11-taylor-swiftsize-crowds-stay-6g.html
-
-## Taylor Swift's Legal Team Responds to Trademark Lawsuit
-
-- first seen: 2026-11-30 12:46 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's lawyers are actively responding to the lawsuit concerning the 'Life of a Showgirl' trademark. The legal proceedings highlight the ongoing disputes over trademark rights within the entertainment industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-lawyers-push-back-115350056.html
-
-## Taylor Swift's Merch Store Discounts Vinyl for Cyber Monday 2026
-
-- first seen: 2026-11-30 12:46 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's Official Merch Store is providing discounts of up to 26% on vinyl records for Cyber Monday 2026.
-- sources:
-  - [unverified] Holler Country — https://holler.country/news/breaking/taylor-swifts-official-merch-store-is-offering-up-to-26-off-vinyl-for-cyber-monday-2026/
-
-## Fox News Star Critiques Taylor Swift's Personality
-
-- first seen: 2026-11-30 12:46 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A Fox News personality expressed strong disapproval of Taylor Swift, calling her a 'mean girl.' This marks another instance of celebrity criticism in the media.
-- sources:
-  - [unverified] thecomeback.com — https://thecomeback.com/pop-culture/i-do-think-shes-a-mean-girl-fox-news-star-cant-stand-taylor-swift-as-a-person.html
-
-## Fans React to Controversial Hit on Travis Kelce
-
-- first seen: 2026-11-30 09:48 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Fans of Taylor Swift express their displeasure towards a player from the Bills after a controversial hit on Travis Kelce. The reactions have sparked conversations about the connection between Swift and Kelce.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/buffalo-bills/taylor-swift-fans-warning-bills-db-travis-kelce-hit/
