@@ -87,6 +87,44 @@ export function unionSocial(ledgerFiles, mainFiles) {
 }
 
 const jsonOf = async (gh, args) => JSON.parse((await gh(args)).stdout || '[]');
+const runsOf = (out) => {
+  if (!Array.isArray(out?.workflow_runs)) throw new Error('runs response has no workflow_runs');
+  return out.workflow_runs;
+};
+const fileOf = (p) => String(p ?? '').split('@')[0].split('/').pop();
+
+/**
+ * Startup failures in the last W1_WINDOW_H hours (any event, any branch), grouped per workflow,
+ * with each workflow's newest run that did start. One call per page, plus one per affected workflow.
+ * Paging stops at W1_MAX_PAGES; `capped` says the list was cut there.
+ */
+export async function startupFailures(gh, repo, now) {
+  const since = new Date(now - T.W1_WINDOW_H * 3_600_000).toISOString().replace(/\.\d+Z$/, 'Z');
+  const runs = [];
+  let capped = false;
+  for (let page = 1; page <= T.W1_MAX_PAGES; page += 1) {
+    const rows = runsOf(await jsonOf(gh, ['api', `repos/${repo}/actions/runs?status=startup_failure&created=%3E%3D${since}&per_page=${T.W1_PAGE_SIZE}&page=${page}`]));
+    runs.push(...rows.filter((r) => r?.conclusion === 'startup_failure'));
+    if (rows.length < T.W1_PAGE_SIZE) break;
+    if (page === T.W1_MAX_PAGES) capped = true;
+  }
+  const byId = new Map();
+  for (const r of runs) {
+    const w = byId.get(r.workflow_id) ?? { id: r.workflow_id, file: fileOf(r.path), failures: 0, events: new Set(), firstAt: r.created_at, lastAt: r.created_at };
+    w.failures += 1;
+    w.events.add(String(r.event));
+    if (Date.parse(r.created_at) < Date.parse(w.firstAt)) w.firstAt = r.created_at;
+    if (Date.parse(r.created_at) > Date.parse(w.lastAt)) w.lastAt = r.created_at;
+    byId.set(r.workflow_id, w);
+  }
+  const workflows = [];
+  for (const w of byId.values()) {
+    const recent = runsOf(await jsonOf(gh, ['api', `repos/${repo}/actions/workflows/${w.id}/runs?per_page=${T.W1_RECENT_RUNS}`]));
+    const started = recent.find((r) => r?.conclusion !== 'startup_failure');
+    workflows.push({ file: w.file, failures: w.failures, events: [...w.events].sort(), firstAt: w.firstAt, lastAt: w.lastAt, lastStartedAt: started?.created_at ?? null });
+  }
+  return { capped, total: runs.length, workflows };
+}
 
 export function makeCollectors({ fetchImpl = fetch, gh, env = process.env, root, repo }) {
   return {
@@ -127,6 +165,7 @@ export function makeCollectors({ fetchImpl = fetch, gh, env = process.env, root,
       .then((rows) => rows.filter((r) => String(r.headRefName).startsWith('vault/'))),
     openPrs: async () => (await jsonOf(gh, ['pr', 'list', '--repo', repo, '--state', 'open', '--limit', '200', '--json', 'number,isDraft,labels,autoMergeRequest']))
       .map((p) => ({ number: p.number, isDraft: p.isDraft, labels: (p.labels ?? []).map((l) => l.name), autoMergeRequest: p.autoMergeRequest })),
+    workflowRuns: async () => startupFailures(gh, repo, Date.now()),
     alerts: async () => jsonOf(gh, ['issue', 'list', '--repo', repo, '--state', 'open', '--label', T.A1_LABEL, '--limit', '100', '--json', 'number,createdAt,title']),
     humanActions: async () => entriesWithVerify(readFileSync(path.join(root, HUMAN_ACTIONS_PATH), 'utf8'))
       .map((e) => ({ number: e.number, text: [e.title, ...e.block].join('\n') })),

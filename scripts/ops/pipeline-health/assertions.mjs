@@ -157,6 +157,26 @@ export function a1h(issues, entries) {
   return res('A1H', 'Alerts', 'info', `Alerts: ${n} alert${n === 1 ? ' waits' : 's wait'} on the owner: ${has.map((h) => `HA #${h}`).join(', ')}`);
 }
 
+const plural = (n, one, many) => (n === 1 ? one : many);
+
+/** `runs` = { capped, total, workflows: [{ file, failures, events, firstAt, lastAt, lastStartedAt }] }. */
+export function w1(runs, now) {
+  if (!runs || !Array.isArray(runs.workflows)) return unknown('W1', 'Workflows', 'Workflow runs');
+  const rows = runs.workflows.filter((w) => Number.isFinite(ms(w?.lastAt)) && Number.isFinite(ms(w?.firstAt)));
+  const isBroken = (w) => w.failures >= T.W1_RED_COUNT && !(ms(w.lastStartedAt) > ms(w.lastAt));
+  const broken = rows.filter(isBroken);
+  const other = rows.filter((w) => !isBroken(w));
+  const item = (w) => `${String(w.file).replace(/[^A-Za-z0-9._-]/g, '')} (${w.failures} startup ${plural(w.failures, 'failure', 'failures')} in ${T.W1_WINDOW_H}h, ${(w.events ?? []).map((e) => String(e).replace(/[^a-z_]/g, '')).join('/')}, first ${ageText((now - ms(w.firstAt)) / HOUR)} ago${ms(w.lastStartedAt) > ms(w.lastAt) ? ', ran since' : ''})`;
+  const list = (ws, cap = 8) => `${ws.slice(0, cap).map(item).join('; ')}${ws.length > cap ? ' …' : ''}`;
+  const cappedNote = runs.capped ? ` (${T.W1_MAX_PAGES * T.W1_PAGE_SIZE}+ startup failures in ${T.W1_WINDOW_H}h; counts are partial)` : '';
+  if (!rows.length) return res('W1', 'Workflows', 'green', `Workflows: no workflow failed to start in the last ${T.W1_WINDOW_H}h`);
+  if (!broken.length) {
+    return res('W1', 'Workflows', 'yellow', `Workflows: ${other.length} ${plural(other.length, 'workflow', 'workflows')} failed to start in the last ${T.W1_WINDOW_H}h: ${list(other)}${cappedNote}`);
+  }
+  const rest = other.length ? `; also failed to start: ${list(other)}` : '';
+  return res('W1', 'Workflows', 'red', `Workflows: ${broken.length} ${plural(broken.length, 'workflow cannot', 'workflows cannot')} start: ${list(broken)}${rest}${cappedNote}`);
+}
+
 export function h1(cache, now) {
   const at = ms(cache?.asOf);
   if (!Number.isFinite(at)) return res('H1', 'Self', 'red', 'Verdict: no pipeline verdict has been computed yet');
@@ -170,7 +190,7 @@ export function runAssertions(inputs, now) {
   return [
     n1(inputs.feed, now), n2(inputs.feed), n3(inputs.era), n3l(inputs.feed, now),
     s1(inputs.social, now), s2(inputs.queue, now), s3(inputs.social, now), s4(inputs.switches),
-    v1(inputs.vaultPrs, now), p1(inputs.openPrs, now),
+    v1(inputs.vaultPrs, now), p1(inputs.openPrs, now), w1(inputs.workflowRuns, now),
     a1(inputs.alerts, now, inputs.humanActions), a1h(inputs.alerts, inputs.humanActions),
   ];
 }
