@@ -30,9 +30,9 @@ const quoted = (alt) => JSON.stringify(alt.length > 70 ? `${alt.slice(0, 70)}…
 
 /**
  * `id: reason` findings for `photos` (the library's `photos` array). An entry
- * the pool can never offer (an official-video still, #7111) is not checked: no
- * draft can carry its alt. Making those shippable makes them fail here, which is
- * the point — they need descriptions before they can post.
+ * the pool can never offer (an official-video still, #7111, or a `blocked`
+ * photo) is not checked: no draft can carry its alt. Making one shippable makes
+ * it fail here, which is the point — it needs a description before it can post.
  */
 export function altTextFindings(photos, legacy = TITLE_ALT_LEGACY) {
   if (!Array.isArray(photos)) return [];

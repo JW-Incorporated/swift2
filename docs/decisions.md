@@ -19,6 +19,8 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Not checked:** official-video stills, which the pool never offers (#7111). Making them shippable makes them fail the gate.
 
+**Blocked photos (same day, owner-directed):** a library entry may carry `blocked: "<reason>"`. A blocked photo is never offered (`isUnshippablePhotoEntry` and `selectSocialPhoto` in `scripts/social/lib/photo-library.mjs`), a draft bound to one fails `validatePhotoInventoryBinding` with the reason, and a padded variant must carry the same field (`validatePhotoLibrary`). Blocked rather than deleted because the library's ids are the sourcing run's memory of what it imported; a deleted entry would be re-imported. Deleting the field unblocks. 35 photographs (47 entries with their variants) were blocked after every shippable photo was looked at: 1 that is not Taylor Swift (a street performer), 17 second copies of another entry (7 of them of a picture already posted), and all 17 Reddit-sourced photographs, which are photo-shoot, red-carpet, paparazzi or behind-the-scenes images filed as Eras Tour fan photos (16 credited `u/unknown`). Credits were not edited. The draw pool went from 167 to 160. 16 of the 17 Reddit photographs had already been posted before this change; whether those posts stay up is the owner's call and is not decided here.
+
 ---
 
 ## 2026-12-02 — News worker: one established-outlet list, mainstream desks added, floor holds logged and re-opened (editorial bar unchanged)
