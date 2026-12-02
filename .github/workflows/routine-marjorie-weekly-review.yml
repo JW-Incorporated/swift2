@@ -182,6 +182,37 @@ jobs:
       issues: write
       actions: write
 
+  # #7226: Step 5b asks for the build desk by saving
+  # .scratch/out/start-build-desk.json; this plain job starts it on the workflow
+  # token (`actions: write`). The agent holds no dispatch credential. The file is
+  # read as data and only an allowlisted workflow name is dispatched
+  # (scripts/ops/start-build-desk.mjs). A green no-op when nothing was saved.
+  start-build-desk:
+    needs: run
+    if: always() && needs.run.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Download the agent's output files (same run)
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: marjorie-weekly-review-out
+          path: .scratch/out
+      - name: Start the build desk if asked (data only)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/ops/start-build-desk.mjs
+
   # Fable's weekly rewrite of docs/strategy/growth-strategy.md (Step 1c of the
   # prompt). The agent wrote `.scratch/out/growth-strategy.md` into the same
   # artifact; strategy-pr.yml validates it as data (headings, a Summary of at most
