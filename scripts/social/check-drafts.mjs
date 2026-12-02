@@ -116,6 +116,8 @@ import { isLfsPointerBuffer } from './lib/lfs-pointer.mjs';
 import { ALLOWED_MEDIA_EXTENSIONS, IG_MAX_ASPECT_RATIO, IG_MIN_ASPECT_RATIO } from './lib/photo-dimensions.mjs';
 import { loadStrategyParams, KNOWN_MEDIA_KINDS } from './lib/strategy-params.mjs';
 import { cardSidecarPath, checkCardMedia, checkExperiment, photoMixWarning } from './lib/draft-taste.mjs';
+import { validateVideoItem } from './lib/video-item.mjs';
+import { asImageItem, checkVideoReuse, imageMediaOf, loadVideoLibrary, recordedPosterSize, validateVideoBinding } from './lib/video-library.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 // S2 (docs/decisions.md 2026-10-01): the TASTE thresholds below — media kinds,
@@ -171,6 +173,9 @@ const PHOTO_PREFIX = '/social/library/photos/';
 const PHOTO_LIBRARY = JSON.parse(readFileSync(path.join(ROOT, 'social', 'photo-library.json'), 'utf8')).photos;
 const PHOTO_LIBRARY_BY_ID = new Map(PHOTO_LIBRARY.map((photo) => [photo.id, photo]));
 const PHOTO_LIBRARY_BY_PATH = new Map(PHOTO_LIBRARY.map((photo) => [photo.mediaPath, photo]));
+// The rendered-video inventory (#7318). Empty until the renderer lands its
+// first videos, and a `video` draft must name an entry — see lib/video-library.mjs.
+const VIDEO_LIBRARY = loadVideoLibrary(ROOT);
 // Tree Overhaul T5 (round 2 review) — this is the PR-time gate, the one that
 // is supposed to stop a bad draft before a PR is ever opened, so it must read
 // the same active-rules ledger validate-queue.mjs's CI backstop does. Own,
@@ -668,7 +673,7 @@ function checkInventoryPhotoBinding(item, tile) {
   return [];
 }
 
-export async function checkMedia(file, item, recentIgPosted, allQueueItems = [], params = PARAMS) {
+export async function checkMedia(file, item, recentIgPosted, allQueueItems = [], params = PARAMS, videoLibrary = VIDEO_LIBRARY) {
   const findings = [];
   if (item.platform === 'instagram' && !item.media?.length) {
     findings.push('media: Instagram drafts require at least one image in `media`.');
@@ -683,6 +688,8 @@ export async function checkMedia(file, item, recentIgPosted, allQueueItems = [],
   if (KNOWN_MEDIA_KINDS.includes(item.mediaKind) && !params.media.allowedKinds.includes(item.mediaKind)) {
     findings.push(`media: mediaKind ${JSON.stringify(item.mediaKind)} is not currently allowed — social/strategy-params.json media.allowedKinds is ${JSON.stringify(params.media.allowedKinds)}.`);
   }
+  const videoShape = validateVideoItem(item);
+  findings.push(...videoShape);
   if (item.platform === 'x' && item.mediaKind === 'site-screen') {
     findings.push('media: X drafts may not use mediaKind "site-screen" — X site-screen posts are permanently prohibited. Use a real credited photo, image or video instead (text-only X posts are banned).');
   }
@@ -730,7 +737,9 @@ export async function checkMedia(file, item, recentIgPosted, allQueueItems = [],
   if (item.platform === 'x' && (item.media?.length ?? 0) > MAX_X_IMAGES) {
     findings.push(`media: X posts support at most ${MAX_X_IMAGES} images (this draft has ${item.media.length}).`);
   }
-  for (const mediaPath of item.media ?? []) {
+  // A video item's poster stands in for its video file here, so the poster
+  // meets every image rule below; an .mp4 anywhere else still fails on its extension.
+  for (const mediaPath of imageMediaOf(item)) {
     const ext = String(mediaPath).split('.').pop()?.toLowerCase();
     if (!ALLOWED_MEDIA_EXTENSIONS.has(ext)) {
       findings.push(`media: "${mediaPath}" has an unsupported extension — only ${[...ALLOWED_MEDIA_EXTENSIONS].join('/')} are produced/uploaded by this pipeline today.`);
@@ -747,10 +756,12 @@ export async function checkMedia(file, item, recentIgPosted, allQueueItems = [],
     if (item.platform === 'instagram') {
       let meta;
       const libraryEntry = PHOTO_LIBRARY_BY_PATH.get(mediaPath);
-      if (String(mediaPath).startsWith(PHOTO_PREFIX) && libraryEntry?.width && libraryEntry?.height) {
+      const recorded = String(mediaPath).startsWith(PHOTO_PREFIX) ? libraryEntry : recordedPosterSize(videoLibrary, mediaPath);
+      if (recorded?.width && recorded?.height) {
         // Library photos live in Git LFS (docs/decisions.md 2026-10-07); the
         // checkout may hold only a pointer, so trust the recorded dimensions.
-        meta = { width: libraryEntry.width, height: libraryEntry.height };
+        // A library video's poster is read the same way, from its index entry.
+        meta = { width: recorded.width, height: recorded.height };
       } else {
         try {
           const bytes = await readFile(full);
@@ -888,6 +899,12 @@ export async function checkMedia(file, item, recentIgPosted, allQueueItems = [],
       const png = await readFile(path.join(PUBLIC_DIR, tile)).catch(() => null);
       const sidecar = await readFile(path.join(PUBLIC_DIR, cardSidecarPath(tile)), 'utf8').then(JSON.parse).catch(() => null);
       findings.push(...checkCardMedia(item, tile, { png, sidecar }));
+    } else if (item.mediaKind === 'video') {
+      const binding = validateVideoBinding(item, videoLibrary);
+      findings.push(...binding);
+      if (!videoShape.length && !binding.length && !(await fileExists(path.join(PUBLIC_DIR, tile)))) {
+        findings.push(`media: "${tile}" does not exist under apps/web/public/ — a library video is landed by the renderer's own PR, never by a draft.`);
+      }
     } else if (item.mediaKind === 'era-art') {
       findings.push(
         'media: mediaKind "era-art" is no longer allowed on drafts (2026-08-12 standard) — the value survives only so historical records parse. Use "photo", "site-screen" or "card".',
@@ -973,7 +990,7 @@ async function resolveTargets(argv) {
   return { targetPaths: rawPaths.map((a) => (path.isAbsolute(a) ? a : path.resolve(ROOT, a))) };
 }
 
-export async function checkDraft(target, { allQueue, allPosted = [], openerContext, recentIg, activeLessonIds = [], params = PARAMS, imageContext = null, requireJudge = false, judgeKey = '', now = Date.now() }) {
+export async function checkDraft(target, { allQueue, allPosted = [], openerContext, recentIg, activeLessonIds = [], params = PARAMS, imageContext = null, requireJudge = false, judgeKey = '', now = Date.now(), videoLibrary = VIDEO_LIBRARY }) {
   const schemaFindings = checkSchema(target.data);
   if (schemaFindings.length) return schemaFindings; // other rules assume a valid shape — don't risk a confusing crash/misfire
 
@@ -991,7 +1008,8 @@ export async function checkDraft(target, { allQueue, allPosted = [], openerConte
     // photo and could not finish a draft. That is advisory here; the trusted
     // pre-merge runs (auto-merge-content.yml, social-tree-approve.yml) each
     // `npm ci` before calling this checker and so keep failing closed.
-    const { findings, unreadable } = await checkImageReuse(target.file, target.data, { ...imageContext, queue: allQueue });
+    // A video item is compared by its poster still (asImageItem), here and as a queued neighbour.
+    const { findings, unreadable } = await checkImageReuse(target.file, asImageItem(target.data), { ...imageContext, queue: allQueue.map((q) => ({ ...q, data: asImageItem(q.data) })) });
     imageFindings.push(...findings);
     if (unreadable.length) {
       const engineMissing = imageContext.engineMissing ?? (await fingerprintEngineMissing());
@@ -1014,8 +1032,9 @@ export async function checkDraft(target, { allQueue, allPosted = [], openerConte
     ...checkCrossPostCopy(target.file, target.data, allQueue, params),
     ...checkFastLaneDisplacement(target.file, target.data, allQueue),
     ...checkLength(target.data, params),
-    ...(await checkMedia(target.file, target.data, recentIg, allQueue, params)),
+    ...(await checkMedia(target.file, target.data, recentIg, allQueue, params, videoLibrary)),
     ...checkPhotoReuse(target.file, target.data, allQueue, allPosted, [...PHOTO_LIBRARY_BY_ID.values()], params.photoReuse),
+    ...checkVideoReuse(target.file, target.data, allQueue, allPosted),
     ...checkExperiment(target.data),
     ...checkCritique(target.data, { activeLessonIds }),
     ...checkVoiceStyle(target.data, allPosted.map((p) => p.data), { now }),
