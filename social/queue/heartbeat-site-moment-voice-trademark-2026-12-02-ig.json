@@ -1,0 +1,35 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-47090271",
+  "media": [
+    "/social/library/photos/wikimedia-47090271.jpg"
+  ],
+  "mediaCredit": "Flower Black (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_Piano_Enchanted%2BWildest_Dream_(3)_(23868310930).jpg",
+  "altText": [
+    "Taylor Swift Piano Enchanted+Wildest Dream (3)"
+  ],
+  "scheduledAt": "2026-12-02T22:00:00Z",
+  "campaign": "heartbeat:site-moment:voice-trademark:2026-12-02",
+  "body": "still laughing that Taylor needed a legal filing to own her own voice saying her own name. the delightful absurdity!!\n\nback on april 24 her company sent the U.S. trademark office two short recordings of her: \"Hey, it's Taylor Swift\" and \"Hey, it's Taylor.\"\n\nand the third application? a photo of her Lover-set look from the Eras Tour. pink stage, pink guitar, iridescent bodysuit, silver boots. i'd know that outfit anywhere 💗\n\nthe whole moment is on longlivets.com (link in bio)\nlonglivets.com/?item=vault-tloas-hey-its-taylor-swift-taylor-files-to-trademark-her-voice-and&utm_source=instagram&utm_medium=social&utm_campaign=heartbeat\n\n📸 Flower Black (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #ErasTour",
+  "why": "Calendar beat 12-02, Rule 0 site moment (newest open, 11-27 new-on-site sheet). The 12-01 run never drafted it and this run started at 16:01Z, after the 16:00Z variant slot, so per the calendar's own clean-day fallback it runs as an ordinary beat at 22:00Z with NO experiment object (a missed slot cannot test an hour); nothing posted 12-02 yet. Facts from the linked moment (supabase/seed/content/the-life-of-a-showgirl.mjs, AP via PBS NewsHour 2026-04-28 + Variety): filed 2026-04-24, two sound marks quoted exactly, third mark the Lover-set stage photo as described there. No legal commentary. Photo = pre-computed pick, viewed: Taylor smiling into a gold mic at the piano. No share hook forced.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Opens on the fan's disbelief that Taylor had to file to own her own voice, then gives the date, both quoted sound marks and the Lover-set look in the third filing. A mid-song photo at a mic makes the voice story visual.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
