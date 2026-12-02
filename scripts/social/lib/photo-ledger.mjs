@@ -39,8 +39,16 @@ export function photoIdOf(item, library) {
  * where each is held, and the eligible library entries (valid, never used and,
  * when `igUsable` (a Set of ids) is given, Instagram-acceptable — see
  * photo-dimensions.mjs; every pair needs an IG half).
+ *
+ * `samePictureAsPosted` (a Set of library ids, #7275): photos that are the SAME
+ * PICTURE as an image already posted though no draft ever named them — a second
+ * shot of the same frame under its own id, which `used` cannot see because it
+ * matches by id and media path. check-drafts rejects those by perceptual
+ * fingerprint at merge time (image-reuse.mjs, #5990), so offering one burns a
+ * whole draft turn; they are dropped here instead. Ids are matched on the entry
+ * AND its canonical original, so one half of a photo/variant pair excludes both.
  */
-export function buildPhotoLedger(library, { posted = [], queue = [], openDrafts = [] } = {}, { igUsable = null } = {}) {
+export function buildPhotoLedger(library, { posted = [], queue = [], openDrafts = [] } = {}, { igUsable = null, samePictureAsPosted = null } = {}) {
   const used = new Map();
   for (const [kind, list] of [['posted', posted], ['queue', queue], ['open-pr', openDrafts]]) {
     for (const { ref, data } of list) {
@@ -56,11 +64,20 @@ export function buildPhotoLedger(library, { posted = [], queue = [], openDrafts 
   // over the whole library, so attribution and variant lookups are unaffected.
   const valid = library.filter((entry) => validatePhotoEntry(entry).length === 0 && !isUnshippablePhotoEntry(entry));
   const unused = valid.filter((entry) => !used.has(canonicalPhotoId(entry)));
-  const eligible = igUsable ? unused.filter((entry) => igUsable.has(entry.id)) : unused;
+  // Never-used by id AND not a second copy of something already posted (#7275).
+  const repeats = samePictureAsPosted ?? new Set();
+  // A repeat is a property of the PHOTOGRAPH, not the file: one id in the set
+  // retires the original AND its padded variants (they are one picture, L001).
+  const repeatRoots = new Set([...repeats].map((id) => canonicalPhotoId(library.find((entry) => entry.id === id)) ?? id));
+  const isRepeat = (entry) => repeats.has(entry.id) || repeatRoots.has(canonicalPhotoId(entry));
+  const fresh = unused.filter((entry) => !isRepeat(entry));
+  const eligible = igUsable ? fresh.filter((entry) => igUsable.has(entry.id)) : fresh;
   // An original outside the IG window whose variant is drawable is not blocked — the variant stands in for it.
   const hasDrawableVariant = (entry) => eligible.some((e) => e.variantOf === entry.id);
-  const igBlockedUnused = unused.filter((entry) => !eligible.includes(entry) && !hasDrawableVariant(entry)).length;
-  return { used, eligible, total: valid.filter((entry) => !entry.variantOf).length, igBlockedUnused, byId: new Map(library.map((entry) => [entry.id, entry])) };
+  // Counted over `fresh`, not `unused`: a same-picture repeat is not an aspect-ratio problem.
+  const igBlockedUnused = fresh.filter((entry) => !eligible.includes(entry) && !hasDrawableVariant(entry)).length;
+  const samePictureDropped = unused.filter((entry) => isRepeat(entry) && !entry.variantOf).map((entry) => entry.id);
+  return { used, eligible, total: valid.filter((entry) => !entry.variantOf).length, igBlockedUnused, samePictureDropped, byId: new Map(library.map((entry) => [entry.id, entry])) };
 }
 
 const toPick = (entry, byId) => ({
