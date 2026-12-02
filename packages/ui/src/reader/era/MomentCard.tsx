@@ -44,14 +44,11 @@ import { cn } from '../lib/utils';
  * above, big poster below. A photo from anywhere else is a different picture and
  * is kept.
  *
- * It also covers the opposite failure, which is worse: a card that DEFERS its
- * embed (`ownsVideo` false) showing a frame of the video it will not play. On
- * tloas that put a hero-sized still of the Elizabeth Taylor music video on
- * "'Elizabeth Taylor' goes to radio" with no play control anywhere on it — a big
- * video-looking picture that does nothing when tapped. Suppressed, the card is
- * the story it always was (radio airplay), and its tier falls back to a
- * no-photo one because that is now what it is. Both halves are decided by
- * `feedCardImageHidden` and handed down as this one boolean.
+ * Only the card that OWNS the player hides its frame. A card that DEFERS its embed
+ * (`ownsVideo` false) keeps its photo — even a frame of the shared video — or, with
+ * no photo, shows the video's poster as a plain still (`feedCardStill`): every
+ * card shows a picture or a video (docs/decisions.md, 2026-12-02). Tapping it
+ * opens the story like any other card.
  *
  * They are siblings INSIDE THE CARD'S BOX, which is the #2057 fix: the box is
  * drawn by the wrapper below (TIER_BOX), not by the button, so an affordance
@@ -121,6 +118,7 @@ export function MomentCard({
           item={item}
           tier={tier}
           hideImage={hideImage}
+          ownsVideo={ownsVideo}
           eager={eager}
           onOpen={onOpen}
         />

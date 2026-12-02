@@ -114,46 +114,25 @@ export function youtubeFrameId(url: string | undefined): string | null {
 /**
  * Whether a feed card yields its photo slot — the ONE answer EraSection asks.
  *
- * A card that carries footage hides a photo that is a still of any video the era
- * can play, and the reason collapses to one sentence in both directions:
+ * Only the card that OWNS a video's inline player hides a photo, and only when
+ * that photo is a frame of that very video: its own poster is about to render
+ * the footage (#2080), so printing the frame as well shows the same picture
+ * twice inside one card.
  *
- * 1. If the card OWNS the embed, its own poster is about to render that footage
- *    (#2080) — printing the frame as well shows the same picture twice, in two
- *    sizes, inside one card.
- * 2. If the card DEFERS the embed (#2057: one video plays from exactly one
- *    card), it has no play control at all. That is the case Joey hit on tloas —
- *    "'Elizabeth Taylor' goes to radio" rendered a hero-tier still of the
- *    Elizabeth Taylor music video with nothing to press, because the embed
- *    belongs to the earlier supercut card. A big video-looking frame you cannot
- *    play is worse than the duplication #2080 removed: it promises a player that
- *    does not exist.
+ * A card that DEFERS its video (#2057: one id plays from exactly one card) keeps
+ * its photo, even when the photo is a frame of the shared video. Owner's rule
+ * (2026-12-02, docs/decisions.md): every card shows a picture or a video, so a
+ * deferring card falls back to its own still (see `feedCardStill` in
+ * @swift2/experience) instead of rendering bare.
  *
- * Note there is no `ownsVideo` parameter. It was one for a while and it was a
- * lie — the answer is the same either way, and a card whose photo is a frame of
- * some OTHER era video is equally wrong whichever side of the de-dupe it sits
- * on. Ownership decides what REPLACES the photo (a poster, or nothing), which is
- * the tier question EraSection answers separately; it does not decide this.
- *
- * Scoped to cards that CARRY footage. A moment with no `video` of its own whose
- * photo happens to be a frame of some era video (20 of them today — a piece
- * about the "22" video illustrated with a still from it) is not masquerading as
- * anything: it has no play affordance to promise and the frame is usually its
- * only picture. Stripping those would delete imagery, not duplication.
- *
- * `knownVideoIds` is every video id the era can play (moment embeds + the Videos
- * rail's records). The card's own id is checked directly as well, so the rule
- * holds even if a caller hands over a narrower set.
+ * Scoped to cards that CARRY footage: a moment with no `video` of its own keeps
+ * its photo whatever it depicts.
  */
-export function feedCardImageHidden(
-  item: ContentItem,
-  knownVideoIds: ReadonlySet<string>,
-): boolean {
+export function feedCardImageHidden(item: ContentItem, ownsVideo: boolean): boolean {
   const video = item.video;
-  if (!video) return false;
+  if (!video || !ownsVideo) return false;
   if (!hasDisplayablePhoto(item)) return false;
-  const frame = youtubeFrameId(primaryImageRef(item)?.url);
-  if (!frame) return false;
-  return frame === video.youtubeId || knownVideoIds.has(frame);
+  return youtubeFrameId(primaryImageRef(item)?.url) === video.youtubeId;
 }
 
 /**

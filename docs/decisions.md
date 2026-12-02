@@ -7,6 +7,15 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — Every feed card shows a picture or a video (supersedes the 2026-08-13 "suppress the deferring card's frame" ruling)
+
+**Decision (Claude, reversible; owner's instruction that content "always has a picture or a video"):** Video de-duplication stays (only the newest card PLAYS a given YouTube id, no duplicate players), but a card that does not own playback no longer renders bare: it shows its own first photo even when that photo is a frame of the shared video, else the video's YouTube poster as a plain still (`feedCardStill`). Only the card that actually plays a video hides a photo, and only a frame of that same video (`feedCardImageHidden`).
+
+**Gate:** `validate:content` counts only a photo/thumbnail or a video as card media; an Instagram `socialPost` alone does not render on the card, so moments with only an embed are frozen by a shrink-only per-era ceiling (`scripts/lib/card-media-ratchet.mjs`; 1 grandfathered, tloas) and every new one fails.
+
+**Why:** "'Elizabeth Taylor' goes to radio" and "'The Fate of Ophelia' video premieres" (older cards sharing a video with a newer one) rendered with no media. **Alternatives:** drop the de-dup (duplicate players, rejected); hand-edit seed content (rejected, brief forbids).
+
+
 ## 2026-12-02 — News worker: one established-outlet list, mainstream desks added, floor holds logged and re-opened (editorial bar unchanged)
 
 **Decision (Claude, reversible):** (1) The worker's outlet tiers (`OUTLET_TIER_MAP`) now carry every domain the repo already called established (`ESTABLISHED_DOMAINS` is derived from the map, one list): forbes, nbcnews, cbsnews, today, apnews, reuters, usatoday, snopes. (2) Added as established: abcnews.go.com, abcnews.com, bostonglobe.com, boston.com, washingtonpost.com, pollstar.com, cnn.com — mainstream news desks and the touring trade paper that were being treated as unverified. (3) Each tier-floor hold, significance hold and LLM skip now logs one line (reason, story id, tiers, hosts, headline). (4) A story held by the tier floor (extracted, no `current_item` row) is re-extracted once when its sources newly clear the floor (established/official source, or two distinct hosts), only with `NEWS_WRITER_V2=on`.

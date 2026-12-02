@@ -21,6 +21,7 @@ import { clusterSameDayMoments, type RenderFeedEntry } from './era-feed-clusters
 import { interleaveRecentVideo } from './media-interleave';
 import { isWeekNewsPinned, streamExtraEntries } from './this-week-news';
 import { assignFeedTiers, withInlineVideoTiers, type CardTier } from './feed-tiers';
+import { needsPosterStill } from './card-still';
 
 /**
  * Everything the pipeline needs beyond the era + its curated moments — every
@@ -28,7 +29,7 @@ import { assignFeedTiers, withInlineVideoTiers, type CardTier } from './feed-tie
  * `EraSection.tsx` does: `videoFeed` from `eraVideoFeed`, `doorwayEntries`
  * from `threadDoorwaysForEra`/`eggDoorwaysForEra`, `liveEntries` from the
  * app's Stage 5 current-item feed (`useEraCurrentFeed`/`useCurrentItems`),
- * `imageHiddenIds` from the app's video-affordance rule
+ * `imageHiddenFor` from the app's video-affordance rule
  * (`feedCardImageHidden` — kept an app concern since it reads
  * `hasRealPrimaryImage`/`youtubeFrameId`, which stay outside this
  * framework-free package deliberately, same boundary as
@@ -41,8 +42,8 @@ export interface EraStreamInputs<V extends VideoNote> {
   doorwayEntries?: EraFeedEntry<V>[];
   liveEntries?: EraFeedEntry<V>[];
   filters: ReadonlySet<FilterId>;
-  /** Ids whose feed-card photo must not render (video-affordance rule) — see `EraStreamInputs` doc. */
-  imageHiddenIds?: ReadonlySet<string>;
+  /** Whether a feed card's photo must not render, given whether it owns its video's player (video-affordance rule) — see `EraStreamInputs` doc. Asked here, after ownership is known. */
+  imageHiddenFor?: (item: ContentItem, ownsVideo: boolean) => boolean;
   /** Clock for the "This week's news" window (live items inside it are pinned, not streamed). Defaults to `Date.now()`. */
   nowMs?: number;
   /** Clock for the media-aware 7-day interleave (media-interleave.ts). Separate from `nowMs` on purpose: leave it undefined for pure recency (SSR, first client render, snapshots) and set it only after mount, so hydration never sees a clock-dependent order. */
@@ -58,7 +59,7 @@ export interface EraStreamViewModel<V extends VideoNote> {
   tiers: Map<string, CardTier>;
   /** Moment ids that own their embedded video's inline player (`EraFeedList`'s `videoOwnerIds`). */
   videoOwnerIds: Set<string>;
-  /** Moment ids whose feed-card photo must not render. Echoes the input verbatim — this pipeline does not compute it (see `EraStreamInputs` doc) — but it travels with the view-model so a renderer never has to thread a fourth argument. */
+  /** Moment ids whose feed-card photo must not render. Derived from `imageHiddenFor` and the owners below; it travels with the view-model so a renderer never has to thread a fourth argument. */
   imageHiddenIds: ReadonlySet<string>;
 }
 
@@ -96,7 +97,7 @@ export function mergeEraStreamFeed<V extends VideoNote>(
 export function buildEraStreamViewModel<V extends VideoNote>(
   inputs: EraStreamInputs<V>,
 ): EraStreamViewModel<V> {
-  const { era, filters, imageHiddenIds = new Set<string>() } = inputs;
+  const { era, filters, imageHiddenFor } = inputs;
 
   const mergedFeed = mergeEraStreamFeed(inputs);
   const feedEntries = visibleFeed(mergedFeed, filters);
@@ -108,13 +109,19 @@ export function buildEraStreamViewModel<V extends VideoNote>(
 
   const visible = feedEntries.flatMap((e) => (e.kind === 'moment' ? [e.item] : []));
   const videoOwnerIds = inlineVideoMomentIds(visible);
+  const imageHiddenIds: ReadonlySet<string> = new Set(
+    visible.filter((i) => imageHiddenFor?.(i, videoOwnerIds.has(i.id))).map((i) => i.id),
+  );
   // Mirrors EraSection.tsx's `tierlessImageIds`: hidden-image moments that
   // don't own their own embed lose the score-derived tier floor a poster
   // would otherwise earn them (see feed-tiers.ts / video-affordance.ts).
   const tierlessImageIds = new Set(
     [...imageHiddenIds].filter((id) => !videoOwnerIds.has(id)),
   );
-  const tiers = withInlineVideoTiers(assignFeedTiers(visible, tierlessImageIds), videoOwnerIds);
+  // A card that defers its video and has no photo renders the video's poster as
+  // a still (card-still.ts), so it gets the same `media` floor as a playing card.
+  const stillIds = new Set(visible.filter((i) => needsPosterStill(i, videoOwnerIds.has(i.id))).map((i) => i.id));
+  const tiers = withInlineVideoTiers(assignFeedTiers(visible, tierlessImageIds), new Set([...videoOwnerIds, ...stillIds]));
 
   return { era, entries, tiers, videoOwnerIds, imageHiddenIds };
 }
