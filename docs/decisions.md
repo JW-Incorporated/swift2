@@ -15,7 +15,10 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Why.** The judge saw the headline before the lead, so a lead that only made sense after the headline could pass, and no fixture proved the judge catches a teaser lead.
 
-**Calibration (required before merge).** The run required by "News leads state the news" must pass on this branch before merge: `writer-tune.yml`, `calibrate_models=claude-opus-5-5`, `code_ref` this branch, 11 of 11 negatives failing on their named dimension. The coordinator runs it.
+- **Second gold edit (repetition):** two calibration runs of the judge already on `main` (2026-12-02) failed gold `b4e221b7a812` on `non_repetition` in 3 of 6 passes, each time for the same reason: the publishing deal at 14 is stated in the lead, in the speech sentence and again in the reaction line. One run missed the gold bar because of it (4, 4, 4 of 5). The reaction line now reads "It is a sweet full-circle moment." in the gold post and in the negative that copies it. The bar is unchanged.
+- **`code_ref` never took effect:** `writer-tune.yml` checked out `code_ref`, then `setup-repo` checked out the dispatch ref again, so every "branch" run tested the dispatch ref (the summary's `codeSha` and the negative count show it). `setup-repo` now gets the same ref. Until this is on `main`, test a branch by dispatching the workflow on that branch.
+
+**Calibration (required before merge).** The run required by "News leads state the news" must pass on this branch before merge: `writer-tune.yml` dispatched on this branch, `calibrate_models=claude-opus-5-5`, 11 of 11 negatives failing on their named dimension. The coordinator runs it.
 
 **Reversal.** Revert the commit.
 
