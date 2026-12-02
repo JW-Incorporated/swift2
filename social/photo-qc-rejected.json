@@ -3973,6 +3973,402 @@
       "sha256": "59ec03c61dafe9546e0de439ff7355c4d5bda63acc75c9663f7cb1300d9ee20f",
       "reason": "Two-person side-by-side collage; second person is dominant, not a single subject",
       "date": "2026-11-18"
+    },
+    {
+      "id": "wikimedia-137560606",
+      "sha256": "6673d245e1f31e93182ff0db67fdd4789ae8d0c09bc2e4f7ccdd130db8290b26",
+      "reason": "Stadium panorama; several small performers, crowd heads in foreground, dark",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "wikimedia-137560625",
+      "sha256": "dfc1d42d0bb9d5277f4d768f47fd50a92e94b8c9e9b48b75f9dc9b491288c301",
+      "reason": "Stadium panorama; several performers small, crowd heads in foreground",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "wikimedia-137560634",
+      "sha256": "05dbfe2a765c18dca4ac09ba61333d44ed5a2b4073caec44f9d78794cd6a1015",
+      "reason": "Stadium panorama; three small performers, blurry crowd heads in foreground",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "wikimedia-137560636",
+      "sha256": "82446e4eb21d6a70e03ca8bb6494dca3c3360604fe8023f4ab2ae1d7f68b4349",
+      "reason": "Wide stadium shot; performers small, crowd heads dominate foreground",
+      "date": "2026-11-19"
+    },
+    {
+      "id": "press-df32814d5e7d",
+      "sha256": "c902a9337bf6b4d32158bbf048b6108cfc7ddf01277488827eee07e3af378bbb",
+      "reason": "Collage of three Christmas trees; no person pictured",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "press-8188a94e3d31",
+      "sha256": "0c740486043f5dea266b8ff902f4e57ede6798bec5f4b7f78c333c4d51823399",
+      "reason": "Two performers equally prominent on stage; no single clear subject",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "press-a26884ec5d14",
+      "sha256": "9c7ae85e456e7acccf040b040d82db2e598fde38a64e87eeadba80766572de37",
+      "reason": "Collage of three photos with an inset of a second person; not a single photo",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "press-4593207c1780",
+      "sha256": "8cde25bffbcd0982786714fcd91eec27f8ce7e2121641fee830deec288be414c",
+      "reason": "Two-photo collage with ABC/Disney logos; caption names a different person",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "press-6f802f3abf31",
+      "sha256": "48aab8e392a9ae07c6d633b9ffd875b587bced2ae7eb7293f023a818f4ab58e5",
+      "reason": "GTA ad billboard with street signs; no Taylor Swift pictured",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "wikimedia-137560847",
+      "sha256": "eca70e79399565c45ded8182b983da89f7eaf8a1b5dd1d99180e9b21b78a8778",
+      "reason": "Wide stage shot; performer small, dancers and crowd dominate, blurry foreground",
+      "date": "2026-11-20"
+    },
+    {
+      "id": "press-6cb0bd2f317b",
+      "sha256": "79727cbb9cf04f75e77951aabccb5bd2236feb3783c02e6659d510e91f41da45",
+      "reason": "Four-person collage; other people share the frame, not a single subject",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "press-fda5e498d3de",
+      "sha256": "03bcb2e72e624488bc4b488b02571a3d065379125514b9ad09b320a30927f4e3",
+      "reason": "Sponsor-wall backdrop (Santander, Catalunya logos) is prominent behind subject",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "wikimedia-137560682",
+      "sha256": "922d7825beb3c9d9ba5d453c8f4a00815503d3bb3508c8d1bbe60eb42e96a348",
+      "reason": "Stadium wide shot; performer is small in frame amid large venue",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "wikimedia-137560781",
+      "sha256": "0299641bbded387e9675c985b25d09d77c191392cfa3b7040d50056c78c105d9",
+      "reason": "Wide stage panorama; performer small, other people and heads in foreground",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "wikimedia-137560837",
+      "sha256": "e9e08ab024d6023d46af3661ebdbf1821e27b4c30b360371d551024c9ed6114b",
+      "reason": "Performer is small in a dark, large stage frame; mostly empty space",
+      "date": "2026-11-21"
+    },
+    {
+      "id": "press-cdc187fab23e",
+      "sha256": "e005d0e1e3e34f6bdcdb9f8572dc3c383cdeea378ef987f93c1cc2177120c472",
+      "reason": "Two women embracing plus a man behind; no single dominant subject",
+      "date": "2026-11-22"
+    },
+    {
+      "id": "press-3248f94bb049",
+      "sha256": "0a590980361c4bbd3a9f610dedba30a9fb93dacdab63257bfc190057e652c2c8",
+      "reason": "Two-photo collage, heavily retouched; not a single-subject photo",
+      "date": "2026-11-22"
+    },
+    {
+      "id": "press-f6bff8e34b6e",
+      "sha256": "195f13e085b6d7052c4611f591c8d08558c351974b13794bdfa9b2fe91275e5f",
+      "reason": "Victoria's Secret sponsor wall with repeated logos dominates the backdrop",
+      "date": "2026-11-22"
+    },
+    {
+      "id": "press-e11735d5e462",
+      "sha256": "e3365f97744a9023b363c8436fd7237ab5c3223d9e49deb2ac20887970afd338",
+      "reason": "Two women equally prominent; not a single-subject shot",
+      "date": "2026-11-22"
+    },
+    {
+      "id": "press-81290d92c8e6",
+      "sha256": "3c9767f5a2849ee691be348de7e8033ffd4c1b27db0e84387c0976dcdd61424a",
+      "reason": "Split collage with GTA-style illustration of two other people; graphic, not a pure photo",
+      "date": "2026-11-22"
+    },
+    {
+      "id": "press-04f610d6dfba",
+      "sha256": "514b6f64a184baf44086fe0353d9f051c5204fa65a8631b7edeb06ac070eacf2",
+      "reason": "Side-by-side collage of two women; not a single prominent subject",
+      "date": "2026-11-22"
+    },
+    {
+      "id": "press-6226ee4a94c1",
+      "sha256": "5bf137a93bb199f375594be39c597af5b87f7c72a7debde0d5fbfe3ce952c514",
+      "reason": "Two people share the frame; a man is equally dominant, not a single subject.",
+      "date": "2026-11-24"
+    },
+    {
+      "id": "press-763c15cc6ef7",
+      "sha256": "0376b2aed52a3bcaf00bdd4c95b7312c33377a314c7eceda32f57b2f99045aae",
+      "reason": "Side-by-side collage of two women; no single main subject",
+      "date": "2026-11-24"
+    },
+    {
+      "id": "press-1417524f1bb3",
+      "sha256": "dbc1571580adcc7a7f59d4cf32cc6fa6518819d7487714731448cd9b6b48b846",
+      "reason": "Two-photo collage of two shots; another man visible; not a single subject",
+      "date": "2026-11-24"
+    },
+    {
+      "id": "press-a03a622ae3af",
+      "sha256": "e6eee3d0c16f563f27bb0ec1ae672ea7c6e49adcb520e6d7634b0033b7584553",
+      "reason": "Two-person side-by-side collage; other person equally dominant",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "press-95465cdee59c",
+      "sha256": "dab4ab85685177e7ffbed217a1eb2563eb40ff44e95287ecf8c1b8a97802cfb5",
+      "reason": "Shows a man; caption is a Taylor Swift post, so it doesn't fit.",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "press-c545e9d4b0dd",
+      "sha256": "13d7c0c0a8b821b45c57ba41490903812dc3c980be8ba98fb071b92747214576",
+      "reason": "Man pictured; caption headline is about Taylor Swift, so poor fit for post",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "press-3bd2ca064180",
+      "sha256": "dc73c237d9955a7f19b7d819cc72f2499e2ad94c8652ef5c6fd9fdc205656b11",
+      "reason": "Red-carpet backdrop with repeated Songwriters Hall of Fame logos behind her",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "press-d43866094b29",
+      "sha256": "454fc3f309c463f11fbc509f811a0099ad96393d3fe5d35bf77861aed49a904d",
+      "reason": "Financial Review logo and Opinion label overlay the photo; reject.",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "press-3c681aec5273",
+      "sha256": "eb0d47eb12bf940a095662da845c20d3867dbe7e61bbe7e7df45ec73d4240bc8",
+      "reason": "Two people equally prominent; a man on right competes for focus.",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "press-fa61dafbff98",
+      "sha256": "743718941f6dfab2f648579fb8e63ba06e33f9cbb9960a93ca271e4462521c38",
+      "reason": "Video screenshot with TMZ watermark; a different man dominates, inset is small",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "press-e1357717830c",
+      "sha256": "b81364f2829955e78eb352364e7221edc8289235ad01a199630795de7c9d7bd4",
+      "reason": "TMZ-style collage with second person inset; not a single-subject photo",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "press-90c26b5bf766",
+      "sha256": "5d89e187fb5f4f33dd3c95354f07ffe2061447fad8fac917698173bedb679c23",
+      "reason": "Sequin dress on stage, not a black knit as the caption says",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "press-cedbb93c1ac2",
+      "sha256": "cb6b7c78399d9eee29a996c06c1fb7fe54aadc5c6761e584723a14960687da2e",
+      "reason": "Multi-photo collage; a man in a beanie dominates, not a single subject",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "openverse-8d05f348-bffe-488b-9ed4-38ee1b469b4e",
+      "sha256": "cd2473d4cacf4bfc8b6112edc0ea892ca59b80ac2a02127dd7abebfbf7c40b7f",
+      "reason": "Merchandise flat-lay of album art, CDs and boxes; not a single person photo",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "press-aa79673ceb7d",
+      "sha256": "90e738f17f304764ba95b93a904c2f4500a14c097e774c2d4f66c0730299095f",
+      "reason": "Suite behind glass; woman small, other people dominate the frame",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "openverse-b0994268-ee63-4f2c-ae6f-75ce3155ccc9",
+      "sha256": "bd44504a44bb9f70ad50147c76c157a98135cfbce5cac0df7300ff551ebd0cd1",
+      "reason": "Photo of a chocolate box; no person shown",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "press-686fca2524b0",
+      "sha256": "7dc04f52798c5c4cd9c098eb77b5104c43cc80f77dc8e4a45a45a758ca2969b2",
+      "reason": "Embrace with a football player dominant; crowd and cameras; not a single subject",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "press-843198bd567f",
+      "sha256": "abca35d570ff73b1b2745caf91795cb2d218f6bf8610040e7e83a61ca12a0a4a",
+      "reason": "Man in fur coat is dominant; several other people; no single clear subject",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "openverse-89bfef08-973c-4b53-b985-ced41cb24dff",
+      "sha256": "fcb675e67f65703a22f5e9f223688de0ae5156dc0d0a4b008f93dbf274b81762",
+      "reason": "Candid, soft; another person's hair in foreground; caption names a man, not Taylor",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "openverse-9dc3dabf-28eb-4f72-b471-23e1d8a0c737",
+      "sha256": "8ddd14ab1df8ba7adc7de0924de2a5f942545203f6786c58af13bf6790296da7",
+      "reason": "Object photo: lip-shaped chocolate in a hand, no person pictured",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "press-46f3ac164b3d",
+      "sha256": "b3aadb1ad56ce4ae4df9697206a57fae6124302ffe685d7e2ea8ba434bcba4ce",
+      "reason": "Two people equally prominent; man dominates frame, not a single subject",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "press-6c12a57e647f",
+      "sha256": "f00a19e14e12783ab43fbed6d4fbb60fa438aed3555bcf76d5bd92010c4bcceb",
+      "reason": "Collage of several people and photos; no single main subject",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "openverse-52e926fc-91ec-4dde-99eb-497b8b25f75e",
+      "sha256": "87f77b6885dbc85e883d99b7a96523a7c99866afd22a459f1ff5b3f891c086b7",
+      "reason": "Street performer at a Christmas tree; subject small, tree dominates scene",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "openverse-d9db04f7-1514-43e6-a7c8-a2ffb8c7577d",
+      "sha256": "129cacda56a275928aaea191ce7913f57201cf25eaba598af4031d0422c767f8",
+      "reason": "Street performer dwarfed by huge Christmas tree and buildings; scene dominates.",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "openverse-dd6435d7-7456-4413-ba64-02de475db0dc",
+      "sha256": "dc11669493d4309274d0292180a2054e878e16d52d8067e130c3c880b3262a0a",
+      "reason": "Album cover art with title text and border, not a standalone photo",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "openverse-374d06fe-d84d-41dd-81cc-1db9fb9661a9",
+      "sha256": "4f5c66a30fef93f8a3b605712efdc2ff14f82dd493b3f368f6063e516b7d4731",
+      "reason": "Wall with doorbell and tiny stickers; no person prominent",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "openverse-aed9bd91-ab32-4b81-b240-41aaac690d97",
+      "sha256": "8685a67242306eac2f8b167d776b5daf49acbd74b3927a6ba51dc838d04ff9ee",
+      "reason": "Album cover art with title text and border, not a standalone photograph",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "openverse-9b855d3d-c9e3-44e3-9431-1c24630e4f63",
+      "sha256": "b0e822899ad83d9db7be65d0d8f2a7d932b83de3054169edbf25a9597f2af108",
+      "reason": "Outdoor crowd/venue panorama; no prominent single subject",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "openverse-cb0c6914-0fcf-40a4-b7de-974c6185a728",
+      "sha256": "f3c1e5d3ed4b01ac254f25be9135f08534da54f008727305a90993406e97e043",
+      "reason": "Distant night cityscape; performer tiny on a video screen",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "press-5a409f3a0bc0",
+      "sha256": "39859000e5ad52df47b8b9e0a8826f26877c3732b0c625680787228e51fc5e98",
+      "reason": "Two-photo collage with multiple people; no single main subject",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "press-3e75140f100b",
+      "sha256": "f06a17b40f61a9f76ffce914207afdb376c90c455b39bf8ea47c72bd3e0ae0bc",
+      "reason": "Product collage graphic (pillow, collagen, masks); no person shown",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "openverse-dd928ede-029e-4e99-a61a-54b59d15082c",
+      "sha256": "61ea225699b41b328d9071531d29c97aa396adb2b6e3b476c9dd52f21dc2e382",
+      "reason": "Back-view fans dominate; performers only tiny on a distant screen",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "openverse-960fc86a-b3e8-4f6e-9664-09c33a009a70",
+      "sha256": "fdb6e82d28cf0369c0d8af26ea8a1a5036c07f1cae666cefd8a734df78c5e527",
+      "reason": "Street scene with promo truck and several bystanders; no single main subject",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "openverse-52bbcc69-43ac-4f98-aa91-c5839e38dee8",
+      "sha256": "06f044d9e8eef4fd6afd1629a777da5c6af4f73a8b638c1c0b5f184cefc3493f",
+      "reason": "Photo of decorated cars, no person pictured; not a concert shot",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "openverse-31ea37eb-9cfa-4d55-af93-7c67ab2a40da",
+      "sha256": "d0b8eaecd0c845c8739686819a73f0db95c6a1bb3f23bbd5046f954165281b96",
+      "reason": "Photo of a street poster/wall ad, not a concert photo; text-heavy",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "openverse-bd7ee222-2f37-435a-bd1f-a44dfa5efd87",
+      "sha256": "8b4667e50f78e25f7b55b91fe19c3d9e0e548530e55fcd40b3423a157fd84a2c",
+      "reason": "Street scene, small group of walkers far away; not a concert close-up",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "openverse-3f10a576-e71c-4efd-af85-f0b2583e4303",
+      "sha256": "ca62cc5b796bd78b09ec2a49651c446373a3dbcd8aaf516a5db7635ddce675d8",
+      "reason": "Selfie of two fans in front of a merch truck poster, not a concert shot",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "press-4cd211da6fb5",
+      "sha256": "a2c9cacc7c6563636040cc381739b7a060aa6a55770c51bf32609d0ee413c3d2",
+      "reason": "Podcast graphic with \"Offline\" banner and hosts' photos; not a clean photo.",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "press-0957198e624a",
+      "sha256": "6668e38e1903efcd46899f6afb9da4082061fd0f3b0db8c4bb7c70372c664639",
+      "reason": "Two people equally prominent; man in cap is dominant, not a single subject",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "wikimedia-135976512",
+      "sha256": "da9ac810758d0c1ecf5b9f19be9ba46ed17daedea534187256804245e5192c26",
+      "reason": "Wide stage shot; many dancers, subject small, dark, foreground obstructions",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "press-a0e75b306e3f",
+      "sha256": "a12316c5018b4b6cad4cbd39e4d70ec276029f6c6dc6b3c081da5c2ff29db08a",
+      "reason": "Collage of three people plus jewelry product shots; not a single subject",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "press-c2a3f0d07895",
+      "sha256": "bb57d006c265b376a728cb765dba496320ecf392b3cc125b0da2cd4f4808ffb6",
+      "reason": "Collage of woman plus building photo; other people present; not single subject",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "press-554a84f65470",
+      "sha256": "21384443f470927219593a79ceeddae671e2c5c0da8465bbdb175f5f0b9c2f17",
+      "reason": "Side-by-side two-photo collage, not a single-subject photo",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "press-0b158a38ada4",
+      "sha256": "c95912390e89415937553f00a8b81af9d01e7d765e1bed7a24a457c6dc99e9b6",
+      "reason": "Two-person collage of two women; network logos visible; not a single subject",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "press-0acace7d3e3b",
+      "sha256": "4b6d668db76481a90f35d04eae8dd72c5614aaf2ac4ceb82eaeb3045cb67e243",
+      "reason": "Wide stage panorama, band of several small figures, no single prominent subject",
+      "date": "2026-12-01"
     }
   ]
 }

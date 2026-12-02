@@ -3186,6 +3186,20 @@
       "sha256": "32b3ae81324389d4588edd94a50e58fe902d96d378891326a32f277d640f219c"
     },
     {
+      "id": "openverse-e51314e1-fffc-49f0-bdb3-d883fe6d377c",
+      "mediaPath": "/social/library/photos/openverse-e51314e1-fffc-49f0-bdb3-d883fe6d377c.jpg",
+      "credit": "Czar Hey (CC BY-SA 2.0), via Openverse",
+      "source": "https://www.flickr.com/photos/161174688@N08/54203113123",
+      "alt": "Taylor Swift photo: It's Christmas But Can We Sing Taylor Swift (3)",
+      "tags": [
+        "fan-photo"
+      ],
+      "width": 683,
+      "height": 1024,
+      "bytes": 124016,
+      "sha256": "4b3e22d0ba3e68c4d0e740b0a37ec879abc70351ac1ec2085b7a8adc39765001"
+    },
+    {
       "id": "openverse-e9f293ea-3dc8-473d-bcad-0e8e4991c874",
       "mediaPath": "/social/library/photos/openverse-e9f293ea-3dc8-473d-bcad-0e8e4991c874.jpg",
       "credit": "Paolo Villanueva (CC BY 2.0), via Openverse",
@@ -3298,6 +3312,20 @@
       "sha256": "c7164d25343e5424c02cefb373638d0067ffbda4ad1a43bba948384cfacb9d77"
     },
     {
+      "id": "press-24889fcea7dd",
+      "mediaPath": "/social/library/photos/press-24889fcea7dd.jpg",
+      "source": "https://www.cinemablend.com/streaming-news/the-incredible-amount-taylor-swift-gonna-owe-new-york-new-taxes",
+      "alt": "Taylor Swift in the news: The Incredible Amount Taylor Swift Is Gonna Owe Thanks To New York’s New Taxes",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via CinemaBlend",
+      "width": 2000,
+      "height": 1125,
+      "bytes": 116994,
+      "sha256": "88e9c3fd278f33fa600522ab6be82b33c4971d6eb89f64651b9250c8cebeeb8e"
+    },
+    {
       "id": "press-2aed23b54ae7",
       "mediaPath": "/social/library/photos/press-2aed23b54ae7.jpg",
       "source": "https://www.cinemablend.com/streaming-news/swifties-known-wild-theories-buying-into-taylor-swift-debut",
@@ -3324,6 +3352,34 @@
       "height": 900,
       "bytes": 135350,
       "sha256": "5a10e037de8e5357ff846c31ac23c1342c122bf3e9360fff9bb63e22f279f150"
+    },
+    {
+      "id": "press-392396981441",
+      "mediaPath": "/social/library/photos/press-392396981441.jpg",
+      "source": "https://people.com/taylor-swift-sequin-fringe-minidress-2026-cma-awards-12264099",
+      "alt": "Taylor Swift in the news: Taylor Swift Wears $2,720 Sequin Minidress for Her Third Look at 2026 CMA Awards",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via People.com",
+      "width": 1500,
+      "height": 1000,
+      "bytes": 144432,
+      "sha256": "11f8b6392b4c93bcbbcbddf72a0b194c3853bab0c58d98f0f266d76d814df682"
+    },
+    {
+      "id": "press-39542fd033c9",
+      "mediaPath": "/social/library/photos/press-39542fd033c9.jpg",
+      "source": "https://www.rollingstone.com/music/music-country/taylor-swift-speech-cma-awards-brooks-and-dunn-1235660421/",
+      "alt": "Taylor Swift in the news: See Taylor Swift's Speech for Brooks and Dunn at CMA Awards 2026",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via Rolling Stone",
+      "width": 1800,
+      "height": 1015,
+      "bytes": 151194,
+      "sha256": "f86697ca9b005471581aba87d0ee8d6924427298383fe2ce7bdde6a3c1135013"
     },
     {
       "id": "press-3b61c165db4d",
@@ -3354,6 +3410,20 @@
       "sha256": "09d801b1024e360732282e9399c26ea1244fd9ac3259f087a6d27a42e8d136fe"
     },
     {
+      "id": "press-47310d761a52",
+      "mediaPath": "/social/library/photos/press-47310d761a52.jpg",
+      "source": "https://www.usmagazine.com/shopping/news/taylor-swift-nike-training-sneakers-amazon/",
+      "alt": "Taylor Swift in the news: Taylor Swift's Nike Sneakers Are Under $100 on Amazon",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via Us Weekly",
+      "width": 1858,
+      "height": 976,
+      "bytes": 242518,
+      "sha256": "0fe7083a09600e86ba54f65698b92562a84d5286fdc0a5ba82b1160f8f5452b8"
+    },
+    {
       "id": "press-4cbe59862818",
       "mediaPath": "/social/library/photos/press-4cbe59862818.jpg",
       "source": "https://zeenews.india.com/entertainment/hollywood/article-grammy-2027-taylor-swift-ties-grammy-record-for-consecutive-album-of-the-year-nominations-3162308",
@@ -3366,6 +3436,34 @@
       "height": 720,
       "bytes": 68095,
       "sha256": "bd23ac1383f122134cd15bb42900028f7a04a09c5f4db5b43799a6c1ea984844"
+    },
+    {
+      "id": "press-4d4e6c23b638",
+      "mediaPath": "/social/library/photos/press-4d4e6c23b638.jpg",
+      "source": "https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-news-resurfaces-before-bills-thanksgiving-showdown/",
+      "alt": "Taylor Swift in the news: Taylor Swift News Resurfaces Before Chiefs-Bills Thanksgiving Showdown",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via Heavy.",
+      "width": 1214,
+      "height": 686,
+      "bytes": 99596,
+      "sha256": "c7c9fdd5f6a3bc764147b70b8cfec7614a568af2500af9e7c2184be36a414cba"
+    },
+    {
+      "id": "press-53e23eae36ff",
+      "mediaPath": "/social/library/photos/press-53e23eae36ff.jpg",
+      "source": "https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-taylor-swift-cma-message/",
+      "alt": "Taylor Swift in the news: Travis Kelce Sends Taylor Swift Sweet Message After Skipping CMA Awards",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via Heavy.",
+      "width": 1200,
+      "height": 675,
+      "bytes": 87891,
+      "sha256": "cfe72208f48335f8954bb106c90f3056085b3a8e54ae5eb8501a5cbf540b2157"
     },
     {
       "id": "press-5ec0a95f0a2a",
@@ -3396,6 +3494,34 @@
       "sha256": "604e039e695316d78b058f884ae46ac37737011c3e5e895b0acf4e627bb8e882"
     },
     {
+      "id": "press-6314039cf1a1",
+      "mediaPath": "/social/library/photos/press-6314039cf1a1.jpg",
+      "source": "https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-news-emerges-amid-loss-to-bills/",
+      "alt": "Taylor Swift in the news: Taylor Swift News Emerges Amid Chiefs Loss to Bills",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via Heavy.",
+      "width": 2000,
+      "height": 1125,
+      "bytes": 179599,
+      "sha256": "1c5b59451c1d8f0fa3c5a8c34322e0a57a55325eb9a189c3e1e41db0e78241d3"
+    },
+    {
+      "id": "press-63519364550f",
+      "mediaPath": "/social/library/photos/press-63519364550f.jpg",
+      "source": "https://www.democratandchronicle.com/story/sports/football/nfl/bills/2026/11/26/taylor-swift-bills-chiefs-thanksgiving-game-today/92973993007/",
+      "alt": "Taylor Swift in the news: Is Taylor Swift at Bills vs. Chiefs Thanksgiving game today?",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via Rochester Democrat and Chronicle",
+      "width": 1998,
+      "height": 1123,
+      "bytes": 165339,
+      "sha256": "4373b947f870811805c9ce9389c9a4dc742eccac6735d733b54d11d1446f372d"
+    },
+    {
       "id": "press-67c28d554411",
       "mediaPath": "/social/library/photos/press-67c28d554411.jpg",
       "source": "https://www.cincinnati.com/story/entertainment/2026/11/18/taylor-swift-returns-to-cmas-date-time-channel-how-to-watch/92809904007/",
@@ -3408,6 +3534,20 @@
       "height": 1153,
       "bytes": 229055,
       "sha256": "405ba1af5cda3c8be42e1734ff81d1da12813d6dba9ecf6c760f10a03296e19f"
+    },
+    {
+      "id": "press-69bc0350b4b2",
+      "mediaPath": "/social/library/photos/press-69bc0350b4b2.jpg",
+      "source": "https://www.vulture.com/article/taylor-swift-vanity-fair-article-reaction.html",
+      "alt": "Taylor Swift in the news: Now’s a Good Time to Say Something Nice About Taylor Swift",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via Vulture",
+      "width": 1200,
+      "height": 630,
+      "bytes": 69524,
+      "sha256": "bdb98b3df4fb906e6a49f997550f4bfdaa5989c997916a3fa9cffae711c995cc"
     },
     {
       "id": "press-6a7543bd5c98",
@@ -3438,6 +3578,20 @@
       "sha256": "be5b0a58635eb2db3caf68845cbea53a0be94d21efa632c56dea855ff1b02ea4"
     },
     {
+      "id": "press-7e95938fbe52",
+      "mediaPath": "/social/library/photos/press-7e95938fbe52.jpg",
+      "source": "https://www.vcstar.com/story/sports/nfl/chiefs/2026/11/26/is-taylor-swift-attending-chiefs-bills-thanksgiving-game/92917520007/",
+      "alt": "Taylor Swift in the news: Is Taylor Swift at Chiefs vs Bills? Update for Week 12 game",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via Ventura County Star",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 310316,
+      "sha256": "98ef2d6bb3f6fdc9d01523336fb548799f77f4e3da05f9d479a376b39eb2788a"
+    },
+    {
       "id": "press-874fcba42ef6",
       "mediaPath": "/social/library/photos/press-874fcba42ef6.webp",
       "source": "https://www.cheatsheet.com/news/music/furious-taylor-swift-considers-hiring-private-investigators-after-wedding-photo-leaks.html/",
@@ -3464,6 +3618,20 @@
       "height": 702,
       "bytes": 91545,
       "sha256": "f2b9af4f7ab2d19eeaa00acca85b8694452e8512fba37d71790dd527c85a509e"
+    },
+    {
+      "id": "press-8a51b9b63dd6",
+      "mediaPath": "/social/library/photos/press-8a51b9b63dd6.jpg",
+      "source": "https://www.manilatimes.net/2026/11/21/entertainment-lifestyle/show-times/taylor-swift-toy-story-song-a-welcome-break-from-personal-ballads/2475370",
+      "alt": "Taylor Swift in the news: Taylor Swift: 'Toy Story' song a welcome break from personal ballads",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via The Manila Times",
+      "width": 1200,
+      "height": 800,
+      "bytes": 73480,
+      "sha256": "a109eb184e6e399a8a632c477493de7104184a6f6f7f5e13c4491789a5a55f16"
     },
     {
       "id": "press-8da242d3fd5e",
@@ -3508,6 +3676,20 @@
       "sha256": "c242db945d0694521f41ceb99ae03be77eeeb3fdef1961360ea44aad0f4534d9"
     },
     {
+      "id": "press-9990955eddf4",
+      "mediaPath": "/social/library/photos/press-9990955eddf4.jpg",
+      "source": "https://www.thestar.com.my/lifestyle/entertainment/2026/11/25/thinly-veiled-vanity-fair-piece-appears-to-paint-taylor-swift-as-vindictive",
+      "alt": "Taylor Swift in the news: Thinly veiled Vanity Fair piece appears to paint Taylor Swift as vindictive",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via The Star",
+      "width": 1240,
+      "height": 826,
+      "bytes": 63474,
+      "sha256": "b77718890ac62d74bb3415fa52509ab7ca36aba74f5e8415b453e4d5d0ee1794"
+    },
+    {
       "id": "press-a5b64984ba80",
       "mediaPath": "/social/library/photos/press-a5b64984ba80.jpg",
       "source": "https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-travis-kelce-husband-comment-before-broncos-game/",
@@ -3534,6 +3716,34 @@
       "height": 1125,
       "bytes": 115266,
       "sha256": "7add819ba71c484d7cb5831fd3cd49f5a87666f3504ed3b9679a624e9c5bf91a"
+    },
+    {
+      "id": "press-bb4f2f51d7d5",
+      "mediaPath": "/social/library/photos/press-bb4f2f51d7d5.jpg",
+      "source": "https://www.nbcchicago.com/entertainment/entertainment-news/taylor-swift-performs-2026-cma-awards/4018711/",
+      "alt": "Taylor Swift in the news: Taylor Swift performs at CMA Awards for first time in 13 years",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via NBC 5 Chicago",
+      "width": 1200,
+      "height": 675,
+      "bytes": 119609,
+      "sha256": "59ccada55130c78faac539c973734d829450f3ea2973abb274e6ce14942a26b6"
+    },
+    {
+      "id": "press-c477ae5b0fb8",
+      "mediaPath": "/social/library/photos/press-c477ae5b0fb8.jpg",
+      "source": "https://www.rollingstone.com/music/music-news/taylor-swift-ugg-memes-1235664209/",
+      "alt": "Taylor Swift in the news: Taylor Swift Ugg Revelation Sparks Internet Memes",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via Rolling Stone",
+      "width": 1800,
+      "height": 1014,
+      "bytes": 132174,
+      "sha256": "8b9735aefb12bbab252eec6f38f7d0d839226582208d515e5b3851eb8ab61093"
     },
     {
       "id": "press-c52ab1258aa2",
@@ -3578,6 +3788,20 @@
       "sha256": "aa71fd141fc6944e6d85fafc684eb1772b93c694fdb489f4d3887d6ef06b6bd5"
     },
     {
+      "id": "press-cfa2fdab4d8b",
+      "mediaPath": "/social/library/photos/press-cfa2fdab4d8b.jpg",
+      "source": "https://www.al.com/life/2026/11/lainey-wilson-vince-gill-give-emotional-cmas-tribute-to-dolly-parton-as-taylor-swift-sings-along.html",
+      "alt": "Taylor Swift in the news: Lainey Wilson, Vince Gill give emotional CMAs tribute to Dolly Parton as Taylor Swift sings along",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via AL.com",
+      "width": 1280,
+      "height": 853,
+      "bytes": 147054,
+      "sha256": "c24a18a754e5d71e6f8dac165f4749307f479998919a7a27b934e62fe4698b3c"
+    },
+    {
       "id": "press-e18000b9120e",
       "mediaPath": "/social/library/photos/press-e18000b9120e.webp",
       "source": "https://www.cheatsheet.com/news/taylor-swift-surprises-fans-again-unexpected-choice-made-wedding-day.html/",
@@ -3604,6 +3828,34 @@
       "height": 900,
       "bytes": 122413,
       "sha256": "a1caddcdd052d7d545a5b9bf83064f573d0866bdb6722b3363de9a6e374ea6fe"
+    },
+    {
+      "id": "press-e50958f76646",
+      "mediaPath": "/social/library/photos/press-e50958f76646.jpg",
+      "source": "https://www.straitstimes.com/life/entertainment/taylor-swift-returns-to-the-cma-awards-stage-for-the-first-time-in-13-years-ella-langley-wins-big",
+      "alt": "Taylor Swift in the news: Taylor Swift returns to CMA Awards as Ella Langley wins big",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via The Straits Times",
+      "width": 1200,
+      "height": 630,
+      "bytes": 105816,
+      "sha256": "19195f97271a300d27ab77ff0cba163dcfb1855d512e01b706223bcedf9a0ee2"
+    },
+    {
+      "id": "press-e56243a3fc62",
+      "mediaPath": "/social/library/photos/press-e56243a3fc62.jpg",
+      "source": "https://www.usmagazine.com/shopping/news/taylor-swift-charlotte-tilbury-setting-powder-sale/",
+      "alt": "Taylor Swift in the news: Taylor Swift’s Stage-Proof Setting Powder Is on Sale on Amazon",
+      "tags": [
+        "press-photo"
+      ],
+      "credit": "via Us Weekly",
+      "width": 1200,
+      "height": 678,
+      "bytes": 65484,
+      "sha256": "624bdf28091a3e7406ec673c94c9fd95e6b2be9a58a1765982c1e691f9514e4e"
     },
     {
       "id": "press-f2a339aeeea0",

@@ -8,7 +8,7 @@
 // Run by routine-tree-daily-draft.yml's `prepare` job before the model starts;
 // safe locally (`--no-gh` skips every GitHub read).
 //
-//   node scripts/social/prepare-draft-inputs.mjs [--out .scratch/tree-inputs.json] [--no-gh] [--no-event-status] [--now <iso>]
+//   node scripts/social/prepare-draft-inputs.mjs [--out .scratch/tree-inputs.json] [--no-gh] [--no-event-status] [--no-image-check] [--now <iso>]
 //
 // Never fails the run: a section that cannot be read becomes a `warnings`
 // entry (and the model is told), because a missing input must degrade, not
@@ -20,6 +20,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { runMain } from '../lib/cli.mjs';
 import { runEventStatusCli } from './check-event-transition.mjs';
 import { buildDraftInputs, summarizeInputs } from './lib/draft-inputs.mjs';
+import { buildInputsWithoutPostedRepeats } from './lib/draft-photo-offer.mjs';
+import { fingerprintEngineMissing } from './lib/image-fingerprint.mjs';
+import { buildLedger, describeEntry, fingerprintMedia, readLedger } from './lib/image-ledger.mjs';
+import { samePicturePostedAs } from './lib/image-reuse.mjs';
 import { listOpenDraftPrs, readPrQueueItems } from './lib/draft-prs.mjs';
 import { fromRestIssue, isTrustedAuthor } from './lib/event-dispatch.mjs';
 import { readIntents } from './lib/inbox.mjs';
@@ -68,6 +72,58 @@ export async function readCluePairs(root, warnings) {
   }
 }
 
+/**
+ * `buildDraftInputs`, but never offering a photo that is the same picture as an
+ * image already posted (#7275 — the check check-drafts runs at merge time,
+ * #5990). Only the photos actually offered are fingerprinted; see
+ * draft-photo-offer.mjs for why that is one download per offer, not per library
+ * photo. Degrades, never stops: with no sharp in the checkout (a routine's agent
+ * job never installs, #6096) or an image whose bytes will not resolve, the photo
+ * stays on offer and the model is warned — exactly as check-drafts behaves
+ * locally, because a missing input must not cost the day's drafts.
+ */
+export async function withoutPostedRepeats(data, { skip = false, root = ROOT, fingerprintOf: injected } = {}) {
+  // `data.warnings` is the very array the built inputs expose as `warnings`, so a
+  // warning pushed here still reaches the model even after the inputs are assembled.
+  const { posted = [], library = [], now, warnings = [] } = data;
+  if (skip) {
+    warnings.push('--no-image-check: offered photos were NOT checked against the posted-image ledger; check-drafts may still reject one as the same picture (#5990)');
+    return { inputs: buildDraftInputs(data) };
+  }
+  let fingerprintOf = injected;
+  let ledger = [];
+  if (!fingerprintOf) {
+    if (await fingerprintEngineMissing()) {
+      warnings.push('the image fingerprinter (sharp) is not installed in this checkout, so the same-picture check (#5990) could not run: an offered photo may still be a repeat of a posted image. Run `npm ci --ignore-scripts` to check it here.');
+      return { inputs: buildDraftInputs(data) };
+    }
+    const memo = new Map();
+    fingerprintOf = (mediaPath) => {
+      if (!memo.has(mediaPath)) memo.set(mediaPath, fingerprintMedia(mediaPath, { root }));
+      return memo.get(mediaPath);
+    };
+  }
+  try {
+    // Committed ledger plus anything posted since it was last refreshed (derived from social/posted/**), as check-drafts does.
+    ledger = (await buildLedger(posted.map(({ ref, data: item }) => ({ file: path.basename(ref), data: item })), await readLedger(root), fingerprintOf)).entries;
+  } catch (err) {
+    warnings.push(`the posted-image ledger could not be built (${String(err.message).split('\n')[0].slice(0, 120)}) — offered photos were NOT checked against it`);
+    return { inputs: buildDraftInputs(data) };
+  }
+  const nowDate = new Date(Date.parse(now));
+  const result = await buildInputsWithoutPostedRepeats(data, {
+    isSamePicture: (pick) => samePicturePostedAs(pick.media[0], { ledger, library, fingerprintOf, now: nowDate }),
+  });
+  for (const { photoId, match } of result.dropped) {
+    console.log(`prepare-draft-inputs: not offering ${photoId} — same picture as ${describeEntry(match)} (#5990)`);
+  }
+  if (result.unreadable.length) {
+    warnings.push(`${result.unreadable.length} offered photo(s) could not be fingerprinted, so the same-picture check (#5990) did not cover them — check-drafts may still reject one: ${result.unreadable.slice(0, 5).join(', ')}`);
+  }
+  if (result.exhausted) warnings.push('every replacement photo offered was also a repeat of a posted image — the offered set may still contain one (#7275)');
+  return result;
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   const flag = (name) => argv.includes(name);
@@ -102,10 +158,11 @@ async function main() {
 
   const cluePairs = await readCluePairs(ROOT, warnings);
 
-  const inputs = buildDraftInputs({
+  const data = {
     now, library, calendarMd: await readText('calendar.md'), lessonsMd: await readText('lessons.md'),
     posted, queue, intents, eventStatus, warnings, igUsable, cluePairs, ...github,
-  });
+  };
+  const { inputs } = await withoutPostedRepeats(data, { skip: flag('--no-image-check') });
   await mkdir(path.dirname(out), { recursive: true });
   await writeFile(out, `${JSON.stringify(inputs, null, 2)}\n`, 'utf8');
   console.log(summarizeInputs(inputs));

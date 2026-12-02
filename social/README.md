@@ -129,14 +129,30 @@ posted image (`hash`, optional `crops`, `file` = media path, `post` = the
 `social/posted/` record, `postId`, `platform`, `campaign`, `postedAt`), keyed by
 a perceptual fingerprint (`lib/image-fingerprint.mjs`: 64-bit dHash of the whole
 picture plus centre crops at 1:1, 4:5 and 1.91:1, via `sharp`). Two images are
-the same picture at Hamming distance <= 6 of 64 (resize, re-encode and rename
-measure 0-3; the closest distinct pair among the 50 posted images is 8; near-flat
-images only match at 0). Padded `-ig45`/`-ig191` variants are matched through
+the same picture at Hamming distance <= 6 of 64 whole-vs-whole (resize,
+re-encode and rename measure 0-3; the closest distinct pair among the 50 posted
+images is 8; near-flat images only match at 0), or <= **3** when the hit is a
+CROP comparison (one side's centre crop against the other's whole picture). The
+crop bound is tighter because a crop comparison is speculative and a crop hash
+discards the context that makes the whole-picture hash discriminating: measured
+over the 569-photo library (#7186), a genuine centre crop scores 0-3 against
+its original in 115 of 120 cases, while four pairs of plainly different
+photographs scored 5-6 on a crop comparison (whole-vs-whole 11-16) - one of them
+wrongly blocked a Tree draft. Padded `-ig45`/`-ig191` variants are matched through
 the library's `variantOf` links. The only sanctioned repeat is the other half of
 the SAME campaign. Enforced three ways: `check-drafts` (hard finding naming the
 earlier post; also queue-vs-queue across campaigns), `validate:social` (ledger
 schema), and the poster pre-step `guard-image-reuse.mjs`, which refuses to post
-(red job, fails CLOSED on an image it cannot fetch or decode). The poster never
+(red job, fails CLOSED on an image it cannot fetch or decode). A fourth place
+asks the same question one step EARLIER, to save a wasted draft rather than to
+block one (#7275): Tree's pre-compute `prepare-draft-inputs.mjs` runs the check
+over the photos it is about to OFFER and drops any that match, because
+"never used" by library id and media path cannot see a second shot of an already
+posted frame filed under its own id (offered `wikimedia-22985355` on 2026-12-02,
+rejected as the same picture as posted `wikimedia-22985343`). It fingerprints
+only the ~18 photos actually offered, not the whole library of LFS pointers, and
+degrades to a warning (photo still offered) when nothing can be fingerprinted —
+it is a hint, and the three gates above still decide. The poster never
 appends to the ledger: the check and the pre-step derive any posted record newer
 than the committed file from `social/posted/**` each run, so completeness does
 not depend on a commit. Refresh the committed file with

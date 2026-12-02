@@ -43,6 +43,14 @@ interface IngestResult {
 // last_polled_at is only written after a successful fetch, so it is the
 // per-source last-success timestamp.
 const STALE_SOURCE_MS = 48 * 3_600_000;
+// Past this bar a source is dead, not stale: nothing in this repo can fix an
+// upstream feed that has 404'd for a fortnight, so the 48h rule above would
+// just redden every run forever (issue #7062 — the UMG press feed did exactly
+// that for 12 days, and with it every news-triage run downstream). A dead
+// source stays in `warnings`, surfaced as ::warning by index.ts, and the first
+// successful fetch resets both signals and restores normal escalation.
+const DEAD_SOURCE_MS = 14 * 24 * 3_600_000;
+const DEAD_SOURCE_FAILURES = 24;
 
 /** Ingests one cycle and returns selected source ids, or null when source loading fails. */
 export async function runIngestStage(
@@ -105,8 +113,15 @@ export async function runIngestStage(
       // still escalates.
       const knownFlaky = isUpstreamError(fetchError) && isYouTubeFeedUrl(String(source.config?.url ?? ''));
       const repeated = tracking && !knownFlaky && newFailures >= ESCALATION_THRESHOLD && noRecentSuccess;
+      // Never succeeded at all (no last_ok_at) plus the failure bar is also dead.
+      const deadFor = Number.isNaN(okAt) ? Infinity : Date.now() - okAt;
+      const presumedDead = tracking && newFailures >= DEAD_SOURCE_FAILURES && deadFor >= DEAD_SOURCE_MS;
       if (!upstream) {
         result.errors.push(message);
+      } else if (presumedDead) {
+        result.warnings.push(
+          `${message} (presumed dead: ${newFailures} consecutive failures, no success in >${DEAD_SOURCE_MS / 86_400_000}d — fix or disable the source)`,
+        );
       } else if (stale) {
         result.errors.push(`${message} (no success in >48h)`);
       } else if (repeated) {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { findReceipt, verifyReceipt } from './check-triage-receipt.mjs';
+import { findBlockedReceipt, findReceipt, verifyReceipt } from './check-triage-receipt.mjs';
 
 const context = { runId: '123', attempt: '2', startedAt: '2026-09-15T14:00:00Z' };
 const comment = {
@@ -36,6 +36,19 @@ describe('News Triage completion receipt', () => {
     { created_at: 'invalid' },
   ])('rejects stale, incomplete, blocked or untrusted output: %j', (patch) => {
     expect(findReceipt([{ ...comment, ...patch }], context)).toBeUndefined();
+  });
+
+  it('still fails a blocked run, but names the upstream digest instead of a missing receipt', async () => {
+    const blocked = { ...comment, body: comment.body.replace('no-items', 'blocked') };
+    expect(findBlockedReceipt([blocked], context)).toEqual(blocked);
+    expect(findBlockedReceipt([comment], context)).toBeUndefined();
+    const api = vi
+      .fn()
+      .mockResolvedValueOnce({ run_started_at: context.startedAt })
+      .mockResolvedValueOnce([blocked]);
+    await expect(verifyReceipt({ ...context, repo: 'owner/repo', api })).rejects.toThrow(
+      /triage-outcome: blocked[\s\S]*news-worker ingest/,
+    );
   });
 
   it('checks later comment pages and the current attempt start', async () => {

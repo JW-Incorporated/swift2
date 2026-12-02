@@ -11,31 +11,41 @@ The explanation column is required for every uncovered row. It reports only the 
 | --- | --- | --- | --- | --- | --- | --- |
 | …ready for it? Snake Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 'Tis The Damn Season Write This Down T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| “I Knew It, I Knew You (Acoustic Version)” CD Single with Double-Sided Cover | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | "I Knew It, I Knew You (Acoustic Version)" Digital Download | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| “I Knew It, I Knew You (Piano Version)” CD Single with Double-Sided Cover | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | "I Knew It, I Knew You (Piano Version)" Digital Download | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| “I Knew It, I Knew You” 10” Vinyl (Jessie’s Hat) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| “I Knew It, I Knew You” 10” Vinyl (Jessie’s Sheriff Badge) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| “I Knew It, I Knew You” CD Single with Double-Sided Cover | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | "I Knew It, I Knew You" Digital Download | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | "Not a Lot Going on at the Moment" Unisex T-Shirt | upper90studio.com | none | uncovered | direct retailer URL | midnights.vault-midnights-the-ashish-22-outfit-recreated-for-red | not listed in checked-in E0 Awin advertiser directory |
 | "Patient Zero" Acoustic Version Digital Download | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | "Patient Zero" Digital Download | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | "Patient Zero" Piano Version Digital Download | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| 1989 (Taylor's Version) Aquamarine Green Edition Deluxe CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| 1989 (Taylor's Version) Aquamarine Green Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Beige Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Blue Blanket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor’s Version) Blue Stripe Poplin Shorts | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Cardigan Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Cream Sunglasses and Case | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| 1989 (Taylor's Version) Crystal Skies Blue Edition Deluxe CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Eras Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Eras T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Keychain | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Knit Hat | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Off White Photo T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
-| 1989 (Taylor’s Version) Open Knit Sweater | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| 1989 (Taylor’s Version) Open Knit Sweater (Free with $175+ Spend) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Paper Airplane Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Patch Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Photo Coasters | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Photo Ringer T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Pink Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Pink Jogger Sweatpants | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| 1989 (Taylor's Version) Rose Garden Pink Edition Deluxe CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| 1989 (Taylor's Version) Rose Garden Pink Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor’s Version) Seagull Blue Stripe Poplin Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor’s Version) Seagull Boxy T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Seagull Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -43,6 +53,8 @@ The explanation column is required for every uncovered row. It reports only the 
 | 1989 (Taylor's Version) Seagull Necklace | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Seagull Puffer Jacket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Style Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| 1989 (Taylor's Version) Sunrise Boulevard Yellow Edition Deluxe CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| 1989 (Taylor's Version) Sunrise Boulevard Yellow Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Taupe Hat | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | 1989 (Taylor's Version) White Picture Frame | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -98,10 +110,12 @@ The explanation column is required for every uncovered row. It reports only the 
 | Back To December Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Beautiful Tragic Love Affair Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Bex Strapless Slinky Maxi Dress With Split | meshki.us | none | uncovered | direct retailer URL | midnights.vault-midnights-a-draped-schiaparelli-gown-the-same-night-ttpd-was-announced | not listed in checked-in E0 Awin advertiser directory |
+| Big Reputation Album Beanie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Big Reputation Album Bomber Jacket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Black and Red reputation Snake Ring | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Blank Space Cake Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Blank Space Heart Cake Ring | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Blink Of A Crinkling Eye Crop T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Blue Floral Brocade Strapless Ball Gown | macduggal.com | none | uncovered | direct retailer URL | midnights.vault-midnights-a-blue-floral-gown-and-a-surprise-beyonc-reunion | not listed in checked-in E0 Awin advertiser directory |
 | Burgundy Satin Off-the-Shoulder Twist Evening Ball Gown | macduggal.com | none | uncovered | direct retailer URL | red.vault-red-a-wine-red-elie-saab-gown-for-a-historic-pinnacle-award | not listed in checked-in E0 Awin advertiser directory |
 | But Daddy I Love Him Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -122,6 +136,7 @@ The explanation column is required for every uncovered row. It reports only the 
 | Cowboy Like Me Work Jacket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Cruel Summer Fleece Onesie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Cruel Summer Throw Pillow | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Cruel Summer Throwback Belt Bag | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Cry My Eyes Violet Tee | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Crystal Slit Jean | area.nyc | none | uncovered | direct retailer URL | midnights.vault-midnights-super-bowl-lviii-a-sheer-corset-area-jeans-and-his-number-in | not listed in checked-in E0 Awin advertiser directory |
 | Custom Graduation Lei &#124; Giant Friendship Bracelet Necklace &#124; Senior 2027 (GRAD ERA) | www.etsy.com | none | uncovered | direct retailer URL | fanmade | not listed in checked-in E0 Awin advertiser directory |
@@ -140,11 +155,15 @@ The explanation column is required for every uncovered row. It reports only the 
 | Every Time You're Loving Me Oversized T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Extra Extra Printed Mesh Tee | shopakira.com | none | uncovered | direct retailer URL | ttpd.vault-ttpd-ink-typewriters-and-monochrome | not listed in checked-in E0 Awin advertiser directory |
 | Fancy Shit Table Runner | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Fearless (Taylor's Version) Bookends | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor's Version) Cardigan Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor's Version) Cassette | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor's Version) CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor’s Version) Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Fearless (Taylor's Version) Dance In a Storm Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor's Version) Handbag | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Fearless (Taylor's Version) Head First, Fearless Journal | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Fearless (Taylor’s Version) Red Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor’s Version) Sweatpants | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor’s Version) Vault Glass Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Fearless (Taylor's Version) vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -168,7 +187,16 @@ The explanation column is required for every uncovered row. It reports only the 
 | folklore Album Cardigan Cable Knit Sweater Skirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | folklore Album Cardigan Cable Knit Sweater Slipper Socks | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | folklore Album Cardigan Cable Knit Zip-Up Hooded Sweater | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| folklore Album Cardigan Cat Bag Charm | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| folklore Album Cardigan Cat Blanket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| folklore Album Cardigan Cat Ceramic Mug | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | folklore Album Cardigan Cat Glass Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| folklore Album Cardigan Cat Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| folklore Album Cardigan Cat Knit Beanie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| folklore Album Cardigan Cat Pajama Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| folklore Album Cardigan Cat Pillow | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| folklore Album Cardigan Cat Sweater | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| folklore Album Cardigan Cat T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | folklore Album Cardigan Keychain | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | folklore Album Cardigan Mug | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Folklore Album Cardigan Plush Cat | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -200,11 +228,14 @@ The explanation column is required for every uncovered row. It reports only the 
 | Hot Pink Cut Out Fringe Kaftan Gown | macduggal.com | none | uncovered | direct retailer URL | midnights.vault-midnights-a-magenta-jessica-jones-gown-for-the-surprise-song-set | not listed in checked-in E0 Awin advertiser directory |
 | How The Kingdom Lights Shined Cream Baby T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | How The Kingdom Lights Shined Cream Tote Bag | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| How The Kingdom Lights Shined Just For Me And You Blanket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | I Almost Jumped In Pajama Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| I Ask The Traffic Lights Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | I Bet You Think About Me Sweater | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | I Can Do It With A Broken Heart T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | I Can Fix Him Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | I Chose This Cyclone With You T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| I Heard You Calling On The Megaphone Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | I Hope You Think of Me Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | I Knew You Were Trouble Beach Towel | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | I Like My Friends Cancelled! Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -214,6 +245,7 @@ The explanation column is required for every uncovered row. It reports only the 
 | I Love You, It's Ruining My Life Loose Baby T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | I Protect the Family - Father Figure Inspired Sticker - Eras | www.etsy.com | none | uncovered | direct retailer URL | fanmade | not listed in checked-in E0 Awin advertiser directory |
 | I Think I Am Finally Clean Umbrella | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| I Was Enchanted To Meet You Dress Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | I Was Midnight Rain Sweat Shorts | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | I Was Midnight Rain Zip Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | I’m Feeling 22 Raglan Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -226,14 +258,20 @@ The explanation column is required for every uncovered row. It reports only the 
 | Indy V Neck Rainbow Crystal Fringe Mini Dress | mewmews.com | none | uncovered | direct retailer URL | reputation.vault-reputation-the-cotton-candy-dress-for-delicate-shake-it-off | not listed in checked-in E0 Awin advertiser directory |
 | Invisible String, Folklore-inspired Sweatshirt | www.etsy.com | none | uncovered | direct retailer URL | fanmade | not listed in checked-in E0 Awin advertiser directory |
 | Isabel Open Plunge With Thigh Slit Sequins Gown | alamourthelabel.com | none | awin-apply | direct retailer URL | lover.vault-lover-a-shimmering-green-julien-macdonald-gown-at-the-2019-amas |  |
+| Island Breeze & Lights Down Low Crochet Snake Tee | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| It's a Cruel Summer Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | It's a Cruel Summer with You Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | It’s A Love Story Castle Glass Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | It's Been A Long Time Coming Cropped Longsleeve T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| It's Been A Long Time Coming Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| It's Fearless Heart Hands Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| It's Too Late For You and Your White Horse Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Jack Leopards Hip Bag | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Jack Leopards Notebook | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Jesenia Beaded Mini Dress | us.princesspolly.com | none | uncovered | direct retailer URL | speak-now.vault-speak-now-blunt-bangs-debut-at-the-2010-american-music-awards | not listed in checked-in E0 Awin advertiser directory |
 | Kai Two Piece Top and Skirt Set | showpo.com | none | uncovered | direct retailer URL | midnights.vault-midnights-roberto-cavalli-and-louboutin-for-the-1989-set | not listed in checked-in E0 Awin advertiser directory |
 | Karma is a Cat Cropped T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Karma Jacket Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lara Cut Out Jumpsuit | fashionnova.com | none | uncovered | direct retailer URL | midnights.vault-midnights-the-original-reputation-catsuit-cut-outs-and-all | not listed in checked-in E0 Awin advertiser directory |
 | Last Great American Dynasty Terry Cloth Jogger | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Last Great American Dynasty Terry Cloth Polo | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -242,12 +280,16 @@ The explanation column is required for every uncovered row. It reports only the 
 | Lavender Haze Coat Glass Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Leave It With Me I Protect The Family Hat | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Life is a Willow Zip Up Sherpa Fleece Jacket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Like Snow On The Beach Sweater | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lipstick in Ravishing Red (Matte) | amazon.com | amazon | pending-signup | amazon tag + ascsubtag | evermore.vault-evermore-the-siren-red-lip-and-cat-eye-that-came-to-define-the-red-tv |  |
 | LiquiLUST: Legendary Wear Lipstick in Elson 4 | patmcgrath.com | none | awin-apply | direct retailer URL | midnights.vault-midnights-a-dita-von-teese-styled-burlesque-scene-and-pat-mcgraths-30- |  |
 | Locked Kiss 24HR Lipstick in Ruby True | maccosmetics.com | none | uncovered | direct retailer URL | midnights.vault-midnights-the-signature-eras-tour-red-lip-decoded-mac-ruby-true-and-a- | not listed in checked-in E0 Awin advertiser directory |
+| Long Live All The Magic We Made Acoustic Piano Door Mat | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Long Live All The Magic We Made Picture Frame | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Look At Me Baby Tweed Corset | shopakira.com | none | uncovered | direct retailer URL | ttpd.vault-ttpd-2024-vmas-red-carpet-a-tartan-dior-corset-and-cape | not listed in checked-in E0 Awin advertiser directory |
+| Look What You Made Me Do Bathtub Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Look What You Made Me Do Tombstone Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Look What You Made Me Do® Puffy Sticker Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Loubi54 Ombré Crystal Embellished Clutch | nordstrom.com | none | uncovered | direct retailer URL | tloas.vault-tloas-her-first-night-out-as-a-newlywed-a-lavender-minidress-and-a | not listed in checked-in E0 Awin advertiser directory |
 | Louise PM Earrings | louisvuitton.com | none | uncovered | direct retailer URL | tloas.vault-tloas-back-at-arrowhead-with-caitlin-clark-nine-days-after-her-alb | not listed in checked-in E0 Awin advertiser directory |
 | Love You to the Moon and to Saturn Glass Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -255,6 +297,7 @@ The explanation column is required for every uncovered row. It reports only the 
 | Lover Album Cloud Rhinestone Earbud Case | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lover Album Cloud Tie-Dye Beanie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lover Album Cloud Tie-Dye Knit Gloves | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Lover Album Heart Crystal Bracelet | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lover CD Deluxe Version 1 | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lover CD Deluxe Version 2 | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lover CD Deluxe Version 3 | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -264,7 +307,9 @@ The explanation column is required for every uncovered row. It reports only the 
 | Lover House Corduroy Pillow | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lover House Knit Sweater | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lover Live From Paris Black Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Lover Live From Paris Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lover Standard Edition Physical CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Lover Tumbler | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Lover Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Low Slung Baggy Jean | agolde.com | none | awin-apply | direct retailer URL | tloas.vault-tloas-a-low-key-game-day-layer-for-the-colts-game |  |
 | Lux Velvet Shirt Dress | revolve.com | none | uncovered | direct retailer URL | folklore.vault-folklore-a-free-people-velvet-shirt-dress-for-the-long-pond-studio-se | not listed in checked-in E0 Awin advertiser directory |
@@ -278,10 +323,13 @@ The explanation column is required for every uncovered row. It reports only the 
 | Midnights Album Cardigan Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights Album Karma T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights Album Shorts | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Midnights Mayhem With Me Bingo Roller Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Blood Moon Edition CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Blood Moon Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Jade Green Edition CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Jade Green Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Midnights: Lavender Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Midnights: Love Potion Purple Marbled Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Mahogany Edition CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Mahogany Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Moonstone Blue Edition CD | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -308,11 +356,13 @@ The explanation column is required for every uncovered row. It reports only the 
 | Now I'm Down Bad T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Oh My, What A Marvelous Tune Button Down Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Oh My, What a Marvelous Tune Water Bottle | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Old Habits Die Screaming Kanga Pocket Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Old Pickup Truck Glass Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Opalite Cactus Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Opalite Cactus Plush | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Opalite Magical Results Long Sleeve T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Opalite Pretzel Glass Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Opalite Rock and Cactus Snow Globe | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Opalite Rock Glass Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Opalite Rock Plush | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Opalite Spray Bottle | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -359,8 +409,11 @@ The explanation column is required for every uncovered row. It reports only the 
 | Reputation Album Snake Cuff Bracelet | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Reputation Album Snake Ear Cuff | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Reputation Album Snake Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Reputation Album Snake Mug | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | reputation Crushed Velvet Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
-| Reputation Multicolor Snake Ring | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| reputation Journal | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Reputation Mockneck Cropped Sweater | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Reputation Multicolor Snake Ring (Free with $100+ Spend) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | reputation Newspaper Pajama Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | reputation Newspaper Print Zip Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | reputation Off-the-Shoulder Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -378,10 +431,16 @@ The explanation column is required for every uncovered row. It reports only the 
 | Rooting for the Anti-Hero T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Screaming, Crying, Perfect Storms Baby T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Second Skin Knit Off-Shoulder Bodysuit | ssense.com | none | uncovered | direct retailer URL | evermore.vault-evermore-a-skin-tight-ala-a-jumpsuit-for-all-too-well-on-snl-then-a-h | not listed in checked-in E0 Awin advertiser directory |
+| Secret Gardens in My Mind Hat | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Secret Gardens in My Mind Poplin Pants | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Secret Gardens in My Mind Sweatshirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Self-Titled Butterfly PJ Shirt Dress | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Self-Titled Danced All Night Long Kanga Pocket Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Self-Titled Friday Night Beneath The Stars Keychain Pouch | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Self-Titled Stars That Shine Baby T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Sequin Red Lip Classic Thing That You Like Crewneck Sweatshirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Sequin Tartan Overshirt | ashish.co.uk | none | uncovered | direct retailer URL | 1989.vault-1989-a-houndstooth-ashish-crop-top-pantsuit-leads-the-bad-blood-s | not listed in checked-in E0 Awin advertiser directory |
+| Sequins Are Forever T-Shirt Dress | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Seraphine Corset Satin Maxi Dress | meshki.us | none | uncovered | direct retailer URL | ttpd.vault-ttpd-a-new-crystal-bodysuit-and-a-dress-covered-in-lyrics | not listed in checked-in E0 Awin advertiser directory |
 | Serene Snake Print Sequin Mini Dress | edgebyks.com | none | uncovered | direct retailer URL | 1989.vault-1989-a-silver-snakeskin-louis-vuitton-mini-co-chairing-the-2016-m | not listed in checked-in E0 Awin advertiser directory |
 | Set of 12! Cute little Fall Pumpkins fanmade Swiftie Inspired! OOAK Handmade V1 | www.etsy.com | none | uncovered | direct retailer URL | fanmade | not listed in checked-in E0 Awin advertiser directory |
@@ -401,7 +460,9 @@ The explanation column is required for every uncovered row. It reports only the 
 | Snake Print Silver Sequined Bodysuit | rhapso-designs.com | none | uncovered | direct retailer URL | reputation.vault-reputation-the-reputation-stadium-tours-snake-bodysuit | not listed in checked-in E0 Awin advertiser directory |
 | So Much for Summer Love Rugby | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Sparking Up My Darkest Night Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Speak Now (Taylor's Version) 13 Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) 3LP Orchid Marbled Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Speak Now (Taylor's Version) 3LP Violet Marbled Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) Bird Cage T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) Black Crewneck Sweatshirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) Black T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -416,6 +477,8 @@ The explanation column is required for every uncovered row. It reports only the 
 | Speak Now (Taylor's Version) Jacket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) Koi Fish Zip Up Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) Pin Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Speak Now (Taylor's Version) Sparks Fly Earrings | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Speak Now (Taylor's Version) Stars Align Longsleeve T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) Tracklist Poster | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) Tracklist Purple Tie Dye T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now (Taylor's Version) Tracklist Taupe T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -425,6 +488,7 @@ The explanation column is required for every uncovered row. It reports only the 
 | Speak Now Tour Hoodie (From the Vault) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now Tour T-Shirt (From the Vault) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Speak Now World Tour Balcony Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Stars All Aligned Bracelet Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Storm Inside a Teacup Porcelain Mug | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Strappy Houndstooth Tweed A-Line Dress | nordstrom.com | none | uncovered | direct retailer URL | ttpd.vault-ttpd-a-pink-mini-dress-for-a-saturday-night-dinner-date | not listed in checked-in E0 Awin advertiser directory |
 | stretchy friendship bracelet • 'all too well' • charm bracelet | www.etsy.com | none | uncovered | direct retailer URL | fanmade | not listed in checked-in E0 Awin advertiser directory |
@@ -436,20 +500,30 @@ The explanation column is required for every uncovered row. It reports only the 
 | Taylor Inspired Bookmarks&#124;Life of a Bookgirl&#124;Tour&#124;Gifts&#124;Readers | www.etsy.com | none | uncovered | direct retailer URL | fanmade | not listed in checked-in E0 Awin advertiser directory |
 | Taylor Swift &#124; Patient Zero T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Acoustic Guitar | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift &#124; The Eras Tour Acoustic Piano Cardigan | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Acoustic Piano Hair Clip | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Acoustic Piano Mini Backpack | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Acoustic Piano Sweatpants | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Acoustic Piano Woven Blanket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Acoustic Piano Zip Up Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift &#124; The Eras Tour Cleaning Cart Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Collage Black Long Sleeve | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Cookie Tin | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift &#124; The Eras Tour Cosmetic Case | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Crewneck Sweatshirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Final Show T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift &#124; The Eras Tour Friendship Bracelet Garland | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift &#124; The Eras Tour Friendship Bracelet Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour I Beige Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Knit Beanie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift &#124; The Eras Tour Microphone Ornament Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Microphone Set Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Midnights Longsleeve T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift &#124; The Eras Tour Moss Piano Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift &#124; The Eras Tour Mug | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift &#124; The Eras Tour Onesie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Photo Long Sleeve T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift &#124; The Eras Tour Stage Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Sweater Dress | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Through LA Beige T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Through LA Black Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -465,8 +539,14 @@ The explanation column is required for every uncovered row. It reports only the 
 | Taylor Swift &#124; The Eras Tour Through Vancouver I White T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Through Vancouver II Black T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Eras Tour Tie Dye Tank Top | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift &#124; The Eras Tour Tote Bag with Zip Pouch | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift &#124; The Eras Tour Waffle Knit Pajama Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift &#124; The Red Tour Hoodie (From the Vault) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift Album Boot Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift Album Heart Sweater | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift Album Mini Backpack Purse | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift Bejeweled Necklace | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift Bejeweled Ring | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift Bejeweled Watch | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift Butterfly Hair Clip Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift Butterfly Hat (From the Vault) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -477,8 +557,11 @@ The explanation column is required for every uncovered row. It reports only the 
 | Taylor Swift Eras Tour Inspired Chubby Pumpkins! Set of 12, Variation 2 | www.etsy.com | none | uncovered | direct retailer URL | fanmade | not listed in checked-in E0 Awin advertiser directory |
 | Taylor Swift evermore Album Plaid Sweater Jacket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift Fearless Paisley Hair Scarf | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift Hair Tie Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift Love Leather Bracelet (From The Vault) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift Midnights Album Fleece Polo | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift Midnights Living In A Dream Brown Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Taylor Swift Midnights Mayhem With Me Satin Pillowcase | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift Navy Dad Hat | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift Photo T-Shirt (From the Vault) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Taylor Swift Themed Birthday Party Friendship Bracelets, Personalized Swiftie Gifts | www.etsy.com | none | uncovered | direct retailer URL | fanmade | not listed in checked-in E0 Awin advertiser directory |
@@ -491,21 +574,25 @@ The explanation column is required for every uncovered row. It reports only the 
 | the "in the trees" Edition Deluxe Cassette | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | the "in the trees" edition deluxe cd | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | the “in the trees" Edition Deluxe CD (Clean) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
-| the "in the trees" Edition Deluxe Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| the “in the trees” Edition Deluxe Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Afternoon Train Folklore Album Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Fate of Ophelia Beach Towel | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Fate of Ophelia Cropped Polo | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Fate of Ophelia Pool Float | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Fate of Ophelia Puzzle | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Fate of Ophelia Sequin Pouch | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Fate of Ophelia Snow Globe | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Fate of Ophelia Sourdough Glass Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Fate of Ophelia Vinyl Record Case | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Acoustic Guitar | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Album Cover T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Barrette | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Bathrobe | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Life of a Showgirl Candle | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Crewneck Sweatshirt Box Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Life of a Showgirl Duffel Bag | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Earbud Case | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Life of a Showgirl Feather Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Film Strip Black Crewneck Sweatshirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Flat Weave Towel | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl French Terry Crewneck Sweatshirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -518,17 +605,22 @@ The explanation column is required for every uncovered row. It reports only the 
 | The Life of a Showgirl It's Rapturous T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Keychain | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Laundry Bag Backpack | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Life of a Showgirl Lock Necklace | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Longsleeve Rugby T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Life of a Showgirl Mint Faux Fur Coat | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Mint T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Notepad and Tray | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Life of a Showgirl Pajama Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Phone Case | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Shiny Bug Hat | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Shiny Bug T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Shiny Bug White Sweatpants | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Shorts | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Signet Ring | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Life of a Showgirl Slippers | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Tracklist Black Sweatpants | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Tumbler | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Life of a Showgirl Vinyl Case | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl Violet Blue Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl: Sweat and Vanilla Perfume Cassette | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Life of a Showgirl: Sweat and Vanilla Perfume CD with Poster | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -542,13 +634,14 @@ The explanation column is required for every uncovered row. It reports only the 
 | The Sky is Opalite Striped Sweatband | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Sky is Opalite Track Pants | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Sky is Opalite Zip-Up Track Jacket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Smallest Man Who Ever Lived Drum Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Story Of Us Purple Crop Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Beige Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Beige Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Beige Sweatpants | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Black Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Black Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
-| The Tortured Poets Department Black Jacket & 2 Patch Set Bundle | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department Black Jacket & 2 Patch Set Bundle (Free with $175+ Spend) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Black Photo T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Black Shorts | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Book Mug | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -557,9 +650,14 @@ The explanation column is required for every uncovered row. It reports only the 
 | The Tortured Poets Department Cameo Hair Clip | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Cameo Keychain | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department CD + Bonus Track "The Manuscript" | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department CD + Bonus Track "The Manuscript" with Hand Signed Photo | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department Collector's Edition Deluxe CD + Bonus Track "The Albatross" | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department Collector's Edition Deluxe CD + Bonus Track "The Black Dog" | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department Collector's Edition Deluxe CD + Bonus Track "The Manuscript" | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Crewneck Sweater | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Earrings | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
-| The Tortured Poets Department Gray Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department Fleece Blanket | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department Gray Hoodie (Free with $100+ Spend) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Gray Photo Long Sleeve T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Journal | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Mug | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -567,6 +665,9 @@ The explanation column is required for every uncovered row. It reports only the 
 | The Tortured Poets Department Pin Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Print | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Ring | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department Special Edition Vinyl + Bonus Track “The Albatross” | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department Special Edition Vinyl + Bonus Track “The Black Dog” | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| The Tortured Poets Department Special Edition Vinyl + Bonus Track “The Bolter” | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department The Anthology T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Tumbler | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | The Tortured Poets Department Vinyl + Bonus Track "The Manuscript" | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -579,6 +680,7 @@ The explanation column is required for every uncovered row. It reports only the 
 | Tired Tacky Wench Keychain | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Today Was A Fairytale Knit Beanie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Today Was A Fairytale Knit Sweater | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Toy Chihuahua Barking At Me From A Tiny Purse Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | TS Crest Navy Hat | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | TS Crest Washed Navy Beach Bag | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | TS Crest White Oxford Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -593,12 +695,14 @@ The explanation column is required for every uncovered row. It reports only the 
 | TTPD Eras Beige Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | TTPD Eras Black T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | TTPD Eras White Crewneck | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| TTPD Florida!!! T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | TTPD Gray Embossed Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | TTPD Gray Embossed Sweatpants | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | TTPD Knit Sweater | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | TTPD Logo Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | TTPD Stationery and Wax Seal Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | TTPD V-Neck Cropped Sweater | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| Turn The Radio Down Ornament | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Tweed Plaid Button Up Wide Leg Jumpsuit | shopcider.com | none | uncovered | direct retailer URL | lover.vault-lover-head-to-toe-plaid-at-the-miss-americana-sundance-premiere | not listed in checked-in E0 Awin advertiser directory |
 | Twirl Skort - Plum | popflexactive.com | none | awin-apply | direct retailer URL | ttpd.vault-ttpd-popflex-and-wiskii-athleisure-for-i-can-do-it-with-a-broken- |  |
 | Underground Original Design: So Long, London Boxy Cotton TShirt | theclandestineunderground.com | none | uncovered | direct retailer URL | fanmade | not listed in checked-in E0 Awin advertiser directory |
@@ -606,6 +710,7 @@ The explanation column is required for every uncovered row. It reports only the 
 | Vintage Denim High-Waisted Jean Shorts | amazon.com | amazon | pending-signup | amazon tag + ascsubtag | speak-now.vault-speak-now-high-waisted-shorts-become-a-recurring-signature |  |
 | Viola Dress | moniquelhuillier.com | none | uncovered | direct retailer URL | tloas.vault-tloas-the-wedding-gown-a-custom-dior-haute-couture-styled-by-josep | not listed in checked-in E0 Awin advertiser directory |
 | We Are Never Ever Ever Getting Back Together Pajama Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| We Bless the Rains on Cornelia Street Tie Dye Tee | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | We Found Wonderland Quarter Zip Pullover | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Welcome To New York, It’s Been Waiting For You Striped Poplin Pajama Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Welcome To New York, It’s Been Waiting For You V-Neck Pullover | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
@@ -620,16 +725,19 @@ The explanation column is required for every uncovered row. It reports only the 
 | You Belong With Me Junior Jewels Crewneck Sweatshirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | You Can Call Me Honey If You Want Pink Crewneck Sweatshirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | You Don't Get To Tell Me About Sad Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| You Need To Calm Down Hoodie | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| You Need To Calm Down Pajama Set and Eye Mask | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | You'll Always Know Me T-Shirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
+| You're On Your Own Kid Purple Crewneck Sweatshirt | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Zion Bomber Jacket - Red | thefrankieshop.com | none | uncovered | direct retailer URL | tloas.vault-tloas-a-christmas-day-game-at-arrowhead-arriving-with-her-parents | not listed in checked-in E0 Awin advertiser directory |
 
 ## Summary
 
 | status | count |
 | --- | ---: |
-| total | 613 |
+| total | 721 |
 | wrapped | 0 |
 | awin-apply | 7 |
 | pending-signup | 8 |
 | uncovered | 98 |
-| direct-by-policy | 500 |
+| direct-by-policy | 608 |
