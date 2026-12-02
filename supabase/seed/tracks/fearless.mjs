@@ -273,6 +273,59 @@ const TRACKS = [
         wiki('Hey Stephen', 'Hey_Stephen', 'song article: background'),
         ALBUM,
       ],
+      // Content Shift (Vault Run 2026-12-01), #6338: dossier from the Wikipedia
+      // song and album articles, both read this run; visual is the oEmbed-
+      // verified official lyric video above.
+      dossier: {
+        whyItMatters: [
+          'It is the clearest early case of Taylor writing a song so specific the subject could not miss it. The hidden message in its booklet lyrics spelled out "Love and Theft," the duo that opened shows for her in 2008, and the Stephen is the duo’s Stephen Barker Liles. Asked by Rolling Stone whether he was real, she said her goal was for a song to be so detailed that the guy it is about knows it is about him.',
+          'Liles took it well. He told The Boot he was relieved it was "a nice song" and called it one of the nicest things anybody had ever done for him, and in 2011 he answered it with a song of his own, "Try to Make It Anyway."',
+        ],
+        meaning: {
+          confirmed: [
+            'Written by Taylor alone and produced by Taylor and Nathan Chapman, it runs 4:14 as track 4 of Fearless. It was one of 13 songs that made the album out of more than 50 she and Chapman recorded.',
+            'The finger snaps on the 2008 recording are credited to Martina McBride’s children and their friends.',
+            'Never a single, it still reached No. 94 on the Billboard Hot 100 (chart dated November 29, 2008) and was later certified gold by the RIAA. The re-recording, produced with Christopher Rowe and released April 9, 2021 on Fearless (Taylor’s Version), topped the Bubbling Under Hot 100.',
+          ],
+          supported: [
+            'Its sound looks back further than country: Rob Sheffield of Rolling Stone heard the Ronettes’ "Be My Baby" in the opening drum beat, and NPR’s Maria Sherman pointed to Motown girl-group records.',
+          ],
+        },
+        live: [
+          {
+            date: '2009–2010',
+            event: 'Fearless Tour',
+            note: 'Part of the acoustic set, sung while she walked the aisle greeting and hugging fans.',
+          },
+          {
+            date: 'September 18, 2018',
+            event: 'Reputation Stadium Tour, St. Louis',
+            note: 'A surprise song.',
+          },
+          {
+            date: 'May 14, 2023',
+            event: 'The Eras Tour, Philadelphia',
+            note: 'A surprise song.',
+          },
+          {
+            date: 'May 11, 2024',
+            event: 'The Eras Tour, Paris',
+            note: 'A surprise song.',
+          },
+        ],
+        connections: [
+          {
+            relatedId: 'song:you-belong-with-me',
+            label: 'You Belong with Me',
+            why: 'The same album’s other case for herself against the girls around a boy, played as a big single where this one stays a playful deep cut.',
+          },
+        ],
+        sources: [
+          { name: 'Hey Stephen — Wikipedia', url: 'https://en.wikipedia.org/wiki/Hey_Stephen' },
+          { name: 'Fearless (Taylor Swift album) — Wikipedia', url: 'https://en.wikipedia.org/wiki/Fearless_(Taylor_Swift_album)' },
+          { name: 'The Boot — Taylor Swift’s "Hey Stephen" inspiration returns the favor', url: 'https://theboot.com/stephen-barker-liles-taylor-swift-song/' },
+        ],
+      },
     },
     {
       slug: 'white-horse',

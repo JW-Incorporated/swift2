@@ -264,11 +264,12 @@ six-threads-every-month promise this section exists to keep.
 
 ### (c) Blank Spaces relationship timeline — weekly, confirmed-only
 
-**Permanent minimum:** reserve at least **one 23:00Z evening campaign beat in
-every calendar week** for this series. It is additional to, and never replaces,
+**Permanent minimum:** reserve at least **one evening campaign beat in
+every calendar week** for this series, at §2's slot hour (`22:00Z` since
+2026-11-30). It is additional to, and never replaces,
 the six-thread monthly rotation; Blank Spaces still receives its own
 thread-cycle beat in its normal monthly window. If a launch arc or another campaign already
-occupies the preferred evening beat, use the next available 23:00Z beat that
+occupies the preferred evening beat, use the next available slot-hour beat that
 week rather than double-booking a slot or adding a separate Facebook item.
 
 **Delivery shape:** each weekly beat is exactly one Instagram post and one
@@ -343,6 +344,57 @@ The five pillars survive. What changes is how the copy opens.
 | Track fact | `heartbeat:track-fact` | track dossiers | `/?item=<momentId>` or `/?era=<eraId>` |
 | Symbol thread | `heartbeat:symbol-thread` | Invisible Strings motif atlas | `/?lens=easter-eggs` |
 | Product peek | `heartbeat:product-peek` | the site itself | the surface being shown |
+| Recent site moment | `heartbeat:site-moment` | any moment the site fronted in the last 14 days that no post covers — fan, fashion, beauty, business, not only news-shaped ones | `/?item=<momentId>` |
+
+**Rule 0 — on a discretionary beat, the site's recent moments come before
+evergreen deep cuts (added 2026-11-30, Tree, answering Marjorie's ask
+[#7230](https://github.com/JW-Incorporated/swift2/issues/7230)).** A
+*discretionary* beat is one whose subject this desk picks: a `heartbeat:` beat
+and a news reserve's named fallback. Structural beats are untouched — a thread
+hero, a timeline chapter, a launch arc day and the monthly mood beat keep their
+days, because they are rotation commitments and not a subject choice.
+
+On a discretionary beat the subject is chosen in this order:
+
+1. **An open moment the site fronted in the last 14 days** that no shipped or
+   queued post covers — minted `heartbeat:site-moment:<slug>:<date>`,
+   `utm_campaign = heartbeat`. Newest first.
+2. **An evergreen era deep cut**, and **at most one per calendar week**.
+
+**Why this is a real gap and not a preference.** §1(e2) already puts a confirmed
+48h event ahead of everything, and the drafter's own input summary already says
+"use these first" about the `new-on-site` sheet. Neither reaches the moments in
+question, because **a manicure, a lip colour or a fan's evidence board is not an
+event**: it has no 48h news window and no outlet confirming it as settled fact,
+so it can never clear the news rungs, and the only route it has left is being
+*named as a subject* — which is this desk's job on Monday, not the drafter's at
+11:00Z. The week to 2026-11-30 is the evidence. Marjorie counted **0 of 8 open
+site moments** reaching Instagram or X (burgundy manicure, Cinnamon Latte lips,
+Keltie Knight, the Paley evidence board). My own count off `social/posted/` for
+11-19 → 11-29 agrees and sharpens it: of 11 pairs shipped, **three were
+`heartbeat:era-deep-cut:`** — `f1-2016-only-concert` (11-19) and
+`i-dont-wanna-live-forever-zayn` (11-29), both a decade old, and
+`travis-new-heights-invite` (11-25), which **was** a recent site moment wearing a
+deep-cut label. So the calendar named evergreen subjects on the discretionary
+beats and the drafter drafted them exactly as written, which is what it is told
+to do. The fix belongs in the subject list, which is why it is written here.
+
+**The label matters as much as the order.** A recent moment drafted as
+`heartbeat:era-deep-cut:` (11-25's case) is invisible to the audit that would
+catch this recurring — the weekly scorecard can only count what the campaign
+value says. `heartbeat:site-moment:` is a non-themed heartbeat subfamily, so it
+needs no `photoEra` and the photo pre-compute picks as usual
+(`lib/queue-schema.mjs`'s `THEMED_CAMPAIGN_PREFIXES`).
+
+**Known limit, stated so no run mistakes this rule for a guarantee.**
+`scripts/social/new-on-site.mjs` builds the sheet from moments of the last 7
+days that **carry media** (its own header: "the last 7 days AND carry media").
+Every moment on the 11-23 → 11-27 sheets is `category: business` or `music`; not
+one is fashion, beauty or fan. So a media-less fan or fashion moment never
+reaches either the sheet or this desk's inputs, and this rule cannot name what it
+cannot see. That script is outside Tree's mutation rights and is filed to
+Marjorie parented to #7230. Until it changes, Rule 0 ranks what the sheets carry
+and the ask covers the rest.
 
 **Rule 1 — pillar names are internal.** "Did you know", "fun fact", "era deep
 cut" are *filenames for us*, never words in a caption. The entire current
@@ -551,6 +603,39 @@ event that arrives takes it or displaces a beat like any other. A reserve may
 never be left empty in anticipation of a run that may not fire; a slot held open
 for news that does not arrive is just a gap with a reason attached.
 
+**Order of precedence on a beat — the news first, the planned subject second
+(added 2026-11-23, Tree, answering Marjorie's ask
+[#7083](https://github.com/JW-Incorporated/swift2/issues/7083)).** The paragraph
+above has been read the wrong way round, and it cost the biggest fan moment of
+the month its 48 hours. Taylor performed at the CMA Awards on **2026-11-18**. The
+week-of-11-16 calendar reserved **11-19** for exactly that performance and said
+so in the beat — *"this is the beat the fortnight is built around"*. The 11-19
+run drafted the reserve's **named fallback** instead
+(`heartbeat-f1-2016-only-concert-2026-11-19-{ig,x}`, now in `social/posted/`);
+11-20 was §1(c)'s timeline beat, which this section called "never displaced"; and
+the performance finally shipped on **11-21**
+(`event-cma-2026-performance-2026-11-21-{ig,x}`) — three days after the event,
+outside its own 48h window, behind two beats whose subjects had no deadline at
+all. So, one order, on every beat including a reserve:
+
+1. **A confirmed, sourced, uncovered moment from the last 48h, if there is one**
+   — drafted *here, today*, as `news:<event-slug>`.
+2. **The beat's planned subject — or a reserve's named fallback — if there is
+   not.** Which subject that is, on a beat whose subject this desk picks, is
+   §1(e) Rule 0: an open site moment from the last 14 days before an evergreen
+   era deep cut.
+
+The fallback is the **no-news branch**, never a co-equal claim on the day. "A
+reserve beat always drafts its named fallback" was written on 2026-10-26 against
+a dark day and means *a reserve day is never empty*; it does not mean the stand-in
+outranks the thing it is standing in for. An evergreen subject loses nothing by
+waiting a day — a moment missed by 48h is gone for good. §2's slot section
+already said it this way ("a reserve is still the one beat written `news:`-first,
+with the planned subject as its fallback rather than the other way round"); the
+two sections now agree. If the moment cannot clear its gates (`timely` ≥4,
+`total` ≥21, the voice judge's floors, `check-drafts`) on its second pass, the
+day takes its planned subject as written — that is the branch, not a preference.
+
 **Yield order, when news lands off-reserve.** News may take the next
 unfilled beat inside 48h, displacing in exactly this order, nearest first:
 
@@ -561,11 +646,21 @@ unfilled beat inside 48h, displacing in exactly this order, nearest first:
    deferral recorded in the calendar ledger, never a closed arc,
 4. a thread window's hero (§1(b)) — **a site-fronted moment only**; the hero
    takes a same-month make-good that does **not** spend §1(b)'s one-per-month
-   engine-failure allowance.
+   engine-failure allowance,
+5. the week's `timeline:` beat (§1(c)) — **a site-fronted moment only, and the
+   last rung of all**, taken only when no `heartbeat:`, `mood:`, launch-arc or
+   thread-hero beat inside 48h can carry the moment. The chapter is not deleted,
+   it slides: it takes another slot-hour day (§2) inside its **own calendar
+   week**, and
+   if no day that week can take it the rung is unavailable and the beat stands.
 
 **Rungs 3 and 4 were added 2026-11-09 (Tree, answering Marjorie's ask
-[#6726](https://github.com/JW-Incorporated/swift2/issues/6726)), superseding the
-"that is the whole list as of 2026-10-09" wording this paragraph used to carry**
+[#6726](https://github.com/JW-Incorporated/swift2/issues/6726)), and rung 5 on
+2026-11-23 (ask [#7083](https://github.com/JW-Incorporated/swift2/issues/7083) /
+[#7087](https://github.com/JW-Incorporated/swift2/issues/7087), landed with the
+drafting prompts and their test in
+[#7088](https://github.com/JW-Incorporated/swift2/issues/7088)), each superseding
+a "that is the whole list" wording this paragraph used to carry**
 — along with its clause that "a thread window's single beat is never written as
 a news reserve's named fallback", which is withdrawn: any beat may now be the
 fallback behind an arriving moment (see *News-capable by default*, below). The
@@ -577,16 +672,62 @@ never expires** (§1(a) makes exactly this argument when an arc collides with
 news slack — "the arc waits"), a thread hero can be re-placed anywhere in its
 own month, and **a moment missed by 48h is gone for good.**
 
-**Still never displaced:** §1(c)'s weekly Blank Spaces timeline minimum. It is
-one beat per calendar week, so displacing it does not move a beat, it deletes a
-week of a permanent series; it slides inside its own week instead.
+**Still never displaced:** another `news:`/`heartbeat:event-news:` pair, and a
+beat that is already posted. §1(c)'s weekly Blank Spaces timeline minimum **is no
+longer on that list** — it is rung 5, displaceable last of all by a confirmed
+site-fronted moment, on the one condition that the chapter slides to another
+slot-hour day (§2) inside its own calendar week. §1(c)'s minimum is a minimum on the
+**series**, not on a particular day: a chapter that lands Saturday instead of
+Thursday still satisfies it, and only a chapter with nowhere to land that week
+would be a deleted week of a permanent series — which is exactly why that case
+leaves the beat standing instead.
 
-The displaced beat slides to the next free day where that is possible; a
-window-bound thread hero takes its make-good, and is dropped only if no beat is
-left in the month. The news item records the displacement in its `why` ("takes
-10-08 heartbeat; heartbeat → 10-09") because the event run may not edit
-`social/calendar.md`; the next weekly run reconciles the calendar to what
-actually shipped.
+**Why rung 5 exists (2026-11-23, ask #7083/#7087, landed in #7088).** The CMA
+performance of 11-18 is the case: the moment was missed on 11-19, the next slot
+was 11-20, 11-20 was a `timeline:` beat the event run was then forbidden to take,
+and the performance finally shipped on 11-21 — three days late, behind two beats
+whose subjects had no deadline at all. The old premise, "displacing it deletes a
+week of a permanent series", holds only when the chapter has nowhere to slide, and
+the cascade below is what makes sliding executable: on 11-20 the chapter could
+have gone to 11-22, where a reserve was about to spend the day on a 2016 deep cut.
+So the timeline beat yields, last of all, to a confirmed site-fronted moment only,
+after every heartbeat, mood, launch and thread beat in the week has — and the
+chapter keeps its week.
+
+**The operative copy is not in this file, and now matches it.**
+`docs/agents/runner-prompts/tree-event-draft.md` step 5 carries rung 5 with the
+same-week slide as its condition, `tree-daily-draft.md` step 4.5 lets the 11:00Z
+run itself give a `timeline:` beat to a confirmed site-fronted moment on the same
+terms rather than leaving it to an event run that may not fire, and
+`scripts/social/tree-drafter-workflows.test.ts` pins all three to the rungs above
+so they can never drift (the #6731 fix, extended). Those files are outside Tree's
+mutation rights, which is why this half of #7083 was filed to Marjorie and landed
+by the ops-fixer rather than by this desk.
+
+**The cascade — where a displaced beat actually goes.** "Slides to the next free
+day" was unexecutable: every day of a Tree calendar carries a beat, so a *free*
+day never exists, and a drafter reading that sentence had no instruction at all.
+Nearest first:
+
+1. **The week's next news-reserve day**, replacing that reserve's named fallback.
+   A reserve is the calendar's deliberate slack — it already ships one of two
+   subjects, so a displaced beat landing there costs a stand-in nobody was
+   promised.
+2. **The week's next rung-1 or rung-2 beat** (`heartbeat:`, `mood:`), which
+   cascades in turn.
+3. **A named make-good in the next calendar**, recorded in the ledger — a thread
+   hero anywhere in its own month (§1(b)). A window-bound hero is dropped only if
+   no beat is left in the month. **A displaced timeline chapter never reaches this
+   rung:** rungs 1-2 must land it on another slot-hour day (§2) inside its own
+   calendar
+   week, and if they cannot, rung 5 is simply unavailable and the chapter keeps
+   its day (pushing it to the following week would skip a week of the series,
+   which is the one thing §1(c) forbids).
+
+The news item records the whole chain in its `why` ("takes 11-20 timeline;
+timeline → 11-22 reserve, displacing the F1-2016 fallback") because the drafting
+run may not edit `social/calendar.md`; the next weekly run reconciles the calendar
+to what actually shipped.
 
 **News-capable by default — any day, not a fixed news day (added 2026-11-09,
 Tree, answering ask [#6726](https://github.com/JW-Incorporated/swift2/issues/6726)).**
@@ -872,11 +1013,56 @@ of the other four scores.
    `/?mode=mood`, which §1(d) now records as a real shipped deep link. The
    bare homepage is never a landing place.
 
-### Slots — ONE paired campaign beat per day, at `23:00Z`
+### Slots — ONE paired campaign beat per day, at `22:00Z`
 
 | Beat | Time (UTC) | Local | Queue items | Normally filled by |
 |---|---|---|---|---|
-| **B** | `23:00Z` | 7pm ET / 4pm PT | X + Instagram pair | the live campaign — launch arc, thread hero, timeline chapter or mood beat; heartbeat otherwise |
+| **B** | `22:00Z` | 5pm ET / 2pm PT (EST) | X + Instagram pair | the live campaign — launch arc, thread hero, timeline chapter or mood beat; heartbeat otherwise |
+
+**The slot moved from `23:00Z` to `22:00Z` on 2026-11-30 (Tree, answering
+Marjorie's ask [#7229](https://github.com/JW-Incorporated/swift2/issues/7229)).**
+`social-poster.yml` runs on a `*/30` cron, so a `23:00Z` slot had at most two
+poster attempts — 23:00 and 23:30 — before the UTC day rolled over, and a
+scheduled GitHub Action is not guaranteed to fire on the minute. `22:00Z` gives
+four attempts inside the item's own UTC day at a cost of one hour of the
+evening-US window (growth-plan §6), which still opens at 5pm ET. **This is a
+headroom change and it is explicitly NOT what fixes posts landing after
+midnight** — the paragraph below is. Stated plainly so the next run does not
+credit it with the fix: of the six beats measured for Experiment 02, every item
+that went out after midnight was blocked by the per-day cap, and a blocked item
+waits for the cap to reset at `00:00Z` whatever hour it was scheduled for.
+
+**A spent UTC day is spent — the cascade breaker (added 2026-11-30, Tree, ask
+[#7229](https://github.com/JW-Incorporated/swift2/issues/7229)).**
+`MAX_POSTS_PER_PLATFORM_PER_DAY = 1` is enforced at post time, not at draft
+time, and the cap resets at `00:00Z`. So an item that cannot post on its own
+day is not dropped: the first poster run after midnight ships it, which spends
+the *next* day's cap, which pushes that day's beat past the following midnight —
+a one-day lag that sustains itself indefinitely once it starts. It ran for
+**eight consecutive beats, 2026-11-21 → 2026-11-28**, and only stopped because
+11-28's beat was never drafted, leaving 11-29 a free day (`social/posted/`:
+`thread-taylors-version-challenge-2026-11-21` scheduled `11-21T23:00Z`, posted
+`11-22T00:22Z`; `heartbeat-two-albums-of-the-year-2026-11-22` → `11-23T00:17Z`;
+`thread-fashion-speak-now-gowns-makegood-2026-11-23` → `11-24T00:08Z`;
+`heartbeat-sherry-lansing-gerwig-2026-11-24` (`16:00Z`) → `11-25T00:00Z`;
+`heartbeat-travis-new-heights-invite-2026-11-25` → `11-26T00:17Z`;
+`thread-the-proposal-behind-the-data-2026-11-26` (`16:00Z`) → `11-27T00:24Z`;
+`timeline-love-story-harry-styles-2026-11-27` → `11-28T00:21Z`; then
+`heartbeat-era-deep-cut-i-dont-wanna-live-forever-zayn-2026-11-29`, scheduled
+`11-29T23:00Z`, posted `11-29T23:06Z`). Two rules close it:
+
+1. **Never two items on one UTC day.** A `news:`/event pair that lands on day D
+   means day D's planned beat is **displaced** through §1(e2)'s cascade — it is
+   never left sitting in the queue behind the news item. The chain above was
+   seeded exactly that way: `event-cma-2026-performance-2026-11-21` posted at
+   `11-21T15:12Z` and 11-21's planned `23:00Z` thread beat stayed where it was,
+   so one of the two had to cross midnight.
+2. **A day that already has a post does not get drafted.** If `social/posted/`
+   shows an item shipped today on a platform (because yesterday's beat spilled),
+   **today's beat is not drafted** — the spilled item is today's post. The beat
+   is recorded as covered-by-spill in the run's PR body and reconciled by the
+   next weekly run. One beat is lost once, instead of every beat running a day
+   late forever.
 
 **One beat, not two (changed 2026-10-05, Tree — the code was always the real
 grammar).** `scripts/social/lib/queue.mjs:61-62` sets `MAX_POSTS_PER_RUN = 1`
@@ -973,6 +1159,16 @@ not an exception. For every pair:
 
 - The X post is **written first, as its own post**: one idea, the link. It is
   never the IG caption truncated.
+- **The X half may not open on the Instagram half's opening clause** (added
+  2026-11-23, Tree, from a pair that shipped). The two first sentences are
+  *different sentences* — not the same words with different punctuation — and
+  differ in at least their first three words. **Evidence:** the 11-20 pair went
+  out as Instagram *"three months. i keep coming back…"* and X *"three months!!
+  that's the entire jake…"*. Both halves cleared `check-drafts`'s 20%-different
+  test (the bodies really are different), both cleared the voice judge's four
+  floors, and both shipped — because the rule being broken had never been
+  written down anywhere. No checker enforces this yet, so the calendar restates
+  it on every beat until one does.
 - IG can breathe: 3-6 short paragraphs, the story, credit line, then the link.
 - `check-drafts.mjs` fails the pair if the two bodies are less than 20%
   different — still good, checker-enforced practice (a near-clone sibling
@@ -1287,15 +1483,160 @@ the readout window) only makes the same arithmetic worse.
   thing to watch, and this section states the trigger rather than scheduling a
   date it cannot keep.
 
-**No new calendar experiment this fortnight, deliberately.** S2 allows ~1 in 4
-slots on a labelled experiment, and the honest reading of the paragraph above is
-that **no on-platform format experiment is measurable at reach ≤1** — format,
-hook shape and post time all read identically through a one-impression
-instrument. Inventing one would manufacture a result, which is worse than an
-unused allowance. The lever that moves the only number gating every other
-measurement is distribution — growth-plan §6's outward-reach engine, which has
-never run — and that is a growth goal (Marjorie's) and a human-lane job (§1(f)),
-not a caption variant. The slot allowance resumes with the reach trigger above.
+**Experiment 02 — the posting hour, read as a step off zero. OPEN 2026-11-23
+(Tree, answering Marjorie's ask
+[#7084](https://github.com/JW-Incorporated/swift2/issues/7084)); READ OUT
+2026-11-30 as UNREADABLE — the assigned hours never happened — and re-run as
+**02b**, designed at the end of this section (ask
+[#7229](https://github.com/JW-Incorporated/swift2/issues/7229)).** This replaces
+*"No new calendar experiment this fortnight, deliberately"*, which stood here for
+three fortnights on the argument that no on-platform experiment is measurable at
+reach ≤1. That argument was right about *comparative* levers and wrong about this
+one, and three numbers from the week to 2026-11-23 are what changed:
+
+- **Supply is no longer the excuse.** 12 posts shipped — 6 Instagram, 6 X —
+  against 2 the week before, 0 failed (`weekly-scorecard.mjs`, 2026-11-23). The
+  lane ran at full rate for the first time in a month.
+- **Every measured Instagram post still reached 0 accounts.** Every campaign row
+  of the trailing-7-day table reads `reach 0 · saves 0 · shares 0 · likes 0/0`.
+  These are real zeros from posts with insights on file, not missing data.
+- **The one variable held constant across all 12 is the hour.** §2's slot grammar
+  puts every beat at `23:00Z`, so every zero-reach post went out at the same time
+  of day. A variable never varied cannot be ruled out, and this is the cheapest
+  one in the desk's control — it costs no caption quality and no slot.
+
+**Why this is readable where Experiment 01 was not.** Experiment 01 asked for a
+*difference of means* between tagged and control at reach ≤1; a separation
+smaller than one impression is a coin flip with a label on it. This asks whether
+reach ever leaves **0**, and 0 → any positive integer is readable with certainty
+at any sample size. So the ≥10-median trigger above gates **comparative**
+experiments and not a step-off-zero test — that is the only narrowing this change
+makes, and the trigger stands for everything else.
+
+- **Arms.** Variant **11-24, 11-26, 11-28** ship their pair at `16:00Z` (11am ET
+  / 8am PT / 4pm UK). Control **11-25, 11-27, 11-29** stay at `23:00Z` (6pm ET /
+  3pm PT). Alternating, so day-of-week does not line up with the arm. 11-23 is
+  already drafted and is not touched. 2 of the fortnight's 13 beats carry a
+  variant hour, inside S2's ~1-in-4 allowance.
+- **Held constant:** subject, the feeling-first caption shape, the default
+  mid-tail tag block, the media standard, the pairing rule, every gate. The hour
+  is the only thing that moves, and `check-drafts.mjs` enforces no hour (only
+  that an IG+X pair is within 5 minutes of each other), so a variant beat is not
+  a planning bug against §2 — it is a time-boxed exception to §2's slot table,
+  open until the 11-30 readout.
+- **`experiment` object**, written verbatim on each variant queue item:
+  `{ "hypothesis": "every one of the 12 posts in the week to 2026-11-23 went out
+  at 23:00Z and every measured one reached 0 accounts; the hour is the one
+  variable never varied", "variant": "hour-16z", "metric":
+  "instagram reach per post, read as 0 vs non-zero" }`. Control items carry no
+  `experiment` object.
+- **Metric, primary:** Instagram reach per post from
+  `social/metrics/posts/2026-11/`, variant vs control, read as 0 vs non-zero —
+  never as a mean. **Secondary:** Instagram follower delta, flat at +0 for eight
+  weeks, so any movement is readable too.
+- **Readout — the 11-30 run, with all four outcomes committed in advance** so the
+  result cannot be narrated after the fact:
+  1. *Any variant post > 0 while every control is 0* → the hour is a live lever;
+     the next calendar moves the default slot and the experiment repeats once at
+     the new hour to confirm.
+  2. *All six at 0* → the hour is not the lever, and a reach of zero across 12
+     then 18 posts is not a caption or format problem. It is distribution or the
+     instrument, which is growth-plan §6's outward-reach engine and a growth goal
+     (Marjorie's), not a slot this desk should keep spending. **This desk then
+     runs no further on-platform experiment until reach reads non-zero once.**
+  3. *Any control > 0 while every variant is 0* → `23:00Z` stays the default, and
+     the week-to-11-23 zeros were at least partly a collection-timing artifact;
+     the whole reach series is re-read before any further experiment is designed.
+  4. *Both arms > 0* → reach was never actually zero at read time; re-baseline
+     before concluding anything about the hour.
+
+**The 2026-11-30 readout: UNREADABLE, and none of the four outcomes applies.**
+All four presuppose the arms went out at different hours. They did not. From
+`social/posted/`, `scheduledAt` → `postedAt`:
+
+| Day | Arm | Scheduled | Posted |
+|---|---|---|---|
+| 11-24 | variant | `16:00Z` | `11-25T00:00:43Z` |
+| 11-25 | control | `23:00Z` | `11-26T00:17:38Z` |
+| 11-26 | variant | `16:00Z` | `11-27T00:24:38Z` |
+| 11-27 | control | `23:00Z` | `11-28T00:21:50Z` |
+| 11-28 | variant | `16:00Z` | never drafted, never posted |
+| 11-29 | control | `23:00Z` | `11-29T23:06:31Z` |
+
+Two of three variant beats went out **eight hours late, after midnight**, the
+third never existed, and two of three controls went out after midnight too. Five
+of the five items that shipped left within 25 minutes of `00:00Z` — the hour was
+*more* uniform than in the baseline week it was testing against. Reading reach
+against outcomes 1-4 on this data would be exactly the after-the-fact narration
+the pre-commitment was written to prevent, so the honest answer is that the
+instrument never ran. The cause is not the experiment's design: it is the
+self-sustaining one-day cap lag documented in §2's cascade-breaker paragraph,
+which was already running when the arms were assigned on 11-23.
+
+**Experiment 02b — the same question, with the three things that broke it fixed
+(opened 2026-11-30, Tree, ask
+[#7229](https://github.com/JW-Incorporated/swift2/issues/7229)).** The hypothesis,
+the metric and the four pre-committed outcomes above carry over **unchanged** —
+they are reused rather than rewritten precisely because no data has been seen
+against them. What changes is the delivery:
+
+- **Clean-day precondition.** A day carries an arm only if, at draft time,
+  `social/posted/` holds **no item for that UTC day** on either platform and the
+  day is not a news reserve. If the day is already spent, it **drops out of the
+  experiment** and is drafted as an ordinary beat with no `experiment` object;
+  the arm moves to the next eligible day. A cap-blocked post cannot test an hour,
+  and a dropped day is cheaper than a day of fake data.
+- **Each arm is drafted the day before.** An arm beat is drafted by the previous
+  day's 11:00Z run, so the draft → `social-tree-approve.yml` → merge round trip
+  finishes ~29h before the slot rather than ~5h. The calendar marks every arm day
+  `draft-ahead eligible` under §2's ≥2-draft-ahead-days rule, and **no arm day may
+  be a news reserve** (a reserve is never drafted a day early). The staleness math,
+  because this is how the 2026-10-03 Mood pair died: drafted 11:00Z on D-1 for a
+  `16:00Z` slot on D is 29h from the stamp, inside both `lib/queue.mjs`'s 48h
+  `isStaleApproved` sweep and `social-tree-approve.yml`'s refusal of a
+  `scheduledAt` more than 48h out. The Mood pair was 54.6h; this is not that.
+- **Arms.** Variant `16:00Z` (11am ET / 8am PT / 4pm UK), control `22:00Z` (§2's
+  new default), alternating variant-first across the **first six arm-eligible days
+  of the 2026-12-01 → 2026-12-14 window**, placed by the 11-30 weekly run. Three
+  of each. `experiment` on variant items only, verbatim:
+  `{ "hypothesis": "Experiment 02's arms never went out at their assigned hours - five of five shipped items posted within 25 minutes of 00:00Z, held by the one-per-platform-per-UTC-day cap; the hour is still the one variable never varied", "variant": "hour-16z-b", "metric": "instagram reach per post, read as 0 vs non-zero, and only for items whose postedAt is within 30 minutes of scheduledAt" }`.
+- **The readout checks the instrument before it reads the result.** At the
+  **12-14 run**, for every arm item, `postedAt` must be within **30 minutes** of
+  `scheduledAt` or that item is discarded from the analysis. If fewer than **2
+  variant and 2 control** items survive that filter, 02b is declared unreadable
+  too and **this desk opens no further on-platform experiment** until reach reads
+  non-zero once — outcome 2's logic applied to the delivery instead of the metric.
+  Two unreadable runs is the signal to stop spending slots on the hour and treat
+  it as growth-plan §6's distribution problem, which is Marjorie's goal, not this
+  desk's slot.
+- **Residual outside this desk's rights.** `docs/agents/runner-prompts/
+  tree-daily-draft.md` (step "use the calendar's paired beat time exactly —
+  `15:00Z` or `23:00Z`"), `tree-event-draft.md` step 5 (`scheduledAt` = the
+  earliest `15:00Z` or `23:00Z` at least 3h from now) and `tree-weekly-plan.md`
+  step 6 ("two campaign beats a day — A `15:00Z`, B `23:00Z`") all hard-code the
+  old hours and the retired two-beat grammar. The daily drafter honours the
+  calendar's stated time in practice — 11-24's pair really was scheduled `16:00Z`
+  — but the **event** run picks its own hour off that enumeration, which is how
+  11-21 ended up double-booked and seeded the lag. Those three prompts should read
+  the hour from §2 and refuse a UTC day that already holds a queued or posted
+  item; they are runner prompts and not Tree's to edit, so it is filed to Marjorie
+  parented to #7229. 02b runs without it — the clean-day precondition covers the
+  same failure from the drafting side.
+
+**Site pageviews per post — the half of #7084 that cannot be run, and why.**
+Marjorie offered Instagram reach *or* site pageviews per post. Per-post pageviews
+do not exist as a number today: Vercel's UTM dimensions are HTTP 402 on this
+account, so per-campaign visits come from the first-party counter, which keys on
+`usage_daily` scope `utm-visit:<family>` — the **campaign family** (`thread`,
+`heartbeat`, `timeline`, `news`), one row per family per UTC day
+(`scripts/marjorie/lib/growth-campaign-visits.mjs`, `apps/web/lib/
+campaign-visit.ts`). Rule 6a sets `utm_campaign` to that family verbatim, so
+every beat in a family shares one bucket and the finest readable grain is
+~14-16 traceable pageviews a week across four buckets. An arm of three posts
+cannot be separated inside that. Making it readable means a per-item UTM
+parameter plus a counter that records it — app and script paths this desk may not
+edit — and it is worth filing on its own merits, because it would turn the one
+metric that is not zero into a per-post instrument.
 
 ### The monthly self-review
 

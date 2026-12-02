@@ -9,7 +9,7 @@
 // is exactly the "re-used picture" the owner rejected). The model could only
 // find the truth by diffing every open PR, a turn-burning loop. Here the
 // ledger is posted + queued + open-PR drafts, and the pick is handed over.
-import { canonicalPhotoId, isUnknownCredit, validatePhotoEntry } from './photo-library.mjs';
+import { canonicalPhotoId, isUnknownCredit, isUnshippablePhotoEntry, validatePhotoEntry } from './photo-library.mjs';
 
 /** Tags that describe a venue/format/year rather than an era. */
 const NON_ERA_TAGS = new Set(['eras-tour', 'fan-photo', 'concert', 'inglewood', 'minneapolis', 'arlington', 'acoustic', '2007', '2009']);
@@ -39,8 +39,16 @@ export function photoIdOf(item, library) {
  * where each is held, and the eligible library entries (valid, never used and,
  * when `igUsable` (a Set of ids) is given, Instagram-acceptable — see
  * photo-dimensions.mjs; every pair needs an IG half).
+ *
+ * `samePictureAsPosted` (a Set of library ids, #7275): photos that are the SAME
+ * PICTURE as an image already posted though no draft ever named them — a second
+ * shot of the same frame under its own id, which `used` cannot see because it
+ * matches by id and media path. check-drafts rejects those by perceptual
+ * fingerprint at merge time (image-reuse.mjs, #5990), so offering one burns a
+ * whole draft turn; they are dropped here instead. Ids are matched on the entry
+ * AND its canonical original, so one half of a photo/variant pair excludes both.
  */
-export function buildPhotoLedger(library, { posted = [], queue = [], openDrafts = [] } = {}, { igUsable = null } = {}) {
+export function buildPhotoLedger(library, { posted = [], queue = [], openDrafts = [] } = {}, { igUsable = null, samePictureAsPosted = null } = {}) {
   const used = new Map();
   for (const [kind, list] of [['posted', posted], ['queue', queue], ['open-pr', openDrafts]]) {
     for (const { ref, data } of list) {
@@ -50,13 +58,26 @@ export function buildPhotoLedger(library, { posted = [], queue = [], openDrafts 
       used.get(id).push({ kind, ref });
     }
   }
-  const valid = library.filter((entry) => validatePhotoEntry(entry).length === 0);
+  // Valid AND actually shippable: an entry check-drafts can never accept (a
+  // rehosted-video-thumbnail credit/source — the official-video stills, #7111)
+  // is not a candidate at all. It stays in `byId`, and `used` is still computed
+  // over the whole library, so attribution and variant lookups are unaffected.
+  const valid = library.filter((entry) => validatePhotoEntry(entry).length === 0 && !isUnshippablePhotoEntry(entry));
   const unused = valid.filter((entry) => !used.has(canonicalPhotoId(entry)));
-  const eligible = igUsable ? unused.filter((entry) => igUsable.has(entry.id)) : unused;
+  // Never-used by id AND not a second copy of something already posted (#7275).
+  const repeats = samePictureAsPosted ?? new Set();
+  // A repeat is a property of the PHOTOGRAPH, not the file: one id in the set
+  // retires the original AND its padded variants (they are one picture, L001).
+  const repeatRoots = new Set([...repeats].map((id) => canonicalPhotoId(library.find((entry) => entry.id === id)) ?? id));
+  const isRepeat = (entry) => repeats.has(entry.id) || repeatRoots.has(canonicalPhotoId(entry));
+  const fresh = unused.filter((entry) => !isRepeat(entry));
+  const eligible = igUsable ? fresh.filter((entry) => igUsable.has(entry.id)) : fresh;
   // An original outside the IG window whose variant is drawable is not blocked — the variant stands in for it.
   const hasDrawableVariant = (entry) => eligible.some((e) => e.variantOf === entry.id);
-  const igBlockedUnused = unused.filter((entry) => !eligible.includes(entry) && !hasDrawableVariant(entry)).length;
-  return { used, eligible, total: valid.filter((entry) => !entry.variantOf).length, igBlockedUnused, byId: new Map(library.map((entry) => [entry.id, entry])) };
+  // Counted over `fresh`, not `unused`: a same-picture repeat is not an aspect-ratio problem.
+  const igBlockedUnused = fresh.filter((entry) => !eligible.includes(entry) && !hasDrawableVariant(entry)).length;
+  const samePictureDropped = unused.filter((entry) => isRepeat(entry) && !entry.variantOf).map((entry) => entry.id);
+  return { used, eligible, total: valid.filter((entry) => !entry.variantOf).length, igBlockedUnused, samePictureDropped, byId: new Map(library.map((entry) => [entry.id, entry])) };
 }
 
 const toPick = (entry, byId) => ({
@@ -102,17 +123,23 @@ export function assignBeatPhotos(beats, ledger) {
 }
 
 /**
- * Per era tag in the library: how many photos exist / are still unused, and
- * the next one for a THEMED beat (`photoEra` required there), skipping ids
+ * Per era tag in the library: how many SHIPPABLE photos exist / are still
+ * unused, and the next one for a THEMED beat (`photoEra` required there), skipping ids
  * already handed to a calendar beat. `exhausted: true` = the beat cannot be
  * drafted without repeating a tile — defer it (L001), never reuse.
+ *
+ * `total` counts only entries a draft could ship, so an era whose whole
+ * inventory is unshippable (`the-life-of-a-showgirl`, all 7 entries
+ * official-video stills) reports `total: 0, exhausted: true` rather than
+ * "7 exist, 0 unused" — the era key itself is still listed, so a themed beat
+ * for it defers instead of reading `undefined` (#7111).
  */
 export function eraAvailability(library, ledger, assignedIds = []) {
   const eras = new Map();
   for (const entry of library) for (const tag of eraTagsOf(entry)) eras.set(tag, true);
   const out = {};
   for (const tag of [...eras.keys()].sort()) {
-    const all = library.filter((entry) => !entry.variantOf && eraTagsOf(entry).includes(tag));
+    const all = library.filter((entry) => !entry.variantOf && !isUnshippablePhotoEntry(entry) && eraTagsOf(entry).includes(tag));
     const free = ledger.eligible.filter((entry) => eraTagsOf(entry).includes(tag) && !assignedIds.includes(entry.id));
     const [next] = rankForBeat(free);
     out[tag] = { total: all.length, unused: free.length, exhausted: free.length === 0, next: next ? toPick(next, ledger.byId) : null };

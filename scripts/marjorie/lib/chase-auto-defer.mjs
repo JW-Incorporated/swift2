@@ -4,6 +4,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { actionMarker } from './chase-action.mjs';
 import { closeHumanAction, laToday } from '../ha-close.mjs';
+import { failureDetail } from '../../lib/failure-reason.mjs';
 
 export const AUTO_DEFER_MS = 7 * 24 * 60 * 60 * 1000;
 export const AUTO_DEFER_MESSAGE = 'auto-7d';
@@ -22,14 +23,21 @@ export const isTrustedBotAuthor = (who) => (who?.type === 'Bot' || who?.__typena
 const MARKER = /^<!-- marjorie-chase-action: HA=(\d+) issue=(\d+) action=(\w+) message=(\S+) -->$/;
 const labelsOf = (issue) => (issue?.labels || []).map((x) => (typeof x === 'string' ? x : x?.name)).filter(Boolean);
 
+// #7265: the auto marker used to be posted under the job's PAT only, so `author`
+// (AUTO_DEFER_AUTHOR) was the single trusted login. The PAT has no issue-write
+// access (`addComment` 403s), so the comment now goes out under the workflow
+// GITHUB_TOKEN and lands as `github-actions[bot]`. Both identities are the
+// auto-defer job itself, and neither can be forged by a third party.
+export const AUTO_DEFER_COMMENT_LOGINS = ['github-actions[bot]', 'github-actions'];
+const trustsAutoMarker = (login, author) => Boolean(login) && ((Boolean(author) && login === author) || AUTO_DEFER_COMMENT_LOGINS.includes(login));
+
 // A typed reply's marker is only trusted from the bot, as chase-action.mjs already() does.
-// Our own auto marker is posted under the job's PAT, so it is trusted only from `author` (AUTO_DEFER_AUTHOR).
 function actionMarkers(issue, author) {
   return (issue?.comments || []).flatMap((c) => {
     const m = MARKER.exec(String(c.body || '').trimEnd().split(/\r?\n/).at(-1).trim());
     const who = c?.author || c?.user;
     const bot = isTrustedBotAuthor(who);
-    return m && (bot || (m[4] === AUTO_DEFER_MESSAGE && Boolean(author) && (c?.author || c?.user)?.login === author)) ? [{ ha: Number(m[1]), issue: Number(m[2]), action: m[3], message: m[4] }] : [];
+    return m && (bot || (m[4] === AUTO_DEFER_MESSAGE && trustsAutoMarker(who?.login, author))) ? [{ ha: Number(m[1]), issue: Number(m[2]), action: m[3], message: m[4] }] : [];
   });
 }
 
@@ -80,9 +88,14 @@ async function freshIssue(repo, number, exec) {
   return { labels: issue.labels || [], comments: comments.map((c) => ({ body: c.body || '', author: { login: c.user?.login, type: c.user?.type } })) };
 }
 
-/** Applies the GitHub half per item, then closes the HAs as skip in one auto-merged PR. */
-export async function applyAutoDefers(repo, candidates, { exec, now = Date.now(), readFileImpl = readFile, writeFileImpl = writeFile, author = process.env.AUTO_DEFER_AUTHOR, fetchIssue = (number) => freshIssue(repo, number, exec) }) {
+/**
+ * Applies the GitHub half per item, then closes the HAs as skip in one auto-merged PR.
+ * `issuesExec` runs the two issue WRITES (comment, label) and may carry a different
+ * token than `exec`, which keeps the PAT for git, push and PR calls (#7265).
+ */
+export async function applyAutoDefers(repo, candidates, { exec, issuesExec = exec, now = Date.now(), readFileImpl = readFile, writeFileImpl = writeFile, author = process.env.AUTO_DEFER_AUTHOR, fetchIssue = (number) => freshIssue(repo, number, exec) }) {
   const applied = [];
+  const failed = [];
   for (const planned of candidates) {
     try {
       const fresh = autoDeferState(await fetchIssue(planned.issue), planned.ha, author);
@@ -91,14 +104,22 @@ export async function applyAutoDefers(repo, candidates, { exec, now = Date.now()
         continue;
       }
       const item = { ...planned, ...fresh };
-      if (!item.commented) await exec('gh', ['issue', 'comment', String(item.issue), '--repo', repo, '--body', autoDeferComment(item)]);
-      if (!item.labeled) await exec('gh', ['issue', 'edit', String(item.issue), '--repo', repo, '--add-label', 'deferred']);
+      if (!item.commented) await issuesExec('gh', ['issue', 'comment', String(item.issue), '--repo', repo, '--body', autoDeferComment(item)]);
+      if (!item.labeled) await issuesExec('gh', ['issue', 'edit', String(item.issue), '--repo', repo, '--add-label', 'deferred']);
       applied.push(item);
     } catch (error) {
-      console.log(`::warning::auto-defer HA #${planned.ha} failed: ${String(error?.message || error).slice(0, 200)}`);
+      // #7175: this used to slice `error.message`, which starts with the whole
+      // `gh ... --body <the comment>` argv, so the 200-char cap cut the stderr off
+      // entirely and every failure read as the comment body. stderr first now.
+      const reason = failureDetail(error);
+      failed.push({ ha: planned.ha, issue: planned.issue, reason });
+      console.log(`::warning::auto-defer HA #${planned.ha} failed: ${reason}`);
     }
   }
-  if (!applied.length) return { status: 'none' };
+  // A planned item that a fresh read skipped is a normal quiet day (`none`); one
+  // that threw is not. All of them throwing means the lane is broken, and the
+  // caller exits 1 on `failed` rather than reporting success having done nothing.
+  if (!applied.length) return { status: failed.length ? 'failed' : 'none', failed };
   const branch = `${AUTO_DEFER_BRANCH}${applied.map((item) => item.ha).sort((a, b) => a - b).join('-')}`;
   await exec('git', ['checkout', '--detach', 'origin/main']);
   await exec('git', ['checkout', '-b', branch]);
@@ -120,5 +141,5 @@ export async function applyAutoDefers(repo, candidates, { exec, now = Date.now()
   if (!/\/pull\/\d+$/.test(url)) throw new Error('auto-defer: PR creation was not confirmed');
   await exec('gh', ['pr', 'merge', branch, '--repo', repo, '--squash', '--auto', '--delete-branch']);
   await exec('git', ['checkout', '--detach', 'origin/main']);
-  return { status: 'auto-deferred', branch, ha: applied.map((item) => item.ha) };
+  return { status: 'auto-deferred', branch, ha: applied.map((item) => item.ha), failed };
 }

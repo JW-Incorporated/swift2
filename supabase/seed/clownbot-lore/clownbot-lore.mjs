@@ -36,7 +36,7 @@
 // LORE_UPDATED_ON, surfaced to the reader per the "staleness is shown, never
 // hidden" rule (docs/content-ops/clownbot-rumor-refresh.md).
 export default {
-  updatedOn: '2026-11-18',
+  updatedOn: '2026-12-02',
   items: [
     {
       // Added 2026-11-18 (Vault Run, Rumor Desk). Read directly: the ABC News
@@ -80,10 +80,16 @@ export default {
       // Rechecked 2026-11-10 (Vault Run): nothing in the Nov. 7-10 news digest changes this; status unchanged.
       // Rechecked 2026-11-14 (Vault Run): campaign widened to Golden Globe voters (press conference reported Nov. 13-14, HELLO!); still no nomination, status unchanged.
       // Rechecked 2026-11-18 (Vault Run): the song picked up Song of the Year and Best Song Written for Visual Media nominations at the Nov. 16 Grammy nominations; still no Oscar nomination, status unchanged.
-      lastCheckedOn: '2026-11-18',
+      // Rechecked 2026-11-20 (Vault Run): nothing from the Academy before the 15 Dec shortlist; status unchanged.
+      // Rechecked 2026-11-22 (Vault Run): nothing in the Nov. 18-22 news digest touches the Oscar race; the 15 Dec shortlist is still ahead, status unchanged.
+      // Rechecked 2026-11-24 (Vault Run): web searches and the Nov. 18-24 news digest show no announcement or resolution; status unchanged.
+      // Rechecked 2026-11-26 (Vault Run): the song won Song – Animated Film at the 17th Hollywood Music in Media Awards on Nov. 18 (TheWrap, Steve Pond), a precursor and not the Oscar; the Academy shortlist (15 Dec) is still ahead, status unchanged.
+      // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
+      // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no Golden Globe or Academy announcement yet; the 15 Dec shortlist is still ahead, status unchanged.
+      lastCheckedOn: '2026-12-02',
       headline: 'The Oscar campaign for "I Knew It, I Knew You" goes public',
       detail:
-        'On 1 November 2026 Taylor did a Q&A with director Andrew Stanton at a for-your-consideration Toy Story 5 screening in New York for guild and Critics Choice voters, then stayed to meet more than 200 people. The next day the song picked up a Hollywood Music in Media nomination (Song — Animated Film; winners 18 Nov). Taylor has four Golden Globe nods and two Oscar shortlistings, but she has never been nominated for an Oscar. In mid-November she took the campaign to Golden Globe voters as well, at a press conference where she called the film\'s take on kids and screens "a parent-to-parent decision." On 16 November the song also earned Grammy nominations for Song of the Year and Best Song Written for Visual Media. The Academy\'s Original Song shortlist lands 15 December. Nothing is decided yet.',
+        'On 1 November 2026 Taylor did a Q&A with director Andrew Stanton at a for-your-consideration Toy Story 5 screening in New York for guild and Critics Choice voters, then stayed to meet more than 200 people. The next day the song picked up a Hollywood Music in Media nomination (Song — Animated Film), and it won the category on 18 Nov. Taylor has four Golden Globe nods and two Oscar shortlistings, but she has never been nominated for an Oscar. In mid-November she took the campaign to Golden Globe voters as well, at a press conference where she called the film\'s take on kids and screens "a parent-to-parent decision." On 16 November the song also earned Grammy nominations for Song of the Year and Best Song Written for Visual Media. The Academy\'s Original Song shortlist lands 15 December. Nothing is decided yet.',
       sources: [
         {
           name: 'The Ankler',
@@ -96,6 +102,10 @@ export default {
         {
           name: 'TheWrap',
           url: 'https://www.thewrap.com/industry-news/awards/hollywood-music-in-media-nominations-the-odyssey-taylor-swift/',
+        },
+        {
+          name: 'TheWrap',
+          url: 'https://www.thewrap.com/industry-news/awards/taylor-swift-diane-warren-win-hollywood-music-in-media-awards/',
         },
         {
           name: 'HELLO!',
@@ -195,7 +205,13 @@ export default {
       // Rechecked 2026-11-08 (Vault Run): neither reputation TV nor debut TV has been announced or dated.
       // Rechecked 2026-11-10 (Vault Run): nothing in the Nov. 7-10 news digest changes this; status unchanged.
       // Rechecked 2026-11-18 (Vault Run): nothing in the Nov. 15-18 news digest touches this; status unchanged.
-      lastCheckedOn: '2026-11-18',
+      // Rechecked 2026-11-20 (Vault Run): her Nov. 18 CMA set opened in a dressing room of debut-era dresses and E! News (19 Nov) reports fans reading it as a debut re-release hint; still nothing announced or dated. Status unchanged.
+      // Rechecked 2026-11-22 (Vault Run): a web search and the Nov. 18-22 news digest show no announcement of either re-record; status unchanged.
+      // Rechecked 2026-11-24 (Vault Run): web searches and the Nov. 18-24 news digest show no announcement or resolution; status unchanged.
+      // Rechecked 2026-11-26 (Vault Run): a web search finds no announcement of either; the Nov. 18 CMA performance produced easter-egg readings but no confirmed release or date. Status unchanged.
+      // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
+      // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no official announcement, confirmation or denial; status unchanged.
+      lastCheckedOn: '2026-12-02',
       headline: "Reputation (Taylor's Version) and the debut re-record: still unreleased",
       detail:
         'Alongside the masters announcement Taylor said she has not re-recorded even a quarter of reputation, and that those two albums could re-emerge "when the time is right" — not from sadness, but "a celebration now." Neither has been released or dated: the debut album turned 20 on 24 October 2026 with no re-record, deluxe, or announcement. This is the fandom\'s longest-running open question and its most reliable source of clowning.',
@@ -289,7 +305,12 @@ export default {
       // Rechecked 2026-11-08 (Vault Run): no new coverage found; her team still has not confirmed or denied it.
       // Rechecked 2026-11-10 (Vault Run): nothing in the Nov. 7-10 news digest changes this; status unchanged.
       // Rechecked 2026-11-18 (Vault Run): her mid-November "human beings are still winning at this" remark to Golden Globe voters (The Comeback via Yahoo, Nov. 15) praised human-made records but did not address the promo videos; still neither confirmed nor denied.
-      lastCheckedOn: '2026-11-18',
+      // Rechecked 2026-11-22 (Vault Run): nothing in the Nov. 18-22 news digest revisits the promo-video AI question; status unchanged.
+      // Rechecked 2026-11-24 (Vault Run): web searches and the Nov. 18-24 news digest show no announcement or resolution; status unchanged.
+      // Rechecked 2026-11-26 (Vault Run): the news digest (newest entry Nov. 20) carries nothing on this; status unchanged.
+      // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
+      // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no official announcement, confirmation or denial; status unchanged.
+      lastCheckedOn: '2026-12-02',
       headline: '#SwiftiesAgainstAI: the orange-door videos and the generative-AI accusations',
       detail:
         "Fans spotted artefacts in the orange-door promo videos — a bartender's finger blending into a napkin, gym equipment whose handles did not line up — and accused her team of using generative AI. The hashtag #SwiftiesAgainstAI came largely from inside the fandom, not from detractors. Reported widely; her team has neither confirmed nor denied it. Status stays `reported`, not `confirmed`: the accusation is documented, the AI use is not.",
@@ -327,7 +348,12 @@ export default {
       // Rechecked 2026-11-08 (Vault Run): nothing official connects the green TS images to a release.
       // Rechecked 2026-11-10 (Vault Run): nothing in the Nov. 7-10 news digest changes this; status unchanged.
       // Rechecked 2026-11-18 (Vault Run): nothing in the Nov. 15-18 news digest touches this; status unchanged.
-      lastCheckedOn: '2026-11-18',
+      // Rechecked 2026-11-22 (Vault Run): nothing official connects the green TS images to a release; no debut re-release or TS13 announced as of the Nov. 18-22 cycle.
+      // Rechecked 2026-11-24 (Vault Run): web searches and the Nov. 18-24 news digest show no announcement or resolution; status unchanged.
+      // Rechecked 2026-11-26 (Vault Run): no TS13 announcement; the digest's only TS13 item (IMDb, Nov. 20) is fan clue-reading, not a claim. Status unchanged.
+      // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
+      // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no official announcement, confirmation or denial; status unchanged.
+      lastCheckedOn: '2026-12-02',
       headline: 'The green “TS” clue: debut, Reputation, TS13 — or a skyscraper trolling',
       detail:
         'The Empire State Building posted itself lit green with “WhaTS happening?” while a separate green TS logo circulated online. Coverage documented fans splitting among a debut anniversary release, reputation vault tracks, and TS13. Nothing from Taylor or her team connects either image to a release, so the clue remains fandom interpretation, not an announcement.',
@@ -360,7 +386,12 @@ export default {
       // Rechecked 2026-11-08 (Vault Run): no TS13 title, color system or release plan announced.
       // Rechecked 2026-11-10 (Vault Run): nothing in the Nov. 7-10 news digest changes this; status unchanged.
       // Rechecked 2026-11-18 (Vault Run): nothing in the Nov. 15-18 news digest touches this; status unchanged.
-      lastCheckedOn: '2026-11-18',
+      // Rechecked 2026-11-22 (Vault Run): a web search finds no TS13 title, color system or release plan announced; status unchanged.
+      // Rechecked 2026-11-24 (Vault Run): web searches and the Nov. 18-24 news digest show no announcement or resolution; status unchanged.
+      // Rechecked 2026-11-26 (Vault Run): no TS13 announcement; the digest's only TS13 item (IMDb, Nov. 20) is fan clue-reading. Status unchanged.
+      // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
+      // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no official announcement, confirmation or denial; status unchanged.
+      lastCheckedOn: '2026-12-02',
       headline: 'The lilac TS13 cipher is back in circulation',
       detail:
         'Fans have linked a run of lavender styling to the lilac thirteenth-floor button in the “Bejeweled” video and argued that it sketches a TS13 palette. The visual details and the fan theory are documented; an album title, color system, and release plan are not confirmed.',
@@ -402,7 +433,12 @@ export default {
       // Rechecked 2026-11-08 (Vault Run): still no album announced; an early-Nov. Daily Mail insider report (via Yahoo) of two albums of unreleased music keeps it `reported`.
       // Rechecked 2026-11-10 (Vault Run): nothing in the Nov. 7-10 news digest changes this; status unchanged.
       // Rechecked 2026-11-18 (Vault Run): nothing in the Nov. 15-18 news digest touches this; status unchanged.
-      lastCheckedOn: '2026-11-18',
+      // Rechecked 2026-11-22 (Vault Run): still no album announced; a web search finds no TS13 announcement and the Nov. 18-22 digest adds no new insider claim. Status unchanged.
+      // Rechecked 2026-11-24 (Vault Run): web searches and the Nov. 18-24 news digest show no announcement or resolution; status unchanged.
+      // Rechecked 2026-11-26 (Vault Run): still no album announced and no new insider claim in the digest; status unchanged.
+      // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
+      // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no official announcement, confirmation or denial; status unchanged.
+      lastCheckedOn: '2026-12-02',
       headline: 'Reportedly "writing new music" since the wedding — still unannounced',
       detail:
         'A Page Six insider said Taylor had been "pouring herself into writing new music" and was "incredibly inspired creatively" in the weeks after her July wedding, with songwriting "her main focus." On 25 Sept 2026 she did release new songs, the four on "The Life of a Showgirl: The Encore" (led by "Patient Zero"). But she said she wrote those in 2025, shortly after the original album, in Sweden with Max Martin and Shellback, so they predate the wedding and don\'t prove the tip. On 2 Nov 2026 a Daily Mail insider (via Cosmopolitan) went further, saying she has "enough material to fill her next two albums". That is another anonymous tip, not an announcement. No next-era (TS13) album, title, or timeline has been announced. Status stays `reported`.',
@@ -560,10 +596,11 @@ export default {
       status: 'confirmed',
       date: '2026-09-10',
       // Rechecked 2026-11-18 (Vault Run): she was added to the performer lineup in mid-November (Yahoo; GMA); the show is tonight, so the detail stays pre-show.
-      lastCheckedOn: '2026-11-18',
+      // Rechecked 2026-11-20 (Vault Run): the night happened; detail moved to post-show from GMA (read directly) and E! News' easter-egg piece (read directly). Mirrors the Vault moment showgirl-cma-awards-2026-night.
+      lastCheckedOn: '2026-11-20',
       headline: 'Going back to the CMAs — "I haven\'t yee\'d my last haw"',
       detail:
-        'After "I Knew It, I Knew You" — her Toy Story 5 single, the song that carried her back onto country radio — earned a Single of the Year nomination, Taylor confirmed on her 10 September 2026 Instagram Story ("LOOKS LIKE I HAVEN\'T YEE\'D MY LAST HAW THANK YOU CMA!!!" and, with a cowboy emoji, "See you there November 18") that she will attend the 60th CMA Awards at Nashville\'s Bridgestone Arena on 18 November. It is her first CMA Awards appearance in a decade — the last was 2016, when she presented Garth Brooks with Entertainer of the Year. One thing is settled ahead of the night: on 11 November 2026 a CMA source told E! News that Taylor will not perform in the show\'s Dolly Parton tribute. The report covered only the tribute stage. In mid-November the CMAs went further and added Taylor to the night\'s performer lineup, her first CMA Awards performance in 13 years.',
+        'After "I Knew It, I Knew You" — her Toy Story 5 single, the song that carried her back onto country radio — earned a Single of the Year nomination, Taylor confirmed on her 10 September 2026 Instagram Story ("LOOKS LIKE I HAVEN\'T YEE\'D MY LAST HAW THANK YOU CMA!!!" and, with a cowboy emoji, "See you there November 18") that she will attend the 60th CMA Awards at Nashville\'s Bridgestone Arena on 18 November. It is her first CMA Awards appearance in a decade — the last was 2016, when she presented Garth Brooks with Entertainer of the Year. One thing is settled ahead of the night: on 11 November 2026 a CMA source told E! News that Taylor will not perform in the show\'s Dolly Parton tribute. The report covered only the tribute stage. In mid-November the CMAs went further and added Taylor to the night\'s performer lineup. On the night she performed for the first time since 2013, pairing "I Knew It, I Knew You" with "Our Song" with Keith Urban on banjo, and she presented Brooks & Dunn with the Willie Nelson Lifetime Achievement Award. Single of the Year went to Ella Langley\'s "Choosin\' Texas". The performance opened in a dressing room hung with her own debut-era dresses, which fans read as a debut re-release hint. Nothing has been announced.',
       sources: [
         {
           name: 'E! News',
@@ -580,6 +617,18 @@ export default {
         {
           name: 'Just Jared',
           url: 'https://www.justjared.com/2026/09/10/taylor-swift-confirms-2026-cma-awards-appearance-after-10-year-absence/',
+        },
+        {
+          name: 'Good Morning America',
+          url: 'https://www.goodmorningamerica.com/culture/story/cma-awards-2026-taylor-swift-attends-performs-138221036',
+        },
+        {
+          name: 'E! News',
+          url: 'https://www.eonline.com/news/1438244/taylor-swift-cma-awards-performance-debut-easter-eggs',
+        },
+        {
+          name: 'Rolling Stone',
+          url: 'https://www.rollingstone.com/music/music-country/ella-langley-choosin-texas-single-of-the-year-cmas-1235658140/',
         },
       ],
       prompts: [
