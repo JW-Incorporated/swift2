@@ -25,7 +25,47 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 108
+Stories: 113
+
+## Taylor Swift Addresses Lack of Wedding Dress Photos
+
+- first seen: 2026-12-02 19:31 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift discusses her reasons for not sharing photos of her wedding dress, as reported by TODAY.com. The singer's comments come as fans express curiosity about her private moments.
+- sources:
+  - [established] Today — https://www.today.com/popculture/taylor-swift-talks-wedding-dress-photos-rcna612405
+
+## Taylor Swift Expresses Skepticism Towards AI
+
+- first seen: 2026-12-02 19:31 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: In a recent article by Vulture, Taylor Swift shares her concerns regarding artificial intelligence. The discussion highlights her stance on the implications of AI in the music industry.
+- sources:
+  - [unverified] Vulture — https://www.vulture.com/article/taylor-swift-ai-music.html
+
+## Taylor Swift Influences Awards Season Fashion Choices
+
+- first seen: 2026-12-02 19:31 UTC | category: fashion | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift is making her mark on the fashion scene this awards season, showcasing her unique style and influencing how attendees dress. Her choices have drawn attention from fans and fashion critics alike.
+- sources:
+  - [established] Vogue — https://www.vogue.com/article/taylor-swift-awards-season-valentino-garavani-dress
+
+## Taylor Swift Declares Baby Pink as Color of the Moment
+
+- first seen: 2026-12-02 19:31 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent feature, Taylor Swift has declared baby pink as the color of the moment, as highlighted in a photo collection. The article showcases various styles and looks that embody this trendy color.
+- sources:
+  - [unverified] Allure — https://www.allure.com/story/taylor-swift-baby-pink-makeup
+
+## Taylor Swift Wears Bejeweled Minidress at Women in Entertainment Event
+
+- first seen: 2026-12-02 19:31 UTC | category: fashion | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: At a Women in Entertainment event in Los Angeles, Taylor Swift displayed her wedding rings while wearing a striking bejeweled minidress. The appearance highlights her fashion sense and presence at notable industry gatherings.
+- sources:
+  - [established] Elle — https://www.elle.com/culture/celebrities/a74591210/taylor-swift-wedding-rings-bejeweled-minidress-la-event/
 
 ## The O2 Issues Apology to Phoebe Bridgers Concert Goers
 
@@ -164,14 +204,6 @@ Stories: 108
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74587535/what-is-taylor-swifts-birthday-surprise/
 
-## Taylor Swift Addresses Fan Requests for Wedding Photos
-
-- first seen: 2026-12-02 14:36 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has responded to fan inquiries regarding the release of her wedding photos. The interaction highlights her relationship with her audience and their interest in her personal life.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74587743/taylor-swift-responds-wedding-photos/
-
 ## Vanity Fair shows interest in Blake Lively following recent Taylor Swift events
 
 - first seen: 2026-12-02 14:36 UTC | category: business | importance: 5
@@ -204,6 +236,14 @@ Stories: 108
 - sources:
   - [unverified] Consequence of Sound — https://consequence.net/2026/12/taylor-swift-next-tour-no-idea/
 
+## Taylor Swift Featured in Hollywood Reporter Cover Shoot
+
+- first seen: 2026-12-02 14:36 UTC | category: fashion | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift is highlighted in a new cover shoot for the Hollywood Reporter, showcasing her style and presence. The feature captures her stunning looks and is set to attract significant attention.
+- sources:
+  - [established] The Tennessean — https://www.tennessean.com/picture-gallery/entertainment/music/taylor-swift/2026/12/02/taylor-swift-stuns-in-new-hollywood-reporter-cover-shoot/93048702007/
+
 ## Taylor Swift Discusses 2028 Concert Lineup Speculation
 
 - first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
@@ -217,13 +257,14 @@ Stories: 108
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318357456.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-suits-hollywood-reporter-143537825.html
 
-## Taylor Swift Featured in Hollywood Reporter Cover Shoot
+## Taylor Swift Addresses Fan Requests for Wedding Photos
 
-- first seen: 2026-12-02 14:36 UTC | category: fashion | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is highlighted in a new cover shoot for the Hollywood Reporter, showcasing her style and presence. The feature captures her stunning looks and is set to attract significant attention.
+- first seen: 2026-12-02 14:36 UTC | category: relationship | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: Taylor Swift has responded to fan inquiries regarding the release of her wedding photos. The interaction highlights her relationship with her audience and their interest in her personal life.
 - sources:
-  - [established] The Tennessean — https://www.tennessean.com/picture-gallery/entertainment/music/taylor-swift/2026/12/02/taylor-swift-stuns-in-new-hollywood-reporter-cover-shoot/93048702007/
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74587743/taylor-swift-responds-wedding-photos/
+  - [established] People — https://people.com/taylor-swift-calls-out-double-standards-of-fans-demanding-to-see-her-wedding-dress-12294341
 
 ## Taylor Swift Faces Over 120,000 Euros in Taxes for NYC Homes
 
