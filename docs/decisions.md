@@ -7,6 +7,49 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — News worker: story-grouping rule v2 ships in shadow mode
+
+**Decision (Claude, reversible).** The worker computes a second story-grouping rule beside the current one and logs where they disagree; the current rule still makes every real decision. `NEWS_CLUSTER_V2` = `off` (v2 not computed) | `shadow` (default when unset or unknown; an unknown value also logs one warning) | `on` (v2 decides). Code: `packages/shared/src/news/cluster-v2.ts` (pure rule), `apps/worker/src/pipeline/cluster-v2-shadow.ts` (switch, comparison, stats). The current rule (`cross-outlet-similarity.ts`, `cluster.ts`) is unchanged.
+
+**Measured problem.** A replay of the current rule over a 14-day dump (394 stories, 553 articles, every headline hand-grouped into events): 15 of the 43 multi-source production stories mix different events (111 different-event cross-outlet pairs in the replay). Causes: the shared-capitalised-phrase signal fires on generic names ("Travis Kelce") and on outlet names, because stored titles keep Google News's " - Outlet" suffix; and single-link chaining (an item joins when it matches any member). It also splits 54 real events across two or more stories.
+
+**The v2 rule** (the research reference implementation, reproduced exactly):
+- **Title cleaning.** The worker strips the outlet suffix with `OUTLET_SUFFIX_PATTERN` (`story-sources.ts`, the pattern source attribution already used). v2 then drops a leading `exclusive|opinion|video|watch` label followed by `:` or `|`, drops possessive `'s`, lowercases, NFKD-normalises and removes accents, turns non-`[a-z0-9]` into spaces, keeps words of 2+ characters outside the shared `STOPWORDS` and `CLUSTER_V2_EXTRA_STOPWORDS` (artist names, generic news words), stems (`cmas`→`cma`; `-ies`→`-y` over 4 letters; a final `s` dropped over 3 letters unless `ss/us/is`) and de-duplicates.
+- **Rarity score.** `ln((n+1)/(df+1)) + 1`, where `df` counts titles containing the word among the 72h candidate window's items plus the current batch, and `n = max(that title count, 20)`. A word is rare at score ≥ 3.
+- **Pair test.** An equal canonical URL joins first, with no time limit. Otherwise: publish times within 48h AND weighted cosine (each word weighted by its score squared) ≥ 0.42 AND at least 2 shared rare words. Unknown publish time: only the URL can join.
+- **Linkage.** The batch is taken earliest publish time first (unknown sorts first, as in `clusterBatch`). A story qualifies only if the item also passes the pair test against the story's earliest item; among qualifying stories the one with the most matching members wins, the first found on a tie; stories formed earlier in the same batch are candidates.
+- Thresholds are the `CLUSTER_V2_*` constants in `cluster-v2.ts`.
+
+On the same set v2 scored 0 different-event joins and 0 mixed stories, raising events with 2+ outlets from 14 to 40 and events clearing the source floor from 55 to 71.
+
+**Why shadow first.** The thresholds were tuned on the same data they were scored on, by a single annotator, with a thin margin (cosine 0.40 already admits a false join), and the rule's behaviour depends on which titles the rarity table is built from.
+
+**Before turning this on:**
+1. The pair test alone joins at least three different-event pairs in the labelled set (the `precision-gap` fixture rows: two sports items, two year-end chart items, two items about the same person). The replay's zero different-event joins depended on the earliest-item rule and on arrival order, not on the pair test rejecting them.
+2. Under a per-cycle rarity table (titles from the 72h before the later item), two of the three still join.
+3. The thresholds were tuned on the same data they were scored on (single annotator, thin margin: cosine 0.40 already admits a false join).
+4. Over at least 7 days of shadow, read by hand every `cluster: shadow` line behind `clusterShadowJoinOnly` and `clusterShadowDifferentStory` and find zero different-event joins; confirm the `clusterShadowSplitOnly` cases are current-rule false joins; `clusterShadowErrors` stays 0.
+
+**What to read during shadow.** Once per cycle `cluster: candidates=<rows> window_h=72 stories=<n>` (plus a warning when rows is exactly 1000, the database API page size: the 72h query has no `.limit()`, so a full page may be a truncated window). One `cluster: shadow` line per item where the rules disagree: what current did and what v2 would do, and for a v2 join the rule, hours apart, cosine and the shared rare words. The `cycle complete` stats carry `clusterCandidates`, `clusterShadowAgree`, `clusterShadowJoinOnly` (v2 joins, current does not), `clusterShadowSplitOnly` (current joins, v2 does not), `clusterShadowDifferentStory` and `clusterShadowErrors`. A v2 failure is caught, counted and logged as one `cluster: v2_error` line and never changes a decision (in `on` mode the cycle falls back to the current rule's decision).
+
+**Criteria for `on` (proposed).** Item 4 of "Before turning this on" above, read by a person or an agent, in a separate change. In `on` mode each join logs `cluster: join` with the same fields.
+
+**Fixtures.** `packages/shared/src/news/__fixtures__/cluster-v2-pairs.json`: 40 research pairs with a pinned rarity table (n = 553, counts for the fixture words only): 12 same-event (join), 6 known misses (recall gaps, no join), 11 hard negatives (no join), 3 precision gaps (different events the pair test joins today), 8 current-rule false joins (no join). A future fix flips a known miss or a precision gap on purpose.
+
+**Quick fixes to the current rule, measured, not shipped** (same replay; pair counts are cross-outlet pairs; "same-night" = same occasion, different moment):
+
+| Variant | Different-event joins | Same-night joins | Events with 2+ outlets | Events clearing the floor | Mixed stories |
+|---|---|---|---|---|---|
+| current | 111 | 401 | 14 | 55 | 14 |
+| (a) outlet suffix stripped | 110 | 402 | 17 | 57 | 11 |
+| (b) first-item linkage | 42 | 257 | 20 | 57 | 12 |
+| (c) both | 42 | 257 | 23 | 59 | 10 |
+| v2 | 0 | 12 | 40 | 71 | 0 |
+
+**Reversal.** `NEWS_CLUSTER_V2: 'off'` in `news-worker.yml` stops the computation; shadow changes nothing to undo. After a later switch to `on`, setting `shadow` or `off` returns decisions to the current rule for new items (stories already formed stay as formed).
+
+---
+
 ## 2026-12-02 — News outlets: subdomain tier lookup, Google News redirects never count as a host, 15 clear-case outlets added
 
 **Decision (Claude, reversible).** (1) `lookupOutletTier` falls back to parent domains (full host, then one leading label stripped at a time, never below two labels; an exact key always wins), so `ftw.usatoday.com` and `amp.axios.com` resolve like `usatoday.com` and `axios.com`; it now agrees with `isEstablishedDomain`. (2) `sourcesClearFloor` drops `news.google.com` from its host set, so an unresolved redirect is not one of the "two distinct hosts" (`apps/worker/README.md`: only a resolved publisher link earns a tier or corroborates). (3) Added as established: foxnews.com, independent.co.uk, the-independent.com, irishtimes.com, latimes.com, wsj.com, barrons.com, telegraph.co.uk, cbc.ca, scmp.com, upi.com, axios.com, thewrap.com, musicweek.com, musicrow.com (national news desks, a wire service, music and entertainment trade papers).
