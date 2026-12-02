@@ -179,7 +179,7 @@ jobs:
             done
           }
 
-          # Rolling counts-only cycle stats (7 days, max 400 cycles) for the daily pipeline-health
+          # Rolling counts-only cycle stats (7 days, max 300 cycles, max 800 KB) for the daily pipeline-health
           # verdict. Runs before the digest's early exit so a dead cycle ({ok:false}) is recorded
           # even when no digest exists. Unlike the digest this NEVER fails the job: every failure
           # path returns 0 with a warning annotation, and the call below is ||-guarded as well.
@@ -187,6 +187,7 @@ jobs:
             local new="$NEWS_CYCLE_STATS_OUT"
             local existing="$RUNNER_TEMP/news-cycle-stats-existing.json"
             local rolled="$RUNNER_TEMP/news-cycle-stats-rolled.json"
+            local body="$RUNNER_TEMP/news-cycle-stats-put-body.json"
             if [ -z "$new" ] || [ ! -s "$new" ]; then
               echo "no cycle stats produced — nothing to publish"
               return 0
@@ -213,19 +214,9 @@ jobs:
                 echo "roller produced nothing — nothing to publish"
                 return 0
               fi
-              if [ -n "$sha" ]; then
-                if gh api -X PUT "repos/$REPO/contents/$STATS_FILE" \
-                  -f message="chore(news): roll cycle stats" \
-                  -f branch=news-digest \
-                  -f sha="$sha" \
-                  -f content="$(base64 -w0 "$rolled")" >/dev/null; then
-                  echo "published cycle stats to news-digest"
-                  return 0
-                fi
-              elif gh api -X PUT "repos/$REPO/contents/$STATS_FILE" \
-                -f message="chore(news): seed cycle stats" \
-                -f branch=news-digest \
-                -f content="$(base64 -w0 "$rolled")" >/dev/null; then
+              # The PUT body goes through a file: one argv string is capped at 128 KiB on Linux.
+              node scripts/news/roll-cycle-stats.mjs --put-body "$rolled" "$body" "$sha" || return 1
+              if gh api -X PUT "repos/$REPO/contents/$STATS_FILE" --input "$body" >/dev/null; then
                 echo "published cycle stats to news-digest"
                 return 0
               fi

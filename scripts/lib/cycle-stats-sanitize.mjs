@@ -7,6 +7,9 @@
 const KEY_RE = /^[A-Za-z0-9_:.-]{1,80}$/;
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
+// Maps keyed by something derived from a URL (outlet host): publish only the total as <field>Total.
+const TOTAL_ONLY_MAPS = new Set(['imageRejectedHosts']);
+
 function isPlainObject(value) {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
   const proto = Object.getPrototypeOf(value);
@@ -36,10 +39,14 @@ export function sanitizeStats(stats) {
     } else if (isPlainObject(value)) {
       /** @type {Record<string, number>} */
       const inner = {};
+      let total = 0;
       for (const [innerKey, innerValue] of Object.entries(value)) {
-        if (isSafeKey(innerKey) && isCount(innerValue)) inner[innerKey] = innerValue;
+        if (!isCount(innerValue)) continue;
+        total += innerValue;
+        if (isSafeKey(innerKey)) inner[innerKey] = innerValue;
       }
-      out[key] = inner;
+      if (TOTAL_ONLY_MAPS.has(key)) out[`${key}Total`] = total;
+      else out[key] = inner;
     }
   }
   return out;

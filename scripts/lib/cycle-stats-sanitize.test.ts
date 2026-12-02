@@ -102,9 +102,17 @@ describe('sanitizeStats', () => {
       mode: 'all',
       warningCount: 2,
     };
-    const { mode, ...numeric } = real;
+    const { mode, imageRejectedHosts, ...numeric } = real;
     expect(mode).toBe('all');
-    expect(sanitizeStats(real)).toEqual(numeric);
+    expect(imageRejectedHosts).toEqual({ 'cdn.example.com': 2 });
+    expect(sanitizeStats(real)).toEqual({ ...numeric, imageRejectedHostsTotal: 2 });
+  });
+
+  it('publishes host-keyed maps as a total only, so no outlet domain can appear', () => {
+    const out = sanitizeStats({ imageRejectedHosts: { 'gossip.example.com': 2, 'other.example.org': 3, bad: 'x' }, tierCounts: { '1': 4 } });
+    expect(out).toEqual({ imageRejectedHostsTotal: 5, tierCounts: { '1': 4 } });
+    expect(JSON.stringify(out)).not.toMatch(/example/);
+    expect(sanitizeStats({ imageRejectedHosts: {} })).toEqual({ imageRejectedHostsTotal: 0 });
   });
 });
 

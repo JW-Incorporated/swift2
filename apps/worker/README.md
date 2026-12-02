@@ -35,9 +35,11 @@ npm run news --workspace @swift2/worker
   through `scripts/lib/cycle-stats-sanitize.mjs`, which keeps only finite
   numbers, booleans and one-level number maps (reason counts) under keys
   matching `^[A-Za-z0-9_:.\-]{1,80}$`; strings, arrays and deeper nesting are
-  dropped, so no headline, URL, outlet or error text can reach it. The file is
+  dropped, so no headline, URL, outlet or error text can reach it. The one
+  host-keyed map, `imageRejectedHosts`, is published only as
+  `imageRejectedHostsTotal`. The file is
   PUBLIC once published. `news-worker.yml` rolls it via
-  `scripts/news/roll-cycle-stats.mjs` (7 days, max 400 cycles) into
+  `scripts/news/roll-cycle-stats.mjs` (7 days, max 300 cycles and 800 KB) into
   `docs/content-ops/news-cycle-stats.json` on the `news-digest` branch. A write
   failure only logs one line. Unset = nothing written.
 
