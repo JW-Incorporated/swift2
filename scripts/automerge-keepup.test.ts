@@ -96,7 +96,11 @@ describe('isRefreshCandidate — app/claude and armed PRs', () => {
     ).toBe(false);
   });
 
-  it('never selects an armed tree/draft/ or social-draft PR via the armed path', () => {
+  it('never selects a tree/draft/ or social-draft PR on either path', () => {
+    expect(isRefreshCandidate(basePr({ headRefName: 'tree/draft/2026-12-02', author: { login: 'app/claude' } }))).toBe(false);
+    expect(
+      isRefreshCandidate(basePr({ headRefName: 'tree/inbox/2026-12-02', author: { login: 'app/claude' } })),
+    ).toBe(true);
     expect(
       isRefreshCandidate(basePr({ headRefName: 'tree/draft/2026-12-02', autoMergeRequest: armed, author: { login: 'tree-bot' } })),
     ).toBe(false);

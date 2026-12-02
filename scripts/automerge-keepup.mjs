@@ -80,8 +80,8 @@ export const PARKED_LABELS = ['hold', 'cie:escalate', 'founder-decision'];
  * mergeStateStatus,labels,author,autoMergeRequest`.
  *
  * Eligible via EITHER the content-lane branch/author gate, OR auto-merge being
- * armed on the PR by a known identity (any branch name except tree/draft/* and
- * `social-draft`-labelled PRs).
+ * armed on the PR by a known identity (any branch name). tree/draft/* and
+ * `social-draft`-labelled PRs are excluded on both.
  */
 export function isRefreshCandidate(pr) {
   if (pr.isDraft) return false;
@@ -102,16 +102,17 @@ export function isRefreshCandidate(pr) {
   if (pr.mergeStateStatus !== 'BEHIND' && pr.mergeStateStatus !== 'BLOCKED') return false;
   const labelNames = (pr.labels || []).map((l) => (typeof l === 'string' ? l : l.name));
   if (labelNames.some((l) => PARKED_LABELS.includes(l))) return false;
+  // Tree drafts are landed solely by social-tree-approve.yml, which reads the
+  // PR head while the judge and the stamp are still writing to it; a keepup
+  // merge commit there moves the head mid-approval. Never on either path.
+  if (String(pr.headRefName || '').startsWith('tree/draft/')) return false;
+  if (labelNames.includes('social-draft')) return false;
   const author = normalizeAuthorLogin(pr.author?.login);
   if (evaluateBranchAuthorGate({ branch: pr.headRefName, author }).ok) return true;
   // Second path: a code PR a trusted identity has ALREADY armed for auto-merge.
   // Refreshing grants nothing (merging stays gated by `build` + `parity-gate`);
-  // it only stops one inherited red run from stranding it. Tree drafts are
-  // landed solely by social-tree-approve.yml, whose commit-author check would
-  // refuse a draft carrying a keepup merge commit.
-  if (!pr.autoMergeRequest || !isKnownContentAuthor(author)) return false;
-  if (String(pr.headRefName || '').startsWith('tree/draft/')) return false;
-  return !labelNames.includes('social-draft');
+  // it only stops one inherited red run from stranding it.
+  return Boolean(pr.autoMergeRequest) && isKnownContentAuthor(author);
 }
 
 /**
