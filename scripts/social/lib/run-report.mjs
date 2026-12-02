@@ -232,6 +232,7 @@ export function formatReportMarkdown(outcomes, { runUrl, abortReason } = {}) {
     for (const outcome of groups.posted) {
       lines.push(
         `- \`${outcome.file}\` (${outcome.platform}) — ${outcome.url}` +
+          posterFallbackNote(outcome) +
           (outcome.facebookError
             ? ` — ⚠️ the Facebook Page cross-post FAILED (the ${outcome.platform} post itself is live): ${outcome.facebookError}`
             : ''),
@@ -243,6 +244,14 @@ export function formatReportMarkdown(outcomes, { runUrl, abortReason } = {}) {
   if (outcomes.length === 0 && !abortReason) lines.push('Nothing was due this run.', '');
   if (runUrl) lines.push(`[Full run log](${runUrl})`, '');
   return lines.join('\n');
+}
+
+/** Says so when a video item went out as its poster still (#7318) — the post is live, but it is not the video. */
+function posterFallbackNote(outcome) {
+  if (outcome.fallback !== 'poster') return '';
+  return outcome.fallbackReason === 'video-disabled'
+    ? ' — posted as its poster still (video is switched off: SOCIAL_VIDEO_ENABLED)'
+    : ` — ⚠️ the VIDEO could not be published, so its poster still was posted instead: ${outcome.fallbackReason}`;
 }
 
 /**
@@ -272,7 +281,7 @@ export function formatPostedNotification(outcomes, { runUrl } = {}) {
 
   const lines = [`**${posted.length} social post${posted.length === 1 ? '' : 's'} went live:**`, ''];
   for (const outcome of posted) {
-    lines.push(`- **${outcome.platform}** — [view post](${outcome.url})`);
+    lines.push(`- **${outcome.platform}** — [view post](${outcome.url})${posterFallbackNote(outcome)}`);
     if (outcome.facebookUrl) {
       lines.push(`  - Also cross-posted to Facebook: [view post](${outcome.facebookUrl})`);
     } else if (outcome.facebookError) {
@@ -331,6 +340,12 @@ export function formatAnnotations(outcomes, { abortReason } = {}) {
       .map(
         (o) =>
           `::warning title=social-poster: post awaiting founder::${o.file} — no attempt spent — ${o.error}`,
+      ),
+    ...groups.posted
+      .filter((o) => o.fallback === 'poster' && o.fallbackReason !== 'video-disabled')
+      .map(
+        (o) =>
+          `::warning title=social-poster: video fell back to its poster::${o.file} posted to ${o.platform} as a photo because the video could not be published — ${o.fallbackReason}`,
       ),
     ...groups.posted
       .filter((o) => o.facebookError)
