@@ -21,17 +21,20 @@ export function hostOf(url: string): string | null {
   }
 }
 
+/** The source-only part of the floor: an official/established source, or at least two distinct hosts. */
+export function sourcesClearFloor(sources: readonly WorthSource[]): boolean {
+  if (sources.some((source) => source.tier === 'official' || source.tier === 'established')) return true;
+  const hosts = new Set(sources.map((source) => hostOf(source.url)).filter((host): host is string => host !== null));
+  return hosts.size >= MIN_DISTINCT_HOSTS;
+}
+
 export function worthAPost(input: {
   sources: readonly WorthSource[];
   category: CurrentItemCategory;
   statusHint: CurrentItemStatus;
 }): WorthResult {
   const { sources, category, statusHint } = input;
-  if (sources.some((source) => source.tier === 'official' || source.tier === 'established')) {
-    return { ok: true };
-  }
-  const hosts = new Set(sources.map((source) => hostOf(source.url)).filter((host): host is string => host !== null));
-  if (hosts.size >= MIN_DISTINCT_HOSTS) return { ok: true };
+  if (sourcesClearFloor(sources)) return { ok: true };
   if (WORTH_FLOOR_CATEGORIES.includes(category) && statusHint === 'confirmed') return { ok: true };
   return { ok: false, reason: 'below_tier_floor' };
 }
