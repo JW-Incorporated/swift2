@@ -50,6 +50,23 @@ describe('rollup', () => {
   });
 });
 
+describe('overall red streak', () => {
+  it('counts consecutive red computations and resets on any non-red one', () => {
+    const a = rollup([r('A', 'red')], null, NOW);
+    expect(a.overallRedStreak).toBe(1);
+    const b = rollup([r('A', 'red')], a, NOW + H);
+    expect(b.overallRedStreak).toBe(2);
+    expect(rollup([r('A', 'yellow')], b, NOW + 2 * H).overallRedStreak).toBe(0);
+  });
+  it('reads an old cache without the field as 0, and round-trips the field', () => {
+    const old = '<!-- status-health {"v":1,"asOf":"2026-12-02T10:00:00.000Z","level":"red","results":[]} -->';
+    expect(readHealth(old)?.overallRedStreak).toBe(0);
+    expect(rollup([r('A', 'red')], readHealth(old), NOW).overallRedStreak).toBe(1);
+    const c = rollup([r('A', 'red')], rollup([r('A', 'red')], null, NOW), NOW + H);
+    expect(readHealth(replaceHealth('# T', c))?.overallRedStreak).toBe(2);
+  });
+});
+
 describe('cache marker', () => {
   const cache = rollup([r('A', 'yellow', 'News: <b>5</b> > 3 & more'), r('B', 'green')], null, NOW);
   it('round-trips through the body, including < and > in a line, with no raw angle brackets in the marker', () => {
