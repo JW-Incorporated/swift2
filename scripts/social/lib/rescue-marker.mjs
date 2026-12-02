@@ -5,9 +5,9 @@
 // A comment only counts when a Tree dispatcher identity wrote it; its text is untrusted data.
 import { TREE_DISPATCHERS } from '../tree-approve-gate.mjs';
 import { RETIRED_PREFIX } from '../retire-stale-drafts.mjs';
-import { isTreeDraftRef } from './tree-draft-ref.mjs';
-
 export const RESCUE_WORKFLOW = 'routine-tree-daily-draft.yml';
+/** The daily draft's branch shape only: event drafts (`tree/draft/<date>-event-<n>`) are never rescued or counted. */
+export const isDailyDraftRef = (ref) => /^tree\/draft\/\d{4}-\d{2}-\d{2}$/.test(ref ?? '');
 export const REFUSED_TEXT_CAP = 600;
 const MARKER_RE = /^retired: judge refused after one rewrite \(rescue (\d{4}-\d{2}-\d{2})\)\s*$/;
 
@@ -32,9 +32,9 @@ export function rescueDayOf(comment) {
   return m ? m[1] : null;
 }
 
-/** Closed (unmerged) tree/draft PRs whose trusted close comment carries the rescue marker for `day`. */
+/** Closed (unmerged) daily tree/draft PRs whose trusted close comment carries the rescue marker for `day`. */
 export function rescuedOn(closedPrs, day) {
-  return (closedPrs ?? []).filter((pr) => isTreeDraftRef(pr.headRefName) && (pr.comments ?? []).some((c) => rescueDayOf(c) === day));
+  return (closedPrs ?? []).filter((pr) => isDailyDraftRef(pr.headRefName) && (pr.comments ?? []).some((c) => rescueDayOf(c) === day));
 }
 
 /** `refusedToday` input: per rescued PR, the beat lines and judge reasons read back from its close comment, capped. */

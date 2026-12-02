@@ -1,6 +1,7 @@
 // Same-day rescue (docs/decisions.md 2026-12-02): eligibility, the once-per-UTC-day budget, the
 // freeze/cut-off/switch bounds, "judge failed to run" is not a refusal, the exact gh writes, and the
 // `refusedToday` input read back from the close comment.
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -18,11 +19,21 @@ const queueItem = (over: Record<string, unknown> = {}) => ({ platform: 'instagra
 const comment = (body: string, login = 'sffan15-sys') => ({ author: { login }, body });
 const closedPr = (over: Record<string, unknown> = {}) => ({ number: 7272, closedAt: '2026-12-02T12:30:00Z', headRefName: 'tree/draft/2026-12-02', comments: [comment(`${rescueMarker('2026-12-02')}\ntext`)], ...over });
 
-function fakeGh(o: { pr?: Record<string, unknown>; item?: unknown; closed?: unknown[]; headAfter?: string } = {}) {
+function fakeGh(o: { pr?: Record<string, unknown>; item?: unknown; closed?: unknown[]; headAfter?: string; failClose?: boolean; failDelete?: boolean; failDispatch?: boolean; refGone?: boolean } = {}) {
   const calls: string[][] = [];
   let views = 0;
   const run = (args: string[]) => {
     calls.push(args);
+    if (o.failClose && args[0] === 'pr' && args[1] === 'close') throw new Error('close boom');
+    if (args[0] === 'api' && args[1] === '--method') {
+      if (o.failDelete) throw new Error('delete boom');
+      return '';
+    }
+    if (args[0] === 'api' && args[1].includes('/git/ref/heads/')) {
+      if (o.refGone) throw new Error('gh: Not Found (HTTP 404)');
+      return '{}';
+    }
+    if (o.failDispatch && args[0] === 'workflow') throw new Error('dispatch boom');
     if (args[0] === 'api' && args[1].endsWith('/pulls/7291')) {
       views += 1;
       const pr = { number: 7291, state: 'open', merged: false, head: { sha: views > 1 && o.headAfter ? o.headAfter : 'sha1', ref: 'tree/draft/2026-12-02', repo: { full_name: REPO } }, base: { repo: { full_name: REPO } }, user: { login: 'claude[bot]' }, labels: [{ name: 'tree' }, { name: 'social-draft' }], ...o.pr };
@@ -36,20 +47,21 @@ function fakeGh(o: { pr?: Record<string, unknown>; item?: unknown; closed?: unkn
   return { run, calls };
 }
 const go = (g: ReturnType<typeof fakeGh>, over: Record<string, unknown> = {}) => rescue(g.run, { repo: REPO, pr: 7291, nowMs: NOW, ...over });
-const writes = (g: ReturnType<typeof fakeGh>) => g.calls.filter((c) => !(c[0] === 'api' || (c[0] === 'pr' && c[1] === 'list')));
+const writes = (g: ReturnType<typeof fakeGh>) => g.calls.filter((c) => !((c[0] === 'api' && c[1] !== '--method') || (c[0] === 'pr' && c[1] === 'list')));
 
 describe('eligibility', () => {
   it('rescues an open Tree-authored social-draft PR on a tree/draft branch with a below-bar score', () => {
     expect(go(fakeGh()).action).toBe('rescue');
   });
   it.each([
-    ['a non tree/draft branch', { head: { sha: 'sha1', ref: 'feature/x', repo: { full_name: REPO } } }, /not a tree\/draft/],
+    ['an event draft branch', { head: { sha: 'sha1', ref: 'tree/draft/2026-12-02-event-7291', repo: { full_name: REPO } } }, /daily tree\/draft\/<date> branch \(event drafts are never rescued\)/],
+    ['a non tree/draft branch', { head: { sha: 'sha1', ref: 'feature/x', repo: { full_name: REPO } } }, /not a daily tree\/draft/],
     ['a missing social-draft label', { labels: [{ name: 'tree' }] }, /label/],
     ['a hold label', { labels: [{ name: 'social-draft' }, { name: 'hold' }] }, /hold/],
     ['a non-Tree author', { user: { login: 'someone' } }, /not a Tree identity/],
     ['a closed PR', { state: 'closed' }, /not open/],
     ['a merged PR', { merged: true }, /not open/],
-    ['a fork head', { head: { sha: 'sha1', ref: 'tree/draft/x', repo: { full_name: 'fork/swift2' } } }, /not in this repository/],
+    ['a fork head', { head: { sha: 'sha1', ref: 'tree/draft/2026-12-02', repo: { full_name: 'fork/swift2' } } }, /not in this repository/],
   ])('refuses %s', (_name, pr, why) => {
     const r = go(fakeGh({ pr }));
     expect(r.action).toBe('refuse');
@@ -65,6 +77,8 @@ describe('a judge that did not finish is not a refusal', () => {
     ['no judge record at all', queueItem({ critique: {} })],
     ['every score at the bar', queueItem({ critique: { judge: judge({ onVoice: 4, specific: 4, formula: 5, notEmbarrassed: 4 }) } })],
     ['a record for an earlier body', queueItem({ critique: { judge: judge(REFUSING, { bodyHash: 'stale' }) } })],
+    ['an unsigned record (no SOCIAL_JUDGE_KEY)', queueItem({ critique: { judge: judge(REFUSING, { sig: undefined }) } })],
+    ['an empty signature', queueItem({ critique: { judge: judge(REFUSING, { sig: '' }) } })],
     ['a record from another model', queueItem({ critique: { judge: judge(REFUSING, { model: 'other' }) } })],
     ['malformed scores', queueItem({ critique: { judge: judge({ onVoice: 'x' } as never) } })],
   ])('leaves the PR alone: %s', (_name, item) => {
@@ -93,6 +107,7 @@ describe('the one-rescue-per-UTC-day budget', () => {
       closedPr({ comments: [comment('retired: judge refused, closed by hand')] }),
       closedPr({ comments: [comment(`${rescueMarker('2026-12-02')}`, 'random-user')] }),
       closedPr({ headRefName: 'feature/x' }),
+      closedPr({ headRefName: 'tree/draft/2026-12-02-event-7' }),
     ];
     expect(go(fakeGh({ closed })).action).toBe('rescue');
   });
@@ -142,13 +157,50 @@ describe('what apply does', () => {
     expect(r.applied).toBe(true);
     const w = writes(g);
     expect(w).toEqual([
-      ['pr', 'close', '7291', '--repo', REPO, '--comment', r.body, '--delete-branch'],
+      ['pr', 'close', '7291', '--repo', REPO, '--comment', r.body],
+      ['api', '--method', 'DELETE', `repos/${REPO}/git/refs/heads/tree/draft/2026-12-02`],
       ['workflow', 'run', 'routine-tree-daily-draft.yml', '--repo', REPO, '--ref', 'main'],
     ]);
-    const flat = g.calls.map((c) => c.filter((a) => a !== r.body)).flat().join(' ');
+    const flat = g.calls.filter((c) => c[1] !== '--method').map((c) => c.filter((a) => a !== r.body)).flat().join(' ');
     expect(g.calls.some((c) => c[0] === 'pr' && c[1] === 'merge')).toBe(false);
     expect(flat).not.toMatch(/social-poster|social-tree-approve|--method|-X |-f /);
     expect(r.body!.split('\n')[0]).toBe('retired: judge refused after one rewrite (rescue 2026-12-02)');
+  });
+  it('closes without --delete-branch, then deletes the branch, then dispatches (a leftover branch would block the redraft)', () => {
+    const g = fakeGh();
+    go(g, { apply: true });
+    const at = (m: (c: string[]) => boolean) => g.calls.findIndex(m);
+    const close = at((c) => c[0] === 'pr' && c[1] === 'close');
+    const del = at((c) => c[1] === '--method');
+    const dispatch = at((c) => c[0] === 'workflow');
+    expect(g.calls[close]).not.toContain('--delete-branch');
+    expect(close).toBeLessThan(del);
+    expect(del).toBeLessThan(dispatch);
+  });
+  it('a failed close stops everything: no delete, no dispatch', () => {
+    const g = fakeGh({ failClose: true });
+    expect(() => go(g, { apply: true })).toThrow(/close boom/);
+    expect(g.calls.some((c) => c[0] === 'workflow' || c[1] === '--method')).toBe(false);
+  });
+  it('a failed dispatch after a successful close says so explicitly', () => {
+    const g = fakeGh({ failDispatch: true });
+    expect(() => go(g, { apply: true })).toThrow(/PR #7291 closed, Tree NOT dispatched — dispatch routine-tree-daily-draft\.yml manually/);
+  });
+  it('a failed branch delete that left the branch gone is a warning and the dispatch still runs', () => {
+    const g = fakeGh({ failDelete: true, refGone: true });
+    const r = go(g, { apply: true });
+    expect(r.warnings).toHaveLength(1);
+    expect(g.calls.some((c) => c[0] === 'workflow')).toBe(true);
+  });
+  it('a failed branch delete that left the branch in place does not dispatch (the redraft would collide with it)', () => {
+    const g = fakeGh({ failDelete: true });
+    expect(() => go(g, { apply: true })).toThrow(/closed, branch tree\/draft\/2026-12-02 NOT deleted.*Tree NOT dispatched/);
+    expect(g.calls.some((c) => c[0] === 'workflow')).toBe(false);
+  });
+  it('--apply with an empty GH_TOKEN fails loudly before any gh call', () => {
+    const r = spawnSync(process.execPath, [join(__dirname, 'rescue-refused-draft.mjs'), '--apply', '--pr', '1', '--repo', 'o/r'], { env: { ...process.env, GH_TOKEN: '' }, encoding: 'utf8' });
+    expect(r.status).not.toBe(0);
+    expect(r.stderr).toContain('GH_TOKEN');
   });
   it('re-reads the PR before closing and leaves it if its head moved', () => {
     const g = fakeGh({ headAfter: 'sha2' });
@@ -215,6 +267,12 @@ describe('social-draft-judge.yml wiring', () => {
     expect(job).toContain("vars.SOCIAL_RESCUE_ENABLED != 'false'");
     expect(job).toContain('group: social-same-day-rescue');
     expect(job).toContain('cancel-in-progress: false');
+  });
+  it('only a run that really signed the records can set the verdict', () => {
+    const sign = raw.slice(raw.indexOf('name: Sign the judge records'), raw.indexOf('name: Commit the judge records'));
+    expect(sign).toContain('id: sign');
+    expect(sign).toContain('if [ -n "${SOCIAL_JUDGE_KEY:-}" ]; then echo "signed=true" >> "$GITHUB_OUTPUT"; fi');
+    expect(verdict).toContain("steps.sign.outputs.signed == 'true'");
   });
   it('only the refusal case sets the verdict: judge errors fail their step, which skips it', () => {
     expect(verdict).toContain("steps.judge2.outcome == 'success' && steps.judge2.outputs.all_pass == 'false'");

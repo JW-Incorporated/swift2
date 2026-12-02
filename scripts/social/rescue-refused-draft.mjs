@@ -10,7 +10,7 @@
 //
 // Bounds: one rescue per UTC day (the marker on a closed tree/draft PR), SOCIAL_FREEZE, the
 // SOCIAL_RESCUE_ENABLED switch (on unless exactly "false"), a 21:00Z cut-off, scheduledAt today or
-// tomorrow, a Tree-authored open social-draft PR on a tree/draft/* branch, and a below-bar judge
+// tomorrow, a Tree-authored open social-draft PR on a daily tree/draft/<date> branch (never an event draft), and a SIGNED below-bar judge
 // record on its head. A rescue draft that is refused too is left open exactly as before.
 //
 //   node scripts/social/rescue-refused-draft.mjs --pr N [--repo O/N] [--summary file]... [--apply]
@@ -23,13 +23,13 @@ import { isMain } from '../lib/is-main.mjs';
 import { TREE_PR_AUTHORS } from './tree-approve-gate.mjs';
 import { toDraftPr, readPrQueueItems, DRAFT_LABEL } from './lib/draft-prs.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE, JUDGE_MODEL, bodyHash } from './lib/judge-rubric.mjs';
-import { isTreeDraftRef } from './lib/tree-draft-ref.mjs';
-import { RESCUE_WORKFLOW, rescueMarker, rescuedOn, sanitize } from './lib/rescue-marker.mjs';
+import { RESCUE_WORKFLOW, isDailyDraftRef, rescueMarker, rescuedOn, sanitize } from './lib/rescue-marker.mjs';
 
 export const CUTOFF_HOUR_UTC = 21;
 const DAY_MS = 86_400_000;
 const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10);
 const json = (text) => JSON.parse(text);
+const firstLine = (err) => String(err.message).split('\n')[0];
 
 /** vars.SOCIAL_FREEZE the way social-tree-approve.yml reads it: any non-empty value but "false"/"0". */
 export const freezeActive = (value) => Boolean(value) && value !== 'false' && value !== '0';
@@ -39,7 +39,8 @@ export function refusedItems(items) {
   const out = [];
   for (const { path: file, data } of items) {
     const judge = data?.critique?.judge;
-    if (!judge || judge.model !== JUDGE_MODEL || judge.bodyHash !== bodyHash(data.body)) continue;
+    // The rescue job holds no SOCIAL_JUDGE_KEY and cannot verify the HMAC: a non-empty `sig` (the sign step ran with the key) is the check, an unsigned record is never a refusal.
+    if (!judge || typeof judge.sig !== 'string' || judge.sig === '' || judge.model !== JUDGE_MODEL || judge.bodyHash !== bodyHash(data.body)) continue;
     const below = JUDGE_DIMENSIONS.filter((d) => Number.isInteger(judge.scores?.[d]) && judge.scores[d] < JUDGE_MIN_SCORE);
     if (below.length === 0) continue;
     out.push({ file: path.basename(file), campaign: data.campaign, platform: data.platform, scheduledAt: data.scheduledAt, below: below.map((d) => `${d} ${judge.scores[d]}`) });
@@ -85,7 +86,7 @@ function readPr(runGh, repo, pr) {
 
 const eligibility = (p) => {
   if (!p.open) return 'the PR is not open';
-  if (!isTreeDraftRef(p.headRef)) return `head branch "${p.headRef}" is not a tree/draft/* branch`;
+  if (!isDailyDraftRef(p.headRef)) return `head branch "${p.headRef}" is not a daily tree/draft/<date> branch (event drafts are never rescued)`;
   if (!p.sameRepo) return 'the head branch is not in this repository';
   if (!p.draft.labels.includes(DRAFT_LABEL)) return `the PR does not carry the ${DRAFT_LABEL} label`;
   if (p.draft.labels.includes('hold')) return 'the PR carries the hold label';
@@ -112,6 +113,7 @@ export function rescue(runGh, { repo, pr, nowMs, freeze = '', enabled = '', summ
   const stray = refused.find((r) => !Number.isFinite(Date.parse(r.scheduledAt)) || !days.includes(utcDay(Date.parse(r.scheduledAt))));
   if (stray) return refuse(`scheduledAt ${JSON.stringify(stray.scheduledAt)} is not today or tomorrow`);
 
+  // `gh pr list` returns the 30 newest social-draft PRs; a day closes a handful, so today's rescue marker is always inside it.
   const closed = json(runGh(['pr', 'list', '--repo', repo, '--state', 'closed', '--label', DRAFT_LABEL, '--search', `is:unmerged closed:>=${day}`, '--limit', '30', '--json', 'number,closedAt,headRefName,comments']));
   const spent = rescuedOn(closed, day);
   if (spent.length > 0) return refuse(`today's rescue is already spent (PR #${spent[0].number}); this draft stays open as today`);
@@ -120,9 +122,34 @@ export function rescue(runGh, { repo, pr, nowMs, freeze = '', enabled = '', summ
   if (!apply) return { action: 'rescue', body, applied: false };
   const fresh = readPr(runGh, repo, pr);
   if (eligibility(fresh) || fresh.draft.headRefOid !== first.draft.headRefOid) return refuse('the PR changed while the rescue was being decided');
-  runGh(['pr', 'close', String(pr), '--repo', repo, '--comment', body, '--delete-branch']);
-  runGh(['workflow', 'run', RESCUE_WORKFLOW, '--repo', repo, '--ref', 'main']);
-  return { action: 'rescue', body, applied: true };
+  runGh(['pr', 'close', String(pr), '--repo', repo, '--comment', body]);
+  const warnings = [];
+  // The redraft reuses the branch name tree/draft/<date>; nothing says it tolerates a leftover remote branch, so the branch goes BEFORE the dispatch.
+  const branch = first.headRef;
+  try {
+    runGh(['api', '--method', 'DELETE', `repos/${repo}/git/refs/heads/${branch}`]);
+  } catch (err) {
+    if (!branchGone(runGh, repo, branch)) {
+      throw new Error(`PR #${pr} closed, branch ${branch} NOT deleted (${firstLine(err)}), Tree NOT dispatched — delete the branch, then dispatch ${RESCUE_WORKFLOW} manually`, { cause: err });
+    }
+    warnings.push(`deleting ${branch} reported an error but the branch is gone`);
+  }
+  try {
+    runGh(['workflow', 'run', RESCUE_WORKFLOW, '--repo', repo, '--ref', 'main']);
+  } catch (err) {
+    throw new Error(`PR #${pr} closed, Tree NOT dispatched — dispatch ${RESCUE_WORKFLOW} manually (${firstLine(err)})`, { cause: err });
+  }
+  return { action: 'rescue', body, applied: true, warnings };
+}
+
+/** True only when GitHub answers 404 for the branch; any other error is "unknown", not "gone". */
+function branchGone(runGh, repo, branch) {
+  try {
+    runGh(['api', `repos/${repo}/git/ref/heads/${branch}`]);
+    return false;
+  } catch (err) {
+    return /404|Not Found/.test(`${err.message} ${err.stderr ?? ''}`);
+  }
 }
 
 async function main() {
@@ -141,10 +168,19 @@ async function main() {
     }
   });
   const apply = argv.includes('--apply');
+  if (apply && !process.env.GH_TOKEN) throw new Error('rescue-refused-draft: --apply needs GH_TOKEN (SOCIAL_POSTER_PAT) and it is empty — refusing to run as a silent no-op');
   const nowMs = flag('--now') ? Date.parse(flag('--now')) : Date.now();
-  const result = rescue(run, { repo, pr, nowMs, freeze: process.env.FREEZE ?? '', enabled: process.env.RESCUE_ENABLED ?? '', summaries, apply });
+  let result;
+  try {
+    result = rescue(run, { repo, pr, nowMs, freeze: process.env.FREEZE ?? '', enabled: process.env.RESCUE_ENABLED ?? '', summaries, apply });
+  } catch (err) {
+    console.error(`::error::${err.message}`);
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `rescue-refused-draft: ${err.message}\n`);
+    return 1;
+  }
+  for (const w of result.warnings ?? []) console.warn(`::warning::${w}`);
   const line = result.action === 'rescue'
-    ? `rescue-refused-draft (${apply ? 'APPLIED' : 'dry run'}): PR #${pr} ${apply ? 'closed unmerged and the Tree daily draft re-dispatched once' : 'would be closed unmerged and the Tree daily draft re-dispatched once'}\n${result.body}`
+    ? `rescue-refused-draft (${apply ? 'APPLIED' : 'dry run'}): PR #${pr} ${apply ? 'closed unmerged, branch deleted, and the Tree daily draft dispatched once' : 'would be closed unmerged and the Tree daily draft re-dispatched once'}\n${result.body}`
     : `rescue-refused-draft: PR #${pr} left open — ${result.reason}`;
   console.log(line);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${line}\n`);

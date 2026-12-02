@@ -188,6 +188,7 @@ jobs:
       # Signs exactly the records the judge step wrote this run. Without the key the records stay
       # unsigned and approval does not enforce the judge (rollout; it warns loudly).
       - name: Sign the judge records
+        id: sign
         if: steps.pin.outputs.count != '0'
         env:
           SOCIAL_JUDGE_KEY: ${{ secrets.SOCIAL_JUDGE_KEY }}
@@ -199,6 +200,8 @@ jobs:
           if [ -s "$RUNNER_TEMP/judged2.json" ]; then
             node scripts/social/judge-drafts.mjs --sign "$RUNNER_TEMP/judged2.json"
           fi
+          # Only a run that really had the key signed anything; an unsigned record is never a refusal (rescue).
+          if [ -n "${SOCIAL_JUDGE_KEY:-}" ]; then echo "signed=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Commit the judge records to the PR branch
         id: push
@@ -246,10 +249,10 @@ jobs:
 
       # A refusal, not a failure: every earlier step succeeded (a judge/rewrite/sign/push error or a
       # missing token fails its step, so this step never runs) and the last judge pass that ran
-      # still left a caption below the bar. Hands the judge summaries to the `rescue` job.
+      # still left a caption below the bar, with the records signed (no SOCIAL_JUDGE_KEY = no rescue). Hands the judge summaries to the `rescue` job.
       - name: Record that the judge refused
         id: verdict
-        if: steps.pin.outputs.count != '0' && ((steps.judge2.outcome == 'success' && steps.judge2.outputs.all_pass == 'false') || (steps.judge2.outcome == 'skipped' && steps.judge.outputs.all_pass == 'false'))
+        if: steps.pin.outputs.count != '0' && steps.sign.outputs.signed == 'true' && ((steps.judge2.outcome == 'success' && steps.judge2.outputs.all_pass == 'false') || (steps.judge2.outcome == 'skipped' && steps.judge.outputs.all_pass == 'false'))
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/refusal"
