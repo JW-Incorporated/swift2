@@ -95,9 +95,21 @@ const fileOf = (p) => String(p ?? '').split('@')[0].split('/').pop();
 
 /**
  * Startup failures in the last W1_WINDOW_H hours (any event, any branch), grouped per workflow,
- * with each workflow's newest run that did start. One call per page, plus one per affected workflow.
- * Paging stops at W1_MAX_PAGES; `capped` says the list was cut there.
+ * with each workflow's newest run on a failing event that did start. One call per page, plus one per
+ * failing event of each affected workflow. Paging stops at W1_MAX_PAGES (`capped`); start lookups stop
+ * at W1_MAX_LOOKUPS workflows (`lookupsCapped`). A lookup that fails or is skipped sets `startUnknown`
+ * for that workflow only.
  */
+async function newestStart(gh, repo, w) {
+  let newest = null;
+  for (const event of w.events) {
+    const recent = runsOf(await jsonOf(gh, ['api', `repos/${repo}/actions/workflows/${w.id}/runs?event=${encodeURIComponent(event)}&per_page=${T.W1_RECENT_RUNS}`]));
+    const started = recent.find((r) => r?.conclusion !== 'startup_failure' && w.events.has(String(r?.event)));
+    if (started && (!newest || Date.parse(started.created_at) > Date.parse(newest))) newest = started.created_at;
+  }
+  return newest;
+}
+
 export async function startupFailures(gh, repo, now) {
   const since = new Date(now - T.W1_WINDOW_H * 3_600_000).toISOString().replace(/\.\d+Z$/, 'Z');
   const runs = [];
@@ -118,12 +130,20 @@ export async function startupFailures(gh, repo, now) {
     byId.set(r.workflow_id, w);
   }
   const workflows = [];
-  for (const w of byId.values()) {
-    const recent = runsOf(await jsonOf(gh, ['api', `repos/${repo}/actions/workflows/${w.id}/runs?per_page=${T.W1_RECENT_RUNS}`]));
-    const started = recent.find((r) => r?.conclusion !== 'startup_failure' && w.events.has(String(r?.event)));
-    workflows.push({ file: w.file, failures: w.failures, events: [...w.events].sort(), firstAt: w.firstAt, lastAt: w.lastAt, lastStartedAt: started?.created_at ?? null });
+  const ordered = [...byId.values()].sort((a, b) => b.failures - a.failures);
+  for (const [i, w] of ordered.entries()) {
+    let lastStartedAt = null;
+    let startUnknown = i >= T.W1_MAX_LOOKUPS;
+    if (!startUnknown) {
+      try {
+        lastStartedAt = await newestStart(gh, repo, w);
+      } catch {
+        startUnknown = true;
+      }
+    }
+    workflows.push({ id: w.id, file: w.file, failures: w.failures, events: [...w.events].sort(), firstAt: w.firstAt, lastAt: w.lastAt, lastStartedAt, startUnknown });
   }
-  return { capped, total: runs.length, workflows };
+  return { capped, lookupsCapped: ordered.length > T.W1_MAX_LOOKUPS, total: runs.length, workflows };
 }
 
 export function makeCollectors({ fetchImpl = fetch, gh, env = process.env, root, repo }) {

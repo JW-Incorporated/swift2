@@ -30,10 +30,12 @@ export const A1_LABEL = 'watchdog-alert';
 export const HEALTH_ALERT_TITLE = 'Pipeline health is red';
 export const HEALTH_ALERT_RED_STREAK = 2;
 
-export const W1_WINDOW_H = 24;
+export const W1_WINDOW_H = 168;
 export const W1_RED_COUNT = 2;
+export const W1_RECOVERED_H = 24;
 export const W1_PAGE_SIZE = 100;
 export const W1_MAX_PAGES = 5;
+export const W1_MAX_LOOKUPS = 20;
 export const W1_RECENT_RUNS = 30;
 
 export const H1_RED_H = 26;

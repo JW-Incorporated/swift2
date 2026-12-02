@@ -41,7 +41,7 @@ PR/issue numbers and platform names only, never headlines, captions, URLs or use
 | S4 | `SOCIAL_FREEZE`, `CONTENT_AUTOMERGE_FREEZE`, `ROUTINES_PAUSED` set (repo variables) | any set (named) / never |
 | V1 | Age of the newest merged `vault/*` PR | over 36h / over 60h |
 | P1 | Non-draft PRs with auto-merge armed, by arm time (skips `hold`, `cie:escalate`, `founder-decision`) | oldest over 6h / over 24h |
-| W1 | Workflows that cannot start: runs of any workflow (any event, any branch) that ended `startup_failure` in the last 24h, each compared with that workflow's newest run that did start on one of the events that failed (a scheduled run does not clear a dead `pull_request_target`). Names the file, count, event(s) and age of the first failure only | any startup failure in the 24h window that is not red (a single one, or a later run started; clears itself once the failures leave the window) / 2+ startup failures and no run of that workflow on a failing event started since the latest |
+| W1 | Workflows that cannot start (see below) | exactly one startup failure with nothing started since, or recovered with the latest failure under 24h old / 2+ startup failures in 7 days and no run on a failing event started since the latest |
 | A1 | Open `watchdog-alert` issues that nobody is waiting on the owner for, by age (see below) | any over 48h / any over 5 days |
 | A1H | Info only, never counted: how many alerts wait on the owner, as HA numbers | never |
 | H1 | The cached verdict itself is stale (checked by the renderer) | never / over 26h, or never computed |
@@ -58,6 +58,15 @@ which stores the verdict in a hidden `<!-- status-health {...} -->` marker in th
 body, the same way the traffic numbers are cached. It recomputes at most every 6 hours while
 green and on every hourly run while not green. The renderer only reads the cache, so a dead
 compute step shows up as red (H1) instead of a stale green.
+
+**W1 and its limits.** W1 lists runs of any workflow (any event, any branch) that ended
+`startup_failure` in the last 7 days, so a once-a-day workflow still collects two failures and a
+blocked one stays red through quiet days. For each it looks up the newest run on one of the
+failing events that did start (a scheduled run does not clear a dead `pull_request_target`); a
+workflow that recovered more than 24h ago is not listed, so a passing blip cannot sit yellow long
+enough to roll up to red. It only sees runs that were attempted: a workflow nobody triggers shows
+nothing. Lines name the file, count, event(s) and the ages of the first and latest failure; if a
+lookup fails that workflow says "start check unavailable" and counts as broken at 2+ failures.
 
 **A1 and the owner.** An open alert counts as *waiting on the owner* when an open entry in
 `HUMAN-ACTIONS.md` mentions the alert's issue number (for example `watchdog #6624` in
