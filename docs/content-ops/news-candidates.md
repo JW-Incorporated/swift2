@@ -25,15 +25,63 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 96
+Stories: 102
 
-## Taylor Swift Discusses Personal Insights in Interview with Julia Roberts
+## Key Insights from Taylor Swift's Hollywood Reporter Interview
 
-- first seen: 2026-12-02 15:36 UTC | category: music | importance: 5
+- first seen: 2026-12-02 16:36 UTC | category: business | importance: 7
 - verification_status: rumor | source_count: 1
-- summary: In a new interview with Julia Roberts, Taylor Swift shares personal insights and reflections on her career. The conversation highlights Swift's experiences and thoughts in the music industry.
+- summary: Taylor Swift discusses various topics in her Hollywood Reporter interview, including her involvement with movie scripts, the possibility of wedding pictures, and upcoming tour plans. The interview provides a glimpse into her current projects and future aspirations.
 - sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-opens-julia-roberts-144132004.html
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74587853/taylor-swift-hollywood-reporter-interview-biggest-revelations/
+
+## Taylor Swift Discusses AI Challenges in Recent Interview
+
+- first seen: 2026-12-02 16:36 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: In an interview with Julia Roberts, Taylor Swift emphasized the need for protections against AI in the music industry, highlighting the importance of safeguarding her albums and personal images.
+- sources:
+  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-on-ai-wedding-dress-criticism-1235667933/
+
+## Taylor Swift Talks About Fake Wedding Photos of Travis Kelce
+
+- first seen: 2026-12-02 16:36 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift has commented on the fake pictures circulating regarding a wedding with Travis Kelce, stating that the situation is 'weird.'
+- sources:
+  - [unverified] unknown — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-finally-addresses-fake-153540646.html
+
+## Taylor Swift discusses wedding photos and upcoming projects
+
+- first seen: 2026-12-02 16:36 UTC | category: tour | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: In a recent interview, Taylor Swift shared insights regarding her wedding photos, her upcoming tour, and plans for future film projects. Details on these topics reflect her ongoing engagement with fans and the media.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/02/taylor-swift-tour-hollywood-reporter-wedding-photos/93048484007/
+
+## Taylor Swift Discusses Her Views on AI
+
+- first seen: 2026-12-02 16:36 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: In a recent article, Taylor Swift shares her perspective on artificial intelligence, describing it as 'weird.' This highlights her engagement with current technological trends.
+- sources:
+  - [unverified] The Cut — https://www.thecut.com/article/taylor-swift-thinks-ai-is-weird.html
+
+## Taylor Swift Addresses Fake Wedding Photos
+
+- first seen: 2026-12-02 16:36 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has publicly responded to false wedding photos making the rounds, expressing her displeasure and emphasizing her desire to see her dress featured in the images. The statement highlights her stance on personal misrepresentation.
+- sources:
+  - [unverified] E! News — https://www.eonline.com/news/1438549/taylor-swift-addresses-fake-travis-kelce-wedding-dress-photos-backlash
+
+## Taylor Swift Responds to Requests for Dior Wedding Dress Preview
+
+- first seen: 2026-12-02 15:36 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has addressed growing demands to unveil her Dior wedding dress, as reported by Town & Country Magazine. Details regarding her reaction have not been disclosed.
+- sources:
+  - [unverified] Town & Country Magazine — https://www.townandcountrymag.com/leisure/arts-and-culture/a74588272/taylor-swift-on-wedding-dress-demands/
 
 ## Charlie Worsham Reflects on Touring with Taylor Swift
 
@@ -43,13 +91,13 @@ Stories: 96
 - sources:
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-country/charlie-worsham-taylor-swift-country-return-1235667922/
 
-## Taylor Swift Responds to Requests for Dior Wedding Dress Preview
+## Taylor Swift Discusses Personal Insights in Interview with Julia Roberts
 
-- first seen: 2026-12-02 15:36 UTC | category: fashion | importance: 5
+- first seen: 2026-12-02 15:36 UTC | category: music | importance: 5
 - verification_status: rumor | source_count: 1
-- summary: Taylor Swift has addressed growing demands to unveil her Dior wedding dress, as reported by Town & Country Magazine. Details regarding her reaction have not been disclosed.
+- summary: In a new interview with Julia Roberts, Taylor Swift shares personal insights and reflections on her career. The conversation highlights Swift's experiences and thoughts in the music industry.
 - sources:
-  - [unverified] Town & Country Magazine — https://www.townandcountrymag.com/leisure/arts-and-culture/a74588272/taylor-swift-on-wedding-dress-demands/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-opens-julia-roberts-144132004.html
 
 ## Fans speculate about Taylor Swift's upcoming birthday surprise
 
@@ -91,15 +139,6 @@ Stories: 96
 - sources:
   - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-features/taylor-swift-interview-julia-roberts-1236766228/
 
-## Taylor Swift Discusses 2028 Concert Lineup Speculation
-
-- first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
-- verification_status: corroborated | source_count: 2
-- summary: Amid ongoing speculation regarding a potential 2028 concert lineup, Taylor Swift has finally addressed the rumors surrounding her upcoming tour plans. Fans eagerly await further details as she clarifies her position on the matter.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/02/entertainment/taylor-swift-finally-addresses-tour-rumors-amid-rampant-speculation-about-2028-concert-lineup/
-  - [established] People — https://people.com/taylor-swift-speaks-out-about-her-wedding-to-travis-kelce-for-the-first-time-12294340
-
 ## Taylor Swift Shares Uncertainty About Future Tour Plans
 
 - first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
@@ -115,6 +154,17 @@ Stories: 96
 - summary: Taylor Swift is highlighted in a new cover shoot for the Hollywood Reporter, showcasing her style and presence. The feature captures her stunning looks and is set to attract significant attention.
 - sources:
   - [established] The Tennessean — https://www.tennessean.com/picture-gallery/entertainment/music/taylor-swift/2026/12/02/taylor-swift-stuns-in-new-hollywood-reporter-cover-shoot/93048702007/
+
+## Taylor Swift Discusses 2028 Concert Lineup Speculation
+
+- first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
+- verification_status: corroborated | source_count: 4
+- summary: Amid ongoing speculation regarding a potential 2028 concert lineup, Taylor Swift has finally addressed the rumors surrounding her upcoming tour plans. Fans eagerly await further details as she clarifies her position on the matter.
+- sources:
+  - [unverified] Digg — https://digg.com/entertainment/jnlujph9
+  - [unverified] Page Six — https://pagesix.com/2026/12/02/entertainment/taylor-swift-finally-addresses-tour-rumors-amid-rampant-speculation-about-2028-concert-lineup/
+  - [established] People — https://people.com/taylor-swift-speaks-out-about-her-wedding-to-travis-kelce-for-the-first-time-12294340
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318357456.html
 
 ## Taylor Swift Faces Over 120,000 Euros in Taxes for NYC Homes
 
@@ -143,6 +193,7 @@ Stories: 96
   - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/music/music-news/spotify-wrapped-2026-bad-bunny-top-global-artist-album-1236766835/
   - [unverified] The Independent — https://www.independent.co.uk/arts-entertainment/music/news/spotify-wrapped-most-streamed-artists-b3095434.html
   - [unverified] The Washington Post — https://www.washingtonpost.com/entertainment/music/2026/12/02/spotify-wrapped-is-here-bad-bunny-drake-taylor-swift-top-chart/
+  - [unverified] unknown — https://news.google.com/rss/articles/CBMipwFBVV95cUxQZDhiYWdQVFB5SEQ4RnhKVTktU0xiLUllOHY1VTYtRlc0TUFXR0FBZF9wenpUZVVMY29EUEp1M04wVl9SUUhZNmZFSHh2b3B5REdYdTJIZFFmLXIxeVVMcW85Z1ZUQkZwTGx4ekJscFFzaXJObUphNUYwTHpIOFhTdjBJWkxyREQzWjFTbG9aOVpFLS1PNDE0ZW4yWVZKQ0pTRkZjQ0pvVQ?oc=5
 
 ## Taylor Swift Sets New Billboard Record
 
