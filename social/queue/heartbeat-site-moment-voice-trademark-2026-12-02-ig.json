@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-02T22:00:00Z",
   "campaign": "heartbeat:site-moment:voice-trademark:2026-12-02",
-  "body": "the most Taylor thing ever: she filed legal paperwork to own the sound of her own voice saying hi 😂\n\non april 24, 2026 her company filed two sound marks with the U.S. trademark office, short recordings of her saying \"Hey, it's Taylor Swift\" and \"Hey, it's Taylor.\"\n\nthe third filing is a photo of her Lover-set look from the Eras Tour. pink guitar, black strap, iridescent bodysuit, silver boots. i would know that outfit from the nosebleeds!\n\nsend this to the friend whose \"hey, it's Taylor\" impression is honestly too good.\n\n📷 Flower Black (CC BY 2.0), via Wikimedia Commons\n\nlonglivets.com/?item=vault-tloas-hey-its-taylor-swift-taylor-files-to-trademark-her-voice-and&utm_source=instagram&utm_medium=social&utm_campaign=heartbeat (link in bio)\n\n#TaylorSwift #Swifties",
+  "body": "she filed legal paperwork to own the sound of her own voice saying hi and i cannot stop giggling 😂\n\non april 24, 2026 her company filed two sound marks with the U.S. trademark office, short recordings of her saying \"Hey, it's Taylor Swift\" and \"Hey, it's Taylor.\"\n\nthe third filing is a photo of her Lover-set look from the Eras Tour. pink guitar, black strap, iridescent bodysuit, silver boots. i would know that outfit from the nosebleeds!\n\n📷 Flower Black (CC BY 2.0), via Wikimedia Commons\n\nlonglivets.com/?item=vault-tloas-hey-its-taylor-swift-taylor-files-to-trademark-her-voice-and&utm_source=instagram&utm_medium=social&utm_campaign=heartbeat (link in bio)\n\n#TaylorSwift #Swifties",
   "why": "Calendar beat 12-02, site moment (new-on-site 11-27): the voice trademark. Moved 16:00Z -> 22:00Z with NO experiment object: the 12-01 run did not draft it and this run started 15:37Z, too late for judge + approve before 16:00Z, so it cannot test the hour (same logic as the calendar clean-day precondition). 12-02 has no posted item on either platform. Facts only from the moment record (supabase/seed/content/the-life-of-a-showgirl.mjs, sources AP via PBS NewsHour and Variety, both Apr 28, 2026): TAS Rights Management filed Apr 24, 2026 with the USPTO, two sound marks (\"Hey, it's Taylor Swift\", \"Hey, it's Taylor\") and one stage photo of the Eras Tour Lover-set look. No legal commentary. Photo viewed: Taylor singing into a gold mic at the piano, smiling; it is not the filed image and the caption does not say it is. Share hook: the friend with the impression, which only works because the post is about her spoken hello.",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-02T15:40:25.669Z",
+      "fromBodyHash": "sha256:b88921a8293c3296361a00e505f8cfc3c6fd552fadc5d57c2abd34a8b5ea5589",
+      "changes": "The judge took points off formula for two stock frames, so I fixed both.\n\n1. **Stock opener:** I cut \"the most Taylor thing ever.\" The caption now starts right on the news with a first-person reaction: \"she filed legal paperwork to own the sound of her own voice saying hi and i cannot stop giggling.\"\n2. **Tag-a-friend line:** I deleted the \"send this to the friend...\" ending. The post now closes on the line about recognising the Lover outfit from the nosebleeds.\n\nEverything else is unchanged: the April 24, 2026 date, the two sound marks and their exact quotes, the details of the Lover-set photo, the photo credit, the link and the hashtags. That keeps the voice, the specific details and the passing scores where they were. There's one emoji and no em dashes. The wording and sentence structure are still different from the X version."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 2,
+        "formula": 4,
+        "notEmbarrassed": 3
+      },
+      "at": "2026-12-02T15:40:35.669Z",
+      "bodyHash": "sha256:20e7810904fcb4ce5f31859aa275e81298466b6aa5be5ba93268189896ae47c6",
+      "sig": "2f56625229c88c54a9396a302cb092794179cb8cadcaa0fb4246304c960cb0b4"
+    }
   }
 }
