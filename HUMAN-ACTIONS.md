@@ -82,10 +82,10 @@
 ## #144 🔴 [BLOCKING] Run or repair this week's automated Facebook export (~10 min)
 <!-- ha filed=2026-10-22 -->
 
-**Why:** The deterministic local Facebook collector did not close this week's
-reminder issue within nine days. It runs from Joey's personal account under the
-2026-09-30 owner decision, so only Joey's logged-in Windows session can inspect
-a stopped task, checkpoint, 2FA prompt, CAPTCHA, or expired DPAPI credential.
+**Why:** The local Facebook collector did not close this week's reminder issue
+within nine days (watchdog #6215). It runs from Joey's personal account (owner
+decision 2026-09-30), so only his logged-in Windows session can clear a stopped
+task, checkpoint, 2FA prompt, CAPTCHA or expired DPAPI credential.
 **Steps:**
 1. In the project folder, run `npm run knowledge:fb-export`.
 2. If the visible browser stops at a checkpoint, 2FA prompt, or CAPTCHA,
