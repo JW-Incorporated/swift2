@@ -23,6 +23,18 @@ describe('filterRelevantItems', () => {
     ]);
   });
 
+  it('matches the title alone when the source is title-scoped', () => {
+    const items = [
+      item('Taylor Swift Reveals a Secret | The Tonight Show'),
+      item('Pop News Roundup', 'Rod Stewart, then Taylor Swift at the Hall of Fame.'),
+      item('Swifties React to the Trailer'),
+    ];
+
+    expect(
+      filterRelevantItems({ requiredMention: 'Taylor Swift', mentionScope: 'title' }, items),
+    ).toEqual([items[0]]);
+  });
+
   it('keeps all items from an official channel with no subject guard', () => {
     const items = [item('A message from the official channel')];
     expect(filterRelevantItems({}, items)).toEqual(items);
