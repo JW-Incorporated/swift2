@@ -68,8 +68,12 @@ still needs it, at most 3 per sweep. Both paths go through one `resolve` job
 triggering actor of `sffan15-sys` or `github-actions[bot]`). A draft is judged
 once: the sweep skips a PR whose head is the judge's or the stamp's own commit,
 whose changed queue files already carry a judge record for their current body,
-or that has any judge run newer than its head commit. The bar, the keys and who
-may approve did not change.
+or that has a judge run for this PR newer than its head commit (a dispatch the
+judge's `run-name` titles `social-draft-judge pr=<N>`, or a
+`pull_request_target` run on its head branch; `startup_failure` runs, calibration
+runs and other PRs' runs never count) that is still running or succeeded. One
+failed, cancelled or timed-out run gets one retry; never more than two judge
+runs per head commit. The bar, the keys and who may approve did not change.
 
 Live once these exist (founder TX, issue #738): an X (Twitter) developer
 App on `@longlivetscom` with Read+Write permissions → repo secrets

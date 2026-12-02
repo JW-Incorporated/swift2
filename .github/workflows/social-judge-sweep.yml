@@ -6,10 +6,14 @@
 # social-draft-judge.yml on main with `pr=<N>` (at most 3 per sweep) for each
 # one that passes the judge's own `resolve` gate, whose head is not the judge's
 # or the approval stamp's commit, that has a changed social/queue/*.json without
-# a judge record for its current body, and that has no judge run newer than its
-# head commit (scripts/social/judge-target.mjs). If pull_request_target comes
-# back, the two paths coexist: whichever runs first leaves a judge run (and then
-# a judge commit) the other path sees and skips.
+# a judge record for its current body, and whose judge runs newer than its head
+# commit (only runs for THIS PR: a dispatch named "social-draft-judge pr=<N>",
+# or a pull_request_target run on its head branch; startup_failure runs never
+# count) are none, or exactly one that failed, was cancelled or timed out (one
+# retry; never more than two judge runs per head commit; a running or
+# successful one is a skip) (scripts/social/judge-target.mjs). If
+# pull_request_target comes back, the two paths coexist: whichever runs first
+# leaves a judge run (and then a judge commit) the other path sees and skips.
 #
 # Dispatch-only: the 5-minute clock (scripts/ops/clock-table.json) starts it.
 # Reads PR files through the API as data; never checks out or runs PR content.

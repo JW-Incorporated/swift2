@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../lib/generated-content.mjs';
+import { judgeRunTitle } from './judge-target.mjs';
 
 const raw = readFileSync(join(ROOT, '.github', 'workflows', 'social-draft-judge.yml'), 'utf8');
 // Comments (the header prose) are stripped so assertions pin executable text only.
@@ -129,6 +130,9 @@ describe('social-draft-judge.yml entry points', () => {
     expect(resolve).toContain('EVENT_NAME: ${{ github.event_name }}');
     const runLines = resolve.split('\n').filter((l) => /^\s+run:/.test(l));
     expect(runLines).toEqual(['        run: node scripts/social/judge-target.mjs resolve --pr "$PR" --repo "$REPO"']);
+  });
+  it('names a dispatched judge run exactly as judge-target.mjs expects (judgeRunTitle)', () => {
+    expect(wf).toContain(`run-name: \${{ inputs.pr != '' && format('${judgeRunTitle('{0}')}', inputs.pr) || inputs.calibrate_models != '' && 'social-draft-judge calibration' || github.event.pull_request.title || 'social-draft-judge' }}`);
   });
   it('a dispatch is either a calibration or a judge run, never both', () => {
     expect(job('calibrate')).toContain("if: github.event_name == 'workflow_dispatch' && inputs.calibrate_models != '' && inputs.pr == ''");

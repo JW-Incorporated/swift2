@@ -103,10 +103,32 @@ function readQueueItem(ghApi, repo, file, sha) {
   }
 }
 
+/** The run-name social-draft-judge.yml gives a dispatched judge run (pinned against the workflow text). */
+export function judgeRunTitle(pr) {
+  return `social-draft-judge pr=${pr}`;
+}
+
 /**
- * Does this PR need a judge run? All four must hold: `resolve` passes; the head commit is not the
- * machinery's own; a changed queue file lacks a current judge record; no judge run (any status,
- * any PR) was created after the head commit's committer date.
+ * The judge runs that count for this PR's head: created after the head commit, not a
+ * `startup_failure` (the blocked pull_request_target start, #7355), and either a dispatch titled
+ * for this PR or a pull_request_target run on this PR's head branch. Calibration runs and runs
+ * for other PRs never count.
+ */
+export function runsForHead(judgeRuns, { pr, headRef, committedAt }) {
+  return judgeRuns.filter(
+    (run) =>
+      run?.conclusion !== 'startup_failure' &&
+      Date.parse(run?.created_at ?? '') > committedAt &&
+      ((run?.event === 'workflow_dispatch' && run?.display_title === judgeRunTitle(pr)) ||
+        (run?.event === 'pull_request_target' && run?.head_branch === headRef)),
+  );
+}
+
+/**
+ * Does this PR need a judge run? `resolve` passes; the head commit is not the machinery's own; a
+ * changed queue file lacks a current judge record; and of the runs that count for this head
+ * (runsForHead): none is still running, and there is none, or exactly one that ended in failure,
+ * cancelled or timed_out (one retry; never more than two judge runs per head commit).
  */
 export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [] }) {
   const skip = (reason, n = pr) => ({ pr: String(n), decision: 'skip', reason });
@@ -123,7 +145,10 @@ export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [] }) {
   if (unjudged.length === 0) return skip('already-judged', r.pr);
   const committedAt = Date.parse(head?.commit?.committer?.date ?? '');
   if (!Number.isFinite(committedAt)) return skip('no-commit-date', r.pr);
-  if (judgeRuns.some((run) => Date.parse(run?.created_at ?? '') > committedAt)) return skip('judge-ran-after-head', r.pr);
+  const counted = runsForHead(judgeRuns, { pr: r.pr, headRef: r.headRef, committedAt });
+  if (counted.some((run) => run?.status !== 'completed')) return skip('judge-in-flight', r.pr);
+  if (counted.length >= 2) return skip('judge-attempts-spent', r.pr);
+  if (counted.length === 1 && ['success', 'skipped'].includes(counted[0]?.conclusion)) return skip('judge-ran-after-head', r.pr);
   return { pr: r.pr, decision: 'needs-judge', reason: `unjudged=${unjudged.length}` };
 }
 
@@ -137,7 +162,7 @@ export function sweep({ repo, dispatch = false, ghApi = ghApiJson, gh = runGh, l
     log('judge-target: no open Tree draft PRs');
     return result;
   }
-  const judgeRuns = ghApi(`repos/${repo}/actions/workflows/${JUDGE_WORKFLOW}/runs?per_page=20`)?.workflow_runs ?? [];
+  const judgeRuns = ghApi(`repos/${repo}/actions/workflows/${JUDGE_WORKFLOW}/runs?per_page=50`)?.workflow_runs ?? [];
   for (const p of open) {
     let d;
     try {

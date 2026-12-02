@@ -79,7 +79,7 @@ describe('resolve', () => {
 });
 
 describe('sweep', () => {
-  const runsPath = `repos/${REPO}/actions/workflows/social-draft-judge.yml/runs?per_page=20`;
+  const runsPath = `repos/${REPO}/actions/workflows/social-draft-judge.yml/runs?per_page=50`;
   const decide = (routes: Routes, judgeRuns: unknown[] = []) => decidePr({ repo: REPO, pr: '12', ghApi: fakeApi(routes), judgeRuns });
 
   for (const subject of ['social: independent judge scores (PR #12)', 'social: judge rewrite and scores (PR #12)', 'social: tree-auto approval stamp (PR #12)']) {
@@ -94,9 +94,31 @@ describe('sweep', () => {
     const stale = { ...judged, body: 'edited caption' };
     expect(decide(world({ contents: { 'social/queue/a.json': stale } })).decision).toBe('needs-judge');
   });
-  it('skips when a judge run was created after the head commit', () => {
-    expect(decide(world(), [{ created_at: '2026-12-02T10:00:05Z' }])).toMatchObject({ decision: 'skip', reason: 'judge-ran-after-head' });
-    expect(decide(world(), [{ created_at: '2026-12-02T09:59:00Z' }]).decision).toBe('needs-judge');
+  const AFTER = '2026-12-02T10:00:05Z';
+  const dispatchRun = (over: Record<string, unknown> = {}) => ({ event: 'workflow_dispatch', display_title: 'social-draft-judge pr=12', head_branch: 'main', created_at: AFTER, status: 'completed', conclusion: 'success', ...over });
+  const prtRun = (over: Record<string, unknown> = {}) => ({ event: 'pull_request_target', display_title: 'Tree draft', head_branch: 'tree/draft/day-12', created_at: AFTER, status: 'completed', conclusion: 'success', ...over });
+  const runCases: Array<[string, unknown[], string, string?]> = [
+    ['a startup_failure pull_request_target run newer than the head', [prtRun({ conclusion: 'startup_failure' })], 'needs-judge'],
+    ['a dispatch run titled for another PR', [dispatchRun({ display_title: 'social-draft-judge pr=13' })], 'needs-judge'],
+    ['a calibration run', [dispatchRun({ display_title: 'social-draft-judge calibration' })], 'needs-judge'],
+    ['a run for this PR older than the head', [dispatchRun({ created_at: '2026-12-02T09:59:00Z' })], 'needs-judge'],
+    ['an in-flight run for this PR', [dispatchRun({ status: 'in_progress', conclusion: null })], 'skip', 'judge-in-flight'],
+    ['one failed run for this PR (one retry)', [dispatchRun({ conclusion: 'failure' })], 'needs-judge'],
+    ['two runs for this PR', [dispatchRun({ conclusion: 'failure' }), dispatchRun({ conclusion: 'timed_out' })], 'skip', 'judge-attempts-spent'],
+    ['one successful run for this PR', [dispatchRun()], 'skip', 'judge-ran-after-head'],
+    ['a successful pull_request_target run on the head branch', [prtRun()], 'skip', 'judge-ran-after-head'],
+  ];
+  for (const [name, runs, decision, reason] of runCases) {
+    it(`run history: ${name} -> ${reason ?? decision}`, () => {
+      const d = decide(world(), runs);
+      expect(d.decision).toBe(decision);
+      if (reason) expect(d.reason).toBe(reason);
+    });
+  }
+  it('a startup_failure run is dispatched through the real sweep', () => {
+    const routes = sweepWorld([12]);
+    routes[runsPath] = { workflow_runs: [prtRun({ conclusion: 'startup_failure' })] };
+    expect(run(routes, true).calls).toEqual([['workflow', 'run', 'social-draft-judge.yml', '--ref', 'main', '-f', 'pr=12']]);
   });
 
   const sweepWorld = (prs: number[]) => {

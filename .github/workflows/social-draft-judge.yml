@@ -19,10 +19,13 @@
 # commit author in TREE_COMMIT_AUTHORS, and for a dispatch a triggering actor
 # of sffan15-sys or github-actions[bot]. `judge` runs only on its ok and takes
 # the PR number and head ref from it. A draft is judged once with both paths
-# live: the sweep skips a PR whose head is already judged or that has a judge
-# run newer than its head commit, the per-PR concurrency group serialises the
-# two, and a second run finds the first run's judge commit at the head and
-# skips (below).
+# live: the sweep skips a PR whose head is already judged, or that has a judge
+# run for this PR newer than its head commit (a dispatch named
+# "social-draft-judge pr=<N>" by run-name, or a pull_request_target run on its
+# head branch; startup_failure runs do not count) that is still running or
+# succeeded. One failed run gets one retry, never more than two runs per head.
+# The per-PR concurrency group serialises the two paths, and a second run finds
+# the first run's judge commit at the head and skips (below).
 #
 # Either way this file and every script it runs come from main. The PR's queue
 # files are fetched as git objects and read/written as DATA only (regular files
@@ -63,6 +66,8 @@
 # over judge-calibration/social/ (gold must clear every dimension, negatives
 # must fall on their expected one).
 name: social-draft-judge
+# A dispatched judge run is named for its PR (judgeRunTitle in scripts/social/judge-target.mjs) so the sweep can count it.
+run-name: ${{ inputs.pr != '' && format('social-draft-judge pr={0}', inputs.pr) || inputs.calibrate_models != '' && 'social-draft-judge calibration' || github.event.pull_request.title || 'social-draft-judge' }}
 
 on:
   pull_request_target:
