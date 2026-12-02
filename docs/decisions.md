@@ -7,6 +7,47 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — social-tree-approve: a draft the judge has not scored yet is a green no-op, not a red run
+
+**Decision (Claude, reversible):** with `SOCIAL_JUDGE_KEY` set, when no queue file
+in the PR carries a failing `critique.judge` and at least one carries none at
+all, `scripts/social/stamp-tree-auto.mjs` returns a distinct `pending` outcome:
+exit 0, a `::notice::` and run-summary line ("waiting for the judge; the judge
+dispatches approval when the draft clears"), `pending=true` in `GITHUB_OUTPUT`.
+`social-tree-approve.yml` then skips commit, build wait, re-check and merge
+(`if: steps.stamp.outputs.pending != 'true'`). Nothing is stamped or merged.
+All three dispatchers stay: Tree's step 7, the daily `approve-backstop`, and the
+judge's own dispatch.
+
+**Why.** Since the key was set (2026-12-02 ~15:25Z) the judge is enforced, and
+Tree's step-7 dispatch always lands before `social-draft-judge.yml` has
+committed its records: runs 46917206634 (PR #7291) and 46921908486 (PR #7297)
+went red on "critique.judge is missing" minutes before the judge's own dispatch
+(46922464435) stamped and merged #7297. One red run per draft is a false alarm
+for the watchdog and the ops-fixer.
+
+**Unchanged.** A record that is present and bad (unsigned, forged signature,
+stale `bodyHash`, wrong model, any score below 4) is still a refusal, exit 1,
+also when the other half of the pair is merely unscored. Freeze, identities,
+the file allowlist, the 48h `scheduledAt` rule, an existing `approval` and the
+trusted `check-drafts` refuse as before; all but `check-drafts` are checked
+before the judge, so they stay red on an unscored draft too. Without the key
+(rollout) the stamper does not look for a judge record and stamps as before, so
+Tree's own dispatch still approves a draft in that mode. A judge that errors
+fails its own run in `social-draft-judge.yml`; that is where the red belongs.
+
+**Alternatives.** Remove Tree's step-7 dispatch and scope the backstop to
+rollout (rejected: neither can tell whether the key is set without being handed
+the secret, and in rollout they are the approval path); have the early run wait
+for the judge (holds a runner and the per-PR concurrency group the judge's
+dispatch needs); `continue-on-error` on the stamp step (would hide real
+refusals).
+
+**Reversal.** Revert the commit; the early dispatch goes back to failing on the
+missing record.
+
+---
+
 ## 2026-12-02 — News worker: one established-outlet list, mainstream desks added, floor holds logged and re-opened (editorial bar unchanged)
 
 **Decision (Claude, reversible):** (1) The worker's outlet tiers (`OUTLET_TIER_MAP`) now carry every domain the repo already called established (`ESTABLISHED_DOMAINS` is derived from the map, one list): forbes, nbcnews, cbsnews, today, apnews, reuters, usatoday, snopes. (2) Added as established: abcnews.go.com, abcnews.com, bostonglobe.com, boston.com, washingtonpost.com, pollstar.com, cnn.com — mainstream news desks and the touring trade paper that were being treated as unverified. (3) Each tier-floor hold, significance hold and LLM skip now logs one line (reason, story id, tiers, hosts, headline). (4) A story held by the tier floor (extracted, no `current_item` row) is re-extracted once when its sources newly clear the floor (established/official source, or two distinct hosts), only with `NEWS_WRITER_V2=on`.
