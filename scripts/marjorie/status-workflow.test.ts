@@ -16,7 +16,8 @@ describe('marjorie-status.yml', () => {
   it('starts with no permissions and grants each job only what it needs', () => {
     expect(status).toMatch(/\npermissions: \{\}\n/);
     const render = job(status, 'render', 'heal');
-    expect(render).toMatch(/permissions:\n {6}contents: read\n {6}issues: write\n {6}pull-requests: read/);
+    // actions: read lets the pipeline-health verdict list workflow runs for its W1 (workflows start) check.
+    expect(render).toMatch(/permissions:\n {6}actions: read\n {6}contents: read\n {6}issues: write\n {6}pull-requests: read/);
     // Two secrets, each visible to exactly one step: the daily traffic cache and the change ping.
     expect(render.match(/secrets\.[A-Z_]+/g)).toEqual(['secrets.VERCEL_TOKEN', 'secrets.DISCORD_MARJORIE_WEBHOOK_URL']);
     const [traffic, rewrite] = render.split('      - name: ').slice(-2);
