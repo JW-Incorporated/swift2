@@ -156,6 +156,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           } else if (decision.action === 'hold') {
             result.dedupeHeld += 1;
             errors.push(`dedupe gate held story ${story.id}: ${decision.reason}`);
+            logExtractOutcome('held', `same_event_gate:${decision.reason}`, story.id, currentItem.headline, sources);
             continue;
           } else if (decision.action === 'attach_video') {
             result.attachedToVideo += 1;

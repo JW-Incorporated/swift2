@@ -116,15 +116,20 @@ export function VideoPoster({
 }
 
 /**
- * Official music video for a moment, embedded from YouTube. We never re-host
+ * Official video for a moment, embedded from YouTube. We never re-host
  * video; this mounts YouTube's privacy-enhanced player (youtube-nocookie.com).
+ *
+ * The default caption says "Official video", not "Official music video": a
+ * moment's `video` is `{ youtubeId, title }` with no kind, and it carries
+ * interviews, award speeches, live performances and lyric videos as well as
+ * music videos.
  *
  * Perf: the iframe is heavy, so this is a click-to-play facade — until the user
  * opts in we show only `VideoPoster` (a plain <img>, no player JS).
  */
 export function MomentVideo({
   video,
-  caption = `Official music video · ${video.title} · YouTube`,
+  caption = `Official video · ${video.title} · YouTube`,
   playNoun = 'music video',
   className = 'mt-8',
   startPlaying = false,

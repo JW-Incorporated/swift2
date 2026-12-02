@@ -59,7 +59,11 @@ npm run news --workspace @swift2/worker
 - Clustering matches cross-outlet coverage of the same event, not just
   near-identical titles: canonical URL match, cheap-embedding cosine within
   48h, or shared named entity + date
-  (`packages/shared/src/news/cross-outlet-similarity.ts`).
+  (`packages/shared/src/news/cross-outlet-similarity.ts`). Each cycle logs
+  `news-worker: cluster: new_story ...` (closest candidate, cosine, shared
+  entities, hours apart, same date) per item that formed a new story, then one
+  `news-worker: cluster: summary ...`; same-event-gate holds log
+  `held reason=same_event_gate:<reason>`.
 - Google News redirect links are resolved to the real publisher URL at
   ingest and re-tiered from `packages/shared/src/news/outlet-tiers.ts`'s
   domain→tier map (`src/sources/resolve-google-news.ts`); unresolved items
@@ -67,6 +71,14 @@ npm run news --workspace @swift2/worker
   (old ids: embedded protobuf URL; new ids: signed `batchexecute`). Sources are
   re-resolved before extract, and `held-image-pass.ts` retries recent
   `missing_image` holds each cycle; the `cycle complete` log carries `gnews*`/`image*` counters.
+- `src/extract/embed-pass.ts` runs at the end of each cycle (`NEWS_EMBED_PASS`, on
+  unless `off`, `0`, `false`, `disabled` or `no`): a published live item whose story gained a verified official
+  video in the last 24 hours gets it as its embed, and an embed whose video the
+  curated seed now cites is removed. At most 5 attached per cycle; the
+  `cycle complete` log carries `embeds*` counters and each change logs the item
+  id, video id and channel. Both it and the manual `scripts/news/attach-live-video.mjs`
+  (`video_pairs` input of the `correct-current-item` workflow, dry run unless `apply_video`)
+  write through `src/extract/embed-attach.ts`.
 
 - Extract stage (`src/extract/`, PLAN.md Stage 3): Claude Code runs
   `claude-haiku-5-5` through the subscription wrapper with structured output.
