@@ -38,6 +38,12 @@ const nextConfig = {
         destination: `${PHOTO_MEDIA_BASE_URL}/social/library/photos/:path*`,
         permanent: false,
       },
+      // The social video library (issue #7318) is stored and served the same way.
+      {
+        source: '/social/library/video/:path*',
+        destination: `${PHOTO_MEDIA_BASE_URL}/social/library/video/:path*`,
+        permanent: false,
+      },
     ];
   },
 

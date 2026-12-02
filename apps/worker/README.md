@@ -93,6 +93,9 @@ npm run news --workspace @swift2/worker
   id, video id and channel. Both it and the manual `scripts/news/attach-live-video.mjs`
   (`video_pairs` input of the `correct-current-item` workflow, dry run unless `apply_video`)
   write through `src/extract/embed-attach.ts`.
+- The manual `scripts/news/correct-live-batch.mjs` (`batch` input of the same workflow, dry run
+  unless `apply_batch`) applies a reviewed batch of corrections to live items; its merge calls
+  `markDuplicateMerged`, `unionSources` and `bestSourceTier` from `src/extract/write-knowledge.ts`.
 - Fresh-draft checks (`NEWS_WRITER_DRAFT_CHECKS`, on unless `off`, `0`,
   `false`, `disabled` or `no`; read by `src/extract/compose-post.ts`, not set
   in the workflow; the hourly live cycle only: `composeForStory` and
