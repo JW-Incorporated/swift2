@@ -324,6 +324,7 @@ jobs:
         if: steps.freeze.outputs.frozen != 'true'
         env:
           SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
+          SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
           SOCIAL_POSTER_REPORT: ${{ runner.temp }}/social-poster-report.md
           SOCIAL_POSTER_NOTIFY: ${{ runner.temp }}/social-poster-notify.json
           X_API_KEY: ${{ secrets.X_API_KEY }}

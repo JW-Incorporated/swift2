@@ -120,6 +120,7 @@ jobs:
           ref: ${{ inputs.code_ref || github.ref_name }}
       - uses: ./.github/actions/setup-repo
         with:
+          ref: ${{ inputs.code_ref || github.ref_name }}
           npm-ci: 'true'
 
       - name: Install Claude Code

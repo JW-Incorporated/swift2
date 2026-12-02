@@ -3,7 +3,7 @@
 // through the worker's claude -p wrapper with an in-memory usage store, over
 // three fixture sets in apps/worker/src/extract/__fixtures__/judge-calibration/:
 //   gold.jsonl       5 hand-written drafts (two carry a fan-voice line) that must pass, 3 repeated runs
-//   negatives.jsonl  8 gold copies with one defect each (one with a headline that contradicts the facts); must fail ON the expected dimension
+//   negatives.jsonl  11 gold copies with one defect each (one with a headline that contradicts the facts, three with a teaser lead); must fail ON the expected dimension
 //   legacy.jsonl     the old pre-engine copy (no refs); at least 26/31 (scaled to the row count)
 //                    must fail. Judged without the deterministic gate and without a citations
 //                    block; this is for calibration only.
