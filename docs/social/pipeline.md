@@ -61,8 +61,23 @@ App on `@longlivetscom` with Read+Write permissions → repo secrets
 and a Meta Graph API long-lived token + the linked IG account's numeric ID →
 repo secrets `IG_ACCESS_TOKEN`, `IG_BUSINESS_ACCOUNT_ID`. X posts can carry
 images too (as of 2026-08-11, WS1+WS5 — up to 4, uploaded via the v1.1 media
-endpoint in `scripts/social/lib/platforms.mjs`); video is still not
-implemented on either platform.
+endpoint in `scripts/social/lib/platforms.mjs`).
+
+**Video (owner decision 2026-12-02, `docs/decisions.md`, issue #7318): allowed
+on Instagram and X, not built yet.** The rules: only our own silent render of
+the live site, never downloaded or re-uploaded official or broadcast footage
+and never music; a video is a library asset
+(`apps/web/public/social/library/video/<id>.mp4` plus its poster `<id>.jpg`,
+indexed in `social/library/videos.json`) that a draft references by `videoId`;
+the poster posts as a photo if the video cannot; the judge, the signed stamp,
+the caps (1 per run, 1 per platform per day, 48h staleness) and `SOCIAL_FREEZE`
+apply unchanged; `SOCIAL_VIDEO_ENABLED` is the kill switch. What exists today
+is slice 1 only: the `video` media kind, the empty index and the gates
+(`scripts/social/lib/video-item.mjs`, `lib/video-library.mjs`). The index is
+empty and `social/strategy-params.json` does not list the kind, so
+`check-drafts.mjs` and `validate-queue.mjs` refuse every video draft. Nothing
+renders, offers or posts a video until slices 2–4 land (renderer; the poster's
+Reels and X upload paths; the offer in Tree's daily inputs).
 
 **Facebook Page cross-posting (2026-07-17):** every Instagram post also
 posts to the linked Facebook Page's own feed as a genuinely separate post —

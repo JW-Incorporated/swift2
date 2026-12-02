@@ -23,6 +23,63 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — Video posts on Instagram and X are allowed (reverses "no Reels/video"); v1 rules, built in four slices
+
+**Decision (Joey, in chat, 2026-12-02).** "Video on IG and X is fine." Video
+becomes a social media kind next to photo, card and screenshot. Issue #7318;
+the spec is its first comment.
+
+**What it reverses.** `docs/social/guardrails.md` row 5, "no Reels/video (not
+automatable)", and `docs/social/pipeline.md`, "video is still not implemented
+on either platform". Both are reworded in the same change, with
+`docs/agents/tree.md` (out-of-scope list and invariant 5).
+
+**v1 rules.**
+
+- **Own render only.** A video is a 5 to 20 second vertical screen capture of
+  the live site that we render ourselves. No downloaded or re-uploaded official
+  or broadcast footage. Silent: no audio track, no music. An embedded YouTube
+  player is never played during capture.
+- **A library asset, referenced by id.** The renderer lands
+  `apps/web/public/social/library/video/<id>.mp4`, its poster `<id>.jpg` and an
+  entry in `social/library/videos.json` on `main` through its own PR with normal
+  CI. A draft only names the entry (`mediaKind: "video"`, `videoId`), so a draft
+  PR still holds nothing but queue JSON and the approval gate's file allowlist
+  and 1.5MB cap do not change.
+- **Bounds (hard gate).** mp4, H.264, yuv420p, 30 fps, 720x1280 or 1080x1920,
+  5 to 20 seconds, at most 8MB: one constant, `VIDEO_BOUNDS` in
+  `scripts/social/lib/video-library.mjs`.
+- **Poster-still fallback.** Every video carries a poster still. If the video
+  cannot be published, the poster posts as a photo with the same caption, so a
+  video problem never costs the day's post. The poster passes every existing
+  image rule.
+- **Every existing rail is unchanged.** The judge, the signed approval stamp,
+  1 per run, 1 per platform per day, 48h staleness, `SOCIAL_FREEZE`, and the
+  pairing rule: a video goes to both platforms like any other post. A library
+  video posts once.
+- **Kill switch.** Repo variable `SOCIAL_VIDEO_ENABLED` (allowlisted in
+  `scripts/ops/set-switch.mjs`). Anything but `true` means no video is offered
+  to Tree and any queued video item posts its poster.
+
+**Cost.** No LLM call anywhere in the video path; the renderer is Playwright
+plus ffmpeg on a schedule, never in a user-request path.
+
+**Build order (one PR each).** (1) This entry, the docs, the `video` media
+kind, the empty index, the gates and the switch's allowlist entry. Nothing can
+offer or post a video after it: the index is empty, an id that is not in it is
+refused by `check-drafts.mjs` and `validate-queue.mjs`, and
+`social/strategy-params.json` does not list the kind. (2) Renderer and first
+videos. (3) Poster paths: Instagram Reels container, X chunked upload, poster
+fallback, approval brief. (4) Offer, blend and Tree's prompt, then the switch
+goes on.
+
+**Settled while building slice 1 (Claude, reversible).** The index records the
+poster's own size (`posterWidth`, `posterHeight`) and requires it to sit in
+Instagram's 0.8 to 1.91 image window: a raw 9:16 frame could not post as the
+fallback photo, so the renderer must crop the poster (1080x1350 fits). Codec,
+pixel format and frame rate are not recorded in the index, so only the
+renderer's ffprobe step can check them; it reads the same `VIDEO_BOUNDS`.
+
 ## 2026-12-02 — social-tree-approve: a draft the judge has not scored yet is a green no-op, not a red run
 
 **Decision (Claude, reversible):** with `SOCIAL_JUDGE_KEY` set, when no queue file
