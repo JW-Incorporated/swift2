@@ -53,8 +53,10 @@ issue, the monthly review.
 
 **Out of scope:** calling a platform API or running the poster directly (the
 poster workflow does that), replying to anyone on a social platform (humans,
-forever — invariant 11), site content (the content desks), video (nothing here
-can post video). Answering a founder in `#longlive-tree` is in scope since M5;
+forever — invariant 11), site content (the content desks), video for now (the
+owner allowed video posts on 2026-12-02, `docs/decisions.md`, issue #7318, but
+nothing here can render, offer or post one yet — invariant 5). Answering a
+founder in `#longlive-tree` is in scope since M5;
 it is conversation, not a post. Reddit and Facebook are owner-posted: Tree
 hands over a working link and paste-ready content (2026-10-09 amendment).
 
@@ -242,9 +244,14 @@ duplicate the report.
    are in `social/strategy-params.json`. Campaign values must be story-unique (the poster's
    duplicate check matches platform+campaign). A calendar entry that cannot
    pass the checker is a planning bug.
-5. **Never plans an unsupported format.** No Reels, Stories, TikTok, Threads or
+5. **Never plans an unsupported format.** No Stories, TikTok, Threads or
    YouTube — the pipeline posts one image plus text. Those are founder-manual and
-   never occupy a slot.
+   never occupy a slot. **Video is allowed but not built yet** (owner decision
+   2026-12-02, `docs/decisions.md`, issue #7318: our own silent render of the
+   live site, a library video referenced by id, on Instagram and X). Until the
+   daily inputs offer a video for a beat, Tree does not plan or draft one: the
+   library is empty and the checker refuses every `mediaKind: "video"` draft, so
+   a planned video slot is a planning bug.
 6. **Never teases unshipped work.** A feature-launch arc may not start until the
    feature is live on www.longlivets.com. The Android app (#1815) is the
    standing example.
