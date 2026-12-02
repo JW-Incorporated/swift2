@@ -207,13 +207,10 @@ export function storySourceOutletDomain(candidate: StorySourceCandidate): string
   return key.startsWith('host:') ? key.slice(5) : undefined;
 }
 
-/**
- * What counting may see. A publisher site known only from the outlet's name, or beside a link that
- * is still a Google News redirect, names and folds stored rows but never corroborates.
- */
+/** A publisher site carried only as a label names and folds stored rows but never corroborates. */
 function countedIdentity(candidate: StorySourceCandidate): StorySourceCandidate {
-  const unresolved = normalizedHost(candidate.articleUrl) === 'news.google.com';
-  return { ...candidate, labelUrl: null, publisherUrl: unresolved ? null : candidate.publisherUrl };
+  if (candidate.labelUrl == null) return candidate;
+  return { ...candidate, labelUrl: null };
 }
 
 export function independentStorySources(

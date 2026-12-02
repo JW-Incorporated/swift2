@@ -127,7 +127,7 @@ export async function healStorySources(db, { apply, log }) {
   const stale = [
     ...await all(() => db.from('news_story_source').select(SOURCE_COLUMNS).eq('outlet_name', 'unknown')),
     ...await all(() => db.from('news_story_source').select(SOURCE_COLUMNS).ilike('outlet_name', 'google news%')),
-  ];
+  ].filter((row) => isPlaceholderOutletName(row.outlet_name));
   const storyIds = [...new Set(stale.map((row) => row.story_id))];
   const siblings = await byChunks(storyIds, (chunk) => db.from('news_story_source').select(SOURCE_COLUMNS).in('story_id', chunk));
   const rawIds = [...new Set(stale.flatMap((row) => (row.raw_item_id ? [row.raw_item_id] : [])))];

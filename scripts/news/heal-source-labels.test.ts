@@ -214,6 +214,21 @@ describe('healStorySources', () => {
     ]);
   });
 
+  it('leaves a real outlet beginning with Google News untouched and does not log a rename', async () => {
+    const data = {
+      news_story_source: [row('s5', 'story-5', 'Google News Initiative', 'raw-5')],
+      news_raw_item: [raw('5', { publisher: 'Billboard', publisher_url: 'https://billboard.com' })],
+    };
+    const { db, writes } = fakeDb(data);
+    const { lines, log } = collect();
+    expect(await healStorySources(db, { apply: true, log })).toEqual({
+      renamed: 0, unresolved: 0, kept: 0, skipped: 0,
+    });
+    expect(writes).toEqual([]);
+    expect(data.news_story_source[0]?.outlet_name).toBe('Google News Initiative');
+    expect(lines).toEqual([]);
+  });
+
   it('skips a row the pipeline renamed after it was read', async () => {
     const data = tables();
     const { db, writes } = fakeDb(data, (table, nth) => {

@@ -8,7 +8,7 @@ import {
   type RawItemRow,
   type StorySourceStore,
 } from './story-source-store';
-import { storySourceConflictKey } from './story-sources';
+import { storySourceConflictKey, storyVerification } from './story-sources';
 
 const STORY = 'story-1';
 const FEED_NAME = 'Google News — "Taylor Swift" search';
@@ -84,7 +84,18 @@ describe('candidateFromRaw publisher', () => {
 
   it('prefers the stored <source> name and url over the title', () => {
     const candidate = candidateFromRaw(STORY, raw('a', { publisher: ' TV Insider ', publisher_url: 'https://www.tvinsider.com' }));
-    expect(candidate).toMatchObject({ outletName: 'TV Insider', publisherUrl: 'https://www.tvinsider.com', labelUrl: 'https://www.tvinsider.com' });
+    expect(candidate).toMatchObject({ outletName: 'TV Insider', publisherUrl: null, labelUrl: 'https://www.tvinsider.com' });
+  });
+
+  it('passes a publisher url through for a real article and counts it exactly as main does', () => {
+    const candidate = candidateFromRaw(STORY, raw('a', {
+      url: 'https://www.tvinsider.com/2026/12/taylor-swift-story',
+      publisher: 'TV Insider',
+      publisher_url: 'https://www.tvinsider.com',
+      resolved_tier: 'established',
+    }));
+    expect(candidate).toMatchObject({ publisherUrl: 'https://www.tvinsider.com', labelUrl: 'https://www.tvinsider.com' });
+    expect(storyVerification([candidate])).toEqual({ status: 'single_source', sourceCount: 1 });
   });
 
   it('maps a stored name with no url through the outlet list, for the label only', () => {
@@ -111,6 +122,22 @@ describe('naming an unresolved Google News publisher changes nothing downstream'
     publisher: 'Variety',
     publisher_url: 'https://variety.com',
     resolved_tier: 'established',
+  });
+
+  it('marks feed publisher urls as labels at the raw-item boundary', () => {
+    const candidates = [candidateFromRaw(STORY, people), candidateFromRaw(STORY, tvInsider)];
+    expect(candidates.map(({ publisherUrl, labelUrl }) => ({ publisherUrl, labelUrl }))).toEqual([
+      { publisherUrl: null, labelUrl: 'https://people.com' },
+      { publisherUrl: null, labelUrl: 'https://www.tvinsider.com' },
+    ]);
+    expect(storyVerification(candidates)).toEqual({ status: 'single_source', sourceCount: 0 });
+  });
+
+  it('counts one resolved established source beside one feed-labelled redirect', () => {
+    expect(storyVerification([
+      candidateFromRaw(STORY, resolvedVariety),
+      candidateFromRaw(STORY, people),
+    ])).toEqual({ status: 'single_source', sourceCount: 1 });
   });
 
   it('keeps the tier and the worth floor of the unresolved links', async () => {

@@ -9,6 +9,7 @@ import {
   type StorySourceRow,
 } from './story-sources';
 import { reopenNewlyWorthy, supabaseReopenUnpublished } from './story-source-reopen';
+import { normalizedOutletHost } from './story-source-identity';
 import { readPublisher } from '../sources/rss';
 import { writerMode } from '../extract/v2-stage';
 
@@ -92,6 +93,7 @@ export function candidateFromRaw(storyId: string, raw: RawItemRow): StorySourceC
     { _: raw.publisher ?? undefined, url: raw.publisher_url ?? undefined },
     raw.news_source.source_type === 'google_news' ? raw.title : undefined,
   );
+  const unresolvedGoogle = normalizedOutletHost(raw.url) === 'news.google.com';
   return {
     storyId,
     rawItemId: raw.id,
@@ -101,7 +103,7 @@ export function candidateFromRaw(storyId: string, raw: RawItemRow): StorySourceC
     author: raw.author,
     sourceType: raw.news_source.source_type,
     outletName: publisher || raw.news_source.name,
-    publisherUrl: raw.publisher_url,
+    publisherUrl: unresolvedGoogle ? null : raw.publisher_url,
     labelUrl: publisherUrl ?? null,
     articleUrl: raw.url,
     url: raw.url,
