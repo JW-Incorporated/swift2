@@ -161,6 +161,7 @@ read once on mount (`deepLink.ts`) and never written back.
 | `lib/longlive/lenses.ts` | **2473 lines.** THREADS (6 narrative galleries), EGG_NODES, CLUE_PAIRS, motifs |
 | `lib/longlive/progress.ts` | The SSR-safe localStorage pattern — copy this for any persisted UI state |
 | `lib/longlive/useBackDismiss.ts` | Module-level LIFO overlay stack; catches the OS back gesture |
+| `packages/ui/src/reader/lib/deep-link-url.ts` | `stripDeepLinkParams` (address-bar cleanup shared by the store's `?item=` read and the live-item deep link) + `liveItemForDeepLink` |
 | `components/longlive/EraStream.tsx` | Scrolls all eras; its scroll listener sets the active era. Also hosts `LandingMasthead` and the mount/jump scroll-correction loop (front door is the current era, top of stream) |
 | `lib/longlive/era-jump-landing.ts` | Pure: `jumpLandingScrollTop` (lands a jump target below the sticky chrome) and `shouldRunEraJump` (gates EraStream's mount-time jump so a fresh `/` load doesn't jump past the masthead) |
 | `lib/longlive/chrome-offset.ts` | `measureChromeHeight()` — the one place that measures live TopBar + FilterBar height; every jump/scroll/scrubber offset goes through it instead of a hardcoded constant |
