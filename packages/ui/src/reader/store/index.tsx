@@ -16,6 +16,7 @@ import { useHost } from '../../host/context';
 import { THREADS } from '@swift2/experience';
 import { resolveTrackKey } from '@swift2/experience';
 import { createLocalStorageAdapter } from '../lib/local-storage-adapter';
+import { stripDeepLinkParams } from '../lib/deep-link-url';
 import {
   emptyProgress,
   readStoredProgress,
@@ -356,21 +357,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     // Next's __NA / internals-tree markers — carrying them takes Next's bypass
     // branch and desyncs the router; Next re-adds them from the current entry.
     const timer = setTimeout(() => {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        for (const key of ['item', 'song', 'guide', 'theories', 'lens', 'mode', 'era']) params.delete(key);
-        const rest = params.toString();
-        const ours = { ...(window.history.state as Record<string, unknown> | null) };
-        delete ours.__NA;
-        delete ours.__PRIVATE_NEXTJS_INTERNALS_TREE;
-        window.history.replaceState(
-          window.history.state === null ? null : ours,
-          '',
-          window.location.pathname + (rest ? `?${rest}` : '') + window.location.hash,
-        );
-      } catch {
-        // Address-bar cleanup is best-effort.
-      }
+      stripDeepLinkParams();
       open();
     }, 0);
     return () => clearTimeout(timer);

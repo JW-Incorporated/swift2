@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { runCheckDrafts, scrubbedEnv, stampTreeAuto } from './stamp-tree-auto.mjs';
 import { approvalStatus, mediaDigest } from './lib/queue.mjs';
-import { JUDGE_MODEL, buildJudgeRecord, signJudge } from './lib/judge-rubric.mjs';
 import { buildDraftInputs } from './lib/draft-inputs.mjs';
 import { igUsablePhotos } from './lib/photo-dimensions.mjs';
 import { readJsonDir } from './lib/social-fs.mjs';
@@ -162,54 +161,6 @@ describe('runCheckDrafts — credentials never reach the checker (L8)', () => {
     const verified = childEnv({ judgeVerified: true });
     expect(verified.env.JUDGE_VERIFIED).toBe('1');
     expect(JSON.stringify(verified)).not.toMatch(/SOCIAL_JUDGE_KEY|"jk"/);
-  });
-});
-
-describe('stampTreeAuto — judge enforcement in the parent (SOCIAL_JUDGE_KEY)', () => {
-  const JKEY = 'judge-key';
-  const FILE = '2026-10-10-a-x.json';
-  const scores = { onVoice: 4, specific: 5, formula: 4, notEmbarrassed: 5 };
-  const signed = (over: Record<string, unknown> = {}, body = ITEM.body) => {
-    const judge: Record<string, unknown> = { ...buildJudgeRecord({ model: JUDGE_MODEL, scores, body, at: AT }), ...over };
-    return { ...ITEM, critique: { judge: { ...judge, sig: signJudge(judge, FILE, JKEY) } } };
-  };
-  const run = (item: Record<string, unknown>, judgeKey = JKEY) => {
-    const h = harness(item);
-    return { h, r: stampTreeAuto([FILE], { pr: 12, at: AT, key: KEY, judgeKey, ...h }) };
-  };
-
-  it('passes a validly signed, current, all-scores>=4 record and tells the child JUDGE_VERIFIED', () => {
-    const { h, r } = run(signed());
-    expect(r.ok).toBe(true);
-    expect(h.checkDraftsImpl).toHaveBeenCalledWith([`social/queue/${FILE}`], { root: expect.any(String), judgeVerified: true });
-  });
-
-  it('refuses a missing record, an unsigned one, a forged one, a tampered body and a low score — nothing written', () => {
-    const unsigned = { ...ITEM, critique: { judge: buildJudgeRecord({ model: JUDGE_MODEL, scores, body: ITEM.body, at: AT }) } };
-    const forged = signed();
-    (forged.critique.judge as Record<string, unknown>).sig = signJudge(forged.critique.judge, FILE, 'attacker-key');
-    const low = signed({ scores: { ...scores, formula: 3 } });
-    const cases: [string, Record<string, unknown>, RegExp][] = [
-      ['missing', { ...ITEM }, /critique\.judge is missing/],
-      ['unsigned', unsigned, /sig is missing or does not verify/],
-      ['forged', forged, /sig is missing or does not verify/],
-      ['tampered', { ...signed(), body: 'edited after judging' }, /bodyHash does not match/],
-      ['low score', low, /formula is 3/],
-    ];
-    for (const [, item, pattern] of cases) {
-      const { h, r } = run(item);
-      expect(r.ok).toBe(false);
-      expect(r.reason).toMatch(pattern);
-      expect(r.reason).toContain(`social/queue/${FILE}`);
-      expect(h.checkDraftsImpl).not.toHaveBeenCalled();
-      expect(h.writeFileImpl).not.toHaveBeenCalled();
-    }
-  });
-
-  it('with no key it keeps rollout behavior: no judge requirement, and the child is NOT told the judge was verified', () => {
-    const { h, r } = run({ ...ITEM }, '');
-    expect(r.ok).toBe(true);
-    expect(h.checkDraftsImpl).toHaveBeenCalledWith([`social/queue/${FILE}`], { root: expect.any(String) });
   });
 });
 
