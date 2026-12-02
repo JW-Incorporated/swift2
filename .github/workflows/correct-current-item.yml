@@ -1,0 +1,60 @@
+# Manual-only headline correction for one live current_item (docs/decisions.md
+# 2026-12-02). Main only. plan is a dry run that prints old and new headline;
+# apply snapshots the old copy (reason manual_correction), updates the headline
+# and mirrors the knowledge_doc title. Undo: restore-copy-snapshot.mjs.
+name: correct-current-item
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'current_item id (uuid) to correct'
+        required: true
+        type: string
+      headline:
+        description: 'The corrected headline (max 140 characters, public text only)'
+        required: true
+        type: string
+      mode:
+        description: 'plan prints the change; apply writes it'
+        required: true
+        default: plan
+        type: choice
+        options:
+          - plan
+          - apply
+
+permissions:
+  contents: read
+
+concurrency:
+  group: correct-current-item
+  cancel-in-progress: false
+
+jobs:
+  correct:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-repo
+        with:
+          npm-ci: 'true'
+
+      - name: Plan or apply headline correction
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ITEM_ID: ${{ inputs.id }}
+          NEW_HEADLINE: ${{ inputs.headline }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = "apply" ]; then
+            npx --no-install tsx scripts/news/correct-current-item.mjs --id "$ITEM_ID" --headline "$NEW_HEADLINE" --apply
+          else
+            npx --no-install tsx scripts/news/correct-current-item.mjs --id "$ITEM_ID" --headline "$NEW_HEADLINE"
+          fi
