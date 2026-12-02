@@ -31,6 +31,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildLedger, fingerprintMedia, readLedger, readRecords } from './lib/image-ledger.mjs';
 import { checkImageReuse } from './lib/image-reuse.mjs';
 import { isDue, isValidScheduledAt } from './lib/queue.mjs';
+import { asImageItem } from './lib/video-library.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -61,7 +62,8 @@ export async function guardImageReuse({ root = ROOT, now = new Date(), fetchImpl
 
   const due = queue.filter(({ file, data }) => !postedFiles.has(file) && isValidScheduledAt(data) && isDue(data, now));
   for (const { file, data } of due) {
-    const { findings, unreadable } = await checkImageReuse(file, data, { ledger, queue: [], fingerprintOf, library, now });
+    // A video item (#7318) is checked by its poster still: the picture it shows, and what posts if the video cannot.
+    const { findings, unreadable } = await checkImageReuse(file, asImageItem(data), { ledger, queue: [], fingerprintOf, library, now });
     if (findings.length || unreadable.length) offenders.add(file);
     for (const f of findings) problems.push(`${file}: ${f}`);
     for (const m of unreadable) problems.push(`${file}: media "${m}" could not be fetched or decoded — refusing to post an image that cannot be checked (fail closed).`);

@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fingerprintEngineMissing, fingerprintImage, fingerprintsMatch, isFingerprint } from './image-fingerprint.mjs';
 import { isLfsPointerBuffer, parseLfsPointer } from './lfs-pointer.mjs';
 import { mediaUrlFor } from './queue.mjs';
+import { imageMediaOf } from './video-library.mjs';
 
 export const LEDGER_RELATIVE = 'social/posted-images.json';
 export const LEDGER_VERSION = 1;
@@ -169,7 +170,8 @@ export async function buildLedger(posted, existing, fingerprintOf) {
   const unresolved = [];
   const sorted = [...posted].sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
   for (const { file, data } of sorted) {
-    for (const mediaPath of [...new Set(data?.media ?? [])].sort()) {
+    // A posted video (#7318) is in the ledger as its poster still, never as the .mp4.
+    for (const mediaPath of [...new Set(imageMediaOf(data))].sort()) {
       const prior = known.get(`${file}|${mediaPath}`);
       const fp = prior && isFingerprint(prior) ? prior : await fingerprintOf(mediaPath);
       if (!fp) {
