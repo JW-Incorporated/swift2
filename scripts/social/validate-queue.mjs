@@ -26,9 +26,11 @@ import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { parseLessons } from './lib/lessons.mjs';
 import { validatePhotoEntry } from './lib/photo-library.mjs';
 import { readLedger, validateLedgerEntries } from './lib/image-ledger.mjs';
+import { VIDEO_LIBRARY_RELATIVE, loadVideoLibrary, validateVideoBinding, validateVideoLibrary } from './lib/video-library.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const photoLibrary = JSON.parse(await readFile(path.join(ROOT, 'social', 'photo-library.json'), 'utf8')).photos;
+const videoLibrary = loadVideoLibrary(ROOT);
 
 /** 1.5 MB cap on library photos, enforced from the recorded `bytes` because the
  * auto-merge-content.yml Contents-API size check sees only the ~131-byte LFS
@@ -105,7 +107,7 @@ export async function validateDir(dir, activeLessonIds = []) {
       failures.push({ file, findings: [`unparseable JSON: ${err.message ?? err}`] });
       continue;
     }
-    const findings = [...validateQueueItem(data, { activeLessonIds }), ...validatePhotoInventoryBinding(data, photoLibrary)];
+    const findings = [...validateQueueItem(data, { activeLessonIds }), ...validatePhotoInventoryBinding(data, photoLibrary), ...validateVideoBinding(data, videoLibrary)];
     if (findings.length) failures.push({ file, findings });
     // docs/social/RULINGS-SOCIAL.md A6 ("validate-queue prints unstamped drafts as
     // warnings") — every draft legitimately arrives with no `approval` at
@@ -183,6 +185,13 @@ async function main() {
     console.error('\nFAIL social/photo-library.json');
     for (const finding of libraryFindings) console.error(`  - ${finding}`);
     console.error(`\nvalidate-queue: ${libraryFindings.length} photo-library finding(s) — see above.`);
+    process.exit(1);
+  }
+
+  const videoFindings = validateVideoLibrary(videoLibrary);
+  if (videoFindings.length) {
+    console.error(`\nFAIL ${VIDEO_LIBRARY_RELATIVE}`);
+    for (const finding of videoFindings) console.error(`  - ${finding}`);
     process.exit(1);
   }
 
