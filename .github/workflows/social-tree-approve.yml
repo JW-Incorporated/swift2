@@ -25,6 +25,10 @@
 #     draft actually references (and a card's own sidecar .json);
 #   - the stamp is minted only after the trusted check-drafts passes (with the
 #     credentials scrubbed from its env), and signs a digest of the media bytes;
+#   - with SOCIAL_JUDGE_KEY set, a draft the independent judge has not scored
+#     yet is a green no-op ("waiting for the judge"): nothing is stamped or
+#     merged, and social-draft-judge.yml dispatches this workflow again once
+#     the draft clears. A record that is present and fails still fails the run;
 #   - the stamp commit may change nothing but the stamped queue files, and the
 #     whole gate is re-run on the stamp commit (fresh merge base, fresh authors)
 #     immediately before the merge, which pins --match-head-commit;
@@ -150,7 +154,10 @@ jobs:
             git show "$HEAD_SHA:$f" > "$f"
           done < <(cat "$RUNNER_TEMP/gate/queue-files.txt" "$RUNNER_TEMP/gate/media-files.txt")
 
+      # `pending=true` (stamp-tree-auto.mjs, judge enforced and not yet scored) ends the
+      # run here as a green no-op: every later step is skipped, nothing is written.
       - name: Mint the tree-auto stamp (main's check-drafts first, credentials scrubbed; writes nothing if it fails)
+        id: stamp
         env:
           SOCIAL_APPROVAL_KEY: ${{ secrets.SOCIAL_APPROVAL_KEY }}
           SOCIAL_JUDGE_KEY: ${{ secrets.SOCIAL_JUDGE_KEY }}
@@ -164,6 +171,7 @@ jobs:
       # the head must be exactly the stamped queue files.
       - name: Commit the stamp to the PR branch
         id: commit
+        if: steps.stamp.outputs.pending != 'true'
         env:
           HEAD_REF: ${{ steps.pin.outputs.head_ref }}
           HEAD_SHA: ${{ steps.pin.outputs.head_sha }}
@@ -189,6 +197,7 @@ jobs:
       # Pushes made with the real-user PAT start CI (a GITHUB_TOKEN push would
       # not); wait for the required `build` check to appear, then to pass.
       - name: Wait for the required build check
+        if: steps.stamp.outputs.pending != 'true'
         env:
           STAMP_SHA: ${{ steps.commit.outputs.stamp_sha }}
         run: |
@@ -206,6 +215,7 @@ jobs:
       # re-run the whole gate on the stamp commit with a fresh merge base.
       - name: Re-check the PR and base immediately before merging
         id: recheck
+        if: steps.stamp.outputs.pending != 'true'
         env:
           STAMP_SHA: ${{ steps.commit.outputs.stamp_sha }}
         run: |
@@ -222,6 +232,7 @@ jobs:
 
       - name: Squash-merge (pinned to the stamp commit)
         id: merge
+        if: steps.stamp.outputs.pending != 'true'
         env:
           STAMP_SHA: ${{ steps.commit.outputs.stamp_sha }}
         run: |

@@ -13,10 +13,17 @@
 // the campaign-pair rule sees both halves) passes. If the gate fails — or
 // cannot run — nothing is written.
 //
+// With SOCIAL_JUDGE_KEY set, a draft the independent judge has not scored yet
+// is neither stamped nor refused: the CLI exits 0 with `pending=true` in
+// GITHUB_OUTPUT (the workflow then skips every later step) because
+// social-draft-judge.yml dispatches approval itself once the draft clears
+// (docs/decisions.md 2026-12-02). Every other outcome that is not a stamp
+// exits 1.
+//
 // Usage: SOCIAL_APPROVAL_KEY=… node scripts/social/stamp-tree-auto.mjs \
 //          --pr <number> [--message <audit text>] <social/queue/file.json …>
 import { spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkJudge } from './lib/judge-rubric.mjs';
@@ -28,6 +35,7 @@ const SAFE_QUEUE_FILE_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*\.json$/;
 
 const MAX_SCHEDULE_AHEAD_MS = 48 * 60 * 60 * 1000;
 const SECRETISH_ENV = /KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|^GH_|^GITHUB_PAT|PAT$/i;
+export const PENDING_JUDGE_REASON = 'waiting for the judge; the judge dispatches approval when the draft clears';
 
 /** process.env minus every credential-looking variable: check-drafts runs checkers over PR-provided data and
  * must never see the signing key or the PAT. Keeps what node/git need (PATH, HOME, RUNNER_*, ...). */
@@ -55,7 +63,8 @@ export function runCheckDrafts(relPaths, { root = ROOT, spawnImpl = spawnSync, e
  * @param {string[]} files - social/queue/*.json paths (basename is what counts).
  * @param {{ pr: number, at: string, message: string, key: string, judgeKey?: string, root?: string,
  *   checkDraftsImpl?: Function, readFileImpl?: Function, writeFileImpl?: Function }} opts
- * @returns {{ ok: boolean, reason?: string, stamped: string[] }}
+ * @returns {{ ok: boolean, pending?: boolean, reason?: string, stamped: string[] }} `pending` (never with `ok`) =
+ *   judge enforced and no file carries a failing record, but at least one has not been scored yet.
  */
 export function stampTreeAuto(
   files,
@@ -102,9 +111,19 @@ export function stampTreeAuto(
 
   // Enforced HERE, in the parent, because the child's env is scrubbed of SOCIAL_JUDGE_KEY.
   if (judgeKey) {
-    const failures = relPaths.flatMap((relPath, i) =>
-      checkJudge(items[i], { required: true, key: judgeKey, file: path.posix.basename(relPath) }).map((finding) => `${relPath}: ${finding}`),
-    );
+    const checked = relPaths.map((relPath, i) => ({
+      relPath,
+      unjudged: items[i].critique?.judge === undefined || items[i].critique?.judge === null,
+      findings: checkJudge(items[i], { required: true, key: judgeKey, file: path.posix.basename(relPath) }),
+    }));
+    // Not scored yet is a wait, not a refusal: a dispatch that arrives before social-draft-judge.yml has
+    // committed its records (Tree's own, or the daily backstop) stamps nothing and ends cleanly. Any record
+    // that IS present and fails (unsigned, forged, stale body, low score) keeps the whole run a refusal.
+    const unjudged = checked.filter((c) => c.unjudged).map((c) => c.relPath);
+    if (unjudged.length > 0 && checked.every((c) => c.unjudged || c.findings.length === 0)) {
+      return { ok: false, pending: true, reason: `${PENDING_JUDGE_REASON} (no critique.judge yet on ${unjudged.join(', ')}); nothing stamped`, stamped: [] };
+    }
+    const failures = checked.flatMap((c) => c.findings.map((finding) => `${c.relPath}: ${finding}`));
     if (failures.length > 0) return refuse(`the independent judge requirement failed:\n${failures.join('\n')}`);
   }
 
@@ -138,6 +157,13 @@ export function stampTreeAuto(
   return { ok: true, stamped };
 }
 
+/** The clean no-op: a notice, a run-summary line and `pending=true` for the workflow's later steps. Exit code stays 0. */
+export function reportPending(reason, { env = process.env, appendImpl = appendFileSync, log = console.log } = {}) {
+  log(`::notice::stamp-tree-auto: ${reason}`);
+  if (env.GITHUB_STEP_SUMMARY) appendImpl(env.GITHUB_STEP_SUMMARY, `social-tree-approve: ${reason}\n`);
+  if (env.GITHUB_OUTPUT) appendImpl(env.GITHUB_OUTPUT, 'pending=true\n');
+}
+
 function parseArgs(argv) {
   const out = { files: [] };
   for (let i = 0; i < argv.length; i += 1) {
@@ -148,16 +174,22 @@ function parseArgs(argv) {
   return out;
 }
 
-function main() {
-  const { pr, message, files } = parseArgs(process.argv.slice(2));
-  const judgeKey = process.env.SOCIAL_JUDGE_KEY ?? '';
-  if (!judgeKey) console.warn('::warning::judge not enforced: SOCIAL_JUDGE_KEY missing');
-  const result = stampTreeAuto(files, { pr, message, at: new Date().toISOString(), key: process.env.SOCIAL_APPROVAL_KEY, judgeKey });
-  if (!result.ok) {
-    console.error(`::error::stamp-tree-auto: ${result.reason}`);
-    process.exit(1);
+/** The CLI; returns the exit code: 0 stamped, 0 pending (`pending=true` in GITHUB_OUTPUT), 1 for every refusal. */
+export function runCli(argv, { env = process.env, stampImpl = stampTreeAuto, appendImpl = appendFileSync, log = console.log, warn = console.warn, error = console.error } = {}) {
+  const { pr, message, files } = parseArgs(argv);
+  const judgeKey = env.SOCIAL_JUDGE_KEY ?? '';
+  if (!judgeKey) warn('::warning::judge not enforced: SOCIAL_JUDGE_KEY missing');
+  const result = stampImpl(files, { pr, message, at: new Date().toISOString(), key: env.SOCIAL_APPROVAL_KEY, judgeKey });
+  if (result.pending === true) {
+    reportPending(result.reason, { env, appendImpl, log });
+    return 0;
   }
-  console.log(`stamp-tree-auto: stamped ${result.stamped.join(', ')}`);
+  if (!result.ok) {
+    error(`::error::stamp-tree-auto: ${result.reason}`);
+    return 1;
+  }
+  log(`stamp-tree-auto: stamped ${result.stamped.join(', ')}`);
+  return 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) process.exitCode = runCli(process.argv.slice(2));
