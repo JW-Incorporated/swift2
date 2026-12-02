@@ -82,11 +82,12 @@ describe('social-draft-judge.yml', () => {
     expect(sign).toContain('--sign "$RUNNER_TEMP/judged2.json"');
   });
 
-  it('runs only the judge/rewrite/calibration scripts — never a posting or stamping path', () => {
+  it('runs only the judge/rewrite/rescue/calibration scripts — never a posting or stamping path', () => {
     const scripts = [...new Set((wf.match(/scripts\/social\/[A-Za-z0-9-]+\.mjs/g) ?? []))];
     expect(scripts.sort()).toEqual([
       'scripts/social/calibrate-judge.mjs',
       'scripts/social/judge-drafts.mjs',
+      'scripts/social/rescue-refused-draft.mjs',
       'scripts/social/rewrite-drafts.mjs',
     ]);
     expect(wf).not.toContain('"approval"');

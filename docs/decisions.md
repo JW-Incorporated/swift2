@@ -7,6 +7,47 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — social-tree-approve: a draft the judge has not scored yet is a green no-op, not a red run
+
+**Decision (Claude, reversible):** with `SOCIAL_JUDGE_KEY` set, when no queue file
+in the PR carries a failing `critique.judge` and at least one carries none at
+all, `scripts/social/stamp-tree-auto.mjs` returns a distinct `pending` outcome:
+exit 0, a `::notice::` and run-summary line ("waiting for the judge; the judge
+dispatches approval when the draft clears"), `pending=true` in `GITHUB_OUTPUT`.
+`social-tree-approve.yml` then skips commit, build wait, re-check and merge
+(`if: steps.stamp.outputs.pending != 'true'`). Nothing is stamped or merged.
+All three dispatchers stay: Tree's step 7, the daily `approve-backstop`, and the
+judge's own dispatch.
+
+**Why.** Since the key was set (2026-12-02 ~15:25Z) the judge is enforced, and
+Tree's step-7 dispatch always lands before `social-draft-judge.yml` has
+committed its records: runs 46917206634 (PR #7291) and 46921908486 (PR #7297)
+went red on "critique.judge is missing" minutes before the judge's own dispatch
+(46922464435) stamped and merged #7297. One red run per draft is a false alarm
+for the watchdog and the ops-fixer.
+
+**Unchanged.** A record that is present and bad (unsigned, forged signature,
+stale `bodyHash`, wrong model, any score below 4) is still a refusal, exit 1,
+also when the other half of the pair is merely unscored. Freeze, identities,
+the file allowlist, the 48h `scheduledAt` rule, an existing `approval` and the
+trusted `check-drafts` refuse as before; all but `check-drafts` are checked
+before the judge, so they stay red on an unscored draft too. Without the key
+(rollout) the stamper does not look for a judge record and stamps as before, so
+Tree's own dispatch still approves a draft in that mode. A judge that errors
+fails its own run in `social-draft-judge.yml`; that is where the red belongs.
+
+**Alternatives.** Remove Tree's step-7 dispatch and scope the backstop to
+rollout (rejected: neither can tell whether the key is set without being handed
+the secret, and in rollout they are the approval path); have the early run wait
+for the judge (holds a runner and the per-PR concurrency group the judge's
+dispatch needs); `continue-on-error` on the stamp step (would hide real
+refusals).
+
+**Reversal.** Revert the commit; the early dispatch goes back to failing on the
+missing record.
+
+---
+
 ## 2026-12-02 — News worker: one established-outlet list, mainstream desks added, floor holds logged and re-opened (editorial bar unchanged)
 
 **Decision (Claude, reversible):** (1) The worker's outlet tiers (`OUTLET_TIER_MAP`) now carry every domain the repo already called established (`ESTABLISHED_DOMAINS` is derived from the map, one list): forbes, nbcnews, cbsnews, today, apnews, reuters, usatoday, snopes. (2) Added as established: abcnews.go.com, abcnews.com, bostonglobe.com, boston.com, washingtonpost.com, pollstar.com, cnn.com — mainstream news desks and the touring trade paper that were being treated as unverified. (3) Each tier-floor hold, significance hold and LLM skip now logs one line (reason, story id, tiers, hosts, headline). (4) A story held by the tier floor (extracted, no `current_item` row) is re-extracted once when its sources newly clear the floor (established/official source, or two distinct hosts), only with `NEWS_WRITER_V2=on`.
@@ -36,6 +77,70 @@ Format: date, decision, why, alternatives considered, who approved.
 **Calibration (required).** Per the 2026-11-03 amendment, a judge change ships with a passing calibration run, and this change edits the judge prompt and fixtures. The run is paid and was not run in the PR: dispatch `.github/workflows/writer-tune.yml` with `calibrate_models=claude-opus-5-5` (it runs `npx tsx scripts/news/calibrate-judge.mjs <out> --models claude-opus-5-5`). That is 53 Opus judge calls: 5 gold x 3 runs, 8 negatives and 30 legacy rows. It must pass the 2026-11-03 bars (gold 14/15 with no grounding miss, negatives 8/8 on their dimension, legacy 26/30 failing at the scaled target). If it fails, fix the fixtures or the rubric wording, not the bars.
 
 ---
+
+## 2026-12-02 — Same-day rescue for a daily draft the judge refuses after its one rewrite
+
+**Decision (Claude, reversible):** `social-draft-judge.yml` gains a `rescue` job.
+When every judge/rewrite/sign/push step succeeded, the records were signed with
+`SOCIAL_JUDGE_KEY`, and the last judge pass still leaves a caption below 4,
+`scripts/social/rescue-refused-draft.mjs --apply` closes that DAILY
+`tree/draft/<date>` PR unmerged (comment `retired: judge refused after one
+rewrite (rescue <UTC date>)` plus the below-bar dimensions and judge reasons),
+deletes its branch, and dispatches `routine-tree-daily-draft.yml` once. `prepare-draft-inputs.mjs` then hands Tree `refusedToday[]` (read back
+from that comment, stripped and capped at 600 chars) so the redraft fixes those
+reasons.
+
+**Why.** PRs #7272 and #7291 (2026-12-02): after the one rewrite the judge still
+refused, the PR sat open and "filled", Tree did not run again until 11:00Z the
+next day, and the day's post was lost until the owner closed it by hand and
+re-dispatched.
+
+**Bounds.** Never merges, never writes `approval` or `critique.judge`, never
+touches `social/queue/**` on main, never dispatches `social-poster.yml` or
+`social-tree-approve.yml`. At most ONE rescue per UTC day (a closed unmerged
+daily `tree/draft/<date>` PR carrying today's marker from a Tree dispatcher
+identity; the
+job's own concurrency group serialises racing PRs). Applies only to an open,
+same-repo, `social-draft`-labelled, non-`hold` PR on the daily `tree/draft/<date>`
+branch (never an event draft, `tree/draft/<date>-event-<n>`: the daily routine
+would not redraft it) authored by a `TREE_PR_AUTHORS` identity whose head carries
+a below-bar judge record with a non-empty `sig` (an unsigned record, i.e. no
+`SOCIAL_JUDGE_KEY`, is never a refusal; the rescue job cannot verify the HMAC,
+so presence is the check). Refuses
+under `SOCIAL_FREEZE` (read as `social-tree-approve.yml` reads it), after 21:00Z
+(a Tree run is up to 30 min, then judge and approve, before the 23:00Z beat),
+or when `scheduledAt` is not today/tomorrow. A judge that errored, timed out or
+had no token fails its own step, so it is never a refusal. A rescue draft that
+is refused too is left open exactly as before (no loop). Uses
+`SOCIAL_POSTER_PAT`, the identity of the existing approve dispatch and merge; an
+empty token in apply mode fails the job loudly.
+
+**Order and failure.** Close (without `--delete-branch`; a failed close stops
+there, nothing dispatched), delete the branch, then dispatch. The Tree prompt
+never says how a leftover remote `tree/draft/<date>` branch is handled and the
+redraft reuses that name, so the branch must be gone first: a delete error is a
+warning only if GitHub answers 404 for the branch afterwards, otherwise the job
+fails with `PR #N closed, branch ... NOT deleted, Tree NOT dispatched`. A failed
+dispatch fails the job with `PR #N closed, Tree NOT dispatched — dispatch
+routine-tree-daily-draft.yml manually`.
+
+**Overlap.** `routine-tree-daily-draft.yml` itself has no concurrency group, but
+its `run` job goes through `routine-template.yml` (group `routine-<routine_name>`,
+`cancel-in-progress: false`), so a rescue dispatch queues behind an in-flight
+scheduled daily run rather than overlapping it. The event routine has its own
+group and branch names, so it can run alongside without sharing a branch. Not
+verified: what Tree does on a branch-name collision, which is why the branch is
+deleted before the dispatch.
+
+**Cost.** At most one extra Tree run per day: an Opus agent run of up to 75 turns
+(30 min cap).
+
+**Off switch.** Repo variable `SOCIAL_RESCUE_ENABLED=false` (on unless exactly
+`false`; allowlisted in `scripts/ops/set-switch.mjs`).
+
+**Alternatives.** Re-dispatching without closing (the open PR still counts the
+beat as filled); retiring only via the 48h sweep (the status quo, loses the
+day).
 
 ## 2026-11-11 — YouTube feed fetches fall back to the uploads-playlist feed; appearance-discovery stops failing on a YouTube outage
 
@@ -9588,3 +9693,7 @@ task or reverting this change restores the RSS-only system.
 ## 2026-11-11 — Vault Run PRs open as drafts; the publish job marks them ready
 
 **Decision.** `auto-merge-content.yml` arms `vault/*` PRs on `opened`/`synchronize`, so the first green `build` merged the day's PR while later lanes were still pushing and their commits landed on a deleted branch (11-06 and 11-08; issue #6757). The run procedure now opens the PR as a draft (`gh pr create --draft`), STEP 0 adoption returns an adopted PR to draft (`gh pr ready --undo`), and the publish job's "Open or update the PR" step runs `gh pr ready` after every lane has pushed. `auto-merge-content.yml` is unchanged: its `check-drafts`, `guard-code` and `enable` jobs already skip `draft == true` and already trigger on `ready_for_review`, so every gate (branch/author, allowlist, freeze, hold labels) runs exactly as before once the PR is ready. `gh pr ready` runs under `SOCIAL_POSTER_PAT`, so the event is not suppressed the way a `GITHUB_TOKEN` event would be. A run that dies before publish leaves a draft, which is never armed (safe direction). Reverse by dropping `--draft` and the `gh pr ready` step.
+
+## 2026-12-02 — Manual, snapshotted, main-only headline correction path
+
+A factually wrong headline was live (Spotify Wrapped: Taylor "second globally" when the item's own facts say third) and nothing could change a live `headline`: content-backfill rewrite writes only summary/detail/score and the only other path, tidewatch-retract, has no undo. `correct-current-item.yml` (workflow_dispatch, main only, plan by default) runs `scripts/news/correct-current-item.mjs`: it refuses a missing or retracted row, redline-screens the new headline, enforces the 140-character cap, snapshots the old copy to `current_item_copy_snapshot` (reason `manual_correction`, restorable by `restore-copy-snapshot.mjs`), then updates `current_item.headline` and the `current:<id>` `knowledge_doc.title`. Reversible, no migration.
