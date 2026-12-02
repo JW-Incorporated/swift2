@@ -95,6 +95,10 @@ jobs:
           # (tier 1 uncapped, tier 2 four per UTC day). 'shadow' = tier and log only, hold nothing.
           # Rollback: 'shadow' or 'off' (no stage at all).
           NEWS_SIGNIFICANCE: 'on'
+          # Embed pass (docs/decisions.md 2026-12-02, #7320). 'on': a published live item whose story
+          # gains a verified official video afterwards gets it as its embed, and an embed whose video
+          # is now a curated record is removed. Rollback: 'off' (the pass does nothing).
+          NEWS_EMBED_PASS: 'on'
           NEWS_V2_SHADOW_FILE: ${{ runner.temp }}/news-v2-shadow.jsonl
         run: npm run news --workspace @swift2/worker
 

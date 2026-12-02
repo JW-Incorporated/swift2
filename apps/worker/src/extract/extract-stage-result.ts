@@ -42,6 +42,12 @@ export interface ExtractStageResult {
   tierCounts: Record<string, number>;
   heldImagesChecked: number;
   heldImagesPublished: number;
+  /** Embed pass (embed-pass.ts): videos verified, embeds set on published items, embeds removed because the id is now curated. */
+  embedsChecked: number;
+  embedsAttached: number;
+  embedsCleared: number;
+  /** Embed pass failures; logged as warnings, never added to `errors`. */
+  embedPassWarnings: number;
   theoryHoldReasons: Record<string, number>;
   heldPassReasons: Record<string, number>;
   errors: string[];
@@ -77,6 +83,10 @@ export function emptyResult(): ExtractStageResult {
     tierCounts: {},
     heldImagesChecked: 0,
     heldImagesPublished: 0,
+    embedsChecked: 0,
+    embedsAttached: 0,
+    embedsCleared: 0,
+    embedPassWarnings: 0,
     theoryHoldReasons: {},
     heldPassReasons: {},
     errors: [],
