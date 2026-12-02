@@ -13,13 +13,54 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Why:** the importers never see the image, so 298 of 425 shippable photos carried a title as alt and the next twelve picks would have posted `IMG_0701_edited`-style text. All but the queued one were rewritten from the real bytes on 2026-12-02.
 
-**Cost accepted:** press, Openverse and Reddit candidates carry placeholder alts by construction, so the sourcing run stops importing them (and any Wikimedia file whose page description is a title) until a description is written. 355 never-used shippable photos are in the library today.
+**Cost accepted:** press, Openverse and Reddit candidates carry placeholder alts by construction, so the sourcing run stops importing them (and any Wikimedia file whose page description is a title) until a description is written. 355 never-used shippable photos were in the library at that point (326 after the blocks below).
 
 **Alternatives:** let them in and keep them out of the pool until described (needs a pool change and still leaves undescribed entries piling up); have the import-time vision QC write the description (a new LLM output per photo — needs its own cost model before it ships). Either can replace (3) later without touching (1).
 
 **Not checked:** official-video stills, which the pool never offers (#7111). Making them shippable makes them fail the gate.
 
 **Blocked photos (same day, owner-directed):** a library entry may carry `blocked: "<reason>"`. A blocked photo is never offered (`isUnshippablePhotoEntry` and `selectSocialPhoto` in `scripts/social/lib/photo-library.mjs`), a draft bound to one fails `validatePhotoInventoryBinding` with the reason, and a padded variant must carry the same field (`validatePhotoLibrary`). Blocked rather than deleted because the library's ids are the sourcing run's memory of what it imported; a deleted entry would be re-imported. Deleting the field unblocks. 35 photographs (47 entries with their variants) were blocked after every shippable photo was looked at: 1 that is not Taylor Swift (a street performer), 17 second copies of another entry (7 of them of a picture already posted), and all 17 Reddit-sourced photographs, which are photo-shoot, red-carpet, paparazzi or behind-the-scenes images filed as Eras Tour fan photos (16 credited `u/unknown`). Credits were not edited. The draw pool went from 167 to 160. 16 of the 17 Reddit photographs had already been posted before this change; whether those posts stay up is the owner's call and is not decided here.
+
+---
+
+## 2026-12-02 — social-tree-approve: a draft the judge has not scored yet is a green no-op, not a red run
+
+**Decision (Claude, reversible):** with `SOCIAL_JUDGE_KEY` set, when no queue file
+in the PR carries a failing `critique.judge` and at least one carries none at
+all, `scripts/social/stamp-tree-auto.mjs` returns a distinct `pending` outcome:
+exit 0, a `::notice::` and run-summary line ("waiting for the judge; the judge
+dispatches approval when the draft clears"), `pending=true` in `GITHUB_OUTPUT`.
+`social-tree-approve.yml` then skips commit, build wait, re-check and merge
+(`if: steps.stamp.outputs.pending != 'true'`). Nothing is stamped or merged.
+All three dispatchers stay: Tree's step 7, the daily `approve-backstop`, and the
+judge's own dispatch.
+
+**Why.** Since the key was set (2026-12-02 ~15:25Z) the judge is enforced, and
+Tree's step-7 dispatch always lands before `social-draft-judge.yml` has
+committed its records: runs 46917206634 (PR #7291) and 46921908486 (PR #7297)
+went red on "critique.judge is missing" minutes before the judge's own dispatch
+(46922464435) stamped and merged #7297. One red run per draft is a false alarm
+for the watchdog and the ops-fixer.
+
+**Unchanged.** A record that is present and bad (unsigned, forged signature,
+stale `bodyHash`, wrong model, any score below 4) is still a refusal, exit 1,
+also when the other half of the pair is merely unscored. Freeze, identities,
+the file allowlist, the 48h `scheduledAt` rule, an existing `approval` and the
+trusted `check-drafts` refuse as before; all but `check-drafts` are checked
+before the judge, so they stay red on an unscored draft too. Without the key
+(rollout) the stamper does not look for a judge record and stamps as before, so
+Tree's own dispatch still approves a draft in that mode. A judge that errors
+fails its own run in `social-draft-judge.yml`; that is where the red belongs.
+
+**Alternatives.** Remove Tree's step-7 dispatch and scope the backstop to
+rollout (rejected: neither can tell whether the key is set without being handed
+the secret, and in rollout they are the approval path); have the early run wait
+for the judge (holds a runner and the per-PR concurrency group the judge's
+dispatch needs); `continue-on-error` on the stamp step (would hide real
+refusals).
+
+**Reversal.** Revert the commit; the early dispatch goes back to failing on the
+missing record.
 
 ---
 
