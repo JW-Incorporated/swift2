@@ -44,10 +44,26 @@ npm run news --workspace @swift2/worker
   `20260823010000_news_sources_seed_wave2.sql`) — run `npm run db:migrate`
   to apply. Validation: `docs/audits/2026-08-23-news-source-feed-validation.md`
   (`node scripts/validate-news-source-feeds.mjs` to re-check).
+- First-party sources (Taylor's YouTube channel, site and store, the Republic
+  Records press feed) come from `20261015000000_news_sources_primary.sql`. The
+  UMG press feed is retired (`20261202000000_news_source_retire_umg.sql`).
+- Eleven talk-show and awards YouTube channels are sources too
+  (`20261202010000_news_sources_video_channels.sql`, video-first slice 6):
+  tier `established`, normal cycle only, and only uploads that name Taylor
+  Swift in the title (`requiredMention` + `mentionScope: "title"`,
+  `src/sources/relevance.ts`). Every channel id is on the embed allowlist
+  (`packages/shared/src/youtube-channels.mjs`), so the extract stage attaches a
+  verified embed with the thumbnail as poster. Ingest drops a video the curated
+  seed already cites (`src/sources/curated-videos.ts`). A channel is a source
+  only once a migration adds its row; adding it to the allowlist is not enough.
 - Clustering matches cross-outlet coverage of the same event, not just
   near-identical titles: canonical URL match, cheap-embedding cosine within
   48h, or shared named entity + date
-  (`packages/shared/src/news/cross-outlet-similarity.ts`).
+  (`packages/shared/src/news/cross-outlet-similarity.ts`). Each cycle logs
+  `news-worker: cluster: new_story ...` (closest candidate, cosine, shared
+  entities, hours apart, same date) per item that formed a new story, then one
+  `news-worker: cluster: summary ...`; same-event-gate holds log
+  `held reason=same_event_gate:<reason>`.
 - Google News redirect links are resolved to the real publisher URL at
   ingest and re-tiered from `packages/shared/src/news/outlet-tiers.ts`'s
   domain→tier map (`src/sources/resolve-google-news.ts`); unresolved items
@@ -55,6 +71,14 @@ npm run news --workspace @swift2/worker
   (old ids: embedded protobuf URL; new ids: signed `batchexecute`). Sources are
   re-resolved before extract, and `held-image-pass.ts` retries recent
   `missing_image` holds each cycle; the `cycle complete` log carries `gnews*`/`image*` counters.
+- `src/extract/embed-pass.ts` runs at the end of each cycle (`NEWS_EMBED_PASS`, on
+  unless `off`, `0`, `false`, `disabled` or `no`): a published live item whose story gained a verified official
+  video in the last 24 hours gets it as its embed, and an embed whose video the
+  curated seed now cites is removed. At most 5 attached per cycle; the
+  `cycle complete` log carries `embeds*` counters and each change logs the item
+  id, video id and channel. Both it and the manual `scripts/news/attach-live-video.mjs`
+  (`video_pairs` input of the `correct-current-item` workflow, dry run unless `apply_video`)
+  write through `src/extract/embed-attach.ts`.
 
 - Extract stage (`src/extract/`, PLAN.md Stage 3): Claude Code runs
   `claude-haiku-5-5` through the subscription wrapper with structured output.
