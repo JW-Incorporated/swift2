@@ -76,7 +76,9 @@ npm run news --workspace @swift2/worker
   video in the last 24 hours gets it as its embed, and an embed whose video the
   curated seed now cites is removed. At most 5 attached per cycle; the
   `cycle complete` log carries `embeds*` counters and each change logs the item
-  id, video id and channel.
+  id, video id and channel. Both it and the manual `scripts/news/attach-live-video.mjs`
+  (`video_pairs` input of the `correct-current-item` workflow, dry run unless `apply_video`)
+  write through `src/extract/embed-attach.ts`.
 - Fresh-draft checks (`NEWS_WRITER_DRAFT_CHECKS`, on unless `off`, `0`,
   `false`, `disabled` or `no`; read by `src/extract/compose-post.ts`, not set
   in the workflow; the hourly live cycle only: `composeForStory` and
