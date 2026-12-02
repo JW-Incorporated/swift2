@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { WorkerClaudeCaller } from '../claude-call';
 import { buildContextPack } from './context-pack';
 import { ExtractUsageStore, WRITER_DAILY_CAP, WRITER_PER_RUN_CAP, type UsageDb } from './usage-store';
-import { WRITER_SYSTEM_PROMPT } from './writer-prompt';
+import { WRITE_POST_TOOL, WRITER_SYSTEM_PROMPT } from './writer-prompt';
 import { splitSentences } from '@swift2/shared';
 import { writePost, type WriterInput } from './writer-client';
 
@@ -217,10 +217,21 @@ describe('writer prompt and message', () => {
     expect(WRITER_SYSTEM_PROMPT).toContain('150-280 words in total across 2-4 paragraphs');
     expect(WRITER_SYSTEM_PROMPT).toContain('every sentence that states a fact carries at least one ref');
     expect(WRITER_SYSTEM_PROMPT).toContain('FAN VOICE');
-    expect(WRITER_SYSTEM_PROMPT).toContain('at most 2 in the whole post');
-    expect(WRITER_SYSTEM_PROMPT).toContain("Honestly, this is the most Taylor thing she's done all year.");
+    expect(WRITER_SYSTEM_PROMPT).toContain('at most 1 in the whole post');
     expect(WRITER_SYSTEM_PROMPT).not.toContain('starting at 0');
     expect(WRITER_SYSTEM_PROMPT).not.toContain('verified-by-extraction');
+  });
+
+  it('tells the writer to state the news in the lead, with no teaser or stock closer instructions', () => {
+    expect(WRITER_SYSTEM_PROMPT).toContain('The lead STATES THE NEWS');
+    expect(WRITER_SYSTEM_PROMPT).toContain('who did what, plainly, with the one key specific');
+    expect(WRITER_SYSTEM_PROMPT).toContain('does not restate the lead');
+    expect(WRITER_SYSTEM_PROMPT).not.toContain('teaser');
+    expect(WRITER_SYSTEM_PROMPT).not.toContain('names NO specifics');
+    expect(WRITER_SYSTEM_PROMPT).toContain('Never write a stock closer that could follow any story');
+    expect(WRITER_SYSTEM_PROMPT).not.toContain('Swifties will be replaying this one for a while.');
+    expect(WRITER_SYSTEM_PROMPT).not.toContain('—');
+    expect(JSON.stringify(WRITE_POST_TOOL)).not.toMatch(/hook|teaser/);
   });
 
   it('says (none available) for empty context', async () => {

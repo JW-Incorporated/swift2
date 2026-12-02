@@ -17,6 +17,24 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Side effect:** the rumor `sourceTier` gate (`scripts/lib/reputable-sources.mjs`) also accepts the seven added domains as established, since it reads the same list.
 
+## 2026-12-02 — News leads state the news; the headline is judged against the facts (supersedes "lead teaser plus body detail", 2026-11-03 amendment)
+
+**Decision (Claude, reversible).** The first sentence of a news summary states the news: who did what, plainly, with the one key specific. The writer prompt, the judge prompt and a measurement-only flag now say so. This supersedes the 2026-11-03 rubric line "lead teaser plus body detail is not repetition" and its writer-prompt twin, "the lead is a teaser; the body carries the details".
+- **Writer prompt:** sentence 1 states the news, sentence 2 may add why fans care. The "no specifics in the lead" rule, the teaser opener shapes and the stock fan-reaction examples are removed. The body adds detail beyond the lead and never restates its sentences. One honest reaction line tied to a stated fact is allowed, never a stock closer.
+- **Judge prompt:** a lead that withholds what happened scores 2 or lower on `context`, and a stock fan closer earns no credit. An unsupported "fans are thrilled" claim is a grounding problem. The judge now sees a `HEADLINE:` line, and a headline that contradicts the FACTS (a ranking, number, date, name or claim) scores `grounding` 2 or lower. It still never scores headline style. Dimensions, pass bars and the output schema are unchanged.
+- **Measurement only:** `leadFlags(headline, lead)` in `packages/shared/src/current-item-lead.ts` is a pure function. `composePost` records its result in `trace.leadFlags` and logs one `news-worker: lead flags=...` line. Nothing reads it, so it cannot cause a rewrite, a hold, a score change or a publish.
+- **Calibration fixtures:** gold and negative rows gained a `headline`, and one negative, `neg-headline-contradicts` (the Hot 100 headline says No. 3 where the facts say No. 5), must fail on `grounding`.
+
+**Why.** The owner has long complained that summaries tease instead of stating the news. On 2026-12-02, 27 of the 53 live leads teased, 19 stated the news and 7 were borderline, and at least 10 details ended on an unsupported filler line. The cause was the prompts: they asked for a teaser, listed stock closers, and told the judge a fan reaction "earns a 5". A wrong headline also went live, "Taylor ranks second globally" while the item's own facts say third, because the headline was never checked against the facts.
+
+**Alternatives.**
+- A deterministic lead gate wired into the rewrite/hold decision (PR #6974): rejected. It went through two review rounds and failed both. Its checks rejected 9 of 10 honest sentences, spent the single rewrite and created a new hold path. A lead is judged by the model with the rubric, and the deterministic flags only count.
+- Adding a judge dimension or raising a bar: rejected, because that changes calibrated thresholds and the output schema.
+
+**Reversal.** Revert the commit.
+
+**Calibration (required).** Per the 2026-11-03 amendment, a judge change ships with a passing calibration run, and this change edits the judge prompt and fixtures. The run is paid and was not run in the PR: dispatch `.github/workflows/writer-tune.yml` with `calibrate_models=claude-opus-5-5` (it runs `npx tsx scripts/news/calibrate-judge.mjs <out> --models claude-opus-5-5`). That is 53 Opus judge calls: 5 gold x 3 runs, 8 negatives and 30 legacy rows. It must pass the 2026-11-03 bars (gold 14/15 with no grounding miss, negatives 8/8 on their dimension, legacy 26/30 failing at the scaled target). If it fails, fix the fixtures or the rubric wording, not the bars.
+
 ---
 
 ## 2026-11-11 — YouTube feed fetches fall back to the uploads-playlist feed; appearance-discovery stops failing on a YouTube outage
