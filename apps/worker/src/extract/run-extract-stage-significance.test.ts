@@ -200,6 +200,16 @@ describe('runExtractStage significance gate', () => {
     expect(result.significanceHeld).toEqual({});
   });
 
+  it('logs a same-event-gate hold with a reason distinct from below_tier_floor', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    mocks.evaluateSameEventGate.mockResolvedValue({ action: 'hold', reason: 'unsure' });
+    const { result } = await run(SIGHTING_ITEM);
+    const lines = log.mock.calls.map((call) => String(call[0]));
+    log.mockRestore();
+    expect(result.dedupeHeld).toBe(1);
+    expect(lines.some((l) => l.startsWith('news-worker: held reason=same_event_gate:unsure story=story-1 '))).toBe(true);
+  });
+
   it('judges only a story that becomes a new row, after the dedupe decision', async () => {
     const { result } = await run(TOUR_ITEM);
     expect(mocks.evaluateSameEventGate.mock.invocationCallOrder[0]).toBeLessThan(mocks.judgeSignificance.mock.invocationCallOrder[0]!);

@@ -8,6 +8,7 @@
 // new story. No I/O — fully testable in-memory; the future worker pipeline
 // simply feeds it the right inputs.
 
+import type { PairExplanation } from './cross-outlet-similarity';
 import type { SimilarityProvider } from './news-types';
 
 /** The minimum an item needs to be clustered. */
@@ -29,6 +30,14 @@ export interface ExistingStory {
   id: string;
   /** Similarity key of every item already attached to this story. */
   similarityKeys: string[];
+  /** Optional raw title/host of each key, parallel to `similarityKeys` — diagnostics only. */
+  labels?: (CandidateLabel | undefined)[];
+}
+
+/** Human-readable identity of a compared item, for diagnostics. */
+export interface CandidateLabel {
+  title: string;
+  host: string;
 }
 
 export interface ClusterOptions {
@@ -36,6 +45,32 @@ export interface ClusterOptions {
   threshold: number;
   /** The subject's search terms — stripped from signatures (see provider). */
   subjectTerms?: string[];
+  /** Observe-only: never changes a decision. */
+  diagnostics?: ClusterDiagnostics;
+}
+
+export interface ClusterDiagnostics {
+  /** Pair explainer — pass `explain` from the cross-outlet provider. */
+  explain: (keyA: string, keyB: string) => PairExplanation | null;
+  /** Called once for each item that did not attach anywhere and so forms a new story. */
+  onNewStory: (decision: NewStoryDiagnostic) => void;
+}
+
+export interface NewStoryDiagnostic {
+  item: ClusterableItem;
+  host: string;
+  /** How many keys the item was compared against. */
+  candidateCount: number;
+  /** Closest candidate by cosine (ties: fewest hours apart); absent when nothing was compared. */
+  closest?: {
+    explanation: PairExplanation;
+    title?: string;
+    host?: string;
+    /** Set when the candidate belongs to a pre-existing story. */
+    storyId?: string;
+    /** Set when the candidate belongs to a story formed earlier in this batch. */
+    newStoryIndex?: number;
+  };
 }
 
 export interface ItemAssignment<T extends ClusterableItem> {
@@ -66,6 +101,8 @@ interface WorkStory {
   newIndex?: number;
   /** Growing set of member similarity keys. */
   keys: string[];
+  /** Parallel to `keys`; only maintained for diagnostics. */
+  labels: (CandidateLabel | undefined)[];
 }
 
 export function clusterBatch<T extends ClusterableItem>(
@@ -80,6 +117,7 @@ export function clusterBatch<T extends ClusterableItem>(
   const work: WorkStory[] = existingStories.map((s) => ({
     existingId: s.id,
     keys: [...s.similarityKeys],
+    labels: [...(s.labels ?? [])],
   }));
 
   const assignments: ItemAssignment<T>[] = [];
@@ -103,6 +141,7 @@ export function clusterBatch<T extends ClusterableItem>(
 
     if (best && best.score >= options.threshold) {
       best.story.keys.push(key);
+      if (options.diagnostics) best.story.labels[best.story.keys.length - 1] = labelOf(item);
       assignments.push({
         item,
         similarityKey: key,
@@ -111,7 +150,14 @@ export function clusterBatch<T extends ClusterableItem>(
         score: best.score,
       });
     } else {
-      const story: WorkStory = { newIndex: newStoryCount, keys: [key] };
+      if (options.diagnostics) {
+        try {
+          reportNewStory(item, key, work, options.diagnostics);
+        } catch {
+          // Observe-only: a failing explainer or logger must never fail clustering.
+        }
+      }
+      const story: WorkStory = { newIndex: newStoryCount, keys: [key], labels: [labelOf(item)] };
       work.push(story);
       assignments.push({ item, similarityKey: key, newStoryIndex: newStoryCount, score: 0 });
       newStoryCount++;
@@ -119,6 +165,53 @@ export function clusterBatch<T extends ClusterableItem>(
   }
 
   return { assignments, newStoryCount };
+}
+
+function labelOf(item: ClusterableItem): CandidateLabel {
+  return { title: item.title, host: hostOf(item.url) };
+}
+
+function hostOf(url?: string): string {
+  if (!url) return '';
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
+function reportNewStory(
+  item: ClusterableItem,
+  key: string,
+  work: WorkStory[],
+  diagnostics: ClusterDiagnostics,
+): void {
+  let candidateCount = 0;
+  let closest: NewStoryDiagnostic['closest'];
+  if (key !== '') {
+    for (const story of work) {
+      story.keys.forEach((memberKey, i) => {
+        candidateCount++;
+        const explanation = diagnostics.explain(key, memberKey);
+        if (!explanation) return;
+        const better =
+          !closest ||
+          explanation.cosine > closest.explanation.cosine ||
+          (explanation.cosine === closest.explanation.cosine &&
+            (explanation.hoursApart ?? Infinity) < (closest.explanation.hoursApart ?? Infinity));
+        if (!better) return;
+        const label = story.labels[i];
+        closest = {
+          explanation,
+          title: label?.title,
+          host: label?.host,
+          storyId: story.existingId,
+          newStoryIndex: story.newIndex,
+        };
+      });
+    }
+  }
+  diagnostics.onNewStory({ item, host: hostOf(item.url), candidateCount, closest });
 }
 
 function toTime(iso?: string): number {
