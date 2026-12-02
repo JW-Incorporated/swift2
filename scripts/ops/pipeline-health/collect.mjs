@@ -36,6 +36,16 @@ export function parseCatFile(buf) {
   return out;
 }
 
+/** One file's parse, never throwing: an unreadable record is flagged (and later counted), not fatal. */
+export function parseRecord(file, text) {
+  try {
+    const json = JSON.parse(text);
+    return json && typeof json === 'object' ? { file, json } : { file, bad: true };
+  } catch {
+    return { file, bad: true };
+  }
+}
+
 function readLedger(root) {
   const shallow = git(root, ['rev-parse', '--is-shallow-repository']).toString().trim() === 'true';
   git(root, ['fetch', '--quiet', ...(shallow ? ['--depth=1'] : []), 'origin', `+refs/heads/${LEDGER_BRANCH}:${LEDGER_REF}`]);
@@ -43,7 +53,7 @@ function readLedger(root) {
     .split('\n').map((l) => /^\d+ blob ([0-9a-f]+)\t(.+\.json)$/.exec(l)).filter(Boolean).map((m) => ({ sha: m[1], file: m[2] }));
   if (!files.length) return [];
   const blobs = parseCatFile(git(root, ['cat-file', '--batch'], `${[...new Set(files.map((f) => f.sha))].join('\n')}\n`));
-  return files.map(({ sha, file }) => ({ file, json: JSON.parse(blobs.get(sha)?.toString('utf8') ?? 'null') }));
+  return files.map(({ sha, file }) => parseRecord(file, blobs.get(sha)?.toString('utf8')));
 }
 
 function readDirJson(root, dir) {
@@ -55,20 +65,23 @@ function readDirJson(root, dir) {
     if (e?.code === 'ENOENT') return [];
     throw e;
   }
-  return names.filter((f) => f.endsWith('.json')).map((f) => ({ file: `${dir}/${f}`, json: JSON.parse(readFileSync(path.join(full, f), 'utf8')) }));
+  return names.filter((f) => f.endsWith('.json')).map((f) => parseRecord(`${dir}/${f}`, readFileSync(path.join(full, f), 'utf8')));
 }
 
 /** Union of the ledger branch and main, keyed by file path. Reads only; nothing is checked out. */
 export function unionSocial(ledgerFiles, mainFiles) {
   const byFile = new Map();
-  for (const r of [...ledgerFiles, ...mainFiles]) if (r.json && typeof r.json === 'object') byFile.set(r.file, r.json);
+  for (const r of [...ledgerFiles, ...mainFiles]) if (!r.bad || !byFile.has(r.file)) byFile.set(r.file, r);
   const posted = [];
   const failed = [];
-  for (const [file, j] of byFile) {
+  let skipped = 0;
+  for (const [file, r] of byFile) {
+    if (r.bad) { skipped += 1; continue; }
+    const j = r.json;
     if (file.startsWith('social/posted/')) posted.push({ platform: j.platform, postedAt: j.postedAt });
     else if (file.startsWith('social/failed/')) failed.push({ platform: j.platform, ts: j.lastAttemptAt ?? j.scheduledAt });
   }
-  return { posted, failed };
+  return { posted, failed, skipped };
 }
 
 const jsonOf = async (gh, args) => JSON.parse((await gh(args)).stdout || '[]');
@@ -98,9 +111,15 @@ export function makeCollectors({ fetchImpl = fetch, gh, env = process.env, root,
       return { moments, videoRecords };
     },
     social: async () => unionSocial(readLedger(root), [...readDirJson(root, 'social/posted'), ...readDirJson(root, 'social/failed')]),
-    queue: async () => readDirJson(root, 'social/queue').map(({ json }) => ({
-      platform: json.platform, scheduledAt: json.scheduledAt, approved: Boolean(json.approval && typeof json.approval === 'object'),
-    })),
+    queue: async () => {
+      const files = readDirJson(root, 'social/queue');
+      return {
+        skipped: files.filter((f) => f.bad).length,
+        items: files.filter((f) => !f.bad).map(({ json }) => ({
+          platform: json.platform, scheduledAt: json.scheduledAt, approved: Boolean(json.approval && typeof json.approval === 'object'),
+        })),
+      };
+    },
     switches: async () => Object.fromEntries(T.S4_SWITCHES.map((k) => [k, env[k] ?? ''])),
     vaultPrs: async () => jsonOf(gh, ['pr', 'list', '--repo', repo, '--state', 'merged', '--search', 'head:vault/', '--limit', '20', '--json', 'number,headRefName,mergedAt'])
       .then((rows) => rows.filter((r) => String(r.headRefName).startsWith('vault/'))),

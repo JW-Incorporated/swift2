@@ -124,16 +124,30 @@ describe('S1 daily posts', () => {
 describe('S2 queue runway', () => {
   const q = (platform: string, hours: number, approved = true) => ({ platform, scheduledAt: iso(-hours * H), approved });
   it('is green when each platform has an approved item due in the next 48h', () => {
-    expect(level(s2([q('instagram', 5), q('x', 47)], NOW))).toBe('green');
+    expect(level(s2({ items: [q('instagram', 5), q('x', 47)] }, NOW))).toBe('green');
   });
   it('is yellow when either platform has none, ignoring items without an approval key or beyond 48h', () => {
-    expect(level(s2([q('instagram', 5)], NOW))).toBe('yellow');
-    expect(level(s2([q('instagram', 5), q('x', 5, false)], NOW))).toBe('yellow');
-    expect(level(s2([q('instagram', 5), q('x', 49)], NOW))).toBe('yellow');
-    expect(level(s2([q('instagram', 5), q('x', -1)], NOW))).toBe('yellow');
+    expect(level(s2({ items: [q('instagram', 5)] }, NOW))).toBe('yellow');
+    expect(level(s2({ items: [q('instagram', 5), q('x', 5, false)] }, NOW))).toBe('yellow');
+    expect(level(s2({ items: [q('instagram', 5), q('x', 49)] }, NOW))).toBe('yellow');
+    expect(level(s2({ items: [q('instagram', 5), q('x', -1)] }, NOW))).toBe('yellow');
   });
   it('is unknown without a queue', () => {
     expect(level(s2(null, NOW))).toBe('unknown');
+    expect(s2(null, NOW).line).toBe('Social: Queue runway could not be read this run');
+  });
+});
+
+describe('unreadable records', () => {
+  it('are counted, never named, in the S1, S2 and S3 lines', () => {
+    expect(s1({ posted: [], skipped: 1 }, NOW).line).toContain('(1 unreadable record skipped)');
+    expect(s3({ failed: [], skipped: 2 }, NOW).line).toContain('(2 unreadable records skipped)');
+    expect(s2({ items: [], skipped: 1 }, NOW).line).toContain('(1 unreadable record skipped)');
+    expect(s3({ failed: [], skipped: 0 }, NOW).line).not.toContain('unreadable');
+  });
+  it('prefix the stage on every unknown line', () => {
+    expect(s1(null, NOW).line).toBe('Social: Daily posts could not be read this run');
+    expect(n1(null, NOW).line).toBe('News: Newest live item could not be read this run');
   });
 });
 

@@ -68,12 +68,13 @@ export function renderHealthLines(cache, now) {
   const counted = rows.filter((r) => r.level !== 'info');
   const bad = [...(stale.level === 'red' ? [{ ...stale, level: 'red' }] : []), ...counted.filter((r) => r.level !== 'green')]
     .sort((a, b) => (a.level === 'red' ? 0 : 1) - (b.level === 'red' ? 0 : 1));
+  const total = counted.length + 1;
   const overall = bad.some((r) => r.level === 'red') ? 'red' : bad.length ? 'yellow' : 'green';
   const asOf = Number.isFinite(Date.parse(cache?.asOf)) ? ` (as of ${cache.asOf.slice(0, 16).replace('T', ' ')} UTC)` : '';
   const headline = {
-    green: `🟢 **All clear** — all ${counted.length} pipeline checks are green${asOf}`,
-    yellow: `🟡 **Worth a look** — ${bad.length} of ${counted.length} pipeline checks are not green${asOf}`,
-    red: `🔴 **Needs attention** — ${bad.length} of ${counted.length} pipeline checks are not green${asOf}`,
+    green: `🟢 **All clear** — all ${total} pipeline checks are green${asOf}`,
+    yellow: `🟡 **Worth a look** — ${bad.length} of ${total} pipeline checks are not green${asOf}`,
+    red: `🔴 **Needs attention** — ${bad.length} of ${total} pipeline checks are not green${asOf}`,
   }[overall];
   return [
     '## 🚦 Pipeline health', '', headline, '',

@@ -10,7 +10,8 @@ import * as T from './thresholds.mjs';
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 const res = (id, stage, level, line) => ({ id, stage, level, line });
-const unknown = (id, stage, what) => res(id, stage, 'unknown', `${what}: could not be read this run`);
+const unknown = (id, stage, what) => res(id, stage, 'unknown', `${stage}: ${what} could not be read this run`);
+const skippedNote = (n) => (n > 0 ? ` (${n} unreadable record${n === 1 ? '' : 's'} skipped)` : '');
 const ms = (v) => (v ? Date.parse(v) : NaN);
 const ageText = (h) => (h >= 48 ? `${(h / 24).toFixed(1)}d` : `${h.toFixed(h < 10 ? 1 : 0)}h`);
 const byAge = (hours, yellow, red) => (hours > red ? 'red' : hours > yellow ? 'yellow' : 'green');
@@ -65,20 +66,20 @@ export function s1(social, now) {
   const level = missing.length >= 2 || yesterdayBoth ? 'red' : missing.length === 1 ? 'yellow' : 'green';
   const total = T.S1_DAYS * T.S1_PLATFORMS.length;
   const gaps = missing.map((m) => `${m.platform} ${m.date}`).join(', ');
-  return res('S1', 'Social', level, `Social: posted on ${total - missing.length} of ${total} platform-days in the last ${T.S1_DAYS} complete days${gaps ? ` (missing: ${gaps})` : ''}`);
+  return res('S1', 'Social', level, `Social: posted on ${total - missing.length} of ${total} platform-days in the last ${T.S1_DAYS} complete days${gaps ? ` (missing: ${gaps})` : ''}${skippedNote(social.skipped)}`);
 }
 
 export function s2(queue, now) {
-  if (!Array.isArray(queue)) return unknown('S2', 'Social', 'Queue runway');
+  if (!Array.isArray(queue?.items)) return unknown('S2', 'Social', 'Queue runway');
   const end = now + T.S2_WINDOW_H * HOUR;
   const counts = Object.fromEntries(T.S1_PLATFORMS.map((p) => [p, 0]));
-  for (const q of queue) {
+  for (const q of queue.items) {
     const due = ms(q?.scheduledAt);
     if (q?.approved === true && due >= now && due <= end && q.platform in counts) counts[q.platform] += 1;
   }
   const empty = T.S1_PLATFORMS.filter((p) => counts[p] === 0);
   const text = T.S1_PLATFORMS.map((p) => `${p} ${counts[p]}`).join(', ');
-  return res('S2', 'Social', empty.length ? 'yellow' : 'green', `Social: approved posts due in the next ${T.S2_WINDOW_H}h: ${text}`);
+  return res('S2', 'Social', empty.length ? 'yellow' : 'green', `Social: approved posts due in the next ${T.S2_WINDOW_H}h: ${text}${skippedNote(queue.skipped)}`);
 }
 
 export function s3(social, now) {
@@ -86,7 +87,7 @@ export function s3(social, now) {
   const since = now - T.S3_WINDOW_H * HOUR;
   const count = social.failed.filter((f) => ms(f?.ts) >= since).length;
   const level = count >= T.S3_RED_COUNT ? 'red' : count >= T.S3_YELLOW_COUNT ? 'yellow' : 'green';
-  return res('S3', 'Social', level, `Social: ${count} failed post record${count === 1 ? '' : 's'} in the last ${T.S3_WINDOW_H}h`);
+  return res('S3', 'Social', level, `Social: ${count} failed post record${count === 1 ? '' : 's'} in the last ${T.S3_WINDOW_H}h${skippedNote(social.skipped)}`);
 }
 
 export function s4(env) {

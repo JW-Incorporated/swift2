@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error — plain .mjs module, no type declarations
-import { collectAll, parseCatFile, unionSocial } from './collect.mjs';
+import { collectAll, parseCatFile, parseRecord, unionSocial } from './collect.mjs';
 // @ts-expect-error — plain .mjs module, no type declarations
 import { readHealth, renderHealthLines, replaceHealth, rollup } from './verdict.mjs';
 // @ts-expect-error — plain .mjs module, no type declarations
@@ -90,7 +90,7 @@ describe('renderHealthLines', () => {
   it('lists only non-green lines above the details, red first, and counts them', () => {
     const out = lines(rollup([r('A', 'green', 'fine line'), r('B', 'yellow', 'yellow line'), r('C', 'red', 'red line')], null, NOW));
     const top = out.slice(0, out.indexOf('<details>'));
-    expect(top).toContain('🔴 **Needs attention** — 2 of 3');
+    expect(top).toContain('🔴 **Needs attention** — 2 of 4');
     expect(top).not.toContain('fine line');
     expect(top.indexOf('red line')).toBeLessThan(top.indexOf('yellow line'));
     expect(out.slice(out.indexOf('<details>'))).toContain('fine line');
@@ -100,7 +100,13 @@ describe('renderHealthLines', () => {
     const out = lines(stale);
     expect(out).toContain('🔴 **Needs attention**');
     expect(out).toContain('out of date');
+    expect(out).toContain('1 of 2 pipeline checks are not green');
     expect(lines(rollup([r('A', 'green')], null, NOW - 25 * H))).toContain('All clear');
+  });
+  it('counts the stale-verdict check in the headline denominator, never printing more bad than total', () => {
+    const allRed = rollup([r('A', 'red'), r('B', 'red')], null, NOW - 30 * H);
+    expect(lines(allRed)).toContain('3 of 3 pipeline checks are not green');
+    expect(lines(rollup([r('A', 'green')], null, NOW))).toContain('all 2 pipeline checks are green');
   });
   it('renders red when there is no cache at all', () => {
     expect(lines(null)).toContain('🔴 **Needs attention**');
@@ -142,6 +148,23 @@ describe('collectAll', () => {
     expect(out).toEqual({ ok: { fine: true }, boom: null });
     expect(logs.join(' ')).toContain('boom');
     expect(logs.join(' ')).not.toContain('example.com');
+  });
+});
+
+describe('unreadable records', () => {
+  it('parseRecord flags bad JSON and non-objects instead of throwing', () => {
+    expect(parseRecord('f.json', '{nope')).toEqual({ file: 'f.json', bad: true });
+    expect(parseRecord('f.json', '')).toEqual({ file: 'f.json', bad: true });
+    expect(parseRecord('f.json', 'null')).toEqual({ file: 'f.json', bad: true });
+    expect(parseRecord('f.json', '{"a":1}')).toEqual({ file: 'f.json', json: { a: 1 } });
+  });
+  it('unionSocial skips a bad record, counts it once, and prefers a good copy from the other side', () => {
+    const ledger = [parseRecord('social/posted/a.json', '{bad'), parseRecord('social/posted/b.json', '{bad'), parseRecord('social/failed/c.json', '{"platform":"x","scheduledAt":"2026-12-01T00:00:00Z"}')];
+    const main = [parseRecord('social/posted/a.json', '{"platform":"x","postedAt":"2026-12-01T10:00:00Z"}')];
+    const out = unionSocial(ledger, main);
+    expect(out.skipped).toBe(1);
+    expect(out.posted).toEqual([{ platform: 'x', postedAt: '2026-12-01T10:00:00Z' }]);
+    expect(out.failed).toHaveLength(1);
   });
 });
 
