@@ -10,9 +10,23 @@
 # nothing but the committed files. The judge scores the caption `body` only. No LLM ever runs in the approval
 # workflow.
 #
-# pull_request_target: this file and every script it runs come from main. The
-# PR's queue files are fetched as git objects and read/written as DATA only
-# (regular files only, in a separate worktree); nothing from the PR is executed.
+# Two entry points, one gate (#7355). `pull_request_target` on a tree/draft PR,
+# and `workflow_dispatch` on main with input `pr` (sent by social-judge-sweep.yml
+# on the 5-minute clock, or by the owner), because GitHub stopped starting
+# pull_request_target runs on this public repo on 2026-12-02. The `resolve` job
+# (scripts/social/judge-target.mjs, no secrets) decides for both: PR open, base
+# main, same-repo head, tree/draft/* ref, PR author in TREE_PR_AUTHORS, every
+# commit author in TREE_COMMIT_AUTHORS, and for a dispatch a triggering actor
+# of sffan15-sys or github-actions[bot]. `judge` runs only on its ok and takes
+# the PR number and head ref from it. A draft is judged once with both paths
+# live: the sweep skips a PR whose head is already judged or that has a judge
+# run newer than its head commit, the per-PR concurrency group serialises the
+# two, and a second run finds the first run's judge commit at the head and
+# skips (below).
+#
+# Either way this file and every script it runs come from main. The PR's queue
+# files are fetched as git objects and read/written as DATA only (regular files
+# only, in a separate worktree); nothing from the PR is executed.
 #
 # After a judge commit lands with every score >= 4, this workflow dispatches
 # social-tree-approve.yml for the PR with SOCIAL_POSTER_PAT (the same identity
@@ -61,35 +75,66 @@ on:
         description: "Comma list of judge models to calibrate against judge-calibration/social/ (e.g. claude-opus-5-5); non-zero exit when a model misses the bars"
         type: string
         default: ""
+      pr:
+        description: "Judge this tree/draft PR number (leave empty for a calibration run)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
+  # No environment and no secrets: decides from the API only (scripts/social/judge-target.mjs).
+  resolve:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'pull_request_target' || inputs.pr != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      ok: ${{ steps.target.outputs.ok }}
+      pr: ${{ steps.target.outputs.pr }}
+      head_ref: ${{ steps.target.outputs.head_ref }}
+      head_sha: ${{ steps.target.outputs.head_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Decide whether the judge may run on this PR
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+          EVENT_NAME: ${{ github.event_name }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+        run: node scripts/social/judge-target.mjs resolve --pr "$PR" --repo "$REPO"
+
   judge:
-    # PR author list = TREE_PR_AUTHORS in scripts/social/tree-approve-gate.mjs.
-    if: >-
-      github.event_name == 'pull_request_target' &&
-      startsWith(github.head_ref, 'tree/draft/') &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      (github.event.pull_request.user.login == 'claude[bot]' || github.event.pull_request.user.login == 'sffan15-sys')
+    needs: resolve
+    if: needs.resolve.outputs.ok == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
       refused: ${{ steps.verdict.outputs.refused }}
-    # main-only environment (pull_request_target runs on the base ref); it holds SOCIAL_JUDGE_KEY.
+      pr: ${{ needs.resolve.outputs.pr }}
+    # main-only environment (both entry points run on main; resolve requires it); it holds SOCIAL_JUDGE_KEY.
     environment: social
     permissions:
       contents: write
       pull-requests: write
     # Never cancel: a cancel between the push and the dispatch would strand a passing draft.
     concurrency:
-      group: social-draft-judge-${{ github.event.pull_request.number }}
+      group: social-draft-judge-${{ needs.resolve.outputs.pr }}
       cancel-in-progress: false
     env:
       REPO: ${{ github.repository }}
-      PR: ${{ github.event.pull_request.number }}
-      HEAD_REF: ${{ github.head_ref }}
+      PR: ${{ needs.resolve.outputs.pr }}
+      HEAD_REF: ${{ needs.resolve.outputs.head_ref }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -285,7 +330,7 @@ jobs:
       cancel-in-progress: false
     env:
       REPO: ${{ github.repository }}
-      PR: ${{ github.event.pull_request.number }}
+      PR: ${{ needs.judge.outputs.pr }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -308,7 +353,7 @@ jobs:
         run: node scripts/social/rescue-refused-draft.mjs --pr "$PR" --repo "$REPO" --summary "$SUMMARY_DIR/judge-summary.md" --summary "$SUMMARY_DIR/judge-summary-2.md" --apply
 
   calibrate:
-    if: github.event_name == 'workflow_dispatch' && inputs.calibrate_models != ''
+    if: github.event_name == 'workflow_dispatch' && inputs.calibrate_models != '' && inputs.pr == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

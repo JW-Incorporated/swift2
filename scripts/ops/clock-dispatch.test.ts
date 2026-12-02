@@ -119,7 +119,7 @@ describe('clock-table.json', () => {
     expect(TABLE.map((e: { workflow: string }) => e.workflow)).toEqual([
       'bot-failure-triage.yml', 'watchdog.yml', 'routine-marjorie-ops.yml', 'news-worker.yml',
       'tidewatch.yml', 'tidewatch.yml', 'marjorie-status.yml', 'auto-merge-keepup.yml',
-      'social-approval-poll.yml', 'community-reaction-poll.yml', 'social-poster.yml', 'concert-photo-sourcing.yml',
+      'social-approval-poll.yml', 'social-judge-sweep.yml', 'community-reaction-poll.yml', 'social-poster.yml', 'concert-photo-sourcing.yml',
       'tidewatch-shadow-report.yml', 'tidewatch-shadow-report.yml',
     ]);
     for (const e of TABLE) {
@@ -140,7 +140,7 @@ describe('clock-table.json', () => {
   });
 
   it('serialises the social workflows (cancel-in-progress false) and gives them no dispatch inputs', () => {
-    for (const w of ['social-approval-poll.yml', 'social-poster.yml']) {
+    for (const w of ['social-approval-poll.yml', 'social-poster.yml', 'social-judge-sweep.yml']) {
       const src = readFileSync(path.join(root, '.github/workflows', w), 'utf8');
       expect(src).toMatch(/^concurrency:\n {2}group: \S+\n {2}cancel-in-progress: false$/m);
       expect(TABLE.find((e: { workflow: string }) => e.workflow === w).inputs).toBeUndefined();

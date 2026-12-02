@@ -74,7 +74,7 @@ poster still as a photo instead of the video
 
 ---
 
-## Tier 1 — GitHub Actions (31 automatic + 12 manual)
+## Tier 1 — GitHub Actions (33 automatic + 12 manual)
 
 Cadences are UTC. "LLM" = does this workflow itself call a model. Minute
 offsets are deliberately non-`:00`/`:30` — see `watchdog.yml`'s header on this
@@ -146,11 +146,13 @@ displace one of those, not add a third.
 These three are the clearest illustration of the two-tier model: each is the
 deterministic detector for a desk that supplies the judgment.
 
-### Social (3 automatic + 3 manual)
+### Social (5 automatic + 3 manual)
 
 | Workflow | Trigger | LLM | Mutates | Docs |
 |---|---|---|---|---|
 | [`social-poster.yml`](../.github/workflows/social-poster.yml) | **every 30 min** | no | **posts live to X, Instagram, Facebook**; commits queue state | header (the `social-ledger` dedupe design) + [`agents/growth.md`](agents/growth.md) |
+| [`social-draft-judge.yml`](../.github/workflows/social-draft-judge.yml) | a `tree/draft/*` PR touching `social/queue/` (`pull_request_target`), or a dispatch on main with `pr` | yes (judge + one rewrite) | commits signed `critique.judge` records to the draft branch, comments scores, dispatches `social-tree-approve.yml` on a clean pass | header + [`social/pipeline.md`](social/pipeline.md) § How the independent judge starts; both entry points pass the `resolve` job (`scripts/social/judge-target.mjs`) |
+| [`social-judge-sweep.yml`](../.github/workflows/social-judge-sweep.yml) | **every 15 min** (clock-dispatched) | no | dispatches `social-draft-judge.yml` with `pr` for open drafts nobody judged, at most 3 per sweep | header; exists because GitHub stopped starting `pull_request_target` runs here (#7355) |
 | [`growth-snapshot.yml`](../.github/workflows/growth-snapshot.yml) | daily 11:05 | no | commits `social/metrics/*.json` for the brief's Growth bullet | header |
 | [`social-video-render.yml`](../.github/workflows/social-video-render.yml) | Sun 09:14, or manual with item ids | no | opens one PR (branch `social/video-render`, not auto-merged) adding library videos, their poster stills (Git LFS) and `social/library/videos.json` entries; **posts nothing** | header + [`social/pipeline.md`](social/pipeline.md) § Video; main only, ids reach the script through `env:` and a strict pattern; retire when video posting is switched off for good |
 | [`social-audit.yml`](../.github/workflows/social-audit.yml) | **MANUAL** | no | opens/refreshes one "IG media audit" issue (recommends, cannot delete) | header |

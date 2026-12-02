@@ -7,6 +7,18 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — The social judge also starts from a trusted dispatch; a clock sweep dispatches it (#7355)
+
+**Decision (Claude, reversible).** `social-draft-judge.yml` gains a second entry point: `workflow_dispatch` on `main` with input `pr`. A new first job, `resolve` (`scripts/social/judge-target.mjs`, no environment, no secrets), gates both entry points: PR open, base `main`, same-repo head, `tree/draft/*` ref, PR author in `TREE_PR_AUTHORS`, every commit author in `TREE_COMMIT_AUTHORS`, and for a dispatch a triggering actor of `sffan15-sys` or `github-actions[bot]`. `judge` runs only on its ok and takes the PR number and head ref from it; `rescue` takes the PR from `judge`; `calibrate` now requires an empty `pr`. A new dispatch-only `social-judge-sweep.yml`, on the 5-minute clock (14-minute gap), dispatches the judge for open drafts that pass `resolve`, whose head is not the judge's or the stamp's own commit, that have a changed queue file without a judge record for its current body, and that have no judge run newer than the head commit; at most 3 per sweep.
+
+**Why.** Since 2026-12-02 GitHub does not start `pull_request_target` runs on this public repo (runs end in `startup_failure`), and that trigger was the judge's only entry point; without a judge record `social-tree-approve.yml` refuses every draft, so nothing posts. Whether to re-allow the trigger is a pending owner decision; this keeps posting independent of it. Both paths can stay live: a judge run, then a judge commit at the head, makes the other path skip.
+
+**Unchanged.** The judge's bar (every score at least 4), its rubric, rewrite pass and commits, the keys (`SOCIAL_JUDGE_KEY`, `SOCIAL_APPROVAL_KEY`), the approval workflow, and who may approve.
+
+**Reversal.** Revert the commit; the `pull_request_target` path works alone again once GitHub starts it.
+
+---
+
 ## 2026-12-02 — The judge scores the lead as if the headline were not shown; three teaser-lead negatives
 
 **Decision (Claude, reversible).** Follows "News leads state the news" below. The `context` rubric in `judge-prompt.ts` now says to judge the lead as if the HEADLINE line were not shown (a reader who sees only the lead must learn who did what), and a lead that only makes sense after the headline scores 2 or lower; the score-2 anchor gains the same case. No dimension, bar, schema or display order changed, and `leadFlags` stays measurement only.
