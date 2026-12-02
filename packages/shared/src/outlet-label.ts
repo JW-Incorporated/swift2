@@ -115,26 +115,55 @@ function registrableHost(hostname: string): string {
   return host;
 }
 
+function hostLabel(url: string): string | undefined {
+  let host: string;
+  try {
+    host = new URL(url).hostname.toLowerCase();
+  } catch {
+    return undefined;
+  }
+  const regHost = registrableHost(host);
+  return knownLabel(regHost) ?? (regHost || undefined);
+}
+
+const NAME_SEPARATOR = /\s+[—–|-]\s+/;
+const OFFICIAL_TAIL = /^(.*?)\s+[—–-]\s+official\s+(?:site|store|website|shop|merch)\s*$/i;
+const FEED_LABEL_TAIL = /\s+[—–-]\s+[^—–]*?\b(?:tag|topic|spotlight|section|category|feed)\s*$/i;
+const PAGE_TITLE_WORDS = /\b(?:breaking news|latest news)\b/i;
+const PAGE_TITLE_MAX = 60;
+const PAGE_TITLE_LEAD_MAX = 40;
+
+/**
+ * Normalises a non-empty stored name. Feed-label suffixes ("Deadline — Taylor Swift tag") are
+ * stripped; the artist's own "— official store/site" names and raw page titles resolve to the
+ * host label, or for a page title its leading outlet segment ("ABC News - Breaking News, ...").
+ * Returns undefined when the host label should be used instead.
+ */
+function cleanOutletName(name: string, url: string): string | undefined {
+  const official = OFFICIAL_TAIL.exec(name);
+  if (official) return hostLabel(url) ?? (official[1]?.trim() || undefined);
+  const stripped = name.replace(FEED_LABEL_TAIL, '').trim();
+  const candidate = stripped || name;
+  if (candidate.length > PAGE_TITLE_MAX || PAGE_TITLE_WORDS.test(candidate)) {
+    const lead = candidate.split(NAME_SEPARATOR)[0]?.trim() ?? '';
+    if (lead && lead.length <= PAGE_TITLE_LEAD_MAX && !PAGE_TITLE_WORDS.test(lead)) return lead;
+    return undefined;
+  }
+  return candidate;
+}
+
 /**
  * Derive a human-readable outlet label from a source.
- * - If `name` is non-empty after trim, returns it.
+ * - A non-empty `name` is normalised (feed-label suffix stripped, page title / artist-store
+ *   names resolved via the host) and returned.
  * - Otherwise derives from the URL host: strips www./m./amp. prefixes,
  *   checks KNOWN_HOSTS (and its parent domains), falls back to the bare host.
  * - Never returns "". Unparseable URL -> "Source".
  */
 export function outletLabel(source: { name?: string | null; url: string }): string {
   const trimmedName = source.name?.trim();
-  if (trimmedName) return trimmedName;
-
-  let host: string;
-  try {
-    host = new URL(source.url).hostname.toLowerCase();
-  } catch {
-    return 'Source';
-  }
-
-  const regHost = registrableHost(host);
-  return knownLabel(regHost) ?? (regHost || 'Source');
+  const cleaned = trimmedName ? cleanOutletName(trimmedName, source.url) : undefined;
+  return cleaned ?? hostLabel(source.url) ?? 'Source';
 }
 
 /**
