@@ -196,19 +196,27 @@ jobs:
             if ! gh api "repos/$REPO/git/ref/heads/news-digest" >/dev/null 2>&1; then
               gh api -X POST "repos/$REPO/git/refs" -f ref=refs/heads/news-digest -f sha="$GITHUB_SHA" >/dev/null || return 1
             fi
-            local attempt=1 sha
+            local attempt=1 sha meta
             while [ $attempt -le 3 ]; do
-              sha=$(gh api "repos/$REPO/contents/$STATS_FILE?ref=news-digest" --jq .sha 2>/dev/null || true)
+              sha=""
               : > "$existing"
               : > "$rolled"
-              if [ -n "$sha" ]; then
+              # On an HTTP error `gh api` prints the error body to stdout and exits non-zero, so
+              # the exit code decides, never the text: only a 404 means "no history yet".
+              if meta=$(gh api "repos/$REPO/contents/$STATS_FILE?ref=news-digest" 2>/dev/null); then
                 # History exists: never roll over a failed read, that would reset it.
-                if ! gh api "repos/$REPO/contents/$STATS_FILE?ref=news-digest" --jq .content 2>/dev/null | base64 -d > "$existing" || [ ! -s "$existing" ]; then
+                sha=$(printf '%s' "$meta" | jq -r '.sha // empty')
+                if [ -z "$sha" ] || ! printf '%s' "$meta" | jq -r '.content // empty' | base64 -d > "$existing" || [ ! -s "$existing" ]; then
                   echo "could not read existing cycle stats (attempt $attempt/3)" >&2
                   attempt=$((attempt + 1))
                   sleep 5
                   continue
                 fi
+              elif ! printf '%s' "$meta" | jq -e '.status == "404"' >/dev/null 2>&1; then
+                echo "could not look up existing cycle stats (attempt $attempt/3)" >&2
+                attempt=$((attempt + 1))
+                sleep 5
+                continue
               fi
               node scripts/news/roll-cycle-stats.mjs "$existing" "$new" "$rolled" || return 1
               if [ ! -s "$rolled" ]; then

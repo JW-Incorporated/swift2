@@ -50,6 +50,18 @@ On the same set v2 scored 0 different-event joins and 0 mixed stories, raising e
 
 ---
 
+## 2026-12-02 — News outlets: subdomain tier lookup, Google News redirects never count as a host, 15 clear-case outlets added
+
+**Decision (Claude, reversible).** (1) `lookupOutletTier` falls back to parent domains (full host, then one leading label stripped at a time, never below two labels; an exact key always wins), so `ftw.usatoday.com` and `amp.axios.com` resolve like `usatoday.com` and `axios.com`; it now agrees with `isEstablishedDomain`. (2) `sourcesClearFloor` drops `news.google.com` from its host set, so an unresolved redirect is not one of the "two distinct hosts" (`apps/worker/README.md`: only a resolved publisher link earns a tier or corroborates). (3) Added as established: foxnews.com, independent.co.uk, the-independent.com, irishtimes.com, latimes.com, wsj.com, barrons.com, telegraph.co.uk, cbc.ca, scmp.com, upi.com, axios.com, thewrap.com, musicweek.com, musicrow.com (national news desks, a wire service, music and entertainment trade papers).
+
+**Why / measured.** On a 14-day dump the 15 outlets let about 11 more stories clear the floor, most of them duplicates of events already published; the lookup fix affects only subdomain links; the redirect-host fix would have changed one story (a `news.google.com` link plus one publisher subdomain cleared the floor).
+
+**Unchanged.** The floor rule (one official/established source, or two distinct hosts), and the refusals above (Yahoo, E! Online, InStyle, Page Six, Cosmopolitan, TMZ, Daily Mail, gossip and shopping outlets). `ew.com` and `vulture.com` are not added. The rumor `sourceTier` gate reads the same list, so it also accepts the 15 domains.
+
+**Follow-ups.** Same-publisher subdomains still count as two hosts (`yahoo.com` plus `sports.yahoo.com`). Stored rows keep their old tier until re-resolved.
+
+---
+
 ## 2026-12-02 — The judge scores the lead as if the headline were not shown; three teaser-lead negatives
 
 **Decision (Claude, reversible).** Follows "News leads state the news" below. The `context` rubric in `judge-prompt.ts` now says to judge the lead as if the HEADLINE line were not shown (a reader who sees only the lead must learn who did what), and a lead that only makes sense after the headline scores 2 or lower; the score-2 anchor gains the same case. No dimension, bar, schema or display order changed, and `leadFlags` stays measurement only.
