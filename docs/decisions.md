@@ -17,6 +17,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Follow-ups.** Same-publisher subdomains still count as two hosts (`yahoo.com` plus `sports.yahoo.com`). Stored rows keep their old tier until re-resolved.
 
+---
+
+## 2026-12-02 — The judge scores the lead as if the headline were not shown; three teaser-lead negatives
+
+**Decision (Claude, reversible).** Follows "News leads state the news" below. The `context` rubric in `judge-prompt.ts` now says to judge the lead as if the HEADLINE line were not shown (a reader who sees only the lead must learn who did what), and a lead that only makes sense after the headline scores 2 or lower; the score-2 anchor gains the same case. No dimension, bar, schema or display order changed, and `leadFlags` stays measurement only.
+- **Fixtures:** three negatives added (11 total), each a gold copy differing only in `lead`: `neg-teaser-no-news` (base `b4e221b7a812`, an event with no news stated), `neg-teaser-needs-headline` (base `469929ed34a0`, "this" with no referent) and `neg-teaser-hint-only` (base `3048a3491cb0`, only hints that something changed). All must fail on `context`.
+- **Gold edit:** the `3048a3491cb0` lead said the site "has given it a room of its own" and never said an archive section was added. Its first sentence now reads "Taylor's official site has added an archive section for her debut album, which is turning 20." (facts f1, f3 unchanged). The same edit is applied to `neg-voice-mean`, which reused that lead verbatim. The other gold leads state the news and are unchanged.
+
+**Why.** The judge saw the headline before the lead, so a lead that only made sense after the headline could pass, and no fixture proved the judge catches a teaser lead.
+
+- **Second gold edit (repetition):** two calibration runs of the judge already on `main` (2026-12-02) failed gold `b4e221b7a812` on `non_repetition` in 3 of 6 passes, each time for the same reason: the publishing deal at 14 is stated in the lead, in the speech sentence and again in the reaction line. One run missed the gold bar because of it (4, 4, 4 of 5). The reaction line now reads "It is a sweet full-circle moment." in the gold post and in the negative that copies it. The bar is unchanged.
+- **Third gold edit (stock closers):** the first run that really tested this branch (11 of 11 negatives, 30 of 30 legacy) failed gold on `voice`: `3048a3491cb0` in all three passes and `9cad19630278` in one, each time naming a "Swifties will happily ..." closing line, the stock closer the writer's draft checks have rejected since "Fresh-draft checks" above. Gold must model the current rules, so both closers are now specific to the story, and the `3048a3491cb0` lead (flattened by the first gold edit) reads "Taylor's official site has given her debut album its own archive section as the record turns 20. Fans spotted the new section in late October, ..." (same edits in the negatives that copy those lines).
+- **`code_ref` never took effect:** `writer-tune.yml` checked out `code_ref`, then `setup-repo` checked out the dispatch ref again, so every "branch" run tested the dispatch ref (the summary's `codeSha` and the negative count show it). `setup-repo` now gets the same ref. Until this is on `main`, test a branch by dispatching the workflow on that branch.
+
+**Calibration (required before merge).** The run required by "News leads state the news" must pass on this branch before merge: `writer-tune.yml` dispatched on this branch, `calibrate_models=claude-opus-5-5`, 11 of 11 negatives failing on their named dimension. **Passed 2026-12-02** (run 46980965817 on commit `1b843ddaf`): gold 5, 5, 5 of 5; negatives 11 of 11; legacy 30 of 30.
+
 **Reversal.** Revert the commit.
 
 ---
