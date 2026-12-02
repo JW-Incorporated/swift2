@@ -150,7 +150,13 @@ export function clusterBatch<T extends ClusterableItem>(
         score: best.score,
       });
     } else {
-      if (options.diagnostics) reportNewStory(item, key, work, options.diagnostics);
+      if (options.diagnostics) {
+        try {
+          reportNewStory(item, key, work, options.diagnostics);
+        } catch {
+          // Observe-only: a failing explainer or logger must never fail clustering.
+        }
+      }
       const story: WorkStory = { newIndex: newStoryCount, keys: [key], labels: [labelOf(item)] };
       work.push(story);
       assignments.push({ item, similarityKey: key, newStoryIndex: newStoryCount, score: 0 });

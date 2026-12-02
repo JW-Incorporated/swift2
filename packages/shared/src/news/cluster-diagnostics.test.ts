@@ -140,6 +140,15 @@ describe('clusterBatch diagnostics', () => {
     }
   });
 
+  it('clusters identically when the explainer or the logger throws', () => {
+    const plain = clusterBatch(WEDDING_GROUP, [], provider, OPTS);
+    const boom = () => {
+      throw new Error('diagnostics failure');
+    };
+    expect(clusterBatch(WEDDING_GROUP, [], provider, { ...OPTS, diagnostics: { explain: boom, onNewStory: () => {} } })).toEqual(plain);
+    expect(clusterBatch(WEDDING_GROUP, [], provider, { ...OPTS, diagnostics: { explain, onNewStory: boom } })).toEqual(plain);
+  });
+
   it('does not mutate the caller\'s existing-story labels', () => {
     const labels = [{ title: 'Old', host: 'old.com' }];
     const existing: ExistingStory[] = [
