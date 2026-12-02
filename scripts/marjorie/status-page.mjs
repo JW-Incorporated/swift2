@@ -60,7 +60,7 @@ export async function main(argv = process.argv.slice(2), {
 /** The regions a render carries over from the body already on the issue. */
 function withPreserved(data, body) {
   const kept = readPreserved(body);
-  return { ...data, note: kept.note, ping: kept.ping, held: kept.held, traffic: readTraffic(body), recap: readRecap(body), pingState: readPingState(body) };
+  return { ...data, note: kept.note, ping: kept.ping, held: kept.held, traffic: readTraffic(body), health: kept.health, recap: readRecap(body), pingState: readPingState(body) };
 }
 
 /**
