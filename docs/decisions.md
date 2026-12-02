@@ -7,6 +7,21 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — Live items gain a late official video; the curated lane owns a video once it is curated
+
+**Decision (reversible).** The news worker runs an embed pass at the end of every cycle (`apps/worker/src/extract/embed-pass.ts`, #7320). The lane rule is the one set in the build brief for #7320; the slice 6 entry below had left it open as an owner call.
+- **Lane ownership.** A video belongs to the curated lane once the seed cites its id. The pass never attaches such an id to a live item, and it removes the embed from a live item whose id is later curated, so that item is an image card again. This also covers embeds set at extraction, which nothing removed before. The lookup is the one ingest uses (`readCuratedVideoIds`); if the seed cannot be read the pass stops and attaches nothing.
+- **Attach.** A published live item with no embed takes a video from a source that attached to its story after the item was written, when `resolveYouTubeEmbed` accepts it (the same allowlist and oEmbed check as extraction; there is no second verifier). The source becomes a credit on the item. Text, facts, date, image, heat, tier and every gate column are untouched: the pass cannot publish, un-hold, re-rank or re-open anything, and it never writes to `news_story`.
+- **One video per item.** Taylor Swift's own channel first, then the earliest upload, then the video id. A video already on another live item is skipped.
+- **Bounds.** Items inside their feed life (90 days, `CURRENT_ITEM_EXPIRY_DAYS`); at most 5 embeds attached and 15 videos verified per cycle, one oEmbed call per video per cycle. A source is considered only for the 24 hours after it attached, so a video that fails verification is tried on at most that day's cycles and then never again. No marker is stored and no column was added.
+- **Kill switch and visibility.** `NEWS_EMBED_PASS` in `news-worker.yml` (`'on'`; unset is on). The `cycle complete` stats carry `embedsChecked`, `embedsAttached`, `embedsCleared` and `embedPassWarnings`, and every attach, clear and rejected candidate logs the item id, video id and channel. A failure in the pass is a warning, never a cycle error.
+
+**Why.** News about an event is published hours before the official video goes up. The upload then joins the story as one more source, but extraction selects only stories it has not extracted, so the embed was never resolved: 0 of 52 live items had a video on 2026-12-02. Remembering a failed check on the item was rejected: the nearest existing column is `updated_at`, which the masthead shows as "Updated Nh ago", and a one-shot check would lose a video to a single oEmbed timeout.
+
+**Not covered.** An upload that forms its own story and is merged into an existing item by the same-event gate (#7320 item 1), and sources that attached more than 24 hours before the first cycle running this code.
+
+**Reversal.** Set `NEWS_EMBED_PASS: 'off'` in `news-worker.yml`. Embeds already attached stay until cleared by hand (`update current_item set embed = null, media_kind = 'image'` on those rows); reverting the commit removes the pass.
+
 ## 2026-12-02 — Video-first slice 6: allowlisted YouTube channels become worker sources; supply measured
 
 **Decision (Claude, reversible; the tier list is the owner's to sign off).** Plan: `docs/plans/2026-10-31-video-first.md` slice 6.
