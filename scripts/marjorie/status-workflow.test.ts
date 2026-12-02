@@ -69,6 +69,18 @@ describe('marjorie-status.yml', () => {
     expect(reply).not.toContain('comment.id }}\n      cancel');
     expect(reply).toContain('git checkout --force --quiet main');
   });
+  it('caches the pipeline verdict in a soft, secret-free step before the render, forceable by dispatch', () => {
+    const render = job(status, 'render', 'heal');
+    const step = render.split('      - name: ').find((s) => s.startsWith('Cache the pipeline verdict')) ?? '';
+    expect(step).toContain('continue-on-error: true');
+    expect(step).toContain('timeout-minutes: 3');
+    expect(step).toContain('GH_TOKEN: ${{ github.token }}');
+    for (const k of ['SOCIAL_FREEZE', 'CONTENT_AUTOMERGE_FREEZE', 'ROUTINES_PAUSED']) expect(step).toContain(`${k}: \${{ vars.${k} }}`);
+    expect(step).not.toContain('secrets.');
+    expect(step).toContain("node scripts/ops/pipeline-health.mjs --apply ${{ inputs.health_force && '--force' || '' }}");
+    expect(render.indexOf('Cache the pipeline verdict')).toBeLessThan(render.indexOf('Rewrite the status issue'));
+    expect(status).toMatch(/workflow_dispatch:\n {4}inputs:\n {6}health_force:\n(?: {8}[^\n]*\n)* {8}type: boolean/);
+  });
   it('may dispatch the free-text relay, with actions: write on the reply job only', () => {
     expect(job(status, 'reply', '')).toContain('actions: write');
     expect(job(status, 'render', 'reply')).not.toContain('actions: write');

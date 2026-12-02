@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { loadForceCandidates } from './backfill-force-load';
 import { runBackfill } from './backfill-run';
 import type { ForceDeps } from './backfill-types';
+import { processTextCompose } from './draft-checks.test-helpers';
 import type { ExtractUsageStore } from './usage-store';
 
 const FUTURE = new Date(Date.now() + 30 * 86_400_000).toISOString();
@@ -228,6 +229,23 @@ describe('attempt marker and ordering', () => {
     const result = await runBackfill(missing.db, { dryRun: false, mode: 'force', reportDir: reportDir(), force: deps() });
     expect(result.errors).toEqual([]);
     expect(result.force?.processed).toBe(1);
+  });
+});
+
+describe('fresh-draft checks stay off in backfill', () => {
+  it('a process-text draft on a live row is not held by them, so retire_unwritable cannot retire it', async () => {
+    const strong = [{ name: 'People', url: 'https://people.com/a', tier: 'established' }];
+    const { db, calls } = fakeDb([row('live', { sources: strong, source_tier: 'established', status: 'reported' })]);
+    const { compose, seenStores } = processTextCompose();
+    const dir = reportDir();
+    const result = await runBackfill(db, { dryRun: true, mode: 'force', retireUnwritable: true, reportDir: dir, force: deps(compose) });
+    expect(seenStores).toHaveLength(1);
+    expect(seenStores[0]).not.toHaveProperty('draftChecks');
+    const line = JSON.parse(readFileSync(join(dir, 'backfill-report.jsonl'), 'utf8').trim());
+    expect(line.outcome).not.toBe('writing_hold');
+    expect(line.holdReason ?? null).toBeNull();
+    expect(result.force?.retired ?? 0).toBe(0);
+    expect(calls.filter((c) => c.values.redline_ok === false)).toEqual([]);
   });
 });
 

@@ -90,6 +90,30 @@ This list was documented but unchecked until issue #461: the literal
 phrases above (minus "Exclamation-stacked hype," which isn't a fixed
 string) are now matched by `content.voice.ai-tell` in the same checker.
 
+### Enforced by code on fresh news drafts (2026-12-02)
+
+The hourly news worker cycle (not backfill runs) checks every fresh two-pass draft (lead and body) for three
+things this guide and the writer prompt already forbid; the list lives in
+`packages/shared/src/current-item-draft-checks.ts`:
+
+- **Stock closers** — lines that could end any story ("a very Showgirl kind
+  of flex", "hard time picking a favorite", "nobody would be mad about it",
+  "the sweetest apology this fandom could ask for", "a lovely way to close").
+- **Process text** — the pipeline describing itself ("automated
+  monitoring", "the alerts do not specify", "the provided facts", a leaked
+  `[f1]` fact id).
+- **Said-to hedges** — "is said to have", "was reported to be", "reported
+  as", counted with the existing hedge counter under its existing limits
+  (none in the lead, two in the body).
+
+Quoted words are never checked. Process text is **strict**: a trip sends the
+draft back once with the phrase named, and a second trip holds it. Stock
+closers and said-to hedges are **advisory: they can improve a post, but they
+can never hold one**. The draft is sent back once to cut the phrase. If the
+rewrite does not make it, the original draft is judged as it always was.
+Stored, already-live items are not re-checked. Teaser leads are judged by the model, not by code (decision
+2026-12-02).
+
 ### Before / after
 
 > **Bad (wire/AI voice):** "Taylor Swift was photographed wearing a notable

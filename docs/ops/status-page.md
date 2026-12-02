@@ -19,6 +19,51 @@ the same shape and costs no model tokens.
 | Tree | Posts in `social/posted/` published in the last 7 days; open `social-draft` PRs awaiting approval. |
 | Marjorie's note | Her ≤12-line judgment, written by the morning brief routine. Kept across re-renders. |
 
+## Pipeline health (the first section)
+
+`## 🚦 Pipeline health` answers "is the automated pipeline running well?" with one
+line: 🟢 all clear, 🟡 worth a look, or 🔴 needs attention, then only the checks that
+are not green, then every check inside a collapsed block. It checks outcomes, not
+whether a workflow ran. Logic: `scripts/ops/pipeline-health/` (`assertions.mjs` one
+pure function per check, `thresholds.mjs` every number, `collect.mjs` the only I/O,
+`verdict.mjs` roll-up + cache + page lines). The page and logs carry counts, ages,
+PR/issue numbers and platform names only, never headlines, captions, URLs or usernames.
+
+| Check | What it measures | Yellow / red |
+|---|---|---|
+| N1 | Age of the newest item on the live news feed (`updatedAt`) | over 30h / over 60h |
+| N2 | Every visible live item passes the publish gate (image included) | never / any failure |
+| N3 | Share of the current era's curated moments with a video (seed file) | under 30% / under 15% |
+| N3L | Live items from the last 14 days with a video | shown only, never counted |
+| S1 | Each of the last 3 complete UTC days has an Instagram and an X post (ledger branch + main) | 1 platform-day missing / 2+ missing, or yesterday missing both |
+| S2 | Each platform has a queue item carrying an `approval` due in the next 48h | either has none / never |
+| S3 | `social/failed` records from the last 72h | 1+ / 3+ |
+| S4 | `SOCIAL_FREEZE`, `CONTENT_AUTOMERGE_FREEZE`, `ROUTINES_PAUSED` set (repo variables) | any set (named) / never |
+| V1 | Age of the newest merged `vault/*` PR | over 36h / over 60h |
+| P1 | Non-draft PRs with auto-merge armed, by arm time (skips `hold`, `cie:escalate`, `founder-decision`) | oldest over 6h / over 24h |
+| A1 | Open `watchdog-alert` issues, by age | any over 48h / any over 5 days |
+| H1 | The cached verdict itself is stale (checked by the renderer) | never / over 26h, or never computed |
+
+Roll-up: red if any red; yellow if any yellow or unknown; info never counts. The same
+check `unknown` on two runs in a row becomes red, and a yellow that has lasted 7 days
+becomes red, so a standing warning cannot become wallpaper. Every threshold is a named
+constant in `thresholds.mjs`.
+
+How it runs: the `render` job's "Cache the pipeline verdict" step (before the
+render, `continue-on-error`, 3 minutes max, no secret) runs `pipeline-health.mjs --apply`,
+which stores the verdict in a hidden `<!-- status-health {...} -->` marker in this issue's
+body, the same way the traffic numbers are cached. It recomputes at most every 6 hours while
+green and on every hourly run while not green. The renderer only reads the cache, so a dead
+compute step shows up as red (H1) instead of a stale green. v1 pings and files nothing.
+
+- **Preview**: `node scripts/ops/pipeline-health.mjs --dry-run` (the default) prints the
+  verdict from the public feed, git and `gh`, writing nothing. Never run `--apply` by hand.
+- **Force a recompute now**: dispatch `marjorie-status` with `health_force` ticked.
+- **Turn it off**: delete the "Cache the pipeline verdict" step from
+  `.github/workflows/marjorie-status.yml`; the section then goes red
+  ("the cached verdict is ... old") after 26 hours. To remove the section too, drop the `renderHealthLines`
+  line in `scripts/marjorie/lib/status-render.mjs`.
+
 ## When it updates
 
 `.github/workflows/marjorie-status.yml`, job `render`: every hour (`7 * * * *`),

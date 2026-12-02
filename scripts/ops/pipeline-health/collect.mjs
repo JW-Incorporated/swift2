@@ -1,0 +1,146 @@
+// Thin I/O, one function per input. Each returns exactly the shape its
+// assertion reads; collectAll() turns a throw into null so one dead source
+// makes only its own checks `unknown` and never stops the others.
+/* global AbortSignal */ // Node 17.3+ built-in, same convention as feed-quality-check.mjs
+import { spawnSync } from 'node:child_process';
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { SLUG_TO_ERA_ID } from '../../lib/longlive-sync-shared.mjs';
+import { CURRENT_ERA_ID, SITE_ORIGIN } from '../../watchdog/feed-quality-check.mjs';
+import * as T from './thresholds.mjs';
+
+const LEDGER_BRANCH = 'social-ledger';
+const LEDGER_REF = `refs/remotes/origin/${LEDGER_BRANCH}`;
+const FETCH_TIMEOUT_MS = 30_000;
+
+function git(root, args, input) {
+  const r = spawnSync('git', args, { cwd: root, input, maxBuffer: 256 * 1024 * 1024 });
+  if (r.status !== 0) throw new Error(`git ${args[0]} exited ${r.status}`);
+  return r.stdout;
+}
+
+/** Parses `git cat-file --batch` output into a Map<sha, Buffer>. */
+export function parseCatFile(buf) {
+  const out = new Map();
+  let pos = 0;
+  while (pos < buf.length) {
+    const nl = buf.indexOf(0x0a, pos);
+    if (nl < 0) break;
+    const [sha, type, size] = buf.toString('utf8', pos, nl).split(' ');
+    if (type !== 'blob') { pos = nl + 1; continue; }
+    const start = nl + 1;
+    out.set(sha, buf.subarray(start, start + Number(size)));
+    pos = start + Number(size) + 1;
+  }
+  return out;
+}
+
+/** One file's parse, never throwing: an unreadable record is flagged (and later counted), not fatal. */
+export function parseRecord(file, text) {
+  try {
+    const json = JSON.parse(text);
+    return json && typeof json === 'object' ? { file, json } : { file, bad: true };
+  } catch {
+    return { file, bad: true };
+  }
+}
+
+function readLedger(root) {
+  const shallow = git(root, ['rev-parse', '--is-shallow-repository']).toString().trim() === 'true';
+  git(root, ['fetch', '--quiet', ...(shallow ? ['--depth=1'] : []), 'origin', `+refs/heads/${LEDGER_BRANCH}:${LEDGER_REF}`]);
+  const files = git(root, ['ls-tree', '-r', LEDGER_REF, '--', 'social/posted', 'social/failed']).toString()
+    .split('\n').map((l) => /^\d+ blob ([0-9a-f]+)\t(.+\.json)$/.exec(l)).filter(Boolean).map((m) => ({ sha: m[1], file: m[2] }));
+  if (!files.length) return [];
+  const blobs = parseCatFile(git(root, ['cat-file', '--batch'], `${[...new Set(files.map((f) => f.sha))].join('\n')}\n`));
+  return files.map(({ sha, file }) => parseRecord(file, blobs.get(sha)?.toString('utf8')));
+}
+
+function readDirJson(root, dir) {
+  const full = path.join(root, dir);
+  let names;
+  try {
+    names = readdirSync(full);
+  } catch (e) {
+    if (e?.code === 'ENOENT') return [];
+    throw e;
+  }
+  return names.filter((f) => f.endsWith('.json')).map((f) => parseRecord(`${dir}/${f}`, readFileSync(path.join(full, f), 'utf8')));
+}
+
+/** Union of the ledger branch and main, keyed by file path. Reads only; nothing is checked out. */
+export function unionSocial(ledgerFiles, mainFiles) {
+  const byFile = new Map();
+  for (const r of [...ledgerFiles, ...mainFiles]) if (!r.bad || !byFile.has(r.file)) byFile.set(r.file, r);
+  const posted = [];
+  const failed = [];
+  let skipped = 0;
+  for (const [file, r] of byFile) {
+    if (r.bad) { skipped += 1; continue; }
+    const j = r.json;
+    if (file.startsWith('social/posted/')) posted.push({ platform: j.platform, postedAt: j.postedAt });
+    else if (file.startsWith('social/failed/')) failed.push({ platform: j.platform, ts: j.lastAttemptAt ?? j.scheduledAt });
+  }
+  return { posted, failed, skipped };
+}
+
+const jsonOf = async (gh, args) => JSON.parse((await gh(args)).stdout || '[]');
+
+export function makeCollectors({ fetchImpl = fetch, gh, env = process.env, root, repo }) {
+  return {
+    feed: async () => {
+      const res = await fetchImpl(`${SITE_ORIGIN}/vault/live/${CURRENT_ERA_ID}`, { headers: { 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+      if (!res.ok) throw new Error(`feed HTTP ${res.status}`);
+      const body = await res.json();
+      return { items: Array.isArray(body?.items) ? body.items : null };
+    },
+    era: async () => {
+      const slug = Object.entries(SLUG_TO_ERA_ID).find(([, id]) => id === CURRENT_ERA_ID)?.[0] ?? CURRENT_ERA_ID;
+      const load = async (dir) => (await import(pathToFileURL(path.join(root, 'supabase/seed', dir, `${slug}.mjs`)).href)).default;
+      const seen = new Set();
+      const videoRecords = ((await load('videos')).videos ?? []).filter((v) => {
+        const key = String(v?.slug ?? '').trim();
+        if (!key || !String(v?.title ?? '').trim() || !Array.isArray(v.sources) || !v.sources.length || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      }).map((v) => ({ slug: v.slug }));
+      const moments = ((await load('content')).items ?? []).map((it) => {
+        const v = it?.video ?? it?.moment?.video;
+        return { id: it.slug, video: v?.youtubeId && v?.title ? { youtubeId: v.youtubeId, title: v.title } : undefined };
+      });
+      return { moments, videoRecords };
+    },
+    social: async () => unionSocial(readLedger(root), [...readDirJson(root, 'social/posted'), ...readDirJson(root, 'social/failed')]),
+    queue: async () => {
+      const files = readDirJson(root, 'social/queue');
+      return {
+        skipped: files.filter((f) => f.bad).length,
+        items: files.filter((f) => !f.bad).map(({ json }) => ({
+          platform: json.platform, scheduledAt: json.scheduledAt, approved: Boolean(json.approval && typeof json.approval === 'object'),
+        })),
+      };
+    },
+    switches: async () => Object.fromEntries(T.S4_SWITCHES.map((k) => [k, env[k] ?? ''])),
+    vaultPrs: async () => jsonOf(gh, ['pr', 'list', '--repo', repo, '--state', 'merged', '--search', 'head:vault/', '--limit', '20', '--json', 'number,headRefName,mergedAt'])
+      .then((rows) => rows.filter((r) => String(r.headRefName).startsWith('vault/'))),
+    openPrs: async () => (await jsonOf(gh, ['pr', 'list', '--repo', repo, '--state', 'open', '--limit', '200', '--json', 'number,isDraft,labels,autoMergeRequest']))
+      .map((p) => ({ number: p.number, isDraft: p.isDraft, labels: (p.labels ?? []).map((l) => l.name), autoMergeRequest: p.autoMergeRequest })),
+    alerts: async () => jsonOf(gh, ['issue', 'list', '--repo', repo, '--state', 'open', '--label', T.A1_LABEL, '--limit', '100', '--json', 'number,createdAt']),
+  };
+}
+
+const scrub = (e) => String(e?.message ?? e).replace(/https?:\/\/\S+/g, '<url>').split('\n')[0].slice(0, 100);
+
+/** Runs every collector; a throw becomes null (and one log line) for that input only. */
+export async function collectAll(collectors, log = () => {}) {
+  const out = {};
+  await Promise.all(Object.entries(collectors).map(async ([name, fn]) => {
+    try {
+      out[name] = await fn();
+    } catch (e) {
+      log(`pipeline-health: collector ${name} failed (${scrub(e)})`);
+      out[name] = null;
+    }
+  }));
+  return out;
+}
