@@ -23,6 +23,16 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — The pipeline-health verdict raises one alert, and alerts already tracked as human actions do not turn it red
+
+**Decision (Claude, reversible).** A red verdict opens ONE `watchdog-alert` issue, `Pipeline health is red`, only after two consecutive red computations (or a stale cache, which is red at once); it re-raises only when the set of red check ids changes, and closes on the first non-red computation. Separately, an open `watchdog-alert` that an open `HUMAN-ACTIONS.md` entry names by issue number no longer counts toward A1; it is listed in the info line A1H as HA numbers. The alert runs as an hourly step in `watchdog.yml`, which already holds the alerting environment and `issues: write`.
+
+**Why.** #7337 reported a verdict but notified nobody, and a red nobody hears about is another silent failure. A1 was red on alerts waiting on the owner and already tracked (#6624 -> HA #150), which would hold the alert open forever and teach everyone to ignore it. Two consecutive reds filters a one-hour blip; re-raising only on a changed set keeps a standing red from posting hourly. The ids last announced are read back from the alert issue itself (no new store); any author can post that line, which at worst suppresses one re-raise, never the alert.
+
+**Alternatives.** Alert on the first red (noisy); re-raise every hour (noise); host the step in `marjorie-status.yml` (works, but the watchdog job is where every other alert already lives); match entries by workflow name (no current entry needs it).
+
+---
+
 ## 2026-12-02 — A reviewed batch of corrections can be applied to published live items
 
 **Decision (reversible).** The `correct-current-item` workflow (main only, dispatch only) takes `batch` (a file name in `scripts/news/batches/`, matched against `^[a-z0-9][a-z0-9-]{0,80}\.json$`) and `apply_batch` (false by default, a dry run that writes nothing). It runs `scripts/news/correct-live-batch.mjs`; the headline and video modes are unchanged, and the three modes refuse to run together. The first batch is `2026-12-02-feed-audit.json`, from an editor's audit of the 53 live items.

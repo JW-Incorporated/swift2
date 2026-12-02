@@ -46,9 +46,9 @@ const item = {
 const rec = (file: string, data: Record<string, unknown>) => ({ file, data });
 
 describe('the committed social/library/videos.json', () => {
-  it('is a valid index with no videos yet — so no video draft can bind to anything', () => {
+  it('is a valid index — and a draft naming an id that is not in it cannot bind', () => {
     const videos = loadVideoLibrary(ROOT);
-    expect(videos).toEqual([]);
+    expect(videos.some((video: { id: string }) => video.id === entry.id)).toBe(false);
     expect(validateVideoLibrary(videos)).toEqual([]);
     expect(validateVideoBinding(item, videos)[0]).toContain('is not in social/library/videos.json');
   });
