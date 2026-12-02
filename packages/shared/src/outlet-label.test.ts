@@ -1,6 +1,6 @@
 // W2a tests for outletLabel and dedupeSourcesByOutlet.
 import { describe, expect, it } from 'vitest';
-import { dedupeSourcesByOutlet, outletLabel } from './outlet-label';
+import { dedupeSourcesByOutlet, isPlaceholderOutletName, outletLabel } from './outlet-label';
 
 describe('outletLabel', () => {
   it('returns a non-empty name unchanged', () => {
@@ -55,6 +55,20 @@ describe('outletLabel', () => {
     for (const name of ['102.7 Coyote Country', 'People.com', 'ABC7 Los Angeles', 'The Hollywood Reporter', 'AOL.com', 'Ratings Game Music', 'Go Fug Yourself']) {
       expect(outletLabel({ name, url: 'https://news.google.com/rss/articles/x' })).toBe(name);
     }
+  });
+
+  it('credits the publisher the link names when the stored name is a placeholder', () => {
+    for (const name of ['unknown', 'Google News', 'Google News — "Taylor Swift" search']) {
+      expect(isPlaceholderOutletName(name)).toBe(true);
+      expect(outletLabel({ name, url: 'https://www.billboard.com/music/x' })).toBe('Billboard');
+      expect(outletLabel({ name, url: 'https://www.tvinsider.com/1/x' })).toBe('tvinsider.com');
+    }
+    expect(isPlaceholderOutletName('  ')).toBe(true);
+    expect(isPlaceholderOutletName('Unknown Mortal Orchestra')).toBe(false);
+  });
+
+  it('cannot name a publisher from an opaque aggregator link alone', () => {
+    expect(outletLabel({ name: 'unknown', url: 'https://news.google.com/rss/articles/AU_x' })).toBe('Google News');
   });
 });
 

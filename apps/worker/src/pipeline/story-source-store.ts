@@ -9,6 +9,7 @@ import {
   type StorySourceRow,
 } from './story-sources';
 import { reopenNewlyWorthy, supabaseReopenUnpublished } from './story-source-reopen';
+import { readPublisher } from '../sources/rss';
 import { writerMode } from '../extract/v2-stage';
 
 export interface RawItemRow {
@@ -87,6 +88,10 @@ export function supabaseStore(db: SupabaseClient): StorySourceStore {
 }
 
 export function candidateFromRaw(storyId: string, raw: RawItemRow): StorySourceCandidate {
+  const { publisher, publisherUrl } = readPublisher(
+    { _: raw.publisher ?? undefined, url: raw.publisher_url ?? undefined },
+    raw.news_source.source_type === 'google_news' ? raw.title : undefined,
+  );
   return {
     storyId,
     rawItemId: raw.id,
@@ -95,8 +100,8 @@ export function candidateFromRaw(storyId: string, raw: RawItemRow): StorySourceC
     snippet: raw.snippet,
     author: raw.author,
     sourceType: raw.news_source.source_type,
-    outletName: raw.publisher?.trim() || raw.news_source.name,
-    publisherUrl: raw.publisher_url,
+    outletName: publisher || raw.news_source.name,
+    publisherUrl: publisherUrl ?? null,
     articleUrl: raw.url,
     url: raw.url,
     tier: raw.resolved_tier ?? raw.news_source.tier,

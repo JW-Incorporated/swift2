@@ -132,6 +132,13 @@ const FEED_LABEL_TAIL = /\s+[—–-]\s+[^—–]*?\b(?:tag|topic|spotlight|sect
 const PAGE_TITLE_WORDS = /\b(?:breaking news|latest news)\b/i;
 const PAGE_TITLE_MAX = 60;
 const PAGE_TITLE_LEAD_MAX = 40;
+const PLACEHOLDER_NAME = /^(?:unknown$|google news\b)/i;
+
+/** True for a stored name that credits no publisher: empty, the story-source plan's "unknown", or the aggregator's own name. */
+export function isPlaceholderOutletName(name: string | null | undefined): boolean {
+  const text = name?.trim() ?? '';
+  return text === '' || PLACEHOLDER_NAME.test(text);
+}
 
 /**
  * Normalises a non-empty stored name. Feed-label suffixes ("Deadline — Taylor Swift tag") are
@@ -140,6 +147,7 @@ const PAGE_TITLE_LEAD_MAX = 40;
  * Returns undefined when the host label should be used instead.
  */
 function cleanOutletName(name: string, url: string): string | undefined {
+  if (isPlaceholderOutletName(name)) return undefined;
   const official = OFFICIAL_TAIL.exec(name);
   if (official) return hostLabel(url) ?? (official[1]?.trim() || undefined);
   const stripped = name.replace(FEED_LABEL_TAIL, '').trim();

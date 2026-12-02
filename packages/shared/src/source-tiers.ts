@@ -86,6 +86,15 @@ export function lookupOutletTier(domain: string): OutletTierEntry | undefined {
   return OUTLET_TIER_MAP[normalized];
 }
 
+const outletNameKey = (name: string): string => name.trim().toLowerCase().replace(/^the\s+/, '');
+
+/** Publisher-site URL for an exact outlet NAME on the map (case-insensitive, a leading "The" ignored); an unlisted name -> undefined, never a guess. Identity only: the tier still comes from a resolved URL. */
+export function lookupOutletUrl(name: string): string | undefined {
+  const wanted = outletNameKey(name);
+  const domain = Object.keys(OUTLET_TIER_MAP).find((d) => outletNameKey(OUTLET_TIER_MAP[d]?.name ?? '') === wanted);
+  return wanted && domain ? `https://${domain}` : undefined;
+}
+
 // ── Corroboration -> verification_status (rules-first credibility model) ───
 // Pure function of a story's corroboration breakdown — the base signal is
 // WHO reported it and HOW MANY independently did, never an LLM's say-so.
