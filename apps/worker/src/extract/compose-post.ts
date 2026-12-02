@@ -3,7 +3,7 @@
 // rewrite across all three steps. Any deferral or second failure is a hold; the
 // pass-A summary/detail text is never a fallback.
 
-import { evaluateCurrentItemWriting, factGrounding } from '@swift2/shared';
+import { evaluateCurrentItemWriting, factGrounding, leadFlags } from '@swift2/shared';
 import type { ContextPack } from './context-pack';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORES, type JudgeDimension } from './judge-prompt';
 import { judgeWriting } from './judge-client';
@@ -32,6 +32,8 @@ export interface ComposeTrace {
   gateReasons?: string[];
   judgeScores?: Record<JudgeDimension, number>;
   judgeReasons?: Record<JudgeDimension, string>;
+  /** Measurement only (docs/decisions.md 2026-12-02): lead-style flags for the last attempt; never read by any decision. */
+  leadFlags?: string[];
   rewrites: number;
   /** judgeAll only: the rejected attempt had no usable lead and sentences to score. */
   unjudgeable?: boolean;
@@ -69,6 +71,7 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
   const scoreAnyway = async (lead: string, body: string, citations: WriterParagraph['sentences']): Promise<void> => {
     const scored = await judge(deps.judge, {
       observedOn: input.observedOn,
+      headline: input.headline,
       lead,
       body,
       facts: factLines,
@@ -79,6 +82,13 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
     if (scored.status === 'deferred') return;
     trace.judgeScores = scored.scores;
     trace.judgeReasons = scored.reasons;
+  };
+
+  /** Records where the lead reads like a teaser. Trace and one log line only: nothing branches on it. */
+  const recordLeadFlags = (lead: string | undefined): void => {
+    const flags = lead ? leadFlags(input.headline, lead) : [];
+    trace.leadFlags = flags;
+    if (flags.length > 0) console.log(`news-worker: lead flags=${flags.join(',')} headline=${JSON.stringify(input.headline)}`);
   };
 
   for (;;) {
@@ -96,6 +106,7 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
     if (written.status === 'invalid') {
       const { lead, body, citations, paragraphs } = written.attempt ?? {};
       Object.assign(trace, { lead, body, citations, paragraphs, gateReasons: written.reasons, judgeScores: undefined, judgeReasons: undefined, unjudgeable: undefined });
+      recordLeadFlags(lead);
       if (deps.judgeAll) {
         const sentences = (paragraphs ?? []).flatMap((p) => p.sentences);
         if (lead && sentences.length > 0) {
@@ -109,6 +120,7 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
     } else {
       const { lead, body, citations, paragraphs } = written.draft;
       Object.assign(trace, { lead, body, citations, paragraphs, gateReasons: undefined, judgeScores: undefined, judgeReasons: undefined, unjudgeable: undefined });
+      recordLeadFlags(lead);
       const gate = evaluateCurrentItemWriting({
         headline: input.headline,
         lead,
@@ -125,6 +137,7 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
       } else {
         const verdict = await judge(deps.judge, {
           observedOn: input.observedOn,
+          headline: input.headline,
           lead,
           body,
           facts: factLines,
