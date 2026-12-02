@@ -47,13 +47,6 @@ export const PRIMARY_SOURCES: readonly PrimarySourceDefinition[] = [
     url: 'https://www.republicrecords.com/blogs/news.atom',
     requiredMention: 'Taylor Swift',
   },
-  {
-    name: 'Universal Music Group — press feed',
-    sourceType: 'rss',
-    tier: 'established',
-    url: 'https://www.universalmusic.com/feed/',
-    requiredMention: 'Taylor Swift',
-  },
 ];
 
 /** source_type -> adapter. Google News search-query URLs are RSS feeds. */
