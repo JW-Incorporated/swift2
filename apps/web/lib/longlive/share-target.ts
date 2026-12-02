@@ -14,6 +14,8 @@ export interface ShareTarget {
   path: string;
   /** Alt text for the og image, read from the same card copy it renders. */
   imageAlt: string;
+  /** Absolute https URL of the item's own picture (live news only); absent means the card route renders the image. */
+  imageUrl?: string;
 }
 
 export type ShareParams = Partial<Record<'item' | 'song' | 'guide' | 'theories' | 'lens' | 'mode' | 'era', string>>;
@@ -68,6 +70,11 @@ function target(param: string, card: OgCardCopy, description = card.subtitle, ti
 }
 
 const enc = encodeURIComponent;
+
+export function liveItemShareTarget(item: { id: string; headline: string; summary: string }, imageUrl?: string): ShareTarget {
+  const built = target(`item=${enc(item.id)}`, { kicker: 'Long Live', title: item.headline, subtitle: item.summary });
+  return imageUrl ? { ...built, imageUrl } : built;
+}
 
 /**
  * One resolver for both the page's text metadata and the og image route, so the

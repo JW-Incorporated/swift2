@@ -376,14 +376,14 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/d7/Keith_Urban_2020.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Keith_Urban_2020.jpg/1280px-Keith_Urban_2020.jpg',
             focalPoint: '52% 16%',
             credit: 'Shawn Miller / Library of Congress (CC0)',
             caption: 'Keith Urban in 2020, months before joining Taylor on "That\'s When," one of six From the Vault tracks that drove the record-setting week.',
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/65/Maren_Morris_2019_by_Glenn_Francis.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Maren_Morris_2019_by_Glenn_Francis.jpg/1280px-Maren_Morris_2019_by_Glenn_Francis.jpg',
             focalPoint: '54% 20%',
             credit: '© Glenn Francis, PacificProDigital.com (CC BY-SA 4.0)',
             caption: 'Maren Morris in 2019, featured on the vault track "You All Over Me," released ahead of the full album.',
@@ -3547,14 +3547,14 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Jack_Antonoff_at_Electric_Lady_Studios_2023_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Jack_Antonoff_at_Electric_Lady_Studios_2023_%28cropped%29.jpg/1280px-Jack_Antonoff_at_Electric_Lady_Studios_2023_%28cropped%29.jpg',
             focalPoint: '48% 25%',
             credit: 'Alex Lockett, Wikimedia Commons (CC BY-SA 4.0)',
             caption: "Jack Antonoff, whom Taylor thanked first in her acceptance speech — folklore's co-producer.",
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Aaron_Dessner_at_Way_Out_West_2014.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Aaron_Dessner_at_Way_Out_West_2014.jpg/1280px-Aaron_Dessner_at_Way_Out_West_2014.jpg',
             focalPoint: '55% 22%',
             credit: 'Kim Metso (Slackernrrd), Wikimedia Commons (CC BY-SA 4.0)',
             caption: 'Aaron Dessner of The National, folklore\'s other co-producer, thanked in the same speech.',
