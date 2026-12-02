@@ -99,6 +99,12 @@ export default {
         'A fictional murder mystery, complete with a cheating husband, a framed mistress, and a sister for an alibi.',
       sourceUrl: 'https://en.wikipedia.org/wiki/No_Body,_No_Crime',
       thumbnailUrl: 'https://i.ytimg.com/vi/IEPomqor2A8/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'IEPomqor2A8',
+        title: 'Taylor Swift - no body, no crime (Official Lyric Video) ft. HAIM',
+      },
       moment: {
         context:
           'The victim is named Este, after Este Haim — Taylor sent her the track and asked if she and sister Danielle would sing on it. They said yes immediately.\n\nTaylor had written the song entirely alone while deep in a true-crime documentary and podcast phase, then sent Aaron Dessner a voice memo of the finished thing; the production leans all the way into its country staging, harmonica courtesy of Josh Kaufman. It even went to country radio as a single in January 2021, and when HAIM opened Eras Tour shows in 2023, it bumped "\'tis the damn season" to become the evermore set\'s opener.',
@@ -119,6 +125,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-08-11',
             reliability_score: 3,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=IEPomqor2A8',
+            source_title: 'Taylor Swift - no body, no crime (Official Lyric Video) ft. HAIM',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Official lyric-video still from the oEmbed-verified Taylor Swift
@@ -159,6 +176,12 @@ export default {
       snippet: "A tribute to her grandmother, the opera singer Marjorie Finlay — and, in the outro, literally her voice.",
       sourceUrl: 'https://en.wikipedia.org/wiki/Marjorie_(song)',
       thumbnailUrl: 'https://i.ytimg.com/vi/hP6QpMeSG6s/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'hP6QpMeSG6s',
+        title: 'Taylor Swift - marjorie (Official Lyric Video)',
+      },
       moment: {
         context:
           "Taylor gave producer Aaron Dessner her grandmother's old opera recordings to build the track around; Marjorie's soprano appears woven into the song itself, answering the line \"if I didn't know better, I'd think you were singing to me now.\"\n\nDessner called it \"one of the most experimental songs on the album — it doesn't sound that way, but when you pick apart the layers underneath it, it's pretty interesting\": beneath the hush sit synthesizers, pizzicato strings, and a rhythm bed built from software that reshuffles sampled sounds into randomized patterns. On the Eras Tour, crowds raised their phone flashlights for it nightly — a tribute to a grandmother most of them never heard sing.",
@@ -167,6 +190,17 @@ export default {
           {
             outlet: 'Rolling Stone',
             url: 'https://www.rollingstone.com/music/music-features/aaron-dessner-interview-taylor-swift-evermore-1105853/',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=hP6QpMeSG6s',
+            source_title: 'Taylor Swift - marjorie (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Real-photo pass (2026-07-09): official lyric video still, id verified
@@ -200,6 +234,12 @@ export default {
       snippet: 'A Christmas-party engagement, planned in secret and turned down on the spot — entirely invented, co-written with Joe Alwyn under his William Bowery pseudonym.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Champagne_Problems_(Taylor_Swift_song)',
       thumbnailUrl: 'https://i.ytimg.com/vi/wMpqCRF7TKg/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'wMpqCRF7TKg',
+        title: 'Taylor Swift - champagne problems (Official Lyric Video)',
+      },
       moment: {
         context:
           'Taylor described it simply as a story about "two college sweethearts" — a character study, not autobiography. She wrote it with Joe Alwyn (as William Bowery) during the September 2020 sessions at Long Pond that were being filmed for the folklore documentary, with Aaron Dessner producing the spare, oom-pah-tinged piano ballad.\n\nDespite never being released as a single, it reached No. 21 on the Hot 100 — and on the Eras Tour it became a nightly event anyway, consistently drawing extended ovations from the crowd.',
@@ -208,6 +248,17 @@ export default {
           {
             outlet: 'Slate',
             url: 'https://slate.com/culture/2020/12/taylor-swift-evermore-review-new-album-track-by-track.html',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=wMpqCRF7TKg',
+            source_title: 'Taylor Swift - champagne problems (Official Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Real-photo pass (2026-07-09): official lyric video still, id verified
@@ -594,6 +645,12 @@ export default {
       // item), not the medley performance itself. Swapped to the official
       // performance still (verified HTTP 200 + image/jpeg).
       thumbnailUrl: 'https://i.ytimg.com/vi/Uzii44SDYFA/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'Uzii44SDYFA',
+        title: 'Taylor Swift - cardigan / august / willow (Live From The 63rd GRAMMYs ® / 2021)',
+      },
       moment: {
         context:
           'She opened "cardigan" from the roof of the mossy cabin, surrounded by trees against a nighttime backdrop, then slipped inside to join Aaron Dessner and Jack Antonoff — the two producers behind both lockdown albums — for "august," before all three stepped out into the lit-up forest for "willow."\n\nIt was her first awards-show performance of the era\'s material since a solo acoustic "betty" at the September 2020 ACM Awards — and the first TV performance of "cardigan," "august" and "willow" — and the night ended with folklore taking Album of the Year, her third career win in the category. On the red carpet beforehand: a floral-appliqué Oscar de la Renta mini, covered separately by the outlets below.',
@@ -613,6 +670,17 @@ export default {
           {
             outlet: 'Rolling Stone',
             url: 'https://www.rollingstone.com/music/music-country/taylor-swift-betty-2020-acm-awards-1058897/',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=Uzii44SDYFA',
+            source_title: 'Taylor Swift - cardigan / august / willow (Live From The 63rd GRAMMYs ® / 2021)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Image-fix pass (2026-07-10): ticket #215 — old Bustle URL was the
@@ -882,6 +950,12 @@ export default {
         'An off-the-shoulder Alaïa knit jumpsuit for the 10-minute "All Too Well" performance on SNL, swapped for an Anine Bing houndstooth blazer and Aquazzura platform boots at the after-party with Blake Lively.',
       sourceUrl: 'https://www.shefinds.com/collections/taylor-swift-turned-heads-in-this-skintight-bodysuit-on-snl-you-can-see-everything/',
       thumbnailUrl: 'https://www.shefinds.com/files/2021/11/taylor-swift-snl-performance.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'nJr_8l0AEWE',
+        title: 'Taylor Swift - All Too Well (10 Minute Version) (Live on Saturday Night Live)',
+      },
       moment: {
         context:
           'For her November 13, 2021 SNL performance of "All Too Well (10 Minute Version)," Taylor wore a skin-tight off-the-shoulder Alaïa stretch-knit jumpsuit (about $3,590) with Jennifer Zeuner Holland earrings and Loeffler Randall ankle booties.\n\nAt the after-party that night at L\'Avenue in New York with Blake Lively, she layered a houndstooth blazer by Anine Bing and platform boots by Aquazzura over the same jumpsuit.',
@@ -893,6 +967,17 @@ export default {
           {
             outlet: 'Nylon',
             url: 'https://www.nylon.com/fashion/taylor-swift-snl-after-party-outfit-houndstooth-blazer-platform-boots/amp',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=nJr_8l0AEWE',
+            source_title: 'Taylor Swift - All Too Well (10 Minute Version) (Live on Saturday Night Live)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         photos: [
@@ -1192,6 +1277,12 @@ export default {
       // separate product shot). Swapped to the official SNL sketch still
       // (verified HTTP 200 + image/jpeg).
       thumbnailUrl: 'https://i.ytimg.com/vi/21Ki96Lsxhc/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Saturday Night Live's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: '21Ki96Lsxhc',
+        title: 'Please Don’t Destroy - Three Sad Virgins (ft. Taylor Swift) - SNL',
+      },
       moment: {
         context:
           'On the same episode where she performed "All Too Well (10 Minute Version)," Taylor also made a surprise appearance in "Please Don\'t Destroy" — the SNL writing trio of John Higgins, Ben Marshall and Martin Herlihy\'s musical sketch "Three Sad Virgins," starring Pete Davidson.\n\nPer the writers, they doubted she\'d agree to do it, but she said yes immediately when asked; she appears at the sketch\'s bridge, in a navy one-shoulder sequined David Koma mini dress, singing comedic insults about the trio. The sketch went on to rack up tens of millions of YouTube views.',
@@ -1203,6 +1294,17 @@ export default {
           {
             outlet: 'Steal Her Style',
             url: 'https://stealherstyle.net/2021/11/14/taylor-swift-saturday-night-live-outfits/',
+          },
+          {
+            outlet: 'YouTube — Saturday Night Live',
+            url: 'https://www.youtube.com/watch?v=21Ki96Lsxhc',
+            source_title: 'Please Don’t Destroy - Three Sad Virgins (ft. Taylor Swift) - SNL',
+            publisher: 'Saturday Night Live',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Saturday Night Live).",
           },
         ],
         // Image-fix pass (2026-07-10): ticket #195 — old Steal Her Style URL
@@ -1448,6 +1550,12 @@ export default {
         'Aaron Dessner: "Taylor wrote \'Evermore\' with William Bowery, and then we sent it to Justin, who wrote the bridge, and all of a sudden, that\'s when it started to become clear that there was a sister record."',
       sourceUrl: 'https://www.rollingstone.com/music/music-features/aaron-dessner-interview-taylor-swift-evermore-1105853/',
       thumbnailUrl: 'https://i.ytimg.com/vi/EXLgZZE072g/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'EXLgZZE072g',
+        title: 'Taylor Swift - evermore (Official Lyric Video) ft. Bon Iver',
+      },
       moment: {
         context:
           'In a Rolling Stone interview, producer Aaron Dessner described writing the closing title track: "At some point, Taylor wrote \'Evermore\' with William Bowery [Joe Alwyn\'s songwriting pseudonym], and then we sent it to Justin, who wrote the bridge, and all of a sudden, that\'s when it started to become clear that there was a sister record" to folklore. Dessner said the run of collaboration felt like "weird alchemy," arriving after "seven or eight or nine" songs written in quick succession.\n\nPer Wikipedia, the piano ballad progresses into a dramatic bridge with a tempo shift, where Taylor is joined midway by Vernon\'s multitracked falsetto in a call-and-response. Taylor has said the lyrics were shaped by 2016 — a year she described as one where "all those times were just taking it day by day to get through" — along with the uncertainty of the 2020 U.S. election.',
@@ -1457,6 +1565,17 @@ export default {
             url: 'https://www.rollingstone.com/music/music-features/aaron-dessner-interview-taylor-swift-evermore-1105853/',
           },
           { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Evermore_(Taylor_Swift_song)' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=EXLgZZE072g',
+            source_title: 'Taylor Swift - evermore (Official Lyric Video) ft. Bon Iver',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
         ],
         // Real-photo pass (2026-07-09): official lyric video still, id verified
         // via YouTube oEmbed (title + @TaylorSwift channel). URL verified
@@ -1804,6 +1923,12 @@ export default {
       sourceUrl: 'https://en.wikipedia.org/wiki/Mr._Perfectly_Fine',
       thumbnailUrl:
         'https://www.billboard.com/wp-content/uploads/2021/04/Taylor-Swift-and-Sophie-Turner-billboard-1548-1617818770.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'rFjJs6ZjPe8',
+        title: 'Taylor Swift - Mr. Perfectly Fine (Taylor’s Version) (From The Vault) (Lyric Video)',
+      },
       moment: {
         context:
           'Written solo when she was 18 and left off the original Fearless, it introduced the vault-track format that became the re-recording project\'s signature: finished songs from each album\'s original sessions, released as new. Produced with Jack Antonoff for the 2021 release, it debuted at No. 90 on the Hot 100 and climbed to No. 30, reaching No. 2 on Hot Country Songs — remarkable mileage for a thirteen-year-old castoff.\n\nThen there was the subplot: fans immediately read the song as a Joe Jonas post-mortem, and Turner — married to Jonas at the time — posted it to her Instagram story with the now-famous verdict, "It\'s not NOT a bop." Taylor reposted her with a Game of Thrones bow, writing that she was "forever bending the knee" for the queen of the north.',
@@ -1825,6 +1950,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-09',
             reliability_score: 4,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=rFjJs6ZjPe8',
+            source_title: 'Taylor Swift - Mr. Perfectly Fine (Taylor’s Version) (From The Vault) (Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Real-photo pass (2026-07-09): single cover art from Wikipedia's stable
@@ -1867,6 +2003,12 @@ export default {
         'Released Nov. 12, 2021 alongside Red (Taylor\'s Version): a 15-minute film starring Sadie Sink and Dylan O\'Brien, built on the 10-minute version of the song, premiered at a fan event in New York with Sink and O\'Brien on hand.',
       sourceUrl: 'https://en.wikipedia.org/wiki/All_Too_Well:_The_Short_Film',
       thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/en/6/69/All_Too_Well_short_film_poster.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'tollGa3S0o8',
+        title: 'Taylor Swift - All Too Well: The Short Film',
+      },
       moment: {
         context:
           'Her most ambitious directing work to date — shot on 35mm by cinematographer Rina Yang and chaptered like a short story, ending with Taylor herself as the older writer reading from the book of it. Sadie Sink and Dylan O\'Brien carry the film as the couple; Taylor has said she would not have gone ahead with making it had Sink turned the part down.\n\nIt went on to win the Grammy for Best Music Video — with Taylor as the sole credited director — and gave the era its defining visual: the scarf, finally on screen. Its VMAs sweep the following summer — Video of the Year, plus an album announcement from the podium — is covered in this era\'s business items. (The premiere-night Etro pantsuit is covered separately in this era\'s fashion items.)',
@@ -1879,6 +2021,17 @@ export default {
             source_type: 'wiki',
             accessed_at: '2026-07-08',
             reliability_score: 2,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=tollGa3S0o8',
+            source_title: 'Taylor Swift - All Too Well: The Short Film',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Real-photo pass (2026-07-09): the film's poster from Wikipedia's stable
@@ -2434,6 +2587,12 @@ export default {
         'Announced on Good Morning America on Feb. 11, 2021 and out that night — the first finished piece of the re-recording project, 13 years after the original, sounding almost eerily identical on purpose.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Love_Story_(Taylor%27s_Version)',
       thumbnailUrl: 'https://i.ytimg.com/vi/aXzVF3XeS8M/maxresdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'aXzVF3XeS8M',
+        title: 'Taylor Swift - Love Story (Taylor’s Version) [Official Lyric Video]',
+      },
       moment: {
         context:
           'The announcement letter set the template the whole project would follow: a full album (Fearless) coming, vault tracks from the original sessions — and stray capital letters hiding the release date in plain sight for fans to decode.\n\nFans had technically heard the new recording already, via a snippet in a Match.com ad the previous December. The finished single debuted at No. 1 on Hot Country Songs, making her only the second artist ever — after Dolly Parton — to top a Billboard chart with both the original and re-recorded versions of the same song.',
@@ -2455,6 +2614,17 @@ export default {
             source_type: 'wiki',
             accessed_at: '2026-07-08',
             reliability_score: 2,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=aXzVF3XeS8M',
+            source_title: 'Taylor Swift - Love Story (Taylor’s Version) [Official Lyric Video]',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Real-photo pass (2026-07-09): single cover art from Wikipedia's stable
@@ -2727,6 +2897,12 @@ export default {
         'The vault track got a Nov. 15, 2021 video directed by Blake Lively in her directing debut, with Miles Teller as the groom and Taylor as the red-dressed ghost of relationships past, cheerfully ruining a wedding.',
       sourceUrl: 'https://en.wikipedia.org/wiki/I_Bet_You_Think_About_Me',
       thumbnailUrl: 'https://i.ytimg.com/vi/5UMCrq-bBCg/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: '5UMCrq-bBCg',
+        title: "Taylor Swift ft. Chris Stapleton - I Bet You Think About Me (Taylor's Version) (Official Video)",
+      },
       moment: {
         context:
           'Taylor and Lively co-wrote the video\'s concept, and the song itself carries Chris Stapleton\'s harmonies — the twangiest thing in the entire vault.\n\nThe casting kept it in the family: Miles Teller\'s bride is played by his real-life wife, Keleigh Sperry, and Taylor\'s own announcement framed the collaboration as overdue — "I finally got to work with the brilliant, brave, & wickedly funny @blakelively on her directorial debut. Join us as we raise a toast, and a little hell." It was the friends\' first official creative project together, years after Taylor borrowed the names of Lively and Ryan Reynolds\' daughters for folklore\'s "betty."',
@@ -2748,6 +2924,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-09',
             reliability_score: 4,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=5UMCrq-bBCg',
+            source_title: "Taylor Swift ft. Chris Stapleton - I Bet You Think About Me (Taylor's Version) (Official Video)",
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Real-photo pass (2026-07-09): official music video still, id verified
@@ -3444,6 +3631,12 @@ export default {
         'A talk-show stop days after evermore\'s surprise drop and the night after she turned 31 — keeping an album secret in quarantine, fan theories, and the "William Bowery" pseudonym question.',
       sourceUrl: 'https://www.rollingstone.com/music/music-news/taylor-swift-jimmy-kimmel-live-folklore-evermore-1104051/',
       thumbnailUrl: 'https://i.ytimg.com/vi/ionfV_r8s40/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Jimmy Kimmel Live's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'ionfV_r8s40',
+        title: 'Taylor Swift on Turning 31, New Album, Fan Theories, Documentary & Boyfriend’s Pseudonym',
+      },
       moment: {
         context:
           'The remote sit-down with Jimmy Kimmel covered the folklore/evermore surprise-album playbook from the inside: how the second secret held, what the fans had already decoded, and the songwriting credit — "William Bowery" — which she had confirmed as Joe Alwyn three weeks earlier in the Long Pond Studio Sessions film (covered in the folklore era). The full interview is on the show\'s official channel.',
@@ -3457,7 +3650,17 @@ export default {
             accessed_at: '2026-08-12',
             reliability_score: 4,
           },
-          { outlet: 'YouTube — Jimmy Kimmel Live', url: 'https://www.youtube.com/watch?v=ionfV_r8s40' },
+          {
+            outlet: 'YouTube — Jimmy Kimmel Live',
+            url: 'https://www.youtube.com/watch?v=ionfV_r8s40',
+            source_title: 'Taylor Swift on Turning 31, New Album, Fan Theories, Documentary & Boyfriend’s Pseudonym',
+            publisher: 'Jimmy Kimmel Live',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Jimmy Kimmel Live).",
+          },
         ],
         // Photo pass (issue #1721, 2026-08-25).
         photos: [
@@ -3684,6 +3887,12 @@ export default {
       // now come from these markers — legacy id kept for stability.
       milestone: { id: "m-folk-2", label: "folklore wins AOTY", kind: "award" },
       snippet: "folklore wins the Grammy for Album of the Year, her third — the most by a woman.",
+      // Video backfill 2026-12-02: the official upload on GRAMMYS's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'JPmvsG3iSF4',
+        title: "Watch Taylor Swift Win Album Of The Year For 'Folklore' In 2021 | GRAMMY Rewind",
+      },
       moment: {
         sources: [
           {
@@ -3703,6 +3912,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-08-11',
             reliability_score: 4,
+          },
+          {
+            outlet: 'YouTube — GRAMMYS',
+            url: 'https://www.youtube.com/watch?v=JPmvsG3iSF4',
+            source_title: "Watch Taylor Swift Win Album Of The Year For 'Folklore' In 2021 | GRAMMY Rewind",
+            publisher: 'GRAMMYS',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author GRAMMYS).",
           },
         ],
         context: "At the 63rd Annual Grammy Awards, folklore won Album of the Year — Taylor's third win in the category, after Fearless and 1989, making her the first woman to win it three times.\n\nShe performed a acoustic-lawn medley of \"cardigan,\" \"august,\" and \"willow\" (evermore's lead single) at the ceremony.",

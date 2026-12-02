@@ -18,12 +18,29 @@ export default {
       sourceUrl: 'https://en.wikipedia.org/wiki/Fifteen_(song)',
       thumbnailUrl:
         'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Taylor_Swift_en_Fifteen_cantando.jpg/1280px-Taylor_Swift_en_Fifteen_cantando.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'Pb-K2tXWK4w',
+        title: 'Taylor Swift - Fifteen',
+      },
       moment: {
         context:
           'The whole song grew backwards from one line — "Abigail gave everything she had to a boy who changed his mind" — which Taylor has said she wrote first, building everything else around it. Unsure how Abigail would take something so personal, Taylor played her the finished song and asked first. Abigail\'s answer: "If one girl can kind of learn from it or connect to a song like that, it\'s totally worth it."\n\nRecording it wrecked Taylor anyway — she\'s admitted she cried in the studio, "the things that make me cry are when the people I love have gone through pain and I\'ve seen it" — and when Roman White shot the surreal green-screen garden video, Abigail appeared in it as herself.',
         sources: [
           { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Fifteen_(song)' },
           { outlet: 'Songfacts', url: 'https://www.songfacts.com/facts/taylor-swift/fifteen' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=Pb-K2tXWK4w',
+            source_title: 'Taylor Swift - Fifteen',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
         ],
         photos: [
           {
@@ -1152,6 +1169,12 @@ export default {
         'She\'d considered holding "White Horse" for her third album — until Grey\'s Anatomy used it in its season-five premiere, and it became the second Fearless single that December.',
       sourceUrl: 'https://en.wikipedia.org/wiki/White_Horse_(Taylor_Swift_song)',
       thumbnailUrl: 'https://i.ytimg.com/vi/D1Xr-JFLxik/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'D1Xr-JFLxik',
+        title: 'Taylor Swift - White Horse',
+      },
       moment: {
         context:
           'A devoted Grey\'s fan, she didn\'t undersell the moment: "You should\'ve seen tears streaming down my face when I got the phone call that they were going to use that song." The September 2008 premiere placement settled the tracklist question — "if it wasn\'t going to be on the show, then we weren\'t going to put it on the album," she admitted — and the song itself runs the fairy-tale imagery of the rest of Fearless in reverse. As she put it to CMT: "this is not a fairy tale at all — this is real life."\n\nThe single followed in December, peaked at No. 13 on the Hot 100, and later took two Grammys: Best Country Song and Best Female Country Vocal Performance.',
@@ -1173,6 +1196,17 @@ export default {
             source_type: 'wiki',
             accessed_at: '2026-07-09',
             reliability_score: 2,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=D1Xr-JFLxik',
+            source_title: 'Taylor Swift - White Horse',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // T16 photo pass (2026-07-09): cover art taken from the Wikipedia
@@ -1358,6 +1392,12 @@ export default {
         'She plays both the girl next door and the mean-girl cheerleader in the "You Belong with Me" video, opposite Lucas Till — the clip that would win Best Female Video at the VMAs.',
       sourceUrl: 'https://en.wikipedia.org/wiki/You_Belong_with_Me',
       thumbnailUrl: 'https://i.ytimg.com/vi/VuNIsY6JdUw/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'VuNIsY6JdUw',
+        title: 'Taylor Swift - You Belong With Me',
+      },
       moment: {
         context:
           'Premiered in May 2009 as the album\'s third single took off, the split-role video became the era\'s defining visual — and its VMA win that September is the reason the Kanye West moment happened at all.\n\nRoman White shot it over two days at Pope John Paul II High School near her Hendersonville home town, with Taylor playing both "the nerd, who is pining away for this guy that she can\'t have" and "the popular girl — horrible, scary, intimidating and perfect"; White has said the closing kiss with Lucas Till took about 45 takes. The song matched the video\'s reach, peaking at No. 2 on the Hot 100 (blocked only by "I Gotta Feeling") and becoming the first country song to top the all-genre Radio Songs airplay chart.',
@@ -1379,6 +1419,17 @@ export default {
             source_type: 'wiki',
             accessed_at: '2026-07-09',
             reliability_score: 2,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=VuNIsY6JdUw',
+            source_title: 'Taylor Swift - You Belong With Me',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Official video id VuNIsY6JdUw was verified via YouTube oEmbed
@@ -1721,6 +1772,12 @@ export default {
         'Nov. 7, 2009: she hosts Saturday Night Live and shows up with the monologue already written — as a song, skewering her own headlines before anyone else could.',
       sourceUrl: 'https://www.rollingstone.com/tv-movies/tv-movie-news/taylor-swift-snl-monologue-seth-meyers-1234866409/',
       thumbnailUrl: 'https://i.ytimg.com/vi/W2twcSFYlt0/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Saturday Night Live's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'W2twcSFYlt0',
+        title: 'Taylor Swift Monologue Song - SNL',
+      },
       moment: {
         context:
           'Seth Meyers has told the story since: she arrived saying "I wrote a song for the opening monologue," and it needed essentially no fixing. The "Monologue Song" joked about the exes and the interruption heard round the world — self-aware damage control, years before that became a signature move.\n\nStrapping on a sparkly guitar, the 19-year-old first-time host sang her way through the gossip of the moment — the Taylor Lautner headlines included — in a piece Meyers later described to Howard Stern as "not only a beautiful song by a beautiful singer but... a perfect SNL" opener, one that arrived "fully formed." He called it "a fully giftwrapped present": the rare host who showed up with the night\'s hardest five minutes already written.',
@@ -1742,6 +1799,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-08',
             reliability_score: 3,
+          },
+          {
+            outlet: 'YouTube — Saturday Night Live',
+            url: 'https://www.youtube.com/watch?v=W2twcSFYlt0',
+            source_title: 'Taylor Swift Monologue Song - SNL',
+            publisher: 'Saturday Night Live',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Saturday Night Live).",
           },
         ],
         // T16 photo pass (2026-07-09): still is the thumbnail of the official
