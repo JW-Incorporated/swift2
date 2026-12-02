@@ -5,14 +5,13 @@
 // candidate video; no LLM calls. Nothing here publishes, un-holds or rewrites.
 
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { extractYouTubeId, outletLabel, type CurrentItemEmbed } from '@swift2/shared';
+import { extractYouTubeId, type CurrentItemEmbed } from '@swift2/shared';
 import type { SourceTier } from '@swift2/shared/news';
 import { CHANNELS } from '@swift2/shared/youtube-channels';
 import { readCuratedVideoIds } from '../sources/curated-videos';
-import { CURRENT_ITEM_EXPIRY_DAYS } from './expiry';
+import { attachVerifiedEmbed, channelName, liveItems, type Credit } from './embed-attach';
 import { resolveYouTubeEmbed } from './youtube-embed';
 
-const EMBED_ITEM_WINDOW_DAYS = CURRENT_ITEM_EXPIRY_DAYS;
 const EMBED_SOURCE_WINDOW_HOURS = 24;
 const MAX_EMBEDS_ATTACHED_PER_RUN = 5;
 const MAX_EMBEDS_VERIFIED_PER_RUN = 15;
@@ -21,7 +20,6 @@ const MAX_EMBEDDED_ROWS = 200;
 const MAX_CANDIDATES_PER_ITEM = 3;
 const TAYLOR_CHANNEL_ID = CHANNELS.find((channel) => channel.handle === '@TaylorSwift')?.channelId;
 
-type Credit = { name: string; url: string; tier: SourceTier };
 interface SourceRow {
   story_id: string;
   raw_item_id: string | null;
@@ -62,24 +60,6 @@ const OFF_WORDS = new Set(['off', '0', 'false', 'disabled', 'no']);
 /** NEWS_EMBED_PASS set to off, 0, false, disabled or no (any case) is the kill switch; unset, empty or anything else leaves the pass on. */
 export function embedPassEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
   return !OFF_WORDS.has((env.NEWS_EMBED_PASS ?? '').trim().toLowerCase());
-}
-
-function channelName(channelId: string | undefined): string {
-  return CHANNELS.find((channel) => channel.channelId === channelId)?.name ?? 'unknown channel';
-}
-
-function liveItems(db: SupabaseClient, eraId: string, now: Date, columns: string) {
-  const since = new Date(now.getTime() - EMBED_ITEM_WINDOW_DAYS * 86_400_000).toISOString().slice(0, 10);
-  return db
-    .from('current_item')
-    .select(columns)
-    .eq('era_id', eraId)
-    .eq('redline_ok', true)
-    .is('retracted_at', null)
-    .is('promoted_to', null)
-    .is('merged_into', null)
-    .gt('expires_at', now.toISOString())
-    .gte('observed_on', since);
 }
 
 /**
@@ -233,26 +213,7 @@ async function attachLateEmbeds(
       a.embed.videoId.localeCompare(b.embed.videoId))[0];
     if (!pick) continue;
     try {
-      const credits = item.sources ?? [];
-      const credited = credits.some((credit) => extractYouTubeId(credit.url) === pick.embed.videoId);
-      const credit: Credit = {
-        name: outletLabel({ name: pick.source.outlet_name, url: pick.source.url }),
-        url: pick.source.url,
-        tier: pick.source.tier,
-      };
-      const { data: updated, error: writeError } = await db
-        .from('current_item')
-        .update({
-          embed: pick.embed,
-          ...(credited ? {} : { sources: [...credits, credit] }),
-          updated_at: now.toISOString(),
-        })
-        .eq('id', item.id)
-        .is('embed', null)
-        .is('retracted_at', null)
-        .select('id');
-      if (writeError) throw new Error(writeError.message);
-      if ((updated ?? []).length === 0) continue;
+      if (!(await attachVerifiedEmbed(db, item, pick, now))) continue;
       onLiveItems.add(pick.embed.videoId);
       result.attached++;
       console.log(
