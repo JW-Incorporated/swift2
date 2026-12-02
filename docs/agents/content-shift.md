@@ -81,7 +81,22 @@ apply to every item authored from the remaining queues.
    length caps. Seed files only (`supabase/seed/**`) — never UI code.
 3b. **Ship it with a picture (amended 2026-07-24, Wyatt: photos belong in
    ingestion, not a later backfill).** Every moment you author lands with a
-   visual, sourced now — not deferred to Photo Enrichment. Two routes:
+   visual, sourced now — not deferred to Photo Enrichment. Three routes, in
+   this order:
+   - **An official video comes first** (`docs/content-ops/editorial-voice-and-pipeline.md`
+     § Video-first presentation). Before sourcing a photo, check whether the
+     moment's primary subject (a performance, speech, interview, announcement,
+     music video, trailer) has an official upload on one of the 14 allowlisted
+     channels in `packages/shared/src/youtube-channels.mjs`. If it does, author
+     `moment.video = { youtubeId, title }` with the upload's exact title and
+     cite the watch URL in `moment.sources` with `source_type: 'official'`.
+     Verify first: `https://www.youtube.com/oembed?url=<watch url>&format=json`
+     returns HTTP 200 and its `author_name` is that allowlisted channel. A fan
+     re-upload, a reaction, or a clip on any other channel is a citation at
+     most, never the player. The reader then gets the footage instead of a card
+     that describes it. A verified video satisfies this step on its own.
+     `validate:content` rejects an official YouTube source with no matching
+     `video`, and a `video.youtubeId` that does not match the cited source.
    - **Instagram is a first-class content source.** If the item is ABOUT an
      Instagram post (announcement, endorsement, the photo it centers on),
      attach `moment.socialPost = { platform:'instagram', shortcode, label,
@@ -164,9 +179,10 @@ a lead can be wrong about what the video even is.
 3. **ENRICH before you create — this is the important one.** Most detected
    videos are coverage of a moment the Vault already has (an awards
    performance, an album announcement). Search the target era file for the
-   moment first. If it exists, add the video to that moment's `sources` (and,
-   where the video IS the artifact, consider `moment.socialPost`/photos per step
-   3b) and ship that as the change. Do NOT author a second moment for an event
+   moment first. If it exists, add the video to that moment's `sources` and,
+   when the upload shows the moment's primary subject and the moment has no
+   `video` yet, author it as the moment's `video` per step 3b, then ship that
+   as the change. Do NOT author a second moment for an event
    already covered — that is how the same night ends up on the page twice, and
    the discovery lane will surface the same event from several channels on
    purpose (GMA and TODAY both cover one announcement).
