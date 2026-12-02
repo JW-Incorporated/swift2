@@ -52,6 +52,15 @@ async function checkOne(url, fetchImpl, timeoutMs) {
   }
 
   const contentType = typeof res.headers?.get === 'function' ? res.headers.get('content-type') : undefined;
+  // A library video (#7318) is the one non-image this checks. The LFS media
+  // host may label an .mp4 as a plain byte stream, so that is accepted too;
+  // a page of text or an image in its place is not.
+  if (/\.mp4(?:[?#]|$)/i.test(String(url))) {
+    if (contentType && !contentType.startsWith('video/') && !contentType.startsWith('application/octet-stream')) {
+      return { ok: false, reason: `${url} responded ${res.status} but content-type was "${contentType}", not a video` };
+    }
+    return { ok: true, reason: null };
+  }
   if (contentType && !contentType.startsWith('image/')) {
     return { ok: false, reason: `${url} responded ${res.status} but content-type was "${contentType}", not an image` };
   }

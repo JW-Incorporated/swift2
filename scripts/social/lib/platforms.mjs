@@ -33,6 +33,21 @@ export function mimeTypeFor(mediaPath) {
   return MIME_BY_EXT[ext] ?? 'application/octet-stream';
 }
 
+const STILL_IMAGE_RE = /\.(?:png|jpe?g)$/i;
+
+/**
+ * Belt and braces for video (#7318): every image path in this file sends
+ * stills only. A library video is sent by lib/platforms-video.mjs; if one ever
+ * reaches an image call (a missed dispatch, an edited item, a gate that let
+ * something through) it is refused here, before any request, instead of being
+ * handed to Instagram as `image_url` or to X's simple image upload.
+ */
+function assertStillImage(mediaPathOrUrl, where) {
+  if (!STILL_IMAGE_RE.test(String(mediaPathOrUrl).split(/[?#]/)[0])) {
+    throw new Error(`${where}: refusing to send ${JSON.stringify(String(mediaPathOrUrl))} as an image — only .png/.jpg/.jpeg files go down the image path.`);
+  }
+}
+
 /**
  * Reads a response body as text once, then best-effort JSON-parses it.
  * Added 2026-08-11 (Codex review round 1 on PR #1900): every error path here
@@ -43,7 +58,7 @@ export function mimeTypeFor(mediaPath) {
  * messages; `json` is `{}` when parsing fails, so existing `json.foo` field
  * reads stay safe.
  */
-async function parseResponse(res) {
+export async function parseResponse(res) {
   const text = await res.text();
   let json = {};
   try {
@@ -86,9 +101,8 @@ async function publishFetch(url, opts, label) {
 
 /**
  * Uploads one image to X's v1.1 media endpoint (simple, non-chunked upload —
- * fine for the still-photo sizes this pipeline ever queues; video/animated
- * GIF would need the chunked INIT/APPEND/FINALIZE flow, not implemented
- * here since nothing in social/queue/ has ever queued one) and returns the
+ * fine for the still-photo sizes this pipeline ever queues; a video takes the
+ * chunked flow in lib/platforms-video.mjs and is refused here) and returns the
  * resulting media_id_string to attach to the tweet.
  *
  * Deliberately multipart/form-data, not the alternate `media_data` (base64
@@ -105,6 +119,7 @@ async function publishFetch(url, opts, label) {
  * earlier attempt's upload is now orphaned).
  */
 async function uploadXMedia(mediaPath, creds, mediaBaseUrl) {
+  assertStillImage(mediaPath, 'X image upload');
   const imageUrl = mediaUrlFor(mediaPath, mediaBaseUrl);
   const imgRes = await fetch(imageUrl);
   if (!imgRes.ok) throw new Error(`X media fetch failed for ${imageUrl} (${imgRes.status}) — is it merged AND deployed yet?`);
@@ -172,6 +187,8 @@ export async function postToX(item, creds, mediaBaseUrl) {
     throw new Error(`X posts support at most ${MAX_X_IMAGES} images (this draft has ${item.media.length}).`);
   }
 
+  for (const mediaPath of item.media ?? []) assertStillImage(mediaPath, 'X image upload');
+
   const payload = { text: item.body };
   if (item.media?.length) {
     const mediaIds = [];
@@ -183,7 +200,11 @@ export async function postToX(item, creds, mediaBaseUrl) {
     }
     payload.media = { media_ids: mediaIds };
   }
+  return createTweet(payload, creds);
+}
 
+/** The tweet-create call itself, shared with the video path (lib/platforms-video.mjs). */
+export async function createTweet(payload, creds) {
   const header = oauth1Header({
     method: 'POST',
     url: X_TWEET_URL,
@@ -231,6 +252,7 @@ export async function postToX(item, creds, mediaBaseUrl) {
  */
 export async function postToInstagram(item, creds, mediaBaseUrl, options = {}) {
   if (!item.media?.length) throw new Error('Instagram posts require at least one image in `media`.');
+  for (const mediaPath of item.media) assertStillImage(mediaPath, 'Instagram image container');
 
   const graphRoot = `https://graph.facebook.com/${GRAPH_VERSION}`;
   const base = `${graphRoot}/${creds.igUserId}`;
@@ -275,6 +297,7 @@ export async function postToInstagram(item, creds, mediaBaseUrl, options = {}) {
 /** Not wrapped in publishFetch — a container isn't visible/published yet, so a
  * failure here is always safe to retry (nothing shipped). */
 async function createImageContainer(base, accessToken, imageUrl, caption, isCarouselItem = false, altText = undefined) {
+  assertStillImage(imageUrl, 'Instagram image container');
   const payload = { image_url: imageUrl, access_token: accessToken };
   if (caption) payload.caption = caption;
   if (isCarouselItem) payload.is_carousel_item = true;
@@ -293,7 +316,7 @@ async function createImageContainer(base, accessToken, imageUrl, caption, isCaro
 /** The actual publish moment for Instagram — wrapped in publishFetch (see its
  * docstring): a transport failure here means we don't know if the post went
  * live. */
-async function publishContainer(base, accessToken, creationId) {
+export async function publishContainer(base, accessToken, creationId) {
   const res = await publishFetch(
     `${base}/media_publish`,
     { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ creation_id: creationId, access_token: accessToken }) },
@@ -321,6 +344,7 @@ async function publishContainer(base, accessToken, creationId) {
  */
 export async function postToFacebookPage(item, creds, mediaBaseUrl) {
   if (!item.media?.length) throw new Error('Facebook Page posts require at least one image in `media`.');
+  assertStillImage(item.media[0], 'Facebook Page photo');
 
   const base = `https://graph.facebook.com/${GRAPH_VERSION}/${creds.facebookPageId}`;
   const res = await fetch(`${base}/photos`, {

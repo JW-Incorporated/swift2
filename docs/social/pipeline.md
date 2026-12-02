@@ -64,7 +64,7 @@ images too (as of 2026-08-11, WS1+WS5 — up to 4, uploaded via the v1.1 media
 endpoint in `scripts/social/lib/platforms.mjs`).
 
 **Video (owner decision 2026-12-02, `docs/decisions.md`, issue #7318): allowed
-on Instagram and X, not built yet.** The rules: only our own silent render of
+on Instagram and X; the poster can send one, nothing can queue one yet.** The rules: only our own silent render of
 the live site, never downloaded or re-uploaded official or broadcast footage
 and never music; a video is a library asset
 (`apps/web/public/social/library/video/<id>.mp4` plus its poster `<id>.jpg`,
@@ -72,12 +72,62 @@ indexed in `social/library/videos.json`) that a draft references by `videoId`;
 the poster posts as a photo if the video cannot; the judge, the signed stamp,
 the caps (1 per run, 1 per platform per day, 48h staleness) and `SOCIAL_FREEZE`
 apply unchanged; `SOCIAL_VIDEO_ENABLED` is the kill switch. What exists today
-is slice 1 only: the `video` media kind, the empty index and the gates
-(`scripts/social/lib/video-item.mjs`, `lib/video-library.mjs`). The index is
-empty and `social/strategy-params.json` does not list the kind, so
-`check-drafts.mjs` and `validate-queue.mjs` refuse every video draft. Nothing
-renders, offers or posts a video until slices 2–4 land (renderer; the poster's
-Reels and X upload paths; the offer in Tree's daily inputs).
+is slices 1 and 3: the `video` media kind, the empty index and the gates
+(`scripts/social/lib/video-item.mjs`, `lib/video-library.mjs`), and the
+poster's send paths below. The index is empty and
+`social/strategy-params.json` does not list the kind, so `check-drafts.mjs`
+and `validate-queue.mjs` refuse every video draft. Nothing renders or offers a
+video until slices 2 and 4 land (the renderer; the offer in Tree's daily
+inputs).
+
+*How a video is sent* (`scripts/social/lib/platforms-video.mjs`, called by
+`post-queue.mjs` for an item whose one `media` file is a library video):
+
+- **Instagram:** a Reels container (`media_type=REELS`, `video_url`,
+  `caption`, `share_to_feed: true`), polled once a minute for up to 5 minutes
+  (Meta's own guidance; an image keeps its 90 seconds), then the same
+  `media_publish` call an image uses. Reels take no `alt_text`, so none is
+  sent.
+- **X:** the chunked v2 media upload — `POST /2/media/upload/initialize`
+  (`media_category=tweet_video`), `/{id}/append` in 4MB chunks,
+  `/{id}/finalize`, then `GET /2/media/upload?command=STATUS` until
+  processing succeeds — and then the same tweet-create call an image uses,
+  signed with the same OAuth 1.0a keys. Alt text is attempted and a refusal
+  is only logged.
+- **Facebook cross-post:** the poster still as the photo ("image 1 only").
+- The video and its poster are fetched from the Git LFS media host, like
+  library photos (`mediaUrlFor` in `lib/queue.mjs`); the preflight HEAD-checks
+  both before an attempt is spent.
+
+*The switch.* `social-poster.yml` passes the repo variable
+`SOCIAL_VIDEO_ENABLED` to the post step. Anything but exactly `true`
+(including unset) means no video is sent: a queued video item posts its poster
+still as a photo, same caption, and its posted record carries
+`fallback: "poster"`, `fallbackReason: "video-disabled"`.
+
+*The fallback.* With the switch on, a video failure is retried like any other
+failure (one attempt per run, three attempts). If the video still fails on the
+third attempt, that same attempt posts the poster still as a photo instead, so
+a video problem never costs the day's post; the record carries
+`fallback: "poster"` and the platform's error as `fallbackReason`, and the run
+report says so with a warning. This covers every failure where the platform
+answered or nothing was published yet: container creation, Meta's processing
+(error or timeout), X's INIT/APPEND/FINALIZE/processing, and a publish call
+the platform rejected with a response. The one exception is unchanged from
+images: a **transport** failure on the final publish call (`media_publish`,
+tweet create) is `ambiguous` — the post may be live — so it goes straight to
+`social/failed/` and is never retried and never followed by a poster. If the
+poster itself fails, the item goes to `social/failed/` with both errors.
+
+*What is signed.* A `tree-auto` stamp's media digest covers the video file and
+then the poster, so the fallback picture is content the approver signed;
+swapping either voids the stamp. The poster derives the poster path from the
+signed `media` entry, never from the unsigned `posterImage` field. Independent
+of the switch and the gates, the image send paths refuse any file that is not
+`.png`/`.jpg`/`.jpeg`, so an `.mp4` can never be handed to Instagram as an
+image. The same-picture guard and the posted-image ledger read a video item by
+its poster, and the Discord approval brief shows the poster under a
+"VIDEO, N s" line that links the `.mp4`.
 
 **Facebook Page cross-posting (2026-07-17):** every Instagram post also
 posts to the linked Facebook Page's own feed as a genuinely separate post —

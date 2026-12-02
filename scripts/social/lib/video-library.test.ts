@@ -94,6 +94,17 @@ describe('validateVideoEntry / validateVideoLibrary', () => {
     expect(validateVideoEntry({ ...entry, width: undefined }).join(' ')).toContain('must be 720x1280 or 1080x1920');
   });
 
+  it('requires every measured field to be a number — a quoted "720" is not a size', () => {
+    expect(validateVideoEntry({ ...entry, width: '1080', height: '1920' }).join(' ')).toContain('width x height must be 720x1280 or 1080x1920, as numbers (got "1080" x "1920")');
+    expect(validateVideoEntry({ ...entry, width: '720', height: 1280 }).join(' ')).toContain('as numbers (got "720" x 1280)');
+    expect(validateVideoEntry({ ...entry, height: 1920.5 }).join(' ')).toContain('as numbers');
+    expect(validateVideoEntry({ ...entry, posterWidth: '1080', posterHeight: '1350' }).join(' ')).toContain('posterWidth and posterHeight are required (positive integers recorded at render)');
+    expect(validateVideoEntry({ ...entry, posterHeight: '1350' }).join(' ')).toContain('posterWidth and posterHeight are required');
+    expect(validateVideoEntry({ ...entry, durationSec: '9.5' }).join(' ')).toContain('durationSec is "9.5", must be 5 to 20 seconds');
+    expect(validateVideoEntry({ ...entry, bytes: '3200000' }).join(' ')).toContain('bytes is required (positive integer recorded at render)');
+    expect(validateVideoEntry({ ...entry, width: 1080, height: 1920, posterWidth: 1080, posterHeight: 1350, durationSec: 9.5, bytes: 3_200_000 })).toEqual([]);
+  });
+
   it('rejects a poster outside Instagram\'s image window — a raw 9:16 frame cannot be the fallback photo', () => {
     expect(validateVideoEntry({ ...entry, posterWidth: 1080, posterHeight: 1920 }).join(' ')).toContain("outside Instagram's 0.8–1.91 image window");
     expect(validateVideoEntry({ ...entry, posterWidth: undefined }).join(' ')).toContain('posterWidth and posterHeight are required');

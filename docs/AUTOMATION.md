@@ -60,7 +60,10 @@ half, and the other desk callers, to scheduled Actions as well.
 
 **Kill switch:** [`agents/README.md` § The kill switch](agents/README.md#the-kill-switch--pausing-the-org-gap-analysis-g10).
 Instant per-tier stops: repo variable `SOCIAL_FREEZE` halts all posting;
-`CONTENT_AUTOMERGE_FREEZE` halts all content auto-merge.
+`CONTENT_AUTOMERGE_FREEZE` halts all content auto-merge. `SOCIAL_VIDEO_ENABLED`
+is narrower: unless it is exactly `true`, the poster sends a video item's
+poster still as a photo instead of the video
+([`social/pipeline.md`](social/pipeline.md), #7318).
 
 > **Account note.** The live fleet runs on Joey's account (verified
 > 2026-08-27), and Joey's 2026-08-31 decision (D1=B) confirms that as the
