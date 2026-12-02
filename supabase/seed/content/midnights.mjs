@@ -902,7 +902,7 @@ export default {
             focalPoint: '43% 24%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Taylor_Swift_The_Eras_Tour_Midnights_Era_Set_%2853110112943%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Taylor_Swift_The_Eras_Tour_Midnights_Era_Set_%2853110112943%29.jpg/1280px-Taylor_Swift_The_Eras_Tour_Midnights_Era_Set_%2853110112943%29.jpg',
             credit: 'Paolo V, Wikimedia Commons (CC BY 2.0)',
             caption: 'Another frame from the same Midnights-era set, August 2023.',
             kind: 'archival',
@@ -1163,7 +1163,7 @@ export default {
             focalPoint: '50% 35%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png/1280px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
             credit: 'iHeartRadioCA / Wikimedia Commons, CC BY 3.0',
             caption:
               'On the pink carpet at the 2023 VMAs in black Versace — the night she took home a record-tying nine Moon Persons, including her fourth Video of the Year.',
@@ -1720,7 +1720,7 @@ export default {
             focalPoint: '56% 38%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Allegiant_Stadium%2C_view_from_Interstate_15_%282024-02-04%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Allegiant_Stadium%2C_view_from_Interstate_15_%282024-02-04%29.jpg/1280px-Allegiant_Stadium%2C_view_from_Interstate_15_%282024-02-04%29.jpg',
             credit: 'Amin Eshaiker, Wikimedia Commons (CC BY-SA 4.0)',
             caption: 'Allegiant Stadium in Las Vegas, host of Super Bowl LVIII, days before kickoff.',
             kind: 'reference',
@@ -1729,7 +1729,7 @@ export default {
             focalPoint: '46% 42%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/92/Patrick_Mahomes_%2851615475056%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Patrick_Mahomes_%2851615475056%29.jpg/1280px-Patrick_Mahomes_%2851615475056%29.jpg',
             credit: 'All-Pro Reels, Wikimedia Commons (CC BY-SA 2.0)',
             caption: 'Chiefs quarterback Patrick Mahomes, who led the overtime win.',
             kind: 'reference',
@@ -1737,7 +1737,7 @@ export default {
             focalPoint: '52% 26%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/d3/Chiefs_361_%2851615694173%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Chiefs_361_%2851615694173%29.jpg/1280px-Chiefs_361_%2851615694173%29.jpg',
             credit: 'All-Pro Reels, Wikimedia Commons (CC BY-SA 2.0)',
             caption: 'Travis Kelce on the field for the Chiefs.',
             kind: 'reference',
@@ -2523,7 +2523,7 @@ export default {
         'Backstage footage from "The End of an Era" finally revealed the exact product: MAC\'s Locked Kiss 24HR Lipstick in "Ruby True," applied by longtime makeup artist Lorrie Turk over a Smashbox lip liner to keep it from feathering under stage lights and rain.',
       sourceUrl: 'https://www.taylorswiftstyle.com/post-grid/teoae-erasredlipstick',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/f/f3/Taylor_Swift_The_Eras_Tour_The_Red_Era_Set_%2853109971409%29.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Taylor_Swift_The_Eras_Tour_The_Red_Era_Set_%2853109971409%29.jpg/1280px-Taylor_Swift_The_Eras_Tour_The_Red_Era_Set_%2853109971409%29.jpg',
       moment: {
         context:
           'The exact shade had been a mystery to fans for years until behind-the-scenes docuseries footage caught Turk applying it: MAC Locked Kiss 24HR Lipstick in "Ruby True," a classic blue-red.\n\nThe durability was the real trade secret: layered over Smashbox\'s Be Legendary Line & Prime Pencil and set with Charlotte Tilbury Airbrush Flawless Finish Setting Powder, the combination was built specifically to survive multi-hour shows and outdoor-stadium weather — the same lip at song 1 and song 44, through rain shows included.',
@@ -2535,7 +2535,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f3/Taylor_Swift_The_Eras_Tour_The_Red_Era_Set_%2853109971409%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Taylor_Swift_The_Eras_Tour_The_Red_Era_Set_%2853109971409%29.jpg/1280px-Taylor_Swift_The_Eras_Tour_The_Red_Era_Set_%2853109971409%29.jpg',
             credit: 'Paolo V, CC BY 2.0, via Wikimedia Commons',
             caption: "Taylor performing the Red set on the Eras Tour, wearing the MAC Locked Kiss 24HR lipstick in \"Ruby True\" that became her signature stage lip.",
             kind: 'fashion',
@@ -3542,21 +3542,21 @@ export default {
           // fallout this item's own context names does. Kept light since a
           // separate dedicated item covers the hearing itself in full.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c4/Hearing_Room_in_the_Hart_Building.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Hearing_Room_in_the_Hart_Building.jpg/1280px-Hearing_Room_in_the_Hart_Building.jpg',
             focalPoint: '50% 40%',
             credit: 'Architect of the Capitol (public domain)',
             caption: 'A Hart Senate Office Building hearing room — where the Judiciary Committee questioned Ticketmaster\'s parent company two months later.',
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/d0/Alexandria_Ocasio-Cortez_Official_Portrait_%281%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Alexandria_Ocasio-Cortez_Official_Portrait_%281%29.jpg/1280px-Alexandria_Ocasio-Cortez_Official_Portrait_%281%29.jpg',
             focalPoint: '48% 24%',
             credit: 'Official congressional portrait (public domain)',
             caption: 'Rep. Alexandria Ocasio-Cortez, one of the lawmakers who publicly weighed in on the ticketing meltdown.',
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/dc/US_Department_of_Justice.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/US_Department_of_Justice.jpg/1280px-US_Department_of_Justice.jpg',
             focalPoint: '38% 42%',
             credit: 'Bjoertvedt, Wikimedia Commons (CC BY-SA 3.0)',
             caption: 'The Department of Justice, which went on to sue Live Nation–Ticketmaster over market power the meltdown first put in the national spotlight.',
@@ -4577,7 +4577,7 @@ export default {
           // The Commons description names it as the gown Swift wore to the film
           // premiere, on show at the V&A Songbook Trail.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/49/Taylor_Swift_Songbook_Trail_Eras_Tour_film_premiere_01.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_Songbook_Trail_Eras_Tour_film_premiere_01.jpg/1280px-Taylor_Swift_Songbook_Trail_Eras_Tour_film_premiere_01.jpg',
             focalPoint: '50% 45%',
             credit: '14GTR, CC0, via Wikimedia Commons',
             caption: 'For reference: the Oscar de la Renta gown Taylor wore to the film\'s premiere, displayed in the Taylor Swift Songbook Trail at London\'s V&A.',
@@ -5337,7 +5337,7 @@ export default {
         // 2023) — no named individuals, per privacy-redlines §5.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/69/Eras_Tour_friendship_bracelets.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Eras_Tour_friendship_bracelets.jpg/1280px-Eras_Tour_friendship_bracelets.jpg',
             focalPoint: '58% 60%',
             credit: 'Michael Hicks, CC BY 2.0, via Wikimedia Commons',
             caption:
@@ -5345,7 +5345,7 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/60/Friendship_Bracelets_MexicoCityTSTheErasTour.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Friendship_Bracelets_MexicoCityTSTheErasTour.jpg/1280px-Friendship_Bracelets_MexicoCityTSTheErasTour.jpg',
             focalPoint: '68% 75%',
             credit: 'Ally.castillo, CC BY-SA 4.0, via Wikimedia Commons',
             caption:
@@ -5457,7 +5457,7 @@ export default {
           // Summer" opened nightly during the song's chart revival (CC BY
           // 2.0, Michael Hicks; extmetadata checked this session).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f9/Eras_Tour_-_Minneapolis%2C_MN_-_Lover_act_-_4.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Eras_Tour_-_Minneapolis%2C_MN_-_Lover_act_-_4.jpg/1280px-Eras_Tour_-_Minneapolis%2C_MN_-_Lover_act_-_4.jpg',
             credit: 'Michael Hicks (CC BY 2.0), via Wikimedia Commons',
             caption: 'The Eras Tour Lover act in Minneapolis, June 2023 — the nightly "Cruel Summer" singalong that powered the song back up the chart.',
             kind: 'archival',
@@ -5515,7 +5515,7 @@ export default {
         // focalPoint written immediately after url per the field-order rule.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/fd/Taylor_Swift_The_Eras_Tour_Speak_Now_Set_Era_%2853109468131%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Taylor_Swift_The_Eras_Tour_Speak_Now_Set_Era_%2853109468131%29.jpg/1280px-Taylor_Swift_The_Eras_Tour_Speak_Now_Set_Era_%2853109468131%29.jpg',
             focalPoint: '59% 51%',
             credit: 'Paolo V via Wikimedia Commons, CC BY 2.0',
             caption: 'The Eras Tour Speak Now set — the lilac ballgown and koi-fish guitar — the live embodiment of the era she reclaimed with the July 2023 re-recording.',

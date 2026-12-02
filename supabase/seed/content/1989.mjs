@@ -173,14 +173,14 @@ export default {
           // center-right holding the guitar; hold high to keep the face framed.
           { url: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Taylor_tokyo_20150506.jpg', credit: 'Johndavis2004 / Wikimedia Commons, CC BY-SA 4.0', kind: 'primary', caption: 'Onstage at the Tokyo Dome, May 6, 2015 — the second of the two sold-out opening nights.', focalPoint: '52% 28%' },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/17/Taylor_Swift_-_The_1989_World_Tour_-_Ford_Field_001_%2818116917298%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Taylor_Swift_-_The_1989_World_Tour_-_Ford_Field_001_%2818116917298%29.jpg/1280px-Taylor_Swift_-_The_1989_World_Tour_-_Ford_Field_001_%2818116917298%29.jpg',
             credit: 'GabboT / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'The silver sequined bomber jacket and blue skater skirt worn for the "Style"/"New York" opening stretch, Ford Field, Detroit, May 30, 2015.',
             kind: 'archival',
             focalPoint: '55% 22%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/3b/Taylor_Swift_-_The_1989_World_Tour_-_Ford_Field_004_%2818117171700%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Taylor_Swift_-_The_1989_World_Tour_-_Ford_Field_004_%2818117171700%29.jpg/1280px-Taylor_Swift_-_The_1989_World_Tour_-_Ford_Field_004_%2818117171700%29.jpg',
             credit: 'GabboT / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'The same silver-jacket opening number, seen from behind with dancers, Ford Field, Detroit, May 30, 2015.',
             kind: 'archival',
@@ -208,7 +208,7 @@ export default {
             focalPoint: '58% 25%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/e/eb/Taylor_Swift_-_The_1989_World_Tour_-_Whole_view_of_the_stage_before_the_show.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Taylor_Swift_-_The_1989_World_Tour_-_Whole_view_of_the_stage_before_the_show.jpg/1280px-Taylor_Swift_-_The_1989_World_Tour_-_Whole_view_of_the_stage_before_the_show.jpg',
             credit: 'Daniel Park / Wikimedia Commons, CC BY 2.0',
             caption: 'The "1989" stage and a full stadium bowl before showtime, Levi\'s Stadium, Santa Clara, Aug. 15, 2015.',
             kind: 'reference',
@@ -324,7 +324,7 @@ export default {
         'Taylor\'s "Wildest Dreams" co-star later revealed his own agents tried to talk him out of the role — "Why would you go be Taylor Swift\'s boy toy?" — and that he waved them off: "Why the hell not?"',
       sourceUrl: 'https://www.etonline.com/news/195081_scott_eastwood_advised_not_to_star_taylor_swift_wildest_dreams_video',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/7/7a/Scott_Eastwood_%28November_2025%29_%28cropped%29.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Scott_Eastwood_%28November_2025%29_%28cropped%29.jpg/1280px-Scott_Eastwood_%28November_2025%29_%28cropped%29.jpg',
       moment: {
         context:
           'Scott Eastwood played the doomed-romance co-star in the "Wildest Dreams" video — the 1989 single\'s old-Hollywood safari fantasy, shot on location in 2014 — but by his own telling, the people paid to manage his career tried to talk him out of it. "None of my agents wanted me to do it, actually," he told People in 2016. "They said, \'Oh, we don\'t want you to do that! Why would you go be Taylor Swift\'s boy toy?\' And I said, \'Why the hell not?\'" He signed on anyway, and came away a fan: he later called Taylor "a rock star" and "someone I am proud to call a friend." It is a small backstory beat, but a telling one — a reminder that a marquee Taylor Swift video, inevitable-seeming now, once read to a rising actor\'s team as a risk worth vetoing.',
@@ -353,7 +353,7 @@ export default {
             // Field-order fix #762 (2026-08-09): focalPoint moved to
             // immediately after url per the field-order rule (docs/decisions.md
             // 2026-07-20); no values changed.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/7a/Scott_Eastwood_%28November_2025%29_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Scott_Eastwood_%28November_2025%29_%28cropped%29.jpg/1280px-Scott_Eastwood_%28November_2025%29_%28cropped%29.jpg',
             focalPoint: '42% 30%',
             credit: 'Web Summit / Wikimedia Commons, CC BY 4.0',
             caption: 'Scott Eastwood in 2025. He played Taylor\'s love interest in the 2015 "Wildest Dreams" video — a role his agents advised him to turn down.',
@@ -1580,7 +1580,7 @@ export default {
       snippet:
         "Days after 1989's record-breaking opening week, her label withdrew everything — arguing free, ad-supported streaming undermined the paid tier that pays songwriters and artists more.",
       sourceUrl: 'https://www.cnbc.com/2014/11/03/taylor-swift-breaks-up-with-spotify.html',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/9/95/Taylor_Swift_045_%2817682880264%29_%28cropped%29.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Taylor_Swift_045_%2817682880264%29_%28cropped%29.jpg/1280px-Taylor_Swift_045_%2817682880264%29_%28cropped%29.jpg',
       moment: {
         context:
           'On Nov. 3, 2014, Big Machine Records pulled Taylor\'s full back catalog from Spotify, a week after 1989 released without ever appearing on the service. It followed a July 2014 Wall Street Journal op-ed in which she argued that "music should not be free"; she spelled out her objection to Spotify\'s ad-supported free tier in interviews that November.\n\nDays later, Big Machine\'s Scott Borchetta told radio host Nikki Sixx the label didn\'t want to disrespect fans who\'d paid for the album while friends streamed it free: "We\'re being completely disrespectful to that superfan who wants to invest."',
@@ -1608,7 +1608,7 @@ export default {
         // event, not on Wikimedia Commons so the earlier Commons-only passes missed it.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/95/Taylor_Swift_045_%2817682880264%29_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Taylor_Swift_045_%2817682880264%29_%28cropped%29.jpg/1280px-Taylor_Swift_045_%2817682880264%29_%28cropped%29.jpg',
             focalPoint: '42% 24%',
             credit: 'GabboT / Wikimedia Commons, CC BY-SA 2.0',
             kind: 'archival',
@@ -3136,7 +3136,7 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/38/Taylor_Swift_-_Reputation_Tour_Seattle_-_Look_What_You_Made_Me_Do.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Taylor_Swift_-_Reputation_Tour_Seattle_-_Look_What_You_Made_Me_Do.jpg/1280px-Taylor_Swift_-_Reputation_Tour_Seattle_-_Look_What_You_Made_Me_Do.jpg',
             // Photo pass #762 (2026-08-01): same frame as the Stadium Tour
             // page above — matching that page's focal point for consistency.
             focalPoint: '68% 55%',
@@ -3184,7 +3184,7 @@ export default {
         // (grand piano, candles, ABC bug, ring of fans) this run.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/1f/Taylor_Swift_-_Reputation_Tour_Seattle_-_Long_Live-New_Years_Day_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Taylor_Swift_-_Reputation_Tour_Seattle_-_Long_Live-New_Years_Day_%28cropped%29.jpg/1280px-Taylor_Swift_-_Reputation_Tour_Seattle_-_Long_Live-New_Years_Day_%28cropped%29.jpg',
             credit: 'Ronald Woan / Wikimedia Commons (CC BY-SA 2.0)',
             caption: "At the reputation piano in Seattle, May 22, 2018 — on tour the song was performed as a “Long Live / New Year's Day” piano mashup.",
             kind: 'archival',
@@ -3429,7 +3429,7 @@ export default {
             focalPoint: '54% 50%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Taylor_Swift_-_Reputation_Tour_Seattle_-_Ready_for_It.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Taylor_Swift_-_Reputation_Tour_Seattle_-_Ready_for_It.jpg/1280px-Taylor_Swift_-_Reputation_Tour_Seattle_-_Ready_for_It.jpg',
             credit: 'Ronald Woan / Wikimedia Commons (CC BY-SA 2.0)',
             caption:
               'Performing "...Ready for It?" — the show opener on the reputation Stadium Tour — in Seattle, May 22, 2018.',
