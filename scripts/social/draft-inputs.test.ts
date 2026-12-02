@@ -31,6 +31,22 @@ describe('photo ledger', () => {
     expect(ledger.igBlockedUnused).toBe(3);
   });
 
+  // #7275: `used` matches by id and media path, so a SECOND shot of an already
+  // posted frame reaches the model as a fresh pick and check-drafts then rejects
+  // it by fingerprint (#5990). draft-photo-offer.mjs finds those ids; the ledger
+  // drops them, and never counts one as an aspect-ratio problem.
+  it('drops photos that are the same picture as an already posted image, original and variant together', () => {
+    const lib = [...LIB, { ...photo('a-red-1-ig45'), variantOf: 'a-red-1' }];
+    const byVariant = buildPhotoLedger(lib, {}, { samePictureAsPosted: new Set(['a-red-1-ig45']) });
+    expect(byVariant.eligible.map((e: { id: string }) => e.id)).not.toContain('a-red-1');
+    expect(byVariant.eligible.map((e: { id: string }) => e.id)).not.toContain('a-red-1-ig45');
+    const byOriginal = buildPhotoLedger(lib, {}, { samePictureAsPosted: new Set(['a-red-1']) });
+    expect(byOriginal.eligible.map((e: { id: string }) => e.id)).not.toContain('a-red-1-ig45');
+    expect(byOriginal.samePictureDropped).toEqual(['a-red-1']);
+    expect(byOriginal.igBlockedUnused).toBe(0);
+    expect(buildPhotoLedger(lib).samePictureDropped).toEqual([]);
+  });
+
   it('hands every beat a DISTINCT photo: the calendar hint, then untagged-by-era; a missing credit never ranks a photo down', () => {
     const ledger = buildPhotoLedger(LIB);
     const out = assignBeatPhotos([{ date: 'd1' }, { date: 'd2', hintId: 'a-red-2' }, { date: 'd3' }], ledger);

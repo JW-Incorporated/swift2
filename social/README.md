@@ -143,7 +143,16 @@ the library's `variantOf` links. The only sanctioned repeat is the other half of
 the SAME campaign. Enforced three ways: `check-drafts` (hard finding naming the
 earlier post; also queue-vs-queue across campaigns), `validate:social` (ledger
 schema), and the poster pre-step `guard-image-reuse.mjs`, which refuses to post
-(red job, fails CLOSED on an image it cannot fetch or decode). The poster never
+(red job, fails CLOSED on an image it cannot fetch or decode). A fourth place
+asks the same question one step EARLIER, to save a wasted draft rather than to
+block one (#7275): Tree's pre-compute `prepare-draft-inputs.mjs` runs the check
+over the photos it is about to OFFER and drops any that match, because
+"never used" by library id and media path cannot see a second shot of an already
+posted frame filed under its own id (offered `wikimedia-22985355` on 2026-12-02,
+rejected as the same picture as posted `wikimedia-22985343`). It fingerprints
+only the ~18 photos actually offered, not the whole library of LFS pointers, and
+degrades to a warning (photo still offered) when nothing can be fingerprinted —
+it is a hint, and the three gates above still decide. The poster never
 appends to the ledger: the check and the pre-step derive any posted record newer
 than the committed file from `social/posted/**` each run, so completeness does
 not depend on a commit. Refresh the committed file with
