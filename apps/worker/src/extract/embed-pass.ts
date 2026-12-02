@@ -57,9 +57,11 @@ export interface EmbedPassOptions {
   curatedIds?: () => Set<string>;
 }
 
-/** NEWS_EMBED_PASS=off is the kill switch; unset or anything else leaves the pass on. */
+const OFF_WORDS = new Set(['off', '0', 'false', 'disabled', 'no']);
+
+/** NEWS_EMBED_PASS set to off, 0, false, disabled or no (any case) is the kill switch; unset, empty or anything else leaves the pass on. */
 export function embedPassEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
-  return (env.NEWS_EMBED_PASS ?? 'on').trim().toLowerCase() !== 'off';
+  return !OFF_WORDS.has((env.NEWS_EMBED_PASS ?? '').trim().toLowerCase());
 }
 
 function channelName(channelId: string | undefined): string {
@@ -123,8 +125,13 @@ async function clearCuratedEmbeds(
 ): Promise<Set<string>> {
   const { data, error } = await liveItems(db, eraId, now, 'id,image_url,embed')
     .not('embed', 'is', null)
+    .order('observed_on', { ascending: false })
+    .order('id', { ascending: true })
     .limit(MAX_EMBEDDED_ROWS);
   if (error) throw new Error(`embedded item load failed: ${error.message}`);
+  if ((data ?? []).length === MAX_EMBEDDED_ROWS) {
+    warn(result, `embedded-item list was truncated at ${MAX_EMBEDDED_ROWS} rows; duplicate and curated checks may be incomplete`);
+  }
   const onLiveItems = new Set<string>();
   for (const row of (data ?? []) as unknown as EmbeddedRow[]) {
     const videoId = row.embed?.videoId;

@@ -68,7 +68,7 @@ npm run news --workspace @swift2/worker
   re-resolved before extract, and `held-image-pass.ts` retries recent
   `missing_image` holds each cycle; the `cycle complete` log carries `gnews*`/`image*` counters.
 - `src/extract/embed-pass.ts` runs at the end of each cycle (`NEWS_EMBED_PASS`, on
-  unless `off`): a published live item whose story gained a verified official
+  unless `off`, `0`, `false`, `disabled` or `no`): a published live item whose story gained a verified official
   video in the last 24 hours gets it as its embed, and an embed whose video the
   curated seed now cites is removed. At most 5 attached per cycle; the
   `cycle complete` log carries `embeds*` counters and each change logs the item

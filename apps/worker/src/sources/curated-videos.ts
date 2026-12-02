@@ -3,8 +3,8 @@
 // site content, so the worker never ingests it again as a live item. Keyed on
 // the video id, with the same matcher appearance discovery uses for
 // "already-in-seed". The news-worker job checks the repo out, so the seed is
-// read from disk; an unreadable seed throws and fails that source's cycle
-// instead of publishing a possible duplicate.
+// read from disk; an unreadable or empty seed throws and fails that source's
+// cycle instead of publishing a possible duplicate.
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,7 +22,9 @@ export function readCuratedVideoIds(seedDir: string = SEED_DIR): Set<string> {
   const files = (readdirSync(seedDir, { recursive: true }) as string[]).filter((file) =>
     /\.(mjs|json)$/.test(file),
   );
-  return videoIdsIn(files.map((file) => readFileSync(join(seedDir, file), 'utf8')));
+  const ids = videoIdsIn(files.map((file) => readFileSync(join(seedDir, file), 'utf8')));
+  if (ids.size === 0) throw new Error(`curated seed at ${seedDir} yielded no video ids`);
+  return ids;
 }
 
 /** Drops items whose URL is a YouTube video the curated seed already carries. The seed is read once per process, and only when an item is a video. */
