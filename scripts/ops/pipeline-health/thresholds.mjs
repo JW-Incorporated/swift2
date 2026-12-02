@@ -27,6 +27,8 @@ export const P1_SKIP_LABELS = ['hold', 'cie:escalate', 'founder-decision'];
 export const A1_YELLOW_H = 48;
 export const A1_RED_H = 120;
 export const A1_LABEL = 'watchdog-alert';
+export const HEALTH_ALERT_TITLE = 'Pipeline health is red';
+export const HEALTH_ALERT_RED_STREAK = 2;
 
 export const H1_RED_H = 26;
 

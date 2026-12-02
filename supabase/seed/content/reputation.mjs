@@ -308,6 +308,12 @@ export default {
         'Two weeks after the elaborate original, a Spotify-exclusive alternate: Taylor, alone in the woods, singing straight into a single unbroken shot.',
       sourceUrl: 'https://www.rollingstone.com/music/music-news/watch-taylor-swifts-one-take-new-delicate-video-629359/',
       thumbnailUrl: 'https://i.ytimg.com/vi/MBR2kxt7RK8/maxresdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'MBR2kxt7RK8',
+        title: 'Taylor Swift - Delicate (Vertical Version)',
+      },
       moment: {
         context:
           "Released March 30, 2018 as a Spotify exclusive — initially viewable only in the U.S., U.K., Sweden, and Latin America — the vertical video was shot by Taylor herself in a single unbroken take, lip-syncing and twirling through a wooded clearing. Fans zeroed in on one blink-and-miss gesture: her clutching a necklace with a \"J\" pendant, read as a nod to Joe Alwyn.\n\nWhere Joseph Kahn's original video was a dance-heavy fantasy about turning invisible, this one was deliberately homemade — and it finally hit YouTube for everyone on May 15.",
@@ -319,6 +325,17 @@ export default {
           {
             outlet: 'Billboard',
             url: 'https://www.billboard.com/music/pop/taylor-swift-delicate-vertical-video-spotify-8274561/',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=MBR2kxt7RK8',
+            source_title: 'Taylor Swift - Delicate (Vertical Version)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // T-img pass (2026-07-10): video ID 3tHoEgt0zB8 was a third-party
@@ -1165,6 +1182,12 @@ export default {
       sourceUrl:
         'https://www.iheart.com/content/2017-11-10-taylor-swifts-iheartradio-reputation-release-party-everything-we-learned/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'tCXGJQYZ9JA',
+        title: 'Taylor Swift - Delicate',
+      },
       moment: {
         context:
           'At the iHeartRadio reputation release-party special the night the album came out, Taylor explained why Delicate — track five — marks the record\'s turn from bombastic to vulnerable: "Could something fake, like your reputation, affect something real, like somebody getting to know you?" It\'s the moment she\'s said the album starts asking what happens when you meet someone you actually want in your life.\n\nThe confession became the era\'s sleeper hit. Sent to pop radio on March 12, 2018 as the album\'s fourth single, it peaked at No. 12 on the Hot 100 but went No. 1 on three separate Billboard airplay charts — Pop Songs, Adult Pop Songs, and Adult Contemporary — and Joseph Kahn\'s video, with Taylor dancing unwatched through the Millennium Biltmore Hotel after a magic note turns her invisible, premiered at the iHeartRadio Music Awards on March 11.',
@@ -1176,6 +1199,17 @@ export default {
           {
             outlet: 'Wikipedia',
             url: 'https://en.wikipedia.org/wiki/Delicate_(Taylor_Swift_song)',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=tCXGJQYZ9JA',
+            source_title: 'Taylor Swift - Delicate',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // T16 photo pass (2026-07-09): official music-video still. Video id
@@ -1601,6 +1635,12 @@ export default {
         'June 22, 2018: Niall Horan joins her at Wembley Stadium. June 23: Robbie Williams walks out in a Taylor Swift T-shirt for a stadium-wide "Angels" singalong she started at the piano.',
       sourceUrl: 'https://www.billboard.com/music/pop/taylor-swift-robbie-williams-angels-london-video-8462415/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'RamgJyJsep4',
+        title: 'Taylor Swift and Robbie Williams - Angels - reputation Stadium Tour',
+      },
       moment: {
         context:
           'Horan\'s night-one cameo was a duet on his own "Slow Hands." The next night, she started "Angels" alone at the piano before Williams strode out in a Taylor Swift T-shirt, and the Wembley-wide singalong footage flooded social media — the European leg\'s signature moment.\n\nWilliams was as starstruck as the stadium, posting afterward: "What an honour to sing with you tonight @taylorswift13 I\'ve got a proper crush. THANK YOU THANK YOU THANK YOU x" — and joking he hadn\'t realized how big a deal the cameo would be to her audience. The two Wembley nights drew 143,427 fans between them — a bigger crowd than any other stop of the tour outside North America.',
@@ -1622,6 +1662,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-08',
             reliability_score: 4,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=RamgJyJsep4',
+            source_title: 'Taylor Swift and Robbie Williams - Angels - reputation Stadium Tour',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // T16 photo pass (2026-07-09): the composite the cited NME story ran —
@@ -2256,6 +2307,12 @@ export default {
         'Styled by Joseph Cassell Falconer, the video traded reputation black-and-white for tulle, pastels, and bold suiting — including a Monique Lhuillier tea-length dress and a lemon-yellow power suit.',
       sourceUrl: 'https://www.etonline.com/see-every-dreamy-outfit-taylor-swift-wears-in-me-music-video-124147',
       thumbnailUrl: 'https://www.etonline.com/sites/default/files/styles/1280x720/public/images/2019-04/taylor-swift-me-music-video-1280.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'FuXNumBwDOM',
+        title: 'Taylor Swift - ME! (feat. Brendon Urie of Panic! At The Disco) ft. Brendon Urie',
+      },
       moment: {
         context:
           'Longtime stylist Joseph Cassell Falconer put her through seven looks for the video, including a floral Monique Lhuillier tea-length dress with Alison Lou earrings and Roger Vivier shoes, an Alexander McQueen floral jacket-and-shorts set, and a ruffled Amorphose top over an Monica Ivena tulle skirt — the first full preview of the pastel "Lover" aesthetic.\n\nThe wardrobe had a huge stage to debut on: the video, co-directed by Taylor and Dave Meyers and premiered at midnight on April 26, 2019, pulled in 65.2 million views in its first day — breaking the 24-hour Vevo record previously held by Ariana Grande\'s "Thank U, Next" — and critics read the bright palette as a deliberate, symbolic exit from the reputation era\'s black-and-white. The kitten Brendon Urie hands her mid-video was real, and stayed: Taylor adopted him as her third cat, Benjamin Button.',
@@ -2271,6 +2328,17 @@ export default {
           {
             outlet: 'Wikipedia',
             url: 'https://en.wikipedia.org/wiki/Me!',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=FuXNumBwDOM',
+            source_title: 'Taylor Swift - ME! (feat. Brendon Urie of Panic! At The Disco) ft. Brendon Urie',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         photos: [
@@ -2319,6 +2387,12 @@ export default {
         // HTTP 200 image/jpeg, no watermark) visually confirmed showing Taylor in the French fries costume next to
         // Katy Perry's burger costume — the closing look this moment specifically calls out.
         'https://www.billboard.com/wp-content/uploads/media/taylor-swift-calm-down-vid-2019-billboard-1548.jpg?w=875&h=583&crop=1',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'Dkk9gvTmCXY',
+        title: 'Taylor Swift - You Need To Calm Down',
+      },
       moment: {
         context:
           'The looks tracked the video\'s scenes: a peach silk Agent Provocateur robe and Sophia Webster heels to open, a pink Norma Kamali bikini with a faux-fur Vivetta jacket poolside, then a rainbow wig with a purple Marina Hoermanseder western shirt, gold metallic Saint Laurent shorts, and Irregular Choice unicorn boots.\n\nIt closes with a French fries costume and red Buffalo London x Opening Ceremony sandals, a direct callback to Katy Perry\'s cheeseburger look at the 2019 Met Gala.',
@@ -2330,6 +2404,17 @@ export default {
           {
             outlet: 'Bustle',
             url: 'https://www.bustle.com/p/all-the-looks-from-taylor-swifts-you-need-to-calm-down-music-video-are-a-rainbow-dream-18010763',
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=Dkk9gvTmCXY',
+            source_title: 'Taylor Swift - You Need To Calm Down',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         photos: [
@@ -2600,6 +2685,12 @@ export default {
         'Out July 23, 2019 as a promotional single, announced on an Instagram Live where she acknowledged the fan-spotted pattern herself: track five is where the most vulnerable song goes. This one asks "who could ever leave me, darling? But who could stay?"',
       sourceUrl: 'https://en.wikipedia.org/wiki/The_Archer_(Taylor_Swift_song)',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: '8KpKc3C9V3w',
+        title: 'Taylor Swift - The Archer (Lyric Video)',
+      },
       moment: {
         context:
           'A synth-heartbeat ballad written and produced with Jack Antonoff — the writing took about two hours, by his account, though the LinnDrum-and-DX7 production never breaks into a radio chorus by design.\n\nShe announced it on an Instagram Live minutes before it dropped, explaining she wanted fans to hear a track five early because that slot holds the songs that are "the most honest, emotional, vulnerable, and personal." The title flips her Sagittarius archer into the era\'s sharpest self-inventory — "I\'ve been the archer, I\'ve been the prey" — and with no video or chart push, it worked as a deliberate "this album has feelings" flare sent up between the candy-colored singles. Stereogum and Slant both ranked it the sixth-best song of 2019.',
@@ -2621,6 +2712,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-09',
             reliability_score: 4,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=8KpKc3C9V3w',
+            source_title: 'Taylor Swift - The Archer (Lyric Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         photos: [
@@ -2644,6 +2746,12 @@ export default {
         'The title track, written solo and released a week ahead of the album as its third single — a hazy, slow-dance waltz produced with Jack Antonoff, and the quietest thesis statement she\'s ever put a whole era\'s name on.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Lover_(Taylor_Swift_song)',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: '-BjZmE2gtdo',
+        title: 'Taylor Swift - Lover (Official Music Video)',
+      },
       moment: {
         context:
           'She wrote it alone late one night at the piano, and the recording with Jack Antonoff at Electric Lady took about six hours; her pitch for the sound was "just the last two people on a dance floor at 3 a.m. swaying" — a song that could have played at "a wedding reception in 1980 or 1970 or now."\n\nThe bridge — "swear to be overdramatic and true to my lover" — is written like vows on purpose ("I love a bridge, and I was really able to go to Bridge City," she said on release day). It got its live debut in her 2019 VMAs medley, a Shawn Mendes duet remix followed that November with verses he wrote himself, and it earned her first Grammy nomination for Song of the Year as a solo writer.',
@@ -2665,6 +2773,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-09',
             reliability_score: 4,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=-BjZmE2gtdo',
+            source_title: 'Taylor Swift - Lover (Official Music Video)',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         // Photo-enrichment pass (2026-07-18, #762): music-video still upgraded
@@ -2844,6 +2963,12 @@ export default {
         'Asked on Good Morning America whether she really planned to re-record her Big Machine catalog: "Yeah, that\'s true, and it\'s something I\'m very excited about." Broadcast Aug. 22, 2019 — Lover arrived the next day.',
       sourceUrl: 'https://www.goodmorningamerica.com/culture/story/taylor-swift-record-music-year-important-artists-work-65115745',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official upload on Good Morning America's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'ellK-CXh7B4',
+        title: "Taylor Swift says she'll re-record her old albums | Live on GMA",
+      },
       moment: {
         context:
           'She told Robin Roberts exactly how the plan worked: "My contract says that starting November 2020, so next year, I can record albums 1 through 5 all over again," adding, "I think it\'s important for artists to own their work."\n\nThe interview ran alongside a Central Park SummerStage concert for fans who had camped out overnight — "You Need to Calm Down," "ME!," and "Shake It Off," plus the reveal that Lover would be "the first one that I will own." Fifteen months later she was in the studio doing exactly that — the AMA-night reveal covered in the folklore era.',
@@ -2865,6 +2990,17 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-08',
             reliability_score: 4,
+          },
+          {
+            outlet: 'YouTube — Good Morning America',
+            url: 'https://www.youtube.com/watch?v=ellK-CXh7B4',
+            source_title: "Taylor Swift says she'll re-record her old albums | Live on GMA",
+            publisher: 'Good Morning America',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Good Morning America).",
           },
         ],
         // Photo-enrichment pass (2026-07-18, #762): segment still upgraded
