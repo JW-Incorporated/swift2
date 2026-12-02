@@ -92,6 +92,18 @@ describe('set-switch', () => {
     expect(validate('COMMUNITY_CRAWL_BUDGET', '12', 'x')).toBeNull();
   });
 
+  it('allowlists SOCIAL_VIDEO_ENABLED both ways although "VIDEO" spells the ID fragment (#7318)', async () => {
+    expect(validate('SOCIAL_VIDEO_ENABLED', 'true', 'slice 4 is live')).toBeNull();
+    expect(validate('SOCIAL_VIDEO_ENABLED', 'false', 'video off')).toBeNull();
+    expect(validate('SOCIAL_VIDEO_ENABLED', 'yes', 'x')).toMatch(/true.*false/);
+    expect(validate('SOCIAL_VIDEO_ENABLED', 'true', ' ')).toMatch(/--reason/);
+    expect(validate('SOCIAL_VIDEO_ID', 'true', 'x')).toMatch(/secret\/identity/);
+    const f = fakes('');
+    const r = await setSwitch({ name: 'SOCIAL_VIDEO_ENABLED', value: 'false', reason: 'video off' }, f.deps);
+    expect(r.ok).toBe(true);
+    expect(f.ledger[0]).toContain('| SOCIAL_VIDEO_ENABLED | (unset) -> false | video off |');
+  });
+
   it('refuses a missing or blank reason', async () => {
     const f = fakes();
     expect((await setSwitch({ name: 'BOT_CHAT_ENABLED', value: 'true', reason: undefined }, f.deps)).ok).toBe(false);

@@ -201,6 +201,7 @@ jobs:
           node --input-type=module -e "
             import fs from 'node:fs';
             import { assessSources, formatSourceCounts, mergeCandidates, readCandidateFile } from './scripts/social/lib/photo-source-common.mjs';
+            import { describableCandidates, heldSummary } from './scripts/social/lib/alt-text-quality.mjs';
             const names = ['reddit', 'wikimedia', 'press', 'openverse', 'video-frames'];
             const results = names.map((name) => ({ name, ...readCandidateFile('.artifacts/concert-photo-candidates-' + name + '.json', fs) }));
             const lines = formatSourceCounts(results);
@@ -215,11 +216,19 @@ jobs:
             // stays reviewable. Round-robin across sources so Wikimedia's
             // thousands of candidates cannot crowd the others out of the cap.
             const MAX_NEW = 300;
-            const known = new Set(JSON.parse(fs.readFileSync('social/photo-library.json', 'utf8')).photos.map(p => p.id));
+            const library = JSON.parse(fs.readFileSync('social/photo-library.json', 'utf8')).photos;
+            const known = new Set(library.map(p => p.id));
+            // A candidate whose alt text is a title (file name, headline, post title) fails
+            // validate:social, so it is dropped HERE, before the cap: it must not take the
+            // slot of a photo that can be imported (scripts/social/lib/alt-text-quality.mjs).
+            const fresh = [press, openverse, reddit, wikimedia].map((list) => list.filter((c) => !known.has(c.id)));
+            const { held } = describableCandidates(fresh.flat(), library);
+            const heldIds = new Set(held.map((h) => h.id));
+            if (held.length) console.log('::warning::' + heldSummary(held));
             // Frames are taken first and uncapped by the round-robin: their videos are already
             // in the ledger, so a frame cut here would never be retried (the step caps them at ~60).
             const framesNew = mergeCandidates([frames], { known, max: Infinity });
-            const rest = mergeCandidates([press, openverse, reddit, wikimedia], { known, max: MAX_NEW - framesNew.length });
+            const rest = mergeCandidates(fresh.map((list) => list.filter((c) => !heldIds.has(c.id))), { known, max: MAX_NEW - framesNew.length });
             const merged = [...framesNew, ...rest];
             fs.writeFileSync('.artifacts/concert-photo-candidates.json', JSON.stringify(merged, null, 2) + '\n');
             console.log('New candidates (capped at', MAX_NEW + '):', merged.length, '(video frames:', framesNew.length + ', reddit:', reddit.length + ', wikimedia:', wikimedia.length + ', press:', press.length + ', openverse:', openverse.length + ')');
