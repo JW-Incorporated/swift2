@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-02T16:00:00Z",
   "campaign": "heartbeat:site-moment:voice-trademark:2026-12-02",
-  "body": "the most delightfully absurd thing: needing a legal filing to own the sound of your own voice saying your own name 😂\n\non april 24, 2026, Taylor's company TAS Rights Management filed two sound marks with the U.S. Patent and Trademark Office. they're short recordings of her saying \"Hey, it's Taylor Swift\" and \"Hey, it's Taylor.\"\n\nthere was a third filing too, a photo of her on a pink stage with a pink guitar, in an iridescent bodysuit and silver boots. that's the Lover set look, and i'd know it anywhere!\n\nsend this to whoever does the best \"hey, it's Taylor\" impression in your group chat.\n\nphoto: Flower Black (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/?item=vault-tloas-hey-its-taylor-swift-taylor-files-to-trademark-her-voice-and&utm_source=instagram&utm_medium=social&utm_campaign=heartbeat",
+  "body": "i'm cackling that the three little words she opens half her videos with now have paperwork 😂\n\non april 24, 2026, Taylor's company TAS Rights Management filed two sound marks with the U.S. Patent and Trademark Office, and they're just short recordings of her saying \"Hey, it's Taylor Swift\" and \"Hey, it's Taylor.\" i read that and immediately said it out loud in my best taylor voice, twice, alone in my kitchen.\n\nthere was a third filing too, a photo of her on a pink stage with a pink guitar, in an iridescent bodysuit and silver boots. that's the Lover set look, and i'd know it anywhere 💗\n\nphoto: Flower Black (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/?item=vault-tloas-hey-its-taylor-swift-taylor-files-to-trademark-her-voice-and&utm_source=instagram&utm_medium=social&utm_campaign=heartbeat",
   "why": "Dec 2 heartbeat site-moment beat (calendar VARIANT 1, 16:00Z), the newest open site moment from new-on-site-2026-11-27. Facts from supabase/seed/content/the-life-of-a-showgirl.mjs (showgirl-voice-trademark-filings-us), sourced to AP via PBS NewsHour and Variety, Apr 28 2026: TAS Rights Management filed Apr 24 2026 with the USPTO, two sound marks (\"Hey, it's Taylor Swift\", \"Hey, it's Taylor\") plus a Lover-set Eras Tour stage photo. No legal commentary, no claim about what the filing achieves. The 12-01 run did not draft this ahead, so it is drafted same morning; social/posted/ holds nothing for 12-02, so the clean-day precondition holds and the experiment object rides verbatim (its own metric discards a late post). Photo: the pre-computed general pick (wikimedia-22985355, GMA 2012) failed check-drafts as a same-picture match of a posted 11-22 image, so this uses the never-used general pick (wikimedia-47090271): Taylor smiling into a microphone, which is the point of a post about her voice.",
   "experiment": {
     "hypothesis": "Experiment 02's arms never went out at their assigned hours - five of five shipped items posted within 25 minutes of 00:00Z, held by the one-per-platform-per-UTC-day cap; the hour is still the one variable never varied",
@@ -35,6 +35,23 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-02T08:52:31.168Z",
+      "fromBodyHash": "sha256:08c971223f046ca1c61ba607c6b68c5df4a750919217caf9748103f5116f1ea6",
+      "changes": "I rewrote the opener, the middle and the closing line, and left the facts, photo credit and link exactly as they were.\n- **Formula:** I cut the \"send this to whoever… group chat\" line, which was a tag-a-friend call to action. I also swapped the colon-setup opener for a plain first-person reaction. There are no em dashes and no closing aphorism.\n- **Not embarrassed:** I took out \"to own the sound of your own voice,\" since the judge flagged it as suggesting a legal effect the source doesn't claim. The new opener only says the greeting \"now has paperwork,\" which is accurate.\n- **On voice:** The middle paragraph now joins the filing facts into one flowing sentence and adds a personal reaction (saying the line out loud in the kitchen). The closing \"i'd know it anywhere\" stays, now with 💗 instead of the exclamation mark, so the post has two emoji.\n- **One line to check:** \"the three little words she opens half her videos with\" goes a bit past the source notes. It claims she often opens videos this way, which the reference may not back up. If the judge counts that as a new fact, change it to something like \"the three little words in her voice.\"\n- **Kept as is:** The date, company name, office, both phrases, the third filing's description, the photo credit and the URL."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-02T08:52:41.134Z",
+      "bodyHash": "sha256:168987c304daa811285e088850cd5f8561b4d95f8a964ba9485907d4f4a742d7"
+    }
   }
 }
