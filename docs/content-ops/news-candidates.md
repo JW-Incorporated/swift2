@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 116
+Stories: 120
+
+## Julia Roberts Discusses Joining Taylor Swift on Stage During 1989 Tour
+
+- first seen: 2026-12-02 21:31 UTC | category: tour | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Julia Roberts revealed that her children persuaded her to join Taylor Swift on stage during the 1989 World Tour, expressing her initial fear about the experience. This highlights the influence of her family on her public appearances.
+- sources:
+  - [established] People — https://people.com/julia-roberts-says-her-kids-encouraged-her-to-join-taylor-swift-on-stage-during-the-1989-world-tour-12294491
+
+## Taylor Swift Hosts Julia Roberts at NYC Townhouse
+
+- first seen: 2026-12-02 21:31 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has welcomed actress Julia Roberts into her New York City townhouse, as reported by Realtor.com.
+- sources:
+  - [unverified] Realtor.com — https://www.realtor.com/news/celebrity-real-estate/taylor-swift-julia-roberts-interview-new-york-city-townhouse-wedding-travis-kelce/
+
+## Taylor Swift Discusses Fans’ Eras Tour Dress Code and Friendship Bracelets
+
+- first seen: 2026-12-02 21:31 UTC | category: tour | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift reflects on the dress code established by her fans during the Eras Tour, along with their enthusiasm for creating and exchanging friendship bracelets.
+- sources:
+  - [established] People — https://people.com/taylor-swift-reacts-fans-friendship-bracelets-eras-tour-dress-code-12295283
+
+## Taylor Swift Attends Women in Entertainment Breakfast Gala in Valentino Minidress
+
+- first seen: 2026-12-02 21:31 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift showcased a simple Valentino minidress with sparkling details at the Women in Entertainment Breakfast Gala, an event hosted by The Hollywood Reporter.
+- sources:
+  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-valentino-dress-thr-women-in-entertainment-1239476335/
 
 ## Taylor Swift Receives Sherry Lansing Leadership Award
 
@@ -268,19 +300,6 @@ Stories: 116
 - sources:
   - [established] The Tennessean — https://www.tennessean.com/picture-gallery/entertainment/music/taylor-swift/2026/12/02/taylor-swift-stuns-in-new-hollywood-reporter-cover-shoot/93048702007/
 
-## Taylor Swift Discusses 2028 Concert Lineup Speculation
-
-- first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
-- verification_status: corroborated | source_count: 6
-- summary: Amid ongoing speculation regarding a potential 2028 concert lineup, Taylor Swift has finally addressed the rumors surrounding her upcoming tour plans. Fans eagerly await further details as she clarifies her position on the matter.
-- sources:
-  - [unverified] Digg — https://digg.com/entertainment/jnlujph9
-  - [unverified] E! News — https://www.eonline.com/news/1438547/taylor-swift-steps-out-in-new-hairstyle-at-women-in-entertainment-gala-2026
-  - [unverified] Page Six — https://pagesix.com/2026/12/02/entertainment/taylor-swift-finally-addresses-tour-rumors-amid-rampant-speculation-about-2028-concert-lineup/
-  - [established] People — https://people.com/taylor-swift-speaks-out-about-her-wedding-to-travis-kelce-for-the-first-time-12294340
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318357456.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-suits-hollywood-reporter-143537825.html
-
 ## Taylor Swift Addresses Fan Requests for Wedding Photos
 
 - first seen: 2026-12-02 14:36 UTC | category: relationship | importance: 5
@@ -289,6 +308,21 @@ Stories: 116
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74587743/taylor-swift-responds-wedding-photos/
   - [established] People — https://people.com/taylor-swift-calls-out-double-standards-of-fans-demanding-to-see-her-wedding-dress-12294341
+
+## Taylor Swift Discusses 2028 Concert Lineup Speculation
+
+- first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
+- verification_status: corroborated | source_count: 8
+- summary: Amid ongoing speculation regarding a potential 2028 concert lineup, Taylor Swift has finally addressed the rumors surrounding her upcoming tour plans. Fans eagerly await further details as she clarifies her position on the matter.
+- sources:
+  - [unverified] Digg — https://digg.com/entertainment/jnlujph9
+  - [unverified] E! News — https://www.eonline.com/news/1438547/taylor-swift-steps-out-in-new-hairstyle-at-women-in-entertainment-gala-2026
+  - [unverified] Page Six — https://pagesix.com/2026/12/02/entertainment/taylor-swift-finally-addresses-tour-rumors-amid-rampant-speculation-about-2028-concert-lineup/
+  - [established] People — https://people.com/taylor-swift-speaks-out-about-her-wedding-to-travis-kelce-for-the-first-time-12294340
+  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/news/general-news/sherry-lansing-taylor-swift-thr-women-in-entertainment-gala-1236767778/
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318357456.html
+  - [established] USA Today — https://www.usatoday.com/videos/entertainment/music/2026/12/02/taylor-swift-hollywood-reporter-gala/93057150007/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-suits-hollywood-reporter-143537825.html
 
 ## Taylor Swift Faces Over 120,000 Euros in Taxes for NYC Homes
 
