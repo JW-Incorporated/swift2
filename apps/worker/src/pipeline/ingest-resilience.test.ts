@@ -289,6 +289,40 @@ describe('runIngestStage source resilience', () => {
     expect(result.errors.join()).toMatch(/all 2 source/);
   });
 
+  it('degrades a permanently dead source to a warning instead of failing every run', async () => {
+    const result = fresh();
+    const dead = src('umg', old, 27, hoursAgo(15 * 24));
+    await runIngestStage(fakeDb([dead, src('ok')]), { adapterFor: adapterFor(['umg']) }, result);
+    expect(result.errors).toEqual([]);
+    expect(result.warnings.join()).toMatch(/presumed dead: 28 consecutive failures, no success in >14d/);
+  });
+
+  it('keeps hard-failing a dead source on a non-upstream error', async () => {
+    const result = fresh();
+    const dead = src('umg', old, 27, hoursAgo(15 * 24));
+    await runIngestStage(
+      fakeDb([dead, src('ok')]),
+      { adapterFor: adapterFor(['umg'], 'feed parse failed') },
+      result,
+    );
+    expect(result.errors.join()).toMatch(/feed parse failed/);
+    expect(result.warnings).toEqual([]);
+  });
+
+  it.each([
+    { label: 'the failure count is still below the dead bar', failures: 10, okHoursAgo: 15 * 24 },
+    { label: 'the outage is still inside the dead window', failures: 40, okHoursAgo: 13 * 24 },
+  ])('still fails the run when $label', async ({ failures, okHoursAgo }) => {
+    const result = fresh();
+    await runIngestStage(
+      fakeDb([src('umg', old, failures, hoursAgo(okHoursAgo)), src('ok')]),
+      { adapterFor: adapterFor(['umg']) },
+      result,
+    );
+    expect(result.errors.join()).toMatch(/no success in >48h/);
+    expect(result.warnings).toEqual([]);
+  });
+
   it('errors when a failing source has had no success for >48h', async () => {
     const result = fresh();
     await runIngestStage(fakeDb([src('yt', old), src('ok')]), { adapterFor: adapterFor(['yt']) }, result);

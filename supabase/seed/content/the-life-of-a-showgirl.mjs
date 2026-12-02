@@ -97,7 +97,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'The 69th Grammy nominations were announced on Nov. 16, 2026, and the album that missed the previous cycle\'s eligibility window by five weeks came back into the race at full strength. Taylor earned five nominations: Album of the Year for The Life of a Showgirl, Record of the Year for "The Fate of Ophelia," Song of the Year and Best Song Written for Visual Media for "I Knew It, I Knew You," and Best Pop Duo/Group Performance for the title track with Sabrina Carpenter.\n\nIt is her eighth Album of the Year nomination, and Showgirl makes five studio albums in a row to land in the category, after folklore, evermore, Midnights and The Tortured Poets Department. Its Album of the Year competition is Phoebe Bridgers, Olivia Dean, Ella Langley, Bruno Mars, Raye, Olivia Rodrigo and Rosalía. The album did not make the Best Pop Vocal Album field.\n\n"I Knew It, I Knew You," written after she screened an early cut of Toy Story 5 and built around the cowgirl doll Jessie, is her ninth Song of the Year nomination, a run that started with "You Belong With Me" at the 2010 Grammys. She has never won the category. Jack Antonoff, who co-wrote and produced the song, picks up his own ninth nod there; the pair were nominated together before for "Anti-Hero" and "Fortnight." The 69th Grammy Awards air Feb. 7, 2027.\n\nThe Encore isn\'t on the ballot, and that is the calendar again. The four new songs ("Patient Zero," "Pink Clouding," "Babylon" and "Cleveland!") came out Sept. 25, 2026, about four weeks after this cycle\'s window closed on Aug. 28. The deluxe edition is unlikely to get its own Album of the Year shot next year either. The Recording Academy requires new recordings to make up at least 66 percent of an album, down from 75 percent, and four songs added to a finished record fall well short of that. The new tracks will be eligible individually at the 2028 Grammys in the song-level categories.\n\nTaylor was also part of the announcement itself. She read out the nominees for Album of the Year and Song of the Year, two categories her own work is in, and the Recording Academy posted the clip to its GRAMMYs channel.',
+          'The 69th Grammy nominations were announced on Nov. 16, 2026, and the album that missed the previous cycle\'s eligibility window by five weeks came back into the race at full strength. Taylor earned five nominations: Album of the Year for The Life of a Showgirl, Record of the Year for "The Fate of Ophelia," Song of the Year and Best Song Written for Visual Media for "I Knew It, I Knew You," and Best Pop Duo/Group Performance for the title track with Sabrina Carpenter.\n\nIt is her eighth Album of the Year nomination, and Showgirl makes five studio albums in a row to land in the category, after folklore, evermore, Midnights and The Tortured Poets Department. Its Album of the Year competition is Phoebe Bridgers, Olivia Dean, Ella Langley, Bruno Mars, Raye, Olivia Rodrigo and Rosalía. The album did not make the Best Pop Vocal Album field.\n\n"I Knew It, I Knew You," written after she screened an early cut of Toy Story 5 and built around the cowgirl doll Jessie, is her ninth Song of the Year nomination, a run that started with "You Belong With Me" at the 2010 Grammys. She has never won the category. Jack Antonoff, who co-wrote and produced the song, picks up his own ninth nod there; the pair were nominated together before for "Anti-Hero" and "Fortnight." The 69th Grammy Awards air Feb. 7, 2027.\n\nThe Encore isn\'t on the ballot, and that is the calendar again. The four new songs ("Patient Zero," "Pink Clouding," "Babylon" and "Cleveland!") came out Sept. 25, 2026, about four weeks after this cycle\'s window closed on Aug. 28. The deluxe edition is unlikely to get its own Album of the Year shot next year either. The Recording Academy requires new recordings to make up at least 66 percent of an album, down from 75 percent, and four songs added to a finished record fall well short of that. The new tracks will be eligible individually at the 2028 Grammys in the song-level categories.\n\nTaylor was also part of the announcement itself. She read out the nominees for Album of the Year and Song of the Year, two categories her own work is in, and the Recording Academy posted the clip to its GRAMMYs channel. For it she skipped her signature red lip for a burnt-orange shade, close to the one she wore when she announced "Patient Zero" in September.',
         video: {
           youtubeId: 'hDU4GB1PTxc',
           title: 'Taylor Swift - I Knew It, I Knew You (from Toy Story 5)',
@@ -170,6 +170,18 @@ export default {
             accessed_at: '2026-11-17',
             reliability_score: 5,
             notes: 'oEmbed-verified this run: author_name "Taylor Swift". The Song of the Year nominee itself.',
+          },
+          {
+            // Content Shift (Vault Run 2026-12-02, intake #7039).
+            outlet: "Harper's Bazaar",
+            url: 'https://www.harpersbazaar.com/beauty/makeup/a74455988/taylor-swift-cinnamon-latte-lips/',
+            source_title: 'Taylor Swift Swaps Her Signature Red Lipstick for “Cinnamon Latte Lips”',
+            publisher: "Harper's Bazaar",
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-02',
+            reliability_score: 4,
+            notes:
+              'Published Nov. 17, 2026; page text read directly. Primary for the burnt-orange lip on the nominations livestream and its likeness to the "Patient Zero" announcement shade. The exact product is unconfirmed (the piece only guesses at NARS Morocco), so it is not named.',
           },
         ],
       },
@@ -1083,7 +1095,7 @@ export default {
         'https://www.thewrap.com/wp-content/uploads/2026/09/taylor-swift-mariska-hargitay-emmys.jpg',
       moment: {
         context:
-          'The joke turns Swiftie clue-hunting into an SVU case, with Hargitay playing her detective Olivia Benson; this is a sketch for the September 14 awards broadcast, not a guest appearance in a regular episode.',
+          'The joke turns Swiftie clue-hunting into an SVU case, with Hargitay playing her detective Olivia Benson; this is a sketch for the September 14 awards broadcast, not a guest appearance in a regular episode. Two months later, the sketch\'s crime-scene evidence board went on display at the Paley Center for Media in New York.',
         sources: [
           {
             outlet: 'Television Academy',
@@ -1123,6 +1135,20 @@ export default {
             reliability_score: 4,
             notes:
               'Official TODAY (NBC) YouTube upload, published Oct. 8, 2026; a former "SVU" cast member’s reflection on Taylor’s pre-taped 2026 Emmys sketch. oEmbed-verified (author_name "TODAY").',
+          },
+          {
+            // Enrichment 2026-12-02 (Vault Run, Content Shift lane) from
+            // intake #7041: the sketch's evidence-board prop went on display
+            // at the Paley Center. Enriches this moment instead of a new one.
+            outlet: 'Variety',
+            url: 'https://variety.com/2026/tv/news/taylor-swift-svu-crime-evidence-board-emmys-paley-center-1236952681/',
+            source_title: "Taylor Swift's Emmys 'SVU' Crime Board on Display at the Paley Center",
+            publisher: 'Variety',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-02',
+            reliability_score: 4,
+            notes:
+              'Published Nov. 19, 2026. Body paywalled in this run; the lead and the page description confirm the board from the Emmys sketch is on display at the Paley Center for Media in New York. No exhibit dates cited.',
           },
         ],
         photos: [
@@ -1250,7 +1276,7 @@ export default {
       },
       moment: {
         context:
-          'On Nov. 18, 2026, Taylor came back to the CMA Awards stage in Nashville for the first time since 2013. Her slot paired "I Knew It, I Knew You," the Toy Story 5 song that brought her back to country radio, with "Our Song," the track she wrote in high school and last sang at the CMAs in 2007. Keith Urban played banjo beside her, and the number drew cameos from Brad Paisley, host Lainey Wilson, Jennifer Nettles, Kristian Bush and Little Big Town. The next morning her own channel posted the performance as "I Knew It, I Knew You x Our Song (Live From The 60th CMA Awards)."\n\nShe also handed out one of the night\'s honors, presenting Kix Brooks and Ronnie Dunn with the Willie Nelson Lifetime Achievement Award. She said the duo had "provided the world with eternal bangers" and still "approach their music with the mischief and excitement of little kids just discovering their love for this." She made it personal too: "They\'ve mentored and supported so many artists over the years, like me. Ronnie will provide you with sage advice and Kix will mercilessly tease you." And: "They don\'t take very much too seriously, except for all the important stuff: their families, their fans, and country music."\n\nThe one thing that didn\'t go her way was the award she came in nominated for. Single of the Year went to Ella Langley\'s "Choosin\' Texas," not "I Knew It, I Knew You." Langley, who had been the one dethroned when "Patient Zero" took over No. 1 on the Hot 100 in October, accepted alongside Miranda Lambert, the song\'s co-writer and producer, and called herself a longtime fan of the artist she beat: "I\'m a fan of how hard she works. I\'m a fan of how hard she fights for her artistry." The same night in Hollywood, though, the song won Song — Animated Film at the Hollywood Music in Media Awards.\n\nThe night was dressed for the occasion, too. Taylor walked the red carpet solo in a bright yellow Oscar de la Renta gown from the label\'s spring/summer 2027 collection, with a dramatic high-low hem and ruffles. Then the performance opened in a backstage dressing room hung with her own early-career wardrobe: the butter-yellow ballgown from the 2007 CMA Awards, the year of her first win there; a floral halter dress from the 2006 ACM Awards, one of her first big red carpets; and the teal ballgown from the "Teardrops on My Guitar" video, which she also wore to the 2007 CMT Awards when "Tim McGraw" won Breakthrough Video of the Year. A Jessie doll sat on the couch, her blue guitar carried Toy Story\'s white clouds, and a tire-swing tree on stage read "Jessie was here."\n\nThe room had a wedding joke waiting for her, too. Host Lainey Wilson, married herself in May, said she\'d never forget what her husband told her when they went looking for a wedding venue, then sang it with Brad Paisley to the tune of Lynn Anderson\'s "Rose Garden": "I beg your pardon, but I never promised you Madison Square Garden." Taylor buried her face in Brittany Mahomes\' shoulder laughing, then mouthed "That was good" back at the stage. Paisley, one of the guests at her July 3 wedding, kept the bit going: "Remember me?" he asked, as she nodded along. "I ate all the shrimp."',
+          'On Nov. 18, 2026, Taylor came back to the CMA Awards stage in Nashville for the first time since 2013. Her slot paired "I Knew It, I Knew You," the Toy Story 5 song that brought her back to country radio, with "Our Song," the track she wrote in high school and last sang at the CMAs in 2007. Keith Urban played banjo beside her, and the number drew cameos from Brad Paisley, host Lainey Wilson, Jennifer Nettles, Kristian Bush and Little Big Town. The next morning her own channel posted the performance as "I Knew It, I Knew You x Our Song (Live From The 60th CMA Awards)."\n\nShe also handed out one of the night\'s honors, presenting Kix Brooks and Ronnie Dunn with the Willie Nelson Lifetime Achievement Award. She said the duo had "provided the world with eternal bangers" and still "approach their music with the mischief and excitement of little kids just discovering their love for this." She made it personal too: "They\'ve mentored and supported so many artists over the years, like me. Ronnie will provide you with sage advice and Kix will mercilessly tease you." And: "They don\'t take very much too seriously, except for all the important stuff: their families, their fans, and country music."\n\nThe one thing that didn\'t go her way was the award she came in nominated for. Single of the Year went to Ella Langley\'s "Choosin\' Texas," not "I Knew It, I Knew You." Langley, who had been the one dethroned when "Patient Zero" took over No. 1 on the Hot 100 in October, accepted alongside Miranda Lambert, the song\'s co-writer and producer, and called herself a longtime fan of the artist she beat: "I\'m a fan of how hard she works. I\'m a fan of how hard she fights for her artistry." The same night in Hollywood, though, the song won Song — Animated Film at the Hollywood Music in Media Awards.\n\nThe night was dressed for the occasion, too. Taylor walked the red carpet solo in a bright yellow Oscar de la Renta gown from the label\'s spring/summer 2027 collection, with a dramatic high-low hem and ruffles, and a glossy wine-red polish on both her short fingernails and her toes, a moodier red than her usual. Then the performance opened in a backstage dressing room hung with her own early-career wardrobe: the butter-yellow ballgown from the 2007 CMA Awards, the year of her first win there; a floral halter dress from the 2006 ACM Awards, one of her first big red carpets; and the teal ballgown from the "Teardrops on My Guitar" video, which she also wore to the 2007 CMT Awards when "Tim McGraw" won Breakthrough Video of the Year. A Jessie doll sat on the couch, her blue guitar carried Toy Story\'s white clouds, and a tire-swing tree on stage read "Jessie was here."\n\nThe room had a wedding joke waiting for her, too. Host Lainey Wilson, married herself in May, said she\'d never forget what her husband told her when they went looking for a wedding venue, then sang it with Brad Paisley to the tune of Lynn Anderson\'s "Rose Garden": "I beg your pardon, but I never promised you Madison Square Garden." Taylor buried her face in Brittany Mahomes\' shoulder laughing, then mouthed "That was good" back at the stage. Paisley, one of the guests at her July 3 wedding, kept the bit going: "Remember me?" he asked, as she nodded along. "I ate all the shrimp."',
         photos: [
           {
             url: 'https://cdn.abcotvs.com/dip/images/20053709_111826-ap-taylor-swift-cmas-img.jpg?w=1600',
@@ -1305,6 +1331,30 @@ export default {
             reliability_score: 4,
             notes:
               'By Alyssa Bailey, Nov. 18, 2026; page text read directly. Primary for the yellow Oscar de la Renta SS27 gown, high-low hem, ruffles and the solo carpet walk. The pockets, the performance minidress and the hairstyle changes named in #7018 come from WWD and People, which block bots; not read, so cut.',
+          },
+          {
+            // Content Shift (Vault Run 2026-12-02, intake #7038).
+            outlet: 'Vogue',
+            url: 'https://www.vogue.com/article/taylor-swift-matching-mani-pedi-cma-awards-2026-11-19',
+            source_title: "Taylor Swift’s Matching Mani-Pedi Is a Perfect Pour of Fall’s Favorite Nail Color",
+            publisher: 'Vogue',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-02',
+            reliability_score: 4,
+            notes:
+              "Published Nov. 19, 2026; page text read directly. Primary for the glossy wine-red pedicure and matching short manicure with the yellow gown at the CMA Awards.",
+          },
+          {
+            // Content Shift (Vault Run 2026-12-02, intake #7038).
+            outlet: 'Elle',
+            url: 'https://www.elle.com/beauty/makeup-skin-care/a74481600/taylor-swift-burgundy-wine-nails/',
+            source_title: "Taylor Swift’s Burgundy Wine Manicure Is the Winter Nail Trend to Try",
+            publisher: 'Elle',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-02',
+            reliability_score: 4,
+            notes:
+              "Published Nov. 20, 2026; page text read directly. Corroborates the short deep-red/burgundy manicure at the CMA Awards. Trend commentary from nail educators not used.",
           },
           {
             // Content Shift (Vault Run 2026-11-20, intake #7019).

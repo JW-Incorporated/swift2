@@ -441,6 +441,61 @@ export default {
         ),
         ALBUM,
       ],
+      // Content Shift (Vault Run 2026-12-01), #6338: dossier from the Wikipedia
+      // song article, read this run; visual is the oEmbed-verified official
+      // lyric video above.
+      dossier: {
+        whyItMatters: [
+          'The hook came out of a dream. Taylor told GQ that an ex "showed up at [her] door" in it, asking him not to leave, and that in the dream the refrain came out as "Stay!" She called the repeated, pitched-up "Stay! Stay! Stay!" mortifying, but kind of a cool vocal part, and kept it.',
+          'It has outlived its deep-cut status. Billboard ranked it third on its 2017 list of the 100 best deep cuts by 21st-century pop stars, and when the re-recording arrived in 2023 it debuted at No. 20 on the Hot 100 without ever being a single.',
+        ],
+        meaning: {
+          confirmed: [
+            'Written by Taylor and Max Martin in January 2013 and produced by Martin, Shellback and Mattman & Robin, it was recorded at Conway Recording Studios in Los Angeles and mixed by Serban Ghenea. It runs 3:13 as track 5 of 1989.',
+            'The original was certified gold by the RIAA. "All You Had to Do Was Stay (Taylor’s Version)," released October 27, 2023 on 1989 (Taylor’s Version), debuted and peaked at No. 20 on the Hot 100, extending her record for the most top-40 entries by a woman.',
+          ],
+          supported: [
+            'Critics who first heard it in 2014 were split: Slant and the Los Angeles Times found it repetitive. The 2023 re-release changed the tone, with Time’s Rachel Sonis calling it criminally underrated and Rob Sheffield of Rolling Stone saying it could have been an excellent single.',
+          ],
+        },
+        live: [
+          {
+            date: '2015',
+            event: 'The 1989 World Tour',
+            note: 'Performed on most dates of the tour.',
+          },
+          {
+            date: '2023',
+            event: 'The Eras Tour, Detroit',
+            note: 'A surprise song at the second Detroit show.',
+          },
+          {
+            date: '2024',
+            event: 'The Eras Tour, Zurich',
+            note: 'A mashup with "Right Where You Left Me" at the first Zurich show.',
+          },
+          {
+            date: '2024',
+            event: 'The Eras Tour, Miami',
+            note: 'A mashup with "Out of the Woods" at the third Miami show.',
+          },
+        ],
+        connections: [
+          {
+            relatedId: 'song:right-where-you-left-me',
+            label: 'Right Where You Left Me',
+            why: 'Paired with it in a surprise-song mashup in Zurich.',
+          },
+          {
+            relatedId: 'song:out-of-the-woods',
+            label: 'Out of the Woods',
+            why: 'Paired with it in a surprise-song mashup in Miami, an all-1989 medley.',
+          },
+        ],
+        sources: [
+          { name: 'All You Had to Do Was Stay — Wikipedia', url: 'https://en.wikipedia.org/wiki/All_You_Had_to_Do_Was_Stay' },
+        ],
+      },
     },
     {
       slug: 'shake-it-off',
@@ -846,7 +901,7 @@ export default {
       slug: 'this-love',
       trackNumber: 11,
       trackTitle: 'This Love',
-      youtubeId: 'r9VzPf8a4kI', // oEmbed-verified official Taylor Swift channel
+      youtubeId: 'r9VzPf8a4kI', // oEmbed-verified official Taylor Swift - Topic channel (re-checked 2026-12-01)
       release: '1989',
       releaseDate: '2014-10-27',
       writers: ['Taylor Swift'],
@@ -867,6 +922,71 @@ export default {
         ),
         ALBUM,
       ],
+      // Content Shift (Vault Run 2026-12-01), #6338: dossier from the Wikipedia
+      // song article, read this run; visual is the oEmbed-verified official
+      // audio above.
+      dossier: {
+        whyItMatters: [
+          'It is where 1989 began. The liner notes date it to October 17, 2012, in Los Angeles: the first song written for the album, the only one Taylor wrote alone, and the only one Nathan Chapman, her producer since the first record, worked on. It started as a short poem in her journal, and became a song when a melody arrived for it.',
+          'It got a second life before the rest of the re-recorded album. A snippet of the re-recording ran in the first trailer for Prime Video’s The Summer I Turned Pretty, and on May 6, 2022 it came out as a digital single with "Wildest Dreams (Taylor’s Version)" as its B-side, 17 months before 1989 (Taylor’s Version).',
+        ],
+        meaning: {
+          confirmed: [
+            'Produced by Taylor and Chapman, it was recorded at Pain in the Art Studio in Nashville and mixed by Serban Ghenea. At 4:10 it is one of the slowest tracks on 1989, a midtempo ballad built from acoustic and electronic sounds.',
+            'The original reached No. 84 on the Canadian Hot 100 and No. 19 on the Bubbling Under Hot 100, and was certified platinum by the RIAA. The re-recording reached No. 42 on both the Billboard Hot 100 and the UK Singles chart.',
+          ],
+          supported: [
+            'Critics split on it. Rob Sheffield of Rolling Stone named it one of the album’s three best songs and heard 1980s power ballads in it, and Time’s Sam Lansky said the chorus makes it more hopeful than anguished. The Los Angeles Times’ Mikael Wood found the lyrics generic.',
+          ],
+        },
+        live: [
+          {
+            date: 'May 5, 2015',
+            event: 'The 1989 World Tour',
+            note: 'On the regular set list from this date.',
+          },
+          {
+            date: '2018',
+            event: 'Reputation Stadium Tour, Atlanta',
+            note: 'An acoustic surprise song at the first Atlanta show.',
+          },
+          {
+            date: 'May 13, 2023',
+            event: 'The Eras Tour, Philadelphia',
+            note: 'A surprise song at the second Philadelphia show.',
+          },
+          {
+            date: 'March 4, 2024',
+            event: 'The Eras Tour, Singapore',
+            note: 'A mashup with "Call It What You Want" at the third Singapore show.',
+          },
+          {
+            date: 'June 29, 2024',
+            event: 'The Eras Tour, Dublin',
+            note: 'A mashup with "Ours" at the second Dublin show.',
+          },
+          {
+            date: 'November 2, 2024',
+            event: 'The Eras Tour, Indianapolis',
+            note: 'A mashup with "The Prophecy" at the second Indianapolis show.',
+          },
+        ],
+        connections: [
+          {
+            relatedId: 'song:wildest-dreams',
+            label: 'Wildest Dreams',
+            why: 'Its 2022 single came with "Wildest Dreams (Taylor’s Version)" as the B-side.',
+          },
+          {
+            relatedId: 'song:call-it-what-you-want',
+            label: 'Call It What You Want',
+            why: 'Paired with it in a surprise-song mashup in Singapore in 2024.',
+          },
+        ],
+        sources: [
+          { name: 'This Love (Taylor Swift song) — Wikipedia', url: 'https://en.wikipedia.org/wiki/This_Love_(Taylor_Swift_song)' },
+        ],
+      },
     },
     {
       slug: 'i-know-places',
