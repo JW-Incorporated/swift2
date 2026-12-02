@@ -53,6 +53,7 @@ Routing rule (owner, 2026-10-31): quality first, local compute second.
 - [x] 11 of the 13 non-Taylor channels on the committed list (14 channels, not 28) are worker sources, tier `established`, title-filtered. Apple Music and New Heights wait on an owner tier call.
 - [x] The worker never ingests a video the curated seed already cites, and never ingests the same upload twice.
 - [ ] `discover.mjs` skipping what is already live: not built. It would also stop permanent curation, Tree's fact sheet and the `official_youtube` notification for the same video. A video curated after it went live can still be in both lanes.
+- [x] The live side yields instead (2026-12-02, `docs/decisions.md`, `apps/worker/src/extract/embed-pass.ts`): the worker removes a live item's embed once the seed cites that video, and attaches a late official upload to the live item its story already has.
 - Supply measured: a little over one candidate a week from these channels, before the significance, cap, writer and same-event gates. The §4 target is out of reach on this slice alone.
 
 **Order and parallelism.** Quen takes at most 4 parts at once.
