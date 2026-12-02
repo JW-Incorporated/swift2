@@ -3,6 +3,7 @@
 <!-- ha-format: 2. Machine record: nothing here needs you. One line per item, newest first.
      Full bodies are in git history. Numbers here are never reused. -->
 
+- #155 · 2026-12-02 · done · Give the ops-fixer a turn budget it can finish in — "auto-closed: issue-closed 7217 passed 2026-12-02" · by auto-close
 - #154 · 2026-11-29 · done · Give SOCIAL_POSTER_PAT "Issues: Read and write" on swift2 — "auto-closed: workflow-green routine-marjorie-ops.yml passed 2026-11-29" · by auto-close
 - #147 · 2026-10-31 · done · routine-ops-fix hits its 80-turn cap and leaves issues ops-fix:stuck — "auto-closed: issue-closed 6350 passed 2026-10-31" · by auto-close
 - #143 · 2026-10-22 · done · Status page frozen 15 days — your monitoring is stale — "auto-closed: issue-closed 6151 passed 2026-10-22" · by auto-close
