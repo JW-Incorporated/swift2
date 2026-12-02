@@ -23,6 +23,8 @@ describe('mergeNewFactsIntoOriginal retraction guard', () => {
     let patch: Record<string, unknown> = {};
     const predicates: Array<(row: Record<string, unknown>) => boolean> = [];
     const query = {
+      select: () => query,
+      maybeSingle: async () => ({ data: { redline_ok: card.redline_ok, quality_hold_reason: null }, error: null }),
       update: (row: Record<string, unknown>) => {
         patch = row;
         return query;
@@ -47,7 +49,7 @@ describe('mergeNewFactsIntoOriginal retraction guard', () => {
       duplicateImageUrl: null,
     });
 
-    expect(patch.redline_ok).toBe(true);
+    expect(patch).not.toHaveProperty('redline_ok');
     expect(card).toMatchObject({ status: 'reported', redline_ok: false, heat: 2 });
     expect(card.sources).toHaveLength(2);
   });

@@ -314,13 +314,21 @@ export interface MergeIntoOriginalInput {
  * that column exists on the duplicate's row, pointing back at this one (see
  * `markDuplicateMerged` below). Factual enrichment is allowed after a
  * retraction, but visibility fields are guarded so no later merge can
- * re-show the row. */
+ * re-show the row. An original that is already held stays held with its own
+ * reason: the quality gate below cannot see significance, cap or retire
+ * holds, so its verdict may only ever hold a visible original. */
 export async function mergeNewFactsIntoOriginal(
   db: SupabaseClient,
   originalId: string,
   original: { summary: string; detail: string; headline: string; sources: readonly ClusterSource[]; imageUrl?: string | null },
   input: MergeIntoOriginalInput,
-): Promise<{ redlineOk: boolean; holdReason?: QualityHoldReason }> {
+): Promise<{ redlineOk: boolean; holdReason?: QualityHoldReason | string }> {
+  const { data: current, error: readError } = await db.from('current_item')
+    .select('redline_ok, quality_hold_reason')
+    .eq('id', originalId)
+    .maybeSingle();
+  if (readError) throw new Error(`mergeNewFactsIntoOriginal read failed: ${readError.message}`);
+  const heldBefore = (current as { redline_ok?: boolean } | null)?.redline_ok === false;
   const sources = unionSources(original.sources, input.duplicateSources);
   const imageUrl = original.imageUrl ?? (input.duplicateImageUrl || null);
 
@@ -391,6 +399,10 @@ export async function mergeNewFactsIntoOriginal(
   const { error: factsError } = await db.from('current_item').update(facts)
     .eq('id', originalId);
   if (factsError) throw new Error(`mergeNewFactsIntoOriginal facts update failed: ${factsError.message}`);
+  if (heldBefore) {
+    const reason = (current as { quality_hold_reason?: string | null }).quality_hold_reason;
+    return { redlineOk: false, ...(reason ? { holdReason: reason } : {}) };
+  }
   const { error: visibilityError } = await db.from('current_item').update(visibility)
     .eq('id', originalId)
     .is('retracted_at', null);

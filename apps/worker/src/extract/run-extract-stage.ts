@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { hasClaudeSubscriptionToken } from '../claude-call';
 import { fetchTopArticleTexts } from '../sources/fetch-article-text';
-import { evaluateSameEventGate, loadDedupeCandidates } from './dedupe-gate';
+import { evaluateSameEventGate, loadDedupeCandidates, settleHeldMatch, type DedupeCandidateRow } from './dedupe-gate';
 import {
   createCommentFetchState,
   loadClusterSources,
@@ -136,10 +136,11 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
         let theoryImageUrl: string | null | undefined = imageUrl;
         if (currentItem) {
           let decision: Awaited<ReturnType<typeof evaluateSameEventGate>>;
+          let candidates: DedupeCandidateRow[] = [];
           const floorHold = writerV2 && hasFacts(currentItem) ? tierFloorHold(currentItem, sources) : undefined;
           if (floorHold) decision = { action: 'hold', reason: 'below_tier_floor' };
           else try {
-            const candidates = await loadDedupeCandidates(db, CURRENT_ERA_ID);
+            candidates = await loadDedupeCandidates(db, CURRENT_ERA_ID);
             decision = writerV2
               ? await evaluateSameEventGate(usage, candidates, currentItem, undefined, {
                 eraId: CURRENT_ERA_ID,
@@ -150,6 +151,10 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           } catch (error) {
             decision = { action: 'hold', reason: (error as Error).message };
           }
+          const matchId = decision.action === 'merge' || (decision.action === 'discard' && !decision.momentId)
+            ? decision.candidateId
+            : undefined;
+          const heldTarget = candidates.find((candidate) => candidate.id === matchId && candidate.redlineOk === false);
           if (floorHold) {
             recordV2Hold(result, 'below_tier_floor');
             logExtractOutcome('held', 'below_tier_floor', story.id, currentItem.headline, sources);
@@ -163,7 +168,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           } else if (decision.action === 'discard' && decision.momentId) {
             result.dedupeDiscarded += 1;
             recordDiscard(result, decision);
-          } else if (decision.action === 'discard' || decision.action === 'merge') {
+          } else if (!heldTarget && (decision.action === 'discard' || decision.action === 'merge')) {
             result.dedupeDiscarded += decision.action === 'discard' ? 1 : 0;
             if (decision.action === 'discard') recordDiscard(result, decision);
             result.dedupeMerged += decision.action === 'merge' ? 1 : 0;
@@ -195,7 +200,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                 await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');
                 continue;
               }
-              await mergeNewFactsIntoOriginal(
+              const merged = await mergeNewFactsIntoOriginal(
                 db,
                 decision.candidateId,
                 {
@@ -214,6 +219,9 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                   duplicateImageUrl: imageUrl ?? null,
                 },
               );
+              console.log(
+                `news-worker: dedupe: merged story=${story.id} into=${decision.candidateId} target_visible=${merged.redlineOk}`,
+              );
               evidenceDocId = `current:${decision.candidateId}`;
             } catch (error) {
               errors.push(
@@ -228,6 +236,15 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                 eraId: CURRENT_ERA_ID, countdownTargetAt, imageUrl,
               });
             if (sig.action === 'retry') continue;
+            const settleHeld = async (written: { id: string; redlineOk: boolean } | null) => {
+              if (!heldTarget) return;
+              try {
+                await settleHeldMatch(db, story.id, heldTarget, written, { sources, imageUrl: imageUrl ?? null });
+              } catch (error) {
+                errors.push(`dedupe held-match settle failed for story ${story.id}: ${(error as Error).message}`);
+              }
+            };
+            if (sig.action === 'held') await settleHeld(null);
             if (sig.action !== 'held') {
               let toWrite = currentItem;
               let v2Write: WriterV2Write | undefined;
@@ -276,6 +293,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                 evidenceDocId = `current:${written.id}`;
                 await projectCurrentItemDoc(db, evidenceDocId, toWrite, sources, CURRENT_ERA_ID, written);
               }
+              await settleHeld(written);
             }
           }
         }
