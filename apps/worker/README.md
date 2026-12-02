@@ -28,6 +28,18 @@ npm run news --workspace @swift2/worker
   the next cycle instead of dropping it. `CLAUDE_CODE_OAUTH_TOKEN_BACKUP` is
   optional and is used only for P0/P1 calls after the wrapper detects a limit
   on the primary token; P2/P3 calls pause until the primary resets.
+- `NEWS_CYCLE_STATS_OUT` — optional path. When set, the worker writes one
+  counts-only JSON document at the end of the cycle (or `ok:false` with empty
+  stats if the cycle throws): `{ "at": "<ISO time>", "ok": true, "stats": { … } }`.
+  `stats` is the printed `cycle complete` object plus `warningCount`, passed
+  through `scripts/lib/cycle-stats-sanitize.mjs`, which keeps only finite
+  numbers, booleans and one-level number maps (reason counts) under keys
+  matching `^[A-Za-z0-9_:.\-]{1,80}$`; strings, arrays and deeper nesting are
+  dropped, so no headline, URL, outlet or error text can reach it. The file is
+  PUBLIC once published. `news-worker.yml` rolls it via
+  `scripts/news/roll-cycle-stats.mjs` (7 days, max 400 cycles) into
+  `docs/content-ops/news-cycle-stats.json` on the `news-digest` branch. A write
+  failure only logs one line. Unset = nothing written.
 
 ## What ships in this pass
 
