@@ -30,7 +30,9 @@
 // verifying sig, so a self-written critique.judge is overwritten, not skipped. The judge scores
 // the caption `body` only (never altText or media); the draft's `why` travels with it as an
 // untrusted <reference> block, with today's date, so a fact newer than the model's own knowledge
-// is checkable instead of read as fabrication (#7080).
+// is checkable instead of read as fabrication (#7080). The same block also carries the text of
+// the site item the caption's `?item=` link points at (lib/site-item-reference.mjs, read from
+// the checked-out main's seed files), so a detail that is on the linked page is supported.
 //
 // Exit 0 when every draft ended up with a valid judge record (a low score is
 // recorded, not an error: the approval gate decides). Exit 1 when any call
@@ -54,6 +56,7 @@ import {
   signJudge,
   verifyJudgeSig,
 } from './lib/judge-rubric.mjs';
+import { siteItemTextForBody } from './lib/site-item-reference.mjs';
 
 const MODEL_PATTERN = /^[a-z0-9.-]+$/;
 
@@ -67,13 +70,16 @@ export const MISSING_TOKEN =
  * message, so a real post-cutoff fact is not read as fabrication (#7080).
  * Returns `{ status: 'ok', scores, reasons } | { status, reason }`.
  */
-export async function judgeCaption({ platform, body, why }, { claude = callClaude, model = JUDGE_MODEL, now = () => new Date() } = {}) {
+export async function judgeCaption({ platform, body, why }, { claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), siteItemLookup = siteItemTextForBody } = {}) {
+  const siteItem = await Promise.resolve()
+    .then(() => siteItemLookup(body))
+    .then((text) => text || '', () => '');
   const response = await claude({
     caller: 'social-draft-judge',
     priority: 'P1',
     model,
     system: `${JUDGE_SYSTEM_PROMPT}\nReturn only JSON matching the required schema.`,
-    user: buildJudgeUserMessage({ platform, body, why, now: now() }),
+    user: buildJudgeUserMessage({ platform, body, why, siteItem, now: now() }),
     schema: JUDGE_SCHEMA,
   });
   if (response.status !== 'ok') return { status: response.status, reason: response.reason ?? 'unknown' };
@@ -107,12 +113,12 @@ export function signItem(item, file, key) {
 }
 
 /** Judges one parsed draft; returns `{ item, outcome }` where item has `critique.judge` set on success. */
-export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () => new Date(), key = '', file = '' } = {}) {
+export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () => new Date(), key = '', file = '', siteItemLookup } = {}) {
   if (item?.critique === null || typeof item?.critique !== 'object' || typeof item.body !== 'string') {
     return { item, outcome: { status: 'invalid', reason: 'draft has no critique object or body' } };
   }
   if (alreadyJudged(item, model, { key, file })) return { item, outcome: { status: 'skipped', reason: 'already judged' } };
-  const result = await judgeCaption(item, { claude, model, now });
+  const result = await judgeCaption(item, { claude, model, now, siteItemLookup });
   if (result.status !== 'ok') return { item, outcome: result };
   const judge = buildJudgeRecord({ model, scores: result.scores, body: item.body, at: now().toISOString() });
   return { item: { ...item, critique: { ...item.critique, judge } }, outcome: result };

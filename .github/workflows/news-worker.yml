@@ -116,9 +116,12 @@ jobs:
       # Vault sat stale. Handing that key to a cloud agent is not the fix (it
       # bypasses every RLS policy in the project), so we publish public facts
       # — headlines, outlets, article URLs — and triage reads a plain file.
-      # The script never exits non-zero: the ingest above already succeeded
-      # and a digest problem must not redden the job.
+      # The script never exits non-zero: a digest problem must not redden the
+      # job. Both digest steps run after a red cycle too: one stale source
+      # fails the cycle's exit code while every other source ingested fine, and
+      # skipping the digest then starved news-triage for 12 days (#7283).
       - name: Emit news candidate digest
+        if: ${{ !cancelled() }}
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -140,6 +143,7 @@ jobs:
       # the ingest above had already succeeded), and reddening a good run over
       # a transient blip is its own kind of noise. Retry, then fail loudly.
       - name: Publish digest to news-digest branch
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
