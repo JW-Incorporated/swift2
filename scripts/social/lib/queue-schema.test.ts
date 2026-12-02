@@ -742,6 +742,69 @@ ${url}`;
     });
   });
 
+  describe('mediaKind "video" (own-rendered library video, #7318)', () => {
+    const video = {
+      ...validIg,
+      mediaKind: 'video',
+      videoId: 'red-announcement-card',
+      media: ['/social/library/video/red-announcement-card.mp4'],
+      posterImage: '/social/library/video/red-announcement-card.jpg',
+      altText: ['The Red announcement card opening and scrolling on longlivets.com.'],
+    };
+
+    it('accepts a well-formed video item on Instagram and X — never a single-platform kind', () => {
+      expect(validateQueueItem(video)).toEqual([]);
+      expect(validateQueueItem({ ...video, platform: 'x' })).toEqual([]);
+      expect(findingFor({ ...video, mediaKind: 'video-thumb' }, 'not recognized')).toBeDefined();
+    });
+
+    it('requires videoId', () => {
+      expect(findingFor({ ...video, videoId: undefined }, 'videoId: required when mediaKind is "video"')).toBeDefined();
+      expect(findingFor({ ...video, videoId: '../x' }, 'videoId: required when mediaKind is "video"')).toBeDefined();
+      expect(findingFor({ ...video, videoId: 7 }, 'videoId: required when mediaKind is "video"')).toBeDefined();
+    });
+
+    it('takes exactly one media entry — no second video, no mixing with images', () => {
+      const two = { ...video, media: [...video.media, '/social/library/mood-chat-screen.png'], altText: [...video.altText, 'A screenshot.'] };
+      expect(findingFor(two, 'media: mediaKind "video" takes exactly one entry')).toBeDefined();
+      expect(findingFor({ ...video, media: [], altText: undefined }, 'media: mediaKind "video" takes exactly one entry')).toBeDefined();
+    });
+
+    it('binds media to an .mp4 under /social/library/video/, and to its own id', () => {
+      for (const p of [
+        '/social/library/photos/red-announcement-card.mp4',
+        '/social/library/video/red-announcement-card.mov',
+        '/social/library/video/sub/red-announcement-card.mp4',
+        '/social/library/video/../red-announcement-card.mp4',
+        '/social/library/video/red-announcement-card.MP4',
+      ]) {
+        expect(findingFor({ ...video, media: [p] }, 'must be a library video under /social/library/video/ ending .mp4'), p).toBeDefined();
+      }
+      expect(findingFor({ ...video, media: ['/social/library/video/other.mp4'] }, 'it must be /social/library/video/red-announcement-card.mp4')).toBeDefined();
+    });
+
+    it('requires posterImage: a .jpg under /social/library/video/, and its own id', () => {
+      expect(findingFor({ ...video, posterImage: undefined }, 'posterImage: required when mediaKind is "video"')).toBeDefined();
+      expect(findingFor({ ...video, posterImage: '/social/library/video/red-announcement-card.png' }, 'posterImage: required when mediaKind is "video"')).toBeDefined();
+      expect(findingFor({ ...video, posterImage: '/social/library/photos/red-announcement-card.jpg' }, 'posterImage: required when mediaKind is "video"')).toBeDefined();
+      expect(findingFor({ ...video, posterImage: '/social/library/video/other.jpg' }, 'it must be /social/library/video/red-announcement-card.jpg')).toBeDefined();
+    });
+
+    it('requires exactly one altText entry', () => {
+      expect(findingFor({ ...video, altText: undefined }, 'altText: mediaKind "video" takes exactly one entry')).toBeDefined();
+      expect(findingFor({ ...video, altText: [] }, 'altText: mediaKind "video" takes exactly one entry')).toBeDefined();
+      expect(findingFor({ ...video, altText: ['a', 'b'] }, 'altText: mediaKind "video" takes exactly one entry')).toBeDefined();
+      expect(findingFor({ ...video, altText: [' '] }, 'altText[0]: must be a non-empty string')).toBeDefined();
+    });
+
+    it('lets no other kind reference a video-library file', () => {
+      expect(findingFor({ ...validIg, media: [video.posterImage] }, 'only a mediaKind "video" item may reference /social/library/video/')).toBeDefined();
+      expect(findingFor({ ...validIg, media: video.media }, 'only a mediaKind "video" item may reference /social/library/video/')).toBeDefined();
+      expect(findingFor(validIg, 'video')).toBeUndefined();
+      expect(findingFor(validX, 'video')).toBeUndefined();
+    });
+  });
+
   it('reports every problem at once rather than the first', () => {
     const findings = validateQueueItem({ platform: 'tiktok', body: '', scheduledAt: 'soon', media: 'x' });
     expect(findings.length).toBeGreaterThanOrEqual(4);
