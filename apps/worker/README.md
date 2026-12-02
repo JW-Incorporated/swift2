@@ -74,7 +74,18 @@ npm run news --workspace @swift2/worker
 The worker plans one source row per distinct article, then per normalised
 publisher host; the best tier and direct URL win while the publisher's display
 name remains the stored label. Unresolved Google News publishers use `unknown`
-and never contribute to verification.
+and never contribute to verification. A Google News item's publisher comes from
+its `<source url="…">Name</source>` element (name and site), else from the
+` - Publisher` title suffix with the site looked up by exact name in
+`packages/shared/src/source-tiers.ts`; `candidateFromRaw` applies the same
+`readPublisher` to stored raw items, so the feed's own name is never the outlet
+when a publisher can be derived. For a link still on `news.google.com`,
+`candidateFromRaw` carries that site as `labelUrl` rather than publisher
+identity. The label names and folds stored rows, while counting
+(`independentStorySources`) strips only `labelUrl`; all other candidates follow
+the same identity path as before. Thus tier, `source_count` and
+`verification_status` are unaffected, and only a resolved publisher link earns
+a tier or corroborates.
 
 Before writing, planned rows collapse again by the database conflict key
 `(story_id, outlet_name)`. The worker upserts those winners, then deletes only

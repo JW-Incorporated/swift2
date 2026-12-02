@@ -21,6 +21,7 @@ export const BOOL_SWITCHES = new Set([
   'CONCERT_PHOTO_SOURCING_ENABLED',
   'REPLY_NOTIFIER_ENABLED',
   'SOCIAL_RESCUE_ENABLED',
+  'SOCIAL_VIDEO_ENABLED',
 ]);
 export const INT_SWITCHES = new Set(['COMMUNITY_CRAWL_BUDGET']);
 // Brakes and safety nets: agents may engage them (freezes -> true, scanning
@@ -40,6 +41,8 @@ export const DENYLIST = {
   HOME_RELAY_URL: 'points the pipeline at the home relay host, founder-only',
 };
 const DENY_FRAGMENT = /TOKEN|KEY|SECRET|PASSWORD|WEBHOOK|ID|EMAIL/;
+// Allowlisted names that only spell a deny fragment by accident ("ID" in TIDEWATCH and VIDEO).
+const FRAGMENT_EXEMPT = new Set(['TIDEWATCH_FREEZE', 'SOCIAL_VIDEO_ENABLED']);
 
 export const LEDGER_PATH = resolve(
   dirname(fileURLToPath(import.meta.url)),
@@ -49,7 +52,7 @@ export const LEDGER_PATH = resolve(
 export function validate(name, value, reason) {
   if (!/^[A-Z][A-Z0-9_]*$/.test(name ?? '')) return `invalid variable name "${name}"`;
   if (name in DENYLIST) return `${name} is founder-only: ${DENYLIST[name]}`;
-  if (DENY_FRAGMENT.test(name) && name !== 'TIDEWATCH_FREEZE') return `${name} looks like a secret/identity variable (founder-only)`;
+  if (DENY_FRAGMENT.test(name) && !FRAGMENT_EXEMPT.has(name)) return `${name} looks like a secret/identity variable (founder-only)`;
   const known = BOOL_SWITCHES.has(name) || INT_SWITCHES.has(name) || FREEZE_ON_ONLY.has(name);
   if (!known) return `${name} is not on the agent allowlist (founder-only)`;
   if (FREEZE_ON_ONLY.has(name)) {
