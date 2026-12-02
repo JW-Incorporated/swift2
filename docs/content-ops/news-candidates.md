@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift discusses potential 2028 tour plans
+
+- first seen: 2026-12-02 22:40 UTC | category: tour | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, Taylor Swift addressed speculation regarding a possible tour in 2028. Further details about her touring intentions were not disclosed.
+- sources:
+  - [unverified] E! News — https://www.eonline.com/news/1438561/is-taylor-swift-touring-in-2028-she-says-no-plans-after-eras-tour
+
 ## Taylor Swift Clarifies Inspiration Behind Her Songs
 
 - first seen: 2026-12-02 22:31 UTC | category: music | importance: 6
@@ -1004,11 +1012,3 @@ Stories: 120
 - summary: Fans of Taylor Swift express their displeasure towards a player from the Bills after a controversial hit on Travis Kelce. The reactions have sparked conversations about the connection between Swift and Kelce.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/buffalo-bills/taylor-swift-fans-warning-bills-db-travis-kelce-hit/
-
-## New Books Featuring Taylor Swift Coming in December
-
-- first seen: 2026-11-30 08:51 UTC | category: release | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A new list from Literary Hub highlights 13 new books released in paperback this December, including works by Julian Barnes and others that mention Taylor Swift. These titles are set to capture the interest of avid readers.
-- sources:
-  - [unverified] Literary Hub — https://lithub.com/julian-barnes-and-poets-on-taylor-swift-13-new-books-out-in-paperback-this-december/
