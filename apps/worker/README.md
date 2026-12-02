@@ -79,6 +79,9 @@ npm run news --workspace @swift2/worker
   id, video id and channel. Both it and the manual `scripts/news/attach-live-video.mjs`
   (`video_pairs` input of the `correct-current-item` workflow, dry run unless `apply_video`)
   write through `src/extract/embed-attach.ts`.
+- The manual `scripts/news/correct-live-batch.mjs` (`batch` input of the same workflow, dry run
+  unless `apply_batch`) applies a reviewed batch of corrections to live items; its merge calls
+  `markDuplicateMerged` and `unionSources` from `src/extract/write-knowledge.ts`.
 
 - Extract stage (`src/extract/`, PLAN.md Stage 3): Claude Code runs
   `claude-haiku-5-5` through the subscription wrapper with structured output.
