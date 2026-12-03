@@ -181,6 +181,8 @@ The phrases live in `packages/shared/src/current-item-draft-checks.ts`, not `voi
 
 **Not covered.** An upload that forms its own story and is merged into an existing item by the same-event gate (#7320 item 1), and sources that attached more than 24 hours before the first cycle running this code, and a source that joined the story after extraction loaded it but before the item row was written (its `created_at` is earlier than the item's, so the pass does not count it as late).
 
+**Amended 2026-12-02 (reversible; #7350).** The pass now also takes candidate videos from the sources of every story whose `news_story.merged_into_item` names the item (the column added by #7369, set when a story is merged into an item or a discarded story's sources are folded into it), fetched in one bounded query per cycle. Why: when the same-event gate merges story B into live item A, B's sources stay on B's story, so a video B carried never reached A; this closes the first "Not covered" case above for merges recorded from #7369 onward. Every other rule is unchanged (24 hours, newer than the item, allowlist, not curated, not on another live item, never overwrite, per-run caps), and such an attach logs `via=merged_story`. If the column is missing the pass uses each item's own story only and records one `does not exist` warning per cycle. Reverting the commit restores own-story-only behaviour.
+
 **Reversal.** Set `NEWS_EMBED_PASS: 'off'` in `news-worker.yml`. Embeds already attached stay until cleared by hand (`update current_item set embed = null, media_kind = 'image'` on those rows); reverting the commit removes the pass.
 
 ## 2026-12-02 — Video-first slice 6: allowlisted YouTube channels become worker sources; supply measured

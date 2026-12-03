@@ -65,7 +65,8 @@ export function embedPassEnabled(env: NodeJS.ProcessEnv = process.env): boolean 
 /**
  * Keeps a published live item's video in step with its story and with the curated lane.
  * - Clear: an embed whose video id the curated seed now cites is removed (the curated lane owns it).
- * - Attach: an item with no embed takes a video from a story source that attached after the item was
+ * - Attach: an item with no embed takes a video from a source of its story, or of a story merged into it,
+ *   that attached after the item was
  *   written and within the last EMBED_SOURCE_WINDOW_HOURS, if `resolveYouTubeEmbed` accepts it and it is
  *   neither curated nor already on another live item. A source that fails is retried only while it is
  *   inside that window, so nothing is retried forever and no marker is stored.
@@ -162,6 +163,25 @@ async function loadCandidates(db: SupabaseClient, now: Date): Promise<Candidate[
   return rows.map((row) => ({ ...row, uploadedAt: uploaded.get(row.raw_item_id ?? '') ?? row.created_at }));
 }
 
+const isMissingColumn = (error: { code?: string; message: string }) =>
+  error.code === '42703' || error.code === 'PGRST204' || /schema cache|does not exist/i.test(error.message);
+
+/** Story id -> the live item it was merged into (news_story.merged_into_item, #7369), for the candidates' stories. */
+async function loadMergedInto(db: SupabaseClient, storyIds: string[], result: EmbedPassResult): Promise<Map<string, string>> {
+  const { data, error } = await db
+    .from('news_story')
+    .select('id,merged_into_item')
+    .in('id', storyIds)
+    .not('merged_into_item', 'is', null)
+    .limit(MAX_SOURCE_ROWS);
+  if (error && !isMissingColumn(error)) throw new Error(`merged story load failed: ${error.message}`);
+  if (error) {
+    warn(result, `embed pass used own stories only: news_story.merged_into_item does not exist yet (${error.message})`);
+    return new Map();
+  }
+  return new Map(((data ?? []) as { id: string; merged_into_item: string }[]).map((row) => [row.id, row.merged_into_item]));
+}
+
 async function attachLateEmbeds(
   db: SupabaseClient,
   eraId: string,
@@ -173,8 +193,13 @@ async function attachLateEmbeds(
 ): Promise<void> {
   const candidates = await loadCandidates(db, now);
   if (candidates.length === 0) return;
-  const { data, error } = await liveItems(db, eraId, now, 'id,story_id,created_at,sources')
-    .in('story_id', [...new Set(candidates.map((candidate) => candidate.story_id))])
+  const storyIds = [...new Set(candidates.map((candidate) => candidate.story_id))];
+  const mergedInto = await loadMergedInto(db, storyIds, result);
+  const targets = [...new Set(mergedInto.values())];
+  const items = liveItems(db, eraId, now, 'id,story_id,created_at,sources');
+  const { data, error } = await (targets.length > 0
+    ? items.or(`story_id.in.(${storyIds.join(',')}),id.in.(${targets.join(',')})`)
+    : items.in('story_id', storyIds))
     .is('embed', null)
     .order('observed_on', { ascending: false })
     .order('id', { ascending: true });
@@ -185,7 +210,8 @@ async function attachLateEmbeds(
     if (result.attached >= MAX_EMBEDS_ATTACHED_PER_RUN) break;
     const writtenAt = item.created_at ? Date.parse(item.created_at) : 0;
     const late = candidates
-      .filter((candidate) => candidate.story_id === item.story_id && Date.parse(candidate.created_at) > writtenAt)
+      .filter((candidate) => candidate.story_id === item.story_id || mergedInto.get(candidate.story_id) === item.id)
+      .filter((candidate) => Date.parse(candidate.created_at) > writtenAt)
       .filter((candidate, index, all) => all.findIndex((other) => other.videoId === candidate.videoId) === index)
       .slice(0, MAX_CANDIDATES_PER_ITEM);
     const accepted: { source: Candidate; embed: CurrentItemEmbed }[] = [];
@@ -217,7 +243,8 @@ async function attachLateEmbeds(
       onLiveItems.add(pick.embed.videoId);
       result.attached++;
       console.log(
-        `news-worker: embed pass attached video ${pick.embed.videoId} (${channelName(pick.embed.channelId)}) to item ${item.id}`,
+        `news-worker: embed pass attached video ${pick.embed.videoId} (${channelName(pick.embed.channelId)}) to item ${item.id}` +
+          (pick.source.story_id === item.story_id ? '' : ' via=merged_story'),
       );
     } catch (error) {
       warn(result, `embed pass could not attach video ${pick.embed.videoId} to item ${item.id}: ${(error as Error).message}`);

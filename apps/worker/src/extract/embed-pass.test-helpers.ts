@@ -39,11 +39,16 @@ export const source = (over: Row = {}): Row => ({
   ...over,
 });
 
-export function fakeDb(tables: { items?: Row[]; sources?: Row[]; raw?: Row[] }, failTable?: string) {
+export function fakeDb(
+  tables: { items?: Row[]; sources?: Row[]; raw?: Row[]; stories?: Row[] },
+  failTable?: string,
+  failError: { code?: string; message: string } = { message: 'boom' },
+) {
   const store: Record<string, Row[]> = {
     current_item: tables.items ?? [],
     news_story_source: tables.sources ?? [],
     news_raw_item: tables.raw ?? [],
+    news_story: tables.stories ?? [],
   };
   const updates: { id: unknown; patch: Row }[] = [];
   const query = (table: string, patch?: Row) => {
@@ -64,6 +69,10 @@ export function fakeDb(tables: { items?: Row[]; sources?: Row[]; raw?: Row[] }, 
     q.ilike = (col: string, pattern: string) =>
       where((row) => String(row[col]).toLowerCase().includes(pattern.replace(/%/g, '').toLowerCase()));
     q.in = (col: string, values: unknown[]) => where((row) => values.includes(row[col]));
+    q.or = (filter: string) => {
+      const parts = [...filter.matchAll(/(\w+)\.in\.\(([^)]*)\)/g)].map(([, col, list]) => ({ col: col!, values: list!.split(',') }));
+      return where((row) => parts.some(({ col, values }) => values.includes(String(row[col]))));
+    };
     q.order = (col: string, o: { ascending: boolean }) => {
       orders.push({ col, asc: o.ascending });
       return q;
@@ -73,7 +82,7 @@ export function fakeDb(tables: { items?: Row[]; sources?: Row[]; raw?: Row[] }, 
       return q;
     };
     q.then = (resolve: (value: unknown) => void) => {
-      if (table === failTable) return resolve({ data: null, error: { message: 'boom' } });
+      if (table === failTable) return resolve({ data: null, error: failError });
       const hits = store[table]!.filter((row) => tests.every((test) => test(row)));
       hits.sort((x, y) => {
         for (const { col, asc } of orders) {
