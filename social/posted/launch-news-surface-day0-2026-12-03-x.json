@@ -1,0 +1,61 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-131116283",
+  "media": [
+    "/social/library/photos/wikimedia-131116283.jpg"
+  ],
+  "mediaCredit": "Jackie Vlogs (CC BY 3.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_performing_%22Cruel_Summer%22_on_The_Eras_Tour_(Tampa,_FL_-_Raymond_Jaymes_Stadium_-_April_2023).jpg",
+  "altText": [
+    "Taylor Swift performing \"Cruel Summer\" on the Eras Tour at Raymond Jaymes Stadium on Tampa, FL in April 2023"
+  ],
+  "scheduledAt": "2026-12-03T22:00:00Z",
+  "campaign": "launch:news-surface:day0",
+  "body": "OMG Julia Roberts interviewing Taylor for a THR cover, and Taylor saying she gets to love her career these days with zero anxiety 🥹 happiest thing i've read all month!! full story here https://www.longlivets.com/?item=e1e8eb7b-337d-4187-8c9d-e11d60017f1a&utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "Dec 3 launch:news-surface DAY 0 beat (control, 22:00Z, no experiment object per calendar). Redraft of refused PR #7391 (judge: site plug read like an ad, Billboard story 3 days old): now a fresher story and the site gets one plain clause, no testimonial. Linked live story (inputs liveNews, id e1e8eb7b-337d-4187-8c9d-e11d60017f1a): headline \"Taylor tells The Hollywood Reporter she now enjoys her music career without anxiety in a cover interview with Julia Roberts\", outlet The Hollywood Reporter, on the site since 2026-12-02. The caption states only those facts (THR cover interview, Julia Roberts, enjoys her music career without anxiety); no direct quote invented. No live-item count and no search behaviour claimed. Photo = pre-computed pick, downloaded and viewed: Taylor beaming, arm raised, on stage at Raymond James Stadium, Tampa, Eras Tour. No share hook forced.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Pure fan joy at Taylor saying she now enjoys her career without anxiety, sourced to her THR cover interview with Julia Roberts. The site is one quiet clause pointing to where the story lives, so it reads as a fan sharing, not an ad.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 2,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-03T03:52:37.306Z",
+      "bodyHash": "sha256:ebac999957a6727b0b7d76c6d13a249cb982b804bed026ac53901266039c246c",
+      "sig": "3d4fe38ce6cf3a7650b075468139e3cceba884c04af0bcd9f09114f86d478c7d"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-03T03:53:29.908Z",
+    "pr": 7395,
+    "message": "social-tree-approve run 47030992493",
+    "contentHash": "sha256:93b3faf0365222c7b54736fede8cecfe7f8fad63adde652193823c2f05dd691a",
+    "mediaDigest": "sha256:11420f6e3bfc008e6c5a7a1269850e95d1d500604b5e2308d83213dcdf826d21",
+    "sig": "hmac-sha256:a540258325261b0c8dcc1e34b3a8a41174cc4a389156985bc6025f169d009a02"
+  },
+  "postedAt": "2026-12-03T22:11:41.313Z",
+  "platformPostId": "2128613231052902667",
+  "url": "https://x.com/longlivetscom/status/2128613231052902667"
+}
