@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## THR Editor Reflects on Breakfast with Taylor Swift
+
+- first seen: 2026-12-03 05:02 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The Hollywood Reporter features an editor's letter discussing a breakfast meeting with Taylor Swift, highlighting insights from their conversation. This personal encounter provides a glimpse into the artist's life beyond her public persona.
+- sources:
+  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/news/general-news/thr-editors-letter-breakfast-taylor-swift-1236766006/
+
+## Spotify Wrapped Features Taylor Swift Amid Vanity Fair Controversy
+
+- first seen: 2026-12-03 05:02 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: This year's Spotify Wrapped has been released, featuring notable artists including Taylor Swift. The discussion also touches on Vanity Fair's critical piece on Swift, questioning if this publicity is beneficial for her Oscar campaign following a challenging PR year.
+- sources:
+  - [established] The Guardian — Taylor Swift tag — https://www.theguardian.com/culture/audio/2026/dec/03/from-top-of-the-pops-to-spotify-wrapped-how-did-we-get-here-the-close-up
+
 ## Taylor Swift Discusses Double Standard in Wedding Photos
 
 - first seen: 2026-12-03 03:01 UTC | category: relationship | importance: 6
@@ -995,19 +1011,3 @@ Stories: 120
 - summary: An article discusses Taylor Swift's track 'Cleveland!' and its comparison to 'CIWYW', describing it as lesser. The piece reviews the song's reception and characteristics.
 - sources:
   - [unverified] Her Campus — https://www.hercampus.com/school/wisconsin/taylor-swifts-cleveland-is-a-worse-ciwyw/
-
-## Analyzing Taylor Swift's Musical Resurgence
-
-- first seen: 2026-11-30 17:41 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An analysis titled '2 lives: Analyzing the resurgence of Taylor Swift through ‘The Tortured Poets Department’ discusses her recent popularity and impact in the music industry.
-- sources:
-  - [unverified] The UCSD Guardian — https://ucsdguardian.org/2026/11/30/2-lives-analyzing-the-resurgence-of-taylor-swift-through-the-tortured-poets-department/
-
-## Taylor Swift and Others Top 2026 Billboard Year-End Charts
-
-- first seen: 2026-11-30 17:41 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift, along with Morgan Wallen and Ella Langley, has been recognized as a leading artist in the 2026 Billboard Year-End Charts, highlighting their significant impact on the music industry this year.
-- sources:
-  - [unverified] MusicRow.com — https://musicrow.com/2026/11/taylor-swift-morgan-wallen-ella-langley-lead-2026-billboard-year-end-charts/
