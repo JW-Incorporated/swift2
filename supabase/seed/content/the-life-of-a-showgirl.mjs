@@ -6516,6 +6516,8 @@ export default {
       relatedIds: [
         'moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden',
         'moment:vault-tloas-first-sighting-since-the-wedding-pink-markarian-at-a-friends',
+        'moment:vault-tloas-back-on-new-heights-a-married-man-with-a-proposal-story',
+        'moment:vault-tloas-travis-on-the-wedding-on-record-for-the-first-time-the-best-',
       ],
       title: 'The Kelces put it on the record: Taylor is family',
       snippet:
@@ -9906,6 +9908,7 @@ export default {
         'moment:vault-tloas-a-mint-green-briefcase-on-new-heights-album-no-12-announced-',
         'moment:vault-tloas-jason-kelce-on-the-new-audience-taylor-brought-to-the-whole-',
         'moment:vault-midnights-coachella-in-a-new-heights-hat',
+        'moment:vault-tloas-the-kelces-put-it-on-the-record-taylor-is-family',
       ],
       year: 2026,
       month: 7,
@@ -13942,6 +13945,7 @@ export default {
       relatedIds: [
         'moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden',
         'moment:vault-tloas-back-on-new-heights-a-married-man-with-a-proposal-story',
+        'moment:vault-tloas-the-kelces-put-it-on-the-record-taylor-is-family',
       ],
       year: 2026,
       month: 8,
