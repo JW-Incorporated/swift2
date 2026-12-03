@@ -27,6 +27,46 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Provides Update on Feature Film Debut
+
+- first seen: 2026-12-03 18:01 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift shares details about her upcoming feature film writing and directing debut, though it appears to not meet the expectations of her fans. Further specifics on the project have yet to be revealed.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-gives-her-feature-164403722.html
+
+## Discussion on Taylor Swift's Upcoming Album Quality
+
+- first seen: 2026-12-03 18:01 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Paste Magazine explores the potential of Taylor Swift's next album and speculates on whether it could be her best to date.
+- sources:
+  - [unverified] Paste Magazine — https://www.pastemagazine.com/music/taylor-swift/could-taylor-swifts-next-album-be-her-best-yet
+
+## Taylor Swift's Quotes Go Viral for Resemblance to Donald Trump
+
+- first seen: 2026-12-03 18:01 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift’s recent quotes have gained significant attention online, with many noting a resemblance in her phrasing to that of Donald Trump. This viral moment has sparked discussions among fans and media alike.
+- sources:
+  - [unverified] BuzzFeed — https://www.buzzfeed.com/stephaniesoteriou/taylor-swift-new-quotes-compared-to-donald-trump
+
+## Taylor Swift Wears Pink Valentino Minidress, Ignites Pregnancy Rumors
+
+- first seen: 2026-12-03 18:01 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's choice of a pink Valentino minidress has led to new speculation regarding her potential pregnancy. The fashion statement has caught public attention and sparked discussions online.
+- sources:
+  - [unverified] Complex — https://www.complex.com/pop-culture/a/bernadette-giacomazzo/taylor-swift-pregnancy-rumors
+
+## Taylor Swift Gala Appearance Fuels Pregnancy Speculation
+
+- first seen: 2026-12-03 18:01 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent appearance at a gala has led to speculation regarding her possible pregnancy. However, there has been no official confirmation about these rumors.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-sparks-pregnancy-speculation-113634979.html
+
 ## Taylor Swift Addresses Concerns About AI
 
 - first seen: 2026-12-03 17:02 UTC | category: business | importance: 6
@@ -966,43 +1006,3 @@ Stories: 120
 - summary: In 2026, Taylor Swift featured alongside Bad Bunny and Bruno Mars as top hits on Deezer, according to Music Ally.
 - sources:
   - [unverified] Music Ally — https://musically.com/2026/12/01/bad-bunny-taylor-swift-and-bruno-mars-were-big-deezer-hits-in-2026/
-
-## Billboard Reveals Top Songs of 2026
-
-- first seen: 2026-12-01 14:36 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Billboard has announced its list of top songs for the year 2026. The announcement highlights notable tracks that have made an impact in the music industry.
-- sources:
-  - [unverified] WSB-TV — https://www.wsbtv.com/news/trending/billboard-announces-2026s-top-songs/RM553IAQGFBZLA3FZE656M5Q6M/
-
-## Taylor Swift Tops Billboard's 2026 Year-End Charts
-
-- first seen: 2026-12-01 14:36 UTC | category: music | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been named the top artist on Billboard's Year-End Charts for 2026 according to Indie Boulevard Magazine. This recognition highlights her continued success and impact in the music industry.
-- sources:
-  - [unverified] Indie Boulevard Magazine — https://indieboulevard.com/2026/12/01/billboard-2026-year-end-charts-taylor-swift-tops-artists/
-
-## Article Discusses Decline of Pop Culture
-
-- first seen: 2026-12-01 13:36 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Works in Progress Magazine explores the reasons behind the perceived decline of pop culture. The article examines various factors contributing to this phenomenon without citing specific examples.
-- sources:
-  - [unverified] Works in Progress Magazine — https://worksinprogress.co/issue/why-is-pop-culture-dying/
-
-## Taylor Swift's Friends Reportedly Distance Themselves from Vanity Fair
-
-- first seen: 2026-12-01 12:36 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Reports suggest that Taylor Swift's A-list friends are turning away from Vanity Fair, which is described as a troubling situation. This shift highlights potential tensions within her social circle related to the publication.
-- sources:
-  - [unverified] The Comeback — https://thecomeback.com/pop-culture/its-a-terrible-look-taylor-swifts-a-list-friends-reportedly-turning-their-backs-on-vanity-fair.html
-
-## Taylor Swift Receives Significant Tax Bill
-
-- first seen: 2026-12-01 10:39 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has received a six-figure tax bill, with reports inquiring about the details surrounding it. The implications of this bill are not specified in the report.
-- sources:
-  - [unverified] Українські Національні Новини (УНН) — https://unn.ua/en/news/taylor-swift-received-a-six-figure-tax-bill-what-is-it-related-to
