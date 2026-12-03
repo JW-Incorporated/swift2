@@ -10,6 +10,9 @@ export interface ExtractStageResult {
   abandonedTheories: number;
   countdownsResolved: number;
   dedupeMerged: number;
+  /** Merges whose target was held before the merge; mergeReleased counts those that ended visible. */
+  mergedIntoHeld: number;
+  mergeReleased: number;
   dedupeDiscarded: number;
   dedupeHeld: number;
   attachedToVideo: number;
@@ -42,8 +45,18 @@ export interface ExtractStageResult {
   tierCounts: Record<string, number>;
   heldImagesChecked: number;
   heldImagesPublished: number;
+  /** Embed pass (embed-pass.ts): videos verified, embeds set on published items, embeds removed because the id is now curated. */
+  embedsChecked: number;
+  embedsAttached: number;
+  embedsCleared: number;
+  /** Embed pass failures; logged as warnings, never added to `errors`. */
+  embedPassWarnings: number;
   theoryHoldReasons: Record<string, number>;
   heldPassReasons: Record<string, number>;
+  /** Fresh-draft check trips by gate reason (stock_closer:*, process_text:*, hedge_said_to), every attempt counted. */
+  draftCheckTrips: Record<string, number>;
+  /** Stories whose advisory-only rewrite did not publish, so the original draft was judged instead. */
+  draftFallbacksToOriginal: number;
   errors: string[];
 }
 
@@ -58,6 +71,8 @@ export function emptyResult(): ExtractStageResult {
     abandonedTheories: 0,
     countdownsResolved: 0,
     dedupeMerged: 0,
+    mergedIntoHeld: 0,
+    mergeReleased: 0,
     dedupeDiscarded: 0,
     dedupeHeld: 0,
     attachedToVideo: 0,
@@ -77,8 +92,14 @@ export function emptyResult(): ExtractStageResult {
     tierCounts: {},
     heldImagesChecked: 0,
     heldImagesPublished: 0,
+    embedsChecked: 0,
+    embedsAttached: 0,
+    embedsCleared: 0,
+    embedPassWarnings: 0,
     theoryHoldReasons: {},
     heldPassReasons: {},
+    draftCheckTrips: {},
+    draftFallbacksToOriginal: 0,
     errors: [],
   };
 }
@@ -86,6 +107,29 @@ export function emptyResult(): ExtractStageResult {
 export function recordDiscard(result: ExtractStageResult, decision: { reason?: string; momentId?: string }): void {
   const reason = decision.momentId ? 'duplicate_of_moment' : (decision.reason ?? 'no_new_info');
   result.dedupeDiscardReasons[reason] = (result.dedupeDiscardReasons[reason] ?? 0) + 1;
+}
+
+/** One log line and one count per fresh-draft check trip, plus a line for an advisory re-trip and for a fallback to the original draft. */
+export function recordDraftChecks(
+  result: ExtractStageResult,
+  storyId: string,
+  trace: {
+    draftChecks?: readonly { reason: string; match: string }[];
+    advisoryAfterRewrite?: readonly string[];
+    fellBackToOriginal?: boolean;
+  } | undefined,
+): void {
+  for (const hit of trace?.draftChecks ?? []) {
+    result.draftCheckTrips[hit.reason] = (result.draftCheckTrips[hit.reason] ?? 0) + 1;
+    console.log(`news-worker: draft check story=${storyId} check=${hit.reason} matched=${JSON.stringify(hit.match)}`);
+  }
+  if (trace?.advisoryAfterRewrite?.length) {
+    console.log(`news-worker: draft check story=${storyId} advisory_after_rewrite=${trace.advisoryAfterRewrite.join(',')} (ignored)`);
+  }
+  if (trace?.fellBackToOriginal) {
+    result.draftFallbacksToOriginal += 1;
+    console.log(`news-worker: draft check story=${storyId} rewrite did not publish; judged the original draft instead`);
+  }
 }
 
 export function recordV2Hold(result: ExtractStageResult, reason: string): void {

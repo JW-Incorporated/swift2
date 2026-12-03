@@ -2,9 +2,19 @@
 
 <!-- ha-format: 2 -->
 
-> **19 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **18 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #158 🟡 [DECIDE] GitHub now blocks the workflows that judge social drafts and auto-merge content (~1 min)
+<!-- ha filed=2026-12-02 -->
+<!-- ha verify: workflow-green auto-merge-content.yml -->
+
+**Why:** Since 2026-12-02 GitHub blocks `pull_request_target` workflows on public repos. Ours are the social draft judge, the approval notice and content auto-merge. No draft can be judged, so no post goes out from 12-03, and content PRs stop landing on their own.
+**Steps:**
+1. Optional: read issue #7355 for the evidence and both options.
+2. Decide: `allow` — Claude re-allows that trigger for those 3 workflow files only (undo: delete the policy); `rebuild` — keep the block and rework them (days; posts need your ✅ meanwhile).
+**Worked if:** A new `auto-merge-content` run on a pull request starts and finishes green instead of `startup_failure`.
 
 ## #157 🟡 [DECIDE] #6644 has had no activity for 4 days (~2 min)
 <!-- ha filed=2026-12-02 -->
@@ -106,10 +116,10 @@
 ## #144 🔴 [BLOCKING] Run or repair this week's automated Facebook export (~10 min)
 <!-- ha filed=2026-10-22 -->
 
-**Why:** The deterministic local Facebook collector did not close this week's
-reminder issue within nine days. It runs from Joey's personal account under the
-2026-09-30 owner decision, so only Joey's logged-in Windows session can inspect
-a stopped task, checkpoint, 2FA prompt, CAPTCHA, or expired DPAPI credential.
+**Why:** The local Facebook collector did not close this week's reminder issue
+within nine days (watchdog #6215). It runs from Joey's personal account (owner
+decision 2026-09-30), so only his logged-in Windows session can clear a stopped
+task, checkpoint, 2FA prompt, CAPTCHA or expired DPAPI credential.
 **Steps:**
 1. In the project folder, run `npm run knowledge:fb-export`.
 2. If the visible browser stops at a checkpoint, 2FA prompt, or CAPTCHA,
@@ -167,17 +177,6 @@ with uploaded/not-member counts and no group says `failed`.
 
 **Worked if:** the next brief no longer lists #5538 under stalled.
 
-## #133 🟡 [DECIDE] #5537 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-10-16 -->
-<!-- marjorie-chase: 96h issue=5537 -->
-
-**Why:** Marjorie dispatched it on 2026-10-11 (social gate: enforce the mediaEarnsItsPlace ≥4 floor in queue-schema (Tree's #5168 criter…). Nothing has moved since 2026-10-11. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #5537 under stalled.
-
 ## #126 🔴 [BLOCKING] Affiliate accounts: Awin joins and the Amazon store ID (~20 min)
 <!-- ha filed=2026-10-14 -->
 
@@ -189,17 +188,6 @@ with uploaded/not-member counts and no group says `failed`.
 4. Go to https://affiliate-program.amazon.com and note your Store ID (ends in -20) and its approval status.
 5. Paste both IDs in the Swift2 pipeline PM chat.
 **Worked if:** The PM confirms NEXT_PUBLIC_AWIN_ID and NEXT_PUBLIC_AMAZON_ASSOCIATES_TAG are set in Vercel.
-
-## #123 🟡 [DECIDE] #5508 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-10-15 -->
-<!-- marjorie-chase: 96h issue=5508 -->
-
-**Why:** Marjorie dispatched it on 2026-10-11 (Official "Patient Zero" video is missing from the Showgirl videos rail — intake closed as…). Nothing has moved since 2026-10-11. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #5508 under stalled.
 
 ## #100 🔴 [BLOCKING] iOS-1: test the new app on iPhone + iPad (~40 min)
 <!-- ha filed=2026-10-04 -->

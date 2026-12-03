@@ -23,7 +23,7 @@ import {
   createSignificanceStore, runSignificanceStep, significanceMode, type SignificanceAssessment, type SignificanceStep,
 } from './significance-stage';
 import {
-  composeV2Item, createJudgeStore, createWriterStore, DEFERRED_HOLDS, hasFacts, rewriteMergedOriginal, tierFloorHold, writerMode,
+  composeForStory, createJudgeStore, createWriterStore, hasFacts, rewriteMergedForStory, tierFloorHold, writerMode,
 } from './v2-stage';
 import { loadPendingStories, recordV2Attempt } from './v2-retry';
 import { runShadow } from './v2-shadow';
@@ -156,6 +156,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           } else if (decision.action === 'hold') {
             result.dedupeHeld += 1;
             errors.push(`dedupe gate held story ${story.id}: ${decision.reason}`);
+            logExtractOutcome('held', `same_event_gate:${decision.reason}`, story.id, currentItem.headline, sources);
             continue;
           } else if (decision.action === 'attach_video') {
             result.attachedToVideo += 1;
@@ -180,21 +181,15 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
               }
               const rewritten = decision.action === 'merge' && decision.needsRewrite && decision.mergedFacts
                 && writerV2 && v2Stores && hasFacts(currentItem)
-                ? await rewriteMergedOriginal(
-                  db,
-                  v2Stores,
+                ? await rewriteMergedForStory(
+                  db, result, v2Stores, story,
                   { ...currentItem, headline: original.headline as string, facts: decision.mergedFacts },
                   decision.mergedSources ?? sources,
                   CURRENT_ERA_ID,
                 )
                 : undefined;
-              if (rewritten?.deferred) {
-                result.dedupeMerged -= 1;
-                result.v2Deferred += 1;
-                await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');
-                continue;
-              }
-              await mergeNewFactsIntoOriginal(
+              if (rewritten === 'retry') continue;
+              const merged = await mergeNewFactsIntoOriginal(
                 db,
                 decision.candidateId,
                 {
@@ -212,6 +207,12 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                   duplicateSources: sources,
                   duplicateImageUrl: imageUrl ?? null,
                 },
+              );
+              result.mergedIntoHeld += merged.targetWasHeld ? 1 : 0;
+              result.mergeReleased += merged.released ? 1 : 0;
+              console.log(
+                `news-worker: dedupe: merged story=${story.id} into=${decision.candidateId} `
+                  + `target_visible=${merged.redlineOk} target_hold=${merged.holdReason ?? 'none'}`,
               );
               evidenceDocId = `current:${decision.candidateId}`;
             } catch (error) {
@@ -238,12 +239,8 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
               if (capHold) {
                 v2Write = capHold;
               } else if (writerV2 && v2Stores && hasFacts(currentItem)) {
-                const composed = await composeV2Item(db, v2Stores, currentItem, sources, CURRENT_ERA_ID);
-                if (composed.v2.holdReason && DEFERRED_HOLDS.includes(composed.v2.holdReason)) {
-                  result.v2Deferred += 1;
-                  await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');
-                  continue;
-                }
+                const composed = await composeForStory(db, result, v2Stores, story, currentItem, sources, CURRENT_ERA_ID);
+                if (!composed) continue;
                 toWrite = composed.item;
                 v2Write = composed.v2;
               } else if (mode === 'shadow' && v2Stores && hasFacts(currentItem)) {

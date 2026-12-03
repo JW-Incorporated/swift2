@@ -18,13 +18,13 @@
 //   node scripts/check-link-liveness.mjs --limit 50         # cap (smoke test)
 //   node scripts/check-link-liveness.mjs --json             # machine-readable
 //   node scripts/check-link-liveness.mjs --json-out f.json  # full report to a file
-//   node scripts/check-link-liveness.mjs --fail-on-dead     # exit 1 on dead/soft-404
+//   node scripts/check-link-liveness.mjs --fail-on-dead     # exit 1 on dead/soft-404 (not sold-out-delisted)
 //   node scripts/check-link-liveness.mjs --products         # merch E1 mode (verify-images input)
 
 import { writeFile } from 'node:fs/promises';
 import { runMain } from './lib/cli.mjs';
 import { check, confirmDead, createHostGate } from './lib/link-probe.mjs';
-import { LINK_CLASSES, enumerateTargets, productTargets, productTargetsFromSeed } from './lib/link-targets.mjs';
+import { LINK_CLASSES, SOLD_OUT_DELISTED, classifyDelisted, enumerateTargets, productTargets, productTargetsFromSeed } from './lib/link-targets.mjs';
 
 export { check, productTargets };
 
@@ -70,16 +70,18 @@ async function main() {
     // merch E1/E2 consumers only accept 'ok' for a live listing; a redirect is alive.
     return { ...target, ...(PRODUCTS && probe.verdict === 'redirect' ? { ...probe, verdict: 'ok' } : probe) };
   }, CONCURRENCY);
-  const results = await confirmDead(first, { opts: { product: PRODUCTS } });
+  const confirmed = await confirmDead(first, { opts: { product: PRODUCTS } });
+  const results = PRODUCTS ? confirmed : classifyDelisted(confirmed);
 
   const bad = results.filter((r) => !GOOD.has(r.verdict));
   const dead = results.filter((r) => DEAD.has(r.verdict));
+  const delisted = results.filter((r) => r.verdict === SOLD_OUT_DELISTED);
   const byVerdict = tally(results, (r) => r.verdict);
   const byClass = PRODUCTS ? {} : results.reduce((map, r) => {
     for (const c of r.classes) (map[c] = map[c] ?? {})[r.verdict] = (map[c][r.verdict] || 0) + 1;
     return map;
   }, {});
-  const report = { scanned: results.length, classes: PRODUCTS ? ['product'] : CLASSES, byVerdict, byClass, dead: dead.length, bad, results };
+  const report = { scanned: results.length, classes: PRODUCTS ? ['product'] : CLASSES, byVerdict, byClass, dead: dead.length, soldOutDelisted: delisted.length, bad, results };
   if (option('--json-out')) await writeFile(option('--json-out'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 
   if (JSON_OUT) {
@@ -89,7 +91,9 @@ async function main() {
     console.log('by verdict:', byVerdict);
     for (const [cls, counts] of Object.entries(byClass)) console.log(`  ${cls}:`, counts);
     for (const r of bad) console.log(`  [${r.verdict}] ${r.status || '-'}  ${r.url}${r.reason ? `  (${r.reason})` : ''}${r.files ? `  <- ${r.files[0]}` : ''}`);
-    console.log(dead.length ? `\n${dead.length} dead link(s); ${bad.length - dead.length} more need review.` : `\nno dead links (${bad.length} need review: blocked/unverified/suspect).`);
+    if (delisted.length) console.log(`\n${delisted.length} sold-out-delisted link(s): product already inStock:false, expected (not counted as dead).`);
+    const review = bad.length - dead.length - delisted.length;
+    console.log(dead.length ? `\n${dead.length} dead link(s); ${review} more need review.` : `\nno dead links (${review} need review: blocked/unverified/suspect).`);
   }
   return flag('--fail-on-dead') && dead.length ? 1 : 0;
 }

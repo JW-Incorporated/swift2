@@ -1,10 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ExtractStageResult } from './extract-stage-result';
+import { runEmbedPass } from './embed-pass';
 import { runExtractMaintenance } from './extract-stage-maintenance';
 import { reresolveHeldImages } from './held-image-pass';
 import { reresolveHeldTheoryImages } from './held-theory-image-pass';
 
-/** End-of-cycle housekeeping: theory/countdown maintenance and the held-image re-resolve passes. */
+/** End-of-cycle housekeeping: theory/countdown maintenance, the held-image re-resolve passes and the embed pass. */
 export async function finishExtractStage(
   db: SupabaseClient,
   result: ExtractStageResult,
@@ -27,4 +28,9 @@ export async function finishExtractStage(
     result.heldPassReasons[reason] = (result.heldPassReasons[reason] ?? 0) + count;
   }
   errors.push(...heldTheories.errors);
+  const embeds = await runEmbedPass(db, eraId);
+  result.embedsChecked = embeds.checked;
+  result.embedsAttached = embeds.attached;
+  result.embedsCleared = embeds.cleared;
+  result.embedPassWarnings = embeds.warnings.length;
 }

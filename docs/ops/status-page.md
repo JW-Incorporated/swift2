@@ -19,6 +19,112 @@ the same shape and costs no model tokens.
 | Tree | Posts in `social/posted/` published in the last 7 days; open `social-draft` PRs awaiting approval. |
 | Marjorie's note | Her ≤12-line judgment, written by the morning brief routine. Kept across re-renders. |
 
+## Pipeline health (the first section)
+
+`## 🚦 Pipeline health` answers "is the automated pipeline running well?" with one
+line: 🟢 all clear, 🟡 worth a look, or 🔴 needs attention, then only the checks that
+are not green, then every check inside a collapsed block. It checks outcomes, not
+whether a workflow ran. Logic: `scripts/ops/pipeline-health/` (`assertions.mjs` one
+pure function per check, `thresholds.mjs` every number, `collect.mjs` the only I/O,
+`verdict.mjs` roll-up + cache + page lines). The page and logs carry counts, ages,
+PR/issue numbers and platform names only, never headlines, captions, URLs or usernames.
+
+| Check | What it measures | Yellow / red |
+|---|---|---|
+| N1 | Age of the newest item on the live news feed (`updatedAt`) | over 30h / over 60h |
+| N2 | Every visible live item passes the publish gate (image included) | never / any failure |
+| N3 | Share of the current era's curated moments with a video (seed file) | under 30% / under 15% |
+| N3L | Live items from the last 14 days with a video | shown only, never counted |
+| N4 | News worker cycles (stats file, see below): newest cycle age and `ok` over the last 6 | newest over 2h (hourly dispatch late), 1–2 of 6 not ok, or `realErrors` in 3+ of 6 / newest over 5h or 3+ of 6 not ok |
+| N5 | Sources polled in the newest cycle against the median of the earlier ones | under 70% of a median of 5+, or `sourceWarnings` in 3+ of the last 6 / 0 polled in the newest 2 cycles; under 6 cycles green, "baseline still filling" |
+| N6 | Info: last 24h new stories, published, merged, released, held story-cycles, top 3 hold reasons | 20+ new stories and nothing published, merged or released in 48h, or a writer/significance budget exhausted in 3+ of the last 24 cycles / never |
+| S1 | Each of the last 3 complete UTC days has an Instagram and an X post (ledger branch + main) | 1 platform-day missing / 2+ missing, or yesterday missing both |
+| S2 | Each platform has a queue item carrying an `approval` due in the next 48h | either has none / never |
+| S3 | `social/failed` records from the last 72h | 1+ / 3+ |
+| S4 | `SOCIAL_FREEZE`, `CONTENT_AUTOMERGE_FREEZE`, `ROUTINES_PAUSED` set (repo variables) | any set (named) / never |
+| V1 | Age of the newest merged `vault/*` PR | over 36h / over 60h |
+| P1 | Non-draft PRs with auto-merge armed, by arm time (skips `hold`, `cie:escalate`, `founder-decision`) | oldest over 6h / over 24h |
+| W1 | Workflows that cannot start (see below) | exactly one startup failure with nothing started since, or every failing event started again and the latest failure is under 24h old / 2+ startup failures in 7 days and at least one failing event with nothing started after its own latest failure |
+| A1 | Open `watchdog-alert` issues that nobody is waiting on the owner for, by age (see below) | any over 48h / any over 5 days |
+| A1H | Info only, never counted: how many alerts wait on the owner, as HA numbers | never |
+| H1 | The cached verdict itself is stale (checked by the renderer) | never / over 26h, or never computed |
+
+Roll-up: red if any red; yellow if any yellow or unknown; info never counts. The same
+check `unknown` on two runs in a row becomes red, and a yellow that has lasted 7 days
+becomes red, so a standing warning cannot become wallpaper. Every threshold is a named
+constant in `thresholds.mjs`.
+
+How it runs: the `render` job's "Cache the pipeline verdict" step (before the
+render, `continue-on-error`, 3 minutes max, no secret; the job's `actions: read` permission is
+for W1's run listing) runs `pipeline-health.mjs --apply`,
+which stores the verdict in a hidden `<!-- status-health {...} -->` marker in this issue's
+body, the same way the traffic numbers are cached. It recomputes at most every 6 hours while
+green and on every hourly run while not green. The renderer only reads the cache, so a dead
+compute step shows up as red (H1) instead of a stale green.
+
+**W1 and its limits.** W1 lists runs of any workflow (any event, any branch) that ended
+`startup_failure` in the last 7 days, so a once-a-day workflow still collects two failures and a
+blocked one stays red through quiet days. Each failing event is judged on its own: it is still
+broken until a run on that same event starts after that event's latest failure, so neither a
+scheduled run nor a recovered `push` clears a dead `pull_request_target`. A workflow has recovered
+only when every failing event has; one that recovered more than 24h ago is not listed, so a passing
+blip cannot sit yellow long enough to roll up to red. A list cut at the page or lookup cap is never
+green. It only sees runs that were attempted: a workflow nobody triggers shows nothing. Lines name
+the file, count, the still-broken event(s) and the ages of the first and latest failure; if a
+lookup fails that workflow says "start check unavailable" and counts as broken at 2+ failures.
+
+**N4–N6 and the stats file.** They read `docs/content-ops/news-cycle-stats.json` on the
+`news-digest` branch (the worker's rolling 7 days of counts-only cycle stats, oldest first)
+through the contents API; logic in `assertions-news-cycles.mjs`. A missing or unparsable file,
+or one with no readable cycle, makes all three unknown; a cycle with an unparsable `at` is
+ignored. N6 counts held story-cycles (a held story is re-seen every hour), and its hold reasons
+are cut to `[a-z0-9_:]`, top 3 only.
+
+The worker has two starters: the clock dispatches it hourly (`scripts/ops/clock-table.json`) and
+a cron backup in `news-worker.yml` runs it every 4 hours. N4 goes yellow past 2h ("hourly
+dispatch is late": the clock is not arriving, the backup may still be) and red past 5h (beyond the
+backup's 4h gap plus start delay: the worker is not running at all). A worker run that dies
+before it writes statistics leaves no cycle at all, so only N4's staleness catches it.
+`newStories` counts each story once, in the cycle its `news_story` row is created
+(`apps/worker/src/pipeline/run-cycle.ts`), so the 20-story quiet threshold is in distinct
+stories, not story-cycles. A merge into an existing item updates a visible card, so the quiet
+rule counts `extracted + dedupeMerged + mergeReleased` as output. "The last 24 cycles" for the
+budget flags is a day at the hourly cadence, but four days if only the cron backup runs. A yellow
+N6 that lasts 7 days rolls up to red like any other yellow.
+
+**A1 and the owner.** An open alert counts as *waiting on the owner* when an open entry in
+`HUMAN-ACTIONS.md` mentions the alert's issue number (for example `watchdog #6624` in
+HA #150). Those alerts are already tracked, so they do not turn A1 red; A1H lists them
+("2 alerts wait on the owner: HA #144, HA #150"). A1's thresholds apply only to the rest. The
+alert below is excluded from A1 by its exact title. If `HUMAN-ACTIONS.md` cannot be read, every
+alert counts and A1H says so. An entry that does not name the alert's number (it must appear in
+the entry text) does not match.
+
+**The alert.** The `watchdog` workflow's hourly "Pipeline health alert" step
+(`scripts/ops/pipeline-health-alert.mjs`, through `scripts/watchdog/upsert-alert.sh`, same
+environment and permissions as the held-alert backstop beside it, `continue-on-error`) keeps
+ONE `watchdog-alert` issue titled `Pipeline health is red`:
+
+- **Opens** when the cached verdict was red on two computations in a row (`overallRedStreak`
+  in the cache), or the cache is stale (over 26h: a dead compute step is red at once).
+- **Re-raises** (a comment) only when the set of red check ids changes. The issue body and each
+  re-raise carry a `Red check ids:` line, which is what the next run compares against.
+- **Closes** on the first computation that is not red ("cleared: all checks are green or
+  yellow as of ..."). The body lists the red lines as the page shows them (counts, ages,
+  numbers, platform and workflow names only) and the status issue number.
+- Marjorie's alert router does not know the title: the Discord line on open stays loud (unknown
+  titles are founder-facing) and her ops routine takes no action on it.
+- **Turn it off**: delete the "Pipeline health alert" step from `.github/workflows/watchdog.yml`
+  and close the issue by hand.
+
+- **Preview**: `node scripts/ops/pipeline-health.mjs --dry-run` (the default) prints the
+  verdict from the public feed, git and `gh`, writing nothing. Never run `--apply` by hand.
+- **Force a recompute now**: dispatch `marjorie-status` with `health_force` ticked.
+- **Turn it off**: delete the "Cache the pipeline verdict" step from
+  `.github/workflows/marjorie-status.yml`; the section then goes red
+  ("the cached verdict is ... old") after 26 hours. To remove the section too, drop the `renderHealthLines`
+  line in `scripts/marjorie/lib/status-render.mjs`.
+
 ## When it updates
 
 `.github/workflows/marjorie-status.yml`, job `render`: every hour (`7 * * * *`),

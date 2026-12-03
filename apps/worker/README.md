@@ -28,6 +28,20 @@ npm run news --workspace @swift2/worker
   the next cycle instead of dropping it. `CLAUDE_CODE_OAUTH_TOKEN_BACKUP` is
   optional and is used only for P0/P1 calls after the wrapper detects a limit
   on the primary token; P2/P3 calls pause until the primary resets.
+- `NEWS_CYCLE_STATS_OUT` — optional path. When set, the worker writes one
+  counts-only JSON document at the end of the cycle (or `ok:false` with empty
+  stats if the cycle throws): `{ "at": "<ISO time>", "ok": true, "stats": { … } }`.
+  `stats` is the printed `cycle complete` object plus `warningCount`, passed
+  through `scripts/lib/cycle-stats-sanitize.mjs`, which keeps only finite
+  numbers, booleans and one-level number maps (reason counts) under keys
+  matching `^[A-Za-z0-9_:.\-]{1,80}$`; strings, arrays and deeper nesting are
+  dropped, so no headline, URL, outlet or error text can reach it. The one
+  host-keyed map, `imageRejectedHosts`, is published only as
+  `imageRejectedHostsTotal`. The file is
+  PUBLIC once published. `news-worker.yml` rolls it via
+  `scripts/news/roll-cycle-stats.mjs` (7 days, max 300 cycles and 800 KB) into
+  `docs/content-ops/news-cycle-stats.json` on the `news-digest` branch. A write
+  failure only logs one line. Unset = nothing written.
 
 ## What ships in this pass
 
@@ -44,10 +58,53 @@ npm run news --workspace @swift2/worker
   `20260823010000_news_sources_seed_wave2.sql`) — run `npm run db:migrate`
   to apply. Validation: `docs/audits/2026-08-23-news-source-feed-validation.md`
   (`node scripts/validate-news-source-feeds.mjs` to re-check).
+- First-party sources (Taylor's YouTube channel, site and store, the Republic
+  Records press feed) come from `20261015000000_news_sources_primary.sql`. The
+  UMG press feed is retired (`20261202000000_news_source_retire_umg.sql`).
+- Eleven talk-show and awards YouTube channels are sources too
+  (`20261202010000_news_sources_video_channels.sql`, video-first slice 6):
+  tier `established`, normal cycle only, and only uploads that name Taylor
+  Swift in the title (`requiredMention` + `mentionScope: "title"`,
+  `src/sources/relevance.ts`). Every channel id is on the embed allowlist
+  (`packages/shared/src/youtube-channels.mjs`), so the extract stage attaches a
+  verified embed with the thumbnail as poster. Ingest drops a video the curated
+  seed already cites (`src/sources/curated-videos.ts`). A channel is a source
+  only once a migration adds its row; adding it to the allowlist is not enough.
 - Clustering matches cross-outlet coverage of the same event, not just
   near-identical titles: canonical URL match, cheap-embedding cosine within
   48h, or shared named entity + date
-  (`packages/shared/src/news/cross-outlet-similarity.ts`).
+  (`packages/shared/src/news/cross-outlet-similarity.ts`). Each cycle logs
+  `news-worker: cluster: new_story ...` (closest candidate, cosine, shared
+  entities, hours apart, same date) per item that formed a new story, then one
+  `news-worker: cluster: summary ...`; same-event-gate holds log
+  `held reason=same_event_gate:<reason>`.
+  A merge may clear only a hold the copy-quality gate itself sets
+  (`isQualityHoldReason`), or a judge hold `writing_quality:<x>` when the merge
+  writes a rewrite the writing judge passed (`mergeMayClearHold`); a target held
+  for significance, a cap, a retire or any other reason stays held, and a
+  retracted target is never shown. Each merge logs `news-worker: dedupe: merged ...`,
+  a kept hold `merge_kept_hold ...` and a released judge hold
+  `merge_released item=<id> from=<reason>` (ids and reason codes only); the cycle
+  summary counts `mergedIntoHeld` and `mergeReleased`. `mergeReleased` counts
+  every held target that ends visible (quality cures included); the
+  `merge_released` log line marks the writing-judge subset. A held item still absorbs
+  new stories about its event (#7350).
+  (`isQualityHoldReason`); a target held for significance, a cap, a retire or
+  any other reason stays held. Each merge logs `news-worker: dedupe: merged ...`
+  and a kept hold `merge_kept_hold ...` (ids and reason codes only); a held item
+  still absorbs new stories about its event (#7350).
+- Story-grouping rule v2 (`packages/shared/src/news/cluster-v2.ts`, switch in
+  `src/pipeline/cluster-v2-shadow.ts`, docs/decisions.md 2026-12-02):
+  `NEWS_CLUSTER_V2` = `shadow` (default when unset; an unknown value is shadow
+  plus one warning), `off` (not computed) or `on` (v2 decides). Each cycle logs
+  `cluster: candidates=<rows> window_h=72 stories=<n>` (a warning when rows is
+  exactly 1000: the window may be truncated). In shadow, each item where the
+  rules disagree logs `cluster: shadow ... current=<...> v2=<...>` with, for a
+  v2 join, `rule`, `hours_apart`, `cosine`, `shared_rare` and `words`; in `on`
+  each join logs `cluster: join` with the same fields. A v2 failure logs
+  `cluster: v2_error` and the current rule's decision stands. The `cycle
+  complete` log carries `clusterCandidates` and the `clusterShadow*` counters.
+  The `new_story` lines always describe the current rule.
 - Google News redirect links are resolved to the real publisher URL at
   ingest and re-tiered from `packages/shared/src/news/outlet-tiers.ts`'s
   domain→tier map (`src/sources/resolve-google-news.ts`); unresolved items
@@ -55,6 +112,31 @@ npm run news --workspace @swift2/worker
   (old ids: embedded protobuf URL; new ids: signed `batchexecute`). Sources are
   re-resolved before extract, and `held-image-pass.ts` retries recent
   `missing_image` holds each cycle; the `cycle complete` log carries `gnews*`/`image*` counters.
+- `src/extract/embed-pass.ts` runs at the end of each cycle (`NEWS_EMBED_PASS`, on
+  unless `off`, `0`, `false`, `disabled` or `no`): a published live item whose story gained a verified official
+  video in the last 24 hours gets it as its embed, and an embed whose video the
+  curated seed now cites is removed. At most 5 attached per cycle; the
+  `cycle complete` log carries `embeds*` counters and each change logs the item
+  id, video id and channel. Both it and the manual `scripts/news/attach-live-video.mjs`
+  (`video_pairs` input of the `correct-current-item` workflow, dry run unless `apply_video`)
+  write through `src/extract/embed-attach.ts`.
+- The manual `scripts/news/correct-live-batch.mjs` (`batch` input of the same workflow, dry run
+  unless `apply_batch`) applies a reviewed batch of corrections to live items; its merge calls
+  `markDuplicateMerged`, `unionSources` and `bestSourceTier` from `src/extract/write-knowledge.ts`.
+- Fresh-draft checks (`NEWS_WRITER_DRAFT_CHECKS`, on unless `off`, `0`,
+  `false`, `disabled` or `no`; read by `src/extract/compose-post.ts`, not set
+  in the workflow; the hourly live cycle only: `composeForStory` and
+  `rewriteMergedForStory` opt in with `draftChecks: true`, while backfill,
+  shadow and the harness never run them): the two-pass writer's draft is also checked for stock
+  closers, process text and "is said to"-style hedges
+  (`packages/shared/src/current-item-draft-checks.ts`). Process text is strict:
+  the one existing rewrite names it, and a second trip holds as
+  `writing_quality:<reason>`. Stock closers and said-to hedges are advisory:
+  they can improve a post but never hold one. If the rewrite does not publish,
+  `composePost` judges the original draft as before. Each trip logs
+  `news-worker: draft check story=... check=... matched=...`, and the
+  `cycle complete` log carries `draftCheckTrips` and `draftFallbacksToOriginal`.
+  Stored rows are never checked.
 
 - Extract stage (`src/extract/`, PLAN.md Stage 3): Claude Code runs
   `claude-haiku-5-5` through the subscription wrapper with structured output.
@@ -74,7 +156,18 @@ npm run news --workspace @swift2/worker
 The worker plans one source row per distinct article, then per normalised
 publisher host; the best tier and direct URL win while the publisher's display
 name remains the stored label. Unresolved Google News publishers use `unknown`
-and never contribute to verification.
+and never contribute to verification. A Google News item's publisher comes from
+its `<source url="…">Name</source>` element (name and site), else from the
+` - Publisher` title suffix with the site looked up by exact name in
+`packages/shared/src/source-tiers.ts`; `candidateFromRaw` applies the same
+`readPublisher` to stored raw items, so the feed's own name is never the outlet
+when a publisher can be derived. For a link still on `news.google.com`,
+`candidateFromRaw` carries that site as `labelUrl` rather than publisher
+identity. The label names and folds stored rows, while counting
+(`independentStorySources`) strips only `labelUrl`; all other candidates follow
+the same identity path as before. Thus tier, `source_count` and
+`verification_status` are unaffected, and only a resolved publisher link earns
+a tier or corroborates.
 
 Before writing, planned rows collapse again by the database conflict key
 `(story_id, outlet_name)`. The worker upserts those winners, then deletes only

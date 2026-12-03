@@ -16,7 +16,8 @@ describe('marjorie-status.yml', () => {
   it('starts with no permissions and grants each job only what it needs', () => {
     expect(status).toMatch(/\npermissions: \{\}\n/);
     const render = job(status, 'render', 'heal');
-    expect(render).toMatch(/permissions:\n {6}contents: read\n {6}issues: write\n {6}pull-requests: read/);
+    // actions: read lets the pipeline-health verdict list workflow runs for its W1 (workflows start) check.
+    expect(render).toMatch(/permissions:\n {6}actions: read\n {6}contents: read\n {6}issues: write\n {6}pull-requests: read/);
     // Two secrets, each visible to exactly one step: the daily traffic cache and the change ping.
     expect(render.match(/secrets\.[A-Z_]+/g)).toEqual(['secrets.VERCEL_TOKEN', 'secrets.DISCORD_MARJORIE_WEBHOOK_URL']);
     const [traffic, rewrite] = render.split('      - name: ').slice(-2);
@@ -68,6 +69,18 @@ describe('marjorie-status.yml', () => {
     expect(reply).toMatch(/concurrency:\n(?: {6}#[^\n]*\n)* {6}group: marjorie-status-reply\n {6}cancel-in-progress: false/);
     expect(reply).not.toContain('comment.id }}\n      cancel');
     expect(reply).toContain('git checkout --force --quiet main');
+  });
+  it('caches the pipeline verdict in a soft, secret-free step before the render, forceable by dispatch', () => {
+    const render = job(status, 'render', 'heal');
+    const step = render.split('      - name: ').find((s) => s.startsWith('Cache the pipeline verdict')) ?? '';
+    expect(step).toContain('continue-on-error: true');
+    expect(step).toContain('timeout-minutes: 3');
+    expect(step).toContain('GH_TOKEN: ${{ github.token }}');
+    for (const k of ['SOCIAL_FREEZE', 'CONTENT_AUTOMERGE_FREEZE', 'ROUTINES_PAUSED']) expect(step).toContain(`${k}: \${{ vars.${k} }}`);
+    expect(step).not.toContain('secrets.');
+    expect(step).toContain("node scripts/ops/pipeline-health.mjs --apply ${{ inputs.health_force && '--force' || '' }}");
+    expect(render.indexOf('Cache the pipeline verdict')).toBeLessThan(render.indexOf('Rewrite the status issue'));
+    expect(status).toMatch(/workflow_dispatch:\n {4}inputs:\n {6}health_force:\n(?: {8}[^\n]*\n)* {8}type: boolean/);
   });
   it('may dispatch the free-text relay, with actions: write on the reply job only', () => {
     expect(job(status, 'reply', '')).toContain('actions: write');

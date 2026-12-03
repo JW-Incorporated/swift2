@@ -98,9 +98,15 @@ export default {
       moment: {
         context:
           'The 69th Grammy nominations were announced on Nov. 16, 2026, and the album that missed the previous cycle\'s eligibility window by five weeks came back into the race at full strength. Taylor earned five nominations: Album of the Year for The Life of a Showgirl, Record of the Year for "The Fate of Ophelia," Song of the Year and Best Song Written for Visual Media for "I Knew It, I Knew You," and Best Pop Duo/Group Performance for the title track with Sabrina Carpenter.\n\nIt is her eighth Album of the Year nomination, and Showgirl makes five studio albums in a row to land in the category, after folklore, evermore, Midnights and The Tortured Poets Department. Its Album of the Year competition is Phoebe Bridgers, Olivia Dean, Ella Langley, Bruno Mars, Raye, Olivia Rodrigo and Rosalía. The album did not make the Best Pop Vocal Album field.\n\n"I Knew It, I Knew You," written after she screened an early cut of Toy Story 5 and built around the cowgirl doll Jessie, is her ninth Song of the Year nomination, a run that started with "You Belong With Me" at the 2010 Grammys. She has never won the category. Jack Antonoff, who co-wrote and produced the song, picks up his own ninth nod there; the pair were nominated together before for "Anti-Hero" and "Fortnight." The 69th Grammy Awards air Feb. 7, 2027.\n\nThe Encore isn\'t on the ballot, and that is the calendar again. The four new songs ("Patient Zero," "Pink Clouding," "Babylon" and "Cleveland!") came out Sept. 25, 2026, about four weeks after this cycle\'s window closed on Aug. 28. The deluxe edition is unlikely to get its own Album of the Year shot next year either. The Recording Academy requires new recordings to make up at least 66 percent of an album, down from 75 percent, and four songs added to a finished record fall well short of that. The new tracks will be eligible individually at the 2028 Grammys in the song-level categories.\n\nTaylor was also part of the announcement itself. She read out the nominees for Album of the Year and Song of the Year, two categories her own work is in, and the Recording Academy posted the clip to its GRAMMYs channel. For it she skipped her signature red lip for a burnt-orange shade, close to the one she wore when she announced "Patient Zero" in September.',
+        // Video backfill 2026-12-02: repointed from the Toy Story 5 video
+        // (hDU4GB1PTxc, attached on Nov. 17 as "the Song of the Year nominee
+        // itself," two days before this clip existed) to the Recording
+        // Academy's own clip of her reading the nominees, which the last
+        // paragraph of the context describes. oEmbed-verified 2026-12-02
+        // (HTTP 200, author GRAMMYS). The Toy Story 5 video stays cited below.
         video: {
-          youtubeId: 'hDU4GB1PTxc',
-          title: 'Taylor Swift - I Knew It, I Knew You (from Toy Story 5)',
+          youtubeId: 'iRqlxTEgNlY',
+          title: 'TAYLOR SWIFT announces nominees for ALBUM OF THE YEAR & SONG OF THE YEAR for the 69th GRAMMY AWARDS',
         },
         sources: [
           {
@@ -464,7 +470,7 @@ export default {
         // rosettes in front of the Globes' rose wall.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Selena_Gomez_at_the_2024_Golden_Globes_00001.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Selena_Gomez_at_the_2024_Golden_Globes_00001.jpg/960px-Selena_Gomez_at_the_2024_Golden_Globes_00001.jpg',
             focalPoint: '50% 30%',
             credit: 'BRNGroup, CC0, via Wikimedia Commons',
             caption:
@@ -472,7 +478,7 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/34/Selena_Gomez_at_White_House.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Selena_Gomez_at_White_House.jpg/500px-Selena_Gomez_at_White_House.jpg',
             focalPoint: '50% 28%',
             credit: 'The White House, public domain, via Wikimedia Commons',
             caption: 'Selena Gomez in a 2022 White House video appearance, years before her Rare Impact Fund Benefit remarks about Taylor and marriage.',
@@ -629,7 +635,22 @@ export default {
           'Two weeks after the Encore pushed it back to the top, "The Life of a Showgirl" kept going: on the Billboard 200 dated Oct. 24, 2026, it logged a 15th nonconsecutive week at No. 1 — up from 13 when "Patient Zero" debuted atop the Hot 100.\n\nAcross the Atlantic, "Patient Zero" held No. 1 on the Official Singles Chart on Oct. 16 for a third consecutive week. The song had already been her eighth UK No. 1 single when it debuted, and the hat-trick left Taylor the only artist with three UK No. 1 singles in 2026.',
         // No `video` field, same reasoning as the 13th-week moment: the
         // official-video frame is a plain credited photo.
+        // Distinct-image pass (2026-12-02): the video thumbnail led three
+        // cards and stays on the No. 1 debut card. New lead here is the photo
+        // Variety ran atop its 15th-week report (cited below): alt text
+        // "Taylor Swift at the 6th Annual Academy Museum Gala held at Academy
+        // Museum of Motion Pictures on October 17, 2026 in Los Angeles,
+        // California", credited "Gilbert Flores". Downloaded and viewed:
+        // Taylor in a pale strapless gown with a jewelled brooch.
         photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2026/10/GF2_8744-e1792352715384.jpg?crop=0px%2C21px%2C1200px%2C675px&resize=1000%2C563',
+            focalPoint: '52% 28%',
+            credit: 'Gilbert Flores, via Variety',
+            caption:
+              'Taylor at the Academy Museum Gala in Los Angeles on Oct. 17, 2026 — the photo Variety ran with its report of the album\'s 15th week at No. 1.',
+            kind: 'primary',
+          },
           {
             url: 'https://i.ytimg.com/vi/j8pR1tyoRFc/maxresdefault.jpg',
             // 1280x720, curl-verified 2026-10-19 HTTP 200 image/jpeg (177KB)
@@ -639,7 +660,7 @@ export default {
             credit: 'Taylor Swift (official "Patient Zero" video, YouTube)',
             caption:
               'A frame from the official "Patient Zero" video — the single that spent a third straight week at No. 1 in the UK.',
-            kind: 'primary',
+            kind: 'archival',
           },
         ],
         sources: [
@@ -848,6 +869,13 @@ export default {
       sourceUrl:
         'https://www.nbcnews.com/pop-culture/tv/taylor-swift-snl-host-dakota-johnson-rcna601364',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: SNL's own upload of the monologue
+      // (oEmbed-verified, author Saturday Night Live; uploaded the night it
+      // aired). Its description: Johnson is "joined by her friend Taylor Swift."
+      video: {
+        youtubeId: 'KTe9OatvQas',
+        title: 'Dakota Johnson Monologue - SNL',
+      },
       moment: {
         context:
           'Dakota Johnson returned to host Saturday Night Live on Oct. 3, 2026 — the eve of her 37th birthday — with Turnstile as the night’s musical guest, and she gave the cold open to a surprise. Deep into a monologue about her well-documented history of dating musicians, Johnson told the crowd she leans on supportive friends who "don’t judge me for dating these men," then introduced "my literal therapist." Out walked Taylor, who had co-starred in Johnson’s corner of the "Patient Zero" music video weeks earlier, to correct the record.\n\n"I’m not your therapist, actually," Taylor deadpanned. "You just show up once a week at my house with an empty bottle of wine and ask if I want some." She described their standing arrangement — Johnson flopping onto her couch to overshare while Taylor offers the occasional "Damn, that’s crazy" — before clarifying that the evenings end not with a sleepover but with a Pedialyte and a ride home courtesy of security.\n\nThe friendship got a second beat at the end of the night: Taylor reappeared during the goodnights carrying a blue-and-white birthday cake for Johnson, who turned 37 that Sunday. It was the latest public thread in a friendship the "Patient Zero" shoot had already put on screen, and it kept Taylor in the room during the Encore stretch of the Showgirl rollout without a performance or an announcement attached.',
@@ -905,6 +933,17 @@ export default {
             reliability_score: 4,
             notes:
               'Independent confirmation of the surprise cameo during the opening monologue.',
+          },
+          {
+            outlet: 'YouTube — Saturday Night Live',
+            url: 'https://www.youtube.com/watch?v=KTe9OatvQas',
+            source_title: 'Dakota Johnson Monologue - SNL',
+            publisher: 'Saturday Night Live',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "SNL's own upload of the monologue, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Saturday Night Live); its description has Johnson \"joined by her friend Taylor Swift.\"",
           },
         ],
       },
@@ -1604,6 +1643,13 @@ export default {
         'Teased by a 12:12 a.m. countdown, revealed on Travis and Jason Kelce\'s New Heights: a briefcase with an orange "TS," a title, and an Oct. 3 date. The episode set a Guinness World Record with 1.3 million concurrent YouTube viewers — the most ever for a podcast.',
       sourceUrl: 'https://www.nbcnews.com/pop-culture/pop-culture-news/taylor-swift-sets-guinness-world-record-new-heights-podcast-appearance-rcna227245',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the episode itself, on New Heights' own
+      // channel (oEmbed-verified; already this era's 'new-heights-podcast-2025'
+      // video record and this moment's hero still).
+      video: {
+        youtubeId: 'M2lX9XESvDE',
+        title: 'Taylor Swift on Reclaiming Her Masters, Wrapping The Eras Tour, and The Life of a Showgirl | NHTV',
+      },
       moment: {
         context:
           'A countdown on her website expired at 12:12 a.m. ET on Aug. 12, 2025, revealing the teaser; the full episode aired the next evening. On it she pulled the blurred mint-green briefcase from behind the desk — mint green with an orange "TS" — revealed the 12-track list ending in a Sabrina Carpenter feature, and talked through the era\'s orange-glitter look. It was her first-ever podcast appearance, staged on her boyfriend\'s own show, and it doubled as the most unguarded long-form interview she had given in years: two hours of album talk, football talk, and the couple\'s dynamic on camera.\n\nThe internet did not hold. The livestream crashed under the load about an hour and 44 minutes in, with the concurrent count peaking at 1.3 million viewers — a figure Guinness World Records certified as the most concurrent views ever for a podcast on YouTube. Within 24 hours the episode had roughly 13 million YouTube views, per Variety\'s tally. The announcement\'s mechanics became the era\'s template: every detail, from the 12:12 a.m. timestamp to the reveal\'s staging on the Kelce brothers\' set, was read by fans as deliberate.\n\nThe two hours ranged well past the reveal. Its most-quoted stretch was the masters buyback: she teared up recounting that she had finally bought back her catalog from Shamrock Capital, a deal she said she led "heart-first," sending her mother Andrea and brother Austin to make the case because "these are my handwritten diary entries from my whole life." She also walked through wrapping the Eras Tour, how she and Travis started dating, and homemaker life down to baking sourdough. On the number 12 she was firm the short tracklist was the whole album — "This is 12. There\'s not a 13th" — while the 12:12 timestamp fed a fan numerology her team never formally confirmed. The appearance moved the show itself: New Heights, on a $100M-plus Wondery deal, saw its female viewership jump more than 600% on Spotify and drew over 500 million cross-platform video views within days.\n\nThe details fans dissected fill in the mechanics. The Aug. 12 teaser did more than tease a briefcase — it already named the album, The Life of a Showgirl, over a blurred cover. The full episode, titled "Taylor Swift on Reclaiming Her Masters, Wrapping The Eras Tour, and The Life of a Showgirl," ran about two hours four minutes; past the crashed livestream, the complete cut lives on the New Heights YouTube channel and its Wondery/Amazon audio feeds, and it topped both Spotify\'s and Apple\'s podcast charts that week, unseating The Joe Rogan Experience. Two things the episode did not actually contain: the masters deal it recounted had been announced months earlier — May 30, 2025, in a handwritten letter on her site, the price never disclosed but reported around $360 million — and the story behind the Sabrina Carpenter title-track duet ("she\'s one of my favorite artists… she was like, \'I\'m dead, yes\'") surfaced only later, at the October release-party film.',
@@ -2092,14 +2138,14 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/61/Sabrina_Carpenter_-_O2_Arena_2025_-_086_%28cropped_2%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Sabrina_Carpenter_-_O2_Arena_2025_-_086_%28cropped_2%29.jpg/500px-Sabrina_Carpenter_-_O2_Arena_2025_-_086_%28cropped_2%29.jpg',
             focalPoint: '60% 20%',
             credit: 'Raph_PH, Wikimedia Commons (CC BY 2.0)',
             caption: 'Sabrina Carpenter, the album\'s single feature, on the closing title track.',
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/31/Max_Martin.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Max_Martin.jpg/500px-Max_Martin.jpg',
             focalPoint: '32% 22%',
             credit: 'Martina Huber / Regeringskansliet (CC BY 2.0)',
             caption: 'Max Martin, whose reunion with Taylor on this record was her first with him since 1989 and reputation.',
@@ -2436,16 +2482,10 @@ export default {
             reliability_score: 4,
           },
         ],
+        // Distinct-image pass (2026-12-02): order swapped. The poster already
+        // leads the release-party card two days earlier, so this card leads
+        // with the THR promo still, which no other card carries.
         photos: [
-          {
-            url: 'https://upload.wikimedia.org/wikipedia/en/2/26/Taylor_Swift_The_Official_Release_Party_of_a_Showgirl_poster.png',
-            credit: 'Official theatrical release poster / AMC Theatres Distribution, via Wikipedia',
-            caption:
-              'The poster for the event that topped the weekend box office — an album release party billed, sold, and reported like a feature film.',
-            kind: 'archival',
-            // Focal point set 2026-07-18 by viewing: face upper-middle-left.
-            focalPoint: '46% 32%',
-          },
           // Added 2026-07-18 (photo-enrichment run 2, #762): the album-era
           // promo still The Hollywood Reporter ran with its box-office story,
           // hosted on THR's own CDN. Verified HTTP 200 + image/jpeg, downloaded
@@ -2459,6 +2499,15 @@ export default {
               'The album-era promo image that ran with the box-office coverage: the showgirl in her dressing room, feathers and all.',
             kind: 'archival',
             focalPoint: '53% 22%',
+          },
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/en/2/26/Taylor_Swift_The_Official_Release_Party_of_a_Showgirl_poster.png',
+            credit: 'Official theatrical release poster / AMC Theatres Distribution, via Wikipedia',
+            caption:
+              'The poster for the event that topped the weekend box office — an album release party billed, sold, and reported like a feature film.',
+            kind: 'archival',
+            // Focal point set 2026-07-18 by viewing: face upper-middle-left.
+            focalPoint: '46% 32%',
           },
         ],
       },
@@ -2612,7 +2661,21 @@ export default {
             reliability_score: 4,
           },
         ],
+        // Distinct-image pass (2026-12-02): the album cover leads the release-
+        // day card and led two more. The Billboard press image below already
+        // leads another card, so the new lead is the image Variety ran atop
+        // its report of the 4-million week (cited above), credited there to
+        // "TAS Rights Management". Downloaded and viewed: Taylor seated at a
+        // green toy piano in a jewelled halter, from the album-era shoot.
         photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2025/10/Life-is-a-Song-1-e1759690401502.jpg?w=1000&h=563&crop=1',
+            credit: 'TAS Rights Management, via Variety',
+            caption:
+              'Taylor at a green toy piano in an album-era promo image — the picture Variety ran with its report of the record 4-million-unit debut week.',
+            kind: 'archival',
+            focalPoint: '26% 22%',
+          },
           {
             url: 'https://upload.wikimedia.org/wikipedia/en/f/f4/Taylor_Swift_%E2%80%93_The_Life_of_a_Showgirl_%28album_cover%29.png',
             credit: 'Album cover photographed by Mert Alas & Marcus Piggott / Republic Records, via Wikipedia',
@@ -2742,7 +2805,21 @@ export default {
         ],
         // Official MV thumbnail for the song that set the single-day song
         // record; id ko70cExuzZM verified against @TaylorSwift via oEmbed.
+        // Distinct-image pass (2026-12-02): the default thumbnail below is the
+        // poster the AMAs card plays and led two more cards. This card now
+        // leads with another frame of the same official video, maxres1 (id
+        // oEmbed-verified against @TaylorSwift this pass; 1280x720, downloaded
+        // and viewed: Taylor in a white bell-sleeved gown walking backstage
+        // beside a man in suspenders). Used nowhere else in the seed.
         photos: [
+          {
+            url: 'https://i.ytimg.com/vi/ko70cExuzZM/maxres1.jpg',
+            credit: 'Taylor Swift / Republic Records (official "The Fate of Ophelia" music video frame, YouTube)',
+            caption:
+              'Taylor in a white bell-sleeved gown backstage, a frame from the official "The Fate of Ophelia" video — the song that set Spotify\'s single-day streaming record on Oct. 3.',
+            kind: 'archival',
+            focalPoint: '50% 28%',
+          },
           {
             url: 'https://i.ytimg.com/vi/ko70cExuzZM/hqdefault.jpg',
             credit: 'Taylor Swift / Republic Records (official "The Fate of Ophelia" music video thumbnail, YouTube)',
@@ -3276,7 +3353,7 @@ export default {
             // Andrew Lloyd Webber himself — the collector making the comment.
             // Wikimedia Commons, CC BY-SA 2.0; downloaded and vision-confirmed
             // this session as a solo portrait of Webber (1256x1660 PNG).
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/b5/AndrewLloydWebber3_%28cropped%29.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/AndrewLloydWebber3_%28cropped%29.png/960px-AndrewLloydWebber3_%28cropped%29.png',
             focalPoint: '48% 32%',
             credit: 'Tracey Nolan (CC BY-SA 2.0, via Wikimedia Commons)',
             caption:
@@ -3348,6 +3425,12 @@ export default {
         'She approached George Michael\'s estate before release to clear the interpolation; hearing the track, they said they "had no hesitation" and believed "George would have felt the same." Her version recasts the title as music-industry patronage — the protégé outgrowing the patron.',
       sourceUrl: 'https://www.rollingstone.com/music/music-news/george-michael-taylor-swift-father-figure-song-1235439835/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the song's official lyric video, from her
+      // own channel (oEmbed-verified). Its frame is already the hero still.
+      video: {
+        youtubeId: '98SmlWOKuME',
+        title: 'Taylor Swift - Father Figure (Lyric Video)',
+      },
       moment: {
         context:
           'Michael\'s original gets a formal songwriting credit on the track — George Michael is listed as a writer alongside Taylor, Max Martin, and Shellback, since the song lifts the melody and the "I\'ll be your father figure" line directly. The estate\'s public statement framed it as an "association between two great artists," one of the warmest legacy-artist endorsements any of her interpolations has drawn, and pointedly noted they were approached before release rather than after.\n\nSwift\'s version flips the phrase from seduction to power: she has described the song as a mentor-and-protégé story told from the mentor\'s side, saying she drew on Succession\'s Logan Roy for the voice — though she added that she has lived the protégé\'s side of it. Critics heard the autobiography immediately, reading lines about finding someone young and profiting from their success as her Big Machine signing and the masters dispute retold from behind the boss\'s desk. Pitchfork singled it out as the album\'s most direct appraisal of her own power. She placed the reference-point herself, telling Jimmy Fallon (Oct. 6, 2025) she\'d drawn the mentor\'s voice from Succession\'s Logan Roy.\n\nMechanically it is an interpolation, not a sample: the hook and melody were re-recorded rather than lifted from Michael\'s master, so only his songwriting rights — not the recording, which Sony controls — had to be cleared, and the estate collects as a credited co-writer rather than through the label. The liner-note credits bear out the rebuilt-not-sampled reading: beyond producers Taylor, Max Martin and Shellback, the arrangement was reassembled by Max Martin\'s Stockholm circle — Mattias Bylund on orchestra arrangements and Hammond organ over a live string section (violinist Erik Arvinder, cellist David Bukovinsky among others), with Shellback playing bass, drums, guitar and Omnichord — recorded at the MXM and Shellback studios, mixed by Serban Ghenea and mastered by Randy Merrill. Never worked to radio as its own single, it still debuted at No. 4 on both the Hot 100 and the Global 200 and reached the top five in Australia, Canada, Germany, Sweden and Greece, going Platinum in Australia and Canada and later certified Silver in the UK and Gold in New Zealand.\n\nMichael\'s publishing is administered by Warner Chappell Music, but the clearance itself came from the estate — George Michael Entertainment, the company David Austin has run since Michael\'s 2016 death — and the interpolation added no living co-writer, crediting Michael alone alongside Taylor, Martin and Shellback. The statement read partly as generosity because the estate is otherwise fiercely protective of the catalog: in 2022 it had Tory Lanez\'s unauthorized "Careless Whisper" sample pulled from streaming after formally declining permission the year before, and moved on other uncleared samples too. The "no hesitation" message itself was posted on the estate\'s Instagram and signed "George Michael Entertainment," not attributed to any one person by name. Past the debut the song drew only a lyric video and a visualizer — no standalone narrative clip, no dedicated single push, no live performance to date — and no further public word from Austin or the estate reacting to the finished record has surfaced.',
@@ -3463,6 +3546,12 @@ export default {
         'The album\'s track five — the slot fans expect to hurt — names "eldest daughter syndrome," the firstborn\'s job of holding everything together. But unlike every track five before it, this one resolves into reassurance instead of grief.',
       sourceUrl: 'https://time.com/7322849/taylor-swift-eldest-daughter-the-life-of-a-showgirl-track-5/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the song's official lyric video, from her
+      // own channel (oEmbed-verified). Its frame is already the hero still.
+      video: {
+        youtubeId: 'HwQnW_ZRKhc',
+        title: 'Taylor Swift - Eldest Daughter (Lyric Video)',
+      },
       moment: {
         context:
           'At 4:06 it\'s the longest song on the album — a minor-key piano ballad in a tracklist otherwise built on Max Martin bounce. The lyric plays directly on "eldest daughter syndrome": the firstborn who calls herself the "first lamb to the slaughter," dressed up as a wolf so nobody worries. Taylor\'s own track commentary framed it as a song about the gap between the public self and the private one — "the life you show to others... and the \'you\' that only those closest know."\n\nIt plays as a deliberate turn in the track-five tradition she once described discovering by accident — the vulnerable song instinctively sequenced fifth, a slot fans treat as canon and Taylor has admitted has become a "pressurized decision" (Time made the same read). It keeps the confessional register of its predecessors while, for the first time in the tradition\'s history, landing on being taken care of rather than being wrecked: the eldest daughter gets to put the wolf costume down — the grief lineage the page threads back to "So Long, London."\n\nFor all that it stands apart on the record, its credits don\'t: like the rest of the album it\'s a Taylor / Max Martin / Shellback three-way co-write and production, the lone minor-key piano ballad on an otherwise up-tempo Max Martin set rather than a solo departure. Spotify\'s published runtimes confirm the 4:06 length is the longest of the twelve tracks (the Sabrina Carpenter–featuring title track is next at 4:01). On the Hot 100 dated Oct. 18, 2025 it both debuted and peaked at No. 9 — its slot inside the album\'s record top-12 sweep — and had slipped to No. 29 by its fourth week. No official music video was made: only the lyric/visualizer clip lives on Taylor\'s channel, and with the Eras Tour already closed in Vancouver in December 2024, she has not performed it live.\n\nCritics split sharply on it. Maya Georgi\'s Rolling Stone review praised its "brutal admissions" and RTÉ\'s Sarah McIntyre called it "gorgeously vulnerable," while a cluster of reviewers made it the album\'s low point over its internet-slang lyrics — News.com.au\'s Nick Bond found lines "cringeworthy," Paste\'s Casey Epstein-Gross wrote it "collapses into secondhand embarrassment," and The A.V. Club\'s Mary Kate Carr and The New Yorker each singled it out among the weakest tracks. Several tied it to Taylor\'s earlier perseverance-and-perfectionism songs, "The Archer" and "mirrorball."',
@@ -3559,6 +3648,12 @@ export default {
         'The album\'s only feature closes it: Sabrina Carpenter — who opened the Eras Tour\'s first leg before her own breakout — duets on "The Life of a Showgirl," a showgirl passing hard-won stage wisdom to the next one up.',
       sourceUrl: 'https://en.wikipedia.org/wiki/The_Life_of_a_Showgirl',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the song's official lyric video, from her
+      // own channel (oEmbed-verified). Its frame is already the hero still.
+      video: {
+        youtubeId: 'OU6362Nggg0',
+        title: 'Taylor Swift - The Life of a Showgirl (Feat. Sabrina Carpenter) (Lyric Video)',
+      },
       moment: {
         context:
           'The song tells the story of a veteran performer named Kitty and the young singer studying her, and the casting does the subtext: Carpenter went from Eras Tour opener in 2023-24 to arena headliner in her own right by the time the album dropped. It was the pairing fans most wanted from the tracklist reveal on New Heights, and the reason the feature stayed the announcement\'s biggest talking point through release week.\n\nThe track doubles as the album\'s mission statement — the "life of a showgirl" the title promises turns out to be Kitty\'s hard-won stage wisdom, handed down the way the real Taylor-Carpenter relationship played out in stadium wings for two years. The lyric sheet closes on a scripted curtain-call exchange between the two of them — Taylor\'s "Give it up for the band / And the dancers / And of course, Sabrina," answered by Carpenter\'s "I love you, Taylor!" — laid over real crowd noise recorded at the final Eras Tour show in Vancouver, folding the tour\'s actual sound into the album\'s closing minutes. Ending the record on a duet with her own former opener made the succession theme explicit: the album about being a showgirl closes by introducing the next one.\n\nOn the Hot 100 dated Oct. 18, 2025 the title track debuted and peaked at No. 8 inside the album\'s record top-12 sweep, credited to Taylor with Max Martin and Shellback — Carpenter a featured vocalist, not a co-writer. Taylor confirmed the closing crowd roar is real: her Amazon Music intro says it "transports me back" to standing onstage for the last time on the Eras Tour (the Vancouver/BC Place date is tour record, not something she names in the audio). Rolling Stone heard the succession theme plainly, calling it Taylor "passing the torch to the next generation of showgirls as she takes a bow" and noting Carpenter "takes a full verse and even harmonizes with her idol" on the sped-up, showtune-y bridge; Variety set it beside "Clara Bow" as a "narrative tale of weathered entertainers passing down homespun and hard-fought wisdom," "an outlier, but an anthemic one to go out on." (Pitchfork and The Guardian reviewed the album without singling the closer out.) "Kitty," the veteran who "made her money being pretty and witty," reads as an invented persona — no source ties the name to a specific real showgirl or film — and Taylor framed the song as a warning that fame is "not all flowers and magic." Carpenter, the album\'s only feature, expanded on it in a December Variety cover story: hearing their voices together was something "ten-year-old me... could not believe," and though she\'d never have asked — "I would have never been like, \'Hey, bestie, put me on a song\'" — Taylor was "so gracious to think of me." As of this writing the two had not performed the duet live together, though Carpenter had opened the Eras Tour\'s 2023–24 legs before her own headline breakout. Closing on a guest duet isn\'t new (evermore ended on its Bon Iver title track), but doing it with a former tour opener is.',
@@ -3711,7 +3806,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Taylor has not confirmed the song\'s subject — the Travis Kelce reading (opal as his October birthstone, the synthetic stone as self-made joy) is fan and critic interpretation, labeled as such — but she has described what it\'s about: forgiving yourself when life "didn\'t pan out the way you wanted it to," and giving yourself permission not to marry the first person you ever dated — a framing she gave in release-week interviews in October 2025. Kelce had already named it his favorite on the album on the couple\'s New Heights podcast back on Aug. 27, 2025 ("I think \'Opalite\' might be my favorite ... every time it comes on, I always catch myself [vibing]"), two weeks after Taylor announced the album on that same show. Musically it\'s the record\'s sunniest stretch — a disco-inflected Max Martin/Shellback production critics kept comparing to ABBA and Fleetwood Mac; Taylor wrote and produced it with the pair, with recording and engineering by Lasse Mårtén, the mix by Serban Ghenea and the master by Randy Merrill.\n\nIt had debuted at No. 2 behind "The Fate of Ophelia" in October; the formal single push — a four-track dance-remix package (Chris Lake\'s house rework plus BUNT., Skream and Ely Oaks) issued as digital and limited CD singles across Feb. 17–23, 2026, alongside an acoustic "Opalite (Life Is a Song)" CD single on Feb. 16 — landed in mid-February 2026; Chris Lake said Taylor and Kelce, who had been "listening to my music loads together," personally asked him to remix it, a rework he built over two weeks in Ableton. (The package kept a life past the chart run: on Oct. 15, 2026, Taylor\'s official YouTube channel posted a visualizer for the BUNT. remix.) On the chart dated Feb. 28, 2026 — its 20th chart week — it leapt from No. 8 to No. 1, replacing Bad Bunny\'s "DTMF." Slate\'s chart analysis of the February 2026 ascent noted the unusual shape of it: a second Hot 100 No. 1 from the same 12-track album, arriving months after release and months after its album-mate "The Fate of Ophelia" had wrapped its own 10-week run at the top.\n\nThe topping week was engineered, not streamed. Slate\'s Chris Molanphy showed the leap was almost all sales: across its versions "Opalite" sold 168,000 copies that week — 144,000 physical, 24,000 digital — while ranking only 17th in streaming and third on Radio Songs. Taylor had planned the retail push all along (7-inch vinyl, dance remixes on CD, a 69-cent acoustic B-side) but held the shipment until the week after Bad Bunny\'s Super Bowl halftime show had boxed her out — because physical singles count toward the Hot 100 the week they ship, not when fans order them, per Billboard\'s methodology. Molanphy\'s answer to his own "is it a real hit?" was yes — but a chart-scientist\'s hit, built from collectibles more than streams. It was Taylor\'s 14th career No. 1, tying Rihanna behind only the Beatles (20) and Mariah Carey (19).\n\nThe feat is rare even within her own catalog: sending two different songs to No. 1 off a single album is something she had done only once before, with 1989 in 2014-15, making The Life of a Showgirl just the second Taylor Swift album to place multiple tracks atop the Hot 100. And "Opalite" did get its own official music video — it premiered Feb. 6, 2026 on Apple Music before reaching YouTube two days later, a 1990s-infomercial comedy in which Taylor plays a lonesome cat lady "dating a rock" until Opalite arrives as "the revolutionary fix for your problems," with cameos from Domhnall Gleeson, Lewis Capaldi, Cillian Murphy, Greta Lee, Jodie Turner-Smith and Graham Norton (as a rival "Nope-alite" salesman). Its release sat inside the mid-February single push that carried the song to the top.',
+          'Taylor has not confirmed the song\'s subject — the Travis Kelce reading (opal as his October birthstone, the synthetic stone as self-made joy) is fan and critic interpretation, labeled as such — but she has described what it\'s about: forgiving yourself when life "didn\'t pan out the way you wanted it to," and giving yourself permission not to marry the first person you ever dated — a framing she gave in release-week interviews in October 2025. Kelce had already named it his favorite on the album on the couple\'s New Heights podcast back on Aug. 27, 2025 ("I think \'Opalite\' might be my favorite ... every time it comes on, I always catch myself [vibing]"), two weeks after Taylor announced the album on that same show. Musically it\'s the record\'s sunniest stretch — a disco-inflected Max Martin/Shellback production critics kept comparing to ABBA and Fleetwood Mac; Taylor wrote and produced it with the pair, with recording and engineering by Lasse Mårtén, the mix by Serban Ghenea and the master by Randy Merrill.\n\nIt had debuted at No. 2 behind "The Fate of Ophelia" in October; the formal single push — a four-track dance-remix package (Chris Lake\'s house rework plus BUNT., Skream and Ely Oaks) issued as digital and limited CD singles across Feb. 17–23, 2026, alongside an acoustic "Opalite (Life Is a Song)" CD single on Feb. 16 — landed in mid-February 2026; Chris Lake said Taylor and Kelce, who had been "listening to my music loads together," personally asked him to remix it, a rework he built over two weeks in Ableton. (Taylor\'s official YouTube channel posted a visualizer for the BUNT. remix on Feb. 23, 2026, the last day of that run.) On the chart dated Feb. 28, 2026 — its 20th chart week — it leapt from No. 8 to No. 1, replacing Bad Bunny\'s "DTMF." Slate\'s chart analysis of the February 2026 ascent noted the unusual shape of it: a second Hot 100 No. 1 from the same 12-track album, arriving months after release and months after its album-mate "The Fate of Ophelia" had wrapped its own 10-week run at the top.\n\nThe topping week was engineered, not streamed. Slate\'s Chris Molanphy showed the leap was almost all sales: across its versions "Opalite" sold 168,000 copies that week — 144,000 physical, 24,000 digital — while ranking only 17th in streaming and third on Radio Songs. Taylor had planned the retail push all along (7-inch vinyl, dance remixes on CD, a 69-cent acoustic B-side) but held the shipment until the week after Bad Bunny\'s Super Bowl halftime show had boxed her out — because physical singles count toward the Hot 100 the week they ship, not when fans order them, per Billboard\'s methodology. Molanphy\'s answer to his own "is it a real hit?" was yes — but a chart-scientist\'s hit, built from collectibles more than streams. It was Taylor\'s 14th career No. 1, tying Rihanna behind only the Beatles (20) and Mariah Carey (19).\n\nThe feat is rare even within her own catalog: sending two different songs to No. 1 off a single album is something she had done only once before, with 1989 in 2014-15, making The Life of a Showgirl just the second Taylor Swift album to place multiple tracks atop the Hot 100. And "Opalite" did get its own official music video — it premiered Feb. 6, 2026 on Apple Music before reaching YouTube two days later, a 1990s-infomercial comedy in which Taylor plays a lonesome cat lady "dating a rock" until Opalite arrives as "the revolutionary fix for your problems," with cameos from Domhnall Gleeson, Lewis Capaldi, Cillian Murphy, Greta Lee, Jodie Turner-Smith and Graham Norton (as a rival "Nope-alite" salesman). Its release sat inside the mid-February single push that carried the song to the top.',
         sources: [
           {
             outlet: 'Slate',
@@ -3789,7 +3884,7 @@ export default {
             accessed_at: '2026-10-15',
             reliability_score: 5,
             notes:
-              'Official visualizer for the BUNT. remix, posted Oct. 15, 2026. Verified via YouTube oEmbed (HTTP 200, title "Taylor Swift - Opalite (BUNT. Remix) (Visualizer)", author_name "Taylor Swift", author_url youtube.com/@TaylorSwift). A visualizer does not fit the videos kind enum, so it is a moment source rather than a videos row.',
+              'Official visualizer for the BUNT. remix, posted Feb. 23, 2026 (the watch page\'s upload timestamp, read 2026-12-02; this note first gave Oct. 15, the day it was logged). Verified via YouTube oEmbed (HTTP 200, title "Taylor Swift - Opalite (BUNT. Remix) (Visualizer)", author_name "Taylor Swift", author_url youtube.com/@TaylorSwift). A visualizer does not fit the videos kind enum, so it is a moment source rather than a videos row.',
           },
           {
             // Chris Lake on being asked by Swift and Kelce to remix "Opalite"
@@ -3866,6 +3961,12 @@ export default {
         'A song about the high-school kiss she never risked — with a devastating final verse at a funeral. Fans traced it to her classmate Jeff Lang, who died in 2010; his mother told The Tennessean she wished she could thank Taylor for "keeping his name alive."',
       sourceUrl: 'https://en.wikipedia.org/wiki/Ruin_the_Friendship',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the song's official lyric video, from her
+      // own channel (oEmbed-verified). Its frame is already the hero still.
+      video: {
+        youtubeId: 'WQCPl5rTMDQ',
+        title: 'Taylor Swift - Ruin The Friendship (Lyric Video)',
+      },
       moment: {
         context:
           'Taylor has not named the song\'s subject — the Lang connection is fan interpretation, labeled as such, but it rests on public record: she sang at a close friend\'s funeral in 2010 and thanked "Jeff Lang" from the BMI Country Awards stage that year, saying she used to play him her songs first. Fans lined those facts up with the song\'s Hendersonville high-school setting and its final verse — the narrator getting the news of his death and singing at his grave, regretting she never kissed him and admitting "we\'ll never know why" — within hours of release.\n\nWhat elevated the theory beyond lyric forensics was the family\'s response. Lang\'s mother told The Tennessean she wished she could thank Taylor for "keeping his name alive," effectively blessing the reading without Taylor ever confirming it. The lyric\'s advice — ruin the friendship, kiss your friend while you can — lands as the album\'s quietest gut-punch, a country-storytelling move (the twist verse, the moral) smuggled onto her glossiest pop record.\n\nThe song was written and produced by Taylor with Max Martin and Shellback — Showgirl was the first album the three made with no outside collaborators, cut at Shellback\'s Stockholm studio on days off from the Eras Tour\'s European leg, as Taylor recounted on the New Heights podcast in August 2025. For all its hush it was one of the album\'s bigger hits: it debuted and peaked at No. 11 on the Hot 100 — part of Showgirl\'s unprecedented sweep of the chart\'s entire top 12 — hit No. 12 on the Global 200, and went top-20 in Australia, Canada, New Zealand and Sweden.\n\nCritics singled it out as the best song on the album — Billboard\'s Jason Lipshutz\'s pick, hearing a track that "bridges Swift\'s past and present as a songwriter" and calling it "a summation of her strengths." Taylor herself, at the theatrical release party, framed it plainly as a high-school regret — "It would\'ve been fine to take chances I didn\'t take. I was so disciplined in high school. It\'s very wistful and very nostalgic" — while pointedly not naming anyone, leaving the Lang reading to the fans.\n\nShe later cut a stripped "Ruin the Friendship (My Advice Version)" with new vocals, one of eight acoustic recordings sold as bonus tracks on limited-edition Showgirl CDs. The track has only an official lyric video, not a cinematic one, and — with no tour since the Eras Tour closed in December 2024 — it had not been documented performed live as of mid-2026.',
@@ -4013,6 +4114,12 @@ export default {
         'Her own track intro: it\'s about "realizing that someone else has kind of had a one-sided adversarial relationship with you" — living "in their head rent free." Critics near-unanimously read it as an answer to Charli XCX\'s "Sympathy is a knife."',
       sourceUrl: 'https://en.wikipedia.org/wiki/Actually_Romantic',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the song's official lyric video, from her
+      // own channel (oEmbed-verified). Its frame is already the hero still.
+      video: {
+        youtubeId: 'FnEg1RgmqO4',
+        title: 'Taylor Swift - Actually Romantic (Lyric Video)',
+      },
       moment: {
         context:
           'Track 7 of the album\'s twelve and, at 2:43, one of its briskest, "Actually Romantic" is a Taylor / Max Martin / Shellback co-write from the three-person core team that made the whole record — bright, up-tempo pop carrying a barbed lyric, a contrast reviewers kept noting (Pitchfork heard "diet indie rock," the New York Times praised its "cascading verses"). When the album swept the entire top 12 of the Billboard Hot 100 in its debut week, "Actually Romantic" entered at No. 7 — which is also its peak.\n\nSwift never names Charli — the reading is critic and fan interpretation, labeled as such, built from the "Boring Barbie" opening line and the two artists\' overlapping 1975 chapters. Her own framing, in the album\'s track-by-track commentary on Amazon Music, is studiously subject-free: someone has been carrying on a "one-sided adversarial relationship" she didn\'t know about, and the song reframes that obsession as flattery — hate as a form of attention, attention as a form of love. At the theatrical release party she called it "sort of a love letter to someone who hates you," and still didn\'t confirm a subject.\n\nWhat critics point to is a documented professional arc. Charli XCX opened Taylor\'s 2018 Reputation Stadium Tour; a year later she told Pitchfork the billing "kind of felt like I was getting up on stage and waving to 5-year-olds." On Brat (2024) came "Sympathy Is a Knife," which Charli said was "about me and my feelings and my anxiety" — declining, when asked, to say whether Taylor was in it ("People are gonna think what they want to think"). Taylor, for her part, had publicly praised Charli\'s writing in a 2024 profile and was filmed cheering her 2025 Grammys set. "Actually Romantic" — its title read as a nod to Brat\'s "Everything Is Romantic," its sharpest line "wrote me a song saying it makes you sick to see my face" — is the entry critics treat as her reply.\n\nIt became the album\'s most-argued-about track. Variety published a full timeline of the perceived Taylor-Charli history, from tour-opener days through "Sympathy Is a Knife," treating the song as the latest entry in a documented arc; Rolling Stone ran a commentary questioning whether the biggest pop star on earth punching laterally at a fellow artist was a good look at all, and Pitchfork, the Guardian and Slate panned the concept while the Times singled out its vocal as the album\'s most inspired. Charli, asked directly in an October 2025 Vanity Fair cover, declined to comment — a non-answer that, like the deniable target itself, kept the track in the discourse long after release week. As of mid-2026 Taylor has not performed it live or added to the record since.',
@@ -6570,7 +6677,7 @@ export default {
         // not @taylorswift's, so it fails the embed-verification bar.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/ae/Rob_Gronkowski_after_winning_Super_Bowl_LIII%2C_February_2019.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Rob_Gronkowski_after_winning_Super_Bowl_LIII%2C_February_2019.png/500px-Rob_Gronkowski_after_winning_Super_Bowl_LIII%2C_February_2019.png',
             focalPoint: '48% 22%',
             credit: 'FOX Sports broadcast capture, via Wikimedia Commons (CC BY 3.0)',
             caption:
@@ -6579,7 +6686,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25): a second, distinct Gronkowski photo.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/2024_Boston_Marathon_Grand_Marshall_Rob_Gronkowski_at_the_starting_line_GLNbbLdWYAAXJW4.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/2024_Boston_Marathon_Grand_Marshall_Rob_Gronkowski_at_the_starting_line_GLNbbLdWYAAXJW4.jpg/960px-2024_Boston_Marathon_Grand_Marshall_Rob_Gronkowski_at_the_starting_line_GLNbbLdWYAAXJW4.jpg',
             // Photo pass #762 (2026-08-25): downloaded and vision-confirmed —
             // Gronkowski is left-of-center in the crowd, upper-third of frame.
             focalPoint: '46% 32%',
@@ -7026,7 +7133,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/60/JasonKelce.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/JasonKelce.jpg/500px-JasonKelce.jpg',
             focalPoint: '50% 26%',
             credit: 'All-Pro Reels / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'Jason Kelce, Travis\'s brother and New Heights co-host, in his Eagles playing days. He described his family\'s fan base flipping "from large fat men to little girls" once Travis and Taylor started dating.',
@@ -7034,7 +7141,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25): a second, distinct Jason Kelce photo.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/34/Jason_Kelce_2023.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Jason_Kelce_2023.png/500px-Jason_Kelce_2023.png',
             focalPoint: '54% 57%',
             credit: 'Wikimedia Commons / CNC33 (CC0)',
             caption: 'Jason Kelce of the Philadelphia Eagles on the sideline, 2023.',
@@ -7225,7 +7332,7 @@ export default {
         // stands unchanged; add a real `primary` if/when one is published.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Elizabeth_Taylor_in_Father_of_the_Bride_trailer.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Elizabeth_Taylor_in_Father_of_the_Bride_trailer.JPG/250px-Elizabeth_Taylor_in_Father_of_the_Bride_trailer.JPG',
             credit: 'MGM trailer still, public domain (published without copyright notice) via Wikimedia Commons',
             caption:
               "For reference — no official photo of Taylor Swift's gown has been released. This is Elizabeth Taylor in the Helen Rose bridal look from Father of the Bride (1950); Rose also designed the real gown Elizabeth Taylor wore to marry Conrad Hilton that May, the dress the Dior design reportedly references.",
@@ -7479,7 +7586,7 @@ export default {
         // photocall (the "Berlinale" backdrop is visible).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/72/Greta_Lee%2C_Berlinale_2023_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Greta_Lee%2C_Berlinale_2023_%28cropped%29.jpg/500px-Greta_Lee%2C_Berlinale_2023_%28cropped%29.jpg',
             focalPoint: '50% 34%',
             credit: 'Elena Ternovaja, CC BY-SA 3.0, via Wikimedia Commons',
             caption:
@@ -9040,7 +9147,7 @@ export default {
             focalPoint: '53% 32%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/82/Taylor_Swift_-_The_Life_of_a_Showgirl_Logo.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Taylor_Swift_-_The_Life_of_a_Showgirl_Logo.png/960px-Taylor_Swift_-_The_Life_of_a_Showgirl_Logo.png',
             credit: 'TAS Rights Management / Republic Records, public domain (textual logo), via Wikimedia Commons',
             caption:
               'The era\'s orange-glitter wordmark — on top of the Billboard 200 for every week of it through the holidays.',
@@ -9212,15 +9319,10 @@ export default {
             reliability_score: 5,
           },
         ],
+        // Distinct-image pass (2026-12-02): order swapped. The album cover
+        // leads the release-day card, so this card leads with Billboard's
+        // year-end artwork, which no other card carries.
         photos: [
-          {
-            url: 'https://upload.wikimedia.org/wikipedia/en/f/f4/Taylor_Swift_%E2%80%93_The_Life_of_a_Showgirl_%28album_cover%29.png',
-            credit: 'Album cover photographed by Mert Alas & Marcus Piggott / Republic Records, via Wikipedia',
-            caption:
-              'Luminate\'s most-consumed album of 2025 in the US — on 13 weeks of availability.',
-            kind: 'archival',
-            focalPoint: '45% 25%',
-          },
           // Photo pass #762 run 4 (2026-07-18): Billboard's 2025 Year-End
           // Charts hero — the branded artwork for the ranking this moment is
           // about. curl-verified 200 image/jpeg (942x628), vision-confirmed.
@@ -9230,6 +9332,14 @@ export default {
             caption: 'Billboard\'s 2025 Year-End Charts artwork — Showgirl topped the year-end Billboard 200 on the same math.',
             kind: 'archival',
             focalPoint: '58% 20%',
+          },
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/en/f/f4/Taylor_Swift_%E2%80%93_The_Life_of_a_Showgirl_%28album_cover%29.png',
+            credit: 'Album cover photographed by Mert Alas & Marcus Piggott / Republic Records, via Wikipedia',
+            caption:
+              'Luminate\'s most-consumed album of 2025 in the US — on 13 weeks of availability.',
+            kind: 'archival',
+            focalPoint: '45% 25%',
           },
         ],
       },
@@ -9357,7 +9467,7 @@ export default {
             focalPoint: '52% 40%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/b5/Cat_on_a_Hot_Tin_Roof4.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Cat_on_a_Hot_Tin_Roof4.jpg/500px-Cat_on_a_Hot_Tin_Roof4.jpg',
             credit: 'MGM trailer screenshot (1958), public domain, via Wikimedia Commons',
             caption:
               'Elizabeth Taylor with Paul Newman in the Cat on a Hot Tin Roof trailer, 1958 — one of the nine-plus films the video\'s supercut draws on.',
@@ -10492,16 +10602,10 @@ export default {
         // (from Toy Story 5)"); 1280x720 maxres curl-verified 200 image/jpeg,
         // downloaded and viewed (a Jessie frame — the video is cut from Toy
         // Story film clips, per the announcement coverage).
+        // Distinct-image pass (2026-12-02): the maxresdefault thumbnail led
+        // eight cards at once. This card now leads with its own maxres2 frame
+        // (used nowhere else); the shared thumbnail stays as the second photo.
         photos: [
-          {
-            url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
-            credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video thumbnail, YouTube)',
-            caption:
-              'The official video for "I Knew It, I Knew You," cut from Toy Story film clips with Jessie at its center.',
-            kind: 'primary',
-            // Jessie's face dead-center between the outstretched arms.
-            focalPoint: '48% 35%',
-          },
           // Photo pass 2026-08-06 (vault-run): reaches 2/2. A second, distinct
           // frame from the SAME official video (maxres2, unused elsewhere) —
           // curl 200 image/jpeg, 1280x720, downloaded and vision-confirmed: a
@@ -10512,8 +10616,17 @@ export default {
             focalPoint: '34% 40%',
             credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video frame, YouTube)',
             caption:
-              'A quieter beat from the same video: Jessie, the cowgirl whose story the song tells, downcast beside Woody.',
+              'A quiet beat from the official "I Knew It, I Knew You" video: Jessie, the cowgirl whose story the song tells, downcast beside Woody.',
+            kind: 'primary',
+          },
+          {
+            url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
+            credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video thumbnail, YouTube)',
+            caption:
+              'The official video for "I Knew It, I Knew You," cut from Toy Story film clips with Jessie at its center.',
             kind: 'archival',
+            // Jessie's face dead-center between the outstretched arms.
+            focalPoint: '48% 35%',
           },
         ],
         // Rumor Desk 2026-07-20: the moment above holds the confirmed line
@@ -10672,7 +10785,23 @@ export default {
         // Photo pass (#762, 2026-08-07): added a second, distinct still from
         // Disney's own Toy Story 5 press page (Jessie peeking through a
         // doorway) — downloaded and vision-confirmed.
+        // Distinct-image pass (2026-12-02): the video thumbnail led eight
+        // cards. New lead is the image Variety ran atop this very story (the
+        // primary source above): a four-panel collage whose alt text reads
+        // "Ella Langley, Morgan Wallen, Taylor Swift and Stella Lefty
+        // billboard hot 100 chart number one", credited "Getty, Penske".
+        // Downloaded and viewed; Taylor is the third panel. The Disney press
+        // still below was tried first and rejected as a lead: it returns 200
+        // to curl but fails to load in a browser from the site's Referer.
         photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2026/08/MixCollage-03-Aug-2026-02-28-PM-4409.jpg?w=1000&h=563&crop=1',
+            focalPoint: '62% 28%',
+            credit: 'Getty Images / Penske Media, via Variety',
+            caption:
+              'Ella Langley, Morgan Wallen, Taylor Swift and Stella Lefty, the four acts behind the first all-country Hot 100 top five, in the collage Variety ran with the news.',
+            kind: 'archival',
+          },
           {
             url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
             focalPoint: '48% 33%',
@@ -11194,6 +11323,14 @@ export default {
       sourceUrl:
         'https://www.justjared.com/2026/08/21/all-about-taylor-swifts-secret-show-in-l-a-this-week-who-was-invited-to-attend/',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: her own channel's upload of the night's
+      // performance, the three-song mashup the context describes
+      // (oEmbed-verified; already this era's
+      // 'icon-sessions-grammy-museum-medley' video record).
+      video: {
+        youtubeId: '_9jaJtmraXA',
+        title: 'Taylor Swift Performance - The Icon Sessions at the Grammy Museum',
+      },
       significance: 'notable',
       // Cross-link (Vault Run 2026-08-24, crosslink-opportunity): the 2026
       // songwriting-craft cluster — this Recording Academy Songwriters &
@@ -11268,6 +11405,12 @@ export default {
           {
             outlet: 'YouTube — Good Morning America',
             url: 'https://www.youtube.com/watch?v=MIl_HilQz8M',
+          },
+          // Her own channel's upload of the performance, the moment's `video`
+          // (oEmbed-verified 2026-12-02, author Taylor Swift).
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=_9jaJtmraXA',
           },
           // Songwriting anecdote — the ballad→dubstep origin of "I Knew You
           // Were Trouble" and the country-roots remarks, from the conversation
@@ -12693,7 +12836,7 @@ export default {
         'Charles Barkley said on the record that he was invited to Taylor and Travis\'s July 3 wedding and politely declined — "I don\'t go to weddings or funerals" — while insisting he loves the Kelces and meant no slight to "the bride\'s special day."',
       sourceUrl:
         'https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/charles-barkley-declined-invitation-to-attend-travis-kelce-taylor-swift-wedding',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Charles_Barkley_in_2026.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Charles_Barkley_in_2026.jpg/960px-Charles_Barkley_in_2026.jpg',
       moment: {
         context:
           'Among the roughly 1,000 names attached to the July 3 wedding, one belonged to someone who wasn\'t there by choice: Charles Barkley. The Hall of Famer and longtime NBA analyst said on the record that he had been invited and had turned it down, politely. His reasons were pure Barkley — "I don\'t go to weddings or funerals," a preference for hanging out and playing golf over dressing up, and a wish to keep the focus where it belonged: "That\'s the bride\'s special day, let her enjoy herself."\n\nHe was careful about the affection behind the no. Barkley said he loves both Travis and Jason Kelce, has met Taylor once, and found the invitation itself "pretty special." The comments first surfaced around the wedding in early July and recirculated in an early-August digest window; either way they read as friendly color — the guest list seen from an empty seat, alongside the other invited names (Shania Twain, Ryan Seacrest, Robert Pattinson) who explained their absences on the record.',
@@ -12754,7 +12897,7 @@ export default {
         // downloaded and vision-confirmed.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Charles_Barkley_in_2026.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Charles_Barkley_in_2026.jpg/960px-Charles_Barkley_in_2026.jpg',
             focalPoint: '52% 28%',
             credit: 'U.S. Air Force (public domain), via Wikimedia Commons',
             caption: 'Charles Barkley, 2026.',
@@ -12788,7 +12931,7 @@ export default {
         'On her podcast "Not Gonna Lie," Kylie Kelce clarified why Jason Kelce cried at Travis and Taylor\'s July 3 wedding: not the vows, but watching his own daughters serve as flower girls. She called the night "touching" and "very loving."',
       sourceUrl:
         'https://www.today.com/popculture/news/kylie-kelce-reacts-jason-comments-crying-travis-taylor-wedding-rcna591280',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/60/JasonKelce.jpg',
+      thumbnailUrl: 'https://www.billboard.com/wp-content/uploads/2026/08/P1068KQV-e1786026515917.jpg?w=1024',
       moment: {
         context:
           'When word got out that Jason Kelce had cried at his younger brother\'s wedding — harder, he said, than he had at other family milestones — the easy reading was that watching Travis marry Taylor had undone him. On her podcast "Not Gonna Lie," Kylie Kelce set the record straight: the tears came from watching his own daughters serve as flower girls. "It was touching. It was very loving to see all of the things that were happening," she said, and admitted Jason wasn\'t the only adult in their family who cried that night — she was "guilty," too.\n\nIt is a small correction that reframes a viral moment. The emotion at the Madison Square Garden ceremony, in her telling, was as much about the Kelces\' own family as about the couple at the altar — a father watching his children in the middle of someone else\'s wedding.',
@@ -12837,20 +12980,24 @@ export default {
         // Kelce herself — the moment's actual source (her podcast comments) —
         // Billboard's own CDN (already allowlisted), curl 200 image/jpeg,
         // downloaded and vision-confirmed.
+        // Distinct-image pass (2026-12-02): the Jason Kelce portrait also leads
+        // the "new audience" card, so this card now leads with Kylie Kelce,
+        // whose account it is. Order swapped and thumbnailUrl repointed to her
+        // photo; nothing removed.
         photos: [
-          {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/60/JasonKelce.jpg',
-            focalPoint: '50% 24%',
-            credit: 'Joe Glorioso / All-Pro Reels, via Wikimedia Commons (CC BY-SA 2.0)',
-            caption: 'Jason Kelce.',
-            kind: 'archival',
-          },
           {
             url: 'https://www.billboard.com/wp-content/uploads/2026/08/P1068KQV-e1786026515917.jpg?w=1024',
             // Face upper third, slightly left of center.
             focalPoint: '46% 18%',
             credit: 'Getty Images, via Billboard',
             caption: 'Kylie Kelce — the source of the on-record correction that it was the flower girls, not the vows, that moved Jason to tears.',
+            kind: 'archival',
+          },
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/JasonKelce.jpg/500px-JasonKelce.jpg',
+            focalPoint: '50% 24%',
+            credit: 'Joe Glorioso / All-Pro Reels, via Wikimedia Commons (CC BY-SA 2.0)',
+            caption: 'Jason Kelce.',
             kind: 'archival',
           },
         ],
@@ -13110,7 +13257,7 @@ export default {
         // file. Curl-verified 200 image/jpeg, downloaded and vision-confirmed.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Jason_Sudeikis_2011_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Jason_Sudeikis_2011_%28cropped%29.jpg/500px-Jason_Sudeikis_2011_%28cropped%29.jpg',
             focalPoint: '48% 40%',
             credit: 'Eva Rinaldi, CC BY-SA 2.0, via Wikimedia Commons',
             caption:
@@ -13278,7 +13425,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25): a more recent, distinct Phil Collins photo.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/8f/Phil_Collins%2C_2025_for_%22Eras%22.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Phil_Collins%2C_2025_for_%22Eras%22.jpg/960px-Phil_Collins%2C_2025_for_%22Eras%22.jpg',
             focalPoint: '54% 20%',
             credit: 'Will Ireland, courtesy of Concord/Warner Music Group',
             caption: 'Phil Collins in a 2025/2026 press photo, contemporaneous with his BBC Radio 2 comments on Taylor Swift\'s "White Horse."',
@@ -13357,7 +13504,20 @@ export default {
         // frame (already in this file on the Emmy item), re-downloaded and
         // vision-confirmed this session: Taylor alone at the mic, left-of-centre.
         // Caption stays honest (a tour performance, not the gala).
+        // Distinct-image pass (2026-12-02): order swapped. The Lover-set frame
+        // leads the Emmy-nominations card, so this card leads with the photo
+        // Variety ran with this very story, which no other card carries. Now
+        // that it leads a feed card it is requested at Variety's own 1000px
+        // rendition: the bare URL is the 6000x4000, 3 MB original.
         photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2024/12/taylorguitar-GettyImages-2184874504.jpg?w=1000&h=667&crop=1',
+            focalPoint: '46% 20%',
+            credit: 'Emma McIntyre/TAS24/Getty Images for TAS Rights Management, via Variety',
+            caption:
+              "Taylor performing on the Eras Tour in Toronto in November 2024 — the photo Variety used to illustrate its report naming her the Nashville hall's youngest-ever inductee.",
+            kind: 'reference',
+          },
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg/1280px-Taylor_Swift_The_Eras_Tour_Lover_Set_%2853108817342%29.jpg',
             // Re-verified this session: full-length figure left-of-center, face/torso
@@ -13366,14 +13526,6 @@ export default {
             credit: 'Paolo V, CC BY 2.0, via Wikimedia Commons',
             caption:
               'Taylor performing on the Eras Tour — the writing behind that catalog is what the Nashville Songwriters Hall of Fame honored, naming her its youngest-ever inductee in August 2026.',
-            kind: 'reference',
-          },
-          {
-            url: 'https://variety.com/wp-content/uploads/2024/12/taylorguitar-GettyImages-2184874504.jpg',
-            focalPoint: '46% 20%',
-            credit: 'Emma McIntyre/TAS24/Getty Images for TAS Rights Management, via Variety',
-            caption:
-              "Taylor performing on the Eras Tour in Toronto in November 2024 — the photo Variety used to illustrate its report naming her the Nashville hall's youngest-ever inductee.",
             kind: 'reference',
           },
         ],
@@ -13552,14 +13704,26 @@ export default {
       snippet:
         'Her first US late-night appearance since 2022: ~20 minutes on the album, the engagement, and getting her masters back — plus why she isn\'t playing the 2026 Super Bowl halftime show. An extended cut aired as its own NBC special four days later.',
       sourceUrl: 'https://www.hollywoodreporter.com/music/music-news/taylor-swift-jimmy-fallon-tonight-show-life-of-a-showgirl-1236394527/',
-      thumbnailUrl: 'https://i.ytimg.com/vi/GzjZqH0WRwE/hqdefault.jpg',
+      // Video backfill 2026-12-02: the upload this moment pointed at
+      // (GzjZqH0WRwE) is now a private video, and its thumbnail, this card's
+      // lead image, returned 404. Both now point at the show's own live upload
+      // of the same interview (oEmbed-verified, author The Tonight Show
+      // Starring Jimmy Fallon; 20:53, posted 2026-10-06; its chapter list runs
+      // from the album and the proposal to "On Performing at the Super Bowl").
+      // Thumbnail downloaded and viewed: HTTP 200 image/jpeg, Taylor on the
+      // Tonight Show set over a "TAYLOR SWIFT" lower third.
+      thumbnailUrl: 'https://i.ytimg.com/vi/9qDW_ZKpvxI/hqdefault.jpg',
+      video: {
+        youtubeId: '9qDW_ZKpvxI',
+        title: "Taylor Swift Talks Travis Kelce's Proposal, Addresses Selena Gomez, Ed Sheeran & Super Bowl Rumors",
+      },
       moment: {
         context:
           'Three days after The Life of a Showgirl arrived, the Tonight Show stop anchored the US leg of the promo run. The conversation ranged from the record and the engagement to the masters buyback, and she addressed the halftime-show question directly, pointing to the Jay-Z/Roc Nation relationship that produces the show. NBC aired an extended cut as a primetime special on Oct. 10; the interview is on the show\'s official channel.',
         sources: [
           { outlet: 'The Hollywood Reporter', url: 'https://www.hollywoodreporter.com/music/music-news/taylor-swift-jimmy-fallon-tonight-show-life-of-a-showgirl-1236394527/' },
           { outlet: 'NBC Insider', url: 'https://www.nbc.com/nbc-insider/how-to-watch-taylor-swift-extended-tonight-show-interview' },
-          { outlet: 'YouTube — The Tonight Show Starring Jimmy Fallon', url: 'https://www.youtube.com/watch?v=GzjZqH0WRwE' },
+          { outlet: 'YouTube — The Tonight Show Starring Jimmy Fallon', url: 'https://www.youtube.com/watch?v=9qDW_ZKpvxI' },
         ],
         // Rumor Desk 2026-10-24: the same halftime question, a year on. Tiered
         // tabloid: read via Heavy's Yahoo syndication, which relays Puck; Puck
@@ -13583,8 +13747,9 @@ export default {
             },
           },
         ],
-        // Photo pass #762 (2026-08-14): the YouTube thumbnail above is a
-        // title-card graphic, not an actual video still. This NBC press photo
+        // Photo pass #762 (2026-08-14): the YouTube thumbnail the card had then
+        // (since replaced, see above) was a title-card graphic, not an actual
+        // video still. This NBC press photo
         // (Todd Owyoung/NBC, Oct. 6, 2025 taping) is downloaded and vision-
         // confirmed: Taylor in the silver dress, guest chair opposite Fallon's
         // desk, the show's NYC-skyline set. Rehosted by an entertainment-news
@@ -13612,7 +13777,16 @@ export default {
       snippet:
         'Apple Music\'s extended sit-down, conducted via FaceTime mid-promo-run: a song-by-song walk through the writing process behind The Life of a Showgirl.',
       sourceUrl: 'https://www.youtube.com/watch?v=mUZ9T-hstUI',
-      thumbnailUrl: 'https://i.ytimg.com/vi/mUZ9T-hstUI/hqdefault.jpg',
+      // Video backfill 2026-12-02: the interview itself, on Apple Music's own
+      // channel (oEmbed-verified; already this era's
+      // 'zane-lowe-apple-music-2025' video record). The thumbnail now uses the
+      // same maxresdefault frame as the photo below instead of the hqdefault
+      // copy of it, so the page holds one frame of the video it plays, not two.
+      thumbnailUrl: 'https://i.ytimg.com/vi/mUZ9T-hstUI/maxresdefault.jpg',
+      video: {
+        youtubeId: 'mUZ9T-hstUI',
+        title: 'Taylor Swift: The Life of a Showgirl and Writing Process | The Zane Lowe Interview',
+      },
       moment: {
         context:
           'The Apple Music conversation slotted between the Fallon and Seth Meyers stops in release week — a long-form craft interview focused on the writing itself rather than the promo beats, conducted over FaceTime rather than in a studio. The full interview is on Apple Music\'s official channel.',
@@ -13648,7 +13822,16 @@ export default {
       snippet:
         'Meyers handed her the whole episode — a sole-guest night billed as a "TAY/kover," covering the album, the engagement, and more, capping a four-stop release-week media run.',
       sourceUrl: 'https://variety.com/2025/music/news/taylor-swift-extended-interview-late-night-with-seth-meyers-1236534347/',
-      thumbnailUrl: 'https://i.ytimg.com/vi/Wd7S1wZqkbI/hqdefault.jpg',
+      // Video backfill 2026-12-02: the interview itself, on Late Night's own
+      // channel (oEmbed-verified; already this era's
+      // 'late-night-seth-meyers-2025' video record). The thumbnail now uses the
+      // same maxresdefault frame as the photo below instead of the hqdefault
+      // copy of it, so the page holds one frame of the video it plays, not two.
+      thumbnailUrl: 'https://img.youtube.com/vi/Wd7S1wZqkbI/maxresdefault.jpg',
+      video: {
+        youtubeId: 'Wd7S1wZqkbI',
+        title: 'Taylor Swift and Seth Talk The Life of a Showgirl, Travis Kelce and More',
+      },
       moment: {
         context:
           'The last of the October late-night stops (after Graham Norton, Fallon and the Zane Lowe interview), and the most unusual format: Late Night built the entire episode around her as its only guest — a sole-guest "TAY/kover," billed that way ahead of the broadcast per Variety. The interview is on the show\'s official channel.',
@@ -13687,6 +13870,13 @@ export default {
         'Promoting The End of an Era and The Final Show two days before their Disney+ arrival, she recapped a "good year" — engaged, masters back — and gamely started ranking her own top five Taylor Swift songs.',
       sourceUrl: 'https://www.rollingstone.com/music/music-news/taylor-swift-engagement-masters-showgirl-late-show-1235482380/',
       thumbnailUrl: 'https://i.ytimg.com/vi/qtyzac0JbS4/hqdefault.jpg',
+      // Video backfill 2026-12-02: the main interview segment, on The Late
+      // Show's own channel (oEmbed-verified; already this era's
+      // 'late-show-colbert-2025' video record and this card's thumbnail).
+      video: {
+        youtubeId: 'qtyzac0JbS4',
+        title: "Taylor Swift's Good Year: Engaged To The Love Of Her Life, In Control Of Her Music Masters",
+      },
       moment: {
         context:
           'Her first-ever Late Show sit-down closed out 2025\'s press cycle: the engagement, the masters buyback, the Eras docuseries and concert film, and Colbert\'s parlor-game challenge to name her five favorite of her own songs — a list she only partially committed to on air. The main interview segment is on the show\'s official channel, with the rest of the conversation split across further official clips.',
@@ -13914,7 +14104,7 @@ export default {
             matchTier: 'unscored',
             kind: 'dress',
             price: '$995.00',
-            inStock: true,
+            inStock: false,
             verifiedAt: '2026-08-30T19:22:10.691Z'
           },
           {
@@ -14165,15 +14355,10 @@ export default {
         // on the Oscar-conversation moment for this song), curl-verified 200
         // image/jpeg, downloaded and vision-confirmed this session — Jessie the
         // cowgirl, the character the song is written for.
+        // Distinct-image pass (2026-12-02): Billboard's premiere photo now
+        // leads (kind primary) and the video thumbnail, shared with seven
+        // other cards, follows it as an archival frame.
         photos: [
-          {
-            url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
-            focalPoint: '50% 32%',
-            credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video thumbnail, YouTube)',
-            caption:
-              'A frame from the official "I Knew It, I Knew You" video — the Toy Story 5 song that became her 16th Adult Pop Airplay No. 1, an all-time record.',
-            kind: 'primary',
-          },
           {
             // Photo pass (issue #1721, 2026-08-25): Billboard's own image for this exact chart story.
             url: 'https://www.billboard.com/wp-content/uploads/2026/06/taylor-swift-jessie-toy-story-5-premiere-2026-billboard-1800.jpg?w=1024',
@@ -14182,7 +14367,15 @@ export default {
             focalPoint: '78% 28%',
             credit: 'Billboard',
             caption: 'Taylor Swift at the Toy Story 5 Los Angeles premiere, June 2026 — Billboard\'s image for its Adult Pop Airplay chart-record story.',
-            kind: 'reference',
+            kind: 'primary',
+          },
+          {
+            url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
+            focalPoint: '50% 32%',
+            credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video thumbnail, YouTube)',
+            caption:
+              'A frame from the official "I Knew It, I Knew You" video — the Toy Story 5 song that became her 16th Adult Pop Airplay No. 1, an all-time record.',
+            kind: 'archival',
           },
         ],
       },
@@ -14273,14 +14466,28 @@ export default {
         // curl-verified HTTP 200 image/jpeg and vision-confirmed as Jessie the
         // cowgirl, the character the song is written for. A chart week has no
         // photography of its own; the official MV frame is the connected visual.
+        // Distinct-image pass (2026-12-02): the thumbnail above led eight cards.
+        // New lead is the Beth Garrabrant portrait Billboard ran with its radio
+        // coverage of this song (lead image of its Radio Songs No. 1 and Country
+        // Airplay debut stories; figcaption "Taylor Swift / Beth Garrabrant").
+        // Downloaded and viewed: Taylor lying on a lawn among cut tulips, face
+        // right of centre. Loads in a browser from the site's Referer (1024px).
         photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/06/02-taylor-swift-toy-story-5-cr-Beth-Garrabrant-billboard-1800.jpg?w=1024',
+            focalPoint: '60% 35%',
+            credit: 'Beth Garrabrant, via Billboard',
+            caption:
+              'Taylor on a lawn among cut tulips, photographed by Beth Garrabrant — the portrait Billboard ran with its radio-chart coverage of "I Knew It, I Knew You."',
+            kind: 'primary',
+          },
           {
             url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
             focalPoint: '50% 32%',
             credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video thumbnail, YouTube)',
             caption:
               'A frame from the official "I Knew It, I Knew You" video — the Toy Story 5 song that became her record-extending 16th Pop Airplay No. 1.',
-            kind: 'primary',
+            kind: 'archival',
           },
         ],
       },
@@ -14552,15 +14759,10 @@ export default {
         // carpet, no press event), and the only fresh imagery is Madonna/other
         // nominees' coverage, off-topic for this page. Stays reviewed-sparse
         // at one photo.
+        // Distinct-image pass (2026-12-02): the video thumbnail is the poster
+        // the AMAs card plays and led two more cards, so AP's photo for the
+        // nominations story now leads (kind primary) and the frame follows it.
         photos: [
-          {
-            url: 'https://i.ytimg.com/vi/ko70cExuzZM/maxresdefault.jpg',
-            credit: 'Taylor Swift / Republic Records (official "The Fate of Ophelia" music video thumbnail, YouTube)',
-            caption:
-              'A frame from the self-directed "The Fate of Ophelia" video — up for Video of the Year and six craft awards at the 2026 VMAs.',
-            kind: 'primary',
-            focalPoint: '50% 40%',
-          },
           {
             // Photo pass (issue #1721, 2026-08-25): the prior "stays sparse"
             // call is superseded — an AP photo for the nominations story
@@ -14572,7 +14774,15 @@ export default {
             focalPoint: '74% 35%',
             credit: 'AP Photo',
             caption: 'Coverage of the 2026 MTV VMA nominations, in which Taylor Swift earned 9 nods led by "The Fate of Ophelia."',
-            kind: 'reference',
+            kind: 'primary',
+          },
+          {
+            url: 'https://i.ytimg.com/vi/ko70cExuzZM/maxresdefault.jpg',
+            credit: 'Taylor Swift / Republic Records (official "The Fate of Ophelia" music video thumbnail, YouTube)',
+            caption:
+              'A frame from the self-directed "The Fate of Ophelia" video — up for Video of the Year and six craft awards at the 2026 VMAs.',
+            kind: 'archival',
+            focalPoint: '50% 40%',
           },
         ],
       },
@@ -14679,7 +14889,7 @@ export default {
         'Toy Story 5 hit home release on Aug. 18, and the exclusive debut of the "I Knew It, I Knew You" music video came with it — Taylor\'s original song for the film, cut to footage from the movie, before it landed on her own YouTube channel.',
       sourceUrl:
         'https://www.animationmagazine.net/2026/08/toy-story-5-launches-on-fandango-with-taylor-swift-mv-debut/',
-      thumbnailUrl: "https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg",
+      thumbnailUrl: "https://i.ytimg.com/vi/hDU4GB1PTxc/maxres3.jpg",
       moment: {
         context:
           'On Aug. 18, 2026, Toy Story 5 arrived for home viewing — available to buy for $29.99 or rent for $24.99 on Fandango at Home — and Taylor\'s corner of the release was the music video. Fandango carried the exclusive debut of the clip for "I Knew It, I Knew You," her original song from the film, cut together with footage from the movie itself. It landed on her own YouTube channel soon after, titled "Taylor Swift - I Knew It, I Knew You (from Toy Story 5)."\n\nThe song had already outrun its soundtrack origins by the time the video arrived: written and produced with Jack Antonoff, it opened at No. 1 on the Hot 100, reached the Country Airplay top 10, and ran up a string of adult-pop radio records across the summer. The video ties all of that back to where it started — Woody, Buzz and the rest — and gives the track its first proper visual after months of living on the charts. A 4K, Blu-ray and DVD physical release was set to follow on Sept. 22.',
@@ -14703,12 +14913,25 @@ export default {
             reliability_score: 5,
           },
         ],
+        // Distinct-image pass (2026-12-02): the default thumbnail is what the
+        // newest card carrying this video plays, and it led seven other cards.
+        // This card is about the video itself, so it leads with another frame
+        // of it: maxres3 (id oEmbed-verified against @TaylorSwift this pass),
+        // 1280x720, downloaded and viewed: Woody lifting Jessie in a hug while
+        // Bullseye looks on. Used nowhere else in the seed.
         photos: [
+          {
+            url: "https://i.ytimg.com/vi/hDU4GB1PTxc/maxres3.jpg",
+            credit: "Taylor Swift / Walt Disney Records (official \"I Knew It, I Knew You\" video frame, YouTube)",
+            caption: "Woody sweeps Jessie into a hug while Bullseye looks on, a frame from the official \"I Knew It, I Knew You\" music video.",
+            kind: "primary",
+            focalPoint: "58% 40%",
+          },
           {
             url: "https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg",
             credit: "Taylor Swift / Walt Disney Records (official YouTube video thumbnail)",
             caption: "Jessie in the official \"I Knew It, I Knew You\" music video.",
-            kind: "primary",
+            kind: "archival",
             focalPoint: "50% 40%",
           },
         ],
@@ -15557,7 +15780,7 @@ export default {
         'On its first week at country radio, the Toy Story 5 ballad became the first song by a woman to close out Mediabase\'s entire country reporting panel on impact — every station adding it at once — and, per trade reporting, the first female artist to debut inside Billboard\'s Country Airplay top 10 in the chart\'s history.',
       sourceUrl:
         'https://www.countryinsider.com/news/most-added-taylor-swift-closes-the-country-panel/article_cf99907b-2591-46e5-8c83-312c3520ae86.html',
-      thumbnailUrl: "https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg",
+      thumbnailUrl: "https://www.rollingstone.com/wp-content/uploads/2026/06/taylor-swift-back-to-country.jpg?w=1600&h=900&crop=1",
       moment: {
         context:
           'When "I Knew It, I Knew You" went for adds at country radio, it did something no song by a woman had done before: it closed the panel. On its impact date — the Monday of its first promotional week, in early June 2026 — every country station reporting to Mediabase added the song at once, the full reporting panel signing on in a single week. The country-radio trades (Country Insider, Inside Radio, Headline Planet) framed it as an add record: the first country single by a woman to wrap the entire impact panel on its first day out.\n\nThe chart caught up to the adds. Per trade reporting the song debuted inside Billboard\'s Country Airplay top 10 — the first time a female artist had launched directly into the top 10 in the chart\'s history, which runs back to 1990 — before climbing to No. 7. That was the stranger half of the story given where the record came from: it isn\'t a Showgirl track, and not really a country song either, but Taylor\'s original for the Toy Story 5 soundtrack, written and produced with Jack Antonoff and issued as a single on June 5, 2026.\n\nIts country-radio welcome became one thread in a wider "is she going back to country?" conversation the outlets kept returning to — reported pre-release meetings with country programmers, a CMA Single of the Year campaign, her self-titled debut turning twenty that October — every write-up careful to stress that nothing had been announced. What was concrete was the add sheet: for one week, every country station in the panel was playing the same movie song about a cowgirl.',
@@ -15608,12 +15831,26 @@ export default {
             reliability_score: 4,
           },
         ],
+        // Distinct-image pass (2026-12-02): the video thumbnail led eight cards.
+        // New lead is the image Rolling Stone ran atop its feature on her
+        // return to country radio, already cited below. RS's own caption credits
+        // Ashok Kumar/TAS24/Getty Images for TAS Rights Management and places
+        // it at the Eras Tour, National Stadium, Singapore, March 2, 2024.
+        // Downloaded and viewed: Taylor in a cream gown playing an acoustic
+        // guitar on the cabin set. Loads in a browser from the site's Referer.
         photos: [
+          {
+            url: "https://www.rollingstone.com/wp-content/uploads/2026/06/taylor-swift-back-to-country.jpg?w=1600&h=900&crop=1",
+            credit: "Ashok Kumar/TAS24/Getty Images for TAS Rights Management, via Rolling Stone",
+            caption: "Taylor with an acoustic guitar on the Eras Tour in Singapore, March 2024 — the photo Rolling Stone ran with its feature on her return to country radio.",
+            kind: "primary",
+            focalPoint: "50% 28%",
+          },
           {
             url: "https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg",
             credit: "Taylor Swift / Walt Disney Records (official YouTube video thumbnail)",
             caption: "Jessie in the official video for \"I Knew It, I Knew You,\" the song reaching country radio.",
-            kind: "primary",
+            kind: "archival",
             focalPoint: "50% 40%",
           },
         ],
@@ -15682,13 +15919,28 @@ export default {
         // host, curl 200 image/jpeg) is a genuinely connected, honestly-
         // captioned photo for this story: Taylor performing the very song
         // she is explaining in these interviews.
+        // Distinct-image pass (2026-12-02): that thumbnail led eight cards.
+        // New lead is the photo Billboard ran atop this very story (the
+        // primary source above). Billboard's caption: "Taylor Swift attends
+        // the Songwriters Hall of Fame 55th Annual Induction and Awards Gala
+        // at Marriott Marquis Hotel on June 11, 2026 in New York City. Jamie
+        // McCarthy/Getty Images". Downloaded and viewed: Taylor in a black
+        // strapless gown before the Songwriters Hall of Fame step-and-repeat.
         photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/09/taylor-swift-june-2026-billboard-1800.jpg?w=1024',
+            credit: 'Jamie McCarthy/Getty Images, via Billboard',
+            caption:
+              'Taylor at the Songwriters Hall of Fame gala in New York, June 11, 2026 — the photo Billboard ran with its report on her country-radio interviews about the song\'s wordplay.',
+            kind: 'primary',
+            focalPoint: '48% 28%',
+          },
           {
             url: 'https://i.ytimg.com/vi/hDU4GB1PTxc/maxresdefault.jpg',
             credit: 'Taylor Swift / Walt Disney Records (official "I Knew It, I Knew You" video thumbnail, YouTube)',
             caption:
               'The song at the center of the interviews: the official "I Knew It, I Knew You" video, cut from Toy Story 5 footage with Jessie at its center.',
-            kind: 'primary',
+            kind: 'archival',
             focalPoint: '48% 35%',
           },
         ],
@@ -15774,7 +16026,7 @@ export default {
       sourceUrl:
         'https://headlineplanet.com/home/2026/09/06/taylor-swifts-i-knew-it-i-knew-you-officially-reaches-1-at-country-radio/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg/1280px-Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
+        'https://headlineplanet.com/home/wp-content/uploads/2026/06/Taylor-I-Knew-It-I-Knew-You-1024x1018.png',
       moment: {
         context:
           'Nearly two decades after country radio launched her, Taylor was back at the top of it. "I Knew It, I Knew You" — the song she wrote and produced with Jack Antonoff for Disney and Pixar\'s Toy Story 5, released June 5, 2026 — reached No. 1 on Mediabase\'s country-radio singles chart for the tracking week ending Sept. 6, 2026, ranking as the single most-played song on the Mediabase country panel that week. It was her first time leading country radio in more than a decade, a return to the format that made her before pop did.\n\nThe path there was already historic on the chart\'s own terms. When it arrived, "I Knew It, I Knew You" debuted at No. 8 on Billboard\'s Country Airplay chart — the first song by a female artist ever to debut inside that chart\'s top 10, and her own first Country Airplay top-10 entry since "Red" back in December 2013, the gap that makes "more than a decade" literal rather than a flourish. On Hot Country Songs, the genre chart that folds streaming and sales in with radio, it went all the way to No. 1, her 10th chart-topper there.\n\nThe one wrinkle worth stating plainly is which "country No. 1" this is, because the panels don\'t all agree. Mediabase ranks by raw spins, and by spins it was the week\'s most-played country song. By audience impressions — the other ruler, the one Billboard\'s Country Airplay chart uses on that same radio universe — it finished the week second, behind Luke Combs\' "Be By You," kept just short of the top; that near-miss is the one some chart columnists led with. Both are true at once: No. 1 for spins, runner-up for impressions, the same song on two rulers. The much-syndicated radio-wire framing that called it her "14th career" or "13th solo" country No. 1 is a count this page can\'t independently stand behind against the chart record, so it is left out; what is solid is the Mediabase No. 1, the record-setting top-10 Country Airplay debut, and the Hot Country Songs No. 1.',
@@ -15813,14 +16065,23 @@ export default {
               'Chart record: Country Airplay top-10 debut at No. 8 (first female to debut in the top 10; first Country Airplay top 10 since "Red," Dec. 2013), Hot Country Songs No. 1 (her 10th), writers/producers, Toy Story 5, June 5, 2026 release.',
           },
         ],
+        // Distinct-image pass (2026-12-02): this card led with the BC Place
+        // exterior photo that belongs to the Final Show card, under a caption
+        // and credit that did not match the picture (it shows the stadium, not
+        // a performance), so that reference is removed from this card only.
+        // Replacement is the single's cover art as published by Headline
+        // Planet, this card's primary source, which captions it "Taylor Swift
+        // - I Knew It, I Knew You audio cover". 1024x1018 WordPress rendition,
+        // downloaded and viewed: Jessie's shirt, braid and sheriff's star
+        // behind the song title and the Toy Story 5 logo.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg/1280px-Taylor_Swift_The_Eras_Tour_at_BC_Place%2C_Landscape.jpg',
-            credit: 'Ronald Woan, Wikimedia Commons (CC BY-SA 2.0)',
+            url: 'https://headlineplanet.com/home/wp-content/uploads/2026/06/Taylor-I-Knew-It-I-Knew-You-1024x1018.png',
+            credit: 'Disney / Pixar (official "I Knew It, I Knew You" single artwork), via Headline Planet',
             caption:
-              'Reference photo: Taylor performing on the Eras Tour at BC Place, Vancouver, Dec. 2024 — not the country-radio chart week itself.',
-            kind: 'reference',
-            focalPoint: '50% 32%',
+              'The cover art for "I Knew It, I Knew You": Jessie\'s western shirt and sheriff\'s star behind the song title and the Toy Story 5 logo.',
+            kind: 'primary',
+            focalPoint: '50% 45%',
           },
         ],
       },
@@ -15965,7 +16226,7 @@ export default {
       sourceUrl:
         'https://www.yahoo.com/entertainment/music/articles/luminate-report-taylor-swift-fans-105828417.html',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
+        'https://variety.com/wp-content/uploads/2025/08/538429520_1326293905529091_8265958371857620387_n-e1756152870692.jpg?w=1000&h=563&crop=1',
       moment: {
         context:
           'A Luminate Intelligence report — Luminate is the industry data firm behind the official US sales and streaming counts — characterized Taylor\'s approach to physical formats as "trust the fans," and the numbers it cited make the case. Album-to-date physical sales it reported run 3.3 million for Midnights, 3.7 million for The Tortured Poets Department and 4.1 million for The Life of a Showgirl: each album outselling the last on physical alone, in an era when physical is a rounding error for most artists. Yahoo Entertainment reported those album-to-date figures and the "trust the fans" framing.\n\nThe Showgirl figure was built on a deliberate variant strategy: the report counted 11 separate vinyl editions of the album released between August and November 2025, and a completist chasing every one would have spent more than $330 before tax. That breadth carried through to Luminate\'s year-end accounting, where — as Billboard and Variety both reported — The Life of a Showgirl finished 2025 as the top-selling album in the United States and helped push US vinyl to its 19th straight year of growth, the year\'s top vinyl release.',
@@ -16002,6 +16263,23 @@ export default {
             reliability_score: 4,
             notes:
               'Independent coverage of Luminate\'s 2025 year-end vinyl data — US vinyl up for a 19th straight year, led by Taylor Swift, with Showgirl the year\'s top vinyl release.',
+          },
+        ],
+        // Distinct-image pass (2026-12-02): this card carried only a bare
+        // thumbnailUrl, a 2019 red-carpet portrait shared with three other
+        // cards and unrelated to vinyl. Replaced with the lead image of the
+        // Variety vinyl report cited above: Variety's alt text reads "taylor
+        // swift vinyl variant edition life of a showgirl limited color" and
+        // its credit line "TAS Rights Management". Downloaded and viewed:
+        // Taylor in a crystal star headpiece against red ostrich feathers.
+        photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2025/08/538429520_1326293905529091_8265958371857620387_n-e1756152870692.jpg?w=1000&h=563&crop=1',
+            credit: 'TAS Rights Management, via Variety',
+            caption:
+              'Artwork for a limited vinyl variant of The Life of a Showgirl: Taylor in a crystal headpiece against red ostrich feathers. Variety ran it with Luminate\'s vinyl sales findings.',
+            kind: 'primary',
+            focalPoint: '48% 42%',
           },
         ],
       },
@@ -16081,7 +16359,7 @@ export default {
       sourceUrl:
         'https://www.justjared.com/2026/09/17/brad-pitt-lost-ines-de-ramon-taylor-swift-travis-kelce-wedding/',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png/1280px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
+        'https://images.hellomagazine.com/horizon/landscape/1200/f6f49ae25952-gettyimages-2221775647.jpg',
       moment: {
         context:
           'Working the red carpet at the Nashville premiere of his film "Heart of the Beast" on Sept. 16, 2026, Brad Pitt gave Entertainment Tonight a guest\'s-eye postcard from the July 3 wedding at Madison Square Garden. He and girlfriend Ines de Ramon were there, and somewhere in a reception that big he lost track of her: "It was big, and yeah, at one point, I lost her in the melee, on the dance floor," he said, adding that they found each other again "not long" after — in a room where, as he told it, "there\'s always someone to go, \'She went that way.\'"\n\nPitt put the celebration at roughly "10 hours, maybe 12," called it "such an amazing night" and reached for the same superlative a lot of guests have: "the wedding of the century." The Vault keeps this to what Pitt himself said — his own vantage on his own evening — and leaves out the framings some coverage bolted on around it. It sits alongside the other guest accounts already on the record (Jonathan Thomas\'s podcast recollection, best man Jason Kelce\'s), adding one more sightline onto a night that produced no official photos rather than any new claim about the couple.',
@@ -16120,7 +16398,23 @@ export default {
               'Fetched 2026-10-26. Third outlet quoting the same ET interview: "such an amazing night," "10 hours, maybe 12," "so thoughtful and well-planned and really moving and great fun," and "I lost her in the melee on the dance floor."',
           },
         ],
+        // Distinct-image pass (2026-12-02): this card led with a 2023 VMAs
+        // portrait of Taylor that also leads the Spotify music-videos card. It
+        // now leads with the two people the story is about: the lead image of
+        // the Hello! report cited above, which Hello! captions "Brad Pitt with
+        // Ines de Ramon" (a Getty image on Hello!'s own image host; Hello!
+        // gives no date for it, so the caption gives none). Downloaded and
+        // viewed: a man in a green suit and tinted aviators beside a woman in
+        // a sequinned halter dress on a carpet.
         photos: [
+          {
+            url: 'https://images.hellomagazine.com/horizon/landscape/1200/f6f49ae25952-gettyimages-2221775647.jpg',
+            credit: 'Getty Images, via Hello!',
+            caption:
+              'Brad Pitt and Ines de Ramon on a red carpet — the photo Hello! ran with its report of his story about losing her on the wedding dance floor.',
+            kind: 'primary',
+            focalPoint: '52% 30%',
+          },
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png/1280px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
             credit: 'iHeartRadioCA / Wikimedia Commons, CC BY 3.0',
@@ -16399,13 +16693,28 @@ export default {
         // Video of the Year and six craft VMAs — is the apt visual. Same
         // official upload (id ko70cExuzZM) verified elsewhere in this file;
         // maxresdefault re-verified this run: HTTP 200, image/jpeg, 1280x720.
+        // Distinct-image pass (2026-12-02): that thumbnail is the poster the
+        // AMAs card plays and led two more cards. New lead is the photo
+        // Variety ran atop its report of the honor (this card's primary
+        // source): alt text "Taylor Swift at the 2022 MTV Video Music Awards
+        // held at Prudential Center on August 28, 2022 in Newark, New Jersey",
+        // credited "Bryan Bedder for Variety". Downloaded and viewed: Taylor
+        // in a crystal halter dress before the VMAs step-and-repeat.
         photos: [
+          {
+            url: 'https://variety.com/wp-content/uploads/2022/08/082822_BBedder_PMC_240-e1661741688284.jpg?w=1000&h=563&crop=1',
+            credit: 'Bryan Bedder for Variety',
+            caption:
+              'Taylor on the carpet at the 2022 MTV Video Music Awards in Newark — the photo Variety ran with news of the Artist Director Honor.',
+            kind: 'primary',
+            focalPoint: '45% 28%',
+          },
           {
             url: 'https://i.ytimg.com/vi/ko70cExuzZM/maxresdefault.jpg',
             credit: 'Taylor Swift / Republic Records (official "The Fate of Ophelia" music video thumbnail, YouTube)',
             caption:
               'A frame from the self-directed "The Fate of Ophelia" — the kind of directorial work the new Artist Director Honor recognizes.',
-            kind: 'primary',
+            kind: 'archival',
             focalPoint: '50% 40%',
           },
         ],
@@ -16474,7 +16783,7 @@ export default {
         // 840x1229. License CC BY 3.0, credit iHeartRadioCA.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/Taylor_Swift_2024_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Taylor_Swift_2024_%28cropped%29.jpg/500px-Taylor_Swift_2024_%28cropped%29.jpg',
             credit: 'iHeartRadioCA, CC BY 3.0, via Wikimedia Commons',
             caption:
               'Taylor Swift in 2024. The Rhode Island surtax that reaches her Watch Hill estate carries her name only by nickname; she is not a party to the homeowners\' suit.',
@@ -16500,15 +16809,20 @@ export default {
         'The Life of a Showgirl: The Encore landed Friday, Sept. 25, adding four new songs — "Patient Zero," "Pink Clouding," "Babylon" and "Cleveland!" On day one, Spotify said Taylor became the most-streamed female artist in a single day in 2026, and "Patient Zero" the most-streamed song by a female artist in a day this year.',
       sourceUrl: 'https://www.youtube.com/watch?v=BpR280fXISA',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the official lyric video that came out with
+      // the song, from her own channel (oEmbed-verified). It was already this
+      // moment's sourceUrl and hero still.
+      video: {
+        youtubeId: 'BpR280fXISA',
+        title: 'Taylor Swift - Patient Zero (Official Lyric Video)',
+      },
       moment: {
         context:
           'The Life of a Showgirl: The Encore — the expanded edition Taylor teased on Sept. 22 and named on Sept. 23 — arrived Friday, Sept. 25, 2026, adding four brand-new songs to the 2025 album: "Patient Zero," "Pink Clouding," "Babylon" and "Cleveland!" "Patient Zero" led the release, and the numbers came in fast.\n\nSpotify reported two 2026 firsts off the drop: Taylor became the platform\'s most-streamed female artist in a single day this year, and "Patient Zero" became the most-streamed song by a female artist in a single day in 2026. Spotify framed both as year-to-date records and did not publish the underlying stream counts.\n\nThe rollout came with visuals to match. An official lyric video for "Patient Zero" — sparkle-lettered title card, the song\'s name wrapped around a parenthetical "Taylor Swift" — posted to her YouTube channel the same weekend. The full music video is a bigger production still to come: per Deadline and other trades, it was directed by Taylor and features Colin Farrell and Dakota Johnson, and is set to premiere during the 2026 MTV VMAs on Sept. 27 — the same night she receives the inaugural Artist Director Honor.\n\nThe critics were cooler than the counters. Reviewing the four new tracks for Consequence, Cassidy Sollazzo landed on a shrug — "the encore sounds a lot like the show we just sat through" — and argued Taylor had drifted into "a predictable, bordering-on-bland caricature." The split is the story of the weekend: a record-setting single day on Spotify and a lukewarm critical reception, arriving together.\n\nThe commercial run kept building abroad. On the ARIA chart dated Oct. 2, 2026, the Encore sent The Life of a Showgirl back to No. 1 in Australia — a jump from No. 23 the week before — while "Patient Zero" debuted at No. 1 on the ARIA Singles Chart, and all four new Encore songs took four of the top five singles spots. A clean Australian chart double a week on from the release.',
-        // No `video` field on purpose: the lyric-video frame is used as a plain
-        // credited photo (and the video is cited as a source below). Declaring
-        // it as `video` here would make the ytimg-still-as-hero the moment's own
-        // video frame, which the #2080/#2081 feed-card rule suppresses on the
-        // card and which the video-affordance real-vault count tests (issue
-        // #4134) treat as a tripwire — a seed-only lane cannot move those counts.
+        // Until 2026-12-02 this moment carried no `video`: the count of
+        // video-carrying moments was hard-locked in video-affordance.test.ts
+        // (issue #4134). That test is a floor now, so the lyric video is the
+        // moment's `video` above and this frame of it is the hero still.
         photos: [
           {
             url: 'https://i.ytimg.com/vi/BpR280fXISA/maxresdefault.jpg',
@@ -16901,16 +17215,19 @@ export default {
         'Alongside "Cleveland!," one of four new songs on The Life of a Showgirl: The Encore, Taylor posted a lyric video built from never-before-seen home footage of the road trip she and Travis Kelce took through his Cleveland Heights, Ohio hometown — Kelce at the wheel, Taylor filming from the passenger seat, and a closing shot of a white dress and roller skates marked with 13 hearts.',
       sourceUrl: 'https://www.youtube.com/watch?v=jfVVXYTZykw',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: the lyric video this moment is about, from
+      // her own channel (oEmbed-verified).
+      video: {
+        youtubeId: 'jfVVXYTZykw',
+        title: 'Taylor Swift - Cleveland! (Official Lyric Video)',
+      },
       moment: {
         context:
           'When The Life of a Showgirl: The Encore arrived on Friday, Sept. 25, 2026, one of its four new songs came with an unusually personal visual. The lyric video for "Cleveland!" — posted to Taylor\'s official YouTube — is stitched together from home footage of a road trip she and Travis Kelce took through Cleveland Heights, Ohio, the suburb where he grew up. E! News and Just Jared both walked through the clips: Kelce at the wheel in a blue striped shirt, black cap and gold chain, a big grin on his face; a highway sign pointing them toward Cleveland; Taylor turning the camera on herself in the passenger seat; a shopping strip and a tree-lined neighborhood; and a return to Cleveland Heights High School, which Kelce attended.\n\nThe song itself maps the trip — Taylor sings about her love taking her to Cleveland and showing her "The Heights," and by the final chorus the city has led her to wearing white. A lyric-by-lyric read of the song in Sports Illustrated finds a wink at the New Heights podcast and a nod to the porch of the house where Kelce grew up, and notes that the chorus shifts to refer to their marriage. The video closes on the image that matches that line: a woman, seemingly Taylor, in a white dress and roller skates decorated with 13 hearts, her favorite number. The footage is city-level and self-published — Cleveland Heights is named, but no addresses or venues — and it belongs to the current era because that is when the video dropped, even though the trip it documents came earlier.\n\nThe Kelce family answered in public within days. On the Sept. 30 episode of New Heights, Travis said "Cleveland is rocking right now!" and thanked Taylor for giving the city "a little more life," while Jason called it "incredible" and said he and his wife, Kylie, had been playing it a lot at home (PinkNews).',
-        // No `video` field on purpose (same reasoning as
-        // 'patient-zero-released-spotify-records' above): the official lyric-video
-        // frame is used as a plain credited photo and the video is cited as a
-        // source. Declaring `video` here would make the ytimg still the moment's
-        // own video frame, which the #2080/#2081 feed-card rule suppresses and
-        // the video-affordance real-vault count tests (#4134) treat as a
-        // tripwire a seed-only lane cannot move.
+        // Until 2026-12-02 this moment carried no `video`, for the same reason
+        // as 'patient-zero-released-spotify-records' above (the count test in
+        // issue #4134, now a floor). The lyric video is the moment's `video`
+        // above and this frame of it is the hero still.
         photos: [
           {
             url: 'https://i.ytimg.com/vi/jfVVXYTZykw/maxresdefault.jpg',
@@ -17015,6 +17332,13 @@ export default {
       sourceUrl:
         'https://www.nbcnews.com/pop-culture/pop-culture-news/taylor-swift-mtv-vmas-2026-breaks-beyonce-tie-debuts-patient-zero-rcna600112',
       thumbnailUrl: null,
+      // Video backfill 2026-12-02: MTV's own upload of the Video of the Year
+      // win and the Dolly Parton dedication (oEmbed-verified, author MTV;
+      // uploaded the night of the show).
+      video: {
+        youtubeId: 'd-uYZWQRPI0',
+        title: 'Taylor Swift Wins Video of the Year for "The Fate of Ophelia" | 2026 VMAs',
+      },
       moment: {
         context:
           'The 2026 MTV Video Music Awards, held Sunday, Sept. 27 at the Peacock Theater in Los Angeles and hosted by Snoop Dogg, turned into a record-setting night for Taylor. She accepted the inaugural Artist Director Honors — the award MTV created for her and announced five days earlier — presented on stage by Dakota Johnson, then won Best Direction for "Opalite" and, in the night\'s marquee category, Video of the Year for the self-directed "The Fate of Ophelia."\n\nThe two competitive Moon Persons lifted her career total to 32, moving her past Beyoncé (30) as the most-awarded artist the show has ever had; counted with the honorary Artist Director trophy, she left the Peacock Theater with 33 VMAs, more than anyone in the ceremony\'s history. Madonna led the field on the night with a haul that included Artist of the Year.\n\nAccepting Video of the Year, Taylor turned the moment into a tribute. She dedicated the award to "the ultimate showgirl," the late Dolly Parton — who had died the month before — praising the vividness of her storytelling: "Every single song that she wrote, her storytelling was so vivid and so rich... I think we were all very lucky to share this planet with Dolly Parton for a time." Kacey Musgraves paid her own tribute to Parton during the broadcast.\n\nThe night also delivered the visual the Encore rollout had been building toward: the full "Patient Zero" music video, which Taylor directed with cinematography by Emmanuel Lubezki, had its world premiere during the show. The star-filled cut features Dakota Johnson and Colin Farrell, with a cameo from Cara Delevingne as the "other woman" and a black-tie-party appearance by Rams quarterback Matthew Stafford and his wife, Kelly.',
@@ -17121,6 +17445,17 @@ export default {
             accessed_at: '2026-09-28',
             reliability_score: 4,
             notes: 'Source for the Matthew Stafford (and wife Kelly) black-tie-party cameo in the "Patient Zero" video.',
+          },
+          {
+            outlet: 'YouTube — MTV',
+            url: 'https://www.youtube.com/watch?v=d-uYZWQRPI0',
+            source_title: 'Taylor Swift Wins Video of the Year for "The Fate of Ophelia" | 2026 VMAs',
+            publisher: 'MTV',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "MTV's own upload of the acceptance, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author MTV); its description gives the dedication to Dolly Parton.",
           },
         ],
       },
@@ -17260,7 +17595,22 @@ export default {
         // and-repeat, blue/iridescent sequin dress). Same archival-portrait
         // route the Bebe Rexha entry above uses for a dateless recognition item
         // where no event photo exists; CC BY 3.0, credited.
+        // Distinct-image pass (2026-12-02): that 2019 portrait led four cards.
+        // New lead is the photo Billboard ran atop this nominations list (the
+        // primary source above), captioned there "Taylor Swift and Travis
+        // Kelce at the 2026 iHeartRadio Music Awards held at Dolby Theatre on
+        // March 26, 2026, in Los Angeles. Christopher Polk/Billboard Español".
+        // Downloaded and viewed: the two walking through the arena crowd, her
+        // in a pale green corset dress, face left of centre.
         photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/05/P1055G9G-e1783438236552.jpg?w=1024',
+            focalPoint: '38% 28%',
+            credit: 'Christopher Polk/Billboard Español, via Billboard',
+            caption:
+              'Taylor and Travis Kelce at the 2026 iHeartRadio Music Awards in Los Angeles, March 26, 2026 — the photo Billboard ran atop its Kids’ Choice Awards nominations list.',
+            kind: 'primary',
+          },
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg/1280px-Taylor_Swift_2_-_2019_by_Glenn_Francis.jpg',
             focalPoint: '50% 25%',
@@ -17328,7 +17678,7 @@ export default {
         // describes. CC BY 2.0, credited. Not used elsewhere in the corpus.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/41/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853109384226%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853109384226%29.jpg/500px-Taylor_Swift_The_Eras_Tour_Lover_Set_%2853109384226%29.jpg',
             focalPoint: '50% 35%',
             credit: 'Paolo V, CC BY 2.0, via Wikimedia Commons',
             caption:
@@ -17537,7 +17887,7 @@ export default {
         // curl 200 image/png 2026-10-22 and vision-confirmed (#62, Eagles).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/34/Jason_Kelce_2023.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Jason_Kelce_2023.png/500px-Jason_Kelce_2023.png',
             focalPoint: '54% 57%',
             credit: 'Wikimedia Commons / CNC33 (CC0)',
             caption: 'For reference: Jason Kelce on the Eagles sideline, 2023.',
@@ -17810,7 +18160,7 @@ export default {
         // vision-confirmed: Taylor on stage with her acoustic guitar.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/dd/TaylorSwift_080208_photoby_Adam-Bielawski.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/TaylorSwift_080208_photoby_Adam-Bielawski.jpg/500px-TaylorSwift_080208_photoby_Adam-Bielawski.jpg',
             focalPoint: '50% 22%',
             credit: 'Adam Bielawski / Wikimedia Commons, CC BY-SA 3.0',
             caption: 'Then: Taylor on stage in February 2008, a month after the interview Variety finally published in full.',
@@ -17868,13 +18218,28 @@ export default {
         // `video` field for the same feed-card reason given there. Re-verified
         // 2026-10-26: curl 200 image/jpeg (177KB), oEmbed title "Taylor Swift
         // - Patient Zero (Expanded Video)", author Taylor Swift; viewed.
+        // Distinct-image pass (2026-12-02): the default thumbnail led three
+        // cards and stays on the No. 1 debut card. This one now leads with
+        // another frame of the same official upload, maxres1 (oEmbed re-run
+        // this pass: "Taylor Swift - Patient Zero (Expanded Video)", author
+        // Taylor Swift; 1280x720, downloaded and viewed: two women embracing
+        // on a soundstage, one holding a paper coffee cup, crew behind them).
+        // Nobody in the frame is named in the caption because the frame
+        // itself does not identify them.
         photos: [
+          {
+            url: 'https://i.ytimg.com/vi/j8pR1tyoRFc/maxres1.jpg',
+            focalPoint: '48% 30%',
+            credit: 'Taylor Swift (official "Patient Zero" video, YouTube)',
+            caption: 'An embrace on the soundstage, a frame from the official "Patient Zero (Expanded Video)" — the song whose three-week Hot 100 run at No. 1 ended this week.',
+            kind: 'primary',
+          },
           {
             url: 'https://i.ytimg.com/vi/j8pR1tyoRFc/maxresdefault.jpg',
             focalPoint: '50% 45%',
             credit: 'Taylor Swift (official "Patient Zero" video, YouTube)',
             caption: 'A frame from the official "Patient Zero" video, the song that held No. 1 on the Hot 100 for three weeks.',
-            kind: 'primary',
+            kind: 'archival',
           },
         ],
       },
@@ -18484,7 +18849,7 @@ export default {
         // El-Sayed meeting voters at Michigan Tech, Oct. 22, 2025. CC BY-SA 4.0.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/82/Abdul_El-Sayed_meet-and-greet_by_Conlan_Houston_5_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Abdul_El-Sayed_meet-and-greet_by_Conlan_Houston_5_%28cropped%29.jpg/500px-Abdul_El-Sayed_meet-and-greet_by_Conlan_Houston_5_%28cropped%29.jpg',
             credit: 'Conlan Houston, CC BY-SA 4.0, via Wikimedia Commons',
             caption: 'Abdul El-Sayed meeting voters at Michigan Technological University during the campaign, Oct. 22, 2025.',
             kind: 'reference',

@@ -7,6 +7,7 @@
 // truncated to fit, never chunked. See scripts/social/approval-prompt.mjs for the sender.
 import { neutralizeMentions } from '../../community/discord-delivery.mjs';
 import { mediaUrlsFor, MEDIA_BASE_URL } from './queue.mjs';
+import { isVideoItem } from './video-item.mjs';
 import {
   DISCORD_MESSAGE_HARD_CAP,
   asArray,
@@ -63,7 +64,7 @@ function preparedBody(draft) {
  * own code box (labelled IG / X only for a pair). The machine-read `ref:` line
  * is carried in the image embed's `url` (no title/footer/author, so nothing
  * renders for it), never in the visible content. */
-export function buildPostMessage(post, pr, { headSha }) {
+export function buildPostMessage(post, pr, { headSha, videos = [] }) {
   // Fail closed BEFORE anything is built: the ref line comma-joins file names
   // and the poll splits on that comma, so a name that is not strictly safe (a
   // comma, a second path, whitespace…) could make one ✅ stamp a file the owner
@@ -80,10 +81,22 @@ export function buildPostMessage(post, pr, { headSha }) {
     throw new Error(`approval post ref line is ${refLine.length} characters (max ${REF_LINE_MAX_CHARS}) — file names too long to bind safely`);
   }
 
+  // A video draft (#7318) shows its poster still — the picture that posts if
+  // the video cannot — under a "VIDEO, N s" line that links the .mp4 itself.
+  // `videos` is the library index (social/library/videos.json), for the length.
   const images = [];
+  const videoLines = [];
   for (const d of post) {
-    const url = mediaUrlsFor({ media: asArray(d.media) }, MEDIA_BASE_URL)[0];
+    const media = asArray(d.media);
+    const [first, posterUrl] = mediaUrlsFor({ media }, MEDIA_BASE_URL);
+    const isVideo = isVideoItem({ media });
+    const url = isVideo ? posterUrl : first;
     if (url && !images.includes(url)) images.push(url);
+    if (isVideo) {
+      const secs = (Array.isArray(videos) ? videos : []).find((v) => v?.path === media[0])?.durationSec;
+      const line = `VIDEO${Number.isFinite(secs) ? `, ${Number(secs.toFixed(1))} s` : ''}: ${first}`;
+      if (!videoLines.includes(line)) videoLines.push(line);
+    }
   }
   // Every image embed gets the SAME ref url on purpose: Discord merges embeds
   // that share a url into one gallery, which suits a pair; the ref is still on
@@ -104,9 +117,10 @@ export function buildPostMessage(post, pr, { headSha }) {
     return { label, text: preparedBody(draft), isX: draft.platform === 'x' };
   });
 
-  const render = (budgets) => blocks
-    .flatMap((b, i) => [...(pair ? [b.label] : []), '```', clip(b.text, budgets[i]), '```'])
-    .join('\n');
+  const render = (budgets) => [
+    ...videoLines,
+    ...blocks.flatMap((b, i) => [...(pair ? [b.label] : []), '```', clip(b.text, budgets[i]), '```']),
+  ].join('\n');
 
   // Truncate (never chunk) until it fits: non-X captions first, then X — X is
   // cut last because it is the text the owner is approving word for word.

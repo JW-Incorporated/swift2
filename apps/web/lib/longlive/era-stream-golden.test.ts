@@ -11,6 +11,7 @@ import {
   inlineVideoMomentIds,
   assignFeedTiers,
   withInlineVideoTiers,
+  needsPosterStill,
 } from '@swift2/experience';
 import './theories'; // side effect: wires the real generated THEORIES_RAW into @swift2/experience
 import { contentForEra } from './content';
@@ -63,7 +64,10 @@ describe('OS-032 golden view-model: native pipeline matches web section order', 
     const referenceVideoOwnerIds = inlineVideoMomentIds(referenceVisible);
     const referenceTiers = withInlineVideoTiers(
       assignFeedTiers(referenceVisible, new Set()),
-      referenceVideoOwnerIds,
+      new Set([
+        ...referenceVideoOwnerIds,
+        ...referenceVisible.filter((i) => needsPosterStill(i, referenceVideoOwnerIds.has(i.id))).map((i) => i.id),
+      ]),
     );
 
     // The shared golden builder (what apps/mobile's native era stream calls).

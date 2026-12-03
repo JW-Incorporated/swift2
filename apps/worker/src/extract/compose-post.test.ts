@@ -50,13 +50,58 @@ describe('composePost', () => {
     const judgeFn = vi.fn<(s: unknown, i: JudgeInput) => Promise<typeof PASS>>(async () => PASS);
     const result = await composePost({ writer: store, judge: store, write, judgeFn }, INPUT);
     expect(judgeFn.mock.calls[0]![1]).toMatchObject({ observedOn: '2026-11-02' });
-    expect(judgeFn.mock.calls[0]![1]).not.toHaveProperty('headline');
+    expect(judgeFn.mock.calls[0]![1].headline).toBe(INPUT.headline);
     expect(result.status).toBe('ok');
     const judged = judgeFn.mock.calls[0]![1];
     expect(judged.context).toBe(INPUT.context.text);
     expect(judged.facts[0]).toContain('[f1]');
     expect(judged.citations).toHaveLength(SENTENCES.length);
     expect(judged.citations![5]).toEqual({ text: SENTENCES[5], refs: ['c1'] });
+  });
+
+  it('shows the judge the headline on the gate-rejected harness call too', async () => {
+    const write = vi.fn(async (): Promise<WriterResult> => ({ status: 'ok', draft: attempt(voiced([5, 6, 7, 8, 9])) }));
+    const judgeFn = vi.fn<(s: unknown, i: JudgeInput) => Promise<typeof PASS>>(async () => PASS);
+    await composePost({ writer: store, judge: store, write, judgeFn, judgeAll: true, noRewrite: true }, INPUT);
+    expect(judgeFn.mock.calls[0]![1].headline).toBe(INPUT.headline);
+  });
+
+  describe('lead flags are measurement only', () => {
+    const FLAGGED_HEADLINE = 'Taylor books Abbey Road session';
+    const run = async (headline: string, verdict: unknown) => {
+      const write = vi.fn(async (): Promise<WriterResult> => ({ status: 'ok', draft: attempt() }));
+      const judgeFn = vi.fn(async () => verdict);
+      const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+      const result = await composePost({ writer: store, judge: store, write, judgeFn: judgeFn as never }, { ...INPUT, headline });
+      const logged = log.mock.calls.map((c) => String(c[0])).filter((l) => l.startsWith('news-worker: lead flags='));
+      log.mockRestore();
+      return { result, write, judgeFn, logged };
+    };
+
+    it('records flags in the trace and one log line, without changing a publish', async () => {
+      const clean = await run(INPUT.headline, PASS);
+      const flagged = await run(FLAGGED_HEADLINE, PASS);
+      expect(clean.result.trace.leadFlags).toEqual([]);
+      expect(clean.logged).toEqual([]);
+      expect(flagged.result.trace.leadFlags).toEqual(['lead_withholds_headline_news']);
+      expect(flagged.logged).toHaveLength(1);
+      const outcome = (r: typeof clean) => ({ ...r.result, trace: undefined });
+      expect(outcome(flagged)).toEqual(outcome(clean));
+      expect(flagged.write).toHaveBeenCalledTimes(clean.write.mock.calls.length);
+      expect(flagged.judgeFn).toHaveBeenCalledTimes(clean.judgeFn.mock.calls.length);
+    });
+
+    it('does not change a hold or spend an extra rewrite', async () => {
+      const failing = { ...PASS, pass: false, scores: { ...PASS.scores, grounding: 2 } };
+      const clean = await run(INPUT.headline, failing);
+      const flagged = await run(FLAGGED_HEADLINE, failing);
+      expect(flagged.result).toMatchObject({ status: 'hold', reason: 'writing_quality:grounding' });
+      expect(flagged.result.status).toBe(clean.result.status);
+      expect((flagged.result as { reason: string }).reason).toBe((clean.result as { reason: string }).reason);
+      expect(flagged.write).toHaveBeenCalledTimes(2);
+      expect(clean.write).toHaveBeenCalledTimes(2);
+      expect(flagged.result.trace.rewrites).toBe(clean.result.trace.rewrites);
+    });
   });
 
   const voiced = (indexes: number[]) => PARAGRAPHS.map((p, pi) => ({

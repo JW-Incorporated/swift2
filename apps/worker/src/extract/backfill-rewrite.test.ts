@@ -7,6 +7,7 @@ import { factsHash, loadRewriteSelection, REWRITE_SINCE } from './backfill-rewri
 import { guardedRewrite } from './backfill-rewrite-write';
 import { runBackfill } from './backfill-run';
 import type { ForceDeps } from './backfill-types';
+import { processTextCompose } from './draft-checks.test-helpers';
 import type { ExtractUsageStore } from './usage-store';
 
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
@@ -192,6 +193,16 @@ describe('runBackfill rewrite mode', () => {
     expect(result).toMatchObject({ considered: 1, rewritten: 1, wroteBack: 1 });
     expect(f.inserts[0]?.values).toMatchObject({ facts: FACTS, writing_score: 3, reason: 'backfill_rewrite' });
     expect(f.items[0]).toMatchObject({ summary: LEAD, detail: BODY, writing_score: 4, facts: FACTS });
+  });
+
+  it('does not run the fresh-draft checks: a process-text draft is not held by them', async () => {
+    const f = fakeDb([row('a')]);
+    const { compose, seenStores } = processTextCompose();
+    const result = await run(f.db, { compose }, { dryRun: true, reportDir: reportDir() });
+    expect(seenStores).toHaveLength(1);
+    expect(seenStores[0]).not.toHaveProperty('draftChecks');
+    expect(Object.keys(result.force?.outcomes ?? {}).filter((o) => o.includes('process_text'))).toEqual([]);
+    expect(result.rewritten).toBe(1);
   });
 
   it('reports a concurrent facts change and leaves the row alone', async () => {

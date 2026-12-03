@@ -73,6 +73,10 @@ auto-merge) ONLY when the content itself genuinely needs a human decision.
   If none can be found, do NOT emit the item: comment what was searched on the
   ticket and route it to the Photo Enrichment / intake queue. Never ship text
   and rely on a later backfill; `photosReviewed` waives nothing.
+- **Look for the official video before a photo.** When the moment's subject was
+  filmed and an allowlisted channel has uploaded it, the item ships with that
+  video as `moment.video`, verified per the charter's step 3b. A photo is the
+  route when no such upload exists, not the default.
 - **Nothing stands between this content and the live site** — content PRs
   auto-merge on green. The privacy redlines and the sourcing bar are yours alone
   to enforce. That raises this lane's bar; it does not lower it.

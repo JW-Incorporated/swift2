@@ -10,9 +10,31 @@
 # nothing but the committed files. The judge scores the caption `body` only. No LLM ever runs in the approval
 # workflow.
 #
-# pull_request_target: this file and every script it runs come from main. The
-# PR's queue files are fetched as git objects and read/written as DATA only
-# (regular files only, in a separate worktree); nothing from the PR is executed.
+# Two entry points, one gate (#7355). `pull_request_target` on a tree/draft PR,
+# and `workflow_dispatch` on main with input `pr` (sent by social-judge-sweep.yml
+# on the 5-minute clock, or by the owner), because GitHub stopped starting
+# pull_request_target runs on this public repo on 2026-12-02 (observed on
+# auto-merge-content.yml from 22:46 UTC; inferred for this workflow, which has
+# had no pull request event since). The `resolve` job
+# (scripts/social/judge-target.mjs, no secrets) decides for both: PR open, base
+# main, same-repo head, tree/draft/* ref, PR author in TREE_PR_AUTHORS, every
+# commit author in TREE_COMMIT_AUTHORS, and for a dispatch a triggering actor
+# of sffan15-sys or github-actions[bot]. `judge` runs only on its ok and takes
+# the PR number, head ref and head sha from it; a head that moved after
+# `resolve` checked it fails the run (one attempt) instead of being judged. A
+# draft is judged once with both paths live: the sweep skips a PR whose head is
+# already judged, or that has a judge run for this PR newer than its head
+# commit (a dispatch named "social-draft-judge pr=<N>" by run-name, or a
+# pull_request_target run on its head branch; a pull_request_target
+# startup_failure does not count, a dispatch that fails to start does) that is
+# still running or succeeded. One failed run gets one retry, never more than
+# two runs per head.
+# The per-PR concurrency group serialises the two paths, and a second run finds
+# the first run's judge commit at the head and skips (below).
+#
+# Either way this file and every script it runs come from main. The PR's queue
+# files are fetched as git objects and read/written as DATA only (regular files
+# only, in a separate worktree); nothing from the PR is executed.
 #
 # After a judge commit lands with every score >= 4, this workflow dispatches
 # social-tree-approve.yml for the PR with SOCIAL_POSTER_PAT (the same identity
@@ -25,7 +47,9 @@
 # passes are named in a single PR comment, and only a pass-2 clean sweep
 # dispatches approval. A second failure changes nothing about what happens
 # next: the draft is not dispatched, goes stale and is retired by
-# scripts/social/retire-stale-drafts.mjs exactly as before. The bar itself is
+# scripts/social/retire-stale-drafts.mjs exactly as before — except that the
+# `rescue` job below closes it the same day and re-runs Tree once (at most one
+# rescue per UTC day, docs/decisions.md 2026-12-02). The bar itself is
 # untouched — every score still has to reach 4, scored by the same independent
 # judge, and a rewrite that fails the deterministic body gates (platform
 # length, the voice gates, the same link set) is discarded so the original
@@ -47,6 +71,8 @@
 # over judge-calibration/social/ (gold must clear every dimension, negatives
 # must fall on their expected one).
 name: social-draft-judge
+# A dispatched judge run is named for its PR (judgeRunTitle in scripts/social/judge-target.mjs) so the sweep can count it.
+run-name: ${{ inputs.pr != '' && format('social-draft-judge pr={0}', inputs.pr) || inputs.calibrate_models != '' && 'social-draft-judge calibration' || github.event.pull_request.title || 'social-draft-judge' }}
 
 on:
   pull_request_target:
@@ -59,33 +85,67 @@ on:
         description: "Comma list of judge models to calibrate against judge-calibration/social/ (e.g. claude-opus-5-5); non-zero exit when a model misses the bars"
         type: string
         default: ""
+      pr:
+        description: "Judge this tree/draft PR number (leave empty for a calibration run)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
+  # No environment and no secrets: decides from the API only (scripts/social/judge-target.mjs).
+  resolve:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'pull_request_target' || inputs.pr != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      ok: ${{ steps.target.outputs.ok }}
+      pr: ${{ steps.target.outputs.pr }}
+      head_ref: ${{ steps.target.outputs.head_ref }}
+      head_sha: ${{ steps.target.outputs.head_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Decide whether the judge may run on this PR
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+          EVENT_NAME: ${{ github.event_name }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+        run: node scripts/social/judge-target.mjs resolve --pr "$PR" --repo "$REPO"
+
   judge:
-    # PR author list = TREE_PR_AUTHORS in scripts/social/tree-approve-gate.mjs.
-    if: >-
-      github.event_name == 'pull_request_target' &&
-      startsWith(github.head_ref, 'tree/draft/') &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      (github.event.pull_request.user.login == 'claude[bot]' || github.event.pull_request.user.login == 'sffan15-sys')
+    needs: resolve
+    if: needs.resolve.outputs.ok == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # main-only environment (pull_request_target runs on the base ref); it holds SOCIAL_JUDGE_KEY.
+    outputs:
+      refused: ${{ steps.verdict.outputs.refused }}
+      pr: ${{ needs.resolve.outputs.pr }}
+    # main-only environment (both entry points run on main; resolve requires it); it holds SOCIAL_JUDGE_KEY.
     environment: social
     permissions:
       contents: write
       pull-requests: write
     # Never cancel: a cancel between the push and the dispatch would strand a passing draft.
     concurrency:
-      group: social-draft-judge-${{ github.event.pull_request.number }}
+      group: social-draft-judge-${{ needs.resolve.outputs.pr }}
       cancel-in-progress: false
     env:
       REPO: ${{ github.repository }}
-      PR: ${{ github.event.pull_request.number }}
-      HEAD_REF: ${{ github.head_ref }}
+      PR: ${{ needs.resolve.outputs.pr }}
+      HEAD_REF: ${{ needs.resolve.outputs.head_ref }}
+      RESOLVED_SHA: ${{ needs.resolve.outputs.head_sha }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -129,6 +189,11 @@ jobs:
             echo "head commit $HEAD_SHA is ours (\"$HEAD_SUBJECT\"); nothing to judge."
             echo "count=0" >> "$GITHUB_OUTPUT"
             exit 0
+          fi
+          # Judge only the head `resolve` checked (commit authors included); a moved head is the next sweep's.
+          if [ "$HEAD_SHA" != "$RESOLVED_SHA" ]; then
+            echo "::error::PR head moved after resolve checked it ($RESOLVED_SHA -> $HEAD_SHA); not judging an unchecked head" >&2
+            exit 1
           fi
           git worktree add --detach "$RUNNER_TEMP/pr" "$HEAD_SHA"
           : > "$RUNNER_TEMP/files.txt"
@@ -184,6 +249,7 @@ jobs:
       # Signs exactly the records the judge step wrote this run. Without the key the records stay
       # unsigned and approval does not enforce the judge (rollout; it warns loudly).
       - name: Sign the judge records
+        id: sign
         if: steps.pin.outputs.count != '0'
         env:
           SOCIAL_JUDGE_KEY: ${{ secrets.SOCIAL_JUDGE_KEY }}
@@ -195,6 +261,8 @@ jobs:
           if [ -s "$RUNNER_TEMP/judged2.json" ]; then
             node scripts/social/judge-drafts.mjs --sign "$RUNNER_TEMP/judged2.json"
           fi
+          # Only a run that really had the key signed anything; an unsigned record is never a refusal (rescue).
+          if [ -n "${SOCIAL_JUDGE_KEY:-}" ]; then echo "signed=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Commit the judge records to the PR branch
         id: push
@@ -240,8 +308,68 @@ jobs:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
         run: gh workflow run social-tree-approve.yml --repo "$REPO" --ref main -f pr="$PR"
 
+      # A refusal, not a failure: every earlier step succeeded (a judge/rewrite/sign/push error or a
+      # missing token fails its step, so this step never runs) and the last judge pass that ran
+      # still left a caption below the bar, with the records signed (no SOCIAL_JUDGE_KEY = no rescue). Hands the judge summaries to the `rescue` job.
+      - name: Record that the judge refused
+        id: verdict
+        if: steps.pin.outputs.count != '0' && steps.sign.outputs.signed == 'true' && ((steps.judge2.outcome == 'success' && steps.judge2.outputs.all_pass == 'false') || (steps.judge2.outcome == 'skipped' && steps.judge.outputs.all_pass == 'false'))
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/refusal"
+          for f in judge-summary.md judge-summary-2.md; do
+            [ -s "$RUNNER_TEMP/$f" ] && cp "$RUNNER_TEMP/$f" "$RUNNER_TEMP/refusal/$f"
+          done
+          echo "refused=true" >> "$GITHUB_OUTPUT"
+      - name: Upload the judge summaries for the rescue job
+        if: steps.verdict.outputs.refused == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: judge-refusal
+          path: ${{ runner.temp }}/refusal
+          retention-days: 1
+          if-no-files-found: ignore
+
+  # Same-day rescue (docs/decisions.md 2026-12-02): a draft the judge still refuses after its one
+  # rewrite is closed unmerged and Tree is re-dispatched once. Its own job so one concurrency group
+  # serialises every rescue and the once-per-UTC-day budget (in the script) cannot be raced. Never
+  # merges, approves or posts; SOCIAL_POSTER_PAT is the identity the approve dispatch already uses.
+  rescue:
+    needs: judge
+    if: needs.judge.outputs.refused == 'true' && vars.SOCIAL_RESCUE_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    concurrency:
+      group: social-same-day-rescue
+      cancel-in-progress: false
+    env:
+      REPO: ${{ github.repository }}
+      PR: ${{ needs.judge.outputs.pr }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      # The summaries only decorate the close comment; a missing artifact must not stop the rescue.
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: judge-refusal
+          path: ${{ runner.temp }}/refusal
+      - name: Close the refused draft and re-dispatch Tree once
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+          FREEZE: ${{ vars.SOCIAL_FREEZE }}
+          RESCUE_ENABLED: ${{ vars.SOCIAL_RESCUE_ENABLED }}
+          SUMMARY_DIR: ${{ runner.temp }}/refusal
+        run: node scripts/social/rescue-refused-draft.mjs --pr "$PR" --repo "$REPO" --summary "$SUMMARY_DIR/judge-summary.md" --summary "$SUMMARY_DIR/judge-summary-2.md" --apply
+
   calibrate:
-    if: github.event_name == 'workflow_dispatch' && inputs.calibrate_models != ''
+    if: github.event_name == 'workflow_dispatch' && inputs.calibrate_models != '' && inputs.pr == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

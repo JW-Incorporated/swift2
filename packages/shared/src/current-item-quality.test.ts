@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   CURRENT_ITEM_QUALITY_THRESHOLDS,
   IMAGE_HOST_ALLOWLIST,
+  QUALITY_HOLD_REASONS,
   SCOPED_IMAGE_HOST_ALLOWLIST,
   evaluateCurrentItemQuality,
   evaluateImageUrl,
   isAllowlistedImageHost,
+  isQualityHoldReason,
   liveTheoryHasValidImage,
   passesCurrentItemQualityGate,
   sentenceCount,
@@ -239,5 +241,23 @@ describe('two-pass (v2) rows: writing checks apply only when facts are present',
     const mid = Array(90).fill('word').join(' ');
     expect(evaluateCurrentItemQuality(baseItem({ detail: mid })).ok).toBe(true);
     expect(evaluateCurrentItemQuality(baseItem({ detail: mid, facts }))).toEqual({ ok: false, reason: 'detail_too_short' });
+  });
+
+  it('isQualityHoldReason accepts every reason the gate returns and nothing it does not', () => {
+    const failing = [
+      baseItem({ headline: '' }),
+      baseItem({ imageUrl: undefined }),
+      baseItem({ imageUrl: 'https://random-blog.example.com/x.jpg' }),
+      baseItem({ summary: 'Short one. Short two.' }),
+      baseItem({ detail: 'Too short.' }),
+      baseItem({ summary: LEAD, detail: hedged, facts }),
+      baseItem({ redlineOk: false }),
+    ];
+    const produced = new Set(failing.map((item) => evaluateCurrentItemQuality(item).reason));
+    for (const reason of produced) expect(isQualityHoldReason(reason)).toBe(true);
+    expect([...produced].sort()).toEqual([...QUALITY_HOLD_REASONS].sort());
+    for (const other of ['sighting_no_event', 'daily_tier2_cap', 'retired_below_floor', 'writing_quality:grounding', '', null, undefined]) {
+      expect(isQualityHoldReason(other)).toBe(false);
+    }
   });
 });

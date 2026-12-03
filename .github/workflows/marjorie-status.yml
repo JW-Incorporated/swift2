@@ -35,7 +35,12 @@ on:
     paths:
       - HUMAN-ACTIONS.md
       - "social/**"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      health_force:
+        description: Recompute the pipeline-health verdict now, even if the cached one is fresh
+        type: boolean
+        default: false
   issue_comment:
     types: [created]
 
@@ -50,6 +55,7 @@ jobs:
     # routine-marjorie-brief.yml's deliver job); checkout stays pinned to main.
     environment: ops
     permissions:
+      actions: read
       contents: read
       issues: write
       pull-requests: read
@@ -65,6 +71,19 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
+      # Pipeline-health verdict (scripts/ops/pipeline-health.mjs): public feed, git and
+      # gh only, no secret. Cached in the status issue body; recomputed at most every 6h
+      # while green, every run while not. Never fails the render.
+      - name: Cache the pipeline verdict
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
+          CONTENT_AUTOMERGE_FREEZE: ${{ vars.CONTENT_AUTOMERGE_FREEZE }}
+          ROUTINES_PAUSED: ${{ vars.ROUTINES_PAUSED }}
+        run: node scripts/ops/pipeline-health.mjs --apply ${{ inputs.health_force && '--force' || '' }}
       # The only step that sees VERCEL_TOKEN. It calls Vercel at most once a day
       # (the answer is cached in the status issue) and never prints the token.
       - name: Cache the daily site-usage numbers

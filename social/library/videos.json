@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "policy": "Own-rendered, silent screen captures of the live site only (docs/decisions.md 2026-12-02, issue #7318): no downloaded or re-uploaded official or broadcast footage, no audio track. Entries are added only by the renderer, through its own PR; a draft references one by id. Bounds: scripts/social/lib/video-library.mjs VIDEO_BOUNDS.",
+  "videos": [
+    {
+      "id": "vault-tloas-back-on-the-cma-stage-i-knew-it-i-knew-you-our-song-and-a-to-r2",
+      "path": "/social/library/video/vault-tloas-back-on-the-cma-stage-i-knew-it-i-knew-you-our-song-and-a-to-r2.mp4",
+      "posterPath": "/social/library/video/vault-tloas-back-on-the-cma-stage-i-knew-it-i-knew-you-our-song-and-a-to-r2.jpg",
+      "width": 720,
+      "height": 1280,
+      "durationSec": 8,
+      "bytes": 1054134,
+      "sha256": "4c57b17a281d9337c86ee9cedade3aba66c95c5cd08916744aab71fe32562838",
+      "posterWidth": 1080,
+      "posterHeight": 1350,
+      "itemId": "vault-tloas-back-on-the-cma-stage-i-knew-it-i-knew-you-our-song-and-a-to",
+      "description": "Silent screen recording of the Long Live page for the moment: Back on the CMA stage: \"I Knew It, I Knew You,\" \"Our Song,\" and a toast to Brooks & Dunn. It opens on the lead image and headline, then scrolls slowly down the page.",
+      "renderedAt": "2026-12-02T19:04:14.391Z",
+      "rendererVersion": "2"
+    }
+  ]
+}

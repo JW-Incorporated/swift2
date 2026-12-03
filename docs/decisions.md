@@ -7,6 +7,330 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — The social judge also starts from a trusted dispatch; a clock sweep dispatches it (#7355)
+
+**Decision (Claude, reversible).** `social-draft-judge.yml` gains a second entry point: `workflow_dispatch` on `main` with input `pr`. A new first job, `resolve` (`scripts/social/judge-target.mjs`, no environment, no secrets), gates both entry points: PR open, base `main`, same-repo head, `tree/draft/*` ref, PR author in `TREE_PR_AUTHORS`, every commit author in `TREE_COMMIT_AUTHORS`, and for a dispatch a triggering actor of `sffan15-sys` or `github-actions[bot]`. `judge` runs only on its ok and takes the PR number and head ref from it; `rescue` takes the PR from `judge`; `calibrate` now requires an empty `pr`. A new dispatch-only `social-judge-sweep.yml`, on the 5-minute clock (14-minute gap), dispatches the judge for open drafts that pass `resolve`, whose head is not the judge's or the stamp's own commit, that have a changed queue file without a judge record for its current body, and whose judge runs newer than the head commit allow it; at most 3 per sweep. Only runs for that PR count: a dispatch the new `run-name` titles `social-draft-judge pr=<N>`, or a `pull_request_target` run on the PR's head branch, never a `pull_request_target` `startup_failure` (the blocked start itself), a calibration run or another PR's run; a dispatched run that fails to start counts as a failed attempt. The judge also fails, rather than judges, a PR whose head moved after `resolve` checked it (`RESOLVED_SHA`). A running or successful counted run is a skip; one failed, cancelled or timed-out run gets one retry; two counted runs are a skip, so never more than two judge runs per head commit. A missed skip only costs a duplicate run that finds the judge commit at the head; a wrong skip costs the day's post, so the rule is kept narrow.
+
+**Why.** Since 2026-12-02 GitHub does not start `pull_request_target` runs on this public repo (runs end in `startup_failure`; observed on `auto-merge-content.yml` from 22:46 UTC on 2026-12-02, inferred for the judge, which has had no pull request event since), and that trigger was the judge's only entry point; without a judge record `social-tree-approve.yml` refuses every draft, so nothing posts. Whether to re-allow the trigger is a pending owner decision; this keeps posting independent of it. Both paths can stay live: a judge run, then a judge commit at the head, makes the other path skip.
+
+**Unchanged.** The judge's bar (every score at least 4), its rubric, rewrite pass and commits, the keys (`SOCIAL_JUDGE_KEY`, `SOCIAL_APPROVAL_KEY`), the approval workflow, and who may approve.
+
+**Reversal.** Revert the commit; the `pull_request_target` path works alone again once GitHub starts it.
+
+---
+
+## 2026-12-02 — News worker: a merge can no longer publish an item held for significance, a cap or a retire
+
+**Amended 2026-12-02 (Claude, reversible, #7350).** A judge hold `writing_quality:<x>` is no longer kept when the merge writes a rewrite the writing judge passed (the merge input carries a `writingScore`, which `composePost` only returns on a judge pass, and the rewrite passes the quality gate so its text is what gets written): the post-merge quality gate decides, as for a copy-quality hold, and a release logs `news-worker: dedupe: merge_released item=<id> from=<reason>`. Every other reason below is still kept. The `cycle complete` summary now counts `mergedIntoHeld` and `mergeReleased`.
+
+**Decision (Claude, reversible).** `mergeNewFactsIntoOriginal` (same-event dedupe, Content fix 7) reads the original's `redline_ok` and `quality_hold_reason` before it writes visibility.
+- **Visible original:** unchanged; it can still become held if the merged copy fails the quality gate.
+- **Held for a reason the copy-quality gate sets** (`isQualityHoldReason`, derived from `QUALITY_HOLD_REASONS` in `packages/shared/src/current-item-quality.ts`): unchanged; visibility is recomputed, so a merge that brings an image or a passing rewrite can still cure it.
+- **Held for any other reason** (significance such as `sighting_no_event`, caps such as `daily_tier2_cap`, `retired_*`, the judge's `writing_quality:<x>`, an unknown reason, or no reason, as on a retracted row; the existing `retracted_at` guard still blocks any visibility write to a retracted row): text, sources, image, heat and facts update as before, but no visibility write is sent, the reason is untouched, and the function returns `{ redlineOk: false, holdReason: <existing> }`.
+- **Logs.** `news-worker: dedupe: merged story=<id> into=<id> target_visible=<bool> target_hold=<reason|none>` for every merge in the extract stage, and `news-worker: dedupe: merge_kept_hold item=<id> hold=<reason|none>` when the third case applies. Ids, booleans and reason codes only. The `cycle complete` counters are not added yet, because that log is built in `apps/worker/src/index.ts`, which another open PR is editing. Until then, count these lines in the run logs (tracked in #7346).
+
+**Why.** The merge rewrote visibility from the copy-quality gate alone, and that gate knows nothing about significance, cap or retire holds. So an item held as `sighting_no_event` became visible after another story merged into it in the same run.
+
+**Deliberately not changed.** A held item still absorbs new stories about its event (#7350). Bypassing held matches was built and then withdrawn after review, for three reasons. Folding a `missing_image` new row into an incurably held one would hide the only row the held-image pass could cure. The same-event gate does not prefer visible matches, so a bypass could publish a second visible item for the same event. And repeat stories that are now discarded for free would each spend significance, writer and judge calls. The same-event matcher, floor, significance rules, caps and `held-image-pass.ts` are untouched.
+
+---
+
+## 2026-12-02 — News worker: story-grouping rule v2 ships in shadow mode
+
+**Decision (Claude, reversible).** The worker computes a second story-grouping rule beside the current one and logs where they disagree; the current rule still makes every real decision. `NEWS_CLUSTER_V2` = `off` (v2 not computed) | `shadow` (default when unset or unknown; an unknown value also logs one warning) | `on` (v2 decides). Code: `packages/shared/src/news/cluster-v2.ts` (pure rule), `apps/worker/src/pipeline/cluster-v2-shadow.ts` (switch, comparison, stats). The current rule (`cross-outlet-similarity.ts`, `cluster.ts`) is unchanged.
+
+**Measured problem.** A replay of the current rule over a 14-day dump (394 stories, 553 articles, every headline hand-grouped into events): 15 of the 43 multi-source production stories mix different events (111 different-event cross-outlet pairs in the replay). Causes: the shared-capitalised-phrase signal fires on generic names ("Travis Kelce") and on outlet names, because stored titles keep Google News's " - Outlet" suffix; and single-link chaining (an item joins when it matches any member). It also splits 54 real events across two or more stories.
+
+**The v2 rule** (the research reference implementation, reproduced exactly):
+- **Title cleaning.** The worker strips the outlet suffix with `OUTLET_SUFFIX_PATTERN` (`story-sources.ts`, the pattern source attribution already used). v2 then drops a leading `exclusive|opinion|video|watch` label followed by `:` or `|`, drops possessive `'s`, lowercases, NFKD-normalises and removes accents, turns non-`[a-z0-9]` into spaces, keeps words of 2+ characters outside the shared `STOPWORDS` and `CLUSTER_V2_EXTRA_STOPWORDS` (artist names, generic news words), stems (`cmas`→`cma`; `-ies`→`-y` over 4 letters; a final `s` dropped over 3 letters unless `ss/us/is`) and de-duplicates.
+- **Rarity score.** `ln((n+1)/(df+1)) + 1`, where `df` counts titles containing the word among the 72h candidate window's items plus the current batch, and `n = max(that title count, 20)`. A word is rare at score ≥ 3.
+- **Pair test.** An equal canonical URL joins first, with no time limit. Otherwise: publish times within 48h AND weighted cosine (each word weighted by its score squared) ≥ 0.42 AND at least 2 shared rare words. Unknown publish time: only the URL can join.
+- **Linkage.** The batch is taken earliest publish time first (unknown sorts first, as in `clusterBatch`). A story qualifies only if the item also passes the pair test against the story's earliest item; among qualifying stories the one with the most matching members wins, the first found on a tie; stories formed earlier in the same batch are candidates.
+- Thresholds are the `CLUSTER_V2_*` constants in `cluster-v2.ts`.
+
+On the same set v2 scored 0 different-event joins and 0 mixed stories, raising events with 2+ outlets from 14 to 40 and events clearing the source floor from 55 to 71.
+
+**Why shadow first.** The thresholds were tuned on the same data they were scored on, by a single annotator, with a thin margin (cosine 0.40 already admits a false join), and the rule's behaviour depends on which titles the rarity table is built from.
+
+**Before turning this on:**
+1. The pair test alone joins at least three different-event pairs in the labelled set (the `precision-gap` fixture rows: two sports items, two year-end chart items, two items about the same person). The replay's zero different-event joins depended on the earliest-item rule and on arrival order, not on the pair test rejecting them.
+2. Under a per-cycle rarity table (titles from the 72h before the later item), two of the three still join.
+3. The thresholds were tuned on the same data they were scored on (single annotator, thin margin: cosine 0.40 already admits a false join).
+4. Over at least 7 days of shadow, read by hand every `cluster: shadow` line behind `clusterShadowJoinOnly` and `clusterShadowDifferentStory` and find zero different-event joins; confirm the `clusterShadowSplitOnly` cases are current-rule false joins; `clusterShadowErrors` stays 0.
+
+**What to read during shadow.** Once per cycle `cluster: candidates=<rows> window_h=72 stories=<n>` (plus a warning when rows is exactly 1000, the database API page size: the 72h query has no `.limit()`, so a full page may be a truncated window). One `cluster: shadow` line per item where the rules disagree: what current did and what v2 would do, and for a v2 join the rule, hours apart, cosine and the shared rare words. The `cycle complete` stats carry `clusterCandidates`, `clusterShadowAgree`, `clusterShadowJoinOnly` (v2 joins, current does not), `clusterShadowSplitOnly` (current joins, v2 does not), `clusterShadowDifferentStory` and `clusterShadowErrors`. A v2 failure is caught, counted and logged as one `cluster: v2_error` line and never changes a decision (in `on` mode the cycle falls back to the current rule's decision).
+
+**Criteria for `on` (proposed).** Item 4 of "Before turning this on" above, read by a person or an agent, in a separate change. In `on` mode each join logs `cluster: join` with the same fields.
+
+**Fixtures.** `packages/shared/src/news/__fixtures__/cluster-v2-pairs.json`: 40 research pairs with a pinned rarity table (n = 553, counts for the fixture words only): 12 same-event (join), 6 known misses (recall gaps, no join), 11 hard negatives (no join), 3 precision gaps (different events the pair test joins today), 8 current-rule false joins (no join). A future fix flips a known miss or a precision gap on purpose.
+
+**Quick fixes to the current rule, measured, not shipped** (same replay; pair counts are cross-outlet pairs; "same-night" = same occasion, different moment):
+
+| Variant | Different-event joins | Same-night joins | Events with 2+ outlets | Events clearing the floor | Mixed stories |
+|---|---|---|---|---|---|
+| current | 111 | 401 | 14 | 55 | 14 |
+| (a) outlet suffix stripped | 110 | 402 | 17 | 57 | 11 |
+| (b) first-item linkage | 42 | 257 | 20 | 57 | 12 |
+| (c) both | 42 | 257 | 23 | 59 | 10 |
+| v2 | 0 | 12 | 40 | 71 | 0 |
+
+**Reversal.** `NEWS_CLUSTER_V2: 'off'` in `news-worker.yml` stops the computation; shadow changes nothing to undo. After a later switch to `on`, setting `shadow` or `off` returns decisions to the current rule for new items (stories already formed stay as formed).
+
+---
+
+## 2026-12-02 — News outlets: subdomain tier lookup, Google News redirects never count as a host, 15 clear-case outlets added
+
+**Decision (Claude, reversible).** (1) `lookupOutletTier` falls back to parent domains (full host, then one leading label stripped at a time, never below two labels; an exact key always wins), so `ftw.usatoday.com` and `amp.axios.com` resolve like `usatoday.com` and `axios.com`; it now agrees with `isEstablishedDomain`. (2) `sourcesClearFloor` drops `news.google.com` from its host set, so an unresolved redirect is not one of the "two distinct hosts" (`apps/worker/README.md`: only a resolved publisher link earns a tier or corroborates). (3) Added as established: foxnews.com, independent.co.uk, the-independent.com, irishtimes.com, latimes.com, wsj.com, barrons.com, telegraph.co.uk, cbc.ca, scmp.com, upi.com, axios.com, thewrap.com, musicweek.com, musicrow.com (national news desks, a wire service, music and entertainment trade papers).
+
+**Why / measured.** On a 14-day dump the 15 outlets let about 11 more stories clear the floor, most of them duplicates of events already published; the lookup fix affects only subdomain links; the redirect-host fix would have changed one story (a `news.google.com` link plus one publisher subdomain cleared the floor).
+
+**Unchanged.** The floor rule (one official/established source, or two distinct hosts), and the refusals above (Yahoo, E! Online, InStyle, Page Six, Cosmopolitan, TMZ, Daily Mail, gossip and shopping outlets). `ew.com` and `vulture.com` are not added. The rumor `sourceTier` gate reads the same list, so it also accepts the 15 domains.
+
+**Follow-ups.** Same-publisher subdomains still count as two hosts (`yahoo.com` plus `sports.yahoo.com`). Stored rows keep their old tier until re-resolved.
+
+---
+
+## 2026-12-02 — The judge scores the lead as if the headline were not shown; three teaser-lead negatives
+
+**Decision (Claude, reversible).** Follows "News leads state the news" below. The `context` rubric in `judge-prompt.ts` now says to judge the lead as if the HEADLINE line were not shown (a reader who sees only the lead must learn who did what), and a lead that only makes sense after the headline scores 2 or lower; the score-2 anchor gains the same case. No dimension, bar, schema or display order changed, and `leadFlags` stays measurement only.
+- **Fixtures:** three negatives added (11 total), each a gold copy differing only in `lead`: `neg-teaser-no-news` (base `b4e221b7a812`, an event with no news stated), `neg-teaser-needs-headline` (base `469929ed34a0`, "this" with no referent) and `neg-teaser-hint-only` (base `3048a3491cb0`, only hints that something changed). All must fail on `context`.
+- **Gold edit:** the `3048a3491cb0` lead said the site "has given it a room of its own" and never said an archive section was added. Its first sentence now reads "Taylor's official site has added an archive section for her debut album, which is turning 20." (facts f1, f3 unchanged). The same edit is applied to `neg-voice-mean`, which reused that lead verbatim. The other gold leads state the news and are unchanged.
+
+**Why.** The judge saw the headline before the lead, so a lead that only made sense after the headline could pass, and no fixture proved the judge catches a teaser lead.
+
+- **Second gold edit (repetition):** two calibration runs of the judge already on `main` (2026-12-02) failed gold `b4e221b7a812` on `non_repetition` in 3 of 6 passes, each time for the same reason: the publishing deal at 14 is stated in the lead, in the speech sentence and again in the reaction line. One run missed the gold bar because of it (4, 4, 4 of 5). The reaction line now reads "It is a sweet full-circle moment." in the gold post and in the negative that copies it. The bar is unchanged.
+- **Third gold edit (stock closers):** the first run that really tested this branch (11 of 11 negatives, 30 of 30 legacy) failed gold on `voice`: `3048a3491cb0` in all three passes and `9cad19630278` in one, each time naming a "Swifties will happily ..." closing line, the stock closer the writer's draft checks have rejected since "Fresh-draft checks" above. Gold must model the current rules, so both closers are now specific to the story, and the `3048a3491cb0` lead (flattened by the first gold edit) reads "Taylor's official site has given her debut album its own archive section as the record turns 20. Fans spotted the new section in late October, ..." (same edits in the negatives that copy those lines).
+- **`code_ref` never took effect:** `writer-tune.yml` checked out `code_ref`, then `setup-repo` checked out the dispatch ref again, so every "branch" run tested the dispatch ref (the summary's `codeSha` and the negative count show it). `setup-repo` now gets the same ref. Until this is on `main`, test a branch by dispatching the workflow on that branch.
+
+**Calibration (required before merge).** The run required by "News leads state the news" must pass on this branch before merge: `writer-tune.yml` dispatched on this branch, `calibrate_models=claude-opus-5-5`, 11 of 11 negatives failing on their named dimension. **Passed 2026-12-02** (run 46980965817 on commit `1b843ddaf`): gold 5, 5, 5 of 5; negatives 11 of 11; legacy 30 of 30.
+
+**Reversal.** Revert the commit.
+
+---
+
+## 2026-12-02 — The pipeline-health verdict raises one alert, and alerts already tracked as human actions do not turn it red
+
+**Decision (Claude, reversible).** A red verdict opens ONE `watchdog-alert` issue, `Pipeline health is red`, only after two consecutive red computations (or a stale cache, which is red at once); it re-raises only when the set of red check ids changes, and closes on the first non-red computation. Separately, an open `watchdog-alert` that an open `HUMAN-ACTIONS.md` entry names by issue number no longer counts toward A1; it is listed in the info line A1H as HA numbers. The alert runs as an hourly step in `watchdog.yml`, which already holds the alerting environment and `issues: write`.
+
+**Why.** #7337 reported a verdict but notified nobody, and a red nobody hears about is another silent failure. A1 was red on alerts waiting on the owner and already tracked (#6624 -> HA #150), which would hold the alert open forever and teach everyone to ignore it. Two consecutive reds filters a one-hour blip; re-raising only on a changed set keeps a standing red from posting hourly. The ids last announced are read back from the alert issue itself (no new store); any author can post that line, which at worst suppresses one re-raise, never the alert.
+
+**Alternatives.** Alert on the first red (noisy); re-raise every hour (noise); host the step in `marjorie-status.yml` (works, but the watchdog job is where every other alert already lives); match entries by workflow name (no current entry needs it).
+
+---
+
+## 2026-12-02 — A reviewed batch of corrections can be applied to published live items
+
+**Decision (reversible).** The `correct-current-item` workflow (main only, dispatch only) takes `batch` (a file name in `scripts/news/batches/`, matched against `^[a-z0-9][a-z0-9-]{0,80}\.json$`) and `apply_batch` (false by default, a dry run that writes nothing). It runs `scripts/news/correct-live-batch.mjs`; the headline and video modes are unchanged, and the three modes refuse to run together. The first batch is `2026-12-02-feed-audit.json`, from an editor's audit of the 53 live items.
+- **What a batch may change.** Only: `headline`, `summary` or `detail` by one exact replacement (`old` must occur exactly once in the item's current value, applied in file order against the running text, headline at most 140 characters, replacement text through the redline output screen); one fact's `claim`; a duplicate's `merged_into` and `expires_at` with the survivor's `sources`, `heat`, `source_tier` and `last_checked_on` (the worker's `markDuplicateMerged`, `unionSources` and `bestSourceTier`, the same columns `mergeNewFactsIntoOriginal` sets; facts are not carried, as in the worker's discard path; there is no `carry` key, carried facts go in an edit on the survivor); a retired item's `expires_at`. Edits snapshot the old copy once per item per run (`manual_correction`) and mirror the `current:<id>` `knowledge_doc` (title for the headline, text for summary and detail); merge and retire also hide the duplicate's or retired item's doc by `expires_at` and merge mirrors the survivor's doc `sources`. Sources are never added or removed by hand and images never change.
+- **Guards.** A malformed file (including a `carry` key) fails the whole run before any query. An item must be one the site serves: the filters of `getCurrentItems` (era, redline ok, not retracted, promoted or merged, unexpired), not `liveItems`, whose extra 90-day `observed_on` window would refuse the July wedding items the feed still serves. **Publish gate:** the feed drops any item failing `passesCurrentItemQualityGate`, so the planner applies all of an item's edits in order to a scratch copy and runs `evaluateCurrentItemQuality` (built the way `current-map.ts` builds the feed's item); an item that passes today and would fail after, or already fails, has every edit refused, and a merge survivor whose combined sources would fail is refused. The dry run prints `gate <id>: before ok, after ok` per edited item. Each write is guarded on the `updated_at` the run last saw, `retracted_at` and `merged_into` null; a merge also re-reads the duplicate first and refuses if it changed. A refused op never stops the others and is not a job failure. A database error mid-op marks that op `failed`, the remaining ops still run, and the job exits non-zero.
+- **Retire is quiet.** It sets `expires_at` to now, which the feed already filters on. Nothing deletes expired `current_item` rows and no notification reads the column. It was chosen over the worker's `retireRow` (hold reason `retired_*` plus `--clear-retired` as the undo) because `retireRow` leaves the item a dedupe candidate, and a later same-event story's `mergeNewFactsIntoOriginal` recomputes `redline_ok` and can re-show a retired row; an expired item is not a candidate. The cost is a manual undo. Not a retraction (`tidewatch-retract.yml` notifies and is for public retractions). A story already extracted is not re-extracted (`news_story.extracted_at` stays set and `reopenUnpublished` skips stories that have an item row), but a new story cluster about the same event can write a new item once the retired one has expired.
+- **Reversal.** Apply prints one `UNDO ...` line per op before its first write. Edits: the `manual_correction` snapshot row, `node scripts/news/restore-copy-snapshot.mjs --id <id> --no-dry-run` (it does not restore doc title/text; re-run an edit to re-mirror). Merge: the line gives the duplicate's previous `expires_at` (set it back and `merged_into = null`), the survivor's previous `sources`, `heat`, `source_tier`, `last_checked_on`, and the docs' previous `expires_at` and `sources`. Retire: set `expires_at` back on the item and its doc to the printed value.
+
+---
+
+## 2026-12-02 — Fresh-draft checks: stock closers, process text and said-to hedges send a news draft back
+
+**Decision (Claude, reversible).** `evaluateCurrentItemWriting` gains a `draft` option, off by default. `composePost` sets it only when its caller opts in with `draftChecks: true`. The only callers that opt in are the hourly live cycle's two compose paths in `apps/worker/src/extract/v2-stage.ts`: `composeForStory` (new items) and `rewriteMergedForStory` (the merge rewrite). Backfill (`backfill-force.ts`, `backfill-rewrite.ts`), shadow mode, the tuning and calibration harness, and every read-time caller never run the checks. With the option on, the gate also reports:
+- `stock_closer:<label>`: a closer that could end any story (writer prompt: "Never write a stock closer that could follow any story"), from a short list seeded from the live feed.
+- `process_text:<label>`: the pipeline describing itself ("automated monitoring", "alerts do not specify", "the provided facts", a leaked `[f1]` id).
+- `hedge_said_to`: "is/was said/reported/believed to be/have" and "reported as" in the lead or body, added to the existing hedge count under the existing limits (lead 0, body 2). The headline is not counted, because the writer cannot rewrite it.
+The phrases live in `packages/shared/src/current-item-draft-checks.ts`, not `voice/rules.json`, because the social and content gates read that file. Quoted spans are never checked.
+
+**Strict vs advisory (coordinator ruling, same day).** `process_text` is strict. `stock_closer` and `hedge_said_to` are advisory: they can improve a post, but they can never hold one, because stories are scarce.
+- **Strict.** `process_text`, or any older gate reason, takes the existing path: the one rewrite with every reason named, then `writing_quality:<reason>` on a second failure.
+- **Advisory only.** When the original draft (D0) trips only advisory checks, it gets the one rewrite with the phrase named (D1). D1 is gated with advisory reasons ignored.
+  - If D1 passes the gate and the judge, D1 publishes.
+  - If D1 fails a strict gate reason, is invalid, defers, or fails the judge, `composePost` judges D0 exactly as it would have been judged before this change. D0 publishes if it passes; otherwise it is held with D0's judge reason.
+- **On any rewrite, advisory reasons are ignored.** So no hold reason is ever `writing_quality:stock_closer:*` or `writing_quality:hedge_said_to`.
+
+**Calls per story.** A story still gets at most two writer calls and two judge calls. The fallback branch is D0 write, D1 write, D1 judge, D0 judge; today's worst case is D0 write, D0 judge, D1 write, D1 judge. Each call reserves once on its own ledger (`usage_daily` writer/judge, per-run and daily caps), so the ledgers see the same per-story maximum.
+
+**Budget effect.** No single story spends more than today's worst case. But a story whose first draft trips any check now spends a second writer call where it used to spend one: the current copy of 16 of the 53 live items trips one. So the per-run writer cap (`WRITER_PER_RUN_CAP`, 40) is reached sooner. Once it is spent, the rest of the cycle's stories defer (`writerBudgetExhausted`). A deferral also counts toward `V2_MAX_ATTEMPTS = 3`, after which a story is given up. Watch `draftCheckTrips`, `draftFallbacksToOriginal` and `writerBudgetExhausted` in the `cycle complete` log for the first days. If the cap bites, set `NEWS_WRITER_DRAFT_CHECKS=off`.
+
+**Visible.** Each trip logs `news-worker: draft check story=<id> check=<reason> matched="<text>"`. An advisory trip that survives the rewrite logs `advisory_after_rewrite=...`, and a fallback logs one line. The cycle stats gain `draftCheckTrips` (per reason) and `draftFallbacksToOriginal`.
+
+**Known limit.** If D0 fails the judge in the fallback, it is held. Without this change, D0 would have had a judge-feedback rewrite. That case is not strictly "never worse": it would need a third writer call, which the budget does not allow.
+
+**Stored rows are untouched.** Read-time callers (`evaluateCurrentItemQuality`, the feed filters, the watchdog) never pass `draft`, so a live item can never disappear because of these checks. A test proves this.
+
+**Not covered.** Teaser leads stay with the judge: `leadFlags` remains measurement only, per the decision below. Cross-item repetition was dropped, with one live hit. Hedging a fact its own sources confirm is out of scope, because the gate does not receive fact confidence. Self-contradiction and stale tense are not covered either.
+
+**Off switch.** Set the env var `NEWS_WRITER_DRAFT_CHECKS` to `off` (or `0`, `false`, `disabled` or `no`) for the worker. Unset means on. Reversal: revert the commit.
+
+---
+
+## 2026-12-02 — A supervised path attaches a checked official video to an existing live item
+
+**Decision (reversible).** The `correct-current-item` workflow (main only, dispatch only) takes a `video_pairs` input: up to 25 `itemId:videoId` pairs, with `apply_video` false by default (a dry run that writes nothing). It runs `scripts/news/attach-live-video.mjs`; the headline correction is unchanged. This is for backfilling the live items the embed pass will not reach (#7320).
+- **Rules enforced, by calling the embed pass's own code.** The item must be a live item by `liveItems` (redline ok, not retracted, promoted or merged, unexpired) and have no embed; the video must not be in the curated seed (`readCuratedVideoIds`) and must not be on another live item; it must pass `resolveYouTubeEmbed` (allowlisted channel and oEmbed, no second verifier). A pair that fails any rule is refused with a reason and the other pairs still run; a refusal is not a job failure. Bad ids, more than 25 pairs, or a database or network error fail the job before or at the point of error.
+- **What it may write.** Only `embed`, a credit appended to `sources` when the video is not already credited, and `updated_at`, through `attachVerifiedEmbed` (shared with the pass, guarded on `id`, `embed is null`, `retracted_at is null`). It cannot publish, un-hold, re-rank or edit anything else, and never writes `news_story`.
+- **Reversal.** `update current_item set embed = null where id = '<id>'` for the item (the log lists every item id, video id and channel); the credit it added to `sources` is harmless and can be removed by hand.
+
+---
+
+## 2026-12-02 — Live items gain a late official video; the curated lane owns a video once it is curated
+
+**Decision (reversible).** The news worker runs an embed pass at the end of every cycle (`apps/worker/src/extract/embed-pass.ts`, #7320). The lane rule is the one set in the build brief for #7320; the slice 6 entry below had left it open as an owner call.
+- **Lane ownership.** A video belongs to the curated lane once the seed cites its id. The pass never attaches such an id to a live item, and it removes the embed from a live item whose id is later curated, so that item is an image card again. This also covers embeds set at extraction, which nothing removed before. The lookup is the one ingest uses (`readCuratedVideoIds`); if the seed cannot be read or yields no ids the pass stops and attaches nothing.
+- **Attach.** A published live item with no embed takes a video from a source that attached to its story after the item was written, when `resolveYouTubeEmbed` accepts it (the same allowlist and oEmbed check as extraction; there is no second verifier). The source becomes a credit on the item. Text, facts, date, image, heat, tier and every gate column are untouched: the pass cannot publish, un-hold, re-rank or re-open anything, and it never writes to `news_story`.
+- **One video per item.** Taylor Swift's own channel first, then the earliest upload, then the video id. A video already on another live item is skipped.
+- **Bounds.** Items inside their feed life (90 days, `CURRENT_ITEM_EXPIRY_DAYS`); at most 5 embeds attached and 15 videos verified per cycle, one oEmbed call per video per cycle. A source is considered only for the 24 hours after it attached, so a video that fails verification is tried on at most that day's cycles and then never again. No marker is stored and no column was added.
+- **Kill switch and visibility.** `NEWS_EMBED_PASS` in `news-worker.yml` (`'on'`; unset is on; `off`, `0`, `false`, `disabled` and `no` turn it off, any case). The `cycle complete` stats carry `embedsChecked`, `embedsAttached`, `embedsCleared` and `embedPassWarnings`, and every attach, clear and rejected candidate logs the item id, video id and channel. A failure in the pass is a warning, never a cycle error.
+
+**Why.** News about an event is published hours before the official video goes up. The upload then joins the story as one more source, but extraction selects only stories it has not extracted, so the embed was never resolved: 0 of 52 live items had a video on 2026-12-02. Remembering a failed check on the item was rejected: the nearest existing column is `updated_at`, which the masthead shows as "Updated Nh ago", and a one-shot check would lose a video to a single oEmbed timeout.
+
+**Not covered.** An upload that forms its own story and is merged into an existing item by the same-event gate (#7320 item 1), and sources that attached more than 24 hours before the first cycle running this code, and a source that joined the story after extraction loaded it but before the item row was written (its `created_at` is earlier than the item's, so the pass does not count it as late).
+
+**Reversal.** Set `NEWS_EMBED_PASS: 'off'` in `news-worker.yml`. Embeds already attached stay until cleared by hand (`update current_item set embed = null, media_kind = 'image'` on those rows); reverting the commit removes the pass.
+
+## 2026-12-02 — Video-first slice 6: allowlisted YouTube channels become worker sources; supply measured
+
+**Decision (Claude, reversible; the tier list is the owner's to sign off).** Plan: `docs/plans/2026-10-31-video-first.md` slice 6.
+- **Sources.** `20261202010000_news_sources_video_channels.sql` adds 11 `news_source` rows, each keyed on a channel id already in `packages/shared/src/youtube-channels.mjs`: GRAMMYs, MTV, American Music Awards, The Tonight Show, Late Night with Seth Meyers, The Late Show, Saturday Night Live, The Graham Norton Show, TODAY, Good Morning America, Jimmy Kimmel Live. All are `rss`, tier `established` (broadcast-network shows and major award shows), enabled, and filtered to uploads that name Taylor Swift in the title (`requiredMention` plus the new `mentionScope: "title"`). The plan says 28 channels; the committed list has 14, and no channel outside it was added.
+- **Left out, pending an owner call:** Apple Music (a streaming service's own channel, neither a broadcaster nor an award show) and New Heights (a podcast; its Taylor-titled uploads are mostly relationship talk, which the 2026-11-08 ruling restricts). Both stay on the embed allowlist.
+- **Lane.** Normal cycle only, no `config.primary`. The primary lane detects first-party announcements, makes no LLM calls and so can never publish, and is not scheduled today.
+- **Dedupe on video id.** Ingest drops any upload whose id the curated seed already cites (`apps/worker/src/sources/curated-videos.ts`, the same matcher appearance discovery uses for "already-in-seed", now in `packages/shared/src/youtube-video-ids.mjs`). An upload already ingested is never ingested again (`news_raw_item` is unique on source and external id). The LLM same-event gate is unchanged.
+- **Run health.** The ingest alerting rules of 2026-11-10 are unchanged. 12 of about 26 enabled sources are now YouTube feeds (15 polled in run 46933910641, plus these 11); all 12 failing in a feed outage is still not a majority (24 is not more than 26). The one accommodation is in the migration: new rows start with `last_polled_at = now()`. Ingest reads that column as the last success and treats null as stale, so an unseeded row whose first poll hit a YouTube feed flake would report "(no success in >48h)" as an error on every run. The seed gives a new row the 48h grace an established row has, once, since ingest writes the column on success only. A channel that never works still surfaces, as a warning on every run and as the "presumed dead" warning from its 24th consecutive failure (`DEAD_SOURCE_FAILURES`); it is an error only if the 48h pass before that 24th failure.
+
+**Not built: `discover.mjs` skipping what the worker already published.** The plan line would stop the intake issue for a video that is already live, and the intake issue is what carries three other lanes: permanent curation (a Vault video record or moment; a live item expires), Tree's `social/inbox` fact sheet, and the `official_youtube` notification. For Taylor's own channel, already a worker source, that would end all three whenever the worker polls first. A video curated after it went live can therefore still appear in both lanes; the fix belongs on the live side (the live item yields to the curated record) and needs an owner call.
+
+**Measured supply (2026-12-02).** The appearance-discovery ledger covers the same channels and title rule since 2026-08-14: 24 matching uploads from the 13 non-Taylor channels in 110 days (22 from the 11 added here), 5 in the last 30 days (all from the 11). That is a little over one candidate a week before any gate, against 52 live items, so this slice cannot reach the 30% target of plan §4 by itself. The architect's early warning (under one new video per three days means supply is the bottleneck) applies.
+
+**What still stops a candidate (unchanged, by design).** The significance rules hold another celebrity remarking on her, which is how several of those titles read. A tier-2 video counts against the 4-a-day tier-2 cap like any other item. The writer needs a 120-word body in which every sentence cites a fact, and a YouTube feed entry gives the extractor a title and nothing else. A clip of an event that already has a live item is merged or discarded by the same-event gate, and a merge does not carry the embed across. Taylor's own CMA performance upload (2026-11-19, her only upload in 30 days) is on none of the 52 live items: six of them cover that night with images, and the video sits on a curated moment.
+
+**Reversal.** Set `is_enabled = false` on a row (the migration never resets it); revert the commit for the code.
+
+## 2026-12-02 — News worker: the UMG press feed is retired
+
+**Decision (Claude, reversible):** `Universal Music Group — press feed` is no longer a worker source. `20261202000000_news_source_retire_umg.sql` sets `is_enabled = false` and `config.primary = false` (primary mode bypasses `is_enabled`), and the row leaves `PRIMARY_SOURCES`. The row and its history stay.
+
+**Why.** `universalmusic.com/feed/` answers 403 from a bot wall (404 to the Actions runner; checked 2026-12-02). The source has failed every `news-worker` run for two weeks (#7062) and was the only error left in those runs (`realErrors: 1`, run 46933910641). Nothing in this repo can fix an upstream block. The Republic Records press feed stays a source.
+
+**Reversal.** Set `is_enabled = true` (and `config.primary = true`) on the row. The migration is one-shot (`config.retiredAt`), so it never undoes that.
+
+## 2026-12-02 — Social photo alt text must describe the picture; `validate:social` fails a title in its place
+
+**Decision (Claude, reversible):** (1) A library photo's `alt` (`social/photo-library.json`) is what Instagram, X and Facebook read aloud, and a draft must copy it exactly, so `validate:social` now fails any shippable entry whose alt is a title rather than a description: the source file's name, a counter ending, under 40 characters, an importer placeholder round a headline / Reddit post title / file title / site item title, a pasted multi-line or 200-character-cut page description, or one caption shared by different photographs (`scripts/social/lib/alt-text-quality.mjs`). (2) The shrink-only `TITLE_ALT_LEGACY` list (`lib/alt-text-ratchet.mjs`) holds what is left: one photo bound by a queued, approved item. (3) `concert-photo-sourcing.yml` drops such candidates before its 300 cap and warns with the count, so its bot PR stays green.
+
+**Why:** the importers never see the image, so 298 of 425 shippable photos carried a title as alt and the next twelve picks would have posted `IMG_0701_edited`-style text. All but the queued one were rewritten from the real bytes on 2026-12-02.
+
+**Cost accepted:** press, Openverse and Reddit candidates carry placeholder alts by construction, so the sourcing run stops importing them (and any Wikimedia file whose page description is a title) until a description is written. 355 never-used shippable photos were in the library at that point (326 after the blocks below).
+
+**Alternatives:** let them in and keep them out of the pool until described (needs a pool change and still leaves undescribed entries piling up); have the import-time vision QC write the description (a new LLM output per photo — needs its own cost model before it ships). Either can replace (3) later without touching (1).
+
+**Not checked:** official-video stills, which the pool never offers (#7111). Making them shippable makes them fail the gate.
+
+**Blocked photos (same day, owner-directed):** a library entry may carry `blocked: "<reason>"`. A blocked photo is never offered (`isUnshippablePhotoEntry` and `selectSocialPhoto` in `scripts/social/lib/photo-library.mjs`), a draft bound to one fails `validatePhotoInventoryBinding` with the reason, and a padded variant must carry the same field (`validatePhotoLibrary`). Blocked rather than deleted because the library's ids are the sourcing run's memory of what it imported; a deleted entry would be re-imported. Deleting the field unblocks. 35 photographs (47 entries with their variants) were blocked after every shippable photo was looked at: 1 that is not Taylor Swift (a street performer), 17 second copies of another entry (7 of them of a picture already posted), and all 17 Reddit-sourced photographs, which are photo-shoot, red-carpet, paparazzi or behind-the-scenes images filed as Eras Tour fan photos (16 credited `u/unknown`). Credits were not edited. The draw pool went from 167 to 160. 16 of the 17 Reddit photographs had already been posted before this change; whether those posts stay up is the owner's call and is not decided here.
+
+---
+
+## 2026-12-02 — Video posts on Instagram and X are allowed (reverses "no Reels/video"); v1 rules, built in four slices
+
+**Decision (Joey, in chat, 2026-12-02).** "Video on IG and X is fine." Video
+becomes a social media kind next to photo, card and screenshot. Issue #7318;
+the spec is its first comment.
+
+**What it reverses.** `docs/social/guardrails.md` row 5, "no Reels/video (not
+automatable)", and `docs/social/pipeline.md`, "video is still not implemented
+on either platform". Both are reworded in the same change, with
+`docs/agents/tree.md` (out-of-scope list and invariant 5).
+
+**v1 rules.**
+
+- **Own render only.** A video is a 5 to 20 second vertical screen capture of
+  the live site that we render ourselves. No downloaded or re-uploaded official
+  or broadcast footage. Silent: no audio track, no music. An embedded YouTube
+  player is never played during capture.
+- **A library asset, referenced by id.** The renderer lands
+  `apps/web/public/social/library/video/<id>.mp4`, its poster `<id>.jpg` and an
+  entry in `social/library/videos.json` on `main` through its own PR with normal
+  CI. A draft only names the entry (`mediaKind: "video"`, `videoId`), so a draft
+  PR still holds nothing but queue JSON and the approval gate's file allowlist
+  and 1.5MB cap do not change.
+- **Bounds (hard gate).** mp4, H.264, yuv420p, 30 fps, 720x1280 or 1080x1920,
+  5 to 20 seconds, at most 8MB: one constant, `VIDEO_BOUNDS` in
+  `scripts/social/lib/video-library.mjs`.
+- **Poster-still fallback.** Every video carries a poster still. If the video
+  cannot be published, the poster posts as a photo with the same caption, so a
+  video problem never costs the day's post. The poster passes every existing
+  image rule.
+- **Every existing rail is unchanged.** The judge, the signed approval stamp,
+  1 per run, 1 per platform per day, 48h staleness, `SOCIAL_FREEZE`, and the
+  pairing rule: a video goes to both platforms like any other post. A library
+  video posts once.
+- **Kill switch.** Repo variable `SOCIAL_VIDEO_ENABLED` (allowlisted in
+  `scripts/ops/set-switch.mjs`). Anything but `true` means no video is offered
+  to Tree and any queued video item posts its poster.
+
+**Cost.** No LLM call anywhere in the video path; the renderer is Playwright
+plus ffmpeg on a schedule, never in a user-request path.
+
+**Build order (one PR each).** (1) This entry, the docs, the `video` media
+kind, the empty index, the gates and the switch's allowlist entry. Nothing can
+offer or post a video after it: the index is empty, an id that is not in it is
+refused by `check-drafts.mjs` and `validate-queue.mjs`, and
+`social/strategy-params.json` does not list the kind. (2) Renderer and first
+videos. (3) Poster paths: Instagram Reels container, X chunked upload, poster
+fallback, approval brief. (4) Offer, blend and Tree's prompt, then the switch
+goes on.
+
+**Settled while building slice 1 (Claude, reversible).** The index records the
+poster's own size (`posterWidth`, `posterHeight`) and requires it to sit in
+Instagram's 0.8 to 1.91 image window: a raw 9:16 frame could not post as the
+fallback photo, so the renderer must crop the poster (1080x1350 fits). Codec,
+pixel format and frame rate are not recorded in the index, so only the
+renderer's ffprobe step can check them; it reads the same `VIDEO_BOUNDS`.
+
+## 2026-12-02 — social-tree-approve: a draft the judge has not scored yet is a green no-op, not a red run
+
+**Decision (Claude, reversible):** with `SOCIAL_JUDGE_KEY` set, when no queue file
+in the PR carries a failing `critique.judge` and at least one carries none at
+all, `scripts/social/stamp-tree-auto.mjs` returns a distinct `pending` outcome:
+exit 0, a `::notice::` and run-summary line ("waiting for the judge; the judge
+dispatches approval when the draft clears"), `pending=true` in `GITHUB_OUTPUT`.
+`social-tree-approve.yml` then skips commit, build wait, re-check and merge
+(`if: steps.stamp.outputs.pending != 'true'`). Nothing is stamped or merged.
+All three dispatchers stay: Tree's step 7, the daily `approve-backstop`, and the
+judge's own dispatch.
+
+**Why.** Since the key was set (2026-12-02 ~15:25Z) the judge is enforced, and
+Tree's step-7 dispatch always lands before `social-draft-judge.yml` has
+committed its records: runs 46917206634 (PR #7291) and 46921908486 (PR #7297)
+went red on "critique.judge is missing" minutes before the judge's own dispatch
+(46922464435) stamped and merged #7297. One red run per draft is a false alarm
+for the watchdog and the ops-fixer.
+
+**Unchanged.** A record that is present and bad (unsigned, forged signature,
+stale `bodyHash`, wrong model, any score below 4) is still a refusal, exit 1,
+also when the other half of the pair is merely unscored. Freeze, identities,
+the file allowlist, the 48h `scheduledAt` rule, an existing `approval` and the
+trusted `check-drafts` refuse as before; all but `check-drafts` are checked
+before the judge, so they stay red on an unscored draft too. Without the key
+(rollout) the stamper does not look for a judge record and stamps as before, so
+Tree's own dispatch still approves a draft in that mode. A judge that errors
+fails its own run in `social-draft-judge.yml`; that is where the red belongs.
+
+**Alternatives.** Remove Tree's step-7 dispatch and scope the backstop to
+rollout (rejected: neither can tell whether the key is set without being handed
+the secret, and in rollout they are the approval path); have the early run wait
+for the judge (holds a runner and the per-PR concurrency group the judge's
+dispatch needs); `continue-on-error` on the stamp step (would hide real
+refusals).
+
+**Reversal.** Revert the commit; the early dispatch goes back to failing on the
+missing record.
+
+---
+
+## 2026-12-02 — Every feed card shows a picture or a video (supersedes the 2026-08-13 "suppress the deferring card's frame" ruling)
+
+**Decision (Claude, reversible; owner's instruction that content "always has a picture or a video"):** Video de-duplication stays (only the newest card PLAYS a given YouTube id, no duplicate players), but a card that does not own playback no longer renders bare: it shows its own first photo even when that photo is a frame of the shared video, else the video's YouTube poster as a plain still (`feedCardStill`). Only the card that actually plays a video hides a photo, and only a frame of that same video (`feedCardImageHidden`).
+
+**Gate:** `validate:content` counts only a photo/thumbnail or a video as card media; an Instagram `socialPost` alone does not render on the card, so moments with only an embed are frozen by a shrink-only per-era ceiling (`scripts/lib/card-media-ratchet.mjs`; 1 grandfathered, tloas) and every new one fails.
+
+**Why:** "'Elizabeth Taylor' goes to radio" and "'The Fate of Ophelia' video premieres" (older cards sharing a video with a newer one) rendered with no media. **Alternatives:** drop the de-dup (duplicate players, rejected); hand-edit seed content (rejected, brief forbids).
+
+
 ## 2026-12-02 — News worker: one established-outlet list, mainstream desks added, floor holds logged and re-opened (editorial bar unchanged)
 
 **Decision (Claude, reversible):** (1) The worker's outlet tiers (`OUTLET_TIER_MAP`) now carry every domain the repo already called established (`ESTABLISHED_DOMAINS` is derived from the map, one list): forbes, nbcnews, cbsnews, today, apnews, reuters, usatoday, snopes. (2) Added as established: abcnews.go.com, abcnews.com, bostonglobe.com, boston.com, washingtonpost.com, pollstar.com, cnn.com — mainstream news desks and the touring trade paper that were being treated as unverified. (3) Each tier-floor hold, significance hold and LLM skip now logs one line (reason, story id, tiers, hosts, headline). (4) A story held by the tier floor (extracted, no `current_item` row) is re-extracted once when its sources newly clear the floor (established/official source, or two distinct hosts), only with `NEWS_WRITER_V2=on`.
@@ -17,7 +341,101 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Side effect:** the rumor `sourceTier` gate (`scripts/lib/reputable-sources.mjs`) also accepts the seven added domains as established, since it reads the same list.
 
+## 2026-12-02 — News leads state the news; the headline is judged against the facts (supersedes "lead teaser plus body detail", 2026-11-03 amendment)
+
+**Decision (Claude, reversible).** The first sentence of a news summary states the news: who did what, plainly, with the one key specific. The writer prompt, the judge prompt and a measurement-only flag now say so. This supersedes the 2026-11-03 rubric line "lead teaser plus body detail is not repetition" and its writer-prompt twin, "the lead is a teaser; the body carries the details".
+- **Writer prompt:** sentence 1 states the news, sentence 2 may add why fans care. The "no specifics in the lead" rule, the teaser opener shapes and the stock fan-reaction examples are removed. The body adds detail beyond the lead and never restates its sentences. One honest reaction line tied to a stated fact is allowed, never a stock closer.
+- **Judge prompt:** a lead that withholds what happened scores 2 or lower on `context`, and a stock fan closer earns no credit. An unsupported "fans are thrilled" claim is a grounding problem. The judge now sees a `HEADLINE:` line, and a headline that contradicts the FACTS (a ranking, number, date, name or claim) scores `grounding` 2 or lower. It still never scores headline style. Dimensions, pass bars and the output schema are unchanged.
+- **Measurement only:** `leadFlags(headline, lead)` in `packages/shared/src/current-item-lead.ts` is a pure function. `composePost` records its result in `trace.leadFlags` and logs one `news-worker: lead flags=...` line. Nothing reads it, so it cannot cause a rewrite, a hold, a score change or a publish.
+- **Calibration fixtures:** gold and negative rows gained a `headline`, and one negative, `neg-headline-contradicts` (the Hot 100 headline says No. 3 where the facts say No. 5), must fail on `grounding`.
+
+**Why.** The owner has long complained that summaries tease instead of stating the news. On 2026-12-02, 27 of the 53 live leads teased, 19 stated the news and 7 were borderline, and at least 10 details ended on an unsupported filler line. The cause was the prompts: they asked for a teaser, listed stock closers, and told the judge a fan reaction "earns a 5". A wrong headline also went live, "Taylor ranks second globally" while the item's own facts say third, because the headline was never checked against the facts.
+
+**Alternatives.**
+- A deterministic lead gate wired into the rewrite/hold decision (PR #6974): rejected. It went through two review rounds and failed both. Its checks rejected 9 of 10 honest sentences, spent the single rewrite and created a new hold path. A lead is judged by the model with the rubric, and the deterministic flags only count.
+- Adding a judge dimension or raising a bar: rejected, because that changes calibrated thresholds and the output schema.
+
+**Reversal.** Revert the commit.
+
+**Calibration (required).** Per the 2026-11-03 amendment, a judge change ships with a passing calibration run, and this change edits the judge prompt and fixtures. The run is paid and was not run in the PR: dispatch `.github/workflows/writer-tune.yml` with `calibrate_models=claude-opus-5-5` (it runs `npx tsx scripts/news/calibrate-judge.mjs <out> --models claude-opus-5-5`). That is 53 Opus judge calls: 5 gold x 3 runs, 8 negatives and 30 legacy rows. It must pass the 2026-11-03 bars (gold 14/15 with no grounding miss, negatives 8/8 on their dimension, legacy 26/30 failing at the scaled target). If it fails, fix the fixtures or the rubric wording, not the bars.
+
+## 2026-12-02 — ops-fixer: max_turns 80 to 120, a stop rule, and the turn count on the stuck comment (#7217)
+
+**Decision (Claude, reversible).** `routine-ops-fix.yml` raises `max_turns` 80 to 120 (inside `timeout_minutes: 60`). `ops-fix.md` gains a stop rule in observable terms (about 60 tool calls or no named root cause after step 2: decide; about 90: stop editing and escalate). The existing `finish` job's stuck comment now names the cause: it downloads the run's `routine-usage` artifact and `scripts/ops/ops-fix-run-note.mjs` turns it into the reason ("hit its turn budget (error_max_turns: 81 of 80 turns, 15.9 min)"). Same label, same comment, same `ops-fix:stuck` once-per-issue guard; no second mechanism.
+
+**Why.** Usage telemetry for the last 13 runs (2026-11-26 to 12-02): turns 30, 33, 36, 43, 47, 66, 70, 70, 73, 79, 81, 81, 81. Three reached the cap (two failed `error_max_turns`, run 46187583446 among them, about 16-18 min and ~$7), five more used 66-79, so 80 sat on the edge of normal work and the cap killed runs that were still progressing. 120 is the same +50% step the Tree daily took (50 to 75, 2026-10-21) and the longest observed run (25 min at 81 turns) projects to about 37 min.
+
+**Alternatives.** Stop rule only (leaves legitimate 80-turn fixes failing); a larger cap with no stop rule (a truly stuck run burns more for nothing).
+
+**Reversal.** Revert the commit.
+
+Approved by: not yet — reversible.
+
 ---
+
+## 2026-12-02 — Same-day rescue for a daily draft the judge refuses after its one rewrite
+
+**Decision (Claude, reversible):** `social-draft-judge.yml` gains a `rescue` job.
+When every judge/rewrite/sign/push step succeeded, the records were signed with
+`SOCIAL_JUDGE_KEY`, and the last judge pass still leaves a caption below 4,
+`scripts/social/rescue-refused-draft.mjs --apply` closes that DAILY
+`tree/draft/<date>` PR unmerged (comment `retired: judge refused after one
+rewrite (rescue <UTC date>)` plus the below-bar dimensions and judge reasons),
+deletes its branch, and dispatches `routine-tree-daily-draft.yml` once. `prepare-draft-inputs.mjs` then hands Tree `refusedToday[]` (read back
+from that comment, stripped and capped at 600 chars) so the redraft fixes those
+reasons.
+
+**Why.** PRs #7272 and #7291 (2026-12-02): after the one rewrite the judge still
+refused, the PR sat open and "filled", Tree did not run again until 11:00Z the
+next day, and the day's post was lost until the owner closed it by hand and
+re-dispatched.
+
+**Bounds.** Never merges, never writes `approval` or `critique.judge`, never
+touches `social/queue/**` on main, never dispatches `social-poster.yml` or
+`social-tree-approve.yml`. At most ONE rescue per UTC day (a closed unmerged
+daily `tree/draft/<date>` PR carrying today's marker from a Tree dispatcher
+identity; the
+job's own concurrency group serialises racing PRs). Applies only to an open,
+same-repo, `social-draft`-labelled, non-`hold` PR on the daily `tree/draft/<date>`
+branch (never an event draft, `tree/draft/<date>-event-<n>`: the daily routine
+would not redraft it) authored by a `TREE_PR_AUTHORS` identity whose head carries
+a below-bar judge record with a non-empty `sig` (an unsigned record, i.e. no
+`SOCIAL_JUDGE_KEY`, is never a refusal; the rescue job cannot verify the HMAC,
+so presence is the check). Refuses
+under `SOCIAL_FREEZE` (read as `social-tree-approve.yml` reads it), after 21:00Z
+(a Tree run is up to 30 min, then judge and approve, before the 23:00Z beat),
+or when `scheduledAt` is not today/tomorrow. A judge that errored, timed out or
+had no token fails its own step, so it is never a refusal. A rescue draft that
+is refused too is left open exactly as before (no loop). Uses
+`SOCIAL_POSTER_PAT`, the identity of the existing approve dispatch and merge; an
+empty token in apply mode fails the job loudly.
+
+**Order and failure.** Close (without `--delete-branch`; a failed close stops
+there, nothing dispatched), delete the branch, then dispatch. The Tree prompt
+never says how a leftover remote `tree/draft/<date>` branch is handled and the
+redraft reuses that name, so the branch must be gone first: a delete error is a
+warning only if GitHub answers 404 for the branch afterwards, otherwise the job
+fails with `PR #N closed, branch ... NOT deleted, Tree NOT dispatched`. A failed
+dispatch fails the job with `PR #N closed, Tree NOT dispatched — dispatch
+routine-tree-daily-draft.yml manually`.
+
+**Overlap.** `routine-tree-daily-draft.yml` itself has no concurrency group, but
+its `run` job goes through `routine-template.yml` (group `routine-<routine_name>`,
+`cancel-in-progress: false`), so a rescue dispatch queues behind an in-flight
+scheduled daily run rather than overlapping it. The event routine has its own
+group and branch names, so it can run alongside without sharing a branch. Not
+verified: what Tree does on a branch-name collision, which is why the branch is
+deleted before the dispatch.
+
+**Cost.** At most one extra Tree run per day: an Opus agent run of up to 75 turns
+(30 min cap).
+
+**Off switch.** Repo variable `SOCIAL_RESCUE_ENABLED=false` (on unless exactly
+`false`; allowlisted in `scripts/ops/set-switch.mjs`).
+
+**Alternatives.** Re-dispatching without closing (the open PR still counts the
+beat as filled); retiring only via the 48h sweep (the status quo, loses the
+day).
 
 ## 2026-11-11 — YouTube feed fetches fall back to the uploads-playlist feed; appearance-discovery stops failing on a YouTube outage
 
@@ -9570,3 +9988,7 @@ task or reverting this change restores the RSS-only system.
 ## 2026-11-11 — Vault Run PRs open as drafts; the publish job marks them ready
 
 **Decision.** `auto-merge-content.yml` arms `vault/*` PRs on `opened`/`synchronize`, so the first green `build` merged the day's PR while later lanes were still pushing and their commits landed on a deleted branch (11-06 and 11-08; issue #6757). The run procedure now opens the PR as a draft (`gh pr create --draft`), STEP 0 adoption returns an adopted PR to draft (`gh pr ready --undo`), and the publish job's "Open or update the PR" step runs `gh pr ready` after every lane has pushed. `auto-merge-content.yml` is unchanged: its `check-drafts`, `guard-code` and `enable` jobs already skip `draft == true` and already trigger on `ready_for_review`, so every gate (branch/author, allowlist, freeze, hold labels) runs exactly as before once the PR is ready. `gh pr ready` runs under `SOCIAL_POSTER_PAT`, so the event is not suppressed the way a `GITHUB_TOKEN` event would be. A run that dies before publish leaves a draft, which is never armed (safe direction). Reverse by dropping `--draft` and the `gh pr ready` step.
+
+## 2026-12-02 — Manual, snapshotted, main-only headline correction path
+
+A factually wrong headline was live (Spotify Wrapped: Taylor "second globally" when the item's own facts say third) and nothing could change a live `headline`: content-backfill rewrite writes only summary/detail/score and the only other path, tidewatch-retract, has no undo. `correct-current-item.yml` (workflow_dispatch, main only, plan by default) runs `scripts/news/correct-current-item.mjs`: it refuses a missing or retracted row, redline-screens the new headline, enforces the 140-character cap, snapshots the old copy to `current_item_copy_snapshot` (reason `manual_correction`, restorable by `restore-copy-snapshot.mjs`), then updates `current_item.headline` and the `current:<id>` `knowledge_doc.title`. Reversible, no migration.

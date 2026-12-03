@@ -88,6 +88,24 @@ describe('social-tree-approve.yml', () => {
     expect(wf).toContain('gh pr close "$PR"');
   });
 
+  it('waiting for the judge is a green no-op decided by the stamper: its `pending` output skips commit, build wait, re-check and merge, and nothing is blanket-tolerated', () => {
+    const steps = wf.split(/^ {6}- /m).slice(1);
+    const step = (needle: string) => {
+      const found = steps.filter((s) => s.includes(needle));
+      expect(found, needle).toHaveLength(1);
+      return found[0];
+    };
+    expect(step('stamp-tree-auto.mjs --pr')).toMatch(/^name: Mint the tree-auto stamp[^\n]*\n {8}id: stamp\n/);
+    const guard = "\n        if: steps.stamp.outputs.pending != 'true'\n";
+    for (const needle of ['git push origin "HEAD:refs/heads/$HEAD_REF"\n          echo "stamp_sha=', 'gh pr checks "$PR"', '--out "$RUNNER_TEMP/gate2"', 'gh pr merge "$PR"']) {
+      expect(step(needle), needle).toContain(guard);
+    }
+    expect(wf.split(guard)).toHaveLength(5);
+    expect(wf).not.toMatch(/continue-on-error|always\(\)/);
+    expect(step('stamp-tree-auto.mjs --pr')).not.toMatch(/\|\||set \+e/);
+    expect(at('id: stamp')).toBeLessThan(at("if: steps.stamp.outputs.pending != 'true'"));
+  });
+
   it('does not dispatch, post or send anything, and never touches the caps', () => {
     expect(wf).not.toMatch(/post-queue|workflow run|gh workflow|MAX_POSTS/);
   });

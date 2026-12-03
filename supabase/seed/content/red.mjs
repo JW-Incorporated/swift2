@@ -85,7 +85,7 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a4/Taylor_Swift_-_RED_Tour_-_LONDON_-_I_Knew_You_Were_Trouble_%28night_4%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Taylor_Swift_-_RED_Tour_-_LONDON_-_I_Knew_You_Were_Trouble_%28night_4%29.jpg/330px-Taylor_Swift_-_RED_Tour_-_LONDON_-_I_Knew_You_Were_Trouble_%28night_4%29.jpg',
             focalPoint: '48% 20%',
             credit: 'Clarence Ji, Wikimedia Commons (CC BY 2.0)',
             caption: '"I Knew You Were Trouble" staged as a Victorian-gown set piece, O2 Arena, London, February 2014.',
@@ -1185,7 +1185,7 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/37/KaceyMRoundhouse140524_%289%29_%2853727111656%29_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/KaceyMRoundhouse140524_%289%29_%2853727111656%29_%28cropped%29.jpg/960px-KaceyMRoundhouse140524_%289%29_%2853727111656%29_%28cropped%29.jpg',
             focalPoint: '43% 31%',
             credit: 'Raph_PH, Wikimedia Commons (CC BY 2.0)',
             caption: 'Kacey Musgraves, whose debut Same Trailer Different Park won Best Country Album over Red.',
@@ -2134,7 +2134,7 @@ export default {
         // gold gown + masked dancer). Wikimedia Commons, curl HTTP 200 image/jpeg.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a4/Taylor_Swift_-_RED_Tour_-_LONDON_-_I_Knew_You_Were_Trouble_%28night_4%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Taylor_Swift_-_RED_Tour_-_LONDON_-_I_Knew_You_Were_Trouble_%28night_4%29.jpg/330px-Taylor_Swift_-_RED_Tour_-_LONDON_-_I_Knew_You_Were_Trouble_%28night_4%29.jpg',
             focalPoint: '50% 18%',
             credit: 'Clarence Ji, Wikimedia Commons (CC BY 2.0)',
             caption: 'Taylor performs "I Knew You Were Trouble" in its masquerade-ball staging on the Red Tour.',
@@ -2277,7 +2277,7 @@ export default {
         // (Taylor in red, GMA Red-launch appearance). Caption dates it honestly.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/8f/Taylor_Swift_GMA_2012.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Taylor_Swift_GMA_2012.jpg/500px-Taylor_Swift_GMA_2012.jpg',
             focalPoint: '63% 42%',
             credit: 'Paolo Villanueva, CC BY 2.0, via Wikimedia Commons',
             caption:
@@ -2911,7 +2911,7 @@ export default {
             focalPoint: '28% 15%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/57/Taylor_Swift_Red_Tour_4%2C_2013.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Taylor_Swift_Red_Tour_4%2C_2013.jpg/960px-Taylor_Swift_Red_Tour_4%2C_2013.jpg',
             credit: 'Jana Zills / Wikimedia Commons (CC BY 2.0)',
             caption: 'On the Red Tour in St. Louis, March 2013 — red gown, red crystal mic.',
             kind: 'archival',

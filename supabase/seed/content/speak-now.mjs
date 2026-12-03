@@ -119,7 +119,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/7c/Taylor_Swift_Sydney.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Taylor_Swift_Sydney.jpg/500px-Taylor_Swift_Sydney.jpg',
             credit: 'Eva Rinaldi / Wikimedia Commons',
           },
         ],
@@ -314,7 +314,7 @@ export default {
             focalPoint: '50% 55%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/cd/Taylor_Swift_-_SPEAK_NOW_World_Tour_Live_in_Sydney_2012_-_Speak_Now.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Taylor_Swift_-_SPEAK_NOW_World_Tour_Live_in_Sydney_2012_-_Speak_Now.jpg/500px-Taylor_Swift_-_SPEAK_NOW_World_Tour_Live_in_Sydney_2012_-_Speak_Now.jpg',
             credit: 'Eva Rinaldi / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'The purple gown and white gloves worn for the "Speak Now" title track, Sydney, March 2012.',
             kind: 'archival',
@@ -353,7 +353,7 @@ export default {
           // (CC BY-SA 2.0, Eva Rinaldi); curl 200 image/jpeg; Read-viewed
           // (banjo clearly in frame, honest caption names the song played).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Taylor_Swift-Speak_Now_World_Tour_Sydney_-_Our_Song.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Taylor_Swift-Speak_Now_World_Tour_Sydney_-_Our_Song.jpg/500px-Taylor_Swift-Speak_Now_World_Tour_Sydney_-_Our_Song.jpg',
             credit: 'Eva Rinaldi / Wikimedia Commons (CC BY-SA 2.0)',
             caption:
               'Banjo in hand on the Speak Now World Tour in Sydney, March 2012 — weeks after the Grammy night — performing "Our Song".',
@@ -937,7 +937,7 @@ export default {
         'All 14 standard-edition tracks credited to Taylor alone — a direct answer to critics who doubted a 20-year-old could really write her own songs.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Speak_Now',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/2/22/Taylor_Swift_-_Speak_Now_tour_2011_01.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Taylor_Swift_-_Speak_Now_tour_2011_01.jpg/500px-Taylor_Swift_-_Speak_Now_tour_2011_01.jpg',
       moment: {
         context:
           'Taylor wrote every song on the standard 14-track edition by herself, gathering ideas during the Fearless Tour.\n\nShe\'s since described it as her answer to critics who doubted her songwriting was really her own. (The deluxe-edition bonus track "If This Was a Movie" is her only co-write on the record, with Martin Johnson.) It remains the only album in her catalog written without a single co-writer.',
@@ -948,7 +948,7 @@ export default {
           // Commons file page checked (CC BY 2.0, author dephisticate); curl
           // 200 image/jpeg; Read-viewed (gold gown, Newark crowd in frame).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/22/Taylor_Swift_-_Speak_Now_tour_2011_01.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Taylor_Swift_-_Speak_Now_tour_2011_01.jpg/500px-Taylor_Swift_-_Speak_Now_tour_2011_01.jpg',
             credit: 'dephisticate / Wikimedia Commons (CC BY 2.0)',
             caption:
               'On the Speak Now World Tour in Newark, July 2011 — touring the only album in her catalog with no co-writers.',
@@ -996,7 +996,7 @@ export default {
             // only serves a watermarked preview ("comp") image, not a clean
             // licensable asset — swapped for a real Speak Now World Tour photo
             // from the same era instead.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/82/Taylor_Swift_Speak_Now_Tour_%286820796178%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Taylor_Swift_Speak_Now_Tour_%286820796178%29.jpg/960px-Taylor_Swift_Speak_Now_Tour_%286820796178%29.jpg',
             credit: 'Eva Rinaldi, CC BY-SA 2.0, via Wikimedia Commons',
             caption: 'Taylor Swift performing on the Speak Now World Tour, the tour supporting the album nominated at the 54th Grammy Awards.',
             kind: 'reference',
@@ -1292,7 +1292,7 @@ export default {
           // Rinaldi); curl 200 image/jpeg; Read-viewed (purple dress at the
           // vintage mic, the tour's "Speak Now" staging).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/cd/Taylor_Swift_-_SPEAK_NOW_World_Tour_Live_in_Sydney_2012_-_Speak_Now.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Taylor_Swift_-_SPEAK_NOW_World_Tour_Live_in_Sydney_2012_-_Speak_Now.jpg/500px-Taylor_Swift_-_SPEAK_NOW_World_Tour_Live_in_Sydney_2012_-_Speak_Now.jpg',
             credit: 'Eva Rinaldi / Wikimedia Commons (CC BY-SA 2.0)',
             caption:
               'Performing the title track on the Speak Now World Tour in Sydney, March 2012.',
@@ -1335,6 +1335,12 @@ export default {
         'The apology song becomes the second single in November 2010 — the first time she\'d ever sent an "I\'m sorry" to country radio.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Back_to_December',
       thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/en/0/0f/Back_to_December.png',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'QUwxKWT6m7U',
+        title: 'Taylor Swift - Back To December',
+      },
       moment: {
         context:
           'Chosen as the follow-up to "Mine" within weeks of the album\'s release; the apology\'s recipient stayed officially unnamed until Taylor Lautner confirmed, years later, that it was him.\n\nIt went to country radio on November 15, 2010 — five days after she premiered it at the CMA Awards at Nashville\'s Bridgestone Arena, a stripped-back performance the Los Angeles Times graded a B+. The single climbed to No. 6 on the Hot 100 and No. 3 on Hot Country Songs, and its Yoann Lemoine-directed video — all snow and distance, built, in the director\'s words, "to work on the coldness of feelings in a very visual way" — premiered that January.',
@@ -1347,6 +1353,17 @@ export default {
             source_type: 'wiki',
             accessed_at: '2026-07-08',
             reliability_score: 2,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=QUwxKWT6m7U',
+            source_title: 'Taylor Swift - Back To December',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         photos: [
@@ -1418,6 +1435,12 @@ export default {
         'July 18, 2011: a song written at 16 and bootlegged from 2007 bar shows becomes the album\'s fifth single — because fans simply would not stop asking for it.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Sparks_Fly_(song)',
       thumbnailUrl: 'https://i.ytimg.com/vi/oKar-tF__ac/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'oKar-tF__ac',
+        title: 'Taylor Swift - Sparks Fly',
+      },
       moment: {
         context:
           'A fan-filmed 2007 performance circulated online for years, and backstage requests at the 2010 CMA Music Festival pushed her to rework the song for Speak Now. The single just made official what tour setlists already knew.\n\nThe studio version kept the original arrangement while retouching lyrics she\'d written at 16. As the album\'s fifth single it reached No. 17 on the Hot 100 and went all the way to No. 1 on Hot Country Songs that November, eventually certified platinum — and, fittingly for a song the live shows kept alive, its Christian Lamb-directed video was cut entirely from Speak Now World Tour concert footage.',
@@ -1430,6 +1453,17 @@ export default {
             source_type: 'wiki',
             accessed_at: '2026-07-08',
             reliability_score: 2,
+          },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=oKar-tF__ac',
+            source_title: 'Taylor Swift - Sparks Fly',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
           },
         ],
         photos: [
@@ -2130,7 +2164,7 @@ export default {
         // specifically — that pairing was not independently confirmed.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/82/Taylor_Swift_Speak_Now_Tour_%286820796178%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Taylor_Swift_Speak_Now_Tour_%286820796178%29.jpg/960px-Taylor_Swift_Speak_Now_Tour_%286820796178%29.jpg',
             focalPoint: '48% 18%',
             credit: 'Eva Rinaldi, CC BY-SA 2.0, via Wikimedia Commons',
             caption:
@@ -2139,7 +2173,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25).
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/22/Taylor_Swift_-_Speak_Now_tour_2011_01.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Taylor_Swift_-_Speak_Now_tour_2011_01.jpg/500px-Taylor_Swift_-_Speak_Now_tour_2011_01.jpg',
             credit: 'Wikimedia Commons / "dephisticate" (CC BY 2.0)',
             caption: 'Taylor Swift performing live during the Speak Now World Tour, Prudential Center, Newark, July 20, 2011.',
             kind: 'reference',

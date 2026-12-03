@@ -8,6 +8,7 @@
 import { keywordsOf, textMatches } from '../../marjorie/lib/growth-coverage.mjs';
 import { parseLessons } from './lessons.mjs';
 import { assignBeatPhotos, buildPhotoLedger, eraAvailability } from './photo-ledger.mjs';
+import { refusedToday } from './rescue-marker.mjs';
 
 export const DAY_MS = 86_400_000;
 /** Step 3 of the prompt: at this many queued/open items the calendar has runway — skip calendar drafting. */
@@ -284,6 +285,7 @@ export function buildDraftInputs(d) {
     ...(hiddenClues ? { lenses: { 'hidden-clues': hiddenClues } } : {}),
     rules: activeRules(d.lessonsMd),
     rejections: recentRejections(d.closedPrs, nowMs),
+    refusedToday: refusedToday(d.closedPrs, nowMs),
     events: { status: d.eventStatus ?? null, ...uncoveredEvents(d.intakeIssues, social, nowMs, { scheduled: parseScheduledEvents(d.calendarMd) }) },
     inbox: inboxSummary(d.intents, nowMs),
     warnings: d.warnings ?? [],

@@ -41,6 +41,7 @@ export * from './current-feed';
 export * from './this-week-news';
 export * from './current-search-docs';
 export * from './feed-tiers';
+export * from './card-still';
 export * from './substance';
 export * from './format';
 export * from './anchor-date';

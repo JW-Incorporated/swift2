@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { build, contentForEra } from './content';
 import { feedCardImageHidden } from './video-affordance';
-import { videosForEra } from './videos';
 import { VAULT_RAW } from './content-vault.generated';
 import {
   ERAS,
-  eraKnownVideoIds,
   inlineVideoMomentIds,
   HERO_MIN_GAP,
   HERO_SCORE_THRESHOLD,
@@ -65,17 +63,16 @@ const ALL_VAULT_ITEMS: ContentItem[] = (Object.keys(VAULT_RAW) as EraId[]).flatM
 );
 
 /**
- * The image-suppressed ids EraSection computes for an era, derived exactly as it
- * derives them: the cards whose photo will not render, minus the owners, whose
- * poster fills the slot instead. Without this the "real vault" suite would be
- * asserting tiers production no longer assigns.
+ * The image-suppressed ids that reach the tier pass for an era: the cards whose
+ * photo will not render, minus the owners, whose poster fills the slot instead.
+ * Since 2026-12-02 only an owner hides its photo, so this is always empty — a
+ * deferring card keeps its photo or shows a poster still.
  */
-function realSuppressedIds(items: ContentItem[], eraId: EraId): Set<string> {
+function realSuppressedIds(items: ContentItem[]): Set<string> {
   const owners = inlineVideoMomentIds(items);
-  const known = eraKnownVideoIds(items, videosForEra(eraId));
   return new Set(
     items
-      .filter((it) => feedCardImageHidden(it, known) && !owners.has(it.id))
+      .filter((it) => feedCardImageHidden(it, owners.has(it.id)) && !owners.has(it.id))
       .map((it) => it.id),
   );
 }
@@ -86,7 +83,7 @@ function realFeedTiers(): Map<string, CardTier> {
   const all = new Map<string, CardTier>();
   for (const era of ERAS) {
     const items = contentForEra(era.id);
-    const tiers = assignFeedTiers(items, realSuppressedIds(items, era.id));
+    const tiers = assignFeedTiers(items, realSuppressedIds(items));
     for (const [id, tier] of tiers) all.set(id, tier);
   }
   return all;
@@ -309,7 +306,7 @@ describe('assignFeedTiers over REAL vault content', () => {
     // Replaces per-item spacing pins (#6865): which example sits where moves
     // with every vault run, but this rule cannot. Image-suppressed cards are
     // excluded: their tier follows the missing photo, not spacing.
-    const suppressed = new Set(ERAS.flatMap((era) => [...realSuppressedIds(contentForEra(era.id), era.id)]));
+    const suppressed = new Set(ERAS.flatMap((era) => [...realSuppressedIds(contentForEra(era.id))]));
     for (const it of ALL_VAULT_ITEMS) {
       if (suppressed.has(it.id)) continue;
       const base = baseTierFor(it);

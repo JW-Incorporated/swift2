@@ -15,9 +15,6 @@ import { CurrentItemDetail } from './CurrentItemDetail';
 import { ThisWeekNews } from './ThisWeekNews';
 import {
   embeddedYoutubeIds,
-  eraKnownVideoIds,
-  mergeEraStreamFeed,
-  visibleFeed,
   buildEraStreamViewModel,
   type EraFeedEntry,
 } from '@swift2/experience';
@@ -100,63 +97,11 @@ export function EraSection({
     () => q.threadDoorwaysForEra(era.id, era.start, era.end),
     [q, era.id, era.start, era.end],
   );
-  // Merge EVERY moment, video, doorway and live current-item into one
-  // unfiltered feed (newest-first), space the doorways ('current' entries pass
-  // through untouched), then filter in one pass (R2). The shared merge is
-  // mergeEraStreamFeed (era-stream.ts); selection itself lives in
-  // packages/experience/src/era-feed.ts (pure + unit-tested). Computed directly
-  // here (not via buildEraStreamViewModel below) only to get `visible` — the filtered moment list —  which
-  // `imageHiddenIds` needs BEFORE the tier pass; buildEraStreamViewModel
-  // then redoes this same, pure, deterministic merge/filter internally to
-  // assemble the final render list. This is the OS-032 shared core (see
-  // era-stream.ts) — the native renderer calls the same function.
-  const mergedFeed = useMemo(
-    () =>
-      mergeEraStreamFeed({ era: { start: era.start, end: era.end }, items, videoFeed, doorwayEntries, liveEntries, nowMs, filters }),
-    [era.start, era.end, items, videoFeed, doorwayEntries, liveEntries, nowMs, filters],
-  );
-  const feedEntries = useMemo(() => visibleFeed(mergedFeed, filters), [mergedFeed, filters]);
-  // The filtered feed's moment items — everything downstream that reasons
-  // about "the moments actually on screen" (image suppression) reads this
-  // instead of `items`.
-  const visible = useMemo(
-    () => feedEntries.flatMap((e) => (e.kind === 'moment' ? [e.item] : [])),
-    [feedEntries],
-  );
-  // Every video id this era can play — the moments' own embeds plus the Videos
-  // rail's records. It is the comparison set for the deferring-card suppression
-  // below, so a card showing a frame of a video it will not play is caught
-  // whether that video is its own or a sibling's.
-  //
-  // Era-wide (over `items`, not `visible`) on purpose: whether a picture is a
-  // still from footage the era carries is a fact about the era, not about which
-  // chips happen to be lit, so a tag filter can never make a suppressed frame
-  // blink back on.
-  const knownVideoIds = useMemo(
-    () => eraKnownVideoIds(items, q.videosForEra(era.id)),
-    [q, items, era.id],
-  );
-  // The cards whose photo will not render: a card carrying footage whose picture
-  // is a still of a video the era plays — either the one its own poster is about
-  // to show (#2080) or one it defers to another card and so has no control for.
-  // The second half is Joey's tloas report: "'Elizabeth Taylor' goes to radio"
-  // opened with a hero-sized still from the Elizabeth Taylor music video and no
-  // play button, because the embed belongs to the supercut card above it. See
-  // `feedCardImageHidden`. This app-layer rule stays outside
-  // packages/experience (see content-item-provider.ts's boundary note), so it
-  // is computed here and handed IN to the shared pipeline below.
-  const imageHiddenIds = useMemo(() => {
-    const hidden = new Set<string>();
-    for (const item of visible) {
-      if (feedCardImageHidden(item, knownVideoIds)) hidden.add(item.id);
-    }
-    return hidden;
-  }, [visible, knownVideoIds]);
   // OS-032: the exact ordering/tiering pipeline apps/mobile's native era
   // stream also calls (era-stream.ts's `buildEraStreamViewModel`) — one
   // shared function, so "matches the web's section order" is a property of
   // this call, not of two hand-kept-in-sync implementations.
-  const { entries: renderEntries, tiers, videoOwnerIds } = useMemo(
+  const { entries: renderEntries, tiers, videoOwnerIds, imageHiddenIds } = useMemo(
     () =>
       buildEraStreamViewModel({
         era,
@@ -165,11 +110,11 @@ export function EraSection({
         doorwayEntries,
         liveEntries,
         filters,
-        imageHiddenIds,
+        imageHiddenFor: feedCardImageHidden,
         nowMs,
         interleaveNowMs,
       }),
-    [era, items, videoFeed, doorwayEntries, liveEntries, filters, imageHiddenIds, nowMs, interleaveNowMs],
+    [era, items, videoFeed, doorwayEntries, liveEntries, filters, nowMs, interleaveNowMs],
   );
 
   // A doorway tap (PLAN.md P3 step 16 — Joey: "back should take them right

@@ -1,0 +1,120 @@
+# Manual-only headline correction for one live current_item (docs/decisions.md
+# 2026-12-02). Main only. plan is a dry run that prints old and new headline;
+# apply snapshots the old copy (reason manual_correction), updates the headline
+# and mirrors the knowledge_doc title. Undo: restore-copy-snapshot.mjs.
+# With video_pairs set it instead attaches verified official videos to live
+# items (scripts/news/attach-live-video.mjs); apply_video false is a dry run.
+# With batch set it instead applies a reviewed batch file of editorial corrections
+# (scripts/news/correct-live-batch.mjs, files in scripts/news/batches/); apply_batch
+# false is a dry run. The three modes refuse to run together.
+name: correct-current-item
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'Headline correction: current_item id (uuid); leave empty when attaching videos'
+        required: false
+        type: string
+      headline:
+        description: 'Headline correction: the corrected headline (max 140 characters, public text only)'
+        required: false
+        type: string
+      mode:
+        description: 'Headline correction: plan prints the change; apply writes it'
+        required: true
+        default: plan
+        type: choice
+        options:
+          - plan
+          - apply
+      video_pairs:
+        description: 'Video attach: itemId:videoId pairs, comma or newline separated, at most 25; leave id and headline empty'
+        required: false
+        type: string
+      apply_video:
+        description: 'Video attach: false prints what would change; true writes it'
+        required: false
+        default: false
+        type: boolean
+      batch:
+        description: 'Batch corrections: a file NAME in scripts/news/batches/ (lowercase, digits, hyphens, .json); leave id, headline and video_pairs empty'
+        required: false
+        type: string
+      apply_batch:
+        description: 'Batch corrections: false prints what would change; true writes it'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: correct-current-item
+  cancel-in-progress: false
+
+jobs:
+  correct:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-repo
+        with:
+          npm-ci: 'true'
+
+      - name: Attach verified videos (dry run unless apply_video)
+        if: inputs.video_pairs != ''
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PAIRS: ${{ inputs.video_pairs }}
+          APPLY: ${{ inputs.apply_video }}
+          ITEM_ID: ${{ inputs.id }}
+          NEW_HEADLINE: ${{ inputs.headline }}
+          BATCH: ${{ inputs.batch }}
+        run: |
+          set -euo pipefail
+          if [ -n "$ITEM_ID" ] || [ -n "$NEW_HEADLINE" ] || [ -n "$BATCH" ]; then
+            echo "give only one of video_pairs, batch, or id + headline" >&2
+            exit 1
+          fi
+          npx --no-install tsx scripts/news/attach-live-video.mjs
+
+      - name: Apply reviewed batch corrections (dry run unless apply_batch)
+        if: inputs.batch != ''
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BATCH: ${{ inputs.batch }}
+          APPLY_BATCH: ${{ inputs.apply_batch }}
+          PAIRS: ${{ inputs.video_pairs }}
+          ITEM_ID: ${{ inputs.id }}
+          NEW_HEADLINE: ${{ inputs.headline }}
+        run: |
+          set -euo pipefail
+          if [ -n "$PAIRS" ] || [ -n "$ITEM_ID" ] || [ -n "$NEW_HEADLINE" ]; then
+            echo "give only one of video_pairs, batch, or id + headline" >&2
+            exit 1
+          fi
+          npx --no-install tsx scripts/news/correct-live-batch.mjs
+
+      - name: Plan or apply headline correction
+        if: inputs.video_pairs == '' && inputs.batch == ''
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ITEM_ID: ${{ inputs.id }}
+          NEW_HEADLINE: ${{ inputs.headline }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = "apply" ]; then
+            npx --no-install tsx scripts/news/correct-current-item.mjs --id "$ITEM_ID" --headline "$NEW_HEADLINE" --apply
+          else
+            npx --no-install tsx scripts/news/correct-current-item.mjs --id "$ITEM_ID" --headline "$NEW_HEADLINE"
+          fi

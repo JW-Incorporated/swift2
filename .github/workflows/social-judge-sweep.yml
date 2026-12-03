@@ -1,0 +1,53 @@
+# Starts the independent social judge for Tree drafts nobody judged (#7355).
+# GitHub stopped starting pull_request_target runs on this public repo on
+# 2026-12-02 (observed on auto-merge-content.yml from 22:46 UTC; inferred for
+# the judge, which has had no pull request event since), and that trigger was
+# social-draft-judge.yml's only entry point;
+# without a judge record social-tree-approve.yml refuses a draft, so nothing
+# posts. This sweep lists open tree/draft/* PRs and dispatches
+# social-draft-judge.yml on main with `pr=<N>` (at most 3 per sweep) for each
+# one that passes the judge's own `resolve` gate, whose head is not the judge's
+# or the approval stamp's commit, that has a changed social/queue/*.json without
+# a judge record for its current body, and whose judge runs newer than its head
+# commit (only runs for THIS PR: a dispatch named "social-draft-judge pr=<N>",
+# or a pull_request_target run on its head branch; a pull_request_target
+# startup_failure never counts, a dispatch that fails to start does) are none, or exactly one that failed, was cancelled or timed out (one
+# retry; never more than two judge runs per head commit; a running or
+# successful one is a skip) (scripts/social/judge-target.mjs). If
+# pull_request_target comes back, the two paths coexist: whichever runs first
+# leaves a judge run (and then a judge commit) the other path sees and skips.
+#
+# Dispatch-only: the 5-minute clock (scripts/ops/clock-table.json) starts it.
+# Reads PR files through the API as data; never checks out or runs PR content.
+# Never merges, approves, stamps or posts; the judge it starts is unchanged.
+name: social-judge-sweep
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pull-requests: read
+  actions: write
+
+concurrency:
+  group: social-judge-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Dispatch the judge for unjudged Tree drafts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node scripts/social/judge-target.mjs sweep --repo "$GITHUB_REPOSITORY" --dispatch

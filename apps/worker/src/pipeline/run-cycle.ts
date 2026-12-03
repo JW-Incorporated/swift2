@@ -8,9 +8,13 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   clusterBatch,
   CrossOutletSimilarityProvider,
+  explain,
+  type CandidateLabel,
   type ClusterableItem,
   type ExistingStory,
 } from '@swift2/shared/news';
+import { formatClusterSummary, formatNewStoryLine, hostOf } from './cluster-log';
+import { applyClusterV2, emptyClusterV2Stats, type ClusterV2Stats } from './cluster-v2-shadow';
 import { classifyByKeywords, type ClassifyResult } from '../classify/rule-based';
 import { classifyWithLLM } from '../classify/openai-client';
 import { UsageStore, supabaseUsageDb } from '../classify/usage-store';
@@ -41,6 +45,7 @@ export interface CycleResult {
   storiesClassified: number;
   storiesVerified: number;
   extract: ExtractStageResult;
+  cluster: ClusterV2Stats;
   errors: string[];
   warnings: string[];
 }
@@ -68,6 +73,8 @@ export async function runCycle(
       abandonedTheories: 0,
       countdownsResolved: 0,
       dedupeMerged: 0,
+      mergedIntoHeld: 0,
+      mergeReleased: 0,
       dedupeDiscarded: 0,
       dedupeHeld: 0,
       attachedToVideo: 0,
@@ -87,10 +94,17 @@ export async function runCycle(
       tierCounts: {},
       heldImagesChecked: 0,
       heldImagesPublished: 0,
+      embedsChecked: 0,
+      embedsAttached: 0,
+      embedsCleared: 0,
+      embedPassWarnings: 0,
       theoryHoldReasons: {},
       heldPassReasons: {},
+      draftCheckTrips: {},
+      draftFallbacksToOriginal: 0,
       errors: [],
     },
+    cluster: emptyClusterV2Stats(),
     errors,
     warnings: [],
   };
@@ -118,20 +132,21 @@ export async function runCycle(
       const windowStart = new Date(Date.now() - CLUSTER_WINDOW_HOURS * 3_600_000).toISOString();
       const { data: recentLinked, error: recentError } = await db
         .from('news_raw_item')
-        .select('story_id, similarity_key')
+        .select('story_id, similarity_key, title, url')
         .not('story_id', 'is', null)
         .not('similarity_key', 'is', null)
         .gte('created_at', windowStart);
       if (recentError) throw new Error(`recent-stories lookup: ${recentError.message}`);
 
-      const byStory = new Map<string, string[]>();
+      const byStory = new Map<string, { keys: string[]; labels: CandidateLabel[] }>();
       for (const row of recentLinked ?? []) {
-        const list = byStory.get(row.story_id) ?? [];
-        list.push(row.similarity_key);
-        byStory.set(row.story_id, list);
+        const entry = byStory.get(row.story_id) ?? { keys: [], labels: [] };
+        entry.keys.push(row.similarity_key);
+        entry.labels.push({ title: row.title ?? '', host: hostOf(row.url) });
+        byStory.set(row.story_id, entry);
       }
       const existingStories: ExistingStory[] = [...byStory.entries()].map(
-        ([id, similarityKeys]) => ({ id, similarityKeys }),
+        ([id, { keys, labels }]) => ({ id, similarityKeys: keys, labels }),
       );
 
       const similarity = new CrossOutletSimilarityProvider();
@@ -144,15 +159,27 @@ export async function runCycle(
           snippet: r.snippet ?? '',
           imageUrl: r.image_url ?? undefined,
         }));
-      const { assignments, newStoryCount } = clusterBatch(
+      const current = clusterBatch(
         clusterable,
         existingStories,
         similarity,
         {
           threshold: SIMILARITY_THRESHOLD,
           subjectTerms: SUBJECT_TERMS,
+          diagnostics: {
+            explain,
+            onNewStory: (d) => console.log(formatNewStoryLine(d)),
+          },
         },
       );
+      const { assignments, newStoryCount } = applyClusterV2({
+        rawMode: process.env.NEWS_CLUSTER_V2,
+        windowHours: CLUSTER_WINDOW_HOURS,
+        rows: recentLinked ?? [],
+        current,
+        stats: result.cluster,
+      });
+      console.log(formatClusterSummary(assignments));
 
       // Create the new stories this batch formed, keyed by newStoryIndex.
       const newStoryIdByIndex = new Map<number, string>();
