@@ -169,10 +169,8 @@ export default {
       // the Videos filter as a link-out card even without an embed — the
       // retailer's official DVD product page, per the card's own scope for a
       // physical-media-only release.
-      // The official CD+DVD trailer on Taylor's own channel (oEmbed-verified
-      // 2026-12-02) is the card's embed, so the card shows a picture.
       officialUrl: null,
-      media: [embed('KFoOCZeKgzQ', '2026-12-02')],
+      media: [],
       watchUrl: 'https://www.amazon.com/Speak-Now-World-Tour-Live/dp/B005OLF6BI',
       platform: 'Amazon (DVD)',
       sources: [
@@ -183,7 +181,6 @@ export default {
           'The Hollywood Reporter',
           'supports the live CD/DVD release and theatrical tour-film framing',
         ),
-        { ...yt('KFoOCZeKgzQ', 'Speak Now World Tour Live CD+DVD'), accessed_at: '2026-12-02', notes: 'official trailer upload — verified via YouTube oEmbed 2026-12-02' },
       ],
     },
     {

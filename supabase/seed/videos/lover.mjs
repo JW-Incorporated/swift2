@@ -148,10 +148,8 @@ export default {
       // No official upload of the work itself exists — it is a Netflix original.
       // Add a `watchUrl`/`platform` pair (#3476) so this stays reachable via
       // the Videos filter as a link-out card even without an embed.
-      // Netflix's official trailer (oEmbed-verified 2026-12-02, author_name
-      // "Netflix") is the card's embed, so the card shows a picture.
       officialUrl: null,
-      media: [{ ...embed('q07_k5VKuaQ'), oembed_fetched_at: '2026-12-02', attribution: 'Netflix — official YouTube channel (official trailer)' }],
+      media: [],
       watchUrl: 'https://www.netflix.com/title/81028336',
       platform: 'Netflix',
       sources: [
@@ -162,7 +160,6 @@ export default {
           'Vanity Fair',
           'supports the Netflix/Sundance release context and documentary framing',
         ),
-        { ...yt('q07_k5VKuaQ', 'MISS AMERICANA | Official Trailer | Netflix'), publisher: 'Netflix (official YouTube channel)', accessed_at: '2026-12-02', notes: 'official trailer upload — verified via YouTube oEmbed 2026-12-02' },
       ],
     },
     {

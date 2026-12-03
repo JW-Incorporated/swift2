@@ -201,10 +201,8 @@ export default {
       // the Videos filter as a link-out card even without an embed — the
       // retailer's official Blu-ray/DVD product page, per the card's own
       // scope for a physical-media-only release.
-      // The official promo on Taylor's own channel (oEmbed-verified 2026-12-02)
-      // is the card's embed, so the card shows a picture (folklore precedent).
       officialUrl: null,
-      media: [embed('QQVHNOxYv5E', '2026-12-02')],
+      media: [],
       watchUrl: 'https://www.amazon.com/Taylor-Swift-Journey-Fearless-Blu-ray/dp/B005KQVD8W',
       platform: 'Amazon (Blu-ray/DVD)',
       sources: [
@@ -215,7 +213,6 @@ export default {
           'Blu-ray.com',
           'supports the DVD/Blu-ray release and documentary-concert-film format',
         ),
-        { ...yt('QQVHNOxYv5E', "Taylor Swift's 'Journey to Fearless' on The Hub"), accessed_at: '2026-12-02', notes: 'official promo upload — verified via YouTube oEmbed 2026-12-02' },
       ],
     },
     {
