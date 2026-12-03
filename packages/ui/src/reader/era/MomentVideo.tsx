@@ -12,7 +12,7 @@ import { youtubePosterUrl, type MomentVideo as MomentVideoData } from '@swift2/e
  * geometry. Sharing it is what makes swapping the poster for the iframe a pure
  * content swap with no layout shift.
  */
-function VideoFrame({ children }: { children: ReactNode }) {
+export function VideoFrame({ children }: { children: ReactNode }) {
   return (
     <div
       className="relative aspect-video w-full overflow-hidden rounded-2xl border"

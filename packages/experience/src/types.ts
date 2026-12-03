@@ -982,6 +982,9 @@ export interface VideoNote {
   /** The service `watchUrl` points at, rendered as the "Watch on {platform}"
    * label. Null/absent exactly when `watchUrl` is. */
   platform?: string | null;
+  /** YouTube id of the work's official trailer/promo, shown ONLY as a still on
+   * a link-out card (#7378). Never played; `youtubeId` stays null. */
+  posterVideoId?: string | null;
   /** Citations backing the record. Reuses the EggSource shape; never empty. */
   sources: EggSource[];
   /** Authored topic tags — ONLY where the record's own kind/title/

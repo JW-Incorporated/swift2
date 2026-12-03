@@ -99,7 +99,9 @@ const renderableMediaEntry = (media) => {
 /** Missing-media predicates for the non-moment surfaces P1-23 can gate
  * without changing their data models. */
 export function nonMomentMediaErrors(row) {
-  return Array.isArray(row?.media) && row.media.some(renderableMediaEntry)
+  // A video record's posterVideoId renders as a still on its link-out card (#7378).
+  const posterStill = text(row?.posterVideoId) && /^[A-Za-z0-9_-]{11}$/.test(row.posterVideoId);
+  return posterStill || (Array.isArray(row?.media) && row.media.some(renderableMediaEntry))
     ? []
     : ['record needs renderable media (oEmbed, owned asset, or hotlink)'];
 }

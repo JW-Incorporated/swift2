@@ -7,6 +7,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — Link-out film cards show the official trailer's thumbnail as a still (#7378)
+
+**Decision (Claude, reversible).** A video record gains an optional `posterVideoId`: the YouTube id of the work's official trailer or promo. On a link-out card (no embed, a verified `watchUrl`/`platform`) `VideoMomentCard` renders that video's thumbnail above the "Watch on …" link, with no play glyph, linking to the same `watchUrl`. Set on the four film cards that showed no picture (Eras Tour film, Miss Americana, Speak Now World Tour – Live, Journey to Fearless). The media gate counts a well-formed `posterVideoId` as media, and their four legacy exemptions are deleted. `SCHEMA_FINGERPRINT` is bumped because the content schema gained the field.
+
+**Why.** Every post should show a video or an image; these four were the only bare post cards on the live site.
+
+**Unchanged.** #3476 ("Playable-first timeline"): the records keep `youtubeId: null` and stay link-outs; the trailer never plays in place of the film. Not stored in the `video_work` table (seed files are the sync's source of truth); a DB-sourced sync yields no still.
+
+**Alternatives.** Making the trailer the card's player (#7373): rejected, it replaces the link to the film and undoes #3476.
+
+**Reversal.** Delete the field from the four seeds (the cards go back to text-only links) and restore the legacy entries, or revert the PR.
+
+---
+
 ## 2026-12-02 — News worker: each story records its extract outcome on the story row (#7346)
 
 **Decision (Claude, reversible; data model).** `news_story` gains six nullable columns (migration `20261202020000_news_story_extract_outcome.sql`): `extract_outcome` (CHECK: `item_written`, `merged`, `held`, `skipped`, `below_tier_floor`, `deferred`, `attached_to_video`, `discarded`, or NULL), `extract_detail` (reason code only, `[a-z0-9_:]`, capped at 80 in code), `merged_into_item` (plain uuid, no foreign key: `current_item.story_id` already references `news_story`, so one would make a two-table cycle the backup-restore drill cannot order; the column can therefore point at an item that was later deleted, so left-join it), `extract_sources`, `extract_hosts` and `extract_at`. The extract stage writes them through one helper (`apps/worker/src/extract/extract-outcome.ts`) once per story per cycle; the latest decision wins. A failed write is logged and counted (`outcomeRecordFailed` in `cycle complete`), never an error, and never changes a decision; a missing column is pushed as a schema-pending error, so code may land before the migration. Skip, discard and attach-to-video now also log one `news-worker:` line each, in the hold line's format. `inspect-news-stories.yml` reports the new columns.

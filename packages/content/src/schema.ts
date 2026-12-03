@@ -409,6 +409,7 @@ export const videoNoteSchema = z.object({
   youtubeId: z.string().nullable(),
   watchUrl: z.string().nullable().optional(),
   platform: z.string().nullable().optional(),
+  posterVideoId: z.string().nullable().optional(),
   sources: z.array(eggSourceSchema),
   tags: z.array(contentTagSchema).optional(),
 });

@@ -2,8 +2,10 @@
 
 import { Clapperboard, ExternalLink } from 'lucide-react';
 import { VIDEO_KIND_LABEL, isPlayable, type WatchableVideoNote } from '@swift2/content-enrichment';
-import { formatMonthYear } from '@swift2/experience';
-import { MomentVideo } from './MomentVideo';
+import { formatMonthYear, youtubePosterUrl } from '@swift2/experience';
+import { useHost } from '../../host/context';
+import { MomentVideo, VideoFrame } from './MomentVideo';
+import { useStillFallback } from './useStillFallback';
 import type { Era } from '@swift2/experience';
 
 // Split out of EraSection.tsx (PLAN.md P3 step 15 — see MAP.md).
@@ -101,6 +103,15 @@ export function VideoMomentCard({
             priority={eager}
           />
         ) : (
+          <>
+          {video.posterVideoId && (
+            <PosterStill
+              posterVideoId={video.posterVideoId}
+              title={video.title}
+              watchUrl={video.watchUrl}
+              priority={eager}
+            />
+          )}
           <a
             href={video.watchUrl}
             target="_blank"
@@ -113,9 +124,61 @@ export function VideoMomentCard({
             </span>
             <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
           </a>
+          </>
         )}
 
       </div>
     </li>
+  );
+}
+
+/**
+ * A link-out card's picture (#7378): the official trailer's thumbnail in the
+ * same 16:9 frame as `VideoPoster`, but with no play glyph, because nothing
+ * plays here. It links to the same watch page as the text link below it, so
+ * it is hidden from assistive tech and the tab order (one link, not two). A
+ * thumbnail that fails to load drops the card back to the text-only link.
+ */
+function PosterStill({
+  posterVideoId,
+  title,
+  watchUrl,
+  priority,
+}: {
+  posterVideoId: string;
+  title: string;
+  watchUrl: string;
+  priority: boolean;
+}) {
+  const { Image } = useHost();
+  const { still, onError } = useStillFallback([
+    { url: youtubePosterUrl(posterVideoId), credit: title, kind: 'archival' },
+  ]);
+  if (!still) return null;
+  return (
+    <a
+      href={watchUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-hidden
+      tabIndex={-1}
+      className="group mt-4 block"
+    >
+      <VideoFrame>
+        <Image
+          src={still.url}
+          alt=""
+          fill
+          sizes="(max-width: 672px) 100vw, 672px"
+          className="object-cover transition motion-safe:group-hover:scale-[1.03]"
+          priority={priority}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          decoding="async"
+          unoptimized
+          onError={onError}
+        />
+      </VideoFrame>
+    </a>
   );
 }

@@ -538,6 +538,8 @@ export interface VideoWork {
   /** The service `watchUrl` points at. Null/absent exactly when `watchUrl`
    * is. */
   platform?: string | null;
+  /** Official trailer's YouTube id, a still for a link-out card (#7378). */
+  posterVideoId?: string | null;
   media?: MediaRef[];
   sources: SourceRef[];
 }
