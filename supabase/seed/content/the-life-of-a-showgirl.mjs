@@ -14104,7 +14104,7 @@ export default {
             matchTier: 'unscored',
             kind: 'dress',
             price: '$995.00',
-            inStock: true,
+            inStock: false,
             verifiedAt: '2026-08-30T19:22:10.691Z'
           },
           {
