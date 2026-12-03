@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Greta Gerwig Praises Taylor Swift's Texting Speed at Award Presentation
+
+- first seen: 2026-12-03 00:37 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: During an award presentation, Greta Gerwig highlighted Taylor Swift's remarkable texting speed, calling her the 'fastest responder to texts' she's ever encountered.
+- sources:
+  - [established] People — https://people.com/greta-gerwig-taylor-swift-fastest-texter-ever-met-12295858
+
+## Taylor Swift Receives Hollywood Leadership Honor
+
+- first seen: 2026-12-03 00:37 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has been awarded a Hollywood Leadership Honor, highlighting her influence in the entertainment industry. This recognition accompanies discussions about her potential Oscar nomination.
+- sources:
+  - [unverified] GV Wire — https://gvwire.com/2026/12/02/taylor-swift-wins-hollywood-leadership-honor-with-oscar-in-sight/
+
 ## Taylor Swift Shows Vintage Glam at Red Carpet Event
 
 - first seen: 2026-12-02 23:36 UTC | category: fashion | importance: 6
@@ -259,14 +275,6 @@ Stories: 120
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-reveals-dumb-she-171246336.html
 
-## Taylor Swift Comments on Future Plans After Eras Tour
-
-- first seen: 2026-12-02 17:36 UTC | category: tour | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: In a recent statement, Taylor Swift expressed that she currently has 'no ideas' regarding a follow-up to her Eras Tour. This comment comes as fans speculate about her future projects and performances.
-- sources:
-  - [established] People — https://people.com/taylor-swift-has-no-ideas-about-follow-up-eras-tour-12294693
-
 ## Taylor Swift Discusses Fame and Control with Julia Roberts
 
 - first seen: 2026-12-02 17:36 UTC | category: music | importance: 6
@@ -282,6 +290,15 @@ Stories: 120
 - summary: According to a report, Taylor Swift has decided not to pursue making her movie in the near future. This news comes amidst her busy schedule and other commitments.
 - sources:
   - [unverified] Vulture — https://www.vulture.com/article/taylor-swift-movie-scripts-update.html
+
+## Taylor Swift Comments on Future Plans After Eras Tour
+
+- first seen: 2026-12-02 17:36 UTC | category: tour | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: In a recent statement, Taylor Swift expressed that she currently has 'no ideas' regarding a follow-up to her Eras Tour. This comment comes as fans speculate about her future projects and performances.
+- sources:
+  - [established] People — https://people.com/taylor-swift-has-no-ideas-about-follow-up-eras-tour-12294693
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-no-ideas-eras-224357084.html
 
 ## Key Insights from Taylor Swift's Hollywood Reporter Interview
 
@@ -995,20 +1012,3 @@ Stories: 120
 - summary: Taylor Swift's home decor highlights her distinctive style and creative approach to interior design. Her decor choices illustrate that there are no boundaries in home design, showcasing her unique aesthetic.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/lifestyle/videos/taylor-swifts-unusual-decor-proves-123000716.html
-
-## Reason for Taylor Swift's Absence at Travis Kelce's Game Revealed
-
-- first seen: 2026-11-30 14:41 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift's absence at Travis Kelce's Thanksgiving game has been explained following her confession about feeling nervous regarding their marriage.
-- sources:
-  - [unverified] Athlon Sports — https://athlonsports.com/wnba/travis-kelce-wife-taylor-swift-makes-caitlin-clark-decision
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/real-reason-taylor-swift-wasn-140709570.html
-
-## Taylor Swift Wears Jimmy Choos at 2026 CMA Awards
-
-- first seen: 2026-11-30 12:46 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: At the 2026 CMA Awards, Taylor Swift showcased two pairs of Jimmy Choo shoes, beginning the evening in metallic gold sandals. She also presented the Willie Nelson Lifetime Achievement Award to Brooks & Dunn during the event.
-- sources:
-  - [established] WWD — Taylor Swift tag — https://wwd.com/footwear-news/shoe-trends/taylor-swift-jimmy-choo-shoes-2026-cma-awards-1239427235/
