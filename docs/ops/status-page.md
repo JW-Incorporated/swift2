@@ -35,6 +35,9 @@ PR/issue numbers and platform names only, never headlines, captions, URLs or use
 | N2 | Every visible live item passes the publish gate (image included) | never / any failure |
 | N3 | Share of the current era's curated moments with a video (seed file) | under 30% / under 15% |
 | N3L | Live items from the last 14 days with a video | shown only, never counted |
+| N4 | News worker cycles (stats file, see below): newest cycle age and `ok` over the last 6 | newest over 2h (hourly dispatch late), 1–2 of 6 not ok, or `realErrors` in 3+ of 6 / newest over 5h or 3+ of 6 not ok |
+| N5 | Sources polled in the newest cycle against the median of the earlier ones | under 70% of a median of 5+, or `sourceWarnings` in 3+ of the last 6 / 0 polled in the newest 2 cycles; under 6 cycles green, "baseline still filling" |
+| N6 | Info: last 24h new stories, published, merged, released, held story-cycles, top 3 hold reasons | 20+ new stories and nothing published, merged or released in 48h, or a writer/significance budget exhausted in 3+ of the last 24 cycles / never |
 | S1 | Each of the last 3 complete UTC days has an Instagram and an X post (ledger branch + main) | 1 platform-day missing / 2+ missing, or yesterday missing both |
 | S2 | Each platform has a queue item carrying an `approval` due in the next 48h | either has none / never |
 | S3 | `social/failed` records from the last 72h | 1+ / 3+ |
@@ -69,6 +72,25 @@ blip cannot sit yellow long enough to roll up to red. A list cut at the page or 
 green. It only sees runs that were attempted: a workflow nobody triggers shows nothing. Lines name
 the file, count, the still-broken event(s) and the ages of the first and latest failure; if a
 lookup fails that workflow says "start check unavailable" and counts as broken at 2+ failures.
+
+**N4–N6 and the stats file.** They read `docs/content-ops/news-cycle-stats.json` on the
+`news-digest` branch (the worker's rolling 7 days of counts-only cycle stats, oldest first)
+through the contents API; logic in `assertions-news-cycles.mjs`. A missing or unparsable file,
+or one with no readable cycle, makes all three unknown; a cycle with an unparsable `at` is
+ignored. N6 counts held story-cycles (a held story is re-seen every hour), and its hold reasons
+are cut to `[a-z0-9_:]`, top 3 only.
+
+The worker has two starters: the clock dispatches it hourly (`scripts/ops/clock-table.json`) and
+a cron backup in `news-worker.yml` runs it every 4 hours. N4 goes yellow past 2h ("hourly
+dispatch is late": the clock is not arriving, the backup may still be) and red past 5h (beyond the
+backup's 4h gap plus start delay: the worker is not running at all). A worker run that dies
+before it writes statistics leaves no cycle at all, so only N4's staleness catches it.
+`newStories` counts each story once, in the cycle its `news_story` row is created
+(`apps/worker/src/pipeline/run-cycle.ts`), so the 20-story quiet threshold is in distinct
+stories, not story-cycles. A merge into an existing item updates a visible card, so the quiet
+rule counts `extracted + dedupeMerged + mergeReleased` as output. "The last 24 cycles" for the
+budget flags is a day at the hourly cadence, but four days if only the cron backup runs. A yellow
+N6 that lasts 7 days rolls up to red like any other yellow.
 
 **A1 and the owner.** An open alert counts as *waiting on the owner* when an open entry in
 `HUMAN-ACTIONS.md` mentions the alert's issue number (for example `watchdog #6624` in
