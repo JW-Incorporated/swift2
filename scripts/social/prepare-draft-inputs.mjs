@@ -27,6 +27,7 @@ import { samePicturePostedAs } from './lib/image-reuse.mjs';
 import { listOpenDraftPrs, readPrQueueItems } from './lib/draft-prs.mjs';
 import { fromRestIssue, isTrustedAuthor } from './lib/event-dispatch.mjs';
 import { readIntents } from './lib/inbox.mjs';
+import { fetchLiveNews, summarizeLiveNews } from './lib/live-news.mjs';
 import { igUsablePhotos } from './lib/photo-dimensions.mjs';
 import { readJsonDir } from './lib/social-fs.mjs';
 import { isMain } from '../lib/is-main.mjs';
@@ -162,10 +163,12 @@ async function main() {
     now, library, calendarMd: await readText('calendar.md'), lessonsMd: await readText('lessons.md'),
     posted, queue, intents, eventStatus, warnings, igUsable, cluePairs, ...github,
   };
-  const { inputs } = await withoutPostedRepeats(data, { skip: flag('--no-image-check') });
+  const [{ inputs: built }, liveNews] = await Promise.all([withoutPostedRepeats(data, { skip: flag('--no-image-check') }), fetchLiveNews()]);
+  const inputs = { ...built, liveNews };
   await mkdir(path.dirname(out), { recursive: true });
   await writeFile(out, `${JSON.stringify(inputs, null, 2)}\n`, 'utf8');
   console.log(summarizeInputs(inputs));
+  console.log(summarizeLiveNews(liveNews));
   console.log(`wrote ${path.relative(ROOT, out)} (${Buffer.byteLength(JSON.stringify(inputs))} bytes)`);
   return 0;
 }
