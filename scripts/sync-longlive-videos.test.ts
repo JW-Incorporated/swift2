@@ -149,6 +149,7 @@ describe('normalizeVideo', () => {
       youtubeId: 'b1kbLwvqugk',
       watchUrl: null,
       platform: null,
+      posterVideoId: null,
       sources: [{ name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Example' }],
       tags: [],
     });
@@ -241,6 +242,25 @@ describe('normalizeVideo — watchUrl/platform (#3476)', () => {
     expect(v?.youtubeId).toBeTruthy();
     expect(v?.watchUrl).toBeNull();
     expect(v?.platform).toBeNull();
+  });
+});
+
+describe('normalizeVideo — posterVideoId (#7378)', () => {
+  const linkOut = { ...base, officialUrl: null, media: [], watchUrl: 'https://www.netflix.com/title/81028336', platform: 'Netflix' };
+
+  it('keeps a valid poster id and leaves the record unplayable', () => {
+    const v = normalizeVideo({ ...linkOut, posterVideoId: ' q07_k5VKuaQ ' });
+    expect(v?.posterVideoId).toBe('q07_k5VKuaQ');
+    expect(v?.youtubeId).toBeNull();
+  });
+
+  it('nulls a malformed poster id', () => {
+    expect(normalizeVideo({ ...linkOut, posterVideoId: 'https://youtu.be/q07_k5VKuaQ' })?.posterVideoId).toBeNull();
+    expect(normalizeVideo({ ...linkOut, posterVideoId: 'short' })?.posterVideoId).toBeNull();
+  });
+
+  it('is null when absent', () => {
+    expect(normalizeVideo(linkOut)?.posterVideoId).toBeNull();
   });
 });
 

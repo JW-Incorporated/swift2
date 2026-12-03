@@ -790,6 +790,16 @@ embed does not render at all — it is hidden until an upload is added (§7,
 playable-first). So if a card you authored isn't showing
 up, check its `media` / `officialUrl` first.
 
+**Link-out cards can carry a poster still (#7378).** A work with no embed but a
+verified `watchUrl`/`platform` pair (#3476) renders as a "Watch on {platform}"
+link. Give it an optional `posterVideoId` (the YouTube id of the work's
+OFFICIAL trailer or promo, verified per §5.5) and `VideoMomentCard` shows that
+video's thumbnail above the link: same 16:9 frame as `VideoPoster`, no play
+glyph, linking to the same `watchUrl`. It is a picture only: `youtubeId`
+stays null and the record stays a link-out. A thumbnail that fails to load
+falls back to the text-only link (`useStillFallback`). The media gate counts
+a well-formed `posterVideoId` as media for a video record.
+
 **Add an APPEARANCE (talk show, award speech, speech, press event):** same file,
 same pipeline — use the `appearance()` helper in
 `supabase/seed/videos/_appearance-helpers.mjs` and pick the `kind` by what the

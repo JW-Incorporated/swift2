@@ -142,6 +142,7 @@ export default {
       media: [],
       watchUrl: 'https://disneyplus.com/en-GB/browse/entity-48f31304-ed30-47af-8c7e-83f825129b10',
       platform: 'Disney+',
+      posterVideoId: '5UBl0rLEl0w',
       sources: [
         wiki('Taylor_Swift:_The_Eras_Tour', 'Taylor Swift: The Eras Tour'),
         press(

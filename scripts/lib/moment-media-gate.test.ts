@@ -220,6 +220,21 @@ describe('hardened photo validity', () => {
     ).not.toEqual([]);
     expect(merchMediaErrors({ imageUrl: 'https://example.com/p.html' })).not.toEqual([]);
   });
+
+  it('counts a video record poster id as media, but only a well-formed one (#7378)', () => {
+    expect(nonMomentMediaErrors({ media: [], posterVideoId: 'q07_k5VKuaQ' })).toEqual([]);
+    expect(nonMomentMediaErrors({ media: [], posterVideoId: 'short' })).not.toEqual([]);
+    expect(nonMomentMediaErrors({ media: [], posterVideoId: '' })).not.toEqual([]);
+  });
+
+  it('no longer exempts the four film cards that gained a poster still (#7378)', () => {
+    for (const key of [
+      'videos/midnights.mjs#taylor-swift-the-eras-tour-film',
+      'videos/lover.mjs#miss-americana',
+      'videos/speak-now.mjs#speak-now-world-tour-live',
+      'videos/fearless.mjs#journey-to-fearless',
+    ]) expect(SURFACE_MEDIA_LEGACY.has(key)).toBe(false);
+  });
 });
 
 describe('text-only count ratchet (tracks, Era Secrets, On This Day)', () => {
