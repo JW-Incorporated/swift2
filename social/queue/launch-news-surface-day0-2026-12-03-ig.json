@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-03T22:00:00Z",
   "campaign": "launch:news-surface:day0",
-  "body": "the relief of having ONE place that just has it 🫶\n\nTaylor news now lands on longlivets.com as it happens, so i'm done bouncing between four apps trying to figure out if the thing i heard is actually real\n\nthe one i keep going back to: Taylor is Billboard's 2026 Top Artist, her fifth time finishing a year at the top of their list. FIVE. i keep rereading it\n\nit's all on longlivets.com (link in bio)\nlonglivets.com/?item=e437aa0e-77fe-497c-bc07-34c81aebc7e1&utm_source=instagram&utm_medium=social&utm_campaign=launch\n\n📸 Jackie Vlogs (CC BY 3.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties",
+  "body": "Taylor is Billboard's 2026 Top Artist and i'm sitting here rereading it like the number might change 🫶 that's her FIFTH time finishing a year at the top of their list. five!!\n\ni saw it on longlivets.com, which is where my Taylor news has been landing as it happens lately. my old routine of checking four apps to see if the thing i heard was even real has finally retired and i don't miss it one bit\n\nthe Billboard post is up on longlivets.com (link in bio)\nlonglivets.com/?item=e437aa0e-77fe-497c-bc07-34c81aebc7e1&utm_source=instagram&utm_medium=social&utm_campaign=launch\n\n📸 Jackie Vlogs (CC BY 3.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties",
   "why": "Dec 3 launch:news-surface DAY 0 beat (control, 22:00Z, no experiment object per calendar). Subject: the live Taylor news surface on longlivets.com exists. Linked live story (inputs liveNews, id e437aa0e-77fe-497c-bc07-34c81aebc7e1): headline \"Billboard names Taylor its 2026 Top Artist, her fifth year-end top-artist finish\", outlet Billboard, on the site since 2026-11-30. The caption states only those two facts from it. No live-item count claimed and no search behaviour described (search is the 12-05 beat). Photo = pre-computed pick, downloaded and viewed: Taylor on stage at Raymond James Stadium, Tampa, Eras Tour. No share hook forced.",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-03T03:37:35.415Z",
+      "fromBodyHash": "sha256:25c7184a8b649f542819bf8d4b45e403ed80b7391725bd7098bfdcc3fe3c29ff",
+      "changes": "I rewrote it to fix onVoice and notEmbarrassed, which both scored 3.\n\n- **Opening:** it now leads with the Billboard news and how it feels. Before, it led with the relief of finding the site. That makes it read like a fan reacting to Taylor, not a launch ad.\n- **The site mention:** I moved it to the second paragraph and made it personal (\"i saw it on longlivets.com\", \"my old routine of checking four apps... has finally retired\"). This replaces the line the judge said sounded like a product announcement (\"Taylor news now lands on longlivets.com as it happens\").\n- **Kept the same:** the claims, the link, the photo credit and the hashtags. That's why specific and formula should keep their 4s. I added no em dashes, contrast frames or calls to action.\n- **Sibling caption:** the wording and sentence structure are different from it."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 3,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 3
+      },
+      "at": "2026-12-03T03:37:53.685Z",
+      "bodyHash": "sha256:f567e6deb1e3ac119e9ad9a15ab5f0ba0f7b3e2ee3c372bfc9c7fcccbf585060",
+      "sig": "49fa5e02d05ed4526dafe46525d2fdc7955af9a79a554f6c1e57a6fb131aacc0"
+    }
   }
 }

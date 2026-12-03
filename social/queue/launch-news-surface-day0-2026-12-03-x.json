@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-03T22:00:00Z",
   "campaign": "launch:news-surface:day0",
-  "body": "honestly the best feeling: Taylor news on our site as it happens, no more checking four apps to see if what i heard is real 🫶 like Billboard naming her its 2026 Top Artist this week, her fifth year-end top-artist finish!! https://www.longlivets.com/?item=e437aa0e-77fe-497c-bc07-34c81aebc7e1&utm_source=x&utm_medium=social&utm_campaign=launch",
+  "body": "Billboard just named Taylor its 2026 Top Artist and my heart is doing cartwheels 🫶 that's her fifth year-end top-artist finish!! and i caught it the minute it landed on our site, so no frantic four-app fact check for me this time https://www.longlivets.com/?item=e437aa0e-77fe-497c-bc07-34c81aebc7e1&utm_source=x&utm_medium=social&utm_campaign=launch",
   "why": "Dec 3 launch:news-surface DAY 0 beat (control, 22:00Z, no experiment object per calendar). Subject: the live Taylor news surface on longlivets.com exists. Linked live story (inputs liveNews, id e437aa0e-77fe-497c-bc07-34c81aebc7e1): headline \"Billboard names Taylor its 2026 Top Artist, her fifth year-end top-artist finish\", outlet Billboard, on the site since 2026-11-30. The caption states only those two facts from it. No live-item count claimed and no search behaviour described (search is the 12-05 beat). Photo = pre-computed pick, downloaded and viewed: Taylor on stage at Raymond James Stadium, Tampa, Eras Tour. No share hook forced.",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-03T03:37:44.732Z",
+      "fromBodyHash": "sha256:f73d934d5de1522ce68ef218ccee515a52f5eab9487f9d3c698986df8a4469d3",
+      "changes": "The caption now opens with the reaction to the news: Billboard naming Taylor its 2026 Top Artist, and that it's her fifth year-end top-artist finish. That puts the gush first. The site claims are still there: you get news on the site as it happens, and you no longer check four apps. They're now a small aside about how I caught the news, so the post doesn't read like a product pitch. It keeps all the same facts and the same link, has no em dashes or stock frames, and is about 245 weighted characters (X counts the link as 23). I avoided the Instagram version's phrasing (\"FIFTH… five!!\", \"rereading it\", \"old routine… retired\") so the two don't overlap too much."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 3,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 3
+      },
+      "at": "2026-12-03T03:38:01.882Z",
+      "bodyHash": "sha256:ad4b553715ef5b9ecc7d4957ca54b61815914f802839483d02f21250e14ff0a4",
+      "sig": "57bdd099e577b36091f2313cefdd954ac2b11739c6f6c962e1bac429d010bfea"
+    }
   }
 }
