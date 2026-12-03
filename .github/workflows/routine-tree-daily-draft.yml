@@ -22,6 +22,15 @@
 # recent rejections, uncovered events) into .scratch/tree-inputs.json, handed
 # to the agent as an artifact. `receipt` turns a failed/capped run into a run
 # summary plus one deduped desk:tree issue instead of a silent red run.
+#
+# Two entry points (#7359): the home clock (scripts/ops/clock-table.json, run
+# from bot-chat-poll.yml's 5-minute poll and watchdog.yml's backup) dispatches
+# it once a day at the first tick at or after 11:00 UTC, because GitHub's cron
+# started it 8-22 hours late. The cron below stays as a backup until a
+# clock-dispatched run has been seen green, then is removed (#7359); a second
+# same-day run is harmless (`prepare` lists what is already drafted). The clock
+# dispatches on GITHUB_TOKEN, so the actor is github-actions[bot] and
+# allowed_bots must name it.
 name: routine-tree-daily-draft
 
 on:
@@ -91,6 +100,7 @@ jobs:
       timeout_minutes: 30
       max_turns: 75 # default 40 was hit by 2 turns (kanban t_68b1a827, 2026-09-07); raised 50 -> 75 on 2026-10-21 — draft days take 50-59 turns (docs/decisions.md 2026-10-21)
       checkout_token_secret: SOCIAL_POSTER_PAT
+      allowed_bots: github-actions
       # #5520: the agent's step-7 `gh workflow run social-tree-approve.yml` 403'd
       # ("Resource not accessible by integration") because claude-code-action mints
       # its own claude[bot] installation token for the agent's `gh`, and that token
