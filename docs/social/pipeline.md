@@ -55,6 +55,29 @@ for IG/X; During the transition the owner's ✅ prompt still appears for `tree/d
 quote, or trend" rule are still things only the desk reliably catches; don't
 draft assuming anyone will fact-check for you. Draft accordingly.
 
+**How the independent judge starts (2026-12-02, #7355).** `social-draft-judge.yml`
+scores every changed caption and signs a `critique.judge` record; without it
+`social-tree-approve.yml` refuses the draft. It has two entry points: the
+`pull_request_target` event on a `tree/draft/*` PR, and a `workflow_dispatch` on
+`main` with input `pr`. GitHub stopped starting `pull_request_target` runs on this
+public repo on 2026-12-02 (observed on `auto-merge-content.yml` from 22:46 UTC;
+inferred for the judge, which has had no pull request event since), so `social-judge-sweep.yml` (5-minute clock,
+`clock-table.json`, 14-minute gap) dispatches the judge for any open draft that
+still needs it, at most 3 per sweep. Both paths go through one `resolve` job
+(`scripts/social/judge-target.mjs`: open, base `main`, same-repo head,
+`tree/draft/*` ref, Tree PR author and commit authors, and for a dispatch a
+triggering actor of `sffan15-sys` or `github-actions[bot]`); the judge then
+fails, rather than judges, a head that moved after `resolve` checked it. A draft is judged
+once: the sweep skips a PR whose head is the judge's or the stamp's own commit,
+whose changed queue files already carry a judge record for their current body,
+or that has a judge run for this PR newer than its head commit (a dispatch the
+judge's `run-name` titles `social-draft-judge pr=<N>`, or a
+`pull_request_target` run on its head branch; a `pull_request_target`
+`startup_failure`, calibration runs and other PRs' runs never count, while a
+dispatch that fails to start counts as a failed attempt) that is still running or succeeded. One
+failed, cancelled or timed-out run gets one retry; never more than two judge
+runs per head commit. The bar, the keys and who may approve did not change.
+
 Live once these exist (founder TX, issue #738): an X (Twitter) developer
 App on `@longlivetscom` with Read+Write permissions → repo secrets
 `X_API_KEY`, `X_API_KEY_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET`;
