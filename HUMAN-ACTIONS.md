@@ -2,7 +2,7 @@
 
 <!-- ha-format: 2 -->
 
-> **16 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **18 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
 
@@ -15,6 +15,30 @@
 1. Optional: read issue #7355 for the evidence and both options.
 2. Decide: `allow` — Claude re-allows that trigger for those 3 workflow files only (undo: delete the policy); `rebuild` — keep the block and rework them (days; posts need your ✅ meanwhile).
 **Worked if:** A new `auto-merge-content` run on a pull request starts and finishes green instead of `startup_failure`.
+
+## #157 🟡 [DECIDE] #6644 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-02 -->
+<!-- marjorie-chase: 96h issue=6644 -->
+<!-- ha verify: issue-closed 6644 -->
+
+**Why:** Marjorie dispatched it on 2026-11-05 (Add Showgirl-era (the-life-of-a-showgirl) photos to the social photo library). Nothing has moved since 2026-11-05. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6644 under stalled.
+
+## #156 🟡 [DECIDE] #6329 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-02 -->
+<!-- marjorie-chase: 96h issue=6329 -->
+<!-- ha verify: issue-closed 6329 -->
+
+**Why:** Marjorie dispatched it on 2026-10-26 (Stale-draft sweep leaves seven Tree draft PRs open past 48h). Nothing has moved since 2026-10-26. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6329 under stalled.
 
 ## #153 🟡 [DECIDE] Close or route Tree's 9 stuck draft PRs (stale-PR budget over for 26+ days) (~5 min)
 <!-- ha filed=2026-11-24 -->
