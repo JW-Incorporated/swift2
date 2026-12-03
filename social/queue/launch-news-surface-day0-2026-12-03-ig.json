@@ -1,0 +1,35 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-131116283",
+  "media": [
+    "/social/library/photos/wikimedia-131116283.jpg"
+  ],
+  "mediaCredit": "Jackie Vlogs (CC BY 3.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_performing_%22Cruel_Summer%22_on_The_Eras_Tour_(Tampa,_FL_-_Raymond_Jaymes_Stadium_-_April_2023).jpg",
+  "altText": [
+    "Taylor Swift performing \"Cruel Summer\" on the Eras Tour at Raymond Jaymes Stadium on Tampa, FL in April 2023"
+  ],
+  "scheduledAt": "2026-12-03T22:00:00Z",
+  "campaign": "launch:news-surface:day0",
+  "body": "the relief of having ONE place that just has it 🫶\n\nTaylor news now lands on longlivets.com as it happens, so i'm done bouncing between four apps trying to figure out if the thing i heard is actually real\n\nthe one i keep going back to: Taylor is Billboard's 2026 Top Artist, her fifth time finishing a year at the top of their list. FIVE. i keep rereading it\n\nit's all on longlivets.com (link in bio)\nlonglivets.com/?item=e437aa0e-77fe-497c-bc07-34c81aebc7e1&utm_source=instagram&utm_medium=social&utm_campaign=launch\n\n📸 Jackie Vlogs (CC BY 3.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties",
+  "why": "Dec 3 launch:news-surface DAY 0 beat (control, 22:00Z, no experiment object per calendar). Subject: the live Taylor news surface on longlivets.com exists. Linked live story (inputs liveNews, id e437aa0e-77fe-497c-bc07-34c81aebc7e1): headline \"Billboard names Taylor its 2026 Top Artist, her fifth year-end top-artist finish\", outlet Billboard, on the site since 2026-11-30. The caption states only those two facts from it. No live-item count claimed and no search behaviour described (search is the 12-05 beat). Photo = pre-computed pick, downloaded and viewed: Taylor on stage at Raymond James Stadium, Tampa, Eras Tour. No share hook forced.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on the feeling the calendar asked for, one place that just has it, then grounds it in a live Billboard story fans can open right now. Warm and specific; the Tampa stage photo keeps Taylor front and centre though it is not story-matched.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
