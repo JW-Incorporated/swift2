@@ -5,7 +5,7 @@
   "lane": "appearance",
   "createdAt": "2026-12-03T16:04:02.869Z",
   "deadline": "2026-12-05T16:04:02.869Z",
-  "status": "open",
+  "status": "declined",
   "facts": {
     "channelName": "Good Morning America",
     "videoTitle": "Taylor Swift opens up about wedding, music and AI",
@@ -17,5 +17,6 @@
   "links": {
     "pr": null,
     "issue": 7411
-  }
+  },
+  "declinedReason": "The intent carries only a video title and no image, and tonight's 22:00Z post already covers the same Dec 1-2 interview cycle (THR/Julia Roberts), so a GMA pair would repeat the story within 48h and displace the 12-05 launch beat."
 }
