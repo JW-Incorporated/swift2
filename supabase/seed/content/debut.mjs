@@ -857,7 +857,7 @@ export default {
             focalPoint: '52% 18%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Joe_Jonas.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Joe_Jonas.jpg/500px-Joe_Jonas.jpg',
             credit: 'Loreal Reid (CC BY 2.0) via Wikimedia Commons',
             caption:
               'Joe Jonas on the Burnin\' Up tour, July 5, 2008 — the summer the relationship began, on the tour she turned up to sing on (archival, era context).',
