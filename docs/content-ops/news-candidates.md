@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Sparks Cosmetic Speculation at Recent Event
+
+- first seen: 2026-12-03 11:01 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has generated speculation regarding possible cosmetic work after onlookers noticed her unusual mannerisms at a recent event. The observations have led to discussions about her appearance among fans and media.
+- sources:
+  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/mar-lago-face-taylor-swift-094925615.html
+
 ## Taylor Swift Explains How She Handles Critics in Vanity Fair Interview
 
 - first seen: 2026-12-03 10:01 UTC | category: music | importance: 7
@@ -1002,11 +1010,3 @@ Stories: 120
 - summary: Taylor Swift and BTS have both earned recognition in the Billboard Year-End charts, marking significant achievements in their music careers. This highlights their continued impact on the music industry.
 - sources:
   - [unverified] Ratings Game Music — https://ratingsgamemusic.com/2026/11/30/taylor-swift-bts-billboard-2026-year-end-artists/
-
-## Taylor Swift Tops Billboard's Year-End Chart for Fifth Time
-
-- first seen: 2026-11-30 19:41 UTC | category: music | importance: 9
-- verification_status: rumor | source_count: 1
-- summary: Billboard announced that Taylor Swift has achieved the top position on its year-end chart for a record fifth time. This marks a significant milestone in her music career.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-reigns-supreme-billboard-171249185.html
