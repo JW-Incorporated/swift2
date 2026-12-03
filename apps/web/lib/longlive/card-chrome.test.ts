@@ -210,7 +210,7 @@ describe('VideoPoster keeps the #2051 accessibility contract', () => {
   });
 
   it('shows the video’s poster rather than loading a player', () => {
-    expect(poster).toContain('https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg');
+    expect(poster).toContain('youtubePosterUrl(video.youtubeId)');
     expect(poster).not.toContain('iframe');
   });
 

@@ -71,6 +71,7 @@ import {
   surfaceMediaLegacyFindings,
   surfaceMediaPublicationVerdict,
 } from './lib/moment-media-gate.mjs';
+import { cardMediaRatchetFindings } from './lib/card-media-ratchet.mjs';
 import { textOnlyRatchetFindings } from './lib/text-only-ratchet.mjs';
 import { loadKnownSmall, loadSeedFiles, wikimediaOriginalFindings } from './lib/wikimedia-original-gate.mjs';
 import { CONFIG } from './content-engine/config.mjs';
@@ -208,6 +209,11 @@ for (const file of contentFiles) {
 for (const finding of mediaCorpusErrors(loaded)) {
   const at = finding.file == null ? 'scripts/lib/moment-media-gate.mjs' : `${finding.file}[${finding.index}]`;
   console.error(`ERROR ${at}: ${finding.message}`);
+  errors += 1;
+}
+
+for (const finding of cardMediaRatchetFindings(loaded)) {
+  console.error(`ERROR scripts/lib/card-media-ratchet.mjs: ${finding.message}`);
   errors += 1;
 }
 

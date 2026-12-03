@@ -10,8 +10,14 @@ import {
 } from './video-affordance';
 import { ERAS } from '@swift2/experience';
 import { contentForEra } from './content';
-import { eraKnownVideoIds, inlineVideoMomentIds, isSubConfirmed } from '@swift2/experience';
-import { videosForEra } from './videos';
+import {
+  feedCardStill,
+  hasDisplayablePhoto,
+  inlineVideoMomentIds,
+  isSubConfirmed,
+  needsPosterStill,
+  youtubePosterUrl,
+} from '@swift2/experience';
 import { primaryImageRef } from '@swift2/experience';
 import type { ContentItem, EggSource } from '@swift2/experience';
 
@@ -140,85 +146,100 @@ describe('youtubeFrameId', () => {
 });
 
 /**
- * #2081. The #2057 de-dupe gives a video to exactly one card, which left the
- * OTHER card free to keep a still of that video as its photo — with no play
- * control, because it does not own the embed. On tloas that rendered
- * "'Elizabeth Taylor' goes to radio" as a hero-tier picture of the Elizabeth
- * Taylor music video that does nothing when tapped. #2080 could not catch it:
- * it only ever compared a card's photo against the video that card PLAYS, and a
- * deferring card plays none.
- *
- * Note what is NOT a parameter here: ownership. The answer is the same on both
- * sides of the de-dupe, so passing it in would have been a lie — see the note on
- * the function. What ownership decides is what REPLACES the photo, which is the
- * tier question (feed-tiers.test.ts).
+ * Owner's rule (2026-12-02): every feed card shows a picture or a video. The
+ * #2057 de-dupe still gives a video to exactly one card, but a card that does not
+ * own playback keeps its photo — even a frame of the shared video — or falls back
+ * to the video's poster as a still. Only the card that PLAYS a video hides a
+ * photo, and only when that photo is a frame of that very video (its poster is
+ * about to render the same footage).
  */
 describe('feedCardImageHidden', () => {
   const img = (url: string) => [{ url, kind: 'primary' as const }];
   const frame = (id: string, file = 'maxres3.jpg') => `https://i.ytimg.com/vi/${id}/${file}`;
   const video = { youtubeId: YT_ID, title: 'T' };
-  const known = new Set([YT_ID, 'otherotherot']);
 
-  it('hides a card’s photo that is a frame of its own video — owner or deferrer', () => {
-    // #2080's case (the poster is about to show it) and #2081's (there is no
-    // poster, so nothing plays it) are one rule, not two.
+  it('hides the frame on the card that plays that video', () => {
     const item = moment({ video, images: img(frame(YT_ID)) });
-    expect(feedCardImageHidden(item, known)).toBe(true);
+    expect(feedCardImageHidden(item, true)).toBe(true);
   });
 
   it('hides every frame filename of that video, not just the poster’s url', () => {
     for (const file of ['hqdefault.jpg', 'maxresdefault.jpg', 'maxres3.jpg', 'sd2.jpg']) {
       const item = moment({ video, images: img(frame(YT_ID, file)) });
-      expect(feedCardImageHidden(item, known)).toBe(true);
+      expect(feedCardImageHidden(item, true)).toBe(true);
     }
   });
 
-  it('hides a card showing a frame of some OTHER video in the era', () => {
-    // The generalisation the fix asked for: the frame need not be of the card's
-    // own video, only of one the era can play. Zero cases in the vault today —
-    // this is the hole a future Photo Enrichment run would otherwise reopen.
-    const item = moment({ video, images: img(frame('otherotherot')) });
-    expect(feedCardImageHidden(item, known)).toBe(true);
+  it('keeps the frame on a card that does not play the video', () => {
+    const item = moment({ video, images: img(frame(YT_ID)) });
+    expect(feedCardImageHidden(item, false)).toBe(false);
   });
 
-  it('keeps a frame of a video the app knows nothing about', () => {
-    const item = moment({ video, images: img(frame('strangerthan')) });
-    expect(feedCardImageHidden(item, known)).toBe(false);
+  it('keeps a frame of some other video on the playing card', () => {
+    const item = moment({ video, images: img(frame('otherotherot')) });
+    expect(feedCardImageHidden(item, true)).toBe(false);
   });
 
   it('is not fooled by an id that merely PREFIXES the path segment', () => {
     const item = moment({ video, images: img(`https://i.ytimg.com/vi/${YT_ID}extra/0.jpg`) });
-    expect(feedCardImageHidden(item, known)).toBe(false);
+    expect(feedCardImageHidden(item, true)).toBe(false);
   });
 
   it('does not throw on a malformed image url', () => {
-    expect(feedCardImageHidden(moment({ video, images: img('not a url') }), known)).toBe(false);
+    expect(feedCardImageHidden(moment({ video, images: img('not a url') }), true)).toBe(false);
   });
 
   it('keeps the photo on a card with no footage at all, frame or not', () => {
-    // Scope guard. 20 moments carry a still of an era video without carrying
-    // the video — a piece about the "22" video illustrated with a shot from it.
-    // They promise no player, so they are not masquerading as anything, and the
-    // frame is the only picture they have. Suppressing them would delete
-    // imagery rather than duplication.
-    expect(feedCardImageHidden(moment({ images: img(frame(YT_ID)) }), known)).toBe(false);
+    expect(feedCardImageHidden(moment({ images: img(frame(YT_ID)) }), true)).toBe(false);
   });
 
-  it('keeps a genuine photograph on a deferring card', () => {
+  it('keeps a genuine photograph on the playing card', () => {
     const item = moment({ video, images: img('https://upload.wikimedia.org/a/b.png') });
-    expect(feedCardImageHidden(item, known)).toBe(false);
+    expect(feedCardImageHidden(item, true)).toBe(false);
   });
 
   it('is false when there is no real photo to hide', () => {
-    expect(feedCardImageHidden(moment({ video, images: img('/eras/debut.png') }), known)).toBe(
-      false,
-    );
-    expect(feedCardImageHidden(moment({ video, images: [] }), known)).toBe(false);
+    expect(feedCardImageHidden(moment({ video, images: img('/eras/debut.png') }), true)).toBe(false);
+    expect(feedCardImageHidden(moment({ video, images: [] }), true)).toBe(false);
+  });
+});
+
+describe('feedCardStill fallback order', () => {
+  const frame = (id: string) => `https://i.ytimg.com/vi/${id}/maxres3.jpg`;
+  const photo = (url: string) => ({ url, kind: 'primary' as const });
+  const video = { youtubeId: YT_ID, title: 'T' };
+
+  it('1. a deferring card shows its own photo, even a frame of the shared video', () => {
+    const item = moment({ video, images: [photo(frame(YT_ID))] });
+    expect(feedCardStill(item, false, feedCardImageHidden(item, false))?.url).toBe(frame(YT_ID));
   });
 
-  it('still fires on the card’s own video when the known set is empty', () => {
-    const item = moment({ video, images: img(frame(YT_ID)) });
-    expect(feedCardImageHidden(item, new Set())).toBe(true);
+  it('2. a deferring card with no photo shows the video poster as a plain still', () => {
+    const item = moment({ video, images: [{ url: '/eras/lover.png', kind: 'primary' as const }] });
+    expect(feedCardStill(item, false, false)?.url).toBe(youtubePosterUrl(YT_ID));
+    expect(needsPosterStill(item, false)).toBe(true);
+  });
+
+  it('the playing card hides its duplicate frame and renders no still of its own', () => {
+    const item = moment({ video, images: [photo(frame(YT_ID))] });
+    const hidden = feedCardImageHidden(item, true);
+    expect(hidden).toBe(true);
+    expect(feedCardStill(item, true, hidden)).toBeUndefined();
+  });
+
+  it('the playing card with no photo needs no still — its poster is the visual', () => {
+    const item = moment({ video, images: [] });
+    expect(needsPosterStill(item, true)).toBe(false);
+    expect(feedCardStill(item, true, false)).toBeUndefined();
+  });
+
+  it('a card with neither photo nor video has no still', () => {
+    expect(feedCardStill(moment({ images: [] }), false, false)).toBeUndefined();
+  });
+
+  it('a video with no id has nothing to poster', () => {
+    const item = moment({ video: { youtubeId: '', title: 'T' }, images: [] });
+    expect(needsPosterStill(item, false)).toBe(false);
   });
 });
 
@@ -227,76 +248,45 @@ describe('feedCardImageHidden', () => {
  * fail if the rule stops matching the vault's actual urls, and the vault is
  * where the bug lived.
  */
-describe('feedCardImageHidden over the real vault', () => {
-  const suppressed: { id: string; owns: boolean }[] = [];
+describe('every feed card has a visual over the real vault', () => {
+  const hiddenIds: string[] = [];
+  const bare: string[] = [];
+  const deferring: string[] = [];
   for (const era of ERAS) {
     const items = contentForEra(era.id);
     const owners = inlineVideoMomentIds(items);
-    const knownIds = eraKnownVideoIds(items, videosForEra(era.id));
     for (const item of items) {
       const owns = owners.has(item.id);
-      if (feedCardImageHidden(item, knownIds)) suppressed.push({ id: item.id, owns });
+      const hidden = feedCardImageHidden(item, owns);
+      if (hidden) hiddenIds.push(item.id);
+      if (item.video && !owns) deferring.push(item.id);
+      const hasMedia = hasDisplayablePhoto(item) || !!item.video?.youtubeId;
+      const visual = !!feedCardStill(item, owns, hidden) || (owns && !!item.video?.youtubeId);
+      if (hasMedia && !visual) bare.push(item.id);
     }
   }
-  const deferring = suppressed.filter((s) => !s.owns).map((s) => s.id);
 
-  it('suppresses the card Joey flagged — the radio beat that could not play', () => {
-    expect(deferring).toContain('vault-tloas-elizabeth-taylor-goes-to-radio');
+  it('renders no bare card whose moment has a photo or a video', () => {
+    expect(bare).toEqual([]);
   });
 
-  it('suppresses its sibling, the deferring Fate of Ophelia beat', () => {
-    expect(deferring).toContain('vault-tloas-the-fate-of-ophelia-video-premieres');
-  });
-
-  it('fires on the deferring cards and on nothing else', () => {
-    // Measured 2026-08-13: exactly the two tloas cards where two moments share
-    // one video. If this number moves, a Photo Enrichment run changed the
-    // corpus and the new cases want looking at rather than rubber-stamping.
-    expect(deferring).toHaveLength(2);
-  });
-
-  it('still suppresses the #2080 owner frames, unchanged', () => {
-    // Moments that hold a frame of their own video in the hero slot and own the
-    // embed: this rule suppresses the photo on all of them, because the card
-    // would otherwise print the same frame twice — as the photo AND the video
-    // poster it owns. The 2 deferring (non-owning) frames are counted above.
-    //
-    // Deliberately NOT an exact count: every vault run that gives another
-    // moment a frame of its own video legitimately adds an owner (7 → 9 in
-    // #5768, 9 → 10 with the Lavender Haze moment in #6006), so a count only
-    // ever goes red on correct content. Instead: every owner known when this
-    // was written must stay suppressed (a superset check), and every
-    // suppressed owner must genuinely hold a frame of its own video, so a
-    // wrong suppression still fails.
-    const knownOwnerIds = [
-      'vault-debut-our-song-hits-number-one',
-      'vault-debut-tim-mcgraw-arrives',
-      'vault-red-shake-it-off-launches-the-era',
-      'vault-1989-bad-blood-short-film',
-      'vault-evermore-willow-leads-the-era',
-      'vault-tloas-travis-finally-recounts-the-wedding-on-the-new-heights-seaso',
-      'vault-tloas-one-of-the-30-greatest-living-american-songwriters-and-a-rar',
-      'vault-tloas-the-elizabeth-taylor-video-a-supercut-of-the-real-liz',
-      'vault-tloas-opalite-arrives-as-the-second-single',
-    ];
-    const owners = suppressed.filter((s) => s.owns).map((s) => s.id);
-    for (const id of knownOwnerIds) expect(owners).toContain(id);
-
-    const items = new Map(ERAS.flatMap((e) => contentForEra(e.id)).map((i) => [i.id, i]));
-    for (const id of owners) {
-      const item = items.get(id)!;
-      expect(item.video).toBeTruthy();
-      expect(youtubeFrameId(primaryImageRef(item)?.url)).toBe(item.video!.youtubeId);
+  it('gives the two cards that defer their video a still', () => {
+    for (const id of [
+      'vault-tloas-elizabeth-taylor-goes-to-radio',
+      'vault-tloas-the-fate-of-ophelia-video-premieres',
+    ]) {
+      expect(deferring).toContain(id);
+      expect(hiddenIds).not.toContain(id);
     }
-    const videoMoments = [...items.values()].filter((i) => i.video).length;
-    expect(owners.length).toBeLessThanOrEqual(videoMoments);
   });
 
-  it('leaves every suppressed deferring card with a video it does not own', () => {
-    for (const id of deferring) {
-      const item = ERAS.flatMap((e) => contentForEra(e.id)).find((i) => i.id === id)!;
-      expect(item.video).toBeTruthy();
-      expect(youtubeFrameId(primaryImageRef(item)?.url)).toBeTruthy();
+  it('hides a frame only on a card that owns the video it is a frame of', () => {
+    const items = new Map(ERAS.flatMap((e) => contentForEra(e.id)).map((i) => [i.id, i]));
+    expect(hiddenIds.length).toBeGreaterThan(0);
+    for (const id of hiddenIds) {
+      const item = items.get(id)!;
+      expect(deferring).not.toContain(id);
+      expect(youtubeFrameId(primaryImageRef(item)?.url)).toBe(item.video!.youtubeId);
     }
   });
 });
