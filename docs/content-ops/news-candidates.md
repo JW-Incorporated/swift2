@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Discusses Future Touring Plans Post ‘Eras’ Concerts
+
+- first seen: 2026-12-03 14:01 UTC | category: tour | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: In a recent interview, Taylor Swift reflects on the success of her ‘Eras’ concert tour and shares insights on her future plans for touring. The discussion highlights her experiences and potential directions for upcoming performances.
+- sources:
+  - [established] Today — https://www.today.com/video/taylor-swift-talks-future-of-touring-after-eras-concert-success-274573893776
+
 ## Taylor Swift Spotted in Pink While in Los Angeles
 
 - first seen: 2026-12-03 13:01 UTC | category: fashion | importance: 5
@@ -1000,13 +1008,3 @@ Stories: 120
 - summary: Analysts are evaluating the impact of Taylor Swift on Ugg's demand after Black Friday, highlighting mixed sentiments about the brand's core franchises. The discussion reflects concerns over Ugg's long-term performance amidst shifting consumer preferences.
 - sources:
   - [established] WWD — https://wwd.com/footwear-news/shoe-industry-news/taylor-swift-ugg-wall-street-mixed-sentiment-core-classics-1239469574/
-
-## Taylor Swift's Reaction to Caitlin Clark's Eras Tour-Inspired Shoe
-
-- first seen: 2026-11-30 21:36 UTC | category: fashion | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: The article discusses Taylor Swift's feelings regarding Caitlin Clark's new shoe design inspired by the Eras Tour.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/basketball/wnba/indiana-fever/2026/11/30/caitlin-clark-reveals-how-taylor-swift-really-felt-about-her-tour-inspired-caitlin-1-shoe.html
-  - [unverified] unknown — https://sports.yahoo.com/wnba/articles/taylor-swift-really-felt-caitlin-204526958.html
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/wnba/articles/caitlin-clark-says-taylor-swift-202011631.html
