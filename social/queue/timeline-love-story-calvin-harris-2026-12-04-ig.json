@@ -18,7 +18,7 @@
     "variant": "hour-16z-b",
     "metric": "instagram reach per post, 0 vs non-zero, only items posted within 30 min of scheduledAt"
   },
-  "body": "still obsessed with the fact that Taylor had a secret pen name 🤫\n\n\"Nils Sjoberg\" is the name in the co-writer credits on Calvin Harris's This Is What You Came For. it was Taylor the whole time, and it only came out after they split.\n\non our Blank Spaces timeline his chapter opens in march 2015 and closes when the breakup was reported on june 1, 2016. 15 months, right in the middle of the 1989 era!\n\nthe whole timeline is on longlivets.com (link in bio)\nlonglivets.com/?lens=love-story&utm_source=instagram&utm_medium=social&utm_campaign=timeline\n\n📸 Steve Jurvetson from Los Altos, USA (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #1989",
+  "body": "still obsessed with the fact that Taylor had a secret pen name 🤫\n\n\"Nils Sjoberg\" is the name sitting in the co-writer credits on Calvin Harris's This Is What You Came For, and it was Taylor all along. nobody knew until after they split and honestly i'm still a little giddy about it\n\ni went scrolling back through our Blank Spaces timeline and his stretch runs from march 2015 to june 1, 2016, the day the breakup was reported. 15 months, smack in the middle of the 1989 era, and i love knowing she was quietly writing for someone else through all of it\n\nthe whole timeline is on longlivets.com (link in bio)\nlonglivets.com/?lens=love-story&utm_source=instagram&utm_medium=social&utm_campaign=timeline\n\n📸 Steve Jurvetson from Los Altos, USA (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #1989",
   "why": "Dec 4 Blank Spaces timeline beat (variant 16:00Z, drafted ahead by the 12-03 run; clean day, nothing queued or posted for 12-04). Chapter: Calvin Harris, next in lens order after Harry Styles (supabase/seed/lenses/relationships.mjs rel-harris: start 2015-03-01, breakup reported by People June 1 2016 and confirmed by CNN, lens note '15 months'; Taylor's co-writing credit on This Is What You Came For as 'Nils Sjoberg' revealed after the split, per the same seed entry). Confirmed public history only, no feud framing. Photo = pre-computed pick, viewed: close-up of Taylor singing on the Eras Tour. Experiment object carried verbatim from the calendar. No share hook forced.",
   "critique": {
     "v": 1,
@@ -35,6 +35,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-03T02:22:27.160Z",
+      "fromBodyHash": "sha256:5c5d90c05146b195dbc82099445932d7b7c6033ac85239edc58c1d3ada2d9422",
+      "changes": "The judge marked the middle down because it sounded like timeline narration (\"his chapter opens... and closes\"), so I rewrote that part as a fan talking: \"i went scrolling back through our Blank Spaces timeline\". I also put a first-person reaction after each fact: \"honestly i'm still a little giddy about it\" and \"i love knowing she was quietly writing for someone else\".\n\nThese parts are unchanged: the opener, the 🤫, every fact (Nils Sjoberg, the co-writer credit, the reveal after they split, March 2015 to the June 1, 2016 breakup report, 15 months, the 1989 era), the link, the photo credit and the hashtags. I didn't add any em dashes or stock frames, and the wording is still clearly different from the X version.\n\nOne thing to check: \"quietly writing for someone else through all of it\" goes a bit past your notes. They say she co-wrote the song, but not when she wrote it. If you want to keep it strictly to what the notes say, cut that line or soften it."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-03T02:22:36.405Z",
+      "bodyHash": "sha256:33a0b2a21ddba8673e23967927fb8087c313adbcfd78c45a675d5e85d8239ef0",
+      "sig": "baeebc6e8a470bef6db7137f733e212c24661ebbac7fc5d076a0ddd2432537c8"
+    }
   }
 }

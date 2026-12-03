@@ -35,6 +35,18 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-03T02:22:15.892Z",
+      "bodyHash": "sha256:0e4f7df2d721a225f8f4d662a18f930cda1edff2ba10d07d67bcbf1b938422bc",
+      "sig": "7bf87e6cacbec5d066b4e3e04f8c2612213b087b1bf75ad8cdc7206598b5a55d"
+    }
   }
 }
