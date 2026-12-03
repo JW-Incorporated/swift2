@@ -93,7 +93,8 @@ export type DedupeDecision =
     mergedFacts?: ExtractedFact[];
     mergedSources?: ClusterSource[];
   }
-  | { action: 'discard'; candidateId: string; reason?: string; momentId?: string }
+  /** outcomeCode only labels the recorded extract outcome (#7346); absent means no new information. */
+  | { action: 'discard'; candidateId: string; reason?: string; momentId?: string; outcomeCode?: string }
   | { action: 'attach_video'; videoId: string }
   | { action: 'hold'; reason: string };
 
@@ -162,7 +163,7 @@ export async function evaluateSameEventGate(
   }
 
   const original = candidates.find((candidate) => candidate.id === gateResult.matchId);
-  if (!original) return { action: 'discard', candidateId: gateResult.matchId };
+  if (!original) return { action: 'discard', candidateId: gateResult.matchId, outcomeCode: 'merge_target_missing' };
 
   if (original.facts?.length && !newItem.facts?.length) {
     console.warn(`dedupe: legacy_item_vs_v2_original for candidate ${original.id}`);
@@ -188,10 +189,10 @@ export async function evaluateSameEventGate(
     console.error(
       `dedupe-merge failed for candidate ${gateResult.matchId}: ${(error as Error).message}`,
     );
-    return { action: 'discard', candidateId: gateResult.matchId };
+    return { action: 'discard', candidateId: gateResult.matchId, outcomeCode: 'merge_call_failed' };
   }
   if (mergeResult === null || !mergeOutputWithinLimits(mergeResult)) {
-    return { action: 'discard', candidateId: gateResult.matchId };
+    return { action: 'discard', candidateId: gateResult.matchId, outcomeCode: mergeResult === null ? 'merge_unavailable' : 'merge_limit' };
   }
   return {
     action: 'merge',

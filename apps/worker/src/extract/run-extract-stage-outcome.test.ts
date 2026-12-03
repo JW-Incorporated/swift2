@@ -17,6 +17,7 @@ vi.mock('./haiku-client', () => ({ extractWithLLM: mocks.extractWithLLM }));
 vi.mock('./image-resolve', () => ({ resolveImageUrl: async () => undefined, youtubeThumbnail: () => undefined }));
 vi.mock('./youtube-embed', () => ({ resolveYouTubeEmbed: async () => undefined }));
 vi.mock('./project-current-item', () => ({ projectCurrentItemDoc: async () => undefined }));
+vi.mock('./write-fan-signal-theories', () => ({ writeFanSignalTheories: async () => undefined }));
 vi.mock('./usage-store', () => ({
   ExtractUsageStore: { create: async () => ({ hasCapacity: () => true }) },
   supabaseExtractUsageDb: () => ({}),
@@ -166,11 +167,23 @@ describe('runExtractStage records one extract outcome per story', () => {
     expect(recorded()).toEqual([['story-1', 'merged', null, { sources: SOURCES, mergedIntoItem: 'item-1' }]]);
   });
 
-  it('merged with merge_failed when the merge write throws', async () => {
+  it('discarded with merge_failed and no target when the merge write throws', async () => {
     mocks.evaluateSameEventGate.mockResolvedValue({ action: 'merge', candidateId: 'item-1', mergedSummary: 'm', mergedDetail: 'm' });
     mocks.mergeNewFactsIntoOriginal.mockRejectedValue(new Error('write failed'));
     await runExtractStage(fakeDb());
-    expect(recorded()).toEqual([['story-1', 'merged', 'merge_failed', { sources: SOURCES, mergedIntoItem: 'item-1' }]]);
+    expect(recorded()).toEqual([['story-1', 'discarded', 'merge_failed', { sources: SOURCES }]]);
+  });
+
+  it.each(['merge_target_missing', 'merge_call_failed', 'merge_unavailable', 'merge_limit'])('discarded with the gate code %s', async (code) => {
+    mocks.evaluateSameEventGate.mockResolvedValue({ action: 'discard', candidateId: 'item-1', outcomeCode: code });
+    await runExtractStage(fakeDb());
+    expect(recorded()).toEqual([['story-1', 'discarded', code, { sources: SOURCES, mergedIntoItem: 'item-1' }]]);
+  });
+
+  it('skipped as theories_only when only fan theories came back', async () => {
+    mocks.extractWithLLM.mockResolvedValue({ kind: 'current_item', redlineFlags: [], fanSignal: { theories: [] } });
+    await runExtractStage(fakeDb());
+    expect(recorded()).toEqual([['story-1', 'skipped', 'theories_only', { sources: SOURCES }]]);
   });
 
   it('below_tier_floor with the floor reason', async () => {

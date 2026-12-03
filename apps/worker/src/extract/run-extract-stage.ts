@@ -130,8 +130,8 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
         if (writerV2 && currentItem && !hasFacts(currentItem)) {
           result.v2MissingFacts += 1;
           console.warn(`news-worker: story ${story.id} returned a current_item without facts; retrying next cycle`);
-          await recordV2Attempt(db, result, story.id, story.v2_attempts, 'missing_facts');
           await recordExtractOutcome(db, result, story.id, 'deferred', 'missing_facts', { sources });
+          await recordV2Attempt(db, result, story.id, story.v2_attempts, 'missing_facts');
           continue;
         }
         const imageUrl = currentItem
@@ -180,7 +180,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
             result.dedupeMerged += decision.action === 'merge' ? 1 : 0;
             const folded = decision.action === 'merge'
               ? { outcome: 'merged' as const, detail: null }
-              : { outcome: 'discarded' as const, detail: decision.reason ?? 'no_new_info' };
+              : { outcome: 'discarded' as const, detail: decision.outcomeCode ?? decision.reason ?? 'no_new_info' };
             let dedupeOriginalImage: string | null;
             try {
               const { data: original, error } = await db
@@ -202,10 +202,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                   CURRENT_ERA_ID,
                 )
                 : undefined;
-              if (rewritten === 'retry') {
-                await recordExtractOutcome(db, result, story.id, 'deferred', 'merge_rewrite_deferred', { sources });
-                continue;
-              }
+              if (rewritten === 'retry') continue;
               const merged = await mergeNewFactsIntoOriginal(
                 db,
                 decision.candidateId,
@@ -238,7 +235,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
               errors.push(
                 `dedupe merge/discard failed for story ${story.id}: ${(error as Error).message}`,
               );
-              await recordExtractOutcome(db, result, story.id, folded.outcome, 'merge_failed', { sources, mergedIntoItem: decision.candidateId });
+              await recordExtractOutcome(db, result, story.id, 'discarded', 'merge_failed', { sources });
             }
           } else {
             const sig: SignificanceStep = sigMode === 'off'
@@ -247,10 +244,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                 db, result, mode: sigMode, store: sigStore, memo: sigMemo, story, item: currentItem, sources,
                 eraId: CURRENT_ERA_ID, countdownTargetAt, imageUrl,
               });
-            if (sig.action === 'retry') {
-              await recordExtractOutcome(db, result, story.id, 'deferred', 'significance_deferred', { sources });
-              continue;
-            }
+            if (sig.action === 'retry') continue;
             if (sig.action !== 'held') {
               let toWrite = currentItem;
               let v2Write: WriterV2Write | undefined;
@@ -300,6 +294,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
             }
           }
         }
+        if (!currentItem) await recordExtractOutcome(db, result, story.id, 'skipped', extracted.fanSignal ? 'theories_only' : 'no_current_item', { sources });
         if (extracted.fanSignal) {
           await writeFanSignalTheories(
             db,

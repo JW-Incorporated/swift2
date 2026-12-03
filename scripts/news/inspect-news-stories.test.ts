@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   buildDocument, chunk, collect, fetchAllPages, hostOf, itemState, parseDays, shapeSource, storyOutcome,
 } from './inspect-news-stories.mjs';
@@ -101,6 +101,43 @@ describe('collect', () => {
     expect(doc.items[0]).toMatchObject({ state: 'published', hasImageUrl: true, hasEmbed: false });
     expect(db.calls.every((c) => c.ops.every((op) => op === 'select'))).toBe(true);
     expect(buildDocument({ now, days: 1, storyRows: [], sourceRows: [], rawRows: [], itemRows: [] }).stories).toEqual([]);
+  });
+
+  it('falls back to the old story columns while the outcome columns are missing', async () => {
+    const base = fakeDb({ news_story: stories, news_story_source: sources, news_raw_item: raws, current_item: items });
+    const selected: string[] = [];
+    const db = {
+      from(table: string) {
+        if (table !== 'news_story') return base.from(table);
+        let cols = '';
+        const q = {
+          select: (c: string) => { selected.push(c); cols = c; return q; },
+          gte: () => q,
+          order: () => q,
+          range: (from: number, to: number) => Promise.resolve(cols.includes('extract_outcome')
+            ? { data: null, error: { message: 'column news_story.extract_outcome does not exist', code: '42703' } }
+            : { data: stories.slice(from, to + 1), error: null }),
+        };
+        return q;
+      },
+    };
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const doc = await collect(db, now, 14);
+    expect(doc.rowCounts.news_story).toBe(2);
+    expect(selected.map((c) => c.includes('extract_outcome'))).toEqual([true, false]);
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(String(warn.mock.calls[0]?.[0])).toMatch(/outcome columns are not there yet/);
+    warn.mockRestore();
+  });
+
+  it('still fails on any other story load error', async () => {
+    const db = {
+      from: () => {
+        const q = { select: () => q, gte: () => q, order: () => q, range: () => Promise.resolve({ data: null, error: { message: 'boom', code: '57014' } }) };
+        return q;
+      },
+    };
+    await expect(collect(db, now, 14)).rejects.toThrow(/news_story load failed: boom/);
   });
 });
 

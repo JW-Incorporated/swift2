@@ -145,6 +145,7 @@ export async function runSignificanceStep(args: {
   if (assessment.kind === 'deferred') {
     if (mode !== 'on') return { action: 'proceed' };
     console.warn(`news-worker: significance deferred for story ${story.id} (${assessment.reason}); retrying next cycle`);
+    await recordExtractOutcome(db, result, story.id, 'deferred', 'significance_deferred', { sources });
     await recordV2Attempt(db, result, story.id, story.v2_attempts, 'significance_deferred');
     return { action: 'retry' };
   }
