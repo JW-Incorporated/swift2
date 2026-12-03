@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Reacts to Mary Beth Barone's Wedding Joke
+
+- first seen: 2026-12-03 23:01 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's reaction to a wedding joke made by Mary Beth Barone was observed, drawing attention online. The article discusses the moment without providing specific details on her response.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/did-anyone-catch-taylor-swifts-181457190.html
+
+## Florida Politicians Showcase Their 2026 Playlists Featuring Taylor Swift
+
+- first seen: 2026-12-03 23:01 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: A group of Florida politicians has revealed their 2026 playlists, featuring artists like Taylor Swift, Morgan Wallen, Oasis, and Pearl Jam. The playlists offer a glimpse into the musical preferences of these political figures.
+- sources:
+  - [established] CBS News — https://www.cbsnews.com/miami/news/florida-politicians-2026-playlists-spotify-wrapped-apple-music-replay/
+
+## Julia Roberts Shares Excitement About Guest at Taylor Swift's Wedding
+
+- first seen: 2026-12-03 23:01 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Julia Roberts expressed her enthusiasm for meeting a specific guest at Taylor Swift's wedding. The revelation highlights the connections within the star-studded guest list at the event.
+- sources:
+  - [established] People.com — https://people.com/julia-roberts-reveals-who-she-was-looking-forward-to-meeting-at-taylor-swift-wedding-12324912
+
 ## Taylor Swift Shares Thoughts on Husband Travis Kelce
 
 - first seen: 2026-12-03 22:01 UTC | category: relationship | importance: 6
@@ -50,6 +74,7 @@ Stories: 120
 - verification_status: single_source | source_count: 0
 - summary: A culture journalist critiques the modern approach to celebrity interviews, using Julia Roberts' interview with Taylor Swift as a case study. The article expresses concerns about the state of celebrity journalism today.
 - sources:
+  - [unverified] San Francisco Chronicle — https://news.google.com/rss/articles/CBMikwFBVV95cUxQTnNiZldGWjdvTWI4X0Z0NUZSLUkzdkItVTNmX3QxTHUtWGEtd3BfMHFrbFVuc2Z6OElYWHhOYXJILThaMUR2UkowcXRfRS1Db0NSMDVlRlV3WXl6M0gxcjBpUEtHOXZxZXJyQ3RwdTBwWDlHYl9aVmgxVndGR2F0eGVheUIwZWhSaExtOENYZFM0c28?oc=5
   - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/features/taylor-swift-julia-roberts-interview-b3096294.html
 
 ## Taylor Swift Wears Bedazzled Bra and Flared Shorts Featured in InStyle
@@ -422,6 +447,14 @@ Stories: 120
 - sources:
   - [unverified] E! News — https://www.eonline.com/news/1438561/is-taylor-swift-touring-in-2028-she-says-no-plans-after-eras-tour
 
+## Taylor Swift Addresses Concerns About AI and the Internet
+
+- first seen: 2026-12-02 22:31 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift expresses her views on the impact of artificial intelligence and the internet. Her comments highlight her stance on these contemporary issues.
+- sources:
+  - [established] CNN — https://edition.cnn.com/2026/12/02/entertainment/taylor-swift-ai-wedding-dress
+
 ## Taylor Swift Clarifies Inspiration Behind Her Songs
 
 - first seen: 2026-12-02 22:31 UTC | category: music | importance: 6
@@ -453,14 +486,6 @@ Stories: 120
 - summary: Taylor Swift's recent manicure has garnered attention, as featured in Vogue. The style reflects her current aesthetic and adds to her public persona.
 - sources:
   - [established] Vogue — https://www.vogue.com/article/taylor-swift-daisy-nails
-
-## Taylor Swift Addresses Concerns About AI and the Internet
-
-- first seen: 2026-12-02 22:31 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift expresses her views on the impact of artificial intelligence and the internet. Her comments highlight her stance on these contemporary issues.
-- sources:
-  - [established] CNN — https://www.cnn.com/2026/12/02/entertainment/taylor-swift-ai-wedding-dress
 
 ## Taylor Swift Opens Up About Wedding Dress Discourse
 
@@ -982,27 +1007,3 @@ Stories: 120
 - summary: An opinion piece from BuzzFeed explores the potential challenges Taylor Swift may face due to her dedicated fan base, known as Swifties. The article suggests that the devotion of these fans could play a role in shaping her career in unexpected ways.
 - sources:
   - [unverified] BuzzFeed — https://www.buzzfeed.com/stephaniesoteriou/swifties-will-be-taylor-swifts-downfall-op-ed
-
-## Boston's Museum of Fine Arts to Showcase Taylor Swift: The Eras Collection
-
-- first seen: 2026-12-01 18:31 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: The Museum of Fine Arts in Boston will exclusively present 'Taylor Swift: The Eras Collection,' highlighting key moments from the artist's career. The exhibition promises to celebrate Swift's impact on music and culture.
-- sources:
-  - [unverified] Northshore Magazine — https://www.nshoremag.com/community-news/bostons-museum-of-fine-arts-to-exclusively-present-taylor-swift-the-eras-collection/
-
-## Miley Cyrus Hires Taylor Swift Filmmaker for Wedding Video
-
-- first seen: 2026-12-01 18:31 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Miley Cyrus has chosen a filmmaker who previously worked with Taylor Swift to shoot her wedding video. This collaboration highlights the intersection of prominent figures in the entertainment industry.
-- sources:
-  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/miley-cyrus-tapped-taylor-swift-170000229.html
-
-## Kristin Juszczyk Gains Attention for Gameday Designs
-
-- first seen: 2026-12-01 17:31 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Kristin Juszczyk has recently become prominent in the headlines due to a conflict related to the NFL. Her gameday designs have established her as a significant name in the fashion space.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/article/an-nfl-spat-put-kristin-juszczyk-in-the-headlines-her-gameday-designs-have-already-made-her-a-big-name-210653528.html
