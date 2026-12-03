@@ -66,6 +66,8 @@ async function main() {
     skipped: result.extract.skipped,
     deferred: result.extract.deferred,
     dedupeMerged: result.extract.dedupeMerged,
+    mergedIntoHeld: result.extract.mergedIntoHeld,
+    mergeReleased: result.extract.mergeReleased,
     dedupeDiscarded: result.extract.dedupeDiscarded,
     dedupeDiscardReasons: result.extract.dedupeDiscardReasons,
     dedupeHeld: result.extract.dedupeHeld,

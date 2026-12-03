@@ -208,6 +208,8 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                   duplicateImageUrl: imageUrl ?? null,
                 },
               );
+              result.mergedIntoHeld += merged.targetWasHeld ? 1 : 0;
+              result.mergeReleased += merged.released ? 1 : 0;
               console.log(
                 `news-worker: dedupe: merged story=${story.id} into=${decision.candidateId} `
                   + `target_visible=${merged.redlineOk} target_hold=${merged.holdReason ?? 'none'}`,

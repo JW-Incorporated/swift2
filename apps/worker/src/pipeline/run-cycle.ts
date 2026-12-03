@@ -73,6 +73,8 @@ export async function runCycle(
       abandonedTheories: 0,
       countdownsResolved: 0,
       dedupeMerged: 0,
+      mergedIntoHeld: 0,
+      mergeReleased: 0,
       dedupeDiscarded: 0,
       dedupeHeld: 0,
       attachedToVideo: 0,
