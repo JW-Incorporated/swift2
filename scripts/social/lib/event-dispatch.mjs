@@ -206,9 +206,10 @@ export function eventSlotsHeld({ runs = [], declines = [], recentLabelled = [], 
   // labelled issue can hold a slot this way for at most PENDING_MINUTES: accepted.
   const pending = recentLabelled.filter((i) => !listed.has(i.number) && Date.parse(i.updatedAt) >= nowMs - PENDING_MINUTES * 60_000).length;
   const declined = runs.filter((r) => declines.some((d) => d.number === runIssue(r) && Date.parse(d.createdAt) >= Date.parse(r.createdAt))).length;
-  const ceilingHit = runs.length + pending >= EVENT_RUN_CEILING;
+  const left = Math.max(0, EVENT_RUN_CEILING - runs.length - pending);
   const counted = runs.length - declined + pending;
-  return { held: ceilingHit ? Math.max(cap, counted) : counted, runsToday: runs.length, declined, pending, ceilingHit };
+  // `cap - held` is how many the caller may start: never more than the ceiling has left.
+  return { held: Math.max(counted, cap - left), runsToday: runs.length, declined, pending, ceilingHit: left === 0 };
 }
 
 /** A REST `issues` row (`gh api repos/:r/issues`) in the shape pickEvents reads; null for a pull request. */

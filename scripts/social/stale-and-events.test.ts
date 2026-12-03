@@ -210,7 +210,9 @@ describe('event dispatch', () => {
     it('stops at the run ceiling however many were declined', () => {
       const all = (k: number) => Array.from({ length: k }, (_, i) => i + 1);
       expect(EVENT_RUN_CEILING).toBe(4);
-      expect(held({ runs: all(3).map((n) => run(n)), declines: all(3).map((n) => declineOf(n)) })).toMatchObject({ held: 0, ceilingHit: false });
+      expect(held({ runs: all(2).map((n) => run(n)), declines: all(2).map((n) => declineOf(n)) })).toMatchObject({ held: 0, ceilingHit: false });
+      // Three declined runs leave one run under the ceiling, so only one slot may open.
+      expect(held({ runs: all(3).map((n) => run(n)), declines: all(3).map((n) => declineOf(n)) })).toMatchObject({ held: EVENT_DAILY_CAP - 1, ceilingHit: false });
       expect(held({ runs: all(4).map((n) => run(n)), declines: all(4).map((n) => declineOf(n)) })).toMatchObject({ held: EVENT_DAILY_CAP, ceilingHit: true });
     });
     it('holds a slot for a freshly labelled issue whose run is not listed yet, never twice', () => {
