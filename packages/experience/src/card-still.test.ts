@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { feedCardStill, needsPosterStill, youtubePosterUrl } from './card-still';
+import { feedCardStill, feedCardStills, needsPosterStill, youtubePosterUrl } from './card-still';
 import { buildEraStreamViewModel } from './era-stream';
 import { ERAS } from './eras';
 import type { ContentItem } from './types';
@@ -31,6 +31,20 @@ describe('card still fallback', () => {
     expect(feedCardStill(moment('a', '2026-01-02', { video, images: [photo] }), false, false)).toEqual(photo);
     expect(feedCardStill(moment('a', '2026-01-02', { video }), false, false)?.url).toBe(youtubePosterUrl('abcdefghijk'));
     expect(needsPosterStill(moment('a', '2026-01-02', { video }), true)).toBe(false);
+  });
+
+  it('lists every fallback still in order: primary, other photos, then the unplayed poster', () => {
+    const ref = { url: 'https://img.example/r.png', kind: 'reference' as const };
+    const primary = { url: 'https://img.example/p.png', kind: 'primary' as const };
+    const item = moment('a', '2026-01-02', { video, images: [ref, primary] });
+    expect(feedCardStills(item, false, false).map((s) => s.url)).toEqual([
+      primary.url,
+      ref.url,
+      youtubePosterUrl('abcdefghijk'),
+    ]);
+    expect(feedCardStills(item, true, false).map((s) => s.url)).toEqual([primary.url, ref.url]);
+    expect(feedCardStills(item, false, true)).toEqual([]);
+    expect(feedCardStills(moment('a', '2026-01-02'), false, false)).toEqual([]);
   });
 });
 
