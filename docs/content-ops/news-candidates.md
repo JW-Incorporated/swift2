@@ -27,6 +27,38 @@ so far".
 
 Stories: 120
 
+## Julia Roberts Interviews Taylor Swift: A Critical View
+
+- first seen: 2026-12-03 20:01 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: A culture journalist critiques the modern approach to celebrity interviews, using Julia Roberts' interview with Taylor Swift as a case study. The article expresses concerns about the state of celebrity journalism today.
+- sources:
+  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/features/taylor-swift-julia-roberts-interview-b3096294.html
+
+## Taylor Swift Wears Bedazzled Bra and Flared Shorts Featured in InStyle
+
+- first seen: 2026-12-03 20:01 UTC | category: fashion | importance: 7
+- verification_status: single_source | source_count: 0
+- summary: In a recent fashion feature by InStyle, Taylor Swift showcases a bedazzled bra paired with flared short shorts, complemented by an impressive ring stack valued at $1 million.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-bares-sparkly-bra-black-shorts-hollywood-reporter-interview-12294711
+
+## Taylor Swift Reflects on Past Doubts About Her Albums
+
+- first seen: 2026-12-03 20:01 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, Taylor Swift shared that she used to worry each album might be the last she would create, but she feels that sense of uncertainty has now lifted.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-used-wonder-album-194322448.html
+
+## Springsteen's Private Advice to Taylor Swift that Shaped Her Career
+
+- first seen: 2026-12-03 20:01 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: The article discusses the impactful advice that Bruce Springsteen shared with Taylor Swift in a private conversation, highlighting its significance in defining her career trajectory.
+- sources:
+  - [unverified] NJ.com — https://www.nj.com/entertainment/2026/12/what-springsteen-told-taylor-swift-in-private-that-helped-define-her-career.html
+
 ## Sam Fender and Olivia Dean Named Radio 1's Song of the Year
 
 - first seen: 2026-12-03 19:02 UTC | category: music | importance: 7
@@ -972,35 +1004,3 @@ Stories: 120
 - summary: Taylor Swift is reportedly 'livid' regarding a recent article published by Vanity Fair, which has drawn her ire. The specifics of the article's content and the reasons for her reaction have not been detailed.
 - sources:
   - [unverified] unknown — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-supposedly-livid-over-122700241.html
-
-## Chef Claims Taylor Swift Created Difficult Experience for Restaurant Staff
-
-- first seen: 2026-12-01 16:32 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A chef has publicly accused Taylor Swift of being a 'nightmare' for restaurant servers, raising concerns about her behavior in dining establishments. This allegation has sparked discussions about celebrity treatment of service staff.
-- sources:
-  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235097676/taylor-swift-restaurant-servers-rude/
-
-## Taylor Swift Leads in Amazon Music's 2026 Delivered Rankings
-
-- first seen: 2026-12-01 15:36 UTC | category: music | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has achieved a dominant position in Amazon Music's 2026 Delivered rankings, showcasing her influence and success in the music industry. This recognition continues to highlight her impact on streaming services.
-- sources:
-  - [unverified] Music Week — https://www.musicweek.com/digital/read/taylor-swift-dominates-amazon-music-s-2026-delivered/095631
-
-## Billboard Reveals Top Songs of 2026
-
-- first seen: 2026-12-01 15:36 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Billboard has officially announced the top songs of 2026, highlighting the year’s most popular music achievements. This announcement comes as part of their annual roundup of musical success.
-- sources:
-  - [unverified] unknown — https://www.wftv.com/news/trending/billboard-announces-2026s-top-songs/RM553IAQGFBZLA3FZE656M5Q6M/
-
-## The Strokes Headline BST Hyde Park After 12 Years
-
-- first seen: 2026-12-01 15:36 UTC | category: tour | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: The Strokes are set to return as headliners for the BST Hyde Park music festival after a 12-year gap, marking a significant moment for the band.
-- sources:
-  - [unverified] London Evening Standard — https://www.standard.co.uk/culture/music/the-strokes-bst-hyde-park-kylie-minogue-taylor-swift-blur-b1307126.html
