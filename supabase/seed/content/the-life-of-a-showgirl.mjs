@@ -97,7 +97,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'The 69th Grammy nominations were announced on Nov. 16, 2026, and the album that missed the previous cycle\'s eligibility window by five weeks came back into the race at full strength. Taylor earned five nominations: Album of the Year for The Life of a Showgirl, Record of the Year for "The Fate of Ophelia," Song of the Year and Best Song Written for Visual Media for "I Knew It, I Knew You," and Best Pop Duo/Group Performance for the title track with Sabrina Carpenter.\n\nIt is her eighth Album of the Year nomination, and Showgirl makes five studio albums in a row to land in the category, after folklore, evermore, Midnights and The Tortured Poets Department. Its Album of the Year competition is Phoebe Bridgers, Olivia Dean, Ella Langley, Bruno Mars, Raye, Olivia Rodrigo and Rosalía. The album did not make the Best Pop Vocal Album field.\n\n"I Knew It, I Knew You," written after she screened an early cut of Toy Story 5 and built around the cowgirl doll Jessie, is her ninth Song of the Year nomination, a run that started with "You Belong With Me" at the 2010 Grammys. She has never won the category. Jack Antonoff, who co-wrote and produced the song, picks up his own ninth nod there; the pair were nominated together before for "Anti-Hero" and "Fortnight." The 69th Grammy Awards air Feb. 7, 2027.\n\nThe Encore isn\'t on the ballot, and that is the calendar again. The four new songs ("Patient Zero," "Pink Clouding," "Babylon" and "Cleveland!") came out Sept. 25, 2026, about four weeks after this cycle\'s window closed on Aug. 28. The deluxe edition is unlikely to get its own Album of the Year shot next year either. The Recording Academy requires new recordings to make up at least 66 percent of an album, down from 75 percent, and four songs added to a finished record fall well short of that. The new tracks will be eligible individually at the 2028 Grammys in the song-level categories.\n\nTaylor was also part of the announcement itself. She read out the nominees for Album of the Year and Song of the Year, two categories her own work is in, and the Recording Academy posted the clip to its GRAMMYs channel. For it she skipped her signature red lip for a burnt-orange shade, close to the one she wore when she announced "Patient Zero" in September.',
+          'The 69th Grammy nominations were announced on Nov. 16, 2026, and the album that missed the previous cycle\'s eligibility window by five weeks came back into the race at full strength. Taylor earned five nominations: Album of the Year for The Life of a Showgirl, Record of the Year for "The Fate of Ophelia," Song of the Year and Best Song Written for Visual Media for "I Knew It, I Knew You," and Best Pop Duo/Group Performance for the title track with Sabrina Carpenter.\n\nIt is her eighth Album of the Year nomination, and Showgirl makes five studio albums in a row to land in the category, after folklore, evermore, Midnights and The Tortured Poets Department. Its Album of the Year competition is Phoebe Bridgers, Olivia Dean, Ella Langley, Bruno Mars, Raye, Olivia Rodrigo and Rosalía. The album did not make the Best Pop Vocal Album field.\n\n"I Knew It, I Knew You," written after she screened an early cut of Toy Story 5 and built around the cowgirl doll Jessie, is her ninth Song of the Year nomination, a run that started with "You Belong With Me" at the 2010 Grammys. She has never won the category. Jack Antonoff, who co-wrote and produced the song, picks up his own ninth nod there; the pair were nominated together before for "Anti-Hero" and "Fortnight." The 69th Grammy Awards air Feb. 7, 2027.\n\nThe Encore isn\'t on the ballot, and that is the calendar again. The four new songs ("Patient Zero," "Pink Clouding," "Babylon" and "Cleveland!") came out Sept. 25, 2026, about four weeks after this cycle\'s window closed on Aug. 28. The deluxe edition is unlikely to get its own Album of the Year shot next year either. The Recording Academy requires new recordings to make up at least 66 percent of an album, down from 75 percent, and four songs added to a finished record fall well short of that. The new tracks will be eligible individually at the 2028 Grammys in the song-level categories.\n\nTaylor was also part of the announcement itself. She read out the nominees for Album of the Year and Song of the Year, two categories her own work is in, and the Recording Academy posted the clip to its GRAMMYs channel. Before reading them she joked about her record in the pair: "One of them I\'ve had a lot of luck in. The other one I\'m zero for eight." The second was Song of the Year, and her own ninth nomination was on the list she then read. For it she skipped her signature red lip for a burnt-orange shade, close to the one she wore when she announced "Patient Zero" in September.',
         // Video backfill 2026-12-02: repointed from the Toy Story 5 video
         // (hDU4GB1PTxc, attached on Nov. 17 as "the Song of the Year nominee
         // itself," two days before this clip existed) to the Recording
@@ -188,6 +188,18 @@ export default {
             reliability_score: 4,
             notes:
               'Published Nov. 17, 2026; page text read directly. Primary for the burnt-orange lip on the nominations livestream and its likeness to the "Patient Zero" announcement shade. The exact product is unconfirmed (the piece only guesses at NARS Morocco), so it is not named.',
+          },
+          {
+            // Content Shift (Vault Run 2026-12-03, intake #7375).
+            outlet: 'Yahoo Entertainment',
+            url: 'https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-jokes-shes-zero-153033320.html',
+            source_title: "Taylor Swift Jokes She's 'Zero for Eight' in Grammy Song of the Year Race, Then Lands Ninth Nomination",
+            publisher: 'Wealth of Geeks, via Yahoo Entertainment',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-03',
+            reliability_score: 3,
+            notes:
+              'By Mija Markovic, Nov. 17, 2026; page text read directly. Primary for the "lot of luck" / "zero for eight" quote, which it credits to Us Weekly\'s report. Billboard and People carry it too but were unreadable from here.',
           },
         ],
       },
@@ -19063,6 +19075,154 @@ export default {
             kind: 'primary',
             // Tree at center, the figure and tire swing just below it.
             focalPoint: '48% 58%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift (Vault Run 2026-12-03, intakes #7421 and #7422). Read
+      // directly this run: THR (Lexy Perez, Dec. 2) for the speech text,
+      // Billboard (Katie Atkinson, Dec. 2) for the receiving line, the
+      // 10-minute length and Gerwig's remarks, Harper's Bazaar (Joel Calfee,
+      // Dec. 2) for the dress. Cut from #7422: the "several pink looks" and
+      // the new haircut (WWD/InStyle not read). Redlines: clean; venue named
+      // for a documented past public event.
+      slug: 'showgirl-sherry-lansing-award-speech',
+      significance: 'notable',
+      year: 2026,
+      month: 12,
+      day: 2,
+      category: 'business',
+      title: '"Viewed as quite suspicious": Taylor\'s Sherry Lansing Leadership Award speech',
+      snippet:
+        'Accepting the award from Greta Gerwig at THR\'s Women in Entertainment gala, Taylor gave a nearly 10-minute speech on what leadership costs women in the industry.',
+      sourceUrl:
+        'https://www.hollywoodreporter.com/news/general-news/taylor-swift-sherry-lansing-award-speech-1236765150/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Three weeks after the honor was announced, Taylor accepted the Sherry Lansing Leadership Award on Dec. 2, 2026 at The Hollywood Reporter\'s Women in Entertainment breakfast gala at the Beverly Hills Hotel. Before the program started she worked an impromptu receiving line through the banquet tables so guests could say hello or get a photo. Greta Gerwig presented the award. "Taylor is a generational leader, both in ways that the world knows about and in a million ways no one could possibly know about, not even her," Gerwig said.\n\nTaylor called herself a Gerwig fan and thanked Lansing, the first woman to run a Hollywood studio: "I\'m honored to receive an award that bears your name." Then she spoke for close to 10 minutes about leadership. She started out as "the youngest, and least experienced person in every room," she said, and only began thinking about what makes a good leader once people started looking to her for "the answers and the next steps."\n\nThe line that traveled was about the double standard. "For every action or inaction of a female leader in the entertainment industry, there is an unequal and opposite underreaction or an overreaction," she said. "And as many of us have learned firsthand, a woman experiencing extended success is still viewed as quite suspicious." She added that "it is brave to challenge old systems," but "if you do, those old systems will attempt to disrupt you right back."\n\nShe ended on a joke. For anyone asking why this always happens to them: "This is always happening to you because you chose to take on a leadership role in the entertainment industry." Her advice from there was "Just go figure it out!"\n\nFor the gala she wore a pale-pink tweed Valentino minidress with a rhinestone chain choker at the neckline, baby-pink Jimmy Choo sandals and nails painted with tiny flowers, styled by Joseph Cassell.',
+        sources: [
+          {
+            outlet: 'The Hollywood Reporter',
+            url: 'https://www.hollywoodreporter.com/news/general-news/taylor-swift-sherry-lansing-award-speech-1236765150/',
+            source_title: 'Taylor Swift Sherry Lansing Award Speech at THR Women in Entertainment',
+            publisher: 'The Hollywood Reporter',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-03',
+            reliability_score: 4,
+            notes:
+              'By Lexy Perez, Dec. 2, 2026; page text read directly. The host publication. Primary for the venue, Gerwig presenting, and every speech quote.',
+          },
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/awards/taylor-swift-speech-leadership-award-women-in-entertainment-1236393312/',
+            source_title: "Taylor Swift Shares Her 3 R's of Leadership at THR's Women in Entertainment Brunch: Read Her Speech",
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-03',
+            reliability_score: 4,
+            notes:
+              'By Katie Atkinson, Dec. 2, 2026; page text read directly. Primary for the receiving line, the nearly 10-minute length and the Gerwig quote.',
+          },
+          {
+            outlet: "Harper's Bazaar",
+            url: 'https://www.harpersbazaar.com/celebrity/latest/a74591423/taylor-swift-pink-valentino-minidress-women-in-entertainment-gala-red-carpet-photos-easter-eggs/',
+            source_title:
+              "What Was the Meaning Behind Taylor Swift's Pastel-Pink Look and Her Floral Nails at the Women in Entertainment Gala?",
+            publisher: "Harper's Bazaar",
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-03',
+            reliability_score: 4,
+            notes:
+              'By Joel Calfee, Dec. 2, 2026; page text read directly. Primary for the Valentino dress, the choker, the Jimmy Choo heels, the floral nails and stylist Joseph Cassell. Its Easter-egg guesses are not repeated.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-03: HTTP 200, image/jpeg, 1024x670.
+        // Billboard's featured image; its caption places it at the gala on
+        // Dec. 2, 2026. Taylor in the pink dress in front of the WIE wall.
+        photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/12/P108Z8FX-e1796242614935.jpg?w=1024',
+            credit: 'Katie Flores/Billboard',
+            caption:
+              'Taylor at The Hollywood Reporter\'s Women in Entertainment gala in Beverly Hills on Dec. 2, 2026, in the pale-pink Valentino minidress.',
+            kind: 'primary',
+            focalPoint: '50% 30%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift (Vault Run 2026-12-03, intakes #7419, #7420 and #7411).
+      // Read directly this run: THR's Q&A (Chris Gardner, Dec. 2) for every
+      // interview quote, and Billboard (Gil Kaufman, Dec. 3) for the "no
+      // ideas" line, which isn't in THR's web text. GMA segment oEmbed-verified
+      // (HTTP 200, author_name "Good Morning America"); it is a news recap of
+      // the cover story, so it is cited as a source, not used as the player.
+      // Redlines: clean. Roberts's wedding detail is her own on-record remark;
+      // no venue or home detail from the shoot or the interview setting.
+      slug: 'showgirl-julia-roberts-thr-interview',
+      significance: 'notable',
+      relatedIds: ['moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden'],
+      year: 2026,
+      month: 12,
+      day: 2,
+      category: 'music',
+      title: 'Julia Roberts interviews Taylor: no Eras encore plans, AI "guardrails" and the wedding-dress double standard',
+      snippet:
+        'In The Hollywood Reporter\'s Women in Entertainment cover story, Taylor told Julia Roberts she has "no ideas" for following the Eras Tour and will do "whatever I need" to protect her music from AI.',
+      sourceUrl: 'https://www.hollywoodreporter.com/music/music-features/taylor-swift-interview-julia-roberts-1236766228/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'The Hollywood Reporter published its Women in Entertainment cover story on Dec. 2, 2026, the same day Taylor picked up its Sherry Lansing Leadership Award. The interviewer was Julia Roberts, who had been a guest at the wedding that summer and remembered it as a phone-free day. Taylor opened with how much has changed for her: "For the first time in my life, I can love the moment I\'m in without anxiety." She used to finish every album wondering, "Is this the last album I\'ll ever get to make?"\n\nRoberts asked how she would follow the Eras Tour. "I have no ideas about that," Taylor said. "I know how lucky I was to have that moment. I\'d never assume, with such hubris, that I could create that again. And I created one element, but millions of people created the phenomenon." She gave the fans the credit for the friendship bracelets, traded on a line from "You\'re on Your Own, Kid."\n\nOn AI she was blunt: "I\'ll do whatever I need to protect my music from being repurposed by AI or by other people." She put fake images and AI songs in the same bucket. "Whether it\'s a fake picture of my wedding or a strange song prompted by my music, it\'s all weird," she said. "I think the human experience will always prevail, but we still need guardrails and gatekeeping."\n\nThe wedding came up again over the people demanding to see her dress. "I\'ve never heard anyone angrily demand of Travis, \'Show us your tux from the wedding!\'" she said. "Then, \'When we see it, we\'re going to say it\'s mid.\'" She also told the story of her first date with Travis, when she asked what it was like to be on the field about to tackle his brother in the Super Bowl. He didn\'t laugh, she said; he just explained that his brother plays offense too.',
+        sources: [
+          {
+            outlet: 'The Hollywood Reporter',
+            url: 'https://www.hollywoodreporter.com/music/music-features/taylor-swift-interview-julia-roberts-1236766228/',
+            source_title: 'Taylor Swift Interviewed by Julia Roberts',
+            publisher: 'The Hollywood Reporter',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-03',
+            reliability_score: 4,
+            notes:
+              'By Chris Gardner, Dec. 2, 2026; the Q&A read directly. Primary for the anxiety, Eras, AI, wedding-dress and first-date quotes and the phone-free wedding remark.',
+          },
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/pop/taylor-swift-talks-plans-follow-up-eras-tour-1236393849/',
+            source_title: "What Will Taylor Swift Do For an Encore to the Biggest Tour of All Time? That's a Great Question",
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-03',
+            reliability_score: 4,
+            notes: 'By Gil Kaufman, Dec. 3, 2026; page text read directly. Primary for "I have no ideas about that."',
+          },
+          {
+            outlet: 'Good Morning America (ABC)',
+            url: 'https://www.youtube.com/watch?v=0FZtJXvSG94',
+            source_title: 'Taylor Swift opens up about wedding, music and AI',
+            publisher: 'Good Morning America',
+            source_type: 'video',
+            accessed_at: '2026-12-03',
+            reliability_score: 4,
+            notes:
+              'Official @GMA YouTube segment, published Dec. 3, 2026, recapping the THR cover story. Surfaced by appearance-discovery (intake #7411); oEmbed-verified (HTTP 200, author_name "Good Morning America"). A news recap, so a moment source, not the player.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-03: HTTP 200, image/jpeg, 1440x960.
+        // THR's lead image for the interview, from the cover shoot (its
+        // caption dates the shoot to Oct. 31, 2026 in New York): Taylor in a
+        // black dress, lying across a row of folding chairs.
+        photos: [
+          {
+            url: 'https://www.hollywoodreporter.com/wp-content/uploads/2026/12/Pier59xRed3978-SPLASH-2026.jpg?w=1440',
+            credit: 'AB + DM for The Hollywood Reporter',
+            caption:
+              'From The Hollywood Reporter\'s cover shoot for the Julia Roberts interview, photographed in New York on Oct. 31, 2026.',
+            kind: 'primary',
+            focalPoint: '30% 35%',
           },
         ],
       },
