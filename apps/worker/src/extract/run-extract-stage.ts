@@ -189,7 +189,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                 )
                 : undefined;
               if (rewritten === 'retry') continue;
-              await mergeNewFactsIntoOriginal(
+              const merged = await mergeNewFactsIntoOriginal(
                 db,
                 decision.candidateId,
                 {
@@ -207,6 +207,10 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                   duplicateSources: sources,
                   duplicateImageUrl: imageUrl ?? null,
                 },
+              );
+              console.log(
+                `news-worker: dedupe: merged story=${story.id} into=${decision.candidateId} `
+                  + `target_visible=${merged.redlineOk} target_hold=${merged.holdReason ?? 'none'}`,
               );
               evidenceDocId = `current:${decision.candidateId}`;
             } catch (error) {

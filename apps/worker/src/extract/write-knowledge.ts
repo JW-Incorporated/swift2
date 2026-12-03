@@ -9,7 +9,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { screenTopic } from '@swift2/shared/redline';
 import { SOURCE_TIERS, type SourceTier } from '@swift2/shared/news';
 import type { CurrentItemCategory, CurrentItemEmbed, CurrentItemStatus, TheoryConfidence } from '@swift2/shared';
-import { frontDoorLink, theoriesBoardLink, evaluateCurrentItemQuality, outletLabel, withChipTags, type QualityHoldReason } from '@swift2/shared';
+import {
+  frontDoorLink, theoriesBoardLink, evaluateCurrentItemQuality, isQualityHoldReason, outletLabel, withChipTags, type QualityHoldReason,
+} from '@swift2/shared';
 import { insertEvent } from '@swift2/core';
 import type { ExtractedCurrentItem, ExtractedFact, ExtractedFanSignal, ExtractedTheory } from './types';
 import {
@@ -314,13 +316,23 @@ export interface MergeIntoOriginalInput {
  * that column exists on the duplicate's row, pointing back at this one (see
  * `markDuplicateMerged` below). Factual enrichment is allowed after a
  * retraction, but visibility fields are guarded so no later merge can
- * re-show the row. */
+ * re-show the row. A merge may only clear a hold this quality gate could
+ * have set: an original held for any other reason (significance, cap,
+ * retire, unknown or none) keeps its visibility and reason. */
 export async function mergeNewFactsIntoOriginal(
   db: SupabaseClient,
   originalId: string,
   original: { summary: string; detail: string; headline: string; sources: readonly ClusterSource[]; imageUrl?: string | null },
   input: MergeIntoOriginalInput,
-): Promise<{ redlineOk: boolean; holdReason?: QualityHoldReason }> {
+): Promise<{ redlineOk: boolean; holdReason?: string }> {
+  const { data: current, error: readError } = await db.from('current_item')
+    .select('redline_ok, quality_hold_reason')
+    .eq('id', originalId)
+    .maybeSingle();
+  if (readError) throw new Error(`mergeNewFactsIntoOriginal read failed: ${readError.message}`);
+  const state = current as { redline_ok?: boolean; quality_hold_reason?: string | null } | null;
+  const existingHold = state?.quality_hold_reason ?? null;
+  const keepHold = state?.redline_ok === false && !isQualityHoldReason(existingHold);
   const sources = unionSources(original.sources, input.duplicateSources);
   const imageUrl = original.imageUrl ?? (input.duplicateImageUrl || null);
 
@@ -391,6 +403,10 @@ export async function mergeNewFactsIntoOriginal(
   const { error: factsError } = await db.from('current_item').update(facts)
     .eq('id', originalId);
   if (factsError) throw new Error(`mergeNewFactsIntoOriginal facts update failed: ${factsError.message}`);
+  if (keepHold) {
+    console.log(`news-worker: dedupe: merge_kept_hold item=${originalId} hold=${existingHold ?? 'none'}`);
+    return { redlineOk: false, ...(existingHold ? { holdReason: existingHold } : {}) };
+  }
   const { error: visibilityError } = await db.from('current_item').update(visibility)
     .eq('id', originalId)
     .is('retracted_at', null);

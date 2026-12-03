@@ -12,43 +12,62 @@ const ORIGINAL = {
   imageUrl: 'https://www.people.com/photo.jpg',
 };
 
+async function mergeIntoRetractedCard(holdReason: string | null) {
+  const card: Record<string, unknown> = {
+    id: 'item-orig',
+    status: 'reported',
+    retracted_at: '2026-10-15T00:00:00Z',
+    redline_ok: false,
+    quality_hold_reason: holdReason,
+  };
+  let patch: Record<string, unknown> = {};
+  const predicates: Array<(row: Record<string, unknown>) => boolean> = [];
+  const query = {
+    select: () => query,
+    maybeSingle: async () => ({
+      data: { redline_ok: card.redline_ok, quality_hold_reason: card.quality_hold_reason },
+      error: null,
+    }),
+    update: (row: Record<string, unknown>) => {
+      patch = row;
+      return query;
+    },
+    eq: (column: string, value: unknown) => {
+      predicates.push((row) => row[column] === value);
+      return query;
+    },
+    is: (column: string, value: unknown) => {
+      predicates.push((row) => row[column] === value);
+      return query;
+    },
+    then: (resolve: (result: { error: null }) => void) => {
+      if (predicates.every((predicate) => predicate(card))) Object.assign(card, patch);
+      resolve({ error: null });
+    },
+  };
+  const db = { from: () => query } as unknown as SupabaseClient;
+
+  await mergeNewFactsIntoOriginal(db, 'item-orig', ORIGINAL, {
+    duplicateSources: [{ outletName: 'Variety', url: 'https://variety.com/y', tier: 'established' }],
+    duplicateImageUrl: null,
+  });
+  return { card, patch };
+}
+
 describe('mergeNewFactsIntoOriginal retraction guard', () => {
   it('merges facts without changing visibility on a retracted card', async () => {
-    const card: Record<string, unknown> = {
-      id: 'item-orig',
-      status: 'reported',
-      retracted_at: '2026-10-15T00:00:00Z',
-      redline_ok: false,
-    };
-    let patch: Record<string, unknown> = {};
-    const predicates: Array<(row: Record<string, unknown>) => boolean> = [];
-    const query = {
-      update: (row: Record<string, unknown>) => {
-        patch = row;
-        return query;
-      },
-      eq: (column: string, value: unknown) => {
-        predicates.push((row) => row[column] === value);
-        return query;
-      },
-      is: (column: string, value: unknown) => {
-        predicates.push((row) => row[column] === value);
-        return query;
-      },
-      then: (resolve: (result: { error: null }) => void) => {
-        if (predicates.every((predicate) => predicate(card))) Object.assign(card, patch);
-        resolve({ error: null });
-      },
-    };
-    const db = { from: () => query } as unknown as SupabaseClient;
+    const { card, patch } = await mergeIntoRetractedCard(null);
 
-    await mergeNewFactsIntoOriginal(db, 'item-orig', ORIGINAL, {
-      duplicateSources: [{ outletName: 'Variety', url: 'https://variety.com/y', tier: 'established' }],
-      duplicateImageUrl: null,
-    });
+    expect(patch).not.toHaveProperty('redline_ok');
+    expect(card).toMatchObject({ status: 'reported', redline_ok: false, heat: 2 });
+    expect(card.sources).toHaveLength(2);
+  });
+
+  it('blocks the visibility write on a retracted card whose hold the gate could clear', async () => {
+    const { card, patch } = await mergeIntoRetractedCard('redline_failed');
 
     expect(patch.redline_ok).toBe(true);
-    expect(card).toMatchObject({ status: 'reported', redline_ok: false, heat: 2 });
+    expect(card).toMatchObject({ redline_ok: false, quality_hold_reason: 'redline_failed', heat: 2 });
     expect(card.sources).toHaveLength(2);
   });
 });

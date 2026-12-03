@@ -19,6 +19,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — News worker: a merge can no longer publish an item held for significance, a cap or a retire
+
+**Decision (Claude, reversible).** `mergeNewFactsIntoOriginal` (same-event dedupe, Content fix 7) reads the original's `redline_ok` and `quality_hold_reason` before it writes visibility.
+- **Visible original:** unchanged; it can still become held if the merged copy fails the quality gate.
+- **Held for a reason the copy-quality gate sets** (`isQualityHoldReason`, derived from `QUALITY_HOLD_REASONS` in `packages/shared/src/current-item-quality.ts`): unchanged; visibility is recomputed, so a merge that brings an image or a passing rewrite can still cure it.
+- **Held for any other reason** (significance such as `sighting_no_event`, caps such as `daily_tier2_cap`, `retired_*`, the judge's `writing_quality:<x>`, an unknown reason, or no reason, as on a retracted row; the existing `retracted_at` guard still blocks any visibility write to a retracted row): text, sources, image, heat and facts update as before, but no visibility write is sent, the reason is untouched, and the function returns `{ redlineOk: false, holdReason: <existing> }`.
+- **Logs.** `news-worker: dedupe: merged story=<id> into=<id> target_visible=<bool> target_hold=<reason|none>` for every merge in the extract stage, and `news-worker: dedupe: merge_kept_hold item=<id> hold=<reason|none>` when the third case applies. Ids, booleans and reason codes only. The `cycle complete` counters are not added yet, because that log is built in `apps/worker/src/index.ts`, which another open PR is editing. Until then, count these lines in the run logs (tracked in #7346).
+
+**Why.** The merge rewrote visibility from the copy-quality gate alone, and that gate knows nothing about significance, cap or retire holds. So an item held as `sighting_no_event` became visible after another story merged into it in the same run.
+
+**Deliberately not changed.** A held item still absorbs new stories about its event (#7350). Bypassing held matches was built and then withdrawn after review, for three reasons. Folding a `missing_image` new row into an incurably held one would hide the only row the held-image pass could cure. The same-event gate does not prefer visible matches, so a bypass could publish a second visible item for the same event. And repeat stories that are now discarded for free would each spend significance, writer and judge calls. The same-event matcher, floor, significance rules, caps and `held-image-pass.ts` are untouched.
+
+---
+
 ## 2026-12-02 — News worker: story-grouping rule v2 ships in shadow mode
 
 **Decision (Claude, reversible).** The worker computes a second story-grouping rule beside the current one and logs where they disagree; the current rule still makes every real decision. `NEWS_CLUSTER_V2` = `off` (v2 not computed) | `shadow` (default when unset or unknown; an unknown value also logs one warning) | `on` (v2 decides). Code: `packages/shared/src/news/cluster-v2.ts` (pure rule), `apps/worker/src/pipeline/cluster-v2-shadow.ts` (switch, comparison, stats). The current rule (`cross-outlet-similarity.ts`, `cluster.ts`) is unchanged.
