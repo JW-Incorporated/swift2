@@ -77,6 +77,8 @@ judge's `run-name` titles `social-draft-judge pr=<N>`, or a
 dispatch that fails to start counts as a failed attempt) that is still running or succeeded. One
 failed, cancelled or timed-out run gets one retry; never more than two judge
 runs per head commit. The bar, the keys and who may approve did not change.
+The sweep also adds the `social-draft` label (#7394) to each such draft that changes a queue file and lacks it,
+before any dispatch and whatever the judge outcome; `social-approval-notify.yml` still labels when its trigger can start.
 
 Live once these exist (founder TX, issue #738): an X (Twitter) developer
 App on `@longlivetscom` with Read+Write permissions → repo secrets

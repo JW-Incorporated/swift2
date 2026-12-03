@@ -33,6 +33,16 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-03 — The judge sweep also applies the social-draft label (#7394)
+
+**Decision (Claude, reversible).** `social-judge-sweep.yml` (`scripts/social/judge-target.mjs sweep --dispatch`) adds `social-draft` to every open Tree draft that passes the judge's `resolve` gate and changes a `social/queue/*.json`, before any judge dispatch, whatever the judge outcome; the job's token gains `pull-requests: write`. A label failure is a warning. `social-approval-notify.yml` still labels when its `pull_request_target` trigger can start.
+
+**Why.** That trigger ends in `startup_failure`, so new drafts carried only `tree`, and the rescue, the stale-draft retire, the event-draft coverage check and the digest all find drafts by this label: #7391 was refused by the judge and left open, which would have lost the day's post. The labelled set is the one notify labelled (daily and event drafts alike), narrowed to the Tree identity checks.
+
+**Reversal.** Revert the PR; labels already applied are harmless and match what notify used to apply.
+
+---
+
 ## 2026-12-02 — The social judge also starts from a trusted dispatch; a clock sweep dispatches it (#7355)
 
 **Decision (Claude, reversible).** `social-draft-judge.yml` gains a second entry point: `workflow_dispatch` on `main` with input `pr`. A new first job, `resolve` (`scripts/social/judge-target.mjs`, no environment, no secrets), gates both entry points: PR open, base `main`, same-repo head, `tree/draft/*` ref, PR author in `TREE_PR_AUTHORS`, every commit author in `TREE_COMMIT_AUTHORS`, and for a dispatch a triggering actor of `sffan15-sys` or `github-actions[bot]`. `judge` runs only on its ok and takes the PR number and head ref from it; `rescue` takes the PR from `judge`; `calibrate` now requires an empty `pr`. A new dispatch-only `social-judge-sweep.yml`, on the 5-minute clock (14-minute gap), dispatches the judge for open drafts that pass `resolve`, whose head is not the judge's or the stamp's own commit, that have a changed queue file without a judge record for its current body, and whose judge runs newer than the head commit allow it; at most 3 per sweep. Only runs for that PR count: a dispatch the new `run-name` titles `social-draft-judge pr=<N>`, or a `pull_request_target` run on the PR's head branch, never a `pull_request_target` `startup_failure` (the blocked start itself), a calibration run or another PR's run; a dispatched run that fails to start counts as a failed attempt. The judge also fails, rather than judges, a PR whose head moved after `resolve` checked it (`RESOLVED_SHA`). A running or successful counted run is a skip; one failed, cancelled or timed-out run gets one retry; two counted runs are a skip, so never more than two judge runs per head commit. A missed skip only costs a duplicate run that finds the judge commit at the head; a wrong skip costs the day's post, so the rule is kept narrow.
