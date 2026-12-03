@@ -6,6 +6,28 @@ export const N3_RED_SHARE = 0.15;
 
 export const N3L_WINDOW_DAYS = 14;
 
+export const N4_STATS_PATH = 'docs/content-ops/news-cycle-stats.json';
+export const N4_STATS_BRANCH = 'news-digest';
+export const N4_RECENT = 6;
+export const N4_STALE_YELLOW_H = 2;
+export const N4_STALE_RED_H = 3;
+export const N4_FAILED_RED = 3;
+export const N4_REAL_ERRORS_YELLOW = 3;
+
+export const N5_RECENT = 6;
+export const N5_MIN_CYCLES = 6;
+export const N5_ZERO_RED_CYCLES = 2;
+export const N5_DROP_SHARE = 0.7;
+export const N5_MIN_MEDIAN = 5;
+export const N5_WARNINGS_YELLOW = 3;
+
+export const N6_WINDOW_H = 24;
+export const N6_QUIET_WINDOW_H = 48;
+export const N6_QUIET_MIN_STORIES = 20;
+export const N6_BUDGET_CYCLES = 24;
+export const N6_BUDGET_YELLOW = 3;
+export const N6_TOP_REASONS = 3;
+
 export const S1_DAYS = 3;
 export const S1_PLATFORMS = ['instagram', 'x'];
 
