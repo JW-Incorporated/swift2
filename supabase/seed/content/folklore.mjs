@@ -224,7 +224,7 @@ export default {
         // session). Verified HTTP 200 + image/jpeg.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/2/21/U.S._Marines_storm_ashore_on_Guadalcanal%2C_7_August_1942_%2880-CF-112-5-3%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/U.S._Marines_storm_ashore_on_Guadalcanal%2C_7_August_1942_%2880-CF-112-5-3%29.jpg/500px-U.S._Marines_storm_ashore_on_Guadalcanal%2C_7_August_1942_%2880-CF-112-5-3%29.jpg',
             // Photo pass #762 (2026-08-04): downloaded and viewed — landing
             // craft and troops run in a horizontal band across the upper third,
             // with a wide stretch of beach sand below.
@@ -1484,7 +1484,7 @@ export default {
         // Verified HTTP 200 + image/png.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/1e/Joe_Alwyn_during_an_interview%2C_August_2018.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Joe_Alwyn_during_an_interview%2C_August_2018.png/500px-Joe_Alwyn_during_an_interview%2C_August_2018.png',
             // Face centered, eyes ~1/3 down; keep it framed under a wide crop.
             focalPoint: '50% 32%',
             credit: 'ColliderVideo (CC BY-SA 3.0), via Wikimedia Commons',
@@ -1711,7 +1711,7 @@ export default {
           // frame from the same Arlington folklore act (license verified
           // CC BY-SA 2.0 via Commons extmetadata this session).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/56/Taylor_Swift_Eras_Tour_-_Arlington%2C_TX_-_Folklore_act_3_%28cropped_2%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Taylor_Swift_Eras_Tour_-_Arlington%2C_TX_-_Folklore_act_3_%28cropped_2%29.jpg/960px-Taylor_Swift_Eras_Tour_-_Arlington%2C_TX_-_Folklore_act_3_%28cropped_2%29.jpg',
             credit: 'Ronald Woan (CC BY-SA 2.0), via Wikimedia Commons',
             caption: 'Close-up during the folklore act of the Eras Tour, where "the 1" opened the set, Arlington, March 2023.',
             kind: 'archival',
@@ -1970,7 +1970,7 @@ export default {
           // real photographable content is genuinely limited to the people
           // and firms involved.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Roy_E._Disney.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Roy_E._Disney.jpg/500px-Roy_E._Disney.jpg',
             focalPoint: '50% 27%',
             credit: 'Towpilot, Wikimedia Commons (CC BY-SA 3.0)',
             caption: 'Roy E. Disney, who founded Shamrock in 1978 — not personally involved in the 2020 deal, but the firm\'s namesake founder.',

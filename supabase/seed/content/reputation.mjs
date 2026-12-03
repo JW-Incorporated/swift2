@@ -197,7 +197,7 @@ export default {
             focalPoint: '46% 28%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/1e/Taylor_Swift_Reputation_Tour31.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Taylor_Swift_Reputation_Tour31.jpg/960px-Taylor_Swift_Reputation_Tour31.jpg',
             credit: 'UltimateWarrior13 / Wikimedia Commons (CC BY-SA 4.0)',
             caption:
               'Mid-song on the reputation Stadium Tour at Levi’s Stadium, May 12, 2018 — four nights after the record-crowd opener in Glendale.',
@@ -1535,7 +1535,7 @@ export default {
         // Big Machine Records). Verified HTTP 200 + image/png, visually checked.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/fd/Sugarland_Babe.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Sugarland_Babe.png/960px-Sugarland_Babe.png',
             credit: 'Big Machine Records, via Wikimedia Commons',
             caption: 'Single art for Sugarland\'s "Babe," featuring Taylor Swift — released April 20, 2018.',
             kind: 'primary',
@@ -1876,7 +1876,7 @@ export default {
             focalPoint: '47% 15%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/79/Lucian_Grainge_at_State_of_the_Entertainment_Industry_2018.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Lucian_Grainge_at_State_of_the_Entertainment_Industry_2018.jpg/960px-Lucian_Grainge_at_State_of_the_Entertainment_Industry_2018.jpg',
             // Photo pass #762 (2026-08-01): viewed (659x1200 downsized from
             // 1007x1835). Portrait crop, face centered horizontally, upper third.
             focalPoint: '50% 25%',
@@ -1885,7 +1885,7 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Monte_Lipman_Headshot_Cropped.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Monte_Lipman_Headshot_Cropped.jpg/500px-Monte_Lipman_Headshot_Cropped.jpg',
             // Photo pass #762 (2026-08-01): viewed (571x544). Tight headshot,
             // face fills most of frame, centered.
             focalPoint: '50% 40%',
@@ -2883,7 +2883,7 @@ export default {
         // + image/jpeg, downloaded, and visually confirmed this session.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/6d/Scooter_Braun.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Scooter_Braun.jpg/500px-Scooter_Braun.jpg',
             credit: 'TechCrunch (CC BY 2.0), via Wikimedia Commons',
             caption: 'Reference image: Scooter Braun, whose Ithaca Holdings acquired Big Machine — an earlier conference photo, not from the 2019 deal.',
             kind: 'reference',
@@ -2936,7 +2936,7 @@ export default {
           // both turned up on this harder second look. Both curl-verified;
           // the shirt photo downloaded and vision-confirmed.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/d5/Scooter_Braun_Interview_2020.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Scooter_Braun_Interview_2020.png/500px-Scooter_Braun_Interview_2020.png',
             focalPoint: '49% 30%',
             credit: 'Ashley Graham interview, via Wikimedia Commons (CC BY 3.0)',
             caption: 'Braun in a 2020 interview, months after the Big Machine deal closed.',
