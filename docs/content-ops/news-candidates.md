@@ -27,6 +27,38 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Reflects on Her Journey to Superstardom
+
+- first seen: 2026-12-03 01:37 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift shares insights about her rise from being the least experienced person in a room to becoming a superstar, detailing the lessons she has learned along the way.
+- sources:
+  - [established] Today — https://www.today.com/popculture/news/taylor-swift-hollywood-reporter-sherry-lansing-leadership-award-speech-rcna607948
+
+## Mary Beth Barone Comments on Taylor Swift's Wedding at THR Gala
+
+- first seen: 2026-12-03 01:37 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: At the THR Gala, Mary Beth Barone humorously remarked about Taylor Swift's wedding, expressing her fear of Swift's enthusiastic fanbase. The comment was made in the context of discussing celebrity culture.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/pop/mary-beth-barone-taylor-swift-wedding-scary-fans-thr-gala-1236393420/
+
+## Taylor Swift Discusses Wedding and Travis Kelce in Interview
+
+- first seen: 2026-12-03 01:37 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, Taylor Swift opens up about her relationship with Travis Kelce, her wedding, and comments on AI-generated wedding photos. She highlights the double standard surrounding public perceptions of her wedding images.
+- sources:
+  - [unverified] ESPN — https://www.espn.com/nfl/story/_/id/50667513/taylor-swift-travis-kelce-wedding-photos-first-date
+
+## Taylor Swift Inspires Holiday Party Outfit Rethink
+
+- first seen: 2026-12-03 01:37 UTC | category: fashion | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: A recent article discusses how Taylor Swift's latest look is influencing holiday party outfit choices, with similar styles available for $35. The piece emphasizes the impact of Swift's fashion on fans' holiday styling decisions.
+- sources:
+  - [established] People — https://people.com/taylor-swift-pink-mini-dress-amazon-december-2026-12266207
+
 ## Greta Gerwig Praises Taylor Swift's Texting Speed at Award Presentation
 
 - first seen: 2026-12-03 00:37 UTC | category: business | importance: 5
@@ -978,37 +1010,3 @@ Stories: 120
 - summary: BTS and Taylor Swift are highlighted as leading artists in global charts for the year 2026, according to a Yahoo report.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/bts-taylor-swift-front-2026-155941836.html
-
-## Taylor Swift Criticizes Showgirl Trademark Lawsuit as 'Meritless'
-
-- first seen: 2026-11-30 16:41 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In response to a recent trademark lawsuit involving the term 'Showgirl', Taylor Swift has labeled the claims as lack merit. This statement comes amid ongoing discussions around trademark rights in the entertainment industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-calls-showgirl-trademark-160525945.html
-
-## Taylor Swift Fans Send Disturbing Messages to Bills Safety
-
-- first seen: 2026-11-30 16:41 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Fans of Taylor Swift have reportedly directed unsettling messages at a safety for the Bills, using the phrase 'Tayvoodoo Will Come for You'. This incident raises concerns over fan behavior and social media interactions.
-- sources:
-  - [unverified] Complex — https://www.complex.com/pop-culture/a/bernadette-giacomazzo/taylor-swift-fans-swifties-threaten-bills
-
-## Taylor Swift Named Top Artist of 2026 by Billboard
-
-- first seen: 2026-11-30 15:41 UTC | category: music | importance: 8
-- verification_status: corroborated | source_count: 3
-- summary: Billboard has recognized Taylor Swift as the top artist of 2026, marking another significant achievement in her career.
-- sources:
-  - [established] Billboard — https://www.billboard.com/lists/taylor-swift-top-artist-2026/
-  - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-breaks-record-as-shes-named-billboards-top-artist-of-the-year-for-5th-time
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-billboard-top-artist-152644650.html
-
-## Taylor Swift Showcases Unique Home Decor Style
-
-- first seen: 2026-11-30 14:41 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's home decor highlights her distinctive style and creative approach to interior design. Her decor choices illustrate that there are no boundaries in home design, showcasing her unique aesthetic.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/lifestyle/videos/taylor-swifts-unusual-decor-proves-123000716.html
