@@ -351,7 +351,7 @@ export default {
             focalPoint: '50% 45%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Clara_Bow_1927.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Clara_Bow_1927.jpg/960px-Clara_Bow_1927.jpg',
             credit: 'Paramount Photos (1927), public domain, via Wikimedia Commons',
             caption:
               'Clara Bow in a 1927 Paramount publicity portrait — the silent-film "It girl" whose name opens the song\'s lineage of anointed and replaced women.',
@@ -417,7 +417,7 @@ export default {
           // (Orpen d. 1931), Commons license verified via API; curl-verified
           // 200 image/jpeg (1148x2000), vision-confirmed.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/61/Idina_Wallace%2C_by_William_Orpen.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Idina_Wallace%2C_by_William_Orpen.jpg/960px-Idina_Wallace%2C_by_William_Orpen.jpg',
             credit: 'William Orpen (1915), public domain, via Wikimedia Commons',
             caption: 'Lady Idina Sackville, painted by William Orpen in 1915 — the aristocrat fans trace the title to.',
             kind: 'reference',
@@ -3352,7 +3352,7 @@ export default {
             focalPoint: '50% 55%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/3f/The_Tortured_Poets_Department_logo.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/The_Tortured_Poets_Department_logo.png/960px-The_Tortured_Poets_Department_logo.png',
             credit: 'Republic Records via Wikimedia Commons',
             caption: 'The Tortured Poets Department wordmark — the album behind the 2.61 million-unit debut.',
             kind: 'archival',
@@ -5917,7 +5917,7 @@ export default {
             focalPoint: '50% 38%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/Taylor_Swift_-_The_1989_World_Tour_-_Ford_Field_003_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Taylor_Swift_-_The_1989_World_Tour_-_Ford_Field_003_%28cropped%29.jpg/500px-Taylor_Swift_-_The_1989_World_Tour_-_Ford_Field_003_%28cropped%29.jpg',
             credit: 'GabboT / Wikimedia Commons, CC BY-SA 2.0',
             kind: 'archival',
             focalPoint: '46% 10%',
