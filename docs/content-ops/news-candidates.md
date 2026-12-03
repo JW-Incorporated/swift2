@@ -27,6 +27,38 @@ so far".
 
 Stories: 120
 
+## Sam Fender and Olivia Dean Named Radio 1's Song of the Year
+
+- first seen: 2026-12-03 19:02 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Radio 1 has announced that the song by Sam Fender and Olivia Dean has been named Song of the Year. The rankings also feature Ella Langley and Zara Larsson in the top three biggest songs of 2026, highlighting female artists' impact in the music scene.
+- sources:
+  - [established] BBC News — Taylor Swift topic — https://www.bbc.co.uk/news/articles/cqd01yg10xz0o?at_medium=RSS&at_campaign=rss
+
+## Mary Beth Barone Jokes with Taylor Swift in Viral Moment
+
+- first seen: 2026-12-03 19:02 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Comedian Mary Beth Barone engaged in a humorous exchange with Taylor Swift, capturing the moment on video. The interaction has sparked interest and excitement among fans online.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/articles/mary-beth-barone-joked-taylor-162016045.html
+
+## Taylor Swift Displays DIY Manicure Next to Engagement Ring
+
+- first seen: 2026-12-03 19:02 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted showcasing a nostalgic DIY manicure while wearing her $1 million engagement ring. The appearance highlighted both her personal style and a glimpse of her engagement.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-floral-manicure-1-million-engagement-ring-12323329
+
+## Gracie Abrams Discusses Taylor Swift's Influence on 'Surprise Song' Concept
+
+- first seen: 2026-12-03 19:02 UTC | category: tour | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: At the opener of her 'Look at My Life' tour, Gracie Abrams credited Taylor Swift for inspiring the 'Surprise Song' idea. This acknowledgment highlights the impact of Swift's creative approach on fellow artists.
+- sources:
+  - [established] Rolling Stone — https://www.rollingstone.com/music/music-news/gracie-abrams-taylor-swift-surprise-song-tour-opener-1235669031/
+
 ## Taylor Swift Provides Update on Feature Film Debut
 
 - first seen: 2026-12-03 18:01 UTC | category: business | importance: 6
@@ -243,6 +275,15 @@ Stories: 120
 - sources:
   - [unverified] Yahoo Entertainment UK — https://uk.movies.yahoo.com/taylor-swift-reveals-coping-mechanisms-005607898.html
 
+## Taylor Swift Discusses Wedding and Travis Kelce in Interview
+
+- first seen: 2026-12-03 01:37 UTC | category: relationship | importance: 7
+- verification_status: corroborated | source_count: 2
+- summary: In a recent interview, Taylor Swift opens up about her relationship with Travis Kelce, her wedding, and comments on AI-generated wedding photos. She highlights the double standard surrounding public perceptions of her wedding images.
+- sources:
+  - [unverified] ESPN — https://www.espn.com/nfl/story/_/id/50667513/taylor-swift-travis-kelce-wedding-photos-first-date
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/article/taylor-swift-reveals-the-dumb-football-question-she-asked-travis-kelce-on-their-first-date-141629078.html
+
 ## Taylor Swift Reflects on Her Journey to Superstardom
 
 - first seen: 2026-12-03 01:37 UTC | category: music | importance: 7
@@ -258,14 +299,6 @@ Stories: 120
 - summary: At the THR Gala, Mary Beth Barone humorously remarked about Taylor Swift's wedding, expressing her fear of Swift's enthusiastic fanbase. The comment was made in the context of discussing celebrity culture.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/pop/mary-beth-barone-taylor-swift-wedding-scary-fans-thr-gala-1236393420/
-
-## Taylor Swift Discusses Wedding and Travis Kelce in Interview
-
-- first seen: 2026-12-03 01:37 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, Taylor Swift opens up about her relationship with Travis Kelce, her wedding, and comments on AI-generated wedding photos. She highlights the double standard surrounding public perceptions of her wedding images.
-- sources:
-  - [unverified] ESPN — https://www.espn.com/nfl/story/_/id/50667513/taylor-swift-travis-kelce-wedding-photos-first-date
 
 ## Taylor Swift Inspires Holiday Party Outfit Rethink
 
@@ -971,38 +1004,3 @@ Stories: 120
 - summary: The Strokes are set to return as headliners for the BST Hyde Park music festival after a 12-year gap, marking a significant moment for the band.
 - sources:
   - [unverified] London Evening Standard — https://www.standard.co.uk/culture/music/the-strokes-bst-hyde-park-kylie-minogue-taylor-swift-blur-b1307126.html
-
-## Blake Lively Reportedly Pursuing Friendship with Lady Gaga Following Taylor Swift Rift
-
-- first seen: 2026-12-01 15:36 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A report indicates that Blake Lively is considering forming a friendship with Lady Gaga after her rift with Taylor Swift. The article suggests a potential shift in Lively's social circle.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/blake-lively-eyes-lady-gaga-143350290.html
-
-## Taylor Swift Receives NYC Pied-à-Terre Tax Bill
-
-- first seen: 2026-12-01 15:36 UTC | category: business | importance: 5
-- verification_status: corroborated | source_count: 4
-- summary: Taylor Swift has been identified as one of the individuals receiving a bill from New York City's new pied-à-terre tax, which affects owners of secondary residences in the city. This initiative also includes other high-profile individuals like President Trump.
-- sources:
-  - [unverified] ABC News - Breaking News, Latest News and Videos — https://abcnews.com/video/138574566/
-  - [unverified] ABC7 Chicago — https://abc7chicago.com/society/taylor-swift-among-those-getting-nyc-pied-a-terre-tax/20106969/
-  - [unverified] ABC7 New York — https://abc7ny.com/story/taylor-swift-president-trump-among-getting-bills-nyc-pied-terre-tax/20106784/
-  - [unverified] Akron Beacon Journal — https://www.beaconjournal.com/story/news/2026/12/01/taylor-swift-travis-kelce-tax-hike-new-york-city-properties/93031564007/
-
-## Nvidia CEO Compared to Taylor Swift for Arena Keynote Appeal
-
-- first seen: 2026-12-01 14:36 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Nvidia's CEO has been dubbed the 'Taylor Swift of tech' for attracting celebrities like Ashton Kutcher and George Lucas to his keynote address at a major event.
-- sources:
-  - [unverified] Fox News — https://www.foxnews.com/entertainment/nvidia-ceo-taylor-swift-tech-once-drew-ashton-kutcher-george-lucas-arena-keynote
-
-## Taylor Swift Among Top Deezer Hits of 2026
-
-- first seen: 2026-12-01 14:36 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In 2026, Taylor Swift featured alongside Bad Bunny and Bruno Mars as top hits on Deezer, according to Music Ally.
-- sources:
-  - [unverified] Music Ally — https://musically.com/2026/12/01/bad-bunny-taylor-swift-and-bruno-mars-were-big-deezer-hits-in-2026/
