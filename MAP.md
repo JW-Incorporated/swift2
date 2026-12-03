@@ -176,6 +176,7 @@ read once on mount (`deepLink.ts`) and never written back.
 | `components/longlive/CurrentItemDetail.tsx` | Live item's detail overlay — mandatory dashed rumor banner + "Help us verify" (POSTs `/api/intake`). State owned locally by `EraSection`, not the shared store |
 | `components/longlive/MomentCard.tsx` | Moment card wrapper: box + inline video play affordance (#2057) |
 | `components/longlive/MomentCardButton.tsx` | Moment card body per tier (hero/media/chip/text) + `MomentMeta`/`TagRow` |
+| `packages/ui/src/reader/era/useStillFallback.ts` | `useStillFallback(stills)`: the moment card's load-failure fallback; walks `feedCardStills` (`packages/experience/src/card-still.ts`) past stills whose image fails to load, each URL once per mount, down to the no-image card |
 | `components/longlive/VideoMomentCard.tsx` | Full-width video-record card (kind: `'video'`) |
 | `components/longlive/DoorwayCard.tsx` | Thread/egg doorway cards — same silhouette as a moment card (P3 step 15) |
 | `components/longlive/EraThreadsPivot.tsx` | The "Threads running through {era}" strip below the feed |

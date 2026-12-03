@@ -1,4 +1,4 @@
-import { hasDisplayablePhoto, primaryImageRef, type ContentItem, type ImageRef } from './types';
+import { hasDisplayablePhoto, isEraArtFallback, primaryImageRef, type ContentItem, type ImageRef } from './types';
 
 /**
  * The still a feed card prints for a video — YouTube's own thumbnail. The one
@@ -34,13 +34,29 @@ export function feedCardStill(
   ownsVideo: boolean,
   imageHidden: boolean,
 ): ImageRef | undefined {
-  if (imageHidden) return undefined;
-  if (hasDisplayablePhoto(item)) return primaryImageRef(item);
-  if (needsPosterStill(item, ownsVideo) && item.video)
-    return {
+  return feedCardStills(item, ownsVideo, imageHidden)[0];
+}
+
+/**
+ * Every still the card may show, best first; `feedCardStill` is its head. The
+ * tail is what a card falls back to when the browser cannot load the head (a
+ * dead or throttled URL): the card's other real photos in gallery order, then
+ * the poster of a video it does not play. Era art is never a candidate.
+ */
+export function feedCardStills(
+  item: ContentItem,
+  ownsVideo: boolean,
+  imageHidden: boolean,
+): ImageRef[] {
+  if (imageHidden) return [];
+  const stills: ImageRef[] = [];
+  const head = hasDisplayablePhoto(item) ? primaryImageRef(item) : undefined;
+  if (head) stills.push(head, ...item.images.filter((i) => i !== head && !isEraArtFallback(i.url)));
+  if (!ownsVideo && item.video?.youtubeId)
+    stills.push({
       url: youtubePosterUrl(item.video.youtubeId),
       credit: item.video.title,
       kind: 'archival',
-    };
-  return undefined;
+    });
+  return stills;
 }
