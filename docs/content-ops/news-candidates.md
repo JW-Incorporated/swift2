@@ -513,7 +513,7 @@ Stories: 120
 ## Spotify Wrapped Reveals Streaming Stats for the Year
 
 - first seen: 2026-12-02 13:36 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 6
 - summary: Spotify Wrapped provides insights into this year's streaming statistics, highlighting trends in the music industry. It serves as a reflection on the state of music consumption and popular artists.
 - sources:
   - [established] BBC News — https://www.bbc.com/news/articles/c6jrej28x8xro
@@ -522,6 +522,7 @@ Stories: 120
   - [unverified] The Independent — https://www.independent.co.uk/arts-entertainment/music/news/spotify-wrapped-most-streamed-artists-b3095434.html
   - [unverified] The Washington Post — https://www.washingtonpost.com/entertainment/music/2026/12/02/spotify-wrapped-is-here-bad-bunny-drake-taylor-swift-top-chart/
   - [unverified] unknown — https://news.google.com/rss/articles/CBMipwFBVV95cUxQZDhiYWdQVFB5SEQ4RnhKVTktU0xiLUllOHY1VTYtRlc0TUFXR0FBZF9wenpUZVVMY29EUEp1M04wVl9SUUhZNmZFSHh2b3B5REdYdTJIZFFmLXIxeVVMcW85Z1ZUQkZwTGx4ekJscFFzaXJObUphNUYwTHpIOFhTdjBJWkxyREQzWjFTbG9aOVpFLS1PNDE0ZW4yWVZKQ0pTRkZjQ0pvVQ?oc=5
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/bad-bunny-taylor-swift-among-223003303.html
 
 ## Taylor Swift Sets New Billboard Record
 
