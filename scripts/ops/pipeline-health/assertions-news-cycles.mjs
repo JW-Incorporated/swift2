@@ -36,7 +36,9 @@ export function n4(input, now) {
   const level = hours > T.N4_STALE_RED_H || failed >= T.N4_FAILED_RED ? 'red'
     : hours > T.N4_STALE_YELLOW_H || failed > 0 || errored >= T.N4_REAL_ERRORS_YELLOW ? 'yellow' : 'green';
   const errs = errored >= T.N4_REAL_ERRORS_YELLOW ? `; ${errored} had real errors` : '';
-  return res('N4', 'News', level, `News worker: newest cycle is ${ageText(hours)} old; ${recent.length - failed} of the last ${recent.length} ${plural(recent.length, 'cycle', 'cycles')} ran ok${errs}`);
+  const late = hours > T.N4_STALE_RED_H ? ' (not even the 4-hourly cron backup is running)'
+    : hours > T.N4_STALE_YELLOW_H ? ' (hourly dispatch is late)' : '';
+  return res('N4', 'News', level, `News worker: newest cycle is ${ageText(hours)} old${late}; ${recent.length - failed} of the last ${recent.length} ${plural(recent.length, 'cycle', 'cycles')} ran ok${errs}`);
 }
 
 export function n5(input) {
@@ -86,8 +88,8 @@ export function n6(input, now) {
   const warn = [];
   const two = cycles.filter((c) => c.t >= now - T.N6_QUIET_WINDOW_H * HOUR);
   const twoNew = sumOf(two, 'newStories');
-  if (twoNew >= T.N6_QUIET_MIN_STORIES && sumOf(two, 'extracted') + sumOf(two, 'mergeReleased') === 0) {
-    warn.push(`${T.N6_QUIET_WINDOW_H}h: ${twoNew} new stories but none published or released`);
+  if (twoNew >= T.N6_QUIET_MIN_STORIES && sumOf(two, 'extracted') + sumOf(two, 'mergeReleased') + sumOf(two, 'dedupeMerged') === 0) {
+    warn.push(`${T.N6_QUIET_WINDOW_H}h: ${twoNew} new stories but none published, merged or released`);
   }
   const last = cycles.slice(-T.N6_BUDGET_CYCLES);
   for (const [key, label] of [['writerBudgetExhausted', 'writer'], ['significanceBudgetExhausted', 'significance']]) {

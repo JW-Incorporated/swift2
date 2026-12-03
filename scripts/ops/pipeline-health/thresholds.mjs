@@ -9,8 +9,11 @@ export const N3L_WINDOW_DAYS = 14;
 export const N4_STATS_PATH = 'docs/content-ops/news-cycle-stats.json';
 export const N4_STATS_BRANCH = 'news-digest';
 export const N4_RECENT = 6;
+// The worker has two starters: the clock dispatches it hourly (clock-table.json), the cron backup
+// every 4h. Over 2h means the hourly dispatch is late (the backup may still run); over 5h is past
+// even the backup's 4h gap plus start delay, so the worker is not running at all.
 export const N4_STALE_YELLOW_H = 2;
-export const N4_STALE_RED_H = 3;
+export const N4_STALE_RED_H = 5;
 export const N4_FAILED_RED = 3;
 export const N4_REAL_ERRORS_YELLOW = 3;
 

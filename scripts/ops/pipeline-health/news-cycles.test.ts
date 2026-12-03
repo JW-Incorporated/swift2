@@ -21,9 +21,15 @@ describe('N4 worker cycles', () => {
   it('is green with the newest age and the ok count', () => {
     expect(n4(hourly(6), NOW)).toEqual({ id: 'N4', stage: 'News', level: 'green', line: 'News worker: newest cycle is 0.5h old; 6 of the last 6 cycles ran ok' });
   });
-  it('is yellow when the newest cycle is over 2h old, red over 3h', () => {
-    expect(n4(hourly(6, 2.5), NOW).level).toBe('yellow');
-    expect(n4(hourly(6, 3.5), NOW)).toMatchObject({ level: 'red', line: expect.stringContaining('newest cycle is 3.5h old') });
+  it('is yellow when the newest cycle is over 2h old (hourly dispatch late), red over 5h', () => {
+    expect(n4(hourly(6, 2.5), NOW)).toMatchObject({ level: 'yellow', line: expect.stringContaining('newest cycle is 2.5h old (hourly dispatch is late)') });
+    expect(n4(hourly(6, 5.5), NOW)).toMatchObject({ level: 'red', line: expect.stringContaining('newest cycle is 5.5h old (not even the 4-hourly cron backup is running)') });
+  });
+  it('reads the cron backup alone (cycles 4h apart) as yellow, not red, until the newest is over 5h old', () => {
+    const fourHourly = (newestH: number) => ({ cycles: Array.from({ length: 6 }, (_, i) => cyc(newestH + 4 * (5 - i))) });
+    expect(n4(fourHourly(3.5), NOW).level).toBe('yellow');
+    expect(n4(fourHourly(5.5), NOW).level).toBe('red');
+    expect(n4(hourly(6, 1.5), NOW)).toMatchObject({ level: 'green', line: expect.not.stringContaining('late') });
   });
   it('is yellow for 1–2 failed cycles in the last 6, red at 3', () => {
     expect(n4(hourly(6, 0.5, undefined, (i) => i !== 2), NOW).level).toBe('yellow');
@@ -87,9 +93,10 @@ describe('N6 news flow', () => {
     expect(r.line).toContain('(top reasons: bxy ×4, abc ×3, zz ×2)');
     expect(r.line).not.toMatch(/[<> ]x|yy/);
   });
-  it('is yellow when 48h had 20+ new stories and nothing published or released', () => {
-    const quiet = hourly(40, 0.5, () => ({ newStories: 1, extracted: 0, mergeReleased: 0 }));
-    expect(n6(quiet, NOW)).toMatchObject({ level: 'yellow', line: expect.stringContaining('; 48h: 40 new stories but none published or released') });
+  it('is yellow when 48h had 20+ new stories and nothing published, merged or released', () => {
+    const quiet = hourly(40, 0.5, () => ({ newStories: 1, extracted: 0, mergeReleased: 0, dedupeMerged: 0 }));
+    expect(n6(quiet, NOW)).toMatchObject({ level: 'yellow', line: expect.stringContaining('; 48h: 40 new stories but none published, merged or released') });
+    expect(n6(hourly(40, 0.5, (i) => ({ newStories: 1, dedupeMerged: i === 30 ? 1 : 0 })), NOW).level).toBe('info');
     expect(n6(hourly(19, 0.5, () => ({ newStories: 1 })), NOW).level).toBe('info');
     expect(n6(hourly(40, 0.5, (i) => ({ newStories: 1, mergeReleased: i === 30 ? 1 : 0 })), NOW).level).toBe('info');
   });
