@@ -7,6 +7,18 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — The social judge also starts from a trusted dispatch; a clock sweep dispatches it (#7355)
+
+**Decision (Claude, reversible).** `social-draft-judge.yml` gains a second entry point: `workflow_dispatch` on `main` with input `pr`. A new first job, `resolve` (`scripts/social/judge-target.mjs`, no environment, no secrets), gates both entry points: PR open, base `main`, same-repo head, `tree/draft/*` ref, PR author in `TREE_PR_AUTHORS`, every commit author in `TREE_COMMIT_AUTHORS`, and for a dispatch a triggering actor of `sffan15-sys` or `github-actions[bot]`. `judge` runs only on its ok and takes the PR number and head ref from it; `rescue` takes the PR from `judge`; `calibrate` now requires an empty `pr`. A new dispatch-only `social-judge-sweep.yml`, on the 5-minute clock (14-minute gap), dispatches the judge for open drafts that pass `resolve`, whose head is not the judge's or the stamp's own commit, that have a changed queue file without a judge record for its current body, and whose judge runs newer than the head commit allow it; at most 3 per sweep. Only runs for that PR count: a dispatch the new `run-name` titles `social-draft-judge pr=<N>`, or a `pull_request_target` run on the PR's head branch, never a `pull_request_target` `startup_failure` (the blocked start itself), a calibration run or another PR's run; a dispatched run that fails to start counts as a failed attempt. The judge also fails, rather than judges, a PR whose head moved after `resolve` checked it (`RESOLVED_SHA`). A running or successful counted run is a skip; one failed, cancelled or timed-out run gets one retry; two counted runs are a skip, so never more than two judge runs per head commit. A missed skip only costs a duplicate run that finds the judge commit at the head; a wrong skip costs the day's post, so the rule is kept narrow.
+
+**Why.** Since 2026-12-02 GitHub does not start `pull_request_target` runs on this public repo (runs end in `startup_failure`; observed on `auto-merge-content.yml` from 22:46 UTC on 2026-12-02, inferred for the judge, which has had no pull request event since), and that trigger was the judge's only entry point; without a judge record `social-tree-approve.yml` refuses every draft, so nothing posts. Whether to re-allow the trigger is a pending owner decision; this keeps posting independent of it. Both paths can stay live: a judge run, then a judge commit at the head, makes the other path skip.
+
+**Unchanged.** The judge's bar (every score at least 4), its rubric, rewrite pass and commits, the keys (`SOCIAL_JUDGE_KEY`, `SOCIAL_APPROVAL_KEY`), the approval workflow, and who may approve.
+
+**Reversal.** Revert the commit; the `pull_request_target` path works alone again once GitHub starts it.
+
+---
+
 ## 2026-12-02 — News worker: a merge can no longer publish an item held for significance, a cap or a retire
 
 **Amended 2026-12-02 (Claude, reversible, #7350).** A judge hold `writing_quality:<x>` is no longer kept when the merge writes a rewrite the writing judge passed (the merge input carries a `writingScore`, which `composePost` only returns on a judge pass, and the rewrite passes the quality gate so its text is what gets written): the post-merge quality gate decides, as for a copy-quality hold, and a release logs `news-worker: dedupe: merge_released item=<id> from=<reason>`. Every other reason below is still kept. The `cycle complete` summary now counts `mergedIntoHeld` and `mergeReleased`.
