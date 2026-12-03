@@ -53,13 +53,21 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      issues: read
+      # `issues: write` so a run whose session left no receipt still gets one:
+      # the check writes a `blocked` receipt on #502 itself naming the layer
+      # that dropped it (run 47158407992 exited green and silent, and the only
+      # trace was a red check blaming the digest). `actions: read` is what it
+      # reads the run's own job steps with — the transcript is not retained, so
+      # those steps are the only surviving evidence of which layer failed.
+      issues: write
       actions: read
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
+      # Still fails the run on a missing or `blocked` receipt — the receipt it
+      # writes records the failure, it never clears it.
       - name: Verify this attempt left a News Triage receipt
         env:
           GH_TOKEN: ${{ github.token }}
