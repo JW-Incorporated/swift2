@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Discusses Double Standard in Wedding Photos
+
+- first seen: 2026-12-03 03:01 UTC | category: relationship | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift addresses the perceived double standard surrounding her wedding photos in a recent statement. She highlights the different treatment she receives compared to others.
+- sources:
+  - [unverified] Yahoo — https://news.google.com/rss/articles/CBMi2wFBVV95cUxOaU5zXzZxSVJPZHlKZWdOYk53UzhGR2ZibUNNTXRrdENzMm1oNlJKZ1JKbDl4R043Q09hdVlPcUQ0ZGFEdUtYNEdRVU5sWmJqZWhCZ3NkX05sNHRFaTJRdFQ3dUJ3Rm5vc2h1c0dHTG1xTURtYkJVRFVRTVdWeDZ0aXdjZVFXNDdPeFozZ3piNWJCXzJTNlV3NklxRlI5U1gtd2tlbmlwQmpFWjhyYjhnMVgyVTFSU2ZTaGw0UE0zV2Zob3NZeDlzNExFSXlUTndweElNN2dGRFFiMlU?oc=5
+
 ## Taylor Swift Shares Coping Mechanisms for Managing Fame
 
 - first seen: 2026-12-03 02:06 UTC | category: music | importance: 6
@@ -1002,11 +1010,3 @@ Stories: 120
 - summary: Taylor Swift, along with Morgan Wallen and Ella Langley, has been recognized as a leading artist in the 2026 Billboard Year-End Charts, highlighting their significant impact on the music industry this year.
 - sources:
   - [unverified] MusicRow.com — https://musicrow.com/2026/11/taylor-swift-morgan-wallen-ella-langley-lead-2026-billboard-year-end-charts/
-
-## Taylor Swift and Travis Kelce Have a New York Surprise Awaiting Them
-
-- first seen: 2026-11-30 17:41 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Travis Kelce are set to experience a surprising event in New York, according to Sports Illustrated. Details on the nature of the surprise remain undisclosed.
-- sources:
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-and-travis-kelce-have-an-unexpected-new-york-surprise-waiting-for-them
