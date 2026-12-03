@@ -889,7 +889,8 @@ ops-fixer), so the same-day path is now reachable:
   #7381 that 48h is measured from the event date in the intake title's
   "(Outlet, Mon D YYYY)" tail when it carries one (a range by its latest day),
   not from when the issue was filed; and the two-a-day cap counts today's
-  event-draft runs, minus those Tree declined, so a decline no longer holds a slot.
+  event-draft runs, minus those Tree declined, so a decline no longer holds a
+  slot: at most 4 event-draft runs a day, at most 2 of them not declined.
 - Its title keyword list (`TIMELY_RE`) was matching wire headlines only
   incidentally, on a stray `album`/`single`/`video` noun, and missing the event
   families the news desk actually files. It now also reads a live debut, an

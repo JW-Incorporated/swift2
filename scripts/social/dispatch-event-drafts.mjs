@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { runMain } from '../lib/cli.mjs';
 import { newOnSiteFeed } from './lib/draft-inputs.mjs';
 import { listOpenDraftPrs, readPrQueueItems } from './lib/draft-prs.mjs';
-import { DISPATCH_LABEL, EVENT_DAILY_CAP, fromRestIssue, isDeclineComment, pickEvents, runIssue, slotsHeld } from './lib/event-dispatch.mjs';
+import { DISPATCH_LABEL, EVENT_DAILY_CAP, EVENT_RUN_CEILING, eventSlotsHeld, fromRestIssue, isDeclineComment, pickEvents, runIssue } from './lib/event-dispatch.mjs';
 import { readJsonDir } from './lib/social-fs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -60,9 +60,11 @@ async function main() {
 
   // REST, not `gh issue list`: only REST carries author_association, which the trust check needs.
   const issues = JSON.parse(gh(['api', `repos/${repo}/issues?labels=intake&state=open&per_page=50`])).map(fromRestIssue).filter(Boolean);
-  const runs = JSON.parse(gh(['run', 'list', '--workflow', EVENT_WORKFLOW, '--created', `>=${today}`, '--limit', '50', '--json', 'displayTitle']));
-  const declined = new Set(runs.map(runIssue).filter((n) => n !== null && JSON.parse(gh(['api', `repos/${repo}/issues/${n}/comments?per_page=100`])).some(isDeclineComment)));
-  const dispatchedToday = slotsHeld(runs, declined);
+  const runs = JSON.parse(gh(['run', 'list', '--workflow', EVENT_WORKFLOW, '--created', `>=${today}`, '--limit', '50', '--json', 'displayTitle,createdAt']));
+  const declines = [...new Set(runs.map(runIssue).filter((n) => n !== null))].flatMap((n) => JSON.parse(gh(['api', `repos/${repo}/issues/${n}/comments?per_page=100`])).filter(isDeclineComment).map((c) => ({ number: n, createdAt: c.created_at })));
+  const recentLabelled = JSON.parse(gh(['issue', 'list', '--label', DISPATCH_LABEL, '--state', 'all', '--search', `updated:>=${today}`, '--limit', '20', '--json', 'number,updatedAt']));
+  const slots = eventSlotsHeld({ runs, declines, recentLabelled, nowMs });
+  const dispatchedToday = slots.held;
   const social = path.join(ROOT, 'social');
   const drafts = listOpenDraftPrs(gh).flatMap((pr) => readPrQueueItems(gh, repo, pr)).filter((i) => i.data);
   const socialItems = [...(await readJsonDir(path.join(social, 'posted'))), ...(await readJsonDir(path.join(social, 'queue'))), ...drafts];
@@ -71,7 +73,7 @@ async function main() {
   const feed = newOnSiteFeed((await readJsonDir(path.join(social, 'inbox'))).map(({ ref, data }) => ({ file: path.basename(ref), data })));
 
   const { picks, skipped } = pickEvents({ issues, socialItems, siteMoments: feed?.moments, nowMs, dispatchedToday });
-  console.log(`dispatch-event-drafts${dryRun ? ' (dry run)' : ''}: ${issues.length} open intake issue(s), ${feed ? `${feed.count} site-fronted moment(s) in ${feed.file}` : 'no new-on-site feed'}, ${dispatchedToday}/${EVENT_DAILY_CAP} slot(s) held today (${runs.length} run(s), ${declined.size} declined), ${picks.length} to dispatch`);
+  console.log(`dispatch-event-drafts${dryRun ? ' (dry run)' : ''}: ${issues.length} open intake issue(s), ${feed ? `${feed.count} site-fronted moment(s) in ${feed.file}` : 'no new-on-site feed'}, ${dispatchedToday}/${EVENT_DAILY_CAP} slot(s) held today (${slots.runsToday} run(s), ${slots.declined} declined, ${slots.pending} pending${slots.ceilingHit ? `; run ceiling of ${EVENT_RUN_CEILING} reached, nothing more today` : ''}), ${picks.length} to dispatch`);
   const old = skipped.filter((s) => s.why.startsWith('older than'));
   if (old.length) console.log(`  ${old.length} older intake issue(s) outside the window`);
   for (const s of skipped.filter((x) => !x.why.startsWith('older than'))) console.log(`  skip #${s.number}: ${s.why}`);

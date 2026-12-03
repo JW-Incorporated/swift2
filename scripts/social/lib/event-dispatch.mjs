@@ -15,6 +15,9 @@ export const DISPATCH_LABEL = 'tree-event-dispatched';
 // dropped an event out of the window for good, and the section it serves says 48).
 export const EVENT_WINDOW_HOURS = 48;
 export const EVENT_DAILY_CAP = 2;
+/** Every event-draft run is an Opus run: declines free slots, never past this many runs a day. */
+export const EVENT_RUN_CEILING = 4;
+const PENDING_MINUTES = 15;
 
 // Never auto-run on these (the #36 / Clownbot blocklist's shape: legal wrongdoing,
 // violence, health, death, private individuals) — the calendar lane can still weigh them.
@@ -179,7 +182,8 @@ export function isTrustedAuthor(issue) {
 
 // The daily cap counts today's event-draft RUNS (run-name "Tree event draft · intake #N"),
 // which unrelated issue activity cannot bump, minus those Tree declined with its fixed
-// comment (runner prompt tree-event-draft.md step 3). In flight, drafted or failed all hold a slot.
+// comment (runner prompt tree-event-draft.md step 3) posted after that run started. In
+// flight, drafted, failed or untitled all hold a slot; at most EVENT_RUN_CEILING runs a day.
 /** True for Tree's `tree: declined for social — …` comment from a trusted author (a REST comment row). */
 export function isDeclineComment(c) {
   return /^tree: declined for social\b/i.test(String(c?.body ?? '').trim()) && isTrustedAuthor({ author: c?.user?.login, authorAssociation: c?.author_association });
@@ -191,9 +195,20 @@ export function runIssue(run) {
   return m ? Number(m[1]) : null;
 }
 
-/** Slots held today: every event-draft run started today except one whose issue Tree declined. */
-export function slotsHeld(runs, declined) {
-  return (runs ?? []).filter((r) => !declined.has(runIssue(r))).length;
+/**
+ * Slots held today. `runs`: today's event-draft runs `{ displayTitle, createdAt }`;
+ * `declines`: trusted decline comments `{ number, createdAt }`; `recentLabelled`:
+ * DISPATCH_LABEL issues updated today `{ number, updatedAt }`.
+ */
+export function eventSlotsHeld({ runs = [], declines = [], recentLabelled = [], nowMs, cap = EVENT_DAILY_CAP }) {
+  const listed = new Set(runs.map(runIssue));
+  // Labelled (before dispatch) but no run listed yet. An unrelated comment on an old
+  // labelled issue can hold a slot this way for at most PENDING_MINUTES: accepted.
+  const pending = recentLabelled.filter((i) => !listed.has(i.number) && Date.parse(i.updatedAt) >= nowMs - PENDING_MINUTES * 60_000).length;
+  const declined = runs.filter((r) => declines.some((d) => d.number === runIssue(r) && Date.parse(d.createdAt) >= Date.parse(r.createdAt))).length;
+  const ceilingHit = runs.length + pending >= EVENT_RUN_CEILING;
+  const counted = runs.length - declined + pending;
+  return { held: ceilingHit ? Math.max(cap, counted) : counted, runsToday: runs.length, declined, pending, ceilingHit };
 }
 
 /** A REST `issues` row (`gh api repos/:r/issues`) in the shape pickEvents reads; null for a pull request. */

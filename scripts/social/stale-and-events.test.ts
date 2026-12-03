@@ -4,7 +4,7 @@ import { buildReceipt, causeOf } from './draft-receipt.mjs';
 import { collectGithub } from './prepare-draft-inputs.mjs';
 import { retiredComment, sweep, MAX_RETIRED_PER_RUN } from './retire-stale-drafts.mjs';
 import { staleReason } from './lib/draft-prs.mjs';
-import { COVERED_WINDOW_HOURS, DISPATCH_LABEL, EVENT_DAILY_CAP, EVENT_WINDOW_HOURS, coveredBy, eventDayMs, fromRestIssue, isDeclineComment, isTrustedAuthor, judgeTitle, pickEvents, runIssue, siteFrontedMoment, slotsHeld } from './lib/event-dispatch.mjs';
+import { COVERED_WINDOW_HOURS, DISPATCH_LABEL, EVENT_DAILY_CAP, EVENT_WINDOW_HOURS, coveredBy, eventDayMs, fromRestIssue, isDeclineComment, isTrustedAuthor, judgeTitle, pickEvents, runIssue, siteFrontedMoment, eventSlotsHeld, EVENT_RUN_CEILING } from './lib/event-dispatch.mjs';
 import { dispatchPicks } from './dispatch-event-drafts.mjs';
 
 const NOW = Date.parse('2026-10-01T12:00:00Z');
@@ -185,12 +185,43 @@ describe('event dispatch', () => {
     ]);
   });
 
-  it('counts the cap by today\'s event-draft runs, and a trusted decline frees its slot', () => {
-    const runs = [{ displayTitle: 'Tree event draft · intake #7' }, { displayTitle: 'Tree event draft · intake #8' }, { displayTitle: 'Tree event draft · intake #9' }];
-    expect(runIssue(runs[0])).toBe(7);
-    expect(slotsHeld(runs, new Set())).toBe(3);
-    expect(slotsHeld(runs, new Set([8]))).toBe(2);
-    expect(slotsHeld([], new Set([3]))).toBe(0);
+  it('skips an event whose UTC day ended more than 48h ago, to the second, and reads "Sep. 30 2026"', () => {
+    const edge = { ...issue(1, 'intake: Taylor Swift wins another award (Billboard, Sep 28 2026)'), createdAt: '2026-09-30T23:00:00Z' };
+    const at = Date.parse('2026-10-01T00:00:00Z');
+    expect(pickEvents({ issues: [edge], socialItems: [], nowMs: at }).picks).toHaveLength(1);
+    expect(pickEvents({ issues: [edge], socialItems: [], nowMs: at + 1000 }).skipped).toEqual([{ number: 1, why: 'event dated 2026-09-28, outside the 48h window' }]);
+    expect(eventDayMs('intake: x wins (People, Sep. 30 2026)', NOW)).toBe(Date.parse('2026-09-30'));
+  });
+
+  describe('eventSlotsHeld', () => {
+    const run = (n: number | null, hoursAgo = 2) => ({ displayTitle: n === null ? 'Tree event draft' : `Tree event draft · intake #${n}`, createdAt: ago(hoursAgo) });
+    const declineOf = (number: number, hoursAgo = 1) => ({ number, createdAt: ago(hoursAgo) });
+    const held = (args: Record<string, unknown>) => eventSlotsHeld({ nowMs: NOW, ...args });
+
+    it('frees a slot only for a decline posted after its run started', () => {
+      expect(runIssue(run(7))).toBe(7);
+      expect(held({ runs: [run(7), run(8)] }).held).toBe(2);
+      expect(held({ runs: [run(7), run(8)], declines: [declineOf(8, 1)] })).toMatchObject({ held: 1, declined: 1 });
+      expect(held({ runs: [run(7), run(8, 2)], declines: [declineOf(8, 30)] }).held).toBe(2);
+    });
+    it('a run with no readable issue number holds a slot', () => {
+      expect(held({ runs: [run(null)], declines: [declineOf(7)] }).held).toBe(1);
+    });
+    it('stops at the run ceiling however many were declined', () => {
+      const all = (k: number) => Array.from({ length: k }, (_, i) => i + 1);
+      expect(EVENT_RUN_CEILING).toBe(4);
+      expect(held({ runs: all(3).map((n) => run(n)), declines: all(3).map((n) => declineOf(n)) })).toMatchObject({ held: 0, ceilingHit: false });
+      expect(held({ runs: all(4).map((n) => run(n)), declines: all(4).map((n) => declineOf(n)) })).toMatchObject({ held: EVENT_DAILY_CAP, ceilingHit: true });
+    });
+    it('holds a slot for a freshly labelled issue whose run is not listed yet, never twice', () => {
+      const labelled = (minutesAgo: number) => [{ number: 9, updatedAt: new Date(NOW - minutesAgo * 60_000).toISOString() }];
+      expect(held({ recentLabelled: labelled(2) })).toMatchObject({ held: 1, pending: 1 });
+      expect(held({ runs: [run(9)], recentLabelled: labelled(2) })).toMatchObject({ held: 1, pending: 0 });
+      expect(held({ recentLabelled: labelled(20) })).toMatchObject({ held: 0, pending: 0 });
+    });
+  });
+
+  it('trusts only Tree\'s own decline comment', () => {
     const decline = { body: 'tree: declined for social — 17 days old', user: { login: 'claude[bot]' }, author_association: 'CONTRIBUTOR' };
     expect(isDeclineComment(decline)).toBe(true);
     expect(isDeclineComment({ ...decline, user: { login: 'stranger' }, author_association: 'NONE' })).toBe(false);
