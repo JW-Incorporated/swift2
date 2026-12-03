@@ -27,6 +27,15 @@ so far".
 
 Stories: 120
 
+## Taylor Swift and Travis Kelce Performed at Their Wedding, Says Julian Edelman
+
+- first seen: 2026-12-03 21:02 UTC | category: relationship | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Julian Edelman revealed that Taylor Swift and Travis Kelce sang a duet during their wedding ceremony. This highlights the couple's personal celebration and musical connection.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-travis-kelce-duet-wedding-1236394121/
+  - [established] People — https://people.com/taylor-swift-travis-kelce-sang-duet-at-their-wedding-julian-edelman-reveals-12323642
+
 ## Julia Roberts Interviews Taylor Swift: A Critical View
 
 - first seen: 2026-12-03 20:01 UTC | category: music | importance: 5
@@ -996,11 +1005,3 @@ Stories: 120
 - summary: Taylor Swift and other celebrities are reported to owe significant amounts due to a new pied-à-terre tax introduced by Mamdani. The New York Post highlights the financial implications for these high-profile individuals.
 - sources:
   - [unverified] unknown — https://nypost.com/2026/12/01/us-news/trump-taylor-swift-will-owe-hundreds-of-thousands-of-dollars-under-mamdanis-pied-a-terre-tax/
-
-## Taylor Swift Reportedly Upset About Vanity Fair's Recent Article
-
-- first seen: 2026-12-01 16:32 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift is reportedly 'livid' regarding a recent article published by Vanity Fair, which has drawn her ire. The specifics of the article's content and the reasons for her reaction have not been detailed.
-- sources:
-  - [unverified] unknown — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-supposedly-livid-over-122700241.html
