@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Shares Thoughts on Husband Travis Kelce
+
+- first seen: 2026-12-03 22:01 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has made some rare comments regarding her husband, Travis Kelce, describing him as 'warmhearted'.
+- sources:
+  - [unverified] iHeart — https://www.iheart.com/content/2026-12-03-taylor-swift-makes-rare-comments-about-warmhearted-husband-travis-kelce/
+
 ## Taylor Swift and Travis Kelce Performed at Their Wedding, Says Julian Edelman
 
 - first seen: 2026-12-03 21:02 UTC | category: relationship | importance: 7
@@ -323,6 +331,7 @@ Stories: 120
 - summary: In a recent interview, Taylor Swift opens up about her relationship with Travis Kelce, her wedding, and comments on AI-generated wedding photos. She highlights the double standard surrounding public perceptions of her wedding images.
 - sources:
   - [unverified] ESPN — https://www.espn.com/nfl/story/_/id/50667513/taylor-swift-travis-kelce-wedding-photos-first-date
+  - [unverified] Fox News — https://news.google.com/rss/articles/CBMisAFBVV95cUxOYWhsZy1lUEZ1cDFXSWUyV2pvSVlyTWg2Q0RRSVNYZC1GRUlCNHhwSzBkeUlrRDRLSmEwaHNSaUc1N2ZKdjFWMDV2NGpPZG8wbFZwMkkweWN4d1BGYnUtV2tRZHNwblpwZXRudjIwc1pGYk9OVGF2WDhwOWFqOVU2bHlpNUduOEdHd25XSTVubHM1UUlHamQ1ZUtkUkZLWTZTT3N6MHZhcUZVX0taQ0RUYQ?oc=5
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/article/taylor-swift-reveals-the-dumb-football-question-she-asked-travis-kelce-on-their-first-date-141629078.html
 
 ## Taylor Swift Reflects on Her Journey to Superstardom
@@ -997,11 +1006,3 @@ Stories: 120
 - summary: Kristin Juszczyk has recently become prominent in the headlines due to a conflict related to the NFL. Her gameday designs have established her as a significant name in the fashion space.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/article/an-nfl-spat-put-kristin-juszczyk-in-the-headlines-her-gameday-designs-have-already-made-her-a-big-name-210653528.html
-
-## Celebrities Including Taylor Swift Face Pied-à-Terre Tax
-
-- first seen: 2026-12-01 17:31 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift and other celebrities are reported to owe significant amounts due to a new pied-à-terre tax introduced by Mamdani. The New York Post highlights the financial implications for these high-profile individuals.
-- sources:
-  - [unverified] unknown — https://nypost.com/2026/12/01/us-news/trump-taylor-swift-will-owe-hundreds-of-thousands-of-dollars-under-mamdanis-pied-a-terre-tax/
