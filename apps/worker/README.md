@@ -85,7 +85,9 @@ npm run news --workspace @swift2/worker
   retracted target is never shown. Each merge logs `news-worker: dedupe: merged ...`,
   a kept hold `merge_kept_hold ...` and a released judge hold
   `merge_released item=<id> from=<reason>` (ids and reason codes only); the cycle
-  summary counts `mergedIntoHeld` and `mergeReleased`. A held item still absorbs
+  summary counts `mergedIntoHeld` and `mergeReleased`. `mergeReleased` counts
+  every held target that ends visible (quality cures included); the
+  `merge_released` log line marks the writing-judge subset. A held item still absorbs
   new stories about its event (#7350).
 - Google News redirect links are resolved to the real publisher URL at
   ingest and re-tiered from `packages/shared/src/news/outlet-tiers.ts`'s

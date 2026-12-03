@@ -176,7 +176,38 @@ describe('mergeNewFactsIntoOriginal and a writing-judge hold', () => {
     expect(log).not.toHaveBeenCalled();
   });
 
+  describe('with merged facts (the gate re-checks writing in v2 mode)', () => {
+    const V2_LEAD =
+      'Taylor stepped into a quiet Nashville recording room this week, and the photos that followed have fans wondering what the next chapter of The Life of a Showgirl might sound like. The visit was brief, but the timing lands in a stretch of careful silence.';
+    const V2_BODY =
+      'The photos show Taylor outside Blackbird Studio in Nashville on Tuesday afternoon. She arrived with a small group and left roughly three hours later. Neither her team nor the studio has said what the session was for. Blackbird has hosted sessions for artists across country and pop for decades. Fans noticed the visit within hours and began comparing it with earlier studio sightings. Last autumn the album rollout began with a similarly quiet stretch of studio rumors. That history is why one afternoon outside a recording room now draws such attention. For now the only detail anyone can confirm is the location and the day. Everything about the purpose stays open until Taylor or her representatives say otherwise. Watch her official channels over the coming days, since announcements for this era have usually landed with very little warning, often on a weekday morning.';
+    const FACTS = [{ id: 'f1', claim: 'Taylor was photographed outside Blackbird Studio.', attribution: 'People', confidence: 'reported' as const }];
+    const V2_MERGE = { ...JUDGED, mergedSummary: V2_LEAD, mergedDetail: V2_BODY, mergedFacts: FACTS };
+
+    it('releases when the v2 writing re-check passes', async () => {
+      const row = heldRow('writing_quality:grounding');
+      vi.spyOn(console, 'log').mockImplementation(() => undefined);
+      const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(IMAGE), V2_MERGE);
+
+      expect(result).toEqual({ redlineOk: true, targetWasHeld: true, released: true });
+      expect(row).toMatchObject({ redline_ok: true, quality_hold_reason: null, summary: V2_LEAD, facts: FACTS, writing_score: 16 });
+    });
+
+    it('stays held when the facts make the v2 writing re-check fail (legacy mode would pass this text)', async () => {
+      const row = heldRow('writing_quality:grounding');
+      vi.spyOn(console, 'log').mockImplementation(() => undefined);
+      const hedged = V2_BODY.replace('Tuesday afternoon.', 'Tuesday afternoon, reportedly, according to one account, allegedly.');
+      const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(IMAGE), { ...V2_MERGE, mergedDetail: hedged });
+
+      expect(result).toEqual({ redlineOk: false, holdReason: 'writing_quality:grounding', targetWasHeld: true });
+      expect(row).toMatchObject({ redline_ok: false, quality_hold_reason: 'writing_quality:grounding', summary: SUMMARY });
+      expect(row).not.toHaveProperty('facts');
+    });
+  });
+
   it('mergeMayClearHold decides by reason and judged rewrite', () => {
+    expect(mergeMayClearHold('writing_quality', false)).toBe(true);
+    expect(mergeMayClearHold('writing_qualityX', true)).toBe(false);
     expect(mergeMayClearHold('missing_image', false)).toBe(true);
     expect(mergeMayClearHold('writing_quality:grounding', false)).toBe(false);
     expect(mergeMayClearHold('writing_quality:grounding', true)).toBe(true);
