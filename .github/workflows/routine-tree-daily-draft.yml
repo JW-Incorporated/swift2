@@ -23,19 +23,16 @@
 # to the agent as an artifact. `receipt` turns a failed/capped run into a run
 # summary plus one deduped desk:tree issue instead of a silent red run.
 #
-# Two entry points (#7359): the home clock (scripts/ops/clock-table.json, run
-# from bot-chat-poll.yml's 5-minute poll and watchdog.yml's backup) dispatches
-# it once a day at the first tick at or after 11:00 UTC, because GitHub's cron
-# started it 8-22 hours late. The cron below stays as a backup until a
-# clock-dispatched run has been seen green, then is removed (#7359); a second
-# same-day run is harmless (`prepare` lists what is already drafted). The clock
-# dispatches on GITHUB_TOKEN, so the actor is github-actions[bot] and
-# allowed_bots must name it.
+# Dispatch-only (#7359): started once a day by the home clock
+# (scripts/ops/clock-table.json: minGapMinutes 780, notBeforeUtc 11:00; run from
+# bot-chat-poll.yml's 5-minute poll and watchdog.yml's backup) at the first tick
+# at or after 11:00 UTC, because GitHub's own cron started it 8-22 hours late.
+# Clock-started run 47049953071 (2026-12-03 06:25 UTC) was green end to end, so
+# the cron was removed. The clock dispatches on GITHUB_TOKEN, so the actor is
+# github-actions[bot] and allowed_bots must name it.
 name: routine-tree-daily-draft
 
 on:
-  schedule:
-    - cron: "0 11 * * *" # same cadence as the claude.ai trigger (UTC)
   workflow_dispatch:
 
 permissions:

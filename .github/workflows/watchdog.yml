@@ -365,8 +365,8 @@ jobs:
             WF=$(basename "$F")
             [ "$WF" = "routine-template.yml" ] && continue
             MAXAGE=$(node scripts/watchdog/cron-maxage-hours.mjs "$F" 2>/dev/null) || {
-              # Dispatch-only via the home clock (no cron to derive from): hourly alert runs, 6h floor; daily news triage, 30h.
-              if [ "$WF" = "tidewatch-shadow-report.yml" ]; then MAXAGE=6; elif [ "$WF" = "routine-news-triage.yml" ]; then MAXAGE=30; else continue; fi
+              # Dispatch-only via the home clock (no cron to derive from): hourly alert runs, 6h floor; daily news triage and daily Tree draft, 30h.
+              if [ "$WF" = "tidewatch-shadow-report.yml" ]; then MAXAGE=6; elif [ "$WF" = "routine-news-triage.yml" ] || [ "$WF" = "routine-tree-daily-draft.yml" ]; then MAXAGE=30; else continue; fi
             }
             [ -z "$MAXAGE" ] && continue
             # Skip a workflow that isn't in this repo (keeps the list portable).
