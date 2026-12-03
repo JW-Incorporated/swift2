@@ -6,6 +6,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { recordV2Hold, type ExtractStageResult } from './extract-stage-result';
 import { logExtractOutcome } from './hold-log';
+import { recordExtractOutcome } from './extract-outcome';
 import { recordV2Attempt, V2_MAX_ATTEMPTS } from './v2-retry';
 import { hostOf } from './worth-gate';
 import { judgeSignificance, type SignificanceVerdict } from './significance-client';
@@ -144,6 +145,7 @@ export async function runSignificanceStep(args: {
   if (assessment.kind === 'deferred') {
     if (mode !== 'on') return { action: 'proceed' };
     console.warn(`news-worker: significance deferred for story ${story.id} (${assessment.reason}); retrying next cycle`);
+    await recordExtractOutcome(db, result, story.id, 'deferred', 'significance_deferred', { sources });
     await recordV2Attempt(db, result, story.id, story.v2_attempts, 'significance_deferred');
     return { action: 'retry' };
   }
@@ -154,6 +156,7 @@ export async function runSignificanceStep(args: {
     );
     recordV2Hold(result, assessment.holdReason);
     logExtractOutcome('held', assessment.holdReason, story.id, item.headline, sources);
+    await recordExtractOutcome(db, result, story.id, 'held', assessment.holdReason, { sources });
     return { action: 'held', verdict: assessment.verdict };
   }
   return { action: 'proceed', verdict: assessment.verdict };

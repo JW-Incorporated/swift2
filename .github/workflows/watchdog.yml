@@ -365,8 +365,8 @@ jobs:
             WF=$(basename "$F")
             [ "$WF" = "routine-template.yml" ] && continue
             MAXAGE=$(node scripts/watchdog/cron-maxage-hours.mjs "$F" 2>/dev/null) || {
-              # Dispatch-only via the home clock (no cron to derive from): hourly alert runs, 6h floor.
-              if [ "$WF" = "tidewatch-shadow-report.yml" ]; then MAXAGE=6; else continue; fi
+              # Dispatch-only via the home clock (no cron to derive from): hourly alert runs, 6h floor; daily news triage and daily Tree draft, 30h.
+              if [ "$WF" = "tidewatch-shadow-report.yml" ]; then MAXAGE=6; elif [ "$WF" = "routine-news-triage.yml" ] || [ "$WF" = "routine-tree-daily-draft.yml" ]; then MAXAGE=30; else continue; fi
             }
             [ -z "$MAXAGE" ] && continue
             # Skip a workflow that isn't in this repo (keeps the list portable).
@@ -1522,6 +1522,23 @@ jobs:
             gh issue comment "$NUM" --repo "$REPO" --body-file /tmp/backstop-marker.md
             echo "backstop: #$NUM posted to the founders channel"
           done 3< /tmp/open-alerts.tsv
+
+      # One alert for the pipeline-health verdict cached in the status issue
+      # (docs/ops/status-page.md): opens after two consecutive red computations
+      # or a stale cache, re-raises only when the set of red checks changes,
+      # closes on the first non-red one. Hourly, same env as the backstop above.
+      - name: Pipeline health alert
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/ops/pipeline-health-alert.mjs
 
   # BACKUP dispatcher for the clock table (scripts/ops/clock-table.json,
   # 2026-10-06). The primary clock is bot-chat-poll.yml (5-minute); GitHub drops

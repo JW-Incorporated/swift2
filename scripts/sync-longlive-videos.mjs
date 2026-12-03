@@ -97,8 +97,10 @@ export function youtubeIdFrom(url) {
   } else if (host === 'youtu.be') {
     candidate = u.pathname.split('/').filter(Boolean)[0] ?? null;
   }
-  return candidate && /^[A-Za-z0-9_-]{11}$/.test(candidate) ? candidate : null;
+  return candidate && YOUTUBE_ID.test(candidate) ? candidate : null;
 }
+
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 
 /**
  * The official embed id for one raw video: the seed's oEmbed-verified YouTube
@@ -137,6 +139,7 @@ export function normalizeVideo(raw) {
   const releasedOn = trimmed(raw.releasedOn ?? raw.released_on);
   const watchUrl = trimmed(raw.watchUrl ?? raw.watch_url);
   const platform = trimmed(raw.platform);
+  const posterVideoId = trimmed(raw.posterVideoId ?? raw.poster_video_id);
   return {
     slug,
     kind: VIDEO_KIND_VALUES.has(raw.kind) ? raw.kind : null,
@@ -167,6 +170,9 @@ export function normalizeVideo(raw) {
     // a URL can never render with no platform label, or vice versa.
     watchUrl: watchUrl && platform ? watchUrl : null,
     platform: watchUrl && platform ? platform : null,
+    // A still only (the official trailer's thumbnail) for a link-out card; the
+    // record stays unplayable, so `youtubeId` is untouched (#7378).
+    posterVideoId: YOUTUBE_ID.test(posterVideoId) ? posterVideoId : null,
     sources: resolvedSources,
     tags: tagsFrom(raw.tags),
   };
@@ -237,6 +243,7 @@ export function renderModule(byEra) {
       lines.push(`      youtubeId: ${v.youtubeId === null ? 'null' : esc(v.youtubeId)},`);
       lines.push(`      watchUrl: ${v.watchUrl === null ? 'null' : esc(v.watchUrl)},`);
       lines.push(`      platform: ${v.platform === null ? 'null' : esc(v.platform)},`);
+      if (v.posterVideoId !== null) lines.push(`      posterVideoId: ${esc(v.posterVideoId)},`);
       const srcs = v.sources.map(sourceLiteral).join(', ');
       lines.push(`      sources: [${srcs}],`);
       if (v.tags.length > 0) lines.push(`      tags: [${v.tags.map(esc).join(', ')}],`);

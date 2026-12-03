@@ -15,6 +15,9 @@ export const DISPATCH_LABEL = 'tree-event-dispatched';
 // dropped an event out of the window for good, and the section it serves says 48).
 export const EVENT_WINDOW_HOURS = 48;
 export const EVENT_DAILY_CAP = 2;
+/** Every event-draft run is an Opus run: declines free slots, never past this many runs a day. */
+export const EVENT_RUN_CEILING = 4;
+const PENDING_MINUTES = 15;
 
 // Never auto-run on these (the #36 / Clownbot blocklist's shape: legal wrongdoing,
 // violence, health, death, private individuals) — the calendar lane can still weigh them.
@@ -90,6 +93,26 @@ export function storyTokens(title) {
   return titleTokens(String(title ?? '').replace(ATTRIBUTION_RE, ''));
 }
 
+// The window is the EVENT's age when the tail dates it (#7381): the issue's own
+// createdAt lets a story filed today about Nov 16 through. A range counts by its
+// latest day; a date more than 2 days ahead is a mis-parse and ignored.
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const TAIL_DATE_RE = /\b(\d{4})-(\d{2})-(\d{2})\b|\b([a-z]{3,9})\.?\s+(\d{1,2})(?:\s*[-–]\s*(?:([a-z]{3,9})\.?\s+)?(\d{1,2}))?,?\s+(\d{4})\b/gi;
+const DAY_MS = 86_400_000;
+
+/** UTC midnight of the latest day the title's source/date tail names, or null. */
+export function eventDayMs(title, nowMs) {
+  const tail = String(title ?? '').match(ATTRIBUTION_RE)?.[0] ?? '';
+  let latest = null;
+  for (const m of tail.matchAll(TAIL_DATE_RE)) {
+    const [y, mo, d] = m[1] ? [+m[1], +m[2] - 1, +m[3]] : [+m[8], MONTHS.indexOf((m[6] ?? m[4]).slice(0, 3).toLowerCase()), +(m[7] ?? m[5])];
+    const at = Date.UTC(y, mo, d);
+    if (!(mo >= 0 && mo <= 11) || new Date(at).getUTCDate() !== d || at > nowMs + 2 * DAY_MS) continue;
+    latest = Math.max(latest ?? at, at);
+  }
+  return latest;
+}
+
 /** The prose a social item can show this story in. */
 const itemText = (data) => `${data?.body ?? ''} ${data?.campaign ?? ''} ${data?.why ?? ''}`;
 
@@ -157,6 +180,38 @@ export function isTrustedAuthor(issue) {
   return TRUSTED_LOGINS.includes(issue?.author) || TRUSTED_ASSOCIATIONS.includes(issue?.authorAssociation);
 }
 
+// The daily cap counts today's event-draft RUNS (run-name "Tree event draft · intake #N"),
+// which unrelated issue activity cannot bump, minus those Tree declined with its fixed
+// comment (runner prompt tree-event-draft.md step 3) posted after that run started. In
+// flight, drafted, failed or untitled all hold a slot; at most EVENT_RUN_CEILING runs a day.
+/** True for Tree's `tree: declined for social — …` comment from a trusted author (a REST comment row). */
+export function isDeclineComment(c) {
+  return /^tree: declined for social\b/i.test(String(c?.body ?? '').trim()) && isTrustedAuthor({ author: c?.user?.login, authorAssociation: c?.author_association });
+}
+
+/** The intake issue number an event-draft run is for, from its displayTitle; null if unreadable. */
+export function runIssue(run) {
+  const m = /intake #(\d+)\b/.exec(run?.displayTitle ?? '');
+  return m ? Number(m[1]) : null;
+}
+
+/**
+ * Slots held today. `runs`: today's event-draft runs `{ displayTitle, createdAt }`;
+ * `declines`: trusted decline comments `{ number, createdAt }`; `recentLabelled`:
+ * DISPATCH_LABEL issues updated today `{ number, updatedAt }`.
+ */
+export function eventSlotsHeld({ runs = [], declines = [], recentLabelled = [], nowMs, cap = EVENT_DAILY_CAP }) {
+  const listed = new Set(runs.map(runIssue));
+  // Labelled (before dispatch) but no run listed yet. An unrelated comment on an old
+  // labelled issue can hold a slot this way for at most PENDING_MINUTES: accepted.
+  const pending = recentLabelled.filter((i) => !listed.has(i.number) && Date.parse(i.updatedAt) >= nowMs - PENDING_MINUTES * 60_000).length;
+  const declined = runs.filter((r) => declines.some((d) => d.number === runIssue(r) && Date.parse(d.createdAt) >= Date.parse(r.createdAt))).length;
+  const left = Math.max(0, EVENT_RUN_CEILING - runs.length - pending);
+  const counted = runs.length - declined + pending;
+  // `cap - held` is how many the caller may start: never more than the ceiling has left.
+  return { held: Math.max(counted, cap - left), runsToday: runs.length, declined, pending, ceilingHit: left === 0 };
+}
+
 /** A REST `issues` row (`gh api repos/:r/issues`) in the shape pickEvents reads; null for a pull request. */
 export function fromRestIssue(row) {
   if (!row || row.pull_request) return null;
@@ -197,6 +252,8 @@ export function pickEvents({ issues, socialItems, siteMoments, nowMs, dispatched
     if (!isTrustedAuthor(issue)) { skip('author is not the news desk or a repo insider'); continue; }
     if ((issue.labels ?? []).includes(DISPATCH_LABEL)) { skip('already dispatched'); continue; }
     if (!(Date.parse(issue.createdAt) >= nowMs - windowHours * 3_600_000)) { skip(`older than ${windowHours}h`); continue; }
+    const day = eventDayMs(issue.title, nowMs);
+    if (day !== null && day + DAY_MS < nowMs - windowHours * 3_600_000) { skip(`event dated ${new Date(day).toISOString().slice(0, 10)}, outside the ${windowHours}h window`); continue; }
     const moment = siteFrontedMoment(issue.title, siteMoments);
     const verdict = judgeTitle(issue.title, { siteFronted: Boolean(moment) });
     if (!verdict.ok) { skip(verdict.why); continue; }

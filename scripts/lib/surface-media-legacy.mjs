@@ -115,12 +115,8 @@ theories/tortured-poets.mjs#clara-bow-it-girl-lineage 0d958555704790fd
 theories/tortured-poets.mjs#cassandra-reputation-callback 74e91832594b72fe
 theories/tortured-poets.mjs#ttpd-quill-fountain-pen-era 0c21845aa273b55d
 videos/1989.mjs#the-1989-world-tour-live-film c47652979b2651c6
-videos/fearless.mjs#journey-to-fearless e14395fd44335dfc
-videos/lover.mjs#miss-americana 0f6f768d1d01f43b
 videos/lover.mjs#city-of-lover 47929398c653a9cc
-videos/midnights.mjs#taylor-swift-the-eras-tour-film 3e075322490d6c1a
 videos/reputation.mjs#reputation-stadium-tour-film b03e1b4bfc606059
-videos/speak-now.mjs#speak-now-world-tour-live e46ceaba1803e11c
 videos/the-life-of-a-showgirl.mjs#the-official-release-party-of-a-showgirl 04979498ee397995
 merch/official.mjs#8238952612040 bc9527a92a1611f9
 merch/official.mjs#8239061434568 ba7a6cd448bd4fa8

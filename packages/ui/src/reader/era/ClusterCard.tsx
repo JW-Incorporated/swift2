@@ -31,7 +31,7 @@ export function ClusterCard({
   eraId: Era['id'];
   tiers: Map<string, CardTier>;
   videoOwnerIds: Set<string>;
-  imageHiddenIds: Set<string>;
+  imageHiddenIds: ReadonlySet<string>;
   onOpenItem: (id: string) => void;
 }) {
   const [expanded, setExpanded] = useState(false);

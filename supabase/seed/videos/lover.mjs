@@ -152,6 +152,7 @@ export default {
       media: [],
       watchUrl: 'https://www.netflix.com/title/81028336',
       platform: 'Netflix',
+      posterVideoId: 'q07_k5VKuaQ',
       sources: [
         wiki('Miss_Americana', 'Miss Americana'),
         press(

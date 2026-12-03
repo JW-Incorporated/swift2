@@ -43,7 +43,7 @@ export default {
           // viewed); the file's own Commons description confirms the date
           // and venue.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c0/Taylor_Swift.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Taylor_Swift.jpg/500px-Taylor_Swift.jpg',
             focalPoint: '50% 18%',
             credit: 'Dwight McCann, CC BY-SA 2.5, via Wikimedia Commons',
             caption: 'Performing at the Maverick Saloon & Grill in Santa Maria, California, June 16, 2006 — three days before "Tim McGraw" came out.',
@@ -80,7 +80,7 @@ export default {
         // itself. Vault Run 2026-08-07 (Content Shift lane, Closes #1832).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Taylorswiftphoenixchecker500111206.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Taylorswiftphoenixchecker500111206.JPG/500px-Taylorswiftphoenixchecker500111206.JPG',
             credit: 'Wikimedia Commons (public domain)',
             caption:
               'A real 2006 appearance — curly hair and a printed dress, the same first-year-signed-artist stretch as the Madison show, though not that afternoon.',
@@ -175,7 +175,7 @@ export default {
       snippet:
         'Her first career CMA Award, the Horizon Award, at the 41st CMA Awards on Nov. 7, 2007 — the trophy now known as New Artist of the Year.',
       sourceUrl: 'https://www.cbsnews.com/news/taylor-swift-reacts-to-cmas-win/',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/Swift%2C_Taylor_%282007%29.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Swift%2C_Taylor_%282007%29.jpg/500px-Swift%2C_Taylor_%282007%29.jpg',
       moment: {
         context:
           'At the 41st CMA Awards in Nashville, she took the Horizon Award over a nominee class of Jason Aldean, Rodney Atkins, Little Big Town, and Kellie Pickler — and delivered the acceptance line that dates the whole era: "This is definitely the highlight of my senior year."\n\nThe Horizon trophy, since renamed New Artist of the Year, was the first of the dozen career CMA Awards CBS would eventually count — handed to a 17-year-old who was, as the speech says, still technically in her senior year.',
@@ -212,7 +212,7 @@ export default {
             focalPoint: '45% 40%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/Swift%2C_Taylor_%282007%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Swift%2C_Taylor_%282007%29.jpg/500px-Swift%2C_Taylor_%282007%29.jpg',
             credit: 'minds-eye / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'Performing three months before the CMA win, Aug. 10, 2007.',
             kind: 'archival',
@@ -268,7 +268,7 @@ export default {
             focalPoint: '60% 30%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Taylorswiftphoenixchecker500111206.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Taylorswiftphoenixchecker500111206.JPG/500px-Taylorswiftphoenixchecker500111206.JPG',
             credit: 'BHFeller / Wikimedia Commons, public domain',
             kind: 'archival',
             focalPoint: '47% 32%',
@@ -286,12 +286,29 @@ export default {
       snippet: "Written the same week the album was mastered — the whole song took her 20 minutes, the chorus just five.",
       sourceUrl: "https://en.wikipedia.org/wiki/Should've_Said_No",
       thumbnailUrl: "https://i.ytimg.com/vi/v9bxXO9fj98/maxresdefault.jpg",
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'v9bxXO9fj98',
+        title: "Should've Said No",
+      },
       moment: {
         context:
           "Written alone, two days before the album was mastered, and finished overnight with producer Nathan Chapman: \"It literally took me just 20 minutes to write,\" by her own account — about a boyfriend who'd cheated, with many lyrics lifted from the actual confrontation (\"I was living every line in this song at the time\"). She drew a line between it and her other kiss-off: where \"Picture to Burn\" was pure anger, this one was \"more of a moral statement.\"\n\nReleased as the album's fifth and final single in May 2008, it became her second Hot Country Songs No. 1 — and when it hit the country top 10 that July, she became the first solo female artist in the chart's history (dating to 1964) with five top-10 country hits from a debut album.",
         sources: [
           { outlet: 'Wikipedia', url: "https://en.wikipedia.org/wiki/Should've_Said_No" },
           { outlet: 'Songfacts', url: 'https://www.songfacts.com/facts/taylor-swift/shouldve-said-no' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=v9bxXO9fj98',
+            source_title: "Should've Said No",
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
         ],
         // Photo-enrichment pass (2026-07-18, #762): added Brian Cantoni's debut-era photo
         // (Commons API-verified CC BY 2.0, EXIF-dated May 16, 2007; downloaded and visually
@@ -324,7 +341,7 @@ export default {
       title: 'A Place in This World, written at 13',
       snippet: 'Written years before the album came out, after watching a TV special about Faith Hill\'s move to Nashville.',
       sourceUrl: 'https://en.wikipedia.org/wiki/A_Place_in_This_World',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/Swift%2C_Taylor_%282007%29.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Swift%2C_Taylor_%282007%29.jpg/500px-Swift%2C_Taylor_%282007%29.jpg',
       moment: {
         context:
           'She wrote it at 13 while still living in Pennsylvania and making regular trips to Nashville, working out whether a music career was even reachable:\n\n"It was tough trying to find out how I was going to get where I wanted to go... I\'m really happy this is on the album, because I feel like I finally figured it out."',
@@ -337,7 +354,7 @@ export default {
         // Taylor onstage). Focal points set per image by viewing.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/Swift%2C_Taylor_%282007%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Swift%2C_Taylor_%282007%29.jpg/500px-Swift%2C_Taylor_%282007%29.jpg',
             credit: 'minds-eye / Wikimedia Commons, CC BY-SA 2.0',
             kind: 'archival',
             focalPoint: '50% 20%',
@@ -614,10 +631,29 @@ export default {
         "Born from an after-school outburst -- \"I hate his stupid truck that he doesn't let me drive. He's such a redneck!\" -- that became the chorus of her only anger-driven song on the debut album.",
       sourceUrl: 'https://en.wikipedia.org/wiki/Picture_to_Burn',
       thumbnailUrl: 'https://i.ytimg.com/vi/yCMqcFAigRg/sddefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: 'yCMqcFAigRg',
+        title: 'Taylor Swift - Picture To Burn',
+      },
       moment: {
         context:
           'Written with Liz Rose about a Hendersonville High classmate she\'d almost dated, who preferred another girl. Mid-session, she blurted out in frustration: "I hate his stupid truck that he doesn\'t let me drive. He\'s such a redneck! Oh my God!" -- and the line became the chorus.\n\nShe later told The Washington Post: "It\'s about a guy who didn\'t like me back, and I got really mad, you know?" The original album lyric -- "That\'s fine; I\'ll tell mine you\'re gay" -- was softened to "That\'s fine; you won\'t mind if I say" for the Feb. 4, 2008 country-radio single.',
-        sources: [{ outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Picture_to_Burn' }],
+        sources: [
+          { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Picture_to_Burn' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=yCMqcFAigRg',
+            source_title: 'Taylor Swift - Picture To Burn',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
+        ],
         // Low-res single-cover retired (issue #1715, 2026-08-26): the 300x300
         // Wikipedia cover was below the quality floor; the video still below
         // (already verified) is now the sole/thumbnail image.
@@ -658,7 +694,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG/500px-Swift%2C_Taylor_%282007%29_cropped_2.JPG',
             credit: 'Wikimedia Commons — Taylor Swift, 2007 (archival, era context; not the AGT finale)',
             kind: 'archival',
           },
@@ -701,7 +737,7 @@ export default {
             // sharper, already-verified 2007 Commons performance photo (curl 200, image/jpeg;
             // opened and viewed — clean shot of Taylor Swift performing live; CC BY-SA 2.0,
             // minds-eye/Sehome Bay via Wikimedia Commons).
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG/500px-Swift%2C_Taylor_%282007%29_cropped_2.JPG',
             credit: 'minds-eye/Sehome Bay, Wikimedia Commons (CC BY-SA 2.0) — Taylor Swift performing, 2007 (archival, era context; not the Ellen appearance)',
             kind: 'archival',
           },
@@ -815,13 +851,13 @@ export default {
         // baked-in uploader watermark.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg/330px-TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg',
             credit: 'Adam Bielawski / Wikimedia Commons — Taylor Swift, Aug. 2, 2008 (archival, era context; not the relationship)',
             kind: 'archival',
             focalPoint: '52% 18%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Joe_Jonas.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Joe_Jonas.jpg/500px-Joe_Jonas.jpg',
             credit: 'Loreal Reid (CC BY 2.0) via Wikimedia Commons',
             caption:
               'Joe Jonas on the Burnin\' Up tour, July 5, 2008 — the summer the relationship began, on the tour she turned up to sing on (archival, era context).',
@@ -897,7 +933,7 @@ export default {
           // Public domain; curl 200 image/jpeg 873x660, vision-confirmed
           // (2006 Nextel Cup stage branding, red skull cowboy boots).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Taylorswiftphoenixchecker500111206.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Taylorswiftphoenixchecker500111206.JPG/500px-Taylorswiftphoenixchecker500111206.JPG',
             credit: 'Wikimedia Commons (public domain) — Taylor Swift at Phoenix International Raceway, Nov. 12, 2006',
             caption: 'Sixteen years old, three weeks after the album release, waiting on a NASCAR stage in Phoenix mid-tour — sundress and red skull cowboy boots.',
             kind: 'archival',
@@ -1006,7 +1042,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG/500px-Swift%2C_Taylor_%282007%29_cropped_2.JPG',
             focalPoint: '38% 18%',
             credit: 'Wikimedia Commons — Taylor Swift, 2007 (archival, era context; not the Soul2Soul dates)',
             kind: 'archival',
@@ -1139,7 +1175,7 @@ export default {
           // license API-verified CC BY-SA 3.0 (Adam Bielawski); curl 200
           // image/jpeg 800x536, downloaded and vision-confirmed.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/dd/TaylorSwift_080208_photoby_Adam-Bielawski.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/TaylorSwift_080208_photoby_Adam-Bielawski.jpg/500px-TaylorSwift_080208_photoby_Adam-Bielawski.jpg',
             credit: 'Adam Bielawski, Wikimedia Commons (CC BY-SA 3.0) — Taylor Swift performing in Joliet, IL, February 2008',
             caption: 'On stage in early 2008 — the stopgap-EP year, still touring the debut while Fearless waited in November.',
             kind: 'archival',
@@ -1353,7 +1389,7 @@ export default {
           // curl 200 image/jpeg 819x546, downloaded and vision-confirmed
           // (black stage outfit, pink-cross guitar strap, koa Taylor).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/Swift%2C_Taylor_%282007%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Swift%2C_Taylor_%282007%29.jpg/500px-Swift%2C_Taylor_%282007%29.jpg',
             credit: 'minds-eye, Wikimedia Commons (CC BY-SA 2.0) — Taylor Swift performing live, August 2007',
             caption: 'Ten months after release and still on the road — the album sold one market at a time across a 157-week chart run.',
             kind: 'archival',
@@ -1884,7 +1920,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg/330px-TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg',
             credit: 'Adam Bielawski / Wikimedia Commons — Taylor Swift, Aug. 2, 2008 (archival, era context; not the relationship)',
             kind: 'archival',
             focalPoint: '52% 18%',
@@ -2054,7 +2090,7 @@ export default {
         // confirmed.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c0/Taylor_Swift.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Taylor_Swift.jpg/500px-Taylor_Swift.jpg',
             credit: 'Dwight McCann, CC BY-SA 2.5, via Wikimedia Commons',
             caption: 'Performing at the Maverick Saloon & Grill in Santa Maria, California, June 16, 2006 — the earliest dated photo of her on Commons; not the MySpace launch.',
             kind: 'archival',
@@ -2282,7 +2318,7 @@ export default {
       title: "Curls, sundresses and cowboy boots",
       snippet: "The visual signature of the debut era: sunlit country-girl Americana.",
       moment: {
-        photos: [{ url: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Taylorswiftphoenixchecker500111206.JPG', credit: 'BHFeller / Wikimedia Commons, public domain', caption: 'Sixteen-year-old Taylor Swift in skull-print cowboy boots before singing the national anthem at Phoenix International Raceway on Nov. 12, 2006.', kind: 'primary', focalPoint: '47% 32%' }],
+        photos: [{ url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Taylorswiftphoenixchecker500111206.JPG/500px-Taylorswiftphoenixchecker500111206.JPG', credit: 'BHFeller / Wikimedia Commons, public domain', caption: 'Sixteen-year-old Taylor Swift in skull-print cowboy boots before singing the national anthem at Phoenix International Raceway on Nov. 12, 2006.', kind: 'primary', focalPoint: '47% 32%' }],
         sources: [
           {
             outlet: 'CBS News',
@@ -2414,12 +2450,29 @@ export default {
         "Inspired by a boy she never actually dated — one her family and friends \"all said they didn't like.\"",
       sourceUrl: 'https://en.wikipedia.org/wiki/Love_Story_(Taylor_Swift_song)',
       thumbnailUrl: 'https://i.ytimg.com/vi/8xg3vE8Ie_E/hqdefault.jpg',
+      // Video backfill 2026-12-02: the official upload on Taylor Swift's own channel
+      // (oEmbed-verified: HTTP 200, allowlisted author).
+      video: {
+        youtubeId: '8xg3vE8Ie_E',
+        title: 'Taylor Swift - Love Story',
+      },
       moment: {
         context:
           "She's said the disapproval reminded her of Romeo and Juliet — \"the only people who wanted them to be together were them\" — so she gave her version the happy ending Shakespeare didn't, swapping the double suicide for a marriage proposal she felt the characters deserved.\n\nThe whole thing came fast: she wrote it on her bedroom floor in about 20 minutes, then cut a rough demo in roughly 15 minutes the next day. The boy stayed anonymous — she's only ever said he was someone she never actually dated, and that when she brought him around, \"[they] all said they didn't like him. All of them!\"",
         sources: [
           { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Love_Story_(Taylor_Swift_song)' },
           { outlet: 'Wide Open Country', url: 'https://www.wideopencountry.com/love-story-taylor-swift/' },
+          {
+            outlet: 'YouTube — Taylor Swift',
+            url: 'https://www.youtube.com/watch?v=8xg3vE8Ie_E',
+            source_title: 'Taylor Swift - Love Story',
+            publisher: 'Taylor Swift',
+            source_type: 'official',
+            accessed_at: '2026-12-02',
+            reliability_score: 5,
+            notes:
+              "The channel's own upload, the moment's `video`. oEmbed-verified 2026-12-02 (HTTP 200, author Taylor Swift).",
+          },
         ],
         // Photo-enrichment pass (2026-07-30): added the official "Love Story"
         // music-video still (YouTube id 8xg3vE8Ie_E, oEmbed-verified channel

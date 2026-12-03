@@ -319,7 +319,10 @@ the repo's cron-contention conventions — pick minutes clear of :00/:05/:10/
    in (with era attribution where a collection maps to an album/era — the
    collection list is album-shaped, so this is mostly deterministic).
    Price/stock changes → mender-style direct PR. Disappearances →
-   `inStock: false` (never delete; drops sell out and return).
+   `inStock: false` (never delete; drops sell out and return). A sold-out
+   Merch card renders no shop/alternate link (no tap lands on the delisted
+   page) and the link sweep reports such a URL as `sold-out-delisted`, never
+   counted by `--fail-on-dead`; a dead URL of an in-stock product still fails.
 4. **Drops detection falls out of the diff**: a batch of genuinely new
    products = a drop → stage a social-poster queue draft (metadata-only
    claims, exactly like appearance-discovery's fast lane) and a "New Drops"

@@ -12,14 +12,13 @@ import { TAG_COLORS } from '../lib/tagBadges';
 import {
   autoFocalPoint,
   focalPointOf,
-  hasDisplayablePhoto,
   isSubConfirmed,
-  primaryImageRef,
 } from '@swift2/experience';
 import type { ContentItem, ContentTag } from '@swift2/experience';
 import type { CardTier } from '@swift2/experience';
 import { TIER_BODY } from '../lib/card-chrome';
 import { cn } from '../lib/utils';
+import { useCardStill } from './useStillFallback';
 
 // Split out of EraSection.tsx (PLAN.md P3 step 15 — "EraSection.tsx must come
 // DOWN, not up") — see MAP.md. `MomentCardButton`, `MomentMeta` and `TagRow`
@@ -134,32 +133,33 @@ export function TagRow({ tags }: { tags: ContentTag[] }) {
  * inside the same border (#2057). Drawing a second box here would put the
  * affordance back outside one of them.
  *
- * `hideImage` drops this button's photo block for either of the two reasons a
- * card's picture must not render (both decided by `feedCardImageHidden`): the
- * sibling `VideoPoster` is about to show the same frame (#2080), or the photo is
- * a still of a video this card does not play and has no control for (#2081).
- * Passed in rather than derived here because the decision needs the era's video
- * set and the #2057 ownership answer, neither of which a card can see. */
+ * `hideImage` drops this button's photo block only when the sibling `VideoPoster`
+ * is about to show a frame of the same video (#2080, `feedCardImageHidden`). The
+ * picture itself is `feedCardStill(item, ownsVideo, hideImage)` — the single
+ * answer to "what does this card show". Passed in rather than derived here
+ * because the decision needs the #2057 ownership answer, which a card cannot see. */
 export function MomentCardButton({
   item,
   tier,
   hideImage,
+  ownsVideo,
   eager = false,
   onOpen,
 }: {
   item: ContentItem;
   tier: CardTier;
   hideImage: boolean;
+  ownsVideo: boolean;
   eager?: boolean;
   onOpen: () => void;
 }) {
   const { Image } = useHost();
+  const { still: hero, onError } = useCardStill(item, ownsVideo, hideImage);
   const loadAttrs = eager
-    ? ({ loading: 'eager' } as const)
-    : ({ loading: 'lazy', decoding: 'async' } as const);
+    ? ({ loading: 'eager', onError } as const)
+    : ({ loading: 'lazy', decoding: 'async', onError } as const);
   const { progress } = useProgress();
   const seen = progress.moments.has(item.id);
-  const hero = !hideImage && hasDisplayablePhoto(item) ? primaryImageRef(item) : undefined;
 
   // CHAPTER BREAK — rare (paced out in feed-tiers.ts), full-bleed image,
   // big serif title. Registers as an event specifically because it's rare.

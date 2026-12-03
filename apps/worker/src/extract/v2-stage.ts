@@ -6,6 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { composePost, type ComposeTrace } from './compose-post';
 import { recordDraftChecks, type ExtractStageResult } from './extract-stage-result';
 import { recordV2Attempt } from './v2-retry';
+import { recordExtractOutcome } from './extract-outcome';
 import { buildContextPack, type ContextPack } from './context-pack';
 import { loadEraContext, loadPriorItems } from './context-loader';
 import type { ExtractedCurrentItem, ExtractedFact } from './types';
@@ -133,6 +134,7 @@ export async function composeForStory(
   recordDraftChecks(result, story.id, composed.trace);
   if (composed.v2.holdReason && DEFERRED_HOLDS.includes(composed.v2.holdReason)) {
     result.v2Deferred += 1;
+    await recordExtractOutcome(db, result, story.id, 'deferred', composed.v2.holdReason, { sources });
     await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');
     return undefined;
   }
@@ -147,6 +149,7 @@ export async function rewriteMergedForStory(
   if (!rewritten.deferred) return rewritten;
   result.dedupeMerged -= 1;
   result.v2Deferred += 1;
+  await recordExtractOutcome(db, result, story.id, 'deferred', 'merge_rewrite_deferred', { sources });
   await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');
   return 'retry';
 }

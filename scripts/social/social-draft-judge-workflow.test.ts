@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../lib/generated-content.mjs';
+import { judgeRunTitle } from './judge-target.mjs';
 
 const raw = readFileSync(join(ROOT, '.github', 'workflows', 'social-draft-judge.yml'), 'utf8');
 // Comments (the header prose) are stripped so assertions pin executable text only.
@@ -82,14 +83,74 @@ describe('social-draft-judge.yml', () => {
     expect(sign).toContain('--sign "$RUNNER_TEMP/judged2.json"');
   });
 
-  it('runs only the judge/rewrite/rescue/calibration scripts — never a posting or stamping path', () => {
+  it('runs only the resolve/judge/rewrite/rescue/calibration scripts — never a posting or stamping path', () => {
     const scripts = [...new Set((wf.match(/scripts\/social\/[A-Za-z0-9-]+\.mjs/g) ?? []))];
     expect(scripts.sort()).toEqual([
       'scripts/social/calibrate-judge.mjs',
       'scripts/social/judge-drafts.mjs',
+      'scripts/social/judge-target.mjs',
       'scripts/social/rescue-refused-draft.mjs',
       'scripts/social/rewrite-drafts.mjs',
     ]);
     expect(wf).not.toContain('"approval"');
+  });
+});
+
+// #7355: two entry points (pull_request_target, and workflow_dispatch with `pr`), one `resolve` gate.
+describe('social-draft-judge.yml entry points', () => {
+  const job = (name: string) => {
+    const start = at(`\n  ${name}:\n`);
+    const next = wf.slice(start + 1).search(/\n {2}[a-z_]+:\n/);
+    return next === -1 ? wf.slice(start) : wf.slice(start, start + 1 + next);
+  };
+  it('judge runs only on resolve ok, keyed by the resolved PR', () => {
+    const judge = job('judge');
+    expect(judge).toContain('needs: resolve');
+    expect(judge).toContain("if: needs.resolve.outputs.ok == 'true'");
+    expect(judge).toContain('group: social-draft-judge-${{ needs.resolve.outputs.pr }}');
+    expect(judge).toContain('PR: ${{ needs.resolve.outputs.pr }}');
+    expect(judge).toContain('HEAD_REF: ${{ needs.resolve.outputs.head_ref }}');
+    expect(judge).toContain('pr: ${{ needs.resolve.outputs.pr }}');
+  });
+  it('judge fails, after the machinery skip, when the fetched head is not the head resolve checked', () => {
+    const judge = job('judge');
+    expect(judge).toContain('RESOLVED_SHA: ${{ needs.resolve.outputs.head_sha }}');
+    const pin = at('if [ "$HEAD_SHA" != "$RESOLVED_SHA" ]; then');
+    expect(at('echo "count=0" >> "$GITHUB_OUTPUT"')).toBeLessThan(pin);
+    expect(pin).toBeLessThan(at('git worktree add --detach "$RUNNER_TEMP/pr"'));
+    expect(wf.slice(pin, wf.indexOf('fi', pin))).toMatch(/::error::[\s\S]*exit 1/);
+  });
+  it('no event-payload PR fields remain in judge or rescue', () => {
+    for (const name of ['judge', 'rescue']) {
+      expect(job(name)).not.toContain('github.event.pull_request');
+      expect(job(name)).not.toContain('github.head_ref');
+    }
+    expect(job('rescue')).toContain('needs: judge');
+    expect(job('rescue')).toContain('PR: ${{ needs.judge.outputs.pr }}');
+  });
+  it('resolve holds no environment and no secrets, runs on main, and passes the PR through env', () => {
+    const resolve = job('resolve');
+    expect(resolve).not.toContain('environment:');
+    expect(resolve).not.toContain('secrets.');
+    expect(resolve).toContain("if: github.ref == 'refs/heads/main' && (github.event_name == 'pull_request_target' || inputs.pr != '')");
+    expect(resolve).toContain('PR: ${{ github.event.pull_request.number || inputs.pr }}');
+    expect(resolve).toContain('TRIGGERING_ACTOR: ${{ github.triggering_actor }}');
+    expect(resolve).toContain('EVENT_NAME: ${{ github.event_name }}');
+    const runLines = resolve.split('\n').filter((l) => /^\s+run:/.test(l));
+    expect(runLines).toEqual(['        run: node scripts/social/judge-target.mjs resolve --pr "$PR" --repo "$REPO"']);
+  });
+  it('names a dispatched judge run exactly as judge-target.mjs expects (judgeRunTitle)', () => {
+    expect(wf).toContain(`run-name: \${{ inputs.pr != '' && format('${judgeRunTitle('{0}')}', inputs.pr) || inputs.calibrate_models != '' && 'social-draft-judge calibration' || github.event.pull_request.title || 'social-draft-judge' }}`);
+  });
+  it('a dispatch is either a calibration or a judge run, never both', () => {
+    expect(job('calibrate')).toContain("if: github.event_name == 'workflow_dispatch' && inputs.calibrate_models != '' && inputs.pr == ''");
+  });
+  it('the sweep workflow has no trigger other than workflow_dispatch and calls only the sweep', () => {
+    const sweep = readFileSync(join(ROOT, '.github', 'workflows', 'social-judge-sweep.yml'), 'utf8');
+    const on = sweep.slice(sweep.indexOf('\non:\n'), sweep.indexOf('\npermissions:'));
+    expect(on.split('\n').filter((l) => /^ {2}\S/.test(l))).toEqual(['  workflow_dispatch: {}']);
+    expect(sweep).toMatch(/^concurrency:\n {2}group: social-judge-sweep\n {2}cancel-in-progress: false$/m);
+    expect(sweep).toContain('node scripts/social/judge-target.mjs sweep --repo "$GITHUB_REPOSITORY" --dispatch');
+    expect(sweep).not.toContain('secrets.');
   });
 });

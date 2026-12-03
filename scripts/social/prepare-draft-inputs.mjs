@@ -3,12 +3,13 @@
 // deterministic about today's run — calendar slots, what is already drafted
 // (on main AND in open draft PRs), the never-used photo per slot, active
 // rules, the owner's recent rejection reasons, uncovered time-sensitive
-// events, verified lens counts off the seed — and writes ONE JSON file the
-// model reads instead of searching.
+// events, the live news stories a `/?item=` link can name, verified lens
+// counts off the seed — and writes ONE JSON file the model reads instead of
+// searching.
 // Run by routine-tree-daily-draft.yml's `prepare` job before the model starts;
 // safe locally (`--no-gh` skips every GitHub read).
 //
-//   node scripts/social/prepare-draft-inputs.mjs [--out .scratch/tree-inputs.json] [--no-gh] [--no-event-status] [--no-image-check] [--now <iso>]
+//   node scripts/social/prepare-draft-inputs.mjs [--out .scratch/tree-inputs.json] [--no-gh] [--no-event-status] [--no-live-news] [--no-image-check] [--now <iso>]
 //
 // Never fails the run: a section that cannot be read becomes a `warnings`
 // entry (and the model is told), because a missing input must degrade, not
@@ -27,6 +28,7 @@ import { samePicturePostedAs } from './lib/image-reuse.mjs';
 import { listOpenDraftPrs, readPrQueueItems } from './lib/draft-prs.mjs';
 import { fromRestIssue, isTrustedAuthor } from './lib/event-dispatch.mjs';
 import { readIntents } from './lib/inbox.mjs';
+import { fetchPublicLiveItems } from './lib/live-news-public.mjs';
 import { igUsablePhotos } from './lib/photo-dimensions.mjs';
 import { readJsonDir } from './lib/social-fs.mjs';
 import { isMain } from '../lib/is-main.mjs';
@@ -124,6 +126,28 @@ export async function withoutPostedRepeats(data, { skip = false, root = ROOT, fi
   return result;
 }
 
+/**
+ * Runs `live-news.mjs` under tsx (it imports .ts for the site's own read path) and parses
+ * its one JSON line — the same child-process shape as `runEventStatusCli`, so no Supabase
+ * client is ever instantiated in this process. Issue #7377.
+ */
+export function runLiveNewsCli(root = ROOT) {
+  const out = execFileSync(
+    process.execPath,
+    [path.join(root, 'node_modules', 'tsx', 'dist', 'cli.mjs'), path.join(root, 'scripts', 'social', 'live-news.mjs')],
+    { encoding: 'utf8', timeout: 120_000 },
+  );
+  const lastLine = out.trim().split('\n').filter(Boolean).pop();
+  return JSON.parse(lastLine);
+}
+
+/** The primary reader's result when it has items, else the public feed's; both empty → both reasons (#7377). */
+export function pickLiveNews(primary, fallback) {
+  if (primary?.items?.length || !fallback) return primary;
+  if (fallback.items?.length) return { items: fallback.items, reason: null };
+  return { items: [], reason: `${primary?.reason || 'the live news reader returned no stories'}; ${fallback.reason || 'the public live feed returned no stories'}` };
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   const flag = (name) => argv.includes(name);
@@ -153,6 +177,26 @@ async function main() {
     }
   }
 
+  // Absent (null) means "not read", which buildDraftInputs reports as its own reason —
+  // distinct from a read that came back empty. Never fails the run (#7377).
+  let liveNews = null;
+  if (flag('--no-live-news')) warnings.push('--no-live-news: the live news feed was NOT read — do not link a /?item= story');
+  else {
+    let failed = null;
+    try {
+      liveNews = runLiveNewsCli();
+    } catch (err) {
+      failed = String(err.message).split('\n')[0].slice(0, 120);
+      liveNews = { items: [], reason: `the live news reader could not run (${failed})` };
+    }
+    if (!liveNews?.items?.length) {
+      const primaryReason = liveNews?.reason || 'no items';
+      liveNews = pickLiveNews(liveNews, await fetchPublicLiveItems());
+      if (liveNews.items.length) console.log(`live news: ${liveNews.items.length} row(s) from the public feed (primary reader: ${primaryReason})`);
+    }
+    if (failed && !liveNews.items.length) warnings.push(`live news could not be read (${failed}) — do not link a /?item= story`);
+  }
+
   const { usable: igUsable, unreadable } = await igUsablePhotos(library, path.join(ROOT, 'apps', 'web', 'public'));
   if (unreadable.length) warnings.push(`${unreadable.length} library photo file(s) could not be read and were treated as unusable: ${unreadable.slice(0, 5).join(', ')}`);
 
@@ -160,7 +204,7 @@ async function main() {
 
   const data = {
     now, library, calendarMd: await readText('calendar.md'), lessonsMd: await readText('lessons.md'),
-    posted, queue, intents, eventStatus, warnings, igUsable, cluePairs, ...github,
+    posted, queue, intents, eventStatus, liveNews, warnings, igUsable, cluePairs, ...github,
   };
   const { inputs } = await withoutPostedRepeats(data, { skip: flag('--no-image-check') });
   await mkdir(path.dirname(out), { recursive: true });

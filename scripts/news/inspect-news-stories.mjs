@@ -23,7 +23,8 @@ export const DEFAULT_DAYS = 14;
 export const MAX_DAYS = 30;
 const PUBLISHED_ERA = 'tloas';
 
-const STORY_COLS = 'id,first_seen_at,canonical_title,extracted_at,v2_attempts,v2_last_attempt_at,source_count,verification_status';
+const BASE_STORY_COLS = 'id,first_seen_at,canonical_title,extracted_at,v2_attempts,v2_last_attempt_at,source_count,verification_status';
+const STORY_COLS = `${BASE_STORY_COLS},extract_outcome,extract_detail,merged_into_item,extract_sources,extract_hosts,extract_at`;
 const SOURCE_COLS = 'id,story_id,raw_item_id,outlet_name,url,tier,created_at';
 const RAW_COLS = 'id,title,published_at,similarity_key';
 const ITEM_COLS = 'id,story_id,era_id,headline,created_at,observed_on,redline_ok,quality_hold_reason,retracted_at,promoted_to,merged_into,expires_at,media_kind,image_url,embed';
@@ -109,8 +110,8 @@ export function shapeItem(row, now) {
 }
 
 /**
- * The schema records no hold reason for a story: `below_tier_floor` and same-event holds are only logged
- * (run-extract-stage.ts). So the outcome is derived from extracted_at plus the story's current_item rows.
+ * Derived from extracted_at plus the story's current_item rows. The worker's own decision and reason code
+ * (#7346) are reported beside it as extractOutcome / extractDetail; stories extracted before that are null.
  */
 export function storyOutcome(story, items) {
   if (items.some((i) => i.state === 'published')) return 'published';
@@ -128,6 +129,12 @@ export function shapeStory(story, sources, rawById, items) {
     extractedAt: story.extracted_at ?? null,
     v2Attempts: story.v2_attempts ?? null,
     v2LastAttemptAt: story.v2_last_attempt_at ?? null,
+    extractOutcome: story.extract_outcome ?? null,
+    extractDetail: story.extract_detail ?? null,
+    mergedIntoItem: story.merged_into_item ?? null,
+    extractSources: story.extract_sources ?? null,
+    extractHosts: story.extract_hosts ?? null,
+    extractAt: story.extract_at ?? null,
     sourceCount: story.source_count,
     verificationStatus: story.verification_status,
     itemIds: items.map((i) => i.id),
@@ -169,10 +176,19 @@ async function loadChunked(db, table, columns, column, ids, label) {
   return rows;
 }
 
+/** The #7346 outcome columns, until their migration has applied, fall back to the old column list (like loadPendingStories). */
+async function loadStories(db, since) {
+  const page = (cols) => (from, to) => db.from('news_story').select(cols).gte('first_seen_at', since)
+    .order('first_seen_at', { ascending: true }).order('id', { ascending: true }).range(from, to);
+  const { error } = await page(STORY_COLS)(0, 0);
+  if (error?.code !== '42703' && error?.code !== 'PGRST204') return fetchAllPages(page(STORY_COLS), 'news_story');
+  console.warn('news-stories: the extract outcome columns are not there yet (#7346 migration pending); loading without them');
+  return fetchAllPages(page(BASE_STORY_COLS), 'news_story');
+}
+
 export async function collect(db, now, days) {
   const since = new Date(now.getTime() - days * 86_400_000).toISOString();
-  const storyRows = await fetchAllPages((from, to) => db.from('news_story').select(STORY_COLS).gte('first_seen_at', since)
-    .order('first_seen_at', { ascending: true }).order('id', { ascending: true }).range(from, to), 'news_story');
+  const storyRows = await loadStories(db, since);
   const itemRows = await fetchAllPages((from, to) => db.from('current_item').select(ITEM_COLS).gte('created_at', since)
     .order('created_at', { ascending: true }).order('id', { ascending: true }).range(from, to), 'current_item');
   const sourceRows = await loadChunked(db, 'news_story_source', SOURCE_COLS, 'story_id', storyRows.map((s) => s.id), 'news_story_source');

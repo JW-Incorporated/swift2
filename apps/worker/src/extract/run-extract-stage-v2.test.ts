@@ -64,6 +64,10 @@ vi.mock('./write-knowledge', async (importOriginal) => ({
   projectKnowledgeDoc: async () => undefined,
   mergeNewFactsIntoOriginal: mocks.mergeNewFactsIntoOriginal,
 }));
+vi.mock('./extract-outcome', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./extract-outcome')>()),
+  recordExtractOutcome: async () => undefined,
+}));
 
 import { runExtractStage } from './run-extract-stage';
 
@@ -453,6 +457,19 @@ describe('runExtractStage two-pass writer', () => {
     expect(result.v2Deferred).toBe(1);
     expect(result.dedupeMerged).toBe(0);
     expect(mocks.storyMarks.count).toBe(0);
+  });
+
+  it('counts a merge into a held target, and a release only when it ends visible', async () => {
+    mocks.evaluateSameEventGate.mockResolvedValue({ action: 'merge', candidateId: 'orig-1' });
+    mocks.mergeNewFactsIntoOriginal.mockResolvedValue({ redlineOk: false, holdReason: 'not_notable:judge', targetWasHeld: true });
+    const kept = (await run()).result;
+    expect([kept.dedupeMerged, kept.mergedIntoHeld, kept.mergeReleased]).toEqual([1, 1, 0]);
+    mocks.mergeNewFactsIntoOriginal.mockResolvedValue({ redlineOk: true, targetWasHeld: true, released: true });
+    const released = (await run()).result;
+    expect([released.mergedIntoHeld, released.mergeReleased]).toEqual([1, 1]);
+    mocks.mergeNewFactsIntoOriginal.mockResolvedValue({ redlineOk: true });
+    const visible = (await run()).result;
+    expect([visible.mergedIntoHeld, visible.mergeReleased]).toEqual([0, 0]);
   });
 
 });

@@ -14,6 +14,7 @@ import {
   type ExistingStory,
 } from '@swift2/shared/news';
 import { formatClusterSummary, formatNewStoryLine, hostOf } from './cluster-log';
+import { applyClusterV2, emptyClusterV2Stats, type ClusterV2Stats } from './cluster-v2-shadow';
 import { classifyByKeywords, type ClassifyResult } from '../classify/rule-based';
 import { classifyWithLLM } from '../classify/openai-client';
 import { UsageStore, supabaseUsageDb } from '../classify/usage-store';
@@ -44,6 +45,7 @@ export interface CycleResult {
   storiesClassified: number;
   storiesVerified: number;
   extract: ExtractStageResult;
+  cluster: ClusterV2Stats;
   errors: string[];
   warnings: string[];
 }
@@ -71,6 +73,8 @@ export async function runCycle(
       abandonedTheories: 0,
       countdownsResolved: 0,
       dedupeMerged: 0,
+      mergedIntoHeld: 0,
+      mergeReleased: 0,
       dedupeDiscarded: 0,
       dedupeHeld: 0,
       attachedToVideo: 0,
@@ -98,8 +102,10 @@ export async function runCycle(
       heldPassReasons: {},
       draftCheckTrips: {},
       draftFallbacksToOriginal: 0,
+      outcomeRecordFailed: 0,
       errors: [],
     },
+    cluster: emptyClusterV2Stats(),
     errors,
     warnings: [],
   };
@@ -154,7 +160,7 @@ export async function runCycle(
           snippet: r.snippet ?? '',
           imageUrl: r.image_url ?? undefined,
         }));
-      const { assignments, newStoryCount } = clusterBatch(
+      const current = clusterBatch(
         clusterable,
         existingStories,
         similarity,
@@ -167,6 +173,13 @@ export async function runCycle(
           },
         },
       );
+      const { assignments, newStoryCount } = applyClusterV2({
+        rawMode: process.env.NEWS_CLUSTER_V2,
+        windowHours: CLUSTER_WINDOW_HOURS,
+        rows: recentLinked ?? [],
+        current,
+        stats: result.cluster,
+      });
       console.log(formatClusterSummary(assignments));
 
       // Create the new stories this batch formed, keyed by newStoryIndex.

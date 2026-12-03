@@ -17,6 +17,20 @@ const VIDEO_FILE_RE = /^\/social\/library\/video\/[A-Za-z0-9][A-Za-z0-9_-]*\.mp4
 const POSTER_FILE_RE = /^\/social\/library\/video\/[A-Za-z0-9][A-Za-z0-9_-]*\.jpg$/;
 
 /**
+ * True when the item's one media entry is a library video. The poster and the
+ * stamp decide on `media`, which the approval's content hash signs, and never
+ * on `mediaKind`, which it does not.
+ */
+export const isVideoItem = (item) =>
+  Array.isArray(item?.media) && item.media.length === 1 && typeof item.media[0] === 'string' && VIDEO_FILE_RE.test(item.media[0]);
+
+/** A video item's poster still, derived from its signed media path (`<id>.mp4` -> `<id>.jpg`); null for any other item. */
+export const posterOf = (item) => (isVideoItem(item) ? `${item.media[0].slice(0, -'.mp4'.length)}.jpg` : null);
+
+/** A video item as the photo post it falls back to: same caption and alt text, the poster as its one image. */
+export const asPosterItem = (item) => ({ ...item, media: [posterOf(item)] });
+
+/**
  * Findings against one queue item's video fields; `[]` when well-formed.
  * A non-video item may not point into the video library at all: its files
  * ship only through a `video` item, which carries the id the gates bind to.

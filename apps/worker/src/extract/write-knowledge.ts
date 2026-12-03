@@ -9,7 +9,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { screenTopic } from '@swift2/shared/redline';
 import { SOURCE_TIERS, type SourceTier } from '@swift2/shared/news';
 import type { CurrentItemCategory, CurrentItemEmbed, CurrentItemStatus, TheoryConfidence } from '@swift2/shared';
-import { frontDoorLink, theoriesBoardLink, evaluateCurrentItemQuality, outletLabel, withChipTags, type QualityHoldReason } from '@swift2/shared';
+import {
+  frontDoorLink, theoriesBoardLink, evaluateCurrentItemQuality, isQualityHoldReason, outletLabel, withChipTags, type QualityHoldReason,
+} from '@swift2/shared';
 import { insertEvent } from '@swift2/core';
 import type { ExtractedCurrentItem, ExtractedFact, ExtractedFanSignal, ExtractedTheory } from './types';
 import {
@@ -314,13 +316,24 @@ export interface MergeIntoOriginalInput {
  * that column exists on the duplicate's row, pointing back at this one (see
  * `markDuplicateMerged` below). Factual enrichment is allowed after a
  * retraction, but visibility fields are guarded so no later merge can
- * re-show the row. */
+ * re-show the row. A merge may only clear a hold this quality gate could
+ * have set, or a writing-judge hold when the merge writes a rewrite the judge
+ * passed: an original held for any other reason (significance, cap, retire,
+ * unknown or none) keeps its visibility and reason. */
 export async function mergeNewFactsIntoOriginal(
   db: SupabaseClient,
   originalId: string,
   original: { summary: string; detail: string; headline: string; sources: readonly ClusterSource[]; imageUrl?: string | null },
   input: MergeIntoOriginalInput,
-): Promise<{ redlineOk: boolean; holdReason?: QualityHoldReason }> {
+): Promise<{ redlineOk: boolean; holdReason?: string; targetWasHeld?: true; released?: true }> {
+  const { data: current, error: readError } = await db.from('current_item')
+    .select('redline_ok, quality_hold_reason, retracted_at')
+    .eq('id', originalId)
+    .maybeSingle();
+  if (readError) throw new Error(`mergeNewFactsIntoOriginal read failed: ${readError.message}`);
+  const state = current as { redline_ok?: boolean; quality_hold_reason?: string | null; retracted_at?: string | null } | null;
+  const existingHold = state?.quality_hold_reason ?? null;
+  const targetWasHeld = state?.redline_ok === false;
   const sources = unionSources(original.sources, input.duplicateSources);
   const imageUrl = original.imageUrl ?? (input.duplicateImageUrl || null);
 
@@ -356,6 +369,8 @@ export async function mergeNewFactsIntoOriginal(
   const useRewrite = !hasRewrite || rewriteQuality.ok;
   const summary = useRewrite ? rewriteSummary : original.summary;
   const detail = useRewrite ? rewriteDetail : original.detail;
+  const judgedRewriteWritten = hasRewrite && useRewrite && typeof input.writingScore === 'number';
+  const keepHold = targetWasHeld && !mergeMayClearHold(existingHold, judgedRewriteWritten);
 
   // When falling back to the original's text, it still needs its own
   // fresh verdict (the image/sources just changed even though the text
@@ -391,11 +406,33 @@ export async function mergeNewFactsIntoOriginal(
   const { error: factsError } = await db.from('current_item').update(facts)
     .eq('id', originalId);
   if (factsError) throw new Error(`mergeNewFactsIntoOriginal facts update failed: ${factsError.message}`);
+  if (keepHold) {
+    console.log(`news-worker: dedupe: merge_kept_hold item=${originalId} hold=${existingHold ?? 'none'}`);
+    return { redlineOk: false, ...(existingHold ? { holdReason: existingHold } : {}), targetWasHeld: true };
+  }
   const { error: visibilityError } = await db.from('current_item').update(visibility)
     .eq('id', originalId)
     .is('retracted_at', null);
   if (visibilityError) throw new Error(`mergeNewFactsIntoOriginal visibility update failed: ${visibilityError.message}`);
-  return { redlineOk: quality.ok, ...(quality.ok ? {} : { holdReason: quality.reason }) };
+  const released = targetWasHeld && quality.ok && !state?.retracted_at;
+  if (released && isWritingJudgeHold(existingHold)) {
+    console.log(`news-worker: dedupe: merge_released item=${originalId} from=${existingHold}`);
+  }
+  return {
+    redlineOk: quality.ok,
+    ...(quality.ok ? {} : { holdReason: quality.reason }),
+    ...(targetWasHeld ? { targetWasHeld: true as const } : {}),
+    ...(released ? { released: true as const } : {}),
+  };
+}
+
+function isWritingJudgeHold(reason: string | null): boolean {
+  return reason?.startsWith('writing_quality:') ?? false;
+}
+
+/** Whether a merge may let the post-merge quality gate decide a held original's visibility: a quality-gate hold always, a writing-judge hold only when the merge writes a rewrite the judge passed. */
+export function mergeMayClearHold(reason: string | null, judgedRewriteWritten: boolean): boolean {
+  return isQualityHoldReason(reason) || (judgedRewriteWritten && isWritingJudgeHold(reason));
 }
 
 /** Content fix 7 (§A/§C): hides a duplicate current_item behind the

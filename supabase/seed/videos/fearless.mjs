@@ -205,6 +205,7 @@ export default {
       media: [],
       watchUrl: 'https://www.amazon.com/Taylor-Swift-Journey-Fearless-Blu-ray/dp/B005KQVD8W',
       platform: 'Amazon (Blu-ray/DVD)',
+      posterVideoId: 'QQVHNOxYv5E',
       sources: [
         wiki('Journey_to_Fearless', 'Journey to Fearless'),
         press(

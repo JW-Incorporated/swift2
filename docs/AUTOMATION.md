@@ -60,7 +60,10 @@ half, and the other desk callers, to scheduled Actions as well.
 
 **Kill switch:** [`agents/README.md` § The kill switch](agents/README.md#the-kill-switch--pausing-the-org-gap-analysis-g10).
 Instant per-tier stops: repo variable `SOCIAL_FREEZE` halts all posting;
-`CONTENT_AUTOMERGE_FREEZE` halts all content auto-merge.
+`CONTENT_AUTOMERGE_FREEZE` halts all content auto-merge. `SOCIAL_VIDEO_ENABLED`
+is narrower: unless it is exactly `true`, the poster sends a video item's
+poster still as a photo instead of the video
+([`social/pipeline.md`](social/pipeline.md), #7318).
 
 > **Account note.** The live fleet runs on Joey's account (verified
 > 2026-08-27), and Joey's 2026-08-31 decision (D1=B) confirms that as the
@@ -71,7 +74,7 @@ Instant per-tier stops: repo variable `SOCIAL_FREEZE` halts all posting;
 
 ---
 
-## Tier 1 — GitHub Actions (30 automatic + 12 manual)
+## Tier 1 — GitHub Actions (33 automatic + 12 manual)
 
 Cadences are UTC. "LLM" = does this workflow itself call a model. Minute
 offsets are deliberately non-`:00`/`:30` — see `watchdog.yml`'s header on this
@@ -104,7 +107,7 @@ Logic in `scripts/marjorie/routine-failure-triage.mjs`. Skipped, no issue: a can
 
 | Workflow | Trigger | LLM | Mutates | Docs |
 |---|---|---|---|---|
-| [`watchdog.yml`](../.github/workflows/watchdog.yml) | daily 14:35 + **hourly :05** | no | opens/closes `watchdog-alert` issues, emails founders; its daily chat-alarm sweep also closes stale `bot-chat-alarm` issues (`chat-alarm.mjs sweep`) | header (very thorough) |
+| [`watchdog.yml`](../.github/workflows/watchdog.yml) | daily 14:35 + **hourly :05** | no | opens/closes `watchdog-alert` issues, emails founders; its daily chat-alarm sweep also closes stale `bot-chat-alarm` issues (`chat-alarm.mjs sweep`); hourly step also keeps the single `Pipeline health is red` alert in step with the cached verdict (`scripts/ops/pipeline-health-alert.mjs`) | header (very thorough); `docs/ops/status-page.md` |
 | [`e2e.yml`](../.github/workflows/e2e.yml) | daily 13:05 + dispatch | no | nothing (Playwright against live prod) | header |
 | [`a11y.yml`](../.github/workflows/a11y.yml) | daily 16:10 | no | nothing (axe/pa11y artifacts, non-blocking) | [`agents/laura.md`](agents/laura.md) |
 | [`unowned-sweep.yml`](../.github/workflows/unowned-sweep.yml) | issue events + daily 15:20 | no | applies `needs-triage`, refreshes one ledger issue | [`ops/unowned-queues.md`](ops/unowned-queues.md) |
@@ -143,12 +146,15 @@ displace one of those, not add a third.
 These three are the clearest illustration of the two-tier model: each is the
 deterministic detector for a desk that supplies the judgment.
 
-### Social (2 automatic + 3 manual)
+### Social (5 automatic + 3 manual)
 
 | Workflow | Trigger | LLM | Mutates | Docs |
 |---|---|---|---|---|
 | [`social-poster.yml`](../.github/workflows/social-poster.yml) | **every 30 min** | no | **posts live to X, Instagram, Facebook**; commits queue state | header (the `social-ledger` dedupe design) + [`agents/growth.md`](agents/growth.md) |
+| [`social-draft-judge.yml`](../.github/workflows/social-draft-judge.yml) | a `tree/draft/*` PR touching `social/queue/` (`pull_request_target`), or a dispatch on main with `pr` | yes (judge + one rewrite) | commits signed `critique.judge` records to the draft branch, comments scores, dispatches `social-tree-approve.yml` on a clean pass | header + [`social/pipeline.md`](social/pipeline.md) § How the independent judge starts; both entry points pass the `resolve` job (`scripts/social/judge-target.mjs`) |
+| [`social-judge-sweep.yml`](../.github/workflows/social-judge-sweep.yml) | **every 15 min** (clock-dispatched) | no | dispatches `social-draft-judge.yml` with `pr` for open drafts nobody judged, at most 3 per sweep; first adds the `social-draft` label to any Tree draft with queue files that lacks it (#7394) | header; exists because GitHub stopped starting `pull_request_target` runs here (#7355) |
 | [`growth-snapshot.yml`](../.github/workflows/growth-snapshot.yml) | daily 11:05 | no | commits `social/metrics/*.json` for the brief's Growth bullet | header |
+| [`social-video-render.yml`](../.github/workflows/social-video-render.yml) | Sun 09:14, or manual with item ids | no | opens one PR (branch `social/video-render`, not auto-merged) adding library videos, their poster stills (Git LFS) and `social/library/videos.json` entries; **posts nothing** | header + [`social/pipeline.md`](social/pipeline.md) § Video; main only, ids reach the script through `env:` and a strict pattern; retire when video posting is switched off for good |
 | [`social-audit.yml`](../.github/workflows/social-audit.yml) | **MANUAL** | no | opens/refreshes one "IG media audit" issue (recommends, cannot delete) | header |
 | [`social-delete-media.yml`](../.github/workflows/social-delete-media.yml) | **MANUAL** | no | **deletes live IG/FB posts** | header — ⚠️ agents are forbidden to run this |
 | [`remove-x-site-screens.yml`](../.github/workflows/remove-x-site-screens.yml) | **MANUAL** | no | deletes two specific X posts | header — one-time cleanup, see [REC-5](automation/review-2026-08-31.md#rec-5) |
@@ -384,7 +390,7 @@ runs in CI as `npm run check:routines` to enforce their routine invariants.
 | Rumor Desk | 14:47 on **odd days of the month** (`47 14 */2 * *`) | Opus 4.8 | *none* | [`rumor-desk.md`](agents/runner-prompts/rumor-desk.md) |
 | Cross-Link builder | Mon+Thu 09:51 | Sonnet 5 | *none* | [`cross-link-builder.md`](agents/runner-prompts/cross-link-builder.md) |
 | Stylist | Sun 16:33 | Sonnet 5 | *none* | [`stylist.md`](agents/runner-prompts/stylist.md) |
-| News Triage | daily 15:40 | Opus 4.8 (T-3 trial: Sonnet 5, pending account access — `docs/agents/runners.md` § News Triage) | *none* | [`news-triage.md`](agents/runner-prompts/news-triage.md) |
+| News Triage | daily 15:40, dispatched by the home clock (`scripts/ops/clock-table.json`, no cron) | Opus 4.8 (T-3 trial: Sonnet 5, pending account access — `docs/agents/runners.md` § News Triage) | *none* | [`news-triage.md`](agents/runner-prompts/news-triage.md) |
 | Lex depth | **disabled** (warm spare) | Opus 4.8 | *none* | [`lex-depth.md`](agents/runner-prompts/lex-depth.md) |
 | Community Answerer — engagement drafts (P1-4, `routine-community-answerer.yml`) | daily 14:46 (after `community-scan.yml`, P1-2) | Sonnet 5 (§8-Q4) | [`community-answerer.md`](agents/community-answerer.md) | [`community-answerer.md`](agents/runner-prompts/community-answerer.md) |
 | Awareness reply drafter — image replies (`community-draft-replies.yml`, P1-10; no longer an agentic routine) | every 3 hours, 22 min after each awareness scan (minute 41); `scripts/community/draft-replies.mjs` makes one single-shot call per lead (<=6 a run) through the subscription wrapper at P3 (limit-gate pause), thread text transient and never stored | Sonnet 5.5 | [`community-answerer.md`](agents/community-answerer.md) (hard rails) | [`awareness-answerer.md`](agents/runner-prompts/awareness-answerer.md) |
@@ -424,7 +430,7 @@ designed every-other-day cadence. See
 | Marjorie — 8 PM Evening Delta | daily 03:00 (comment-only since 2026-08-23) | Fable 5 | [`agents/marjorie.md`](agents/marjorie.md) § Delivery |
 | Marjorie — weekly growth review | Sun 20:13 | Fable 5 (`claude-fable-5`, as Austin's routine) | [`agents/marjorie.md`](agents/marjorie.md) § Amendment 2026-09-30 |
 | Tree — weekly social plan | Mon 10:00 | **Opus 5** | [`agents/tree.md`](agents/tree.md) |
-| Growth — daily draft | daily 11:00 | Opus 4.8 | [`agents/growth.md`](agents/growth.md) |
+| Growth — daily draft | daily 11:00, dispatched by the home clock (`scripts/ops/clock-table.json`, no cron, #7359) | Opus 4.8 | [`agents/growth.md`](agents/growth.md) |
 
 ### One-off / not part of the standing fleet
 

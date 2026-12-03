@@ -8,7 +8,7 @@
 # `apps/web/public/social/**` items — never merges (auto-merge-content.yml
 # lands it on green). Needs `contents: write` + `pull-requests: write` for
 # the PR, `issues: write` for the "social calendar has run dry" coordination
-# issue and the founders-brief listening-scan comment, checked out with
+# issue and the status-page listening-scan comment, checked out with
 # SOCIAL_POSTER_PAT (main is branch-protected; the built-in GITHUB_TOKEN
 # cannot trigger this repo's required `build` check on its own PRs — same
 # reason growth-snapshot.yml / appearance-discovery.yml use the PAT).
@@ -22,11 +22,17 @@
 # recent rejections, uncovered events) into .scratch/tree-inputs.json, handed
 # to the agent as an artifact. `receipt` turns a failed/capped run into a run
 # summary plus one deduped desk:tree issue instead of a silent red run.
+#
+# Dispatch-only (#7359): started once a day by the home clock
+# (scripts/ops/clock-table.json: minGapMinutes 780, notBeforeUtc 11:00; run from
+# bot-chat-poll.yml's 5-minute poll and watchdog.yml's backup) at the first tick
+# at or after 11:00 UTC, because GitHub's own cron started it 8-22 hours late.
+# Clock-started run 47049953071 (2026-12-03 06:25 UTC) was green end to end, so
+# the cron was removed. The clock dispatches on GITHUB_TOKEN, so the actor is
+# github-actions[bot] and allowed_bots must name it.
 name: routine-tree-daily-draft
 
 on:
-  schedule:
-    - cron: "0 11 * * *" # same cadence as the claude.ai trigger (UTC)
   workflow_dispatch:
 
 permissions:
@@ -91,6 +97,7 @@ jobs:
       timeout_minutes: 30
       max_turns: 75 # default 40 was hit by 2 turns (kanban t_68b1a827, 2026-09-07); raised 50 -> 75 on 2026-10-21 — draft days take 50-59 turns (docs/decisions.md 2026-10-21)
       checkout_token_secret: SOCIAL_POSTER_PAT
+      allowed_bots: github-actions
       # #5520: the agent's step-7 `gh workflow run social-tree-approve.yml` 403'd
       # ("Resource not accessible by integration") because claude-code-action mints
       # its own claude[bot] installation token for the agent's `gh`, and that token

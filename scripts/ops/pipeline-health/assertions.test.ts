@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error — plain .mjs module, no type declarations
-import { a1, h1, n1, n2, n3, n3l, p1, runAssertions, s1, s2, s3, s4, v1 } from './assertions.mjs';
+import { a1, a1h, h1, n1, n2, n3, n3l, p1, runAssertions, s1, s2, s3, s4, v1 } from './assertions.mjs';
 
 const NOW = Date.parse('2026-12-02T12:00:00Z');
 const H = 3_600_000;
@@ -246,7 +246,44 @@ describe('H1 stale verdict', () => {
 describe('runAssertions', () => {
   it('returns unknown for every check when every input is missing, and never throws', () => {
     const out = runAssertions({}, NOW);
-    expect(out.map((r: { id: string }) => r.id)).toEqual(['N1', 'N2', 'N3', 'N3L', 'S1', 'S2', 'S3', 'S4', 'V1', 'P1', 'A1']);
-    expect(out.every((r: { level: string }) => r.level === 'unknown')).toBe(true);
+    expect(out.map((r: { id: string }) => r.id)).toEqual(['N1', 'N2', 'N3', 'N3L', 'N4', 'N5', 'N6', 'S1', 'S2', 'S3', 'S4', 'V1', 'P1', 'W1', 'A1', 'A1H']);
+    expect(out.filter((r: { id: string }) => r.id !== 'A1H').every((r: { level: string }) => r.level === 'unknown')).toBe(true);
+    expect(out.find((r: { id: string }) => r.id === 'A1H').level).toBe('info');
+  });
+});
+
+describe('A1 alerts that wait on the owner', () => {
+  const issue = (number: number, msAgo: number, title = 'Watchdog: x') => ({ number, createdAt: iso(msAgo), title });
+  const ha = [
+    { number: 150, text: '## #150 Replace the token\n**Why:** merch sync (#6660, watchdog #6624).' },
+    { number: 144, text: '## #144 Export\nreminder watchdog #6215 is open' },
+  ];
+  it('does not count an alert an open human action references, and lists it in the info line', () => {
+    const issues = [issue(6624, 200 * H), issue(6215, 300 * H)];
+    expect(level(a1(issues, NOW, ha))).toBe('green');
+    expect(a1(issues, NOW, ha).line).toContain('beyond those waiting on the owner');
+    expect(a1h(issues, ha)).toMatchObject({ id: 'A1H', level: 'info', line: 'Alerts: 2 alerts wait on the owner: HA #144, HA #150' });
+    expect(a1h([issue(6624, 200 * H)], ha).line).toBe('Alerts: 1 alert waits on the owner: HA #150');
+  });
+  it('still turns red for an unreferenced old alert and matches whole numbers only', () => {
+    const issues = [issue(6624, 200 * H), issue(662, 200 * H)];
+    expect(level(a1(issues, NOW, ha))).toBe('red');
+    expect(a1(issues, NOW, ha).line).toContain('#662');
+    expect(a1(issues, NOW, ha).line).not.toContain('#6624');
+    expect(a1h([issue(66, 1 * H)], ha).line).toBe('Alerts: no open alert waits on the owner');
+  });
+  it('ignores the health alert itself, whatever its age', () => {
+    const own = issue(7000, 400 * H, 'Pipeline health is red');
+    expect(level(a1([own], NOW, ha))).toBe('green');
+    expect(a1([own], NOW, ha).line).toBe('Alerts: no open watchdog alerts');
+    expect(a1h([own], ha).line).toBe('Alerts: no open alert waits on the owner');
+  });
+  it('behaves as before when HUMAN-ACTIONS.md could not be read', () => {
+    const issues = [issue(6624, 200 * H)];
+    for (const unreadable of [null, undefined]) {
+      expect(level(a1(issues, NOW, unreadable))).toBe('red');
+      expect(a1h(issues, unreadable).line).toBe('Alerts: HUMAN-ACTIONS.md could not be read, so every open alert is counted');
+      expect(a1h(issues, unreadable).level).toBe('info');
+    }
   });
 });

@@ -6,7 +6,9 @@ import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { entriesWithVerify } from '../../human-actions/auto-close.mjs';
 import { SLUG_TO_ERA_ID } from '../../lib/longlive-sync-shared.mjs';
+import { HUMAN_ACTIONS_PATH } from '../../marjorie/human-actions.mjs';
 import { CURRENT_ERA_ID, SITE_ORIGIN } from '../../watchdog/feed-quality-check.mjs';
 import * as T from './thresholds.mjs';
 
@@ -85,6 +87,77 @@ export function unionSocial(ledgerFiles, mainFiles) {
 }
 
 const jsonOf = async (gh, args) => JSON.parse((await gh(args)).stdout || '[]');
+const runsOf = (out) => {
+  if (!Array.isArray(out?.workflow_runs)) throw new Error('runs response has no workflow_runs');
+  return out.workflow_runs;
+};
+const fileOf = (p) => String(p ?? '').split('@')[0].split('/').pop();
+
+/**
+ * Startup failures in the last W1_WINDOW_H hours (any event, any branch), grouped per workflow and
+ * per event, with each failing event's own newest run that did start. One call per page, plus one per
+ * failing event of each affected workflow. Paging stops at W1_MAX_PAGES (`capped`); start lookups stop
+ * at W1_MAX_LOOKUPS workflows (`lookupsCapped`). A lookup that fails or is skipped sets `startUnknown`
+ * for that workflow only.
+ */
+async function newestStart(gh, repo, id, event) {
+  const recent = runsOf(await jsonOf(gh, ['api', `repos/${repo}/actions/workflows/${id}/runs?event=${encodeURIComponent(event)}&per_page=${T.W1_RECENT_RUNS}`]));
+  return recent.find((r) => r?.conclusion !== 'startup_failure')?.created_at ?? null;
+}
+
+const widen = (span, at) => {
+  if (Date.parse(at) < Date.parse(span.firstAt)) span.firstAt = at;
+  if (Date.parse(at) > Date.parse(span.lastAt)) span.lastAt = at;
+};
+
+export async function startupFailures(gh, repo, now) {
+  const since = new Date(now - T.W1_WINDOW_H * 3_600_000).toISOString().replace(/\.\d+Z$/, 'Z');
+  const runs = [];
+  let capped = false;
+  for (let page = 1; page <= T.W1_MAX_PAGES; page += 1) {
+    const rows = runsOf(await jsonOf(gh, ['api', `repos/${repo}/actions/runs?status=startup_failure&created=%3E%3D${since}&per_page=${T.W1_PAGE_SIZE}&page=${page}`]));
+    runs.push(...rows.filter((r) => r?.conclusion === 'startup_failure'));
+    if (rows.length < T.W1_PAGE_SIZE) break;
+    if (page === T.W1_MAX_PAGES) capped = true;
+  }
+  const byId = new Map();
+  for (const r of runs) {
+    const w = byId.get(r.workflow_id) ?? { id: r.workflow_id, file: fileOf(r.path), failures: 0, events: new Map(), firstAt: r.created_at, lastAt: r.created_at };
+    const event = String(r.event);
+    const e = w.events.get(event) ?? { event, failures: 0, firstAt: r.created_at, lastAt: r.created_at, lastStartedAt: null };
+    w.failures += 1;
+    e.failures += 1;
+    widen(w, r.created_at);
+    widen(e, r.created_at);
+    w.events.set(event, e);
+    byId.set(r.workflow_id, w);
+  }
+  const workflows = [];
+  const ordered = [...byId.values()].sort((a, b) => b.failures - a.failures);
+  for (const [i, w] of ordered.entries()) {
+    const events = [...w.events.values()].sort((a, b) => a.event.localeCompare(b.event));
+    let startUnknown = i >= T.W1_MAX_LOOKUPS;
+    if (!startUnknown) {
+      try {
+        for (const e of events) e.lastStartedAt = await newestStart(gh, repo, w.id, e.event);
+      } catch {
+        startUnknown = true;
+        for (const e of events) e.lastStartedAt = null;
+      }
+    }
+    workflows.push({ id: w.id, file: w.file, failures: w.failures, firstAt: w.firstAt, lastAt: w.lastAt, events, startUnknown });
+  }
+  return { capped, lookupsCapped: ordered.length > T.W1_MAX_LOOKUPS, total: runs.length, workflows };
+}
+
+/** The news worker's rolling cycle-stats file from the news-digest branch. A 404, missing content or bad JSON throws. */
+export async function newsCycleStats(gh, repo) {
+  const out = JSON.parse((await gh(['api', `repos/${repo}/contents/${T.N4_STATS_PATH}?ref=${T.N4_STATS_BRANCH}`])).stdout || '{}');
+  if (typeof out?.content !== 'string' || !out.content) throw new Error('stats file has no content');
+  const doc = JSON.parse(Buffer.from(out.content, 'base64').toString('utf8'));
+  if (!Array.isArray(doc?.cycles)) throw new Error('stats file has no cycles');
+  return { cycles: doc.cycles };
+}
 
 export function makeCollectors({ fetchImpl = fetch, gh, env = process.env, root, repo }) {
   return {
@@ -125,7 +198,11 @@ export function makeCollectors({ fetchImpl = fetch, gh, env = process.env, root,
       .then((rows) => rows.filter((r) => String(r.headRefName).startsWith('vault/'))),
     openPrs: async () => (await jsonOf(gh, ['pr', 'list', '--repo', repo, '--state', 'open', '--limit', '200', '--json', 'number,isDraft,labels,autoMergeRequest']))
       .map((p) => ({ number: p.number, isDraft: p.isDraft, labels: (p.labels ?? []).map((l) => l.name), autoMergeRequest: p.autoMergeRequest })),
-    alerts: async () => jsonOf(gh, ['issue', 'list', '--repo', repo, '--state', 'open', '--label', T.A1_LABEL, '--limit', '100', '--json', 'number,createdAt']),
+    workflowRuns: async () => startupFailures(gh, repo, Date.now()),
+    newsCycles: async () => newsCycleStats(gh, repo),
+    alerts: async () => jsonOf(gh, ['issue', 'list', '--repo', repo, '--state', 'open', '--label', T.A1_LABEL, '--limit', '100', '--json', 'number,createdAt,title']),
+    humanActions: async () => entriesWithVerify(readFileSync(path.join(root, HUMAN_ACTIONS_PATH), 'utf8'))
+      .map((e) => ({ number: e.number, text: [e.title, ...e.block].join('\n') })),
   };
 }
 

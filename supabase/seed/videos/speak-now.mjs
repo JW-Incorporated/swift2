@@ -173,6 +173,7 @@ export default {
       media: [],
       watchUrl: 'https://www.amazon.com/Speak-Now-World-Tour-Live/dp/B005OLF6BI',
       platform: 'Amazon (DVD)',
+      posterVideoId: 'KFoOCZeKgzQ',
       sources: [
         wiki('Speak_Now_World_Tour', 'Speak Now World Tour', 'the live album/film is documented in the tour article'),
         press(

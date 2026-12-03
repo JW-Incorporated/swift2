@@ -56,7 +56,9 @@ export function validateVideoEntry(entry) {
   }
   if (id && entry.posterPath !== posterPathFor(id)) findings.push(`posterPath must be ${posterPathFor(id)}`);
   const sizes = VIDEO_BOUNDS.sizes.map(([w, h]) => `${w}x${h}`);
-  if (!sizes.includes(`${entry.width}x${entry.height}`)) {
+  if (!isPosInt(entry.width) || !isPosInt(entry.height)) {
+    findings.push(`width x height must be ${sizes.join(' or ')}, as numbers (got ${JSON.stringify(entry.width ?? null)} x ${JSON.stringify(entry.height ?? null)})`);
+  } else if (!sizes.includes(`${entry.width}x${entry.height}`)) {
     findings.push(`width x height is ${entry.width}x${entry.height}, must be ${sizes.join(' or ')}`);
   }
   if (typeof entry.durationSec !== 'number' || !(entry.durationSec >= VIDEO_BOUNDS.minDurationSec && entry.durationSec <= VIDEO_BOUNDS.maxDurationSec)) {

@@ -61,7 +61,7 @@ export function MerchCard({ item }: { item: MerchItem }) {
   const shopLink = renderer.forMerchItem(item);
   const shopContext = `${item.brand} ${item.item}${soldOut ? ' (sold out)' : ''}${showsMatch && !exactPiece ? ' (similar style, not the exact piece)' : ''}`;
   const shopAriaLabel = `Shop ${shopContext}`;
-  const alternateLink = item.altListing
+  const alternateLink = item.altListing && !soldOut
     ? item.category === 'official-store'
       ? renderer.forMerch(item.altListing, 'official')
       : renderer.forMerchItem({ ...item, ...item.altListing })
@@ -108,14 +108,14 @@ export function MerchCard({ item }: { item: MerchItem }) {
               label="Her look, not the product"
               imageUrl={image.momentUrl}
               monogram={monogram}
-              shopHref={shopLink.href}
+              shopHref={soldOut ? undefined : shopLink.href}
               shopAriaLabel={shopAriaLabel}
             />
             <MerchCardHalf
               label={productLabel}
               imageUrl={image.productUrl}
               monogram={monogram}
-              shopHref={shopLink.href}
+              shopHref={soldOut ? undefined : shopLink.href}
               shopAriaLabel={shopAriaLabel}
             />
           </>
@@ -125,7 +125,7 @@ export function MerchCard({ item }: { item: MerchItem }) {
             label={productLabel}
             imageUrl={image.url}
             monogram={monogram}
-            shopHref={shopLink.href}
+            shopHref={soldOut ? undefined : shopLink.href}
             shopAriaLabel={shopAriaLabel}
           />
         )}
@@ -139,7 +139,7 @@ export function MerchCard({ item }: { item: MerchItem }) {
             label="Her look, not the product"
             imageUrl={image.url}
             monogram={monogram}
-            shopHref={shopLink.href}
+            shopHref={soldOut ? undefined : shopLink.href}
             shopAriaLabel={shopAriaLabel}
           />
         )}
@@ -178,27 +178,36 @@ export function MerchCard({ item }: { item: MerchItem }) {
           </span>
         )}
 
-        {showsAmazon && (
+        {showsAmazon && !soldOut && (
           <p className="mt-3 text-[11px] leading-relaxed text-[color:var(--merch-muted)]">
             {AMAZON_DISCLOSURE}
           </p>
         )}
 
-        <a
-          href={shopLink.href}
-          target="_blank"
-          rel="nofollow sponsored noopener noreferrer"
-          className="mt-3 flex min-h-[44px] items-center justify-between gap-2 border border-[color:var(--merch-line)] px-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[color:var(--merch-cream)] transition-colors hover:border-[color:var(--merch-lilac)]"
-        >
-          <span>
-            Shop it{item.price ? ` · ${item.price}` : ''}
-            <span className="sr-only">: {shopContext}</span>
-          </span>
-          <ExternalLink
-            className="h-3.5 w-3.5 shrink-0 text-[color:var(--merch-lilac)]"
-            aria-hidden="true"
-          />
-        </a>
+        {soldOut ? (
+          <div className="mt-3 flex min-h-[44px] items-center justify-between gap-2 border border-[color:var(--merch-line)] px-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[color:var(--merch-muted)]">
+            <span>
+              Sold out
+              <span className="sr-only">: {shopContext}</span>
+            </span>
+          </div>
+        ) : (
+          <a
+            href={shopLink.href}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            className="mt-3 flex min-h-[44px] items-center justify-between gap-2 border border-[color:var(--merch-line)] px-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[color:var(--merch-cream)] transition-colors hover:border-[color:var(--merch-lilac)]"
+          >
+            <span>
+              Shop it{item.price ? ` · ${item.price}` : ''}
+              <span className="sr-only">: {shopContext}</span>
+            </span>
+            <ExternalLink
+              className="h-3.5 w-3.5 shrink-0 text-[color:var(--merch-lilac)]"
+              aria-hidden="true"
+            />
+          </a>
+        )}
 
         {alternateLink && (
           <a
@@ -215,7 +224,7 @@ export function MerchCard({ item }: { item: MerchItem }) {
           </a>
         )}
 
-        {(shopLink.isAffiliate || alternateLink?.isAffiliate) && (
+        {!soldOut && (shopLink.isAffiliate || alternateLink?.isAffiliate) && (
           <p className="mt-2 text-[11px] leading-relaxed text-[color:var(--merch-muted)]">
             {SHOP_DISCLOSURE}
           </p>

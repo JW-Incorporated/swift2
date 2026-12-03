@@ -78,6 +78,33 @@ npm run news --workspace @swift2/worker
   entities, hours apart, same date) per item that formed a new story, then one
   `news-worker: cluster: summary ...`; same-event-gate holds log
   `held reason=same_event_gate:<reason>`.
+  A merge may clear only a hold the copy-quality gate itself sets
+  (`isQualityHoldReason`), or a judge hold `writing_quality:<x>` when the merge
+  writes a rewrite the writing judge passed (`mergeMayClearHold`); a target held
+  for significance, a cap, a retire or any other reason stays held, and a
+  retracted target is never shown. Each merge logs `news-worker: dedupe: merged ...`,
+  a kept hold `merge_kept_hold ...` and a released judge hold
+  `merge_released item=<id> from=<reason>` (ids and reason codes only); the cycle
+  summary counts `mergedIntoHeld` and `mergeReleased`. `mergeReleased` counts
+  every held target that ends visible (quality cures included); the
+  `merge_released` log line marks the writing-judge subset. A held item still absorbs
+  new stories about its event (#7350).
+  (`isQualityHoldReason`); a target held for significance, a cap, a retire or
+  any other reason stays held. Each merge logs `news-worker: dedupe: merged ...`
+  and a kept hold `merge_kept_hold ...` (ids and reason codes only); a held item
+  still absorbs new stories about its event (#7350).
+- Story-grouping rule v2 (`packages/shared/src/news/cluster-v2.ts`, switch in
+  `src/pipeline/cluster-v2-shadow.ts`, docs/decisions.md 2026-12-02):
+  `NEWS_CLUSTER_V2` = `shadow` (default when unset; an unknown value is shadow
+  plus one warning), `off` (not computed) or `on` (v2 decides). Each cycle logs
+  `cluster: candidates=<rows> window_h=72 stories=<n>` (a warning when rows is
+  exactly 1000: the window may be truncated). In shadow, each item where the
+  rules disagree logs `cluster: shadow ... current=<...> v2=<...>` with, for a
+  v2 join, `rule`, `hours_apart`, `cosine`, `shared_rare` and `words`; in `on`
+  each join logs `cluster: join` with the same fields. A v2 failure logs
+  `cluster: v2_error` and the current rule's decision stands. The `cycle
+  complete` log carries `clusterCandidates` and the `clusterShadow*` counters.
+  The `new_story` lines always describe the current rule.
 - Google News redirect links are resolved to the real publisher URL at
   ingest and re-tiered from `packages/shared/src/news/outlet-tiers.ts`'s
   domain→tier map (`src/sources/resolve-google-news.ts`); unresolved items
@@ -86,8 +113,10 @@ npm run news --workspace @swift2/worker
   re-resolved before extract, and `held-image-pass.ts` retries recent
   `missing_image` holds each cycle; the `cycle complete` log carries `gnews*`/`image*` counters.
 - `src/extract/embed-pass.ts` runs at the end of each cycle (`NEWS_EMBED_PASS`, on
-  unless `off`, `0`, `false`, `disabled` or `no`): a published live item whose story gained a verified official
-  video in the last 24 hours gets it as its embed, and an embed whose video the
+  unless `off`, `0`, `false`, `disabled` or `no`): a published live item whose story, or a story merged
+  into it (`news_story.merged_into_item`, logged `via=merged_story`), gained a verified official
+  video in the last 24 hours gets it as its embed (own-story sources must postdate the item, since its
+  extraction already saw them; merged-story sources need not, since it never did), and an embed whose video the
   curated seed now cites is removed. At most 5 attached per cycle; the
   `cycle complete` log carries `embeds*` counters and each change logs the item
   id, video id and channel. Both it and the manual `scripts/news/attach-live-video.mjs`
@@ -152,6 +181,45 @@ concurrent cycles could delete a row that another cycle just updated.
 Finally, verification rereads the rows actually stored. Corroboration requires
 at least two distinct articles from at least two distinct normalised hosts; one
 syndicated or wire article can never corroborate itself.
+
+## Extract outcomes on `news_story` (#7346)
+
+Each cycle the extract stage writes what it last did with a story onto the story row
+(`src/extract/extract-outcome.ts`; latest decision wins): `extract_outcome`,
+`extract_detail` (a reason code, `[a-z0-9_:]`, at most 80 chars), `merged_into_item` (the
+item a merge targeted, and also the item that absorbed a discarded story's sources; no
+foreign key, because `current_item.story_id` already references `news_story` and the cycle
+would break restore order, so it can point at an item later deleted: left-join it),
+`extract_sources` / `extract_hosts` (source and distinct-host counts at the decision)
+and `extract_at`. A failed write is logged and counted (`outcomeRecordFailed`), never an
+error; before the migration it is skipped and counted as schema-pending.
+`extract_at` is when the outcome was last recorded; it is not `extracted_at`, which is
+when the story left the pending queue.
+
+| `extract_outcome` | `extract_detail` | When |
+|---|---|---|
+| `item_written` | — | a servable `current_item` row was written |
+| `held` | hold reason, `same_event_gate:<code>`, `not_notable:*` or `screened_out` | a held row was written, or the same-event gate held the story |
+| `below_tier_floor` | the worth-gate reason | the two-source / tier floor held it (no row) |
+| `merged` | — | folded into an existing item (`merged_into_item`) |
+| `discarded` | see below | not published as its own item |
+| `attached_to_video` | — | attached to a curated video |
+| `skipped` | the model's skip reason; `theories_only` (only fan theories came back) or `no_current_item` | no item to publish |
+| `deferred` | `extract_unavailable`, `missing_facts`, `writer_deferred`, `judge_deferred`, `significance_deferred`, `merge_rewrite_deferred`, `writer_budget_exhausted` | left pending for a later cycle |
+
+`discarded` details (`dedupe-gate.ts` sets `outcomeCode`; the stage maps the rest):
+
+| `extract_detail` | Path | `merged_into_item` |
+|---|---|---|
+| `no_new_info` | the same-event gate found no new information, or the fact merge added no fact | the matched item |
+| `duplicate_of_moment` | same event as a curated moment | — |
+| `legacy_item_vs_v2_original` | a legacy item matched a v2 original | the original |
+| `merge_target_missing` | the matched item was not among the loaded candidates | the matched item |
+| `merge_call_failed` | the merge model call threw | the matched item |
+| `merge_unavailable` | the merge model was unavailable or capped | the matched item |
+| `merge_limit` | the merge output exceeded its length limits | the matched item |
+| `merge_failed` | reading or writing the original failed (nothing merged) | — |
+| `gave_up` | the last retry was used (`v2-retry.ts`); the story is marked extracted and never retried | — |
 
 ## What's explicitly NOT in this pass (see the architecture proposal §9)
 

@@ -43,7 +43,22 @@ export const ESTABLISHED_DOMAINS = new Set([
   "boston.com",
   "washingtonpost.com",
   "pollstar.com",
-  "cnn.com"
+  "cnn.com",
+  "foxnews.com",
+  "independent.co.uk",
+  "the-independent.com",
+  "irishtimes.com",
+  "latimes.com",
+  "wsj.com",
+  "barrons.com",
+  "telegraph.co.uk",
+  "cbc.ca",
+  "scmp.com",
+  "upi.com",
+  "axios.com",
+  "thewrap.com",
+  "musicweek.com",
+  "musicrow.com"
 ]);
 
 export const ESTABLISHED_SOURCE_NAMES = [
@@ -234,6 +249,66 @@ export const OUTLET_TIER_MAP = {
   },
   "cnn.com": {
     "name": "CNN",
+    "tier": "established"
+  },
+  "foxnews.com": {
+    "name": "Fox News",
+    "tier": "established"
+  },
+  "independent.co.uk": {
+    "name": "The Independent",
+    "tier": "established"
+  },
+  "the-independent.com": {
+    "name": "The Independent",
+    "tier": "established"
+  },
+  "irishtimes.com": {
+    "name": "The Irish Times",
+    "tier": "established"
+  },
+  "latimes.com": {
+    "name": "Los Angeles Times",
+    "tier": "established"
+  },
+  "wsj.com": {
+    "name": "The Wall Street Journal",
+    "tier": "established"
+  },
+  "barrons.com": {
+    "name": "Barron's",
+    "tier": "established"
+  },
+  "telegraph.co.uk": {
+    "name": "The Telegraph",
+    "tier": "established"
+  },
+  "cbc.ca": {
+    "name": "CBC News",
+    "tier": "established"
+  },
+  "scmp.com": {
+    "name": "South China Morning Post",
+    "tier": "established"
+  },
+  "upi.com": {
+    "name": "UPI",
+    "tier": "established"
+  },
+  "axios.com": {
+    "name": "Axios",
+    "tier": "established"
+  },
+  "thewrap.com": {
+    "name": "TheWrap",
+    "tier": "established"
+  },
+  "musicweek.com": {
+    "name": "Music Week",
+    "tier": "established"
+  },
+  "musicrow.com": {
+    "name": "MusicRow",
     "tier": "established"
   }
 };

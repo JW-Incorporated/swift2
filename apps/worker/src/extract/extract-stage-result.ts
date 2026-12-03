@@ -10,6 +10,9 @@ export interface ExtractStageResult {
   abandonedTheories: number;
   countdownsResolved: number;
   dedupeMerged: number;
+  /** Merges whose target was held before the merge; mergeReleased counts those that ended visible. */
+  mergedIntoHeld: number;
+  mergeReleased: number;
   dedupeDiscarded: number;
   dedupeHeld: number;
   attachedToVideo: number;
@@ -54,6 +57,8 @@ export interface ExtractStageResult {
   draftCheckTrips: Record<string, number>;
   /** Stories whose advisory-only rewrite did not publish, so the original draft was judged instead. */
   draftFallbacksToOriginal: number;
+  /** Extract-outcome writes that failed (logged, never in `errors`); a missing column is schema-pending instead. */
+  outcomeRecordFailed: number;
   errors: string[];
 }
 
@@ -68,6 +73,8 @@ export function emptyResult(): ExtractStageResult {
     abandonedTheories: 0,
     countdownsResolved: 0,
     dedupeMerged: 0,
+    mergedIntoHeld: 0,
+    mergeReleased: 0,
     dedupeDiscarded: 0,
     dedupeHeld: 0,
     attachedToVideo: 0,
@@ -95,6 +102,7 @@ export function emptyResult(): ExtractStageResult {
     heldPassReasons: {},
     draftCheckTrips: {},
     draftFallbacksToOriginal: 0,
+    outcomeRecordFailed: 0,
     errors: [],
   };
 }

@@ -5,14 +5,14 @@ import { useHost } from '../../host/context';
 import { YOUTUBE_REFERRER_POLICY, youtubeEmbedSrc } from '../lib/youtube-embed';
 import { EmbedNotice, useEmbedGate } from '../lib/use-embed-gate';
 import { Play } from 'lucide-react';
-import type { MomentVideo as MomentVideoData } from '@swift2/experience';
+import { youtubePosterUrl, type MomentVideo as MomentVideoData } from '@swift2/experience';
 
 /**
  * The 16:9 frame every video on the site sits in — poster or player, one
  * geometry. Sharing it is what makes swapping the poster for the iframe a pure
  * content swap with no layout shift.
  */
-function VideoFrame({ children }: { children: ReactNode }) {
+export function VideoFrame({ children }: { children: ReactNode }) {
   return (
     <div
       className="relative aspect-video w-full overflow-hidden rounded-2xl border"
@@ -84,7 +84,7 @@ export function VideoPoster({
         aria-label={`Play ${playNoun}: ${video.title}`}
       >
         <Image
-          src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`}
+          src={youtubePosterUrl(video.youtubeId)}
           alt=""
           fill
           sizes="(max-width: 672px) 100vw, 672px"

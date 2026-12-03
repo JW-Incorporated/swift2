@@ -13,6 +13,7 @@ import {
 import { emptyResult, recordDiscard, recordV2Hold, type ExtractStageResult } from './extract-stage-result';
 import { finishExtractStage } from './extract-stage-finish';
 import { logExtractOutcome } from './hold-log';
+import { recordExtractOutcome, sameEventHoldCode } from './extract-outcome';
 import { extractWithLLM } from './haiku-client';
 import { resolveImageUrl, youtubeThumbnail } from './image-resolve';
 import { resolveYouTubeEmbed } from './youtube-embed';
@@ -81,6 +82,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
       result.writerBudgetExhausted = true;
       result.deferred += stories.length - index;
       console.warn('news-worker: writerBudgetExhausted; leaving the remaining stories for the next cycle');
+      for (const rest of stories.slice(index)) await recordExtractOutcome(db, result, rest.id, 'deferred', 'writer_budget_exhausted');
       break;
     }
     result.clustersConsidered += 1;
@@ -116,16 +118,19 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
 
       if (extracted === null) {
         result.deferred += 1;
+        await recordExtractOutcome(db, result, story.id, 'deferred', 'extract_unavailable', { sources });
         continue;
       }
       if (extracted.kind === 'skip') {
         result.skipped += 1;
         logExtractOutcome('skipped', extracted.skipReason ?? 'unspecified', story.id, story.canonical_title, sources);
+        await recordExtractOutcome(db, result, story.id, 'skipped', extracted.skipReason ?? 'unspecified', { sources });
       } else {
         const currentItem = extracted.currentItem;
         if (writerV2 && currentItem && !hasFacts(currentItem)) {
           result.v2MissingFacts += 1;
           console.warn(`news-worker: story ${story.id} returned a current_item without facts; retrying next cycle`);
+          await recordExtractOutcome(db, result, story.id, 'deferred', 'missing_facts', { sources });
           await recordV2Attempt(db, result, story.id, story.v2_attempts, 'missing_facts');
           continue;
         }
@@ -153,20 +158,29 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           if (floorHold) {
             recordV2Hold(result, 'below_tier_floor');
             logExtractOutcome('held', 'below_tier_floor', story.id, currentItem.headline, sources);
+            await recordExtractOutcome(db, result, story.id, 'below_tier_floor', floorHold.holdReason, { sources });
           } else if (decision.action === 'hold') {
             result.dedupeHeld += 1;
             errors.push(`dedupe gate held story ${story.id}: ${decision.reason}`);
             logExtractOutcome('held', `same_event_gate:${decision.reason}`, story.id, currentItem.headline, sources);
+            await recordExtractOutcome(db, result, story.id, 'held', sameEventHoldCode(decision.reason), { sources });
             continue;
           } else if (decision.action === 'attach_video') {
             result.attachedToVideo += 1;
+            logExtractOutcome('attached_to_video', `video:${decision.videoId}`, story.id, currentItem.headline, sources);
+            await recordExtractOutcome(db, result, story.id, 'attached_to_video', null, { sources });
           } else if (decision.action === 'discard' && decision.momentId) {
             result.dedupeDiscarded += 1;
             recordDiscard(result, decision);
+            logExtractOutcome('discarded', 'duplicate_of_moment', story.id, currentItem.headline, sources);
+            await recordExtractOutcome(db, result, story.id, 'discarded', 'duplicate_of_moment', { sources });
           } else if (decision.action === 'discard' || decision.action === 'merge') {
             result.dedupeDiscarded += decision.action === 'discard' ? 1 : 0;
             if (decision.action === 'discard') recordDiscard(result, decision);
             result.dedupeMerged += decision.action === 'merge' ? 1 : 0;
+            const folded = decision.action === 'merge'
+              ? { outcome: 'merged' as const, detail: null }
+              : { outcome: 'discarded' as const, detail: decision.outcomeCode ?? decision.reason ?? 'no_new_info' };
             let dedupeOriginalImage: string | null;
             try {
               const { data: original, error } = await db
@@ -189,7 +203,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                 )
                 : undefined;
               if (rewritten === 'retry') continue;
-              await mergeNewFactsIntoOriginal(
+              const merged = await mergeNewFactsIntoOriginal(
                 db,
                 decision.candidateId,
                 {
@@ -208,11 +222,20 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                   duplicateImageUrl: imageUrl ?? null,
                 },
               );
+              result.mergedIntoHeld += merged.targetWasHeld ? 1 : 0;
+              result.mergeReleased += merged.released ? 1 : 0;
+              console.log(
+                `news-worker: dedupe: merged story=${story.id} into=${decision.candidateId} `
+                  + `target_visible=${merged.redlineOk} target_hold=${merged.holdReason ?? 'none'}`,
+              );
               evidenceDocId = `current:${decision.candidateId}`;
+              if (folded.detail) logExtractOutcome('discarded', folded.detail, story.id, currentItem.headline, sources);
+              await recordExtractOutcome(db, result, story.id, folded.outcome, folded.detail, { sources, mergedIntoItem: decision.candidateId });
             } catch (error) {
               errors.push(
                 `dedupe merge/discard failed for story ${story.id}: ${(error as Error).message}`,
               );
+              await recordExtractOutcome(db, result, story.id, 'discarded', 'merge_failed', { sources });
             }
           } else {
             const sig: SignificanceStep = sigMode === 'off'
@@ -260,15 +283,18 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                   recordV2Hold(result, v2Write.holdReason);
                   logExtractOutcome('held', v2Write.holdReason, story.id, toWrite.headline, sources);
                 } else result.screenedOut += 1;
+                await recordExtractOutcome(db, result, story.id, 'held', v2Write?.holdReason ?? 'screened_out', { sources });
               }
               else {
                 result.extracted += 1;
+                await recordExtractOutcome(db, result, story.id, 'item_written', null, { sources });
                 evidenceDocId = `current:${written.id}`;
                 await projectCurrentItemDoc(db, evidenceDocId, toWrite, sources, CURRENT_ERA_ID, written);
               }
             }
           }
         }
+        if (!currentItem) await recordExtractOutcome(db, result, story.id, 'skipped', extracted.fanSignal ? 'theories_only' : 'no_current_item', { sources });
         if (extracted.fanSignal) {
           await writeFanSignalTheories(
             db,

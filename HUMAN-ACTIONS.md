@@ -2,9 +2,250 @@
 
 <!-- ha-format: 2 -->
 
-> **15 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **35 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #175 🟡 [DECIDE] #6555 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6555 -->
+<!-- ha verify: issue-closed 6555 -->
+
+**Why:** Marjorie dispatched it on 2026-11-02 (Vault Run vitest gate red again: 5 more test files (clown-board, lore, draft-happy-path, …). Nothing has moved since 2026-11-27. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6555 under stalled.
+
+## #174 🟡 [DECIDE] #7163 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=7163 -->
+<!-- ha verify: issue-closed 7163 -->
+
+**Why:** Marjorie dispatched it on 2026-11-26 (Social photo picker offers a beat photo that check-drafts rejects as same-picture (false …). Nothing has moved since 2026-11-26. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7163 under stalled.
+
+## #173 🟡 [DECIDE] #7150 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=7150 -->
+<!-- ha verify: issue-closed 7150 -->
+
+**Why:** Marjorie dispatched it on 2026-11-26 (Fix vitest unhandled error in keyboard-inset test (breaks Vault Run gate)). Nothing has moved since 2026-11-26. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7150 under stalled.
+
+## #172 🟡 [DECIDE] #7106 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=7106 -->
+<!-- ha verify: issue-closed 7106 -->
+
+**Why:** Marjorie dispatched it on 2026-11-23 (Add live-news surface screenshots to the social library). Nothing has moved since 2026-11-25. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7106 under stalled.
+
+## #171 🟡 [DECIDE] #7105 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=7105 -->
+<!-- ha verify: issue-closed 7105 -->
+
+**Why:** Marjorie dispatched it on 2026-11-23 (Merch side door: skip out-of-stock and already-synced products before writing an intent). Nothing has moved since 2026-11-23. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7105 under stalled.
+
+## #170 🟡 [DECIDE] #6396 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6396 -->
+<!-- ha verify: issue-closed 6396 -->
+
+**Why:** Marjorie dispatched it on 2026-10-28 (routine failure: routine-vault-run 2026-10-28). Nothing has moved since 2026-11-23. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6396 under stalled.
+
+## #169 🟡 [DECIDE] #7073 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=7073 -->
+<!-- ha verify: issue-closed 7073 -->
+
+**Why:** Marjorie dispatched it on 2026-11-22 (Add on-era Showgirl photos to the social photo library). Nothing has moved since 2026-11-22. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7073 under stalled.
+
+## #168 🟡 [DECIDE] #6517 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6517 -->
+<!-- ha verify: issue-closed 6517 -->
+
+**Why:** Marjorie dispatched it on 2026-11-01 (Content gaps fans would notice have no taker: route desk:content and experience issues in…). Nothing has moved since 2026-11-22. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6517 under stalled.
+
+## #167 🟡 [DECIDE] #6558 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6558 -->
+<!-- ha verify: issue-closed 6558 -->
+
+**Why:** Marjorie dispatched it on 2026-11-03 (Fix: retire-stale-drafts sweep misses tree-labeled daily-draft PRs (8 stale, from #6538)). Nothing has moved since 2026-11-22. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6558 under stalled.
+
+## #166 🟡 [DECIDE] #7032 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=7032 -->
+<!-- ha verify: issue-closed 7032 -->
+
+**Why:** Marjorie dispatched it on 2026-11-20 (Merch sync: group store listings per drop instead of one inbox intent per listing). Nothing has moved since 2026-11-20. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7032 under stalled.
+
+## #165 🟡 [DECIDE] #6891 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6891 -->
+<!-- ha verify: issue-closed 6891 -->
+
+**Why:** Marjorie dispatched it on 2026-11-16 (CMA Awards (Wed 11-18): Taylor's performance on the site within 24 hours, with the offici…). Nothing has moved since 2026-11-20. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6891 under stalled.
+
+## #164 🟡 [DECIDE] #6086 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6086 -->
+<!-- ha verify: issue-closed 6086 -->
+
+**Why:** Marjorie dispatched it on 2026-10-18 (Marjorie → Tree: Get awareness-reply leads back to 10 or more a day, sending only threads…). Nothing has moved since 2026-11-16. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6086 under stalled.
+
+## #163 🟢 [UPGRADE] Add the two public Supabase secrets the social sensors read (~5 min)
+<!-- ha filed=2026-12-03 -->
+<!-- ha verify: secret-exists NEXT_PUBLIC_SUPABASE_ANON_KEY -->
+
+**Why:** The social event-mode sensor reads `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Neither secret exists, so since 2026-09-22 it has reported "normal" every day and event mode can never start (#7389).
+
+**Steps:**
+1. Open https://supabase.com/dashboard, the Long Live project, Project Settings, API Keys. Copy the Project URL and the Publishable key (starts `sb_publishable_`). Not the secret key.
+2. Open https://github.com/JW-Incorporated/swift2/settings/secrets/actions and click "New repository secret".
+3. Name `NEXT_PUBLIC_SUPABASE_URL`, value the Project URL, "Add secret".
+4. "New repository secret" again. Name `NEXT_PUBLIC_SUPABASE_ANON_KEY`, value the Publishable key, "Add secret".
+5. Do not copy the value from Vercel: per #148 that one holds a secret key.
+
+**Worked if:** both names show under Repository secrets and the next `social-event-status` run logs real event data.
+
+## #162 🟡 [DECIDE] #6690 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6690 -->
+<!-- ha verify: issue-closed 6690 -->
+
+**Why:** Marjorie dispatched it on 2026-11-08 (Build/ops pipeline runs green but does not drain the dispatched backlog (39 open, oldest …). Nothing has moved since 2026-11-14. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6690 under stalled.
+
+## #161 🟡 [DECIDE] #6306 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6306 -->
+<!-- ha verify: issue-closed 6306 -->
+
+**Why:** Marjorie dispatched it on 2026-10-25 (founder-decision: give every story on the site its own address Google can find (spec, the…). Nothing has moved since 2026-11-14. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6306 under stalled.
+
+## #160 🟡 [DECIDE] #6089 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6089 -->
+<!-- ha verify: issue-closed 6089 -->
+
+**Why:** Marjorie dispatched it on 2026-10-18 (Awareness reply lane: restore 10+ leads/day, deliver only replyState ok (from #6088)). Nothing has moved since 2026-11-13. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6089 under stalled.
+
+## #159 🟡 [DECIDE] #6660 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6660 -->
+<!-- ha verify: issue-closed 6660 -->
+
+**Why:** Marjorie dispatched it on 2026-11-06 (merch-awin-sync: Awin programme request failing with 401 (4 runs in a row)). Nothing has moved since 2026-11-11. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6660 under stalled.
+
+## #158 🟡 [DECIDE] GitHub now blocks the workflows that judge social drafts and auto-merge content (~1 min)
+<!-- ha filed=2026-12-02 -->
+<!-- ha verify: workflow-green auto-merge-content.yml -->
+
+**Why:** Since 2026-12-02 GitHub blocks `pull_request_target` workflows on public repos. Ours are the social draft judge, the approval notice and content auto-merge. No draft can be judged, so no post goes out from 12-03, and content PRs stop landing on their own.
+**Steps:**
+1. Optional: read issue #7355 for the evidence and both options.
+2. Decide: `allow` — Claude re-allows that trigger for those 3 workflow files only (undo: delete the policy); `rebuild` — keep the block and rework them (days; posts need your ✅ meanwhile).
+**Worked if:** A new `auto-merge-content` run on a pull request starts and finishes green instead of `startup_failure`.
+
+## #157 🟡 [DECIDE] #6644 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-02 -->
+<!-- marjorie-chase: 96h issue=6644 -->
+<!-- ha verify: issue-closed 6644 -->
+
+**Why:** Marjorie dispatched it on 2026-11-05 (Add Showgirl-era (the-life-of-a-showgirl) photos to the social photo library). Nothing has moved since 2026-11-05. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6644 under stalled.
+
+## #156 🟡 [DECIDE] #6329 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-02 -->
+<!-- marjorie-chase: 96h issue=6329 -->
+<!-- ha verify: issue-closed 6329 -->
+
+**Why:** Marjorie dispatched it on 2026-10-26 (Stale-draft sweep leaves seven Tree draft PRs open past 48h). Nothing has moved since 2026-10-26. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6329 under stalled.
 
 ## #153 🟡 [DECIDE] Close or route Tree's 9 stuck draft PRs (stale-PR budget over for 26+ days) (~5 min)
 <!-- ha filed=2026-11-24 -->
@@ -82,10 +323,10 @@
 ## #144 🔴 [BLOCKING] Run or repair this week's automated Facebook export (~10 min)
 <!-- ha filed=2026-10-22 -->
 
-**Why:** The deterministic local Facebook collector did not close this week's
-reminder issue within nine days. It runs from Joey's personal account under the
-2026-09-30 owner decision, so only Joey's logged-in Windows session can inspect
-a stopped task, checkpoint, 2FA prompt, CAPTCHA, or expired DPAPI credential.
+**Why:** The local Facebook collector did not close this week's reminder issue
+within nine days (watchdog #6215). It runs from Joey's personal account (owner
+decision 2026-09-30), so only his logged-in Windows session can clear a stopped
+task, checkpoint, 2FA prompt, CAPTCHA or expired DPAPI credential.
 **Steps:**
 1. In the project folder, run `npm run knowledge:fb-export`.
 2. If the visible browser stops at a checkpoint, 2FA prompt, or CAPTCHA,

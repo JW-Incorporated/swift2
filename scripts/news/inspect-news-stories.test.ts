@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   buildDocument, chunk, collect, fetchAllPages, hostOf, itemState, parseDays, shapeSource, storyOutcome,
 } from './inspect-news-stories.mjs';
@@ -79,7 +79,7 @@ describe('shaping', () => {
 
 describe('collect', () => {
   const stories = [
-    { id: 's1', first_seen_at: 'a', canonical_title: 'One', extracted_at: 't', v2_attempts: 1, v2_last_attempt_at: null, source_count: 1, verification_status: 'single_source' },
+    { id: 's1', first_seen_at: 'a', canonical_title: 'One', extracted_at: 't', v2_attempts: 1, v2_last_attempt_at: null, source_count: 1, verification_status: 'single_source', extract_outcome: 'merged', merged_into_item: 'i0', extract_sources: 1, extract_hosts: 1 },
     { id: 's2', first_seen_at: 'b', canonical_title: 'Two', extracted_at: null, v2_attempts: 0, v2_last_attempt_at: null, source_count: 1, verification_status: 'single_source' },
   ];
   const sources = [
@@ -96,9 +96,48 @@ describe('collect', () => {
     expect(doc.storyOutcomes).toEqual({ published: 1, not_extracted: 1 });
     expect(doc.stories[0].sources[0]).toMatchObject({ host: 'a.com', rawTitle: 'Raw one' });
     expect(doc.stories[1].sources[0].rawTitle).toBeNull();
+    expect(doc.stories[0]).toMatchObject({ extractOutcome: 'merged', extractDetail: null, mergedIntoItem: 'i0', extractSources: 1, extractHosts: 1 });
+    expect(doc.stories[1]).toMatchObject({ extractOutcome: null, extractAt: null });
     expect(doc.items[0]).toMatchObject({ state: 'published', hasImageUrl: true, hasEmbed: false });
     expect(db.calls.every((c) => c.ops.every((op) => op === 'select'))).toBe(true);
     expect(buildDocument({ now, days: 1, storyRows: [], sourceRows: [], rawRows: [], itemRows: [] }).stories).toEqual([]);
+  });
+
+  it('falls back to the old story columns while the outcome columns are missing', async () => {
+    const base = fakeDb({ news_story: stories, news_story_source: sources, news_raw_item: raws, current_item: items });
+    const selected: string[] = [];
+    const db = {
+      from(table: string) {
+        if (table !== 'news_story') return base.from(table);
+        let cols = '';
+        const q = {
+          select: (c: string) => { selected.push(c); cols = c; return q; },
+          gte: () => q,
+          order: () => q,
+          range: (from: number, to: number) => Promise.resolve(cols.includes('extract_outcome')
+            ? { data: null, error: { message: 'column news_story.extract_outcome does not exist', code: '42703' } }
+            : { data: stories.slice(from, to + 1), error: null }),
+        };
+        return q;
+      },
+    };
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const doc = await collect(db, now, 14);
+    expect(doc.rowCounts.news_story).toBe(2);
+    expect(selected.map((c) => c.includes('extract_outcome'))).toEqual([true, false]);
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(String(warn.mock.calls[0]?.[0])).toMatch(/outcome columns are not there yet/);
+    warn.mockRestore();
+  });
+
+  it('still fails on any other story load error', async () => {
+    const db = {
+      from: () => {
+        const q = { select: () => q, gte: () => q, order: () => q, range: () => Promise.resolve({ data: null, error: { message: 'boom', code: '57014' } }) };
+        return q;
+      },
+    };
+    await expect(collect(db, now, 14)).rejects.toThrow(/news_story load failed: boom/);
   });
 });
 

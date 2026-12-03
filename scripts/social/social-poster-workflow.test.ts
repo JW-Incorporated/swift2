@@ -159,6 +159,19 @@ describe('social-poster.yml — social-ledger direct-push dedupe (issue #2040)',
     expect(readAt).toBeGreaterThan(freezeAt);
     expect(wf).toContain("if: steps.freeze.outputs.frozen != 'true'");
   });
+
+  it('hands the video kill switch to the post step, and to no other step (#7318)', () => {
+    const line = '          SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}';
+    expect(wf.split(line).length - 1).toBe(1);
+    expect(wf.split('SOCIAL_VIDEO_ENABLED').length - 1).toBe(2);
+    const postAt = wf.indexOf('- name: Post due queue items');
+    const nextStepAt = wf.indexOf('\n      - name:', postAt + 1);
+    const at = wf.indexOf(line);
+    expect(at).toBeGreaterThan(postAt);
+    expect(at).toBeLessThan(nextStepAt);
+    // The poster treats anything but exactly "true" as off, so an unset variable (empty string) is off.
+    expect(read('scripts/social/post-queue.mjs')).toContain("process.env.SOCIAL_VIDEO_ENABLED === 'true'");
+  });
 });
 
 describe('social-poster.yml — permanent-failure alert (Marjorie Overhaul C3, retiring bot email)', () => {

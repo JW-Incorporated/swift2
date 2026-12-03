@@ -187,4 +187,126 @@ describe('runEmbedPass', () => {
     expect(cycle.errors).toEqual([]);
     expect(cycle).toMatchObject({ embedsAttached: 0, embedsCleared: 0, embedPassWarnings: 1 });
   });
+
+  describe('sources of a story merged into the item', () => {
+    const merged = { id: 'st-b', merged_into_item: 'ci-1' };
+    const mergedSource = (over: Row = {}) => source({ story_id: 'st-b', outlet_name: 'Fallon', tier: 'established', ...over });
+
+    it('attaches and credits a verified video from a merged story, logged as such', async () => {
+      const live = item();
+      const { db, updates } = fakeDb({ items: [live], sources: [mergedSource()], stories: [merged] });
+      const { fetchImpl } = oembed({ [vid('A')]: taylorUpload });
+      expect(await run(db, fetchImpl)).toEqual({ checked: 1, attached: 1, cleared: 0, warnings: [] });
+      expect(updates).toHaveLength(1);
+      expect(live.embed).toMatchObject({ videoId: vid('A') });
+      expect(live.sources).toContainEqual(expect.objectContaining({ url: watch(vid('A')), tier: 'established' }));
+      expect(log).toHaveBeenCalledWith(
+        `news-worker: embed pass attached video ${vid('A')} (Taylor Swift) to item ci-1 via=merged_story`,
+      );
+    });
+
+    it.each([
+      ['older than 24 hours', { created_at: '2026-12-01T11:00:00.000Z' }, {}, []],
+      ['off the allowlist', {}, { [vid('A')]: { title: 'Taylor Swift reaction', author_url: 'https://www.youtube.com/@SomeoneElse' } }, []],
+      ['already on another live item', {}, { [vid('A')]: taylorUpload },
+        [item({ id: 'ci-2', story_id: 'st-2', embed: { provider: 'youtube', videoId: vid('A') }, media_kind: 'video' })]],
+    ])('does not attach a merged story video %s', async (_name, over, answers, others) => {
+      const live = item();
+      const { db, updates } = fakeDb({ items: [live, ...others], sources: [mergedSource(over)], stories: [merged] });
+      expect(await run(db, oembed(answers).fetchImpl)).toMatchObject({ attached: 0, warnings: [] });
+      expect(updates).toEqual([]);
+      expect(live.embed).toBeNull();
+    });
+
+    it('leaves an item that already has an embed untouched', async () => {
+      const live = item({ embed: { provider: 'youtube', videoId: vid('Z') }, media_kind: 'video' });
+      const { db, updates } = fakeDb({ items: [live], sources: [mergedSource()], stories: [merged] });
+      const { fetchImpl, calls } = oembed({ [vid('A')]: taylorUpload });
+      expect(await run(db, fetchImpl)).toMatchObject({ checked: 0, attached: 0 });
+      expect(calls).toEqual([]);
+      expect(updates).toEqual([]);
+    });
+
+    it('falls back to own stories with one schema-pending warning when the column is missing', async () => {
+      const items = [item(), item({ id: 'ci-2', story_id: 'st-2' })];
+      const sources = [source(), mergedSource({ url: watch(vid('B')) })];
+      const missing = { code: '42703', message: 'column news_story.merged_into_item does not exist' };
+      const { db } = fakeDb({ items, sources, stories: [{ id: 'st-b', merged_into_item: 'ci-2' }] }, 'news_story', missing);
+      const result = await run(db, oembed({ [vid('A')]: taylorUpload, [vid('B')]: taylorUpload }).fetchImpl);
+      expect(result).toMatchObject({ checked: 1, attached: 1 });
+      expect(result.warnings).toHaveLength(1);
+      expect(result.warnings[0]).toMatch(/does not exist/);
+      expect(items[0]!.embed).toMatchObject({ videoId: vid('A') });
+      expect(items[1]!.embed).toBeNull();
+    });
+
+    it('keeps own-story attaches when the merged-story lookup fails for any other reason', async () => {
+      const live = item();
+      const { db } = fakeDb({ items: [live], sources: [source()], stories: [merged] }, 'news_story');
+      const result = await run(db, oembed({ [vid('A')]: taylorUpload }).fetchImpl);
+      expect(result).toEqual({
+        checked: 1, attached: 1, cleared: 0,
+        warnings: ['embed pass used own stories only: merged story load failed: boom'],
+      });
+      expect(live.embed).toMatchObject({ videoId: vid('A') });
+    });
+
+    it('never attaches a merged story video to a different live item', async () => {
+      const other = item({ id: 'ci-2', story_id: 'st-2' });
+      const { db, updates } = fakeDb({ items: [other], sources: [mergedSource()], stories: [merged] });
+      expect(await run(db, oembed({ [vid('A')]: taylorUpload }).fetchImpl)).toMatchObject({ checked: 0, attached: 0 });
+      expect(updates).toEqual([]);
+      expect(other.embed).toBeNull();
+    });
+
+    it('ranks own and merged candidates alike: Taylor Swift first, then the earliest upload', async () => {
+      const fallon = { title: 'Taylor Swift on The Tonight Show', author_url: FALLON };
+      const answers = { [vid('E')]: fallon, [vid('F')]: fallon, [vid('T')]: taylorUpload };
+      const raw = [
+        { id: 'raw-e', published_at: '2026-12-02T06:00:00.000Z' },
+        { id: 'raw-f', published_at: '2026-12-02T07:00:00.000Z' },
+        { id: 'raw-t', published_at: '2026-12-02T08:00:00.000Z' },
+      ];
+      const ownFallon = source({ outlet_name: 'Fallon', tier: 'established', url: watch(vid('F')), raw_item_id: 'raw-f' });
+      const taylorWins = item();
+      const sources = [ownFallon, mergedSource({ url: watch(vid('T')), raw_item_id: 'raw-t' })];
+      await run(fakeDb({ items: [taylorWins], sources, raw, stories: [merged] }).db, oembed(answers).fetchImpl);
+      expect(taylorWins.embed).toMatchObject({ videoId: vid('T') });
+
+      const earliestWins = item();
+      const both = [ownFallon, mergedSource({ url: watch(vid('E')), raw_item_id: 'raw-e' })];
+      await run(fakeDb({ items: [earliestWins], sources: both, raw, stories: [merged] }).db, oembed(answers).fetchImpl);
+      expect(earliestWins.embed).toMatchObject({ videoId: vid('E') });
+    });
+
+    it('takes a merged story source that predates the item, but not the same source on its own story', async () => {
+      const early = { created_at: '2026-12-01T09:59:00.000Z' };
+      const now = new Date('2026-12-01T12:00:00.000Z');
+      const viaMerge = item();
+      await run(fakeDb({ items: [viaMerge], sources: [mergedSource(early)], stories: [merged] }).db,
+        oembed({ [vid('A')]: taylorUpload }).fetchImpl, { now });
+      expect(viaMerge.embed).toMatchObject({ videoId: vid('A') });
+
+      const own = item();
+      const { db, updates } = fakeDb({ items: [own], sources: [source(early)], stories: [merged] });
+      expect(await run(db, oembed({ [vid('A')]: taylorUpload }).fetchImpl, { now })).toMatchObject({ checked: 0, attached: 0 });
+      expect(updates).toEqual([]);
+    });
+
+    it('keeps the per-run cap across own and merged sources', async () => {
+      const own = ['A', 'B', 'C', 'D'];
+      const viaMerge = ['E', 'F', 'G'];
+      const items = [...own, ...viaMerge].map((l) => item({ id: `ci-${l}`, story_id: `st-${l}` }));
+      const sources = [
+        ...own.map((l) => source({ story_id: `st-${l}`, url: watch(vid(l)) })),
+        ...viaMerge.map((l) => source({ story_id: `st-m${l}`, url: watch(vid(l)) })),
+      ];
+      const stories = viaMerge.map((l) => ({ id: `st-m${l}`, merged_into_item: `ci-${l}` }));
+      const { db } = fakeDb({ items, sources, stories });
+      const { fetchImpl } = oembed(Object.fromEntries([...own, ...viaMerge].map((l) => [vid(l), taylorUpload])));
+      expect(await run(db, fetchImpl)).toMatchObject({ attached: 5 });
+      expect(await run(db, fetchImpl)).toMatchObject({ attached: 2 });
+      expect(items.every((row) => row.embed !== null)).toBe(true);
+    });
+  });
 });
