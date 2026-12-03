@@ -246,7 +246,7 @@ describe('H1 stale verdict', () => {
 describe('runAssertions', () => {
   it('returns unknown for every check when every input is missing, and never throws', () => {
     const out = runAssertions({}, NOW);
-    expect(out.map((r: { id: string }) => r.id)).toEqual(['N1', 'N2', 'N3', 'N3L', 'S1', 'S2', 'S3', 'S4', 'V1', 'P1', 'W1', 'A1', 'A1H']);
+    expect(out.map((r: { id: string }) => r.id)).toEqual(['N1', 'N2', 'N3', 'N3L', 'N4', 'N5', 'N6', 'S1', 'S2', 'S3', 'S4', 'V1', 'P1', 'W1', 'A1', 'A1H']);
     expect(out.filter((r: { id: string }) => r.id !== 'A1H').every((r: { level: string }) => r.level === 'unknown')).toBe(true);
     expect(out.find((r: { id: string }) => r.id === 'A1H').level).toBe('info');
   });

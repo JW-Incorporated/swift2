@@ -5,6 +5,7 @@
 import { evaluateVisibleItems } from '../../watchdog/feed-quality-check.mjs';
 import { isLiveVideo, mediaMixRow } from '../../lib/media-mix.mjs';
 import { countPostedToday } from '../../social/lib/queue.mjs';
+import { n4, n5, n6 } from './assertions-news-cycles.mjs';
 import * as T from './thresholds.mjs';
 
 const HOUR = 3_600_000;
@@ -211,6 +212,7 @@ export function h1(cache, now) {
 export function runAssertions(inputs, now) {
   return [
     n1(inputs.feed, now), n2(inputs.feed), n3(inputs.era), n3l(inputs.feed, now),
+    n4(inputs.newsCycles, now), n5(inputs.newsCycles), n6(inputs.newsCycles, now),
     s1(inputs.social, now), s2(inputs.queue, now), s3(inputs.social, now), s4(inputs.switches),
     v1(inputs.vaultPrs, now), p1(inputs.openPrs, now), w1(inputs.workflowRuns, now),
     a1(inputs.alerts, now, inputs.humanActions), a1h(inputs.alerts, inputs.humanActions),
