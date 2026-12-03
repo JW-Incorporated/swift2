@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import type { ImageRef } from '@swift2/experience';
+import { feedCardStills } from '@swift2/experience';
+import type { ContentItem, ImageRef } from '@swift2/experience';
 
 /**
  * Walks a card's ordered stills (`feedCardStills`) past any that fail to load
@@ -22,4 +23,9 @@ export function useStillFallback(stills: readonly ImageRef[]): {
     setFailed((prev) => (prev.has(url) ? prev : new Set(prev).add(url)));
   }, [url]);
   return { still, onError };
+}
+
+/** The moment card's still with its load fallback: `feedCardStills` walked by `useStillFallback`. */
+export function useCardStill(item: ContentItem, ownsVideo: boolean, hideImage: boolean) {
+  return useStillFallback(feedCardStills(item, ownsVideo, hideImage));
 }

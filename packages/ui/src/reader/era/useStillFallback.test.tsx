@@ -33,6 +33,26 @@ describe('useStillFallback', () => {
     act(() => result.current.onError());
     expect(result.current.still).toBeUndefined();
   });
+
+  it('shows a new item’s good first image after the previous item’s image failed', () => {
+    const c: ImageRef = { url: 'https://img.example/c.jpg', kind: 'primary' };
+    const { result, rerender } = renderHook(({ stills }) => useStillFallback(stills), {
+      initialProps: { stills: [a, b] },
+    });
+    act(() => result.current.onError());
+    rerender({ stills: [c, b] });
+    expect(result.current.still).toBe(c);
+  });
+
+  it('keeps a failed URL skipped for a new item that shares it (intended: once per mount)', () => {
+    const c: ImageRef = { url: 'https://img.example/c.jpg', kind: 'primary' };
+    const { result, rerender } = renderHook(({ stills }) => useStillFallback(stills), {
+      initialProps: { stills: [a, b] },
+    });
+    act(() => result.current.onError());
+    rerender({ stills: [a, c] });
+    expect(result.current.still).toBe(c);
+  });
 });
 
 const Img = ({ src, alt, onError }: HostImageProps) => createElement('img', { src, alt, onError });

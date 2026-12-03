@@ -11,7 +11,6 @@ import { TAG_META } from '../lib/tags';
 import { TAG_COLORS } from '../lib/tagBadges';
 import {
   autoFocalPoint,
-  feedCardStills,
   focalPointOf,
   isSubConfirmed,
 } from '@swift2/experience';
@@ -19,7 +18,7 @@ import type { ContentItem, ContentTag } from '@swift2/experience';
 import type { CardTier } from '@swift2/experience';
 import { TIER_BODY } from '../lib/card-chrome';
 import { cn } from '../lib/utils';
-import { useStillFallback } from './useStillFallback';
+import { useCardStill } from './useStillFallback';
 
 // Split out of EraSection.tsx (PLAN.md P3 step 15 — "EraSection.tsx must come
 // DOWN, not up") — see MAP.md. `MomentCardButton`, `MomentMeta` and `TagRow`
@@ -155,12 +154,12 @@ export function MomentCardButton({
   onOpen: () => void;
 }) {
   const { Image } = useHost();
+  const { still: hero, onError } = useCardStill(item, ownsVideo, hideImage);
   const loadAttrs = eager
-    ? ({ loading: 'eager' } as const)
-    : ({ loading: 'lazy', decoding: 'async' } as const);
+    ? ({ loading: 'eager', onError } as const)
+    : ({ loading: 'lazy', decoding: 'async', onError } as const);
   const { progress } = useProgress();
   const seen = progress.moments.has(item.id);
-  const { still: hero, onError } = useStillFallback(feedCardStills(item, ownsVideo, hideImage));
 
   // CHAPTER BREAK — rare (paced out in feed-tiers.ts), full-bleed image,
   // big serif title. Registers as an event specifically because it's rare.
@@ -191,7 +190,6 @@ export function MomentCardButton({
               style={{ objectPosition: focalPointOf(hero) }}
               {...loadAttrs}
               onLoad={autoFocalPoint(hero)}
-              onError={onError}
             />
             <div
               aria-hidden
@@ -233,7 +231,6 @@ export function MomentCardButton({
               style={{ objectPosition: focalPointOf(hero) }}
               {...loadAttrs}
               onLoad={autoFocalPoint(hero)}
-              onError={onError}
             />
           </div>
         )}
@@ -283,7 +280,6 @@ export function MomentCardButton({
             style={{ objectPosition: focalPointOf(hero) }}
             {...loadAttrs}
             onLoad={autoFocalPoint(hero)}
-            onError={onError}
           />
           <div
             aria-hidden
