@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Shares Coping Mechanisms for Managing Fame
+
+- first seen: 2026-12-03 02:06 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: In a recent discussion, Taylor Swift spoke about her strategies for coping with the pressures of fame. Her insights reveal how she navigates her public persona while maintaining her mental health.
+- sources:
+  - [unverified] Yahoo Entertainment UK — https://uk.movies.yahoo.com/taylor-swift-reveals-coping-mechanisms-005607898.html
+
 ## Taylor Swift Reflects on Her Journey to Superstardom
 
 - first seen: 2026-12-03 01:37 UTC | category: music | importance: 7
@@ -1002,11 +1010,3 @@ Stories: 120
 - summary: Taylor Swift and Travis Kelce are set to experience a surprising event in New York, according to Sports Illustrated. Details on the nature of the surprise remain undisclosed.
 - sources:
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-and-travis-kelce-have-an-unexpected-new-york-surprise-waiting-for-them
-
-## BTS and Taylor Swift Lead in Global Charts for 2026
-
-- first seen: 2026-11-30 16:41 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: BTS and Taylor Swift are highlighted as leading artists in global charts for the year 2026, according to a Yahoo report.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/bts-taylor-swift-front-2026-155941836.html
