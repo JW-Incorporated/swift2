@@ -89,6 +89,22 @@ npm run news --workspace @swift2/worker
   every held target that ends visible (quality cures included); the
   `merge_released` log line marks the writing-judge subset. A held item still absorbs
   new stories about its event (#7350).
+  (`isQualityHoldReason`); a target held for significance, a cap, a retire or
+  any other reason stays held. Each merge logs `news-worker: dedupe: merged ...`
+  and a kept hold `merge_kept_hold ...` (ids and reason codes only); a held item
+  still absorbs new stories about its event (#7350).
+- Story-grouping rule v2 (`packages/shared/src/news/cluster-v2.ts`, switch in
+  `src/pipeline/cluster-v2-shadow.ts`, docs/decisions.md 2026-12-02):
+  `NEWS_CLUSTER_V2` = `shadow` (default when unset; an unknown value is shadow
+  plus one warning), `off` (not computed) or `on` (v2 decides). Each cycle logs
+  `cluster: candidates=<rows> window_h=72 stories=<n>` (a warning when rows is
+  exactly 1000: the window may be truncated). In shadow, each item where the
+  rules disagree logs `cluster: shadow ... current=<...> v2=<...>` with, for a
+  v2 join, `rule`, `hours_apart`, `cosine`, `shared_rare` and `words`; in `on`
+  each join logs `cluster: join` with the same fields. A v2 failure logs
+  `cluster: v2_error` and the current rule's decision stands. The `cycle
+  complete` log carries `clusterCandidates` and the `clusterShadow*` counters.
+  The `new_story` lines always describe the current rule.
 - Google News redirect links are resolved to the real publisher URL at
   ingest and re-tiered from `packages/shared/src/news/outlet-tiers.ts`'s
   domain→tier map (`src/sources/resolve-google-news.ts`); unresolved items

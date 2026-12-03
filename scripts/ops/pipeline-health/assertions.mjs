@@ -157,6 +157,48 @@ export function a1h(issues, entries) {
   return res('A1H', 'Alerts', 'info', `Alerts: ${n} alert${n === 1 ? ' waits' : 's wait'} on the owner: ${has.map((h) => `HA #${h}`).join(', ')}`);
 }
 
+const plural = (n, one, many) => (n === 1 ? one : many);
+
+const W1_WINDOW = T.W1_WINDOW_H % 24 ? `${T.W1_WINDOW_H}h` : `${T.W1_WINDOW_H / 24}d`;
+
+/** A failing event is still broken when nothing on it started after its own latest startup failure. */
+const eventBroken = (w, e) => w.startUnknown || !(ms(e?.lastStartedAt) > ms(e?.lastAt));
+const brokenEvents = (w) => (Array.isArray(w.events) ? w.events : []).filter((e) => eventBroken(w, e));
+
+function w1Item(w, now) {
+  const name = String(w.file ?? '').replace(/[^A-Za-z0-9._-]/g, '') || `workflow ${String(w.id ?? '').replace(/\D/g, '') || '?'}`;
+  const still = brokenEvents(w);
+  const events = (still.length ? still : w.events ?? []).map((e) => String(e?.event).replace(/[^a-z_]/g, '')).join('/');
+  const note = w.startUnknown ? ', start check unavailable' : still.length ? '' : ', ran since';
+  return `${name} (${w.failures} startup ${plural(w.failures, 'failure', 'failures')} in ${W1_WINDOW}, ${events}, first ${ageText((now - ms(w.firstAt)) / HOUR)} ago, latest ${ageText((now - ms(w.lastAt)) / HOUR)} ago${note})`;
+}
+
+/**
+ * `runs` = { capped, lookupsCapped, total, workflows: [{ id, file, failures, firstAt, lastAt, startUnknown,
+ *   events: [{ event, failures, firstAt, lastAt, lastStartedAt }] }] }.
+ * Each event's `lastStartedAt` is its own newest run that did start; `startUnknown` means the lookup failed.
+ */
+export function w1(runs, now) {
+  if (!runs || !Array.isArray(runs.workflows)) return unknown('W1', 'Workflows', 'Workflow runs');
+  const rows = runs.workflows.filter((w) => Number.isFinite(ms(w?.lastAt)) && Number.isFinite(ms(w?.firstAt)));
+  const recovered = (w) => Array.isArray(w.events) && w.events.length > 0 && brokenEvents(w).length === 0;
+  const isBroken = (w) => w.failures >= T.W1_RED_COUNT && !recovered(w);
+  const isYellow = (w) => !isBroken(w) && (!recovered(w) || now - ms(w.lastAt) < T.W1_RECOVERED_H * HOUR);
+  const broken = rows.filter(isBroken);
+  const warn = rows.filter(isYellow);
+  const list = (ws, cap = 8) => `${ws.slice(0, cap).map((w) => w1Item(w, now)).join('; ')}${ws.length > cap ? ' …' : ''}`;
+  const notes = `${runs.capped ? ` (${T.W1_MAX_PAGES * T.W1_PAGE_SIZE}+ startup failures in ${W1_WINDOW}; counts are partial)` : ''}${runs.lookupsCapped ? ` (start checked for the ${T.W1_MAX_LOOKUPS} workflows with most failures only)` : ''}`;
+  if (!broken.length && !warn.length && notes) {
+    return res('W1', 'Workflows', 'yellow', `Workflows: no listed workflow is failing to start, but the startup-failure list was cut at the cap, so this check is partial${notes}`);
+  }
+  if (!broken.length && !warn.length) return res('W1', 'Workflows', 'green', `Workflows: no workflow is failing to start (startup failures checked over the last ${W1_WINDOW})`);
+  if (!broken.length) {
+    return res('W1', 'Workflows', 'yellow', `Workflows: ${warn.length} ${plural(warn.length, 'workflow', 'workflows')} failed to start recently: ${list(warn)}${notes}`);
+  }
+  const rest = warn.length ? `; also failed to start: ${list(warn)}` : '';
+  return res('W1', 'Workflows', 'red', `Workflows: ${broken.length} ${plural(broken.length, 'workflow cannot', 'workflows cannot')} start: ${list(broken)}${rest}${notes}`);
+}
+
 export function h1(cache, now) {
   const at = ms(cache?.asOf);
   if (!Number.isFinite(at)) return res('H1', 'Self', 'red', 'Verdict: no pipeline verdict has been computed yet');
@@ -170,7 +212,7 @@ export function runAssertions(inputs, now) {
   return [
     n1(inputs.feed, now), n2(inputs.feed), n3(inputs.era), n3l(inputs.feed, now),
     s1(inputs.social, now), s2(inputs.queue, now), s3(inputs.social, now), s4(inputs.switches),
-    v1(inputs.vaultPrs, now), p1(inputs.openPrs, now),
+    v1(inputs.vaultPrs, now), p1(inputs.openPrs, now), w1(inputs.workflowRuns, now),
     a1(inputs.alerts, now, inputs.humanActions), a1h(inputs.alerts, inputs.humanActions),
   ];
 }

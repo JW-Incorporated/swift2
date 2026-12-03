@@ -1,11 +1,12 @@
 // Log lines for the cluster stage (issue #7328): why an item formed a new
 // story, and how a cycle's items were split. Observe-only formatting.
 
-import type { ItemAssignment, NewStoryDiagnostic } from '@swift2/shared/news';
+import type { ClusterV2Pair, ItemAssignment, NewStoryDiagnostic } from '@swift2/shared/news';
 
 const TITLE_MAX = 90;
 const ENTITIES_MAX = 3;
 const ENTITY_MAX = 30;
+const WORDS_MAX = 6;
 
 export function hostOf(url: string | null | undefined): string {
   if (!url) return '';
@@ -53,4 +54,38 @@ export function formatClusterSummary(
     }
   }
   return `news-worker: cluster: summary items=${assignments.length} attached_existing=${attachedExisting} joined_batch_mate=${joinedBatchMate} new_story=${newStory}`;
+}
+
+export function formatCandidatesLine(rows: number, windowHours: number, stories: number): string {
+  return `news-worker: cluster: candidates=${rows} window_h=${windowHours} stories=${stories}`;
+}
+
+function v2MatchFields(m: ClusterV2Pair): string {
+  const words = m.sharedRare.slice(0, WORDS_MAX).map((w) => w.slice(0, ENTITY_MAX)).join(',');
+  const more = m.sharedRare.length > WORDS_MAX ? `+${m.sharedRare.length - WORDS_MAX}` : '';
+  const hours = m.hoursApart === null ? 'unknown' : m.hoursApart.toFixed(1);
+  return (
+    `rule=${m.rule ?? 'none'} hours_apart=${hours} cosine=${m.cosine.toFixed(2)}` +
+    ` shared_rare=${m.sharedRare.length} words=[${words}${more}]`
+  );
+}
+
+export interface ClusterV2LogItem {
+  host: string;
+  title: string;
+}
+
+/** `current`/`v2` are `new_story`, `story=<id>` or `batch_story=<n>`. */
+export function formatShadowLine(
+  item: ClusterV2LogItem,
+  current: string,
+  v2: string,
+  match?: ClusterV2Pair,
+): string {
+  const head = `news-worker: cluster: shadow host=${item.host || 'unknown'} title=${shortTitle(item.title)}`;
+  return `${head} current=${current} v2=${v2}${match ? ` ${v2MatchFields(match)}` : ''}`;
+}
+
+export function formatJoinLine(item: ClusterV2LogItem, target: string, match: ClusterV2Pair): string {
+  return `news-worker: cluster: join host=${item.host || 'unknown'} title=${shortTitle(item.title)} ${target} ${v2MatchFields(match)}`;
 }
