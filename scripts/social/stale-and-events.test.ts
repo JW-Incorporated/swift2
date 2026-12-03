@@ -4,7 +4,7 @@ import { buildReceipt, causeOf } from './draft-receipt.mjs';
 import { collectGithub } from './prepare-draft-inputs.mjs';
 import { retiredComment, sweep, MAX_RETIRED_PER_RUN } from './retire-stale-drafts.mjs';
 import { staleReason } from './lib/draft-prs.mjs';
-import { COVERED_WINDOW_HOURS, DISPATCH_LABEL, EVENT_DAILY_CAP, EVENT_WINDOW_HOURS, coveredBy, fromRestIssue, isTrustedAuthor, judgeTitle, pickEvents, siteFrontedMoment } from './lib/event-dispatch.mjs';
+import { COVERED_WINDOW_HOURS, DISPATCH_LABEL, EVENT_DAILY_CAP, EVENT_WINDOW_HOURS, coveredBy, eventDayMs, fromRestIssue, isDeclineComment, isTrustedAuthor, judgeTitle, pickEvents, runIssue, siteFrontedMoment, slotsHeld } from './lib/event-dispatch.mjs';
 import { dispatchPicks } from './dispatch-event-drafts.mjs';
 
 const NOW = Date.parse('2026-10-01T12:00:00Z');
@@ -162,6 +162,39 @@ describe('event dispatch', () => {
     const { picks, skipped } = pickEvents({ issues, socialItems: [], nowMs: NOW });
     expect(picks.map((p: { number: number }) => p.number)).toEqual([4]);
     expect(skipped).toEqual([{ number: 6, why: 'older than 48h' }]);
+  });
+
+  // #7381: intake #7375 was filed today about Nov 16 and passed the createdAt window.
+  it('measures the window from the title tail date: stale out, yesterday in, range by latest day, undated and future pass', () => {
+    const t = (tail: string) => `intake: Taylor Swift wins another award${tail}`;
+    expect(eventDayMs(t(' (Billboard, Sep 27-29 2026)'), NOW)).toBe(Date.parse('2026-09-29'));
+    expect(eventDayMs(t(' (Variety, Sept 30-Oct 2 2026)'), Date.parse('2026-10-03'))).toBe(Date.parse('2026-10-02'));
+    const issues = [
+      issue(1, t(' (Us Weekly, Sep 28 2026)')),
+      issue(2, t(' (published 2026-09-26)')),
+      issue(3, t(' (People, Sep 30 2026)')),
+      issue(4, t(' (E! News, Sep 27-29 2026)')),
+      issue(5, t('')),
+      issue(6, t(' (Billboard, Oct 9 2026)')),
+    ];
+    const { picks, skipped } = pickEvents({ issues, socialItems: [], nowMs: NOW, cap: 9 });
+    expect(picks.map((p: { number: number }) => p.number).sort()).toEqual([3, 4, 5, 6]);
+    expect(skipped).toEqual([
+      { number: 1, why: 'event dated 2026-09-28, outside the 48h window' },
+      { number: 2, why: 'event dated 2026-09-26, outside the 48h window' },
+    ]);
+  });
+
+  it('counts the cap by today\'s event-draft runs, and a trusted decline frees its slot', () => {
+    const runs = [{ displayTitle: 'Tree event draft · intake #7' }, { displayTitle: 'Tree event draft · intake #8' }, { displayTitle: 'Tree event draft · intake #9' }];
+    expect(runIssue(runs[0])).toBe(7);
+    expect(slotsHeld(runs, new Set())).toBe(3);
+    expect(slotsHeld(runs, new Set([8]))).toBe(2);
+    expect(slotsHeld([], new Set([3]))).toBe(0);
+    const decline = { body: 'tree: declined for social — 17 days old', user: { login: 'claude[bot]' }, author_association: 'CONTRIBUTOR' };
+    expect(isDeclineComment(decline)).toBe(true);
+    expect(isDeclineComment({ ...decline, user: { login: 'stranger' }, author_association: 'NONE' })).toBe(false);
+    expect(isDeclineComment({ ...decline, body: 'nice post' })).toBe(false);
   });
 });
 

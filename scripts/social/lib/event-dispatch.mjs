@@ -90,6 +90,26 @@ export function storyTokens(title) {
   return titleTokens(String(title ?? '').replace(ATTRIBUTION_RE, ''));
 }
 
+// The window is the EVENT's age when the tail dates it (#7381): the issue's own
+// createdAt lets a story filed today about Nov 16 through. A range counts by its
+// latest day; a date more than 2 days ahead is a mis-parse and ignored.
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const TAIL_DATE_RE = /\b(\d{4})-(\d{2})-(\d{2})\b|\b([a-z]{3,9})\.?\s+(\d{1,2})(?:\s*[-–]\s*(?:([a-z]{3,9})\.?\s+)?(\d{1,2}))?,?\s+(\d{4})\b/gi;
+const DAY_MS = 86_400_000;
+
+/** UTC midnight of the latest day the title's source/date tail names, or null. */
+export function eventDayMs(title, nowMs) {
+  const tail = String(title ?? '').match(ATTRIBUTION_RE)?.[0] ?? '';
+  let latest = null;
+  for (const m of tail.matchAll(TAIL_DATE_RE)) {
+    const [y, mo, d] = m[1] ? [+m[1], +m[2] - 1, +m[3]] : [+m[8], MONTHS.indexOf((m[6] ?? m[4]).slice(0, 3).toLowerCase()), +(m[7] ?? m[5])];
+    const at = Date.UTC(y, mo, d);
+    if (!(mo >= 0 && mo <= 11) || new Date(at).getUTCDate() !== d || at > nowMs + 2 * DAY_MS) continue;
+    latest = Math.max(latest ?? at, at);
+  }
+  return latest;
+}
+
 /** The prose a social item can show this story in. */
 const itemText = (data) => `${data?.body ?? ''} ${data?.campaign ?? ''} ${data?.why ?? ''}`;
 
@@ -157,6 +177,25 @@ export function isTrustedAuthor(issue) {
   return TRUSTED_LOGINS.includes(issue?.author) || TRUSTED_ASSOCIATIONS.includes(issue?.authorAssociation);
 }
 
+// The daily cap counts today's event-draft RUNS (run-name "Tree event draft · intake #N"),
+// which unrelated issue activity cannot bump, minus those Tree declined with its fixed
+// comment (runner prompt tree-event-draft.md step 3). In flight, drafted or failed all hold a slot.
+/** True for Tree's `tree: declined for social — …` comment from a trusted author (a REST comment row). */
+export function isDeclineComment(c) {
+  return /^tree: declined for social\b/i.test(String(c?.body ?? '').trim()) && isTrustedAuthor({ author: c?.user?.login, authorAssociation: c?.author_association });
+}
+
+/** The intake issue number an event-draft run is for, from its displayTitle; null if unreadable. */
+export function runIssue(run) {
+  const m = /intake #(\d+)\b/.exec(run?.displayTitle ?? '');
+  return m ? Number(m[1]) : null;
+}
+
+/** Slots held today: every event-draft run started today except one whose issue Tree declined. */
+export function slotsHeld(runs, declined) {
+  return (runs ?? []).filter((r) => !declined.has(runIssue(r))).length;
+}
+
 /** A REST `issues` row (`gh api repos/:r/issues`) in the shape pickEvents reads; null for a pull request. */
 export function fromRestIssue(row) {
   if (!row || row.pull_request) return null;
@@ -197,6 +236,8 @@ export function pickEvents({ issues, socialItems, siteMoments, nowMs, dispatched
     if (!isTrustedAuthor(issue)) { skip('author is not the news desk or a repo insider'); continue; }
     if ((issue.labels ?? []).includes(DISPATCH_LABEL)) { skip('already dispatched'); continue; }
     if (!(Date.parse(issue.createdAt) >= nowMs - windowHours * 3_600_000)) { skip(`older than ${windowHours}h`); continue; }
+    const day = eventDayMs(issue.title, nowMs);
+    if (day !== null && day + DAY_MS < nowMs - windowHours * 3_600_000) { skip(`event dated ${new Date(day).toISOString().slice(0, 10)}, outside the ${windowHours}h window`); continue; }
     const moment = siteFrontedMoment(issue.title, siteMoments);
     const verdict = judgeTitle(issue.title, { siteFronted: Boolean(moment) });
     if (!verdict.ok) { skip(verdict.why); continue; }

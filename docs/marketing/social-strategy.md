@@ -885,7 +885,11 @@ landed on 2026-10-26 ([#6313](https://github.com/JW-Incorporated/swift2/issues/6
 ops-fixer), so the same-day path is now reachable:
 
 - `scripts/social/lib/event-dispatch.mjs` bounded its scan at
-  `EVENT_WINDOW_HOURS = 24` against this section's 48h — **now 48**.
+  `EVENT_WINDOW_HOURS = 24` against this section's 48h — **now 48**. Since
+  #7381 that 48h is measured from the event date in the intake title's
+  "(Outlet, Mon D YYYY)" tail when it carries one (a range by its latest day),
+  not from when the issue was filed; and the two-a-day cap counts today's
+  event-draft runs, minus those Tree declined, so a decline no longer holds a slot.
 - Its title keyword list (`TIMELY_RE`) was matching wire headlines only
   incidentally, on a stray `album`/`single`/`video` noun, and missing the event
   families the news desk actually files. It now also reads a live debut, an
