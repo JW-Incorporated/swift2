@@ -1,0 +1,58 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-131116283",
+  "media": [
+    "/social/library/photos/wikimedia-131116283.jpg"
+  ],
+  "mediaCredit": "Jackie Vlogs (CC BY 3.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_performing_%22Cruel_Summer%22_on_The_Eras_Tour_(Tampa,_FL_-_Raymond_Jaymes_Stadium_-_April_2023).jpg",
+  "altText": [
+    "Taylor Swift performing \"Cruel Summer\" on the Eras Tour at Raymond Jaymes Stadium on Tampa, FL in April 2023"
+  ],
+  "scheduledAt": "2026-12-03T22:00:00Z",
+  "campaign": "launch:news-surface:day0",
+  "body": "Taylor, enjoying her own music career without anxiety. i read that and had to put my phone down for a second 🥹\n\nshe said it in her Hollywood Reporter cover interview, sitting down with Julia Roberts of all people. knowing she gets to simply love the work now makes me ridiculously happy\n\nthis is the face i'm picturing: Tampa, arm in the air, grinning at a whole stadium\n\nthe story's up on our live Taylor news feed (link in bio)\nlonglivets.com/?item=e1e8eb7b-337d-4187-8c9d-e11d60017f1a&utm_source=instagram&utm_medium=social&utm_campaign=launch\n\n📸 Jackie Vlogs (CC BY 3.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties",
+  "why": "Dec 3 launch:news-surface DAY 0 beat (control, 22:00Z, no experiment object per calendar). Redraft of refused PR #7391 (judge: site plug read like an ad, Billboard story 3 days old): now a fresher story and the site gets one plain line, no testimonial. Linked live story (inputs liveNews, id e1e8eb7b-337d-4187-8c9d-e11d60017f1a): headline \"Taylor tells The Hollywood Reporter she now enjoys her music career without anxiety in a cover interview with Julia Roberts\", outlet The Hollywood Reporter, on the site since 2026-12-02. The caption states only those facts (THR cover interview, Julia Roberts, enjoys her music career without anxiety); no direct quote invented. Photo = pre-computed pick, downloaded and viewed: Taylor beaming, arm raised, on stage at Raymond James Stadium, Tampa, Eras Tour (matches the Tampa line). No share hook forced.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Leads with the feeling of reading that Taylor now enjoys her career without anxiety, sourced to her THR cover interview with Julia Roberts. The beaming Tampa photo carries the mood and the site is one plain line at the end.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 2,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-03T03:52:29.464Z",
+      "bodyHash": "sha256:772078af41f10dcf1583920cd6cff2acd874dbf09ce4a681685146e9851dae6e",
+      "sig": "289b304e6e9bd8668b2425c7911a2b0849ea523a8ba67cb3370014d4ec94a19d"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-03T03:53:29.908Z",
+    "pr": 7395,
+    "message": "social-tree-approve run 47030992493",
+    "contentHash": "sha256:9073a2033705f5d11aeba612b7e2ddc4c41efc74ce5cb32fb91ad47139beb9bf",
+    "mediaDigest": "sha256:11420f6e3bfc008e6c5a7a1269850e95d1d500604b5e2308d83213dcdf826d21",
+    "sig": "hmac-sha256:b7306e6118ec54597fc8a0a46e9574445cb1fda805e620723a547ecd1fc0ee96"
+  }
+}
