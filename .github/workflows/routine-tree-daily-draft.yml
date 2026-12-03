@@ -8,7 +8,7 @@
 # `apps/web/public/social/**` items — never merges (auto-merge-content.yml
 # lands it on green). Needs `contents: write` + `pull-requests: write` for
 # the PR, `issues: write` for the "social calendar has run dry" coordination
-# issue and the founders-brief listening-scan comment, checked out with
+# issue and the status-page listening-scan comment, checked out with
 # SOCIAL_POSTER_PAT (main is branch-protected; the built-in GITHUB_TOKEN
 # cannot trigger this repo's required `build` check on its own PRs — same
 # reason growth-snapshot.yml / appearance-discovery.yml use the PAT).
