@@ -50,6 +50,11 @@ export const QUALITY_HOLD_REASONS = [
 ] as const;
 export type QualityHoldReason = (typeof QUALITY_HOLD_REASONS)[number];
 
+/** True for a hold reason this gate itself produces; significance, cap, retire and writer/judge holds are not. */
+export function isQualityHoldReason(reason: string | null | undefined): reason is QualityHoldReason {
+  return (QUALITY_HOLD_REASONS as readonly string[]).includes(reason ?? '');
+}
+
 /** The minimal shape this gate needs — a structural subset of
  * `CurrentItem` (not `CurrentItem` itself) so write-time callers can check
  * an `ExtractedCurrentItem` + candidate `imageUrl` + screen result BEFORE a
