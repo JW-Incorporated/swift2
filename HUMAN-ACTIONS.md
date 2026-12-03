@@ -2,9 +2,33 @@
 
 <!-- ha-format: 2 -->
 
-> **27 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **29 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #169 🟡 [DECIDE] #7073 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=7073 -->
+<!-- ha verify: issue-closed 7073 -->
+
+**Why:** Marjorie dispatched it on 2026-11-22 (Add on-era Showgirl photos to the social photo library). Nothing has moved since 2026-11-22. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7073 under stalled.
+
+## #168 🟡 [DECIDE] #6517 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6517 -->
+<!-- ha verify: issue-closed 6517 -->
+
+**Why:** Marjorie dispatched it on 2026-11-01 (Content gaps fans would notice have no taker: route desk:content and experience issues in…). Nothing has moved since 2026-11-22. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6517 under stalled.
 
 ## #167 🟡 [DECIDE] #6558 has had no activity for 4 days (~2 min)
 <!-- ha filed=2026-12-03 -->
