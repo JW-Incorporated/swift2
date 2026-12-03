@@ -1,5 +1,5 @@
 {
-  "note": "Originals (<=1280px wide, or missing from Commons) allowed by the offline gate in scripts/lib/wikimedia-original-gate.mjs. Written by scripts/content/wikimedia-thumbs.mjs --apply; do not hand-edit.",
+  "note": "Originals with no thumbnail width to convert to (<=250px wide, non-photos, or missing from Commons) allowed by the offline gate in scripts/lib/wikimedia-original-gate.mjs; sizes records each original's pixel size. Written by scripts/content/wikimedia-thumbs.mjs --apply; do not hand-edit.",
   "urls": [
     "https://upload.wikimedia.org/wikipedia/commons/0/00/Selena_Gomez_at_the_2024_Golden_Globes_00001.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/1/12/Taylor_Swift_2009_MTV_VMA.jpg",
@@ -97,5 +97,387 @@
     "https://upload.wikimedia.org/wikipedia/commons/f/ff/Joe_Alwyn-2018.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/f/ff/Joe_Alwyn_at_the_2022_TIFF_Premiere_of_Catherine_Called_Birdy_%2852358881656%29_%28cropped%29.jpg"
   ],
-  "missing": []
+  "missing": [],
+  "sizes": {
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/Selena_Gomez_at_the_2024_Golden_Globes_00001.jpg": {
+      "width": 1001,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/1/12/Taylor_Swift_2009_MTV_VMA.jpg": {
+      "width": 768,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg": {
+      "width": 168,
+      "mime": "image/svg+xml"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/1/1c/Taylor_Swift_Fearless_Tour_02.jpg": {
+      "width": 768,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/1/1d/FearlessPrudentialCentMay2010.jpg": {
+      "width": 412,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/1/1d/Taylor_Swift_at_2009_MTV_Video_Music_Awards_%283917030572%29.jpg": {
+      "width": 768,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/1/1e/Joe_Alwyn_during_an_interview%2C_August_2018.png": {
+      "width": 610,
+      "mime": "image/png"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/1/1e/Taylor_Swift_Reputation_Tour31.jpg": {
+      "width": 1032,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/2/20/PreservationHall_2008.jpg": {
+      "width": 465,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/2/21/U.S._Marines_storm_ashore_on_Guadalcanal%2C_7_August_1942_%2880-CF-112-5-3%29.jpg": {
+      "width": 800,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/2/22/Taylor_Swift_-_Speak_Now_tour_2011_01.jpg": {
+      "width": 809,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg": {
+      "width": 559,
+      "mime": "image/svg+xml"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/3/31/Max_Martin.jpg": {
+      "width": 861,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/3/34/Jason_Kelce_2023.png": {
+      "width": 708,
+      "mime": "image/png"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/3/34/Selena_Gomez_at_White_House.jpg": {
+      "width": 959,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/3/37/KaceyMRoundhouse140524_%289%29_%2853727111656%29_%28cropped%29.jpg": {
+      "width": 1097,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/3/3c/Charles_Barkley_in_2026.jpg": {
+      "width": 979,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/3/3f/Roy_E._Disney.jpg": {
+      "width": 785,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/3/3f/The_Tortured_Poets_Department_logo.png": {
+      "width": 1227,
+      "mime": "image/png"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/4/41/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853109384226%29.jpg": {
+      "width": 798,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/4/42/Cardinals_stadium_crop.jpg": {
+      "width": 876,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/4/46/Bon_Iver_2011.jpg": {
+      "width": 1024,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/4/4c/Swift%2C_Taylor_%282007%29.jpg": {
+      "width": 819,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/4/4e/Taylor_Swift_Fearless_Tour_01.jpg": {
+      "width": 1024,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/5/56/Taylor_Swift_Eras_Tour_-_Arlington%2C_TX_-_Folklore_act_3_%28cropped_2%29.jpg": {
+      "width": 1049,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/5/57/Taylor_Swift_Red_Tour_4%2C_2013.jpg": {
+      "width": 998,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/5/5b/2024_Boston_Marathon_Grand_Marshall_Rob_Gronkowski_at_the_starting_line_GLNbbLdWYAAXJW4.jpg": {
+      "width": 1088,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/5/5b/Taylorswiftphoenixchecker500111206.JPG": {
+      "width": 873,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/5/5d/Taylor_Swift_The_Eras_Tour_Midnights_Era_Set_%2853109799784%29_%28cropped%29.jpg": {
+      "width": 771,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/5/5e/Imogen_Heap_keytar_2014.png": {
+      "width": 448,
+      "mime": "image/png"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/5/5e/Taylor_Swift_-_The_1989_World_Tour_-_Ford_Field_003_%28cropped%29.jpg": {
+      "width": 898,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/5/5e/Taylor_Swift_2024_%28cropped%29.jpg": {
+      "width": 840,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/5/5f/Taylor_Swift_-_1989_Tour_Singapore_-_Style_%2823409003734%29.jpg": {
+      "width": 844,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/6/60/JasonKelce.jpg": {
+      "width": 655,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/6/61/Idina_Wallace%2C_by_William_Orpen.jpg": {
+      "width": 1148,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/6/61/Sabrina_Carpenter_-_O2_Arena_2025_-_086_%28cropped_2%29.jpg": {
+      "width": 683,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/6/67/Jason_Sudeikis_2011_%28cropped%29.jpg": {
+      "width": 522,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/6/6d/Scooter_Braun.jpg": {
+      "width": 680,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/6/6e/Taylor_Swift_at_2009_MTV_VMA%27s.jpg": {
+      "width": 768,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/7/71/Taylor_Swift_The_Eras_Tour_1989_Era_Set_%2853109542801%29_%28cropped%29.jpg": {
+      "width": 986,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/7/72/Greta_Lee%2C_Berlinale_2023_%28cropped%29.jpg": {
+      "width": 767,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/7/75/Antonoff_at_Radio_Station.jpg": {
+      "width": 467,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg": {
+      "width": 399,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/7/78/Taylor_Swift_-_ANZ_Stadium_Concert_1989_World_Tour_%2823928940022%29.jpg": {
+      "width": 960,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/7/79/Lucian_Grainge_at_State_of_the_Entertainment_Industry_2018.jpg": {
+      "width": 1007,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/7/7a/ShaniaTwain1.jpg": {
+      "width": 584,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/7/7c/Taylor_Swift_Sydney.jpg": {
+      "width": 679,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/8/81/Taylor_Swift_-_Fearless_Tour_-_Foxboro12.jpg": {
+      "width": 600,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/8/82/Abdul_El-Sayed_meet-and-greet_by_Conlan_Houston_5_%28cropped%29.jpg": {
+      "width": 685,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/8/82/Taylor_Swift_-_The_Life_of_a_Showgirl_Logo.png": {
+      "width": 1000,
+      "mime": "image/png"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/8/82/Taylor_Swift_Speak_Now_Tour_%286820796178%29.jpg": {
+      "width": 1000,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/8/8f/Phil_Collins%2C_2025_for_%22Eras%22.jpg": {
+      "width": 1268,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/8/8f/Taylor_Swift_GMA_2012.jpg": {
+      "width": 954,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/9/92/Taylor_Swift_-_Call_It_What_You_Want.jpg": {
+      "width": 1080,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/9/98/Republic_Records_logo.svg": {
+      "width": 313,
+      "mime": "image/svg+xml"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG": {
+      "width": 860,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/9/9f/DixieChicksMSG062003.jpg": {
+      "width": 1224,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/9/9f/Taylor_Swift_at_2009_MTV_VMA%27s_5.jpg": {
+      "width": 1024,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/a/a2/Taylor_Swift-Speak_Now_World_Tour_Sydney_-_Our_Song.jpg": {
+      "width": 930,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/a/a4/Taylor_Swift_-_RED_Tour_-_LONDON_-_I_Knew_You_Were_Trouble_%28night_4%29.jpg": {
+      "width": 419,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/a/a8/Taylor_Swift%2C_Fearless_tour%2C_Australia%2C_2010.jpg": {
+      "width": 426,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/a/a9/Clara_Bow_1927.jpg": {
+      "width": 1078,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/a/ae/Rob_Gronkowski_after_winning_Super_Bowl_LIII%2C_February_2019.png": {
+      "width": 726,
+      "mime": "image/png"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/b/b2/Taylor_Swift_-_You_Belong_With_Me_-_Fearless_Tour_2010_at_Gillette_Stadium.jpg": {
+      "width": 230,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/b/b2/Taylor_Swift_at_2009_MTV_VMA%27s_2.jpg": {
+      "width": 768,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/b/b5/AndrewLloydWebber3_%28cropped%29.png": {
+      "width": 1256,
+      "mime": "image/png"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/b/b5/Cat_on_a_Hot_Tin_Roof4.jpg": {
+      "width": 763,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/b/bb/Robert_and_Ethel_Kennedy_%281%29.jpg": {
+      "width": 236,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/b/bf/The_Eras_Tour_Logo.png": {
+      "width": 700,
+      "mime": "image/png"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/c/c0/Taylor_Swift.jpg": {
+      "width": 552,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/c/c4/Primavera19_-6_%2848986116446%29_%28cropped%29.jpg": {
+      "width": 900,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/c/c4/Taylor_Swift_Fearless_Tour_05.jpg": {
+      "width": 1024,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/c/c6/Taylor_Swift_-_The_1989_World_Tour_-_LOS_ANGELES_-_Blank_Space.jpg": {
+      "width": 965,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/c/cc/Taylor_Swift_at_2009_MTV_VMA%27s_4.jpg": {
+      "width": 768,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/c/cd/Taylor_Swift_-_SPEAK_NOW_World_Tour_Live_in_Sydney_2012_-_Speak_Now.jpg": {
+      "width": 746,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/c/cf/Elizabeth_Taylor_in_Father_of_the_Bride_trailer.JPG": {
+      "width": 318,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/c/cf/Taylor_Swift_onstage_Ford_Field_in_Detroit_-_The_1989_World_Tour.png": {
+      "width": 482,
+      "mime": "image/png"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/d/d0/New_Heights_logo.svg": {
+      "width": 837,
+      "mime": "image/svg+xml"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/d/d4/Taylor_tokyo_20150506.jpg": {
+      "width": 1280,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/d/d5/Scooter_Braun_Interview_2020.png": {
+      "width": 631,
+      "mime": "image/png"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/d/d8/Taylor_Swift_at_2009_MTV_VMA%27s_3.jpg": {
+      "width": 768,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/d/dd/TaylorSwift_080208_photoby_Adam-Bielawski.jpg": {
+      "width": 800,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/d/de/Taylor_Swift_The_Eras_Tour_1989_Era_Set_%2853109523971%29_%28cropped%29.jpg": {
+      "width": 537,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/e/e4/Guests_at_the_2026_Met_Gala_435_%28Blake_Lively%29.jpg": {
+      "width": 704,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/e/e7/Monte_Lipman_Headshot_Cropped.jpg": {
+      "width": 571,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/e/e8/TaylorSwiftApr09.jpg": {
+      "width": 333,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/e/e9/2009_Justin_Bieber_NYC_1.JPG": {
+      "width": 696,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/e/ea/Kim_Kardashian_and_Kanye_West_at_the_Met_Gala_in_2019.png": {
+      "width": 1280,
+      "mime": "image/png"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/f/f1/Joe_Jonas.jpg": {
+      "width": 960,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/f/f1/Taylor_Swift_during_Fearless_Tour_concert_in_Portland_02.jpg": {
+      "width": 770,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/f/f5/C%C3%A9line_Dion_2012.jpg": {
+      "width": 565,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/f/f5/Taylor_Swift_-_Fearless_Tour_-_Foxboro_01.jpg": {
+      "width": 320,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/f/fd/Sugarland_Babe.png": {
+      "width": 1280,
+      "mime": "image/png"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/f/ff/Joe_Alwyn-2018.jpg": {
+      "width": 1249,
+      "mime": "image/jpeg"
+    },
+    "https://upload.wikimedia.org/wikipedia/commons/f/ff/Joe_Alwyn_at_the_2022_TIFF_Premiere_of_Catherine_Called_Birdy_%2852358881656%29_%28cropped%29.jpg": {
+      "width": 1149,
+      "mime": "image/jpeg"
+    }
+  }
 }
