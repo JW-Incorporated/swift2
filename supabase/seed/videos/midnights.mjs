@@ -138,8 +138,11 @@ export default {
       // No official upload of the work itself exists — it is a theatrical release, then Disney+.
       // Add a `watchUrl`/`platform` pair (#3476) so this stays reachable via
       // the Videos filter as a link-out card even without an embed.
+      // Disney+'s official Taylor's Version trailer (oEmbed-verified 2026-12-02,
+      // author_name "Disney Plus") is the card's embed, so the card shows a
+      // picture; the theatrical trailer keeps its own card below.
       officialUrl: null,
-      media: [],
+      media: [{ ...embed('5UBl0rLEl0w', '2026-12-02'), attribution: 'Disney+ — official YouTube channel (official trailer)' }],
       watchUrl: 'https://disneyplus.com/en-GB/browse/entity-48f31304-ed30-47af-8c7e-83f825129b10',
       platform: 'Disney+',
       sources: [
@@ -150,6 +153,7 @@ export default {
           'People',
           'supports the concert-film record context and Disney+ Taylor\'s Version release',
         ),
+        { ...yt('5UBl0rLEl0w', 'Taylor Swift | The Eras Tour (Taylor’s Version) | Official Trailer | Disney+'), publisher: 'Disney Plus (official YouTube channel)', accessed_at: '2026-12-02', notes: 'official trailer upload — verified via YouTube oEmbed 2026-12-02' },
       ],
     },
     // ── Appearances (YouTube-appearances pass, 2026-08-12) ──────────────────
