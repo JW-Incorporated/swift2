@@ -180,6 +180,26 @@ Finally, verification rereads the rows actually stored. Corroboration requires
 at least two distinct articles from at least two distinct normalised hosts; one
 syndicated or wire article can never corroborate itself.
 
+## Extract outcomes on `news_story` (#7346)
+
+Each cycle the extract stage writes what it last did with a story onto the story row
+(`src/extract/extract-outcome.ts`; latest decision wins): `extract_outcome`,
+`extract_detail` (a reason code, `[a-z0-9_:]`, at most 80 chars), `merged_into_item`,
+`extract_sources` / `extract_hosts` (source and distinct-host counts at the decision)
+and `extract_at`. A failed write is logged and counted (`outcomeRecordFailed`), never an
+error; before the migration it is skipped and counted as schema-pending.
+
+| `extract_outcome` | `extract_detail` | When |
+|---|---|---|
+| `item_written` | — | a servable `current_item` row was written |
+| `held` | hold reason, `same_event_gate:<code>`, `not_notable:*` or `screened_out` | a held row was written, or the same-event gate held the story |
+| `below_tier_floor` | the worth-gate reason | the two-source / tier floor held it (no row) |
+| `merged` | — or `merge_failed` | folded into an existing item (`merged_into_item`) |
+| `discarded` | `duplicate_of_moment`, `no_new_info`, ... or `merge_failed` | same event, nothing new (`merged_into_item` when an item absorbed its sources) |
+| `attached_to_video` | — | attached to a curated video |
+| `skipped` | the model's skip reason | the extract model skipped it |
+| `deferred` | `extract_unavailable`, `missing_facts`, `writer_deferred`, `judge_deferred`, `significance_deferred`, `merge_rewrite_deferred`, `writer_budget_exhausted` | left pending for a later cycle; `v2_attempts` shows whether it gave up |
+
 ## What's explicitly NOT in this pass (see the architecture proposal §9)
 
 No `/current` UI surface, no notifications, no Reddit/X/YouTube/Bluesky

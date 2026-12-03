@@ -57,6 +57,8 @@ export interface ExtractStageResult {
   draftCheckTrips: Record<string, number>;
   /** Stories whose advisory-only rewrite did not publish, so the original draft was judged instead. */
   draftFallbacksToOriginal: number;
+  /** Extract-outcome writes that failed (logged, never in `errors`); a missing column is schema-pending instead. */
+  outcomeRecordFailed: number;
   errors: string[];
 }
 
@@ -100,6 +102,7 @@ export function emptyResult(): ExtractStageResult {
     heldPassReasons: {},
     draftCheckTrips: {},
     draftFallbacksToOriginal: 0,
+    outcomeRecordFailed: 0,
     errors: [],
   };
 }

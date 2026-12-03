@@ -63,6 +63,10 @@ vi.mock('./write-knowledge', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./write-knowledge')>()),
   projectKnowledgeDoc: async () => undefined,
 }));
+vi.mock('./extract-outcome', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./extract-outcome')>()),
+  recordExtractOutcome: async () => undefined,
+}));
 
 import { runExtractStage } from './run-extract-stage';
 

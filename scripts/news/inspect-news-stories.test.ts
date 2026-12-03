@@ -79,7 +79,7 @@ describe('shaping', () => {
 
 describe('collect', () => {
   const stories = [
-    { id: 's1', first_seen_at: 'a', canonical_title: 'One', extracted_at: 't', v2_attempts: 1, v2_last_attempt_at: null, source_count: 1, verification_status: 'single_source' },
+    { id: 's1', first_seen_at: 'a', canonical_title: 'One', extracted_at: 't', v2_attempts: 1, v2_last_attempt_at: null, source_count: 1, verification_status: 'single_source', extract_outcome: 'merged', merged_into_item: 'i0', extract_sources: 1, extract_hosts: 1 },
     { id: 's2', first_seen_at: 'b', canonical_title: 'Two', extracted_at: null, v2_attempts: 0, v2_last_attempt_at: null, source_count: 1, verification_status: 'single_source' },
   ];
   const sources = [
@@ -96,6 +96,8 @@ describe('collect', () => {
     expect(doc.storyOutcomes).toEqual({ published: 1, not_extracted: 1 });
     expect(doc.stories[0].sources[0]).toMatchObject({ host: 'a.com', rawTitle: 'Raw one' });
     expect(doc.stories[1].sources[0].rawTitle).toBeNull();
+    expect(doc.stories[0]).toMatchObject({ extractOutcome: 'merged', extractDetail: null, mergedIntoItem: 'i0', extractSources: 1, extractHosts: 1 });
+    expect(doc.stories[1]).toMatchObject({ extractOutcome: null, extractAt: null });
     expect(doc.items[0]).toMatchObject({ state: 'published', hasImageUrl: true, hasEmbed: false });
     expect(db.calls.every((c) => c.ops.every((op) => op === 'select'))).toBe(true);
     expect(buildDocument({ now, days: 1, storyRows: [], sourceRows: [], rawRows: [], itemRows: [] }).stories).toEqual([]);

@@ -23,7 +23,8 @@ export const DEFAULT_DAYS = 14;
 export const MAX_DAYS = 30;
 const PUBLISHED_ERA = 'tloas';
 
-const STORY_COLS = 'id,first_seen_at,canonical_title,extracted_at,v2_attempts,v2_last_attempt_at,source_count,verification_status';
+const STORY_COLS = 'id,first_seen_at,canonical_title,extracted_at,v2_attempts,v2_last_attempt_at,source_count,verification_status,'
+  + 'extract_outcome,extract_detail,merged_into_item,extract_sources,extract_hosts,extract_at';
 const SOURCE_COLS = 'id,story_id,raw_item_id,outlet_name,url,tier,created_at';
 const RAW_COLS = 'id,title,published_at,similarity_key';
 const ITEM_COLS = 'id,story_id,era_id,headline,created_at,observed_on,redline_ok,quality_hold_reason,retracted_at,promoted_to,merged_into,expires_at,media_kind,image_url,embed';
@@ -109,8 +110,8 @@ export function shapeItem(row, now) {
 }
 
 /**
- * The schema records no hold reason for a story: `below_tier_floor` and same-event holds are only logged
- * (run-extract-stage.ts). So the outcome is derived from extracted_at plus the story's current_item rows.
+ * Derived from extracted_at plus the story's current_item rows. The worker's own decision and reason code
+ * (#7346) are reported beside it as extractOutcome / extractDetail; stories extracted before that are null.
  */
 export function storyOutcome(story, items) {
   if (items.some((i) => i.state === 'published')) return 'published';
@@ -128,6 +129,12 @@ export function shapeStory(story, sources, rawById, items) {
     extractedAt: story.extracted_at ?? null,
     v2Attempts: story.v2_attempts ?? null,
     v2LastAttemptAt: story.v2_last_attempt_at ?? null,
+    extractOutcome: story.extract_outcome ?? null,
+    extractDetail: story.extract_detail ?? null,
+    mergedIntoItem: story.merged_into_item ?? null,
+    extractSources: story.extract_sources ?? null,
+    extractHosts: story.extract_hosts ?? null,
+    extractAt: story.extract_at ?? null,
     sourceCount: story.source_count,
     verificationStatus: story.verification_status,
     itemIds: items.map((i) => i.id),

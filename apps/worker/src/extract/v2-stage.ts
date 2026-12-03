@@ -6,6 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { composePost, type ComposeTrace } from './compose-post';
 import { recordDraftChecks, type ExtractStageResult } from './extract-stage-result';
 import { recordV2Attempt } from './v2-retry';
+import { recordExtractOutcome } from './extract-outcome';
 import { buildContextPack, type ContextPack } from './context-pack';
 import { loadEraContext, loadPriorItems } from './context-loader';
 import type { ExtractedCurrentItem, ExtractedFact } from './types';
@@ -134,6 +135,7 @@ export async function composeForStory(
   if (composed.v2.holdReason && DEFERRED_HOLDS.includes(composed.v2.holdReason)) {
     result.v2Deferred += 1;
     await recordV2Attempt(db, result, story.id, story.v2_attempts, 'deferred');
+    await recordExtractOutcome(db, result, story.id, 'deferred', composed.v2.holdReason, { sources });
     return undefined;
   }
   return { item: composed.item, v2: composed.v2 };

@@ -7,6 +7,18 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-02 — News worker: each story records its extract outcome on the story row (#7346)
+
+**Decision (Claude, reversible; data model).** `news_story` gains six nullable columns (migration `20261202020000_news_story_extract_outcome.sql`): `extract_outcome` (CHECK: `item_written`, `merged`, `held`, `skipped`, `below_tier_floor`, `deferred`, `attached_to_video`, `discarded`, or NULL), `extract_detail` (reason code only, `[a-z0-9_:]`, capped at 80 in code), `merged_into_item` (uuid, FK to `current_item` with `on delete set null`, following `current_item.merged_into`), `extract_sources`, `extract_hosts` and `extract_at`. The extract stage writes them through one helper (`apps/worker/src/extract/extract-outcome.ts`) once per story per cycle; the latest decision wins. A failed write is logged and counted (`outcomeRecordFailed` in `cycle complete`), never an error, and never changes a decision; a missing column is pushed as a schema-pending error, so code may land before the migration. Skip, discard and attach-to-video now also log one `news-worker:` line each, in the hold line's format. `inspect-news-stories.yml` reports the new columns.
+
+**Why.** "Why did this story not publish?" took a download of 150 cycle logs joined to a database dump by timestamp (#7328), and a story held by the source floor wrote no row at all, so it looked unprocessed.
+
+**Alternatives.** A separate `news_story_outcome` history table (keeps every cycle's decision): more writes and a join for the common question; the cycle logs already keep history. Free-text reasons: rejected, the repo is public and reasons can carry error text.
+
+**Reversal.** Additive and nullable: revert the code and drop the columns; nothing reads them for a decision.
+
+---
+
 ## 2026-12-02 — The social judge also starts from a trusted dispatch; a clock sweep dispatches it (#7355)
 
 **Decision (Claude, reversible).** `social-draft-judge.yml` gains a second entry point: `workflow_dispatch` on `main` with input `pr`. A new first job, `resolve` (`scripts/social/judge-target.mjs`, no environment, no secrets), gates both entry points: PR open, base `main`, same-repo head, `tree/draft/*` ref, PR author in `TREE_PR_AUTHORS`, every commit author in `TREE_COMMIT_AUTHORS`, and for a dispatch a triggering actor of `sffan15-sys` or `github-actions[bot]`. `judge` runs only on its ok and takes the PR number and head ref from it; `rescue` takes the PR from `judge`; `calibrate` now requires an empty `pr`. A new dispatch-only `social-judge-sweep.yml`, on the 5-minute clock (14-minute gap), dispatches the judge for open drafts that pass `resolve`, whose head is not the judge's or the stamp's own commit, that have a changed queue file without a judge record for its current body, and whose judge runs newer than the head commit allow it; at most 3 per sweep. Only runs for that PR count: a dispatch the new `run-name` titles `social-draft-judge pr=<N>`, or a `pull_request_target` run on the PR's head branch, never a `pull_request_target` `startup_failure` (the blocked start itself), a calibration run or another PR's run; a dispatched run that fails to start counts as a failed attempt. The judge also fails, rather than judges, a PR whose head moved after `resolve` checked it (`RESOLVED_SHA`). A running or successful counted run is a skip; one failed, cancelled or timed-out run gets one retry; two counted runs are a skip, so never more than two judge runs per head commit. A missed skip only costs a duplicate run that finds the judge commit at the head; a wrong skip costs the day's post, so the rule is kept narrow.
