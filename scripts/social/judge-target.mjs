@@ -12,8 +12,10 @@
 // (`sweep`, run by social-judge-sweep.yml on the 5-minute clock).
 //
 // Read-only: every PR fact comes from the API as DATA (queue files are read
-// through the contents API, never checked out or executed). The only write is
-// `sweep --dispatch`, which dispatches social-draft-judge.yml on main.
+// through the contents API, never checked out or executed). The only writes are
+// `sweep --dispatch`'s: it adds the social-draft label to a Tree draft holding queue
+// files that lacks it (#7394; social-approval-notify.yml cannot start either), and
+// dispatches social-draft-judge.yml on main.
 //
 // resolve: node judge-target.mjs resolve --pr N --repo OWNER/NAME
 //          (EVENT_NAME / TRIGGERING_ACTOR from the env gate a workflow_dispatch)
@@ -22,6 +24,7 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { DRAFT_LABEL } from './lib/draft-prs.mjs';
 import { bodyHash } from './lib/judge-rubric.mjs';
 import { TREE_COMMIT_AUTHORS, TREE_PR_AUTHORS, buildMeta, ghApiJson, isTreeDraftRef, normalizePrNumber } from './tree-approve-gate.mjs';
 
@@ -133,15 +136,17 @@ export function runsForHead(judgeRuns, { pr, headRef, committedAt }) {
  * cancelled or timed_out (one retry; never more than two judge runs per head commit).
  */
 export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [] }) {
-  const skip = (reason, n = pr) => ({ pr: String(n), decision: 'skip', reason });
+  let draft = false;
+  const skip = (reason, n = pr) => ({ pr: String(n), decision: 'skip', reason, draft });
   const r = resolveTarget({ repo, pr, ghApi });
   if (!r.ok) return { ...skip(r.reason, r.pr || pr), error: Boolean(r.error) };
   const head = ghApi(`repos/${repo}/commits/${r.headSha}`);
   const subject = String(head?.commit?.message ?? '').split('\n')[0];
-  if (isMachineryCommit({ email: head?.commit?.author?.email, subject })) return skip('machinery-head', r.pr);
   const files = listPages(ghApi, `repos/${repo}/pulls/${r.pr}/files`)
     .filter((f) => f?.status !== 'removed' && QUEUE_RE.test(f?.filename ?? ''))
     .map((f) => f.filename);
+  draft = files.length > 0;
+  if (isMachineryCommit({ email: head?.commit?.author?.email, subject })) return skip('machinery-head', r.pr);
   if (files.length === 0) return skip('no-queue-files', r.pr);
   const unjudged = files.filter((f) => !hasCurrentJudgeRecord(readQueueItem(ghApi, repo, f, r.headSha)));
   if (unjudged.length === 0) return skip('already-judged', r.pr);
@@ -151,15 +156,18 @@ export function decidePr({ repo, pr, ghApi = ghApiJson, judgeRuns = [] }) {
   if (counted.some((run) => run?.status !== 'completed')) return skip('judge-in-flight', r.pr);
   if (counted.length >= 2) return skip('judge-attempts-spent', r.pr);
   if (counted.length === 1 && ['success', 'skipped'].includes(counted[0]?.conclusion)) return skip('judge-ran-after-head', r.pr);
-  return { pr: r.pr, decision: 'needs-judge', reason: `unjudged=${unjudged.length}` };
+  return { pr: r.pr, decision: 'needs-judge', reason: `unjudged=${unjudged.length}`, draft };
 }
 
 const runGh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
-/** One line per open Tree draft PR; with `dispatch`, starts the judge for at most MAX_DISPATCHES of them. */
+/**
+ * One line per open Tree draft PR; with `dispatch`, labels each one decidePr marks `draft` that
+ * lacks DRAFT_LABEL (a failure is a warning), then starts the judge for at most MAX_DISPATCHES.
+ */
 export function sweep({ repo, dispatch = false, ghApi = ghApiJson, gh = runGh, log = console.log }) {
   const open = listPages(ghApi, `repos/${repo}/pulls?state=open`).filter((p) => isTreeDraftRef(p?.head?.ref));
-  const result = { decisions: [], dispatched: [], errors: 0 };
+  const result = { decisions: [], labelled: [], dispatched: [], errors: 0 };
   if (open.length === 0) {
     log('judge-target: no open Tree draft PRs');
     return result;
@@ -174,6 +182,19 @@ export function sweep({ repo, dispatch = false, ghApi = ghApiJson, gh = runGh, l
     }
     if (d.error) result.errors += 1;
     result.decisions.push(d);
+    if (d.draft && !(p.labels ?? []).some((l) => l?.name === DRAFT_LABEL)) {
+      if (!dispatch) {
+        log(`#${d.pr} would-label ${DRAFT_LABEL}`);
+      } else {
+        try {
+          gh(['pr', 'edit', d.pr, '--repo', repo, '--add-label', DRAFT_LABEL]);
+          result.labelled.push(d.pr);
+          log(`#${d.pr} labelled ${DRAFT_LABEL}`);
+        } catch (err) {
+          log(`::warning::#${d.pr} label failed: ${String(err?.message ?? err).split('\n')[0]}`);
+        }
+      }
+    }
     if (d.decision !== 'needs-judge') {
       log(`#${d.pr} skip ${d.reason}`);
       continue;

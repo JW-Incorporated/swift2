@@ -20,6 +20,9 @@
 # Dispatch-only: the 5-minute clock (scripts/ops/clock-table.json) starts it.
 # Reads PR files through the API as data; never checks out or runs PR content.
 # Never merges, approves, stamps or posts; the judge it starts is unchanged.
+# Its one other write, ahead of any dispatch: the social-draft label on each
+# Tree draft holding queue files that lacks it (#7394): social-approval-notify.yml applied it, but runs
+# on the same blocked trigger. A failed label is a warning, never a stop.
 name: social-judge-sweep
 
 on:
@@ -27,7 +30,7 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write # adds the social-draft label to a Tree draft that lacks it (#7394)
   actions: write
 
 concurrency:

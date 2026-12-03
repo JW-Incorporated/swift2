@@ -125,20 +125,75 @@ describe('sweep', () => {
     expect(run(routes, true).calls).toEqual([['workflow', 'run', 'social-draft-judge.yml', '--ref', 'main', '-f', 'pr=12']]);
   });
 
-  const sweepWorld = (prs: number[]) => {
+  const sweepWorld = (prs: number[], { labels = [{ name: 'social-draft' }], over = {} }: { labels?: unknown[]; over?: Parameters<typeof world>[0] } = {}) => {
     const routes: Routes = {
-      [`repos/${REPO}/pulls?state=open&per_page=100&page=1`]: [...prs.map((n) => ({ number: n, head: { ref: `tree/draft/day-${n}` } })), { number: 99, head: { ref: 'feature/x' } }],
+      [`repos/${REPO}/pulls?state=open&per_page=100&page=1`]: [...prs.map((n) => ({ number: n, head: { ref: `tree/draft/day-${n}` }, labels })), { number: 99, head: { ref: 'feature/x' }, labels: [] }],
       [runsPath]: { workflow_runs: [] },
     };
-    for (const n of prs) Object.assign(routes, world({ pr: n }));
+    for (const n of prs) Object.assign(routes, world({ ...over, pr: n }));
     return routes;
   };
-  const run = (routes: Routes, dispatch: boolean) => {
+  const run = (routes: Routes, dispatch: boolean, failOn = '') => {
     const calls: string[][] = [];
     const logs: string[] = [];
-    const res = sweep({ repo: REPO, dispatch, ghApi: fakeApi(routes), gh: (a: string[]) => { calls.push(a); return ''; }, log: (l: string) => logs.push(l) });
+    const gh = (a: string[]) => {
+      calls.push(a);
+      if (failOn && a[0] === failOn) throw new Error('HTTP 403 Resource not accessible by integration\nmore');
+      return '';
+    };
+    const res = sweep({ repo: REPO, dispatch, ghApi: fakeApi(routes), gh, log: (l: string) => logs.push(l) });
     return { res, calls, logs };
   };
+  const LABEL_CALL = ['pr', 'edit', '12', '--repo', REPO, '--add-label', 'social-draft'];
+  const DISPATCH_CALL = ['workflow', 'run', 'social-draft-judge.yml', '--ref', 'main', '-f', 'pr=12'];
+  describe('the social-draft label (#7394)', () => {
+    it('labels an unlabelled Tree draft, then dispatches the judge', () => {
+      const { calls, logs, res } = run(sweepWorld([12], { labels: [{ name: 'tree' }] }), true);
+      expect(calls).toEqual([LABEL_CALL, DISPATCH_CALL]);
+      expect(logs).toEqual(['#12 labelled social-draft', '#12 dispatched unjudged=1']);
+      expect(res.labelled).toEqual(['12']);
+    });
+    it('an already labelled draft gets no edit call', () => {
+      expect(run(sweepWorld([12]), true).calls).toEqual([DISPATCH_CALL]);
+    });
+    it('labels a draft it does not dispatch this tick (already judged, machinery head)', () => {
+      const judgedWorld = sweepWorld([12], { labels: [], over: { contents: { 'social/queue/a.json': judged } } });
+      expect(run(judgedWorld, true)).toMatchObject({ calls: [LABEL_CALL], logs: ['#12 labelled social-draft', '#12 skip already-judged'] });
+      const machinery = sweepWorld([12], { labels: [], over: { head: { commit: { message: 'social: judge rewrite and scores (PR #12)', author: { email: MACHINERY_EMAIL }, committer: { date: HEAD_DATE } } } } });
+      expect(run(machinery, true).calls).toEqual([LABEL_CALL]);
+    });
+    const never: Array<[string, Parameters<typeof world>[0]]> = [
+      ['a non-Tree author', { view: { user: { login: 'wjduvall-cmd' } } }],
+      ['a non-Tree commit author', { commits: [{ author: { login: 'mallory' } }] }],
+      ['a fork head', { view: { head: { ref: 'tree/draft/day-12', sha: SHA, repo: { full_name: 'evil/r' } } } }],
+      ['a head that is not a draft branch', { view: { head: { ref: 'social-poster/state-1', sha: SHA, repo: { full_name: REPO } } } }],
+      ['no queue files', { files: [{ filename: 'apps/web/x.ts', status: 'modified' }] }],
+      ['only a removed queue file', { files: [{ filename: 'social/queue/a.json', status: 'removed' }] }],
+    ];
+    for (const [name, over] of never) {
+      it(`never labels ${name}`, () => {
+        const { calls, logs } = run(sweepWorld([12], { labels: [], over }), true);
+        expect(calls).toEqual([]);
+        expect(logs.some((l) => l.includes('label'))).toBe(false);
+      });
+    }
+    it('never labels a non-draft branch in the open list', () => {
+      const routes = sweepWorld([], { labels: [] });
+      routes[`repos/${REPO}/pulls?state=open&per_page=100&page=1`] = [{ number: 99, head: { ref: 'social-poster/state-9' }, labels: [] }];
+      expect(run(routes, true).calls).toEqual([]);
+    });
+    it('a failed label is a warning and the judge is still dispatched', () => {
+      const { calls, logs, res } = run(sweepWorld([12], { labels: [] }), true, 'pr');
+      expect(calls).toEqual([LABEL_CALL, DISPATCH_CALL]);
+      expect(logs).toEqual(['::warning::#12 label failed: HTTP 403 Resource not accessible by integration', '#12 dispatched unjudged=1']);
+      expect(res).toMatchObject({ labelled: [], dispatched: ['12'], errors: 0 });
+    });
+    it('without --dispatch it only prints what it would label', () => {
+      const { calls, logs } = run(sweepWorld([12], { labels: [] }), false);
+      expect(calls).toEqual([]);
+      expect(logs).toEqual(['#12 would-label social-draft', '#12 would-dispatch unjudged=1']);
+    });
+  });
   it('dispatches a fresh draft with exactly the judge workflow call', () => {
     const { calls, logs } = run(sweepWorld([12]), true);
     expect(calls).toEqual([['workflow', 'run', 'social-draft-judge.yml', '--ref', 'main', '-f', 'pr=12']]);
