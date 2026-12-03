@@ -9,7 +9,9 @@ import {
   indexApiResponse,
   normalizeTitle,
   parseCommonsUrl,
+  pickThumbWidth,
   planUrl,
+  THUMB_WIDTH_LADDER,
   titleFromSegment,
 } from './wikimedia-thumbs.mjs';
 
@@ -72,16 +74,24 @@ describe('indexApiResponse / planUrl', () => {
     expect(plan).toEqual({ action: 'replace', to: 'https://upload.wikimedia.org/x/thumb/a.jpg/1280px-a.jpg' });
   });
 
-  it('keeps small originals, standard thumbs, and reports missing', () => {
-    const small = { url: ORIG, thumburl: ORIG, width: 800, height: 600, mime: 'image/jpeg' };
-    expect(planUrl(parseCommonsUrl(ORIG), small)).toEqual({ action: 'known-small', to: ORIG });
-    expect(planUrl(parseCommonsUrl(THUMB), { ...small, width: 4000 })).toEqual({ action: 'keep' });
+  it('converts mid-size originals to a ladder thumb, keeps tiny ones, standard thumbs, and reports missing', () => {
+    const mid = { url: ORIG, thumburl: ORIG, width: 800, height: 600, mime: 'image/jpeg' };
+    expect(planUrl(parseCommonsUrl(ORIG), mid)).toEqual({
+      action: 'replace',
+      to: `${BASE}/thumb/6/6d/Taylor_Swift_Fearless_-_New_Jersey%2C_2018.jpg/500px-Taylor_Swift_Fearless_-_New_Jersey%2C_2018.jpg`,
+    });
+    expect(planUrl(parseCommonsUrl(ORIG), { ...mid, width: 200 })).toEqual({ action: 'known-small', to: ORIG });
+    expect(planUrl(parseCommonsUrl(THUMB), { ...mid, width: 4000 })).toEqual({ action: 'keep' });
     expect(planUrl(parseCommonsUrl(ORIG), null)).toEqual({ action: 'missing' });
   });
 
-  it('swaps a thumb wider than its source for the original, and a non-standard width for 1280', () => {
+  it('swaps a thumb wider than its source for a ladder thumb, and a non-standard width for 1280', () => {
     const t500 = parseCommonsUrl(`${BASE}/thumb/6/6d/F.jpg/500px-F.jpg`);
     expect(planUrl(t500, { url: `${BASE}/6/6d/F.jpg`, width: 300, mime: 'image/jpeg' })).toEqual({
+      action: 'replace',
+      to: `${BASE}/thumb/6/6d/F.jpg/250px-F.jpg`,
+    });
+    expect(planUrl(t500, { url: `${BASE}/6/6d/F.jpg`, width: 200, mime: 'image/jpeg' })).toEqual({
       action: 'known-small',
       to: `${BASE}/6/6d/F.jpg`,
     });
@@ -92,6 +102,24 @@ describe('indexApiResponse / planUrl', () => {
 
   it('canonicalCommonsUrl drops tracking params and the thumb host', () => {
     expect(canonicalCommonsUrl('https://thumb.wikimedia.org/a/b.jpg?utm_source=c')).toBe('https://upload.wikimedia.org/a/b.jpg');
+  });
+});
+
+describe('pickThumbWidth', () => {
+  it('walks the ladder at every boundary', () => {
+    const jpg = 'image/jpeg';
+    const cases: Array<[number, number | null]> = [
+      [4000, 1280], [1281, 1280], [1280, 960], [961, 960], [960, 500], [501, 500], [500, 330],
+      [331, 330], [330, 250], [251, 250], [250, null], [100, null],
+    ];
+    for (const [w, want] of cases) expect(pickThumbWidth(w, jpg)).toBe(want);
+    expect(THUMB_WIDTH_LADDER).toEqual([1920, 1280, 960, 500, 330, 250]);
+  });
+
+  it('leaves non-photos alone at or under 1280px', () => {
+    expect(pickThumbWidth(800, 'image/svg+xml')).toBeNull();
+    expect(pickThumbWidth(800, 'image/tiff')).toBeNull();
+    expect(pickThumbWidth(800, undefined)).toBeNull();
   });
 });
 
@@ -112,6 +140,16 @@ describe('wikimediaOriginalFindings gate', () => {
     expect(f[0].level).toBe('error');
     expect(f[0].message).toContain('1280px-');
     expect(f[0].message).toContain('content/a.mjs');
+  });
+
+  it('reports an allowlisted 600px original with the thumbnail to use, passes a 200px one and an svg', () => {
+    const sized = (width: number, mime = 'image/jpeg') => new Map([[ORIG, { width, mime }]]);
+    const f = wikimediaOriginalFindings(files, sized(600));
+    expect(f).toHaveLength(1);
+    expect(f[0].message).toContain('/500px-Taylor_Swift_Fearless_-_New_Jersey%2C_2018.jpg');
+    expect(wikimediaOriginalFindings(files, sized(200))).toEqual([]);
+    expect(wikimediaOriginalFindings(files, sized(600, 'image/svg+xml'))).toEqual([]);
+    expect(wikimediaOriginalFindings(files, new Map([[ORIG, null]]))).toEqual([]);
   });
 
   it('passes an allowlisted original and a standard thumb, fails a non-standard thumb width', () => {

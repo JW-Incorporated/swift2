@@ -194,7 +194,7 @@ export default {
             focalPoint: '38% 35%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/78/Taylor_Swift_-_ANZ_Stadium_Concert_1989_World_Tour_%2823928940022%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Taylor_Swift_-_ANZ_Stadium_Concert_1989_World_Tour_%2823928940022%29.jpg/500px-Taylor_Swift_-_ANZ_Stadium_Concert_1989_World_Tour_%2823928940022%29.jpg',
             credit: 'Flower Black / Wikimedia Commons, CC BY 2.0',
             caption: 'The stadium bathed in the tour\'s signature light-up wristbands as she crosses a catwalk, ANZ Stadium, Sydney, Dec. 28, 2015.',
             kind: 'reference',
