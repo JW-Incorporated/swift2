@@ -65,9 +65,9 @@ export function embedPassEnabled(env: NodeJS.ProcessEnv = process.env): boolean 
 /**
  * Keeps a published live item's video in step with its story and with the curated lane.
  * - Clear: an embed whose video id the curated seed now cites is removed (the curated lane owns it).
- * - Attach: an item with no embed takes a video from a source of its story, or of a story merged into it,
- *   that attached after the item was
- *   written and within the last EMBED_SOURCE_WINDOW_HOURS, if `resolveYouTubeEmbed` accepts it and it is
+ * - Attach: an item with no embed takes a video from a source of its story that attached after the item was
+ *   written, or from any source of a story merged into it (extraction never saw those), within the last
+ *   EMBED_SOURCE_WINDOW_HOURS, if `resolveYouTubeEmbed` accepts it and it is
  *   neither curated nor already on another live item. A source that fails is retried only while it is
  *   inside that window, so nothing is retried forever and no marker is stored.
  * - One video per item: Taylor Swift's own channel first, then the earliest upload, then the video id.
@@ -174,9 +174,10 @@ async function loadMergedInto(db: SupabaseClient, storyIds: string[], result: Em
     .in('id', storyIds)
     .not('merged_into_item', 'is', null)
     .limit(MAX_SOURCE_ROWS);
-  if (error && !isMissingColumn(error)) throw new Error(`merged story load failed: ${error.message}`);
   if (error) {
-    warn(result, `embed pass used own stories only: news_story.merged_into_item does not exist yet (${error.message})`);
+    warn(result, isMissingColumn(error)
+      ? `embed pass used own stories only: news_story.merged_into_item does not exist yet (${error.message})`
+      : `embed pass used own stories only: merged story load failed: ${error.message}`);
     return new Map();
   }
   return new Map(((data ?? []) as { id: string; merged_into_item: string }[]).map((row) => [row.id, row.merged_into_item]));
@@ -210,8 +211,9 @@ async function attachLateEmbeds(
     if (result.attached >= MAX_EMBEDS_ATTACHED_PER_RUN) break;
     const writtenAt = item.created_at ? Date.parse(item.created_at) : 0;
     const late = candidates
-      .filter((candidate) => candidate.story_id === item.story_id || mergedInto.get(candidate.story_id) === item.id)
-      .filter((candidate) => Date.parse(candidate.created_at) > writtenAt)
+      .filter((candidate) =>
+        (candidate.story_id === item.story_id && Date.parse(candidate.created_at) > writtenAt) ||
+        mergedInto.get(candidate.story_id) === item.id)
       .filter((candidate, index, all) => all.findIndex((other) => other.videoId === candidate.videoId) === index)
       .slice(0, MAX_CANDIDATES_PER_ITEM);
     const accepted: { source: Candidate; embed: CurrentItemEmbed }[] = [];
