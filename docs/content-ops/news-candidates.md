@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Wears Micro Shorts with Monse Fringe Jacket
+
+- first seen: 2026-12-03 08:02 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift was spotted wearing micro shorts paired with a Monse jacket featuring fringe details. The outfit showcases her unique fashion sense.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-styles-micro-shorts-062809017.html
+
+## Taylor Swift Stuns in Pink Mini Dress with Sparkling Rings
+
+- first seen: 2026-12-03 08:02 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift showcases a radiant look in a pink mini dress while wearing sparkling wedding rings, as reported by HELLO!. Her stylish appearance highlights her fashion sense and accessorizing choices.
+- sources:
+  - [unverified] HELLO! — https://www.hellomagazine.com/us/938718/taylor-swift-is-glowing-in-pink-mini-dress-with-sparkling-wedding-rings-on-display/
+
 ## Taylor Swift Discusses AI and Human Experience
 
 - first seen: 2026-12-03 07:01 UTC | category: music | importance: 6
@@ -994,20 +1010,3 @@ Stories: 120
 - summary: Taylor Swift has been impacted by a new tax introduced by Zohran Mamdani, resulting in a substantial financial obligation. The legislation is aimed at increasing taxes on wealthy individuals.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/news/politics/articles/taxing-rich-taylor-swift-hit-180324502.html
-
-## Taylor Swift Faces Extra Costs for NYC Homes
-
-- first seen: 2026-11-30 19:41 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is set to incur an additional $133,000 charge for her multimillion-dollar homes in New York City. This development highlights the financial implications of her real estate investments.
-- sources:
-  - [unverified] www.instyle.com — https://www.instyle.com/taylor-swift-new-york-city-homes-cost-extra-tax-law-12289578
-
-## Taylor Swift and Ella Langley Lead Billboard Year-End Charts
-
-- first seen: 2026-11-30 19:41 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift and Ella Langley have been recognized at the top of the Billboard year-end charts, highlighting their impact in the music industry this year.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/apple-music-replay-2026-drake-ella-langley-1236391360/
-  - [unverified] upi — https://www.upi.com/Entertainment_News/Music/2026/11/30/billboard-year-end-charts-taylor-swift/9971796060969/
