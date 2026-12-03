@@ -55,6 +55,7 @@ jobs:
     # routine-marjorie-brief.yml's deliver job); checkout stays pinned to main.
     environment: ops
     permissions:
+      actions: read
       contents: read
       issues: write
       pull-requests: read
