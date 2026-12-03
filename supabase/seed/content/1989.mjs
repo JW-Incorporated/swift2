@@ -1461,7 +1461,7 @@ export default {
       snippet:
         '"There are going to be people along the way who will try to undercut your success or take credit for your accomplishments or your fame" — her message to young women, accepting music\'s top prize for the second time.',
       sourceUrl: 'https://www.billboard.com/music/awards/taylor-swift-album-of-the-year-speech-credit-for-fame-6875390/',
-      thumbnailUrl: 'https://ra-grammy-media.ncp.consulting/uploads/2026/05/Grammy-Rewind_Taylor-Swift_Hero_1920x1080.avif',
+      thumbnailUrl: 'https://i.guim.co.uk/img/media/338849e33c7e6b53df14a7f5a00183b2a31d1203/0_48_2640_1584/master/2640.jpg?crop=none&dpr=1&s=none&width=1000',
       relatedIds: [
         'moment:vault-1989-the-night-famous-premiered-and-she-said-no',
         'moment:vault-fearless-fearless-makes-her-the-youngest-album-of-the-year-winner-for',
@@ -1487,15 +1487,7 @@ export default {
             url: 'https://www.youtube.com/watch?v=dMCAEUb0h34',
           },
         ],
-        // Photo-enrichment run 11 (2026-07-18, #762): focal point set by
-        // viewing — press-room shot, three gramophones at chest height,
-        // face centered high.
         photos: [
-          {
-            url: 'https://ra-grammy-media.ncp.consulting/uploads/2026/05/Grammy-Rewind_Taylor-Swift_Hero_1920x1080.avif',
-            credit: 'The Recording Academy',
-            focalPoint: '50% 22%',
-          },
           // Photo pass 2026-07-19 (10-defining-events, docs/decisions.md):
           // every real, verified photo found from the Feb. 15, 2016 ceremony.
           {
