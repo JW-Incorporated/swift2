@@ -4,7 +4,7 @@ import { buildReceipt, causeOf } from './draft-receipt.mjs';
 import { collectGithub } from './prepare-draft-inputs.mjs';
 import { retiredComment, sweep, MAX_RETIRED_PER_RUN } from './retire-stale-drafts.mjs';
 import { staleReason } from './lib/draft-prs.mjs';
-import { COVERED_WINDOW_HOURS, DISPATCH_LABEL, EVENT_DAILY_CAP, EVENT_WINDOW_HOURS, coveredBy, fromRestIssue, isTrustedAuthor, judgeTitle, pickEvents, siteFrontedMoment } from './lib/event-dispatch.mjs';
+import { COVERED_WINDOW_HOURS, DISPATCH_LABEL, EVENT_DAILY_CAP, EVENT_WINDOW_HOURS, coveredBy, eventDayMs, fromRestIssue, isDeclineComment, isTrustedAuthor, judgeTitle, pickEvents, runIssue, siteFrontedMoment, eventSlotsHeld, EVENT_RUN_CEILING } from './lib/event-dispatch.mjs';
 import { dispatchPicks } from './dispatch-event-drafts.mjs';
 
 const NOW = Date.parse('2026-10-01T12:00:00Z');
@@ -162,6 +162,72 @@ describe('event dispatch', () => {
     const { picks, skipped } = pickEvents({ issues, socialItems: [], nowMs: NOW });
     expect(picks.map((p: { number: number }) => p.number)).toEqual([4]);
     expect(skipped).toEqual([{ number: 6, why: 'older than 48h' }]);
+  });
+
+  // #7381: intake #7375 was filed today about Nov 16 and passed the createdAt window.
+  it('measures the window from the title tail date: stale out, yesterday in, range by latest day, undated and future pass', () => {
+    const t = (tail: string) => `intake: Taylor Swift wins another award${tail}`;
+    expect(eventDayMs(t(' (Billboard, Sep 27-29 2026)'), NOW)).toBe(Date.parse('2026-09-29'));
+    expect(eventDayMs(t(' (Variety, Sept 30-Oct 2 2026)'), Date.parse('2026-10-03'))).toBe(Date.parse('2026-10-02'));
+    const issues = [
+      issue(1, t(' (Us Weekly, Sep 28 2026)')),
+      issue(2, t(' (published 2026-09-26)')),
+      issue(3, t(' (People, Sep 30 2026)')),
+      issue(4, t(' (E! News, Sep 27-29 2026)')),
+      issue(5, t('')),
+      issue(6, t(' (Billboard, Oct 9 2026)')),
+    ];
+    const { picks, skipped } = pickEvents({ issues, socialItems: [], nowMs: NOW, cap: 9 });
+    expect(picks.map((p: { number: number }) => p.number).sort()).toEqual([3, 4, 5, 6]);
+    expect(skipped).toEqual([
+      { number: 1, why: 'event dated 2026-09-28, outside the 48h window' },
+      { number: 2, why: 'event dated 2026-09-26, outside the 48h window' },
+    ]);
+  });
+
+  it('skips an event whose UTC day ended more than 48h ago, to the second, and reads "Sep. 30 2026"', () => {
+    const edge = { ...issue(1, 'intake: Taylor Swift wins another award (Billboard, Sep 28 2026)'), createdAt: '2026-09-30T23:00:00Z' };
+    const at = Date.parse('2026-10-01T00:00:00Z');
+    expect(pickEvents({ issues: [edge], socialItems: [], nowMs: at }).picks).toHaveLength(1);
+    expect(pickEvents({ issues: [edge], socialItems: [], nowMs: at + 1000 }).skipped).toEqual([{ number: 1, why: 'event dated 2026-09-28, outside the 48h window' }]);
+    expect(eventDayMs('intake: x wins (People, Sep. 30 2026)', NOW)).toBe(Date.parse('2026-09-30'));
+  });
+
+  describe('eventSlotsHeld', () => {
+    const run = (n: number | null, hoursAgo = 2) => ({ displayTitle: n === null ? 'Tree event draft' : `Tree event draft · intake #${n}`, createdAt: ago(hoursAgo) });
+    const declineOf = (number: number, hoursAgo = 1) => ({ number, createdAt: ago(hoursAgo) });
+    const held = (args: Record<string, unknown>) => eventSlotsHeld({ nowMs: NOW, ...args });
+
+    it('frees a slot only for a decline posted after its run started', () => {
+      expect(runIssue(run(7))).toBe(7);
+      expect(held({ runs: [run(7), run(8)] }).held).toBe(2);
+      expect(held({ runs: [run(7), run(8)], declines: [declineOf(8, 1)] })).toMatchObject({ held: 1, declined: 1 });
+      expect(held({ runs: [run(7), run(8, 2)], declines: [declineOf(8, 30)] }).held).toBe(2);
+    });
+    it('a run with no readable issue number holds a slot', () => {
+      expect(held({ runs: [run(null)], declines: [declineOf(7)] }).held).toBe(1);
+    });
+    it('stops at the run ceiling however many were declined', () => {
+      const all = (k: number) => Array.from({ length: k }, (_, i) => i + 1);
+      expect(EVENT_RUN_CEILING).toBe(4);
+      expect(held({ runs: all(2).map((n) => run(n)), declines: all(2).map((n) => declineOf(n)) })).toMatchObject({ held: 0, ceilingHit: false });
+      // Three declined runs leave one run under the ceiling, so only one slot may open.
+      expect(held({ runs: all(3).map((n) => run(n)), declines: all(3).map((n) => declineOf(n)) })).toMatchObject({ held: EVENT_DAILY_CAP - 1, ceilingHit: false });
+      expect(held({ runs: all(4).map((n) => run(n)), declines: all(4).map((n) => declineOf(n)) })).toMatchObject({ held: EVENT_DAILY_CAP, ceilingHit: true });
+    });
+    it('holds a slot for a freshly labelled issue whose run is not listed yet, never twice', () => {
+      const labelled = (minutesAgo: number) => [{ number: 9, updatedAt: new Date(NOW - minutesAgo * 60_000).toISOString() }];
+      expect(held({ recentLabelled: labelled(2) })).toMatchObject({ held: 1, pending: 1 });
+      expect(held({ runs: [run(9)], recentLabelled: labelled(2) })).toMatchObject({ held: 1, pending: 0 });
+      expect(held({ recentLabelled: labelled(20) })).toMatchObject({ held: 0, pending: 0 });
+    });
+  });
+
+  it('trusts only Tree\'s own decline comment', () => {
+    const decline = { body: 'tree: declined for social — 17 days old', user: { login: 'claude[bot]' }, author_association: 'CONTRIBUTOR' };
+    expect(isDeclineComment(decline)).toBe(true);
+    expect(isDeclineComment({ ...decline, user: { login: 'stranger' }, author_association: 'NONE' })).toBe(false);
+    expect(isDeclineComment({ ...decline, body: 'nice post' })).toBe(false);
   });
 });
 
