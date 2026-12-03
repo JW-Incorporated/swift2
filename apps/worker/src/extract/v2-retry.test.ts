@@ -1,5 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { describe, expect, it, vi } from 'vitest';
+
+const recordOutcome = vi.hoisted(() => vi.fn(async () => undefined));
+vi.mock('./extract-outcome', () => ({ recordExtractOutcome: recordOutcome }));
+
 import { emptyResult } from './extract-stage-result';
 import { loadPendingStories, recordV2Attempt, V2_RETRY_GAP_MS } from './v2-retry';
 import { writerMode } from './v2-stage';
@@ -127,6 +131,19 @@ describe('recordV2Attempt', () => {
     expect(patches[0]).toMatchObject({ v2_attempts: 3, extracted_at: expect.any(String), v2_last_attempt_at: expect.any(String) });
     expect(result.v2GaveUp).toBe(1);
     expect(result.v2GaveUpReasons).toEqual({ missing_facts: 1 });
+    warn.mockRestore();
+  });
+
+  it('records the give-up as the story outcome, after the attempt write', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    recordOutcome.mockClear();
+    const { db } = attemptDb([ROW]);
+    const result = emptyResult();
+    await recordV2Attempt(db, result, 's1', 2, 'deferred');
+    expect(recordOutcome.mock.calls).toEqual([[db, result, 's1', 'discarded', 'gave_up']]);
+    recordOutcome.mockClear();
+    await recordV2Attempt(attemptDb([ROW]).db, emptyResult(), 's1', 0, 'deferred');
+    expect(recordOutcome).not.toHaveBeenCalled();
     warn.mockRestore();
   });
 

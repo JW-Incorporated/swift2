@@ -102,6 +102,7 @@ export async function runCycle(
       heldPassReasons: {},
       draftCheckTrips: {},
       draftFallbacksToOriginal: 0,
+      outcomeRecordFailed: 0,
       errors: [],
     },
     cluster: emptyClusterV2Stats(),

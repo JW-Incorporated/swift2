@@ -4,6 +4,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ExtractStageResult } from './extract-stage-result';
+import { recordExtractOutcome } from './extract-outcome';
 
 export const V2_MAX_ATTEMPTS = 3;
 export const V2_RETRY_GAP_MS = 2 * 60 * 60 * 1000;
@@ -93,6 +94,7 @@ export async function recordV2Attempt(
     result.v2GaveUp += 1;
     result.v2GaveUpReasons[reason] = (result.v2GaveUpReasons[reason] ?? 0) + 1;
     console.warn(`news-worker: story ${storyId} gave up after ${outcome.attempts} v2 attempts (${reason})`);
+    await recordExtractOutcome(db, result, storyId, 'discarded', 'gave_up');
   }
   return { attempts: outcome.attempts, gaveUp: outcome.gaveUp, reason };
 }

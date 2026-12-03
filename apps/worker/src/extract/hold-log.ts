@@ -4,9 +4,9 @@ import { hostOf } from './worth-gate';
 const HEADLINE_MAX = 140;
 const TIER_ORDER: readonly SourceTier[] = ['official', 'established', 'fan', 'unverified'];
 
-/** One greppable line per hold or LLM skip. Public news text only: headline, hosts, tier, story id. */
+/** One greppable line per hold, LLM skip, discard or attach-to-video. Public news text only: headline, hosts, tier, story id. */
 export function logExtractOutcome(
-  kind: 'held' | 'skipped',
+  kind: 'held' | 'skipped' | 'discarded' | 'attached_to_video',
   reason: string,
   storyId: string,
   headline: string,

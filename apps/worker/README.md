@@ -180,6 +180,45 @@ Finally, verification rereads the rows actually stored. Corroboration requires
 at least two distinct articles from at least two distinct normalised hosts; one
 syndicated or wire article can never corroborate itself.
 
+## Extract outcomes on `news_story` (#7346)
+
+Each cycle the extract stage writes what it last did with a story onto the story row
+(`src/extract/extract-outcome.ts`; latest decision wins): `extract_outcome`,
+`extract_detail` (a reason code, `[a-z0-9_:]`, at most 80 chars), `merged_into_item` (the
+item a merge targeted, and also the item that absorbed a discarded story's sources; no
+foreign key, because `current_item.story_id` already references `news_story` and the cycle
+would break restore order, so it can point at an item later deleted: left-join it),
+`extract_sources` / `extract_hosts` (source and distinct-host counts at the decision)
+and `extract_at`. A failed write is logged and counted (`outcomeRecordFailed`), never an
+error; before the migration it is skipped and counted as schema-pending.
+`extract_at` is when the outcome was last recorded; it is not `extracted_at`, which is
+when the story left the pending queue.
+
+| `extract_outcome` | `extract_detail` | When |
+|---|---|---|
+| `item_written` | — | a servable `current_item` row was written |
+| `held` | hold reason, `same_event_gate:<code>`, `not_notable:*` or `screened_out` | a held row was written, or the same-event gate held the story |
+| `below_tier_floor` | the worth-gate reason | the two-source / tier floor held it (no row) |
+| `merged` | — | folded into an existing item (`merged_into_item`) |
+| `discarded` | see below | not published as its own item |
+| `attached_to_video` | — | attached to a curated video |
+| `skipped` | the model's skip reason; `theories_only` (only fan theories came back) or `no_current_item` | no item to publish |
+| `deferred` | `extract_unavailable`, `missing_facts`, `writer_deferred`, `judge_deferred`, `significance_deferred`, `merge_rewrite_deferred`, `writer_budget_exhausted` | left pending for a later cycle |
+
+`discarded` details (`dedupe-gate.ts` sets `outcomeCode`; the stage maps the rest):
+
+| `extract_detail` | Path | `merged_into_item` |
+|---|---|---|
+| `no_new_info` | the same-event gate found no new information, or the fact merge added no fact | the matched item |
+| `duplicate_of_moment` | same event as a curated moment | — |
+| `legacy_item_vs_v2_original` | a legacy item matched a v2 original | the original |
+| `merge_target_missing` | the matched item was not among the loaded candidates | the matched item |
+| `merge_call_failed` | the merge model call threw | the matched item |
+| `merge_unavailable` | the merge model was unavailable or capped | the matched item |
+| `merge_limit` | the merge output exceeded its length limits | the matched item |
+| `merge_failed` | reading or writing the original failed (nothing merged) | — |
+| `gave_up` | the last retry was used (`v2-retry.ts`); the story is marked extracted and never retried | — |
+
 ## What's explicitly NOT in this pass (see the architecture proposal §9)
 
 No `/current` UI surface, no notifications, no Reddit/X/YouTube/Bluesky

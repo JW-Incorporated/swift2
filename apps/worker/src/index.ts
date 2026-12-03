@@ -96,6 +96,7 @@ async function main() {
     tierCounts: result.extract.tierCounts,
     theoriesUpserted: result.extract.theoriesUpserted,
     theoryHoldReasons: result.extract.theoryHoldReasons,
+    outcomeRecordFailed: result.extract.outcomeRecordFailed,
     ...runStats,
     errorCount: result.errors.length,
     schemaPending: pendingErrors.length,
