@@ -28,6 +28,7 @@ import { samePicturePostedAs } from './lib/image-reuse.mjs';
 import { listOpenDraftPrs, readPrQueueItems } from './lib/draft-prs.mjs';
 import { fromRestIssue, isTrustedAuthor } from './lib/event-dispatch.mjs';
 import { readIntents } from './lib/inbox.mjs';
+import { fetchPublicLiveItems } from './lib/live-news-public.mjs';
 import { igUsablePhotos } from './lib/photo-dimensions.mjs';
 import { readJsonDir } from './lib/social-fs.mjs';
 import { isMain } from '../lib/is-main.mjs';
@@ -140,6 +141,13 @@ export function runLiveNewsCli(root = ROOT) {
   return JSON.parse(lastLine);
 }
 
+/** The primary reader's result when it has items, else the public feed's; both empty → both reasons (#7377). */
+export function pickLiveNews(primary, fallback) {
+  if (primary?.items?.length || !fallback) return primary;
+  if (fallback.items?.length) return { items: fallback.items, reason: null };
+  return { items: [], reason: `${primary?.reason || 'the live news reader returned no stories'}; ${fallback.reason || 'the public live feed returned no stories'}` };
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   const flag = (name) => argv.includes(name);
@@ -174,13 +182,19 @@ async function main() {
   let liveNews = null;
   if (flag('--no-live-news')) warnings.push('--no-live-news: the live news feed was NOT read — do not link a /?item= story');
   else {
+    let failed = null;
     try {
       liveNews = runLiveNewsCli();
     } catch (err) {
-      const why = String(err.message).split('\n')[0].slice(0, 120);
-      liveNews = { items: [], reason: `the live news reader could not run (${why})` };
-      warnings.push(`live news could not be read (${why}) — do not link a /?item= story`);
+      failed = String(err.message).split('\n')[0].slice(0, 120);
+      liveNews = { items: [], reason: `the live news reader could not run (${failed})` };
     }
+    if (!liveNews?.items?.length) {
+      const primaryReason = liveNews?.reason || 'no items';
+      liveNews = pickLiveNews(liveNews, await fetchPublicLiveItems());
+      if (liveNews.items.length) console.log(`live news: ${liveNews.items.length} row(s) from the public feed (primary reader: ${primaryReason})`);
+    }
+    if (failed && !liveNews.items.length) warnings.push(`live news could not be read (${failed}) — do not link a /?item= story`);
   }
 
   const { usable: igUsable, unreadable } = await igUsablePhotos(library, path.join(ROOT, 'apps', 'web', 'public'));
