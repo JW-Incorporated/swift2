@@ -2,9 +2,33 @@
 
 <!-- ha-format: 2 -->
 
-> **29 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **31 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #171 🟡 [DECIDE] #7105 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=7105 -->
+<!-- ha verify: issue-closed 7105 -->
+
+**Why:** Marjorie dispatched it on 2026-11-23 (Merch side door: skip out-of-stock and already-synced products before writing an intent). Nothing has moved since 2026-11-23. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7105 under stalled.
+
+## #170 🟡 [DECIDE] #6396 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6396 -->
+<!-- ha verify: issue-closed 6396 -->
+
+**Why:** Marjorie dispatched it on 2026-10-28 (routine failure: routine-vault-run 2026-10-28). Nothing has moved since 2026-11-23. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6396 under stalled.
 
 ## #169 🟡 [DECIDE] #7073 has had no activity for 4 days (~2 min)
 <!-- ha filed=2026-12-03 -->
