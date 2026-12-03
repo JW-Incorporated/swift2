@@ -2,9 +2,33 @@
 
 <!-- ha-format: 2 -->
 
-> **23 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **25 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #165 🟡 [DECIDE] #6891 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6891 -->
+<!-- ha verify: issue-closed 6891 -->
+
+**Why:** Marjorie dispatched it on 2026-11-16 (CMA Awards (Wed 11-18): Taylor's performance on the site within 24 hours, with the offici…). Nothing has moved since 2026-11-20. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6891 under stalled.
+
+## #164 🟡 [DECIDE] #6086 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6086 -->
+<!-- ha verify: issue-closed 6086 -->
+
+**Why:** Marjorie dispatched it on 2026-10-18 (Marjorie → Tree: Get awareness-reply leads back to 10 or more a day, sending only threads…). Nothing has moved since 2026-11-16. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6086 under stalled.
 
 ## #163 🟢 [UPGRADE] Add the two public Supabase secrets the social sensors read (~5 min)
 <!-- ha filed=2026-12-03 -->
