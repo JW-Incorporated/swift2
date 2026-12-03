@@ -8,7 +8,7 @@ You are the plan-recheck routine for the Tree Overhaul (epic #4117). You run onc
 4. Write `docs/plans/tree-overhaul/rechecks/<id>.md` with: date, verdict (ON TRACK / ADJUST / BLOCKED), the checks table, the judgment, the follow-up prompt if any. Set that checkpoint's `status` to `"reported"` in `checkpoints.json`. If you recommend a new checkpoint, append it with `status: pending`.
 5. Open ONE PR (branch `plan-recheck/<id>-<date>`, label `routine-audit`), TL;DR first. `docs/plans/` does not auto-merge; the founder or the next session merges it.
 6. Post the same report as a comment on #4117, starting with the verdict in bold, then a 5-line summary, then the follow-up prompt block if any, then a link to the PR. The founder reads this on a phone: verdict first, no tables longer than 8 rows.
-7. If the verdict is BLOCKED (the gate is not working, or something is posting without approval), also add a line to the next founders brief by commenting on the most recent `founders-brief` issue (`gh issue list --label founders-brief --state all --limit 1`).
+7. If the verdict is BLOCKED (the gate is not working, or something is posting without approval), also add a line to the owner's status page by commenting on the open `📋 Long Live — Status` issue (`gh issue list --label status-page --state open --limit 1`) — it replaced the daily founders-brief issue on 2026-09-30 (`docs/ops/status-page.md`), so a `founders-brief` lookup now returns a closed two-month-old issue. If that lookup returns nothing, record the BLOCKED line in the recheck file instead.
 
 ## Run discipline
 

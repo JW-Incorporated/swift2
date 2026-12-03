@@ -3,7 +3,7 @@
 # 2026-09-05 OAuth-token revision (kanban t_876f9697, Joey D1=B).
 #
 # Writes `social/calendar.md` + `docs/agents/founder-comms.md`, files a
-# `founder-task` issue, comments on `founders-brief` issues (monthly), and
+# `founder-task` issue, comments on the `status-page` issue (monthly), and
 # opens a PR (never merges — human/reviewer merge per docs/agents/tree.md).
 # Branch-protected main needs SOCIAL_POSTER_PAT checkout (the built-in
 # GITHUB_TOKEN cannot trigger this repo's required `build` check on its own
