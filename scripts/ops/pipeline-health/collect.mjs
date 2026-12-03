@@ -150,6 +150,15 @@ export async function startupFailures(gh, repo, now) {
   return { capped, lookupsCapped: ordered.length > T.W1_MAX_LOOKUPS, total: runs.length, workflows };
 }
 
+/** The news worker's rolling cycle-stats file from the news-digest branch. A 404, missing content or bad JSON throws. */
+export async function newsCycleStats(gh, repo) {
+  const out = JSON.parse((await gh(['api', `repos/${repo}/contents/${T.N4_STATS_PATH}?ref=${T.N4_STATS_BRANCH}`])).stdout || '{}');
+  if (typeof out?.content !== 'string' || !out.content) throw new Error('stats file has no content');
+  const doc = JSON.parse(Buffer.from(out.content, 'base64').toString('utf8'));
+  if (!Array.isArray(doc?.cycles)) throw new Error('stats file has no cycles');
+  return { cycles: doc.cycles };
+}
+
 export function makeCollectors({ fetchImpl = fetch, gh, env = process.env, root, repo }) {
   return {
     feed: async () => {
@@ -190,6 +199,7 @@ export function makeCollectors({ fetchImpl = fetch, gh, env = process.env, root,
     openPrs: async () => (await jsonOf(gh, ['pr', 'list', '--repo', repo, '--state', 'open', '--limit', '200', '--json', 'number,isDraft,labels,autoMergeRequest']))
       .map((p) => ({ number: p.number, isDraft: p.isDraft, labels: (p.labels ?? []).map((l) => l.name), autoMergeRequest: p.autoMergeRequest })),
     workflowRuns: async () => startupFailures(gh, repo, Date.now()),
+    newsCycles: async () => newsCycleStats(gh, repo),
     alerts: async () => jsonOf(gh, ['issue', 'list', '--repo', repo, '--state', 'open', '--label', T.A1_LABEL, '--limit', '100', '--json', 'number,createdAt,title']),
     humanActions: async () => entriesWithVerify(readFileSync(path.join(root, HUMAN_ACTIONS_PATH), 'utf8'))
       .map((e) => ({ number: e.number, text: [e.title, ...e.block].join('\n') })),
