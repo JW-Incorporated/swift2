@@ -79,6 +79,16 @@ npm run news --workspace @swift2/worker
   `news-worker: cluster: summary ...`; same-event-gate holds log
   `held reason=same_event_gate:<reason>`.
   A merge may clear only a hold the copy-quality gate itself sets
+  (`isQualityHoldReason`), or a judge hold `writing_quality:<x>` when the merge
+  writes a rewrite the writing judge passed (`mergeMayClearHold`); a target held
+  for significance, a cap, a retire or any other reason stays held, and a
+  retracted target is never shown. Each merge logs `news-worker: dedupe: merged ...`,
+  a kept hold `merge_kept_hold ...` and a released judge hold
+  `merge_released item=<id> from=<reason>` (ids and reason codes only); the cycle
+  summary counts `mergedIntoHeld` and `mergeReleased`. `mergeReleased` counts
+  every held target that ends visible (quality cures included); the
+  `merge_released` log line marks the writing-judge subset. A held item still absorbs
+  new stories about its event (#7350).
   (`isQualityHoldReason`); a target held for significance, a cap, a retire or
   any other reason stays held. Each merge logs `news-worker: dedupe: merged ...`
   and a kept hold `merge_kept_hold ...` (ids and reason codes only); a held item

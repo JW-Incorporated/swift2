@@ -42,7 +42,7 @@ export function EraFeedList({
   era: Era;
   tiers: Map<string, CardTier>;
   videoOwnerIds: Set<string>;
-  imageHiddenIds: Set<string>;
+  imageHiddenIds: ReadonlySet<string>;
   filters: ReadonlySet<FilterId>;
   /** Leading feed entries whose moment photos load eagerly (first viewport). */
   eagerCount?: number;
@@ -80,7 +80,7 @@ function renderEntry(
     era: Era;
     tiers: Map<string, CardTier>;
     videoOwnerIds: Set<string>;
-    imageHiddenIds: Set<string>;
+    imageHiddenIds: ReadonlySet<string>;
     onOpenItem: (id: string) => void;
     onOpenDoorway: (entry: Extract<EraFeedEntry<WatchableVideoNote>, { kind: 'thread' } | { kind: 'egg' }>) => void;
     onOpenCurrentItem: (item: CurrentItem) => void;

@@ -21,6 +21,8 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ## 2026-12-02 — News worker: a merge can no longer publish an item held for significance, a cap or a retire
 
+**Amended 2026-12-02 (Claude, reversible, #7350).** A judge hold `writing_quality:<x>` is no longer kept when the merge writes a rewrite the writing judge passed (the merge input carries a `writingScore`, which `composePost` only returns on a judge pass, and the rewrite passes the quality gate so its text is what gets written): the post-merge quality gate decides, as for a copy-quality hold, and a release logs `news-worker: dedupe: merge_released item=<id> from=<reason>`. Every other reason below is still kept. The `cycle complete` summary now counts `mergedIntoHeld` and `mergeReleased`.
+
 **Decision (Claude, reversible).** `mergeNewFactsIntoOriginal` (same-event dedupe, Content fix 7) reads the original's `redline_ok` and `quality_hold_reason` before it writes visibility.
 - **Visible original:** unchanged; it can still become held if the merged copy fails the quality gate.
 - **Held for a reason the copy-quality gate sets** (`isQualityHoldReason`, derived from `QUALITY_HOLD_REASONS` in `packages/shared/src/current-item-quality.ts`): unchanged; visibility is recomputed, so a merge that brings an image or a passing rewrite can still cure it.
@@ -319,6 +321,15 @@ refusals).
 missing record.
 
 ---
+
+## 2026-12-02 — Every feed card shows a picture or a video (supersedes the 2026-08-13 "suppress the deferring card's frame" ruling)
+
+**Decision (Claude, reversible; owner's instruction that content "always has a picture or a video"):** Video de-duplication stays (only the newest card PLAYS a given YouTube id, no duplicate players), but a card that does not own playback no longer renders bare: it shows its own first photo even when that photo is a frame of the shared video, else the video's YouTube poster as a plain still (`feedCardStill`). Only the card that actually plays a video hides a photo, and only a frame of that same video (`feedCardImageHidden`).
+
+**Gate:** `validate:content` counts only a photo/thumbnail or a video as card media; an Instagram `socialPost` alone does not render on the card, so moments with only an embed are frozen by a shrink-only per-era ceiling (`scripts/lib/card-media-ratchet.mjs`; 1 grandfathered, tloas) and every new one fails.
+
+**Why:** "'Elizabeth Taylor' goes to radio" and "'The Fate of Ophelia' video premieres" (older cards sharing a video with a newer one) rendered with no media. **Alternatives:** drop the de-dup (duplicate players, rejected); hand-edit seed content (rejected, brief forbids).
+
 
 ## 2026-12-02 — News worker: one established-outlet list, mainstream desks added, floor holds logged and re-opened (editorial bar unchanged)
 

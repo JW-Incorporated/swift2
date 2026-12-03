@@ -10,6 +10,9 @@ import { URLSearchParams } from 'node:url';
 
 export const THUMB_TARGET_WIDTH = 1280;
 
+// Thumbnail widths an original is converted to: the first one strictly below its width.
+export const THUMB_WIDTH_LADDER = [1920, 1280, 960, 500, 330, 250];
+
 // Widths upload.wikimedia.org still serves for thumbnails.
 export const STANDARD_THUMB_WIDTHS = new Set([20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840]);
 
@@ -110,22 +113,46 @@ export function canonicalCommonsUrl(url) {
 }
 
 /**
+ * Thumbnail width to use for an original `width` px wide, or null to leave the
+ * original. Wider than 1280 -> 1280; otherwise the largest ladder width
+ * strictly below the original's. Originals at or under the smallest ladder
+ * width, and non-photos (anything but jpeg/png at 1280px or narrower), stay.
+ */
+export function pickThumbWidth(width, mime) {
+  if (!Number.isFinite(width)) return null;
+  if (width > THUMB_TARGET_WIDTH) return THUMB_TARGET_WIDTH;
+  if (!/^image\/(jpeg|png)$/.test(mime ?? '')) return null;
+  return THUMB_WIDTH_LADDER.find((w) => w < width) ?? null;
+}
+
+/** /thumb/<a>/<ab>/<File>/<W>px-<File> form of an original's URL. */
+export function thumbUrlForWidth(originalUrl, width) {
+  const m = /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/([0-9a-f]\/[0-9a-f]{2})\/([^/?#]+)/.exec(originalUrl);
+  return m ? `${m[1]}/thumb/${m[2]}/${m[3]}/${width}px-${m[3]}` : null;
+}
+
+/**
  * Decide what to do with one parsed URL given its API info.
  * Returns { action: 'keep'|'replace'|'known-small'|'missing', to? }.
  */
 export function planUrl(parsed, info) {
   if (!info) return { action: 'missing' };
   const vector = /svg/.test(info.mime ?? '');
+  const target = pickThumbWidth(info.width, info.mime);
+  const thumbTo =
+    target === THUMB_TARGET_WIDTH && info.thumburl
+      ? canonicalCommonsUrl(info.thumburl)
+      : target && thumbUrlForWidth(canonicalCommonsUrl(info.url), target);
   if (parsed.kind === 'original') {
-    if (info.width > THUMB_TARGET_WIDTH && info.thumburl) return { action: 'replace', to: canonicalCommonsUrl(info.thumburl) };
+    if (thumbTo) return { action: 'replace', to: thumbTo };
     return { action: 'known-small', to: canonicalCommonsUrl(parsed.url) };
   }
   if (!STANDARD_THUMB_WIDTHS.has(parsed.width)) {
-    return info.thumburl && info.width > THUMB_TARGET_WIDTH
-      ? { action: 'replace', to: canonicalCommonsUrl(info.thumburl) }
-      : { action: 'known-small', to: canonicalCommonsUrl(info.url) };
+    return thumbTo ? { action: 'replace', to: thumbTo } : { action: 'known-small', to: canonicalCommonsUrl(info.url) };
   }
-  if (!vector && parsed.width > info.width) return { action: 'known-small', to: canonicalCommonsUrl(info.url) };
+  if (!vector && parsed.width > info.width) {
+    return thumbTo ? { action: 'replace', to: thumbTo } : { action: 'known-small', to: canonicalCommonsUrl(info.url) };
+  }
   return { action: 'keep' };
 }
 

@@ -1,9 +1,16 @@
-// Rewrites hot-linked Wikimedia Commons originals in supabase/seed/** to the
-// canonical 1280px thumbnail URL reported by the Commons API.
+// Rewrites hot-linked Wikimedia Commons originals in supabase/seed/** to a
+// thumbnail URL: the canonical 1280px one reported by the Commons API for
+// originals wider than 1280px, otherwise the largest ladder width (1920, 1280,
+// 960, 500, 330, 250) strictly below the original's width. Originals 250px or
+// narrower, and non-photos (SVG etc.), stay and are allowlisted.
 //
 //   node scripts/content/wikimedia-thumbs.mjs            dry run (network: API only)
 //   node scripts/content/wikimedia-thumbs.mjs --apply    rewrite seed files + allowlist
 //   node scripts/content/wikimedia-thumbs.mjs --check    offline; exit 1 on any original
+//
+// --check stays offline because the allowlist records each allowed original's
+// pixel size ("sizes"); an original whose recorded size has a ladder width is
+// reported with the thumbnail URL to use.
 //
 // Only commons.wikimedia.org/w/api.php is contacted (never the image bytes),
 // >=1s apart, and the run stops cleanly on HTTP 429.
@@ -65,7 +72,7 @@ async function plan() {
   }
   const perFile = new Map();
   const stats = { replacedOriginals: 0, replacedThumbs: 0, knownSmall: 0, missing: 0, kept: 0 };
-  const knownSmall = new Set();
+  const knownSmall = new Map();
   const missing = new Set();
   for (const f of files) {
     const repl = new Map();
@@ -79,8 +86,11 @@ async function plan() {
         if (p.to && p.to !== u.url) {
           repl.set(u.url, p.to);
           stats.replacedThumbs += 1;
-          knownSmall.add(p.to);
-        } else if (u.kind === 'original') knownSmall.add(u.url);
+          if (!knownSmall.has(p.to)) knownSmall.set(p.to, null);
+        } else if (u.kind === 'original') {
+          const i = info.get(normalizeTitle(titleFromSegment(u.fileSegment)));
+          knownSmall.set(u.url, { width: i.width, mime: i.mime });
+        }
       } else if (p.action === 'missing') {
         stats.missing += 1;
         missing.add(u.url);
@@ -110,9 +120,10 @@ async function main() {
   console.log(JSON.stringify(result.stats));
   if (apply) {
     const body = {
-      note: 'Originals (<=1280px wide, or missing from Commons) allowed by the offline gate in scripts/lib/wikimedia-original-gate.mjs. Written by scripts/content/wikimedia-thumbs.mjs --apply; do not hand-edit.',
-      urls: [...result.knownSmall].sort(),
+      note: 'Originals with no thumbnail width to convert to (<=250px wide, non-photos, or missing from Commons) allowed by the offline gate in scripts/lib/wikimedia-original-gate.mjs; sizes records each original\'s pixel size. Written by scripts/content/wikimedia-thumbs.mjs --apply; do not hand-edit.',
+      urls: [...result.knownSmall.keys()].sort(),
       missing: [...result.missing].sort(),
+      sizes: Object.fromEntries([...result.knownSmall].filter(([, s]) => s).sort(([a], [b]) => (a < b ? -1 : 1))),
     };
     writeFileSync(ALLOWLIST, `${JSON.stringify(body, null, 2)}\n`);
     console.log(`wrote ${ALLOWLIST}`);

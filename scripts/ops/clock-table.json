@@ -3,6 +3,7 @@
   { "workflow": "watchdog.yml", "minGapMinutes": 55, "inputs": { "hourly": "true" } },
   { "workflow": "routine-marjorie-ops.yml", "minGapMinutes": 175 },
   { "workflow": "news-worker.yml", "minGapMinutes": 55 },
+  { "workflow": "routine-news-triage.yml", "minGapMinutes": 900, "notBeforeUtc": "15:40" },
   { "workflow": "tidewatch.yml", "minGapMinutes": 9, "runName": "tidewatch (fast)", "inputs": { "mode": "fast", "scheduled": "true" }, "disabled": true, "disabledReason": "primary-only collector store view is blocked until P1-08c" },
   { "workflow": "tidewatch.yml", "minGapMinutes": 55, "runName": "tidewatch (sweep)", "inputs": { "mode": "sweep", "scheduled": "true" } },
   { "workflow": "marjorie-status.yml", "minGapMinutes": 55 },

@@ -194,7 +194,7 @@ export default {
             focalPoint: '38% 35%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/78/Taylor_Swift_-_ANZ_Stadium_Concert_1989_World_Tour_%2823928940022%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Taylor_Swift_-_ANZ_Stadium_Concert_1989_World_Tour_%2823928940022%29.jpg/500px-Taylor_Swift_-_ANZ_Stadium_Concert_1989_World_Tour_%2823928940022%29.jpg',
             credit: 'Flower Black / Wikimedia Commons, CC BY 2.0',
             caption: 'The stadium bathed in the tour\'s signature light-up wristbands as she crosses a catwalk, ANZ Stadium, Sydney, Dec. 28, 2015.',
             kind: 'reference',
@@ -971,6 +971,7 @@ export default {
             kind: 'outerwear',
             imageUrl: 'https://cdn.shopify.com/s/files/1/0865/9769/7873/files/ASHISHSequinTartanShirtMaroon1.jpg?v=1729856257',
             price: '£1,690.00',
+            inStock: false,
             isAlternative: true,
             altNote: 'Her exact 2015 Ashish houndstooth set is discontinued -- this is a current Ashish piece, same house, a tartan check rather than houndstooth.',
             verifiedAt: '2026-09-13T19:02:13.189Z'

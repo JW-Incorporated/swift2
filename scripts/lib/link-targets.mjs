@@ -31,6 +31,13 @@ export const PENDING_LINKS = [
   { url: 'https://apps.apple.com/app/id6807657306', reason: 'iOS app not yet publicly listed (pre-launch); remove after store release' },
 ];
 const PENDING_URLS = new Set(PENDING_LINKS.map((p) => p.url));
+// Base-path constants that code appends a file name to: a GET on the bare prefix
+// 404s by design, so the prefix is not a page a visitor follows. Every entry
+// needs a `reason`.
+export const BASE_PREFIX_URLS = [
+  { url: 'https://media.githubusercontent.com/media/JW-Incorporated/swift2/main/apps/web/public', reason: 'PHOTO_MEDIA_BASE_URL in apps/web/next.config.mjs; photo file paths are appended' },
+];
+const BASE_PREFIXES = new Set(BASE_PREFIX_URLS.map((p) => p.url));
 const NON_LINK_URL =/\/api\/|\/oembed\b|\/rss\/articles\/|\/feed(?:s)?\/|[?&]$|=$|\/(?:ID|XXXXXXXXXXX)$|\$\{|\{|…|\.\.\./;
 const SCAN_ROOTS = { app: ['apps/web', 'apps/mobile', 'apps/worker', 'packages'] };
 const SKIP_DIRS = new Set(['node_modules', '.git', '.next', '.expo', 'dist', 'build', 'public', 'fixtures', 'generated']);
@@ -71,7 +78,7 @@ export function extractUrls(text) {
 export function isProbeable(url) {
   let parsed;
   try { parsed = new URL(url); } catch { return false; }
-  if (RESERVED_HOST.test(parsed.hostname) || PENDING_URLS.has(url)) return false;
+  if (RESERVED_HOST.test(parsed.hostname) || PENDING_URLS.has(url) || BASE_PREFIXES.has(url)) return false;
   if (!/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(parsed.hostname)) return false;
   if (IMG_EXT.test(url) || IMG_HOST.test(parsed.hostname) || IMG_PATH.test(parsed.pathname)) return false;
   if (NON_LINK_HOST.test(parsed.hostname) || NON_LINK_URL.test(url)) return false;
@@ -98,9 +105,9 @@ export function productTargets(catalogue) {
       const productId = product.source
         ? `${product.source.eraId}:${product.source.momentId}:${index}`
         : `${product.category ?? 'merch'}:${index}`;
-      targets.push({ productId, url: product.url, imageUrl: product.imageUrl ?? null, listing: 'primary' });
+      targets.push({ productId, url: product.url, imageUrl: product.imageUrl ?? null, listing: 'primary', inStock: product.inStock });
       if (product.altListing?.url) {
-        targets.push({ productId, url: product.altListing.url, listing: 'alternative' });
+        targets.push({ productId, url: product.altListing.url, listing: 'alternative', inStock: product.inStock });
       }
     }
   }
@@ -120,8 +127,8 @@ export async function productTargetsFromSeed(root = process.cwd()) {
       const itemId = `${eraId}:${item.id ?? itemIndex}`;
       for (const [productIndex, product] of (item.moment?.products ?? []).entries()) {
         const productId = `${itemId}:${productIndex}`;
-        targets.push({ productId, url: product.url, imageUrl: product.imageUrl ?? null, listing: 'primary' });
-        if (product.altListing?.url) targets.push({ productId, url: product.altListing.url, listing: 'alternative' });
+        targets.push({ productId, url: product.url, imageUrl: product.imageUrl ?? null, listing: 'primary', inStock: product.inStock });
+        if (product.altListing?.url) targets.push({ productId, url: product.altListing.url, listing: 'alternative', inStock: product.inStock });
       }
     }
   }
@@ -144,7 +151,7 @@ export async function enumerateTargets(root, classes = LINK_CLASSES) {
   const byUrl = new Map();
   const add = (url, cls, file) => {
     if (!isProbeable(url)) return;
-    const row = byUrl.get(url) ?? { url, classes: new Set(), files: new Set() };
+    const row = byUrl.get(url) ?? { url, classes: new Set(), files: new Set(), listed: false, live: false };
     row.classes.add(cls);
     if (row.files.size < 3) row.files.add(file);
     byUrl.set(url, row);
@@ -162,7 +169,15 @@ export async function enumerateTargets(root, classes = LINK_CLASSES) {
     if (classes.includes('source')) {
       await scan(seedFiles.filter((f) => !f.split(sep).includes('candidates')), 'source');
     }
-    if (classes.includes('shop')) for (const p of await productTargetsFromSeed(root)) add(p.url, 'shop', 'supabase/seed (products)');
+    if (classes.includes('shop')) {
+      for (const p of await productTargetsFromSeed(root)) {
+        add(p.url, 'shop', 'supabase/seed (products)');
+        const row = byUrl.get(p.url);
+        if (!row) continue;
+        row.listed = true;
+        if (p.inStock !== false) row.live = true;
+      }
+    }
   }
   if (classes.includes('community')) await scan(await walk(join(root, 'data'), ['.json'], () => false), 'community');
   if (classes.includes('app')) {
@@ -170,5 +185,20 @@ export async function enumerateTargets(root, classes = LINK_CLASSES) {
       await scan(await walk(join(root, dir), ['.ts', '.tsx', '.js', '.mjs'], (n) => /\.(?:test|spec|generated)\./.test(n)), 'app');
     }
   }
-  return [...byUrl.values()].map((r) => ({ url: r.url, classes: [...r.classes].sort(), files: [...r.files] }));
+  return [...byUrl.values()].map((r) => ({ url: r.url, classes: [...r.classes].sort(), files: [...r.files], soldOut: r.listed && !r.live }));
+}
+
+export const SOLD_OUT_DELISTED = 'sold-out-delisted';
+
+/**
+ * A dead/soft-404 URL whose every product listing is already inStock:false is
+ * an expected disappearance (SPEC.merch-autonomy.md: "Disappearances →
+ * inStock: false"), not a dead link; it is reported under its own verdict and
+ * never counted by --fail-on-dead. A dead URL of an in-stock product keeps
+ * its verdict — that is the sync having missed something.
+ */
+export function classifyDelisted(results) {
+  return results.map((r) => (r.soldOut && (r.verdict === 'dead' || r.verdict === 'soft-404')
+    ? { ...r, probeVerdict: r.verdict, verdict: SOLD_OUT_DELISTED }
+    : r));
 }
