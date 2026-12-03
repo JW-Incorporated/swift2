@@ -1,0 +1,40 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-137561626",
+  "media": [
+    "/social/library/photos/wikimedia-137561626.jpg"
+  ],
+  "mediaCredit": "Steve Jurvetson from Los Altos, USA (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_up_close_(53078564252).jpg",
+  "altText": [
+    "on The Eras Tour in Santa Clara last night."
+  ],
+  "scheduledAt": "2026-12-04T16:00:00Z",
+  "campaign": "timeline:love-story:calvin-harris:2026-12-04",
+  "experiment": {
+    "hypothesis": "Experiment 02's arms never went out at their assigned hours - five of five shipped items posted within 25 minutes of 00:00Z, held by the one-per-platform-per-UTC-day cap; the hour is still the one variable never varied",
+    "variant": "hour-16z-b",
+    "metric": "instagram reach per post, 0 vs non-zero, only items posted within 30 min of scheduledAt"
+  },
+  "body": "still obsessed with the fact that Taylor had a secret pen name 🤫\n\n\"Nils Sjoberg\" is the name in the co-writer credits on Calvin Harris's This Is What You Came For. it was Taylor the whole time, and it only came out after they split.\n\non our Blank Spaces timeline his chapter opens in march 2015 and closes when the breakup was reported on june 1, 2016. 15 months, right in the middle of the 1989 era!\n\nthe whole timeline is on longlivets.com (link in bio)\nlonglivets.com/?lens=love-story&utm_source=instagram&utm_medium=social&utm_campaign=timeline\n\n📸 Steve Jurvetson from Los Altos, USA (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #1989",
+  "why": "Dec 4 Blank Spaces timeline beat (variant 16:00Z, drafted ahead by the 12-03 run; clean day, nothing queued or posted for 12-04). Chapter: Calvin Harris, next in lens order after Harry Styles (supabase/seed/lenses/relationships.mjs rel-harris: start 2015-03-01, breakup reported by People June 1 2016 and confirmed by CNN, lens note '15 months'; Taylor's co-writing credit on This Is What You Came For as 'Nils Sjoberg' revealed after the split, per the same seed entry). Confirmed public history only, no feud framing. Photo = pre-computed pick, viewed: close-up of Taylor singing on the Eras Tour. Experiment object carried verbatim from the calendar. No share hook forced.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Leads with the joy of Taylor having a secret pen name, then the Nils Sjoberg credit and the lens dates as the facts that earn it. Warm, sourced, no feud angle; the close-up keeps Taylor front and centre though not era-matched.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
