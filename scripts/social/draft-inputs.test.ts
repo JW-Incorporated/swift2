@@ -1,6 +1,7 @@
 // Bots v2 W8: the deterministic pre-compute Tree's daily run reads instead of searching.
 import { describe, expect, it } from 'vitest';
 import { BACKLOG_SKIP_AT, activeRules, buildDraftInputs, filledBeats, hiddenCluesFacts, parseCalendarBeats, parsePhotoHints, parseRedraftNotes, parseScheduledEvents, recentRejections, summarizeInputs, uncoveredEvents } from './lib/draft-inputs.mjs';
+import { LIVE_NEWS_MAX, liveNewsStories } from './lib/live-news.mjs';
 import { assignBeatPhotos, buildPhotoLedger, eraAvailability, eraTagsOf, photoIdOf } from './lib/photo-ledger.mjs';
 
 const photo = (id: string, tags: string[] = ['eras-tour'], credit = 'Real Person (CC BY 2.0)') => ({
@@ -378,5 +379,61 @@ describe('scheduled events pre-announced in the calendar', () => {
     });
     expect(inputs.events.uncovered.map((e: { number: number }) => e.number)).toEqual([6840]);
     expect(summarizeInputs(inputs)).toContain('scheduled event 2026-11-18 (intake #6840), nothing covers it:');
+  });
+});
+
+// Issue #7377: a launch:news-surface beat has to link ONE real live story.
+describe('live news stories', () => {
+  const base = {
+    now: '2026-10-01T11:00:00Z', library: LIB, calendarMd: CALENDAR, lessonsMd: '', posted: [], queue: [], openDrafts: [], closedPrs: [], intents: [], intakeIssues: [],
+  };
+  const row = (id: string, headline: string, observedOn: string, storyId?: string) => ({ id, headline, observedOn, ...(storyId ? { storyId } : {}) });
+
+  it('collapses a story`s live rows into one linkable entry carrying its live count', () => {
+    const stories = liveNewsStories([
+      row('11111111-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'Taylor says something', '2026-12-03', 'story-1'),
+      row('22222222-bbbb-4bbb-8bbb-bbbbbbbbbbbb', 'Taylor says it again', '2026-12-02', 'story-1'),
+      row('33333333-cccc-4ccc-8ccc-cccccccccccc', 'A different thing', '2026-12-01'),
+    ]);
+    expect(stories).toHaveLength(2);
+    expect(stories[0]).toMatchObject({
+      id: '11111111-aaaa-4aaa-8aaa-aaaaaaaaaaaa', storyId: 'story-1', liveCount: 2,
+      headline: 'Taylor says something', observedOn: '2026-12-03',
+      deepLink: '/?item=11111111-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+    });
+    expect(stories[1]).toMatchObject({ liveCount: 1, deepLink: '/?item=33333333-cccc-4ccc-8ccc-cccccccccccc' });
+  });
+
+  it('keeps only the newest few stories and drops a row it could not link or name', () => {
+    const many = Array.from({ length: LIVE_NEWS_MAX + 3 }, (_, i) => row(`id-${i}`, `headline ${i}`, `2026-11-${String(10 + i).padStart(2, '0')}`));
+    const stories = liveNewsStories([...many, row('', 'no id', '2026-12-09'), row('id-blank', '   ', '2026-12-09')]);
+    expect(stories).toHaveLength(LIVE_NEWS_MAX);
+    expect(stories.map((s: { id: string }) => s.id)).toEqual(['id-7', 'id-6', 'id-5', 'id-4', 'id-3']);
+  });
+
+  it('hands buildDraftInputs the live stories and names the count in the summary', () => {
+    const inputs = buildDraftInputs({
+      ...base,
+      liveNews: { items: [row('abc-123', 'A live story', '2026-10-01', 's1'), row('def-456', 'Another update', '2026-09-30', 's1')], reason: null },
+    });
+    expect(inputs.liveNews).toHaveLength(1);
+    expect(inputs.liveNews[0]).toMatchObject({ id: 'abc-123', liveCount: 2, deepLink: '/?item=abc-123' });
+    expect(inputs.liveNewsReason).toBeNull();
+    expect(summarizeInputs(inputs)).toContain('live news: 1 live story(ies) — newest /?item=abc-123 (2 live update(s)): A live story');
+  });
+
+  it('says WHY there is nothing to link when the feed is empty, failed or was never read', () => {
+    const unread = buildDraftInputs(base);
+    expect(unread.liveNews).toEqual([]);
+    expect(unread.liveNewsReason).toContain('NOT read');
+    expect(summarizeInputs(unread)).toContain('live news: 0 live stories — live news was NOT read');
+
+    const empty = buildDraftInputs({ ...base, liveNews: { items: [], reason: null } });
+    expect(empty.liveNews).toEqual([]);
+    expect(empty.liveNewsReason).toContain('no live news story is on the site right now');
+
+    const failed = buildDraftInputs({ ...base, liveNews: { items: [], reason: 'the live news feed could not be read (HTTP 500)' } });
+    expect(failed.liveNewsReason).toBe('the live news feed could not be read (HTTP 500)');
+    expect(summarizeInputs(failed)).toContain('live news: 0 live stories — the live news feed could not be read (HTTP 500)');
   });
 });

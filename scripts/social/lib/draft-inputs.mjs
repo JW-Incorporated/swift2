@@ -7,6 +7,7 @@
 // ../prepare-draft-inputs.mjs.
 import { keywordsOf, textMatches } from '../../marjorie/lib/growth-coverage.mjs';
 import { parseLessons } from './lessons.mjs';
+import { liveNewsSection } from './live-news.mjs';
 import { assignBeatPhotos, buildPhotoLedger, eraAvailability } from './photo-ledger.mjs';
 import { refusedToday } from './rescue-marker.mjs';
 
@@ -237,6 +238,7 @@ export function hiddenCluesFacts(cluePairs) {
  * posted, queue, openDrafts, closedPrs, intents, intakeIssues, eventStatus,
  * cluePairs (the hidden-clues lens seed, or null = unread),
  * igUsable (Set of Instagram-acceptable photo ids, or null = unchecked),
+ * liveNews (`{ items, reason }` from ../live-news.mjs, or null/absent = not read),
  * samePictureAsPosted (Set of library ids that are the same picture as an already
  * posted image, or null = unchecked — see draft-photo-offer.mjs), warnings }`
  * — each of posted/queue/openDrafts an array of `{ ref, data }`.
@@ -264,6 +266,9 @@ export function buildDraftInputs(d) {
   const social = [...d.posted, ...d.queue, ...d.openDrafts];
   // Omitted, never guessed: an unread seed leaves `lenses` absent entirely.
   const hiddenClues = hiddenCluesFacts(d.cluePairs);
+  // Live news is a flat array plus its own reason, never an object: an empty array with
+  // no stated reason reads the same as "nothing is live" and would have the drafter guess.
+  const liveNews = liveNewsSection(d.liveNews);
   return {
     v: 1,
     generatedAt: d.now,
@@ -271,6 +276,8 @@ export function buildDraftInputs(d) {
     budget: { maxToolCalls: 30, maxNewItems: 4, note: 'Every fact below was computed before you started — do not re-derive it. Open the PR as soon as the checker passes; the listening scan comes AFTER the PR.' },
     backlog: { heldItems: backlog, skipCalendarDrafting: backlog >= BACKLOG_SKIP_AT, skipAt: BACKLOG_SKIP_AT },
     newOnSite: newOnSiteFeed(d.intents),
+    liveNews: liveNews.stories,
+    liveNewsReason: liveNews.reason,
     beats: outBeats,
     redrafts: parseRedraftNotes(d.calendarMd, today, social),
     eventPhoto,
@@ -299,6 +306,9 @@ export function summarizeInputs(inputs) {
   return [
     `tree-inputs ${inputs.today}: held ${inputs.backlog.heldItems}/${inputs.backlog.skipAt}${inputs.backlog.skipCalendarDrafting ? ' (calendar drafting skipped)' : ''}`,
     ...(inputs.newOnSite ? [`  new on site (${inputs.newOnSite.date}): ${inputs.newOnSite.count} moment(s) with media — use these first`] : []),
+    (inputs.liveNews?.length
+      ? `  live news: ${inputs.liveNews.length} live story(ies) — newest ${inputs.liveNews[0].deepLink} (${inputs.liveNews[0].liveCount} live update(s)): ${inputs.liveNews[0].headline.slice(0, 80)}`
+      : `  live news: 0 live stories — ${inputs.liveNewsReason ?? 'not read'}`),
     ...inputs.beats.map((b) => `  ${beatLine(b)}`),
     ...inputs.redrafts.map((r) => `  re-draft ask #${r.ask} by ${r.by}: ${r.alreadyDrafted ? 'already drafted' : r.items.slice(0, 80)}`),
     ...inputs.events.uncovered.filter((e) => e.source === 'calendar-scheduled').map((e) => `  scheduled event ${e.scheduledFor} (intake #${e.number}), nothing covers it: ${e.headline.slice(0, 80)}`),
