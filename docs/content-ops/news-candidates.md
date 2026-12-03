@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Addresses Concerns About AI
+
+- first seen: 2026-12-03 17:02 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: In a recent statement, Taylor Swift expressed her views on artificial intelligence during an interview. The discussion highlights her stance on the impact of AI in the music industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-speaks-against-ai-160632081.html
+
+## Taylor Swift's Next Move After Record-Breaking Tour Speculated
+
+- first seen: 2026-12-03 17:02 UTC | category: tour | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Billboard raises questions about what Taylor Swift might do for an encore after her record-breaking tour. Fans and industry experts are eager to see how she will follow up this monumental achievement.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-talks-plans-follow-up-eras-tour-1236393849/
+
 ## Taylor Swift Discusses the Internet's Dependence on Misunderstanding
 
 - first seen: 2026-12-03 16:01 UTC | category: business | importance: 6
@@ -59,6 +75,14 @@ Stories: 120
 - sources:
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-subtle-haircut-women-in-entertainment-breakfast-gala-12319145
 
+## Taylor Swift Discusses Wedding Plans and Music in New Interview
+
+- first seen: 2026-12-03 15:02 UTC | category: relationship | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: In a recent interview, Taylor Swift shared her thoughts on her wedding and how it intersects with her music career, including the influence of AI. Details on her plans and insights were revealed during the conversation.
+- sources:
+  - [established] Good Morning America — YouTube channel — https://www.youtube.com/shorts/0FZtJXvSG94
+
 ## The Culture of Swifties Explored in New Study
 
 - first seen: 2026-12-03 15:02 UTC | category: music | importance: 7
@@ -82,14 +106,6 @@ Stories: 120
 - summary: Taylor Swift shares details about her first date with NFL star Travis Kelce in a recent interview.
 - sources:
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dishes-her-first-123357798.html
-
-## Taylor Swift Discusses Wedding Plans and Music in New Interview
-
-- first seen: 2026-12-03 15:02 UTC | category: relationship | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: In a recent interview, Taylor Swift shared her thoughts on her wedding and how it intersects with her music career, including the influence of AI. Details on her plans and insights were revealed during the conversation.
-- sources:
-  - [established] Good Morning America — YouTube channel — https://www.youtube.com/shorts/0FZtJXvSG94
 
 ## Taylor Swift Discusses Future Touring Plans Post ‘Eras’ Concerts
 
@@ -990,19 +1006,3 @@ Stories: 120
 - summary: Taylor Swift has received a six-figure tax bill, with reports inquiring about the details surrounding it. The implications of this bill are not specified in the report.
 - sources:
   - [unverified] Українські Національні Новини (УНН) — https://unn.ua/en/news/taylor-swift-received-a-six-figure-tax-bill-what-is-it-related-to
-
-## Taylor Swift faces tax impact from new NYC law on secondary residences
-
-- first seen: 2026-12-01 06:41 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is reportedly affected by a new New York City tax aimed at secondary residences, incurring a six-figure sum. This new tax policy may have implications for homeowners and celebrities with multiple properties in the city.
-- sources:
-  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16334709/taylor-swift-nyc-tax-surcharge.html
-
-## Taylor Swift’s Stage-Proof Setting Powder Discounted for Cyber Monday
-
-- first seen: 2026-12-01 06:41 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's Stage-Proof Setting Powder is now available at a 30% discount during Amazon's Cyber Monday Sale, according to Us Weekly.
-- sources:
-  - [unverified] Us Weekly — https://www.usmagazine.com/shopping/news/taylor-swift-charlotte-tilbury-setting-powder-sale/
