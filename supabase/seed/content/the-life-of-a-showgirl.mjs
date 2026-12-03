@@ -470,7 +470,7 @@ export default {
         // rosettes in front of the Globes' rose wall.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Selena_Gomez_at_the_2024_Golden_Globes_00001.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Selena_Gomez_at_the_2024_Golden_Globes_00001.jpg/960px-Selena_Gomez_at_the_2024_Golden_Globes_00001.jpg',
             focalPoint: '50% 30%',
             credit: 'BRNGroup, CC0, via Wikimedia Commons',
             caption:
@@ -478,7 +478,7 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/34/Selena_Gomez_at_White_House.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Selena_Gomez_at_White_House.jpg/500px-Selena_Gomez_at_White_House.jpg',
             focalPoint: '50% 28%',
             credit: 'The White House, public domain, via Wikimedia Commons',
             caption: 'Selena Gomez in a 2022 White House video appearance, years before her Rare Impact Fund Benefit remarks about Taylor and marriage.',
@@ -2138,14 +2138,14 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/61/Sabrina_Carpenter_-_O2_Arena_2025_-_086_%28cropped_2%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Sabrina_Carpenter_-_O2_Arena_2025_-_086_%28cropped_2%29.jpg/500px-Sabrina_Carpenter_-_O2_Arena_2025_-_086_%28cropped_2%29.jpg',
             focalPoint: '60% 20%',
             credit: 'Raph_PH, Wikimedia Commons (CC BY 2.0)',
             caption: 'Sabrina Carpenter, the album\'s single feature, on the closing title track.',
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/31/Max_Martin.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Max_Martin.jpg/500px-Max_Martin.jpg',
             focalPoint: '32% 22%',
             credit: 'Martina Huber / Regeringskansliet (CC BY 2.0)',
             caption: 'Max Martin, whose reunion with Taylor on this record was her first with him since 1989 and reputation.',
@@ -6686,7 +6686,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25): a second, distinct Gronkowski photo.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/2024_Boston_Marathon_Grand_Marshall_Rob_Gronkowski_at_the_starting_line_GLNbbLdWYAAXJW4.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/2024_Boston_Marathon_Grand_Marshall_Rob_Gronkowski_at_the_starting_line_GLNbbLdWYAAXJW4.jpg/960px-2024_Boston_Marathon_Grand_Marshall_Rob_Gronkowski_at_the_starting_line_GLNbbLdWYAAXJW4.jpg',
             // Photo pass #762 (2026-08-25): downloaded and vision-confirmed —
             // Gronkowski is left-of-center in the crowd, upper-third of frame.
             focalPoint: '46% 32%',
@@ -7133,7 +7133,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/60/JasonKelce.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/JasonKelce.jpg/500px-JasonKelce.jpg',
             focalPoint: '50% 26%',
             credit: 'All-Pro Reels / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'Jason Kelce, Travis\'s brother and New Heights co-host, in his Eagles playing days. He described his family\'s fan base flipping "from large fat men to little girls" once Travis and Taylor started dating.',
@@ -7141,7 +7141,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25): a second, distinct Jason Kelce photo.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/34/Jason_Kelce_2023.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Jason_Kelce_2023.png/500px-Jason_Kelce_2023.png',
             focalPoint: '54% 57%',
             credit: 'Wikimedia Commons / CNC33 (CC0)',
             caption: 'Jason Kelce of the Philadelphia Eagles on the sideline, 2023.',
@@ -7332,7 +7332,7 @@ export default {
         // stands unchanged; add a real `primary` if/when one is published.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Elizabeth_Taylor_in_Father_of_the_Bride_trailer.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Elizabeth_Taylor_in_Father_of_the_Bride_trailer.JPG/250px-Elizabeth_Taylor_in_Father_of_the_Bride_trailer.JPG',
             credit: 'MGM trailer still, public domain (published without copyright notice) via Wikimedia Commons',
             caption:
               "For reference — no official photo of Taylor Swift's gown has been released. This is Elizabeth Taylor in the Helen Rose bridal look from Father of the Bride (1950); Rose also designed the real gown Elizabeth Taylor wore to marry Conrad Hilton that May, the dress the Dior design reportedly references.",
@@ -9147,7 +9147,7 @@ export default {
             focalPoint: '53% 32%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/82/Taylor_Swift_-_The_Life_of_a_Showgirl_Logo.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Taylor_Swift_-_The_Life_of_a_Showgirl_Logo.png/960px-Taylor_Swift_-_The_Life_of_a_Showgirl_Logo.png',
             credit: 'TAS Rights Management / Republic Records, public domain (textual logo), via Wikimedia Commons',
             caption:
               'The era\'s orange-glitter wordmark — on top of the Billboard 200 for every week of it through the holidays.',
@@ -9467,7 +9467,7 @@ export default {
             focalPoint: '52% 40%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/b5/Cat_on_a_Hot_Tin_Roof4.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Cat_on_a_Hot_Tin_Roof4.jpg/500px-Cat_on_a_Hot_Tin_Roof4.jpg',
             credit: 'MGM trailer screenshot (1958), public domain, via Wikimedia Commons',
             caption:
               'Elizabeth Taylor with Paul Newman in the Cat on a Hot Tin Roof trailer, 1958 — one of the nine-plus films the video\'s supercut draws on.',
@@ -12994,7 +12994,7 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/60/JasonKelce.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/JasonKelce.jpg/500px-JasonKelce.jpg',
             focalPoint: '50% 24%',
             credit: 'Joe Glorioso / All-Pro Reels, via Wikimedia Commons (CC BY-SA 2.0)',
             caption: 'Jason Kelce.',
@@ -13257,7 +13257,7 @@ export default {
         // file. Curl-verified 200 image/jpeg, downloaded and vision-confirmed.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/67/Jason_Sudeikis_2011_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Jason_Sudeikis_2011_%28cropped%29.jpg/500px-Jason_Sudeikis_2011_%28cropped%29.jpg',
             focalPoint: '48% 40%',
             credit: 'Eva Rinaldi, CC BY-SA 2.0, via Wikimedia Commons',
             caption:
@@ -13425,7 +13425,7 @@ export default {
           },
           {
             // Photo pass (issue #1721, 2026-08-25): a more recent, distinct Phil Collins photo.
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/8f/Phil_Collins%2C_2025_for_%22Eras%22.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Phil_Collins%2C_2025_for_%22Eras%22.jpg/960px-Phil_Collins%2C_2025_for_%22Eras%22.jpg',
             focalPoint: '54% 20%',
             credit: 'Will Ireland, courtesy of Concord/Warner Music Group',
             caption: 'Phil Collins in a 2025/2026 press photo, contemporaneous with his BBC Radio 2 comments on Taylor Swift\'s "White Horse."',
@@ -16783,7 +16783,7 @@ export default {
         // 840x1229. License CC BY 3.0, credit iHeartRadioCA.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/Taylor_Swift_2024_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Taylor_Swift_2024_%28cropped%29.jpg/500px-Taylor_Swift_2024_%28cropped%29.jpg',
             credit: 'iHeartRadioCA, CC BY 3.0, via Wikimedia Commons',
             caption:
               'Taylor Swift in 2024. The Rhode Island surtax that reaches her Watch Hill estate carries her name only by nickname; she is not a party to the homeowners\' suit.',
@@ -17678,7 +17678,7 @@ export default {
         // describes. CC BY 2.0, credited. Not used elsewhere in the corpus.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/41/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853109384226%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853109384226%29.jpg/500px-Taylor_Swift_The_Eras_Tour_Lover_Set_%2853109384226%29.jpg',
             focalPoint: '50% 35%',
             credit: 'Paolo V, CC BY 2.0, via Wikimedia Commons',
             caption:
@@ -17887,7 +17887,7 @@ export default {
         // curl 200 image/png 2026-10-22 and vision-confirmed (#62, Eagles).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/3/34/Jason_Kelce_2023.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Jason_Kelce_2023.png/500px-Jason_Kelce_2023.png',
             focalPoint: '54% 57%',
             credit: 'Wikimedia Commons / CNC33 (CC0)',
             caption: 'For reference: Jason Kelce on the Eagles sideline, 2023.',
@@ -18160,7 +18160,7 @@ export default {
         // vision-confirmed: Taylor on stage with her acoustic guitar.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/dd/TaylorSwift_080208_photoby_Adam-Bielawski.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/TaylorSwift_080208_photoby_Adam-Bielawski.jpg/500px-TaylorSwift_080208_photoby_Adam-Bielawski.jpg',
             focalPoint: '50% 22%',
             credit: 'Adam Bielawski / Wikimedia Commons, CC BY-SA 3.0',
             caption: 'Then: Taylor on stage in February 2008, a month after the interview Variety finally published in full.',
@@ -18849,7 +18849,7 @@ export default {
         // El-Sayed meeting voters at Michigan Tech, Oct. 22, 2025. CC BY-SA 4.0.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/82/Abdul_El-Sayed_meet-and-greet_by_Conlan_Houston_5_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Abdul_El-Sayed_meet-and-greet_by_Conlan_Houston_5_%28cropped%29.jpg/500px-Abdul_El-Sayed_meet-and-greet_by_Conlan_Houston_5_%28cropped%29.jpg',
             credit: 'Conlan Houston, CC BY-SA 4.0, via Wikimedia Commons',
             caption: 'Abdul El-Sayed meeting voters at Michigan Technological University during the campaign, Oct. 22, 2025.',
             kind: 'reference',
