@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Explains How She Handles Critics in Vanity Fair Interview
+
+- first seen: 2026-12-03 10:01 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 0
+- summary: In a recent Vanity Fair interview, Taylor Swift shared insights with Julia Roberts on managing criticism, particularly in light of the backlash surrounding her wedding. Swift emphasized her approach to ignoring detractors.
+- sources:
+  - [unverified] The Mercury News — https://www.mercurynews.com/2026/12/02/taylor-swift-julia-roberts-ignoring-backlash/
+
 ## Taylor Swift Wears Micro Shorts with Monse Fringe Jacket
 
 - first seen: 2026-12-03 08:02 UTC | category: fashion | importance: 5
@@ -1002,11 +1010,3 @@ Stories: 120
 - summary: Billboard announced that Taylor Swift has achieved the top position on its year-end chart for a record fifth time. This marks a significant milestone in her music career.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-reigns-supreme-billboard-171249185.html
-
-## Taylor Swift Faces Significant Tax Bill Amid New Legislation
-
-- first seen: 2026-11-30 19:41 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been impacted by a new tax introduced by Zohran Mamdani, resulting in a substantial financial obligation. The legislation is aimed at increasing taxes on wealthy individuals.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/news/politics/articles/taxing-rich-taylor-swift-hit-180324502.html
