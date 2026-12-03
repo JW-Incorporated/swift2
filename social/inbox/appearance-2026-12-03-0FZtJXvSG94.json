@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "appearance-2026-12-03-0FZtJXvSG94",
+  "source": "appearance-discovery",
+  "lane": "appearance",
+  "createdAt": "2026-12-03T16:04:02.869Z",
+  "deadline": "2026-12-05T16:04:02.869Z",
+  "status": "open",
+  "facts": {
+    "channelName": "Good Morning America",
+    "videoTitle": "Taylor Swift opens up about wedding, music and AI",
+    "publishedAt": "2026-12-03T14:23:54+00:00",
+    "videoId": "0FZtJXvSG94",
+    "url": "https://www.youtube.com/watch?v=0FZtJXvSG94"
+  },
+  "media": [],
+  "links": {
+    "pr": null,
+    "issue": 7411
+  }
+}
