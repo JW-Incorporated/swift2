@@ -184,7 +184,8 @@ syndicated or wire article can never corroborate itself.
 
 Each cycle the extract stage writes what it last did with a story onto the story row
 (`src/extract/extract-outcome.ts`; latest decision wins): `extract_outcome`,
-`extract_detail` (a reason code, `[a-z0-9_:]`, at most 80 chars), `merged_into_item`,
+`extract_detail` (a reason code, `[a-z0-9_:]`, at most 80 chars), `merged_into_item` (the
+item a merge targeted, and also the item that absorbed a discarded story's sources),
 `extract_sources` / `extract_hosts` (source and distinct-host counts at the decision)
 and `extract_at`. A failed write is logged and counted (`outcomeRecordFailed`), never an
 error; before the migration it is skipped and counted as schema-pending.
