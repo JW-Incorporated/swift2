@@ -89,7 +89,7 @@ export default {
       title: "Soon You'll Get Better, written for her mother",
       snippet: "The hardest song she's ever had to write, by her own account — about her mother's cancer diagnosis.",
       sourceUrl: "https://en.wikipedia.org/wiki/Soon_You'll_Get_Better",
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/9/9f/DixieChicksMSG062003.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/DixieChicksMSG062003.jpg/960px-DixieChicksMSG062003.jpg',
       moment: {
         context:
           'Her own words: "My dad got cancer when I was 13 and he got better... but things with my mom have been very different." The family actually discussed whether the song was too personal to release at all before agreeing it belonged on the album.\n\nShe brought in the Dixie Chicks — Natalie Maines, Emily Strayer, and Martie Maguire, the group she\'s said made her want to do this in the first place — with Strayer\'s banjo and Maguire\'s fiddle threaded through the fingerpicked arrangement, and all three harmonizing. She has performed it live exactly once — a stripped solo piano rendition for the One World: Together at Home pandemic broadcast on April 18, 2020, one day after cancelling all her 2020 shows — having previously said she found the song too emotionally difficult to perform.',
@@ -102,7 +102,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/9f/DixieChicksMSG062003.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/DixieChicksMSG062003.jpg/960px-DixieChicksMSG062003.jpg',
             focalPoint: '50% 32%',
             credit: 'Wasted Time R (CC BY-SA 2.5), via Wikimedia Commons',
             caption: 'The Dixie Chicks — who harmonize on "Soon You\'ll Get Better" — performing in 2003.',
@@ -1688,7 +1688,7 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/75/Antonoff_at_Radio_Station.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Antonoff_at_Radio_Station.jpg/330px-Antonoff_at_Radio_Station.jpg',
             focalPoint: '58% 26%',
             credit: 'Katie Fricker (CC BY 2.0)',
             caption: 'Jack Antonoff, who co-produced 11 of the album\'s 18 tracks.',
@@ -2243,7 +2243,7 @@ export default {
             focalPoint: '50% 22%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/e/ea/Kim_Kardashian_and_Kanye_West_at_the_Met_Gala_in_2019.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Kim_Kardashian_and_Kanye_West_at_the_Met_Gala_in_2019.png/960px-Kim_Kardashian_and_Kanye_West_at_the_Met_Gala_in_2019.png',
             credit: 'Cosmopolitan UK, Wikimedia Commons (CC BY 3.0)',
             caption: 'Kardashian and West in 2019, the year before the full call surfaced.',
             kind: 'reference',

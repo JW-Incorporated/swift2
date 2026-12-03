@@ -43,7 +43,7 @@ export default {
           // viewed); the file's own Commons description confirms the date
           // and venue.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c0/Taylor_Swift.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Taylor_Swift.jpg/500px-Taylor_Swift.jpg',
             focalPoint: '50% 18%',
             credit: 'Dwight McCann, CC BY-SA 2.5, via Wikimedia Commons',
             caption: 'Performing at the Maverick Saloon & Grill in Santa Maria, California, June 16, 2006 — three days before "Tim McGraw" came out.',
@@ -80,7 +80,7 @@ export default {
         // itself. Vault Run 2026-08-07 (Content Shift lane, Closes #1832).
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Taylorswiftphoenixchecker500111206.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Taylorswiftphoenixchecker500111206.JPG/500px-Taylorswiftphoenixchecker500111206.JPG',
             credit: 'Wikimedia Commons (public domain)',
             caption:
               'A real 2006 appearance — curly hair and a printed dress, the same first-year-signed-artist stretch as the Madison show, though not that afternoon.',
@@ -175,7 +175,7 @@ export default {
       snippet:
         'Her first career CMA Award, the Horizon Award, at the 41st CMA Awards on Nov. 7, 2007 — the trophy now known as New Artist of the Year.',
       sourceUrl: 'https://www.cbsnews.com/news/taylor-swift-reacts-to-cmas-win/',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/Swift%2C_Taylor_%282007%29.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Swift%2C_Taylor_%282007%29.jpg/500px-Swift%2C_Taylor_%282007%29.jpg',
       moment: {
         context:
           'At the 41st CMA Awards in Nashville, she took the Horizon Award over a nominee class of Jason Aldean, Rodney Atkins, Little Big Town, and Kellie Pickler — and delivered the acceptance line that dates the whole era: "This is definitely the highlight of my senior year."\n\nThe Horizon trophy, since renamed New Artist of the Year, was the first of the dozen career CMA Awards CBS would eventually count — handed to a 17-year-old who was, as the speech says, still technically in her senior year.',
@@ -212,7 +212,7 @@ export default {
             focalPoint: '45% 40%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/Swift%2C_Taylor_%282007%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Swift%2C_Taylor_%282007%29.jpg/500px-Swift%2C_Taylor_%282007%29.jpg',
             credit: 'minds-eye / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'Performing three months before the CMA win, Aug. 10, 2007.',
             kind: 'archival',
@@ -268,7 +268,7 @@ export default {
             focalPoint: '60% 30%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Taylorswiftphoenixchecker500111206.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Taylorswiftphoenixchecker500111206.JPG/500px-Taylorswiftphoenixchecker500111206.JPG',
             credit: 'BHFeller / Wikimedia Commons, public domain',
             kind: 'archival',
             focalPoint: '47% 32%',
@@ -341,7 +341,7 @@ export default {
       title: 'A Place in This World, written at 13',
       snippet: 'Written years before the album came out, after watching a TV special about Faith Hill\'s move to Nashville.',
       sourceUrl: 'https://en.wikipedia.org/wiki/A_Place_in_This_World',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/Swift%2C_Taylor_%282007%29.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Swift%2C_Taylor_%282007%29.jpg/500px-Swift%2C_Taylor_%282007%29.jpg',
       moment: {
         context:
           'She wrote it at 13 while still living in Pennsylvania and making regular trips to Nashville, working out whether a music career was even reachable:\n\n"It was tough trying to find out how I was going to get where I wanted to go... I\'m really happy this is on the album, because I feel like I finally figured it out."',
@@ -354,7 +354,7 @@ export default {
         // Taylor onstage). Focal points set per image by viewing.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/Swift%2C_Taylor_%282007%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Swift%2C_Taylor_%282007%29.jpg/500px-Swift%2C_Taylor_%282007%29.jpg',
             credit: 'minds-eye / Wikimedia Commons, CC BY-SA 2.0',
             kind: 'archival',
             focalPoint: '50% 20%',
@@ -694,7 +694,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG/500px-Swift%2C_Taylor_%282007%29_cropped_2.JPG',
             credit: 'Wikimedia Commons — Taylor Swift, 2007 (archival, era context; not the AGT finale)',
             kind: 'archival',
           },
@@ -737,7 +737,7 @@ export default {
             // sharper, already-verified 2007 Commons performance photo (curl 200, image/jpeg;
             // opened and viewed — clean shot of Taylor Swift performing live; CC BY-SA 2.0,
             // minds-eye/Sehome Bay via Wikimedia Commons).
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG/500px-Swift%2C_Taylor_%282007%29_cropped_2.JPG',
             credit: 'minds-eye/Sehome Bay, Wikimedia Commons (CC BY-SA 2.0) — Taylor Swift performing, 2007 (archival, era context; not the Ellen appearance)',
             kind: 'archival',
           },
@@ -851,7 +851,7 @@ export default {
         // baked-in uploader watermark.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg/330px-TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg',
             credit: 'Adam Bielawski / Wikimedia Commons — Taylor Swift, Aug. 2, 2008 (archival, era context; not the relationship)',
             kind: 'archival',
             focalPoint: '52% 18%',
@@ -933,7 +933,7 @@ export default {
           // Public domain; curl 200 image/jpeg 873x660, vision-confirmed
           // (2006 Nextel Cup stage branding, red skull cowboy boots).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Taylorswiftphoenixchecker500111206.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Taylorswiftphoenixchecker500111206.JPG/500px-Taylorswiftphoenixchecker500111206.JPG',
             credit: 'Wikimedia Commons (public domain) — Taylor Swift at Phoenix International Raceway, Nov. 12, 2006',
             caption: 'Sixteen years old, three weeks after the album release, waiting on a NASCAR stage in Phoenix mid-tour — sundress and red skull cowboy boots.',
             kind: 'archival',
@@ -1042,7 +1042,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Swift%2C_Taylor_%282007%29_cropped_2.JPG/500px-Swift%2C_Taylor_%282007%29_cropped_2.JPG',
             focalPoint: '38% 18%',
             credit: 'Wikimedia Commons — Taylor Swift, 2007 (archival, era context; not the Soul2Soul dates)',
             kind: 'archival',
@@ -1175,7 +1175,7 @@ export default {
           // license API-verified CC BY-SA 3.0 (Adam Bielawski); curl 200
           // image/jpeg 800x536, downloaded and vision-confirmed.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/dd/TaylorSwift_080208_photoby_Adam-Bielawski.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/TaylorSwift_080208_photoby_Adam-Bielawski.jpg/500px-TaylorSwift_080208_photoby_Adam-Bielawski.jpg',
             credit: 'Adam Bielawski, Wikimedia Commons (CC BY-SA 3.0) — Taylor Swift performing in Joliet, IL, February 2008',
             caption: 'On stage in early 2008 — the stopgap-EP year, still touring the debut while Fearless waited in November.',
             kind: 'archival',
@@ -1389,7 +1389,7 @@ export default {
           // curl 200 image/jpeg 819x546, downloaded and vision-confirmed
           // (black stage outfit, pink-cross guitar strap, koa Taylor).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/4c/Swift%2C_Taylor_%282007%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Swift%2C_Taylor_%282007%29.jpg/500px-Swift%2C_Taylor_%282007%29.jpg',
             credit: 'minds-eye, Wikimedia Commons (CC BY-SA 2.0) — Taylor Swift performing live, August 2007',
             caption: 'Ten months after release and still on the road — the album sold one market at a time across a 157-week chart run.',
             kind: 'archival',
@@ -1920,7 +1920,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg/330px-TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg',
             credit: 'Adam Bielawski / Wikimedia Commons — Taylor Swift, Aug. 2, 2008 (archival, era context; not the relationship)',
             kind: 'archival',
             focalPoint: '52% 18%',
@@ -2090,7 +2090,7 @@ export default {
         // confirmed.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c0/Taylor_Swift.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Taylor_Swift.jpg/500px-Taylor_Swift.jpg',
             credit: 'Dwight McCann, CC BY-SA 2.5, via Wikimedia Commons',
             caption: 'Performing at the Maverick Saloon & Grill in Santa Maria, California, June 16, 2006 — the earliest dated photo of her on Commons; not the MySpace launch.',
             kind: 'archival',
@@ -2318,7 +2318,7 @@ export default {
       title: "Curls, sundresses and cowboy boots",
       snippet: "The visual signature of the debut era: sunlit country-girl Americana.",
       moment: {
-        photos: [{ url: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Taylorswiftphoenixchecker500111206.JPG', credit: 'BHFeller / Wikimedia Commons, public domain', caption: 'Sixteen-year-old Taylor Swift in skull-print cowboy boots before singing the national anthem at Phoenix International Raceway on Nov. 12, 2006.', kind: 'primary', focalPoint: '47% 32%' }],
+        photos: [{ url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Taylorswiftphoenixchecker500111206.JPG/500px-Taylorswiftphoenixchecker500111206.JPG', credit: 'BHFeller / Wikimedia Commons, public domain', caption: 'Sixteen-year-old Taylor Swift in skull-print cowboy boots before singing the national anthem at Phoenix International Raceway on Nov. 12, 2006.', kind: 'primary', focalPoint: '47% 32%' }],
         sources: [
           {
             outlet: 'CBS News',

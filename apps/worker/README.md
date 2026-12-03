@@ -78,6 +78,11 @@ npm run news --workspace @swift2/worker
   entities, hours apart, same date) per item that formed a new story, then one
   `news-worker: cluster: summary ...`; same-event-gate holds log
   `held reason=same_event_gate:<reason>`.
+  A merge may clear only a hold the copy-quality gate itself sets
+  (`isQualityHoldReason`); a target held for significance, a cap, a retire or
+  any other reason stays held. Each merge logs `news-worker: dedupe: merged ...`
+  and a kept hold `merge_kept_hold ...` (ids and reason codes only); a held item
+  still absorbs new stories about its event (#7350).
 - Story-grouping rule v2 (`packages/shared/src/news/cluster-v2.ts`, switch in
   `src/pipeline/cluster-v2-shadow.ts`, docs/decisions.md 2026-12-02):
   `NEWS_CLUSTER_V2` = `shadow` (default when unset; an unknown value is shadow

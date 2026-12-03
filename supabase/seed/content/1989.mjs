@@ -151,7 +151,7 @@ export default {
       snippet:
         '100,320 fans across two shows at Tokyo Dome, $10.6 million combined — the start of what became 2015\'s highest-grossing tour.',
       sourceUrl: 'https://en.wikipedia.org/wiki/The_1989_World_Tour',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Taylor_tokyo_20150506.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Taylor_tokyo_20150506.jpg/960px-Taylor_tokyo_20150506.jpg',
       moment: {
         context:
           'Opening night on May 5, 2015 packed the 55,000-seat Tokyo Dome, with a light-up wristband on every seat pulsing and changing color in sync with the show. She opened with "Welcome to New York" against a mock Manhattan skyline, ran at least ten costume changes across nearly two hours, and swapped an opening act for video testimonials from Selena Gomez, HAIM, and the rest of the friend group.\n\n"This year changed my life and I wanted to come here to say thank you," she told the crowd, before closing with "Shake It Off" on a rotating catwalk under falling confetti. The two Tokyo shows drew 100,320 fans and grossed $10.6 million — the start of an 85-show run that ended as 2015\'s highest-grossing tour worldwide.',
@@ -171,7 +171,7 @@ export default {
         photos: [
           // Focal point 2026-07-20 (by eye): Tokyo Dome shot, her face upper-
           // center-right holding the guitar; hold high to keep the face framed.
-          { url: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Taylor_tokyo_20150506.jpg', credit: 'Johndavis2004 / Wikimedia Commons, CC BY-SA 4.0', kind: 'primary', caption: 'Onstage at the Tokyo Dome, May 6, 2015 — the second of the two sold-out opening nights.', focalPoint: '52% 28%' },
+          { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Taylor_tokyo_20150506.jpg/960px-Taylor_tokyo_20150506.jpg', credit: 'Johndavis2004 / Wikimedia Commons, CC BY-SA 4.0', kind: 'primary', caption: 'Onstage at the Tokyo Dome, May 6, 2015 — the second of the two sold-out opening nights.', focalPoint: '52% 28%' },
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Taylor_Swift_-_The_1989_World_Tour_-_Ford_Field_001_%2818116917298%29.jpg/1280px-Taylor_Swift_-_The_1989_World_Tour_-_Ford_Field_001_%2818116917298%29.jpg',
             credit: 'GabboT / Wikimedia Commons, CC BY-SA 2.0',
@@ -187,7 +187,7 @@ export default {
             focalPoint: '50% 25%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5f/Taylor_Swift_-_1989_Tour_Singapore_-_Style_%2823409003734%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Taylor_Swift_-_1989_Tour_Singapore_-_Style_%2823409003734%29.jpg/500px-Taylor_Swift_-_1989_Tour_Singapore_-_Style_%2823409003734%29.jpg',
             credit: 'Flower Black / Wikimedia Commons, CC BY 2.0',
             caption: 'A jumbotron view of the purple sequined "Style" performance dress, Singapore Indoor Stadium, Dec. 28, 2015.',
             kind: 'archival',
@@ -201,7 +201,7 @@ export default {
             focalPoint: '35% 55%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c6/Taylor_Swift_-_The_1989_World_Tour_-_LOS_ANGELES_-_Blank_Space.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Taylor_Swift_-_The_1989_World_Tour_-_LOS_ANGELES_-_Blank_Space.jpg/960px-Taylor_Swift_-_The_1989_World_Tour_-_LOS_ANGELES_-_Blank_Space.jpg',
             credit: 'Denielle / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'The black sequined romper worn for "Blank Space," walking the catwalk with a dancer, Los Angeles, Aug. 22, 2015.',
             kind: 'archival',
@@ -271,7 +271,7 @@ export default {
         // Focal points set per image by viewing.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Taylor_Swift_onstage_Ford_Field_in_Detroit_-_The_1989_World_Tour.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Taylor_Swift_onstage_Ford_Field_in_Detroit_-_The_1989_World_Tour.png/330px-Taylor_Swift_onstage_Ford_Field_in_Detroit_-_The_1989_World_Tour.png',
             credit: 'tonyshek / Wikimedia Commons, CC BY-SA 2.0',
             kind: 'archival',
             caption: 'At the mic on the 1989 World Tour (Ford Field, Detroit, May 30, 2015) — the tour where Clean became the nightly spoken-word confessional. The song itself had no music video.',
@@ -279,7 +279,7 @@ export default {
             focalPoint: '45% 25%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/Imogen_Heap_keytar_2014.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Imogen_Heap_keytar_2014.png/330px-Imogen_Heap_keytar_2014.png',
             credit: 'devastation jhayne / Wikimedia Commons, CC BY 3.0',
             kind: 'reference',
             caption: 'Reference image: Imogen Heap onstage in March 2014 — the co-writer and producer who recorded Clean with Taylor in a single day at her Hideaway Studio.',
@@ -987,7 +987,7 @@ export default {
       title: 'The 1989 World Tour wardrobe: a rotating closet of sparkle',
       snippet: 'Beaded fringe minidresses, a jeweled bodysuit, a Marilyn Monroe-style playsuit, a leather catsuit — a different sequined look for nearly every section of the show.',
       sourceUrl: 'https://www.marieclaire.com/fashion/news/a14342/taylor-swift-1989-tour-costumes/',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Taylor_Swift_onstage_Ford_Field_in_Detroit_-_The_1989_World_Tour.png',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Taylor_Swift_onstage_Ford_Field_in_Detroit_-_The_1989_World_Tour.png/330px-Taylor_Swift_onstage_Ford_Field_in_Detroit_-_The_1989_World_Tour.png',
       moment: {
         context:
           'Across the tour\'s stops, the wardrobe ranged from a powdery-pink beaded fringe minidress to a black beaded crop top with a flared skirt, a bejeweled bra top with high-waisted cigarette pants, and a white plunging halter playsuit with swinging fringe — costume changes built for a stadium show as much as for the songs themselves.\n\nMarie Claire\'s costume roundup ran to a dozen distinct stage looks: a jewel-toned sequined bomber it compared to rainbow fish scales, a light-up LED crop-top-and-skirt set matching her backup dancers, a second-skin black leather catsuit, a bright green beaded flapper romper, and glittery lace-up platform ankle boots grounding the lot — a deliberately rotating closet for a show whose Tokyo opening night alone had run at least ten costume changes.',
@@ -1002,7 +1002,7 @@ export default {
         // sequin-jacket shot already verified elsewhere in this file (CC BY-SA 2.0,
         // tonyshek); captioned here as one look from the rotating wardrobe rather than
         // implying it's the only one.
-        photos: [{ url: 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Taylor_Swift_onstage_Ford_Field_in_Detroit_-_The_1989_World_Tour.png', credit: 'tonyshek / Wikimedia Commons, CC BY-SA 2.0', kind: 'archival', caption: 'One of the tour\'s many sequined stage looks (Ford Field, Detroit, May 30, 2015) — the wardrobe rotated night to night.' }],
+        photos: [{ url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Taylor_Swift_onstage_Ford_Field_in_Detroit_-_The_1989_World_Tour.png/330px-Taylor_Swift_onstage_Ford_Field_in_Detroit_-_The_1989_World_Tour.png', credit: 'tonyshek / Wikimedia Commons, CC BY-SA 2.0', kind: 'archival', caption: 'One of the tour\'s many sequined stage looks (Ford Field, Detroit, May 30, 2015) — the wardrobe rotated night to night.' }],
         // Shop pass (2026-07-21): the exact tour costumes are custom, one-off
         // pieces -- a current beaded fringe mini (Showpo "Siofra") was linked
         // as the closest in-spirit match.
@@ -3281,7 +3281,7 @@ export default {
         // of originality). Verified HTTP 200 + image/jpeg and visually checked.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/92/Taylor_Swift_-_Call_It_What_You_Want.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Taylor_Swift_-_Call_It_What_You_Want.jpg/960px-Taylor_Swift_-_Call_It_What_You_Want.jpg',
             credit: 'Big Machine Records, via Wikimedia Commons',
             caption: 'Single art for "Call It What You Want," released November 3, 2017 — the handwritten title on kraft paper.',
             kind: 'primary',

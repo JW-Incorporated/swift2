@@ -214,7 +214,7 @@ export default {
             focalPoint: '40% 60%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Taylor_Swift_during_Fearless_Tour_concert_in_Portland_02.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Taylor_Swift_during_Fearless_Tour_concert_in_Portland_02.jpg/500px-Taylor_Swift_during_Fearless_Tour_concert_in_Portland_02.jpg',
             credit: 'calmdownlove / Wikimedia Commons, CC BY 2.0',
             caption: 'A gold sequined dress and cowboy boots, fist raised mid-song, Portland.',
             kind: 'archival',
@@ -228,21 +228,21 @@ export default {
             focalPoint: '35% 30%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/a/a8/Taylor_Swift%2C_Fearless_tour%2C_Australia%2C_2010.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Taylor_Swift%2C_Fearless_tour%2C_Australia%2C_2010.jpg/330px-Taylor_Swift%2C_Fearless_tour%2C_Australia%2C_2010.jpg',
             credit: 'Soth Loeu / Wikimedia Commons, CC BY-SA 3.0',
             caption: 'A silver fringed dress during the tour\'s Australian leg, 2010.',
             kind: 'archival',
             focalPoint: '48% 30%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f5/Taylor_Swift_-_Fearless_Tour_-_Foxboro_01.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Taylor_Swift_-_Fearless_Tour_-_Foxboro_01.jpg/250px-Taylor_Swift_-_Fearless_Tour_-_Foxboro_01.jpg',
             credit: 'Meltedheadaches / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'A white-and-gold majorette-style costume with a plumed hat for the tour\'s marching-band segment, Foxboro.',
             kind: 'archival',
             focalPoint: '45% 25%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Taylor_Swift_Fearless_Tour_01.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_Fearless_Tour_01.jpg/960px-Taylor_Swift_Fearless_Tour_01.jpg',
             credit: 'WEZL / Wikimedia Commons, CC BY 2.0',
             caption: 'A black rock-styled outfit with electric guitar, flanked by her full band.',
             kind: 'reference',
@@ -260,7 +260,7 @@ export default {
       snippet: 'Recorded in secret while on tour, then given to her mother as a Christmas surprise with a home-movie video to match.',
       sourceUrl: 'https://en.wikipedia.org/wiki/The_Best_Day_(Taylor_Swift_song)',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg/330px-TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg',
       moment: {
         context:
           'Taylor wrote it in summer 2008 on tour and recorded it with producer Nathan Chapman without her mother knowing, then unveiled it on Christmas Eve alongside a home video she\'d edited herself from family footage.\n\nHer mother, Andrea, on hearing it: "that\'s when I lost it... I\'ve lost it pretty much every time I\'ve heard that song since." That never stopped being true — the song had to come out of the Fearless Tour setlist because, as Andrea put it, "I kept breaking down" backstage every time it played.',
@@ -270,7 +270,7 @@ export default {
         ],
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg/330px-TaylorSwift_080208_photoby_Adam-Bielawski_%28cropped%29.jpg',
             credit: 'Adam Bielawski / Wikimedia Commons',
             // Focal point set 2026-07-18 by viewing (399x509 portrait): face
             // top-center at the headset mic, koa guitar across the lower half.
@@ -410,49 +410,49 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/12/Taylor_Swift_2009_MTV_VMA.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Taylor_Swift_2009_MTV_VMA.jpg/500px-Taylor_Swift_2009_MTV_VMA.jpg',
             focalPoint: '40% 28%',
             credit: 'Philip Nelson, via Wikimedia Commons',
             caption: 'Taylor appears during the 2009 MTV Video Music Awards at Radio City Music Hall.',
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/1d/Taylor_Swift_at_2009_MTV_Video_Music_Awards_%283917030572%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taylor_Swift_at_2009_MTV_Video_Music_Awards_%283917030572%29.jpg/500px-Taylor_Swift_at_2009_MTV_Video_Music_Awards_%283917030572%29.jpg',
             focalPoint: '30% 40%',
             credit: 'Philip Nelson, via Wikimedia Commons',
             caption: 'A distinct audience-level view of Taylor at the 2009 MTV Video Music Awards.',
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/b2/Taylor_Swift_at_2009_MTV_VMA%27s_2.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Taylor_Swift_at_2009_MTV_VMA%27s_2.jpg/500px-Taylor_Swift_at_2009_MTV_VMA%27s_2.jpg',
             focalPoint: '40% 30%',
             credit: 'Philip Nelson, via Wikimedia Commons',
             caption: 'Taylor performs during the 2009 MTV Video Music Awards in New York.',
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/d8/Taylor_Swift_at_2009_MTV_VMA%27s_3.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Taylor_Swift_at_2009_MTV_VMA%27s_3.jpg/500px-Taylor_Swift_at_2009_MTV_VMA%27s_3.jpg',
             focalPoint: '33% 33%',
             credit: 'Philip Nelson, via Wikimedia Commons',
             caption: 'Standing atop a car on a closed-off Avenue of the Americas, mic raised, as a street crowd reaches up during the outdoor VMA broadcast performance.',
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/cc/Taylor_Swift_at_2009_MTV_VMA%27s_4.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Taylor_Swift_at_2009_MTV_VMA%27s_4.jpg/500px-Taylor_Swift_at_2009_MTV_VMA%27s_4.jpg',
             focalPoint: '38% 28%',
             credit: 'Philip Nelson, via Wikimedia Commons',
             caption: 'Taylor performs "You Belong with Me" during the 2009 VMA telecast.',
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/9/9f/Taylor_Swift_at_2009_MTV_VMA%27s_5.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Taylor_Swift_at_2009_MTV_VMA%27s_5.jpg/960px-Taylor_Swift_at_2009_MTV_VMA%27s_5.jpg',
             focalPoint: '42% 35%',
             credit: 'Philip Nelson, via Wikimedia Commons',
             caption: 'A wide, horizontal view of Taylor\'s performance during the 2009 MTV Video Music Awards.',
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Taylor_Swift_at_2009_MTV_VMA%27s.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Taylor_Swift_at_2009_MTV_VMA%27s.jpg/500px-Taylor_Swift_at_2009_MTV_VMA%27s.jpg',
             focalPoint: '38% 37%',
             credit: 'Philip Nelson, via Wikimedia Commons',
             caption: 'Taylor onstage during her "You Belong with Me" performance at the 2009 VMAs.',
@@ -1067,7 +1067,7 @@ export default {
           // image/jpeg, downloaded and vision-confirmed (close portrait,
           // updo hair, strapless dress).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/e/e8/TaylorSwiftApr09.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/TaylorSwiftApr09.jpg/330px-TaylorSwiftApr09.jpg',
             focalPoint: '48% 30%',
             credit: 'Angela George, Wikimedia Commons (free use, VRT-confirmed)',
             caption:
@@ -1085,7 +1085,7 @@ export default {
       title: 'The best-selling album in America — for all of 2009',
       snippet: '3.217 million copies sold in the US in 2009 alone, making 20-year-old Taylor the youngest artist — and only female country act — with a calendar-year best-seller.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Fearless_(Taylor_Swift_album)',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/1c/Taylor_Swift_Fearless_Tour_02.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Taylor_Swift_Fearless_Tour_02.jpg/500px-Taylor_Swift_Fearless_Tour_02.jpg',
       moment: {
         context:
           'With 3.217 million copies sold in the United States throughout 2009, Fearless was the year\'s best-selling album in the country, making Taylor, then 20, the youngest artist and the only female country musician to have a best-selling album of a calendar year.\n\nIt also spent a total of 58 weeks in the Billboard 200\'s top 10 — a record for a country musician, and the only 2000s album to spend its first full year there.',
@@ -1106,7 +1106,7 @@ export default {
         // sparkling violet dress). Per-image focal points set by eye.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/1c/Taylor_Swift_Fearless_Tour_02.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Taylor_Swift_Fearless_Tour_02.jpg/500px-Taylor_Swift_Fearless_Tour_02.jpg',
             credit: 'WEZL (CC BY 2.0), via Wikimedia Commons',
             caption: 'On the Fearless Tour in April 2010, just after Fearless closed 2009 as America\'s best-selling album.',
             kind: 'primary',
@@ -1146,7 +1146,7 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/8/81/Taylor_Swift_-_Fearless_Tour_-_Foxboro12.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Taylor_Swift_-_Fearless_Tour_-_Foxboro12.jpg/500px-Taylor_Swift_-_Fearless_Tour_-_Foxboro12.jpg',
             focalPoint: '50% 55%',
             credit: 'Meltedheadaches / Wikimedia Commons, CC BY-SA 2.0',
             caption: 'Performing at the same Gillette Stadium show, June 5, 2010.',
@@ -1240,7 +1240,7 @@ export default {
         'Oct. 26, 2009: the Platinum Edition reissue drops six new tracks — "Jump Then Fall," "Untouchable," a piano "Forever & Always," "Come In with the Rain," "SuperStar," and "The Other Side of the Door."',
       sourceUrl: 'https://en.wikipedia.org/wiki/Fearless_(Taylor_Swift_album)',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/c/c4/Taylor_Swift_Fearless_Tour_05.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Taylor_Swift_Fearless_Tour_05.jpg/960px-Taylor_Swift_Fearless_Tour_05.jpg',
       moment: {
         context:
           'Announced Sept. 10, 2009 and released mid-tour, the reissue placed the six new songs ahead of the original tracklist and paired the CD with a DVD — keeping a year-old blockbuster in the conversation straight through awards season.\n\nThe DVD side was a fan-service time capsule: the music videos for "Change," "The Best Day," "Love Story," "White Horse" and "You Belong with Me," behind-the-scenes footage from the latter three shoots and from the Fearless Tour\'s opening night, plus "Thug Story" — the CMT Awards rap spoof with T-Pain. The reissue also queued up one more single: the title track, "Fearless," released that January.',
@@ -1263,7 +1263,7 @@ export default {
         // guitar on the stool). Per-image focal points set by eye.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c4/Taylor_Swift_Fearless_Tour_05.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Taylor_Swift_Fearless_Tour_05.jpg/960px-Taylor_Swift_Fearless_Tour_05.jpg',
             credit: 'WEZL (CC BY 2.0), via Wikimedia Commons',
             caption: 'The Fearless Tour\'s acoustic set, April 2010 — the reissue kept a year-old album running deep into its tour.',
             kind: 'archival',
@@ -1555,7 +1555,7 @@ export default {
         // Commons file page cited above. Verified HTTP 200 + image/jpeg.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/e/e9/2009_Justin_Bieber_NYC_1.JPG',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/2009_Justin_Bieber_NYC_1.JPG/500px-2009_Justin_Bieber_NYC_1.JPG',
             // Photo pass #762 (2026-07-31): viewed. Straight-on portrait,
             // face centered horizontally, sits in the upper quarter of frame.
             focalPoint: '46% 20%',
@@ -1694,7 +1694,7 @@ export default {
             focalPoint: '52% 45%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/7a/ShaniaTwain1.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/ShaniaTwain1.jpg/500px-ShaniaTwain1.jpg',
             credit: 'David Swales (CC BY 3.0), via Wikimedia Commons',
             caption: 'For reference — Shania Twain, whose "You\'re Still the One" set the previous country-crossover high-water mark at No. 3 in 1998.',
             kind: 'reference',

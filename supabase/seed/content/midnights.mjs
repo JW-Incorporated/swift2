@@ -595,7 +595,7 @@ export default {
         // renaming is the honest stand-in, clearly labeled as an older photo.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/42/Cardinals_stadium_crop.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Cardinals_stadium_crop.jpg/500px-Cardinals_stadium_crop.jpg',
             // Photo-enrichment pass #762 (2026-08-11): downloaded and viewed —
             // a wide exterior shot; the stadium facade fills the middle band.
             focalPoint: '50% 40%',
@@ -864,7 +864,7 @@ export default {
         '"They simply grew apart and plan to remain friends" — the end of a relationship she\'d kept almost entirely out of public view since 2016.',
       sourceUrl: 'https://www.cnn.com/2023/04/09/entertainment/taylor-swift-joe-alwyn-break-up/index.html',
       thumbnailUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/5/5d/Taylor_Swift_The_Eras_Tour_Midnights_Era_Set_%2853109799784%29_%28cropped%29.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Taylor_Swift_The_Eras_Tour_Midnights_Era_Set_%2853109799784%29_%28cropped%29.jpg/500px-Taylor_Swift_The_Eras_Tour_Midnights_Era_Set_%2853109799784%29_%28cropped%29.jpg',
       moment: {
         context:
           'The split first surfaced on April 8, 2023: sources close to the couple — never a statement from either — said Taylor and Alwyn had quietly ended things weeks earlier, per Entertainment Tonight and People. The framing was uniformly gentle: the breakup was "not dramatic," and the relationship had simply "run its course." It landed at a jarring moment — days into the Eras Tour, the largest tour of her career, and not long after tabloid speculation had swung the other way, toward a rumored secret engagement. They had been together since 2016 and had guarded the relationship so completely that even Alwyn\'s creative role stayed hidden for years: he co-wrote songs on folklore and evermore under the pseudonym William Bowery, which Taylor only confirmed herself in the "long pond studio sessions" film.\n\nAlwyn didn\'t address it publicly for over a year. When he finally did, in a June 2024 Sunday Times Style interview, he called it "a long, loving, fully committed relationship" and said he\'d hope "anyone and everyone can empathize and understand the difficulties that come with the end" of one — adding that what felt abnormal wasn\'t the split but that "one week later, it\'s suddenly in the public domain."\n\nThe relationship had run from 2016 to early 2023 almost entirely out of frame by design: "It was never something to commodify," he said, "and I see no reason to change that now." Fans later read the vault track "You\'re Losing Me" — quietly surfaced in May 2023 — as the relationship\'s private eulogy, a song about a love fading while one person keeps waiting to be chosen.',
@@ -894,7 +894,7 @@ export default {
         // solo tour performance, not the relationship itself), nothing more.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/5/5d/Taylor_Swift_The_Eras_Tour_Midnights_Era_Set_%2853109799784%29_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Taylor_Swift_The_Eras_Tour_Midnights_Era_Set_%2853109799784%29_%28cropped%29.jpg/500px-Taylor_Swift_The_Eras_Tour_Midnights_Era_Set_%2853109799784%29_%28cropped%29.jpg',
             credit: 'Paolo V, CC BY 2.0, via Wikimedia Commons',
             caption: 'Taylor performing the Midnights set on the Eras Tour, the album era during which the breakup was confirmed.',
             kind: 'archival',
@@ -1642,7 +1642,7 @@ export default {
             focalPoint: '43% 22%',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/f5/C%C3%A9line_Dion_2012.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/C%C3%A9line_Dion_2012.jpg/500px-C%C3%A9line_Dion_2012.jpg',
             credit: 'Georges Biard, Wikimedia Commons (CC BY-SA 3.0)',
             caption: 'Céline Dion, who presented the Album of the Year award in a rare public appearance during her stiff-person syndrome recovery.',
             kind: 'reference',
@@ -4436,7 +4436,7 @@ export default {
           // Same Commons photographer (Paolo V) as the frame above. URL 200 +
           // image/jpeg; downloaded and vision-confirmed this session.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/d/de/Taylor_Swift_The_Eras_Tour_1989_Era_Set_%2853109523971%29_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Taylor_Swift_The_Eras_Tour_1989_Era_Set_%2853109523971%29_%28cropped%29.jpg/500px-Taylor_Swift_The_Eras_Tour_1989_Era_Set_%2853109523971%29_%28cropped%29.jpg',
             focalPoint: '51% 15%',
             credit: 'Paolo V, CC BY 2.0, via Wikimedia Commons',
             caption: 'Taylor in the blue-crystal 1989 era set at SoFi Stadium that night — the color-coded tease that fans read as a signal before the 1989 (Taylor\'s Version) reveal.',
@@ -4578,7 +4578,7 @@ export default {
           // item's own text breaks down (the tour, and 1989 (Taylor's
           // Version), which posted its largest sales week the same month).
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/7/71/Taylor_Swift_The_Eras_Tour_1989_Era_Set_%2853109542801%29_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Taylor_Swift_The_Eras_Tour_1989_Era_Set_%2853109542801%29_%28cropped%29.jpg/960px-Taylor_Swift_The_Eras_Tour_1989_Era_Set_%2853109542801%29_%28cropped%29.jpg',
             focalPoint: '48% 24%',
             credit: 'Paolo V, Wikimedia Commons (CC BY 2.0)',
             caption: 'The 1989 set at the same SoFi stand — the era whose Taylor\'s Version posted the biggest sales week of her career that same October.',
@@ -4592,7 +4592,7 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/b/bf/The_Eras_Tour_Logo.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/The_Eras_Tour_Logo.png/500px-The_Eras_Tour_Logo.png',
             focalPoint: '50% 50%',
             credit: 'TAS Rights Management (official logo)',
             caption: 'The Eras Tour\'s own branding — the touring revenue Bloomberg\'s breakdown weighted most heavily.',
@@ -5964,7 +5964,7 @@ export default {
       sourceUrl: 'https://www.sunherald.com/entertainment/article269923742.html',
       thumbnailUrl: null,
       moment: {
-        photos: [{ url: 'https://upload.wikimedia.org/wikipedia/commons/2/20/PreservationHall_2008.jpg', credit: 'Infrogmation of New Orleans / Wikimedia Commons, CC BY-SA 3.0', caption: 'The entrance to Preservation Hall in New Orleans, the venue Taylor Swift and Joe Alwyn quietly visited in December 2022.', kind: 'reference', focalPoint: '50% 45%' }],
+        photos: [{ url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/PreservationHall_2008.jpg/330px-PreservationHall_2008.jpg', credit: 'Infrogmation of New Orleans / Wikimedia Commons, CC BY-SA 3.0', caption: 'The entrance to Preservation Hall in New Orleans, the venue Taylor Swift and Joe Alwyn quietly visited in December 2022.', kind: 'reference', focalPoint: '50% 45%' }],
         context:
           'A rare, low-key public sighting of the couple together while Alwyn was on location shooting a film in New Orleans, just ahead of the Midnights release-anniversary press cycle.',
         sources: [
