@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Spotted in Pink While in Los Angeles
+
+- first seen: 2026-12-03 13:01 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift was seen in Los Angeles wearing a pink outfit, alongside other celebrities such as Julia Roberts, Eiza González, and Bryce Dallas Howard.
+- sources:
+  - [established] People.com — https://people.com/star-tracks-thursday-december-03-2026-new-celebrity-photos-updated-daily-12300402
+
+## Taylor Swift's Upcoming Tour Plans Revealed
+
+- first seen: 2026-12-03 13:01 UTC | category: tour | importance: 7
+- verification_status: single_source | source_count: 0
+- summary: A recent article discusses Taylor Swift's next tour plans, suggesting they may differ from fan expectations. The specifics of these plans were not detailed in the snippet provided.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/concerts/articles/taylor-swift-next-tour-plans-111902154.html
+
 ## Taylor Swift Sparks Cosmetic Speculation at Recent Event
 
 - first seen: 2026-12-03 11:01 UTC | category: fashion | importance: 5
@@ -994,19 +1010,3 @@ Stories: 120
   - [unverified] MARCA — https://www.marca.com/en/basketball/wnba/indiana-fever/2026/11/30/caitlin-clark-reveals-how-taylor-swift-really-felt-about-her-tour-inspired-caitlin-1-shoe.html
   - [unverified] unknown — https://sports.yahoo.com/wnba/articles/taylor-swift-really-felt-caitlin-204526958.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/wnba/articles/caitlin-clark-says-taylor-swift-202011631.html
-
-## Israel Prevents Attack at Taylor Swift's Concert in Vienna
-
-- first seen: 2026-11-30 20:42 UTC | category: tour | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Israeli authorities successfully thwarted a planned attack by ISIS during Taylor Swift's concert in Vienna. The incident highlights the potential security threats at high-profile public events.
-- sources:
-  - [unverified] Middle East Forum — https://www.meforum.org/mef-online/israel-thwarted-an-isis-massacre-at-taylor-swifts-vienna-concert
-
-## Taylor Swift and BTS Achieve Billboard Year-End Success
-
-- first seen: 2026-11-30 19:41 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and BTS have both earned recognition in the Billboard Year-End charts, marking significant achievements in their music careers. This highlights their continued impact on the music industry.
-- sources:
-  - [unverified] Ratings Game Music — https://ratingsgamemusic.com/2026/11/30/taylor-swift-bts-billboard-2026-year-end-artists/
