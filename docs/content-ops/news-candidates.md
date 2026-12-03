@@ -27,6 +27,38 @@ so far".
 
 Stories: 120
 
+## The Culture of Swifties Explored in New Study
+
+- first seen: 2026-12-03 15:02 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: A new analysis examines the close-knit culture of Taylor Swift's fans, often dismissed as mere fangirls, highlighting their sense of solidarity and influence in the music community.
+- sources:
+  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-features/swifties-power-taylor-swift-devoted-fans-1236766002/
+
+## Greta Gerwig Mentions ‘The Screwtape Letters’ in Tribute to Taylor Swift
+
+- first seen: 2026-12-03 15:02 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent tribute to Taylor Swift, filmmaker Greta Gerwig referenced ‘The Screwtape Letters’. This connection highlights the artistic influence and admiration Gerwig has for Swift.
+- sources:
+  - [unverified] NarniaWeb — https://www.narniaweb.com/2026/12/greta-gerwig-references-the-screwtape-letters-in-taylor-swift-tribute/
+
+## Taylor Swift Talks About Her First Date With Travis Kelce
+
+- first seen: 2026-12-03 15:02 UTC | category: relationship | importance: 7
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift shares details about her first date with NFL star Travis Kelce in a recent interview.
+- sources:
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dishes-her-first-123357798.html
+
+## Taylor Swift Discusses Wedding Plans and Music in New Interview
+
+- first seen: 2026-12-03 15:02 UTC | category: relationship | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: In a recent interview, Taylor Swift shared her thoughts on her wedding and how it intersects with her music career, including the influence of AI. Details on her plans and insights were revealed during the conversation.
+- sources:
+  - [established] Good Morning America — YouTube channel — https://www.youtube.com/shorts/0FZtJXvSG94
+
 ## Taylor Swift Discusses Future Touring Plans Post ‘Eras’ Concerts
 
 - first seen: 2026-12-03 14:01 UTC | category: tour | importance: 7
@@ -974,37 +1006,3 @@ Stories: 120
 - summary: Taylor Swift has been issued a substantial six-figure tax bill concerning her properties in New York ahead of the holiday season.
 - sources:
   - [unverified] Page Six — https://pagesix.com/2026/11/30/entertainment/taylor-swift-hit-with-hefty-six-figure-tax-bill-on-her-ny-properties-ahead-of-christmas/
-
-## Caitlin Clark Discusses Taylor Swift and Friendship Bracelet Colorway
-
-- first seen: 2026-12-01 00:36 UTC | category: fashion | importance: 6
-- verification_status: corroborated | source_count: 3
-- summary: Caitlin Clark reveals her connection to Taylor Swift, highlighting a new colorway for the 'Caitlin 1s' friendship bracelets. This insight brings attention to Clark's collaboration and friendship with Swift.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/basketball/wnba/indiana-fever/2026/12/01/caitlin-clark-reveals-taylor-swift-already-owns-pair-of-her-friendship-bracelet-inspired-sneakers-video.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-actually-thinks-caitlin-111804863.html
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/womens-college-basketball/articles/she-them-caitlin-clark-taylor-000923419.html
-
-## Taylor Swift Makes Announcement Ahead of Chiefs-Rams Game
-
-- first seen: 2026-11-30 22:36 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has made an announcement that has garnered significant attention just days before the upcoming Chiefs-Rams game.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-announcement-turns-heads-210546918.html
-
-## Taylor Swift Fans Face Backlash Over Mocking Incident
-
-- first seen: 2026-11-30 21:36 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Meredith Lynch claims that Taylor Swift fans have mocked her late mother, sparking controversy within the fan community. This issue highlights tensions between fans and individuals affected by online comments.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-fans-mocked-meredith-203815808.html
-
-## Analysts Discuss Ugg's Performance Following Taylor Swift's Influence
-
-- first seen: 2026-11-30 21:36 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Analysts are evaluating the impact of Taylor Swift on Ugg's demand after Black Friday, highlighting mixed sentiments about the brand's core franchises. The discussion reflects concerns over Ugg's long-term performance amidst shifting consumer preferences.
-- sources:
-  - [established] WWD — https://wwd.com/footwear-news/shoe-industry-news/taylor-swift-ugg-wall-street-mixed-sentiment-core-classics-1239469574/
