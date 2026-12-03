@@ -2,9 +2,33 @@
 
 <!-- ha-format: 2 -->
 
-> **18 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **20 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #160 🟡 [DECIDE] #6089 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6089 -->
+<!-- ha verify: issue-closed 6089 -->
+
+**Why:** Marjorie dispatched it on 2026-10-18 (Awareness reply lane: restore 10+ leads/day, deliver only replyState ok (from #6088)). Nothing has moved since 2026-11-13. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6089 under stalled.
+
+## #159 🟡 [DECIDE] #6660 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6660 -->
+<!-- ha verify: issue-closed 6660 -->
+
+**Why:** Marjorie dispatched it on 2026-11-06 (merch-awin-sync: Awin programme request failing with 401 (4 runs in a row)). Nothing has moved since 2026-11-11. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6660 under stalled.
 
 ## #158 🟡 [DECIDE] GitHub now blocks the workflows that judge social drafts and auto-merge content (~1 min)
 <!-- ha filed=2026-12-02 -->
