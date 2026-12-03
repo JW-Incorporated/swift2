@@ -3,7 +3,9 @@
 -- Additive, nullable and idempotent; the worker skips the write (schema-pending) until this exists.
 alter table public.news_story add column if not exists extract_outcome text;
 alter table public.news_story add column if not exists extract_detail text;
-alter table public.news_story add column if not exists merged_into_item uuid references public.current_item (id) on delete set null;
+-- No foreign key: current_item.story_id already references news_story, so one here would make a
+-- two-table cycle that the backup restore cannot order. The pointer may outlive its item; left-join it.
+alter table public.news_story add column if not exists merged_into_item uuid;
 alter table public.news_story add column if not exists extract_sources int;
 alter table public.news_story add column if not exists extract_hosts int;
 alter table public.news_story add column if not exists extract_at timestamptz;
