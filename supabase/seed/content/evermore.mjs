@@ -280,7 +280,7 @@ export default {
           // API-verified CC BY-SA 2.0 (Greg2600); curl 200 image/jpeg
           // 1249x1665, downloaded and vision-confirmed.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/ff/Joe_Alwyn-2018.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Joe_Alwyn-2018.jpg/960px-Joe_Alwyn-2018.jpg',
             credit: 'Greg2600, Wikimedia Commons (CC BY-SA 2.0) — Joe Alwyn, December 2018',
             caption: 'Joe Alwyn — credited as "William Bowery," he wrote the fictional turned-down proposal with her during the September 2020 Long Pond sessions.',
             kind: 'archival',
@@ -420,7 +420,7 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/1d/FearlessPrudentialCentMay2010.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/FearlessPrudentialCentMay2010.jpg/330px-FearlessPrudentialCentMay2010.jpg',
             focalPoint: '58% 20%',
             credit: 'itslex94, Wikimedia Commons (CC BY-SA 2.0)',
             caption: 'Taylor on the original Fearless Tour in May 2010 — the era this record-breaking 2021 re-record revisited eleven years later.',
@@ -1596,7 +1596,7 @@ export default {
           // (danieljordahl); curl 200 image/jpeg 1024x680, downloaded and
           // vision-confirmed.
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/4/46/Bon_Iver_2011.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bon_Iver_2011.jpg/960px-Bon_Iver_2011.jpg',
             credit: 'danieljordahl, Wikimedia Commons (CC BY 2.0) — Justin Vernon performing with Bon Iver, November 2011',
             caption: "Justin Vernon on stage with Bon Iver — the multitracked falsetto that answers her in the title track's bridge, written after the song was sent to him.",
             kind: 'archival',
@@ -2154,7 +2154,7 @@ export default {
       snippet:
         'Joe Alwyn finally addressed the constant engagement rumors in an April 2022 WSJ. Magazine interview: "…then I\'d have a lot of pound coins. The truth is, if the answer was yes, I wouldn\'t say, and if the answer was no, I wouldn\'t say."',
       sourceUrl: 'https://www.billboard.com/music/music-news/joe-alwyn-taylor-swift-engagement-rumors-response-1235061173/',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/ff/Joe_Alwyn_at_the_2022_TIFF_Premiere_of_Catherine_Called_Birdy_%2852358881656%29_%28cropped%29.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Joe_Alwyn_at_the_2022_TIFF_Premiere_of_Catherine_Called_Birdy_%2852358881656%29_%28cropped%29.jpg/960px-Joe_Alwyn_at_the_2022_TIFF_Premiere_of_Catherine_Called_Birdy_%2852358881656%29_%28cropped%29.jpg',
       moment: {
         context:
           'The line landed in a WSJ. Magazine profile published April 20, 2022, while he promoted Conversations with Friends, and the non-answer was the most he ever said publicly about the relationship\'s status: "The truth is, if the answer was yes, I wouldn\'t say, and if the answer was no, I wouldn\'t say."\n\nHe explained the reflex in the same interview: "We live in a culture that people expect so much to be given. So that if you\'re not posting all the time about what you\'re doing... does that make you a recluse?" It was consistent with the privacy pact the couple described in Miss Americana — and a line fans quoted for years afterward whenever the rumors resurfaced.',
@@ -2174,7 +2174,7 @@ export default {
         // HTTP 200 + image/jpeg this session.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/f/ff/Joe_Alwyn_at_the_2022_TIFF_Premiere_of_Catherine_Called_Birdy_%2852358881656%29_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Joe_Alwyn_at_the_2022_TIFF_Premiere_of_Catherine_Called_Birdy_%2852358881656%29_%28cropped%29.jpg/960px-Joe_Alwyn_at_the_2022_TIFF_Premiere_of_Catherine_Called_Birdy_%2852358881656%29_%28cropped%29.jpg',
             credit: 'GabboT (CC BY-SA 2.0) via Wikimedia Commons',
             caption:
               'Joe Alwyn at the Toronto International Film Festival, September 2022 — a few months after the WSJ. Magazine interview.',
@@ -3323,7 +3323,7 @@ export default {
       snippet:
         'In a May 2022 GQ Hype profile, Joe Alwyn finally talked about William Bowery\'s workload — "It was just messing around on a piano and singing badly and being overheard" — five credits across folklore and evermore, all by accident.',
       sourceUrl: 'https://www.justjared.com/2022/05/09/joe-alwyn-says-writing-songs-with-taylor-swift-was-the-most-accidental-thing-to-happen-in-lockdown/',
-      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/1e/Joe_Alwyn_during_an_interview%2C_August_2018.png',
+      thumbnailUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Joe_Alwyn_during_an_interview%2C_August_2018.png/500px-Joe_Alwyn_during_an_interview%2C_August_2018.png',
       moment: {
         context:
           'He\'d spent two years deflecting questions about the pseudonym; this was the fullest account he ever gave: "It was really the most accidental thing to happen in lockdown. It wasn\'t like, \'It\'s three o\'clock, it\'s time to write a song!\'"\n\nThe rest of the origin story stayed just as casual — "messing around on a piano and singing badly," being overheard, "and then thinking, you know, what if we tried to get to the end of it together?" No schedule, no sessions. His credits: "exile," "betty," "champagne problems," "coney island," and "evermore."',
@@ -3352,7 +3352,7 @@ export default {
         // URL verified HTTP 200 + image/png this session.
         photos: [
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/1/1e/Joe_Alwyn_during_an_interview%2C_August_2018.png',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Joe_Alwyn_during_an_interview%2C_August_2018.png/500px-Joe_Alwyn_during_an_interview%2C_August_2018.png',
             // Face centered, eyes ~1/3 down; keep it framed under a wide crop.
             focalPoint: '50% 32%',
             credit: 'Collider Video (CC BY-SA 3.0) via Wikimedia Commons',
@@ -3764,14 +3764,14 @@ export default {
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/c/c4/Primavera19_-6_%2848986116446%29_%28cropped%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Primavera19_-6_%2848986116446%29_%28cropped%29.jpg/500px-Primavera19_-6_%2848986116446%29_%28cropped%29.jpg',
             focalPoint: '48% 33%',
             credit: 'Raph_PH, Wikimedia Commons (CC BY 2.0)',
             caption: 'Justin Vernon (Bon Iver), whom Taylor told "I\'m so excited to meet you someday" — the two had never met in person despite co-writing "exile."',
             kind: 'reference',
           },
           {
-            url: 'https://upload.wikimedia.org/wikipedia/commons/e/e4/Guests_at_the_2026_Met_Gala_435_%28Blake_Lively%29.jpg',
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Guests_at_the_2026_Met_Gala_435_%28Blake_Lively%29.jpg/500px-Guests_at_the_2026_Met_Gala_435_%28Blake_Lively%29.jpg',
             focalPoint: '48% 20%',
             credit: 'SWinxy, Wikimedia Commons (CC BY 4.0)',
             caption: 'Blake Lively, whom Taylor thanked in the same speech alongside Ryan Reynolds and their children — James, Inez, and Betty each lend their names to folklore songs.',
