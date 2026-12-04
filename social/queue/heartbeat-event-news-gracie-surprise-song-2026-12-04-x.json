@@ -1,0 +1,65 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0636_edited_(33003041702).jpg",
+  "altText": [
+    "Taylor Swift mid-dance with one arm raised overhead, in a black sequined fringed romper, her face shown close up on the screen behind her at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-04T23:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:gracie-surprise-song-2026-12-04",
+  "photoId": "wikimedia-56883626",
+  "media": [
+    "/social/library/photos/wikimedia-56883626.jpg"
+  ],
+  "body": "i'm actually tearing up 🥹 Gracie Abrams gave Taylor the credit on stage in Denver for the nightly surprise song on her new tour. night one: \"21\" off Minor. from opening Eras to her own rotating slot, i love her so much https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Event draft for intake #7454: at her Look at My Life tour opener at Ball Arena, Denver (this week; sources disagree on Dec 2 vs Dec 3, so no date in copy), Gracie Abrams introduced a nightly surprise song and said on stage \"we can all credit Taylor for coming up with this brilliant idea\", then played \"21\" from her 2020 debut EP Minor. Sources read: Rolling Stone AU (Dec 4, 2026, quote + song + venue) and Holler (tour setlist piece: Denver double-header, surprise song each night, 21 on opening night, nod to former tour-mate Taylor). Gracie opened Eras Tour shows in 2023-24. Scheduled as the day's news extra (extraSlot news, #7433) at 23:00Z, 7h after the 16:00Z timeline beat; no beat displaced. Photo: the reserved eventPhoto, Taylor on stage. X written first, as its own post.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 5
+    },
+    "total": 21,
+    "rationale": "Opens on the news a fan cares about, Gracie crediting Taylor on stage for her nightly surprise song, then the checkable pick: night one was \"21\" from Minor. The photo is Taylor mid-performance, on theme but not the Denver show itself.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-04T15:51:47.886Z",
+      "fromBodyHash": "sha256:20b354aec2c69903b44b02e74ae1ecfd324c0b407317f5285446ea3514b2cb38",
+      "changes": "The judge said the caption opened like a news line, so it now opens with the fan's feeling (\"i'm actually tearing up 🥹\"). The vague \"i adore this\" at the end is now a more personal \"i love her so much.\" The facts are unchanged: Denver, the credit to Taylor, the nightly surprise song, \"21\" off Minor, and going from Eras opener to her own rotating slot. The link is the same. There's still just one emoji, no stock frames and no em dashes. The wording stays different from the Instagram version. It comes to about 242 weighted characters, counting the link as 23, so it's under the 280 limit."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-04T15:51:55.631Z",
+      "bodyHash": "sha256:5cec4e84df764a534725f07b995bc402c854c8fe46b4dd5270cc54b63966d895",
+      "sig": "bbb65d8332f5f84d0a07198714c09a0a89de817f4685d8688d8fac174f34ed35"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-04T15:52:51.385Z",
+    "pr": 7456,
+    "message": "social-tree-approve run 47369542850",
+    "contentHash": "sha256:345d2c5736dc507e157c0b9a4d3d7eaffa1ca17a6a58979c43da6afe824ddb71",
+    "mediaDigest": "sha256:87a1edfa9e355271d64a7d9d4a25fe5b29ea5cd8ab85718fceb97a03bec8552b",
+    "sig": "hmac-sha256:3dd660512b923bcdf1c8d75a04f730076bc7072db75dce2d09ed4002d0b2b4db"
+  }
+}
