@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Reflects on Changes Since Dating Travis Kelce
+
+- first seen: 2026-12-04 20:51 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, Taylor Swift shared that her experiences with love have transformed her into a different person since beginning her relationship with Travis Kelce.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-reveals-how-travis-kelce-relationship-changed-her-football-hollywood-reporter-12295160
+
 ## Clay Travis Comments on Taylor Swift's Potential Pregnancy Impact
 
 - first seen: 2026-12-04 19:51 UTC | category: relationship | importance: 5
@@ -1003,11 +1011,3 @@ Stories: 120
 - summary: In a recent article, Taylor Swift shares her perspective on artificial intelligence, describing it as 'weird.' This highlights her engagement with current technological trends.
 - sources:
   - [unverified] The Cut — https://www.thecut.com/article/taylor-swift-thinks-ai-is-weird.html
-
-## Taylor Swift Addresses Fake Wedding Photos
-
-- first seen: 2026-12-02 16:36 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has publicly responded to false wedding photos making the rounds, expressing her displeasure and emphasizing her desire to see her dress featured in the images. The statement highlights her stance on personal misrepresentation.
-- sources:
-  - [unverified] E! News — https://www.eonline.com/news/1438549/taylor-swift-addresses-fake-travis-kelce-wedding-dress-photos-backlash
