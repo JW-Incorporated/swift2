@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Possible Taylor Swift Appearance at Bengals-Chiefs Game in Cincinnati
+
+- first seen: 2026-12-04 18:51 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: There is speculation about Taylor Swift possibly appearing at the upcoming Bengals-Chiefs game in Cincinnati. The news has drawn attention among fans and sports followers alike.
+- sources:
+  - [unverified] WLWT — https://www.wlwt.com/article/taylor-swift-cincinnati-bengals-chiefs-travis-kelce/74614533
+
+## Taylor Swift's 'Ophelia' Tops Charts for 10 Weeks
+
+- first seen: 2026-12-04 18:51 UTC | category: music | importance: 8
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift's song 'Ophelia' has impressively spent 10 weeks at No. 1, boosted by its tie-in with a successful film and a viral dance trend. The unexpected popularity of the title reflects the influence of Swift's brand on music and pop culture.
+- sources:
+  - [established] Variety — Taylor Swift tag — https://variety.com/2026/music/news/taylor-swift-fate-ophelia-hitmakers-1236965545/
+
+## Debate Arises Over Taylor Swift Video and Pregnancy Speculation
+
+- first seen: 2026-12-04 18:51 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: A recent video featuring Taylor Swift has ignited discussions and speculation regarding her potential pregnancy. The debate has gained attention across social media platforms.
+- sources:
+  - [established] Newsweek — https://www.newsweek.com/taylor-swift-video-sparks-debate-over-pregnancy-speculation-12794533
+
 ## Paul Stanley Recognizes Taylor Swift as an ‘Icon’
 
 - first seen: 2026-12-04 17:51 UTC | category: music | importance: 6
@@ -987,34 +1011,3 @@ Stories: 120
 - summary: Taylor Swift has addressed growing demands to unveil her Dior wedding dress, as reported by Town & Country Magazine. Details regarding her reaction have not been disclosed.
 - sources:
   - [unverified] Town & Country Magazine — https://www.townandcountrymag.com/leisure/arts-and-culture/a74588272/taylor-swift-on-wedding-dress-demands/
-
-## Charlie Worsham Reflects on Touring with Taylor Swift
-
-- first seen: 2026-12-02 15:36 UTC | category: tour | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Charlie Worsham, the newest member of the Grand Ole Opry, shares his excitement for a potential return of Taylor Swift to country music. He fondly recalls their time together during her Speak Now Tour.
-- sources:
-  - [established] Rolling Stone — https://www.rollingstone.com/music/music-country/charlie-worsham-taylor-swift-country-return-1235667922/
-
-## Taylor Swift Discusses Personal Insights in Interview with Julia Roberts
-
-- first seen: 2026-12-02 15:36 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a new interview with Julia Roberts, Taylor Swift shares personal insights and reflections on her career. The conversation highlights Swift's experiences and thoughts in the music industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-opens-julia-roberts-144132004.html
-
-## Taylor Swift Discusses 2028 Concert Lineup Speculation
-
-- first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
-- verification_status: corroborated | source_count: 8
-- summary: Amid ongoing speculation regarding a potential 2028 concert lineup, Taylor Swift has finally addressed the rumors surrounding her upcoming tour plans. Fans eagerly await further details as she clarifies her position on the matter.
-- sources:
-  - [unverified] Digg — https://digg.com/entertainment/jnlujph9
-  - [unverified] E! News — https://www.eonline.com/news/1438547/taylor-swift-steps-out-in-new-hairstyle-at-women-in-entertainment-gala-2026
-  - [unverified] Page Six — https://pagesix.com/2026/12/02/entertainment/taylor-swift-finally-addresses-tour-rumors-amid-rampant-speculation-about-2028-concert-lineup/
-  - [established] People — https://people.com/taylor-swift-speaks-out-about-her-wedding-to-travis-kelce-for-the-first-time-12294340
-  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/news/general-news/sherry-lansing-taylor-swift-thr-women-in-entertainment-gala-1236767778/
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318357456.html
-  - [established] USA Today — https://www.usatoday.com/videos/entertainment/music/2026/12/02/taylor-swift-hollywood-reporter-gala/93057150007/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-suits-hollywood-reporter-143537825.html
