@@ -93,6 +93,12 @@ export const OUTLET_TIER_MAP: Record<string, OutletTierEntry> = {
   'thewrap.com': { name: 'TheWrap', tier: 'established' },
   'musicweek.com': { name: 'Music Week', tier: 'established' },
   'musicrow.com': { name: 'MusicRow', tier: 'established' },
+  'ew.com': { name: 'Entertainment Weekly', tier: 'established' },
+  'vulture.com': { name: 'Vulture', tier: 'established' },
+  'thecut.com': { name: 'The Cut', tier: 'established' },
+  'newsweek.com': { name: 'Newsweek', tier: 'established' },
+  'allure.com': { name: 'Allure', tier: 'established' },
+  'glamour.com': { name: 'Glamour', tier: 'established' },
 };
 
 /** Case-insensitive, `www.`-stripped lookup; an exact key wins, else parent domains down to two labels. Unknown domain -> undefined (caller must keep the item unverified). */
