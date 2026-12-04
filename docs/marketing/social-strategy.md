@@ -235,11 +235,11 @@ is **dropped**, exactly as before. The window still governs normal placement —
 "dropped rather than slid" remains the rule for a hero that lost its window to
 a *planning* choice.
 
-**A hero displaced by a site-fronted moment gets its own make-good, on top of
+**A hero displaced by news gets its own make-good, on top of
 that one (added 2026-11-09, Tree, answering ask
 [#6726](https://github.com/JW-Incorporated/swift2/issues/6726)).** §1(e2)'s
-yield order now lets a confirmed site-fronted moment from the last 48h take a
-thread hero's beat (rung 4). A hero that yields that way is re-placed on any
+yield order now lets a confirmed event from the last 48h take a
+thread hero's beat (rung 4; a site-fronted moment only until 2026-12-03, any confirmed event since, #7433). A hero that yields that way is re-placed on any
 remaining `heartbeat:` or `mood:` beat in the same calendar month under the same
 bounds as above, and it does **not** spend the one-per-month engine-failure
 allowance — losing a slot to real news is the system working, and charging the
@@ -641,13 +641,16 @@ unfilled beat inside 48h, displacing in exactly this order, nearest first:
 
 1. a `heartbeat:` beat — always yields,
 2. a `mood:` beat,
-3. a launch arc's day 0 / +2 / +4 (§1(a)) — **a site-fronted moment only**; the
+3. a launch arc's day 0 / +2 / +4 (§1(a)) — **any confirmed, sourced, uncovered
+   event from the last 48h, site-fronted or not**; the
    whole arc re-dates one beat later, and an arc that loses a day this way is a
    deferral recorded in the calendar ledger, never a closed arc,
-4. a thread window's hero (§1(b)) — **a site-fronted moment only**; the hero
+4. a thread window's hero (§1(b)) — **any confirmed, sourced, uncovered event
+   from the last 48h, site-fronted or not**; the hero
    takes a same-month make-good that does **not** spend §1(b)'s one-per-month
    engine-failure allowance,
-5. the week's `timeline:` beat (§1(c)) — **a site-fronted moment only, and the
+5. the week's `timeline:` beat (§1(c)) — **any confirmed, sourced, uncovered
+   event from the last 48h, site-fronted or not, and the
    last rung of all**, taken only when no `heartbeat:`, `mood:`, launch-arc or
    thread-hero beat inside 48h can carry the moment. The chapter is not deleted,
    it slides: it takes another slot-hour day (§2) inside its **own calendar
@@ -672,10 +675,33 @@ never expires** (§1(a) makes exactly this argument when an arc collides with
 news slack — "the arc waits"), a thread hero can be re-placed anywhere in its
 own month, and **a moment missed by 48h is gone for good.**
 
+**Rungs 3, 4 and 5 opened to all confirmed news 2026-12-03 (owner decision,
+[#7433](https://github.com/JW-Incorporated/swift2/issues/7433)).** Until then
+each of the three was open to "a site-fronted moment only", meaning a moment the
+site already fronts (one on that day's `social/inbox/new-on-site-*.json` sheet).
+That condition is withdrawn. The three rungs are now open to any event that
+meets the Trigger above: a confirmed fact from the intake record, dated inside
+the last 48h, that no shipped or queued post covers, never rumor-stage and never
+anything on the §Voice blocklist, whether or not the site has fronted it. A
+site-fronted moment still qualifies. The case is intake
+[#7421](https://github.com/JW-Incorporated/swift2/issues/7421): on 2026-12-03 the
+same-day event run declined a confirmed, current story with "no slot inside 48h
+this event can take: 12-03 is `launch:news-surface` day 0, 12-04 is the
+`timeline:love-story` chapter and 12-05 is `launch:news-surface` day +2, and
+rungs 3-5 are open only to a site-fronted moment". That was the rule working as
+written. The owner was asked whether a confirmed news story should be able to
+bump a launch or timeline day, and answered yes. Rung 4 was not named in that
+question; it is included so the ladder stays a single rule, and the thread hero
+keeps its make-good. Nothing else changes: the order of the rungs, what each
+displaced beat is owed, the cascade, the "still never displaced" list below, the
+gates (`timely` ≥4, `total` ≥21, the voice judge, `check-drafts`), the
+already-covered check and the daily event caps. Watch item: a launch arc pushed
+back repeatedly by daily news goes back to the owner.
+
 **Still never displaced:** another `news:`/`heartbeat:event-news:` pair, and a
 beat that is already posted. §1(c)'s weekly Blank Spaces timeline minimum **is no
 longer on that list** — it is rung 5, displaceable last of all by a confirmed
-site-fronted moment, on the one condition that the chapter slides to another
+event (site-fronted or not since 2026-12-03, #7433), on the one condition that the chapter slides to another
 slot-hour day (§2) inside its own calendar week. §1(c)'s minimum is a minimum on the
 **series**, not on a particular day: a chapter that lands Saturday instead of
 Thursday still satisfies it, and only a chapter with nowhere to land that week
@@ -690,17 +716,19 @@ whose subjects had no deadline at all. The old premise, "displacing it deletes a
 week of a permanent series", holds only when the chapter has nowhere to slide, and
 the cascade below is what makes sliding executable: on 11-20 the chapter could
 have gone to 11-22, where a reserve was about to spend the day on a 2016 deep cut.
-So the timeline beat yields, last of all, to a confirmed site-fronted moment only,
+So the timeline beat yields, last of all, to a confirmed moment (site-fronted only until 2026-12-03, #7433),
 after every heartbeat, mood, launch and thread beat in the week has — and the
 chapter keeps its week.
 
 **The operative copy is not in this file, and now matches it.**
 `docs/agents/runner-prompts/tree-event-draft.md` step 5 carries rung 5 with the
 same-week slide as its condition, `tree-daily-draft.md` step 4.5 lets the 11:00Z
-run itself give a `timeline:` beat to a confirmed site-fronted moment on the same
+run itself give a `timeline:` beat to a confirmed moment on the same
 terms rather than leaving it to an event run that may not fire, and
 `scripts/social/tree-drafter-workflows.test.ts` pins all three to the rungs above
-so they can never drift (the #6731 fix, extended). Those files are outside Tree's
+so they can never drift (the #6731 fix, extended). Since 2026-12-03 (#7433) all
+three carry rungs 3, 4 and 5 open to any confirmed event, and that test fails if
+the site-fronted-only wording comes back in any of them. Those files are outside Tree's
 mutation rights, which is why this half of #7083 was filed to Marjorie and landed
 by the ops-fixer rather than by this desk.
 
@@ -733,7 +761,7 @@ to what actually shipped.
 Tree, answering ask [#6726](https://github.com/JW-Incorporated/swift2/issues/6726)).**
 Every beat a calendar writes is a landing day: its planned subject is its named
 fallback, exactly as a reserve's is, and the 11:00Z run drafts a confirmed
-site-fronted moment from the last 48h **there, that day**, as `news:<event-slug>`,
+moment from the last 48h (site-fronted or not since 2026-12-03, #7433) **there, that day**, as `news:<event-slug>`,
 instead of the planned subject. Four rules make it work:
 
 - **Both inputs count, not just the dispatcher's.** On any day, the moment may
@@ -780,7 +808,8 @@ same-day **event** run would not displace an arc day or a hero — a runner prom
 and not Tree's to edit, which is why it was asked of Marjorie. Step 5 now
 carries all four rungs, the site-fronted condition on rungs 3-4, and this
 section's exclusions verbatim, so the event run and the 11:00Z daily draft reach
-the same outcome.
+the same outcome. (The site-fronted condition on rungs 3-5 was withdrawn on
+2026-12-03, #7433; see the yield order above.)
 
 **Cap — ≤2 ordinary news posts per rolling 7 days** (raised to a ≤3 total
 ceiling for major moments, 2026-10-18 — see the next paragraph). News is the one campaign that can
@@ -1101,7 +1130,7 @@ day.
 2026-10-01): its beat is written `news:` with a named fallback subject on the
 same line. **Since 2026-11-09 it is no longer the only slot the previous day's
 run leaves alone** — §1(e2)'s *News-capable by default* makes every beat a
-landing day for a site-fronted moment, so the only beats a previous day's run
+landing day for confirmed news, so the only beats a previous day's run
 may draft ahead are the **≥2 draft-ahead days a week** the calendar marks as
 such. A reserve is still the one beat written `news:`-first, with the planned
 subject as its fallback rather than the other way round. A

@@ -7,6 +7,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-03 — Confirmed news may take a launch-arc day, a thread hero's beat or the week's timeline beat (#7433)
+
+**Decision (owner, 2026-12-03).** In the yield order of `docs/marketing/social-strategy.md` §1(e2) (the order in which same-day news may displace planned social beats), rungs 3 (a launch arc's day 0 / +2 / +4), 4 (a thread window's hero) and 5 (the week's `timeline:` beat) are open to any confirmed, sourced, uncovered real-world event dated inside the last 48h. Until now they were open only to a site-fronted moment, meaning a moment the site already fronts (one on that day's `social/inbox/new-on-site-*.json` sheet). A site-fronted moment still qualifies. The operative copies say the same: `docs/agents/runner-prompts/tree-event-draft.md` step 5 and `tree-daily-draft.md` step 4.5, pinned by `scripts/social/tree-drafter-workflows.test.ts`. No code enforced the old condition; it lived in the rulebook and the two prompts.
+
+**Why.** On 2026-12-03 the same-day event run declined a confirmed, current story (intake #7421): 12-03 was `launch:news-surface` day 0, 12-04 the `timeline:love-story` chapter and 12-05 `launch:news-surface` day +2, and rungs 3-5 were open only to a site-fronted moment, so the story had no slot inside its 48h. That was the rule working as written. The owner was asked whether a confirmed news story should be able to bump a launch or timeline day, and answered yes. Rung 4 was not named in the question; it is included so the ladder stays a single rule, and the thread hero keeps its same-month make-good.
+
+**Unchanged.** The order of the rungs (the timeline beat is still last of all). What a displaced beat is owed: the arc re-dates one beat later and the deferral is recorded; the thread hero takes its same-month make-good; the timeline chapter slides to another slot-hour day inside its own calendar week, and if it cannot, rung 5 is unavailable and the beat stands. The cascade. Never displaced: another `news:`/`heartbeat:event-news:` pair, and a beat that is already posted. Confirmed fact only, the blocklist, the gates (`timely` at least 4, `total` at least 21, the voice judge, `check-drafts`), the already-covered check and the daily event caps.
+
+**Alternatives.** Open rungs 3 and 5 only, as the question was literally worded: not taken, because rung 4 would then be the one beat ordinary news cannot take, a second rule inside one ladder. It can be split out later by restoring the condition on rung 4 alone.
+
+**Watch.** With several intake stories a day, one launch arc could be pushed back repeatedly. The caps (2 event drafts a day, one post per platform per day) bound it; a launch arc pushed back repeatedly by daily news goes back to the owner.
+
+**Reversal.** Revert the PR: the old condition returns in the rulebook and both prompts, and the test pins it again.
+
+---
+
 ## 2026-12-02 — Link-out film cards show the official trailer's thumbnail as a still (#7378)
 
 **Decision (Claude, reversible).** A video record gains an optional `posterVideoId`: the YouTube id of the work's official trailer or promo. On a link-out card (no embed, a verified `watchUrl`/`platform`) `VideoMomentCard` renders that video's thumbnail above the "Watch on …" link, with no play glyph, linking to the same `watchUrl`. Set on the four film cards that showed no picture (Eras Tour film, Miss Americana, Speak Now World Tour – Live, Journey to Fearless). The media gate counts a well-formed `posterVideoId` as media, and their four legacy exemptions are deleted. `SCHEMA_FINGERPRINT` is bumped because the content schema gained the field.

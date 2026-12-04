@@ -6,6 +6,10 @@ import { describe, expect, it } from 'vitest';
 import { TREE_DISPATCHERS } from './tree-approve-gate.mjs';
 
 const read = (p: string) => readFileSync(resolve(p), 'utf8').replace(/\r\n/g, '\n');
+// Collapses line wraps, so a pin on wrapped rulebook prose survives a re-wrap.
+const flat = (text: string) => text.replace(/\s+/g, ' ');
+// Who may take rungs 3, 4 and 5 of social-strategy §1(e2)'s yield order (#7433).
+const OPEN_RUNG = 'any confirmed, sourced, uncovered event from the last 48h, site-fronted or not';
 const jobBlock = (text: string, job: string) => {
   const m = new RegExp(`^  ${job}:\\n([\\s\\S]*?)(?=^  [a-z][\\w-]*:\\n|(?![\\s\\S]))`, 'm').exec(text);
   return m ? m[1] : '';
@@ -157,23 +161,40 @@ describe('routine-tree-event-draft.yml', () => {
   // `mood:`, "that is the whole list") after the strategy added rungs 3-4 on
   // 2026-11-09, so the event run declined beats the strategy lets it take.
   // #7088 extends the same pin to rung 5 (2026-11-23, ask #7083/#7087): a
-  // `timeline:` beat yields last of all to a confirmed site-fronted moment, so
-  // news no longer waits a day behind an evergreen chapter (the CMA case).
-  it('step 5 carries all five of social-strategy §1(e2)\'s yield rungs, site-fronted on 3, 4 and 5', () => {
+  // `timeline:` beat yields last of all to a confirmed moment, so news no
+  // longer waits a day behind an evergreen chapter (the CMA case).
+  // #7433 (owner decision, 2026-12-03): rungs 3, 4 and 5 are open to any
+  // confirmed, sourced, uncovered event from the last 48h. They used to be open
+  // to "a site-fronted moment only" (a moment the site already fronts), so
+  // during a launch arc an ordinary confirmed story had no slot at all: intake
+  // #7421 was declined that way. The old gate must not come back in the
+  // rulebook or in either prompt.
+  it('step 5 carries all five of social-strategy §1(e2)\'s yield rungs, with 3, 4 and 5 open to any confirmed event', () => {
     const prompt = read('docs/agents/runner-prompts/tree-event-draft.md');
+    const daily = read('docs/agents/runner-prompts/tree-daily-draft.md');
     const strategy = read('docs/marketing/social-strategy.md');
+    const rungs = flat(strategy);
     // The strategy has five rungs, the timeline beat last of all.
-    expect(strategy).toContain("3. a launch arc's day 0 / +2 / +4 (§1(a)) — **a site-fronted moment only**");
-    expect(strategy).toContain("4. a thread window's hero (§1(b)) — **a site-fronted moment only**");
-    expect(strategy).toContain("5. the week's `timeline:` beat (§1(c)) — **a site-fronted moment only, and the");
-    expect(strategy).toContain('last rung of all**');
+    expect(rungs).toContain(`3. a launch arc's day 0 / +2 / +4 (§1(a)) — **${OPEN_RUNG}**`);
+    expect(rungs).toContain(`4. a thread window's hero (§1(b)) — **${OPEN_RUNG}**`);
+    expect(rungs).toContain(`5. the week's \`timeline:\` beat (§1(c)) — **${OPEN_RUNG}, and the last rung of all**`);
     // ...and so does the prompt.
-    expect(prompt).toContain("a launch arc's day 0 / +2 / +4 (`campaign` starts `launch:`, §1(a)) — **a site-fronted moment only**");
+    expect(prompt).toContain(`a launch arc's day 0 / +2 / +4 (\`campaign\` starts \`launch:\`, §1(a)) — **${OPEN_RUNG}**`);
     expect(prompt).toContain("a thread window's hero (`campaign` starts `thread:`, §1(b)");
-    expect(prompt).toContain('**a site-fronted moment only**; the hero takes a same-month make-good');
+    expect(prompt).toContain(`**${OPEN_RUNG}**; the hero takes a same-month make-good`);
     expect(prompt).toContain('does **not** spend §1(b)\'s one-per-month engine-failure allowance');
-    expect(prompt).toContain("the week's `timeline:` beat (`campaign` starts `timeline:`, §1(c)) — **a site-fronted moment only, and the last rung of all**");
+    expect(prompt).toContain(`the week's \`timeline:\` beat (\`campaign\` starts \`timeline:\`, §1(c)) — **${OPEN_RUNG}, and the last rung of all**`);
     expect(prompt).toContain('newOnSite.moments[]');
+    // The withdrawn gate (#7433): no rung is "a site-fronted moment only" in any
+    // of the three, and the event prompt no longer stops a story that is not
+    // site-fronted at rung 2.
+    for (const text of [rungs, prompt, daily]) expect(text).not.toContain('**a site-fronted moment only');
+    expect(prompt).not.toContain('rungs 1-2 are your whole list');
+    expect(rungs).toContain('**Rungs 3, 4 and 5 opened to all confirmed news 2026-12-03 (owner decision,');
+    for (const text of [rungs, prompt]) expect(text).toContain('#7433');
+    // What a displaced beat is owed did not change with #7433.
+    for (const text of [rungs, prompt]) expect(text).toContain('the whole arc re-dates one beat later');
+    for (const text of [rungs, prompt]) expect(text).toContain('same-month make-good');
     // Rung 5's condition is the same-week slide, in both files — never a dropped chapter.
     for (const text of [prompt, strategy]) expect(text).toContain('own calendar week');
     expect(prompt).toContain('this rung is not available');
@@ -194,11 +215,17 @@ describe('routine-tree-event-draft.yml', () => {
 
   // #7088: the 11:00Z run used to hand every off-reserve moment to the event
   // run, which on 2026-10-25 never fired. Rung 5 is drafted by whichever run
-  // gets there first, so the daily prompt carries it too.
-  it('the daily run may itself give a timeline: beat to a confirmed site-fronted moment (rung 5)', () => {
+  // gets there first, so the daily prompt carries it too. Since #7433 the
+  // moment does not have to be site-fronted.
+  it('the daily run may itself give a timeline: beat to a confirmed news moment, site-fronted or not (rung 5)', () => {
     const daily = read('docs/agents/runner-prompts/tree-daily-draft.md');
     expect(daily).toContain('**A `timeline:` beat yields to a confirmed news moment — last of all (rung 5');
-    expect(daily).toContain('site-fronted');
+    expect(daily).toContain(`The beat is open to **${OPEN_RUNG}**`);
+    expect(daily).toContain('#7433');
+    // The withdrawn gate: the site fronting the story is not a condition of rung 5.
+    expect(daily).not.toContain('and the site already fronts that same story');
+    expect(daily).not.toContain('is not a rung-5 moment');
+    expect(daily).not.toContain('give to a confirmed site-fronted moment');
     expect(daily).toContain('as `news:<event-slug>`');
     // The chapter slides inside its own week; it is never dropped or pushed off the week.
     expect(daily).toContain('SAME calendar week');
