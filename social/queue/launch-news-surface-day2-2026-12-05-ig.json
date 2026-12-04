@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-05T22:00:00Z",
   "campaign": "launch:news-surface:day2",
-  "body": "i love when my brain only gives me half a thing. \"something about Wrapped??\" and that's all i've got 😅\n\nso here's the fix: type \"wrapped\" into search on longlivets.com and the story is sitting right there under News. Taylor third on Spotify globally, second in the US, and Amazon Music naming her its top artist!!\n\ntwo apps, two different answers, and both make me so proud\n\nand here she is at Super Saturday Night in February 2017, hand on hip, owning it\n\nlink in bio, or straight here:\nlonglivets.com/?item=3e793257-a7f7-4818-b3e1-a4afa8daae32&utm_source=instagram&utm_medium=social&utm_campaign=launch\n\n📸 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties",
+  "body": "okay my brain only held onto half of it this morning, just \"something about Wrapped??\" and nothing else 😅 so i typed \"wrapped\" into the search on longlivets.com and there it was under News, thank god\n\nTaylor third on Spotify globally, second in the US, and Amazon Music naming her its top artist!! two apps, two different answers, and i'm proud of every single one of them 💜\n\ni had to pair it with her at Super Saturday Night in February 2017, hand on hip, owning it. that energy fits this week perfectly\n\nlink in bio, or straight here:\nlonglivets.com/?item=3e793257-a7f7-4818-b3e1-a4afa8daae32&utm_source=instagram&utm_medium=social&utm_campaign=launch\n\n📸 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties",
   "why": "Dec 5 launch:news-surface DAY +2 (control, 22:00Z, no experiment object per calendar); gate met: launch:news-surface:day0 is in social/posted (posted 2026-12-03T22:11Z). Subject = search now finding live stories under a News group (#6976). Linked live story (inputs liveNews, id 3e793257-a7f7-4818-b3e1-a4afa8daae32), headline \"Spotify Wrapped 2026: Taylor is third globally and second in the US; Amazon Music names her its top artist\", observed 2026-12-02, sources BBC News, Deadline, The Hollywood Reporter; confirmed present in production's /vault/live/tloas feed this run. Search verification: the headline contains \"Wrapped\" and SearchOverlay.live.test.tsx proves a headline word query returns the live story under News; no browser was available, so the claim is limited to that. Photo = pre-computed pick, downloaded and viewed: Taylor singing, hand on hip, black sequined romper, DIRECTV NOW Super Saturday Night, February 2017 (library alt). Opener differs from the X half. No share hook forced.",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-04T11:06:22.548Z",
+      "fromBodyHash": "sha256:a1d6a72a9ec1146caa4abd6f39828084ea9cf2b9a57175fe7331c74737f472ef",
+      "changes": "I rewrote the search part as something I actually did (\"so i typed 'wrapped'... thank god\") so it no longer reads like a feature demo with \"here's the fix.\" I made \"so proud\" more personal and added a heart, which keeps it at two emoji. I also gave the photo a fan reason for being there (\"i had to pair it with her... that energy fits this week perfectly\") so it doesn't feel like an abrupt jump. Every claim, the link, the photo credit and the hashtags are unchanged. There are no em dashes and no new formula frames, and the wording stays different from the X version."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 3,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 3
+      },
+      "at": "2026-12-04T11:06:40.724Z",
+      "bodyHash": "sha256:476727889336069de0498d4a1ddb0a538f4e55853dcbfb5556b6433bc4980a46",
+      "sig": "7df7aefa87799f6dad0830f2b4341bd3301e15de72178b5356dfb6eced982da5"
+    }
   }
 }
