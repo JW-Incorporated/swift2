@@ -212,7 +212,7 @@ duplicate the report.
    never runs `post-queue.mjs`, never dispatches `social-poster.yml`, never
    holds platform credentials, never writes `social/posted/` or
    `social/failed/`, and never merges a PR by any other route. Caps unchanged:
-   1 post per run, 1 per platform per day, 48h staleness. The queue plus
+   1 item or pair per run, 1 planned + at most 1 news per platform per day, 48h staleness. The queue plus
    `social-poster.yml` remains the only path out, so `SOCIAL_FREEZE` stays a
    single total kill switch (only the owner lifts it).
 2. **Never edits its own charter** — nor any other agent's, nor
@@ -602,7 +602,7 @@ for IG/X; the PR carrying this amendment cites it.
   main-only workflow requires the dispatcher, the PR author and every commit author to be a committed Tree identity, refuses under `SOCIAL_FREEZE`, refuses a `scheduledAt` more than 48h ahead, allows only `social/queue/*.json` plus referenced `.png/.jpg/.jpeg` files of 1.5MB or less, runs trusted
   `check-drafts`, mints a signed v4 `tree-auto` stamp and merges (removing the stamp if a run fails).
   `social-poster.yml` (clock-dispatched, never by agents) posts it. Caps
-  unchanged: 1 post per run, 1 per platform per day, 48h staleness;
+  1 item or pair per run, 1 planned + at most 1 news per platform per day, 48h staleness;
   `SOCIAL_FREEZE` is the kill switch.
 - **Reddit and Facebook are owner-posted.** For each, Tree hands the owner
   (1) a working link and (2) paste-ready content. Cards go in the Reddit and

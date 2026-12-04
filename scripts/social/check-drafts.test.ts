@@ -2,7 +2,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { bodySimilarity, checkSchema, checkVoice, checkOpeners, checkFirstWordDiversity, checkCampaignPair, checkSimultaneousPair, checkCrossPostCopy, checkFastLaneDisplacement, checkLength, weightedTweetLength, checkMedia, checkCritique, checkDraft } from './check-drafts.mjs';
+import { bodySimilarity, checkSchema, checkVoice, checkOpeners, checkFirstWordDiversity, checkCampaignPair, checkSimultaneousPair, checkCrossPostCopy, checkFastLaneDisplacement, checkNewsExtra, checkLength, weightedTweetLength, checkMedia, checkCritique, checkDraft } from './check-drafts.mjs';
 import { contentHash } from './lib/queue.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 
@@ -543,6 +543,71 @@ describe('checkCrossPostCopy', () => {
       ];
       expect(checkCrossPostCopy('x.json', all[1].data, all)).toEqual([]);
     });
+  });
+});
+
+describe('checkNewsExtra (#7433 — news as an extra post)', () => {
+  const news = (file: string, platform: string, scheduledAt: string, campaign = 'heartbeat:event-news:storm-2026-12-04', extra = {}) => ({
+    file,
+    data: { platform, lane: 'calendar', body: file, scheduledAt, campaign, extraSlot: 'news', ...extra },
+  });
+  const planned = (file: string, platform: string, scheduledAt: string, campaign = 'launch:planned') => ({
+    file,
+    data: { platform, lane: 'calendar', body: file, scheduledAt, campaign },
+  });
+  const run = (target: { file: string; data: Record<string, unknown> }, all: object[], posted: object[] = []) =>
+    checkNewsExtra(target.file, target.data, all as never, posted as never);
+
+  it('passes a valid news pair next to a planned pair 8 hours earlier', () => {
+    const nx = news('news-x.json', 'x', '2026-12-04T18:00:00Z');
+    const ni = news('news-ig.json', 'instagram', '2026-12-04T18:00:00Z');
+    const px = planned('planned-x.json', 'x', '2026-12-04T10:00:00Z');
+    const pi = planned('planned-ig.json', 'instagram', '2026-12-04T10:00:00Z');
+    const all = [nx, ni, px, pi];
+    for (const target of all) expect(run(target, all)).toEqual([]);
+  });
+
+  it('fails when only one half of a campaign carries the marker, from either side', () => {
+    const nx = news('news-x.json', 'x', '2026-12-04T18:00:00Z');
+    const ni = { file: 'news-ig.json', data: { ...news('news-ig.json', 'instagram', '2026-12-04T18:00:00Z').data, extraSlot: undefined } };
+    const all = [nx, ni];
+    expect(run(nx, all).join(' ')).toContain('marks only one half');
+    expect(run(ni, all).join(' ')).toContain('marks only one half');
+  });
+
+  it('fails a second news extra on the same platform and UTC day, counting posted records', () => {
+    const a = news('news-a-x.json', 'x', '2026-12-04T06:00:00Z', 'heartbeat:event-news:a');
+    const b = news('news-b-x.json', 'x', '2026-12-04T18:00:00Z', 'heartbeat:event-news:b');
+    expect(run(b, [a, b]).join(' ')).toContain('at most one news extra per day');
+    expect(run(b, [b], [{ file: 'posted-a.json', data: a.data }]).join(' ')).toContain('at most one news extra per day');
+    const nextDay = news('news-c-x.json', 'x', '2026-12-05T18:00:00Z', 'heartbeat:event-news:c');
+    expect(run(nextDay, [a, nextDay])).toEqual([]);
+  });
+
+  it('fails a news extra within 120 minutes of another item on its platform, from either side, but not 120', () => {
+    const nx = news('news-x.json', 'x', '2026-12-04T18:00:00Z');
+    const close = planned('planned-x.json', 'x', '2026-12-04T16:30:00Z');
+    const edge = planned('edge-x.json', 'x', '2026-12-04T16:00:00Z');
+    const otherPlatform = planned('planned-ig.json', 'instagram', '2026-12-04T18:00:00Z');
+    expect(run(nx, [nx, close]).join(' ')).toContain('less than 120 minutes');
+    expect(run(close, [nx, close]).join(' ')).toContain('less than 120 minutes');
+    expect(run(nx, [nx, edge, otherPlatform])).toEqual([]);
+  });
+
+  it('a news extra never counts as a displaced planned slot for the fast lane', () => {
+    const merch = { file: 'merch-x.json', data: { platform: 'x', lane: 'merch', body: 'b', scheduledAt: '2026-12-04T10:00:00Z' } };
+    const nx = news('news-x.json', 'x', '2026-12-04T18:00:00Z');
+    expect(checkFastLaneDisplacement('merch-x.json', merch.data, [merch, nx])).toEqual([]);
+    expect(checkFastLaneDisplacement('news-x.json', nx.data, [merch, nx])).toEqual([]);
+  });
+
+  it('is inert for unmarked items and is wired into checkDraft', async () => {
+    const a = planned('a-x.json', 'x', '2026-12-04T10:00:00Z');
+    const b = planned('b-x.json', 'x', '2026-12-04T10:05:00Z', 'launch:other');
+    expect(run(a, [a, b])).toEqual([]);
+    const nx = news('news-x.json', 'x', '2026-12-04T10:30:00Z');
+    const findings = await checkDraft(nx as never, { allQueue: [nx, a] as never, openerContext: [], recentIg: [] });
+    expect(findings.join(' ')).toContain('less than 120 minutes');
   });
 });
 

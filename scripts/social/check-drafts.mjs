@@ -100,7 +100,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkSurnameOveruse, checkAiTells, checkWireAttribution } from '../content-engine/checkers/voice.mjs';
 import { imageMeta } from '../content-engine/checkers/image-liveness.mjs';
-import { isGenericEraArt, repeatsRecentIgMedia, isValidScheduledAt, utcDateOnly } from './lib/queue.mjs';
+import { isGenericEraArt, repeatsRecentIgMedia, isValidScheduledAt, utcDateOnly, isNewsExtra } from './lib/queue.mjs';
 import { MAX_X_IMAGES } from './lib/platforms.mjs';
 import { weightedTweetLength, WEIGHTED_URL_LENGTH } from './lib/x-length.mjs';
 import { THEMED_CAMPAIGN_PREFIXES, findCritiqueIssues, FAST_LANE_LANES, isValidSinglePlatformReason } from './lib/queue-schema.mjs';
@@ -591,11 +591,13 @@ export function checkFastLaneDisplacement(file, item, allQueueItems) {
   const isFastLane = FAST_LANE_LANES.includes(item.lane);
   const isCalendar = item.lane === 'calendar';
   if (!isFastLane && !isCalendar) return []; // e.g. reddit — not part of this pairing
+  if (isNewsExtra(item)) return []; // a news extra takes no planned slot — checkNewsExtra owns its spacing
 
   const day = utcDateOnly(item.scheduledAt);
   const conflict = allQueueItems.find((o) => {
     if (o.file === file || o.data.platform !== item.platform || !isValidScheduledAt(o.data)) return false;
     if (utcDateOnly(o.data.scheduledAt) !== day) return false;
+    if (isNewsExtra(o.data)) return false;
     return isFastLane ? o.data.lane === 'calendar' : FAST_LANE_LANES.includes(o.data.lane);
   });
   if (!conflict) return [];
@@ -606,6 +608,70 @@ export function checkFastLaneDisplacement(file, item, allQueueItems) {
       'to it (docs/specs/tree-overhaul/t6-side-doors.md). Move the displaced calendar item to the next day with a free ' +
       'beat in social/calendar.md and reschedule its queue item, or drop this fast-lane draft.',
   ];
+}
+
+export const NEWS_EXTRA_MIN_GAP_MS = 120 * 60 * 1000; // 120 minutes
+
+/**
+ * News as an EXTRA post (#7433, owner 2026-12-04): per platform per UTC day
+ * the poster allows 1 planned post plus at most 1 news extra
+ * (`extraSlot: "news"`). The poster enforces the budgets; this is the
+ * draft-time backstop with plain messages. Three rules:
+ *   (a) both halves of a campaign carry the marker, or neither does;
+ *   (b) at most one news extra per platform per UTC day (`scheduledAt`),
+ *       counting the queue (main plus this PR's files) and social/posted/;
+ *   (c) a news extra sits at least 120 minutes from any other queued item on
+ *       the same platform — symmetric, so it fires on the other item too.
+ */
+export function checkNewsExtra(file, item, allQueueItems, allPostedItems = []) {
+  if (!RECOGNIZED_PLATFORMS.has(item.platform)) return []; // checkSchema already flags this
+  const findings = [];
+  const isNews = isNewsExtra(item);
+  const campaign = typeof item.campaign === 'string' ? item.campaign.trim() : '';
+
+  if (campaign) {
+    const sibling = [...allQueueItems, ...allPostedItems].find(
+      (o) => o.file !== file && o.data.platform !== item.platform && (typeof o.data.campaign === 'string' ? o.data.campaign.trim() : '') === campaign,
+    );
+    if (sibling && isNewsExtra(sibling.data) !== isNews) {
+      findings.push(
+        `news extra: campaign "${campaign}" marks only one half as a news extra — ${isNews ? file : sibling.file} carries \`extraSlot: "news"\` ` +
+          `and ${isNews ? sibling.file : file} does not. Both the X and the Instagram item must carry it, or neither.`,
+      );
+    }
+  }
+
+  if (!isValidScheduledAt(item)) return findings; // checkSchema already flags this
+  const at = new Date(item.scheduledAt).getTime();
+  const day = utcDateOnly(item.scheduledAt);
+
+  if (isNews) {
+    const another = [...allQueueItems, ...allPostedItems].find(
+      (o) => o.file !== file && o.data.platform === item.platform && isNewsExtra(o.data) && isValidScheduledAt(o.data) && utcDateOnly(o.data.scheduledAt) === day,
+    );
+    if (another) {
+      findings.push(
+        `news extra: ${another.file} is already a news extra on ${item.platform} for UTC day ${day} — a platform gets at most one news extra per day. ` +
+          'Fold this story into that one, or schedule it for another day.',
+      );
+    }
+  }
+
+  const tooClose = allQueueItems.find(
+    (o) =>
+      o.file !== file &&
+      o.data.platform === item.platform &&
+      isValidScheduledAt(o.data) &&
+      (isNews || isNewsExtra(o.data)) &&
+      Math.abs(new Date(o.data.scheduledAt).getTime() - at) < NEWS_EXTRA_MIN_GAP_MS,
+  );
+  if (tooClose) {
+    findings.push(
+      `news extra: ${isNews ? file : tooClose.file} is a news extra and ${isNews ? tooClose.file : file} is scheduled less than 120 minutes ` +
+        `from it on ${item.platform}. Keep a news extra at least 120 minutes away from every other ${item.platform} post.`,
+    );
+  }
+  return findings;
 }
 
 // The weighted-length rule itself (AUTOLINK_URL_RE, wide-char weighting,
@@ -1031,6 +1097,7 @@ export async function checkDraft(target, { allQueue, allPosted = [], openerConte
     ...checkSimultaneousPair(target.file, target.data, allQueue, params),
     ...checkCrossPostCopy(target.file, target.data, allQueue, params),
     ...checkFastLaneDisplacement(target.file, target.data, allQueue),
+    ...checkNewsExtra(target.file, target.data, allQueue, allPosted),
     ...checkLength(target.data, params),
     ...(await checkMedia(target.file, target.data, recentIg, allQueue, params, videoLibrary)),
     ...checkPhotoReuse(target.file, target.data, allQueue, allPosted, [...PHOTO_LIBRARY_BY_ID.values()], params.photoReuse),

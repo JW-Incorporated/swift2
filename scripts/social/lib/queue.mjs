@@ -69,6 +69,13 @@ function sendableMediaOf(item) {
  * campaign — one X post plus its mandatory Instagram sibling — per platform
  * per calendar day.
  *
+ * 2026-12-04 (owner, #7433, option A): that ceiling is now one PLANNED
+ * campaign plus at most one NEWS-EXTRA campaign (`extraSlot: "news"`,
+ * MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY) per platform per UTC day. The two
+ * kinds have separate budgets — a planned item can never spend the news
+ * budget and the reverse — and post-queue.mjs still posts at most one item
+ * or one pair per RUN, so the two never go out seconds apart.
+ *
  * "Day" here is a **UTC calendar day** (`utcDateOnly`, `YYYY-MM-DD` in UTC),
  * NOT a rolling 24h window — see `countPostedToday` below, which buckets
  * `social/posted/*.json` records by the UTC date of their `postedAt`. The
@@ -80,6 +87,19 @@ function sendableMediaOf(item) {
  */
 export const MAX_POSTS_PER_RUN = 1;
 export const MAX_POSTS_PER_PLATFORM_PER_DAY = 1;
+
+/** Owner decision 2026-12-04 (#7433, option A): same-day news ships as an
+ * EXTRA post. MAX_POSTS_PER_PLATFORM_PER_DAY above now means PLANNED posts;
+ * a news extra (`extraSlot: "news"`) spends this separate budget instead. */
+export const MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY = 1;
+
+/** The only legal value of a queue item's optional `extraSlot` field. */
+export const NEWS_EXTRA_SLOT = 'news';
+
+/** True only for a queue/posted item carrying `extraSlot: "news"` (strict). */
+export function isNewsExtra(item) {
+  return item?.extraSlot === NEWS_EXTRA_SLOT;
+}
 
 /** P2-06 (D6): extra per-platform daily slots, usable ONLY by items with `breaking: true` (strictly boolean true) AND only when the caller passes `breakingEnabled: true` (default off). */
 export const BREAKING_EXTRA_POSTS_PER_PLATFORM_PER_DAY = 2;
@@ -154,16 +174,22 @@ export function isDue(item, now) {
  * MAX_POSTS_PER_PLATFORM_PER_DAY, it only avoids splitting a pair across
  * two different campaigns' items competing for the same per-platform slot.
  */
-export function selectDuePosts(items, now, postedToday, maxPerRun = MAX_POSTS_PER_RUN, { breakingEnabled = false } = {}) {
+export function selectDuePosts(items, now, postedToday, maxPerRun = MAX_POSTS_PER_RUN, { breakingEnabled = false, newsPostedToday = new Map() } = {}) {
   const remaining = new Map(postedToday);
+  const remainingNews = new Map(newsPostedToday);
   const due = items.filter((item) => isDue(item, now)).sort((a, b) => new Date(a.scheduledAt) - new Date(b.scheduledAt));
 
   const selected = [];
   const takenIndices = new Set();
 
-  const hasBudget = (platform, breaking = false) =>
-    (remaining.get(platform) ?? 0) < MAX_POSTS_PER_PLATFORM_PER_DAY + (breakingEnabled === true && breaking === true ? BREAKING_EXTRA_POSTS_PER_PLATFORM_PER_DAY : 0);
-  const claim = (platform) => remaining.set(platform, (remaining.get(platform) ?? 0) + 1);
+  const hasBudget = (item) =>
+    isNewsExtra(item)
+      ? (remainingNews.get(item.platform) ?? 0) < MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY
+      : (remaining.get(item.platform) ?? 0) < MAX_POSTS_PER_PLATFORM_PER_DAY + (breakingEnabled === true && item.breaking === true ? BREAKING_EXTRA_POSTS_PER_PLATFORM_PER_DAY : 0);
+  const claim = (item) => {
+    const budget = isNewsExtra(item) ? remainingNews : remaining;
+    budget.set(item.platform, (budget.get(item.platform) ?? 0) + 1);
+  };
 
   // Pass 1: complete campaign pairs, earliest-sibling-first.
   const byCampaign = new Map();
@@ -193,11 +219,11 @@ export function selectDuePosts(items, now, postedToday, maxPerRun = MAX_POSTS_PE
     }
     const reps = [...byPlatform.values()];
     if (reps.length < 2) continue;
-    if (!reps.every((e) => hasBudget(e.item.platform, e.item.breaking))) continue; // one side's platform is already at its daily cap — skip the pair, not a partial pick
+    if (!reps.every((e) => hasBudget(e.item))) continue; // one side's platform is already at its daily cap (in its own kind) — skip the pair, not a partial pick
     for (const e of reps) {
       selected.push(e.item);
       takenIndices.add(e.index);
-      claim(e.item.platform);
+      claim(e.item);
     }
   }
 
@@ -223,11 +249,11 @@ export function selectDuePosts(items, now, postedToday, maxPerRun = MAX_POSTS_PE
   due.forEach((item, index) => {
     if (selected.length >= maxPerRun) return;
     if (takenIndices.has(index)) return;
-    if (!hasBudget(item.platform, item.breaking)) return;
+    if (!hasBudget(item)) return;
     const campaign = typeof item.campaign === 'string' ? item.campaign.trim() : '';
     if (campaign && (queuedPlatformsByCampaign.get(campaign)?.size ?? 0) >= 2) return;
     selected.push(item);
-    claim(item.platform);
+    claim(item);
   });
 
   // Restore overall earliest-due-first ORDER in the returned list (pass 1
@@ -365,16 +391,30 @@ export function recentInstagramPosts(allPostedData, n = 10) {
     .slice(-n);
 }
 
-/** Map<platform, count> of items posted on `now`'s UTC calendar day, from
- * `allPostedData` — feeds selectDuePosts's per-platform daily budget. */
-export function countPostedToday(allPostedData, now) {
+/** Map<platform, count> of items of ONE kind posted on `now`'s UTC calendar
+ * day. `news` picks news extras (`isNewsExtra`), otherwise planned posts. */
+function countKindPostedToday(allPostedData, now, news) {
   const today = utcDateOnly(now);
   const counts = new Map();
   for (const data of allPostedData) {
     if (utcDateOnly(data.postedAt) !== today) continue;
+    if (isNewsExtra(data) !== news) continue;
     counts.set(data.platform, (counts.get(data.platform) ?? 0) + 1);
   }
   return counts;
+}
+
+/** Map<platform, count> of PLANNED items (everything that is not a news
+ * extra) posted on `now`'s UTC calendar day — feeds selectDuePosts's planned
+ * per-platform daily budget. */
+export function countPostedToday(allPostedData, now) {
+  return countKindPostedToday(allPostedData, now, false);
+}
+
+/** Map<platform, count> of news extras posted on `now`'s UTC calendar day —
+ * feeds selectDuePosts's news budget (`newsPostedToday`). */
+export function countNewsPostedToday(allPostedData, now) {
+  return countKindPostedToday(allPostedData, now, true);
 }
 
 /** SHA1 of a post body, for findPostedDuplicate below — cheap, not a
@@ -512,6 +552,7 @@ export function contentHashPayload(item) {
     altText: item?.altText ?? [],
     scheduledAt: item?.scheduledAt,
     campaign: item?.campaign ?? null,
+    ...(isNewsExtra(item) ? { extraSlot: NEWS_EXTRA_SLOT } : {}),
   };
 }
 

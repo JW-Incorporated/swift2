@@ -742,6 +742,39 @@ describe('post-queue: a due campaign pair both post within the same run', () => 
     expect(await readdir(path.join(root, 'social', 'posted'))).toEqual([]);
   });
 
+  // #7433: a planned pair and a news extra pair can both clear their own
+  // daily budget, but a run still posts ONE pair — the earlier one — and the
+  // other waits for the next run with no attempt spent and no outcome.
+  it('posts one pair per run: the earlier planned pair first, the news extra pair on the next run', async () => {
+    const spy = vi.fn(async (url, init) => {
+      if (String(url).includes('api.twitter.com')) {
+        return toFetchResponse({ ok: true, status: 200, body: { data: { id: `x-${Math.random()}` } } });
+      }
+      if (init?.method === 'HEAD') return toFetchResponse({ ok: true, status: 200, body: {} });
+      if (String(url).includes('/media_publish')) return toFetchResponse({ ok: true, status: 200, body: { id: `ig-${Math.random()}` } });
+      if (init?.method === 'POST') return toFetchResponse({ ok: true, status: 200, body: { id: `container-${Math.random()}` } });
+      return toFetchResponse({ ok: true, status: 200, body: { status_code: 'FINISHED' } });
+    });
+    vi.stubGlobal('fetch', spy);
+    const t = (offsetMs: number) => new Date(Date.now() - 120_000 + offsetMs).toISOString();
+    const news = { campaign: 'heartbeat:event-news:storm-2026-12-04', extraSlot: 'news' };
+    await seedQueueItem('news-ig.json', igItem({ ...news, body: 'news caption', scheduledAt: t(5000) }));
+    await seedQueueItem('planned-x.json', xItem({ campaign: 'launch:planned', media: undefined, scheduledAt: t(0) }));
+    await seedQueueItem('news-x.json', xItem({ ...news, body: 'news tweet', media: undefined, scheduledAt: t(4000) }));
+    await seedQueueItem('planned-ig.json', igItem({ campaign: 'launch:planned', scheduledAt: t(1000) }));
+
+    const first = await runPoster();
+
+    expect(first.filter((o) => o.kind === 'posted').map((o) => o.file).sort()).toEqual(['planned-ig.json', 'planned-x.json']);
+    expect(first.filter((o) => o.file.startsWith('news-'))).toEqual([]);
+    expect(await readdir(path.join(root, 'social', 'queue')).then((f) => f.sort())).toEqual(['news-ig.json', 'news-x.json']);
+
+    const second = await runPoster();
+
+    expect(second.filter((o) => o.kind === 'posted').map((o) => o.file).sort()).toEqual(['news-ig.json', 'news-x.json']);
+    expect(await readdir(path.join(root, 'social', 'queue'))).toEqual([]);
+  });
+
   // A campaign whose sibling has ALREADY posted (in an earlier run, and is
   // therefore no longer in social/queue/) must NOT be treated as an
   // incomplete pair — the remaining sibling posting now is what completes

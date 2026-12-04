@@ -95,7 +95,7 @@ and never music; a video is a library asset
 (`apps/web/public/social/library/video/<id>.mp4` plus its poster `<id>.jpg`,
 indexed in `social/library/videos.json`) that a draft references by `videoId`;
 the poster posts as a photo if the video cannot; the judge, the signed stamp,
-the caps (1 per run, 1 per platform per day, 48h staleness) and `SOCIAL_FREEZE`
+the caps (1 per run, 1 planned + at most 1 news per platform per day, 48h staleness) and `SOCIAL_FREEZE`
 apply unchanged; `SOCIAL_VIDEO_ENABLED` is the kill switch. What exists today
 is slices 1 to 3: the `video` media kind, the index and the gates
 (`scripts/social/lib/video-item.mjs`, `lib/video-library.mjs`), the renderer

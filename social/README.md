@@ -385,12 +385,13 @@ drafts (all scheduled within 3.6 seconds of each other, all ~11h overdue by
 the time their PR merged) published in a single run, 1.2 seconds apart on the
 live timeline. A cap of 1 drains a backlog at one post per half hour instead
 of as a burst. It is a pacing floor, not the volume policy —
-`MAX_POSTS_PER_PLATFORM_PER_DAY` (**1**, since 2026-08-26, issue #3373 — was
-10) is what bounds a day. "Day" is a UTC calendar day, measured from the
+`MAX_POSTS_PER_PLATFORM_PER_DAY` (**1** planned post, since 2026-08-26, issue #3373 — was
+10) plus `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` (**1** news extra, `extraSlot: "news"`,
+2026-12-04, #7433) is what bounds a day; a run posts one item or one pair. "Day" is a UTC calendar day, measured from the
 `postedAt` of `social/posted/` records (`countPostedToday`/`utcDateOnly`),
 not a rolling 24h window. Combined with mandatory X+Instagram pairing above,
-the real ceiling is one campaign — one X post plus its Instagram sibling —
-per platform per UTC calendar day.
+the real ceiling is one planned campaign plus at most one news-extra campaign
+(each an X post plus its Instagram sibling) per platform per UTC calendar day.
 
 Two more failure-time behaviors: a platform missing required credentials aborts the **entire run** before touching any item (no attempts burned on a problem no retry fixes), and a transport-level failure at the actual publish moment (request sent, response never received) is recorded as `lastError: "ambiguous"` and is **never auto-retried** — retrying one is indistinguishable from manufacturing a duplicate, which is exactly the 2026-07-17 incident's mechanism.
 
