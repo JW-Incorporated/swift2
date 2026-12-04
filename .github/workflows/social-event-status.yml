@@ -18,6 +18,11 @@
 # Offset off the news-worker.yml cadence's own minutes (:10) to avoid two
 # 4h Actions colliding on the same slot, same cron-contention discipline
 # watchdog.yml's header documents.
+#
+# Also started by the home clock (scripts/ops/clock-table.json,
+# minGapMinutes 235): GitHub ran this cron 12 times in the 7 days to
+# 2026-12-04 instead of 42. The cron stays as the backup starter; the
+# concurrency group below keeps the two from overlapping.
 name: social-event-status
 on:
   schedule:
