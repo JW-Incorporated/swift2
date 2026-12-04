@@ -1,0 +1,58 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-56883624",
+  "media": [
+    "/social/library/photos/wikimedia-56883624.jpg"
+  ],
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0701_edited_(33118006926).jpg",
+  "altText": [
+    "Taylor Swift singing into a microphone with one hand on her hip, in a black sequined long-sleeve romper with a fringed hem, in front of a pale video screen at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-05T22:00:00Z",
+  "campaign": "launch:news-surface:day2",
+  "body": "wrapped season and Taylor is third on Spotify globally, second in the US, AND Amazon Music's top artist!! i've been grinning at my phone all week 🥹 that second place in the US is the one i keep going back to 💜 https://www.longlivets.com/?item=3e793257-a7f7-4818-b3e1-a4afa8daae32&utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "Dec 5 launch:news-surface DAY +2 (control, 22:00Z, no experiment object); gate met: launch:news-surface:day0 is in social/posted (2026-12-03T22:11Z). Redraft of refused PR #7445: the X half there already cleared the judge at 4/4/4/4 after its rewrite, so it is kept (one word changed, 'morning' to 'week'); the search-demo framing the judge called a stealth ad is gone from both halves. Search behaviour was not tried in a browser this run, so no search claim is made; the post links the live story directly. Linked live story (inputs liveNews, id 3e793257-a7f7-4818-b3e1-a4afa8daae32): headline \"Spotify Wrapped 2026: Taylor is third globally and second in the US; Amazon Music names her its top artist\", observed on the site 2026-12-02, sources BBC News, Deadline, The Hollywood Reporter (Spotify Wrapped published early December 2026). Every fact in the caption is in that headline. X written first. Photo = pre-computed pick, downloaded and viewed: Taylor singing, hand on hip, black sequined romper, Super Saturday Night, February 2017. No share hook forced.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 19,
+    "rationale": "Pure fan joy at three sourced Wrapped results, with one personal pick (the US second place) instead of a feature pitch. The site is only the link, which is what the judge asked for after the refused draft.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 2,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-04T11:12:20.756Z",
+      "bodyHash": "sha256:dbec1769d60db4fde64614d05b281b0ad6be463d559ecfdaade7e1d7edbe541a",
+      "sig": "5116003fc2cc6b16616a17506c61ff210400e867f316d42f56b3d244e326e627"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-04T11:13:06.964Z",
+    "pr": 7446,
+    "message": "social-tree-approve run 47323076679",
+    "contentHash": "sha256:3f6f8b3ea8826eab17004229d92cc1e1fee1b3efc668a0796c4bde246de466ec",
+    "mediaDigest": "sha256:b15e12e3e1290a574708fe824830a4a12b81eaf3a02e1634fc03782dc9f7bb82",
+    "sig": "hmac-sha256:1878b80c7d9a28ae167578c3219066a3949af4943a1eb5eb2e3a84fcebbbaa75"
+  }
+}
