@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Clay Travis Comments on Taylor Swift's Potential Pregnancy Impact
+
+- first seen: 2026-12-04 19:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Clay Travis suggests that a potential pregnancy for Taylor Swift would be beneficial for her fans and the country. His remarks indicate a belief that her personal life influences her audience significantly.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/her-fans-copy-much-her-182250105.html
+
+## Taylor Swift Addresses Concerns Over AI and the Internet
+
+- first seen: 2026-12-04 19:51 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: In a recent statement, Taylor Swift expresses her views on artificial intelligence and its implications for the internet. Her remarks have sparked conversations around the impact of technology in the music industry.
+- sources:
+  - [unverified] CTV News — https://www.ctvnews.ca/entertainment/article/taylor-swift-speaks-out-against-ai-and-the-internet/
+
+## Taylor Swift Secures Trademark for Female Friendship
+
+- first seen: 2026-12-04 19:51 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has officially trademarked the concept of female friendship, as reported by The Onion. This move highlights her influence in establishing brand associations with themes of camaraderie among women.
+- sources:
+  - [unverified] The Onion — https://theonion.com/taylor-swift-trademarks-female-friendship/
+
 ## Possible Taylor Swift Appearance at Bengals-Chiefs Game in Cincinnati
 
 - first seen: 2026-12-04 18:51 UTC | category: sighting | importance: 5
@@ -230,12 +254,13 @@ Stories: 120
 ## Taylor Swift Attends Chiefs-Rams Game in Private Box
 
 - first seen: 2026-12-04 03:51 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: Taylor Swift was spotted in a private box at the Chiefs-Rams game, marking a rare appearance at a road game. The event garnered attention as fans noted her attendance at the NFL matchup.
 - sources:
   - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16344189/taylor-swift-sparks-pregnancy-speculation-fans.html
   - [unverified] HELLO! — https://www.hellomagazine.com/us/939049/taylor-swift-rule-breaking-appearance-chiefs-game-fans-talking/
   - [established] USA Today — https://www.usatoday.com/story/sports/nfl/chiefs/2026/12/03/taylor-swift-box-guests-chiefs-rams-dakota-johnson-mgk/93078765007/
+  - [established] Variety — https://variety.com/2026/music/news/taylor-swift-fate-ophelia-hitmakers-1236965545/
 
 ## Taylor Swift Does Not Attend Chiefs Away Game Amid Arrival Rumors
 
@@ -280,12 +305,13 @@ Stories: 120
 ## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 13
+- verification_status: corroborated | source_count: 14
 - summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-chiefs-away-game-mgk-dakota-johnson-1236395259/
   - [unverified] E! News — https://www.eonline.com/news/1438595/taylor-swift-dakota-johnson-mgk-support-travis-kelce-at-chiefs-nfl-game
   - [established] Entertainment Weekly — https://ew.com/machine-gun-kelly-dakota-johnson-join-taylor-swift-kansas-city-chiefs-game-12334224
+  - [unverified] Extra — https://extratv.com/2026/12/04/taylor-swift-hangs-with-dakota-johnson-and-mgk-at-chiefs-game/
   - [unverified] HELLO! — https://www.hellomagazine.com/celebrities/939090/dakota-johnson-goes-official-boyfriend-machine-gun-kelly/
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-travis-kelce-road-game-chiefs-rams-12337002
   - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-in-attendance-as-husband-travis-kelces-chiefs-face-rams-in-la/
@@ -985,29 +1011,3 @@ Stories: 120
 - summary: Taylor Swift has publicly responded to false wedding photos making the rounds, expressing her displeasure and emphasizing her desire to see her dress featured in the images. The statement highlights her stance on personal misrepresentation.
 - sources:
   - [unverified] E! News — https://www.eonline.com/news/1438549/taylor-swift-addresses-fake-travis-kelce-wedding-dress-photos-backlash
-
-## Taylor Swift Talks About Fake Wedding Photos of Travis Kelce
-
-- first seen: 2026-12-02 16:36 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has commented on the fake pictures circulating regarding a wedding with Travis Kelce, stating that the situation is 'weird.'
-- sources:
-  - [unverified] Extra — https://extratv.com/2026/12/02/taylor-swift-reveals-wedding-detail-that-had-guests-calling-her-big-day-the-night-of-my-life/
-  - [unverified] unknown — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-finally-addresses-fake-153540646.html
-
-## Taylor Swift discusses wedding photos and upcoming projects
-
-- first seen: 2026-12-02 16:36 UTC | category: tour | importance: 7
-- verification_status: corroborated | source_count: 2
-- summary: In a recent interview, Taylor Swift shared insights regarding her wedding photos, her upcoming tour, and plans for future film projects. Details on these topics reflect her ongoing engagement with fans and the media.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/02/taylor-swift-tour-hollywood-reporter-wedding-photos/93048484007/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-dazzles-light-pink-215740230.html
-
-## Taylor Swift Responds to Requests for Dior Wedding Dress Preview
-
-- first seen: 2026-12-02 15:36 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has addressed growing demands to unveil her Dior wedding dress, as reported by Town & Country Magazine. Details regarding her reaction have not been disclosed.
-- sources:
-  - [unverified] Town & Country Magazine — https://www.townandcountrymag.com/leisure/arts-and-culture/a74588272/taylor-swift-on-wedding-dress-demands/
