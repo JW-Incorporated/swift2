@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Shows Off ‘Daisy Bloom’ Manicure Detail
+
+- first seen: 2026-12-04 01:02 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift's recent manicure features a subtle detail that fans may overlook, as discussed in an ELLE article. The design is named ‘Daisy Bloom’ and highlights Swift's style.
+- sources:
+  - [established] Elle — https://www.elle.com/beauty/makeup-skin-care/a74603005/taylor-swift-daisy-bloom-manicure/
+
 ## Viewing details for Chiefs vs. Rams game and Taylor Swift information
 
 - first seen: 2026-12-04 00:01 UTC | category: music | importance: 5
@@ -88,11 +96,11 @@ Stories: 120
 ## Julia Roberts Interviews Taylor Swift: A Critical View
 
 - first seen: 2026-12-03 20:01 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 0
+- verification_status: rumor | source_count: 1
 - summary: A culture journalist critiques the modern approach to celebrity interviews, using Julia Roberts' interview with Taylor Swift as a case study. The article expresses concerns about the state of celebrity journalism today.
 - sources:
-  - [unverified] San Francisco Chronicle — https://news.google.com/rss/articles/CBMikwFBVV95cUxQTnNiZldGWjdvTWI4X0Z0NUZSLUkzdkItVTNmX3QxTHUtWGEtd3BfMHFrbFVuc2Z6OElYWHhOYXJILThaMUR2UkowcXRfRS1Db0NSMDVlRlV3WXl6M0gxcjBpUEtHOXZxZXJyQ3RwdTBwWDlHYl9aVmgxVndGR2F0eGVheUIwZWhSaExtOENYZFM0c28?oc=5
   - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/features/taylor-swift-julia-roberts-interview-b3096294.html
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-opens-julia-roberts-234529877.html
 
 ## Taylor Swift Wears Bedazzled Bra and Flared Shorts Featured in InStyle
 
@@ -281,9 +289,10 @@ Stories: 120
 ## Taylor Swift Spotted in Pink While in Los Angeles
 
 - first seen: 2026-12-03 13:01 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift was seen in Los Angeles wearing a pink outfit, alongside other celebrities such as Julia Roberts, Eiza González, and Bryce Dallas Howard.
 - sources:
+  - [unverified] ABC7 Chicago — https://abc7chicago.com/post/will-win-2027-grammys-taylor-swift-raye-ella-langley-more-stars-watch/20108078/
   - [unverified] ABC7 Los Angeles — https://abc7.com/videoClip/20112649/
   - [established] People.com — https://people.com/star-tracks-thursday-december-03-2026-new-celebrity-photos-updated-daily-12300402
 
@@ -641,6 +650,15 @@ Stories: 120
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-admits-she-ok-181026279.html
 
+## Taylor Swift Comments on Future Plans After Eras Tour
+
+- first seen: 2026-12-02 17:36 UTC | category: tour | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: In a recent statement, Taylor Swift expressed that she currently has 'no ideas' regarding a follow-up to her Eras Tour. This comment comes as fans speculate about her future projects and performances.
+- sources:
+  - [established] People — https://people.com/taylor-swift-has-no-ideas-about-follow-up-eras-tour-12294693
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-no-ideas-eras-224357084.html
+
 ## Taylor Swift Shares Question Asked on First Date with Travis Kelce
 
 - first seen: 2026-12-02 17:36 UTC | category: relationship | importance: 6
@@ -664,15 +682,6 @@ Stories: 120
 - summary: According to a report, Taylor Swift has decided not to pursue making her movie in the near future. This news comes amidst her busy schedule and other commitments.
 - sources:
   - [unverified] Vulture — https://www.vulture.com/article/taylor-swift-movie-scripts-update.html
-
-## Taylor Swift Comments on Future Plans After Eras Tour
-
-- first seen: 2026-12-02 17:36 UTC | category: tour | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: In a recent statement, Taylor Swift expressed that she currently has 'no ideas' regarding a follow-up to her Eras Tour. This comment comes as fans speculate about her future projects and performances.
-- sources:
-  - [established] People — https://people.com/taylor-swift-has-no-ideas-about-follow-up-eras-tour-12294693
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-no-ideas-eras-224357084.html
 
 ## Key Insights from Taylor Swift's Hollywood Reporter Interview
 
@@ -1001,11 +1010,3 @@ Stories: 120
 - summary: Caitlin Clark has stated that Taylor Swift owns a pair of the Nike Caitlin 1 Friendship Bracelets. This highlights the crossover between the worlds of sports and celebrity fashion.
 - sources:
   - [unverified] Sole Retriever — https://www.soleretriever.com/news/articles/caitlin-clark-gives-taylor-swift-nike-caitlin-1-friendship-bracelet
-
-## Fans Express Extreme Reactions to Possible 2028 Taylor Swift Tour
-
-- first seen: 2026-12-01 19:31 UTC | category: tour | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Fans of Taylor Swift are making dramatic declarations about a potential tour in 2028, including statements like ‘I’ll sell my house’ in response to the news. The excitement among fans highlights their dedication and anticipation for future performances.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-fans-potential-2028-tour/
