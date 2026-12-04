@@ -7,6 +7,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
+
+**Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.
+
+**Why.** The one past attempt to move an approved post failed (#6714), and replace-and-move needed four fragile changes across drafter, checker, stamper and poster. An extra slot is one counter plus a marker.
+
+**Worst case.** 2 posts per platform per day (4 across X and Instagram).
+
+**Unchanged.** `breaking: true` stays off and keeps its own allowance on the planned budget. This PR is inert until the drafter prompts write the marker (PR 2).
+
+**Reversal.** Revert the PR; no queue item carries the marker before PR 2.
+
+---
+
 ## 2026-12-03 — Six mainstream magazines count as established outlets (#7361)
 
 **Decision (owner, option B, reversible).** Entertainment Weekly (`ew.com`), Vulture (`vulture.com`), The Cut (`thecut.com`), Newsweek (`newsweek.com`), Allure (`allure.com`) and Glamour (`glamour.com`) are added to `OUTLET_TIER_MAP` with tier `established`, so a story from one of them counts toward the news worker's established-source checks.

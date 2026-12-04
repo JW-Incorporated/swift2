@@ -25,7 +25,7 @@
 import { weightedTweetLength } from './x-length.mjs';
 import { MAX_X_IMAGES } from './platforms.mjs';
 import { SOCIAL_APPROVERS } from './approvers.mjs';
-import { approvalStatus } from './queue.mjs';
+import { approvalStatus, NEWS_EXTRA_SLOT } from './queue.mjs';
 import { creditsMatch, isBlockedPhotoEntry } from './photo-library.mjs';
 import { validateVideoItem } from './video-item.mjs';
 
@@ -38,6 +38,10 @@ export const PLATFORMS = ['x', 'instagram'];
  * social/calendar.md (the normal path); `merch`/`appearance` are T6 fast-lane
  * items; `reddit` is a Reddit prompt (S6), not a platform post. */
 export const LANES = ['calendar', 'merch', 'appearance', 'reddit'];
+
+/** Campaign prefix of the event drafter's same-day news items — the only
+ * family that may carry `extraSlot: "news"`. */
+export const NEWS_EXTRA_CAMPAIGN_PREFIX = 'heartbeat:event-news:';
 
 /**
  * Campaign-family prefixes whose posts are inherently ABOUT one specific
@@ -516,6 +520,15 @@ export function validateQueueItem(item, { activeLessonIds = [] } = {}) {
   // --- lane (Tree Overhaul T1, 2026-09-12 — replaces sourceRoutine) -------
   if (!LANES.includes(item.lane)) {
     findings.push(`lane: ${JSON.stringify(item.lane)} is not one of ${LANES.map((l) => `"${l}"`).join(', ')}.`);
+  }
+
+  // --- extraSlot (#7433, owner 2026-12-04): the news-extra marker ---------
+  if (item.extraSlot !== undefined) {
+    if (item.extraSlot !== NEWS_EXTRA_SLOT) {
+      findings.push(`extraSlot: the only legal value is ${JSON.stringify(NEWS_EXTRA_SLOT)}, got ${JSON.stringify(item.extraSlot)}.`);
+    } else if (item.lane !== 'calendar' || typeof item.campaign !== 'string' || !item.campaign.startsWith(NEWS_EXTRA_CAMPAIGN_PREFIX)) {
+      findings.push(`extraSlot: ${JSON.stringify(NEWS_EXTRA_SLOT)} is legal only on a lane "calendar" item whose campaign starts with ${JSON.stringify(NEWS_EXTRA_CAMPAIGN_PREFIX)}.`);
+    }
   }
 
   // --- critique (Tree Overhaul T2, self-critique before queueing) --------

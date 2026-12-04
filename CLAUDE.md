@@ -83,7 +83,7 @@ number; that main-only workflow requires the dispatcher, the PR author and every
 `check-drafts`, mints a signed v4 `tree-auto` stamp and merges (removing the stamp if a run fails).
 `social-poster.yml` stays clock-dispatched, never by agents. Every OTHER agent
 still never merges a `social-draft` PR, never dispatches `social-poster.yml`,
-and never writes an `approval` key. Poster caps unchanged (1 per run, 1 per platform per day, 48h staleness). During the transition the owner's ✅ prompt still appears for `tree/draft/*` PRs as a fallback; it is not required. The paragraph below describes the older
+and never writes an `approval` key. Poster caps: 1 item or one pair per run, 1 planned + at most 1 news per platform per day (`extraSlot: "news"`, #7433), 48h staleness. During the transition the owner's ✅ prompt still appears for `tree/draft/*` PRs as a fallback; it is not required. The paragraph below describes the older
 reaction-stamp mechanism, still the model for any item not cleared by Tree's
 workflow.
 

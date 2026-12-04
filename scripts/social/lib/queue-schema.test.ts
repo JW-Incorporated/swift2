@@ -123,6 +123,30 @@ describe('validateQueueItem', () => {
     }
   });
 
+  describe('extraSlot (#7433, the news-extra marker)', () => {
+    const newsX = { ...validX, campaign: 'heartbeat:event-news:storm-2026-12-04' };
+
+    it('is optional: an item without it is untouched', () => {
+      expect(findingFor(newsX, 'extraSlot:')).toBeUndefined();
+    });
+
+    it('accepts "news" on a calendar-lane event-news item', () => {
+      expect(findingFor({ ...newsX, extraSlot: 'news' }, 'extraSlot:')).toBeUndefined();
+    });
+
+    it('rejects any other value', () => {
+      for (const v of ['planned', 'News', true, 1, null]) {
+        expect(findingFor({ ...newsX, extraSlot: v }, 'extraSlot:')).toBeDefined();
+      }
+    });
+
+    it('rejects "news" outside lane calendar or an event-news campaign', () => {
+      expect(findingFor({ ...newsX, extraSlot: 'news', lane: 'merch' }, 'extraSlot:')).toBeDefined();
+      expect(findingFor({ ...validX, extraSlot: 'news' }, 'extraSlot:')).toBeDefined();
+      expect(findingFor({ ...newsX, extraSlot: 'news', campaign: undefined }, 'extraSlot:')).toBeDefined();
+    });
+  });
+
   describe('lane (Tree Overhaul T1, 2026-09-12 — replaces sourceRoutine)', () => {
     it('rejects a missing lane', () => {
       expect(findingFor({ ...validX, lane: undefined }, 'lane:')).toBeDefined();

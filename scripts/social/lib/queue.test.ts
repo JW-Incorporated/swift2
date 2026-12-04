@@ -14,6 +14,9 @@ import {
   isStaleApproved,
   recentInstagramPosts,
   countPostedToday,
+  countNewsPostedToday,
+  isNewsExtra,
+  MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY,
   bodyHash,
   findPostedDuplicate,
   missingCredsFor,
@@ -675,6 +678,116 @@ describe('contentHash — critique is not in the payload (Tree Overhaul T2, spec
     // indifferent to it either way, the strongest form of "not hashed."
     const drifted = { ...stamped, critique: critiqueB };
     expect(approvalStatus(drifted, { approvers: [approver], key })).toEqual({ ok: true });
+  });
+});
+
+describe('news extra marker (#7433) — signed content and two daily budgets', () => {
+  const key = 'test-key';
+  const approver = 'discord:100000000000000001';
+  const legacy = {
+    platform: 'x',
+    body: 'Legacy body',
+    media: ['/social/library/photos/a.jpg'],
+    altText: ['alt'],
+    scheduledAt: '2026-12-01T15:00:00Z',
+    campaign: 'heartbeat:event-news:foo-2026-12-01',
+  };
+  const marked = { ...legacy, extraSlot: 'news' };
+  const stampFor = (it: object) => {
+    const unsigned = { v: 2, by: approver, at: '2026-12-01T00:00:00Z', pr: 1, message: '1', contentHash: contentHash(it) };
+    return { ...unsigned, sig: signApproval(unsigned, key) };
+  };
+
+  it('an unmarked item hashes exactly as it did before the marker existed', () => {
+    expect(contentHash(legacy)).toBe('sha256:03aa1f875a5baba7d9dc82f727c70005824f3733b3b018263a9f0ff8c602fe47');
+    expect(contentHash({ platform: 'x', body: 'Legacy body', scheduledAt: '2026-12-01T15:00:00Z' })).toBe(
+      'sha256:a134df398e5dcad9cf0172d2223cda4cda168cb8bf3a4606b68c242f6a4875e6',
+    );
+    expect(Object.keys(contentHashPayload(legacy))).not.toContain('extraSlot');
+  });
+
+  it('only the strict string "news" counts as the marker', () => {
+    expect(isNewsExtra(marked)).toBe(true);
+    for (const v of [true, 'News', 'planned', 1, null, undefined]) expect(isNewsExtra({ ...legacy, extraSlot: v })).toBe(false);
+    expect(contentHash({ ...legacy, extraSlot: 'planned' })).toBe(contentHash(legacy));
+  });
+
+  it('adding the marker changes the hash', () => {
+    expect(contentHash(marked)).not.toBe(contentHash(legacy));
+  });
+
+  it('a stamp minted without the marker fails once the marker is added, and the reverse', () => {
+    const plainStamped = { ...legacy, approval: stampFor(legacy) };
+    expect(approvalStatus(plainStamped, { approvers: [approver], key })).toEqual({ ok: true });
+    expect(approvalStatus({ ...plainStamped, extraSlot: 'news' }, { approvers: [approver], key }).ok).toBe(false);
+    const markedStamped = { ...marked, approval: stampFor(marked) };
+    expect(approvalStatus(markedStamped, { approvers: [approver], key })).toEqual({ ok: true });
+    const unmarked: Record<string, unknown> = { ...markedStamped };
+    delete unmarked.extraSlot;
+    expect(approvalStatus(unmarked, { approvers: [approver], key }).ok).toBe(false);
+  });
+
+  const planned = (platform: string, extra = {}) => item({ platform, body: `p-${platform}`, ...extra });
+  const news = (platform: string, extra = {}) => item({ platform, body: `n-${platform}`, extraSlot: 'news', ...extra });
+
+  it('a planned post today blocks planned, not news', () => {
+    const postedToday = new Map([['x', 1]]);
+    const selected = selectDuePosts([planned('x'), news('x')], now, postedToday, Infinity);
+    expect(selected.map((i) => i.body)).toEqual(['n-x']);
+  });
+
+  it('a news post today blocks news, not planned', () => {
+    const selected = selectDuePosts([planned('x'), news('x')], now, new Map(), Infinity, { newsPostedToday: new Map([['x', 1]]) });
+    expect(selected.map((i) => i.body)).toEqual(['p-x']);
+  });
+
+  it('a planned item and a news item for the same platform both fit one empty day', () => {
+    const selected = selectDuePosts([planned('x'), news('x')], now, new Map(), Infinity);
+    expect(selected).toHaveLength(2);
+    expect(MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY).toBe(1);
+  });
+
+  it('two news pairs due the same day select only one', () => {
+    const pair = (c: string) => [news('x', { campaign: c, body: `${c}-x` }), news('instagram', { campaign: c, body: `${c}-ig` })];
+    const selected = selectDuePosts([...pair('heartbeat:event-news:a'), ...pair('heartbeat:event-news:b')], now, new Map(), Infinity);
+    expect(selected).toHaveLength(2);
+    expect(new Set(selected.map((i) => i.campaign)).size).toBe(1);
+  });
+
+  it('a news item with an unmarked sibling never gets more than one post per kind per platform', () => {
+    const c = 'heartbeat:event-news:mixed';
+    const items = [news('x', { campaign: c }), planned('instagram', { campaign: c }), news('x', { body: 'second news x' }), planned('x', { body: 'second planned x' })];
+    const selected = selectDuePosts(items, now, new Map(), Infinity);
+    const perKind = selected.map((i) => `${i.platform}:${isNewsExtra(i) ? 'news' : 'planned'}`);
+    expect(new Set(perKind).size).toBe(perKind.length);
+  });
+
+  it('a half-pair retry whose sibling already posted as a news extra spends the news budget of ITS platform, not the planned one', () => {
+    const day = new Date('2026-12-04T20:00:00Z');
+    const c = 'heartbeat:event-news:retry';
+    const postedSibling = { ...news('x', { campaign: c }), postedAt: '2026-12-04T18:00:00Z' };
+    const retryHalf = news('instagram', { campaign: c, body: 'n-ig-retry' });
+    const posted = [postedSibling];
+    const selected = selectDuePosts([retryHalf], day, countPostedToday(posted, day), Infinity, { newsPostedToday: countNewsPostedToday(posted, day) });
+    expect(selected.map((i) => i.body)).toEqual(['n-ig-retry']);
+    // Once that retry posts, instagram's news budget is spent; a planned instagram item is untouched.
+    const after = [postedSibling, { ...retryHalf, postedAt: '2026-12-04T19:00:00Z' }];
+    const next = selectDuePosts([news('instagram', { body: 'second news ig' }), planned('instagram')], day, countPostedToday(after, day), Infinity, { newsPostedToday: countNewsPostedToday(after, day) });
+    expect(next.map((i) => i.body)).toEqual(['p-instagram']);
+  });
+
+  it('counts planned and news posted records separately by the marker on the posted record', () => {
+    const day = new Date('2026-12-04T20:00:00Z');
+    const all = [
+      { platform: 'x', postedAt: '2026-12-04T01:00:00Z' },
+      { platform: 'x', postedAt: '2026-12-04T05:00:00Z', extraSlot: 'news' },
+      { platform: 'instagram', postedAt: '2026-12-04T05:00:00Z', extraSlot: 'news' },
+      { platform: 'x', postedAt: '2026-12-03T05:00:00Z', extraSlot: 'news' },
+    ];
+    expect(countPostedToday(all, day).get('x')).toBe(1);
+    expect(countPostedToday(all, day).get('instagram')).toBeUndefined();
+    expect(countNewsPostedToday(all, day).get('x')).toBe(1);
+    expect(countNewsPostedToday(all, day).get('instagram')).toBe(1);
   });
 });
 
