@@ -174,7 +174,7 @@ Stories: 120
 ## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 8
+- verification_status: corroborated | source_count: 9
 - summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
 - sources:
   - [unverified] E! News — https://www.eonline.com/news/1438595/taylor-swift-dakota-johnson-mgk-support-travis-kelce-at-chiefs-nfl-game
@@ -182,6 +182,7 @@ Stories: 120
   - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-in-attendance-as-husband-travis-kelces-chiefs-face-rams-in-la/
   - [unverified] Page Six — https://pagesix.com/2026/12/03/entertainment/taylor-swift-beams-as-she-and-a-list-pal-dakota-johnson-cheer-on-travis-kelce-at-chiefs-vs-rams-game/
   - [established] People — https://people.com/taylor-swift-makes-rare-appearance-at-travis-kelce-chiefs-away-game-alongside-dakota-johnson-and-mgk-12275671
+  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/dakota-johnson-machine-gun-kelly-taylor-swift-chiefs-game-1235669928/
   - [unverified] USA Today — https://www.aol.com/articles/taylor-swift-chiefs-game-status-230040000.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-front-row-seat-023323793.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-vs-rams-000001138.html
