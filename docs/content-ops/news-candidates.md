@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Insights from Taylor Swift's Hollywood Reporter Cover Story
+
+- first seen: 2026-12-04 05:51 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: The Hollywood Reporter cover story reveals five key insights about Taylor Swift, detailing various aspects of her life and career. The insights may provide fans with a deeper understanding of her artistic journey and personal experiences.
+- sources:
+  - [unverified] Deseret News — https://www.deseret.com/entertainment/2026/12/03/5-things-we-learned-about-taylor-swift-from-the-hollywood-reporter-cover-story/
+
 ## Travis Kelce Shows Off New Buzzed Hairstyle Before Taylor Swift's Birthday
 
 - first seen: 2026-12-04 04:51 UTC | category: fashion | importance: 5
@@ -94,13 +102,14 @@ Stories: 120
 ## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 6
+- verification_status: corroborated | source_count: 7
 - summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
 - sources:
   - [unverified] E! News — https://www.eonline.com/news/1438595/taylor-swift-dakota-johnson-mgk-support-travis-kelce-at-chiefs-nfl-game
   - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-in-attendance-as-husband-travis-kelces-chiefs-face-rams-in-la/
   - [unverified] Page Six — https://pagesix.com/2026/12/03/entertainment/taylor-swift-beams-as-she-and-a-list-pal-dakota-johnson-cheer-on-travis-kelce-at-chiefs-vs-rams-game/
   - [established] People — https://people.com/taylor-swift-makes-rare-appearance-at-travis-kelce-chiefs-away-game-alongside-dakota-johnson-and-mgk-12275671
+  - [unverified] USA Today — https://www.aol.com/articles/taylor-swift-chiefs-game-status-230040000.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-front-row-seat-023323793.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-vs-rams-000001138.html
 
@@ -1008,11 +1017,3 @@ Stories: 120
 - summary: Yahoo presents a collection of 89 winter-themed captions inspired by Taylor Swift's various musical eras, including her latest work, "The Life of a Showgirl." These captions showcase her style and creativity.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/89-taylor-swift-winter-themed-020500319.html
-
-## Possibility of a Taylor Swift Tour in 2028 Reported
-
-- first seen: 2026-12-02 00:41 UTC | category: tour | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A recent report suggests that there may be a Taylor Swift tour planned for 2028, but further details are not provided. Fans may look forward to more information as the date approaches.
-- sources:
-  - [unverified] Sweety High — https://www.sweetyhigh.com/read/taylor-swift-2028-tour-rumor
