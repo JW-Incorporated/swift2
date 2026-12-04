@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Sparks Pregnancy Speculation at Chiefs Game
+
+- first seen: 2026-12-04 06:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A recent video from the Kansas City Chiefs game has led to speculation regarding Taylor Swift's potential pregnancy. Observers noted she did not appear pregnant in the previous day’s events but might have looked different during the game.
+- sources:
+  - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/03/is-taylor-swift-pregnant-she-didnt-look-it-yesterday-but-tonight-she-might-be-in-video-from-kansas-city-chiefs-game
+
+## Taylor Swift Receives Hollywood Leadership Honor
+
+- first seen: 2026-12-04 06:51 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift has been awarded a prestigious leadership honor in Hollywood, as reported by Reuters. This recognition highlights her significant contributions to the industry and comes with an Oscar consideration.
+- sources:
+  - [established] Reuters — https://www.reuters.com/business/media-telecom/taylor-swift-wins-hollywood-leadership-honor-with-oscar-sight-2026-12-02/
+
 ## Insights from Taylor Swift's Hollywood Reporter Cover Story
 
 - first seen: 2026-12-04 05:51 UTC | category: music | importance: 6
@@ -844,6 +860,21 @@ Stories: 120
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-opens-julia-roberts-144132004.html
 
+## Taylor Swift Discusses 2028 Concert Lineup Speculation
+
+- first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
+- verification_status: corroborated | source_count: 8
+- summary: Amid ongoing speculation regarding a potential 2028 concert lineup, Taylor Swift has finally addressed the rumors surrounding her upcoming tour plans. Fans eagerly await further details as she clarifies her position on the matter.
+- sources:
+  - [unverified] Digg — https://digg.com/entertainment/jnlujph9
+  - [unverified] E! News — https://www.eonline.com/news/1438547/taylor-swift-steps-out-in-new-hairstyle-at-women-in-entertainment-gala-2026
+  - [unverified] Page Six — https://pagesix.com/2026/12/02/entertainment/taylor-swift-finally-addresses-tour-rumors-amid-rampant-speculation-about-2028-concert-lineup/
+  - [established] People — https://people.com/taylor-swift-speaks-out-about-her-wedding-to-travis-kelce-for-the-first-time-12294340
+  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/news/general-news/sherry-lansing-taylor-swift-thr-women-in-entertainment-gala-1236767778/
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318357456.html
+  - [established] USA Today — https://www.usatoday.com/videos/entertainment/music/2026/12/02/taylor-swift-hollywood-reporter-gala/93057150007/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-suits-hollywood-reporter-143537825.html
+
 ## Fans speculate about Taylor Swift's upcoming birthday surprise
 
 - first seen: 2026-12-02 14:36 UTC | category: music | importance: 5
@@ -900,21 +931,6 @@ Stories: 120
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74587743/taylor-swift-responds-wedding-photos/
   - [established] People — https://people.com/taylor-swift-calls-out-double-standards-of-fans-demanding-to-see-her-wedding-dress-12294341
-
-## Taylor Swift Discusses 2028 Concert Lineup Speculation
-
-- first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
-- verification_status: corroborated | source_count: 8
-- summary: Amid ongoing speculation regarding a potential 2028 concert lineup, Taylor Swift has finally addressed the rumors surrounding her upcoming tour plans. Fans eagerly await further details as she clarifies her position on the matter.
-- sources:
-  - [unverified] Digg — https://digg.com/entertainment/jnlujph9
-  - [unverified] E! News — https://www.eonline.com/news/1438547/taylor-swift-steps-out-in-new-hairstyle-at-women-in-entertainment-gala-2026
-  - [unverified] Page Six — https://pagesix.com/2026/12/02/entertainment/taylor-swift-finally-addresses-tour-rumors-amid-rampant-speculation-about-2028-concert-lineup/
-  - [established] People — https://people.com/taylor-swift-speaks-out-about-her-wedding-to-travis-kelce-for-the-first-time-12294340
-  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/news/general-news/sherry-lansing-taylor-swift-thr-women-in-entertainment-gala-1236767778/
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318357456.html
-  - [established] USA Today — https://www.usatoday.com/videos/entertainment/music/2026/12/02/taylor-swift-hollywood-reporter-gala/93057150007/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-suits-hollywood-reporter-143537825.html
 
 ## Taylor Swift Faces Over 120,000 Euros in Taxes for NYC Homes
 
@@ -1001,19 +1017,3 @@ Stories: 120
 - summary: An Irish Times music quiz prompts readers to identify Rosalía's favorite song from Taylor Swift's 2014 album, 1989.
 - sources:
   - [unverified] The Irish Times — https://www.irishtimes.com/culture/music/2026/12/02/the-music-quiz-which-taylor-swift-song-from-her-2014-album-1989-is-rosalias-favourite/
-
-## Taylor Swift Achieves Record Fifth Billboard Crown
-
-- first seen: 2026-12-02 02:41 UTC | category: music | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has secured her fifth crown on the Billboard charts, marking a new milestone in her music career. This achievement continues her impressive presence in the music industry.
-- sources:
-  - [unverified] Mix93.3 — https://mix93.com/vip-inside-story/?id=153800&category=chr
-
-## Winter-Themed Captions from Taylor Swift's Eras Explored
-
-- first seen: 2026-12-02 02:41 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Yahoo presents a collection of 89 winter-themed captions inspired by Taylor Swift's various musical eras, including her latest work, "The Life of a Showgirl." These captions showcase her style and creativity.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/89-taylor-swift-winter-themed-020500319.html
