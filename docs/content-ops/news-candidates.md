@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Appears at Chiefs-Rams Game, Fuels Pregnancy Speculation
+
+- first seen: 2026-12-04 13:46 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift's appearance at the Chiefs-Rams football game has led to speculation about her possible pregnancy. The event caught media attention and caused fans to discuss her personal life.
+- sources:
+  - [unverified] Sports Illustrated — https://news.google.com/rss/articles/CBMiswFBVV95cUxQdnB2bnROQ29GQzd0MDN1bmFEczdaWENPOV81Z3hXSHhzTTQtUU54VEo1XzRjZkZTNk1PQzBRQmJJNVhVWkVuQkVnLVk4WmhBZXlnd3Y2OUwtWjNjdkVibVRHXzJ4X3p2N3BNeXZEZXNuUlVjMWZkaXQ2Y2otbW0wQ1BoMlpYTkVvQ1ZZYXdSNkVpbE1DOUhyaGdIblV6ekhLbkVPVE84M0FxZ3VDSkFkanhldw?oc=5
+
 ## Taylor Swift's Baggy Sweater Sparks Pregnancy Speculation Among Fans
 
 - first seen: 2026-12-04 12:46 UTC | category: fashion | importance: 5
@@ -134,9 +142,10 @@ Stories: 120
 ## Taylor Swift Attends Chiefs-Rams Game in Private Box
 
 - first seen: 2026-12-04 03:51 UTC | category: sighting | importance: 6
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift was spotted in a private box at the Chiefs-Rams game, marking a rare appearance at a road game. The event garnered attention as fans noted her attendance at the NFL matchup.
 - sources:
+  - [unverified] HELLO! — https://www.hellomagazine.com/us/939049/taylor-swift-rule-breaking-appearance-chiefs-game-fans-talking/
   - [established] USA Today — https://www.usatoday.com/story/sports/nfl/chiefs/2026/12/03/taylor-swift-box-guests-chiefs-rams-dakota-johnson-mgk/93078765007/
 
 ## Taylor Swift Does Not Attend Chiefs Away Game Amid Arrival Rumors
@@ -1005,11 +1014,3 @@ Stories: 120
 - summary: Taylor Swift will need to pay more than 120,000 euros in taxes for her luxury properties in New York, which she does not currently reside in. The details were reported by El Mundo America.
 - sources:
   - [unverified] El Mundo America — https://www.mundoamerica.com/celebrity/2026/12/02/6b101421e9cf4a4f1d8b4580.html
-
-## Rumors of Taylor Swift's 2028 Tour Circulate
-
-- first seen: 2026-12-02 13:36 UTC | category: tour | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A new article from Cosmopolitan speculates about potential rumors regarding Taylor Swift going on tour in 2028. Details on the authenticity of these rumors are currently unclear.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74587340/taylor-swift-2028-tour/
