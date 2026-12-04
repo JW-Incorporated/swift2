@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-56883624",
+  "media": [
+    "/social/library/photos/wikimedia-56883624.jpg"
+  ],
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0701_edited_(33118006926).jpg",
+  "altText": [
+    "Taylor Swift singing into a microphone with one hand on her hip, in a black sequined long-sleeve romper with a fringed hem, in front of a pale video screen at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-05T22:00:00Z",
+  "campaign": "launch:news-surface:day2",
+  "body": "half-remembering a headline and getting it handed right back is such a tiny joy 🥹 type \"wrapped\" into search on our site and up comes Taylor: third on Spotify globally, second in the US, AND Amazon Music's top artist!! https://www.longlivets.com/?item=3e793257-a7f7-4818-b3e1-a4afa8daae32&utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "Dec 5 launch:news-surface DAY +2 (control, 22:00Z, no experiment object per calendar); gate met: launch:news-surface:day0 is in social/posted (posted 2026-12-03T22:11Z). Subject = search now finding live stories under a News group (#6976). Linked live story (inputs liveNews, id 3e793257-a7f7-4818-b3e1-a4afa8daae32), headline \"Spotify Wrapped 2026: Taylor is third globally and second in the US; Amazon Music names her its top artist\", observed 2026-12-02, sources BBC News, Deadline, The Hollywood Reporter; confirmed present in production's /vault/live/tloas feed this run. Search verification: the headline contains \"Wrapped\" and SearchOverlay.live.test.tsx proves a headline word query returns the live story under News; no browser was available, so the claim is limited to that. X written first, opener differs from the IG half. Photo = pre-computed pick, downloaded and viewed: Taylor singing, hand on hip, black sequined romper, Super Saturday Night 2017. No share hook forced.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Leads with the small joy of search handing back a half-remembered headline, then names the exact Spotify Wrapped and Amazon Music result the reader will find. Site mention is the action itself, not a plug.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
