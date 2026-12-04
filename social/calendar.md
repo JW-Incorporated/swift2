@@ -71,24 +71,9 @@ to the front of a real feeling is still a Rule A failure (the 11-17 caption that
 opened *"november 25, 2020, and my hand still flies…"* cleared every gate and
 should not have).
 
-### Rule B — the news goes first, on every beat (strategy §1(e2), rungs 1-5)
+### Rule B — news off a reserve is an extra post (strategy §1(e2), changed 2026-12-04, #7433)
 
-A confirmed, sourced moment dated inside the last 48h that nothing shipped or
-queued covers (`events.uncovered[]` **or** that day's `new-on-site` sheet) is
-drafted **that day**, as `news:<event-slug>` with `utm_campaign = news`, *instead
-of* the planned subject. A reserve's named fallback is the **no-news branch** —
-what the day takes when no moment arrived, never a claim that outranks one.
-
-**One narrowing, new this fortnight: a 🧪 VARIANT day is NOT news-displaceable.**
-A variant beat ships at `16:00Z` and is therefore drafted the day before; a news
-pair is never drafted a day early, so displacing a variant day would hand it a
-5-hour draft→merge round trip and re-seed exactly the cap lag 02b exists to
-avoid. News landing on 12-02, 12-04 or 12-07 goes to the **next reserve**
-(12-06 or 12-09) instead. Control days, thread heroes, launch days, timeline
-days and the 12-13 beat are all displaceable as normal, and a displaced launch
-beat slides one day with the rest of the arc behind it. Record the chain in the
-item's `why`; a daily run may not edit this file, so that `why` is the record
-until the next weekly run reconciles it.
+A reserve day (📰) is a planned news slot: its run drafts a confirmed, sourced moment dated inside the last 48h (`events.uncovered[]` **or** that day's `new-on-site` sheet) as `news:<event-slug>` with `utm_campaign = news`, and its named fallback is the no-news branch. Every other planned beat, 🧪 VARIANT days included, is drafted as planned and is never displaced for news. News that arrives off a reserve goes out as an extra post from the same-day event run (`extraSlot: "news"`, one per platform per UTC day on top of the planned post, 120 minutes from any other item). Calendar text below written before 2026-12-04 that calls a beat displaceable, or sends news to the next reserve, is superseded.
 
 The gates do not move: a news draft still clears `timely` ≥4, `total` ≥21, the
 judge's four floors and `check-drafts`. Two failed passes and the day takes its

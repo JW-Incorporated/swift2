@@ -1010,11 +1010,9 @@ day.
 
 **At least one day of every calendar week is a news reserve** (§1(e2), added
 2026-10-01): its beat is written `news:` with a named fallback subject on the
-same line. **Since 2026-11-09 it is no longer the only slot the previous day's
-run leaves alone** — §1(e2)'s *News-capable by default* makes every beat a
-landing day for a site-fronted moment, so the only beats a previous day's run
-may draft ahead are the **≥2 draft-ahead days a week** the calendar marks as
-such. A reserve is still the one beat written `news:`-first, with the planned
+same line. **A reserve is the only beat that is a landing day for news (since
+2026-12-04; §1(e2)'s *News-capable by default* is withdrawn): a planned beat
+is not one, and an off-reserve moment goes out as an extra post.** A reserve is still the one beat written `news:`-first, with the planned
 subject as its fallback rather than the other way round. A
 calendar that assigns all seven days to planned campaigns is now a planning
 bug, not a full plan — it is what made 27 events in two weeks un-postable. One

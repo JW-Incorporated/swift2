@@ -163,11 +163,17 @@ describe('routine-tree-event-draft.yml', () => {
     expect(prompt).toContain('at least 45 minutes from now and at least 120 minutes from every other item');
     expect(prompt).toContain('Never edit, re-date or delete an existing `social/queue/` file.');
     expect(prompt).toContain('Existing queue files are never edited.');
-    expect(prompt).toContain('news slot taken on both days');
     // The withdrawn displacement wording must not come back.
     expect(prompt).not.toMatch(/displac/i);
     expect(prompt).not.toContain('**a site-fronted moment only**');
     expect(prompt).not.toContain("exactly §1(e2)'s yield order");
+    expect(prompt).not.toContain('15:00Z');
+    expect(prompt).not.toContain('; heartbeat →');
+    expect(prompt).not.toMatch(/takes \d\d-\d\d/);
+    // The day is the UTC date of `scheduledAt`, measured against the intake's `createdAt`.
+    expect(prompt).toContain("The news slot is the UTC date of that `scheduledAt`, not today's date.");
+    expect(prompt).toContain('`createdAt`');
+    expect(prompt).toContain('no news slot inside 48h');
     // The strategy carries the same rule and the dated withdrawal.
     expect(strategy).toContain('Yield order withdrawn 2026-12-04 (owner decision, #7433): news is an extra post.');
     expect(strategy).toContain('Same-day news is an extra post');
