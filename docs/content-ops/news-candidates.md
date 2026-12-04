@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Wears $5,000 Pink Minidress with New Hairstyle
+
+- first seen: 2026-12-04 10:46 UTC | category: fashion | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift showcased a stunning $5,000 pink minidress complemented by an unexpected new hairstyle, gaining attention from fans and media alike.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/entertainment/taylor-swift-steals-the-show-in-5000-pink-minidress-and-unexpected-new-hairstyle
+
+## Taylor Swift's Impact on Delta Rae's Music Career
+
+- first seen: 2026-12-04 10:46 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: An exclusive article discusses Taylor Swift's influence on Delta Rae, highlighting how she has impacted their future and music direction. The piece delves into the details of this transformation and what it means for the band.
+- sources:
+  - [established] The Tennessean — https://www.tennessean.com/story/entertainment/music/taylor-swift/2026/12/03/taylor-swift-delta-rae-big-machine/93072455007/
+
 ## Fans Speculate About Taylor Swift's Latest Appearance at Arrowhead Stadium
 
 - first seen: 2026-12-04 09:46 UTC | category: sighting | importance: 5
@@ -1002,19 +1018,3 @@ Stories: 120
   - [unverified] The Washington Post — https://www.washingtonpost.com/entertainment/music/2026/12/02/spotify-wrapped-is-here-bad-bunny-drake-taylor-swift-top-chart/
   - [unverified] unknown — https://news.google.com/rss/articles/CBMipwFBVV95cUxQZDhiYWdQVFB5SEQ4RnhKVTktU0xiLUllOHY1VTYtRlc0TUFXR0FBZF9wenpUZVVMY29EUEp1M04wVl9SUUhZNmZFSHh2b3B5REdYdTJIZFFmLXIxeVVMcW85Z1ZUQkZwTGx4ekJscFFzaXJObUphNUYwTHpIOFhTdjBJWkxyREQzWjFTbG9aOVpFLS1PNDE0ZW4yWVZKQ0pTRkZjQ0pvVQ?oc=5
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/bad-bunny-taylor-swift-among-223003303.html
-
-## Taylor Swift Sets New Billboard Record
-
-- first seen: 2026-12-02 12:37 UTC | category: music | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift achieves a groundbreaking milestone by surpassing a Billboard record that has never been reached by anyone else. This accomplishment showcases her continued success in the music industry.
-- sources:
-  - [unverified] Contactmusic.com — https://www.contactmusic.com/story/467/3654867/taylor-swift-smashes-billboard-record-nobody-else-has-ever-touched
-
-## Blake Lively Reportedly Seeks New A-List Friend After Taylor Swift Rift
-
-- first seen: 2026-12-02 12:37 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A report suggests that Blake Lively is looking for a new close friend among A-list celebrities following a fallout with Taylor Swift. The details surrounding their rift have not been disclosed.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-rift-leaves-blake-112532047.html
