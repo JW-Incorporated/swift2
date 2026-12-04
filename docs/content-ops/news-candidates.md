@@ -27,6 +27,38 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Does Not Attend Chiefs Away Game Amid Arrival Rumors
+
+- first seen: 2026-12-04 02:56 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift reportedly did not attend the Kansas City Chiefs away game, despite rumors suggesting the stadium was getting ready for her presence.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74605114/is-taylor-swift-at-chiefs-game-sofi-stadium/
+
+## Taylor Swift Attends Chiefs Game in Los Angeles
+
+- first seen: 2026-12-04 02:56 UTC | category: sighting | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift unexpectedly appeared at a Chiefs game in Los Angeles, following her acceptance of the Sherry Lansing Leadership Award at The Hollywood Reporter's Women in Entertainment gala the previous day.
+- sources:
+  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/news/general-news/taylor-swift-surprise-cameo-chiefs-game-los-angeles-1236769296/
+
+## Taylor Swift and Mindy Kaling Discuss Success at Women in Entertainment Gala
+
+- first seen: 2026-12-04 02:56 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: At the Women in Entertainment Gala, Taylor Swift and Mindy Kaling shared reflections on their journeys to success. This event highlights the achievements of women in the industry.
+- sources:
+  - [established] ABC News — https://abcnews.com/GMA/Culture/taylor-swift-mindy-kaling-honored-women-in-entertainment/story?id=138617264
+
+## Taylor Swift Attends First Chiefs Road Game of the Season
+
+- first seen: 2026-12-04 02:56 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was spotted attending her first Kansas City Chiefs road game of the season. The event marks her continued support for the team during their matches.
+- sources:
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318385914.html
+
 ## Taylor Swift Expected at Rams-Chiefs Game at SoFi Stadium
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 5
@@ -38,9 +70,11 @@ Stories: 120
 ## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 3
 - summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
 - sources:
+  - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-in-attendance-as-husband-travis-kelces-chiefs-face-rams-in-la/
+  - [unverified] Page Six — https://pagesix.com/2026/12/03/entertainment/taylor-swift-beams-as-she-and-a-list-pal-dakota-johnson-cheer-on-travis-kelce-at-chiefs-vs-rams-game/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-vs-rams-000001138.html
 
 ## Taylor Swift Shows Off ‘Daisy Bloom’ Manicure Detail
@@ -979,35 +1013,3 @@ Stories: 120
 - summary: KISS member Paul Stanley praises Taylor Swift, referring to her as 'an icon' and acknowledging her status as 'such a phenomenon'.
 - sources:
   - [unverified] BLABBERMOUTH.NET — https://blabbermouth.net/news/paul-stanley-calls-taylor-swift-an-icon-she-is-such-a-phenomenon
-
-## Taylor Swift Releases New Song 'Carolina'
-
-- first seen: 2026-12-01 23:44 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's latest song 'Carolina' explores themes of loneliness with an ethereal sound. This new track adds to her evolving discography and showcases her artistic depth.
-- sources:
-  - [unverified] IMDb — https://www.imdb.com/news/ni63670790/?ref_=nmnw_art_perm
-
-## 6G Breakthroughs Could Support Large Crowds Like Those at Taylor Swift Events
-
-- first seen: 2026-12-01 23:26 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A recent article explores how future advancements in 6G technology may provide benefits for managing large crowds, comparable to those seen at Taylor Swift concerts. This could lead to improvements in event organization and safety.
-- sources:
-  - [unverified] AZoM — https://www.azom.com/news.aspx?newsID=66113
-
-## Taylor Swift's PR Team Achieves Success Against Vanity Fair
-
-- first seen: 2026-12-01 23:26 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: An article discusses how Taylor Swift's public relations team effectively managed a situation with Vanity Fair without official comments. It highlights the strategic approaches used in the PR landscape.
-- sources:
-  - [unverified] PR News - For Smart Communicators — https://www.prnewsonline.com/masterminds-how-taylor-swifts-pr-team-beat-vanity-fair-without-going-on-the-record/
-
-## Taylor Swift Faces $133K Tax Bill for NYC Properties Valued at $48M
-
-- first seen: 2026-12-01 22:26 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has received a $133,000 tax bill on her New York City properties, which she purchased for nearly $48 million. This financial news comes amidst her ongoing success in the music industry.
-- sources:
-  - [unverified] Complex — https://www.complex.com/pop-culture/a/bernadette-giacomazzo/taylor-swift-133k-january-payment
