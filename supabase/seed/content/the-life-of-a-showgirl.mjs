@@ -4490,9 +4490,9 @@ export default {
             status: "unconfirmed",
             url: "https://www.deuxmoi.world/news/taylor-swift-stuns-super-bowl-2026-2027-tour",
             sourceTier: "social",
-            lastCheckedOn: "2026-11-18",
+            lastCheckedOn: "2026-12-04",
             note:
-              "A Deuxmoi blind item — lowest source tier — self-flagged as unconfirmed. Kept as an earlier data point on the same 'when is the next tour' question. No location. Resolves on an official tour announcement; fades if it stays silent. Re-checked 2026-10-24: no tour announced for 2026 or 2027 yet. Still live while 2027 is ahead. Re-checked 2026-11-18: still no tour announced.",
+              "A Deuxmoi blind item, lowest tier, self-flagged unconfirmed. No location. Resolves on an official tour announcement; fades if silent. Re-checked 2026-10-24, 2026-11-18: no tour announced. Re-checked 2026-12-04: still none. Taylor told THR (Dec. 2) she has \"no ideas\" yet for following the Eras Tour, which neither confirms nor debunks a 2027 start. Still live.",
           },
           {
             // Rumor Desk 2026-08-25: a fresh data point on the same "when does
@@ -5865,6 +5865,19 @@ export default {
               outlet: 'Australian Associated Press (via Illawarra Mercury)',
               note: 'McCartney told Jimmy Kimmel Live! about the wedding performance in his own words: "She was on stage and I said, \'you should sing along, and you should sing it to your man\'." That confirms he performed at the reception; AAP\'s write-up identifies the number as "I Want to Hold Your Hand," matching the July reports.',
             },
+          },
+          {
+            // Rumor Desk (Vault Run 2026-12-04, intake #7453). Billboard read
+            // directly (Hannah Dailey, Dec. 3); People 403'd and is not cited.
+            claim:
+              'Guest Julian Edelman said on the Dec. 3, 2026 episode of his Gronk & Jules Show that Taylor and Travis sang a duet at the wedding, with Travis taking on "a Barry White song or something" in front of a room full of musicians.',
+            reportedBy: 'Billboard (Hannah Dailey)',
+            reportedOn: '2026-12-03',
+            status: 'unconfirmed',
+            url: 'https://www.billboard.com/music/music-news/taylor-swift-travis-kelce-duet-wedding-1236394121/',
+            sourceTier: 'established',
+            lastCheckedOn: '2026-12-04',
+            note: 'One named guest\'s on-air recollection, quoted directly by Billboard; the couple have not described a duet themselves, and Edelman hedged on the song. Resolves confirmed if Taylor, Travis or a second named guest describes it, or debunked if either says it did not happen; fades after 45 quiet days. No location beyond MSG, already public.',
           },
           // PRIVACY-DROPPED (2026-07-19, docs/content-ops/privacy-redlines.md
           // Never-OK #1): an ET honeymoon-location rumor was cut here in
