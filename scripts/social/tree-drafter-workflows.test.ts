@@ -101,6 +101,15 @@ describe('routine-tree-event-draft.yml', () => {
     expect(wf).toMatch(/concurrency_key: issue-\$\{\{ inputs\.issue \}\}/);
   });
 
+  // #7433: two runs started 4 seconds apart on 2026-12-04 and both took the
+  // day's one news slot, because each `prepare` ran before the other's draft
+  // PR existed. The group must sit on the whole workflow (a job-level group
+  // would still let both `prepare` jobs run first) and must never cancel.
+  it('runs one event draft at a time across issues, prepare included', () => {
+    expect(wf).toMatch(/^concurrency:\n {2}group: routine-tree-event-draft\n {2}cancel-in-progress: false$/m);
+    expect(wf.indexOf('\nconcurrency:\n')).toBeLessThan(wf.indexOf('\njobs:\n'));
+  });
+
   // #6849: the cap was 30, sized for the cheap decline path. A run that
   // actually drafts does everything the daily drafter does (50-59 turns,
   // decisions.md 2026-10-21) plus step 2's verification searches, so intake

@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "new-on-site",
+  "date": "2026-12-04",
+  "windowDays": 7,
+  "since": "2026-11-27T00:00:00.000Z",
+  "count": 3,
+  "media": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853109384226%29.jpg/500px-Taylor_Swift_The_Eras_Tour_Lover_Set_%2853109384226%29.jpg",
+    "https://www.billboard.com/wp-content/uploads/2026/12/P108Z8FX-e1796242614935.jpg?w=1024",
+    "https://www.hollywoodreporter.com/wp-content/uploads/2026/12/Pier59xRed3978-SPLASH-2026.jpg?w=1440"
+  ],
+  "moments": [
+    {
+      "id": "vault-tloas-julia-roberts-interviews-taylor-no-eras-encore-plans-ai-guar",
+      "eraId": "tloas",
+      "title": "Julia Roberts interviews Taylor: no Eras encore plans, AI \"guardrails\" and the wedding-dress double standard",
+      "year": 2026,
+      "month": 12,
+      "day": 2,
+      "category": "music",
+      "significance": "notable",
+      "deepLink": "https://longlivets.com/?item=vault-tloas-julia-roberts-interviews-taylor-no-eras-encore-plans-ai-guar",
+      "mediaKind": "photo",
+      "media": "https://www.hollywoodreporter.com/wp-content/uploads/2026/12/Pier59xRed3978-SPLASH-2026.jpg?w=1440"
+    },
+    {
+      "id": "vault-tloas-viewed-as-quite-suspicious-taylors-sherry-lansing-leadership",
+      "eraId": "tloas",
+      "title": "\"Viewed as quite suspicious\": Taylor's Sherry Lansing Leadership Award speech",
+      "year": 2026,
+      "month": 12,
+      "day": 2,
+      "category": "business",
+      "significance": "notable",
+      "deepLink": "https://longlivets.com/?item=vault-tloas-viewed-as-quite-suspicious-taylors-sherry-lansing-leadership",
+      "mediaKind": "photo",
+      "media": "https://www.billboard.com/wp-content/uploads/2026/12/P108Z8FX-e1796242614935.jpg?w=1024"
+    },
+    {
+      "id": "vault-tloas-hey-its-taylor-swift-taylor-files-to-trademark-her-voice-and",
+      "eraId": "tloas",
+      "title": "\"Hey, it's Taylor Swift\": Taylor files to trademark her voice and an Eras Tour stage photo",
+      "year": 2026,
+      "month": 4,
+      "day": 24,
+      "category": "business",
+      "significance": "routine",
+      "deepLink": "https://longlivets.com/?item=vault-tloas-hey-its-taylor-swift-taylor-files-to-trademark-her-voice-and",
+      "mediaKind": "photo",
+      "media": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Taylor_Swift_The_Eras_Tour_Lover_Set_%2853109384226%29.jpg/500px-Taylor_Swift_The_Eras_Tour_Lover_Set_%2853109384226%29.jpg"
+    }
+  ]
+}
