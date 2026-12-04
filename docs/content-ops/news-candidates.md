@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Paul Stanley Recognizes Taylor Swift as an ‘Icon’
+
+- first seen: 2026-12-04 17:51 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Paul Stanley praises Taylor Swift, calling her an ‘Icon’ and notes that her rise to fame was unexpected. His comments highlight Swift's impact on the music industry.
+- sources:
+  - [unverified] WDHA FM — https://wdhafm.com/2026/12/04/paul-stanley-calls-taylor-swift-an-icon-and-says-few-could-have-predicted-her-rise/
+
+## Taylor Swift Addresses Ongoing Pregnancy Speculation
+
+- first seen: 2026-12-04 17:51 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift discusses her experience with persistent pregnancy speculation from fans and media, despite her previous comments on the matter. The speculation continues to circulate around her personal life.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/lifestyle/article/taylor-swift-has-talked-about-being-the-target-of-pregnancy-speculation-people-are-still-doing-it-anyway-170049499.html
+
+## Pregnancy Rumors Rise as Taylor Swift Attends NFL Game
+
+- first seen: 2026-12-04 17:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has sparked pregnancy rumors after being spotted at an NFL game, where she drank water and wore baggy clothes. This appearance has led fans and media to speculate about her possible pregnancy status.
+- sources:
+  - [unverified] TMZ — https://www.tmz.com/2026/12/04/taylor-swift-pregnancy-speculation/
+
 ## Taylor Swift Addresses Pregnancy Rumors
 
 - first seen: 2026-12-04 16:52 UTC | category: relationship | importance: 5
@@ -232,7 +256,7 @@ Stories: 120
 ## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 12
+- verification_status: corroborated | source_count: 13
 - summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-chiefs-away-game-mgk-dakota-johnson-1236395259/
@@ -244,6 +268,7 @@ Stories: 120
   - [unverified] Page Six — https://pagesix.com/2026/12/03/entertainment/taylor-swift-beams-as-she-and-a-list-pal-dakota-johnson-cheer-on-travis-kelce-at-chiefs-vs-rams-game/
   - [established] People — https://people.com/taylor-swift-makes-rare-appearance-at-travis-kelce-chiefs-away-game-alongside-dakota-johnson-and-mgk-12275671
   - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/dakota-johnson-machine-gun-kelly-taylor-swift-chiefs-game-1235669928/
+  - [established] The Cut — https://www.thecut.com/article/dakota-johnson-and-mgk-are-taylor-swiftapproved.html
   - [unverified] USA Today — https://www.aol.com/articles/taylor-swift-chiefs-game-status-230040000.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-front-row-seat-023323793.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-vs-rams-000001138.html
@@ -993,27 +1018,3 @@ Stories: 120
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318357456.html
   - [established] USA Today — https://www.usatoday.com/videos/entertainment/music/2026/12/02/taylor-swift-hollywood-reporter-gala/93057150007/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-suits-hollywood-reporter-143537825.html
-
-## Fans speculate about Taylor Swift's upcoming birthday surprise
-
-- first seen: 2026-12-02 14:36 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Fans are sharing their theories regarding Taylor Swift's mysterious 'Birthday Surprise' as her birthday approaches. Speculation surrounds what this surprise might entail.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74587535/what-is-taylor-swifts-birthday-surprise/
-
-## Vanity Fair shows interest in Blake Lively following recent Taylor Swift events
-
-- first seen: 2026-12-02 14:36 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A report indicates that Vanity Fair is considering Blake Lively for a feature after recent events involving Taylor Swift. The connection draws attention amid the ongoing media coverage of Swift's activities.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/vanity-fair-eyes-blake-lively-140807792.html
-
-## Rapper Surpasses Taylor Swift as Most Streamed Artist in the UK
-
-- first seen: 2026-12-02 14:36 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A rapper has taken over the top position from Taylor Swift as the most streamed artist on Spotify in the UK. This change highlights the evolving landscape of music streaming trends.
-- sources:
-  - [unverified] The Independent — https://www.independent.co.uk/bulletin/culture/spotify-uk-most-streamed-artist-b3095461.html
