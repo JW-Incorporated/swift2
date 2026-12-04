@@ -27,6 +27,46 @@ so far".
 
 Stories: 120
 
+## Charissa Thompson Commends Taylor Swift's Kind Gesture
+
+- first seen: 2026-12-04 23:47 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Charissa Thompson has publicly praised Taylor Swift, calling her the 'Best Auntie Out There' for a touching act observed during Thursday Night Football (TNF). The acknowledgment highlights Swift's personal relationships and the positive gestures she shares with others.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/best-auntie-charissa-thompson-praises-230219466.html
+
+## Kansas City Shop Offers Chance to Buy Taylor Swift's Chiefs Sweater
+
+- first seen: 2026-12-04 23:47 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A Kansas City shop is offering fans the opportunity to purchase the Chiefs sweater worn by Taylor Swift. The item has generated interest following its appearance during Swift's recent public outings.
+- sources:
+  - [unverified] KCTV — https://www.kctv5.com/2026/12/04/want-taylor-swifts-chiefs-sweater-kansas-city-shop-says-theres-chance/
+
+## Pregnancy Rumors About Taylor Swift Resurface After Recent Comments
+
+- first seen: 2026-12-04 23:47 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Rumors regarding Taylor Swift's potential pregnancy have been reignited by a former NFL reporter, following Swift's recent comments addressing public scrutiny of her private life. The speculation comes shortly after she publicly discussed her boundaries.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/former-nfl-reporter-fuels-taylor-230029371.html
+
+## Taylor Swift Nominated for Golden Globe for 'I Knew It, I Knew You'
+
+- first seen: 2026-12-04 23:47 UTC | category: release | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift has received a Golden Globe nomination for her song ‘I Knew It, I Knew You’. This recognition highlights her contribution to music and film.
+- sources:
+  - [established] Variety — https://variety.com/2026/music/news/taylor-swift-golden-globe-nomination-i-knew-it-i-knew-you-1236966252/
+
+## ‘The Odyssey’ Sets New Record at Critics Choice Awards with Swift Nod
+
+- first seen: 2026-12-04 23:47 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: ‘The Odyssey’ has surpassed ‘Barbie’ in nominations at the Critics Choice Awards, and Taylor Swift has also received a nomination. This highlights the growing impact of both the film and Swift within the award circuit.
+- sources:
+  - [established] People — https://people.com/the-odyssey-breaks-barbie-critics-choice-awards-nominations-record-taylor-swift-12337884
+
 ## Taylor Swift Sparks Pregnancy Rumors at Chiefs-Rams Game
 
 - first seen: 2026-12-04 22:51 UTC | category: relationship | importance: 6
@@ -971,44 +1011,3 @@ Stories: 120
 - summary: The O2 venue has issued an apology to fans attending Phoebe Bridgers' concert who had to wait for extended periods to check their phones. The incident has raised concerns among attendees regarding the venue's policies.
 - sources:
   - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2524722/the-o2-apologizes-to-phoebe-bridgers-fans-waiting-hours-to-check-their-phones/news/
-
-## Taylor Swift Mentions Husband Travis Kelce's Dog Wendy in Interview
-
-- first seen: 2026-12-02 18:36 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: In a recent interview, Taylor Swift made a subtle reference to her husband Travis Kelce's dog, Wendy. The mention highlights the personal aspects of her life that she shares with fans.
-- sources:
-  - [established] People — https://people.com/taylor-swift-addresses-husband-travis-kelce-s-dog-in-new-interview-my-dog-12012744
-
-## Taylor Swift Discusses Coping with Misunderstandings
-
-- first seen: 2026-12-02 18:36 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent statement, Taylor Swift expressed her comfort with being misunderstood and mentioned that she has developed coping mechanisms to handle the situation.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-admits-she-ok-181026279.html
-
-## Taylor Swift Comments on Future Plans After Eras Tour
-
-- first seen: 2026-12-02 17:36 UTC | category: tour | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: In a recent statement, Taylor Swift expressed that she currently has 'no ideas' regarding a follow-up to her Eras Tour. This comment comes as fans speculate about her future projects and performances.
-- sources:
-  - [established] People — https://people.com/taylor-swift-has-no-ideas-about-follow-up-eras-tour-12294693
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-no-ideas-eras-224357084.html
-
-## Taylor Swift Shares Question Asked on First Date with Travis Kelce
-
-- first seen: 2026-12-02 17:36 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, Taylor Swift disclosed a lighthearted question she posed to Travis Kelce during their first date. The anecdote sheds light on their chemistry and playful nature as a couple.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-reveals-dumb-she-171246336.html
-
-## Taylor Swift Discusses Fame and Control with Julia Roberts
-
-- first seen: 2026-12-02 17:36 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: In a recent Billboard interview, Taylor Swift converses with Julia Roberts about navigating fame and the scrutiny that comes with it. Their discussion delves into Swift's experiences and her approach to maintaining control over her narrative.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-interview-julia-roberts-favorite-album-song-control-1236392986/
