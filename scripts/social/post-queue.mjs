@@ -95,6 +95,7 @@ import {
   MAX_POSTS_PER_RUN,
   recentInstagramPosts,
   countPostedToday,
+  countNewsPostedToday,
   findPostedDuplicate,
   missingCredsFor,
   needsMediaPreflight,
@@ -382,6 +383,7 @@ export async function main() {
   const allPosted = await readJsonDir(postedDir, { required: true });
   const allPostedData = allPosted.map((p) => p.data);
   const postedToday = countPostedToday(allPostedData, now);
+  const newsPostedToday = countNewsPostedToday(allPostedData, now);
 
   // maxPerRun: Infinity — get every due-and-within-daily-budget candidate,
   // not just the first MAX_POSTS_PER_RUN. The per-run cap is enforced below,
@@ -392,6 +394,7 @@ export async function main() {
     now,
     postedToday,
     Infinity,
+    { newsPostedToday },
   );
 
   if (due.length === 0) {
@@ -435,12 +438,12 @@ export async function main() {
   // (intentionally shares the same credited photo — that's not a
   // duplicate-content problem, it's the whole point of pairing).
   //
-  // This is safe from ever letting an unbounded number of pairs bypass the
-  // pacing floor in one run: MAX_POSTS_PER_PLATFORM_PER_DAY is 1, so
-  // `selectDuePosts` (called with maxPerRun: Infinity below but still
-  // respecting the per-platform daily budget) can never return more than
-  // one due `x` item and one due `instagram` item in the first place —
-  // there is at most ONE pair-ready campaign per run under current caps.
+  // The pacing floor holds because a run posts at most ONE unit: with a
+  // planned budget AND a news-extra budget per platform per day
+  // (MAX_POSTS_PER_PLATFORM_PER_DAY, MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY),
+  // `selectDuePosts` can return a planned pair and a news pair together, so
+  // the per-run check in step 5 admits only the siblings of the FIRST pair
+  // (`runPairCampaign`); any other item is deferred, not failed.
   const duePlatformsByCampaign = new Map();
   for (const item of due) {
     const campaign = typeof item.campaign === 'string' ? item.campaign.trim() : '';
@@ -464,6 +467,7 @@ export async function main() {
   const brokenPairs = new Set();
   const isPairReady = (campaign) => campaign !== '' && !brokenPairs.has(campaign) && (duePlatformsByCampaign.get(campaign)?.size ?? 0) >= 2;
   let attemptsThisRun = 0;
+  let runPairCampaign = null;
 
   for (const item of due) {
     const entry = validQueued.find((q) => q.data === item);
@@ -596,12 +600,15 @@ export async function main() {
     // in the same run, deliberately over the nominal per-run count) is what
     // makes the pairing promise the schema enforces actually true at
     // publish time — see MAX_POSTS_PER_PLATFORM_PER_DAY in lib/queue.mjs,
-    // which still bounds each PLATFORM's daily volume regardless.
-    if (attemptsThisRun >= MAX_POSTS_PER_RUN && !pairReady) {
+    // which still bounds each PLATFORM's daily volume regardless. Only the
+    // FIRST pair of a run is exempt (`runPairCampaign`): a second due pair
+    // (a planned pair and a news extra pair, #7433) waits for a later run.
+    if (attemptsThisRun >= MAX_POSTS_PER_RUN && !(pairReady && campaign === runPairCampaign)) {
       console.log(`social-poster: per-run cap (${MAX_POSTS_PER_RUN}) reached — deferring ${entry.file} to the next run.`);
       continue;
     }
     attemptsThisRun++;
+    if (pairReady && runPairCampaign === null) runPairCampaign = campaign;
 
     try {
       // Poster fallback (#7318). A video that fails on the item's LAST attempt

@@ -40,7 +40,7 @@ no usable image → X-only; breaking-news speed → X first, Instagram later.
 The `Single-platform exception:` text in `why` still does nothing. A pair
 shares one image and one `scheduledAt`; the text is shaped per platform.
 
-> **2026-10-09 (owner decision, final): the per-post founder ✅ is no longer required for IG/X.** During the transition the owner's ✅ prompt still appears for `tree/draft/*` PRs as a fallback; it is not required. Tree drafts to `social/queue/` on a `tree/draft/*` PR, then dispatches `.github/workflows/social-tree-approve.yml` with the PR number. That main-only workflow requires the dispatcher, the PR author and every commit author to be a committed Tree identity, refuses under `SOCIAL_FREEZE`, refuses a `scheduledAt` more than 48h ahead, allows only `social/queue/*.json` plus referenced `.png/.jpg/.jpeg` files of 1.5MB or less, runs the trusted `check-drafts`, mints a signed v4 `tree-auto` stamp and merges (removing the stamp if a run fails); `social-poster.yml` (clock-dispatched, never by an agent) posts it. Caps unchanged (1 per run, 1 per platform per day, 48h staleness); `SOCIAL_FREEZE` is the kill switch. Reddit and Facebook are not posted by the poster: Tree hands the owner a working link and paste-ready content. The reaction-stamp description below is the older mechanism (history, and still the path for any item not cleared by `social-tree-approve.yml`).
+> **2026-10-09 (owner decision, final): the per-post founder ✅ is no longer required for IG/X.** During the transition the owner's ✅ prompt still appears for `tree/draft/*` PRs as a fallback; it is not required. Tree drafts to `social/queue/` on a `tree/draft/*` PR, then dispatches `.github/workflows/social-tree-approve.yml` with the PR number. That main-only workflow requires the dispatcher, the PR author and every commit author to be a committed Tree identity, refuses under `SOCIAL_FREEZE`, refuses a `scheduledAt` more than 48h ahead, allows only `social/queue/*.json` plus referenced `.png/.jpg/.jpeg` files of 1.5MB or less, runs the trusted `check-drafts`, mints a signed v4 `tree-auto` stamp and merges (removing the stamp if a run fails); `social-poster.yml` (clock-dispatched, never by an agent) posts it. Caps: 1 item or pair per run, 1 planned + at most 1 news per platform per day (`extraSlot: "news"`, #7433), 48h staleness; `SOCIAL_FREEZE` is the kill switch. Reddit and Facebook are not posted by the poster: Tree hands the owner a working link and paste-ready content. The reaction-stamp description below is the older mechanism (history, and still the path for any item not cleared by `social-tree-approve.yml`).
 
 **Founder approval gate, restored (2026-09-10 — see `docs/decisions.md`,
 reversing the 2026-07-25/2026-08-25 no-human-review decisions) and moved to
@@ -385,12 +385,13 @@ drafts (all scheduled within 3.6 seconds of each other, all ~11h overdue by
 the time their PR merged) published in a single run, 1.2 seconds apart on the
 live timeline. A cap of 1 drains a backlog at one post per half hour instead
 of as a burst. It is a pacing floor, not the volume policy —
-`MAX_POSTS_PER_PLATFORM_PER_DAY` (**1**, since 2026-08-26, issue #3373 — was
-10) is what bounds a day. "Day" is a UTC calendar day, measured from the
+`MAX_POSTS_PER_PLATFORM_PER_DAY` (**1** planned post, since 2026-08-26, issue #3373 — was
+10) plus `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` (**1** news extra, `extraSlot: "news"`,
+2026-12-04, #7433) is what bounds a day; a run posts one item or one pair. "Day" is a UTC calendar day, measured from the
 `postedAt` of `social/posted/` records (`countPostedToday`/`utcDateOnly`),
 not a rolling 24h window. Combined with mandatory X+Instagram pairing above,
-the real ceiling is one campaign — one X post plus its Instagram sibling —
-per platform per UTC calendar day.
+the real ceiling is one planned campaign plus at most one news-extra campaign
+(each an X post plus its Instagram sibling) per platform per UTC calendar day.
 
 Two more failure-time behaviors: a platform missing required credentials aborts the **entire run** before touching any item (no attempts burned on a problem no retry fixes), and a transport-level failure at the actual publish moment (request sent, response never received) is recorded as `lastError: "ambiguous"` and is **never auto-retried** — retrying one is indistinguishable from manufacturing a duplicate, which is exactly the 2026-07-17 incident's mechanism.
 

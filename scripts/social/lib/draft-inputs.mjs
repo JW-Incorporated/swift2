@@ -8,6 +8,7 @@
 import { keywordsOf, textMatches } from '../../marjorie/lib/growth-coverage.mjs';
 import { parseLessons } from './lessons.mjs';
 import { liveNewsSection } from './live-news.mjs';
+import { isNewsExtra } from './queue.mjs';
 import { assignBeatPhotos, buildPhotoLedger, eraAvailability } from './photo-ledger.mjs';
 import { refusedToday } from './rescue-marker.mjs';
 
@@ -91,16 +92,26 @@ export function parseScheduledEvents(markdown) {
   return events;
 }
 
-/** Which items already cover `day` (UTC): grouped by campaign with their platforms. */
-export function filledBeats(items, day) {
+function groupedForDay(items, day, news) {
   const byCampaign = new Map();
   for (const { ref, data } of items) {
     if (typeof data?.scheduledAt !== 'string' || data.scheduledAt.slice(0, 10) !== day) continue;
+    if (isNewsExtra(data) !== news) continue;
     const key = data.campaign ?? ref;
     if (!byCampaign.has(key)) byCampaign.set(key, { campaign: data.campaign ?? null, platforms: [], where: ref });
     byCampaign.get(key).platforms.push(data.platform);
   }
   return [...byCampaign.values()];
+}
+
+/** Which PLANNED items already cover `day` (UTC): grouped by campaign with their platforms. A news extra never fills a beat. */
+export function filledBeats(items, day) {
+  return groupedForDay(items, day, false);
+}
+
+/** The news extras (`extraSlot: "news"`) already queued or in an open draft PR for `day`, same shape as `filledBeats` — the news slot a platform has already spent. */
+export function newsExtraBeats(items, day) {
+  return groupedForDay(items, day, true);
 }
 
 /** Active rules the drafter must obey, in the words that matter (not the whole ledger). */
@@ -253,7 +264,7 @@ export function buildDraftInputs(d) {
   const beats = parseCalendarBeats(d.calendarMd, days).map((b) => {
     const filled = filledBeats(held, b.date);
     const complete = filled.some((f) => f.platforms.includes('x') && f.platforms.includes('instagram'));
-    return { ...b, filled, needsDraft: b.text !== null && !complete };
+    return { ...b, filled, newsExtras: newsExtraBeats(held, b.date), needsDraft: b.text !== null && !complete };
   });
   // One extra, hint-less slot: the spare photo a same-day EVENT draft takes, distinct from every calendar beat's.
   const assignedAll = assignBeatPhotos([...beats.filter((b) => b.needsDraft).map((b) => ({ date: b.date, hintId: hints.get(b.date.slice(5)) })), { date: 'event' }], ledger);

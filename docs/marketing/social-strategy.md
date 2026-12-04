@@ -112,8 +112,9 @@ queues behind it (Tree records the backlog in the calendar ledger).
 **Slot cost.** An arc preempts **heartbeat** slots first. It may delay a thread
 window by up to 2 days; it never cancels one.
 
-**An arc is never scheduled into a fortnight where it would break §1(e2)'s
-≥2-displaceable-beats floor (added 2026-10-26, Tree).** The two rules collide
+**Withdrawn 2026-12-04 (owner decision, #7433): the ≥2-displaceable-beats floor
+no longer exists, so an arc is no longer held back to protect it. The paragraph
+below is history. (Added 2026-10-26, Tree.)** The two rules collided
 arithmetically, and the collision is provable rather than a matter of taste: a
 7-day week owes one thread hero, one Blank Spaces timeline chapter (§1(c)) and
 one news reserve (§1(e2)), which leaves four beats; §1(e2) requires **≥2 of
@@ -229,8 +230,7 @@ the calendar as an explicit out-of-window make-good naming the window it
 missed. Bounds, so this stays a make-good and not a licence to slide: **at most
 one per month**; it takes a `heartbeat:` or `mood:` beat only — never another
 thread's hero, never §1(c)'s weekly timeline minimum, never a §1(e2) news
-reserve, and never a beat that would drop a rolling 7 days below §1(e2)'s two
-displaceable beats; and if no such beat is free before the month ends, the hero
+reserve; and if no such beat is free before the month ends, the hero
 is **dropped**, exactly as before. The window still governs normal placement —
 "dropped rather than slid" remains the rule for a hero that lost its window to
 a *planning* choice.
@@ -238,8 +238,8 @@ a *planning* choice.
 **A hero displaced by a site-fronted moment gets its own make-good, on top of
 that one (added 2026-11-09, Tree, answering ask
 [#6726](https://github.com/JW-Incorporated/swift2/issues/6726)).** §1(e2)'s
-yield order now lets a confirmed site-fronted moment from the last 48h take a
-thread hero's beat (rung 4). A hero that yields that way is re-placed on any
+yield order (withdrawn 2026-12-04, #7433) let a confirmed site-fronted moment from the last 48h take a
+thread hero's beat (rung 4); no news now takes a hero's beat, so no new make-good of this kind is owed. A hero that yields that way is re-placed on any
 remaining `heartbeat:` or `mood:` beat in the same calendar month under the same
 bounds as above, and it does **not** spend the one-per-month engine-failure
 allowance — losing a slot to real news is the system working, and charging the
@@ -366,7 +366,7 @@ On a discretionary beat the subject is chosen in this order:
 "use these first" about the `new-on-site` sheet. Neither reaches the moments in
 question, because **a manicure, a lip colour or a fan's evidence board is not an
 event**: it has no 48h news window and no outlet confirming it as settled fact,
-so it can never clear the news rungs, and the only route it has left is being
+so it can never clear the news gates, and the only route it has left is being
 *named as a subject* — which is this desk's job on Monday, not the drafter's at
 11:00Z. The week to 2026-11-30 is the evidence. Marjorie counted **0 of 8 open
 site moments** reaching Instagram or X (burgundy manicure, Cinnamon Latte lips,
@@ -595,11 +595,10 @@ for either — its last run of the week was 10-23, for intake #6258 — so **10-
 shipped nothing on either platform** and the two events it was holding the slot
 for were never covered. The hedge was written when the event run could only
 schedule onto a day where neither platform was taken, so an empty beat was the
-only way it could land at all. Step 5 of `tree-event-draft.md` now **displaces**
-a `heartbeat:` or `mood:` beat on the yield order below, so the event run no
-longer needs a vacancy — and the ≥2-displaceable-beats guarantee exists to give
-it one. Therefore: **a reserve beat always drafts its named fallback**, and an
-event that arrives takes it or displaces a beat like any other. A reserve may
+only way it could land at all. Step 5 of `tree-event-draft.md` now schedules the
+event as an extra post (§1(e2), 2026-12-04), so the event run needs no vacancy.
+Therefore: **a reserve beat always drafts its named fallback**, and an
+event that arrives goes out as an extra post. A reserve may
 never be left empty in anticipation of a run that may not fire; a slot held open
 for news that does not arrive is just a gap with a reason attached.
 
@@ -634,104 +633,17 @@ already said it this way ("a reserve is still the one beat written `news:`-first
 with the planned subject as its fallback rather than the other way round"); the
 two sections now agree. If the moment cannot clear its gates (`timely` ≥4,
 `total` ≥21, the voice judge's floors, `check-drafts`) on its second pass, the
-day takes its planned subject as written — that is the branch, not a preference.
+day takes its planned subject as written — that is the branch, not a preference. (Since 2026-12-04 this order applies to a news reserve only; on any other beat the planned subject stands and the moment goes out as an extra post.)
 
-**Yield order, when news lands off-reserve.** News may take the next
-unfilled beat inside 48h, displacing in exactly this order, nearest first:
+**Same-day news is an extra post (owner decision, 2026-12-04, #7433).** Per platform per UTC day: 1 planned post plus at most 1 news post. When news lands off-reserve, the same-day event run drafts an IG+X pair marked `"extraSlot": "news"` (`lane: "calendar"`, `campaign` `heartbeat:event-news:<slug>-<date>`). It is scheduled at the earliest :00 or :30 UTC that is at least 45 minutes ahead and at least 120 minutes from every other item on either platform. Nothing planned is moved, replaced, re-dated or dropped to make room. `check-drafts.mjs` fails a half-marked pair, a second news extra on one platform and UTC day, and a news extra within 120 minutes of any other item on that platform. If today's news slot is taken the pair goes out tomorrow, while the event is still inside 48h; otherwise the event is declined. A news reserve (below) is a planned slot whose subject is news; it is not an extra and carries no marker.
 
-1. a `heartbeat:` beat — always yields,
-2. a `mood:` beat,
-3. a launch arc's day 0 / +2 / +4 (§1(a)) — **a site-fronted moment only**; the
-   whole arc re-dates one beat later, and an arc that loses a day this way is a
-   deferral recorded in the calendar ledger, never a closed arc,
-4. a thread window's hero (§1(b)) — **a site-fronted moment only**; the hero
-   takes a same-month make-good that does **not** spend §1(b)'s one-per-month
-   engine-failure allowance,
-5. the week's `timeline:` beat (§1(c)) — **a site-fronted moment only, and the
-   last rung of all**, taken only when no `heartbeat:`, `mood:`, launch-arc or
-   thread-hero beat inside 48h can carry the moment. The chapter is not deleted,
-   it slides: it takes another slot-hour day (§2) inside its **own calendar
-   week**, and
-   if no day that week can take it the rung is unavailable and the beat stands.
-
-**Rungs 3 and 4 were added 2026-11-09 (Tree, answering Marjorie's ask
-[#6726](https://github.com/JW-Incorporated/swift2/issues/6726)), and rung 5 on
-2026-11-23 (ask [#7083](https://github.com/JW-Incorporated/swift2/issues/7083) /
-[#7087](https://github.com/JW-Incorporated/swift2/issues/7087), landed with the
-drafting prompts and their test in
-[#7088](https://github.com/JW-Incorporated/swift2/issues/7088)), each superseding
-a "that is the whole list" wording this paragraph used to carry**
-— along with its clause that "a thread window's single beat is never written as
-a news reserve's named fallback", which is withdrawn: any beat may now be the
-fallback behind an arriving moment (see *News-capable by default*, below). The
-reason the old list stopped at mood was arithmetic — §1(b) had just collapsed
-each thread window to one paired beat, so displacing a thread beat meant losing
-the whole window. Rung 4 answers that with the make-good rather than by
-protecting the slot, and the trade is one-sided: **a launch arc's eligibility
-never expires** (§1(a) makes exactly this argument when an arc collides with
-news slack — "the arc waits"), a thread hero can be re-placed anywhere in its
-own month, and **a moment missed by 48h is gone for good.**
-
-**Still never displaced:** another `news:`/`heartbeat:event-news:` pair, and a
-beat that is already posted. §1(c)'s weekly Blank Spaces timeline minimum **is no
-longer on that list** — it is rung 5, displaceable last of all by a confirmed
-site-fronted moment, on the one condition that the chapter slides to another
-slot-hour day (§2) inside its own calendar week. §1(c)'s minimum is a minimum on the
-**series**, not on a particular day: a chapter that lands Saturday instead of
-Thursday still satisfies it, and only a chapter with nowhere to land that week
-would be a deleted week of a permanent series — which is exactly why that case
-leaves the beat standing instead.
-
-**Why rung 5 exists (2026-11-23, ask #7083/#7087, landed in #7088).** The CMA
-performance of 11-18 is the case: the moment was missed on 11-19, the next slot
-was 11-20, 11-20 was a `timeline:` beat the event run was then forbidden to take,
-and the performance finally shipped on 11-21 — three days late, behind two beats
-whose subjects had no deadline at all. The old premise, "displacing it deletes a
-week of a permanent series", holds only when the chapter has nowhere to slide, and
-the cascade below is what makes sliding executable: on 11-20 the chapter could
-have gone to 11-22, where a reserve was about to spend the day on a 2016 deep cut.
-So the timeline beat yields, last of all, to a confirmed site-fronted moment only,
-after every heartbeat, mood, launch and thread beat in the week has — and the
-chapter keeps its week.
-
-**The operative copy is not in this file, and now matches it.**
-`docs/agents/runner-prompts/tree-event-draft.md` step 5 carries rung 5 with the
-same-week slide as its condition, `tree-daily-draft.md` step 4.5 lets the 11:00Z
-run itself give a `timeline:` beat to a confirmed site-fronted moment on the same
-terms rather than leaving it to an event run that may not fire, and
-`scripts/social/tree-drafter-workflows.test.ts` pins all three to the rungs above
-so they can never drift (the #6731 fix, extended). Those files are outside Tree's
-mutation rights, which is why this half of #7083 was filed to Marjorie and landed
-by the ops-fixer rather than by this desk.
-
-**The cascade — where a displaced beat actually goes.** "Slides to the next free
-day" was unexecutable: every day of a Tree calendar carries a beat, so a *free*
-day never exists, and a drafter reading that sentence had no instruction at all.
-Nearest first:
-
-1. **The week's next news-reserve day**, replacing that reserve's named fallback.
-   A reserve is the calendar's deliberate slack — it already ships one of two
-   subjects, so a displaced beat landing there costs a stand-in nobody was
-   promised.
-2. **The week's next rung-1 or rung-2 beat** (`heartbeat:`, `mood:`), which
-   cascades in turn.
-3. **A named make-good in the next calendar**, recorded in the ledger — a thread
-   hero anywhere in its own month (§1(b)). A window-bound hero is dropped only if
-   no beat is left in the month. **A displaced timeline chapter never reaches this
-   rung:** rungs 1-2 must land it on another slot-hour day (§2) inside its own
-   calendar
-   week, and if they cannot, rung 5 is simply unavailable and the chapter keeps
-   its day (pushing it to the following week would skip a week of the series,
-   which is the one thing §1(c) forbids).
-
-The news item records the whole chain in its `why` ("takes 11-20 timeline;
-timeline → 11-22 reserve, displacing the F1-2016 fallback") because the drafting
-run may not edit `social/calendar.md`; the next weekly run reconciles the calendar
-to what actually shipped.
+*Yield order withdrawn 2026-12-04 (owner decision, #7433): news is an extra post.* The five-rung yield order (heartbeat, mood, launch arc day, thread hero, `timeline:` chapter), the cascade that placed a displaced beat, the make-good and slide rules, and PR #7435 are superseded. Why: 15 event runs in 30 days produced 1 post, and the one real displacement ([#6714](https://github.com/JW-Incorporated/swift2/issues/6714)) failed at approval. The operative copy is `docs/agents/runner-prompts/tree-event-draft.md` step 5 and `tree-daily-draft.md` step 4.5, pinned by `scripts/social/tree-drafter-workflows.test.ts`.
 
 **News-capable by default — any day, not a fixed news day (added 2026-11-09,
 Tree, answering ask [#6726](https://github.com/JW-Incorporated/swift2/issues/6726)).**
-Every beat a calendar writes is a landing day: its planned subject is its named
+*Withdrawn 2026-12-04 (owner decision, #7433), except for a news reserve: an
+off-reserve moment is never drafted into a planned beat. It goes out as an extra
+post from the event run; the text below is history.* Every beat a calendar writes is a landing day: its planned subject is its named
 fallback, exactly as a reserve's is, and the 11:00Z run drafts a confirmed
 site-fronted moment from the last 48h **there, that day**, as `news:<event-slug>`,
 instead of the planned subject. Four rules make it work:
@@ -777,10 +689,8 @@ this rule does not depend on it alone.
 `docs/agents/runner-prompts/tree-event-draft.md` step 5 carried its own copy of
 the yield order ending at `mood:` and saying "that is the whole list", so the
 same-day **event** run would not displace an arc day or a hero — a runner prompt
-and not Tree's to edit, which is why it was asked of Marjorie. Step 5 now
-carries all four rungs, the site-fronted condition on rungs 3-4, and this
-section's exclusions verbatim, so the event run and the 11:00Z daily draft reach
-the same outcome.
+and not Tree's to edit, which is why it was asked of Marjorie. Step 5 then
+carried all four rungs. (History: the yield order was withdrawn 2026-12-04, #7433; step 5 now schedules an extra post.)
 
 **Cap — ≤2 ordinary news posts per rolling 7 days** (raised to a ≤3 total
 ceiling for major moments, 2026-10-18 — see the next paragraph). News is the one campaign that can
@@ -810,16 +720,14 @@ have carried 12 events even on a perfect week. So, from this plan on:
   below). The ceiling stays **≤3 news posts per rolling 7 days, of which ≤2 may
   be ordinary**; a third in one week must be major. The anti-aggregator reason
   the ≤2 was written still holds for everything that is not major.
-- **Every calendar leaves somewhere for one to land.** Each rolling 7 days
-  carries **≥2 displaceable beats** — a `heartbeat:` or `mood:` beat — on top
-  of its news reserve. A plan with zero slack is how a full calendar silently
-  turned 12 covered events into one post; one reserve cannot absorb two majors
-  in the same week. October's minimums (≈2 thread heroes + 1 timeline + 1
-  reserve per week) leave three, so this costs no minimum.
-- **Same-day means same day.** The yield order above is unchanged (heartbeat,
-  then mood). If no heartbeat or mood beat is free inside 48h, a major moment
-  takes the nearest one and that beat is **dropped rather than slid**, recorded
-  in the item's `why`. A major moment posted two days late is not news.
+- **~~Every calendar leaves somewhere for one to land.~~ Withdrawn 2026-12-04
+  (owner decision, #7433).** The ≥2-displaceable-beats floor (a `heartbeat:` or
+  `mood:` beat per rolling 7 days, on top of the news reserve) existed to give
+  the event run something to bump. News is now an extra post and bumps nothing,
+  so a calendar no longer owes that slack.
+- **Same-day means same day.** A major moment goes out the day it lands, as an
+  extra post from the event run (§1(e2)), not two days late. A major moment
+  posted two days late is not news.
 - **A floor, not just a ceiling — ≥3 moments a week reach both platforms inside
   48h** (added 2026-10-25, answering Marjorie's ask
   [#6310](https://github.com/JW-Incorporated/swift2/issues/6310); evidence: the
@@ -827,8 +735,8 @@ have carried 12 events even on a perfect week. So, from this plan on:
   the second such week running). The ≤3 ceiling was written as a guard against
   over-posting; the measured failure is the opposite, so the news allowance is
   now meant to be **spent**, not held. Three moments needs three landing days
-  and the calendar already carries them — one news reserve plus the ≥2
-  displaceable beats above. A week that lands fewer than three names each
+  and the calendar already carries them — one news reserve plus the same-day
+  extra post each platform allows. A week that lands fewer than three names each
   moment it missed and the reason, in the plan.
 - **It is measured.** Each weekly plan reports news pairs shipped against major
   site-covered moments and against the floor of three, so a 1-of-15 gap shows
@@ -861,9 +769,9 @@ Therefore:
   11:00Z run drafts news into on its own, with no second workflow in the path,
   and its named fallback means it is never a gap (the rule above).
 - **A reserve day counts toward the ≥2 landing-slack requirement**, and counts
-  ahead of a displaceable beat: swapping a reserve's named subject for an
-  arriving major moment costs nothing and needs no displacement bookkeeping.
-  The ≥2 floor itself is unchanged, and the ≤3-per-rolling-7-days ceiling
+  ahead of any planned beat: swapping a reserve's named subject for an
+  arriving major moment costs nothing. (The ≥2-displaceable-beats floor is
+  withdrawn, 2026-12-04.) The ≤3-per-rolling-7-days ceiling
   (≤2 ordinary) still bounds what actually posts — three reserves raise the
   chances of landing the floor, never the ceiling.
 - **The coverage matcher is not this desk's to fix.** It is filed to Marjorie;
@@ -906,8 +814,9 @@ ops-fixer), so the same-day path is now reachable:
   UTC day where neither platform was already taken, never displacing a
   `heartbeat:` or `mood:` beat — so the yield order and the
   ≥2-displaceable-beats guarantee above were unreachable from inside the only run
-  that drafts off-reserve news. **Step 5 now displaces** on that yield order,
-  re-dates the beat it took (both halves) and records it in `why`.
+  that drafts off-reserve news. Step 5 then displaced on that yield order
+  (history: withdrawn 2026-12-04, see above; step 5 now schedules an extra
+  post and displaces nothing).
 
 **The 10-of-10 claim above was measured against the wrong corpus** and is
 withdrawn: `judgeTitle` only ever sees `intake:` *issue* titles, never the vault
@@ -1056,14 +965,16 @@ a one-day lag that sustains itself indefinitely once it starts. It ran for
 `heartbeat-era-deep-cut-i-dont-wanna-live-forever-zayn-2026-11-29`, scheduled
 `11-29T23:00Z`, posted `11-29T23:06Z`). Two rules close it:
 
-1. **Never two items on one UTC day.** A `news:`/event pair that lands on day D
-   means day D's planned beat is **displaced** through §1(e2)'s cascade — it is
-   never left sitting in the queue behind the news item. The chain above was
-   seeded exactly that way: `event-cma-2026-performance-2026-11-21` posted at
-   `11-21T15:12Z` and 11-21's planned `23:00Z` thread beat stayed where it was,
-   so one of the two had to cross midnight.
+1. **Never two planned items on one UTC day; exactly one news extra is allowed
+   (amended 2026-12-04, owner decision, #7433).** Per platform per UTC day: one
+   planned post plus at most one news extra (`"extraSlot": "news"`, §1(e2)), at
+   least 120 minutes apart, which `check-drafts.mjs` enforces. The chain above
+   was seeded by a news pair posting at `11-21T15:12Z` with 11-21's planned
+   `23:00Z` thread beat left in the queue, so one of the two had to cross
+   midnight; that was the cost of having no separate news budget, and the extra
+   slot removes it. An unmarked second item on a day is still a cap violation.
 2. **A day that already has a post does not get drafted.** If `social/posted/`
-   shows an item shipped today on a platform (because yesterday's beat spilled),
+   shows a planned item shipped today on a platform (because yesterday's beat spilled; a news extra does not count),
    **today's beat is not drafted** — the spilled item is today's post. The beat
    is recorded as covered-by-spill in the run's PR body and reconciled by the
    next weekly run. One beat is lost once, instead of every beat running a day
@@ -1099,17 +1010,16 @@ day.
 
 **At least one day of every calendar week is a news reserve** (§1(e2), added
 2026-10-01): its beat is written `news:` with a named fallback subject on the
-same line. **Since 2026-11-09 it is no longer the only slot the previous day's
-run leaves alone** — §1(e2)'s *News-capable by default* makes every beat a
-landing day for a site-fronted moment, so the only beats a previous day's run
-may draft ahead are the **≥2 draft-ahead days a week** the calendar marks as
-such. A reserve is still the one beat written `news:`-first, with the planned
+same line. **A reserve is the only beat that is a landing day for news (since
+2026-12-04; §1(e2)'s *News-capable by default* is withdrawn): a planned beat
+is not one, and an off-reserve moment goes out as an extra post.** A reserve is still the one beat written `news:`-first, with the planned
 subject as its fallback rather than the other way round. A
 calendar that assigns all seven days to planned campaigns is now a planning
 bug, not a full plan — it is what made 27 events in two weeks un-postable. One
 reserve is the floor on *slots*, not on posts: §1(e2)'s throughput floor is **≥3
 moments reaching both platforms inside 48h each week**, carried by the reserve
-plus the ≥2 displaceable beats, and a plan is read against that number.
+and by same-day extra posts (§1(e2); the ≥2-displaceable-beats floor is
+withdrawn, 2026-12-04), and a plan is read against that number.
 
 ### No dark day — the week's standby subject
 

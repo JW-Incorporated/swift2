@@ -202,6 +202,32 @@ describe('buildDraftInputs', () => {
     expect(inputs.photos.heldInOpenPrs).toEqual(['a-red-1']);
   });
 
+  // #7433: a news extra is moved out of `filled`, never dropped — the planned
+  // beat still needs a draft, and the event drafter can see the news slot is taken.
+  const newsItem = (platform: string, campaign: string) => ({ ...item(platform, 'a-red-1', campaign), extraSlot: 'news' });
+
+  it('lists a news pair in newsExtras beside a planned pair in filled, with needsDraft false', () => {
+    const openDrafts = [
+      entry('PR #1 a', item('instagram', 'a-red-1', 'c1')),
+      entry('PR #1 b', item('x', 'a-red-1', 'c1')),
+      entry('PR #2 a', newsItem('instagram', 'heartbeat:event-news:n1')),
+      entry('PR #2 b', newsItem('x', 'heartbeat:event-news:n1')),
+    ];
+    const day = buildDraftInputs({ ...base, openDrafts }).beats[0];
+    expect(day.filled).toEqual([{ campaign: 'c1', platforms: ['instagram', 'x'], where: 'PR #1 a' }]);
+    expect(day.newsExtras).toEqual([{ campaign: 'heartbeat:event-news:n1', platforms: ['instagram', 'x'], where: 'PR #2 a' }]);
+    expect(day.needsDraft).toBe(false);
+  });
+
+  it('a day with only a news pair has empty filled and still needsDraft; an empty day has newsExtras []', () => {
+    const queue = [entry('q1', newsItem('instagram', 'heartbeat:event-news:n1')), entry('q2', newsItem('x', 'heartbeat:event-news:n1'))];
+    const inputs = buildDraftInputs({ ...base, queue });
+    expect(inputs.beats[0].filled).toEqual([]);
+    expect(inputs.beats[0].newsExtras).toHaveLength(1);
+    expect(inputs.beats[0].needsDraft).toBe(true);
+    expect(inputs.beats[1].newsExtras).toEqual([]);
+  });
+
   it('reserves a spare photo for an event draft, distinct from every beat', () => {
     const inputs = buildDraftInputs(base);
     const beatIds = inputs.beats.map((b: { photo: { photoId: string } | null }) => b.photo?.photoId);

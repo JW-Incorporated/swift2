@@ -7,6 +7,34 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
+
+**Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.
+
+**Why.** The one past attempt to move an approved post failed (#6714), and replace-and-move needed four fragile changes across drafter, checker, stamper and poster. An extra slot is one counter plus a marker.
+
+**Worst case.** 2 posts per platform per day (4 across X and Instagram).
+
+**Unchanged.** `breaking: true` stays off and keeps its own allowance on the planned budget. PR 1 is inert until the drafter prompts write the marker.
+
+**Prompts (PR 2).** `tree-event-draft.md` step 5 and `tree-daily-draft.md` step 4.5 carry the rule: the event run writes `extraSlot: "news"` on both halves, schedules at the earliest :00 or :30 UTC at least 45 minutes ahead and 120 minutes from every other item, and never edits, re-dates or deletes an existing queue file.
+
+**Superseded.** `docs/marketing/social-strategy.md` §1(e2)'s five-rung yield order, its cascade, the ≥2-displaceable-beats planning floor and PR #7435 are withdrawn.
+
+**Reversal.** Revert both PRs; no queue item carries the marker before PR 2.
+
+---
+
+## 2026-12-03 — Six mainstream magazines count as established outlets (#7361)
+
+**Decision (owner, option B, reversible).** Entertainment Weekly (`ew.com`), Vulture (`vulture.com`), The Cut (`thecut.com`), Newsweek (`newsweek.com`), Allure (`allure.com`) and Glamour (`glamour.com`) are added to `OUTLET_TIER_MAP` with tier `established`, so a story from one of them counts toward the news worker's established-source checks.
+
+**Unchanged.** The gossip and shopping outlets stay out and stay pinned by the test (`yahoo.com`, `eonline.com`, `instyle.com`, `pagesix.com`, `cosmopolitan.com`, `tmz.com`, `dailymail.co.uk`). The two-source floor is unchanged.
+
+**Reversal.** Revert the PR.
+
+---
+
 ## 2026-12-02 — Link-out film cards show the official trailer's thumbnail as a still (#7378)
 
 **Decision (Claude, reversible).** A video record gains an optional `posterVideoId`: the YouTube id of the work's official trailer or promo. On a link-out card (no embed, a verified `watchUrl`/`platform`) `VideoMomentCard` renders that video's thumbnail above the "Watch on …" link, with no play glyph, linking to the same `watchUrl`. Set on the four film cards that showed no picture (Eras Tour film, Miss Americana, Speak Now World Tour – Live, Journey to Fearless). The media gate counts a well-formed `posterVideoId` as media, and their four legacy exemptions are deleted. `SCHEMA_FINGERPRINT` is bumped because the content schema gained the field.

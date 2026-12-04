@@ -4627,6 +4627,18 @@
       "sha256": "68a075b4b49c2995cba148f245d44a253573cf142fc9d766a92a459bf4c6b868",
       "reason": "Street/building scene with letters; no prominent person",
       "date": "2026-12-02"
+    },
+    {
+      "id": "press-e4f8c9b10176",
+      "sha256": "41ffe5591b0c632f8b13c1b30f740a263c7775f07a30258346e657e5fcf2f52c",
+      "reason": "Two-panel collage with sponsor wall logos (Lilly, Delta, THR backdrop)",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "press-5d299f9746c5",
+      "sha256": "5c454c8a878a1d8e2a1ab862a23131dde287797c10b2da07c1fcd04df0448e45",
+      "reason": "Man in football jersey; caption's Taylor Swift focus not shown",
+      "date": "2026-12-04"
     }
   ]
 }

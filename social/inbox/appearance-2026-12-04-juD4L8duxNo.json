@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "appearance-2026-12-04-juD4L8duxNo",
+  "source": "appearance-discovery",
+  "lane": "appearance",
+  "createdAt": "2026-12-04T10:48:03.508Z",
+  "deadline": "2026-12-06T10:48:03.508Z",
+  "status": "open",
+  "facts": {
+    "channelName": "TODAY",
+    "videoTitle": "Taylor Swift Talks Future of Touring After ‘Eras’ Concert Success",
+    "publishedAt": "2026-12-03T21:00:39+00:00",
+    "videoId": "juD4L8duxNo",
+    "url": "https://www.youtube.com/watch?v=juD4L8duxNo"
+  },
+  "media": [],
+  "links": {
+    "pr": null,
+    "issue": 7443
+  }
+}
