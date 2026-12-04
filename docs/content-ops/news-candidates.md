@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Addresses Pregnancy Rumors
+
+- first seen: 2026-12-04 16:52 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has responded to rumors regarding her pregnancy, sharing her thoughts on the speculation. The response has generated discussions among fans and media.
+- sources:
+  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235098501/is-taylor-swift-pregnant/
+
+## Taylor Swift Pregnancy Speculation Grows Following Chiefs Game Observations
+
+- first seen: 2026-12-04 16:52 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: After recent observations made by fans during the Chiefs game, rumors about Taylor Swift's possible pregnancy have intensified. Various clues noted by attendees have fueled this speculation widely.
+- sources:
+  - [unverified] AOL.com — https://www.aol.com/articles/taylor-swift-pregnancy-rumors-overdrive-100026000.html
+
 ## Speculation Surrounds Taylor Swift's Potential Pregnancy
 
 - first seen: 2026-12-04 15:56 UTC | category: relationship | importance: 6
@@ -216,12 +232,13 @@ Stories: 120
 ## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 11
+- verification_status: corroborated | source_count: 12
 - summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-chiefs-away-game-mgk-dakota-johnson-1236395259/
   - [unverified] E! News — https://www.eonline.com/news/1438595/taylor-swift-dakota-johnson-mgk-support-travis-kelce-at-chiefs-nfl-game
   - [established] Entertainment Weekly — https://ew.com/machine-gun-kelly-dakota-johnson-join-taylor-swift-kansas-city-chiefs-game-12334224
+  - [unverified] HELLO! — https://www.hellomagazine.com/celebrities/939090/dakota-johnson-goes-official-boyfriend-machine-gun-kelly/
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-travis-kelce-road-game-chiefs-rams-12337002
   - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-in-attendance-as-husband-travis-kelces-chiefs-face-rams-in-la/
   - [unverified] Page Six — https://pagesix.com/2026/12/03/entertainment/taylor-swift-beams-as-she-and-a-list-pal-dakota-johnson-cheer-on-travis-kelce-at-chiefs-vs-rams-game/
@@ -1000,19 +1017,3 @@ Stories: 120
 - summary: A rapper has taken over the top position from Taylor Swift as the most streamed artist on Spotify in the UK. This change highlights the evolving landscape of music streaming trends.
 - sources:
   - [unverified] The Independent — https://www.independent.co.uk/bulletin/culture/spotify-uk-most-streamed-artist-b3095461.html
-
-## Taylor Swift and Julia Roberts Discuss Fame and Creative Freedom
-
-- first seen: 2026-12-02 14:36 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: In a recent conversation, Taylor Swift shares her thoughts on managing fame, fighting for artistic control, and pursuing happiness, alongside actress Julia Roberts. The two explore personal insights about navigating their careers.
-- sources:
-  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-features/taylor-swift-interview-julia-roberts-1236766228/
-
-## Taylor Swift Shares Uncertainty About Future Tour Plans
-
-- first seen: 2026-12-02 14:36 UTC | category: tour | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In a recent statement, Taylor Swift expressed that she currently has no ideas regarding her next tour. This comment raises questions about her upcoming performances.
-- sources:
-  - [unverified] Consequence of Sound — https://consequence.net/2026/12/taylor-swift-next-tour-no-idea/
