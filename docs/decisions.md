@@ -7,6 +7,16 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-03 — Six mainstream magazines count as established outlets (#7361)
+
+**Decision (owner, option B, reversible).** Entertainment Weekly (`ew.com`), Vulture (`vulture.com`), The Cut (`thecut.com`), Newsweek (`newsweek.com`), Allure (`allure.com`) and Glamour (`glamour.com`) are added to `OUTLET_TIER_MAP` with tier `established`, so a story from one of them counts toward the news worker's established-source checks.
+
+**Unchanged.** The gossip and shopping outlets stay out and stay pinned by the test (`yahoo.com`, `eonline.com`, `instyle.com`, `pagesix.com`, `cosmopolitan.com`, `tmz.com`, `dailymail.co.uk`). The two-source floor is unchanged.
+
+**Reversal.** Revert the PR.
+
+---
+
 ## 2026-12-02 — Link-out film cards show the official trailer's thumbnail as a still (#7378)
 
 **Decision (Claude, reversible).** A video record gains an optional `posterVideoId`: the YouTube id of the work's official trailer or promo. On a link-out card (no embed, a verified `watchUrl`/`platform`) `VideoMomentCard` renders that video's thumbnail above the "Watch on …" link, with no play glyph, linking to the same `watchUrl`. Set on the four film cards that showed no picture (Eras Tour film, Miss Americana, Speak Now World Tour – Live, Journey to Fearless). The media gate counts a well-formed `posterVideoId` as media, and their four legacy exemptions are deleted. `SCHEMA_FINGERPRINT` is bumped because the content schema gained the field.

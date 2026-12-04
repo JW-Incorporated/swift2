@@ -78,11 +78,11 @@ describe('lookupOutletTier / OUTLET_TIER_MAP', () => {
     expect(lookupOutletTier('constructor.com')).toBeUndefined();
   });
 
-  it('lists the clear-case outlets as established, and ew.com and yahoo stay unlisted', () => {
+  it('lists the clear-case outlets as established, and yahoo stays unlisted', () => {
     for (const domain of ['foxnews.com', 'independent.co.uk', 'the-independent.com', 'irishtimes.com', 'latimes.com', 'wsj.com', 'barrons.com', 'telegraph.co.uk', 'cbc.ca', 'scmp.com', 'upi.com', 'axios.com', 'thewrap.com', 'musicweek.com', 'musicrow.com']) {
       expect(lookupOutletTier(domain)?.tier).toBe('established');
     }
-    for (const domain of ['ew.com', 'vulture.com', 'yahoo.com', 'sports.yahoo.com']) {
+    for (const domain of ['yahoo.com', 'sports.yahoo.com']) {
       expect(lookupOutletTier(domain)).toBeUndefined();
     }
   });
@@ -183,6 +183,13 @@ describe('reputable-source allowlist (official/established domains + names)', ()
     for (const domain of ['yahoo.com', 'eonline.com', 'instyle.com', 'pagesix.com', 'cosmopolitan.com', 'tmz.com', 'dailymail.co.uk']) {
       expect(lookupOutletTier(domain)).toBeUndefined();
       expect(ESTABLISHED_DOMAINS.has(domain)).toBe(false);
+    }
+  });
+
+  it('adds the six mainstream magazines (#7361)', () => {
+    for (const domain of ['ew.com', 'vulture.com', 'thecut.com', 'newsweek.com', 'allure.com', 'glamour.com']) {
+      expect(lookupOutletTier(domain)?.tier).toBe('established');
+      expect(ESTABLISHED_DOMAINS.has(domain)).toBe(true);
     }
   });
 });

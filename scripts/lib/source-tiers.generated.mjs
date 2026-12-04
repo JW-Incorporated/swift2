@@ -58,7 +58,13 @@ export const ESTABLISHED_DOMAINS = new Set([
   "axios.com",
   "thewrap.com",
   "musicweek.com",
-  "musicrow.com"
+  "musicrow.com",
+  "ew.com",
+  "vulture.com",
+  "thecut.com",
+  "newsweek.com",
+  "allure.com",
+  "glamour.com"
 ]);
 
 export const ESTABLISHED_SOURCE_NAMES = [
@@ -309,6 +315,30 @@ export const OUTLET_TIER_MAP = {
   },
   "musicrow.com": {
     "name": "MusicRow",
+    "tier": "established"
+  },
+  "ew.com": {
+    "name": "Entertainment Weekly",
+    "tier": "established"
+  },
+  "vulture.com": {
+    "name": "Vulture",
+    "tier": "established"
+  },
+  "thecut.com": {
+    "name": "The Cut",
+    "tier": "established"
+  },
+  "newsweek.com": {
+    "name": "Newsweek",
+    "tier": "established"
+  },
+  "allure.com": {
+    "name": "Allure",
+    "tier": "established"
+  },
+  "glamour.com": {
+    "name": "Glamour",
     "tier": "established"
   }
 };
