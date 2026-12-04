@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Attends Chiefs-Rams Game in Private Box
+
+- first seen: 2026-12-04 03:51 UTC | category: sighting | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was spotted in a private box at the Chiefs-Rams game, marking a rare appearance at a road game. The event garnered attention as fans noted her attendance at the NFL matchup.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/story/sports/nfl/chiefs/2026/12/03/taylor-swift-box-guests-chiefs-rams-dakota-johnson-mgk/93078765007/
+
 ## Taylor Swift Does Not Attend Chiefs Away Game Amid Arrival Rumors
 
 - first seen: 2026-12-04 02:56 UTC | category: sighting | importance: 5
@@ -34,14 +42,6 @@ Stories: 120
 - summary: Taylor Swift reportedly did not attend the Kansas City Chiefs away game, despite rumors suggesting the stadium was getting ready for her presence.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74605114/is-taylor-swift-at-chiefs-game-sofi-stadium/
-
-## Taylor Swift Attends Chiefs Game in Los Angeles
-
-- first seen: 2026-12-04 02:56 UTC | category: sighting | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift unexpectedly appeared at a Chiefs game in Los Angeles, following her acceptance of the Sherry Lansing Leadership Award at The Hollywood Reporter's Women in Entertainment gala the previous day.
-- sources:
-  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/news/general-news/taylor-swift-surprise-cameo-chiefs-game-los-angeles-1236769296/
 
 ## Taylor Swift and Mindy Kaling Discuss Success at Women in Entertainment Gala
 
@@ -59,6 +59,14 @@ Stories: 120
 - sources:
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318385914.html
 
+## Taylor Swift Attends Chiefs Game in Los Angeles
+
+- first seen: 2026-12-04 02:56 UTC | category: sighting | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift unexpectedly appeared at a Chiefs game in Los Angeles, following her acceptance of the Sherry Lansing Leadership Award at The Hollywood Reporter's Women in Entertainment gala the previous day.
+- sources:
+  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/news/general-news/taylor-swift-surprise-cameo-chiefs-game-los-angeles-1236769296/
+
 ## Taylor Swift Expected at Rams-Chiefs Game at SoFi Stadium
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 5
@@ -70,11 +78,13 @@ Stories: 120
 ## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 5
 - summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
 - sources:
   - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-in-attendance-as-husband-travis-kelces-chiefs-face-rams-in-la/
   - [unverified] Page Six — https://pagesix.com/2026/12/03/entertainment/taylor-swift-beams-as-she-and-a-list-pal-dakota-johnson-cheer-on-travis-kelce-at-chiefs-vs-rams-game/
+  - [established] People — https://people.com/taylor-swift-makes-rare-appearance-at-travis-kelce-chiefs-away-game-alongside-dakota-johnson-and-mgk-12275671
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-front-row-seat-023323793.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-vs-rams-000001138.html
 
 ## Taylor Swift Shows Off ‘Daisy Bloom’ Manicure Detail
@@ -1005,11 +1015,3 @@ Stories: 120
 - summary: The Orlando Science Center announces the return of cosmic concerts showcasing music from Taylor Swift and Grateful Dead. This event promises a unique blend of music and astronomical visuals for attendees.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/festivals/articles/orlando-science-center-returns-cosmic-232946498.html
-
-## Paul Stanley Calls Taylor Swift 'An Icon'
-
-- first seen: 2026-12-01 23:44 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: KISS member Paul Stanley praises Taylor Swift, referring to her as 'an icon' and acknowledging her status as 'such a phenomenon'.
-- sources:
-  - [unverified] BLABBERMOUTH.NET — https://blabbermouth.net/news/paul-stanley-calls-taylor-swift-an-icon-she-is-such-a-phenomenon
