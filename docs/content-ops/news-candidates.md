@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Discusses Navigating Recent Controversy in Out Magazine
+
+- first seen: 2026-12-04 21:51 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview with Out Magazine, Taylor Swift addresses the challenges she faces dealing with sexist issues following a controversial article by a gay editor. Her insights highlight the complexities of media portrayal and personal experiences.
+- sources:
+  - [unverified] Out Magazine — https://www.out.com/celebs/taylor-swift-vanity-fair
+
+## Taylor Swift Spotted in Vintage Sweater from Kansas City Shop
+
+- first seen: 2026-12-04 21:51 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen wearing a vintage sweater sourced from a small shop in Kansas City, highlighting the importance of preparation over luck.
+- sources:
+  - [unverified] Inc.com — https://www.inc.com/michael-tasner/taylor-swift-vintage-chiefs-sweater-westside-storey-small-business-preparation/91447268
+
+## Taylor Swift Discusses New Music and Creative Freedom
+
+- first seen: 2026-12-04 21:51 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, Taylor Swift opened up about her upcoming music and the creative freedom she experiences in her work. She shared insights into her artistic process and what fans can expect from her next project.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swift-gets-real-music-203600895.html
+
 ## Taylor Swift Reflects on Changes Since Dating Travis Kelce
 
 - first seen: 2026-12-04 20:51 UTC | category: relationship | importance: 6
@@ -987,27 +1011,3 @@ Stories: 120
 - summary: According to a report, Taylor Swift has decided not to pursue making her movie in the near future. This news comes amidst her busy schedule and other commitments.
 - sources:
   - [unverified] Vulture — https://www.vulture.com/article/taylor-swift-movie-scripts-update.html
-
-## Key Insights from Taylor Swift's Hollywood Reporter Interview
-
-- first seen: 2026-12-02 16:36 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift discusses various topics in her Hollywood Reporter interview, including her involvement with movie scripts, the possibility of wedding pictures, and upcoming tour plans. The interview provides a glimpse into her current projects and future aspirations.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74587853/taylor-swift-hollywood-reporter-interview-biggest-revelations/
-
-## Taylor Swift Discusses AI Challenges in Recent Interview
-
-- first seen: 2026-12-02 16:36 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: In an interview with Julia Roberts, Taylor Swift emphasized the need for protections against AI in the music industry, highlighting the importance of safeguarding her albums and personal images.
-- sources:
-  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-on-ai-wedding-dress-criticism-1235667933/
-
-## Taylor Swift Discusses Her Views on AI
-
-- first seen: 2026-12-02 16:36 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In a recent article, Taylor Swift shares her perspective on artificial intelligence, describing it as 'weird.' This highlights her engagement with current technological trends.
-- sources:
-  - [unverified] The Cut — https://www.thecut.com/article/taylor-swift-thinks-ai-is-weird.html
