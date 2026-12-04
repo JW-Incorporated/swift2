@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Pregnancy Rumors Rise Post Red Carpet Appearance
+
+- first seen: 2026-12-04 14:00 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Rumors surrounding Taylor Swift's potential pregnancy have surged following her recent appearance on the red carpet. This speculation has gained significant attention online.
+- sources:
+  - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234975260/taylor-swift-pregnancy-rumors/
+
 ## Taylor Swift Appears at Chiefs-Rams Game, Fuels Pregnancy Speculation
 
 - first seen: 2026-12-04 13:46 UTC | category: relationship | importance: 5
@@ -142,9 +150,10 @@ Stories: 120
 ## Taylor Swift Attends Chiefs-Rams Game in Private Box
 
 - first seen: 2026-12-04 03:51 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift was spotted in a private box at the Chiefs-Rams game, marking a rare appearance at a road game. The event garnered attention as fans noted her attendance at the NFL matchup.
 - sources:
+  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16344189/taylor-swift-sparks-pregnancy-speculation-fans.html
   - [unverified] HELLO! — https://www.hellomagazine.com/us/939049/taylor-swift-rule-breaking-appearance-chiefs-game-fans-talking/
   - [established] USA Today — https://www.usatoday.com/story/sports/nfl/chiefs/2026/12/03/taylor-swift-box-guests-chiefs-rams-dakota-johnson-mgk/93078765007/
 
@@ -191,9 +200,10 @@ Stories: 120
 ## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 9
+- verification_status: corroborated | source_count: 10
 - summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
 - sources:
+  - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-chiefs-away-game-mgk-dakota-johnson-1236395259/
   - [unverified] E! News — https://www.eonline.com/news/1438595/taylor-swift-dakota-johnson-mgk-support-travis-kelce-at-chiefs-nfl-game
   - [established] Entertainment Weekly — https://ew.com/machine-gun-kelly-dakota-johnson-join-taylor-swift-kansas-city-chiefs-game-12334224
   - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-in-attendance-as-husband-travis-kelces-chiefs-face-rams-in-la/
@@ -1006,11 +1016,3 @@ Stories: 120
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74587743/taylor-swift-responds-wedding-photos/
   - [established] People — https://people.com/taylor-swift-calls-out-double-standards-of-fans-demanding-to-see-her-wedding-dress-12294341
-
-## Taylor Swift Faces Over 120,000 Euros in Taxes for NYC Homes
-
-- first seen: 2026-12-02 13:36 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift will need to pay more than 120,000 euros in taxes for her luxury properties in New York, which she does not currently reside in. The details were reported by El Mundo America.
-- sources:
-  - [unverified] El Mundo America — https://www.mundoamerica.com/celebrity/2026/12/02/6b101421e9cf4a4f1d8b4580.html
