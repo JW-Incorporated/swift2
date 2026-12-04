@@ -24,6 +24,16 @@ on:
         required: true
         type: string
 
+# One event run at a time, whole workflow (#7433). `prepare` reads the open
+# draft PRs to tell the drafter which day's news slot is taken, so a second
+# run must not start `prepare` until the first has opened its PR. On
+# 2026-12-04 two runs started 4 seconds apart, both took the same slot, and
+# the second draft (#7457) could never be approved. The dispatcher starts at
+# most two runs a day, which fits one running plus one pending.
+concurrency:
+  group: routine-tree-event-draft
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
