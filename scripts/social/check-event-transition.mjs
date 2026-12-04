@@ -56,13 +56,28 @@ export async function writeState(status, file = STATE_FILE) {
  * tests pass a fake `runEventStatus` rather than actually spawning tsx. */
 export function runEventStatusCli() {
   const scriptPath = path.join(ROOT, 'scripts', 'social', 'event-status.mjs');
-  const out = execFileSync(
-    process.execPath,
-    [path.join(ROOT, 'node_modules', 'tsx', 'dist', 'cli.mjs'), scriptPath],
-    { encoding: 'utf-8' },
-  );
+  let out;
+  try {
+    out = execFileSync(
+      process.execPath,
+      [path.join(ROOT, 'node_modules', 'tsx', 'dist', 'cli.mjs'), scriptPath],
+      { encoding: 'utf-8' },
+    );
+  } catch (err) {
+    throw new Error(sensorFailureReason(err), { cause: err });
+  }
   const lastLine = out.trim().split('\n').filter(Boolean).pop();
   return JSON.parse(lastLine);
+}
+
+/** Why the sensor exited non-zero: its own `[event-status] error:` stderr line
+ * (e.g. "event sensor could not read: ...") when it printed one, else the spawn
+ * error's first line. Callers put this in a warning, so it must name the cause,
+ * not the command line. */
+export function sensorFailureReason(err) {
+  const own = String(err?.stderr ?? '').split('\n').find((line) => line.startsWith('[event-status] error:'));
+  if (own) return own.replace(/^\[event-status\] error:\s*(?:Error:\s*)?/, '').trim();
+  return String(err?.message ?? err).split('\n')[0];
 }
 
 /** Pure decision: given the previous and current status, does this tick
