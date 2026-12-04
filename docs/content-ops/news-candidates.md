@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Seen Dancing with Matthew Stafford’s Daughters at Game
+
+- first seen: 2026-12-04 08:46 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: During the Chiefs-Rams game, Taylor Swift was spotted dancing with the daughters of Matthew Stafford. This marks a rare appearance for Swift at one of Travis Kelce's away games, where she was also joined by Dakota Johnson and Machine Gun Kelly.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-dances-matthew-stafford-071150458.html
+
+## Taylor Swift Discusses Using Her Leverage to Support Fellow Artists
+
+- first seen: 2026-12-04 08:46 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: In a recent article, Taylor Swift shares instances where she has utilized her influence to aid other musicians in their careers. She highlights the importance of supporting fellow artists in the industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-gives-examples-times-162726525.html
+
 ## Taylor Swift Sparks Pregnancy Speculation at Chiefs Game
 
 - first seen: 2026-12-04 06:51 UTC | category: relationship | importance: 5
@@ -1001,19 +1017,3 @@ Stories: 120
 - summary: Taylor Swift is planning a large-scale world tour set for 2028. This news follows her recognition as the No. 1 artist of the year for the fifth time.
 - sources:
   - [unverified] The Sun — https://www.thesun.co.uk/tvandshowbiz/41224393/taylor-swift-plans-world-tour/
-
-## Taylor Swift Fans Criticized for Threatening Messages to NFL Rival
-
-- first seen: 2026-12-02 07:36 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift fans have received backlash for sending threatening messages to NFL player Travis Kelce's rival. This controversy highlights the intersection of celebrity culture and sports.
-- sources:
-  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swift-fans-face-backlash-over-threatening-messages-to-travis-kelce-s-nfl-rival-12404505
-
-## Quiz on Taylor Swift's 1989 Album Features Rosalía's Favorite Song
-
-- first seen: 2026-12-02 06:36 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An Irish Times music quiz prompts readers to identify Rosalía's favorite song from Taylor Swift's 2014 album, 1989.
-- sources:
-  - [unverified] The Irish Times — https://www.irishtimes.com/culture/music/2026/12/02/the-music-quiz-which-taylor-swift-song-from-her-2014-album-1989-is-rosalias-favourite/
