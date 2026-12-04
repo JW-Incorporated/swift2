@@ -4627,6 +4627,12 @@
       "sha256": "68a075b4b49c2995cba148f245d44a253573cf142fc9d766a92a459bf4c6b868",
       "reason": "Street/building scene with letters; no prominent person",
       "date": "2026-12-02"
+    },
+    {
+      "id": "press-e4f8c9b10176",
+      "sha256": "41ffe5591b0c632f8b13c1b30f740a263c7775f07a30258346e657e5fcf2f52c",
+      "reason": "Two-panel collage with sponsor wall logos (Lilly, Delta, THR backdrop)",
+      "date": "2026-12-03"
     }
   ]
 }
