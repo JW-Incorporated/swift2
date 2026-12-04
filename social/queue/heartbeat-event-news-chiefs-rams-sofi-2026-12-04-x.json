@@ -1,0 +1,36 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0636_edited_(33003041702).jpg",
+  "altText": [
+    "Taylor Swift mid-dance with one arm raised overhead, in a black sequined fringed romper, her face shown close up on the screen behind her at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-04T23:00:00Z",
+  "campaign": "heartbeat:event-news:chiefs-rams-sofi-road-game-2026-12-04",
+  "extraSlot": "news",
+  "photoId": "wikimedia-56883626",
+  "media": [
+    "/social/library/photos/wikimedia-56883626.jpg"
+  ],
+  "body": "a Taylor sighting at SoFi Stadium 🏈 she cheered on the Chiefs past the Rams up in a box with Dakota Johnson, MGK and Alana Haim. away games are SO rare for her and i'm giddy https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=heartbeat\n\nphoto: makaiyla willis (CC BY 2.0)",
+  "why": "Same-day event news, intake #7452: Taylor at the Chiefs-Rams Thursday Night Football game at SoFi Stadium, Dec 3 2026, in a suite with Dakota Johnson, MGK and Alana Haim. Sources read: Billboard (\"Taylor Swift Hit the Road and Took in a Chiefs Away Game With MGK and Dakota Johnson\"), Yahoo Sports (\"Who's in Taylor Swift's box at Chiefs-Rams? Superstar makes rare road game appearance\"), Yahoo Entertainment. Final score and the first-road-game-since claim left out (sources disagree / unconfirmed); halftime clip with the Stafford children left out (minors, privacy-redlines #5); pregnancy speculation excluded. HAIM opened Eras Tour dates in 2023. Not site-fronted; posts as a news extra (extraSlot news, #7433) at 23:00Z, 7h after the 16:00Z timeline beat, nothing displaced. Photo is a 2017 concert shot, never claimed to be from the game.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 19,
+    "rationale": "Leads with the joy of Taylor taking a rare Chiefs road trip, then the checkable detail: SoFi Stadium, Dec 3, a suite with Dakota Johnson, MGK and Alana Haim. The photo is a credited 2017 concert shot of her, loosely tied to the story.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
