@@ -620,7 +620,8 @@ export const NEWS_EXTRA_MIN_GAP_MS = 120 * 60 * 1000; // 120 minutes
  *   (a) both halves of a campaign carry the marker, or neither does;
  *   (b) at most one news extra per platform per UTC day (`scheduledAt`),
  *       counting the queue (main plus this PR's files) and social/posted/;
- *   (c) a news extra sits at least 120 minutes from any other queued item on
+ *   (c) a news extra sits at least 120 minutes from any other queued item (and,
+ *       for a news extra, any social/posted/ record by `postedAt`) on
  *       the same platform — symmetric, so it fires on the other item too.
  */
 export function checkNewsExtra(file, item, allQueueItems, allPostedItems = []) {
@@ -665,6 +666,18 @@ export function checkNewsExtra(file, item, allQueueItems, allPostedItems = []) {
       (isNews || isNewsExtra(o.data)) &&
       Math.abs(new Date(o.data.scheduledAt).getTime() - at) < NEWS_EXTRA_MIN_GAP_MS,
   );
+  const tooCloseToPosted = isNews
+    ? allPostedItems.find((o) => {
+        const postedAt = new Date(o.data?.postedAt).getTime();
+        return o.data?.platform === item.platform && Number.isFinite(postedAt) && Math.abs(postedAt - at) < NEWS_EXTRA_MIN_GAP_MS;
+      })
+    : undefined;
+  if (tooCloseToPosted) {
+    findings.push(
+      `news extra: ${file} is scheduled less than 120 minutes from ${tooCloseToPosted.file}, already posted on ${item.platform} ` +
+        `at ${tooCloseToPosted.data.postedAt}. Keep a news extra at least 120 minutes away from every other ${item.platform} post.`,
+    );
+  }
   if (tooClose) {
     findings.push(
       `news extra: ${isNews ? file : tooClose.file} is a news extra and ${isNews ? tooClose.file : file} is scheduled less than 120 minutes ` +

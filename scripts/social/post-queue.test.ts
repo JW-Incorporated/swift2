@@ -775,6 +775,30 @@ describe('post-queue: a due campaign pair both post within the same run', () => 
     expect(await readdir(path.join(root, 'social', 'queue'))).toEqual([]);
   });
 
+  it('an earlier UNAPPROVED pair is reported unapproved and does not use up the run: the later approved pair posts', async () => {
+    const spy = vi.fn(async (url, init) => {
+      if (String(url).includes('api.twitter.com')) {
+        return toFetchResponse({ ok: true, status: 200, body: { data: { id: `x-${Math.random()}` } } });
+      }
+      if (init?.method === 'HEAD') return toFetchResponse({ ok: true, status: 200, body: {} });
+      if (String(url).includes('/media_publish')) return toFetchResponse({ ok: true, status: 200, body: { id: `ig-${Math.random()}` } });
+      if (init?.method === 'POST') return toFetchResponse({ ok: true, status: 200, body: { id: `container-${Math.random()}` } });
+      return toFetchResponse({ ok: true, status: 200, body: { status_code: 'FINISHED' } });
+    });
+    vi.stubGlobal('fetch', spy);
+    const t = (offsetMs: number) => new Date(Date.now() - 120_000 + offsetMs).toISOString();
+    await seedQueueItem('first-x.json', xItem({ campaign: 'launch:first', body: 'first tweet', media: undefined, scheduledAt: t(0), approval: null }));
+    await seedQueueItem('first-ig.json', igItem({ campaign: 'launch:first', body: 'first caption', scheduledAt: t(1000), approval: null }));
+    await seedQueueItem('second-x.json', xItem({ campaign: 'launch:second', body: 'second tweet', media: undefined, scheduledAt: t(5000) }));
+    await seedQueueItem('second-ig.json', igItem({ campaign: 'launch:second', body: 'second caption', scheduledAt: t(6000) }));
+
+    const outcomes = await runPoster();
+
+    expect(outcomes.filter((o) => o.kind === 'posted').map((o) => o.file).sort()).toEqual(['second-ig.json', 'second-x.json']);
+    expect(outcomes.filter((o) => o.kind === 'unapproved').map((o) => o.file).sort()).toEqual(['first-ig.json', 'first-x.json']);
+    expect(await readdir(path.join(root, 'social', 'queue')).then((f) => f.sort())).toEqual(['first-ig.json', 'first-x.json']);
+  });
+
   // A campaign whose sibling has ALREADY posted (in an earlier run, and is
   // therefore no longer in social/queue/) must NOT be treated as an
   // incomplete pair — the remaining sibling posting now is what completes

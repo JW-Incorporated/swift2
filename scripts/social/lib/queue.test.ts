@@ -762,6 +762,20 @@ describe('news extra marker (#7433) — signed content and two daily budgets', (
     expect(new Set(perKind).size).toBe(perKind.length);
   });
 
+  it('a half-pair retry whose sibling already posted as a news extra spends the news budget of ITS platform, not the planned one', () => {
+    const day = new Date('2026-12-04T20:00:00Z');
+    const c = 'heartbeat:event-news:retry';
+    const postedSibling = { ...news('x', { campaign: c }), postedAt: '2026-12-04T18:00:00Z' };
+    const retryHalf = news('instagram', { campaign: c, body: 'n-ig-retry' });
+    const posted = [postedSibling];
+    const selected = selectDuePosts([retryHalf], day, countPostedToday(posted, day), Infinity, { newsPostedToday: countNewsPostedToday(posted, day) });
+    expect(selected.map((i) => i.body)).toEqual(['n-ig-retry']);
+    // Once that retry posts, instagram's news budget is spent; a planned instagram item is untouched.
+    const after = [postedSibling, { ...retryHalf, postedAt: '2026-12-04T19:00:00Z' }];
+    const next = selectDuePosts([news('instagram', { body: 'second news ig' }), planned('instagram')], day, countPostedToday(after, day), Infinity, { newsPostedToday: countNewsPostedToday(after, day) });
+    expect(next.map((i) => i.body)).toEqual(['p-instagram']);
+  });
+
   it('counts planned and news posted records separately by the marker on the posted record', () => {
     const day = new Date('2026-12-04T20:00:00Z');
     const all = [

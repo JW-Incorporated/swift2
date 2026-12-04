@@ -594,6 +594,16 @@ describe('checkNewsExtra (#7433 — news as an extra post)', () => {
     expect(run(nx, [nx, edge, otherPlatform])).toEqual([]);
   });
 
+  it('measures a news extra against posted records by postedAt, same platform only, and never fails an unmarked item', () => {
+    const nx = news('news-x.json', 'x', '2026-12-04T18:00:00Z');
+    const postedX = (postedAt: string) => [{ file: 'p.json', data: { platform: 'x', campaign: 'launch:old', body: 'p', scheduledAt: '2026-12-04T10:00:00Z', postedAt } }];
+    expect(run(nx, [nx], postedX('2026-12-04T17:30:00Z')).join(' ')).toContain('already posted');
+    expect(run(nx, [nx], postedX('2026-12-04T15:59:00Z'))).toEqual([]);
+    expect(run(nx, [nx], [{ file: 'p.json', data: { platform: 'instagram', campaign: 'launch:old', postedAt: '2026-12-04T17:30:00Z' } }])).toEqual([]);
+    const plain = planned('plain-x.json', 'x', '2026-12-04T18:00:00Z');
+    expect(run(plain, [plain], postedX('2026-12-04T17:30:00Z'))).toEqual([]);
+  });
+
   it('a news extra never counts as a displaced planned slot for the fast lane', () => {
     const merch = { file: 'merch-x.json', data: { platform: 'x', lane: 'merch', body: 'b', scheduledAt: '2026-12-04T10:00:00Z' } };
     const nx = news('news-x.json', 'x', '2026-12-04T18:00:00Z');
