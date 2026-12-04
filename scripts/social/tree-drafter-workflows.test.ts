@@ -226,6 +226,10 @@ describe('routine-tree-event-draft.yml', () => {
     expect(daily).not.toContain('and the site already fronts that same story');
     expect(daily).not.toContain('is not a rung-5 moment');
     expect(daily).not.toContain('give to a confirmed site-fronted moment');
+    // "Last of all" names who uses the higher rungs: the event run, never this
+    // run, so a beat no run will use cannot hold the timeline beat back.
+    expect(daily).toContain('**"Can carry" means the event run can place it there**');
+    expect(daily).toContain('this run never takes those four beats for news itself');
     expect(daily).toContain('as `news:<event-slug>`');
     // The chapter slides inside its own week; it is never dropped or pushed off the week.
     expect(daily).toContain('SAME calendar week');

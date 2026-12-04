@@ -849,6 +849,15 @@ have carried 12 events even on a perfect week. So, from this plan on:
   then mood). If no heartbeat or mood beat is free inside 48h, a major moment
   takes the nearest one and that beat is **dropped rather than slid**, recorded
   in the item's `why`. A major moment posted two days late is not news.
+  (Superseded in part: the yield order above now has five rungs, not two.
+  Rungs 3 and 4 were added 2026-11-09, rung 5 on 2026-11-23, and all three
+  opened to any confirmed event on 2026-12-03, #7433. A moment with no
+  `heartbeat:` or `mood:` beat inside 48h goes on down those rungs. "Dropped
+  rather than slid" only ever covers a `heartbeat:` or `mood:` beat that the
+  cascade above finds nowhere to land. A launch arc day, a thread hero and a
+  timeline chapter are never dropped under this bullet: the arc re-dates one
+  beat later, the hero takes its same-month make-good, and the chapter slides
+  inside its own calendar week or keeps its day.)
 - **A floor, not just a ceiling — ≥3 moments a week reach both platforms inside
   48h** (added 2026-10-25, answering Marjorie's ask
   [#6310](https://github.com/JW-Incorporated/swift2/issues/6310); evidence: the
