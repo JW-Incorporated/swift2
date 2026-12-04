@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Travis Kelce Shows Off New Buzzed Hairstyle Before Taylor Swift's Birthday
+
+- first seen: 2026-12-04 04:51 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce has unveiled a fresh buzzed haircut just days ahead of Taylor Swift's 37th birthday. The new look has garnered attention from fans and media alike.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/travis-kelce-debuts-hair-transformation-haircut-12326065
+
+## Taylor Swift explains decision to withhold wedding dress photos
+
+- first seen: 2026-12-04 04:51 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: In a recent statement, Taylor Swift discussed her choice not to share images of her wedding dress, providing insight into her personal preferences regarding privacy.
+- sources:
+  - [established] BBC News — https://www.bbc.com/news/articles/c69vwx1rdx18o
+
 ## Taylor Swift Attends Chiefs-Rams Game in Private Box
 
 - first seen: 2026-12-04 03:51 UTC | category: sighting | importance: 6
@@ -51,14 +67,6 @@ Stories: 120
 - sources:
   - [established] ABC News — https://abcnews.com/GMA/Culture/taylor-swift-mindy-kaling-honored-women-in-entertainment/story?id=138617264
 
-## Taylor Swift Attends First Chiefs Road Game of the Season
-
-- first seen: 2026-12-04 02:56 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was spotted attending her first Kansas City Chiefs road game of the season. The event marks her continued support for the team during their matches.
-- sources:
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318385914.html
-
 ## Taylor Swift Attends Chiefs Game in Los Angeles
 
 - first seen: 2026-12-04 02:56 UTC | category: sighting | importance: 6
@@ -66,6 +74,14 @@ Stories: 120
 - summary: Taylor Swift unexpectedly appeared at a Chiefs game in Los Angeles, following her acceptance of the Sherry Lansing Leadership Award at The Hollywood Reporter's Women in Entertainment gala the previous day.
 - sources:
   - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/news/general-news/taylor-swift-surprise-cameo-chiefs-game-los-angeles-1236769296/
+
+## Taylor Swift Attends First Chiefs Road Game of the Season
+
+- first seen: 2026-12-04 02:56 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was spotted attending her first Kansas City Chiefs road game of the season. The event marks her continued support for the team during their matches.
+- sources:
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318385914.html
 
 ## Taylor Swift Expected at Rams-Chiefs Game at SoFi Stadium
 
@@ -78,9 +94,10 @@ Stories: 120
 ## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 6
 - summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
 - sources:
+  - [unverified] E! News — https://www.eonline.com/news/1438595/taylor-swift-dakota-johnson-mgk-support-travis-kelce-at-chiefs-nfl-game
   - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-in-attendance-as-husband-travis-kelces-chiefs-face-rams-in-la/
   - [unverified] Page Six — https://pagesix.com/2026/12/03/entertainment/taylor-swift-beams-as-she-and-a-list-pal-dakota-johnson-cheer-on-travis-kelce-at-chiefs-vs-rams-game/
   - [established] People — https://people.com/taylor-swift-makes-rare-appearance-at-travis-kelce-chiefs-away-game-alongside-dakota-johnson-and-mgk-12275671
@@ -999,19 +1016,3 @@ Stories: 120
 - summary: A recent report suggests that there may be a Taylor Swift tour planned for 2028, but further details are not provided. Fans may look forward to more information as the date approaches.
 - sources:
   - [unverified] Sweety High — https://www.sweetyhigh.com/read/taylor-swift-2028-tour-rumor
-
-## Ina Garten Discusses Taylor Swift in Recent Interview
-
-- first seen: 2026-12-02 00:41 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Ina Garten talked about Taylor Swift alongside various topics including beer pong and dinner party advice in a recent interview. The discussion highlights Garten's thoughts on current trends and entertaining tips.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/lifestyle/videos/ina-garten-talks-taylor-swift-214143008.html
-
-## Orlando Science Center Hosts Cosmic Concerts Featuring Taylor Swift and Grateful Dead
-
-- first seen: 2026-12-02 00:41 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The Orlando Science Center announces the return of cosmic concerts showcasing music from Taylor Swift and Grateful Dead. This event promises a unique blend of music and astronomical visuals for attendees.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/festivals/articles/orlando-science-center-returns-cosmic-232946498.html
