@@ -2,9 +2,81 @@
 
 <!-- ha-format: 2 -->
 
-> **33 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **39 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #179 🟡 [DECIDE] #7201 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-04 -->
+<!-- marjorie-chase: 96h issue=7201 -->
+<!-- ha verify: issue-closed 7201 -->
+
+**Why:** Marjorie dispatched it on 2026-11-28 (Photo ledger offers never-used photos that fail the same-picture check). Nothing has moved since 2026-11-28. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7201 under stalled.
+
+## #178 🟡 [DECIDE] #7153 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-04 -->
+<!-- marjorie-chase: 96h issue=7153 -->
+<!-- ha verify: issue-closed 7153 -->
+
+**Why:** Marjorie dispatched it on 2026-11-26 (Fix leaked keyboard-inset timer that fails the vitest gate (unhandled ReferenceError)). Nothing has moved since 2026-11-28. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7153 under stalled.
+
+## #177 🟡 [DECIDE] #7176 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=7176 -->
+<!-- ha verify: issue-closed 7176 -->
+
+**Why:** Marjorie dispatched it on 2026-11-27 (routine-vault-run.yml vitest gate fails 3x: stray setTimeout in keyboard-inset.ts throws …). Nothing has moved since 2026-11-27. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7176 under stalled.
+
+## #176 🟡 [DECIDE] #6515 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6515 -->
+<!-- ha verify: issue-closed 6515 -->
+
+**Why:** Marjorie dispatched it on 2026-11-01 (Vault Run vitest gate red: affiliate-coverage count + stamp-tree-auto real-draft test). Nothing has moved since 2026-11-27. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6515 under stalled.
+
+## #175 🟡 [DECIDE] #6555 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=6555 -->
+<!-- ha verify: issue-closed 6555 -->
+
+**Why:** Marjorie dispatched it on 2026-11-02 (Vault Run vitest gate red again: 5 more test files (clown-board, lore, draft-happy-path, …). Nothing has moved since 2026-11-27. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #6555 under stalled.
+
+## #174 🟡 [DECIDE] #7163 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-03 -->
+<!-- marjorie-chase: 96h issue=7163 -->
+<!-- ha verify: issue-closed 7163 -->
+
+**Why:** Marjorie dispatched it on 2026-11-26 (Social photo picker offers a beat photo that check-drafts rejects as same-picture (false …). Nothing has moved since 2026-11-26. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7163 under stalled.
 
 ## #173 🟡 [DECIDE] #7150 has had no activity for 4 days (~2 min)
 <!-- ha filed=2026-12-03 -->
