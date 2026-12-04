@@ -1,0 +1,58 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-56883624",
+  "media": [
+    "/social/library/photos/wikimedia-56883624.jpg"
+  ],
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0701_edited_(33118006926).jpg",
+  "altText": [
+    "Taylor Swift singing into a microphone with one hand on her hip, in a black sequined long-sleeve romper with a fringed hem, in front of a pale video screen at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-05T22:00:00Z",
+  "campaign": "launch:news-surface:day2",
+  "body": "third on Spotify in the WHOLE world. second in the US. and Amazon Music naming her its top artist on top of that!! i have not stopped smiling since Wrapped came out 💜\n\nevery one of those streams is somebody, somewhere, picking her songs on an ordinary day. millions of ordinary days, all year long\n\nso here's her at Super Saturday Night in February 2017, one hand on her hip, owning the whole room. feels right\n\nthe full story, sources and all, is on longlivets.com (link in bio)\nlonglivets.com/?item=3e793257-a7f7-4818-b3e1-a4afa8daae32&utm_source=instagram&utm_medium=social&utm_campaign=launch\n\n📸 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #SpotifyWrapped",
+  "why": "Dec 5 launch:news-surface DAY +2 (control, 22:00Z, no experiment object); gate met: launch:news-surface:day0 is in social/posted (2026-12-03T22:11Z). Redraft of refused PR #7445 (judge: the 'typed wrapped into search' opener read as a feature demo / stealth ad, onVoice 3, notEmbarrassed 3): rewritten from scratch so the news leads and the site is one plain link line; no search behaviour claimed because it was not tried in a browser this run. Linked live story (inputs liveNews, id 3e793257-a7f7-4818-b3e1-a4afa8daae32): headline \"Spotify Wrapped 2026: Taylor is third globally and second in the US; Amazon Music names her its top artist\", observed on the site 2026-12-02, sources BBC News, Deadline, The Hollywood Reporter. Every fact in the caption is in that headline; 'millions of ordinary days' is fan feeling, not a stat. Photo = pre-computed pick, downloaded and viewed: Taylor singing, hand on hip, black sequined romper, DIRECTV NOW Super Saturday Night, February 2017 (library alt). No share hook forced.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 19,
+    "rationale": "Opens on the three Wrapped results as a fan's shout, then one warm thought about what a stream actually is. The site is a single link line, fixing the stealth-ad read the judge gave the refused draft.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 2,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-04T11:12:14.850Z",
+      "bodyHash": "sha256:cfbb8db2ed489b11fe61d2c42562311fdbd9181a838365871c9d08d06050ffd7",
+      "sig": "ba915f4f78fd4c03db0895f2d069d4c531fe70043ef124e78d0fb5635757ec31"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-04T11:13:06.964Z",
+    "pr": 7446,
+    "message": "social-tree-approve run 47323076679",
+    "contentHash": "sha256:bd4fa3b571b64c2fe4343106ee674cdd3a552d320c72e554434045be9e7b8c0e",
+    "mediaDigest": "sha256:b15e12e3e1290a574708fe824830a4a12b81eaf3a02e1634fc03782dc9f7bb82",
+    "sig": "hmac-sha256:2d41fae96d6cd8778d15f40a9f68f3d05c9dcc389ae796865c6e5d5a4df3c404"
+  }
+}
