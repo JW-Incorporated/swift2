@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Fans Speculate About Taylor Swift's Latest Appearance at Arrowhead Stadium
+
+- first seen: 2026-12-04 09:46 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Fans of Taylor Swift are sharing theories about her appearance at the Chiefs' Arrowhead Stadium, suggesting she may be hiding something. The speculation follows her recent public appearance.
+- sources:
+  - [unverified] HITC — https://www.hitc.com/taylor-swift-fans-believe-shes-hiding-something-after-latest-appearance-at-chiefs-arrowhead-stadium/
+
+## Taylor Swift Shares She's Never Hired a Creative Director in Two Decades
+
+- first seen: 2026-12-04 09:46 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, Taylor Swift disclosed that throughout her 20-year music career, she has never employed a creative director. This insight highlights her hands-on approach to her artistic vision.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-reveals-she-never-051736879.html
+
+## Rumors of Taylor Swift's Pregnancy Circulate Five Months After Marriage
+
+- first seen: 2026-12-04 09:46 UTC | category: relationship | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: Pregnancy rumors regarding Taylor Swift have emerged five months into her marriage. The speculation has garnered attention in various media outlets.
+- sources:
+  - [unverified] 조선일보 — https://www.chosun.com/english/kpop-culture-en/2026/12/04/WSCIHVUW2ZHB5AI62UMYVA7XYI/
+
 ## Taylor Swift Seen Dancing with Matthew Stafford’s Daughters at Game
 
 - first seen: 2026-12-04 08:46 UTC | category: sighting | importance: 5
@@ -134,10 +158,11 @@ Stories: 120
 ## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 7
+- verification_status: corroborated | source_count: 8
 - summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
 - sources:
   - [unverified] E! News — https://www.eonline.com/news/1438595/taylor-swift-dakota-johnson-mgk-support-travis-kelce-at-chiefs-nfl-game
+  - [established] Entertainment Weekly — https://ew.com/machine-gun-kelly-dakota-johnson-join-taylor-swift-kansas-city-chiefs-game-12334224
   - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-in-attendance-as-husband-travis-kelces-chiefs-face-rams-in-la/
   - [unverified] Page Six — https://pagesix.com/2026/12/03/entertainment/taylor-swift-beams-as-she-and-a-list-pal-dakota-johnson-cheer-on-travis-kelce-at-chiefs-vs-rams-game/
   - [established] People — https://people.com/taylor-swift-makes-rare-appearance-at-travis-kelce-chiefs-away-game-alongside-dakota-johnson-and-mgk-12275671
@@ -993,27 +1018,3 @@ Stories: 120
 - summary: A report suggests that Blake Lively is looking for a new close friend among A-list celebrities following a fallout with Taylor Swift. The details surrounding their rift have not been disclosed.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-rift-leaves-blake-112532047.html
-
-## Taylor Swift's 'Encore' receives poor reviews for 2026 album
-
-- first seen: 2026-12-02 11:36 UTC | category: music | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's latest album, 'Encore,' has been ranked as the worst-reviewed album of 2026, with critics expressing negative opinions about the new songs. The reception has sparked discussions among fans and music journalists.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/songs-terrible-taylor-swift-encore-111000493.html
-
-## Fans Begin Saving for Taylor Swift's 2028 Tour
-
-- first seen: 2026-12-02 11:36 UTC | category: tour | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: With news of a 2028 tour, Taylor Swift's fans are reportedly starting to save money in anticipation. Excitement is building as details emerge about the upcoming tour.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/concerts/articles/taylor-swift-fans-already-saving-110340130.html
-
-## Taylor Swift Announces Plans for 2028 World Tour
-
-- first seen: 2026-12-02 09:37 UTC | category: tour | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is planning a large-scale world tour set for 2028. This news follows her recognition as the No. 1 artist of the year for the fifth time.
-- sources:
-  - [unverified] The Sun — https://www.thesun.co.uk/tvandshowbiz/41224393/taylor-swift-plans-world-tour/
