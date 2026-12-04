@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Acknowledges Influential Musicians
+
+- first seen: 2026-12-04 23:51 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has publicly named two legendary musicians who have significantly influenced her career, highlighting the importance of mentorship in her journey as an artist.
+- sources:
+  - [unverified] Star 94.1 — https://star941fm.iheart.com/content/2026-12-04-taylor-swift-names-the-2-legendary-musicians-who-have-helped-me-a-lot/
+
 ## Charissa Thompson Commends Taylor Swift's Kind Gesture
 
 - first seen: 2026-12-04 23:47 UTC | category: relationship | importance: 6
@@ -1003,11 +1011,3 @@ Stories: 120
 - summary: At a Women in Entertainment event in Los Angeles, Taylor Swift displayed her wedding rings while wearing a striking bejeweled minidress. The appearance highlights her fashion sense and presence at notable industry gatherings.
 - sources:
   - [established] Elle — https://www.elle.com/culture/celebrities/a74591210/taylor-swift-wedding-rings-bejeweled-minidress-la-event/
-
-## The O2 Issues Apology to Phoebe Bridgers Concert Goers
-
-- first seen: 2026-12-02 18:36 UTC | category: tour | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The O2 venue has issued an apology to fans attending Phoebe Bridgers' concert who had to wait for extended periods to check their phones. The incident has raised concerns among attendees regarding the venue's policies.
-- sources:
-  - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2524722/the-o2-apologizes-to-phoebe-bridgers-fans-waiting-hours-to-check-their-phones/news/
