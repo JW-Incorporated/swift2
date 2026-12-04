@@ -604,6 +604,22 @@ describe('checkNewsExtra (#7433 — news as an extra post)', () => {
     expect(run(plain, [plain], postedX('2026-12-04T17:30:00Z'))).toEqual([]);
   });
 
+  it('a queued news extra is never compared with its own posted record (fold-back window)', () => {
+    const nx = news('news-x.json', 'x', '2026-12-04T18:00:00Z');
+    const own = { file: 'renamed.json', data: { ...nx.data, postedAt: '2026-12-04T18:02:00Z' } };
+    expect(run(nx, [nx], [own])).toEqual([]);
+    const sameName = { file: 'news-x.json', data: { ...nx.data, campaign: 'other', postedAt: '2026-12-04T18:02:00Z' } };
+    expect(run(nx, [nx], [sameName])).toEqual([]);
+  });
+
+  it("a different campaign's posted record still trips spacing and, if it was a news extra, the one-per-day rule", () => {
+    const nx = news('news-x.json', 'x', '2026-12-04T18:00:00Z');
+    const other = { file: 'other.json', data: { ...news('other.json', 'x', '2026-12-04T06:00:00Z', 'heartbeat:event-news:other').data, postedAt: '2026-12-04T17:30:00Z' } };
+    const joined = run(nx, [nx], [other]).join(' ');
+    expect(joined).toContain('already posted');
+    expect(joined).toContain('at most one news extra per day');
+  });
+
   it('a news extra never counts as a displaced planned slot for the fast lane', () => {
     const merch = { file: 'merch-x.json', data: { platform: 'x', lane: 'merch', body: 'b', scheduledAt: '2026-12-04T10:00:00Z' } };
     const nx = news('news-x.json', 'x', '2026-12-04T18:00:00Z');

@@ -643,11 +643,13 @@ export function checkNewsExtra(file, item, allQueueItems, allPostedItems = []) {
   }
 
   if (!isValidScheduledAt(item)) return findings; // checkSchema already flags this
+  // The item's own posted record (same platform and campaign, or same file name) exists between the send and its fold-back PR.
+  const otherPosted = allPostedItems.filter((o) => o.file !== file && !(campaign && o.data?.platform === item.platform && typeof o.data?.campaign === 'string' && o.data.campaign.trim() === campaign));
   const at = new Date(item.scheduledAt).getTime();
   const day = utcDateOnly(item.scheduledAt);
 
   if (isNews) {
-    const another = [...allQueueItems, ...allPostedItems].find(
+    const another = [...allQueueItems, ...otherPosted].find(
       (o) => o.file !== file && o.data.platform === item.platform && isNewsExtra(o.data) && isValidScheduledAt(o.data) && utcDateOnly(o.data.scheduledAt) === day,
     );
     if (another) {
@@ -667,7 +669,7 @@ export function checkNewsExtra(file, item, allQueueItems, allPostedItems = []) {
       Math.abs(new Date(o.data.scheduledAt).getTime() - at) < NEWS_EXTRA_MIN_GAP_MS,
   );
   const tooCloseToPosted = isNews
-    ? allPostedItems.find((o) => {
+    ? otherPosted.find((o) => {
         const postedAt = new Date(o.data?.postedAt).getTime();
         return o.data?.platform === item.platform && Number.isFinite(postedAt) && Math.abs(postedAt - at) < NEWS_EXTRA_MIN_GAP_MS;
       })
