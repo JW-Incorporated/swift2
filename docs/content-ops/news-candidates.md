@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Expected at Rams-Chiefs Game at SoFi Stadium
+
+- first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: SoFi Stadium is preparing for an anticipated appearance by Taylor Swift during the Rams vs. Chiefs game, according to reports.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/sofi-stadium-reportedly-gearing-taylor-013204019.html
+
+## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
+
+- first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
+- sources:
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-vs-rams-000001138.html
+
 ## Taylor Swift Shows Off ‘Daisy Bloom’ Manicure Detail
 
 - first seen: 2026-12-04 01:02 UTC | category: fashion | importance: 5
@@ -379,11 +395,12 @@ Stories: 120
 ## Taylor Swift Discusses Wedding and Travis Kelce in Interview
 
 - first seen: 2026-12-03 01:37 UTC | category: relationship | importance: 7
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: In a recent interview, Taylor Swift opens up about her relationship with Travis Kelce, her wedding, and comments on AI-generated wedding photos. She highlights the double standard surrounding public perceptions of her wedding images.
 - sources:
   - [unverified] ESPN — https://www.espn.com/nfl/story/_/id/50667513/taylor-swift-travis-kelce-wedding-photos-first-date
   - [unverified] Fox News — https://news.google.com/rss/articles/CBMisAFBVV95cUxOYWhsZy1lUEZ1cDFXSWUyV2pvSVlyTWg2Q0RRSVNYZC1GRUlCNHhwSzBkeUlrRDRLSmEwaHNSaUc1N2ZKdjFWMDV2NGpPZG8wbFZwMkkweWN4d1BGYnUtV2tRZHNwblpwZXRudjIwc1pGYk9OVGF2WDhwOWFqOVU2bHlpNUduOEdHd25XSTVubHM1UUlHamQ1ZUtkUkZLWTZTT3N6MHZhcUZVX0taQ0RUYQ?oc=5
+  - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-expected-at-chiefs-rams-game-sofi-stadium-prepares/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/article/taylor-swift-reveals-the-dumb-football-question-she-asked-travis-kelce-on-their-first-date-141629078.html
 
 ## Taylor Swift Reflects on Her Journey to Superstardom
@@ -994,19 +1011,3 @@ Stories: 120
 - summary: Taylor Swift has received a $133,000 tax bill on her New York City properties, which she purchased for nearly $48 million. This financial news comes amidst her ongoing success in the music industry.
 - sources:
   - [unverified] Complex — https://www.complex.com/pop-culture/a/bernadette-giacomazzo/taylor-swift-133k-january-payment
-
-## Caitlin Clark Discusses Travis Scott Nike Collaboration and Taylor Swift Shoe
-
-- first seen: 2026-12-01 20:30 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Caitlin Clark shares insights about an upcoming Travis Scott Nike collaboration, mentioning a shoe inspired by Taylor Swift's friendship bracelet. The video highlights her thoughts on both the collaboration and her connection to Swift.
-- sources:
-  - [unverified] Bleacher Report — https://bleacherreport.com/articles/25540104-caitlin-clark-teases-travis-scott-nike-collab-talks-taylor-swift-friendship-bracelet-shoe-video
-
-## Caitlin Clark Mentions Taylor Swift's Nike Caitlin 1 Bracelets
-
-- first seen: 2026-12-01 19:31 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Caitlin Clark has stated that Taylor Swift owns a pair of the Nike Caitlin 1 Friendship Bracelets. This highlights the crossover between the worlds of sports and celebrity fashion.
-- sources:
-  - [unverified] Sole Retriever — https://www.soleretriever.com/news/articles/caitlin-clark-gives-taylor-swift-nike-caitlin-1-friendship-bracelet
