@@ -27,6 +27,23 @@ so far".
 
 Stories: 120
 
+## Viewing details for Chiefs vs. Rams game and Taylor Swift information
+
+- first seen: 2026-12-04 00:01 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article provides information on how to watch the Chiefs vs. Rams game, along with insights related to Taylor Swift. This includes game timing and notable updates on Swift's involvement.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/03/entertainment/how-to-watch-chiefs-vs-rams-game-tonight-time-taylor-swift-intel/
+  - [established] USA Today — https://www.usatoday.com/story/sports/nfl/chiefs/2026/12/03/is-taylor-swift-attending-chiefs-rams-thursday-night-football-game/93053757007/
+
+## Taylor Swift Partners with Pure Talk on Facebook
+
+- first seen: 2026-12-04 00:01 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift announced her partnership with Pure Talk through a post on Facebook, sharing her thoughts candidly. The post highlights her collaboration with the brand under the hashtag #puretalkpartner.
+- sources:
+  - [unverified] Facebook — https://www.facebook.com/officialbenshapiro/videos/just-sayin-it-like-it-is-puretalkpartner/1616168393163043/
+
 ## Taylor Swift Reacts to Mary Beth Barone's Wedding Joke
 
 - first seen: 2026-12-03 23:01 UTC | category: relationship | importance: 5
@@ -264,9 +281,10 @@ Stories: 120
 ## Taylor Swift Spotted in Pink While in Los Angeles
 
 - first seen: 2026-12-03 13:01 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 0
+- verification_status: rumor | source_count: 1
 - summary: Taylor Swift was seen in Los Angeles wearing a pink outfit, alongside other celebrities such as Julia Roberts, Eiza González, and Bryce Dallas Howard.
 - sources:
+  - [unverified] ABC7 Los Angeles — https://abc7.com/videoClip/20112649/
   - [established] People.com — https://people.com/star-tracks-thursday-december-03-2026-new-celebrity-photos-updated-daily-12300402
 
 ## Taylor Swift's Upcoming Tour Plans Revealed
@@ -991,19 +1009,3 @@ Stories: 120
 - summary: Fans of Taylor Swift are making dramatic declarations about a potential tour in 2028, including statements like ‘I’ll sell my house’ in response to the news. The excitement among fans highlights their dedication and anticipation for future performances.
 - sources:
   - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-fans-potential-2028-tour/
-
-## Taylor Swift Named Billboard's Artist of the Year Again
-
-- first seen: 2026-12-01 19:31 UTC | category: music | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been recognized as Billboard's Artist of the Year once more, highlighting her continued success in the music industry.
-- sources:
-  - [unverified] Hits 96 — https://www.hits96.com/taylor-swift-is-once-again-billboards-artist-of-the-year/
-
-## Op-Ed Discusses Impact of Swifties on Taylor Swift's Career
-
-- first seen: 2026-12-01 18:31 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An opinion piece from BuzzFeed explores the potential challenges Taylor Swift may face due to her dedicated fan base, known as Swifties. The article suggests that the devotion of these fans could play a role in shaping her career in unexpected ways.
-- sources:
-  - [unverified] BuzzFeed — https://www.buzzfeed.com/stephaniesoteriou/swifties-will-be-taylor-swifts-downfall-op-ed
