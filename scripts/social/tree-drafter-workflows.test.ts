@@ -153,59 +153,38 @@ describe('routine-tree-event-draft.yml', () => {
     expect(prompt).toContain('text-only X is BANNED');
   });
 
-  // #6731: step 5 carried a frozen copy of §1(e2)'s yield order (capped at
-  // `mood:`, "that is the whole list") after the strategy added rungs 3-4 on
-  // 2026-11-09, so the event run declined beats the strategy lets it take.
-  // #7088 extends the same pin to rung 5 (2026-11-23, ask #7083/#7087): a
-  // `timeline:` beat yields last of all to a confirmed site-fronted moment, so
-  // news no longer waits a day behind an evergreen chapter (the CMA case).
-  it('step 5 carries all five of social-strategy §1(e2)\'s yield rungs, site-fronted on 3, 4 and 5', () => {
+  // #7433 (owner, 2026-12-04, option A): same-day news is an extra post, never a
+  // displaced planned beat. The five-rung yield order (#6731, #7088) is withdrawn.
+  it('step 5 schedules the pair as a news extra and never edits an existing queue file', () => {
     const prompt = read('docs/agents/runner-prompts/tree-event-draft.md');
     const strategy = read('docs/marketing/social-strategy.md');
-    // The strategy has five rungs, the timeline beat last of all.
-    expect(strategy).toContain("3. a launch arc's day 0 / +2 / +4 (§1(a)) — **a site-fronted moment only**");
-    expect(strategy).toContain("4. a thread window's hero (§1(b)) — **a site-fronted moment only**");
-    expect(strategy).toContain("5. the week's `timeline:` beat (§1(c)) — **a site-fronted moment only, and the");
-    expect(strategy).toContain('last rung of all**');
-    // ...and so does the prompt.
-    expect(prompt).toContain("a launch arc's day 0 / +2 / +4 (`campaign` starts `launch:`, §1(a)) — **a site-fronted moment only**");
-    expect(prompt).toContain("a thread window's hero (`campaign` starts `thread:`, §1(b)");
-    expect(prompt).toContain('**a site-fronted moment only**; the hero takes a same-month make-good');
-    expect(prompt).toContain('does **not** spend §1(b)\'s one-per-month engine-failure allowance');
-    expect(prompt).toContain("the week's `timeline:` beat (`campaign` starts `timeline:`, §1(c)) — **a site-fronted moment only, and the last rung of all**");
-    expect(prompt).toContain('newOnSite.moments[]');
-    // Rung 5's condition is the same-week slide, in both files — never a dropped chapter.
-    for (const text of [prompt, strategy]) expect(text).toContain('own calendar week');
-    expect(prompt).toContain('this rung is not available');
-    expect(strategy).toContain('the rung is unavailable and the beat stands');
-    // The withdrawn wording: a closed list at mood, a blanket ban on thread/launch
-    // beats, and (now) the timeline beat as an absolute exclusion.
-    expect(prompt).not.toContain('**That is the whole list.**');
-    expect(prompt).not.toContain('Never displace a thread beat (`thread:`)');
-    expect(prompt).not.toContain("**Never displace:** a `timeline:` beat");
-    expect(strategy).not.toContain("**Still never displaced:** §1(c)'s weekly Blank Spaces timeline minimum.");
-    // What the strategy still protects must survive in the prompt's exclusions.
-    expect(prompt).toContain('another `news:`/`heartbeat:event-news:` pair');
-    expect(prompt).toContain('a beat that is already posted');
-    // The strategy's residual note must not still claim the prompts are out of sync.
-    expect(strategy).not.toContain('so the same-day **event** run still will');
-    expect(strategy).not.toContain('**not as a rung, because the operative copy is');
+    expect(prompt).toContain('"extraSlot": "news"');
+    expect(prompt).toContain('Schedule — an extra post, never a planned slot');
+    expect(prompt).toContain('at least 45 minutes from now and at least 120 minutes from every other item');
+    expect(prompt).toContain('Never edit, re-date or delete an existing `social/queue/` file.');
+    expect(prompt).toContain('Existing queue files are never edited.');
+    expect(prompt).toContain('news slot taken on both days');
+    // The withdrawn displacement wording must not come back.
+    expect(prompt).not.toMatch(/displac/i);
+    expect(prompt).not.toContain('**a site-fronted moment only**');
+    expect(prompt).not.toContain("exactly §1(e2)'s yield order");
+    // The strategy carries the same rule and the dated withdrawal.
+    expect(strategy).toContain('Yield order withdrawn 2026-12-04 (owner decision, #7433): news is an extra post.');
+    expect(strategy).toContain('Same-day news is an extra post');
+    expect(strategy).not.toContain('**Yield order, when news lands off-reserve.**');
   });
 
-  // #7088: the 11:00Z run used to hand every off-reserve moment to the event
-  // run, which on 2026-10-25 never fired. Rung 5 is drafted by whichever run
-  // gets there first, so the daily prompt carries it too.
-  it('the daily run may itself give a timeline: beat to a confirmed site-fronted moment (rung 5)', () => {
+  // The 11:00Z run keeps the news reserve but never drafts an off-reserve moment
+  // into a planned beat; the event run sends it as an extra post.
+  it('the daily run drafts every planned beat as planned and leaves off-reserve news to the event run', () => {
     const daily = read('docs/agents/runner-prompts/tree-daily-draft.md');
-    expect(daily).toContain('**A `timeline:` beat yields to a confirmed news moment — last of all (rung 5');
-    expect(daily).toContain('site-fronted');
-    expect(daily).toContain('as `news:<event-slug>`');
-    // The chapter slides inside its own week; it is never dropped or pushed off the week.
-    expect(daily).toContain('SAME calendar week');
-    expect(daily).toContain('do not take the beat');
-    expect(daily).toContain('A chapter is slid, never dropped.');
-    // The withdrawn wording: off-reserve moments are no longer always the event run's.
-    expect(daily).toContain('except for a `timeline:` beat, which this run may itself give');
+    expect(daily).not.toContain('A `timeline:` beat yields to a confirmed news moment');
+    expect(daily).not.toContain('(rung 5');
+    expect(daily).not.toContain('under the rung-5 rule');
+    expect(daily).toContain('An off-reserve moment is never drafted into a planned beat.');
+    expect(daily).toContain('An event that arrives later goes out as an extra post from the event run');
+    expect(daily).toContain('**A news reserve is ALWAYS drafted in this run');
+    expect(daily).toContain('a reserve may never be held open in anticipation of a run that may not fire');
   });
 });
 
