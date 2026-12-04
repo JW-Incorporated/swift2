@@ -747,7 +747,7 @@ describe('post-queue: a due campaign pair both post within the same run', () => 
   // other waits for the next run with no attempt spent and no outcome.
   it('posts one pair per run: the earlier planned pair first, the news extra pair on the next run', async () => {
     const spy = vi.fn(async (url, init) => {
-      if (String(url).includes('api.twitter.com')) {
+      if (new URL(String(url)).hostname === 'api.twitter.com') {
         return toFetchResponse({ ok: true, status: 200, body: { data: { id: `x-${Math.random()}` } } });
       }
       if (init?.method === 'HEAD') return toFetchResponse({ ok: true, status: 200, body: {} });
@@ -777,7 +777,7 @@ describe('post-queue: a due campaign pair both post within the same run', () => 
 
   it('an earlier UNAPPROVED pair is reported unapproved and does not use up the run: the later approved pair posts', async () => {
     const spy = vi.fn(async (url, init) => {
-      if (String(url).includes('api.twitter.com')) {
+      if (new URL(String(url)).hostname === 'api.twitter.com') {
         return toFetchResponse({ ok: true, status: 200, body: { data: { id: `x-${Math.random()}` } } });
       }
       if (init?.method === 'HEAD') return toFetchResponse({ ok: true, status: 200, body: {} });
