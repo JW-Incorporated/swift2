@@ -19214,6 +19214,17 @@ export default {
             notes:
               'Official @GMA YouTube segment, published Dec. 3, 2026, recapping the THR cover story. Surfaced by appearance-discovery (intake #7411); oEmbed-verified (HTTP 200, author_name "Good Morning America"). A news recap, so a moment source, not the player.',
           },
+          {
+            outlet: 'TODAY (NBC)',
+            url: 'https://www.youtube.com/watch?v=juD4L8duxNo',
+            source_title: "Taylor Swift Talks Future of Touring After 'Eras' Concert Success",
+            publisher: 'TODAY',
+            source_type: 'video',
+            accessed_at: '2026-12-04',
+            reliability_score: 4,
+            notes:
+              'Official @TODAY YouTube segment, published Dec. 3, 2026; its description says it recaps the Julia Roberts THR interview and her answer on following the Eras Tour. Surfaced by appearance-discovery (intake #7443); oEmbed-verified 2026-12-04 (HTTP 200, author_name "TODAY"). A news recap, so a moment source, not the player.',
+          },
         ],
         // Downloaded and viewed 2026-12-03: HTTP 200, image/jpeg, 1440x960.
         // THR's lead image for the interview, from the cover shoot (its
@@ -19227,6 +19238,105 @@ export default {
               'From The Hollywood Reporter\'s cover shoot for the Julia Roberts interview, photographed in New York on Oct. 31, 2026.',
             kind: 'primary',
             focalPoint: '30% 35%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift (Vault Run 2026-12-04, intake #7454). Read directly this
+      // run: Rolling Stone (Maya Georgi, Dec. 3) for the quote, the venue, "21"
+      // and the setlist detail. Redlines: clean; venue named for an announced,
+      // documented past concert.
+      slug: 'showgirl-gracie-abrams-surprise-song-credit',
+      year: 2026,
+      month: 12,
+      day: 3,
+      category: 'music',
+      title: 'Gracie Abrams opens her tour with a surprise song, and credits Taylor for the idea',
+      snippet:
+        'Opening her Look at My Life Tour in Denver, Gracie Abrams added a nightly surprise song, said "we can all credit Taylor" for it, then played "21."',
+      sourceUrl:
+        'https://www.rollingstone.com/music/music-news/gracie-abrams-taylor-swift-surprise-song-tour-opener-1235669031/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Gracie Abrams opened her Look at My Life Tour at Denver\'s Ball Arena on Dec. 3, 2026, and built a nightly surprise song into the show. She told the crowd where that came from. "We wanted to do a sort of variation of switching up the setlist every night because that keeps it fresh and fun and exciting," she said. "Obviously and we can all credit Taylor for coming up with this brilliant idea."\n\nTaylor didn\'t invent the setlist curveball, but the Eras Tour\'s surprise-song set turned it into an event of its own, the part of the night fans looked up show by show.\n\nHer first pick was "21" from her 2020 debut EP, Minor. That was a treat for longtime fans, because the rest of the set leaned on her new album, Daughter From Hell, and skipped 2023\'s Good Riddance entirely.',
+        sources: [
+          {
+            outlet: 'Rolling Stone',
+            url: 'https://www.rollingstone.com/music/music-news/gracie-abrams-taylor-swift-surprise-song-tour-opener-1235669031/',
+            source_title: "Gracie Abrams Credits Taylor Swift With 'Surprise Song' Idea at 'Look at My Life' Tour Opener",
+            publisher: 'Rolling Stone',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-04',
+            reliability_score: 4,
+            notes:
+              'By Maya Georgi, Dec. 3, 2026; page text read directly. Primary for the Ball Arena opener, both quotes, "21" from Minor, and the setlist leaning on Daughter From Hell without Good Riddance.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-04: HTTP 200, image/jpeg, 1024x682.
+        // Rolling Stone's lead image for the story. Its alt text dates it to
+        // a SiriusXM Small Stage show at Irving Plaza on Oct. 24, 2026, not the
+        // Denver opener, and the caption says so. Gracie at the mic in a white top.
+        photos: [
+          {
+            url: 'https://www.rollingstone.com/wp-content/uploads/2026/12/Gracie-Abrams-12-3.jpg?w=1024',
+            credit: 'Kevin Mazur/Getty Images for SiriusXM, via Rolling Stone',
+            caption:
+              'Gracie Abrams performing for SiriusXM\'s Small Stage Series at Irving Plaza in New York on Oct. 24, 2026, about six weeks before her tour opener.',
+            kind: 'primary',
+            focalPoint: '50% 30%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift (Vault Run 2026-12-04, intake #7452). Read directly this
+      // run: Billboard (Gil Kaufman, Dec. 4) for every fact below. People, USA
+      // Today and EW were listed on the intake but blocked the fetch (403/402),
+      // so nothing is taken from them: the Brittany Mahomes detail is cut.
+      // Redlines: SoFi Stadium is a named venue for a documented past public
+      // event (L2). The Stafford children are minors and are left out
+      // entirely, and the pregnancy-speculation pieces the intake dropped stay
+      // dropped. Guests are named only as public figures in a public box.
+      slug: 'showgirl-chiefs-rams-sofi-first-road-game',
+      year: 2026,
+      month: 12,
+      day: 3,
+      category: 'sighting',
+      title: 'Taylor\'s first Chiefs road game in almost three years, at SoFi with Alana Haim, Dakota Johnson and MGK',
+      snippet:
+        'Already in L.A. for THR\'s Women in Entertainment gala, Taylor watched the Chiefs beat the Rams 17-10 at SoFi Stadium, her first Chiefs road game since January 2024.',
+      sourceUrl: 'https://www.billboard.com/music/pop/taylor-swift-chiefs-away-game-mgk-dakota-johnson-1236395259/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Taylor is a regular at Arrowhead, but on Dec. 3, 2026 she watched Travis play on the road. She was already in Los Angeles for The Hollywood Reporter\'s Women in Entertainment gala the day before, so Thursday Night Football between the Chiefs and the Los Angeles Rams at SoFi Stadium was a short trip. It was her first Chiefs road game since the AFC Championship against the Baltimore Ravens on Jan. 28, 2024.\n\nShe had company in the Chiefs box: her longtime friend Alana Haim, plus MGK and actress Dakota Johnson. Johnson had starred opposite Colin Farrell in Taylor\'s "Patient Zero" video a few months earlier. Rams quarterback Matthew Stafford, who made a cameo in the same video, was on the other side of the field.\n\nTaylor wore an oversized white knit sweater with the team\'s name written across the front in cursive. The Chiefs won 17-10 and moved to 9-3.',
+        sources: [
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/pop/taylor-swift-chiefs-away-game-mgk-dakota-johnson-1236395259/',
+            source_title: 'Taylor Swift Hit the Road and Took in a Chiefs Away Game With MGK and Dakota Johnson',
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-04',
+            reliability_score: 4,
+            notes:
+              'By Gil Kaufman, Dec. 4, 2026; page text read directly. Primary for SoFi Stadium, the box guests, the white Chiefs sweater, the 17-10 score and 9-3 record, the Jan. 28, 2024 last road game, and the LA trip for the THR gala.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-04: HTTP 200, image/jpeg, 1024x682.
+        // Billboard's lead image for this story. Its caption dates it to the
+        // Chiefs-Chargers game at Arrowhead on Oct. 18, 2026, not SoFi, and our
+        // caption says so. Taylor in a red turtleneck, cheering from a suite.
+        photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/12/2300862776-e1796387474497.jpg?w=1024',
+            credit: 'Jamie Squire/Getty Images, via Billboard',
+            caption:
+              'Taylor cheering from a suite at Arrowhead Stadium during the Chiefs-Chargers game on Oct. 18, 2026, about six weeks before the SoFi road trip.',
+            kind: 'primary',
+            focalPoint: '55% 35%',
           },
         ],
       },
