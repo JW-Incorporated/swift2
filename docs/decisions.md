@@ -15,9 +15,13 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Worst case.** 2 posts per platform per day (4 across X and Instagram).
 
-**Unchanged.** `breaking: true` stays off and keeps its own allowance on the planned budget. This PR is inert until the drafter prompts write the marker (PR 2).
+**Unchanged.** `breaking: true` stays off and keeps its own allowance on the planned budget. PR 1 is inert until the drafter prompts write the marker.
 
-**Reversal.** Revert the PR; no queue item carries the marker before PR 2.
+**Prompts (PR 2).** `tree-event-draft.md` step 5 and `tree-daily-draft.md` step 4.5 carry the rule: the event run writes `extraSlot: "news"` on both halves, schedules at the earliest :00 or :30 UTC at least 45 minutes ahead and 120 minutes from every other item, and never edits, re-dates or deletes an existing queue file.
+
+**Superseded.** `docs/marketing/social-strategy.md` §1(e2)'s five-rung yield order, its cascade, the ≥2-displaceable-beats planning floor and PR #7435 are withdrawn.
+
+**Reversal.** Revert both PRs; no queue item carries the marker before PR 2.
 
 ---
 
