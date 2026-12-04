@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Sparks Pregnancy Rumors at Chiefs-Rams Game
+
+- first seen: 2026-12-04 22:51 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Following the Chiefs-Rams game, speculation about Taylor Swift's pregnancy escalated after observant fans noted a potential clue. The attention towards Swift's attendance coincides with her association with notable figures like Dakota Johnson and MGK.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-announcement-draws-attention-214940729.html
+
 ## Taylor Swift Discusses Navigating Recent Controversy in Out Magazine
 
 - first seen: 2026-12-04 21:51 UTC | category: business | importance: 7
@@ -182,9 +190,10 @@ Stories: 120
 ## Taylor Swift's Baggy Sweater Sparks Pregnancy Speculation Among Fans
 
 - first seen: 2026-12-04 12:46 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Fans are speculating about Taylor Swift's possible pregnancy after she was seen wearing a baggy sweater. The sighting has led to discussions online regarding her fashion choices and potential implications.
 - sources:
+  - [unverified] ABC7 Los Angeles — https://abc7.com/post/taylor-swift-zach-braff-wild-horse-furious-more-earn-critics-choice-awards-nominations/20118764/
   - [unverified] La Voce di New York — https://lavocedinewyork.com/en/people/2026/12/04/is-taylor-swift-expecting-a-baggy-sweater-has-fans-guessing/
 
 ## Taylor Swift Wears $5,000 Pink Minidress with New Hairstyle
@@ -1003,11 +1012,3 @@ Stories: 120
 - summary: In a recent Billboard interview, Taylor Swift converses with Julia Roberts about navigating fame and the scrutiny that comes with it. Their discussion delves into Swift's experiences and her approach to maintaining control over her narrative.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-interview-julia-roberts-favorite-album-song-control-1236392986/
-
-## Taylor Swift Delays Movie Plans, Report Says
-
-- first seen: 2026-12-02 17:36 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: According to a report, Taylor Swift has decided not to pursue making her movie in the near future. This news comes amidst her busy schedule and other commitments.
-- sources:
-  - [unverified] Vulture — https://www.vulture.com/article/taylor-swift-movie-scripts-update.html
