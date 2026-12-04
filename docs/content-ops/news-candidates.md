@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift's Baggy Sweater Sparks Pregnancy Speculation Among Fans
+
+- first seen: 2026-12-04 12:46 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Fans are speculating about Taylor Swift's possible pregnancy after she was seen wearing a baggy sweater. The sighting has led to discussions online regarding her fashion choices and potential implications.
+- sources:
+  - [unverified] La Voce di New York — https://lavocedinewyork.com/en/people/2026/12/04/is-taylor-swift-expecting-a-baggy-sweater-has-fans-guessing/
+
 ## Taylor Swift Wears $5,000 Pink Minidress with New Hairstyle
 
 - first seen: 2026-12-04 10:46 UTC | category: fashion | importance: 7
@@ -1005,17 +1013,3 @@ Stories: 120
 - summary: A new article from Cosmopolitan speculates about potential rumors regarding Taylor Swift going on tour in 2028. Details on the authenticity of these rumors are currently unclear.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74587340/taylor-swift-2028-tour/
-
-## Spotify Wrapped Reveals Streaming Stats for the Year
-
-- first seen: 2026-12-02 13:36 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 6
-- summary: Spotify Wrapped provides insights into this year's streaming statistics, highlighting trends in the music industry. It serves as a reflection on the state of music consumption and popular artists.
-- sources:
-  - [established] BBC News — https://www.bbc.com/news/articles/c6jrej28x8xro
-  - [established] Deadline — Taylor Swift tag — https://deadline.com/2026/12/spotify-wrapped-top-artistst-music-streams-2026-1237237902/
-  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/music/music-news/spotify-wrapped-2026-bad-bunny-top-global-artist-album-1236766835/
-  - [unverified] The Independent — https://www.independent.co.uk/arts-entertainment/music/news/spotify-wrapped-most-streamed-artists-b3095434.html
-  - [unverified] The Washington Post — https://www.washingtonpost.com/entertainment/music/2026/12/02/spotify-wrapped-is-here-bad-bunny-drake-taylor-swift-top-chart/
-  - [unverified] unknown — https://news.google.com/rss/articles/CBMipwFBVV95cUxQZDhiYWdQVFB5SEQ4RnhKVTktU0xiLUllOHY1VTYtRlc0TUFXR0FBZF9wenpUZVVMY29EUEp1M04wVl9SUUhZNmZFSHh2b3B5REdYdTJIZFFmLXIxeVVMcW85Z1ZUQkZwTGx4ekJscFFzaXJObUphNUYwTHpIOFhTdjBJWkxyREQzWjFTbG9aOVpFLS1PNDE0ZW4yWVZKQ0pTRkZjQ0pvVQ?oc=5
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/bad-bunny-taylor-swift-among-223003303.html
