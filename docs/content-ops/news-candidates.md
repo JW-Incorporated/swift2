@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Speculation Surrounds Taylor Swift's Potential Pregnancy
+
+- first seen: 2026-12-04 15:56 UTC | category: relationship | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: Recent discussions around Taylor Swift have ignited intense speculation about a possible pregnancy, showcasing the pressures and challenges of public life. The article examines the implications of fame on such personal matters.
+- sources:
+  - [unverified] Yahoo News UK — https://uk.news.yahoo.com/taylor-swift-frenzied-pregnancy-speculation-080000075.html
+
+## Rumors of Taylor Swift's Pregnancy Arise from Game Appearance
+
+- first seen: 2026-12-04 15:56 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift sparked pregnancy rumors after being spotted at the Chiefs-Rams game, where fans noted a potential clue. The speculation has gained attention, particularly among suburban moms watching the event.
+- sources:
+  - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-pregnancy-rumors-suburban-moms-spot-major-clue-chiefs-rams-game
+
 ## Taylor Swift Pregnancy Rumors Rise Post Red Carpet Appearance
 
 - first seen: 2026-12-04 14:00 UTC | category: relationship | importance: 6
@@ -200,12 +216,13 @@ Stories: 120
 ## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
 
 - first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 10
+- verification_status: corroborated | source_count: 11
 - summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-chiefs-away-game-mgk-dakota-johnson-1236395259/
   - [unverified] E! News — https://www.eonline.com/news/1438595/taylor-swift-dakota-johnson-mgk-support-travis-kelce-at-chiefs-nfl-game
   - [established] Entertainment Weekly — https://ew.com/machine-gun-kelly-dakota-johnson-join-taylor-swift-kansas-city-chiefs-game-12334224
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-travis-kelce-road-game-chiefs-rams-12337002
   - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-in-attendance-as-husband-travis-kelces-chiefs-face-rams-in-la/
   - [unverified] Page Six — https://pagesix.com/2026/12/03/entertainment/taylor-swift-beams-as-she-and-a-list-pal-dakota-johnson-cheer-on-travis-kelce-at-chiefs-vs-rams-game/
   - [established] People — https://people.com/taylor-swift-makes-rare-appearance-at-travis-kelce-chiefs-away-game-alongside-dakota-johnson-and-mgk-12275671
@@ -999,20 +1016,3 @@ Stories: 120
 - summary: In a recent statement, Taylor Swift expressed that she currently has no ideas regarding her next tour. This comment raises questions about her upcoming performances.
 - sources:
   - [unverified] Consequence of Sound — https://consequence.net/2026/12/taylor-swift-next-tour-no-idea/
-
-## Taylor Swift Featured in Hollywood Reporter Cover Shoot
-
-- first seen: 2026-12-02 14:36 UTC | category: fashion | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is highlighted in a new cover shoot for the Hollywood Reporter, showcasing her style and presence. The feature captures her stunning looks and is set to attract significant attention.
-- sources:
-  - [established] The Tennessean — https://www.tennessean.com/picture-gallery/entertainment/music/taylor-swift/2026/12/02/taylor-swift-stuns-in-new-hollywood-reporter-cover-shoot/93048702007/
-
-## Taylor Swift Addresses Fan Requests for Wedding Photos
-
-- first seen: 2026-12-02 14:36 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift has responded to fan inquiries regarding the release of her wedding photos. The interaction highlights her relationship with her audience and their interest in her personal life.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74587743/taylor-swift-responds-wedding-photos/
-  - [established] People — https://people.com/taylor-swift-calls-out-double-standards-of-fans-demanding-to-see-her-wedding-dress-12294341
