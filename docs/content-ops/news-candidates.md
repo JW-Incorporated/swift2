@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift and Others Enhance Oscar Original Song Category
+
+- first seen: 2026-12-05 19:46 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift, along with Lady Gaga and Phoebe Bridgers, has contributed to the Original Song category at the Oscars, highlighting the influence of prominent artists in music and film.
+- sources:
+  - [established] Variety — Taylor Swift tag — https://variety.com/2026/artisans/news/taylor-swift-oscars-original-song-category-1236966263/
+
 ## Journalist Warns of Risks Faced by Taylor Swift from Fan Harassment
 
 - first seen: 2026-12-05 18:51 UTC | category: business | importance: 7
@@ -35,14 +43,6 @@ Stories: 120
 - sources:
   - [unverified] Complex — https://www.complex.com/music/a/bernadette-giacomazzo/taylor-swift-downfall-swifties-buzzfeed
 
-## Taylor Swift Seen Engaging with Friend at Chiefs Game
-
-- first seen: 2026-12-05 17:25 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was caught on camera having a conversation with a friend during a Kansas City Chiefs game. The moment has drawn attention from fans and the media.
-- sources:
-  - [unverified] HELLO! — https://www.hellomagazine.com/us/939252/taylor-swifts-loaded-exchange-with-friend-caught-on-camera/
-
 ## Taylor Swift Discusses Collaborator Traits in Recent Interview
 
 - first seen: 2026-12-05 17:25 UTC | category: music | importance: 6
@@ -50,6 +50,15 @@ Stories: 120
 - summary: In a Q&A with Julia Roberts for The Hollywood Reporter, Taylor Swift shared her preference for music collaborators who view creation as a liberating experience, highlighting her connection with artists like Sabrina Carpenter.
 - sources:
   - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-features/taylor-swift-julia-roberts-interview-thr-sabrina-carpenter-1236769994/
+
+## Taylor Swift Seen Engaging with Friend at Chiefs Game
+
+- first seen: 2026-12-05 17:25 UTC | category: sighting | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: Taylor Swift was caught on camera having a conversation with a friend during a Kansas City Chiefs game. The moment has drawn attention from fans and the media.
+- sources:
+  - [unverified] HELLO! — https://www.hellomagazine.com/us/939252/taylor-swifts-loaded-exchange-with-friend-caught-on-camera/
+  - [unverified] Newser — https://www.newser.com/story/401145/speculation-swirls-over-taylor-swifts-appearance-at-chiefs-game.html
 
 ## Taylor Swift Discusses Directing a Movie Again
 
@@ -1007,11 +1016,3 @@ Stories: 120
 - summary: Taylor Swift delivered an award speech at The Hollywood Reporter's Women in Entertainment Brunch, highlighting her views and experiences in the industry.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/awards/taylor-swift-speech-leadership-award-women-in-entertainment-1236393312/
-
-## Taylor Swift Advocates for Music Protection Against AI Legislation
-
-- first seen: 2026-12-02 23:36 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is voicing her concerns regarding the impact of AI on her music and supporting legislative measures aimed at protecting artists' rights. The discussion centers on various proposed bills that address these concerns.
-- sources:
-  - [unverified] Newsweek — https://www.newsweek.com/entertainment/taylor-swift-ai-music-no-fakes-train-act-12787723
