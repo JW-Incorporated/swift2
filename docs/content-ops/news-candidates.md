@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Journalist Warns of Risks Faced by Taylor Swift from Fan Harassment
+
+- first seen: 2026-12-05 18:51 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A journalist has raised concerns about Taylor Swift's relationship with her fans, suggesting that years of harassment could pose significant challenges for her. The article highlights the potential negative impact of such fan behavior on her career.
+- sources:
+  - [unverified] Complex — https://www.complex.com/music/a/bernadette-giacomazzo/taylor-swift-downfall-swifties-buzzfeed
+
 ## Taylor Swift Seen Engaging with Friend at Chiefs Game
 
 - first seen: 2026-12-05 17:25 UTC | category: sighting | importance: 5
@@ -78,9 +86,10 @@ Stories: 120
 ## Travis Kelce Addresses Impact on His Reputation After Marrying Taylor Swift
 
 - first seen: 2026-12-05 11:44 UTC | category: relationship | importance: 6
-- verification_status: single_source | source_count: 0
+- verification_status: rumor | source_count: 1
 - summary: In a recent interview, Travis Kelce expressed his feelings on the criticism he has faced regarding his reputation since marrying Taylor Swift, describing it as 'insulting'.
 - sources:
+  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swift-s-pregnancy-rumors-take-a-new-turn-after-lip-reader-decodes-her-viral-interaction-at-travis-kelce-s-game-12422846
   - [unverified] Yahoo News Singapore — https://news.google.com/rss/articles/CBMihgFBVV95cUxNZHlmdy1TeFBNTlUtWU41MWxvX1M0dkdpNTc2czBXeG9rQ2sxMk9SeGVBN3RzTTR4dEZkbWR6Wk43dzNpU1JyOGtkSHFRNHk1Zk9SRkhzUldBLTJzek5idFo2RkRPcXhwd3lXQlY4ekVxOGttLTBRekM5dHQzM3Y1dm9YVWdCZw?oc=5
 
 ## Taylor Swift Discusses Her Eating Disorder and Its Impact
@@ -1006,11 +1015,3 @@ Stories: 120
 - summary: Taylor Swift is voicing her concerns regarding the impact of AI on her music and supporting legislative measures aimed at protecting artists' rights. The discussion centers on various proposed bills that address these concerns.
 - sources:
   - [unverified] Newsweek — https://www.newsweek.com/entertainment/taylor-swift-ai-music-no-fakes-train-act-12787723
-
-## Taylor Swift Accepts Leadership Award, Shares Insights on Leadership
-
-- first seen: 2026-12-02 23:36 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift received the Sherry Lansing Leadership Award at the Women in Entertainment Gala, where she shared her perspectives on effective leadership drawn from her experiences.
-- sources:
-  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-sherry-lansing-women-leadership-award-speech-1235667913/
