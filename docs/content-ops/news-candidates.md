@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Tomi Lahren Comments on Taylor Swift Pregnancy Speculation
+
+- first seen: 2026-12-05 13:35 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Tomi Lahren has shared her thoughts regarding the ongoing speculation about Taylor Swift's potential pregnancy. This remark comes amidst ongoing discussions in the media.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/mets-coach-j-p-arencibia-130056823.html
+
 ## Taylor Swift's sweater, linked to pregnancy rumors, was purchased years prior
 
 - first seen: 2026-12-05 11:44 UTC | category: fashion | importance: 5
@@ -1005,11 +1013,3 @@ Stories: 120
 - summary: Taylor Swift was spotted in a pastel-pink minidress reminiscent of her 'Lover' era, as reported by Harper's BAZAAR.
 - sources:
   - [established] Harper's BAZAAR — https://www.harpersbazaar.com/celebrity/latest/a74591423/taylor-swift-pink-valentino-minidress-women-in-entertainment-gala-red-carpet-photos-easter-eggs/
-
-## Taylor Swift Showcases Icy Pink Look at Hollywood Reporter Event
-
-- first seen: 2026-12-02 22:31 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: At a recent Hollywood Reporter event, Taylor Swift wore a monochromatic ice pink outfit, highlighting her stylish winter glam. The look demonstrates her flair for fashion even in colder months.
-- sources:
-  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-icy-pink-glam-thr-breakfast-gala-1239476607/
