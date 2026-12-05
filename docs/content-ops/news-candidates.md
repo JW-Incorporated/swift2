@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Tomi Lahren Denies Taylor Swift Pregnancy Rumors
+
+- first seen: 2026-12-05 04:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Tomi Lahren has publicly addressed and refuted rumors regarding Taylor Swift's potential pregnancy. The speculation had been circulating in the media but Lahren's comments aim to clarify the situation.
+- sources:
+  - [unverified] BVM Sports — https://bvmsports.com/2026/12/04/tomi-lahren-pushes-back-on-taylor-swift-pregnancy-rumors/
+
 ## Taylor Swift's Sweater Sparks Speculation
 
 - first seen: 2026-12-05 02:51 UTC | category: fashion | importance: 5
@@ -1003,11 +1011,3 @@ Stories: 120
 - summary: Taylor Swift showcased a simple Valentino minidress with sparkling details at the Women in Entertainment Breakfast Gala, an event hosted by The Hollywood Reporter.
 - sources:
   - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-valentino-dress-thr-women-in-entertainment-1239476335/
-
-## Taylor Swift Receives Sherry Lansing Leadership Award
-
-- first seen: 2026-12-02 20:32 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been honored with the Sherry Lansing Leadership Award, recognizing her contributions and leadership. The award highlights her influence in the entertainment industry and beyond.
-- sources:
-  - [unverified] Detroit Free Press — https://www.freep.com/videos/entertainment/celebrities/2026/12/02/taylor-swift-sherry-lansing-leadership-award/93056419007/
