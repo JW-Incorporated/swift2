@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## NYC Tax Impacts High-Profile Figures Including Taylor Swift
+
+- first seen: 2026-12-05 21:41 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A proposed NYC tax could affect numerous high-profile individuals, including Taylor Swift and Donald Trump, among many others. This tax could have widespread implications for the city's wealthy residents.
+- sources:
+  - [unverified] NewsNation — https://www.newsnationnow.com/us-news/northeast/nyc-home-tax-impact-trump-swift/
+
 ## Taylor Swift Praises Sabrina Carpenter as a Collaborator
 
 - first seen: 2026-12-05 20:41 UTC | category: music | importance: 7
@@ -1008,11 +1016,3 @@ Stories: 120
 - summary: Taylor Swift has been awarded a Hollywood Leadership Honor, highlighting her influence in the entertainment industry. This recognition accompanies discussions about her potential Oscar nomination.
 - sources:
   - [unverified] GV Wire — https://gvwire.com/2026/12/02/taylor-swift-wins-hollywood-leadership-honor-with-oscar-in-sight/
-
-## Taylor Swift Shows Vintage Glam at Red Carpet Event
-
-- first seen: 2026-12-02 23:36 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: At a recent red carpet event, Taylor Swift showcased a vintage glam look featuring a bouncy ponytail and sparkly winter nails. The style drew attention for its elegant and festive touches.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-brings-vintage-glam-205958831.html
