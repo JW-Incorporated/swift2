@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift's sweater, linked to pregnancy rumors, was purchased years prior
+
+- first seen: 2026-12-05 11:44 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Reports indicate that the sweater worn by Taylor Swift, which sparked pregnancy rumors, was actually bought years ago, not recently. The item has gained viral attention after being associated with speculation.
+- sources:
+  - [unverified] Yahoo — https://news.google.com/rss/articles/CBMitAFBVV95cUxOdkl3RmJyRFpYTkg0VGY1enduNmNIV2wwVDlEdUU3QVdDWVZ1RXc2VFJkZXR1R3BYdmUwX3VEZFV5OGFtLVlWV2VFdnZ4bGgyZF9kWWR1WV9kLU0zRHpSeDhGeGl5WGtoSXpHa1kxTHlNOXFpbDVIWWJFdWx2ejBqdnlaQWhQRl8wdG43LVRVZ0FIQ1JZU1JOc1ppRDNxbGp2QTlJUzdFN1NfbUZDWnJDbFRXUGo?oc=5
+
+## Travis Kelce Addresses Impact on His Reputation After Marrying Taylor Swift
+
+- first seen: 2026-12-05 11:44 UTC | category: relationship | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: In a recent interview, Travis Kelce expressed his feelings on the criticism he has faced regarding his reputation since marrying Taylor Swift, describing it as 'insulting'.
+- sources:
+  - [unverified] Yahoo News Singapore — https://news.google.com/rss/articles/CBMihgFBVV95cUxNZHlmdy1TeFBNTlUtWU41MWxvX1M0dkdpNTc2czBXeG9rQ2sxMk9SeGVBN3RzTTR4dEZkbWR6Wk43dzNpU1JyOGtkSHFRNHk1Zk9SRkhzUldBLTJzek5idFo2RkRPcXhwd3lXQlY4ekVxOGttLTBRekM5dHQzM3Y1dm9YVWdCZw?oc=5
+
 ## Taylor Swift Discusses Her Eating Disorder and Its Impact
 
 - first seen: 2026-12-05 07:47 UTC | category: music | importance: 7
@@ -997,19 +1013,3 @@ Stories: 120
 - summary: At a recent Hollywood Reporter event, Taylor Swift wore a monochromatic ice pink outfit, highlighting her stylish winter glam. The look demonstrates her flair for fashion even in colder months.
 - sources:
   - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-icy-pink-glam-thr-breakfast-gala-1239476607/
-
-## Taylor Swift Shows Off Her Latest Manicure in Vogue
-
-- first seen: 2026-12-02 22:31 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift's recent manicure has garnered attention, as featured in Vogue. The style reflects her current aesthetic and adds to her public persona.
-- sources:
-  - [established] Vogue — https://www.vogue.com/article/taylor-swift-daisy-nails
-
-## Taylor Swift Opens Up About Wedding Dress Discourse
-
-- first seen: 2026-12-02 22:31 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift discusses the public conversation surrounding her wedding dress and related photos, highlighting her perspective on the matter.
-- sources:
-  - [unverified] Entertainment Weekly — https://ew.com/taylor-swift-finally-gives-update-on-feature-film-directing-debut-12295249
