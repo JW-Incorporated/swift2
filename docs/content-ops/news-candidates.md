@@ -107,14 +107,6 @@ Stories: 120
 - sources:
   - [established] Variety — https://variety.com/2026/artisans/news/toy-story-5-andrew-stanton-jessie-arc-taylor-swift-1236966281/
 
-## Julia Roberts Connects with George Kittle at Taylor Swift's Wedding
-
-- first seen: 2026-12-05 00:51 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Julia Roberts, a fan of the 49ers, reportedly exchanged contact information with NFL player George Kittle during Taylor Swift's wedding. The event highlights connections among celebrities in attendance.
-- sources:
-  - [unverified] SFGATE — https://www.sfgate.com/49ers/article/49ers-fan-julia-roberts-22565398.php
-
 ## Internet Buzzes with Pregnancy Odds for Taylor Swift
 
 - first seen: 2026-12-05 00:51 UTC | category: relationship | importance: 5
@@ -130,6 +122,15 @@ Stories: 120
 - summary: Taylor Swift is back in the writing spotlight with a new project titled 'Hung Up'. The details surrounding this endeavor highlight her engaging return to written expression.
 - sources:
   - [unverified] Hung Up | Hunter Harris — https://hunterharris.substack.com/p/taylor-swift-makes-her-triumphant
+
+## Julia Roberts Connects with George Kittle at Taylor Swift's Wedding
+
+- first seen: 2026-12-05 00:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Julia Roberts, a fan of the 49ers, reportedly exchanged contact information with NFL player George Kittle during Taylor Swift's wedding. The event highlights connections among celebrities in attendance.
+- sources:
+  - [unverified] SFGATE — https://www.sfgate.com/49ers/article/49ers-fan-julia-roberts-22565398.php
+  - [unverified] Yahoo Entertainment UK — https://uk.movies.yahoo.com/toy-story-5-director-still-080000574.html
 
 ## Taylor Swift Acknowledges Influential Musicians
 
