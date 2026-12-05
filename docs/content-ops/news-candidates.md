@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Megyn Kelly Criticizes Taylor Swift's Wedding Dress Reveal
+
+- first seen: 2026-12-05 05:47 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Megyn Kelly has expressed her discontent with Taylor Swift's limited glimpse at her wedding dress, describing it as 'a crumb' for fans. The remarks highlight ongoing discussions about celebrity visibility and fan expectations.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/04/entertainment/megyn-kelly-takes-aim-at-taylor-swift-for-giving-fans-not-a-crumb-of-a-look-at-her-wedding-dress/
+
+## Taylor Swift's Game Day Fashion Featured in Vogue
+
+- first seen: 2026-12-05 05:47 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Vogue highlights Taylor Swift's outfits worn during game days, showcasing her unique style. The article presents a collection of her looks that have caught attention during various sporting events.
+- sources:
+  - [established] Vogue — https://www.vogue.com/slideshow/taylor-swift-game-day-outfits
+
 ## Tomi Lahren Denies Taylor Swift Pregnancy Rumors
 
 - first seen: 2026-12-05 04:51 UTC | category: relationship | importance: 5
@@ -995,19 +1011,3 @@ Stories: 120
 - summary: Taylor Swift has welcomed actress Julia Roberts into her New York City townhouse, as reported by Realtor.com.
 - sources:
   - [unverified] Realtor.com — https://www.realtor.com/news/celebrity-real-estate/taylor-swift-julia-roberts-interview-new-york-city-townhouse-wedding-travis-kelce/
-
-## Taylor Swift Discusses Fans’ Eras Tour Dress Code and Friendship Bracelets
-
-- first seen: 2026-12-02 21:31 UTC | category: tour | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift reflects on the dress code established by her fans during the Eras Tour, along with their enthusiasm for creating and exchanging friendship bracelets.
-- sources:
-  - [established] People — https://people.com/taylor-swift-reacts-fans-friendship-bracelets-eras-tour-dress-code-12295283
-
-## Taylor Swift Attends Women in Entertainment Breakfast Gala in Valentino Minidress
-
-- first seen: 2026-12-02 21:31 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift showcased a simple Valentino minidress with sparkling details at the Women in Entertainment Breakfast Gala, an event hosted by The Hollywood Reporter.
-- sources:
-  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-valentino-dress-thr-women-in-entertainment-1239476335/
