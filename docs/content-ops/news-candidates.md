@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Julia Roberts Connects with George Kittle at Taylor Swift's Wedding
+
+- first seen: 2026-12-05 00:51 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Julia Roberts, a fan of the 49ers, reportedly exchanged contact information with NFL player George Kittle during Taylor Swift's wedding. The event highlights connections among celebrities in attendance.
+- sources:
+  - [unverified] SFGATE — https://www.sfgate.com/49ers/article/49ers-fan-julia-roberts-22565398.php
+
+## Internet Buzzes with Pregnancy Odds for Taylor Swift
+
+- first seen: 2026-12-05 00:51 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The internet has begun speculating on Taylor Swift's potential pregnancy, with betting odds emerging on the topic. While the discussions are widespread, there is no official confirmation from Swift regarding this matter.
+- sources:
+  - [established] Fox News — https://www.foxnews.com/outkick-betting/taylor-swift-pregnancy-odds-internet-betting-bump
+
+## Taylor Swift Returns to Writing with New Project
+
+- first seen: 2026-12-05 00:51 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is back in the writing spotlight with a new project titled 'Hung Up'. The details surrounding this endeavor highlight her engaging return to written expression.
+- sources:
+  - [unverified] Hung Up | Hunter Harris — https://hunterharris.substack.com/p/taylor-swift-makes-her-triumphant
+
 ## Taylor Swift Acknowledges Influential Musicians
 
 - first seen: 2026-12-04 23:51 UTC | category: music | importance: 6
@@ -987,27 +1011,3 @@ Stories: 120
 - summary: In a recent article by Vulture, Taylor Swift shares her concerns regarding artificial intelligence. The discussion highlights her stance on the implications of AI in the music industry.
 - sources:
   - [unverified] Vulture — https://www.vulture.com/article/taylor-swift-ai-music.html
-
-## Taylor Swift Influences Awards Season Fashion Choices
-
-- first seen: 2026-12-02 19:31 UTC | category: fashion | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is making her mark on the fashion scene this awards season, showcasing her unique style and influencing how attendees dress. Her choices have drawn attention from fans and fashion critics alike.
-- sources:
-  - [established] Vogue — https://www.vogue.com/article/taylor-swift-awards-season-valentino-garavani-dress
-
-## Taylor Swift Declares Baby Pink as Color of the Moment
-
-- first seen: 2026-12-02 19:31 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent feature, Taylor Swift has declared baby pink as the color of the moment, as highlighted in a photo collection. The article showcases various styles and looks that embody this trendy color.
-- sources:
-  - [unverified] Allure — https://www.allure.com/story/taylor-swift-baby-pink-makeup
-
-## Taylor Swift Wears Bejeweled Minidress at Women in Entertainment Event
-
-- first seen: 2026-12-02 19:31 UTC | category: fashion | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: At a Women in Entertainment event in Los Angeles, Taylor Swift displayed her wedding rings while wearing a striking bejeweled minidress. The appearance highlights her fashion sense and presence at notable industry gatherings.
-- sources:
-  - [established] Elle — https://www.elle.com/culture/celebrities/a74591210/taylor-swift-wedding-rings-bejeweled-minidress-la-event/
