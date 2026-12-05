@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Andrew Stanton Discusses Taylor Swift's Involvement in Toy Story 5
+
+- first seen: 2026-12-05 01:51 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Director Andrew Stanton talks about his return to the Toy Story franchise and hints at Taylor Swift's role in the film. He also mentions exploring Jessie's character arc in the upcoming installment.
+- sources:
+  - [established] Variety — https://variety.com/2026/artisans/news/toy-story-5-andrew-stanton-jessie-arc-taylor-swift-1236966281/
+
 ## Julia Roberts Connects with George Kittle at Taylor Swift's Wedding
 
 - first seen: 2026-12-05 00:51 UTC | category: relationship | importance: 5
@@ -1003,11 +1011,3 @@ Stories: 120
 - summary: Taylor Swift discusses her reasons for not sharing photos of her wedding dress, as reported by TODAY.com. The singer's comments come as fans express curiosity about her private moments.
 - sources:
   - [established] Today — https://www.today.com/popculture/taylor-swift-talks-wedding-dress-photos-rcna612405
-
-## Taylor Swift Expresses Skepticism Towards AI
-
-- first seen: 2026-12-02 19:31 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In a recent article by Vulture, Taylor Swift shares her concerns regarding artificial intelligence. The discussion highlights her stance on the implications of AI in the music industry.
-- sources:
-  - [unverified] Vulture — https://www.vulture.com/article/taylor-swift-ai-music.html
