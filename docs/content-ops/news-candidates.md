@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Brittany Mahomes Spotted in Taylor Swift's Suite During Game
+
+- first seen: 2026-12-05 02:51 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Brittany Mahomes was seen enjoying a Chiefs game in Taylor Swift's suite as the team secured a win. This sighting highlights the close relationships between celebrities at major sporting events.
+- sources:
+  - [established] People — https://people.com/pregnant-brittany-mahomes-hangs-out-taylor-swift-during-chiefs-win-12337423
+
+## Tomi Lahren Addresses Pregnancy Speculation Surrounding Taylor Swift
+
+- first seen: 2026-12-05 02:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Tomi Lahren defends Taylor Swift against rumors of pregnancy, stating that wearing a baggy sweater does not imply pregnancy. The comment highlights the scrutiny celebrity appearances often face.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/woman-indeed-wear-baggy-sweater-021253421.html
+
+## Taylor Swift's Sweater Sparks Speculation
+
+- first seen: 2026-12-05 02:51 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent choice of a baggy sweater has generated significant buzz among fans and media, leading to various speculations. The emphasis on her fashion choice highlights its impact on public discourse.
+- sources:
+  - [unverified] The Daily Beast — https://www.thedailybeast.com/obsessed/taylor-swifts-baggy-sweater-sparks-pregnancy-rumors
+
 ## Andrew Stanton Discusses Taylor Swift's Involvement in Toy Story 5
 
 - first seen: 2026-12-05 01:51 UTC | category: business | importance: 5
@@ -987,27 +1011,3 @@ Stories: 120
 - summary: Taylor Swift has been honored with the Sherry Lansing Leadership Award, recognizing her contributions and leadership. The award highlights her influence in the entertainment industry and beyond.
 - sources:
   - [unverified] Detroit Free Press — https://www.freep.com/videos/entertainment/celebrities/2026/12/02/taylor-swift-sherry-lansing-leadership-award/93056419007/
-
-## Taylor Swift Comments on AI and Internet Issues
-
-- first seen: 2026-12-02 20:32 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift addresses concerns regarding artificial intelligence and its impact on the internet in a recent statement. Her remarks highlight ongoing discussions in the entertainment industry about technology and creativity.
-- sources:
-  - [unverified] Channel 3000 — https://www.channel3000.com/news/taylor-swift-speaks-out-against-ai-and-the-internet/article_5f2c38ae-fc67-5cc3-9f22-78ce6cec5b1e.html
-
-## Mary Beth Barone's Speech References Taylor Swift's Wedding at Gala
-
-- first seen: 2026-12-02 20:32 UTC | category: fashion | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Mary Beth Barone kicked off The Hollywood Reporter's Women in Entertainment Gala with a comedic speech referencing Taylor Swift's wedding, among other topics. The event, attended by 600 industry leaders, highlighted women's contributions in Hollywood.
-- sources:
-  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/news/general-news/mary-beth-barone-jokes-taylor-swift-elizabeth-holmes-1236767689/
-
-## Taylor Swift Addresses Lack of Wedding Dress Photos
-
-- first seen: 2026-12-02 19:31 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift discusses her reasons for not sharing photos of her wedding dress, as reported by TODAY.com. The singer's comments come as fans express curiosity about her private moments.
-- sources:
-  - [established] Today — https://www.today.com/popculture/taylor-swift-talks-wedding-dress-photos-rcna612405
