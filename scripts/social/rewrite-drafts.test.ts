@@ -2,10 +2,17 @@
 // paths the pipeline has to get right: fail -> rewrite -> pass, and
 // fail -> rewrite -> fail again (where nothing is dispatched and the draft is
 // left for the ordinary stale-draft retirement, exactly as before).
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { REWRITE_SYSTEM_PROMPT, buildRewriteUserMessage, failingDimensions, findSibling, rewriteItem, validateRewrite } from './rewrite-drafts.mjs';
 import { judgeItem, judgedThisRun } from './judge-drafts.mjs';
 import { JUDGE_MODEL, bodyHash, checkJudge } from './lib/judge-rubric.mjs';
+import { loadStrategyParams } from './lib/strategy-params.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const BANNED: string[] = loadStrategyParams(path.resolve(__dirname, '..', '..')).openers.bannedOpeners;
 
 const scored = (over: Record<string, number> = {}) => ({
   onVoice: 4, specific: 4, formula: 4, notEmbarrassed: 4,
@@ -58,20 +65,60 @@ describe('buildRewriteUserMessage', () => {
 describe('validateRewrite', () => {
   const item = draft({ body: 'the bridge still wrecks me 😭 https://longlivets.com/eras/reputation?utm_source=x' });
 
-  it('accepts a different, in-limit caption that keeps the same links', () => {
-    expect(validateRewrite(item, 'thirty seconds on camera and that bridge existed 😭 https://longlivets.com/eras/reputation?utm_source=x')).toEqual([]);
+  it('accepts a different, in-limit caption that keeps the same links', async () => {
+    expect(await validateRewrite(item, 'thirty seconds on camera and that bridge existed 😭 https://longlivets.com/eras/reputation?utm_source=x')).toEqual([]);
   });
 
-  it('refuses an unchanged caption, a dropped or invented link, and an over-limit X caption', () => {
-    expect(validateRewrite(item, item.body)).toContain('rewrite: the caption came back unchanged.');
-    expect(validateRewrite(item, 'the bridge still wrecks me 😭').join(' ')).toContain('the link set changed');
-    expect(validateRewrite(item, `${item.body} https://example.com/new`).join(' ')).toContain('the link set changed');
-    expect(validateRewrite(item, `${'x'.repeat(300)} https://longlivets.com/eras/reputation?utm_source=x`).join(' ')).toContain("exceeds x's 280-weighted character limit");
+  it('refuses an unchanged caption, a dropped or invented link, and an over-limit X caption', async () => {
+    expect(await validateRewrite(item, item.body)).toContain('rewrite: the caption came back unchanged.');
+    expect((await validateRewrite(item, 'the bridge still wrecks me 😭')).join(' ')).toContain('the link set changed');
+    expect((await validateRewrite(item, `${item.body} https://example.com/new`)).join(' ')).toContain('the link set changed');
+    expect((await validateRewrite(item, `${'x'.repeat(300)} https://longlivets.com/eras/reputation?utm_source=x`)).join(' ')).toContain("exceeds x's 280-weighted character limit");
   });
 
-  it('refuses a caption the deterministic voice gates would fail anyway', () => {
+  it('refuses a caption the deterministic voice gates would fail anyway', async () => {
     const candidate = "it isn't a bridge, it's the whole song 😭 https://longlivets.com/eras/reputation?utm_source=x";
-    expect(validateRewrite(item, candidate).join(' ')).toContain('contrast frame');
+    expect((await validateRewrite(item, candidate)).join(' ')).toContain('contrast frame');
+  });
+
+  it('refuses a caption opening with a banned opener, with the opener: finding', async () => {
+    const candidate = `${BANNED[0]} that bridge still wrecks me 😭 https://longlivets.com/eras/reputation?utm_source=x`;
+    expect((await validateRewrite(item, candidate)).join(' ')).toContain('opener: body opens with');
+  });
+
+  it('refuses a caption whose first words match another recent post or queued draft, but not its own file', async () => {
+    const link = 'https://longlivets.com/eras/reputation?utm_source=x';
+    const candidate = `thirty seconds on camera and that bridge existed 😭 ${link}`;
+    const other = { file: 'other.json', body: 'thirty seconds on camera and that bridge existed in a totally different way' };
+    expect((await validateRewrite(item, candidate, { file: 'mine.json', openerContext: [other] })).join(' ')).toContain('match other.json');
+    expect(await validateRewrite(item, candidate, { file: 'mine.json', openerContext: [{ file: 'mine.json', body: candidate }] })).toEqual([]);
+  });
+
+  it('refuses a caption checkVoice flags (wire attribution)', async () => {
+    const candidate = 'Billboard reports that the bridge is the best part of the song 😭 https://longlivets.com/eras/reputation?utm_source=x';
+    expect((await validateRewrite(item, candidate)).join(' ')).toContain('voice (');
+  });
+});
+
+describe('rewrite gate parity with checkDraft', () => {
+  // Every check* in checkDraft's return list that takes the caption must either run in the
+  // rewrite gate or be named here as not caption-dependent. A new rule fails this until decided.
+  const GATED = ['checkVoice', 'checkOpeners', 'checkFirstWordDiversity', 'checkVoiceStyle'];
+  const NOT_CAPTION_DEPENDENT = [
+    'checkSchema', 'checkCampaignPair', 'checkSimultaneousPair', 'checkCrossPostCopy', 'checkFastLaneDisplacement',
+    'checkNewsExtra', 'checkLength', 'checkMedia', 'checkPhotoReuse', 'checkVideoReuse', 'checkExperiment',
+    'checkCritique', 'checkJudge', 'checkImageReuse',
+  ];
+
+  it('knows every check function checkDraft calls', () => {
+    const src = readFileSync(path.join(__dirname, 'check-drafts.mjs'), 'utf8');
+    const start = src.indexOf('export async function checkDraft(');
+    const body = src.slice(start, src.indexOf('export function isWarningFinding'));
+    const called = [...new Set([...body.matchAll(/\b(check[A-Z]\w*)\(/g)].map((m) => m[1]))].filter((n) => n !== 'checkDraft');
+    const unknown = called.filter((n) => !GATED.includes(n) && !NOT_CAPTION_DEPENDENT.includes(n));
+    expect(unknown).toEqual([]);
+    const gate = readFileSync(path.join(__dirname, 'rewrite-drafts.mjs'), 'utf8');
+    for (const name of GATED) expect(gate).toContain(`${name}(`);
   });
 });
 
@@ -164,10 +211,10 @@ describe('sibling similarity', () => {
     expect(REWRITE_SYSTEM_PROMPT).toContain('<sibling>');
   });
 
-  it('rejects a candidate over the cross-post threshold against its sibling', () => {
-    expect(validateRewrite(draft(), near, { siblingBody: igBody }).join(' ')).toContain('similar to its cross-post sibling');
-    expect(validateRewrite(draft(), distinct, { siblingBody: igBody })).toEqual([]);
-    expect(validateRewrite(draft(), near)).toEqual([]);
+  it('rejects a candidate over the cross-post threshold against its sibling', async () => {
+    expect((await validateRewrite(draft(), near, { siblingBody: igBody })).join(' ')).toContain('similar to its cross-post sibling');
+    expect(await validateRewrite(draft(), distinct, { siblingBody: igBody })).toEqual([]);
+    expect(await validateRewrite(draft(), near)).toEqual([]);
   });
 
   it('retries once with the findings, and accepts a distinct second candidate', async () => {
@@ -211,6 +258,43 @@ describe('sibling similarity', () => {
     expect(findSibling('x.json', items).body).toBe('ig rewritten');
     expect(findSibling('other.json', items)).toBeUndefined();
     expect(findSibling('x.json', new Map([['x.json', draft({ campaign: '' })]]))).toBeUndefined();
+  });
+});
+
+describe('opener rules in the rewrite loop', () => {
+  type Req = { user: string; system: string };
+  const failedX = async () => (await judgeItem(draft(), { claude: async () => ({ status: 'ok', data: scored({ onVoice: 3 }) }), now })).item;
+  const bad = `${BANNED[0]} that bridge lives in my head 😭`;
+  const good = 'thirty seconds. one take. and the getaway car bridge existed 😭';
+
+  it('tells the model the banned openers before it writes', async () => {
+    const systems: string[] = [];
+    await rewriteItem(await failedX(), { claude: async (req: Req) => { systems.push(req.system); return { status: 'ok', data: { body: good, changes: '' } }; }, now });
+    expect(systems[0]).toContain(JSON.stringify(BANNED[0]));
+    expect(REWRITE_SYSTEM_PROMPT).toContain(JSON.stringify(BANNED[BANNED.length - 1]));
+  });
+
+  it('a banned opener first, a clean second reply: retried with the opener finding, outcome ok', async () => {
+    const users: string[] = [];
+    const replies = [bad, good];
+    const { item, outcome } = await rewriteItem(await failedX(), {
+      claude: async (req: Req) => { users.push(req.user); return { status: 'ok', data: { body: replies[users.length - 1], changes: 'c' } }; },
+      now,
+    });
+    expect(outcome.status).toBe('ok');
+    expect(item.body).toBe(good);
+    expect(users).toHaveLength(2);
+    expect(users[1]).toContain('opener: body opens with');
+  });
+
+  it('a banned opener both times: rejected, the original stands untouched', async () => {
+    const failed = await failedX();
+    const r = await rewriteItem(failed, { claude: async () => ({ status: 'ok', data: { body: bad, changes: '' } }), now });
+    expect(r.outcome.status).toBe('rejected');
+    expect(r.item).toEqual(failed);
+    expect(r.item.body).toBe(failed.body);
+    expect(r.item.critique.judge).toBeTruthy();
+    expect(r.item.critique.rewrite).toBeUndefined();
   });
 });
 
