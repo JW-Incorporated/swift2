@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Gracie Abrams Attributes ‘Surprise Song’ Inspiration to Taylor Swift
+
+- first seen: 2026-12-05 06:47 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Gracie Abrams has publicly credited Taylor Swift for inspiring her idea for a 'Surprise Song.' This acknowledgment highlights the influence Swift has on fellow artists in the music industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/concerts/articles/gracie-abrams-credits-taylor-swift-063114871.html
+
 ## Megyn Kelly Criticizes Taylor Swift's Wedding Dress Reveal
 
 - first seen: 2026-12-05 05:47 UTC | category: fashion | importance: 5
@@ -123,14 +131,6 @@ Stories: 120
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/best-auntie-charissa-thompson-praises-230219466.html
 
-## Kansas City Shop Offers Chance to Buy Taylor Swift's Chiefs Sweater
-
-- first seen: 2026-12-04 23:47 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A Kansas City shop is offering fans the opportunity to purchase the Chiefs sweater worn by Taylor Swift. The item has generated interest following its appearance during Swift's recent public outings.
-- sources:
-  - [unverified] KCTV — https://www.kctv5.com/2026/12/04/want-taylor-swifts-chiefs-sweater-kansas-city-shop-says-theres-chance/
-
 ## Pregnancy Rumors About Taylor Swift Resurface After Recent Comments
 
 - first seen: 2026-12-04 23:47 UTC | category: relationship | importance: 5
@@ -154,6 +154,15 @@ Stories: 120
 - summary: ‘The Odyssey’ has surpassed ‘Barbie’ in nominations at the Critics Choice Awards, and Taylor Swift has also received a nomination. This highlights the growing impact of both the film and Swift within the award circuit.
 - sources:
   - [established] People — https://people.com/the-odyssey-breaks-barbie-critics-choice-awards-nominations-record-taylor-swift-12337884
+
+## Kansas City Shop Offers Chance to Buy Taylor Swift's Chiefs Sweater
+
+- first seen: 2026-12-04 23:47 UTC | category: fashion | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: A Kansas City shop is offering fans the opportunity to purchase the Chiefs sweater worn by Taylor Swift. The item has generated interest following its appearance during Swift's recent public outings.
+- sources:
+  - [unverified] FOX4KC.com — https://fox4kc.com/news/taylor-swifts-vintage-chiefs-sweater-boosts-business-at-kansas-city-boutique/
+  - [unverified] KCTV — https://www.kctv5.com/2026/12/04/want-taylor-swifts-chiefs-sweater-kansas-city-shop-says-theres-chance/
 
 ## Taylor Swift Sparks Pregnancy Rumors at Chiefs-Rams Game
 
@@ -1003,11 +1012,3 @@ Stories: 120
 - summary: Julia Roberts revealed that her children persuaded her to join Taylor Swift on stage during the 1989 World Tour, expressing her initial fear about the experience. This highlights the influence of her family on her public appearances.
 - sources:
   - [established] People — https://people.com/julia-roberts-says-her-kids-encouraged-her-to-join-taylor-swift-on-stage-during-the-1989-world-tour-12294491
-
-## Taylor Swift Hosts Julia Roberts at NYC Townhouse
-
-- first seen: 2026-12-02 21:31 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has welcomed actress Julia Roberts into her New York City townhouse, as reported by Realtor.com.
-- sources:
-  - [unverified] Realtor.com — https://www.realtor.com/news/celebrity-real-estate/taylor-swift-julia-roberts-interview-new-york-city-townhouse-wedding-travis-kelce/
