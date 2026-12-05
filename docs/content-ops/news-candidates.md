@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Discusses Directing a Movie Again
+
+- first seen: 2026-12-05 15:30 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has revisited the topic of directing a movie, sparking confusion among fans regarding her intentions. Further details about her plans or potential projects were not specified in the discussion.
+- sources:
+  - [unverified] Cinemablend — https://www.cinemablend.com/movies/taylor-swift-finally-talked-about-directing-movie-again-confused
+
+## Taylor Swift Discusses Heartbreak in Recent Interview
+
+- first seen: 2026-12-05 15:30 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, Taylor Swift shared an emotional insight about something that 'really broke my heart,' clarifying that it wasn't related to a romantic relationship. This revelation highlights her candidness in addressing personal feelings.
+- sources:
+  - [unverified] PureWow — https://www.purewow.com/news/taylor-swift-reveals-what-broke-her-heart-hollywood-reporter
+
 ## Tomi Lahren Comments on Taylor Swift Pregnancy Speculation
 
 - first seen: 2026-12-05 13:35 UTC | category: relationship | importance: 5
@@ -997,19 +1013,3 @@ Stories: 120
 - summary: Taylor Swift expresses her views on the impact of artificial intelligence and the internet. Her comments highlight her stance on these contemporary issues.
 - sources:
   - [established] CNN — https://edition.cnn.com/2026/12/02/entertainment/taylor-swift-ai-wedding-dress
-
-## Taylor Swift Clarifies Inspiration Behind Her Songs
-
-- first seen: 2026-12-02 22:31 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift addresses rumors regarding her songs that are inspired by former relationships, providing clarity on the topic.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-sets-record-straight-183003757.html
-
-## Taylor Swift Wears Pastel-Pink Minidress Inspired by 'Lover' Era
-
-- first seen: 2026-12-02 22:31 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift was spotted in a pastel-pink minidress reminiscent of her 'Lover' era, as reported by Harper's BAZAAR.
-- sources:
-  - [established] Harper's BAZAAR — https://www.harpersbazaar.com/celebrity/latest/a74591423/taylor-swift-pink-valentino-minidress-women-in-entertainment-gala-red-carpet-photos-easter-eggs/
