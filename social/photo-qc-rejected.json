@@ -4639,6 +4639,12 @@
       "sha256": "5c454c8a878a1d8e2a1ab862a23131dde287797c10b2da07c1fcd04df0448e45",
       "reason": "Man in football jersey; caption's Taylor Swift focus not shown",
       "date": "2026-12-04"
+    },
+    {
+      "id": "press-08b713e04994",
+      "sha256": "30fc27ac609281a41febe53c0c451b5472140c8276aee3706326bca93606d97b",
+      "reason": "Looks like a soft, low-res TV broadcast screenshot, not a real photo",
+      "date": "2026-12-05"
     }
   ]
 }
