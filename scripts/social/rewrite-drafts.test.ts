@@ -6,13 +6,14 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { REWRITE_SYSTEM_PROMPT, buildRewriteUserMessage, failingDimensions, findSibling, rewriteItem, validateRewrite } from './rewrite-drafts.mjs';
+import { REWRITE_SYSTEM_PROMPT, buildRewriteUserMessage, failingDimensions, findSibling, openerContextFor, rewriteItem, validateRewrite } from './rewrite-drafts.mjs';
 import { judgeItem, judgedThisRun } from './judge-drafts.mjs';
 import { JUDGE_MODEL, bodyHash, checkJudge } from './lib/judge-rubric.mjs';
 import { loadStrategyParams } from './lib/strategy-params.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BANNED: string[] = loadStrategyParams(path.resolve(__dirname, '..', '..')).openers.bannedOpeners;
+const OPENERS = loadStrategyParams(path.resolve(__dirname, '..', '..')).openers;
+const BANNED: string[] = OPENERS.bannedOpeners;
 
 const scored = (over: Record<string, number> = {}) => ({
   onVoice: 4, specific: 4, formula: 4, notEmbarrassed: 4,
@@ -94,6 +95,25 @@ describe('validateRewrite', () => {
     expect(await validateRewrite(item, candidate, { file: 'mine.json', openerContext: [{ file: 'mine.json', body: candidate }] })).toEqual([]);
   });
 
+  it('refuses an Instagram caption whose first word already opened too many recent posts', async () => {
+    const ig = draft({ platform: 'instagram', body: 'the bridge still wrecks me 😭' });
+    const candidate = 'thirty seconds on camera and that bridge existed 😭';
+    const recentIg = Array.from({ length: OPENERS.firstWordMaxRepeats + 1 }, (_, i) => ({ platform: 'instagram', body: `thirty things about era ${i}` }));
+    expect(OPENERS.firstWordWindow).toBeGreaterThan(OPENERS.firstWordMaxRepeats);
+    expect((await validateRewrite(ig, candidate, { recentIg })).join(' ')).toContain('first word "thirty"');
+    expect((await validateRewrite(ig, candidate)).join(' ')).not.toContain('first word');
+  });
+
+  it('openerContextFor swaps in the current body of a target file, by basename, and keeps the rest', () => {
+    const history = { recentPosted: [{ file: 'posted.json', body: 'a posted opener' }], recentIg: [], queue: [{ file: 'a-x.json', body: 'stale body' }, { file: 'b-x.json', body: 'another draft' }] };
+    const items = new Map([[path.join('tmp', 'pr', 'social', 'queue', 'a-x.json'), { body: 'current body' }]]);
+    expect(openerContextFor(history, items)).toEqual([
+      { file: 'posted.json', body: 'a posted opener' },
+      { file: 'a-x.json', body: 'current body' },
+      { file: 'b-x.json', body: 'another draft' },
+    ]);
+  });
+
   it('refuses a caption checkVoice flags (wire attribution)', async () => {
     const candidate = 'Billboard reports that the bridge is the best part of the song 😭 https://longlivets.com/eras/reputation?utm_source=x';
     expect((await validateRewrite(item, candidate)).join(' ')).toContain('voice (');
@@ -104,9 +124,13 @@ describe('rewrite gate parity with checkDraft', () => {
   // Every check* in checkDraft's return list that takes the caption must either run in the
   // rewrite gate or be named here as not caption-dependent. A new rule fails this until decided.
   const GATED = ['checkVoice', 'checkOpeners', 'checkFirstWordDiversity', 'checkVoiceStyle'];
+  // Caption-dependent, covered by the gate's own narrower check, not by the real function:
+  // checkCrossPostCopy by the sibling-similarity check (this run's targets only, same threshold;
+  // a sibling outside the run is not compared, #7459), checkLength by the PLATFORM_RULES limit.
+  const APPROXIMATED = ['checkCrossPostCopy', 'checkLength'];
   const NOT_CAPTION_DEPENDENT = [
-    'checkSchema', 'checkCampaignPair', 'checkSimultaneousPair', 'checkCrossPostCopy', 'checkFastLaneDisplacement',
-    'checkNewsExtra', 'checkLength', 'checkMedia', 'checkPhotoReuse', 'checkVideoReuse', 'checkExperiment',
+    'checkSchema', 'checkCampaignPair', 'checkSimultaneousPair', 'checkFastLaneDisplacement',
+    'checkNewsExtra', 'checkMedia', 'checkPhotoReuse', 'checkVideoReuse', 'checkExperiment',
     'checkCritique', 'checkJudge', 'checkImageReuse',
   ];
 
@@ -115,7 +139,7 @@ describe('rewrite gate parity with checkDraft', () => {
     const start = src.indexOf('export async function checkDraft(');
     const body = src.slice(start, src.indexOf('export function isWarningFinding'));
     const called = [...new Set([...body.matchAll(/\b(check[A-Z]\w*)\(/g)].map((m) => m[1]))].filter((n) => n !== 'checkDraft');
-    const unknown = called.filter((n) => !GATED.includes(n) && !NOT_CAPTION_DEPENDENT.includes(n));
+    const unknown = called.filter((n) => !GATED.includes(n) && !APPROXIMATED.includes(n) && !NOT_CAPTION_DEPENDENT.includes(n));
     expect(unknown).toEqual([]);
     const gate = readFileSync(path.join(__dirname, 'rewrite-drafts.mjs'), 'utf8');
     for (const name of GATED) expect(gate).toContain(`${name}(`);
