@@ -27,13 +27,29 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Discusses Her Eating Disorder and Its Impact
+
+- first seen: 2026-12-05 07:47 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has shared her experiences with an eating disorder, and recent research indicates that her openness may have influenced others positively. This discussion sheds light on mental health awareness related to eating disorders.
+- sources:
+  - [unverified] PsyPost — https://www.psypost.org/taylor-swift-opened-up-about-her-eating-disorder-research-suggests-her-words-had-real-ripple-effects/
+
+## Report Clarifies Taylor Swift's Chiefs Sweater Look
+
+- first seen: 2026-12-05 07:47 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A report has emerged addressing the speculation surrounding Taylor Swift's choice of a baggy Chiefs sweater, which some interpreted as a sign of pregnancy. The article aims to clarify the rumors and provide insight into the outfit.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/truth-behind-taylor-swift-baggy-050324232.html
+
 ## Gracie Abrams Attributes ‘Surprise Song’ Inspiration to Taylor Swift
 
 - first seen: 2026-12-05 06:47 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
+- verification_status: single_source | source_count: 1
 - summary: Gracie Abrams has publicly credited Taylor Swift for inspiring her idea for a 'Surprise Song.' This acknowledgment highlights the influence Swift has on fellow artists in the music industry.
 - sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/concerts/articles/gracie-abrams-credits-taylor-swift-063114871.html
+  - [established] Billboard — https://www.billboard.com/music/pop/gracie-abrams-taylor-swift-surprise-song-look-at-my-life-tour-1236396189/
 
 ## Megyn Kelly Criticizes Taylor Swift's Wedding Dress Reveal
 
@@ -996,19 +1012,3 @@ Stories: 120
 - summary: Taylor Swift discusses the public conversation surrounding her wedding dress and related photos, highlighting her perspective on the matter.
 - sources:
   - [unverified] Entertainment Weekly — https://ew.com/taylor-swift-finally-gives-update-on-feature-film-directing-debut-12295249
-
-## Taylor Swift Discusses Challenges for Women Leaders in Hollywood
-
-- first seen: 2026-12-02 22:31 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: At the THR's Women in Entertainment gala, Taylor Swift accepted the Sherry Lansing Leadership Award and spoke on the scrutiny faced by successful women in leadership roles, emphasizing the resistance to those who challenge traditional systems.
-- sources:
-  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/news/general-news/taylor-swift-sherry-lansing-award-speech-1236765150/
-
-## Julia Roberts Discusses Joining Taylor Swift on Stage During 1989 Tour
-
-- first seen: 2026-12-02 21:31 UTC | category: tour | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Julia Roberts revealed that her children persuaded her to join Taylor Swift on stage during the 1989 World Tour, expressing her initial fear about the experience. This highlights the influence of her family on her public appearances.
-- sources:
-  - [established] People — https://people.com/julia-roberts-says-her-kids-encouraged-her-to-join-taylor-swift-on-stage-during-the-1989-world-tour-12294491
