@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift's Sweater Sparks Speculation
+
+- first seen: 2026-12-05 02:51 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent choice of a baggy sweater has generated significant buzz among fans and media, leading to various speculations. The emphasis on her fashion choice highlights its impact on public discourse.
+- sources:
+  - [unverified] The Daily Beast — https://www.thedailybeast.com/obsessed/taylor-swifts-baggy-sweater-sparks-pregnancy-rumors
+
 ## Brittany Mahomes Spotted in Taylor Swift's Suite During Game
 
 - first seen: 2026-12-05 02:51 UTC | category: sighting | importance: 5
@@ -42,14 +50,6 @@ Stories: 120
 - summary: Tomi Lahren defends Taylor Swift against rumors of pregnancy, stating that wearing a baggy sweater does not imply pregnancy. The comment highlights the scrutiny celebrity appearances often face.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/woman-indeed-wear-baggy-sweater-021253421.html
-
-## Taylor Swift's Sweater Sparks Speculation
-
-- first seen: 2026-12-05 02:51 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent choice of a baggy sweater has generated significant buzz among fans and media, leading to various speculations. The emphasis on her fashion choice highlights its impact on public discourse.
-- sources:
-  - [unverified] The Daily Beast — https://www.thedailybeast.com/obsessed/taylor-swifts-baggy-sweater-sparks-pregnancy-rumors
 
 ## Andrew Stanton Discusses Taylor Swift's Involvement in Toy Story 5
 
