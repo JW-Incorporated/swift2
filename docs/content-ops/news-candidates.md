@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Seen Engaging with Friend at Chiefs Game
+
+- first seen: 2026-12-05 17:25 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was caught on camera having a conversation with a friend during a Kansas City Chiefs game. The moment has drawn attention from fans and the media.
+- sources:
+  - [unverified] HELLO! — https://www.hellomagazine.com/us/939252/taylor-swifts-loaded-exchange-with-friend-caught-on-camera/
+
+## Taylor Swift Discusses Collaborator Traits in Recent Interview
+
+- first seen: 2026-12-05 17:25 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: In a Q&A with Julia Roberts for The Hollywood Reporter, Taylor Swift shared her preference for music collaborators who view creation as a liberating experience, highlighting her connection with artists like Sabrina Carpenter.
+- sources:
+  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-features/taylor-swift-julia-roberts-interview-thr-sabrina-carpenter-1236769994/
+
 ## Taylor Swift Discusses Directing a Movie Again
 
 - first seen: 2026-12-05 15:30 UTC | category: business | importance: 5
@@ -166,9 +182,10 @@ Stories: 120
 ## Julia Roberts Connects with George Kittle at Taylor Swift's Wedding
 
 - first seen: 2026-12-05 00:51 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Julia Roberts, a fan of the 49ers, reportedly exchanged contact information with NFL player George Kittle during Taylor Swift's wedding. The event highlights connections among celebrities in attendance.
 - sources:
+  - [unverified] Disney Plus — https://www.disneyplus.com/en-mh/browse/entity-6e6d8a67-a32a-4174-9669-40388153e221
   - [unverified] SFGATE — https://www.sfgate.com/49ers/article/49ers-fan-julia-roberts-22565398.php
   - [unverified] Yahoo Entertainment UK — https://uk.movies.yahoo.com/toy-story-5-director-still-080000574.html
 
@@ -997,19 +1014,3 @@ Stories: 120
 - summary: Taylor Swift received the Sherry Lansing Leadership Award at the Women in Entertainment Gala, where she shared her perspectives on effective leadership drawn from her experiences.
 - sources:
   - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-sherry-lansing-women-leadership-award-speech-1235667913/
-
-## Taylor Swift discusses potential 2028 tour plans
-
-- first seen: 2026-12-02 22:40 UTC | category: tour | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, Taylor Swift addressed speculation regarding a possible tour in 2028. Further details about her touring intentions were not disclosed.
-- sources:
-  - [unverified] E! News — https://www.eonline.com/news/1438561/is-taylor-swift-touring-in-2028-she-says-no-plans-after-eras-tour
-
-## Taylor Swift Addresses Concerns About AI and the Internet
-
-- first seen: 2026-12-02 22:31 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift expresses her views on the impact of artificial intelligence and the internet. Her comments highlight her stance on these contemporary issues.
-- sources:
-  - [established] CNN — https://edition.cnn.com/2026/12/02/entertainment/taylor-swift-ai-wedding-dress
