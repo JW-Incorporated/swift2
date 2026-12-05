@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Praises Sabrina Carpenter as a Collaborator
+
+- first seen: 2026-12-05 20:41 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift expresses admiration for Sabrina Carpenter, calling her a 'spark' and highlighting their collaborative efforts. The comments were made during an interview featured in Billboard.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-sabrina-carpenter-julia-roberts-interview-1236396260/
+
+## Rumors of Taylor Swift's pregnancy arise after Chiefs game appearance
+
+- first seen: 2026-12-05 20:41 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent appearance at a Chiefs game has sparked fresh rumors regarding her potential pregnancy. The speculation has caught the attention of fans and media alike.
+- sources:
+  - [unverified] SILive.com — https://www.silive.com/entertainment/2026/12/is-taylor-swift-pregnant-chiefs-game-appearance-sparks-fresh-rumors.html
+
 ## Taylor Swift and Others Enhance Oscar Original Song Category
 
 - first seen: 2026-12-05 19:46 UTC | category: music | importance: 7
@@ -1000,19 +1016,3 @@ Stories: 120
 - summary: At a recent red carpet event, Taylor Swift showcased a vintage glam look featuring a bouncy ponytail and sparkly winter nails. The style drew attention for its elegant and festive touches.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-brings-vintage-glam-205958831.html
-
-## Taylor Swift addresses AI's impact on her music
-
-- first seen: 2026-12-02 23:36 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: In a recent statement, Taylor Swift expressed her commitment to protecting her music from the implications of artificial intelligence, asserting her willingness to take necessary actions for its safeguarding.
-- sources:
-  - [established] Billboard — https://www.billboard.com/pro/taylor-swift-talks-ai-music-new-interview-julia-roberts/
-
-## Taylor Swift Speaks at THR's Women in Entertainment Brunch
-
-- first seen: 2026-12-02 23:36 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift delivered an award speech at The Hollywood Reporter's Women in Entertainment Brunch, highlighting her views and experiences in the industry.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/awards/taylor-swift-speech-leadership-award-women-in-entertainment-1236393312/
