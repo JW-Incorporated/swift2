@@ -52,7 +52,8 @@
 # rescue per UTC day, docs/decisions.md 2026-12-02). The bar itself is
 # untouched — every score still has to reach 4, scored by the same independent
 # judge, and a rewrite that fails the deterministic body gates (platform
-# length, the voice gates, the same link set) is discarded so the original
+# length, the same link set, and the voice, opener and first-word rules
+# check-drafts enforces at approval) is discarded so the original
 # caption stands. The one-rewrite cap is `critique.rewrite` in the committed
 # file, so a re-triggered run cannot spend a second rewrite.
 #

@@ -2128,6 +2128,19 @@ export default {
               'The evermore portrait of Taylor in a cream cable-knit turtleneck, shown in Rolling Stone\'s coverage of the Dec. 10, 2020 surprise-album announcement.',
             kind: 'reference',
           },
+          // Photo Enrichment (2026-12-04): fourth photo, from the evermore era's
+          // later stage life. Wikimedia Commons (CC BY-SA 2.0), HTTP 200
+          // image/jpeg, downloaded and vision-confirmed: Taylor in the green
+          // velvet cloak of the "willow" sequence, captioned as a tour
+          // reference, not as a photo from the 2020 announcement.
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Taylor_Swift_Eras_Tour_-_Arlington%2C_TX_-_Evermore_%28Willow%29.jpg/1280px-Taylor_Swift_Eras_Tour_-_Arlington%2C_TX_-_Evermore_%28Willow%29.jpg',
+            focalPoint: '70% 32%',
+            credit: 'Ronald Woan / Wikimedia Commons (CC BY-SA 2.0)',
+            caption:
+              'The evermore era on stage: Taylor in the "willow" sequence of The Eras Tour, Arlington, Texas, April 2, 2023.',
+            kind: 'reference',
+          },
         ],
       },
     },
