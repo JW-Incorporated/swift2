@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 98
 
 ## Taylor Swift Discusses the Mental Benefits of Baking
 
@@ -834,12 +834,3 @@ Stories: 99
 - summary: Taylor Swift has made some rare comments regarding her husband, Travis Kelce, describing him as 'warmhearted'.
 - sources:
   - [unverified] iHeart — https://www.iheart.com/content/2026-12-03-taylor-swift-makes-rare-comments-about-warmhearted-husband-travis-kelce/
-
-## Taylor Swift and Travis Kelce Performed at Their Wedding, Says Julian Edelman
-
-- first seen: 2026-12-03 21:02 UTC | category: relationship | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Julian Edelman revealed that Taylor Swift and Travis Kelce sang a duet during their wedding ceremony. This highlights the couple's personal celebration and musical connection.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-travis-kelce-duet-wedding-1236394121/
-  - [established] People — https://people.com/taylor-swift-travis-kelce-sang-duet-at-their-wedding-julian-edelman-reveals-12323642
