@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 110
+Stories: 107
+
+## Taylor Swift Discusses the Mental Benefits of Baking
+
+- first seen: 2026-12-06 18:16 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent piece, Taylor Swift shares how baking positively affects her mental well-being, highlighting its relatable nature. The discussion offers insight into her personal life and coping mechanisms.
+- sources:
+  - [unverified] Delish — https://www.delish.com/food-news/a74623301/taylor-swift-sourdough-baking-cooking-therapy/
+
+## Justine Bateman Criticizes Taylor Swift, Sparking Division Among Fans
+
+- first seen: 2026-12-06 18:16 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Justine Bateman's recent criticism of Taylor Swift has led to a divided response among fans regarding the ongoing debate over victimhood in Hollywood. The discussion highlights differing perspectives on celebrity culture.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/news/justine-batemans-taylor-swift-criticism-has-fans-divided-over-hollywoods-victimhood-debate
 
 ## Diane Warren Discusses Writing 'Say Don't Go' with Taylor Swift
 
@@ -892,43 +908,3 @@ Stories: 110
 - summary: At the opener of her 'Look at My Life' tour, Gracie Abrams credited Taylor Swift for inspiring the 'Surprise Song' idea. This acknowledgment highlights the impact of Swift's creative approach on fellow artists.
 - sources:
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-news/gracie-abrams-taylor-swift-surprise-song-tour-opener-1235669031/
-
-## Taylor Swift Provides Update on Feature Film Debut
-
-- first seen: 2026-12-03 18:01 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift shares details about her upcoming feature film writing and directing debut, though it appears to not meet the expectations of her fans. Further specifics on the project have yet to be revealed.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-gives-her-feature-164403722.html
-
-## Discussion on Taylor Swift's Upcoming Album Quality
-
-- first seen: 2026-12-03 18:01 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Paste Magazine explores the potential of Taylor Swift's next album and speculates on whether it could be her best to date.
-- sources:
-  - [unverified] Paste Magazine — https://www.pastemagazine.com/music/taylor-swift/could-taylor-swifts-next-album-be-her-best-yet
-
-## Taylor Swift's Quotes Go Viral for Resemblance to Donald Trump
-
-- first seen: 2026-12-03 18:01 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift’s recent quotes have gained significant attention online, with many noting a resemblance in her phrasing to that of Donald Trump. This viral moment has sparked discussions among fans and media alike.
-- sources:
-  - [unverified] BuzzFeed — https://www.buzzfeed.com/stephaniesoteriou/taylor-swift-new-quotes-compared-to-donald-trump
-
-## Taylor Swift Wears Pink Valentino Minidress, Ignites Pregnancy Rumors
-
-- first seen: 2026-12-03 18:01 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's choice of a pink Valentino minidress has led to new speculation regarding her potential pregnancy. The fashion statement has caught public attention and sparked discussions online.
-- sources:
-  - [unverified] Complex — https://www.complex.com/pop-culture/a/bernadette-giacomazzo/taylor-swift-pregnancy-rumors
-
-## Taylor Swift Gala Appearance Fuels Pregnancy Speculation
-
-- first seen: 2026-12-03 18:01 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent appearance at a gala has led to speculation regarding her possible pregnancy. However, there has been no official confirmation about these rumors.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-sparks-pregnancy-speculation-113634979.html
