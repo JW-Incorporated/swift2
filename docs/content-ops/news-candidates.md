@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 119
+Stories: 118
 
 ## Taylor Swift's $12,000 Accessory Linked to Travis Kelce
 
@@ -996,11 +996,3 @@ Stories: 119
 - summary: Taylor Swift shares details about her first date with NFL star Travis Kelce in a recent interview.
 - sources:
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dishes-her-first-123357798.html
-
-## Taylor Swift Discusses Future Touring Plans Post ‘Eras’ Concerts
-
-- first seen: 2026-12-03 14:01 UTC | category: tour | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: In a recent interview, Taylor Swift reflects on the success of her ‘Eras’ concert tour and shares insights on her future plans for touring. The discussion highlights her experiences and potential directions for upcoming performances.
-- sources:
-  - [established] Today — https://www.today.com/video/taylor-swift-talks-future-of-touring-after-eras-concert-success-274573893776
