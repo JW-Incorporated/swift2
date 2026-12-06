@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-56883630",
+  "media": [
+    "/social/library/photos/wikimedia-56883630.jpg"
+  ],
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0726_edited_(33118005426).jpg",
+  "altText": [
+    "Taylor Swift singing into a microphone with a hand on her hip, in a black sequined fringed romper, against a screen of red clouds at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-06T22:00:00Z",
+  "campaign": "heartbeat:site-moment:iheartradio-hobby-speech:2026-12-06",
+  "body": "SEVEN iHeartRadio awards that night, and the line i carried home was Taylor hoping we get to nurture our hobbies \"just between you and that craft\" 🥹\n\nmy secret sketchbook and i feel very, very seen\n\nhttps://www.longlivets.com/?item=vault-tloas-seven-iheartradio-awards-and-a-speech-about-protecting-your-&utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Dec 6 NEWS RESERVE #1, 22:00Z. events.uncovered[] is empty and no displaced 12-01..12-05 beat is outstanding, so this is the calendar's named fallback exactly as written, on vault moment vault-tloas-seven-iheartradio-awards-and-a-speech-about-protecting-your- (seed: supabase/seed/content/the-life-of-a-showgirl.mjs). Every fact is on that linked item: 2026 iHeartRadio Music Awards, March 26 2026, Dolby Theatre; seven awards; the quoted phrase \"just between you and that craft\" is verbatim from her Artist of the Year speech as recorded on the item (\"I hope that you can get to nurture your hobby and your passion just between you and that craft\"). Rewritten from PR #7486's X half to quote a different line from the IG sibling (sibling-difference rule). No era named. Photo = pre-computed never-used pick, downloaded and viewed; not claimed as from the awards night. Credit omitted on X for length (on IG).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Opens on the award count and the one line a fan would carry home, quoted exactly off the moment record, then a small personal reaction. The photo is a real credited Taylor tile but not from the awards night, so it supports rather than argues.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 2
+  }
+}
