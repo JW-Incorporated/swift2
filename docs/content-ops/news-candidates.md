@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Editors Highlight 8 Celebrity Outfits That Inspire Shopping Choices
+
+- first seen: 2026-12-06 11:52 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: A feature showcases eight celebrity outfits that caught the attention of editors, providing inspiration for fashion enthusiasts. The article includes tips on how to replicate these looks.
+- sources:
+  - [established] People — https://people.com/best-celebrity-outfits-this-week-12-06-12266246
+
 ## Pregnancy Rumors Surround Taylor Swift Amid Criticism
 
 - first seen: 2026-12-06 10:56 UTC | category: relationship | importance: 5
@@ -1006,11 +1014,3 @@ Stories: 120
 - summary: A recent article discusses Taylor Swift's next tour plans, suggesting they may differ from fan expectations. The specifics of these plans were not detailed in the snippet provided.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/concerts/articles/taylor-swift-next-tour-plans-111902154.html
-
-## Taylor Swift Sparks Cosmetic Speculation at Recent Event
-
-- first seen: 2026-12-03 11:01 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has generated speculation regarding possible cosmetic work after onlookers noticed her unusual mannerisms at a recent event. The observations have led to discussions about her appearance among fans and media.
-- sources:
-  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/mar-lago-face-taylor-swift-094925615.html
