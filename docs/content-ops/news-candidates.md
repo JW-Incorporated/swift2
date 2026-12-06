@@ -27,6 +27,22 @@ so far".
 
 Stories: 117
 
+## Former Chiefs Player's Wife Shares Insights on Taylor Swift's Personality
+
+- first seen: 2026-12-06 05:08 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The wife of a former Chiefs player has shared insights into Taylor Swift's personality when not in the public eye. The comments provide a glimpse into Swift's character beyond her celebrity persona.
+- sources:
+  - [unverified] HITC — https://www.hitc.com/taylor-swifts-personality-away-from-cameras-revealed-by-former-chiefs-players-wife/
+
+## Taylor Swift Discusses Collaboration with Sabrina Carpenter
+
+- first seen: 2026-12-06 05:08 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift shared insights on her collaboration with Sabrina Carpenter for ‘The Life of a Showgirl,’ highlighting her criteria for choosing collaborators. The conversation emphasizes the creative aspects of their partnership.
+- sources:
+  - [unverified] IMDb — https://www.imdb.com/news/ni66142385/?ref_=nwc_art_perm
+
 ## Justine Bateman criticizes Taylor Swift's remarks on Hollywood sexism
 
 - first seen: 2026-12-06 04:12 UTC | category: business | importance: 6
@@ -974,19 +990,3 @@ Stories: 117
 - summary: Taylor Swift shares her thoughts on artificial intelligence, stating that the human experience will always be paramount. This highlights her perspective on the intersection of technology and creativity.
 - sources:
   - [unverified] CNET — https://www.cnet.com/tech/services-and-software/taylor-swift-on-ai-the-human-experience-will-always-prevail/
-
-## THR Editor Reflects on Breakfast with Taylor Swift
-
-- first seen: 2026-12-03 05:02 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The Hollywood Reporter features an editor's letter discussing a breakfast meeting with Taylor Swift, highlighting insights from their conversation. This personal encounter provides a glimpse into the artist's life beyond her public persona.
-- sources:
-  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/news/general-news/thr-editors-letter-breakfast-taylor-swift-1236766006/
-
-## Spotify Wrapped Features Taylor Swift Amid Vanity Fair Controversy
-
-- first seen: 2026-12-03 05:02 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: This year's Spotify Wrapped has been released, featuring notable artists including Taylor Swift. The discussion also touches on Vanity Fair's critical piece on Swift, questioning if this publicity is beneficial for her Oscar campaign following a challenging PR year.
-- sources:
-  - [established] The Guardian — Taylor Swift tag — https://www.theguardian.com/culture/audio/2026/dec/03/from-top-of-the-pops-to-spotify-wrapped-how-did-we-get-here-the-close-up
