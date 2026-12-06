@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 120
+Stories: 119
+
+## Taylor Swift's $12,000 Accessory Linked to Travis Kelce
+
+- first seen: 2026-12-06 13:56 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen wearing a $12,000 accessory during game day, which has a special connection to NFL player Travis Kelce. The accessory has garnered attention due to its price and association with the athlete.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-s-12-000-game-day-accessory-has-a-special-connection-to-travis-kelce
 
 ## Editors Highlight 8 Celebrity Outfits That Inspire Shopping Choices
 
@@ -996,21 +1004,3 @@ Stories: 120
 - summary: In a recent interview, Taylor Swift reflects on the success of her ‘Eras’ concert tour and shares insights on her future plans for touring. The discussion highlights her experiences and potential directions for upcoming performances.
 - sources:
   - [established] Today — https://www.today.com/video/taylor-swift-talks-future-of-touring-after-eras-concert-success-274573893776
-
-## Taylor Swift Spotted in Pink While in Los Angeles
-
-- first seen: 2026-12-03 13:01 UTC | category: fashion | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift was seen in Los Angeles wearing a pink outfit, alongside other celebrities such as Julia Roberts, Eiza González, and Bryce Dallas Howard.
-- sources:
-  - [unverified] ABC7 Chicago — https://abc7chicago.com/post/will-win-2027-grammys-taylor-swift-raye-ella-langley-more-stars-watch/20108078/
-  - [unverified] ABC7 Los Angeles — https://abc7.com/videoClip/20112649/
-  - [established] People.com — https://people.com/star-tracks-thursday-december-03-2026-new-celebrity-photos-updated-daily-12300402
-
-## Taylor Swift's Upcoming Tour Plans Revealed
-
-- first seen: 2026-12-03 13:01 UTC | category: tour | importance: 7
-- verification_status: single_source | source_count: 0
-- summary: A recent article discusses Taylor Swift's next tour plans, suggesting they may differ from fan expectations. The specifics of these plans were not detailed in the snippet provided.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/concerts/articles/taylor-swift-next-tour-plans-111902154.html
