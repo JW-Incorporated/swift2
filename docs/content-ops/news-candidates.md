@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 117
+Stories: 120
+
+## Justine Bateman Critiques Taylor Swift's Statements on Hollywood Sexism
+
+- first seen: 2026-12-06 09:57 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Justine Bateman has voiced her disapproval of Taylor Swift's recent comments regarding sexism in Hollywood, describing them as 'demeaning'. This critique highlights a broader discussion about gender issues in the entertainment industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/family-ties-star-justine-bateman-074437570.html
+
+## Taylor Swift Addresses Pregnancy Rumors Amid Criticism
+
+- first seen: 2026-12-06 09:57 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is facing rumors about a potential pregnancy and criticism from Justin Bateman, as reported by 조선일보. The situation has garnered attention in the media.
+- sources:
+  - [unverified] 조선일보 — https://www.chosun.com/english/kpop-culture-en/2026/12/06/Q3K7ZG2DH5AYFJETQDZWL4IDG4/
+
+## Taylor Swift's Kitchen Design Features Warm Materials
+
+- first seen: 2026-12-06 09:57 UTC | category: fashion | importance: 3
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's kitchen design emphasizes a combination of wood, brick, and gold to create a warm and inviting atmosphere. The aesthetic choices reflect a personalized and lived-in finish.
+- sources:
+  - [unverified] Homes and Gardens — https://www.homesandgardens.com/celebrity-homes/taylor-swift-wood-and-brick-kitchen
 
 ## Exploring the Vanity Fair Controversy Surrounding Taylor Swift
 
@@ -35,14 +59,6 @@ Stories: 117
 - sources:
   - [unverified] Ynetnews — https://www.ynetnews.com/culture/article/b19xqplxxg
 
-## New Wedding Detail Leaked Involving Taylor Swift and Travis Kelce
-
-- first seen: 2026-12-06 06:08 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A recent report from Sports Illustrated reveals that guests have leaked new details regarding the wedding of Taylor Swift and Travis Kelce. The specifics of the detail have not been disclosed.
-- sources:
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-and-travis-kelce-guest-leaks-new-wedding-detail
-
 ## Ex-WR's wife discusses Taylor Swift's interactions with Chiefs wives
 
 - first seen: 2026-12-06 06:08 UTC | category: relationship | importance: 5
@@ -50,6 +66,14 @@ Stories: 117
 - summary: An ex-wide receiver's wife shares her insights on Taylor Swift's behavior and interactions with the wives of Kansas City Chiefs players. The comments provide a glimpse into Swift's social life within the football community.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-really-around-chiefs-045249560.html
+
+## New Wedding Detail Leaked Involving Taylor Swift and Travis Kelce
+
+- first seen: 2026-12-06 06:08 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A recent report from Sports Illustrated reveals that guests have leaked new details regarding the wedding of Taylor Swift and Travis Kelce. The specifics of the detail have not been disclosed.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-and-travis-kelce-guest-leaks-new-wedding-detail
 
 ## Former Chiefs Player's Wife Shares Insights on Taylor Swift's Personality
 
