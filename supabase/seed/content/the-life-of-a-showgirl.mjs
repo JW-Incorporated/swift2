@@ -14121,21 +14121,9 @@ export default {
         // skipped rather than linked to avoid mis-describing a resale
         // listing as a first-party product page.
         products: [
-          {
-            brand: 'Delphine',
-            item: 'Mini Isabelle Dress',
-            retailer: 'delphinenyc.com',
-            url: 'https://www.delphinenyc.com/products/mini-isabelle-dress-lilac-multi',
-            // Photo pass (t_fa7bfb57, 2026-08-31): retailer PDP og:image,
-            // curl-verified 200 image/jpeg (233113 bytes).
-            imageUrl:
-              'https://www.delphinenyc.com/cdn/shop/files/MINI_ISABELLE_DRESS_LILAC_048_copia_copy.jpg?v=1773154614&width=1920',
-            matchTier: 'unscored',
-            kind: 'dress',
-            price: '$995.00',
-            inStock: false,
-            verifiedAt: '2026-08-30T19:22:10.691Z'
-          },
+          // Stylist upkeep 2026-12-06: the Delphine "Mini Isabelle Dress" PDP
+          // now 302s to the brand homepage (a bogus path on the same host
+          // 404s, so the product was delisted); the link was removed.
           {
             brand: 'Christian Louboutin',
             item: 'Loubi54 Ombré Crystal Embellished Clutch',
