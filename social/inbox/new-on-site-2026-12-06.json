@@ -1,0 +1,82 @@
+{
+  "v": 1,
+  "kind": "new-on-site",
+  "date": "2026-12-06",
+  "windowDays": 7,
+  "since": "2026-11-29T00:00:00.000Z",
+  "count": 5,
+  "media": [
+    "https://www.billboard.com/wp-content/uploads/2026/12/2300862776-e1796387474497.jpg?w=1024",
+    "https://www.billboard.com/wp-content/uploads/2026/12/P108Z8FX-e1796242614935.jpg?w=1024",
+    "https://www.hollywoodreporter.com/wp-content/uploads/2026/12/Pier59xRed3978-SPLASH-2026.jpg?w=1440",
+    "https://www.nme.com/wp-content/uploads/2026/12/Spotify-Wrapped-2026-logo@2000x1270.jpg",
+    "https://www.rollingstone.com/wp-content/uploads/2026/12/Gracie-Abrams-12-3.jpg?w=1024"
+  ],
+  "moments": [
+    {
+      "id": "vault-tloas-julia-roberts-interviews-taylor-no-eras-encore-plans-ai-guar",
+      "eraId": "tloas",
+      "title": "Julia Roberts interviews Taylor: no Eras encore plans, AI \"guardrails\" and the wedding-dress double standard",
+      "year": 2026,
+      "month": 12,
+      "day": 2,
+      "category": "music",
+      "significance": "notable",
+      "deepLink": "https://longlivets.com/?item=vault-tloas-julia-roberts-interviews-taylor-no-eras-encore-plans-ai-guar",
+      "mediaKind": "photo",
+      "media": "https://www.hollywoodreporter.com/wp-content/uploads/2026/12/Pier59xRed3978-SPLASH-2026.jpg?w=1440"
+    },
+    {
+      "id": "vault-tloas-viewed-as-quite-suspicious-taylors-sherry-lansing-leadership",
+      "eraId": "tloas",
+      "title": "\"Viewed as quite suspicious\": Taylor's Sherry Lansing Leadership Award speech",
+      "year": 2026,
+      "month": 12,
+      "day": 2,
+      "category": "business",
+      "significance": "notable",
+      "deepLink": "https://longlivets.com/?item=vault-tloas-viewed-as-quite-suspicious-taylors-sherry-lansing-leadership",
+      "mediaKind": "photo",
+      "media": "https://www.billboard.com/wp-content/uploads/2026/12/P108Z8FX-e1796242614935.jpg?w=1024"
+    },
+    {
+      "id": "vault-tloas-drake-ends-taylors-three-year-run-as-the-uks-most-streamed-a",
+      "eraId": "tloas",
+      "title": "Drake ends Taylor's three-year run as the UK's most-streamed artist on Spotify",
+      "year": 2026,
+      "month": 12,
+      "day": 2,
+      "category": "music",
+      "significance": "routine",
+      "deepLink": "https://longlivets.com/?item=vault-tloas-drake-ends-taylors-three-year-run-as-the-uks-most-streamed-a",
+      "mediaKind": "photo",
+      "media": "https://www.nme.com/wp-content/uploads/2026/12/Spotify-Wrapped-2026-logo@2000x1270.jpg"
+    },
+    {
+      "id": "vault-tloas-gracie-abrams-opens-her-tour-with-a-surprise-song-and-credit",
+      "eraId": "tloas",
+      "title": "Gracie Abrams opens her tour with a surprise song, and credits Taylor for the idea",
+      "year": 2026,
+      "month": 12,
+      "day": 3,
+      "category": "music",
+      "significance": "routine",
+      "deepLink": "https://longlivets.com/?item=vault-tloas-gracie-abrams-opens-her-tour-with-a-surprise-song-and-credit",
+      "mediaKind": "photo",
+      "media": "https://www.rollingstone.com/wp-content/uploads/2026/12/Gracie-Abrams-12-3.jpg?w=1024"
+    },
+    {
+      "id": "vault-tloas-taylors-first-chiefs-road-game-in-almost-three-years-at-sofi",
+      "eraId": "tloas",
+      "title": "Taylor's first Chiefs road game in almost three years, at SoFi with Alana Haim, Dakota Johnson and MGK",
+      "year": 2026,
+      "month": 12,
+      "day": 3,
+      "category": "sighting",
+      "significance": "routine",
+      "deepLink": "https://longlivets.com/?item=vault-tloas-taylors-first-chiefs-road-game-in-almost-three-years-at-sofi",
+      "mediaKind": "photo",
+      "media": "https://www.billboard.com/wp-content/uploads/2026/12/2300862776-e1796387474497.jpg?w=1024"
+    }
+  ]
+}
