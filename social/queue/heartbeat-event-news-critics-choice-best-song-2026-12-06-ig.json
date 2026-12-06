@@ -1,0 +1,59 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0757_edited_(32776594640).jpg",
+  "altText": [
+    "Taylor Swift under blue spotlights on a dark stage, holding a microphone to her mouth and gesturing with her other hand, in a black sequined outfit at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-06T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:critics-choice-best-song-2026-12-06",
+  "photoId": "wikimedia-56883633",
+  "media": [
+    "/social/library/photos/wikimedia-56883633.jpg"
+  ],
+  "body": "a Toy Story song with Taylor's name on it is up for Best Song at the Critics Choice Awards. i keep rereading that sentence 🥹\n\n\"I Knew It, I Knew You\", the song she and Jack Antonoff made for Toy Story 5, is one of six songs nominated in the category at the 32nd Critics Choice Awards.\n\nthe winner gets announced live on Sunday, January 3, and i will be watching with my fingers crossed the whole night!\n\n📷 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/?era=tloas&utm_source=instagram&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7491: the 32nd Critics Choice Awards nominations (announced Dec 4, 2026) list \"I Knew It, I Knew You\" (Taylor Swift, Jack Antonoff, Toy Story 5) as one of six Best Song nominees; ceremony airs live Sunday Jan 3, 2027 on E! and USA Network. Sources read: The A.V. Club (Dec 4, 2026, full Best Song list + Jan 3 date) and Film Music Reporter (Dec 4, 2026, same six nominees). The Odyssey's overall nominations record is a separate fact and is not claimed. Extra news post (extraSlot news), no planned beat moved.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 5
+    },
+    "total": 21,
+    "rationale": "Leads with the disbelief of a Toy Story song carrying Taylor's name into Best Song, then the checkable facts: one of six nominees at the 32nd Critics Choice Awards, winner live Jan 3. The photo is Taylor singing on stage, on theme but generic.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-06T15:52:48.287Z",
+      "bodyHash": "sha256:4839af81f7eedcd4edc6657454c2008aa53787acb5183c24a30ded76d97ca0c3",
+      "sig": "c4b60783944be9aa31912f228a03eb5fa1187358d8d5297d481116f5d10b6c4c"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-06T15:53:35.148Z",
+    "pr": 7492,
+    "message": "social-tree-approve run 47669618058",
+    "contentHash": "sha256:f697bd990f642b381626767a5a35bef5484ae2b9878307c751a3d4ba836a9a58",
+    "mediaDigest": "sha256:c552f9622255238ef41dc40dd96ca6125d8364ac86a1b186d134b027391ef9bb",
+    "sig": "hmac-sha256:b6ff73ada2a5b478e91895f736c2e414ce5f15231b3964d3188f2ac8140aa1a8"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0757_edited_(32776594640).jpg",
+  "altText": [
+    "Taylor Swift under blue spotlights on a dark stage, holding a microphone to her mouth and gesturing with her other hand, in a black sequined outfit at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-06T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:critics-choice-best-song-2026-12-06",
+  "photoId": "wikimedia-56883633",
+  "media": [
+    "/social/library/photos/wikimedia-56883633.jpg"
+  ],
+  "body": "i screamed!! Taylor and Jack Antonoff's Toy Story 5 song \"I Knew It, I Knew You\" just got a Best Song nod at the Critics Choice Awards, and i'll be cheering for it all the way to the Jan 3 ceremony 🤠 https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7491: the 32nd Critics Choice Awards nominations (announced Dec 4, 2026) list \"I Knew It, I Knew You\" (Taylor Swift, Jack Antonoff, Toy Story 5) as one of six Best Song nominees; ceremony airs live Sunday Jan 3, 2027 on E! and USA Network. Sources read: The A.V. Club (Dec 4, 2026, full Best Song list + Jan 3 date) and Film Music Reporter (Dec 4, 2026, same six nominees). The Odyssey's overall nominations record is a separate fact and is not claimed. Extra news post (extraSlot news), no planned beat moved. X written first, as its own post.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 5
+    },
+    "total": 21,
+    "rationale": "Opens on the fan's scream, then the checkable fact: Taylor and Jack's Toy Story 5 song is a Critics Choice Best Song nominee, with the Jan 3 ceremony as the stake. The photo is Taylor singing on stage, on theme but not from the nomination itself.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-06T15:52:54.586Z",
+      "bodyHash": "sha256:9bdbd443e92d0402c379dc8d487d4a5fc87c98bd7d000b19ca75e0dadcf08ba8",
+      "sig": "aa21cdb560d163c15f105e323290dd6a75fa9a5f2a281160f1d10212865345b0"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-06T15:53:35.148Z",
+    "pr": 7492,
+    "message": "social-tree-approve run 47669618058",
+    "contentHash": "sha256:b3b1f26b6df83cb707a34ad173f1309a01f55344eb08b4aa35edf1e1ff52025a",
+    "mediaDigest": "sha256:c552f9622255238ef41dc40dd96ca6125d8364ac86a1b186d134b027391ef9bb",
+    "sig": "hmac-sha256:373fe62910a55ade66172491fea618201073a14e8b4f6217ae9dda324113504b"
+  }
+}
