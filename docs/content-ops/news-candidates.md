@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 115
+Stories: 111
 
 ## Megyn Kelly criticizes Taylor Swift for not sharing her dress with fans
 
@@ -940,35 +940,3 @@ Stories: 115
 - summary: Billboard raises questions about what Taylor Swift might do for an encore after her record-breaking tour. Fans and industry experts are eager to see how she will follow up this monumental achievement.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-talks-plans-follow-up-eras-tour-1236393849/
-
-## Taylor Swift Discusses the Internet's Dependence on Misunderstanding
-
-- first seen: 2026-12-03 16:01 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In a recent statement, Taylor Swift commented on the concept that the internet operates on 'mass misunderstanding,' providing her insights into the attention economy. Her thoughts shed light on how perceptions shape online interactions.
-- sources:
-  - [unverified] Inc.com — https://www.inc.com/alicia-teltz/taylor-swift-mass-misunderstanding-attention-economy-julia-roberts-hollywood-reporter-article/91446259
-
-## Taylor Swift Calls for AI Regulations on Fake Wedding Photos and Music
-
-- first seen: 2026-12-03 16:01 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift has urged for regulations regarding the use of AI to prevent the creation of fake wedding photos and music that may mislead fans. This demand highlights her concerns about authenticity in digital representations.
-- sources:
-  - [unverified] The Hill — https://thehill.com/blogs/in-the-know/6254882-taylor-swift-ai-constraints-wedding-photos-music/
-
-## Taylor Swift Shares Musicians Who Inspire Her
-
-- first seen: 2026-12-03 16:01 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, Taylor Swift revealed the names of two musicians who serve as her inspirations in her music career. This insight sheds light on the influences that shape her artistic direction.
-- sources:
-  - [unverified] Contactmusic.com — https://www.contactmusic.com/story/467/3655876/taylor-swift-reveals-the-two-musicians-who-inspire-her
-
-## Taylor Swift Shows Off New Haircut at Red-Carpet Event
-
-- first seen: 2026-12-03 16:01 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift made a rare red-carpet appearance to showcase a subtle new haircut during a significant milestone. The event garnered attention for her updated look.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-subtle-haircut-women-in-entertainment-breakfast-gala-12319145
