@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 99
 
 ## Taylor Swift Discusses the Mental Benefits of Baking
 
@@ -843,36 +843,3 @@ Stories: 103
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-travis-kelce-duet-wedding-1236394121/
   - [established] People — https://people.com/taylor-swift-travis-kelce-sang-duet-at-their-wedding-julian-edelman-reveals-12323642
-
-## Julia Roberts Interviews Taylor Swift: A Critical View
-
-- first seen: 2026-12-03 20:01 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A culture journalist critiques the modern approach to celebrity interviews, using Julia Roberts' interview with Taylor Swift as a case study. The article expresses concerns about the state of celebrity journalism today.
-- sources:
-  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/features/taylor-swift-julia-roberts-interview-b3096294.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-opens-julia-roberts-234529877.html
-
-## Taylor Swift Wears Bedazzled Bra and Flared Shorts Featured in InStyle
-
-- first seen: 2026-12-03 20:01 UTC | category: fashion | importance: 7
-- verification_status: single_source | source_count: 0
-- summary: In a recent fashion feature by InStyle, Taylor Swift showcases a bedazzled bra paired with flared short shorts, complemented by an impressive ring stack valued at $1 million.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-bares-sparkly-bra-black-shorts-hollywood-reporter-interview-12294711
-
-## Taylor Swift Reflects on Past Doubts About Her Albums
-
-- first seen: 2026-12-03 20:01 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, Taylor Swift shared that she used to worry each album might be the last she would create, but she feels that sense of uncertainty has now lifted.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-used-wonder-album-194322448.html
-
-## Springsteen's Private Advice to Taylor Swift that Shaped Her Career
-
-- first seen: 2026-12-03 20:01 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: The article discusses the impactful advice that Bruce Springsteen shared with Taylor Swift in a private conversation, highlighting its significance in defining her career trajectory.
-- sources:
-  - [unverified] NJ.com — https://www.nj.com/entertainment/2026/12/what-springsteen-told-taylor-swift-in-private-that-helped-define-her-career.html
