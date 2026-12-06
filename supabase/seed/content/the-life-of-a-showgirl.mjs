@@ -10669,9 +10669,9 @@ export default {
             reportedOn: '2026-06-10',
             status: 'partially_confirmed',
             url: 'https://www.billboard.com/music/awards/taylor-swift-jack-antonoff-toy-story-5-song-grammy-oscar-1236268865/',
-            note: 'A forward-looking prediction, not a nomination. The 45d-quiet rule does not apply while the Academy\'s dates are ahead (shortlist Dec. 15, 2026; nominations Jan. 21, 2027). Re-checked 2026-11-20: PARTIAL. The Grammy half landed: Song of the Year and Best Song Written for Visual Media nominations on Nov. 16, 2026 (ABC News full list). The Oscar half is still pending.',
+            note: 'A prediction, not a nomination; the 45d-quiet rule waits on the Academy (shortlist Dec. 15, 2026; nominations Jan. 21, 2027). 2026-11-20: PARTIAL, the Grammy half landed (Song of the Year and Visual Media noms, Nov. 16, ABC News). Re-checked 2026-12-06: Oscar half pending; Variety (Burlingame, Dec. 5) calls it a contender, and it got a Critics Choice Best Song nod Dec. 4.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-20',
+            lastCheckedOn: '2026-12-06',
           },
           {
             // Rumor Desk 2026-07-22 (news digest, The Tennessean via Yahoo): the
@@ -10708,9 +10708,9 @@ export default {
             reportedOn: '2026-10-01',
             status: 'partially_confirmed',
             url: 'https://theankler.com/taylor-swifts-oscar-campaign-hiding-in-plain-sight/',
-            note: 'Outlet analysis of intent, not on-record. Resolves at the Oscar shortlist (2026-12-15) and noms (2027-01-21). Tier capped at tabloid (theankler.com not allowlisted, RR5). 2026-11-02: PARTIAL. Taylor did a Q&A at a Nov. 1 FYC screening for guild voters (The Ankler; Showbiz411), so the push is real; the Patient Zero/VMA link is not. Re-checked 2026-11-20: shortlist still pending.',
+            note: 'Outlet analysis of intent, not on-record. Resolves at the Oscar shortlist (2026-12-15) and noms (2027-01-21). Tier capped at tabloid (theankler.com not allowlisted, RR5). 2026-11-02: PARTIAL. Taylor did a Q&A at a Nov. 1 FYC screening for guild voters (The Ankler; Showbiz411), so the push is real; the Patient Zero/VMA link is not. Re-checked 2026-12-06: shortlist still pending.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-20',
+            lastCheckedOn: '2026-12-06',
           },
           // Added 2026-10-16 (Vault Run, Content Shift lane, intake #6003): the
           // two song-level October pre-nomination pieces, both pages loaded and

@@ -36,7 +36,7 @@
 // LORE_UPDATED_ON, surfaced to the reader per the "staleness is shown, never
 // hidden" rule (docs/content-ops/clownbot-rumor-refresh.md).
 export default {
-  updatedOn: '2026-12-04',
+  updatedOn: '2026-12-06',
   items: [
     {
       // Added 2026-11-18 (Vault Run, Rumor Desk). Read directly: the ABC News
@@ -87,10 +87,11 @@ export default {
       // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
       // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no Golden Globe or Academy announcement yet; the 15 Dec shortlist is still ahead, status unchanged.
       // Rechecked 2026-12-04 (Vault Run): no Academy or Golden Globe announcement yet; Golden Globe nominations are set for 7 Dec (AwardsWatch) and the Academy shortlist for 15 Dec. Status unchanged.
-      lastCheckedOn: '2026-12-04',
+      // Rechecked 2026-12-06 (Vault Run): the song was nominated for Best Song at the 32nd Critics Choice Awards on 4 Dec (The A.V. Club, read directly). Variety's Jon Burlingame (5 Dec) lists it among the Oscar contenders. A digest link claiming a Golden Globe nomination redirected to Variety's homepage, and Variety's own predictions piece puts the Globe nominations on Monday 7 Dec, so that claim is not carried. Status unchanged.
+      lastCheckedOn: '2026-12-06',
       headline: 'The Oscar campaign for "I Knew It, I Knew You" goes public',
       detail:
-        'On 1 November 2026 Taylor did a Q&A with director Andrew Stanton at a for-your-consideration Toy Story 5 screening in New York for guild and Critics Choice voters, then stayed to meet more than 200 people. The next day the song picked up a Hollywood Music in Media nomination (Song — Animated Film), and it won the category on 18 Nov. Taylor has four Golden Globe nods and two Oscar shortlistings, but she has never been nominated for an Oscar. In mid-November she took the campaign to Golden Globe voters as well, at a press conference where she called the film\'s take on kids and screens "a parent-to-parent decision." On 16 November the song also earned Grammy nominations for Song of the Year and Best Song Written for Visual Media. The Academy\'s Original Song shortlist lands 15 December. Nothing is decided yet.',
+        'On 1 November 2026 Taylor did a Q&A with director Andrew Stanton at a for-your-consideration Toy Story 5 screening in New York for guild and Critics Choice voters, then stayed to meet more than 200 people. The next day the song picked up a Hollywood Music in Media nomination (Song — Animated Film), and it won the category on 18 Nov. Taylor has four Golden Globe nods and two Oscar shortlistings, but she has never been nominated for an Oscar. In mid-November she took the campaign to Golden Globe voters as well, at a press conference where she called the film\'s take on kids and screens "a parent-to-parent decision." On 16 November the song also earned Grammy nominations for Song of the Year and Best Song Written for Visual Media, and on 4 December a Critics Choice nomination for Best Song. The Academy\'s Original Song shortlist lands 15 December. Nothing is decided yet.',
       sources: [
         {
           name: 'The Ankler',
@@ -115,6 +116,14 @@ export default {
         {
           name: 'ABC News',
           url: 'https://abcnews.com/GMA/Culture/grammy-nominations-2027-full-list/story?id=138113372',
+        },
+        {
+          name: 'The A.V. Club',
+          url: 'https://www.avclub.com/the-odyssey-leads-critics-choice-awards-nominations',
+        },
+        {
+          name: 'Variety',
+          url: 'https://variety.com/2026/artisans/news/taylor-swift-oscars-original-song-category-1236966263/',
         },
       ],
       prompts: [
@@ -213,7 +222,8 @@ export default {
       // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
       // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no official announcement, confirmation or denial; status unchanged.
       // Rechecked 2026-12-04 (Vault Run): her 2 Dec THR cover interview with Julia Roberts announced neither re-record; status unchanged.
-      lastCheckedOn: '2026-12-04',
+      // Rechecked 2026-12-06 (Vault Run): the Dec. 3-6 news digest has no confirmation, denial or new reputable report on this; status unchanged.
+      lastCheckedOn: '2026-12-06',
       headline: "Reputation (Taylor's Version) and the debut re-record: still unreleased",
       detail:
         'Alongside the masters announcement Taylor said she has not re-recorded even a quarter of reputation, and that those two albums could re-emerge "when the time is right" — not from sadness, but "a celebration now." Neither has been released or dated: the debut album turned 20 on 24 October 2026 with no re-record, deluxe, or announcement. This is the fandom\'s longest-running open question and its most reliable source of clowning.',
@@ -313,7 +323,8 @@ export default {
       // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
       // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no official announcement, confirmation or denial; status unchanged.
       // Rechecked 2026-12-04 (Vault Run): in her 2 Dec THR interview she said she'd "do whatever I need to protect my music from being repurposed by AI", about fakes of her, not her own promo videos; still neither confirmed nor denied, status unchanged.
-      lastCheckedOn: '2026-12-04',
+      // Rechecked 2026-12-06 (Vault Run): a CNN piece syndicated by CTV on Dec. 4 covers her views on AI and the internet. Its body did not render here, so it is not cited, and nothing readable addresses the promo videos. Still neither confirmed nor denied; status unchanged.
+      lastCheckedOn: '2026-12-06',
       headline: '#SwiftiesAgainstAI: the orange-door videos and the generative-AI accusations',
       detail:
         "Fans spotted artefacts in the orange-door promo videos — a bartender's finger blending into a napkin, gym equipment whose handles did not line up — and accused her team of using generative AI. The hashtag #SwiftiesAgainstAI came largely from inside the fandom, not from detractors. Reported widely; her team has neither confirmed nor denied it. Status stays `reported`, not `confirmed`: the accusation is documented, the AI use is not.",
@@ -357,7 +368,8 @@ export default {
       // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
       // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no official announcement, confirmation or denial; status unchanged.
       // Rechecked 2026-12-04 (Vault Run): no new era announced; the 2 Dec THR interview did not announce one. Status unchanged.
-      lastCheckedOn: '2026-12-04',
+      // Rechecked 2026-12-06 (Vault Run): the Dec. 3-6 news digest has no confirmation, denial or new reputable report on this; status unchanged.
+      lastCheckedOn: '2026-12-06',
       headline: 'The green “TS” clue: debut, Reputation, TS13 — or a skyscraper trolling',
       detail:
         'The Empire State Building posted itself lit green with “WhaTS happening?” while a separate green TS logo circulated online. Coverage documented fans splitting among a debut anniversary release, reputation vault tracks, and TS13. Nothing from Taylor or her team connects either image to a release, so the clue remains fandom interpretation, not an announcement.',
@@ -396,7 +408,8 @@ export default {
       // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
       // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no official announcement, confirmation or denial; status unchanged.
       // Rechecked 2026-12-04 (Vault Run): no TS13 announcement; the 2 Dec THR interview did not announce one. Status unchanged.
-      lastCheckedOn: '2026-12-04',
+      // Rechecked 2026-12-06 (Vault Run): the Dec. 3-6 news digest has no confirmation, denial or new reputable report on this; status unchanged.
+      lastCheckedOn: '2026-12-06',
       headline: 'The lilac TS13 cipher is back in circulation',
       detail:
         'Fans have linked a run of lavender styling to the lilac thirteenth-floor button in the “Bejeweled” video and argued that it sketches a TS13 palette. The visual details and the fan theory are documented; an album title, color system, and release plan are not confirmed.',
@@ -444,7 +457,8 @@ export default {
       // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
       // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no official announcement, confirmation or denial; status unchanged.
       // Rechecked 2026-12-04 (Vault Run): still no album announced. In her 2 Dec THR interview she said she has "no ideas" yet about following the Eras Tour (Billboard, 3 Dec), which is about touring, not records. Status unchanged.
-      lastCheckedOn: '2026-12-04',
+      // Rechecked 2026-12-06 (Vault Run): the Dec. 3-6 news digest has no confirmation, denial or new reputable report on this; status unchanged.
+      lastCheckedOn: '2026-12-06',
       headline: 'Reportedly "writing new music" since the wedding — still unannounced',
       detail:
         'A Page Six insider said Taylor had been "pouring herself into writing new music" and was "incredibly inspired creatively" in the weeks after her July wedding, with songwriting "her main focus." On 25 Sept 2026 she did release new songs, the four on "The Life of a Showgirl: The Encore" (led by "Patient Zero"). But she said she wrote those in 2025, shortly after the original album, in Sweden with Max Martin and Shellback, so they predate the wedding and don\'t prove the tip. On 2 Nov 2026 a Daily Mail insider (via Cosmopolitan) went further, saying she has "enough material to fill her next two albums". That is another anonymous tip, not an announcement. No next-era (TS13) album, title, or timeline has been announced. Status stays `reported`.',
