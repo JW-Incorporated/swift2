@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 117
+Stories: 119
+
+## New Wedding Detail Leaked Involving Taylor Swift and Travis Kelce
+
+- first seen: 2026-12-06 06:08 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A recent report from Sports Illustrated reveals that guests have leaked new details regarding the wedding of Taylor Swift and Travis Kelce. The specifics of the detail have not been disclosed.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-and-travis-kelce-guest-leaks-new-wedding-detail
+
+## Ex-WR's wife discusses Taylor Swift's interactions with Chiefs wives
+
+- first seen: 2026-12-06 06:08 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An ex-wide receiver's wife shares her insights on Taylor Swift's behavior and interactions with the wives of Kansas City Chiefs players. The comments provide a glimpse into Swift's social life within the football community.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-really-around-chiefs-045249560.html
 
 ## Former Chiefs Player's Wife Shares Insights on Taylor Swift's Personality
 
