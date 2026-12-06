@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 118
+Stories: 115
+
+## Megyn Kelly criticizes Taylor Swift for not sharing her dress with fans
+
+- first seen: 2026-12-06 15:16 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Megyn Kelly has publicly criticized Taylor Swift, claiming that her decision not to showcase her dress to fans is being portrayed as a sexist assault. The comments reflect ongoing discussions about celebrity interactions with their fanbase.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/spinning-sexist-assault-megyn-kelly-123008110.html
 
 ## Taylor Swift's $12,000 Accessory Linked to Travis Kelce
 
@@ -964,35 +972,3 @@ Stories: 118
 - summary: Taylor Swift made a rare red-carpet appearance to showcase a subtle new haircut during a significant milestone. The event garnered attention for her updated look.
 - sources:
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-subtle-haircut-women-in-entertainment-breakfast-gala-12319145
-
-## Taylor Swift Discusses Wedding Plans and Music in New Interview
-
-- first seen: 2026-12-03 15:02 UTC | category: relationship | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: In a recent interview, Taylor Swift shared her thoughts on her wedding and how it intersects with her music career, including the influence of AI. Details on her plans and insights were revealed during the conversation.
-- sources:
-  - [established] Good Morning America — YouTube channel — https://www.youtube.com/shorts/0FZtJXvSG94
-
-## The Culture of Swifties Explored in New Study
-
-- first seen: 2026-12-03 15:02 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: A new analysis examines the close-knit culture of Taylor Swift's fans, often dismissed as mere fangirls, highlighting their sense of solidarity and influence in the music community.
-- sources:
-  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-features/swifties-power-taylor-swift-devoted-fans-1236766002/
-
-## Greta Gerwig Mentions ‘The Screwtape Letters’ in Tribute to Taylor Swift
-
-- first seen: 2026-12-03 15:02 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent tribute to Taylor Swift, filmmaker Greta Gerwig referenced ‘The Screwtape Letters’. This connection highlights the artistic influence and admiration Gerwig has for Swift.
-- sources:
-  - [unverified] NarniaWeb — https://www.narniaweb.com/2026/12/greta-gerwig-references-the-screwtape-letters-in-taylor-swift-tribute/
-
-## Taylor Swift Talks About Her First Date With Travis Kelce
-
-- first seen: 2026-12-03 15:02 UTC | category: relationship | importance: 7
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift shares details about her first date with NFL star Travis Kelce in a recent interview.
-- sources:
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-dishes-her-first-123357798.html
