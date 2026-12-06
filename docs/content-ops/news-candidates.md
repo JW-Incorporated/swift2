@@ -27,6 +27,14 @@ so far".
 
 Stories: 119
 
+## Exploring the Vanity Fair Controversy Surrounding Taylor Swift
+
+- first seen: 2026-12-06 07:05 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: The article discusses Taylor Swift's status as a prominent figure who is rarely criticized, highlighting the recent controversy in Vanity Fair. It delves into the implications of this reputation and the reactions it has elicited.
+- sources:
+  - [unverified] Ynetnews — https://www.ynetnews.com/culture/article/b19xqplxxg
+
 ## New Wedding Detail Leaked Involving Taylor Swift and Travis Kelce
 
 - first seen: 2026-12-06 06:08 UTC | category: relationship | importance: 6
@@ -998,11 +1006,3 @@ Stories: 119
 - summary: Taylor Swift showcases a radiant look in a pink mini dress while wearing sparkling wedding rings, as reported by HELLO!. Her stylish appearance highlights her fashion sense and accessorizing choices.
 - sources:
   - [unverified] HELLO! — https://www.hellomagazine.com/us/938718/taylor-swift-is-glowing-in-pink-mini-dress-with-sparkling-wedding-rings-on-display/
-
-## Taylor Swift Discusses AI and Human Experience
-
-- first seen: 2026-12-03 07:01 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift shares her thoughts on artificial intelligence, stating that the human experience will always be paramount. This highlights her perspective on the intersection of technology and creativity.
-- sources:
-  - [unverified] CNET — https://www.cnet.com/tech/services-and-software/taylor-swift-on-ai-the-human-experience-will-always-prevail/
