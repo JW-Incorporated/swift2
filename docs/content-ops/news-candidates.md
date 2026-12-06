@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 107
+Stories: 103
 
 ## Taylor Swift Discusses the Mental Benefits of Baking
 
@@ -876,35 +876,3 @@ Stories: 107
 - summary: The article discusses the impactful advice that Bruce Springsteen shared with Taylor Swift in a private conversation, highlighting its significance in defining her career trajectory.
 - sources:
   - [unverified] NJ.com — https://www.nj.com/entertainment/2026/12/what-springsteen-told-taylor-swift-in-private-that-helped-define-her-career.html
-
-## Sam Fender and Olivia Dean Named Radio 1's Song of the Year
-
-- first seen: 2026-12-03 19:02 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Radio 1 has announced that the song by Sam Fender and Olivia Dean has been named Song of the Year. The rankings also feature Ella Langley and Zara Larsson in the top three biggest songs of 2026, highlighting female artists' impact in the music scene.
-- sources:
-  - [established] BBC News — Taylor Swift topic — https://www.bbc.co.uk/news/articles/cqd01yg10xz0o?at_medium=RSS&at_campaign=rss
-
-## Mary Beth Barone Jokes with Taylor Swift in Viral Moment
-
-- first seen: 2026-12-03 19:02 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Comedian Mary Beth Barone engaged in a humorous exchange with Taylor Swift, capturing the moment on video. The interaction has sparked interest and excitement among fans online.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/articles/mary-beth-barone-joked-taylor-162016045.html
-
-## Taylor Swift Displays DIY Manicure Next to Engagement Ring
-
-- first seen: 2026-12-03 19:02 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted showcasing a nostalgic DIY manicure while wearing her $1 million engagement ring. The appearance highlighted both her personal style and a glimpse of her engagement.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-floral-manicure-1-million-engagement-ring-12323329
-
-## Gracie Abrams Discusses Taylor Swift's Influence on 'Surprise Song' Concept
-
-- first seen: 2026-12-03 19:02 UTC | category: tour | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: At the opener of her 'Look at My Life' tour, Gracie Abrams credited Taylor Swift for inspiring the 'Surprise Song' idea. This acknowledgment highlights the impact of Swift's creative approach on fellow artists.
-- sources:
-  - [established] Rolling Stone — https://www.rollingstone.com/music/music-news/gracie-abrams-taylor-swift-surprise-song-tour-opener-1235669031/
