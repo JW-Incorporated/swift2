@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 99
+
+## Taylor Swift Makes Surprise Onstage Appearance in LBD Amid Rumors
+
+- first seen: 2026-12-06 23:17 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift surprised fans with an onstage appearance while wearing a little black dress, drawing attention amid ongoing pregnancy rumors.
+- sources:
+  - [unverified] Yahoo News UK — https://uk.news.yahoo.com/taylor-swift-36-turns-heads-215052543.html
 
 ## Taylor Swift Charged an Additional $133K in NYC Property Taxes
 
@@ -54,11 +62,13 @@ Stories: 98
 ## Taylor Swift Attends ‘Toy Story 5’ Screening in Unique Dress
 
 - first seen: 2026-12-06 22:02 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 5
 - summary: Taylor Swift made a surprise appearance at the screening of ‘Toy Story 5’ wearing a high-low little black dress. The event showcased her stylish choice and surprised attendees.
 - sources:
   - [unverified] Digg — https://digg.com/entertainment/jhx8qmw4
   - [unverified] ELLE — https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ2JKOTcyTVlYNEVtamxyNlVPMUtlUU9IWlVZTms3VWlYX1hTRFkwR2IxUXluU05odktUenRpalROZUVqeDEwYTV4SWhRYkF4ZGxfb1RzVG12UTFqaEJBZHoyN093OFhYbTJCdHczeDFSUU9JVWVLdGsyanlDVlVnZFJkdlZxV2NpRm9RXy1tZDNiYTBYak5MTFp5Tlc2QW10VHVfblI5dkkzRmVoeElYeVhPemNtcUk?oc=5
+  - [unverified] Extra — https://extratv.com/2026/12/06/taylor-swift-makes-surprise-toy-story/
+  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74624477/taylor-swift-surprise-appearance-toy-story-5-screening-ruffled-black-alaia-dress-photos/
   - [established] NBC News — https://www.nbcnews.com/video/shorts/the-moment-that-inspired-taylor-swift-s-toy-story-5-song-274745413716
   - [unverified] Us Weekly — https://www.usmagazine.com/stylish/news/taylor-swift-rocks-little-black-dress-at-toy-story-5-talk/
   - [unverified] USA Today — https://news.google.com/rss/articles/CBMizgFBVV95cUxORkh3TGpxN29WSU1EUXA0cDMzRnczOTdNU2UyTk0xdTlWYnQ0YVJielJTMkRVemZqZGlTSjUzWER5TkNncW15MnVqRWY4a2lGQTJlR3RQMnA5M2trWENpVHNOc1ZxcktQYWtvSW5kRlRUVWZHVF9DdzRCeXRva3JuZjNGbUU2X0dURzA2NWZUaDk3X2prRU12QVlfWTF0S2U3VkxWWnR0aGhFOTZrczkzUDRXR3VKV0E2Qk1wTVA2dFhSZEQzelFqdExTN2Vpdw?oc=5
