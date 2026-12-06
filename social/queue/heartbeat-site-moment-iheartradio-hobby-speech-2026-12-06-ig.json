@@ -1,0 +1,58 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-56883630",
+  "media": [
+    "/social/library/photos/wikimedia-56883630.jpg"
+  ],
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0726_edited_(33118005426).jpg",
+  "altText": [
+    "Taylor Swift singing into a microphone with a hand on her hip, in a black sequined fringed romper, against a screen of red clouds at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-06T22:00:00Z",
+  "campaign": "heartbeat:site-moment:iheartradio-hobby-speech:2026-12-06",
+  "body": "teary over here. Taylor stood up with Artist of the Year in her hands and told every one of us that the thing we love gets to stay ours 🥹\n\nit was one of SEVEN awards she took home at the iHeartRadio Music Awards back in march, and she started the speech with where it all began: \"I didn't think I was an artist when I first started doing this, it was a hobby.\"\n\nthen she turned it to us. \"Anything you feed the internet, it will attempt to kill, and I don't want that for your dreams.\"\n\nmy notes app is full of half-finished songs nobody has heard, and tonight they get to stay right there, just mine for a little longer\n\nthe whole night is on longlivets.com (link in bio)\nlonglivets.com/?item=vault-tloas-seven-iheartradio-awards-and-a-speech-about-protecting-your-&utm_source=instagram&utm_medium=social&utm_campaign=heartbeat\n\n📸 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #iHeartAwards",
+  "why": "Dec 6 NEWS RESERVE #1, 22:00Z. events.uncovered[] is empty and no displaced 12-01..12-05 beat is outstanding, so this is the calendar's named fallback exactly as written, on vault moment vault-tloas-seven-iheartradio-awards-and-a-speech-about-protecting-your- (seed: supabase/seed/content/the-life-of-a-showgirl.mjs). Every fact is on that linked item: 2026 iHeartRadio Music Awards, Thursday March 26 2026, Dolby Theatre; seven awards incl. Artist of the Year; both quotes verbatim from her speech as recorded on the item. Redraft of PR #7486's IG half, which the judge refused at formula 3 for an 'X instead of Y' payoff: that line is gone, the closing line is now a plain first-person statement with no contrast. Share hook omitted rather than forced. No era named. Photo = pre-computed never-used pick, downloaded and viewed (Super Saturday Night, Feb 2017); not claimed as from the awards night.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "A fan's emotional read first, then her own two lines quoted exactly off the moment record, closing on a plain personal beat with no contrast frame. Photo is a real credited Taylor tile, supportive rather than essential.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 2,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-06T11:13:46.912Z",
+      "bodyHash": "sha256:b86e9311f99eb01b6d871afb0622dfc971ed1c872ce693343776e348b95347e7",
+      "sig": "bf32c2ded2e26a6ba2dd78ba469fd05d9d6fc261a7d60e281f3fecc8a8e1244b"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-06T11:15:06.027Z",
+    "pr": 7488,
+    "message": "social-tree-approve run 47642721595",
+    "contentHash": "sha256:b58adda6256700a42c288dea012e8f4c9332516809323c4a9e2e06c95fc61320",
+    "mediaDigest": "sha256:6b3b41cbc3596edef83d17ee69fd8a639ef946b676c1207ad832c562be3d167d",
+    "sig": "hmac-sha256:ec634babcf54492f577811338f1e73f27c4660b0abc1a088605a75950f50013a"
+  }
+}
