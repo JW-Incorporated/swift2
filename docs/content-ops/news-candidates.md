@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 116
+Stories: 115
 
 ## Taylor Swift Takes on Role as Her Own Creative Director
 
@@ -974,11 +974,3 @@ Stories: 116
 - summary: This year's Spotify Wrapped has been released, featuring notable artists including Taylor Swift. The discussion also touches on Vanity Fair's critical piece on Swift, questioning if this publicity is beneficial for her Oscar campaign following a challenging PR year.
 - sources:
   - [established] The Guardian — Taylor Swift tag — https://www.theguardian.com/culture/audio/2026/dec/03/from-top-of-the-pops-to-spotify-wrapped-how-did-we-get-here-the-close-up
-
-## Taylor Swift Discusses Double Standard in Wedding Photos
-
-- first seen: 2026-12-03 03:01 UTC | category: relationship | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift addresses the perceived double standard surrounding her wedding photos in a recent statement. She highlights the different treatment she receives compared to others.
-- sources:
-  - [unverified] Yahoo — https://news.google.com/rss/articles/CBMi2wFBVV95cUxOaU5zXzZxSVJPZHlKZWdOYk53UzhGR2ZibUNNTXRrdENzMm1oNlJKZ1JKbDl4R043Q09hdVlPcUQ0ZGFEdUtYNEdRVU5sWmJqZWhCZ3NkX05sNHRFaTJRdFQ3dUJ3Rm5vc2h1c0dHTG1xTURtYkJVRFVRTVdWeDZ0aXdjZVFXNDdPeFozZ3piNWJCXzJTNlV3NklxRlI5U1gtd2tlbmlwQmpFWjhyYjhnMVgyVTFSU2ZTaGw0UE0zV2Zob3NZeDlzNExFSXlUTndweElNN2dGRFFiMlU?oc=5
