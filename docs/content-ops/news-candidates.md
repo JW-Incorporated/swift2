@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 118
+Stories: 114
 
 ## NYC Tax Impacts High-Profile Figures Including Taylor Swift
 
@@ -205,14 +205,6 @@ Stories: 118
 - sources:
   - [established] Variety — https://variety.com/2026/artisans/news/toy-story-5-andrew-stanton-jessie-arc-taylor-swift-1236966281/
 
-## Internet Buzzes with Pregnancy Odds for Taylor Swift
-
-- first seen: 2026-12-05 00:51 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The internet has begun speculating on Taylor Swift's potential pregnancy, with betting odds emerging on the topic. While the discussions are widespread, there is no official confirmation from Swift regarding this matter.
-- sources:
-  - [established] Fox News — https://www.foxnews.com/outkick-betting/taylor-swift-pregnancy-odds-internet-betting-bump
-
 ## Taylor Swift Returns to Writing with New Project
 
 - first seen: 2026-12-05 00:51 UTC | category: music | importance: 7
@@ -230,6 +222,14 @@ Stories: 118
   - [unverified] Disney Plus — https://www.disneyplus.com/en-mh/browse/entity-6e6d8a67-a32a-4174-9669-40388153e221
   - [unverified] SFGATE — https://www.sfgate.com/49ers/article/49ers-fan-julia-roberts-22565398.php
   - [unverified] Yahoo Entertainment UK — https://uk.movies.yahoo.com/toy-story-5-director-still-080000574.html
+
+## Internet Buzzes with Pregnancy Odds for Taylor Swift
+
+- first seen: 2026-12-05 00:51 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The internet has begun speculating on Taylor Swift's potential pregnancy, with betting odds emerging on the topic. While the discussions are widespread, there is no official confirmation from Swift regarding this matter.
+- sources:
+  - [established] Fox News — https://www.foxnews.com/outkick-betting/taylor-swift-pregnancy-odds-internet-betting-bump
 
 ## Taylor Swift Acknowledges Influential Musicians
 
@@ -965,38 +965,3 @@ Stories: 118
 - summary: In a recent discussion, Taylor Swift spoke about her strategies for coping with the pressures of fame. Her insights reveal how she navigates her public persona while maintaining her mental health.
 - sources:
   - [unverified] Yahoo Entertainment UK — https://uk.movies.yahoo.com/taylor-swift-reveals-coping-mechanisms-005607898.html
-
-## Taylor Swift Discusses Wedding and Travis Kelce in Interview
-
-- first seen: 2026-12-03 01:37 UTC | category: relationship | importance: 7
-- verification_status: corroborated | source_count: 3
-- summary: In a recent interview, Taylor Swift opens up about her relationship with Travis Kelce, her wedding, and comments on AI-generated wedding photos. She highlights the double standard surrounding public perceptions of her wedding images.
-- sources:
-  - [unverified] ESPN — https://www.espn.com/nfl/story/_/id/50667513/taylor-swift-travis-kelce-wedding-photos-first-date
-  - [unverified] Fox News — https://news.google.com/rss/articles/CBMisAFBVV95cUxOYWhsZy1lUEZ1cDFXSWUyV2pvSVlyTWg2Q0RRSVNYZC1GRUlCNHhwSzBkeUlrRDRLSmEwaHNSaUc1N2ZKdjFWMDV2NGpPZG8wbFZwMkkweWN4d1BGYnUtV2tRZHNwblpwZXRudjIwc1pGYk9OVGF2WDhwOWFqOVU2bHlpNUduOEdHd25XSTVubHM1UUlHamQ1ZUtkUkZLWTZTT3N6MHZhcUZVX0taQ0RUYQ?oc=5
-  - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-expected-at-chiefs-rams-game-sofi-stadium-prepares/
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/article/taylor-swift-reveals-the-dumb-football-question-she-asked-travis-kelce-on-their-first-date-141629078.html
-
-## Taylor Swift Reflects on Her Journey to Superstardom
-
-- first seen: 2026-12-03 01:37 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift shares insights about her rise from being the least experienced person in a room to becoming a superstar, detailing the lessons she has learned along the way.
-- sources:
-  - [established] Today — https://www.today.com/popculture/news/taylor-swift-hollywood-reporter-sherry-lansing-leadership-award-speech-rcna607948
-
-## Mary Beth Barone Comments on Taylor Swift's Wedding at THR Gala
-
-- first seen: 2026-12-03 01:37 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: At the THR Gala, Mary Beth Barone humorously remarked about Taylor Swift's wedding, expressing her fear of Swift's enthusiastic fanbase. The comment was made in the context of discussing celebrity culture.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/pop/mary-beth-barone-taylor-swift-wedding-scary-fans-thr-gala-1236393420/
-
-## Taylor Swift Inspires Holiday Party Outfit Rethink
-
-- first seen: 2026-12-03 01:37 UTC | category: fashion | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: A recent article discusses how Taylor Swift's latest look is influencing holiday party outfit choices, with similar styles available for $35. The piece emphasizes the impact of Swift's fashion on fans' holiday styling decisions.
-- sources:
-  - [established] People — https://people.com/taylor-swift-pink-mini-dress-amazon-december-2026-12266207
