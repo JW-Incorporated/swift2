@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 120
+Stories: 118
 
 ## NYC Tax Impacts High-Profile Figures Including Taylor Swift
 
@@ -1000,19 +1000,3 @@ Stories: 120
 - summary: A recent article discusses how Taylor Swift's latest look is influencing holiday party outfit choices, with similar styles available for $35. The piece emphasizes the impact of Swift's fashion on fans' holiday styling decisions.
 - sources:
   - [established] People — https://people.com/taylor-swift-pink-mini-dress-amazon-december-2026-12266207
-
-## Greta Gerwig Praises Taylor Swift's Texting Speed at Award Presentation
-
-- first seen: 2026-12-03 00:37 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: During an award presentation, Greta Gerwig highlighted Taylor Swift's remarkable texting speed, calling her the 'fastest responder to texts' she's ever encountered.
-- sources:
-  - [established] People — https://people.com/greta-gerwig-taylor-swift-fastest-texter-ever-met-12295858
-
-## Taylor Swift Receives Hollywood Leadership Honor
-
-- first seen: 2026-12-03 00:37 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been awarded a Hollywood Leadership Honor, highlighting her influence in the entertainment industry. This recognition accompanies discussions about her potential Oscar nomination.
-- sources:
-  - [unverified] GV Wire — https://gvwire.com/2026/12/02/taylor-swift-wins-hollywood-leadership-honor-with-oscar-in-sight/
