@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 115
+Stories: 117
+
+## Justine Bateman criticizes Taylor Swift's remarks on Hollywood sexism
+
+- first seen: 2026-12-06 04:12 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Actress Justine Bateman has publicly criticized Taylor Swift's comments regarding sexism in Hollywood, calling them 'utter bulls—t'. This controversy highlights differing views on the industry's gender dynamics.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/05/entertainment/actress-justine-bateman-slams-taylor-swifts-utter-bullst-hollywood-sexism-claims/
+
+## Billboard 2026 Charts Feature Taylor Swift among Leaders
+
+- first seen: 2026-12-06 04:12 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: The Billboard 2026 charts indicate the dominance of artists including Taylor Swift, Drake, and Ella Langley. This highlights the continued impact and popularity of these musicians in the music industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/billboard-2026-charts-drake-ella-031624044.html
 
 ## Taylor Swift Takes on Role as Her Own Creative Director
 
