@@ -18418,7 +18418,7 @@ export default {
       },
       moment: {
         context:
-          'On Nov. 1, 2026, Taylor turned up at a Toy Story 5 screening in New York and stayed for a Q&A with the film\'s writer and director, Andrew Stanton. She came in all black: a fitted three-quarter-sleeve top, a knee-length leather pencil skirt and pointed-toe pumps. Asked about the movie, she went back to the friendship between Bonnie and her new friend Blaze, and from there to her own first year in Nashville.\n\n"When I moved to Nashville, when I was 14, you\'re the new kid in school," she said. "But there was one girl named Abigail, and she even has curly hair, too, like Blaze." That girl is Abigail Anderson, the best friend she wrote into "Fifteen" on Fearless. Their bit back then was talking in Napoleon Dynamite voices, and it never stopped. "We still do this," Taylor said. "It\'s something our husbands have to put up with." What the film got right, she said, was "finding someone who is the same genre of weird and silly as you are."\n\nThe morning was also an awards play. It was a for-your-consideration screening at Disney\'s New York offices, and most of the room were guild members and Critics Choice voters. The Q&A with Stanton ran about half an hour, covering the song and her long history with the franchise. She told the room that when Stanton first approached her, months earlier, she wasn\'t sure she had the time because of the Eras Tour. Afterwards she stayed to meet everyone there, more than 200 people, for autographs and selfies. "I Knew It, I Knew You" is in the running for her first Oscar nomination. She is not a nominee yet; the Academy\'s Original Song shortlist comes out Dec. 15.',
+          'On Nov. 1, 2026, Taylor turned up at a Toy Story 5 screening in New York and stayed for a Q&A with the film\'s writer and director, Andrew Stanton. She came in all black: a fitted three-quarter-sleeve top, a knee-length leather pencil skirt and pointed-toe pumps. Asked about the movie, she went back to the friendship between Bonnie and her new friend Blaze, and from there to her own first year in Nashville.\n\n"When I moved to Nashville, when I was 14, you\'re the new kid in school," she said. "But there was one girl named Abigail, and she even has curly hair, too, like Blaze." That girl is Abigail Anderson, the best friend she wrote into "Fifteen" on Fearless. Their bit back then was talking in Napoleon Dynamite voices, and it never stopped. "We still do this," Taylor said. "It\'s something our husbands have to put up with." What the film got right, she said, was "finding someone who is the same genre of weird and silly as you are."\n\nThe morning was also an awards play. It was a for-your-consideration screening at Disney\'s New York offices, and most of the room were guild members and Critics Choice voters. The Q&A with Stanton ran about half an hour, covering the song and her long history with the franchise. She told the room that when Stanton first approached her, months earlier, she wasn\'t sure she had the time because of the Eras Tour. Stanton told his side to Variety a month later: "She was busy on her Eras Tour. But word got to her in time, and she watched it and was so moved by it." Afterwards she stayed to meet everyone there, more than 200 people, for autographs and selfies. "I Knew It, I Knew You" is in the running for her first Oscar nomination. She is not a nominee yet; the Academy\'s Original Song shortlist comes out Dec. 15.',
         sources: [
           {
             outlet: 'The Tennessean (via Yahoo Entertainment)',
@@ -18452,6 +18452,18 @@ export default {
             reliability_score: 4,
             notes:
               'By Katey Rich and Christopher Rosen, Nov. 2, 2026; loaded directly. Primary for the FYC framing (guild and Critics Choice voters), the roughly 30-minute Q&A, the Eras Tour timing doubt and the 200-plus meet-and-greet. Intake #6548. Billboard (also filed) was not loadable and is not cited.',
+          },
+          {
+            // Content Shift (Vault Run 2026-12-06), intake #7490: read directly.
+            outlet: 'Variety',
+            url: 'https://variety.com/2026/artisans/news/toy-story-5-andrew-stanton-jessie-arc-taylor-swift-1236966281/',
+            source_title: "'Toy Story 5' Director Andrew Stanton on Returning to the Franchise, Exploring Jessie's Arc, and Landing Taylor Swift",
+            publisher: 'Variety',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-06',
+            reliability_score: 4,
+            notes:
+              'By Jazz Tangcay, Dec. 4, 2026; loaded directly. Primary for Stanton\'s quote on how Taylor came to the song. Intake #7490.',
           },
           {
             outlet: 'Showbiz411',
@@ -19404,6 +19416,54 @@ export default {
             caption: "Spotify's 2026 Wrapped branding, released with the year-end rankings on Dec. 2, 2026.",
             kind: 'primary',
             focalPoint: '50% 50%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift (Vault Run 2026-12-06), intake #7491. The A.V. Club's
+      // nominations list read directly this run. People (the digest's
+      // source) was not readable, so it is not cited. The Odyssey's record
+      // is the film's, not Taylor's; the copy keeps the two facts apart.
+      slug: 'showgirl-i-knew-it-i-knew-you-critics-choice-nomination',
+      year: 2026,
+      month: 12,
+      day: 4,
+      category: 'music',
+      title: '"I Knew It, I Knew You" is up for Best Song at the Critics Choice Awards',
+      snippet:
+        'The 32nd Critics Choice Awards nominated Taylor and Jack Antonoff for Best Song with the Toy Story 5 end-credits song. The film is also up for Best Animated Feature.',
+      sourceUrl: 'https://www.avclub.com/the-odyssey-leads-critics-choice-awards-nominations',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'The Critics Choice Association announced the nominations for the 32nd annual Critics Choice Awards on Dec. 4, 2026, and "I Knew It, I Knew You" made the Best Song list, credited to Taylor and Jack Antonoff for Toy Story 5. Toy Story 5 is nominated for Best Animated Feature too.\n\nThe song shares its category with five others: "Your God Is Sleeping" from Behemoth!, "This City May Have Chewed Me Up (But It Hasn\'t Spit Me Out)" from The Debut, "La Nieve" from La Bola Negra, "How to Write a Song Without You" from Power Ballad, and "When I\'m Home" from The Odyssey. That last one is co-written by Christopher Nolan with Travis Scott, James Blake and Ludwig Göransson, the first time Nolan has been nominated for a song.\n\nThe Odyssey led the whole field with 19 nominations, a new Critics Choice record that passes the 18 Barbie set. That record belongs to Nolan\'s film; Taylor\'s nod is the one Best Song slot for her own song. The ceremony airs live on E! and USA Network on Sunday, Jan. 3, 2027.',
+        sources: [
+          {
+            outlet: 'The A.V. Club',
+            url: 'https://www.avclub.com/the-odyssey-leads-critics-choice-awards-nominations',
+            source_title: 'The Critics Choice Awards defy the gods and nominate The Odyssey a record-breaking 19 times',
+            publisher: 'The A.V. Club',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-06',
+            reliability_score: 4,
+            notes:
+              'By Matt Schimkowitz, Dec. 4, 2026; loaded directly. Primary for the full Best Song slate, the Best Animated Feature nod, The Odyssey\'s 19-nomination record over Barbie\'s 18, Nolan\'s song credit, and the Jan. 3, 2027 E!/USA broadcast. Intake #7491.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-06: HTTP 200, image/jpeg, 1280x720.
+        // A frame of Pixar's official trailer (c51ND9Hdbw0: oEmbed 200,
+        // author_name "Pixar"): Jessie, hands on hips, with Bullseye behind
+        // her in a child's bedroom. Not the song's own video (hDU4GB1PTxc),
+        // which the feed plays from the newest card carrying it.
+        photos: [
+          {
+            url: 'https://i.ytimg.com/vi/c51ND9Hdbw0/maxres2.jpg',
+            credit: 'Disney/Pixar (official "Toy Story 5" trailer frame, YouTube)',
+            caption: 'Jessie and Bullseye in Pixar\'s official "Toy Story 5" trailer. The film is nominated for Best Animated Feature, and its end-credits song for Best Song.',
+            kind: 'primary',
+            // Jessie's face sits just above center frame.
+            focalPoint: '50% 40%',
           },
         ],
       },
