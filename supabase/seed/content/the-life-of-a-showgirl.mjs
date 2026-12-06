@@ -19179,6 +19179,18 @@ export default {
             kind: 'primary',
             focalPoint: '50% 30%',
           },
+          {
+            // Verified 2026-12-06: HTTP 200, image/jpeg, 1024x576 crop, from
+            // THR's own CDN (its award-speech article's lead image). Viewed:
+            // Taylor in front of the Women in Entertainment backdrop in a pale
+            // pink tweed dress and chunky silver necklace. THR's alt text dates
+            // it to Dec. 2, 2026 at the Beverly Hills Hotel. No watermark.
+            url: 'https://www.hollywoodreporter.com/wp-content/uploads/2026/12/GettyImages-2307883313-H-2026.jpg?w=1024',
+            focalPoint: '50% 22%',
+            credit: 'Getty Images (via The Hollywood Reporter)',
+            caption: 'Taylor on the Women in Entertainment backdrop at The Hollywood Reporter\'s gala at the Beverly Hills Hotel, Dec. 2, 2026.',
+            kind: 'primary',
+          },
         ],
       },
     },
@@ -19263,6 +19275,17 @@ export default {
               'From The Hollywood Reporter\'s cover shoot for the Julia Roberts interview, photographed in New York on Oct. 31, 2026.',
             kind: 'primary',
             focalPoint: '30% 35%',
+          },
+          {
+            // Verified 2026-12-06: HTTP 200, image/jpeg, 1000x1300, from THR's
+            // own CDN and embedded in the cited article. Viewed: Taylor seated
+            // against a paper backdrop in a navy coat over a white shirt, chin
+            // on hand, looking at the camera. No watermark.
+            url: 'https://www.hollywoodreporter.com/wp-content/uploads/2026/12/Pier59xRed3677-EMBED-2026.jpg',
+            focalPoint: '52% 28%',
+            credit: 'AB + DM for The Hollywood Reporter',
+            caption: 'Another frame from The Hollywood Reporter\'s cover shoot for the Julia Roberts interview.',
+            kind: 'primary',
           },
         ],
       },
