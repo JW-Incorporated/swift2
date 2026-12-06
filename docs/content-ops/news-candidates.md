@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 111
+Stories: 110
+
+## Diane Warren Discusses Writing 'Say Don't Go' with Taylor Swift
+
+- first seen: 2026-12-06 17:16 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Diane Warren shares insights on her collaboration with Taylor Swift on 'Say Don't Go', a song written nearly a decade prior to its release. The discussion highlights the creative process and the evolution of the song over the years.
+- sources:
+  - [established] People — https://people.com/diane-warren-reflects-on-writing-say-dont-go-with-taylor-swift-exclusive-12324545
 
 ## Megyn Kelly criticizes Taylor Swift for not sharing her dress with fans
 
@@ -924,19 +932,3 @@ Stories: 111
 - summary: Taylor Swift's recent appearance at a gala has led to speculation regarding her possible pregnancy. However, there has been no official confirmation about these rumors.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-sparks-pregnancy-speculation-113634979.html
-
-## Taylor Swift Addresses Concerns About AI
-
-- first seen: 2026-12-03 17:02 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: In a recent statement, Taylor Swift expressed her views on artificial intelligence during an interview. The discussion highlights her stance on the impact of AI in the music industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-speaks-against-ai-160632081.html
-
-## Taylor Swift's Next Move After Record-Breaking Tour Speculated
-
-- first seen: 2026-12-03 17:02 UTC | category: tour | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Billboard raises questions about what Taylor Swift might do for an encore after her record-breaking tour. Fans and industry experts are eager to see how she will follow up this monumental achievement.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-talks-plans-follow-up-eras-tour-1236393849/
