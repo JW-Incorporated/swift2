@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 114
+Stories: 116
+
+## Taylor Swift Takes on Role as Her Own Creative Director
+
+- first seen: 2026-12-06 02:17 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has taken the initiative to serve as her own creative director, showcasing her multifaceted talent and approach to her work. This decision highlights her creative independence and can serve as an inspiration to others in the industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-her-own-creative-090000073.html
+
+## Taylor Swift and Jensen Huang Use Same Private Jet Company
+
+- first seen: 2026-12-06 02:17 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Jensen Huang are reported to share the same private jet company, as noted in a recent piece by Private Jet Card Comparisons. This detail highlights the luxurious travel habits of both public figures.
+- sources:
+  - [unverified] Private Jet Card Comparisons — https://privatejetcardcomparisons.com/2026/12/05/jensen-huang-taylor-swift-share-same-private-jet-company/
+
+## Taylor Swift's Viral 'Pregnancy' Sweatshirt Was Long in Her Closet
+
+- first seen: 2026-12-06 02:17 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift recently donned a sweatshirt that went viral for its alleged pregnancy reference, revealing that it had been in her closet for several years before she wore it.
+- sources:
+  - [unverified] TMZ — https://www.tmz.com/2026/12/04/taylor-swift-viral-pregnancy-sweatshirt-purchased-years-ago/
 
 ## NYC Tax Impacts High-Profile Figures Including Taylor Swift
 
@@ -46,9 +70,10 @@ Stories: 114
 ## Rumors of Taylor Swift's pregnancy arise after Chiefs game appearance
 
 - first seen: 2026-12-05 20:41 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift's recent appearance at a Chiefs game has sparked fresh rumors regarding her potential pregnancy. The speculation has caught the attention of fans and media alike.
 - sources:
+  - [established] CNN — https://www.cnn.com/2026/12/05/entertainment/taylor-swift-pregnant
   - [unverified] SILive.com — https://www.silive.com/entertainment/2026/12/is-taylor-swift-pregnant-chiefs-game-appearance-sparks-fresh-rumors.html
 
 ## Taylor Swift and Others Enhance Oscar Original Song Category
@@ -957,11 +982,3 @@ Stories: 114
 - summary: Taylor Swift addresses the perceived double standard surrounding her wedding photos in a recent statement. She highlights the different treatment she receives compared to others.
 - sources:
   - [unverified] Yahoo — https://news.google.com/rss/articles/CBMi2wFBVV95cUxOaU5zXzZxSVJPZHlKZWdOYk53UzhGR2ZibUNNTXRrdENzMm1oNlJKZ1JKbDl4R043Q09hdVlPcUQ0ZGFEdUtYNEdRVU5sWmJqZWhCZ3NkX05sNHRFaTJRdFQ3dUJ3Rm5vc2h1c0dHTG1xTURtYkJVRFVRTVdWeDZ0aXdjZVFXNDdPeFozZ3piNWJCXzJTNlV3NklxRlI5U1gtd2tlbmlwQmpFWjhyYjhnMVgyVTFSU2ZTaGw0UE0zV2Zob3NZeDlzNExFSXlUTndweElNN2dGRFFiMlU?oc=5
-
-## Taylor Swift Shares Coping Mechanisms for Managing Fame
-
-- first seen: 2026-12-03 02:06 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In a recent discussion, Taylor Swift spoke about her strategies for coping with the pressures of fame. Her insights reveal how she navigates her public persona while maintaining her mental health.
-- sources:
-  - [unverified] Yahoo Entertainment UK — https://uk.movies.yahoo.com/taylor-swift-reveals-coping-mechanisms-005607898.html
