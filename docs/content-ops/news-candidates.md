@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 98
+
+## Taylor Swift Charged an Additional $133K in NYC Property Taxes
+
+- first seen: 2026-12-06 23:01 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift has been assessed an extra $133,000 in property taxes for her New York City residence. This news comes amidst ongoing discussions about celebrity tax obligations.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-faces-133k-extra-214805695.html
 
 ## Taylor Swift Dons ALAÏA Dress at Toy Story Event
 
@@ -46,11 +54,14 @@ Stories: 100
 ## Taylor Swift Attends ‘Toy Story 5’ Screening in Unique Dress
 
 - first seen: 2026-12-06 22:02 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift made a surprise appearance at the screening of ‘Toy Story 5’ wearing a high-low little black dress. The event showcased her stylish choice and surprised attendees.
 - sources:
   - [unverified] Digg — https://digg.com/entertainment/jhx8qmw4
+  - [unverified] ELLE — https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ2JKOTcyTVlYNEVtamxyNlVPMUtlUU9IWlVZTms3VWlYX1hTRFkwR2IxUXluU05odktUenRpalROZUVqeDEwYTV4SWhRYkF4ZGxfb1RzVG12UTFqaEJBZHoyN093OFhYbTJCdHczeDFSUU9JVWVLdGsyanlDVlVnZFJkdlZxV2NpRm9RXy1tZDNiYTBYak5MTFp5Tlc2QW10VHVfblI5dkkzRmVoeElYeVhPemNtcUk?oc=5
+  - [established] NBC News — https://www.nbcnews.com/video/shorts/the-moment-that-inspired-taylor-swift-s-toy-story-5-song-274745413716
   - [unverified] Us Weekly — https://www.usmagazine.com/stylish/news/taylor-swift-rocks-little-black-dress-at-toy-story-5-talk/
+  - [unverified] USA Today — https://news.google.com/rss/articles/CBMizgFBVV95cUxORkh3TGpxN29WSU1EUXA0cDMzRnczOTdNU2UyTk0xdTlWYnQ0YVJielJTMkRVemZqZGlTSjUzWER5TkNncW15MnVqRWY4a2lGQTJlR3RQMnA5M2trWENpVHNOc1ZxcktQYWtvSW5kRlRUVWZHVF9DdzRCeXRva3JuZjNGbUU2X0dURzA2NWZUaDk3X2prRU12QVlfWTF0S2U3VkxWWnR0aGhFOTZrczkzUDRXR3VKV0E2Qk1wTVA2dFhSZEQzelFqdExTN2Vpdw?oc=5
 
 ## Taylor Swift Discusses the Mental Benefits of Baking
 
@@ -90,6 +101,7 @@ Stories: 100
 - verification_status: rumor | source_count: 1
 - summary: Taylor Swift was seen wearing a $12,000 accessory during game day, which has a special connection to NFL player Travis Kelce. The accessory has garnered attention due to its price and association with the athlete.
 - sources:
+  - [unverified] MARCA — https://news.google.com/rss/articles/CBMi_wFBVV95cUxNaEtmYVZOYjAwaDZfZVY1SXhKWDVBLUZYNkcyYktsTXJNM3ZJSVFyT1BTaHp1ZEpzeDlURF81eUJpUXBhZXVYNThXaEU4dk4yV2gxanctR1NYSE9leEZ3aVJpTXREaThYTUc1UzJQTDU1andfcVJFSFpRS1pFRlNSandYWElLbWlSNDNwUmZxbHFkS3VHNE9DMExBYXZjMnpEdVZTemF6bGtVU0JkMm85LUJadzlpWUoyLVhDVWZlZTVTSWRmU2FQWS1kN2p2cUJra2lqWm1qZ1AyNHBmbm9USUttNGFsSXY1RmdmaVFxUlpVQkpmM1FocHdnYk45aG_SAf8BQVVfeXFMTUFOMTlGWk9DQWwxQnVCVGtOSjZjVzJ6bGJmQm9reDdkQlAyMTl2MEZBQkhBSVRzRFNPTFpvZGRlaUpJR0NHb19UU0U4Sy11bmZzVU91OU8xdk52RmlSc09HR3dnY29LcGdfT1RLTUlZc2dJM3ZkVDBnV0RwSzllSG5ScFJ3aHd1QzVaNXhlUnE0YndEb1JtaHhYR25Hc2w1Y1NPeVplaGlaMTZUQS1hb25HSHdXQzkyd0dsbWRXYVZ6N19qQXFRdk04b3A1a2JfYnhiUHhUS25DMmNsZER1ejlyUWEzN0xZLW1qMWJVTFBLXzl5MUI3LURjUjlXdnpr?oc=5
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-s-12-000-game-day-accessory-has-a-special-connection-to-travis-kelce
 
 ## Editors Highlight 8 Celebrity Outfits That Inspire Shopping Choices
@@ -827,27 +839,3 @@ Stories: 100
 - summary: Taylor Swift announced her partnership with Pure Talk through a post on Facebook, sharing her thoughts candidly. The post highlights her collaboration with the brand under the hashtag #puretalkpartner.
 - sources:
   - [unverified] Facebook — https://www.facebook.com/officialbenshapiro/videos/just-sayin-it-like-it-is-puretalkpartner/1616168393163043/
-
-## Taylor Swift Reacts to Mary Beth Barone's Wedding Joke
-
-- first seen: 2026-12-03 23:01 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's reaction to a wedding joke made by Mary Beth Barone was observed, drawing attention online. The article discusses the moment without providing specific details on her response.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/did-anyone-catch-taylor-swifts-181457190.html
-
-## Florida Politicians Showcase Their 2026 Playlists Featuring Taylor Swift
-
-- first seen: 2026-12-03 23:01 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: A group of Florida politicians has revealed their 2026 playlists, featuring artists like Taylor Swift, Morgan Wallen, Oasis, and Pearl Jam. The playlists offer a glimpse into the musical preferences of these political figures.
-- sources:
-  - [established] CBS News — https://www.cbsnews.com/miami/news/florida-politicians-2026-playlists-spotify-wrapped-apple-music-replay/
-
-## Julia Roberts Shares Excitement About Guest at Taylor Swift's Wedding
-
-- first seen: 2026-12-03 23:01 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Julia Roberts expressed her enthusiasm for meeting a specific guest at Taylor Swift's wedding. The revelation highlights the connections within the star-studded guest list at the event.
-- sources:
-  - [established] People.com — https://people.com/julia-roberts-reveals-who-she-was-looking-forward-to-meeting-at-taylor-swift-wedding-12324912
