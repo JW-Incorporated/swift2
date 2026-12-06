@@ -336,7 +336,6 @@ The explanation column is required for every uncovered row. It reports only the 
 | Midnights: Moonstone Blue Edition CD (Clean) | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Midnights: Moonstone Blue Edition Vinyl | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Mini Cardigan Ornament Set | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
-| Mini Isabelle Dress | delphinenyc.com | none | uncovered | direct retailer URL | tloas.vault-tloas-her-first-night-out-as-a-newlywed-a-lavender-minidress-and-a | not listed in checked-in E0 Awin advertiser directory |
 | Miss Americana & The Heartbreak Prince Doormat | store.taylorswift.com | none | direct-by-policy | direct retailer URL | official |  |
 | Miss Jane Sandal | nordstrom.com | none | uncovered | direct retailer URL | ttpd.vault-ttpd-a-pink-mini-dress-for-a-saturday-night-dinner-date | not listed in checked-in E0 Awin advertiser directory |
 | Miss Me Sequin Mini Dress | us.princesspolly.com | none | uncovered | direct retailer URL | 1989.vault-1989-a-black-cutout-kaufmanfranco-mini-at-the-iheartradio-awards | not listed in checked-in E0 Awin advertiser directory |
@@ -735,9 +734,9 @@ The explanation column is required for every uncovered row. It reports only the 
 
 | status | count |
 | --- | ---: |
-| total | 721 |
+| total | 720 |
 | wrapped | 0 |
 | awin-apply | 7 |
 | pending-signup | 8 |
-| uncovered | 98 |
+| uncovered | 97 |
 | direct-by-policy | 608 |
