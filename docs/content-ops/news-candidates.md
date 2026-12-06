@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 119
+Stories: 117
 
 ## Exploring the Vanity Fair Controversy Surrounding Taylor Swift
 
@@ -990,19 +990,3 @@ Stories: 119
 - summary: In a recent Vanity Fair interview, Taylor Swift shared insights with Julia Roberts on managing criticism, particularly in light of the backlash surrounding her wedding. Swift emphasized her approach to ignoring detractors.
 - sources:
   - [unverified] The Mercury News — https://www.mercurynews.com/2026/12/02/taylor-swift-julia-roberts-ignoring-backlash/
-
-## Taylor Swift Wears Micro Shorts with Monse Fringe Jacket
-
-- first seen: 2026-12-03 08:02 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift was spotted wearing micro shorts paired with a Monse jacket featuring fringe details. The outfit showcases her unique fashion sense.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-styles-micro-shorts-062809017.html
-
-## Taylor Swift Stuns in Pink Mini Dress with Sparkling Rings
-
-- first seen: 2026-12-03 08:02 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift showcases a radiant look in a pink mini dress while wearing sparkling wedding rings, as reported by HELLO!. Her stylish appearance highlights her fashion sense and accessorizing choices.
-- sources:
-  - [unverified] HELLO! — https://www.hellomagazine.com/us/938718/taylor-swift-is-glowing-in-pink-mini-dress-with-sparkling-wedding-rings-on-display/
