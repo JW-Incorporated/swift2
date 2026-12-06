@@ -1,0 +1,63 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-56883632",
+  "media": [
+    "/social/library/photos/wikimedia-56883632.jpg"
+  ],
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0684_edited_(33118008516).jpg",
+  "altText": [
+    "Taylor Swift singing with one arm stretched up toward the crowd, in a black sequined fringed romper, with blue and orange stage screens behind her and fans' phones raised in front, at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-07T16:00:00Z",
+  "campaign": "launch:news-surface:day4",
+  "experiment": {
+    "hypothesis": "Experiment 02's arms never went out at their assigned hours - five of five shipped items posted within 25 minutes of 00:00Z, held by the one-per-platform-per-UTC-day cap; the hour is still the one variable never varied",
+    "variant": "hour-16z-b",
+    "metric": "instagram reach per post, 0 vs non-zero, only items posted within 30 min of scheduledAt"
+  },
+  "body": "best part of my week so far: reading Taylor's new Hollywood Reporter Q&A without first asking my group chat if it was real 😌\n\nshe says she clicks best with people who make creating feel lighter. i want that sentence on a mug\n\nhttps://www.longlivets.com/?item=37a0b4fd-32fd-41c3-abf5-1bd05d6697e1&utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "Dec 7 launch:news-surface DAY +4 (variant 3, 16:00Z, experiment object verbatim from the 12-02 entry), drafted by the 12-06 run as the calendar requires. Gate met: launch:news-surface:day2 is in social/posted (postedAt 2026-12-05T22:16Z). Linked live story (inputs liveNews, id 37a0b4fd-32fd-41c3-abf5-1bd05d6697e1): headline \"Taylor says she clicks best with collaborators who make creating feel lighter, in a Hollywood Reporter Q&A\", outlet The Hollywood Reporter, observed on the site 2026-12-05. Every fact in the caption is in that headline. Redraft of PR #7486's X half, refused at onVoice 3 / notEmbarrassed 3 (headline-style first line, generic gush): now opens in first person on the calendar's feel (no group-chat fact-check), and the reaction is a specific fan bit about the one sentence. Photo = pre-computed never-used pick, downloaded and viewed.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 19,
+    "rationale": "First line is a fan's own moment, reading the Q&A without the group-chat fact-check, which is the calendar's feel. Then her one sourced sentence and a playful, specific reaction to it, no headline voice.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 2,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-06T11:14:09.961Z",
+      "bodyHash": "sha256:30cee969311c560a8315428c489e7633684fd5ba2b93ef5888b17a3857e53c17",
+      "sig": "3bfe0340fcc4783cd871baace9fd0084b7f83957021b050f343b7ac4a80261ae"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-06T11:15:06.027Z",
+    "pr": 7488,
+    "message": "social-tree-approve run 47642721595",
+    "contentHash": "sha256:a6873f5aa00e7bb9e28ac1647389c8001d14125f6849c7cd87f351f8965e71af",
+    "mediaDigest": "sha256:b5b966a0a0b7002dfdcb7f0fe4555a6e2b781ddfb42ed061f75eace74b0bd901",
+    "sig": "hmac-sha256:0111cbba15474b22fdec5a69f95cb01513860b0791e63087ed8cdc6e4e6dff5b"
+  }
+}

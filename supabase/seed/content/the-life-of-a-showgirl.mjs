@@ -19354,6 +19354,60 @@ export default {
         ],
       },
     },
+    {
+      // Content Shift (Vault Run 2026-12-05), intake #7455. Placed by date:
+      // Wrapped 2026 was revealed Dec. 2, 2026, inside this era.
+      slug: 'showgirl-spotify-wrapped-2026-uk-drake',
+      year: 2026,
+      month: 12,
+      day: 2,
+      category: 'music',
+      title: "Drake ends Taylor's three-year run as the UK's most-streamed artist on Spotify",
+      snippet:
+        "Spotify's 2026 Wrapped put Drake first in the UK and Taylor second, the first year since 2022 she hasn't topped the country's ranking.",
+      sourceUrl: 'https://www.musicweek.com/digital/read/olivia-dean-makes-global-spotify-wrapped-2026-impact/095641',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Spotify revealed its 2026 Wrapped rankings on Dec. 2, 2026, and the UK list had a new No. 1. Drake finished the year as the country\'s most-streamed artist on the platform, with Taylor second. That ends the run she started in 2023: she topped the UK ranking in 2023, 2024 and 2025, and Drake was her runner-up a year ago.\n\nBehind the top two in the UK were Olivia Dean, Michael Jackson and Rihanna. Dean also had the UK\'s most-streamed song of the year, "Man I Need," and was named the biggest British artist.\n\nThe global list told a similar story. Bad Bunny was Spotify\'s most-streamed artist worldwide for 2026, with Drake second and Taylor third. A year earlier she had finished second globally, also behind Bad Bunny.',
+        sources: [
+          {
+            outlet: 'Music Week',
+            url: 'https://www.musicweek.com/digital/read/olivia-dean-makes-global-spotify-wrapped-2026-impact/095641',
+            source_title: 'Olivia Dean makes global Spotify Wrapped 2026 impact',
+            publisher: 'Music Week',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-05',
+            reliability_score: 4,
+            notes:
+              'By James Hanley, Dec. 2, 2026; page text read directly. Primary for the UK top 10 (Drake, Taylor, Olivia Dean, Michael Jackson, Rihanna...) and the global top 10 (Bad Bunny, Drake, Taylor...).',
+          },
+          {
+            outlet: 'The Irish News (PA)',
+            url: 'https://www.irishnews.com/entertainment/drake-overtakes-taylor-swift-as-uks-most-streamed-artist-on-spotify-3SEJGCIEXBK2PMBJMUAKOXJGUM/',
+            source_title: "Drake overtakes Taylor Swift as UK's most streamed artist on Spotify",
+            publisher: 'The Irish News',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-05',
+            reliability_score: 4,
+            notes:
+              'Press Association copy by Pierra Willix, Dec. 2, 2026; page text read directly. Confirms Taylor topped the UK list in 2023, 2024 and 2025, Drake was second in 2025, Dean\'s "Man I Need" as UK top song, and the global order Bad Bunny, Drake, Taylor.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-05: HTTP 200, image/jpeg, 2000x1270.
+        // NME's lead image for its Wrapped 2026 launch story: the Spotify
+        // "2026 WRAPPED" wordmark on a purple, green and orange gradient.
+        photos: [
+          {
+            url: 'https://www.nme.com/wp-content/uploads/2026/12/Spotify-Wrapped-2026-logo@2000x1270.jpg',
+            credit: 'Spotify, via NME',
+            caption: "Spotify's 2026 Wrapped branding, released with the year-end rankings on Dec. 2, 2026.",
+            kind: 'primary',
+            focalPoint: '50% 50%',
+          },
+        ],
+      },
+    },
     // NOTE (2026-09-06, t_187359e9 — founder escalation): a
     // 'florida-orchestra-taylor-swift-symphony-era-mahaffey' moment dated
     // 2026-09-12 was authored here on 2026-09-06 (PR #3910/#3906) — SIX DAYS
