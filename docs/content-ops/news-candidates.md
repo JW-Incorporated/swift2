@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Pregnancy Rumors Surround Taylor Swift Amid Criticism
+
+- first seen: 2026-12-06 10:56 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is currently facing rumors about her possible pregnancy, following criticism of her speech by Justin Bateman. The situation has attracted media attention, blending personal speculation with public commentary.
+- sources:
+  - [unverified] Chosunbiz — https://biz.chosun.com/en/en-entertainment/2026/12/06/IAWIA6J62ZEU7FHMB7X5GVIALI/
+
 ## Justine Bateman Critiques Taylor Swift's Statements on Hollywood Sexism
 
 - first seen: 2026-12-06 09:57 UTC | category: business | importance: 6
@@ -1006,11 +1014,3 @@ Stories: 120
 - summary: Taylor Swift has generated speculation regarding possible cosmetic work after onlookers noticed her unusual mannerisms at a recent event. The observations have led to discussions about her appearance among fans and media.
 - sources:
   - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/mar-lago-face-taylor-swift-094925615.html
-
-## Taylor Swift Explains How She Handles Critics in Vanity Fair Interview
-
-- first seen: 2026-12-03 10:01 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 0
-- summary: In a recent Vanity Fair interview, Taylor Swift shared insights with Julia Roberts on managing criticism, particularly in light of the backlash surrounding her wedding. Swift emphasized her approach to ignoring detractors.
-- sources:
-  - [unverified] The Mercury News — https://www.mercurynews.com/2026/12/02/taylor-swift-julia-roberts-ignoring-backlash/
