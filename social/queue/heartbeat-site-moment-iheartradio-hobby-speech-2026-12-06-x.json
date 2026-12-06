@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-56883630",
+  "media": [
+    "/social/library/photos/wikimedia-56883630.jpg"
+  ],
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0726_edited_(33118005426).jpg",
+  "altText": [
+    "Taylor Swift singing into a microphone with a hand on her hip, in a black sequined fringed romper, against a screen of red clouds at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-06T22:00:00Z",
+  "campaign": "heartbeat:site-moment:iheartradio-hobby-speech:2026-12-06",
+  "body": "i didn't know i needed Taylor to tell me my little hobby is allowed to stay mine. she did it the night she won SEVEN iHeartRadio awards 🥹\n\n\"Anything you feed the internet, it will attempt to kill, and I don't want that for your dreams.\"\n\nhttps://www.longlivets.com/?item=vault-tloas-seven-iheartradio-awards-and-a-speech-about-protecting-your-&utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Dec 6 NEWS RESERVE #1, 22:00Z. events.uncovered[] is empty and no displaced 12-01..12-05 beat is outstanding (all five posted), so this is the calendar's named fallback exactly as written: heartbeat:site-moment:iheartradio-hobby-speech:2026-12-06 on vault moment vault-tloas-seven-iheartradio-awards-and-a-speech-about-protecting-your- (seed: supabase/seed/content/the-life-of-a-showgirl.mjs, slug showgirl-iheartradio-2026-artist-of-the-year). Every fact is on that linked item: 2026 iHeartRadio Music Awards, March 26 2026, Dolby Theatre; seven awards; the quote is verbatim from her Artist of the Year speech per iHeart's own write-up (Sarah Tate, Mar. 27 2026). No era named. Photo = pre-computed never-used pick, downloaded and viewed: Taylor, hand on hip, black sequined romper, red-cloud screen, Super Saturday Night Feb 2017; it is not claimed as a photo from the awards night. Credit omitted on X for length (on IG).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Opens on the recognition in first person, then lets her own line carry the post, quoted exactly off the moment record. The photo is a real credited Taylor tile but not from the awards night, so it supports rather than argues.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

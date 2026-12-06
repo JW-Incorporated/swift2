@@ -1,0 +1,40 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-56883632",
+  "media": [
+    "/social/library/photos/wikimedia-56883632.jpg"
+  ],
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0684_edited_(33118008516).jpg",
+  "altText": [
+    "Taylor Swift singing with one arm stretched up toward the crowd, in a black sequined fringed romper, with blue and orange stage screens behind her and fans' phones raised in front, at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-07T16:00:00Z",
+  "campaign": "launch:news-surface:day4",
+  "experiment": {
+    "hypothesis": "Experiment 02's arms never went out at their assigned hours - five of five shipped items posted within 25 minutes of 00:00Z, held by the one-per-platform-per-UTC-day cap; the hour is still the one variable never varied",
+    "variant": "hour-16z-b",
+    "metric": "instagram reach per post, 0 vs non-zero, only items posted within 30 min of scheduledAt"
+  },
+  "body": "no frantic \"wait is this real??\" text to the group chat this time 😌 it was just sitting there waiting for me\n\nTaylor told The Hollywood Reporter she clicks best with collaborators who make creating feel lighter. LIGHTER! of all the words she could have picked, that's the one, and i love it so much\n\nthe photo is from a 2017 show, arm in the air, mid-song. that's what lighter looks like to me\n\nthe full story is on longlivets.com (link in bio)\nlonglivets.com/?item=37a0b4fd-32fd-41c3-abf5-1bd05d6697e1&utm_source=instagram&utm_medium=social&utm_campaign=launch\n\n📸 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #TaylorSwiftNews",
+  "why": "Dec 7 launch:news-surface DAY +4 (variant 3, 16:00Z, experiment object verbatim from the 12-02 entry), drafted by the 12-06 run as the calendar requires. Gate met: launch:news-surface:day2 is in social/posted (postedAt 2026-12-05T22:16Z). Clean day: nothing in social/posted for 2026-12-07. Linked live story (inputs liveNews, id 37a0b4fd-32fd-41c3-abf5-1bd05d6697e1): headline \"Taylor says she clicks best with collaborators who make creating feel lighter, in a Hollywood Reporter Q&A\", outlet The Hollywood Reporter, observed on the site 2026-12-05. Every fact in the caption is in that headline; the photo line restates the library alt (Super Saturday Night, Feb 2017). No search or UI behaviour claimed. Thread-of-month/launch item, so no forced share hook.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 19,
+    "rationale": "Opens on the calm of not needing the group chat, then one sourced line from her THR Q&A and a fan fixating on one word. The photo is tied back to that word instead of sitting there as decoration.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
