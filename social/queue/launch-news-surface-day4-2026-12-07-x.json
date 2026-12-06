@@ -18,7 +18,7 @@
     "variant": "hour-16z-b",
     "metric": "instagram reach per post, 0 vs non-zero, only items posted within 30 min of scheduledAt"
   },
-  "body": "my group chat stayed blissfully quiet on this one, nobody had to ask if it was real 😌\n\nstraight from her Hollywood Reporter Q&A: the people Taylor works best with are the ones who make creating feel lighter. that's my whole mood for the week 💜\n\nhttps://www.longlivets.com/?item=37a0b4fd-32fd-41c3-abf5-1bd05d6697e1&utm_source=x&utm_medium=social&utm_campaign=launch",
+  "body": "Taylor in her Hollywood Reporter Q&A, on who she works best with: the people who make creating feel lighter 💜\n\nsuch a soft, generous answer, all about how it feels to make things with someone. i adore her for that\n\nhttps://www.longlivets.com/?item=37a0b4fd-32fd-41c3-abf5-1bd05d6697e1&utm_source=x&utm_medium=social&utm_campaign=launch",
   "why": "Dec 7 launch:news-surface DAY +4 (variant 3, 16:00Z, experiment object verbatim from the 12-02 entry), drafted by the 12-06 run as the calendar requires. Gate met: launch:news-surface:day2 is in social/posted (postedAt 2026-12-05T22:16Z). Clean day: nothing in social/posted for 2026-12-07. Linked live story (inputs liveNews, id 37a0b4fd-32fd-41c3-abf5-1bd05d6697e1): headline \"Taylor says she clicks best with collaborators who make creating feel lighter, in a Hollywood Reporter Q&A\", outlet The Hollywood Reporter, observed on the site 2026-12-05. Every fact in the caption is in that headline. Tried-it fact: the deep link resolves on production to that story (page title fetched this run). No search or UI behaviour claimed. Picked over the 12-02 Valentino-dress story because coverage of that look carries pregnancy rumours (blocklist). Photo = pre-computed never-used pick, downloaded and viewed.",
   "critique": {
     "v": 1,
@@ -35,6 +35,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-06T11:07:38.535Z",
+      "fromBodyHash": "sha256:e032dbcda4e52bd9ac92e51fd50335c1154d3efafc84ddfa25529bd3f861ed49",
+      "changes": "Cut the \"nobody had to ask if it was real\" opener, which the judge read as a site pitch and which echoed the sibling's group-chat opener. The caption now opens on Taylor's own words from the Q&A. Removed the stock closer \"that's my whole mood for the week\" and replaced it with a first-person reaction to her answer that doesn't restate the post. Kept the same source, the same claim and the same link. Avoided the sibling's \"LIGHTER!\" emphasis and its \"of all the words\" line. Comes in at about 230 weighted characters, with the link counted as 23."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 3,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 3
+      },
+      "at": "2026-12-06T11:07:58.487Z",
+      "bodyHash": "sha256:e1dca031d6406a28b10f6347c12ceb12250c434d4cca08a82f7d4784be0cee9a",
+      "sig": "fee81308beeca34d87d4240f3868f656f30f3280a3cc74d8b6e82828f4618b5c"
+    }
   }
 }
