@@ -25,7 +25,32 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 100
+
+## Taylor Swift Dons ALAÏA Dress at Toy Story Event
+
+- first seen: 2026-12-06 22:02 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was spotted wearing a sleek black ALAÏA dress, moving away from her usual baggy sweatshirt style during a surprise appearance related to Toy Story.
+- sources:
+  - [established] People — https://people.com/taylor-swift-wears-black-dress-at-toy-story-5-la-event-12348813
+
+## New Pregnancy Rumors Surround Taylor Swift
+
+- first seen: 2026-12-06 22:02 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Recent reports have led to new pregnancy speculation regarding Taylor Swift. The details surrounding these rumors have not been specified further.
+- sources:
+  - [unverified] Українські Національні Новини (УНН) — https://unn.ua/en/news/taylor-swift-sparked-new-pregnancy-rumors
+
+## Taylor Swift Attends ‘Toy Story 5’ Screening in Unique Dress
+
+- first seen: 2026-12-06 22:02 UTC | category: sighting | importance: 6
+- verification_status: corroborated | source_count: 2
+- summary: Taylor Swift made a surprise appearance at the screening of ‘Toy Story 5’ wearing a high-low little black dress. The event showcased her stylish choice and surprised attendees.
+- sources:
+  - [unverified] Digg — https://digg.com/entertainment/jhx8qmw4
+  - [unverified] Us Weekly — https://www.usmagazine.com/stylish/news/taylor-swift-rocks-little-black-dress-at-toy-story-5-talk/
 
 ## Taylor Swift Discusses the Mental Benefits of Baking
 
@@ -147,14 +172,6 @@ Stories: 98
 - sources:
   - [unverified] IMDb — https://www.imdb.com/news/ni66142385/?ref_=nwc_art_perm
 
-## Justine Bateman criticizes Taylor Swift's remarks on Hollywood sexism
-
-- first seen: 2026-12-06 04:12 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Actress Justine Bateman has publicly criticized Taylor Swift's comments regarding sexism in Hollywood, calling them 'utter bulls—t'. This controversy highlights differing views on the industry's gender dynamics.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/05/entertainment/actress-justine-bateman-slams-taylor-swifts-utter-bullst-hollywood-sexism-claims/
-
 ## Billboard 2026 Charts Feature Taylor Swift among Leaders
 
 - first seen: 2026-12-06 04:12 UTC | category: music | importance: 7
@@ -162,6 +179,14 @@ Stories: 98
 - summary: The Billboard 2026 charts indicate the dominance of artists including Taylor Swift, Drake, and Ella Langley. This highlights the continued impact and popularity of these musicians in the music industry.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/billboard-2026-charts-drake-ella-031624044.html
+
+## Justine Bateman criticizes Taylor Swift's remarks on Hollywood sexism
+
+- first seen: 2026-12-06 04:12 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Actress Justine Bateman has publicly criticized Taylor Swift's comments regarding sexism in Hollywood, calling them 'utter bulls—t'. This controversy highlights differing views on the industry's gender dynamics.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/05/entertainment/actress-justine-bateman-slams-taylor-swifts-utter-bullst-hollywood-sexism-claims/
 
 ## Taylor Swift Takes on Role as Her Own Creative Director
 
@@ -826,11 +851,3 @@ Stories: 98
 - summary: Julia Roberts expressed her enthusiasm for meeting a specific guest at Taylor Swift's wedding. The revelation highlights the connections within the star-studded guest list at the event.
 - sources:
   - [established] People.com — https://people.com/julia-roberts-reveals-who-she-was-looking-forward-to-meeting-at-taylor-swift-wedding-12324912
-
-## Taylor Swift Shares Thoughts on Husband Travis Kelce
-
-- first seen: 2026-12-03 22:01 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has made some rare comments regarding her husband, Travis Kelce, describing him as 'warmhearted'.
-- sources:
-  - [unverified] iHeart — https://www.iheart.com/content/2026-12-03-taylor-swift-makes-rare-comments-about-warmhearted-husband-travis-kelce/
