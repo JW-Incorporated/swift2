@@ -25,7 +25,47 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 102
+
+## Taylor Swift Celebrates Birthday This Week
+
+- first seen: 2026-12-07 19:35 UTC | category: music | importance: 4
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's birthday is noted among other celebrity birthdays for the week of December 13-19, alongside figures like Steven Spielberg and Alana Haim.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/celebrity-birthdays-week-dec-13-184736106.html
+
+## Taylor Swift Ranks on Forbes' 2026 Most Powerful Women List
+
+- first seen: 2026-12-07 19:35 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift is featured on Forbes' 2026 Most Powerful Women List alongside notable figures like Beyoncé. The list highlights influential women across various sectors.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-beyonce-forbes-2026-most-powerful-women-list-1236397363/
+
+## Pace University Student Analyzes Taylor Swift Through a Hip-Hop Lens
+
+- first seen: 2026-12-07 19:35 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A student at Pace University has conducted a hip-hop analysis of Taylor Swift's work as part of their studies in the Dyson program. This analysis highlights the intersection of genres and academic exploration of Swift's music.
+- sources:
+  - [unverified] Pace University — https://www.pace.edu/news/taylor-swift-student-research-article
+
+## Justine Bateman Challenges Taylor Swift's Views on Misogyny in Entertainment
+
+- first seen: 2026-12-07 19:35 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Justine Bateman has publicly disagreed with Taylor Swift's recent statements that criticized misogyny in the entertainment field. Bateman's response highlights differing perspectives on the issue within the industry.
+- sources:
+  - [established] TheWrap — https://www.thewrap.com/culture-lifestyle/culture/justine-bateman-taylor-swift-speech-response/
+
+## Taylor Swift's Chiefs Sweater Increases Sales at Kansas City Boutique
+
+- first seen: 2026-12-07 19:35 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A vintage Chiefs sweater worn by Taylor Swift has led to a boost in business for a boutique in Kansas City. The increase in sales highlights the impact of celebrity fashion on local retailers.
+- sources:
+  - [unverified] FOX 2 — https://fox2now.com/news/national/taylor-swifts-vintage-chiefs-sweater-boosts-business-at-kansas-city-boutique/
 
 ## Taylor Swift Receives Praise for Fair Treatment of Ohio Neighbors
 
@@ -835,27 +875,3 @@ Stories: 100
 - summary: Taylor Swift has officially trademarked the concept of female friendship, as reported by The Onion. This move highlights her influence in establishing brand associations with themes of camaraderie among women.
 - sources:
   - [unverified] The Onion — https://theonion.com/taylor-swift-trademarks-female-friendship/
-
-## Possible Taylor Swift Appearance at Bengals-Chiefs Game in Cincinnati
-
-- first seen: 2026-12-04 18:51 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: There is speculation about Taylor Swift possibly appearing at the upcoming Bengals-Chiefs game in Cincinnati. The news has drawn attention among fans and sports followers alike.
-- sources:
-  - [unverified] WLWT — https://www.wlwt.com/article/taylor-swift-cincinnati-bengals-chiefs-travis-kelce/74614533
-
-## Taylor Swift's 'Ophelia' Tops Charts for 10 Weeks
-
-- first seen: 2026-12-04 18:51 UTC | category: music | importance: 8
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift's song 'Ophelia' has impressively spent 10 weeks at No. 1, boosted by its tie-in with a successful film and a viral dance trend. The unexpected popularity of the title reflects the influence of Swift's brand on music and pop culture.
-- sources:
-  - [established] Variety — Taylor Swift tag — https://variety.com/2026/music/news/taylor-swift-fate-ophelia-hitmakers-1236965545/
-
-## Debate Arises Over Taylor Swift Video and Pregnancy Speculation
-
-- first seen: 2026-12-04 18:51 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: A recent video featuring Taylor Swift has ignited discussions and speculation regarding her potential pregnancy. The debate has gained attention across social media platforms.
-- sources:
-  - [established] Newsweek — https://www.newsweek.com/taylor-swift-video-sparks-debate-over-pregnancy-speculation-12794533
