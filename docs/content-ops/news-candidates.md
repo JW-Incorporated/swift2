@@ -27,6 +27,22 @@ so far".
 
 Stories: 97
 
+## Taylor Swift Discusses Creative Partnership with Sabrina Carpenter
+
+- first seen: 2026-12-07 09:06 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, Taylor Swift expressed her admiration for Sabrina Carpenter and shared insights into their collaborative efforts. The conversation highlights their creative synergy and professional relationship in the music industry.
+- sources:
+  - [unverified] Power 106 — https://www.power106.com/2026/12/06/taylor-swift-praises-sabrina-carpenter-and-opens-up-about-their-creative-partnership/
+
+## Taylor Swift makes a surprise appearance in a fitted dress
+
+- first seen: 2026-12-07 09:06 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen wearing a fitted dress during a surprise outing, which has led to discussions among fans and observers. The appearance has caught public attention and triggered a debate regarding her fashion choices.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-makes-surprise-appearance-010302420.html
+
 ## Taylor Swift Wears Ruffled Alaia Dress at Q&A Event
 
 - first seen: 2026-12-07 08:06 UTC | category: fashion | importance: 5
@@ -118,12 +134,13 @@ Stories: 97
 ## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
 
 - first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
   - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/06/taylor-swift-possible-pregnancy-news-coming-on-her-birthday-next-sunday-makes-surprise-appearance-at-toy-story-5-oscar-event
   - [unverified] X — https://x.com/MarioNawfal/status/2129760304821350830/video/1
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/movies/articles/toy-story-5-moment-made-084041655.html
 
 ## Taylor Swift Stuns in Outfit at Surprise Post-Chiefs Game Appearance
 
@@ -803,19 +820,3 @@ Stories: 97
 - summary: Pregnancy rumors regarding Taylor Swift have emerged five months into her marriage. The speculation has garnered attention in various media outlets.
 - sources:
   - [unverified] 조선일보 — https://www.chosun.com/english/kpop-culture-en/2026/12/04/WSCIHVUW2ZHB5AI62UMYVA7XYI/
-
-## Taylor Swift Seen Dancing with Matthew Stafford’s Daughters at Game
-
-- first seen: 2026-12-04 08:46 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: During the Chiefs-Rams game, Taylor Swift was spotted dancing with the daughters of Matthew Stafford. This marks a rare appearance for Swift at one of Travis Kelce's away games, where she was also joined by Dakota Johnson and Machine Gun Kelly.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-dances-matthew-stafford-071150458.html
-
-## Taylor Swift Discusses Using Her Leverage to Support Fellow Artists
-
-- first seen: 2026-12-04 08:46 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: In a recent article, Taylor Swift shares instances where she has utilized her influence to aid other musicians in their careers. She highlights the importance of supporting fellow artists in the industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-gives-examples-times-162726525.html
