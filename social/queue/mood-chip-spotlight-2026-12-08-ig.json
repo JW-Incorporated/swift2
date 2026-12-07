@@ -1,0 +1,58 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "evermore-inglewood-2023-3-ig191",
+  "media": [
+    "/social/library/photos/taylor-evermore-inglewood-2023-3-ig191.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_Evermore_Era_Set_(53109409921).jpg",
+  "altText": [
+    "Taylor Swift in a mustard-yellow dress playing guitar alongside her band during the evermore set of the Eras Tour, Inglewood 2023."
+  ],
+  "scheduledAt": "2026-12-08T22:00:00Z",
+  "campaign": "mood:chip-spotlight:2026-12",
+  "body": "a sentence i didn't write just described my exact night 🫠\n\n\"3am and the group chat's asleep\" is one of the starter chips on Mood, and the first song it hands you is Last Kiss. no warm-up. straight to Last Kiss.\n\nthen hoax, Invisible, We Were Happy and Sad Beautiful Tragic. five songs for when everyone you'd text is asleep and you are very much not\n\nso here's the opposite of 3am: Taylor on a dark stage with her arms around her bandmates, nobody alone. if your people are asleep tonight, this one's for you\n\ntap Mood on longlivets.com and see where it puts you\nlonglivets.com/?mode=mood&utm_source=instagram&utm_medium=social&utm_campaign=mood\n\n📸 Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties",
+  "why": "IG sibling of mood:chip-spotlight:2026-12 (calendar 2026-12-08 22:00Z, control arm, no experiment object). Feel first (seen by a sentence you didn't write), then the chip and its real results; the photo is tied in as the opposite of 3am (everyone together), so it carries the post rather than decorating it. Caption survives the Facebook degraded copy (single image, no swipe line). Chip label '3am and the group chat's asleep' quoted verbatim from packages/ui/src/reader/clown/lib/mood-starters.ts (approved copy). Results are deterministic: regenerated the catalogue with scripts/sync-song-moods.mjs (244 scored songs) and ran matchMoods on the chip's hand-tuned vector -> Last Kiss [speak-now], hoax [folklore], Invisible [debut], We Were Happy [fearless], Sad Beautiful Tragic [red]; every result is from a scored era, none from evermore/Midnights/TTPD/TLOAS, and no era is named in the caption (coverage rail). Link /?mode=mood (never ?mood=). Photo = pre-computed never-used pick, downloaded via fetch-photo.mjs and viewed: Taylor in the mustard dress with her arms around her bandmates on a dark stage.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Leads with the jolt of a chip naming your night, then the verbatim chip and the five songs Mood really returns. The photo of Taylor wrapped in her bandmates becomes the answer to the lonely 3am, so the image earns its spot.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-07T11:05:49.468Z",
+      "bodyHash": "sha256:14cf608f0a5532756fadbecfd8036449bbcfd9b74c6cc2e9d0d0cca2c4083d4a",
+      "sig": "794a79750b9fdf39b0fd9b1f36e52285b5738cb4b6d2c01b463937bb0d59ee89"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-07T11:06:51.733Z",
+    "pr": 7518,
+    "message": "social-tree-approve run 47806664641",
+    "contentHash": "sha256:ed42cebe1b2ccbd8485f4448ca343d8aedf43b8af4b5e210f7a8074701ecee38",
+    "mediaDigest": "sha256:e42bd6df181b131d8c9db659c006ea4360857ce1db2fba827c2b3c1ea7fa6ee2",
+    "sig": "hmac-sha256:e6906c204210f40c109ba0440d5fc48e5713386859cc38ce5879064a84c303a1"
+  }
+}
