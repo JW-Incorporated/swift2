@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 101
+
+## 11,000 Tickets Reserved for Taylor Swift's 'The Eras Collection' Presale
+
+- first seen: 2026-12-07 22:31 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: The MFA has reported that within two weeks of announcing 'Taylor Swift: The Eras Collection,' 11,000 tickets have been reserved during the member presale.
+- sources:
+  - [unverified] Facebook — https://www.facebook.com/Boston25News/photos/in-just-two-weeks-since-the-mfa-announced-taylor-swift-the-eras-collection-11000/1663678305793829/
+
+## New Rumors About Taylor Swift's Pregnancy Surface
+
+- first seen: 2026-12-07 22:31 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Recent rumors suggest that Taylor Swift may be deliberately fostering pregnancy speculation. The narrative has sparked discussions among fans and media alike.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/latest-taylor-swift-deliberate-pregnancy-190653696.html
 
 ## Taylor Swift Discusses Public Scrutiny and Holiday Gift Challenges
 
@@ -852,27 +868,3 @@ Stories: 102
 - summary: Following the Chiefs-Rams game, speculation about Taylor Swift's pregnancy escalated after observant fans noted a potential clue. The attention towards Swift's attendance coincides with her association with notable figures like Dakota Johnson and MGK.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-announcement-draws-attention-214940729.html
-
-## Taylor Swift Discusses Navigating Recent Controversy in Out Magazine
-
-- first seen: 2026-12-04 21:51 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview with Out Magazine, Taylor Swift addresses the challenges she faces dealing with sexist issues following a controversial article by a gay editor. Her insights highlight the complexities of media portrayal and personal experiences.
-- sources:
-  - [unverified] Out Magazine — https://www.out.com/celebs/taylor-swift-vanity-fair
-
-## Taylor Swift Spotted in Vintage Sweater from Kansas City Shop
-
-- first seen: 2026-12-04 21:51 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen wearing a vintage sweater sourced from a small shop in Kansas City, highlighting the importance of preparation over luck.
-- sources:
-  - [unverified] Inc.com — https://www.inc.com/michael-tasner/taylor-swift-vintage-chiefs-sweater-westside-storey-small-business-preparation/91447268
-
-## Taylor Swift Discusses New Music and Creative Freedom
-
-- first seen: 2026-12-04 21:51 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, Taylor Swift opened up about her upcoming music and the creative freedom she experiences in her work. She shared insights into her artistic process and what fans can expect from her next project.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swift-gets-real-music-203600895.html
