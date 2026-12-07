@@ -25,15 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 101
 
-## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
+## Taylor Swift Teaches Dance to Quarterback's Daughters at Chiefs Game
 
-- first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
+- first seen: 2026-12-07 02:11 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen giving a dance lesson to the four daughters of an opposing quarterback during a Chiefs game. The moment was captured and shared by InStyle.
 - sources:
-  - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-matthew-stafford-kids-soulja-boy-dance-chiefs-game-12337846
+
+## Taylor Swift Appears in Elegant Black Dress
+
+- first seen: 2026-12-07 02:11 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made a surprise appearance while wearing a sleek black dress, capturing attention with her look.
+- sources:
+  - [unverified] HELLO! — https://www.hellomagazine.com/us/939357/taylor-swift-stirs-pregnancy-speculation-as-she-steps-out-in-fitted-gown-amid-surprise-appearance/
+
+## Fans Speculate on Possible Pregnancy Announcement from Taylor Swift
+
+- first seen: 2026-12-07 02:11 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A recent article reports that Taylor Swift fans are speculating about a potential pregnancy announcement. The discussion stems from various hints perceived by fans, fueling excitement and rumors.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-fans-convinced-pregnancy-011143823.html
+
+## Discussion on Pregnancy Rumors Surrounding Taylor Swift in 2026
+
+- first seen: 2026-12-07 02:11 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article from Nine.com.au addresses the ongoing rumors about Taylor Swift's potential pregnancy, questioning the persistence of such speculation in 2026.
+- sources:
+  - [unverified] Nine.com.au — https://www.nine.com.au/entertainment/celebrity/taylor-swift-pregnant-opinion-stop-pregnancy-speculation-20261207-p61kag.html
 
 ## Taylor Swift Discusses Insights from 'Toy Story 5' at Filmmaker Panel
 
@@ -42,6 +66,14 @@ Stories: 99
 - summary: In a recent filmmaker panel, Taylor Swift shared her insights and takeaways from her involvement in 'Toy Story 5'. The discussion highlighted her perspective on the film's themes and her experience in the project.
 - sources:
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/music/news/taylor-swift-panel-fyc-toy-story-song-1236967294/
+
+## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
+
+- first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
 
 ## Taylor Swift Stuns in Outfit at Surprise Post-Chiefs Game Appearance
 
@@ -820,32 +852,3 @@ Stories: 99
 - summary: Taylor Swift was spotted attending her first Kansas City Chiefs road game of the season. The event marks her continued support for the team during their matches.
 - sources:
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318385914.html
-
-## Taylor Swift Expected at Rams-Chiefs Game at SoFi Stadium
-
-- first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: SoFi Stadium is preparing for an anticipated appearance by Taylor Swift during the Rams vs. Chiefs game, according to reports.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/sofi-stadium-reportedly-gearing-taylor-013204019.html
-
-## Updates on Taylor Swift's Attendance at Chiefs vs. Rams Game
-
-- first seen: 2026-12-04 01:57 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 14
-- summary: Speculations arise regarding Taylor Swift's presence at the Chiefs versus Rams game, where she may be supporting Travis Kelce. Details are being updated as the event unfolds.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-chiefs-away-game-mgk-dakota-johnson-1236395259/
-  - [unverified] E! News — https://www.eonline.com/news/1438595/taylor-swift-dakota-johnson-mgk-support-travis-kelce-at-chiefs-nfl-game
-  - [established] Entertainment Weekly — https://ew.com/machine-gun-kelly-dakota-johnson-join-taylor-swift-kansas-city-chiefs-game-12334224
-  - [unverified] Extra — https://extratv.com/2026/12/04/taylor-swift-hangs-with-dakota-johnson-and-mgk-at-chiefs-game/
-  - [unverified] HELLO! — https://www.hellomagazine.com/celebrities/939090/dakota-johnson-goes-official-boyfriend-machine-gun-kelly/
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-travis-kelce-road-game-chiefs-rams-12337002
-  - [unverified] New York Post — https://nypost.com/2026/12/03/sports/taylor-swift-in-attendance-as-husband-travis-kelces-chiefs-face-rams-in-la/
-  - [unverified] Page Six — https://pagesix.com/2026/12/03/entertainment/taylor-swift-beams-as-she-and-a-list-pal-dakota-johnson-cheer-on-travis-kelce-at-chiefs-vs-rams-game/
-  - [established] People — https://people.com/taylor-swift-makes-rare-appearance-at-travis-kelce-chiefs-away-game-alongside-dakota-johnson-and-mgk-12275671
-  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/dakota-johnson-machine-gun-kelly-taylor-swift-chiefs-game-1235669928/
-  - [established] The Cut — https://www.thecut.com/article/dakota-johnson-and-mgk-are-taylor-swiftapproved.html
-  - [unverified] USA Today — https://www.aol.com/articles/taylor-swift-chiefs-game-status-230040000.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-front-row-seat-023323793.html
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-vs-rams-000001138.html
