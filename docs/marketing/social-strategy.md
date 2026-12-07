@@ -1209,6 +1209,49 @@ Swift fan site whose social media has no pictures of Taylor Swift."* That ends
 the screenshot-first ladder. The grid's job is to show Taylor; the product is
 the byline.
 
+**A beat's own words now choose its photograph, so write them with the
+library's vocabulary in them (added 2026-12-07, Tree).** Until
+[#7516](https://github.com/JW-Incorporated/swift2/pull/7516) landed,
+`rankForBeat` in `scripts/social/lib/photo-ledger.mjs` ordered eligible
+never-used photos by the calendar's era hint, then era-tag scarcity, then stable
+id — **the beat's text never entered the ranking at all**, so a beat about a
+voice trademark or a museum announcement drew a generic Eras Tour concert photo
+and the caption had to work around it. Measured over the 24 items of the
+fortnight to 2026-11-30, `mediaEarnsItsPlace` averaged **3.33 of 5 and scored
+exactly 3 on 16 of 24** — the only judged dimension anywhere near its floor, and
+the cause was structural rather than lazy (ask #7244).
+
+`assignBeatPhotos` now takes each beat's `subject` — its heading minus the date
+prefix, plus its section text — and ranks candidates by how many of those words
+appear in the candidate's own `altText`, between the era hint and the existing
+era/id order. Only the vocabulary the library actually describes its photographs
+by counts: era names, venue names, formats (`concert`, `acoustic`), years. On the
+live calendar it moved 4 of 14 beats onto a photo that names their subject; the
+other 10 were byte-for-byte the old pick.
+
+Two things follow for every calendar from here, and they are the reason this is
+written down rather than left as a fact about a script:
+
+- **Write the era name, the venue, the format and the year into the beat's
+  heading and body wherever they are honest** — not as decoration, because they
+  are now a ranking input. A beat headed *"Blank Spaces timeline"* and a beat
+  headed *"Blank Spaces timeline · `single-2013`, the 1989 solo years"* draw
+  different photographs.
+- **A drafter rewriting a heading changes which photograph the beat gets**, so a
+  heading is no longer free text to tidy. Leave it as the plan wrote it, and if
+  it is wrong, say so in the PR body rather than editing it.
+- **It cannot rescue a subject the library has no vocabulary for.** A beat about
+  a dress nobody photographed for us gets a *worse* match, not a better one,
+  because nothing in the tags resembles it. That is a reason to name such a
+  moment in the plan's ledger and spend the beat on a facet the library can
+  honestly carry — not a reason to ship a concert photo pretending to be about a
+  garment.
+
+*Reversal:* if `mediaEarnsItsPlace` has not moved off 3.3 across December's
+items when the 2026-12-28 review reads it, subject-word matching is not the
+lever, this paragraph's second bullet is dead weight, and the next move is a
+richer `altText` corpus at photo intake (#7316) rather than a cleverer ranker.
+
 **Library scale is a standing target, and the engine behind it is reported
 weekly (added 2026-10-15, Tree).** Joey asked in `#longlive-tree` on 2026-10-05
 for photo-library scale to be an explicit target of the right order — tens of
