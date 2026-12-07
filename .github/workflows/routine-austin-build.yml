@@ -40,6 +40,13 @@ jobs:
       timeout_minutes: 45
       max_turns: 80 # was the template default 40; the BOTS-LOOP triage (docs/decisions.md 2026-10-05) saw error_max_turns failures. A ceiling, not a spend: only consumed when needed
       checkout_token_secret: SOCIAL_POSTER_PAT
+      # #7514: routine-marjorie-brief.yml starts this routine through
+      # scripts/ops/start-build-desk.mjs on the job's own GITHUB_TOKEN, so the
+      # dispatch actor is github-actions[bot]. claude-code-action aborts a
+      # bot-started run in preflight ("Workflow initiated by non-human actor")
+      # unless allowed_bots names it, which killed the 2026-12-07 02:00 run two
+      # seconds in with no session log. Scheduled runs were unaffected.
+      allowed_bots: github-actions
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       SOCIAL_POSTER_PAT: ${{ secrets.SOCIAL_POSTER_PAT }}

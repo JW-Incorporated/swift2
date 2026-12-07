@@ -10669,9 +10669,9 @@ export default {
             reportedOn: '2026-06-10',
             status: 'partially_confirmed',
             url: 'https://www.billboard.com/music/awards/taylor-swift-jack-antonoff-toy-story-5-song-grammy-oscar-1236268865/',
-            note: 'A forward-looking prediction, not a nomination. The 45d-quiet rule does not apply while the Academy\'s dates are ahead (shortlist Dec. 15, 2026; nominations Jan. 21, 2027). Re-checked 2026-11-20: PARTIAL. The Grammy half landed: Song of the Year and Best Song Written for Visual Media nominations on Nov. 16, 2026 (ABC News full list). The Oscar half is still pending.',
+            note: 'A prediction, not a nomination; the 45d-quiet rule waits on the Academy (shortlist Dec. 15, 2026; nominations Jan. 21, 2027). 2026-11-20: PARTIAL, the Grammy half landed (Song of the Year and Visual Media noms, Nov. 16, ABC News). Re-checked 2026-12-06: Oscar half pending; Variety (Burlingame, Dec. 5) calls it a contender, and it got a Critics Choice Best Song nod Dec. 4.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-20',
+            lastCheckedOn: '2026-12-06',
           },
           {
             // Rumor Desk 2026-07-22 (news digest, The Tennessean via Yahoo): the
@@ -10708,9 +10708,9 @@ export default {
             reportedOn: '2026-10-01',
             status: 'partially_confirmed',
             url: 'https://theankler.com/taylor-swifts-oscar-campaign-hiding-in-plain-sight/',
-            note: 'Outlet analysis of intent, not on-record. Resolves at the Oscar shortlist (2026-12-15) and noms (2027-01-21). Tier capped at tabloid (theankler.com not allowlisted, RR5). 2026-11-02: PARTIAL. Taylor did a Q&A at a Nov. 1 FYC screening for guild voters (The Ankler; Showbiz411), so the push is real; the Patient Zero/VMA link is not. Re-checked 2026-11-20: shortlist still pending.',
+            note: 'Outlet analysis of intent, not on-record. Resolves at the Oscar shortlist (2026-12-15) and noms (2027-01-21). Tier capped at tabloid (theankler.com not allowlisted, RR5). 2026-11-02: PARTIAL. Taylor did a Q&A at a Nov. 1 FYC screening for guild voters (The Ankler; Showbiz411), so the push is real; the Patient Zero/VMA link is not. Re-checked 2026-12-06: shortlist still pending.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-20',
+            lastCheckedOn: '2026-12-06',
           },
           // Added 2026-10-16 (Vault Run, Content Shift lane, intake #6003): the
           // two song-level October pre-nomination pieces, both pages loaded and
@@ -14121,21 +14121,9 @@ export default {
         // skipped rather than linked to avoid mis-describing a resale
         // listing as a first-party product page.
         products: [
-          {
-            brand: 'Delphine',
-            item: 'Mini Isabelle Dress',
-            retailer: 'delphinenyc.com',
-            url: 'https://www.delphinenyc.com/products/mini-isabelle-dress-lilac-multi',
-            // Photo pass (t_fa7bfb57, 2026-08-31): retailer PDP og:image,
-            // curl-verified 200 image/jpeg (233113 bytes).
-            imageUrl:
-              'https://www.delphinenyc.com/cdn/shop/files/MINI_ISABELLE_DRESS_LILAC_048_copia_copy.jpg?v=1773154614&width=1920',
-            matchTier: 'unscored',
-            kind: 'dress',
-            price: '$995.00',
-            inStock: false,
-            verifiedAt: '2026-08-30T19:22:10.691Z'
-          },
+          // Stylist upkeep 2026-12-06: the Delphine "Mini Isabelle Dress" PDP
+          // now 302s to the brand homepage (a bogus path on the same host
+          // 404s, so the product was delisted); the link was removed.
           {
             brand: 'Christian Louboutin',
             item: 'Loubi54 Ombré Crystal Embellished Clutch',
@@ -18418,7 +18406,7 @@ export default {
       },
       moment: {
         context:
-          'On Nov. 1, 2026, Taylor turned up at a Toy Story 5 screening in New York and stayed for a Q&A with the film\'s writer and director, Andrew Stanton. She came in all black: a fitted three-quarter-sleeve top, a knee-length leather pencil skirt and pointed-toe pumps. Asked about the movie, she went back to the friendship between Bonnie and her new friend Blaze, and from there to her own first year in Nashville.\n\n"When I moved to Nashville, when I was 14, you\'re the new kid in school," she said. "But there was one girl named Abigail, and she even has curly hair, too, like Blaze." That girl is Abigail Anderson, the best friend she wrote into "Fifteen" on Fearless. Their bit back then was talking in Napoleon Dynamite voices, and it never stopped. "We still do this," Taylor said. "It\'s something our husbands have to put up with." What the film got right, she said, was "finding someone who is the same genre of weird and silly as you are."\n\nThe morning was also an awards play. It was a for-your-consideration screening at Disney\'s New York offices, and most of the room were guild members and Critics Choice voters. The Q&A with Stanton ran about half an hour, covering the song and her long history with the franchise. She told the room that when Stanton first approached her, months earlier, she wasn\'t sure she had the time because of the Eras Tour. Afterwards she stayed to meet everyone there, more than 200 people, for autographs and selfies. "I Knew It, I Knew You" is in the running for her first Oscar nomination. She is not a nominee yet; the Academy\'s Original Song shortlist comes out Dec. 15.',
+          'On Nov. 1, 2026, Taylor turned up at a Toy Story 5 screening in New York and stayed for a Q&A with the film\'s writer and director, Andrew Stanton. She came in all black: a fitted three-quarter-sleeve top, a knee-length leather pencil skirt and pointed-toe pumps. Asked about the movie, she went back to the friendship between Bonnie and her new friend Blaze, and from there to her own first year in Nashville.\n\n"When I moved to Nashville, when I was 14, you\'re the new kid in school," she said. "But there was one girl named Abigail, and she even has curly hair, too, like Blaze." That girl is Abigail Anderson, the best friend she wrote into "Fifteen" on Fearless. Their bit back then was talking in Napoleon Dynamite voices, and it never stopped. "We still do this," Taylor said. "It\'s something our husbands have to put up with." What the film got right, she said, was "finding someone who is the same genre of weird and silly as you are."\n\nThe morning was also an awards play. It was a for-your-consideration screening at Disney\'s New York offices, and most of the room were guild members and Critics Choice voters. The Q&A with Stanton ran about half an hour, covering the song and her long history with the franchise. She told the room that when Stanton first approached her, months earlier, she wasn\'t sure she had the time because of the Eras Tour. Stanton told his side to Variety a month later: "She was busy on her Eras Tour. But word got to her in time, and she watched it and was so moved by it." Afterwards she stayed to meet everyone there, more than 200 people, for autographs and selfies. "I Knew It, I Knew You" is in the running for her first Oscar nomination. She is not a nominee yet; the Academy\'s Original Song shortlist comes out Dec. 15.',
         sources: [
           {
             outlet: 'The Tennessean (via Yahoo Entertainment)',
@@ -18452,6 +18440,18 @@ export default {
             reliability_score: 4,
             notes:
               'By Katey Rich and Christopher Rosen, Nov. 2, 2026; loaded directly. Primary for the FYC framing (guild and Critics Choice voters), the roughly 30-minute Q&A, the Eras Tour timing doubt and the 200-plus meet-and-greet. Intake #6548. Billboard (also filed) was not loadable and is not cited.',
+          },
+          {
+            // Content Shift (Vault Run 2026-12-06), intake #7490: read directly.
+            outlet: 'Variety',
+            url: 'https://variety.com/2026/artisans/news/toy-story-5-andrew-stanton-jessie-arc-taylor-swift-1236966281/',
+            source_title: "'Toy Story 5' Director Andrew Stanton on Returning to the Franchise, Exploring Jessie's Arc, and Landing Taylor Swift",
+            publisher: 'Variety',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-06',
+            reliability_score: 4,
+            notes:
+              'By Jazz Tangcay, Dec. 4, 2026; loaded directly. Primary for Stanton\'s quote on how Taylor came to the song. Intake #7490.',
           },
           {
             outlet: 'Showbiz411',
@@ -19167,6 +19167,18 @@ export default {
             kind: 'primary',
             focalPoint: '50% 30%',
           },
+          {
+            // Verified 2026-12-06: HTTP 200, image/jpeg, 1024x576 crop, from
+            // THR's own CDN (its award-speech article's lead image). Viewed:
+            // Taylor in front of the Women in Entertainment backdrop in a pale
+            // pink tweed dress and chunky silver necklace. THR's alt text dates
+            // it to Dec. 2, 2026 at the Beverly Hills Hotel. No watermark.
+            url: 'https://www.hollywoodreporter.com/wp-content/uploads/2026/12/GettyImages-2307883313-H-2026.jpg?w=1024',
+            focalPoint: '50% 22%',
+            credit: 'Getty Images (via The Hollywood Reporter)',
+            caption: 'Taylor on the Women in Entertainment backdrop at The Hollywood Reporter\'s gala at the Beverly Hills Hotel, Dec. 2, 2026.',
+            kind: 'primary',
+          },
         ],
       },
     },
@@ -19251,6 +19263,17 @@ export default {
               'From The Hollywood Reporter\'s cover shoot for the Julia Roberts interview, photographed in New York on Oct. 31, 2026.',
             kind: 'primary',
             focalPoint: '30% 35%',
+          },
+          {
+            // Verified 2026-12-06: HTTP 200, image/jpeg, 1000x1300, from THR's
+            // own CDN and embedded in the cited article. Viewed: Taylor seated
+            // against a paper backdrop in a navy coat over a white shirt, chin
+            // on hand, looking at the camera. No watermark.
+            url: 'https://www.hollywoodreporter.com/wp-content/uploads/2026/12/Pier59xRed3677-EMBED-2026.jpg',
+            focalPoint: '52% 28%',
+            credit: 'AB + DM for The Hollywood Reporter',
+            caption: 'Another frame from The Hollywood Reporter\'s cover shoot for the Julia Roberts interview.',
+            kind: 'primary',
           },
         ],
       },
@@ -19404,6 +19427,54 @@ export default {
             caption: "Spotify's 2026 Wrapped branding, released with the year-end rankings on Dec. 2, 2026.",
             kind: 'primary',
             focalPoint: '50% 50%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift (Vault Run 2026-12-06), intake #7491. The A.V. Club's
+      // nominations list read directly this run. People (the digest's
+      // source) was not readable, so it is not cited. The Odyssey's record
+      // is the film's, not Taylor's; the copy keeps the two facts apart.
+      slug: 'showgirl-i-knew-it-i-knew-you-critics-choice-nomination',
+      year: 2026,
+      month: 12,
+      day: 4,
+      category: 'music',
+      title: '"I Knew It, I Knew You" is up for Best Song at the Critics Choice Awards',
+      snippet:
+        'The 32nd Critics Choice Awards nominated Taylor and Jack Antonoff for Best Song with the Toy Story 5 end-credits song. The film is also up for Best Animated Feature.',
+      sourceUrl: 'https://www.avclub.com/the-odyssey-leads-critics-choice-awards-nominations',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'The Critics Choice Association announced the nominations for the 32nd annual Critics Choice Awards on Dec. 4, 2026, and "I Knew It, I Knew You" made the Best Song list, credited to Taylor and Jack Antonoff for Toy Story 5. Toy Story 5 is nominated for Best Animated Feature too.\n\nThe song shares its category with five others: "Your God Is Sleeping" from Behemoth!, "This City May Have Chewed Me Up (But It Hasn\'t Spit Me Out)" from The Debut, "La Nieve" from La Bola Negra, "How to Write a Song Without You" from Power Ballad, and "When I\'m Home" from The Odyssey. That last one is co-written by Christopher Nolan with Travis Scott, James Blake and Ludwig Göransson, the first time Nolan has been nominated for a song.\n\nThe Odyssey led the whole field with 19 nominations, a new Critics Choice record that passes the 18 Barbie set. That record belongs to Nolan\'s film; Taylor\'s nod is the one Best Song slot for her own song. The ceremony airs live on E! and USA Network on Sunday, Jan. 3, 2027.',
+        sources: [
+          {
+            outlet: 'The A.V. Club',
+            url: 'https://www.avclub.com/the-odyssey-leads-critics-choice-awards-nominations',
+            source_title: 'The Critics Choice Awards defy the gods and nominate The Odyssey a record-breaking 19 times',
+            publisher: 'The A.V. Club',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-06',
+            reliability_score: 4,
+            notes:
+              'By Matt Schimkowitz, Dec. 4, 2026; loaded directly. Primary for the full Best Song slate, the Best Animated Feature nod, The Odyssey\'s 19-nomination record over Barbie\'s 18, Nolan\'s song credit, and the Jan. 3, 2027 E!/USA broadcast. Intake #7491.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-06: HTTP 200, image/jpeg, 1280x720.
+        // A frame of Pixar's official trailer (c51ND9Hdbw0: oEmbed 200,
+        // author_name "Pixar"): Jessie, hands on hips, with Bullseye behind
+        // her in a child's bedroom. Not the song's own video (hDU4GB1PTxc),
+        // which the feed plays from the newest card carrying it.
+        photos: [
+          {
+            url: 'https://i.ytimg.com/vi/c51ND9Hdbw0/maxres2.jpg',
+            credit: 'Disney/Pixar (official "Toy Story 5" trailer frame, YouTube)',
+            caption: 'Jessie and Bullseye in Pixar\'s official "Toy Story 5" trailer. The film is nominated for Best Animated Feature, and its end-credits song for Best Song.',
+            kind: 'primary',
+            // Jessie's face sits just above center frame.
+            focalPoint: '50% 40%',
           },
         ],
       },
