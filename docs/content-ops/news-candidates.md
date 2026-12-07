@@ -27,6 +27,14 @@ so far".
 
 Stories: 101
 
+## Professor Critiques Taylor Swift's Advice on Online Critics
+
+- first seen: 2026-12-07 23:31 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: A professor has responded to Taylor Swift's suggestion to 'follow the money' when dealing with online critics. The critique examines the implications of her advice within the context of social media and public discourse.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/professor-pushes-back-taylor-swift-230012181.html
+
 ## 11,000 Tickets Reserved for Taylor Swift's 'The Eras Collection' Presale
 
 - first seen: 2026-12-07 22:31 UTC | category: business | importance: 7
@@ -187,14 +195,6 @@ Stories: 101
 - sources:
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/think-insulting-radio-host-says-114055527.html
 
-## Julia Roberts Interviews Taylor Swift: A Critique of Celebrity Interviews
-
-- first seen: 2026-12-07 13:36 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: A culture journalist examines the implications of Julia Roberts' interview with Taylor Swift, arguing it highlights issues in contemporary celebrity interviews. The piece offers insights into the nature of celebrity interactions today.
-- sources:
-  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/features/taylor-swift-julia-roberts-interview-wedding-b3097981.html
-
 ## Taylor Swift Featured in British Vogue for Fashion Insight
 
 - first seen: 2026-12-07 13:36 UTC | category: fashion | importance: 6
@@ -224,6 +224,15 @@ Stories: 101
   - [unverified] KATU — https://katu.com/news/entertainment/the-2027-golden-globe-nominations-the-odyssey-widows-bay-taylor-swift-and-more?teaserSource=databricks
   - [established] Pitchfork — https://pitchfork.com/story/golden-globes-2027-taylor-swift-travis-scott-damon-albarn-nominated/
   - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2529476/damon-albarn-taylor-swift-colin-meloy-among-2027-golden-globe-nominees/news/
+
+## Julia Roberts Interviews Taylor Swift: A Critique of Celebrity Interviews
+
+- first seen: 2026-12-07 13:36 UTC | category: music | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: A culture journalist examines the implications of Julia Roberts' interview with Taylor Swift, arguing it highlights issues in contemporary celebrity interviews. The piece offers insights into the nature of celebrity interactions today.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/knee-high-boots-celebrity-trend-winter-12327761
+  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/features/taylor-swift-julia-roberts-interview-wedding-b3097981.html
 
 ## Taylor Swift Reappears Amid Pregnancy Rumors
 
@@ -372,7 +381,7 @@ Stories: 101
 ## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
 
 - first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 15
+- verification_status: corroborated | source_count: 16
 - summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
@@ -382,6 +391,7 @@ Stories: 101
   - [unverified] Page Six — https://pagesix.com/2026/12/07/hollywood/the-suspicious-clues-that-suggest-taylor-swift-is-guaranteed-to-win-a-golden-globe/
   - [established] People — https://people.com/star-tracks-monday-december-7-2026-new-celebrity-photos-updated-daily-12349626
   - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-golden-globe-nomination-toy-story-5-song-1235670830/
+  - [unverified] San Francisco Chronicle — https://www.sfchronicle.com/entertainment/article/taylor-swift-toy-story-22569569.php
   - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/06/taylor-swift-possible-pregnancy-news-coming-on-her-birthday-next-sunday-makes-surprise-appearance-at-toy-story-5-oscar-event
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-steps-out-in-5450-midi-dress-as-pregnancy-rumors-continue
   - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/film-tv-music-news/taylor-swift-golden-globes-nomination-toy-story-5-1236770616/
@@ -860,11 +870,3 @@ Stories: 101
 - sources:
   - [unverified] FOX4KC.com — https://fox4kc.com/news/taylor-swifts-vintage-chiefs-sweater-boosts-business-at-kansas-city-boutique/
   - [unverified] KCTV — https://www.kctv5.com/2026/12/04/want-taylor-swifts-chiefs-sweater-kansas-city-shop-says-theres-chance/
-
-## Taylor Swift Sparks Pregnancy Rumors at Chiefs-Rams Game
-
-- first seen: 2026-12-04 22:51 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Following the Chiefs-Rams game, speculation about Taylor Swift's pregnancy escalated after observant fans noted a potential clue. The attention towards Swift's attendance coincides with her association with notable figures like Dakota Johnson and MGK.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-announcement-draws-attention-214940729.html
