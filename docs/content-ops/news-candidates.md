@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 100
+
+## Taylor Swift Receives Praise for Fair Treatment of Ohio Neighbors
+
+- first seen: 2026-12-07 18:21 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has been recognized for treating her Ohio neighbors in a commendable manner, as reported by azcentral.com and The Arizona Republic. The article highlights her positive interactions in the community.
+- sources:
+  - [unverified] azcentral.com and The Arizona Republic — https://www.azcentral.com/story/entertainment/music/2026/12/07/taylor-swift-travis-kelce-ohio-home-review-meeting/93130860007/
+
+## Justine Bateman Challenges Taylor Swift's Claims of Hollywood Sexism
+
+- first seen: 2026-12-07 18:21 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Justine Bateman has publicly criticized Taylor Swift's assertions regarding sexism in Hollywood, describing them as 'bulls---.' This statement has garnered attention in discussions surrounding gender issues in the entertainment industry.
+- sources:
+  - [established] Entertainment Weekly — https://ew.com/justine-bateman-calls-out-taylor-swift-hollywood-sexism-claims-12352333
 
 ## Taylor Swift Showcases Little Black Dress in Vogue Feature
 
@@ -110,7 +126,7 @@ Stories: 101
 ## Taylor Swift Receives Golden Globe Nomination, Her Fifth Attempt
 
 - first seen: 2026-12-07 13:36 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: Taylor Swift has been nominated for a Golden Globe, marking her fifth nomination in this awards category. The announcement highlights her ongoing recognition in the music and film industry.
 - sources:
   - [unverified] AOL.com — https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdTZMTHg2Y3RXVTA1dVNZU0VlNGJXTUgtNmdHaHFlQnpqdXNyaVNHZktoWGc0RFpxRHhpVV9JNUExLWwyMGNRYzdvVmN1U2hPdm8xMUdyaDNyeGJ0QWFVNGR6alQzQ3NnYjdmZFhSZjZpMUg5VXlhTjN5NWljQnAwSDVtTUZPRS1sUmRR?oc=5
@@ -118,6 +134,7 @@ Stories: 101
   - [unverified] Consequence of Sound — https://consequence.net/2026/12/damon-albarn-taylor-swift-golden-globe-2027-nominations/
   - [unverified] extratv.com — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVEpHMG45dHljaTA4ZjZBV0w0WnhPNHBLVlg2enZUTEtlQkU5dnVuUTR6NGNyRlkwaDVrMUJBTUlKUFN4cm9QX0UtX0E0QVU0UUNmc2QxVXNsWnFlcnB0RlpHVGllLWx4UGJKTTdqakJKb1hSNlV3TVRvZm50eTlCdGFUV1lyUXMwVXF6dTRvVkJpQk9mR0pfOXdyWEZRNUlXVHpzNkE1dElRTEE?oc=5
   - [unverified] KATU — https://katu.com/news/entertainment/the-2027-golden-globe-nominations-the-odyssey-widows-bay-taylor-swift-and-more?teaserSource=databricks
+  - [established] Pitchfork — https://pitchfork.com/story/golden-globes-2027-taylor-swift-travis-scott-damon-albarn-nominated/
   - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2529476/damon-albarn-taylor-swift-colin-meloy-among-2027-golden-globe-nominees/news/
 
 ## Taylor Swift Reappears Amid Pregnancy Rumors
@@ -267,15 +284,17 @@ Stories: 101
 ## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
 
 - first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 12
+- verification_status: corroborated | source_count: 14
 - summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74629501/taylor-swift-toy-story-black-dress-videos/
   - [unverified] LAmag — https://lamag.com/arts-and-entertainment/toy-story-was-a-formative-experience-for-taylor-swift/
   - [unverified] Page Six — https://pagesix.com/2026/12/07/hollywood/the-suspicious-clues-that-suggest-taylor-swift-is-guaranteed-to-win-a-golden-globe/
+  - [established] People — https://people.com/star-tracks-monday-december-7-2026-new-celebrity-photos-updated-daily-12349626
   - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-golden-globe-nomination-toy-story-5-song-1235670830/
   - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/06/taylor-swift-possible-pregnancy-news-coming-on-her-birthday-next-sunday-makes-surprise-appearance-at-toy-story-5-oscar-event
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-steps-out-in-5450-midi-dress-as-pregnancy-rumors-continue
   - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/film-tv-music-news/taylor-swift-golden-globes-nomination-toy-story-5-1236770616/
   - [unverified] Town & Country Magazine — https://www.townandcountrymag.com/leisure/arts-and-culture/a74630129/taylor-swift-velvet-alaia-dress-toy-story-5/
   - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/07/will-taylor-swifts-sixth-golden-globe-nomination-be-the-charm/93127125007/
@@ -840,27 +859,3 @@ Stories: 101
 - summary: A recent video featuring Taylor Swift has ignited discussions and speculation regarding her potential pregnancy. The debate has gained attention across social media platforms.
 - sources:
   - [established] Newsweek — https://www.newsweek.com/taylor-swift-video-sparks-debate-over-pregnancy-speculation-12794533
-
-## Paul Stanley Recognizes Taylor Swift as an ‘Icon’
-
-- first seen: 2026-12-04 17:51 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Paul Stanley praises Taylor Swift, calling her an ‘Icon’ and notes that her rise to fame was unexpected. His comments highlight Swift's impact on the music industry.
-- sources:
-  - [unverified] WDHA FM — https://wdhafm.com/2026/12/04/paul-stanley-calls-taylor-swift-an-icon-and-says-few-could-have-predicted-her-rise/
-
-## Taylor Swift Addresses Ongoing Pregnancy Speculation
-
-- first seen: 2026-12-04 17:51 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift discusses her experience with persistent pregnancy speculation from fans and media, despite her previous comments on the matter. The speculation continues to circulate around her personal life.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/lifestyle/article/taylor-swift-has-talked-about-being-the-target-of-pregnancy-speculation-people-are-still-doing-it-anyway-170049499.html
-
-## Pregnancy Rumors Rise as Taylor Swift Attends NFL Game
-
-- first seen: 2026-12-04 17:51 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has sparked pregnancy rumors after being spotted at an NFL game, where she drank water and wore baggy clothes. This appearance has led fans and media to speculate about her possible pregnancy status.
-- sources:
-  - [unverified] TMZ — https://www.tmz.com/2026/12/04/taylor-swift-pregnancy-speculation/
