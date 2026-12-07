@@ -27,6 +27,14 @@ so far".
 
 Stories: 98
 
+## Star Criticizes Taylor Swift in Recent Statement
+
+- first seen: 2026-12-07 04:11 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: A star has publicly criticized Taylor Swift, describing her actions as 'utter bullsh*t'. Details about the context of this statement or the identity of the star were not provided.
+- sources:
+  - [unverified] News.com.au — https://www.news.com.au/entertainment/celebrity-life/actress-justine-bateman-slams-taylor-swifts-utter-bullsht-hollywood-sexism-claims/news-story/851d8b1e3582227a282a8c2edf085e0a
+
 ## Details Revealed About Taylor Swift's 'Pregnancy' Sweater
 
 - first seen: 2026-12-07 03:11 UTC | category: fashion | importance: 5
@@ -78,10 +86,11 @@ Stories: 98
 ## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
 
 - first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
+  - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/06/taylor-swift-possible-pregnancy-news-coming-on-her-birthday-next-sunday-makes-surprise-appearance-at-toy-story-5-oscar-event
   - [unverified] X — https://x.com/MarioNawfal/status/2129760304821350830/video/1
 
 ## Taylor Swift Stuns in Outfit at Surprise Post-Chiefs Game Appearance
@@ -818,14 +827,3 @@ Stories: 98
 - summary: In a recent statement, Taylor Swift discussed her choice not to share images of her wedding dress, providing insight into her personal preferences regarding privacy.
 - sources:
   - [established] BBC News — https://www.bbc.com/news/articles/c69vwx1rdx18o
-
-## Taylor Swift Attends Chiefs-Rams Game in Private Box
-
-- first seen: 2026-12-04 03:51 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 4
-- summary: Taylor Swift was spotted in a private box at the Chiefs-Rams game, marking a rare appearance at a road game. The event garnered attention as fans noted her attendance at the NFL matchup.
-- sources:
-  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16344189/taylor-swift-sparks-pregnancy-speculation-fans.html
-  - [unverified] HELLO! — https://www.hellomagazine.com/us/939049/taylor-swift-rule-breaking-appearance-chiefs-game-fans-talking/
-  - [established] USA Today — https://www.usatoday.com/story/sports/nfl/chiefs/2026/12/03/taylor-swift-box-guests-chiefs-rams-dakota-johnson-mgk/93078765007/
-  - [established] Variety — https://variety.com/2026/music/news/taylor-swift-fate-ophelia-hitmakers-1236965545/
