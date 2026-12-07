@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 96
+
+## Curator's Taylor Swift Initiative Boosts MFA Membership
+
+- first seen: 2026-12-07 10:41 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: A young curator's idea inspired by Taylor Swift has led to a significant increase in memberships for the Museum of Fine Arts (MFA). The initiative highlights the impact of pop culture on arts institutions.
+- sources:
+  - [established] The Boston Globe — https://www.bostonglobe.com/2026/12/07/arts/taylor-swift-exhibit-mfa-tickets-memberships/
 
 ## Fans Anticipate Potential Pregnancy Announcement from Taylor Swift
 
@@ -804,27 +812,3 @@ Stories: 98
 - summary: An exclusive article discusses Taylor Swift's influence on Delta Rae, highlighting how she has impacted their future and music direction. The piece delves into the details of this transformation and what it means for the band.
 - sources:
   - [established] The Tennessean — https://www.tennessean.com/story/entertainment/music/taylor-swift/2026/12/03/taylor-swift-delta-rae-big-machine/93072455007/
-
-## Fans Speculate About Taylor Swift's Latest Appearance at Arrowhead Stadium
-
-- first seen: 2026-12-04 09:46 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Fans of Taylor Swift are sharing theories about her appearance at the Chiefs' Arrowhead Stadium, suggesting she may be hiding something. The speculation follows her recent public appearance.
-- sources:
-  - [unverified] HITC — https://www.hitc.com/taylor-swift-fans-believe-shes-hiding-something-after-latest-appearance-at-chiefs-arrowhead-stadium/
-
-## Taylor Swift Shares She's Never Hired a Creative Director in Two Decades
-
-- first seen: 2026-12-04 09:46 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, Taylor Swift disclosed that throughout her 20-year music career, she has never employed a creative director. This insight highlights her hands-on approach to her artistic vision.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-reveals-she-never-051736879.html
-
-## Rumors of Taylor Swift's Pregnancy Circulate Five Months After Marriage
-
-- first seen: 2026-12-04 09:46 UTC | category: relationship | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: Pregnancy rumors regarding Taylor Swift have emerged five months into her marriage. The speculation has garnered attention in various media outlets.
-- sources:
-  - [unverified] 조선일보 — https://www.chosun.com/english/kpop-culture-en/2026/12/04/WSCIHVUW2ZHB5AI62UMYVA7XYI/
