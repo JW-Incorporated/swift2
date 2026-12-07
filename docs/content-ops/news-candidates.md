@@ -27,6 +27,14 @@ so far".
 
 Stories: 97
 
+## Taylor Swift's Surprise Appearance Fuels Pregnancy Speculation
+
+- first seen: 2026-12-07 06:06 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made a surprise appearance that has led to renewed speculation about her possibly being pregnant. The rumors have sparked significant interest among fans and media alike.
+- sources:
+  - [unverified] 조선일보 — https://www.chosun.com/english/kpop-culture-en/2026/12/07/N3I6RQNHORAIRHQ5QJZCOM7MEQ/
+
 ## Taylor Swift Spotted at Rams Game, Not Pregnant Celebrity in Question
 
 - first seen: 2026-12-07 05:11 UTC | category: sighting | importance: 5
@@ -811,11 +819,3 @@ Stories: 97
 - summary: Taylor Swift has been awarded a prestigious leadership honor in Hollywood, as reported by Reuters. This recognition highlights her significant contributions to the industry and comes with an Oscar consideration.
 - sources:
   - [established] Reuters — https://www.reuters.com/business/media-telecom/taylor-swift-wins-hollywood-leadership-honor-with-oscar-sight-2026-12-02/
-
-## Insights from Taylor Swift's Hollywood Reporter Cover Story
-
-- first seen: 2026-12-04 05:51 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: The Hollywood Reporter cover story reveals five key insights about Taylor Swift, detailing various aspects of her life and career. The insights may provide fans with a deeper understanding of her artistic journey and personal experiences.
-- sources:
-  - [unverified] Deseret News — https://www.deseret.com/entertainment/2026/12/03/5-things-we-learned-about-taylor-swift-from-the-hollywood-reporter-cover-story/
