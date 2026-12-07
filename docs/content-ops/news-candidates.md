@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 101
+
+## Golden Globes Nominees Announced by Colter and Delevingne
+
+- first seen: 2026-12-07 20:31 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Mike Colter and Cara Delevingne announced the nominations for this year's Golden Globes, which included recognition for Taylor Swift's work. The announcement took place live from the Beverly Hilton.
+- sources:
+  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/movies/movie-news/mike-colter-cara-delevingne-golden-globes-nominations-1236770988/
+
+## Lip-Reader Reveals Conversation at Chiefs Game Involving Taylor Swift
+
+- first seen: 2026-12-07 20:31 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A lip-reader has disclosed the comments made by Ross Travis regarding Taylor Swift's baggy sweater during the Chiefs game. The insight highlights their interaction at the event.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74629418/taylor-swift-ross-travis-lip-reading/
 
 ## Taylor Swift Celebrates Birthday This Week
 
@@ -51,14 +67,6 @@ Stories: 102
 - sources:
   - [unverified] Pace University — https://www.pace.edu/news/taylor-swift-student-research-article
 
-## Justine Bateman Challenges Taylor Swift's Views on Misogyny in Entertainment
-
-- first seen: 2026-12-07 19:35 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Justine Bateman has publicly disagreed with Taylor Swift's recent statements that criticized misogyny in the entertainment field. Bateman's response highlights differing perspectives on the issue within the industry.
-- sources:
-  - [established] TheWrap — https://www.thewrap.com/culture-lifestyle/culture/justine-bateman-taylor-swift-speech-response/
-
 ## Taylor Swift's Chiefs Sweater Increases Sales at Kansas City Boutique
 
 - first seen: 2026-12-07 19:35 UTC | category: business | importance: 7
@@ -66,6 +74,14 @@ Stories: 102
 - summary: A vintage Chiefs sweater worn by Taylor Swift has led to a boost in business for a boutique in Kansas City. The increase in sales highlights the impact of celebrity fashion on local retailers.
 - sources:
   - [unverified] FOX 2 — https://fox2now.com/news/national/taylor-swifts-vintage-chiefs-sweater-boosts-business-at-kansas-city-boutique/
+
+## Justine Bateman Challenges Taylor Swift's Views on Misogyny in Entertainment
+
+- first seen: 2026-12-07 19:35 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Justine Bateman has publicly disagreed with Taylor Swift's recent statements that criticized misogyny in the entertainment field. Bateman's response highlights differing perspectives on the issue within the industry.
+- sources:
+  - [established] TheWrap — https://www.thewrap.com/culture-lifestyle/culture/justine-bateman-taylor-swift-speech-response/
 
 ## Taylor Swift Receives Praise for Fair Treatment of Ohio Neighbors
 
@@ -324,11 +340,12 @@ Stories: 102
 ## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
 
 - first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 14
+- verification_status: corroborated | source_count: 15
 - summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74629501/taylor-swift-toy-story-black-dress-videos/
+  - [established] Deadline — Taylor Swift tag — https://deadline.com/2026/12/toy-story-5-golden-globes-nominations-interview-1237243153/
   - [unverified] LAmag — https://lamag.com/arts-and-entertainment/toy-story-was-a-formative-experience-for-taylor-swift/
   - [unverified] Page Six — https://pagesix.com/2026/12/07/hollywood/the-suspicious-clues-that-suggest-taylor-swift-is-guaranteed-to-win-a-golden-globe/
   - [established] People — https://people.com/star-tracks-monday-december-7-2026-new-celebrity-photos-updated-daily-12349626
@@ -851,27 +868,3 @@ Stories: 102
 - summary: In a recent interview, Taylor Swift shared that her experiences with love have transformed her into a different person since beginning her relationship with Travis Kelce.
 - sources:
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-reveals-how-travis-kelce-relationship-changed-her-football-hollywood-reporter-12295160
-
-## Clay Travis Comments on Taylor Swift's Potential Pregnancy Impact
-
-- first seen: 2026-12-04 19:51 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Clay Travis suggests that a potential pregnancy for Taylor Swift would be beneficial for her fans and the country. His remarks indicate a belief that her personal life influences her audience significantly.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/her-fans-copy-much-her-182250105.html
-
-## Taylor Swift Addresses Concerns Over AI and the Internet
-
-- first seen: 2026-12-04 19:51 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In a recent statement, Taylor Swift expresses her views on artificial intelligence and its implications for the internet. Her remarks have sparked conversations around the impact of technology in the music industry.
-- sources:
-  - [unverified] CTV News — https://www.ctvnews.ca/entertainment/article/taylor-swift-speaks-out-against-ai-and-the-internet/
-
-## Taylor Swift Secures Trademark for Female Friendship
-
-- first seen: 2026-12-04 19:51 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has officially trademarked the concept of female friendship, as reported by The Onion. This move highlights her influence in establishing brand associations with themes of camaraderie among women.
-- sources:
-  - [unverified] The Onion — https://theonion.com/taylor-swift-trademarks-female-friendship/
