@@ -59,6 +59,20 @@ export function parseRedraftNotes(markdown, today, social = []) {
   return notes;
 }
 
+/**
+ * What a beat is ABOUT, handed to the photo pre-compute so the picture can earn
+ * its place (#7245): the heading minus its `YYYY-MM-DD (Dow) — ` prefix, plus the
+ * section text (already capped at BEAT_TEXT_MAX). Operational decoration — emoji,
+ * `16:00Z` slugs, "draft-ahead REQUIRED" — is left in rather than stripped: those
+ * words appear in no photo's altText, so they score nothing, while the era, song
+ * and venue names that DO earn a photo its place are spread across the heading
+ * and the body alike.
+ */
+export function beatSubject(beat) {
+  const heading = String(beat?.heading ?? '').replace(/^\d{4}-\d{2}-\d{2}\s*\([^)]*\)\s*[\u2014\u2013-]\s*/, '');
+  return [heading, beat?.text ?? ''].filter(Boolean).join('\n').trim() || null;
+}
+
 /** The calendar's `| MM-DD | \`photoId\` | …` assignment table → Map<MM-DD, photoId> (a hint, never a command). */
 export function parsePhotoHints(markdown) {
   const hints = new Map();
@@ -267,7 +281,7 @@ export function buildDraftInputs(d) {
     return { ...b, filled, newsExtras: newsExtraBeats(held, b.date), needsDraft: b.text !== null && !complete };
   });
   // One extra, hint-less slot: the spare photo a same-day EVENT draft takes, distinct from every calendar beat's.
-  const assignedAll = assignBeatPhotos([...beats.filter((b) => b.needsDraft).map((b) => ({ date: b.date, hintId: hints.get(b.date.slice(5)) })), { date: 'event' }], ledger);
+  const assignedAll = assignBeatPhotos([...beats.filter((b) => b.needsDraft).map((b) => ({ date: b.date, hintId: hints.get(b.date.slice(5)), subject: beatSubject(b) })), { date: 'event' }], ledger);
   const assigned = assignedAll.filter((a) => a.date !== 'event');
   const eventPhoto = assignedAll.find((a) => a.date === 'event')?.photo ?? null;
   const photoByDate = new Map(assigned.map((a) => [a.date, a]));
