@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 97
+Stories: 100
+
+## Julia Roberts Interviews Taylor Swift: A Critique of Celebrity Interviews
+
+- first seen: 2026-12-07 13:36 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: A culture journalist examines the implications of Julia Roberts' interview with Taylor Swift, arguing it highlights issues in contemporary celebrity interviews. The piece offers insights into the nature of celebrity interactions today.
+- sources:
+  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/features/taylor-swift-julia-roberts-interview-wedding-b3097981.html
+
+## Taylor Swift Receives Golden Globe Nomination, Her Fifth Attempt
+
+- first seen: 2026-12-07 13:36 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift has been nominated for a Golden Globe, marking her fifth nomination in this awards category. The announcement highlights her ongoing recognition in the music and film industry.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/awards/taylor-swift-nominated-toy-story-5-golden-globe-2027-1236396157/
+
+## Taylor Swift Featured in British Vogue for Fashion Insight
+
+- first seen: 2026-12-07 13:36 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is highlighted in British Vogue, showcasing her approach to fashion and style. The article emphasizes her sartorial choices and influence in the fashion industry.
+- sources:
+  - [unverified] British Vogue — https://www.vogue.co.uk/article/taylor-swift-toy-story-alaia
+
+## Dakota Johnson and Machine Gun Kelly Spotted with Taylor Swift at Chiefs Game
+
+- first seen: 2026-12-07 13:36 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Dakota Johnson and Machine Gun Kelly were seen attending a Chiefs game alongside Taylor Swift. The sighting comes after Machine Gun Kelly's split from Megan Fox.
+- sources:
+  - [unverified] Indie Boulevard Magazine — https://indieboulevard.com/2026/12/07/dakota-johnson-and-machine-gun-kelly-join-taylor-swift-at-chiefs-game-after-megan-fox-split/
 
 ## Taylor Swift Reappears Amid Pregnancy Rumors
 
@@ -174,11 +206,12 @@ Stories: 97
 ## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
 
 - first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
   - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/06/taylor-swift-possible-pregnancy-news-coming-on-her-birthday-next-sunday-makes-surprise-appearance-at-toy-story-5-oscar-event
+  - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/awards/taylor-swift-golden-globe-nomination-toy-story-5-i-knew-it-i-knew-you-1236966559/
   - [unverified] X — https://x.com/MarioNawfal/status/2129760304821350830/video/1
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/movies/articles/toy-story-5-moment-made-084041655.html
 
@@ -811,12 +844,3 @@ Stories: 97
 - summary: Taylor Swift's appearance at the Chiefs-Rams football game has led to speculation about her possible pregnancy. The event caught media attention and caused fans to discuss her personal life.
 - sources:
   - [unverified] Sports Illustrated — https://news.google.com/rss/articles/CBMiswFBVV95cUxQdnB2bnROQ29GQzd0MDN1bmFEczdaWENPOV81Z3hXSHhzTTQtUU54VEo1XzRjZkZTNk1PQzBRQmJJNVhVWkVuQkVnLVk4WmhBZXlnd3Y2OUwtWjNjdkVibVRHXzJ4X3p2N3BNeXZEZXNuUlVjMWZkaXQ2Y2otbW0wQ1BoMlpYTkVvQ1ZZYXdSNkVpbE1DOUhyaGdIblV6ekhLbkVPVE84M0FxZ3VDSkFkanhldw?oc=5
-
-## Taylor Swift's Baggy Sweater Sparks Pregnancy Speculation Among Fans
-
-- first seen: 2026-12-04 12:46 UTC | category: fashion | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Fans are speculating about Taylor Swift's possible pregnancy after she was seen wearing a baggy sweater. The sighting has led to discussions online regarding her fashion choices and potential implications.
-- sources:
-  - [unverified] ABC7 Los Angeles — https://abc7.com/post/taylor-swift-zach-braff-wild-horse-furious-more-earn-critics-choice-awards-nominations/20118764/
-  - [unverified] La Voce di New York — https://lavocedinewyork.com/en/people/2026/12/04/is-taylor-swift-expecting-a-baggy-sweater-has-fans-guessing/
