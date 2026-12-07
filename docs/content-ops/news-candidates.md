@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 98
+
+## Details Revealed About Taylor Swift's 'Pregnancy' Sweater
+
+- first seen: 2026-12-07 03:11 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Recent details have surfaced regarding Taylor Swift's sweater that has been associated with pregnancy rumors. The discussion highlights the impact of her fashion choices on public perception.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/telling-details-emerged-taylor-swifts-151219397.html
 
 ## Taylor Swift Teaches Dance to Quarterback's Daughters at Chiefs Game
 
@@ -70,10 +78,11 @@ Stories: 101
 ## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
 
 - first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
+  - [unverified] X — https://x.com/MarioNawfal/status/2129760304821350830/video/1
 
 ## Taylor Swift Stuns in Outfit at Surprise Post-Chiefs Game Appearance
 
@@ -820,35 +829,3 @@ Stories: 101
   - [unverified] HELLO! — https://www.hellomagazine.com/us/939049/taylor-swift-rule-breaking-appearance-chiefs-game-fans-talking/
   - [established] USA Today — https://www.usatoday.com/story/sports/nfl/chiefs/2026/12/03/taylor-swift-box-guests-chiefs-rams-dakota-johnson-mgk/93078765007/
   - [established] Variety — https://variety.com/2026/music/news/taylor-swift-fate-ophelia-hitmakers-1236965545/
-
-## Taylor Swift Does Not Attend Chiefs Away Game Amid Arrival Rumors
-
-- first seen: 2026-12-04 02:56 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift reportedly did not attend the Kansas City Chiefs away game, despite rumors suggesting the stadium was getting ready for her presence.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74605114/is-taylor-swift-at-chiefs-game-sofi-stadium/
-
-## Taylor Swift and Mindy Kaling Discuss Success at Women in Entertainment Gala
-
-- first seen: 2026-12-04 02:56 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: At the Women in Entertainment Gala, Taylor Swift and Mindy Kaling shared reflections on their journeys to success. This event highlights the achievements of women in the industry.
-- sources:
-  - [established] ABC News — https://abcnews.com/GMA/Culture/taylor-swift-mindy-kaling-honored-women-in-entertainment/story?id=138617264
-
-## Taylor Swift Attends Chiefs Game in Los Angeles
-
-- first seen: 2026-12-04 02:56 UTC | category: sighting | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift unexpectedly appeared at a Chiefs game in Los Angeles, following her acceptance of the Sherry Lansing Leadership Award at The Hollywood Reporter's Women in Entertainment gala the previous day.
-- sources:
-  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/news/general-news/taylor-swift-surprise-cameo-chiefs-game-los-angeles-1236769296/
-
-## Taylor Swift Attends First Chiefs Road Game of the Season
-
-- first seen: 2026-12-04 02:56 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was spotted attending her first Kansas City Chiefs road game of the season. The event marks her continued support for the team during their matches.
-- sources:
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318385914.html
