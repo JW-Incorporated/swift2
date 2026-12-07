@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "evermore-inglewood-2023-3-ig191",
+  "media": [
+    "/social/library/photos/taylor-evermore-inglewood-2023-3-ig191.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_Evermore_Era_Set_(53109409921).jpg",
+  "altText": [
+    "Taylor Swift in a mustard-yellow dress playing guitar alongside her band during the evermore set of the Eras Tour, Inglewood 2023."
+  ],
+  "scheduledAt": "2026-12-08T22:00:00Z",
+  "campaign": "mood:chip-spotlight:2026-12",
+  "body": "i have never been this read by a button 😭 hit \"3am and the group chat's asleep\" on Mood and it opened with Last Kiss. LAST KISS. then hoax, Invisible, We Were Happy, Sad Beautiful Tragic. send this to whoever's still up\n\nlonglivets.com/?mode=mood&utm_source=x&utm_medium=social&utm_campaign=mood",
+  "why": "Dec 8 Mood beat (calendar 2026-12-08 22:00Z, format mood:chip-spotlight, control arm, no experiment object). X half written first as its own post: the list shape, IG does the photo/feeling. Chip label '3am and the group chat's asleep' quoted verbatim from packages/ui/src/reader/clown/lib/mood-starters.ts (approved copy). Results are deterministic: regenerated the catalogue with scripts/sync-song-moods.mjs (244 scored songs) and ran matchMoods on the chip's hand-tuned vector -> Last Kiss [speak-now], hoax [folklore], Invisible [debut], We Were Happy [fearless], Sad Beautiful Tragic [red]; every result is from a scored era, none from evermore/Midnights/TTPD/TLOAS, and no era is named in the caption (coverage rail). Link /?mode=mood (never ?mood=). Photo = pre-computed never-used pick, downloaded via fetch-photo.mjs and viewed: Taylor in the mustard dress with her arms around her bandmates on a dark stage. Share hook 'send this to whoever's still up' is grounded in the chip itself (not a tag-a-friend).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on being read by a button, then quotes the chip verbatim and the real five songs Mood returns for it, led by Last Kiss. Shares naturally to anyone awake late, which is exactly who the chip is for.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
