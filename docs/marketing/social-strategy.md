@@ -396,6 +396,27 @@ cannot see. That script is outside Tree's mutation rights and is filed to
 Marjorie parented to #7230. Until it changes, Rule 0 ranks what the sheets carry
 and the ask covers the rest.
 
+**Rule 0a — a style or screen moment inside 48h is first in rank 1 (added
+2026-12-07, Tree, answering Marjorie's ask
+[#7510](https://github.com/JW-Incorporated/swift2/issues/7510)).** Inside rank 1
+above, "newest first" gets one exception, and it is the only subject class on a
+discretionary beat with a decay clock: **a dated public appearance and the look
+she wore to it (red carpet, gala, premiere, arrival — the dress, the colour, the
+hair, the manicure), and a televised or long-form interview (TV, radio,
+podcast)** come first while they are inside 48h of the appearance. Everything
+else in rank 1 keeps its newest-first order and loses nothing by waiting a day;
+these two do. §1(e2) now also makes them news-grade, so on a *reserve* day they
+can take the day as `news:` outright — this rule is the discretionary-beat half
+of the same change, and both halves are there because a look is talked about in
+hours, not in weeks.
+
+**What every weekly run owes this rule.** The open-site-moment list in each
+plan's ledger **breaks out style & screen moments separately, with the date of
+the appearance**, even when the `new-on-site` sheet does not carry them (it
+mostly cannot — see the known limit above, and §1(e2)'s residual). Naming them as subjects on Monday is
+the only route they have that needs no script change, and an unnamed moment is
+one this desk silently chose not to post.
+
 **Rule 1 — pillar names are internal.** "Did you know", "fun fact", "era deep
 cut" are *filenames for us*, never words in a caption. The entire current
 failure is a pillar name that escaped into 12 captions.
@@ -741,6 +762,63 @@ have carried 12 events even on a perfect week. So, from this plan on:
 - **It is measured.** Each weekly plan reports news pairs shipped against major
   site-covered moments and against the floor of three, so a 1-of-15 gap shows
   up as a number rather than as a good intention.
+
+**Style & screen is news-grade — the look and the interview (added 2026-12-07,
+Tree, answering Marjorie's ask
+[#7510](https://github.com/JW-Incorporated/swift2/issues/7510)).** The *major*
+shape list above — a live debut, a release, an official video, a chart No. 1 or
+milestone, an award, a tour or appearance **announcement** — has no room for two
+of the things this fandom talks about within hours of them happening, and the
+week to 2026-12-07 is the evidence: the THR Women in Entertainment gala looks and
+the haircut, and the GMA and TODAY interviews, were all **site-fronted and never
+posted**, while three news pairs did ship in the same week (11-30 MFA Boston,
+12-04 Gracie Abrams, 12-06 Critics Choice). The lane was working; the subject
+class was simply not eligible for it. So the list gains two shapes:
+
+1. **A dated public appearance and the look she wore to it** — red carpet, gala,
+   premiere, award-show arrival: the dress, the colour, the hair, the manicure.
+   The *announcement* of an appearance was already major; the appearance itself,
+   and what she wore to it, now is too.
+2. **A televised or long-form interview** — TV, radio or podcast. An interview
+   *appearance* is an event with a date and a broadcast; it is not "commentary
+   about an event", which is the thing the news lane rightly leaves alone.
+
+Both are major only on the usual terms: **confirmed and sourced** from the intake
+record or the Vault (invariant 13), **dated inside 48h**, not covered by a
+shipped or queued post, the #36 blocklist applying in full, and the six-dimension
+rubric cleared with `timely` ≥4 — a week-old look is not news and does not get a
+news slot. Nothing about the ceiling moves (≤3 news posts per rolling 7 days, ≤2
+ordinary); this changes **what may fill** the reserve and the same-day extra
+post, not how many there are. Fashion also has a home of its own in the rotation
+— The Runway thread, §1(b) — and a 48h look belongs here instead, because a
+thread hero is a monthly commitment and a hairstyle has a weekend.
+
+**The input route that already works, so this is not waiting on a script.** The
+daily pre-compute reads **open `intake:` issues from the news desk and repo
+insiders** (`collectGithub` in `scripts/social/prepare-draft-inputs.mjs`), so a
+dated gala or interview intake is in the 11:00Z run's own inputs even when the
+`new-on-site` sheet cannot see it — the THR gala is intake
+[#6814](https://github.com/JW-Incorporated/swift2/issues/6814). Therefore **every
+news reserve's beat text names this route explicitly**: on a reserve day the run
+reads `events.uncovered[]`, that day's `new-on-site` sheet, **and the open intake
+issues**, and a style or screen moment dated inside 48h in any of the three is
+the reserve's subject.
+
+**Residual, outside this desk's rights and stated so no run mistakes this rule
+for a guarantee.** Two script-side gates still cannot see these moments on their
+own: `scripts/social/new-on-site.mjs` builds its sheet only from moments of the
+last 7 days that **carry media**, and the sheets it has written are
+`category: business` or `music` with nothing fashion, beauty or fan (the same
+limit Rule 0 records); and `event-dispatch.mjs`'s `TIMELY_RE` matches `attends`,
+`premiere`, `awards`, `performs` and `nominated` but carries **no** interview,
+red-carpet or beauty vocabulary at all (`interview`, `talks`, `sits down`, `red
+carpet`, `wears`, `look`, `hair`, `manicure`), so an interview headline never
+dispatches an event run. Both are scripts this desk may not edit; the sheet half
+is already filed to Marjorie (the #7230 residual, carried in her week-of-12-07
+plan as #7233) and the `TIMELY_RE` half rides with it. Until they land, the three
+routes this rule *can* reach — the Monday calendar naming the moment, the
+reserve's intake-issue check, and Rule 0a's ranking on a discretionary beat — are
+the coverage, and a weekly plan that misses a look says which one failed.
 
 **Three reserves, not one, after a week that missed the floor (added 2026-11-01,
 answering Marjorie's ask [#6520](https://github.com/JW-Incorporated/swift2/issues/6520);
