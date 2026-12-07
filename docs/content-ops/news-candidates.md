@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 96
+Stories: 97
+
+## Taylor Swift Reappears Amid Pregnancy Rumors
+
+- first seen: 2026-12-07 11:41 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has made a public appearance that has sparked rumors regarding a possible pregnancy. The situation has attracted media attention as fans speculate about her personal life.
+- sources:
+  - [unverified] Reuters Connect — https://www.reutersconnect.com/item/taylor-swift-reaparece-entre-rumores-de-embarazo/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX09XU0hCQzEyMTQyOTI
+
+## Former Chiefs Wife Discusses Taylor Swift's Personality
+
+- first seen: 2026-12-07 11:41 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A former wife of a Chiefs player shares insights into Taylor Swift's character, describing her as 'not normal but acts normal.'
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/not-normal-acts-normal-former-110010257.html
+
+## Actress Responds to Taylor Swift's Hollywood Sexism Claims
+
+- first seen: 2026-12-07 11:41 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An actress has publicly dismissed Taylor Swift's claims regarding sexism in Hollywood, calling them 'utter b***s**t'. The comments surface in a broader conversation about gender issues in the entertainment industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-hollywood-sexism-claims-104155342.html
 
 ## Curator's Taylor Swift Initiative Boosts MFA Membership
 
@@ -796,19 +820,3 @@ Stories: 96
 - sources:
   - [unverified] ABC7 Los Angeles — https://abc7.com/post/taylor-swift-zach-braff-wild-horse-furious-more-earn-critics-choice-awards-nominations/20118764/
   - [unverified] La Voce di New York — https://lavocedinewyork.com/en/people/2026/12/04/is-taylor-swift-expecting-a-baggy-sweater-has-fans-guessing/
-
-## Taylor Swift Wears $5,000 Pink Minidress with New Hairstyle
-
-- first seen: 2026-12-04 10:46 UTC | category: fashion | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift showcased a stunning $5,000 pink minidress complemented by an unexpected new hairstyle, gaining attention from fans and media alike.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/entertainment/taylor-swift-steals-the-show-in-5000-pink-minidress-and-unexpected-new-hairstyle
-
-## Taylor Swift's Impact on Delta Rae's Music Career
-
-- first seen: 2026-12-04 10:46 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: An exclusive article discusses Taylor Swift's influence on Delta Rae, highlighting how she has impacted their future and music direction. The piece delves into the details of this transformation and what it means for the band.
-- sources:
-  - [established] The Tennessean — https://www.tennessean.com/story/entertainment/music/taylor-swift/2026/12/03/taylor-swift-delta-rae-big-machine/93072455007/
