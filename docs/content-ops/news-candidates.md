@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 97
+Stories: 95
 
 ## Taylor Swift's Surprise Appearance Fuels Pregnancy Speculation
 
@@ -803,19 +803,3 @@ Stories: 97
 - summary: In a recent article, Taylor Swift shares instances where she has utilized her influence to aid other musicians in their careers. She highlights the importance of supporting fellow artists in the industry.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-gives-examples-times-162726525.html
-
-## Taylor Swift Sparks Pregnancy Speculation at Chiefs Game
-
-- first seen: 2026-12-04 06:51 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A recent video from the Kansas City Chiefs game has led to speculation regarding Taylor Swift's potential pregnancy. Observers noted she did not appear pregnant in the previous day’s events but might have looked different during the game.
-- sources:
-  - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/03/is-taylor-swift-pregnant-she-didnt-look-it-yesterday-but-tonight-she-might-be-in-video-from-kansas-city-chiefs-game
-
-## Taylor Swift Receives Hollywood Leadership Honor
-
-- first seen: 2026-12-04 06:51 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift has been awarded a prestigious leadership honor in Hollywood, as reported by Reuters. This recognition highlights her significant contributions to the industry and comes with an Oscar consideration.
-- sources:
-  - [established] Reuters — https://www.reuters.com/business/media-telecom/taylor-swift-wins-hollywood-leadership-honor-with-oscar-sight-2026-12-02/
