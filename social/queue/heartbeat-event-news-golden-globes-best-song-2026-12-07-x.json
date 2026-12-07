@@ -1,0 +1,36 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0687_edited_(32314194704).jpg",
+  "altText": [
+    "Taylor Swift on stage with a microphone raised in her fist, in a black sequined fringed romper, with blue light beams crossing behind her and a fan's phone held up in the foreground, at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-07T18:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:golden-globes-best-song-2026-12-07",
+  "photoId": "wikimedia-56883637",
+  "media": [
+    "/social/library/photos/wikimedia-56883637.jpg"
+  ],
+  "body": "two Best Song nominations in four days!! 🥹 the Golden Globes just put Taylor's \"I Knew It, I Knew You\" from Toy Story 5 on their list of six, and Jan 10 can't come fast enough https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7521: the 84th Golden Globes nominations (announced Dec 7, 2026) list \"I Knew It, I Knew You\" (Taylor Swift and Jack Antonoff, Toy Story 5) as one of six Best Original Song - Motion Picture nominees; ceremony airs live Sunday Jan 10, 2027 on CBS and Paramount+. Sources read: Stereogum (Dec 7, 2026, full six-song category list, Jan 10 on CBS/Paramount+) and goldenglobes.com (official 2027 Best Original Song - Motion Picture listing, ceremony Jan 10, 2027). The earlier Critics Choice Best Song nod (Dec 4, 2026) is our own posted item from intake #7491. Extra news post (extraSlot news), no planned beat moved. X written first, as its own post.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 5
+    },
+    "total": 21,
+    "rationale": "Opens on the number a fan would feel (two Best Song nominations in four days, Critics Choice then the Globes), then the checkable fact: one of six Best Original Song nominees, with the Jan 10 ceremony as the stake. The photo is Taylor triumphant on stage, on theme but not from the nomination itself.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
