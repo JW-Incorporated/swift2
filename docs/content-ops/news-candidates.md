@@ -27,6 +27,22 @@ so far".
 
 Stories: 100
 
+## Golden Globes Nomination Announced for January 10 Ceremony
+
+- first seen: 2026-12-07 14:31 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The nominations for the 84th annual Golden Globes were revealed this morning, covering 28 categories in film, TV, and podcasts. The ceremony will air on CBS and Paramount+ on January 10.
+- sources:
+  - [established] Deadline — Taylor Swift tag — https://deadline.com/2026/12/golden-globes-snubs-surprises-dune-mahershala-ali-selena-gomez-1237242122/
+
+## Radio Host Comments on Taylor Swift's Impact on Travis Kelce's Reputation
+
+- first seen: 2026-12-07 14:31 UTC | category: relationship | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: A radio host expressed that Taylor Swift may have negatively affected Travis Kelce's reputation, calling the situation insulting. The comment reflects ongoing public discussion about their relationship.
+- sources:
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/think-insulting-radio-host-says-114055527.html
+
 ## Julia Roberts Interviews Taylor Swift: A Critique of Celebrity Interviews
 
 - first seen: 2026-12-07 13:36 UTC | category: music | importance: 5
@@ -38,10 +54,11 @@ Stories: 100
 ## Taylor Swift Receives Golden Globe Nomination, Her Fifth Attempt
 
 - first seen: 2026-12-07 13:36 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift has been nominated for a Golden Globe, marking her fifth nomination in this awards category. The announcement highlights her ongoing recognition in the music and film industry.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/awards/taylor-swift-nominated-toy-story-5-golden-globe-2027-1236396157/
+  - [unverified] KATU — https://katu.com/news/entertainment/the-2027-golden-globe-nominations-the-odyssey-widows-bay-taylor-swift-and-more?teaserSource=databricks
 
 ## Taylor Swift Featured in British Vogue for Fashion Insight
 
@@ -115,14 +132,6 @@ Stories: 100
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-makes-surprise-appearance-010302420.html
 
-## Taylor Swift Wears Ruffled Alaia Dress at Q&A Event
-
-- first seen: 2026-12-07 08:06 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: At a recent Q&A event, Taylor Swift was seen in a striking Alaia high-low micro minidress featuring prominent ruffles. The outfit drew attention for its unique design and style.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-alaia-high-low-055604990.html
-
 ## Rumors of Taylor Swift's Pregnancy Rise Following Recent Appearance
 
 - first seen: 2026-12-07 08:06 UTC | category: relationship | importance: 6
@@ -130,6 +139,14 @@ Stories: 100
 - summary: Rumors regarding Taylor Swift's possible pregnancy have intensified after her latest public appearance, prompting a backlash from fans who are urging for privacy and respect. Supporters express concern over the speculation surrounding her personal life.
 - sources:
   - [unverified] The Economic Times — https://m.economictimes.com/magazines/panache/taylor-swift-pregnancy-rumours-intensify-after-latest-appearance-spark-fan-backlash-as-supporters-urge-people-to-stop-judging-her-body/articleshow/136517075.cms
+
+## Taylor Swift Wears Ruffled Alaia Dress at Q&A Event
+
+- first seen: 2026-12-07 08:06 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: At a recent Q&A event, Taylor Swift was seen in a striking Alaia high-low micro minidress featuring prominent ruffles. The outfit drew attention for its unique design and style.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-alaia-high-low-055604990.html
 
 ## Taylor Swift's Surprise Appearance Fuels Pregnancy Speculation
 
@@ -206,11 +223,13 @@ Stories: 100
 ## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
 
 - first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 7
 - summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74629501/taylor-swift-toy-story-black-dress-videos/
   - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/06/taylor-swift-possible-pregnancy-news-coming-on-her-birthday-next-sunday-makes-surprise-appearance-at-toy-story-5-oscar-event
+  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/film-tv-music-news/taylor-swift-golden-globes-nomination-toy-story-5-1236770616/
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/awards/taylor-swift-golden-globe-nomination-toy-story-5-i-knew-it-i-knew-you-1236966559/
   - [unverified] X — https://x.com/MarioNawfal/status/2129760304821350830/video/1
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/movies/articles/toy-story-5-moment-made-084041655.html
@@ -828,19 +847,3 @@ Stories: 100
 - summary: Taylor Swift sparked pregnancy rumors after being spotted at the Chiefs-Rams game, where fans noted a potential clue. The speculation has gained attention, particularly among suburban moms watching the event.
 - sources:
   - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-pregnancy-rumors-suburban-moms-spot-major-clue-chiefs-rams-game
-
-## Taylor Swift Pregnancy Rumors Rise Post Red Carpet Appearance
-
-- first seen: 2026-12-04 14:00 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Rumors surrounding Taylor Swift's potential pregnancy have surged following her recent appearance on the red carpet. This speculation has gained significant attention online.
-- sources:
-  - [unverified] StyleCaster — https://stylecaster.com/entertainment/celebrity-news/1234975260/taylor-swift-pregnancy-rumors/
-
-## Taylor Swift Appears at Chiefs-Rams Game, Fuels Pregnancy Speculation
-
-- first seen: 2026-12-04 13:46 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift's appearance at the Chiefs-Rams football game has led to speculation about her possible pregnancy. The event caught media attention and caused fans to discuss her personal life.
-- sources:
-  - [unverified] Sports Illustrated — https://news.google.com/rss/articles/CBMiswFBVV95cUxQdnB2bnROQ29GQzd0MDN1bmFEczdaWENPOV81Z3hXSHhzTTQtUU54VEo1XzRjZkZTNk1PQzBRQmJJNVhVWkVuQkVnLVk4WmhBZXlnd3Y2OUwtWjNjdkVibVRHXzJ4X3p2N3BNeXZEZXNuUlVjMWZkaXQ2Y2otbW0wQ1BoMlpYTkVvQ1ZZYXdSNkVpbE1DOUhyaGdIblV6ekhLbkVPVE84M0FxZ3VDSkFkanhldw?oc=5
