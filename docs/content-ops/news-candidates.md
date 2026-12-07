@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 102
+
+## Taylor Swift Discusses Public Scrutiny and Holiday Gift Challenges
+
+- first seen: 2026-12-07 21:31 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: In a discussion featured by DC News Now, Taylor Swift addresses the pressures of public scrutiny, particularly during the holiday season and its impact on workplace gift-giving.
+- sources:
+  - [unverified] DC News Now — https://www.dcnewsnow.com/news/taylor-swifts-public-scrutiny-and-the-pressure-of-workplace-holiday-gift-giving/
+
+## High Demand for Tickets to Upcoming Taylor Swift Exhibit in Boston
+
+- first seen: 2026-12-07 21:31 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A significant number of fans have already reserved tickets for the Taylor Swift exhibit set to open at the Museum of Fine Arts in Boston this April. The interest highlights the ongoing popularity of the artist's work.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/festivals/articles/thousands-tickets-taylor-swift-exhibit-210325997.html
 
 ## Golden Globes Nominees Announced by Colter and Delevingne
 
@@ -860,11 +876,3 @@ Stories: 101
 - summary: In a recent interview, Taylor Swift opened up about her upcoming music and the creative freedom she experiences in her work. She shared insights into her artistic process and what fans can expect from her next project.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swift-gets-real-music-203600895.html
-
-## Taylor Swift Reflects on Changes Since Dating Travis Kelce
-
-- first seen: 2026-12-04 20:51 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, Taylor Swift shared that her experiences with love have transformed her into a different person since beginning her relationship with Travis Kelce.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-reveals-how-travis-kelce-relationship-changed-her-football-hollywood-reporter-12295160
