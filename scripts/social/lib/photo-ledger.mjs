@@ -91,24 +91,79 @@ const toPick = (entry, byId) => ({
   ...(entry.variantOf ? { variantOf: entry.variantOf, ...(byId?.get(entry.variantOf) ? { xOriginal: { photoId: entry.variantOf, media: [byId.get(entry.variantOf).mediaPath] } } : {}) } : {}),
 });
 
+/** Content words of a text: lowercase, de-duplicated, one-to-three-letter noise dropped. */
+const wordsOf = (text) => new Set((String(text ?? '').toLowerCase().match(/[a-z0-9’']+/g) ?? []).filter((w) => w.length >= 4));
+
+/** Tag words that say where a photo CAME FROM, not what it shows — never a subject match. */
+const PROVENANCE_TAG_WORDS = new Set(['site', 'press', 'photo', 'photos', 'video', 'official', 'reddit', 'wikimedia', 'openverse', 'frame', 'frames']);
+/** A vocabulary word in more than this share of the candidates' altTexts says nothing about WHICH photo fits. */
+const COMMON_WORD_SHARE = 0.2;
+
+/**
+ * How well each candidate's own `alt` matches what the beat is ABOUT, as a count
+ * of shared subject words (#7245: photos were picked by era and aspect ratio
+ * alone, so the picture never earned its place in the post).
+ *
+ * Only the vocabulary the library describes its own photographs BY counts — the
+ * words of its tags: eras (`lover`, `evermore`, `midnights`), venues
+ * (`inglewood`, `minneapolis`), formats (`acoustic`, `concert`), years. A beat
+ * section is 2800 characters of prose and operational instructions, so matching
+ * on any shared word at all scores on "that", "first" and "before"; and the alt
+ * texts are one sentence each, so rarity across them cannot tell a function word
+ * from a subject word either (both appear in a handful). The tag vocabulary can:
+ * a beat that says "Lover" and a photo whose altText says "the Lover set" are
+ * about the same thing. Two filters trim it — provenance words above, and any
+ * word in more than COMMON_WORD_SHARE of the candidates' altTexts ("eras",
+ * "tour"), which cannot discriminate between them.
+ *
+ * `keywordsOf` (../../marjorie/lib/growth-coverage.mjs) is deliberately not
+ * reused: it answers a boolean over a one-line headline and collapses to the
+ * first quoted phrase when there is one. This needs a score over a long section.
+ *
+ * No vocabulary word in common = 0 for every candidate, so a beat with no real
+ * match keeps today's era-then-id order exactly.
+ */
+function subjectScores(entries, subject) {
+  const subjectWords = wordsOf(subject);
+  if (!subjectWords.size || !entries.length) return new Map();
+  const vocabulary = new Set();
+  for (const entry of entries) {
+    for (const tag of Array.isArray(entry.tags) ? entry.tags : []) {
+      for (const word of String(tag).toLowerCase().split(/[^a-z0-9]+/)) {
+        if (word.length >= 4 && !PROVENANCE_TAG_WORDS.has(word)) vocabulary.add(word);
+      }
+    }
+  }
+  const altWords = entries.map((entry) => wordsOf(entry.alt));
+  const ceiling = Math.max(1, Math.floor(entries.length * COMMON_WORD_SHARE));
+  const keywords = [...subjectWords].filter((word) => vocabulary.has(word) && altWords.filter((set) => set.has(word)).length <= ceiling);
+  return new Map(entries.map((entry, i) => [entry.id, keywords.filter((word) => altWords[i].has(word)).length]));
+}
+
 /**
  * Best-first order for an unconstrained (non-themed) beat: the calendar's own
- * hint (a missing credit never ranks a photo down — owner rule 2026-10-01), then a photo with NO era tag
+ * hint (a missing credit never ranks a photo down — owner rule 2026-10-01), then the
+ * photo whose altText is most about the beat's `subject` when any photo is
+ * (#7245), then a photo with NO era tag
  * (era-tagged photos are the scarce ones themed beats need), then stable id.
  */
-function rankForBeat(entries, hintId) {
+function rankForBeat(entries, hintId, subject = null) {
+  const scores = subject ? subjectScores(entries, subject) : new Map();
   return [...entries].sort(
     (a, b) =>
       Number(b.id === hintId) - Number(a.id === hintId) ||
+      (scores.get(b.id) ?? 0) - (scores.get(a.id) ?? 0) ||
       eraTagsOf(a).length - eraTagsOf(b).length ||
       a.id.localeCompare(b.id),
   );
 }
 
 /**
- * One distinct, never-used photo per beat (`beats`: `{ date, hintId? }`),
+ * One distinct, never-used photo per beat (`beats`: `{ date, hintId?, subject? }`),
  * chronological. A beat with none left gets `photo: null` — the drafter
- * reports it rather than repeating a tile.
+ * reports it rather than repeating a tile. `subject` (the beat's own heading and
+ * section text) prefers a photo whose altText is about the same thing; without
+ * one the order is unchanged.
  */
 export function assignBeatPhotos(beats, ledger) {
   const taken = new Set();
@@ -116,7 +171,7 @@ export function assignBeatPhotos(beats, ledger) {
     const pool = ledger.eligible.filter((entry) => !taken.has(entry.id));
     // A hint naming an out-of-window original applies to its IG-ready variant (the original is never drawable).
     const hintId = beat.hintId ? (pool.find((entry) => entry.id === beat.hintId || entry.variantOf === beat.hintId)?.id ?? beat.hintId) : undefined;
-    const [best] = rankForBeat(pool, hintId);
+    const [best] = rankForBeat(pool, hintId, beat.subject ?? null);
     if (best) taken.add(best.id);
     return { date: beat.date, photo: best ? toPick(best, ledger.byId) : null, ...(hintId && best?.id === hintId ? { fromCalendar: true } : {}) };
   });

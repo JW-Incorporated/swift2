@@ -1,6 +1,6 @@
 // Bots v2 W8: the deterministic pre-compute Tree's daily run reads instead of searching.
 import { describe, expect, it } from 'vitest';
-import { BACKLOG_SKIP_AT, activeRules, buildDraftInputs, filledBeats, hiddenCluesFacts, parseCalendarBeats, parsePhotoHints, parseRedraftNotes, parseScheduledEvents, recentRejections, summarizeInputs, uncoveredEvents } from './lib/draft-inputs.mjs';
+import { BACKLOG_SKIP_AT, activeRules, beatSubject, buildDraftInputs, filledBeats, hiddenCluesFacts, parseCalendarBeats, parsePhotoHints, parseRedraftNotes, parseScheduledEvents, recentRejections, summarizeInputs, uncoveredEvents } from './lib/draft-inputs.mjs';
 import { LIVE_NEWS_MAX, liveNewsStories } from './lib/live-news.mjs';
 import { assignBeatPhotos, buildPhotoLedger, eraAvailability, eraTagsOf, photoIdOf } from './lib/photo-ledger.mjs';
 
@@ -66,6 +66,72 @@ describe('photo ledger', () => {
     expect(first.photo).not.toHaveProperty('mediaCredit');
     expect(assignBeatPhotos([{ date: 'd1' }], buildPhotoLedger(LIB.slice(0, 1))).at(0).photo.mediaCredit).toBe('Real Person (CC BY 2.0)');
     expect(second.photo).toBeNull();
+  });
+
+  // #7245: mediaEarnsItsPlace averaged 3.33/24 because photos were picked by era
+  // and aspect ratio alone. A beat that names something a photo's own altText is
+  // about now takes that photo; every other beat keeps today's order exactly.
+  describe('a beat subject that matches a photo altText', () => {
+    const described = (id: string, alt: string, tags: string[]) => ({ ...photo(id, [...tags, 'eras-tour']), alt });
+    const DESC_LIB = [
+      described('a-plain-1', 'Taylor Swift on the Eras Tour stage under blue lighting.', ['midnights']),
+      described('b-lover-1', 'Taylor Swift performing the Lover set of the Eras Tour in Minneapolis.', ['lover']),
+      described('c-crowd-1', 'Taylor Swift waving to the crowd on the Eras Tour stage.', ['midnights']),
+      described('d-guitar-1', 'Taylor Swift playing a twelve-string guitar on the Eras Tour stage.', ['fearless']),
+      described('e-shoot-1', 'A black-and-white portrait from the folklore album photo shoot.', ['folklore', 'fan-photo']),
+    ];
+    const LOVER_BEAT = '🧪 VARIANT 1 `16:00Z` · the Lover set, pastel and all\n- **23:00Z** what the Lover era still means';
+
+    it('picks the altText match over the era/id pick', () => {
+      const ledger = buildPhotoLedger(DESC_LIB);
+      expect(assignBeatPhotos([{ date: 'd1', subject: LOVER_BEAT }], ledger).at(0).photo.photoId).toBe('b-lover-1');
+      // The same pool with no subject gives today's pick, untouched.
+      expect(assignBeatPhotos([{ date: 'd1' }], ledger).at(0).photo.photoId).toBe('a-plain-1');
+    });
+
+    it('leaves the era and id order untouched when nothing about the beat matches a photo', () => {
+      const ledger = buildPhotoLedger(DESC_LIB);
+      const unchanged = (subject: string) => expect(assignBeatPhotos([{ date: 'd1', subject }], ledger).at(0).photo.photoId).toBe('a-plain-1');
+      unchanged('📰 NEWS RESERVE #2 (week of 12-07) · draft-ahead REQUIRED');
+      // Prose and operational words are not subject words, however many a photo happens to share.
+      unchanged('The first beat, before the others — what that stage would mean, waving to the crowd');
+      // "eras" is in nearly every altText, so it cannot say which photo fits.
+      unchanged('The Eras Tour, as it was');
+      // Provenance words ("photo", "site", "press") say where a photo came from, not what it shows.
+      unchanged('A photo thread for the site, with the press release');
+    });
+
+    it('never reaches an ineligible photo, however well its altText matches', () => {
+      const held = buildPhotoLedger(DESC_LIB, { openDrafts: [entry('PR #1', item('instagram', 'b-lover-1', 'c1'))] });
+      expect(assignBeatPhotos([{ date: 'd1', subject: LOVER_BEAT }], held).at(0).photo.photoId).toBe('a-plain-1');
+      const posted = buildPhotoLedger(DESC_LIB, { posted: [entry('p', item('x', 'b-lover-1', 'c1'))] });
+      expect(assignBeatPhotos([{ date: 'd1', subject: LOVER_BEAT }], posted).at(0).photo.photoId).toBe('a-plain-1');
+      const igOnly = buildPhotoLedger(DESC_LIB, {}, { igUsable: new Set(['a-plain-1', 'c-crowd-1', 'd-guitar-1', 'e-shoot-1']) });
+      expect(assignBeatPhotos([{ date: 'd1', subject: LOVER_BEAT }], igOnly).at(0).photo.photoId).toBe('a-plain-1');
+    });
+
+    it('still gives each beat a distinct photo, and the calendar hint still wins its own beat', () => {
+      const ledger = buildPhotoLedger(DESC_LIB);
+      const out = assignBeatPhotos([{ date: 'd1', subject: LOVER_BEAT }, { date: 'd2', subject: LOVER_BEAT }, { date: 'd3', subject: LOVER_BEAT, hintId: 'd-guitar-1' }], ledger);
+      const ids = out.map((o: { photo: { photoId: string } | null }) => o.photo?.photoId);
+      expect(ids[0]).toBe('b-lover-1');
+      expect(new Set(ids).size).toBe(3);
+      expect(ids[2]).toBe('d-guitar-1');
+      expect(out[2].fromCalendar).toBe(true);
+    });
+
+    it('hands buildDraftInputs the beat heading and section text as the subject', () => {
+      expect(beatSubject({ heading: '2026-12-08 (Tue) — 🎚️ December Mood beat', text: '- **23:00Z** the evermore set' })).toBe('🎚️ December Mood beat\n- **23:00Z** the evermore set');
+      expect(beatSubject({ heading: null, text: null })).toBeNull();
+      const md = CALENDAR.replace('## 2026-10-02 (Fri) — The Decode', '## 2026-10-02 (Fri) — The Lover set, pastel and all');
+      // Today's beat is already drafted, so the Lover beat draws first — the altText match, not the id sort.
+      const openDrafts = [entry('PR #1 a', item('instagram', 'e-shoot-1', 'c1')), entry('PR #1 b', item('x', 'e-shoot-1', 'c1'))];
+      const inputs = buildDraftInputs({
+        now: '2026-10-01T11:00:00Z', library: DESC_LIB, calendarMd: md, lessonsMd: '', posted: [], queue: [], openDrafts, closedPrs: [], intents: [], intakeIssues: [],
+      });
+      expect(inputs.beats[0].needsDraft).toBe(false);
+      expect(inputs.beats[1].photo.photoId).toBe('b-lover-1');
+    });
   });
 
   it('reports era availability, exhausted eras and the next pick per era', () => {
