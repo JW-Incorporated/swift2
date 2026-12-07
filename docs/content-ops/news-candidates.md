@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 101
+
+## Taylor Swift Showcases Little Black Dress in Vogue Feature
+
+- first seen: 2026-12-07 17:26 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift is featured in Vogue highlighting her take on the classic little black dress (LBD). The article focuses on her style choices and fashion influence.
+- sources:
+  - [established] Vogue — https://www.vogue.com/article/taylor-swift-amps-up-the-lbd-2026-12-07
 
 ## Diane Warren Discusses Taylor Swift's Past Secret
 
@@ -259,11 +267,12 @@ Stories: 102
 ## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
 
 - first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 11
+- verification_status: corroborated | source_count: 12
 - summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74629501/taylor-swift-toy-story-black-dress-videos/
+  - [unverified] LAmag — https://lamag.com/arts-and-entertainment/toy-story-was-a-formative-experience-for-taylor-swift/
   - [unverified] Page Six — https://pagesix.com/2026/12/07/hollywood/the-suspicious-clues-that-suggest-taylor-swift-is-guaranteed-to-win-a-golden-globe/
   - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-golden-globe-nomination-toy-story-5-song-1235670830/
   - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/06/taylor-swift-possible-pregnancy-news-coming-on-her-birthday-next-sunday-makes-surprise-appearance-at-toy-story-5-oscar-event
@@ -855,19 +864,3 @@ Stories: 102
 - summary: Taylor Swift has sparked pregnancy rumors after being spotted at an NFL game, where she drank water and wore baggy clothes. This appearance has led fans and media to speculate about her possible pregnancy status.
 - sources:
   - [unverified] TMZ — https://www.tmz.com/2026/12/04/taylor-swift-pregnancy-speculation/
-
-## Taylor Swift Addresses Pregnancy Rumors
-
-- first seen: 2026-12-04 16:52 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has responded to rumors regarding her pregnancy, sharing her thoughts on the speculation. The response has generated discussions among fans and media.
-- sources:
-  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235098501/is-taylor-swift-pregnant/
-
-## Taylor Swift Pregnancy Speculation Grows Following Chiefs Game Observations
-
-- first seen: 2026-12-04 16:52 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: After recent observations made by fans during the Chiefs game, rumors about Taylor Swift's possible pregnancy have intensified. Various clues noted by attendees have fueled this speculation widely.
-- sources:
-  - [unverified] AOL.com — https://www.aol.com/articles/taylor-swift-pregnancy-rumors-overdrive-100026000.html
