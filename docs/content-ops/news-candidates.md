@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 98
+
+## Taylor Swift Stuns in Outfit at Surprise Post-Chiefs Game Appearance
+
+- first seen: 2026-12-07 00:16 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made a surprise appearance following the Chiefs game, showcasing an eye-catching outfit that garnered significant attention. Fans and media alike noted her stylish look during the event.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-outfit-turns-heads-at-surprise-appearance/
 
 ## Taylor Swift Makes Surprise Onstage Appearance in LBD Amid Rumors
 
@@ -832,20 +840,3 @@ Stories: 99
 - summary: Taylor Swift's recent manicure features a subtle detail that fans may overlook, as discussed in an ELLE article. The design is named ‘Daisy Bloom’ and highlights Swift's style.
 - sources:
   - [established] Elle — https://www.elle.com/beauty/makeup-skin-care/a74603005/taylor-swift-daisy-bloom-manicure/
-
-## Viewing details for Chiefs vs. Rams game and Taylor Swift information
-
-- first seen: 2026-12-04 00:01 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article provides information on how to watch the Chiefs vs. Rams game, along with insights related to Taylor Swift. This includes game timing and notable updates on Swift's involvement.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/03/entertainment/how-to-watch-chiefs-vs-rams-game-tonight-time-taylor-swift-intel/
-  - [established] USA Today — https://www.usatoday.com/story/sports/nfl/chiefs/2026/12/03/is-taylor-swift-attending-chiefs-rams-thursday-night-football-game/93053757007/
-
-## Taylor Swift Partners with Pure Talk on Facebook
-
-- first seen: 2026-12-04 00:01 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift announced her partnership with Pure Talk through a post on Facebook, sharing her thoughts candidly. The post highlights her collaboration with the brand under the hashtag #puretalkpartner.
-- sources:
-  - [unverified] Facebook — https://www.facebook.com/officialbenshapiro/videos/just-sayin-it-like-it-is-puretalkpartner/1616168393163043/
