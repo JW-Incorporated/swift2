@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 99
+
+## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
+
+- first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
+
+## Taylor Swift Discusses Insights from 'Toy Story 5' at Filmmaker Panel
+
+- first seen: 2026-12-07 01:11 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: In a recent filmmaker panel, Taylor Swift shared her insights and takeaways from her involvement in 'Toy Story 5'. The discussion highlighted her perspective on the film's themes and her experience in the project.
+- sources:
+  - [established] Variety — Taylor Swift tag — https://variety.com/2026/music/news/taylor-swift-panel-fyc-toy-story-song-1236967294/
 
 ## Taylor Swift Stuns in Outfit at Surprise Post-Chiefs Game Appearance
 
@@ -70,12 +86,13 @@ Stories: 98
 ## Taylor Swift Attends ‘Toy Story 5’ Screening in Unique Dress
 
 - first seen: 2026-12-06 22:02 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 6
 - summary: Taylor Swift made a surprise appearance at the screening of ‘Toy Story 5’ wearing a high-low little black dress. The event showcased her stylish choice and surprised attendees.
 - sources:
   - [unverified] Digg — https://digg.com/entertainment/jhx8qmw4
   - [unverified] ELLE — https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ2JKOTcyTVlYNEVtamxyNlVPMUtlUU9IWlVZTms3VWlYX1hTRFkwR2IxUXluU05odktUenRpalROZUVqeDEwYTV4SWhRYkF4ZGxfb1RzVG12UTFqaEJBZHoyN093OFhYbTJCdHczeDFSUU9JVWVLdGsyanlDVlVnZFJkdlZxV2NpRm9RXy1tZDNiYTBYak5MTFp5Tlc2QW10VHVfblI5dkkzRmVoeElYeVhPemNtcUk?oc=5
   - [unverified] Extra — https://extratv.com/2026/12/06/taylor-swift-makes-surprise-toy-story/
+  - [unverified] Gold Derby — https://www.goldderby.com/film/2026/taylor-swift-jessie-toy-story-5-song-i-knew-it-i-knew-you/
   - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74624477/taylor-swift-surprise-appearance-toy-story-5-screening-ruffled-black-alaia-dress-photos/
   - [established] NBC News — https://www.nbcnews.com/video/shorts/the-moment-that-inspired-taylor-swift-s-toy-story-5-song-274745413716
   - [unverified] Us Weekly — https://www.usmagazine.com/stylish/news/taylor-swift-rocks-little-black-dress-at-toy-story-5-talk/
@@ -832,11 +849,3 @@ Stories: 98
   - [unverified] USA Today — https://www.aol.com/articles/taylor-swift-chiefs-game-status-230040000.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-front-row-seat-023323793.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-vs-rams-000001138.html
-
-## Taylor Swift Shows Off ‘Daisy Bloom’ Manicure Detail
-
-- first seen: 2026-12-04 01:02 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift's recent manicure features a subtle detail that fans may overlook, as discussed in an ELLE article. The design is named ‘Daisy Bloom’ and highlights Swift's style.
-- sources:
-  - [established] Elle — https://www.elle.com/beauty/makeup-skin-care/a74603005/taylor-swift-daisy-bloom-manicure/
