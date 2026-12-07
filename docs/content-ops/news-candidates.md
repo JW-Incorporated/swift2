@@ -73,7 +73,7 @@ Stories: 97
 - verification_status: rumor | source_count: 1
 - summary: In a recent interview, Taylor Swift expressed her admiration for Sabrina Carpenter and shared insights into their collaborative efforts. The conversation highlights their creative synergy and professional relationship in the music industry.
 - sources:
-  - [unverified] Power 106 — https://www.power106.com/2026/12/06/taylor-swift-praises-sabrina-carpenter-and-opens-up-about-their-creative-partnership/
+  - [unverified] Vermilion County First — https://vermilioncountyfirst.com/2026/12/07/taylor-swift-praises-sabrina-carpenter-and-opens-up-about-their-creative-partnership/
 
 ## Taylor Swift makes a surprise appearance in a fitted dress
 
