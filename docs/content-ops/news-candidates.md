@@ -27,6 +27,22 @@ so far".
 
 Stories: 102
 
+## Diane Warren Discusses Taylor Swift's Past Secret
+
+- first seen: 2026-12-07 16:26 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Diane Warren reflects on a decade-old secret involving Taylor Swift in a recent Yahoo article.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/diane-warren-revisits-taylor-swift-151541390.html
+
+## Golden Globes Producer Discusses Attendance of Swift and Cruise
+
+- first seen: 2026-12-07 16:26 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The producer of the Golden Globes has addressed whether Taylor Swift and Tom Cruise will be attending the event. Their potential presence at the awards ceremony remains uncertain.
+- sources:
+  - [established] Variety — https://variety.com/2026/tv/news/golden-globes-taylor-swift-tom-cruise-attend-nominee-names-1236967643/
+
 ## 2027 Golden Globes Nominees Include Taylor Swift and Zendaya
 
 - first seen: 2026-12-07 15:27 UTC | category: business | importance: 6
@@ -243,13 +259,17 @@ Stories: 102
 ## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
 
 - first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 7
+- verification_status: corroborated | source_count: 11
 - summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74629501/taylor-swift-toy-story-black-dress-videos/
+  - [unverified] Page Six — https://pagesix.com/2026/12/07/hollywood/the-suspicious-clues-that-suggest-taylor-swift-is-guaranteed-to-win-a-golden-globe/
+  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-golden-globe-nomination-toy-story-5-song-1235670830/
   - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/06/taylor-swift-possible-pregnancy-news-coming-on-her-birthday-next-sunday-makes-surprise-appearance-at-toy-story-5-oscar-event
   - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/film-tv-music-news/taylor-swift-golden-globes-nomination-toy-story-5-1236770616/
+  - [unverified] Town & Country Magazine — https://www.townandcountrymag.com/leisure/arts-and-culture/a74630129/taylor-swift-velvet-alaia-dress-toy-story-5/
+  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/07/will-taylor-swifts-sixth-golden-globe-nomination-be-the-charm/93127125007/
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/awards/taylor-swift-golden-globe-nomination-toy-story-5-i-knew-it-i-knew-you-1236966559/
   - [unverified] X — https://x.com/MarioNawfal/status/2129760304821350830/video/1
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/movies/articles/toy-story-5-moment-made-084041655.html
@@ -851,19 +871,3 @@ Stories: 102
 - summary: After recent observations made by fans during the Chiefs game, rumors about Taylor Swift's possible pregnancy have intensified. Various clues noted by attendees have fueled this speculation widely.
 - sources:
   - [unverified] AOL.com — https://www.aol.com/articles/taylor-swift-pregnancy-rumors-overdrive-100026000.html
-
-## Speculation Surrounds Taylor Swift's Potential Pregnancy
-
-- first seen: 2026-12-04 15:56 UTC | category: relationship | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: Recent discussions around Taylor Swift have ignited intense speculation about a possible pregnancy, showcasing the pressures and challenges of public life. The article examines the implications of fame on such personal matters.
-- sources:
-  - [unverified] Yahoo News UK — https://uk.news.yahoo.com/taylor-swift-frenzied-pregnancy-speculation-080000075.html
-
-## Rumors of Taylor Swift's Pregnancy Arise from Game Appearance
-
-- first seen: 2026-12-04 15:56 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift sparked pregnancy rumors after being spotted at the Chiefs-Rams game, where fans noted a potential clue. The speculation has gained attention, particularly among suburban moms watching the event.
-- sources:
-  - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-pregnancy-rumors-suburban-moms-spot-major-clue-chiefs-rams-game
