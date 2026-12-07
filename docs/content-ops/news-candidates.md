@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 102
+
+## 2027 Golden Globes Nominees Include Taylor Swift and Zendaya
+
+- first seen: 2026-12-07 15:27 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: The 2027 Golden Globes nominees feature Taylor Swift, Michelle Pfeiffer, Olivia Wilde, and Zendaya, alongside notable films like Christopher Nolan's 'The Odyssey'. Zendaya received a double nomination this year, highlighting significant career milestones for the nominees.
+- sources:
+  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/golden-globes-2027-nominations-1239483308/
+
+## Taylor Swift Nominated for 2027 Golden Globe Award
+
+- first seen: 2026-12-07 15:27 UTC | category: business | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift has received a nomination for the 2027 Golden Globe Awards alongside Zendaya and Robert Pattinson, with 'The Odyssey' leading the nominations. This recognition highlights her accomplishments in the entertainment industry.
+- sources:
+  - [established] People — https://people.com/2027-golden-globe-nominations-full-list-12325731
 
 ## Golden Globes Nomination Announced for January 10 Ceremony
 
@@ -51,15 +67,6 @@ Stories: 100
 - sources:
   - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/features/taylor-swift-julia-roberts-interview-wedding-b3097981.html
 
-## Taylor Swift Receives Golden Globe Nomination, Her Fifth Attempt
-
-- first seen: 2026-12-07 13:36 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift has been nominated for a Golden Globe, marking her fifth nomination in this awards category. The announcement highlights her ongoing recognition in the music and film industry.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/awards/taylor-swift-nominated-toy-story-5-golden-globe-2027-1236396157/
-  - [unverified] KATU — https://katu.com/news/entertainment/the-2027-golden-globe-nominations-the-odyssey-widows-bay-taylor-swift-and-more?teaserSource=databricks
-
 ## Taylor Swift Featured in British Vogue for Fashion Insight
 
 - first seen: 2026-12-07 13:36 UTC | category: fashion | importance: 6
@@ -75,6 +82,19 @@ Stories: 100
 - summary: Dakota Johnson and Machine Gun Kelly were seen attending a Chiefs game alongside Taylor Swift. The sighting comes after Machine Gun Kelly's split from Megan Fox.
 - sources:
   - [unverified] Indie Boulevard Magazine — https://indieboulevard.com/2026/12/07/dakota-johnson-and-machine-gun-kelly-join-taylor-swift-at-chiefs-game-after-megan-fox-split/
+
+## Taylor Swift Receives Golden Globe Nomination, Her Fifth Attempt
+
+- first seen: 2026-12-07 13:36 UTC | category: music | importance: 7
+- verification_status: corroborated | source_count: 4
+- summary: Taylor Swift has been nominated for a Golden Globe, marking her fifth nomination in this awards category. The announcement highlights her ongoing recognition in the music and film industry.
+- sources:
+  - [unverified] AOL.com — https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdTZMTHg2Y3RXVTA1dVNZU0VlNGJXTUgtNmdHaHFlQnpqdXNyaVNHZktoWGc0RFpxRHhpVV9JNUExLWwyMGNRYzdvVmN1U2hPdm8xMUdyaDNyeGJ0QWFVNGR6alQzQ3NnYjdmZFhSZjZpMUg5VXlhTjN5NWljQnAwSDVtTUZPRS1sUmRR?oc=5
+  - [established] Billboard — https://www.billboard.com/music/awards/taylor-swift-nominated-toy-story-5-golden-globe-2027-1236396157/
+  - [unverified] Consequence of Sound — https://consequence.net/2026/12/damon-albarn-taylor-swift-golden-globe-2027-nominations/
+  - [unverified] extratv.com — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVEpHMG45dHljaTA4ZjZBV0w0WnhPNHBLVlg2enZUTEtlQkU5dnVuUTR6NGNyRlkwaDVrMUJBTUlKUFN4cm9QX0UtX0E0QVU0UUNmc2QxVXNsWnFlcnB0RlpHVGllLWx4UGJKTTdqakJKb1hSNlV3TVRvZm50eTlCdGFUV1lyUXMwVXF6dTRvVkJpQk9mR0pfOXdyWEZRNUlXVHpzNkE1dElRTEE?oc=5
+  - [unverified] KATU — https://katu.com/news/entertainment/the-2027-golden-globe-nominations-the-odyssey-widows-bay-taylor-swift-and-more?teaserSource=databricks
+  - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2529476/damon-albarn-taylor-swift-colin-meloy-among-2027-golden-globe-nominees/news/
 
 ## Taylor Swift Reappears Amid Pregnancy Rumors
 
