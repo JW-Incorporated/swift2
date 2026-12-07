@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 97
+
+## Taylor Swift Spotted at Rams Game, Not Pregnant Celebrity in Question
+
+- first seen: 2026-12-07 05:11 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift attended a Rams game, but she was not the pregnant celebrity fans anticipated. Speculation arose regarding sightings at the event.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-wasn-t-pregnant-021254725.html
 
 ## Star Criticizes Taylor Swift in Recent Statement
 
@@ -811,19 +819,3 @@ Stories: 98
 - summary: The Hollywood Reporter cover story reveals five key insights about Taylor Swift, detailing various aspects of her life and career. The insights may provide fans with a deeper understanding of her artistic journey and personal experiences.
 - sources:
   - [unverified] Deseret News — https://www.deseret.com/entertainment/2026/12/03/5-things-we-learned-about-taylor-swift-from-the-hollywood-reporter-cover-story/
-
-## Travis Kelce Shows Off New Buzzed Hairstyle Before Taylor Swift's Birthday
-
-- first seen: 2026-12-04 04:51 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce has unveiled a fresh buzzed haircut just days ahead of Taylor Swift's 37th birthday. The new look has garnered attention from fans and media alike.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/travis-kelce-debuts-hair-transformation-haircut-12326065
-
-## Taylor Swift explains decision to withhold wedding dress photos
-
-- first seen: 2026-12-04 04:51 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: In a recent statement, Taylor Swift discussed her choice not to share images of her wedding dress, providing insight into her personal preferences regarding privacy.
-- sources:
-  - [established] BBC News — https://www.bbc.com/news/articles/c69vwx1rdx18o
