@@ -43,5 +43,16 @@
       "bodyHash": "sha256:760e152372a4af31f9396f0462dfdfc4f8887d5ff931a5eaa77f1d97f9d2c5a0",
       "sig": "44249c0ee7610054c6cc8f80b7c732609e2f728c20f55247b2c3624b80d2602d"
     }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-07T11:06:51.733Z",
+    "pr": 7518,
+    "message": "social-tree-approve run 47806664641",
+    "contentHash": "sha256:770b45d36472d137c2831a717be21727470116f0f3a70da07348c026fedcaa80",
+    "mediaDigest": "sha256:e42bd6df181b131d8c9db659c006ea4360857ce1db2fba827c2b3c1ea7fa6ee2",
+    "sig": "hmac-sha256:14068d7be2f10987706e827a63607db227398c135f4506a806a4c5a9a5d464c5"
   }
 }
