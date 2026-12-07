@@ -5,6 +5,7 @@ import {
   decideOutcome,
   dedupeWeeklyLimitIssues,
   failureHint,
+  missingExecutionFileCause,
   planLimitInfo,
   resultDetail,
   weeklyLimitInfo,
@@ -56,6 +57,56 @@ describe('decideOutcome', () => {
     expect(decideOutcome(null, { stepOutcome: 'failure' }).pass).toBe(false);
     expect(decideOutcome('not json', { stepOutcome: 'failure' }).pass).toBe(false);
     expect(decideOutcome('[{"type":"system"}]', { stepOutcome: 'failure' }).pass).toBe(false);
+  });
+
+  // Issue #7514: routine-austin-build died two seconds in because
+  // claude-code-action refuses a bot-started run without `allowed_bots`, and
+  // this script reported only "no execution file" — the cause was in the step
+  // log and nowhere a failure report would look.
+  describe('missing execution file names a cause (#7514)', () => {
+    it('names the bot-actor refusal when the run was started by a bot', () => {
+      const r = decideOutcome(null, {
+        stepOutcome: 'failure',
+        env: { GITHUB_TRIGGERING_ACTOR: 'github-actions', ROUTINE_NAME: 'Austin — build runs' },
+      });
+      expect(r.pass).toBe(false);
+      expect(r.message).toContain('no execution file');
+      expect(r.summary).toContain('allowed_bots');
+      expect(r.summary).toContain('github-actions');
+      expect(r.summary).toContain('Run Austin — build runs');
+    });
+
+    it('offers the startup-failure shapes when a human started the run', () => {
+      const r = decideOutcome(null, { stepOutcome: 'failure', env: { GITHUB_ACTOR: 'joey' } });
+      expect(r.pass).toBe(false);
+      expect(r.summary).toContain('before its first API call');
+      expect(r.summary).not.toContain('allowed_bots');
+    });
+
+    it('carries the cause as a single line, with no raw log text', () => {
+      for (const env of [{ GITHUB_ACTOR: 'claude' }, { GITHUB_ACTOR: 'joey' }, {}]) {
+        const { summary } = decideOutcome(null, { stepOutcome: 'failure', env });
+        expect(summary).toBeTruthy();
+        expect(summary).not.toContain('\n');
+      }
+    });
+
+    it('treats a [bot]-suffixed actor and the claude app as bot actors', () => {
+      for (const actor of ['github-actions[bot]', 'claude[bot]', 'claude']) {
+        expect(missingExecutionFileCause({ GITHUB_ACTOR: actor })).toContain('allowed_bots');
+      }
+      for (const actor of ['joey', 'robot-rights', '']) {
+        expect(missingExecutionFileCause({ GITHUB_ACTOR: actor })).not.toContain('allowed_bots');
+      }
+    });
+
+    it('prefers the triggering actor over the workflow actor', () => {
+      const cause = missingExecutionFileCause({
+        GITHUB_TRIGGERING_ACTOR: 'joey',
+        GITHUB_ACTOR: 'github-actions',
+      });
+      expect(cause).not.toContain('allowed_bots');
+    });
   });
 
   it('passes silently when the action itself succeeded', () => {
@@ -379,5 +430,18 @@ describe('routine-template.yml', () => {
     expect(yml).toContain("claude_code_oauth_token: ${{ steps.guard.outputs.token == 'backup' && secrets.CLAUDE_CODE_OAUTH_TOKEN_BACKUP || env.ROUTINE_CLAUDE_TOKEN }}");
     expect(yml).not.toContain('ROUTINE_CLAUDE_BACKUP_TOKEN');
     expect(yml).toContain("HAS_BACKUP: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_BACKUP != '' }}");
+  });
+});
+
+// Issue #7514: the routine is started by routine-marjorie-brief's
+// start-build-desk job on that job's GITHUB_TOKEN, so the dispatch actor is
+// github-actions[bot] and claude-code-action refuses the run without this.
+describe('routine-austin-build.yml', () => {
+  const yml = readFileSync(
+    path.resolve(__dirname, '../../.github/workflows/routine-austin-build.yml'),
+    'utf8',
+  );
+  it('allows the github-actions bot actor that start-build-desk dispatches as', () => {
+    expect(yml).toMatch(/^\s+allowed_bots: github-actions\s*$/m);
   });
 });

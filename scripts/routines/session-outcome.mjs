@@ -28,7 +28,7 @@
 // `claude-weekly-limit` issue; a session cap is over in hours and a spend cap
 // clears when the org's window rolls or an admin raises it, so both pass with a
 // warning and the next scheduled run picks the work up.
-import { readFile } from 'node:fs/promises';
+import { appendFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -148,11 +148,42 @@ export function failureHint(result, options) {
   return null;
 }
 
+const BOT_ACTOR = /(?:\[bot\]$|^github-actions$|^claude$)/;
+
+/**
+ * Pure: the step env -> a one-line cause for a MISSING execution file, the
+ * shape where the action died in its own preflight and the session never
+ * started. Nothing is read from the step log, so nothing unredacted can leak.
+ *
+ * Issue #7514: routine-austin-build was dispatched by `github-actions[bot]`
+ * (routine-marjorie-brief's start-build-desk job) and claude-code-action
+ * refused it — "Workflow initiated by non-human actor" — unless the caller
+ * sets `allowed_bots`. The run died two seconds in and this script said only
+ * "no execution file", so the cause lived in the step log and nowhere a
+ * failure report would find it. The bot-actor shape is now named outright;
+ * every other shape gets the list of what produces it and where to look.
+ */
+export function missingExecutionFileCause(env = process.env) {
+  const actor = String(env.GITHUB_TRIGGERING_ACTOR || env.GITHUB_ACTOR || '').trim();
+  const routine = String(env.ROUTINE_NAME || '').trim();
+  const step = routine ? `the "Run ${routine}" step log` : "the Claude step's log";
+  if (actor && BOT_ACTOR.test(actor)) {
+    return `the Claude step wrote no session log and this run was started by the bot actor "${actor}" — claude-code-action refuses a bot-started run unless the calling workflow sets \`allowed_bots\` (routine-template.yml input); confirm in ${step}`;
+  }
+  return `the Claude step wrote no session log, so it failed before its first API call — auth (CLAUDE_CODE_OAUTH_TOKEN), a rejected CLI argument, a refused actor, or an upstream outage; the action's own error line is in ${step}`;
+}
+
 /** Pure: execution-log JSON text (or null) -> { pass, message }. */
-export function decideOutcome(rawLog, { maxTurns, now, stepOutcome } = {}) {
+export function decideOutcome(rawLog, { env = process.env, maxTurns, now, stepOutcome } = {}) {
   if (stepOutcome === 'success') return { pass: true, message: null };
-  if (rawLog == null)
-    return { pass: false, message: 'no execution file — treating the routine step as failed' };
+  if (rawLog == null) {
+    const cause = missingExecutionFileCause(env);
+    return {
+      pass: false,
+      message: `no execution file — treating the routine step as failed · cause: ${cause}`,
+      summary: cause,
+    };
+  }
   let log;
   try {
     log = JSON.parse(rawLog);
@@ -306,6 +337,17 @@ async function syncWeeklyLimitIssue(limit, tokenSource) {
   }
 }
 
+/** Best-effort: a one-line cause into the job summary. Never fails the step. */
+async function writeStepSummary(cause) {
+  const file = process.env.GITHUB_STEP_SUMMARY;
+  if (!file) return;
+  try {
+    await appendFile(file, `**Routine step failed** — ${cause}\n`, 'utf8');
+  } catch {
+    console.log('::warning::could not write the failure cause to the job summary');
+  }
+}
+
 async function main() {
   const stepOutcome = process.env.STEP_OUTCOME;
   const file = process.env.EXECUTION_FILE;
@@ -317,10 +359,12 @@ async function main() {
       raw = null;
     }
   }
-  const { pass, message, weeklyLimit } = decideOutcome(raw, {
+  const { pass, message, summary, weeklyLimit } = decideOutcome(raw, {
     maxTurns: process.env.MAX_TURNS,
     stepOutcome,
   });
+  // The job summary is where a failure report looks; the step log is not.
+  if (summary) await writeStepSummary(summary);
   if (pass) {
     if (weeklyLimit) {
       try {
