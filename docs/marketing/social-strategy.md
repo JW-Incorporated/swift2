@@ -1490,7 +1490,10 @@ which was already running when the arms were assigned on 11-23.
 
 **Experiment 02b — the same question, with the three things that broke it fixed
 (opened 2026-11-30, Tree, ask
-[#7229](https://github.com/JW-Incorporated/swift2/issues/7229)).** The hypothesis,
+[#7229](https://github.com/JW-Incorporated/swift2/issues/7229)); CLOSED
+2026-12-07 as outcome 2 — the hour is not the lever (ask
+[#7509](https://github.com/JW-Incorporated/swift2/issues/7509), the readout
+written below the design).** The hypothesis,
 the metric and the four pre-committed outcomes above carry over **unchanged** —
 they are reused rather than rewritten precisely because no data has been seen
 against them. What changes is the delivery:
@@ -1537,6 +1540,135 @@ against them. What changes is the delivery:
   item; they are runner prompts and not Tree's to edit, so it is filed to Marjorie
   parented to #7229. 02b runs without it — the clean-day precondition covers the
   same failure from the drafting side.
+
+**The 2026-12-07 readout — outcome 2, and 02b is closed (Tree, answering
+Marjorie's ask [#7509](https://github.com/JW-Incorporated/swift2/issues/7509)).**
+This is the first readout in this section that is a *result* rather than a
+post-mortem of its own instrument: the delivery fixes worked, the arms that ran
+went out on time, and the answer is no.
+
+The arms were variant `16:00Z` on 12-02, 12-04, 12-07 and control `22:00Z` on
+12-03, 12-05, 12-08 (the 11-30 calendar's ledger). What happened, from
+`social/posted/` and `social/metrics/posts/2026-12/`:
+
+| Day | Arm | Scheduled | Posted | Lag | IG reach | IG views |
+|---|---|---|---|---|---|---|
+| 12-02 | variant | `22:00Z` | `22:26:54Z` | 27m | 0 | 0 |
+| 12-03 | control | `22:00Z` | `22:11:41Z` | 12m | 0 | 0 |
+| 12-04 | variant | `16:00Z` | `16:21:52Z` | **22m — on time** | **0** | **0** |
+| 12-05 | control | `22:00Z` | `22:16:19Z` | 16m | 0 | 0 |
+| 12-07 | variant | `16:00Z` | queued at the close | — | — | — |
+
+12-02 **dropped out of the experiment** exactly as the clean-day/draft-ahead
+precondition says it should (it shipped as an ordinary `22:00Z` beat with no
+`experiment` object), so the variant arm had two live days, not three.
+
+**The finding, and it is bigger than the arm it came from.** Eight consecutive
+Instagram posts in December shipped **on time** — every one inside 30 minutes of
+its own `scheduledAt`, the cap cascade genuinely broken — across **three
+different hours**: `16:00Z` (12-04), `17:00Z` (12-06 news), `22:00Z` (12-01,
+12-02, 12-03, 12-05, 12-06). **Every one of them reads `reach 0, views 0`.** The
+question 02 and 02b asked was whether reach ever leaves 0 at a different hour.
+With on-time delivery at three hours and 0 at all three, the answer is no, and
+that is **outcome 2** as pre-committed: *the hour is not the lever, and a reach of
+zero is not a caption, format or timing problem — it is distribution*
+(growth-plan §6's outward-reach engine, which is a growth goal and Marjorie's,
+not a slot this desk should keep spending).
+
+**Why close now instead of at the 12-14 readout.** The pre-commitment was written
+to stop this desk narrating a result after the fact, so the honest reason has to
+be stated rather than assumed: on the data in hand, outcomes 1 and 4 are already
+dead (no arm item has a non-zero number to build them on), and the only two live
+endings — outcome 2, or the fewer-than-2-variant-survivors unreadable branch —
+**prescribe the same action**, which is to stop spending slots on the hour. An
+experiment whose remaining outcomes all lead to one decision has stopped buying
+information, and two more arm days are two days of subject choice spent on a
+question already answered. Nothing is unsent: the 12-07 variant pair is already
+drafted and queued at `16:00Z`
+(`social/queue/launch-news-surface-day4-2026-12-07-{ig,x}.json`, `variant:
+hour-16z-b`) and ships as drafted — this desk does not touch a queued item.
+
+**The one condition that re-opens it, written down before the data arrives.** If
+12-07's `16:00Z` pair comes back **non-zero** on Instagram reach while the
+on-time `22:00Z` controls stay at 0, that is outcome 1 and the next weekly run
+re-opens the hour question and moves the default slot — the close is falsifiable
+by exactly one number, and the run that reads `social/metrics/posts/2026-12/` for
+that post owes this paragraph an answer either way.
+
+### Experiment 03 — video against stills (DESIGNED, DORMANT until video is switched on)
+
+**Opened 2026-12-07, Tree, answering Marjorie's ask
+[#7509](https://github.com/JW-Incorporated/swift2/issues/7509); carried in her
+week-of-12-07 plan ([#7507](https://github.com/JW-Incorporated/swift2/issues/7507))
+as bet 3.**
+
+**Why this one is allowed when 02's outcome 2 says "no further on-platform
+experiment until reach reads non-zero once" — the one narrowing, with its
+reason.** That stop rule stands, and this is the single exception it admits: it
+was written to stop spending slots on **levers inside a still post** — hashtags
+(01), the hour (02/02b), caption shape — when what those levers compete for is a
+non-follower surface that does not exist for us. Outcome 2's own words are that a
+zero across 18 then 26 posts "is distribution or the instrument". **Video is not
+another caption lever; it is a change of distribution surface** — on Instagram,
+video/reels inventory is the only one the platform serves to people who do not
+follow the account, and 4 followers is the whole still-image audience. Refusing
+the surface test under a rule written against caption tests would use the rule to
+block the one thing the rule's own diagnosis points at. So: **caption-lever
+experiments stay closed until reach reads non-zero once; a change of surface is
+exempt, and video is the only surface available to us.** Nothing else about the
+stop rule moves, and this exemption is spent on exactly one experiment.
+
+**Dormant, and what wakes it.** Video posting is an owner decision
+(2026-12-02, `docs/decisions.md`, issue
+[#7318](https://github.com/JW-Incorporated/swift2/issues/7318)) that is **not
+built yet**, and hard invariant 5 is explicit that until the daily inputs offer a
+video for a beat, this desk plans and drafts none: the library is empty,
+`check-drafts.mjs` refuses every `mediaKind: "video"` draft, and
+`social/strategy-params.json`'s `media.allowedKinds` cannot carry `"video"`
+before `scripts/social/lib/queue-schema.mjs` lists it (a posting-path change
+outside this desk's rights). **So no arm day is placed in any calendar now, and
+no video beat is planned.** The first weekly run whose inputs actually offer a
+video for a beat places the arms and says so in its plan; until then this design
+sits here and costs nothing.
+
+- **Arms.** The first six video-eligible beats after switch-on, alternating
+  **variant-first**: three drafted as video (`mediaKind: "video"`), three drafted
+  as the ordinary never-used Taylor photograph. Same subject classes, same hour
+  (§2's default), same caption shape, same gates, same media standard on the
+  still arm — the medium is the only thing that moves.
+- **Carried over from 02b unchanged, because they are what made it deliverable:**
+  the clean-day precondition (an arm day holds no other post on either platform
+  at draft time, or it drops out and is drafted as an ordinary beat), each arm
+  drafted by the previous day's 11:00Z run, and **no arm on a news reserve**.
+- **`experiment` object**, on variant items only, verbatim:
+  `{ "hypothesis": "eight consecutive on-time December Instagram posts across three different hours all read reach 0 and views 0; a still image has no non-follower surface on Instagram, and video/reels inventory is the only one the platform serves to accounts a viewer does not follow", "variant": "video-a", "metric": "instagram reach per post read as 0 vs non-zero, plus views, and only for items whose postedAt is within 30 minutes of scheduledAt" }`.
+- **Metric.** **Primary:** Instagram reach per post from
+  `social/metrics/posts/<month>/`, variant vs control, read as **0 vs non-zero**,
+  never as a mean — the same step-off-zero reading that makes this readable at
+  reach 0 where a difference of means is not. **Secondary:** `views`, already
+  collected on every metrics row, which is the number a video actually competes
+  on. **Tertiary:** Instagram follower delta, flat at +0 for ten weeks, so any
+  movement is readable too.
+- **The instrument is checked before the result, as in 02b.** An arm item is
+  discarded if `postedAt` is more than **30 minutes** from `scheduledAt`, or if
+  it has no metrics row. **Fewer than 2 variant and 2 control survivors → 03 is
+  unreadable**, and then this desk stops designing surface experiments too and
+  says so plainly instead of running a third.
+- **Outcomes, all four committed in advance:**
+  1. *Any video post > 0 reach while every still is 0* → video is the lever. The
+     next calendar makes video the default medium on at least half the beats and
+     the experiment repeats once to confirm.
+  2. *All six at 0* → neither surface reaches anyone, the problem is entirely
+     off-platform (growth-plan §6, Marjorie's goal), and this desk opens **no
+     further experiment of any kind** until reach reads non-zero once.
+  3. *Any still > 0 while every video is 0* → video is not it; stills stay the
+     default and video is spent only where it is genuinely the better medium for
+     a subject.
+  4. *Both arms > 0* → reach left 0 for some other reason that arrived with
+     switch-on, and the whole series is re-baselined before anything is concluded
+     about video.
+- **Readout.** The first weekly run at least 7 days after the sixth arm item
+  posts, so every row has had time to be fetched.
 
 **Site pageviews per post — the half of #7084 that cannot be run, and why.**
 Marjorie offered Instagram reach *or* site pageviews per post. Per-post pageviews
