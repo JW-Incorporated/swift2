@@ -1,0 +1,59 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0687_edited_(32314194704).jpg",
+  "altText": [
+    "Taylor Swift on stage with a microphone raised in her fist, in a black sequined fringed romper, with blue light beams crossing behind her and a fan's phone held up in the foreground, at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-07T18:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:golden-globes-best-song-2026-12-07",
+  "photoId": "wikimedia-56883637",
+  "media": [
+    "/social/library/photos/wikimedia-56883637.jpg"
+  ],
+  "body": "the Golden Globes said Taylor's name today and i actually gasped out loud!!\n\n\"I Knew It, I Knew You\", the song she wrote with Jack Antonoff for Toy Story 5, is up for Best Original Song, Motion Picture, in a field of six.\n\nCritics Choice nominated it on Dec 4 too! the Globes air live Sunday, January 10 on CBS and Paramount+, and i'll be glued to it 🤠\n\n📷 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/?era=tloas&utm_source=instagram&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7521: the 84th Golden Globes nominations (announced Dec 7, 2026) list \"I Knew It, I Knew You\" (Taylor Swift and Jack Antonoff, Toy Story 5) as one of six Best Original Song - Motion Picture nominees; ceremony airs live Sunday Jan 10, 2027 on CBS and Paramount+. Sources read: Stereogum (Dec 7, 2026, full six-song category list, Jan 10 on CBS/Paramount+) and goldenglobes.com (official 2027 Best Original Song - Motion Picture listing, ceremony Jan 10, 2027). The earlier Critics Choice Best Song nod (Dec 4, 2026) is our own posted item from intake #7491. Extra news post (extraSlot news), no planned beat moved.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 5
+    },
+    "total": 21,
+    "rationale": "Leads with the gasp at hearing Taylor's name from the Globes, then the checkable facts: one of six Best Original Song nominees, a second Best Song nod after Critics Choice on Dec 4, ceremony live Jan 10 on CBS and Paramount+. The photo is Taylor triumphant on stage, on theme but generic.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-07T15:54:17.244Z",
+      "bodyHash": "sha256:67664306c5343c8a09043e58565b97a6793fcb13826dba36720c27dadb710744",
+      "sig": "b902ab96df7a9fe7ccff5b980b0c049c2b1bf72f8536a7b6294fafa030087dd3"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-07T15:55:11.660Z",
+    "pr": 7523,
+    "message": "social-tree-approve run 47859803556",
+    "contentHash": "sha256:d33eaed60aa3be5947d85aeeeb29770a244d3ba07539716f7becca4281321641",
+    "mediaDigest": "sha256:341e6142660e65426744185a5911bb2e271e3dbce6f5287369eced5f4aee678c",
+    "sig": "hmac-sha256:60a6508458cb25929854f46f87fcf2100ef6e55b7337bdc9783ff14d18be6a80"
+  }
+}
