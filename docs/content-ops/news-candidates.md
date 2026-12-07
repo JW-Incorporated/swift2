@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 95
+Stories: 97
+
+## Taylor Swift Wears Ruffled Alaia Dress at Q&A Event
+
+- first seen: 2026-12-07 08:06 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: At a recent Q&A event, Taylor Swift was seen in a striking Alaia high-low micro minidress featuring prominent ruffles. The outfit drew attention for its unique design and style.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-alaia-high-low-055604990.html
+
+## Rumors of Taylor Swift's Pregnancy Rise Following Recent Appearance
+
+- first seen: 2026-12-07 08:06 UTC | category: relationship | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: Rumors regarding Taylor Swift's possible pregnancy have intensified after her latest public appearance, prompting a backlash from fans who are urging for privacy and respect. Supporters express concern over the speculation surrounding her personal life.
+- sources:
+  - [unverified] The Economic Times — https://m.economictimes.com/magazines/panache/taylor-swift-pregnancy-rumours-intensify-after-latest-appearance-spark-fan-backlash-as-supporters-urge-people-to-stop-judging-her-body/articleshow/136517075.cms
 
 ## Taylor Swift's Surprise Appearance Fuels Pregnancy Speculation
 
