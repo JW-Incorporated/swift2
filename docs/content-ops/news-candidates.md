@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 97
+Stories: 98
+
+## Fans Anticipate Potential Pregnancy Announcement from Taylor Swift
+
+- first seen: 2026-12-07 09:45 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Fans of Taylor Swift are speculating about a possible pregnancy announcement based on recent hints. This has sparked discussions and excitement within the fan community.
+- sources:
+  - [unverified] Music-News.com — https://www.music-news.com/news/UK/192647/Taylor-Swift-fans-convinced-pregnancy-announcement-on-the-way
 
 ## Taylor Swift Discusses Creative Partnership with Sabrina Carpenter
 
