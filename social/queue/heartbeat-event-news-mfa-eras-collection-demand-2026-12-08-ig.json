@@ -1,0 +1,36 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0772_edited_(33159476355).jpg",
+  "altText": [
+    "Taylor Swift smiling on a dark stage with her microphone lowered, in a black sequined fringed romper, framed by fans' raised phones in the foreground at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-08T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:mfa-eras-collection-demand-2026-12-08",
+  "photoId": "wikimedia-56883644",
+  "media": [
+    "/social/library/photos/wikimedia-56883644.jpg"
+  ],
+  "body": "i love that we did this to a fine arts museum 🥹\n\nin just two weeks, 11,880 tickets to The Eras Collection at the MFA Boston are already reserved, and the museum has sold more than 4,076 new memberships. that's way ahead of early demand for the museum's recent Van Gogh and Winslow Homer shows (via the Boston Globe).\n\nand the rest of us haven't even had our turn yet! $40 tickets open to everyone on Dec. 13, her birthday, for a show that runs April 10 to Aug. 15.\n\nthis sequined romper from 2017, phones up all around her, is the crowd energy i'm expecting at those gallery doors in April.\n\n📷 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/?item=vault-tloas-the-mfa-boston-announces-taylor-swift-the-eras-collection-it&utm_source=instagram&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7547: in the two weeks since the MFA Boston announced \"Taylor Swift: The Eras Collection\" (opens April 10, runs to Aug. 15, 2027), the MFA sold more than 4,076 memberships and over 11,880 tickets are already reserved, far surpassing early demand for its recent Winslow Homer and Van Gogh (Roulin Family Portraits) shows; $40 public tickets go on sale Dec. 13, her birthday. Sources read: Boston Globe (Mark Shanahan, Dec 7, 2026, MFA-provided figures) and Boston 25 News via Yahoo (11,000 member-presale tickets, thousands of new members). MFA ticket page: public sale Dec 13. Extra news post (extraSlot news), no planned beat moved.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on fan delight at swamping a fine arts museum, then the dated numbers: 11,880 tickets reserved and 4,076+ new members in two weeks, ahead of Van Gogh and Homer, public sale Dec 13. The photo is a real credited stage costume, loosely on theme.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
