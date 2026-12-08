@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 91
+Stories: 89
 
 ## Taylor Swift Might Attend Bengals-Chiefs Game on Dec. 13
 
@@ -771,19 +771,3 @@ Stories: 91
 - sources:
   - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swift-s-pregnancy-rumors-take-a-new-turn-after-lip-reader-decodes-her-viral-interaction-at-travis-kelce-s-game-12422846
   - [unverified] Yahoo News Singapore — https://news.google.com/rss/articles/CBMihgFBVV95cUxNZHlmdy1TeFBNTlUtWU41MWxvX1M0dkdpNTc2czBXeG9rQ2sxMk9SeGVBN3RzTTR4dEZkbWR6Wk43dzNpU1JyOGtkSHFRNHk1Zk9SRkhzUldBLTJzek5idFo2RkRPcXhwd3lXQlY4ekVxOGttLTBRekM5dHQzM3Y1dm9YVWdCZw?oc=5
-
-## Taylor Swift Discusses Her Eating Disorder and Its Impact
-
-- first seen: 2026-12-05 07:47 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has shared her experiences with an eating disorder, and recent research indicates that her openness may have influenced others positively. This discussion sheds light on mental health awareness related to eating disorders.
-- sources:
-  - [unverified] PsyPost — https://www.psypost.org/taylor-swift-opened-up-about-her-eating-disorder-research-suggests-her-words-had-real-ripple-effects/
-
-## Report Clarifies Taylor Swift's Chiefs Sweater Look
-
-- first seen: 2026-12-05 07:47 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A report has emerged addressing the speculation surrounding Taylor Swift's choice of a baggy Chiefs sweater, which some interpreted as a sign of pregnancy. The article aims to clarify the rumors and provide insight into the outfit.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/truth-behind-taylor-swift-baggy-050324232.html
