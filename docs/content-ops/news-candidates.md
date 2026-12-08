@@ -27,6 +27,22 @@ so far".
 
 Stories: 99
 
+## Public Curiosity Surrounds Taylor Swift's Pregnancy Status
+
+- first seen: 2026-12-08 21:26 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: There is growing speculation regarding Taylor Swift's potential pregnancy, sparking extensive discussion online. However, some argue that this fascination may be unwarranted.
+- sources:
+  - [unverified] azcentral.com and The Arizona Republic — http://www.azcentral.com/story/entertainment/music/2026/12/08/taylor-swift-pregnant/93072429007/
+
+## Taylor Swift's Impressive 2026 Earnings Reported
+
+- first seen: 2026-12-08 21:26 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: E! News highlights Taylor Swift's significant earnings projected for 2026, showcasing her acumen in the industry.
+- sources:
+  - [unverified] E! News — https://www.eonline.com/news/1438695/taylor-swift-earned-s202-million-in-2026-net-worth-is-s2-billion
+
 ## Taylor Swift Expresses Surprise Over Golden Globe Nomination
 
 - first seen: 2026-12-08 19:31 UTC | category: music | importance: 6
@@ -837,20 +853,3 @@ Stories: 99
 - summary: A proposed NYC tax could affect numerous high-profile individuals, including Taylor Swift and Donald Trump, among many others. This tax could have widespread implications for the city's wealthy residents.
 - sources:
   - [unverified] NewsNation — https://www.newsnationnow.com/us-news/northeast/nyc-home-tax-impact-trump-swift/
-
-## Taylor Swift Praises Sabrina Carpenter as a Collaborator
-
-- first seen: 2026-12-05 20:41 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift expresses admiration for Sabrina Carpenter, calling her a 'spark' and highlighting their collaborative efforts. The comments were made during an interview featured in Billboard.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-sabrina-carpenter-julia-roberts-interview-1236396260/
-
-## Rumors of Taylor Swift's pregnancy arise after Chiefs game appearance
-
-- first seen: 2026-12-05 20:41 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift's recent appearance at a Chiefs game has sparked fresh rumors regarding her potential pregnancy. The speculation has caught the attention of fans and media alike.
-- sources:
-  - [established] CNN — https://www.cnn.com/2026/12/05/entertainment/taylor-swift-pregnant
-  - [unverified] SILive.com — https://www.silive.com/entertainment/2026/12/is-taylor-swift-pregnant-chiefs-game-appearance-sparks-fresh-rumors.html
