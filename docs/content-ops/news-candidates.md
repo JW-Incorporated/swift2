@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 96
+Stories: 95
+
+## Discussion on Potential Downsides of Kelce and Swift's Marriage
+
+- first seen: 2026-12-08 17:31 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A Yahoo Sports host discusses the potential downsides of Travis Kelce's marriage to Taylor Swift, indicating there may be challenges involved. The conversation explores various aspects of their relationship.
+- sources:
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-marriage-taylor-swift-151221526.html
 
 ## Taylor Swift Addresses Deepfakes and AI Concerns
 
@@ -811,20 +819,3 @@ Stories: 96
 - summary: A journalist has raised concerns about Taylor Swift's relationship with her fans, suggesting that years of harassment could pose significant challenges for her. The article highlights the potential negative impact of such fan behavior on her career.
 - sources:
   - [unverified] Complex — https://www.complex.com/music/a/bernadette-giacomazzo/taylor-swift-downfall-swifties-buzzfeed
-
-## Taylor Swift Discusses Collaborator Traits in Recent Interview
-
-- first seen: 2026-12-05 17:25 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: In a Q&A with Julia Roberts for The Hollywood Reporter, Taylor Swift shared her preference for music collaborators who view creation as a liberating experience, highlighting her connection with artists like Sabrina Carpenter.
-- sources:
-  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/music-features/taylor-swift-julia-roberts-interview-thr-sabrina-carpenter-1236769994/
-
-## Taylor Swift Seen Engaging with Friend at Chiefs Game
-
-- first seen: 2026-12-05 17:25 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift was caught on camera having a conversation with a friend during a Kansas City Chiefs game. The moment has drawn attention from fans and the media.
-- sources:
-  - [unverified] HELLO! — https://www.hellomagazine.com/us/939252/taylor-swifts-loaded-exchange-with-friend-caught-on-camera/
-  - [unverified] Newser — https://www.newser.com/story/401145/speculation-swirls-over-taylor-swifts-appearance-at-chiefs-game.html
