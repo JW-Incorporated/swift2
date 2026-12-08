@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-08",
+  "followers": {
+    "x": 1,
+    "instagram": 4,
+    "facebook": 11
+  },
+  "postsToday": 0,
+  "postsLast24h": {
+    "total": 4,
+    "x": 2,
+    "instagram": 2,
+    "facebook": 0
+  },
+  "seriesGaps": [
+    "2026-07-30",
+    "2026-07-31",
+    "2026-10-05",
+    "2026-12-01",
+    "2026-12-07"
+  ]
+}

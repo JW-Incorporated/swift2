@@ -10669,9 +10669,9 @@ export default {
             reportedOn: '2026-06-10',
             status: 'partially_confirmed',
             url: 'https://www.billboard.com/music/awards/taylor-swift-jack-antonoff-toy-story-5-song-grammy-oscar-1236268865/',
-            note: 'A prediction, not a nomination; the 45d-quiet rule waits on the Academy (shortlist Dec. 15, 2026; nominations Jan. 21, 2027). 2026-11-20: PARTIAL, the Grammy half landed (Song of the Year and Visual Media noms, Nov. 16, ABC News). Re-checked 2026-12-06: Oscar half pending; Variety (Burlingame, Dec. 5) calls it a contender, and it got a Critics Choice Best Song nod Dec. 4.',
+            note: 'A prediction, not a nomination; resolves at the Academy shortlist (Dec. 15, 2026) and nominations (Jan. 21, 2027). PARTIAL since 2026-11-20: the Grammy half landed (Song of the Year and Visual Media, Nov. 16, ABC News). Re-checked 2026-12-08: Oscar half pending; precursor nods from Critics Choice (Dec. 4) and the Golden Globes (Dec. 7, Billboard).',
             sourceTier: 'established',
-            lastCheckedOn: '2026-12-06',
+            lastCheckedOn: '2026-12-08',
           },
           {
             // Rumor Desk 2026-07-22 (news digest, The Tennessean via Yahoo): the
@@ -10708,9 +10708,9 @@ export default {
             reportedOn: '2026-10-01',
             status: 'partially_confirmed',
             url: 'https://theankler.com/taylor-swifts-oscar-campaign-hiding-in-plain-sight/',
-            note: 'Outlet analysis of intent, not on-record. Resolves at the Oscar shortlist (2026-12-15) and noms (2027-01-21). Tier capped at tabloid (theankler.com not allowlisted, RR5). 2026-11-02: PARTIAL. Taylor did a Q&A at a Nov. 1 FYC screening for guild voters (The Ankler; Showbiz411), so the push is real; the Patient Zero/VMA link is not. Re-checked 2026-12-06: shortlist still pending.',
+            note: 'Outlet analysis of intent, not on-record. Resolves at the Oscar shortlist (2026-12-15) and noms (2027-01-21). Tier capped at tabloid (theankler.com not allowlisted, RR5). PARTIAL since 2026-11-02: FYC Q&As on Nov. 1 (The Ankler; Showbiz411) and Dec. 6 (Billboard) show the push is real; the Patient Zero/VMA link is not. Re-checked 2026-12-08: shortlist pending.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-12-06',
+            lastCheckedOn: '2026-12-08',
           },
           // Added 2026-10-16 (Vault Run, Content Shift lane, intake #6003): the
           // two song-level October pre-nomination pieces, both pages loaded and
@@ -10725,9 +10725,9 @@ export default {
             reportedOn: '2026-10-15',
             status: 'unconfirmed',
             url: 'https://www.billboard.com/music/awards/grammys-2027-best-song-visual-media-likely-nominees-1236361207/',
-            note: 'A forecast about the win. Re-checked 2026-11-18: the song was nominated on Nov. 16 (ABC News full list) alongside House, Need Someone, No Place Like Home and Runway; none of the rivals in Billboard\'s forecast (Along the Way, When I\'m Home, By Any Means) made the field. Still live until the Feb. 7, 2027 ceremony.',
+            note: 'A forecast about the win. Re-checked 2026-11-18: the song was nominated on Nov. 16 (ABC News full list) alongside House, Need Someone, No Place Like Home and Runway; none of the rivals in Billboard\'s forecast (Along the Way, When I\'m Home, By Any Means) made the field. Still live until the Feb. 7, 2027 ceremony. Re-checked 2026-12-08: unchanged, and nothing resolves before the ceremony.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-18',
+            lastCheckedOn: '2026-12-08',
           },
           {
             claim:
@@ -19205,7 +19205,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'The Hollywood Reporter published its Women in Entertainment cover story on Dec. 2, 2026, the same day Taylor picked up its Sherry Lansing Leadership Award. The interviewer was Julia Roberts, who had been a guest at the wedding that summer and remembered it as a phone-free day. Taylor opened with how much has changed for her: "For the first time in my life, I can love the moment I\'m in without anxiety." She used to finish every album wondering, "Is this the last album I\'ll ever get to make?"\n\nRoberts asked how she would follow the Eras Tour. "I have no ideas about that," Taylor said. "I know how lucky I was to have that moment. I\'d never assume, with such hubris, that I could create that again. And I created one element, but millions of people created the phenomenon." She gave the fans the credit for the friendship bracelets, traded on a line from "You\'re on Your Own, Kid."\n\nOn AI she was blunt: "I\'ll do whatever I need to protect my music from being repurposed by AI or by other people." She put fake images and AI songs in the same bucket. "Whether it\'s a fake picture of my wedding or a strange song prompted by my music, it\'s all weird," she said. "I think the human experience will always prevail, but we still need guardrails and gatekeeping."\n\nThe wedding came up again over the people demanding to see her dress. "I\'ve never heard anyone angrily demand of Travis, \'Show us your tux from the wedding!\'" she said. "Then, \'When we see it, we\'re going to say it\'s mid.\'" She also told the story of her first date with Travis, when she asked what it was like to be on the field about to tackle his brother in the Super Bowl. He didn\'t laugh, she said; he just explained that his brother plays offense too.',
+          'The Hollywood Reporter published its Women in Entertainment cover story on Dec. 2, 2026, the same day Taylor picked up its Sherry Lansing Leadership Award. The interviewer was Julia Roberts, who had been a guest at the wedding that summer and remembered it as a phone-free day. Taylor opened with how much has changed for her: "For the first time in my life, I can love the moment I\'m in without anxiety." She used to finish every album wondering, "Is this the last album I\'ll ever get to make?"\n\nRoberts asked how she would follow the Eras Tour. "I have no ideas about that," Taylor said. "I know how lucky I was to have that moment. I\'d never assume, with such hubris, that I could create that again. And I created one element, but millions of people created the phenomenon." She gave the fans the credit for the friendship bracelets, traded on a line from "You\'re on Your Own, Kid."\n\nOn AI she was blunt: "I\'ll do whatever I need to protect my music from being repurposed by AI or by other people." She put fake images and AI songs in the same bucket. "Whether it\'s a fake picture of my wedding or a strange song prompted by my music, it\'s all weird," she said. "I think the human experience will always prevail, but we still need guardrails and gatekeeping."\n\nThe wedding came up again over the people demanding to see her dress. "I\'ve never heard anyone angrily demand of Travis, \'Show us your tux from the wedding!\'" she said. "Then, \'When we see it, we\'re going to say it\'s mid.\'" She also told the story of her first date with Travis, when she asked what it was like to be on the field about to tackle his brother in the Super Bowl. He didn\'t laugh, she said; he just explained that his brother plays offense too.\n\nOne exchange didn\'t make THR\'s published Q&A. Billboard ran it on Dec. 5. Roberts asked when she brings another artist onto a song, and Taylor said she looks for people who "pass the vibe check" and "for whom creating feels like a weight lifted rather than lowered." About Sabrina Carpenter, who sings on the Showgirl title track, she said: "She\'s such a spark." She added, "She\'s from Pennsylvania, so you know she\'s cool."',
         sources: [
           {
             outlet: 'The Hollywood Reporter',
@@ -19227,6 +19227,17 @@ export default {
             accessed_at: '2026-12-03',
             reliability_score: 4,
             notes: 'By Gil Kaufman, Dec. 3, 2026; page text read directly. Primary for "I have no ideas about that."',
+          },
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/pop/taylor-swift-sabrina-carpenter-julia-roberts-interview-1236396260/',
+            source_title: "Taylor Swift Gushes Over Sabrina Carpenter as a Collaborator: 'She's Such a Spark'",
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-08',
+            reliability_score: 4,
+            notes:
+              'By Mitchell Peters, Dec. 5, 2026; loaded directly. Primary for the collaboration exchange, which Billboard says was left out of the published THR Q&A: the "vibe check," "weight lifted" and "spark" quotes and the Pennsylvania line. Intake #7522.',
           },
           {
             outlet: 'Good Morning America (ABC)',
@@ -19475,6 +19486,119 @@ export default {
             kind: 'primary',
             // Jessie's face sits just above center frame.
             focalPoint: '50% 40%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift (Vault Run 2026-12-08), intake #7522. Billboard and
+      // Harper's Bazaar read directly this run. The Julia Roberts outtake
+      // in the same ticket is an extension of the Dec. 2 THR interview, so it
+      // went onto that card instead of a new one.
+      slug: 'showgirl-toy-story-5-awards-qa-dga',
+      year: 2026,
+      month: 12,
+      day: 6,
+      category: 'music',
+      title: 'At a Toy Story 5 awards Q&A, Taylor names the scene that became "I Knew It, I Knew You"',
+      snippet:
+        'On a Conan O\'Brien-moderated panel with the film\'s voice cast, Taylor said one throwaway line from Jessie, "We\'re just here to help them along," was the moment she knew what the song was about.',
+      sourceUrl: 'https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'On Sunday afternoon, Dec. 6, 2026, Taylor joined a Toy Story 5 awards Q&A at the DGA Theater in Los Angeles, the day before Oscar voting opened and the Golden Globe nominations came out. Conan O\'Brien moderated. Next to her were voice cast members Joan Cusack (Jessie), Tony Hale (Forky) and Bonnie Hunt (Dolly), plus co-producer Lindsey Collins and co-writer Kenna Harris.\n\nShe explained where the song came from. Watching an early cut, she was struck by Jessie realizing she really had mattered to Emily, her first owner, and then working through "Am I a bad toy? Am I useless?" until she can tell the other toys, almost in passing, "We\'re just here to help them along." Taylor said that was the moment: "Oh, that! That\'s the song!"\n\nO\'Brien brought up the VHS of Toy Story she carried onto the June premiere carpet and had Tom Hanks sign. She said she first saw the film at five and it taught her about friendship and comic timing, and that the tape had survived every move since. "You keep these little tokens, these souvenirs from your journey through personhood," she said. "Toy Story is a part of that for me." Hunt told her that watching her sing "You\'ve Got a Friend in Me" with Randy Newman at the premiere had moved her deeply. Taylor answered, "Oh, my God!"\n\nFor the panel she wore a black velvet Alaïa midi dress with a mock neck and an uneven ruffle hem, and strappy heeled sandals. Harper\'s Bazaar pointed out that she\'d dropped her usual Toy Story yellow and blue.',
+        sources: [
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/',
+            source_title: "Taylor Swift Reveals the Moment She Knew What 'I Knew It, I Knew You' Would Be About",
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-08',
+            reliability_score: 4,
+            notes:
+              'By Melinda Newman, Dec. 6, 2026; loaded directly. Primary for the date, the DGA Theater, O\'Brien as moderator, the panel lineup, the Jessie quote, the VHS and "personhood" quotes, and Bonnie Hunt\'s exchange with Taylor. Intake #7522.',
+          },
+          {
+            outlet: "Harper's Bazaar",
+            url: 'https://www.harpersbazaar.com/celebrity/latest/a74624477/taylor-swift-surprise-appearance-toy-story-5-screening-ruffled-black-alaia-dress-photos/',
+            source_title: "Taylor Swift Makes a Surprise Toy Story 5 Appearance in a Ruffled Alaïa Dress",
+            publisher: "Harper's Bazaar",
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-08',
+            reliability_score: 4,
+            notes:
+              'By Sophie Wang, Dec. 6, 2026; loaded directly. Primary for the Alaïa velvet mock-neck midi with the asymmetrical ruffle hem and the sandals. Independently carries the Q&A and the VHS quote. The ticket called it a minidress; this article, the primary for the look, says midi.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-08: HTTP 200, image/jpeg, 1024x682.
+        // Billboard's lead image for the cited article, captioned as the
+        // Dec. 6 Q&A: Joan Cusack, Taylor (black sleeveless dress, strappy
+        // sandals) and Bonnie Hunt seated on stage. No watermark.
+        photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/12/Toystory-Taylor-Swift-Credit-John-Shearer.jpg?w=1024',
+            credit: 'John Shearer/Getty Images (via Billboard)',
+            caption: 'Joan Cusack, Taylor and Bonnie Hunt on stage at the Toy Story 5 awards Q&A in Los Angeles, Dec. 6, 2026.',
+            kind: 'primary',
+            focalPoint: '50% 35%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift (Vault Run 2026-12-08), intake #7521. Billboard and
+      // Stereogum read directly this run. WWD and Deadline were in the ticket
+      // and not reloaded; two established outlets already carry every fact.
+      slug: 'showgirl-i-knew-it-i-knew-you-golden-globe-nomination',
+      year: 2026,
+      month: 12,
+      day: 7,
+      category: 'music',
+      title: '"I Knew It, I Knew You" earns Taylor her fifth Golden Globe nomination',
+      snippet:
+        'The 84th Golden Globes nominated Taylor and Jack Antonoff for Best Original Song with the Toy Story 5 song. She has been nominated four times before and has never won a Globe.',
+      sourceUrl: 'https://www.billboard.com/music/awards/taylor-swift-nominated-toy-story-5-golden-globe-2027-1236396157/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Golden Globe nominations came out on the morning of Monday, Dec. 7, 2026, and "I Knew It, I Knew You" from Toy Story 5 made the Best Original Song – Motion Picture list, credited to Taylor and Jack Antonoff. It is her fifth Globe nomination. The first three were also for movie songs: "Safe & Sound" from The Hunger Games (2013), "Sweeter Than Fiction" from One Chance (2014), and "Beautiful Ghosts" from Cats (2020). The fourth was the Eras Tour concert film in the new cinematic and box office achievement category in 2024. She has never won. This is Antonoff\'s second Globe nomination; his first was "Sweeter Than Fiction," with her.\n\nThe category also includes "La Nieve" from La Bola Negra, "The Better Part of Bravery" from Wildwood (Colin Meloy), "This City May Have Chewed Me Up (But It Hasn\'t Spit Me Out)" from The Debut (Jesse Eisenberg), "When I\'m Home" from The Odyssey (James Blake, Ludwig Göransson, Travis Scott and Christopher Nolan), and "Your God Is Sleeping" from Behemoth!. Randy Newman was the last Toy Story songwriter nominated here, for "You\'ve Got a Friend in Me" and "When She Loved Me."\n\nThe nominations came three days after the Critics Choice Best Song nod, and preliminary Oscar voting opened the same morning. The 84th Golden Globes air live Sunday, Jan. 10, 2027, on CBS and Paramount+, hosted by Nikki Glaser for the third straight year.',
+        sources: [
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/awards/taylor-swift-nominated-toy-story-5-golden-globe-2027-1236396157/',
+            source_title: 'Taylor Swift Nominated for a Golden Globe: Will the 5th Time Be the Charm?',
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-08',
+            reliability_score: 4,
+            notes:
+              'By Paul Grein, Dec. 7, 2026; loaded directly. Primary for the fifth nomination and her earlier four, Antonoff\'s second nod, the full slate with credits, the Randy Newman history, Oscar voting opening, and the Jan. 10 CBS/Paramount+ broadcast with Nikki Glaser. Intake #7521.',
+          },
+          {
+            outlet: 'Stereogum',
+            url: 'https://stereogum.com/2529476/damon-albarn-taylor-swift-colin-meloy-among-2027-golden-globe-nominees/news/',
+            source_title: 'Damon Albarn, Taylor Swift, Colin Meloy Among 2027 Golden Globe Nominees',
+            publisher: 'Stereogum',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-08',
+            reliability_score: 4,
+            notes:
+              'By Chris DeVille, Dec. 7, 2026; loaded directly. Independently confirms the Best Original Song – Motion Picture nomination for Taylor and Antonoff, and Nolan\'s lyric credit on "When I\'m Home."',
+          },
+        ],
+        // Downloaded and viewed 2026-12-08: HTTP 200, image/png, 960x1152.
+        // Commons file "Taylor Swift at the 2024 Golden Globes (2)
+        // (cropped).png", CC BY 3.0, iHeartRadioCA: Taylor head-and-shoulders
+        // with bangs and drop earrings in front of the Globes' white-rose wall.
+        photos: [
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Taylor_Swift_at_the_2024_Golden_Globes_%282%29_%28cropped%29.png/960px-Taylor_Swift_at_the_2024_Golden_Globes_%282%29_%28cropped%29.png',
+            credit: 'iHeartRadioCA, CC BY 3.0, via Wikimedia Commons',
+            caption: 'Taylor at the 2024 Golden Globes, the year the Eras Tour film was nominated. Her Toy Story 5 song is now her fifth Globe nomination.',
+            kind: 'reference',
+            focalPoint: '50% 35%',
           },
         ],
       },
