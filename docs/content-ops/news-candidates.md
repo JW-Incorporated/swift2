@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 94
+Stories: 91
 
 ## Taylor Swift rumored to have initiated pregnancy speculation
 
@@ -787,27 +787,3 @@ Stories: 94
 - summary: Tomi Lahren has publicly addressed and refuted rumors regarding Taylor Swift's potential pregnancy. The speculation had been circulating in the media but Lahren's comments aim to clarify the situation.
 - sources:
   - [unverified] BVM Sports — https://bvmsports.com/2026/12/04/tomi-lahren-pushes-back-on-taylor-swift-pregnancy-rumors/
-
-## Taylor Swift's Sweater Sparks Speculation
-
-- first seen: 2026-12-05 02:51 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent choice of a baggy sweater has generated significant buzz among fans and media, leading to various speculations. The emphasis on her fashion choice highlights its impact on public discourse.
-- sources:
-  - [unverified] The Daily Beast — https://www.thedailybeast.com/obsessed/taylor-swifts-baggy-sweater-sparks-pregnancy-rumors
-
-## Brittany Mahomes Spotted in Taylor Swift's Suite During Game
-
-- first seen: 2026-12-05 02:51 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Brittany Mahomes was seen enjoying a Chiefs game in Taylor Swift's suite as the team secured a win. This sighting highlights the close relationships between celebrities at major sporting events.
-- sources:
-  - [established] People — https://people.com/pregnant-brittany-mahomes-hangs-out-taylor-swift-during-chiefs-win-12337423
-
-## Tomi Lahren Addresses Pregnancy Speculation Surrounding Taylor Swift
-
-- first seen: 2026-12-05 02:51 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Tomi Lahren defends Taylor Swift against rumors of pregnancy, stating that wearing a baggy sweater does not imply pregnancy. The comment highlights the scrutiny celebrity appearances often face.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/woman-indeed-wear-baggy-sweater-021253421.html
