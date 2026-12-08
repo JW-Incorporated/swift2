@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 91
+Stories: 93
+
+## Taylor Swift Reflects on Her First Viewing of 'Toy Story'
+
+- first seen: 2026-12-08 03:54 UTC | category: music | importance: 4
+- verification_status: single_source | source_count: 1
+- summary: In a recent interview, Taylor Swift shared her memories of watching 'Toy Story' for the first time. The discussion highlights her connection to the iconic animated film.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/videos/entertainment/movies/2026/12/07/taylor-swift-kept-her-toy-story-vhs-tape/93138835007/
+
+## Taylor Swift Brings Childhood 'Toy Story' Tape for Tom Hanks
+
+- first seen: 2026-12-08 03:54 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift brought her childhood 'Toy Story' tape to get it signed by Tom Hanks, highlighting a nostalgic moment. The story illustrates her connection with childhood memories and her admiration for the actor.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/why-taylor-swift-brought-her-033003748.html
 
 ## Taylor Swift rumored to have initiated pregnancy speculation
 
