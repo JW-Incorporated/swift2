@@ -10669,9 +10669,9 @@ export default {
             reportedOn: '2026-06-10',
             status: 'partially_confirmed',
             url: 'https://www.billboard.com/music/awards/taylor-swift-jack-antonoff-toy-story-5-song-grammy-oscar-1236268865/',
-            note: 'A prediction, not a nomination; the 45d-quiet rule waits on the Academy (shortlist Dec. 15, 2026; nominations Jan. 21, 2027). 2026-11-20: PARTIAL, the Grammy half landed (Song of the Year and Visual Media noms, Nov. 16, ABC News). Re-checked 2026-12-06: Oscar half pending; Variety (Burlingame, Dec. 5) calls it a contender, and it got a Critics Choice Best Song nod Dec. 4.',
+            note: 'A prediction, not a nomination; resolves at the Academy shortlist (Dec. 15, 2026) and nominations (Jan. 21, 2027). PARTIAL since 2026-11-20: the Grammy half landed (Song of the Year and Visual Media, Nov. 16, ABC News). Re-checked 2026-12-08: Oscar half pending; precursor nods from Critics Choice (Dec. 4) and the Golden Globes (Dec. 7, Billboard).',
             sourceTier: 'established',
-            lastCheckedOn: '2026-12-06',
+            lastCheckedOn: '2026-12-08',
           },
           {
             // Rumor Desk 2026-07-22 (news digest, The Tennessean via Yahoo): the
@@ -10708,9 +10708,9 @@ export default {
             reportedOn: '2026-10-01',
             status: 'partially_confirmed',
             url: 'https://theankler.com/taylor-swifts-oscar-campaign-hiding-in-plain-sight/',
-            note: 'Outlet analysis of intent, not on-record. Resolves at the Oscar shortlist (2026-12-15) and noms (2027-01-21). Tier capped at tabloid (theankler.com not allowlisted, RR5). 2026-11-02: PARTIAL. Taylor did a Q&A at a Nov. 1 FYC screening for guild voters (The Ankler; Showbiz411), so the push is real; the Patient Zero/VMA link is not. Re-checked 2026-12-06: shortlist still pending.',
+            note: 'Outlet analysis of intent, not on-record. Resolves at the Oscar shortlist (2026-12-15) and noms (2027-01-21). Tier capped at tabloid (theankler.com not allowlisted, RR5). PARTIAL since 2026-11-02: FYC Q&As on Nov. 1 (The Ankler; Showbiz411) and Dec. 6 (Billboard) show the push is real; the Patient Zero/VMA link is not. Re-checked 2026-12-08: shortlist pending.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-12-06',
+            lastCheckedOn: '2026-12-08',
           },
           // Added 2026-10-16 (Vault Run, Content Shift lane, intake #6003): the
           // two song-level October pre-nomination pieces, both pages loaded and
@@ -10725,9 +10725,9 @@ export default {
             reportedOn: '2026-10-15',
             status: 'unconfirmed',
             url: 'https://www.billboard.com/music/awards/grammys-2027-best-song-visual-media-likely-nominees-1236361207/',
-            note: 'A forecast about the win. Re-checked 2026-11-18: the song was nominated on Nov. 16 (ABC News full list) alongside House, Need Someone, No Place Like Home and Runway; none of the rivals in Billboard\'s forecast (Along the Way, When I\'m Home, By Any Means) made the field. Still live until the Feb. 7, 2027 ceremony.',
+            note: 'A forecast about the win. Re-checked 2026-11-18: the song was nominated on Nov. 16 (ABC News full list) alongside House, Need Someone, No Place Like Home and Runway; none of the rivals in Billboard\'s forecast (Along the Way, When I\'m Home, By Any Means) made the field. Still live until the Feb. 7, 2027 ceremony. Re-checked 2026-12-08: unchanged, and nothing resolves before the ceremony.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-18',
+            lastCheckedOn: '2026-12-08',
           },
           {
             claim:
