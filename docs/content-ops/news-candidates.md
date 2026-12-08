@@ -25,14 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 99
 
 ## Taylor Swift Expresses Surprise Over Golden Globe Nomination
 
 - first seen: 2026-12-08 19:31 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 0
+- verification_status: rumor | source_count: 1
 - summary: Taylor Swift shared her reaction to receiving a Golden Globe nomination, stating that she is 'blown away' by the news. This acknowledgment highlights her continued recognition in the music industry.
 - sources:
+  - [unverified] 102.7 KIIS-FM — https://kiisfm.iheart.com/content/2026-12-08-taylor-swift-reacts-to-golden-globe-nomination-blown-away/
   - [unverified] KOST 103.5 — https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUG1Zc3BpSnZfR2hXUDEzUzc1WHJVSUpFR3hXSEZoWlJJeUVFWnZrWnJNS2lBQ0xlaXZpMkc1NXpWLTk0R180RHR5Y1ZGWGlnU29sWGR6Zkxpd2RwRnRteS1xSzk4NU1kLW9GeHVpY25hbFBSUXdkYXJhc0dWMjRKMnZTVHBCMWNYT21nQnlGYVhJUnZKb1Q4b1VyVm81NXpmTG8wNlVibUw?oc=5
 
 ## Defense Mounted Against Taylor Swift Pregnancy Rumors
@@ -208,9 +209,10 @@ Stories: 100
 ## Taylor Swift Brings Childhood 'Toy Story' Tape for Tom Hanks
 
 - first seen: 2026-12-08 03:54 UTC | category: business | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift brought her childhood 'Toy Story' tape to get it signed by Tom Hanks, highlighting a nostalgic moment. The story illustrates her connection with childhood memories and her admiration for the actor.
 - sources:
+  - [unverified] 92.5 XTU — https://925xtu.com/2026/12/08/taylor-swift-earns-golden-globe-nomination-for-toy-story-5-song/
   - [unverified] E! News — https://www.eonline.com/news/1438682/taylor-swift-reacts-to-golden-globes-2027-nomination
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/why-taylor-swift-brought-her-033003748.html
 
@@ -852,11 +854,3 @@ Stories: 100
 - sources:
   - [established] CNN — https://www.cnn.com/2026/12/05/entertainment/taylor-swift-pregnant
   - [unverified] SILive.com — https://www.silive.com/entertainment/2026/12/is-taylor-swift-pregnant-chiefs-game-appearance-sparks-fresh-rumors.html
-
-## Taylor Swift and Others Enhance Oscar Original Song Category
-
-- first seen: 2026-12-05 19:46 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift, along with Lady Gaga and Phoebe Bridgers, has contributed to the Original Song category at the Oscars, highlighting the influence of prominent artists in music and film.
-- sources:
-  - [established] Variety — Taylor Swift tag — https://variety.com/2026/artisans/news/taylor-swift-oscars-original-song-category-1236966263/
