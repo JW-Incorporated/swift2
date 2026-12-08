@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 100
+
+## Taylor Swift Expresses Surprise Over Golden Globe Nomination
+
+- first seen: 2026-12-08 19:31 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift shared her reaction to receiving a Golden Globe nomination, stating that she is 'blown away' by the news. This acknowledgment highlights her continued recognition in the music industry.
+- sources:
+  - [unverified] KOST 103.5 — https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUG1Zc3BpSnZfR2hXUDEzUzc1WHJVSUpFR3hXSEZoWlJJeUVFWnZrWnJNS2lBQ0xlaXZpMkc1NXpWLTk0R180RHR5Y1ZGWGlnU29sWGR6Zkxpd2RwRnRteS1xSzk4NU1kLW9GeHVpY25hbFBSUXdkYXJhc0dWMjRKMnZTVHBCMWNYT21nQnlGYVhJUnZKb1Q4b1VyVm81NXpmTG8wNlVibUw?oc=5
+
+## Defense Mounted Against Taylor Swift Pregnancy Rumors
+
+- first seen: 2026-12-08 19:31 UTC | category: relationship | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: Rumors regarding Taylor Swift's potential pregnancy have been met with strong defense from a ‘Today’ host, leading to a wider conversation about the invasive nature of such speculation.
+- sources:
+  - [unverified] Yahoo — https://news.google.com/rss/articles/CBMipwFBVV95cUxNa1hjZGdDUHVKOGllWGlSSURMWm5OVWJhUTVDcTNOQU5pX2dHRGxmTnlLTEJJMF9tbGlTaDFyeFl4RFlsMjZhdFFmcHJxN3MwSmdjUjE0dWxCQXd2SmdGUFQ1dUVsLWszdUIzQmdWZWhVNjlReEFzNDl1UVZBeDdSV2ZxcUNQMFZEZ1hDUy1BUmZjT1NlcjVGcDd4UlRKZmtZYXVzd25QQQ?oc=5
+
+## 7-Year-Old to Receive Bravery Award After Taylor Swift Event Incident
+
+- first seen: 2026-12-08 19:31 UTC | category: business | importance: 8
+- verification_status: single_source | source_count: 1
+- summary: A 7-year-old girl is set to receive a rare bravery award for her actions during a deadly knife attack at a Taylor Swift-themed event, where she shielded her friends from harm.
+- sources:
+  - [established] People — https://people.com/girl-7-who-shielded-friends-during-deadly-knife-attack-taylor-swift-themed-event-to-receive-rare-bravery-award-12356775
 
 ## Taylor Swift's Boston Exhibit Attracts Thousands Ahead of Upcoming Event
 
@@ -159,9 +183,10 @@ Stories: 98
 ## Taylor Swift Might Attend Bengals-Chiefs Game on Dec. 13
 
 - first seen: 2026-12-08 05:51 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: The Cincinnati Enquirer discusses the potential of Taylor Swift attending the Bengals-Chiefs game on December 13, highlighting six reasons why her presence could make the event notable.
 - sources:
+  - [unverified] Cincinnati Enquirer — https://www.cincinnati.com/story/sports/nfl/bengals/2026/12/08/what-tv-channel-is-bengals-chiefs-game-on-will-taylor-swift-be-there/93143793007/
   - [established] USA Today — https://www.usatoday.com/story/sports/nfl/bengals/2026/12/08/taylor-swift-at-bengals-chiefs-6-signs-she-might-visit-on-her-birthday/93083905007/
 
 ## Rumors of Taylor Swift's Pregnancy Surge Amid Tour Date Speculation
@@ -835,11 +860,3 @@ Stories: 98
 - summary: Taylor Swift, along with Lady Gaga and Phoebe Bridgers, has contributed to the Original Song category at the Oscars, highlighting the influence of prominent artists in music and film.
 - sources:
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/artisans/news/taylor-swift-oscars-original-song-category-1236966263/
-
-## Journalist Warns of Risks Faced by Taylor Swift from Fan Harassment
-
-- first seen: 2026-12-05 18:51 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A journalist has raised concerns about Taylor Swift's relationship with her fans, suggesting that years of harassment could pose significant challenges for her. The article highlights the potential negative impact of such fan behavior on her career.
-- sources:
-  - [unverified] Complex — https://www.complex.com/music/a/bernadette-giacomazzo/taylor-swift-downfall-swifties-buzzfeed
