@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 93
+Stories: 96
+
+## Taylor Swift Addresses Deepfakes and AI Concerns
+
+- first seen: 2026-12-08 16:35 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: In her first public comments regarding artificial intelligence, Taylor Swift expresses her commitment to combating deepfakes, stating that she will do whatever it takes to address the issue.
+- sources:
+  - [unverified] Entrepreneur — https://www.entrepreneur.com/business-news/taylor-swift-vows-to-do-whatever-it-takes-to-stop-deepfakes-in-first-public-comments-about-ai
+
+## Discussion on Taylor Swift's Potential Pop-Punk Album
+
+- first seen: 2026-12-08 16:35 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A conversation has emerged regarding the idea of Taylor Swift releasing a pop-punk album, reflecting fans' interest in a shift to a different musical genre.
+- sources:
+  - [unverified] chorus.fm — https://chorus.fm/news/taylor-make-a-pop-punk-album/
+
+## Taylor Swift's Potential Broadway Plans May Lead to EGOT Status
+
+- first seen: 2026-12-08 16:35 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: An insider has revealed that Taylor Swift is considering surprise plans for a Broadway project that could contribute to her pursuit of EGOT status. The news sparks excitement among fans regarding her future endeavors in theater.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74639382/taylor-swift-egot/
 
 ## Taylor Swift Plans Next Career Move During Oscars Campaign
 
@@ -103,10 +127,10 @@ Stories: 93
 ## Taylor Swift Might Attend Bengals-Chiefs Game on Dec. 13
 
 - first seen: 2026-12-08 05:51 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: single_source | source_count: 1
 - summary: The Cincinnati Enquirer discusses the potential of Taylor Swift attending the Bengals-Chiefs game on December 13, highlighting six reasons why her presence could make the event notable.
 - sources:
-  - [unverified] Cincinnati Enquirer — https://www.aol.com/articles/taylor-swift-bengals-chiefs-6-051018000.html
+  - [established] USA Today — https://www.usatoday.com/story/sports/nfl/bengals/2026/12/08/taylor-swift-at-bengals-chiefs-6-signs-she-might-visit-on-her-birthday/93083905007/
 
 ## Rumors of Taylor Swift's Pregnancy Surge Amid Tour Date Speculation
 
