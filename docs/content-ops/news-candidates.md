@@ -27,6 +27,14 @@ so far".
 
 Stories: 94
 
+## Taylor Swift rumored to have initiated pregnancy speculation
+
+- first seen: 2026-12-08 02:31 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A report suggests that Taylor Swift may have sparked her own pregnancy rumors, highlighting her influence in public relations. The discussion surrounding this topic has garnered significant attention from fans and media alike.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/report-pr-mastermind-taylor-swift-223116465.html
+
 ## Fans speculate on Taylor Swift's pregnancy following viral video
 
 - first seen: 2026-12-08 01:31 UTC | category: relationship | importance: 6
@@ -803,11 +811,3 @@ Stories: 94
 - summary: Tomi Lahren defends Taylor Swift against rumors of pregnancy, stating that wearing a baggy sweater does not imply pregnancy. The comment highlights the scrutiny celebrity appearances often face.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/woman-indeed-wear-baggy-sweater-021253421.html
-
-## Andrew Stanton Discusses Taylor Swift's Involvement in Toy Story 5
-
-- first seen: 2026-12-05 01:51 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Director Andrew Stanton talks about his return to the Toy Story franchise and hints at Taylor Swift's role in the film. He also mentions exploring Jessie's character arc in the upcoming installment.
-- sources:
-  - [established] Variety — https://variety.com/2026/artisans/news/toy-story-5-andrew-stanton-jessie-arc-taylor-swift-1236966281/
