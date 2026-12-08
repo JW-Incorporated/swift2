@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 96
+Stories: 94
+
+## Fans speculate on Taylor Swift's pregnancy following viral video
+
+- first seen: 2026-12-08 01:31 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A recent viral video featuring Taylor Swift has sparked speculation among fans about her possible pregnancy, with both Swifties and Chiefs fans weighing in on the discussion.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/08/taylor-swift-s-viral-video-has-swifties-and-chiefs-fans-convinced-she-s-very-pregnant.html
 
 ## Actor Critiques Taylor Swift's Feminist Speech
 
@@ -115,14 +123,6 @@ Stories: 96
 - sources:
   - [unverified] Pace University — https://www.pace.edu/news/taylor-swift-student-research-article
 
-## Taylor Swift's Chiefs Sweater Increases Sales at Kansas City Boutique
-
-- first seen: 2026-12-07 19:35 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A vintage Chiefs sweater worn by Taylor Swift has led to a boost in business for a boutique in Kansas City. The increase in sales highlights the impact of celebrity fashion on local retailers.
-- sources:
-  - [unverified] FOX 2 — https://fox2now.com/news/national/taylor-swifts-vintage-chiefs-sweater-boosts-business-at-kansas-city-boutique/
-
 ## Justine Bateman Challenges Taylor Swift's Views on Misogyny in Entertainment
 
 - first seen: 2026-12-07 19:35 UTC | category: business | importance: 6
@@ -130,6 +130,14 @@ Stories: 96
 - summary: Justine Bateman has publicly disagreed with Taylor Swift's recent statements that criticized misogyny in the entertainment field. Bateman's response highlights differing perspectives on the issue within the industry.
 - sources:
   - [established] TheWrap — https://www.thewrap.com/culture-lifestyle/culture/justine-bateman-taylor-swift-speech-response/
+
+## Taylor Swift's Chiefs Sweater Increases Sales at Kansas City Boutique
+
+- first seen: 2026-12-07 19:35 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A vintage Chiefs sweater worn by Taylor Swift has led to a boost in business for a boutique in Kansas City. The increase in sales highlights the impact of celebrity fashion on local retailers.
+- sources:
+  - [unverified] FOX 2 — https://fox2now.com/news/national/taylor-swifts-vintage-chiefs-sweater-boosts-business-at-kansas-city-boutique/
 
 ## Taylor Swift Receives Praise for Fair Treatment of Ohio Neighbors
 
@@ -803,29 +811,3 @@ Stories: 96
 - summary: Director Andrew Stanton talks about his return to the Toy Story franchise and hints at Taylor Swift's role in the film. He also mentions exploring Jessie's character arc in the upcoming installment.
 - sources:
   - [established] Variety — https://variety.com/2026/artisans/news/toy-story-5-andrew-stanton-jessie-arc-taylor-swift-1236966281/
-
-## Taylor Swift Returns to Writing with New Project
-
-- first seen: 2026-12-05 00:51 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is back in the writing spotlight with a new project titled 'Hung Up'. The details surrounding this endeavor highlight her engaging return to written expression.
-- sources:
-  - [unverified] Hung Up | Hunter Harris — https://hunterharris.substack.com/p/taylor-swift-makes-her-triumphant
-
-## Julia Roberts Connects with George Kittle at Taylor Swift's Wedding
-
-- first seen: 2026-12-05 00:51 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Julia Roberts, a fan of the 49ers, reportedly exchanged contact information with NFL player George Kittle during Taylor Swift's wedding. The event highlights connections among celebrities in attendance.
-- sources:
-  - [unverified] Disney Plus — https://www.disneyplus.com/en-mh/browse/entity-6e6d8a67-a32a-4174-9669-40388153e221
-  - [unverified] SFGATE — https://www.sfgate.com/49ers/article/49ers-fan-julia-roberts-22565398.php
-  - [unverified] Yahoo Entertainment UK — https://uk.movies.yahoo.com/toy-story-5-director-still-080000574.html
-
-## Internet Buzzes with Pregnancy Odds for Taylor Swift
-
-- first seen: 2026-12-05 00:51 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The internet has begun speculating on Taylor Swift's potential pregnancy, with betting odds emerging on the topic. While the discussions are widespread, there is no official confirmation from Swift regarding this matter.
-- sources:
-  - [established] Fox News — https://www.foxnews.com/outkick-betting/taylor-swift-pregnancy-odds-internet-betting-bump
