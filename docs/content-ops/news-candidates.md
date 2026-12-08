@@ -27,6 +27,14 @@ so far".
 
 Stories: 93
 
+## Rumors of Taylor Swift's Pregnancy Surge Amid Tour Date Speculation
+
+- first seen: 2026-12-08 04:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Rumors regarding Taylor Swift's potential pregnancy have intensified, particularly due to the absence of tour dates on her calendar. A source indicates that fans are interpreting this lack of scheduling as a hint of personal developments.
+- sources:
+  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/taylor-swift-pregnancy-rumors-overdrive-155140441.html
+
 ## Taylor Swift Reflects on Her First Viewing of 'Toy Story'
 
 - first seen: 2026-12-08 03:54 UTC | category: music | importance: 4
@@ -795,11 +803,3 @@ Stories: 93
 - summary: Vogue highlights Taylor Swift's outfits worn during game days, showcasing her unique style. The article presents a collection of her looks that have caught attention during various sporting events.
 - sources:
   - [established] Vogue — https://www.vogue.com/slideshow/taylor-swift-game-day-outfits
-
-## Tomi Lahren Denies Taylor Swift Pregnancy Rumors
-
-- first seen: 2026-12-05 04:51 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Tomi Lahren has publicly addressed and refuted rumors regarding Taylor Swift's potential pregnancy. The speculation had been circulating in the media but Lahren's comments aim to clarify the situation.
-- sources:
-  - [unverified] BVM Sports — https://bvmsports.com/2026/12/04/tomi-lahren-pushes-back-on-taylor-swift-pregnancy-rumors/
