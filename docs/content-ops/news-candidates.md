@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 92
+Stories: 93
+
+## Taylor Swift Plans Next Career Move During Oscars Campaign
+
+- first seen: 2026-12-08 15:46 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is reportedly strategizing her next career move while participating in the Oscars campaign. Notably, it is mentioned that this plan does not involve a new album release.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-reportedly-already-plotting-153232124.html
+
+## Album of the Year Grammy Competition Features Taylor Swift
+
+- first seen: 2026-12-08 15:46 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: The competition for Album of the Year at the Grammys includes frontrunner Olivia Rodrigo, with notable contenders Rosalía and Raye also in the mix alongside Taylor Swift.
+- sources:
+  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-features/grammys-2027-album-of-the-year-predictions-olivia-rodrigo-1235669529/
+
+## Ella Langley Competes for Song of the Year Grammy Against Stars
+
+- first seen: 2026-12-08 15:46 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Ella Langley, a rising star in country music, is set to compete for the Song of the Year Grammy alongside established artists such as Taylor Swift and Bruno Mars, as well as Raye.
+- sources:
+  - [established] Rolling Stone — https://www.rollingstone.com/music/music-features/2027-grammys-predictions-song-of-the-year-1235670526/
 
 ## Taylor Swift Receives Golden Globe Nomination for 'The Odyssey'
 
@@ -780,19 +804,3 @@ Stories: 92
 - sources:
   - [unverified] HELLO! — https://www.hellomagazine.com/us/939252/taylor-swifts-loaded-exchange-with-friend-caught-on-camera/
   - [unverified] Newser — https://www.newser.com/story/401145/speculation-swirls-over-taylor-swifts-appearance-at-chiefs-game.html
-
-## Taylor Swift Discusses Directing a Movie Again
-
-- first seen: 2026-12-05 15:30 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has revisited the topic of directing a movie, sparking confusion among fans regarding her intentions. Further details about her plans or potential projects were not specified in the discussion.
-- sources:
-  - [unverified] Cinemablend — https://www.cinemablend.com/movies/taylor-swift-finally-talked-about-directing-movie-again-confused
-
-## Taylor Swift Discusses Heartbreak in Recent Interview
-
-- first seen: 2026-12-05 15:30 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, Taylor Swift shared an emotional insight about something that 'really broke my heart,' clarifying that it wasn't related to a romantic relationship. This revelation highlights her candidness in addressing personal feelings.
-- sources:
-  - [unverified] PureWow — https://www.purewow.com/news/taylor-swift-reveals-what-broke-her-heart-hollywood-reporter
