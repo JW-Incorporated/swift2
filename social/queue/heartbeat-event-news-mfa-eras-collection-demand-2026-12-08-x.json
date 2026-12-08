@@ -1,0 +1,59 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0772_edited_(33159476355).jpg",
+  "altText": [
+    "Taylor Swift smiling on a dark stage with her microphone lowered, in a black sequined fringed romper, framed by fans' raised phones in the foreground at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-08T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:mfa-eras-collection-demand-2026-12-08",
+  "photoId": "wikimedia-56883644",
+  "media": [
+    "/social/library/photos/wikimedia-56883644.jpg"
+  ],
+  "body": "we really outpaced Van Gogh 😭 two weeks after the MFA Boston announced The Eras Collection, 11,880 tickets are already reserved and over 4,000 new memberships have sold. and the public sale doesn't even open until Dec 13, her birthday!! https://www.longlivets.com/?item=vault-tloas-the-mfa-boston-announces-taylor-swift-the-eras-collection-it&utm_source=x&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7547: in the two weeks since the MFA Boston announced \"Taylor Swift: The Eras Collection\" (opens April 10, runs to Aug. 15, 2027), the MFA sold more than 4,076 memberships and over 11,880 tickets are already reserved, far surpassing early demand for its recent Winslow Homer and Van Gogh (Roulin Family Portraits) shows; $40 public tickets go on sale Dec. 13, her birthday. Sources read: Boston Globe (Mark Shanahan, Dec 7, 2026, MFA-provided figures) and Boston 25 News via Yahoo (11,000 member-presale tickets, thousands of new members). MFA ticket page: public sale Dec 13. Extra news post (extraSlot news), no planned beat moved. X written first, as its own post.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Leads with the fan pride of out-reserving the MFA's Van Gogh show, then the checkable numbers: 11,880 tickets and 4,000+ new memberships in two weeks, public sale on her birthday. The photo is a real stage costume with fans' phones up, on theme but not from the exhibit.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-08T15:52:13.375Z",
+      "bodyHash": "sha256:87b485a316128d0c807a288d3002edf4600ab22f5c0799d87a9adf28e5a7d916",
+      "sig": "510272077ec734f31084df7009dda22367c02613d4266b56bf6ff53f9b94ce1e"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-08T15:53:07.816Z",
+    "pr": 7549,
+    "message": "social-tree-approve run 48098864214",
+    "contentHash": "sha256:a200e0fcda4f855d5d932cb17b6ca18ec4fd71f17bc4d620c157e6a3b6b5d3be",
+    "mediaDigest": "sha256:05cbd61b1d663c5fd0593aa14f5f88703a7653c70bb61fa9da365f7fb970e271",
+    "sig": "hmac-sha256:1d4f925e926a2d83f3600ad5ad08c76bc4c534a2519687c3a947eb1dbd521056"
+  }
+}
