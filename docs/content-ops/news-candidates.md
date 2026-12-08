@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 93
+Stories: 92
+
+## Taylor Swift Might Attend Bengals-Chiefs Game on Dec. 13
+
+- first seen: 2026-12-08 05:51 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The Cincinnati Enquirer discusses the potential of Taylor Swift attending the Bengals-Chiefs game on December 13, highlighting six reasons why her presence could make the event notable.
+- sources:
+  - [unverified] Cincinnati Enquirer — https://www.aol.com/articles/taylor-swift-bengals-chiefs-6-051018000.html
 
 ## Rumors of Taylor Swift's Pregnancy Surge Amid Tour Date Speculation
 
@@ -787,19 +795,3 @@ Stories: 93
 - summary: Gracie Abrams has publicly credited Taylor Swift for inspiring her idea for a 'Surprise Song.' This acknowledgment highlights the influence Swift has on fellow artists in the music industry.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/pop/gracie-abrams-taylor-swift-surprise-song-look-at-my-life-tour-1236396189/
-
-## Megyn Kelly Criticizes Taylor Swift's Wedding Dress Reveal
-
-- first seen: 2026-12-05 05:47 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Megyn Kelly has expressed her discontent with Taylor Swift's limited glimpse at her wedding dress, describing it as 'a crumb' for fans. The remarks highlight ongoing discussions about celebrity visibility and fan expectations.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/04/entertainment/megyn-kelly-takes-aim-at-taylor-swift-for-giving-fans-not-a-crumb-of-a-look-at-her-wedding-dress/
-
-## Taylor Swift's Game Day Fashion Featured in Vogue
-
-- first seen: 2026-12-05 05:47 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Vogue highlights Taylor Swift's outfits worn during game days, showcasing her unique style. The article presents a collection of her looks that have caught attention during various sporting events.
-- sources:
-  - [established] Vogue — https://www.vogue.com/slideshow/taylor-swift-game-day-outfits
