@@ -55,5 +55,8 @@
     "contentHash": "sha256:a200e0fcda4f855d5d932cb17b6ca18ec4fd71f17bc4d620c157e6a3b6b5d3be",
     "mediaDigest": "sha256:05cbd61b1d663c5fd0593aa14f5f88703a7653c70bb61fa9da365f7fb970e271",
     "sig": "hmac-sha256:1d4f925e926a2d83f3600ad5ad08c76bc4c534a2519687c3a947eb1dbd521056"
-  }
+  },
+  "postedAt": "2026-12-08T17:16:46.285Z",
+  "platformPostId": "2130350947734089917",
+  "url": "https://x.com/longlivetscom/status/2130350947734089917"
 }
