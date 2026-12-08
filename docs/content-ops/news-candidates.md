@@ -27,6 +27,14 @@ so far".
 
 Stories: 91
 
+## Business Insider Lists the Best Songs of 2026
+
+- first seen: 2026-12-08 13:46 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Business Insider has released a list highlighting the best songs of 2026. The article reviews various tracks that have gained popularity this year.
+- sources:
+  - [unverified] Business Insider — https://www.businessinsider.com/best-songs-2026
+
 ## NBA Star Max Strus Seen with Taylor Swift's Entourage
 
 - first seen: 2026-12-08 11:51 UTC | category: sighting | importance: 5
@@ -87,9 +95,10 @@ Stories: 91
 ## Taylor Swift Brings Childhood 'Toy Story' Tape for Tom Hanks
 
 - first seen: 2026-12-08 03:54 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift brought her childhood 'Toy Story' tape to get it signed by Tom Hanks, highlighting a nostalgic moment. The story illustrates her connection with childhood memories and her admiration for the actor.
 - sources:
+  - [unverified] E! News — https://www.eonline.com/news/1438682/taylor-swift-reacts-to-golden-globes-2027-nomination
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/why-taylor-swift-brought-her-033003748.html
 
 ## Taylor Swift rumored to have initiated pregnancy speculation
@@ -779,11 +788,3 @@ Stories: 91
 - summary: In a recent interview, Taylor Swift shared an emotional insight about something that 'really broke my heart,' clarifying that it wasn't related to a romantic relationship. This revelation highlights her candidness in addressing personal feelings.
 - sources:
   - [unverified] PureWow — https://www.purewow.com/news/taylor-swift-reveals-what-broke-her-heart-hollywood-reporter
-
-## Tomi Lahren Comments on Taylor Swift Pregnancy Speculation
-
-- first seen: 2026-12-05 13:35 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Tomi Lahren has shared her thoughts regarding the ongoing speculation about Taylor Swift's potential pregnancy. This remark comes amidst ongoing discussions in the media.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/mets-coach-j-p-arencibia-130056823.html
