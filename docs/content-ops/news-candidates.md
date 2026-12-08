@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 92
+Stories: 91
 
 ## Taylor Swift Might Attend Bengals-Chiefs Game on Dec. 13
 
@@ -787,11 +787,3 @@ Stories: 92
 - summary: A report has emerged addressing the speculation surrounding Taylor Swift's choice of a baggy Chiefs sweater, which some interpreted as a sign of pregnancy. The article aims to clarify the rumors and provide insight into the outfit.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/truth-behind-taylor-swift-baggy-050324232.html
-
-## Gracie Abrams Attributes ‘Surprise Song’ Inspiration to Taylor Swift
-
-- first seen: 2026-12-05 06:47 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Gracie Abrams has publicly credited Taylor Swift for inspiring her idea for a 'Surprise Song.' This acknowledgment highlights the influence Swift has on fellow artists in the music industry.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/pop/gracie-abrams-taylor-swift-surprise-song-look-at-my-life-tour-1236396189/
