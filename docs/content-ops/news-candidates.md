@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 96
+
+## Actor Critiques Taylor Swift's Feminist Speech
+
+- first seen: 2026-12-08 00:31 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An actor has publicly criticized Taylor Swift's speech on feminism, calling it "utter bullsh*t." The comments have sparked discussions about the singer's views on feminist issues.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/actor-just-called-taylor-swifts-233538947.html
 
 ## Professor Critiques Taylor Swift's Advice on Online Critics
 
@@ -821,52 +829,3 @@ Stories: 101
 - summary: The internet has begun speculating on Taylor Swift's potential pregnancy, with betting odds emerging on the topic. While the discussions are widespread, there is no official confirmation from Swift regarding this matter.
 - sources:
   - [established] Fox News — https://www.foxnews.com/outkick-betting/taylor-swift-pregnancy-odds-internet-betting-bump
-
-## Taylor Swift Acknowledges Influential Musicians
-
-- first seen: 2026-12-04 23:51 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has publicly named two legendary musicians who have significantly influenced her career, highlighting the importance of mentorship in her journey as an artist.
-- sources:
-  - [unverified] Star 94.1 — https://star941fm.iheart.com/content/2026-12-04-taylor-swift-names-the-2-legendary-musicians-who-have-helped-me-a-lot/
-
-## Charissa Thompson Commends Taylor Swift's Kind Gesture
-
-- first seen: 2026-12-04 23:47 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Charissa Thompson has publicly praised Taylor Swift, calling her the 'Best Auntie Out There' for a touching act observed during Thursday Night Football (TNF). The acknowledgment highlights Swift's personal relationships and the positive gestures she shares with others.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/best-auntie-charissa-thompson-praises-230219466.html
-
-## Pregnancy Rumors About Taylor Swift Resurface After Recent Comments
-
-- first seen: 2026-12-04 23:47 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Rumors regarding Taylor Swift's potential pregnancy have been reignited by a former NFL reporter, following Swift's recent comments addressing public scrutiny of her private life. The speculation comes shortly after she publicly discussed her boundaries.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/former-nfl-reporter-fuels-taylor-230029371.html
-
-## Taylor Swift Nominated for Golden Globe for 'I Knew It, I Knew You'
-
-- first seen: 2026-12-04 23:47 UTC | category: release | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift has received a Golden Globe nomination for her song ‘I Knew It, I Knew You’. This recognition highlights her contribution to music and film.
-- sources:
-  - [established] Variety — https://variety.com/2026/music/news/taylor-swift-golden-globe-nomination-i-knew-it-i-knew-you-1236966252/
-
-## ‘The Odyssey’ Sets New Record at Critics Choice Awards with Swift Nod
-
-- first seen: 2026-12-04 23:47 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: ‘The Odyssey’ has surpassed ‘Barbie’ in nominations at the Critics Choice Awards, and Taylor Swift has also received a nomination. This highlights the growing impact of both the film and Swift within the award circuit.
-- sources:
-  - [established] People — https://people.com/the-odyssey-breaks-barbie-critics-choice-awards-nominations-record-taylor-swift-12337884
-
-## Kansas City Shop Offers Chance to Buy Taylor Swift's Chiefs Sweater
-
-- first seen: 2026-12-04 23:47 UTC | category: fashion | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: A Kansas City shop is offering fans the opportunity to purchase the Chiefs sweater worn by Taylor Swift. The item has generated interest following its appearance during Swift's recent public outings.
-- sources:
-  - [unverified] FOX4KC.com — https://fox4kc.com/news/taylor-swifts-vintage-chiefs-sweater-boosts-business-at-kansas-city-boutique/
-  - [unverified] KCTV — https://www.kctv5.com/2026/12/04/want-taylor-swifts-chiefs-sweater-kansas-city-shop-says-theres-chance/
