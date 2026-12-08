@@ -27,13 +27,21 @@ so far".
 
 Stories: 91
 
-## Rock & Roll Hall of Fame Hosts Weekend Event for Taylor Swift's Birthday
+## NBA Star Max Strus Seen with Taylor Swift's Entourage
 
-- first seen: 2026-12-08 10:51 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The Rock & Roll Hall of Fame is planning a weekend event to celebrate Taylor Swift's 37th birthday. Fans and visitors can look forward to various activities in honor of the iconic artist.
+- first seen: 2026-12-08 11:51 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: NBA player Max Strus was recently spotted in the company of Taylor Swift's entourage, attracting attention from fans and media alike. The sighting has sparked interest due to Strus's connection with the pop star's social circle.
 - sources:
-  - [unverified] KTNN — https://www.ktnnonline.com/2026/12/08/rock-roll-hall-of-fame-to-celebrate-taylor-swifts-37th-birthday-with-weekend-event/
+  - [established] South China Morning Post — https://www.scmp.com/magazines/style/people/celebrities/article/3377253/meet-nba-star-max-strus-who-was-taylor-swifts-suite-recent-kansas-city-chiefs-game
+
+## Fans React Strongly to Taylor Swift's Recent Appearance
+
+- first seen: 2026-12-08 11:51 UTC | category: sighting | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent appearance has caused a significant reaction among her fans, leading to widespread excitement. The strong response highlights her impact and popularity within the fan community.
+- sources:
+  - [unverified] News.com.au — https://www.news.com.au/entertainment/celebrity-life/taylor-swift-sends-fans-into-meltdown-with-surprise-appearance-amid-pregnancy-speculation/news-story/fb08f9bebdfcbdb2cb6a2ac00ff9b1cb
 
 ## Taylor Swift Seen in Fitted Alaïa Dress
 
@@ -42,6 +50,15 @@ Stories: 91
 - summary: Taylor Swift has recently been spotted wearing a fitted Alaïa dress, moving away from her usual oversized layers. The look showcases a change in her fashion style.
 - sources:
   - [unverified] The Zoe Report — https://www.thezoereport.com/culture/taylor-swift-fitted-alaia-dress
+
+## Rock & Roll Hall of Fame Hosts Weekend Event for Taylor Swift's Birthday
+
+- first seen: 2026-12-08 10:51 UTC | category: sighting | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: The Rock & Roll Hall of Fame is planning a weekend event to celebrate Taylor Swift's 37th birthday. Fans and visitors can look forward to various activities in honor of the iconic artist.
+- sources:
+  - [unverified] KLBJ-FM — https://www.klbjfm.com/rock-daypop/rock-roll-hall-of-fame-to-celebrate-taylor-swifts-37th-birthday-with-weekend-event/
+  - [unverified] KTNN — https://www.ktnnonline.com/2026/12/08/rock-roll-hall-of-fame-to-celebrate-taylor-swifts-37th-birthday-with-weekend-event/
 
 ## Taylor Swift Might Attend Bengals-Chiefs Game on Dec. 13
 
@@ -770,20 +787,3 @@ Stories: 91
 - summary: Tomi Lahren has shared her thoughts regarding the ongoing speculation about Taylor Swift's potential pregnancy. This remark comes amidst ongoing discussions in the media.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/mets-coach-j-p-arencibia-130056823.html
-
-## Taylor Swift's sweater, linked to pregnancy rumors, was purchased years prior
-
-- first seen: 2026-12-05 11:44 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Reports indicate that the sweater worn by Taylor Swift, which sparked pregnancy rumors, was actually bought years ago, not recently. The item has gained viral attention after being associated with speculation.
-- sources:
-  - [unverified] Yahoo — https://news.google.com/rss/articles/CBMitAFBVV95cUxOdkl3RmJyRFpYTkg0VGY1enduNmNIV2wwVDlEdUU3QVdDWVZ1RXc2VFJkZXR1R3BYdmUwX3VEZFV5OGFtLVlWV2VFdnZ4bGgyZF9kWWR1WV9kLU0zRHpSeDhGeGl5WGtoSXpHa1kxTHlNOXFpbDVIWWJFdWx2ejBqdnlaQWhQRl8wdG43LVRVZ0FIQ1JZU1JOc1ppRDNxbGp2QTlJUzdFN1NfbUZDWnJDbFRXUGo?oc=5
-
-## Travis Kelce Addresses Impact on His Reputation After Marrying Taylor Swift
-
-- first seen: 2026-12-05 11:44 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, Travis Kelce expressed his feelings on the criticism he has faced regarding his reputation since marrying Taylor Swift, describing it as 'insulting'.
-- sources:
-  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swift-s-pregnancy-rumors-take-a-new-turn-after-lip-reader-decodes-her-viral-interaction-at-travis-kelce-s-game-12422846
-  - [unverified] Yahoo News Singapore — https://news.google.com/rss/articles/CBMihgFBVV95cUxNZHlmdy1TeFBNTlUtWU41MWxvX1M0dkdpNTc2czBXeG9rQ2sxMk9SeGVBN3RzTTR4dEZkbWR6Wk43dzNpU1JyOGtkSHFRNHk1Zk9SRkhzUldBLTJzek5idFo2RkRPcXhwd3lXQlY4ekVxOGttLTBRekM5dHQzM3Y1dm9YVWdCZw?oc=5
