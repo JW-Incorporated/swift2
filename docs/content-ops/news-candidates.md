@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 89
+Stories: 91
+
+## Rock & Roll Hall of Fame Hosts Weekend Event for Taylor Swift's Birthday
+
+- first seen: 2026-12-08 10:51 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The Rock & Roll Hall of Fame is planning a weekend event to celebrate Taylor Swift's 37th birthday. Fans and visitors can look forward to various activities in honor of the iconic artist.
+- sources:
+  - [unverified] KTNN — https://www.ktnnonline.com/2026/12/08/rock-roll-hall-of-fame-to-celebrate-taylor-swifts-37th-birthday-with-weekend-event/
+
+## Taylor Swift Seen in Fitted Alaïa Dress
+
+- first seen: 2026-12-08 10:51 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has recently been spotted wearing a fitted Alaïa dress, moving away from her usual oversized layers. The look showcases a change in her fashion style.
+- sources:
+  - [unverified] The Zoe Report — https://www.thezoereport.com/culture/taylor-swift-fitted-alaia-dress
 
 ## Taylor Swift Might Attend Bengals-Chiefs Game on Dec. 13
 
