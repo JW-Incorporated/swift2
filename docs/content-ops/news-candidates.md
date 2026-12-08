@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 101
+
+## Taylor Swift's MFA "Eras Collection" Tickets Available Dec. 13
+
+- first seen: 2026-12-08 22:26 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Tickets for the MFA's "Eras Collection" featuring Taylor Swift will go on sale at 6 p.m. on December 13, coinciding with her birthday. The price is $40, which includes museum admission.
+- sources:
+  - [unverified] Boston Uncovered — https://bostonuncovered.com/taylor-swift-mfa-eras-collection/
+
+## Taylor Swift's Earnings for 2026 Disclosed
+
+- first seen: 2026-12-08 22:26 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A recent report has revealed the substantial earnings Taylor Swift is expected to receive in 2026. The details highlight her financial success in the entertainment industry.
+- sources:
+  - [unverified] E! News — http://fr.eonline.com/videos/2523339331929/taylor-swifts-jaw-dropping-2026-payday-revealed
+
+## Taylor Swift's Earnings and Fortune Estimated for 2026
+
+- first seen: 2026-12-08 22:26 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Details have emerged regarding Taylor Swift's earnings in 2026 and her estimated net worth. The information comes from Ukrainian National News.
+- sources:
+  - [unverified] Українські Національні Новини (УНН) — https://unn.ua/en/news/it-has-become-known-how-much-taylor-swift-earned-in-2026-and-how-much-her-fortune-is-estimated-to-be-worth
 
 ## Public Curiosity Surrounds Taylor Swift's Pregnancy Status
 
@@ -845,11 +869,3 @@ Stories: 99
 - summary: Taylor Swift recently donned a sweatshirt that went viral for its alleged pregnancy reference, revealing that it had been in her closet for several years before she wore it.
 - sources:
   - [unverified] TMZ — https://www.tmz.com/2026/12/04/taylor-swift-viral-pregnancy-sweatshirt-purchased-years-ago/
-
-## NYC Tax Impacts High-Profile Figures Including Taylor Swift
-
-- first seen: 2026-12-05 21:41 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A proposed NYC tax could affect numerous high-profile individuals, including Taylor Swift and Donald Trump, among many others. This tax could have widespread implications for the city's wealthy residents.
-- sources:
-  - [unverified] NewsNation — https://www.newsnationnow.com/us-news/northeast/nyc-home-tax-impact-trump-swift/
