@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 91
+Stories: 92
+
+## Taylor Swift Receives Golden Globe Nomination for 'The Odyssey'
+
+- first seen: 2026-12-08 14:47 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift's work has been recognized with a Golden Globe nomination, highlighting her contributions in the project titled 'The Odyssey.' This nomination adds to the accolades she has garnered in the entertainment industry.
+- sources:
+  - [established] TODAY — YouTube channel — https://www.youtube.com/watch?v=d0KV8K2dg10
 
 ## Business Insider Lists the Best Songs of 2026
 
