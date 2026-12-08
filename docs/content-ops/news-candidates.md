@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 95
+Stories: 98
+
+## Taylor Swift's Boston Exhibit Attracts Thousands Ahead of Upcoming Event
+
+- first seen: 2026-12-08 18:31 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: An exclusive exhibit featuring Taylor Swift in Boston has drawn thousands of attendees months prior to a significant upcoming experience related to the artist. This high turnout reflects strong interest in her work and related events.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-exclusive-boston-exhibit-172634083.html
+
+## Taylor Swift Aids Viral Couple Who Lost Engagement Ring
+
+- first seen: 2026-12-08 18:31 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Celebrity designer Taylor Swift, along with Beyoncé, stepped in to help a couple who went viral after losing their engagement ring. Their support highlights the compassionate side of these stars.
+- sources:
+  - [unverified] Good News Network — https://www.goodnewsnetwork.org/celebrity-jeweler-replaces-lost-engagement-ring/
+
+## Taylor Swift Considers Broadway Debut for EGOT
+
+- first seen: 2026-12-08 18:31 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Reports indicate that Taylor Swift is exploring the possibility of making her Broadway debut as a step towards achieving EGOT status. This move reflects her ambition to expand her career in the entertainment industry.
+- sources:
+  - [unverified] BroadwayWorld — https://www.broadwayworld.com/article/Taylor-Swift-Eyeing-Broadway-Debut-For-EGOT-Status-Report-20261208
 
 ## Discussion on Potential Downsides of Kelce and Swift's Marriage
 
