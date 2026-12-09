@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 109
+Stories: 108
+
+## Jenna Bush Hager Addresses Taylor Swift Pregnancy Rumors
+
+- first seen: 2026-12-09 04:26 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Jenna Bush Hager speaks out against the 'hurtful' rumors regarding Taylor Swift's pregnancy, expressing concern over the impact of such speculation.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/jenna-bush-hager-calls-hurtful-003851778.html
 
 ## Taylor Swift Surprises at Academy and Chanel Luncheon in Black Midi Dress
 
@@ -79,9 +87,10 @@ Stories: 109
 ## Taylor Swift Surprises at Academy and Chanel Women’s Luncheon
 
 - first seen: 2026-12-09 01:18 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift made a surprise appearance at the Academy and Chanel Women’s Luncheon held in Los Angeles. The event drew attention with her unexpected attendance.
 - sources:
+  - [established] Deadline — https://deadline.com/gallery/oscar-womens-luncheon-photos/
   - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/movies/movie-news/taylor-swift-appearance-academy-womens-luncheon-chanel-1236772552/
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/columns/taylor-swift-surprise-appearance-academy-chanel-womens-luncheon-1236969465/
 
@@ -131,7 +140,7 @@ Stories: 109
 - verification_status: rumor | source_count: 1
 - summary: A recent report has revealed the substantial earnings Taylor Swift is expected to receive in 2026. The details highlight her financial success in the entertainment industry.
 - sources:
-  - [unverified] E! News — http://fr.eonline.com/videos/2523339331929/taylor-swifts-jaw-dropping-2026-payday-revealed
+  - [unverified] E! News — https://www.eonline.com/videos/2523353667552/taylor-swifts-jaw-dropping-2026-payday-revealed
 
 ## Taylor Swift's Earnings and Fortune Estimated for 2026
 
@@ -712,14 +721,6 @@ Stories: 109
 - sources:
   - [unverified] Nine.com.au — https://www.nine.com.au/entertainment/celebrity/taylor-swift-pregnant-opinion-stop-pregnancy-speculation-20261207-p61kag.html
 
-## Taylor Swift Discusses Insights from 'Toy Story 5' at Filmmaker Panel
-
-- first seen: 2026-12-07 01:11 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: In a recent filmmaker panel, Taylor Swift shared her insights and takeaways from her involvement in 'Toy Story 5'. The discussion highlighted her perspective on the film's themes and her experience in the project.
-- sources:
-  - [established] Variety — Taylor Swift tag — https://variety.com/2026/music/news/taylor-swift-panel-fyc-toy-story-song-1236967294/
-
 ## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
 
 - first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
@@ -742,6 +743,14 @@ Stories: 109
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/awards/taylor-swift-golden-globe-nomination-toy-story-5-i-knew-it-i-knew-you-1236966559/
   - [unverified] X — https://x.com/MarioNawfal/status/2129760304821350830/video/1
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/movies/articles/toy-story-5-moment-made-084041655.html
+
+## Taylor Swift Discusses Insights from 'Toy Story 5' at Filmmaker Panel
+
+- first seen: 2026-12-07 01:11 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: In a recent filmmaker panel, Taylor Swift shared her insights and takeaways from her involvement in 'Toy Story 5'. The discussion highlighted her perspective on the film's themes and her experience in the project.
+- sources:
+  - [established] Variety — Taylor Swift tag — https://variety.com/2026/music/news/taylor-swift-panel-fyc-toy-story-song-1236967294/
 
 ## Taylor Swift Stuns in Outfit at Surprise Post-Chiefs Game Appearance
 
@@ -918,19 +927,3 @@ Stories: 109
 - summary: Taylor Swift shared insights on her collaboration with Sabrina Carpenter for ‘The Life of a Showgirl,’ highlighting her criteria for choosing collaborators. The conversation emphasizes the creative aspects of their partnership.
 - sources:
   - [unverified] IMDb — https://www.imdb.com/news/ni66142385/?ref_=nwc_art_perm
-
-## Billboard 2026 Charts Feature Taylor Swift among Leaders
-
-- first seen: 2026-12-06 04:12 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: The Billboard 2026 charts indicate the dominance of artists including Taylor Swift, Drake, and Ella Langley. This highlights the continued impact and popularity of these musicians in the music industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/billboard-2026-charts-drake-ella-031624044.html
-
-## Justine Bateman criticizes Taylor Swift's remarks on Hollywood sexism
-
-- first seen: 2026-12-06 04:12 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Actress Justine Bateman has publicly criticized Taylor Swift's comments regarding sexism in Hollywood, calling them 'utter bulls—t'. This controversy highlights differing views on the industry's gender dynamics.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/05/entertainment/actress-justine-bateman-slams-taylor-swifts-utter-bullst-hollywood-sexism-claims/
