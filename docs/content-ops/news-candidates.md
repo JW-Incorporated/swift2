@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 107
+Stories: 111
+
+## Taylor Swift's Notable Appearances in 2023
+
+- first seen: 2026-12-09 13:21 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The article discusses Taylor Swift's various public sightings throughout the year, highlighting her presence at events and other notable moments.
+- sources:
+  - [established] The Cut — https://www.thecut.com/article/taylor-swift-was-everywhere-2026.html
+
+## Taylor Swift Makes Surprise Academy Appearance in Black Dress
+
+- first seen: 2026-12-09 13:21 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift surprised fans with an appearance at an academy event, donning a stylish black dress. Her outfit has sparked significant interest and discussion online.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-surprise-academy-appearance-115143383.html
+
+## Taylor Swift Attends Academy Museum Luncheon with CHANEL
+
+- first seen: 2026-12-09 13:21 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: At the 2026 Academy Museum Luncheon, Taylor Swift joined CHANEL to celebrate the next generation of women in film. The event highlights contributions of female filmmakers and artists.
+- sources:
+  - [unverified] Haute Living — https://hauteliving.com/2026/12/academy-womens-luncheon-chanel-2026-taylor-swift-gold-fellowship/805714/
+
+## Lessons from Taylor Swift's Music in Battling Cancer Misinformation
+
+- first seen: 2026-12-09 13:21 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article explores how the themes in Taylor Swift's music can offer insights into avoiding cancer misinformation. It highlights the potential for her work to inform listeners on critical thinking and awareness in health-related matters.
+- sources:
+  - [unverified] The Conversation — https://theconversation.com/what-listening-to-taylor-swifts-music-can-teach-us-about-how-to-avoid-cancer-misinformation-298110
 
 ## New Quiz Invites Fans to Participate in Celebrity Headlines
 
@@ -159,12 +191,13 @@ Stories: 107
 ## Taylor Swift Surprises at Academy and Chanel Women’s Luncheon
 
 - first seen: 2026-12-09 01:18 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: Taylor Swift made a surprise appearance at the Academy and Chanel Women’s Luncheon held in Los Angeles. The event drew attention with her unexpected attendance.
 - sources:
   - [established] Deadline — https://deadline.com/gallery/oscar-womens-luncheon-photos/
   - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/movies/movie-news/taylor-swift-appearance-academy-womens-luncheon-chanel-1236772552/
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/columns/taylor-swift-surprise-appearance-academy-chanel-womens-luncheon-1236969465/
+  - [established] Vogue — https://www.vogue.com/slideshow/taylor-swift-academy-womens-luncheon-chanel
 
 ## Gift Ideas Inspired by Taylor Swift Beyond Tour Merchandise
 
