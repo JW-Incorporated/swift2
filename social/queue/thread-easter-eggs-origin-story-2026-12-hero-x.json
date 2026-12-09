@@ -1,0 +1,31 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoEra": "debut",
+  "photoId": "debut-yahoo-2007-3",
+  "media": ["/social/library/photos/taylor-debut-yahoo-2007-3.jpg"],
+  "mediaCredit": "Yahoo! Blog (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Terry_%26_Filo_honor_country_music_star_Taylor_Swift_1.jpg",
+  "altText": [
+    "A young Taylor Swift in a white dress standing with two hosts during her 2007 debut-era appearance at Yahoo."
+  ],
+  "scheduledAt": "2026-12-10T22:00:00Z",
+  "campaign": "thread:easter-eggs:origin-story:2026-12-hero",
+  "body": "the weird capital letters in the lyric booklet were ON PURPOSE 🔍\n\nit all started in Taylor's 2006 debut liner notes: random capitals scattered through the printed lyrics spelled out hidden messages. she did it again in Fearless.\n\nhttps://www.longlivets.com/?lens=easter-eggs&utm_source=x&utm_medium=social&utm_campaign=thread",
+  "why": "Clue Web December hero, 12-10 22:00Z, last day of the window, angle origin-story. Facts are off the live Clue Web lens seed (supabase/seed/lenses/egg-nodes.mjs): egg-capitals-debut (2006, debut liner notes hide messages in randomized capital letters scattered through the printed lyrics; source Yahoo Entertainment, 'history of Taylor Swift's easter eggs') and egg-capitals-fearless (2008, she continued the hidden-capitals tradition in the Fearless liner notes). These are the lens's earliest clue nodes. Themed beat: photoEra debut, photos.eras.debut.next, downloaded and viewed (Taylor at Yahoo, 2007, debut era); not claimed as the booklet.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Leads with the thrill of realizing the capitals were deliberate, then the dated origin straight off the Clue Web lens. A debut-era photo of teenage Taylor ties the image to the exact era the habit started.",
+    "rulesChecked": ["L003", "L002"],
+    "revision": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-56883641",
+  "media": ["/social/library/photos/wikimedia-56883641.jpg"],
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0735_edited_(32314192664).jpg",
+  "altText": [
+    "Taylor Swift standing on stage with her microphone lowered at her side, looking off to one side, in a black sequined fringed romper against a red screen showing the white silhouette of a figure in a hat, at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-09T22:00:00Z",
+  "campaign": "heartbeat:site-moment:i-knew-it-origin:2026-12-09",
+  "body": "there's a special kind of ache in finding out a song you already love came from one tiny real moment 🥹\n\nwatching an early cut of Toy Story 5, Taylor was struck by Jessie realizing she really had mattered to Emily, her first owner, then wrestling with whether she was still any use at all.\n\nuntil Jessie tells the other toys, almost in passing, \"We're just here to help them along.\" and Taylor's reaction, in her own words: \"Oh, that! That's the song!\"\n\nshe told the story of \"I Knew It, I Knew You\" on Sunday at a Toy Story 5 awards Q&A in LA with Conan O'Brien moderating (Billboard has the full panel), and she still has the Toy Story VHS she first watched at five. \"You keep these little tokens, these souvenirs from your journey through personhood.\"\n\nsend this to whoever still has their childhood tape in a box somewhere\n\nthe whole panel is on longlivets.com (link in bio)\nlonglivets.com/?item=vault-tloas-at-a-toy-story-5-awards-q-a-taylor-names-the-scene-that-beca&utm_source=instagram&utm_medium=social&utm_campaign=heartbeat\n\n📸 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #ToyStory5",
+  "why": "Dec 9 NEWS RESERVE #1, 22:00Z: the calendar's named fallback (intake #7522, where the song came from). Every fact is on the linked site item vault-tloas-at-a-toy-story-5-awards-q-a-taylor-names-the-scene-that-beca (seed: supabase/seed/content/the-life-of-a-showgirl.mjs; source Billboard, Melinda Newman, Dec 6 2026): Sunday Dec 6 2026 Toy Story 5 awards Q&A at the DGA Theater in Los Angeles, Conan O'Brien moderating; Jessie mattering to Emily, her first owner; \"Am I a bad toy? Am I useless?\"; \"We're just here to help them along\"; \"Oh, that! That's the song!\"; she first saw Toy Story at five and kept the VHS; the \"souvenirs from your journey through personhood\" quote. All quotes verbatim. Share hook grounded in her VHS story. The calendar named the Julia Roberts sit-down, but the site records her account at this panel, so it links the panel item. Photo = pre-computed never-used pick, downloaded and viewed (Feb 2017); not claimed as from the panel.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Opens on the ache of learning a loved song's origin without naming it, then tells her own account of the Jessie scene with every quote verbatim off the site item. The photo is a real credited Taylor tile, supportive rather than essential.",
+    "rulesChecked": ["L003", "L002"],
+    "revision": 1
+  }
+}

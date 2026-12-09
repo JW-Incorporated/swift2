@@ -1,0 +1,31 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoEra": "debut",
+  "photoId": "debut-yahoo-2007-3",
+  "media": ["/social/library/photos/taylor-debut-yahoo-2007-3.jpg"],
+  "mediaCredit": "Yahoo! Blog (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Terry_%26_Filo_honor_country_music_star_Taylor_Swift_1.jpg",
+  "altText": [
+    "A young Taylor Swift in a white dress standing with two hosts during her 2007 debut-era appearance at Yahoo."
+  ],
+  "scheduledAt": "2026-12-10T22:00:00Z",
+  "campaign": "thread:easter-eggs:origin-story:2026-12-hero",
+  "body": "OMG the chills when you first realize she's been leaving notes for us this whole time\n\nbefore the countdown clocks and the music video clues, there was a lyric booklet. Taylor's 2006 debut album hid messages in random capital letters scattered through the printed lyrics, and the only way to find them was to read every single word.\n\nshe loved it enough to do it again in the Fearless liner notes in 2008, dropping hints about what inspired each song.\n\nthat little habit grew into everything on the Clue Web, where all 30 eggs connect back to each other 🔍\n\nsend this to the friend who still reads every liner note\n\nfollow the threads on longlivets.com (link in bio)\nlonglivets.com/?lens=easter-eggs&utm_source=instagram&utm_medium=social&utm_campaign=thread\n\n📸 Yahoo! Blog (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #TaylorSwiftEasterEggs",
+  "why": "Clue Web December hero, 12-10 22:00Z, last day of the window, angle origin-story. Facts are off the live Clue Web lens seed (supabase/seed/lenses/egg-nodes.mjs): egg-capitals-debut (2006, debut liner notes hide messages in randomized capital letters scattered through the printed lyrics) and egg-capitals-fearless (2008, Fearless liner notes continue the hidden capitals to drop clues about each song's inspiration), both sourced to Yahoo Entertainment's easter-egg history. '30 eggs' = EGG_NODES.length in that seed file, counted this run. Share hook grounded in the liner-note subject. Themed beat: photoEra debut, photos.eras.debut.next, downloaded and viewed (Taylor at Yahoo, 2007); not claimed as the booklet.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Opens on the first-time thrill, then tells one origin, the debut booklet's hidden capitals and their Fearless sequel, straight off the lens. The debut-era photo puts the teenage songwriter who started it in frame.",
+    "rulesChecked": ["L003", "L002"],
+    "revision": 1
+  }
+}
