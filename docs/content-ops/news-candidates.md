@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Featured in Forbes
+
+- first seen: 2026-12-09 22:51 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift is featured in a Forbes article, highlighting her impact in the music and entertainment industries.
+- sources:
+  - [established] Forbes — https://www.forbes.com/profile/taylor-swift/
+
+## Taylor Swift Not Considering Parenthood, Reveals Her True Dream
+
+- first seen: 2026-12-09 22:51 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent report, Taylor Swift stated that she is not currently contemplating having a baby. Additionally, she has revealed what she considers to be her true dream.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/lifestyle/celebrities/2026/12/09/taylor-swift-is-not-thinking-about-having-baby-and-her-true-dream-gets-revealed.html
+
+## Randy Newman Releases New Song Inspired by Taylor Swift
+
+- first seen: 2026-12-09 22:51 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Randy Newman has serenaded Taylor Swift with a new song that draws inspiration from her. The song highlights Newman's admiration for Swift and showcases his unique style.
+- sources:
+  - [established] Variety — https://variety.com/2026/music/news/randy-newman-taylor-swift-new-song-comeback-concert-largo-1236970641/
+
 ## Rock Hall Organizes Taylor Swift Scavenger Hunt for Birthday Weekend
 
 - first seen: 2026-12-09 21:51 UTC | category: tour | importance: 6
@@ -329,10 +353,11 @@ Stories: 120
 ## Taylor Swift Surprises at Academy and Chanel Women’s Luncheon
 
 - first seen: 2026-12-09 01:18 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 6
 - summary: Taylor Swift made a surprise appearance at the Academy and Chanel Women’s Luncheon held in Los Angeles. The event drew attention with her unexpected attendance.
 - sources:
   - [established] Deadline — https://deadline.com/gallery/oscar-womens-luncheon-photos/
+  - [unverified] Extra — https://extratv.com/2026/12/09/taylor-swift-wears-form-fitting-dress-at-academy-luncheon/
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-makes-surprise-appearance-los-angeles-pregnancy-rumors
   - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/movies/movie-news/taylor-swift-appearance-academy-womens-luncheon-chanel-1236772552/
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/columns/taylor-swift-surprise-appearance-academy-chanel-womens-luncheon-1236969465/
@@ -997,27 +1022,3 @@ Stories: 120
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/awards/taylor-swift-golden-globe-nomination-toy-story-5-i-knew-it-i-knew-you-1236966559/
   - [unverified] X — https://x.com/MarioNawfal/status/2129760304821350830/video/1
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/movies/articles/toy-story-5-moment-made-084041655.html
-
-## Taylor Swift Discusses Insights from 'Toy Story 5' at Filmmaker Panel
-
-- first seen: 2026-12-07 01:11 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: In a recent filmmaker panel, Taylor Swift shared her insights and takeaways from her involvement in 'Toy Story 5'. The discussion highlighted her perspective on the film's themes and her experience in the project.
-- sources:
-  - [established] Variety — Taylor Swift tag — https://variety.com/2026/music/news/taylor-swift-panel-fyc-toy-story-song-1236967294/
-
-## Taylor Swift Stuns in Outfit at Surprise Post-Chiefs Game Appearance
-
-- first seen: 2026-12-07 00:16 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift made a surprise appearance following the Chiefs game, showcasing an eye-catching outfit that garnered significant attention. Fans and media alike noted her stylish look during the event.
-- sources:
-  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-outfit-turns-heads-at-surprise-appearance/
-
-## Taylor Swift Makes Surprise Onstage Appearance in LBD Amid Rumors
-
-- first seen: 2026-12-06 23:17 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift surprised fans with an onstage appearance while wearing a little black dress, drawing attention amid ongoing pregnancy rumors.
-- sources:
-  - [unverified] Yahoo News UK — https://uk.news.yahoo.com/taylor-swift-36-turns-heads-215052543.html
