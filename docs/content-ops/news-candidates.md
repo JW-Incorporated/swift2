@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift's Comments Spark Pregnancy Speculation
+
+- first seen: 2026-12-09 23:47 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent comments about a baby blanket have led to renewed speculation regarding her potential pregnancy. Fans and media outlets are analyzing her words for further clues.
+- sources:
+  - [unverified] HOLA — https://www.hola.com/us/celebrities/20261209939991/taylor-swift-pregnancy-rumors-baby-blanket-comment/
+
+## Taylor Swift's Chiefs Game Attendance Schedule for Upcoming Season
+
+- first seen: 2026-12-09 23:47 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The article outlines Taylor Swift's likely attendance schedule for the Kansas City Chiefs games for the remainder of the season, offering insights into her anticipated appearances.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74653625/taylor-swift-chiefs-games-schedule/
+
 ## Taylor Swift Featured in Forbes
 
 - first seen: 2026-12-09 22:51 UTC | category: business | importance: 5
@@ -263,9 +279,10 @@ Stories: 120
 ## Jesse Eisenberg Comments on Taylor Swift at Golden Globes
 
 - first seen: 2026-12-09 07:30 UTC | category: business | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Actor Jesse Eisenberg discusses Taylor Swift's experience at the Golden Globes, suggesting she may have concerns about the event. His remarks highlight a moment of interaction between them.
 - sources:
+  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/music/music-news/jesse-eisenberg-jokes-taylor-swift-worried-showdown-golden-globes-1236773259/
   - [established] Variety — https://variety.com/2026/tv/news/jesse-eisenberg-taylor-swift-golden-globes-best-original-song-1236969752/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/1-taylor-swift-golden-globes-132134861.html
 
@@ -553,10 +570,11 @@ Stories: 120
 ## Taylor Swift Receives Golden Globe Nomination for 'The Odyssey'
 
 - first seen: 2026-12-08 14:47 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift's work has been recognized with a Golden Globe nomination, highlighting her contributions in the project titled 'The Odyssey.' This nomination adds to the accolades she has garnered in the entertainment industry.
 - sources:
   - [established] TODAY — YouTube channel — https://www.youtube.com/watch?v=d0KV8K2dg10
+  - [established] Variety — Taylor Swift tag — https://variety.com/feature/2027-oscars-best-original-song-predictions-1236878522/
 
 ## Business Insider Lists the Best Songs of 2026
 
@@ -991,34 +1009,3 @@ Stories: 120
 - summary: A recent article reports that Taylor Swift fans are speculating about a potential pregnancy announcement. The discussion stems from various hints perceived by fans, fueling excitement and rumors.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-fans-convinced-pregnancy-011143823.html
-
-## Discussion on Pregnancy Rumors Surrounding Taylor Swift in 2026
-
-- first seen: 2026-12-07 02:11 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article from Nine.com.au addresses the ongoing rumors about Taylor Swift's potential pregnancy, questioning the persistence of such speculation in 2026.
-- sources:
-  - [unverified] Nine.com.au — https://www.nine.com.au/entertainment/celebrity/taylor-swift-pregnant-opinion-stop-pregnancy-speculation-20261207-p61kag.html
-
-## Taylor Swift Discusses Inspiration for 'I Knew It, I Knew You'
-
-- first seen: 2026-12-07 01:11 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 16
-- summary: In a recent Billboard interview, Taylor Swift shared the moment she realized the thematic direction of her song 'I Knew It, I Knew You'. This insight highlights her creative process and the personal significance of the track.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74629501/taylor-swift-toy-story-black-dress-videos/
-  - [established] Deadline — Taylor Swift tag — https://deadline.com/2026/12/toy-story-5-golden-globes-nominations-interview-1237243153/
-  - [unverified] LAmag — https://lamag.com/arts-and-entertainment/toy-story-was-a-formative-experience-for-taylor-swift/
-  - [unverified] Page Six — https://pagesix.com/2026/12/07/hollywood/the-suspicious-clues-that-suggest-taylor-swift-is-guaranteed-to-win-a-golden-globe/
-  - [established] People — https://people.com/star-tracks-monday-december-7-2026-new-celebrity-photos-updated-daily-12349626
-  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/taylor-swift-golden-globe-nomination-toy-story-5-song-1235670830/
-  - [unverified] San Francisco Chronicle — https://www.sfchronicle.com/entertainment/article/taylor-swift-toy-story-22569569.php
-  - [unverified] Showbiz411 — https://www.showbiz411.com/2026/12/06/taylor-swift-possible-pregnancy-news-coming-on-her-birthday-next-sunday-makes-surprise-appearance-at-toy-story-5-oscar-event
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-steps-out-in-5450-midi-dress-as-pregnancy-rumors-continue
-  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/film-tv-music-news/taylor-swift-golden-globes-nomination-toy-story-5-1236770616/
-  - [unverified] Town & Country Magazine — https://www.townandcountrymag.com/leisure/arts-and-culture/a74630129/taylor-swift-velvet-alaia-dress-toy-story-5/
-  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/07/will-taylor-swifts-sixth-golden-globe-nomination-be-the-charm/93127125007/
-  - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/awards/taylor-swift-golden-globe-nomination-toy-story-5-i-knew-it-i-knew-you-1236966559/
-  - [unverified] X — https://x.com/MarioNawfal/status/2129760304821350830/video/1
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/movies/articles/toy-story-5-moment-made-084041655.html
