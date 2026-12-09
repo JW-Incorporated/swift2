@@ -1,0 +1,62 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0791_edited_(32776592350).jpg",
+  "altText": [
+    "Taylor Swift singing with a microphone held to her chest, in a black sequined fringed romper, beside a black-and-white close-up of her face on the screen behind her at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-09T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:patient-zero-australia-search-2026-12-09",
+  "photoId": "wikimedia-56883647",
+  "media": [
+    "/social/library/photos/wikimedia-56883647.jpg"
+  ],
+  "body": "i'm actually screaming, the most-searched song in all of australia this year was \"Patient Zero\"!! 🥹\n\nGoogle put out its 2026 Year in Search for australia this week, and the lead single from The Life of a Showgirl: The Encore sits right at the top of the trending songs list, above \"Billie Jean\" and \"Human Nature\".\n\nto every aussie swiftie who kept typing those two words into a search bar: i see you and i love you.\n\n📷 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\nlonglivets.com/?era=tloas&utm_source=instagram&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7566: Taylor's \"Patient Zero\" (lead single from The Life of a Showgirl: The Encore) is No. 1 on Google Australia's 2026 Year in Search trending songs list, ahead of Michael Jackson's \"Billie Jean\" and \"Human Nature\". Sources read: Google's own Australia Year in Search 2026 post (blog.google, Dec 8, 2026) and search coverage from Billboard and The Music (Dec 9, 2026). The UK half of the intake (James Blunt passing Taylor) was left out. Extra news post (extraSlot news), no planned beat moved.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "First-person gush lead, then the concrete fact from Google's own list (No. 1 trending song in Australia, above two Michael Jackson classics), a warm shout to Aussie fans, credit and link. The photo is a real stage shot of Taylor, on theme but not from the Showgirl era.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-09T15:51:29.673Z",
+      "bodyHash": "sha256:773b9f7c1f921dac762df34ca458bcf462562cb397d8040e2a18e263f0e35bb8",
+      "sig": "580d78e9fbf7b85e4e5d45be38e334f0f94d26252fecb96426f59d48e611899f"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-09T15:52:23.442Z",
+    "pr": 7567,
+    "message": "social-tree-approve run 48341651309",
+    "contentHash": "sha256:56f026f49a52c8fb042971d116e082f6b47e54415e7008a223b3f27332b75d1f",
+    "mediaDigest": "sha256:8f9fbb58ae345c268e6b2c1f3b256038ab467e0ddfd704bd6aa6668aa1a3898f",
+    "sig": "hmac-sha256:141e30d7453f5d7f792a3dcd66c44a03625c6c9f3ba4013b7f2aabbb4f235c4c"
+  },
+  "postedAt": "2026-12-09T17:11:49.536Z",
+  "platformPostId": "17959516458304287",
+  "url": "https://www.instagram.com/longlivetscom/"
+}

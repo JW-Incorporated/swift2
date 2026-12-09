@@ -1,0 +1,65 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_1006_(33291820945).jpg",
+  "altText": [
+    "Taylor Swift singing at a microphone stand while playing a black acoustic guitar, in a black sequined fringed romper, against a lace-patterned screen at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-10T00:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:academy-luncheon-chanel-braids-2026-12-10",
+  "photoId": "wikimedia-56883689",
+  "media": [
+    "/social/library/photos/wikimedia-56883689.jpg"
+  ],
+  "body": "Taylor just popped up at the Academy Women's Luncheon on Dec 8 and i'm a mess 🥹 black Chanel dress, braids pinned up like it's folklore season, AND she posed with her Bad Blood costar Jessica Alba?? the squad reunion of my dreams https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7564: Taylor's surprise appearance at the Academy Women's Luncheon presented by Chanel, Tuesday Dec 8, 2026, Academy Museum of Motion Pictures, Los Angeles. Sources read: E! News (Dec 9, 2026: black Chanel dress, braided updo read as a return to her folklore days, posed with Bad Blood costar Jessica Alba and Leslie Mann) and HELLO! via Yahoo (Dec 8 event at the Academy Museum, black midi dress, two braids pinned up at the back). Photo is a 2017 concert shot, not from the luncheon. Extra news post (extraSlot news), no planned beat moved. X written first, as its own post.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on the fan reaction, then the checkable facts: a surprise appearance at the Chanel Academy luncheon on Dec 8, black Chanel, folklore-style braids and a Jessica Alba reunion. The photo is a real shot of Taylor in black but from 2017, not this event.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-09T15:55:57.380Z",
+      "fromBodyHash": "sha256:221f840c1323194c124df600ec0e3d46cb20aa7e7971b5301b7354b6b7ccaec7",
+      "changes": "I rewrote the middle so it sounds like a fan talking to friends instead of a news recap, which was the judge's onVoice complaint.\n\n- **Event name:** I cut \"presented by Chanel\" so the name reads casually. Chanel is still in the post through the black Chanel dress.\n- **Claims kept:** \"Surprise appearance\" became \"popped up\". The date, the dress, the folklore-style braids and the Jessica Alba photo are all still there, and the link is unchanged.\n- **New opener:** I replaced \"i'm not okay\" with \"Taylor just popped up\". It doesn't start like the Instagram caption, which opens with \"the braids\", and it avoids every opener on the banned list.\n- **Ending:** It now ends on a reaction, \"the squad reunion of my dreams\", instead of a recap. Bad Blood had a big group cast, but if the judge reads \"squad\" as a new claim, \"the reunion of my dreams\" is a safer swap.\n- **Other platform:** I avoided the Instagram caption's \"my 2015 heart\" line and its sentence shapes.\n- **Rest of the rubric:** There are no em dashes, contrast frames, tag-a-friend lines or closing aphorism, and only one emoji. It's well under 280 characters, since X counts the link as 23."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-09T15:56:05.674Z",
+      "bodyHash": "sha256:f981161e26b5ef3de961f5302529873239aee63240ee1a11ec02323e588e14d4",
+      "sig": "c8b94dc9bf56aecbb76abe7fa94c958b7015f84704cc25ed6e9aa9114ced3cbb"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-09T15:57:08.326Z",
+    "pr": 7568,
+    "message": "social-tree-approve run 48342607879",
+    "contentHash": "sha256:776d140127ff1ceb07808a2b138a2a46c12c4c450fd19c286d54d6e43853f64d",
+    "mediaDigest": "sha256:6a2dd28fb16f2de74644a0ab44cf419c0dccd2a021a12edf1d0574cb3a904292",
+    "sig": "hmac-sha256:e3bef95f39cb8cc12f74ca9c88956703303fba382e540195f61eb23af241d6b2"
+  }
+}

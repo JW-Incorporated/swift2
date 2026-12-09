@@ -3,6 +3,8 @@
 <!-- ha-format: 2. Machine record: nothing here needs you. One line per item, newest first.
      Full bodies are in git history. Numbers here are never reused. -->
 
+- #156 · 2026-12-09 · skip · #6329 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6329 -->
+- #157 · 2026-12-09 · skip · #6644 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6644 -->
 - #170 · 2026-12-07 · done · #6396 has had no activity for 4 days — "auto-closed: issue-closed 6396 passed 2026-12-07" · by auto-close · <!-- marjorie-chase: 96h issue=6396 -->
 - #184 · 2026-12-07 · done · #7245 has had no activity for 4 days — "auto-closed: issue-closed 7245 passed 2026-12-07" · by auto-close · <!-- marjorie-chase: 96h issue=7245 -->
 - #155 · 2026-12-02 · done · Give the ops-fixer a turn budget it can finish in — "auto-closed: issue-closed 7217 passed 2026-12-02" · by auto-close

@@ -5603,6 +5603,16 @@ export default {
             kind: 'primary',
             focalPoint: '50% 25%',
           },
+          // Frame 03 of the same announcement set (looking up at the camera,
+          // the six LPs fanned around her). Verified 2026-12-09: HTTP 200,
+          // image/jpeg, 1548px wide, downloaded and viewed.
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2025/05/03-taylor-swift-with-albums-2025-billboard-1548.jpg',
+            focalPoint: '47% 20%',
+            credit: 'Courtesy of Taylor Swift (via Billboard)',
+            caption: 'Looking up at the camera with the six reclaimed records fanned around her, from the same announcement shoot.',
+            kind: 'primary',
+          },
         ],
       },
     },

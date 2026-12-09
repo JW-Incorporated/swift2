@@ -16,6 +16,73 @@ export default {
   eraSlug: 'the-life-of-a-showgirl',
   items: [
     {
+      // Content Shift (Vault Run 2026-12-09), intake #7556 (appearance-
+      // discovery, TODAY). TODAY upload oEmbed-verified 2026-12-09: HTTP 200,
+      // author_name "TODAY", title unchanged since detection. Read this run:
+      // Us Weekly via Yahoo (announcement date, her Instagram Stories reaction,
+      // quoted verbatim) and NBC Los Angeles (the six-song field, her four
+      // earlier song nominations, no wins, the Jan. 10 ceremony). Count note:
+      // Us Weekly calls it her sixth Globe nomination overall, which includes
+      // the 2024 box-office nod for the Eras Tour film; NBC counts song nods
+      // only. The copy says "fifth for an original song," which both support.
+      // Redlines: clean.
+      slug: 'showgirl-2027-golden-globe-nomination-i-knew-it-i-knew-you',
+      significance: 'notable',
+      year: 2026,
+      month: 12,
+      day: 7,
+      category: 'music',
+      title: '"I Knew It, I Knew You" lands a Golden Globe nomination for Best Original Song',
+      snippet:
+        'The Toy Story 5 song she wrote with Jack Antonoff is up for Best Original Song at the 84th Golden Globes, her fifth nomination in the category. She has never won a Globe.',
+      sourceUrl: 'https://www.nbclosangeles.com/entertainment/entertainment-news/taylor-swift-golden-globes-nomination-best-original-song/3980113/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'The 2027 Golden Globe nominations were announced on Monday, Dec. 7, 2026, and "I Knew It, I Knew You," the song Taylor wrote with Jack Antonoff for Toy Story 5, is up for Best Original Song. It shares the field with "La Nieve" from La Bola Negra, "This City May Have Chewed Me Up (But It Hasn\'t Spit Me Out)" from The Debut, "The Better Part of Bravery" from Wildwood, "When I\'m Home" from The Odyssey and "Your God Is Sleeping" from Behemoth!\n\nIt is her fifth Globe nomination for an original song, after "Safe & Sound" from The Hunger Games, "Sweeter Than Fiction" from One Chance, "Beautiful Ghosts" from Cats and "Carolina" from Where the Crawdads Sing. She has not won one yet. The nomination follows the song\'s Song of the Year and Best Song Written for Visual Media nods at the Grammys three weeks earlier, and a press conference she did for Globe voters in November.\n\nShe answered on her Instagram Stories with a picture of the cowgirl Jessie: "Blown away by this honor!! I share my giddiness with my friend Jack Antonoff (the Woody to my Jessie 🤠)." The 84th Golden Globe Awards are on Sunday, Jan. 10, 2027, at the Beverly Hilton.',
+        video: {
+          youtubeId: 'd0KV8K2dg10',
+          title: '‘The Odyssey,’ Taylor Swift, ‘Beef,’ Score Golden Globe Nods',
+        },
+        sources: [
+          {
+            outlet: 'TODAY (YouTube)',
+            url: 'https://www.youtube.com/watch?v=d0KV8K2dg10',
+            source_title: '‘The Odyssey,’ Taylor Swift, ‘Beef,’ Score Golden Globe Nods',
+            publisher: 'NBC News / TODAY (official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-12-09',
+            reliability_score: 4,
+            notes: 'TODAY\'s nominations-morning segment, uploaded Dec. 8, 2026. oEmbed-verified this run.',
+          },
+          {
+            outlet: 'NBC Los Angeles',
+            url: 'https://www.nbclosangeles.com/entertainment/entertainment-news/taylor-swift-golden-globes-nomination-best-original-song/3980113/',
+            source_title: 'Taylor Swift gets Golden Globe nod for Best Original Song. Will 5th time be a charm?',
+            publisher: 'NBC Los Angeles',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-09',
+            reliability_score: 4,
+            notes:
+              'Dec. 8, 2026; read in full. Primary for the six nominated songs, her four earlier song nominations, no wins, and the Jan. 10, 2027 ceremony at the Beverly Hilton.',
+          },
+          {
+            outlet: 'Us Weekly',
+            url: 'https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-reacts-2027-golden-234421784.html',
+            source_title: "Taylor Swift Reacts to 2027 Golden Globe Nomination for 'Toy Story 5' Song 'I Knew It, I Knew You'",
+            publisher: 'Us Weekly (via Yahoo Entertainment)',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-09',
+            reliability_score: 3,
+            notes:
+              'By Samantha Benitz, Dec. 7, 2026; read in full. Primary for the Dec. 7 announcement date and her Instagram Stories reaction, quoted verbatim.',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift (Vault Run 2026-12-09), MFA follow-up from intake #7547
+      // is folded into this moment's last paragraph (enrich, not duplicate).
       // Content Shift (Vault Run 2026-11-17, second run), intake #6938. WBUR
       // (Andrea Shea) and CBS Boston (Neal Riley) both loaded and read in
       // full; every date, object and quote below is from those two. The
@@ -36,7 +103,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'The Museum of Fine Arts, Boston announced on Tuesday, Nov. 17, 2026 that "Taylor Swift: The Eras Collection" opens there on April 10, 2027 and runs through Aug. 15. The museum describes it as "more than 50 iconic costumes, instruments and objects from the musician\'s archive." It is the first exhibition in the MFA\'s history dedicated solely to a musician, and Boston is the collection\'s only stop.\n\nLike the Eras Tour, the show covers her whole career, with vignettes built around "Tim McGraw" from 2006 at one end and "The Fate of Ophelia" from 2025 at the other. The objects named so far include a blood-red Alberta Ferretti gown, the green Gibson J-180 acoustic guitar, the midnight-blue crystal Zuhair Murad bodysuit, the Deering banjo from the Speak Now tour, the mandolin from the 2020 "willow" video and the typewriter from the 2024 "Fortnight" video.\n\nKristen Hoskins, the MFA\'s director of public programs, co-curated it with Jared Katz, its curator of musical instruments. Hoskins said she was excited to welcome "especially Swifties, whose passion and community building are an essential part of Taylor\'s story." Katz called the pieces "instruments and costumes from all of Taylor\'s eras, which represent a remarkable musical journey across genres over the last 20 years." Timed tickets cost $40 and go on public sale at 6 p.m. on Dec. 13, her 37th birthday. The museum will stay open until 10 p.m. on Saturdays while the show is up.',
+          'The Museum of Fine Arts, Boston announced on Tuesday, Nov. 17, 2026 that "Taylor Swift: The Eras Collection" opens there on April 10, 2027 and runs through Aug. 15. The museum describes it as "more than 50 iconic costumes, instruments and objects from the musician\'s archive." It is the first exhibition in the MFA\'s history dedicated solely to a musician, and Boston is the collection\'s only stop.\n\nLike the Eras Tour, the show covers her whole career, with vignettes built around "Tim McGraw" from 2006 at one end and "The Fate of Ophelia" from 2025 at the other. The objects named so far include a blood-red Alberta Ferretti gown, the green Gibson J-180 acoustic guitar, the midnight-blue crystal Zuhair Murad bodysuit, the Deering banjo from the Speak Now tour, the mandolin from the 2020 "willow" video and the typewriter from the 2024 "Fortnight" video.\n\nKristen Hoskins, the MFA\'s director of public programs, co-curated it with Jared Katz, its curator of musical instruments. Hoskins said she was excited to welcome "especially Swifties, whose passion and community building are an essential part of Taylor\'s story." Katz called the pieces "instruments and costumes from all of Taylor\'s eras, which represent a remarkable musical journey across genres over the last 20 years." Timed tickets cost $40 and go on public sale at 6 p.m. on Dec. 13, her 37th birthday. The museum will stay open until 10 p.m. on Saturdays while the show is up.\n\nThe demand showed up before a single ticket went on general sale. In the two weeks after the announcement the MFA sold more than 4,076 new memberships, and more than 11,880 tickets were already reserved, far ahead of the early demand for its recent Winslow Homer and Van Gogh shows. Hoskins said the project kept growing once the museum started talking with Taylor\'s team: "it grew to represent a bigger space in the museum and a bigger breadth of her work."',
         sources: [
           {
             outlet: 'WBUR',
@@ -59,6 +126,17 @@ export default {
             reliability_score: 4,
             notes:
               'By Neal Riley, Nov. 17, 2026; read in full. Independently confirms the title, the April 10 to Aug. 15 run and the museum\'s "more than 50" objects line.',
+          },
+          {
+            outlet: 'The Boston Globe',
+            url: 'https://www.bostonglobe.com/2026/12/07/arts/taylor-swift-exhibit-mfa-tickets-memberships/',
+            source_title: "How one young curator's Taylor Swift idea immediately turned into a membership bonanza for the MFA",
+            publisher: 'The Boston Globe',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-09',
+            reliability_score: 4,
+            notes:
+              'By Mark Shanahan, Dec. 7, 2026; read in full. Primary for the two-week membership and reservation figures, the Homer and Van Gogh comparison, and the Hoskins quote (intake #7547).',
           },
         ],
         // Downloaded and viewed 2026-11-17: HTTP 200, image/jpeg, 1200x630.
