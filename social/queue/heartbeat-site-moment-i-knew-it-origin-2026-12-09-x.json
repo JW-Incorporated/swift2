@@ -3,7 +3,9 @@
   "lane": "calendar",
   "mediaKind": "photo",
   "photoId": "wikimedia-56883641",
-  "media": ["/social/library/photos/wikimedia-56883641.jpg"],
+  "media": [
+    "/social/library/photos/wikimedia-56883641.jpg"
+  ],
   "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
   "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0735_edited_(32314192664).jpg",
   "altText": [
@@ -11,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-09T22:00:00Z",
   "campaign": "heartbeat:site-moment:i-knew-it-origin:2026-12-09",
-  "body": "i'm never hearing this one the same way again 😭\n\n\"I Knew It, I Knew You\" started with one small, throwaway Jessie moment Taylor caught in a rough cut of Toy Story 5, about toys being here to help their kids along. one line and she just knew 🧸\n\nhttps://www.longlivets.com/?item=vault-tloas-at-a-toy-story-5-awards-q-a-taylor-names-the-scene-that-beca&utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "body": "Jessie being the reason \"I Knew It, I Knew You\" exists has me in pieces 😭\n\nTaylor caught a small throwaway Jessie moment in a rough cut of Toy Story 5, about toys being here to help their kids along, and the song grew from that 🧸\n\nhttps://www.longlivets.com/?item=vault-tloas-at-a-toy-story-5-awards-q-a-taylor-names-the-scene-that-beca&utm_source=x&utm_medium=social&utm_campaign=heartbeat",
   "why": "Dec 9 NEWS RESERVE #1, 22:00Z: the calendar's named fallback (intake #7522, where the song came from). Linked site item vault-tloas-at-a-toy-story-5-awards-q-a-taylor-names-the-scene-that-beca (seed: supabase/seed/content/the-life-of-a-showgirl.mjs; source Billboard, Melinda Newman, Dec 6 2026) records the Dec 6 2026 Toy Story 5 awards Q&A at the DGA Theater, Conan O'Brien moderating, where Taylor said Jessie's line \"We're just here to help them along\" in an early cut was the moment, and her words \"Oh, that! That's the song!\". The caption paraphrases that line (toys here to help their kids along) rather than quoting it, so it differs from the IG sibling, which carries both quotes verbatim. The site's record of her account is that panel, not the Julia Roberts sit-down the calendar named, so this links the panel item. Not a nomination post. Uncovered events #7545 (Diane Warren, People Dec 6, older than 48h) and #7543 (a public dispute) were not taken for the reserve. Photo = pre-computed never-used pick, downloaded and viewed (Super Saturday Night, Feb 2017); not claimed as from the panel. Credit on IG.",
   "critique": {
     "v": 1,
@@ -24,7 +26,28 @@
     },
     "total": 21,
     "rationale": "Feeling first without naming the song, then the throwaway Jessie line in a rough cut that started it, faithful to the site item. The photo is a real credited Taylor tile but not from the panel, so it supports rather than argues.",
-    "rulesChecked": ["L003", "L002"],
-    "revision": 1
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-09T11:07:44.456Z",
+      "fromBodyHash": "sha256:f41aafb9ef4130549c2fd5c400c2979ef49981cbb5a0f2e4f9087e5200c6c04e",
+      "changes": "I fixed the two formula frames the judge flagged.\n\n- **New opening line:** I cut the stock opener \"never hearing this one the same way again.\" The new first line still leads with the feeling, but it's tied to the actual detail, which is Jessie being the reason the song exists.\n- **New ending:** I removed the closing line \"one line and she just knew,\" because it restated the post. The caption now ends on the story itself: \"the song grew from that.\"\n- **Facts and link unchanged:** It still has the same facts (the Jessie moment, the Toy Story 5 rough cut, toys being here to help their kids along) and the same X link. I added nothing new.\n- **Still different from the Instagram version:** It opens with different words and has a different sentence shape from that caption.\n- **Within the limits:** There are 2 emoji, no em dashes, and it fits under 280 characters with the link counted at X's 23."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-09T11:08:24.747Z",
+      "bodyHash": "sha256:52d06c2840cafdb8df61c2b5f25107dfe3309ecdbb7eb7ed298b8bbb94e8e5d7",
+      "sig": "4d42fbde3c850e0bbafc64909f40b0d94c505f2211cf9d4930c6a2b62708514f"
+    }
   }
 }

@@ -4,7 +4,9 @@
   "mediaKind": "photo",
   "photoEra": "debut",
   "photoId": "debut-yahoo-2007-3",
-  "media": ["/social/library/photos/taylor-debut-yahoo-2007-3.jpg"],
+  "media": [
+    "/social/library/photos/taylor-debut-yahoo-2007-3.jpg"
+  ],
   "mediaCredit": "Yahoo! Blog (CC BY 2.0), via Wikimedia Commons",
   "mediaSource": "https://commons.wikimedia.org/wiki/File:Terry_%26_Filo_honor_country_music_star_Taylor_Swift_1.jpg",
   "altText": [
@@ -12,7 +14,7 @@
   ],
   "scheduledAt": "2026-12-10T22:00:00Z",
   "campaign": "thread:easter-eggs:origin-story:2026-12-hero",
-  "body": "OMG the chills when you first realize she's been leaving notes for us this whole time\n\nbefore the countdown clocks and the music video clues, there was a lyric booklet. Taylor's 2006 debut album hid messages in random capital letters scattered through the printed lyrics, and the only way to find them was to read every single word.\n\nshe loved it enough to do it again in the Fearless liner notes in 2008, dropping hints about what inspired each song.\n\nthat little habit grew into everything on the Clue Web, where all 30 eggs connect back to each other 🔍\n\nsend this to the friend who still reads every liner note\n\nfollow the threads on longlivets.com (link in bio)\nlonglivets.com/?lens=easter-eggs&utm_source=instagram&utm_medium=social&utm_campaign=thread\n\n📸 Yahoo! Blog (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #TaylorSwiftEasterEggs",
+  "body": "the chills I get flipping through her 2006 debut lyric booklet now, knowing those stray capital letters in the printed lyrics were hidden messages the whole time 🥹 you had to read every single word to catch them\n\nand she loved it enough to do it again in the Fearless liner notes in 2008, slipping in hints about what inspired each song. I adore that she just kept going\n\nmy favorite thing on the Clue Web is watching all 30 eggs connect back to each other 🔍\n\nfollow the threads on longlivets.com (link in bio)\nlonglivets.com/?lens=easter-eggs&utm_source=instagram&utm_medium=social&utm_campaign=thread\n\n📸 Yahoo! Blog (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #TaylorSwiftEasterEggs",
   "why": "Clue Web December hero, 12-10 22:00Z, last day of the window, angle origin-story. Facts are off the live Clue Web lens seed (supabase/seed/lenses/egg-nodes.mjs): egg-capitals-debut (2006, debut liner notes hide messages in randomized capital letters scattered through the printed lyrics) and egg-capitals-fearless (2008, Fearless liner notes continue the hidden capitals to drop clues about each song's inspiration), both sourced to Yahoo Entertainment's easter-egg history. '30 eggs' = EGG_NODES.length in that seed file, counted this run. Share hook grounded in the liner-note subject. Themed beat: photoEra debut, photos.eras.debut.next, downloaded and viewed (Taylor at Yahoo, 2007); not claimed as the booklet.",
   "critique": {
     "v": 1,
@@ -25,7 +27,28 @@
     },
     "total": 21,
     "rationale": "Opens on the first-time thrill, then tells one origin, the debut booklet's hidden capitals and their Fearless sequel, straight off the lens. The debut-era photo puts the teenage songwriter who started it in frame.",
-    "rulesChecked": ["L003", "L002"],
-    "revision": 1
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-09T11:07:56.766Z",
+      "fromBodyHash": "sha256:70862df3392d2825eea4ccefa7d03b6e524f42d862fc3116698f3d327a9ed5f7",
+      "changes": "I rewrote the caption to fix the three dimensions that failed (onVoice, formula, notEmbarrassed) and kept specific at 4.\n\n- **Voice:** It's now first person from start to finish. It opens with the fan's own chills over the 2006 lyric booklet and keeps the gush going with \"I adore that she just kept going\" and \"my favorite thing on the Clue Web.\" The middle section no longer reads like a narrated history lesson.\n- **Formula:** I removed the tag-a-friend line (\"send this to the friend who…\") and the \"before X, there was Y… grew into everything\" origin-story build. There are no em dashes and no contrast frames.\n- **Facts and links:** These are the same as before: the 2006 debut booklet's capital letters spelling hidden messages, reading every word to find them, the 2008 Fearless liner notes with hints about what inspired each song, and the Clue Web's 30 connected eggs. Both links, the photo credit and the hashtags are unchanged. Nothing new was added.\n- **Opening and sibling:** The new opener isn't on the banned list. The wording and sentence structure are clearly different from the X version (for example, it says \"stray capital letters\" rather than \"weird/random capitals\")."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-09T11:08:34.740Z",
+      "bodyHash": "sha256:dc14b51f64604c1fee8368dcfce4227f46ff90b404156d590c6be1a045c3cec8",
+      "sig": "60824a4ce3cad57423c9de3c66680c502bd1e2f674c19e0a9ee7b579c378c9b1"
+    }
   }
 }

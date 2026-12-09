@@ -3,7 +3,9 @@
   "lane": "calendar",
   "mediaKind": "photo",
   "photoId": "wikimedia-56883641",
-  "media": ["/social/library/photos/wikimedia-56883641.jpg"],
+  "media": [
+    "/social/library/photos/wikimedia-56883641.jpg"
+  ],
   "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
   "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0735_edited_(32314192664).jpg",
   "altText": [
@@ -11,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-09T22:00:00Z",
   "campaign": "heartbeat:site-moment:i-knew-it-origin:2026-12-09",
-  "body": "there's a special kind of ache in finding out a song you already love came from one tiny real moment 🥹\n\nwatching an early cut of Toy Story 5, Taylor was struck by Jessie realizing she really had mattered to Emily, her first owner, then wrestling with whether she was still any use at all.\n\nuntil Jessie tells the other toys, almost in passing, \"We're just here to help them along.\" and Taylor's reaction, in her own words: \"Oh, that! That's the song!\"\n\nshe told the story of \"I Knew It, I Knew You\" on Sunday at a Toy Story 5 awards Q&A in LA with Conan O'Brien moderating (Billboard has the full panel), and she still has the Toy Story VHS she first watched at five. \"You keep these little tokens, these souvenirs from your journey through personhood.\"\n\nsend this to whoever still has their childhood tape in a box somewhere\n\nthe whole panel is on longlivets.com (link in bio)\nlonglivets.com/?item=vault-tloas-at-a-toy-story-5-awards-q-a-taylor-names-the-scene-that-beca&utm_source=instagram&utm_medium=social&utm_campaign=heartbeat\n\n📸 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #ToyStory5",
+  "body": "my heart is a puddle over this one 🥹\n\nso Taylor was watching an early cut of Toy Story 5, and what stopped her was Jessie realizing she really had mattered to Emily, her first owner, then wrestling with whether she was still any use at all. then Jessie tells the other toys, almost in passing, \"We're just here to help them along.\" and Taylor, in her own words: \"Oh, that! That's the song!\"\n\nthat's where \"I Knew It, I Knew You\" came from. she told the story on Sunday at a Toy Story 5 awards Q&A in LA with Conan O'Brien moderating (Billboard has the full panel too), and i'm honestly undone that she still has the Toy Story VHS she first watched at five. \"You keep these little tokens, these souvenirs from your journey through personhood.\" i felt that one right in my chest 🧸\n\nthe whole panel is on longlivets.com (link in bio)\nlonglivets.com/?item=vault-tloas-at-a-toy-story-5-awards-q-a-taylor-names-the-scene-that-beca&utm_source=instagram&utm_medium=social&utm_campaign=heartbeat\n\n📸 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #ToyStory5",
   "why": "Dec 9 NEWS RESERVE #1, 22:00Z: the calendar's named fallback (intake #7522, where the song came from). Every fact is on the linked site item vault-tloas-at-a-toy-story-5-awards-q-a-taylor-names-the-scene-that-beca (seed: supabase/seed/content/the-life-of-a-showgirl.mjs; source Billboard, Melinda Newman, Dec 6 2026): Sunday Dec 6 2026 Toy Story 5 awards Q&A at the DGA Theater in Los Angeles, Conan O'Brien moderating; Jessie mattering to Emily, her first owner; \"Am I a bad toy? Am I useless?\"; \"We're just here to help them along\"; \"Oh, that! That's the song!\"; she first saw Toy Story at five and kept the VHS; the \"souvenirs from your journey through personhood\" quote. All quotes verbatim. Share hook grounded in her VHS story. The calendar named the Julia Roberts sit-down, but the site records her account at this panel, so it links the panel item. Photo = pre-computed never-used pick, downloaded and viewed (Feb 2017); not claimed as from the panel.",
   "critique": {
     "v": 1,
@@ -24,7 +26,28 @@
     },
     "total": 21,
     "rationale": "Opens on the ache of learning a loved song's origin without naming it, then tells her own account of the Jessie scene with every quote verbatim off the site item. The photo is a real credited Taylor tile, supportive rather than essential.",
-    "rulesChecked": ["L003", "L002"],
-    "revision": 1
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-09T11:07:32.421Z",
+      "fromBodyHash": "sha256:065f30681850290051865ce76ce553709797fee03f96eddb76aa19a025d0451c",
+      "changes": "I cut the \"send this to whoever…\" line, which was a share-with-a-friend call to action, and I swapped the stock \"special kind of ache\" opener for a new first-person line. That should fix formula. For onVoice, I changed the news-style third-person recap into me talking to friends: it starts with \"so Taylor was watching…\", adds \"that's where … came from\" and \"i'm honestly undone\", and ends with \"i felt that one right in my chest\". It has no em dashes and no closing aphorism. All the facts, quotes, the Billboard mention, the link, the photo credit and the hashtags are unchanged. The wording and sentence structure are clearly different from the X sibling."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-09T11:08:18.681Z",
+      "bodyHash": "sha256:f3d8b0e9810e3e1e87124344e7d5d05f6f670d40270b379ead09a6f6e0748914",
+      "sig": "22106cc8f7cb5bc26a03917725b975eeb3841a5a73bb2b5258910c86b66b675d"
+    }
   }
 }
