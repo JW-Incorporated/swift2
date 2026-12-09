@@ -27,13 +27,37 @@ so far".
 
 Stories: 107
 
+## Taylor Swift Nominated for Golden Globe for Best Original Song
+
+- first seen: 2026-12-09 02:16 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has received a nomination for the Golden Globe Award for Best Original Song, marking her fifth nomination in this category. The announcement highlights her continued recognition in the music industry.
+- sources:
+  - [unverified] NBC Los Angeles — https://www.nbclosangeles.com/entertainment/entertainment-news/taylor-swift-golden-globes-nomination-best-original-song/3980113/
+
+## Golden Globe Voters Compared to Taylor Swift Fans by Journalist
+
+- first seen: 2026-12-09 02:16 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A journalist made a comparison between Golden Globe voters and Taylor Swift fans, suggesting similarities in their behaviors. This comment highlights the dynamics of awards voting in relation to fan culture.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/journalist-says-golden-globe-voters-013053843.html
+
+## Taylor Swift Attends Academy Women’s Luncheon with Celebrities
+
+- first seen: 2026-12-09 02:16 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was spotted at the Academy Women’s Luncheon at the Academy Museum, mingling with stars like Jessica Alba and Eva Longoria. The event featured various A-list actresses and producers, making it a notable gathering in the industry.
+- sources:
+  - [established] Deadline — Taylor Swift tag — https://deadline.com/gallery/oscar-womens-luncheon-photos/
+
 ## Taylor Swift Appears in Black Dress at Academy Luncheon
 
 - first seen: 2026-12-09 01:18 UTC | category: fashion | importance: 7
-- verification_status: rumor | source_count: 1
+- verification_status: single_source | source_count: 1
 - summary: Taylor Swift made a surprise appearance at an Academy luncheon in Los Angeles, stunning attendees in a figure-hugging black dress. Her fashion choice has garnered attention from multiple outlets.
 - sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-wears-figure-hugging-010319322.html
+  - [established] People — https://people.com/taylor-swift-academy-luncheon-black-dress-photos-12352477
 
 ## Taylor Swift Surprises at Academy and Chanel Women’s Luncheon
 
@@ -892,27 +916,3 @@ Stories: 107
 - summary: Actress Justine Bateman has publicly criticized Taylor Swift's comments regarding sexism in Hollywood, calling them 'utter bulls—t'. This controversy highlights differing views on the industry's gender dynamics.
 - sources:
   - [unverified] Page Six — https://pagesix.com/2026/12/05/entertainment/actress-justine-bateman-slams-taylor-swifts-utter-bullst-hollywood-sexism-claims/
-
-## Taylor Swift Takes on Role as Her Own Creative Director
-
-- first seen: 2026-12-06 02:17 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has taken the initiative to serve as her own creative director, showcasing her multifaceted talent and approach to her work. This decision highlights her creative independence and can serve as an inspiration to others in the industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/taylor-swift-her-own-creative-090000073.html
-
-## Taylor Swift and Jensen Huang Use Same Private Jet Company
-
-- first seen: 2026-12-06 02:17 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift and Jensen Huang are reported to share the same private jet company, as noted in a recent piece by Private Jet Card Comparisons. This detail highlights the luxurious travel habits of both public figures.
-- sources:
-  - [unverified] Private Jet Card Comparisons — https://privatejetcardcomparisons.com/2026/12/05/jensen-huang-taylor-swift-share-same-private-jet-company/
-
-## Taylor Swift's Viral 'Pregnancy' Sweatshirt Was Long in Her Closet
-
-- first seen: 2026-12-06 02:17 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift recently donned a sweatshirt that went viral for its alleged pregnancy reference, revealing that it had been in her closet for several years before she wore it.
-- sources:
-  - [unverified] TMZ — https://www.tmz.com/2026/12/04/taylor-swift-viral-pregnancy-sweatshirt-purchased-years-ago/
