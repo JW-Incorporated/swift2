@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 104
+Stories: 105
+
+## Gift Ideas Inspired by Taylor Swift Beyond Tour Merchandise
+
+- first seen: 2026-12-09 00:22 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article lists 31 unique gifts related to Taylor Swift that offer more sentimental value than typical tour merchandise. This selection aims to cater to fans looking for meaningful items connected to the artist.
+- sources:
+  - [unverified] Yahoo — https://shopping.yahoo.com/gift-ideas/articles/behold-ultimate-taylor-swift-themed-194800466.html
 
 ## Taylor Swift concludes Eras Tour in 2024
 
