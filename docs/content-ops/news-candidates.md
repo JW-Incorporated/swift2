@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Rock Hall Organizes Taylor Swift Scavenger Hunt for Birthday Weekend
+
+- first seen: 2026-12-09 21:51 UTC | category: tour | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: In celebration of Taylor Swift's birthday weekend, the Rock and Roll Hall of Fame is hosting a scavenger hunt. This event invites fans to engage with activities dedicated to the singer.
+- sources:
+  - [unverified] FOX 8 News — https://fox8.com/news/rock-hall-hosts-taylor-swift-scavenger-hunt-in-honor-of-singers-birthday-weekend/
+
 ## Former Chiefs Player's Wife Commends Taylor Swift's Kindness
 
 - first seen: 2026-12-09 19:51 UTC | category: sighting | importance: 5
@@ -158,10 +166,11 @@ Stories: 120
 ## Travis Kelce comments on Taylor Swift's NFL fan behavior
 
 - first seen: 2026-12-09 14:21 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Travis Kelce remarked that Taylor Swift engages with the game like any typical NFL fan, expressing frustration towards referees. This highlights her growing presence in the sports world alongside Kelce.
 - sources:
   - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-ripping-refs-like-nfl-fan-travis-kelce-says
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-best-201543324.html
 
 ## Taylor Swift's Notable Appearances in 2023
 
@@ -252,14 +261,6 @@ Stories: 120
 - sources:
   - [unverified] HELLO! — https://www.hellomagazine.com/us/939704/taylor-swift-stuns-in-figure-hugging-black-chanel-dress-at-surprise-hollywood-appearance/
 
-## Suggestions for Taylor Swift's Birthday Dining in Cincinnati
-
-- first seen: 2026-12-09 05:26 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The Cincinnati Enquirer has compiled a list of 10 restaurants that Taylor Swift can explore for her upcoming birthday celebration in Cincinnati.
-- sources:
-  - [unverified] Cincinnati Enquirer — https://www.cincinnati.com/story/entertainment/2026/12/09/10-cincinnati-restaurants-taylor-swift-celebrate-birthday-dec-13/93086415007/
-
 ## Taylor Swift Wears Black Dress at A-List Luncheon
 
 - first seen: 2026-12-09 05:26 UTC | category: fashion | importance: 5
@@ -267,6 +268,14 @@ Stories: 120
 - summary: Taylor Swift was spotted wearing a black dress at an A-list luncheon, showcasing her continued fashion presence. Photos from the event highlight her stylish appearance.
 - sources:
   - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/08/taylor-swift-academy-luncheon-outfit/93153760007/
+
+## Suggestions for Taylor Swift's Birthday Dining in Cincinnati
+
+- first seen: 2026-12-09 05:26 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The Cincinnati Enquirer has compiled a list of 10 restaurants that Taylor Swift can explore for her upcoming birthday celebration in Cincinnati.
+- sources:
+  - [unverified] Cincinnati Enquirer — https://www.cincinnati.com/story/entertainment/2026/12/09/10-cincinnati-restaurants-taylor-swift-celebrate-birthday-dec-13/93086415007/
 
 ## Jenna Bush Hager Addresses Taylor Swift Pregnancy Rumors
 
@@ -320,10 +329,11 @@ Stories: 120
 ## Taylor Swift Surprises at Academy and Chanel Women’s Luncheon
 
 - first seen: 2026-12-09 01:18 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: Taylor Swift made a surprise appearance at the Academy and Chanel Women’s Luncheon held in Los Angeles. The event drew attention with her unexpected attendance.
 - sources:
   - [established] Deadline — https://deadline.com/gallery/oscar-womens-luncheon-photos/
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-makes-surprise-appearance-los-angeles-pregnancy-rumors
   - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/movies/movie-news/taylor-swift-appearance-academy-womens-luncheon-chanel-1236772552/
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/columns/taylor-swift-surprise-appearance-academy-chanel-womens-luncheon-1236969465/
   - [established] Vogue — https://www.vogue.com/slideshow/taylor-swift-academy-womens-luncheon-chanel
@@ -1011,11 +1021,3 @@ Stories: 120
 - summary: Taylor Swift surprised fans with an onstage appearance while wearing a little black dress, drawing attention amid ongoing pregnancy rumors.
 - sources:
   - [unverified] Yahoo News UK — https://uk.news.yahoo.com/taylor-swift-36-turns-heads-215052543.html
-
-## Taylor Swift Charged an Additional $133K in NYC Property Taxes
-
-- first seen: 2026-12-06 23:01 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift has been assessed an extra $133,000 in property taxes for her New York City residence. This news comes amidst ongoing discussions about celebrity tax obligations.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-faces-133k-extra-214805695.html
