@@ -1,0 +1,65 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoEra": "debut",
+  "photoId": "debut-yahoo-2007-3",
+  "media": [
+    "/social/library/photos/taylor-debut-yahoo-2007-3.jpg"
+  ],
+  "mediaCredit": "Yahoo! Blog (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Terry_%26_Filo_honor_country_music_star_Taylor_Swift_1.jpg",
+  "altText": [
+    "A young Taylor Swift in a white dress standing with two hosts during her 2007 debut-era appearance at Yahoo."
+  ],
+  "scheduledAt": "2026-12-10T22:00:00Z",
+  "campaign": "thread:easter-eggs:origin-story:2026-12-hero",
+  "body": "those random capitals scattered through Taylor's 2006 debut liner notes spelled out secret messages and my heart still does a little flip about it 🔍 she loved the trick enough to pull it again in Fearless 🥹\n\nhttps://www.longlivets.com/?lens=easter-eggs&utm_source=x&utm_medium=social&utm_campaign=thread",
+  "why": "Clue Web December hero, 12-10 22:00Z, last day of the window, angle origin-story. Facts are off the live Clue Web lens seed (supabase/seed/lenses/egg-nodes.mjs): egg-capitals-debut (2006, debut liner notes hide messages in randomized capital letters scattered through the printed lyrics; source Yahoo Entertainment, 'history of Taylor Swift's easter eggs') and egg-capitals-fearless (2008, she continued the hidden-capitals tradition in the Fearless liner notes). These are the lens's earliest clue nodes. Themed beat: photoEra debut, photos.eras.debut.next, downloaded and viewed (Taylor at Yahoo, 2007, debut era); not claimed as the booklet.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Leads with the thrill of realizing the capitals were deliberate, then the dated origin straight off the Clue Web lens. A debut-era photo of teenage Taylor ties the image to the exact era the habit started.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-09T11:08:07.357Z",
+      "fromBodyHash": "sha256:b692b698cbf19eebdfc400241e6c9976a8b2d2e0bf90a91f9d36a49b070eb327",
+      "changes": "I rewrote the caption for the three dimensions that failed:\n\n- **Voice (scored 2):** It's now a first-person reaction (\"my heart still does a little flip about it\") rather than a history lesson. The Fearless line now sounds like a fan who loves the trick, not a list of facts.\n- **Formula (scored 3):** I cut the \"it all started in…\" opener, which the judge called an origin-story frame. The new opener isn't on the banned list, and there are no contrasts, closing aphorisms, calls to action or em dashes.\n- **Not embarrassed (scored 3):** Warmer wording and two emoji should make it less of a forgettable explainer.\n\nThe claims and the link are the same as before: the 2006 debut liner notes, the random capitals spelling out messages, and Fearless doing it again. That should keep the specific score at 4. To keep it clearly different from the Instagram caption, I avoided its \"chills\" opener and its phrases \"hidden messages,\" \"printed lyrics\" and \"do it again.\" The caption is well under 280 characters, with the link counted as 23."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-09T11:08:42.825Z",
+      "bodyHash": "sha256:4609d5b81fe6bb703724fc080e48350c9d31cd54cb0d89c08f2ff25f794ae5b0",
+      "sig": "4046a87b29e59ffe82f7c51bed434f61a23bbbe114a7a5c8291ecf0175ceea99"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-09T11:09:23.554Z",
+    "pr": 7562,
+    "message": "social-tree-approve run 48288393411",
+    "contentHash": "sha256:f182a0c47ac4a7a1bd8eeb372402bd9d9c8124a0370f5693667caf895a723916",
+    "mediaDigest": "sha256:80b90c293e45c3475750fdcc1ce95dd2a9c498fb3c073f3eb82057aba37416a6",
+    "sig": "hmac-sha256:fad35b642a125c186db80abdf7b889214fa10226d3dfe36431dff5c28ee11ac4"
+  }
+}
