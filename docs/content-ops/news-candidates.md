@@ -27,6 +27,14 @@ so far".
 
 Stories: 111
 
+## Travis Kelce comments on Taylor Swift's NFL fan behavior
+
+- first seen: 2026-12-09 14:21 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Travis Kelce remarked that Taylor Swift engages with the game like any typical NFL fan, expressing frustration towards referees. This highlights her growing presence in the sports world alongside Kelce.
+- sources:
+  - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-ripping-refs-like-nfl-fan-travis-kelce-says
+
 ## Taylor Swift's Notable Appearances in 2023
 
 - first seen: 2026-12-09 13:21 UTC | category: sighting | importance: 5
@@ -94,10 +102,11 @@ Stories: 111
 ## Jesse Eisenberg Comments on Taylor Swift at Golden Globes
 
 - first seen: 2026-12-09 07:30 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Actor Jesse Eisenberg discusses Taylor Swift's experience at the Golden Globes, suggesting she may have concerns about the event. His remarks highlight a moment of interaction between them.
 - sources:
   - [established] Variety — https://variety.com/2026/tv/news/jesse-eisenberg-taylor-swift-golden-globes-best-original-song-1236969752/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/1-taylor-swift-golden-globes-132134861.html
 
 ## Taylor Swift Revives Hair Look From Six Years Ago
 
@@ -943,12 +952,3 @@ Stories: 111
 - summary: Megyn Kelly has publicly criticized Taylor Swift, claiming that her decision not to showcase her dress to fans is being portrayed as a sexist assault. The comments reflect ongoing discussions about celebrity interactions with their fanbase.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/spinning-sexist-assault-megyn-kelly-123008110.html
-
-## Taylor Swift's $12,000 Accessory Linked to Travis Kelce
-
-- first seen: 2026-12-06 13:56 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen wearing a $12,000 accessory during game day, which has a special connection to NFL player Travis Kelce. The accessory has garnered attention due to its price and association with the athlete.
-- sources:
-  - [unverified] MARCA — https://news.google.com/rss/articles/CBMi_wFBVV95cUxNaEtmYVZOYjAwaDZfZVY1SXhKWDVBLUZYNkcyYktsTXJNM3ZJSVFyT1BTaHp1ZEpzeDlURF81eUJpUXBhZXVYNThXaEU4dk4yV2gxanctR1NYSE9leEZ3aVJpTXREaThYTUc1UzJQTDU1andfcVJFSFpRS1pFRlNSandYWElLbWlSNDNwUmZxbHFkS3VHNE9DMExBYXZjMnpEdVZTemF6bGtVU0JkMm85LUJadzlpWUoyLVhDVWZlZTVTSWRmU2FQWS1kN2p2cUJra2lqWm1qZ1AyNHBmbm9USUttNGFsSXY1RmdmaVFxUlpVQkpmM1FocHdnYk45aG_SAf8BQVVfeXFMTUFOMTlGWk9DQWwxQnVCVGtOSjZjVzJ6bGJmQm9reDdkQlAyMTl2MEZBQkhBSVRzRFNPTFpvZGRlaUpJR0NHb19UU0U4Sy11bmZzVU91OU8xdk52RmlSc09HR3dnY29LcGdfT1RLTUlZc2dJM3ZkVDBnV0RwSzllSG5ScFJ3aHd1QzVaNXhlUnE0YndEb1JtaHhYR25Hc2w1Y1NPeVplaGlaMTZUQS1hb25HSHdXQzkyd0dsbWRXYVZ6N19qQXFRdk04b3A1a2JfYnhiUHhUS25DMmNsZER1ejlyUWEzN0xZLW1qMWJVTFBLXzl5MUI3LURjUjlXdnpr?oc=5
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-s-12-000-game-day-accessory-has-a-special-connection-to-travis-kelce
