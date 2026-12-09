@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 118
+Stories: 119
+
+## Taylor Swift Considers New Career Move Following Oscar Campaign
+
+- first seen: 2026-12-09 17:21 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: According to a report, Taylor Swift is contemplating a significant career decision after her extensive campaign for an Oscar. Details of this potential move have not been disclosed.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-eyes-risky-career-042527844.html
+
+## Travis Kelce Discusses What Triggers Taylor Swift's Strong Reactions
+
+- first seen: 2026-12-09 17:21 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, Travis Kelce shared insights about what situations provoke strong reactions from Taylor Swift, including her use of profanity. The comments provide a glimpse into their dynamic.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/travis-kelce-taylor-swift-f-bombs-football-12360301
 
 ## Travis Kelce Reveals Surprises of Dating Taylor Swift
 
@@ -253,16 +269,6 @@ Stories: 118
   - [established] Deadline — Taylor Swift tag — https://deadline.com/gallery/oscar-womens-luncheon-photos/
   - [established] WWD — https://wwd.com/eye/parties/taylor-swift-maggie-gyllenhaal-chanel-academy-luncheon-2026-1239486679/
 
-## Taylor Swift Appears in Black Dress at Academy Luncheon
-
-- first seen: 2026-12-09 01:18 UTC | category: fashion | importance: 7
-- verification_status: corroborated | source_count: 3
-- summary: Taylor Swift made a surprise appearance at an Academy luncheon in Los Angeles, stunning attendees in a figure-hugging black dress. Her fashion choice has garnered attention from multiple outlets.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/08/style/taylor-swift-makes-appearance-at-academy-and-chanel-luncheon-in-black-dress/
-  - [established] People — https://people.com/taylor-swift-academy-luncheon-black-dress-photos-12352477
-  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-surprise-appearance-academy-luncheon-bun-1239486931/
-
 ## Taylor Swift Surprises at Academy and Chanel Women’s Luncheon
 
 - first seen: 2026-12-09 01:18 UTC | category: sighting | importance: 6
@@ -273,6 +279,16 @@ Stories: 118
   - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/movies/movie-news/taylor-swift-appearance-academy-womens-luncheon-chanel-1236772552/
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/columns/taylor-swift-surprise-appearance-academy-chanel-womens-luncheon-1236969465/
   - [established] Vogue — https://www.vogue.com/slideshow/taylor-swift-academy-womens-luncheon-chanel
+
+## Taylor Swift Appears in Black Dress at Academy Luncheon
+
+- first seen: 2026-12-09 01:18 UTC | category: fashion | importance: 7
+- verification_status: corroborated | source_count: 3
+- summary: Taylor Swift made a surprise appearance at an Academy luncheon in Los Angeles, stunning attendees in a figure-hugging black dress. Her fashion choice has garnered attention from multiple outlets.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/08/style/taylor-swift-makes-appearance-at-academy-and-chanel-luncheon-in-black-dress/
+  - [established] People — https://people.com/taylor-swift-academy-luncheon-black-dress-photos-12352477
+  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-surprise-appearance-academy-luncheon-bun-1239486931/
 
 ## Gift Ideas Inspired by Taylor Swift Beyond Tour Merchandise
 
@@ -1002,11 +1018,3 @@ Stories: 118
 - summary: Justine Bateman's recent criticism of Taylor Swift has led to a divided response among fans regarding the ongoing debate over victimhood in Hollywood. The discussion highlights differing perspectives on celebrity culture.
 - sources:
   - [unverified] Parade Magazine — https://parade.com/news/justine-batemans-taylor-swift-criticism-has-fans-divided-over-hollywoods-victimhood-debate
-
-## Diane Warren Discusses Writing 'Say Don't Go' with Taylor Swift
-
-- first seen: 2026-12-06 17:16 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Diane Warren shares insights on her collaboration with Taylor Swift on 'Say Don't Go', a song written nearly a decade prior to its release. The discussion highlights the creative process and the evolution of the song over the years.
-- sources:
-  - [established] People — https://people.com/diane-warren-reflects-on-writing-say-dont-go-with-taylor-swift-exclusive-12324545
