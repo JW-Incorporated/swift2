@@ -27,6 +27,22 @@ so far".
 
 Stories: 108
 
+## Suggestions for Taylor Swift's Birthday Dining in Cincinnati
+
+- first seen: 2026-12-09 05:26 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The Cincinnati Enquirer has compiled a list of 10 restaurants that Taylor Swift can explore for her upcoming birthday celebration in Cincinnati.
+- sources:
+  - [unverified] Cincinnati Enquirer — https://www.cincinnati.com/story/entertainment/2026/12/09/10-cincinnati-restaurants-taylor-swift-celebrate-birthday-dec-13/93086415007/
+
+## Taylor Swift Wears Black Dress at A-List Luncheon
+
+- first seen: 2026-12-09 05:26 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift was spotted wearing a black dress at an A-list luncheon, showcasing her continued fashion presence. Photos from the event highlight her stylish appearance.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/08/taylor-swift-academy-luncheon-outfit/93153760007/
+
 ## Jenna Bush Hager Addresses Taylor Swift Pregnancy Rumors
 
 - first seen: 2026-12-09 04:26 UTC | category: relationship | importance: 6
@@ -911,19 +927,3 @@ Stories: 108
 - summary: A recent report from Sports Illustrated reveals that guests have leaked new details regarding the wedding of Taylor Swift and Travis Kelce. The specifics of the detail have not been disclosed.
 - sources:
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-and-travis-kelce-guest-leaks-new-wedding-detail
-
-## Former Chiefs Player's Wife Shares Insights on Taylor Swift's Personality
-
-- first seen: 2026-12-06 05:08 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The wife of a former Chiefs player has shared insights into Taylor Swift's personality when not in the public eye. The comments provide a glimpse into Swift's character beyond her celebrity persona.
-- sources:
-  - [unverified] HITC — https://www.hitc.com/taylor-swifts-personality-away-from-cameras-revealed-by-former-chiefs-players-wife/
-
-## Taylor Swift Discusses Collaboration with Sabrina Carpenter
-
-- first seen: 2026-12-06 05:08 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift shared insights on her collaboration with Sabrina Carpenter for ‘The Life of a Showgirl,’ highlighting her criteria for choosing collaborators. The conversation emphasizes the creative aspects of their partnership.
-- sources:
-  - [unverified] IMDb — https://www.imdb.com/news/ni66142385/?ref_=nwc_art_perm
