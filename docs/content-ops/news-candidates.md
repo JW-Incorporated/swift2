@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 108
+Stories: 107
+
+## Taylor Swift Wears Black Chanel Dress at Surprise Hollywood Appearance
+
+- first seen: 2026-12-09 06:28 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made a surprise appearance in Hollywood, showcasing her style in a figure-hugging black Chanel dress. The appearance has caught the attention of fans and media alike.
+- sources:
+  - [unverified] HELLO! — https://www.hellomagazine.com/us/939704/taylor-swift-stuns-in-figure-hugging-black-chanel-dress-at-surprise-hollywood-appearance/
 
 ## Suggestions for Taylor Swift's Birthday Dining in Cincinnati
 
@@ -911,19 +919,3 @@ Stories: 108
 - summary: The article discusses Taylor Swift's status as a prominent figure who is rarely criticized, highlighting the recent controversy in Vanity Fair. It delves into the implications of this reputation and the reactions it has elicited.
 - sources:
   - [unverified] Ynetnews — https://www.ynetnews.com/culture/article/b19xqplxxg
-
-## Ex-WR's wife discusses Taylor Swift's interactions with Chiefs wives
-
-- first seen: 2026-12-06 06:08 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An ex-wide receiver's wife shares her insights on Taylor Swift's behavior and interactions with the wives of Kansas City Chiefs players. The comments provide a glimpse into Swift's social life within the football community.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-really-around-chiefs-045249560.html
-
-## New Wedding Detail Leaked Involving Taylor Swift and Travis Kelce
-
-- first seen: 2026-12-06 06:08 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A recent report from Sports Illustrated reveals that guests have leaked new details regarding the wedding of Taylor Swift and Travis Kelce. The specifics of the detail have not been disclosed.
-- sources:
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-and-travis-kelce-guest-leaks-new-wedding-detail
