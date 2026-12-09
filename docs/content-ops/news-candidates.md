@@ -27,6 +27,14 @@ so far".
 
 Stories: 107
 
+## New Quiz Invites Fans to Participate in Celebrity Headlines
+
+- first seen: 2026-12-09 12:21 UTC | category: business | importance: 4
+- verification_status: single_source | source_count: 1
+- summary: A new quiz challenges fans to fill in the blanks about celebrity headlines, including comments on wedding photos. The quiz aims to engage fans with current events in the entertainment industry.
+- sources:
+  - [established] BBC News — Taylor Swift topic — https://www.bbc.co.uk/bitesize/articles/zrbx7v4?at_medium=RSS&at_campaign=rss
+
 ## Taylor Swift Song Most Searched in Australia for 2026
 
 - first seen: 2026-12-09 11:21 UTC | category: music | importance: 7
@@ -911,11 +919,3 @@ Stories: 107
 - sources:
   - [unverified] MARCA — https://news.google.com/rss/articles/CBMi_wFBVV95cUxNaEtmYVZOYjAwaDZfZVY1SXhKWDVBLUZYNkcyYktsTXJNM3ZJSVFyT1BTaHp1ZEpzeDlURF81eUJpUXBhZXVYNThXaEU4dk4yV2gxanctR1NYSE9leEZ3aVJpTXREaThYTUc1UzJQTDU1andfcVJFSFpRS1pFRlNSandYWElLbWlSNDNwUmZxbHFkS3VHNE9DMExBYXZjMnpEdVZTemF6bGtVU0JkMm85LUJadzlpWUoyLVhDVWZlZTVTSWRmU2FQWS1kN2p2cUJra2lqWm1qZ1AyNHBmbm9USUttNGFsSXY1RmdmaVFxUlpVQkpmM1FocHdnYk45aG_SAf8BQVVfeXFMTUFOMTlGWk9DQWwxQnVCVGtOSjZjVzJ6bGJmQm9reDdkQlAyMTl2MEZBQkhBSVRzRFNPTFpvZGRlaUpJR0NHb19UU0U4Sy11bmZzVU91OU8xdk52RmlSc09HR3dnY29LcGdfT1RLTUlZc2dJM3ZkVDBnV0RwSzllSG5ScFJ3aHd1QzVaNXhlUnE0YndEb1JtaHhYR25Hc2w1Y1NPeVplaGlaMTZUQS1hb25HSHdXQzkyd0dsbWRXYVZ6N19qQXFRdk04b3A1a2JfYnhiUHhUS25DMmNsZER1ejlyUWEzN0xZLW1qMWJVTFBLXzl5MUI3LURjUjlXdnpr?oc=5
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-s-12-000-game-day-accessory-has-a-special-connection-to-travis-kelce
-
-## Editors Highlight 8 Celebrity Outfits That Inspire Shopping Choices
-
-- first seen: 2026-12-06 11:52 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: A feature showcases eight celebrity outfits that caught the attention of editors, providing inspiration for fashion enthusiasts. The article includes tips on how to replicate these looks.
-- sources:
-  - [established] People — https://people.com/best-celebrity-outfits-this-week-12-06-12266246
