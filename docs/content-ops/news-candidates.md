@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Former Chiefs Player's Wife Commends Taylor Swift's Kindness
+
+- first seen: 2026-12-09 19:51 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The wife of a former Chiefs player expressed her admiration for Taylor Swift, highlighting the singer's warmth in a recent feature by the Kansas City Star.
+- sources:
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318454966.html
+
 ## Travis Kelce Reflects on Early Relationship With Taylor Swift
 
 - first seen: 2026-12-09 18:52 UTC | category: relationship | importance: 6
@@ -1011,11 +1019,3 @@ Stories: 120
 - summary: Taylor Swift has been assessed an extra $133,000 in property taxes for her New York City residence. This news comes amidst ongoing discussions about celebrity tax obligations.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-faces-133k-extra-214805695.html
-
-## Taylor Swift Dons ALAÏA Dress at Toy Story Event
-
-- first seen: 2026-12-06 22:02 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was spotted wearing a sleek black ALAÏA dress, moving away from her usual baggy sweatshirt style during a surprise appearance related to Toy Story.
-- sources:
-  - [established] People — https://people.com/taylor-swift-wears-black-dress-at-toy-story-5-la-event-12348813
