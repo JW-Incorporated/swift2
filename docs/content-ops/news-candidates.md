@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 116
+Stories: 118
+
+## Travis Kelce Reveals Surprises of Dating Taylor Swift
+
+- first seen: 2026-12-09 16:21 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce discusses his experiences and surprises while dating Taylor Swift in a recent interview. He shares insights into their relationship dynamics.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/travis-kelce-spills-surprised-him-150444961.html
+
+## Taylor Swift Makes Unannounced Appearance at Academy Women’s Luncheon
+
+- first seen: 2026-12-09 16:21 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift surprised attendees of the Academy Women’s Luncheon with an unexpected visit, delighting guests at the event. Photos from the occasion highlight her appearance among the attendees.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-unexpected-academy-womens-luncheon-photos-1236400075/
 
 ## New Taylor Swift Easter Egg Found in Recent Work
 
@@ -240,11 +256,12 @@ Stories: 116
 ## Taylor Swift Appears in Black Dress at Academy Luncheon
 
 - first seen: 2026-12-09 01:18 UTC | category: fashion | importance: 7
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift made a surprise appearance at an Academy luncheon in Los Angeles, stunning attendees in a figure-hugging black dress. Her fashion choice has garnered attention from multiple outlets.
 - sources:
   - [unverified] Page Six — https://pagesix.com/2026/12/08/style/taylor-swift-makes-appearance-at-academy-and-chanel-luncheon-in-black-dress/
   - [established] People — https://people.com/taylor-swift-academy-luncheon-black-dress-photos-12352477
+  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-surprise-appearance-academy-luncheon-bun-1239486931/
 
 ## Taylor Swift Surprises at Academy and Chanel Women’s Luncheon
 
