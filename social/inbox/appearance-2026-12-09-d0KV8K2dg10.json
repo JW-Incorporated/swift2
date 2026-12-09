@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "appearance-2026-12-09-d0KV8K2dg10",
+  "source": "appearance-discovery",
+  "lane": "appearance",
+  "createdAt": "2026-12-09T00:18:33.829Z",
+  "deadline": "2026-12-11T00:18:33.829Z",
+  "status": "open",
+  "facts": {
+    "channelName": "TODAY",
+    "videoTitle": "‘The Odyssey,’ Taylor Swift, ‘Beef,’ Score Golden Globe Nods",
+    "publishedAt": "2026-12-08T13:48:24+00:00",
+    "videoId": "d0KV8K2dg10",
+    "url": "https://www.youtube.com/watch?v=d0KV8K2dg10"
+  },
+  "media": [],
+  "links": {
+    "pr": null,
+    "issue": 7556
+  }
+}
