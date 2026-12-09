@@ -25,7 +25,55 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 111
+Stories: 116
+
+## New Taylor Swift Easter Egg Found in Recent Work
+
+- first seen: 2026-12-09 15:21 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A newly discovered Easter egg related to Taylor Swift has been identified, revealing hidden content that fans overlooked in her recent work. The revelation came from a report by Cosmopolitan.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74650845/taylor-swift-bow-easter-egg/
+
+## Travis Kelce Reflects on Early Days with Taylor Swift
+
+- first seen: 2026-12-09 15:21 UTC | category: relationship | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Travis Kelce reminisces about the start of his relationship with Taylor Swift, highlighting her involvement in NFL discussions. The piece hints at a future marriage between Swift, Kelce, and celebrity couple Zendaya and Holland in 2026.
+- sources:
+  - [established] People — https://people.com/travis-kelce-looks-back-first-started-dating-wife-taylor-swift-12359932
+
+## Taylor Swift's Braided Updo Highlights Her Surprise Appearance
+
+- first seen: 2026-12-09 15:21 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift surprised fans with an appearance featuring a stunning braided updo, drawing attention to her stylish choice. This look has been noted by Vogue for its visual appeal.
+- sources:
+  - [established] Vogue — https://www.vogue.com/article/taylor-swift-chanel-academy-luncheon-surprise-appearance-braided-updo-2026-12-09
+
+## Taylor Swift's 2026 Earnings Reported
+
+- first seen: 2026-12-09 15:21 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A report reveals Taylor Swift's earnings for 2026, described as jaw-dropping and substantial. The specific figures and details are highlighted in the article.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swifts-jaw-dropping-2026-141100784.html
+
+## Taylor Swift's Braided Updo Blends 'Folklore' and '1989' Styles
+
+- first seen: 2026-12-09 15:21 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift showcased a braided updo hairstyle that seems inspired by both her 'Folklore' and '1989' eras. The photos highlight the striking combination of these distinct influences.
+- sources:
+  - [established] Allure — https://www.allure.com/story/taylor-swift-academy-luncheon-braid-updo
+
+## Jesse Eisenberg Comments on Taylor Swift's Concerns at Golden Globes
+
+- first seen: 2026-12-09 15:21 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Jesse Eisenberg shares his thoughts on the competition for Best Original Song at the Golden Globes, suggesting that Taylor Swift is the one feeling 'worried' about her chances. The comment highlights the competitive nature of awards season.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/awards/jesse-eisenberg-taylor-swift-worried-golden-globe-song-1236400002/
 
 ## Travis Kelce comments on Taylor Swift's NFL fan behavior
 
@@ -192,9 +240,10 @@ Stories: 111
 ## Taylor Swift Appears in Black Dress at Academy Luncheon
 
 - first seen: 2026-12-09 01:18 UTC | category: fashion | importance: 7
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift made a surprise appearance at an Academy luncheon in Los Angeles, stunning attendees in a figure-hugging black dress. Her fashion choice has garnered attention from multiple outlets.
 - sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/08/style/taylor-swift-makes-appearance-at-academy-and-chanel-luncheon-in-black-dress/
   - [established] People — https://people.com/taylor-swift-academy-luncheon-black-dress-photos-12352477
 
 ## Taylor Swift Surprises at Academy and Chanel Women’s Luncheon
@@ -944,11 +993,3 @@ Stories: 111
 - summary: Diane Warren shares insights on her collaboration with Taylor Swift on 'Say Don't Go', a song written nearly a decade prior to its release. The discussion highlights the creative process and the evolution of the song over the years.
 - sources:
   - [established] People — https://people.com/diane-warren-reflects-on-writing-say-dont-go-with-taylor-swift-exclusive-12324545
-
-## Megyn Kelly criticizes Taylor Swift for not sharing her dress with fans
-
-- first seen: 2026-12-06 15:16 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Megyn Kelly has publicly criticized Taylor Swift, claiming that her decision not to showcase her dress to fans is being portrayed as a sexist assault. The comments reflect ongoing discussions about celebrity interactions with their fanbase.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/spinning-sexist-assault-megyn-kelly-123008110.html
