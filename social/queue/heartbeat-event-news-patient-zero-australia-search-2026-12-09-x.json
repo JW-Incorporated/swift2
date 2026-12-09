@@ -1,0 +1,36 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0791_edited_(32776592350).jpg",
+  "altText": [
+    "Taylor Swift singing with a microphone held to her chest, in a black sequined fringed romper, beside a black-and-white close-up of her face on the screen behind her at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-09T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:patient-zero-australia-search-2026-12-09",
+  "photoId": "wikimedia-56883647",
+  "media": [
+    "/social/library/photos/wikimedia-56883647.jpg"
+  ],
+  "body": "OMG australia googled \"Patient Zero\" more than any other song in 2026 🥹 Google's year-end trending songs list has Taylor's Encore single at No. 1, ahead of two Michael Jackson classics. my aussie swifties carried this one so hard!! https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7566: Taylor's \"Patient Zero\" (lead single from The Life of a Showgirl: The Encore) is No. 1 on Google Australia's 2026 Year in Search trending songs list, ahead of Michael Jackson's \"Billie Jean\" and \"Human Nature\". Sources read: Google's own Australia Year in Search 2026 post (blog.google, Dec 8, 2026) and search coverage from Billboard and The Music (Dec 9, 2026). The UK half of the intake (James Blunt passing Taylor) was left out. Extra news post (extraSlot news), no planned beat moved. X written first, as its own post.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Leads with the fan thrill of a whole country searching her song, then the one checkable detail: No. 1 on Google Australia's 2026 trending songs, ahead of two Michael Jackson classics. The photo is a real stage shot of Taylor, on theme but not from the Showgirl era.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
