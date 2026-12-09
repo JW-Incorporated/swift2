@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 108
+Stories: 106
+
+## James Blunt Named Google's Top Trending Artist of 2026 Over Taylor Swift
+
+- first seen: 2026-12-09 10:21 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: James Blunt has surpassed Taylor Swift to be named Google's top trending artist of 2026, according to Clash Magazine. This recognition highlights the shifting dynamics in the music industry.
+- sources:
+  - [unverified] Clash Magazine — https://www.clashmusic.com/news/james-blunt-beats-taylor-swift-to-crown-googles-top-trending-artist-of-2026/
 
 ## Jesse Eisenberg Comments on Taylor Swift at Golden Globes
 
@@ -903,27 +911,3 @@ Stories: 108
 - summary: Taylor Swift is currently facing rumors about her possible pregnancy, following criticism of her speech by Justin Bateman. The situation has attracted media attention, blending personal speculation with public commentary.
 - sources:
   - [unverified] Chosunbiz — https://biz.chosun.com/en/en-entertainment/2026/12/06/IAWIA6J62ZEU7FHMB7X5GVIALI/
-
-## Justine Bateman Critiques Taylor Swift's Statements on Hollywood Sexism
-
-- first seen: 2026-12-06 09:57 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Justine Bateman has voiced her disapproval of Taylor Swift's recent comments regarding sexism in Hollywood, describing them as 'demeaning'. This critique highlights a broader discussion about gender issues in the entertainment industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/family-ties-star-justine-bateman-074437570.html
-
-## Taylor Swift Addresses Pregnancy Rumors Amid Criticism
-
-- first seen: 2026-12-06 09:57 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is facing rumors about a potential pregnancy and criticism from Justin Bateman, as reported by 조선일보. The situation has garnered attention in the media.
-- sources:
-  - [unverified] 조선일보 — https://www.chosun.com/english/kpop-culture-en/2026/12/06/Q3K7ZG2DH5AYFJETQDZWL4IDG4/
-
-## Taylor Swift's Kitchen Design Features Warm Materials
-
-- first seen: 2026-12-06 09:57 UTC | category: fashion | importance: 3
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's kitchen design emphasizes a combination of wood, brick, and gold to create a warm and inviting atmosphere. The aesthetic choices reflect a personalized and lived-in finish.
-- sources:
-  - [unverified] Homes and Gardens — https://www.homesandgardens.com/celebrity-homes/taylor-swift-wood-and-brick-kitchen
