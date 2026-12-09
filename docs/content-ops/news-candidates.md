@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 107
+Stories: 109
+
+## Taylor Swift Surprises at Academy and Chanel Luncheon in Black Midi Dress
+
+- first seen: 2026-12-09 03:31 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made a surprise appearance at a luncheon hosted by the Academy and Chanel, showcasing her style in a classic black midi dress.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/08/entertainment/taylor-swift-makes-appearance-at-academy-and-chanel-luncheon-in-black-dress/
+
+## Taylor Swift Wears $4,775 Chanel Dress for Surprise Outing in L.A.
+
+- first seen: 2026-12-09 03:31 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted in Los Angeles wearing a $4,775 black Chanel dress paired with braids. This surprise outing has caught the attention of fans and fashion enthusiasts alike.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-chanel-dress-braids-luncheon
 
 ## Taylor Swift Nominated for Golden Globe for Best Original Song
 
@@ -46,10 +62,11 @@ Stories: 107
 ## Taylor Swift Attends Academy Women’s Luncheon with Celebrities
 
 - first seen: 2026-12-09 02:16 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift was spotted at the Academy Women’s Luncheon at the Academy Museum, mingling with stars like Jessica Alba and Eva Longoria. The event featured various A-list actresses and producers, making it a notable gathering in the industry.
 - sources:
   - [established] Deadline — Taylor Swift tag — https://deadline.com/gallery/oscar-womens-luncheon-photos/
+  - [established] WWD — https://wwd.com/eye/parties/taylor-swift-maggie-gyllenhaal-chanel-academy-luncheon-2026-1239486679/
 
 ## Taylor Swift Appears in Black Dress at Academy Luncheon
 
@@ -62,9 +79,10 @@ Stories: 107
 ## Taylor Swift Surprises at Academy and Chanel Women’s Luncheon
 
 - first seen: 2026-12-09 01:18 UTC | category: sighting | importance: 6
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift made a surprise appearance at the Academy and Chanel Women’s Luncheon held in Los Angeles. The event drew attention with her unexpected attendance.
 - sources:
+  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/movies/movie-news/taylor-swift-appearance-academy-womens-luncheon-chanel-1236772552/
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/columns/taylor-swift-surprise-appearance-academy-chanel-womens-luncheon-1236969465/
 
 ## Gift Ideas Inspired by Taylor Swift Beyond Tour Merchandise
