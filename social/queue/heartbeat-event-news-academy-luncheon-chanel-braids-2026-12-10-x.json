@@ -1,0 +1,36 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_1006_(33291820945).jpg",
+  "altText": [
+    "Taylor Swift singing at a microphone stand while playing a black acoustic guitar, in a black sequined fringed romper, against a lace-patterned screen at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-10T00:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:academy-luncheon-chanel-braids-2026-12-10",
+  "photoId": "wikimedia-56883689",
+  "media": [
+    "/social/library/photos/wikimedia-56883689.jpg"
+  ],
+  "body": "i'm not okay. Taylor made a surprise appearance at the Academy Women's Luncheon presented by Chanel on Dec 8, in a black Chanel dress with her braids pinned up like it's folklore season 🥹 and she posed with her Bad Blood costar Jessica Alba!! https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7564: Taylor's surprise appearance at the Academy Women's Luncheon presented by Chanel, Tuesday Dec 8, 2026, Academy Museum of Motion Pictures, Los Angeles. Sources read: E! News (Dec 9, 2026: black Chanel dress, braided updo read as a return to her folklore days, posed with Bad Blood costar Jessica Alba and Leslie Mann) and HELLO! via Yahoo (Dec 8 event at the Academy Museum, black midi dress, two braids pinned up at the back). Photo is a 2017 concert shot, not from the luncheon. Extra news post (extraSlot news), no planned beat moved. X written first, as its own post.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on the fan reaction, then the checkable facts: a surprise appearance at the Chanel Academy luncheon on Dec 8, black Chanel, folklore-style braids and a Jessica Alba reunion. The photo is a real shot of Taylor in black but from 2017, not this event.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_1006_(33291820945).jpg",
+  "altText": [
+    "Taylor Swift singing at a microphone stand while playing a black acoustic guitar, in a black sequined fringed romper, against a lace-patterned screen at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-10T00:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:academy-luncheon-chanel-braids-2026-12-10",
+  "photoId": "wikimedia-56883689",
+  "media": [
+    "/social/library/photos/wikimedia-56883689.jpg"
+  ],
+  "body": "the braids. THE BRAIDS. 🥹\n\nTaylor surprised everyone at the Academy Women's Luncheon presented by Chanel on Tuesday, at the Academy Museum of Motion Pictures in LA, in a black Chanel midi dress with two braids pinned up at the back and her fringe out front.\n\nit's folklore-era hair with full Chanel polish and i genuinely can't pick which half i love more.\n\nand she posed with her Bad Blood costar Jessica Alba, so my 2015 heart is screaming too.\n\n📷 makaiyla willis (CC BY 2.0), via Wikimedia Commons, Taylor on stage in 2017\n\nlonglivets.com/?era=tloas&utm_source=instagram&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7564: Taylor's surprise appearance at the Academy Women's Luncheon presented by Chanel, Tuesday Dec 8, 2026, Academy Museum of Motion Pictures, Los Angeles. Sources read: E! News (Dec 9, 2026: black Chanel dress, braided updo read as a return to her folklore days, posed with Bad Blood costar Jessica Alba and Leslie Mann) and HELLO! via Yahoo (Dec 8 event at the Academy Museum, black midi dress, two braids pinned up at the back, fringe framing her face). Photo is a 2017 concert shot, credited and labeled as such. Extra news post (extraSlot news), no planned beat moved.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Gush-first hook on the braids, then the sourced details: surprise luncheon appearance at the Academy Museum, black Chanel midi, braids pinned up, a Jessica Alba photo. The photo is a real, credited 2017 stage shot, labeled so nobody mistakes it for the luncheon.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
