@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 107
+Stories: 108
+
+## Jesse Eisenberg Comments on Taylor Swift at Golden Globes
+
+- first seen: 2026-12-09 07:30 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Actor Jesse Eisenberg discusses Taylor Swift's experience at the Golden Globes, suggesting she may have concerns about the event. His remarks highlight a moment of interaction between them.
+- sources:
+  - [established] Variety — https://variety.com/2026/tv/news/jesse-eisenberg-taylor-swift-golden-globes-best-original-song-1236969752/
+
+## Taylor Swift Revives Hair Look From Six Years Ago
+
+- first seen: 2026-12-09 07:30 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has changed her hairstyle, bringing back a signature look she previously sported six years ago. This new style has drawn attention from fans and media alike.
+- sources:
+  - [unverified] E! News — https://www.eonline.com/news/1438708/taylor-swift-wears-braids-chanel-dress-at-academy-luncheon
 
 ## Taylor Swift Wears Black Chanel Dress at Surprise Hollywood Appearance
 
@@ -570,6 +586,15 @@ Stories: 107
 - sources:
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/think-insulting-radio-host-says-114055527.html
 
+## Julia Roberts Interviews Taylor Swift: A Critique of Celebrity Interviews
+
+- first seen: 2026-12-07 13:36 UTC | category: music | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: A culture journalist examines the implications of Julia Roberts' interview with Taylor Swift, arguing it highlights issues in contemporary celebrity interviews. The piece offers insights into the nature of celebrity interactions today.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/knee-high-boots-celebrity-trend-winter-12327761
+  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/features/taylor-swift-julia-roberts-interview-wedding-b3097981.html
+
 ## Taylor Swift Featured in British Vogue for Fashion Insight
 
 - first seen: 2026-12-07 13:36 UTC | category: fashion | importance: 6
@@ -599,15 +624,6 @@ Stories: 107
   - [unverified] KATU — https://katu.com/news/entertainment/the-2027-golden-globe-nominations-the-odyssey-widows-bay-taylor-swift-and-more?teaserSource=databricks
   - [established] Pitchfork — https://pitchfork.com/story/golden-globes-2027-taylor-swift-travis-scott-damon-albarn-nominated/
   - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2529476/damon-albarn-taylor-swift-colin-meloy-among-2027-golden-globe-nominees/news/
-
-## Julia Roberts Interviews Taylor Swift: A Critique of Celebrity Interviews
-
-- first seen: 2026-12-07 13:36 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: A culture journalist examines the implications of Julia Roberts' interview with Taylor Swift, arguing it highlights issues in contemporary celebrity interviews. The piece offers insights into the nature of celebrity interactions today.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/knee-high-boots-celebrity-trend-winter-12327761
-  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/features/taylor-swift-julia-roberts-interview-wedding-b3097981.html
 
 ## Taylor Swift Reappears Amid Pregnancy Rumors
 
@@ -911,11 +927,3 @@ Stories: 107
 - summary: Taylor Swift's kitchen design emphasizes a combination of wood, brick, and gold to create a warm and inviting atmosphere. The aesthetic choices reflect a personalized and lived-in finish.
 - sources:
   - [unverified] Homes and Gardens — https://www.homesandgardens.com/celebrity-homes/taylor-swift-wood-and-brick-kitchen
-
-## Exploring the Vanity Fair Controversy Surrounding Taylor Swift
-
-- first seen: 2026-12-06 07:05 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: The article discusses Taylor Swift's status as a prominent figure who is rarely criticized, highlighting the recent controversy in Vanity Fair. It delves into the implications of this reputation and the reactions it has elicited.
-- sources:
-  - [unverified] Ynetnews — https://www.ynetnews.com/culture/article/b19xqplxxg
