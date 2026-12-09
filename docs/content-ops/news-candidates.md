@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 105
+Stories: 107
+
+## Taylor Swift Appears in Black Dress at Academy Luncheon
+
+- first seen: 2026-12-09 01:18 UTC | category: fashion | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made a surprise appearance at an Academy luncheon in Los Angeles, stunning attendees in a figure-hugging black dress. Her fashion choice has garnered attention from multiple outlets.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-wears-figure-hugging-010319322.html
+
+## Taylor Swift Surprises at Academy and Chanel Women’s Luncheon
+
+- first seen: 2026-12-09 01:18 UTC | category: sighting | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift made a surprise appearance at the Academy and Chanel Women’s Luncheon held in Los Angeles. The event drew attention with her unexpected attendance.
+- sources:
+  - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/columns/taylor-swift-surprise-appearance-academy-chanel-womens-luncheon-1236969465/
 
 ## Gift Ideas Inspired by Taylor Swift Beyond Tour Merchandise
 
@@ -256,10 +272,9 @@ Stories: 105
 ## Taylor Swift Might Attend Bengals-Chiefs Game on Dec. 13
 
 - first seen: 2026-12-08 05:51 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: single_source | source_count: 1
 - summary: The Cincinnati Enquirer discusses the potential of Taylor Swift attending the Bengals-Chiefs game on December 13, highlighting six reasons why her presence could make the event notable.
 - sources:
-  - [unverified] Cincinnati Enquirer — https://www.cincinnati.com/story/sports/nfl/bengals/2026/12/08/what-tv-channel-is-bengals-chiefs-game-on-will-taylor-swift-be-there/93143793007/
   - [established] USA Today — https://www.usatoday.com/story/sports/nfl/bengals/2026/12/08/taylor-swift-at-bengals-chiefs-6-signs-she-might-visit-on-her-birthday/93083905007/
 
 ## Rumors of Taylor Swift's Pregnancy Surge Amid Tour Date Speculation
