@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 119
+Stories: 120
+
+## Taylor Swift's Black Dress Sparks Pregnancy Speculation Among Fans
+
+- first seen: 2026-12-09 18:21 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted wearing a black dress that has led fans to speculate about possible pregnancy rumors related to her first baby. This sighting has reignited discussions among her followers.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-black-dress-reignites-164855835.html
+
+## Travis Kelce Discusses Taylor Swift's Passionate Reactions at Chiefs Games
+
+- first seen: 2026-12-09 18:21 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Travis Kelce shared that Taylor Swift expresses her opinions during Chiefs games, notably yelling at referees. He quoted her saying, 'That wasn’t a f–king hold!' which highlights her enthusiasm and engagement.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/travis-kelce-taylor-swift-yells-refs-chiefs-games-1236400151/
+
+## Taylor Swift Makes Changes Amid Pregnancy Speculation
+
+- first seen: 2026-12-09 18:21 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has reportedly made two behind-the-scenes changes as speculation regarding her pregnancy increases. Details about the changes have not been disclosed in the report.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-reportedly-makes-2-164411377.html
 
 ## Taylor Swift Considers New Career Move Following Oscar Campaign
 
@@ -1002,19 +1026,3 @@ Stories: 119
   - [established] NBC News — https://www.nbcnews.com/video/shorts/the-moment-that-inspired-taylor-swift-s-toy-story-5-song-274745413716
   - [unverified] Us Weekly — https://www.usmagazine.com/stylish/news/taylor-swift-rocks-little-black-dress-at-toy-story-5-talk/
   - [unverified] USA Today — https://news.google.com/rss/articles/CBMizgFBVV95cUxORkh3TGpxN29WSU1EUXA0cDMzRnczOTdNU2UyTk0xdTlWYnQ0YVJielJTMkRVemZqZGlTSjUzWER5TkNncW15MnVqRWY4a2lGQTJlR3RQMnA5M2trWENpVHNOc1ZxcktQYWtvSW5kRlRUVWZHVF9DdzRCeXRva3JuZjNGbUU2X0dURzA2NWZUaDk3X2prRU12QVlfWTF0S2U3VkxWWnR0aGhFOTZrczkzUDRXR3VKV0E2Qk1wTVA2dFhSZEQzelFqdExTN2Vpdw?oc=5
-
-## Taylor Swift Discusses the Mental Benefits of Baking
-
-- first seen: 2026-12-06 18:16 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent piece, Taylor Swift shares how baking positively affects her mental well-being, highlighting its relatable nature. The discussion offers insight into her personal life and coping mechanisms.
-- sources:
-  - [unverified] Delish — https://www.delish.com/food-news/a74623301/taylor-swift-sourdough-baking-cooking-therapy/
-
-## Justine Bateman Criticizes Taylor Swift, Sparking Division Among Fans
-
-- first seen: 2026-12-06 18:16 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Justine Bateman's recent criticism of Taylor Swift has led to a divided response among fans regarding the ongoing debate over victimhood in Hollywood. The discussion highlights differing perspectives on celebrity culture.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/news/justine-batemans-taylor-swift-criticism-has-fans-divided-over-hollywoods-victimhood-debate
