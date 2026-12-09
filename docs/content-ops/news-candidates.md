@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 106
+Stories: 107
+
+## Taylor Swift Song Most Searched in Australia for 2026
+
+- first seen: 2026-12-09 11:21 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 0
+- summary: A Taylor Swift song topped the list of searches by Australians in 2026, according to Billboard. This highlights her continued popularity in the region.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/australian-search-taylor-swift-dolly-parton-2026-1236399975/
+
+## Discussion on Taylor Swift's rumored pregnancy raises concerns
+
+- first seen: 2026-12-09 11:21 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article from SMH.com.au addresses rumors about Taylor Swift potentially being pregnant, urging readers to refrain from speculation. The piece emphasizes the impact of such discussions on personal privacy.
+- sources:
+  - [unverified] SMH.com.au — https://www.smh.com.au/culture/celebrity/think-taylor-swift-is-pregnant-keep-it-to-yourself-20261209-p61kya.html
 
 ## James Blunt Named Google's Top Trending Artist of 2026 Over Taylor Swift
 
@@ -903,11 +919,3 @@ Stories: 106
 - summary: A feature showcases eight celebrity outfits that caught the attention of editors, providing inspiration for fashion enthusiasts. The article includes tips on how to replicate these looks.
 - sources:
   - [established] People — https://people.com/best-celebrity-outfits-this-week-12-06-12266246
-
-## Pregnancy Rumors Surround Taylor Swift Amid Criticism
-
-- first seen: 2026-12-06 10:56 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is currently facing rumors about her possible pregnancy, following criticism of her speech by Justin Bateman. The situation has attracted media attention, blending personal speculation with public commentary.
-- sources:
-  - [unverified] Chosunbiz — https://biz.chosun.com/en/en-entertainment/2026/12/06/IAWIA6J62ZEU7FHMB7X5GVIALI/
