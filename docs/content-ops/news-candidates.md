@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Travis Kelce Reflects on Early Relationship With Taylor Swift
+
+- first seen: 2026-12-09 18:52 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce discusses the initial phase of his relationship with Taylor Swift, sharing memories from their time together.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reminisces-talking-stage-172847827.html
+
+## Discussion on Taylor Swift Pregnancy Rumors
+
+- first seen: 2026-12-09 18:52 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: An opinion piece explores the complexities surrounding the rumors about Taylor Swift's potential pregnancy, highlighting concerns related to public speculation. The article addresses the implications of such rumors on her personal life and public perception.
+- sources:
+  - [unverified] MS NOW — https://www.ms.now/opinion/taylor-swift-pregnant-rumors-harmful-triggering
+
 ## Taylor Swift's Black Dress Sparks Pregnancy Speculation Among Fans
 
 - first seen: 2026-12-09 18:21 UTC | category: fashion | importance: 5
@@ -1003,26 +1019,3 @@ Stories: 120
 - summary: Taylor Swift was spotted wearing a sleek black ALAÏA dress, moving away from her usual baggy sweatshirt style during a surprise appearance related to Toy Story.
 - sources:
   - [established] People — https://people.com/taylor-swift-wears-black-dress-at-toy-story-5-la-event-12348813
-
-## New Pregnancy Rumors Surround Taylor Swift
-
-- first seen: 2026-12-06 22:02 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Recent reports have led to new pregnancy speculation regarding Taylor Swift. The details surrounding these rumors have not been specified further.
-- sources:
-  - [unverified] Українські Національні Новини (УНН) — https://unn.ua/en/news/taylor-swift-sparked-new-pregnancy-rumors
-
-## Taylor Swift Attends ‘Toy Story 5’ Screening in Unique Dress
-
-- first seen: 2026-12-06 22:02 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 6
-- summary: Taylor Swift made a surprise appearance at the screening of ‘Toy Story 5’ wearing a high-low little black dress. The event showcased her stylish choice and surprised attendees.
-- sources:
-  - [unverified] Digg — https://digg.com/entertainment/jhx8qmw4
-  - [unverified] ELLE — https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ2JKOTcyTVlYNEVtamxyNlVPMUtlUU9IWlVZTms3VWlYX1hTRFkwR2IxUXluU05odktUenRpalROZUVqeDEwYTV4SWhRYkF4ZGxfb1RzVG12UTFqaEJBZHoyN093OFhYbTJCdHczeDFSUU9JVWVLdGsyanlDVlVnZFJkdlZxV2NpRm9RXy1tZDNiYTBYak5MTFp5Tlc2QW10VHVfblI5dkkzRmVoeElYeVhPemNtcUk?oc=5
-  - [unverified] Extra — https://extratv.com/2026/12/06/taylor-swift-makes-surprise-toy-story/
-  - [unverified] Gold Derby — https://www.goldderby.com/film/2026/taylor-swift-jessie-toy-story-5-song-i-knew-it-i-knew-you/
-  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74624477/taylor-swift-surprise-appearance-toy-story-5-screening-ruffled-black-alaia-dress-photos/
-  - [established] NBC News — https://www.nbcnews.com/video/shorts/the-moment-that-inspired-taylor-swift-s-toy-story-5-song-274745413716
-  - [unverified] Us Weekly — https://www.usmagazine.com/stylish/news/taylor-swift-rocks-little-black-dress-at-toy-story-5-talk/
-  - [unverified] USA Today — https://news.google.com/rss/articles/CBMizgFBVV95cUxORkh3TGpxN29WSU1EUXA0cDMzRnczOTdNU2UyTk0xdTlWYnQ0YVJielJTMkRVemZqZGlTSjUzWER5TkNncW15MnVqRWY4a2lGQTJlR3RQMnA5M2trWENpVHNOc1ZxcktQYWtvSW5kRlRUVWZHVF9DdzRCeXRva3JuZjNGbUU2X0dURzA2NWZUaDk3X2prRU12QVlfWTF0S2U3VkxWWnR0aGhFOTZrczkzUDRXR3VKV0E2Qk1wTVA2dFhSZEQzelFqdExTN2Vpdw?oc=5
