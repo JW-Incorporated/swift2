@@ -5,7 +5,7 @@
   "lane": "appearance",
   "createdAt": "2026-12-09T00:18:33.829Z",
   "deadline": "2026-12-11T00:18:33.829Z",
-  "status": "open",
+  "status": "declined",
   "facts": {
     "channelName": "TODAY",
     "videoTitle": "‘The Odyssey,’ Taylor Swift, ‘Beef,’ Score Golden Globe Nods",
@@ -17,5 +17,6 @@
   "links": {
     "pr": null,
     "issue": 7556
-  }
+  },
+  "declinedReason": "Already covered: the account posted the Golden Globe nomination for I Knew It, I Knew You on 2026-12-07, and this TODAY round-up video adds no new fact."
 }
