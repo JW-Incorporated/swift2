@@ -19580,7 +19580,13 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Golden Globe nominations came out on the morning of Monday, Dec. 7, 2026, and "I Knew It, I Knew You" from Toy Story 5 made the Best Original Song – Motion Picture list, credited to Taylor and Jack Antonoff. It is her fifth nomination in the category, and her sixth Globe nomination overall. The four earlier songs were "Safe & Sound" from The Hunger Games (2013), "Sweeter Than Fiction" from One Chance (2014), "Beautiful Ghosts" from Cats (2020) and "Carolina" from Where the Crawdads Sing (2023). The Eras Tour concert film added a nomination in the new cinematic and box office achievement category in 2024. She has never won. This is Antonoff\'s second Globe nomination; his first was "Sweeter Than Fiction," with her.\n\nThe category also includes "La Nieve" from La Bola Negra, "The Better Part of Bravery" from Wildwood (Colin Meloy), "This City May Have Chewed Me Up (But It Hasn\'t Spit Me Out)" from The Debut (Jesse Eisenberg), "When I\'m Home" from The Odyssey (James Blake, Ludwig Göransson, Travis Scott and Christopher Nolan), and "Your God Is Sleeping" from Behemoth!. Randy Newman was the last Toy Story songwriter nominated here, for "You\'ve Got a Friend in Me" and "When She Loved Me."\n\nThe nominations came three days after the Critics Choice Best Song nod, and preliminary Oscar voting opened the same morning. The 84th Golden Globes air live Sunday, Jan. 10, 2027, on CBS and Paramount+, hosted by Nikki Glaser for the third straight year.',
+          'Golden Globe nominations came out on the morning of Monday, Dec. 7, 2026, and "I Knew It, I Knew You" from Toy Story 5 made the Best Original Song – Motion Picture list, credited to Taylor and Jack Antonoff. It is her fifth nomination in the category, and her sixth Globe nomination overall. The four earlier songs were "Safe & Sound" from The Hunger Games (2013), "Sweeter Than Fiction" from One Chance (2014), "Beautiful Ghosts" from Cats (2020) and "Carolina" from Where the Crawdads Sing (2023). The Eras Tour concert film added a nomination in the new cinematic and box office achievement category in 2024. She has never won. This is Antonoff\'s second Globe nomination; his first was "Sweeter Than Fiction," with her.\n\nThe category also includes "La Nieve" from La Bola Negra, "The Better Part of Bravery" from Wildwood (Colin Meloy), "This City May Have Chewed Me Up (But It Hasn\'t Spit Me Out)" from The Debut (Jesse Eisenberg), "When I\'m Home" from The Odyssey (James Blake, Ludwig Göransson, Travis Scott and Christopher Nolan), and "Your God Is Sleeping" from Behemoth!. Randy Newman was the last Toy Story songwriter nominated here, for "You\'ve Got a Friend in Me" and "When She Loved Me."\n\nThe nominations came three days after the Critics Choice Best Song nod, and preliminary Oscar voting opened the same morning. The 84th Golden Globes air live Sunday, Jan. 10, 2027, on CBS and Paramount+, hosted by Nikki Glaser for the third straight year.\n\nShe answered on her Instagram Stories with a picture of the cowgirl Jessie: "Blown away by this honor!! I share my giddiness with my friend Jack Antonoff (the Woody to my Jessie 🤠)."',
+        // TODAY upload oEmbed-verified 2026-12-10 (author_name "TODAY"); carried
+        // over with the Us Weekly source from the duplicate removed in #7587.
+        video: {
+          youtubeId: 'd0KV8K2dg10',
+          title: '‘The Odyssey,’ Taylor Swift, ‘Beef,’ Score Golden Globe Nods',
+        },
         sources: [
           {
             outlet: 'Billboard',
@@ -19614,6 +19620,27 @@ export default {
             reliability_score: 4,
             notes:
               'By Julia Elbaba, Dec. 8, 2026; loaded directly. Primary for the 2023 "Carolina" nomination and for this being her fifth nomination in the Best Original Song category.',
+          },
+          {
+            outlet: 'Us Weekly',
+            url: 'https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-reacts-2027-golden-234421784.html',
+            source_title: "Taylor Swift Reacts to 2027 Golden Globe Nomination for 'Toy Story 5' Song 'I Knew It, I Knew You'",
+            publisher: 'Us Weekly (via Yahoo Entertainment)',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-09',
+            reliability_score: 3,
+            notes:
+              'By Samantha Benitz, Dec. 7, 2026; read in full 2026-12-09. Primary for her Instagram Stories reaction, quoted verbatim.',
+          },
+          {
+            outlet: 'TODAY (YouTube)',
+            url: 'https://www.youtube.com/watch?v=d0KV8K2dg10',
+            source_title: '‘The Odyssey,’ Taylor Swift, ‘Beef,’ Score Golden Globe Nods',
+            publisher: 'NBC News / TODAY (official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes: 'TODAY nominations-morning segment, uploaded Dec. 8, 2026. oEmbed-verified 2026-12-10.',
           },
         ],
         // Downloaded and viewed 2026-12-08: HTTP 200, image/png, 960x1152.
