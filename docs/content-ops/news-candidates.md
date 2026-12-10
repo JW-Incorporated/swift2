@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Wears $5,000 Prada Dress at Holiday Dinner
+
+- first seen: 2026-12-10 05:37 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift attended the 2026 Society of Composers and Lyricists Holiday Dinner, wearing a $5,000 Prada bib dress. The outfit drew attention at the event.
+- sources:
+  - [established] People — https://people.com/taylor-swift-appears-at-2026-society-of-composers-and-lyricists-holiday-dinner-in-prada-dress-12360399
+
 ## Taylor Swift Attends Randy Newman's Surprise Show in L.A.
 
 - first seen: 2026-12-10 04:42 UTC | category: music | importance: 6
@@ -1003,11 +1011,3 @@ Stories: 120
 - summary: At a recent Q&A event, Taylor Swift was seen in a striking Alaia high-low micro minidress featuring prominent ruffles. The outfit drew attention for its unique design and style.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-alaia-high-low-055604990.html
-
-## Taylor Swift's Surprise Appearance Fuels Pregnancy Speculation
-
-- first seen: 2026-12-07 06:06 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift made a surprise appearance that has led to renewed speculation about her possibly being pregnant. The rumors have sparked significant interest among fans and media alike.
-- sources:
-  - [unverified] 조선일보 — https://www.chosun.com/english/kpop-culture-en/2026/12/07/N3I6RQNHORAIRHQ5QJZCOM7MEQ/
