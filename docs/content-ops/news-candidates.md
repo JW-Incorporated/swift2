@@ -27,6 +27,22 @@ so far".
 
 Stories: 119
 
+## Swifties Challenge Reddit Community Claiming $15 Million Revenue
+
+- first seen: 2026-12-10 23:20 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A group of Taylor Swift fans, known as Swifties, are addressing a Reddit community that they allege generates $15 million annually from trolling content related to the pop star. This situation highlights the ongoing interactions between Swift's fanbase and online discourse surrounding her.
+- sources:
+  - [unverified] Howl.Link — https://t.co/xRPVD8MAof
+
+## Taylor Swift and Jessica Alba Attend Academy Women's Luncheon in Chic Black Outfits
+
+- first seen: 2026-12-10 23:20 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: At the Academy Women's Luncheon, Taylor Swift and Jessica Alba showcased stylish black ensembles, highlighting their fashion sense at the event.
+- sources:
+  - [unverified] HOLA — https://www.hola.com/us/celebrities/20261210940239/taylor-swift-jessica-alba-black-looks-academy-womens-luncheon-photos/
+
 ## Clues Suggest Taylor Swift May Be Pregnant
 
 - first seen: 2026-12-10 21:25 UTC | category: relationship | importance: 6
@@ -300,11 +316,12 @@ Stories: 119
 ## Taylor Swift and Randy Newman Friendship Highlighted
 
 - first seen: 2026-12-10 01:42 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: A recent article from Vulture discusses the friendship between Taylor Swift and renowned musician Randy Newman.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74662672/randy-newman-taylor-swift-song-lyrics/
   - [unverified] Detroit Free Press — https://www.freep.com/story/entertainment/music/2026/12/10/randy-newman-sings-take-me-back-taylor-swift-song/93174596007/
+  - [established] People — https://people.com/randy-newman-surprise-song-taylor-swift-travis-kelce-cleveland-football-days-12364590
   - [established] Vulture — https://www.vulture.com/article/randy-newman-taylor-swift-song.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/randy-newman-debuts-song-taylor-015326615.html
 
@@ -993,19 +1010,3 @@ Stories: 119
 - summary: A professor has responded to Taylor Swift's suggestion to 'follow the money' when dealing with online critics. The critique examines the implications of her advice within the context of social media and public discourse.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/professor-pushes-back-taylor-swift-230012181.html
-
-## 11,000 Tickets Reserved for Taylor Swift's 'The Eras Collection' Presale
-
-- first seen: 2026-12-07 22:31 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: The MFA has reported that within two weeks of announcing 'Taylor Swift: The Eras Collection,' 11,000 tickets have been reserved during the member presale.
-- sources:
-  - [unverified] Facebook — https://www.facebook.com/Boston25News/photos/in-just-two-weeks-since-the-mfa-announced-taylor-swift-the-eras-collection-11000/1663678305793829/
-
-## New Rumors About Taylor Swift's Pregnancy Surface
-
-- first seen: 2026-12-07 22:31 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Recent rumors suggest that Taylor Swift may be deliberately fostering pregnancy speculation. The narrative has sparked discussions among fans and media alike.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/latest-taylor-swift-deliberate-pregnancy-190653696.html
