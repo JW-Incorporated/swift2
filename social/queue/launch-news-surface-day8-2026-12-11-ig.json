@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-11T22:00:00Z",
   "campaign": "launch:news-surface:day8",
-  "body": "a little love letter to the thing that kept being right all week 💌\n\nthe one i'd have scrolled straight past: Rolling Stone's 2027 Album of the Year preview lists The Life of a Showgirl among its eight nominees. i screamed a little!!\n\nthe photo is Taylor mid-song in 2017, striding to the front of the stage, and that's exactly the energy i want her walking into awards season with\n\nthe full story is on longlivets.com (link in bio)\nlonglivets.com/?item=03115c9c-12a6-4b57-bfeb-963398de94b7&utm_source=instagram&utm_medium=social&utm_campaign=launch\n\n📸 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #TheLifeOfAShowgirl",
+  "body": "The Life of a Showgirl is in Rolling Stone's 2027 Album of the Year preview!! one of eight nominees and i actually screamed when i saw it 🥹\n\nmy showgirl, sitting right there in the eight. i've been grinning at my phone all morning\n\nthe photo is her mid-song in 2017, striding toward the front of the stage, and that's exactly how i want her walking into awards season ✨\n\nfull story is on longlivets.com, link in bio (or copy it from here):\nlonglivets.com/?item=03115c9c-12a6-4b57-bfeb-963398de94b7&utm_source=instagram&utm_medium=social&utm_campaign=launch\n\n📸 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #TheLifeOfAShowgirl",
   "why": "Dec 11 launch:news-surface DAY +8, the arc's last beat (calendar: one real story the surface caught this week, linked straight to it). Gate met: day4 posted 2026-12-07T16:31Z. Linked live story (inputs liveNews, id 03115c9c-12a6-4b57-bfeb-963398de94b7): headline \"Rolling Stone's 2027 Album of the Year preview lists Taylor's The Life of a Showgirl among eight nominees\", outlet Rolling Stone, observed on the site 2026-12-08. Every fact in the caption is in that headline; the photo line restates the library alt (Super Saturday Night, Feb 2017). Only live story not already posted (Wrapped day2, THR day4, Toy Story 12-09, Globes 12-07). Launch item, so no forced share hook. Pre-flight judge score was manual (L003).",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-10T11:10:08.822Z",
+      "fromBodyHash": "sha256:af1ae0deb17d7d0f1f1441cbd76c64e8d8eeeee5d63cf87a204542be7e6bf5a7",
+      "changes": "I dropped the vague \"love letter\" opener and the \"scrolled straight past\" line, which clashed with the scream. The caption now opens on the news with real excitement. I added a short first-person reaction and kept the 2017 stage photo detail, now written the way a fan would say it rather than as a description. The URL is still there because no links can be dropped. It now sits under a \"link in bio (or copy it from here)\" note, so it reads as on purpose instead of messy. All facts are unchanged: Rolling Stone, the 2027 Album of the Year preview, eight nominees, 2017, and the photo credit. There are no em dashes and no formula frames, and the opening words and sentence structure differ from the X caption."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 3
+      },
+      "at": "2026-12-10T11:10:27.843Z",
+      "bodyHash": "sha256:9dac171c785dabd61aeebe9d5819a3c91a92b95909b436dde51717954a127436",
+      "sig": "d8bb0201e41f3288955584205b6b0cc7297d9484d87ab245894e8dea21a11268"
+    }
   }
 }

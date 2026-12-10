@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-11T22:00:00Z",
   "campaign": "launch:news-surface:day8",
-  "body": "i keep opening longlivets.com sure i've already seen everything, and it keeps catching the one i missed 🥹\n\nthis week: Rolling Stone's 2027 Album of the Year preview has The Life of a Showgirl among its eight nominees. SHOWGIRL!!\n\nhttps://www.longlivets.com/?item=03115c9c-12a6-4b57-bfeb-963398de94b7&utm_source=x&utm_medium=social&utm_campaign=launch",
+  "body": "SHOWGIRL made Rolling Stone's 2027 Album of the Year preview!! eight albums got the nod and hers is one of them 🥹 i've had the list open since breakfast just staring at that title in there ✨\n\nhttps://www.longlivets.com/?item=03115c9c-12a6-4b57-bfeb-963398de94b7&utm_source=x&utm_medium=social&utm_campaign=launch",
   "why": "Dec 11 launch:news-surface DAY +8, the arc's last beat (calendar: one real story the surface caught this week, linked straight to it). Gate met: day4 posted 2026-12-07T16:31Z. Linked live story (inputs liveNews, id 03115c9c-12a6-4b57-bfeb-963398de94b7): headline \"Rolling Stone's 2027 Album of the Year preview lists Taylor's The Life of a Showgirl among eight nominees\", outlet Rolling Stone, observed on the site 2026-12-08. Every fact in the caption is in that headline. Chosen because it is the only live story not already posted (Wrapped went out day2, THR Q&A day4, Toy Story scene 12-09, Golden Globes 12-07). Launch item, so no forced share hook. Pre-flight judge score was manual (L003).",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-10T11:10:18.282Z",
+      "fromBodyHash": "sha256:af30e44bf02138abfd1d14e48413345b0e173c390c4acd4d4af539f37bc7c316",
+      "changes": "The caption now leads with the news and the fan reaction, with \"SHOWGIRL\" up front. I removed the opening plug for the site and the \"this week:\" label, since the judge read both as announcement tone. Those were the reasons onVoice and notEmbarrassed scored 3.\n\nThe facts are unchanged: The Life of a Showgirl is one of eight nominees in Rolling Stone's 2027 Album of the Year preview. I added no new claims. The link is exactly the same, with its X tracking codes, and stays at the end. With the link counted as 23, the post comes to about 220 of the 280 weighted characters on X.\n\nIt has two emoji and no em dashes, contrasts, closing one-liner or call to tag a friend, so specific and formula should still score 4. It opens differently from the Instagram version, and I avoided that post's wording (\"one of eight nominees\", \"screamed\", \"grinning\", \"sitting right there in the eight\")."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-10T11:10:34.978Z",
+      "bodyHash": "sha256:5fa8caf744d34d481d4528ce122da012369b2cb659af71f18ec2bfca99df4096",
+      "sig": "5c43f02e89ee8aafbf61f0d43425a0867dc4c4f03119060eb18ceb9b7982a72d"
+    }
   }
 }
