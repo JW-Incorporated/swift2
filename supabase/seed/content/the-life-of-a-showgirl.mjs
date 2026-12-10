@@ -19634,14 +19634,14 @@ export default {
       month: 12,
       day: 7,
       category: 'music',
-      title: '"I Knew It, I Knew You" earns Taylor her fifth Golden Globe nomination',
+      title: '"I Knew It, I Knew You" earns Taylor her fifth Golden Globe nomination for Best Original Song',
       snippet:
-        'The 84th Golden Globes nominated Taylor and Jack Antonoff for Best Original Song with the Toy Story 5 song. She has been nominated four times before and has never won a Globe.',
+        'The 84th Golden Globes nominated Taylor and Jack Antonoff for Best Original Song with the Toy Story 5 song. She has been nominated for four songs before, plus the Eras Tour film, and has never won a Globe.',
       sourceUrl: 'https://www.billboard.com/music/awards/taylor-swift-nominated-toy-story-5-golden-globe-2027-1236396157/',
       thumbnailUrl: null,
       moment: {
         context:
-          'Golden Globe nominations came out on the morning of Monday, Dec. 7, 2026, and "I Knew It, I Knew You" from Toy Story 5 made the Best Original Song – Motion Picture list, credited to Taylor and Jack Antonoff. It is her fifth Globe nomination. The first three were also for movie songs: "Safe & Sound" from The Hunger Games (2013), "Sweeter Than Fiction" from One Chance (2014), and "Beautiful Ghosts" from Cats (2020). The fourth was the Eras Tour concert film in the new cinematic and box office achievement category in 2024. She has never won. This is Antonoff\'s second Globe nomination; his first was "Sweeter Than Fiction," with her.\n\nThe category also includes "La Nieve" from La Bola Negra, "The Better Part of Bravery" from Wildwood (Colin Meloy), "This City May Have Chewed Me Up (But It Hasn\'t Spit Me Out)" from The Debut (Jesse Eisenberg), "When I\'m Home" from The Odyssey (James Blake, Ludwig Göransson, Travis Scott and Christopher Nolan), and "Your God Is Sleeping" from Behemoth!. Randy Newman was the last Toy Story songwriter nominated here, for "You\'ve Got a Friend in Me" and "When She Loved Me."\n\nThe nominations came three days after the Critics Choice Best Song nod, and preliminary Oscar voting opened the same morning. The 84th Golden Globes air live Sunday, Jan. 10, 2027, on CBS and Paramount+, hosted by Nikki Glaser for the third straight year.',
+          'Golden Globe nominations came out on the morning of Monday, Dec. 7, 2026, and "I Knew It, I Knew You" from Toy Story 5 made the Best Original Song – Motion Picture list, credited to Taylor and Jack Antonoff. It is her fifth nomination in the category, and her sixth Globe nomination overall. The four earlier songs were "Safe & Sound" from The Hunger Games (2013), "Sweeter Than Fiction" from One Chance (2014), "Beautiful Ghosts" from Cats (2020) and "Carolina" from Where the Crawdads Sing (2023). The Eras Tour concert film added a nomination in the new cinematic and box office achievement category in 2024. She has never won. This is Antonoff\'s second Globe nomination; his first was "Sweeter Than Fiction," with her.\n\nThe category also includes "La Nieve" from La Bola Negra, "The Better Part of Bravery" from Wildwood (Colin Meloy), "This City May Have Chewed Me Up (But It Hasn\'t Spit Me Out)" from The Debut (Jesse Eisenberg), "When I\'m Home" from The Odyssey (James Blake, Ludwig Göransson, Travis Scott and Christopher Nolan), and "Your God Is Sleeping" from Behemoth!. Randy Newman was the last Toy Story songwriter nominated here, for "You\'ve Got a Friend in Me" and "When She Loved Me."\n\nThe nominations came three days after the Critics Choice Best Song nod, and preliminary Oscar voting opened the same morning. The 84th Golden Globes air live Sunday, Jan. 10, 2027, on CBS and Paramount+, hosted by Nikki Glaser for the third straight year.',
         sources: [
           {
             outlet: 'Billboard',
@@ -19652,7 +19652,7 @@ export default {
             accessed_at: '2026-12-08',
             reliability_score: 4,
             notes:
-              'By Paul Grein, Dec. 7, 2026; loaded directly. Primary for the fifth nomination and her earlier four, Antonoff\'s second nod, the full slate with credits, the Randy Newman history, Oscar voting opening, and the Jan. 10 CBS/Paramount+ broadcast with Nikki Glaser. Intake #7521.',
+              'By Paul Grein, Dec. 7, 2026; loaded directly. Primary for her earlier song nominations except "Carolina", which its count omits (corrected 2026-12-10 against NBC Los Angeles), Antonoff\'s second nod, the full slate with credits, the Randy Newman history, Oscar voting opening, and the Jan. 10 CBS/Paramount+ broadcast with Nikki Glaser. Intake #7521.',
           },
           {
             outlet: 'Stereogum',
@@ -19665,6 +19665,17 @@ export default {
             notes:
               'By Chris DeVille, Dec. 7, 2026; loaded directly. Independently confirms the Best Original Song – Motion Picture nomination for Taylor and Antonoff, and Nolan\'s lyric credit on "When I\'m Home."',
           },
+          {
+            outlet: 'NBC Los Angeles',
+            url: 'https://www.nbclosangeles.com/entertainment/entertainment-news/taylor-swift-golden-globes-nomination-best-original-song/3980113/',
+            source_title: 'Taylor Swift gets Golden Globe nod for Best Original Song. Will 5th time be a charm?',
+            publisher: 'NBC Los Angeles',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes:
+              'By Julia Elbaba, Dec. 8, 2026; loaded directly. Primary for the 2023 "Carolina" nomination and for this being her fifth nomination in the Best Original Song category.',
+          },
         ],
         // Downloaded and viewed 2026-12-08: HTTP 200, image/png, 960x1152.
         // Commons file "Taylor Swift at the 2024 Golden Globes (2)
@@ -19674,9 +19685,128 @@ export default {
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Taylor_Swift_at_the_2024_Golden_Globes_%282%29_%28cropped%29.png/960px-Taylor_Swift_at_the_2024_Golden_Globes_%282%29_%28cropped%29.png',
             credit: 'iHeartRadioCA, CC BY 3.0, via Wikimedia Commons',
-            caption: 'Taylor at the 2024 Golden Globes, the year the Eras Tour film was nominated. Her Toy Story 5 song is now her fifth Globe nomination.',
+            caption: 'Taylor at the 2024 Golden Globes, the year the Eras Tour film was nominated. Her Toy Story 5 song is her fifth Globe nomination for Best Original Song.',
             kind: 'reference',
             focalPoint: '50% 35%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-10 (intake #7564). THR and Vogue
+      // read directly this run; WWD loaded and corroborates the luncheon.
+      slug: 'showgirl-academy-womens-luncheon-chanel-surprise',
+      year: 2026,
+      month: 12,
+      day: 8,
+      category: 'fashion',
+      title: 'A surprise guest at the Academy Women\'s Luncheon, in black Chanel and a braided updo',
+      snippet:
+        'Taylor skipped the carpet and wasn\'t on the tip sheet, but she turned up at the Academy\'s Chanel-backed women\'s luncheon in Los Angeles, a week into an awards-season run for her Toy Story 5 song.',
+      sourceUrl: 'https://www.hollywoodreporter.com/movies/movie-news/taylor-swift-appearance-academy-womens-luncheon-chanel-1236772552/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'The Academy Women\'s Luncheon, presented by Chanel, was held on the afternoon of Tuesday, Dec. 8, 2026, at the Academy Museum of Motion Pictures in Los Angeles. Taylor\'s appearance was a surprise to the room. She didn\'t walk the carpet, wasn\'t listed on the official tip sheet and had no part in the program. She spent the afternoon with guests including Jessica Alba, Rita Wilson and Leslie Mann, and with the year\'s Gold Fellowship recipients.\n\nThe fellowship was the luncheon\'s business. Chanel backs the Academy Gold Fellowship for Women, a one-year program of support, mentorship and access for emerging women filmmakers. Academy president Lynette Howell Taylor opened the presentation, Nia Long welcomed this year\'s recipients, Tatti Ribeiro and Noora Niasari, to the stage, and Maggie Gyllenhaal gave a keynote of nearly 15 minutes.\n\nTaylor wore a black Chanel knit midi dress from 2025, with thin straps and a small bow at the neckline, a quilted Chanel clutch and strappy black goatskin sandals from the house\'s fall 2026 collection. The detail was the hair: her collarbone-length cut pinned up in small looped and twisted braids, with tiny flower pins tucked among the plaits, and the usual bangs, black liner and red lip.\n\nIt rounded off a busy week in Los Angeles: The Hollywood Reporter\'s Women in Entertainment gala, the Chiefs\' win over the Rams at SoFi Stadium, and a Toy Story 5 awards Q&A at the DGA, all part of the campaign for "I Knew It, I Knew You."',
+        sources: [
+          {
+            outlet: 'The Hollywood Reporter',
+            url: 'https://www.hollywoodreporter.com/movies/movie-news/taylor-swift-appearance-academy-womens-luncheon-chanel-1236772552/',
+            source_title: 'Taylor Swift Makes Surprise Appearance at Academy Women\'s Luncheon',
+            publisher: 'The Hollywood Reporter',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes:
+              'By Chris Gardner, Dec. 9, 2026; page text read directly. Primary for the surprise (no carpet, not on the tip sheet, no program role), the guests she mingled with, the Gold Fellowship program and recipients, the speakers, the keynote length, her week of LA stops, and the photo caption.',
+          },
+          {
+            outlet: 'Vogue',
+            url: 'https://www.vogue.com/article/taylor-swift-chanel-academy-luncheon-surprise-appearance-braided-updo-2026-12-09',
+            source_title: 'Taylor Swift\'s Surprise Appearance Came With a Braided Updo That\'s Worth a Closer Look',
+            publisher: 'Vogue',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes:
+              'By Anna Cafolla, Dec. 9, 2026; page text read directly. Primary for the date and venue, the Chanel dress, clutch and sandals, and the braided updo with flower pins.',
+          },
+          {
+            outlet: 'WWD',
+            url: 'https://wwd.com/eye/parties/taylor-swift-maggie-gyllenhaal-chanel-academy-luncheon-2026-1239486679/',
+            source_title: 'Taylor Swift, Maggie Gyllenhaal at Chanel\'s Academy Women\'s Luncheon',
+            publisher: 'WWD',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes: 'By Ryma Chikhoune, Dec. 8, 2026; loaded directly. Corroborates the luncheon, the Gold Fellowship recipients and Gyllenhaal\'s keynote.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-10: HTTP 200, image/jpeg, 1024x898.
+        // THR's lead image; its alt text names Noora Niasari, Taylor Swift,
+        // Rita Wilson and Tatti Ribeiro at the luncheon on Dec. 8, 2026.
+        // Taylor is second from left in the black dress, braids visible.
+        photos: [
+          {
+            url: 'https://www.hollywoodreporter.com/wp-content/uploads/2026/12/2308914561.jpg?w=1024',
+            credit: 'Getty Images, via The Hollywood Reporter',
+            caption: 'Fellowship recipient Noora Niasari, Taylor, Rita Wilson and fellowship recipient Tatti Ribeiro at the Academy Women\'s Luncheon in Los Angeles, Dec. 8, 2026.',
+            kind: 'primary',
+            focalPoint: '38% 25%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-10 (intake #7546). Billboard and
+      // Forbes' own list page read directly this run.
+      slug: 'showgirl-forbes-most-powerful-women-2026',
+      year: 2026,
+      month: 12,
+      day: 7,
+      category: 'business',
+      title: 'Taylor is No. 23 on Forbes\' 2026 list of the World\'s Most Powerful Women',
+      snippet:
+        'Forbes\' annual ranking put Taylor at No. 23, two places lower than in 2025 and the highest of any entertainer, citing her roughly $2 billion net worth and an estimated $202 million earned in 2026.',
+      sourceUrl: 'https://www.billboard.com/music/music-news/taylor-swift-beyonce-forbes-2026-most-powerful-women-list-1236397363/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Forbes published its 2026 World\'s Most Powerful Women list on Monday, Dec. 7, 2026, and Taylor came in at No. 23, down two places from her 2025 ranking. She was the highest-ranked entertainer on a list led by politicians, business leaders and philanthropists. Japan\'s prime minister, Sanae Takaichi, was No. 1, ahead of European Commission president Ursula von der Leyen and Italian prime minister Giorgia Meloni.\n\nForbes cited her net worth of about $2 billion and estimated 2026 earnings of $202 million. Beyoncé, the other billionaire musician on the list, held her 2025 spot at No. 33. Oprah Winfrey was No. 27 and Kim Kardashian No. 71.\n\nIt was Taylor\'s second Forbes ranking of the year: in June the magazine\'s list of America\'s Richest Self-Made Women also had her at No. 23. The new list came out the same day "I Knew It, I Knew You" picked up its Golden Globe nomination.',
+        sources: [
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/music-news/taylor-swift-beyonce-forbes-2026-most-powerful-women-list-1236397363/',
+            source_title: 'Here\'s How Taylor Swift, Beyoncé & More Rank on Forbes\' 2026 Most Powerful Women List',
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes:
+              'By Hannah Dailey, Dec. 7, 2026; page text read directly. Primary for the No. 23 rank and the two-place drop, the top three, Beyoncé, Winfrey and Kardashian, the $2 billion and $202 million figures Forbes cited, and the June self-made women ranking.',
+          },
+          {
+            outlet: 'Forbes',
+            url: 'https://www.forbes.com/lists/power-women/',
+            source_title: 'Forbes World\'s Most Powerful Women of 2026',
+            publisher: 'Forbes',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 5,
+            notes:
+              'The list itself, edited by Maggie McGrath, Moira Forbes and Erika Burho, dated Dec. 7, 2026; loaded directly. Forbes Brasil\'s write-up of the same list (forbes.com.br, Dec. 2026) independently gives Taylor 23rd, Oprah 27th, Beyoncé 33rd and the same top three.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-10: HTTP 200, image/jpeg. Billboard's
+        // lead image for the story, captioned as Taylor and Beyoncé at the
+        // 67th Grammys, Feb. 2, 2025; Taylor in red, Beyoncé holding a Grammy.
+        photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/12/P10X567-e1796665964770.jpg?w=1024',
+            credit: 'Christopher Polk/Billboard',
+            caption: 'Taylor and Beyoncé, the two musicians in the top 40, onstage at the 67th Grammy Awards in Los Angeles, Feb. 2, 2025.',
+            kind: 'reference',
+            focalPoint: '45% 30%',
           },
         ],
       },
