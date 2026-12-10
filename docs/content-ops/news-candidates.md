@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Stuns in Prada Dress with Nostalgic Hair Style
+
+- first seen: 2026-12-10 13:25 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift showcased a striking look featuring a Prada bib dress and unexpected early 2000s hairstyle, captivating fans and fashion watchers alike.
+- sources:
+  - [unverified] HELLO! — https://www.hellomagazine.com/fashion/celebrity-style/940088/taylor-swift-all-legs-prada-bib-dress-hair-expecting/
+
+## Taylor Swift Shows Off New Hairstyle and $5,000 Minidress
+
+- first seen: 2026-12-10 13:25 UTC | category: fashion | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift makes a fashion statement with a new hairstyle and a striking $5,000 retro minidress during a recent appearance. Reactions to her look have been mixed among fans and critics alike.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-debuts-polarizing-hairstyle-124129942.html
+
+## Taylor Swift Surprises Fans in ‘Easter egg’ Dress Amid Pregnancy Speculation
+
+- first seen: 2026-12-10 13:25 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made a surprise appearance that generated excitement among fans, particularly regarding her choice of an ‘Easter egg’ dress. This event comes amidst ongoing speculation about her personal life.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-makes-surprise-appearance-123906922.html
+
 ## Discussion Sparks Around Taylor Swift Pregnancy Speculation
 
 - first seen: 2026-12-10 12:25 UTC | category: relationship | importance: 5
@@ -110,9 +134,10 @@ Stories: 120
 ## Taylor Swift Wears $5,000 Prada Dress at Holiday Dinner
 
 - first seen: 2026-12-10 05:37 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift attended the 2026 Society of Composers and Lyricists Holiday Dinner, wearing a $5,000 Prada bib dress. The outfit drew attention at the event.
 - sources:
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-prada-minidress-new-hairstyle-12363197
   - [established] People — https://people.com/taylor-swift-appears-at-2026-society-of-composers-and-lyricists-holiday-dinner-in-prada-dress-12360399
 
 ## Taylor Swift Attends Randy Newman's Surprise Show in L.A.
@@ -981,28 +1006,3 @@ Stories: 120
 - summary: A radio host expressed that Taylor Swift may have negatively affected Travis Kelce's reputation, calling the situation insulting. The comment reflects ongoing public discussion about their relationship.
 - sources:
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/think-insulting-radio-host-says-114055527.html
-
-## Julia Roberts Interviews Taylor Swift: A Critique of Celebrity Interviews
-
-- first seen: 2026-12-07 13:36 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: A culture journalist examines the implications of Julia Roberts' interview with Taylor Swift, arguing it highlights issues in contemporary celebrity interviews. The piece offers insights into the nature of celebrity interactions today.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/knee-high-boots-celebrity-trend-winter-12327761
-  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/music/features/taylor-swift-julia-roberts-interview-wedding-b3097981.html
-
-## Taylor Swift Featured in British Vogue for Fashion Insight
-
-- first seen: 2026-12-07 13:36 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is highlighted in British Vogue, showcasing her approach to fashion and style. The article emphasizes her sartorial choices and influence in the fashion industry.
-- sources:
-  - [unverified] British Vogue — https://www.vogue.co.uk/article/taylor-swift-toy-story-alaia
-
-## Dakota Johnson and Machine Gun Kelly Spotted with Taylor Swift at Chiefs Game
-
-- first seen: 2026-12-07 13:36 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Dakota Johnson and Machine Gun Kelly were seen attending a Chiefs game alongside Taylor Swift. The sighting comes after Machine Gun Kelly's split from Megan Fox.
-- sources:
-  - [unverified] Indie Boulevard Magazine — https://indieboulevard.com/2026/12/07/dakota-johnson-and-machine-gun-kelly-join-taylor-swift-at-chiefs-game-after-megan-fox-split/
