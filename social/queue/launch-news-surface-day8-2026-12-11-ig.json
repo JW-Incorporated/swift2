@@ -1,0 +1,35 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-1419703a277e",
+  "media": [
+    "/social/library/photos/press-1419703a277e.jpg"
+  ],
+  "mediaCredit": "via Heavy.",
+  "mediaSource": "https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-new-album-mrs-kelce/",
+  "altText": [
+    "Taylor Swift facing the camera in a black strapless dress, her hair pinned up with bangs, with red lipstick and amber drop earrings, in front of a white Songwriters Hall of Fame backdrop."
+  ],
+  "scheduledAt": "2026-12-11T22:00:00Z",
+  "campaign": "launch:news-surface:day8",
+  "body": "i keep opening the news feed on longlivets.com expecting nothing, and it keeps handing me the best part of my day\n\nthis week it handed me Rolling Stone's 2027 Album of the Year preview, with The Life of a Showgirl as one of the eight albums on it!!\n\neight records in the whole conversation and my showgirl is one of them. i had to read the list twice 🥹\n\ni picked her in front of a Songwriters Hall of Fame wall for this one, because to me this is a songwriter's album first\n\nthe story is on the site, link in bio\n\n📸 via Heavy.\n\n#TaylorSwift #Swifties #TheLifeOfAShowgirl",
+  "why": "Dec 11 launch:news-surface DAY +8, the arc's last beat (calendar: one real story the surface caught this week, linked straight to it). Gate met: day4 posted 2026-12-07T16:31Z. Redraft of PR #7590 (judge refused this IG half, notEmbarrassed 3: pasted UTM URL is unclickable on IG, 2017 concert photo sat oddly against a Showgirl story) — fixed by pointing to the link in bio instead of pasting the URL, and by swapping to a never-used press photo at a Songwriters Hall of Fame backdrop (library press-1419703a277e). Linked live story (inputs liveNews, id 03115c9c-12a6-4b57-bfeb-963398de94b7, deep link /?item=03115c9c-12a6-4b57-bfeb-963398de94b7): headline \"Rolling Stone's 2027 Album of the Year preview lists Taylor's The Life of a Showgirl among eight nominees\", outlet Rolling Stone, observed on the site 2026-12-08. Every fact in the caption is in that headline; the photo line restates the library alt. Launch item, so no forced share hook. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "The arc's payoff told as a fan habit: the feed keeps handing me the good news, and this week it was Showgirl in Rolling Stone's eight. No pasted tracking URL, and a Songwriters Hall of Fame photo that fits the story.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
