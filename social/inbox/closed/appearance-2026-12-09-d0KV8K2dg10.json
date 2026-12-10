@@ -5,7 +5,8 @@
   "lane": "appearance",
   "createdAt": "2026-12-09T00:18:33.829Z",
   "deadline": "2026-12-11T00:18:33.829Z",
-  "status": "open",
+  "status": "declined",
+  "declinedReason": "A TODAY news roundup of Golden Globe nominations, not a Taylor appearance; the only fact is a video title, and her Golden Globe nod already posted on 2026-12-07.",
   "facts": {
     "channelName": "TODAY",
     "videoTitle": "‘The Odyssey,’ Taylor Swift, ‘Beef,’ Score Golden Globe Nods",
