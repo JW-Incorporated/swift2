@@ -19793,6 +19793,73 @@ export default {
         ],
       },
     },
+    {
+      // Content Shift, Vault Run 2026-12-10 second run (intake #7594). Rolling
+      // Stone (AU republish of the US story) and People (Yahoo syndication)
+      // read directly. The rollingstone.com and variety.com URLs in the ticket
+      // redirect to a pay-per-crawl gateway and were not fetched.
+      slug: 'showgirl-randy-newman-take-me-back-largo',
+      year: 2026,
+      month: 12,
+      day: 8,
+      category: 'music',
+      title: 'Randy Newman debuts a song about Taylor at a secret Largo show, with her in the room',
+      snippet:
+        'At a surprise benefit show in Los Angeles, Randy Newman played "Take Me Back," a new song about singing with Taylor at the Toy Story 5 premiere. She was in the audience, and he posted their photo the next morning.',
+      sourceUrl: 'https://au.rollingstone.com/music/music-news/randy-newman-taylor-swift-song-secret-show-los-angeles-104270',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Randy Newman played a secret show at Largo in Los Angeles on Tuesday night, Dec. 8, 2026, a benefit for Food on Foot hosted by Judd Apatow and Fred Armisen. Partway through he introduced something new: "A little while ago I did a show — not a big show, just a little bit — out here with Taylor Swift." Then: "She\'s famous! And so, trying to capitalize on it, I wrote a song about it."\n\nThe song, "Take Me Back," looks back on June\'s Toy Story 5 premiere, where the two sang "You\'ve Got a Friend in Me" together. It is fond and self-deprecating about how he feels around her, takes a joking swipe at her husband as a tight end without naming him, and ends with Newman saying he misses the spotlight, and her most of all. Afterward he added, "She\'s really a very nice person, I\'ll tell you. If she isn\'t, she fooled me."\n\nTaylor was in the room, though Newman never pointed her out and most of the audience had no idea. The next morning he posted a photo of the two of them on the piano bench, captioned "Last night at @largolosangeles." That afternoon she had also turned up unannounced at the Academy Women\'s Luncheon.',
+        // Embed verified 2026-12-10: instagram.com/p/DgvSYYsPtkr/embed/captioned
+        // returns HTTP 200, account @randynewmanofficial, caption "Last night
+        // at @largolosangeles". Image viewed: Newman and Taylor seated together
+        // at the Largo piano. Embedded, not hotlinked (signed CDN url).
+        socialPost: {
+          platform: 'instagram',
+          shortcode: 'DgvSYYsPtkr',
+          label: 'Randy Newman\'s Instagram post the morning after the show: the two of them at the piano, "Last night at @largolosangeles."',
+          postedOn: '2026-12-09',
+        },
+        // Downloaded and viewed 2026-12-10: HTTP 200, image/jpeg, 1161x877.
+        // Commons "Randy Newman, 2014.jpg", CC BY-SA 2.0, protestphotos1:
+        // Newman at the piano at the JFK Presidential Library, June 2, 2014.
+        // No free image of the Largo show exists; this is a dated reference.
+        photos: [
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Randy_Newman%2C_2014.jpg/960px-Randy_Newman%2C_2014.jpg',
+            credit: 'protestphotos1 / Wikimedia Commons (CC BY-SA 2.0)',
+            caption: 'Randy Newman at the piano during a 2014 appearance at the JFK Presidential Library in Boston.',
+            kind: 'reference',
+            focalPoint: '35% 45%',
+          },
+        ],
+        sources: [
+          {
+            outlet: 'Rolling Stone',
+            url: 'https://au.rollingstone.com/music/music-news/randy-newman-taylor-swift-song-secret-show-los-angeles-104270',
+            source_title: 'Randy Newman Performs a Song About Taylor Swift at Secret Show in Los Angeles',
+            publisher: 'Rolling Stone (Australia edition, republishing Rolling Stone US)',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes:
+              'By Charisma Madarang, Dec. 10, 2026; loaded directly. Primary for the Tuesday-night Largo show, Newman\'s two introduction quotes, the lyric content (premiere duet, the unnamed tight end, missing the spotlight and her), and the Instagram reveal with its shortcode.',
+          },
+          {
+            outlet: 'People',
+            url: 'https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-inspired-randy-newman-034508316.html',
+            source_title: 'Taylor Swift Inspired Randy Newman\'s New Song and Made an Appearance at His Surprise L.A. Show',
+            publisher: 'People (via Yahoo Entertainment)',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes:
+              'By Madison E. Goldberg; Yahoo syndication timestamped Dec. 10, 2026 (UTC); read in full. Primary for the Dec. 8 date, the Food on Foot benefit, Apatow and Armisen as hosts, the title "Take Me Back," his "very nice person" quote, that he never announced her from the stage, and the Instagram caption.',
+          },
+        ],
+      },
+    },
     // NOTE (2026-09-06, t_187359e9 — founder escalation): a
     // 'florida-orchestra-taylor-swift-symphony-era-mahaffey' moment dated
     // 2026-09-12 was authored here on 2026-09-06 (PR #3910/#3906) — SIX DAYS
