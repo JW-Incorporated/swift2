@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Fans Interpret Taylor Swift's Dress Amid Pregnancy Speculation
+
+- first seen: 2026-12-10 20:25 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent choice of dress has led fans to speculate about a possible pregnancy, prompting discussions and interpretations within the fan community.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-fans-believe-her-181755224.html
+
 ## Claire Kittle Discusses Julia Roberts' Phone Number Issue at Wedding
 
 - first seen: 2026-12-10 19:25 UTC | category: relationship | importance: 5
@@ -1007,11 +1015,3 @@ Stories: 120
 - summary: A significant number of fans have already reserved tickets for the Taylor Swift exhibit set to open at the Museum of Fine Arts in Boston this April. The interest highlights the ongoing popularity of the artist's work.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/festivals/articles/thousands-tickets-taylor-swift-exhibit-210325997.html
-
-## Golden Globes Nominees Announced by Colter and Delevingne
-
-- first seen: 2026-12-07 20:31 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Mike Colter and Cara Delevingne announced the nominations for this year's Golden Globes, which included recognition for Taylor Swift's work. The announcement took place live from the Beverly Hilton.
-- sources:
-  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/movies/movie-news/mike-colter-cara-delevingne-golden-globes-nominations-1236770988/
