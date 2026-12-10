@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Clues Suggest Taylor Swift May Be Pregnant
+
+- first seen: 2026-12-10 21:25 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Reports suggest signs of an alleged pregnancy for Taylor Swift, including a size increase and ceasing her blonde hair dye. Additionally, she has been spotted knitting a baby blanket.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/10/the-definitive-clues-pointing-to-taylor-swift-s-alleged-pregnancy-she-s-gone-up-to-size-4-stopped-dyeing-her-hair-blonde-and-is-knitting-baby-blanket.html
+
 ## Fans Interpret Taylor Swift's Dress Amid Pregnancy Speculation
 
 - first seen: 2026-12-10 20:25 UTC | category: fashion | importance: 5
@@ -869,10 +877,11 @@ Stories: 120
 ## Taylor Swift Receives Golden Globe Nomination for 'The Odyssey'
 
 - first seen: 2026-12-08 14:47 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: Taylor Swift's work has been recognized with a Golden Globe nomination, highlighting her contributions in the project titled 'The Odyssey.' This nomination adds to the accolades she has garnered in the entertainment industry.
 - sources:
   - [unverified] E! News — https://www.eonline.com/news/1438734/jesse-eisenberg-reacts-to-competing-against-taylor-swift-at-golden-globes
+  - [unverified] Gold Derby — https://www.goldderby.com/film/2026/guitarricadelafuente-taylor-swift-golden-globes-best-song/
   - [established] TODAY — YouTube channel — https://www.youtube.com/watch?v=d0KV8K2dg10
   - [established] Variety — Taylor Swift tag — https://variety.com/feature/2027-oscars-best-original-song-predictions-1236878522/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/win-her-fans-kill-jesse-115016722.html
@@ -1007,11 +1016,3 @@ Stories: 120
 - summary: In a discussion featured by DC News Now, Taylor Swift addresses the pressures of public scrutiny, particularly during the holiday season and its impact on workplace gift-giving.
 - sources:
   - [unverified] DC News Now — https://www.dcnewsnow.com/news/taylor-swifts-public-scrutiny-and-the-pressure-of-workplace-holiday-gift-giving/
-
-## High Demand for Tickets to Upcoming Taylor Swift Exhibit in Boston
-
-- first seen: 2026-12-07 21:31 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A significant number of fans have already reserved tickets for the Taylor Swift exhibit set to open at the Museum of Fine Arts in Boston this April. The interest highlights the ongoing popularity of the artist's work.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/festivals/articles/thousands-tickets-taylor-swift-exhibit-210325997.html
