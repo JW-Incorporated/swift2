@@ -27,6 +27,38 @@ so far".
 
 Stories: 120
 
+## Study Examines Taylor Swift's Link to Cancer Misinformation
+
+- first seen: 2026-12-10 14:25 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A West Virginia University study analyzes the connection between Taylor Swift and cancer misinformation. The findings highlight the impact of celebrity influence on health-related misconceptions.
+- sources:
+  - [unverified] West Virginia University — https://enews.wvu.edu/articles/2026/12/10/the-relationship-between-taylor-swift-and-cancer-misinformation
+
+## Taylor Swift's Holiday Merch Drops Under Review
+
+- first seen: 2026-12-10 14:25 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An analysis suggests that Taylor Swift's 24-hour holiday merchandise drops may require a strategic reconsideration. The article highlights potential enhancements to the merchandising approach.
+- sources:
+  - [unverified] Bloomberg.com — https://www.bloomberg.com/opinion/articles/2026-12-10/taylor-swift-s-24-hour-holiday-merch-drops-need-a-rethink
+
+## Travis Kelce Discusses Initial Conversations with Taylor Swift
+
+- first seen: 2026-12-10 14:25 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce shares insights on the initial topics he and Taylor Swift discussed when they first started talking, as reported by Cosmopolitan.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74662863/when-travis-kelce-taylor-swift-first-started-talking/
+
+## Taylor Swift Sparks Pregnancy Speculation at LA Event
+
+- first seen: 2026-12-10 14:25 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: At a recent event in Los Angeles, Taylor Swift's appearance has led to intensified speculation regarding a potential pregnancy among fans and media. The details surrounding the event have fueled discussions online.
+- sources:
+  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16359897/Taylor-Swift-pregnancy-speculation-hollywood-travis-kelce.html
+
 ## Taylor Swift Stuns in Prada Dress with Nostalgic Hair Style
 
 - first seen: 2026-12-10 13:25 UTC | category: fashion | importance: 6
@@ -49,7 +81,7 @@ Stories: 120
 - verification_status: rumor | source_count: 1
 - summary: Taylor Swift made a surprise appearance that generated excitement among fans, particularly regarding her choice of an ‘Easter egg’ dress. This event comes amidst ongoing speculation about her personal life.
 - sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-makes-surprise-appearance-123906922.html
+  - [unverified] Page Six — https://pagesix.com/2026/12/10/entertainment/taylor-swift-makes-surprise-appearance-amid-pregnancy-rumors-in-ultimate-easter-egg-dress/
 
 ## Discussion Sparks Around Taylor Swift Pregnancy Speculation
 
@@ -159,19 +191,21 @@ Stories: 120
 ## Taylor Swift and Randy Newman Friendship Highlighted
 
 - first seen: 2026-12-10 01:42 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: A recent article from Vulture discusses the friendship between Taylor Swift and renowned musician Randy Newman.
 - sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74662672/randy-newman-taylor-swift-song-lyrics/
   - [established] Vulture — https://www.vulture.com/article/randy-newman-taylor-swift-song.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/randy-newman-debuts-song-taylor-015326615.html
 
 ## Randy Newman Debuts Song About Taylor Swift at Secret Los Angeles Show
 
 - first seen: 2026-12-10 01:42 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Randy Newman performed a new song inspired by Taylor Swift during a secret show in Los Angeles, where Swift was present in the audience. The event highlighted Newman's creative tribute to the pop star.
 - sources:
   - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/randy-newman-taylor-swift-song-secret-show-los-angeles-1235673220/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-attends-event-honoring-110200415.html
 
 ## Taylor Swift and Travis Kelce's Ohio Estate Sparking Neighborhood Debate
 
@@ -974,35 +1008,3 @@ Stories: 120
 - summary: The producer of the Golden Globes has addressed whether Taylor Swift and Tom Cruise will be attending the event. Their potential presence at the awards ceremony remains uncertain.
 - sources:
   - [established] Variety — https://variety.com/2026/tv/news/golden-globes-taylor-swift-tom-cruise-attend-nominee-names-1236967643/
-
-## 2027 Golden Globes Nominees Include Taylor Swift and Zendaya
-
-- first seen: 2026-12-07 15:27 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: The 2027 Golden Globes nominees feature Taylor Swift, Michelle Pfeiffer, Olivia Wilde, and Zendaya, alongside notable films like Christopher Nolan's 'The Odyssey'. Zendaya received a double nomination this year, highlighting significant career milestones for the nominees.
-- sources:
-  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/golden-globes-2027-nominations-1239483308/
-
-## Taylor Swift Nominated for 2027 Golden Globe Award
-
-- first seen: 2026-12-07 15:27 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift has received a nomination for the 2027 Golden Globe Awards alongside Zendaya and Robert Pattinson, with 'The Odyssey' leading the nominations. This recognition highlights her accomplishments in the entertainment industry.
-- sources:
-  - [established] People — https://people.com/2027-golden-globe-nominations-full-list-12325731
-
-## Golden Globes Nomination Announced for January 10 Ceremony
-
-- first seen: 2026-12-07 14:31 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The nominations for the 84th annual Golden Globes were revealed this morning, covering 28 categories in film, TV, and podcasts. The ceremony will air on CBS and Paramount+ on January 10.
-- sources:
-  - [established] Deadline — Taylor Swift tag — https://deadline.com/2026/12/golden-globes-snubs-surprises-dune-mahershala-ali-selena-gomez-1237242122/
-
-## Radio Host Comments on Taylor Swift's Impact on Travis Kelce's Reputation
-
-- first seen: 2026-12-07 14:31 UTC | category: relationship | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: A radio host expressed that Taylor Swift may have negatively affected Travis Kelce's reputation, calling the situation insulting. The comment reflects ongoing public discussion about their relationship.
-- sources:
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/think-insulting-radio-host-says-114055527.html
