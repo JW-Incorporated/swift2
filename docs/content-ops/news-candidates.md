@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Pays Tribute to Carly Simon with Heartfelt Words
+
+- first seen: 2026-12-10 18:30 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift expressed her admiration for Carly Simon during a surprise tribute, stating, ‘I Just Admire You Endlessly.’ This heartfelt moment highlights the respect Swift has for Simon’s contributions to music.
+- sources:
+  - [established] People — https://people.com/taylor-swift-surprises-carly-simon-with-heartfelt-tribute-12363547
+
+## Taylor Swift Wears Bejeweled Prada Bib Dress at Surprise Appearance
+
+- first seen: 2026-12-10 18:30 UTC | category: fashion | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift made a surprise appearance while wearing a stylish bejeweled Prada bib dress, as reported by Harper's BAZAAR.
+- sources:
+  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74663341/taylor-swift-surprise-appearance-society-of-composers-and-lyricists-prada-bib-dress-photos/
+
 ## Travis Kelce Shares Insights on Taylor Swift's Comments During Chiefs Games
 
 - first seen: 2026-12-10 17:25 UTC | category: relationship | importance: 5
@@ -214,10 +230,11 @@ Stories: 120
 ## Taylor Swift Wears $5,000 Prada Dress at Holiday Dinner
 
 - first seen: 2026-12-10 05:37 UTC | category: fashion | importance: 6
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: Taylor Swift attended the 2026 Society of Composers and Lyricists Holiday Dinner, wearing a $5,000 Prada bib dress. The outfit drew attention at the event.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-honors-randy-newman-composers-lyricists-dinner-1236401789/
+  - [established] Elle — https://www.elle.com/culture/celebrities/a74663661/taylor-swift-black-looks-prada-dress-los-angeles-december-2026/
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-prada-minidress-new-hairstyle-12363197
   - [established] People — https://people.com/taylor-swift-appears-at-2026-society-of-composers-and-lyricists-holiday-dinner-in-prada-dress-12360399
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-honors-randy-newman-164321115.html
@@ -996,19 +1013,3 @@ Stories: 120
 - summary: Taylor Swift is featured on Forbes' 2026 Most Powerful Women List alongside notable figures like Beyoncé. The list highlights influential women across various sectors.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-beyonce-forbes-2026-most-powerful-women-list-1236397363/
-
-## Pace University Student Analyzes Taylor Swift Through a Hip-Hop Lens
-
-- first seen: 2026-12-07 19:35 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A student at Pace University has conducted a hip-hop analysis of Taylor Swift's work as part of their studies in the Dyson program. This analysis highlights the intersection of genres and academic exploration of Swift's music.
-- sources:
-  - [unverified] Pace University — https://www.pace.edu/news/taylor-swift-student-research-article
-
-## Justine Bateman Challenges Taylor Swift's Views on Misogyny in Entertainment
-
-- first seen: 2026-12-07 19:35 UTC | category: business | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Justine Bateman has publicly disagreed with Taylor Swift's recent statements that criticized misogyny in the entertainment field. Bateman's response highlights differing perspectives on the issue within the industry.
-- sources:
-  - [established] TheWrap — https://www.thewrap.com/culture-lifestyle/culture/justine-bateman-taylor-swift-speech-response/
