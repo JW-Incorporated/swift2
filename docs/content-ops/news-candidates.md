@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 120
+Stories: 119
 
 ## Clues Suggest Taylor Swift May Be Pregnant
 
@@ -311,9 +311,10 @@ Stories: 120
 ## Randy Newman Debuts Song About Taylor Swift at Secret Los Angeles Show
 
 - first seen: 2026-12-10 01:42 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Randy Newman performed a new song inspired by Taylor Swift during a secret show in Los Angeles, where Swift was present in the audience. The event highlighted Newman's creative tribute to the pop star.
 - sources:
+  - [established] Pitchfork — https://pitchfork.com/story/randy-newman-wrote-a-song-about-taylor-swift/
   - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/randy-newman-taylor-swift-song-secret-show-los-angeles-1235673220/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-attends-event-honoring-110200415.html
 
@@ -1008,11 +1009,3 @@ Stories: 120
 - summary: Recent rumors suggest that Taylor Swift may be deliberately fostering pregnancy speculation. The narrative has sparked discussions among fans and media alike.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/latest-taylor-swift-deliberate-pregnancy-190653696.html
-
-## Taylor Swift Discusses Public Scrutiny and Holiday Gift Challenges
-
-- first seen: 2026-12-07 21:31 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: In a discussion featured by DC News Now, Taylor Swift addresses the pressures of public scrutiny, particularly during the holiday season and its impact on workplace gift-giving.
-- sources:
-  - [unverified] DC News Now — https://www.dcnewsnow.com/news/taylor-swifts-public-scrutiny-and-the-pressure-of-workplace-holiday-gift-giving/
