@@ -5,7 +5,7 @@
   "lane": "appearance",
   "createdAt": "2026-12-10T04:32:43.930Z",
   "deadline": "2026-12-12T04:32:43.930Z",
-  "status": "open",
+  "status": "declined",
   "facts": {
     "channelName": "Jimmy Kimmel Live",
     "videoTitle": "Jesse Eisenberg on Golden Globe Noms, Competing Against Taylor Swift & Disliking the Holidays",
@@ -17,5 +17,6 @@
   "links": {
     "pr": null,
     "issue": 7577
-  }
+  },
+  "declinedReason": "Jesse Eisenberg's Kimmel interview, not a Taylor appearance; the only fact is the video title, too thin to source a specific post without embellishing."
 }
