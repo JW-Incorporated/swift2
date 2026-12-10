@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Taylor Swift and Randy Newman Friendship Highlighted
+
+- first seen: 2026-12-10 01:42 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: A recent article from Vulture discusses the friendship between Taylor Swift and renowned musician Randy Newman.
+- sources:
+  - [established] Vulture — https://www.vulture.com/article/randy-newman-taylor-swift-song.html
+
+## Randy Newman Debuts Song About Taylor Swift at Secret Los Angeles Show
+
+- first seen: 2026-12-10 01:42 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Randy Newman performed a new song inspired by Taylor Swift during a secret show in Los Angeles, where Swift was present in the audience. The event highlighted Newman's creative tribute to the pop star.
+- sources:
+  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/randy-newman-taylor-swift-song-secret-show-los-angeles-1235673220/
+
+## Taylor Swift and Travis Kelce's Ohio Estate Sparking Neighborhood Debate
+
+- first seen: 2026-12-10 01:42 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Travis Kelce's $5.35 million estate in Ohio is currently the focus of a heated neighborhood discussion. The property has drawn attention, leading to differing opinions among local residents.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-5-003658839.html
+
 ## Taylor Swift's Stylist Sparks Pregnancy Speculation
 
 - first seen: 2026-12-10 00:42 UTC | category: fashion | importance: 5
@@ -986,27 +1010,3 @@ Stories: 120
 - summary: A star has publicly criticized Taylor Swift, describing her actions as 'utter bullsh*t'. Details about the context of this statement or the identity of the star were not provided.
 - sources:
   - [unverified] News.com.au — https://www.news.com.au/entertainment/celebrity-life/actress-justine-bateman-slams-taylor-swifts-utter-bullsht-hollywood-sexism-claims/news-story/851d8b1e3582227a282a8c2edf085e0a
-
-## Details Revealed About Taylor Swift's 'Pregnancy' Sweater
-
-- first seen: 2026-12-07 03:11 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Recent details have surfaced regarding Taylor Swift's sweater that has been associated with pregnancy rumors. The discussion highlights the impact of her fashion choices on public perception.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/telling-details-emerged-taylor-swifts-151219397.html
-
-## Taylor Swift Teaches Dance to Quarterback's Daughters at Chiefs Game
-
-- first seen: 2026-12-07 02:11 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen giving a dance lesson to the four daughters of an opposing quarterback during a Chiefs game. The moment was captured and shared by InStyle.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-matthew-stafford-kids-soulja-boy-dance-chiefs-game-12337846
-
-## Taylor Swift Appears in Elegant Black Dress
-
-- first seen: 2026-12-07 02:11 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift made a surprise appearance while wearing a sleek black dress, capturing attention with her look.
-- sources:
-  - [unverified] HELLO! — https://www.hellomagazine.com/us/939357/taylor-swift-stirs-pregnancy-speculation-as-she-steps-out-in-fitted-gown-amid-surprise-appearance/
