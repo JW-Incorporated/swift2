@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift's Bib Dress Creates Buzz Among Fans
+
+- first seen: 2026-12-10 15:25 UTC | category: fashion | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Fans react enthusiastically to Taylor Swift's bedazzled bib dress, calling it an 'Easter egg'. The outfit has generated significant attention as part of her latest public appearance.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/news/taylor-swifts-bedazzled-bib-dress-sends-fans-into-a-frenzy-this-is-an-easter-egg
+
+## Travis Kelce Praises Taylor Swift's Football Knowledge
+
+- first seen: 2026-12-10 15:25 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce has stated that his wife, Taylor Swift, possesses a significant understanding of football, indicating that she knows more about the sport than many fans. This highlights their connection through shared interests.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-says-wife-taylor-053525784.html
+
 ## Study Examines Taylor Swift's Link to Cancer Misinformation
 
 - first seen: 2026-12-10 14:25 UTC | category: relationship | importance: 5
@@ -210,9 +226,10 @@ Stories: 120
 ## Taylor Swift and Travis Kelce's Ohio Estate Sparking Neighborhood Debate
 
 - first seen: 2026-12-10 01:42 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift and Travis Kelce's $5.35 million estate in Ohio is currently the focus of a heated neighborhood discussion. The property has drawn attention, leading to differing opinions among local residents.
 - sources:
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318487815.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-5-003658839.html
 
 ## Taylor Swift's Stylist Sparks Pregnancy Speculation
@@ -992,19 +1009,3 @@ Stories: 120
 - summary: Taylor Swift is featured in Vogue highlighting her take on the classic little black dress (LBD). The article focuses on her style choices and fashion influence.
 - sources:
   - [established] Vogue — https://www.vogue.com/article/taylor-swift-amps-up-the-lbd-2026-12-07
-
-## Diane Warren Discusses Taylor Swift's Past Secret
-
-- first seen: 2026-12-07 16:26 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Diane Warren reflects on a decade-old secret involving Taylor Swift in a recent Yahoo article.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/diane-warren-revisits-taylor-swift-151541390.html
-
-## Golden Globes Producer Discusses Attendance of Swift and Cruise
-
-- first seen: 2026-12-07 16:26 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The producer of the Golden Globes has addressed whether Taylor Swift and Tom Cruise will be attending the event. Their potential presence at the awards ceremony remains uncertain.
-- sources:
-  - [established] Variety — https://variety.com/2026/tv/news/golden-globes-taylor-swift-tom-cruise-attend-nominee-names-1236967643/
