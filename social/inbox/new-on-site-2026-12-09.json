@@ -4,7 +4,7 @@
   "date": "2026-12-09",
   "windowDays": 7,
   "since": "2026-12-02T00:00:00.000Z",
-  "count": 9,
+  "count": 8,
   "media": [
     "https://i.ytimg.com/vi/c51ND9Hdbw0/maxres2.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Taylor_Swift_at_the_2024_Golden_Globes_%282%29_%28cropped%29.png/960px-Taylor_Swift_at_the_2024_Golden_Globes_%282%29_%28cropped%29.png",
@@ -13,23 +13,9 @@
     "https://www.billboard.com/wp-content/uploads/2026/12/Toystory-Taylor-Swift-Credit-John-Shearer.jpg?w=1024",
     "https://www.hollywoodreporter.com/wp-content/uploads/2026/12/Pier59xRed3978-SPLASH-2026.jpg?w=1440",
     "https://www.nme.com/wp-content/uploads/2026/12/Spotify-Wrapped-2026-logo@2000x1270.jpg",
-    "https://www.rollingstone.com/wp-content/uploads/2026/12/Gracie-Abrams-12-3.jpg?w=1024",
-    "https://www.youtube.com/watch?v=d0KV8K2dg10"
+    "https://www.rollingstone.com/wp-content/uploads/2026/12/Gracie-Abrams-12-3.jpg?w=1024"
   ],
   "moments": [
-    {
-      "id": "vault-tloas-i-knew-it-i-knew-you-lands-a-golden-globe-nomination-for-bes",
-      "eraId": "tloas",
-      "title": "\"I Knew It, I Knew You\" lands a Golden Globe nomination for Best Original Song",
-      "year": 2026,
-      "month": 12,
-      "day": 7,
-      "category": "music",
-      "significance": "notable",
-      "deepLink": "https://longlivets.com/?item=vault-tloas-i-knew-it-i-knew-you-lands-a-golden-globe-nomination-for-bes",
-      "mediaKind": "video",
-      "media": "https://www.youtube.com/watch?v=d0KV8K2dg10"
-    },
     {
       "id": "vault-tloas-julia-roberts-interviews-taylor-no-eras-encore-plans-ai-guar",
       "eraId": "tloas",

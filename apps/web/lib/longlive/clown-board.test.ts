@@ -111,11 +111,28 @@ describe('currentTheories — column 1', () => {
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
   });
 
-  it('never sorts a still-open era into the future relative to now', () => {
-    const today = NOW.toISOString().slice(0, 10);
-    for (const item of currentTheories(NOW, forEra, LORE)) {
+  // Measured against the REAL clock, not the frozen NOW above. `currentTheories`
+  // passes a lore item's own report date straight through (only vault theory
+  // dates are clamped to `now`), so against the live corpus this assertion is a
+  // corpus-hygiene claim — "nothing open is dated in the future" — not a claim
+  // about the function. Pinned to NOW it instead asserted "no open lore item is
+  // newer than 2026-11-02", which the corpus outgrew the first time a rumor was
+  // reported after that date (#7585). The fixture test below keeps the
+  // deterministic coverage of the pass-through itself.
+  it('the live corpus has no open item dated in the future', () => {
+    const realNow = new Date();
+    const today = realNow.toISOString().slice(0, 10);
+    for (const item of currentTheories(realNow, forEra, LORE)) {
       expect(item.date <= today).toBe(true);
     }
+  });
+
+  it('passes a lore date through unclamped, even when it is newer than now (fixture)', () => {
+    const future = [lore('reported-later', 'reported', '2026-12-07')];
+    expect(currentTheories(NOW, fixtureForEra, future).map((i) => [i.id, i.date])).toEqual([
+      ['lore:reported-later', '2026-12-07'],
+      ['theory:debut:old-pending', expect.any(String)],
+    ]);
   });
 
   it('works with an empty lore: theory items only, no lore ids', () => {
