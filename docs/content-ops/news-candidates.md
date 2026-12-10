@@ -30,10 +30,11 @@ Stories: 120
 ## Taylor Swift and Randy Newman Friendship Highlighted
 
 - first seen: 2026-12-10 01:42 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: A recent article from Vulture discusses the friendship between Taylor Swift and renowned musician Randy Newman.
 - sources:
   - [established] Vulture — https://www.vulture.com/article/randy-newman-taylor-swift-song.html
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/randy-newman-debuts-song-taylor-015326615.html
 
 ## Randy Newman Debuts Song About Taylor Swift at Secret Los Angeles Show
 
