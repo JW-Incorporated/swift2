@@ -1533,9 +1533,9 @@ export default {
             reportedOn: '2026-11-19',
             status: 'unconfirmed',
             url: 'https://www.eonline.com/news/1438244/taylor-swift-cma-awards-performance-debut-easter-eggs',
-            note: 'A fan reading of staging, carried by an entertainment outlet, not a report of any plan, so it is held at tabloid tier. Taylor has said only that the debut will "re-emerge when the time is right" since buying her masters in May 2025. Resolves if the re-release is announced; fades if the thread goes quiet. E! itself notes she has long ties to the guest stars, which weakens the vault-track guess.',
+            note: 'A fan reading of staging, carried by an entertainment outlet, not a report of any plan, so it is held at tabloid tier. Taylor has said only that the debut will "re-emerge when the time is right" since buying her masters in May 2025. Resolves if the re-release is announced; fades if quiet. E! notes her long ties to the guest stars, which weakens the vault-track guess. Still live 2026-12-10.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-20',
+            lastCheckedOn: '2026-12-10',
           },
         ],
       },
@@ -5392,9 +5392,9 @@ export default {
             reportedOn: '2026-04-07',
             status: 'unconfirmed',
             url: 'https://www.aol.com/articles/source-speaks-taylor-swift-plans-131746555.html',
-            note: 'Forward-looking, unannounced-music speculation (allowed by the redlines), sourced to an anonymous Us Weekly tip — tabloid tier. Resolves the day a new album is announced, fades if the signs go dark. No location. Re-checked 2026-11-08 and 2026-11-24: nothing announced; the thread keeps drawing fresh readings, so still live.',
+            note: 'Forward-looking, unannounced-music speculation (allowed by the redlines), sourced to an anonymous Us Weekly tip — tabloid tier. Resolves the day a new album is announced, fades if the signs go dark. No location. Re-checked 2026-11-08 and 2026-11-24: nothing announced; the thread keeps drawing fresh readings, so still live. Still live 2026-12-10.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-24',
+            lastCheckedOn: '2026-12-10',
           },
           {
             claim:
@@ -5403,9 +5403,9 @@ export default {
             reportedOn: '2026-07-21',
             status: 'unconfirmed',
             url: 'https://www.yahoo.com/entertainment/music/articles/evidence-taylor-swift-next-album-185356681.html',
-            note: 'Tiers kept straight: the studio sighting is a documented fact, the number-13 numerology is pure fan reading. Forward-looking, unannounced-music speculation (allowed by the redlines). Resolves on an album announcement, fades if the signs go quiet. No location. Re-checked 2026-11-08: no album announced; still live. Re-checked 2026-11-24: still nothing announced; still live.',
+            note: 'Tiers kept straight: the studio sighting is a documented fact, the number-13 numerology is pure fan reading. Forward-looking, unannounced-music speculation (allowed by the redlines). Resolves on an album announcement, fades if the signs go quiet. No location. Re-checked 2026-11-08, 11-24 and 12-10: no album announced; still live.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-24',
+            lastCheckedOn: '2026-12-10',
           },
           // Rumor Desk 2026-08-25 (news-digest, first-seen 2026-08-25): a
           // distinct next-project thread from the TS13 tips above — this one
@@ -5423,9 +5423,9 @@ export default {
             reportedOn: '2026-08-25',
             status: 'unconfirmed',
             url: 'https://www.yahoo.com/entertainment/music/articles/taylor-swift-romantic-green-dress-005404690.html',
-            note: "Fan color-symbolism reading carried by entertainment outlets, not a report of any plan, so tabloid tier. Points at the debut re-record (distinct from the TS13 tips). Resolves if \"Taylor Swift (Taylor's Version)\" is announced; fades if quiet. No location. Still live 2026-09-02, 2026-11-08 and 2026-11-20 (a fresh CMA-night reading, see the CMA night moment); nothing announced.",
+            note: "Fan color-symbolism reading carried by entertainment outlets, not a report of any plan, so tabloid tier. Points at the debut re-record (distinct from the TS13 tips). Resolves if \"Taylor Swift (Taylor's Version)\" is announced; fades if quiet. No location. Still live 2026-09-02, 11-08, 11-20 (a fresh CMA-night reading, see the CMA night moment) and 12-10; nothing announced.",
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-20',
+            lastCheckedOn: '2026-12-10',
           },
           // Rumor Desk 2026-08-29 (news-digest, first-seen 2026-08-28): a fresh,
           // post-wedding data point on the same next-record thread as the TS13
@@ -5447,9 +5447,9 @@ export default {
             reportedOn: '2026-08-28',
             status: 'unconfirmed',
             url: 'https://www.contactmusic.com/story/467/3598464/taylor-swift-writing-new-music-as-she-and-travis-kelce-settle-into-married-life-amid-fresh-ts-teaser-sightings',
-            note: 'Forward-looking unannounced-music speculation (allowed by the redlines). Cluster originates with a Page Six item (Aug 27, 2026) calling Taylor "incredibly inspired creatively," picked up by Bustle and Cosmopolitan. Post-wedding thread, distinct from the April Us Weekly and July Electric Lady tips. Tabloid tier; no album No. 13 announced. Fades if quiet. No location. Still live at 2026-11-24.',
+            note: 'Forward-looking unannounced-music speculation (allowed by the redlines). Cluster originates with a Page Six item (Aug 27, 2026) calling Taylor "incredibly inspired creatively," picked up by Bustle and Cosmopolitan. Post-wedding, distinct from the April and July tips. Tabloid tier; no album No. 13 announced. Fades if quiet. No location. Still live at 2026-11-24 and 2026-12-10.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-24',
+            lastCheckedOn: '2026-12-10',
           },
           // Rumor Desk 2026-10-10 (Vault Run lane 4, intake #4893): a distinct
           // thread from the TS13 / debut-TV tips above — the revived "lost
@@ -5786,7 +5786,7 @@ export default {
             reportedOn: '2026-06-29',
             status: 'partially_confirmed',
             url: 'https://www.foxnews.com/entertainment/taylor-swifts-wedding-rumors-spark-speculation-close-friends-infamous-fallouts-bridal-party',
-            note: 'Several rumored names were later photographed arriving — including, against the reporting, Karlie Kloss (Rolling Stone, July 6). The full list was never published. Re-checked 2026-11-04 and 2026-11-24: still no published guest list; late-October leaked material is not used as sourcing, and later coverage (Paisley at the CMAs) confirms single guests only.',
+            note: 'Several rumored names were later photographed arriving — including, against the reporting, Karlie Kloss (Rolling Stone, July 6). The full list was never published. Re-checked 2026-11-04 and 2026-11-24: still no published guest list; late-October leaked material is not used as sourcing, and later coverage (Paisley at the CMAs) confirms single guests only. Still live 2026-12-10.',
             sourceTier: 'tabloid',
             // Lifecycle re-checks: 2026-08-10 no complete guest list published;
             // 2026-08-31 re-checked (news digest + web search) — still none.
@@ -5795,7 +5795,7 @@ export default {
             // (several rumored names verified by arrival photos), so a `faded`
             // terminal state would understate what is actually on the record.
             // The roster as a whole was never published.
-            lastCheckedOn: '2026-11-24',
+            lastCheckedOn: '2026-12-10',
           },
           {
             claim:
@@ -11614,8 +11614,8 @@ export default {
             status: 'unconfirmed',
             url: 'https://www.rollingstone.com/music/music-news/taylor-swift-honor-country-roots-tim-mcgraw-1235614372/',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-18',
-            note: 'Her own on-record quote (Always-OK); the adjudicable part is the read that her next work leans country. Resolves against the genre of her next release; fades if the read goes nowhere. No location. Rechecked 2026-10-26: the Encore was a deluxe of the pop album. Rechecked 2026-11-18: she performs at the Nov. 18 CMA Awards (Variety), but no country album is announced.',
+            lastCheckedOn: '2026-12-10',
+            note: 'Her own on-record quote (Always-OK); the adjudicable part is the read that her next work leans country. Resolves against the genre of her next release; fades if the read goes nowhere. No location. Rechecked 2026-10-26: the Encore was a deluxe of the pop album. Rechecked 2026-11-18: she performs at the Nov. 18 CMA Awards (Variety), but no country album is announced. Still live 2026-12-10.',
           },
           {
             // Added 2026-08-31 (Rumor Desk, news digest + web search): the
@@ -11633,9 +11633,9 @@ export default {
             reportedOn: '2026-08-27',
             status: 'unconfirmed',
             url: 'https://www.justjared.com/2026/08/27/taylor-swift-is-reportedly-working-on-new-music/',
-            note: 'Unnamed-insider report, not an announcement; outlets all trace to the same Page Six sourcing. Resolves if she announces new original music; fades if the reports go nowhere. No location. Rechecked 2026-10-26: the Encore does not settle it, since those songs were written in 2025, before the wedding (Business Insider). Rechecked 2026-11-18: no new album announced.',
+            note: 'Unnamed-insider report, not an announcement; outlets all trace to the same Page Six sourcing. Resolves if she announces new original music; fades if the reports go nowhere. No location. Rechecked 2026-10-26: the Encore does not settle it, since those songs were written in 2025, before the wedding (Business Insider). Rechecked 2026-11-18: no new album announced. Still live 2026-12-10.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-18',
+            lastCheckedOn: '2026-12-10',
           },
         ],
       },
@@ -11961,9 +11961,9 @@ export default {
             reportedOn: '2026-06-29',
             status: 'unconfirmed',
             url: 'https://www.rollingstone.com/music/music-features/taylor-swift-make-country-music-again-signs-1235586149/',
-            note: 'Speculation, not an announcement: Rolling Stone frames a country album as a possibility ("Fingers crossed"), not a plan. Resolves if a country album is announced; fades if the country moment passes without one. Distinct from the debut "Taylor\'s Version" rumor. Re-checked 2026-10-22 and 2026-11-18: no announcement; her Nov. 18 CMA Awards performance (Variety) does not settle it.',
+            note: 'Speculation, not an announcement: Rolling Stone frames a country album as a possibility ("Fingers crossed"), not a plan. Resolves if a country album is announced; fades if the country moment passes without one. Distinct from the debut "Taylor\'s Version" rumor. Re-checked 2026-10-22, 11-18 and 12-10: no announcement; her Nov. 18 CMA Awards performance (Variety) does not settle it.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-18',
+            lastCheckedOn: '2026-12-10',
           },
         ],
       },
@@ -19688,6 +19688,22 @@ export default {
             caption: 'Taylor at the 2024 Golden Globes, the year the Eras Tour film was nominated. Her Toy Story 5 song is her fifth Globe nomination for Best Original Song.',
             kind: 'reference',
             focalPoint: '50% 35%',
+          },
+        ],
+        // Rumor Desk 2026-12-10 (Vault Run), from the news digest. Page Six ran
+        // it on the day of the nomination, so it lives here. Career-plan
+        // speculation about public work; no location, no redline.
+        rumors: [
+          {
+            claim:
+              'A Page Six source said Taylor has her sights on Broadway and would love to win a Tony, which would leave her an Oscar short of an EGOT. The source said "Broadway is something that genuinely excites her" and that working on Cats "only deepened that interest."',
+            reportedBy: 'Page Six (Sarah Jones)',
+            reportedOn: '2026-12-07',
+            status: 'unconfirmed',
+            url: 'https://pagesix.com/2026/12/07/entertainment/taylor-swift-plotting-next-career-move-after-golden-globe-nomination/',
+            note: 'An anonymous insider in a Page Six exclusive, so tabloid tier; picked up by Heavy (via Yahoo); her rep did not comment. Carried for the adjudicable part, that she is pursuing stage work. Resolves if a Broadway or stage project with Taylor attached is announced, or if she or her team rule it out; fades if nothing follows. No location.',
+            sourceTier: 'tabloid',
+            lastCheckedOn: '2026-12-10',
           },
         ],
       },
