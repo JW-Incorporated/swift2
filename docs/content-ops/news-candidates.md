@@ -27,13 +27,21 @@ so far".
 
 Stories: 120
 
-## Randy Newman Unveils New Song Inspired by Taylor Swift
+## Travis Kelce Shares Insights on Taylor Swift's Comments During Chiefs Games
 
-- first seen: 2026-12-10 16:25 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Randy Newman has released a new song that draws inspiration from Taylor Swift. The debut was reported by Stereogum.
+- first seen: 2026-12-10 17:25 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce discusses Taylor Swift's remarks while supporting him at Chiefs games, offering fans a glimpse into their shared moments during the games.
 - sources:
-  - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2534481/randy-newman-debuts-new-song-about-taylor-swift/music/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-taylor-swift-124500342.html
+
+## Taylor Swift Appears in Little Black Dress for the Third Time This Week
+
+- first seen: 2026-12-10 17:25 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made her third unexpected appearance this week, showcasing yet another little black dress, as reported by Cosmopolitan.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74664123/taylor-swift-black-dress-appearances/
 
 ## Taylor Swift Wears Bejeweled Bib Dress to Holiday Party
 
@@ -42,6 +50,14 @@ Stories: 120
 - summary: Taylor Swift was spotted wearing a holiday party dress featuring a bejeweled bib, as reported by Vogue. The outfit highlights Swift's fashion choices during the festive season.
 - sources:
   - [established] Vogue — https://www.vogue.com/article/taylor-swift-holiday-party-dress-came-with-a-jeweled-bib-2026-12-10
+
+## Randy Newman Unveils New Song Inspired by Taylor Swift
+
+- first seen: 2026-12-10 16:25 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Randy Newman has released a new song that draws inspiration from Taylor Swift. The debut was reported by Stereogum.
+- sources:
+  - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2534481/randy-newman-debuts-new-song-about-taylor-swift/music/
 
 ## Taylor Swift's Bib Dress Creates Buzz Among Fans
 
@@ -198,11 +214,13 @@ Stories: 120
 ## Taylor Swift Wears $5,000 Prada Dress at Holiday Dinner
 
 - first seen: 2026-12-10 05:37 UTC | category: fashion | importance: 6
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 4
 - summary: Taylor Swift attended the 2026 Society of Composers and Lyricists Holiday Dinner, wearing a $5,000 Prada bib dress. The outfit drew attention at the event.
 - sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-honors-randy-newman-composers-lyricists-dinner-1236401789/
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-prada-minidress-new-hairstyle-12363197
   - [established] People — https://people.com/taylor-swift-appears-at-2026-society-of-composers-and-lyricists-holiday-dinner-in-prada-dress-12360399
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-honors-randy-newman-164321115.html
 
 ## Taylor Swift Attends Randy Newman's Surprise Show in L.A.
 
@@ -223,10 +241,11 @@ Stories: 120
 ## Taylor Swift and Randy Newman Friendship Highlighted
 
 - first seen: 2026-12-10 01:42 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: A recent article from Vulture discusses the friendship between Taylor Swift and renowned musician Randy Newman.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74662672/randy-newman-taylor-swift-song-lyrics/
+  - [unverified] Detroit Free Press — https://www.freep.com/story/entertainment/music/2026/12/10/randy-newman-sings-take-me-back-taylor-swift-song/93174596007/
   - [established] Vulture — https://www.vulture.com/article/randy-newman-taylor-swift-song.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/randy-newman-debuts-song-taylor-015326615.html
 
@@ -993,19 +1012,3 @@ Stories: 120
 - summary: Justine Bateman has publicly disagreed with Taylor Swift's recent statements that criticized misogyny in the entertainment field. Bateman's response highlights differing perspectives on the issue within the industry.
 - sources:
   - [established] TheWrap — https://www.thewrap.com/culture-lifestyle/culture/justine-bateman-taylor-swift-speech-response/
-
-## Taylor Swift's Chiefs Sweater Increases Sales at Kansas City Boutique
-
-- first seen: 2026-12-07 19:35 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A vintage Chiefs sweater worn by Taylor Swift has led to a boost in business for a boutique in Kansas City. The increase in sales highlights the impact of celebrity fashion on local retailers.
-- sources:
-  - [unverified] FOX 2 — https://fox2now.com/news/national/taylor-swifts-vintage-chiefs-sweater-boosts-business-at-kansas-city-boutique/
-
-## Taylor Swift Receives Praise for Fair Treatment of Ohio Neighbors
-
-- first seen: 2026-12-07 18:21 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been recognized for treating her Ohio neighbors in a commendable manner, as reported by azcentral.com and The Arizona Republic. The article highlights her positive interactions in the community.
-- sources:
-  - [unverified] azcentral.com and The Arizona Republic — https://www.azcentral.com/story/entertainment/music/2026/12/07/taylor-swift-travis-kelce-ohio-home-review-meeting/93130860007/
