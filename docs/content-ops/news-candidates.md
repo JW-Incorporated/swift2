@@ -27,6 +27,14 @@ so far".
 
 Stories: 119
 
+## Taylor Swift's 2010 Performance of 'Speak Now' on TODAY
+
+- first seen: 2026-12-10 11:25 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: In 2010, Taylor Swift performed her song 'Speak Now' on the TODAY show. This performance marked a significant moment in her early career as she showcased her musical talent live on national television.
+- sources:
+  - [established] TODAY — YouTube channel — https://www.youtube.com/shorts/2Ukp-GBabRQ
+
 ## Exploring Art in The New York Times Archives
 
 - first seen: 2026-12-10 10:25 UTC | category: music | importance: 5
@@ -43,14 +51,6 @@ Stories: 119
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-78-fleur-du-053757383.html
 
-## Taylor Swift Pregnancy Rumors Explained
-
-- first seen: 2026-12-10 06:37 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Rumors regarding Taylor Swift's potential pregnancy have surfaced, with discussions circulating around Prague. The details surrounding these speculations remain unclear as of now.
-- sources:
-  - [unverified] Around Prague — https://aroundprague.cz/en/news/us/is-taylor-swift-pregnant-what-we-know-about-the-pregnancy-rumors
-
 ## Taylor Swift Styles Gucci Wool Coat as Minidress
 
 - first seen: 2026-12-10 06:37 UTC | category: fashion | importance: 5
@@ -58,6 +58,14 @@ Stories: 119
 - summary: Taylor Swift showcased her fashion prowess by transforming a Gucci wool coat into a minidress during a moment dedicated to Randy Newman.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-turns-gucci-wool-053635853.html
+
+## Taylor Swift Pregnancy Rumors Explained
+
+- first seen: 2026-12-10 06:37 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Rumors regarding Taylor Swift's potential pregnancy have surfaced, with discussions circulating around Prague. The details surrounding these speculations remain unclear as of now.
+- sources:
+  - [unverified] Around Prague — https://aroundprague.cz/en/news/us/is-taylor-swift-pregnant-what-we-know-about-the-pregnancy-rumors
 
 ## Taylor Swift Wears $5,000 Prada Dress at Holiday Dinner
 
@@ -995,11 +1003,3 @@ Stories: 119
 - summary: An actress has publicly dismissed Taylor Swift's claims regarding sexism in Hollywood, calling them 'utter b***s**t'. The comments surface in a broader conversation about gender issues in the entertainment industry.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-hollywood-sexism-claims-104155342.html
-
-## Curator's Taylor Swift Initiative Boosts MFA Membership
-
-- first seen: 2026-12-07 10:41 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: A young curator's idea inspired by Taylor Swift has led to a significant increase in memberships for the Museum of Fine Arts (MFA). The initiative highlights the impact of pop culture on arts institutions.
-- sources:
-  - [established] The Boston Globe — https://www.bostonglobe.com/2026/12/07/arts/taylor-swift-exhibit-mfa-tickets-memberships/
