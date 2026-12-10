@@ -27,6 +27,14 @@ so far".
 
 Stories: 119
 
+## Exploring Art in The New York Times Archives
+
+- first seen: 2026-12-10 10:25 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The New York Times offers a retrospective on its cultural critiques, highlighting the ongoing challenge of articulating the experience of art. This deep dive reflects the publication's commitment to interpreting cultural phenomena.
+- sources:
+  - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/10/arts/nyt-critic-culture-archives.html
+
 ## Taylor Swift Wears Fleur du Mal Lace Tights with Wool Coat
 
 - first seen: 2026-12-10 06:37 UTC | category: fashion | importance: 5
@@ -995,11 +1003,3 @@ Stories: 119
 - summary: A young curator's idea inspired by Taylor Swift has led to a significant increase in memberships for the Museum of Fine Arts (MFA). The initiative highlights the impact of pop culture on arts institutions.
 - sources:
   - [established] The Boston Globe — https://www.bostonglobe.com/2026/12/07/arts/taylor-swift-exhibit-mfa-tickets-memberships/
-
-## Fans Anticipate Potential Pregnancy Announcement from Taylor Swift
-
-- first seen: 2026-12-07 09:45 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Fans of Taylor Swift are speculating about a possible pregnancy announcement based on recent hints. This has sparked discussions and excitement within the fan community.
-- sources:
-  - [unverified] Music-News.com — https://www.music-news.com/news/UK/192647/Taylor-Swift-fans-convinced-pregnancy-announcement-on-the-way
