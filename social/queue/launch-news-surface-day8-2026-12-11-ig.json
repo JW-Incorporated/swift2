@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-11T22:00:00Z",
   "campaign": "launch:news-surface:day8",
-  "body": "i keep opening the news feed on longlivets.com expecting nothing, and it keeps handing me the best part of my day\n\nthis week it handed me Rolling Stone's 2027 Album of the Year preview, with The Life of a Showgirl as one of the eight albums on it!!\n\neight records in the whole conversation and my showgirl is one of them. i had to read the list twice 🥹\n\ni picked her in front of a Songwriters Hall of Fame wall for this one, because to me this is a songwriter's album first\n\nthe story is on the site, link in bio\n\n📸 via Heavy.\n\n#TaylorSwift #Swifties #TheLifeOfAShowgirl",
+  "body": "my showgirl made Rolling Stone's 2027 Album of the Year preview!! eight albums on the whole list and The Life of a Showgirl is one of them 🥹\n\ni had to read it twice. eight records in the entire conversation and she's sitting right there with them\n\nand honestly her standing in front of that Songwriters Hall of Fame wall feels so right for this one, because to me it's a songwriter's album before anything else\n\nthe full story is on longlivets.com, link in bio ✨\n\n📸 via Heavy.\n\n#TaylorSwift #Swifties #TheLifeOfAShowgirl",
   "why": "Dec 11 launch:news-surface DAY +8, the arc's last beat (calendar: one real story the surface caught this week, linked straight to it). Gate met: day4 posted 2026-12-07T16:31Z. Redraft of PR #7590 (judge refused this IG half, notEmbarrassed 3: pasted UTM URL is unclickable on IG, 2017 concert photo sat oddly against a Showgirl story) — fixed by pointing to the link in bio instead of pasting the URL, and by swapping to a never-used press photo at a Songwriters Hall of Fame backdrop (library press-1419703a277e). Linked live story (inputs liveNews, id 03115c9c-12a6-4b57-bfeb-963398de94b7, deep link /?item=03115c9c-12a6-4b57-bfeb-963398de94b7): headline \"Rolling Stone's 2027 Album of the Year preview lists Taylor's The Life of a Showgirl among eight nominees\", outlet Rolling Stone, observed on the site 2026-12-08. Every fact in the caption is in that headline; the photo line restates the library alt. Launch item, so no forced share hook. Pre-flight judge score was manual (L003).",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-10T11:16:54.256Z",
+      "fromBodyHash": "sha256:0797354d3a85dc6b4b84f812ed7a2c6c95cd1915373aaf52500db3cb0ffe7901",
+      "changes": "I opened the caption on the Rolling Stone news itself and cut the opening that plugged the longlivets.com news feed. That opening was the main reason onVoice scored low. I also took out \"i picked her in front of a Songwriters Hall of Fame wall\" because it was about the account choosing a photo. Now the line is a fan reacting to the photo, which was the self-referential part both onVoice and notEmbarrassed flagged. Everything else stayed the same: the facts (Rolling Stone's 2027 preview, eight albums, Showgirl on the list, the \"songwriter's album first\" point), the \"read it twice\" moment, the link in bio to longlivets.com, the Heavy photo credit and the hashtags. There are no em dashes and none of the banned openers. The wording and sentence order are different from the X version."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-10T11:17:14.545Z",
+      "bodyHash": "sha256:550ae4c02edba70d5e8121ed6ffe128d2257b4c529b2f5792e051e911b418f42",
+      "sig": "25a697cc4ca1cc715ac0e53c44edfb3b20bf0c4a4aa029befeb24fd27874ae88"
+    }
   }
 }
