@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Attends Randy Newman's Surprise Show in L.A.
+
+- first seen: 2026-12-10 04:42 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift inspired Randy Newman's new song and made a surprise appearance at his show in Los Angeles.
+- sources:
+  - [established] People — https://people.com/taylor-swift-inspired-randy-newman-new-song-made-appearance-at-surprise-la-show-12362034
+
+## Taylor Swift Appears in Black Chanel Dress Following Golden Globe Nomination
+
+- first seen: 2026-12-10 04:42 UTC | category: fashion | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made a surprise appearance wearing a black Chanel dress just one day after receiving a Golden Globe nomination. The outing drew attention to her fashion choice coinciding with this notable recognition in her career.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-makes-surprise-appearance-043035243.html
+
 ## Taylor Swift and Randy Newman Friendship Highlighted
 
 - first seen: 2026-12-10 01:42 UTC | category: music | importance: 5
@@ -995,19 +1011,3 @@ Stories: 120
 - summary: Taylor Swift made a surprise appearance that has led to renewed speculation about her possibly being pregnant. The rumors have sparked significant interest among fans and media alike.
 - sources:
   - [unverified] 조선일보 — https://www.chosun.com/english/kpop-culture-en/2026/12/07/N3I6RQNHORAIRHQ5QJZCOM7MEQ/
-
-## Taylor Swift Spotted at Rams Game, Not Pregnant Celebrity in Question
-
-- first seen: 2026-12-07 05:11 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift attended a Rams game, but she was not the pregnant celebrity fans anticipated. Speculation arose regarding sightings at the event.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-wasn-t-pregnant-021254725.html
-
-## Star Criticizes Taylor Swift in Recent Statement
-
-- first seen: 2026-12-07 04:11 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: A star has publicly criticized Taylor Swift, describing her actions as 'utter bullsh*t'. Details about the context of this statement or the identity of the star were not provided.
-- sources:
-  - [unverified] News.com.au — https://www.news.com.au/entertainment/celebrity-life/actress-justine-bateman-slams-taylor-swifts-utter-bullsht-hollywood-sexism-claims/news-story/851d8b1e3582227a282a8c2edf085e0a
