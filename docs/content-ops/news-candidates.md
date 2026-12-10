@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift's Stylist Sparks Pregnancy Speculation
+
+- first seen: 2026-12-10 00:42 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's stylist has shared hints that have led to renewed rumors about her potential pregnancy. The clues have caught the attention of fans and media alike.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-stylists-drops-clues-222412119.html
+
 ## Taylor Swift's Comments Spark Pregnancy Speculation
 
 - first seen: 2026-12-09 23:47 UTC | category: relationship | importance: 6
@@ -570,9 +578,10 @@ Stories: 120
 ## Taylor Swift Receives Golden Globe Nomination for 'The Odyssey'
 
 - first seen: 2026-12-08 14:47 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift's work has been recognized with a Golden Globe nomination, highlighting her contributions in the project titled 'The Odyssey.' This nomination adds to the accolades she has garnered in the entertainment industry.
 - sources:
+  - [unverified] E! News — https://www.eonline.com/news/1438734/jesse-eisenberg-reacts-to-competing-against-taylor-swift-at-golden-globes
   - [established] TODAY — YouTube channel — https://www.youtube.com/watch?v=d0KV8K2dg10
   - [established] Variety — Taylor Swift tag — https://variety.com/feature/2027-oscars-best-original-song-predictions-1236878522/
 
@@ -1001,11 +1010,3 @@ Stories: 120
 - summary: Taylor Swift made a surprise appearance while wearing a sleek black dress, capturing attention with her look.
 - sources:
   - [unverified] HELLO! — https://www.hellomagazine.com/us/939357/taylor-swift-stirs-pregnancy-speculation-as-she-steps-out-in-fitted-gown-amid-surprise-appearance/
-
-## Fans Speculate on Possible Pregnancy Announcement from Taylor Swift
-
-- first seen: 2026-12-07 02:11 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A recent article reports that Taylor Swift fans are speculating about a potential pregnancy announcement. The discussion stems from various hints perceived by fans, fueling excitement and rumors.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-fans-convinced-pregnancy-011143823.html
