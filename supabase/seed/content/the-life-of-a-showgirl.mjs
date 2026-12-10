@@ -19667,7 +19667,7 @@ export default {
             reportedOn: '2026-12-07',
             status: 'unconfirmed',
             url: 'https://pagesix.com/2026/12/07/entertainment/taylor-swift-plotting-next-career-move-after-golden-globe-nomination/',
-            note: 'An anonymous insider in a Page Six exclusive, so tabloid tier; picked up by Heavy (via Yahoo); her rep did not comment. Carried for the adjudicable part, that she is pursuing stage work. Resolves if a Broadway or stage project with Taylor attached is announced, or if she or her team rule it out; fades if nothing follows. No location.',
+            note: 'Anonymous insider in a Page Six exclusive, so tabloid tier; her rep did not comment. Heavy, BroadwayWorld and Cosmopolitan only relayed it (re-checked 2026-12-10). Carried for the adjudicable part, that she is pursuing stage work. Resolves if a stage project with Taylor attached is announced or she rules it out; fades if nothing follows. No location.',
             sourceTier: 'tabloid',
             lastCheckedOn: '2026-12-10',
           },
