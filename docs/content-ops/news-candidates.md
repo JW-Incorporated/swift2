@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Claire Kittle Discusses Julia Roberts' Phone Number Issue at Wedding
+
+- first seen: 2026-12-10 19:25 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Claire Kittle shared insights about Julia Roberts' phone number dilemma during the Taylor Swift and Travis Kelce wedding, as reported by People.com. The event attracted significant attention within celebrity circles.
+- sources:
+  - [established] People — https://people.com/claire-kittle-julia-roberts-phone-number-dilemma-taylor-swift-travis-kelce-wedding-exclusive-12353123
+
+## Taylor Swift Honors Randy Newman with Lifetime Achievement Award
+
+- first seen: 2026-12-10 19:25 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: At a recent event, Taylor Swift presented Randy Newman with the Composers' Lifetime Honor, recognizing his contributions to music. The partnership highlights Swift's support for fellow artists in the industry.
+- sources:
+  - [established] Variety — https://variety.com/2026/music/news/taylor-swift-speech-randy-newman-society-composers-lyricists-1236971546/
+
+## Taylor Swift Stuns in Prada Minidress and New Hairstyle
+
+- first seen: 2026-12-10 19:25 UTC | category: fashion | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift showcased a striking Prada bib minidress along with a notable hair transformation. The appearance has captured the attention of fans and fashion critics alike.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-wows-prada-bib-191606495.html
+
 ## Taylor Swift Pays Tribute to Carly Simon with Heartfelt Words
 
 - first seen: 2026-12-10 18:30 UTC | category: music | importance: 7
@@ -230,13 +254,15 @@ Stories: 120
 ## Taylor Swift Wears $5,000 Prada Dress at Holiday Dinner
 
 - first seen: 2026-12-10 05:37 UTC | category: fashion | importance: 6
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 7
 - summary: Taylor Swift attended the 2026 Society of Composers and Lyricists Holiday Dinner, wearing a $5,000 Prada bib dress. The outfit drew attention at the event.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-honors-randy-newman-composers-lyricists-dinner-1236401789/
+  - [unverified] E! News — https://www.eonline.com/news/1438749/taylor-swift-wears-s5-000-prada-bib-dress-at-l-a-event-with-tree-paine
   - [established] Elle — https://www.elle.com/culture/celebrities/a74663661/taylor-swift-black-looks-prada-dress-los-angeles-december-2026/
   - [unverified] InStyle — https://www.instyle.com/taylor-swift-prada-minidress-new-hairstyle-12363197
   - [established] People — https://people.com/taylor-swift-appears-at-2026-society-of-composers-and-lyricists-holiday-dinner-in-prada-dress-12360399
+  - [established] Variety — Taylor Swift tag — https://variety.com/2026/music/news/taylor-swift-speech-randy-newman-society-composers-lyricists-1236971546/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-honors-randy-newman-164321115.html
 
 ## Taylor Swift Attends Randy Newman's Surprise Show in L.A.
@@ -989,27 +1015,3 @@ Stories: 120
 - summary: Mike Colter and Cara Delevingne announced the nominations for this year's Golden Globes, which included recognition for Taylor Swift's work. The announcement took place live from the Beverly Hilton.
 - sources:
   - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/movies/movie-news/mike-colter-cara-delevingne-golden-globes-nominations-1236770988/
-
-## Lip-Reader Reveals Conversation at Chiefs Game Involving Taylor Swift
-
-- first seen: 2026-12-07 20:31 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A lip-reader has disclosed the comments made by Ross Travis regarding Taylor Swift's baggy sweater during the Chiefs game. The insight highlights their interaction at the event.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74629418/taylor-swift-ross-travis-lip-reading/
-
-## Taylor Swift Celebrates Birthday This Week
-
-- first seen: 2026-12-07 19:35 UTC | category: music | importance: 4
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's birthday is noted among other celebrity birthdays for the week of December 13-19, alongside figures like Steven Spielberg and Alana Haim.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/celebrity-birthdays-week-dec-13-184736106.html
-
-## Taylor Swift Ranks on Forbes' 2026 Most Powerful Women List
-
-- first seen: 2026-12-07 19:35 UTC | category: business | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is featured on Forbes' 2026 Most Powerful Women List alongside notable figures like Beyoncé. The list highlights influential women across various sectors.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-beyonce-forbes-2026-most-powerful-women-list-1236397363/
