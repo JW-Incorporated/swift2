@@ -3,6 +3,23 @@
 <!-- ha-format: 2. Machine record: nothing here needs you. One line per item, newest first.
      Full bodies are in git history. Numbers here are never reused. -->
 
+- #159 · 2026-12-10 · skip · #6660 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6660 -->
+- #160 · 2026-12-10 · skip · #6089 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6089 -->
+- #161 · 2026-12-10 · skip · #6306 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6306 -->
+- #162 · 2026-12-10 · skip · #6690 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6690 -->
+- #164 · 2026-12-10 · skip · #6086 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6086 -->
+- #165 · 2026-12-10 · skip · #6891 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6891 -->
+- #166 · 2026-12-10 · skip · #7032 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7032 -->
+- #167 · 2026-12-10 · skip · #6558 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6558 -->
+- #168 · 2026-12-10 · skip · #6517 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6517 -->
+- #169 · 2026-12-10 · skip · #7073 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7073 -->
+- #171 · 2026-12-10 · skip · #7105 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7105 -->
+- #172 · 2026-12-10 · skip · #7106 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7106 -->
+- #173 · 2026-12-10 · skip · #7150 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7150 -->
+- #174 · 2026-12-10 · skip · #7163 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7163 -->
+- #175 · 2026-12-10 · skip · #6555 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6555 -->
+- #176 · 2026-12-10 · skip · #6515 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6515 -->
+- #177 · 2026-12-10 · skip · #7176 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7176 -->
 - #156 · 2026-12-09 · skip · #6329 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6329 -->
 - #157 · 2026-12-09 · skip · #6644 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6644 -->
 - #170 · 2026-12-07 · done · #6396 has had no activity for 4 days — "auto-closed: issue-closed 6396 passed 2026-12-07" · by auto-close · <!-- marjorie-chase: 96h issue=6396 -->
