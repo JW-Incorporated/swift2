@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Wears Fleur du Mal Lace Tights with Wool Coat
+
+- first seen: 2026-12-10 06:37 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted in $78 Fleur du Mal lace tights, which appeared sheer under her cozy wool coat. The outfit showcases her fashion choice during a recent outing.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-78-fleur-du-053757383.html
+
+## Taylor Swift Pregnancy Rumors Explained
+
+- first seen: 2026-12-10 06:37 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Rumors regarding Taylor Swift's potential pregnancy have surfaced, with discussions circulating around Prague. The details surrounding these speculations remain unclear as of now.
+- sources:
+  - [unverified] Around Prague — https://aroundprague.cz/en/news/us/is-taylor-swift-pregnant-what-we-know-about-the-pregnancy-rumors
+
+## Taylor Swift Styles Gucci Wool Coat as Minidress
+
+- first seen: 2026-12-10 06:37 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift showcased her fashion prowess by transforming a Gucci wool coat into a minidress during a moment dedicated to Randy Newman.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-turns-gucci-wool-053635853.html
+
 ## Taylor Swift Wears $5,000 Prada Dress at Holiday Dinner
 
 - first seen: 2026-12-10 05:37 UTC | category: fashion | importance: 6
@@ -987,27 +1011,3 @@ Stories: 120
 - summary: In a recent interview, Taylor Swift expressed her admiration for Sabrina Carpenter and shared insights into their collaborative efforts. The conversation highlights their creative synergy and professional relationship in the music industry.
 - sources:
   - [unverified] Vermilion County First — https://vermilioncountyfirst.com/2026/12/07/taylor-swift-praises-sabrina-carpenter-and-opens-up-about-their-creative-partnership/
-
-## Taylor Swift makes a surprise appearance in a fitted dress
-
-- first seen: 2026-12-07 09:06 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen wearing a fitted dress during a surprise outing, which has led to discussions among fans and observers. The appearance has caught public attention and triggered a debate regarding her fashion choices.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-makes-surprise-appearance-010302420.html
-
-## Rumors of Taylor Swift's Pregnancy Rise Following Recent Appearance
-
-- first seen: 2026-12-07 08:06 UTC | category: relationship | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: Rumors regarding Taylor Swift's possible pregnancy have intensified after her latest public appearance, prompting a backlash from fans who are urging for privacy and respect. Supporters express concern over the speculation surrounding her personal life.
-- sources:
-  - [unverified] The Economic Times — https://m.economictimes.com/magazines/panache/taylor-swift-pregnancy-rumours-intensify-after-latest-appearance-spark-fan-backlash-as-supporters-urge-people-to-stop-judging-her-body/articleshow/136517075.cms
-
-## Taylor Swift Wears Ruffled Alaia Dress at Q&A Event
-
-- first seen: 2026-12-07 08:06 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: At a recent Q&A event, Taylor Swift was seen in a striking Alaia high-low micro minidress featuring prominent ruffles. The outfit drew attention for its unique design and style.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-alaia-high-low-055604990.html
