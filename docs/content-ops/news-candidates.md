@@ -169,7 +169,7 @@ Stories: 120
 - verification_status: rumor | source_count: 1
 - summary: In a recent interview, Travis Kelce shared insights about what situations provoke strong reactions from Taylor Swift, including her use of profanity. The comments provide a glimpse into their dynamic.
 - sources:
-  - [unverified] InStyle — https://www.instyle.com/travis-kelce-taylor-swift-f-bombs-football-12360301
+  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/travis-kelce-reveals-gets-taylor-154300869.html
 
 ## Travis Kelce Reveals Surprises of Dating Taylor Swift
 
