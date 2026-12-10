@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-57930047",
+  "media": [
+    "/social/library/photos/wikimedia-57930047.jpg"
+  ],
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_1732_edited_(33159471775)_(cropped).jpg",
+  "altText": [
+    "Taylor Swift striding forward mid-song with a microphone at her mouth and one arm swinging, in a black sequined fringed romper, with a pale blue screen behind her and fans at the front of the stage, at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-11T22:00:00Z",
+  "campaign": "launch:news-surface:day8",
+  "body": "i keep opening longlivets.com sure i've already seen everything, and it keeps catching the one i missed 🥹\n\nthis week: Rolling Stone's 2027 Album of the Year preview has The Life of a Showgirl among its eight nominees. SHOWGIRL!!\n\nhttps://www.longlivets.com/?item=03115c9c-12a6-4b57-bfeb-963398de94b7&utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "Dec 11 launch:news-surface DAY +8, the arc's last beat (calendar: one real story the surface caught this week, linked straight to it). Gate met: day4 posted 2026-12-07T16:31Z. Linked live story (inputs liveNews, id 03115c9c-12a6-4b57-bfeb-963398de94b7): headline \"Rolling Stone's 2027 Album of the Year preview lists Taylor's The Life of a Showgirl among eight nominees\", outlet Rolling Stone, observed on the site 2026-12-08. Every fact in the caption is in that headline. Chosen because it is the only live story not already posted (Wrapped went out day2, THR Q&A day4, Toy Story scene 12-09, Golden Globes 12-07). Launch item, so no forced share hook. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Opens on the small loyalty of a site that keeps catching what i missed, then one sourced headline and a fan shout. Closes the launch arc with a real payoff story instead of another pitch.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

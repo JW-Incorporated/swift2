@@ -1,0 +1,35 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-57930047",
+  "media": [
+    "/social/library/photos/wikimedia-57930047.jpg"
+  ],
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_1732_edited_(33159471775)_(cropped).jpg",
+  "altText": [
+    "Taylor Swift striding forward mid-song with a microphone at her mouth and one arm swinging, in a black sequined fringed romper, with a pale blue screen behind her and fans at the front of the stage, at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-11T22:00:00Z",
+  "campaign": "launch:news-surface:day8",
+  "body": "a little love letter to the thing that kept being right all week 💌\n\nthe one i'd have scrolled straight past: Rolling Stone's 2027 Album of the Year preview lists The Life of a Showgirl among its eight nominees. i screamed a little!!\n\nthe photo is Taylor mid-song in 2017, striding to the front of the stage, and that's exactly the energy i want her walking into awards season with\n\nthe full story is on longlivets.com (link in bio)\nlonglivets.com/?item=03115c9c-12a6-4b57-bfeb-963398de94b7&utm_source=instagram&utm_medium=social&utm_campaign=launch\n\n📸 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #Swifties #TheLifeOfAShowgirl",
+  "why": "Dec 11 launch:news-surface DAY +8, the arc's last beat (calendar: one real story the surface caught this week, linked straight to it). Gate met: day4 posted 2026-12-07T16:31Z. Linked live story (inputs liveNews, id 03115c9c-12a6-4b57-bfeb-963398de94b7): headline \"Rolling Stone's 2027 Album of the Year preview lists Taylor's The Life of a Showgirl among eight nominees\", outlet Rolling Stone, observed on the site 2026-12-08. Every fact in the caption is in that headline; the photo line restates the library alt (Super Saturday Night, Feb 2017). Only live story not already posted (Wrapped day2, THR day4, Toy Story 12-09, Globes 12-07). Launch item, so no forced share hook. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "A fan's thank-you to the feed that caught the story, then the sourced Rolling Stone line and a real reaction. The photo is tied to her walking into awards season rather than left as decoration.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
