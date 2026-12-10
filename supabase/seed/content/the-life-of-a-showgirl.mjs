@@ -27,6 +27,7 @@ export default {
       // only. The copy says "fifth for an original song," which both support.
       // Redlines: clean.
       slug: 'showgirl-2027-golden-globe-nomination-i-knew-it-i-knew-you',
+      relatedIds: ['moment:vault-tloas-i-knew-it-i-knew-you-enters-the-oscar-conversation-not-a-nom'],
       significance: 'notable',
       year: 2026,
       month: 12,
@@ -10933,6 +10934,7 @@ export default {
     {
       slug: 'showgirl-gracie-abrams-less-precious-with-my-ego',
       relatedIds: [
+        'moment:vault-tloas-gracie-abrams-opens-her-tour-with-a-surprise-song-and-credit',
         'moment:vault-tloas-the-end-of-an-era-the-eras-tour-docuseries-lands-on-disney',
       ],
       year: 2026,
@@ -18468,7 +18470,7 @@ export default {
       // Chiefs/Broncos framing in Heavy's headline and any detail about Abigail's
       // family beyond her husband (privacy redlines: minors).
       slug: 'showgirl-toy-story-5-screening-abigail-napoleon-dynamite',
-      relatedIds: ['moment:vault-fearless-fifteen-written-for-her-best-friend-abigail'],
+      relatedIds: ['moment:vault-fearless-fifteen-written-for-her-best-friend-abigail', 'moment:vault-tloas-at-a-toy-story-5-awards-q-a-taylor-names-the-scene-that-beca'],
       year: 2026,
       month: 11,
       day: 1,
@@ -18977,7 +18979,7 @@ export default {
       month: 11,
       day: 11,
       category: 'business',
-      relatedIds: ['moment:vault-tloas-the-youngest-woman-in-the-songwriters-hall-of-fame'],
+      relatedIds: ['moment:vault-tloas-the-youngest-woman-in-the-songwriters-hall-of-fame', 'moment:vault-tloas-viewed-as-quite-suspicious-taylors-sherry-lansing-leadership'],
       title: 'Taylor gets the 2026 Sherry Lansing Leadership Award, with Greta Gerwig presenting',
       snippet:
         'The Hollywood Reporter announced on Nov. 11, 2026 that Taylor will receive the Sherry Lansing Leadership Award at its Women in Entertainment gala in Los Angeles, with Greta Gerwig presenting.',
@@ -19183,6 +19185,7 @@ export default {
       // the new haircut (WWD/InStyle not read). Redlines: clean; venue named
       // for a documented past public event.
       slug: 'showgirl-sherry-lansing-award-speech',
+      relatedIds: ['moment:vault-tloas-taylor-gets-the-2026-sherry-lansing-leadership-award-with-gr'],
       significance: 'notable',
       year: 2026,
       month: 12,
@@ -19373,6 +19376,7 @@ export default {
       // and the setlist detail. Redlines: clean; venue named for an announced,
       // documented past concert.
       slug: 'showgirl-gracie-abrams-surprise-song-credit',
+      relatedIds: ['moment:vault-tloas-gracie-abrams-credits-taylor-with-teaching-her-to-be-less-pr'],
       year: 2026,
       month: 12,
       day: 3,
@@ -19574,6 +19578,7 @@ export default {
       // in the same ticket is an extension of the Dec. 2 THR interview, so it
       // went onto that card instead of a new one.
       slug: 'showgirl-toy-story-5-awards-qa-dga',
+      relatedIds: ['moment:vault-tloas-at-a-toy-story-5-screening-taylor-tells-the-room-about-abiga'],
       year: 2026,
       month: 12,
       day: 6,
