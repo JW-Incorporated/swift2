@@ -25,7 +25,47 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 119
+Stories: 120
+
+## Discussion Sparks Around Taylor Swift Pregnancy Speculation
+
+- first seen: 2026-12-10 12:25 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A recent article discusses the phenomenon of speculating about Taylor Swift's potential pregnancy, highlighting how such discussions are perceived in the public sphere. The topic has garnered attention from fans and media alike.
+- sources:
+  - [unverified] Slate — https://slate.com/life/2026/12/taylor-swift-pregnant-speculation.html
+
+## Taylor Swift Performs on the TODAY Show Plaza
+
+- first seen: 2026-12-10 12:25 UTC | category: tour | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift gave an impressive performance at the TODAY Show Plaza, captivating the audience with her talent.
+- sources:
+  - [established] Today — https://www.today.com/popculture/music/taylor-swift-performs-today-show-plaza-2010-rcna612615
+
+## Taylor Swift Wears $5K Prada Micro Minidress with Embellished Bib
+
+- first seen: 2026-12-10 12:25 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted in a high-end Prada micro minidress valued at $5,000, featuring an embellished bib. The outfit highlights her fashion choices and style.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-5k-prada-micro-052722374.html
+
+## Taylor Swift and Others Win at Global Player Awards 2026
+
+- first seen: 2026-12-10 12:25 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift, along with Alex Warren and Sienna Spiro, achieved significant recognition at the Global Player Awards 2026. Details of the awards and categories have not been disclosed.
+- sources:
+  - [established] Music Week — https://www.musicweek.com/media/read/taylor-swift-alex-warren-and-sienna-spiro-win-big-at-global-player-awards-2026/095708
+
+## Randy Newman Issues Warning to Travis Kelce Over Taylor Swift Song
+
+- first seen: 2026-12-10 12:25 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Randy Newman humorously cautioned Travis Kelce following his involvement with a Taylor Swift song. The comment was highlighted in a recent article by Yahoo.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/randy-newman-funny-warning-travis-110438791.html
 
 ## Taylor Swift's 2010 Performance of 'Speak Now' on TODAY
 
@@ -667,12 +707,13 @@ Stories: 119
 ## Taylor Swift Receives Golden Globe Nomination for 'The Odyssey'
 
 - first seen: 2026-12-08 14:47 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: Taylor Swift's work has been recognized with a Golden Globe nomination, highlighting her contributions in the project titled 'The Odyssey.' This nomination adds to the accolades she has garnered in the entertainment industry.
 - sources:
   - [unverified] E! News — https://www.eonline.com/news/1438734/jesse-eisenberg-reacts-to-competing-against-taylor-swift-at-golden-globes
   - [established] TODAY — YouTube channel — https://www.youtube.com/watch?v=d0KV8K2dg10
   - [established] Variety — Taylor Swift tag — https://variety.com/feature/2027-oscars-best-original-song-predictions-1236878522/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/win-her-fans-kill-jesse-115016722.html
 
 ## Business Insider Lists the Best Songs of 2026
 
@@ -965,41 +1006,3 @@ Stories: 119
 - summary: Dakota Johnson and Machine Gun Kelly were seen attending a Chiefs game alongside Taylor Swift. The sighting comes after Machine Gun Kelly's split from Megan Fox.
 - sources:
   - [unverified] Indie Boulevard Magazine — https://indieboulevard.com/2026/12/07/dakota-johnson-and-machine-gun-kelly-join-taylor-swift-at-chiefs-game-after-megan-fox-split/
-
-## Taylor Swift Receives Golden Globe Nomination, Her Fifth Attempt
-
-- first seen: 2026-12-07 13:36 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 5
-- summary: Taylor Swift has been nominated for a Golden Globe, marking her fifth nomination in this awards category. The announcement highlights her ongoing recognition in the music and film industry.
-- sources:
-  - [unverified] AOL.com — https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdTZMTHg2Y3RXVTA1dVNZU0VlNGJXTUgtNmdHaHFlQnpqdXNyaVNHZktoWGc0RFpxRHhpVV9JNUExLWwyMGNRYzdvVmN1U2hPdm8xMUdyaDNyeGJ0QWFVNGR6alQzQ3NnYjdmZFhSZjZpMUg5VXlhTjN5NWljQnAwSDVtTUZPRS1sUmRR?oc=5
-  - [established] Billboard — https://www.billboard.com/music/awards/taylor-swift-nominated-toy-story-5-golden-globe-2027-1236396157/
-  - [unverified] Consequence of Sound — https://consequence.net/2026/12/damon-albarn-taylor-swift-golden-globe-2027-nominations/
-  - [unverified] extratv.com — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVEpHMG45dHljaTA4ZjZBV0w0WnhPNHBLVlg2enZUTEtlQkU5dnVuUTR6NGNyRlkwaDVrMUJBTUlKUFN4cm9QX0UtX0E0QVU0UUNmc2QxVXNsWnFlcnB0RlpHVGllLWx4UGJKTTdqakJKb1hSNlV3TVRvZm50eTlCdGFUV1lyUXMwVXF6dTRvVkJpQk9mR0pfOXdyWEZRNUlXVHpzNkE1dElRTEE?oc=5
-  - [unverified] KATU — https://katu.com/news/entertainment/the-2027-golden-globe-nominations-the-odyssey-widows-bay-taylor-swift-and-more?teaserSource=databricks
-  - [established] Pitchfork — https://pitchfork.com/story/golden-globes-2027-taylor-swift-travis-scott-damon-albarn-nominated/
-  - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2529476/damon-albarn-taylor-swift-colin-meloy-among-2027-golden-globe-nominees/news/
-
-## Taylor Swift Reappears Amid Pregnancy Rumors
-
-- first seen: 2026-12-07 11:41 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has made a public appearance that has sparked rumors regarding a possible pregnancy. The situation has attracted media attention as fans speculate about her personal life.
-- sources:
-  - [unverified] Reuters Connect — https://www.reutersconnect.com/item/taylor-swift-reaparece-entre-rumores-de-embarazo/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX09XU0hCQzEyMTQyOTI
-
-## Former Chiefs Wife Discusses Taylor Swift's Personality
-
-- first seen: 2026-12-07 11:41 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A former wife of a Chiefs player shares insights into Taylor Swift's character, describing her as 'not normal but acts normal.'
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/not-normal-acts-normal-former-110010257.html
-
-## Actress Responds to Taylor Swift's Hollywood Sexism Claims
-
-- first seen: 2026-12-07 11:41 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An actress has publicly dismissed Taylor Swift's claims regarding sexism in Hollywood, calling them 'utter b***s**t'. The comments surface in a broader conversation about gender issues in the entertainment industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-hollywood-sexism-claims-104155342.html
