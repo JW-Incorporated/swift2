@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Randy Newman Unveils New Song Inspired by Taylor Swift
+
+- first seen: 2026-12-10 16:25 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Randy Newman has released a new song that draws inspiration from Taylor Swift. The debut was reported by Stereogum.
+- sources:
+  - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2534481/randy-newman-debuts-new-song-about-taylor-swift/music/
+
+## Taylor Swift Wears Bejeweled Bib Dress to Holiday Party
+
+- first seen: 2026-12-10 16:25 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was spotted wearing a holiday party dress featuring a bejeweled bib, as reported by Vogue. The outfit highlights Swift's fashion choices during the festive season.
+- sources:
+  - [established] Vogue — https://www.vogue.com/article/taylor-swift-holiday-party-dress-came-with-a-jeweled-bib-2026-12-10
+
 ## Taylor Swift's Bib Dress Creates Buzz Among Fans
 
 - first seen: 2026-12-10 15:25 UTC | category: fashion | importance: 7
@@ -993,19 +1009,3 @@ Stories: 120
 - summary: Taylor Swift has been recognized for treating her Ohio neighbors in a commendable manner, as reported by azcentral.com and The Arizona Republic. The article highlights her positive interactions in the community.
 - sources:
   - [unverified] azcentral.com and The Arizona Republic — https://www.azcentral.com/story/entertainment/music/2026/12/07/taylor-swift-travis-kelce-ohio-home-review-meeting/93130860007/
-
-## Justine Bateman Challenges Taylor Swift's Claims of Hollywood Sexism
-
-- first seen: 2026-12-07 18:21 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Justine Bateman has publicly criticized Taylor Swift's assertions regarding sexism in Hollywood, describing them as 'bulls---.' This statement has garnered attention in discussions surrounding gender issues in the entertainment industry.
-- sources:
-  - [established] Entertainment Weekly — https://ew.com/justine-bateman-calls-out-taylor-swift-hollywood-sexism-claims-12352333
-
-## Taylor Swift Showcases Little Black Dress in Vogue Feature
-
-- first seen: 2026-12-07 17:26 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is featured in Vogue highlighting her take on the classic little black dress (LBD). The article focuses on her style choices and fashion influence.
-- sources:
-  - [established] Vogue — https://www.vogue.com/article/taylor-swift-amps-up-the-lbd-2026-12-07
