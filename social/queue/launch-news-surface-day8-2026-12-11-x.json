@@ -1,0 +1,64 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "press-1419703a277e",
+  "media": [
+    "/social/library/photos/press-1419703a277e.jpg"
+  ],
+  "mediaCredit": "via Heavy.",
+  "mediaSource": "https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swift-new-album-mrs-kelce/",
+  "altText": [
+    "Taylor Swift facing the camera in a black strapless dress, her hair pinned up with bangs, with red lipstick and amber drop earrings, in front of a white Songwriters Hall of Fame backdrop."
+  ],
+  "scheduledAt": "2026-12-11T22:00:00Z",
+  "campaign": "launch:news-surface:day8",
+  "body": "screaming into my sleeve rn 🥹 The Life of a Showgirl is one of just eight albums in Rolling Stone's 2027 Album of the Year preview. eight!! they had to narrow it down that far and her record still made the list. so proud of her i'm a little teary\n\nhttps://www.longlivets.com/?item=03115c9c-12a6-4b57-bfeb-963398de94b7&utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "Dec 11 launch:news-surface DAY +8, the arc's last beat (calendar: one real story the surface caught this week, linked straight to it). Gate met: day4 posted 2026-12-07T16:31Z. Redraft of PR #7590 (judge refused the IG half, notEmbarrassed 3: pasted UTM URL on IG, 2017 concert photo against a Showgirl story). Linked live story (inputs liveNews, id 03115c9c-12a6-4b57-bfeb-963398de94b7): headline \"Rolling Stone's 2027 Album of the Year preview lists Taylor's The Life of a Showgirl among eight nominees\", outlet Rolling Stone, observed on the site 2026-12-08. Every fact in the caption is in that headline. Only live story not already posted (Wrapped day2, THR day4, Toy Story 12-09, Globes 12-07). Photo swapped from the beat's 2017 concert pick to a never-used press photo at a Songwriters Hall of Fame backdrop (library press-1419703a277e), which fits an album-honour story. Launch item, so no forced share hook. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Closes the launch arc on the payoff: the feed kept catching what i care about, and this week it caught Showgirl in Rolling Stone's eight. One sourced fact, first person throughout, a songwriter's red-carpet photo under it.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-10T11:17:03.553Z",
+      "fromBodyHash": "sha256:8ef17688cac5a263de0c8bec1cab5506acd447cb35e240b08584f96fcceda04f",
+      "changes": "I cut the opening line that praised the longlivets news feed. The judge flagged it as reading like an ad and as self-serving, and that line was behind both failed scores (onVoice 3 and notEmbarrassed 3).\n\n- **More personal gush (onVoice):** It now opens with \"screaming into my sleeve rn.\" It stops on the number eight (\"eight!!\") to make the point that only a few records made the list, and it ends on a personal feeling (\"a little teary\").\n- **Facts unchanged (specific stays at 4):** The caption still says The Life of a Showgirl is one of eight albums in Rolling Stone's 2027 Album of the Year preview. I added no new facts.\n- **No stock phrases (formula stays at 4):** There are no em dashes, contrast lines, closing one-liners or calls to action.\n- **Link and platform:** The link is unchanged and the post is well under X's 280-character limit.\n- **Kept apart from the Instagram version:** The opening and sentence structure are different from it. I avoided its \"my showgirl made\" opener and its \"read it twice / sitting right there\" lines."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-10T11:17:22.412Z",
+      "bodyHash": "sha256:1ef7af9685fff79adcac2b21568a230eed840f29349a7d6c25a1d9a2fc22a4bb",
+      "sig": "8e134b3aa0fcbfe3a75f695d94a9c99148feb3ba169b6b76320882173f951e2b"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-10T11:18:18.960Z",
+    "pr": 7592,
+    "message": "social-tree-approve run 48533886502",
+    "contentHash": "sha256:4134c214a8bd5c026eb8d13b6e1cceea97435145bd13a00ec30a7b76386384b0",
+    "mediaDigest": "sha256:795dc9eb35010abdc6ef99beb74530a1add1dd2d5985b6fae0158f71d896084d",
+    "sig": "hmac-sha256:87f15c9ebdb7fcdb6fe3d74fc1e410c1ce6bec3933320798147b4049b9008ae8"
+  }
+}
