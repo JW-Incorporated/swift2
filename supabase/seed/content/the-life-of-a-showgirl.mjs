@@ -1468,9 +1468,9 @@ export default {
             reportedOn: '2026-11-19',
             status: 'unconfirmed',
             url: 'https://www.eonline.com/news/1438244/taylor-swift-cma-awards-performance-debut-easter-eggs',
-            note: 'A fan reading of staging, carried by an entertainment outlet, not a report of any plan, so it is held at tabloid tier. Taylor has said only that the debut will "re-emerge when the time is right" since buying her masters in May 2025. Resolves if the re-release is announced; fades if the thread goes quiet. E! itself notes she has long ties to the guest stars, which weakens the vault-track guess.',
+            note: 'A fan reading of staging, carried by an entertainment outlet, not a report of any plan, so it is held at tabloid tier. Taylor has said only that the debut will "re-emerge when the time is right" since buying her masters in May 2025. Resolves if the re-release is announced; fades if quiet. E! notes her long ties to the guest stars, which weakens the vault-track guess. Still live 2026-12-10.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-20',
+            lastCheckedOn: '2026-12-10',
           },
         ],
       },
@@ -5327,9 +5327,9 @@ export default {
             reportedOn: '2026-04-07',
             status: 'unconfirmed',
             url: 'https://www.aol.com/articles/source-speaks-taylor-swift-plans-131746555.html',
-            note: 'Forward-looking, unannounced-music speculation (allowed by the redlines), sourced to an anonymous Us Weekly tip — tabloid tier. Resolves the day a new album is announced, fades if the signs go dark. No location. Re-checked 2026-11-08 and 2026-11-24: nothing announced; the thread keeps drawing fresh readings, so still live.',
+            note: 'Forward-looking, unannounced-music speculation (allowed by the redlines), sourced to an anonymous Us Weekly tip — tabloid tier. Resolves the day a new album is announced, fades if the signs go dark. No location. Re-checked 2026-11-08 and 2026-11-24: nothing announced; the thread keeps drawing fresh readings, so still live. Still live 2026-12-10.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-24',
+            lastCheckedOn: '2026-12-10',
           },
           {
             claim:
@@ -5338,9 +5338,9 @@ export default {
             reportedOn: '2026-07-21',
             status: 'unconfirmed',
             url: 'https://www.yahoo.com/entertainment/music/articles/evidence-taylor-swift-next-album-185356681.html',
-            note: 'Tiers kept straight: the studio sighting is a documented fact, the number-13 numerology is pure fan reading. Forward-looking, unannounced-music speculation (allowed by the redlines). Resolves on an album announcement, fades if the signs go quiet. No location. Re-checked 2026-11-08: no album announced; still live. Re-checked 2026-11-24: still nothing announced; still live.',
+            note: 'Tiers kept straight: the studio sighting is a documented fact, the number-13 numerology is pure fan reading. Forward-looking, unannounced-music speculation (allowed by the redlines). Resolves on an album announcement, fades if the signs go quiet. No location. Re-checked 2026-11-08, 11-24 and 12-10: no album announced; still live.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-24',
+            lastCheckedOn: '2026-12-10',
           },
           // Rumor Desk 2026-08-25 (news-digest, first-seen 2026-08-25): a
           // distinct next-project thread from the TS13 tips above — this one
@@ -5358,9 +5358,9 @@ export default {
             reportedOn: '2026-08-25',
             status: 'unconfirmed',
             url: 'https://www.yahoo.com/entertainment/music/articles/taylor-swift-romantic-green-dress-005404690.html',
-            note: "Fan color-symbolism reading carried by entertainment outlets, not a report of any plan, so tabloid tier. Points at the debut re-record (distinct from the TS13 tips). Resolves if \"Taylor Swift (Taylor's Version)\" is announced; fades if quiet. No location. Still live 2026-09-02, 2026-11-08 and 2026-11-20 (a fresh CMA-night reading, see the CMA night moment); nothing announced.",
+            note: "Fan color-symbolism reading carried by entertainment outlets, not a report of any plan, so tabloid tier. Points at the debut re-record (distinct from the TS13 tips). Resolves if \"Taylor Swift (Taylor's Version)\" is announced; fades if quiet. No location. Still live 2026-09-02, 11-08, 11-20 (a fresh CMA-night reading, see the CMA night moment) and 12-10; nothing announced.",
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-20',
+            lastCheckedOn: '2026-12-10',
           },
           // Rumor Desk 2026-08-29 (news-digest, first-seen 2026-08-28): a fresh,
           // post-wedding data point on the same next-record thread as the TS13
@@ -5382,9 +5382,9 @@ export default {
             reportedOn: '2026-08-28',
             status: 'unconfirmed',
             url: 'https://www.contactmusic.com/story/467/3598464/taylor-swift-writing-new-music-as-she-and-travis-kelce-settle-into-married-life-amid-fresh-ts-teaser-sightings',
-            note: 'Forward-looking unannounced-music speculation (allowed by the redlines). Cluster originates with a Page Six item (Aug 27, 2026) calling Taylor "incredibly inspired creatively," picked up by Bustle and Cosmopolitan. Post-wedding thread, distinct from the April Us Weekly and July Electric Lady tips. Tabloid tier; no album No. 13 announced. Fades if quiet. No location. Still live at 2026-11-24.',
+            note: 'Forward-looking unannounced-music speculation (allowed by the redlines). Cluster originates with a Page Six item (Aug 27, 2026) calling Taylor "incredibly inspired creatively," picked up by Bustle and Cosmopolitan. Post-wedding, distinct from the April and July tips. Tabloid tier; no album No. 13 announced. Fades if quiet. No location. Still live at 2026-11-24 and 2026-12-10.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-24',
+            lastCheckedOn: '2026-12-10',
           },
           // Rumor Desk 2026-10-10 (Vault Run lane 4, intake #4893): a distinct
           // thread from the TS13 / debut-TV tips above — the revived "lost
@@ -5721,7 +5721,7 @@ export default {
             reportedOn: '2026-06-29',
             status: 'partially_confirmed',
             url: 'https://www.foxnews.com/entertainment/taylor-swifts-wedding-rumors-spark-speculation-close-friends-infamous-fallouts-bridal-party',
-            note: 'Several rumored names were later photographed arriving — including, against the reporting, Karlie Kloss (Rolling Stone, July 6). The full list was never published. Re-checked 2026-11-04 and 2026-11-24: still no published guest list; late-October leaked material is not used as sourcing, and later coverage (Paisley at the CMAs) confirms single guests only.',
+            note: 'Several rumored names were later photographed arriving — including, against the reporting, Karlie Kloss (Rolling Stone, July 6). The full list was never published. Re-checked 2026-11-04 and 2026-11-24: still no published guest list; late-October leaked material is not used as sourcing, and later coverage (Paisley at the CMAs) confirms single guests only. Still live 2026-12-10.',
             sourceTier: 'tabloid',
             // Lifecycle re-checks: 2026-08-10 no complete guest list published;
             // 2026-08-31 re-checked (news digest + web search) — still none.
@@ -5730,7 +5730,7 @@ export default {
             // (several rumored names verified by arrival photos), so a `faded`
             // terminal state would understate what is actually on the record.
             // The roster as a whole was never published.
-            lastCheckedOn: '2026-11-24',
+            lastCheckedOn: '2026-12-10',
           },
           {
             claim:
@@ -10868,6 +10868,7 @@ export default {
     {
       slug: 'showgirl-gracie-abrams-less-precious-with-my-ego',
       relatedIds: [
+        'moment:vault-tloas-gracie-abrams-opens-her-tour-with-a-surprise-song-and-credit',
         'moment:vault-tloas-the-end-of-an-era-the-eras-tour-docuseries-lands-on-disney',
       ],
       year: 2026,
@@ -11549,8 +11550,8 @@ export default {
             status: 'unconfirmed',
             url: 'https://www.rollingstone.com/music/music-news/taylor-swift-honor-country-roots-tim-mcgraw-1235614372/',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-18',
-            note: 'Her own on-record quote (Always-OK); the adjudicable part is the read that her next work leans country. Resolves against the genre of her next release; fades if the read goes nowhere. No location. Rechecked 2026-10-26: the Encore was a deluxe of the pop album. Rechecked 2026-11-18: she performs at the Nov. 18 CMA Awards (Variety), but no country album is announced.',
+            lastCheckedOn: '2026-12-10',
+            note: 'Her own on-record quote (Always-OK); the adjudicable part is the read that her next work leans country. Resolves against the genre of her next release; fades if the read goes nowhere. No location. Rechecked 2026-10-26: the Encore was a deluxe of the pop album. Rechecked 2026-11-18: she performs at the Nov. 18 CMA Awards (Variety), but no country album is announced. Still live 2026-12-10.',
           },
           {
             // Added 2026-08-31 (Rumor Desk, news digest + web search): the
@@ -11568,9 +11569,9 @@ export default {
             reportedOn: '2026-08-27',
             status: 'unconfirmed',
             url: 'https://www.justjared.com/2026/08/27/taylor-swift-is-reportedly-working-on-new-music/',
-            note: 'Unnamed-insider report, not an announcement; outlets all trace to the same Page Six sourcing. Resolves if she announces new original music; fades if the reports go nowhere. No location. Rechecked 2026-10-26: the Encore does not settle it, since those songs were written in 2025, before the wedding (Business Insider). Rechecked 2026-11-18: no new album announced.',
+            note: 'Unnamed-insider report, not an announcement; outlets all trace to the same Page Six sourcing. Resolves if she announces new original music; fades if the reports go nowhere. No location. Rechecked 2026-10-26: the Encore does not settle it, since those songs were written in 2025, before the wedding (Business Insider). Rechecked 2026-11-18: no new album announced. Still live 2026-12-10.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-11-18',
+            lastCheckedOn: '2026-12-10',
           },
         ],
       },
@@ -11896,9 +11897,9 @@ export default {
             reportedOn: '2026-06-29',
             status: 'unconfirmed',
             url: 'https://www.rollingstone.com/music/music-features/taylor-swift-make-country-music-again-signs-1235586149/',
-            note: 'Speculation, not an announcement: Rolling Stone frames a country album as a possibility ("Fingers crossed"), not a plan. Resolves if a country album is announced; fades if the country moment passes without one. Distinct from the debut "Taylor\'s Version" rumor. Re-checked 2026-10-22 and 2026-11-18: no announcement; her Nov. 18 CMA Awards performance (Variety) does not settle it.',
+            note: 'Speculation, not an announcement: Rolling Stone frames a country album as a possibility ("Fingers crossed"), not a plan. Resolves if a country album is announced; fades if the country moment passes without one. Distinct from the debut "Taylor\'s Version" rumor. Re-checked 2026-10-22, 11-18 and 12-10: no announcement; her Nov. 18 CMA Awards performance (Variety) does not settle it.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-18',
+            lastCheckedOn: '2026-12-10',
           },
         ],
       },
@@ -18403,7 +18404,7 @@ export default {
       // Chiefs/Broncos framing in Heavy's headline and any detail about Abigail's
       // family beyond her husband (privacy redlines: minors).
       slug: 'showgirl-toy-story-5-screening-abigail-napoleon-dynamite',
-      relatedIds: ['moment:vault-fearless-fifteen-written-for-her-best-friend-abigail'],
+      relatedIds: ['moment:vault-fearless-fifteen-written-for-her-best-friend-abigail', 'moment:vault-tloas-at-a-toy-story-5-awards-q-a-taylor-names-the-scene-that-beca'],
       year: 2026,
       month: 11,
       day: 1,
@@ -18912,7 +18913,7 @@ export default {
       month: 11,
       day: 11,
       category: 'business',
-      relatedIds: ['moment:vault-tloas-the-youngest-woman-in-the-songwriters-hall-of-fame'],
+      relatedIds: ['moment:vault-tloas-the-youngest-woman-in-the-songwriters-hall-of-fame', 'moment:vault-tloas-viewed-as-quite-suspicious-taylors-sherry-lansing-leadership'],
       title: 'Taylor gets the 2026 Sherry Lansing Leadership Award, with Greta Gerwig presenting',
       snippet:
         'The Hollywood Reporter announced on Nov. 11, 2026 that Taylor will receive the Sherry Lansing Leadership Award at its Women in Entertainment gala in Los Angeles, with Greta Gerwig presenting.',
@@ -19118,6 +19119,7 @@ export default {
       // the new haircut (WWD/InStyle not read). Redlines: clean; venue named
       // for a documented past public event.
       slug: 'showgirl-sherry-lansing-award-speech',
+      relatedIds: ['moment:vault-tloas-taylor-gets-the-2026-sherry-lansing-leadership-award-with-gr'],
       significance: 'notable',
       year: 2026,
       month: 12,
@@ -19308,6 +19310,7 @@ export default {
       // and the setlist detail. Redlines: clean; venue named for an announced,
       // documented past concert.
       slug: 'showgirl-gracie-abrams-surprise-song-credit',
+      relatedIds: ['moment:vault-tloas-gracie-abrams-credits-taylor-with-teaching-her-to-be-less-pr'],
       year: 2026,
       month: 12,
       day: 3,
@@ -19509,6 +19512,7 @@ export default {
       // in the same ticket is an extension of the Dec. 2 THR interview, so it
       // went onto that card instead of a new one.
       slug: 'showgirl-toy-story-5-awards-qa-dga',
+      relatedIds: ['moment:vault-tloas-at-a-toy-story-5-screening-taylor-tells-the-room-about-abiga'],
       year: 2026,
       month: 12,
       day: 6,
@@ -19569,14 +19573,20 @@ export default {
       month: 12,
       day: 7,
       category: 'music',
-      title: '"I Knew It, I Knew You" earns Taylor her fifth Golden Globe nomination',
+      title: '"I Knew It, I Knew You" earns Taylor her fifth Golden Globe nomination for Best Original Song',
       snippet:
-        'The 84th Golden Globes nominated Taylor and Jack Antonoff for Best Original Song with the Toy Story 5 song. She has been nominated four times before and has never won a Globe.',
+        'The 84th Golden Globes nominated Taylor and Jack Antonoff for Best Original Song with the Toy Story 5 song. She has been nominated for four songs before, plus the Eras Tour film, and has never won a Globe.',
       sourceUrl: 'https://www.billboard.com/music/awards/taylor-swift-nominated-toy-story-5-golden-globe-2027-1236396157/',
       thumbnailUrl: null,
       moment: {
         context:
-          'Golden Globe nominations came out on the morning of Monday, Dec. 7, 2026, and "I Knew It, I Knew You" from Toy Story 5 made the Best Original Song – Motion Picture list, credited to Taylor and Jack Antonoff. It is her fifth Globe nomination. The first three were also for movie songs: "Safe & Sound" from The Hunger Games (2013), "Sweeter Than Fiction" from One Chance (2014), and "Beautiful Ghosts" from Cats (2020). The fourth was the Eras Tour concert film in the new cinematic and box office achievement category in 2024. She has never won. This is Antonoff\'s second Globe nomination; his first was "Sweeter Than Fiction," with her.\n\nThe category also includes "La Nieve" from La Bola Negra, "The Better Part of Bravery" from Wildwood (Colin Meloy), "This City May Have Chewed Me Up (But It Hasn\'t Spit Me Out)" from The Debut (Jesse Eisenberg), "When I\'m Home" from The Odyssey (James Blake, Ludwig Göransson, Travis Scott and Christopher Nolan), and "Your God Is Sleeping" from Behemoth!. Randy Newman was the last Toy Story songwriter nominated here, for "You\'ve Got a Friend in Me" and "When She Loved Me."\n\nThe nominations came three days after the Critics Choice Best Song nod, and preliminary Oscar voting opened the same morning. The 84th Golden Globes air live Sunday, Jan. 10, 2027, on CBS and Paramount+, hosted by Nikki Glaser for the third straight year.',
+          'Golden Globe nominations came out on the morning of Monday, Dec. 7, 2026, and "I Knew It, I Knew You" from Toy Story 5 made the Best Original Song – Motion Picture list, credited to Taylor and Jack Antonoff. It is her fifth nomination in the category, and her sixth Globe nomination overall. The four earlier songs were "Safe & Sound" from The Hunger Games (2013), "Sweeter Than Fiction" from One Chance (2014), "Beautiful Ghosts" from Cats (2020) and "Carolina" from Where the Crawdads Sing (2023). The Eras Tour concert film added a nomination in the new cinematic and box office achievement category in 2024. She has never won. This is Antonoff\'s second Globe nomination; his first was "Sweeter Than Fiction," with her.\n\nThe category also includes "La Nieve" from La Bola Negra, "The Better Part of Bravery" from Wildwood (Colin Meloy), "This City May Have Chewed Me Up (But It Hasn\'t Spit Me Out)" from The Debut (Jesse Eisenberg), "When I\'m Home" from The Odyssey (James Blake, Ludwig Göransson, Travis Scott and Christopher Nolan), and "Your God Is Sleeping" from Behemoth!. Randy Newman was the last Toy Story songwriter nominated here, for "You\'ve Got a Friend in Me" and "When She Loved Me."\n\nThe nominations came three days after the Critics Choice Best Song nod, and preliminary Oscar voting opened the same morning. The 84th Golden Globes air live Sunday, Jan. 10, 2027, on CBS and Paramount+, hosted by Nikki Glaser for the third straight year.\n\nShe answered on her Instagram Stories with a picture of the cowgirl Jessie: "Blown away by this honor!! I share my giddiness with my friend Jack Antonoff (the Woody to my Jessie 🤠)."',
+        // TODAY upload oEmbed-verified 2026-12-10 (author_name "TODAY"); carried
+        // over with the Us Weekly source from the duplicate removed in #7587.
+        video: {
+          youtubeId: 'd0KV8K2dg10',
+          title: '‘The Odyssey,’ Taylor Swift, ‘Beef,’ Score Golden Globe Nods',
+        },
         sources: [
           {
             outlet: 'Billboard',
@@ -19587,7 +19597,7 @@ export default {
             accessed_at: '2026-12-08',
             reliability_score: 4,
             notes:
-              'By Paul Grein, Dec. 7, 2026; loaded directly. Primary for the fifth nomination and her earlier four, Antonoff\'s second nod, the full slate with credits, the Randy Newman history, Oscar voting opening, and the Jan. 10 CBS/Paramount+ broadcast with Nikki Glaser. Intake #7521.',
+              'By Paul Grein, Dec. 7, 2026; loaded directly. Primary for her earlier song nominations except "Carolina", which its count omits (corrected 2026-12-10 against NBC Los Angeles), Antonoff\'s second nod, the full slate with credits, the Randy Newman history, Oscar voting opening, and the Jan. 10 CBS/Paramount+ broadcast with Nikki Glaser. Intake #7521.',
           },
           {
             outlet: 'Stereogum',
@@ -19600,6 +19610,38 @@ export default {
             notes:
               'By Chris DeVille, Dec. 7, 2026; loaded directly. Independently confirms the Best Original Song – Motion Picture nomination for Taylor and Antonoff, and Nolan\'s lyric credit on "When I\'m Home."',
           },
+          {
+            outlet: 'NBC Los Angeles',
+            url: 'https://www.nbclosangeles.com/entertainment/entertainment-news/taylor-swift-golden-globes-nomination-best-original-song/3980113/',
+            source_title: 'Taylor Swift gets Golden Globe nod for Best Original Song. Will 5th time be a charm?',
+            publisher: 'NBC Los Angeles',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes:
+              'By Julia Elbaba, Dec. 8, 2026; loaded directly. Primary for the 2023 "Carolina" nomination and for this being her fifth nomination in the Best Original Song category.',
+          },
+          {
+            outlet: 'Us Weekly',
+            url: 'https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-reacts-2027-golden-234421784.html',
+            source_title: "Taylor Swift Reacts to 2027 Golden Globe Nomination for 'Toy Story 5' Song 'I Knew It, I Knew You'",
+            publisher: 'Us Weekly (via Yahoo Entertainment)',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-09',
+            reliability_score: 3,
+            notes:
+              'By Samantha Benitz, Dec. 7, 2026; read in full 2026-12-09. Primary for her Instagram Stories reaction, quoted verbatim.',
+          },
+          {
+            outlet: 'TODAY (YouTube)',
+            url: 'https://www.youtube.com/watch?v=d0KV8K2dg10',
+            source_title: '‘The Odyssey,’ Taylor Swift, ‘Beef,’ Score Golden Globe Nods',
+            publisher: 'NBC News / TODAY (official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes: 'TODAY nominations-morning segment, uploaded Dec. 8, 2026. oEmbed-verified 2026-12-10.',
+          },
         ],
         // Downloaded and viewed 2026-12-08: HTTP 200, image/png, 960x1152.
         // Commons file "Taylor Swift at the 2024 Golden Globes (2)
@@ -19609,9 +19651,211 @@ export default {
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Taylor_Swift_at_the_2024_Golden_Globes_%282%29_%28cropped%29.png/960px-Taylor_Swift_at_the_2024_Golden_Globes_%282%29_%28cropped%29.png',
             credit: 'iHeartRadioCA, CC BY 3.0, via Wikimedia Commons',
-            caption: 'Taylor at the 2024 Golden Globes, the year the Eras Tour film was nominated. Her Toy Story 5 song is now her fifth Globe nomination.',
+            caption: 'Taylor at the 2024 Golden Globes, the year the Eras Tour film was nominated. Her Toy Story 5 song is her fifth Globe nomination for Best Original Song.',
             kind: 'reference',
             focalPoint: '50% 35%',
+          },
+        ],
+        // Rumor Desk 2026-12-10 (Vault Run), from the news digest. Page Six ran
+        // it on the day of the nomination, so it lives here. Career-plan
+        // speculation about public work; no location, no redline.
+        rumors: [
+          {
+            claim:
+              'A Page Six source said Taylor has her sights on Broadway and would love to win a Tony, which would leave her an Oscar short of an EGOT. The source said "Broadway is something that genuinely excites her" and that working on Cats "only deepened that interest."',
+            reportedBy: 'Page Six (Sarah Jones)',
+            reportedOn: '2026-12-07',
+            status: 'unconfirmed',
+            url: 'https://pagesix.com/2026/12/07/entertainment/taylor-swift-plotting-next-career-move-after-golden-globe-nomination/',
+            note: 'Anonymous insider in a Page Six exclusive, so tabloid tier; her rep did not comment. Heavy, BroadwayWorld and Cosmopolitan only relayed it (re-checked 2026-12-10). Carried for the adjudicable part, that she is pursuing stage work. Resolves if a stage project with Taylor attached is announced or she rules it out; fades if nothing follows. No location.',
+            sourceTier: 'tabloid',
+            lastCheckedOn: '2026-12-10',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-10 (intake #7564). THR and Vogue
+      // read directly this run; WWD loaded and corroborates the luncheon.
+      slug: 'showgirl-academy-womens-luncheon-chanel-surprise',
+      year: 2026,
+      month: 12,
+      day: 8,
+      category: 'fashion',
+      title: 'A surprise guest at the Academy Women\'s Luncheon, in black Chanel and a braided updo',
+      snippet:
+        'Taylor skipped the carpet and wasn\'t on the tip sheet, but she turned up at the Academy\'s Chanel-backed women\'s luncheon in Los Angeles, a week into an awards-season run for her Toy Story 5 song.',
+      sourceUrl: 'https://www.hollywoodreporter.com/movies/movie-news/taylor-swift-appearance-academy-womens-luncheon-chanel-1236772552/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'The Academy Women\'s Luncheon, presented by Chanel, was held on the afternoon of Tuesday, Dec. 8, 2026, at the Academy Museum of Motion Pictures in Los Angeles. Taylor\'s appearance was a surprise to the room. She didn\'t walk the carpet, wasn\'t listed on the official tip sheet and had no part in the program. She spent the afternoon with guests including Jessica Alba, Rita Wilson and Leslie Mann, and with the year\'s Gold Fellowship recipients.\n\nThe fellowship was the luncheon\'s business. Chanel backs the Academy Gold Fellowship for Women, a one-year program of support, mentorship and access for emerging women filmmakers. Academy president Lynette Howell Taylor opened the presentation, Nia Long welcomed this year\'s recipients, Tatti Ribeiro and Noora Niasari, to the stage, and Maggie Gyllenhaal gave a keynote of nearly 15 minutes.\n\nTaylor wore a black Chanel knit midi dress from 2025, with thin straps and a small bow at the neckline, a quilted Chanel clutch and strappy black goatskin sandals from the house\'s fall 2026 collection. The detail was the hair: her collarbone-length cut pinned up in small looped and twisted braids, with tiny flower pins tucked among the plaits, and the usual bangs, black liner and red lip.\n\nIt rounded off a busy week in Los Angeles: The Hollywood Reporter\'s Women in Entertainment gala, the Chiefs\' win over the Rams at SoFi Stadium, and a Toy Story 5 awards Q&A at the DGA, all part of the campaign for "I Knew It, I Knew You."',
+        sources: [
+          {
+            outlet: 'The Hollywood Reporter',
+            url: 'https://www.hollywoodreporter.com/movies/movie-news/taylor-swift-appearance-academy-womens-luncheon-chanel-1236772552/',
+            source_title: 'Taylor Swift Makes Surprise Appearance at Academy Women\'s Luncheon',
+            publisher: 'The Hollywood Reporter',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes:
+              'By Chris Gardner, Dec. 9, 2026; page text read directly. Primary for the surprise (no carpet, not on the tip sheet, no program role), the guests she mingled with, the Gold Fellowship program and recipients, the speakers, the keynote length, her week of LA stops, and the photo caption.',
+          },
+          {
+            outlet: 'Vogue',
+            url: 'https://www.vogue.com/article/taylor-swift-chanel-academy-luncheon-surprise-appearance-braided-updo-2026-12-09',
+            source_title: 'Taylor Swift\'s Surprise Appearance Came With a Braided Updo That\'s Worth a Closer Look',
+            publisher: 'Vogue',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes:
+              'By Anna Cafolla, Dec. 9, 2026; page text read directly. Primary for the date and venue, the Chanel dress, clutch and sandals, and the braided updo with flower pins.',
+          },
+          {
+            outlet: 'WWD',
+            url: 'https://wwd.com/eye/parties/taylor-swift-maggie-gyllenhaal-chanel-academy-luncheon-2026-1239486679/',
+            source_title: 'Taylor Swift, Maggie Gyllenhaal at Chanel\'s Academy Women\'s Luncheon',
+            publisher: 'WWD',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes: 'By Ryma Chikhoune, Dec. 8, 2026; loaded directly. Corroborates the luncheon, the Gold Fellowship recipients and Gyllenhaal\'s keynote.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-10: HTTP 200, image/jpeg, 1024x898.
+        // THR's lead image; its alt text names Noora Niasari, Taylor Swift,
+        // Rita Wilson and Tatti Ribeiro at the luncheon on Dec. 8, 2026.
+        // Taylor is second from left in the black dress, braids visible.
+        photos: [
+          {
+            url: 'https://www.hollywoodreporter.com/wp-content/uploads/2026/12/2308914561.jpg?w=1024',
+            credit: 'Getty Images, via The Hollywood Reporter',
+            caption: 'Fellowship recipient Noora Niasari, Taylor, Rita Wilson and fellowship recipient Tatti Ribeiro at the Academy Women\'s Luncheon in Los Angeles, Dec. 8, 2026.',
+            kind: 'primary',
+            focalPoint: '38% 25%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-10 (intake #7546). Billboard and
+      // Forbes' own list page read directly this run.
+      slug: 'showgirl-forbes-most-powerful-women-2026',
+      year: 2026,
+      month: 12,
+      day: 7,
+      category: 'business',
+      title: 'Taylor is No. 23 on Forbes\' 2026 list of the World\'s Most Powerful Women',
+      snippet:
+        'Forbes\' annual ranking put Taylor at No. 23, two places lower than in 2025 and the highest of any entertainer, citing her roughly $2 billion net worth and an estimated $202 million earned in 2026.',
+      sourceUrl: 'https://www.billboard.com/music/music-news/taylor-swift-beyonce-forbes-2026-most-powerful-women-list-1236397363/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Forbes published its 2026 World\'s Most Powerful Women list on Monday, Dec. 7, 2026, and Taylor came in at No. 23, down two places from her 2025 ranking. She was the highest-ranked entertainer on a list led by politicians, business leaders and philanthropists. Japan\'s prime minister, Sanae Takaichi, was No. 1, ahead of European Commission president Ursula von der Leyen and Italian prime minister Giorgia Meloni.\n\nForbes cited her net worth of about $2 billion and estimated 2026 earnings of $202 million. Beyoncé, the other billionaire musician on the list, held her 2025 spot at No. 33. Oprah Winfrey was No. 27 and Kim Kardashian No. 71.\n\nIt was Taylor\'s second Forbes ranking of the year: in June the magazine\'s list of America\'s Richest Self-Made Women also had her at No. 23. The new list came out the same day "I Knew It, I Knew You" picked up its Golden Globe nomination.',
+        sources: [
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/music-news/taylor-swift-beyonce-forbes-2026-most-powerful-women-list-1236397363/',
+            source_title: 'Here\'s How Taylor Swift, Beyoncé & More Rank on Forbes\' 2026 Most Powerful Women List',
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes:
+              'By Hannah Dailey, Dec. 7, 2026; page text read directly. Primary for the No. 23 rank and the two-place drop, the top three, Beyoncé, Winfrey and Kardashian, the $2 billion and $202 million figures Forbes cited, and the June self-made women ranking.',
+          },
+          {
+            outlet: 'Forbes',
+            url: 'https://www.forbes.com/lists/power-women/',
+            source_title: 'Forbes World\'s Most Powerful Women of 2026',
+            publisher: 'Forbes',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 5,
+            notes:
+              'The list itself, edited by Maggie McGrath, Moira Forbes and Erika Burho, dated Dec. 7, 2026; loaded directly. Forbes Brasil\'s write-up of the same list (forbes.com.br, Dec. 2026) independently gives Taylor 23rd, Oprah 27th, Beyoncé 33rd and the same top three.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-10: HTTP 200, image/jpeg. Billboard's
+        // lead image for the story, captioned as Taylor and Beyoncé at the
+        // 67th Grammys, Feb. 2, 2025; Taylor in red, Beyoncé holding a Grammy.
+        photos: [
+          {
+            url: 'https://www.billboard.com/wp-content/uploads/2026/12/P10X567-e1796665964770.jpg?w=1024',
+            credit: 'Christopher Polk/Billboard',
+            caption: 'Taylor and Beyoncé, the two musicians in the top 40, onstage at the 67th Grammy Awards in Los Angeles, Feb. 2, 2025.',
+            kind: 'reference',
+            focalPoint: '45% 30%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-10 second run (intake #7594). Rolling
+      // Stone (AU republish of the US story) and People (Yahoo syndication)
+      // read directly. The rollingstone.com and variety.com URLs in the ticket
+      // redirect to a pay-per-crawl gateway and were not fetched.
+      slug: 'showgirl-randy-newman-take-me-back-largo',
+      year: 2026,
+      month: 12,
+      day: 8,
+      category: 'music',
+      title: 'Randy Newman debuts a song about Taylor at a secret Largo show, with her in the room',
+      snippet:
+        'At a surprise benefit show in Los Angeles, Randy Newman played "Take Me Back," a new song about singing with Taylor at the Toy Story 5 premiere. She was in the audience, and he posted their photo the next morning.',
+      sourceUrl: 'https://au.rollingstone.com/music/music-news/randy-newman-taylor-swift-song-secret-show-los-angeles-104270',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Randy Newman played a secret show at Largo in Los Angeles on Tuesday night, Dec. 8, 2026, a benefit for Food on Foot hosted by Judd Apatow and Fred Armisen. Partway through he introduced something new: "A little while ago I did a show — not a big show, just a little bit — out here with Taylor Swift." Then: "She\'s famous! And so, trying to capitalize on it, I wrote a song about it."\n\nThe song, "Take Me Back," looks back on June\'s Toy Story 5 premiere, where the two sang "You\'ve Got a Friend in Me" together. It is fond and self-deprecating about how he feels around her, takes a joking swipe at her husband as a tight end without naming him, and ends with Newman saying he misses the spotlight, and her most of all. Afterward he added, "She\'s really a very nice person, I\'ll tell you. If she isn\'t, she fooled me."\n\nTaylor was in the room, though Newman never pointed her out and most of the audience had no idea. The next morning he posted a photo of the two of them on the piano bench, captioned "Last night at @largolosangeles." That afternoon she had also turned up unannounced at the Academy Women\'s Luncheon.',
+        // Embed verified 2026-12-10: instagram.com/p/DgvSYYsPtkr/embed/captioned
+        // returns HTTP 200, account @randynewmanofficial, caption "Last night
+        // at @largolosangeles". Image viewed: Newman and Taylor seated together
+        // at the Largo piano. Embedded, not hotlinked (signed CDN url).
+        socialPost: {
+          platform: 'instagram',
+          shortcode: 'DgvSYYsPtkr',
+          label: 'Randy Newman\'s Instagram post the morning after the show: the two of them at the piano, "Last night at @largolosangeles."',
+          postedOn: '2026-12-09',
+        },
+        // Downloaded and viewed 2026-12-10: HTTP 200, image/jpeg, 1161x877.
+        // Commons "Randy Newman, 2014.jpg", CC BY-SA 2.0, protestphotos1:
+        // Newman at the piano at the JFK Presidential Library, June 2, 2014.
+        // No free image of the Largo show exists; this is a dated reference.
+        photos: [
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Randy_Newman%2C_2014.jpg/960px-Randy_Newman%2C_2014.jpg',
+            credit: 'protestphotos1 / Wikimedia Commons (CC BY-SA 2.0)',
+            caption: 'Randy Newman at the piano during a 2014 appearance at the JFK Presidential Library in Boston.',
+            kind: 'reference',
+            focalPoint: '35% 45%',
+          },
+        ],
+        sources: [
+          {
+            outlet: 'Rolling Stone',
+            url: 'https://au.rollingstone.com/music/music-news/randy-newman-taylor-swift-song-secret-show-los-angeles-104270',
+            source_title: 'Randy Newman Performs a Song About Taylor Swift at Secret Show in Los Angeles',
+            publisher: 'Rolling Stone (Australia edition, republishing Rolling Stone US)',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes:
+              'By Charisma Madarang, Dec. 10, 2026; loaded directly. Primary for the Tuesday-night Largo show, Newman\'s two introduction quotes, the lyric content (premiere duet, the unnamed tight end, missing the spotlight and her), and the Instagram reveal with its shortcode.',
+          },
+          {
+            outlet: 'People',
+            url: 'https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-inspired-randy-newman-034508316.html',
+            source_title: 'Taylor Swift Inspired Randy Newman\'s New Song and Made an Appearance at His Surprise L.A. Show',
+            publisher: 'People (via Yahoo Entertainment)',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-10',
+            reliability_score: 4,
+            notes:
+              'By Madison E. Goldberg; Yahoo syndication timestamped Dec. 10, 2026 (UTC); read in full. Primary for the Dec. 8 date, the Food on Foot benefit, Apatow and Armisen as hosts, the title "Take Me Back," his "very nice person" quote, that he never announced her from the stage, and the Instagram caption.',
           },
         ],
       },

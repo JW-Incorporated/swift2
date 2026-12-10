@@ -36,7 +36,7 @@
 // LORE_UPDATED_ON, surfaced to the reader per the "staleness is shown, never
 // hidden" rule (docs/content-ops/clownbot-rumor-refresh.md).
 export default {
-  updatedOn: '2026-12-08',
+  updatedOn: '2026-12-10',
   items: [
     {
       // Added 2026-11-18 (Vault Run, Rumor Desk). Read directly: the ABC News
@@ -89,10 +89,11 @@ export default {
       // Rechecked 2026-12-04 (Vault Run): no Academy or Golden Globe announcement yet; Golden Globe nominations are set for 7 Dec (AwardsWatch) and the Academy shortlist for 15 Dec. Status unchanged.
       // Rechecked 2026-12-06 (Vault Run): the song was nominated for Best Song at the 32nd Critics Choice Awards on 4 Dec (The A.V. Club, read directly). Variety's Jon Burlingame (5 Dec) lists it among the Oscar contenders. A digest link claiming a Golden Globe nomination redirected to Variety's homepage, and Variety's own predictions piece puts the Globe nominations on Monday 7 Dec, so that claim is not carried. Status unchanged.
       // Rechecked 2026-12-08 (Vault Run): nominated for Best Original Song at the 84th Golden Globes on 7 Dec, her fifth Globe nomination (Billboard, Paul Grein; Stereogum; both read directly). On 6 Dec she did an awards Q&A in Los Angeles with the voice cast, moderated by Conan O'Brien, the day before preliminary Oscar voting opened (Billboard). Still no Oscar nomination; the shortlist is 15 Dec. Status unchanged.
-      lastCheckedOn: '2026-12-08',
+      // Rechecked 2026-12-10 (Vault Run): campaign continues (THR: Toy Story 5 DGA Q&A, then a surprise Dec. 8 Academy Women's Luncheon appearance). Corrected the Globe count: fifth nomination for Best Original Song, sixth Globe nod overall, after "Carolina" (2023) and the Eras Tour film (2024) (NBC Los Angeles). Shortlist still due 15 Dec.
+      lastCheckedOn: '2026-12-10',
       headline: 'The Oscar campaign for "I Knew It, I Knew You" goes public',
       detail:
-        'On 1 November 2026 Taylor did a Q&A with director Andrew Stanton at a for-your-consideration Toy Story 5 screening in New York for guild and Critics Choice voters, then stayed to meet more than 200 people. The next day the song picked up a Hollywood Music in Media nomination (Song — Animated Film), and it won the category on 18 Nov. Taylor has two Oscar shortlistings, but she has never been nominated for an Oscar. In mid-November she took the campaign to Golden Globe voters as well, at a press conference where she called the film\'s take on kids and screens "a parent-to-parent decision." On 16 November the song also earned Grammy nominations for Song of the Year and Best Song Written for Visual Media, on 4 December a Critics Choice nomination for Best Song, and on 7 December a Golden Globe nomination for Best Original Song, her fifth Globe nod (she has never won one). The day before the Globe nominations she was back on the circuit at a Toy Story 5 awards Q&A in Los Angeles, the day before preliminary Oscar voting opened. The Academy\'s Original Song shortlist lands 15 December. Nothing is decided yet.',
+        'On 1 November 2026 Taylor did a Q&A with director Andrew Stanton at a for-your-consideration Toy Story 5 screening in New York for guild and Critics Choice voters, then stayed to meet more than 200 people. The next day the song picked up a Hollywood Music in Media nomination (Song — Animated Film), and it won the category on 18 Nov. Taylor has two Oscar shortlistings, but she has never been nominated for an Oscar. In mid-November she took the campaign to Golden Globe voters as well, at a press conference where she called the film\'s take on kids and screens "a parent-to-parent decision." On 16 November the song also earned Grammy nominations for Song of the Year and Best Song Written for Visual Media, on 4 December a Critics Choice nomination for Best Song, and on 7 December a Golden Globe nomination for Best Original Song, her fifth in that category and sixth Globe nod overall (she has never won one). The day before the Globe nominations she was back on the circuit at a Toy Story 5 awards Q&A in Los Angeles, the day before preliminary Oscar voting opened. The Academy\'s Original Song shortlist lands 15 December. Nothing is decided yet.',
       sources: [
         {
           name: 'The Ankler',
@@ -133,6 +134,10 @@ export default {
         {
           name: 'Billboard',
           url: 'https://www.billboard.com/music/country/taylor-swif-i-knew-it-i-knew-you-song-meaning-toy-story-5-1236396529/',
+        },
+        {
+          name: 'NBC Los Angeles',
+          url: 'https://www.nbclosangeles.com/entertainment/entertainment-news/taylor-swift-golden-globes-nomination-best-original-song/3980113/',
         },
       ],
       prompts: [
@@ -233,7 +238,8 @@ export default {
       // Rechecked 2026-12-04 (Vault Run): her 2 Dec THR cover interview with Julia Roberts announced neither re-record; status unchanged.
       // Rechecked 2026-12-06 (Vault Run): the Dec. 3-6 news digest has no confirmation, denial or new reputable report on this; status unchanged.
       // Rechecked 2026-12-08 (Vault Run): the Dec. 5-8 news digest has no confirmation, denial or new reputable report on this; status unchanged.
-      lastCheckedOn: '2026-12-08',
+      // Rechecked 2026-12-10 (Vault Run): no re-record announced; the Dec. 7-10 digest carries only fan readings. Status unchanged.
+      lastCheckedOn: '2026-12-10',
       headline: "Reputation (Taylor's Version) and the debut re-record: still unreleased",
       detail:
         'Alongside the masters announcement Taylor said she has not re-recorded even a quarter of reputation, and that those two albums could re-emerge "when the time is right" — not from sadness, but "a celebration now." Neither has been released or dated: the debut album turned 20 on 24 October 2026 with no re-record, deluxe, or announcement. This is the fandom\'s longest-running open question and its most reliable source of clowning.',
@@ -335,7 +341,8 @@ export default {
       // Rechecked 2026-12-04 (Vault Run): in her 2 Dec THR interview she said she'd "do whatever I need to protect my music from being repurposed by AI", about fakes of her, not her own promo videos; still neither confirmed nor denied, status unchanged.
       // Rechecked 2026-12-06 (Vault Run): a CNN piece syndicated by CTV on Dec. 4 covers her views on AI and the internet. Its body did not render here, so it is not cited, and nothing readable addresses the promo videos. Still neither confirmed nor denied; status unchanged.
       // Rechecked 2026-12-08 (Vault Run): the Dec. 5-8 news digest has nothing on the orange-door videos or the AI accusations; status unchanged.
-      lastCheckedOn: '2026-12-08',
+      // Rechecked 2026-12-10 (Vault Run): nothing new in the digest; status unchanged.
+      lastCheckedOn: '2026-12-10',
       headline: '#SwiftiesAgainstAI: the orange-door videos and the generative-AI accusations',
       detail:
         "Fans spotted artefacts in the orange-door promo videos — a bartender's finger blending into a napkin, gym equipment whose handles did not line up — and accused her team of using generative AI. The hashtag #SwiftiesAgainstAI came largely from inside the fandom, not from detractors. Reported widely; her team has neither confirmed nor denied it. Status stays `reported`, not `confirmed`: the accusation is documented, the AI use is not.",
@@ -381,7 +388,8 @@ export default {
       // Rechecked 2026-12-04 (Vault Run): no new era announced; the 2 Dec THR interview did not announce one. Status unchanged.
       // Rechecked 2026-12-06 (Vault Run): the Dec. 3-6 news digest has no confirmation, denial or new reputable report on this; status unchanged.
       // Rechecked 2026-12-08 (Vault Run): the Dec. 5-8 news digest has no confirmation, denial or new reputable report on this; status unchanged.
-      lastCheckedOn: '2026-12-08',
+      // Rechecked 2026-12-10 (Vault Run): no release tied to the clue; status unchanged.
+      lastCheckedOn: '2026-12-10',
       headline: 'The green “TS” clue: debut, Reputation, TS13 — or a skyscraper trolling',
       detail:
         'The Empire State Building posted itself lit green with “WhaTS happening?” while a separate green TS logo circulated online. Coverage documented fans splitting among a debut anniversary release, reputation vault tracks, and TS13. Nothing from Taylor or her team connects either image to a release, so the clue remains fandom interpretation, not an announcement.',
@@ -422,7 +430,8 @@ export default {
       // Rechecked 2026-12-04 (Vault Run): no TS13 announcement; the 2 Dec THR interview did not announce one. Status unchanged.
       // Rechecked 2026-12-06 (Vault Run): the Dec. 3-6 news digest has no confirmation, denial or new reputable report on this; status unchanged.
       // Rechecked 2026-12-08 (Vault Run): the Dec. 5-8 news digest has no confirmation, denial or new reputable report on this; status unchanged.
-      lastCheckedOn: '2026-12-08',
+      // Rechecked 2026-12-10 (Vault Run): no TS13 announcement; fans have moved on to bow and flower-pin readings (Vogue, Cosmopolitan, Dec. 9). Status unchanged.
+      lastCheckedOn: '2026-12-10',
       headline: 'The lilac TS13 cipher is back in circulation',
       detail:
         'Fans have linked a run of lavender styling to the lilac thirteenth-floor button in the “Bejeweled” video and argued that it sketches a TS13 palette. The visual details and the fan theory are documented; an album title, color system, and release plan are not confirmed.',
@@ -472,7 +481,8 @@ export default {
       // Rechecked 2026-12-04 (Vault Run): still no album announced. In her 2 Dec THR interview she said she has "no ideas" yet about following the Eras Tour (Billboard, 3 Dec), which is about touring, not records. Status unchanged.
       // Rechecked 2026-12-06 (Vault Run): the Dec. 3-6 news digest has no confirmation, denial or new reputable report on this; status unchanged.
       // Rechecked 2026-12-08 (Vault Run): still no album announced. In the 2 Dec THR interview (read directly) she said "I'm so focused on music that I wouldn't shoehorn directing a film into this phase of my life," which is consistent with the tip but names no record or timeline. Status unchanged.
-      lastCheckedOn: '2026-12-08',
+      // Rechecked 2026-12-10 (Vault Run): still no album announced; a web search and the Dec. 7-10 digest show no confirmation or denial. Status unchanged.
+      lastCheckedOn: '2026-12-10',
       headline: 'Reportedly "writing new music" since the wedding — still unannounced',
       detail:
         'A Page Six insider said Taylor had been "pouring herself into writing new music" and was "incredibly inspired creatively" in the weeks after her July wedding, with songwriting "her main focus." On 25 Sept 2026 she did release new songs, the four on "The Life of a Showgirl: The Encore" (led by "Patient Zero"). But she said she wrote those in 2025, shortly after the original album, in Sweden with Max Martin and Shellback, so they predate the wedding and don\'t prove the tip. On 2 Nov 2026 a Daily Mail insider (via Cosmopolitan) went further, saying she has "enough material to fill her next two albums". That is another anonymous tip, not an announcement. No next-era (TS13) album, title, or timeline has been announced. Status stays `reported`.',
@@ -502,6 +512,32 @@ export default {
         'An insider said she was "writing new music" after the wedding. The Encore songs were written before it. So is there a TS13 in the works, or was the tip just noise? Commit.',
       ],
       tags: ['ts13', 'next-era', 'tloas'],
+    },
+    {
+      id: 'broadway-tony-egot-tip',
+      status: 'reported',
+      // Added 2026-12-10 (Vault Run, Rumor Desk): Page Six exclusive (7 Dec),
+      // read directly. Anonymous insider, tabloid tier. Mirrors the Vault
+      // rumor on the Dec. 7 Golden Globe moment.
+      date: '2026-12-07',
+      lastCheckedOn: '2026-12-10',
+      headline: 'A Page Six source says Broadway is next, with a Tony and an EGOT in mind',
+      detail:
+        'On 7 December 2026, the day of her Golden Globe nomination, a source told Page Six that Taylor would "love to join the ranks of EGOT winners" and that "Broadway is something that genuinely excites her," adding that working on Cats "only deepened that interest." She has an Emmy (2015, for the AMEX Unstaged interactive Blank Space experience) and 14 Grammys, but no Oscar or Tony. No stage project, role or musical has been announced, and her team has not commented. It is one anonymous tip. Status stays `reported`.',
+      sources: [
+        {
+          name: 'Page Six',
+          url: 'https://pagesix.com/2026/12/07/entertainment/taylor-swift-plotting-next-career-move-after-golden-globe-nomination/',
+        },
+        {
+          name: 'Heavy (via Yahoo)',
+          url: 'https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-eyes-risky-career-042527844.html',
+        },
+      ],
+      prompts: [
+        'One Page Six source says Broadway is next. Writing a musical, starring in one, or nothing at all? Give me odds on each.',
+      ],
+      tags: ['awards', 'rumor'],
     },
     {
       id: 'engagement-announcement',
