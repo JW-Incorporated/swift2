@@ -27,6 +27,38 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Attends Christmas Party in McQueen Dress
+
+- first seen: 2026-12-11 19:21 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen wearing a festive McQueen little black dress at Brittany Mahomes' Christmas party for Chiefs WAGs.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/11/entertainment/taylor-swift-celebrates-white-elephant-win-in-sweet-video-from-brittany-mahomes-annual-chiefs-wags-holiday-party/
+
+## Travis Kelce Addresses Taylor Swift Pregnancy Rumors
+
+- first seen: 2026-12-11 19:21 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce has publicly responded to the ongoing speculation regarding Taylor Swift's pregnancy. This statement comes amid heightened interest in their relationship.
+- sources:
+  - [unverified] HOT 97 — https://www.hot97.com/news/travis-kelce-breaks-silence-on-taylor-swift-pregnancy-speculation/
+
+## Fans Anticipate Surprise Announcement on Taylor Swift's Birthday
+
+- first seen: 2026-12-11 19:21 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift fans are speculating about a potential surprise announcement coinciding with her birthday, as discussed in a Billboard article.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-fans-birthday-surprise-announcement-theories-1236403800/
+
+## Illinois Girl Gains Attention for National Anthem Cover
+
+- first seen: 2026-12-11 19:21 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A girl from suburban Illinois has gone viral for her performance of the national anthem, with some claiming she is better than Taylor Swift. The performance has drawn significant media attention.
+- sources:
+  - [unverified] NBC 5 Chicago — https://www.nbcchicago.com/news/local/better-than-taylor-swift-suburban-illinois-girl-goes-viral-for-national-anthem-performance/4028296/
+
 ## Speculation on Taylor Swift's Potential Pregnancy
 
 - first seen: 2026-12-11 18:22 UTC | category: relationship | importance: 5
@@ -987,35 +1019,3 @@ Stories: 120
   - [unverified] Page Six — https://pagesix.com/2026/12/08/style/taylor-swift-makes-appearance-at-academy-and-chanel-luncheon-in-black-dress/
   - [established] People — https://people.com/taylor-swift-academy-luncheon-black-dress-photos-12352477
   - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-surprise-appearance-academy-luncheon-bun-1239486931/
-
-## Gift Ideas Inspired by Taylor Swift Beyond Tour Merchandise
-
-- first seen: 2026-12-09 00:22 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article lists 31 unique gifts related to Taylor Swift that offer more sentimental value than typical tour merchandise. This selection aims to cater to fans looking for meaningful items connected to the artist.
-- sources:
-  - [unverified] Yahoo — https://shopping.yahoo.com/gift-ideas/articles/behold-ultimate-taylor-swift-themed-194800466.html
-
-## Taylor Swift concludes Eras Tour in 2024
-
-- first seen: 2026-12-08 23:21 UTC | category: tour | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: This day marks the conclusion of Taylor Swift's Eras Tour in 2024, a significant event in music history. The tour has been a landmark for Swift and her fans.
-- sources:
-  - [unverified] WSMV — https://www.wsmv.com/video/2026/12/08/this-day-history-taylor-swift-ends-eras-tour-n-2024/
-
-## Feline Adoption Event Planned for Taylor Swift's Birthday by SEMO Pets
-
-- first seen: 2026-12-08 23:21 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: SEMO Pets is hosting a feline adoption event to celebrate Taylor Swift's birthday. This event aims to engage the community and promote pet adoption.
-- sources:
-  - [unverified] KFVS12 — https://www.kfvs12.com/2026/12/08/semo-pets-celebrate-taylor-swifts-birthday-with-feline-adoption-event/
-
-## Taylor Swift Makes Announcement Following Chiefs Game
-
-- first seen: 2026-12-08 23:21 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: After the Chiefs game, Taylor Swift has made an announcement that is expected to align with fan speculations. Details of the announcement were not disclosed in the news item.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-announcement-surprise-no-221615731.html
