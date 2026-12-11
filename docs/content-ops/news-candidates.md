@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Speculation on Taylor Swift's Potential Pregnancy
+
+- first seen: 2026-12-11 18:22 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Paula Froelich discusses the possibility of Taylor Swift announcing a pregnancy, drawing a comparison to Lady Gaga. The conversation centers around the implications of such news.
+- sources:
+  - [unverified] Paula Froelich: Uncensored — https://thescoopwithpaulafroelich.substack.com/p/taylor-swift-likely-to-pull-a-gaga
+
+## Taylor Swift Celebrates Her 37th Birthday with Photos
+
+- first seen: 2026-12-11 18:22 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift recently celebrated her 37th birthday, and photos capturing the event have been shared. The post highlights her milestone as an award-winning pop star.
+- sources:
+  - [established] UPI — https://www.upi.com/Entertainment_News/Photos/Award-winning-pop-star-Taylor-Swift-turns-37/12300/
+
+## Michigan's Trending Google Searches Revealed for 2026
+
+- first seen: 2026-12-11 18:22 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A report by the Detroit Free Press indicates the top Google search trends in Michigan for 2026, including songs and sports jerseys. This data reflects the interests and culture of the state during that period.
+- sources:
+  - [unverified] Detroit Free Press — https://www.freep.com/story/news/local/michigan/2026/12/11/tigers-mcgonigle-taylor-swift-bad-bunny-michigan-searches-2026/93174188007/
+
 ## Travis Kelce Responds to Taylor Swift Pregnancy Rumors on Podcast
 
 - first seen: 2026-12-11 17:26 UTC | category: relationship | importance: 7
@@ -183,9 +207,11 @@ Stories: 120
 ## ESPN Host Suggests Travis Kelce Leverage Taylor Swift for MNF Talks
 
 - first seen: 2026-12-11 05:19 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 5
 - summary: An ESPN host proposed that Travis Kelce could use his wife Taylor Swift's influence in negotiations regarding Monday Night Football, amid speculation about replacing Troy Aikman.
 - sources:
+  - [unverified] Akron Beacon Journal — https://www.aol.com/articles/travis-kelce-taylor-swift-praised-091907000.html
+  - [unverified] HELLO! — https://www.hellomagazine.com/us/940454/travis-kelce-responds-to-taylor-swift-pregnancy-rumours/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-taylor-swift-pregnancy-084325930.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/bring-taylor-swift-veteran-espn-044011073.html
   - [unverified] Українські Національні Новини (УНН) — https://unn.ua/en/news/travis-kelce-mysteriously-reacted-to-rumors-of-taylor-swifts-pregnancy-interest-is-growing
@@ -249,9 +275,10 @@ Stories: 120
 ## Max Strus Comments on Taylor Swift's Viral Moment During Pregnancy Rumors
 
 - first seen: 2026-12-11 02:19 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Max Strus shares his thoughts on the recent viral moment involving Taylor Swift, which has sparked pregnancy rumors. The situation has garnered significant attention across social media platforms.
 - sources:
+  - [unverified] New York Post — https://nypost.com/2026/12/11/sports/inside-taylor-swifts-night-at-chiefs-game-according-to-max-strus/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-2-word-reaction-120407695.html
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/max-strus-reacts-viral-taylor-015917196.html
 
@@ -992,27 +1019,3 @@ Stories: 120
 - summary: After the Chiefs game, Taylor Swift has made an announcement that is expected to align with fan speculations. Details of the announcement were not disclosed in the news item.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-announcement-surprise-no-221615731.html
-
-## Taylor Swift's MFA "Eras Collection" Tickets Available Dec. 13
-
-- first seen: 2026-12-08 22:26 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Tickets for the MFA's "Eras Collection" featuring Taylor Swift will go on sale at 6 p.m. on December 13, coinciding with her birthday. The price is $40, which includes museum admission.
-- sources:
-  - [unverified] Boston Uncovered — https://bostonuncovered.com/taylor-swift-mfa-eras-collection/
-
-## Taylor Swift's Earnings for 2026 Disclosed
-
-- first seen: 2026-12-08 22:26 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A recent report has revealed the substantial earnings Taylor Swift is expected to receive in 2026. The details highlight her financial success in the entertainment industry.
-- sources:
-  - [unverified] E! News — https://www.eonline.com/videos/2523353667552/taylor-swifts-jaw-dropping-2026-payday-revealed
-
-## Taylor Swift's Earnings and Fortune Estimated for 2026
-
-- first seen: 2026-12-08 22:26 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Details have emerged regarding Taylor Swift's earnings in 2026 and her estimated net worth. The information comes from Ukrainian National News.
-- sources:
-  - [unverified] Українські Національні Новини (УНН) — https://unn.ua/en/news/it-has-become-known-how-much-taylor-swift-earned-in-2026-and-how-much-her-fortune-is-estimated-to-be-worth
