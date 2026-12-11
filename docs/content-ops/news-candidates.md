@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift's New Look Sparks Pregnancy Speculation
+
+- first seen: 2026-12-11 03:19 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent appearance has been described as 'polarizing,' leading to ongoing speculation about a possible pregnancy. The focus remains on her fashion choices and public perception.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-look-dubbed-polarizing-013833804.html
+
 ## Alexis Ohanian Addresses Hate Comments on Reddit Targeting Taylor Swift
 
 - first seen: 2026-12-11 02:19 UTC | category: business | importance: 6
@@ -1008,13 +1016,3 @@ Stories: 120
 - summary: In a recent interview, Taylor Swift shared her memories of watching 'Toy Story' for the first time. The discussion highlights her connection to the iconic animated film.
 - sources:
   - [established] USA Today — https://www.usatoday.com/videos/entertainment/movies/2026/12/07/taylor-swift-kept-her-toy-story-vhs-tape/93138835007/
-
-## Taylor Swift Brings Childhood 'Toy Story' Tape for Tom Hanks
-
-- first seen: 2026-12-08 03:54 UTC | category: business | importance: 5
-- verification_status: corroborated | source_count: 3
-- summary: Taylor Swift brought her childhood 'Toy Story' tape to get it signed by Tom Hanks, highlighting a nostalgic moment. The story illustrates her connection with childhood memories and her admiration for the actor.
-- sources:
-  - [unverified] 92.5 XTU — https://925xtu.com/2026/12/08/taylor-swift-earns-golden-globe-nomination-for-toy-story-5-song/
-  - [unverified] E! News — https://www.eonline.com/news/1438682/taylor-swift-reacts-to-golden-globes-2027-nomination
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/why-taylor-swift-brought-her-033003748.html
