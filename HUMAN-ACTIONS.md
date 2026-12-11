@@ -2,9 +2,21 @@
 
 <!-- ha-format: 2 -->
 
-> **24 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **25 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #186 🟡 [DECIDE] #7505 has had no activity for 4 days (~2 min)
+<!-- ha filed=2026-12-11 -->
+<!-- marjorie-chase: 96h issue=7505 -->
+<!-- ha verify: issue-closed 7505 -->
+
+**Why:** Marjorie dispatched it on 2026-12-07 (founder-decision: may Marjorie greenlight her own small, reversible build tickets (era pa…). Nothing has moved since 2026-12-07. Holder: unclaimed.
+
+**Steps:**
+1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
+
+**Worked if:** the next brief no longer lists #7505 under stalled.
 
 ## #185 🟡 [DECIDE] #7251 has had no activity for 4 days (~2 min)
 <!-- ha filed=2026-12-05 -->
