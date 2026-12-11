@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 119
+Stories: 118
 
 ## Swifties Challenge Reddit Community Claiming $15 Million Revenue
 
@@ -1002,11 +1002,3 @@ Stories: 119
 - summary: An actor has publicly criticized Taylor Swift's speech on feminism, calling it "utter bullsh*t." The comments have sparked discussions about the singer's views on feminist issues.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/actor-just-called-taylor-swifts-233538947.html
-
-## Professor Critiques Taylor Swift's Advice on Online Critics
-
-- first seen: 2026-12-07 23:31 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: A professor has responded to Taylor Swift's suggestion to 'follow the money' when dealing with online critics. The critique examines the implications of her advice within the context of social media and public discourse.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/professor-pushes-back-taylor-swift-230012181.html
