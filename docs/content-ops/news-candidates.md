@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 118
+Stories: 119
+
+## Taylor Swift Honors Carly Simon With Tribute During Health Struggles
+
+- first seen: 2026-12-11 01:21 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift paid tribute to Carly Simon, who is currently battling Parkinson’s disease. The emotional gesture highlights Swift's admiration for the iconic singer-songwriter.
+- sources:
+  - [unverified] IMDb — https://www.imdb.com/news/ni66149770/?ref_=nwc_art_perm
+
+## Taylor Swift Sparks Pregnancy Rumors with Recent Appearance
+
+- first seen: 2026-12-11 01:21 UTC | category: sighting | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's latest public appearance has led to increased speculation about a potential pregnancy. Fans and media outlets are discussing the signs and implications of her recent look.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swifts-latest-appearance-pregnancy-133235884.html
 
 ## Swifties Challenge Reddit Community Claiming $15 Million Revenue
 
@@ -994,11 +1010,3 @@ Stories: 118
 - summary: A recent viral video featuring Taylor Swift has sparked speculation among fans about her possible pregnancy, with both Swifties and Chiefs fans weighing in on the discussion.
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/08/taylor-swift-s-viral-video-has-swifties-and-chiefs-fans-convinced-she-s-very-pregnant.html
-
-## Actor Critiques Taylor Swift's Feminist Speech
-
-- first seen: 2026-12-08 00:31 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An actor has publicly criticized Taylor Swift's speech on feminism, calling it "utter bullsh*t." The comments have sparked discussions about the singer's views on feminist issues.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/actor-just-called-taylor-swifts-233538947.html
