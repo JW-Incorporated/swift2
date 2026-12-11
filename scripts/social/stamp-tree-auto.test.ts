@@ -11,6 +11,8 @@ import { approvalStatus, mediaDigest } from './lib/queue.mjs';
 import { buildDraftInputs } from './lib/draft-inputs.mjs';
 import { igUsablePhotos } from './lib/photo-dimensions.mjs';
 import { readJsonDir } from './lib/social-fs.mjs';
+import { firstWord } from './check-drafts.mjs';
+import { loadStrategyParams } from './lib/strategy-params.mjs';
 
 const KEY = 'test-key';
 const AT = '2026-10-09T12:00:00.000Z';
@@ -181,6 +183,46 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const critique = { v: 1, scores: { onStrategy: 5, onVoice: 4, specific: 5, mediaEarnsItsPlace: 4, notEmbarrassed: 5 }, total: 23, rationale: 'Executes the calendar slot with the record as the hook; the photo is the era it is about. A dated, checkable number carries it.', rulesChecked: ['L001'], revision: 1 };
 const CALENDAR = '## 2026-10-01 (Thu) — a Speak Now beat\n\n- **`23:00Z` · `heartbeat:era-deep-cut:speak-now-record`** — direction only.\n';
 
+// The first-word diversity cap (#6747) counts a draft's opening word against
+// the LIVE social/posted/ Instagram tail, so ONE hardcoded opener goes red on
+// its own schedule as real posts move on: on 2026-12-11 "the" had opened 3 of
+// the last 7 posted IG items and this test took the whole vault-run publish
+// gate down with it (#7609) — test drift, nothing wrong with the stamper or
+// the gate. So the opener is PICKED here against that same live history,
+// exactly as the photo above is picked against the live queue (#6686): staying
+// immune to what has already shipped is the draft's job, not the gate's.
+//
+// Four distinct opening words cannot all be saturated at once — the window is
+// 7 and the cap is 2, so at most floor(7 / 3) = 2 words can sit at the cap —
+// and the assertion below locks that arithmetic in, so a future tightening of
+// strategy-params fails loudly here instead of drifting red months later.
+const IG_OPENER_SENTENCES = [
+  'the very first album was written by a sixteen year old in her bedroom and it still holds up.',
+  'sixteen years old, a bedroom and a guitar, and the debut she wrote herself still holds up.',
+  'nobody wrote that debut for her. a sixteen year old did, in her bedroom, and it still holds up.',
+  'picture a sixteen year old writing a whole debut album in her bedroom that still holds up today.',
+];
+const IG_BODY_TAIL =
+  ' a debut that went platinum on her own songs, one very loud answer to everyone who doubted it.\n\nlonglivets.com/?era=debut&utm_source=instagram&utm_medium=social&utm_campaign=debut-2007';
+
+/**
+ * The first candidate opener still under the live first-word cap, or null.
+ * `posted` is readJsonDir(social/posted) — the same ledger
+ * recentInstagramPosted() reads, ordered and windowed the same way.
+ */
+function pickIgBody(posted: Array<{ data: Record<string, unknown> }>, openers: { firstWordWindow: number; firstWordMaxRepeats: number }) {
+  const recentFirstWords = posted
+    .map((p) => p.data as { platform?: string; postedAt?: string; body?: string })
+    .filter((d) => d.platform === 'instagram')
+    .sort((a, b) => new Date(a.postedAt ?? 0).getTime() - new Date(b.postedAt ?? 0).getTime())
+    .slice(-openers.firstWordWindow)
+    .map((d) => firstWord(d.body));
+  const sentence = IG_OPENER_SENTENCES.find(
+    (s) => recentFirstWords.filter((w) => w === firstWord(s)).length <= openers.firstWordMaxRepeats,
+  );
+  return sentence ? sentence + IG_BODY_TAIL : null;
+}
+
 describe('stampTreeAuto — a real passing draft through the real check-drafts', () => {
   it('stamps a drafter-happy-path pair, and the stamp verifies against the real media bytes', async () => {
     const library = JSON.parse(readFileSync(path.join(ROOT, 'social', 'photo-library.json'), 'utf8')).photos;
@@ -197,7 +239,17 @@ describe('stampTreeAuto — a real passing draft through the real check-drafts',
     const queuedMedia = new Set(liveQueue.flatMap((q) => ((q.data as { media?: string[] }).media ?? []).map(String)));
     expect(photo.media.filter((m: string) => queuedMedia.has(m)), 'pre-compute pick collides with a live queued draft (#6686)').toEqual([]);
     const base = { lane: 'calendar', campaign: 'heartbeat:era-deep-cut:debut-2007-2026-10-01', scheduledAt: '2026-10-01T23:00:00Z', media: photo.media, mediaKind: 'photo', photoId: photo.photoId, photoEra: 'debut', mediaCredit: photo.mediaCredit, mediaSource: photo.mediaSource, altText: photo.altText, why: 'Calendar 10-01 beat; one never-used debut photo from the pre-compute on both halves of the pair.', critique };
-    const ig = { ...base, platform: 'instagram', body: 'the very first album was written by a sixteen year old in her bedroom and it still holds up. a debut that went platinum on her own songs, one very loud answer to everyone who doubted it.\n\nlonglivets.com/?era=debut&utm_source=instagram&utm_medium=social&utm_campaign=debut-2007' };
+    const openers = loadStrategyParams(ROOT).openers;
+    // Proof the candidate list cannot saturate: more distinct opening words than
+    // the cap can ever block at once (see IG_OPENER_SENTENCES).
+    const distinctOpeners = new Set(IG_OPENER_SENTENCES.map((s) => firstWord(s)));
+    expect(
+      distinctOpeners.size,
+      'the opener candidates no longer outnumber the words the first-word cap can block — add another candidate on a new first word',
+    ).toBeGreaterThan(Math.floor(openers.firstWordWindow / (openers.firstWordMaxRepeats + 1)));
+    const igBody = pickIgBody(posted, openers);
+    expect(igBody, 'every candidate opener is at the first-word cap against the live posted history (#7609)').toBeTruthy();
+    const ig = { ...base, platform: 'instagram', body: igBody as string };
     const x = { ...base, platform: 'x', body: 'Sixteen, a guitar, and a self-titled debut that went platinum. Every song still on the record is hers. https://longlivets.com/?era=debut&utm_source=x&utm_medium=social&utm_campaign=debut-2007' };
     // Pid-scoped so a leftover from a crashed run can never be mistaken for this run's pair.
     const names = [`zz-p3a-real-${process.pid}-ig.json`, `zz-p3a-real-${process.pid}-x.json`];
