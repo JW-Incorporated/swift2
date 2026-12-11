@@ -1,0 +1,36 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "1989-inglewood-2023-4-ig191",
+  "media": [
+    "/social/library/photos/taylor-1989-inglewood-2023-4-ig191.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_1989_Era_Set_(53108989577).jpg",
+  "altText": [
+    "Taylor Swift and her dancers mid-choreography during the 1989 set of the Eras Tour in Inglewood, 2023, arms raised under dark stage lighting."
+  ],
+  "photoEra": "1989",
+  "scheduledAt": "2026-12-12T22:00:00Z",
+  "campaign": "timeline:love-story:single-2013-reset:2026-12-12",
+  "body": "watching her start over from the ground up and make it look this FUN is still my favorite thing 💙\n\nour Blank Spaces timeline has a solo chapter running from january 2013 to march 2015, and it's the 1989 reset. she packed up Nashville for Manhattan and came back with her first official pop album\n\nthen the charts did the most poetic thing. Shake It Off opened the era at No. 1 and Blank Space replaced it at the top, so she became the first woman to succeed herself on the Hot 100\n\nand years later there she still is, mid-choreography in the 1989 set of the Eras Tour, Inglewood 2023\n\nthe whole chapter is on longlivets.com, link in bio ✨\n\n📸 Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #1989 #Swifties",
+  "why": "Instagram sibling. Dec 12 Blank Spaces timeline beat, chapter single-2013 (2013-01-07 to 2015-03-01, dates from the seed record), the 1989 solo reset. Every fact is from supabase/seed/lenses/single-periods.mjs single-2013 context: moved from Nashville to Manhattan, presented 1989 as her first official pop album, 'Shake It Off' opened the era at No. 1 and 'Blank Space' replaced it, first woman to succeed herself on the Hot 100 (seed sources: TIME 2014 interview, Slate Dec 2014). Nothing about relationships, per the calendar. Photo: beats[].photo, viewed via fetch-photo, Taylor centre-right in the 1989 set. Link goes to /?lens=love-story (utm_campaign timeline) via the bio. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "The 1989 reset chapter told as a fan: the joy of watching her start over, then the move to Manhattan and the Hot 100 succession, both from the seed record. The credited 1989-set photo ties the chapter to the era it built.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

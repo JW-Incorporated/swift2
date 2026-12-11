@@ -1,0 +1,36 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "1989-inglewood-2023-4-ig191",
+  "media": [
+    "/social/library/photos/taylor-1989-inglewood-2023-4-ig191.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_1989_Era_Set_(53108989577).jpg",
+  "altText": [
+    "Taylor Swift and her dancers mid-choreography during the 1989 set of the Eras Tour in Inglewood, 2023, arms raised under dark stage lighting."
+  ],
+  "photoEra": "1989",
+  "scheduledAt": "2026-12-12T22:00:00Z",
+  "campaign": "timeline:love-story:single-2013-reset:2026-12-12",
+  "body": "she rebuilt everything from scratch ON PURPOSE and made it look like the most fun she'd ever had 🥹\n\nShake It Off opened 1989 at No. 1, then Blank Space took its place. first woman ever to replace herself at the top of the Hot 100!!\n\nhttps://www.longlivets.com/?lens=love-story&utm_source=x&utm_medium=social&utm_campaign=timeline",
+  "why": "Dec 12 Blank Spaces timeline beat, chapter single-2013 (2013-01-07 to 2015-03-01), the 1989 solo reset. Every fact is from supabase/seed/lenses/single-periods.mjs single-2013 context: 'Shake It Off' opened the era at No. 1, then 'Blank Space' replaced it at the top, making her the first woman to succeed herself on the Hot 100 (seed source: Slate, Dec 2014, slate.com/culture/2014/12/taylor-swift-blank-space-is-back-to-back-number-1-hit-with-shake-it-off...). Nothing about relationships, per the calendar. Photo: beats[].photo (1989 set, Eras Tour Inglewood 2023), viewed via fetch-photo; credit dropped on X for length, carried on IG. Timeline item, so no forced share hook. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Executes the 1989 reset chapter exactly: feeling first, then the one sourced chart fact, Blank Space succeeding Shake It Off at No. 1. A real 1989-set photo of Taylor sits under it, and the link goes straight to the Blank Spaces lens.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
