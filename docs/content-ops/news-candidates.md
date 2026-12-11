@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Colin Farrell Discusses Taylor Swift's Music in "The Slightest Touch"
+
+- first seen: 2026-12-11 20:21 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Colin Farrell spoke about Taylor Swift permitting the use of her music in his project, "The Slightest Touch". This collaboration highlights the intersection of Swift's music and film.
+- sources:
+  - [established] Late Night with Seth Meyers — YouTube channel — https://www.youtube.com/shorts/4l6gE1UOXbo
+
+## Taylor Swift Wears Embroidered LBD at Chiefs WAGs Christmas Party
+
+- first seen: 2026-12-11 20:21 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made a striking appearance in an embroidered little black dress at the Kansas City Chiefs WAGs Christmas Party. The look showcases her sense of style during the holiday season.
+- sources:
+  - [unverified] AOL.com — https://www.aol.com/articles/taylor-swift-stuns-embroidered-lbd-193724000.html
+
+## Travis Kelce Comments on Taylor Swift’s Friends at Chiefs Game
+
+- first seen: 2026-12-11 20:21 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce shared his thoughts on Taylor Swift's star-studded group of friends who attended the Chiefs game, showcasing the connection between the two in a public setting.
+- sources:
+  - [unverified] E! News — https://www.eonline.com/news/1438772/travis-kelce-reacts-to-taylor-swift-max-strus-viral-chiefs-suite-photo
+
 ## Taylor Swift Attends Christmas Party in McQueen Dress
 
 - first seen: 2026-12-11 19:21 UTC | category: fashion | importance: 5
@@ -43,14 +67,6 @@ Stories: 120
 - sources:
   - [unverified] HOT 97 — https://www.hot97.com/news/travis-kelce-breaks-silence-on-taylor-swift-pregnancy-speculation/
 
-## Fans Anticipate Surprise Announcement on Taylor Swift's Birthday
-
-- first seen: 2026-12-11 19:21 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift fans are speculating about a potential surprise announcement coinciding with her birthday, as discussed in a Billboard article.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-fans-birthday-surprise-announcement-theories-1236403800/
-
 ## Illinois Girl Gains Attention for National Anthem Cover
 
 - first seen: 2026-12-11 19:21 UTC | category: music | importance: 5
@@ -58,6 +74,14 @@ Stories: 120
 - summary: A girl from suburban Illinois has gone viral for her performance of the national anthem, with some claiming she is better than Taylor Swift. The performance has drawn significant media attention.
 - sources:
   - [unverified] NBC 5 Chicago — https://www.nbcchicago.com/news/local/better-than-taylor-swift-suburban-illinois-girl-goes-viral-for-national-anthem-performance/4028296/
+
+## Fans Anticipate Surprise Announcement on Taylor Swift's Birthday
+
+- first seen: 2026-12-11 19:21 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift fans are speculating about a potential surprise announcement coinciding with her birthday, as discussed in a Billboard article.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-fans-birthday-surprise-announcement-theories-1236403800/
 
 ## Speculation on Taylor Swift's Potential Pregnancy
 
@@ -414,9 +438,10 @@ Stories: 120
 ## Taylor Swift Appears in Little Black Dress for the Third Time This Week
 
 - first seen: 2026-12-10 17:25 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift made her third unexpected appearance this week, showcasing yet another little black dress, as reported by Cosmopolitan.
 - sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74679287/taylor-swift-black-dresses-easter-egg/
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-makes-her-third-162138580.html
 
 ## Taylor Swift Wears Bejeweled Bib Dress to Holiday Party
@@ -987,35 +1012,3 @@ Stories: 120
 - summary: A journalist made a comparison between Golden Globe voters and Taylor Swift fans, suggesting similarities in their behaviors. This comment highlights the dynamics of awards voting in relation to fan culture.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/journalist-says-golden-globe-voters-013053843.html
-
-## Taylor Swift Attends Academy Women’s Luncheon with Celebrities
-
-- first seen: 2026-12-09 02:16 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift was spotted at the Academy Women’s Luncheon at the Academy Museum, mingling with stars like Jessica Alba and Eva Longoria. The event featured various A-list actresses and producers, making it a notable gathering in the industry.
-- sources:
-  - [established] Deadline — Taylor Swift tag — https://deadline.com/gallery/oscar-womens-luncheon-photos/
-  - [established] WWD — https://wwd.com/eye/parties/taylor-swift-maggie-gyllenhaal-chanel-academy-luncheon-2026-1239486679/
-
-## Taylor Swift Surprises at Academy and Chanel Women’s Luncheon
-
-- first seen: 2026-12-09 01:18 UTC | category: sighting | importance: 6
-- verification_status: corroborated | source_count: 6
-- summary: Taylor Swift made a surprise appearance at the Academy and Chanel Women’s Luncheon held in Los Angeles. The event drew attention with her unexpected attendance.
-- sources:
-  - [established] Deadline — https://deadline.com/gallery/oscar-womens-luncheon-photos/
-  - [unverified] Extra — https://extratv.com/2026/12/09/taylor-swift-wears-form-fitting-dress-at-academy-luncheon/
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-makes-surprise-appearance-los-angeles-pregnancy-rumors
-  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/movies/movie-news/taylor-swift-appearance-academy-womens-luncheon-chanel-1236772552/
-  - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/columns/taylor-swift-surprise-appearance-academy-chanel-womens-luncheon-1236969465/
-  - [established] Vogue — https://www.vogue.com/slideshow/taylor-swift-academy-womens-luncheon-chanel
-
-## Taylor Swift Appears in Black Dress at Academy Luncheon
-
-- first seen: 2026-12-09 01:18 UTC | category: fashion | importance: 7
-- verification_status: corroborated | source_count: 3
-- summary: Taylor Swift made a surprise appearance at an Academy luncheon in Los Angeles, stunning attendees in a figure-hugging black dress. Her fashion choice has garnered attention from multiple outlets.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/08/style/taylor-swift-makes-appearance-at-academy-and-chanel-luncheon-in-black-dress/
-  - [established] People — https://people.com/taylor-swift-academy-luncheon-black-dress-photos-12352477
-  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-surprise-appearance-academy-luncheon-bun-1239486931/
