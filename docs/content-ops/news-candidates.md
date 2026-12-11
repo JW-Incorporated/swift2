@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift's Living Room Combines Red and Wood for Timeless Style
+
+- first seen: 2026-12-11 09:29 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift features a unique living room design that skillfully combines red and wood elements. The design is highlighted as an example of timeless decor in a world of changing trends.
+- sources:
+  - [unverified] Yahoo — https://shopping.yahoo.com/home-garden/home-decor/articles/taylor-swifts-anti-trend-living-070000749.html
+
+## Travis Kelce and Taylor Swift praised for Ohio mansion dispute resolution
+
+- first seen: 2026-12-11 09:29 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce and Taylor Swift are receiving praise for their approach in resolving a dispute regarding an Ohio mansion. Their handling of the situation has garnered positive attention in the media.
+- sources:
+  - [unverified] Akron Beacon Journal — https://www.beaconjournal.com/story/news/2026/12/11/taylor-swift-travis-kelce-bratenahl-ohio-home-plans-praise-neighbors/93176187007/
+
 ## Taylor Swift to Release Travis Kelce Wedding Photos
 
 - first seen: 2026-12-11 06:14 UTC | category: relationship | importance: 6
@@ -999,19 +1015,3 @@ Stories: 120
   - [established] TODAY — YouTube channel — https://www.youtube.com/watch?v=d0KV8K2dg10
   - [established] Variety — Taylor Swift tag — https://variety.com/feature/2027-oscars-best-original-song-predictions-1236878522/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/win-her-fans-kill-jesse-115016722.html
-
-## Business Insider Lists the Best Songs of 2026
-
-- first seen: 2026-12-08 13:46 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Business Insider has released a list highlighting the best songs of 2026. The article reviews various tracks that have gained popularity this year.
-- sources:
-  - [unverified] Business Insider — https://www.businessinsider.com/best-songs-2026
-
-## NBA Star Max Strus Seen with Taylor Swift's Entourage
-
-- first seen: 2026-12-08 11:51 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: NBA player Max Strus was recently spotted in the company of Taylor Swift's entourage, attracting attention from fans and media alike. The sighting has sparked interest due to Strus's connection with the pop star's social circle.
-- sources:
-  - [established] South China Morning Post — https://www.scmp.com/magazines/style/people/celebrities/article/3377253/meet-nba-star-max-strus-who-was-taylor-swifts-suite-recent-kansas-city-chiefs-game
