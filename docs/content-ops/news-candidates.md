@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Claire Kittle Describes Meaningful First Meeting with Taylor Swift
+
+- first seen: 2026-12-11 16:26 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: In an exclusive interview, Claire Kittle shared her experience of meeting Taylor Swift for the first time, highlighting the thought-provoking questions the singer asked that left an impression on her.
+- sources:
+  - [established] People — https://people.com/claire-kittle-recalls-taylor-swift-asking-questions-that-matter-the-first-time-they-met-exclusive-12364874
+
+## Tom Hanks Mocks Ryan Fitzpatrick at Swift-Kelce Wedding
+
+- first seen: 2026-12-11 16:26 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: At the wedding of Taylor Swift and Travis Kelce, Tom Hanks made a humorous remark directed at Ryan Fitzpatrick. The event garnered attention as a notable celebrity gathering.
+- sources:
+  - [established] Billboard — https://www.billboard.com/culture/lifestyle/ryan-fitzpatrick-tom-hanks-hat-taylor-swift-kelce-wedding-1236403458/
+
 ## Taylor Swift's Right to Wear a Sweater Discussed in Opinion Piece
 
 - first seen: 2026-12-11 15:26 UTC | category: fashion | importance: 5
@@ -1000,19 +1016,3 @@ Stories: 120
 - sources:
   - [unverified] 102.7 KIIS-FM — https://kiisfm.iheart.com/content/2026-12-08-taylor-swift-reacts-to-golden-globe-nomination-blown-away/
   - [unverified] KOST 103.5 — https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUG1Zc3BpSnZfR2hXUDEzUzc1WHJVSUpFR3hXSEZoWlJJeUVFWnZrWnJNS2lBQ0xlaXZpMkc1NXpWLTk0R180RHR5Y1ZGWGlnU29sWGR6Zkxpd2RwRnRteS1xSzk4NU1kLW9GeHVpY25hbFBSUXdkYXJhc0dWMjRKMnZTVHBCMWNYT21nQnlGYVhJUnZKb1Q4b1VyVm81NXpmTG8wNlVibUw?oc=5
-
-## Defense Mounted Against Taylor Swift Pregnancy Rumors
-
-- first seen: 2026-12-08 19:31 UTC | category: relationship | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: Rumors regarding Taylor Swift's potential pregnancy have been met with strong defense from a ‘Today’ host, leading to a wider conversation about the invasive nature of such speculation.
-- sources:
-  - [unverified] Yahoo — https://news.google.com/rss/articles/CBMipwFBVV95cUxNa1hjZGdDUHVKOGllWGlSSURMWm5OVWJhUTVDcTNOQU5pX2dHRGxmTnlLTEJJMF9tbGlTaDFyeFl4RFlsMjZhdFFmcHJxN3MwSmdjUjE0dWxCQXd2SmdGUFQ1dUVsLWszdUIzQmdWZWhVNjlReEFzNDl1UVZBeDdSV2ZxcUNQMFZEZ1hDUy1BUmZjT1NlcjVGcDd4UlRKZmtZYXVzd25QQQ?oc=5
-
-## 7-Year-Old to Receive Bravery Award After Taylor Swift Event Incident
-
-- first seen: 2026-12-08 19:31 UTC | category: business | importance: 8
-- verification_status: single_source | source_count: 1
-- summary: A 7-year-old girl is set to receive a rare bravery award for her actions during a deadly knife attack at a Taylor Swift-themed event, where she shielded her friends from harm.
-- sources:
-  - [established] People — https://people.com/girl-7-who-shielded-friends-during-deadly-knife-attack-taylor-swift-themed-event-to-receive-rare-bravery-award-12356775
