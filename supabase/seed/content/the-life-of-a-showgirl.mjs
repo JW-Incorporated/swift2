@@ -15624,6 +15624,19 @@ export default {
               'The New Heights season-five premiere — Travis and Jason Kelce at the podcast desk for the episode where Travis first recounted the wedding.',
             kind: 'primary',
           },
+          {
+            // Verified 2026-12-11: HTTP 200, image/jpeg, 1000x563, from
+            // Variety's own CDN (lead image of its wedding-officiant report).
+            // Viewed: Taylor and Travis embracing on the field in AFC
+            // Champions gear. Variety's alt text dates it to Jan. 26, 2025,
+            // Arrowhead, after the AFC title game. No watermark.
+            url: 'https://variety.com/wp-content/uploads/2026/09/2196122902.jpg?w=1000&h=563&crop=1',
+            focalPoint: '60% 35%',
+            credit: 'Jamie Squire/Getty Images, via Variety',
+            caption:
+              'Taylor and Travis after the Chiefs won the AFC Championship Game on Jan. 26, 2025, the photo Variety used to lead its report on the wedding.',
+            kind: 'reference',
+          },
         ],
       },
     },
@@ -19133,7 +19146,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Three weeks after the honor was announced, Taylor accepted the Sherry Lansing Leadership Award on Dec. 2, 2026 at The Hollywood Reporter\'s Women in Entertainment breakfast gala at the Beverly Hills Hotel. Before the program started she worked an impromptu receiving line through the banquet tables so guests could say hello or get a photo. Greta Gerwig presented the award. "Taylor is a generational leader, both in ways that the world knows about and in a million ways no one could possibly know about, not even her," Gerwig said.\n\nTaylor called herself a Gerwig fan and thanked Lansing, the first woman to run a Hollywood studio: "I\'m honored to receive an award that bears your name." Then she spoke for close to 10 minutes about leadership. She started out as "the youngest, and least experienced person in every room," she said, and only began thinking about what makes a good leader once people started looking to her for "the answers and the next steps."\n\nThe line that traveled was about the double standard. "For every action or inaction of a female leader in the entertainment industry, there is an unequal and opposite underreaction or an overreaction," she said. "And as many of us have learned firsthand, a woman experiencing extended success is still viewed as quite suspicious." She added that "it is brave to challenge old systems," but "if you do, those old systems will attempt to disrupt you right back."\n\nShe ended on a joke. For anyone asking why this always happens to them: "This is always happening to you because you chose to take on a leadership role in the entertainment industry." Her advice from there was "Just go figure it out!"\n\nFor the gala she wore a pale-pink tweed Valentino minidress with a rhinestone chain choker at the neckline, baby-pink Jimmy Choo sandals and nails painted with tiny flowers, styled by Joseph Cassell.',
+          'Three weeks after the honor was announced, Taylor accepted the Sherry Lansing Leadership Award on Dec. 2, 2026 at The Hollywood Reporter\'s Women in Entertainment breakfast gala at the Beverly Hills Hotel. Before the program started she worked an impromptu receiving line through the banquet tables so guests could say hello or get a photo. Greta Gerwig presented the award. "Taylor is a generational leader, both in ways that the world knows about and in a million ways no one could possibly know about, not even her," Gerwig said.\n\nTaylor called herself a Gerwig fan and thanked Lansing, the first woman to run a Hollywood studio: "I\'m honored to receive an award that bears your name." Then she spoke for close to 10 minutes about leadership. She started out as "the youngest, and least experienced person in every room," she said, and only began thinking about what makes a good leader once people started looking to her for "the answers and the next steps."\n\nThe line that traveled was about the double standard. "For every action or inaction of a female leader in the entertainment industry, there is an unequal and opposite underreaction or an overreaction," she said. "And as many of us have learned firsthand, a woman experiencing extended success is still viewed as quite suspicious." She added that "it is brave to challenge old systems," but "if you do, those old systems will attempt to disrupt you right back."\n\nShe ended on a joke. For anyone asking why this always happens to them: "This is always happening to you because you chose to take on a leadership role in the entertainment industry." Her advice from there was "Just go figure it out!"\n\nNot everyone in the industry agreed. Two days later, on Dec. 4, actor and director Justine Bateman answered the speech on X: "It\'s utter bulls–t and demeans the accomplishments of all the successful women in entertainment who have gone before us." She said she had worked in the business since she was 16 and did "not know what she\'s talking about," and called the refrain "baffling": "Talking like this only holds you, yourself back."\n\nFor the gala she wore a pale-pink tweed Valentino minidress with a rhinestone chain choker at the neckline, baby-pink Jimmy Choo sandals and nails painted with tiny flowers, styled by Joseph Cassell.',
         sources: [
           {
             outlet: 'The Hollywood Reporter',
@@ -19168,6 +19181,19 @@ export default {
             reliability_score: 4,
             notes:
               'By Joel Calfee, Dec. 2, 2026; page text read directly. Primary for the Valentino dress, the choker, the Jimmy Choo heels, the floral nails and stylist Joseph Cassell. Its Easter-egg guesses are not repeated.',
+          },
+          {
+            // Content Shift, Vault Run 2026-12-11 (intake #7543): enrichment,
+            // not a new moment, since the speech is already this item.
+            outlet: 'TheWrap',
+            url: 'https://www.thewrap.com/culture-lifestyle/culture/justine-bateman-taylor-swift-speech-response/',
+            source_title: "Justine Bateman Disputes Taylor Swift's 'Bulls—t' Remarks About Misogyny in the Entertainment Industry",
+            publisher: 'TheWrap',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-11',
+            reliability_score: 4,
+            notes:
+              'By Alex Welch, Dec. 7, 2026; page text read directly. Primary for Bateman\'s response on X, dated Dec. 4, 2026, and every Bateman quote.',
           },
         ],
         // Downloaded and viewed 2026-12-03: HTTP 200, image/jpeg, 1024x670.
@@ -19856,6 +19882,66 @@ export default {
             reliability_score: 4,
             notes:
               'By Madison E. Goldberg; Yahoo syndication timestamped Dec. 10, 2026 (UTC); read in full. Primary for the Dec. 8 date, the Food on Foot benefit, Apatow and Armisen as hosts, the title "Take Me Back," his "very nice person" quote, that he never announced her from the stage, and the Instagram caption.',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-11 (intake #7566). Google Australia's
+      // own Year in Search post read directly. The ticket said "most-searched";
+      // Google's list is top TRENDING (a year-on-year surge), corrected here.
+      // The ticket's album-at-No.-7 and UK Blunt details were not readable
+      // from a primary (Billboard and Clash gated) and are left out.
+      slug: 'showgirl-patient-zero-google-australia-trending-2026',
+      year: 2026,
+      month: 12,
+      day: 8,
+      category: 'music',
+      title: '"Patient Zero" tops Google Australia\'s trending songs of 2026',
+      snippet:
+        'Google Australia\'s 2026 Year in Search put "Patient Zero" at No. 1 on the country\'s top trending songs, and noted fans were searching for Taylor\'s wedding too.',
+      sourceUrl: 'https://blog.google/intl/en-au/products/explore-get-answers/australia-year-in-search-2026/',
+      thumbnailUrl: null,
+      // oEmbed verified 2026-12-11: HTTP 200, title "Taylor Swift - Patient
+      // Zero (Official Music Video)", author_url youtube.com/@TaylorSwift.
+      video: {
+        youtubeId: 'mw3kSNIxjqo',
+        title: 'Taylor Swift - Patient Zero (Official Music Video)',
+      },
+      moment: {
+        context:
+          'Google Australia published its 2026 Year in Search on Tuesday, Dec. 8, and Taylor\'s "Patient Zero" was No. 1 on the country\'s list of top trending songs. Google summed up her year in one line: "Taylor Swift topped trending Songs with "Patient Zero" while fans also searched for her wedding."\n\nThe list measures a surge, not raw volume. Google counts a search as trending only if interest in it grew tenfold or more in at least one month of 2026 compared with the same month of 2025, over Jan. 1 to Nov. 23. A song that did not exist until September had the whole jump to itself. The spike lines up with the song\'s chart run in Australia, where it debuted at No. 1 on the ARIA Singles Chart dated Oct. 2.',
+        sources: [
+          {
+            outlet: 'Google Australia',
+            url: 'https://blog.google/intl/en-au/products/explore-get-answers/australia-year-in-search-2026/',
+            source_title: 'Year in Search 2026: Here\'s what Aussies searched this year',
+            publisher: 'Google (The Keyword, Australia)',
+            source_type: 'official',
+            accessed_at: '2026-12-11',
+            reliability_score: 5,
+            notes:
+              'Credited to Google Australia, Dec. 8, 2026; read directly. Primary for "Patient Zero" at No. 1 on trending Songs, the quoted sentence about her wedding searches, and the methodology (tenfold-or-more monthly growth vs 2025, Jan. 1 to Nov. 23, 2026).',
+          },
+          {
+            outlet: 'Taylor Swift (YouTube)',
+            url: 'https://www.youtube.com/watch?v=mw3kSNIxjqo',
+            source_title: 'Taylor Swift - Patient Zero (Official Music Video)',
+            publisher: 'Taylor Swift (official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-12-11',
+            reliability_score: 5,
+            notes: 'The official music video for the song, oEmbed-verified on her channel.',
+          },
+          {
+            outlet: 'ARIA',
+            url: 'https://www.aria.com.au/charts/news/taylor-swift-comes-back-for-an-encore',
+            source_title: 'Taylor Swift comes back for an encore',
+            publisher: 'ARIA (Australian Recording Industry Association)',
+            source_type: 'official',
+            accessed_at: '2026-10-02',
+            reliability_score: 5,
+            notes: 'The chart body\'s own announcement; primary for "Patient Zero" debuting at No. 1 on the ARIA Singles Chart dated Oct. 2, 2026.',
           },
         ],
       },
