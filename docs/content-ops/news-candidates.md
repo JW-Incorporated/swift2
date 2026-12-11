@@ -27,6 +27,38 @@ so far".
 
 Stories: 120
 
+## Claire Kittle Shares Encounter with Julia Roberts at Taylor Swift's Wedding
+
+- first seen: 2026-12-11 04:19 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Claire Kittle discusses her experience when Julia Roberts approached her at Taylor Swift's wedding. The interaction highlights a moment between the actress and Kittle during the wedding festivities.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/claire-kittle-reveals-what-happened-when-julia-roberts-approached-her-at-taylor-swift-s-wedding
+
+## Taylor Swift's Cleopatra-Inspired Winged Eyeliner
+
+- first seen: 2026-12-11 04:19 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The Zoe Report highlights Taylor Swift's recent makeup look featuring winged eyeliner that draws inspiration from Cleopatra. This artistic choice showcases a bold beauty trend.
+- sources:
+  - [unverified] The Zoe Report — https://www.thezoereport.com/culture/taylor-swift-winged-eyeliner
+
+## Claire Kittle Reflects on Memorable Moment with Julia Roberts at Swift-Kelce Wedding
+
+- first seen: 2026-12-11 04:19 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Claire Kittle shares a cherished memory involving Julia Roberts during the wedding of Taylor Swift and Travis Kelce.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/claire-kittle-recalls-moment-she-033953537.html
+
+## Taylor Swift Wears $5,000 Prada Dress Amid Pregnancy Rumors
+
+- first seen: 2026-12-11 04:19 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift recently attended the 2026 Society of Composers and Lyricists Holiday Dinner wearing a $5,000 Prada bib dress, sparking renewed buzz among fans regarding pregnancy rumors. Discussions about the implications of these rumors also emerged in various media outlets.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-billowy-dress-fans-183349257.html
+
 ## Taylor Swift's New Look Sparks Pregnancy Speculation
 
 - first seen: 2026-12-11 03:19 UTC | category: fashion | importance: 5
@@ -161,7 +193,7 @@ Stories: 120
 - verification_status: rumor | source_count: 1
 - summary: Taylor Swift made her third unexpected appearance this week, showcasing yet another little black dress, as reported by Cosmopolitan.
 - sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74664123/taylor-swift-black-dress-appearances/
+  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-makes-her-third-162138580.html
 
 ## Taylor Swift Wears Bejeweled Bib Dress to Holiday Party
 
@@ -983,36 +1015,3 @@ Stories: 120
 - summary: Taylor Swift has recently been spotted wearing a fitted Alaïa dress, moving away from her usual oversized layers. The look showcases a change in her fashion style.
 - sources:
   - [unverified] The Zoe Report — https://www.thezoereport.com/culture/taylor-swift-fitted-alaia-dress
-
-## Rock & Roll Hall of Fame Hosts Weekend Event for Taylor Swift's Birthday
-
-- first seen: 2026-12-08 10:51 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: The Rock & Roll Hall of Fame is planning a weekend event to celebrate Taylor Swift's 37th birthday. Fans and visitors can look forward to various activities in honor of the iconic artist.
-- sources:
-  - [unverified] KLBJ-FM — https://www.klbjfm.com/rock-daypop/rock-roll-hall-of-fame-to-celebrate-taylor-swifts-37th-birthday-with-weekend-event/
-  - [unverified] KTNN — https://www.ktnnonline.com/2026/12/08/rock-roll-hall-of-fame-to-celebrate-taylor-swifts-37th-birthday-with-weekend-event/
-
-## Taylor Swift Might Attend Bengals-Chiefs Game on Dec. 13
-
-- first seen: 2026-12-08 05:51 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The Cincinnati Enquirer discusses the potential of Taylor Swift attending the Bengals-Chiefs game on December 13, highlighting six reasons why her presence could make the event notable.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/story/sports/nfl/bengals/2026/12/08/taylor-swift-at-bengals-chiefs-6-signs-she-might-visit-on-her-birthday/93083905007/
-
-## Rumors of Taylor Swift's Pregnancy Surge Amid Tour Date Speculation
-
-- first seen: 2026-12-08 04:51 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Rumors regarding Taylor Swift's potential pregnancy have intensified, particularly due to the absence of tour dates on her calendar. A source indicates that fans are interpreting this lack of scheduling as a hint of personal developments.
-- sources:
-  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/taylor-swift-pregnancy-rumors-overdrive-155140441.html
-
-## Taylor Swift Reflects on Her First Viewing of 'Toy Story'
-
-- first seen: 2026-12-08 03:54 UTC | category: music | importance: 4
-- verification_status: single_source | source_count: 1
-- summary: In a recent interview, Taylor Swift shared her memories of watching 'Toy Story' for the first time. The discussion highlights her connection to the iconic animated film.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/videos/entertainment/movies/2026/12/07/taylor-swift-kept-her-toy-story-vhs-tape/93138835007/
