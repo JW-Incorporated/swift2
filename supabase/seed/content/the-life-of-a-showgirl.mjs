@@ -15624,6 +15624,19 @@ export default {
               'The New Heights season-five premiere — Travis and Jason Kelce at the podcast desk for the episode where Travis first recounted the wedding.',
             kind: 'primary',
           },
+          {
+            // Verified 2026-12-11: HTTP 200, image/jpeg, 1000x563, from
+            // Variety's own CDN (lead image of its wedding-officiant report).
+            // Viewed: Taylor and Travis embracing on the field in AFC
+            // Champions gear. Variety's alt text dates it to Jan. 26, 2025,
+            // Arrowhead, after the AFC title game. No watermark.
+            url: 'https://variety.com/wp-content/uploads/2026/09/2196122902.jpg?w=1000&h=563&crop=1',
+            focalPoint: '60% 35%',
+            credit: 'Jamie Squire/Getty Images, via Variety',
+            caption:
+              'Taylor and Travis after the Chiefs won the AFC Championship Game on Jan. 26, 2025, the photo Variety used to lead its report on the wedding.',
+            kind: 'reference',
+          },
         ],
       },
     },
