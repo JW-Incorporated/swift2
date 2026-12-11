@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 119
+Stories: 120
+
+## Alexis Ohanian Addresses Hate Comments on Reddit Targeting Taylor Swift
+
+- first seen: 2026-12-11 02:19 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Alexis Ohanian, co-founder of Reddit, has responded to negative comments aimed at Taylor Swift that appeared on the platform. His remarks come amid ongoing discussions about online harassment and platform responsibility.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/reddit-co-founder-alexis-ohanian-002403249.html
+
+## Max Strus Comments on Taylor Swift's Viral Moment During Pregnancy Rumors
+
+- first seen: 2026-12-11 02:19 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Max Strus shares his thoughts on the recent viral moment involving Taylor Swift, which has sparked pregnancy rumors. The situation has garnered significant attention across social media platforms.
+- sources:
+  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/max-strus-reacts-viral-taylor-015917196.html
+
+## Taylor Swift Secures Wedding Dress Ahead of Awards Season
+
+- first seen: 2026-12-11 02:19 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is reportedly keeping her wedding dress stored securely until an important moment during the upcoming awards season.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/lifestyle/celebrities/2026/12/11/taylor-swift-keeps-her-wedding-dress-under-lock-and-key-until-this-crucial-awards-season-moment.html
 
 ## Taylor Swift Honors Carly Simon With Tribute During Health Struggles
 
@@ -994,19 +1018,3 @@ Stories: 119
   - [unverified] 92.5 XTU — https://925xtu.com/2026/12/08/taylor-swift-earns-golden-globe-nomination-for-toy-story-5-song/
   - [unverified] E! News — https://www.eonline.com/news/1438682/taylor-swift-reacts-to-golden-globes-2027-nomination
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/why-taylor-swift-brought-her-033003748.html
-
-## Taylor Swift rumored to have initiated pregnancy speculation
-
-- first seen: 2026-12-08 02:31 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A report suggests that Taylor Swift may have sparked her own pregnancy rumors, highlighting her influence in public relations. The discussion surrounding this topic has garnered significant attention from fans and media alike.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/report-pr-mastermind-taylor-swift-223116465.html
-
-## Fans speculate on Taylor Swift's pregnancy following viral video
-
-- first seen: 2026-12-08 01:31 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A recent viral video featuring Taylor Swift has sparked speculation among fans about her possible pregnancy, with both Swifties and Chiefs fans weighing in on the discussion.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/08/taylor-swift-s-viral-video-has-swifties-and-chiefs-fans-convinced-she-s-very-pregnant.html
