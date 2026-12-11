@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## ESPN Host Suggests Travis Kelce Leverage Taylor Swift for MNF Talks
+
+- first seen: 2026-12-11 05:19 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An ESPN host proposed that Travis Kelce could use his wife Taylor Swift's influence in negotiations regarding Monday Night Football, amid speculation about replacing Troy Aikman.
+- sources:
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/bring-taylor-swift-veteran-espn-044011073.html
+
 ## Claire Kittle Shares Encounter with Julia Roberts at Taylor Swift's Wedding
 
 - first seen: 2026-12-11 04:19 UTC | category: relationship | importance: 5
@@ -1007,11 +1015,3 @@ Stories: 120
 - summary: Taylor Swift's recent appearance has caused a significant reaction among her fans, leading to widespread excitement. The strong response highlights her impact and popularity within the fan community.
 - sources:
   - [unverified] News.com.au — https://www.news.com.au/entertainment/celebrity-life/taylor-swift-sends-fans-into-meltdown-with-surprise-appearance-amid-pregnancy-speculation/news-story/fb08f9bebdfcbdb2cb6a2ac00ff9b1cb
-
-## Taylor Swift Seen in Fitted Alaïa Dress
-
-- first seen: 2026-12-08 10:51 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has recently been spotted wearing a fitted Alaïa dress, moving away from her usual oversized layers. The look showcases a change in her fashion style.
-- sources:
-  - [unverified] The Zoe Report — https://www.thezoereport.com/culture/taylor-swift-fitted-alaia-dress
