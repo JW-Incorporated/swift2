@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Taylor Swift and Selena Gomez Sport Sleek Neckline Dresses for Winter
+
+- first seen: 2026-12-11 23:16 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift and Selena Gomez were spotted wearing stylish dresses featuring an ultra-sleek neckline, perfect for winter weddings. The fashion choice highlights seasonal trends in formal attire.
+- sources:
+  - [established] People — https://people.com/taylor-swift-selena-gomez-high-neck-dress-amazon-december-2026-12266271
+
+## Travis Kelce Discusses Taylor Swift's Pregnancy Rumors
+
+- first seen: 2026-12-11 23:16 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce has shared his thoughts regarding rumors about Taylor Swift's pregnancy. The comments come amidst ongoing public interest in their relationship and personal lives.
+- sources:
+  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235104271/travis-kelce-addresses-taylor-swift-pregnancy-rumors/
+
+## Critics Weigh In on Taylor Swift's Dress at Holiday Dinner Event
+
+- first seen: 2026-12-11 23:16 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Fashion critics have responded to Taylor Swift's bib mini dress, describing it as 'ill-fitting' and 'wrinkly' during a holiday dinner event. Opinions on her choice of outfit have sparked discussions in the fashion community.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/fashion-critics-react-taylor-swifts-135337501.html
+
 ## Taylor Swift Spotted at Brittany Mahomes' Holiday Party
 
 - first seen: 2026-12-11 22:21 UTC | category: sighting | importance: 5
@@ -180,14 +204,6 @@ Stories: 120
 - sources:
   - [established] The Kansas City Star — https://www.kansascity.com/news/local/article318499954.html
 
-## Claire Kittle Describes Meaningful First Meeting with Taylor Swift
-
-- first seen: 2026-12-11 16:26 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: In an exclusive interview, Claire Kittle shared her experience of meeting Taylor Swift for the first time, highlighting the thought-provoking questions the singer asked that left an impression on her.
-- sources:
-  - [established] People — https://people.com/claire-kittle-recalls-taylor-swift-asking-questions-that-matter-the-first-time-they-met-exclusive-12364874
-
 ## Tom Hanks Mocks Ryan Fitzpatrick at Swift-Kelce Wedding
 
 - first seen: 2026-12-11 16:26 UTC | category: relationship | importance: 5
@@ -195,6 +211,14 @@ Stories: 120
 - summary: At the wedding of Taylor Swift and Travis Kelce, Tom Hanks made a humorous remark directed at Ryan Fitzpatrick. The event garnered attention as a notable celebrity gathering.
 - sources:
   - [established] Billboard — https://www.billboard.com/culture/lifestyle/ryan-fitzpatrick-tom-hanks-hat-taylor-swift-kelce-wedding-1236403458/
+
+## Claire Kittle Describes Meaningful First Meeting with Taylor Swift
+
+- first seen: 2026-12-11 16:26 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: In an exclusive interview, Claire Kittle shared her experience of meeting Taylor Swift for the first time, highlighting the thought-provoking questions the singer asked that left an impression on her.
+- sources:
+  - [established] People — https://people.com/claire-kittle-recalls-taylor-swift-asking-questions-that-matter-the-first-time-they-met-exclusive-12364874
 
 ## Taylor Swift's Right to Wear a Sweater Discussed in Opinion Piece
 
@@ -361,6 +385,17 @@ Stories: 120
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-look-dubbed-polarizing-013833804.html
 
+## Max Strus Comments on Taylor Swift's Viral Moment During Pregnancy Rumors
+
+- first seen: 2026-12-11 02:19 UTC | category: relationship | importance: 5
+- verification_status: corroborated | source_count: 4
+- summary: Max Strus shares his thoughts on the recent viral moment involving Taylor Swift, which has sparked pregnancy rumors. The situation has garnered significant attention across social media platforms.
+- sources:
+  - [unverified] New York Post — https://nypost.com/2026/12/11/sports/inside-taylor-swifts-night-at-chiefs-game-according-to-max-strus/
+  - [established] USA Today — https://www.usatoday.com/story/sports/nba/clippers/2026/12/11/taylor-swift-max-strus-chiefs-rams-sofi/93195900007/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-2-word-reaction-120407695.html
+  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/max-strus-reacts-viral-taylor-015917196.html
+
 ## Alexis Ohanian Addresses Hate Comments on Reddit Targeting Taylor Swift
 
 - first seen: 2026-12-11 02:19 UTC | category: business | importance: 6
@@ -376,16 +411,6 @@ Stories: 120
 - summary: Taylor Swift is reportedly keeping her wedding dress stored securely until an important moment during the upcoming awards season.
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/lifestyle/celebrities/2026/12/11/taylor-swift-keeps-her-wedding-dress-under-lock-and-key-until-this-crucial-awards-season-moment.html
-
-## Max Strus Comments on Taylor Swift's Viral Moment During Pregnancy Rumors
-
-- first seen: 2026-12-11 02:19 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 3
-- summary: Max Strus shares his thoughts on the recent viral moment involving Taylor Swift, which has sparked pregnancy rumors. The situation has garnered significant attention across social media platforms.
-- sources:
-  - [unverified] New York Post — https://nypost.com/2026/12/11/sports/inside-taylor-swifts-night-at-chiefs-game-according-to-max-strus/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-2-word-reaction-120407695.html
-  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/max-strus-reacts-viral-taylor-015917196.html
 
 ## Taylor Swift Honors Carly Simon With Tribute During Health Struggles
 
@@ -989,27 +1014,3 @@ Stories: 120
   - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/music/music-news/jesse-eisenberg-jokes-taylor-swift-worried-showdown-golden-globes-1236773259/
   - [established] Variety — https://variety.com/2026/tv/news/jesse-eisenberg-taylor-swift-golden-globes-best-original-song-1236969752/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/1-taylor-swift-golden-globes-132134861.html
-
-## Taylor Swift Revives Hair Look From Six Years Ago
-
-- first seen: 2026-12-09 07:30 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has changed her hairstyle, bringing back a signature look she previously sported six years ago. This new style has drawn attention from fans and media alike.
-- sources:
-  - [unverified] E! News — https://www.eonline.com/news/1438708/taylor-swift-wears-braids-chanel-dress-at-academy-luncheon
-
-## Taylor Swift Wears Black Chanel Dress at Surprise Hollywood Appearance
-
-- first seen: 2026-12-09 06:28 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift made a surprise appearance in Hollywood, showcasing her style in a figure-hugging black Chanel dress. The appearance has caught the attention of fans and media alike.
-- sources:
-  - [unverified] HELLO! — https://www.hellomagazine.com/us/939704/taylor-swift-stuns-in-figure-hugging-black-chanel-dress-at-surprise-hollywood-appearance/
-
-## Taylor Swift Wears Black Dress at A-List Luncheon
-
-- first seen: 2026-12-09 05:26 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift was spotted wearing a black dress at an A-list luncheon, showcasing her continued fashion presence. Photos from the event highlight her stylish appearance.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/08/taylor-swift-academy-luncheon-outfit/93153760007/
