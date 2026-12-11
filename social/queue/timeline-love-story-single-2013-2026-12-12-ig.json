@@ -1,0 +1,65 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "1989-inglewood-2023-4-ig191",
+  "media": [
+    "/social/library/photos/taylor-1989-inglewood-2023-4-ig191.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_1989_Era_Set_(53108989577).jpg",
+  "altText": [
+    "Taylor Swift and her dancers mid-choreography during the 1989 set of the Eras Tour in Inglewood, 2023, arms raised under dark stage lighting."
+  ],
+  "photoEra": "1989",
+  "scheduledAt": "2026-12-12T22:00:00Z",
+  "campaign": "timeline:love-story:single-2013-reset:2026-12-12",
+  "body": "my heart still does a little flip remembering how she started over from the ground up and made it look this FUN 💙\n\nthe solo chapter of our Blank Spaces timeline runs january 2013 to march 2015, and i'm obsessed with it because it's the 1989 reset. she traded Nashville for Manhattan and came back with her first official pop album like it was the easiest thing in the world\n\nthen the charts did the most poetic thing. Shake It Off opened the era at No. 1, Blank Space took over the top spot from it, and she became the first woman to succeed herself on the Hot 100. i still grin about that\n\nand years later i get to stare at her mid-choreography in the 1989 set of the Eras Tour, Inglewood 2023\n\ni lived in this chapter for way too long and you can too, it's all on longlivets.com, link in bio ✨\n\n📸 Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\n#TaylorSwift #1989 #Swifties",
+  "why": "Instagram sibling. Dec 12 Blank Spaces timeline beat, chapter single-2013 (2013-01-07 to 2015-03-01, dates from the seed record), the 1989 solo reset. Every fact is from supabase/seed/lenses/single-periods.mjs single-2013 context: moved from Nashville to Manhattan, presented 1989 as her first official pop album, 'Shake It Off' opened the era at No. 1 and 'Blank Space' replaced it, first woman to succeed herself on the Hot 100 (seed sources: TIME 2014 interview, Slate Dec 2014). Nothing about relationships, per the calendar. Photo: beats[].photo, viewed via fetch-photo, Taylor centre-right in the 1989 set. Link goes to /?lens=love-story (utm_campaign timeline) via the bio. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "The 1989 reset chapter told as a fan: the joy of watching her start over, then the move to Manhattan and the Hot 100 succession, both from the seed record. The credited 1989-set photo ties the chapter to the era it built.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-11T11:05:39.783Z",
+      "fromBodyHash": "sha256:6b335e01a0712efa9ab0bb47e3dbf19c57ca74a94adf5b6f6506fd0b6f972f66",
+      "changes": "I rewrote the two narrator-sounding parts, the timeline-chapter line and the Nashville-to-Manhattan recap, in first person (\"i'm obsessed with it\", \"like it was the easiest thing in the world\"). I added a personal reaction to the chart fact and made the Eras photo line and the link line warmer and first-person too. Every fact and date is the same, and the link, credit and hashtags haven't changed. I didn't add a question opener or a \"not just\" contrast, and there are no em dashes. The opening is new, and the wording still reads differently from the X version."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-11T11:05:48.460Z",
+      "bodyHash": "sha256:10ac4a2fa7b5a3869c831715653150e514a8248a61638c309609c7ed3a67ca0b",
+      "sig": "e43e764d3e56b9006470f720c5e6e98879aed051be866b0a429196877bb576af"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-11T11:06:52.911Z",
+    "pr": 7611,
+    "message": "social-tree-approve run 48769845434",
+    "contentHash": "sha256:a850b8dc67212b6699c4d15533c4bd11a6b610ff7e8ae7fdf49b3e8facff4215",
+    "mediaDigest": "sha256:0ee6741d3c826b627af95ff9e7c6269eed2f1277ebecdddffa5a54bfd1c01c2b",
+    "sig": "hmac-sha256:6a6e518342258027546764eba1ec81ca0423d702455b6cd3faddff4e1c3fcbe8"
+  }
+}
