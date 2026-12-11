@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Opinion: Taylor Swift's Right to Wear a Sweater
+
+- first seen: 2026-12-11 10:26 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An opinion piece discusses Taylor Swift's right to wear a sweater, emphasizing that celebrities share the same freedoms in fashion choices as everyone else. The article highlights the normalcy of personal style in the public eye.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-same-wear-sweater-090337382.html
+
 ## Taylor Swift's Living Room Combines Red and Wood for Timeless Style
 
 - first seen: 2026-12-11 09:29 UTC | category: fashion | importance: 5
@@ -1003,15 +1011,3 @@ Stories: 120
 - summary: Ella Langley, a rising star in country music, is set to compete for the Song of the Year Grammy alongside established artists such as Taylor Swift and Bruno Mars, as well as Raye.
 - sources:
   - [established] Rolling Stone — https://www.rollingstone.com/music/music-features/2027-grammys-predictions-song-of-the-year-1235670526/
-
-## Taylor Swift Receives Golden Globe Nomination for 'The Odyssey'
-
-- first seen: 2026-12-08 14:47 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 5
-- summary: Taylor Swift's work has been recognized with a Golden Globe nomination, highlighting her contributions in the project titled 'The Odyssey.' This nomination adds to the accolades she has garnered in the entertainment industry.
-- sources:
-  - [unverified] E! News — https://www.eonline.com/news/1438734/jesse-eisenberg-reacts-to-competing-against-taylor-swift-at-golden-globes
-  - [unverified] Gold Derby — https://www.goldderby.com/film/2026/guitarricadelafuente-taylor-swift-golden-globes-best-song/
-  - [established] TODAY — YouTube channel — https://www.youtube.com/watch?v=d0KV8K2dg10
-  - [established] Variety — Taylor Swift tag — https://variety.com/feature/2027-oscars-best-original-song-predictions-1236878522/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/win-her-fans-kill-jesse-115016722.html
