@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Travis Kelce Responds to Taylor Swift Pregnancy Rumors on Podcast
+
+- first seen: 2026-12-11 17:26 UTC | category: relationship | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Travis Kelce addressed the ongoing pregnancy rumors surrounding Taylor Swift during a podcast discussion, subtly acknowledging the speculation. The commentary adds to the intrigue surrounding their relationship.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-pregnancy-rumors-travis-kelce-reacts-post-1236403601/
+
+## Taylor Swift Breaks Long-Standing Chart Record Held by Don McLean
+
+- first seen: 2026-12-11 17:26 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: This article reflects on the moment when Taylor Swift surpassed a chart record that had been held by Don McLean for nearly 50 years.
+- sources:
+  - [unverified] American Songwriter — https://americansongwriter.com/remembering-when-taylor-swift-broke-a-chart-record-that-don-mclean-held-for-nearly-50-years/
+
+## Taylor Swift Sends Flowers to Don McLean After ‘All Too Well’
+
+- first seen: 2026-12-11 17:26 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift showed her appreciation for Don McLean by sending him flowers following the release of her song ‘All Too Well’. This gesture highlights her connection to fellow artists.
+- sources:
+  - [established] The Kansas City Star — https://www.kansascity.com/news/local/article318499954.html
+
 ## Claire Kittle Describes Meaningful First Meeting with Taylor Swift
 
 - first seen: 2026-12-11 16:26 UTC | category: relationship | importance: 5
@@ -159,11 +183,12 @@ Stories: 120
 ## ESPN Host Suggests Travis Kelce Leverage Taylor Swift for MNF Talks
 
 - first seen: 2026-12-11 05:19 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: An ESPN host proposed that Travis Kelce could use his wife Taylor Swift's influence in negotiations regarding Monday Night Football, amid speculation about replacing Troy Aikman.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-taylor-swift-pregnancy-084325930.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/bring-taylor-swift-veteran-espn-044011073.html
+  - [unverified] Українські Національні Новини (УНН) — https://unn.ua/en/news/travis-kelce-mysteriously-reacted-to-rumors-of-taylor-swifts-pregnancy-interest-is-growing
 
 ## Claire Kittle Shares Encounter with Julia Roberts at Taylor Swift's Wedding
 
@@ -991,28 +1016,3 @@ Stories: 120
 - summary: Details have emerged regarding Taylor Swift's earnings in 2026 and her estimated net worth. The information comes from Ukrainian National News.
 - sources:
   - [unverified] Українські Національні Новини (УНН) — https://unn.ua/en/news/it-has-become-known-how-much-taylor-swift-earned-in-2026-and-how-much-her-fortune-is-estimated-to-be-worth
-
-## Taylor Swift's Impressive 2026 Earnings Reported
-
-- first seen: 2026-12-08 21:26 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: E! News highlights Taylor Swift's significant earnings projected for 2026, showcasing her acumen in the industry.
-- sources:
-  - [unverified] E! News — https://www.eonline.com/news/1438695/taylor-swift-earned-s202-million-in-2026-net-worth-is-s2-billion
-
-## Public Curiosity Surrounds Taylor Swift's Pregnancy Status
-
-- first seen: 2026-12-08 21:26 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: There is growing speculation regarding Taylor Swift's potential pregnancy, sparking extensive discussion online. However, some argue that this fascination may be unwarranted.
-- sources:
-  - [unverified] azcentral.com and The Arizona Republic — http://www.azcentral.com/story/entertainment/music/2026/12/08/taylor-swift-pregnant/93072429007/
-
-## Taylor Swift Expresses Surprise Over Golden Globe Nomination
-
-- first seen: 2026-12-08 19:31 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift shared her reaction to receiving a Golden Globe nomination, stating that she is 'blown away' by the news. This acknowledgment highlights her continued recognition in the music industry.
-- sources:
-  - [unverified] 102.7 KIIS-FM — https://kiisfm.iheart.com/content/2026-12-08-taylor-swift-reacts-to-golden-globe-nomination-blown-away/
-  - [unverified] KOST 103.5 — https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUG1Zc3BpSnZfR2hXUDEzUzc1WHJVSUpFR3hXSEZoWlJJeUVFWnZrWnJNS2lBQ0xlaXZpMkc1NXpWLTk0R180RHR5Y1ZGWGlnU29sWGR6Zkxpd2RwRnRteS1xSzk4NU1kLW9GeHVpY25hbFBSUXdkYXJhc0dWMjRKMnZTVHBCMWNYT21nQnlGYVhJUnZKb1Q4b1VyVm81NXpmTG8wNlVibUw?oc=5
