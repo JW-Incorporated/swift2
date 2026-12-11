@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## NJ.com Ranks All 262 Taylor Swift Songs for 2026
+
+- first seen: 2026-12-11 11:26 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A recent article by NJ.com presents a ranking of all 262 songs by Taylor Swift, poised for the year 2026. The list highlights the diverse discography of the artist.
+- sources:
+  - [unverified] NJ.com — https://www.nj.com/entertainment/2026/12/all-262-taylor-swift-songs-ranked-for-2026.html
+
+## Taylor Swift's Unique Style Showcased in Home Design
+
+- first seen: 2026-12-11 11:26 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A feature on Taylor Swift's home decor highlights her use of red, wood, and art, showcasing her distinct anti-trend design choices. The article explores how her personal style translates into her living space.
+- sources:
+  - [unverified] Homes and Gardens — https://www.homesandgardens.com/celebrity-homes/taylor-swift-anti-trend-living-room
+
 ## Opinion: Taylor Swift's Right to Wear a Sweater
 
 - first seen: 2026-12-11 10:26 UTC | category: fashion | importance: 5
@@ -995,19 +1011,3 @@ Stories: 120
 - summary: Taylor Swift is reportedly strategizing her next career move while participating in the Oscars campaign. Notably, it is mentioned that this plan does not involve a new album release.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-reportedly-already-plotting-153232124.html
-
-## Album of the Year Grammy Competition Features Taylor Swift
-
-- first seen: 2026-12-08 15:46 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: The competition for Album of the Year at the Grammys includes frontrunner Olivia Rodrigo, with notable contenders Rosalía and Raye also in the mix alongside Taylor Swift.
-- sources:
-  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-features/grammys-2027-album-of-the-year-predictions-olivia-rodrigo-1235669529/
-
-## Ella Langley Competes for Song of the Year Grammy Against Stars
-
-- first seen: 2026-12-08 15:46 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Ella Langley, a rising star in country music, is set to compete for the Song of the Year Grammy alongside established artists such as Taylor Swift and Bruno Mars, as well as Raye.
-- sources:
-  - [established] Rolling Stone — https://www.rollingstone.com/music/music-features/2027-grammys-predictions-song-of-the-year-1235670526/
