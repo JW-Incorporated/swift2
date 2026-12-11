@@ -19860,6 +19860,66 @@ export default {
         ],
       },
     },
+    {
+      // Content Shift, Vault Run 2026-12-11 (intake #7566). Google Australia's
+      // own Year in Search post read directly. The ticket said "most-searched";
+      // Google's list is top TRENDING (a year-on-year surge), corrected here.
+      // The ticket's album-at-No.-7 and UK Blunt details were not readable
+      // from a primary (Billboard and Clash gated) and are left out.
+      slug: 'showgirl-patient-zero-google-australia-trending-2026',
+      year: 2026,
+      month: 12,
+      day: 8,
+      category: 'music',
+      title: '"Patient Zero" tops Google Australia\'s trending songs of 2026',
+      snippet:
+        'Google Australia\'s 2026 Year in Search put "Patient Zero" at No. 1 on the country\'s top trending songs, and noted fans were searching for Taylor\'s wedding too.',
+      sourceUrl: 'https://blog.google/intl/en-au/products/explore-get-answers/australia-year-in-search-2026/',
+      thumbnailUrl: null,
+      // oEmbed verified 2026-12-11: HTTP 200, title "Taylor Swift - Patient
+      // Zero (Official Music Video)", author_url youtube.com/@TaylorSwift.
+      video: {
+        youtubeId: 'mw3kSNIxjqo',
+        title: 'Taylor Swift - Patient Zero (Official Music Video)',
+      },
+      moment: {
+        context:
+          'Google Australia published its 2026 Year in Search on Tuesday, Dec. 8, and Taylor\'s "Patient Zero" was No. 1 on the country\'s list of top trending songs. Google summed up her year in one line: "Taylor Swift topped trending Songs with "Patient Zero" while fans also searched for her wedding."\n\nThe list measures a surge, not raw volume. Google counts a search as trending only if interest in it grew tenfold or more in at least one month of 2026 compared with the same month of 2025, over Jan. 1 to Nov. 23. A song that did not exist until September had the whole jump to itself. The spike lines up with the song\'s chart run in Australia, where it debuted at No. 1 on the ARIA Singles Chart dated Oct. 2.',
+        sources: [
+          {
+            outlet: 'Google Australia',
+            url: 'https://blog.google/intl/en-au/products/explore-get-answers/australia-year-in-search-2026/',
+            source_title: 'Year in Search 2026: Here\'s what Aussies searched this year',
+            publisher: 'Google (The Keyword, Australia)',
+            source_type: 'official',
+            accessed_at: '2026-12-11',
+            reliability_score: 5,
+            notes:
+              'Credited to Google Australia, Dec. 8, 2026; read directly. Primary for "Patient Zero" at No. 1 on trending Songs, the quoted sentence about her wedding searches, and the methodology (tenfold-or-more monthly growth vs 2025, Jan. 1 to Nov. 23, 2026).',
+          },
+          {
+            outlet: 'Taylor Swift (YouTube)',
+            url: 'https://www.youtube.com/watch?v=mw3kSNIxjqo',
+            source_title: 'Taylor Swift - Patient Zero (Official Music Video)',
+            publisher: 'Taylor Swift (official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-12-11',
+            reliability_score: 5,
+            notes: 'The official music video for the song, oEmbed-verified on her channel.',
+          },
+          {
+            outlet: 'ARIA',
+            url: 'https://www.aria.com.au/charts/news/taylor-swift-comes-back-for-an-encore',
+            source_title: 'Taylor Swift comes back for an encore',
+            publisher: 'ARIA (Australian Recording Industry Association)',
+            source_type: 'official',
+            accessed_at: '2026-10-02',
+            reliability_score: 5,
+            notes: 'The chart body\'s own announcement; primary for "Patient Zero" debuting at No. 1 on the ARIA Singles Chart dated Oct. 2, 2026.',
+          },
+        ],
+      },
+    },
     // NOTE (2026-09-06, t_187359e9 — founder escalation): a
     // 'florida-orchestra-taylor-swift-symphony-era-mahaffey' moment dated
     // 2026-09-12 was authored here on 2026-09-06 (PR #3910/#3906) — SIX DAYS
