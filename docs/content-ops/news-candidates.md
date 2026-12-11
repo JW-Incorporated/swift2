@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Praises Carly Simon’s Impact
+
+- first seen: 2026-12-11 12:26 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift expresses admiration for Carly Simon, calling her a ‘magical human being’. The statement highlights Swift's respect for Simon's contributions to music.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swift-hails-carly-simon-120000469.html
+
 ## NJ.com Ranks All 262 Taylor Swift Songs for 2026
 
 - first seen: 2026-12-11 11:26 UTC | category: music | importance: 6
@@ -1003,11 +1011,3 @@ Stories: 120
 - summary: An insider has revealed that Taylor Swift is considering surprise plans for a Broadway project that could contribute to her pursuit of EGOT status. The news sparks excitement among fans regarding her future endeavors in theater.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74639382/taylor-swift-egot/
-
-## Taylor Swift Plans Next Career Move During Oscars Campaign
-
-- first seen: 2026-12-08 15:46 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is reportedly strategizing her next career move while participating in the Oscars campaign. Notably, it is mentioned that this plan does not involve a new album release.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-reportedly-already-plotting-153232124.html
