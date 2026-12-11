@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Qualifies for Oscar Music Category
+
+- first seen: 2026-12-11 21:21 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift is among the artists who have qualified in the Oscar music races, alongside Lady Gaga and John Williams. The complete list of qualifiers has been shared by TheWrap.
+- sources:
+  - [established] TheWrap — https://www.thewrap.com/industry-news/awards/oscar-music-races-complete-lists/
+
+## Taylor Swift's Bejeweled Alexander McQueen Minidress Showcases Holiday Style
+
+- first seen: 2026-12-11 21:21 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 0
+- summary: In a recent feature, Taylor Swift's holiday style is highlighted through her bejeweled Alexander McQueen minidress. This outfit offers a glimpse into her fashion choices for the festive season.
+- sources:
+  - [established] ELLE — https://www.elle.com/culture/celebrities/a74679400/taylor-swift-alexander-mcqueen-dress-chiefs-wags-christmas-party/
+
 ## Colin Farrell Discusses Taylor Swift's Music in "The Slightest Touch"
 
 - first seen: 2026-12-11 20:21 UTC | category: music | importance: 5
@@ -58,6 +74,7 @@ Stories: 120
 - summary: Taylor Swift was seen wearing a festive McQueen little black dress at Brittany Mahomes' Christmas party for Chiefs WAGs.
 - sources:
   - [unverified] Page Six — https://pagesix.com/2026/12/11/entertainment/taylor-swift-celebrates-white-elephant-win-in-sweet-video-from-brittany-mahomes-annual-chiefs-wags-holiday-party/
+  - [unverified] Yahoo — https://news.google.com/rss/articles/CBMipAFBVV95cUxQaTc4REVIODBWbmlUTklmbV9OQTBaaUR5NVZ0UUVwNmhvcDVzM1pKcFJmX2V4M2M5MTQ1V09hMXdteUNwdEdDVmgyRUdTRFlLLTNTRFZ3QkJ1endQSXNUS3h3Rmp3OV9nanlHdFQzMDcybk8tVmJ4bWdaY1BPSGdEWTNXOEM4M3VsSHZydEdWSUd4aXpKdC1WdWJ5cFgxSmlBSVZ0Xw?oc=5
 
 ## Travis Kelce Addresses Taylor Swift Pregnancy Rumors
 
@@ -996,19 +1013,3 @@ Stories: 120
 - summary: Taylor Swift was spotted in Los Angeles wearing a $4,775 black Chanel dress paired with braids. This surprise outing has caught the attention of fans and fashion enthusiasts alike.
 - sources:
   - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-chanel-dress-braids-luncheon
-
-## Taylor Swift Nominated for Golden Globe for Best Original Song
-
-- first seen: 2026-12-09 02:16 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has received a nomination for the Golden Globe Award for Best Original Song, marking her fifth nomination in this category. The announcement highlights her continued recognition in the music industry.
-- sources:
-  - [unverified] NBC Los Angeles — https://www.nbclosangeles.com/entertainment/entertainment-news/taylor-swift-golden-globes-nomination-best-original-song/3980113/
-
-## Golden Globe Voters Compared to Taylor Swift Fans by Journalist
-
-- first seen: 2026-12-09 02:16 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A journalist made a comparison between Golden Globe voters and Taylor Swift fans, suggesting similarities in their behaviors. This comment highlights the dynamics of awards voting in relation to fan culture.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/journalist-says-golden-globe-voters-013053843.html
