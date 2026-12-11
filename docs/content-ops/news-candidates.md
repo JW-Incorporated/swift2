@@ -27,12 +27,37 @@ so far".
 
 Stories: 120
 
+## Colin Farrell Thanks Taylor Swift for Song Licensing for Documentary
+
+- first seen: 2026-12-11 13:26 UTC | category: music | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Colin Farrell expressed gratitude to Taylor Swift for licensing a song for his documentary 'Slightest Touch.' The collaboration highlights Swift's support for fellow artists.
+- sources:
+  - [established] Billboard — https://www.billboard.com/culture/tv-film/colin-farrell-praise-taylor-swift-did-solid-licensing-song-1236403319/
+
+## Taylor Swift Wears $5,000 'Bib' Dress Amid Baby Rumors with Travis Kelce
+
+- first seen: 2026-12-11 13:26 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted in a $5,000 'bib' dress, which has sparked baby rumors involving Travis Kelce. The dress has drawn significant attention from fans and media alike.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swifts-5000-bib-dress-teases-travis-kelce-baby-rumors
+
+## Taylor Swift Presents Randy Newman with Music Award
+
+- first seen: 2026-12-11 13:26 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift recently honored renowned composer Randy Newman with the Society of Composers & Lyricists Award. This recognition highlights Newman's contributions to the field of music and songwriting.
+- sources:
+  - [established] People — https://people.com/taylor-swift-honors-randy-newman-society-of-composers-and-lyricists-lifetime-achievement-award-12365174
+
 ## Taylor Swift Praises Carly Simon’s Impact
 
 - first seen: 2026-12-11 12:26 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift expresses admiration for Carly Simon, calling her a ‘magical human being’. The statement highlights Swift's respect for Simon's contributions to music.
 - sources:
+  - [unverified] PinkNews — https://www.thepinknews.com/2026/12/11/carly-simon-parkinsons-2022/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swift-hails-carly-simon-120000469.html
 
 ## NJ.com Ranks All 262 Taylor Swift Songs for 2026
@@ -460,12 +485,13 @@ Stories: 120
 ## Taylor Swift and Randy Newman Friendship Highlighted
 
 - first seen: 2026-12-10 01:42 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 5
+- verification_status: corroborated | source_count: 6
 - summary: A recent article from Vulture discusses the friendship between Taylor Swift and renowned musician Randy Newman.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74662672/randy-newman-taylor-swift-song-lyrics/
   - [unverified] Detroit Free Press — https://www.freep.com/story/entertainment/music/2026/12/10/randy-newman-sings-take-me-back-taylor-swift-song/93174596007/
   - [established] People — https://people.com/randy-newman-surprise-song-taylor-swift-travis-kelce-cleveland-football-days-12364590
+  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/10/randy-newman-sings-take-me-back-taylor-swift-song/93174596007/
   - [established] Vulture — https://www.vulture.com/article/randy-newman-taylor-swift-song.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/randy-newman-debuts-song-taylor-015326615.html
 
@@ -987,27 +1013,3 @@ Stories: 120
 - summary: A Yahoo Sports host discusses the potential downsides of Travis Kelce's marriage to Taylor Swift, indicating there may be challenges involved. The conversation explores various aspects of their relationship.
 - sources:
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-marriage-taylor-swift-151221526.html
-
-## Taylor Swift Addresses Deepfakes and AI Concerns
-
-- first seen: 2026-12-08 16:35 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: In her first public comments regarding artificial intelligence, Taylor Swift expresses her commitment to combating deepfakes, stating that she will do whatever it takes to address the issue.
-- sources:
-  - [unverified] Entrepreneur — https://www.entrepreneur.com/business-news/taylor-swift-vows-to-do-whatever-it-takes-to-stop-deepfakes-in-first-public-comments-about-ai
-
-## Discussion on Taylor Swift's Potential Pop-Punk Album
-
-- first seen: 2026-12-08 16:35 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A conversation has emerged regarding the idea of Taylor Swift releasing a pop-punk album, reflecting fans' interest in a shift to a different musical genre.
-- sources:
-  - [unverified] chorus.fm — https://chorus.fm/news/taylor-make-a-pop-punk-album/
-
-## Taylor Swift's Potential Broadway Plans May Lead to EGOT Status
-
-- first seen: 2026-12-08 16:35 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: An insider has revealed that Taylor Swift is considering surprise plans for a Broadway project that could contribute to her pursuit of EGOT status. The news sparks excitement among fans regarding her future endeavors in theater.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74639382/taylor-swift-egot/
