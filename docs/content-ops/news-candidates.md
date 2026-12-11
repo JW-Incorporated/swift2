@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift to Release Travis Kelce Wedding Photos
+
+- first seen: 2026-12-11 06:14 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A report suggests Taylor Swift plans to release wedding photos of Travis Kelce as part of a public relations strategy. This move is anticipated to generate significant media attention.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/report-taylor-swift-plots-pr-035043403.html
+
 ## ESPN Host Suggests Travis Kelce Leverage Taylor Swift for MNF Talks
 
 - first seen: 2026-12-11 05:19 UTC | category: relationship | importance: 5
@@ -1007,11 +1015,3 @@ Stories: 120
 - summary: NBA player Max Strus was recently spotted in the company of Taylor Swift's entourage, attracting attention from fans and media alike. The sighting has sparked interest due to Strus's connection with the pop star's social circle.
 - sources:
   - [established] South China Morning Post — https://www.scmp.com/magazines/style/people/celebrities/article/3377253/meet-nba-star-max-strus-who-was-taylor-swifts-suite-recent-kansas-city-chiefs-game
-
-## Fans React Strongly to Taylor Swift's Recent Appearance
-
-- first seen: 2026-12-08 11:51 UTC | category: sighting | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent appearance has caused a significant reaction among her fans, leading to widespread excitement. The strong response highlights her impact and popularity within the fan community.
-- sources:
-  - [unverified] News.com.au — https://www.news.com.au/entertainment/celebrity-life/taylor-swift-sends-fans-into-meltdown-with-surprise-appearance-amid-pregnancy-speculation/news-story/fb08f9bebdfcbdb2cb6a2ac00ff9b1cb
