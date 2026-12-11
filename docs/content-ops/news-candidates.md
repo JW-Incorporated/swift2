@@ -27,6 +27,30 @@ so far".
 
 Stories: 120
 
+## Travis Kelce Addresses Taylor Swift Pregnancy Rumors on Podcast
+
+- first seen: 2026-12-11 14:26 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce spoke about the pregnancy rumors involving Taylor Swift during a podcast segment. His comments were in response to discussions about the speculations circulating online.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74675432/travis-kelce-comments-taylor-swift-pregnancy-instagram-comment/
+
+## Taylor Swift Includes Bow in Recent Outfit, Sparking Easter Egg Speculation
+
+- first seen: 2026-12-11 14:26 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen incorporating a bow into her outfit, leading to speculation about potential Easter eggs related to her work. Fans continue to analyze her fashion choices for hidden meanings.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74675895/taylor-swift-bow-easter-eggs/
+
+## Fans Notice Taylor Swift's Black Dress Trend
+
+- first seen: 2026-12-11 14:26 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has been spotted in a series of black dresses, leading fans to search for potential Easter eggs related to her music. This trend has caught the attention of the public and sparked discussions online.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-black-dress-streak-134314973.html
+
 ## Colin Farrell Thanks Taylor Swift for Song Licensing for Documentary
 
 - first seen: 2026-12-11 13:26 UTC | category: music | importance: 6
@@ -111,9 +135,10 @@ Stories: 120
 ## ESPN Host Suggests Travis Kelce Leverage Taylor Swift for MNF Talks
 
 - first seen: 2026-12-11 05:19 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: An ESPN host proposed that Travis Kelce could use his wife Taylor Swift's influence in negotiations regarding Monday Night Football, amid speculation about replacing Troy Aikman.
 - sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-taylor-swift-pregnancy-084325930.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/bring-taylor-swift-veteran-espn-044011073.html
 
 ## Claire Kittle Shares Encounter with Julia Roberts at Taylor Swift's Wedding
@@ -989,27 +1014,3 @@ Stories: 120
 - summary: An exclusive exhibit featuring Taylor Swift in Boston has drawn thousands of attendees months prior to a significant upcoming experience related to the artist. This high turnout reflects strong interest in her work and related events.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-exclusive-boston-exhibit-172634083.html
-
-## Taylor Swift Aids Viral Couple Who Lost Engagement Ring
-
-- first seen: 2026-12-08 18:31 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Celebrity designer Taylor Swift, along with Beyoncé, stepped in to help a couple who went viral after losing their engagement ring. Their support highlights the compassionate side of these stars.
-- sources:
-  - [unverified] Good News Network — https://www.goodnewsnetwork.org/celebrity-jeweler-replaces-lost-engagement-ring/
-
-## Taylor Swift Considers Broadway Debut for EGOT
-
-- first seen: 2026-12-08 18:31 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Reports indicate that Taylor Swift is exploring the possibility of making her Broadway debut as a step towards achieving EGOT status. This move reflects her ambition to expand her career in the entertainment industry.
-- sources:
-  - [unverified] BroadwayWorld — https://www.broadwayworld.com/article/Taylor-Swift-Eyeing-Broadway-Debut-For-EGOT-Status-Report-20261208
-
-## Discussion on Potential Downsides of Kelce and Swift's Marriage
-
-- first seen: 2026-12-08 17:31 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A Yahoo Sports host discusses the potential downsides of Travis Kelce's marriage to Taylor Swift, indicating there may be challenges involved. The conversation explores various aspects of their relationship.
-- sources:
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-marriage-taylor-swift-151221526.html
