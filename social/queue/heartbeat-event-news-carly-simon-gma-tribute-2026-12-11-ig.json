@@ -1,0 +1,36 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_1732_edited_(33159471775)_(cropped).jpg",
+  "altText": [
+    "Taylor Swift striding forward mid-song with a microphone at her mouth and one arm swinging, in a black sequined fringed romper, with a pale blue screen behind her and fans at the front of the stage, at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-11T17:00:00Z",
+  "extraSlot": "news",
+  "campaign": "heartbeat:event-news:carly-simon-gma-tribute-2026-12-11",
+  "photoId": "wikimedia-57930047",
+  "media": [
+    "/social/library/photos/wikimedia-57930047.jpg"
+  ],
+  "body": "Taylor looked into a camera and told Carly Simon \"I just admire you endlessly\" and honestly, same 🥹\n\nher video message played during Carly's Good Morning America sit-down with Diane Sawyer on Dec 10, and she said Carly's work \"really redefines what it is to be a confessional songwriter.\"\n\nthen she went back to the night they shared: July 27, 2013, Gillette Stadium, the Red Tour, the two of them on one stage for You're So Vain while every single person in that stadium sang along.\n\nand she closed by calling Carly \"a magical human being.\" i'm a puddle.\n\n📷 makaiyla willis (CC BY 2.0), via Wikimedia Commons, Taylor on stage in 2017\n\nlonglivets.com/?era=red&utm_source=instagram&utm_medium=social&utm_campaign=news",
+  "why": "Event draft for intake #7614: Taylor's video tribute to Carly Simon, played during Simon's Good Morning America interview with Diane Sawyer that aired Thursday Dec 10, 2026. Sources read: PinkNews (Dec 11, 2026: the GMA segment aired Dec 10, Taylor's message ended \"You are a magical human being, and I just admire you endlessly\", Simon joined her on the 2013 Red Tour for \"You're So Vain\") and Mandatory via Yahoo (Dec 10 GMA episode; Taylor said Simon's work \"really redefines what it is to be a confessional songwriter\"; the duet was July 27, 2013 at Gillette Stadium, Foxborough, Massachusetts, on the Red Tour; Taylor recalled the whole stadium singing the lyrics back). Simon's health disclosures in the same interview are deliberately left out (blocklist: health). Photo is a 2017 concert shot, credited and labeled as such. Extra news post (extraSlot news), no planned beat moved.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Gush-first hook on Taylor's own sourced words, then the two checkable details: the Dec 10 GMA tribute and the July 27, 2013 Gillette Stadium duet of You're So Vain. Simon's health is left out entirely. The photo is a real, credited 2017 stage shot, labeled so nobody mistakes it for 2013.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
