@@ -27,6 +27,38 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Spotted at Brittany Mahomes' Holiday Party
+
+- first seen: 2026-12-11 22:21 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen attending Brittany Mahomes' Chiefs holiday party, with new photos and videos shared from the event. The gathering included notable attendees and showcased festive moments.
+- sources:
+  - [unverified] Bleacher Report — https://bleacherreport.com/articles/25544184-taylor-swift-attends-brittany-mahomes-chiefs-holiday-party-new-photos-video
+
+## Taylor Swift Attends Chiefs WAGs Christmas Party with Brittany Mahomes
+
+- first seen: 2026-12-11 22:21 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted at the Chiefs WAGs Christmas Party alongside pregnant Brittany Mahomes, drawing attention to their appearance together. The event featured notable figures from the Chiefs community.
+- sources:
+  - [unverified] E! News — https://www.eonline.com/news/1438779/taylor-swift-attends-brittany-mahomes-chiefs-wags-christmas-party-photos
+
+## Taylor Swift Shows Excitement Over Gift at Chiefs’ WAGs Exchange
+
+- first seen: 2026-12-11 22:21 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Footage from a recent Chiefs’ WAGs white elephant exchange features Taylor Swift expressing joy over a received gift. The moment highlights her playful side during the event.
+- sources:
+  - [established] People — https://people.com/taylor-swift-is-adorably-excited-about-her-gift-in-footage-from-chiefs-wags-white-elephant-exchange-12367933
+
+## Claire Kittle Shares Excitement Meeting Taylor Swift
+
+- first seen: 2026-12-11 22:21 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Claire Kittle, wife of NFL player George Kittle, expressed her amazement after meeting Taylor Swift for the first time. This encounter highlights Swift's influence and the excitement she generates among fans and athletes alike.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/george-kittle-wife-claire-reveals-215926546.html
+
 ## Taylor Swift Qualifies for Oscar Music Category
 
 - first seen: 2026-12-11 21:21 UTC | category: music | importance: 6
@@ -981,35 +1013,3 @@ Stories: 120
 - summary: Taylor Swift was spotted wearing a black dress at an A-list luncheon, showcasing her continued fashion presence. Photos from the event highlight her stylish appearance.
 - sources:
   - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/08/taylor-swift-academy-luncheon-outfit/93153760007/
-
-## Suggestions for Taylor Swift's Birthday Dining in Cincinnati
-
-- first seen: 2026-12-09 05:26 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The Cincinnati Enquirer has compiled a list of 10 restaurants that Taylor Swift can explore for her upcoming birthday celebration in Cincinnati.
-- sources:
-  - [unverified] Cincinnati Enquirer — https://www.cincinnati.com/story/entertainment/2026/12/09/10-cincinnati-restaurants-taylor-swift-celebrate-birthday-dec-13/93086415007/
-
-## Jenna Bush Hager Addresses Taylor Swift Pregnancy Rumors
-
-- first seen: 2026-12-09 04:26 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Jenna Bush Hager speaks out against the 'hurtful' rumors regarding Taylor Swift's pregnancy, expressing concern over the impact of such speculation.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/jenna-bush-hager-calls-hurtful-003851778.html
-
-## Taylor Swift Surprises at Academy and Chanel Luncheon in Black Midi Dress
-
-- first seen: 2026-12-09 03:31 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift made a surprise appearance at a luncheon hosted by the Academy and Chanel, showcasing her style in a classic black midi dress.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/08/entertainment/taylor-swift-makes-appearance-at-academy-and-chanel-luncheon-in-black-dress/
-
-## Taylor Swift Wears $4,775 Chanel Dress for Surprise Outing in L.A.
-
-- first seen: 2026-12-09 03:31 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted in Los Angeles wearing a $4,775 black Chanel dress paired with braids. This surprise outing has caught the attention of fans and fashion enthusiasts alike.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-chanel-dress-braids-luncheon
