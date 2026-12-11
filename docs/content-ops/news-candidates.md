@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift's Right to Wear a Sweater Discussed in Opinion Piece
+
+- first seen: 2026-12-11 15:26 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: An opinion article in USA Today argues that Taylor Swift should have the same freedom to wear a sweater as anyone else. The piece reflects on celebrity fashion choices and public perceptions.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/story/opinion/columnist/2026/12/11/taylor-swift-pregnant-sweater-sexism/93178514007/
+
 ## Travis Kelce Addresses Taylor Swift Pregnancy Rumors on Podcast
 
 - first seen: 2026-12-11 14:26 UTC | category: relationship | importance: 5
@@ -189,14 +197,6 @@ Stories: 120
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/reddit-co-founder-alexis-ohanian-002403249.html
 
-## Max Strus Comments on Taylor Swift's Viral Moment During Pregnancy Rumors
-
-- first seen: 2026-12-11 02:19 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Max Strus shares his thoughts on the recent viral moment involving Taylor Swift, which has sparked pregnancy rumors. The situation has garnered significant attention across social media platforms.
-- sources:
-  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/max-strus-reacts-viral-taylor-015917196.html
-
 ## Taylor Swift Secures Wedding Dress Ahead of Awards Season
 
 - first seen: 2026-12-11 02:19 UTC | category: fashion | importance: 5
@@ -204,6 +204,15 @@ Stories: 120
 - summary: Taylor Swift is reportedly keeping her wedding dress stored securely until an important moment during the upcoming awards season.
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/lifestyle/celebrities/2026/12/11/taylor-swift-keeps-her-wedding-dress-under-lock-and-key-until-this-crucial-awards-season-moment.html
+
+## Max Strus Comments on Taylor Swift's Viral Moment During Pregnancy Rumors
+
+- first seen: 2026-12-11 02:19 UTC | category: relationship | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: Max Strus shares his thoughts on the recent viral moment involving Taylor Swift, which has sparked pregnancy rumors. The situation has garnered significant attention across social media platforms.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-2-word-reaction-120407695.html
+  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/max-strus-reacts-viral-taylor-015917196.html
 
 ## Taylor Swift Honors Carly Simon With Tribute During Health Struggles
 
@@ -292,6 +301,7 @@ Stories: 120
 - summary: Taylor Swift made a surprise appearance while wearing a stylish bejeweled Prada bib dress, as reported by Harper's BAZAAR.
 - sources:
   - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74663341/taylor-swift-surprise-appearance-society-of-composers-and-lyricists-prada-bib-dress-photos/
+  - [unverified] InStyle — https://news.google.com/rss/articles/CBMirgFBVV95cUxQMEc0Z0N4OERTeEFNb1BLcWVnZ2JlRXItc05Vb2FTVzJFSDVMQ3J3QXZxQkRJaHhlcUlUeHpMY1lYLTdxMEx2MUZPa0RIWXlYaXFVR2kzRm9RbFJiVV9hejY0M0NwbzNGbjZvNEg2N2V3Rl9iZVY0ZjFZVWpXc0poZGZKQTB5cWtyNF95Um54WjZRMFp2bTZhRkVkTmhOWlVQelNRU25hNW1FR2l4MGc?oc=5
 
 ## Travis Kelce Shares Insights on Taylor Swift's Comments During Chiefs Games
 
@@ -1006,11 +1016,3 @@ Stories: 120
 - summary: A 7-year-old girl is set to receive a rare bravery award for her actions during a deadly knife attack at a Taylor Swift-themed event, where she shielded her friends from harm.
 - sources:
   - [established] People — https://people.com/girl-7-who-shielded-friends-during-deadly-knife-attack-taylor-swift-themed-event-to-receive-rare-bravery-award-12356775
-
-## Taylor Swift's Boston Exhibit Attracts Thousands Ahead of Upcoming Event
-
-- first seen: 2026-12-08 18:31 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: An exclusive exhibit featuring Taylor Swift in Boston has drawn thousands of attendees months prior to a significant upcoming experience related to the artist. This high turnout reflects strong interest in her work and related events.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-exclusive-boston-exhibit-172634083.html
