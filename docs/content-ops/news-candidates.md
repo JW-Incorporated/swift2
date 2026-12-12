@@ -27,6 +27,22 @@ so far".
 
 Stories: 120
 
+## Taylor Swift's Prada Dress Inspires Holiday Party Outfit Ideas
+
+- first seen: 2026-12-12 02:16 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen wearing a Prada dress that has been highlighted as an ideal choice for holiday parties. The outfit is expected to inspire many fans looking for stylish festive attire.
+- sources:
+  - [unverified] Grazia — https://graziamagazine.com/us/articles/taylor-swift-prada-bib-dress-randy-newman/
+
+## Taylor Swift Seen in Minidress at Brittany Mahomes' Christmas Party
+
+- first seen: 2026-12-12 02:16 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted wearing a form-fitting minidress while attending Brittany Mahomes' Christmas party. The sighting showcases Swift's fashion choice for the festive occasion.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-attends-brittany-mahomes-005845467.html
+
 ## Taylor Swift Spotted at Brittany Mahomes' Christmas Party
 
 - first seen: 2026-12-12 01:16 UTC | category: sighting | importance: 5
@@ -394,17 +410,6 @@ Stories: 120
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-look-dubbed-polarizing-013833804.html
 
-## Max Strus Comments on Taylor Swift's Viral Moment During Pregnancy Rumors
-
-- first seen: 2026-12-11 02:19 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 4
-- summary: Max Strus shares his thoughts on the recent viral moment involving Taylor Swift, which has sparked pregnancy rumors. The situation has garnered significant attention across social media platforms.
-- sources:
-  - [unverified] New York Post — https://nypost.com/2026/12/11/sports/inside-taylor-swifts-night-at-chiefs-game-according-to-max-strus/
-  - [established] USA Today — https://www.usatoday.com/story/sports/nba/clippers/2026/12/11/taylor-swift-max-strus-chiefs-rams-sofi/93195900007/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-2-word-reaction-120407695.html
-  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/max-strus-reacts-viral-taylor-015917196.html
-
 ## Alexis Ohanian Addresses Hate Comments on Reddit Targeting Taylor Swift
 
 - first seen: 2026-12-11 02:19 UTC | category: business | importance: 6
@@ -420,6 +425,17 @@ Stories: 120
 - summary: Taylor Swift is reportedly keeping her wedding dress stored securely until an important moment during the upcoming awards season.
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/lifestyle/celebrities/2026/12/11/taylor-swift-keeps-her-wedding-dress-under-lock-and-key-until-this-crucial-awards-season-moment.html
+
+## Max Strus Comments on Taylor Swift's Viral Moment During Pregnancy Rumors
+
+- first seen: 2026-12-11 02:19 UTC | category: relationship | importance: 5
+- verification_status: corroborated | source_count: 4
+- summary: Max Strus shares his thoughts on the recent viral moment involving Taylor Swift, which has sparked pregnancy rumors. The situation has garnered significant attention across social media platforms.
+- sources:
+  - [unverified] New York Post — https://nypost.com/2026/12/11/sports/inside-taylor-swifts-night-at-chiefs-game-according-to-max-strus/
+  - [established] USA Today — https://www.usatoday.com/story/sports/nba/clippers/2026/12/11/taylor-swift-max-strus-chiefs-rams-sofi/93195900007/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-2-word-reaction-120407695.html
+  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/max-strus-reacts-viral-taylor-015917196.html
 
 ## Taylor Swift Honors Carly Simon With Tribute During Health Struggles
 
@@ -997,19 +1013,3 @@ Stories: 120
 - summary: A Taylor Swift song topped the list of searches by Australians in 2026, according to Billboard. This highlights her continued popularity in the region.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/australian-search-taylor-swift-dolly-parton-2026-1236399975/
-
-## Discussion on Taylor Swift's rumored pregnancy raises concerns
-
-- first seen: 2026-12-09 11:21 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article from SMH.com.au addresses rumors about Taylor Swift potentially being pregnant, urging readers to refrain from speculation. The piece emphasizes the impact of such discussions on personal privacy.
-- sources:
-  - [unverified] SMH.com.au — https://www.smh.com.au/culture/celebrity/think-taylor-swift-is-pregnant-keep-it-to-yourself-20261209-p61kya.html
-
-## James Blunt Named Google's Top Trending Artist of 2026 Over Taylor Swift
-
-- first seen: 2026-12-09 10:21 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: James Blunt has surpassed Taylor Swift to be named Google's top trending artist of 2026, according to Clash Magazine. This recognition highlights the shifting dynamics in the music industry.
-- sources:
-  - [unverified] Clash Magazine — https://www.clashmusic.com/news/james-blunt-beats-taylor-swift-to-crown-googles-top-trending-artist-of-2026/
