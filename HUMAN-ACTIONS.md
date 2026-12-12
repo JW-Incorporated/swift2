@@ -2,7 +2,7 @@
 
 <!-- ha-format: 2 -->
 
-> **25 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **23 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
 
@@ -17,18 +17,6 @@
 1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
 
 **Worked if:** the next brief no longer lists #7505 under stalled.
-
-## #185 🟡 [DECIDE] #7251 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-05 -->
-<!-- marjorie-chase: 96h issue=7251 -->
-<!-- ha verify: issue-closed 7251 -->
-
-**Why:** Marjorie dispatched it on 2026-12-01 (Tree pre-compute re-offers wikimedia-3214601, a duplicate of already-posted taylor-debut-…). Nothing has moved since 2026-12-01. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #7251 under stalled.
 
 ## #183 🟡 [DECIDE] #7225 has had no activity for 4 days (~2 min)
 <!-- ha filed=2026-12-04 -->
@@ -53,18 +41,6 @@
 1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
 
 **Worked if:** the next brief no longer lists #6659 under stalled.
-
-## #181 🟡 [DECIDE] #6699 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-04 -->
-<!-- marjorie-chase: 96h issue=6699 -->
-<!-- ha verify: issue-closed 6699 -->
-
-**Why:** Marjorie dispatched it on 2026-11-08 (Photo viewer: scripted touch-pinch check so Tree can clear the day-0 gate). Nothing has moved since 2026-11-30. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #6699 under stalled.
 
 ## #180 🟡 [DECIDE] #7218 has had no activity for 4 days (~2 min)
 <!-- ha filed=2026-12-04 -->

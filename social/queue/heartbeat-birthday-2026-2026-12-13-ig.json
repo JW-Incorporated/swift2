@@ -1,0 +1,59 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "site-debut-62cda11718",
+  "media": [
+    "/social/library/photos/site-debut-62cda11718.jpg"
+  ],
+  "mediaCredit": "Adam Bielawski, Wikimedia Commons (CC BY-SA 3.0) — Taylor Swift performing in Joliet, IL, February 2008",
+  "mediaSource": "https://upload.wikimedia.org/wikipedia/commons/d/dd/TaylorSwift_080208_photoby_Adam-Bielawski.jpg",
+  "altText": [
+    "On stage in early 2008 — the stopgap-EP year, still touring the debut while Fearless waited in November."
+  ],
+  "photoEra": "debut",
+  "scheduledAt": "2026-12-13T22:00:00Z",
+  "campaign": "heartbeat:on-this-day:birthday-2026:2026-12-13",
+  "body": "it's her birthday and i'm so happy she exists 💛\n\nlook at this girl in Joliet, Illinois, in February 2008, curls everywhere, a guitar with TAYLOR written right down the fretboard, still out there singing the debut songs\n\neverything i love started with her and a guitar like this one\n\nhappy birthday Taylor, thank you for all of it\n\nthe debut era lives on longlivets.com, link in bio\n\n📸 Adam Bielawski, Wikimedia Commons (CC BY-SA 3.0)\n\n#TaylorSwift #HappyBirthdayTaylor #Swifties",
+  "why": "Instagram sibling. Dec 13 birthday beat, the one fixed beat of the fortnight (calendar). No Vault moment is dated December 13 (searched supabase/seed and the vault), so the link falls back to /?era=debut via the bio, as the calendar instructs. No age stated: no moment record gives the year. The only facts are the photo's own: Joliet, IL, February 2008 (library credit, Adam Bielawski, Wikimedia Commons) and her name inlaid on the guitar fretboard, visible in the image (viewed via fetch-photo). Birthday beat, so no share hook forced. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 5,
+      "specific": 4,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 23,
+    "rationale": "Plain birthday love first, the way the calendar asks, then one real detail from the photo itself: Joliet 2008, her name on the fretboard. Credited debut-era photo of Taylor carries it, and it survives the Facebook cross-post as-is.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-12T11:05:12.538Z",
+      "bodyHash": "sha256:8386b796bd9c43f96461046af25bfdda1e3d8ca70a8b4c57720534763e7811f7",
+      "sig": "086b1a644252872f340c98a884be4a2b499bc5e97c5b895c406756f3da35448f"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-12T11:06:09.531Z",
+    "pr": 7631,
+    "message": "social-tree-approve run 48966659493",
+    "contentHash": "sha256:fc465df71b156381145eb0ddd757a8909fe5b749a7fba340eb45b132785aed65",
+    "mediaDigest": "sha256:0e8bf20db6204edd4f4f9f7c629341f4fb6dcad969dfbee461b75b2d39e8d4d1",
+    "sig": "hmac-sha256:c1d5845d3a805d1238f1c0d845e4a10bfca4140d7ad34da50ef71aa7b945ac94"
+  }
+}
