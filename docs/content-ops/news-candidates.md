@@ -27,6 +27,23 @@ so far".
 
 Stories: 120
 
+## Taylor Swift's Evolving Boot Style: From Western to Urban Glamour
+
+- first seen: 2026-12-12 11:11 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article explores the evolution of Taylor Swift's boot style, highlighting changes from western influences to urban glamour. It analyzes her fashion choices over time and their impact on her overall aesthetic.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-boot-style-evolved-110000216.html
+
+## Taylor Swift's Iconic Boot Moments Over the Years
+
+- first seen: 2026-12-12 11:11 UTC | category: fashion | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: A collection of 13 memorable photos showcasing Taylor Swift's stylish boot choices throughout the years. This article highlights her fashion evolution and the significance of boots in her wardrobe.
+- sources:
+  - [established] WWD — https://wwd.com/footwear-news/shoe-trends/gallery/13-taylor-swift-boot-moments-through-the-years-cowboy-boots-christian-louboutins-photos-1239485456/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/13-taylor-swift-boot-moments-103002361.html
+
 ## Fans Speculate on Possible Pregnancy Announcement by Taylor Swift
 
 - first seen: 2026-12-12 10:11 UTC | category: relationship | importance: 5
@@ -998,19 +1015,3 @@ Stories: 120
 - summary: The article discusses Taylor Swift's various public sightings throughout the year, highlighting her presence at events and other notable moments.
 - sources:
   - [established] The Cut — https://www.thecut.com/article/taylor-swift-was-everywhere-2026.html
-
-## Taylor Swift Makes Surprise Academy Appearance in Black Dress
-
-- first seen: 2026-12-09 13:21 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift surprised fans with an appearance at an academy event, donning a stylish black dress. Her outfit has sparked significant interest and discussion online.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-surprise-academy-appearance-115143383.html
-
-## Taylor Swift Attends Academy Museum Luncheon with CHANEL
-
-- first seen: 2026-12-09 13:21 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: At the 2026 Academy Museum Luncheon, Taylor Swift joined CHANEL to celebrate the next generation of women in film. The event highlights contributions of female filmmakers and artists.
-- sources:
-  - [unverified] Haute Living — https://hauteliving.com/2026/12/academy-womens-luncheon-chanel-2026-taylor-swift-gold-fellowship/805714/
