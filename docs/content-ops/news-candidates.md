@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Max Strus discusses his unexpected position at Travis Kelce's suite with Taylor Swift
+
+- first seen: 2026-12-12 06:27 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Max Strus shares the story behind his unintentional placement behind Taylor Swift at Travis Kelce's suite during an event, revealing the circumstances that led to his unexpected proximity to the pop star.
+- sources:
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nba/articles/max-strus-explains-accidentally-became-045458767.html
+
 ## Taylor Swift Stuns in Minidress at Chiefs' WAGS Christmas Party
 
 - first seen: 2026-12-12 04:21 UTC | category: fashion | importance: 5
@@ -1006,11 +1014,3 @@ Stories: 120
 - summary: An article explores how the themes in Taylor Swift's music can offer insights into avoiding cancer misinformation. It highlights the potential for her work to inform listeners on critical thinking and awareness in health-related matters.
 - sources:
   - [unverified] The Conversation — https://theconversation.com/what-listening-to-taylor-swifts-music-can-teach-us-about-how-to-avoid-cancer-misinformation-298110
-
-## New Quiz Invites Fans to Participate in Celebrity Headlines
-
-- first seen: 2026-12-09 12:21 UTC | category: business | importance: 4
-- verification_status: single_source | source_count: 1
-- summary: A new quiz challenges fans to fill in the blanks about celebrity headlines, including comments on wedding photos. The quiz aims to engage fans with current events in the entertainment industry.
-- sources:
-  - [established] BBC News — Taylor Swift topic — https://www.bbc.co.uk/bitesize/articles/zrbx7v4?at_medium=RSS&at_campaign=rss
