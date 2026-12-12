@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 111
+Stories: 108
 
 ## Discussion Highlights Jay-Z's Power Compared to Taylor Swift
 
@@ -922,27 +922,3 @@ Stories: 111
 - summary: The article outlines Taylor Swift's likely attendance schedule for the Kansas City Chiefs games for the remainder of the season, offering insights into her anticipated appearances.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74653625/taylor-swift-chiefs-games-schedule/
-
-## Taylor Swift Featured in Forbes
-
-- first seen: 2026-12-09 22:51 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is featured in a Forbes article, highlighting her impact in the music and entertainment industries.
-- sources:
-  - [established] Forbes — https://www.forbes.com/profile/taylor-swift/
-
-## Taylor Swift Not Considering Parenthood, Reveals Her True Dream
-
-- first seen: 2026-12-09 22:51 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent report, Taylor Swift stated that she is not currently contemplating having a baby. Additionally, she has revealed what she considers to be her true dream.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/lifestyle/celebrities/2026/12/09/taylor-swift-is-not-thinking-about-having-baby-and-her-true-dream-gets-revealed.html
-
-## Randy Newman Releases New Song Inspired by Taylor Swift
-
-- first seen: 2026-12-09 22:51 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Randy Newman has serenaded Taylor Swift with a new song that draws inspiration from her. The song highlights Newman's admiration for Swift and showcases his unique style.
-- sources:
-  - [established] Variety — https://variety.com/2026/music/news/randy-newman-taylor-swift-new-song-comeback-concert-largo-1236970641/
