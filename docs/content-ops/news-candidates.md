@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 110
+Stories: 111
+
+## Taylor Swift Faces Pregnancy Rumors Amid Past Warnings
+
+- first seen: 2026-12-12 20:07 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift is at the center of pregnancy rumors, which have intensified recently. This situation comes to light alongside her previous caution against invasive speculation regarding her personal life.
+- sources:
+  - [established] Fox News — https://www.foxnews.com/entertainment/taylor-swift-pregnancy-rumors-heat-past-warning-against-invasive-speculation-resurfaces
+
+## Taylor Swift Surprised with Gift at Chiefs Christmas Party
+
+- first seen: 2026-12-12 20:07 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift attended a Chiefs Christmas party where she received an unexpected present, bringing joy to the event.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-lights-she-receives-180036182.html
 
 ## Taylor Swift's Birthday Celebration Scheduled at Rock & Roll Hall of Fame
 
@@ -111,10 +127,11 @@ Stories: 110
 ## Max Strus discusses his unexpected position at Travis Kelce's suite with Taylor Swift
 
 - first seen: 2026-12-12 06:27 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Max Strus shares the story behind his unintentional placement behind Taylor Swift at Travis Kelce's suite during an event, revealing the circumstances that led to his unexpected proximity to the pop star.
 - sources:
   - [unverified] New York Daily News — https://www.nydailynews.com/2026/12/12/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/
+  - [unverified] New York Post — https://nypost.com/2026/12/12/sports/travis-kelces-cryptic-response-to-video-discussing-taylor-swifts-pregnancy-rumors/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nba/articles/max-strus-explains-accidentally-became-045458767.html
 
 ## Taylor Swift Stuns in Minidress at Chiefs' WAGS Christmas Party
@@ -927,11 +944,3 @@ Stories: 110
 - summary: In celebration of Taylor Swift's birthday weekend, the Rock and Roll Hall of Fame is hosting a scavenger hunt. This event invites fans to engage with activities dedicated to the singer.
 - sources:
   - [unverified] FOX 8 News — https://fox8.com/news/rock-hall-hosts-taylor-swift-scavenger-hunt-in-honor-of-singers-birthday-weekend/
-
-## Former Chiefs Player's Wife Commends Taylor Swift's Kindness
-
-- first seen: 2026-12-09 19:51 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The wife of a former Chiefs player expressed her admiration for Taylor Swift, highlighting the singer's warmth in a recent feature by the Kansas City Star.
-- sources:
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318454966.html
