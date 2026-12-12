@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 115
+Stories: 117
+
+## Taylor Swift Wears Little Black Dress at Holiday Party
+
+- first seen: 2026-12-12 17:11 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift showcased her love for little black dresses at Brittany Mahomes’s holiday party, continuing her stylish trend. The appearance highlights Swift's fashion choices during festive events.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-continues-her-streak-154530852.html
+
+## Taylor Swift's Birthday Celebration Scheduled at Rock & Roll Hall of Fame
+
+- first seen: 2026-12-12 17:11 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A birthday celebration for Taylor Swift is taking place this weekend at the Rock & Roll Hall of Fame in Cleveland. Fans can look forward to an exciting event honoring the artist.
+- sources:
+  - [unverified] WKYC — https://www.wkyc.com/article/entertainment/music/rock-hall/taylor-swift-cleveland-rock-and-roll-hall-of-fame-birthday-celebration/95-9ff0db2e-63b9-4846-8430-0f1fb0c4040d
+
+## Taylor Swift Could Win First Golden Globe After Five Nominations
+
+- first seen: 2026-12-12 17:11 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is nominated for her first Golden Globe after five previous nods. This potential award signifies her recognition in the film and television music sphere.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-could-finally-win-154643137.html
+
+## Taylor Swift Attends Chiefs WAGs Party in McQueen Dress
+
+- first seen: 2026-12-12 17:11 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted at the Chiefs WAGs party wearing a $4,400 dress by Alexander McQueen. The event showcases her fashion choices and presence in the NFL community.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-wears-4-400-151929192.html
 
 ## Taylor Swift Discussed in Context of Narcissistic Abuse
 
@@ -958,19 +990,3 @@ Stories: 115
 - summary: In a recent interview, Travis Kelce shared insights about what situations provoke strong reactions from Taylor Swift, including her use of profanity. The comments provide a glimpse into their dynamic.
 - sources:
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/travis-kelce-reveals-gets-taylor-154300869.html
-
-## Travis Kelce Reveals Surprises of Dating Taylor Swift
-
-- first seen: 2026-12-09 16:21 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce discusses his experiences and surprises while dating Taylor Swift in a recent interview. He shares insights into their relationship dynamics.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/travis-kelce-spills-surprised-him-150444961.html
-
-## Taylor Swift Makes Unannounced Appearance at Academy Women’s Luncheon
-
-- first seen: 2026-12-09 16:21 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift surprised attendees of the Academy Women’s Luncheon with an unexpected visit, delighting guests at the event. Photos from the occasion highlight her appearance among the attendees.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-unexpected-academy-womens-luncheon-photos-1236400075/
