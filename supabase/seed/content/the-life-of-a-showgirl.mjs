@@ -19946,6 +19946,74 @@ export default {
         ],
       },
     },
+    {
+      // Content Shift, Vault Run 2026-12-12 (intake #7613). Built on Late
+      // Night's own uploads (oEmbed-verified). Billboard (the ticket's
+      // source) is gated from this runner, so it is not cited. No track is named anywhere readable, so none is named here.
+      slug: 'showgirl-colin-farrell-slightest-touch-song-license',
+      year: 2026,
+      month: 12,
+      day: 11,
+      category: 'business',
+      title: 'Colin Farrell thanks Taylor for licensing a song to his documentary',
+      snippet:
+        'On Late Night with Seth Meyers, the "Patient Zero" co-star said Taylor let him use her music in "The Slightest Touch," his documentary with longtime friend Emma Fogarty.',
+      sourceUrl: 'https://www.youtube.com/watch?v=4l6gE1UOXbo',
+      thumbnailUrl: null,
+      // oEmbed verified 2026-12-12: HTTP 200, author_name "Late Night with
+      // Seth Meyers", title as below; published 2026-12-11.
+      video: {
+        youtubeId: '4l6gE1UOXbo',
+        title: 'Colin Farrell on Taylor Swift letting him use her music in "The Slightest Touch"',
+      },
+      moment: {
+        context:
+          'Colin Farrell stopped by Late Night with Seth Meyers to promote "The Slightest Touch," a documentary about his friendship with Emma Fogarty, and thanked Taylor for letting the film use her music. The show posted the segment on Dec. 11 under the title "Colin Farrell on Taylor Swift letting him use her music in \'The Slightest Touch.\'" The song itself wasn\'t named.\n\nThe two had worked together only months earlier. Farrell played the abusive husband of Dakota Johnson\'s character in the "Patient Zero" video, which premiered at the VMAs in September. In a second clip from the same appearance, he said Fogarty was upset with him for keeping that cameo a secret from her. The film premiered at the Dublin International Film Festival on Feb. 28, 2026.',
+        sources: [
+          {
+            outlet: 'Late Night with Seth Meyers (YouTube)',
+            url: 'https://www.youtube.com/watch?v=4l6gE1UOXbo',
+            source_title: 'Colin Farrell on Taylor Swift letting him use her music in "The Slightest Touch"',
+            publisher: 'NBC (Late Night with Seth Meyers official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-12-12',
+            reliability_score: 5,
+            notes:
+              'oEmbed-verified on the allowlisted Late Night channel, published Dec. 11, 2026. Primary for Farrell crediting Taylor with letting the documentary use her music. Copy stays at the title\'s level: no track is named.',
+          },
+          {
+            outlet: 'Late Night with Seth Meyers (YouTube)',
+            url: 'https://www.youtube.com/watch?v=nLwEsc1EzFw',
+            source_title: "Colin Farrell's Friend Emma Was Upset That He Kept His Taylor Swift Music Video Cameo a Secret",
+            publisher: 'NBC (Late Night with Seth Meyers official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-12-12',
+            reliability_score: 5,
+            notes: 'oEmbed-verified companion clip from the same appearance; primary for Fogarty being upset he kept the music-video cameo secret.',
+          },
+          {
+            outlet: 'TheWrap',
+            url: 'https://www.thewrap.com/creative-content/music/taylor-swift-patient-zero-music-video-premiere-vmas/',
+            source_title: "Taylor Swift and Dakota Johnson Share Colin Farrell in 'Patient Zero' Music Video",
+            publisher: 'TheWrap',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-12',
+            reliability_score: 4,
+            notes: 'Published Sept. 27, 2026; read directly. Primary for Farrell playing the abusive husband of Dakota Johnson\'s character, and the VMAs premiere.',
+          },
+          {
+            outlet: 'Hot Press',
+            url: 'https://www.hotpress.com/film-tv/slightest-touch-premiere-at-lighthouse-cinema-diff-23132091',
+            source_title: 'Slightest Touch Premiere at Lighthouse Cinema (Photos)',
+            publisher: 'Hot Press',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-12',
+            reliability_score: 3,
+            notes: 'Published March 2, 2026; read directly. Primary for the Feb. 28, 2026 Dublin International Film Festival premiere and for Farrell and Fogarty as the film\'s principals.',
+          },
+        ],
+      },
+    },
     // NOTE (2026-09-06, t_187359e9 — founder escalation): a
     // 'florida-orchestra-taylor-swift-symphony-era-mahaffey' moment dated
     // 2026-09-12 was authored here on 2026-09-06 (PR #3910/#3906) — SIX DAYS
