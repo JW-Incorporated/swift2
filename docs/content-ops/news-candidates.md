@@ -25,15 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 117
-
-## Taylor Swift Wears Little Black Dress at Holiday Party
-
-- first seen: 2026-12-12 17:11 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift showcased her love for little black dresses at Brittany Mahomes’s holiday party, continuing her stylish trend. The appearance highlights Swift's fashion choices during festive events.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-continues-her-streak-154530852.html
+Stories: 115
 
 ## Taylor Swift's Birthday Celebration Scheduled at Rock & Roll Hall of Fame
 
@@ -50,6 +42,14 @@ Stories: 117
 - summary: Taylor Swift is nominated for her first Golden Globe after five previous nods. This potential award signifies her recognition in the film and television music sphere.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-could-finally-win-154643137.html
+
+## Taylor Swift Wears Little Black Dress at Holiday Party
+
+- first seen: 2026-12-12 17:11 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift showcased her love for little black dresses at Brittany Mahomes’s holiday party, continuing her stylish trend. The appearance highlights Swift's fashion choices during festive events.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-continues-her-streak-154530852.html
 
 ## Taylor Swift Attends Chiefs WAGs Party in McQueen Dress
 
@@ -111,9 +111,10 @@ Stories: 117
 ## Max Strus discusses his unexpected position at Travis Kelce's suite with Taylor Swift
 
 - first seen: 2026-12-12 06:27 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Max Strus shares the story behind his unintentional placement behind Taylor Swift at Travis Kelce's suite during an event, revealing the circumstances that led to his unexpected proximity to the pop star.
 - sources:
+  - [unverified] New York Daily News — https://www.nydailynews.com/2026/12/12/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nba/articles/max-strus-explains-accidentally-became-045458767.html
 
 ## Taylor Swift Stuns in Minidress at Chiefs' WAGS Christmas Party
@@ -974,19 +975,3 @@ Stories: 117
 - summary: Taylor Swift has reportedly made two behind-the-scenes changes as speculation regarding her pregnancy increases. Details about the changes have not been disclosed in the report.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-reportedly-makes-2-164411377.html
-
-## Taylor Swift Considers New Career Move Following Oscar Campaign
-
-- first seen: 2026-12-09 17:21 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: According to a report, Taylor Swift is contemplating a significant career decision after her extensive campaign for an Oscar. Details of this potential move have not been disclosed.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-eyes-risky-career-042527844.html
-
-## Travis Kelce Discusses What Triggers Taylor Swift's Strong Reactions
-
-- first seen: 2026-12-09 17:21 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In a recent interview, Travis Kelce shared insights about what situations provoke strong reactions from Taylor Swift, including her use of profanity. The comments provide a glimpse into their dynamic.
-- sources:
-  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/travis-kelce-reveals-gets-taylor-154300869.html
