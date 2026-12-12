@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Spotted at Brittany Mahomes' Christmas Party
+
+- first seen: 2026-12-12 01:16 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift was seen attending Brittany Mahomes' WAG Christmas party, which has sparked rumors about her possible pregnancy. The appearance at the event has caught the attention of fans and media alike.
+- sources:
+  - [unverified] TMZ — https://news.google.com/rss/articles/CBMihgFBVV95cUxNbXVpRGxCdV9UN3ZQV0VBZUE2WGRxNlRFSVpGZXFkTGoyYVU0WFloMFFBTkhvN1RJekMyOEs4OHNGdkxzT3g0RVQ0SjhpMFozR0hfT2NLQm03dHVreVBIaHpqOUVsR1NEQTFCTUZsWlF3TGN2NXVGRTNRQ1U1MjhaMXQtbm1pQQ?oc=5
+
 ## Taylor Swift and Selena Gomez Sport Sleek Neckline Dresses for Winter
 
 - first seen: 2026-12-11 23:16 UTC | category: fashion | importance: 5
@@ -199,10 +207,11 @@ Stories: 120
 ## Taylor Swift Sends Flowers to Don McLean After ‘All Too Well’
 
 - first seen: 2026-12-11 17:26 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift showed her appreciation for Don McLean by sending him flowers following the release of her song ‘All Too Well’. This gesture highlights her connection to fellow artists.
 - sources:
   - [established] The Kansas City Star — https://www.kansascity.com/news/local/article318499954.html
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-gets-festive-mcqueen-180149691.html
 
 ## Tom Hanks Mocks Ryan Fitzpatrick at Swift-Kelce Wedding
 
@@ -1004,13 +1013,3 @@ Stories: 120
 - summary: James Blunt has surpassed Taylor Swift to be named Google's top trending artist of 2026, according to Clash Magazine. This recognition highlights the shifting dynamics in the music industry.
 - sources:
   - [unverified] Clash Magazine — https://www.clashmusic.com/news/james-blunt-beats-taylor-swift-to-crown-googles-top-trending-artist-of-2026/
-
-## Jesse Eisenberg Comments on Taylor Swift at Golden Globes
-
-- first seen: 2026-12-09 07:30 UTC | category: business | importance: 5
-- verification_status: corroborated | source_count: 3
-- summary: Actor Jesse Eisenberg discusses Taylor Swift's experience at the Golden Globes, suggesting she may have concerns about the event. His remarks highlight a moment of interaction between them.
-- sources:
-  - [established] The Hollywood Reporter — Taylor Swift tag — https://www.hollywoodreporter.com/music/music-news/jesse-eisenberg-jokes-taylor-swift-worried-showdown-golden-globes-1236773259/
-  - [established] Variety — https://variety.com/2026/tv/news/jesse-eisenberg-taylor-swift-golden-globes-best-original-song-1236969752/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/1-taylor-swift-golden-globes-132134861.html
