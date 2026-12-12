@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Fans Speculate on Possible Pregnancy Announcement by Taylor Swift
+
+- first seen: 2026-12-12 10:11 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Reports indicate that Taylor Swift fans are speculating about a potential pregnancy announcement. This comes amidst ongoing interest in Swift's personal life and relationships.
+- sources:
+  - [unverified] Reuters Connect — https://www.reutersconnect.com/item/news-of-the-week-taylor-swift-fans-convinced-pregnancy-announcement-on-the-way/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX09XU0hCQzEyMTYyMjQ
+
 ## Max Strus discusses his unexpected position at Travis Kelce's suite with Taylor Swift
 
 - first seen: 2026-12-12 06:27 UTC | category: sighting | importance: 5
@@ -1006,11 +1014,3 @@ Stories: 120
 - summary: At the 2026 Academy Museum Luncheon, Taylor Swift joined CHANEL to celebrate the next generation of women in film. The event highlights contributions of female filmmakers and artists.
 - sources:
   - [unverified] Haute Living — https://hauteliving.com/2026/12/academy-womens-luncheon-chanel-2026-taylor-swift-gold-fellowship/805714/
-
-## Lessons from Taylor Swift's Music in Battling Cancer Misinformation
-
-- first seen: 2026-12-09 13:21 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article explores how the themes in Taylor Swift's music can offer insights into avoiding cancer misinformation. It highlights the potential for her work to inform listeners on critical thinking and awareness in health-related matters.
-- sources:
-  - [unverified] The Conversation — https://theconversation.com/what-listening-to-taylor-swifts-music-can-teach-us-about-how-to-avoid-cancer-misinformation-298110
