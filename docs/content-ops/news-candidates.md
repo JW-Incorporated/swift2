@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 115
+Stories: 110
 
 ## Taylor Swift's Birthday Celebration Scheduled at Rock & Roll Hall of Fame
 
@@ -935,43 +935,3 @@ Stories: 115
 - summary: The wife of a former Chiefs player expressed her admiration for Taylor Swift, highlighting the singer's warmth in a recent feature by the Kansas City Star.
 - sources:
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318454966.html
-
-## Travis Kelce Reflects on Early Relationship With Taylor Swift
-
-- first seen: 2026-12-09 18:52 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce discusses the initial phase of his relationship with Taylor Swift, sharing memories from their time together.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reminisces-talking-stage-172847827.html
-
-## Discussion on Taylor Swift Pregnancy Rumors
-
-- first seen: 2026-12-09 18:52 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: An opinion piece explores the complexities surrounding the rumors about Taylor Swift's potential pregnancy, highlighting concerns related to public speculation. The article addresses the implications of such rumors on her personal life and public perception.
-- sources:
-  - [unverified] MS NOW — https://www.ms.now/opinion/taylor-swift-pregnant-rumors-harmful-triggering
-
-## Taylor Swift's Black Dress Sparks Pregnancy Speculation Among Fans
-
-- first seen: 2026-12-09 18:21 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted wearing a black dress that has led fans to speculate about possible pregnancy rumors related to her first baby. This sighting has reignited discussions among her followers.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-black-dress-reignites-164855835.html
-
-## Travis Kelce Discusses Taylor Swift's Passionate Reactions at Chiefs Games
-
-- first seen: 2026-12-09 18:21 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Travis Kelce shared that Taylor Swift expresses her opinions during Chiefs games, notably yelling at referees. He quoted her saying, 'That wasn’t a f–king hold!' which highlights her enthusiasm and engagement.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/travis-kelce-taylor-swift-yells-refs-chiefs-games-1236400151/
-
-## Taylor Swift Makes Changes Amid Pregnancy Speculation
-
-- first seen: 2026-12-09 18:21 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has reportedly made two behind-the-scenes changes as speculation regarding her pregnancy increases. Details about the changes have not been disclosed in the report.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-reportedly-makes-2-164411377.html
