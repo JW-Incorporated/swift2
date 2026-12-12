@@ -27,14 +27,6 @@ so far".
 
 Stories: 120
 
-## Taylor Swift's Evolving Boot Style: From Western to Urban Glamour
-
-- first seen: 2026-12-12 11:11 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article explores the evolution of Taylor Swift's boot style, highlighting changes from western influences to urban glamour. It analyzes her fashion choices over time and their impact on her overall aesthetic.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-boot-style-evolved-110000216.html
-
 ## Taylor Swift's Iconic Boot Moments Over the Years
 
 - first seen: 2026-12-12 11:11 UTC | category: fashion | importance: 5
@@ -43,6 +35,14 @@ Stories: 120
 - sources:
   - [established] WWD — https://wwd.com/footwear-news/shoe-trends/gallery/13-taylor-swift-boot-moments-through-the-years-cowboy-boots-christian-louboutins-photos-1239485456/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/13-taylor-swift-boot-moments-103002361.html
+
+## Taylor Swift's Evolving Boot Style: From Western to Urban Glamour
+
+- first seen: 2026-12-12 11:11 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: An article explores the evolution of Taylor Swift's boot style, highlighting changes from western influences to urban glamour. It analyzes her fashion choices over time and their impact on her overall aesthetic.
+- sources:
+  - [established] WWD — https://wwd.com/footwear-news/shoe-trends/taylor-swift-boot-style-cowboy-country-christian-louboutin-1239491705/
 
 ## Fans Speculate on Possible Pregnancy Announcement by Taylor Swift
 
