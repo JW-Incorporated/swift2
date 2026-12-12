@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 112
+Stories: 111
 
 ## Discussion Highlights Jay-Z's Power Compared to Taylor Swift
 
@@ -135,12 +135,13 @@ Stories: 112
 ## Max Strus discusses his unexpected position at Travis Kelce's suite with Taylor Swift
 
 - first seen: 2026-12-12 06:27 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: Max Strus shares the story behind his unintentional placement behind Taylor Swift at Travis Kelce's suite during an event, revealing the circumstances that led to his unexpected proximity to the pop star.
 - sources:
   - [established] CNN — https://www.cnn.com/2026/12/12/entertainment/travis-kelce-taylor-swift-pregnancy-rumors
   - [unverified] New York Daily News — https://www.nydailynews.com/2026/12/12/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/
   - [unverified] New York Post — https://nypost.com/2026/12/12/sports/travis-kelces-cryptic-response-to-video-discussing-taylor-swifts-pregnancy-rumors/
+  - [unverified] PinkNews — https://www.thepinknews.com/2026/12/12/taylor-swift-pregnancy-2026/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nba/articles/max-strus-explains-accidentally-became-045458767.html
 
 ## Taylor Swift Stuns in Minidress at Chiefs' WAGS Christmas Party
@@ -945,11 +946,3 @@ Stories: 112
 - summary: Randy Newman has serenaded Taylor Swift with a new song that draws inspiration from her. The song highlights Newman's admiration for Swift and showcases his unique style.
 - sources:
   - [established] Variety — https://variety.com/2026/music/news/randy-newman-taylor-swift-new-song-comeback-concert-largo-1236970641/
-
-## Rock Hall Organizes Taylor Swift Scavenger Hunt for Birthday Weekend
-
-- first seen: 2026-12-09 21:51 UTC | category: tour | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: In celebration of Taylor Swift's birthday weekend, the Rock and Roll Hall of Fame is hosting a scavenger hunt. This event invites fans to engage with activities dedicated to the singer.
-- sources:
-  - [unverified] FOX 8 News — https://fox8.com/news/rock-hall-hosts-taylor-swift-scavenger-hunt-in-honor-of-singers-birthday-weekend/
