@@ -1,0 +1,59 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "site-debut-62cda11718",
+  "media": [
+    "/social/library/photos/site-debut-62cda11718.jpg"
+  ],
+  "mediaCredit": "Adam Bielawski, Wikimedia Commons (CC BY-SA 3.0) — Taylor Swift performing in Joliet, IL, February 2008",
+  "mediaSource": "https://upload.wikimedia.org/wikipedia/commons/d/dd/TaylorSwift_080208_photoby_Adam-Bielawski.jpg",
+  "altText": [
+    "On stage in early 2008 — the stopgap-EP year, still touring the debut while Fearless waited in November."
+  ],
+  "photoEra": "debut",
+  "scheduledAt": "2026-12-13T22:00:00Z",
+  "campaign": "heartbeat:on-this-day:birthday-2026:2026-12-13",
+  "body": "happy birthday Taylor!! i'm just so glad you were born 🎂\n\nhere she is in Joliet, Illinois, February 2008, still touring the debut with her own name inlaid down the fretboard. i love her so much\n\nhttps://www.longlivets.com/?era=debut&utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Dec 13 birthday beat, the one fixed beat of the fortnight (calendar). No Vault moment is dated December 13 (searched supabase/seed and the vault), so the link falls back to /?era=debut as the calendar instructs. No age stated: no moment record gives the year. The only facts are the photo's own: Joliet, IL, February 2008 (library credit, Adam Bielawski, Wikimedia Commons) and her name inlaid on the guitar fretboard, visible in the image (viewed via fetch-photo). Birthday beat, so no share hook forced. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Executes the fixed birthday beat as written: plain first-person gladness first, then one concrete detail you can see in the photo, Joliet 2008 with her name down the fretboard. The image is the post; the link goes to the debut era.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-12T11:05:19.944Z",
+      "bodyHash": "sha256:ba9ab70ee7d9f8a1b538189eeaa485b1f64ea5310e33bbf9ba9c1d81f6536ac7",
+      "sig": "285ce704ba2bd017ddc4034a39d2ad3bbcfaea5471c686dcbaaf95cc97abd1cd"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-12T11:06:09.531Z",
+    "pr": 7631,
+    "message": "social-tree-approve run 48966659493",
+    "contentHash": "sha256:2652c82805ecd18068d99ee6ecf28986522ff092745f0c23f632c01b80473f83",
+    "mediaDigest": "sha256:0e8bf20db6204edd4f4f9f7c629341f4fb6dcad969dfbee461b75b2d39e8d4d1",
+    "sig": "hmac-sha256:1223ead7e270d1a895947c8da859a4ad7a7ff7a14f569e276c27f536ca233394"
+  }
+}

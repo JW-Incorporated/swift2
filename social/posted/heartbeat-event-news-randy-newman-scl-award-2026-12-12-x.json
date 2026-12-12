@@ -1,0 +1,62 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "extraSlot": "news",
+  "mediaKind": "photo",
+  "photoId": "wikimedia-68630329",
+  "media": [
+    "/social/library/photos/wikimedia-68630329.jpg"
+  ],
+  "mediaCredit": "makaiyla willis (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_NOW_Super_Saturday_Night_IMG_0956_edited_(32776582660)_(cropped).jpg",
+  "altText": [
+    "Close-up of Taylor Swift on stage with one hand on her hip, looking up and to the side, with dark red lipstick and a black sequined top under blue stage light at the DIRECTV NOW Super Saturday Night concert, February 2017."
+  ],
+  "scheduledAt": "2026-12-12T17:00:00Z",
+  "campaign": "heartbeat:event-news:randy-newman-scl-award-2026-12-12",
+  "body": "Taylor got up at a composers' dinner to present Randy Newman with his lifetime achievement award and i'm so soft about it 🥹 \"every new generation born creates new Randy Newman fans, like me.\" the Toy Story duo strikes again!! https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=news",
+  "why": "Event: Taylor introduced/presented Randy Newman with the Society of Composers & Lyricists lifetime achievement award at the SCL 37th Annual Holiday Dinner, Skirball Cultural Center, LA, Wed Dec 9 2026 (intake #7635). Sources: Variety (variety.com/2026/music/news/taylor-swift-speech-randy-newman-society-composers-lyricists-1236971546), Stereogum (stereogum.com/2534481), Rolling Stone. Quote \"every new generation born creates new Randy Newman fans, like me.\" per Stereogum/Rolling Stone. Toy Story 5 premiere duet of You've Got A Friend In Me (June 2026) per Stereogum. Photo is eventPhoto (2017 concert), credited on IG. No forced share hook. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Warm first-person reaction to a confirmed, dated moment, carried by her real quote about Newman. The photo is a real credited shot of Taylor, but from 2017 rather than the dinner, so it supports the post without being the point.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-12T15:57:07.095Z",
+      "bodyHash": "sha256:9c0001a21796257cf155135ab44fb530e8deedc43c1fc0a9d91c5be5800569a7",
+      "sig": "66e4caca161a003fdf31b3d593c5d9ce328a541e8986b8e21a7d8d7c7db184de"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-12T15:57:53.099Z",
+    "pr": 7641,
+    "message": "social-tree-approve run 48994511526",
+    "contentHash": "sha256:0a59d183ce8154e2afea11943062eb30a9bd14a43864502db2410c8b06b359ee",
+    "mediaDigest": "sha256:324f6560978fb42db03f48d9a212c469c1a0be30f0541c1bd9192f7a3df50187",
+    "sig": "hmac-sha256:463e326707be3cc1d7d0202e59223ac4eb3089a00a2579f206867e7073995ddd"
+  },
+  "postedAt": "2026-12-12T17:16:40.262Z",
+  "platformPostId": "2131800467776909438",
+  "url": "https://x.com/longlivetscom/status/2131800467776909438"
+}
