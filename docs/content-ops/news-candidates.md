@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Stuns in Minidress at Chiefs' WAGS Christmas Party
+
+- first seen: 2026-12-12 04:21 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen wearing a form-fitting minidress at the Chiefs' WAGS Christmas party. The appearance highlights her fashionable style during public events.
+- sources:
+  - [unverified] HELLO! — https://www.hellomagazine.com/fashion/940511/taylor-swift-rocks-form-fitting-minidress-for-chiefs-wags-christmas-party/
+
 ## Taylor Swift's Prada Dress Inspires Holiday Party Outfit Ideas
 
 - first seen: 2026-12-12 02:16 UTC | category: fashion | importance: 5
@@ -1005,11 +1013,3 @@ Stories: 120
 - summary: A new quiz challenges fans to fill in the blanks about celebrity headlines, including comments on wedding photos. The quiz aims to engage fans with current events in the entertainment industry.
 - sources:
   - [established] BBC News — Taylor Swift topic — https://www.bbc.co.uk/bitesize/articles/zrbx7v4?at_medium=RSS&at_campaign=rss
-
-## Taylor Swift Song Most Searched in Australia for 2026
-
-- first seen: 2026-12-09 11:21 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 0
-- summary: A Taylor Swift song topped the list of searches by Australians in 2026, according to Billboard. This highlights her continued popularity in the region.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/australian-search-taylor-swift-dolly-parton-2026-1236399975/
