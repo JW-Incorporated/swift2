@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Taylor Swift Brings Humor to 2027 Grammy Nominations
+
+- first seen: 2026-12-12 13:11 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is noted for injecting humor into the announcement of the 2027 Grammy nominations. Her lighthearted approach has garnered attention and highlighted her personality within the awards scene.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/slideshows/taylor-swift-brings-humor-2027-114200317.html
+
 ## Taylor Swift's Iconic Boot Moments Over the Years
 
 - first seen: 2026-12-12 11:11 UTC | category: fashion | importance: 5
@@ -1007,11 +1015,3 @@ Stories: 120
 - sources:
   - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-ripping-refs-like-nfl-fan-travis-kelce-says
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-best-201543324.html
-
-## Taylor Swift's Notable Appearances in 2023
-
-- first seen: 2026-12-09 13:21 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The article discusses Taylor Swift's various public sightings throughout the year, highlighting her presence at events and other notable moments.
-- sources:
-  - [established] The Cut — https://www.thecut.com/article/taylor-swift-was-everywhere-2026.html
