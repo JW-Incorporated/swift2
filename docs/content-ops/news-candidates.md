@@ -183,10 +183,11 @@ Stories: 120
 ## Fans Anticipate Surprise Announcement on Taylor Swift's Birthday
 
 - first seen: 2026-12-11 19:21 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift fans are speculating about a potential surprise announcement coinciding with her birthday, as discussed in a Billboard article.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-fans-birthday-surprise-announcement-theories-1236403800/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-fans-believe-big-214718539.html
 
 ## Speculation on Taylor Swift's Potential Pregnancy
 
