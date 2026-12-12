@@ -27,6 +27,14 @@ so far".
 
 Stories: 120
 
+## Travis Kelce's Brief Remark Sparks Interest Among Taylor Swift Fans
+
+- first seen: 2026-12-12 15:11 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce made a two-word comment that has caught the attention of Taylor Swift fans. This has led to discussions and speculations within the fan community.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/travis-kelces-instagram-comment-fuels-taylor-swift-pregnancy-speculation
+
 ## Taylor Swift Brings Humor to 2027 Grammy Nominations
 
 - first seen: 2026-12-12 13:11 UTC | category: music | importance: 5
@@ -1006,12 +1014,3 @@ Stories: 120
 - summary: Jesse Eisenberg shares his thoughts on the competition for Best Original Song at the Golden Globes, suggesting that Taylor Swift is the one feeling 'worried' about her chances. The comment highlights the competitive nature of awards season.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/awards/jesse-eisenberg-taylor-swift-worried-golden-globe-song-1236400002/
-
-## Travis Kelce comments on Taylor Swift's NFL fan behavior
-
-- first seen: 2026-12-09 14:21 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Travis Kelce remarked that Taylor Swift engages with the game like any typical NFL fan, expressing frustration towards referees. This highlights her growing presence in the sports world alongside Kelce.
-- sources:
-  - [established] Fox News — https://www.foxnews.com/outkick-sports/taylor-swift-ripping-refs-like-nfl-fan-travis-kelce-says
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-best-201543324.html
