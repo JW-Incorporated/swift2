@@ -1,5 +1,5 @@
 {
-  "platform": "x",
+  "platform": "instagram",
   "lane": "calendar",
   "extraSlot": "news",
   "mediaKind": "photo",
@@ -14,7 +14,7 @@
   ],
   "scheduledAt": "2026-12-12T17:00:00Z",
   "campaign": "heartbeat:event-news:randy-newman-scl-award-2026-12-12",
-  "body": "Taylor got up at a composers' dinner to present Randy Newman with his lifetime achievement award and i'm so soft about it 🥹 \"every new generation born creates new Randy Newman fans, like me.\" the Toy Story duo strikes again!! https://www.longlivets.com/?era=tloas&utm_source=x&utm_medium=social&utm_campaign=news",
+  "body": "my heart, Taylor presented Randy Newman with his lifetime achievement award this week!! 🥹\n\nshe surprised the room at the Society of Composers & Lyricists' holiday dinner in LA to introduce him, and she said it so simply: \"every new generation born creates new Randy Newman fans, like me.\"\n\nsix months ago they sang \"You've Got A Friend In Me\" together at the Toy Story 5 premiere, and now she's the one handing him his flowers. i love watching her cheer this loudly for a songwriter she adores.\n\n📷 makaiyla willis (CC BY 2.0), via Wikimedia Commons\n\nlonglivets.com/?era=tloas&utm_source=instagram&utm_medium=social&utm_campaign=news",
   "why": "Event: Taylor introduced/presented Randy Newman with the Society of Composers & Lyricists lifetime achievement award at the SCL 37th Annual Holiday Dinner, Skirball Cultural Center, LA, Wed Dec 9 2026 (intake #7635). Sources: Variety (variety.com/2026/music/news/taylor-swift-speech-randy-newman-society-composers-lyricists-1236971546), Stereogum (stereogum.com/2534481), Rolling Stone. Quote \"every new generation born creates new Randy Newman fans, like me.\" per Stereogum/Rolling Stone. Toy Story 5 premiere duet of You've Got A Friend In Me (June 2026) per Stereogum. Photo is eventPhoto (2017 concert), credited on IG. No forced share hook. Pre-flight judge score was manual (L003).",
   "critique": {
     "v": 1,
@@ -26,7 +26,7 @@
       "notEmbarrassed": 4
     },
     "total": 20,
-    "rationale": "Warm first-person reaction to a confirmed, dated moment, carried by her real quote about Newman. The photo is a real credited shot of Taylor, but from 2017 rather than the dinner, so it supports the post without being the point.",
+    "rationale": "Gush-first caption on a confirmed award night, with the dinner, her own quote and the Toy Story duet as the concrete details. The credited photo is a real Taylor shot from 2017, loosely tied to the news.",
     "rulesChecked": [
       "L003",
       "L002"
@@ -36,13 +36,13 @@
       "model": "claude-opus-5-5",
       "scores": {
         "onVoice": 4,
-        "specific": 4,
+        "specific": 5,
         "formula": 4,
         "notEmbarrassed": 4
       },
-      "at": "2026-12-12T15:57:07.095Z",
-      "bodyHash": "sha256:9c0001a21796257cf155135ab44fb530e8deedc43c1fc0a9d91c5be5800569a7",
-      "sig": "66e4caca161a003fdf31b3d593c5d9ce328a541e8986b8e21a7d8d7c7db184de"
+      "at": "2026-12-12T15:57:00.041Z",
+      "bodyHash": "sha256:277996d63af133c636f9c6b4078713fb90d12282edfd965475afbfcd6c2d94e0",
+      "sig": "e8496b7d246e1eb6e8c1e01d9598b4c03ff031474ad6a72dc78647ac79b7b113"
     }
   },
   "approval": {
@@ -52,8 +52,11 @@
     "at": "2026-12-12T15:57:53.099Z",
     "pr": 7641,
     "message": "social-tree-approve run 48994511526",
-    "contentHash": "sha256:0a59d183ce8154e2afea11943062eb30a9bd14a43864502db2410c8b06b359ee",
+    "contentHash": "sha256:db3f884bbeb8931536d65f23c93e96c1572d1e1cbeaf61bbbf6b27723b7d2016",
     "mediaDigest": "sha256:324f6560978fb42db03f48d9a212c469c1a0be30f0541c1bd9192f7a3df50187",
-    "sig": "hmac-sha256:463e326707be3cc1d7d0202e59223ac4eb3089a00a2579f206867e7073995ddd"
-  }
+    "sig": "hmac-sha256:b511d06bbd2f49c32886b9a92abc40a075a4f5ab9d09a0b220fbeb8dce43ee87"
+  },
+  "postedAt": "2026-12-12T17:16:40.262Z",
+  "platformPostId": "18081862295448597",
+  "url": "https://www.instagram.com/longlivetscom/"
 }
