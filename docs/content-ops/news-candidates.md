@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 120
+Stories: 115
+
+## Taylor Swift Discussed in Context of Narcissistic Abuse
+
+- first seen: 2026-12-12 16:11 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A Psychology Today article explores the insights Taylor Swift provides regarding narcissistic abuse. The piece analyzes her perspective and its relevance to mental health discussions.
+- sources:
+  - [unverified] Psychology Today — https://www.psychologytoday.com/us/blog/the-mental-mosaic/202612/patient-zero-what-taylor-swift-gets-right-about-narcissistic-abuse
 
 ## Travis Kelce's Brief Remark Sparks Interest Among Taylor Swift Fans
 
@@ -966,51 +974,3 @@ Stories: 120
 - summary: Taylor Swift surprised attendees of the Academy Women’s Luncheon with an unexpected visit, delighting guests at the event. Photos from the occasion highlight her appearance among the attendees.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-unexpected-academy-womens-luncheon-photos-1236400075/
-
-## New Taylor Swift Easter Egg Found in Recent Work
-
-- first seen: 2026-12-09 15:21 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A newly discovered Easter egg related to Taylor Swift has been identified, revealing hidden content that fans overlooked in her recent work. The revelation came from a report by Cosmopolitan.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74650845/taylor-swift-bow-easter-egg/
-
-## Travis Kelce Reflects on Early Days with Taylor Swift
-
-- first seen: 2026-12-09 15:21 UTC | category: relationship | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Travis Kelce reminisces about the start of his relationship with Taylor Swift, highlighting her involvement in NFL discussions. The piece hints at a future marriage between Swift, Kelce, and celebrity couple Zendaya and Holland in 2026.
-- sources:
-  - [established] People — https://people.com/travis-kelce-looks-back-first-started-dating-wife-taylor-swift-12359932
-
-## Taylor Swift's Braided Updo Highlights Her Surprise Appearance
-
-- first seen: 2026-12-09 15:21 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift surprised fans with an appearance featuring a stunning braided updo, drawing attention to her stylish choice. This look has been noted by Vogue for its visual appeal.
-- sources:
-  - [established] Vogue — https://www.vogue.com/article/taylor-swift-chanel-academy-luncheon-surprise-appearance-braided-updo-2026-12-09
-
-## Taylor Swift's 2026 Earnings Reported
-
-- first seen: 2026-12-09 15:21 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A report reveals Taylor Swift's earnings for 2026, described as jaw-dropping and substantial. The specific figures and details are highlighted in the article.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swifts-jaw-dropping-2026-141100784.html
-
-## Taylor Swift's Braided Updo Blends 'Folklore' and '1989' Styles
-
-- first seen: 2026-12-09 15:21 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift showcased a braided updo hairstyle that seems inspired by both her 'Folklore' and '1989' eras. The photos highlight the striking combination of these distinct influences.
-- sources:
-  - [established] Allure — https://www.allure.com/story/taylor-swift-academy-luncheon-braid-updo
-
-## Jesse Eisenberg Comments on Taylor Swift's Concerns at Golden Globes
-
-- first seen: 2026-12-09 15:21 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Jesse Eisenberg shares his thoughts on the competition for Best Original Song at the Golden Globes, suggesting that Taylor Swift is the one feeling 'worried' about her chances. The comment highlights the competitive nature of awards season.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/awards/jesse-eisenberg-taylor-swift-worried-golden-globe-song-1236400002/
