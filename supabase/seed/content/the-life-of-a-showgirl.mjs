@@ -8055,9 +8055,9 @@ export default {
             reportedOn: '2026-07-22',
             status: 'partially_confirmed',
             url: 'https://www.forbes.com/sites/hughmcintyre/2026/07/22/taylor-swifts-path-to-becoming-the-most-nominated-act-at-the-2027-grammys/',
-            note: 'A best-case projection, not a nomination. Resolved 2026-11-18 against the Nov. 16 nominations (ABC News full list): partly right. Five nods landed on the path (AOTY, Record and Song of the Year, Visual Media, Pop Duo/Group), but no Pop Vocal Album or country nods, not double digits, and Raye led the field with 11.',
+            note: 'A best-case projection, not a nomination. Resolved 2026-11-18 against the Nov. 16 nominations (ABC News): partly right. Five nods landed (AOTY, Record and Song of the Year, Visual Media, Pop Duo/Group), but no Pop Vocal Album or country nods, and Raye led with 11. Re-checked 2026-12-12: final, nothing left to resolve.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-18',
+            lastCheckedOn: '2026-12-12',
           },
           {
             claim:
@@ -8087,9 +8087,9 @@ export default {
             reportedOn: '2026-10-13',
             status: 'partially_confirmed',
             url: 'https://www.rollingstone.com/music/music-features/grammys-2027-album-of-the-year-predictions-nominees-1235641231/',
-            note: 'Two pundit pieces (AOTY Oct. 13 at this url; Song of the Year Oct. 14). Resolved 2026-11-18 against the Nov. 16 nominations (ABC News full list): half right. Showgirl made AOTY, but "The Fate of Ophelia" went to Record, not Song, of the Year. The picks to win resolve Feb. 7, 2027.',
+            note: 'Two pundit pieces (AOTY Oct. 13 at this url; Song of the Year Oct. 14). Resolved 2026-11-18 against the Nov. 16 nominations (ABC News full list): half right. Showgirl made AOTY, but "The Fate of Ophelia" went to Record, not Song, of the Year. The picks to win resolve Feb. 7, 2027. Re-checked 2026-12-12: unchanged; nothing resolves before the ceremony.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-18',
+            lastCheckedOn: '2026-12-12',
           },
           {
             claim:
@@ -8098,9 +8098,9 @@ export default {
             reportedOn: '2026-10-12',
             status: 'partially_confirmed',
             url: 'https://variety.com/2026/music/news/grammy-record-of-year-predictions-2027-ella-taylor-olivia-1236909331/',
-            note: 'A critic\'s forecast. No location. Resolved 2026-11-18: the contender half is confirmed, as "The Fate of Ophelia" was nominated for Record of the Year on Nov. 16 (ABC News full list). Whether Taylor wins it resolves at the Feb. 7, 2027 ceremony.',
+            note: 'A critic\'s forecast. No location. Resolved 2026-11-18: the contender half is confirmed, as "The Fate of Ophelia" was nominated for Record of the Year on Nov. 16 (ABC News full list). Whether Taylor wins it resolves at the Feb. 7, 2027 ceremony. Re-checked 2026-12-12: unchanged; nothing resolves before the ceremony.',
             sourceTier: 'established',
-            lastCheckedOn: '2026-11-18',
+            lastCheckedOn: '2026-12-12',
           },
         ],
       },
@@ -10507,7 +10507,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Taylor\'s original song for Toy Story 5, "I Knew It, I Knew You" (co-written with Jack Antonoff), has become part of the real conversation around the 2027 Best Original Song Oscar race — not because of hype, but because of who\'s saying so. At the July 7 premiere for Disney\'s live-action Moana, Lin-Manuel Miranda — writer of "Along the Way," his own new song for that film, and a two-time Best Original Song nominee himself for animated Moana\'s "How Far I\'ll Go" — told PEOPLE, "I love Taylor, and I love that song. I thought her song for \'Toy Story 5\' was really fun," adding that when writing for a character, "you\'re not thinking about the Oscars... you\'re thinking, \'How on earth do I pull this off? How can it feel honest and true?\'"\n\nThe song has real momentum behind that praise: it topped the Billboard Hot 100 for two weeks running. None of that makes it a nominee — the Academy hasn\'t ruled on eligibility, nothing has been shortlisted, and the formal submission window hasn\'t closed. What\'s real right now is that two of the year\'s highest-profile original songs, both written for existing franchise characters rather than as standalone singles, are being talked about in the same breath — including by the person who\'d be competing against it. The Academy\'s own 99th Oscars calendar dates the process precisely: the Original Song submission deadline is Oct. 14, 2026, the shortlist is announced Dec. 15, 2026, nominations land Jan. 21, 2027, and the ceremony airs March 14, 2027.\n\nIt is the film\'s end-credit song, written from cowgirl Jessie\'s point of view — a character Taylor has said she "adored" and dressed up as a kid — and it doubled as a return to her country roots after years of pop. Released June 5, 2026 on Walt Disney Records and produced with Antonoff, it was recorded at Electric Lady Studios in New York and Tamarind Studios in Los Angeles. Taylor has described writing and basic-tracking it in a single roughly eight-hour stretch: after an 11 a.m. screening of the finished film left her with "the songwriter zoomies," she went home, wrote the song, and by evening was playing it for Disney CEO Bob Iger — "one of the most fun days of my life." The official video, released the same day, is cut entirely from Toy Story footage tracing Jessie\'s own story: her meeting Woody, flashbacks to being outgrown by original owner Emily, and her present life with Bonnie.\n\nBeyond its two weeks at Hot 100 No. 1 (Taylor\'s 15th chart-topper there), the song also opened at No. 1 on the Global 200, Hot Country Songs and, internationally, the UK, Australian, Canadian, German, Austrian and Belgian (Flanders) charts, reaching No. 2 in Ireland; it has been certified Silver in the UK, and it debuted at No. 1 on Billboard\'s Top Movie Songs chart, then held it four straight months, June through September 2026. Critics singled out the song on its own merits, calling it "some of Swift\'s loveliest and tightest songwriting" (The Guardian\'s Laura Snapes) and "blissful" (Rolling Stone). It extends a run of Taylor-written film songs going back to "Safe & Sound" (The Hunger Games, 2012) and including "Beautiful Ghosts" (Cats, 2019, Academy shortlisted) and "Carolina" (Where the Crawdads Sing, 2022, also shortlisted) — Taylor has never landed an actual nomination despite four Golden Globe bids, but this is her first Oscar-eligible movie song to top the Hot 100, and every prior Toy Story film has produced a Best Original Song nominee, giving this one institutional precedent the earlier songs didn\'t have.\n\nThen a different awards body made it official: on Sept. 10, 2026 the Country Music Association nominated "I Knew It, I Knew You" for Single of the Year at the 60th CMA Awards — Taylor\'s first CMA nomination in four years and her first in that category in over a decade. Within hours she said she would attend the Nov. 18 ceremony at Nashville\'s Bridgestone Arena, her first CMA Awards appearance in ten years, cementing the country-roots turn the song began.',
+          'Taylor\'s original song for Toy Story 5, "I Knew It, I Knew You" (co-written with Jack Antonoff), has become part of the real conversation around the 2027 Best Original Song Oscar race — not because of hype, but because of who\'s saying so. At the July 7 premiere for Disney\'s live-action Moana, Lin-Manuel Miranda — writer of "Along the Way," his own new song for that film, and a two-time Best Original Song nominee himself for animated Moana\'s "How Far I\'ll Go" — told PEOPLE, "I love Taylor, and I love that song. I thought her song for \'Toy Story 5\' was really fun," adding that when writing for a character, "you\'re not thinking about the Oscars... you\'re thinking, \'How on earth do I pull this off? How can it feel honest and true?\'"\n\nThe song has real momentum behind that praise: it topped the Billboard Hot 100 for two weeks running. None of that makes it a nominee. It has cleared the first step: TheWrap\'s Dec. 11 list of Oscar qualifiers puts it among 67 eligible songs. What\'s real right now is that two of the year\'s highest-profile original songs, both written for existing franchise characters rather than as standalone singles, are being talked about in the same breath — including by the person who\'d be competing against it. The Academy\'s own 99th Oscars calendar dates the process precisely: the Original Song submission deadline is Oct. 14, 2026, the shortlist is announced Dec. 15, 2026, nominations land Jan. 21, 2027, and the ceremony airs March 14, 2027.\n\nIt is the film\'s end-credit song, written from cowgirl Jessie\'s point of view — a character Taylor has said she "adored" and dressed up as a kid — and it doubled as a return to her country roots after years of pop. Released June 5, 2026 on Walt Disney Records and produced with Antonoff, it was recorded at Electric Lady Studios in New York and Tamarind Studios in Los Angeles. Taylor has described writing and basic-tracking it in a single roughly eight-hour stretch: after an 11 a.m. screening of the finished film left her with "the songwriter zoomies," she went home, wrote the song, and by evening was playing it for Disney CEO Bob Iger — "one of the most fun days of my life." The official video, released the same day, is cut entirely from Toy Story footage tracing Jessie\'s own story: her meeting Woody, flashbacks to being outgrown by original owner Emily, and her present life with Bonnie.\n\nBeyond its two weeks at Hot 100 No. 1 (Taylor\'s 15th chart-topper there), the song also opened at No. 1 on the Global 200, Hot Country Songs and, internationally, the UK, Australian, Canadian, German, Austrian and Belgian (Flanders) charts, reaching No. 2 in Ireland; it has been certified Silver in the UK, and it debuted at No. 1 on Billboard\'s Top Movie Songs chart, then held it four straight months, June through September 2026. Critics singled out the song on its own merits, calling it "some of Swift\'s loveliest and tightest songwriting" (The Guardian\'s Laura Snapes) and "blissful" (Rolling Stone). It extends a run of Taylor-written film songs going back to "Safe & Sound" (The Hunger Games, 2012) and including "Beautiful Ghosts" (Cats, 2019, Academy shortlisted) and "Carolina" (Where the Crawdads Sing, 2022, also shortlisted) — Taylor has never landed an actual nomination despite four Golden Globe bids, but this is her first Oscar-eligible movie song to top the Hot 100, and every prior Toy Story film has produced a Best Original Song nominee, giving this one institutional precedent the earlier songs didn\'t have.\n\nThen a different awards body made it official: on Sept. 10, 2026 the Country Music Association nominated "I Knew It, I Knew You" for Single of the Year at the 60th CMA Awards — Taylor\'s first CMA nomination in four years and her first in that category in over a decade. Within hours she said she would attend the Nov. 18 ceremony at Nashville\'s Bridgestone Arena, her first CMA Awards appearance in ten years, cementing the country-roots turn the song began.',
         sources: [
           {
             outlet: 'Variety',
@@ -10589,6 +10589,18 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-28',
             reliability_score: 4,
+          },
+          // Rumor Desk (Vault Run 2026-12-12, news digest): TheWrap's
+          // complete Oscar qualifier list, read directly.
+          {
+            outlet: 'TheWrap',
+            url: 'https://www.thewrap.com/industry-news/awards/oscar-music-races-complete-lists/',
+            source_title: 'Taylor Swift, Lady Gaga and John Williams Qualify in Oscar Music Races: See the Complete List',
+            publisher: 'TheWrap',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-12',
+            reliability_score: 4,
+            notes: 'By Steve Pond, Dec. 11, 2026; read directly. Primary for the song qualifying for Best Original Song, the 67-song field, the up-to-15 shortlist vote and the January round to five.',
           },
           // Depth ledger #1100 (2026-07-29): the official 99th Oscars calendar
           // (submission/shortlist/nomination/ceremony dates) and Swift's actual
@@ -10682,9 +10694,9 @@ export default {
             reportedOn: '2026-06-10',
             status: 'partially_confirmed',
             url: 'https://www.billboard.com/music/awards/taylor-swift-jack-antonoff-toy-story-5-song-grammy-oscar-1236268865/',
-            note: 'A prediction, not a nomination; resolves at the Academy shortlist (Dec. 15, 2026) and nominations (Jan. 21, 2027). PARTIAL since 2026-11-20: the Grammy half landed (Song of the Year and Visual Media, Nov. 16, ABC News). Re-checked 2026-12-08: Oscar half pending; precursor nods from Critics Choice (Dec. 4) and the Golden Globes (Dec. 7, Billboard).',
+            note: 'A prediction, not a nomination; resolves at the Oscar shortlist (Dec. 15, 2026) and nominations (Jan. 21, 2027). PARTIAL since 2026-11-20: the Grammy half landed (Song of the Year, Visual Media; ABC News). Re-checked 2026-12-12: Oscar half pending, after Critics Choice and Globes nods and its qualifying for Best Original Song (TheWrap, Dec. 11).',
             sourceTier: 'established',
-            lastCheckedOn: '2026-12-08',
+            lastCheckedOn: '2026-12-12',
           },
           {
             // Rumor Desk 2026-07-22 (news digest, The Tennessean via Yahoo): the
@@ -10721,9 +10733,9 @@ export default {
             reportedOn: '2026-10-01',
             status: 'partially_confirmed',
             url: 'https://theankler.com/taylor-swifts-oscar-campaign-hiding-in-plain-sight/',
-            note: 'Outlet analysis of intent, not on-record. Resolves at the Oscar shortlist (2026-12-15) and noms (2027-01-21). Tier capped at tabloid (theankler.com not allowlisted, RR5). PARTIAL since 2026-11-02: FYC Q&As on Nov. 1 (The Ankler; Showbiz411) and Dec. 6 (Billboard) show the push is real; the Patient Zero/VMA link is not. Re-checked 2026-12-08: shortlist pending.',
+            note: 'Outlet analysis of intent, not on-record. Resolves at the Oscar shortlist (Dec. 15) and noms (Jan. 21, 2027). Tier capped at tabloid (theankler.com not allowlisted, RR5). PARTIAL since 2026-11-02: FYC Q&As (Nov. 1, Dec. 6) show the push is real; the Patient Zero/VMA link is not. Re-checked 2026-12-12: the song qualified (TheWrap), shortlist pending.',
             sourceTier: 'tabloid',
-            lastCheckedOn: '2026-12-08',
+            lastCheckedOn: '2026-12-12',
           },
           // Added 2026-10-16 (Vault Run, Content Shift lane, intake #6003): the
           // two song-level October pre-nomination pieces, both pages loaded and
