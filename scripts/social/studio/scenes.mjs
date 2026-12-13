@@ -16,5 +16,5 @@ export function sceneFor({ scene, ...options }) {
     throw new Error(
       `unknown scene ${JSON.stringify(scene)}; the scene book has ${Object.keys(SCENES).join(', ')}`,
     );
-  return SCENES[scene](options);
+  return { item: options.item, ...SCENES[scene](options) };
 }

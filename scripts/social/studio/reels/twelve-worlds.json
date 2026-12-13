@@ -41,7 +41,7 @@
     "speak-now-face": {
       "scene": "story-card",
       "era": "speak-now",
-      "item": "vault-speak-now-speak-now-arrives-no-co-writers-allowed",
+      "item": "vault-speak-now-speak-now-earns-a-best-country-album-grammy-nomination",
       "seconds": 0.4,
       "drift": 0
     },
@@ -109,7 +109,7 @@
     "folklore-face": {
       "scene": "story-card",
       "era": "folklore",
-      "item": "vault-folklore-folklore-the-long-pond-studio-sessions-marks-her-directorial",
+      "item": "vault-folklore-no-glam-team-self-styled-hair-and-makeup-for-the-folklore-er",
       "seconds": 0.4,
       "drift": 0
     },
@@ -167,7 +167,7 @@
     "tloas-face": {
       "scene": "story-card",
       "era": "tloas",
-      "item": "vault-tloas-taylor-gets-the-2026-sherry-lansing-leadership-award-with-gr",
+      "item": "vault-tloas-viewed-as-quite-suspicious-taylors-sherry-lansing-leadership",
       "seconds": 0.4,
       "drift": 0
     }
@@ -608,7 +608,7 @@
       "len": 3.5,
       "speed": 0,
       "grade": 1.5,
-      "dim": { "from": 0.3, "to": 0.68 },
+      "dim": { "from": 0.6, "to": 0.72 },
       "enter": { "type": "iris", "len": 0.7, "y": 0.42 },
       "cam": [
         { "b": 0, "zoom": 1 },

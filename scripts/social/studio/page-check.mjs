@@ -31,7 +31,23 @@ export function pageFault({ status, title, expected }) {
   return shown.includes('Long Live') ? null : `"${shown}" is not a page of Long Live`;
 }
 
-/** Runs in the page: null when the picture under `selector` nearest the middle of the screen has real pixels. */
+/** The picture behind a Next image address. */
+export function originalImageUrl(src) {
+  try {
+    const url = new URL(src, 'https://www.longlivets.com');
+    return url.pathname === '/_next/image'
+      ? new URL(url.searchParams.get('url'), url).href
+      : url.href;
+  } catch {
+    return src;
+  }
+}
+
+/** The message for a photo that stayed dead: it names the photo, and the story when the scene is about one. */
+export const deadPhoto = (src, { lost, item } = {}) =>
+  `photo did not load${item ? ` in ${item}` : ''}: ${originalImageUrl(src)}${lost?.has(src) ? ` (${lost.get(src)})` : ''}`;
+
+/** Runs in the page: null when the picture under `selector` nearest the middle of the screen has real pixels, else why not, or the `src` of the dead one. */
 export function photoFault(selector) {
   const away = (img) => {
     const box = img.getBoundingClientRect();
@@ -44,9 +60,7 @@ export function photoFault(selector) {
     })
     .sort((a, b) => away(a) - away(b));
   if (!photo) return 'the story or era has no photo';
-  return photo.complete && photo.naturalWidth >= 64
-    ? null
-    : `a photo did not load: ${photo.currentSrc || photo.src}`;
+  return photo.complete && photo.naturalWidth >= 64 ? null : { src: photo.currentSrc || photo.src };
 }
 
 /** Runs in the page after a film that moves: null when it stopped at the era, or in the story, it set out for. */

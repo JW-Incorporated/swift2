@@ -4,27 +4,15 @@
 // a topic social may not touch stops the render. It is the second net: what the
 // archive says about each story is checked first, by stories.mjs.
 import { isRefusedImageUrl } from '../../../packages/shared/src/refused-outlets.ts';
-import { cardFault, unfitTitles } from './standing.mjs';
+import { originalImageUrl } from './page-check.mjs';
+import { cardFault, rumorMark, unfitTitles } from './standing.mjs';
 import { blockedTopic } from './topics.mjs';
 
-/** The site's own words for a story that is not settled, and the press's. */
-const UNSETTLED =
-  /\b(?:unconfirmed|not confirmed|never confirmed|unverified|rumou?r(?:s|ed)?|alleged(?:ly)?|reported(?:ly)?|fan theory|debunked|speculat\w+)\b/i;
 const BANNER =
   /\b(?:we use cookies|accept (?:all )?cookies|cookie (?:policy|preferences|settings)|your privacy choices)\b/i;
 const MAX_REEL_WORDS = 8;
 
-/** The picture behind a Next image address. */
-export function originalImageUrl(src) {
-  try {
-    const url = new URL(src, 'https://www.longlivets.com');
-    return url.pathname === '/_next/image'
-      ? new URL(url.searchParams.get('url'), url).href
-      : url.href;
-  } catch {
-    return src;
-  }
-}
+export { originalImageUrl };
 
 const around = (text, match) =>
   text
@@ -41,9 +29,9 @@ export function auditFilms(used, films, archive) {
   for (const [scene, spans] of Object.entries(used)) {
     for (const look of films[scene].audit) {
       if (!spans.some(([from, to]) => look.at >= from - 0.21 && look.at <= to + 0.21)) continue;
-      const topic = blockedTopic(look.text);
+      const topic = blockedTopic(look.text, { song: true });
       for (const [why, match] of [
-        ['an unsettled story', UNSETTLED.exec(look.text)],
+        ['an unsettled story', rumorMark(look.text)],
         ['a cookie banner', BANNER.exec(look.text)],
         [topic?.topic, topic?.match],
       ])
@@ -85,8 +73,7 @@ export function auditText(reel, { perBeat, safe }) {
     const seconds = (item.len - (item.step ?? 0) * (words - 1)) * perBeat;
     if (seconds < 0.25 + words * 0.11)
       found.push(`"${line}" is whole for only ${seconds.toFixed(2)} s`);
-    if (UNSETTLED.test(line) || blockedTopic(line))
-      found.push(`"${line}" uses a word social may not`);
+    if (rumorMark(line) || blockedTopic(line)) found.push(`"${line}" uses a word social may not`);
   }
   return found;
 }

@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { normalize as sharedNormalize } from '../../../packages/shared/src/redline';
 import { auditFilms } from './audit.mjs';
 import { distance, saysDate } from './claims.mjs';
-import { unsettled } from './standing.mjs';
-import { openingAlbum, storyFindings } from './stories.mjs';
-import { blockedTopic, normalize } from './topics.mjs';
+import { rumorMark, storyFault, trusted, unsettled } from './standing.mjs';
+import { CROSS_ERA, openingAlbum, storyFindings } from './stories.mjs';
+import { blockedTopic, normalize, storyTopic } from './topics.mjs';
 
 const press = [{ name: 'Billboard', url: 'https://www.billboard.com/a' }];
 const fans = [{ name: 'A fan blog', url: 'https://swift.example.com/a' }];
@@ -137,8 +137,12 @@ describe('whether a story is settled', () => {
     ).toEqual([]);
     for (const id of ['look:Blog Gown', 'look:Gone', 'era-current-9', 'era-egg-gone'])
       expect(auditFilms(used, films({ items: [id] }), archive()), id).toHaveLength(1);
+    expect(
+      auditFilms(used, films({ text: 'It cost a reported $26 million. She reported for work' })),
+    ).toEqual([]);
     for (const text of [
       'Reported by Us',
+      'Music · Reported · May 2',
       'she reportedly',
       'unverified',
       'alleged',
@@ -146,6 +150,38 @@ describe('whether a story is settled', () => {
       'We use cookies',
     ])
       expect(auditFilms(used, films({ text })), text).toHaveLength(1);
+  });
+});
+
+describe('what a planner can ask before it picks a story', () => {
+  it('trusts an outlet only on a link that can be its own', () => {
+    expect(trusted({ name: 'Billboard', url: 'https://evil.example/a' })).toBe(false);
+    expect(trusted({ name: 'Billboard', url: 'https://billboard.com.evil.example/a' })).toBe(false);
+    expect(trusted({ name: 'W Magazine', url: 'https://www.capitalfm.com/a' })).toBe(false);
+    expect(trusted({ name: 'Billboard', url: 'javascript:alert(1)' })).toBe(false);
+    expect(trusted({ name: 'Billboard', url: undefined })).toBe(false);
+    expect(trusted({ name: 'A fan blog', url: 'https://www.yahoo.com/a' })).toBe(false);
+    expect(trusted({ name: 'Billboard', url: 'https://www.billboard.com/a' })).toBe(true);
+    expect(trusted({ name: 'People', url: 'https://www.yahoo.com/a' })).toBe(true);
+    expect(trusted({ name: 'W Magazine', url: 'https://www.wmagazine.com/a' })).toBe(true);
+    const faked = story(A, { sources: [{ name: 'Billboard', url: 'https://evil.example/a' }] });
+    expect(unsettled(faked)).toMatch(/no stated status/);
+  });
+
+  it('refuses before filming whatever would stop the film', () => {
+    const doubt = story(A, { body: ['She reportedly left early.'] });
+    expect(storyFault(doubt)).toBeNull();
+    expect(storyFault(doubt, { wholePage: true })).toMatch(/says "reportedly"/);
+    expect(storyFault(story(A, { summary: 'A rumored plan.' }))).toMatch(/says "rumored"/);
+    expect(
+      storyFault(story(A, { body: ['It made a reported $26 million.'] }), { wholePage: true }),
+    ).toBeNull();
+    expect(storyFault(story(A, { tags: ['Relationship'] }))).toMatch(/private life/);
+    expect(storyFault(undefined)).toMatch(/not in the archive/);
+    expect(rumorMark('Vote.org reported 65,000')).toBeNull();
+    expect(of({ scene: 'story-page', era: '1989', item: A }, archive([doubt]))).toMatch(
+      /reportedly/,
+    );
   });
 });
 
@@ -159,11 +195,22 @@ describe('the era a story is shown under', () => {
       /opens with the folklore/,
     );
     const crossEra = 'The archive files this one under the era it closed.';
-    expect(of({ scene, era: 'reputation', item: A, crossEra })).toBe('');
+    expect(of({ scene, era: 'reputation', item: A, crossEra })).toMatch(/only for the stories in/);
+    const snake = story('vault-1989-the-snake-video-that-announced-reputation');
+    const told = (era: string, why?: string) =>
+      of({ scene, era, item: snake.id, crossEra: why }, archive([snake]));
+    expect(told('reputation', crossEra)).toBe('');
+    expect(told('reputation')).toMatch(/filed under 1989/);
+    expect(told('lover', crossEra)).toMatch(/only for the stories in/);
+    expect(Object.keys(CROSS_ERA)).toContain(snake.id);
   });
 
   it('is checked for a decode card', () => {
     expect(of({ scene: 'decode', era: 'red', clue: 'clue-door' })).toMatch(/shown under red/);
+    const crossEra = 'A reason that is long enough to read.';
+    expect(of({ scene: 'decode', era: 'red', clue: 'clue-door', crossEra })).toMatch(
+      /may not cross/,
+    );
   });
 
   it('tells an album from a word that starts like one', () => {
@@ -187,10 +234,63 @@ describe('blocked topics', () => {
     ).toMatch(/politics/);
     for (const text of ['a lawsuit', 'pregnant', 'she voted', 'a funeral', 'getting divorced'])
       expect(blockedTopic(text), text).not.toBeNull();
-    expect(blockedTopic('Calvin Harris plays a set')).toBeNull();
     expect(
       storyFindings(reel({ scene: 'era-wall' }, [{ lines: ['go *vote*'] }]), archive())[0],
     ).toMatch(/politics/);
+  });
+
+  it.each([
+    'the first Calvin Harris sighting',
+    'A HOCKEY DATE WITH TAYLOR LAUTNER',
+    'They got engaged',
+    'She is dating again',
+    'He broke up with her',
+    'sick with cancer',
+    'her wedding week',
+    'a night at Arrowhead',
+    'her baby bump',
+    'a custody court hearing',
+    'a bomb threat',
+    'he died in May',
+  ])('refuses "%s", in a song too', (text) => {
+    expect(blockedTopic(text)).not.toBeNull();
+    if (!/broke up/.test(text)) expect(blockedTopic(text, { song: true })).not.toBeNull();
+  });
+
+  it.each([
+    '"Patient Zero" is No. 1',
+    'the Kids’ Choice Awards',
+    'a fan-voted award',
+    'on the chart dating back to 1958',
+    'critics engaged with it',
+    'a nude lace gown',
+    'a couple of days later',
+    'Travis Scott is nominated',
+    'the trademark red lip',
+    '"Guilty as Sin?" live',
+  ])('lets "%s" through', (text) => expect(blockedTopic(text)).toBeNull());
+
+  it('lets a song be about love, but never about hers', () => {
+    const song = (title: string, extra = {}) =>
+      storyTopic(story(A, { title, tags: ['Music'], ...extra }));
+    expect(song('A breakup told from both sides')).toBeNull();
+    expect(song('A wedding she never crashed')).toBeNull();
+    expect(song('Written about her breakup with Joe Jonas')).not.toBeNull();
+    expect(song('The wedding week nudges the catalog back')).not.toBeNull();
+    expect(song('A breakup told from both sides', { tags: ['Lore'] })).not.toBeNull();
+  });
+
+  it('reads the tags, headline, summary, body and sources of a story', () => {
+    const at = { scene: 'story-card', era: '1989', item: A };
+    for (const extra of [
+      { tags: ['Lore', 'Relationship'] },
+      { title: 'Their wedding' },
+      { summary: 'Dinner with Joe Alwyn.' },
+      { body: ['A quiet start.', 'Her father was in hospital.'] },
+    ])
+      expect(of(at, archive([story(A, extra)])), JSON.stringify(extra)).toMatch(/touches/);
+    expect(of({ scene: 'glide', path: '/?lens=the-proposal' })).toMatch(/private life/);
+    expect(of({ scene: 'search', query: 'travis kelce' })).toMatch(/private life/);
   });
 
   it('folds text the way the shared gates expect', () => {

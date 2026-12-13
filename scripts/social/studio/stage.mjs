@@ -36,20 +36,31 @@ async function writeWhole(file, data) {
   await rename(part, file).catch(() => {});
 }
 
-/** Serves every GET from a folder after the first request, so filming a scene ten times asks the live site once. */
-async function cacheNetwork(context, dir) {
+/**
+ * Serves every GET from a folder after the first request, so filming a scene ten times asks the live site once.
+ * A photo has its own time limit and one more try; a dead one goes into `lost`, its address to the reason.
+ */
+export async function cacheNetwork(context, dir, { lost = new Map(), wait } = {}) {
   mkdirSync(dir, { recursive: true });
   await context.route(/^https?:/, async (route) => {
     const request = route.request();
     if (request.method() !== 'GET') return route.abort();
+    const photo = request.resourceType() === 'image';
     const key = path.join(dir, createHash('sha1').update(request.url()).digest('hex'));
     if (existsSync(`${key}.json`)) {
       const { status, headers } = JSON.parse(await readFile(`${key}.json`, 'utf8'));
       return route.fulfill({ status, headers, body: await readFile(`${key}.bin`) }).catch(() => {});
     }
     try {
-      const response = await patiently(() => route.fetch({ timeout: 30_000 }));
-      if (!response.ok()) return await route.continue();
+      const response = await patiently(
+        () => route.fetch({ timeout: photo ? LIMITS.photo : 30_000 }),
+        wait,
+        photo ? 2 : 5,
+      );
+      if (!response.ok()) {
+        if (!photo) return await route.continue();
+        throw new Error(`it answered ${response.status()}`);
+      }
       const body = await response.body();
       const headers = { ...response.headers() };
       for (const name of ['content-encoding', 'content-length', 'transfer-encoding'])
@@ -60,7 +71,8 @@ async function cacheNetwork(context, dir) {
         JSON.stringify({ url: request.url(), status: response.status(), headers }),
       );
       return await route.fulfill({ status: response.status(), headers, body });
-    } catch {
+    } catch (err) {
+      if (photo) lost.set(request.url(), err.message.split('\n')[0]);
       return route.abort().catch(() => {});
     }
   });
@@ -88,7 +100,8 @@ export async function openStage(
     serviceWorkers: 'block',
     hasTouch: true,
   });
-  await cacheNetwork(context, cacheDir);
+  const lost = new Map();
+  await cacheNetwork(context, cacheDir, { lost });
   const page = await context.newPage();
   await page.clock.install();
   await page.addInitScript(installPageKit);
@@ -108,6 +121,7 @@ export async function openStage(
   const session = await context.newCDPSession(page);
   return {
     page,
+    lost,
     close: () => context.close(),
     async freeze() {
       const now = await page.evaluate(() => Date.now());

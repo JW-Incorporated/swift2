@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { LIMITS, within } from './limits.mjs';
-import { arrivalFault, photoFault } from './page-check.mjs';
+import { arrivalFault, deadPhoto, photoFault } from './page-check.mjs';
 import { STAGE, openStage } from './stage.mjs';
 import { ERA_LABELS } from './vocabulary.mjs';
 
@@ -136,7 +136,8 @@ export async function filmScene(
       const next = Math.round((count * 1000) / STAGE.fps);
       const broken = await stage.step(next - clock);
       clock = next;
-      if (broken.length) throw new Error(`an image on screen failed to load: ${broken[0]}`);
+      if (broken.length)
+        throw new Error(deadPhoto(broken[0], { lost: stage.lost, item: scene.item }));
       await stage.shoot(path.join(dir, frameName(count - 1)));
       if (count % AUDIT_EVERY === 1)
         audit.push({
@@ -159,7 +160,10 @@ export async function filmScene(
     await scene.prepare?.(stage.page);
     await stage.page.evaluate(() => window.studio.settle());
     const photo = scene.photo ? await stage.page.evaluate(photoFault, scene.photo) : null;
-    if (photo) throw new Error(photo);
+    if (photo)
+      throw new Error(
+        photo.src ? deadPhoto(photo.src, { lost: stage.lost, item: scene.item }) : photo,
+      );
     await stage.freeze();
     await scene.play(createDirector(stage, recorder));
     if (scene.ends) {

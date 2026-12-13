@@ -8,6 +8,7 @@ export const LIMITS = Object.freeze({
   scene: 5 * 60_000,
   browser: 60_000,
   page: 45_000,
+  photo: 12_000,
   ffmpeg: 6 * 60_000,
   probe: 60_000,
 });
@@ -38,11 +39,11 @@ const pause = (ms) =>
 
 /**
  * `ask()` again after a dropped connection, a 429 or a 5xx, waiting 1, 2, 4 and 8 s, or as long as the
- * server says up to 20 s. Gives back the last answer, or throws the last error.
+ * server says up to 20 s. Gives back the last answer, or throws the last error, after `tries`.
  */
-export async function patiently(ask, wait = pause) {
-  for (let ms = 1000; ; ms *= 2) {
-    const last = ms > 8000;
+export async function patiently(ask, wait = pause, tries = 5) {
+  for (let [ms, tried] = [1000, 1]; ; ms *= 2, tried++) {
+    const last = tried >= tries;
     let asked = 0;
     try {
       const response = await ask();
