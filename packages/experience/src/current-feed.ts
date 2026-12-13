@@ -257,6 +257,14 @@ export function currentItemHeadline(item: Pick<CurrentItem, 'headline' | 'status
   return label ? `${label}: ${item.headline}` : item.headline;
 }
 
+/** The line over a live item's headline, on its card and on its own page. A labelled
+ * item's outlet is a "source": "reported by" would read as a claim of fact. */
+export function currentItemSourceLine(item: CurrentItem): string {
+  const outlet = outletFor(item);
+  if (!outlet) return 'Live';
+  return `Live · ${currentItemRowLabel(item.status) ? 'source:' : 'reported by'} ${outlet}`;
+}
+
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** A moment counts as news only when it went live within this many days of the event. */

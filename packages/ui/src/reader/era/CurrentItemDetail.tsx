@@ -9,7 +9,7 @@ import { useScrollLock } from '../lib/useScrollLock';
 import { useBackDismiss } from '../lib/useBackDismiss';
 import { useFocusTrap } from '../moment/lib/useFocusTrap';
 import { formatFullDate } from '@swift2/experience';
-import { CURRENT_ITEM_STATUS_COPY, currentItemHeadline, outletFor } from '@swift2/experience';
+import { CURRENT_ITEM_STATUS_COPY, currentItemHeadline, currentItemSourceLine } from '@swift2/experience';
 import { eraStyle } from '../lib/theme';
 import { useAppActions } from '../store';
 import { useHost } from '../../host/context';
@@ -75,7 +75,6 @@ export function CurrentItemDetail({
 
   if (!item) return null;
   const status = CURRENT_ITEM_STATUS_COPY[item.status];
-  const outlet = outletFor(item);
   const video = currentItemVideo(item);
   const showImage = !video && Boolean(item.imageUrl) && !imageFailed;
   const paragraphs = splitParagraphs(item.detail);
@@ -138,7 +137,7 @@ export function CurrentItemDetail({
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pr-24">
           <span className="text-[11px] font-semibold uppercase tracking-widest text-[color:var(--era-accent)]">
-            Live{outlet ? ` · reported by ${outlet}` : ''}
+            {currentItemSourceLine(item)}
           </span>
           <span
             role="note"

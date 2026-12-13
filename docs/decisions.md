@@ -13,7 +13,7 @@ Format: date, decision, why, alternatives considered, who approved.
 
 - **Our addition to the owner's rule (Claude, reversible): debunked and faded rows are labelled too.** The owner asked for a label on rumors only and named neither status. A debunked claim must not be listed as plain fact, and a faded one was never confirmed or denied. Neither status was in the live feed on this date.
 - **The words are the opened item's own** (`CURRENT_ITEM_STATUS_COPY`): "Rumor — unconfirmed", "Debunked", "Never confirmed or denied".
-- **The same label goes wherever a live item's headline is printed or spoken:** the feed card (which then says "source:", not "reported by"), search, the countdown banner, the link preview and the opened item's spoken names.
+- **The same label goes wherever a live item's headline is printed or spoken:** the feed card, search, the countdown banner, the link preview and the opened item's spoken names. The card and the opened item then say "source:", not "reported by".
 
 **Why.** A label on nearly every row says nothing; on the rare rumor it does. **Alternatives considered:** a label on every status (rejected by the owner); the vault chip's "Unconfirmed" (the row and its item would use different words).
 

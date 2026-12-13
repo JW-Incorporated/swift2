@@ -707,8 +707,9 @@ Rules that must survive edits:
   card, the search result and the countdown banner. Where the headline is text
   only, `currentItemHeadline` puts the label first: the link preview's title
   (its description and picture text too), the banner's announcement, the opened
-  item's dialog name, and the name of its photo and of an untitled video. A labelled card
-  says "Live · source: …", never "reported by". Walked by
+  item's dialog name, and the name of its photo and of an untitled video. The line over the
+  headline, on the card and the opened item, says "Live · source: …" for a labelled
+  item, never "reported by" (`currentItemSourceLine`). Walked by
   `reader/era/live-item-labels.test.tsx` and `live-share.test.ts`.
 - **The crawl path from `/`** is the era row in `HomeFooter`, shown on the
   era stream only. Do not move it into the shared `SiteFooter`: the app would

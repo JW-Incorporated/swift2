@@ -118,10 +118,16 @@ describe.each(CURRENT_ITEM_STATUSES)('a %s live item', (status) => {
     }
   });
 
-  it('has a card line that does not contradict the label', () => {
-    const text = card(itemOf(status)).textContent!;
-    expect(text).toContain(label ? 'Live · source: People' : 'Live · reported by People');
-    if (label) expect(text).not.toContain('reported by');
+  it.each([
+    ['card', card],
+    ['opened item', detail],
+  ])('has a line that does not contradict the label: %s', (_name, print) => {
+    const item = itemOf(status);
+    const line = label ? 'Live · source: People' : 'Live · reported by People';
+    expect(within(print(item)).getByText(line)).toBeTruthy();
+    cleanup();
+    expect(within(print({ ...item, sources: [] })).getByText('Live')).toBeTruthy();
+    if (label) expect(print(item).textContent).not.toContain(`reported by ${item.sources[0]!.name}`);
   });
 
   it('is announced by the banner with its label first', () => {

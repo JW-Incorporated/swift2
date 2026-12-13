@@ -5,7 +5,7 @@ import { Radio } from 'lucide-react';
 import type { CurrentItem } from '@swift2/shared';
 import type { EraId } from '@swift2/experience';
 import { formatFullDate } from '@swift2/experience';
-import { currentItemHeadline, currentItemRowLabel, outletFor } from '@swift2/experience';
+import { currentItemHeadline, currentItemRowLabel, currentItemSourceLine } from '@swift2/experience';
 import { useHost } from '../../host/context';
 import { Qualifier } from '../moment/ConfidenceBanner';
 import { MomentVideo } from './MomentVideo';
@@ -45,8 +45,7 @@ function isRemoteUrl(url: string): boolean {
  * icon in a dashed "unconfirmed" card, which would read as a second kind of
  * red flag on top of the live-styling one that's already doing that job.
  *
- * A rumor, debunked or faded item wears its label above the headline, and its
- * outlet is a "source", never "reported by": that reads as a claim of fact.
+ * A rumor, debunked or faded item wears its label above the headline.
  */
 export function CurrentItemCard({
   item,
@@ -63,7 +62,6 @@ export function CurrentItemCard({
   displayDate: string | null;
   onOpen: () => void;
 }) {
-  const outlet = outletFor(item);
   const label = currentItemRowLabel(item.status);
   const { Image } = useHost();
   const [imageFailed, setImageFailed] = useState(false);
@@ -87,7 +85,7 @@ export function CurrentItemCard({
       )}
       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[color:var(--era-accent)]">
         <Radio className="h-3.5 w-3.5" aria-hidden />
-        Live{outlet ? ` · ${label ? 'source:' : 'reported by'} ${outlet}` : ''}
+        {currentItemSourceLine(item)}
       </span>
       {label && (
         <span className="mt-2 block leading-tight">
