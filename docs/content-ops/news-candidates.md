@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 105
+
+## Mckenna Grace Enthusiastically Supports Taylor Swift at Event
+
+- first seen: 2026-12-13 03:37 UTC | category: relationship | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: At The Hollywood Reporter's Women in Entertainment gala, actress Mckenna Grace expressed her admiration for Taylor Swift, declaring herself a huge fan. This showcase of fandom highlights the influence of Swift in the entertainment industry.
+- sources:
+  - [established] The Hollywood Reporter — YouTube channel — https://www.youtube.com/shorts/a3L4F29aLj4
+
+## Joan Cusack Commends Taylor Swift for Toy Story 5 Support
+
+- first seen: 2026-12-13 03:37 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Joan Cusack has expressed her appreciation for Taylor Swift's support of Toy Story 5, acknowledging her contribution of an original song for the film.
+- sources:
+  - [established] The Hollywood Reporter — YouTube channel — https://www.youtube.com/shorts/ff_oatJ-EmY
 
 ## Taylor Swift Shines at Brittany Mahomes' Christmas Party
 
@@ -216,14 +232,6 @@ Stories: 103
 - sources:
   - [unverified] Bleacher Report — https://bleacherreport.com/articles/25544184-taylor-swift-attends-brittany-mahomes-chiefs-holiday-party-new-photos-video
 
-## Taylor Swift Attends Chiefs WAGs Christmas Party with Brittany Mahomes
-
-- first seen: 2026-12-11 22:21 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted at the Chiefs WAGs Christmas Party alongside pregnant Brittany Mahomes, drawing attention to their appearance together. The event featured notable figures from the Chiefs community.
-- sources:
-  - [unverified] E! News — https://www.eonline.com/news/1438779/taylor-swift-attends-brittany-mahomes-chiefs-wags-christmas-party-photos
-
 ## Taylor Swift Shows Excitement Over Gift at Chiefs’ WAGs Exchange
 
 - first seen: 2026-12-11 22:21 UTC | category: sighting | importance: 5
@@ -239,6 +247,14 @@ Stories: 103
 - summary: Claire Kittle, wife of NFL player George Kittle, expressed her amazement after meeting Taylor Swift for the first time. This encounter highlights Swift's influence and the excitement she generates among fans and athletes alike.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/george-kittle-wife-claire-reveals-215926546.html
+
+## Taylor Swift Attends Chiefs WAGs Christmas Party with Brittany Mahomes
+
+- first seen: 2026-12-11 22:21 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted at the Chiefs WAGs Christmas Party alongside pregnant Brittany Mahomes, drawing attention to their appearance together. The event featured notable figures from the Chiefs community.
+- sources:
+  - [unverified] E! News — https://www.eonline.com/news/1438779/taylor-swift-attends-brittany-mahomes-chiefs-wags-christmas-party-photos
 
 ## Taylor Swift Qualifies for Oscar Music Category
 
