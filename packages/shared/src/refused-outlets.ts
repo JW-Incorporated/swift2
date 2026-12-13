@@ -139,6 +139,9 @@ export function isRefusedCreditLine(credit: string | null | undefined): boolean 
   return mentionsAsSource(asText(credit), NAMED_ANY_CASE);
 }
 
+/** The longest image address read; real ones are a few hundred characters. */
+const IMAGE_URL_MAX = 4096;
+
 /** An address with its escapes undone, also where one address is escaped inside another. A malformed escape stays as written. */
 function unescaped(address: string): string {
   let text = address;
@@ -148,16 +151,18 @@ function unescaped(address: string): string {
 
 /** The folders a picture on Yahoo's CDN is filed under. One is its supplier's name: "media.zenfs.com/en/us_magazine_896/...", "media.zenfs.com/en-US/homerun/elle_570/...". */
 function yahooFolders(address: string): string[] {
-  return address.split(/\bzenfs\.com(?=[/\\])/i).slice(1).flatMap((path) => path.split(/[?#]/)[0]!.split(/[/\\]/).slice(0, -1).filter(Boolean));
+  return address.split(/\bzenfs\.com(?::\d*)?(?=[/\\])/i).slice(1).flatMap((path) => path.split(/[?#]/)[0]!.split(/[/\\]/).slice(0, -1).filter(Boolean));
 }
 
 /**
  * True for an image a refused outlet hosts or supplied: on its own server, behind a resizing proxy that
- * carries its address, or on Yahoo's CDN under its name. The seed gate and the news worker both use this one.
+ * carries its address, or on Yahoo's CDN under its name. An address too long to be real is refused unread. The seed gate and the news worker both use this one.
  */
 export function isRefusedImageUrl(url: string | null | undefined): boolean {
-  const address = unescaped(asText(url));
-  return isRefusedUrl(url) || address.split(/(?=https?:[/\\])/i).some(isRefusedUrl)
+  const written = asText(url);
+  if (written.length > IMAGE_URL_MAX) return true;
+  const address = unescaped(written);
+  return isRefusedUrl(written) || address.split(/(?=https?:[/\\])/i).some(isRefusedUrl)
     || yahooFolders(address).some((folder) => isRefusedUrl(folder) || isRefusedCreditLine(folder.replace(/[_.-]+/g, ' ')));
 }
 

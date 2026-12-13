@@ -24,7 +24,7 @@
 // write-knowledge.ts stores that as a null `image_url`; Card 3 is what turns
 // "no image" into a publish-gate hold, not this module.
 
-import { decodeUrlEntities, extractYouTubeId, isAllowlistedImageHost, isRefusedImageUrl } from '@swift2/shared';
+import { decodeUrlEntities, extractYouTubeId, isAllowlistedImageHost, isRefusedImageUrl, isRefusedSource } from '@swift2/shared';
 import { PHOTO_HOST_LEGACY, hostOf } from '../../../../scripts/lib/photo-host-gate.mjs';
 import { runStats } from '../run-stats';
 import type { ClusterSource } from './write-knowledge';
@@ -32,12 +32,14 @@ import type { ClusterSource } from './write-knowledge';
 const USER_AGENT = 'Swift2-ContentFix/1.0 (+https://github.com/JW-Incorporated/swift2)';
 const FETCH_TIMEOUT_MS = 15_000;
 const PAGE_FETCH_BYTES = 1_500_000;
+const MAX_PAGE_FETCHES = 5;
 const SOURCE_TIER_ORDER = ['official', 'established', 'fan', 'unverified'] as const;
 const GOOGLE_NEWS_HOST = /^https?:\/\/news\.google\.com\//i;
 
 /** True when `url` passes the live-feed publication allowlist or the existing
- * PHOTO_HOST_LEGACY grandfather set. */
+ * PHOTO_HOST_LEGACY grandfather set, and is not a refused outlet's picture. */
 export function isAllowedImageHost(url: string): boolean {
+  if (isRefusedImageUrl(url)) return false;
   if (isAllowlistedImageHost(url)) return true;
   const host = hostOf(url);
   if (!host) return false;
@@ -161,12 +163,12 @@ async function firstAllowedPageImage(
 }
 
 /** The sources whose URL is a real publisher link, highest tier first
- * — never a news.google link (resolved to the publisher by
+ * — never a refused outlet, and never a news.google link (resolved to the publisher by
  * resolve-google-news.ts at ingest and again before extract; an unresolved
  * one has no page worth fetching). */
 function rankedSourcesForImage(sources: readonly ClusterSource[]): ClusterSource[] {
   return sources
-    .filter((s) => !GOOGLE_NEWS_HOST.test(s.url))
+    .filter((s) => !GOOGLE_NEWS_HOST.test(s.url) && !isRefusedSource(s))
     .sort((a, b) => SOURCE_TIER_ORDER.indexOf(a.tier) - SOURCE_TIER_ORDER.indexOf(b.tier));
 }
 
@@ -192,7 +194,8 @@ export function officialYouTubeThumbnail(sources: readonly ClusterSource[]): str
 }
 
 /** Resolves the ordered hotlink fallbacks; returns `undefined` when every
- * candidate is absent, unreachable, or disallowed. */
+ * candidate is absent, unreachable, or disallowed. Reads at most
+ * MAX_PAGE_FETCHES article pages. */
 export async function resolveFallbackImage(
   sources: readonly ClusterSource[],
   fetchImpl: typeof fetch = fetch,
@@ -201,7 +204,7 @@ export async function resolveFallbackImage(
   if (thumbnail) return thumbnail;
 
   const trusted = await firstAllowedPageImage(
-    rankedSourcesForImage(sources.filter((source) => source.tier === 'official' || source.tier === 'established')),
+    rankedSourcesForImage(sources.filter((source) => source.tier === 'official' || source.tier === 'established')).slice(0, MAX_PAGE_FETCHES),
     fetchImpl,
   );
   if (trusted.image) return trusted.image;
@@ -213,7 +216,7 @@ export async function resolveFallbackImage(
     if (sources.some((source) => GOOGLE_NEWS_HOST.test(source.url))) runStats.imageGnewsUnresolved++;
     return undefined;
   }
-  return (await firstAllowedPageImage(rest, fetchImpl)).image;
+  return (await firstAllowedPageImage(rest.slice(0, MAX_PAGE_FETCHES - trusted.tried.length), fetchImpl)).image;
 }
 
 /** The single entry point run-extract-stage.ts calls before writeCurrentItem:

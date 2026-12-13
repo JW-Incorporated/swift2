@@ -125,13 +125,13 @@ export function wordCount(text: string): number {
  * for an unparseable URL — never throws, same fail-closed posture as the
  * rest of this gate. */
 export function isAllowlistedImageHost(url: string): boolean {
+  if (isRefusedImageUrl(url)) return false;
   let parsed: URL;
   try {
     parsed = new URL(url);
   } catch {
     return false;
   }
-  if (isRefusedImageUrl(url)) return false;
   const host = parsed.hostname.toLowerCase();
   if (IMAGE_HOST_ALLOWLIST.includes(host)) return true;
   return SCOPED_IMAGE_HOST_ALLOWLIST.some(

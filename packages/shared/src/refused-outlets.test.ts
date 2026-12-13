@@ -312,6 +312,8 @@ describe('isRefusedImageUrl', () => {
     ['the resizer with one slash lost', 'https://s.yimg.com/ny/api/res/1.2/a--/YXBw--/https%3A/media.zenfs.com/en/us_magazine_896/a4a28013'],
     ['a resizer inside a resizer', 'https://s.yimg.com/ny/api/res/1.2/a/b/https%3A%2F%2Fs.yimg.com%2Flo%2Fapi%2Fc%2Fhttps%253A%252F%252Fmedia.zenfs.com%252Fen%252Fpage_six_articles_559%252Fe2c3.jpg'],
     ['an escaped address beside a malformed escape', 'https://s.yimg.com/lo/api/c/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpage_six_articles_559%2Fe2c3.jpg?w=100%'],
+    ['a port after the host', 'https://media.zenfs.com:443/en/us_magazine_896/a'],
+    ['a port inside the resizer', 'https://s.yimg.com/lo/api/c/https%3A%2F%2Fmedia.zenfs.com%3A443%2Fen%2Fpage_six_articles_559%2Fe2c3.jpg'],
     ['capitals', 'https://MEDIA.ZENFS.COM/en/US_Magazine_896/a4a28013'],
     ['backslashes, which a browser reads as slashes', 'https://media.zenfs.com\\en\\us_magazine_896\\a4a28013'],
   ])('refuses %s', (_, url) => {
@@ -322,6 +324,7 @@ describe('isRefusedImageUrl', () => {
     ['an established supplier on the same CDN', 'https://media.zenfs.com/en/people_218/c537ab3e'],
     ["that supplier through AOL's share", 'https://media.zenfs.com/en/aol_people_articles_471/b390e38e'],
     ['a supplier after another folder', 'https://media.zenfs.com/en-US/homerun/elle_570/932921f2'],
+    ['another supplier with a port after the host', 'https://media.zenfs.com:443/en/people_218/c537ab3e'],
     ['AP', 'https://media.zenfs.com/en/ap.org/932921f2'],
     ['the New York Post on that CDN', 'https://media.zenfs.com/en/new_york_post_articles_12/932921f2'],
     ['The Sun on that CDN', 'https://media.zenfs.com/en/the_sun_77/932921f2'],
@@ -347,12 +350,19 @@ describe('isRefusedImageUrl', () => {
     for (const none of [undefined, null, '']) expect(withoutRefusedImage(none)).toBeUndefined();
   });
 
+  it('refuses an address over 4,096 characters, whoever supplied it', () => {
+    const address = 'https://media.zenfs.com/en/people_218/';
+    expect(isRefusedImageUrl(address.padEnd(4096, 'a'))).toBe(false);
+    expect(isRefusedImageUrl(address.padEnd(4097, 'a'))).toBe(true);
+    expect(withoutRefusedImage(address.padEnd(4097, 'a'))).toBeUndefined();
+  });
+
   it('reads a hostile address quickly', () => {
     for (const part of ['zenfs.com/', 'https://', 'https%3A%2F%2F', '%25', '/', 'a/', 'us-', 'us_', '_', 'zenfs.com/en/us_', 'zenfs.com/us_magazine/', 'a.', 'tmz_the_', 'against_the_', ' ']) {
+      const longest = `https://media.zenfs.com/en/${part.repeat(Math.floor(4_000 / part.length))}`;
       const started = performance.now();
-      isRefusedImageUrl(`https://media.zenfs.com/en/${part.repeat(Math.ceil(100_000 / part.length))}`);
-      isRefusedImageUrl(`https://media.zenfs.com/en/${part.repeat(Math.ceil(100_000 / part.length))}/a.jpg`);
-      expect(performance.now() - started, part).toBeLessThan(1_500);
+      for (const address of [longest, `${longest}/a.jpg`, `https://media.zenfs.com/en/${part.repeat(Math.ceil(1_000_000 / part.length))}`]) isRefusedImageUrl(address);
+      expect(performance.now() - started, part).toBeLessThan(500);
     }
   });
 });

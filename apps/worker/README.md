@@ -198,7 +198,7 @@ are never a source. The extract stage drops their articles, links, lead picture 
 facts before the floor; a story only they carry, or whose headline rests on them, ends as `held: refused_outlets_only`
 and is queued again when another outlet reports it (`src/pipeline/story-source-reopen.ts`).
 A picture one of them supplied to Yahoo's CDN (`media.zenfs.com`, `s.yimg.com`) is refused by `isRefusedImageUrl`,
-the check the seed gate uses: it is dropped at ingest, and image resolution moves on to the next source's page.
+the check the seed gate uses: it is dropped at ingest, and image resolution moves on to the next source's page (five pages at most, never a refused outlet's).
 The live feed drops their credits and facts again when it is read.
 
 Before writing, planned rows collapse again by the database conflict key

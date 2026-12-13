@@ -348,6 +348,42 @@ describe("a refused outlet's picture on Yahoo's servers", () => {
     expect(await resolveFallbackImage([yahoo(1, tier), yahoo(2, tier), { ...other, tier }], pages(images))).toBe(GOOD);
   });
 
+  it.each([
+    ['all of one tier', 30, 0],
+    ['three of them trusted', 27, 3],
+  ])('reads five pages at most, %s', async (_, unverified, established) => {
+    const all = [
+      ...Array.from({ length: unverified }, (_source, n) => yahoo(n)),
+      ...Array.from({ length: established }, (_source, n) => yahoo(100 + n, 'established')),
+    ];
+    const fetchImpl = pages(Object.fromEntries(all.map((source) => [source.url, US_WEEKLY])));
+    expect(await resolveFallbackImage([...all, other], fetchImpl)).toBeUndefined();
+    expect(fetchImpl).toHaveBeenCalledTimes(5);
+  });
+
+  it('finds a picture on the fifth page', async () => {
+    const four = [1, 2, 3, 4].map((n) => yahoo(n));
+    const images = { ...Object.fromEntries(four.map((source) => [source.url, US_WEEKLY])), [other.url]: GOOD };
+    expect(await resolveFallbackImage([...four, other], pages(images))).toBe(GOOD);
+  });
+
+  it("never opens a refused outlet's own page", async () => {
+    const refused: ClusterSource[] = [
+      { outletName: 'TMZ', url: 'https://www.tmz.com/a', tier: 'unverified' },
+      { outletName: 'unknown', url: 'https://pagesix.com/a', tier: 'established' },
+    ];
+    const fetchImpl = pages({ 'https://www.tmz.com/a': GOOD, 'https://pagesix.com/a': GOOD, [other.url]: GOOD });
+    expect(await resolveFallbackImage(refused, fetchImpl)).toBeUndefined();
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(await resolveFallbackImage([...refused, other], fetchImpl)).toBe(GOOD);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it('refuses an overlong address on a grandfathered host too', () => {
+    expect(isAllowedImageHost('https://format.creatorcdn.com/a.jpg')).toBe(true);
+    expect(isAllowedImageHost('https://format.creatorcdn.com/'.padEnd(4097, 'a'))).toBe(false);
+  });
+
   it('resolves to nothing when every source carries one, and says so in the stats', async () => {
     resetRunStats();
     expect(await resolveImageUrl(US_WEEKLY, [yahoo(1), yahoo(2)], pages({ [yahoo(1).url]: US_WEEKLY, [yahoo(2).url]: PAGE_SIX }))).toBeUndefined();
