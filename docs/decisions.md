@@ -192,6 +192,35 @@ It needs `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`.
 
 ---
 
+## 2026-12-12 — Each fact of a news story passes the redline screen before it is stored
+
+**Why.** The live feed serves every stored fact of a visible item. The worker screened the headline, lead, body, tags and entities, but not the facts, so a fact the writer left out of the text could still be public.
+
+**Decision (Claude, reversible).**
+
+- **At extraction** (`apps/worker/src/extract/fact-redline.ts`, called by `haiku-client.ts`, so the worker and the backfill both use it): each fact goes through `screenTopic`. A hit drops that fact only, before the judge and the writer see it.
+- **The story is held** when its headline or lead rests on a dropped fact, meaning no remaining fact shares more words with that text. A tie counts as resting on it. The outcome is `skipped: redline`, and no row is written.
+- **Merges** drop an older stored fact that hits.
+- **Last check:** `writeCurrentItem` and the merge screen the facts with the copy. A row with a fact that hits is held as `redline_failed`; a merge rewrite with one is discarded. The pass that finds a missing picture later, and a merge that only supplies one, check the stored facts too.
+
+The rules are unchanged and shared with Clownbot, whose questions need the broad wording. So there are false alarms. Two ordinary phrases are reworded before a fact is screened, and the rest of the fact still meets every rule: revealing a track list, title or date; and being voted Album of the Year or best something. A dismissed lawsuit is not one of them: every rewording tried also let "dismissed the tax evasion lawsuit" through, so such a fact is dropped. The headline, lead and body keep the broad rules.
+
+**Measured 2026-12-12 (read-only).**
+
+| Facts | Hits | Which |
+|---|---|---|
+| 461 on the 51 live items | 0 | none |
+| 154 from 36 stories of 4 to 12 December | 1 | health, `\bdiagnos`: Carly Simon spoke about her Parkinson's diagnosis. The fact is dropped, the story stands |
+| 189 from 46 calibration stories | 1 | location, `\bprivate jet\b`: Nelly said Taylor offered him money, a private jet and a suite. It is the story's main fact, so the story is held |
+
+Both hits are false alarms. The second costs a whole story.
+
+**Alternatives.** Hold the whole story on any hit (loses the Carly Simon tribute). Use the narrower `screenTopicOutput` rules, for all categories (they miss IVF and cheating claims) or for all but body, health, sexuality, relationship and family (they miss "Taylor Swift was sued", "accused of fraud" and a revealing outfit, and still stop "was voted Album of the Year"). Hide facts when the feed is read (the writer would still see them).
+
+**Reversal.** Revert the PR. No stored row was changed.
+
+---
+
 ## 2026-12-12 — One extra rewrite for a story held only for its writing
 
 **Amends** the "Headline retry" point of 2026-12-12 "A story matched to a held item gets its own chance", and the "Known limit" of the fresh-draft checks entry of 2026-12-02 (a third writer call is now allowed, once).
@@ -202,7 +231,7 @@ It needs `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`.
 - **Voice or repetition failed:** the writer is also told to cut background the story does not need.
 - **Same gate, same judge, same thresholds.** If the extra draft fails, the first result stands and the story stays held.
 - **Prompt.** The lead must still not state a reported or rumor fact as settled. The prompt no longer suggests "is said to have", which the draft check rejects.
-- **Sentence splitter.** "E! News", "OK! Magazine" and "Jeopardy! Masters" are one name, not a sentence end.
+- **Sentence splitter.** "E! News", "OK! Magazine" and "Jeopardy! Masters" are one name, not a sentence end. The fact screen's lead check uses the same splitter.
 - **Log.** `news-worker: writing_hold` gives scores, reasons and a lead excerpt. The run logs are public, so all text is withheld when the draft, a judge reason or a fact trips the redline screen.
 
 **Why.** From 1 to 12 December, 18 stories passed the importance gate and 13 were held for writing. In a replay, 15 of 18 runs spent their only rewrite on a mechanical check, so the writer never heard the judge.

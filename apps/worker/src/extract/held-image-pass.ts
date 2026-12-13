@@ -9,6 +9,7 @@ import { evaluateCurrentItemQuality, outletLabel } from '@swift2/shared';
 import { screenTopic } from '@swift2/shared/redline';
 import type { SourceTier } from '@swift2/shared/news';
 import { resolveSourceUrls } from '../sources/resolve-google-news';
+import { factsAreClean } from './fact-redline';
 import { resolveImageUrl } from './image-resolve';
 
 const HELD_WINDOW_DAYS = 7;
@@ -72,7 +73,7 @@ export async function reresolveHeldImages(
         summary: row.summary,
         detail: row.detail,
         imageUrl: image,
-        redlineOk: clean([row.headline, row.summary, row.detail]),
+        redlineOk: clean([row.headline, row.summary, row.detail]) && factsAreClean(row.facts),
         facts: row.facts ?? null,
         sources: (row.sources ?? []).map((s) => ({ name: s.name, url: s.url })),
       });
