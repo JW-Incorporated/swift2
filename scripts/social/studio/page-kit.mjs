@@ -180,6 +180,13 @@ export function installPageKit() {
           ),
         );
       };
+      /** An open page or menu lies over it, so nobody can read it. */
+      const covered = (el, box) => {
+        const x = (Math.max(0, box.left) + Math.min(innerWidth, box.right)) / 2;
+        const y = (Math.max(0, box.top) + Math.min(innerHeight, box.bottom)) / 2;
+        const over = document.elementFromPoint(x, y)?.closest('[role="dialog"], [aria-modal]');
+        return Boolean(over) && !over.contains(el);
+      };
       const images = [...document.images]
         .filter((img) => inView(img.getBoundingClientRect()))
         .map((img) => img.currentSrc || img.src);
@@ -194,7 +201,8 @@ export function installPageKit() {
         )
           continue;
         range.selectNodeContents(node);
-        if (inView(range.getBoundingClientRect())) text.push(node.data.trim());
+        const box = range.getBoundingClientRect();
+        if (inView(box) && !covered(node.parentElement, box)) text.push(node.data.trim());
       }
       const items = [...document.querySelectorAll('[data-ll-item]')]
         .filter((el) => showing(el))

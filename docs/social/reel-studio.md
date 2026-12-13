@@ -27,7 +27,9 @@ ffmpeg call 6, a whole render 25 (`limits.mjs`).
 One JSON file per reel in `studio/reels/`. All times are beats of its track.
 The contract is `schema.mjs`: unknown fields are refused. `reelFindings(reel,
 archive)` in `check-reel.mjs` runs every check that needs no browser; a planner
-should call it on each draft.
+should call it on each draft. To choose a story, ask `storyFault(story,
+{ wholePage })` in `standing.mjs` first: it gives the reason a reel may not show
+it, or null.
 
 - `track`: `glasshouse` (bright, 120 bpm), `night-bus` (skipping, 129 bpm) or
   `shed` (dark then open, 90 bpm). Each track's `marks` in `music/tracks.mjs`
@@ -40,8 +42,9 @@ should call it on each draft.
 - `scenes`: name to `{ scene, ...options }`; the options are in
   `scene-options.mjs`. A scene that shows a story or a clue names the `era` it is
   shown under. If the archive files it under another, or its title opens with
-  another album, `crossEra` must say why that is meant, in a sentence. The page
-  is then filmed with its date but without the era word beside it.
+  another album, it is refused unless `CROSS_ERA` in `stories.mjs` lists that story
+  with that one era. `crossEra` then carries the reason in a sentence, and the page
+  is filmed with its date but without the era word beside it.
 - `shots`: what is on screen, with no gaps or overlaps. `in` is seconds into the
   film; `sync: { mark, beat }` puts a moment of the film (a tap, a result) on a
   beat instead. `speed` is a number or a ramp `[[beat, speed], ...]`. `cam` is a
@@ -62,15 +65,21 @@ should call it on each draft.
   up in the local archive and in the one the live site serves. A stated
   confidence must be `official` or `confirmed_interview`. Most of the archive
   states none; those pass only with an official or established source on the
-  repo's list (`standing.mjs`). A whole story page may carry no open rumor.
-- **A blocked topic**, politics included, by a story's words or its sources
-  (`topics.mjs`).
+  repo's list, on a link that can belong to that outlet (`standing.mjs`). A whole
+  story page may carry no open rumor, and no word such as "reportedly".
+- **A blocked topic** (`topics.mjs`): relationships, dating, breakups, engagement,
+  marriage, children, health, family trouble, politics, deaths, threats and
+  courts. It is read from a story's tags, headline, summary, body and sources. The
+  words are the shared `SENSITIVE` list of `../links/topics.mjs` and the site's
+  redline gates, plus what only reels refuse. A story tagged Music may be about
+  love in general, never about hers.
 - **Anything else on screen.** The stage takes off the page every card and link
   for a story, look or theory that would be refused. What was really showing is
   then audited five times a second: ids, titles, hedging words, cookie banners
   and refused outlets' photos.
 - **The wrong page**: a bad status, an error page, a title that is not the era,
-  thread or story asked for, or a photo that did not load.
+  thread or story asked for, or a photo that did not load. A photo gets 12 s and
+  one more try; the message then names it and its story, so another can be taken.
 - **A bad file**: blank for over 0.3 s or still for over 1.2 s anywhere, a track
   that clips or misses its loudness, text that is too small, too brief or outside
   the safe area, or a file outside `VIDEO_BOUNDS`.

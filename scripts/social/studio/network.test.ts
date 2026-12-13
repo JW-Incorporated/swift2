@@ -1,5 +1,5 @@
 // A daily run meets slow servers and dead photos; it retries, then names what failed.
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -7,7 +7,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { loadPublished } from './archive.mjs';
 import { deadPhoto } from './page-check.mjs';
 import { LIMITS } from './limits.mjs';
-import { cacheNetwork } from './stage.mjs';
+import { shownCard } from './scenes/kit.mjs';
+import { STAGE_CSS, cacheNetwork } from './stage.mjs';
 
 const folders: string[] = [];
 afterEach(async () => {
@@ -43,6 +44,24 @@ describe('the live check', () => {
     ).rejects.toThrow('answered 404 for current.json');
     expect(gone).toHaveBeenCalledTimes(1);
   });
+});
+
+it('names a story that has no card, instead of waiting for it', async () => {
+  const page = (found: boolean) => ({
+    locator: () => ({
+      waitFor: async () => {
+        if (!found) throw new Error('timeout');
+      },
+    }),
+  });
+  await expect(shownCard(page(true), 'vault-red-a')).resolves.toBeTruthy();
+  await expect(shownCard(page(false), 'vault-red-a')).rejects.toThrow('vault-red-a has no card');
+});
+
+it('keeps the daily era secret off camera, by the name the site gives it', () => {
+  const card = readFileSync('packages/ui/src/reader/era/EraSecretCard.tsx', 'utf8');
+  expect(card).toContain('aria-label={`Era secret');
+  expect(STAGE_CSS).toContain('[aria-label^="Era secret"]');
 });
 
 describe('a photo', () => {

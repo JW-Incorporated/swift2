@@ -17,9 +17,9 @@ const TITLE_WAIT_MS = 12_000;
 /** 432x768 CSS px: the `reel` viewport of capture-targets.mjs. Scale 2.5 is 1080x1920; detail scenes ask for more. */
 export const STAGE = Object.freeze({ width: 432, height: 768, scale: 2.5, fps: 60 });
 
-/** Off camera: floating widgets, the era heroes' lyric line (no lyrics in social, guardrail 2) and theory marks. */
+/** Off camera: floating widgets, the era heroes' lyric line (no lyrics in social, guardrail 2), theory marks, and the era secret, which is another one every day and no check knows. */
 export const STAGE_CSS = `
-[data-social-hide], nextjs-portal { display: none !important }
+[data-social-hide], nextjs-portal, [aria-label^="Era secret"] { display: none !important }
 html { scroll-behavior: auto !important; scrollbar-width: none }
 ::-webkit-scrollbar { display: none }
 * { caret-color: transparent }
