@@ -29,6 +29,7 @@ import {
 import {
   composeForStory, createJudgeStore, createWriterStore, hasFacts, rewriteMergedForStory, tierFloorHold, writerMode,
 } from './v2-stage';
+import { HEADLINE_ONLY_HOLD, withoutHeadlineFacts } from './facts';
 import { loadPendingStories, recordV2Attempt } from './v2-retry';
 import { runShadow } from './v2-shadow';
 import {
@@ -167,6 +168,12 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           await recordV2Attempt(db, result, story.id, story.v2_attempts, 'missing_facts');
           continue;
         }
+        // Only a headline was readable, or the item's own headline rests on one: nothing to judge or write. Otherwise a headline fact beside a real one is dropped, so the writer never sees it.
+        const realFacts = writerV2 && hasFacts(currentItem) ? withoutHeadlineFacts(currentItem.facts) : undefined;
+        const headlineFacts = realFacts ? (currentItem?.facts ?? []).filter((fact) => !realFacts.includes(fact)) : [];
+        const headlineOnly = Boolean(currentItem && realFacts && headlineFacts.length > 0
+          && (realFacts.length === 0 || restsOnDropped(currentItem.headline, realFacts, headlineFacts, true)));
+        if (currentItem && realFacts && !headlineOnly) currentItem = { ...currentItem, facts: realFacts };
         const imageUrl = currentItem
           ? await resolveImageUrl(isRefusedUrl(story.top_image_url) ? null : story.top_image_url, sources)
           : undefined;
@@ -177,6 +184,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           let kept = false;
           const floorHold = writerV2 && hasFacts(currentItem) ? tierFloorHold(currentItem, sources) : undefined;
           if (floorHold) decision = { action: 'hold', reason: 'below_tier_floor' };
+          else if (headlineOnly) decision = { action: 'hold', reason: HEADLINE_ONLY_HOLD };
           else try {
             const candidates = await loadDedupeCandidates(db, CURRENT_ERA_ID);
             const gateOptions = writerV2
@@ -207,6 +215,11 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
             recordV2Hold(result, 'below_tier_floor');
             logExtractOutcome('held', 'below_tier_floor', story.id, currentItem.headline, sources);
             await recordExtractOutcome(db, result, story.id, 'below_tier_floor', floorHold.holdReason, { sources });
+          } else if (headlineOnly) {
+            // No row, so a later report of the event is judged on its own, and no merge can put the headline fact on a live item.
+            recordV2Hold(result, HEADLINE_ONLY_HOLD);
+            logExtractOutcome('held', HEADLINE_ONLY_HOLD, story.id, currentItem.headline, sources);
+            await recordExtractOutcome(db, result, story.id, 'held', HEADLINE_ONLY_HOLD, { sources });
           } else if (decision.action === 'hold') {
             result.dedupeHeld += 1;
             errors.push(`dedupe gate held story ${story.id}: ${decision.reason}`);

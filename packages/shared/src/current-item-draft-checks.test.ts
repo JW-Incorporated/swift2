@@ -49,6 +49,12 @@ describe('process text', () => {
   it.each([
     ['Based on the provided facts, the set ran long.', 'process_text:the provided facts'],
     ['The store lists the vinyl [f1] beside a countdown.', 'process_text:leaked fact id'],
+    ['Randy Newman picked up an honor, and a headline says Taylor was the one paying tribute to him.', 'process_text:the material speaks'],
+    ['The available report doesn’t say where she sat.', 'process_text:the material speaks'],
+    ['A published report credits Taylor with honoring Newman.', 'process_text:the material speaks'],
+    ['The recognition comes from the society, and the news credits Taylor with honoring Newman at it.', 'process_text:the news credits'],
+    ['The word of the honor traces back to a single headline.', 'process_text:comes from a headline'],
+    ['We could not open the full article.', 'process_text:could not read'],
   ])('flags %s', (sentence, reason) => {
     expect(reasons(sentence)).toEqual([reason]);
   });
@@ -56,6 +62,12 @@ describe('process text', () => {
   it.each([
     'The storefront and the official site both picked up a wave of changes, with new listings for digital buyers.',
     'Fans flagged the tracklist change within hours.',
+    'Billboard reports the ranking, and the news came on Monday.',
+    'She said the headline made her laugh.',
+    'The Billboard report says the single held at No. 1.',
+    'The Hollywood Reporter says she spoke for ten minutes.',
+    'The song comes from the film, and the story says a lot about her.',
+    'Fans could not open the store page for an hour.',
     'Ticket alerts went out on Monday morning.',
     'Given context from the 2019 interview, the line reads differently now.',
     'The settlement turns on the facts given by both sides.',

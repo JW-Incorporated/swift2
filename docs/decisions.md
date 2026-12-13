@@ -298,6 +298,37 @@ Both hits are false alarms. The second costs a whole story.
 
 ---
 
+## 2026-12-12 — One extra rewrite for a story held only for its writing
+
+**Amends** the "Headline retry" point of 2026-12-12 "A story matched to a held item gets its own chance", and the "Known limit" of the fresh-draft checks entry of 2026-12-02 (a third writer call is now allowed, once).
+
+**Decision (Claude, reversible).** A story held for any `writing_quality:*` reason gets one extra rewrite in the same cycle (`apps/worker/src/extract/writing-retry.ts`). It replaces the retry for a repeated headline. The correction of a headline the judge rejected stays, and uses the same single try.
+
+- **Both kinds of fault are fed back.** A second draft stopped by a mechanical check is now also scored by the judge, for its reasons only: a good score cannot lift the hold. The writer gets its rejected draft, each fault in words, and what the first draft was sent back for.
+- **Voice or repetition failed:** the writer is also told to cut background the story does not need.
+- **Same gate, same judge, same thresholds.** If the extra draft fails, the first result stands and the story stays held.
+- **Prompt.** The lead must still not state a reported or rumor fact as settled. The prompt no longer suggests "is said to have", which the draft check rejects.
+- **Sentence splitter.** "E! News", "OK! Magazine" and "Jeopardy! Masters" are one name, not a sentence end. The fact screen's lead check uses the same splitter.
+- **Copy that describes our material never publishes** ("a headline says", "a published report credits"): four more `process_text` patterns, which also block a rewrite.
+- **Judge prompt.** A planned event told as done is an invented event, unless a fact or context item says it happened.
+- **An error while scoring a held draft costs only the advice.** The story is still held, stored and finished.
+- **Headline-only hold (`headline_only`).** When every fact only repeats a headline ("A headline reports that..."), no article was read. The story stops before the importance judge and the writer, at no Opus cost. It writes no row, so the event stays open: a later report is judged on its own, and the story itself is queued again when an article by another outlet joins it (`story-source-reopen.ts`, the same path as a story held for its refused outlets). Beside a real fact, the headline fact is dropped, unless the item's own headline rests on it: then the story is held too (the reviewer estimates 2 more in the replay). In a replay of the 474 stories since 1 December the first rule held 14, all with no readable article and one claim, and none of the 51 live items.
+- **Log.** `news-worker: writing_hold` gives scores, reasons and a lead excerpt. The run logs are public, so when anything in the story trips the redline screen or rests on a refused outlet, only rule codes and scores are printed. The `draft check` line no longer prints `matched=`, for the same reason.
+
+**Why.** From 1 to 12 December, 18 stories passed the importance gate and 13 were held for writing. In a replay, 15 of 18 runs spent their only rewrite on a mechanical check, so the writer never heard the judge.
+
+**Measured (9 held or published stories, 2 runs each, real writer and judge).** 4 of 18 runs passed before, 9 of 18 in a first version and 16 of 18 in this one. The drafts are of about the same quality, and the judge is noisy: the same 91 drafts, judged with the old and the new judge prompt, passed 35 and 37 times, and the verdict changed on 18 of them. So more held stories get published, but how many more is uncertain. The runs were made before the headline-only hold.
+
+**Cost.** At most 3 more Opus calls per held story (judge the second draft, write, judge), or 4 when a headline is corrected, inside the existing writer, judge and importance budgets.
+
+**Known limit.** The rule reads the wording of the fact. In the same replay 24 more stories without a readable article had their headline written as a plain fact, and go on.
+
+**Alternatives.** More tries (one more draw also means one more chance for a weak draft to pass); lower thresholds (rejected: the bar stays).
+
+**Reversal.** Revert the PR.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.

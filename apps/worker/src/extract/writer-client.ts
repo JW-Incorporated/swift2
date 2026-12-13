@@ -35,6 +35,8 @@ export interface WriterInput {
   model?: string;
   /** One-shot rewrite: the gate's reasons the previous attempt was rejected. */
   rewriteReasons?: readonly string[];
+  /** The rejected draft those reasons are about, when the writer should revise it rather than start again. */
+  previousDraft?: { lead: string; body: string };
 }
 
 export interface WriterCitation {
@@ -83,6 +85,9 @@ export function buildUserMessage(input: WriterInput): string {
     '</context>',
   ];
   if (input.rewriteReasons && input.rewriteReasons.length > 0) {
+    if (input.previousDraft) {
+      lines.push('', '<previous_draft>', `LEAD: ${stripFences(input.previousDraft.lead)}`, `BODY: ${stripFences(input.previousDraft.body)}`, '</previous_draft>');
+    }
     lines.push(
       '',
       'YOUR PREVIOUS DRAFT WAS REJECTED. Fix every reason below, change nothing else about the rules:',
