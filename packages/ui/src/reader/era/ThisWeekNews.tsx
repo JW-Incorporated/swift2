@@ -3,9 +3,10 @@
 import { useId, useState } from 'react';
 import { ChevronDown, Radio } from 'lucide-react';
 import type { CurrentItem } from '@swift2/shared';
-import { isWeekNewsPinned, outletFor, type FilterId } from '@swift2/experience';
+import { currentItemRowLabel, isWeekNewsPinned, outletFor, type FilterId } from '@swift2/experience';
 import { useHost } from '../../host/context';
 import { cn } from '../lib/utils';
+import { Qualifier } from '../moment/ConfidenceBanner';
 import { SCRUBBER_GUTTER_SYMMETRIC_CLASS } from '../shell/timelineScrubberLayout';
 
 function isRemoteUrl(url: string): boolean {
@@ -30,12 +31,12 @@ function shortDate(observedOn: string): string {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
 
-function Thumb({ item }: { item: CurrentItem }) {
+function Thumb({ item, className }: { item: CurrentItem; className?: string }) {
   const { Image } = useHost();
   const [failed, setFailed] = useState(false);
   if (!item.imageUrl || failed) return null;
   return (
-    <span className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-lg">
+    <span className={cn('relative block h-14 w-14 shrink-0 overflow-hidden rounded-lg', className)}>
       <Image
         src={item.imageUrl}
         alt=""
@@ -69,6 +70,7 @@ export function ThisWeekNews({
   const panelId = useId();
   if (items.length === 0 || !isWeekNewsPinned(filters)) return null;
   const count = `${items.length} ${items.length === 1 ? 'story' : 'stories'}`;
+  const newestLabel = currentItemRowLabel(items[0]!.status);
   const toggle = () => setExpanded((v) => !v);
   const focusRing =
     'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--era-accent)]';
@@ -91,6 +93,12 @@ export function ThisWeekNews({
             This week&apos;s news
           </span>
           <span className="shrink-0 text-xs text-[color:var(--era-ink-soft)]">{count}</span>
+          {!expanded && newestLabel && (
+            <Qualifier
+              label={newestLabel}
+              className="ml-0 hidden shrink-0 text-[color:var(--era-ink)] sm:inline-flex"
+            />
+          )}
           {!expanded && (
             <span className="hidden min-w-0 flex-1 truncate text-sm sm:block">{items[0]!.headline}</span>
           )}
@@ -107,6 +115,7 @@ export function ThisWeekNews({
               {items.map((item) => {
                 const outlet = outletLabel(item);
                 const date = shortDate(item.observedOn);
+                const label = currentItemRowLabel(item.status);
                 return (
                   <li key={item.id}>
                     <button
@@ -114,8 +123,14 @@ export function ThisWeekNews({
                       onClick={() => onOpen(item)}
                       className={cn('flex w-full items-center gap-3 px-3 py-2.5 text-left', focusRing)}
                     >
-                      <Thumb item={item} />
+                      {/* Below 20em (a phone at 200% zoom) a labelled row gives the picture's room to the words. */}
+                      <Thumb item={item} className={label && 'max-[20em]:hidden'} />
                       <span className="min-w-0 flex-1">
+                        {label && (
+                          <span className="mb-1 block leading-tight">
+                            <Qualifier label={label} className="ml-0 text-[color:var(--era-ink)]" />{' '}
+                          </span>
+                        )}
                         <span className="line-clamp-2 block text-sm font-medium leading-snug">
                           {item.headline}
                         </span>

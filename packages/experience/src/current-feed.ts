@@ -233,6 +233,23 @@ export const CURRENT_ITEM_STATUS_COPY: Record<CurrentItemStatus, { label: string
   },
 };
 
+/** Which statuses a "This week's news" row names (owner 2026-12-13: a rumor,
+ * never `reported` or `confirmed`). `debunked` and `faded` are named too, so a
+ * claim that fell through is never listed as plain fact. A Record, so a new
+ * status has to be decided here. */
+const ROW_NAMES_STATUS: Record<CurrentItemStatus, boolean> = {
+  rumor: true,
+  reported: false,
+  confirmed: false,
+  debunked: true,
+  faded: true,
+};
+
+/** The label a news row wears, in the words its opened item uses; undefined for none. */
+export function currentItemRowLabel(status: CurrentItemStatus): string | undefined {
+  return ROW_NAMES_STATUS[status] ? CURRENT_ITEM_STATUS_COPY[status].label : undefined;
+}
+
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** A moment counts as news only when it went live within this many days of the event. */
