@@ -114,7 +114,7 @@ import { postVideoToX, postVideoToInstagram } from './lib/platforms-video.mjs';
 import { makeGraph, scrub } from './lib/reply-sources.mjs';
 import { asPosterItem, isVideoItem } from './lib/video-item.mjs';
 import { mediaReader } from './lib/media-file.mjs';
-import { isReelItem } from './lib/reel-item.mjs';
+import { isReelItem, validateReelItem } from './lib/reel-item.mjs';
 import { runReelLane } from './lib/reel-lane.mjs';
 import { reelAdapters } from './lib/platforms-reel.mjs';
 import { liveFreeze } from './lib/live-freeze.mjs';
@@ -401,7 +401,18 @@ export async function main() {
       continue;
     }
 
-    (isReelItem(entry.data) ? reels : validQueued).push(entry);
+    if (!isReelItem(entry.data)) {
+      validQueued.push(entry);
+      continue;
+    }
+    // One bad item must not stop the reels behind it, so its shape is checked here, alone.
+    const findings = validateReelItem(entry.data, { file: entry.file });
+    if (!findings.length) reels.push(entry);
+    else {
+      const failureReason = `This reel cannot be posted: ${findings.join(' ')}`;
+      await moveToFailed(failedDir, entry, { ...entry.data, failureReason, lastAttemptAt: now.toISOString() });
+      outcomes.push({ kind: OUTCOME.FAILED, file: entry.file, platform: 'reels', error: failureReason });
+    }
   }
 
   const { abortReason } = await postPhotos({ validQueued, outcomes, now, postedDir, failedDir });

@@ -75,7 +75,7 @@ describe('social-poster.yml — social-ledger direct-push dedupe (issue #2040)',
     const forLoopMatch = wf.match(/for d in ([^;]+); do/);
     expect(forLoopMatch).not.toBeNull();
     const dirs = forLoopMatch![1].trim().split(/\s+/);
-    expect(dirs).toEqual(['social/posted', 'social/failed', 'social/feedback']);
+    expect(dirs).toEqual(['social/posted', 'social/failed', 'social/feedback', 'social/reel-state']);
     expect(dirs).not.toContain('social/queue');
   });
 
@@ -176,11 +176,21 @@ describe('social-poster.yml — social-ledger direct-push dedupe (issue #2040)',
 
 describe('social-poster.yml — what a reel needs', () => {
   const wf = read('.github/workflows/social-poster.yml');
-  it('has no time limit that could cut off a 20-minute TikTok post', () => {
-    for (const [, minutes] of wf.matchAll(/^\s*timeout-minutes:\s*(\d+)/gm)) expect(Number(minutes)).toBeGreaterThanOrEqual(45);
+  const step = (name: string) => wf.slice(wf.indexOf(`- name: ${name}`), wf.indexOf('\n      - name:', wf.indexOf(`- name: ${name}`) + 1));
+  it('stops a hung post step within the hour, and leaves the job time to save the records', () => {
+    const limits = [...wf.matchAll(/^( *)timeout-minutes: (\d+)$/gm)].map(([, indent, m]) => [indent.length, Number(m)]);
+    expect(limits).toEqual([[4, 75], [8, 45]]);
+    expect(step('Post due queue items')).toContain('timeout-minutes: 45');
   });
-  it('hands the post step a token that can read the freeze live', () => {
-    expect(wf.split('FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}').length - 1).toBe(1);
+  it('keeps the broad token out of the post step: only the freeze reader gets it', () => {
+    expect(step('Post due queue items')).not.toContain('SOCIAL_POSTER_PAT');
+    expect(step('Post due queue items')).toContain('FREEZE_READER_DIR: ${{ runner.temp }}/freeze-reader');
+    expect(step('Start the freeze reader')).toContain('FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}');
+    expect(wf.split('FREEZE_READ_TOKEN').length - 1).toBe(1);
+  });
+  it('never folds an open reel into main', () => {
+    expect(step('Fold ledger back into main (via PR')).not.toContain('reel-state');
+    expect(step('Fold back via a timestamped PR')).not.toContain('reel-state');
   });
 });
 

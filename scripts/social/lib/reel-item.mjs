@@ -26,6 +26,8 @@ const isTextList = (v) => Array.isArray(v) && v.length > 0 && v.every(isText);
 export const isReelItem = (item) => item?.mediaKind === REEL_KIND;
 export const reelPosterPath = (reelId) => `${REEL_POSTER_PREFIX}${reelId}.jpg`;
 export const reelAssetName = (item) => `${item.reelId}-${item.video.sha256.slice(0, 12)}.mp4`;
+/** Same caption, whatever a platform did to the spaces. */
+export const sameCaption = (a, b) => String(a ?? '').replace(/\s+/g, ' ').trim() === String(b ?? '').replace(/\s+/g, ' ').trim();
 /** One record per piece AND platform: this name is the double-post key. */
 export const reelRecordName = (reelId, platform) => `${reelId}--${platform}.json`;
 
@@ -61,6 +63,7 @@ export const compareReels = (a, b) =>
 
 /** Shape findings for a reel item; `[]` when it is sound. `file` is its queue file name. */
 export function validateReelItem(item, { file } = {}) {
+  if (item === null || typeof item !== 'object' || Array.isArray(item)) return ['not a JSON object'];
   const findings = [];
   const need = (ok, message) => ok || findings.push(message);
 

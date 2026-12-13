@@ -1,14 +1,14 @@
 // The outlet adapters against a fetch router that throws on any address it does
 // not know, so no test can reach a platform.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { facebook, facebookVideoState, instagram, tiktokAdapter } from './platforms-reel.mjs';
+import { facebook, facebookVideoState, instagram } from './platforms-reel.mjs';
 import { REEL_BYTES, reelItem } from './reel-test-item.ts';
 
 const isFrozen = async () => false;
-const env = { IG_ACCESS_TOKEN: 'ig-token', IG_BUSINESS_ACCOUNT_ID: 'ig', FB_PAGE_ID: 'page', ZERNIO_API_KEY: 'z-key' };
+const env = { IG_ACCESS_TOKEN: 'ig-token', IG_BUSINESS_ACCOUNT_ID: 'ig', FB_PAGE_ID: 'page' };
 const ctx = { item: reelItem(), bytes: REEL_BYTES, file: '/tmp/reel.mp4', env, sleep: async () => {}, log: () => {}, isFrozen };
 const G = 'https://graph.facebook.com/v25.0';
-type Answer = { status?: number; json?: unknown; raw?: string } | Error;
+type Answer = { status?: number; json?: unknown; raw?: string; location?: string } | Error;
 type Call = { method: string; url: string; init: { headers?: Record<string, string>; body?: unknown } };
 
 /** `routes`: "METHOD url-prefix" -> one answer, or a list used in turn (the last one repeats). */
@@ -25,7 +25,7 @@ function router(routes: Record<string, Answer | Answer[]>) {
     used.set(key, n + 1);
     const a = list[Math.min(n, list.length - 1)];
     if (a instanceof Error) throw a;
-    return new Response(a.raw ?? JSON.stringify(a.json ?? {}), { status: a.status ?? 200 });
+    return new Response(a.raw ?? JSON.stringify(a.json ?? {}), { status: a.status ?? 200, headers: a.location ? { location: a.location } : {} });
   }));
   return calls;
 }
@@ -49,9 +49,22 @@ describe('instagram', () => {
     expect(calls.some((c) => c.url.includes('media_publish'))).toBe(false);
   });
 
+  it('gives the address instead when Instagram does not take the upload, and publishes nothing', async () => {
+    const asset = 'https://release-assets.githubusercontent.com/x?sig=1';
+    const calls = router({ [`POST ${G}/ig/media`]: [{ status: 400, json: { error: { message: 'not for this app' } } }, { json: { id: 'c2' } }], 'HEAD https://github.com/JW-Incorporated/swift2/releases/download/social-reels/': { status: 302, location: asset }, [`GET ${G}/c2?fields=status_code`]: { json: { status_code: 'FINISHED' } } });
+    expect(await instagram.prepare(ctx)).toEqual({ containerId: 'c2' });
+    expect(JSON.parse(String(calls.filter((c) => c.url === `${G}/ig/media`)[1].init.body))).toMatchObject({ video_url: asset, media_type: 'REELS' });
+    expect(calls.some((c) => c.url.includes('media_publish'))).toBe(false);
+  });
+
+  it('never hands Instagram an address outside GitHub', async () => {
+    router({ 'HEAD https://github.com/': { status: 302, location: 'https://evil.example/x' } });
+    await expect(instagram.prepareBy('address', ctx)).rejects.toThrow(/no address/);
+  });
+
   it('never sends the token to an upload address on another host', async () => {
     const calls = router({ [`POST ${G}/ig/media`]: { json: { id: 'c1', uri: 'https://rupload.facebook.com.evil.example/x' } } });
-    await expect(instagram.prepare(ctx)).rejects.toThrow(/unexpected host/);
+    await expect(instagram.prepareBy('upload', ctx)).rejects.toThrow(/unexpected host/);
     expect(calls).toHaveLength(1);
   });
 
@@ -72,8 +85,31 @@ describe('instagram', () => {
   });
 
   const listed = (data: unknown) => ({ [`GET ${G}/ig/media?`]: { json: { data } } });
+  const at = (hoursAgo: number) => new Date(Date.now() - hoursAgo * 3_600_000).toISOString();
+  const reel = (id: string, hoursAgo: number, caption = ctx.item.body) => ({ id, caption, media_product_type: 'REELS', permalink: `https://ig/${id}`, timestamp: at(hoursAgo) });
+  it('does not take an older reel with the same caption for this one', async () => {
+    router(listed([reel('old', 5)]));
+    expect(await instagram.find(ctx)).toEqual({ state: 'absent' });
+  });
+  it('reads on until it has covered the time since the piece could first go out', async () => {
+    const late = { ...ctx, item: reelItem({ scheduledAt: at(10) }) };
+    const page = (data: unknown, cursor?: string) => ({ json: { data, ...(cursor ? { paging: { next: 'https://x/?access_token=t', cursors: { after: cursor } } } : {}) } });
+    const calls = router({ [`GET ${G}/ig/media?`]: [page([reel('a', 1, 'other')], 'c-1'), page([reel('hit', 9)], 'c-2'), page([reel('b', 11)], 'c-3')] });
+    expect(await instagram.find(late)).toMatchObject({ state: 'live', id: 'hit' });
+    expect(calls.map((c) => new URL(c.url).searchParams.get('after'))).toEqual([null, 'c-1', 'c-2']);
+  });
+  it.each([
+    ['an entry has no time', { data: [{ id: 'x', caption: ctx.item.body, media_product_type: 'REELS' }] }],
+    ['the list never ends', { data: [reel('x', 0, 'other')], paging: { next: 'n', cursors: { after: 'same' } } }],
+    ['the next page cannot be reached', { data: [reel('x', 0, 'other')], paging: { next: 'n' } }],
+  ])('does not say "absent" when %s', async (_n, json) => {
+    router({ [`GET ${G}/ig/media?`]: { json } });
+    await expect(instagram.find(ctx)).rejects.toThrow();
+    router({ [`GET ${G}/ig/media?`]: { json }, [`GET ${G}/c1?`]: { json: { status_code: 'FINISHED' } } });
+    expect(await instagram.settle(ctx, { containerId: 'c1' })).toMatchObject({ state: 'unknown' });
+  });
   it('finds the piece by its caption, among reels only', async () => {
-    router(listed([{ id: 'p', caption: ctx.item.body, media_product_type: 'FEED' }, { id: 'r', caption: ` ${ctx.item.body}\n`, media_product_type: 'REELS', permalink: 'https://ig/r' }]));
+    router(listed([{ id: 'p', caption: ctx.item.body, media_product_type: 'FEED', timestamp: at(0) }, { id: 'r', caption: ` ${ctx.item.body}\n`, media_product_type: 'REELS', permalink: 'https://ig/r', timestamp: at(0) }]));
     expect(await instagram.find(ctx)).toEqual({ state: 'live', id: 'r', url: 'https://ig/r' });
     router(listed([]));
     expect(await instagram.find(ctx)).toEqual({ state: 'absent' });
@@ -124,79 +160,21 @@ describe('facebook', () => {
   });
 
   it.each([
+    ['published', { video_status: 'ready', publishing_phase: { publish_status: 'published' } }, 0, { state: 'live', id: 'v1' }],
+    ['without a status', undefined, 0, { state: 'unknown', handle: { videoId: 'v1' } }],
+    ['still processing', { video_status: 'processing' }, 0, { state: 'unknown', handle: { videoId: 'v1' } }],
+    ['refused', { video_status: 'error' }, 0, { state: 'absent' }],
+    ['published before this piece could go out', { video_status: 'ready', publishing_phase: { publish_status: 'published' } }, 5, { state: 'absent' }],
+  ])('a video with this caption that is %s', async (_n, s, hoursAgo, expected) => {
+    router({ ...token, [`GET ${G}/page/video_reels?`]: { json: { data: [{ id: 'v1', description: ctx.item.body, status: s, created_time: new Date(Date.now() - hoursAgo * 3_600_000).toISOString() }] } } });
+    expect(await facebook.find(ctx)).toMatchObject(expected);
+  });
+
+  it.each([
     [undefined, 'unknown'],
     [{ video_status: 'processing' }, 'unknown'],
     [{ video_status: 'upload_complete', publishing_phase: { status: 'not_started' } }, 'absent'],
     [{ video_status: 'ready', publishing_phase: { publish_status: 'published' } }, 'live'],
     [{ video_status: 'ready', publishing_phase: { publish_status: 'error' } }, 'absent'],
   ])('reads %j as %s', (s, state) => expect(facebookVideoState(s)).toBe(state));
-});
-
-describe('tiktok, through the other builder\'s module', () => {
-  const stub = (impl: (...a: never[]) => unknown) => {
-    const postTikTokVideo = vi.fn(impl as never);
-    return { postTikTokVideo, adapter: tiktokAdapter(async () => ({ postTikTokVideo }) as never) };
-  };
-
-  it('calls it with exactly the agreed arguments', async () => {
-    const { adapter, postTikTokVideo } = stub(async () => ({ postId: 't1', publicUrl: 'https://tt/1' }));
-    expect(await adapter.publish(ctx)).toEqual({ id: 't1', url: 'https://tt/1' });
-    expect(postTikTokVideo.mock.calls[0]).toEqual([
-      { videoPath: '/tmp/reel.mp4', caption: ctx.item.body, idempotencyKey: 'reel:twelve-worlds:tiktok', dryRun: false },
-      { fetch: globalThis.fetch, apiKey: 'z-key', sleep: ctx.sleep, log: ctx.log, isFrozen },
-    ]);
-    await adapter.rehearse(ctx);
-    expect((postTikTokVideo.mock.calls[1] as unknown as [{ dryRun: boolean }])[0].dryRun).toBe(true);
-  });
-
-  it.each([[true, true], [undefined, true], [false, false]])('uncertain: %s means may be live: %s', async (uncertain, ambiguous) => {
-    const { adapter } = stub(async () => { throw Object.assign(new Error('x z-key'), { code: 'E', uncertain }); });
-    const err = (await adapter.publish(ctx).catch((e: Error) => e)) as Error & { ambiguous: boolean };
-    expect(err.ambiguous).toBe(ambiguous);
-    expect(err.message).not.toContain('z-key');
-  });
-
-  it.each([
-    ['a held post', { code: 'POST_HELD', uncertain: true }, 1, true],
-    ['a refused post, which keeps its key', { code: 'POST_FAILED', uncertain: false }, 2, false],
-    ['a doubtful refusal', { code: 'POST_FAILED', uncertain: true }, 1, true],
-    ['a failure before the post', { code: 'UPLOAD_FAILED', uncertain: false }, 1, false],
-  ])('after %s the right key comes next', async (_n, failure, keyNo, ambiguous) => {
-    const { adapter, postTikTokVideo } = stub(async () => { throw Object.assign(new Error('x'), failure); });
-    const first = await adapter.prepare({ ...ctx, previous: undefined });
-    const err = (await adapter.publish(ctx, first).catch((e: Error) => e)) as Error & { nextHandle: { keyNo: number } };
-    expect(err).toMatchObject({ ambiguous, nextHandle: { keyNo }, code: failure.code });
-    await adapter.publish(ctx, await adapter.prepare({ ...ctx, previous: err.nextHandle })).catch(() => {});
-    const keys = (postTikTokVideo.mock.calls as unknown as [{ idempotencyKey: string }][]).map(([a]) => a.idempotencyKey);
-    expect(keys).toEqual(['reel:twelve-worlds:tiktok', `reel:twelve-worlds:tiktok${keyNo === 2 ? ':2' : ''}`]);
-  });
-
-  it('looks a nameless unclear post up with a dry run under the same key, never a real one', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(REEL_BYTES)));
-    const { adapter, postTikTokVideo } = stub(vi.fn().mockResolvedValueOnce({ postId: null, publicUrl: null }).mockResolvedValueOnce({ postId: 'z1', publicUrl: 'https://tt/1' }).mockRejectedValue(new Error('down')));
-    const states = [];
-    for (let i = 0; i < 3; i += 1) states.push((await adapter.settle(ctx, { keyNo: 2 } as never)).state);
-    expect(states).toEqual(['unknown', 'live', 'unknown']);
-    for (const [input] of postTikTokVideo.mock.calls as unknown as [object][]) expect(input).toMatchObject({ dryRun: true, idempotencyKey: 'reel:twelve-worlds:tiktok:2' });
-  });
-
-  it('treats an answer without a post id as unclear', async () => {
-    await expect(stub(async () => ({})).adapter.publish(ctx)).rejects.toMatchObject({ ambiguous: true });
-  });
-
-  it('settles a named post by reading it, never by sending it again', async () => {
-    const postTikTokVideo = vi.fn(async () => { throw Object.assign(new Error('no address yet'), { code: 'ADDRESS_PENDING', uncertain: true, postId: 'z9' }); });
-    const readTikTokStats = vi.fn().mockResolvedValueOnce({ publicUrl: null, status: 'pending' }).mockResolvedValueOnce({ publicUrl: 'https://tt/9' }).mockRejectedValueOnce(new Error('down'));
-    const adapter = tiktokAdapter(async () => ({ postTikTokVideo, readTikTokStats }) as never);
-    await expect(adapter.publish(ctx)).rejects.toMatchObject({ ambiguous: true, postId: 'z9' });
-    const states = [];
-    for (let i = 0; i < 3; i += 1) states.push(await adapter.settle(ctx, { postId: 'z9' }));
-    expect(states.map((s) => s.state)).toEqual(['unknown', 'live', 'unknown']);
-    expect(states[1]).toMatchObject({ id: 'z9', url: 'https://tt/9' });
-    expect(postTikTokVideo).toHaveBeenCalledTimes(1);
-  });
-
-  it('says what is missing while the module or the key is not there', async () => {
-    expect(await tiktokAdapter(async () => null).missing({})).toEqual(['ZERNIO_API_KEY', 'scripts/social/lib/platforms-tiktok.mjs']);
-  });
 });

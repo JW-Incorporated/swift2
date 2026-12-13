@@ -1,15 +1,22 @@
 // The independent judge for a reel. It SEES the video: evenly spaced frames on
 // two contact sheets, next to the caption, the on-screen text and the stories
 // the piece is made from. When any of those cannot be read there is no score at
-// all, and a draft without a score cannot be approved.
+// all, and a draft without a score cannot be approved. Whether they are complete
+// is checked here, before the call. The judge's own word on that can only lower
+// the score, never vouch for something that is missing.
 import { callClaude } from '../../lib/claude-call.mjs';
-import { JUDGE_DIMENSIONS, JUDGE_MODEL, JUDGE_SCHEMA, JUDGE_SYSTEM_PROMPT, SITE_ITEM_MAX_CHARS, parseJudgeOutput } from './judge-rubric.mjs';
+import { JUDGE_DIMENSIONS, JUDGE_MODEL, JUDGE_SCHEMA, JUDGE_SYSTEM_PROMPT, parseJudgeOutput } from './judge-rubric.mjs';
 import { fetchPublicLivePayload, visibleLiveItems } from './live-news-public.mjs';
 import { downloadReel, withReelFile } from './reel-store.mjs';
+import { validateReelItem } from './reel-item.mjs';
 import { FRAMES_PER_SHEET, SHEETS, contactSheets, inspectReel } from './reel-video.mjs';
 import { siteItemText } from './site-item-reference.mjs';
 
 const CHECKS = ['framesReadable', 'claimsSupported', 'onScreenTextMatches', 'noSiteError'];
+
+/** A story longer than this is refused, not cut: the claim to check could be in the part left out. */
+export const SOURCE_MAX_CHARS = 20_000;
+const SOURCE_MIN_CHARS = 20;
 
 export const REEL_JUDGE_SCHEMA = {
   ...JUDGE_SCHEMA,
@@ -41,7 +48,8 @@ export async function readSources(ids, { siteText = siteItemText, livePayload = 
       if (item) text = [`Title: ${item.headline}`, `Status: ${item.status}`, item.summary, item.detail].filter(Boolean).join('\n');
     }
     if (!text) throw new Error(`source story "${id}" is not on the site (withdrawn, or a wrong id)`);
-    out.push(`STORY ${id}:\n${text.slice(0, SITE_ITEM_MAX_CHARS)}`);
+    if (text.trim().length < SOURCE_MIN_CHARS || text.length > SOURCE_MAX_CHARS) throw new Error(`source story "${id}" has ${text.trim().length} characters, outside ${SOURCE_MIN_CHARS} to ${SOURCE_MAX_CHARS}: the judge cannot be given the whole story`);
+    out.push(`STORY ${id}:\n${text}`);
   }
   return out.join('\n\n');
 }
@@ -67,6 +75,11 @@ export async function judgeReel(item, { claude = callClaude, model = JUDGE_MODEL
   let proof;
   try {
     proof = await evidence(item);
+    const shape = validateReelItem(item).filter((f) => /^(body|onScreenText|sources|video)/.test(f));
+    if (shape.length) throw new Error(shape.join(' '));
+    if (proof.sheets?.length !== SHEETS || proof.sheets.some((s) => !s?.length)) throw new Error('the frames are incomplete');
+    const lost = item.sources.filter((id) => !proof.sourceText.includes(`STORY ${id}:\n`));
+    if (lost.length) throw new Error(`no text for ${lost.join(', ')}`);
   } catch (err) {
     return { status: 'invalid', reason: `the reel could not be shown to the judge: ${err.message ?? err}` };
   }
@@ -88,13 +101,13 @@ export async function judgeReel(item, { claude = callClaude, model = JUDGE_MODEL
   const parsed = parseJudgeOutput(response.data);
   if (!parsed || CHECKS.some((c) => typeof response.data[c] !== 'boolean')) return { status: 'invalid', reason: 'invalid_scores' };
   const why = String(response.data.checks_reason ?? '').trim();
-  if (!response.data.framesReadable) return { status: 'invalid', reason: `the judge could not see the frames: ${why}` };
   // The record keeps four scores, so a failed check lands on the one it belongs to and blocks approval there.
   const failCheck = (dim, check) => {
     if (response.data[check]) return;
     parsed.scores[dim] = Math.min(parsed.scores[dim], 1);
     parsed.reasons[dim] = `${check} failed: ${why}`;
   };
+  failCheck('notEmbarrassed', 'framesReadable');
   failCheck('specific', 'claimsSupported');
   failCheck('notEmbarrassed', 'onScreenTextMatches');
   failCheck('notEmbarrassed', 'noSiteError');

@@ -32,14 +32,29 @@ import { loadStrategyParams } from './lib/strategy-params.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /** The real adapters with `publish` replaced. Without `upload` nothing talks to an outlet at all. */
-export function rehearsalAdapters(real, { upload = false, coverUrl } = {}) {
+export function rehearsalAdapters(real, { upload = false, coverUrl, log = () => {} } = {}) {
+  /** An outlet with more than one way to take the video is tried on every way, so the log shows which ones work. */
+  const prepareAll = async (name, a, ctx) => {
+    if (!a.routes) return a.prepare(ctx);
+    const handles = [];
+    for (const route of a.routes) {
+      try {
+        handles.push(await a.prepareBy(route, ctx));
+        log(`     ${name} by ${route}: works`);
+      } catch (err) {
+        log(`     ${name} by ${route}: does not work (${err.message})`);
+      }
+    }
+    if (!handles.length) throw new Error('no way to hand over the video works');
+    return handles[0];
+  };
   return Object.fromEntries(
     Object.entries(real).map(([name, a]) => [
       name,
       {
         missing: upload ? a.missing : async () => [],
         find: upload ? a.find : async () => ({ state: 'absent' }),
-        prepare: upload ? async (ctx) => { const handle = await a.prepare({ ...ctx, coverUrl }); await a.rehearse?.(ctx); return handle; } : async () => ({ rehearsal: true }),
+        prepare: upload ? async (ctx) => { const handle = await prepareAll(name, a, { ...ctx, coverUrl }); await a.rehearse?.(ctx); return handle; } : async () => ({ rehearsal: true }),
         publish: async () => ({ id: 'rehearsal', url: 'rehearsal: nothing was published' }),
         settle: async () => ({ state: 'unknown', reason: 'rehearsal' }),
       },
@@ -73,9 +88,9 @@ export async function rehearse(file, { root = ROOT, judge = false, upload = fals
   const switches = loadStrategyParams(root);
   // The rehearsal exists to run BEFORE the switch, so the switch alone is not a finding here.
   const params = { ...switches, media: { ...switches.media, allowedKinds: [...new Set([...switches.media.allowedKinds, 'reel'])] } };
-  const [allQueue, allPosted] = await Promise.all(['queue', 'posted'].map((d) => readAll(path.join(root, 'social', d))));
+  const [allQueue, allPosted, allFailed] = await Promise.all(['queue', 'posted', 'failed'].map((d) => readAll(path.join(root, 'social', d))));
   const target = { file: path.basename(file), data: item };
-  const findings = await checkReelDraft(target, { allQueue: allQueue.filter((q) => q.file !== target.file), allPosted, params });
+  const findings = await checkReelDraft(target, { allQueue: allQueue.filter((q) => q.file !== target.file), allPosted, allFailed, params });
   step('draft gates', findings.filter((f) => !isWarningFinding(f)).join(' | '));
   step('signature covers the video', rehearseApproval(item, root));
 
@@ -110,7 +125,7 @@ export async function rehearse(file, { root = ROOT, judge = false, upload = fals
     const due = { ...item, scheduledAt: new Date(Math.min(Date.now(), Date.parse(item.scheduledAt))).toISOString() };
     // The poster still of a draft is on its branch, not on main yet.
     const coverUrl = ref === 'main' ? undefined : mediaUrlFor(item.media[0]).replace('/main/', `/${ref}/`);
-    const lane = { root: dir, queued: [{ full, data: due }], env: { ...env, SOCIAL_VIDEO_ENABLED: 'true' }, params, outcomes, adapters: rehearsalAdapters(adapters, { upload, coverUrl }), isFrozen: async () => false, log: () => {} };
+    const lane = { root: dir, queued: [{ full, data: due }], env: { ...env, SOCIAL_VIDEO_ENABLED: 'true' }, params, outcomes, adapters: rehearsalAdapters(adapters, { upload, coverUrl, log }), isFrozen: async () => false, log: () => {} };
     await runReelLane(lane);
     await runReelLane(lane); // TikTok has a run of its own
     for (const platform of item.targets) {
