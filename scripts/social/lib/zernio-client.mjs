@@ -60,21 +60,37 @@ function secretPattern(secret) {
 }
 
 /** The query of any web address, also one written with `\/`, %2F or %3F; and a signature standing alone. */
-const ADDRESS_QUERY = /(https?(?::|%3A)(?:\\*\/|%(?:25)*2F){2}[^\s"'<>?]*?)(?:\?|%(?:25)*3F|\\+u003f)[^\s"'<>]+/gi;
-const SIGNATURE = /(X-Amz-[\w-]+)(=|%(?:25)*3D|\\+u003d)[^&\s"'<>]+/gi;
+const ADDRESS_QUERY =
+  /(https?(?::|%3A)(?:\\*\/|%(?:25)*2F){2}[^\s"'<>?]*?)(?:\?|%(?:25)*3F|\\+u003f)[^\s"'<>]+/gi;
+const SIGNATURE =
+  /(X-Amz-[\w-]+)(?:["'\\]*\s*(?:=|:|%(?:25)*3[AD]|\\+u003[ad])\s*["'\\]*)[^&\s"'<>\\]+/gi;
+
+/** Longer text is cut before it is cleaned: cleaning a huge odd answer could block the run for minutes. */
+const MAX_REDACT_CHARS = 20_000;
+/** Dropped from the end after such a cut, so that no half secret is left there. */
+const CUT_MARGIN = 2_000;
 
 /** `work`, or `late` when it takes longer than `ms`. */
 async function within(work, ms, late) {
   let timer;
   try {
-    return await Promise.race([work, new Promise((resolve) => (timer = setTimeout(() => resolve(late), ms)))]);
+    return await Promise.race([
+      work,
+      new Promise((resolve) => (timer = setTimeout(() => resolve(late), ms))),
+    ]);
   } finally {
     clearTimeout(timer);
   }
 }
 
 /** @param {{ fetch?: Function, apiKey?: string, sleep?: Function, log?: Function, now?: () => number }} deps */
-export function createZernioClient({ fetch = globalThis.fetch, apiKey, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), log = () => {}, now = Date.now } = {}) {
+export function createZernioClient({
+  fetch = globalThis.fetch,
+  apiKey,
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  log = () => {},
+  now = Date.now,
+} = {}) {
   // No prefix check: limited keys start with `zrk_`, not the documented `sk_`.
   if (typeof apiKey !== 'string' || !/^[\x21-\x7e]{8,}$/.test(apiKey)) {
     throw new TikTokPostError('NO_API_KEY', 'The Zernio key is missing or malformed.');
@@ -83,9 +99,15 @@ export function createZernioClient({ fetch = globalThis.fetch, apiKey, sleep = (
   let deadline = Infinity;
   const left = () => Math.max(deadline - now(), 0);
   const redact = (value) => {
-    let text = String(value);
+    const whole = String(value);
+    const long = whole.length > MAX_REDACT_CHARS;
+    let text = long ? whole.slice(0, MAX_REDACT_CHARS) : whole;
     for (const secret of secrets) text = text.replace(secret, '[hidden]');
-    return text.replace(/Bearer\s+\S+/gi, 'Bearer [hidden]').replace(ADDRESS_QUERY, '$1?[hidden]').replace(SIGNATURE, '$1=[hidden]');
+    const clean = text
+      .replace(/Bearer\s+\S+/gi, 'Bearer [hidden]')
+      .replace(ADDRESS_QUERY, '$1?[hidden]')
+      .replace(SIGNATURE, '$1=[hidden]');
+    return long ? clean.slice(0, -CUT_MARGIN) : clean;
   };
   /** Someone else's text, made safe first and only then cut, so a cut cannot leave half a secret. */
   const quote = (value, max = 300) => redact(value).slice(0, max);
@@ -99,12 +121,21 @@ export function createZernioClient({ fetch = globalThis.fetch, apiKey, sleep = (
     const work = (async () => {
       try {
         const res = await fetch(url, { ...init, redirect: 'manual', signal: controller.signal });
-        if (res.type === 'opaqueredirect' || res.redirected || (res.status >= 300 && res.status < 400)) {
+        if (
+          res.type === 'opaqueredirect' ||
+          res.redirected ||
+          (res.status >= 300 && res.status < 400)
+        ) {
           return { none: 'it answered with a redirect, which is refused', final: true };
         }
         const text = await res.text();
         const seconds = Number(res.headers?.get?.('retry-after'));
-        return { status: res.status, json: parseObject(text), text, retryAfterMs: seconds > 0 ? seconds * 1000 : 0 };
+        return {
+          status: res.status,
+          json: parseObject(text),
+          text,
+          retryAfterMs: seconds > 0 ? seconds * 1000 : 0,
+        };
       } catch (err) {
         return { none: `the connection failed (${err?.cause?.code ?? err?.name ?? 'unknown'})` };
       }
@@ -120,7 +151,9 @@ export function createZernioClient({ fetch = globalThis.fetch, apiKey, sleep = (
       const answer = await once(url, init, timeoutMs);
       const worthRepeating = answer.none ? !answer.final : RETRY_STATUSES.has(answer.status);
       if (!worthRepeating || attempt >= attempts) return answer;
-      await sleep(Math.min(Math.max(answer.retryAfterMs ?? 0, 2000 * attempt), MAX_RETRY_WAIT_MS, left()));
+      await sleep(
+        Math.min(Math.max(answer.retryAfterMs ?? 0, 2000 * attempt), MAX_RETRY_WAIT_MS, left()),
+      );
     }
   }
 
@@ -137,19 +170,31 @@ export function createZernioClient({ fetch = globalThis.fetch, apiKey, sleep = (
     /** Keeps `value` out of every later log line and error. */
     hide: (value) => secrets.push(secretPattern(value)),
     /** A short, safe description of an answer for an error message. */
-    describe: (answer) => (answer.none ? answer.none : `it answered ${answer.status}: ${answer.json?.error ? quote(typeof answer.json.error === 'string' ? answer.json.error : JSON.stringify(answer.json.error)) : quote(answer.text ?? '', 80)}`),
+    describe: (answer) =>
+      answer.none
+        ? answer.none
+        : `it answered ${answer.status}: ${answer.json?.error ? quote(typeof answer.json.error === 'string' ? answer.json.error : JSON.stringify(answer.json.error)) : quote(answer.text ?? '', 80)}`,
     /** Calls Zernio. `path` starts with "/"; its values must already be encoded. */
     api(method, path, { body, headers = {}, timeoutMs = 30_000, attempts = 1 } = {}) {
       const init = {
         method,
-        headers: { Authorization: `Bearer ${apiKey}`, ...(body ? { 'Content-Type': 'application/json' } : {}), ...headers },
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          ...(body ? { 'Content-Type': 'application/json' } : {}),
+          ...headers,
+        },
         ...(body ? { body: JSON.stringify(body) } : {}),
       };
       return repeat(`${ZERNIO_API}${path}`, init, timeoutMs, attempts);
     },
     /** PUTs the file to the storage address Zernio signed. No key is sent. */
     upload(uploadUrl, bytes) {
-      return repeat(uploadUrl, { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body: bytes }, 300_000, 3);
+      return repeat(
+        uploadUrl,
+        { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body: bytes },
+        300_000,
+        3,
+      );
     },
   };
 }
