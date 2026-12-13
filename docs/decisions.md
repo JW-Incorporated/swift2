@@ -7,6 +7,19 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Daily stories: one a day, late means never, and no proof counts as sent
+
+**Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A daily story is one drawn still for one UTC day, sent by the reel lane after everything else, with its own switch (`SOCIAL_STORIES_ENABLED`).
+
+- **Never late.** It ends at midnight UTC, also when it was approved and only had to wait.
+- **No proof counts as sent.** A story has no caption to look for, so any story made since the planned time counts as ours. If the platform cannot say until the day is over, the record says "counted as sent without proof". A lost story costs less than a double one.
+- **The nudge goes to Instagram only.** Our records do not say for sure that a post is on the Facebook Page.
+- **Open, for the owner:** who approves a story. Five a week need five approvals.
+
+Details: `docs/social/stories.md`.
+
+---
+
 ## 2026-12-13 — Carousels: drawn slides in Git LFS, words copied from the archive, the reel lane sends them
 
 **Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A carousel is 5 to 8 typographic slides. A fact slide copies a confirmed archive story word for word, and that is checked again right before sending. The reel lane sends it, with its own switch (`SOCIAL_CAROUSEL_ENABLED`), record names and weekly limit; a photo or a reel in the same run always goes first.

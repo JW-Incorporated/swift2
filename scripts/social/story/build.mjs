@@ -14,7 +14,7 @@ import { buildFromFile, renderSlides } from '../carousel/build.mjs';
 import { ERA_NAMES } from '../lib/carousel-facts.mjs';
 import { dateLabel } from '../links/text.mjs';
 import { loadArchive } from '../links/stories.mjs';
-import { captionLines, isNudgeable, isOnFacebook, NUDGE_NOTE, PICK_NOTE, readPosted, sourcesOf, storyAlt, storyIssues } from '../lib/story-facts.mjs';
+import { captionLines, isNudgeable, NUDGE_NOTE, PICK_NOTE, readPosted, sourcesOf, storyAlt, storyIssues } from '../lib/story-facts.mjs';
 import { dayOf, endOfDay, storyId, storyPath, storyWords, STORY_KIND, STORY_LABELS, STORY_SIZE, STORY_TEXT_AREA, validateStoryItem } from '../lib/story-item.mjs';
 import { storyPage } from './page.mjs';
 
@@ -49,9 +49,8 @@ export async function buildStory(brief, { archive, posted = readPosted(ROOT), re
   if (!Object.hasOwn(SLIDE, brief.kind)) throw new Error(`unknown kind of story "${brief.kind}"`);
   const slide = { kind: brief.kind, label: STORY_LABELS[brief.kind], ...SLIDE[brief.kind](brief, { stories: new Map(archive.map((s) => [s.id, s])), ...posted }) };
   const day = dayOf(brief);
-  const onPage = slide.kind !== 'nudge' || isOnFacebook(slide.post ?? '', posted.records.get(slide.post) ?? {}, posted.records);
   const draft = {
-    mediaKind: STORY_KIND, pieceId: storyId(day), targets: brief.targets ?? ['instagram', ...(onPage ? ['facebook'] : [])], timing: 'dated', scheduledAt: brief.scheduledAt, expiresAt: endOfDay(day),
+    mediaKind: STORY_KIND, pieceId: storyId(day), targets: brief.targets ?? ['instagram', ...(slide.kind === 'nudge' ? [] : ['facebook'])], timing: 'dated', scheduledAt: brief.scheduledAt, expiresAt: endOfDay(day),
     body: storyWords(slide), ...Object.fromEntries(['campaign', 'why', 'critique'].filter((k) => brief[k]).map((k) => [k, brief[k]])),
     media: [storyPath(storyId(day))], altText: [storyAlt(slide)], slides: [slide], sources: sourcesOf(slide, posted.records),
   };

@@ -22,6 +22,7 @@ import { loadTree, resolver } from '../lib/seed-moments.mjs';
 import { vaultStory } from '../social/links/stories.mjs';
 import { outdatedFact } from '../social/lib/carousel-facts.mjs';
 import { isCarouselItem } from '../social/lib/carousel-item.mjs';
+import { isStoryItem } from '../social/lib/story-item.mjs';
 import { itemIdFromBody } from '../social/lib/site-item-reference.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -32,7 +33,7 @@ const idsOf = (record) => (Array.isArray(record.sources) ? record.sources : [ite
 const linksOf = (record) => [record.url ?? `no address recorded, ${record.platform}`, ...(record.facebookPostId ? [`https://www.facebook.com/${record.facebookPostId}`] : [])];
 
 /** `records` = [{ file, data }]. `names` = seed-moments `resolver`. `stories` = every story, held ones too. */
-export function evaluate({ records, names, ledger, stories, handled = {} }) {
+export function evaluate({ records, names, ledger, stories, handled = {}, now = Date.now() }) {
   const open = new Map();
   let live = 0;
   const add = (story, what, file, data) => {
@@ -43,6 +44,7 @@ export function evaluate({ records, names, ledger, stories, handled = {} }) {
   };
   for (const { file, data } of records) {
     if (Object.hasOwn(handled, file)) continue;
+    if (isStoryItem(data) && now - Date.parse(data.postedAt) > 24 * 3_600_000) continue; // gone by itself
     const ids = idsOf(data);
     if (ids.some((id) => LIVE_ID.test(id))) live += 1;
     const lost = ids.filter((id) => !LIVE_ID.test(id) && !names.resolve(id));

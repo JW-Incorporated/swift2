@@ -65,8 +65,8 @@ export async function openReelLedger({ root, now, required, owns = isReelItem, i
     stateOf: (item, platform) => open.get(nameOf(item, platform)),
     isDone: (item, platform) => posted.has(nameOf(item, platform)) || failed.has(nameOf(item, platform)),
     /** `sources` stays in the record: a withdrawn story must lead to its posts. */
-    async recordPosted(item, platform, { id = null, url = null }) {
-      const record = { ...without(item, ['targets']), platform, postedAt: now.toISOString(), platformPostId: id, url };
+    async recordPosted(item, platform, { id = null, url = null, note }) {
+      const record = { ...without(item, ['targets']), platform, postedAt: now.toISOString(), platformPostId: id, url, ...(note ? { note } : {}) };
       await finish('posted', posted, nameOf(item, platform), record);
       return record;
     },

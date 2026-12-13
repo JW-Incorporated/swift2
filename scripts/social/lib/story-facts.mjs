@@ -8,7 +8,7 @@ import path from 'node:path';
 import { plain } from '../links/text.mjs';
 import { altOf, ERA_NAMES, factSlideIssues } from './carousel-facts.mjs';
 import { isWholeSentences } from './carousel-words.mjs';
-import { hasOwnLane, isReelItem } from './reel-item.mjs';
+import { hasOwnLane } from './reel-item.mjs';
 import { itemIdFromBody } from './site-item-reference.mjs';
 import { dayOf, isStoryItem } from './story-item.mjs';
 
@@ -31,12 +31,9 @@ export const storyAlt = (slide) => altOf({ ...slide, title: [slide.label, slide.
 /** The archive stories a post told. Live news is not in the archive and cannot be looked up. */
 export const toldIn = (record) => (Array.isArray(record.sources) ? record.sources : [itemIdFromBody(record.body)]).filter((id) => /^vault-/.test(id ?? ''));
 /** A post on our page that a story can point to: not a story itself. */
-export const isNudgeable = (record) => record.platform === 'instagram' && !isStoryItem(record) && (record.mediaKind === 'photo' || isReelItem(record) || hasOwnLane(record));
-/** Where else the post can be seen. A nudge on a page without the post would send people nowhere. */
-export const isOnFacebook = (file, record, records) => Boolean(record.facebookPostId) || records.has(file.replace(/--instagram\.json$/, '--facebook.json')) && file.endsWith('--instagram.json');
-
+export const isNudgeable = (record) => record.platform === 'instagram' && !isStoryItem(record) && (record.mediaKind === 'photo' || hasOwnLane(record));
 /** The lines of a caption without emoji, link, tag and credit lines. */
-export const captionLines = (body) => String(body ?? '').split(/\n+/).filter((l) => !/https?:|longlivets\.com|link in bio|📷|📸|^\s*#/iu.test(l)).map((l) => plain(l.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu, ''))).filter(Boolean);
+export const captionLines = (body) => String(body ?? '').split(/\n+/).filter((l) => !/https?:|longlivets\.com|link in bio|📷|📸|^\s*#/iu.test(l)).map((l) => plain(l.replace(/\p{Extended_Pictographic}|\u{FE0F}|\u{200D}|[\u{1F3FB}-\u{1F3FF}]/gu, ''))).filter(Boolean);
 const opens = (title, line = '') => isWholeSentences(title, line) || (line.startsWith(`${title} `) && /[!?]$/.test(title));
 
 const RULES = {
@@ -55,7 +52,8 @@ const RULES = {
       ...(Object.hasOwn(handled, slide.post) ? ['the post was taken down'] : []),
       ...(age >= 0 && age <= NUDGE_HOURS ? [] : [`the post must be at most ${NUDGE_HOURS} hours old`]),
       ...(opens(slide.title, captionLines(record.body)[0]) ? [] : ['the words must open the caption of the post, up to the end of a sentence']),
-      ...(item.targets.includes('facebook') && !isOnFacebook(slide.post, record, records) ? ['the post is not on the Facebook Page'] : []),
+      // Our records do not say for sure that the post is on the Facebook Page as well.
+      ...(item.targets.includes('facebook') ? ['a nudge goes to Instagram only, where the post is'] : []),
       ...toldIn(record).filter((id) => !byId.has(id)).map((id) => `the post tells ${id}, which was withdrawn`),
     ];
   },

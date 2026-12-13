@@ -311,7 +311,7 @@ export function formatAnnotations(outcomes, { abortReason } = {}) {
       : []),
     ...groups.failed.map(
       (o) =>
-        o.unclear ? `::error title=social-poster: ${o.platform} ${o.file.startsWith('carousel-') ? 'carousel' : 'reel'} unclear::${o.file} — ${o.error}` :
+        o.unclear ? `::error title=social-poster: ${o.platform} ${/^(carousel|story)-/.exec(o.file)?.[1] ?? 'reel'} unclear::${o.file} — ${o.error}` :
         `::error title=social-poster: ${o.platform} post permanently failed::${o.file} exhausted all attempts and was NOT published — ${o.error}`,
     ),
     // A stuck item is an ::error::, not a ::warning::. It never spends an

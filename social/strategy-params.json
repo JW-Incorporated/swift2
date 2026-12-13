@@ -74,5 +74,9 @@
   "carousels": {
     "maxPerPlatformPerWeek": 1,
     "why": "2026-12-13: carousels have a slot of their own, one per platform per week (Monday to Sunday, UTC) to start, two at the very most. Nothing is sent while `carousel` is missing from media.allowedKinds or SOCIAL_CAROUSEL_ENABLED is off (docs/social/carousels.md)."
+  },
+  "stories": {
+    "maxPerPlatformPerWeek": 5,
+    "why": "2026-12-13: daily stories have a slot of their own, one a day at the very most and five a week (Monday to Sunday, UTC) to start. Nothing is sent while `story` is missing from media.allowedKinds or SOCIAL_STORIES_ENABLED is off (docs/social/stories.md)."
   }
 }

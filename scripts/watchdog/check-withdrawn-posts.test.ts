@@ -68,6 +68,12 @@ describe('stories withdrawn or corrected after we posted', () => {
     expect(step.split('          fi\n')[1]).toContain('upsert-alert.sh close "$GONE_SELF_TITLE"');
   });
 
+  it('names a daily story while it is up, and forgets it after its 24 hours', () => {
+    const data = { mediaKind: 'story', platform: 'instagram', sources: ['vault-b'], url: 'https://ig/s', postedAt: '2026-12-20T17:00:00Z' };
+    const at = (now: string) => look(archive().filter((s) => s.id !== 'vault-b'), { records: [{ file: 's.json', data }], now: Date.parse(now) }).exitCode;
+    expect([at('2026-12-21T16:00:00Z'), at('2026-12-21T18:00:00Z')]).toEqual([1, 0]);
+  });
+
   it('closes only when every piece is written down as handled', () => {
     const left = archive().filter((s) => s.id !== 'vault-b');
     const all = Object.fromEntries(records.map((r) => [r.file, '2026-12-21: taken down']));
