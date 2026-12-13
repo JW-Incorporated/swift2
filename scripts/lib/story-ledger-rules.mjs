@@ -195,8 +195,8 @@ export function storyHistoryErrors(base, head, { storedKeys = legacyKeysOf } = {
       name: m.slug,
       message:
         `"${m.slug}" was made an alias of "${target}", a story that already existed. Other systems hold stored keys for "${m.slug}" ` +
-        "(scripts/lib/moment-legacy-keys.mjs) and would read them as that story's. Keep both rows " +
-        '(`coveredBy` makes one page of two write-ups, spec §4.4), or withdraw the story with `gone`',
+        "(scripts/lib/moment-legacy-keys.mjs) and would read them as that story's. Keep both rows, " +
+        'or withdraw the story with `gone`',
     });
   }
   for (const name of Object.keys(base.ledger.gone)) {

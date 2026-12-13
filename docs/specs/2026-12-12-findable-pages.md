@@ -124,7 +124,7 @@ The first draft filled a ledger from a scheduled PR. That left a hole: a story p
 
 **The ledger** is one committed file, `supabase/seed/story-ledger.mjs` (literals only):
 
-- `aliases`: `old name → live slug`. An old name is a pre-backfill id, or a slug that was renamed or merged away. Served as a 308 from `/story/<old name>`; resolved by `?item=`.
+- `aliases`: `old name → live slug`. An old name is a pre-backfill id, or a slug that was renamed or merged away. (One of the 408 with frozen keys cannot be merged into a story that already existed: keep both rows or use `gone`.) Served as a 308 from `/story/<old name>`; resolved by `?item=`.
 - `gone`: `slug → { on, reason }` for a story withdrawn for good. Served as a 410 page that says so and links to its era page.
 
 **Rules checked on the ledger alone** (in `validate:content`, so in the required `build` check on content-only and code PRs alike):

@@ -49,6 +49,15 @@ const corpusKeyOf = new Map<Moment, string>();
 const own = (row: Row): Moment | null =>
   names.bySlug.get(row[1]) ?? names.bySlug.get(tree.ledger.aliases[row[1]]) ?? null;
 
+/**
+ * The moment whose stored keys a row still speaks for. Only the 408 have frozen
+ * keys that follow a rename. A story that already had a slug is keyed on that
+ * slug, so renaming it or merging it into another row moves the keys, as it
+ * always has; that must not turn the day's content red.
+ */
+const keyed = (row: Row): Moment | null =>
+  row[2] === 1 && !names.bySlug.has(row[1]) ? null : own(row);
+
 describe('the 833 moments of 2026-12-12', () => {
   it('the evidence is whole', () => {
     expect(before.moments).toHaveLength(833);
@@ -91,7 +100,7 @@ describe('the 833 moments of 2026-12-12', () => {
 
   it('tidewatch still files every moment under the key it stored', () => {
     for (const row of before.moments) {
-      const story = own(row);
+      const story = keyed(row);
       if (!story) continue;
       const key = mapMoment(story.item, story.eraSlug, '2026-12-12T00:00:00.000Z', {
         slug: story.slug,
@@ -103,7 +112,7 @@ describe('the 833 moments of 2026-12-12', () => {
 
   it('the content engine still files every moment under the key its issues, markers and reviews hold', () => {
     for (const row of before.moments) {
-      const story = own(row);
+      const story = keyed(row);
       if (story) expect(corpusKeyOf.get(story), row[0]).toBe(row[4]);
     }
   });
@@ -161,7 +170,7 @@ describe('review approvals', () => {
       expect(entries.length).toBeGreaterThan(0);
       for (const [key, id] of entries) {
         const row = before.moments.find((r) => r[0] === id)!;
-        const story = own(row);
+        const story = keyed(row);
         if (!story) continue;
         const corpusKey = corpusKeyOf.get(story)!;
         expect(

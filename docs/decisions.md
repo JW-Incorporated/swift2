@@ -99,7 +99,7 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Alternatives.** The era prefix (above). Moving the link writers in 2a (above). Deriving the id from the slug, which would cure headline edits at the root but is a migration of every id consumer. A server redirect for retired names instead of `aliases` on the item: it would not reach in-app navigation or the app.
 
-**Reversal.** Until story pages ship, any slug can still be changed: edit it and run `npm run stamp:moments`, which keeps the old one as an alias. To remove the mechanism, revert the PR but keep `moment-legacy-keys.mjs` in use, or 408 tidewatch and content-engine keys move.
+**Reversal.** Until story pages ship, any slug can still be changed: edit it and run `npm run stamp:moments`, which keeps the old one as an alias. A story that had a slug before this change (425 of the 833) takes new tidewatch and content-engine keys when renamed, as before; the other 408 keep theirs. To remove the mechanism, revert the PR but keep `moment-legacy-keys.mjs` in use, or 408 tidewatch and content-engine keys move.
 
 ---
 
