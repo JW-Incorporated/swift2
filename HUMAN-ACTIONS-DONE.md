@@ -3,8 +3,8 @@
 <!-- ha-format: 2. Machine record: nothing here needs you. One line per item, newest first.
      Full bodies are in git history. Numbers here are never reused. -->
 
-- #182 · 2026-12-12 · skip · #6659 has had no activity for 4 days — "auto-deferred after 7 days of silence (PR #7610); the e2e run has been green since 2026-11-18" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6659 -->
-- #183 · 2026-12-12 · skip · #7225 has had no activity for 4 days — "auto-deferred after 7 days of silence (PR #7610); agent work, the owner's session is building #7225" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7225 -->
+- #182 · 2026-12-12 · skip · #6659 has had no activity for 4 days — "7 days of silence (auto-defer PR #7610 never merged); the e2e run has been green since 2026-11-18" · by cleanup · <!-- marjorie-chase: 96h issue=6659 -->
+- #183 · 2026-12-12 · skip · #7225 has had no activity for 4 days — "7 days of silence (auto-defer PR #7610 never merged); agent work, the owner's session is building #7225" · by cleanup · <!-- marjorie-chase: 96h issue=7225 -->
 - #152 · 2026-12-12 · skip · Give every story on the site its own web address Google can find — "agent work, not an owner action: the owner's session is building #6306, which stays open" · by cleanup
 - #151 · 2026-12-12 · skip · Fix the build fleet that runs green but ships no dispatched work — "agent work, not an owner action: tracked in #6690, which stays open" · by cleanup
 - #163 · 2026-12-12 · skip · Add the two public Supabase secrets the social sensors read — "no longer needed: the sensor reads the public feed instead, and its issue #7389 is closed" · by cleanup
