@@ -77,6 +77,7 @@ describe('matchAlertTitle', () => {
       'Watchdog: push dispatch heartbeat unknown',
       'Watchdog: nothing posted to social in over 48h',
       'Watchdog: social posting-gap check could not run',
+      'Watchdog: who may approve a social post was changed',
     ]);
 
     // Static titles only: `[^"$]` drops the two interpolated (`${WF}`,

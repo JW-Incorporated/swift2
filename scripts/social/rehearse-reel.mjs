@@ -23,11 +23,12 @@ import { checkReelDraft, isWarningFinding } from './check-drafts.mjs';
 import { mediaReader } from './lib/media-file.mjs';
 import { liveFreeze } from './lib/live-freeze.mjs';
 import { reelAdapters } from './lib/platforms-reel.mjs';
-import { TREE_AUTO_BY, TREE_AUTO_KIND, approvalStatus, contentHash, mediaDigest, mediaUrlFor, signApproval } from './lib/queue.mjs';
+import { TREE_AUTO_BY, TREE_AUTO_KIND, contentHash, mediaDigest, mediaUrlFor, signApproval, verifyApprovalSig } from './lib/queue.mjs';
 import { isReelItem } from './lib/reel-item.mjs';
 import { judgeReel, reelEvidence } from './lib/reel-judge.mjs';
 import { runReelLane } from './lib/reel-lane.mjs';
 import { loadStrategyParams } from './lib/strategy-params.mjs';
+import { rehearsalFetch } from './rehearse-tiktok.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -54,7 +55,7 @@ export function rehearsalAdapters(real, { upload = false, coverUrl, log = () => 
       {
         missing: upload ? a.missing : async () => [],
         find: upload ? a.find : async () => ({ state: 'absent' }),
-        prepare: upload ? async (ctx) => { const handle = await prepareAll(name, a, { ...ctx, coverUrl }); await a.rehearse?.(ctx); return handle; } : async () => ({ rehearsal: true }),
+        prepare: upload ? async (ctx) => { const handle = await prepareAll(name, a, { ...ctx, coverUrl }); await a.rehearse?.({ ...ctx, fetch: rehearsalFetch(globalThis.fetch) }); return handle; } : async () => ({ rehearsal: true }),
         publish: async () => ({ id: 'rehearsal', url: 'rehearsal: nothing was published' }),
         settle: async () => ({ state: 'unknown', reason: 'rehearsal' }),
       },
@@ -70,7 +71,8 @@ export function rehearseApproval(item, root) {
   if (digest === null) return 'the poster still cannot be read';
   const unsigned = { v: 4, kind: TREE_AUTO_KIND, by: TREE_AUTO_BY, at: new Date().toISOString(), pr: 1, message: 'rehearsal', contentHash: contentHash(item), mediaDigest: digest };
   const approval = { ...unsigned, sig: signApproval(unsigned, key) };
-  const ok = (candidate) => approvalStatus({ ...candidate, approval }, { approvers: [], key, readMedia }).ok;
+  // The pieces of approvalStatus, because that refuses every reel until the owner accepts the plan.
+  const ok = (candidate) => contentHash(candidate) === approval.contentHash && verifyApprovalSig(approval, key);
   if (!ok(item)) return 'a fresh signature does not verify';
   return ok({ ...item, video: { ...item.video, sha256: '0'.repeat(64) } }) ? 'the signature does not cover the video' : null;
 }

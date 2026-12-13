@@ -7,6 +7,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Reels: how one would be approved (proposed, switched off), and the values the watchdog guards
+
+**Decision (Claude, reversible; the owner has not accepted the plan).** A reel can be approved only with the owner's ✅ on its own Discord message, the one that holds its video. The first five he approves himself; after that Tree's workflow may too. Until he accepts, `REEL_PLAN_ACCEPTED` is `false` and no reel can be approved by anyone. Details: `docs/social/reels.md`.
+
+- **A stamp of its own (v5).** It signs the message and the hash of the video on it, so a posted record shows how it was approved. Photos keep their stamps.
+- **One founder only.** Photos still accept both ids.
+- **The line below is read by a machine:** `scripts/watchdog/approval-policy-check.mjs` compares it with the code every day, and a test does so in every PR. Changing a value means a new entry with a new line.
+
+```text
+approval-values: {"REEL_PLAN_ACCEPTED":false,"OWNER_APPROVES_FIRST":5,"REEL_APPROVERS":["discord:338508192755482626"],"SOCIAL_APPROVERS":["discord:338508192755482626","discord:1421545239650238555"]}
+```
+
+**What this does not do.** These are constants, so any merged PR can change them, for photos as for reels. The check makes that loud within a day; it does not prevent it, and a PR that also edits the line above is not caught. **Alternatives considered:** a required review on these files (rejected: one for the whole repo is more than this needs).
+
+---
+
 ## 2026-12-13 — Reels: the video lives in a GitHub release, and the record key is piece + platform
 
 **Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A finished reel is an asset of the release `social-reels`, deleted 30 days after upload. The queue item holds its SHA-256, which the approval signs and the poster checks before it sends the bytes.
@@ -16,7 +32,7 @@ Format: date, decision, why, alternatives considered, who approved.
 - **Waiting.** News keeps the 48-hour rule. A dated piece ends on its date. Any other piece may wait 14 days for a slot, so its signed approval also lives that long. The photo rule of 48 hours is unchanged.
 - **Unclear is never resent.** The platform is asked first; if it cannot say, a person looks.
 - **TikTok stays in the poster job,** in a run of its own of at most 9 minutes. A second job would write the same ledger at the same time.
-- **The broad token stays out of the poster.** A separate process reads `SOCIAL_FREEZE` with it and answers yes or no.
+- **The broad token is not in the poster's environment.** A separate process reads `SOCIAL_FREEZE` with it and answers yes or no. The checkout still keeps it on the runner's disk for the pushes.
 - **Two switches, both off:** `SOCIAL_VIDEO_ENABLED` and `reel` in `media.allowedKinds`.
 - **Open, for the owner:** who approves a reel. Tree's approval workflow refuses them until he decides.
 

@@ -29,12 +29,12 @@ describe('clean-up', () => {
   const asset = (id: string, createdAt = old) => ({ name: `${id}-${'a'.repeat(12)}.mp4`, createdAt });
   const notFound = () => Object.assign(new Error('x'), { stderr: 'gh: Not Found (HTTP 404)' });
   /** A fake gh. `folders`: "branch:folder" -> file names; a missing one is a 404. */
-  function fakeGh(folders: Record<string, string[]>, assets = ['gone', 'on-main', 'on-draft', 'open-state', 'local'].map((id) => asset(id))) {
+  function fakeGh(folders: Record<string, string[]>, assets = ['gone', 'on-main', 'on-draft', 'on-feature', 'open-state', 'local'].map((id) => asset(id))) {
     const deleted: string[] = [];
     const gh = vi.fn((args: string[]) => {
       if (args[1] === 'view') return JSON.stringify({ assets });
       if (args[1] === 'delete-asset') return deleted.push(args[3]) && '';
-      if (args[0] === 'pr') return JSON.stringify([{ headRefName: 'tree/draft/x' }, { headRefName: 'feature/y' }]);
+      if (args[0] === 'pr') return JSON.stringify([{ number: 7 }, { number: 8 }, { number: 9 }]);
       if (args[1].endsWith('/branches/social-ledger')) return 'social-ledger';
       const [, folder, ref] = /contents\/(.+)\?ref=(.+)$/.exec(args[1])!;
       const names = folders[`${decodeURIComponent(ref)}:${folder}`];
@@ -43,12 +43,21 @@ describe('clean-up', () => {
     });
     return { gh, deleted };
   }
-  const folders = { 'main:social/queue': ['on-main.json'], 'tree/draft/x:social/queue': ['on-draft.json'], 'social-ledger:social/reel-state': ['open-state--tiktok.json'] };
+  const folders = { 'main:social/queue': ['on-main.json'], 'refs/pull/7/head:social/queue': ['on-draft.json'], 'refs/pull/8/head:social/queue': ['on-feature.json'], 'social-ledger:social/reel-state': ['open-state--tiktok.json'] };
 
+  it('deletes nothing when a PR head cannot be found, which is not the same as a PR without a queue', () => {
+    const { gh, deleted } = fakeGh(folders);
+    const lost = vi.fn((args: string[]) => {
+      if (String(args[1]).includes('pull%2F8')) throw Object.assign(new Error('x'), { stderr: 'gh: No commit found for the ref refs/pull/8/head (HTTP 404)' });
+      return gh(args);
+    });
+    expect(() => prune({ gh: lost as never, root, log: () => {} })).toThrow();
+    expect(deleted).toEqual([]);
+  });
   it('deletes an old video only when no queued, drafted or open piece needs it', () => {
     writeFileSync(path.join(root, 'social/queue/local.json'), '{}');
     const { gh, deleted } = fakeGh(folders);
-    expect([...neededIds({ gh: gh as never, root })].sort()).toEqual(['local', 'on-draft', 'on-main', 'open-state']);
+    expect([...neededIds({ gh: gh as never, root })].sort()).toEqual(['local', 'on-draft', 'on-feature', 'on-main', 'open-state']);
     prune({ gh: gh as never, root, log: () => {} });
     expect(deleted).toEqual([`gone-${'a'.repeat(12)}.mp4`]);
   });

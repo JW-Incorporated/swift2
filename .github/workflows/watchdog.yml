@@ -1222,6 +1222,27 @@ jobs:
             echo "::warning::check-facebook-crosspost.mjs exited $STATUS - cross-post health is unverified, not clear."
           fi
 
+      # Who may approve a social post is a constant in the code, so any merged PR
+      # can change it. This compares it with docs/decisions.md once a day.
+      - name: Social approval values are the decided ones
+        if: (!cancelled()) && ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          ALERT_TITLE="Watchdog: who may approve a social post was changed"
+          echo "The check did not start, so nobody knows whether the values are the decided ones." > /tmp/approval-policy.md
+          if node scripts/watchdog/approval-policy-check.mjs --alert-body /tmp/approval-policy.md; then
+            scripts/watchdog/upsert-alert.sh close "$ALERT_TITLE" /tmp/approval-policy.md
+          else
+            ALERT_MENTION_FOUNDER=1 scripts/watchdog/upsert-alert.sh open "$ALERT_TITLE" /tmp/approval-policy.md
+          fi
+
       # Reel engine alarm (docs/social/results.md): silence although reels were
       # due, one platform failing, reach 0, the Meta token's end, numbers not
       # read. One title per problem; it opens and closes them itself through

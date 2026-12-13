@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { KEY, PUBLIC_URL, fakeZernio, mp4, post, tempVideo } from './fake-zernio.test-helper.ts';
 import { postTikTokVideo } from './platforms-tiktok.mjs';
 import { tiktokAdapter } from './platforms-reel.mjs';
+import { rehearsalAdapters } from '../rehearse-reel.mjs';
 import { reelUrl, sha256 } from './reel-store.mjs';
 import { reelItem } from './reel-test-item.ts';
 
@@ -41,6 +42,16 @@ describe('tiktok, through the real connector', () => {
     const { ctx, keys, fake } = world();
     await adapter.rehearse(ctx as never);
     expect(fake.sent('dryRun')).toHaveLength(1);
+    expect(keys()).toEqual([]);
+  });
+
+  it('a reel rehearsal lets no real post out, not even when the connector tries to send one', async () => {
+    const { ctx, keys, fake } = world();
+    const { tiktok } = rehearsalAdapters({ tiktok: adapter } as never, { upload: true } as never);
+    await tiktok.prepare(ctx);
+    expect(fake.sent('dryRun')).toHaveLength(1);
+    const broken = tiktokAdapter(async () => ({ postTikTokVideo: (input: object, deps: object) => postTikTokVideo({ ...input, dryRun: false } as never, deps as never) }) as never);
+    await expect(rehearsalAdapters({ tiktok: broken } as never, { upload: true } as never).tiktok.prepare(ctx)).rejects.toThrow();
     expect(keys()).toEqual([]);
   });
 

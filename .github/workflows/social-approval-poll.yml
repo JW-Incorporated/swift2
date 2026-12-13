@@ -161,3 +161,25 @@ jobs:
             correctness depends on this PR merging; social-ledger is already
             the durable, authoritative copy every reader overlays.
           no-changes-message: "No feedback ledger changes to fold back into main."
+
+  # Says which reels wait without a message. On its own, so that it can neither delay a stamp nor turn the
+  # poll red; a failure is a warning on the run and is tried again by the next one.
+  withheld:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Say which reels wait without a message
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
+        run: node scripts/social/withheld-notice.mjs --repo "$GITHUB_REPOSITORY"

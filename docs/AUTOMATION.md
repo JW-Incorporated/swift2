@@ -64,6 +64,9 @@ Instant per-tier stops: repo variable `SOCIAL_FREEZE` halts all posting;
 is narrower: unless it is exactly `true`, the poster sends a video item's
 poster still as a photo instead of the video
 ([`social/pipeline.md`](social/pipeline.md), #7318).
+`GROUP_POSTS_ENABLED` is the switch of the Facebook group cards: unless it is
+exactly `true`, no card is made and the daily Windows task `Long Live Group Post Page`
+shows no post ([`social/group-posts.md`](social/group-posts.md)).
 
 ### Paused lanes
 

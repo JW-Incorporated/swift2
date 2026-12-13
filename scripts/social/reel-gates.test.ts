@@ -15,6 +15,9 @@ import { judgeReel, readSources, reelEvidence } from './lib/reel-judge.mjs';
 import { mergeParams, validateStrategyParams } from './lib/strategy-params.mjs';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
 
+/** Not accepted, whatever the constant says on the day this runs. */
+vi.mock('./lib/reel-policy.mjs', async (original) => ({ ...(await original<typeof import('./lib/reel-policy.mjs')>()), REEL_PLAN_ACCEPTED: false }));
+
 const ALLOWED = mergeParams({ media: { allowedKinds: ['photo', 'reel'] } });
 const critique = { v: 1, scores: { onStrategy: 4, onVoice: 4, specific: 4, mediaEarnsItsPlace: 4, notEmbarrassed: 4 }, total: 20, rationale: 'a tour of the site', rulesChecked: ['L001'], revision: 1 };
 const sound = (overrides = {}) => reelItem({ critique, ...overrides });
@@ -52,11 +55,9 @@ describe('the item', () => {
 describe('draft gates', () => {
   const check = (item: ReturnType<typeof sound>, extra = {}) => checkReelDraft({ file: 'twelve-worlds.json', data: item }, { allQueue: [], params: ALLOWED, ...extra });
   it('needs no X or Instagram sibling', async () => expect(await check(sound({ campaign: 'launch:worlds' }))).toEqual([]));
-  it('is refused while reels are not an allowed kind, which is how it ships', async () => {
-    const shipped = JSON.parse(await readFile(path.resolve('social/strategy-params.json'), 'utf8'));
-    expect(shipped.media.allowedKinds).not.toContain('reel');
-    expect(validateStrategyParams(shipped)).toEqual([]);
-    expect((await check(sound(), { params: mergeParams(shipped) })).join(' ')).toContain('not allowed yet');
+  it('is refused while reels are not an allowed kind, and the shipped settings are sound', async () => {
+    expect(validateStrategyParams(JSON.parse(await readFile(path.resolve('social/strategy-params.json'), 'utf8')))).toEqual([]);
+    expect((await check(sound(), { params: mergeParams({ media: { allowedKinds: ['photo'] } }) })).join(' ')).toContain('not allowed yet');
   });
   it('refuses the same video under another name', async () => {
     const posted = [{ file: 'old--instagram.json', data: sound({ reelId: 'old' }) }];

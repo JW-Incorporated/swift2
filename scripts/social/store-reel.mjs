@@ -41,7 +41,8 @@ function listOn(gh, ref, folder) {
     if (names.length >= 1000) throw new Error(`${folder} on ${ref} is too long to list whole`);
     return names;
   } catch (err) {
-    if (/HTTP 404/.test(String(err.stderr ?? err.message))) return [];
+    const said = String(err.stderr ?? err.message);
+    if (/HTTP 404/.test(said) && !/No commit found/.test(said)) return []; // the folder is not there; a ref that is not there is an error
     throw err;
   }
 }
@@ -52,9 +53,10 @@ function listOn(gh, ref, folder) {
  * and then nothing is deleted.
  */
 export function neededIds({ gh = runGh, root = ROOT } = {}) {
-  const prs = JSON.parse(gh(['pr', 'list', ...REPO, '--state', 'open', '--limit', '500', '--json', 'headRefName']));
+  const prs = JSON.parse(gh(['pr', 'list', ...REPO, '--state', 'open', '--limit', '500', '--json', 'number']));
   if (prs.length >= 500) throw new Error('too many open PRs to look through');
-  const branches = ['main', ...new Set(prs.map((pr) => pr.headRefName).filter((ref) => ref.startsWith('tree/')))];
+  // Every open PR, whatever its branch is called; this ref also works for one from a fork.
+  const branches = ['main', ...prs.map((pr) => `refs/pull/${pr.number}/head`)];
   gh(['api', `repos/${REEL_REPO}/branches/social-ledger`, '--jq', '.name']); // so that a 404 below can only mean "no open reels"
   const local = path.join(root, 'social', 'queue');
   const queued = [...branches.flatMap((ref) => listOn(gh, ref, 'social/queue')), ...(existsSync(local) ? readdirSync(local) : [])];

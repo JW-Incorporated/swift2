@@ -319,12 +319,13 @@ jobs:
           IMAGE_GUARD_HOLD_DIR: ${{ runner.temp }}/image-guard-held
         run: node scripts/social/guard-image-reuse.mjs
 
-      # Exits non-zero when a post permanently failed (2026-08-11) — see the
-      # "Failure surfacing" note in the header. Writes its run report to
-      # $SOCIAL_POSTER_REPORT, which the commit step below puts in the PR.
       # Answers the reel lane's question "is SOCIAL_FREEZE set right now?". The
       # job token may not read variables (403), and the token that may is broad, so
-      # it stays in this one small process: the post step never gets it.
+      # only this small process uses it: the post step does not get it in its
+      # environment. That is not full isolation. The checkout above keeps the same
+      # token on the runner's disk, because the three `git push` calls below have no
+      # other credentials (persist-credentials: false would break them), so code in
+      # the post step that went looking for it could still find it there.
       - name: Start the freeze reader
         if: steps.freeze.outputs.frozen != 'true'
         env:
@@ -334,6 +335,9 @@ jobs:
           mkdir -p "$FREEZE_READER_DIR"
           nohup node scripts/social/freeze-reader.mjs > "$RUNNER_TEMP/freeze-reader.log" 2>&1 &
 
+      # Exits non-zero when a post permanently failed (2026-08-11) — see the
+      # "Failure surfacing" note in the header. Writes its run report to
+      # $SOCIAL_POSTER_REPORT, which the commit step below puts in the PR.
       - name: Post due queue items
         id: post
         if: steps.freeze.outputs.frozen != 'true'
