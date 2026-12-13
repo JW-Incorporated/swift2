@@ -39,11 +39,11 @@ describe('stories that may not be used', () => {
     expect(live({ status: 'confirmed', confidence: 'official' }).hold).toBeNull();
   });
 
-  it.each(['She may have left', 'She appears to nod', 'She is believed to be home', 'A friend claims she left', 'She reportedly left', 'She left, sources close to her say'])('hears the hedge in "%s"', (headline) => {
+  it.each(['She may have left', 'She appears to nod', 'She is believed to be home', 'A friend claims she left', 'She reportedly left', 'She left, sources close to her say', 'Fans believe she left', 'Reports say she left', 'It looks like she left'])('hears the hedge in "%s"', (headline) => {
     expect(said(headline)).toBe('unconfirmed');
   });
 
-  it.each(['The castle heads to auction', 'The castle goes up for sale', 'Taylor will sing', 'Adam Sandler to host SNL', 'The film is out Dec. 25'])('takes "%s" for a headline that goes out of date', (headline) => {
+  it.each(['The castle heads to auction', 'The castle goes up for sale', 'Taylor will sing', 'Adam Sandler to host SNL', 'The film is out Dec. 25', 'Tour to start in May', 'Her film arrives Friday'])('takes "%s" for a headline that goes out of date', (headline) => {
     expect(said(headline)).toBe('the headline looks ahead, so it may be out of date');
   });
   it('reads a day that has been as news, not as a plan', () => expect(said('The castle sold on Oct. 27')).toBeNull());
@@ -57,7 +57,8 @@ describe('blocked topics', () => {
     ['The lawsuit is thrown out', 'legal dispute'], ['A man arrested at her gate', 'legal dispute'],
     ['An abortion ruling', 'health or pregnancy'], ['An endorsement before the election', 'politics'], ['A word on Charlie Kirk', 'politics'],
     ['A selfie with Prince William and Prince George', 'children'],
-    ['Yesterday in Yellow', null], ['The photoshoot for the cover', null],
+    ['Travis and Taylor split', 'past relationship'], ['A man was shot near the arena', 'grief or violence'], ['A bomb threat at the arena', 'grief or violence'], ['Police at her house', 'legal dispute'],
+    ['A word from Bianca Censori', 'feud'], ['Expecting her first baby', 'health or pregnancy'], ['Yesterday in Yellow', null], ['Only the Young: the protest song', null], ['A nude lip', null], ['The photoshoot for the cover', null],
   ])('%s -> %s', (title, reason) => expect(blockedTopic({ title, lead: '', category: 'music' })).toBe(reason));
 
   const OTHER = 'an engagement that may not be hers';
@@ -70,6 +71,7 @@ describe('blocked topics', () => {
     ['Zendaya gets engaged as Travis Kelce sends flowers', '', OTHER],
     ['Zendaya and her fiancé join Taylor and Travis', '', OTHER],
     ['Engaged at last', '', OTHER],
+    ['Gigi Hadid said yes to a proposal', '', OTHER],
   ])('%s %s -> %s', (title, lead, reason) => expect(blockedTopic({ title, lead, category: 'relationship' })).toBe(reason));
 
   it('holds a story whose body or photo names a past relationship or a feud, even in passing', () => {
