@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 107
+Stories: 109
+
+## Horoscope Indicates Taylor Swift's Voice Will Influence
+
+- first seen: 2026-12-13 11:56 UTC | category: music | importance: 2
+- verification_status: single_source | source_count: 0
+- summary: A horoscope for December 13, 2026, suggests that Taylor Swift's voice will hold significant weight, as reported by The Mercury News.
+- sources:
+  - [unverified] The Mercury News — https://www.mercurynews.com/2026/12/13/horoscopes-december-13-2026-taylor-swift-your-voice-will-carry-weight/
+
+## Taylor Swift's Attendance at Chiefs Game and Birthday Plans
+
+- first seen: 2026-12-13 11:56 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Reports suggest Taylor Swift may be in Cincinnati for the Chiefs game. Additionally, there are details about her birthday plans. No official confirmation of her attendance has been made yet.
+- sources:
+  - [unverified] Diario AS — https://en.as.com/nfl/is-taylor-swift-in-cincinnati-for-the-chiefs-game-today-what-we-know-about-the-singers-birthday-plans-f202612-n/
+
+## Review Highlights Taylor Swift's Exceptional Stage Presence
+
+- first seen: 2026-12-13 11:56 UTC | category: tour | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A new YouTube review emphasizes Taylor Swift's remarkable stage presence during her performances, describing it as 'unreal.' The video showcases her ability to engage with the audience effectively.
+- sources:
+  - [unverified] Howl.Link — https://t.co/3zdRr95rn6
 
 ## Swifties Call for Shutdown of Taylor Swift Snark Subreddit
 
@@ -35,14 +59,6 @@ Stories: 107
 - sources:
   - [unverified] Mashable — https://mashable.com/life/taylor-swift-reddit-snark-commmunity-ban
 
-## Taylor Swift Celebrates 37th Birthday Today
-
-- first seen: 2026-12-13 11:01 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift, an award-winning and highly-streamed artist in the Philippines, turns 37 today. Fans celebrate her special day across social media platforms.
-- sources:
-  - [unverified] Facebook — https://www.facebook.com/PhilippineSTAR/posts/happy-birthday-taylor-swift-award-winning-and-most-streamed-artist-in-the-philip/1734454548718417/
-
 ## Taylor Swift Featured in Today's Famous Birthdays List
 
 - first seen: 2026-12-13 11:01 UTC | category: sighting | importance: 2
@@ -50,6 +66,15 @@ Stories: 107
 - summary: On December 13, 2026, Taylor Swift is listed among notable celebrities celebrating their birthdays, including Jamie Foxx, according to Cleveland.com.
 - sources:
   - [unverified] Cleveland.com — https://www.cleveland.com/entertainment/2026/12/todays-famous-birthdays-list-for-december-13-2026-includes-celebrities-taylor-swift-jamie-foxx.html
+
+## Taylor Swift Celebrates 37th Birthday Today
+
+- first seen: 2026-12-13 11:01 UTC | category: sighting | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: Taylor Swift, an award-winning and highly-streamed artist in the Philippines, turns 37 today. Fans celebrate her special day across social media platforms.
+- sources:
+  - [unverified] Facebook — https://www.facebook.com/PhilippineSTAR/posts/happy-birthday-taylor-swift-award-winning-and-most-streamed-artist-in-the-philip/1734454548718417/
+  - [established] People — https://people.com/taylor-swift-fashion-best-outfits-2026-12266282
 
 ## 37 Iconic Moments of Taylor Swift for Her 37th Birthday
 
@@ -892,11 +917,3 @@ Stories: 107
 - summary: Randy Newman humorously cautioned Travis Kelce following his involvement with a Taylor Swift song. The comment was highlighted in a recent article by Yahoo.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/randy-newman-funny-warning-travis-110438791.html
-
-## Taylor Swift's 2010 Performance of 'Speak Now' on TODAY
-
-- first seen: 2026-12-10 11:25 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: In 2010, Taylor Swift performed her song 'Speak Now' on the TODAY show. This performance marked a significant moment in her early career as she showcased her musical talent live on national television.
-- sources:
-  - [established] TODAY — YouTube channel — https://www.youtube.com/shorts/2Ukp-GBabRQ
