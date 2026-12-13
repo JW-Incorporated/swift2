@@ -73,6 +73,31 @@ describe('refusedOutletFindings', () => {
     expect(found[0]).toContain('sourceUrl links a refused outlet');
   });
 
+  // The same page by another road: an archive's copy, a link with no scheme, Page Six under the Post's address.
+  it.each([
+    ['an archived copy', 'https://web.archive.org/web/20260101000000/https://www.tmz.com/2026/01/01/a-story/'],
+    ['an archive.ph copy', 'https://archive.ph/2026.01.01-000000/https://pagesix.com/2026/01/01/a-story/'],
+    ['a link with no https://', 'www.usmagazine.com/celebrity-news/news/a-story/'],
+    ['Page Six at the New York Post', 'https://nypost.com/pagesix/2026/01/01/a-story/'],
+  ])('flags %s, as the row link and as a source link', (_, url) => {
+    expect(refusedOutletFindings(withRow({ sourceUrl: url }))).toHaveLength(1);
+    const found = refusedOutletFindings(
+      withMoment({ sources: [clean.moment.sources[0], { outlet: 'Some Site', url }] }),
+    );
+    expect(found).toHaveLength(1);
+    expect(found[0]).toContain('sources[1] links a refused outlet');
+  });
+
+  it.each([
+    ['an archived copy of an established page', 'https://web.archive.org/web/20260101000000/https://www.billboard.com/a-story/'],
+    ['the New York Post outside Page Six', 'https://nypost.com/2026/01/01/entertainment/a-story/'],
+  ])('passes %s', (_, url) => {
+    expect(refusedOutletFindings(withRow({ sourceUrl: url }))).toEqual([]);
+    expect(
+      refusedOutletFindings(withMoment({ sources: [{ outlet: 'Some Site', url }] })),
+    ).toEqual([]);
+  });
+
   it.each([
     ['its link', { outlet: 'Some Site', url: 'https://pagesix.com/2026/01/01/a-story/' }],
     ['its name', { outlet: 'Hollywood Life', url: 'https://example.com/a-story' }],

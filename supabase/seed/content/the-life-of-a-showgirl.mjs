@@ -6425,13 +6425,15 @@ export default {
         'moment:vault-tloas-how-the-wedding-raffle-worked-guests-earned-their-tickets',
       ],
       // Photo pass #762 (2026-08-15): no `socialPost` — the Instagram post in
-      // this story is a guest's (removed within minutes by a copyright
-      // complaint), not @taylorswift's, and it no longer exists to embed even
-      // if it were. Consistent with the no-photo call above: the leaked
-      // material itself is never reproduced or linked.
+      // this story is a guest's (since deleted; why is not established), not
+      // @taylorswift's, and it no longer exists to embed even if it were.
+      // Consistent with the no-photo call above: the leaked material itself is
+      // never reproduced or linked.
       // 2026-12-12: the copyright-complaint half rested on In Touch Weekly alone and
       // went out with that citation (docs/decisions.md, refused outlets), and the
       // headline followed it. NBC New York settles that the invitation was digital.
+      // Reality Tea says the guest's Instagram post is "now-deleted" and that a fan
+      // page on X "posted the invite"; it does not say the X post was removed.
       title: 'Watermarked invitations, and a post that came down',
       snippet:
         'The couple\'s leak-control ran deep: each digital invitation carried its guests\' names as a watermark, and when a guest posted one to Instagram, the post was later deleted. Why it came down has never been established.',
@@ -6439,7 +6441,7 @@ export default {
       thumbnailUrl: "https://www.billboard.com/wp-content/uploads/2024/04/Taylor-Swift-and-Travis-Kelce-coachella-2024-billboard-1548.jpg?w=1024",
       moment: {
         context:
-          'One of the more striking things about the July 3 wedding was how little of it leaked — Jason Kelce, among others, marveled that no real photos got out. Part of the reason was engineered into the invitation. It was digital, sent by text, and each copy carried its guests\' names as a watermark in the background, guest Jonathan Thomas said on the podcast "The Compound & Friends": "So if you took a screenshot, shared it, everybody would know who it was."\n\nIt was tested almost immediately. Within days a guest shared the invitation in an Instagram post that was later deleted, and a fan account reposted it on X before that came down too. Why the posts came down has never been established: neither Instagram nor the couple has said.',
+          'One of the more striking things about the July 3 wedding was how little of it leaked — Jason Kelce, among others, marveled that no real photos got out. Part of the reason was engineered into the invitation. It was digital, sent by text, and each copy carried its guests\' names as a watermark in the background, guest Jonathan Thomas said on the podcast "The Compound & Friends": "So if you took a screenshot, shared it, everybody would know who it was."\n\nIt was tested almost immediately. Within days a guest shared the invitation in an Instagram post that was later deleted, and a fan account posted it on X. Why the Instagram post came down has never been established: neither Instagram nor the couple has said.',
         sources: [
           {
             outlet: 'NBC New York',
@@ -8320,7 +8322,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'The Nov. 23, 2025 game was her most visible Arrowhead appearance in weeks — E! noted she\'d been keeping a deliberately low profile at games through the fall, attending without being shown on broadcasts. This time the suite window gave her away: a video shared to X showed her reacting to a successful play in the 23-20 overtime win over the Colts — jumping up and down, E! reported, and grabbing her father Scott by the shoulders in celebration.\n\nThe game earned the "nail-biter" billing. On CBS, the Chiefs rallied from an 11-point deficit — Patrick Mahomes threw for a season-high 352 yards and Kareem Hunt ran for 104 and a touchdown — and it came down to Butker, who made all five of his field goals for 15 of Kansas City\'s 23 points, forcing overtime with a 25-yarder as regulation expired and winning it with a 27-yard kick. The Colts iced him with a timeout first: "that probably helped me slow the heart rate down," he said afterward. Her celebration was caught only on fan video from the stands, not a network cut — of a piece with a season she spent largely off the broadcast.\n\nThe sighting marked the practical end of the invisible-fan experiment: with the Chiefs\' playoff hopes fading, the remaining home slate was short — the Christmas Broncos game a month later was expected to be Kelce\'s last at home that season — and her appearances got more visible, not less, as the season wound down. The win only nudged Kansas City to 6-5, and the math kept slipping: the Chiefs finished 6-11 and missed the postseason for the first time since 2014 — clinched by a Week 15 loss to the Chargers in which Mahomes tore his ACL — the first missed playoffs of the stretch since Taylor started attending. The low-profile run itself became part of the era\'s story: the most-photographed woman in the NFL\'s orbit spending most of a season successfully unphotographed.\n\nBy the count, that run was every Arrowhead home game of the fall. She attended all six Chiefs home dates from September through this one — the Eagles (Sept. 14), Ravens (Sept. 28), Lions (Oct. 12), Raiders (Oct. 19), Commanders (Oct. 27) and Colts (Nov. 23) — while skipping every road game, her documented home-only pattern. Three of the six she took in entirely off-broadcast: she slipped behind a rolling partition against the Eagles, went unspotted again at the Ravens game, and here against the Colts wasn\'t found until eagle-eyed fans caught her in the crowd on the final play. The exceptions proved the rule — she was televised laughing beside Caitlin Clark at the Lions game, and surfaced on the Commanders broadcast only after a Kelce touchdown in the third quarter.',
+          'The Nov. 23, 2025 game was her most visible Arrowhead appearance in weeks — E! noted she\'d been keeping a deliberately low profile at games through the fall, attending without being shown on broadcasts. This time the suite window gave her away: a video shared to X showed her reacting to a successful play in the 23-20 overtime win over the Colts — jumping up and down, E! reported, and grabbing her father Scott by the shoulders in celebration.\n\nThe game earned the "nail-biter" billing. On CBS, the Chiefs rallied from an 11-point deficit — Patrick Mahomes threw for a season-high 352 yards and Kareem Hunt ran for 104 and a touchdown — and it came down to Butker, who made all five of his field goals for 15 of Kansas City\'s 23 points, forcing overtime with a 25-yarder as regulation expired and winning it with a 27-yard kick. The Colts iced him with a timeout first: "that probably helped me slow the heart rate down," he said afterward. Her celebration was caught only on fan video from the stands, not a network cut — of a piece with a season she spent largely off the broadcast.\n\nThe sighting marked the practical end of the invisible-fan experiment: with the Chiefs\' playoff hopes fading, the remaining home slate was short — the Christmas Broncos game a month later was expected to be Kelce\'s last at home that season — and her appearances got more visible, not less, as the season wound down. The win only nudged Kansas City to 6-5, and the math kept slipping: the Chiefs finished 6-11 and missed the postseason for the first time since 2014 — clinched by a Week 15 loss to the Chargers in which Mahomes tore his ACL — the first missed playoffs of the stretch since Taylor started attending. The low-profile run itself became part of the era\'s story: the most-photographed woman in the NFL\'s orbit spending most of a season successfully unphotographed.\n\nBy the count, that run was every Arrowhead home game of the fall. She attended all six Chiefs home dates from September through this one — the Eagles (Sept. 14), Ravens (Sept. 28), Lions (Oct. 12), Raiders (Oct. 19), Commanders (Oct. 27) and Colts (Nov. 23) — while skipping every road game, her documented home-only pattern. Three of the six she took in entirely off-broadcast: she slipped behind a rolling partition against the Eagles, went unspotted again at the Ravens game, and here against the Colts surfaced only in a video shared to X, reacting to a successful play from her suite window. The exceptions proved the rule — she was televised laughing beside Caitlin Clark at the Lions game, and surfaced on the Commanders broadcast only after a Kelce touchdown in the third quarter.',
         sources: [
           {
             outlet: 'E! Online',
@@ -9912,7 +9914,7 @@ export default {
       thumbnailUrl: 'https://imagez.tmz.com/image/43/16by9/2026/07/11/435b7e695e334893923e269c987b46f6_xl.jpg',
       moment: {
         context:
-          'A week after their July 3 wedding at Madison Square Garden, Taylor and Travis made their first public appearance as a married couple — not at a press event or a project of their own, but as guests at former Kansas City teammate JuJu Smith-Schuster\'s wedding to Laura Kruk, held July 10 at the Ritz-Carlton in Laguna Niguel, California.\n\nTaylor wore Markarian\'s strapless "Laila" gown — a $4,115 pink floral-brocade ball gown from the New York label (founded by designer Alexandra O\'Neill), its corset bodice flaring into a voluminous skirt — with her usual red lipstick, a Cartier Love bracelet, a pair of (already sold-out) Larkspur & Hawk "Posy" drop earrings and tortoiseshell Crap Eyewear sunglasses; Travis wore a dark suit. The couple were photographed holding hands on the way in — the first clear public look at both of their wedding bands, Taylor\'s set alongside her 10-carat old-mine-cut Kindred Lubeck engagement ring; the bands\' own designer and specifics went undisclosed. Smith-Schuster was Travis\'s teammate — alongside Patrick Mahomes — through the Chiefs\' Super Bowl LVII run and stayed close with the couple afterward; he and Kruk were among the roughly 1,000 guests at Taylor and Travis\'s own Madison Square Garden wedding a week earlier, making this something of a return trip.\n\nThe newlyweds came as guests and nothing more — no toast, reading or performance — photographed cheering from the crowd and in group shots with the couple; fellow Chiefs alumni Patrick and Brittany Mahomes were there as well. Smith-Schuster, who caught six passes in the Chiefs\' Super Bowl LVII comeback and shared three non-consecutive Kansas City seasons with Kelce (2022, 2024 and 2025), had by then moved on — he signed with the New York Giants in June 2026. Taylor and Travis had spent the days right after their own wedding privately in Montana, which makes this California trip their first photographed outing as a married couple.',
+          'A week after their July 3 wedding at Madison Square Garden, Taylor and Travis made their first public appearance as a married couple — not at a press event or a project of their own, but as guests at former Kansas City teammate JuJu Smith-Schuster\'s wedding to Laura Kruk, held July 10 at the Ritz-Carlton in Laguna Niguel, California.\n\nTaylor wore Markarian\'s strapless "Laila" gown — a $4,115 pink floral-brocade ball gown from the New York label (founded by designer Alexandra O\'Neill), its corset bodice flaring into a voluminous skirt — with her usual red lipstick, a Cartier Love bracelet, a pair of (already sold-out) Larkspur & Hawk "Posy" drop earrings and tortoiseshell Crap Eyewear sunglasses; Travis wore a dark suit. The couple were photographed holding hands on the way in — the first clear public look at both of their wedding bands, Taylor\'s set alongside her 10-carat old-mine-cut Kindred Lubeck engagement ring; the bands\' own designer and specifics went undisclosed. Smith-Schuster was Travis\'s teammate — alongside Patrick Mahomes — through the Chiefs\' Super Bowl LVII run and stayed close with the couple afterward; he and Kruk were among the roughly 1,000 guests at Taylor and Travis\'s own Madison Square Garden wedding a week earlier, making this something of a return trip.\n\nThe newlyweds came as guests; fellow Chiefs alumni Patrick and Brittany Mahomes were there as well. Smith-Schuster, who caught six passes in the Chiefs\' Super Bowl LVII comeback and shared three non-consecutive Kansas City seasons with Kelce (2022, 2024 and 2025), had by then moved on — he signed with the New York Giants in June 2026. In the days after their own wedding Taylor had been spotted in Montana with Jason and Kylie Kelce, according to a People report relayed by NBC Montana.',
         sources: [
           {
             outlet: 'Billboard',
@@ -9941,6 +9943,16 @@ export default {
             source_title:
               "Inside JuJu Smith-Schuster and Laura Kruk's Wedding, Attended by Taylor Swift, Travis Kelce, Patrick Mahomes and More",
             publisher: 'People',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-12',
+            reliability_score: 4,
+          },
+          {
+            // The Montana days between the two weddings (relaying a People report).
+            outlet: 'NBC Montana',
+            url: 'https://nbcmontana.com/news/entertainment/taylor-swift-spotted-in-montana-with-kelce-family-a-week-after-wedding-report',
+            source_title: 'Taylor Swift spotted in Montana with Kelce family a week after wedding: report',
+            publisher: 'NBC Montana (KECI)',
             source_type: 'reputable_press',
             accessed_at: '2026-12-12',
             reliability_score: 4,
@@ -18374,6 +18386,20 @@ export default {
             outlet: 'Marie Claire Australia',
             url: 'https://www.marieclaire.com.au/news/celebrity/taylor-swift-karlie-kloss-chiefs-game/',
             source_title: 'Taylor Swift Brought On-Off Friend Karlie Kloss To A Chiefs Game',
+            accessed_at: '2026-12-12',
+          },
+          {
+            // The red-and-pink striped Tommy Hilfiger sweater polo.
+            outlet: 'EntertainmentNow',
+            url: 'https://entertainmentnow.com/taylor-swift/taylor-swift-karlie-kloss-spark-frenzy-reunion-photos/',
+            source_title: 'Taylor Swift & Karlie Kloss Spark Frenzy With Surprise Reunion at Chiefs Game: Photos',
+            accessed_at: '2026-12-12',
+          },
+          {
+            // The joint cover of American Vogue's March 2015 issue.
+            outlet: 'RTÉ',
+            url: 'https://www.rte.ie/entertainment/2015/0214/680169-look-taylor-swift-karlie-kloss-share-vogue-cover/',
+            source_title: 'Look! Taylor Swift, Karlie Kloss share Vogue cover',
             accessed_at: '2026-12-12',
           },
         ],

@@ -25,6 +25,30 @@ describe('refused outlets', () => {
     expect(isRefusedSource({ name: '', url })).toBe(refused);
   });
 
+  // A copy kept by an archive or a cache is still the refused page; so is a link written without its scheme, and Page Six under the Post's own address.
+  it.each([
+    ['https://web.archive.org/web/20260704120000/https://www.tmz.com/2026/07/04/a/', true], ['https://web.archive.org/web/2026*/pagesix.com*', true], ['http://archive.org/wayback/https:/www.usmagazine.com/a', true],
+    ['https://archive.ph/2026.07.04-120000/https://pagesix.com/2026/07/04/a/', true], ['https://archive.today/newest/https://www.dailymail.co.uk/tvshowbiz/a.html', true], ['https://archive.is/https%3A%2F%2Fwww.tmz.com%2Fa', true],
+    ['https://webcache.googleusercontent.com/search?q=cache:https://hollywoodlife.com/2026/a/', true], ['https://12ft.io/https://www.usmagazine.com/a', true], ['https://web.archive.org/web/2026/https://nypost.com/pagesix/a/', true],
+    ['https://web.archive.org/web/20260704120000/https://people.com/a-8701057', false], ['https://archive.ph/AbCdE', false], ['https://archive.org/details/taylor-swift-1989', false], ['https://web.archive.org/web/2026/https://notpagesix.com/a', false],
+    ['www.tmz.com/2026/07/04/a/', true], ['tmz.com/a', true], ['//pagesix.com/a', true], ['HTTP://WWW.TMZ.COM/a', true], ['people.com/a', false], ['www.yahoo.com/tmz.com/a', false], ['', false],
+    ['https://nypost.com/pagesix/', true], ['https://nypost.com/pagesix', true], ['https://www.nypost.com/PageSix/2026/a/', true], ['nypost.com/pagesix/a', true],
+    ['https://nypost.com/2026/07/04/entertainment/a/', false], ['https://nypost.com/pagesix-in-the-news/', false], ['https://example.com/pagesix/a', false], ['https://www.mailonsunday.co.uk/a', true],
+  ])('reads a copy, a bare link or a section in %s', (url, refused) => {
+    expect(isRefusedSource({ name: '', url })).toBe(refused);
+  });
+
+  it.each(['Mail on Sunday', 'The Mail on Sunday'])('refuses %s, the Daily Mail on its seventh day', (name) => {
+    expect(isRefusedOutletName(name)).toBe(true);
+    expect(creditsRefusedOutlet(`She said so in an interview with the ${name.replace(/^The /, '')}.`)).toBe(true);
+  });
+
+  // "Radar" alone is not listed: it would take "Under the Radar", a music magazine, with it.
+  it.each(['Radar', 'Under the Radar', 'Mail', 'Sunday Mail'])('does not refuse "%s"', (name) => {
+    expect(isRefusedOutletName(name)).toBe(false);
+    expect(creditsRefusedOutlet(`She told ${name} about the album.`)).toBe(false);
+  });
+
   it('keeps a syndicated story with the outlet that carries it', () => {
     expect(isRefusedSource({ name: 'Yahoo', url: 'https://www.yahoo.com/entertainment/a' })).toBe(false);
   });
