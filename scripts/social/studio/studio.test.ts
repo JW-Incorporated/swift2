@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { auditFilms, auditText, originalImageUrl } from './audit.mjs';
+import { auditFilms, auditStories, auditText, originalImageUrl } from './audit.mjs';
 import { tableHtml, textHtml } from './cutting-room.mjs';
 import { faults, listen } from './music/listen.mjs';
 import { TRACKS, renderTrack } from './music/tracks.mjs';
@@ -202,6 +202,23 @@ describe('content gate', () => {
   });
 });
 
+describe('story cards', () => {
+  const under = (era: string, item: string) =>
+    auditStories({ scenes: { c: { scene: 'story-card', era, item } }, shots: [{ scene: 'c' }] });
+
+  it("takes an era's own story", () => {
+    expect(under('midnights', 'vault-midnights-midnights-debuts-at-no-1')).toEqual([]);
+    expect(under('debut', 'vault-debut-taylor-swift-the-album-arrives')).toEqual([]);
+    expect(under('ttpd', 'vault-ttpd-the-eras-tour-takes-its-final-bow')).toEqual([]);
+  });
+
+  it('refuses a story from another era or one that opens with another album', () => {
+    expect(under('evermore', 'vault-folklore-a-cabin')).toHaveLength(1);
+    expect(under('evermore', 'vault-evermore-folklore-makes-her-the-first')).toHaveLength(1);
+    expect(under('midnights', 'vault-midnights-1989-taylors-version-announced')).toHaveLength(1);
+  });
+});
+
 describe('output', () => {
   const layout = { moovFirst: true, hasEditList: false };
   const video = {
@@ -296,6 +313,7 @@ describe('the committed timelines', () => {
       const cut = resolveReel(data, stand);
       expect(cut.seconds).toBeGreaterThanOrEqual(12);
       expect(cut.seconds).toBeLessThanOrEqual(20);
+      expect(auditStories(data)).toEqual([]);
       expect(auditText(cut, { perBeat: cut.perBeat, safe: SAFE })).toEqual([]);
       expect(tableHtml(data)).toContain('id="text-0"');
     },

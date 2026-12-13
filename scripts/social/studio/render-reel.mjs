@@ -32,7 +32,7 @@ import {
   mp4Layout,
   validateProbe,
 } from '../lib/video-render.mjs';
-import { auditFilms, auditText } from './audit.mjs';
+import { auditFilms, auditStories, auditText } from './audit.mjs';
 import { cutFrames, overlongLines, tableHtml } from './cutting-room.mjs';
 import { filmScene, frameName } from './film.mjs';
 import { toWav } from './music/dsp.mjs';
@@ -217,6 +217,7 @@ export async function renderReel({
     const cut = resolveReel(reel, films);
     const findings = [
       ...auditFilms(usedFilm(cut, films), films),
+      ...auditStories(reel),
       ...auditText(cut, { perBeat: cut.perBeat, safe: SAFE }),
     ];
     if (findings.length)

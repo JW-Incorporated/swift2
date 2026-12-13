@@ -36,7 +36,8 @@ One JSON file per reel in `studio/reels/`. All times are beats of its track.
 ## What stops a render
 
 Anything the site labels as less than confirmed, a photo from a refused outlet
-or a blocked topic in the seconds a reel uses; text outside the safe area, too
+or a blocked topic in the seconds a reel uses; a story card shown under another
+era, or whose title opens with another album; text outside the safe area, too
 small, too long or too brief to read; a picture that failed to load; a track
 that clips or misses its loudness; a file outside `VIDEO_BOUNDS`. The gate
 reads words and addresses, so a person still looks at the finished reel.

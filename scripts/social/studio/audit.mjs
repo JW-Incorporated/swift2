@@ -54,6 +54,29 @@ export function auditFilms(used, films) {
   return [...found];
 }
 
+const ALBUMS =
+  /^(taylor-swift|fearless|speak-now|red|1989|reputation|lover|folklore|evermore|midnights|the-tortured-poets|the-life-of-a-showgirl)-/;
+const ALBUM_OF = {
+  debut: 'taylor-swift',
+  ttpd: 'the-tortured-poets',
+  tloas: 'the-life-of-a-showgirl',
+};
+
+/** Findings for story cards under the wrong era: a card belongs to its era and does not open with another album. */
+export function auditStories(reel) {
+  const found = new Set();
+  for (const { scene } of reel.shots) {
+    const { scene: kind, era, item } = reel.scenes[scene] ?? {};
+    if (kind !== 'story-card') continue;
+    const [home, slug] = [`vault-${era}-`, item.slice(`vault-${era}-`.length)];
+    const album = ALBUMS.exec(slug)?.[1];
+    if (!item.startsWith(home)) found.add(`scene "${scene}" shows ${item} under ${era}`);
+    else if (album && album !== (ALBUM_OF[era] ?? era))
+      found.add(`scene "${scene}" opens with ${album} under ${era}`);
+  }
+  return [...found];
+}
+
 /** Findings for the words a reel adds: short, inside the safe area, long enough on screen to read. */
 export function auditText(reel, { perBeat, safe }) {
   const found = [];

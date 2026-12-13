@@ -181,12 +181,14 @@
     "evermore-card": {
       "scene": "story-card",
       "era": "evermore",
-      "item": "vault-evermore-folklore-makes-her-the-first-woman-to-win-album-of-the-year-"
+      "item": "vault-evermore-evermore-makes-her-the-first-artist-to-top-both-charts-at-on"
     },
     "evermore-face": {
       "scene": "story-card",
       "era": "evermore",
-      "item": "vault-evermore-folklore-makes-her-the-first-woman-to-win-album-of-the-year-"
+      "item": "vault-evermore-folklore-makes-her-the-first-woman-to-win-album-of-the-year-",
+      "seconds": 0.4,
+      "drift": 0
     },
     "midnights-world": {
       "scene": "era-tile",
@@ -200,12 +202,14 @@
     "midnights-card": {
       "scene": "story-card",
       "era": "midnights",
-      "item": "vault-midnights-1989-taylors-version-announced-at-the-final-us-show-on-the-d"
+      "item": "vault-midnights-midnights-debuts-at-no-1-on-the-billboard-200"
     },
     "midnights-face": {
       "scene": "story-card",
       "era": "midnights",
-      "item": "vault-midnights-1989-taylors-version-announced-at-the-final-us-show-on-the-d"
+      "item": "vault-midnights-1989-taylors-version-announced-at-the-final-us-show-on-the-d",
+      "seconds": 0.4,
+      "drift": 0
     },
     "ttpd-world": {
       "scene": "era-tile",
