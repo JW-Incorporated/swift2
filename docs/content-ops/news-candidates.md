@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 105
+Stories: 107
+
+## Swifties Call for Shutdown of Taylor Swift Snark Subreddit
+
+- first seen: 2026-12-13 11:01 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Fans of Taylor Swift are advocating for Reddit to take action against a subreddit that mocks the singer. The discussion highlights the tensions within the fandom and their request for a more supportive online environment.
+- sources:
+  - [unverified] Mashable — https://mashable.com/life/taylor-swift-reddit-snark-commmunity-ban
+
+## Taylor Swift Celebrates 37th Birthday Today
+
+- first seen: 2026-12-13 11:01 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift, an award-winning and highly-streamed artist in the Philippines, turns 37 today. Fans celebrate her special day across social media platforms.
+- sources:
+  - [unverified] Facebook — https://www.facebook.com/PhilippineSTAR/posts/happy-birthday-taylor-swift-award-winning-and-most-streamed-artist-in-the-philip/1734454548718417/
+
+## Taylor Swift Featured in Today's Famous Birthdays List
+
+- first seen: 2026-12-13 11:01 UTC | category: sighting | importance: 2
+- verification_status: rumor | source_count: 1
+- summary: On December 13, 2026, Taylor Swift is listed among notable celebrities celebrating their birthdays, including Jamie Foxx, according to Cleveland.com.
+- sources:
+  - [unverified] Cleveland.com — https://www.cleveland.com/entertainment/2026/12/todays-famous-birthdays-list-for-december-13-2026-includes-celebrities-taylor-swift-jamie-foxx.html
 
 ## 37 Iconic Moments of Taylor Swift for Her 37th Birthday
 
@@ -876,11 +900,3 @@ Stories: 105
 - summary: In 2010, Taylor Swift performed her song 'Speak Now' on the TODAY show. This performance marked a significant moment in her early career as she showcased her musical talent live on national television.
 - sources:
   - [established] TODAY — YouTube channel — https://www.youtube.com/shorts/2Ukp-GBabRQ
-
-## Exploring Art in The New York Times Archives
-
-- first seen: 2026-12-10 10:25 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The New York Times offers a retrospective on its cultural critiques, highlighting the ongoing challenge of articulating the experience of art. This deep dive reflects the publication's commitment to interpreting cultural phenomena.
-- sources:
-  - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/10/arts/nyt-critic-culture-archives.html
