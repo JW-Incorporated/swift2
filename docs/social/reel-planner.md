@@ -15,8 +15,10 @@ Both need the content bundle (`npm run sync:content`).
 |---|---|---|---|
 | On this day | One vault story at least two years old, on its own date | `rewind`, `close-up`, `era-dive` | Any date with a story worth it |
 | This week in Taylor | Three or four stories of the last seven days | `countdown`, `straight-in`, `diary` | Sunday, made that day |
-| Clue file | One confirmed pair with an entry in `clue-props.mjs` | `thing-first`, `payoff-first`, `case-file` | Once a week |
-| Site cut | The site itself | `era`, `versus`, `search`, `theme`, `web` | Fills up to nine a week |
+| Clue file | One confirmed pair with an entry in `clue-props.mjs` | `thing-first`, `payoff-first`, `case-file` | About once a week |
+| Site cut | The site itself | `era`, `versus`, `search`, `theme`, `web` | Fills what is left |
+
+Nine places a week at most. `mix.mjs` divides them by the measured mix (`loadMix` in `scripts/social/lib/reel-mix.mjs`, `results.md`) once that exists, and by the growth plan's starting volumes when it is missing or odd. A dropped format gets nothing, any other at least one place, the round-up never more than one. Site cuts may take one place that another format left open.
 
 Order in the plan: news, dated pieces, the rest. "No piece" is a valid answer: a day without a good story stays empty.
 
@@ -24,7 +26,7 @@ Order in the plan: news, dated pieces, the rest. "No piece" is a valid answer: a
 
 ## Never the same twice
 
-`social/reels/ledger.json` lists what was made and from what. `ledger.mjs` holds the rest periods: a story or photo 45 days, a site-cut subject 56, a tune 42, a clue or an anniversary 300, a caption line 21. Two neighbouring pieces never share an opening or a mood. The same data, ledger and first day always give the same plan.
+`social/reels/ledger.json` lists what was made and from what. `ledger.mjs` holds the rest periods: a story or photo 45 days, a site-cut subject 56, a tune 42, a clue or an anniversary 300, a caption line 21. Two neighbouring pieces never share an opening or a mood. An id or a caption is never used again at all, because the posting side recognises a piece by them. The same data, ledger and first day always give the same plan.
 
 Music is our own: eight moods, seven keys, three chord loops, and a melody seed per piece (`music.mjs`).
 
@@ -36,11 +38,11 @@ A story known only from the live feed is used only in "This week", and only with
 
 ## Checks
 
-Before filming: the studio's schema, stories, claims and text checks, then the words gate, then the house voice rules on the caption. After rendering (`check.mjs`): file bounds, length, loudness, movement in the first second, every named story seen on screen, no error page. A piece that fails is dropped and the next candidate tried, three at most.
+Before filming: the studio's schema, stories, claims and text checks, then the words gate, then the house voice rules on the caption. After rendering, the studio's own (file bounds, photos, the right page, nothing blank or frozen) and then `check.mjs`: length, loudness, movement in the first second, every named story seen on screen, no error words. A piece that fails is dropped and the next candidate tried, three at most.
 
 ## Handing over
 
-Each piece comes out as `<id>.mp4`, `<id>.jpg` and `<id>.json`. The JSON is a reel queue item. `record.mjs` is the only file that knows that format. It has no `critique` and no approval: Tree adds the first, his workflow the second.
+Each piece comes out as `<id>.mp4`, `<id>.jpg` and `<id>.json`. The JSON is a reel queue item. `record.mjs` is the only file that knows that format. It carries `format`, so the results can tell the formats apart. It has no `critique` and no approval: Tree adds the first, his workflow the second.
 
 ## Switching on
 
