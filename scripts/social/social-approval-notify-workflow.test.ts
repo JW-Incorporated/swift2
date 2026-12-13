@@ -1,10 +1,13 @@
 // Workflow-invariant tests for social-approval-notify.yml — same convention
 // as social-poster-workflow.test.ts: these pin safety/recovery controls in
 // the YAML text so they can't be silently dropped in an unrelated cleanup.
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../lib/generated-content.mjs';
+import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
+import { filterAlreadyStamped } from './lib/stamp-health.mjs';
 
 const wf = readFileSync(join(ROOT, '.github', 'workflows', 'social-approval-notify.yml'), 'utf8');
 
@@ -41,6 +44,23 @@ describe('social-approval-notify.yml — the already-stamped filter (PR #4139)',
     for (const c of calls) {
       expect(c).toContain('--pr "$PR"');
       expect(c).toContain('--head "$SHA"');
+      expect(c).toContain('--head-ref "$HEAD_REF"'); // without it a Tree-approved draft is asked about again
+    }
+  });
+
+  const hasJq = (() => { try { execFileSync('jq', ['--version']); return true; } catch { return false; } })();
+  it.skipIf(!hasJq)('recognises a real approved news photo in BOTH jobs: `extraSlot` is signed, so it must reach the filter', () => {
+    const posted = readFileSync(join(ROOT, 'social', 'posted', 'heartbeat-event-news-carly-simon-gma-tribute-2026-12-11-x.json'), 'utf8');
+    const filters = [...wf.matchAll(/'(\{file: \$file,[^']*)' \\\n +\| jq '([^']*)'/g)].map((m) => `${m[1]} | ${m[2]}`);
+    expect(filters).toHaveLength(2);
+    const asked = (filter: string, headRef = 'tree/draft/news') => {
+      const draft = JSON.parse(execFileSync('jq', ['--arg', 'file', 'f.json', filter], { input: posted, encoding: 'utf8' }));
+      return filterAlreadyStamped([draft], { head: null, gitState: null, approvers: SOCIAL_APPROVERS, headRef }).length;
+    };
+    for (const filter of filters) {
+      expect(asked(filter)).toBe(0);
+      expect(asked(filter.replace('extraSlot, ', ''))).toBe(1);
+      expect(asked(filter, '')).toBe(1);
     }
   });
 });

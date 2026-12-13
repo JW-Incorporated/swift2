@@ -105,7 +105,7 @@ jobs:
             first=0
             gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/$f?ref=$SHA" \
               | jq --arg file "$f" \
-                '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason, reelId, targets, timing, expiresAt, video, onScreenText, sources}' \
+                '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason, extraSlot, reelId, targets, timing, expiresAt, video, onScreenText, sources}' \
               | jq 'if .mediaKind == "reel" then with_entries(select(.value != null)) else del(.reelId, .targets, .timing, .expiresAt, .video, .onScreenText, .sources) end' \
               >> /tmp/drafts.json
           done <<<"$QUEUE_FILES"
@@ -209,7 +209,7 @@ jobs:
               first=0
               gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/$f?ref=$SHA" \
                 | jq --arg file "$f" \
-                  '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason, reelId, targets, timing, expiresAt, video, onScreenText, sources}' \
+                  '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason, extraSlot, reelId, targets, timing, expiresAt, video, onScreenText, sources}' \
                 | jq 'if .mediaKind == "reel" then with_entries(select(.value != null)) else del(.reelId, .targets, .timing, .expiresAt, .video, .onScreenText, .sources) end' \
                 >> /tmp/digest-drafts.json
             done <<<"$QUEUE_FILES"
@@ -220,7 +220,7 @@ jobs:
             # poll job's next merge pass). A drifted stamp is re-briefed
             # here too — this digest is the only fresh brief a PR whose
             # drift touched no social/queue/** path (image bytes) ever gets.
-            FILTER_OUT=$(node scripts/social/filter-already-stamped.mjs /tmp/digest-drafts.json --pr "$PR" --head "$SHA")
+            FILTER_OUT=$(node scripts/social/filter-already-stamped.mjs /tmp/digest-drafts.json --pr "$PR" --head "$SHA" --head-ref "$HEAD_REF")
             echo "$FILTER_OUT"
             if printf '%s' "$FILTER_OUT" | grep -q 'already-stamped: all drafts filtered'; then
               continue

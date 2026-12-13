@@ -194,7 +194,7 @@ describe('the message to the owner', () => {
       const entry = run(filter, reelItem());
       expect(contentHash(entry)).toBe(contentHash(reelItem({ scheduledAt: entry.scheduledAt })));
       expect(build(entry)).toHaveLength(1);
-      expect(Object.keys(run(filter, { platform: 'x', body: 'b' }))).toEqual(['file', 'platform', 'body', 'scheduledAt', 'campaign', 'mediaCredit', 'media', 'mediaKind', 'altText', 'why', 'lane', 'approval', 'critique', 'singlePlatformReason']);
+      expect(Object.keys(run(filter, { platform: 'x', body: 'b' }))).toEqual(['file', 'platform', 'body', 'scheduledAt', 'campaign', 'mediaCredit', 'media', 'mediaKind', 'altText', 'why', 'lane', 'approval', 'critique', 'singlePlatformReason', 'extraSlot']);
     }
   });
 });
