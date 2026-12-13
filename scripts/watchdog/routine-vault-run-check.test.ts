@@ -1,17 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import {
   LOOKBACK,
-  MISSED_SCHEDULE_HOURS,
+  MISSED_AFTER_HOURS,
   WORKFLOW,
   evaluate,
 } from './routine-vault-run-check.mjs';
 
-type RunExtra = { noop?: boolean; url?: string };
+type RunExtra = { done?: boolean; work?: boolean; url?: string };
 
-const run = (createdAt: string, conclusion: string | undefined, extra: RunExtra = {}) => ({
-  createdAt,
+const run = (startedAt: string, conclusion: string | undefined, extra: RunExtra = {}) => ({
+  startedAt,
   conclusion,
-  url: `https://github.com/JW-Incorporated/swift2/actions/runs/${createdAt}`,
+  done: Boolean(conclusion),
+  url: `https://github.com/JW-Incorporated/swift2/actions/runs/${startedAt}`,
   ...extra,
 });
 
@@ -19,7 +20,7 @@ const NOW = '2026-09-12T18:00:00Z';
 
 describe('evaluate', () => {
   it('reports no-data (an alarm, not a silent pass) when the only run is a no-op backup cron', () => {
-    const result = evaluate({ runs: [run('2026-09-10T00:00:00Z', 'success', { noop: true })], now: NOW });
+    const result = evaluate({ runs: [run('2026-09-10T00:00:00Z', 'success', { done: false, work: false })], now: NOW });
     expect(result.status).toBe('no-data');
   });
 
@@ -28,29 +29,44 @@ describe('evaluate', () => {
     expect(result.status).toBe('no-data');
   });
 
-  it('reports missed-schedule when the newest daily run is too old', () => {
-    const result = evaluate({
-      runs: [run('2026-09-10T16:07:00Z', 'success')],
-      now: NOW, // 2026-09-10T16:07 -> 2026-09-12T18:00 is well over 26h (~49h)
-    });
+  // NOW is 2h into the 12 September day, so the day being judged is the 11th.
+  it('alarms when no run worked on a day', () => {
+    const result = evaluate({ runs: [run('2026-09-10T16:07:00Z', 'success')], now: NOW });
     expect(result.status).toBe('missed-schedule');
-    expect(result.reason).toContain('appear to have been missed');
+    expect(result.reason).toContain('2026-09-11 16:07');
   });
 
-  it('treats exactly the 26h boundary as still within the grace window', () => {
+  it('alarms on a green run that did not finish its day, and names it', () => {
     const result = evaluate({
-      runs: [run('2026-09-11T16:00:00Z', 'success')], // exactly 26h before NOW
+      runs: [run('2026-09-11T16:10:00Z', 'success', { done: false }), run('2026-09-10T16:07:00Z', 'success')],
+      now: NOW,
+    });
+    expect(result.status).toBe('missed-schedule');
+    expect(result.reason).toContain('2026-09-11T16:10:00Z');
+  });
+
+  it('keeps the red-run alarm for a day that was done, without calling it missed', () => {
+    const result = evaluate({ runs: [run('2026-09-11T16:10:00Z', 'failure')], now: NOW });
+    expect(result.status).toBe('failing');
+    expect(result.reason).toContain('day finished');
+  });
+
+  it('does not alarm because one start could not read the history, when the other did the day', () => {
+    const result = evaluate({
+      runs: [
+        run('2026-09-12T03:00:00Z', 'success'),
+        run('2026-09-11T16:10:00Z', 'failure', { done: false, work: false }),
+      ],
       now: NOW,
     });
     expect(result.status).toBe('healthy');
   });
 
-  it('treats just over the 26h boundary as a missed schedule', () => {
-    const result = evaluate({
-      runs: [run('2026-09-11T15:59:00Z', 'success')], // 26h01m before NOW
-      now: NOW,
-    });
-    expect(result.status).toBe('missed-schedule');
+  it('gives the day 22 hours, and waits for a run still going', () => {
+    const yesterday = run('2026-09-10T17:00:00Z', 'success');
+    expect(evaluate({ runs: [yesterday], now: '2026-09-12T14:06:00Z' }).status).toBe('healthy');
+    expect(evaluate({ runs: [yesterday], now: '2026-09-12T14:08:00Z' }).status).toBe('missed-schedule');
+    expect(evaluate({ runs: [run('2026-09-12T13:50:00Z', ''), yesterday], now: '2026-09-12T14:35:00Z' }).status).toBe('pending');
   });
 
   it('reports healthy once the two newest runs succeeded, whatever is older in the window', () => {
@@ -105,7 +121,7 @@ describe('evaluate', () => {
   });
 
   it('a single successful run is healthy', () => {
-    const result = evaluate({ runs: [run('2026-09-12T16:07:00Z', 'success')], now: NOW });
+    const result = evaluate({ runs: [run('2026-09-11T16:07:00Z', 'success')], now: NOW });
     expect(result.status).toBe('healthy');
   });
 
@@ -150,7 +166,7 @@ describe('evaluate', () => {
 
   it('reports pending, not healthy, when the newest daily run has no conclusion yet', () => {
     const result = evaluate({
-      runs: [run('2026-09-12T16:07:00Z', undefined)],
+      runs: [run('2026-09-11T16:07:00Z', undefined)],
       now: NOW,
     });
     expect(result.status).toBe('pending');
@@ -178,25 +194,12 @@ describe('evaluate', () => {
     });
     expect(result.status).toBe('failing');
   });
-
-  it('never reads a no-op backup cron as a day of work', () => {
-    // The late cron went green without working; the last run that did the
-    // work is older than the grace window, so this must alarm.
-    const result = evaluate({
-      runs: [
-        run('2026-09-12T00:00:00Z', 'success', { noop: true }),
-        run('2026-09-10T16:07:00Z', 'failure'),
-      ],
-      now: NOW,
-    });
-    expect(result.status).toBe('missed-schedule');
-  });
 });
 
 describe('module constants', () => {
   it('are the documented values', () => {
     expect(WORKFLOW).toBe('routine-vault-run.yml');
     expect(LOOKBACK).toBe(5);
-    expect(MISSED_SCHEDULE_HOURS).toBe(26);
+    expect(MISSED_AFTER_HOURS).toBe(22);
   });
 });

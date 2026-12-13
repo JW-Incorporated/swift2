@@ -13,14 +13,18 @@
 // future scheduled run and reports itself, the same shape as
 // news-worker-rotation-check.mjs / karen-post-repair-check.mjs.
 //
-// WHAT IT WATCHES: every run on main that did the day's work, whoever started
-// it. The home clock starts the daily run by workflow_dispatch, and GitHub's
-// late cron is only a backup that usually finds the day done and exits green
-// without working (scripts/vault/run-guard.mjs), so watching `schedule` runs
-// would read those no-ops as health. ../vault/run-history.mjs marks them.
-//   1. Any of the last N daily runs failed (until the 2 newest succeed).
-//   2. No daily run has started in the last ~26h (missed day) — the clock
-//      starts it at about 16:07 UTC, so 26h gives a comfortable grace window.
+// WHAT IT WATCHES: every run on main that did any work, whoever started it.
+// The home clock starts the daily run by workflow_dispatch, and GitHub's late
+// cron is a backup that usually finds the day done and exits green without
+// working (scripts/vault/run-guard.mjs). ../vault/run-history.mjs says which runs
+// worked and which finished their day. Two separate signals:
+//   1. A missed day: no run finished the 16:07-to-16:07 UTC slot, judged
+//      MISSED_AFTER_HOURS into it. A run's colour plays no part: a red run may
+//      have published, and a green one may have skipped its agents.
+//   2. A red run: any of the last N working runs failed (until the 2 newest
+//      succeed), even when its day was done.
+// A start the guard turned away, or whose guard broke, is neither; if that cost
+// the day, signal 1 says so.
 //
 // Feeds the SAME real-email alert lane every other watchdog.yml check
 // already uses (a persistent `watchdog-alert`-labelled GitHub issue via
@@ -38,7 +42,7 @@
 //       2 = the check itself broke — caller must not report this as "clear".
 import { writeFileSync } from 'node:fs';
 import { runMain } from '../lib/cli.mjs';
-import { loadRuns, WORKFLOW } from '../vault/run-history.mjs';
+import { loadRuns, slotOf, slotStart, WORKFLOW } from '../vault/run-history.mjs';
 
 export { WORKFLOW };
 // How many of the most recent daily runs to look back across for a
@@ -49,23 +53,23 @@ export const LOOKBACK = 5;
 // Failures in the window stop counting once this many of the newest daily
 // runs have all succeeded, so the alert closes itself after recovery.
 export const RECOVERY_STREAK = 2;
-// The clock starts it daily at about 16:07 UTC. 26h is a full day plus a couple
-// of hours' grace before calling a missed day an alarm rather than noise.
-export const MISSED_SCHEDULE_HOURS = 26;
+// How far into a 16:07 UTC slot an unfinished day counts as missed. The daily check
+// runs at 14:35 UTC, 22.5h in; GitHub's cron has arrived as late as 21.7h in.
+export const MISSED_AFTER_HOURS = 22;
+
+const line = (r) => `- ${r.startedAt}: \`${r.conclusion}\`${r.done ? ', day finished' : ''} — ${r.url || ''}`;
 
 /**
- * Evaluate cadence health. Pure — takes already-fetched runs (newest first is
- * not assumed; this sorts) and drops the no-op ones, so it is unit-testable
- * without gh.
+ * Evaluate cadence health. Pure: takes run-history rows in any order.
  *
- * @param {{runs: Array<{conclusion?: string, createdAt: string, noop?: boolean,
- *   url?: string}>, now?: Date|string}} args
+ * @param {{runs: Array<{id?: number, conclusion?: string, startedAt: string, done?: boolean,
+ *   work?: boolean, url?: string}>, now?: Date|string}} args
  */
 export function evaluate({ runs, now = new Date() }) {
   const nowMs = now instanceof Date ? now.getTime() : Date.parse(now);
   const daily = (runs || [])
-    .filter((r) => !r.noop)
-    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+    .filter((r) => r.work !== false)
+    .sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt));
 
   if (daily.length === 0) {
     return {
@@ -77,11 +81,17 @@ export function evaluate({ runs, now = new Date() }) {
   }
 
   const newest = daily[0];
-  const ageH = (nowMs - Date.parse(newest.createdAt)) / 3_600_000;
-  if (ageH > MISSED_SCHEDULE_HOURS) {
+  const due = slotOf(nowMs - MISSED_AFTER_HOURS * 3_600_000);
+  const dueRuns = daily.filter((r) => slotOf(Date.parse(r.startedAt)) === due);
+  const done = dueRuns.some((r) => r.done);
+  if (!done && !dueRuns.some((r) => !r.conclusion)) {
+    const day = new Date(slotStart(due)).toISOString().slice(0, 16).replace('T', ' ');
+    const tried = dueRuns.length
+      ? `It was tried, but no run published or finished with nothing to publish (agents paused, out of quota, or failed):\n${dueRuns.map(line).join('\n')}`
+      : 'No run worked on it: the clock start and the backup cron were both missed or turned away.';
     return {
       status: 'missed-schedule',
-      reason: `The newest daily run started ${Math.round(ageH)}h ago (run ${newest.url || newest.databaseId || ''}, ${newest.createdAt}) — expected at least one within ${MISSED_SCHEDULE_HOURS}h. The 16:07 UTC clock start and the backup cron both appear to have been missed.`,
+      reason: `The day that opened ${day} UTC was not finished by any run. ${tried}`,
     };
   }
 
@@ -96,17 +106,15 @@ export function evaluate({ runs, now = new Date() }) {
   if (failures.length > 0 && recovered) {
     return {
       status: 'healthy',
-      reason: `The ${RECOVERY_STREAK} most recent daily run(s) of \`${WORKFLOW}\` succeeded (newest: ${newest.createdAt}), so the ${failures.length} earlier failure(s) among the last ${recent.length} no longer count. No missed day (newest run ${Math.round(ageH)}h ago).`,
+      reason: `The ${RECOVERY_STREAK} most recent daily run(s) of \`${WORKFLOW}\` succeeded (newest: ${newest.startedAt}), so the ${failures.length} earlier failure(s) among the last ${recent.length} no longer count. No missed day.`,
     };
   }
 
   if (failures.length > 0) {
-    const lines = failures
-      .map((r) => `- ${r.createdAt}: \`${r.conclusion}\` — ${r.url || ''}`)
-      .join('\n');
+    const lines = failures.map(line).join('\n');
     const lastSuccess = recent.find((r) => r.conclusion === 'success');
     const lastSuccessText = lastSuccess
-      ? `The last success was ${lastSuccess.createdAt}.`
+      ? `The last success was ${lastSuccess.startedAt}.`
       : `No success among the last ${recent.length}.`;
     return {
       status: 'failing',
@@ -124,7 +132,7 @@ export function evaluate({ runs, now = new Date() }) {
 
   return {
     status: 'healthy',
-    reason: `The last ${recent.length} daily run(s) of \`${WORKFLOW}\` all succeeded (newest: ${newest.createdAt}). No missed day (newest run ${Math.round(ageH)}h ago, within the ${MISSED_SCHEDULE_HOURS}h grace window).`,
+    reason: `The last ${recent.length} daily run(s) of \`${WORKFLOW}\` all succeeded (newest: ${newest.startedAt}). No missed day.`,
   };
 }
 
@@ -132,7 +140,7 @@ function renderBody(result) {
   const heading = {
     healthy: 'The Vault Run is running daily and succeeding.',
     failing: 'A daily Vault Run failed.',
-    'missed-schedule': 'A day of the Vault Run appears to have been missed.',
+    'missed-schedule': 'A day of the Vault Run was not finished.',
     'no-data': 'No Vault Run is on record.',
     pending: 'A recent run is still in progress — no verdict yet, nothing alarming so far.',
   }[result.status];

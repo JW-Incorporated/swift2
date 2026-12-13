@@ -2,65 +2,65 @@
 // One Vault Run a day, whichever starter gets there first.
 //
 // routine-vault-run.yml has two starters: the home clock (scripts/ops/
-// clock-table.json, about 16:07 UTC) and GitHub's cron, kept as the backup,
-// which usually arrives 5-16 hours late. The workflow's concurrency group stops
-// two runs overlapping; this stops the second one from doing the day again.
+// clock-table.json, from 16:07 UTC) and GitHub's cron, kept as the backup, which
+// usually arrives 5-16 hours late. Every start belongs to the 16:07-to-16:07 UTC
+// slot it was created in, and is skipped when a run of that slot already
+// finished the day (run-history.mjs `isDone`, which does not look at the run's
+// colour). So the late cron is the retry for a clock run that did not finish,
+// and never takes the next day's slot. A person's start always runs.
 //
-//   cron backup     skip if a run did the work in the last 23 hours, or is doing it
-//   clock dispatch  skip if a run did the work earlier the same UTC day
-//   anyone else     always run: a person or a recovery dispatch means it
+// Runs never overlap (the workflow's concurrency group), so an unfinished run in
+// the list is one waiting behind this one, not one doing the day.
 //
-// A failed run is not "done", so the late cron doubles as one retry. The windows
-// differ on purpose: a cron start past midnight belongs to the day before, and
-// must not take today's slot from the clock.
-//
-// If the run history cannot be read, the cron backup fails red rather than risk
-// a duplicate, and a clock dispatch runs (the clock checked the gap itself).
+// If the history cannot be read, the start is skipped with a warning, not run: a
+// second paid run is the costlier mistake, and the other starter comes later in
+// the slot. If neither gets through, the watchdog reports the missed day.
 //
 // Usage (the workflow's `guard` job): node scripts/vault/run-guard.mjs
-//   env: EVENT_NAME, ACTOR, RUN_ID, REPO, GH_TOKEN, GITHUB_OUTPUT → run=true|false
+//   env: EVENT_NAME, ACTOR, RUN_ID, REPO, GH_TOKEN, GITHUB_OUTPUT
+//   → run=true|false, date=<UTC date of this start>
 import { appendFileSync } from 'node:fs';
 import { runMain } from '../lib/cli.mjs';
 import { isMain } from '../lib/is-main.mjs';
-import { loadRuns } from './run-history.mjs';
+import { loadRuns, slotOf, slotStart } from './run-history.mjs';
 
-export const BACKUP_WINDOW_HOURS = 23;
 const CLOCK_ACTOR = 'github-actions[bot]';
 
-/** Pure. `runs` are run-history rows; the current run is ignored by id. */
-export function decide({ event, actor, runId, runs, now = Date.now() }) {
-  const starter = event === 'schedule' ? 'backup' : actor === CLOCK_ACTOR ? 'clock' : 'manual';
-  if (starter === 'manual') return { run: true, reason: 'started by hand' };
-  const today = new Date(now).toISOString().slice(0, 10);
-  const done = runs.find((r) => {
-    if (String(r.id) === String(runId) || r.noop || (r.conclusion && r.conclusion !== 'success')) return false;
-    return starter === 'backup'
-      ? now - Date.parse(r.createdAt) < BACKUP_WINDOW_HOURS * 3_600_000
-      : r.createdAt.slice(0, 10) === today;
-  });
-  if (done) return { run: false, reason: `run ${done.id} (${done.createdAt}) already covers this day` };
-  return { run: true, reason: `no finished run covers this day (${starter} start)` };
+export const isManual = ({ event, actor }) => event !== 'schedule' && actor !== CLOCK_ACTOR;
+
+/** Pure, for a clock or cron start. `runs` are run-history rows; this run's own row gives its creation time. */
+export function decide({ runId, runs, now = Date.now() }) {
+  const own = runs.find((r) => String(r.id) === String(runId));
+  const slot = slotOf(own ? Date.parse(own.startedAt) : now);
+  const done = runs.find((r) => r !== own && r.done && slotOf(Date.parse(r.startedAt)) === slot);
+  const day = new Date(slotStart(slot)).toISOString().slice(0, 10);
+  return done
+    ? { run: false, reason: `run ${done.id} (${done.startedAt}) already finished the ${day} slot` }
+    : { run: true, reason: `no run has finished the ${day} slot` };
 }
 
 export async function guard({ env = process.env, load = loadRuns, now = Date.now(), log = console.log } = {}) {
-  const base = { event: env.EVENT_NAME, actor: env.ACTOR, runId: env.RUN_ID, now };
-  let runs = [];
-  if (decide({ ...base, runs }).reason !== 'started by hand') {
+  let verdict;
+  if (isManual({ event: env.EVENT_NAME, actor: env.ACTOR })) {
+    verdict = { run: true, reason: 'started by hand' };
+  } else {
     try {
-      runs = await load({ repo: env.REPO });
+      // A start can wait behind a running one past 16:07, so read the slot before as well.
+      const runs = await load({ repo: env.REPO, since: slotStart(slotOf(now) - 1) });
+      verdict = decide({ runId: env.RUN_ID, runs, now });
     } catch (err) {
-      if (base.event === 'schedule') throw err;
-      log(`::warning::run history unreadable (${String(err.message ?? err).split('\n')[0]}); running the clock's dispatch`);
+      verdict = { run: false, reason: 'the run history could not be read' };
+      log(`::warning::run history unreadable (${String(err?.message ?? err).split('\n')[0]}); skipping this start, the next starter decides again`);
     }
   }
-  const verdict = decide({ ...base, runs });
   log(`${verdict.run ? 'run' : 'skip'}: ${verdict.reason}`);
   return verdict;
 }
 
 if (isMain(import.meta.url, process.argv[1])) {
   runMain(async () => {
+    const date = new Date().toISOString().slice(0, 10);
     const { run } = await guard();
-    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `run=${run}\n`);
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `run=${run}\ndate=${date}\n`);
   }, { name: 'vault-run-guard' });
 }

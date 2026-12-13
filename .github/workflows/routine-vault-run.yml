@@ -36,6 +36,8 @@
 # at the first tick at or after 16:07 UTC, because GitHub's cron started it a
 # median 7 hours late. The cron below stays as the backup, and the `guard` job
 # (scripts/vault/run-guard.mjs) skips whichever start finds the day already done.
+# A day runs 16:07 to 16:07 UTC and is done when the publish job's `vault-day-done`
+# step succeeds, whatever colour the run ends in.
 # `run-name` keeps cron starts out of the clock's own last-run check, so a late
 # no-op cron never delays the next day's run. The clock dispatches on
 # GITHUB_TOKEN, so the actor is github-actions[bot] and allowed_bots must name it.
@@ -71,6 +73,7 @@ jobs:
       actions: read
     outputs:
       run: ${{ steps.guard.outputs.run }}
+      date: ${{ steps.guard.outputs.date }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -150,8 +153,13 @@ jobs:
 
       - name: Find today's vault branch
         id: branch
+        env:
+          START_DATE: ${{ needs.guard.outputs.date }}
         run: |
+          # The agents name the branch by the UTC date they see. A run that
+          # crosses midnight may have pushed under the date it started on.
           D=$(date -u +%F)
+          if ! git ls-remote --exit-code --heads origin "vault/$D" >/dev/null 2>&1; then D="$START_DATE"; fi
           echo "date=$D" >> "$GITHUB_OUTPUT"
           if git ls-remote --exit-code --heads origin "vault/$D" >/dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
@@ -256,6 +264,21 @@ jobs:
           if [ -n "$GATE_FAILED" ]; then
             gh pr comment "$PR" --body "Publish-job gate failed: $GATE_FAILED. CI's build job is the merge authority; tomorrow's run adopts this PR under STEP 0."
           fi
+
+      # The run's record that its day is done, read by name through GitHub's API
+      # (scripts/vault/run-history.mjs DONE_STEP). Done means the PR step
+      # succeeded after at least one agent session started, or both sessions
+      # succeeded and had nothing to publish. Paused or limited agents do not
+      # count, and neither does a later gate failure undo it.
+      - name: vault-day-done
+        if: >-
+          ${{ !cancelled() && (
+            (steps.pr.outcome == 'success' &&
+              !(needs.judgment.outputs.session == 'skipped' && needs.craft.outputs.session == 'skipped')) ||
+            (steps.branch.outcome == 'success' && steps.branch.outputs.exists == 'false' &&
+              needs.judgment.outputs.session == 'success' && needs.craft.outputs.session == 'success')
+          ) }}
+        run: echo "This slot's Vault Run is done."
 
       - name: Yield records per lane
         if: steps.pr.outputs.number != ''

@@ -4,79 +4,98 @@ import { describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
 import { ROOT } from '../lib/generated-content.mjs';
 import { decide, guard } from './run-guard.mjs';
-import { isNoop, loadRuns } from './run-history.mjs';
+import { DONE_STEP, isDone, isWork, loadRuns, SLOT_OPENS_UTC, slotOf } from './run-history.mjs';
 
-const NOW = Date.parse('2026-12-13T08:10:00Z');
-const row = (createdAt: string, conclusion = 'success', extra = {}) => ({
-  id: 1,
-  createdAt,
-  event: 'workflow_dispatch',
-  conclusion,
-  url: '',
-  noop: false,
-  ...extra,
-});
-const start = (event: string, actor: string, runs: object[], now = NOW) =>
-  decide({ event, actor, runId: 99, runs, now } as Parameters<typeof decide>[0]).run;
 const CLOCK = 'github-actions[bot]';
+const row = (startedAt: string, extra = {}) => ({ id: 1, startedAt, event: 'schedule', conclusion: 'success', url: '', done: true, work: true, ...extra });
+const runs = (at: string, rows: object[]) =>
+  decide({ runId: 99, runs: rows, now: Date.parse(at) } as Parameters<typeof decide>[0]).run;
 
-describe('decide', () => {
-  it('skips the late cron when the clock already did the day, even past midnight', () => {
-    expect(start('schedule', 'owner', [row('2026-12-12T16:10:00Z')])).toBe(false);
-    expect(start('schedule', 'owner', [row('2026-12-13T08:00:00Z', '')])).toBe(false);
+describe('decide: one finished run per 16:07-to-16:07 UTC slot', () => {
+  it('skips a later start in the same slot, even past midnight', () => {
+    expect(runs('2026-12-13T08:10:00Z', [row('2026-12-12T16:10:00Z')])).toBe(false);
+    expect(runs('2026-12-13T16:06:59Z', [row('2026-12-12T16:10:00Z')])).toBe(false);
   });
 
-  it('lets the cron run when the clock missed the day or its run failed', () => {
-    expect(start('schedule', 'owner', [])).toBe(true);
-    expect(start('schedule', 'owner', [row('2026-12-11T16:10:00Z')])).toBe(true);
-    expect(start('schedule', 'owner', [row('2026-12-12T16:10:00Z', 'failure')])).toBe(true);
+  it('opens the next slot at 16:07, whenever the day before was done', () => {
+    expect(runs('2026-12-13T16:07:00Z', [row('2026-12-13T15:50:00Z')])).toBe(true);
+    // A cron at 02:00 retries the failed clock run and leaves the next clock start its own slot.
+    const failed = row('2026-12-12T16:10:00Z', { conclusion: 'failure', done: false });
+    expect(runs('2026-12-13T02:00:00Z', [failed])).toBe(true);
+    expect(runs('2026-12-13T16:08:00Z', [failed, row('2026-12-13T02:00:00Z')])).toBe(true);
   });
 
-  it('never counts a no-op run, or itself, as work done', () => {
-    expect(start('schedule', 'owner', [row('2026-12-13T02:00:00Z', 'success', { noop: true })])).toBe(true);
-    expect(start('schedule', 'owner', [row('2026-12-13T08:10:00Z', '', { id: 99 })])).toBe(true);
+  it('goes by done, not by colour', () => {
+    expect(runs('2026-12-13T02:00:00Z', [row('2026-12-12T16:10:00Z', { conclusion: 'failure' })])).toBe(false);
+    expect(runs('2026-12-13T02:00:00Z', [row('2026-12-12T16:10:00Z', { done: false })])).toBe(true);
   });
 
-  it('gives the clock one run per UTC day', () => {
-    const clockTime = Date.parse('2026-12-13T16:08:00Z');
-    expect(start('workflow_dispatch', CLOCK, [row('2026-12-12T22:00:00Z')], clockTime)).toBe(true);
-    expect(start('workflow_dispatch', CLOCK, [row('2026-12-13T08:10:00Z')], clockTime)).toBe(false);
+  it('judges a start that waited behind another run by when it was created', () => {
+    const own = row('2026-12-13T15:59:00Z', { id: 99, conclusion: '', done: false });
+    expect(runs('2026-12-13T17:30:00Z', [own, row('2026-12-13T15:30:00Z')])).toBe(false);
   });
 
-  it('always runs for a person', () => {
-    expect(start('workflow_dispatch', 'owner', [row('2026-12-13T08:00:00Z')])).toBe(true);
+  it('ignores a run still waiting behind this one', () => {
+    expect(runs('2026-12-13T16:10:00Z', [row('2026-12-13T16:09:00Z', { conclusion: '', done: false })])).toBe(true);
   });
 });
 
-describe('guard when the run history is unreadable', () => {
-  const load = vi.fn(async () => {
-    throw new Error('HTTP 502');
+describe('guard', () => {
+  const env = (EVENT_NAME: string, ACTOR = CLOCK) => ({ EVENT_NAME, ACTOR, RUN_ID: '99' });
+  it('never starts a paid run, or fails, when the history is unreadable', async () => {
+    const load = vi.fn(async () => {
+      throw new Error('HTTP 502');
+    });
+    const log = vi.fn();
+    expect((await guard({ env: env('schedule', 'owner'), load, log })).run).toBe(false);
+    expect((await guard({ env: env('workflow_dispatch'), load, log })).run).toBe(false);
+    expect(log.mock.calls.flat().join()).toContain('::warning::run history unreadable (HTTP 502)');
   });
-  const env = (EVENT_NAME: string) => ({ EVENT_NAME, ACTOR: CLOCK, RUN_ID: '99' });
-  it('fails the backup cron, runs the clock dispatch', async () => {
-    await expect(guard({ env: env('schedule'), load, log: () => {} })).rejects.toThrow('502');
-    expect((await guard({ env: env('workflow_dispatch'), load, log: () => {} })).run).toBe(true);
+  it('always runs for a person, without reading the history', async () => {
+    const load = vi.fn(async () => [row('2026-12-13T08:00:00Z')]);
+    expect((await guard({ env: env('workflow_dispatch', 'owner'), load, log: () => {} })).run).toBe(true);
+    expect(load).not.toHaveBeenCalled();
   });
 });
 
 describe('run history', () => {
-  it('marks a green run with a skipped publish job as a no-op', async () => {
-    const jobs = [{ name: 'guard', conclusion: 'success' }, { name: 'publish', conclusion: 'skipped' }];
-    const gh = async (args: string[]) => ({
-      stdout: JSON.stringify(
-        args[1] === 'list'
-          ? [{ databaseId: 5, conclusion: 'success', createdAt: '2026-12-13T08:00:00Z', event: 'schedule', url: 'u' }]
-          : { jobs },
-      ),
+  const publish = (steps: object[], conclusion = 'success') => [{ name: 'guard', conclusion: 'success' }, { name: 'publish', conclusion, steps }];
+  const marker = (conclusion: string) => ({ name: DONE_STEP, conclusion });
+  const pr = { name: 'Open or update the PR', conclusion: 'success' };
+  it('reads the done marker, and the PR step only for runs that predate it', () => {
+    expect(isDone(publish([pr, marker('success')], 'failure'))).toBe(true);
+    expect(isDone(publish([pr, marker('skipped')]))).toBe(false);
+    expect(isDone(publish([pr], 'failure'))).toBe(true);
+    expect(isDone(publish([{ ...pr, conclusion: 'skipped' }]))).toBe(false);
+    expect(isDone([{ name: 'publish', conclusion: 'skipped' }])).toBe(false);
+  });
+  it('tells a start the guard ended from one that worked', () => {
+    expect(isWork([{ name: 'guard', conclusion: 'failure' }, { name: 'publish', conclusion: 'skipped' }])).toBe(false);
+    expect(isWork(publish([]))).toBe(true);
+  });
+  it('rides out a brief API error, reads only what it needs, and gives up after three tries', async () => {
+    const list = ['2026-12-13T08:00:00Z', '2026-12-11T08:00:00Z'].map((createdAt, i) => ({ databaseId: i, conclusion: 'success', createdAt, event: 'schedule', url: 'u' }));
+    let failures = 2;
+    const gh = vi.fn(async (args: string[]) => {
+      if (failures-- > 0) throw new Error('HTTP 502');
+      return { stdout: JSON.stringify(args[1] === 'list' ? list : { jobs: publish([marker('success')]) }) };
     });
-    expect((await loadRuns({ gh } as unknown as Parameters<typeof loadRuns>[0]))[0]).toMatchObject({ id: 5, noop: true });
-    expect(isNoop({ conclusion: 'failure' }, jobs)).toBe(false);
+    const load = (extra: object) => loadRuns({ gh, sleep: async () => {}, ...extra } as Parameters<typeof loadRuns>[0]);
+    expect(await load({ since: Date.parse('2026-12-12T16:07:00Z') })).toMatchObject([{ id: 0, done: true, work: true }]);
+    expect(gh).toHaveBeenCalledTimes(4);
+    failures = 3;
+    await expect(load({})).rejects.toThrow('502');
   });
 });
 
 describe('routine-vault-run.yml', () => {
   const src = readFileSync(join(ROOT, '.github', 'workflows', 'routine-vault-run.yml'), 'utf8');
-  const wf = parse(src) as { jobs: Record<string, { needs?: string[] | string; if?: string; with?: Record<string, unknown> }> };
+  type Step = { id?: string; name?: string; if?: string };
+  const wf = parse(src) as {
+    jobs: Record<string, { needs?: string[] | string; if?: string; with?: Record<string, unknown>; steps?: Step[] }>;
+  };
+  const steps = wf.jobs.publish?.steps ?? [];
+
   it('gates every working job on the guard and accepts the clock as a starter', () => {
     for (const name of ['judgment', 'craft', 'publish']) {
       expect([wf.jobs[name]?.needs].flat()).toContain('guard');
@@ -85,8 +104,47 @@ describe('routine-vault-run.yml', () => {
     expect(wf.jobs.judgment?.with?.allowed_bots).toBe('github-actions');
     expect(wf.jobs.craft?.with?.allowed_bots).toBe('github-actions');
   });
-  it('keeps the cron, and one run at a time', () => {
-    expect(src).toContain('cron: "7 16 * * *"');
+
+  it('keeps the cron, the clock row and the slot on one time, and one run at a time', () => {
+    const [hour, minute] = SLOT_OPENS_UTC.split(':').map(Number);
+    expect(src).toContain(`cron: "${minute} ${hour} * * *"`);
+    const table = JSON.parse(readFileSync(join(ROOT, 'scripts', 'ops', 'clock-table.json'), 'utf8')) as { workflow: string; notBeforeUtc?: string }[];
+    expect(table.find((r) => r.workflow === 'routine-vault-run.yml')?.notBeforeUtc).toBe(SLOT_OPENS_UTC);
+    expect(slotOf(Date.parse(`2026-12-13T${SLOT_OPENS_UTC}:00Z`)) - slotOf(Date.parse('2026-12-13T16:06:59Z'))).toBe(1);
     expect(src).toMatch(/group: routine-vault-run\n {2}cancel-in-progress: false/);
+  });
+
+  // Renaming the step or its ids would quietly turn every day into "not done".
+  it('has the marker step the history reads, after the PR step it depends on', () => {
+    const at = steps.findIndex((s) => s.name === DONE_STEP);
+    expect(at).toBeGreaterThan(steps.findIndex((s) => s.id === 'pr'));
+    expect(steps.filter((s) => s.name === DONE_STEP)).toHaveLength(1);
+    const ids = [...(steps[at]!.if ?? '').matchAll(/steps\.(\w+)\./g)].map((m) => m[1]);
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) expect(steps.some((s) => s.id === id)).toBe(true);
+    const template = parse(readFileSync(join(ROOT, '.github', 'workflows', 'routine-template.yml'), 'utf8'));
+    expect(template.on.workflow_call.outputs.session.value).toBe('${{ jobs.run-routine.outputs.session }}');
+    expect(template.jobs['run-routine'].outputs.session).toBe('${{ steps.outcome.outcome }}');
+    expect(template.jobs['run-routine'].steps.find((s: Step) => s.id === 'outcome').name).toBe('Decide routine outcome');
+  });
+
+  const expression = (steps.find((s) => s.name === DONE_STEP)?.if ?? '').replace(/^\$\{\{|\}\}\s*$/g, '');
+  const marked = (exists: string, prOutcome: string, judgment: string, craft: string, branch = 'success') =>
+    new Function('steps', 'needs', 'cancelled', `return Boolean(${expression})`)(
+      { branch: { outcome: branch, outputs: { exists } }, pr: { outcome: prOutcome } },
+      { judgment: { outputs: { session: judgment } }, craft: { outputs: { session: craft } } },
+      () => false,
+    );
+  it.each([
+    ['published', ['true', 'success', 'success', 'success'], true],
+    ['published after one lane failed', ['true', 'success', 'failure', 'success'], true],
+    ['a quiet day: both worked, nothing to publish', ['false', 'skipped', 'success', 'success'], true],
+    ['both agents paused or out of quota', ['false', 'skipped', 'skipped', 'skipped'], false],
+    ['both agents paused, an older branch still there', ['true', 'success', 'skipped', 'skipped'], false],
+    ['one agent ran, the other was out of quota, nothing pushed', ['false', 'skipped', 'success', 'skipped'], false],
+    ['the PR step failed', ['true', 'failure', 'success', 'success'], false],
+    ['an agent failed and pushed nothing', ['false', 'skipped', 'failure', 'success', 'failure'], false],
+  ] as const)('%s', (_label, args, expected) => {
+    expect(marked(...(args as unknown as [string, string, string, string, string?]))).toBe(expected);
   });
 });

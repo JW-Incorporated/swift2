@@ -11,10 +11,12 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Decision (Claude, reversible).**
 - **Promotion reads the public feed.** Content Shift's first queue source is now `scripts/vault/current-tier-candidates.mjs`, which reads `/vault/live/tloas`. The charter's bar is unchanged (reported or confirmed, official or established source, heat 0.5 or more).
-- **"Already promoted" is judged from the repo.** An item whose source link the vault already cites is not offered again. The run cannot set `promoted_to`, which needs a database write, so a promoted story's live card stays up until it expires.
+- **The repo records what was dealt with.** Every item the run promotes, finds already covered or rejects gets a line in `supabase/seed/live-items-reviewed.txt` and is never offered again. A link the vault already cites does not hide an item, because one article often carries several stories; it is shown with the closest moments instead. The rest rotate, so each one comes up. The run cannot set `promoted_to`, which needs a database write, so a promoted story's live card stays up until it expires.
 - **The home clock starts the run** at the first tick at or after 16:07 UTC. GitHub's cron stays as the backup.
-- **One run a day.** The `guard` job (`scripts/vault/run-guard.mjs`) skips the cron when a run did the work in the last 23 hours, and skips a clock start when a run did it earlier the same UTC day. A failed run does not count, so the late cron doubles as one retry. A run started by a person always goes ahead.
-- **The cadence watchdog follows the work, not the cron.** It now reads every run on `main` and ignores the ones the guard turned into no-ops.
+- **One run a day.** A day runs from 16:07 to 16:07 UTC, and every start belongs to the day it was created in. The `guard` job (`scripts/vault/run-guard.mjs`) skips a clock or cron start when a run already finished that day, so the late cron doubles as one retry. A run started by a person always goes ahead.
+- **A run's colour does not say whether the day was done.** The publish job's `vault-day-done` step does: it succeeds when the pull request step did, or when both agent sessions succeeded with nothing to publish. A gate failure afterwards does not undo it, and a run whose agents were paused or out of quota does not count.
+- **An unreadable run history skips the start.** A second paid run is the costlier mistake, and the other starter comes later in the day.
+- **The cadence watchdog has two signals.** A day that no run finished, judged 22 hours in, and a red run, even when its day was done. It ignores starts the guard turned away.
 
 **Why.** The run had no database access, so it reported "current-tier unavailable" nearly every day and live items never reached the vault. GitHub started the cron a median 7 hours late, some days after midnight UTC.
 
