@@ -3,7 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { API, KEY, UPLOAD_URL, fakeZernio, post, tempVideo } from './lib/fake-zernio.test-helper';
+import { API, KEY, UPLOAD_URL, account, fakeZernio, post, tempVideo } from './lib/fake-zernio.test-helper';
+import { TIKTOK_TIME } from './lib/platforms-tiktok.mjs';
 import { rehearsalFetch, rehearseTikTok } from './rehearse-tiktok.mjs';
 
 describe('rehearseTikTok', () => {
@@ -18,6 +19,13 @@ describe('rehearseTikTok', () => {
     await expect(rehearseTikTok({ videoPath: tempVideo() }, missing.deps)).rejects.toMatchObject({ code: 'ACCOUNT_NOT_FOUND' });
     const used = fakeZernio({ byKey: { status: 200, body: { posts: [post({}, { externalId: 'longlive-tiktok-rehearsal' })] } } });
     await expect(rehearseTikTok({ videoPath: tempVideo() }, used.deps)).rejects.toThrow('never reached');
+  });
+  it('says so when Zernio supplies no profile address, and what else it offers', async () => {
+    const fake = fakeZernio({ accounts: { status: 200, body: { accounts: [account({ profileUrl: undefined })] } }, videos: { status: 403, body: { error: 'not allowed' } } });
+    await expect(rehearseTikTok({ videoPath: tempVideo() }, fake.deps)).rejects.toMatchObject({
+      code: 'ACCOUNT_MISMATCH',
+      message: expect.stringMatching(/no profile address \(profileUrl\).*platformUserId .* is missing; its TikTok videos could not be read \(it answered 403: not allowed\)/),
+    });
   });
   it('its fetch refuses everything that could publish or delete', async () => {
     const fake = fakeZernio();
@@ -43,6 +51,8 @@ describe('social-tiktok-rehearsal.yml', () => {
     expect(workflow.on).toEqual({ workflow_dispatch: null });
     expect(workflow.jobs.rehearse.if).toBe("github.ref == 'refs/heads/main'");
     expect(workflow.jobs.rehearse.environment).toBe('social');
+    // The script ends within its own limit, so the job is never cut off without a message.
+    expect(workflow.jobs.rehearse['timeout-minutes']).toBeGreaterThanOrEqual(TIKTOK_TIME.beforePostMs / 60_000 + 5);
     expect(workflow.permissions).toEqual({ contents: 'read' });
   });
   it('gives the key to the rehearsal step alone, which takes no arguments', () => {

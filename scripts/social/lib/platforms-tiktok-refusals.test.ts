@@ -39,6 +39,28 @@ describe('the account', () => {
     ['an inactive account', { accounts: [account({ isActive: false })] }, 'ACCOUNT_UNHEALTHY'],
     ['a posting cooldown', { accounts: [account({ rateLimitedUntil: '2999-01-01T00:00:00Z' })] }, 'ACCOUNT_UNHEALTHY'],
   ];
+  it.each([
+    ['nothing', undefined],
+    ['an empty text', ''],
+    ['another site', 'https://evil.com/@long.live.taylor2'],
+    ['a look-alike site', 'https://www.tiktok.com.evil.com/@long.live.taylor2'],
+    ['a short link', 'https://vm.tiktok.com/ZMabc/'],
+    ['an address without a name', 'https://www.tiktok.com/'],
+    ['plain http', 'http://www.tiktok.com/@long.live.taylor2'],
+    ['no address at all', 'long.live.taylor2'],
+  ])('refuses when the profile address is %s, and says what else could confirm it', async (_name, profileUrl) => {
+    const videos = reply({ posts: [{ permalink: 'https://www.tiktok.com/@long.live.taylor2/video/1' }, { permalink: 'https://www.tiktok.com/@another.brand/video/2' }] });
+    const { error, sent } = await run({ accounts: reply({ accounts: [account({ profileUrl, platformUserId: 'open-id-1' })] }), videos });
+    expect(error).toMatchObject({ code: 'ACCOUNT_MISMATCH', uncertain: false });
+    expect(error?.message).toContain(profileUrl ? 'not an https tiktok.com/@name one' : 'no profile address (profileUrl)');
+    expect(error?.message).toContain('is supplied; 1 of its 2 latest TikTok videos');
+    expect(error?.message).not.toMatch(/open-id-1|another\.brand|evil/);
+    expect([...sent('byKey'), ...sent('presign'), ...sent('create')]).toEqual([]);
+  });
+  it('accepts our profile address whatever the case of the name', async () => {
+    expect((await run({ accounts: reply({ accounts: [account({ profileUrl: 'https://tiktok.com/@Long.Live.Taylor2?lang=en' })] }) })).error).toBeNull();
+  });
+
   it.each(cases)('refuses %s before uploading anything', async (_name, body, code) => {
     const { error, sent } = await run({ accounts: reply(body) });
     expect(error).toMatchObject({ code, uncertain: false });
@@ -92,7 +114,30 @@ describe('the limit of 15 a day', () => {
       expect((await run({ recent: routes })).error).toBeNull();
     }
   });
+  it('counts held posts whatever their age, once each', async () => {
+    const old = { status: 'pending', publishedAt: undefined, platformPostUrl: undefined };
+    const { error, sent } = await run({ recent: recent(1), waiting: recent(15, old) });
+    expect(error).toMatchObject({ code: 'DAILY_LIMIT', uncertain: false });
+    expect(sent('waiting').map((call) => new URL(call.url).searchParams.get('status'))).toEqual(['scheduled', 'publishing']);
+    expect((await run({ recent: recent(14), waiting: recent(14, old) })).error).toBeNull();
+  });
+  it('reads every page, and refuses a list that does not end', async () => {
+    const page = (count: number, nextCursor: string | null) => ({ status: 200, body: { posts: Array.from({ length: count }, (_, i) => post({ status: 'pending' }, { _id: `${nextCursor}${i}` })), pagination: { nextCursor } } });
+    const two = await run({ recent: [page(8, 'c2'), page(7, null)] });
+    expect(two.error).toMatchObject({ code: 'DAILY_LIMIT' });
+    expect(two.sent('recent')[1].url).toContain('cursor=c2');
+    expect((await run({ recent: page(1, 'again') })).error).toMatchObject({ code: 'LIMIT_CHECK_FAILED', uncertain: false });
+  });
+  it('asks only for what the docs describe, and leaves out the filter they give for published posts only', async () => {
+    const { calls } = await run();
+    for (const call of calls.filter((each) => each.method === 'GET' && each.path === '/posts')) {
+      const query = Object.fromEntries(new URL(call.url).searchParams);
+      expect(Object.keys(query).filter((name) => !['platform', 'view', 'updatedSince', 'status', 'externalId', 'sortBy', 'limit'].includes(name))).toEqual([]);
+      expect(query).toMatchObject({ sortBy: 'created-asc', limit: '100' });
+    }
+  });
   it('refuses when the posts cannot be counted', async () => {
+    expect((await run({ waiting: reply({}, 500) })).error).toMatchObject({ code: 'LIMIT_CHECK_FAILED', uncertain: false });
     expect((await run({ recent: reply({}, 500) })).error).toMatchObject({ code: 'LIMIT_CHECK_FAILED', uncertain: false });
   });
 });
@@ -162,6 +207,24 @@ describe('what is refused before any call', () => {
     expect(real.error).toMatchObject({ code: 'FROZEN', uncertain: false });
     expect(real.calls).toEqual([]);
     expect((await run({}, { dryRun: true })).error).toBeNull();
+  });
+  it('a freeze set while the video was uploading', async () => {
+    const fake = fakeZernio();
+    const send = fake.deps.fetch;
+    const fetch: typeof send = async (url, init) => {
+      if (init?.method === 'PUT') vi.stubEnv('SOCIAL_FREEZE', 'true');
+      return send(url, init);
+    };
+    await expect(postTikTokVideo(input, { ...fake.deps, fetch })).rejects.toMatchObject({ code: 'FROZEN', uncertain: false });
+    expect([fake.sent('dryRun').length, fake.sent('create').length]).toEqual([1, 0]);
+  });
+  it('a freeze seen by a live read, and a live read that fails', async () => {
+    for (const second of [async () => true, async () => Promise.reject(new Error('no access'))]) {
+      const fake = fakeZernio();
+      const isFrozen = vi.fn().mockResolvedValueOnce(false).mockImplementation(second);
+      await expect(postTikTokVideo(input, { ...fake.deps, isFrozen })).rejects.toMatchObject({ code: 'FROZEN', uncertain: false });
+      expect([isFrozen.mock.calls.length, fake.sent('create').length]).toEqual([2, 0]);
+    }
   });
   it('a missing key', async () => {
     await expect(postTikTokVideo(input, { ...fakeZernio().deps, apiKey: '' })).rejects.toMatchObject({ code: 'NO_API_KEY', uncertain: false });

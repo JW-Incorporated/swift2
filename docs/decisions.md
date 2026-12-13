@@ -77,13 +77,13 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Channel policy.**
 - **What goes there:** our own rendered videos only, under the same guardrails, judge and signed approval as every other post. Original music from our own code, no trending sounds. The owner picks the first video.
-- **How:** Zernio's official connection, one video per call, public at once. The code posts only to the exact username `long.live.taylor2` and refuses on any doubt, because the same Zernio workspace holds another brand.
+- **How:** Zernio's official connection, one video per call, public at once. The code posts only to the exact username `long.live.taylor2` with that name in its TikTok address too, and refuses on any doubt, because the same Zernio workspace holds another brand.
 - **How many:** Zernio's ceiling is 15 videos in 24 hours. Past it the service would publish the extra video later by itself, so the code counts and refuses. Our own daily number is set with the poster step.
 - **Labelled "Promotional content" (`brand_organic`).** TikTok requires disclosure of content that promotes your own brand, and these videos show off our site. `none` is for a video that does not.
 - **Comments and messages:** the owner answers them in the TikTok app. No agent replies (invariant 11). Comments are on, as are duets and stitches. The reply notifier does not read TikTok yet, so until it does nobody is told about a new comment.
 
 **Crisis stop.**
-- **`SOCIAL_FREEZE` stops it**, like every other outlet: the connector refuses a real post while it is set. Any agent may set it; only the owner lifts it. The workflow that posts must pass the variable to the step.
+- **`SOCIAL_FREEZE` stops it**, like every other outlet: the connector refuses a real post while it is set. Any agent may set it; only the owner lifts it. It checks at the start and again right before the post. The workflow that posts must pass the variable to the step, and a live read of it (`isFrozen`) to catch a freeze set during the upload.
 - **A video that is already public can only be deleted in the TikTok app**, by the owner. Zernio has no call for it on TikTok. A post Zernio still holds is deleted in Zernio's dashboard.
 - **When it is unclear whether a video went out, nothing is sent again** until someone has looked at the profile.
 

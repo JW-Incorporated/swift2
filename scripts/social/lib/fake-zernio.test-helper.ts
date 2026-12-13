@@ -13,7 +13,7 @@ export const API = 'https://zernio.com/api/v1';
 type Json = Record<string, unknown>;
 type Init = { method?: string; body?: unknown; headers?: Record<string, string>; redirect?: string };
 export type Call = { method: string; url: string; path: string; body: Json | null; headers: Record<string, string>; init: Init };
-export type Reply = { status: number; body?: unknown; headers?: Record<string, string>; type?: string } | 'network' | 'hang';
+export type Reply = { status: number; body?: unknown; headers?: Record<string, string>; type?: string; takes?: number } | 'network' | 'hang';
 
 const box = (type: string, ...parts: Buffer[]) => {
   const body = Buffer.concat(parts);
@@ -82,6 +82,8 @@ const happy = () => ({
   }),
   byKey: ok({ posts: [] }),
   recent: ok({ posts: [] }),
+  waiting: ok({ posts: [] }),
+  videos: ok({ posts: [] }),
   presign: ok({ uploadUrl: UPLOAD_URL, publicUrl: 'https://media.zernio.com/temp/v.mp4' }),
   upload: ok(''),
   dryRun: ok({ dryRun: true, canPublish: true, tiktok: [{ accountId: ACCOUNT_ID, canPublish: true, reason: 'ok' }] }),
@@ -97,7 +99,8 @@ function routeOf({ method, url, path: at, body }: Call): keyof Routes | null {
   if (method === 'GET' && at === '/accounts') return 'accounts';
   if (method === 'GET' && at.endsWith('/health')) return 'health';
   if (method === 'GET' && at.endsWith('/creator-info')) return 'creator';
-  if (method === 'GET' && at === '/posts') return url.includes('externalId=') ? 'byKey' : 'recent';
+  if (method === 'GET' && at === '/posts') return url.includes('externalId=') ? 'byKey' : url.includes('status=') ? 'waiting' : 'recent';
+  if (method === 'GET' && /^\/accounts\/\w+\/posts$/.test(at)) return 'videos';
   if (method === 'GET' && at.startsWith('/posts/')) return 'read';
   if (method === 'GET' && at === '/analytics') return 'stats';
   if (method === 'POST' && at === '/media/presign') return 'presign';
@@ -105,12 +108,13 @@ function routeOf({ method, url, path: at, body }: Call): keyof Routes | null {
   return null;
 }
 
-/** `deps` for the connector, plus what it sent and logged. */
+/** `deps` for the connector, plus what it sent and logged. Time moves only by its pauses and by a reply's `takes` (ms). */
 export function fakeZernio(routes: Partial<Routes> = {}) {
   const all = { ...happy(), ...routes } as Routes;
   const calls: Call[] = [];
   const lines: string[] = [];
   const seen: Record<string, number> = {};
+  const clock = { now: Date.now() };
   const sent = (route: keyof Routes) => calls.filter((call) => routeOf(call) === route);
   const fetch = async (input: string, init: Init = {}) => {
     const url = String(input);
@@ -131,9 +135,10 @@ export function fakeZernio(routes: Partial<Routes> = {}) {
     const answer = Array.isArray(reply) ? reply[Math.min(index, reply.length - 1)] : reply;
     if (answer === 'network') throw Object.assign(new TypeError(`fetch failed for Bearer ${KEY}`), { cause: { code: 'ECONNRESET' } });
     if (answer === 'hang') return new Promise<never>(() => {});
+    clock.now += answer.takes ?? 0;
     const text = typeof answer.body === 'string' ? answer.body : JSON.stringify(answer.body ?? {});
     return { status: answer.status, type: answer.type ?? 'default', headers: new Headers(answer.headers), text: async () => text };
   };
-  const deps = { fetch, apiKey: KEY, sleep: async () => {}, log: (line: string) => void lines.push(line) };
-  return { deps, calls, lines, sent };
+  const deps = { fetch, apiKey: KEY, sleep: async (ms: number) => void (clock.now += ms), now: () => clock.now, log: (line: string) => void lines.push(line) };
+  return { deps, calls, lines, sent, clock };
 }

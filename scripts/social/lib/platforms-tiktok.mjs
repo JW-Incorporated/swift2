@@ -11,14 +11,21 @@
 // sent once and never repeated. Everything before it fails with
 // `uncertain: false`; after it, only a definite refusal does.
 import { isSocialFrozen } from './breaking.mjs';
-import { findAccount, handleInUrl, ourEntry, readCreatorLimits, requireHealthy, requireRoomToday, TIKTOK_USERNAME } from './tiktok-account.mjs';
+import { findAccount, handleInUrl, listPosts, ourEntry, readCreatorLimits, requireHealthy, requireRoomToday, TIKTOK_USERNAME } from './tiktok-account.mjs';
 import { readTikTokVideo } from './tiktok-video-file.mjs';
 import { createZernioClient, isPlainHttps } from './zernio-client.mjs';
 
 export { TikTokPostError } from './zernio-client.mjs';
 
 export const TIKTOK_CAPTION_MAX = 2200;
-/** How long to wait for the public address; the docs say "some minutes after publishing". */
+/**
+ * One run takes at most the sum, 20 minutes. Checks, upload and dry run get the
+ * first part; a run that uses it up never sends the real post. The second part is
+ * kept whole for the post and its result: 3 minutes for the call, at most 4 to look
+ * a lost answer up, the rest to wait for the address.
+ */
+export const TIKTOK_TIME = { beforePostMs: 8 * 60_000, afterPostMs: 12 * 60_000 };
+/** How long to wait for the public address, within the time above; the docs say "some minutes after publishing". */
 export const TIKTOK_POLL = { tries: 40, intervalMs: 15_000 };
 /** How long to look for a post whose creation got no clear answer. */
 export const TIKTOK_LOOKUP = { tries: 6, intervalMs: 10_000 };
@@ -36,6 +43,8 @@ const DISCLOSURES = ['brand_organic', 'none'];
 const REFUSED_STATUSES = new Set([400, 401, 402, 403, 404, 422, 429]);
 /** Failure categories that name a definite "no". Others can hide a video TikTok did take. */
 const DEFINITE_FAILURES = new Set(['auth_expired', 'user_content', 'user_abuse', 'account_issue', 'platform_rejected', 'platform_rate_limit', 'quota_exhausted']);
+/** Entry states that mean TikTok has the video. Any other one without an address is a post still at Zernio. */
+const AT_TIKTOK = new Set(['published', 'uploading', 'processing']);
 const OUR_KEY_PREFIX = 'longlive-tiktok-';
 
 /** Throws for an entry that will not reach a public address; returns the address, or null to keep waiting. */
@@ -48,17 +57,16 @@ function readEntry(client, post, accountId) {
   if (entry.status === 'cancelled') throw fail('POST_CANCELLED', `Zernio post ${postId} was cancelled.`);
   if (entry.status === 'failed') {
     const definite = DEFINITE_FAILURES.has(entry.errorCategory) && !entry.platformPostId && !entry.platformPostUrl;
-    throw fail('POST_FAILED', `TikTok did not publish Zernio post ${postId} (${entry.errorCategory ?? 'no category'}): ${String(entry.errorMessage ?? 'no reason given').slice(0, 300)}`, !definite);
+    throw fail('POST_FAILED', `TikTok did not publish Zernio post ${postId} (${entry.errorCategory ?? 'no category'}): ${client.quote(entry.errorMessage ?? 'no reason given')}`, !definite);
   }
   if (entry.platformPostUrl) {
-    const handle = handleInUrl(entry.platformPostUrl);
-    if (!isPlainHttps(entry.platformPostUrl) || handle !== TIKTOK_USERNAME) {
+    if (!isPlainHttps(entry.platformPostUrl) || handleInUrl(entry.platformPostUrl) !== TIKTOK_USERNAME) {
       throw fail('WRONG_ADDRESS', `Zernio post ${postId} has a public address that is not on @${TIKTOK_USERNAME}. Look at both accounts now.`);
     }
     return entry.platformPostUrl;
   }
   if (entry.status === 'pending' && /queued|publish automatically/i.test(entry.errorMessage ?? '')) {
-    throw fail('POST_HELD', `Zernio is holding post ${postId} and will publish it by itself later: ${String(entry.errorMessage).slice(0, 300)}`);
+    throw fail('POST_HELD', `Zernio is holding post ${postId} and will publish it by itself later: ${client.quote(entry.errorMessage)}`);
   }
   return null;
 }
@@ -68,25 +76,28 @@ async function waitForAddress(client, firstPost, accountId) {
   for (let attempt = 1; ; attempt += 1) {
     const publicUrl = readEntry(client, post, accountId);
     if (publicUrl) return { postId: post._id, publicUrl };
-    if (attempt > TIKTOK_POLL.tries) break;
+    if (attempt > TIKTOK_POLL.tries || client.left() <= 0) break;
     await client.sleep(TIKTOK_POLL.intervalMs);
     const answer = await client.api('GET', `/posts/${encodeURIComponent(firstPost._id)}`);
     // A failed read says nothing about the video, so the last known state stands.
     if (answer.status === 200 && answer.json?.post?._id === firstPost._id) post = answer.json.post;
   }
-  const status = ourEntry(post, accountId)?.status;
-  throw client.fail('ADDRESS_PENDING', `Zernio accepted post ${post._id} (status "${status}") but there is no public address yet. Call again with the same key to keep waiting; it will not post twice.`, { uncertain: true, postId: post._id });
+  const status = String(ourEntry(post, accountId)?.status);
+  const again = 'Call again with the same key to keep waiting; it will not post twice.';
+  if (!AT_TIKTOK.has(status)) {
+    throw client.fail('POST_HELD', `Zernio accepted post ${post._id} but has not sent it on (status "${client.quote(status, 40)}"). It may publish it by itself at any time. ${again} To stop it, delete it in Zernio's dashboard.`, { uncertain: true, postId: post._id });
+  }
+  throw client.fail('ADDRESS_PENDING', `TikTok has the video of Zernio post ${post._id} (status "${status}") but there is no public address yet. ${again}`, { uncertain: true, postId: post._id });
 }
 
 /** The post made earlier with this key: `{ post }`, `{ post: null }` when there is none, or `{ unread }`. */
 async function findByKey(client, key, accountId, attempts) {
-  const query = new globalThis.URLSearchParams({ externalId: key, sortBy: 'created-desc', limit: '100' });
-  const answer = await client.api('GET', `/posts?${query}`, { attempts });
-  if (answer.status !== 200 || !Array.isArray(answer.json?.posts)) return { unread: answer };
-  const posts = answer.json.posts.filter((post) => post?.externalId === key && post._id);
+  const list = await listPosts(client, { externalId: key }, attempts);
+  if (list.unread) return { unread: list.unread };
+  const posts = list.posts.filter((post) => post?.externalId === key && post._id);
   const alive = posts.filter((post) => ourEntry(post, accountId)?.status !== 'failed');
   if (alive.length > 1) throw client.fail('DUPLICATE_POSTS', `Zernio holds ${alive.length} posts for this one key. Look at the profile.`, { uncertain: true, postId: alive[0]._id });
-  return { post: alive[0] ?? posts[0] ?? null };
+  return { post: alive[0] ?? posts.at(-1) ?? null };
 }
 
 async function uploadVideo(client, video, key) {
@@ -107,7 +118,7 @@ async function rehearse(client, body, accountId) {
   const verdicts = Array.isArray(answer.json?.tiktok) ? answer.json.tiktok : [];
   const ours = verdicts.length === 1 && verdicts[0]?.accountId === accountId ? verdicts[0] : null;
   if (answer.status !== 200 || answer.json?.dryRun !== true || answer.json.canPublish !== true || ours?.canPublish !== true) {
-    const why = answer.status === 200 ? (verdicts[0]?.reason ?? 'it gave no clear yes for our account') : client.describe(answer);
+    const why = answer.status === 200 ? client.quote(verdicts[0]?.reason ?? 'it gave no clear yes for our account') : client.describe(answer);
     throw client.fail('DRY_RUN_REFUSED', `Zernio's dry run did not clear the post: ${why}.`);
   }
 }
@@ -131,13 +142,22 @@ async function publish(client, body, key, accountId) {
   throw client.fail('POST_UNCONFIRMED', `The post got no clear answer (${client.describe(answer)}) and Zernio lists none for its key. It may still be public: look at the profile before anything else.`, { uncertain: true });
 }
 
+/** Refuses under the crisis stop. A check that fails or hangs counts as frozen. */
+async function requireNotFrozen(client, isFrozen) {
+  const live = async () => Boolean(await isFrozen?.());
+  const frozen = isSocialFrozen(process.env) || (await client.within(live().catch(() => 'unknown'), 30_000, 'unknown'));
+  if (frozen) throw client.fail('FROZEN', frozen === 'unknown' ? 'SOCIAL_FREEZE could not be read, so nothing is posted.' : 'SOCIAL_FREEZE is set: nothing is posted.');
+}
+
 /**
  * Posts one video, or with `dryRun: true` does everything except the real post.
  *
  * `idempotencyKey` is fixed per piece: a second call with it returns the first
  * call's post instead of posting again, also after Zernio's own 24-hour window.
  * `dryRun` must be an explicit true or false. Optional: `disclosure`
- * (TIKTOK_DISCLOSURE) and `allowComment` / `allowDuet` / `allowStitch` (true).
+ * (TIKTOK_DISCLOSURE) and `allowComment` / `allowDuet` / `allowStitch` (true);
+ * in `deps`, `isFrozen`, a live read of SOCIAL_FREEZE: the environment of a
+ * running step never changes, so without it a freeze set mid-run is not seen.
  *
  * Returns `{ postId, publicUrl }`, both null after a dry run; throws TikTokPostError.
  */
@@ -152,7 +172,8 @@ export async function postTikTokVideo(
   if (typeof caption !== 'string' || !caption.trim()) throw invalid('The caption is empty.');
   if (caption.length > TIKTOK_CAPTION_MAX) throw invalid(`The caption has ${caption.length} characters; TikTok allows ${TIKTOK_CAPTION_MAX}.`);
   if (!DISCLOSURES.includes(disclosure)) throw invalid(`disclosure must be one of ${DISCLOSURES.join(', ')}.`);
-  if (!dryRun && isSocialFrozen(process.env)) throw client.fail('FROZEN', 'SOCIAL_FREEZE is set: nothing is posted.');
+  client.limit(TIKTOK_TIME.beforePostMs);
+  if (!dryRun) await requireNotFrozen(client, deps.isFrozen);
   const video = await readTikTokVideo(videoPath).catch((err) => {
     throw client.fail('INVALID_VIDEO', `The video cannot be posted: ${err.message}.`);
   });
@@ -160,16 +181,17 @@ export async function postTikTokVideo(
   const account = await findAccount(client);
   const key = `${OUR_KEY_PREFIX}${idempotencyKey}`;
   const earlier = await findByKey(client, key, account._id, 3);
-  if (earlier.unread) throw client.fail('LOOKUP_FAILED', `Could not check whether this piece was posted before: ${client.describe(earlier.unread)}.`);
+  if (earlier.unread) throw client.fail('LOOKUP_FAILED', `Could not check whether this piece was posted before: ${earlier.unread}.`);
   if (earlier.post) {
     client.log(`tiktok: this key already has Zernio post ${earlier.post._id}; not posting again.`);
+    if (!dryRun) client.limit(TIKTOK_TIME.afterPostMs);
     return waitForAddress(client, earlier.post, account._id);
   }
 
-  await requireHealthy(client, account, Date.now());
+  await requireHealthy(client, account);
   const limits = await readCreatorLimits(client, account, disclosure);
   if (limits.maxSeconds && video.seconds > limits.maxSeconds) throw client.fail('INVALID_VIDEO', `The video runs ${video.seconds.toFixed(1)} s; TikTok allows this account ${limits.maxSeconds} s.`);
-  await requireRoomToday(client, account, Date.now());
+  await requireRoomToday(client, account);
 
   const body = {
     content: caption,
@@ -192,6 +214,9 @@ export async function postTikTokVideo(
     client.log('tiktok: dry run passed; nothing was posted.');
     return { postId: null, publicUrl: null };
   }
+  await requireNotFrozen(client, deps.isFrozen);
+  if (client.left() <= 0) throw client.fail('OUT_OF_TIME', `The checks and the upload took over ${TIKTOK_TIME.beforePostMs / 60_000} minutes, so the video was not posted.`);
+  client.limit(TIKTOK_TIME.afterPostMs);
   const post = await publish(client, body, key, account._id);
   client.log(`tiktok: Zernio accepted post ${post._id}; waiting for its public address.`);
   return waitForAddress(client, post, account._id);
@@ -205,8 +230,9 @@ export async function postTikTokVideo(
 export async function readTikTokStats({ postId } = {}, deps = {}) {
   const client = createZernioClient(deps);
   if (typeof postId !== 'string' || !/^\w+$/.test(postId)) throw client.fail('INVALID_INPUT', 'postId is missing or malformed.');
+  client.limit(TIKTOK_TIME.beforePostMs);
   const account = await findAccount(client);
-  const answer = await client.api('GET', `/analytics?${new globalThis.URLSearchParams({ postId, accountId: account._id })}`, { attempts: 3 });
+  const answer = await client.api('GET', `/analytics?${new globalThis.URLSearchParams({ postId })}`, { attempts: 3 });
   if (![200, 202].includes(answer.status) || !answer.json) throw client.fail('STATS_FAILED', `The numbers could not be read: ${client.describe(answer)}.`);
   const entries = Array.isArray(answer.json.platformAnalytics) ? answer.json.platformAnalytics : [];
   if (entries.length === 0 && answer.status === 202) {

@@ -2,7 +2,7 @@
 // here can reach a network. Refusals before the post: platforms-tiktok-refusals.test.ts.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ACCOUNT_ID, API, KEY, PUBLIC_URL, fakeZernio, post, tempVideo, type Reply, type Routes } from './fake-zernio.test-helper';
-import { postTikTokVideo, readTikTokStats, TIKTOK_LOOKUP, TIKTOK_POLL } from './platforms-tiktok.mjs';
+import { postTikTokVideo, readTikTokStats, TIKTOK_LOOKUP, TIKTOK_POLL, TIKTOK_TIME } from './platforms-tiktok.mjs';
 
 type Failure = Error & { code: string; uncertain: boolean; postId: string | null };
 const input = { videoPath: tempVideo(), caption: 'the red era, then and now.', idempotencyKey: 'piece-1', dryRun: false };
@@ -34,6 +34,8 @@ describe('a real post', () => {
       'GET /posts',
       `GET /accounts/${ACCOUNT_ID}/health`,
       `GET /accounts/${ACCOUNT_ID}/tiktok/creator-info`,
+      'GET /posts',
+      'GET /posts',
       'GET /posts',
       'POST /media/presign',
       'PUT /temp/v.mp4',
@@ -93,6 +95,43 @@ describe('a real post', () => {
   });
 });
 
+describe('the time budget', () => {
+  const minutes = (count: number) => count * 60_000;
+  it('does not send the real post when the checks and the upload used up their part', async () => {
+    const dryRun = { ...(reply({ dryRun: true, canPublish: true, tiktok: [{ accountId: ACCOUNT_ID, canPublish: true }] }) as object), takes: minutes(9) } as Reply;
+    const { error, sent } = await run({ dryRun });
+    expect(error).toMatchObject({ code: 'OUT_OF_TIME', uncertain: false });
+    expect(sent('create')).toEqual([]);
+  });
+  it('starts no further call once the time is used up', async () => {
+    const { error, sent } = await run({ accounts: { status: 503, takes: minutes(9) } });
+    expect(error).toMatchObject({ code: 'ACCOUNT_CHECK_FAILED', uncertain: false });
+    expect([sent('accounts').length, sent('byKey').length]).toEqual([1, 0]);
+  });
+  it.each([
+    ['slow reads', { takes: minutes(3) }],
+    ['endless waiting', {}],
+  ])('ends within the documented 20 minutes: %s', async (_name, slow) => {
+    const waiting = { status: 201, body: { post: post({ platformPostUrl: null }) } };
+    const fake = fakeZernio({ create: { ...waiting, takes: minutes(3) }, read: { ...waiting, status: 200, ...slow } });
+    const start = fake.clock.now;
+    await expect(postTikTokVideo(input, fake.deps)).rejects.toMatchObject({ code: 'ADDRESS_PENDING', uncertain: true });
+    // One reply may overrun in this fake; a real one is cut off by the timer.
+    expect(fake.clock.now - start).toBeLessThanOrEqual(TIKTOK_TIME.beforePostMs + TIKTOK_TIME.afterPostMs);
+    expect(TIKTOK_TIME.beforePostMs + TIKTOK_TIME.afterPostMs).toBe(minutes(20));
+  });
+  it('cuts a hanging call off at the deadline, not at its own timeout', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const fake = fakeZernio({ byKey: { status: 200, body: { posts: [] }, takes: TIKTOK_TIME.beforePostMs - 5000 }, health: 'hang' });
+    const outcome = postTikTokVideo(input, fake.deps).catch((error: unknown) => error);
+    while (fake.sent('health').length === 0) await new Promise((resolve) => setImmediate(resolve));
+    fake.clock.now += 5000;
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(await outcome).toMatchObject({ code: 'ACCOUNT_CHECK_FAILED', message: expect.stringContaining('the time for this run is used up') });
+    expect(fake.sent('health')).toHaveLength(1);
+  });
+});
+
 describe('the answer to the real post', () => {
   it.each([400, 401, 402, 403, 404, 422, 429])('a documented %i refusal created nothing', async (status) => {
     const { error, sent } = await run({ create: reply({ error: 'no' }, status) });
@@ -136,6 +175,23 @@ describe('the answer to the real post', () => {
   it('reports a post the service holds for later as possibly public', async () => {
     const held = post({ status: 'pending', platformPostUrl: null, errorMessage: 'This post is queued (#1) and will publish automatically after 2026-12-14.' });
     expect((await run({ create: reply({ post: held }, 201) })).error).toMatchObject({ code: 'POST_HELD', uncertain: true, postId: 'post1' });
+  });
+
+  it.each([
+    ['pending', undefined],
+    ['pending', 'Publishing is paused until the payment method is updated.'],
+    ['waiting_for_something_new', undefined],
+    [undefined, undefined],
+  ])('a post left in state %s (%s) is reported as held, not as at TikTok', async (status, errorMessage) => {
+    const body = { post: post({ status, platformPostUrl: null, errorMessage }) };
+    const { error } = await run({ create: reply(body, 201), read: reply(body) });
+    expect(error).toMatchObject({ code: 'POST_HELD', uncertain: true, postId: 'post1' });
+    expect(error?.message).toContain('may publish it by itself');
+  });
+
+  it('accepts our address whatever the case of the name', async () => {
+    const publicUrl = 'https://www.tiktok.com/@Long.Live.Taylor2/video/1';
+    expect((await run({ create: reply({ post: post({ platformPostUrl: publicUrl }) }, 201) })).result).toEqual({ postId: 'post1', publicUrl });
   });
 
   it.each([
@@ -187,6 +243,36 @@ describe('secrets', () => {
   it('a failed entry that quotes the key leaks nothing', async () => {
     const { error } = await run({ create: reply({ post: post({ status: 'failed', platformPostUrl: null, errorMessage: leak.error }) }, 207) });
     for (const secret of secrets) expect(error?.message).not.toContain(secret);
+  });
+});
+
+describe('secrets in other spellings', () => {
+  const spell = (text: string) => ({
+    'escaped slashes': text.replaceAll('/', '\\/'),
+    'twice escaped slashes': text.replaceAll('/', '\\\\/'),
+    'percent-encoded': encodeURIComponent(text),
+    'percent-encoded in lower case': encodeURIComponent(text).replace(/%../g, (code) => code.toLowerCase()),
+    'percent-encoded twice': encodeURIComponent(encodeURIComponent(text)),
+    'unicode escapes': text.replace(/[/?=&+]/g, (char) => `\\u00${char.charCodeAt(0).toString(16)}`),
+  });
+  const keys = spell(KEY);
+  const addresses = spell('https://bucket.example/temp/v.mp4?X-Amz-Credential=cred456&X-Amz-Signature=sig123');
+  it.each(Object.keys(keys) as (keyof typeof keys)[])('%s', async (how) => {
+    for (const body of [keys[how], addresses[how], `<p>${keys[how]}</p>`, { error: `${addresses[how]} ${keys[how]}` }]) {
+      const message = String((await run({ presign: reply(body, 400) })).error?.message);
+      for (const secret of ['sig123', 'cred456', 'Key=0123', 'Key%', '0123456789', KEY]) expect(message).not.toContain(secret);
+      expect(message).toContain('[hidden]');
+    }
+  });
+  it('a long text is cut after it is cleaned, so no half of a key is left', async () => {
+    const text = `${'x'.repeat(290)}${KEY}`;
+    const failed = { post: post({ status: 'failed', platformPostUrl: null, errorMessage: text }) };
+    expect((await run({ create: reply(failed, 207) })).error?.message).not.toContain(KEY.slice(0, 6));
+    expect((await run({ health: reply({ platform: 'tiktok', username: 'long.live.taylor2', status: 'error', issues: [text] }) })).error?.message).not.toContain(KEY.slice(0, 6));
+  });
+  it('a page that is no JSON is quoted briefly', async () => {
+    const { error } = await run({ presign: reply(`<html>${'y'.repeat(5000)}`, 500) });
+    expect(error?.message.length).toBeLessThan(160);
   });
 });
 
