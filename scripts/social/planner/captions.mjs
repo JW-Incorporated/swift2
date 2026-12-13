@@ -87,7 +87,7 @@ const FEELINGS = {
 /** What a site cut shows, said plainly; each is true of the timeline it goes with (formats/site-cut.mjs). */
 const ABOUT = {
   era: ['the {era} era on the site, from the front door to the stories inside.', '{era} has a whole page of its own, and every story in it opens.', 'photos, dates, the full stories: this is where we keep {era}.', 'a walk through {era}, one story at a time.'],
-  versus: ['{era} or {other}. the whole site changes color with your answer.', '{era} on one side, {other} on the other, and you in the middle.', 'we put {era} next to {other} and now nobody is speaking to each other.', 'two eras, one question: {era} or {other}?'],
+  versus: ['{era} or {other}. the whole site changes color with your answer.', '{era} on one side, {other} on the other, and you in the middle.', 'we put {era} next to {other} so you can hop between them.', 'two eras, one question: {era} or {other}?'],
   search: ['i typed “{query}” and it kept going.', '“{query}” is all you have to type, and this is what comes back.', 'one search, “{query}”, and a pile of stories to go through.', 'all of this is under “{query}”.'],
   theme: ['{theme}, era by era, on a line you can drag.', 'you can drag through {theme} from the first era to the latest one.', 'one long line of {theme}, and you hold the end of it.'],
   web: ['every dot is a clue, and the lines show where it leads.', 'a map of the clues, with a line from each one to where it led.', 'tap a dot and it shows you what the clue turned into.'],

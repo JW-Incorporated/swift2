@@ -13,6 +13,13 @@ export const addDays = (date, n) => new Date(Date.parse(date) + n * DAY_MS).toIS
 export const weekday = (date) => new Date(Date.parse(date)).getUTCDay();
 export const weekOf = (date) => addDays(date, -((weekday(date) + 6) % 7));
 
+/** The day a command was given, or today. A day that is none stops it, before anything is read for the wrong one. */
+export function dayFrom(given, now = new Date()) {
+  const day = given || now.toISOString().slice(0, 10);
+  if (!/^\d{4}-\d\d-\d\d$/.test(day) || Number.isNaN(Date.parse(day)) || addDays(day, 0) !== day) throw new Error(`--today wants a day like 2026-12-06, not "${day}"`);
+  return day;
+}
+
 /** Reels a week and a day, the numbers of social/strategy-params.json: four a week and one a day when it names none. */
 export function limits(file = PARAMS) {
   const { maxPerPlatformPerWeek: week, maxPerPlatformPerDay: day } = JSON.parse(readFileSync(file, 'utf8')).reels ?? {};
@@ -31,7 +38,7 @@ export function nothingDue({ entries, madeToday }, { today, perWeek, perDay }) {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const { values } = parseArgs({ options: { memory: { type: 'string' }, today: { type: 'string' }, always: { type: 'boolean', default: false } } });
   if (!values.memory) throw new Error('--memory <file> is required');
-  const today = values.today || new Date().toISOString().slice(0, 10);
+  const today = dayFrom(values.today);
   const found = readMemory({ today });
   writeFileSync(values.memory, JSON.stringify(found));
   const why = values.always ? null : nothingDue(found, { today, ...limits() });

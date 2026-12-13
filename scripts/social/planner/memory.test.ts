@@ -1,6 +1,6 @@
 // What the planner remembers, from where, and what that keeps it from doing twice.
 import { describe, expect, it } from 'vitest';
-import { limits, nothingDue, weekOf } from './due.mjs';
+import { dayFrom, limits, nothingDue, weekOf } from './due.mjs';
 import { makeWorld } from './fixture';
 import { WEEK_TOTAL, readMix } from './mix.mjs';
 import { ARTIFACT, entryFromItem, memory, recall, reelIdOf } from './memory.mjs';
@@ -79,7 +79,7 @@ describe('a day at a time', () => {
     for (let day = 0; day < 28; day++) {
       const today = new Date(Date.parse(FROM) + day * 86_400_000).toISOString().slice(0, 10);
       const madeToday: string[] = [];
-      for (const _run of ['cron', 'clock']) {
+      for (let start = 0; start < 2; start++) {
         if (nothingDue({ entries: earlier, madeToday }, { today, perWeek: WEEK_TOTAL, perDay: 1 })) continue;
         const { slots } = await makePlan({ from: today, today, earlier, world: makeWorld() });
         const slot = slots.find((s: Loose) => s.piece && Date.parse(s.date) <= Date.parse(today) + 86_400_000) as Loose;
@@ -105,6 +105,12 @@ describe('a day at a time', () => {
     expect(at([entry('2026-12-16'), entry('2026-12-17')])).toMatch(/taken/);
     expect(at(['14', '15', '18', '20'].map((d) => entry(`2026-12-${d}`)))).toMatch(/its 4/);
     expect(at(['14', '15', '18', '20'].map((d) => entry(`2026-12-${d}`, d !== '18')))).toBeNull();
+  });
+
+  it('takes only a real day for today', () => {
+    expect(dayFrom('2026-12-14')).toBe('2026-12-14');
+    expect(dayFrom('', new Date('2026-12-14T23:00:00Z'))).toBe('2026-12-14');
+    for (const bad of ['tomorrow', '2026-12-6', '2026-02-31', '2026-13-01', '14.12.2026']) expect(() => dayFrom(bad), bad).toThrow(/wants a day/);
   });
 
   it('takes four a week when nobody set a number, and any number somebody set', async () => {

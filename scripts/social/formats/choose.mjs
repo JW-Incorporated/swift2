@@ -82,8 +82,10 @@ export function storyBriefs(date, ctx) {
   if (dated.length) return dated;
   if (!PICK_WEEKDAYS.includes(weekday(date)) || roomForPick(date, ctx.history) <= 0) return [];
   return pairsFor(date, ctx).map((eras) => {
+    // The next one of its list each time the pair comes back, so a question is not asked twice.
     const questions = questionsFor(eras);
-    return { ...of('pick'), eras, title: questions[number(date, ...eras) % questions.length], why: 'The format planner found no story for this day and asks a question.' };
+    const asked = ctx.history.pieces.filter((p) => p.pair && pairKey(p.pair) === pairKey(eras)).length;
+    return { ...of('pick'), eras, title: questions[(number(...[...eras].sort()) + asked) % questions.length], why: 'The format planner found no story for this day and asks a question.' };
   });
 }
 

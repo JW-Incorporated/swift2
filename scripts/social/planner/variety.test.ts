@@ -56,6 +56,10 @@ describe('every format', () => {
     for (const of of [{ kind: 'week' }, { kind: 'clue' }, { kind: 'on-this-day' }, ...['era', 'versus', 'search', 'theme', 'web'].map((s) => ({ kind: 'site-cut', structures: [s] }))]) expect(new Set(asksFor(of as Loose)).size).toBeGreaterThanOrEqual(15);
   });
 
+  it('never sets two eras against each other as a quarrel', () => {
+    for (const frame of CAPTION_FRAMES) expect(frame).not.toMatch(/speaking to each other|fight|feud|enem/i);
+  });
+
   it('never counts a number or names anybody in its fixed lines', () => {
     for (const [frame, words] of Object.entries(LINES)) if (!/^(?:years-ago|n-days-later|one-day-later|week-)/.test(frame)) expect(words).not.toMatch(/\b(?:one|first|last|\d+|day|days|week|hours?|minutes?|Taylor)\b/);
   });
@@ -164,7 +168,16 @@ describe('what a reel leaves alone', () => {
     expect(asVault(title, lead)).toBeTruthy();
     expect(asLive(title, lead)).toBeTruthy();
   });
-  it.each([['Miss Americana & the Heartbreak Prince opens the show'], ['Christmas Tree Farm, with a video cut from real home movies'], ['The Eras Tour opens in Glendale']])('and what it does not: %s', (title) => {
+  it.each(['Taylor goes 0-for-6 at the Grammys', 'Six nominations, zero wins', 'A snub for Showgirl', 'Taylor loses Album of the Year', 'Taylor shut out at the VMAs'])('%s', (title) => {
+    expect(asVault(title)).toBeTruthy();
+    expect(asLive(title)).toBeTruthy();
+  });
+  it.each(['Taylor shares a health update', 'A hospital visit in Kansas City', 'Taylor honors the late Liam Payne', 'A song for her late friend', 'Taylor pays tribute to a fan', 'A memorial in London', 'Taylor and Karlie Kloss reunite', 'Taylor reunites with an ex', 'Taylor cuts ties with her label', 'illicit affairs, and the bridge that ate the song'])('%s', (title) => {
+    expect(asVault(title)).toBeTruthy();
+    expect(asLive(title)).toBeTruthy();
+    expect(offScreen({ title, summary: '' } as Loose)).toBeTruthy();
+  });
+  it.each([['Taylor visits The Late Show'], ['The latest late-night cameo'], ['By late October, folklore had sold a million'], ['A blue floral gown, and a surprise Beyoncé reunion'], ['Miss Americana & the Heartbreak Prince opens the show'], ['Christmas Tree Farm, with a video cut from real home movies'], ['The Eras Tour opens in Glendale']])('and what it does not: %s', (title) => {
     expect(asVault(title)).toBeNull();
     expect(asLive(title)).toBeNull();
   });

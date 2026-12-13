@@ -166,6 +166,8 @@ Details: `docs/social/carousels.md`.
 
 **Why one PR per piece, one or two days ahead.** The daily clean-up closes drafts that wait longer, and one refused piece must not hold back another.
 
+**Why not a question on every empty day.** A first version did that: 40 of 51 stories were nearly the same question. Now at most two a week, and an empty day stays empty.
+
 **Why no ledger.** The names of the draft branches, also of closed PRs, already say what was made and refused. A list on `main` would need a PR of its own every day.
 
 ## 2026-12-13 — A piece the planner made needs no self-critique, but always the judge
