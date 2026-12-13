@@ -14,6 +14,7 @@ import { aggregateLatency, aggregateVerdicts, snowflakeTimestampMs } from './lib
 import { buildLadderStanding, renderLadderStanding } from './lib/ladder-standing.mjs';
 import { buildEngagementSummary, renderEngagement, readPostMetrics } from './lib/post-metrics.mjs';
 import { buildPerformanceReport, isoWeekWindow, renderPerformanceReport } from './lib/scorecard-report.mjs';
+import { isStoryItem } from './lib/story-item.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const POSTED_DIR = path.join(ROOT, 'social', 'posted');
@@ -39,7 +40,7 @@ function readJsonDir(dir) {
 }
 
 export function fetchPosted(dir = POSTED_DIR) {
-  return readJsonDir(dir);
+  return readJsonDir(dir).filter((p) => !isStoryItem(p)); // gone after a day, so not a post of the week
 }
 
 export function fetchFailed(dir = path.join(ROOT, 'social', 'failed')) {

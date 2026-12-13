@@ -130,7 +130,7 @@ export function evaluateGate({ actor, pr, commitAuthors, changes, drafts }) {
       fail(`${q}: not a readable JSON object`);
       continue;
     }
-    // Open decision of the owner: may Tree approve reels and carousels? Until he says so, no (docs/social/reels.md).
+    // Open decision of the owner: may Tree approve reels, carousels and stories? Until he says so, no (docs/social/reels.md).
     // With the plan accepted, stamp-tree-auto.mjs decides: it holds the key that proves the owner's first approvals.
     if (hasOwnLane(item) && !REEL_PLAN_ACCEPTED) fail(`${q}: a ${item.mediaKind} is not approved by this workflow; nobody has decided yet that it may be`);
     // Whether a quote proves a claim is a person's call, for good. With the plan accepted the stamper waits for him instead of failing.

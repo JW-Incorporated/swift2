@@ -10,6 +10,7 @@
 // never a verdict on its own. Intake issues carry no structured relevance
 // field, so no event is excluded as "not fan-relevant"; the reviewer judges.
 import { DAY_MS } from './growth-data.mjs';
+import { isStoryItem } from '../../social/lib/story-item.mjs';
 
 export const COVERAGE_HOURS = 48;
 const HOUR_MS = 3_600_000;
@@ -67,7 +68,7 @@ export function timeSensitiveCoverage(intakeIssues, posted, { startMs, endMs }, 
       const created = Date.parse(issue.createdAt);
       const keywords = keywordsOf(issue.title);
       const matched = (posted || [])
-        .filter((p) => Date.parse(p.postedAt) >= created && Date.parse(p.postedAt) <= endMs)
+        .filter((p) => !isStoryItem(p) && Date.parse(p.postedAt) >= created && Date.parse(p.postedAt) <= endMs)
         .filter((p) => textMatches(`${p.body ?? ''} ${p.campaign ?? ''} ${p.why ?? ''}`, keywords))
         .sort((a, b) => Date.parse(a.postedAt) - Date.parse(b.postedAt))
         .map((p) => ({ platform: p.platform, postedAt: p.postedAt, campaign: p.campaign ?? null, hoursAfter: Math.round((Date.parse(p.postedAt) - created) / HOUR_MS) }));

@@ -18,16 +18,16 @@ import { loadArchive } from '../links/stories.mjs';
 import { fitType, pageFor } from './page.mjs';
 
 /** Draws every slide. Throws when words do not fit: a slide is never cut off. */
-export async function renderSlides(slides) {
+export async function renderSlides(slides, { size = CAROUSEL_SIZE, page: draw = pageFor, area = {} } = {}) {
   const { chromium } = await import('playwright');
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: CAROUSEL_SIZE });
+    const page = await browser.newPage({ viewport: size });
     const pictures = [];
     for (const index of slides.keys()) {
-      await page.setContent(pageFor(slides, index), { waitUntil: 'load' });
+      await page.setContent(draw(slides, index), { waitUntil: 'load' });
       await page.evaluate(() => globalThis.document.fonts.ready);
-      const bad = await page.evaluate(fitType);
+      const bad = await page.evaluate(fitType, area);
       if (bad.length) throw new Error(`slide ${index + 1}: the words do not fit: ${bad.join(' | ')}`);
       pictures.push(await page.screenshot({ type: 'jpeg', quality: 90 }));
     }
@@ -68,12 +68,13 @@ export async function buildCarousel(brief, { archive, render = renderSlides } = 
   return { item, pictures };
 }
 
-async function main() {
+/** The command line of this script and of story/build.mjs. */
+export async function buildFromFile(build) {
   const [file, ...args] = process.argv.slice(2);
   const valueOf = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
   const out = valueOf('--out');
   if (!file || file.startsWith('--') || !out) throw new Error('usage: build.mjs <brief.json> --out <folder> [--public <apps/web/public>]');
-  const { item, pictures } = await buildCarousel(JSON.parse(await readFile(file, 'utf8')));
+  const { item, pictures } = await build(JSON.parse(await readFile(file, 'utf8')));
   await mkdir(out, { recursive: true });
   await writeFile(path.join(out, `${item.pieceId}.json`), `${JSON.stringify(item, null, 2)}\n`);
   for (const [i, picture] of pictures.entries()) {
@@ -81,7 +82,7 @@ async function main() {
     await mkdir(path.dirname(to), { recursive: true });
     await writeFile(to, picture);
   }
-  console.log(`${item.pieceId}: ${pictures.length} slides in ${out}`);
+  console.log(`${item.pieceId}: ${pictures.length} picture(s) in ${out}`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) runMain(main, { name: 'build-carousel' });
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) runMain(() => buildFromFile(buildCarousel), { name: 'build-carousel' });

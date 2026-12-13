@@ -31,7 +31,7 @@ const POLL = { timeoutMs: 300_000, intervalMs: 10_000 };
 const ambiguous = (message) => Object.assign(new Error(message), { ambiguous: true });
 export const missingOf = (names) => (env) => names.filter((n) => !env[n]);
 /** A platform's clock may differ a little from ours. */
-const CLOCK_SLACK_MS = 2 * 60_000;
+export const CLOCK_SLACK_MS = 2 * 60_000;
 const MAX_PAGES = 20;
 
 export async function graphGet(pathAndQuery, token) {

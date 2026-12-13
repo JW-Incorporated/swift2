@@ -75,7 +75,8 @@
 //
 // Reels are not handled here: an approved `mediaKind: "reel"` item goes to
 // lib/reel-lane.mjs, which has its own slot, records and rules. Carousels go to
-// lib/carousel-lane.mjs in the same way, after the reels.
+// lib/carousel-lane.mjs in the same way, after the reels, and daily stories to
+// lib/story-lane.mjs, last.
 //
 // Environment overrides (all for tests only, never set in the workflow):
 //   SOCIAL_ROOT             — repo root to read social/** from.
@@ -117,6 +118,7 @@ import { asPosterItem, isVideoItem } from './lib/video-item.mjs';
 import { mediaReader } from './lib/media-file.mjs';
 import { hasOwnLane, isReelItem, validateReelItem } from './lib/reel-item.mjs';
 import { isCarouselItem, validateCarouselItem } from './lib/carousel-item.mjs';
+import { isOver, isStoryItem, validateStoryItem } from './lib/story-item.mjs';
 import { runReelLane } from './lib/reel-lane.mjs';
 import { REEL_STATE_DIR } from './lib/reel-ledger.mjs';
 import { reelAdapters } from './lib/platforms-reel.mjs';
@@ -352,7 +354,7 @@ export async function main() {
   // everything below (see isValidScheduledAt's docstring in lib/queue.mjs).
   const validQueued = [];
   const reels = [];
-  const carousels = [];
+  const drawn = { carousel: [], story: [] };
   for (const entry of queued) {
     if (!isValidScheduledAt(entry.data)) {
       const failureReason = `Invalid or missing "scheduledAt" (${JSON.stringify(entry.data.scheduledAt)}) — this item could never become due or stale, so it would have sat unprocessed forever.`;
@@ -377,8 +379,15 @@ export async function main() {
     const readMedia = mediaReader(root);
     const approval = approvalStatus(entry.data, { approvers: SOCIAL_APPROVERS, key: process.env.SOCIAL_APPROVAL_KEY ?? '', readMedia });
     if (!approval.ok) {
-      if (isStaleDue(entry.data, now)) {
-        const failureReason = `Unapproved for >48h past scheduledAt — ${approval.reason}`;
+      const over = isStoryItem(entry.data) && isOver(entry.data, now);
+      if (over && !entry.data.approval) {
+        // Nobody wanted it and its day is gone: no failure, so no record and no alarm.
+        await rm(entry.full);
+        console.log(`social-poster: ${entry.file} was not approved and its day is over — removed from the queue, not sent.`);
+        continue;
+      }
+      if (over || isStaleDue(entry.data, now)) {
+        const failureReason = `Unapproved ${over ? 'when its day ended' : 'for >48h past scheduledAt'} — ${approval.reason}`;
         await moveToFailed(failedDir, entry, {
           ...entry.data,
           failureReason,
@@ -405,13 +414,14 @@ export async function main() {
       continue;
     }
 
-    if (isCarouselItem(entry.data)) {
-      const findings = validateCarouselItem(entry.data, { file: entry.file });
-      if (!findings.length) carousels.push(entry);
+    if (isCarouselItem(entry.data) || isStoryItem(entry.data)) {
+      const kind = entry.data.mediaKind;
+      const findings = (kind === 'story' ? validateStoryItem : validateCarouselItem)(entry.data, { file: entry.file });
+      if (!findings.length) drawn[kind].push(entry);
       else {
-        const failureReason = `This carousel cannot be posted: ${findings.join(' ')}`;
+        const failureReason = `This ${kind} cannot be posted: ${findings.join(' ')}`;
         await moveToFailed(failedDir, entry, { ...entry.data, failureReason, lastAttemptAt: now.toISOString() });
-        outcomes.push({ kind: OUTCOME.FAILED, file: entry.file, platform: 'carousels', error: failureReason });
+        outcomes.push({ kind: OUTCOME.FAILED, file: entry.file, platform: DRAWN[kind].plural, error: failureReason });
       }
       continue;
     }
@@ -441,20 +451,28 @@ export async function main() {
     console.error(`social-poster: the reel lane stopped: ${sanitizeLastError(err)}`);
     outcomes.push({ kind: OUTCOME.FAILED, file: 'reel lane', platform: 'reels', error: `the reel lane stopped: ${sanitizeLastError(err)}` });
   }
-  await postCarousels({ root, queued: carousels, now, outcomes, busy: photoPosted || reelSent });
+  const carouselSent = await postDrawn('carousel', { root, queued: drawn.carousel, now, outcomes, busy: photoPosted || reelSent });
+  await postDrawn('story', { root, queued: drawn.story, now, outcomes, busy: photoPosted || reelSent || carouselSent });
   return finish(outcomes, { abortReason });
 }
 
-/** The carousel part, last. Without a carousel in the queue or left open by an earlier run it does nothing and loads nothing. */
-async function postCarousels({ root, queued, now, outcomes, busy }) {
+/** The lanes of the drawn pieces, loaded only when there is work for them. */
+const DRAWN = {
+  carousel: { plural: 'carousels', load: async () => ({ format: (await import('./lib/carousel-lane.mjs')).carouselFormat(), adapters: (await import('./lib/platforms-carousel.mjs')).carouselAdapters() }) },
+  story: { plural: 'stories', load: async () => ({ format: (await import('./lib/story-lane.mjs')).storyFormat(), adapters: (await import('./lib/platforms-story.mjs')).storyAdapters() }) },
+};
+
+/** After photos and reels. Without such a piece in the queue or left open by an earlier run it does nothing and loads nothing. Returns true when it sent one. */
+async function postDrawn(kind, { root, queued, now, outcomes, busy }) {
   const left = await readdir(path.join(root, 'social', REEL_STATE_DIR)).catch(() => []);
-  if (!queued.length && !left.some((f) => f.startsWith('carousel-'))) return;
+  if (!queued.length && !left.some((f) => f.startsWith(`${kind}-`))) return false;
   try {
-    const [{ carouselFormat }, { carouselAdapters }] = await Promise.all([import('./lib/carousel-lane.mjs'), import('./lib/platforms-carousel.mjs')]);
-    await runReelLane({ root, queued, now, params: loadStrategyParams(root), outcomes, adapters: carouselAdapters(), isFrozen: liveFreeze(), photoPosted: busy, format: carouselFormat() });
+    return await runReelLane({ root, queued, now, params: loadStrategyParams(root), outcomes, isFrozen: liveFreeze(), photoPosted: busy, ...(await DRAWN[kind].load()) });
   } catch (err) {
-    console.error(`social-poster: the carousel lane stopped: ${sanitizeLastError(err)}`);
-    outcomes.push({ kind: OUTCOME.FAILED, file: 'carousel lane', platform: 'carousels', error: `the carousel lane stopped: ${sanitizeLastError(err)}` });
+    const error = `the ${kind} lane stopped: ${sanitizeLastError(err)}`;
+    console.error(`social-poster: ${error}`);
+    outcomes.push({ kind: OUTCOME.FAILED, file: `${kind} lane`, platform: DRAWN[kind].plural, error });
+    return true;
   }
 }
 

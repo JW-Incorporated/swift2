@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { entriesWithVerify } from '../../human-actions/auto-close.mjs';
 import { SLUG_TO_ERA_ID } from '../../lib/longlive-sync-shared.mjs';
 import { HUMAN_ACTIONS_PATH } from '../../marjorie/human-actions.mjs';
+import { isStoryItem } from '../../social/lib/story-item.mjs';
 import { CURRENT_ERA_ID, SITE_ORIGIN } from '../../watchdog/feed-quality-check.mjs';
 import * as T from './thresholds.mjs';
 
@@ -80,7 +81,7 @@ export function unionSocial(ledgerFiles, mainFiles) {
   for (const [file, r] of byFile) {
     if (r.bad) { skipped += 1; continue; }
     const j = r.json;
-    if (file.startsWith('social/posted/')) posted.push({ platform: j.platform, postedAt: j.postedAt });
+    if (file.startsWith('social/posted/')) { if (!isStoryItem(j)) posted.push({ platform: j.platform, postedAt: j.postedAt }); } // a 24-hour story is not the daily post
     else if (file.startsWith('social/failed/')) failed.push({ platform: j.platform, ts: j.lastAttemptAt ?? j.scheduledAt });
   }
   return { posted, failed, skipped };
