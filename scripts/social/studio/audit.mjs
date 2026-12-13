@@ -1,16 +1,17 @@
 // The content gate of a reel. The stage records what each film showed a viewer
 // five times a second; this reads only the seconds the reel uses. Anything the
 // site itself labels as less than confirmed, a photo from a refused outlet, or
-// a topic social may not touch stops the render.
+// a topic social may not touch stops the render. It is the second net: what the
+// archive says about each story is checked first, by stories.mjs.
 import { isRefusedImageUrl } from '../../../packages/shared/src/refused-outlets.ts';
+import { unsettled } from './standing.mjs';
+import { blockedTopic } from './topics.mjs';
 
-/** The site's own words for a story that is not settled (confidence chips, live cards, theory marks). */
+/** The site's own words for a story that is not settled, and the press's. */
 const UNSETTLED =
-  /\b(?:unconfirmed|rumou?r|fan theory|debunked|never confirmed|reported by|speculat\w+)\b/i;
-/** Guardrail 4's blocklist, as words that would put it on screen. */
-const OFF_LIMITS =
-  /\b(?:pregnan\w*|miscarr\w*|eating disorder|sexual\w*|assault\w*|lawsuit|arrest\w*|stalk\w*|funeral|died|killed|terror\w*|overdose|rehab)\b/i;
-/** The site's era heroes quote a lyric; filming hides it, and this proves it. */
+  /\b(?:unconfirmed|not confirmed|never confirmed|unverified|rumou?r(?:s|ed)?|alleged(?:ly)?|reported(?:ly)?|fan theory|debunked|speculat\w+)\b/i;
+const BANNER =
+  /\b(?:we use cookies|accept (?:all )?cookies|cookie (?:policy|preferences|settings)|your privacy choices)\b/i;
 const MAX_REEL_WORDS = 8;
 
 /** The picture behind a Next image address. */
@@ -30,49 +31,33 @@ const around = (text, match) =>
     .slice(Math.max(0, match.index - 50), match.index + match[0].length + 50)
     .replace(/\s+/g, ' ');
 
-/** Findings for the used seconds of every film: `used` is timeline.mjs usedFilm(). */
-export function auditFilms(used, films) {
+/**
+ * Findings for the used seconds of every film: `used` is timeline.mjs usedFilm(). With an archive, every story
+ * seen on screen is looked up too, so one the timeline never named cannot slip in.
+ */
+export function auditFilms(used, films, archive) {
   const found = new Set();
   for (const [scene, spans] of Object.entries(used)) {
     for (const look of films[scene].audit) {
       if (!spans.some(([from, to]) => look.at >= from - 0.21 && look.at <= to + 0.21)) continue;
-      for (const [why, pattern] of [
-        ['an unsettled story', UNSETTLED],
-        ['an off-limits topic', OFF_LIMITS],
-      ]) {
-        const match = pattern.exec(look.text);
+      const topic = blockedTopic(look.text);
+      for (const [why, match] of [
+        ['an unsettled story', UNSETTLED.exec(look.text)],
+        ['a cookie banner', BANNER.exec(look.text)],
+        [topic?.topic, topic?.match],
+      ])
         if (match)
           found.add(
             `scene "${scene}" shows ${why} at ${look.at.toFixed(1)} s: "${around(look.text, match)}"`,
           );
+      for (const id of archive ? (look.items ?? []) : []) {
+        const why = unsettled(archive.stories.get(id));
+        if (why) found.add(`scene "${scene}" shows ${id}, which ${why}`);
       }
       for (const src of look.images)
         if (isRefusedImageUrl(originalImageUrl(src)))
           found.add(`scene "${scene}" shows a refused outlet's photo: ${originalImageUrl(src)}`);
     }
-  }
-  return [...found];
-}
-
-const ALBUMS =
-  /^(taylor-swift|fearless|speak-now|red|1989|reputation|lover|folklore|evermore|midnights|the-tortured-poets|the-life-of-a-showgirl)-/;
-const ALBUM_OF = {
-  debut: 'taylor-swift',
-  ttpd: 'the-tortured-poets',
-  tloas: 'the-life-of-a-showgirl',
-};
-
-/** Findings for story cards under the wrong era: a card belongs to its era and does not open with another album. */
-export function auditStories(reel) {
-  const found = new Set();
-  for (const { scene } of reel.shots) {
-    const { scene: kind, era, item } = reel.scenes[scene] ?? {};
-    if (kind !== 'story-card') continue;
-    const [home, slug] = [`vault-${era}-`, item.slice(`vault-${era}-`.length)];
-    const album = ALBUMS.exec(slug)?.[1];
-    if (!item.startsWith(home)) found.add(`scene "${scene}" shows ${item} under ${era}`);
-    else if (album && album !== (ALBUM_OF[era] ?? era))
-      found.add(`scene "${scene}" opens with ${album} under ${era}`);
   }
   return [...found];
 }
@@ -95,7 +80,7 @@ export function auditText(reel, { perBeat, safe }) {
     const seconds = (item.len - (item.step ?? 0) * (words - 1)) * perBeat;
     if (seconds < 0.25 + words * 0.11)
       found.push(`"${line}" is whole for only ${seconds.toFixed(2)} s`);
-    if (UNSETTLED.test(line) || OFF_LIMITS.test(line))
+    if (UNSETTLED.test(line) || blockedTopic(line))
       found.push(`"${line}" uses a word social may not`);
   }
   return found;

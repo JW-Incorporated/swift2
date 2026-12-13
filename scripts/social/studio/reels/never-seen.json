@@ -52,7 +52,7 @@
     "switch": {
       "scene": "era-switch",
       "from": "reputation",
-      "to": "Lover"
+      "to": "lover"
     },
     "sky": {
       "scene": "constellation",
@@ -62,7 +62,8 @@
     "door": {
       "scene": "decode",
       "clue": "clue-orange-door-showgirl",
-      "scale": 3.5
+      "scale": 3.5,
+      "era": "tloas"
     },
     "search": {
       "scene": "search",

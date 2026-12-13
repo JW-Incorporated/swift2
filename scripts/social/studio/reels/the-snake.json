@@ -10,21 +10,27 @@
       "start": 690,
       "distance": 60,
       "seconds": 3,
-      "scale": 5
+      "scale": 5,
+      "era": "reputation",
+      "crossEra": "The archive files August 2017 under 1989, the era it closed; the story is the start of reputation."
     },
     "news": {
       "scene": "story-page",
       "item": "vault-1989-the-snake-video-that-announced-reputation",
       "distance": 60,
       "seconds": 3,
-      "scale": 4
+      "scale": 4,
+      "era": "reputation",
+      "crossEra": "The archive files August 2017 under 1989, the era it closed; the story is the start of reputation."
     },
     "throne": {
       "scene": "story-page",
       "item": "vault-1989-the-look-what-you-made-me-do-video-shatters-youtubes-24-hour",
       "distance": 60,
       "seconds": 2,
-      "scale": 4
+      "scale": 4,
+      "era": "reputation",
+      "crossEra": "The archive files August 2017 under 1989, the era it closed; the story is the start of reputation."
     },
     "trail": {
       "scene": "trail",
@@ -45,7 +51,9 @@
       "item": "vault-reputation-seven-pastel-outfit-changes-in-the-me-video",
       "distance": 40,
       "seconds": 3,
-      "scale": 5
+      "scale": 5,
+      "era": "lover",
+      "crossEra": "The archive files the spring 2019 ME! video under reputation; it is the first Lover single."
     },
     "list": {
       "scene": "trail-pick",
@@ -308,7 +316,14 @@
       "step": 0.2,
       "accent": "#e6b84f",
       "scrim": "down",
-      "ink": "12,24,34"
+      "ink": "12,24,34",
+      "claims": [
+        {
+          "says": "August 2017",
+          "story": "vault-1989-the-snake-video-that-announced-reputation",
+          "field": "date"
+        }
+      ]
     },
     {
       "at": 8.3,
@@ -326,13 +341,21 @@
       "at": 12.1,
       "len": 1.9,
       "fade": 0.05,
-      "lines": ["solved", "*6* *days* later"],
-      "size": 144,
+      "lines": ["the video came", "*6* *days* later"],
+      "size": 126,
       "y": 1175,
-      "step": 0.1,
+      "step": 0.05,
       "accent": "#e6b84f",
       "scrim": "down",
-      "ink": "12,24,34"
+      "ink": "12,24,34",
+      "claims": [
+        {
+          "says": "6 days later",
+          "from": "vault-1989-the-snake-video-that-announced-reputation",
+          "to": "vault-1989-the-look-what-you-made-me-do-video-shatters-youtubes-24-hour",
+          "unit": "days"
+        }
+      ]
     },
     {
       "at": 14,
