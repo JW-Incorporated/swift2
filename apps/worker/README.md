@@ -58,9 +58,10 @@ npm run news --workspace @swift2/worker
   `20260823010000_news_sources_seed_wave2.sql`) — run `npm run db:migrate`
   to apply. Validation: `docs/audits/2026-08-23-news-source-feed-validation.md`
   (`node scripts/validate-news-source-feeds.mjs` to re-check).
-- First-party sources (Taylor's YouTube channel, site and store, the Republic
-  Records press feed) come from `20261015000000_news_sources_primary.sql`. The
-  UMG press feed is retired (`20261202000000_news_source_retire_umg.sql`).
+- First-party sources (Taylor's YouTube channel, site and store)
+  come from `20261015000000_news_sources_primary.sql`. The
+  UMG and Republic Records press feeds in it are retired
+  (`20261202000000_news_source_retire_umg.sql`, `20261212110000_news_source_retire_republic.sql`).
 - Eleven talk-show and awards YouTube channels are sources too
   (`20261202010000_news_sources_video_channels.sql`, video-first slice 6):
   tier `established`, normal cycle only, and only uploads that name Taylor
