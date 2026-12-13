@@ -126,9 +126,10 @@ function hostLabel(url: string): string | undefined {
   return knownLabel(regHost) ?? (regHost || undefined);
 }
 
-const NAME_SEPARATOR = /\s+[—–|-]\s+/;
-const OFFICIAL_TAIL = /^(.*?)\s+[—–-]\s+official\s+(?:site|store|website|shop|merch)\s*$/i;
-const FEED_LABEL_TAIL = /\s+[—–-]\s+[^—–]*?\b(?:tag|topic|spotlight|section|category|feed)\s*$/i;
+const NAME_SEPARATOR = / [—–|-] /;
+const OFFICIAL_TAIL = / [—–-] official (?:site|store|website|shop|merch)$/i;
+const FEED_LABEL_SEPARATOR = / [—–-] /;
+const FEED_LABEL_WORD = /\b(?:tag|topic|spotlight|section|category|feed)$/i;
 const PAGE_TITLE_WORDS = /\b(?:breaking news|latest news)\b/i;
 const PAGE_TITLE_MAX = 60;
 const PAGE_TITLE_LEAD_MAX = 40;
@@ -140,17 +141,26 @@ export function isPlaceholderOutletName(name: string | null | undefined): boolea
   return text === '' || PLACEHOLDER_NAME.test(text);
 }
 
+/** Cuts the label from the first separator that has no long dash after it. Expects single spaces. */
+function stripFeedLabel(name: string): string {
+  if (!FEED_LABEL_WORD.test(name)) return name;
+  const from = Math.max(name.lastIndexOf('—') - 1, name.lastIndexOf('–') - 1, 0);
+  const at = name.slice(from).search(FEED_LABEL_SEPARATOR);
+  return at === -1 ? name : name.slice(0, from + at);
+}
+
 /**
  * Normalises a non-empty stored name. Feed-label suffixes ("Deadline — Taylor Swift tag") are
  * stripped; the artist's own "— official store/site" names and raw page titles resolve to the
  * host label, or for a page title its leading outlet segment ("ABC News - Breaking News, ...").
  * Returns undefined when the host label should be used instead.
  */
-function cleanOutletName(name: string, url: string): string | undefined {
-  if (isPlaceholderOutletName(name)) return undefined;
+function cleanOutletName(rawName: string, url: string): string | undefined {
+  if (isPlaceholderOutletName(rawName)) return undefined;
+  const name = rawName.trim().split(/\s+/).join(' ');
   const official = OFFICIAL_TAIL.exec(name);
-  if (official) return hostLabel(url) ?? (official[1]?.trim() || undefined);
-  const stripped = name.replace(FEED_LABEL_TAIL, '').trim();
+  if (official) return hostLabel(url) ?? (name.slice(0, official.index).trim() || undefined);
+  const stripped = stripFeedLabel(name).trim();
   const candidate = stripped || name;
   if (candidate.length > PAGE_TITLE_MAX || PAGE_TITLE_WORDS.test(candidate)) {
     const lead = candidate.split(NAME_SEPARATOR)[0]?.trim() ?? '';
