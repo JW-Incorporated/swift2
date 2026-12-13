@@ -28,7 +28,6 @@
 // index or title: an index shifts when anything is inserted above it, and a
 // title is editorial copy that gets rewritten.
 
-import { slugify } from './longlive-sync-shared.mjs';
 
 /**
  * Moments that shipped with no `sourceUrl` and no `moment.sources` before the
@@ -350,8 +349,8 @@ export const SINGLE_OUTLET_LEGACY = new Set([
   // year-end sales title, a Grammy nomination count, a tour gross) of exactly
   // the kind the two-outlet rule exists for. Filed as the first follow-up.
   'fearless.mjs#the-best-selling-album-in-america-for-all-of-2009',
-  'red.mjs#red-goes-into-the-grammys-with-two-nominations-and-leaves-wi',
-  'speak-now.mjs#speak-now-the-only-album-taylor-swift-has-ever-written-entir',
+  'red.mjs#red-goes-into-the-grammys-with-two-nominations-and-leaves-with-neither',
+  'speak-now.mjs#speak-now-the-only-album-taylor-swift-has-ever-written-entirely-alone',
   'speak-now.mjs#the-speak-now-world-tour-closes-out-at-123-7-million',
 
   // --- TWENTY-ONE with one independent outlet ------------------------------
@@ -363,32 +362,39 @@ export const SINGLE_OUTLET_LEGACY = new Set([
   'debut.mjs#our-song-wins-two-trophies-at-the-2008-cmt-music-awards',
   'debut.mjs#nsai-songwriter-artist-2007',
   'debut.mjs#acm-new-female-vocalist-2008',
-  'evermore.mjs#red-taylors-version-sets-a-new-hot-100-record-26-debuts-in-a',
+  'evermore.mjs#red-taylors-version-sets-a-new-hot-100-record-26-debuts-in-a-single-week',
   'evermore.mjs#joe-alwyn-pound-coins',
-  'fearless.mjs#fearless-spends-11-weeks-at-no-1-a-record-for-the-whole-deca',
+  'fearless.mjs#fearless-spends-11-weeks-at-no-1-a-record-for-the-whole-decade',
   'fearless.mjs#love-story-pop-crossover',
   'folklore.mjs#folklore-six-grammy-nominations',
   'midnights.mjs#midnights-knocks-morgan-wallen-off-the-top-of-the-chart',
-  'red.mjs#the-red-tour-closes-as-the-highest-grossing-country-tour-of-',
+  'red.mjs#the-red-tour-closes-as-the-highest-grossing-country-tour-of-all-time',
   'red.mjs#red-buys-high-watch',
   'reputation.mjs#one-nomination-for-the-years-best-selling-album',
-  'reputation.mjs#breaking-a-rolling-stones-record-set-a-decade-earlier-in-alm',
+  'reputation.mjs#breaking-a-rolling-stones-record-set-a-decade-earlier',
   'speak-now.mjs#speak-now-earns-a-best-country-album-grammy-nomination',
-  'speak-now.mjs#wonderstruck-her-first-fragrance-named-for-an-enchanted-lyri',
+  'speak-now.mjs#wonderstruck-her-first-fragrance-named-for-an-enchanted-lyric',
 ]);
 
 /**
- * The key both lists are addressed by: `<seed file>#<identity>`, where identity
- * is the item's `slug` when it has one and `slugify(title)` otherwise. Most
- * moments have no slug — only the batch migrated out of content.ts in July 2026
- * does — and `slugify(title)` is the same derivation the sync script uses to
- * build a moment's `vault-<eraId>-<slug>` id, so it is the corpus's existing
- * notion of moment identity rather than a new one invented here.
+ * The key every exemption list is addressed by: `<seed file>#<slug>`, from
+ * the slug the row itself carries, or `null` for a row that carries none.
+ * Every moment has a slug since 2026-12-12 and a slug never follows the
+ * headline, so a title rewrite no longer moves an entry.
  *
- * A title rewrite therefore changes the key. That is handled, not ignored:
- * validate-content.mjs errors on any list entry that matches no record, so a
- * retitle turns into a loud "stale entry" failure instead of an exemption that
- * silently stops applying to anything.
+ * A row with no slug of its own is never exempt: it is new, and the slug the
+ * rule would give its headline (scripts/lib/story-slug.mjs) can equal an older
+ * story's, which would hand the new story that story's exemption. `null` is in
+ * no list, so such a row is judged on its own until the stamper names it.
+ *
+ * validate-content.mjs errors on any list entry that matches no record, so an
+ * entry can never stop applying to anything without a loud "stale entry".
  */
 export const momentKey = (file, item) =>
-  `${file}#${item.slug ?? slugify(String(item.title ?? ''))}`;
+  typeof item?.slug === 'string' && item.slug !== '' ? `${file}#${item.slug}` : null;
+
+/** Whether `list` (a Set or Map of keys) exempts this row. The one test every list goes through. */
+export const exemptedBy = (list, file, item) => {
+  const key = momentKey(file, item);
+  return key !== null && list.has(key);
+};

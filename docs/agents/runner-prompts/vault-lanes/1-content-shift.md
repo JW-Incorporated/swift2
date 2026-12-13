@@ -86,6 +86,10 @@ auto-merge) ONLY when the content itself genuinely needs a human decision.
   filmed and an allowlisted channel has uploaded it, the item ships with that
   video as `moment.video`, verified per the charter's step 3b. A photo is the
   route when no such upload exists, not the default.
+- **A story's `slug` is its permanent address.** Give every new item one
+  (lower-case words joined by single dashes, like its neighbours in the file),
+  and never change or remove the `slug` of an item that already exists, even
+  when you rewrite its headline.
 - **Nothing stands between this content and the live site** — content PRs
   auto-merge on green. The privacy redlines and the sourcing bar are yours alone
   to enforce. That raises this lane's bar; it does not lower it.

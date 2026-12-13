@@ -9,6 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // header above), so this loader can validate against the real enum without
 // pulling in @supabase/supabase-js transitively.
 import { RUMOR_STATUSES } from '../../lib/content-vocab.mjs';
+import { corpusMomentKey } from '../../lib/moment-legacy-keys.mjs';
+import { loadTree, storyNamesByRow } from '../../lib/seed-moments.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const ROOT = join(here, '..', '..', '..');
@@ -64,7 +66,15 @@ export async function loadCorpus() {
   const items = [];
 
   // ── moments (content/<era>.mjs) ──
+  // Every row's name in the whole tree: a row with no slug of its own goes by
+  // one no other story has, so it is never keyed as an older story.
+  const tree = await loadTree(SEED);
+  const names = storyNamesByRow(tree);
+  const rowOf = new Map();
   for (const { file, fileEra, row: it } of await loadDir(join(SEED, 'content'), 'items')) {
+    const base = file.split('/').pop();
+    const index = rowOf.get(base) ?? 0;
+    rowOf.set(base, index + 1);
     const era = it.eraSlug ?? fileEra;
     const images = [];
     if (str(it.thumbnailUrl)) images.push({ url: it.thumbnailUrl, kind: 'primary' });
@@ -91,7 +101,9 @@ export async function loadCorpus() {
     items.push({
       type: 'moment',
       file, era,
-      key: it.slug ?? `${era}|${it.year}|${it.month}|${it.title}`,
+      // The slug, except for a moment that had none before 2026-12-12: issue
+      // fingerprints, photo markers and the review ledger hold its old key.
+      key: corpusMomentKey(it, names.get(`${base}#${index}`)?.slug, tree.ledger.aliases),
       title: it.title ?? '(untitled)',
       category: it.category,
       // Photo captions and credits are READER-FACING PROSE and must be screened

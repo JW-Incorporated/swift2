@@ -46,6 +46,7 @@ export default {
       month: 11,
       day: 20,
       category: 'business',
+      slug: 'reputation-sells-more-than-the-rest-of-the-chart-combined',
       title: 'reputation sells more than the rest of the chart combined',
       snippet:
         '1.238 million units in week one — the only artist in Nielsen history with four different million-selling album weeks.',
@@ -156,6 +157,7 @@ export default {
         'moment:vault-midnights-the-eras-tour-kicks-off-in-glendale',
         'moment:vault-1989-the-snake-video-that-announced-reputation',
       ],
+      slug: 'reputation-stadium-tour-opens-to-a-record-crowd',
       title: 'reputation Stadium Tour opens to a record crowd',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -262,6 +264,7 @@ export default {
       month: 5,
       day: 8,
       category: 'tour',
+      slug: 'snakes-everywhere-on-purpose',
       title: 'Snakes everywhere, on purpose',
       snippet:
         "Taylor's own explanation, on stage: she was called a snake on social media, and rather than let it define her, she made it the tour's whole visual language — in her words, something that 'can strengthen you instead.'",
@@ -303,6 +306,7 @@ export default {
       month: 3,
       day: 30,
       category: 'release',
+      slug: 'a-second-stripped-down-delicate-video-just-her-a-clearing-and-one-take',
       title: 'A second, stripped-down Delicate video — just her, a clearing, and one take',
       snippet:
         'Two weeks after the elaborate original, a Spotify-exclusive alternate: Taylor, alone in the woods, singing straight into a single unbroken shot.',
@@ -353,6 +357,7 @@ export default {
       month: 12,
       day: 31,
       category: 'release',
+      slug: 'the-reputation-stadium-tour-film-premieres-on-netflix-new-years-eve',
       title: 'The reputation Stadium Tour film premieres on Netflix, New Year\'s Eve',
       snippet: 'Announced on her 29th birthday, filmed secretly at her last North American tour stop, released globally at 12:01 a.m. on New Year\'s Eve.',
       sourceUrl: 'https://www.refinery29.com/en-us/2018/12/219360/taylor-swift-reputation-tour-concert-movie-netflix',
@@ -394,6 +399,7 @@ export default {
       month: 10,
       day: 9,
       category: 'business',
+      slug: '23-ama-wins-more-than-any-woman-in-history',
       title: '23 AMA wins — more than any woman in history',
       snippet:
         'Four more trophies at the 2018 AMAs pushed her past Whitney Houston for the most American Music Award wins ever by a woman.',
@@ -435,6 +441,7 @@ export default {
       month: 5,
       day: 8,
       category: 'fashion',
+      slug: 'the-reputation-stadium-tours-snake-bodysuit',
       title: "The reputation Stadium Tour's snake bodysuit",
       snippet:
         'Black sequins, cutouts, and a serpent motif for the "Look What You Made Me Do" staging — a look so definitive that the Eras Tour later rebuilt it as a Roberto Cavalli snake bodysuit.',
@@ -483,6 +490,7 @@ export default {
       month: 3,
       day: 11,
       category: 'fashion',
+      slug: 'the-teal-fringe-dress-in-the-first-delicate-video',
       title: 'The teal fringe dress in the first Delicate video',
       snippet:
         'A custom Naeem Khan piece from his Spring 2018 collection — layered tassels that swing into a mini as she twirls through the elaborate original video.',
@@ -537,6 +545,7 @@ export default {
       month: 10,
       day: 9,
       category: 'fashion',
+      slug: 'a-disco-ball-balmain-look-for-the-2018-amas',
       title: 'A disco-ball Balmain look for the 2018 AMAs',
       snippet:
         'A mirrored, all-silver Balmain minidress and matching thigh-high boots — Olivier Rousteing\'s design, worn the same night she performed "I Did Something Bad" and won Artist of the Year.',
@@ -598,6 +607,7 @@ export default {
       month: 5,
       day: 20,
       category: 'fashion',
+      slug: 'an-800-hour-atelier-versace-gown-for-her-first-red-carpet-in-two-years',
       title: 'An 800-hour Atelier Versace gown for her first red carpet in two years',
       snippet:
         'Blush-pink, one-shoulder, a thigh-high slit, and a floor-sweeping half-cape of appliqued feathers — Donatella Versace said the piece took over 800 hours to build.',
@@ -648,6 +658,7 @@ export default {
       month: 6,
       day: 2,
       category: 'fashion',
+      slug: 'the-reputation-tour-opening-number-gets-a-glitter-cutout-upgrade',
       title: 'The reputation tour opening number gets a glitter-cutout upgrade',
       snippet:
         'Debuted night two in Chicago: a custom Jessica Jones bodysuit and matching jacket with intricate glitter cutout patterns, worn with Christian Louboutin boots.',
@@ -706,6 +717,7 @@ export default {
       month: 7,
       day: 22,
       category: 'fashion',
+      slug: 'a-sparkling-green-bodysuit-for-the-dress-segment',
       title: 'A sparkling green bodysuit for the "Dress" segment',
       snippet:
         'One of three custom Jessica Jones bodysuits Taylor rotated through for the "Blank Space"/"Bad Blood"/"Should\'ve Said No" block — this version in dense sparkling green, worn with Christian Louboutin boots.',
@@ -755,6 +767,7 @@ export default {
       month: 7,
       day: 14,
       category: 'fashion',
+      slug: 'the-cotton-candy-dress-for-delicate-shake-it-off',
       title: 'The "cotton candy" dress for "Delicate"/"Shake It Off"',
       snippet:
         'A rainbow, tiered-tassel custom Jessica Jones mini dress Taylor herself nicknamed her "cotton candy" dress — one of four versions built for the segment.',
@@ -827,6 +840,7 @@ export default {
       month: 5,
       day: 18,
       category: 'fashion',
+      slug: 'a-snake-bodysuit-and-red-camo-jacket-for-the-shawn-mendes-duet',
       title: 'A snake bodysuit and red camo jacket for the Shawn Mendes duet',
       snippet:
         'For the "There\'s Nothing Holding Me Back" duet stop, a custom Jessica Jones snake-print bodysuit layered under a red camouflage sequined jacket with a buckle waist, plus custom Christian Louboutin boots.',
@@ -885,6 +899,7 @@ export default {
       month: 5,
       day: 8,
       category: 'fashion',
+      slug: 'the-call-it-what-you-want-nice-things-closer-dress',
       title: 'The "Call It What You Want"/"...Nice Things" closer dress',
       snippet:
         'A custom Jessica Jones gown for the show\'s emotional final segment — the blogger who\'s tracked every tour costume called it a grown-up echo of a Jenny Packham piece from the Fearless Tour.',
@@ -944,6 +959,7 @@ export default {
       // Cross-link (Stage 3, 2026-08-10): the private Turks and Caicos
       // Fourth of July, the same tour break's low-key stretch.
       relatedIds: ['moment:vault-reputation-a-rare-fourth-of-july-just-the-two-of-them-in-turks-and-caic'],
+      slug: 'a-fish-and-chips-pub-date-at-the-flask-no-red-carpet-in-sight',
       title: 'A fish-and-chips pub date at The Flask, no red carpet in sight',
       snippet:
         'Paparazzi caught Taylor and Joe Alwyn leaving The Flask, a traditional North London pub, after fish and chips and a pint each — one of only a handful of public sightings during a deliberately private relationship.',
@@ -998,6 +1014,7 @@ export default {
       month: 7,
       day: 4,
       category: 'sighting',
+      slug: 'a-rare-fourth-of-july-just-the-two-of-them-in-turks-and-caicos',
       title: 'A rare Fourth of July, just the two of them, in Turks and Caicos',
       snippet:
         'No star-studded Rhode Island party this year — instead, Taylor and Joe Alwyn were photographed hand in hand on a beach in Turks and Caicos over the holiday weekend, swimming and snorkeling during a tour break.',
@@ -1030,6 +1047,7 @@ export default {
       month: 8,
       day: 22,
       category: 'sighting',
+      slug: 'steak-wine-and-a-rare-london-date-night-at-hawksmoor',
       title: 'Steak, wine, and a rare London date night at Hawksmoor',
       snippet:
         'Taylor and Joe Alwyn were photographed holding hands leaving Hawksmoor Seven Dials, a Covent Garden steakhouse, after a two-and-a-half-hour dinner during a break in the reputation Stadium Tour.',
@@ -1066,6 +1084,7 @@ export default {
       month: 9,
       day: 28,
       category: 'sighting',
+      slug: 'skipping-the-red-carpet-to-support-joe-alwyn-at-new-york-film-festival',
       title: 'Skipping the red carpet to support Joe Alwyn at the New York Film Festival',
       snippet:
         "Taylor avoided The Favourite's red carpet entirely, watching from inside Lincoln Center and catching up with Jennifer Lawrence, then left hand in hand with Alwyn through a back exit.",
@@ -1099,6 +1118,7 @@ export default {
       day: 22,
       category: 'sighting',
       relatedIds: ['moment:vault-reputation-the-pastel-turn-me-ends-the-reputation-black'],
+      slug: 'a-denim-themed-birthday-party-for-gigi-hadid-sans-denim',
       title: 'A denim-themed birthday party for Gigi Hadid — sans denim',
       snippet:
         "Taylor made a rare public appearance at best friend Gigi Hadid's 24th birthday party in New York, skipping the party's all-denim dress code for a red checkered blazer and floral dress.",
@@ -1143,6 +1163,7 @@ export default {
       month: 11,
       day: 10,
       category: 'music',
+      slug: 'the-getaway-car-bridge-written-in-under-30-seconds-on-camera',
       title: "The Getaway Car bridge, written in under 30 seconds on camera",
       snippet:
         "Jack Antonoff caught it on Taylor's iPhone: \"the only time in my life...that a camera was ever on when magic actually happened.\"",
@@ -1176,6 +1197,7 @@ export default {
       month: 11,
       day: 10,
       category: 'music',
+      slug: 'delicates-confession-could-something-fake-affect-something-real',
       title: "Delicate's confession: 'could something fake...affect something real?'",
       snippet:
         "Taylor's own framing, from the album's release night: the record turns vulnerable exactly when it hits track five.",
@@ -1246,6 +1268,7 @@ export default {
       month: 2,
       day: 10,
       category: 'relationship',
+      slug: 'a-rare-public-appearance-with-joe-alwyn-at-the-baftas',
       title: 'A rare public appearance with Joe Alwyn at the BAFTAs',
       snippet: 'The notoriously private couple stepped out together at the after-party, celebrating "The Favourite" winning seven BAFTAs.',
       sourceUrl: 'https://www.billboard.com/music/pop/taylor-swift-joe-alwyn-the-favourite-2019-bafta-awards-party-8497568/',
@@ -1284,6 +1307,7 @@ export default {
       month: 12,
       day: 7,
       category: 'business',
+      slug: 'one-nomination-for-the-years-best-selling-album',
       title: "One nomination for the year's best-selling album",
       snippet:
         "At the 61st Grammys, reputation — Billboard's No. 1 album of 2018 — picked up a single nomination, Best Pop Vocal Album, and was shut out of Album, Record, and Song of the Year.",
@@ -1320,6 +1344,7 @@ export default {
       month: 11,
       day: 30,
       category: 'business',
+      slug: 'breaking-a-rolling-stones-record-set-a-decade-earlier',
       title: 'Breaking a Rolling Stones record set a decade earlier — in almost half the shows',
       snippet:
         "$266.1 million and 2,068,399 tickets across 38 U.S. stadium shows passed the Rolling Stones' prior record — the biggest gross in Billboard Boxscore's history since it began tracking in 1990.",
@@ -1362,6 +1387,7 @@ export default {
       month: 3,
       day: 7,
       category: 'sighting',
+      slug: 'a-malibu-hike-and-an-outfit-that-read-like-a-lyric',
       title: 'A Malibu hike, and an outfit that read like a lyric',
       snippet:
         "Their first sighting together in months: a 90-minute Malibu hike, Joe Alwyn in the exact \"dark jeans and Nikes\" from Delicate's opening line, four days before the Delicate video premiered.",
@@ -1402,6 +1428,7 @@ export default {
       month: 3,
       day: 3,
       category: 'sighting',
+      slug: 'hand-in-hand-on-the-franklin-canyon-trail-near-the-eras-close',
       title: 'Hand in hand on the Franklin Canyon trail, near the era\'s close',
       snippet:
         'One of the last documented sightings of the reputation stretch: Taylor and Joe Alwyn hiking Franklin Canyon Park in Beverly Hills, caught holding hands by paparazzi.',
@@ -2237,6 +2264,7 @@ export default {
       month: 6,
       day: 17,
       category: 'business',
+      slug: 'you-need-to-calm-down-turns-a-music-video-into-an-equality-act-petition',
       title: 'You Need to Calm Down turns a music video into an Equality Act petition',
       snippet:
         'The video ends with a call to sign her petition for the Equality Act; by the VMAs that August, it had half a million signatures.',
@@ -2302,6 +2330,7 @@ export default {
       day: 26,
       category: 'fashion',
       relatedIds: ['moment:vault-reputation-the-pastel-turn-me-ends-the-reputation-black'],
+      slug: 'seven-pastel-outfit-changes-in-the-me-video',
       title: 'Seven pastel outfit changes in the ME! video',
       snippet:
         'Styled by Joseph Cassell Falconer, the video traded reputation black-and-white for tulle, pastels, and bold suiting — including a Monique Lhuillier tea-length dress and a lemon-yellow power suit.',
@@ -2377,6 +2406,7 @@ export default {
       month: 6,
       day: 17,
       category: 'fashion',
+      slug: 'rainbow-wig-and-french-fries-costume-in-you-need-to-calm-down',
       title: 'Rainbow wig, western shirt, and a French fries costume in You Need to Calm Down',
       snippet:
         'Five outfit changes in the trailer-park video, from a peach Agent Provocateur robe to a rainbow wig with a Marina Hoermanseder western shirt and gold Saint Laurent shorts, ending in a French fries costume playing off Katy Perry\'s Met Gala burger dress.',
@@ -2432,6 +2462,7 @@ export default {
       month: 6,
       day: 13,
       category: 'fashion',
+      slug: 'the-glitter-heart-eye-that-became-the-lover-eras-signature',
       title: 'The glitter heart eye that became the Lover era\'s signature',
       snippet:
         'On the Lover album cover, shot by Valheria Rocha, she swapped her signature red lip for bright fuchsia and outlined one eye in a giant glittery heart, with streaks of pink and blue through her hair.',
@@ -2508,6 +2539,7 @@ export default {
       month: 8,
       day: 22,
       category: 'fashion',
+      slug: 'jessica-jones-sequin-shorts-and-rene-caovilla-boots-for-the-gma-set',
       title: 'Jessica Jones sequin shorts and René Caovilla boots for the pre-release GMA set',
       snippet:
         'The morning before Lover dropped, she played Central Park in multi-colored Jessica Jones sequin shorts, a sheer Helmut Lang blouse over a Wolford bodysuit, and glitter-soled René Caovilla Karlotta boots.',
@@ -2561,6 +2593,7 @@ export default {
       month: 8,
       day: 22,
       category: 'fashion',
+      slug: 'a-johanna-ortiz-tiered-dress-for-the-lover-music-video',
       title: 'A Johanna Ortiz tiered dress for the Lover music video',
       snippet:
         'In the pastel-house music video, she plays guitar in a yellow Johanna Ortiz "Ladies Who Lunch" tiered dress with matching Rebecca de Ravenel "Les Bonbons" ball earrings and an orange headband.',
@@ -2601,6 +2634,7 @@ export default {
       month: 7,
       day: 10,
       category: 'fashion',
+      slug: 'a-sequined-romper-and-kat-maconie-heels-at-the-amazon-prime-day-concert',
       title: 'A sequined romper and Kat Maconie heels at the Amazon Prime Day concert',
       snippet:
         'Opening with pyrotechnics for "ME!," she performed the Hammerstein Ballroom show in a black-and-purple sequined romper with Kat Maconie\'s glitter-jeweled "Frida" block heels.',
@@ -2640,6 +2674,7 @@ export default {
       month: 6,
       day: 14,
       category: 'sighting',
+      slug: 'a-surprise-shake-it-off-at-the-stonewall-inn-for-prides-50th-anniversary',
       title: 'A surprise "Shake It Off" at the Stonewall Inn for Pride\'s 50th anniversary',
       snippet:
         'Hours after "You Need to Calm Down" dropped, she showed up unannounced at the Stonewall Inn\'s 50th-anniversary Pride event: "Thank you for having me, Stonewall. Happy Pride!"',
