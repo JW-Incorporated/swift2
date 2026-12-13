@@ -53,6 +53,14 @@ describe('nearbyItems', () => {
   });
 });
 
+describe('nearbyItems with initials', () => {
+  it('counts show and award initials as distinctive', () => {
+    const video = { title: 'Taylor Swift - Our Song (Live From The 60th CMA Awards)', uploadedAt: '2026-11-19' };
+    const items = [{ id: 'cma', headline: 'Taylor returns to the CMAs stage', summary: '', observed_on: '2026-11-18' }];
+    expect(nearbyItems(video, items)).toHaveLength(1);
+  });
+});
+
 describe('offering a held story video to a live item', () => {
   let log: ReturnType<typeof vi.spyOn>;
   beforeEach(() => {

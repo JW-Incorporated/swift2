@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { gnewsResolutionWarning, type NewsRunStats } from './run-stats';
 
 const stats = (resolved: number, unresolved: number): NewsRunStats => ({
+  itemsMalformed: 0,
   gnewsResolved: resolved,
   gnewsUnresolved: unresolved,
   imageResolved: 0,

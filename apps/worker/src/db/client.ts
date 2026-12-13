@@ -7,6 +7,11 @@
 // browser/app context and never should be.
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { cleanJsonBody } from '../clean-text';
+
+/** Every write passes through here, so no later cut or model reply can lose a batch to half an emoji. */
+export const cleaningFetch: typeof fetch = (input, init) =>
+  fetch(input, typeof init?.body === 'string' ? { ...init, body: cleanJsonBody(init.body) } : init);
 
 export function createWorkerDbClient(): SupabaseClient {
   const url = process.env.SUPABASE_URL;
@@ -18,5 +23,6 @@ export function createWorkerDbClient(): SupabaseClient {
   }
   return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
+    global: { fetch: cleaningFetch },
   });
 }

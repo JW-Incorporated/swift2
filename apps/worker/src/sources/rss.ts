@@ -17,7 +17,9 @@ import {
   youtubePlaylistFallbackUrl,
   type RetryOptions,
 } from './retry';
-import type { NewsSourceRow, SourceAdapter } from './types';
+import { asText } from '../clean-text';
+import { normalizeItems } from './normalize-items';
+import { SourceSetupError, type NewsSourceRow, type SourceAdapter } from './types';
 
 /**
  * `source` is a standard RSS 2.0 element that Google News sets on every item
@@ -31,13 +33,27 @@ import type { NewsSourceRow, SourceAdapter } from './types';
 export const USER_AGENT =
   'Swift2KnowledgeEngine/1.0 (+https://longlivets.com; contact via github.com/JW-Incorporated/swift2/issues)';
 
-const parser = new Parser<unknown, { source?: unknown; author?: string }>({
-  timeout: 10_000,
-  // keepArray: without it rss-parser flattens the element to its text and the
-  // `url` attribute (the publisher's site) never reaches readPublisher.
-  customFields: { item: [['source', 'source', { keepArray: true }]] },
-  headers: { 'User-Agent': USER_AGENT },
-});
+/** Covers connecting, redirects and the whole body. */
+export const FEED_TIMEOUT_MS = 10_000;
+/** After the parser's own timeout, so its "timed out" message is the one reported. */
+const SOCKET_GRACE_MS = 500;
+
+/**
+ * Fetches and parses one feed. rss-parser's `timeout` only rejects its promise and
+ * leaves the socket open, as does an error status with an unread body, and an open
+ * socket keeps the finished worker process alive. The signal closes it. The parser
+ * takes request options once, so each request needs its own.
+ */
+export function fetchFeed(url: string, timeoutMs = FEED_TIMEOUT_MS) {
+  return new Parser<unknown, { source?: unknown; author?: string }>({
+    timeout: timeoutMs,
+    requestOptions: { signal: AbortSignal.timeout(timeoutMs + SOCKET_GRACE_MS) },
+    // keepArray: without it rss-parser flattens the element to its text and the
+    // `url` attribute (the publisher's site) never reaches readPublisher.
+    customFields: { item: [['source', 'source', { keepArray: true }]] },
+    headers: { 'User-Agent': USER_AGENT },
+  }).parseURL(url);
+}
 
 /**
  * Pull publisher name/url out of an RSS `<source>` element.
@@ -97,11 +113,11 @@ export function readPublisher(
 /** Per-source item cap — config, not a deploy (proposal §6). */
 const MAX_ITEMS_PER_SOURCE = 30;
 
-export type ParsedFeed = Awaited<ReturnType<typeof parser.parseURL>> & { viaFallbackUrl?: string };
+export type ParsedFeed = Awaited<ReturnType<typeof fetchFeed>> & { viaFallbackUrl?: string };
 
 export async function parseFeed(
   url: string,
-  parse: (url: string) => ReturnType<typeof parser.parseURL> = (u) => parser.parseURL(u),
+  parse: (url: string) => ReturnType<typeof fetchFeed> = (u) => fetchFeed(u),
   sleep?: RetryOptions['sleep'],
 ): Promise<ParsedFeed> {
   try {
@@ -121,30 +137,31 @@ export const rssAdapter: SourceAdapter = {
   async fetch(source: NewsSourceRow): Promise<NormalizedNewsItem[]> {
     const url = source.config.url;
     if (typeof url !== 'string' || !url) {
-      throw new Error(`rss source "${source.name}" has no config.url`);
+      throw new SourceSetupError(`rss source "${source.name}" has no config.url`);
     }
     const feed = await parseFeed(url);
     if (feed.viaFallbackUrl) {
       console.warn(`news-worker: "${source.name}" channel feed failed; used uploads-playlist fallback ${feed.viaFallbackUrl}`);
     }
     const aggregated = source.sourceType === 'google_news';
-    const items = (feed.items ?? [])
-      .slice(0, MAX_ITEMS_PER_SOURCE)
-      .map((item): NormalizedNewsItem => ({
-        externalId: item.guid ?? item.link ?? item.title ?? '',
-        url: item.link ?? '',
-        title: item.title ?? '(untitled)',
-        snippet: (item.contentSnippet ?? item.summary ?? item.content ?? '').slice(0, 2000),
-        author: item.creator ?? item.author,
+    const items = normalizeItems((feed.items ?? []).slice(0, MAX_ITEMS_PER_SOURCE), (item): NormalizedNewsItem => {
+      const link = asText(item.link);
+      const title = asText(item.title);
+      return {
+        externalId: asText(item.guid) ?? link ?? title ?? '',
+        url: link ?? '',
+        title: title ?? '(untitled)',
+        snippet: (asText(item.contentSnippet) ?? asText(item.summary) ?? asText(item.content) ?? '').slice(0, 2000),
+        author: asText(item.creator) ?? asText(item.author),
         publishedAt: item.isoDate,
         imageUrl: item.enclosure?.url ? decodeUrlEntities(item.enclosure.url) : undefined,
         // A direct feed's own host is its outlet; its <source url> names an origin feed, so only
         // the name is kept there.
         ...(aggregated
-          ? readPublisher(item.source, item.title ?? '')
+          ? readPublisher(item.source, title ?? '')
           : { publisher: readPublisher(item.source).publisher }),
-      }))
-      .filter((i) => i.externalId && i.url && i.title);
+      };
+    });
     const unresolved = aggregated ? items.filter((i) => !i.publisher || !i.publisherUrl) : [];
     if (unresolved[0]) {
       console.warn(`news-worker: publisher unresolved for ${unresolved.length} of ${items.length} item(s) from "${source.name}" (first: "${unresolved[0].title}")`);
