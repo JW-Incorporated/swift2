@@ -412,7 +412,7 @@ runs in CI as `npm run check:routines` to enforce their routine invariants.
 
 | Routine | Cadence (UTC) | Model | Charter | Prompt file |
 |---|---|---|---|---|
-| The Vault Run (orchestrator, all six lanes) | daily 16:07 | Opus 4.8 | [`agents/vault-run-plan.md`](agents/vault-run-plan.md) | [`vault-run.md`](agents/runner-prompts/vault-run.md) + [`vault-lanes/`](agents/runner-prompts/vault-lanes/) |
+| The Vault Run (orchestrator, all six lanes) | daily, home clock from 16:07 (cron is the backup) | Opus 4.8 | [`agents/vault-run-plan.md`](agents/vault-run-plan.md) | [`vault-run.md`](agents/runner-prompts/vault-run.md) + [`vault-lanes/`](agents/runner-prompts/vault-lanes/) |
 | Content Shift | daily 17:00 | Opus 4.8 | [`agents/content-shift.md`](agents/content-shift.md) | [`content-shift-run.md`](agents/runner-prompts/content-shift-run.md) |
 | Answerer | daily 13:50 | Opus 4.8 | *none* | [`answerer.md`](agents/runner-prompts/answerer.md) |
 | Photo Enrichment worker | daily 06:21 | Sonnet 5 | *none* | [`photo-enrichment-worker.md`](agents/runner-prompts/photo-enrichment-worker.md) |
