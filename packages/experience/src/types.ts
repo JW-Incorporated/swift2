@@ -402,6 +402,12 @@ export interface ContentItem {
   id: string;
   /** Stable content slug from the seed (deep-linking / cross-refs). Optional. */
   slug?: string;
+  /**
+   * Names this moment was published under before: an id built from an earlier
+   * headline, a slug it used to have (supabase/seed/story-ledger.mjs). A link
+   * carrying one still opens it. Absent when it has none.
+   */
+  aliases?: string[];
   eraId: EraId;
   /** ISO date (YYYY-MM-DD) — drives chronological ordering + timeline position. */
   date: string;

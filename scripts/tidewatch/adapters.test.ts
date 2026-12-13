@@ -4,7 +4,7 @@ import { mapMerch, mapMoment, mapReply, mapSocialPost } from './adapters/files.m
 import { mapIssue } from './adapters/issues.mjs';
 import { mapNews } from './adapters/news.mjs';
 import debut from '../../supabase/seed/content/debut.mjs';
-import { slugify } from '../lib/longlive-sync-shared.mjs';
+import { MOMENT_LEGACY_KEYS } from '../lib/moment-legacy-keys.mjs';
 
 const at = '2026-10-15T18:00:00.000Z';
 
@@ -51,10 +51,24 @@ describe('Tidewatch adapters', () => {
     expect(mapReply(['ig-mention:77', at]).item.item_key).toBe('reply:instagram:ig-mention:77');
   });
 
-  it('keys real-shaped slugless moments by era and the shared title slug', () => {
-    const rows = debut.items.filter((row) => !('slug' in row)).slice(0, 2);
+  it('keeps the stored key of a moment that got its slug on 2026-12-12', () => {
+    const rows = debut.items.filter((row) => row.slug in MOMENT_LEGACY_KEYS).slice(0, 2);
     const keys = rows.map((row) => mapMoment(row, debut.eraSlug, at).item.item_key);
-    expect(keys).toEqual(rows.map((row) => `moment:${debut.eraSlug}:${slugify(row.title)}`));
+    expect(keys).toEqual(rows.map((row) => `moment:${debut.eraSlug}:${MOMENT_LEGACY_KEYS[row.slug][0]}`));
     expect(new Set(keys).size).toBe(2);
+    // The stored key was cut at 60 characters of the headline; neither the slug nor a new headline moves it.
+    const renamed = { slug: 'new-romantics-the-deluxe-track-called-one-of-the-decades-best', title: 'A new headline' };
+    expect(mapMoment(renamed, '1989', at).item.item_key).toBe(
+      'moment:1989:new-romantics-the-deluxe-track-rolling-stone-later-called-on',
+    );
+  });
+
+  it('keys every other moment by era and slug, stamped or not', () => {
+    expect(mapMoment({ slug: 'showgirl-four-million-week', title: 'Any' }, 'the-life-of-a-showgirl', at).item.item_key).toBe(
+      'moment:the-life-of-a-showgirl:showgirl-four-million-week',
+    );
+    expect(mapMoment({ title: 'A brand-new story, not stamped yet' }, 'red', at).item.item_key).toBe(
+      'moment:red:a-brand-new-story-not-stamped-yet',
+    );
   });
 });

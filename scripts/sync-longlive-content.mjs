@@ -38,6 +38,7 @@ import {
 } from './lib/longlive-sync-shared.mjs';
 import { runMain } from './lib/cli.mjs';
 import { baseMomentId, claimMomentId } from './lib/moment-ids.mjs';
+import { loadTree, storyNamesByRow } from './lib/seed-moments.mjs';
 
 // slugify now lives in the dependency-free shared module (so the content-engine
 // can import it without @supabase/supabase-js); re-exported here because
@@ -405,6 +406,7 @@ export function addItem(
     thumbnailUrl,
     photos,
     slug,
+    aliases,
     tags,
     threadIds,
     video,
@@ -464,6 +466,7 @@ export function addItem(
   (byEra[eraId] ??= []).push({
     id,
     slug: typeof slug === 'string' && slug ? slug : undefined,
+    aliases: Array.isArray(aliases) && aliases.length > 0 ? aliases : undefined,
     date,
     dateLabel,
     title,
@@ -685,13 +688,18 @@ async function fetchFromLocalFiles() {
 
   const byEra = {};
   const seenIdsByEra = {};
+  // A story's names (docs/specs/2026-12-12-findable-pages.md §3): its slug, which
+  // a row has here even before the stamper has written it down, and the names it
+  // used to go by, so a link that carries one still opens it.
+  const names = storyNamesByRow(await loadTree());
 
   for (const file of files) {
     const mod = await import(pathToFileURL(path.join(SEED_DIR, file)).href);
     const { eraSlug, items } = mod.default;
 
-    for (const item of items) {
-      addItem(byEra, seenIdsByEra, item.eraSlug ?? eraSlug, seedItemToInput(item));
+    for (const [index, item] of items.entries()) {
+      const { slug, aliases } = names.get(`${file}#${index}`) ?? {};
+      addItem(byEra, seenIdsByEra, item.eraSlug ?? eraSlug, { ...seedItemToInput(item), slug, aliases });
     }
   }
 
@@ -734,6 +742,7 @@ export function buildOutputSource(byEra) {
   lines.push('type VaultRawItem = {');
   lines.push('  id: string;');
   lines.push('  slug?: string;');
+  lines.push('  aliases?: string[];');
   lines.push('  date: string;');
   lines.push('  dateLabel: string;');
   lines.push('  title: string;');
@@ -763,6 +772,7 @@ export function buildOutputSource(byEra) {
       lines.push('    {');
       lines.push(`      id: ${esc(it.id)},`);
       if (it.slug) lines.push(`      slug: ${esc(it.slug)},`);
+      if (it.aliases) lines.push(`      aliases: [${it.aliases.map(esc).join(', ')}],`);
       lines.push(`      date: ${esc(it.date)},`);
       lines.push(`      dateLabel: ${esc(it.dateLabel)},`);
       lines.push(`      title: ${esc(it.title)},`);

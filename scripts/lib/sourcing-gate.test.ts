@@ -344,7 +344,7 @@ describe('momentKey', () => {
     );
   });
 
-  it('falls back to slugify(title) — most moments carry no slug', () => {
+  it('gives a row not stamped yet the slug the rule gives its headline', () => {
     expect(momentKey('lover.mjs', { title: "She's Billboard's first-ever Woman of the Decade" })).toBe(
       'lover.mjs#shes-billboards-first-ever-woman-of-the-decade',
     );

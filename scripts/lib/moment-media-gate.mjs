@@ -6,7 +6,7 @@
 import { createHash } from 'node:crypto';
 import { readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { slugify } from './longlive-sync-shared.mjs';
+import { effectiveSlug } from './story-slug.mjs';
 import { CONFIG } from '../content-engine/config.mjs';
 import { SURFACE_MEDIA_LEGACY } from './surface-media-legacy.mjs';
 
@@ -249,7 +249,7 @@ export function mediaCorpusErrors(loaded, legacy = MEDIA_LEGACY) {
   const exactLegacyGaps = new Set();
   for (const { file, data } of loaded) {
     for (const [index, item] of (data?.items ?? []).entries()) {
-      const key = `${file}#${item.slug ?? slugify(item.title)}`;
+      const key = `${file}#${effectiveSlug(item)}`;
       seen.add(key);
       const verdict = mediaPublicationVerdict(key, item, legacy);
       if (verdict.legacyGap) exactLegacyGaps.add(key);

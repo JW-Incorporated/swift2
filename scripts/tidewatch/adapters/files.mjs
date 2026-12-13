@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import { slugify } from '../../lib/longlive-sync-shared.mjs';
+import { tidewatchMomentKey } from '../../lib/moment-legacy-keys.mjs';
+import { effectiveSlug } from '../../lib/story-slug.mjs';
 import { normalizeUrl, watchCandidate } from '../fingerprint.mjs';
 
 function stableId(value) {
@@ -47,7 +48,9 @@ export function mapReply([id, detectedAt]) {
 }
 
 export function mapMoment(row, eraSlug, changedAt) {
-  const slug = row.slug ?? slugify(row.title);
+  // A moment that got its slug on 2026-12-12 keeps the key its headline gave it:
+  // `watch_item.item_key` rows already hold that one.
+  const slug = tidewatchMomentKey(effectiveSlug(row));
   return watchCandidate({
     itemKey: `moment:${eraSlug}:${slug}`,
     source: 'moment',

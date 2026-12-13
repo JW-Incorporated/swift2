@@ -29,6 +29,7 @@ export default {
       month: 4,
       day: 19,
       category: 'business',
+      slug: 'tortured-poets-breaks-spotifys-single-day-record',
       title: "Tortured Poets breaks Spotify's single-day record",
       snippet:
         "300+ million streams on release day alone, plus 'Fortnight' becoming the most-streamed song Spotify had ever seen in a single day.",
@@ -77,6 +78,7 @@ export default {
       month: 4,
       day: 24,
       category: 'business',
+      slug: 'a-billion-streams-in-one-week',
       title: 'A billion streams in one week',
       snippet:
         'The fastest album ever to hit a billion Spotify streams — all 31 tracks, Anthology included, inside five days.',
@@ -118,6 +120,7 @@ export default {
       month: 4,
       day: 19,
       category: 'music',
+      slug: 'fortnight-opens-the-album-with-post-malone-on-the-hook',
       title: 'Fortnight opens the album, with Post Malone on the hook',
       snippet: "A pulsing '80s-inspired synth ballad that opens the album, with Post Malone on the hook.",
       sourceUrl: 'https://en.wikipedia.org/wiki/Fortnight_(song)',
@@ -178,6 +181,7 @@ export default {
       significance: 'defining', // the surprise-drop format taken to its biggest scale yet (docs/decisions.md, 2026-07-19)
       relatedIds: [
           'moment:vault-tloas-the-black-dog-still-nobody-knows-what-the-songs-about-she-sa','moment:vault-lover-sixteen-hours-notice-the-announcement-that-invented-the-surp'],
+      slug: 'a-2am-surprise-ttpd-was-a-secret-double-album-all-along',
       title: 'A 2am surprise: TTPD was a secret double album all along',
       snippet:
         'Two hours after the album dropped, a second post: "The Tortured Poets Department is a secret DOUBLE album." The Anthology added 15 more songs, 31 total.',
@@ -307,6 +311,7 @@ export default {
       month: 4,
       day: 19,
       category: 'music',
+      slug: 'clara-bow-and-the-industry-habit-of-replacing-women-with-women',
       title: 'Clara Bow, and the industry habit of replacing women with women',
       snippet: '"You look like Clara Bow in this light... Stevie Nicks in \'75" — then, in the last verse, the label pitches the same line about her.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Clara_Bow_(song)',
@@ -367,6 +372,7 @@ export default {
       month: 4,
       day: 19,
       category: 'music',
+      slug: 'the-bolter-and-the-1930s-socialite-fans-think-inspired-it',
       title: 'The Bolter, and the 1930s socialite fans think inspired it',
       snippet: 'A woman who leaves relationships the moment they turn — fans trace the title to a real 1900s aristocrat divorced five times over.',
       sourceUrl: 'https://www.bustle.com/entertainment/taylor-swift-the-bolter-theory-lady-idina-sackville',
@@ -431,6 +437,7 @@ export default {
       month: 5,
       day: 9,
       category: 'tour',
+      slug: 'ttpd-joins-the-eras-tour-as-female-rage-the-musical',
       title: "TTPD joins the Eras Tour as 'Female Rage The Musical'",
       snippet:
         "New songs from the album folded into the setlist in Paris — Taylor's own nickname for the segment, from her Instagram caption.",
@@ -500,6 +507,7 @@ export default {
       month: 5,
       day: 9,
       category: 'tour',
+      slug: 'the-european-leg-opens-in-paris-with-two-live-debuts',
       title: 'The European leg opens in Paris, with two live debuts',
       snippet:
         'Her first show back after TTPD dropped — she gave "Paris" and "loml" their live debuts at Paris La Défense Arena.',
@@ -539,6 +547,7 @@ export default {
       month: 5,
       day: 9,
       category: 'fashion',
+      slug: 'a-new-crystal-bodysuit-and-a-dress-covered-in-lyrics',
       title: 'A new crystal bodysuit, and a dress covered in lyrics',
       snippet: 'A brand-new crystal bodysuit for the opening numbers, then a gown printed with her own lyrics for the new album\'s songs.',
       sourceUrl: 'https://www.billboard.com/photos/taylor-swift-eras-tour-paris-show-1235680098/',
@@ -602,6 +611,7 @@ export default {
       month: 8,
       day: 20,
       category: 'tour',
+      slug: 'eight-nights-at-wembley-more-than-any-solo-artist-ever',
       title: 'Eight nights at Wembley — more than any solo artist ever',
       snippet:
         'Three nights in June, five more in August: the first solo artist to play Wembley Stadium eight times on a single tour, beating Michael Jackson\'s record.',
@@ -660,6 +670,7 @@ export default {
         'moment:vault-ttpd-box-seats-at-arthur-ashe-for-the-us-open-mens-final',
         'moment:vault-ttpd-date-night-at-yankee-stadium-for-alcs-game-1',
       ],
+      slug: 'back-at-arrowhead-for-a-monday-night-win-over-new-orleans',
       title: 'Back at Arrowhead for a Monday night win over New Orleans',
       snippet: 'A rare in-season appearance between international tour legs, cheering on a Chiefs win over the Saints.',
       sourceUrl: 'https://www.today.com/popculture/music/chiefs-schedule-2024-taylor-swift-rcna152582',
@@ -1332,6 +1343,7 @@ export default {
       month: 11,
       day: 10,
       category: 'sighting',
+      slug: 'two-more-chiefs-games-in-three-weeks-denver-then-las-vegas',
       title: 'Two more Chiefs games in three weeks: Denver, then Las Vegas',
       snippet: 'Home for the Broncos game on Nov. 10, then back again to watch Kansas City beat the Raiders on Nov. 29.',
       sourceUrl: 'https://www.today.com/popculture/music/chiefs-schedule-2024-taylor-swift-rcna152582',
@@ -1392,6 +1404,7 @@ export default {
         // the film already lists this moment, so close the loop back to it.
         'moment:vault-tloas-the-final-show-the-full-vancouver-closer-streaming-at-last',
       ],
+      slug: 'the-eras-tour-takes-its-final-bow-in-vancouver',
       title: 'The Eras Tour takes its final bow in Vancouver',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -1558,6 +1571,7 @@ export default {
       month: 12,
       day: 9,
       category: 'business',
+      slug: 'the-first-tour-ever-to-gross-2-billion',
       title: 'The first tour ever to gross $2 billion',
       snippet: 'A final tally of $2,077,618,725 across 10.17 million tickets — roughly double the previous all-time tour record.',
       sourceUrl: 'https://www.forbes.com/sites/maryroeloffs/2024/12/09/taylor-swifts-eras-tour-grossed-2-billion-double-any-other-tour-in-history-report-says/',
@@ -1615,6 +1629,7 @@ export default {
       month: 11,
       day: 8,
       category: 'business',
+      slug: 'a-record-7th-album-of-the-year-nomination-for-ttpd',
       title: 'A record 7th Album of the Year nomination, for TTPD',
       snippet: 'The most Album of the Year nominations ever for a female artist, announced for the 2025 Grammys.',
       sourceUrl: 'https://www.eonline.com/news/1409681/taylor-swifts-historic-2025-grammy-nominations-prove-shes-anything-but-a-tortured-poet',
@@ -1668,6 +1683,7 @@ export default {
         'moment:vault-ttpd-a-confetti-kiss-after-the-chiefs-punch-their-super-bowl-tick',
         'moment:vault-ttpd-back-in-the-family-suite-for-a-chiefs-texans-divisional-play',
       ],
+      slug: 'booed-at-the-superdome-cheering-for-a-three-peat-that-fell-short',
       title: 'Booed at the Superdome, cheering for a three-peat that fell short',
       snippet: 'Back at her second straight Super Bowl to support Travis — this time drawing boos from a pro-Eagles crowd as Kansas City lost, 40–22.',
       sourceUrl: 'https://www.cbsnews.com/philadelphia/news/taylor-swift-philadelphia-eagles-fans-boo-super-bowl/',
@@ -1716,6 +1732,7 @@ export default {
       day: 9,
       category: 'fashion',
       relatedIds: ['moment:vault-ttpd-super-bowl-lix-with-the-haim-sisters-and-ice-spice'],
+      slug: 'super-bowl-lix-an-oversized-white-blazer-in-chiefs-colors',
       title: 'Super Bowl LIX: an oversized white blazer, in Chiefs colors',
       snippet: 'A Saint Laurent double-breasted blazer, crystal denim shorts, and white Paris Texas boots — red-and-white, coordinated for game day.',
       sourceUrl: 'https://www.marieclaire.com/fashion/taylor-swift-2025-super-bowl-outfit/',
@@ -1820,6 +1837,7 @@ export default {
       month: 3,
       day: 17,
       category: 'relationship',
+      slug: 'the-wembley-cameo-wins-them-an-award-favorite-surprise-guest',
       title: 'The Wembley cameo wins them an award: Favorite Surprise Guest',
       snippet:
         "At the iHeartRadio Music Awards, the fan-voted Favorite Surprise Guest prize went to Travis's top-hatted Eras Tour walk-on — a trophy with both their names on it, on a night she took nine.",
@@ -1884,6 +1902,7 @@ export default {
       month: 4,
       day: 19,
       category: 'fashion',
+      slug: 'ttpds-grunge-tea-stained-aesthetic-the-album-photography',
       title: "TTPD's grunge, tea-stained aesthetic: the album photography",
       snippet:
         'A sharp turn from Midnights\' glitz — greige, "color-leached" tones, off-the-shoulder slip tops from The Row and Saint Laurent, in bedroom-set portraits shot by Beth Garrabrant.',
@@ -1950,6 +1969,7 @@ export default {
       month: 4,
       day: 19,
       category: 'fashion',
+      slug: 'fortnight-video-costuming-an-elena-velez-gothic-gown',
       title: "'Fortnight' video costuming: an Elena Velez gothic gown",
       snippet:
         'The black Victorian-gothic ensemble from the music video — gown by Elena Velez, top by UNTTLD — later went on display on the V&A\'s Taylor Swift | Songbook Trail.',
@@ -2015,6 +2035,7 @@ export default {
       month: 9,
       day: 11,
       category: 'fashion',
+      slug: '2024-vmas-red-carpet-a-tartan-dior-corset-and-cape',
       title: '2024 VMAs red carpet: a tartan Dior corset and cape',
       snippet:
         'A custom Christian Dior look from the Resort 2025 collection — plaid bustier, open cape-like skirt, thigh-high Stuart Weitzman boots, and lace-up gloves. Fans called it "reputation"-coded.',
@@ -2074,6 +2095,7 @@ export default {
       day: 2,
       category: 'fashion',
       relatedIds: ['moment:vault-ttpd-a-plaid-vivienne-westwood-corset-for-monday-night-football'],
+      slug: '2025-grammys-red-carpet-sequined-vivienne-westwood-in-chiefs-red',
       title: "2025 Grammys red carpet: sequined Vivienne Westwood, in Chiefs red",
       snippet:
         'A one-shoulder sequined red minidress with a Lorraine Schwartz thigh chain spelling "T" — for Travis — plus Casadei heels.',
@@ -2157,6 +2179,7 @@ export default {
       month: 4,
       day: 19,
       category: 'fashion',
+      slug: 'a-sculptural-white-toni-maticevski-gown-opens-the-fortnight-video',
       title: 'A sculptural white Toni Matičevski gown opens the "Fortnight" video',
       snippet:
         'The video\'s opening scene puts her in Australian designer Toni Matičevski\'s "Candescence" gown from his Spring/Summer 2024 collection — crisp pearl-white cotton gathered at the hip into a high-low, sculptural silhouette.',
@@ -2217,6 +2240,7 @@ export default {
       month: 8,
       day: 20,
       category: 'fashion',
+      slug: 'popflex-and-wiskii-athleisure-for-i-can-do-it-with-a-broken-heart',
       title: 'Popflex and WISKII athleisure for "I Can Do It With a Broken Heart"',
       snippet:
         'Rehearsal-style outfits built from independent activewear labels: a plum Popflex Active skort, a lavender Popflex tulle skirt with a matching corset bra, and a scalloped tennis skirt from Kansas-based WISKII Active, paired with custom Christian Louboutin ankle boots.',
@@ -2296,6 +2320,7 @@ export default {
       day: 18,
       category: 'sighting',
       threadIds: ['the-proposal'],
+      slug: 'back-in-the-family-suite-for-a-chiefs-texans-divisional-playoff-win',
       title: 'Back in the family suite for a Chiefs-Texans divisional playoff win',
       snippet:
         'Sat between her parents Scott and Andrea for the Jan. 18 divisional-round game at Arrowhead, with Caitlin Clark — personally invited by Travis — a row back and Ed Kelce also in the suite.',
@@ -2353,6 +2378,7 @@ export default {
         'moment:vault-ttpd-back-in-the-family-suite-for-a-chiefs-texans-divisional-play',
         'moment:vault-midnights-a-kiss-to-celebrate-the-afc-championship',
       ],
+      slug: 'a-confetti-kiss-after-the-chiefs-punch-their-super-bowl-ticket',
       title: 'A confetti kiss after the Chiefs punch their Super Bowl ticket',
       snippet:
         'Watched the Jan. 26 AFC Championship win over Buffalo from a VIP suite, then shared a kiss with Travis in the falling confetti with his mom Donna Kelce right there for it.',
@@ -2391,6 +2417,7 @@ export default {
       // Month-level on purpose: reputable outlets disagree on the exact day
       // (E! June 12; ABC a Friday that week), so no single day is asserted.
       category: 'sighting',
+      slug: 'a-surprise-afternoon-at-joe-dimaggio-childrens-hospital',
       title: 'A surprise afternoon at Joe DiMaggio Children\'s Hospital',
       snippet:
         'An unannounced visit to Joe DiMaggio Children\'s Hospital in Hollywood, Florida — signed books, hugs and selfies room to room — where one patient she met, teen cancer survivor Valentina Olivares, kept their photo as her phone wallpaper.',
@@ -2456,6 +2483,7 @@ export default {
       month: 6,
       day: 24,
       category: 'relationship',
+      slug: 'she-sings-at-his-camp-a-surprise-shake-it-off-at-tight-end-university',
       title: "She sings at his camp: a surprise 'Shake It Off' at Tight End University",
       snippet:
         "Kane Brown asked the Brooklyn Bowl crowd if he could bring out 'a really, really, really special guest' — and her first performance since the Eras Tour ended happened at Travis's own tight-end summit.",
@@ -2544,6 +2572,7 @@ export default {
       day: 28,
       category: 'sighting',
       threadIds: ['the-proposal'],
+      slug: 'a-pink-mini-dress-for-a-saturday-night-dinner-date',
       title: 'A pink mini dress for a Saturday-night dinner date',
       snippet:
         'Stepped out for a swanky Saturday-night dinner in New York City in a pink mini dress with gold buttons and beige heels, Travis alongside her in a plain white top and trousers.',
@@ -2653,6 +2682,7 @@ export default {
       month: 9,
       day: 14,
       category: 'sighting',
+      slug: 'unseen-at-the-eagles-rematch-then-photographed-at-mahomes-birthday',
       title: "Unseen at the Eagles rematch, then photographed at Mahomes' birthday",
       snippet:
         'No one caught her walking into Arrowhead for the Sept. 14 Eagles rematch, but a source confirmed she was there — her first game since the Aug. 26 engagement announcement — before surfacing that night at Patrick Mahomes\' 30th.',
@@ -2794,6 +2824,7 @@ export default {
       month: 4,
       day: 19,
       category: 'music',
+      slug: 'down-bad-and-the-alien-abduction-metaphor-for-being-love-bombed',
       title: 'Down Bad, and the alien-abduction metaphor for being love-bombed',
       snippet:
         'Her own explanation, from Amazon Music\'s track-by-track commentary: "someone rocks your world and dazzles you and then just kind of abandons you" — like an alien abduction the narrator never wanted to end.',
@@ -2843,6 +2874,7 @@ export default {
         'moment:vault-tloas-eldest-daughter-the-first-track-five-that-ends-somewhere-saf',
         'moment:vault-ttpd-a-breakup-album-disguised-as-a-double-lp',
       ],
+      slug: 'so-long-london-keeps-her-track-five-tradition-alive',
       title: "So Long, London keeps her 'track five' tradition alive",
       snippet:
         'Track five — and the album\'s goodbye to the six-year Joe Alwyn relationship, written as the antithesis of Lover\'s giddy "London Boy." It upholds the vulnerable-track-five tradition even as it closes the love that "London Boy" opened.',
@@ -2910,6 +2942,7 @@ export default {
         'moment:vault-ttpd-a-breakup-album-disguised-as-a-double-lp',
         'moment:vault-ttpd-so-long-london-keeps-her-track-five-tradition-alive',
       ],
+      slug: 'loml-flips-its-own-acronym-love-of-my-life-becomes-the-loss-of-my-life',
       title: "loml flips its own acronym: 'love of my life' becomes 'the loss of my life'",
       snippet:
         'A piano ballad written and produced with Aaron Dessner that spends four minutes setting up "love of my life" before the final lines invert it: "You\'re the loss of my life." "What we thought was for all time, was momentary."',
@@ -3064,6 +3097,7 @@ export default {
       month: 4,
       day: 19,
       category: 'music',
+      slug: 'i-can-fix-him-no-really-i-can-a-saloon-twang-song-about-a-savior-complex',
       title: 'I Can Fix Him (No Really I Can): a saloon-twang song about the savior complex',
       snippet:
         'Written and produced with Jack Antonoff, built on tremolo guitars and Old West imagery — a confident chorus that cracks by the final line into: "Whoa, maybe I can\'t."',
@@ -3125,6 +3159,7 @@ export default {
       month: 5,
       day: 4,
       category: 'music',
+      slug: 'the-smallest-man-who-ever-lived-and-its-distorted-bridge',
       title: 'The Smallest Man Who Ever Lived: the distorted bridge that closed out a historic chart sweep',
       snippet:
         'A hushed piano ballad in 7/4 time that detonates into a distorted-vocal rock bridge — and the song that filled the No. 14 slot when TTPD became the first album ever to hold the entire top 14 of the Hot 100 at once.',
@@ -3192,6 +3227,7 @@ export default {
       // Cross-link (Stage 3, 2026-08-10): the same Grammy-nominations beat,
       // four albums earlier.
       relatedIds: ['moment:vault-folklore-six-grammy-nominations-for-the-quarantine-album'],
+      slug: 'fortnights-grammy-double-nominated-for-both-record-and-song-of-the-year',
       title: "Fortnight's Grammy double: nominated for both Record and Song of the Year",
       snippet:
         'Alongside TTPD\'s Album of the Year nod, "Fortnight" picked up matching Record and Song of the Year nominations and a Best Music Video nod, while "us." with Gracie Abrams landed Best Pop Duo/Group Performance — six 2025 Grammy nominations in all.',
@@ -5630,6 +5666,7 @@ export default {
       month: 2,
       day: 2,
       category: 'business',
+      slug: '2025-grammys-night-six-nominations-zero-wins',
       title: 'Grammys night: six nominations, zero wins — and the moment everyone kept anyway',
       snippet:
         'TTPD goes 0-for-6 at the 2025 Grammys. The image that survives the night isn\'t a loss — it\'s Taylor presenting Best Country Album to a stunned Beyoncé for Cowboy Carter, one Album of the Year titan handing the genre trophy to the other.',
@@ -6487,6 +6524,7 @@ export default {
       month: 6,
       day: 21,
       category: 'relationship',
+      slug: 'instagram-official-a-backstage-selfie-at-wembley',
       title: 'Instagram official — a backstage selfie at Wembley',
       snippet:
         'Taylor and Kelce posed for a selfie backstage at her first London Eras Tour show, with Prince William, Prince George and Princess Charlotte visiting — the first photo of Kelce Swift shared on her own Instagram.',
@@ -6528,6 +6566,7 @@ export default {
       month: 6,
       day: 23,
       category: 'sighting',
+      slug: 'a-surprise-eras-tour-stage-debut-in-a-tuxedo-and-top-hat',
       title: 'A surprise Eras Tour stage debut, in a tuxedo and top hat',
       snippet:
         'Kelce joined Taylor onstage during "I Can Do It With a Broken Heart" at her third and final London show, carrying her across the stage before the two partied at Chiltern Firehouse until 4 a.m.',
@@ -6578,6 +6617,7 @@ export default {
       month: 7,
       day: 6,
       category: 'sighting',
+      slug: 'travis-bikes-around-amsterdam-before-the-show',
       title: 'Travis bikes around Amsterdam before the show',
       snippet:
         'Ahead of catching Taylor\'s Eras Tour stop in Amsterdam, Kelce was photographed riding a bike through the city on Saturday, July 6, 2024.',
@@ -6600,6 +6640,7 @@ export default {
       month: 8,
       day: 24,
       category: 'relationship',
+      slug: 'rhode-island-reunion-for-blake-livelys-birthday-weekend',
       title: 'Rhode Island reunion for Blake Lively\'s birthday weekend',
       snippet:
         'Fresh off the end of the Eras Tour\'s European leg, Taylor and Kelce were spotted together at her Rhode Island house on Aug. 24 — their first sighting together since mid-July — joined by Blake Lively, Ryan Reynolds, the Mahomeses and the Kelces.',
@@ -6625,6 +6666,7 @@ export default {
       month: 8,
       day: 20,
       category: 'sighting',
+      slug: 'an-eighth-record-breaking-wembley-show-closes-the-european-leg',
       title: 'An eighth, record-breaking Wembley show closes the European leg',
       snippet:
         'Taylor wrapped the European leg of the Eras Tour with her eighth Wembley Stadium performance, breaking a venue attendance record, bringing out Florence Welch and Jack Antonoff and debuting "So Long, London" live for the first time.',
@@ -6648,6 +6690,7 @@ export default {
       month: 9,
       day: 6,
       category: 'relationship',
+      slug: 'a-pizza-date-night-in-brooklyn-after-the-chiefs-opener',
       title: 'A pizza date night in Brooklyn after the Chiefs opener',
       snippet:
         'One day after cheering Kelce on at the Chiefs\' Sept. 5 season-opening win, the couple was spotted on a dinner date at Lucali pizzeria in Brooklyn.',
@@ -6673,6 +6716,7 @@ export default {
       month: 10,
       day: 12,
       category: 'relationship',
+      slug: 'a-second-straight-nyc-date-night-hand-in-hand',
       title: 'A second straight NYC date night, hand in hand',
       snippet:
         'Taylor and Kelce were photographed holding hands arriving at Torrisi restaurant in Manhattan, their second consecutive date night after dining with Blake Lively and Ryan Reynolds the night before.',
@@ -6699,6 +6743,7 @@ export default {
       day: 7,
       category: 'sighting',
       relatedIds: ['moment:vault-ttpd-2025-grammys-red-carpet-sequined-vivienne-westwood-in-chiefs'],
+      slug: 'a-plaid-vivienne-westwood-corset-for-monday-night-football',
       title: 'A plaid Vivienne Westwood corset for Monday Night Football',
       snippet:
         'Taylor arrived at Arrowhead Stadium in a plaid Vivienne Westwood corset and mini skirt as the Chiefs beat the Saints 26-13, sitting with her father Scott and reuniting with Chiefs WAGs afterward.',
@@ -6724,6 +6769,7 @@ export default {
       day: 31,
       category: 'relationship',
       relatedIds: ['moment:vault-red-a-new-years-eve-kiss-with-harry-styles-in-times-square', 'moment:vault-1989-the-out-of-the-woods-video-closes-the-era-on-new-years-eve'],
+      slug: 'a-new-years-eve-kiss-in-kansas-city',
       title: 'A New Year\'s Eve kiss in Kansas City',
       snippet:
         'Taylor and Kelce rang in 2025 with a private, low-key celebration and a midnight kiss in Kansas City; a source called the night "romantic."',
@@ -6749,6 +6795,7 @@ export default {
       month: 12,
       day: 21,
       category: 'sighting',
+      slug: 'a-red-faux-fur-coat-back-at-arrowhead',
       title: 'A red faux-fur coat back at Arrowhead',
       snippet:
         'Two weeks after the Eras Tour ended in Vancouver, Taylor returned to Arrowhead in a red faux fur Charlotte Simone coat and vintage Chanel bucket hat with her parents to watch the Chiefs beat the Texans 27-19.',
@@ -6774,6 +6821,7 @@ export default {
       day: 26,
       category: 'relationship',
       relatedIds: ['moment:vault-midnights-a-kiss-to-celebrate-the-afc-championship'],
+      slug: 'a-field-kiss-after-the-afc-championship-win',
       title: 'A field kiss after the AFC Championship win',
       snippet:
         'After the Chiefs beat the Bills 32-29 to reach Super Bowl LIX, Taylor came onto the field to kiss and embrace Kelce; the couple reportedly told each other "I love you so much."',
@@ -6798,6 +6846,7 @@ export default {
       month: 1,
       day: 18,
       category: 'sighting',
+      slug: 'back-at-arrowhead-for-the-divisional-round-in-a-chanel-tweed-coat',
       title: 'Back at Arrowhead for the divisional round in a Chanel tweed coat',
       snippet:
         'Taylor attended her first Chiefs game since December, arriving in a Chanel tweed coat with her parents and brother to watch Kansas City beat Houston 23-14 in the AFC Divisional Round.',
@@ -6824,6 +6873,7 @@ export default {
       day: 9,
       category: 'sighting',
       relatedIds: ['moment:vault-ttpd-super-bowl-lix-an-oversized-white-blazer-in-chiefs-colors'],
+      slug: 'super-bowl-lix-with-the-haim-sisters-and-ice-spice',
       title: 'Super Bowl LIX with the Haim sisters and Ice Spice',
       snippet:
         'Taylor arrived at Caesars Superdome with the Haim sisters and Ice Spice to watch the Chiefs face the Eagles in Super Bowl LIX, drawing a mixed jumbotron crowd reaction; the Chiefs lost 40-22.',
@@ -6848,6 +6898,7 @@ export default {
       month: 5,
       day: 11,
       category: 'relationship',
+      slug: 'a-rare-public-reunion-in-philadelphia',
       title: 'A rare public reunion in Philadelphia',
       snippet:
         'After nearly two months out of the spotlight together, Taylor and Kelce were spotted dining at Talula\'s Garden in Philadelphia on Mother\'s Day, marking their first public outing since March.',
@@ -6873,6 +6924,7 @@ export default {
       day: 31,
       category: 'fashion',
       relatedIds: ['moment:vault-fearless-bowling-with-selena-gomez-in-studio-city', 'moment:vault-tloas-selena-gomez-on-marriage-advice-for-taylor-i-think-shes-prob', 'moment:vault-midnights-a-sparkling-green-gucci-gown-at-the-golden-globes'],
+      slug: 'a-sequined-gucci-set-for-a-masters-buyback-dinner-with-selena-gomez',
       title: 'A sequined Gucci set for a masters-buyback dinner with Selena Gomez',
       snippet:
         'Celebrating her masters buyback announcement, Taylor stepped out at NYC\'s Monkey Bar wearing a Gucci sequined silk-and-wool set, De Beers diamond earrings, and a diamond tennis bracelet.',
@@ -6899,6 +6951,7 @@ export default {
       month: 6,
       day: 12,
       category: 'fashion',
+      slug: 'a-crystal-embellished-area-tracksuit-at-the-stanley-cup-final',
       title: 'A crystal-embellished Area tracksuit at the Stanley Cup Final',
       snippet:
         'Taylor and Kelce coordinated outfits for Game 4 of the 2025 Stanley Cup Final in Sunrise, Florida, Taylor wearing a beige crystal-trim Area tracksuit, Prada booties and a Chanel bag.',
@@ -6933,6 +6986,7 @@ export default {
       month: 7,
       day: 4,
       category: 'relationship',
+      slug: 'a-quiet-fourth-of-july-at-montanas-yellowstone-club',
       title: 'A quiet Fourth of July at Montana\'s Yellowstone Club',
       // Cross-link (crosslink-opportunity, 2026-09-17): the recurring Fourth of
       // July tradition across eras.
@@ -6982,6 +7036,7 @@ export default {
       month: 8,
       day: 28,
       category: 'sighting',
+      slug: 'first-public-outing-since-the-engagement-at-a-college-football-game',
       title: 'First public outing since the engagement, at a college football game',
       snippet:
         'Two days after announcing their engagement, Taylor and Travis Kelce appeared together publicly for the first time as an engaged couple — at Cincinnati\'s Thursday-night college-football opener against Nebraska at Arrowhead Stadium, her engagement ring visible in public for the first time.',

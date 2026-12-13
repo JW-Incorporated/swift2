@@ -9,6 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // header above), so this loader can validate against the real enum without
 // pulling in @supabase/supabase-js transitively.
 import { RUMOR_STATUSES } from '../../lib/content-vocab.mjs';
+import { corpusMomentKey } from '../../lib/moment-legacy-keys.mjs';
+import { effectiveSlug } from '../../lib/story-slug.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const ROOT = join(here, '..', '..', '..');
@@ -91,7 +93,9 @@ export async function loadCorpus() {
     items.push({
       type: 'moment',
       file, era,
-      key: it.slug ?? `${era}|${it.year}|${it.month}|${it.title}`,
+      // The slug, except for a moment that had none before 2026-12-12: issue
+      // fingerprints, photo markers and the review ledger hold its old key.
+      key: corpusMomentKey(effectiveSlug(it)),
       title: it.title ?? '(untitled)',
       category: it.category,
       // Photo captions and credits are READER-FACING PROSE and must be screened

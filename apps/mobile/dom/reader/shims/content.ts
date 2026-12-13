@@ -18,7 +18,11 @@ export function getContentItem(id: string): ContentItem | undefined {
 }
 
 export function getContentItemByIdOrSlug(value: string): ContentItem | undefined {
-  return getContentItem(value) ?? CONTENT.find((c) => c.slug === value);
+  return (
+    getContentItem(value) ??
+    CONTENT.find((c) => c.slug === value) ??
+    CONTENT.find((c) => c.aliases?.includes(value))
+  );
 }
 
 export function milestonesForEra(eraId: EraId): Milestone[] {

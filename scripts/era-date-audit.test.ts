@@ -58,8 +58,8 @@ const DELIBERATE_ERA_CONTENT_EXCEPTIONS = [
   // milestones and a campaign record whose own dates sit outside the
   // canonical Red date range, the same "filed by era, not by strict date
   // range" pattern the Showgirl campaign exceptions above document.
-  "'We Are Never Ever Getting Back Together' becomes her first-ever Hot 100 No. 1",
-  'State of Grace opens Red with her first arena-rock swing',
+  'we-are-never-ever-getting-back-together-becomes-her-first-hot-100-no-1',
+  'state-of-grace-opens-red-with-her-first-arena-rock-swing',
   'red-announced-google-hangout',
   'red-begin-again',
   'red-begin-again-single',

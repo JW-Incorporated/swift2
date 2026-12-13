@@ -22,6 +22,7 @@ export default {
       month: 10,
       day: 21,
       category: 'music',
+      slug: 'iheartradios-six-night-midnights-takeover',
       title: "iHeartRadio's six-night Midnights takeover",
       snippet:
         'Six nights at midnight, Oct 21–26 — the whole album on iHeartRadio stations nationwide, with Taylor sharing some of the stories behind the songs herself.',
@@ -66,6 +67,7 @@ export default {
       month: 10,
       day: 21,
       category: 'business',
+      slug: 'midnights-breaks-spotify-in-a-single-day',
       title: 'Midnights breaks Spotify in a single day',
       snippet:
         "184.6 million album streams in 24 hours, while Taylor's full catalog hit 228 million streams — at the time Spotify's biggest day ever for both, album and artist, records she'd break herself with The Tortured Poets Department in 2024.",
@@ -118,6 +120,7 @@ export default {
       // Cross-link (candidate #1021): the album that later broke this personal
       // best — Showgirl's record-shattering 4.002-million debut week.
       relatedIds: ['moment:vault-tloas-4-002-million-in-a-week-the-biggest-album-debut-ever-measure'],
+      slug: 'midnights-debuts-at-no-1-on-the-billboard-200',
       title: 'Midnights debuts at No. 1 on the Billboard 200',
       snippet:
         "1.578 million equivalent units in week one — Taylor's 11th No. 1 album, tying Barbra Streisand for the most by a woman.",
@@ -170,6 +173,7 @@ export default {
       category: 'music',
       // Cross-link (candidate #1356, 2026-07-25): the single's chart run — same song.
       relatedIds: ['moment:vault-midnights-anti-hero-dominates'],
+      slug: 'the-anti-hero-video-and-the-scale-scene-that-got-cut',
       title: "The 'Anti-Hero' video, and the scale scene that got cut",
       snippet:
         "Three versions of herself confronting body image and insecurity — including a scale reading 'fat' that got edited out after online criticism.",
@@ -212,6 +216,7 @@ export default {
       month: 12,
       day: 9,
       category: 'business',
+      slug: 'the-next-project-is-a-movie-searchlight-signs-her-to-direct',
       title: 'The next project is a movie: Searchlight signs her to direct',
       snippet:
         "Seven weeks after Midnights, the follow-up announcement isn't music at all — Searchlight Pictures reveals Taylor will write and direct her first feature film, from an original script she's already written.",
@@ -244,6 +249,7 @@ export default {
       month: 7,
       day: 16,
       category: 'business',
+      slug: 'speak-now-taylors-version-has-2023s-biggest-album-week-to-that-point',
       title: "Speak Now (Taylor's Version) has 2023's biggest album week to that point",
       // Cross-link (candidate #1451): the "I Can See You" video — this release's
       // marquee vault track — premiered live in Kansas City the same night the
@@ -311,6 +317,7 @@ export default {
         // this sales week followed.
         'moment:vault-midnights-1989-taylors-version-announced-in-head-to-toe-blue-at-sofi-s',
       ],
+      slug: '1989-taylors-version-resets-the-vinyl-record',
       title: "1989 (Taylor's Version) resets the vinyl record",
       snippet:
         '1.653 million units in week one, 693,000 on vinyl alone — a new all-time vinyl sales record, and her 13th No. 1 album.',
@@ -361,6 +368,7 @@ export default {
       month: 10,
       day: 27,
       category: 'music',
+      slug: 'a-vault-track-that-almost-made-the-original-1989',
       title: 'A vault track that almost made the original 1989',
       snippet: 'A vault track that almost made the original 1989 — cut, then resurrected nearly a decade later.',
       sourceUrl: 'https://uproxx.com/pop/why-now-that-we-dont-talk-not-on-1989-original/',
@@ -403,6 +411,7 @@ export default {
       year: 2023,
       month: 12,
       category: 'release',
+      slug: 'the-eras-tour-film-becomes-the-highest-grossing-concert-film-ever',
       title: 'The Eras Tour film becomes the highest-grossing concert film ever',
       snippet:
         "$261.6 million worldwide, pushed past Michael Jackson's This Is It after opening in China — a record that had stood for 14 years.",
@@ -454,6 +463,7 @@ export default {
         'moment:vault-ttpd-the-eras-tour-takes-its-final-bow-in-vancouver',
         'moment:vault-ttpd-the-first-tour-ever-to-gross-2-billion',
       ],
+      slug: 'the-eras-tour-kicks-off-in-glendale',
       title: 'The Eras Tour kicks off in Glendale',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -571,6 +581,7 @@ export default {
       month: 3,
       day: 17,
       category: 'tour',
+      slug: 'glendale-becomes-taylor-city-for-the-weekend',
       title: 'Glendale becomes Taylor City for the weekend',
       snippet:
         'The mayor made it official: Glendale, Arizona was Taylor City for March 17 and 18 — Eras Tour opening weekend.',
@@ -617,6 +628,7 @@ export default {
       month: 3,
       day: 17,
       category: 'fashion',
+      slug: 'roberto-cavalli-and-louboutin-for-the-1989-set',
       title: 'Roberto Cavalli and Louboutin for the 1989 set',
       snippet:
         'A Roberto Cavalli two-piece and Christian Louboutin boots for the 1989 set — one look in a night of nonstop costume changes.',
@@ -666,6 +678,7 @@ export default {
       month: 10,
       day: 21,
       category: 'release',
+      slug: 'midnights-3am-edition-surprises-fans-with-7-more-songs',
       title: 'Midnights (3am Edition) surprises fans with 7 more songs',
       snippet:
         "Dropped three hours after the standard album — \"other songs we wrote on our journey to find that magic 13,\" in Taylor's words.",
@@ -720,6 +733,7 @@ export default {
       // rename changed the id's slug half from "time-names-her-2023..." to
       // "shes-times-2023-person-of-the-year"; the 5 real relatedIds
       // elsewhere that pointed at the old id were updated in the same pass.
+      slug: 'shes-times-2023-person-of-the-year',
       title: "She's Time's 2023 Person of the Year",
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -856,6 +870,7 @@ export default {
       significance: 'defining', // the end of a 6-year relationship and the direct precursor to the Kelce era (docs/decisions.md, 2026-07-19)
       relatedIds: [
           'moment:vault-midnights-youre-losing-me-finally-hits-streaming','moment:vault-midnights-the-game-the-world-decided-made-it-official'],
+      slug: 'taylor-and-joe-alwyn-confirm-their-breakup-after-six-years',
       title: 'Taylor and Joe Alwyn confirm their breakup after six years',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -917,6 +932,7 @@ export default {
       month: 5,
       category: 'relationship',
       relatedIds: ['moment:vault-midnights-leaving-electric-lady-studios-with-matty-healy-and-a-star-st', 'moment:vault-midnights-a-quiet-split-from-matty-healy-after-a-brief-romance'],
+      slug: 'a-brief-rumored-month-with-matty-healy',
       title: 'A brief, rumored month with Matty Healy',
       snippet: 'Reconnecting through mutual friend Jack Antonoff weeks after the Alwyn breakup — studio nights, a Nashville Eras Tour stop, then over by early June.',
       sourceUrl: 'https://www.etonline.com/taylor-swift-and-matty-healys-relationship-timeline-a-look-back-at-their-short-lived-romance-223746',
@@ -954,6 +970,7 @@ export default {
       // Cross-link (candidate #1282, 2026-07-25): the WSJ. cover story where Travis
       // first publicly retold this failed-bracelet meet-cute.
       relatedIds: ['moment:vault-midnights-travis-confirms-it-on-the-record'],
+      slug: 'the-friendship-bracelet-travis-couldnt-deliver',
       title: "The friendship bracelet Travis couldn't deliver",
       // the-proposal thread opt-in + pull-quote (stage 3, 2026-07-19 — the
       // derived End Game thread starts here; quote from the New Heights episode).
@@ -1008,6 +1025,7 @@ export default {
         'moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden',
         'moment:vault-midnights-taylor-and-joe-alwyn-confirm-their-breakup-after-six-years',
       ],
+      slug: 'the-game-the-world-decided-made-it-official',
       title: 'The game the world decided made it official',
       snippet:
         "She'd been dating Travis for weeks by the time cameras found her at Arrowhead — but this was the night the relationship became public record.",
@@ -1142,6 +1160,7 @@ export default {
       month: 9,
       day: 12,
       category: 'business',
+      slug: 'a-record-tying-9-vma-wins-in-one-night',
       title: 'A record-tying 9 VMA wins in one night',
       snippet:
         "Nine Moonmen, tying a record untouched since Peter Gabriel's 1987 sweep — including all four top categories in one night.",
@@ -1183,6 +1202,7 @@ export default {
       month: 10,
       day: 23,
       category: 'business',
+      slug: 'cruel-summer-hits-no-1-four-years-after-it-came-out',
       title: "Cruel Summer hits No. 1 — four years after it came out",
       snippet:
         'An unpromoted 2019 album track, revived by the Eras Tour setlist and a viral moment, was announced Oct. 23 as her 10th Hot 100 No. 1 — on the Billboard chart dated Oct. 28.',
@@ -1225,6 +1245,7 @@ export default {
       month: 10,
       day: 1,
       category: 'sighting',
+      slug: 'a-box-full-of-a-listers-at-metlife-stadium',
       title: 'A box full of A-listers at MetLife Stadium',
       snippet:
         'Blake Lively, Ryan Reynolds, and Hugh Jackman joined her to watch Kansas City beat the Jets — the broadcast drew the biggest Sunday audience since the last Super Bowl.',
@@ -1258,6 +1279,7 @@ export default {
       month: 10,
       day: 11,
       category: 'fashion',
+      slug: 'a-blue-floral-gown-and-a-surprise-beyonce-reunion',
       title: 'A blue floral gown, and a surprise Beyoncé reunion',
       snippet:
         "A full-length blue gown with floral decals for the Eras Tour film premiere at The Grove — where Beyoncé stopped by to pose with her on the carpet.",
@@ -1312,6 +1334,7 @@ export default {
       month: 11,
       day: 20,
       category: 'relationship',
+      slug: 'travis-makes-it-official-on-the-record',
       title: 'Travis makes it official, on the record',
       snippet:
         '"I\'ve never dated anyone with that kind of aura about them" — his first on-record confirmation of the relationship, in WSJ. Magazine.',
@@ -1342,6 +1365,7 @@ export default {
       month: 12,
       day: 10,
       category: 'fashion',
+      slug: 'high-low-styling-for-the-bills-game-khaite-vintage-and-mejuri',
       title: 'High-low styling for the Bills game: Khaite, vintage, and Mejuri',
       snippet: 'A Khaite mini skirt and a vintage-’90s Chiefs jumper, styled with Mejuri jewelry and Larroudé boots.',
       sourceUrl: 'https://www.marieclaire.com/fashion/taylor-swift-chiefs-game-outfits-ranked/',
@@ -1368,6 +1392,7 @@ export default {
       month: 12,
       day: 25,
       category: 'sighting',
+      slug: 'a-santa-costumed-entrance-for-a-christmas-day-upset',
       title: 'A Santa-costumed entrance for a Christmas Day upset',
       snippet:
         'She arrived at Arrowhead on Christmas alongside a companion dressed as Santa; the Raiders upset the Chiefs 20–14 in the most-watched Christmas Day game since 1989.',
@@ -1404,6 +1429,7 @@ export default {
       category: 'fashion',
       // Reciprocal cross-link to the same-day POTY award item (ledger #888, Q4).
       relatedIds: ['moment:vault-midnights-shes-times-2023-person-of-the-year'],
+      slug: 'times-person-of-the-year-cover-shoot-in-three-looks',
       title: "TIME's Person of the Year cover shoot, in three looks",
       snippet: 'A black bodysuit with her cat Benjamin Button on one cover, a crystal-embellished Area mini dress in reputation-coded gray on another.',
       sourceUrl: 'https://petapixel.com/2023/12/06/photographers-reveal-story-behind-taylor-swifts-time-person-of-the-year-covers/',
@@ -1437,6 +1463,7 @@ export default {
       month: 1,
       day: 13,
       category: 'sighting',
+      slug: 'a-frigid-wild-card-game-bundled-in-a-no-87-puffer',
       title: 'A frigid Wild Card game, bundled in a No. 87 puffer',
       snippet:
         'Below-zero temperatures for the Chiefs\' playoff opener against Miami — she watched from a box with Donna Kelce, wrapped in a red puffer jacket bearing Travis\'s name and number.',
@@ -1471,6 +1498,7 @@ export default {
         'moment:vault-ttpd-a-confetti-kiss-after-the-chiefs-punch-their-super-bowl-tick',
         'moment:vault-ttpd-a-field-kiss-after-the-afc-championship-win',
       ],
+      slug: 'a-kiss-to-celebrate-the-afc-championship',
       title: 'A kiss to celebrate the AFC Championship',
       snippet: 'She kissed Travis on the field as Kansas City beat Baltimore to reach a second straight Super Bowl.',
       sourceUrl: 'https://www.billboard.com/music/music-news/taylor-swift-curls-chiefs-ravens-afc-championship-game-1235591057/',
@@ -1502,6 +1530,7 @@ export default {
       month: 2,
       day: 4,
       category: 'fashion',
+      slug: 'custom-schiaparelli-with-a-midnights-clock-hidden-in-the-choker',
       title: 'Custom Schiaparelli, with a Midnights clock hidden in the choker',
       snippet: 'A strapless white Schiaparelli gown with a thigh-high slit — and a choker shaped like a clock face set to midnight.',
       sourceUrl: 'https://wwd.com/pop-culture/celebrity-news/taylor-swift-schiaparelli-dress-2024-grammys-1236164497/',
@@ -1577,6 +1606,7 @@ export default {
         'moment:vault-1989-1989-wins-album-of-the-year-making-her-the-first-woman-to-wi',
         'moment:vault-evermore-folklore-makes-her-the-first-woman-to-win-album-of-the-year-',
       ],
+      slug: 'a-record-fourth-album-of-the-year-grammy-for-midnights',
       title: 'A record fourth Album of the Year Grammy, for Midnights',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -1666,6 +1696,7 @@ export default {
         'moment:vault-ttpd-your-english-teacher-and-your-gym-teacher-are-getting-marrie',
         'moment:vault-tloas-the-wedding-gown-a-custom-dior-haute-couture-styled-by-josep',
       ],
+      slug: 'super-bowl-lviii-a-sheer-corset-area-jeans-and-his-number-in-rubies',
       title: 'Super Bowl LVIII: a sheer corset, Area jeans, and his number in rubies',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -1788,6 +1819,7 @@ export default {
       month: 2,
       day: 11,
       category: 'sighting',
+      slug: 'tokyo-to-las-vegas-making-the-super-bowl-after-four-eras-shows',
       title: 'Tokyo to Las Vegas: making the Super Bowl after four Eras shows',
       snippet:
         'She flew in from her Tokyo Eras Tour date to reach Super Bowl LVIII in time, arriving with Blake Lively and Ice Spice among her guests.',
@@ -1817,6 +1849,7 @@ export default {
       month: 3,
       day: 2,
       category: 'tour',
+      slug: 'six-singapore-shows-and-a-regional-exclusivity-deal-that-made-headlines',
       title: 'Six Singapore shows, and a regional exclusivity deal that made headlines',
       snippet:
         "Singapore's government offered financial incentives to keep the Eras Tour's only Southeast Asia stop there — a deal its neighbors publicly complained about.",
@@ -1859,6 +1892,7 @@ export default {
       month: 3,
       day: 17,
       category: 'fashion',
+      slug: 'a-pink-toned-versace-bodysuit-opens-the-lover-set',
       title: 'A pink-toned Versace bodysuit opens the Lover set',
       snippet:
         "Taylor's pink-toned Lover era on opening night was a Versace bodysuit paired with knee-high Christian Louboutin boots.",
@@ -1912,6 +1946,7 @@ export default {
         'moment:vault-midnights-the-original-reputation-catsuit-cut-outs-and-all',
         'moment:vault-midnights-a-midnight-blue-star-scattered-roberto-cavalli-look-at-the-2',
       ],
+      slug: 'roberto-cavalli-gold-fringe-for-the-fearless-set',
       title: 'Roberto Cavalli gold fringe for the Fearless set',
       snippet:
         'A sparkling gold fringe mini-dress by Roberto Cavalli, paired again with knee-high Christian Louboutin boots, for the Fearless segment of Eras Tour night one.',
@@ -1957,6 +1992,7 @@ export default {
       month: 3,
       day: 17,
       category: 'fashion',
+      slug: 'a-mustard-etro-gown-and-cape-for-evermore',
       title: 'A mustard Etro gown and cape for evermore',
       snippet:
         'A mustard orange Etro dress with delicate embroidery, worn with a matching cape and Christian Louboutin boots for the evermore segment.',
@@ -2005,6 +2041,7 @@ export default {
       // Cross-link (crosslink-opportunity, 2026-08-24): the house's
       // star-scattered Grammys look six weeks before this tour costume debuted.
       relatedIds: ['moment:vault-midnights-a-midnight-blue-star-scattered-roberto-cavalli-look-at-the-2'],
+      slug: 'the-original-reputation-catsuit-cut-outs-and-all',
       title: 'The original reputation catsuit, cut-outs and all',
       snippet:
         'A Roberto Cavalli catsuit with a leg and arm cut-out, plus matching Roberto Cavalli boots, for the reputation segment — the version she wore for the tour\'s first year-plus of shows.',
@@ -2052,6 +2089,7 @@ export default {
       month: 3,
       day: 17,
       category: 'fashion',
+      slug: 'the-ashish-22-outfit-recreated-for-red',
       title: 'The Ashish "22" outfit, recreated for Red',
       snippet:
         'The Red segment recreated her iconic look from the "22" music video, made by Ashish, for the Eras Tour\'s opening night.',
@@ -2099,6 +2137,7 @@ export default {
       month: 3,
       day: 17,
       category: 'fashion',
+      slug: 'a-nicole-felicia-princess-gown-for-speak-now',
       title: 'A Nicole + Felicia princess gown for Speak Now',
       snippet: 'A voluminous Nicole + Felicia princess gown for the Speak Now segment of Eras Tour night one.',
       sourceUrl: 'https://www.billboard.com/photos/taylor-swift-the-eras-tour-night-one-outfits-1235289639/',
@@ -2143,6 +2182,7 @@ export default {
       month: 3,
       day: 17,
       category: 'fashion',
+      slug: 'a-flowing-purple-alberta-ferretti-dress-for-folklore',
       title: 'A flowing purple Alberta Ferretti dress for folklore',
       snippet: "A flowing purple Alberta Ferretti dress captured the woodsy feel of folklore on Eras Tour opening night.",
       sourceUrl: 'https://www.billboard.com/photos/taylor-swift-the-eras-tour-night-one-outfits-1235289639/',
@@ -2188,6 +2228,7 @@ export default {
       month: 3,
       day: 17,
       category: 'fashion',
+      slug: 'a-magenta-jessica-jones-gown-for-the-surprise-song-set',
       title: 'A magenta Jessica Jones gown for the surprise-song set',
       snippet: 'For the acoustic surprise-song portion of the night, Taylor stunned in a magenta Jessica Jones dress.',
       sourceUrl: 'https://www.billboard.com/photos/taylor-swift-the-eras-tour-night-one-outfits-1235289639/',
@@ -2233,6 +2274,7 @@ export default {
       month: 3,
       day: 17,
       category: 'fashion',
+      slug: 'oscar-de-la-renta-closes-the-night-for-midnights',
       title: 'Oscar de la Renta closes the night for Midnights',
       snippet:
         'An Oscar de la Renta faux fur coat and crystal T-shirt gave way to a shining navy blue Oscar de la Renta bodysuit and Christian Louboutin boots to close the Midnights set.',
@@ -2284,6 +2326,7 @@ export default {
       day: 7,
       category: 'fashion',
       relatedIds: ['moment:vault-ttpd-a-sequined-gucci-set-for-a-masters-buyback-dinner-with-selen'],
+      slug: 'a-sparkling-green-gucci-gown-at-the-golden-globes',
       title: 'A sparkling green Gucci gown at the Golden Globes',
       snippet:
         'A custom sparkling green Gucci gown by Sabato de Sarno, paired with green Christian Louboutin pumps and De Beers diamonds — plus a snake-like ring stack fans read as a reputation nod.',
@@ -2334,6 +2377,7 @@ export default {
       month: 2,
       day: 5,
       category: 'fashion',
+      slug: 'a-midnight-blue-star-scattered-roberto-cavalli-look-at-the-2023-grammys',
       title: 'A midnight-blue, star-scattered Roberto Cavalli look at the 2023 Grammys',
       snippet:
         'A long-sleeve, mock-neck Roberto Cavalli crop top and matching skirt by designer Fausto Puglisi, covered edge to edge in silver and blue sequins and beads meant to read as a night sky — a direct nod to the Midnights album she was there representing.',
@@ -2487,6 +2531,7 @@ export default {
       month: 10,
       day: 25,
       category: 'fashion',
+      slug: 'dita-von-teese-burlesque-scene-and-pat-mcgrath-makeup-for-bejeweled',
       title: 'A Dita Von Teese-styled burlesque scene and Pat McGrath\'s 30-look makeup for "Bejeweled"',
       snippet:
         'Burlesque legend Dita Von Teese coached Taylor through the martini-glass dance number and worked with stylist Joseph Cassell and costumer Catherine D\'Lish on the crystal-covered costumes; makeup artist Pat McGrath built roughly 30 distinct looks for the video, including a jeweled cat-eye and a red ombré lip.',
@@ -2536,6 +2581,7 @@ export default {
       month: 9,
       day: 12,
       category: 'fashion',
+      slug: 'a-black-versace-gown-with-gold-buttons-at-the-2023-vmas',
       title: 'A black Versace gown with gold buttons at the 2023 VMAs',
       snippet:
         'A black Versace dress with an asymmetrical line of the house\'s signature gold buttons, a thigh-high slit, and Jimmy Choo stiletto pumps — styled by Joseph Cassell, the same stylist behind her Eras Tour looks.',
@@ -2570,6 +2616,7 @@ export default {
       year: 2023,
       month: 12,
       category: 'fashion',
+      slug: 'the-signature-eras-tour-red-lip-decoded',
       title: 'The signature Eras Tour red lip, decoded: MAC Ruby True and a rain-proofing routine',
       snippet:
         'Backstage footage from "The End of an Era" finally revealed the exact product: MAC\'s Locked Kiss 24HR Lipstick in "Ruby True," applied by longtime makeup artist Lorrie Turk over a Smashbox lip liner to keep it from feathering under stage lights and rain.',
@@ -2621,6 +2668,7 @@ export default {
       category: 'fashion',
       // Cross-link (Stage 3, 2026-08-10): the "Free People" designer cluster.
       relatedIds: ['moment:vault-folklore-a-free-people-velvet-shirt-dress-for-the-long-pond-studio-se', 'moment:vault-midnights-a-zodiac-easter-egg-for-joe-alwyn-in-the-lavender-haze-video'],
+      slug: 'a-70s-lace-slip-dress-and-free-people-fur-coat-for-lavender-haze',
       title: 'A 70s lace slip dress and Free People fur coat for "Lavender Haze"',
       snippet:
         'A white lace-trimmed slip mini dress under a light-violet Free People "Renata" faux fur coat, styled with shag-inspired bangs, glittery eyeshadow, and glossy pink lips for the self-directed 70s-themed video.',
@@ -2658,6 +2706,7 @@ export default {
       month: 5,
       day: 26,
       category: 'fashion',
+      slug: 'a-coach-gingham-minidress-for-the-karma-surprise-video',
       title: 'A Coach gingham minidress for the "Karma" surprise video',
       snippet:
         'A black-and-white gingham Coach minidress with a Peter Pan collar and a cherry motif running down the bodice like a tie, worn "skipping down a yellow brick road" in the surprise "Karma" video, premiered live at the Eras Tour\'s New Jersey stop.',
@@ -2720,6 +2769,7 @@ export default {
       relatedIds: [
         'moment:vault-midnights-sitting-with-donna-kelce-as-the-relationship-goes-public',
       ],
+      slug: 'a-thursday-night-broncos-game-one-day-after-the-eras-film-premiere',
       title: 'A Thursday-night Broncos game, one day after the Eras film premiere',
       snippet:
         "Straight off the Eras Tour film's LA premiere, she landed in Kansas City, arrived in a Chiefs zip-up about 45 minutes before kickoff, and was driven by golf cart to a private box to watch with Donna Kelce again.",
@@ -2752,6 +2802,7 @@ export default {
       month: 10,
       day: 14,
       category: 'sighting',
+      slug: 'a-wordless-snl-cameo-then-dinner-at-nobu',
       title: 'A wordless SNL cameo, then dinner at Nobu',
       snippet:
         'She popped onscreen for four words — "Once again, Ice Spice" — during the season 49 premiere, then that night was seen cuddling through an intimate sushi dinner with Travis at Nobu, the first time the two had shown that much public affection.',
@@ -2783,6 +2834,7 @@ export default {
       month: 10,
       day: 22,
       category: 'sighting',
+      slug: 'a-friendship-bracelet-with-his-number-for-the-chargers-game',
       title: "A friendship bracelet with his number, for the Chargers game",
       snippet:
         "For her fourth Chiefs game of the season, a friendship bracelet reading '87' surrounded by hearts — plus a celebratory handshake with Brittany Mahomes every time Kansas City scored.",
@@ -2811,6 +2863,7 @@ export default {
       month: 11,
       day: 11,
       category: 'sighting',
+      slug: 'travis-flies-to-buenos-aires-for-the-second-eras-tour-show-there',
       title: 'Travis flies to Buenos Aires for the second Eras Tour show there',
       snippet:
         "He arrived a day late — after missing the first Argentina show for a Kansas City gala — and watched from the VIP tent beside her dad Scott. She altered a lyric mid-show to reference him, then ran into his arms to kiss him once it wrapped.",
@@ -2847,6 +2900,7 @@ export default {
       month: 11,
       day: 4,
       category: 'sighting',
+      slug: 'a-girls-only-night-out-on-bond-street',
       title: 'A girls-only night out on Bond Street',
       snippet:
         'Leaving a Japanese restaurant on Bond Street, she locked arms with Selena Gomez and held Brittany Mahomes\'s hand, with Sophie Turner, Gigi Hadid, and Cara Delevingne close behind — a rare all-friends outing between Chiefs games and Eras Tour dates.',
@@ -2881,6 +2935,7 @@ export default {
       // Cross-link (Stage 3, 2026-08-10): the "Blake Lively" recurring-friend
       // cluster.
       relatedIds: ['moment:vault-evermore-blake-lively-directs-i-bet-you-think-about-me-wedding-cake-c'],
+      slug: 'a-crescent-moon-dress-for-her-34th-birthday-with-blake-lively',
       title: 'A crescent-moon dress for her 34th birthday, with Blake Lively',
       snippet:
         'A black Clio Peppiatt cocktail dress covered in silver crescent moons and stars, a furry coat, and Blake Lively\'s hand to hold walking into The Box nightclub — Travis stayed behind in Kansas City for mandatory Chiefs practice.',
@@ -2908,6 +2963,7 @@ export default {
       month: 12,
       day: 31,
       category: 'sighting',
+      slug: 'ringing-in-2024-with-the-mahomeses',
       title: 'Ringing in 2024 with the Mahomeses',
       snippet:
         "A double-date New Year's Eve in Kansas City — a kiss with Travis at midnight, and a photo with Patrick and Brittany Mahomes that raced past a million views, hours after watching the Chiefs beat Cincinnati 25–17.",
@@ -2940,6 +2996,7 @@ export default {
       month: 1,
       day: 21,
       category: 'sighting',
+      slug: 'a-frigid-divisional-round-in-buffalo-seated-with-jason-kelce',
       title: 'A frigid divisional round in Buffalo, seated with Jason Kelce',
       snippet:
         "Braving frigid temperatures at Highmark Stadium, she watched the Chiefs beat the Bills 27–24 from a suite alongside Travis's brother Jason — while some Bills fans in the crowd held up a sign reading they'd come \"for Taylor.\"",
@@ -2976,6 +3033,7 @@ export default {
       year: 2022,
       month: 10,
       category: 'music',
+      slug: 'william-bowery-writes-one-more-midnights-love-song',
       title: 'William Bowery writes one more Midnights love song',
       snippet:
         "Joe Alwyn's songwriting pseudonym — borrowed from a great-grandfather who composed film scores and the New York neighborhood where he first lived — turns up again, on a quiet song built from real domestic memories.",
@@ -3031,6 +3089,7 @@ export default {
       year: 2022,
       month: 10,
       category: 'music',
+      slug: 'a-sounwave-beat-finished-in-a-day-becomes-karma',
       title: 'A Sounwave beat, finished in a day, becomes "Karma"',
       snippet:
         'A track producer Sounwave built with Keanu Beats and passed to Jack Antonoff was, in Sounwave\'s words, "too perfect not to send" to Taylor — she recorded her vocals and finished the song the next day.',
@@ -3088,6 +3147,7 @@ export default {
       month: 11,
       day: 29,
       category: 'music',
+      slug: 'lana-del-rey-reveals-how-much-of-snow-on-the-beach-is-actually-her',
       title: 'Lana Del Rey reveals how much of "Snow on the Beach" is actually her',
       snippet:
         'She matched Taylor\'s vocals so closely on the original mix that "you would never even know I was completely all over that first song" — and didn\'t realize she was the track\'s only featured artist until after it came out.',
@@ -3143,6 +3203,7 @@ export default {
       month: 12,
       day: 6,
       category: 'music',
+      slug: 'the-phantom-thread-ending-that-inspired-mastermind',
       title: 'The Phantom Thread ending that inspired "Mastermind"',
       snippet:
         'A rewatch of Paul Thomas Anderson\'s Phantom Thread gave her the idea for a closing track that owns up to orchestrating her own love story — reclaiming a word she says has been "thrown at me like a dagger."',
@@ -3202,6 +3263,7 @@ export default {
         'moment:vault-tloas-all-12-tracks-debut-as-the-hot-100s-entire-top-12',
         'moment:vault-midnights-anti-hero-dominates',
       ],
+      slug: 'every-spot-in-the-hot-100-top-10-all-at-once',
       title: 'Every spot in the Hot 100 top 10, all at once',
       // Era-timeline milestone (issue #616, 2026-07-29): moved here from the
       // now-deleted duplicate stub `midnights-chart-record`, which told the
@@ -3296,6 +3358,7 @@ export default {
       month: 6,
       day: 10,
       category: 'business',
+      slug: 'midnights-knocks-morgan-wallen-off-the-top-of-the-chart',
       title: 'Midnights knocks Morgan Wallen off the top of the chart',
       snippet:
         "New deluxe editions — Til Dawn, Late Night, and a Karma remix with Ice Spice — sent Midnights back to No. 1 in June 2023, ending Morgan Wallen's 12-week reign, the longest run for a country album in over 30 years.",
@@ -5700,6 +5763,7 @@ export default {
       month: 10,
       day: 28,
       category: 'business',
+      slug: 'cruel-summer-takes-four-years-to-become-a-no-1',
       title: 'Cruel Summer takes four years to become a No. 1',
       snippet:
         "Debuted at No. 29 in 2019, fell to No. 71 the next week — until the Eras Tour revived it in 2023 and finally pushed it to No. 1.",
@@ -5812,6 +5876,7 @@ export default {
       month: 2,
       day: 4,
       category: 'release',
+      slug: 'ttpd-announced-live-at-the-grammys-before-her-record-fourth-aoty-win',
       title: 'TTPD announced live at the Grammys before her record fourth AOTY win',
       snippet:
         'She revealed the April 19 release date mid-speech while accepting Best Pop Vocal Album, then ended the night as the first artist to win Album of the Year four times.',
@@ -5877,6 +5942,7 @@ export default {
       month: 2,
       day: 4,
       category: 'fashion',
+      slug: 'a-draped-schiaparelli-gown-the-same-night-ttpd-was-announced',
       title: 'A draped Schiaparelli gown the same night TTPD was announced',
       snippet:
         'A custom off-white Schiaparelli Haute Couture gown by Daniel Roseberry — draped silk crepe with corset-style lacing at the back and a thigh-high slit — worn on the 2024 Grammys red carpet hours before revealing the new album.',
@@ -5938,6 +6004,7 @@ export default {
       month: 11,
       day: 25,
       category: 'relationship',
+      slug: 'joe-alwyn-gives-a-rare-glimpse-into-life-with-taylors-cat-benjamin',
       title: 'Joe Alwyn gives a rare glimpse into life with Taylor\'s cat Benjamin',
       snippet:
         'An Instagram Story showing his ankle with Taylor Swift\'s cat Benjamin snuggled against it — one of the couple\'s rare public glimpses into their private home life during the Midnights era.',
@@ -5958,6 +6025,7 @@ export default {
       month: 12,
       day: 10,
       category: 'sighting',
+      slug: 'an-unrecognized-night-at-preservation-hall-in-new-orleans',
       title: 'An unrecognized night at Preservation Hall in New Orleans',
       snippet:
         'No disguise, no hat — she sat in on a jazz set at the century-old French Quarter hall with Joe Alwyn, who was in town filming Yorgos Lanthimos\'s "And," and went largely unrecognized by the small crowd.',
@@ -5978,6 +6046,7 @@ export default {
       day: 27,
       category: 'relationship',
       relatedIds: ['moment:vault-midnights-a-70s-lace-slip-dress-and-free-people-fur-coat-for-lavender-'],
+      slug: 'a-zodiac-easter-egg-for-joe-alwyn-in-the-lavender-haze-video',
       title: 'A zodiac Easter egg for Joe Alwyn in the \'Lavender Haze\' video',
       snippet:
         'When Taylor released the self-directed "Lavender Haze" music video on Jan. 27, 2023, fans spotted a vinyl record cover featuring the Sagittarius and Pisces constellations — her and Alwyn\'s zodiac signs — read as a coded nod to their relationship.',
@@ -6007,6 +6076,7 @@ export default {
       month: 2,
       day: 5,
       category: 'relationship',
+      slug: 'a-borrowed-joe-alwyn-jacket-at-the-grammys-afterparty',
       title: 'A borrowed Joe Alwyn jacket at the Grammys afterparty',
       snippet:
         'After winning Best Music Video at the Grammys on Feb. 5, 2023, Taylor was photographed at her afterparty in a Celine leather bomber jacket previously worn by Alwyn at the 2022 Toronto International Film Festival.',
@@ -6027,6 +6097,7 @@ export default {
       month: 4,
       day: 11,
       category: 'sighting',
+      slug: 'first-outing-since-the-joe-alwyn-split-dinner-with-the-antonoffs',
       title: 'First outing since the Joe Alwyn split, dinner with the Antonoffs',
       snippet:
         'Days after news broke of her breakup with Joe Alwyn, Taylor was spotted having dinner with Jack Antonoff and fiancée Margaret Qualley at Via Carota in New York, wearing a black top and bejeweled high-waisted jeans.',
@@ -6048,6 +6119,7 @@ export default {
       day: 16,
       category: 'sighting',
       relatedIds: ['moment:vault-midnights-a-brief-rumored-month-with-matty-healy', 'moment:vault-midnights-a-quiet-split-from-matty-healy-after-a-brief-romance'],
+      slug: 'leaving-electric-lady-studios-with-matty-healy-and-a-star-studded-crew',
       title: 'Leaving Electric Lady Studios with Matty Healy and a star-studded crew',
       snippet:
         'Taylor and Matty Healy were seen leaving Electric Lady Studios in New York with a group including Kendrick Lamar, Jack Antonoff, Margaret Qualley, Jerrod Carmichael and Florence Welch, Taylor in an NYU sweatshirt and black skirt.',
@@ -6068,6 +6140,7 @@ export default {
       day: 5,
       category: 'relationship',
       relatedIds: ['moment:vault-midnights-a-brief-rumored-month-with-matty-healy', 'moment:vault-midnights-leaving-electric-lady-studios-with-matty-healy-and-a-star-st'],
+      slug: 'a-quiet-split-from-matty-healy-after-a-brief-romance',
       title: 'A quiet split from Matty Healy after a brief romance',
       snippet:
         'People confirmed Taylor and Matty Healy had broken up in early June 2023, ending weeks of dating speculation that began in May — a source said "she had fun with him" but the relationship was short-lived.',
@@ -6088,6 +6161,7 @@ export default {
       month: 8,
       day: 2,
       category: 'relationship',
+      slug: 'travis-kelce-laughs-off-dating-rumors-on-nfl-network',
       title: 'Travis Kelce laughs off dating rumors on NFL Network',
       snippet:
         'In an Aug. 2, 2023 "Inside Training Camp Live" interview, Travis Kelce burst out laughing when asked about Taylor Swift, saying "I said what I said, and I meant what I said when I said it," fueling speculation after his viral July bracelet story.',
@@ -6111,6 +6185,7 @@ export default {
       relatedIds: [
         'moment:vault-midnights-a-thursday-night-broncos-game-one-day-after-the-eras-film-pr',
       ],
+      slug: 'sitting-with-donna-kelce-as-the-relationship-goes-public',
       title: 'Sitting with Donna Kelce as the relationship goes public',
       snippet:
         'Taylor was seen at Arrowhead Stadium on Sept. 24, 2023, sitting with Donna Kelce as the Chiefs beat the Bears 41-10; after the game she left with Travis Kelce, riding off together — the sighting that made the relationship public.',
@@ -6130,6 +6205,7 @@ export default {
       month: 3,
       day: 9,
       category: 'relationship',
+      slug: 'a-golf-cart-date-night-in-singapore-mid-eras-tour',
       title: 'A golf-cart date night in Singapore mid-Eras Tour',
       snippet:
         'After her fifth Singapore show, Taylor and Kelce were spotted on a date night March 8-9, 2024 — riding a golf cart at a mall, hugging and holding hands, then dining with her band and backup singers before her two-month tour hiatus.',
@@ -6162,6 +6238,7 @@ export default {
       month: 4,
       day: 13,
       category: 'relationship',
+      slug: 'a-coachella-debut-as-a-couple',
       title: 'A Coachella debut as a couple',
       snippet:
         'On April 13, 2024, Taylor and Kelce were spotted dancing, kissing and holding hands backstage at Coachella watching Bleachers and Ice Spice — their first Coachella appearance together as a couple.',

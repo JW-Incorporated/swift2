@@ -27,6 +27,7 @@ export default {
         'moment:vault-red-red-sells-1-2-million-copies-the-biggest-week-in-a-decade',
         'moment:vault-1989-1989-becomes-her-third-million-copy-opening-week',
       ],
+      slug: 'speak-now-sells-over-a-million-copies-in-a-single-week',
       title: 'Speak Now sells over a million copies in a single week',
       snippet:
         "1,047,000 copies in week one — the first album since Lil Wayne's Tha Carter III to cross a million in its opening week.",
@@ -71,6 +72,7 @@ export default {
       month: 10,
       day: 25,
       category: 'music',
+      slug: 'dear-johns-slow-burn-reckoning',
       title: "Dear John's slow-burn reckoning",
       snippet: 'A slow-burning ballad about a 19-year-old narrator naming the damage after the fact.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Dear_John_(Taylor_Swift_song)',
@@ -103,6 +105,7 @@ export default {
       month: 10,
       day: 25,
       category: 'music',
+      slug: 'mean-written-straight-at-her-critics',
       title: 'Mean, written straight at her critics',
       snippet: "Not a relationship song — this one's aimed straight at her critics.",
       sourceUrl: 'https://en.wikipedia.org/wiki/Mean_(song)',
@@ -133,6 +136,7 @@ export default {
       month: 10,
       day: 25,
       category: 'music',
+      slug: 'innocent-a-song-written-to-kanye-west-not-about-him',
       title: 'Innocent, a song written to Kanye West, not about him',
       snippet:
         'A year after the 2009 VMA interruption, she wrote him a song about forgiveness instead of anger.',
@@ -162,6 +166,7 @@ export default {
       month: 10,
       day: 25,
       category: 'music',
+      slug: 'long-live-a-love-song-to-her-band',
       title: "Long Live, a love song to her band",
       snippet: '"The first love song that I\'ve written to my team" — a thank-you to the band and crew who built her career brick by brick.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Long_Live_(Taylor_Swift_song)',
@@ -200,6 +205,7 @@ export default {
       // Entertainer of the Year win, a real milestone with no other
       // dedicated timeline card.
       category: 'business',
+      slug: 'a-dove-grey-j-mendel-gown-for-her-second-entertainer-of-the-year-win',
       title: 'A dove-grey J. Mendel gown for her second Entertainer of the Year win',
       snippet:
         'A dove-grey J. Mendel gown with a billowing train, held up the whole walk to the stage for her second CMA Entertainer of the Year award.',
@@ -241,6 +247,7 @@ export default {
       day: 9,
       category: 'tour',
       significance: 'notable', // a real 110-show, 19-territory run at the height of her only solo-written album, but not on the site's defining tier (docs/decisions.md, 2026-07-19)
+      slug: 'the-speak-now-world-tour-opens-in-singapore',
       title: 'The Speak Now World Tour opens in Singapore',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -328,6 +335,7 @@ export default {
       month: 2,
       day: 12,
       category: 'business',
+      slug: 'mean-wins-two-grammys-the-same-night',
       title: 'Mean wins two Grammys the same night',
       snippet:
         "Best Country Song and Best Country Solo Performance at the 54th Grammys — performed live, banjo in hand.",
@@ -370,6 +378,7 @@ export default {
       month: 11,
       day: 21,
       category: 'fashion',
+      slug: 'blunt-bangs-debut-at-the-2010-american-music-awards',
       title: 'Blunt bangs debut at the 2010 American Music Awards',
       snippet:
         'She chopped her hair into blunt, eyelash-skimming bangs at the AMAs — a look that would become a recurring signature over the next decade.',
@@ -422,6 +431,7 @@ export default {
       // sweep (her second Artist of the Year), a real milestone with no
       // other dedicated timeline card.
       category: 'business',
+      slug: 'a-gold-reem-acra-gown-and-side-ponytail-at-the-american-music-awards',
       title: 'A gold Reem Acra gown and side ponytail at the American Music Awards',
       snippet:
         'A sparkly gold strapless Reem Acra beaded gown paired with a side ponytail at the 2011 AMAs, where she was up for Artist of the Year.',
@@ -476,6 +486,7 @@ export default {
       month: 10,
       day: 25,
       category: 'fashion',
+      slug: 'a-purple-ombre-reem-acra-gown-on-the-speak-now-album-cover',
       title: 'A purple ombre Reem Acra gown on the Speak Now album cover',
       snippet:
         'The album cover itself is a fashion moment: a strapless purple ombre chiffon gown by Reem Acra, fading from deep violet to pale lilac.',
@@ -507,6 +518,7 @@ export default {
       year: 2010,
       month: 11,
       category: 'fashion',
+      slug: 'glamour-puts-her-on-its-november-2010-cover',
       title: 'Glamour puts her on its November 2010 cover',
       snippet:
         "A Glamour magazine cover timed to Speak Now's release, part of the press run that brought her post-breakout look to a wider readership.",
@@ -540,6 +552,7 @@ export default {
       month: 8,
       day: 7,
       category: 'fashion',
+      slug: 'a-marilyn-monroe-inspired-white-halter-dress-at-the-teen-choice-awards',
       title: 'A Marilyn Monroe-inspired white halter dress at the Teen Choice Awards',
       snippet:
         "A white halterneck dress by Rafael Cennamo, styled with a Ranjana Khan belt, Neil Lane jewelry, and Fendi shoes for a deliberately Marilyn Monroe-inspired look.",
@@ -605,6 +618,7 @@ export default {
       month: 1,
       day: 24,
       category: 'fashion',
+      slug: 'her-first-vogue-cover-shot-by-mario-testino',
       title: 'Her first Vogue cover, shot by Mario Testino',
       snippet:
         'Bohemian styling by fashion editor Tonne Goodman, in pieces from Rodarte, Jil Sander, and Rag & Bone, for the February 2012 issue titled "The Single Life" — her debut Vogue cover.',
@@ -656,6 +670,7 @@ export default {
       month: 10,
       day: 27,
       category: 'sighting',
+      slug: 'a-surprise-jetblue-concert-for-travelers-at-jfk',
       title: 'A surprise JetBlue concert for travelers at JFK',
       snippet:
         "Two days after Speak Now hit shelves, she played a surprise set for travelers in JetBlue's Terminal 5 lounge — no tickets sold, just whoever happened to be flying that day.",
@@ -694,6 +709,7 @@ export default {
       month: 11,
       day: 25,
       category: 'sighting',
+      slug: 'a-thanksgiving-morning-coffee-run-with-jake-gyllenhaal',
       title: 'A Thanksgiving-morning coffee run with Jake Gyllenhaal',
       snippet:
         "She and rumored boyfriend Jake Gyllenhaal stopped into Gorilla Coffee in Brooklyn's Park Slope on Thanksgiving morning, asking an employee to help pick out beans before ordering lattes.",
@@ -734,6 +750,7 @@ export default {
       month: 4,
       day: 4,
       category: 'sighting',
+      slug: 'anthropologie-run-the-morning-after-her-first-acm-entertainer-win',
       title: 'An Anthropologie run the morning after her first ACM Entertainer of the Year win',
       snippet:
         'Chatting on her cell phone while browsing racks at an Anthropologie in Beverly Hills — less than a day after her first Entertainer of the Year win at the ACMs.',
@@ -766,6 +783,7 @@ export default {
       month: 3,
       day: 30,
       category: 'sighting',
+      slug: 'dinner-with-mom-andrea-and-dianna-agron-just-out-of-frame-at-il-pastaio',
       title: 'Dinner with mom Andrea (and Dianna Agron, just out of frame) at Il Pastaio',
       snippet:
         'Stopping to say hi to a fan on her way out of Il Pastaio in Beverly Hills after dinner with her mom — and, unpictured that night, new friend Dianna Agron.',
@@ -807,6 +825,7 @@ export default {
       year: 2012,
       month: 8,
       category: 'sighting',
+      slug: 'wading-through-the-surf-with-conor-kennedy-on-cape-cod',
       title: 'Wading through the surf with Conor Kennedy on Cape Cod',
       snippet:
         'Hand in hand in the shallows off Cape Cod in a red polka-dot bikini — the most photographed stretch of her brief summer romance with Conor Kennedy.',
@@ -836,6 +855,7 @@ export default {
       category: 'sighting',
       // Cross-link (Stage 3, 2026-08-10): the "Conor Kennedy" cluster.
       relatedIds: ['moment:vault-speak-now-wading-through-the-surf-with-conor-kennedy-on-cape-cod'],
+      slug: 'a-quiet-visit-to-mary-kennedys-gravesite',
       title: "A quiet visit to Mary Kennedy's gravesite",
       snippet:
         "On August 19, 2012, Taylor joined Conor Kennedy at his mother Mary Richardson Kennedy's gravesite — one of the last photographed moments of their summer romance.",
@@ -870,6 +890,7 @@ export default {
       month: 10,
       day: 25,
       category: 'music',
+      slug: 'enchanted-was-almost-the-albums-title',
       title: "Enchanted was almost the album's title, and hid a coded name in the liner notes",
       snippet:
         "She wrote 'Enchanted' about a man she'd just met in New York, borrowed his own word \"wonderstruck\" for the chorus, and hid \"A-D-A-M\" in the liner notes.",
@@ -909,6 +930,7 @@ export default {
       month: 10,
       day: 25,
       category: 'music',
+      slug: 'the-story-of-us-written-after-a-crowded-room-encounter',
       title: 'The Story of Us, written after a crowded-room encounter',
       snippet:
         'Written after an awkward run-in with an ex at an awards show — "I felt like I was standing alone in a crowded room," she told her mom that night, then wrote the song.',
@@ -932,6 +954,7 @@ export default {
       month: 10,
       day: 25,
       category: 'business',
+      slug: 'speak-now-the-only-album-taylor-swift-has-ever-written-entirely-alone',
       title: 'Speak Now: the only album Taylor Swift has ever written entirely alone',
       snippet:
         'All 14 standard-edition tracks credited to Taylor alone — a direct answer to critics who doubted a 20-year-old could really write her own songs.',
@@ -963,6 +986,7 @@ export default {
       month: 11,
       day: 30,
       category: 'business',
+      slug: 'speak-now-earns-a-best-country-album-grammy-nomination',
       title: 'Speak Now earns a Best Country Album Grammy nomination',
       snippet:
         "Nominated for Best Country Album at the 54th Grammy Awards — the same ceremony where its single \"Mean\" won two trophies outright.",
@@ -1016,6 +1040,7 @@ export default {
       month: 1,
       day: 4,
       category: 'relationship',
+      slug: 'a-brief-rumored-relationship-with-jake-gyllenhaal-ends',
       title: 'A brief, rumored relationship with Jake Gyllenhaal ends',
       snippet: 'Roughly three months after a backstage sighting at Saturday Night Live sparked speculation, reports of a split surfaced in January.',
       sourceUrl: 'https://www.elitedaily.com/dating/taylor-swift-jake-gyllenhaal-rumored-relationship-timeline',
@@ -1052,6 +1077,7 @@ export default {
       // Cross-link (Stage 3, 2026-08-10): the "Conor Kennedy" cluster — how
       // it started, in Hyannis Port.
       relatedIds: ['moment:vault-speak-now-first-linked-to-conor-kennedy-in-hyannis-port'],
+      slug: 'a-summer-with-conor-kennedy-and-ethel-kennedys-blessing',
       title: "A summer with Conor Kennedy, and Ethel Kennedy's blessing",
       snippet: 'A whirlwind romance with the 18-year-old Kennedy family member, complete with a grandmother\'s public blessing and a house bought near the family\'s Hyannis Port compound — quietly over within months.',
       sourceUrl: 'https://www.eonline.com/news/357246/taylor-swift-and-conor-kennedy-breakup-anatomy-of-a-split',
@@ -1085,6 +1111,7 @@ export default {
       year: 2011,
       month: 10,
       category: 'business',
+      slug: 'wonderstruck-her-first-fragrance-named-for-an-enchanted-lyric',
       title: "Wonderstruck, her first fragrance, named for an Enchanted lyric",
       snippet:
         '"I wrote the lyric, \'I\'m wonderstruck, blushing all the way home,\' for the song \'Enchanted\' about the first time you meet someone" — her debut Elizabeth Arden fragrance, out October 2011.',
@@ -1137,6 +1164,7 @@ export default {
       month: 10,
       day: 13,
       category: 'business',
+      slug: '6-000-books-for-the-library-down-the-road-from-wyomissing',
       title: '6,000 books for the library down the road from Wyomissing',
       snippet:
         'With Scholastic, Taylor quietly gave about 6,000 children\'s and young-adult books to the library in Reading, Pennsylvania, a struggling city next to the town she grew up in.',
@@ -1177,6 +1205,7 @@ export default {
       month: 3,
       day: 18,
       category: 'business',
+      slug: 'the-speak-now-world-tour-closes-out-at-123-7-million',
       title: 'The Speak Now World Tour closes out at $123.7 million',
       snippet:
         "110 shows, 19 territories, 1.64 million tickets sold — Billboard's final tally for the tour that closed out the era on March 18, 2012.",
@@ -2190,6 +2219,7 @@ export default {
       month: 11,
       day: 1,
       category: 'music',
+      slug: 'a-speak-now-victory-lap-on-ellen-one-week-after-release',
       title: 'A Speak Now victory lap on Ellen, one week after release',
       snippet:
         "Seven days after Speak Now dropped, she was back on Ellen's couch — talking the new album and getting caught by one of Ellen's signature ambush scares.",
@@ -2219,6 +2249,7 @@ export default {
       month: 11,
       day: 21,
       category: 'music',
+      slug: 'back-to-december-meets-apologize-at-the-2010-amas',
       title: '"Back to December" meets "Apologize" at the 2010 AMAs',
       snippet:
         'Her AMAs turn in the Speak Now era: "Back to December" at the piano, folding in a passage of OneRepublic\'s "Apologize" — an apology song answering an apology song.',
@@ -2249,6 +2280,7 @@ export default {
         'moment:vault-red-i-knew-you-were-trouble-debuts-live-at-the-amas',
         'moment:vault-red-the-i-knew-you-were-trouble-video-drops-on-her-23rd-birthday',
       ],
+      slug: 'i-knew-you-were-trouble-brings-dubstep-to-pop-radio',
       title: 'I Knew You Were Trouble brings dubstep to pop radio',
       snippet: 'A wobble-bass drop in the middle of a breakup song — critics called it the moment mainstream pop stopped being "sonically conservative."',
       sourceUrl: 'https://en.wikipedia.org/wiki/I_Knew_You_Were_Trouble',
@@ -2269,6 +2301,7 @@ export default {
       year: 2012,
       month: 9,
       category: 'fashion',
+      slug: 'high-waisted-shorts-become-a-recurring-signature',
       title: 'High-waisted shorts become a recurring signature',
       snippet:
         'Sparkling oxfords, Keds, and high-waisted shorts on nearly every red carpet and stage appearance — a 1950s-inflected throughline across the whole era, from the VMAs to the Grammys.',
