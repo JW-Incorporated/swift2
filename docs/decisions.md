@@ -164,7 +164,7 @@ Details: `docs/social/carousels.md`.
 
 **Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** `social-format-planner.yml` chooses a daily story and a weekly carousel without a language model, and opens one draft PR per piece, also for the reels of the reel planner. At most 4 reels, 1 carousel and 5 stories a week. It is off, and opens nothing before the owner accepts the plan in `docs/social/reels.md`.
 
-**Why one PR per piece, one or two days ahead.** The daily clean-up closes drafts that wait longer, and one refused piece must not hold back another.
+**Why one PR per piece, opened the day before.** One refused piece must not hold back another. Opened earlier, the daily clean-up would close a draft before its approval time is over; later, the owner has less than a day.
 
 **Why not a question on every empty day.** A first version did that: 40 of 51 stories were nearly the same question. Now at most two a week, and an empty day stays empty.
 
