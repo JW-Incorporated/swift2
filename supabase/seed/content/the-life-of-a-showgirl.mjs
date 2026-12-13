@@ -416,9 +416,9 @@ export default {
       // Authored 2026-10-20 (Vault Run, Content Shift lane) from intake #6040.
       // A friend's own on-record red-carpet remark at a documented public
       // event. Two outlets read directly this session carry the same quote,
-      // both crediting Entertainment Tonight's interview: Cheat Sheet (Oct. 15)
-      // and MEAWW. Khaleej Times (Oct. 15) is cited for the event, venue
-      // and date only, since its text does not carry the Taylor quote. ET's own
+      // both crediting Entertainment Tonight's interview: Jang (Oct. 16; it
+      // replaced a Cheat Sheet page that went 404) and MEAWW. Khaleej Times
+      // (Oct. 15) is cited for the event, venue and date only, since its text does not carry the Taylor quote. ET's own
       // page was not found, so it is credited in prose rather than linked.
       // Redlines: clean. Gomez is speaking about a marriage both principals
       // made public, and the venue is a named public event (L2, past).
@@ -432,7 +432,7 @@ export default {
       snippet:
         'Two weeks after her own first wedding anniversary, at the Rare Impact Fund Benefit, Selena was asked whether she’d given her newlywed best friend any marriage advice. She said she doesn’t need to, and that if anything it should go the other way.',
       sourceUrl:
-        'https://www.cheatsheet.com/news/music/selena-gomez-confesses-taylor-swift-has-one-thing-over-her-in-marriage.html/',
+        'https://jang.com.pk/en/74712-selena-gomez-makes-candid-confession-about-bestie-taylor-swift-after-their-weddings-news',
       thumbnailUrl: null,
       moment: {
         context:
@@ -451,12 +451,12 @@ export default {
               'Fetched with a browser User-Agent (HTTP 200). Confirms the event only: the fourth annual benefit at Hollywood Palladium on Oct. 14, 2026 and the near-$3 million total. It does not carry the Taylor quote, which rests on the ET-sourced outlets above.',
           },
           {
-            outlet: 'Cheat Sheet',
-            url: 'https://www.cheatsheet.com/news/music/selena-gomez-confesses-taylor-swift-has-one-thing-over-her-in-marriage.html/',
-            source_title: 'Selena Gomez Confesses Taylor Swift Has One Thing Over Her in Marriage',
-            publisher: 'Cheat Sheet',
+            outlet: 'Jang',
+            url: 'https://jang.com.pk/en/74712-selena-gomez-makes-candid-confession-about-bestie-taylor-swift-after-their-weddings-news',
+            source_title: 'Selena Gomez makes candid confession about bestie Taylor Swift after their weddings',
+            publisher: 'Jang',
             source_type: 'reputable_press',
-            accessed_at: '2026-10-20',
+            accessed_at: '2026-12-13',
             reliability_score: 2,
           },
           {
