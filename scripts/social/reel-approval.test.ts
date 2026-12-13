@@ -45,6 +45,7 @@ describe('when Tree may approve', () => {
     ['approved by Tree', { ...five[4], approval: { ...five[4].approval, v: 4, kind: 'tree-auto', by: 'tree:auto', mediaDigest: 'sha256:x' } }],
     ['signed with another key', postedReel('e', 'instagram', {}, 'forged')],
     ['approved by somebody else', postedReel('e', 'instagram', { by: 'discord:11111111111111111' })],
+    ['approved by the other founder', postedReel('e', 'instagram', { by: SOCIAL_APPROVERS[1] })],
     ['with the approval of another piece', { ...five[4], approval: five[0].approval }],
     ['with another video', { ...five[4], video: { ...five[4].video, sha256: 'b'.repeat(64) } }],
     ['on a platform he did not approve it for', { ...five[4], platform: 'tiktok' }],

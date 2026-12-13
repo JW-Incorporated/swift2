@@ -23,6 +23,11 @@ const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const isTextList = (v) => Array.isArray(v) && v.length > 0 && v.every(isText);
 
+/**
+ * Whose ✅ counts for a reel: only the founder who takes the decisions (the id that
+ * scripts/marjorie/lib/chat-inbox.mjs names as the owner). Photos keep SOCIAL_APPROVERS.
+ */
+export const REEL_APPROVERS = ['discord:338508192755482626'];
 export const isReelItem = (item) => item?.mediaKind === REEL_KIND;
 export const reelPosterPath = (reelId) => `${REEL_POSTER_PREFIX}${reelId}.jpg`;
 export const reelAssetName = (item) => `${item.reelId}-${item.video.sha256.slice(0, 12)}.mp4`;

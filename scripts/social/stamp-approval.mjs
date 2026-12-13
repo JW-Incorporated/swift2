@@ -22,6 +22,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { contentHash, signApproval } from './lib/queue.mjs';
+import { REEL_APPROVERS, isReelItem } from './lib/reel-item.mjs';
 
 /**
  * @param {string[]} files - social/queue/**.json relative (or basename)
@@ -57,6 +58,7 @@ export function stampFiles(
     const absPath = path.join(root, relPath);
     const raw = readFileImpl(absPath, 'utf8');
     const item = JSON.parse(raw);
+    if (isReelItem(item) && !REEL_APPROVERS.includes(by)) return { ok: false, reason: `refused — "${by}" cannot approve a reel; ${relPath} not stamped`, stamped };
     const approvalWithoutSig = { v: 3, by, at, pr, sha, message, contentHash: contentHash(item) };
     const approval = { ...approvalWithoutSig, sig: signApproval(approvalWithoutSig, key) };
     const stampedItem = { ...item, approval };

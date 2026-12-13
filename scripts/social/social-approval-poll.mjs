@@ -78,8 +78,9 @@ import path from 'node:path';
 import { neutralizeMentions } from '../community/discord-delivery.mjs';
 import { routeChannelId } from '../lib/discord-route.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
-import { appendRows, capReason, classifyTarget, groupTargets, isoWeek, pillarOf } from './lib/feedback.mjs';
+import { appendRows, capReason, classifyTarget, groupTargets, isoWeek, pillarOf, reelEntries } from './lib/feedback.mjs';
 import { approvalStatus, isV4Stamp } from './lib/queue.mjs';
+import { isReelItem } from './lib/reel-item.mjs';
 import { isQueueJson, makeGitState, parseJson, short, stampHealth } from './lib/stamp-health.mjs';
 import { confirmRejection } from './lib/reject-confirm.mjs';
 import { parseRefUrl } from './lib/approval-text.mjs';
@@ -1080,6 +1081,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
       }
 
       // Listening axis: classify every target over the union of its messages.
+      let reelHeader = null; // the header as it counts for a reel (lib/feedback.mjs reelEntries)
       const unresolved = new Set(); // targets with a message whose reactions couldn't be read — could carry a ❌ we can't see
       for (const [key, targetRefs] of groupTargets(refs)) {
         const entries = [];
@@ -1110,10 +1112,14 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
           unresolved.add(key);
           continue;
         }
-        classified.set(key, classifyTarget(entries, { kind: key === '*' ? 'pr' : 'post' }));
+        const forReel = reelEntries(entries);
+        if (key === '*') reelHeader = classifyTarget(forReel, { kind: 'pr' });
+        const isReel = key !== '*' && forReel !== entries && isReelItem(parseJson(gitState.show(prView.headRefOid, key)));
+        classified.set(key, classifyTarget(isReel ? forReel : entries, { kind: key === '*' ? 'pr' : 'post' }));
       }
       const headerUnresolved = unresolved.has('*');
       const header = classified.get('*') ?? null;
+      const headerFor = (item) => (isReelItem(item) ? reelHeader : header);
       const pendingTargets = [...classified.entries()].filter(([, c]) => c.action === 'pending').map(([key, c]) => ({ key, ...c.pending }));
       // A pending target (an unanswered ✏️/❌, or — set further below — a
       // caption that failed checkDraft or a reaction that can't mint) blocks
@@ -1149,7 +1155,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
               continue;
             }
             const own = classified.get(relPath);
-            const approved = own ? own.action === 'approve' || own.action === 'edit' : header?.action === 'approve';
+            const approved = own ? own.action === 'approve' || own.action === 'edit' : headerFor(item)?.action === 'approve';
             if (approved) unstampedApproved.push(relPath);
           }
           if (unstampedApproved.length > 0) {
@@ -1367,7 +1373,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
         // path, and a stale per-file ✅ must never stand in front of it
         // (PR #4139 round 4, M1).
         const own = classified.get(relPath);
-        const sources = [own?.action === 'approve' ? own : null, header?.action === 'approve' ? header : null].filter(Boolean);
+        const sources = [own?.action === 'approve' ? own : null, headerFor(item)?.action === 'approve' ? headerFor(item) : null].filter(Boolean);
         if (sources.length === 0) {
           if (health.stamped) problems.push(...health.problems);
           continue;

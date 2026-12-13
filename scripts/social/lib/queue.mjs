@@ -10,7 +10,7 @@
 
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { VIDEO_PREFIX, posterOf } from './video-item.mjs';
-import { REEL_POSTER_PREFIX, isReelItem, reelSignedFields } from './reel-item.mjs';
+import { REEL_APPROVERS, REEL_POSTER_PREFIX, isReelItem, reelSignedFields } from './reel-item.mjs';
 
 /** The live site origin queued media paths are resolved against — the
  * single export both post-queue.mjs (publishing) and approval-prompt.mjs
@@ -734,6 +734,9 @@ export function approvalStatus(item, options = {}) {
   }
   if (!treeAuto && (!Array.isArray(approvers) || !approvers.includes(approval.by))) {
     return { ok: false, reason: `approved by "${approval.by}", who is not in SOCIAL_APPROVERS` };
+  }
+  if (!treeAuto && isReelItem(item) && !REEL_APPROVERS.includes(approval.by)) {
+    return { ok: false, reason: `approved by "${approval.by}", who cannot approve a reel` };
   }
   if (approval.contentHash !== contentHash(item)) {
     return {
