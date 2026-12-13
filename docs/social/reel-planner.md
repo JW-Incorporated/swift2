@@ -32,7 +32,7 @@ Nothing is kept for this. `memory.mjs` reads what exists anyway, through `script
 
 - `social/queue`, `social/posted` and `social/failed`;
 - the draft PRs on `tree/draft/reel-<id>`, closed ones too, with the queue item at their head;
-- the artifacts `reel-made-<id>` of the planner's own runs of the last 14 days, for a piece that has no draft yet. That mark is set before the piece is handed over: when the hand-over fails the piece is lost, never made twice.
+- the artifacts `reel-made-<id>` of the planner's own runs on `main` in the last 14 days, for a piece that has no draft yet. That mark is set before the piece is handed over: when the hand-over fails the piece is lost, never made twice.
 
 A queue item carries `madeWith`: mood, tune, structure, order, eras and wording. When only a name is left, the archive fills in the stories and the era. A draft that was closed is not made again, and its place in the week is free. When any of this cannot be read, the run fails and makes nothing.
 
@@ -63,7 +63,7 @@ The TTPD and Showgirl era pages are not filmed as a front door, because they ope
 
 ## Checks
 
-Before filming: the studio's schema, stories, claims and text checks, then the words gate, then the house voice rules on the caption. After rendering, the studio's own (file bounds, photos, the right page, nothing blank or frozen) and then `check.mjs`: length, loudness, movement in the first second, every named story seen on screen, no error words. A piece that fails is dropped, with the reason in the log, and the next candidate tried, three at most. A story whose card or photo the site does not show that day counts for a third of a try, because it says nothing about the next one.
+Before filming: the studio's schema, stories, claims and text checks, then the words gate, then the house voice rules on the caption. After rendering, the studio's own (file bounds, photos, the right page, nothing blank or frozen) and then `check.mjs`: length, loudness, movement in the first second, every named story seen on screen, no error words. A piece that fails is dropped, with the reason in the log, and the next candidate tried, three at most. A story whose card or photo the site does not show that day counts for a third of a try, because it says nothing about the next one. When nothing was made and every candidate for a place failed on something that did not load, the run ends red: that is an outage and no weak story.
 
 ## Handing over
 
@@ -75,7 +75,7 @@ A real run leaves them as the artifact `reels-<run id>`. `social-format-planner.
 
 `social-reel-planner.yml` runs daily and does nothing unless the repo variable `SOCIAL_REEL_PLANNER_ENABLED` is `true` (`scripts/ops/set-switch.mjs`). The cron and the home clock (`scripts/ops/clock-table.json`) both start it, because GitHub often drops a cron. Runs wait for each other, and a day that has its piece makes no second one. `due.mjs` decides that before anything is installed, and the browser is installed only when the plan has a piece.
 
-Two modes by hand need no switch. `plan` (the default) prints the plan and makes nothing. `rehearse` makes one real piece and only uploads it as `reel-rehearsal`: no draft, no post, and it is not remembered. Choose a format and a day with it: `kind: week`, `date: 2026-12-06` gives that Sunday's round-up. It fails when nothing was made, and the log names every candidate it dropped. A run is called `social-reel-planner (make)` only when it is real.
+Two modes by hand need no switch. `plan` (the default) prints the plan and makes nothing. `rehearse` makes one real piece and only uploads it as `reel-rehearsal`: no draft, no post, and it is not remembered. It also runs on a branch (`gh workflow run social-reel-planner.yml --ref <branch> -f mode=rehearse -f kind=week -f date=2026-12-06`), so a change can be seen on film before it is merged. Choose a format and a day with it: `kind: week`, `date: 2026-12-06` gives that Sunday's round-up. It fails when nothing was made, and the log names every candidate it dropped. A run is called `social-reel-planner (make)` only when it is real.
 
 The watchdog looks once a day while the switch is on (`scripts/watchdog/check-reel-planner.mjs`). It opens "Watchdog: the reel planner needs a look" when the last real run failed, when no reel was made for four days since it was last switched on, or when fewer than 30 days of written clues or dates are left.
 

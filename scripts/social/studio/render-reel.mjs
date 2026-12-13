@@ -31,6 +31,7 @@ import { cutFrames, overlongLines, tableHtml } from './cutting-room.mjs';
 import { checkFiles, cutPoster, encodeReel } from './encode.mjs';
 import { filmScene, frameName } from './film.mjs';
 import { LIMITS, deadline, toolbox, within } from './limits.mjs';
+import { onceMore } from './loads.mjs';
 import { toWav } from './music/dsp.mjs';
 import { faults, listen } from './music/listen.mjs';
 import { renderTrack } from './music/tracks.mjs';
@@ -88,14 +89,16 @@ async function filmAll(browser, reel, { cacheDir, baseUrl, refilm, archive, cloc
     Object.entries(reel.scenes).map(([id, options]) => async () => {
       const dir = path.join(cacheDir, 'films', filmKey(options));
       const started = Date.now();
-      const meta = await filmScene(browser, sceneFor(options), {
-        dir,
-        baseUrl,
-        archive,
-        cacheDir: path.join(cacheDir, 'network'),
-        refilm: refilm.includes('all') || refilm.includes(id),
-        limit: Math.min(LIMITS.scene, clock.left()),
-      }).catch((err) => {
+      const film = () =>
+        filmScene(browser, sceneFor(options), {
+          dir,
+          baseUrl,
+          archive,
+          cacheDir: path.join(cacheDir, 'network'),
+          refilm: refilm.includes('all') || refilm.includes(id),
+          limit: Math.min(LIMITS.scene, clock.left()),
+        });
+      const meta = await onceMore(film, `scene "${id}"`).catch((err) => {
         throw new Error(`scene "${id}": ${err.message}`, { cause: err });
       });
       films[id] = { ...meta, dir };

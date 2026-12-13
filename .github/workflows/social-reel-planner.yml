@@ -19,7 +19,8 @@
 # OFF unless the repo variable SOCIAL_REEL_PLANNER_ENABLED is exactly `true`, for
 # the cron, the clock and `make` by hand alike. Two modes by hand need no switch:
 # `plan` prints the plan and makes nothing; `rehearse` makes one piece and only
-# uploads it, and is not remembered. This repo is public, so anyone with a GitHub
+# uploads it, and is not remembered. `rehearse` also runs on a branch, so a change can be filmed before
+# it is merged: the job only reads and knows no secret. This repo is public, so anyone with a GitHub
 # login can download that artifact.
 #
 # REJECTED. (1) A list of made pieces on main: its daily PR ran into the one of
@@ -57,12 +58,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: social-reel-planner
+  # A rehearsal does not stand in the way of a real run, or push one out of the queue.
+  group: social-reel-planner${{ inputs.mode == 'rehearse' && '-rehearsal' || '' }}
   cancel-in-progress: false
 
 jobs:
   make:
-    if: vars.SOCIAL_REEL_PLANNER_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'make') || (github.ref == 'refs/heads/main' && inputs.mode == 'rehearse')
+    if: vars.SOCIAL_REEL_PLANNER_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'make') || (inputs.mode == 'rehearse')
     runs-on: ubuntu-latest
     # Setup 5, the last start at 35, one render 25 at most (studio/limits.mjs).
     timeout-minutes: 75

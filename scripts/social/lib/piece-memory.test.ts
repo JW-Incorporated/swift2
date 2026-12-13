@@ -31,10 +31,17 @@ describe('what was made before', () => {
   });
 
   it('finds what the last runs made, and not what one that still runs is making', () => {
-    const gh = (args: string[]) => (args[1].includes('/runs/') ? JSON.stringify({ artifacts: [{ name: 'reels-1' }, { name: 'reel-made-x' }] }) : JSON.stringify({ total_count: 2, workflow_runs: [{ id: 2, status: 'in_progress', created_at: '2026-12-13T09:00:00Z' }, { id: 1, status: 'completed', conclusion: 'success', created_at: '2026-12-13T08:52:00Z' }] }));
+    const gh = (args: string[]) => (args[1].includes('/runs/') ? JSON.stringify({ artifacts: [{ name: 'reels-1' }, { name: 'reel-made-x' }] }) : JSON.stringify({ total_count: 2, workflow_runs: [{ id: 2, status: 'in_progress', created_at: '2026-12-13T09:00:00Z', head_branch: 'main', head_repository: { full_name: 'o/r' } }, { id: 1, status: 'completed', conclusion: 'success', created_at: '2026-12-13T08:52:00Z', head_branch: 'main', head_repository: { full_name: 'O/r' } }] }));
     expect(madeByRuns({ workflow: 'w.yml', prefix: 'reel-made-', repo: 'o/r', gh })).toEqual([{ name: 'reel-made-x', date: '2026-12-13' }]);
     expect(() => madeByRuns({ workflow: 'w.yml', prefix: 'x', repo: 'o/r', gh: () => '{"total_count":300,"workflow_runs":[]}' })).toThrow(/no full list/);
     expect(() => madeByRuns({ workflow: 'w.yml', prefix: 'x', repo: 'o/r', gh: gone })).toThrow();
+  });
+
+  it('believes only a run of main in this repo, and none that does not say', () => {
+    const made = (where: object) => madeByRuns({ workflow: 'w.yml', prefix: 'reel-made-', repo: 'o/r', gh: (args: string[]) => JSON.stringify(args[1].includes('/runs/') ? { artifacts: [{ name: 'reel-made-x' }] } : { total_count: 1, workflow_runs: [{ id: 1, status: 'completed', created_at: '2026-12-13T08:52:00Z', ...where }] }) });
+    const here = { full_name: 'o/r' };
+    expect(made({ head_branch: 'main', head_repository: here })).toHaveLength(1);
+    for (const where of [{ head_branch: 'fix/x', head_repository: here }, { head_branch: 'main', head_repository: { full_name: 'stranger/r' } }, { head_branch: 'main' }, { head_branch: 'main', head_repository: null }, { head_repository: here }, {}]) expect(made(where), JSON.stringify(where)).toEqual([]);
   });
 
   it('stops at a broken record', () => {
