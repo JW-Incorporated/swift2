@@ -27,7 +27,9 @@
 // non-existent code bug. Only the weekly cap pauses the fleet through the
 // `claude-weekly-limit` issue; a session cap is over in hours and a spend cap
 // clears when the org's window rolls or an admin raises it, so both pass with a
-// warning and the next scheduled run picks the work up.
+// warning and the next scheduled run picks the work up. A passed cap also writes
+// `session=limited` to GITHUB_OUTPUT, so a caller of routine-template.yml can tell
+// a session that was cut off from one that finished.
 import { appendFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -173,7 +175,7 @@ export function missingExecutionFileCause(env = process.env) {
   return `the Claude step wrote no session log, so it failed before its first API call — auth (CLAUDE_CODE_OAUTH_TOKEN), a rejected CLI argument, a refused actor, or an upstream outage; the action's own error line is in ${step}`;
 }
 
-/** Pure: execution-log JSON text (or null) -> { pass, message }. */
+/** Pure: execution-log JSON text (or null) -> { pass, message }, plus `limited` when a plan cap cut the session off. */
 export function decideOutcome(rawLog, { env = process.env, maxTurns, now, stepOutcome } = {}) {
   if (stepOutcome === 'success') return { pass: true, message: null };
   if (rawLog == null) {
@@ -211,6 +213,7 @@ export function decideOutcome(rawLog, { env = process.env, maxTurns, now, stepOu
   if (planLimit) {
     return {
       pass: true,
+      limited: true,
       message: failureHint(result, { now }),
       // Only the weekly cap pauses the fleet; a session cap just warns.
       ...(planLimit.kind === 'weekly' ? { weeklyLimit: weeklyLimitInfo(result, { now }) } : {}),
@@ -359,7 +362,7 @@ async function main() {
       raw = null;
     }
   }
-  const { pass, message, summary, weeklyLimit } = decideOutcome(raw, {
+  const { pass, limited, message, summary, weeklyLimit } = decideOutcome(raw, {
     maxTurns: process.env.MAX_TURNS,
     stepOutcome,
   });
@@ -374,6 +377,7 @@ async function main() {
       }
     }
     if (message) console.log(`::warning::${message}`);
+    if (limited && process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'session=limited\n', 'utf8');
     return 0;
   }
   console.log(`::error::${message}`);
