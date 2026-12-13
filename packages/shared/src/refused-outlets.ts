@@ -47,19 +47,22 @@ export function isRefusedUrl(url: string | null | undefined): boolean {
   }
 }
 
+/** Single spaces only, so no pattern below has to repeat over a long run of them. */
+const tidy = (text: string): string => text.split(/\s/).filter(Boolean).join(' ');
+
 function isListedName(text: string): boolean {
   return REFUSED_NAMES.has(nameKey(text)) || (/^[\w.-]+\.[a-z]{2,}$/i.test(text) && isRefusedHost(text));
 }
 
 /** A publisher name as a feed gives it: the outlet's full name, its site ("pagesix.com"), or either with the site that carries it ("Us Weekly on MSN"). */
 export function isRefusedOutletName(name: string | null | undefined): boolean {
-  const text = name?.trim() ?? '';
-  return isListedName(text) || isListedName(text.split(/\s+(?:on|via)\s+/i)[0]!);
+  const text = tidy(name ?? '');
+  return isListedName(text) || isListedName(text.split(/ (?:on|via) /i)[0]!);
 }
 
 const anyCase = (text: string): string => text.replace(/[a-z]/gi, (letter) => `[${letter.toLowerCase()}${letter.toUpperCase()}]`);
 const NAME_PATTERNS = REFUSED_OUTLETS.flatMap(({ hosts, names }) => [
-  ...hosts.map((host) => anyCase(host.replace(/\./g, '\\.'))),
+  ...hosts.map((host) => anyCase(host.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))),
   ...names.flatMap((name) => [name, name.toUpperCase()])
     .map((name) => name.replace('!', '!?').replace(/^Us(?= Weekly)/, 'U[Ss]').replace(/Magazine$/, '[Mm]agazine').replace(/^TMZ/, anyCase('TMZ')).replace(/ /g, '[\\s-]*')),
 ]).sort((a, b) => b.length - a.length).join('|');
@@ -81,7 +84,7 @@ const DISPUTES: readonly RegExp[] = [
 ];
 
 function mentionsAsSource(text: string, named: RegExp): boolean {
-  let rest = text.replace(/§/g, '').replace(named, '§').replace(/§(?:,\s+(?:the\s+)?§)*,?\s+(?:and|or|&)\s+(?:the\s+)?§(?=\s*(?:$|[.,;:]|(?:over|for|after|in|on|from|to)\b))/gi, '§');
+  let rest = tidy(text.replace(/§/g, '')).replace(named, '§').replace(/§(?:, (?:the )?§){0,8},? (?:and|or|&) (?:the )?§(?= ?(?:$|[.,;:]|(?:over|for|after|in|on|from|to)\b))/gi, '§');
   for (const dispute of DISPUTES) rest = rest.replace(dispute, '');
   return rest.includes('§');
 }
@@ -108,6 +111,6 @@ export function withoutRefusedFacts<T extends { attribution?: string | null; cla
 export function isRefusedArticle(article: { title: string; url?: string | null }): boolean {
   if (isRefusedUrl(article.url)) return true;
   if (!/^https?:\/\/news\.google\.com\//i.test(article.url ?? '')) return false;
-  const outlet = /\s[-|–—]\s+([^|–—]+?)\s*$/u.exec(article.title)?.[1];
-  return isRefusedOutletName(outlet) || isRefusedOutletName(outlet?.split(/\s-\s/).at(-1));
+  const parts = tidy(article.title).split(/ [-|–—] /u);
+  return parts.length > 1 && isRefusedOutletName(parts.at(-1));
 }

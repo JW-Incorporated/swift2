@@ -233,4 +233,14 @@ describe('refused outlets', () => {
     const facts = [{ id: 'f1', attribution: 'NBC News' }, { id: 'f2', attribution: 'Page Six' }, { id: 'f3' }];
     expect(withoutRefusedFacts(facts).map((fact) => fact.id)).toEqual(['f1', 'f3']);
   });
+
+  it('stays fast on text made of long repetitions', () => {
+    const started = performance.now();
+    for (const text of [' '.repeat(50_000), `TMZ${', TMZ'.repeat(5_000)}`, `TMZ${', the TMZ'.repeat(5_000)} x`, `a - ${' '.repeat(50_000)}`, `a${' - '.repeat(20_000)}`]) {
+      creditsRefusedOutlet(text);
+      isRefusedOutletName(text);
+      isRefusedArticle({ title: text, url: 'https://news.google.com/rss/articles/x' });
+    }
+    expect(performance.now() - started).toBeLessThan(2_000);
+  });
 });
