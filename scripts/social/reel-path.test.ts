@@ -191,7 +191,7 @@ describe('the poster', () => {
     vi.stubGlobal('fetch', vi.fn(async (url: string, init: { method?: string } = {}) => {
       const call = `${init.method ?? 'GET'} ${url}`;
       calls.push(call);
-      if (call.startsWith('HEAD ')) return new Response('');
+      if (call.startsWith('HEAD ')) return new Response('', { headers: { 'content-type': 'image/jpeg' } });
       if (call === `GET ${reelUrl(sound())}`) return new Response(REEL_BYTES);
       if (call.startsWith(`GET ${G}/ig/media?`)) return Response.json({ data: [] });
       if (call === `POST ${G}/ig/media`) return Response.json({ id: 'c1', uri: 'https://rupload.facebook.com/u' });
