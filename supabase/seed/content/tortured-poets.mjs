@@ -6635,7 +6635,7 @@ export default {
       slug: 'rhode-island-reunion-for-blake-livelys-birthday-weekend',
       title: 'Rhode Island reunion for Blake Lively\'s birthday weekend',
       snippet:
-        'Fresh off the end of the Eras Tour\'s European leg, Taylor and Kelce were spotted together at her Rhode Island house on Aug. 24, joined by Blake Lively, Ryan Reynolds, the Mahomeses and the Kelces.',
+        'Fresh off the end of the Eras Tour\'s European leg, Taylor and Kelce were spotted together at her Rhode Island house over the weekend of Aug. 24, joined by Blake Lively, Ryan Reynolds, the Mahomeses and the Kelces.',
       sourceUrl: 'https://people.com/everyone-who-joined-taylor-swift-travis-kelce-in-rhode-island-celebrity-guests-8701057',
       thumbnailUrl: null,
       moment: {
@@ -6643,8 +6643,8 @@ export default {
           'Coincided with the end of Kelce\'s preseason schedule and Taylor\'s Eras Tour hiatus before the October North American resumption.',
         sources: [
           { outlet: 'People', url: 'https://people.com/everyone-who-joined-taylor-swift-travis-kelce-in-rhode-island-celebrity-guests-8701057' },
-          // 2026-12-12: E!'s own report of the weekend and its guests. It credits TMZ and the
-          // Daily Mail for the photographs, as every outlet that covered the weekend does.
+          // 2026-12-12: E! reports the weekend at her house itself. It names the guests from
+          // photographs it credits to TMZ and the Daily Mail, and gives no exact date.
           {
             outlet: 'E! News (via NBC New York)',
             url: 'https://www.nbcnewyork.com/entertainment/entertainment-news/blake-lively-celebrates-birthday-with-taylor-swift-and-more-stars/5738766/',

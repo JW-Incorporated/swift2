@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { creditsRefusedOutlet, isRefusedArticle, isRefusedOutletName, isRefusedSource, withoutRefusedFacts } from './refused-outlets';
+import { isRefusedUrl, creditsRefusedOutlet, isRefusedArticle, isRefusedOutletName, isRefusedSource, withoutRefusedFacts } from './refused-outlets';
 
 const GOOGLE = 'https://news.google.com/rss/articles/x';
 
@@ -266,5 +266,27 @@ describe('refused outlets', () => {
       isRefusedArticle({ title: text, url: 'https://news.google.com/rss/articles/x' });
     }
     expect(performance.now() - started).toBeLessThan(2_000);
+  });
+});
+
+describe('isRefusedUrl: odd links', () => {
+  it.each([
+    'https:/www.tmz.com/a', 'https:www.tmz.com/a', 'https:\\\\www.tmz.com\\a', '  HTTPS://WWW.TMZ.COM/a  ',
+  ])('a browser opens it as the refused page: %s', (url) => expect(isRefusedUrl(url)).toBe(true));
+
+  it('an archived copy of another outlet is not refused for what its own link mentions', () => {
+    expect(isRefusedUrl('https://web.archive.org/web/2026/https://people.com/a?ref=tmz.com')).toBe(false);
+  });
+
+  it.each([42, {}, true, null, undefined])('a stored value that is not text is not a link: %s', (value) => {
+    expect(isRefusedUrl(value as never)).toBe(false);
+  });
+
+  it('reads a very long archive link quickly', () => {
+    const started = performance.now();
+    isRefusedUrl(`https://web.archive.org/web/2026/${'a.co*'.repeat(20_000)}`);
+    isRefusedUrl(`https://web.archive.org/web/2026/${'a.'.repeat(50_000)}`);
+    isRefusedUrl(`https:${'/'.repeat(100_000)}`);
+    expect(performance.now() - started).toBeLessThan(1_000);
   });
 });
