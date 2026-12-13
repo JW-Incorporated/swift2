@@ -23,6 +23,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeFinding } from '../lib/finding.mjs';
+import { isStoryItem } from '../../social/lib/story-item.mjs';
 
 export const id = 'content.social-post-missing';
 
@@ -52,7 +53,7 @@ export function checkCampaignPairs(records) {
   const campaigns = new Map();
   for (const record of records) {
     const campaign = typeof record.item?.campaign === 'string' ? record.item.campaign.trim() : '';
-    if (!campaign) continue;
+    if (!campaign || isStoryItem(record.item)) continue; // a daily story has no X sibling
     const group = campaigns.get(campaign) ?? [];
     group.push(record);
     campaigns.set(campaign, group);

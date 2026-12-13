@@ -7,6 +7,19 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Daily stories: one a day, late means never, and doubt is never a second send
+
+**Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A daily story is one drawn still for one UTC day, sent by the reel lane after everything else, with its own switch (`SOCIAL_STORIES_ENABLED`).
+
+- **Never late.** "On this day" is planned for 08:00 to 12:00 UTC and ends at 16:00 UTC; "this or that" is planned for 08:00 to 20:00 UTC and ends at midnight UTC. That holds also when it was approved and only had to wait. The hours are chosen so that Americans see it on the right day.
+- **Doubt is never a second send, and never "posted".** A story has no caption to look for, so a story made since the planned time counts as ours, with a note that says so. If nobody can say until the day is over, it is recorded as "could not be confirmed" and raises the poster's failure alert. A lost story costs less than a double one.
+- **Instagram only to start.** Instagram may copy stories to the Facebook Page by itself; Meta's documentation does not say. The first live story shows it.
+- **Open, for the owner:** who approves a story. Until he accepts the plan below, nobody can. Five a week need five approvals.
+
+Details: `docs/social/stories.md`.
+
+---
+
 ## 2026-12-13 — Carousels and stories: the reel's approval plan, counted per format (proposed, switched off)
 
 **Decision (the owner's coordinator, reversible; the owner has not accepted the plan).** The plan for reels below also holds for carousels, and for daily stories once they are built: the owner approves only on a message that shows exactly what will be posted, and the first ones of each format he approves himself. **Five reels, three carousels, five stories**, counted apart, because with one shared count five reels would open carousels he never saw. One constant, `REEL_PLAN_ACCEPTED`, still switches all of it, and it is `false`. Details: `docs/social/reels.md`, `docs/social/carousels.md`.

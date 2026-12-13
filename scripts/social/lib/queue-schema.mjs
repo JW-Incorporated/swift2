@@ -30,6 +30,7 @@ import { creditsMatch, isBlockedPhotoEntry } from './photo-library.mjs';
 import { validateVideoItem } from './video-item.mjs';
 import { hasOwnLane, isReelItem, validateReelItem } from './reel-item.mjs';
 import { validateCarouselItem } from './carousel-item.mjs';
+import { isStoryItem, validateStoryItem } from './story-item.mjs';
 
 /** Platforms the poster can actually publish to (post-queue.mjs's postOne). */
 export const PLATFORMS = ['x', 'instagram'];
@@ -509,10 +510,10 @@ export function validateQueueItem(item, { activeLessonIds = [], file } = {}) {
   if (item === null || typeof item !== 'object' || Array.isArray(item)) {
     return ['not a JSON object'];
   }
-  // A reel and a carousel have shapes of their own: several targets, no platform.
+  // A reel, a carousel and a story have shapes of their own: several targets, no platform.
   if (hasOwnLane(item)) {
     const status = item.approval === undefined ? { ok: true } : approvalStatus(item, { approvers: SOCIAL_APPROVERS });
-    return [...(isReelItem(item) ? validateReelItem : validateCarouselItem)(item, { file }), ...findCritiqueIssues(item, { activeLessonIds }), ...(status.ok ? [] : [`approval: ${status.reason}`])];
+    return [...(isReelItem(item) ? validateReelItem : isStoryItem(item) ? validateStoryItem : validateCarouselItem)(item, { file }), ...findCritiqueIssues(item, { activeLessonIds }), ...(status.ok ? [] : [`approval: ${status.reason}`])];
   }
 
   // --- platform -----------------------------------------------------------

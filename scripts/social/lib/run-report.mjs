@@ -110,7 +110,8 @@ export function summarizeRun(outcomes) {
     if (items.length) segments.push(`${items.length} ${label} (${platformBreakdown(items)})`);
   };
   push('posted', groups.posted);
-  push('PERMANENTLY FAILED', groups.failed);
+  push('PERMANENTLY FAILED', groups.failed.filter((o) => !o.unconfirmed));
+  push('COULD NOT BE CONFIRMED', groups.failed.filter((o) => o.unconfirmed));
   push('retrying', groups.retrying);
   const stuck = [...groups.skipped, ...groups.waiting, ...groups.unapproved].filter(isStuck);
   push(`STUCK >${STUCK_AFTER_HOURS}h`, stuck);
@@ -149,14 +150,19 @@ export function formatReportMarkdown(outcomes, { runUrl, abortReason } = {}) {
       ]
     : [`**social-poster: ${summarizeRun(outcomes)}**`, ''];
 
-  if (groups.failed.length) {
+  const [unsure, failed] = [groups.failed.filter((o) => o.unconfirmed), groups.failed.filter((o) => !o.unconfirmed)];
+  if (unsure.length) {
+    lines.push(`### ❓ ${unsure.length} could not be confirmed — may or may not be live, will not be sent again`, '');
+    lines.push(...unsure.map((o) => `- \`${o.file}\` (${o.platform}) — ${o.error}`), '');
+  }
+  if (failed.length) {
     lines.push(
-      `### ⛔ ${groups.failed.length} post${groups.failed.length === 1 ? '' : 's'} permanently failed — NOT published, will not retry`,
+      `### ⛔ ${failed.length} post${failed.length === 1 ? '' : 's'} permanently failed — NOT published, will not retry`,
       '',
       'These items burned all their attempts and moved to `social/failed/`. They are gone from the schedule until a human requeues them.',
       '',
     );
-    for (const outcome of groups.failed) {
+    for (const outcome of failed) {
       lines.push(`- \`${outcome.file}\` (${outcome.platform}) — ${outcome.error}`);
     }
     lines.push('');
@@ -248,6 +254,7 @@ export function formatReportMarkdown(outcomes, { runUrl, abortReason } = {}) {
 
 /** Says so when a video item went out as its poster still (#7318) — the post is live, but it is not the video. */
 function posterFallbackNote(outcome) {
+  if (outcome.note) return ` — ⚠️ ${outcome.note}`;
   if (outcome.fallback !== 'poster') return '';
   return outcome.fallbackReason === 'video-disabled'
     ? ' — posted as its poster still (video is switched off: SOCIAL_VIDEO_ENABLED)'
@@ -311,7 +318,8 @@ export function formatAnnotations(outcomes, { abortReason } = {}) {
       : []),
     ...groups.failed.map(
       (o) =>
-        o.unclear ? `::error title=social-poster: ${o.platform} ${o.file.startsWith('carousel-') ? 'carousel' : 'reel'} unclear::${o.file} — ${o.error}` :
+        o.unclear ? `::error title=social-poster: ${o.platform} ${/^(carousel|story)-/.exec(o.file)?.[1] ?? 'reel'} unclear::${o.file} — ${o.error}` :
+        o.unconfirmed ? `::error title=social-poster: ${o.platform} post could not be confirmed::${o.file} — ${o.error}` :
         `::error title=social-poster: ${o.platform} post permanently failed::${o.file} exhausted all attempts and was NOT published — ${o.error}`,
     ),
     // A stuck item is an ::error::, not a ::warning::. It never spends an
