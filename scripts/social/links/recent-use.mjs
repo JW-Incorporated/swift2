@@ -1,5 +1,5 @@
-// What we posted lately, read from the poster's own ledger (social/posted), so a pair never
-// brings back a story people have just seen. A post names its story in a link or a campaign,
+// What we posted lately or are about to, read from the poster's own folders (social/posted and
+// social/queue), so a pair never brings back a story people have just seen or will see anyway. A post names its story in a link or a campaign,
 // or, when it carries neither, only in its words.
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
@@ -11,15 +11,18 @@ export const REUSE_DAYS = 60;
 const SHARE = 0.6;
 const MIN_WORDS = 3;
 
-export function readPosts(dir, now) {
-  return readdirSync(dir)
+/** Posts of the last 60 days, and every post still waiting: one in the queue has no `postedAt` yet. */
+export function readPosts(dirs, now) {
+  return [dirs].flat()
+    .flatMap((dir) => readdirSync(dir).map((name) => path.join(dir, name)))
     .filter((name) => name.endsWith('.json'))
-    .map((name) => JSON.parse(readFileSync(path.join(dir, name), 'utf8')))
+    .map((file) => JSON.parse(readFileSync(file, 'utf8')))
     .filter(({ postedAt }) => {
+      if (!postedAt) return true;
       const age = now.getTime() - Date.parse(postedAt);
       return age >= 0 && age <= REUSE_DAYS * DAY_MS;
     })
-    .map(({ body, campaign }) => ({ item: itemIdFromBody(body), campaign: String(campaign ?? ''), words: wordsOf(`${body} ${campaign}`) }));
+    .map(({ body, campaign, postedAt }) => ({ queued: !postedAt, item: itemIdFromBody(body), campaign: String(campaign ?? ''), words: wordsOf(`${body} ${campaign}`) }));
 }
 
 const ORDINARY = new Set(['taylor', 'swift', 'their', 'there', 'about', 'after', 'before', 'first', 'years', 'story', 'travis', 'kelce', 'which', 'where', 'https', 'longlivets']);

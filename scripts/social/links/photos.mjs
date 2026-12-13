@@ -1,8 +1,9 @@
 // Which picture a story brings to a pair, and whether a person has looked at it. No rule can see a
 // broadcaster's logo or a night that is not this one, so a pair is ready only when both its photos
 // stand in photo-looks.json as ok for that very story. The file is keyed by the photo's address:
-// `{ ok, why, story }`, where `story` is the slug (live: the id) it was judged for. A "not ok"
-// counts for every story. Look at the picture itself before writing a line there.
+// `{ ok, why, stories }`, where `stories` are the slugs (live: the ids) it was judged for. An ok
+// always names them; a "not ok" without them counts for every story, as a logo does. Look at the
+// picture itself before writing a line there.
 import { readFileSync } from 'node:fs';
 import { isRefusedCreditLine, isRefusedImageUrl } from '../../../packages/shared/src/refused-outlets.ts';
 
@@ -18,8 +19,9 @@ const RANK = { approved: 0, 'needs-look': 1 };
 
 function checkOf(url, story, looks) {
   const look = Object.hasOwn(looks, url) ? looks[url] : null;
-  if (look?.ok === false) return { state: 'rejected', why: look.why };
-  if (look?.ok === true && look.story === story) return { state: 'approved', why: look.why };
+  const here = look?.stories?.includes(story) ?? false;
+  if (look?.ok === false && (here || !look.stories)) return { state: 'rejected', why: look.why };
+  if (look?.ok === true && here) return { state: 'approved', why: look.why };
   return { state: 'needs-look', why: null };
 }
 

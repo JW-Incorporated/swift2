@@ -50,8 +50,8 @@ export function buildVocabulary(songs) {
   }));
   const loose = [
     ...ENTITIES.map(({ type, name, full, short, loose: vague }) => {
-      const surname = ['person', 'collaborator'].includes(type) && name.includes(' ') ? [plain(name).split(' ').at(-1)] : [];
-      return [plain(name), [name, ...full, ...short, ...vague, ...surname]];
+      const parts = ['person', 'collaborator'].includes(type) && !/^(?:The|St\.) /.test(name) ? plain(name).split(' ') : [];
+      return [plain(name), [name, ...full, ...short, ...vague, ...(parts.length > 1 ? [parts[0], parts.at(-1)] : [])]];
     }),
     ...titles.map(({ name, spelling }) => [name, [spelling]]),
   ].map(([name, spellings]) => ({ name, pattern: new RegExp(`${EDGE.before}(?:${spellings.map(plain).map(escapeRe).join('|')})${EDGE.after}`, 'u') }));
@@ -63,24 +63,29 @@ const NOT_A_NAME = new Set(['I', ...MONTHS, 'Monday', 'Tuesday', 'Wednesday', 'T
 /** What an award's name runs on into: its own categories. */
 const CATEGORIES = new Set(['Award', 'Awards', 'Entertainer', 'Album', 'Song', 'Single', 'Record', 'Pinnacle', 'Horizon', 'Female', 'Best', 'Video']);
 const runsOn = (text, end, type) => {
-  const next = (type === 'brand' ? /^(?:[ -]|: )(\p{Lu}\p{L}*)/u : /^[ -](?:(?:de|la|van|von|del|bin|al|of the) )?(\p{Lu}\p{L}*)/u).exec(text.slice(end))?.[1];
+  const next = (type === 'brand' ? /^(?:[ -]|: )(\p{Lu}\p{L}*)/u : /^[ -](?:["'(]\p{L}+["')] )?(?:(?:de|di|du|da|dos|le|la|van|von|der|den|del|bin|al|of(?: the)?) )*(\p{Lu}\p{L}*)/u).exec(text.slice(end))?.[1];
   return Boolean(next) && !NOT_A_NAME.has(next) && !(type === 'award' && CATEGORIES.has(next));
 };
-/** "Victoria's Secret Fashion Show" is still Victoria's Secret; "Paul Simon Cowell" is not Paul Simon. */
 const PEOPLE = new Set(['person', 'collaborator', 'name']);
+/** What a venue's full name runs on into and stays itself. "Grammy Museum Mississippi" is another place. */
+const SAME_PLACE = new Set(['House', 'Gala', 'Foundation', 'Concert', 'Stage']);
+/** "Victoria's Secret Fashion Show" and "Ralph Lauren Collection" stay themselves; "Paul Simon Cowell" is not Paul Simon. */
+const fullRunsOn = (text, end, type) =>
+  (PEOPLE.has(type) && runsOn(text, end, type)) || (type === 'venue' && runsOn(text, end, type) && !SAME_PLACE.has(/^[ -](\p{L}+)/u.exec(text.slice(end))?.[1]));
 
 function belongsToAnother(row, text, start, end) {
   if (row.type === 'song') return someoneElses(text, start, end);
   const brief = row.short || !row.spelling.includes(' ');
-  return ((brief || PEOPLE.has(row.type)) && runsOn(text, end, row.type)) || (brief && startsLate(text, start));
+  if (brief ? runsOn(text, end, row.type) : fullRunsOn(text, end, row.type)) return true;
+  return (brief || PEOPLE.has(row.type)) && startsLate(text, start);
 }
 
-/** Capitalised words that may stand right before a one-word name inside a sentence. */
+/** Capitalised words that may stand right before a name inside a sentence, beside short forms such as "CEO". */
 const INTRODUCES = new Set(['The', 'In', 'At', 'With', 'On', 'From', 'A', 'An', 'And', 'For', 'MTV', 'ABC', 'CBS', 'NBC', 'Taylor', 'Swift']);
 const startsLate = (text, start) => {
   const [, opening, before] = /(^|[.!?:;"(]\s*|\s)(\p{Lu}[\p{L}.]*)[ -]$/u.exec(text.slice(0, start)) ?? [];
   // A headline's own first word is a verb as often as a name: "Wears Gucci".
-  return Boolean(before) && opening === ' ' && !INTRODUCES.has(before);
+  return Boolean(before) && opening === ' ' && !INTRODUCES.has(before) && !/^\p{Lu}{2,}$/u.test(before);
 };
 
 /** The song of another artist: `Chris Stapleton's hit "White Horse"`, `"White Horse" by Chris Stapleton`. */

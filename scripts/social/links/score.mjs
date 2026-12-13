@@ -4,7 +4,7 @@
 import { echoes, statedYears } from './links.mjs';
 import { gapYears } from './text.mjs';
 
-export const BAR = 66;
+export const BAR = 67;
 
 /** How much a shared name of each type can say on its own. A city or an album is too big to mean much. */
 const TYPE = {

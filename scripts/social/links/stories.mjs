@@ -16,20 +16,22 @@ const LIVE_CLASSES = { confirmed: new Set(['official', 'confirmed_interview', 'r
 
 const vaultDoubt = (confidence) => (confidence == null || VAULT_CONFIRMED.has(confidence) ? null : `unconfirmed (${confidence})`);
 
-function liveDoubt({ status, confidence }, outlet) {
+function liveDoubt({ status, confidence, headline }, outlet) {
+  if (plain(headline).endsWith('?')) return 'unconfirmed (the headline is a question)';
   if (!Object.hasOwn(LIVE_CLASSES, status ?? '')) return `unconfirmed (status ${status ?? 'missing'})`;
   if (!LIVE_CLASSES[status].has(confidence)) return `unconfirmed (confidence ${confidence ?? 'missing'})`;
   return status === 'reported' && !outlet ? 'reported by no established outlet we can name' : null;
 }
 
 function holdReason(story, { doubt, sources, coveredBy, photoText }) {
+  if (!story.title) return 'no headline';
   if (!story.date) return 'no usable date';
   if (coveredBy) return `told by another story (${coveredBy})`;
   if (doubt) return doubt;
   if (sources.length === 0) return 'no source';
   if (sources.every((source) => isRefusedSource(source))) return 'only refused outlets as sources';
   if (creditsRefusedOutlet(story.title) || creditsRefusedOutlet(story.lead)) return 'rests on a refused outlet';
-  if (looksAhead(story.title)) return 'the headline looks ahead, so it may be out of date';
+  if (looksAhead(story.title, story.date)) return 'the headline looks ahead, so it may be out of date';
   return blockedTopic({ ...story, photoText });
 }
 
@@ -96,7 +98,8 @@ export function liveStory(item, looks) {
     ...choosePhoto(item.mediaKind === 'image' ? [{ url: item.imageUrl }] : [], item.id, looks),
   };
   const withdrawn = item.redlineOk === true && !item.retractedAt && !item.mergedInto ? null : 'withdrawn or not cleared';
-  return { ...story, hold: withdrawn ?? holdReason(story, { doubt: liveDoubt(item, outlet), sources: item.sources ?? [] }) };
+  const doubt = liveDoubt(item, outlet) ?? (creditsRefusedOutlet(item.detail) ? 'rests on a refused outlet' : null);
+  return { ...story, hold: withdrawn ?? holdReason(story, { doubt, sources: item.sources ?? [] }) };
 }
 
 /** Every vault story that is still on the site, with the names it goes by. Withdrawn ones have left the seed; the ledger check covers a row that came back by mistake. */

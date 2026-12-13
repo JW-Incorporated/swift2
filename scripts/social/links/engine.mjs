@@ -6,7 +6,7 @@ import { recentUse } from './recent-use.mjs';
 import { BAR, scorePair } from './score.mjs';
 import { sentenceFor } from './sentence.mjs';
 import { daysBetween } from './text.mjs';
-import { mentions, unknownNames } from './vocabulary.mjs';
+import { mentions, possibleMentions, unknownNames } from './vocabulary.mjs';
 
 const SAME_EVENT_DAYS = 3;
 
@@ -17,7 +17,14 @@ export function createEngine({ archive, vocabulary, live = [], clues = [], threa
     if (!cache.has(story.id)) cache.set(story.id, mentions(story, vocabulary, extra));
     return cache.get(story.id);
   };
-  const context = { mentionsOf, index: indexArchive(archive, mentionsOf), wordCounts: countHeadlineWords(archive), clues, threads };
+  const context = {
+    mentionsOf,
+    index: indexArchive(archive, (story) => mentionsOf(story).keys()),
+    possible: indexArchive(archive, (story) => possibleMentions(story, vocabulary, extra)),
+    wordCounts: countHeadlineWords(archive),
+    clues,
+    threads,
+  };
 
   function judge(older, newer) {
     const links = linksBetween(older, newer, context);
@@ -26,9 +33,13 @@ export function createEngine({ archive, vocabulary, live = [], clues = [], threa
     const sentence = sentenceFor(main, older, newer);
     const pair = { older, newer, score, parts, link: main, others, sentence };
     const used = recentUse(older, posts);
+    const waiting = recentUse(newer, posts.filter(({ queued }) => queued));
     if (older.hold) return { ...pair, refused: `the older story is held: ${older.hold}` };
     if (newer.hold) return { ...pair, refused: `the new story is held: ${newer.hold}` };
-    if (used) return { ...pair, refused: `the older story was posted in the last 60 days (${used})` };
+    if (used) return { ...pair, refused: `the older story is in a post of the last 60 days or in the queue (${used})` };
+    if (waiting) return { ...pair, refused: `the new story is in the queue already (${waiting})` };
+    const bare = [['older', older], ['new', newer]].find(([, { photo }]) => !photo);
+    if (bare) return { ...pair, refused: `the ${bare[0]} story has no photo we may use` };
     if (score < BAR) return { ...pair, refused: `below the bar (${score} of ${BAR})` };
     const problems = factGate({ sentence, link: main, older, newer });
     return problems.length ? { ...pair, refused: `fact gate: ${problems.join('; ')}` } : { ...pair, refused: null };

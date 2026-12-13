@@ -33,7 +33,7 @@ const person = [
   ['Kendall Jenner'], ['Hailee Steinfeld'], ['Camila Cabello'], ['Charli XCX'], ['Zoë Kravitz'], ['Lana Del Rey'], ['Lady Gaga'],
   ['Billie Eilish'], ['Olivia Rodrigo'], ['Jason Kelce'], ['Donna Kelce'], ['Kylie Kelce'], ['Patrick Mahomes'], ['Brittany Mahomes'],
   ['Este Haim'], ['Alana Haim'], ['HAIM', { also: ['Haim sisters'], loose: ['Haim'] }],
-  ['Abigail Anderson', { short: ['Abigail'], when: /["']Fifteen["']/ }], ['Tom Odell'], ['Jodie Turner-Smith'], ['Graham Norton'],
+  ['Abigail Anderson', { short: ['Abigail'], when: /["']Fifteen["']|\bbest friend Abigail\b/ }], ['Tom Odell'], ['Jodie Turner-Smith'], ['Graham Norton'],
   ['Jimmy Fallon'], ['Seth Meyers'], ['Stephen Colbert', { short: ['Colbert'] }], ['Jimmy Kimmel', { short: ['Kimmel'] }], ['Zane Lowe'],
   ['The Beatles', { also: ['the Beatles'] }], ['Rihanna', { short: true, when: /\bsinger\b|Fenty|["']Diamonds["']/ }],
   ['Adele', { short: true, when: /\bsinger\b|["'](?:Hello|Someone Like You|Easy on Me)["']/ }], ['Marilyn Monroe'], ['Cillian Murphy'],
@@ -108,7 +108,7 @@ export const TOO_BIG = ['Las Vegas', 'New Orleans', 'Buenos Aires', 'Rhode Islan
 /** Names that join two stories truthfully and still make a bad post: a past relationship or a feud. */
 export const PAST_ROMANCES = [
   'Joe Jonas', 'Taylor Lautner', 'Lautner', 'John Mayer', 'Jake Gyllenhaal', 'Gyllenhaal', 'Conor Kennedy', 'Harry Styles', 'Calvin Harris', 'Tom Hiddleston', 'Hiddleston',
-  'Hiddleswift', 'Joe Alwyn', 'Alwyn', 'William Bowery', 'Matty Healy', 'Healy', 'Lucas Till', 'Cory Monteith',
+  'Hiddleswift', 'Joe Alwyn', 'Alwyn', 'William Bowery', 'Matty Healy', 'Healy', 'Lucas Till', 'Cory Monteith', 'Haylor',
 ];
 export const FEUDS = ['Kanye', 'Ye', 'Kim Kardashian', 'Kardashian', 'Scooter Braun', 'Scooter', 'Braun', 'Scott Borchetta', 'Borchetta'];
 export const NOT_A_LINK = [...PAST_ROMANCES, ...FEUDS, 'Kanye West'];

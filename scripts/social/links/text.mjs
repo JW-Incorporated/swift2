@@ -14,10 +14,11 @@ export const quotable = (title) =>
 const utc = ({ year, month, day }) => Date.UTC(year, (month ?? 1) - 1, day ?? 1);
 export const daysBetween = (older, newer) => Math.round((utc(newer) - utc(older)) / DAY_MS);
 
-/** "November 13, 2013", or "November 2013" when the day is not known. A live item carries the day it was seen, so it says so. */
-export function dateLabel({ date, kind }) {
+/** "November 13, 2013", or "November 2013" when the day is not known. A live item carries the day it was seen, so it says so, and names the outlet when the news is reported and not confirmed. */
+export function dateLabel({ date, kind, outlet }) {
   const day = date.day ? ` ${date.day},` : '';
-  return `${kind === 'live' ? 'reported ' : ''}${MONTHS[date.month - 1]}${day} ${date.year}`;
+  const seen = outlet ? `reported by ${plain(outlet)}, ` : 'reported ';
+  return `${kind === 'live' ? seen : ''}${MONTHS[date.month - 1]}${day} ${date.year}`;
 }
 
 /** Whole years when both dates are exact and fall on the same calendar day, else null. A live item's date is when it was seen, so it never counts. */

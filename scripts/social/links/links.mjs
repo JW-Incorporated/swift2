@@ -14,11 +14,11 @@ const MIN_CLUE_DAYS = 30;
 const FIELD_RANK = { title: 2, lead: 1, body: 0 };
 const isoOf = ({ year, month, day }) => [year, String(month).padStart(2, '0'), String(day ?? 1).padStart(2, '0')].join('-');
 
-/** Who mentions what over the whole archive, held stories included, oldest first. */
-export function indexArchive(archive, mentionsOf) {
+/** Which stories carry each name over the whole archive, held stories included, oldest first. `namesOf` gives a story's names. */
+export function indexArchive(archive, namesOf) {
   const byName = new Map();
   for (const story of archive.filter(({ date }) => date)) {
-    for (const name of mentionsOf(story).keys()) {
+    for (const name of namesOf(story)) {
       if (!byName.has(name)) byName.set(name, []);
       byName.get(name).push(story);
     }
@@ -33,6 +33,7 @@ export const spread = (stories) => new Set(stories.map(({ date }) => `${date.yea
 /**
  * Where `older` stands among the archive's stories that carry the name: `first` when nothing in
  * the archive is earlier, `last` when nothing lies between it and the new story's own news.
+ * `index` is the loose one: any story that may be about the name, by any spelling, counts against a claim.
  */
 export function standing(name, older, newer, index) {
   const earlier = (index.get(name) ?? []).filter((story) => daysBetween(story.date, newer.date) > SAME_NEWS_DAYS);
@@ -66,7 +67,7 @@ const shownName = (name, oldHit, newHit) => (oldHit.spelling === newHit.spelling
 
 const evidence = (story, hit) => ({ field: hit.field, spelling: hit.spelling, text: story[hit.field] });
 
-function sharedNames(older, newer, { mentionsOf, index }) {
+function sharedNames(older, newer, { mentionsOf, index, possible }) {
   const then = mentionsOf(older);
   const now = mentionsOf(newer);
   const links = [];
@@ -81,7 +82,7 @@ function sharedNames(older, newer, { mentionsOf, index }) {
       central: Math.min(FIELD_RANK[oldHit.field], FIELD_RANK[newHit.field]) >= 1 && Math.max(FIELD_RANK[oldHit.field], FIELD_RANK[newHit.field]) === 2,
       inBothHeadlines: oldHit.field === 'title' && newHit.field === 'title',
       spread: spread(index.get(name) ?? []),
-      standing: standing(name, older, newer, index),
+      standing: standing(name, older, newer, possible),
       evidence: { old: evidence(older, oldHit), new: evidence(newer, newHit) },
     });
   }
@@ -113,10 +114,12 @@ function dateLinks(older, newer) {
 const onDay = (story, iso) => Boolean(story.date.day) && Math.abs(daysBetween(story.date, { year: +iso.slice(0, 4), month: +iso.slice(5, 7), day: +iso.slice(8, 10) })) <= CLUE_DAYS;
 
 const tellingWords = (text) => new Set(text.toLowerCase().match(/\p{L}{5,}/gu) ?? []);
-/** The story is the one the clue note is about, not just another from the same day. */
-function tellsOf(story, what) {
+/** Words any story of the week may share with a clue note. */
+const ANY_STORY = new Set(['taylor', 'swift', 'night', 'nights', 'video', 'version', 'album', 'songs', 'music']);
+/** The story is the one the clue note is about, not just another from the same day or the same album. */
+function tellsOf(story, { what, eraId }) {
   const words = tellingWords(`${story.title} ${story.lead}`);
-  return [...tellingWords(what)].filter((word) => word !== 'taylor' && words.has(word)).length >= 2;
+  return [...tellingWords(what)].filter((word) => !ANY_STORY.has(word) && word !== eraId && words.has(word)).length >= 2;
 }
 
 function handMadeLinks(older, newer, { clues = [], threads = [] }) {
@@ -127,7 +130,7 @@ function handMadeLinks(older, newer, { clues = [], threads = [] }) {
     links.push({ type: 'related', central: true, evidence: { [from === newer ? 'new' : 'old']: { field: 'relatedIds', text: from.relatedIds.join(', ') } } });
   }
   for (const clue of clues.filter(({ confirmed }) => confirmed))
-    if (onDay(older, clue.plant.date) && onDay(newer, clue.payoff.date) && tellsOf(older, clue.plant.what) && tellsOf(newer, clue.payoff.what))
+    if (onDay(older, clue.plant.date) && onDay(newer, clue.payoff.date) && tellsOf(older, clue.plant) && tellsOf(newer, clue.payoff))
       links.push({ type: 'clue-pair', name: clue.title, central: true, clue, evidence: { old: { field: 'plant', text: clue.plant.what }, new: { field: 'payoff', text: clue.payoff.what } } });
   for (const thread of threads.filter(({ id }) => older.threadIds.includes(id) && newer.threadIds.includes(id)))
     links.push({ type: 'thread', name: thread.title, central: true, evidence: { old: { field: 'threadIds', text: thread.id }, new: { field: 'threadIds', text: thread.id } } });
