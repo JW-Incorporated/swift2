@@ -76,6 +76,12 @@ describe('retryHeadlineHold', () => {
     expect(a.compose).not.toHaveBeenCalled();
   });
 
+  it.each(['compose', 'correct', 'stillImportant'] as const)('keeps the first result when %s throws', async (step) => {
+    const a = args({ [step]: vi.fn(async () => { throw new Error('Claude writer returned invalid output'); }) });
+    expect(await retryHeadlineHold(a)).toBe(a.first);
+    expect([a.result.headlineRetries, a.result.headlineRetryPassed]).toEqual([1, 0]);
+  });
+
   it('leaves every other result alone', async () => {
     const a = args({ first: first('writing_quality:voice', rejected()) });
     expect(await retryHeadlineHold(a)).toBe(a.first);

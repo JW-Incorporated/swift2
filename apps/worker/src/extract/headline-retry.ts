@@ -1,7 +1,7 @@
 // One extra try for a draft whose only fault is its headline (docs/decisions.md 2026-12-12). The writer
 // never writes the headline, so its own rewrite cannot cure a headline the judge rejects, and the
 // overlap check used to reach it as a bare code. The retry runs inside the same cycle and the story is
-// then marked extracted, so it can never run twice: at most 1 headline, 1 writer and 1 judge call.
+// then marked extracted, so it can never run twice: at most 4 calls (headline, importance, writer, writing judge). An error in any of them keeps the first result.
 
 import { WRITING_THRESHOLDS, headlineLeadOverlap, isAdvisoryDraftReason } from '@swift2/shared';
 import { callWorkerClaude, hasClaudeSubscriptionToken, type WorkerClaudeCaller } from '../claude-call';
@@ -70,11 +70,7 @@ export async function correctHeadline(
 
 type Composed = { v2: { holdReason?: string }; trace: ComposeTrace };
 
-/**
- * Runs `compose` once more when `first` was held only for its headline, and returns whichever result
- * stands. `stillImportant` re-runs the importance gate, because its rules read the headline.
- */
-export async function retryHeadlineHold<T extends { headline: string; facts?: ExtractedFact[] }, R extends Composed>(args: {
+interface RetryArgs<T extends { headline: string; facts?: ExtractedFact[] }, R extends Composed> {
   result: ExtractStageResult;
   storyId: string;
   writer: ExtractUsageStore;
@@ -83,39 +79,46 @@ export async function retryHeadlineHold<T extends { headline: string; facts?: Ex
   compose: (item: T, reasons: string[]) => Promise<R>;
   stillImportant: (item: T) => Promise<boolean>;
   correct?: typeof correctHeadline;
-}): Promise<R> {
-  const { result, storyId, item, first } = args;
+}
+
+/**
+ * Runs `compose` once more when `first` was held only for its headline, and returns whichever result
+ * stands. `stillImportant` re-runs the importance gate, because its rules read the headline. An error
+ * keeps the first result: thrown on, it would leave the story pending and repeat the retry every cycle.
+ */
+export async function retryHeadlineHold<T extends { headline: string; facts?: ExtractedFact[] }, R extends Composed>(args: RetryArgs<T, R>): Promise<R> {
+  const { result, storyId, first } = args;
   const fault = headlineOnlyFault(first.v2.holdReason, first.trace);
   if (!fault) return first;
   result.headlineRetries += 1;
-  const log = (outcome: string): void => console.log(
-    `news-worker: headline_retry story=${storyId} from=${first.v2.holdReason} fault=${fault.kind} outcome=${outcome}`,
-  );
+  let outcome: string;
+  let second: R | undefined;
+  try {
+    ({ outcome, second } = await tryAgain(args, fault));
+  } catch (error) {
+    outcome = `error:${oneLineFenced((error as Error).message).slice(0, 120)}`;
+  }
+  console.log(`news-worker: headline_retry story=${storyId} from=${first.v2.holdReason} fault=${fault.kind} outcome=${outcome}`);
+  if (second) result.headlineRetryPassed += 1;
+  return second ?? first;
+}
+
+async function tryAgain<T extends { headline: string; facts?: ExtractedFact[] }, R extends Composed>(
+  { writer, item, first, compose, stillImportant, correct = correctHeadline }: RetryArgs<T, R>, fault: HeadlineFault,
+): Promise<{ outcome: string; second?: R }> {
   let subject = item;
-  const reasons: string[] = [];
+  let reason: string;
   if (fault.kind === 'rejected') {
-    const headline = await (args.correct ?? correctHeadline)(args.writer, { headline: item.headline, reason: fault.reason, facts: item.facts ?? [] });
-    if (!headline) {
-      log('no_headline');
-      return first;
-    }
+    const headline = await correct(writer, { headline: item.headline, reason: fault.reason, facts: item.facts ?? [] });
+    if (!headline) return { outcome: 'no_headline' };
     subject = { ...item, headline };
-    if (!await args.stillImportant(subject)) {
-      log('not_important');
-      return first;
-    }
-    reasons.push(`the previous headline was rejected (${oneLineFenced(fault.reason)}); the HEADLINE above replaces it, so write the post for it`);
+    if (!await stillImportant(subject)) return { outcome: 'not_important' };
+    reason = `the previous headline was rejected (${oneLineFenced(fault.reason)}); the HEADLINE above replaces it, so write the post for it`;
   } else {
-    reasons.push(overlapFeedback(item.headline, first.trace.lead));
+    reason = overlapFeedback(item.headline, first.trace.lead);
   }
-  const second = await args.compose(subject, reasons);
-  if (second.v2.holdReason) {
-    log(`still_held:${second.v2.holdReason}`);
-    return first;
-  }
-  result.headlineRetryPassed += 1;
-  log('passed');
-  return second;
+  const second = await compose(subject, [reason]);
+  return second.v2.holdReason ? { outcome: `still_held:${second.v2.holdReason}` } : { outcome: 'passed', second };
 }
 
 /** Says what the bare `headline_lead_overlap` code means, with the measured share. */

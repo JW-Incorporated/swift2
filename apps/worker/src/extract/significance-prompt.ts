@@ -59,4 +59,6 @@ export interface SignificanceVerdictRecord {
   model: string;
   /** ISO 8601 timestamp of the verdict. */
   at: string;
+  /** Model judgements of later stories about the same event, spent while this row was held (held-recovery.ts). */
+  recoveries?: number;
 }

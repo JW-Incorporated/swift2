@@ -89,14 +89,14 @@ npm run news --workspace @swift2/worker
   every held target that ends visible (quality cures included); the
   `merge_released` log line marks the writing-judge subset. A held item still absorbs
   new stories about its event (#7350).
-  Before a story merges into an item held for importance (`not_notable:*`) or
-  wording (`writing_quality:*`), `src/extract/held-recovery.ts` judges the new
-  story again on both stories' facts and sources (`NEWS_SIGNIFICANCE=on` only).
-  A pass goes on as a normal new item and the held row is folded into it
-  (`merged_into`); a fail merges as above. An event more than 3 days old is never
-  recovered, and a visible item about the same event wins. Logs:
-  `news-worker: held_recovery action=<kept|matched_visible|stand_alone|written> ...`;
-  counters `heldRecovered`, `heldRecoveryRedirected`, `heldRecoveryKept`.
+  With `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`, a story matched to an item held for importance
+  (`not_notable:*`) or wording (`writing_quality:*`) does not merge into it at all: `src/extract/held-recovery.ts`
+  judges the new story on its own facts and sources. If it publishes, the held row points at it (`merged_into`); if
+  not, the held row stays as it was. Refused: redline text in either story, an event over 3 days old, an event another
+  row has retracted, retired, capped or redlined, and a third model judgement of one event (counted in
+  `significance_verdict.recoveries`). Logs: `news-worker: held_recovery action=<kept|matched_other|stand_alone|published> ...`;
+  counters `heldRecovered`, `heldRecoveryRedirected`, `heldRecoveryKept` (by reason); a kept story's outcome is
+  `merged` with detail `held_kept:<reason>`.
   A draft held only for its headline gets one more try
   (`src/extract/headline-retry.ts`): `news-worker: headline_retry ...`, counters
   `headlineRetries` and `headlineRetryPassed`.

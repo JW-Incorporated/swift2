@@ -7,31 +7,19 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
-## 2026-12-12 — A stronger story is judged again before it disappears into a held item
+## 2026-12-12 — The homepage "Updated" line counts curated moments by the day they went live
 
-**Amends** 2026-12-02 "News worker: a merge can no longer publish an item held for significance, a cap or a retire". That rule stands: a merge still never publishes a held row. What changes is what happens before the merge.
+**Decision (owner asked for it, reversible).** "Updated N ago · N new this week" now covers both lanes: live items and the current era's curated moments. A moment carries `publishedOn` (YYYY-MM-DD, UTC), the day it went live, and counts by that date, never by its event date.
+- **A backfilled old story never counts.** A moment whose event is more than 30 days older than its `publishedOn` moves neither the "Updated" label nor the count.
+- **One story counts once.** A live item that shares a source link with a counted moment is not counted again.
+- **No time is invented.** The date has no hour, so a curated update reads "today", "yesterday" or "N days ago".
+- **Enforced.** `validate:content` requires `publishedOn` on any moment whose event is dated 2026-12-16 or later, and rejects a future date or one before the event. Moments from December 1 on were stamped from the commit that first put them on `main`.
 
-**Decision (Claude, reversible).** When the same-event gate matches a new story to an item held for importance (`not_notable:*`) or wording (`writing_quality:*`), the new story is judged again on both stories' facts and sources (`apps/worker/src/extract/held-recovery.ts`).
+**Why.** The line read only the live feed. On 12 December it said "Updated 4 days ago · 2 new this week" although five curated moments had gone live in the previous three days. Nothing on a moment recorded when it was published.
 
-- It fails: it merges into the held item as before.
-- It passes and a visible item, vault moment or vault video already covers the event: that match wins, so there is no second post.
-- It passes and nothing visible covers it: it goes on as a normal new item through every gate, cap and redline, dated to the earlier of the two reports. The held row is then folded into it (`merged_into`), so the event keeps one open row. That folding is the guard against the duplicates the 2 December decision feared.
+**Alternatives.** Read git history at build time (Vercel's clone is shallow). Use the event date (undercounts a story written up late, and gives no publish time). Use the build stamp (any code deploy would read as news).
 
-An event more than 3 days old is never recovered. Caps, retired items, redlines, image holds and retracted items are never recovered. If the judge is unavailable the story waits, for at most 3 attempts, then merges as before. It needs `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`.
-
-**Headline retry.** A draft held only for its headline gets one more try in the same cycle (`headline-retry.ts`), with the judge's reason. If the judge rejected the headline itself, a corrected headline must first pass the importance gate again. The story is then finished whatever the result, so it cannot loop.
-
-**Why.** Variety's report that Taylor introduced Randy Newman at his lifetime achievement award merged into a held item about her dress that night, and was never shown. From 4 to 12 December, 25 stories merged into hidden items.
-
-**Measured (read-only replay of 23 of those 25 through the real gates, 2026-12-12; models vary between runs).** Three stories passed importance with nothing visible covering them: the Newman award (passed writing too), the Golden Globe nomination (about 7 hours before it was in fact released) and Taylor's video tribute to Carly Simon (both held by the writing judge in the replay). Two more passed importance but were already covered. The other 18 replayed stories stayed held.
-
-**Known risk.** A second judgement is a second chance. The Carly Simon story was tier 3 alone and tier 2 on the combined evidence.
-
-**Cost.** About 3 importance judgements a day (Opus), each followed by one duplicate check (Haiku) and a writer run only when it passes. Headline holds numbered at most 5 in 9 days, so under 1 retry a day at 2 to 4 Opus calls.
-
-**Alternatives.** Publishing the held row on a strong merge (its text was written for the weaker story); never matching against held rows (two open rows for one event).
-
-**Reversal.** Revert the PR. `NEWS_SIGNIFICANCE=off` also stops it, with the importance gate.
+**Reversal.** Revert the commit; the field is optional everywhere.
 
 ---
 
@@ -50,6 +38,29 @@ An event more than 3 days old is never recovered. Caps, retired items, redlines,
 **Alternatives.** Shorten the 14-day bar (still red for days with nothing to fix). Disable a source automatically (it would disappear from view and need a hand to bring it back).
 
 **Reversal.** Revert the commit.
+
+---
+
+## 2026-12-12 — Findable pages: `/era/<eraId>` and `/story/<slug>`, live news gets no indexable page (#7225, #6306)
+
+**Decision (Claude, under the owner's 2026-12-12 go-ahead to build findable pages; reversible in code, expensive to reverse once the URLs are indexed and shared).** Every era gets a server-rendered page at `/era/<eraId>` and, in the next slice, every curated moment gets one at `/story/<slug>`. Spec: `docs/specs/2026-12-12-findable-pages.md`.
+
+- **Eras: `/era/<eraId>`,** the existing `EraId`. Not `/eras/`: `apps/web/public/eras/` already serves the era artwork from that folder.
+- **Stories: `/story/<slug>`, flat, keyed on the seed `slug`.** Not the item id: the id is `vault-<eraId>-<slugify(title)>` (`scripts/lib/moment-ids.mjs`), so it changes when a headline is edited. Not nested under the era: an item's era follows its real-world date (2026-08-25) and can be corrected. 408 of 833 moments have no slug today. The story work backfills one per seed row from a reviewed list (whole words, no trailing hyphen; `slugify` and the ids are not changed) and migrates, in the same PR, everything keyed on `slug ?? title` (the sourcing and rumour-redline exemption lists, tidewatch item keys, content-engine fingerprints). A new moment without a slug is never a build failure: it gets a derived one, and the daily vault run writes it into the seed.
+- **A published story URL never silently 404s.** CI compares every PR's slugs with `main`: a slug that was live must stay live, become an alias (308) or be marked gone (410), in a ledger edited in that same PR. A retired slug is never reused.
+- **Every pre-backfill id is a permanent alias,** for `?item=` and for `/story/`, so a headline edit no longer breaks a saved link.
+- **Two write-ups of one event get one page.** A moment can be marked as covered by another; its address redirects there and the covering page prints it in full. Nothing is deleted from the vault.
+- **Live news items get no `/story/` page, no sitemap entry and no canonical.** They expire within 90 days, merge, get promoted or are retracted. A live story becomes findable when it is promoted into the vault. `?item=<uuid>` keeps working while the item is live.
+- **`?item=` and `?era=` links are unchanged.** Nothing redirects; they keep `/` as canonical. The new pages link into them.
+- **Rendering stays per-request.** The nonce CSP (2026-09-02) rules out static HTML, and that decision is not reopened. Pages read baked seed data only: no database, network or model call.
+- **Sitemap `lastmod` is stated only where true.** `/` keeps the content build stamp. Era pages and the static pages carry none (this removes the deploy-time stamp `/desk` and `/support` carried). Story pages state a date only when the moment records the day it went live (`publishedOn`).
+- **The homepage gains one footer row of links to the era pages,** on the era stream only. The landing page design (2026-08-25) is otherwise untouched; the row is how a crawler gets from `/` to the era pages, since the era grid is buttons.
+
+**Why.** The whole site was one indexable URL; search and social had nothing specific to point at (`sitemap.xml` listed 3 URLs; about 26 visitors a week).
+
+**Alternatives considered.** `/eras/<era>` and `/moments/<slug>` (#6306's sketch): the folder clash above, and "moment" is our internal word. Story URLs on the item id: breaks on every headline edit. Indexable pages for live items: every one would die within 90 days. Static generation: needs a CSP without a nonce. Redirecting `?item=`/`?era=` to the new pages: changes what already-shared links, notifications and posts open.
+
+**Reversal.** Revert the PRs. Once pages are indexed, removing a URL shape needs redirects from the old paths.
 
 ---
 
@@ -89,6 +100,56 @@ An event more than 3 days old is never recovered. Caps, retired items, redlines,
 **Alternatives.** Give the run a database key (a new secret, refused). Remove the cron, as the daily draft did (loses the backup when the clock is down). Keep both without a guard, as the daily draft first did (two paid agent sessions a day, and the publish job drops a second run's work when the first PR already merged).
 
 **Reversal.** Remove the clock row and the `guard` job; the cron runs as before.
+
+---
+
+## 2026-12-12 — Official videos reach the live story about the same event
+
+**Decision (Claude, reversible).** Three changes, none of which publishes anything new.
+
+1. The Hollywood Reporter's YouTube channel joins the embed allowlist and the worker's video sources (tier `established`, title-scoped). It hosts the Women in Entertainment gala and posted Taylor's award speech in full. It is marked `discovery: false`, so appearance discovery does not file an intake issue for each of its uploads.
+2. `#TaylorSwift` in a title counts as naming her, wherever a title check already accepted "Taylor Swift".
+3. When a story that is only a video is held, the embed pass offers the video to one live item about the same event (`apps/worker/src/extract/video-offer.ts`). The title must open with Taylor as its subject, the dates must be at most 2 days apart, a distinctive word must be shared, and Opus must answer "certain". Anything else attaches nothing. Every late video now needs the same kind of title or Taylor's own channel, including one that joined the item's own story.
+
+**Why.** The late-video pass checked 0 videos in 231 runs from 4 to 12 December. That was not a fault: it only looks at a live item's own story or one merged into it, and every video in that period was a story of its own that was held, skipped or merged into a hidden item. A wrong video on a story is worse than none, so every rule leans towards no video.
+
+**What the hashtag lets in.** In the last 15 uploads of all 15 channels on 2026-12-12 it added 4 titles, all on The Hollywood Reporter: two of Taylor speaking, and two of other people praising her (Joan Cusack, Mckenna Grace). The last two can become stories, which the importance gate judges as before, but cannot be attached to another story.
+
+**Cost.** At most 3 Opus calls a cycle. In the period measured there were about 5 video stories in 10 days, so under 1 call a day.
+
+**Alternatives.** Matching on shared words alone (no way to tell a reaction clip from the event); letting the same-event gate see video stories before they are held (it would merge roundups into live items).
+
+**Reversal.** `NEWS_EMBED_PASS=off` stops the pass; disable the source row to stop the channel.
+
+---
+
+## 2026-12-12 — A story matched to a held item gets its own chance, on its own evidence
+
+**Amends** 2026-12-02 "News worker: a merge can no longer publish an item held for significance, a cap or a retire", point "A held item still absorbs new stories about its event". The rest of that entry stands, #7350 included: a merge can still release an item held by the copy-quality gate, and one held by the writing judge when the rewrite passes. With this change the second case only happens when the recovery is off, because a story matched to such an item no longer merges into it.
+
+**Decision (Claude, reversible).** When the same-event gate matches a new story to an item held for importance (`not_notable:*`) or wording (`writing_quality:*`), the story does not merge (`apps/worker/src/extract/held-recovery.ts`).
+
+- **Own evidence only.** The story is judged, written and dated from its own facts and sources. Nothing from the held item reaches the judge, the writer or the card, so the bar is the same as for any new story.
+- **It publishes:** the held item points at it (`merged_into`). **It does not:** nothing is written and the held item keeps its text, facts and reason, so no later merge can release it. A full day never shuts the event out: the last judgement is not spent while the tier 2 cap is full, so a later report can still publish.
+- **Refused without asking the judge:** redline text in either story (the stored reason can hide it behind an importance hold); either report dated over 3 days ago; another hidden item about the event that was retracted, retired, capped or stopped by a redline.
+- **Something already covers it** (a visible item, one only waiting for a picture, or a vault moment or video): that match wins, so there is no second post.
+- **At most 2 model judgements per event**, the held item's own included, counted on the stored row (`significance_verdict.recoveries`) before the answer is used and carried to the row that replaces it. Rule holds cost nothing. No later report about that event is judged after the second.
+
+It needs `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`.
+
+**Headline retry.** A draft held only for its headline gets one more try in the same cycle (`headline-retry.ts`), with the judge's reason. A corrected headline must first pass the importance gate again. An error keeps the first result, so the story is always settled and cannot loop.
+
+**Why.** Variety's report that Taylor introduced Randy Newman at his lifetime achievement award merged into a held item about her dress that night, and was never shown. From 4 to 12 December, 25 stories merged into hidden items.
+
+**First version rejected in review.** It judged the two stories' combined evidence. That carried redline text and gossip sources from hidden items onto the page, and let a later merge release a story the judge had just refused.
+
+**Measured (read-only replay of 23 of those 25, 2026-12-12, three judge draws and three writing draws each).** Two would publish: the Newman award (writing passed 2 of 3) and the Golden Globe nomination (3 of 3, one on the headline retry), 7 hours before it was in fact released. The Carly Simon tribute is tier 2 on its own evidence every time, but one of its facts is about her health, so the redline screen stops it. One report of Newman's song about Taylor was tier 2 in 1 draw of 3 and failed the writing gate every time.
+
+**Cost.** About 3 matches a day, each with 1 or 2 duplicate checks (Haiku) and at most 1 importance judgement (Opus); about half reach the judge (12 of the 22 judged in the replay), since the rules stop most outfit and sighting stories first. Headline holds numbered at most 5 in 9 days, so under 1 retry a day at 2 to 4 Opus calls.
+
+**Alternatives.** Combined evidence (above); publishing the held item on a strong merge (its text was written for the weaker story); never matching against held items (two open rows for one event).
+
+**Reversal.** Revert the PR. `NEWS_SIGNIFICANCE=off` also stops it, with the importance gate.
 
 ---
 
@@ -170,7 +231,7 @@ An event more than 3 days old is never recovered. Caps, retired items, redlines,
 
 ## 2026-12-02 — News worker: a merge can no longer publish an item held for significance, a cap or a retire
 
-**Amended 2026-12-12 (Claude, reversible).** "A held item still absorbs new stories about its event" is no longer always true: see "A stronger story is judged again before it disappears into a held item". The merge itself still never publishes a held row.
+**Amended 2026-12-12 (Claude, reversible).** A held item no longer always absorbs new stories about its event: see "A story matched to a held item gets its own chance, on its own evidence".
 
 **Amended 2026-12-02 (Claude, reversible, #7350).** A judge hold `writing_quality:<x>` is no longer kept when the merge writes a rewrite the writing judge passed (the merge input carries a `writingScore`, which `composePost` only returns on a judge pass, and the rewrite passes the quality gate so its text is what gets written): the post-merge quality gate decides, as for a copy-quality hold, and a release logs `news-worker: dedupe: merge_released item=<id> from=<reason>`. Every other reason below is still kept. The `cycle complete` summary now counts `mergedIntoHeld` and `mergeReleased`.
 

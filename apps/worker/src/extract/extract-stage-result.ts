@@ -13,7 +13,7 @@ export interface ExtractStageResult {
   /** Merges whose target was held before the merge; mergeReleased counts those that ended visible. */
   mergedIntoHeld: number;
   mergeReleased: number;
-  /** Stories matched to a held item that were judged again (held-recovery.ts): published in its place, sent to a visible match, or folded in as before (by reason). */
+  /** Stories matched to a held item (held-recovery.ts): published in its place, sent to another match, or not published with the held row left alone (by reason). */
   heldRecovered: number;
   heldRecoveryRedirected: number;
   heldRecoveryKept: Record<string, number>;
