@@ -49,6 +49,9 @@ describe('facts that hit a redline', () => {
 
   it.each([
     'Taylor Swift posted a video revealing the track list of her new album on Good Morning America.',
+    'Taylor Swift posted a clip revealing the release date of the record.',
+    'A billboard went up revealing the new album name.',
+    'She posted a photo revealing the name of her next album.',
     'Taylor was voted Album of the Year winner by fans at the American Music Awards.',
     'Taylor Swift was voted Album of the Year.',
   ])('does not take ordinary news for a redline: %s', (claim) => {
@@ -61,6 +64,10 @@ describe('facts that hit a redline', () => {
     ['Taylor Swift filed a lawsuit after her manager was dismissed.', 'accusation'],
     ['The lawsuit over the trademark was dismissed on Monday.', 'accusation'],
     ['Taylor posted a video revealing her due date.', 'sexual'],
+    ['A friend is revealing her surgery date.', 'sexual'],
+    ['A friend is revealing the name of her abuser.', 'sexual'],
+    ["A friend is revealing the child's name.", 'sexual'],
+    ['A source is revealing her hospital release date.', 'sexual'],
     ['A friend is revealing the names of her lovers.', 'sexual'],
     ['Taylor Swift was voted the sexiest woman of the year.', 'politics'],
     ['Taylor Swift was voted best Trump critic.', 'politics'],

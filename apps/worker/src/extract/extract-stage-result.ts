@@ -3,6 +3,8 @@ import { DAILY_TEXT_CAP_HOLD, TIER2_CAP_HOLD } from './daily-text-cap';
 export interface ExtractStageResult {
   clustersConsidered: number;
   extracted: number;
+  /** News items published. `extracted` also counts fan-signal records. */
+  itemsPublished: number;
   screenedOut: number;
   skipped: number;
   deferred: number;
@@ -73,6 +75,7 @@ export function emptyResult(): ExtractStageResult {
   return {
     clustersConsidered: 0,
     extracted: 0,
+    itemsPublished: 0,
     screenedOut: 0,
     skipped: 0,
     deferred: 0,

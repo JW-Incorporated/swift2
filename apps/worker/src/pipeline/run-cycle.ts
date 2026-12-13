@@ -70,6 +70,7 @@ export async function runCycle(
     extract: {
       clustersConsidered: 0,
       extracted: 0,
+      itemsPublished: 0,
       screenedOut: 0,
       skipped: 0,
       deferred: 0,

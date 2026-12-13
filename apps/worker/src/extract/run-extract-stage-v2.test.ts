@@ -222,6 +222,7 @@ describe('runExtractStage two-pass writer', () => {
     const { result, row } = await run();
     expect(result.errors).toEqual([]);
     expect(result.extracted).toBe(1);
+    expect(result.itemsPublished).toBe(1);
     expect(row).toMatchObject({
       summary: LEAD,
       detail: BODY,
