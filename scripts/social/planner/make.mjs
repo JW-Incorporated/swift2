@@ -2,7 +2,8 @@
 // Posts nothing and queues nothing. A run that is repeated makes only what the ledger does not have.
 //
 //   node scripts/social/planner/make.mjs --out <dir> [--work <dir>] [--today 2026-12-14] [--ahead 1]
-//     [--most 2] [--minutes 40] [--feed file.json] [--ledger file.json] [--kind clue] [--per-day 2]
+//     [--most 2] [--minutes 40] [--feed file.json] [--ledger file.json] [--kind clue] [--per-day 2] [--must]
+//   --must: making nothing is an error, for a rehearsal
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -10,7 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
-import { renderReel } from '../studio/render-reel.mjs';
+import { NO_BROWSER, renderReel } from '../studio/render-reel.mjs';
 import { siteOrigin } from '../studio/vocabulary.mjs';
 import { checkVideo } from './check.mjs';
 import { LEDGER_FILE, readLedger, reelIdOf, writeLedger } from './ledger.mjs';
@@ -66,6 +67,8 @@ export async function makeDue({ plan, isDue, make, keep, most, deadline, now = D
       made.push(item);
       log(`made ${item.reelId} for ${place}`);
     } catch (err) {
+      // The machine's fault and no story's: the next candidate would meet the same.
+      if (err.message.startsWith(NO_BROWSER)) throw err;
       exclude.add(key);
       dropped.push({ place, key, why: err.message });
       // A story the site does not show today says nothing about the next one: it costs a third of a try.
@@ -80,11 +83,12 @@ export async function makeDue({ plan, isDue, make, keep, most, deadline, now = D
 async function main() {
   const { values } = parseArgs({ options: {
     out: { type: 'string' }, work: { type: 'string' }, today: { type: 'string' }, ahead: { type: 'string', default: '1' }, most: { type: 'string', default: '2' },
-    minutes: { type: 'string', default: '40' }, feed: { type: 'string' }, ledger: { type: 'string', default: LEDGER_FILE }, kind: { type: 'string' }, 'per-day': { type: 'string' },
+    minutes: { type: 'string', default: '40' }, feed: { type: 'string' }, ledger: { type: 'string', default: LEDGER_FILE }, kind: { type: 'string' }, 'per-day': { type: 'string' }, must: { type: 'boolean', default: false },
   } });
   if (!values.out) throw new Error('--out <dir> is required');
   const started = Date.now();
   const today = values.today ?? new Date().toISOString().slice(0, 10);
+  if (!/^\d{4}-\d\d-\d\d$/.test(today)) throw new Error(`--today wants a day like 2026-12-06, not "${today}"`);
   const last = addDays(today, Number(values.ahead));
   const outDir = path.resolve(values.out);
   const workDir = path.resolve(values.work ?? path.join(os.tmpdir(), 'reel-planner'));
@@ -106,6 +110,7 @@ async function main() {
     deadline: started + Number(values.minutes) * 60_000,
   });
   console.log(`${made.length} made, ${dropped.length} dropped, in ${Math.round((Date.now() - started) / 60_000)} min`);
+  if (values.must && made.length === 0) throw new Error('nothing was made');
 }
 
 /** Reels that may go out on a platform in one day, the posting side's own number (social/strategy-params.json). */

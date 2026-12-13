@@ -12,6 +12,7 @@ import { STARTING_WEEK, WEEK_TOTAL, readMix } from './mix.mjs';
 import { queueItem } from './record.mjs';
 import { drawnFindings } from './scenes.mjs';
 import { sealOf } from './written.mjs';
+import { NO_BROWSER } from '../studio/render-reel.mjs';
 import { DAY_SCRIPTS } from './written/on-this-day.mjs';
 
 // The plan's records are plain JSON to these tests.
@@ -105,6 +106,14 @@ describe('making', () => {
     expect(dropped[0].why).toMatch(/vault-red-x/);
   });
 
+  it('stops at once when no browser starts, and blames no story for it', async () => {
+    let tried = 0;
+    const run = makeDue({ plan: world(['a', 'b']), isDue: () => true, most: 1, deadline: Infinity, log: () => {}, keep: async () => {},
+      make: async () => { tried += 1; throw new Error(`${NO_BROWSER}, tried twice.`); } });
+    await expect(run).rejects.toThrow(/browser did not start/);
+    expect(tried).toBe(1);
+  });
+
   it('keeps the file of a good piece and takes a refused one away', async () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'reel-made-'));
     const file = path.join(dir, 'x.mp4');
@@ -157,11 +166,18 @@ it('writes a queue item the posting side can take, with a dated piece ending tha
 describe('social-reel-planner.yml', () => {
   const code = readFileSync(new URL('../../../.github/workflows/social-reel-planner.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n').replace(/^\s*#.*\n/gm, '');
 
-  it('makes nothing unless its switch is exactly true, and only on main', () => {
+  it('makes nothing for keeps unless its switch is exactly true, and only on main', () => {
     const jobs = code.slice(code.indexOf('\njobs:'));
-    expect(jobs).toMatch(/\n {2}make:\n {4}if: github\.ref == 'refs\/heads\/main' && vars\.SOCIAL_REEL_PLANNER_ENABLED == 'true' &&/);
+    expect(jobs).toMatch(/\n {2}make:\n {4}if: github\.ref == 'refs\/heads\/main' && \(\(github\.event_name == 'workflow_dispatch' && inputs\.mode == 'rehearse'\) \|\| \(vars\.SOCIAL_REEL_PLANNER_ENABLED == 'true' && \(github\.event_name == 'schedule' \|\| inputs\.mode == 'make'\)\)\)\n/);
     expect(jobs).toMatch(/\n {2}plan:\n {4}if: github\.ref == 'refs\/heads\/main' &&/);
     expect(code.match(/timeout-minutes:/g)).toHaveLength(3);
+  });
+
+  it('only uploads in a rehearsal: no ledger passed on, no pull request', () => {
+    expect(code).toMatch(/\n {10}if \[ "\$MODE" = rehearse \]; then\n {12}cp social\/reels\/ledger\.json "\$RUNNER_TEMP\/ledger\.json"\n/);
+    const passed = code.slice(code.indexOf('- name: Pass the ledger on'));
+    expect(passed.match(/if: \$\{\{ !cancelled\(\) && inputs\.mode != 'rehearse' &&/g)).toHaveLength(2);
+    expect(code.slice(0, code.indexOf('\n  ledger:'))).not.toMatch(/commit-and-pr|gh pr|git push/);
   });
 
   it('cannot post: no social environment, no poster, and the push token stays out of the job with the browser', () => {

@@ -11,8 +11,9 @@
 # ledger and makes nothing. A run cut short loses only the piece it was on.
 #
 # OFF unless the repo variable SOCIAL_REEL_PLANNER_ENABLED is exactly `true`,
-# for the schedule and for a run by hand alike. `plan_only` needs no switch: it
-# prints the plan and makes nothing.
+# for the schedule and for `make` by hand alike. Two modes by hand need no switch:
+# `plan` prints the plan and makes nothing; `rehearse` makes one piece and uploads
+# it as this run's artifact, with a copy of the ledger that is thrown away.
 #
 # REJECTED. (1) Committing videos: a finished reel is 8 MB and git keeps it for
 # ever. (2) Opening the draft PR here: a reel is approved through Tree's own
@@ -26,10 +27,20 @@ on:
     - cron: '52 8 * * *'
   workflow_dispatch:
     inputs:
-      plan_only:
-        description: 'Only print the next 14 days'
-        type: boolean
-        default: true
+      mode:
+        description: 'plan: print 14 days. rehearse: make one piece, only upload it. make: what the schedule does'
+        type: choice
+        options: [plan, rehearse, make]
+        default: plan
+      kind:
+        description: 'rehearse: the format to make'
+        type: choice
+        options: [any, week, clue, on-this-day, site-cut]
+        default: any
+      date:
+        description: 'rehearse: the day to make it for, like 2026-12-06 (empty: today)'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -40,7 +51,7 @@ concurrency:
 
 jobs:
   plan:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.plan_only
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'plan'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -52,9 +63,10 @@ jobs:
       - run: node scripts/social/planner/dry-run.mjs --why | tee -a "$GITHUB_STEP_SUMMARY"
 
   make:
-    if: github.ref == 'refs/heads/main' && vars.SOCIAL_REEL_PLANNER_ENABLED == 'true' && (github.event_name == 'schedule' || !inputs.plan_only)
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.mode == 'rehearse') || (vars.SOCIAL_REEL_PLANNER_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.mode == 'make')))
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # Setup 5, the last start at 35, one render 25 at most (studio/limits.mjs).
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-repo
@@ -74,13 +86,26 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
           fi
-          ffmpeg -hide_banner -encoders | grep -q libx264
+          # Not `grep -q`: it stops reading early, and pipefail would take that for a failure.
+          ffmpeg -hide_banner -encoders | grep -c libx264
 
       - name: Make what is due
         id: make
+        env:
+          MODE: ${{ inputs.mode }}
+          KIND: ${{ inputs.kind }}
+          DAY: ${{ inputs.date }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/reels"
+          if [ "$MODE" = rehearse ]; then
+            cp social/reels/ledger.json "$RUNNER_TEMP/ledger.json"
+            args=(--ledger "$RUNNER_TEMP/ledger.json" --most 1 --must)
+            if [ "$KIND" != any ]; then args+=(--kind "$KIND" --ahead 13); fi
+            if [ -n "$DAY" ]; then args+=(--today "$DAY"); fi
+            node scripts/social/planner/make.mjs --out "$RUNNER_TEMP/reels" --work "$RUNNER_TEMP/work" --minutes 35 "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           node scripts/social/planner/make.mjs --out "$RUNNER_TEMP/reels" --work "$RUNNER_TEMP/work" --most 2 --minutes 35 | tee -a "$GITHUB_STEP_SUMMARY"
 
       # Pieces already made are worth keeping when a later one breaks the run.
@@ -99,7 +124,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Pass the ledger on
-        if: ${{ !cancelled() && steps.hand-over.outcome == 'success' }}
+        if: ${{ !cancelled() && inputs.mode != 'rehearse' && steps.hand-over.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           name: reel-ledger
@@ -109,7 +134,7 @@ jobs:
   # A job of its own, so the token that can push is never near the browser that opens web pages.
   ledger:
     needs: make
-    if: ${{ !cancelled() && needs.make.result != 'skipped' }}
+    if: ${{ !cancelled() && inputs.mode != 'rehearse' && needs.make.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -14,7 +14,7 @@ import { installPageKit } from './page-kit.mjs';
 import { sceneFor } from './scenes.mjs';
 import { ERA_LABELS } from './vocabulary.mjs';
 import { arrivalFault, expectedTitle, pageFault, photoFault } from './page-check.mjs';
-import { checkedArchive, filmKey, inTurn, renderReel } from './render-reel.mjs';
+import { checkedArchive, filmKey, inTurn, openBrowser, renderReel } from './render-reel.mjs';
 import { watchFrames } from './watch.mjs';
 
 const folders: string[] = [];
@@ -483,5 +483,23 @@ describe('content gate', () => {
     expect(check({ size: 40 })[0]).toMatch(/64 at least/);
     expect(check({ y: 1450 })[0]).toMatch(/outside the safe/);
     expect(check({ len: 0.5 })[0]).toMatch(/whole for only/);
+  });
+});
+
+describe('openBrowser', () => {
+  it('tries once more, then says what is wrong', async () => {
+    let tries = 0;
+    const late = async () => {
+      tries += 1;
+      if (tries === 1) throw new Error('Timeout');
+      return 'a browser';
+    };
+    expect(await openBrowser(late as never)).toBe('a browser');
+    const never = async () => {
+      throw new Error('Timeout 60000ms exceeded.\nCall log: ...');
+    };
+    await expect(openBrowser(never as never)).rejects.toThrow(
+      /^the browser did not start, tried twice\..*Timeout 60000ms exceeded\.$/,
+    );
   });
 });

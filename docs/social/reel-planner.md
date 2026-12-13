@@ -61,7 +61,7 @@ Each piece comes out as `<id>.mp4`, `<id>.jpg` and `<id>.json`. The JSON is a re
 
 ## Switching on
 
-`social-reel-planner.yml` runs daily and does nothing unless the repo variable `SOCIAL_REEL_PLANNER_ENABLED` is `true`. Before that, run it by hand with `plan_only` (the default); it prints the plan and makes nothing. The plan follows `reels.maxPerPlatformPerDay` in `social/strategy-params.json`: at 1, at most seven pieces a week.
+`social-reel-planner.yml` runs daily and does nothing unless the repo variable `SOCIAL_REEL_PLANNER_ENABLED` is `true`. Two modes by hand need no switch. `plan` (the default) prints the plan and makes nothing. `rehearse` makes one real piece and only uploads it as the run's artifact: no ledger entry, no pull request, no draft, no post. Choose a format and a day with it: `kind: week`, `date: 2026-12-06` gives that Sunday's round-up. It fails when nothing was made, and the log names every candidate it dropped. The plan follows `reels.maxPerPlatformPerDay` in `social/strategy-params.json`: at 1, at most seven pieces a week.
 
 ## Adding to it
 
