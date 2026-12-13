@@ -89,7 +89,7 @@ export async function parseResponse(res) {
  * the platform told us definitively what happened, so the normal
  * `!res.ok` handling below covers it with a safe-to-retry error.
  */
-async function publishFetch(url, opts, label) {
+export async function publishFetch(url, opts, label) {
   try {
     return await fetch(url, opts);
   } catch (err) {

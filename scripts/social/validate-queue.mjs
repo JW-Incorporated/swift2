@@ -111,7 +111,7 @@ export async function validateDir(dir, activeLessonIds = []) {
       failures.push({ file, findings: [`unparseable JSON: ${err.message ?? err}`] });
       continue;
     }
-    const findings = [...validateQueueItem(data, { activeLessonIds }), ...validatePhotoInventoryBinding(data, photoLibrary), ...validateVideoBinding(data, videoLibrary)];
+    const findings = [...validateQueueItem(data, { activeLessonIds, file }), ...validatePhotoInventoryBinding(data, photoLibrary), ...validateVideoBinding(data, videoLibrary)];
     if (findings.length) failures.push({ file, findings });
     // docs/social/RULINGS-SOCIAL.md A6 ("validate-queue prints unstamped drafts as
     // warnings") — every draft legitimately arrives with no `approval` at

@@ -150,6 +150,7 @@ export function checkVideoReuse(file, item, allQueue, allPosted) {
  * is left in, so a stray extra entry still meets the image rules.
  */
 export function imageMediaOf(item) {
+  if (item?.mediaKind === 'reel') return []; // a poster is a frame of a reel, not a photo post
   if (item?.mediaKind !== 'video') return item?.media ?? [];
   const media = Array.isArray(item.media) ? item.media : [];
   const rest = String(media[0] ?? '').toLowerCase().endsWith(`.${VIDEO_BOUNDS.extension}`) ? media.slice(1) : media;
@@ -157,7 +158,7 @@ export function imageMediaOf(item) {
 }
 
 /** `item` as the picture checks should see it (a video item with its poster as the media). */
-export const asImageItem = (item) => (item?.mediaKind === 'video' ? { ...item, media: imageMediaOf(item) } : item);
+export const asImageItem = (item) => (item?.mediaKind === 'video' || item?.mediaKind === 'reel' ? { ...item, media: imageMediaOf(item) } : item);
 
 /** The recorded `{ width, height }` of a library poster, or null when `mediaPath` is not one. */
 export function recordedPosterSize(library, mediaPath) {

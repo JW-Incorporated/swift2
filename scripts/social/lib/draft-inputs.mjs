@@ -110,7 +110,7 @@ function groupedForDay(items, day, news) {
   const byCampaign = new Map();
   for (const { ref, data } of items) {
     if (typeof data?.scheduledAt !== 'string' || data.scheduledAt.slice(0, 10) !== day) continue;
-    if (isNewsExtra(data) !== news) continue;
+    if (isNewsExtra(data) !== news || data.mediaKind === 'reel') continue; // a reel never fills a photo beat
     const key = data.campaign ?? ref;
     if (!byCampaign.has(key)) byCampaign.set(key, { campaign: data.campaign ?? null, platforms: [], where: ref });
     byCampaign.get(key).platforms.push(data.platform);

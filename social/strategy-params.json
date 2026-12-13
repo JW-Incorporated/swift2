@@ -66,5 +66,9 @@
   "lessons": {
     "autoCodify": false,
     "why": "2026-10-01 S2: promoting a rejection lesson into a hard gate after 3 firings is now Tree's explicit choice per lesson (set true to restore the old automatic `codify:` issue), not an automatic ratchet."
+  },
+  "reels": {
+    "maxPerPlatformPerDay": 1,
+    "why": "2026-12-13: reels have their own slot beside the photo posts, one per platform per day to start, two at the very most (docs/decisions.md 2026-12-13). Nothing is sent while `reel` is missing from media.allowedKinds or SOCIAL_VIDEO_ENABLED is off."
   }
 }

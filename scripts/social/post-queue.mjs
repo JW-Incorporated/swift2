@@ -73,6 +73,9 @@
 // `fallback: "poster"` and `fallbackReason` either way. Retries, the attempts
 // counter, social/failed/ and the `ambiguous` rule are otherwise unchanged.
 //
+// Reels are not handled here: an approved `mediaKind: "reel"` item goes to
+// lib/reel-lane.mjs, which has its own slot, records and rules.
+//
 // Environment overrides (all for tests only, never set in the workflow):
 //   SOCIAL_ROOT             — repo root to read social/** from.
 //   SOCIAL_POSTER_REPORT    — file to write the markdown report to.
@@ -111,6 +114,10 @@ import { postVideoToX, postVideoToInstagram } from './lib/platforms-video.mjs';
 import { makeGraph, scrub } from './lib/reply-sources.mjs';
 import { asPosterItem, isVideoItem } from './lib/video-item.mjs';
 import { mediaReader } from './lib/media-file.mjs';
+import { isReelItem } from './lib/reel-item.mjs';
+import { runReelLane } from './lib/reel-lane.mjs';
+import { reelAdapters } from './lib/platforms-reel.mjs';
+import { loadStrategyParams } from './lib/strategy-params.mjs';
 import { mediaUrlsReachable } from './lib/preflight.mjs';
 import {
   OUTCOME,
@@ -340,6 +347,7 @@ export async function main() {
   // never be "due" AND never be "stale," making it permanently invisible to
   // everything below (see isValidScheduledAt's docstring in lib/queue.mjs).
   const validQueued = [];
+  const reels = [];
   for (const entry of queued) {
     if (!isValidScheduledAt(entry.data)) {
       const failureReason = `Invalid or missing "scheduledAt" (${JSON.stringify(entry.data.scheduledAt)}) — this item could never become due or stale, so it would have sat unprocessed forever.`;
@@ -392,12 +400,29 @@ export async function main() {
       continue;
     }
 
-    validQueued.push(entry);
+    (isReelItem(entry.data) ? reels : validQueued).push(entry);
   }
+
+  const { abortReason } = await postPhotos({ validQueued, outcomes, now, postedDir, failedDir });
+
+  // Reels after the photos, in their own lane with their own slot (lib/reel-lane.mjs).
+  // Nothing that goes wrong there may hide what the photo part did.
+  try {
+    const photoPosted = outcomes.some((o) => o.kind === OUTCOME.POSTED);
+    await runReelLane({ root, queued: reels, now, params: loadStrategyParams(root), outcomes, adapters: reelAdapters(), photoPosted });
+  } catch (err) {
+    console.error(`social-poster: the reel lane stopped: ${sanitizeLastError(err)}`);
+    outcomes.push({ kind: OUTCOME.FAILED, file: 'reel lane', platform: 'reels', error: `the reel lane stopped: ${sanitizeLastError(err)}` });
+  }
+  return finish(outcomes, { abortReason });
+}
+
+/** The photo part of a run. Returns `{ abortReason }` when due work could not be attempted at all. */
+async function postPhotos({ validQueued, outcomes, now, postedDir, failedDir }) {
 
   // `required` — fail closed. See readJsonDir's docstring and issue #2031:
   // this read IS the dedupe source of truth, so it must never degrade to [].
-  const allPosted = await readJsonDir(postedDir, { required: true });
+  const allPosted = (await readJsonDir(postedDir, { required: true })).filter((p) => !isReelItem(p.data));
   const allPostedData = allPosted.map((p) => p.data);
   const postedToday = countPostedToday(allPostedData, now);
   const newsPostedToday = countNewsPostedToday(allPostedData, now);
@@ -416,7 +441,7 @@ export async function main() {
 
   if (due.length === 0) {
     console.log('social-poster: nothing due this run.');
-    return finish(outcomes);
+    return {};
   }
 
   // Abort the WHOLE run, before touching any item, if a platform with due
@@ -436,7 +461,7 @@ export async function main() {
     console.error(
       `social-poster: ABORTING this run — required credentials are missing for a platform with due items:\n${credIssues.map((c) => `  - ${c}`).join('\n')}\nNo items were touched; nothing was attempted or retried.`,
     );
-    return finish(outcomes, { abortReason });
+    return { abortReason };
   }
 
   const recentIg = recentInstagramPosts(allPostedData);
@@ -733,8 +758,7 @@ export async function main() {
       }
     }
   }
-
-  return finish(outcomes);
+  return {};
 }
 
 // Only auto-run as a CLI; tests import `main` and drive it directly.

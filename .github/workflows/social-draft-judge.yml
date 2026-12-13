@@ -206,6 +206,17 @@ jobs:
           done
           echo "count=$(wc -l < "$RUNNER_TEMP/files.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
 
+      # Only a reel needs these: the judge looks at frames of the video (lib/reel-judge.mjs).
+      - name: ffmpeg and ffprobe, when a reel is in the draft
+        if: steps.pin.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          mapfile -t FILES < "$RUNNER_TEMP/files.txt"
+          if grep -Eq '"mediaKind": *"reel"' "${FILES[@]}" && ! { command -v ffmpeg && command -v ffprobe; } >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          fi
+
       - name: Judge the captions
         id: judge
         if: steps.pin.outputs.count != '0'

@@ -334,6 +334,8 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          # TikTok, for reels only (docs/social/reels.md). Empty until the owner adds it.
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           SOCIAL_APPROVAL_KEY: ${{ secrets.SOCIAL_APPROVAL_KEY }}
         # No GH_TOKEN here any more (docs/social/RULINGS-SOCIAL.md A2): the poster is now
         # the sole approval-enforcement point and reads only the `approval`
