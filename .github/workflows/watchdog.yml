@@ -1250,6 +1250,27 @@ jobs:
             echo "::warning::check-reel-planner.mjs exited $STATUS - the planner is unverified, not clear."
           fi
 
+      # Who may approve a social post is a constant in the code, so any merged PR
+      # can change it. This compares it with docs/decisions.md once a day.
+      - name: Social approval values are the decided ones
+        if: (!cancelled()) && ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          ALERT_TITLE="Watchdog: who may approve a social post was changed"
+          echo "The check did not start, so nobody knows whether the values are the decided ones." > /tmp/approval-policy.md
+          if node scripts/watchdog/approval-policy-check.mjs --alert-body /tmp/approval-policy.md; then
+            scripts/watchdog/upsert-alert.sh close "$ALERT_TITLE" /tmp/approval-policy.md
+          else
+            ALERT_MENTION_FOUNDER=1 scripts/watchdog/upsert-alert.sh open "$ALERT_TITLE" /tmp/approval-policy.md
+          fi
+
       # docs/social/RULINGS-SOCIAL.md A6 — "a watchdog that reddens and emails when an
       # OPEN [BLOCKING] human action is older than 24h." Tonight's near-miss
       # (#56, the freeze, filed but not executed until a session caught it

@@ -19,6 +19,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { cardSidecarPath } from './lib/draft-taste.mjs';
 import { isReelItem } from './lib/reel-item.mjs';
+import { REEL_PLAN_ACCEPTED } from './lib/reel-policy.mjs';
 import { isTreeDraftRef } from './lib/tree-draft-ref.mjs';
 
 export const TREE_DISPATCHERS = ['sffan15-sys'];
@@ -130,7 +131,8 @@ export function evaluateGate({ actor, pr, commitAuthors, changes, drafts }) {
       continue;
     }
     // Open decision of the owner: may Tree approve reels? Until he says so, no (docs/social/reels.md).
-    if (isReelItem(item)) fail(`${q}: a reel is not approved by this workflow; nobody has decided yet that it may be`);
+    // With the plan accepted, stamp-tree-auto.mjs decides: it holds the key that proves the owner's first approvals.
+    if (isReelItem(item) && !REEL_PLAN_ACCEPTED) fail(`${q}: a reel is not approved by this workflow; nobody has decided yet that it may be`);
     for (const m of referencedMedia(item)) referenced.add(m);
   }
   for (const m of mediaFiles) {

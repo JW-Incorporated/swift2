@@ -86,6 +86,8 @@ As an asset of one GitHub release, `social-reels`. Not in git and not in Git LFS
 
 `social-reel-rehearsal.yml` (by hand, `main` only) does the same with the real keys. With `upload` it sends the video to every platform up to the last step: Instagram containers that are never published (one for each way below, with a line that says which way works), a Facebook upload that is never finished, a TikTok dry run. It also proves that the freeze can be read live.
 
+What a rehearsal with `upload` leaves behind: the containers and the unfinished upload at Meta, which are never published, and one copy of the video at Zernio, at an address that nobody is told but that is not protected. Zernio drops it after 7 days (`docs/social/tiktok.md`). The video in the release, the draft branch and the run's log are public anyway, because the repo is.
+
 ## Two things worth knowing
 
 **How Instagram gets the video.** Two ways are built; the second is tried when the first fails.
@@ -99,7 +101,22 @@ The rehearsal settles it.
 
 ## Open decision for the owner: who approves a reel
 
-Tree clears his own photo drafts. Nobody has decided that he may do so for reels, so `tree-approve-gate.mjs` refuses them, also when `reel` is an allowed kind. That leaves the owner's own approval in Discord, but its message does not show the video. So either the owner lets Tree approve reels (remove that refusal), or the Discord message has to learn to show one. Today the switches are off and Tree cannot approve; the owner's own check mark on a draft counts as soon as `reel` is an allowed kind.
+Tree clears his own photo drafts. Nobody has decided that he may do so for reels, and the message the owner gets for a photo does not show a video. So until the owner accepts the plan below, **no reel can be approved by anyone, on any path**: it gets no message, Tree's workflow refuses it, and a signature on one is refused when it is written, when it is merged and when it is posted.
+
+**The plan, built and switched off** (`REEL_PLAN_ACCEPTED` in `scripts/social/lib/reel-policy.mjs`):
+
+1. When the judge has passed it, each reel gets its own message in the existing approval channel, with the video itself, its length and platforms, from when and until when it can go out, the whole caption, and links to the stories it is made from. The file is checked against the hash in the draft before it is sent. If Discord does not keep all of it, the message is deleted and the run is red. A reel that still has no message 90 minutes after its last commit, because the scores failed, the judge never ran or the judge does not take its branch, is named once in the channel and on the PR, with the reason and the next step (`scripts/social/withheld-notice.mjs`, run beside each poll).
+2. Only a ✅ on that message counts. Not one on a message for the whole PR, for several items, or without the right video. The poll looks at the file on the message each time (its name, which holds part of the hash, and its size), so a broken message that could not be deleted cannot approve anything. The signature names the message and the hash of the video. A ✅ after the reel expired does nothing. When a ✅ does not count, the channel says why. If it says the file was changed, the reel needs a new message: `gh workflow run social-approval-notify.yml -f pr=<number>`, or wait for the daily digest (due 18:07 UTC, often hours late). Re-running an old run does not help, because it names the old commit.
+3. Only the founder who takes the decisions counts (`REEL_APPROVERS`, one Discord id). His ❌ or reply rejects a reel on any message. On a reel's own message the other founder's ✅, ❌, ✏️ or reply does nothing. For photos both still count.
+4. He approves the first five. A reel counts when it has been posted and its record carries that signature, once however many platforms it went to. `stamp-tree-auto.mjs` counts them, because it holds the key that proves a signature. Until then Tree's workflow ends without an error and says it is the owner's turn.
+5. After that Tree's workflow may approve reels too. The judge is then required, with no exception when its key is missing, and all draft checks stay.
+
+If he accepts: do steps 1, 3, 4 and 5 under "Switching on". If not: leave it.
+
+**What this cannot do**
+
+- The switch, the number five and the ids are constants in the code. Any merged PR can change them, as for photos today. `watchdog.yml` compares them with `docs/decisions.md` every day and raises an alert when they differ. That makes a change loud; it does not prevent it, and a PR that also edits the decision is not caught.
+- A reel that was posted and then taken down by hand still counts towards the five. Nothing tells us: the record in `social/posted/` is never changed, and nobody looks the post up again.
 
 ## Switching on
 
@@ -107,8 +124,8 @@ In this order. Each step alone posts nothing until the last one.
 
 1. The owner has seen and heard the first reels and says yes. Then row 5 of `docs/social/guardrails.md` changes; it is his.
 2. Put one reel on a `tree/draft/*` branch and run `social-reel-rehearsal.yml` with `upload` on. All lines must say `ok`.
-3. Add `"reel"` to `media.allowedKinds` in `social/strategy-params.json`, with the reason in `why`. Drafts can now be judged and approved.
-4. Settle the open decision above, and build what it needs.
+3. Add `"reel"` to `media.allowedKinds` in `social/strategy-params.json`, with the reason in `why`. Drafts can now be judged.
+4. When the owner accepts the plan above, set `REEL_PLAN_ACCEPTED` to `true`, with the entry in `docs/decisions.md`. Until then no reel can be approved.
 5. Set the repo variable `SOCIAL_VIDEO_ENABLED` to `true` with `scripts/ops/set-switch.mjs`. The next run posts.
 
 TikTok also needs `ZERNIO_API_KEY` in the `social` environment and `lib/platforms-tiktok.mjs`. Leave `tiktok` out of `targets` until both are there: a piece that names it is reported every run.

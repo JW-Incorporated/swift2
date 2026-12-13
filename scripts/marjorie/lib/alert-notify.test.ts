@@ -251,6 +251,8 @@ describe('wiring', () => {
         // Not in the handler table -- it predates no row and gets the
         // unknown-title default. Loud on purpose until someone classifies it.
         'Watchdog: news-worker knowledge-extract degraded for 24h',
+        // A founder decision was changed in the code: for a founder to look at.
+        'Watchdog: who may approve a social post was changed',
       ].sort(),
     );
   });
