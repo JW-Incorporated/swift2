@@ -20,6 +20,10 @@ const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
 
 /** One text block. `*word*` is set in the accent colour; `size`, `y`, `align`, `face` and `plate` come from the reel. */
 export function textHtml(item, i) {
+  const top = item.y ?? 420;
+  const foot = top + item.lines.length * (item.size ?? 150);
+  const ink = item.ink ?? '5,5,10';
+  const scrim = { down: `top:${top - 230}px;bottom:0;background:linear-gradient(rgba(${ink},0),rgba(${ink},.975) 210px)`, up: `top:0;height:${foot + 260}px;background:linear-gradient(rgba(${ink},.95),rgba(${ink},.97) ${foot + 20}px,rgba(${ink},0))` }[item.scrim];
   const css = [
     `top:${item.y ?? 420}px`, `font-size:${item.size ?? 150}px`, `text-align:${item.align ?? 'left'}`, `color:${item.color ?? '#fff'}`,
     `--accent:${item.accent ?? '#ffd166'}`, item.align === 'center' ? `left:${FRAME.width - SAFE.right}px;right:${FRAME.width - SAFE.right}px` : `left:${SAFE.left}px;right:${FRAME.width - SAFE.right}px`,
@@ -28,7 +32,7 @@ export function textHtml(item, i) {
     const loud = /^\*.*\*[.,!?]?$/.test(word);
     return `<span class="word${loud ? ' loud' : ''}">${escape(word.replaceAll('*', ''))}</span>`;
   }).join(' ')}</div>`).join('');
-  return `<div class="text ${item.face ?? 'serif'}${item.plate ? ' plate' : ''}" id="text-${i}" style="${css}">${lines}</div>`;
+  return `${scrim ? `<div class="scrim" id="scrim-${i}" style="${scrim}"></div>` : ''}<div class="text ${item.face ?? 'serif'}${item.plate ? ' plate' : ''}" id="text-${i}" style="${css}">${lines}</div>`;
 }
 
 const butterfly = (n) => `<svg class="fly" id="fly-${n}" viewBox="-50 -40 100 80"><g class="wing"><path d="M0,-4 C10,-38 46,-40 47,-16 C48,2 22,6 0,4 Z"/><path d="M0,4 C20,4 36,12 30,28 C24,40 6,28 0,8 Z" opacity=".82"/></g><g class="wing"><path d="M0,-4 C-10,-38 -46,-40 -47,-16 C-48,2 -22,6 0,4 Z"/><path d="M0,4 C-20,4 -36,12 -30,28 C-24,40 -6,28 0,8 Z" opacity=".82"/></g><ellipse rx="2.2" ry="13" cy="3" fill="#3a1030"/></svg>`;
@@ -42,6 +46,9 @@ ${face('Plain', 800, 'normal', '@fontsource/inter', 'inter-latin-800-normal.woff
 *{margin:0;box-sizing:border-box}html,body{width:${FRAME.width}px;height:${FRAME.height}px;overflow:hidden;background:${reel.backdrop ?? '#07070b'}}
 .shot,.cam,.shade,#flash,#vignette{position:absolute;inset:0}.shot{overflow:hidden;transform-origin:50% 50%}.cam{transform-origin:0 0}
 .cam.framed{border-radius:72px;overflow:hidden;box-shadow:0 0 0 10px #0c0c10,0 0 0 13px #3b3b45,0 60px 140px rgba(0,0,0,.7)}
+.glow{position:absolute;inset:0;overflow:hidden;background:#000}.glow img{position:absolute;left:-20%;top:-20%;width:140%;height:140%;filter:blur(90px) saturate(1.9) brightness(1.05)}
+.scrim{position:absolute;left:0;right:0;opacity:0}
+.line{white-space:nowrap}
 .cell{position:absolute;overflow:hidden}.cell img{position:absolute;display:block}
 .shade{background:#05050a}#flash{opacity:0}
 #vignette{background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.42) 100%)}
@@ -66,14 +73,15 @@ async function layOut({ state, films, frame, swarm }) {
     if (!el) {
       el = document.createElement('div');
       el.className = 'shot';
-      el.innerHTML = `<div class="cam">${layer.cells.map(() => '<div class="cell"><img></div>').join('')}</div><div class="shade"></div>`;
+      el.innerHTML = `<div class="glow"><img></div><div class="cam">${layer.cells.map(() => '<div class="cell"><img></div>').join('')}</div><div class="shade"></div>`;
       host.append(el);
       pool.set(key, el);
     }
     el.style.zIndex = depth;
     el.style.transform = `translate(${layer.shiftX}px,${layer.shiftY}px) scale(${layer.scale})`;
     el.style.clipPath = layer.clip;
-    const [cam, shade] = el.children;
+    const [glow, cam, shade] = el.children;
+    glow.style.display = layer.framed ? 'block' : 'none';
     cam.className = layer.framed ? 'cam framed' : 'cam';
     cam.style.transform = `translate(${layer.x}px,${layer.y}px) scale(${layer.zoom}) translate(${frame.width / 2}px,${frame.height / 2}px) rotate(${layer.tilt}deg) translate(${-frame.width / 2}px,${-frame.height / 2}px)`;
     cam.style.filter = layer.grade === 1 ? 'none' : `brightness(${layer.grade}) saturate(${1 + (layer.grade - 1) / 3})`;
@@ -83,7 +91,9 @@ async function layOut({ state, films, frame, swarm }) {
       const box = cam.children[i];
       const img = box.firstChild;
       const src = `${films[cell.scene]}/f-${String(cell.frame).padStart(5, '0')}.png`;
-      if (img.dataset.src !== src) { img.dataset.src = src; img.src = src; waits.push(img.decode()); }
+      const show = (picture) => { if (picture.dataset.src !== src) { picture.dataset.src = src; picture.src = src; waits.push(picture.decode()); } };
+      show(img);
+      if (layer.framed && i === 0) show(glow.firstChild);
       if (layer.kind === 'strips') {
         const w = frame.width / n;
         const rise = (1 - cell.show) * frame.height * (i % 2 ? 1 : -1);
@@ -94,8 +104,9 @@ async function layOut({ state, films, frame, swarm }) {
         const [w, h] = [frame.width / layer.cols, frame.height / rows];
         box.style.cssText = `left:${(i % layer.cols) * w + 3}px;top:${Math.floor(i / layer.cols) * h + 3}px;width:${w - 6}px;height:${h - 6}px;border-radius:16px;opacity:${Math.min(1, cell.show * 1.4)};transform:scale(${0.7 + 0.3 * cell.show})`;
         if (cell.crop) {
-          const full = (w - 6) / cell.crop.w;
-          img.style.cssText = `width:${full}px;left:${-cell.crop.x * full}px;top:${(-cell.crop.y * full * frame.height) / frame.width}px`;
+          const tall = frame.height / frame.width;
+          const full = Math.max((w - 6) / cell.crop.w, (h - 6) / (cell.crop.h * tall));
+          img.style.cssText = `width:${full}px;left:${-cell.crop.x * full - (cell.crop.w * full - w + 6) * cell.focus}px;top:${-cell.crop.y * full * tall}px`;
         } else img.style.cssText = 'width:100%;left:0;top:0';
       } else {
         box.style.cssText = 'inset:0';
@@ -108,6 +119,8 @@ async function layOut({ state, films, frame, swarm }) {
   for (const el of document.querySelectorAll('.text')) {
     const t = on.get(el.id);
     el.style.opacity = t ? t.opacity : 0;
+    const scrim = document.getElementById(el.id.replace('text', 'scrim'));
+    if (scrim) scrim.style.opacity = t ? t.opacity * t.scrim : 0;
     if (!t) continue;
     el.style.transform = `scale(${t.drift})`;
     el.querySelectorAll('.word').forEach((word, i) => {
@@ -135,6 +148,20 @@ async function layOut({ state, films, frame, swarm }) {
     for (const wing of fly.querySelectorAll('.wing')) wing.style.transform = `scaleX(${flap})`;
   });
   await Promise.all(waits);
+}
+
+/** Lines that run past the safe area, measured in the real type. */
+export async function overlongLines(browser, tableFile) {
+  const page = await browser.newPage({ viewport: { width: FRAME.width, height: FRAME.height } });
+  await page.goto(pathToFileURL(tableFile).href);
+  await page.evaluate(() => Promise.all([...document.fonts].map((f) => f.load())));
+  const found = await page.evaluate(({ left, right }) => [...document.querySelectorAll('.text .line')].flatMap((line) => {
+    const words = [...line.children].map((word) => word.getBoundingClientRect());
+    const [from, to] = [words[0].left, words.at(-1).right];
+    return from < left - 1 || to > right + 1 ? [`"${line.textContent}" runs from ${Math.round(from)} to ${Math.round(to)}px, outside ${left}-${right}px`] : [];
+  }), SAFE);
+  await page.close();
+  return found;
 }
 
 /** Renders frame numbers from `next()` until it returns undefined. Run several side by side. */

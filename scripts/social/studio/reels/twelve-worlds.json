@@ -3,6 +3,11 @@
  "title": "Twelve worlds",
  "track": "glasshouse",
  "scenes": {
+  "debut-world": {
+   "scene": "era-tile",
+   "era": "debut",
+   "label": false
+  },
   "debut-tile": {
    "scene": "era-tile",
    "era": "debut"
@@ -11,6 +16,18 @@
    "scene": "story-card",
    "era": "debut",
    "item": "vault-debut-wins-her-first-cma-award-the-horizon-award"
+  },
+  "debut-face": {
+   "scene": "story-card",
+   "era": "debut",
+   "item": "vault-debut-taylor-swift-the-album-arrives",
+   "seconds": 0.4,
+   "drift": 0
+  },
+  "fearless-world": {
+   "scene": "era-tile",
+   "era": "fearless",
+   "label": false
   },
   "fearless-tile": {
    "scene": "era-tile",
@@ -21,6 +38,18 @@
    "era": "fearless",
    "item": "vault-fearless-fearless-spends-11-weeks-at-no-1-a-record-for-the-whole-deca"
   },
+  "fearless-face": {
+   "scene": "story-card",
+   "era": "fearless",
+   "item": "vault-fearless-fearless-arrives-and-debuts-at-no-1-on-the-billboard-200",
+   "seconds": 0.4,
+   "drift": 0
+  },
+  "speak-now-world": {
+   "scene": "era-tile",
+   "era": "speak-now",
+   "label": false
+  },
   "speak-now-tile": {
    "scene": "era-tile",
    "era": "speak-now"
@@ -29,6 +58,18 @@
    "scene": "story-card",
    "era": "speak-now",
    "item": "vault-speak-now-the-speak-now-world-tour-opens-in-singapore"
+  },
+  "speak-now-face": {
+   "scene": "story-card",
+   "era": "speak-now",
+   "item": "vault-speak-now-speak-now-arrives-no-co-writers-allowed",
+   "seconds": 0.4,
+   "drift": 0
+  },
+  "red-world": {
+   "scene": "era-tile",
+   "era": "red",
+   "label": false
   },
   "red-tile": {
    "scene": "era-tile",
@@ -39,6 +80,18 @@
    "era": "red",
    "item": "vault-red-all-too-well-gets-its-first-tv-performance-alone-at-a-piano-"
   },
+  "red-face": {
+   "scene": "story-card",
+   "era": "red",
+   "item": "vault-red-the-red-tour-closes-as-the-highest-grossing-country-tour-of-",
+   "seconds": 0.4,
+   "drift": 0
+  },
+  "1989-world": {
+   "scene": "era-tile",
+   "era": "1989",
+   "label": false
+  },
   "1989-tile": {
    "scene": "era-tile",
    "era": "1989"
@@ -47,6 +100,16 @@
    "scene": "story-card",
    "era": "1989",
    "item": "vault-1989-1989-wins-album-of-the-year-making-her-the-first-woman-to-wi"
+  },
+  "1989-face": {
+   "scene": "story-card",
+   "era": "1989",
+   "item": "vault-1989-1989-wins-album-of-the-year-making-her-the-first-woman-to-wi"
+  },
+  "reputation-world": {
+   "scene": "era-tile",
+   "era": "reputation",
+   "label": false
   },
   "reputation-tile": {
    "scene": "era-tile",
@@ -57,6 +120,18 @@
    "era": "reputation",
    "item": "vault-reputation-breaking-a-rolling-stones-record-set-a-decade-earlier-in-alm"
   },
+  "reputation-face": {
+   "scene": "story-card",
+   "era": "reputation",
+   "item": "vault-reputation-reputation-sells-more-than-the-rest-of-the-chart-combined",
+   "seconds": 0.4,
+   "drift": 0
+  },
+  "lover-world": {
+   "scene": "era-tile",
+   "era": "lover",
+   "label": false
+  },
   "lover-tile": {
    "scene": "era-tile",
    "era": "lover"
@@ -65,6 +140,18 @@
    "scene": "story-card",
    "era": "lover",
    "item": "vault-lover-artist-of-the-decade-and-a-record-29-ama-wins"
+  },
+  "lover-face": {
+   "scene": "story-card",
+   "era": "lover",
+   "item": "vault-lover-lover-the-first-album-shes-ever-owned",
+   "seconds": 0.4,
+   "drift": 0
+  },
+  "folklore-world": {
+   "scene": "era-tile",
+   "era": "folklore",
+   "label": false
   },
   "folklore-tile": {
    "scene": "era-tile",
@@ -75,6 +162,18 @@
    "era": "folklore",
    "item": "vault-folklore-folklore-becomes-the-first-million-selling-album-of-2020-in-"
   },
+  "folklore-face": {
+   "scene": "story-card",
+   "era": "folklore",
+   "item": "vault-folklore-folklore-the-long-pond-studio-sessions-marks-her-directorial",
+   "seconds": 0.4,
+   "drift": 0
+  },
+  "evermore-world": {
+   "scene": "era-tile",
+   "era": "evermore",
+   "label": false
+  },
   "evermore-tile": {
    "scene": "era-tile",
    "era": "evermore"
@@ -83,6 +182,16 @@
    "scene": "story-card",
    "era": "evermore",
    "item": "vault-evermore-folklore-makes-her-the-first-woman-to-win-album-of-the-year-"
+  },
+  "evermore-face": {
+   "scene": "story-card",
+   "era": "evermore",
+   "item": "vault-evermore-folklore-makes-her-the-first-woman-to-win-album-of-the-year-"
+  },
+  "midnights-world": {
+   "scene": "era-tile",
+   "era": "midnights",
+   "label": false
   },
   "midnights-tile": {
    "scene": "era-tile",
@@ -93,6 +202,16 @@
    "era": "midnights",
    "item": "vault-midnights-1989-taylors-version-announced-at-the-final-us-show-on-the-d"
   },
+  "midnights-face": {
+   "scene": "story-card",
+   "era": "midnights",
+   "item": "vault-midnights-1989-taylors-version-announced-at-the-final-us-show-on-the-d"
+  },
+  "ttpd-world": {
+   "scene": "era-tile",
+   "era": "ttpd",
+   "label": false
+  },
   "ttpd-tile": {
    "scene": "era-tile",
    "era": "ttpd"
@@ -102,6 +221,18 @@
    "era": "ttpd",
    "item": "vault-ttpd-the-eras-tour-takes-its-final-bow-in-vancouver"
   },
+  "ttpd-face": {
+   "scene": "story-card",
+   "era": "ttpd",
+   "item": "vault-ttpd-an-endorsement-signed-childless-cat-lady",
+   "seconds": 0.4,
+   "drift": 0
+  },
+  "tloas-world": {
+   "scene": "era-tile",
+   "era": "tloas",
+   "label": false
+  },
   "tloas-tile": {
    "scene": "era-tile",
    "era": "tloas"
@@ -110,53 +241,104 @@
    "scene": "story-card",
    "era": "tloas",
    "item": "vault-tloas-named-to-the-nashville-songwriters-hall-of-fame-its-youngest"
+  },
+  "tloas-face": {
+   "scene": "story-card",
+   "era": "tloas",
+   "item": "vault-tloas-taylor-gets-the-2026-sherry-lansing-leadership-award-with-gr",
+   "seconds": 0.4,
+   "drift": 0
   }
  },
  "shots": [
   {
    "tiles": [
-    "debut-tile",
-    "fearless-tile",
-    "speak-now-tile",
-    "red-tile",
-    "1989-tile",
-    "reputation-tile",
-    "lover-tile",
-    "folklore-tile",
-    "evermore-tile",
-    "midnights-tile",
-    "ttpd-tile",
-    "tloas-tile"
+    "debut-face",
+    "fearless-face",
+    "speak-now-face",
+    "red-face",
+    "1989-face",
+    "reputation-face",
+    "lover-face",
+    "folklore-face",
+    "evermore-face",
+    "midnights-face",
+    "ttpd-face",
+    "tloas-face"
+   ],
+   "crop": "photo",
+   "focus": [
+    0.6,
+    0.4,
+    0.6,
+    0.5,
+    0.45,
+    0.3,
+    0.55,
+    0.65,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "cols": 3,
+   "at": 0,
+   "len": 2,
+   "speed": 0,
+   "in": 0.2,
+   "kick": 0.04,
+   "cam": [
+    {
+     "b": 0,
+     "zoom": 2.95,
+     "x": 0.5,
+     "y": 0.43
+    },
+    {
+     "b": 1.5,
+     "zoom": 1,
+     "ease": "inOut"
+    }
+   ]
+  },
+  {
+   "tiles": [
+    "debut-world",
+    "fearless-world",
+    "speak-now-world",
+    "red-world",
+    "1989-world",
+    "reputation-world",
+    "lover-world",
+    "folklore-world",
+    "evermore-world",
+    "midnights-world",
+    "ttpd-world",
+    "tloas-world"
    ],
    "crop": "tile",
    "cols": 3,
-   "at": 0,
-   "len": 4,
+   "at": 2,
+   "len": 2,
    "speed": 0,
-   "grade": 1.45,
-   "kick": 0.03,
-   "dim": {
-    "from": 0.1,
-    "to": 0
+   "grade": 1.5,
+   "kick": 0.04,
+   "enter": {
+    "type": "iris",
+    "len": 0.8,
+    "y": 0.42
    },
    "cam": [
     {
      "b": 0,
-     "zoom": 1.5,
-     "x": 0.5,
-     "y": 0.62
+     "zoom": 1
     },
     {
      "b": 1.2,
-     "zoom": 1,
-     "ease": "out"
-    },
-    {
-     "b": 3,
      "zoom": 1.03
     },
     {
-     "b": 4,
+     "b": 2,
      "zoom": 4,
      "x": 0.125,
      "y": 0.125,
@@ -169,7 +351,7 @@
    "at": 4,
    "len": 1,
    "speed": 0,
-   "grade": 1.45,
+   "grade": 1.5,
    "kick": 0.02,
    "cam": [
     {
@@ -179,7 +361,7 @@
     {
      "b": 1,
      "spot": "tile",
-     "zoom": 1.16,
+     "zoom": 1.06,
      "ease": "sine"
     }
    ]
@@ -191,11 +373,12 @@
    "speed": 1,
    "in": 0.2,
    "kick": 0.02,
+   "grade": 1.12,
    "enter": {
     "type": "punch",
     "len": 0.45,
-    "amount": 0.4,
-    "flash": 0.55,
+    "amount": 0.7,
+    "flash": 0.3,
     "color": "#e0a83c"
    },
    "cam": [
@@ -209,7 +392,7 @@
      "b": 1,
      "spot": "card",
      "fill": "width",
-     "zoom": 1.06,
+     "zoom": 0.97,
      "ease": "sine"
     }
    ]
@@ -219,7 +402,7 @@
    "at": 6,
    "len": 1,
    "speed": 0,
-   "grade": 1.45,
+   "grade": 1.5,
    "kick": 0.02,
    "enter": {
     "type": "whip",
@@ -234,7 +417,7 @@
     {
      "b": 1,
      "spot": "tile",
-     "zoom": 1.16,
+     "zoom": 1.06,
      "ease": "sine"
     }
    ]
@@ -246,11 +429,12 @@
    "speed": 1,
    "in": 0.2,
    "kick": 0.02,
+   "grade": 1.12,
    "enter": {
     "type": "punch",
     "len": 0.45,
-    "amount": 0.4,
-    "flash": 0.55,
+    "amount": 0.7,
+    "flash": 0.3,
     "color": "#f0c948"
    },
    "cam": [
@@ -264,7 +448,7 @@
      "b": 1,
      "spot": "card",
      "fill": "width",
-     "zoom": 1.06,
+     "zoom": 0.97,
      "ease": "sine"
     }
    ]
@@ -274,7 +458,7 @@
    "at": 8,
    "len": 1,
    "speed": 0,
-   "grade": 1.45,
+   "grade": 1.5,
    "kick": 0.02,
    "enter": {
     "type": "slash",
@@ -288,7 +472,7 @@
     {
      "b": 1,
      "spot": "tile",
-     "zoom": 1.16,
+     "zoom": 1.06,
      "ease": "sine"
     }
    ]
@@ -300,11 +484,12 @@
    "speed": 1,
    "in": 0.2,
    "kick": 0.02,
+   "grade": 1.12,
    "enter": {
     "type": "punch",
     "len": 0.45,
-    "amount": 0.4,
-    "flash": 0.55,
+    "amount": 0.7,
+    "flash": 0.3,
     "color": "#b06be0"
    },
    "cam": [
@@ -318,7 +503,7 @@
      "b": 1,
      "spot": "card",
      "fill": "width",
-     "zoom": 1.06,
+     "zoom": 0.97,
      "ease": "sine"
     }
    ]
@@ -328,7 +513,7 @@
    "at": 10,
    "len": 1,
    "speed": 0,
-   "grade": 1.45,
+   "grade": 1.5,
    "kick": 0.02,
    "enter": {
     "type": "whip",
@@ -343,7 +528,7 @@
     {
      "b": 1,
      "spot": "tile",
-     "zoom": 1.16,
+     "zoom": 1.06,
      "ease": "sine"
     }
    ]
@@ -355,11 +540,12 @@
    "speed": 1,
    "in": 0.2,
    "kick": 0.02,
+   "grade": 1.12,
    "enter": {
     "type": "punch",
     "len": 0.45,
-    "amount": 0.4,
-    "flash": 0.55,
+    "amount": 0.7,
+    "flash": 0.3,
     "color": "#d8433a"
    },
    "cam": [
@@ -373,7 +559,7 @@
      "b": 1,
      "spot": "card",
      "fill": "width",
-     "zoom": 1.06,
+     "zoom": 0.97,
      "ease": "sine"
     }
    ]
@@ -383,7 +569,7 @@
    "at": 12,
    "len": 1,
    "speed": 0,
-   "grade": 1.45,
+   "grade": 1.5,
    "kick": 0.02,
    "enter": {
     "type": "whip",
@@ -398,7 +584,7 @@
     {
      "b": 1,
      "spot": "tile",
-     "zoom": 1.16,
+     "zoom": 1.06,
      "ease": "sine"
     }
    ]
@@ -410,11 +596,12 @@
    "speed": 1,
    "in": 0.2,
    "kick": 0.02,
+   "grade": 1.12,
    "enter": {
     "type": "punch",
     "len": 0.45,
-    "amount": 0.4,
-    "flash": 0.55,
+    "amount": 0.7,
+    "flash": 0.3,
     "color": "#6fb7d8"
    },
    "cam": [
@@ -428,7 +615,7 @@
      "b": 1,
      "spot": "card",
      "fill": "width",
-     "zoom": 1.06,
+     "zoom": 0.97,
      "ease": "sine"
     }
    ]
@@ -438,7 +625,7 @@
    "at": 14,
    "len": 1,
    "speed": 0,
-   "grade": 1.45,
+   "grade": 1.5,
    "kick": 0.02,
    "enter": {
     "type": "slash",
@@ -452,7 +639,7 @@
     {
      "b": 1,
      "spot": "tile",
-     "zoom": 1.16,
+     "zoom": 1.06,
      "ease": "sine"
     }
    ]
@@ -464,11 +651,12 @@
    "speed": 1,
    "in": 0.2,
    "kick": 0.02,
+   "grade": 1.12,
    "enter": {
     "type": "punch",
     "len": 0.45,
-    "amount": 0.4,
-    "flash": 0.55,
+    "amount": 0.7,
+    "flash": 0.3,
     "color": "#d6d6d6"
    },
    "cam": [
@@ -482,7 +670,7 @@
      "b": 1,
      "spot": "card",
      "fill": "width",
-     "zoom": 1.06,
+     "zoom": 0.97,
      "ease": "sine"
     }
    ]
@@ -492,7 +680,7 @@
    "at": 16,
    "len": 1,
    "speed": 0,
-   "grade": 1.45,
+   "grade": 1.5,
    "kick": 0.02,
    "enter": {
     "type": "whip",
@@ -507,7 +695,7 @@
     {
      "b": 1,
      "spot": "tile",
-     "zoom": 1.16,
+     "zoom": 1.06,
      "ease": "sine"
     }
    ]
@@ -519,11 +707,12 @@
    "speed": 1,
    "in": 0.2,
    "kick": 0.02,
+   "grade": 1.12,
    "enter": {
     "type": "punch",
     "len": 0.45,
-    "amount": 0.4,
-    "flash": 0.55,
+    "amount": 0.7,
+    "flash": 0.3,
     "color": "#f07fb8"
    },
    "cam": [
@@ -537,7 +726,7 @@
      "b": 1,
      "spot": "card",
      "fill": "width",
-     "zoom": 1.06,
+     "zoom": 0.97,
      "ease": "sine"
     }
    ]
@@ -547,11 +736,11 @@
    "at": 18,
    "len": 1,
    "speed": 0,
-   "grade": 1.45,
+   "grade": 1.5,
    "kick": 0.02,
    "enter": {
     "type": "iris",
-    "len": 0.9
+    "len": 0.7
    },
    "cam": [
     {
@@ -561,7 +750,8 @@
     {
      "b": 1,
      "spot": "tile",
-     "zoom": 1.08
+     "zoom": 1.06,
+     "ease": "sine"
     }
    ]
   },
@@ -572,9 +762,11 @@
    "speed": 1,
    "in": 0.2,
    "kick": 0.02,
+   "grade": 1.12,
    "enter": {
     "type": "iris",
-    "len": 0.8
+    "len": 0.6,
+    "y": 0.35
    },
    "cam": [
     {
@@ -587,7 +779,7 @@
      "b": 1,
      "spot": "card",
      "fill": "width",
-     "zoom": 1.06,
+     "zoom": 0.97,
      "ease": "sine"
     }
    ]
@@ -597,11 +789,11 @@
    "at": 20,
    "len": 1,
    "speed": 0,
-   "grade": 1.45,
+   "grade": 1.5,
    "kick": 0.02,
    "enter": {
     "type": "iris",
-    "len": 0.9
+    "len": 0.7
    },
    "cam": [
     {
@@ -611,7 +803,8 @@
     {
      "b": 1,
      "spot": "tile",
-     "zoom": 1.08
+     "zoom": 1.06,
+     "ease": "sine"
     }
    ]
   },
@@ -622,9 +815,11 @@
    "speed": 1,
    "in": 0.2,
    "kick": 0.02,
+   "grade": 1.12,
    "enter": {
     "type": "iris",
-    "len": 0.8
+    "len": 0.6,
+    "y": 0.35
    },
    "cam": [
     {
@@ -637,7 +832,7 @@
      "b": 1,
      "spot": "card",
      "fill": "width",
-     "zoom": 1.06,
+     "zoom": 0.97,
      "ease": "sine"
     }
    ]
@@ -647,12 +842,11 @@
    "at": 22,
    "len": 0.5,
    "speed": 0,
-   "grade": 1.45,
+   "grade": 1.5,
    "kick": 0.02,
    "enter": {
-    "type": "flash",
-    "flash": 0.4,
-    "color": "#8a7fe0"
+    "type": "punch",
+    "len": 0.3
    },
    "cam": [
     {
@@ -662,7 +856,7 @@
     {
      "b": 0.5,
      "spot": "tile",
-     "zoom": 1.16,
+     "zoom": 1.06,
      "ease": "sine"
     }
    ]
@@ -674,6 +868,7 @@
    "speed": 1,
    "in": 0.2,
    "kick": 0.02,
+   "grade": 1.12,
    "enter": {
     "type": "cut"
    },
@@ -688,7 +883,7 @@
      "b": 0.5,
      "spot": "card",
      "fill": "width",
-     "zoom": 1.06,
+     "zoom": 0.97,
      "ease": "sine"
     }
    ]
@@ -698,12 +893,11 @@
    "at": 23,
    "len": 0.5,
    "speed": 0,
-   "grade": 1.45,
+   "grade": 1.5,
    "kick": 0.02,
    "enter": {
-    "type": "flash",
-    "flash": 0.4,
-    "color": "#e8e8e8"
+    "type": "punch",
+    "len": 0.3
    },
    "cam": [
     {
@@ -713,7 +907,7 @@
     {
      "b": 0.5,
      "spot": "tile",
-     "zoom": 1.16,
+     "zoom": 1.06,
      "ease": "sine"
     }
    ]
@@ -725,6 +919,7 @@
    "speed": 1,
    "in": 0.2,
    "kick": 0.02,
+   "grade": 1.12,
    "enter": {
     "type": "cut"
    },
@@ -739,6 +934,33 @@
      "b": 0.5,
      "spot": "card",
      "fill": "width",
+     "zoom": 0.97,
+     "ease": "sine"
+    }
+   ]
+  },
+  {
+   "scene": "tloas-tile",
+   "at": 24,
+   "len": 1.25,
+   "speed": 0,
+   "grade": 1.5,
+   "kick": 0.02,
+   "enter": {
+    "type": "punch",
+    "len": 0.9,
+    "amount": 1.2,
+    "flash": 0.9,
+    "color": "#ff8a1e"
+   },
+   "cam": [
+    {
+     "b": 0,
+     "spot": "tile"
+    },
+    {
+     "b": 1.25,
+     "spot": "tile",
      "zoom": 1.06,
      "ease": "sine"
     }
@@ -746,17 +968,15 @@
   },
   {
    "scene": "tloas-card",
-   "at": 24,
-   "len": 2,
+   "at": 25.25,
+   "len": 1.25,
    "speed": 1,
    "in": 0.2,
    "kick": 0.02,
+   "grade": 1.12,
    "enter": {
-    "type": "punch",
-    "len": 0.9,
-    "amount": 0.9,
-    "flash": 1,
-    "color": "#ff8a1e"
+    "type": "slash",
+    "len": 0.4
    },
    "cam": [
     {
@@ -766,35 +986,103 @@
      "zoom": 1
     },
     {
-     "b": 2,
+     "b": 1.25,
      "spot": "card",
      "fill": "width",
-     "zoom": 1.06,
+     "zoom": 0.97,
      "ease": "sine"
     }
    ]
   },
   {
-   "scene": "tloas-tile",
-   "at": 26,
+   "tiles": [
+    "debut-face",
+    "fearless-face",
+    "speak-now-face",
+    "red-face",
+    "1989-face",
+    "reputation-face",
+    "lover-face",
+    "folklore-face",
+    "evermore-face",
+    "midnights-face",
+    "ttpd-face",
+    "tloas-face"
+   ],
+   "crop": "photo",
+   "focus": [
+    0.6,
+    0.4,
+    0.6,
+    0.5,
+    0.45,
+    0.3,
+    0.55,
+    0.65,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "cols": 3,
+   "at": 26.5,
    "len": 2,
+   "in": 0.2,
    "speed": 0,
-   "grade": 1.45,
    "kick": 0.02,
    "enter": {
-    "type": "slash",
-    "len": 0.5
+    "type": "punch",
+    "len": 0.4,
+    "amount": 0.3,
+    "flash": 0.4
    },
    "cam": [
     {
      "b": 0,
-     "spot": "tile",
-     "zoom": 1.3
+     "zoom": 2.95,
+     "x": 0.8333333333333334,
+     "y": 0.875,
+     "ease": "inOut"
+    },
+    {
+     "b": 0.35,
+     "zoom": 2.95,
+     "x": 0.8333333333333334,
+     "y": 0.875,
+     "ease": "inOut"
+    },
+    {
+     "b": 0.7,
+     "zoom": 2.95,
+     "x": 0.5,
+     "y": 0.875,
+     "ease": "inOut"
+    },
+    {
+     "b": 0.9,
+     "zoom": 2.95,
+     "x": 0.5,
+     "y": 0.875,
+     "ease": "inOut"
+    },
+    {
+     "b": 1.2,
+     "zoom": 2.95,
+     "x": 0.16666666666666666,
+     "y": 0.375,
+     "ease": "inOut"
+    },
+    {
+     "b": 1.4,
+     "zoom": 2.95,
+     "x": 0.16666666666666666,
+     "y": 0.375,
+     "ease": "inOut"
     },
     {
      "b": 2,
-     "spot": "tile",
-     "ease": "sine"
+     "zoom": 1,
+     "ease": "inOut"
     }
    ]
   },
@@ -815,30 +1103,27 @@
    ],
    "crop": "tile",
    "cols": 3,
-   "at": 28,
-   "len": 4,
+   "at": 28.5,
+   "len": 3.5,
    "speed": 0,
-   "grade": 1.45,
+   "grade": 1.5,
    "dim": {
     "from": 0,
-    "to": 0.3
+    "to": 0.62
+   },
+   "enter": {
+    "type": "iris",
+    "len": 0.7,
+    "y": 0.42
    },
    "cam": [
     {
      "b": 0,
-     "zoom": 4,
-     "x": 0.79,
-     "y": 0.875
+     "zoom": 1
     },
     {
-     "b": 1.6,
-     "zoom": 1,
-     "ease": "inOut"
-    },
-    {
-     "b": 4,
-     "zoom": 1.05,
-     "y": 0.55,
+     "b": 3.5,
+     "zoom": 1.06,
      "ease": "sine"
     }
    ]
@@ -847,39 +1132,39 @@
  "text": [
   {
    "at": 0,
-   "len": 1.9,
+   "len": 2,
    "lines": [
     "twelve",
     "eras"
    ],
-   "size": 270,
-   "y": 640,
+   "size": 258,
+   "y": 940,
    "hard": true,
    "align": "center"
   },
   {
-   "at": 1.95,
+   "at": 2,
    "len": 1.9,
    "lines": [
     "twelve",
-    "worlds"
+    "*worlds*"
    ],
-   "size": 270,
-   "y": 640,
+   "size": 258,
+   "y": 940,
    "align": "center",
-   "step": 0.12
+   "accent": "#ffd166"
   },
   {
-   "at": 29,
-   "len": 1.5,
+   "at": 28.8,
+   "len": 1.7,
    "lines": [
     "which is",
-    "yours?"
+    "*yours?*"
    ],
    "size": 205,
    "y": 720,
    "align": "center",
-   "step": 0.08
+   "accent": "#ffd166"
   },
   {
    "at": 30.5,
@@ -887,7 +1172,7 @@
    "lines": [
     "longlivets.com"
    ],
-   "size": 122,
+   "size": 118,
    "y": 860,
    "align": "center",
    "face": "plain",

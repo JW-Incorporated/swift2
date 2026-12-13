@@ -10,7 +10,7 @@
 //                       between runs and only new scenes are filmed
 //   --refilm <a,b|all>  film these scenes again
 //   --proof <n>         no video: n frames a second on one contact sheet, <id>-proof.png
-//   --workers <n>       pages drawing side by side (default 5)
+//   --workers <n>       pages drawing side by side (default 2)
 //   --base-url <url>    default https://www.longlivets.com
 //
 // Needs Playwright's chromium plus ffmpeg and ffprobe on PATH.
@@ -27,18 +27,18 @@ import { graySample, probeFile } from '../lib/video-capture.mjs';
 import { VIDEO_BOUNDS } from '../lib/video-library.mjs';
 import { DEFAULT_BASE_URL, POSTER_SIZE, isBlankFrame, mp4Layout, validateProbe } from '../lib/video-render.mjs';
 import { auditFilms, auditText } from './audit.mjs';
-import { cutFrames, tableHtml } from './cutting-room.mjs';
+import { cutFrames, overlongLines, tableHtml } from './cutting-room.mjs';
 import { filmScene, frameName } from './film.mjs';
 import { toWav } from './music/dsp.mjs';
 import { faults, listen } from './music/listen.mjs';
 import { renderTrack } from './music/tracks.mjs';
-import { sceneFor } from './scenes.mjs';
+import { SCENES, sceneFor } from './scenes.mjs';
 import { FRAME, SAFE, resolveReel, usedFilm } from './timeline.mjs';
 
 const run = promisify(execFile);
 const ffmpeg = (args) => run('ffmpeg', ['-y', '-loglevel', 'error', ...args], { windowsHide: true, maxBuffer: 16 * 1024 * 1024 });
 const CRF_LADDER = [17, 19, 21, 23, 26];
-const FILM_CREWS = 4;
+const FILM_CREWS = 2;
 
 export function parseArgs(argv) {
   const out = {};
@@ -50,8 +50,8 @@ export function parseArgs(argv) {
   return out;
 }
 
-/** A film is named after what was asked for, so two reels asking for the same shot share it. */
-export const filmKey = (options) => `${options.scene}-${createHash('sha1').update(JSON.stringify(options)).digest('hex').slice(0, 10)}`;
+/** A film is named after what was asked for and the script that shot it: reels share films, and an edited scene is filmed again. */
+export const filmKey = (options) => `${options.scene}-${createHash('sha1').update(JSON.stringify(options) + SCENES[options.scene]).digest('hex').slice(0, 10)}`;
 
 /** Findings for a finished reel: the video library's bounds for the picture, one stereo AAC track for the sound. */
 export function validateReel(probe, { bytes, layout }) {
@@ -84,7 +84,7 @@ async function filmAll(browser, reel, { workDir, baseUrl, refilm }) {
 async function encode(frames, wav, file) {
   for (const crf of CRF_LADDER) {
     await ffmpeg(['-framerate', String(FRAME.fps), '-i', path.join(frames, 'f-%05d.png'), '-i', wav,
-      '-vf', 'scale=out_color_matrix=bt709:out_range=tv,setsar=1,format=yuv420p', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', String(crf),
+      '-vf', 'scale=out_color_matrix=bt709:out_range=tv,setsar=1,format=yuv420p', '-c:v', 'libx264', '-threads', '4', '-profile:v', 'high', '-preset', 'slow', '-crf', String(crf),
       '-bf', '0', '-g', String(FRAME.fps * 2), '-r', String(FRAME.fps), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
       '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-map_metadata', '-1', '-movflags', '+faststart', '-use_editlist', '0', file]);
     const { size } = await stat(file);
@@ -93,7 +93,7 @@ async function encode(frames, wav, file) {
   throw new Error(`${path.basename(file)} is over ${VIDEO_BOUNDS.maxBytes} bytes even at CRF ${CRF_LADDER.at(-1)}`);
 }
 
-export async function renderReel({ reelFile, outDir, workDir, baseUrl = DEFAULT_BASE_URL, refilm = [], workers = 5, proof = 0 }) {
+export async function renderReel({ reelFile, outDir, workDir, baseUrl = DEFAULT_BASE_URL, refilm = [], workers = 2, proof = 0 }) {
   const started = Date.now();
   const reel = JSON.parse(await readFile(reelFile, 'utf8'));
   const browser = await chromium.launch();
@@ -108,6 +108,8 @@ export async function renderReel({ reelFile, outDir, workDir, baseUrl = DEFAULT_
     await mkdir(path.dirname(tableFile), { recursive: true });
     await mkdir(outDir, { recursive: true });
     await writeFile(tableFile, tableHtml(reel));
+    const tooWide = await overlongLines(browser, tableFile);
+    if (tooWide.length) throw new Error(`reel "${reel.id}" is refused:\n  ${tooWide.join('\n  ')}`);
     const draw = (outDirectory, count, options) => {
       let n = 0;
       const step = options?.step ?? 1;
@@ -161,7 +163,7 @@ async function main() {
     workDir: path.resolve(args['work-dir'] ?? path.join(os.tmpdir(), 'reel-studio')),
     baseUrl: args['base-url'] ? new URL(args['base-url']).origin : DEFAULT_BASE_URL,
     refilm: args.refilm ? args.refilm.split(',') : [],
-    workers: Number(args.workers ?? 5),
+    workers: Number(args.workers ?? 2),
     proof: Number(args.proof ?? 0),
   });
   console.log(JSON.stringify(result));

@@ -136,6 +136,7 @@ function layerAt(reel, films, shot, index, beat, incoming, enter, enterBeat) {
       scene: id,
       frame: frameAt(films[id], shot.scene ? t : t + (shot.stagger ?? 0) * n),
       crop: shot.crops?.[n],
+      focus: shot.focus?.[n] ?? 0.5,
       show: shot.reveal ? snappy((local - n * shot.reveal) / 0.5) : 1,
     })),
     grade: shot.grade ?? 1,
@@ -150,7 +151,7 @@ function textAt(item, i, beat) {
   if (local < 0 || local >= item.len) return null;
   const out = clamp((item.len - local) / (item.fade ?? 0.2), 0, 1);
   const words = item.lines.join('\n').split(/\s+/).length;
-  return { id: i, opacity: item.hard ? 1 : out, parts: Array.from({ length: words }, (_, n) => (item.hard ? 1 : snappy((local - n * (item.step ?? 0)) / 0.45))), drift: 1 + 0.02 * local };
+  return { id: i, opacity: item.hard ? 1 : out, scrim: item.hard ? 1 : clamp(local / 0.35, 0, 1), parts: Array.from({ length: words }, (_, n) => (item.hard ? 1 : snappy((local - n * (item.step ?? 0)) / 0.45))), drift: 1 + 0.02 * local };
 }
 
 /** Everything on screen at `seconds`: layers bottom to top, words, colour flash, butterflies. */

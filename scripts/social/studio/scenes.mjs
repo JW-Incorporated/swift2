@@ -8,6 +8,7 @@ import { STAGE } from './stage.mjs';
 
 const eraPath = (era) => `/?era=${encodeURIComponent(era)}`;
 const lensPath = (lens) => `/?lens=${encodeURIComponent(lens)}`;
+const SHEET_BARE = `${SHEET_CHROME_SELECTORS.join(',')} { display: none !important }`;
 const BARE = 'body > * nav.fixed, nav.fixed { display: none !important }';
 
 /** Walks the page once so lazy images are in, then returns to `top`. */
@@ -97,9 +98,9 @@ export const SCENES = {
   }),
 
   /** One tile of the era menu, held still, its label raised clear of the apps' captions. Spot: `tile`. */
-  'era-tile': ({ era, scale = 5 }) => ({
+  'era-tile': ({ era, scale = 5, label = true }) => ({
     path: eraPath('tloas'), scale,
-    css: '.era-tile > div:last-of-type { bottom: 24% !important; transform: scale(1.35); transform-origin: 0 100% } .era-tile > span { display: none !important }',
+    css: `.era-tile > div:last-of-type { ${label ? 'bottom: 24% !important; transform: scale(1.3); transform-origin: 0 100%' : 'display: none !important'} } .era-tile > span { display: none !important }`,
     prepare: async (page) => {
       await page.getByRole('button', { name: /open the eras menu/ }).first().click();
       await page.waitForTimeout(900);
@@ -112,9 +113,9 @@ export const SCENES = {
     },
   }),
 
-  /** One story card in its era's colours, drifting up. Spot: `card`. */
+  /** One story card alone in its era's colours, drifting up. Spots: `card`, `photo`. */
   'story-card': ({ era, item, drift = 46, seconds = 1.8, scale = 3 }) => ({
-    path: eraPath(era), scale, css: BARE,
+    path: eraPath(era), scale, css: `${BARE} [data-ll-topbar], .sticky { visibility: hidden !important } [data-ll-item]:not([data-ll-item="${item}"]) { visibility: hidden !important }`,
     prepare: async (page) => {
       await hideLyrics(page);
       const card = page.locator(`[data-ll-item="${item}"]`);
@@ -127,7 +128,9 @@ export const SCENES = {
     },
     play: async (d) => {
       await d.scroll(drift / 2, seconds / 2, 'linear');
-      await d.spot('card', d.page.locator(`[data-ll-item="${item}"]`));
+      const card = d.page.locator(`[data-ll-item="${item}"]`);
+      await d.spot('card', card);
+      await d.spot('photo', card.locator('img').first());
       await d.scroll(drift / 2, seconds / 2, 'linear');
     },
   }),
@@ -171,7 +174,7 @@ export const SCENES = {
 
   /** A story card is tapped and opens into its own page. */
   'story-open': ({ era, item, seconds = 1.4, read = 260 }) => ({
-    path: eraPath(era), css: BARE,
+    path: eraPath(era), css: `${BARE} ${SHEET_BARE}`,
     prepare: async (page) => {
       await hideLyrics(page);
       await warm(page, { distance: 4500, top: 0 });
@@ -191,7 +194,7 @@ export const SCENES = {
   /** One story's own page, sliding from `start`. Its round buttons stay off camera. */
   'story-page': ({ item, start = 0, distance = 120, seconds = 2.4, ease = 'sine', scale }) => ({
     path: `/?item=${encodeURIComponent(item)}`, scale,
-    css: `${SHEET_CHROME_SELECTORS.join(',')} { display: none !important }`,
+    css: SHEET_BARE,
     prepare: async (page) => {
       const sheet = page.getByRole('dialog').first();
       for (const top of [start / 2, start + distance, start]) {
@@ -249,30 +252,31 @@ export const SCENES = {
     },
   }),
 
-  /** The trail list of the Clue Web, then one trail is chosen. */
-  'trail-pick': ({ trail, seconds = 0.8 }) => ({
+  /** The trail list of the Clue Web going by; then `trail` is chosen, unless `tap` is false. */
+  'trail-pick': ({ trail, seconds = 0.8, distance = 260, roll = 0.8, tap = true, lead = 260 }) => ({
     path: lensPath('easter-eggs'), css: BARE,
     prepare: async (page) => {
       await centreOf(page.getByRole('button', { name: new RegExp(trail) }).first());
-      await page.evaluate(() => scrollBy({ top: -260, behavior: 'instant' }));
+      await page.evaluate((y) => scrollBy({ top: -y, behavior: 'instant' }), lead);
       await page.waitForTimeout(900);
     },
     play: async (d) => {
-      await d.scroll(260, 0.8);
+      await d.scroll(distance, roll, tap ? 'inOut' : 'sine');
+      if (!tap) return;
       await d.tap(d.page.getByRole('button', { name: new RegExp(trail) }).first(), 'pick', 0.3);
       await d.lift(0.12);
       await d.hold(seconds);
     },
   }),
 
-  /** The Decode: a planted clue, the button, the payoff opening. */
-  decode: ({ clue, seconds = 1.6, scale }) => ({
-    path: lensPath('hidden-clues'), scale, css: BARE,
+  /** The Decode: one planted clue alone, `top` px down the screen, the button, the payoff opening. */
+  decode: ({ clue, seconds = 1.6, scale, top = 215 }) => ({
+    path: lensPath('hidden-clues'), scale, css: `${BARE} [id^="decode-card-"]:not(#decode-card-${clue}) { visibility: hidden !important }`,
     prepare: async (page) => {
       const card = page.locator(`#decode-card-${clue}`);
       await centreOf(card);
       await page.waitForTimeout(700);
-      await centreOf(card);
+      await card.evaluate((el, y) => scrollBy({ top: el.getBoundingClientRect().top - y, behavior: 'instant' }), top);
       await page.waitForTimeout(500);
     },
     play: async (d) => {
