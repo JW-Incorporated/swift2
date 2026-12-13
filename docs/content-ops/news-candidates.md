@@ -27,6 +27,14 @@ so far".
 
 Stories: 102
 
+## Taylor Swift's Bedroom Design Emphasizes Comfort and Aesthetic Appeal
+
+- first seen: 2026-12-13 05:37 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's bedroom is designed with dusty rose and cream tones, reflecting a style that focuses on comfort and neuroaesthetic principles. This design choice showcases her unique taste in home decor.
+- sources:
+  - [unverified] Yahoo — https://shopping.yahoo.com/home-garden/home-decor/articles/forget-minimalism-taylor-swift-dusty-050000317.html
+
 ## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
 
 - first seen: 2026-12-13 05:37 UTC | category: relationship | importance: 6
@@ -34,14 +42,6 @@ Stories: 102
 - summary: Travis Kelce's recent two-word comment on Instagram has led to speculation regarding Taylor Swift's potential pregnancy. Details remain unclear as fans discuss the implications of his remark.
 - sources:
   - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/music/news/did-travis-kelce-hint-at-taylor-swifts-pregnancy-nfl-stars-two-word-instagram-comment-on-a-podcast-clip-has-fans-divided/articleshow/136692323.cms
-
-## Taylor Swift's Bedroom Design Emphasizes Comfort and Aesthetic Appeal
-
-- first seen: 2026-12-13 05:37 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's bedroom is designed with dusty rose and cream tones, reflecting a style that focuses on comfort and neuroaesthetic principles. This design choice showcases her unique taste in home decor.
-- sources:
-  - [unverified] Homes and Gardens — https://www.homesandgardens.com/celebrity-homes/taylor-swift-rose-and-cream-bedroom
 
 ## Bengals-Chiefs Game Information
 
