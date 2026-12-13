@@ -9,10 +9,11 @@ import type { ExtractedCurrentItem, ExtractedFact } from './types';
 // phrase is reworded before screening; the rest of the fact still meets every rule. The narrower
 // output rules are no substitute: they miss "Taylor Swift was sued" and still hit "was voted". A dismissed
 // lawsuit stays a hit: every rewording tried also let "dismissed the tax evasion lawsuit" through.
-const REVEALS_NEWS = /\brevealing(?=\s+(?:the|her|his|their|its|a|an)\s+(?:(?!(?:in|on|at|of|with|for|from|and|to|under)\s)[\w'’-]+\s+){0,3}(?:track\s?list|tracks?|titles?|cover|artwork|release|dates?|names?|albums?|songs?|singles?|set\s?list|line-?up|tour)\b)/gi;
+// A bare "name" or "date" is not enough: it may be a child's name or a surgery date.
+const REVEALS_NEWS = /\brevealing(?=\s+(?:the|her|his|their|its|a|an)\s+(?:(?!(?:in|on|at|of|with|for|from|and|to|under)\s)[\w'’-]+\s+){0,3}(?:track\s?list|tracks?|titles?|cover|artwork|release|albums?|songs?|singles?|set\s?list|line-?up|tour|names?\s+of\s+(?:the|her|his|their)\s+(?:[\w'’-]+\s+){0,2}(?:albums?|songs?|singles?|tour))\b)/gi;
 const VOTED_AWARD = /\b(was|were|been|being|is)\s+voted(?=\s+(?:the\s+)?(?:(?:best|favou?rite|top|greatest)\b|(?:[\w'’-]+\s+){1,4}of\s+the\s+(?:year|decade|century)\b))/gi;
 /** Never reworded: the phrase is ordinary, its subject is not. */
-const SENSITIVE = /\b(?:due|bab(?:y|ies)|wedding|lovers?|boyfriends?|exes|sexiest|hottest)\b/i;
+const SENSITIVE = /\b(?:due|hospital|bab(?:y|ies)|wedding|lovers?|boyfriends?|exes|sexiest|hottest)\b/i;
 const POLITICAL = /\b(?:trump|biden|harris|democrat|republican|liberal|conservative|ballot|election|endors|politic|president|candidate|senat|vot(?:e|ed|ing)\s+(?:for|against))/i;
 
 function plainNews(text: string): string {
