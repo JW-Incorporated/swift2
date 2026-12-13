@@ -31,7 +31,7 @@ PR/issue numbers and platform names only, never headlines, captions, URLs or use
 
 | Check | What it measures | Yellow / red |
 |---|---|---|
-| N1 | Age of the newest item on the live news feed (`updatedAt`) | over 30h / over 60h |
+| N1 | Age of the newest item on the live news feed (`updatedAt`), with the stories the worker judged in 48h | no new item for 7 days / empty feed, or over 60h with fewer than 5 judged. Worker numbers unreadable: over 30h / over 60h |
 | N2 | Every visible live item passes the publish gate (image included) | never / any failure |
 | N3 | Share of the current era's curated moments with a video (seed file) | under 30% / under 15% |
 | N3L | Live items from the last 14 days with a video | shown only, never counted |
@@ -80,6 +80,10 @@ when that holds for the newest 3 cycles, and only for the first 6 days. After th
 named in the line but no longer colours it, so a channel that closed or is out of season cannot keep
 the page yellow. A whole group with nothing new (`groupsWithoutNews`) has no such limit: N5 stays yellow
 and the 7-day rule turns it red.
+
+**N1: quiet or broken.** An old newest item is normal when the worker judges stories and none is
+important enough; the line then says "quiet: N judged in 48h". Judged = `skipped + v2Held + dedupeMerged +
+dedupeDiscarded`. Worker runs that fail but finish their cycle are N4's job, not N1's (decision 2026-12-12).
 
 **N4–N6 and the stats file.** They read `docs/content-ops/news-cycle-stats.json` on the
 `news-digest` branch (the worker's rolling 7 days of counts-only cycle stats, oldest first)

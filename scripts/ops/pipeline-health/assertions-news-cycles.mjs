@@ -20,6 +20,20 @@ export function readCycles(input) {
     .sort((a, b) => a.t - b.t);
 }
 
+const JUDGED_KEYS = ['skipped', 'v2Held', 'dedupeMerged', 'dedupeDiscarded'];
+
+/**
+ * Stories the worker reached a decision on in the last `hours` without publishing them as new: not relevant,
+ * held, or already covered. Deferred and errored stories are in none of these counts, and `newStories` would
+ * count stories nobody judged. Null when the numbers cannot be read.
+ */
+export function judgedStories(input, now, hours) {
+  const cycles = readCycles(input);
+  if (!cycles?.some((c) => JUDGED_KEYS.every((k) => Number.isFinite(c.stats[k])))) return null;
+  const recent = cycles.filter((c) => c.t >= now - hours * HOUR && c.t <= now);
+  return JUDGED_KEYS.reduce((sum, key) => sum + sumOf(recent, key), 0);
+}
+
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);
   const m = Math.floor(s.length / 2);

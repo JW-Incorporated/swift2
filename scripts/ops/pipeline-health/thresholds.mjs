@@ -1,5 +1,9 @@
 export const N1_YELLOW_H = 30;
 export const N1_RED_H = 60;
+/** Past N1_RED_H, N1 is red only when the worker judged fewer stories than this in the window (decision 2026-12-12). */
+export const N1_JUDGED_WINDOW_H = 48;
+export const N1_MIN_JUDGED = 5;
+export const N1_QUIET_YELLOW_D = 7;
 
 export const N3_YELLOW_SHARE = 0.3;
 export const N3_RED_SHARE = 0.15;
