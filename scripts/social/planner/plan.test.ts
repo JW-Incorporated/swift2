@@ -12,7 +12,9 @@ import { STARTING_WEEK, WEEK_TOTAL, readMix } from './mix.mjs';
 import { queueItem } from './record.mjs';
 import { drawnFindings } from './scenes.mjs';
 
-type Slot = { date: string; kind: string; waiting?: boolean; piece?: any };
+// The plan's records are plain JSON to these tests.
+type Loose = ReturnType<typeof JSON.parse>;
+type Slot = { date: string; kind: string; waiting?: boolean; piece?: Loose };
 const FROM = '2026-12-14';
 const plan = async (extra = {}) => (await makePlan({ from: FROM, today: FROM, days: 14, ledger: [], world: makeWorld(), ...extra })) as { slots: Slot[] };
 const ids = (slots: Slot[]) => slots.map((s) => `${s.date} ${s.piece?.reel.id ?? 'waiting'} ${s.piece?.reel.track ?? ''}`);
@@ -28,11 +30,11 @@ describe('the plan', () => {
 
   it('never repeats a story, a subject, a tune or the last openings and moods', async () => {
     const pieces = (await plan()).slots.flatMap((s) => s.piece ?? []);
-    const entries = pieces.map((p: any) => p.entry);
-    const main = entries.filter((e: any) => e.kind !== 'clue').flatMap((e: any) => e.stories);
+    const entries = pieces.map((p: Loose) => p.entry);
+    const main = entries.filter((e: Loose) => e.kind !== 'clue').flatMap((e: Loose) => e.stories);
     expect(new Set(main).size).toBe(main.length);
-    for (const part of ['key', 'id', 'track']) expect(new Set(entries.map((e: any) => e[part])).size).toBe(entries.length);
-    entries.slice(1).forEach((e: any, i: number) => { expect(e.opening).not.toBe(entries[i].opening); expect(e.mood).not.toBe(entries[i].mood); });
+    for (const part of ['key', 'id', 'track']) expect(new Set(entries.map((e: Loose) => e[part])).size).toBe(entries.length);
+    entries.slice(1).forEach((e: Loose, i: number) => { expect(e.opening).not.toBe(entries[i].opening); expect(e.mood).not.toBe(entries[i].mood); });
   });
 
   it('keeps to the limits of a day and a week', async () => {
@@ -54,7 +56,7 @@ describe('the plan', () => {
     const ledger = first.slots.flatMap((s) => s.piece?.entry ?? []);
     expect(ledger.length).toBeGreaterThan(0);
     const again = await plan({ days: 2, perDay: 1, ledger });
-    expect(again.slots.filter((s) => ledger.some((e: any) => e.date === s.date))).toEqual([]);
+    expect(again.slots.filter((s) => ledger.some((e: Loose) => e.date === s.date))).toEqual([]);
   });
 });
 
@@ -84,7 +86,7 @@ describe('making', () => {
   it('drops a weak piece, tries the next, and gives up after three', async () => {
     const tried: string[] = [];
     const run = (bad: number) => makeDue({ plan: world(['a', 'b', 'c', 'd', 'e']), isDue: () => true, most: 1, deadline: Infinity, log: () => {}, keep: async () => {},
-      make: async (piece: any) => { tried.push(piece.candidate.key); if (tried.length <= bad) throw new Error('weak'); return { reelId: piece.candidate.key }; } });
+      make: async (piece: Loose) => { tried.push(piece.candidate.key); if (tried.length <= bad) throw new Error('weak'); return { reelId: piece.candidate.key }; } });
     expect((await run(2)).made).toEqual([{ reelId: 'c' }]);
     tried.length = 0;
     const none = await run(9);
@@ -98,7 +100,7 @@ describe('making', () => {
     const { slots } = await plan({ days: 2 });
     const run = (findings: string[]) => {
       writeFileSync(file, 'video');
-      return makePiece(slots.find((s) => s.piece)!.piece, { outDir: dir, workDir: dir, render: async () => ({ files: { '.mp4': file } }) as any, check: async () => ({ findings, video: { width: 1080 } }) as any });
+      return makePiece(slots.find((s) => s.piece)!.piece, { outDir: dir, workDir: dir, render: async () => ({ files: { '.mp4': file } }) as Loose, check: async () => ({ findings, video: { width: 1080 } }) as Loose });
     };
     expect((await run([])).video).toMatchObject({ width: 1080, sha256: expect.stringMatching(/^[0-9a-f]{64}$/) });
     expect(existsSync(file)).toBe(true);
@@ -132,7 +134,7 @@ it('writes a queue item the posting side can take, with a dated piece ending tha
   const own = world.material.vault.at(-1)!;
   world.archive.stories.set(own.id, { ...world.archive.stories.values().next().value!, id: own.id, eraId: 'debut', title: own.title, body: own.title, date: '2007-12-22' });
   const { slots } = (await makePlan({ from: '2026-12-22', today: '2026-12-22', days: 1, ledger: [], world })) as { slots: Slot[] };
-  const item: any = queueItem(slots.find((s) => s.kind === 'on-this-day')!.piece, { sha256: 'a'.repeat(64), bytes: 1, durationSec: 13, width: 1080, height: 1920 } as any);
+  const item: Loose = queueItem(slots.find((s) => s.kind === 'on-this-day')!.piece, { sha256: 'a'.repeat(64), bytes: 1, durationSec: 13, width: 1080, height: 1920 } as Loose);
   expect(item).toMatchObject({ mediaKind: 'reel', format: 'on-this-day', timing: 'dated', scheduledAt: '2026-12-22T15:00:00Z', expiresAt: '2026-12-23T04:00:00Z', sources: [own.id], targets: ['instagram', 'facebook'], media: [`/social/library/reels/${item.reelId}.jpg`] });
   expect(item.reelId).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   expect(item.onScreenText[0]).toMatch(/2007|19 years/);
@@ -158,7 +160,7 @@ describe('social-reel-planner.yml', () => {
 });
 
 describe('the weekly mix', () => {
-  const load = (mix: unknown) => readMix({ load: async () => ({ loadMix: () => mix }) } as any);
+  const load = (mix: unknown) => readMix({ load: async () => ({ loadMix: () => mix }) } as Loose);
   const shares = { 'site-cut': 0.2, 'on-this-day': 0.5, 'clue-file': 0.15, 'this-week': 0.08, 'then-now': 0.07 };
 
   it('divides the week by the measured shares, and takes a dropped format out', async () => {
@@ -172,7 +174,7 @@ describe('the weekly mix', () => {
   });
 
   it('goes on when the module is missing or throws', async () => {
-    for (const bad of [async () => { throw new Error('gone'); }, async () => ({})]) expect((await readMix({ load: bad } as any)).week).toEqual(STARTING_WEEK);
+    for (const bad of [async () => { throw new Error('gone'); }, async () => ({})]) expect((await readMix({ load: bad } as Loose)).week).toEqual(STARTING_WEEK);
   });
 
   it('is what the plan keeps to, with one spare place for site cuts', async () => {

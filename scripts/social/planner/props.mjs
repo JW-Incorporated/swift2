@@ -3,7 +3,7 @@
 // place. One picture per sort of clue; which clue gets which is data, in clue-props.mjs. Runs in
 // the browser after `installDrawn`.
 export function installProps() {
-  const { el, text, room, clamp, out, back, W, H, kinds } = window.drawn;
+  const { el, text, room, clamp, out, back, W, kinds } = window.drawn;
   const CX = W / 2;
 
   /** A closed door; light under it; it opens and the light takes the room. */

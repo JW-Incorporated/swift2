@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
+// It comes with the results side and may not be here yet, so its place is an address and not a fixed import.
+const MIX_MODULE = new URL('../lib/reel-mix.mjs', import.meta.url).href;
+
 /** Our formats under the names the results side knows them by; a queue item carries that name as `format`. */
 export const FORMAT_NAMES = Object.freeze({ week: 'this-week', 'on-this-day': 'on-this-day', clue: 'clue-file', 'site-cut': 'site-cut' });
 /** Pieces in a week, all formats together. */
@@ -30,7 +33,7 @@ export const STARTING_WEEK = weekFrom(STARTING);
 const isShare = (value) => typeof value === 'number' && value >= 0 && value <= 1;
 
 /** `{ week, reasons }`. Never throws: without a sound mix the planner goes on with the starting one. */
-export async function readMix({ root = ROOT, load = () => import('../lib/reel-mix.mjs') } = {}) {
+export async function readMix({ root = ROOT, load = () => import(MIX_MODULE) } = {}) {
   const start = (why) => ({ week: STARTING_WEEK, reasons: [why] });
   let mix;
   try {

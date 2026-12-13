@@ -53,7 +53,9 @@ OPTIONS.drawn = [
   Object.fromEntries([...new Set([...Object.keys(ANY), ...Object.values(KINDS).flatMap((sets) => sets.flatMap(Object.keys))])].map((key) => [key, (value, where) => (ANY[key] ? ANY[key](value, where) : [])])),
 ];
 /** Findings for one drawn picture: the studio checks that each field is known, this checks it belongs to its kind. */
-export function drawnFindings({ scene: _scene, kind, ...options }, where = kind) {
+export function drawnFindings(picture, where = picture.kind) {
+  const { kind } = picture;
+  const options = Object.fromEntries(Object.entries(picture).filter(([key]) => key !== 'scene' && key !== 'kind'));
   const [required, optional = {}] = KINDS[kind];
   return object(required, { ...optional, ...ANY })(options, where);
 }
