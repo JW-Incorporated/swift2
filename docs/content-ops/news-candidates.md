@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 107
+Stories: 106
 
 ## Taylor Swift Shines at Brittany Mahomes' Christmas Party
 
@@ -906,11 +906,3 @@ Stories: 107
 - sources:
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318487815.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-5-003658839.html
-
-## Taylor Swift's Stylist Sparks Pregnancy Speculation
-
-- first seen: 2026-12-10 00:42 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's stylist has shared hints that have led to renewed rumors about her potential pregnancy. The clues have caught the attention of fans and media alike.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-stylists-drops-clues-222412119.html
