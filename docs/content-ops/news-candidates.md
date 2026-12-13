@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 101
+
+## Taylor Swift Reflects on Childhood Experiences at Christmas Tree Farm
+
+- first seen: 2026-12-13 18:56 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: In a recent flashback segment, Taylor Swift discusses her memories of growing up on a Christmas tree farm, sharing insights from her childhood.
+- sources:
+  - [established] The Tonight Show Starring Jimmy Fallon — YouTube channel — https://www.youtube.com/shorts/WUECenIKk6I
+
+## Taylor Swift Discusses Award Show Dance Inspirations
+
+- first seen: 2026-12-13 18:56 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift reveals her creative inspirations for dancing at award shows, highlighting the joy and connection she feels during performances. This insight showcases her passion for the art of performance.
+- sources:
+  - [established] Late Night with Seth Meyers — YouTube channel — https://www.youtube.com/shorts/HnwWtqCui9k
+
+## Taylor Swift Celebrates 34th Birthday in Clio Peppiatt Minidress
+
+- first seen: 2026-12-13 18:56 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift celebrated her 34th birthday wearing a rhinestone minidress by designer Clio Peppiatt. She completed her look with crystal-trimmed platforms, showcasing her stylish fashion choices.
+- sources:
+  - [unverified] Grazia — https://graziamagazine.com/us/articles/for-her-34th-birthday-taylor-swift-wore-a-rhinestone-minidress-by-clio-peppiatt-she-paired-it-with-crystal-trimmed-platforms/
+
+## Taylor Swift Addresses Tesla and SpaceX Investors
+
+- first seen: 2026-12-13 18:56 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: In a recent discussion, Taylor Swift, alongside other notable figures, shared insights relevant to investors in Tesla and SpaceX. The focus was on the larger implications for the market and innovation.
+- sources:
+  - [established] Barron's — https://www.barrons.com/articles/jesus-taylor-swift-elon-musk-tesla-spacex-stock-899d2ebd
 
 ## Analysis of Taylor Swift's Birth Chart for Upcoming Year
 
@@ -821,20 +853,3 @@ Stories: 99
 - summary: Taylor Swift showcased a striking Prada bib minidress along with a notable hair transformation. The appearance has captured the attention of fans and fashion critics alike.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-wows-prada-bib-191606495.html
-
-## Taylor Swift Pays Tribute to Carly Simon with Heartfelt Words
-
-- first seen: 2026-12-10 18:30 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift expressed her admiration for Carly Simon during a surprise tribute, stating, ‘I Just Admire You Endlessly.’ This heartfelt moment highlights the respect Swift has for Simon’s contributions to music.
-- sources:
-  - [established] People — https://people.com/taylor-swift-surprises-carly-simon-with-heartfelt-tribute-12363547
-
-## Taylor Swift Wears Bejeweled Prada Bib Dress at Surprise Appearance
-
-- first seen: 2026-12-10 18:30 UTC | category: fashion | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift made a surprise appearance while wearing a stylish bejeweled Prada bib dress, as reported by Harper's BAZAAR.
-- sources:
-  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74663341/taylor-swift-surprise-appearance-society-of-composers-and-lyricists-prada-bib-dress-photos/
-  - [unverified] InStyle — https://news.google.com/rss/articles/CBMirgFBVV95cUxQMEc0Z0N4OERTeEFNb1BLcWVnZ2JlRXItc05Vb2FTVzJFSDVMQ3J3QXZxQkRJaHhlcUlUeHpMY1lYLTdxMEx2MUZPa0RIWXlYaXFVR2kzRm9RbFJiVV9hejY0M0NwbzNGbjZvNEg2N2V3Rl9iZVY0ZjFZVWpXc0poZGZKQTB5cWtyNF95Um54WjZRMFp2bTZhRkVkTmhOWlVQelNRU25hNW1FR2l4MGc?oc=5
