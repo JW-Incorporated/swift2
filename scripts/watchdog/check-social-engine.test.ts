@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -26,7 +27,7 @@ describe('switched off, silence is normal', () => {
     published: Array.from({ length: 6 }, (_, i) => published(`p${i}`, 'instagram', ago(400 + i))),
     waiting: [waiting('a', 200)],
     troubles: [trouble('b', 'tiktok', 3, 5)],
-    records: Array.from({ length: 6 }, (_, i) => ({ mediaKind: 'reel', platform: 'instagram', postId: `p${i}-instagram`, reach: 0 })),
+    records: Array.from({ length: 6 }, (_, i) => ({ mediaKind: 'reel', platform: 'instagram', postId: `p${i}-instagram`, reach: 0, status: { reach: 'ok' } })),
     health: health({ checkedAt: iso(500) }),
   };
   it('alarms about all of it when reels are on', () => {
@@ -49,14 +50,14 @@ describe('nothing published for two days although reels were due', () => {
   it('needs both: two days of silence and a reel that was due all that time', () => {
     expect(titles({ waiting: [waiting('a', 49)] })).toEqual([TITLES.quiet]);
     expect(titles({ waiting: [waiting('a', 47)] })).toEqual([]);
-    expect(titles({ published: [published('z', 'instagram', ago(200))] })).toEqual([]);
+    expect(titles({ published: [published('z', 'instagram', ago(200))] })).not.toContain(TITLES.quiet);
     expect(titles({ published: [published('z', 'instagram', ago(40))], waiting: [waiting('a', 100)] })).toEqual([]);
     expect(titles({ published: [published('z', 'instagram', ago(60))], waiting: [waiting('a', 100)] })).toEqual([TITLES.quiet]);
   });
   it('does not count a reel approved late, planned for later, or already live elsewhere', () => {
     expect(titles({ waiting: [waiting('a', 100, { approvedAt: iso(10) })] })).toEqual([]);
     expect(titles({ waiting: [waiting('a', -24)] })).toEqual([]);
-    expect(titles({ waiting: [waiting('a', 100)], published: [published('a', 'instagram', ago(90))] })).toEqual([]);
+    expect(titles({ waiting: [waiting('a', 100)], published: [published('a', 'instagram', ago(90))] })).not.toContain(TITLES.quiet);
   });
   it('counts a reel that expired unsent, for a week', () => {
     expect(titles({ troubles: [trouble('a', 'instagram', 0, 60)] })).toEqual([TITLES.quiet]);
@@ -96,21 +97,66 @@ describe('one platform failing three times in a row', () => {
 describe('reach 0 on the last five reels', () => {
   const posts = (reach: unknown[], platform = 'instagram', oldest = 100) => ({
     published: reach.map((_, i) => published(`p${i}`, platform, ago(oldest + i * 24))),
-    records: reach.map((r, i) => ({ mediaKind: 'reel', platform, postId: `p${i}-${platform}`, ...(r as object) })),
+    // Everything else is read and fine, so that only the reach can alarm.
+    records: reach.map((r, i) => ({ mediaKind: 'reel', platform, postId: `p${i}-${platform}`, fetchedAt: iso(3), views: 12, avg_watch_sec: 5, ...(r as object), status: { views: 'ok', avg_watch_sec: 'ok', reach: 'ok', like_count: 'ok', comments_count: 'ok', ...(r as { status?: object }).status } })),
   });
   it('needs five real zeros: a missing number is not a zero', () => {
     expect(titles(posts(Array(5).fill({ reach: 0 })))).toEqual([TITLES.unseen('instagram')]);
     expect(titles(posts(Array(4).fill({ reach: 0 })))).toEqual([]);
-    expect(titles(posts([...Array(4).fill({ reach: 0 }), { reach: null }]))).toEqual([]);
+    expect(titles(posts([...Array(4).fill({ reach: 0 }), { reach: null, status: { reach: 'pending' } }]))).toEqual([]);
     expect(titles(posts([{ reach: 1 }, ...Array(5).fill({ reach: 0 })]))).toEqual([]);
     expect(titles(posts([...Array(5).fill({ reach: 0 }), { reach: 50 }]))).toEqual([TITLES.unseen('instagram')]);
   });
   it('waits until the numbers have settled', () => {
     expect(titles(posts(Array(5).fill({ reach: 0 }), 'instagram', -30))).toEqual([]);
   });
-  it('uses views where a platform gives no reach', () => {
-    expect(titles(posts(Array(5).fill({ reach: null, views: 0 }), 'tiktok'))).toEqual([TITLES.unseen('tiktok')]);
-    expect(titles(posts(Array(5).fill({ reach: null, views: 12 }), 'tiktok'))).toEqual([]);
+  it('takes views where reach is not offered, and on TikTok, whose reach reads 0 until it is ready', () => {
+    const none = { reach: null, status: { reach: 'not_offered' } };
+    expect(titles({ ...posts(Array(5).fill({ ...none, views: 0 }), 'facebook'), health: health({ mayReadPageInsights: false }) })).toEqual([TITLES.unseen('facebook')]);
+    expect(titles({ ...posts(Array(5).fill({ ...none, views: 12 }), 'facebook'), health: health({ mayReadPageInsights: false }) })).toEqual([]);
+    expect(titles(posts(Array(5).fill({ reach: 0, views: 0 }), 'tiktok'))).toEqual([TITLES.unseen('tiktok')]);
+  });
+  it('never takes a reach that is still to come, or an old one, for a 0', () => {
+    expect(titles(posts(Array(5).fill({ reach: null, views: 0, status: { reach: 'pending' } })))).not.toContain(TITLES.unseen('instagram'));
+    expect(titles(posts(Array(5).fill({ reach: 0, status: { reach: 'failed' } })))).not.toContain(TITLES.unseen('instagram'));
+  });
+});
+
+describe('numbers that no longer come in', () => {
+  const ages = [80, 90, 100];
+  const posts = (record: (i: number) => object, platform = 'instagram') => ({
+    published: ages.map((h, i) => published(`p${i}`, platform, ago(h))),
+    records: ages.map((_, i) => ({ mediaKind: 'reel', platform, postId: `p${i}-${platform}`, fetchedAt: iso(3), reach: 9, views: 12, avg_watch_sec: 5, saved: 1, ...record(i) })),
+  });
+  const all = (state: string, over = {}) => ({ status: { reach: state, views: state, avg_watch_sec: state, saved: state, like_count: state, ...over } });
+  it('is silent when all is read', () => {
+    expect(titles(posts(() => all('ok')))).toEqual([]);
+  });
+  it('alarms about a run that got no number at all, even while old numbers are kept', () => {
+    expect(titles(posts(() => all('failed')))).toEqual([TITLES.unread]);
+    expect(titles(posts((i) => (i ? all('failed') : all('ok'))))).toEqual([]);
+  });
+  it('alarms about a name the platform no longer knows', () => {
+    expect(titles(posts(() => all('ok', { views: 'not_offered' })))).toEqual([TITLES.unread]);
+    expect(titles(posts(() => all('ok', { saved: 'not_offered' })))).toEqual([TITLES.unread]);
+    expect(titles(posts(() => all('ok', { follows: 'not_offered', held_3s_pct: 'not_offered' })))).toEqual([]);
+  });
+  it('alarms about a needed number that stays away on several settled reels, not on one', () => {
+    expect(titles(posts(() => all('ok', { reach: 'pending' })))).toEqual([TITLES.unread]);
+    const one = posts(() => all('ok', { reach: 'pending' }));
+    expect(titles({ published: one.published.slice(0, 1), records: one.records.slice(0, 1) })).toEqual([]);
+  });
+  it('does not ask for Facebook numbers our key may not read', () => {
+    const counts = posts(() => ({ reach: null, views: null, ...all('not_offered', { like_count: 'ok', comments_count: 'ok' }) }), 'facebook');
+    expect(titles({ ...counts, health: health({ mayReadPageInsights: false }) })).toEqual([]);
+    expect(titles({ ...counts, health: health({ mayReadPageInsights: true }) })).toEqual([TITLES.unread]);
+  });
+  it('alarms about a platform that is never read, as without its key', () => {
+    expect(titles({ published: posts(() => ({}), 'tiktok').published })).toEqual([TITLES.unread]);
+    expect(titles({ published: [published('new', 'tiktok', ago(20))] })).toEqual([]);
+  });
+  it('alarms when the whole snapshot stopped', () => {
+    expect(titles({ ...posts(() => all('ok')), health: health({ checkedAt: iso(80) }) })).toEqual([TITLES.unread]);
   });
 });
 
@@ -162,6 +208,10 @@ describe('the alert route', () => {
     put('queue/photo.json', { ...queued, mediaKind: 'photo' });
     expect(run().calls.some((c) => c.action === 'open')).toBe(false);
   });
+  it('asks for a person when the mix file is damaged', () => {
+    put('metrics/reels/mix.json', '{ broken');
+    expect(run().calls.filter((c) => c.action === 'open').map((c) => c.title)).toEqual([TITLES.mix]);
+  });
   it('touches no alert when a folder cannot be read', () => {
     rmSync(path.join(root, 'social/posted'), { recursive: true });
     writeFileSync(path.join(root, 'social/posted'), 'a file');
@@ -175,5 +225,27 @@ describe('the alert route', () => {
   });
   it('has titles that are all different', () => {
     expect(new Set(ALL_TITLES).size).toBe(ALL_TITLES.length);
+  });
+});
+
+describe('when the check itself fails', () => {
+  const yml = readFileSync(path.resolve(__dirname, '../../.github/workflows/watchdog.yml'), 'utf8');
+  const step = yml.slice(yml.indexOf('- name: Reel engine alarm'));
+  const script = step.slice(step.indexOf('run: |') + 6, step.indexOf('\n\n')).split('\n').map((l) => l.slice(10)).join('\n');
+  let root = '';
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+  const runStep = (check: string) => {
+    root = mkdtempSync(path.join(tmpdir(), 'reel-step-'));
+    mkdirSync(path.join(root, 'scripts/watchdog'), { recursive: true });
+    writeFileSync(path.join(root, 'scripts/watchdog/check-social-engine.mjs'), check);
+    writeFileSync(path.join(root, 'scripts/watchdog/upsert-alert.sh'), '#!/usr/bin/env bash\necho "ALERT $1 $2"\n', { mode: 0o755 });
+    const r = spawnSync('bash', ['-e', '-c', script], { cwd: root, encoding: 'utf8', env: { ...process.env, REPO: 'o/r', GITHUB_SERVER_URL: 'https://github.com', GITHUB_RUN_ID: '1' } });
+    return { status: r.status, alert: r.stdout.split('\n').find((l) => l.startsWith('ALERT')) };
+  };
+  it.each([['it throws', 'throw new Error("x")'], ['it does not even load', 'import "./gone.mjs"']])('tells somebody when %s', (_, check) => {
+    expect(runStep(check)).toEqual({ status: 1, alert: 'ALERT open Watchdog: the reel engine check itself fails' });
+  });
+  it('closes that alert when it runs again', () => {
+    expect(runStep('')).toEqual({ status: 0, alert: 'ALERT close Watchdog: the reel engine check itself fails' });
   });
 });

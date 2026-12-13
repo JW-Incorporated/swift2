@@ -9,18 +9,80 @@
 // killed by Meta for every IG media created after 2024-07-02 — dead, not
 // gated. `reach`/`saved`/`shares`/`total_interactions`/`views` come from
 // `GET /{ig-media-id}/insights` and need the `instagram_manage_insights`
-// scope, granted 2026-09-30 (HUMAN-ACTIONS #63). lib/piece-metrics.mjs reads
-// them, and the reels' numbers on every platform, with a state per number
-// (lib/metric-reading.mjs). The photo summaries below leave reels out: those have
-// their own (lib/reel-report.mjs).
+// scope, granted 2026-09-30 (HUMAN-ACTIONS #63); fetchMediaInsights below
+// reads them and degrades to `null` per metric when one is unavailable
+// (older media, a scope regression, a metric Meta gates for that media type).
 // X per-post reads are metered spend (~$0.005/read) with no free tier left
 // at all — not this repo's call to make, so no X post ever reaches this
 // module (HUMAN-ACTIONS.md). Never a per-post LLM call anywhere here.
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pillarOf } from './feedback.mjs';
+import { GRAPH_VERSION } from './platforms.mjs';
 
 const WINDOW_DAYS_DEFAULT = 30;
+
+/** Graph API `/{ig-media-id}/insights` metric names, verbatim. `views`
+ * replaced the retired `impressions`/`plays`. Order is the record's order. */
+export const INSIGHT_METRICS = ['reach', 'saved', 'shares', 'total_interactions', 'views'];
+
+function emptyInsights() {
+  return Object.fromEntries(INSIGHT_METRICS.map((m) => [m, null]));
+}
+
+/**
+ * Reads `{ data: [{ name, values: [{ value }] }] }` (the Graph API's
+ * insights envelope) into `{ reach, saved, shares, total_interactions,
+ * views }`. A metric Meta didn't return, or returned as a non-number, is
+ * `null` — never 0, so "no reach data" can't be mistaken for "zero reach".
+ */
+export function parseInsights(body) {
+  const out = emptyInsights();
+  for (const row of Array.isArray(body?.data) ? body.data : []) {
+    if (!INSIGHT_METRICS.includes(row?.name)) continue;
+    const value = row?.values?.[0]?.value ?? row?.total_value?.value;
+    if (typeof value === 'number' && Number.isFinite(value)) out[row.name] = value;
+  }
+  return out;
+}
+
+const hasAnyInsight = (insights) => INSIGHT_METRICS.some((m) => insights[m] !== null);
+
+async function insightsCall(mediaId, metrics, { token, version, fetchImpl }) {
+  const url = `https://graph.facebook.com/${version}/${mediaId}/insights?metric=${metrics.join(',')}&access_token=${encodeURIComponent(token)}`;
+  const res = await fetchImpl(url);
+  if (!res.ok) return null;
+  return parseInsights(await res.json());
+}
+
+/**
+ * Per-post reach/saves/shares for one IG media id. Never throws and never
+ * returns a rejected promise: one batched call first; if Meta rejects the
+ * batch (a single unsupported metric fails the whole request) each metric is
+ * retried alone so the supported ones still land. Anything still missing is
+ * `null`. A missing token yields all-`null` without a network call. The
+ * token is never logged or put in an error.
+ */
+export async function fetchMediaInsights(mediaId, { token, version = GRAPH_VERSION, fetchImpl = fetch } = {}) {
+  const result = emptyInsights();
+  if (!token || !mediaId) return result;
+  const ctx = { token, version, fetchImpl };
+  try {
+    const batch = await insightsCall(mediaId, INSIGHT_METRICS, ctx);
+    if (batch && hasAnyInsight(batch)) return batch;
+  } catch {
+    // fall through to per-metric retries
+  }
+  for (const metric of INSIGHT_METRICS) {
+    try {
+      const one = await insightsCall(mediaId, [metric], ctx);
+      if (one) result[metric] = one[metric];
+    } catch {
+      // this metric stays null
+    }
+  }
+  return result;
+}
 
 /**
  * `social/posted/` items due for a per-post metrics fetch: Instagram only

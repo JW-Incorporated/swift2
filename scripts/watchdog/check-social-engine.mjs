@@ -20,9 +20,11 @@ import { fileURLToPath } from 'node:url';
 import { runMain } from '../lib/cli.mjs';
 import { readHealth, reelsRun } from '../social/lib/reel-health.mjs';
 import { REEL_TARGETS } from '../social/lib/reel-item.mjs';
+import { MIX_COPY, MIX_FILE, readMix } from '../social/lib/mix-file.mjs';
 import { readPostMetrics } from '../social/lib/post-metrics.mjs';
 import { readReels } from '../social/lib/reel-records.mjs';
 import { SETTLE_HOURS, measuredPieces } from '../social/lib/reel-results.mjs';
+import { unreadNumbers } from '../social/lib/reel-unread.mjs';
 import { loadStrategyParams } from '../social/lib/strategy-params.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -35,8 +37,6 @@ const FAILURE_LIFE_HOURS = 14 * 24;
 const GIVEN_UP_LIFE_HOURS = 7 * 24;
 export const UNSEEN_POSTS = 5;
 export const TOKEN_DAYS = 10;
-/** The snapshot writes the numbers every day. Three missed days are a fault. */
-const SNAPSHOT_HOURS = 72;
 
 const NAMES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
 export const TITLES = {
@@ -45,8 +45,9 @@ export const TITLES = {
   unseen: (p) => `Watchdog: the last ${UNSEEN_POSTS} reels on ${NAMES[p]} reached nobody`,
   token: 'Watchdog: the Instagram and Facebook access key ends soon',
   unread: 'Watchdog: the numbers of our reels are not being read',
+  mix: 'Watchdog: the file with the reel mix is damaged',
 };
-export const ALL_TITLES = [TITLES.quiet, TITLES.token, TITLES.unread, ...REEL_TARGETS.flatMap((p) => [TITLES.failing(p), TITLES.unseen(p)])];
+export const ALL_TITLES = [TITLES.quiet, TITLES.token, TITLES.unread, TITLES.mix, ...REEL_TARGETS.flatMap((p) => [TITLES.failing(p), TITLES.unseen(p)])];
 
 const ms = (iso) => Date.parse(iso ?? '');
 const newest = (list, at) => list.reduce((max, x) => Math.max(max, ms(x[at]) || 0), 0);
@@ -92,14 +93,24 @@ function failingOn(platform, { published, troubles }, now) {
   };
 }
 
-/** Reach, or views where a platform gives no reach. Only a number we were given counts; a gap is not a 0. */
+/**
+ * The number that shows whether anybody saw it, if the platform gave it at the last read. TikTok's
+ * reach reads 0 until it is ready, so there only views can be a real 0. Elsewhere views stand in
+ * where reach is not offered. A reach that is still to come is no 0.
+ */
+function audience(platform, n) {
+  const given = (metric) => (n?.status?.[metric] === 'ok' ? n[metric] : null);
+  if (platform === 'tiktok' || n?.status?.reach === 'not_offered') return given('views');
+  return given('reach');
+}
+
 function unseenOn(platform, pieces, now) {
   const seen = pieces
     .map((p) => p.on[platform])
     .filter((o) => o && now - ms(o.postedAt) >= SETTLE_HOURS * HOUR_MS)
     .sort((a, b) => ms(b.postedAt) - ms(a.postedAt))
     .slice(0, UNSEEN_POSTS)
-    .map((o) => o.numbers?.reach ?? o.numbers?.views ?? null);
+    .map((o) => audience(platform, o.numbers));
   if (seen.length < UNSEEN_POSTS || seen.some((n) => n !== 0)) return null;
   return {
     title: TITLES.unseen(platform),
@@ -119,25 +130,28 @@ function tokenEnding(health, now) {
   };
 }
 
-function unread({ published, health }, now) {
-  const due = published.some((p) => now - ms(p.postedAt) >= SNAPSHOT_HOURS * HOUR_MS);
-  const last = ms(health?.checkedAt) || 0;
-  if (!due || now - last <= SNAPSHOT_HOURS * HOUR_MS) return null;
-  return {
+function unread(state, now) {
+  const found = unreadNumbers({ ...state, now });
+  return found.length ? {
     title: TITLES.unread,
-    body: `The daily snapshot last read our reels ${last ? `on ${day(last)}` : 'never'}. Until it runs again the weekly summary and the mix stand still.\n\nLook at the newest run of growth-snapshot.yml, and whether its pull request was merged. This alert closes itself after the next snapshot.`,
-  };
+    body: `${found.map((line) => `- ${line}`).join('\n')}\n\nUntil this is solved the weekly summary and the mix miss these numbers. Look at the newest run of growth-snapshot.yml, and whether its pull request was merged; the names of the numbers are in docs/social/results.md. This alert closes itself when they come in again.`,
+  } : null;
 }
 
+const damagedMix = {
+  title: TITLES.mix,
+  body: `${MIX_FILE} cannot be read. It is kept as it is, the planner uses the last good mix, and no new mix is decided.\n\nCompare it with ${MIX_COPY} and the git history, then repair it or copy the last good one over it. This alert closes itself after that.`,
+};
+
 /** Pure. The problems that hold now, at most one per title. */
-export function findProblems({ reels, records, health, env, params, now }) {
+export function findProblems({ reels, records, health, mixDamaged = false, env, params, now }) {
   const at = now.getTime();
   const problems = [tokenEnding(health, at)];
   if (reelsRun(env, params)) {
-    const state = { ...reels, health };
+    const state = { ...reels, records, health };
     const failing = new Map(REEL_TARGETS.map((p) => [p, failingOn(p, state, at)]).filter(([, problem]) => problem));
     const pieces = measuredPieces(reels.published, records);
-    problems.push(...failing.values(), ...REEL_TARGETS.map((p) => unseenOn(p, pieces, at)), quiet(state, at, failing), unread(state, at));
+    problems.push(...failing.values(), ...REEL_TARGETS.map((p) => unseenOn(p, pieces, at)), quiet(state, at, failing), unread(state, at), mixDamaged ? damagedMix : null);
   }
   return problems.filter(Boolean);
 }
@@ -148,13 +162,15 @@ function runUpsert(action, title, file, env) {
 
 /**
  * Opens what holds and closes the rest. An unreadable folder throws before the
- * first alert is touched, so a broken check never closes a real one.
+ * first alert is touched, so a broken check never closes a real one. The workflow
+ * step then opens an alert about the check itself.
  */
 export function main({ root = ROOT, env = process.env, now = new Date(), alerts = process.argv.includes('--alerts'), upsert = runUpsert, log = console.log } = {}) {
   const problems = findProblems({
     reels: readReels(root),
     records: readPostMetrics(path.join(root, 'social', 'metrics', 'posts')),
     health: readHealth(root),
+    mixDamaged: readMix(root).damaged,
     env,
     params: loadStrategyParams(root),
     now,

@@ -1,6 +1,6 @@
-// Reads what each post did, for growth-snapshot.mjs. Photos on Instagram, reels
-// on Instagram, Facebook and TikTok; X stays out (paid reads, declined). Every
-// number is stored with the state it was read in: see lib/metric-reading.mjs and
+// Reads what each reel did on Instagram, Facebook and TikTok, for reel-snapshot.mjs.
+// X stays out (paid reads, declined), and photos have their own reader
+// (lib/post-metrics.mjs). Every number is stored with the state it was read in: see lib/metric-reading.mjs and
 // docs/social/results.md, which also lists where each metric is documented.
 //
 // Records live beside the photo ones, social/metrics/posts/<YYYY-MM>/<postId>.json,
@@ -8,20 +8,29 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { FAILED, NOT_OFFERED, OK, all, cell, mergeReading, readInsights } from './metric-reading.mjs';
-import { buildPostMetricRecord, postMetricsLocation } from './post-metrics.mjs';
+import { postMetricsLocation } from './post-metrics.mjs';
 import { isRateLimitError, makeGraph, newBudget, RateLimitError, scrub } from './reply-sources.mjs';
 
 const DAY_MS = 86_400_000;
-/** Graph allows about 200 calls an hour and the poster shares them. One post costs two. */
-export const MAX_GRAPH_CALLS = 180;
+/** Graph allows about 200 calls an hour; the photos take some 60 and the poster shares them. One reel costs two. */
+export const MAX_GRAPH_CALLS = 110;
 /** After a week the numbers barely move, so then a reel is read every third day. */
 const FRESH_DAYS = 7;
 const SLOW_READ_DAYS = 2.5; // a little under 3: the daily run is never exactly on time
 
 export const REEL_METRICS = ['reach', 'views', 'avg_watch_sec', 'held_3s_pct', 'like_count', 'saved', 'shares', 'comments_count', 'follows', 'profile_visits'];
-const PHOTO_INSIGHTS = ['reach', 'saved', 'shares', 'total_interactions', 'views', 'follows', 'profile_visits'];
 
 const map = (c, f) => (c.state === OK ? { state: OK, value: Math.round(f(c.value) * 100) / 100 } : c);
+
+/**
+ * A share, read in the unit the docs give. The other unit would turn 40% lost into 99.6% kept,
+ * or 60% kept into 6000%, so a value that looks like the other unit is a failed read.
+ */
+function share(c, unit, f) {
+  if (c.state !== OK) return c;
+  const sound = unit === 'percent' ? c.value === 0 || (c.value >= 1 && c.value <= 100) : c.value >= 0 && c.value <= 1;
+  return sound ? map(c, f) : { state: FAILED };
+}
 
 /** Likes and comments come from the post itself, not from its insights. */
 async function counts(read, pick) {
@@ -33,12 +42,6 @@ async function counts(read, pick) {
   }
 }
 const igCounts = (graph, id) => counts(() => graph.get(id, { fields: 'like_count,comments_count' }), (b, n) => b?.[`${n}_count`]);
-
-async function instagramPhoto(ctx, { postId }) {
-  const { err, ...numbers } = await igCounts(ctx.graph, postId);
-  if (err) return { err, cells: { ...numbers, ...all(PHOTO_INSIGHTS, FAILED) } };
-  return { cells: { ...numbers, ...(await readInsights(ctx.graph, postId, PHOTO_INSIGHTS, { refused: ctx.refusedOf('photo') })) } };
-}
 
 async function instagramReel(ctx, { postId }) {
   const { err, ...numbers } = await igCounts(ctx.graph, postId);
@@ -54,7 +57,7 @@ async function instagramReel(ctx, { postId }) {
       ...numbers,
       ...rest,
       avg_watch_sec: map(watch, (ms) => ms / 1000),
-      held_3s_pct: map(skip, (pct) => 100 - pct),
+      held_3s_pct: share(skip, 'percent', (pct) => 100 - pct),
       // Meta offers these two for photos and stories only.
       ...all(['follows', 'profile_visits'], NOT_OFFERED),
     },
@@ -92,7 +95,7 @@ async function facebookReel(ctx, { postId }) {
       reach: reach.find((c) => c.state === OK) ?? reach.find((c) => c.state !== NOT_OFFERED) ?? reach[0],
       views: rest.fb_reels_total_plays,
       avg_watch_sec: map(rest.post_video_avg_time_watched, (ms) => ms / 1000),
-      held_3s_pct: map(rest.post_video_retention_graph, (share) => share * 100),
+      held_3s_pct: share(rest.post_video_retention_graph, 'fraction', (part) => part * 100),
       follows: rest.post_video_followers,
       shares: rest.post_video_social_actions,
       ...all(['saved', 'profile_visits'], NOT_OFFERED),
@@ -112,7 +115,7 @@ async function tiktokReel(ctx, { postId }) {
       reach: cell(s.reach),
       views: cell(s.views),
       avg_watch_sec: cell(s.averageWatchSeconds),
-      held_3s_pct: map(cell(s.heldAt3s), (share) => share * 100),
+      held_3s_pct: share(cell(s.heldAt3s), 'fraction', (part) => part * 100),
       like_count: cell(s.likes),
       saved: cell(s.saves),
       shares: cell(s.shares),
@@ -124,7 +127,6 @@ async function tiktokReel(ctx, { postId }) {
 }
 
 const READERS = {
-  photo: { needs: ['IG_ACCESS_TOKEN'], read: instagramPhoto },
   instagram: { needs: ['IG_ACCESS_TOKEN'], read: instagramReel },
   facebook: { needs: ['IG_ACCESS_TOKEN', 'FB_PAGE_ID'], read: facebookReel },
   tiktok: { needs: ['ZERNIO_API_KEY'], read: tiktokReel },
@@ -155,21 +157,13 @@ export function reelRecord(p, previous, cells, at) {
   return { postId, platform, mediaKind: 'reel', reelId, format, campaign, postedAt, url, durationSec, ...values, status, readAt, fetchedAt: at };
 }
 
-function photoRecord(item, previous, cells, at) {
-  const { values, status, readAt } = mergeReading(previous, cells, at);
-  const { like_count, comments_count, ...insights } = values;
-  const { fetchedAt, ...record } = buildPostMetricRecord(item, { like_count, comments_count, insights, fetchedAt: at });
-  return { ...record, follows: values.follows, profile_visits: values.profile_visits, status, readAt, fetchedAt };
-}
-
 /**
- * Reads every post of `photos` (posted records) and `reels` (lib/reel-records.mjs)
- * and writes its file. Never throws for one post. A platform without its key is
+ * Reads the `reels` that are due (lib/reel-records.mjs) and writes its file. Never throws for one post. A platform without its key is
  * left out; one whose key or quota is gone is not asked again in this run, and
  * its other posts are marked as failed reads.
  * Returns `{ written, failed, skipped }`.
  */
-export async function writePieceMetrics({ photos, reels, metricsDir, now, env, readTikTokStats, mayReadPageInsights, fetchImpl = fetch, log = console.error }) {
+export async function writePieceMetrics({ reels, metricsDir, now, env, readTikTokStats, mayReadPageInsights, fetchImpl = fetch, log = console.error }) {
   const at = now.toISOString();
   const refused = new Map();
   const ctx = {
@@ -180,7 +174,7 @@ export async function writePieceMetrics({ photos, reels, metricsDir, now, env, r
     refusedOf: (kind) => refused.get(kind) ?? refused.set(kind, new Set()).get(kind),
   };
   const fileOf = (p) => {
-    const { yearMonth, postId } = postMetricsLocation({ postedAt: p.postedAt, platformPostId: p.postId ?? p.platformPostId });
+    const { yearMonth, postId } = postMetricsLocation({ postedAt: p.postedAt, platformPostId: p.postId });
     return path.join(metricsDir, 'posts', yearMonth, `${postId}.json`);
   };
   const previousOf = (p) => {
@@ -190,13 +184,10 @@ export async function writePieceMetrics({ photos, reels, metricsDir, now, env, r
       return null;
     }
   };
-  const jobs = [
-    ...reelsToRead(reels, previousOf, { now }).map((p) => ({ kind: p.platform, p, build: reelRecord })),
-    ...photos.map((item) => ({ kind: 'photo', p: { ...item, postId: item.platformPostId }, build: photoRecord })),
-  ];
   const result = { written: 0, failed: 0, skipped: 0 };
   const strikes = {};
-  for (const { kind, p, build } of jobs) {
+  for (const p of reelsToRead(reels, previousOf, { now })) {
+    const kind = p.platform;
     const reader = READERS[kind];
     if (!reader || reader.needs.some((name) => !env[name])) {
       result.skipped += 1;
@@ -214,11 +205,10 @@ export async function writePieceMetrics({ photos, reels, metricsDir, now, env, r
         strikes[kind] = dead ? 2 : onlyThisPost ? 0 : (strikes[kind] ?? 0) + 1;
       } else strikes[kind] = 0;
     }
-    const metrics = kind === 'photo' ? ['like_count', 'comments_count', ...PHOTO_INSIGHTS] : REEL_METRICS;
     if (!answer.cells || answer.err) result.failed += 1;
     const file = fileOf(p);
     mkdirSync(path.dirname(file), { recursive: true });
-    writeFileSync(file, JSON.stringify(build(p, previousOf(p), answer.cells ?? all(metrics, FAILED), at), null, 2) + '\n');
+    writeFileSync(file, JSON.stringify(reelRecord(p, previousOf(p), answer.cells ?? all(REEL_METRICS, FAILED), at), null, 2) + '\n');
     result.written += 1;
   }
   return result;

@@ -14,11 +14,7 @@ import { aggregateLatency, aggregateVerdicts, snowflakeTimestampMs } from './lib
 import { buildLadderStanding, renderLadderStanding } from './lib/ladder-standing.mjs';
 import { buildEngagementSummary, renderEngagement, readPostMetrics } from './lib/post-metrics.mjs';
 import { buildPerformanceReport, isoWeekWindow, renderPerformanceReport } from './lib/scorecard-report.mjs';
-import { readReels } from './lib/reel-records.mjs';
-import { measuredPieces } from './lib/reel-results.mjs';
-import { readHealth } from './lib/reel-health.mjs';
-import { readMixFile } from './lib/reel-mix.mjs';
-import { buildReelReport, renderReelReport } from './lib/reel-report.mjs';
+import { reelCard, reelLines, tiktokPosts } from './lib/reel-scorecard.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const POSTED_DIR = path.join(ROOT, 'social', 'posted');
@@ -160,21 +156,9 @@ export function buildScorecard({ now = Date.now(), postedDir, failedDir, metrics
   // scorecard's 7-day window, so it reads the full, unwindowed ledger.
   const ladderStanding = buildLadderStanding(allLedgerRows, now);
 
-  const reels = buildReels({ root: reelsRoot, now: new Date(now).getTime() });
+  const reels = reelCard(reelsRoot, now);
 
   return { posts, failedCount: failedRecent.length, deltas, weekAgoDate, verdicts, latency, redditLatency, expiredWhilePending: expired, redditRepliesDone: repliesDone, ladderStanding, postEngagement, reels };
-}
-
-/** The reel summary of the week that ends at `now` (docs/social/results.md); null when reels have never run. */
-function buildReels({ root, now }) {
-  const { published, troubles } = readReels(root);
-  return buildReelReport({
-    pieces: measuredPieces(published, readPostMetrics(path.join(root, 'social', 'metrics', 'posts'))),
-    troubles,
-    mix: readMixFile(root),
-    health: readHealth(root),
-    window: { startMs: now - WEEK_HOURS * 3600 * 1000, endMs: now },
-  });
 }
 
 // Tree Overhaul S8 (docs/plans/tree-overhaul PLAN.md, S6+S8 task, "S8 —
@@ -411,7 +395,7 @@ function formatDuration(ms) {
 export function renderScorecard(card) {
   const lines = [];
   lines.push(
-    `**Posts this week:** X ${card.posts.x} · IG ${card.posts.instagram} · FB ${card.posts.facebook}${card.posts.tiktok ? ` · TikTok ${card.posts.tiktok}` : ''} (${card.posts.total} total)`
+    `**Posts this week:** X ${card.posts.x} · IG ${card.posts.instagram} · FB ${card.posts.facebook}${tiktokPosts(card.posts)} (${card.posts.total} total)`
   );
   lines.push(
     card.deltas
@@ -455,7 +439,7 @@ export function renderScorecard(card) {
   );
   lines.push(renderLadderStanding(card.ladderStanding));
   lines.push(renderEngagement(card.postEngagement)); // Tree Overhaul T3
-  if (card.reels) lines.push('', renderReelReport(card.reels));
+  lines.push(...reelLines(card.reels));
   return lines.join('\n');
 }
 
@@ -483,11 +467,23 @@ export function runScorecard({ week, now = Date.now(), dirs = {} } = {}) {
   return { card, performance };
 }
 
+/** Every folder a scorecard reads, under one root. */
+export const dirsOf = (root) => ({
+  postedDir: path.join(root, 'social', 'posted'),
+  failedDir: path.join(root, 'social', 'failed'),
+  metricsDir: path.join(root, 'social', 'metrics'),
+  feedbackDir: path.join(root, 'social', 'feedback'),
+  postsMetricsDir: path.join(root, 'social', 'metrics', 'posts'),
+  reelsRoot: root,
+});
+
 function main(argv) {
   const weekIdx = argv.indexOf('--week');
   const week = weekIdx >= 0 ? argv[weekIdx + 1] : undefined;
   if (weekIdx >= 0 && (!week || week.startsWith('--'))) throw new Error('--week needs a value like 2026-W40');
-  const { card, performance } = runScorecard({ week });
+  // `--root <folder>` reads another tree than this repo; the tests use it.
+  const rootIdx = argv.indexOf('--root');
+  const { card, performance } = runScorecard({ week, dirs: rootIdx >= 0 ? dirsOf(path.resolve(argv[rootIdx + 1])) : {} });
   if (argv.includes('--json')) process.stdout.write(JSON.stringify({ scorecard: card, performance }, null, 2) + '\n');
   else process.stdout.write(renderScorecard(card) + '\n\n' + renderPerformanceReport(performance) + '\n');
 }

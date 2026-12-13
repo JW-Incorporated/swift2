@@ -21,16 +21,20 @@ describe('the weekly reel summary', () => {
     expect(text({ health: { reelsOnSince: '2026-12-20T00:00:00Z' } })).toContain('nothing new this week');
   });
 
-  const week = [measured('good', 'site-cut', ago(4), { hold: 0.8 }), measured('fine', 'clue-file', ago(5), { hold: 0.5 }), measured('poor', 'on-this-day', ago(6), { hold: 0.2 })];
+  const week = [measured('good', 'site-cut', ago(4), { hold: 0.8 }), ...[4.5, 5, 5.5].map((d, i) => measured(`fine${i}`, 'clue-file', ago(d), { hold: 0.5 })), measured('poor', 'on-this-day', ago(6), { hold: 0.2 })];
   it('names a winner and a flop by how long people watched', () => {
     const out = text({ pieces: week });
     expect(out).toContain('**Won:** "good" (Site cut): 200 views on Instagram, watched for 12.0 of 15 seconds');
     expect(out).toContain('**Flopped:** "poor" (On this day)');
   });
-  it('makes no call from too few viewers or too few pieces', () => {
-    const small = [4, 5, 6].map((d, i) => measured(`p${i}`, 'site-cut', ago(d), { hold: 0.2 + i * 0.3, views: 9 }));
-    expect(text({ pieces: small })).toContain('no call this week, only 0 of 3 had 50 views');
-    expect(text({ pieces: week.slice(0, 2) })).not.toMatch(/\*\*(Won|Flopped):\*\*/);
+  it('needs as many pieces as the mix before it calls one', () => {
+    const out = text({ pieces: week.slice(1) });
+    expect(out).not.toMatch(/\*\*(Won|Flopped):\*\*/);
+    expect(out).toContain('no call this week, only 4 pieces of 4 with 50 views and a watch time, too early to say (it takes 5)');
+  });
+  it('does not count a piece that too few people saw towards that', () => {
+    const small = [...week.slice(1), measured('tiny', 'site-cut', ago(4), { hold: 1.2, views: 9 })];
+    expect(text({ pieces: small })).toContain('only 4 pieces of 5 with 50 views');
   });
   it('judges a weekend piece the week after, not never', () => {
     const weekend = measured('late', 'site-cut', ago(1));
@@ -47,8 +51,22 @@ describe('the weekly reel summary', () => {
   });
   it('holds the first targets against at least five pieces of the first 30 days', () => {
     const six = [4, 5, 6, 8, 9, 10].map((d, i) => measured(`p${i}`, 'site-cut', ago(d), { views: 200, hold: 0.45, comments_count: i < 3 ? 1 : 0 }));
-    expect(text({ pieces: six })).toContain('reach above 100: 160, met · watched for over 40% of the length: 45%, met · a comment on half of the pieces: 50%, met (day 11 of 30)');
-    expect(text({ pieces: six.slice(0, 4) })).toContain('reach above 100: not enough data yet (4 of 5)');
+    expect(text({ pieces: six })).toContain('reach above 100: 160, met (6 pieces) · watched for over 40% of the length: 45%, met (6 pieces) · a comment on half of the pieces: 50%, met (6 pieces) (day 11 of 30)');
+    expect(text({ pieces: six.slice(0, 4) })).toContain('reach above 100: not enough data yet (4 of 5 pieces)');
+  });
+  const five = (over: object) => [4, 5, 6, 8, 9].map((d, i) => measured(`p${i}`, 'site-cut', ago(d), over));
+  it('never rounds a missed goal up to a met one', () => {
+    expect(text({ pieces: five({ hold: 0.396 }) })).toContain('over 40% of the length: 39.6%, not met');
+    expect(text({ pieces: five({ hold: 0.3999 }) })).toContain('over 40% of the length: 39.9%, not met');
+    expect(text({ pieces: five({ reach: 100 }) })).toContain('reach above 100: 100, not met');
+    expect(text({ pieces: five({ hold: 0.45 }) })).toContain('over 40% of the length: 45%, met');
+  });
+  it('counts a piece once, on however many platforms it is', () => {
+    expect(text({ pieces: five({ on: ['instagram', 'tiktok'] }).slice(0, 4) })).toContain('over 40% of the length: not enough data yet (4 of 5 pieces)');
+  });
+  it('says how many pieces were left out, and why', () => {
+    const out = text({ pieces: [...five({}), measured('tiny', 'site-cut', ago(5), { views: 9 })] });
+    expect(out).toContain('met (5 pieces), 1 left out with under 50 views or no watch time');
   });
   it('says what did not go out, what changes and what nobody measures', () => {
     const out = text({ pieces: week, troubles: [{ reelId: 'x-y', platform: 'tiktok', at: new Date(ago(1)).toISOString() }], mix: { reasons: ['The mix stays.'] }, health: { mayReadPageInsights: false } });

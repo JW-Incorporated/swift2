@@ -12,7 +12,7 @@ import {
   // @ts-expect-error — plain .mjs module, no type declarations
 } from './scorecard-report.mjs';
 // @ts-expect-error — plain .mjs module, no type declarations
-import { runScorecard } from '../weekly-scorecard.mjs';
+import { dirsOf, runScorecard } from '../weekly-scorecard.mjs';
 
 const WEEK = isoWeekWindow('2026-W40'); // Mon 2026-09-28 .. Mon 2026-10-05
 let seq = 0;
@@ -103,13 +103,7 @@ describe('weekly-scorecard CLI (issue #4297)', () => {
 
   function fixture() {
     root = mkdtempSync(path.join(tmpdir(), 'scorecard-'));
-    const dirs = {
-      postedDir: path.join(root, 'posted'),
-      failedDir: path.join(root, 'failed'),
-      metricsDir: path.join(root, 'metrics'),
-      feedbackDir: path.join(root, 'feedback'),
-      postsMetricsDir: path.join(root, 'metrics', 'posts'),
-    };
+    const dirs = dirsOf(root);
     for (const d of [dirs.postedDir, dirs.failedDir, dirs.metricsDir, dirs.feedbackDir, path.join(dirs.postsMetricsDir, '2026-09')]) mkdirSync(d, { recursive: true });
     const campaign = 'thread:love-story:quiz-poll:2026-09';
     writeFileSync(path.join(dirs.postedDir, 'a.json'), JSON.stringify({ platform: 'instagram', postedAt: '2026-09-29T12:00:00Z', campaign, platformPostId: '1' }));
@@ -129,9 +123,10 @@ describe('weekly-scorecard CLI (issue #4297)', () => {
 
   it('the real entry point prints a table, supports --json, and rejects a bad --week', () => {
     const script = path.resolve(__dirname, '..', 'weekly-scorecard.mjs');
-    const run = (args: string[]) => execFileSync('node', [script, ...args], { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] });
+    fixture();
+    const run = (args: string[]) => execFileSync('node', [script, '--root', root, ...args], { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] });
     const text = run(['--week', '2026-W40']);
-    expect(text).toContain('**Posts this week:**');
+    expect(text).toContain('**Posts this week:** X 0 · IG 1 · FB 0 (1 total)'); // the fixture, not this repo
     expect(text).toContain('By format');
     expect(text).toContain('founder approval');
     const json = JSON.parse(run(['--week', '2026-W40', '--json']));

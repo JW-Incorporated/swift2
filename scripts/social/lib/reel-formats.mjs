@@ -3,11 +3,11 @@
 // and This week go out at most once a week, is decided here, by people. The measured mix
 // (lib/reel-mix.mjs) can only divide the other slots.
 
-/** `start` = pieces a week in the plan. `weekly: true` = at most one a week, so it can never win more slots. */
+/** `start` = pieces a week in the Start column of the plan. `weekly: true` = at most one a week, so it can never win more slots. */
 export const MIX_FORMATS = {
-  'site-cut': { name: 'Site cut', start: 5 },
-  'on-this-day': { name: 'On this day', start: 4 },
-  'clue-file': { name: 'Clue file', start: 2 },
+  'site-cut': { name: 'Site cut', start: 3 },
+  'on-this-day': { name: 'On this day', start: 2 },
+  'clue-file': { name: 'Clue file', start: 1 },
   'this-week': { name: 'This week in Taylor', start: 1, weekly: true },
   'then-now': { name: 'Then / Now', start: 1, weekly: true },
 };

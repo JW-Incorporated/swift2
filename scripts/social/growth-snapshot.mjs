@@ -16,15 +16,10 @@
 // at. Follower counts above stay the daily pulse check they always were;
 // this is the per-post layer growth-plan.md's weekly rollup didn't have.
 // Each platform/post fetch is independent and never throws — a single
-// hiccup yields `null` for a follower count. A post keeps its last good numbers,
-// marked as a failed read (lib/metric-reading.mjs), rather than failing the
-// whole snapshot.
-//
-// Reels (docs/social/results.md): their numbers on Instagram, Facebook and
-// TikTok, plus social/metrics/reels/health.json (are reels switched on and since
-// when, when the Meta token ends) and, once a week, social/metrics/reels/mix.json.
+// hiccup yields `null` (or, for a post, no file written today) rather than
+// failing the whole snapshot.
 
-import { existsSync } from 'node:fs';
+// Reels are read by lib/reel-snapshot.mjs (docs/social/results.md).
 import { readdir, readFile, mkdir, writeFile, appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, URLSearchParams } from 'node:url';
@@ -32,15 +27,9 @@ import { oauth1Header } from './lib/oauth1.mjs';
 import { GRAPH_VERSION } from './lib/platforms.mjs';
 import { countPostsOn, countPostsByPlatformSince, buildSnapshot, findSeriesGaps, recentGaps } from './lib/growth.mjs';
 import { utcDateOnly } from './lib/queue.mjs';
-import { selectInstagramPostsForMetrics, readPostMetrics } from './lib/post-metrics.mjs';
-import { writePieceMetrics } from './lib/piece-metrics.mjs';
-import { readReels } from './lib/reel-records.mjs';
-import { HEALTH_FILE, readHealth, readMetaAccess, updateHealth } from './lib/reel-health.mjs';
-import { decideMix, readMixFile, MIX_FILE } from './lib/reel-mix.mjs';
-import { measuredPieces } from './lib/reel-results.mjs';
-import { loadStrategyParams } from './lib/strategy-params.mjs';
+import { selectInstagramPostsForMetrics, postMetricsLocation, buildPostMetricRecord, fetchMediaInsights } from './lib/post-metrics.mjs';
+import { snapshotReels } from './lib/reel-snapshot.mjs';
 import { readTikTokStats } from './lib/platforms-tiktok.mjs';
-import { runMain } from '../lib/cli.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const POSTED_DIR = path.join(ROOT, 'social', 'posted');
@@ -118,29 +107,52 @@ async function fetchFacebookFollowers() {
   }
 }
 
-async function writeJson(file, data) {
-  await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(file, JSON.stringify(data, null, 2) + '\n');
+/**
+ * Per-post Instagram engagement for one media id — same never-throw
+ * contract as the follower fetches above: an API hiccup (or a missing
+ * IG_ACCESS_TOKEN) yields `null`, which writePostMetrics treats as "skip
+ * this post today, try again on the next run while it's still in window,"
+ * never a failed job.
+ */
+async function fetchInstagramMediaEngagement(mediaId) {
+  const { IG_ACCESS_TOKEN } = process.env;
+  if (!IG_ACCESS_TOKEN) return null;
+  try {
+    const url = `https://graph.facebook.com/${GRAPH_VERSION}/${mediaId}?fields=like_count,comments_count&access_token=${encodeURIComponent(IG_ACCESS_TOKEN)}`;
+    const res = await fetch(url);
+    const body = await res.json();
+    if (!res.ok) throw new Error(JSON.stringify(body));
+    return { like_count: body.like_count, comments_count: body.comments_count };
+  } catch (err) {
+    console.error(`growth-snapshot: Instagram media engagement fetch failed for ${mediaId}: ${err.message ?? err}`);
+    return null;
+  }
 }
 
-/** The numbers of every post, the state of the reel engine and, once a week, the mix. */
-async function writeResults(postedItems, now) {
-  const reels = readReels(ROOT).published;
-  const meta = await readMetaAccess(process.env);
-  await writeJson(path.join(ROOT, HEALTH_FILE), updateHealth(readHealth(ROOT), { env: process.env, params: loadStrategyParams(ROOT), meta, now }));
-  const done = await writePieceMetrics({
-    photos: selectInstagramPostsForMetrics(postedItems, { now }),
-    reels,
-    metricsDir: METRICS_DIR,
-    now,
-    env: process.env,
-    readTikTokStats,
-    mayReadPageInsights: meta.mayReadPageInsights,
-  });
-  console.log(`growth-snapshot: wrote ${done.written} post-metrics file(s) under social/metrics/posts/; ${done.failed} read(s) failed, ${done.skipped} post(s) on a platform without a key`);
-  if (!reels.length && !existsSync(path.join(ROOT, MIX_FILE))) return; // nothing to divide yet
-  const mix = decideMix({ pieces: measuredPieces(reels, readPostMetrics(path.join(METRICS_DIR, 'posts'))), previous: readMixFile(ROOT), now });
-  await writeJson(path.join(ROOT, MIX_FILE), mix);
+/**
+ * Writes/refreshes social/metrics/posts/<YYYY-MM>/<postId>.json for every
+ * social/posted/ Instagram item still inside its 30-day window (Tree
+ * Overhaul T3) — see lib/post-metrics.mjs for the selection rule and record
+ * shape. Re-running this on a post still in-window overwrites its file with
+ * fresh counts rather than freezing them at first-fetch, same "always
+ * refresh what's in the window" spirit as the daily follower snapshot.
+ */
+async function writePostMetrics(postedItems, now) {
+  const targets = selectInstagramPostsForMetrics(postedItems, { now });
+  let written = 0;
+  for (const item of targets) {
+    const engagement = await fetchInstagramMediaEngagement(item.platformPostId);
+    if (!engagement) continue;
+    const insights = await fetchMediaInsights(item.platformPostId, { token: process.env.IG_ACCESS_TOKEN });
+    const { yearMonth, postId } = postMetricsLocation(item);
+    const record = buildPostMetricRecord(item, { ...engagement, insights, fetchedAt: now.toISOString() });
+    const dir = path.join(METRICS_DIR, 'posts', yearMonth);
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, `${postId}.json`), JSON.stringify(record, null, 2) + '\n');
+    written += 1;
+  }
+  console.log(`growth-snapshot: wrote ${written} post-metrics file(s) under social/metrics/posts/ (${targets.length} candidate(s) in window)`);
+  return written;
 }
 
 async function main() {
@@ -178,11 +190,14 @@ async function main() {
 
   reportGaps(gaps, date);
 
-  // The follower snapshot above is committed whatever happens here; the reel alarm notices when this stops.
+  await writePostMetrics(postedItems, now);
+
+  // Everything above is on disk and gets committed; the workflow still ends red.
   try {
-    await writeResults(postedItems, now);
+    await snapshotReels({ root: ROOT, now, env: process.env, readTikTokStats });
   } catch (err) {
-    console.log(`::error title=growth-snapshot: the numbers of the posts were not written::${err.message ?? err}`);
+    console.log(`::error title=growth-snapshot: the reel part failed::${err.message ?? err}`);
+    process.exitCode = 1;
   }
 }
 
@@ -229,4 +244,7 @@ function reportGaps(gaps, date) {
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) runMain(main, { name: 'growth-snapshot' });
+// Only as a command: a check that merely loads this file must not read or write anything.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}

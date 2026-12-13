@@ -34,7 +34,7 @@ function graph(insights: (names: string[], id: string) => Answer, node: (id: str
 }
 const reel = (over: Record<string, unknown> = {}) => ({ reelId: 'twelve-worlds', format: 'site-cut', title: null, campaign: null, timing: 'evergreen', scheduledAt: null, durationSec: 15, platform: 'instagram', postId: '111', url: 'https://x', postedAt: '2026-12-18T00:00:00Z', ...over });
 const run = (over: Record<string, unknown>) =>
-  writePieceMetrics({ photos: [], reels: [], metricsDir: dir, now: NOW, env: ENV, readTikTokStats: async () => ({}), mayReadPageInsights: true, fetchImpl: graph(() => rows({})), log: () => {}, ...over } as never);
+  writePieceMetrics({ reels: [], metricsDir: dir, now: NOW, env: ENV, readTikTokStats: async () => ({}), mayReadPageInsights: true, fetchImpl: graph(() => rows({})), log: () => {}, ...over } as never);
 const stored = (id = '111') => JSON.parse(readFileSync(path.join(dir, 'posts', '2026-12', `${id}.json`), 'utf8'));
 
 const IG = { reach: 140, views: 200, saved: 2, shares: 1, ig_reels_avg_watch_time: 7500, reels_skip_rate: 35 };
@@ -96,6 +96,12 @@ describe('Instagram reels', () => {
     expect(stored().status.reach).toBe('failed');
   });
 
+  it.each([[0.4, 'a fraction'], [140, 'more than all'], [-3, 'below none']])('does not store a share past 3 seconds from a skip rate of %s, %s', async (skip) => {
+    const odd = { ...IG, reels_skip_rate: skip };
+    await run({ reels: [reel()], fetchImpl: graph((names) => rows(Object.fromEntries(names.map((n) => [n, odd[n as keyof typeof IG]])))) });
+    expect(stored()).toMatchObject({ held_3s_pct: null, status: { held_3s_pct: 'failed', reach: 'ok' } });
+  });
+
   it('does not store a watch time that cannot be milliseconds', async () => {
     const wrong = { ...IG, ig_reels_avg_watch_time: 7.5 };
     await run({ reels: [reel()], fetchImpl: graph((names) => rows(Object.fromEntries(names.map((n) => [n, wrong[n as keyof typeof IG]])))) });
@@ -141,17 +147,13 @@ describe('TikTok reels', () => {
     expect(read).toHaveBeenCalledTimes(2);
     expect(stored('d').status.views).toBe('failed');
   });
+  it('does not take a percentage for a fraction', async () => {
+    await run({ reels: [tt], readTikTokStats: async () => ({ views: 90, heldAt3s: 60 }) });
+    expect(stored('abc')).toMatchObject({ held_3s_pct: null, status: { held_3s_pct: 'failed' } });
+  });
   it('leaves the platform out without its key, and writes nothing', async () => {
     expect(await run({ reels: [tt], env: { IG_ACCESS_TOKEN: 'tok_SECRET' } })).toEqual({ written: 0, failed: 0, skipped: 1 });
     expect(readdirSync(dir)).toEqual([]);
-  });
-});
-
-describe('photos', () => {
-  it('keep their record shape, with follows and a state per number added', async () => {
-    const photo = { platform: 'instagram', platformPostId: '444', campaign: 'mood:x', postedAt: '2026-12-18T00:00:00Z' };
-    await run({ photos: [photo], fetchImpl: graph((names) => rows(Object.fromEntries(names.map((n) => [n, 0])))) });
-    expect(stored('444')).toMatchObject({ postId: '444', platform: 'instagram', campaign: 'mood:x', like_count: 3, reach: 0, total_interactions: 0, follows: 0, profile_visits: 0, status: { reach: 'ok' }, fetchedAt: NOW.toISOString() });
   });
 });
 

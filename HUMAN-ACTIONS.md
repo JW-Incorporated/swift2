@@ -2,22 +2,9 @@
 
 <!-- ha-format: 2 -->
 
-> **8 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **7 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
-
-## #187 🟢 [UPGRADE] Let us read how Facebook reels do (~10 min)
-<!-- ha filed=2026-12-13 -->
-
-**Why:** Our Meta key may post to the Facebook Page but not read its numbers. Until it has `read_insights`, Facebook reels show only likes and comments, no reach and no watch time. Instagram is not affected. Nothing breaks if this waits.
-**Steps:**
-1. Open https://developers.facebook.com/tools/explorer and pick the Long Live app.
-2. Under Permissions keep every permission already listed and add `read_insights`. Click Generate Access Token and approve.
-3. Make it long-lived the same way as the last time (docs/social/pipeline.md, Facebook Page cross-posting).
-4. Open https://github.com/JW-Incorporated/swift2/settings/secrets/actions and click `IG_ACCESS_TOKEN`.
-5. Click Update secret, paste the key, click Update secret.
-6. Reply `done` here.
-**Worked if:** two days after the next Facebook reel, the weekly report shows its reach.
 
 ## #150 🟢 [UPGRADE] Replace the Awin API token so the merch sync runs again (~5 min)
 <!-- ha filed=2026-11-11 -->

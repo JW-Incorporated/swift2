@@ -3,20 +3,20 @@
 // for a reader who does not code and has one minute. Pure; weekly-scorecard.mjs
 // loads the files.
 import { formatName } from './reel-formats.mjs';
+import { MIN_PIECES } from './mix-evidence.mjs';
 import { MIN_VIEWS, SETTLE_HOURS, holdOn, holdScores, isSettled, median } from './reel-results.mjs';
 
 const DAY_MS = 86_400_000;
 const PLATFORM_NAMES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
 /** Spec section 8, "First targets, for 30 days after the first reel". */
 export const TARGETS = { days: 30, reach: 100, hold: 0.4, commented: 0.5 };
-/** A median or a share of fewer pieces is an anecdote. */
-const MIN_FOR_TARGET = 5;
-/** A winner needs somebody to beat, and a clear lead: 25% over the usual piece, or under it. */
-const MIN_TO_COMPARE = 3;
+/** With fewer pieces than the mix asks for, a median, a winner or a flop is an anecdote. A winner also needs a clear lead: 25% over the usual piece. */
 const CLEAR = 0.25;
 
 const isNumber = (v) => typeof v === 'number';
 const pct = (v) => `${Math.round(v * 100)}%`;
+/** For a value beside its goal: one decimal and never rounded up, so that 39.6% is not shown as 40%. */
+const exact = (v) => String(Math.floor(v * 10 + 1e-6) / 10);
 const nameOf = (p) => `"${p.title ?? p.reelId.replace(/-/g, ' ')}" (${formatName(p.format)})`;
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -27,17 +27,23 @@ function commentsOf(piece) {
   return known > 0 || counts.every(isNumber) ? known : null;
 }
 
+/** One piece, one number: the average over the platforms where enough people saw it. */
+function holdOf(piece) {
+  const known = Object.keys(piece.on).map((name) => holdOn(piece, name)).filter(isNumber);
+  return known.length ? known.reduce((a, b) => a + b, 0) / known.length : null;
+}
+
 function targetsOf(pieces, now) {
   const first = Math.min(...pieces.map((p) => Date.parse(p.postedAt)));
   const inTime = pieces.filter((p) => isSettled(p, now) && Date.parse(p.postedAt) - first <= TARGETS.days * DAY_MS);
   const measure = (values, summary, goal) => {
     const known = values.filter((v) => v !== null && v !== undefined);
-    return { pieces: known.length, value: known.length >= MIN_FOR_TARGET ? summary(known) : null, goal };
+    return { pieces: known.length, left: values.length - known.length, value: known.length >= MIN_PIECES ? summary(known) : null, goal };
   };
   return {
     day: Math.floor((now.getTime() - first) / DAY_MS) + 1,
     reach: measure(inTime.map((p) => p.on.instagram?.numbers?.reach), median, TARGETS.reach),
-    hold: measure(inTime.flatMap((p) => Object.keys(p.on).map((name) => holdOn(p, name))), median, TARGETS.hold),
+    hold: measure(inTime.map(holdOf), median, TARGETS.hold),
     commented: measure(inTime.map(commentsOf), (list) => list.filter((n) => n > 0).length / list.length, TARGETS.commented),
   };
 }
@@ -58,7 +64,7 @@ export function buildReelReport({ pieces, troubles = [], mix = null, health = nu
   const recent = pieces.filter((p) => isSettled(p, now) && now.getTime() - Date.parse(p.postedAt) <= 35 * DAY_MS);
   const scores = holdScores(recent);
   const ranked = settled.filter((p) => scores.has(p.reelId)).sort((a, b) => scores.get(b.reelId) - scores.get(a.reelId));
-  const comparable = ranked.length >= MIN_TO_COMPARE;
+  const comparable = ranked.length >= MIN_PIECES;
   const views = (p) => Math.max(0, ...Object.values(p.on).map((o) => o.numbers?.views ?? 0));
   const lost = troubles.filter((t) => inside(Date.parse(t.at ?? '')));
   return {
@@ -95,8 +101,10 @@ function platformLine(name, { read, settled }) {
     return known.length ? known.reduce((a, b) => a + b, 0) : null;
   };
   const parts = [];
-  if (middle('reach') !== null) parts.push(`typical reach ${Math.round(middle('reach'))}`);
-  if (middle('views') !== null) parts.push(`typical views ${Math.round(middle('views'))}`);
+  for (const key of ['reach', 'views']) {
+    const known = read.filter((r) => isNumber(r[key])).length;
+    if (known) parts.push(`typical ${key} ${Math.round(middle(key))}${known < settled ? ` (known for ${known})` : ''}`);
+  }
   for (const [key, word] of [['like_count', 'like'], ['comments_count', 'comment'], ['shares', 'share'], ['saved', 'save'], ['follows', 'new follower'], ['profile_visits', 'profile visit']]) {
     if (total(key) !== null) parts.push(plural(total(key), word));
   }
@@ -106,11 +114,13 @@ function platformLine(name, { read, settled }) {
 }
 
 function targetLine({ day, reach, hold, commented }) {
-  const one = (label, t, show) => `${label} ${t.value === null ? `not enough data yet (${t.pieces} of ${MIN_FOR_TARGET})` : `${show(t.value)}, ${t.value >= t.goal ? 'met' : 'not met'}`}`;
+  // Two goals say "above", the third "at least".
+  const one = (label, t, show, met, why) => `${label} ${t.value === null ? `not enough data yet (${t.pieces} of ${MIN_PIECES} pieces)` : `${show(t.value)}, ${met(t.value) ? 'met' : 'not met'} (${t.pieces} pieces)`}${t.left ? `, ${t.left} left out ${why}` : ''}`;
+  const share = (v) => `${exact(v * 100)}%`;
   return [
-    one(`Typical Instagram reach above ${TARGETS.reach}:`, reach, Math.round),
-    one(`watched for over ${pct(TARGETS.hold)} of the length:`, hold, pct),
-    one('a comment on half of the pieces:', commented, pct),
+    one(`Typical Instagram reach above ${TARGETS.reach}:`, reach, exact, (v) => v > reach.goal, 'without a reach'),
+    one(`watched for over ${pct(TARGETS.hold)} of the length:`, hold, share, (v) => v > hold.goal, `with under ${MIN_VIEWS} views or no watch time`),
+    one('a comment on half of the pieces:', commented, share, (v) => v >= commented.goal, 'without a count'),
   ].join(' · ') + ` (${day <= TARGETS.days ? `day ${day} of ${TARGETS.days}` : `the first ${TARGETS.days} days are over`})`;
 }
 
@@ -123,7 +133,7 @@ export function renderReelReport(r) {
   if (r.won) lines.push(`**Won:** ${nameOf(r.won)}: ${resultOf(r.won)}`);
   if (r.flopped) lines.push(`**Flopped:** ${nameOf(r.flopped)}: ${resultOf(r.flopped)}`);
   if (!r.won && !r.flopped && r.settled) {
-    const why = r.comparable < MIN_TO_COMPARE ? `only ${r.comparable} of ${r.settled} had ${MIN_VIEWS} views and a watch time, too few to compare` : 'the pieces did about equally well';
+    const why = r.comparable < MIN_PIECES ? `only ${plural(r.comparable, 'piece')} of ${r.settled} with ${MIN_VIEWS} views and a watch time, too early to say (it takes ${MIN_PIECES})` : 'the pieces did about equally well';
     lines.push(`**Won and flopped:** no call this week, ${why}.${r.mostSeen ? ` Most seen: ${nameOf(r.mostSeen.piece)}, ${plural(r.mostSeen.views, 'view')}.` : ''}`);
   }
   const numbers = Object.entries(r.perPlatform).filter(([, p]) => p.settled).map(([name, p]) => platformLine(name, p));

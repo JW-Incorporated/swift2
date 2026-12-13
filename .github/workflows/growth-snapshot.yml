@@ -49,7 +49,10 @@ jobs:
         with:
           token: ${{ secrets.SOCIAL_POSTER_PAT }}
 
+      # A failure must not lose what was written: commit first, turn red at the end.
       - name: Take today's growth snapshot
+        id: snapshot
+        continue-on-error: true
         env:
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_KEY_SECRET: ${{ secrets.X_API_KEY_SECRET }}
@@ -76,3 +79,11 @@ jobs:
           pr-title: "growth-snapshot: ${{ env.stamp }}"
           pr-body: "Automated daily growth snapshot (follower counts + posts published). No content decisions are made here."
           no-changes-message: "No metrics changes to commit."
+
+      # Red on two runs in a row raises "failed its last 2 scheduled runs"
+      # (watchdog.yml); numbers that stay away also raise the reel alarm.
+      - name: Fail if a part of the snapshot failed
+        if: steps.snapshot.outcome == 'failure'
+        run: |
+          echo "::error::A part of the snapshot failed. See the step 'Take today's growth snapshot'."
+          exit 1
