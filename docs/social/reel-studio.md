@@ -5,24 +5,42 @@ Code: `scripts/social/studio/**`. It posts nothing and adds nothing to the
 video library; the output is a file for a person to judge.
 
 ```
-node scripts/social/studio/render-reel.mjs --reel scripts/social/studio/reels/the-snake.json --out-dir <dir> --work-dir <dir> --proof 4
-node scripts/social/studio/render-reel.mjs --reel scripts/social/studio/reels/the-snake.json --out-dir <dir> --work-dir <dir>
+npm run sync:content
+node scripts/social/studio/render-reel.mjs --reel scripts/social/studio/reels/the-snake.json --out-dir <dir> --cache-dir <dir> --proof 4
+node scripts/social/studio/render-reel.mjs --reel scripts/social/studio/reels/the-snake.json --out-dir <dir>
 ```
 
-The first writes a contact sheet at four frames a second, in seconds. Work on
-that, then render. Keep `--work-dir` between runs: films and every page
-request are cached there, so the live site is asked once. A cached site also
-goes stale, so use a fresh one for a new reel. Needs Playwright's chromium,
-ffmpeg and ffprobe.
+The second command writes a contact sheet at four frames a second, in seconds.
+Work on that, then render. `--cache-dir` keeps films and page requests between
+proofs; a cached site goes stale, so a render for keeps leaves it out, films
+everything afresh and removes its work folder. Story status is checked on every
+run, cache or not. `--as <name>` names the files something other than the
+timeline's id. Needs Playwright's chromium, ffmpeg and ffprobe.
+
+The mp4, the master and the poster appear together once every check has passed.
+What an earlier run left under the same name is removed at the start, so a
+failed run leaves nothing that looks finished. A scene may take 5 minutes, an
+ffmpeg call 6, a whole render 25 (`limits.mjs`).
 
 ## A timeline
 
 One JSON file per reel in `studio/reels/`. All times are beats of its track.
+The contract is `schema.mjs`: unknown fields are refused. `reelFindings(reel,
+archive)` in `check-reel.mjs` runs every check that needs no browser; a planner
+should call it on each draft.
 
 - `track`: `glasshouse` (bright, 120 bpm), `night-bus` (skipping, 129 bpm) or
   `shed` (dark then open, 90 bpm). Each track's `marks` in `music/tracks.mjs`
   name the beats worth cutting on.
-- `scenes`: name to `{ scene, ...options }` from `scenes.mjs`.
+- `seed` (optional, 1 to 999999): a new piece in the track's mood. It changes the
+  key, chords, melody, drums, bass and where the drop falls, never the tempo or
+  length. The same seed gives the same samples. Read its beats with
+  `trackMarks(track, seed)`. Without a seed the track plays as written. No two
+  reels may share a track and seed.
+- `scenes`: name to `{ scene, ...options }`; the options are in
+  `scene-options.mjs`. A scene that shows a story or a clue names the `era` it is
+  shown under. If the archive files it under another, or its title opens with
+  another album, `crossEra` must say why that is meant, in a sentence.
 - `shots`: what is on screen, with no gaps or overlaps. `in` is seconds into the
   film; `sync: { mark, beat }` puts a moment of the film (a tap, a result) on a
   beat instead. `speed` is a number or a ramp `[[beat, speed], ...]`. `cam` is a
@@ -31,16 +49,34 @@ One JSON file per reel in `studio/reels/`. All times are beats of its track.
   glow. `tiles` draws a wall of films, `crop`ped to a spot. `enter` is one of
   `cut`, `punch`, `whip`, `iris`, `slash`, `flash`, `drop`.
 - `text`: `lines`, `size`, `y`, `*loud*` words, `scrim: "up" | "down"` to keep
-  page text from showing behind it.
+  page text from showing behind it. Any date, number or distance needs an entry
+  in `claims`, which is worked out again from the archive:
+  `{ says, story, field }` (`date`, `title`, `summary` or `body`),
+  `{ says, from, to, unit }` for the time between two stories,
+  `{ says, clue, at }` (`plant` or `payoff`) or `{ says, count: "eras" }`.
 
 ## What stops a render
 
-Anything the site labels as less than confirmed, a photo from a refused outlet
-or a blocked topic in the seconds a reel uses; a story card shown under another
-era, or whose title opens with another album; text outside the safe area, too
-small, too long or too brief to read; a picture that failed to load; a track
-that clips or misses its loudness; a file outside `VIDEO_BOUNDS`. The gate
-reads words and addresses, so a person still looks at the finished reel.
+- **A story that is not settled.** Every story id, clue, trail and claim is looked
+  up in the local archive and in the one the live site serves. A stated
+  confidence must be `official` or `confirmed_interview`. Most of the archive
+  states none; those pass only with an official or established source on the
+  repo's list (`standing.mjs`). A whole story page may carry no open rumor.
+- **A blocked topic**, politics included, by a story's words or its sources
+  (`topics.mjs`).
+- **Anything else on screen.** The stage takes off the page every card and link
+  for a story, look or theory that would be refused. What was really showing is
+  then audited five times a second: ids, titles, hedging words, cookie banners
+  and refused outlets' photos.
+- **The wrong page**: a bad status, an error page, a title that is not the era,
+  thread or story asked for, or a photo that did not load.
+- **A bad file**: blank for over 0.3 s or still for over 1.2 s anywhere, a track
+  that clips or misses its loudness, text that is too small, too brief or outside
+  the safe area, or a file outside `VIDEO_BOUNDS`.
+
+The live site does not publish the Clue Web's data, so clues, trails and looks are
+checked against this checkout only: pull before rendering. The checks read words
+and addresses, so a person still looks at the finished reel.
 
 ## Not wired up
 
