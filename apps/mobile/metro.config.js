@@ -73,7 +73,14 @@ const pinnedDirs = Object.fromEntries(singletons.map((name) => [name, pinnedOrig
 
 const defaultResolveRequest = config.resolver.resolveRequest;
 
+const zodLocalesEn = path.join(projectRoot, 'metro/zod-locales-en.js');
+
 config.resolver.resolveRequest = (context, moduleName, platform) => {
+  // zod's entry re-exports every translation of its error messages (~380 KB
+  // across the two bundles); the app only ever uses English.
+  if (moduleName === '../locales/index.js' && /[\\/]zod[\\/]v4[\\/]/.test(context.originModulePath)) {
+    return { type: 'sourceFile', filePath: zodLocalesEn };
+  }
   for (const name of singletons) {
     if (moduleName === name || moduleName.startsWith(`${name}/`)) {
       const resolve = defaultResolveRequest ?? context.resolveRequest;
