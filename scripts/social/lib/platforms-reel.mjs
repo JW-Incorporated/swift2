@@ -231,7 +231,7 @@ export function tiktokAdapter(load = tiktokModule) {
     if (!mod) throw new Error('lib/platforms-tiktok.mjs is not there');
     const { item, file, env, sleep, log, isFrozen } = ctx;
     const idempotencyKey = `reel:${item.reelId}:tiktok${keyNo > 1 ? `:${keyNo}` : ''}`;
-    return mod.postTikTokVideo({ videoPath: file, caption: item.body, idempotencyKey, dryRun }, { fetch: globalThis.fetch, apiKey: env.ZERNIO_API_KEY, sleep, log, isFrozen, time });
+    return mod.postTikTokVideo({ videoPath: file, caption: item.body, idempotencyKey, dryRun }, { fetch: ctx.fetch ?? globalThis.fetch, apiKey: env.ZERNIO_API_KEY, sleep, log, isFrozen, time });
   };
   return {
     missing: async (env) => [...missingOf(['ZERNIO_API_KEY'])(env), ...((await load()) ? [] : ['scripts/social/lib/platforms-tiktok.mjs'])],

@@ -28,6 +28,7 @@ import { isReelItem } from './lib/reel-item.mjs';
 import { judgeReel, reelEvidence } from './lib/reel-judge.mjs';
 import { runReelLane } from './lib/reel-lane.mjs';
 import { loadStrategyParams } from './lib/strategy-params.mjs';
+import { rehearsalFetch } from './rehearse-tiktok.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -54,7 +55,7 @@ export function rehearsalAdapters(real, { upload = false, coverUrl, log = () => 
       {
         missing: upload ? a.missing : async () => [],
         find: upload ? a.find : async () => ({ state: 'absent' }),
-        prepare: upload ? async (ctx) => { const handle = await prepareAll(name, a, { ...ctx, coverUrl }); await a.rehearse?.(ctx); return handle; } : async () => ({ rehearsal: true }),
+        prepare: upload ? async (ctx) => { const handle = await prepareAll(name, a, { ...ctx, coverUrl }); await a.rehearse?.({ ...ctx, fetch: rehearsalFetch(globalThis.fetch) }); return handle; } : async () => ({ rehearsal: true }),
         publish: async () => ({ id: 'rehearsal', url: 'rehearsal: nothing was published' }),
         settle: async () => ({ state: 'unknown', reason: 'rehearsal' }),
       },

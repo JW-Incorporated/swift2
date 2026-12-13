@@ -16,7 +16,7 @@ Format: date, decision, why, alternatives considered, who approved.
 - **Waiting.** News keeps the 48-hour rule. A dated piece ends on its date. Any other piece may wait 14 days for a slot, so its signed approval also lives that long. The photo rule of 48 hours is unchanged.
 - **Unclear is never resent.** The platform is asked first; if it cannot say, a person looks.
 - **TikTok stays in the poster job,** in a run of its own of at most 9 minutes. A second job would write the same ledger at the same time.
-- **The broad token stays out of the poster.** A separate process reads `SOCIAL_FREEZE` with it and answers yes or no.
+- **The broad token is not in the poster's environment.** A separate process reads `SOCIAL_FREEZE` with it and answers yes or no. The checkout still keeps it on the runner's disk for the pushes.
 - **Two switches, both off:** `SOCIAL_VIDEO_ENABLED` and `reel` in `media.allowedKinds`.
 - **Open, for the owner:** who approves a reel. Tree's approval workflow refuses them until he decides.
 

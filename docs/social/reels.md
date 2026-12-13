@@ -1,6 +1,6 @@
 # Reels: from a finished file to a published post
 
-**State: built, switched off.** Nothing here posts until the steps under "Switching on" are done. A reel is our own render of the site, 5 to 20 seconds, with music our own code made. Owner decision and rules: `docs/decisions.md` 2026-12-13, guardrails: `docs/social/guardrails.md`.
+**State: built, the switches are off, and Tree cannot approve a reel.** Nothing here posts until the steps under "Switching on" are done. A reel is our own render of the site, 5 to 20 seconds, with music our own code made. Owner decision and rules: `docs/decisions.md` 2026-12-13, guardrails: `docs/social/guardrails.md`.
 
 This is not the older silent library video (`mediaKind: "video"`, `pipeline.md` § Video). That kind is unchanged and still cannot be queued.
 
@@ -77,7 +77,7 @@ As an asset of one GitHub release, `social-reels`. Not in git and not in Git LFS
 
 - **Limits:** 1,000 files per release, 2 GiB per file, no limit on total size or downloads.
 - **Cost:** none. 10 videos of 8 MB a week is about 80 MB a week and 4.2 GB a year, but only about five weeks, some 400 MB, is ever kept.
-- **Clean-up:** each `add` deletes videos older than 30 days. `store-reel.mjs prune` does only that. A video is kept, whatever its age, while its piece is queued (here, on `main` or on an open `tree/*` pull request) or still open in `social/reel-state/`. When one of those cannot be read, nothing is deleted.
+- **Clean-up:** each `add` deletes videos older than 30 days. `store-reel.mjs prune` does only that. A video is kept, whatever its age, while its piece is queued (here, on `main` or on any open pull request) or still open in `social/reel-state/`. When one of those cannot be read, nothing is deleted.
 - Posters (about 0.2 MB) stay in Git LFS like the photo library: Instagram fetches the cover by address, and that host is proven for it.
 
 ## Rehearsal
@@ -95,11 +95,11 @@ As an asset of one GitHub release, `social-reels`. Not in git and not in Git LFS
 
 The rehearsal settles it.
 
-**How the freeze is read live.** Only a broad token may read a repo variable (the job token gets a 403). It is given to one small process, `scripts/social/freeze-reader.mjs`, started in a step of its own. The poster asks it through a folder and never holds the token, and neither do ffmpeg and ffprobe. No answer counts as frozen.
+**How the freeze is read live.** Only a broad token may read a repo variable (the job token gets a 403). It is given to one small process, `scripts/social/freeze-reader.mjs`, started in a step of its own. The poster asks it through a folder and does not get the token in its environment, and neither do ffmpeg and ffprobe. The checkout still keeps the same token on the runner's disk, because the pushes at the end of the job need it. No answer counts as frozen.
 
 ## Open decision for the owner: who approves a reel
 
-Tree clears his own photo drafts. Nobody has decided that he may do so for reels, so `tree-approve-gate.mjs` refuses them, also when `reel` is an allowed kind. That leaves the owner's own approval in Discord, but its message does not show the video. So either the owner lets Tree approve reels (remove that refusal), or the Discord message has to learn to show one. Until then no reel can be approved in practice.
+Tree clears his own photo drafts. Nobody has decided that he may do so for reels, so `tree-approve-gate.mjs` refuses them, also when `reel` is an allowed kind. That leaves the owner's own approval in Discord, but its message does not show the video. So either the owner lets Tree approve reels (remove that refusal), or the Discord message has to learn to show one. Today the switches are off and Tree cannot approve; the owner's own check mark on a draft counts as soon as `reel` is an allowed kind.
 
 ## Switching on
 
