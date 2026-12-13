@@ -3041,6 +3041,8 @@ this PR does not flip it and does not claim to.
 
 ---
 
+---
+
 ## 2026-09-10 — Marjorie explicitly excluded from social/queue merges
 
 **Decision:** Marjorie's standing merge authority (Merge authority amendment, 2026-07-14) is explicitly carved out for `social/queue/` drafts. She must never merge a PR that adds, modifies, renames, or otherwise changes any file under `social/queue/` — those require a founder's own hand per the social-approval-gate decision (2026-09-10 entry below). The gate's guarantee is "no *automated* path arms or merges a queue draft" as a matter of routine instructions, not something enforced solely by a GitHub branch-protection ruleset. Since Marjorie holds `SOCIAL_POSTER_PAT` for other social-posting duties (posting approved content from `social/posted/`), she could technically merge a queue draft anyway, and the audit trail would show only `merged_by: <PAT-owner-login>` — indistinguishable from a real founder merge. This carve-out closes the one routine that was actually instructed in a way that could trigger it.
@@ -5359,6 +5361,8 @@ papers over it is why nobody noticed for a week.
 
 ---
 
+---
+
 ## 2026-08-12 — The Videos rail is Taylor on screen only (supersedes the appearance-family wording below)
 
 **Decision:** an appearance record requires **Taylor herself as the on-screen
@@ -7165,6 +7169,8 @@ suppressing the alerts (rejected — leave them visible, with this entry as the
 answer when they resurface).
 
 **Approved by:** pending Wyatt.
+
+---
 
 ---
 
