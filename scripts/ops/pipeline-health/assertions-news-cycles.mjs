@@ -20,6 +20,32 @@ export function readCycles(input) {
     .sort((a, b) => a.t - b.t);
 }
 
+const JUDGED_KEYS = ['skipped', 'v2Held', 'dedupeMerged', 'dedupeDiscarded'];
+
+/**
+ * Stories the worker reached a decision on in the last `hours` without publishing them as new: not relevant,
+ * held, or already covered. Deferred and errored stories are in none of these counts, and `newStories` would
+ * count stories nobody judged. Null when the numbers cannot be read.
+ */
+export function judgedStories(input, now, hours) {
+  const cycles = readCycles(input);
+  if (!cycles?.some((c) => JUDGED_KEYS.every((k) => Number.isFinite(c.stats[k])))) return null;
+  const recent = cycles.filter((c) => c.t >= now - hours * HOUR && c.t <= now);
+  return JUDGED_KEYS.reduce((sum, key) => sum + sumOf(recent, key), 0);
+}
+
+/**
+ * Stories found after `sinceMs` that passed the importance check, plus the ones it could not rate (`unrated`).
+ * A published story moves the newest item past itself, so what is left did not reach the site. A story the
+ * judge or writer deferred counts again on each retry.
+ */
+export function blockedStories(input, now, sinceMs) {
+  const since = (readCycles(input) ?? []).filter((c) => c.t >= sinceMs && c.t <= now);
+  const unrated = sumOf(since, 'significanceDeferred');
+  const passed = since.reduce((sum, c) => sum + num(c.stats.tierCounts?.[1]) + num(c.stats.tierCounts?.[2]), 0);
+  return { total: passed + unrated, unrated };
+}
+
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);
   const m = Math.floor(s.length / 2);
@@ -139,6 +165,8 @@ export function n5(input) {
 }
 
 const sumOf = (cycles, key) => cycles.reduce((s, c) => s + num(c.stats[key]), 0);
+/** News items published. `extracted` also counts fan-signal records; it is the fallback for cycles from before `itemsPublished`. */
+const publishedIn = (cycles) => cycles.reduce((s, c) => s + num(c.stats.itemsPublished ?? c.stats.extracted), 0);
 
 /** Merges the per-cycle hold-reason maps; keys are cut to [a-z0-9_:] and the top N kept. */
 export function topReasons(cycles, cap = T.N6_TOP_REASONS) {
@@ -160,11 +188,11 @@ export function n6(input, now) {
   const day = cycles.filter((c) => c.t >= now - T.N6_WINDOW_H * HOUR);
   const reasons = topReasons(day);
   const top = reasons.length ? ` (top reasons: ${reasons.map(([k, n]) => `${k} ×${n}`).join(', ')})` : '';
-  const flow = `News flow: ${T.N6_WINDOW_H}h: ${sumOf(day, 'newStories')} new stories, ${sumOf(day, 'extracted')} published as new items, ${sumOf(day, 'dedupeMerged')} merged (${sumOf(day, 'mergeReleased')} held items released), ${sumOf(day, 'v2Held')} held story-cycles${top}`;
+  const flow = `News flow: ${T.N6_WINDOW_H}h: ${sumOf(day, 'newStories')} new stories, ${publishedIn(day)} published as new items, ${sumOf(day, 'dedupeMerged')} merged (${sumOf(day, 'mergeReleased')} held items released), ${sumOf(day, 'v2Held')} held story-cycles${top}`;
   const warn = [];
   const two = cycles.filter((c) => c.t >= now - T.N6_QUIET_WINDOW_H * HOUR);
   const twoNew = sumOf(two, 'newStories');
-  if (twoNew >= T.N6_QUIET_MIN_STORIES && sumOf(two, 'extracted') + sumOf(two, 'mergeReleased') + sumOf(two, 'dedupeMerged') === 0) {
+  if (twoNew >= T.N6_QUIET_MIN_STORIES && publishedIn(two) + sumOf(two, 'mergeReleased') + sumOf(two, 'dedupeMerged') === 0) {
     warn.push(`${T.N6_QUIET_WINDOW_H}h: ${twoNew} new stories but none published, merged or released`);
   }
   const last = cycles.slice(-T.N6_BUDGET_CYCLES);

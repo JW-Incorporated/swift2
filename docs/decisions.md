@@ -7,6 +7,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Story pages: one page answers a slug, the proxy sets 410, shared links and previews write the slug
+
+**Decision (Claude, reversible in code; the addresses become expensive to change once they are indexed and shared).** Slice 2b of findable pages (spec `docs/specs/2026-12-12-findable-pages.md` §4.4, §5.2, §6, §7). It builds on the two entries of 2026-12-12 and changes neither.
+
+- **`/story/<slug>` is the only address that renders a story.** Every other name a story has had (its id, a ledger alias) answers 308 to the slug from the page itself (`permanentRedirect`), and every known name is a static param with `dynamicParams = false`, so an unknown name is a 404 at the router. Chosen over a redirect table in `next.config.mjs` (about 860 rules that would have to be regenerated and kept in step with the ledger) and over redirecting in the proxy (the proxy would have to load the whole vault on every request).
+- **A covered moment has no page.** `coveredBy: '<slug>'` on a seed row sends its address to the covering story, at the section that prints it in full. Four pairs are marked; the spec records which pairs were left as two stories and why. The field travels with the item (`ContentItem.coveredBy`, schema fingerprint 9), so the reader is free to use it later; today only the pages do.
+- **410 comes from the proxy.** A page cannot set an arbitrary status. `apps/web/proxy.ts` rewrites the response for a withdrawn name to 410 while the route renders the "no longer here" page with its date, reason and era link. The proxy reads the names from `apps/web/lib/longlive/story-ledger.generated.ts`, a second output of `sync:content` (gitignored, kept out of content auto-merge like the vault file). The ledger has no withdrawn story yet; the path was proved on a production build with entries that were not committed.
+- **The share button shares the story page; a `?item=` link still opens the reader.** `buildShareUrl` returns `/story/<slug>` for a curated moment, on the website and in the app. Nothing redirects from `?item=` (2026-12-12): its preview keeps `/` as canonical and now names the moment by slug in `og:url` and the card address. A covered moment is shared by its own address, which lands on its section of the covering page.
+- **The indexing floor is in code, not in a list.** A story with a source and 250 characters of summary plus body is indexable; 12 are below it today and are served `noindex, follow` and left out of the sitemap, and the suite prints the count on every run.
+- **`new-on-site.mjs` writes the slug but not yet the story link into `deepLink`.** The drafters and `validate:social` accept `?item=` links only; switching what they link to changes a posting gate, which belongs to the social desk. The feed carries the story address beside it as `storyLink`, unused.
+- **A debunked rumour is dimmed to 0.85, not 0.75.** The old value put its soft text below 4.5:1 on the reputation, folklore and TTPD themes, in the reader as well as on the new pages.
+
+**Why.** The owner's 2026-12-12 go-ahead: every era and every story gets its own indexable, shareable page. **Not checked:** the Vercel plan's function allowance (spec §7). A crawler fetching every page daily adds about 25,000 invocations a month.
+
 ## 2026-12-12 — The homepage "Updated" line counts curated moments by the day they went live
 
 **Decision (owner asked for it, reversible).** "Updated N ago · N new this week" now covers both lanes: live items and the current era's curated moments. A moment carries `publishedOn` (YYYY-MM-DD, UTC), the day it went live, and counts by that date, never by its event date.
@@ -100,20 +114,6 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
-## 2026-12-13 — Story pages: one page answers a slug, the proxy sets 410, shared links and previews write the slug
-
-**Decision (Claude, reversible in code; the addresses become expensive to change once they are indexed and shared).** Slice 2b of findable pages (spec `docs/specs/2026-12-12-findable-pages.md` §4.4, §5.2, §6, §7). It builds on the two entries of 2026-12-12 and changes neither.
-
-- **`/story/<slug>` is the only address that renders a story.** Every other name a story has had (its id, a ledger alias) answers 308 to the slug from the page itself (`permanentRedirect`), and every known name is a static param with `dynamicParams = false`, so an unknown name is a 404 at the router. Chosen over a redirect table in `next.config.mjs` (about 860 rules that would have to be regenerated and kept in step with the ledger) and over redirecting in the proxy (the proxy would have to load the whole vault on every request).
-- **A covered moment has no page.** `coveredBy: '<slug>'` on a seed row sends its address to the covering story, at the section that prints it in full. Four pairs are marked; the spec records which pairs were left as two stories and why. The field travels with the item (`ContentItem.coveredBy`, schema fingerprint 9), so the reader is free to use it later; today only the pages do.
-- **410 comes from the proxy.** A page cannot set an arbitrary status. `apps/web/proxy.ts` rewrites the response for a withdrawn name to 410 while the route renders the "no longer here" page with its date, reason and era link. The proxy reads the names from `apps/web/lib/longlive/story-ledger.generated.ts`, a second output of `sync:content` (gitignored, kept out of content auto-merge like the vault file). The ledger has no withdrawn story yet; the path was proved on a production build with entries that were not committed.
-- **The share button shares the story page; a `?item=` link still opens the reader.** `buildShareUrl` returns `/story/<slug>` for a curated moment, on the website and in the app. Nothing redirects from `?item=` (2026-12-12): its preview keeps `/` as canonical and now names the moment by slug in `og:url` and the card address. A covered moment is shared by its own address, which lands on its section of the covering page.
-- **The indexing floor is in code, not in a list.** A story with a source and 250 characters of summary plus body is indexable; 12 are below it today and are served `noindex, follow` and left out of the sitemap, and the suite prints the count on every run.
-- **`new-on-site.mjs` writes the slug but not yet the story link into `deepLink`.** The drafters and `validate:social` accept `?item=` links only; switching what they link to changes a posting gate, which belongs to the social desk. The feed carries the story address beside it as `storyLink`, unused.
-- **A debunked rumour is dimmed to 0.85, not 0.75.** The old value put its soft text below 4.5:1 on the reputation, folklore and TTPD themes, in the reader as well as on the new pages.
-
-**Why.** The owner's 2026-12-12 go-ahead: every era and every story gets its own indexable, shareable page. **Not checked:** the Vercel plan's function allowance (spec §7). A crawler fetching every page daily adds about 25,000 invocations a month.
-
 ## 2026-12-12 — Story names: no era in a slug, CI holds every published id, a stamper so nobody has to remember
 
 **Decision (Claude, reversible in code; the slugs themselves become expensive to change once story pages are indexed).** Slice 2a of findable pages (spec `docs/specs/2026-12-12-findable-pages.md` §3 and §4.3). It refines the "Findable pages" entry of the same day; where they differ, this one stands.
@@ -200,7 +200,7 @@ Format: date, decision, why, alternatives considered, who approved.
 
 - **Own evidence only.** The story is judged, written and dated from its own facts and sources. Nothing from the held item reaches the judge, the writer or the card, so the bar is the same as for any new story.
 - **It publishes:** the held item points at it (`merged_into`). **It does not:** the held item keeps its text, facts and reason, so no later merge can release it. A story stopped by the importance gate, the daily cap or the writing gate stores no second row. A finished draft stopped at the final write (picture, copy-quality or redline check) is stored as its own held row, like any new story.
-- **Refused without asking the judge:** redline text in either story (the stored reason can hide it behind an importance hold); either report dated over 3 days ago; another hidden item about the event that was retracted, retired, capped or stopped by a redline.
+- **Refused without asking the judge:** redline text in the held item (the stored reason can hide it behind an importance hold), or in the new story's headline, tags, entities or facts. Its extracted summary and body are not screened here, because the writer replaces them; the final text is screened when the row is written, as for any story; either report dated over 3 days ago; another hidden item about the event that was retracted, retired, capped or stopped by a redline.
 - **Something already covers it** (a visible item, one only waiting for a picture, or a vault moment or video): that match wins, so there is no second post.
 - **At most 2 model rejections per event** (tier 3), the held item's own included, counted on the stored row (`significance_verdict.recoveries`) and carried to the row that replaces it. After the second, no later report about that event is judged. Rule holds do not count, and neither does a pass, so a story that passes and is then stopped by the writing gate, the cap or an outage leaves the event open.
 - **Wording holds keep main's repeated release attempts, with three limits.** Every later report gets a try until one publishes, but on its own evidence: it must pass the importance gate (two rejections close the event), the event must be at most 3 days old, and the tier 2 daily cap applies, because the story is a new row. A merge on main checked none of the three.
@@ -251,6 +251,37 @@ Both hits are false alarms. The second costs a whole story.
 **Alternatives.** Hold the whole story on any hit (loses the Carly Simon tribute). Use the narrower `screenTopicOutput` rules, for all categories (they miss IVF and cheating claims) or for all but body, health, sexuality, relationship and family (they miss "Taylor Swift was sued", "accused of fraud" and a revealing outfit, and still stop "was voted Album of the Year"). Hide facts when the feed is read (the writer would still see them).
 
 **Reversal.** Revert the PR. No stored row was changed.
+
+---
+
+## 2026-12-12 — Status check N1 is red when news is broken, not when it is quiet
+
+**Why.** N1 was red whenever the newest live item was over 60 hours old. Only important news is published, so quiet spells are normal: in November the worker checked at least 22 stories in any 48 hours and published two in eleven days.
+
+**Decision (coordinator's rule, reversible).** N1 also reads the worker's cycle statistics.
+
+- **Red:** the feed is empty, or the newest item is over 60 hours old and the worker checked fewer than 5 stories in 48 hours.
+- **Yellow:** over 60 hours old and 3 or more important stories were found but not published since it, or no new item for 7 days. The usual 7-day rule then makes it red.
+- **Green:** otherwise. The line says "quiet" only when no important story was blocked; with 1 or 2 it states the count.
+- **Numbers unreadable:** the old age rule (yellow over 30 hours, red over 60), and the line says so.
+
+"Not published" is `tierCounts[1] + tierCounts[2] + significanceDeferred` from one hour after the newest item. It shows a dead judge, a dead writer, a writing check that fails everything, and a public feed that is stale. A deferred story counts again on each retry, up to three times.
+
+"Checked" is `skipped + v2Held + dedupeMerged + dedupeDiscarded`. `newStories` is not used, because it counts stories before anyone judges them. `extracted` is not used, because it includes fan-signal records.
+
+**Replay, hourly, 19 November to 13 December (statistics from the logs of 668 worker runs).**
+
+- **21 November to 1 December: the new N1 is never red.** It is yellow from 23 to 25 November and green otherwise. The yellow is approximate: some items published on 19 to 21 November carry a later date in today's feed, so the replay counts them as not published. Every run in that window was marked failed, but every one finished its cycle first; one dead press feed set the exit code. The worker checked at least 22 stories in any 48 hours, and items went live on 25 and 30 November. News was quiet, not stopped. The old N1 was red for part of it.
+- **N4 is the check for that failure:** it is red from 21 November 01:00 UTC, about two hours after the first failed run.
+- **If the worker had really stopped** on 21 November at 00:00, N1 would be red 48 hours later, and N4 after 5 hours.
+
+**On 13 December it is yellow:** four stories passed the importance check after the newest item (8 December), and the writing check held all four.
+
+**Also fixed.** N6 counted fan-signal records as published items, which could hide its own "none published" warning. The worker now reports `itemsPublished`; older cycles fall back to `extracted`.
+
+**Limits.** Item ages come from today's feed, so an item edited later or since removed shows as older or missing. An edit or merge into a visible card moves the newest item forward and restarts the count.
+
+**Reversal.** Revert the PR.
 
 ---
 

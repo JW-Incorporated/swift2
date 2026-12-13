@@ -316,6 +316,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                 }
                 else {
                   result.extracted += 1;
+                  result.itemsPublished += 1;
                   await recordExtractOutcome(db, result, story.id, 'item_written', null, { sources });
                   evidenceDocId = `current:${written.id}`;
                   await projectCurrentItemDoc(db, evidenceDocId, toWrite, sources, CURRENT_ERA_ID, written);

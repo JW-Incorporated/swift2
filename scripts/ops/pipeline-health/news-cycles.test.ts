@@ -149,6 +149,7 @@ describe('N6 news flow', () => {
     const quiet = hourly(40, 0.5, () => ({ newStories: 1, extracted: 0, mergeReleased: 0, dedupeMerged: 0 }));
     expect(n6(quiet, NOW)).toMatchObject({ level: 'yellow', line: expect.stringContaining('; 48h: 40 new stories but none published, merged or released') });
     expect(n6(hourly(40, 0.5, (i) => ({ newStories: 1, dedupeMerged: i === 30 ? 1 : 0 })), NOW).level).toBe('info');
+    expect(n6(hourly(40, 0.5, () => ({ newStories: 1, extracted: 1, itemsPublished: 0 })), NOW)).toMatchObject({ level: 'yellow', line: expect.stringContaining(' 0 published as new items') });
     expect(n6(hourly(19, 0.5, () => ({ newStories: 1 })), NOW).level).toBe('info');
     expect(n6(hourly(40, 0.5, (i) => ({ newStories: 1, mergeReleased: i === 30 ? 1 : 0 })), NOW).level).toBe('info');
   });
