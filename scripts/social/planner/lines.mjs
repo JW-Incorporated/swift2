@@ -6,7 +6,6 @@ export const LINES = {
   'years-ago': '{years} years ago today',
   'back-to': 'back to {year}',
   'the-date': '{day}, {year}',
-  'were-you-there': 'were you there?',
   'who-remembers': 'who remembers this?',
   'how-old': 'how old were you?',
   'first-listen': 'remember where you were?',

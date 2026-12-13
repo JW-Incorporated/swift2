@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { claimFindings } from '../studio/claims.mjs';
 import { claimsFor } from './claims.mjs';
+import { refused } from './world.mjs';
 
 const sources = [{ name: 'Billboard', url: 'https://www.billboard.com/x' }];
 const story = (id: string, date: string) => [id, { id, eraId: 'debut', title: 'Our Song becomes her first No. 1', summary: '', body: '', date, confidence: 'official', sources }] as const;
@@ -39,5 +40,21 @@ describe('what stands behind a date or number in our own lines', () => {
     expect(claims.length).toBeGreaterThan(0);
     expect(find('her first No. 1', claims)).toEqual([]);
     expect(find('her first No. 1', [])).not.toEqual([]);
+  });
+});
+
+describe('stories the studio would refuse', () => {
+  const record = (extra = {}) => ({ title: 'A lace gown blooms', summary: '', body: '', confidence: 'official', sources, ...extra });
+
+  it('are held back before a plan can build on them', () => {
+    expect(refused(record())).toBeNull();
+    expect(refused(record({ title: 'A nude lace gown' }))).toMatch(/touches sexual/);
+    expect(refused(undefined)).toBeTruthy();
+  });
+
+  it('a page that may not be filmed still leaves the story fit to be named', () => {
+    const inside = record({ body: 'It had a nude lining.' });
+    expect(refused(inside)).toBeNull();
+    expect(refused(inside, { page: true })).toMatch(/touches sexual/);
   });
 });

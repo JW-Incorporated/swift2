@@ -21,7 +21,7 @@ export function candidates({ vault }, date) {
 }
 
 export const OPENINGS = { rewind: 'years', 'close-up': 'photo-close', 'era-dive': 'era-tile' };
-const QUESTIONS = ['were-you-there', 'who-remembers', 'how-old', 'feels-like', 'first-listen'];
+const QUESTIONS = ['who-remembers', 'how-old', 'feels-like', 'first-listen'];
 
 export function build({ stories: [story], date, key }, { structure, track, question = 0 }, looksAt) {
   const look = lookOf(story.eraId);
