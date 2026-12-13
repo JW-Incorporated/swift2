@@ -214,17 +214,21 @@ function layerAt(reel, films, shot, index, { beat, filmBeat }, incoming, enter, 
   };
 }
 
+/** Beats a scrim has to itself, so words never land on a page still showing through. */
+const GROUND_LEAD = 0.3;
+
 function textAt(item, i, beat) {
   const local = beat - item.at;
   if (local < 0 || local >= item.len) return null;
   const out = clamp((item.len - local) / (item.fade ?? 0.2), 0, 1);
   const words = item.lines.join('\n').split(/\s+/).length;
+  const spoken = local - (item.scrim && !item.hard ? GROUND_LEAD : 0);
   return {
     id: i,
     opacity: item.hard ? 1 : out,
-    scrim: item.hard ? 1 : clamp(local / 0.35, 0, 1),
+    scrim: item.hard ? 1 : clamp(local / GROUND_LEAD, 0, 1),
     parts: Array.from({ length: words }, (_, n) =>
-      item.hard ? 1 : snappy((local - n * (item.step ?? 0)) / 0.45),
+      item.hard ? 1 : snappy((spoken - n * (item.step ?? 0)) / 0.45),
     ),
     drift: 1 + 0.02 * local,
   };

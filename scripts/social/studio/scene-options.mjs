@@ -31,7 +31,7 @@ const OPTIONS = {
   ],
   'story-open': [
     { era, item: id },
-    { crossEra: reason, seconds, read: distance },
+    { crossEra: reason, seconds, read: distance, pause: seconds },
   ],
   'story-page': [
     { era, item: id },
