@@ -7,6 +7,27 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — Findable pages: `/era/<eraId>` and `/story/<slug>`, live news gets no indexable page (#7225, #6306)
+
+**Decision (Claude, under the owner's 2026-12-12 go-ahead to build findable pages; reversible in code, expensive to reverse once the URLs are indexed and shared).** Every era gets a server-rendered page at `/era/<eraId>` and, in the next slice, every curated moment gets one at `/story/<slug>`. Spec: `docs/specs/2026-12-12-findable-pages.md`.
+
+- **Eras: `/era/<eraId>`,** the existing `EraId`. Not `/eras/`: `apps/web/public/eras/` already serves the era artwork from that folder.
+- **Stories: `/story/<slug>`, flat, keyed on the seed `slug`.** Not the item id: the id is `vault-<eraId>-<slugify(title)>` (`scripts/lib/moment-ids.mjs`), so it changes when a headline is edited. Not nested under the era: an item's era follows its real-world date (2026-08-25) and can be corrected. 408 of 833 moments have no slug today; the story slice backfills one per seed row and makes `validate:content` require a unique slug.
+- **A published story URL never silently 404s.** A committed ledger of published slugs plus a CI check: removing or renaming one requires a 308 redirect or a 410 tombstone entry.
+- **Live news items get no `/story/` page, no sitemap entry and no canonical.** They expire within 90 days, merge, get promoted or are retracted. A live story becomes findable when it is promoted into the vault. `?item=<uuid>` keeps working while the item is live.
+- **`?item=` and `?era=` links are unchanged.** Nothing redirects; they keep `/` as canonical. The new pages link into them.
+- **Rendering stays per-request.** The nonce CSP (2026-09-02) rules out static HTML, and that decision is not reopened. Pages read baked seed data only: no database, network or model call.
+- **Sitemap `lastmod` is stated only where true.** `/` keeps the content build stamp. Era pages and the static pages carry none (this removes the deploy-time stamp `/desk` and `/support` carried). Story pages get real dates from the ledger.
+- **The homepage gains one footer row of links to the era pages,** on the era stream only. The landing page design (2026-08-25) is otherwise untouched; the row is how a crawler gets from `/` to the era pages, since the era grid is buttons.
+
+**Why.** The whole site was one indexable URL; search and social had nothing specific to point at (`sitemap.xml` listed 3 URLs; about 26 visitors a week).
+
+**Alternatives considered.** `/eras/<era>` and `/moments/<slug>` (#6306's sketch): the folder clash above, and "moment" is our internal word. Story URLs on the item id: breaks on every headline edit. Indexable pages for live items: every one would die within 90 days. Static generation: needs a CSP without a nonce. Redirecting `?item=`/`?era=` to the new pages: changes what already-shared links, notifications and posts open.
+
+**Reversal.** Revert the PRs. Once pages are indexed, removing a URL shape needs redirects from the old paths.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.

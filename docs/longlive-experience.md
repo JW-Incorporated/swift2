@@ -56,7 +56,9 @@ Image-free compact rows, media/hero scoring, and video-image suppression are unc
 ## 1. The one-paragraph mental model
 
 The app is a single client-rendered experience (`app/page.tsx` → `<LongLive/>`)
-with **two modes**:
+with **two modes**. (Beside it, each era has a plain server-rendered page at
+`/era/<id>` for search and sharing; see §7b. Those pages link into the
+experience and are not part of it.)
 
 - **Era mode** (`mode: 'era'`) — a vertical, immersive scroll through the 12
   eras (`debut` → `tloas`). Each era re-skins the entire UI via CSS variables.
@@ -631,6 +633,35 @@ Rules that must survive edits:
   mono → tracked uppercase Inter (the site's script/mono faces are not vendored).
 
 ---
+
+### 7b. Findable pages (`/era/<id>`)
+
+Spec: `docs/specs/2026-12-12-findable-pages.md`. Decision: `docs/decisions.md`
+2026-12-12. Each era has a real page a search engine can index and a person
+can share: `app/era/[eraId]/page.tsx` renders `components/findable/EraPage.tsx`
+from `eraPageModel` (`lib/longlive/findable.ts`). Story pages
+(`/story/<slug>`) follow in the next slice.
+
+Rules that must survive edits:
+
+- **Server components only, no client state.** The page must read the same
+  with JavaScript off. The only client code on it is the shared `SiteFooter`.
+- **Baked data only.** No database, network or model call in the render.
+- **One list of pages.** `findablePaths()` feeds the sitemap and the
+  uniqueness and completeness tests. Add a page kind there, not in the
+  sitemap.
+- **Unknown ids are router 404s** (`dynamicParams = false`). Never fall back
+  to `getEra()`, which returns the current era for any string.
+- **Links into the reader use its existing deep links** (`/?era=`,
+  `/?item=<slug or id>`, `/?guide=`). Nothing redirects, and those query URLs
+  keep `/` as their canonical.
+- **A sub-confirmed moment keeps its "Unconfirmed"/"Debunked" qualifier** on
+  the page, as on the feed card. `era.lyric` is not printed.
+- **The crawl path from `/`** is the era row in `HomeFooter`, shown on the
+  era stream only. Do not move it into the shared `SiteFooter`: the app would
+  hand a `/era/` link to the browser, and the parity gate compares that footer.
+- **Sitemap `lastmod` only where true.** Era pages carry none until per-page
+  dates exist (the story ledger in the spec).
 
 ### Casual-language guardrails
 
