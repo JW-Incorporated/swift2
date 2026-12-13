@@ -1,0 +1,49 @@
+# Rehearses the TikTok connector with the real Zernio key (environment `social`):
+# key, account check, upload of a throwaway test clip and Zernio's dry run.
+# NEVER POSTS, and has no inputs, so no run can be turned into a real post: see
+# scripts/social/rehearse-tiktok.mjs. The uploaded clip is never attached to a
+# post; Zernio drops unused uploads after 7 days.
+#
+# Manual only. Run it after the key or the TikTok connection changes. The logs
+# are public: the connector hides the key, signed addresses and the account id.
+# What it proves and what only a real post can: docs/social/tiktok.md.
+#
+# RETIRE WHEN the poster posts to TikTok regularly: each post then proves the same.
+name: social-tiktok-rehearsal
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: social-tiktok-rehearsal
+  cancel-in-progress: false
+
+jobs:
+  rehearse:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: social
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-repo
+
+      - name: Make a throwaway 9:16 test clip
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          fi
+          ffmpeg -nostdin -hide_banner -loglevel error -f lavfi -i testsrc2=size=1080x1920:rate=30 -t 5 -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$RUNNER_TEMP/tiktok-rehearsal.mp4"
+
+      - name: Rehearse (dry run only)
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          TIKTOK_REHEARSAL_VIDEO: ${{ runner.temp }}/tiktok-rehearsal.mp4
+        run: node scripts/social/rehearse-tiktok.mjs
