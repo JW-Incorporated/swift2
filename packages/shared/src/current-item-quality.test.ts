@@ -95,6 +95,15 @@ describe('isAllowlistedImageHost', () => {
     expect(isAllowlistedImageHost(`https://${scoped.host}/other-path/img.jpg`)).toBe(false);
   });
 
+  it("takes Awful Announcing's uploads and not a sister site's on the same host", () => {
+    expect(isAllowlistedImageHost('https://cdn1.thecomeback.com/wp-content/uploads/sites/94/2023/09/a.png')).toBe(true);
+    expect(isAllowlistedImageHost('https://cdn1.thecomeback.com/wp-content/uploads/sites/12/2023/09/a.png')).toBe(false);
+  });
+
+  it("rejects AOL's article images, which do not say who supplied them", () => {
+    expect(isAllowlistedImageHost('https://hermes.media.static.aol.com/media/2026/07/14/a/b.jpg')).toBe(false);
+  });
+
   it('every bare allowlist entry is actually checked by the function', () => {
     for (const host of IMAGE_HOST_ALLOWLIST) {
       expect(isAllowlistedImageHost(`https://${host}/x.jpg`)).toBe(true);

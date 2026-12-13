@@ -134,6 +134,11 @@ export function creditsRefusedOutlet(text: string | null | undefined): boolean {
   return mentionsAsSource(asText(text), NAMED);
 }
 
+/** True when a credit line names a refused outlet, in any case: "via us weekly" is a credit as "via Us Weekly" is. */
+export function isRefusedCreditLine(credit: string | null | undefined): boolean {
+  return mentionsAsSource(asText(credit), NAMED_ANY_CASE);
+}
+
 /** True when the source's link or its outlet name belongs to a refused outlet. A Google News link names the publisher only. */
 export function isRefusedSource(source: { name?: string | null; outletName?: string | null; url?: string | null }): boolean {
   return isRefusedUrl(source.url) || isRefusedOutletName(source.outletName ?? source.name);

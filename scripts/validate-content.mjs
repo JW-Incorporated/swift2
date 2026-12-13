@@ -59,13 +59,12 @@ import {
 import { trackConfirmTierFields } from './lib/track-confirm-tier.mjs';
 import { PHOTO_HOST_LEGACY, hostOf as photoHostOf } from './lib/photo-host-gate.mjs';
 import {
-  REFUSED_CREDIT_LEGACY,
   REFUSED_PHOTO_LEGACY,
   isCitingSeedFile,
   refusedCitingFindings,
-  refusedCreditMessage,
-  refusedCredits,
   refusedOutletFindings,
+  refusedPhotoMessage,
+  refusedPhotos,
   refusedSourceReason,
 } from './lib/refused-outlet-gate.mjs';
 import {
@@ -280,10 +279,6 @@ const seenMomentKeys = new Set();
 // PHOTO_HOST_LEGACY ratchet below (scripts/lib/photo-host-gate.mjs).
 const seenPhotoHosts = new Set();
 
-// Every grandfathered refused-outlet photo credit the corpus still carries, for
-// the REFUSED_CREDIT_LEGACY ratchet below (scripts/lib/refused-outlet-gate.mjs).
-const seenRefusedCredits = new Set();
-
 for (const { file, data } of loaded) {
   const fileEra = data?.eraSlug;
   const rows = data?.items;
@@ -486,15 +481,11 @@ for (const { file, data } of loaded) {
 
     // --- refused outlets (2026-12-12) ---------------------------------------
     // A gossip tabloid is never a source: not as the row's link, one of its
-    // sources, a rumour's reporter, or a photo credit. The outlets are the one
-    // shared list (packages/shared/src/refused-outlets.ts); where to look in a
-    // row is scripts/lib/refused-outlet-gate.mjs. Hard errors: a warning here
-    // is how 43 stories came to cite one.
+    // sources, or a rumour's reporter. The outlets are the one shared list
+    // (packages/shared/src/refused-outlets.ts); where to look in a row is
+    // scripts/lib/refused-outlet-gate.mjs. Hard errors: a warning here is how
+    // 43 stories came to cite one. Photos are checked below, in every seed file.
     for (const message of refusedOutletFindings(it)) err(message);
-    for (const { credit, key } of refusedCredits(file, it)) {
-      if (key !== null && REFUSED_CREDIT_LEGACY.has(key)) seenRefusedCredits.add(key);
-      else err(refusedCreditMessage(credit));
-    }
 
     // Shoppable products (moment.products — see Product in
     // apps/web/lib/longlive/types.ts). Hard errors, not warnings: a malformed
@@ -753,23 +744,6 @@ for (const host of PHOTO_HOST_LEGACY) {
     `ERROR scripts/lib/photo-host-gate.mjs: PHOTO_HOST_LEGACY lists "${host}", which no photo in the corpus uses — delete the entry`,
   );
   errors += 1;
-}
-
-// Same ratchet for REFUSED_CREDIT_LEGACY, plus one line that says the list is
-// still open: each entry is a photo credited to a refused outlet that is
-// waiting on a decision (scripts/lib/refused-outlet-gate.mjs).
-for (const key of REFUSED_CREDIT_LEGACY) {
-  if (seenRefusedCredits.has(key)) continue;
-  console.error(
-    `ERROR scripts/lib/refused-outlet-gate.mjs: REFUSED_CREDIT_LEGACY lists "${key}", which matches no photo credit in the corpus — delete the entry`,
-  );
-  errors += 1;
-}
-if (seenRefusedCredits.size > 0) {
-  console.warn(
-    `WARN  scripts/lib/refused-outlet-gate.mjs: ${seenRefusedCredits.size} photo credit(s) still name a refused outlet (REFUSED_CREDIT_LEGACY) — re-credit or replace the photo, then delete the entry`,
-  );
-  warnings += 1;
 }
 
 // ---------------------------------------------------------------------------
@@ -1405,18 +1379,21 @@ for (const finding of surfaceMediaLegacyFindings(SURFACE_MEDIA_LEGACY, {
   }
 }
 
-// -- refused outlets outside the vault rows --
+// -- refused outlets outside the vault rows, and refused photos everywhere --
 // Lenses, Clownbot's lore and the staged candidates cite outlets in shapes of
-// their own, so these files are read whole (scripts/lib/refused-outlet-gate.mjs).
+// their own, so these files are read whole. A photo is checked in every seed
+// file (scripts/lib/refused-outlet-gate.mjs).
 const seenRefusedPhotos = new Set();
-for (const { file, text } of loadSeedFiles(seed).filter((entry) => isCitingSeedFile(entry.file))) {
+for (const { file, text } of loadSeedFiles(seed)) {
   const exported = file.endsWith('.mjs')
     ? await import(pathToFileURL(join(seed, file)).href)
     : { default: JSON.parse(text) };
-  const { messages, photos } = refusedCitingFindings(exported, text);
   const { err } = makeReporters(file);
-  for (const message of messages) err(message);
-  for (const photo of photos) seenRefusedPhotos.add(photo);
+  if (isCitingSeedFile(file)) for (const message of refusedCitingFindings(exported, text)) err(message);
+  for (const photo of refusedPhotos(exported)) {
+    if (REFUSED_PHOTO_LEGACY.has(photo.url)) seenRefusedPhotos.add(photo.url);
+    else err(refusedPhotoMessage(photo));
+  }
 }
 for (const photo of REFUSED_PHOTO_LEGACY) {
   if (seenRefusedPhotos.has(photo)) continue;

@@ -457,14 +457,16 @@ export default {
       "title": "🚕 Street style in NYC",
       "snippet": "A plaid wool coat over dark trousers and short heeled boots made for a classic city-walking look. A small shoulder bag completed the understated outfit.",
       "sourceUrl": null,
-      "thumbnailUrl": "https://pagesix.com/wp-content/uploads/sites/3/2023/06/NYPICHPDPICT000013376132.jpg",
+      "thumbnailUrl": "https://imgix.bustle.com/uploads/image/2024/5/7/db366266-a395-40c4-b3bb-b70873a63679-gettyimages-1834846678.jpg?w=1200",
       "moment": {
         "context": "A plaid wool coat over dark trousers and short heeled boots made for a classic city-walking look. A small shoulder bag completed the understated outfit. Pieces: plaid wool coat, ankle boots.",
         "sources": [],
         "photos": [
           {
-            "url": "https://pagesix.com/wp-content/uploads/sites/3/2023/06/NYPICHPDPICT000013376132.jpg",
-            "credit": "Via Page Six"
+            "url": "https://imgix.bustle.com/uploads/image/2024/5/7/db366266-a395-40c4-b3bb-b70873a63679-gettyimages-1834846678.jpg?w=1200",
+            "credit": "Elite Daily",
+            "caption": "Reference photo: Taylor in a long plaid coat, December 2023.",
+            "kind": "reference"
           }
         ]
       }
@@ -1402,14 +1404,16 @@ export default {
       "title": "🤍 2024 red carpet — monochrome minimalism",
       "snippet": "On the carpet she leaned austere and grown-up: clean black or ivory gowns, sharp tailoring, minimal jewelry. A restrained, almost severe elegance to match the record's mood.",
       "sourceUrl": null,
-      "thumbnailUrl": "https://pagesix.com/wp-content/uploads/sites/3/2024/01/editorial-use-taylor-swift-attends-75968812.jpg",
+      "thumbnailUrl": "https://www.hollywoodreporter.com/wp-content/uploads/2024/02/GettyImages-1978657268-H-2024.jpg?w=1296&h=730&crop=1",
       "moment": {
         "context": "On the carpet she leaned austere and grown-up: clean black or ivory gowns, sharp tailoring, minimal jewelry. A restrained, almost severe elegance to match the record's mood. Pieces: Minimalist gown.",
         "sources": [],
         "photos": [
           {
-            "url": "https://pagesix.com/wp-content/uploads/sites/3/2024/01/editorial-use-taylor-swift-attends-75968812.jpg",
-            "credit": "Via Page Six"
+            "url": "https://www.hollywoodreporter.com/wp-content/uploads/2024/02/GettyImages-1978657268-H-2024.jpg?w=1296&h=730&crop=1",
+            "credit": "Robyn Beck/AFP via Getty Images",
+            "caption": "Taylor in white Schiaparelli at the Grammy Awards, Feb. 4, 2024.",
+            "kind": "primary"
           }
         ]
       }
@@ -1862,14 +1866,16 @@ export default {
       "title": "🏈 Chiefs game — supporting from the suite",
       "snippet": "Her most-photographed casual era yet: game-day looks in pops of red and black, denim, statement coats, cheering from the box. The street-style camera followed every entrance.",
       "sourceUrl": null,
-      "thumbnailUrl": "https://pagesix.com/wp-content/uploads/sites/3/2024/10/travis-kelce-taylor-swift-andrew-91239522_d72876.jpg?w=820",
+      "thumbnailUrl": "https://media.vanityfair.com/photos/655a2af58877a2e304c7d8ac/master/w_2560%2Cc_limit/1687516923",
       "moment": {
         "context": "Her most-photographed casual era yet: game-day looks in pops of red and black, denim, statement coats, cheering from the box. The street-style camera followed every entrance. Pieces: Statement coat, Denim.",
         "sources": [],
         "photos": [
           {
-            "url": "https://pagesix.com/wp-content/uploads/sites/3/2024/10/travis-kelce-taylor-swift-andrew-91239522_d72876.jpg?w=820",
-            "credit": "Via Page Six"
+            "url": "https://media.vanityfair.com/photos/655a2af58877a2e304c7d8ac/master/w_2560%2Cc_limit/1687516923",
+            "credit": "Cooper Neill/Getty Images, via Vanity Fair",
+            "caption": "Reference photo: Taylor cheers from a suite at Arrowhead Stadium, Sept. 24, 2023.",
+            "kind": "reference"
           }
         ]
       }
