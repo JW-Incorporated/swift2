@@ -1,27 +1,12 @@
-// The pure half of the reel studio: the edit's arithmetic, the content gate,
-// the music and the committed timelines. Filming needs a browser and the site.
+// The edit's arithmetic: speed, camera, cuts, and the words on top.
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { auditFilms, auditText, originalImageUrl } from './audit.mjs';
+import { auditText } from './audit.mjs';
+import { FRAME, SAFE, aimCamera, cameraAt, cameraTransform } from './camera.mjs';
 import { tableHtml, textHtml } from './cutting-room.mjs';
-import { faults, listen } from './music/listen.mjs';
-import { TRACKS, renderTrack } from './music/tracks.mjs';
-import { filmKey, fittingBitrate, parseArgs, validateReel } from './render-reel.mjs';
 import { SCENES, sceneFor } from './scenes.mjs';
-import {
-  FRAME,
-  SAFE,
-  aimCamera,
-  cameraAt,
-  cameraTransform,
-  movement,
-  resolveReel,
-  shotStart,
-  stateAt,
-  travelled,
-  usedFilm,
-} from './timeline.mjs';
+import { movement, resolveReel, shotStart, stateAt, travelled, usedFilm } from './timeline.mjs';
 
 const film = (seconds: number, extra = {}) => ({
   fps: 60,
@@ -159,89 +144,18 @@ describe('resolveReel', () => {
   });
 });
 
-describe('content gate', () => {
-  const seen = (look: Record<string, unknown>) => ({
-    a: film(4, { audit: [{ at: 1, text: '', images: [], items: [], ...look }] }),
-  });
-
-  it('stops unsettled stories, off-limits topics and refused photos, in the used seconds only', () => {
-    const used = { a: [[0, 2]] };
-    expect(auditFilms(used, seen({ text: 'A quiet day' }))).toEqual([]);
-    expect(auditFilms(used, seen({ text: 'Fan theory (unconfirmed)' }))[0]).toMatch(
-      /unsettled story/,
+describe('words', () => {
+  it('waits for a calm ground before the first word lands', () => {
+    const cut = resolveReel(
+      reel([{ scene: 'a', at: 0, len: 8 }], {
+        text: [{ at: 0, len: 4, lines: ['one'], scrim: 'down' }],
+      }),
+      films,
     );
-    expect(auditFilms(used, seen({ text: 'the lawsuit' }))[0]).toMatch(/a sensitive topic/);
-    expect(
-      auditFilms(
-        used,
-        seen({ images: ['/_next/image?url=https%3A%2F%2Fwww.tmz.com%2Fa.jpg&w=640'] }),
-      )[0],
-    ).toMatch(/refused outlet/);
-    expect(auditFilms({ a: [[3, 4]] }, seen({ text: 'unconfirmed' }))).toEqual([]);
-  });
-
-  it('finds the picture behind a Next image address', () => {
-    expect(originalImageUrl('/_next/image?url=%2Fa.png&w=1')).toBe(
-      'https://www.longlivets.com/a.png',
-    );
-  });
-
-  it('stops words that are too many, too small, too brief or outside the safe area', () => {
-    const check = (item: Record<string, unknown>) =>
-      auditText(
-        { text: [{ at: 0, len: 4, lines: ['a clue'], ...item }] },
-        { perBeat: 0.5, safe: SAFE },
-      );
-    expect(check({})).toEqual([]);
-    expect(check({ lines: ['one two three four five six seven eight nine'] })[0]).toMatch(
-      /9 words/,
-    );
-    expect(check({ size: 40 })[0]).toMatch(/64 at least/);
-    expect(check({ y: 1450 })[0]).toMatch(/outside the safe/);
-    expect(check({ len: 0.5 })[0]).toMatch(/whole for only/);
-  });
-});
-
-describe('output', () => {
-  const layout = { moovFirst: true, hasEditList: false };
-  const video = {
-    codec_type: 'video',
-    codec_name: 'h264',
-    pix_fmt: 'yuv420p',
-    width: 1080,
-    height: 1920,
-    r_frame_rate: '30/1',
-    avg_frame_rate: '30/1',
-  };
-  const audio = { codec_type: 'audio', codec_name: 'aac', channels: 2 };
-  const format = { format_name: 'mov,mp4', duration: '16.0' };
-
-  it('wants the library bounds plus one stereo AAC track', () => {
-    expect(validateReel({ streams: [video, audio], format }, { bytes: 5e6, layout })).toEqual([]);
-    expect(validateReel({ streams: [video], format }, { bytes: 5e6, layout })).toEqual([
-      'a reel carries exactly one stereo AAC track',
-    ]);
-    expect(validateReel({ streams: [video, audio], format }, { bytes: 9e6, layout })[0]).toMatch(
-      /over the/,
-    );
-  });
-
-  it('spends the size cap without passing it', () => {
-    for (const seconds of [12, 16, 20])
-      expect(((fittingBitrate(seconds) + 192_000) * seconds) / 8).toBeLessThan(
-        8 * 1024 * 1024 * 0.96,
-      );
-  });
-
-  it('names a film after its options and reads its arguments', () => {
-    expect(filmKey({ scene: 'era-hero', era: 'red' })).not.toBe(
-      filmKey({ scene: 'era-hero', era: 'lover' }),
-    );
-    expect(parseArgs(['--reel', 'a.json', '--out-dir', 'x'])).toEqual({
-      reel: 'a.json',
-      'out-dir': 'x',
-    });
-    expect(() => parseArgs(['--reel', 'a.json'])).toThrow(/required/);
+    const early = stateAt(cut, films, 0.1).texts[0];
+    expect(early.scrim).toBeGreaterThan(0.4);
+    expect(early.parts[0]).toBeLessThanOrEqual(0);
+    expect(textHtml({ lines: ['one'], scrim: 'down' }, 0)).toContain('rgba(5,5,10,1)');
   });
 
   it('keeps incoming shots under the words', () => {
@@ -253,17 +167,6 @@ describe('output', () => {
     expect(html).toContain('&lt;b&gt;');
     expect(html).toContain('<span class="word loud">clue</span>');
     expect(html).toContain('id="scrim-3"');
-  });
-});
-
-describe('music', () => {
-  it.each(Object.keys(TRACKS))('%s is fit to publish', (name) => {
-    expect(faults(listen(renderTrack(name)))).toEqual([]);
-  });
-
-  it('renders the same bytes every time', () => {
-    const peek = () => Array.from(renderTrack('shed').bus.l.slice(48_000, 48_200));
-    expect(peek()).toEqual(peek());
   });
 });
 
@@ -300,11 +203,4 @@ describe('the committed timelines', () => {
       expect(tableHtml(data)).toContain('id="text-0"');
     },
   );
-
-  it('gives each reel its own music', () => {
-    const tracks = readdirSync(dir).map(
-      (file) => JSON.parse(readFileSync(path.join(dir, file), 'utf8')).track,
-    );
-    expect(new Set(tracks).size).toBe(tracks.length);
-  });
 });

@@ -46,6 +46,14 @@ const archive = (stories = [story(A), story(B, { date: '2017-08-27' })], extra =
     ['a', dot('a', true)],
     ['Karma', dot('Karma', false)],
   ]),
+  theories: [
+    { title: 'It came true', outcome: 'confirmed', confidence: 'official' },
+    { title: 'It might be', outcome: 'open', confidence: 'plausible' },
+  ],
+  looks: new Map([
+    ['Good Gown', { sources: press }],
+    ['Blog Gown', { sources: fans }],
+  ]),
   ...extra,
 });
 const reel = (options: object, text: object[] = []) => ({
@@ -113,6 +121,22 @@ describe('whether a story is settled', () => {
     expect(auditFilms(used, films({ items: ['vault-1989-gone'] }), archive())[0]).toMatch(
       /not in the archive/,
     );
+    const unsure = archive([story(A, { title: 'A doubtful day', sources: fans })]);
+    expect(
+      auditFilms(used, films({ text: 'Moments · A doubtful  day · 2017' }), unsure)[0],
+    ).toMatch(/names the story/);
+    expect(auditFilms(used, films({ text: 'It might be' }), archive())[0]).toMatch(
+      /theory, not confirmed/,
+    );
+    expect(
+      auditFilms(
+        used,
+        films({ text: 'It came true', items: ['look:Good Gown', 'era-thread-red-x'] }),
+        archive(),
+      ),
+    ).toEqual([]);
+    for (const id of ['look:Blog Gown', 'look:Gone', 'era-current-9', 'era-egg-gone'])
+      expect(auditFilms(used, films({ items: [id] }), archive()), id).toHaveLength(1);
     for (const text of [
       'Reported by Us',
       'she reportedly',

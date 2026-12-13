@@ -70,6 +70,9 @@ export const TRACKS = {
 /** Seconds per beat at a given video rate. */
 export const beatSeconds = (track, fps = 30) => track.framesPerBeat / fps;
 
+/** Sample peak a seeded piece may reach: 1 dB of room for the codec. */
+const PEAK = 0.88;
+
 const trackNamed = (name) => {
   if (!Object.hasOwn(TRACKS, name))
     throw new Error(
@@ -140,6 +143,14 @@ export function renderTrack(name, seed) {
     out.r[i] = mid - side;
   }
   master(out);
+  if (seed !== undefined) {
+    let peak = 0;
+    eachSide(out, () => (x) => {
+      peak = Math.max(peak, Math.abs(x));
+      return x;
+    });
+    eachSide(out, () => (x) => x * Math.min(1, PEAK / peak));
+  }
   const fade = Math.round(0.35 * SR);
   eachSide(out, () => (x, i) => x * Math.min(1, (out.l.length - i) / fade));
   return { bus: out, seconds, beat: per, marks, lufs: loudness(out) };

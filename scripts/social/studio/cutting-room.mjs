@@ -8,7 +8,8 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { createRequire } from 'node:module';
 import { frameName } from './film.mjs';
-import { FRAME, SAFE, movement, stateAt } from './timeline.mjs';
+import { FRAME, SAFE } from './camera.mjs';
+import { movement, stateAt } from './timeline.mjs';
 
 const require = createRequire(import.meta.url);
 const SHUTTER = 0.6;

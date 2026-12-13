@@ -1,7 +1,7 @@
 // Putting a story's own words on screen: where a headline may be cut, how big each piece can be,
 // and which word carries the colour. Nothing here writes; it only divides and measures.
 import { readFileSync } from 'node:fs';
-import { SAFE } from '../studio/timeline.mjs';
+import { SAFE } from '../studio/camera.mjs';
 import { MONTHS } from '../links/text.mjs';
 
 const WIDTHS = JSON.parse(readFileSync(new URL('./type-widths.json', import.meta.url), 'utf8'));

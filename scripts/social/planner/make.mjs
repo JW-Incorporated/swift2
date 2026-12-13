@@ -5,7 +5,7 @@
 //     [--most 2] [--minutes 40] [--feed file.json] [--ledger file.json] [--kind clue] [--per-day 2]
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -32,7 +32,11 @@ export async function makePiece(piece, { outDir, workDir, render = renderReel, c
   const { files } = await render({ reelFile, outDir, cacheDir: workDir, baseUrl: siteOrigin(), refilm: [], workers: 2, proof: 0 });
   const file = files['.mp4'];
   const { findings, video } = await check({ reel, file, cacheDir: workDir });
-  if (findings.length) throw new Error(findings.join('; '));
+  if (findings.length) {
+    // What is in the folder gets handed over, so a refused piece may not stay there.
+    for (const made of Object.values(files)) await rm(made, { force: true });
+    throw new Error(findings.join('; '));
+  }
   const sha256 = createHash('sha256').update(await readFile(file)).digest('hex');
   return queueItem({ ...piece, reel }, { sha256, ...video });
 }

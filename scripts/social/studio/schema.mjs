@@ -6,10 +6,10 @@ import { VIDEO_ID_RE } from '../lib/video-item.mjs';
 import { TRACKS, beatSeconds } from './music/tracks.mjs';
 import { sceneOptions } from './scene-options.mjs';
 import { either, flag, list, map, number, object, oneOf, text, tuple, whole } from './shape.mjs';
+import { ENTERS } from './vocabulary.mjs';
 
 /** How long a reel runs, in seconds. */
 export const REEL_SECONDS = Object.freeze({ min: 12, max: 20 });
-export const ENTERS = Object.freeze(['cut', 'punch', 'whip', 'iris', 'slash', 'flash', 'drop']);
 export const MAX_SEED = 999_999;
 
 const id = text(VIDEO_ID_RE, 'a name of letters, digits, "-" and "_"');

@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -6,7 +6,7 @@ import { reelFindings } from '../studio/check-reel.mjs';
 import { filmFaults } from './check.mjs';
 import { makeWorld, story } from './fixture';
 import { memory, readLedger } from './ledger.mjs';
-import { MAX_ATTEMPTS, makeDue } from './make.mjs';
+import { MAX_ATTEMPTS, makeDue, makePiece } from './make.mjs';
 import { makePlan, weekOf } from './plan.mjs';
 import { STARTING_WEEK, WEEK_TOTAL, readMix } from './mix.mjs';
 import { queueItem } from './record.mjs';
@@ -90,6 +90,20 @@ describe('making', () => {
     const none = await run(9);
     expect(none.made).toEqual([]);
     expect(tried).toHaveLength(MAX_ATTEMPTS);
+  });
+
+  it('keeps the file of a good piece and takes a refused one away', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'reel-made-'));
+    const file = path.join(dir, 'x.mp4');
+    const { slots } = await plan({ days: 2 });
+    const run = (findings: string[]) => {
+      writeFileSync(file, 'video');
+      return makePiece(slots.find((s) => s.piece)!.piece, { outDir: dir, workDir: dir, render: async () => ({ files: { '.mp4': file } }) as any, check: async () => ({ findings, video: { width: 1080 } }) as any });
+    };
+    expect((await run([])).video).toMatchObject({ width: 1080, sha256: expect.stringMatching(/^[0-9a-f]{64}$/) });
+    expect(existsSync(file)).toBe(true);
+    await expect(run(['it is silent'])).rejects.toThrow(/silent/);
+    expect(existsSync(file)).toBe(false);
   });
 
   it('stops at its deadline', async () => {

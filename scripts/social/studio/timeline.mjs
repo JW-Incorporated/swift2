@@ -7,18 +7,18 @@
 // Both arrive one by one with `reveal` beats between them, `lead` beats already gone at the cut.
 // `in` is seconds into the film; `sync` lands a film's mark on a beat instead.
 // `speed` is a number, or [[beat, speed], ...] for a ramp. Camera beats count from the shot's start.
-import { EASE } from './film.mjs';
+import {
+  FRAME,
+  aimCamera,
+  cameraAt,
+  cameraTransform,
+  clamp,
+  ease,
+  lerp,
+  snappy,
+} from './camera.mjs';
 import { TRACKS, beatSeconds } from './music/tracks.mjs';
-
-export const FRAME = Object.freeze({ width: 1080, height: 1920, fps: 30 });
-/** Where text survives every app's own buttons and captions: px on a 1080x1920 frame. */
-export const SAFE = Object.freeze({ left: 70, right: 950, top: 250, bottom: 1470 });
-export const ENTERS = ['cut', 'punch', 'whip', 'iris', 'slash', 'flash', 'drop'];
-
-const clamp = (v, low, high) => Math.min(high, Math.max(low, v));
-const ease = (name, u) => (EASE[name] ?? EASE.out)(clamp(u, 0, 1));
-const lerp = (a, b, u) => a + (b - a) * u;
-export const snappy = (u) => (u >= 1 ? 1 : 1 - 2 ** (-10 * clamp(u, 0, 1)));
+import { ENTERS } from './vocabulary.mjs';
 
 /** Film seconds covered after `beats` of a shot: the area under its speed curve. */
 export function travelled(speed, beats, perBeat) {
@@ -43,55 +43,6 @@ export function shotStart(shot, film, perBeat) {
       `scene "${shot.scene}" has no mark "${shot.sync.mark}"; it has ${Object.keys(film.marks).join(', ') || 'none'}`,
     );
   return mark - travelled(shot.speed ?? 1, shot.sync.beat - shot.at, perBeat);
-}
-
-export function cameraAt(cam, beat) {
-  const keys = cam?.length ? cam : [{ b: 0 }];
-  const full = (k) => ({ zoom: 1, x: 0.5, y: 0.5, tilt: 0, ...k });
-  let i = keys.findIndex((k) => k.b > beat);
-  if (i === 0) return full(keys[0]);
-  if (i < 0) return full(keys.at(-1));
-  const [a, b] = [full(keys[i - 1]), full(keys[i])];
-  const u = ease(b.ease ?? 'inOut', (beat - a.b) / (b.b - a.b));
-  return {
-    zoom: Math.exp(lerp(Math.log(a.zoom), Math.log(b.zoom), u)),
-    x: lerp(a.x, b.x, u),
-    y: lerp(a.y, b.y, u),
-    tilt: lerp(a.tilt, b.tilt, u),
-  };
-}
-
-/**
- * A camera key that names a film's spot becomes plain numbers. `fill: "cover"` fills the frame with it,
- * keeping its bottom left corner, where titles sit; `"width"` fits it across. `zoom` then multiplies.
- */
-export function aimCamera(cam, film) {
-  return (cam ?? []).map((key) => {
-    if (!key.spot) return key;
-    const spot = film?.spots?.[key.spot];
-    if (!spot)
-      throw new Error(
-        `no spot "${key.spot}" in this film; it has ${Object.keys(film?.spots ?? {}).join(', ') || 'none'}`,
-      );
-    const zoom =
-      (key.fill === 'width' ? 1 / spot.w : Math.max(1 / spot.w, 1 / spot.h)) * (key.zoom ?? 1);
-    const seen = 1 / zoom;
-    return {
-      ...key,
-      zoom,
-      x: seen < spot.w ? spot.x + seen / 2 : spot.x + spot.w / 2,
-      y: seen < spot.h ? spot.y + spot.h - seen / 2 : spot.y + spot.h / 2,
-    };
-  });
-}
-
-/** Camera as a transform. Zoomed in, the picture always covers the frame; zoomed out, it is a held phone and x, y say where in the free space it sits. */
-export function cameraTransform({ zoom, x, y, tilt }) {
-  const cover = (focus, size) =>
-    zoom >= 1
-      ? clamp(size / 2 - focus * size * zoom, size - size * zoom, 0)
-      : (size - size * zoom) * focus;
-  return { x: cover(x, FRAME.width), y: cover(y, FRAME.height), zoom, tilt };
 }
 
 function enterStyle(enter, beat, incoming) {
