@@ -3,7 +3,7 @@ import { outletLabel, passesCurrentItemQualityGate } from '@swift2/shared';
 import { resolveAnchor } from './anchor-date';
 import { formatRelativeTime } from './format';
 import type { EraFeedEntry } from './era-feed';
-import type { VideoNote } from './types';
+import type { ContentItem, VideoNote } from './types';
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 
@@ -235,26 +235,68 @@ export const CURRENT_ITEM_STATUS_COPY: Record<CurrentItemStatus, { label: string
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
+/** A moment counts as news only when it went live within this many days of the event. */
+const NEWS_LAG_MS = 30 * 24 * 60 * 60 * 1000;
+
+type PublishedMoment = Pick<ContentItem, 'date' | 'publishedOn' | 'sources'>;
+
+/** When a curated moment went live, or null when unknown or when it is a backfilled older story. */
+function newsPublishedMs(moment: PublishedMoment): number | null {
+  const published = Date.parse(moment.publishedOn ?? '');
+  const happened = Date.parse(moment.date);
+  return published - happened <= NEWS_LAG_MS ? published : null;
+}
+
+/** "today" / "yesterday" / "3 days ago" for a bare date, on the reader's own calendar. */
+function daysAgoLabel(dateMs: number, nowMs: number): string {
+  const now = new Date(nowMs);
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((today - dateMs) / (24 * 60 * 60 * 1000));
+  return days <= 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
+}
+
 /**
  * The masthead's "Updated Nh ago · N new this week" line (PLAN.md Stage 5) —
  * null when there's no live data yet, so the masthead keeps its static copy
  * rather than claiming freshness it can't back up.
+ *
+ * Covers both lanes: live items and curated `moments`. A moment counts by the
+ * day it went live (`publishedOn`), never by its event date, and a backfilled
+ * older story never counts. A story told in both lanes (a shared source link)
+ * counts once.
  */
 export function summarizeCurrentActivity(
   items: readonly CurrentItem[],
   nowMs: number,
+  moments: readonly PublishedMoment[] = [],
 ): { updatedLabel: string; newThisWeek: number } | null {
   if (items.length === 0) return null;
   const mostRecentMs = items.reduce((latest, it) => {
     const t = Date.parse(it.updatedAt);
     return Number.isNaN(t) ? latest : Math.max(latest, t);
   }, 0);
-  const updatedLabel =
-    mostRecentMs > 0 ? (formatRelativeTime(new Date(mostRecentMs).toISOString(), nowMs) ?? 'recently') : 'recently';
   const weekAgo = nowMs - WEEK_MS;
-  const newThisWeek = items.filter((it) => {
+  let newestMomentMs = 0;
+  let newMoments = 0;
+  const countedUrls = new Set<string>();
+  for (const moment of moments) {
+    const t = newsPublishedMs(moment);
+    if (t === null) continue;
+    newestMomentMs = Math.max(newestMomentMs, t);
+    if (t < weekAgo) continue;
+    newMoments++;
+    for (const source of moment.sources ?? []) if (source.url) countedUrls.add(source.url);
+  }
+  // A bare date has no time of day, so it wins only over a live edit from an earlier day.
+  const updatedLabel =
+    newestMomentMs > mostRecentMs
+      ? daysAgoLabel(newestMomentMs, nowMs)
+      : mostRecentMs > 0
+        ? (formatRelativeTime(new Date(mostRecentMs).toISOString(), nowMs) ?? 'recently')
+        : 'recently';
+  const newLive = items.filter((it) => {
     const t = Date.parse(it.observedOn);
-    return !Number.isNaN(t) && t >= weekAgo;
+    return !Number.isNaN(t) && t >= weekAgo && !it.sources.some((s) => countedUrls.has(s.url));
   }).length;
-  return { updatedLabel, newThisWeek };
+  return { updatedLabel, newThisWeek: newLive + newMoments };
 }
