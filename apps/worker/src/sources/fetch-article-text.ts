@@ -80,16 +80,68 @@ async function robotsAllow(url: string, fetchImpl: typeof fetch): Promise<boolea
   }
 }
 
+function withoutHiddenBlocks(html: string): string {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript|svg|head)[\s\S]*?<\/\1>/gi, ' ');
+}
+
+const BLOCK_START = /<(p|li|blockquote|h[2-4])(?=[\s>])[^>]{0,2000}>/gi;
+/** Where a block ends: its own end tag, or the next block when the page leaves the end tag out. */
+const BLOCK_END = /<\/(?:p|li|blockquote|h[2-4])\s*>|<\/?(?:div|section|article|aside|main|footer|header|nav|form|table|ul|ol|dl|figure|h[156])\b/i;
+/** Below these shares of the plain cut's prose (all of it, or the part naming her), the article is not in the blocks: it sits in a bare `<div>`, and the blocks are site text or teasers for other stories. */
+const MIN_PROSE_SHARE = 0.8;
+const MIN_NAMED_SHARE = 0.7;
+const NAMES_HER = /\b(?:Taylor|Swift)\b/;
+
+/** How much of a text is sentences (that match `about`); menus and link lists have no full stops. */
+function proseLength(text: string, about?: RegExp): number {
+  return text.split(/(?<=[.!?]["”’']?)\s+/)
+    .filter((part) => part.length >= 40 && part.length <= 600 && /[.!?]["”’']?$/.test(part) && (!about || about.test(part)))
+    .reduce((sum, part) => sum + part.length, 0);
+}
+
+/** The page's own publish date: the visible one sits in the header, which the blocks leave out, and an old article is recognised by it. */
+function publishedLine(html: string): string {
+  const meta = /<meta\b[^>]{0,500}article:published_time[^>]{0,500}>/i.exec(html)?.[0] ?? /"datePublished"\s{0,9}:\s{0,9}"[^"]{0,60}"/.exec(html)?.[0];
+  const date = /\b20\d\d-\d\d-\d\d/.exec(meta ?? '')?.[0];
+  return date ? `Published: ${date}. ` : '';
+}
+
+/**
+ * The part of a page worth the per-article budget: its paragraphs, subheadings, quotes and full-sentence list
+ * items first, then the whole page if there is room. Menus used to come first and push the article out of the cut.
+ * A page whose blocks hold clearly less prose than the plain cut is read as before.
+ */
+export function articleText(html: string): string {
+  const whole = stripHtml(html);
+  const visible = withoutHiddenBlocks(html);
+  const starts = [...visible.matchAll(BLOCK_START)];
+  const blocks = new Set<string>();
+  starts.forEach((start, i) => {
+    const raw = visible.slice(start.index + start[0].length, starts[i + 1]?.index);
+    const end = raw.search(BLOCK_END);
+    const text = stripHtml(end < 0 ? raw : raw.slice(0, end));
+    const tag = start[1]!.toLowerCase();
+    // A heading counts when text follows it directly; a list item when it is a sentence. The rest are menus and teasers.
+    const wanted = tag.startsWith('h') ? /^(?:p|blockquote)$/i.test(starts[i + 1]?.[1] ?? '') && !stripHtml(raw.slice(Math.max(end, 0)))
+      : tag !== 'li' || proseLength(text) > 0;
+    if (text && wanted) blocks.add(text);
+  });
+  const plain = whole.slice(0, MAX_CHARS_PER_ARTICLE);
+  const first = `${publishedLine(html)}${[...blocks].join(' ')} ${whole}`.slice(0, MAX_CHARS_PER_ARTICLE).trim();
+  const missed = proseLength(first) < MIN_PROSE_SHARE * proseLength(plain)
+    || proseLength(first, NAMES_HER) < MIN_NAMED_SHARE * proseLength(plain, NAMES_HER);
+  return missed ? plain : first;
+}
+
 /** Strips a page down to visible text — removes script/style/noscript blocks
  * and tags, decodes the handful of entities real article HTML actually
  * uses, and collapses whitespace. Deliberately not a readability algorithm
  * (no main-content detection) — see the file header for why that's an
  * acceptable, intentional bound here. */
 export function stripHtml(html: string): string {
-  const withoutBlocks = html
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<(script|style|noscript|svg|head)[\s\S]*?<\/\1>/gi, ' ');
-  const withoutTags = withoutBlocks.replace(/<[^>]+>/g, ' ');
+  const withoutTags = withoutHiddenBlocks(html).replace(/<[^>]+>/g, ' ');
   // `&amp;` is decoded LAST so an escaped entity like `&amp;lt;` stays the
   // literal text `&lt;` instead of being double-unescaped to `<` (CodeQL
   // js/double-escaping).
@@ -125,7 +177,7 @@ export async function fetchArticleText(
     if (contentLength > MAX_RESPONSE_BYTES) return null;
     const html = await res.text();
     if (html.length > MAX_RESPONSE_BYTES) return null;
-    const text = stripHtml(html).slice(0, MAX_CHARS_PER_ARTICLE);
+    const text = articleText(html);
     return text.length > 0 ? text : null;
   } catch {
     return null; // timeout, network error, aborted — fail soft, same as resolve-google-news.ts
@@ -136,18 +188,24 @@ export async function fetchArticleText(
  * Fetches the readable body text for the cluster's top 1-3 publisher
  * sources (best tier first), bounded and fail-soft end to end — a failure
  * on any one source simply omits it, never aborts the others or the caller.
+ * Places left empty by a failure are offered once to the next sources in line.
  */
 export async function fetchTopArticleTexts(
   sources: readonly ArticleSourceRef[],
   fetchImpl: typeof fetch = fetch,
 ): Promise<FetchedArticleText[]> {
-  const top = rankByTier(sources).slice(0, MAX_ARTICLE_SOURCES);
-  const results = await Promise.all(
-    top.map(async (source): Promise<FetchedArticleText | null> => {
-      const text = await fetchArticleText(source.url, fetchImpl);
-      if (!text) return null;
-      return { url: source.url, outletName: source.outletName, text };
-    }),
-  );
-  return results.filter((r): r is FetchedArticleText => r !== null);
+  const ranked = rankByTier(sources);
+  const read = async (batch: ArticleSourceRef[]): Promise<FetchedArticleText[]> => {
+    const results = await Promise.all(
+      batch.map(async (source): Promise<FetchedArticleText | null> => {
+        const text = await fetchArticleText(source.url, fetchImpl);
+        if (!text) return null;
+        return { url: source.url, outletName: source.outletName, text };
+      }),
+    );
+    return results.filter((r): r is FetchedArticleText => r !== null);
+  };
+  const first = await read(ranked.slice(0, MAX_ARTICLE_SOURCES));
+  const open = MAX_ARTICLE_SOURCES - first.length;
+  return [...first, ...await read(ranked.slice(MAX_ARTICLE_SOURCES, MAX_ARTICLE_SOURCES + open))];
 }
