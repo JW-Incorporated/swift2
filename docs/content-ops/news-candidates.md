@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 105
+Stories: 103
+
+## Taylor Swift's 37th Birthday Highlights Significant Past Year
+
+- first seen: 2026-12-13 13:56 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: As Taylor Swift celebrates her 37th birthday, a compilation of seven key highlights from her past year showcases her achievements and milestones. This retrospective looks at what has been arguably one of her best years yet.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-turns-37-7-130000574.html
 
 ## Travis Kelce Responds to Podcast Clip on Taylor Swift Pregnancy Speculation
 
@@ -861,27 +869,3 @@ Stories: 105
 - summary: At a recent event in Los Angeles, Taylor Swift's appearance has led to intensified speculation regarding a potential pregnancy among fans and media. The details surrounding the event have fueled discussions online.
 - sources:
   - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16359897/Taylor-Swift-pregnancy-speculation-hollywood-travis-kelce.html
-
-## Taylor Swift Stuns in Prada Dress with Nostalgic Hair Style
-
-- first seen: 2026-12-10 13:25 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift showcased a striking look featuring a Prada bib dress and unexpected early 2000s hairstyle, captivating fans and fashion watchers alike.
-- sources:
-  - [unverified] HELLO! — https://www.hellomagazine.com/fashion/celebrity-style/940088/taylor-swift-all-legs-prada-bib-dress-hair-expecting/
-
-## Taylor Swift Shows Off New Hairstyle and $5,000 Minidress
-
-- first seen: 2026-12-10 13:25 UTC | category: fashion | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift makes a fashion statement with a new hairstyle and a striking $5,000 retro minidress during a recent appearance. Reactions to her look have been mixed among fans and critics alike.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-debuts-polarizing-hairstyle-124129942.html
-
-## Taylor Swift Surprises Fans in ‘Easter egg’ Dress Amid Pregnancy Speculation
-
-- first seen: 2026-12-10 13:25 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift made a surprise appearance that generated excitement among fans, particularly regarding her choice of an ‘Easter egg’ dress. This event comes amidst ongoing speculation about her personal life.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/10/entertainment/taylor-swift-makes-surprise-appearance-amid-pregnancy-rumors-in-ultimate-easter-egg-dress/
