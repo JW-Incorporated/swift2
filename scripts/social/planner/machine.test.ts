@@ -42,9 +42,14 @@ describe('social-reel-planner.yml', () => {
 
   it('only uploads in a rehearsal, under another name, and does not remember it', () => {
     expect(stepOf('Hand the piece over').with.name).toBe("${{ inputs.mode == 'rehearse' && 'reel-rehearsal' || format('reels-{0}', github.run_id) }}");
-    // No cancelled() or always() in it: a piece of a failed run gets no draft, so it must not be remembered.
-    expect(stepOf('Remember the piece').if).toBe("inputs.mode != 'rehearse' && steps.hand-over.outcome == 'success'");
+    expect(stepOf('Remember the piece').if).toBe("${{ !cancelled() && inputs.mode != 'rehearse' && steps.make.outputs.made }}");
     expect(stepOf('Remember the piece').with.name).toBe(`${ARTIFACT}\${{ steps.make.outputs.made }}`);
+  });
+
+  it('remembers a piece before it hands it over, and hands nothing over that is not remembered', () => {
+    const at = (name: string) => steps.findIndex((s) => s.name === name);
+    expect(at('Remember the piece')).toBeLessThan(at('Hand the piece over'));
+    expect(stepOf('Hand the piece over').if).toContain("(inputs.mode == 'rehearse' || steps.remember.outcome == 'success')");
   });
 
   it('cannot post or push: no secret, no environment, only reading', () => {
@@ -101,6 +106,14 @@ describe('the alarm', () => {
   it('speaks after four days without a reel, but not right after it was switched on', () => {
     expect(problems({ made: [{ name: 'reel-made-x', date: '2026-12-15' }] })).toMatch(/No reel was made for 4 days/);
     expect(problems({ made: [], runs: daily.slice(0, 2) })).toBe('');
+  });
+  it('counts the four days from the last time it was switched on', () => {
+    const old = [...daily.slice(0, 2), run('2026-12-18T10:00:00Z', 'skipped'), run('2026-12-01T08:52:00Z')];
+    expect(problems({ made: [], runs: old })).toBe('');
+    expect(problems({ made: [], runs: old.filter((r) => r.conclusion !== 'skipped') })).toMatch(/No reel/);
+    const row = (at: string, change: string, name = 'SOCIAL_REEL_PLANNER_ENABLED') => `| ${at} | ${name} | ${change} | x |`;
+    expect(problems({ made: [], ledger: row('2026-12-18T10:00:00Z', 'false -> true') })).toBe('');
+    expect(problems({ made: [], ledger: [row('2026-12-10T10:00:00Z', '(unset) -> true'), row('2026-12-18T10:00:00Z', '(unset) -> true', 'OTHER_ENABLED')].join('\n') })).toMatch(/No reel/);
   });
   it('speaks when fewer than thirty days of scripts are left', () => {
     const used = Object.keys(CLUE_SCRIPTS).slice(0, -4).map((id) => ({ id: `${id}-2026`, date: '2026-12-01' }));

@@ -1,6 +1,6 @@
 // What the planner remembers, from where, and what that keeps it from doing twice.
 import { describe, expect, it } from 'vitest';
-import { limits, nothingDue, weekOf } from './due.mjs';
+import { dayFrom, limits, nothingDue, weekOf } from './due.mjs';
 import { makeWorld } from './fixture';
 import { WEEK_TOTAL, readMix } from './mix.mjs';
 import { ARTIFACT, entryFromItem, memory, recall, reelIdOf } from './memory.mjs';
@@ -105,6 +105,12 @@ describe('a day at a time', () => {
     expect(at([entry('2026-12-16'), entry('2026-12-17')])).toMatch(/taken/);
     expect(at(['14', '15', '18', '20'].map((d) => entry(`2026-12-${d}`)))).toMatch(/its 4/);
     expect(at(['14', '15', '18', '20'].map((d) => entry(`2026-12-${d}`, d !== '18')))).toBeNull();
+  });
+
+  it('takes only a real day for today', () => {
+    expect(dayFrom('2026-12-14')).toBe('2026-12-14');
+    expect(dayFrom('', new Date('2026-12-14T23:00:00Z'))).toBe('2026-12-14');
+    for (const bad of ['tomorrow', '2026-12-6', '2026-02-31', '2026-13-01', '14.12.2026']) expect(() => dayFrom(bad), bad).toThrow(/wants a day/);
   });
 
   it('takes four a week when nobody set a number, and any number somebody set', async () => {

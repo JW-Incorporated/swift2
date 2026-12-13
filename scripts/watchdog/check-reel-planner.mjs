@@ -5,7 +5,7 @@
 // Exit: 0 = fine or switched off (caller closes the alert), 1 = it needs a look (caller opens it),
 //       2 = the check itself broke (caller changes nothing).
 import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { runMain } from '../lib/cli.mjs';
 import { isMain } from '../lib/is-main.mjs';
 import { madeByRuns } from '../social/lib/piece-memory.mjs';
@@ -14,6 +14,8 @@ import { CLUE_SCRIPTS } from '../social/planner/written/clues.mjs';
 import { DAY_SCRIPTS } from '../social/planner/written/on-this-day.mjs';
 
 const DAY_MS = 86_400_000;
+const SWITCH = 'SOCIAL_REEL_PLANNER_ENABLED';
+const LEDGER = new URL('../../docs/ops/switch-ledger.md', import.meta.url);
 const MAKE_RUN = 'social-reel-planner (make)';
 /** Four reels a week leave two empty days in a row now and then, never four. */
 export const QUIET_DAYS = 4;
@@ -38,14 +40,25 @@ export function datesLast(today, scripts = DAY_SCRIPTS) {
 export const cluesLeft = (entries, now, scripts = CLUE_SCRIPTS) =>
   Object.keys(scripts).filter((id) => !entries.some((e) => familyOf(e.id) === id && now - Date.parse(e.date) < REST_DAYS.clue * DAY_MS)).length;
 
-/** What is wrong, as sentences; `[]` when nothing is. `runs` newest first, `made` the pieces of those runs, `entries` every earlier reel. */
-export function reelPlannerProblems({ runs, made, entries, now }) {
+/**
+ * When the switch was last turned on, as far as anything shows it: the last such line of the switch ledger, or the
+ * last daily run that GitHub skipped because it was off, whichever is later. 0 when nothing shows it.
+ */
+export function onSince(runs, ledger = '') {
+  const flips = ledger.split('\n').map((l) => l.split('|').map((cell) => cell.trim())).filter(([, , name, change]) => name === SWITCH && /-> true$/.test(change));
+  const skipped = runs.filter((r) => r.displayTitle === MAKE_RUN && r.conclusion === 'skipped');
+  return Math.max(0, ...flips.map(([, at]) => Date.parse(at)), ...skipped.map((r) => Date.parse(r.createdAt)));
+}
+
+/** What is wrong, as sentences; `[]` when nothing is. `runs` newest first, `made` the pieces of those runs, `entries` every earlier reel, `ledger` the text of the switch ledger. */
+export function reelPlannerProblems({ runs, made, entries, now, ledger }) {
   const problems = [];
   const makes = runs.filter((r) => r.displayTitle === MAKE_RUN && r.status === 'completed' && !['skipped', 'cancelled'].includes(r.conclusion));
   const since = (date) => (now - Date.parse(date)) / DAY_MS;
   if (makes[0] && makes[0].conclusion !== 'success') problems.push(`The last run ended with "${makes[0].conclusion}": ${makes[0].url}`);
-  // A planner that was switched on lately owes nothing yet.
-  if (makes.some((r) => since(r.createdAt) > QUIET_DAYS) && !made.some(({ date }) => since(date) <= QUIET_DAYS)) problems.push(`No reel was made for ${QUIET_DAYS} days.`);
+  // A planner that was switched on lately, for the first time or again, owes nothing yet.
+  const on = onSince(runs, ledger);
+  if (makes.some((r) => Date.parse(r.createdAt) >= on && since(r.createdAt) > QUIET_DAYS) && !made.some(({ date }) => since(date) <= QUIET_DAYS)) problems.push(`No reel was made for ${QUIET_DAYS} days.`);
   const clues = cluesLeft(entries, now);
   if (clues * 7 < LEAST_DAYS) problems.push(`Only ${clues} written clues are left, one a week. New ones go into scripts/social/planner/written/clues.mjs.`);
   const days = datesLast(new Date(now).toISOString().slice(0, 10));
@@ -56,13 +69,13 @@ export function reelPlannerProblems({ runs, made, entries, now }) {
 function main() {
   const at = process.argv.indexOf('--alert-body');
   const finish = (code, text) => { console.log(text); if (at > 0) writeFileSync(process.argv[at + 1], `${text}\n`); return code; };
-  if (process.env.SOCIAL_REEL_PLANNER_ENABLED !== 'true') return finish(0, 'The reel planner is switched off.');
+  if (process.env[SWITCH] !== 'true') return finish(0, 'The reel planner is switched off.');
   try {
     const repo = process.env.REPO ?? process.env.GITHUB_REPOSITORY;
     const now = Date.now();
     const runs = JSON.parse(execFileSync('gh', ['run', 'list', '--repo', repo, '--workflow', WORKFLOW, '--limit', '60', '--json', 'displayTitle,status,conclusion,createdAt,url'], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }));
     const { entries } = readMemory({ repo, today: new Date(now).toISOString().slice(0, 10) });
-    const problems = reelPlannerProblems({ runs, made: madeByRuns({ workflow: WORKFLOW, prefix: ARTIFACT, repo }), entries, now });
+    const problems = reelPlannerProblems({ runs, made: madeByRuns({ workflow: WORKFLOW, prefix: ARTIFACT, repo }), entries, now, ledger: readFileSync(LEDGER, 'utf8') });
     return problems.length ? finish(1, `The planner of short videos needs a look:\n\n${problems.map((p) => `- ${p}`).join('\n')}\n\nWhat it does: docs/social/reel-planner.md. This alert closes itself.`) : finish(0, 'The reel planner works.');
   } catch (err) {
     console.error(`check-reel-planner could not run: ${err.message}`);

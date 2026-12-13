@@ -15,7 +15,7 @@ import { pathToFileURL } from 'node:url';
 import { NO_BROWSER, renderReel } from '../studio/render-reel.mjs';
 import { siteOrigin } from '../studio/vocabulary.mjs';
 import { checkVideo } from './check.mjs';
-import { addDays, limits } from './due.mjs';
+import { addDays, dayFrom, limits } from './due.mjs';
 import { readMemory, reelIdOf } from './memory.mjs';
 import { makePlan } from './plan.mjs';
 import { readMix } from './mix.mjs';
@@ -90,8 +90,7 @@ async function main() {
   } });
   if (!values.out && !values.look) throw new Error('--out <dir> is required');
   const started = Date.now();
-  const today = values.today || new Date().toISOString().slice(0, 10);
-  if (!/^\d{4}-\d\d-\d\d$/.test(today)) throw new Error(`--today wants a day like 2026-12-06, not "${today}"`);
+  const today = dayFrom(values.today);
   const last = addDays(today, Number(values.ahead));
   const workDir = path.resolve(values.work ?? path.join(os.tmpdir(), 'reel-planner'));
   const earlier = earlierFrom(values.memory, today);

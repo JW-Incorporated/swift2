@@ -134,9 +134,20 @@ jobs:
           fi
           node scripts/social/planner/make.mjs "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # The next run reads this name until the piece has its draft PR. It comes before the hand-over:
+      # when that fails, the piece is lost, and that is better than the same piece twice.
+      - name: Remember the piece
+        id: remember
+        if: ${{ !cancelled() && inputs.mode != 'rehearse' && steps.make.outputs.made }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reel-made-${{ steps.make.outputs.made }}
+          path: ${{ runner.temp }}/reels/*.json
+          retention-days: 14
+          if-no-files-found: error
+
       - name: Hand the piece over
-        id: hand-over
-        if: ${{ !cancelled() && steps.make.outputs.made }}
+        if: ${{ !cancelled() && steps.make.outputs.made && (inputs.mode == 'rehearse' || steps.remember.outcome == 'success') }}
         uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.mode == 'rehearse' && 'reel-rehearsal' || format('reels-{0}', github.run_id) }}
@@ -148,16 +159,6 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-      # The next run reads this name until the piece has its draft PR. Only after a good run: the
-      # opener takes nothing from a failed one, so a piece of that is made again.
-      - name: Remember the piece
-        if: inputs.mode != 'rehearse' && steps.hand-over.outcome == 'success'
-        uses: actions/upload-artifact@v7
-        with:
-          name: reel-made-${{ steps.make.outputs.made }}
-          path: ${{ runner.temp }}/reels/*.json
-          retention-days: 14
-          if-no-files-found: error
 
   plan:
     if: github.ref == 'refs/heads/main' && inputs.mode == 'plan'

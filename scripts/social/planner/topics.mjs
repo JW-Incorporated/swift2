@@ -5,9 +5,15 @@ import { politicalSource, storyTopic } from '../studio/topics.mjs';
 
 /** Old quarrels: nothing an account that nobody reads first should stir up. The people anywhere in a record, the words where they are shown. */
 const RIVALS = /\b(?:Kanye|Kardashian|Scooter|Borchetta|Calvin Harris|Damon Albarn)\b/i;
-const QUARREL = /\b(?:feud\w*|beef|diss(?:es|ed|ing)?|backlash|controvers\w+|lawsuit|sue[sd]?|snub\w*|slam(?:s|med)|claps? back|masters|outrage|boycott\w*|fell out|falling out|friendship it ended|(?:answers?|responds? to|takes? on|calls? out) (?:a |her |the )?(?:critics?|haters?|naysayers)|critic[’']s (?:review|column)|ends? (?:her |his )?silence|breaks? (?:her |his )?silence)\b/i;
+const QUARREL = /\b(?:feud\w*|beef|diss(?:es|ed|ing)?|backlash|controvers\w+|lawsuit|sue[sd]?|snub\w*|slam(?:s|med)|claps? back|masters|outrage|boycott\w*|fell out|falling out|friendship it ended|cut(?:s|ting)? ties|(?:answers?|responds? to|takes? on|calls? out) (?:a |her |the )?(?:critics?|haters?|naysayers)|critic[’']s (?:review|column)|ends? (?:her |his )?silence|breaks? (?:her |his )?silence)\b/i;
 /** Death, illness and violence, a song's as well as a family's. */
-const HEAVY = /\b(?:murder\w*|hospitals?|hospitali[sz]\w+|funeral|widow\w*|grie(?:f|v\w+)|mourn\w*|late (?:grand)?(?:mother|father)|grand(?:mother|father|ma|pa)(?:[’']s)?|passed away|her death|cancer|stillb\w+|miscarr\w+|tumou?r|overdose|suicid\w+)\b/i;
+const HEAVY = /\b(?:murder\w*|health|tributes?|memorial\w*|hospitals?|hospitali[sz]\w+|funeral|widow\w*|grie(?:f|v\w+)|mourn\w*|late (?:grand)?(?:mother|father)|grand(?:mother|father|ma|pa)(?:[’']s)?|passed away|her death|cancer|stillb\w+|miscarr\w+|tumou?r|overdose|suicid\w+)\b/i;
+/** "The late Somebody", but not the late show, night or October; and "her late friend". */
+const LATE = /\b(?:[Tt]he|[Hh]er|[Hh]is|[Tt]heir|[Tt]o) [Ll]ate (?!(?:Late|Show|Night|January|February|March|April|May|June|July|August|September|October|November|December|Spring|Summer|Autumn|Fall|Winter)\b)(?:[A-Z]|(?:great )?(?:singer|rapper|star|legend|icon|actor|actress|musician|producer|songwriter|friend|fan|husband|wife|uncle|aunt|cousin|mom|dad|grandma|grandpa)\b)/;
+/** Making up with somebody is the old quarrel again when it is one of these, or an ex. */
+const RECONCILED = /\breuni(?:t\w+|ons?)\b.*\b(?:Karlie|Kloss|Blake Lively|Baldoni|Katy Perry|Olivia Rodrigo|Demi Lovato|Nicki Minaj|Abigail|Big Machine|ex(?:es)?|family)\b|\b(?:Karlie|Kloss|Blake Lively|Baldoni|Katy Perry|Olivia Rodrigo|Demi Lovato|Nicki Minaj|Abigail|Big Machine|ex(?:es)?|family)\b.*\breuni(?:t\w+|ons?)\b/i;
+/** The song is about an affair, and so is every story about it. */
+const AFFAIR = /^\W*illicit affairs\b/i;
 /** A story about a heart that was broken, told as such. */
 const HEARTBREAK = /\b(?:heartbreaks?|heartbroken|break-?ups?|broke up|cheat(?:s|ed|ing)?|jilted|ex-(?:boyfriend|lover)s?|past (?:love|romance)s?)\b/i;
 /** Losing, and the complaints around her: prices, planes, being left out. */
@@ -28,9 +34,9 @@ export function unwanted({ title, summary, body }, { page = false } = {}) {
   const shown = `${title}. ${summary ?? ''}`;
   const told = unquoted(shown);
   for (const [what, hit] of [
-    ['stirs an old quarrel', RIVALS.exec(everything) ?? QUARREL.exec(shown)],
-    ['is too heavy for a reel', HEAVY.exec(page ? everything : shown)],
-    ['is a story of heartbreak', HEARTBREAK.exec(told)],
+    ['stirs an old quarrel', RIVALS.exec(everything) ?? QUARREL.exec(shown) ?? RECONCILED.exec(shown)],
+    ['is too heavy for a reel', HEAVY.exec(page ? everything : shown) ?? LATE.exec(page ? everything : shown)],
+    ['is a story of heartbreak', AFFAIR.exec(title) ?? HEARTBREAK.exec(told)],
     ['is no happy news', SOUR.exec(told)],
   ]) if (hit) return `${what}: "${hit[0]}"`;
   return null;

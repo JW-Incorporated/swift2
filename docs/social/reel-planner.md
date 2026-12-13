@@ -32,7 +32,7 @@ Nothing is kept for this. `memory.mjs` reads what exists anyway, through `script
 
 - `social/queue`, `social/posted` and `social/failed`;
 - the draft PRs on `tree/draft/reel-<id>`, closed ones too, with the queue item at their head;
-- the artifacts `reel-made-<id>` of the planner's own runs of the last 14 days, for a piece that has no draft yet.
+- the artifacts `reel-made-<id>` of the planner's own runs of the last 14 days, for a piece that has no draft yet. That mark is set before the piece is handed over: when the hand-over fails the piece is lost, never made twice.
 
 A queue item carries `madeWith`: mood, tune, structure, order, eras and wording. When only a name is left, the archive fills in the stories and the era. A draft that was closed is not made again, and its place in the week is free. When any of this cannot be read, the run fails and makes nothing.
 
@@ -55,7 +55,7 @@ A story known only from the live feed is used only in "This week", and only with
 
 ## Which stories
 
-The studio's `storyFault` decides whether a story may be shown, as a card or as a whole page. On top of that `topics.mjs` leaves out, in every format and for live items too: old quarrels (named people anywhere in the record, words like "feud" or "answers a critic" in the title or lead), death, hospital and crime, stories of heartbreak, and unhappy news such as losses, ticket anger or emissions. A song or album title is a name and is not held against a story. While filming, the same stories are taken off the page, so none shows up in a search list or on an era page.
+The studio's `storyFault` decides whether a story may be shown, as a card or as a whole page. On top of that `topics.mjs` leaves out, in every format and for live items too: old quarrels (named people anywhere in the record, words like "feud" or "answers a critic" in the title or lead), death, tributes, health and crime, stories of heartbreak, and unhappy news such as losses, ticket anger or emissions. A song or album title is a name and is not held against a story. While filming, the same stories are taken off the page, so none shows up in a search list or on an era page.
 
 With fewer than two stories left there is no round-up. When the live feed does not answer, only the round-up waits; everything else is made. A logo, poster or sleeve never fills the screen: that story goes straight to its page.
 
@@ -77,7 +77,7 @@ A real run leaves them as the artifact `reels-<run id>`. `social-format-planner.
 
 Two modes by hand need no switch. `plan` (the default) prints the plan and makes nothing. `rehearse` makes one real piece and only uploads it as `reel-rehearsal`: no draft, no post, and it is not remembered. Choose a format and a day with it: `kind: week`, `date: 2026-12-06` gives that Sunday's round-up. It fails when nothing was made, and the log names every candidate it dropped. A run is called `social-reel-planner (make)` only when it is real.
 
-The watchdog looks once a day while the switch is on (`scripts/watchdog/check-reel-planner.mjs`). It opens "Watchdog: the reel planner needs a look" when the last real run failed, when no reel was made for four days, or when fewer than 30 days of written clues or dates are left.
+The watchdog looks once a day while the switch is on (`scripts/watchdog/check-reel-planner.mjs`). It opens "Watchdog: the reel planner needs a look" when the last real run failed, when no reel was made for four days since it was last switched on, or when fewer than 30 days of written clues or dates are left.
 
 ## Adding to it
 
