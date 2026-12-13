@@ -9,8 +9,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 export const FORMAT_NAMES = Object.freeze({ week: 'this-week', 'on-this-day': 'on-this-day', clue: 'clue-file', 'site-cut': 'site-cut' });
 /** Pieces in a week, all formats together. */
 export const WEEK_TOTAL = 9;
-/** The growth plan's own volumes (docs/specs/2026-12-13-social-growth-engine.md section 3) for the formats made here. */
-const STARTING = Object.freeze({ 'site-cut': 5, 'on-this-day': 4, 'clue-file': 2, 'this-week': 1 });
+/** The growth plan's Start column (docs/specs/2026-12-13-social-growth-engine.md section 3). Then / Now is not made here, so its place goes to the others. */
+const STARTING = Object.freeze({ 'site-cut': 3, 'on-this-day': 2, 'clue-file': 1, 'this-week': 1 });
 /** Dated pieces and clues often run short; site cuts may take this many of the places left open. */
 const SPARE = 1;
 

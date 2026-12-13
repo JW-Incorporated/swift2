@@ -22,7 +22,7 @@ Nine places a week at most. `mix.mjs` divides them by the measured mix (`loadMix
 
 Order in the plan: news, dated pieces, the rest. "No piece" is a valid answer: a day without a good story stays empty.
 
-**Then / Now is not made.** Issue #7701 asks that a person or the draft judge reads the linking sentence with both headlines. Code cannot do that.
+**Then / Now is not made.** Issue #7701 asks that a person or the draft judge reads the linking sentence with both headlines. Code cannot do that, so its place goes to the other formats.
 
 ## Never the same twice
 
