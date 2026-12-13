@@ -89,13 +89,57 @@ jobs:
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
 
+  # #7505: Marjorie may approve her own small tickets. The agent only names them
+  # in .scratch/out/greenlight.json; this plain job checks every limit against
+  # GitHub, uploads the record (the proof triage and the build desk verify) and
+  # only then posts the pointer comment. Rules: scripts/marjorie/lib/greenlight.mjs.
+  greenlight:
+    needs: run
+    if: always() && needs.run.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Download the agent's output files (same run)
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: marjorie-brief-out
+          path: .scratch/out
+      - name: Check the limits (agent file read as data)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/marjorie/greenlight.mjs grant
+      - name: Keep the record
+        uses: actions/upload-artifact@v7
+        with:
+          name: marjorie-greenlight-record
+          path: .scratch/greenlight/record.json
+          if-no-files-found: ignore
+          include-hidden-files: true
+          overwrite: true
+          retention-days: 30 # a greenlight lapses with its record
+      - name: Post the greenlight on each ticket
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/marjorie/greenlight.mjs announce
+
   # #7226: step 9b asks for the build desk by saving
   # .scratch/out/start-build-desk.json; this plain job starts it on the workflow
   # token (`actions: write`) — the agent's claude[bot] token cannot dispatch. The
   # file is read as data and only an allowlisted workflow name is dispatched
   # (scripts/ops/start-build-desk.mjs). A green no-op when nothing was saved.
   start-build-desk:
-    needs: run
+    needs: [run, greenlight] # so a fresh greenlight is on record first
     if: always() && needs.run.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10

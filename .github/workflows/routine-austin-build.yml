@@ -30,7 +30,35 @@ permissions:
   issues: write
 
 jobs:
+  # #7505: the only list of Marjorie-greenlit tickets the agent may use, verified
+  # by a plain job on main. A failed lookup means an empty list, never a pass.
+  greenlit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Verify Marjorie's greenlights
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/marjorie/greenlight.mjs list
+      - uses: actions/upload-artifact@v7
+        with:
+          name: marjorie-greenlit
+          path: .scratch/marjorie-greenlit.json
+          include-hidden-files: true
+          retention-days: 1
+
   run:
+    needs: greenlit
     uses: ./.github/workflows/routine-template.yml
     with:
       routine_name: "Austin — build runs"
@@ -40,6 +68,7 @@ jobs:
       timeout_minutes: 45
       max_turns: 80 # was the template default 40; the BOTS-LOOP triage (docs/decisions.md 2026-10-05) saw error_max_turns failures. A ceiling, not a spend: only consumed when needed
       checkout_token_secret: SOCIAL_POSTER_PAT
+      pre_run_artifact: marjorie-greenlit
       # #7514: routine-marjorie-brief.yml starts this routine through
       # scripts/ops/start-build-desk.mjs on the job's own GITHUB_TOKEN, so the
       # dispatch actor is github-actions[bot]. claude-code-action aborts a
@@ -50,3 +79,29 @@ jobs:
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       SOCIAL_POSTER_PAT: ${{ secrets.SOCIAL_POSTER_PAT }}
+
+  # #7505: runs from main's copy after the agent, so the agent cannot skip it.
+  # Re-checks every open Austin PR against its ticket and takes a PR off
+  # auto-merge (label `hold`) when the greenlight is missing, vetoed or stale,
+  # or the diff left apps/web and packages.
+  greenlight-guard:
+    needs: run
+    if: always() && needs.run.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # turning auto-merge off needs it
+      issues: write
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Hold any build PR outside the greenlight limits
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/marjorie/greenlight.mjs guard

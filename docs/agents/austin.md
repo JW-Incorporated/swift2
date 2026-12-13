@@ -212,3 +212,14 @@ for that split).
    note. A crashed run never holds a ticket forever.
 3. **Review rounds are bounded at two**, then the tiebreak rule in
    Marjorie's charter applies.
+
+## Amendment (2026-12-12, owner decision #7505)
+
+Marjorie may greenlight her own build tickets inside fixed limits
+(`docs/decisions.md` 2026-12-12). The verified list is
+`.scratch/marjorie-greenlit.json`, written by a plain job before each run; a
+listed ticket counts as `ready/greenlit`. Her `enhancement` tickets need that or
+the owner's approval. The size bounds in Scope item 5 still apply, so a greenlit
+ticket over 5 files or 150 lines is left for a session. A PR for a greenlit
+ticket may touch only `apps/web` and `packages`; the `greenlight-guard` job
+checks this after the run.

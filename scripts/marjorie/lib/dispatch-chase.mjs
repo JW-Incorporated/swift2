@@ -36,7 +36,7 @@ function ownComment(comment, ownAuthors) {
     comment?.viewerDidAuthor ||
     comment?.isMarjorie ||
     ownAuthors.has(login) ||
-    /<!--\s*marjorie-(?:chase|approval|ops|triage|filed)\b/i.test(String(comment?.body || '')),
+    /<!--\s*marjorie-(?:chase|approval|approved|ops|triage|filed)\b/i.test(String(comment?.body || '')),
   );
 }
 
@@ -106,7 +106,7 @@ function holder(issue, prs) {
 
 function nextStep(issue, prs) {
   if (prs.length) return `merge/review #${prs[0].number}`;
-  if (!commentsOf(issue).some((comment) => /\bPlan approved\b/i.test(String(comment.body || ''))))
+  if (!commentsOf(issue).some((comment) => /\bPlan approved\b|<!-- marjorie-approved: run=\d+ -->/i.test(String(comment.body || ''))))
     return 'a founder comment "Plan approved"';
   return 'pick up or close';
 }

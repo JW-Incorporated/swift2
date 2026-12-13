@@ -254,7 +254,7 @@ describe('build-desk dispatch is asked for, not performed, by the agent (#7226)'
   ] as const) {
     it(`${label}: a plain start-build-desk job holds only actions: write + contents: read and no PAT`, () => {
       const j = job(wf, 'start-build-desk').replace(/^ *#.*\n/gm, '');
-      expect(j).toMatch(/needs: run\n/);
+      expect(j).toMatch(/needs: \[run, greenlight\]/);
       expect(j).toContain(`name: ${artifact}`);
       expect(j).toContain('node scripts/ops/start-build-desk.mjs');
       expect(j).toContain('GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}');

@@ -7,6 +7,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — Marjorie may greenlight her own small build tickets (#7505)
+
+**Decision (owner, option A).** Marjorie may approve a build ticket herself when it was filed by her weekly review or daily brief, is sized small or medium, touches only `apps/web` or `packages` inside the build desk's fence, spends nothing, needs no new account, deletes no data, touches no secret, and a `git revert` undoes it. The owner can veto any ticket by commenting.
+
+**How it is enforced (Claude, reversible).** Login alone proves nothing: every routine posts as `claude[bot]`, and an agent can also post as `github-actions[bot]`. So the comment is only a pointer. The proof is a record that a plain job uploads inside her own review or brief run, holding a hash of the title and body it approved. `scripts/marjorie/greenlight.mjs` checks it three times: when granted, before triage and before a build (the agents may use only the verified list), and after a build, when a plain job takes a PR off auto-merge and labels it `hold` if the greenlight is missing, vetoed or stale or the diff left the fence. Any failed lookup means not greenlit.
+
+**Stricter than the option text.** Only tickets filed during the same run count. Tickets from site submissions or alerts never do. Any comment by an account with write access stops the greenlight, whatever it says, including one an owner session posts. A word screen (money, accounts, deletion, secrets, migrations) sends false hits to the owner. A greenlight lapses after 30 days.
+
+**Unchanged.** Austin's own bounds (5 files, 150 lines, 2 starts a day). Small bugs still need no approval. The owner's `Plan approved` and its Discord relay still work.
+
+**Known limits.** The word screen cannot judge intent, so a ticket that avoids those words relies on the fence. A ticket Marjorie does not label `enhancement` is treated as a small bug, as before. The last check runs after the agent, so a PR that merged first is reported, not stopped.
+
+**Reversal.** Revert the PR; tickets go back to waiting for the owner.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.
