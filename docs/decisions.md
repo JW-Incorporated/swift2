@@ -7,6 +7,52 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — A stronger story is judged again before it disappears into a held item
+
+**Amends** 2026-12-02 "News worker: a merge can no longer publish an item held for significance, a cap or a retire". That rule stands: a merge still never publishes a held row. What changes is what happens before the merge.
+
+**Decision (Claude, reversible).** When the same-event gate matches a new story to an item held for importance (`not_notable:*`) or wording (`writing_quality:*`), the new story is judged again on both stories' facts and sources (`apps/worker/src/extract/held-recovery.ts`).
+
+- It fails: it merges into the held item as before.
+- It passes and a visible item, vault moment or vault video already covers the event: that match wins, so there is no second post.
+- It passes and nothing visible covers it: it goes on as a normal new item through every gate, cap and redline, dated to the earlier of the two reports. The held row is then folded into it (`merged_into`), so the event keeps one open row. That folding is the guard against the duplicates the 2 December decision feared.
+
+An event more than 3 days old is never recovered. Caps, retired items, redlines, image holds and retracted items are never recovered. If the judge is unavailable the story waits, for at most 3 attempts, then merges as before. It needs `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`.
+
+**Headline retry.** A draft held only for its headline gets one more try in the same cycle (`headline-retry.ts`), with the judge's reason. If the judge rejected the headline itself, a corrected headline must first pass the importance gate again. The story is then finished whatever the result, so it cannot loop.
+
+**Why.** Variety's report that Taylor introduced Randy Newman at his lifetime achievement award merged into a held item about her dress that night, and was never shown. From 4 to 12 December, 25 stories merged into hidden items.
+
+**Measured (read-only replay of 23 of those 25 through the real gates, 2026-12-12; models vary between runs).** Three stories passed importance with nothing visible covering them: the Newman award (passed writing too), the Golden Globe nomination (about 7 hours before it was in fact released) and Taylor's video tribute to Carly Simon (both held by the writing judge in the replay). Two more passed importance but were already covered. The other 18 replayed stories stayed held.
+
+**Known risk.** A second judgement is a second chance. The Carly Simon story was tier 3 alone and tier 2 on the combined evidence.
+
+**Cost.** About 3 importance judgements a day (Opus), each followed by one duplicate check (Haiku) and a writer run only when it passes. Headline holds numbered at most 5 in 9 days, so under 1 retry a day at 2 to 4 Opus calls.
+
+**Alternatives.** Publishing the held row on a strong merge (its text was written for the weaker story); never matching against held rows (two open rows for one event).
+
+**Reversal.** Revert the PR. `NEWS_SIGNIFICANCE=off` also stops it, with the importance gate.
+
+---
+
+## 2026-12-12 — One failing source never fails a news cycle (replaces the 2026-11-10 and 2026-12-02 escalation rules)
+
+**Decision (owner asked for it, reversible).** In `ingest-stage.ts` a single source that fails is a warning, whatever the failure (404, 403, 429, 5xx, timeout, reset, unreadable body) and however long it lasts. A cycle goes red for: more than half of the sources failing in that run (unchanged), a `SourceSetupError` (a source row with no URL or query, a source type with no adapter, our own database), or a fault in a later stage.
+
+**Why.** The old rules failed the run at 3 failures in a row with no success in 3 hours, and again after 48 hours without a success, until a source had been down 14 days. One dead press feed therefore kept `news-worker` red from 21 November to 1 December. The 2 December fixes retired that feed and covered sources down for 14 days; any other feed would still have cost up to 14 red days. An unreadable body never degraded at all, and neither did any status from the Reddit, Tumblr, GNews or site-watch adapters, whose messages the classifier did not recognise.
+
+**A dead source stays visible.** A source with no success in over 48 hours logs a `source-dead:` warning and is named, with its days down, in the cycle stats (`deadSources`). Status page check N5 is yellow and lists it for as long as it is down, and turns red after 7 days like any standing yellow. Bluesky refusals and Reddit 429s used to be recorded as a successful empty poll; they now count as failures.
+
+**A hung source costs itself only.** The fetch-based adapters time out after 15 seconds, and any one source is cut off after 3 minutes. An RSS request's socket is closed half a second after its 10 second timeout: the parser's own timeout left it open, which kept the finished worker process alive.
+
+**A bad item costs itself only.** Items are read one by one. One that cannot be read or stored (no usable id, link or title, or an id too long for the index) is dropped, logged as `source-items-dropped` and counted in the cycle stats (`itemsMalformed`); a source whose items are all unusable counts as failed. Every database write has NUL bytes and half-cut emoji removed, because Postgres refuses the whole batch over one. A refused database write still turns the run red. The site watch saves a page's new hash only after its item is stored.
+
+**Alternatives.** Shorten the 14-day bar (still red for days with nothing to fix). Disable a source automatically (it would disappear from view and need a hand to bring it back).
+
+**Reversal.** Revert the commit.
+
+---
+
 ## 2026-12-12 — Side projects paused until there is an audience
 
 **Decision (owner, in chat 2026-12-12).** Pause the merch side lanes, `merch-awin-sync`, Tidewatch's shadow report, the community scans and reply lanes, and over-the-air mobile releases on push. Keep `merch-official-sync`, the Tidewatch collector, `community-inbox`, `community-mailer` and manual mobile releases. The lanes, their switches, the reason and what each needs before resuming are in `docs/AUTOMATION.md` "Paused lanes".
@@ -24,6 +70,25 @@ Format: date, decision, why, alternatives considered, who approved.
 **Alternatives.** Deleting the crons (several edits to resume, and it does not cover the clock or `workflow_run`); disabling workflows in the GitHub UI (no record in the repo).
 
 **Reversal.** `node scripts/ops/set-switch.mjs <SWITCH> true --reason "..."`.
+
+---
+
+## 2026-12-12 — The Vault Run reads live items from the public feed and starts from the home clock
+
+**Decision (Claude, reversible).**
+- **Promotion reads the public feed.** Content Shift's first queue source is now `scripts/vault/current-tier-candidates.mjs`, which reads `/vault/live/tloas`. The charter's bar is unchanged (reported or confirmed, official or established source, heat 0.5 or more).
+- **The repo records what was dealt with.** Every item the run promotes, finds already covered or rejects gets a line in `supabase/seed/live-items-reviewed.txt` and is never offered again. A link the vault already cites does not hide an item, because one article often carries several stories; it is shown with the closest moments instead. The rest rotate, so each one comes up. The run cannot set `promoted_to`, which needs a database write, so a promoted story's live card stays up until it expires.
+- **The home clock starts the run** at the first tick at or after 16:07 UTC. GitHub's cron stays as the backup.
+- **One run a day.** A day runs from 16:07 to 16:07 UTC, and every start belongs to the day it was created in. The `guard` job (`scripts/vault/run-guard.mjs`) skips a clock or cron start when a run already finished that day, so the late cron doubles as one retry. A run started by a person always goes ahead.
+- **A run's colour does not say whether the day was done.** The publish job's `vault-day-done` step does: it succeeds when this run's agents pushed commits that reached a pull request, or when both agent sessions finished, even with nothing to publish. A gate failure afterwards does not undo it. An agent that was paused, failed or cut off by a usage cap has not finished; a capped session stays green, so `session-outcome.mjs` reports it as `limited` through the template's `session` output.
+- **An unreadable run history skips the start.** A second paid run is the costlier mistake, and the other starter comes later in the day.
+- **The cadence watchdog has two signals.** A day that no run finished, judged 22 hours in, and a red run, even when its day was done. It ignores starts the guard turned away.
+
+**Why.** The run had no database access, so it reported "current-tier unavailable" nearly every day and live items never reached the vault. GitHub started the cron a median 7 hours late, some days after midnight UTC.
+
+**Alternatives.** Give the run a database key (a new secret, refused). Remove the cron, as the daily draft did (loses the backup when the clock is down). Keep both without a guard, as the daily draft first did (two paid agent sessions a day, and the publish job drops a second run's work when the first PR already merged).
+
+**Reversal.** Remove the clock row and the `guard` job; the cron runs as before.
 
 ---
 

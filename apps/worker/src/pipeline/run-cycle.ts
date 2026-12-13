@@ -48,6 +48,7 @@ export interface CycleResult {
   cluster: ClusterV2Stats;
   errors: string[];
   warnings: string[];
+  deadSources: Record<string, number>;
 }
 
 export type { CycleOptions } from './ingest-stage';
@@ -113,6 +114,7 @@ export async function runCycle(
     cluster: emptyClusterV2Stats(),
     errors,
     warnings: [],
+    deadSources: {},
   };
 
   // ---- 1. INGEST -----------------------------------------------------------
