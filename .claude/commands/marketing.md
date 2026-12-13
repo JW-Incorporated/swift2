@@ -50,9 +50,9 @@ Write `docs/marketing/feature-brief-<date>.md`:
   (per CLAUDE.md cost discipline — flag anything needing per-user LLM
   calls).
 
-## Step 5 — Codex challenge round
+## Step 5 — Independent challenge round
 
-Run `/codex:adversarial-review` on the brief with focus text: attack the
+Run an independent review (`docs/agents/reviews.md`) on the brief: attack the
 market assumptions (would real fans actually use this?), the impact
 claims, the effort estimates, and scope creep — which features are bloat
 disguised as growth. One round. Accept or rebut every finding in the doc.
@@ -63,7 +63,7 @@ End the brief with "## Verdict": the 3 features we should build next, in
 order, each justified in two sentences. One list, one order, no hedging.
 Then present to Joey in plain language:
 - The verdict and the one-line pitch for each feature
-- What Codex killed or changed, and why
+- What the reviewer killed or changed, and why
 - At most 2 A-or-B questions if true 50/50 product calls remain
 - Ask: "Approve all three, or tell me which to swap?"
 
