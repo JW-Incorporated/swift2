@@ -239,6 +239,7 @@ export async function renderReel({
   refilm,
   workers,
   proof,
+  closed,
 }) {
   const clock = deadline();
   const tools = toolbox(clock);
@@ -251,7 +252,7 @@ export async function renderReel({
   try {
     const reel = parseTimeline(json);
     await tools.ready();
-    const archive = await checkedArchive(reel, { baseUrl });
+    const archive = { ...(await checkedArchive(reel, { baseUrl })), closed };
     browser = await openBrowser();
     const made = await within(
       clock.left(),

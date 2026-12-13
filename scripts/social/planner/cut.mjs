@@ -4,6 +4,7 @@
 import { beatSeconds } from '../studio/music/tracks.mjs';
 import { addTrack } from './music.mjs';
 import { claimsFor } from './claims.mjs';
+import { line } from './lines.mjs';
 import { loud, readingTime, setType } from './words.mjs';
 
 /** Where words go: under a picture, above a held phone, or alone in the middle. Pixels on 1080x1920. */
@@ -44,9 +45,9 @@ export function startCut({ id, title, track, look, backdrop = '#07070b', facts }
       return cut;
     },
     /** A line on screen. `from` is `{ story, field }` for words of a story, `{ frame, slots }` for ours, `{ written, line }` for a script's. */
-    say(piece, from, { at, len, zone = 'low', face = 'serif', most = 190, hard = false, ...style }) {
+    say(piece, from, { at, len, zone = 'low', face = 'serif', most = 190, least, hard = false, ...style }) {
       const { y, height } = typeof zone === 'string' ? ZONES[zone] : zone;
-      const { lines, size } = setType(loud(piece), { face, height, most });
+      const { lines, size } = setType(loud(piece), { face, height, most, least });
       const top = zone === 'middle' ? y + Math.round((height - lines.length * size) / 2) : y;
       reel.text.push({ at, len, lines, size, y: top, accent: look.accent, ...(face === 'serif' ? {} : { face }), ...(hard ? { hard: true } : { step: 0.08, fade: 0.12 }), ...(style.scrim ? { ink: inkOf(look.bg) } : {}), ...style });
       const plain = piece.replaceAll('*', '');
@@ -54,6 +55,12 @@ export function startCut({ id, title, track, look, backdrop = '#07070b', facts }
       if (claims.length) reel.text.at(-1).claims = claims;
       said.push({ text: plain, ...from });
       return cut;
+    },
+    /** The end card: the address, and under it that fans made this. `middle` is for a screen without a phone in it. */
+    address({ at, len, middle = false }) {
+      const y = middle ? 820 : 290;
+      cut.say(...line('site'), { at, len, zone: { y, height: 130 }, face: 'plain', most: 116, hard: true });
+      return cut.say(...line('fan-made'), { at, len, zone: { y: y + 138, height: 80 }, face: 'plain', most: 64, least: 64, hard: true });
     },
     /** Several pieces one after another inside `len` beats, each with time for its words. */
     tell(pieces, from, { at, len, ...style }) {

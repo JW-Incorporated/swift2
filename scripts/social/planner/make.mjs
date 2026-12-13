@@ -1,11 +1,12 @@
 // Makes the pieces that are due: plans, renders, checks, and writes each with its queue item.
-// Posts nothing and queues nothing. A run that is repeated makes only what the ledger does not have.
+// Posts nothing and queues nothing. A run that is repeated makes nothing twice (memory.mjs).
 //
 //   node scripts/social/planner/make.mjs --out <dir> [--work <dir>] [--today 2026-12-14] [--ahead 1]
-//     [--most 2] [--minutes 40] [--feed file.json] [--ledger file.json] [--kind clue] [--per-day 2] [--must]
+//     [--most 1] [--minutes 40] [--feed file.json] [--memory file.json|none] [--kind clue] [--look] [--must]
+//   --look: only say whether something is due, and write `due` for the workflow
 //   --must: making nothing is an error, for a rehearsal
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -14,11 +15,13 @@ import { pathToFileURL } from 'node:url';
 import { NO_BROWSER, renderReel } from '../studio/render-reel.mjs';
 import { siteOrigin } from '../studio/vocabulary.mjs';
 import { checkVideo } from './check.mjs';
-import { LEDGER_FILE, readLedger, reelIdOf, writeLedger } from './ledger.mjs';
-import { addDays, makePlan } from './plan.mjs';
+import { addDays, limits } from './due.mjs';
+import { readMemory, reelIdOf } from './memory.mjs';
+import { makePlan } from './plan.mjs';
 import { readMix } from './mix.mjs';
 import { queueItem } from './record.mjs';
-import { loadWorld, readFeed } from './world.mjs';
+import { offScreen } from './topics.mjs';
+import { loadWorld, newsOrNone, readFeed } from './world.mjs';
 
 /** Candidates tried for one place in the plan before it stays empty. A weak piece is worse than none. */
 export const MAX_ATTEMPTS = 3;
@@ -32,7 +35,7 @@ export async function makePiece(piece, { outDir, workDir, render = renderReel, c
   const reelFile = path.join(workDir, 'timelines', `${id}.json`);
   await mkdir(path.dirname(reelFile), { recursive: true });
   await writeFile(reelFile, `${JSON.stringify(reel, null, 2)}\n`);
-  const { files } = await render({ reelFile, outDir, cacheDir: workDir, baseUrl: siteOrigin(), refilm: [], workers: 2, proof: 0 });
+  const { files } = await render({ reelFile, outDir, cacheDir: workDir, baseUrl: siteOrigin(), refilm: [], workers: 2, proof: 0, closed: offScreen });
   const file = files['.mp4'];
   const { findings, video } = await check({ reel, file, cacheDir: workDir });
   if (findings.length) {
@@ -82,29 +85,40 @@ export async function makeDue({ plan, isDue, make, keep, most, deadline, now = D
 
 async function main() {
   const { values } = parseArgs({ options: {
-    out: { type: 'string' }, work: { type: 'string' }, today: { type: 'string' }, ahead: { type: 'string', default: '1' }, most: { type: 'string', default: '2' },
-    minutes: { type: 'string', default: '40' }, feed: { type: 'string' }, ledger: { type: 'string', default: LEDGER_FILE }, kind: { type: 'string' }, 'per-day': { type: 'string' }, must: { type: 'boolean', default: false },
+    out: { type: 'string' }, work: { type: 'string' }, today: { type: 'string' }, ahead: { type: 'string', default: '1' }, most: { type: 'string', default: '1' },
+    minutes: { type: 'string', default: '40' }, feed: { type: 'string' }, memory: { type: 'string' }, kind: { type: 'string' }, look: { type: 'boolean', default: false }, must: { type: 'boolean', default: false },
   } });
-  if (!values.out) throw new Error('--out <dir> is required');
+  if (!values.out && !values.look) throw new Error('--out <dir> is required');
   const started = Date.now();
-  const today = values.today ?? new Date().toISOString().slice(0, 10);
+  const today = values.today || new Date().toISOString().slice(0, 10);
   if (!/^\d{4}-\d\d-\d\d$/.test(today)) throw new Error(`--today wants a day like 2026-12-06, not "${today}"`);
   const last = addDays(today, Number(values.ahead));
-  const outDir = path.resolve(values.out);
   const workDir = path.resolve(values.work ?? path.join(os.tmpdir(), 'reel-planner'));
-  const live = values.feed ? JSON.parse(readFileSync(values.feed, 'utf8')).items : await readFeed();
+  const earlier = earlierFrom(values.memory, today);
+  const { live } = await newsOrNone(() => (values.feed ? JSON.parse(readFileSync(values.feed, 'utf8')).items : readFeed()));
   const world = await loadWorld({ live, now: new Date(), cacheDir: path.join(workDir, 'looks') });
-  const ledger = readLedger(values.ledger);
-  const perDay = Number(values['per-day'] ?? slotsPerDay());
-  const { week } = await readMix();
+  const { perDay, perWeek } = limits();
+  const { week } = await readMix({ total: perWeek });
+  const plan = (exclude) => makePlan({ from: today, today, days: 14, perDay, week, earlier, world, exclude });
+  const isDue = ({ date, kind }) => date <= last && (!values.kind || kind === values.kind);
+
+  if (values.look) {
+    // Only an answer: whether a browser and ffmpeg are worth installing.
+    const due = (await plan(new Set())).slots.filter((s) => s.piece && isDue(s));
+    for (const { date, kind, piece } of due) console.log(`due: ${kind} ${piece.reel.id} for ${date}`);
+    if (!due.length) console.log('Nothing is due.');
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `due=${due.length > 0}\n`);
+    if (values.must && !due.length) throw new Error('there is nothing to make');
+    return;
+  }
+  const outDir = path.resolve(values.out);
   const { made, dropped } = await makeDue({
-    plan: (exclude) => makePlan({ from: today, today, days: 14, perDay, week, ledger, world, exclude }),
-    isDue: ({ date, kind }) => date <= last && (!values.kind || kind === values.kind),
+    plan, isDue,
     make: (piece) => makePiece(piece, { outDir, workDir }),
     keep: async (piece, item) => {
       await writeFile(path.join(outDir, `${item.reelId}.json`), `${JSON.stringify(item, null, 2)}\n`);
-      ledger.push({ ...piece.entry, id: item.reelId, sha256: item.video.sha256 });
-      await writeLedger(ledger, values.ledger);
+      earlier.push({ ...piece.entry, id: item.reelId });
+      if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `made=${item.reelId}\n`);
     },
     most: Number(values.most),
     deadline: started + Number(values.minutes) * 60_000,
@@ -113,10 +127,12 @@ async function main() {
   if (values.must && made.length === 0) throw new Error('nothing was made');
 }
 
-/** Reels that may go out on a platform in one day, the posting side's own number (social/strategy-params.json). */
-export function slotsPerDay(file = new URL('../../../social/strategy-params.json', import.meta.url)) {
-  const most = JSON.parse(readFileSync(file, 'utf8')).reels?.maxPerPlatformPerDay ?? 1;
-  return Math.min(2, Math.max(1, most));
+/** The entries of earlier pieces: from the file due.mjs left, `none` for a look without any, or read here and now. */
+export function earlierFrom(source, today, read = readMemory) {
+  if (source === 'none') return [];
+  const { entries } = source ? JSON.parse(readFileSync(source, 'utf8')) : read({ today });
+  if (!Array.isArray(entries)) throw new Error(`${source} holds no earlier pieces`);
+  return entries;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await main();

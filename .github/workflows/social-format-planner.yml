@@ -2,7 +2,7 @@
 # No LLM. Posts nothing, approves nothing, merges nothing.
 #
 # WHAT IT DOES. Once a day scripts/social/formats/make.mjs chooses a story for tomorrow and the day
-# after, and once a week a carousel, from the site's archive; draws and checks them. Each piece then
+# after, when it is time for it, and once a week a carousel, from the site's archive; draws and checks them. Each piece then
 # becomes ONE draft PR on a tree/draft/ branch, where the judge and the owner's approval take over.
 # When the reel planner has finished, its reels become drafts the same way (job `reels`): only then
 # is a reel's video put into the store, which is public.
@@ -11,7 +11,8 @@
 # for each other, and what has a draft PR, open or closed, is not made again. Whether anything is due
 # is decided before a browser is installed.
 #
-# OFF unless the repo variable SOCIAL_FORMAT_PLANNER_ENABLED is exactly `true`, and nothing is opened
+# OFF for each kind whose lane the poster has off (SOCIAL_STORIES_ENABLED, SOCIAL_CAROUSEL_ENABLED,
+# SOCIAL_VIDEO_ENABLED), and as a whole unless the repo variable SOCIAL_FORMAT_PLANNER_ENABLED is exactly `true`, and nothing is opened
 # before the owner accepts the plan (docs/social/format-planner.md). `rehearse` by hand needs no
 # switch: it only uploads what it made. This repo is public, so anyone with a GitHub login can
 # download that artifact.
@@ -37,6 +38,12 @@ on:
 permissions:
   contents: read
 
+# Nothing is made for a lane that is off: it would be approved and then run out of time in the queue.
+env:
+  SOCIAL_STORIES_ENABLED: ${{ vars.SOCIAL_STORIES_ENABLED }}
+  SOCIAL_CAROUSEL_ENABLED: ${{ vars.SOCIAL_CAROUSEL_ENABLED }}
+  SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
+
 concurrency:
   group: social-format-planner-${{ github.event_name == 'workflow_run' && 'reels' || inputs.mode || 'make' }}
   cancel-in-progress: false
@@ -48,7 +55,9 @@ jobs:
     timeout-minutes: 25
     permissions:
       contents: read
-      pull-requests: read # the names of earlier drafts are the planner's memory
+      actions: read # what the reel planner made, whose stories rest here too
+      issues: read # who closed an earlier draft
+      pull-requests: read # the earlier drafts are the planner's memory
     outputs:
       ids: ${{ steps.make.outputs.ids }}
     env:
@@ -68,6 +77,15 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/social/formats/make.mjs --due $REHEARSE | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # watchdog.yml reads the NAME of this artifact, so a run that did nothing at all never looks alive.
+      - name: Say what this run may make
+        if: inputs.mode != 'rehearse' && steps.due.outputs.state
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.due.outputs.state }}
+          path: scripts/social/formats/week.mjs
+          retention-days: 21
 
       - name: Install Playwright chromium
         if: steps.due.outputs.due == 'true'
@@ -89,10 +107,10 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  # Which of the reel planner's new reels may become drafts. A rehearsal of that planner never counts:
-  # its own runs are the scheduled ones and those named "(make)".
+  # Which of the reel planner's new reels may become drafts. Only of a real run, "(make)", that ended well:
+  # what a failed one made is not remembered there and is made again.
   reels:
-    if: vars.SOCIAL_FORMAT_PLANNER_ENABLED == 'true' && github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'schedule' || endsWith(github.event.workflow_run.display_title, '(make)'))
+    if: vars.SOCIAL_FORMAT_PLANNER_ENABLED == 'true' && github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.conclusion == 'success' && endsWith(github.event.workflow_run.display_title, '(make)')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

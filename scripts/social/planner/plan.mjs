@@ -1,47 +1,73 @@
 // The plan: which pieces on which days. News first, then pieces tied to a date, then the rest
-// (docs/social/reel-planner.md). Everything here is worked out from the material, the ledger and
-// the first day, so the same input always gives the same plan.
+// (docs/social/reel-planner.md). Everything here is worked out from the material, the memory of earlier
+// pieces and the first day, so the same input always gives the same plan.
 import { createHash } from 'node:crypto';
 import { recentUse } from '../links/recent-use.mjs';
-import { SIGNS, asksFor, feelingsFor } from './captions.mjs';
+import { SIGNS, aboutOf, asksFor, feelingsFor, signed } from './captions.mjs';
 import { FORMATS, MOODS_FOR, composePiece, openingOf } from './compose.mjs';
 import { chooseStories } from './formats/site-cut.mjs';
-import { REST_DAYS, entryOf, memory } from './ledger.mjs';
+import { addDays, weekOf, weekday } from './due.mjs';
+import { sameWays } from './lines.mjs';
+import { REST_DAYS, entryOf, familyOf, memory, reelIdOf } from './memory.mjs';
 import { STARTING_WEEK } from './mix.mjs';
+import { ERA_IDS } from './material.mjs';
 import { LOOP_COUNT } from './music.mjs';
+import { CLUE_SCRIPTS } from './written/clues.mjs';
 
 const DAY_MS = 86_400_000;
 const KEYS = [-5, -3, -1, 0, 2, 4, 6];
 /** Candidates tried for one slot before it is left empty. */
 const MAX_TRIES = 12;
 
-export const addDays = (date, n) => new Date(Date.parse(date) + n * DAY_MS).toISOString().slice(0, 10);
-const weekday = (date) => new Date(Date.parse(date)).getUTCDay();
-export const weekOf = (date) => addDays(date, -((weekday(date) + 6) % 7));
+export { addDays, weekOf };
+/** Reasons that say nothing about the candidate, only that its time has not come. */
+const NOT_YET = ['made not long ago', 'too few rested stories', 'its era was shown just now', 'the site cut next to it is told the same way', 'a clue to the same era was just made', 'its picture was shown just now'];
+
+/** An earlier piece of which only the name is left, with what the name and the archive say about it. */
+export function filledIn(entry, { material }) {
+  const same = (key) => familyOf(reelIdOf(`${key}-2000`)) === familyOf(entry.id);
+  const clue = entry.kind === 'clue' ? material.clues.find(({ id }) => same(id)) : null;
+  const own = entry.kind === 'on-this-day' ? material.vault.find(({ slug }) => same(`on-this-day-${slug}`)) : null;
+  const stories = entry.stories.length ? entry.stories : clue ? (CLUE_SCRIPTS[clue.id]?.stories ?? []) : own ? [own.id] : [];
+  const [, structure, rest] = /^site-([a-z]+)-(.+)-\d{4}-/.exec(entry.id) ?? [];
+  const eras = clue ? [clue.payoff.eraId] : ['era', 'versus'].includes(structure) ? ERA_IDS.filter((era) => `-${rest}-`.includes(`-${era}-`)) : [];
+  return { ...entry, stories, eras: entry.eras ?? eras, structure: entry.structure ?? structure, photos: entry.photos ?? stories.flatMap((id) => material.vault.find((s) => s.id === id)?.photos[0]?.url ?? []) };
+}
 const number = (...parts) => Number.parseInt(createHash('sha256').update(parts.join('|')).digest('hex').slice(0, 8), 16);
 /** Sorted by longest unused, ties settled by the piece's own name. */
 const byRest = (list, lastUse, salt) => [...list].sort((a, b) => lastUse(a) - lastUse(b) || number(salt, a) - number(salt, b));
 
-/** The ways to make a candidate, best first: structures, then moods, each the longest unused that may come back. */
+/** The ways to make a candidate, best first: structures, then the order of their beats, then moods, each the longest unused that may come back. */
 function choicesFor(candidate, past) {
   const { kind, key, date } = candidate;
   const salt = `${key}|${date}`;
   const structures = byRest(candidate.structures, (s) => past.lastUse((e) => e.kind === kind && e.structure === s), salt)
-    .filter((s) => (candidate.structures.length === 1 || past.structureRested(kind, s)) && past.openingRested(openingOf(candidate, s)));
+    .filter((s) => candidate.structures.length === 1 || past.structureRested(kind, s));
+  const used = (structure, order) => past.lastUse((e) => e.kind === kind && e.structure === structure && e.order === order);
+  const shapes = structures.flatMap((structure) => [...(candidate.orders ?? [undefined])]
+    .sort((a, b) => used(structure, a) - used(structure, b) || number(salt, 'order', a) - number(salt, 'order', b))
+    .filter((order) => past.openingRested(openingOf(candidate, structure, order))).map((order) => ({ structure, order })));
   const moods = byRest(MOODS_FOR[kind], (m) => past.lastUse((e) => e.mood === m), salt).filter(past.moodRested);
   const pick = (part, count) => {
     const start = number(salt, part) % count;
     const order = Array.from({ length: count }, (_, i) => (start + i) % count);
     return order.find((i) => past.wordsRested(kind, part, i)) ?? start;
   };
+  // Every second caption names the site, and neighbours say "fan-made" and the address in other words.
+  const lately = past.around(4).filter((e) => Number.isInteger(e.sign)).map((e) => signed(e.sign));
+  const before = past.around(1).find((e) => Number.isInteger(e.sign));
   const signs = byRest([...Array(SIGNS).keys()], (s) => past.lastUse((e) => e.sign === s), salt);
-  const sign = signs.find(past.signRested) ?? signs[0];
+  const sign = signs.find((s) => (!before || (s + before.sign) % 2 === 1) && !lately.some(({ site, label }) => label === signed(s).label || (site && site === signed(s).site))) ?? signs[0];
   const tunes = KEYS.flatMap((k) => Array.from({ length: LOOP_COUNT }, (_, loop) => ({ key: k, loop })));
-  const questions = Array.from({ length: 60 }, (_, i) => (number(salt, 'question') + i) % 60);
-  const askedAs = questions.find((q) => past.questionRested(kind, q)) ?? questions[0];
-  return structures.flatMap((structure) => moods.slice(0, 2).flatMap((mood) => {
+  const questions = Array.from({ length: 60 }, (_, i) => (number(salt, 'question') + i) % 1000);
+  const spoken = past.around(3, (e) => e.kind === kind && Number.isInteger(e.question)).map((e) => e.question);
+  // What the caption says of a search weighs more: it is a whole sentence, and there are three or four of them.
+  const said = kind === 'site-cut' ? past.around(2, (e) => e.structure === candidate.structures[0] && Number.isInteger(e.question)).map((e) => aboutOf(e.structure, e.question)) : [];
+  const echo = (q) => spoken.reduce((sum, other) => sum + sameWays(q, other), 0) + 10 * said.filter((way) => way === aboutOf(candidate.structures[0], q)).length;
+  const askedAs = questions.reduce((best, q) => (echo(q) < echo(best) ? q : best));
+  return shapes.flatMap(({ structure, order }) => moods.slice(0, 2).flatMap((mood) => {
     const tune = [...tunes].sort((a, b) => number(salt, mood, a.key, a.loop) - number(salt, mood, b.key, b.loop)).find((t) => past.tuneRested(mood, t.key, t.loop));
-    return tune ? [{ structure, mood, ...tune, seed: 1 + (number(salt, 'seed') % 99_991), question: askedAs, feeling: pick('feeling', feelingsFor(kind).length), ask: pick('ask', asksFor(candidate).length), sign }] : [];
+    return tune ? [{ structure, order, mood, ...tune, seed: 1 + (number(salt, 'seed') % 99_991), question: askedAs, feeling: pick('feeling', feelingsFor(kind).length), ask: pick('ask', asksFor(candidate).length), sign }] : [];
   }));
 }
 
@@ -54,6 +80,8 @@ export async function pieceFor(candidate, entries, world) {
   if (!past.keyRested(candidate)) return { why: 'made not long ago' };
   let ready = candidate;
   if (candidate.kind === 'site-cut') {
+    if (!past.structureRested('site-cut', candidate.structures[0])) return { why: 'the site cut next to it is told the same way' };
+    if (!past.erasRested(candidate.eras)) return { why: 'its era was shown just now' };
     const stories = chooseStories(candidate, (s) => past.storyRested(s));
     if (stories.length < candidate.needs) return { why: 'too few rested stories' };
     ready = { ...candidate, stories };
@@ -63,6 +91,8 @@ export async function pieceFor(candidate, entries, world) {
     if (used) return { why: `already a post: ${used.slice(0, 60)}` };
   } else if (candidate.kind === 'clue' && !past.clueRested(candidate.clue.payoff.eraId)) {
     return { why: 'a clue to the same era was just made' };
+  } else if (candidate.kind === 'clue' && !candidate.stories.every((s) => past.storyRested(s, REST_DAYS.clueStory))) {
+    return { why: 'its picture was shown just now' };
   }
   const looksAt = {};
   // The site's web is filmed as it is; every other picture is looked at first.
@@ -89,14 +119,14 @@ export async function pieceFor(candidate, entries, world) {
   for (const choice of choicesFor(ready, past)) {
     try {
       const piece = await composePiece(ready, choice, { looksAt, archive: world.archive });
-      const opening = openingOf(ready, choice.structure);
+      const opening = openingOf(ready, choice.structure, choice.order);
       const entry = entryOf({ candidate: ready, choice, opening, ...piece });
       // The posting side knows a piece by its id and, on a platform, by its caption: neither may come back, ever.
       const twin = entries.find((e) => e.id === entry.id || (e.caption && e.caption === entry.caption));
       if (twin) throw new Error(`same ${twin.id === entry.id ? 'id' : 'caption'} as ${twin.id}`);
       return { piece: { candidate: ready, choice, opening, ...piece, entry } };
     } catch (err) {
-      why.push(`${choice.structure}/${choice.mood}: ${err.message}`);
+      why.push(`${choice.structure}/${choice.order}/${choice.mood}: ${err.message}`);
     }
   }
   return { why: why.join(' | ') || 'every way to tell it was used just now' };
@@ -106,58 +136,73 @@ export async function pieceFor(candidate, entries, world) {
 export function rankedFor(kind, date, entries, { material }) {
   const past = memory(entries, date);
   const all = FORMATS[kind].candidates(material, date);
+  const shown = (c) => (kind === 'site-cut' ? Math.max(-1, ...(c.eras ?? []).map((era) => past.lastUse((e) => e.eras?.includes(era)))) : 0);
   return all.sort((a, b) =>
     b.score - a.score ||
     past.lastUse((e) => e.kind === kind && e.structure === a.structures[0]) * (kind === 'site-cut' ? 1 : 0) - past.lastUse((e) => e.kind === kind && e.structure === b.structures[0]) * (kind === 'site-cut' ? 1 : 0) ||
+    (kind === 'clue') * (past.lastUse((e) => e.eras?.includes(a.clue?.payoff.eraId)) - past.lastUse((e) => e.eras?.includes(b.clue?.payoff.eraId))) ||
+    // Of the eras, the one that was away the longest; of a pair, the one seen last decides.
+    shown(a) - shown(b) ||
     number(date, a.key) - number(date, b.key));
 }
 
+/** Days to the nearest piece, then to the second nearest: the rest of a week goes where it is quietest. */
+function quietAround(date, taken) {
+  const [near = 4, next = 4] = taken.map((other) => Math.min(4, Math.abs(Date.parse(other) - Date.parse(date)) / DAY_MS)).sort((a, b) => a - b);
+  return near * 10 + next;
+}
+
 /**
- * `{ slots, skipped }` for `days` days from `from`. A slot is `{ date, time, kind, piece }`, or `waiting` for
- * a round-up of a week that has not happened. `week` is the most of each format in a week (mix.mjs).
- * `exclude` is a set of keys that were tried and failed.
+ * `{ slots, skipped }` for `days` days from `from`. A slot is `{ date, kind, piece }`, or `waiting` for a round-up
+ * of a week that has not happened, or whose news could not be read today. `week` is the most of each format in a
+ * week and of all together (mix.mjs). `earlier` are the entries of memory.mjs. `exclude` is a set of keys that were
+ * tried and failed.
  */
-export async function makePlan({ from, days = 14, today = from, perDay = 1, week: places = STARTING_WEEK, ledger, world, exclude = new Set() }) {
+export async function makePlan({ from, days = 14, today = from, perDay = 1, week: places = STARTING_WEEK, earlier = [], world, exclude = new Set() }) {
   const dates = Array.from({ length: days }, (_, i) => addDays(from, i));
   const slots = [];
   const skipped = [];
-  const entries = () => [...ledger, ...slots.flatMap(({ piece }) => (piece ? [piece.entry] : []))].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
-  const counted = (week, kind) => ledger.filter((e) => weekOf(e.date) === week && e.date < from && (!kind || e.kind === kind)).length + slots.filter((s) => weekOf(s.date) === week && (!kind || s.kind === kind)).length;
-  const onDay = (date) => slots.filter((s) => s.date === date).length + ledger.filter((e) => e.date === date).length;
-  const room = (date, kind) => onDay(date) < perDay && counted(weekOf(date), kind) < places[kind] + (kind === 'site-cut' ? places.spare : 0) && counted(weekOf(date)) < places.total
-    && !slots.some((s) => s.date === date && s.kind === kind) && !ledger.some((e) => e.date === date && e.kind === kind);
+  const past = earlier.map((entry) => filledIn(entry, world));
+  const counting = past.filter((e) => e.counts !== false);
+  const entries = () => [...past, ...slots.flatMap(({ piece }) => (piece ? [piece.entry] : []))].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  const all = () => [...counting, ...slots];
+  const inWeek = (date, kind) => all().filter((e) => weekOf(e.date) === weekOf(date) && (!kind || e.kind === kind)).length;
+  const onDay = (date) => all().filter((e) => e.date === date).length;
+  const room = (date, kind) => onDay(date) < perDay && inWeek(date) < places.total && inWeek(date, kind) < places[kind] + (kind === 'site-cut' ? places.spare : 0) && !all().some((e) => e.date === date && e.kind === kind);
   const fill = async (kind, date) => {
     let tries = 0;
     for (const candidate of rankedFor(kind, date, entries(), world)) {
       if (exclude.has(candidate.key) || tries >= MAX_TRIES) continue;
       const { piece, why } = await pieceFor(candidate, entries(), world);
       if (piece) { slots.push({ date, kind, piece }); return true; }
-      if (!['made not long ago', 'too few rested stories'].includes(why)) tries += 1;
+      if (!NOT_YET.includes(why)) tries += 1;
       skipped.push({ date, key: candidate.key, why });
     }
     return false;
   };
 
-  for (const date of dates.filter((d) => weekday(d) === 0)) {
-    if (!room(date, 'week')) continue;
-    if (date > today) slots.push({ date, kind: 'week', waiting: true });
+  // The news of a week: on its Sunday, or on the Monday after when Sunday brought none.
+  const told = (sunday) => counting.some((e) => e.kind === 'week' && [sunday, addDays(sunday, 1)].includes(e.date));
+  for (const date of dates) {
+    const sunday = weekday(date) === 0 ? date : weekday(date) === 1 && date === today ? addDays(date, -1) : null;
+    if (!sunday || !places.week || told(sunday) || onDay(date) >= perDay || inWeek(date) >= places.total) continue;
+    if (date > today || world.news === false) slots.push({ date, kind: 'week', waiting: true });
     else await fill('week', date);
   }
   for (const date of dates) if (room(date, 'on-this-day')) await fill('on-this-day', date);
-  // The rest goes to the emptiest days first, so a week is even and no day is silent while another has two.
+  // Clues and site cuts take the quietest days, so a week is even.
   for (const week of [...new Set(dates.map(weekOf))]) {
     const own = dates.filter((d) => weekOf(d) === week);
-    const share = own.length / 7;
-    const quiet = () => own.filter((d) => onDay(d) < perDay).sort((a, b) => onDay(a) - onDay(b) || number(week, a) - number(week, b));
-    for (let i = 0; i < Math.round(places.clue * share); i += 1) {
-      const day = quiet().find((d) => room(d, 'clue') && weekday(d) !== 0);
-      if (day) await fill('clue', day);
+    for (const kind of ['clue', 'site-cut']) {
+      const tried = new Set();
+      for (;;) {
+        const taken = all().map((e) => e.date);
+        const [day] = own.filter((d) => !tried.has(d) && room(d, kind) && weekday(d) !== 0).sort((a, b) => quietAround(b, taken) - quietAround(a, taken) || number(week, a) - number(week, b));
+        if (!day) break;
+        tried.add(day);
+        await fill(kind, day);
+      }
     }
-    const most = Math.round(places.total * share);
-    const open = () => most - slots.filter((s) => weekOf(s.date) === week).length;
-    // The quietest days, filled in date order, so each piece has to differ from what came before and not from both sides.
-    const chosen = quiet().filter((d) => room(d, 'site-cut')).slice(0, Math.max(0, open())).sort();
-    for (const date of [...chosen, ...quiet().filter((d) => !chosen.includes(d))]) if (room(date, 'site-cut') && open() > 0) await fill('site-cut', date);
   }
   return { slots: slots.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : order(a) - order(b))), skipped };
 }

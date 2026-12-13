@@ -14,6 +14,8 @@ export function story(id: string, title: string, date: string, extra: Record<str
   };
 }
 
+const WEB_DOTS = ['The Lover house', 'The folklore cabin', 'Cryptic snake videos', 'Lucky number 13', 'Last Kiss 1:58 timestamp'];
+
 export function makeWorld({ live = [] as unknown[] } = {}) {
   const WORDS = ['Alpha', 'Bravo', 'Carol', 'Delta', 'Echo', 'Fable', 'Grove', 'Harbor'];
   const vault = ERA_IDS.flatMap((era: string, e: number) =>
@@ -26,7 +28,8 @@ export function makeWorld({ live = [] as unknown[] } = {}) {
   const archive = {
     stories: new Map([...vault, story('vault-1989-1989-wins-album-of-the-year-making-her-the-first-woman-to-wi', '1989 wins Album of the Year', '2016-02-15')].map((s) => [s.id, { id: s.id, eraId: s.eraId, title: s.title, summary: s.lead, body: s.body, date: iso(s.date), confidence: 'official', sources }])),
     clues: new Map(clues.map((clue: { id: string }) => [clue.id, clue])),
-    trails: new Map(), dots: new Map(),
+    dots: new Map(WEB_DOTS.map((label) => [label, { id: label, label, detail: '', confirmed: true, sources }])),
+    trails: new Map(['The Snake', 'The Number 13'].map((trail) => [trail, []])),
   };
   return { material: { vault, live, clues, songs: new Set() }, archive, posts: [], lookFor: async () => ({ width: 1200, height: 900, ratio: 1.333, focus: [0.5, 0.3], close: true }) };
 }

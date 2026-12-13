@@ -20,7 +20,8 @@ import { PLANNER, mayOpen } from '../lib/made-by.mjs';
 import { REEL_ID_RE, reelDeadline } from '../lib/reel-item.mjs';
 import { loadStrategyParams } from '../lib/strategy-params.mjs';
 import { add } from '../store-reel.mjs';
-import { branchOf, draftBranches, historyOf, readItems } from './history.mjs';
+import { draftBranches, readItems } from '../lib/piece-memory.mjs';
+import { branchOf, historyOf } from './history.mjs';
 import { roomFor } from './week.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -37,9 +38,9 @@ function readPiece(dir, id) {
 }
 
 /** The reels of a folder that may become drafts now, in their order; each refusal is named. */
-export function reelsToOpen({ dir, history, params, now, log = console.log }) {
+export function reelsToOpen({ dir, history, params, now, env = process.env, log = console.log }) {
   const ids = [];
-  if (!mayOpen('reel', params)) return log("no reel: the owner's plan or media.allowedKinds does not allow it yet"), ids;
+  if (!mayOpen('reel', params, env)) return log("no reel: its switch, media.allowedKinds or the owner's plan does not allow it yet"), ids;
   const names = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
   for (const { item } of names.map((id) => readPiece(dir, id)).sort((a, b) => Date.parse(a.item.scheduledAt) - Date.parse(b.item.scheduledAt))) {
     const date = item.scheduledAt.slice(0, 10);
@@ -56,10 +57,10 @@ export function reelsToOpen({ dir, history, params, now, log = console.log }) {
 }
 
 /** Puts one piece into `root`. Returns `{ branch, paths, title, body }` for the PR. Throws, with nothing uploaded, when a check fails. */
-export async function putPiece({ dir, id, root, params, items, openers = [], now, archive, store = add }) {
+export async function putPiece({ dir, id, root, params, items, openers = [], now, archive, env = process.env, store = add }) {
   const { item, from } = readPiece(dir, id);
   const kind = item.mediaKind;
-  if (!mayOpen(kind, params)) throw new Error(`a ${kind} may not become a draft yet`);
+  if (!mayOpen(kind, params, env)) throw new Error(`a ${kind} may not become a draft yet`);
   const queueFile = path.join('social', 'queue', `${id}.json`);
   if (kind === 'reel') {
     const sha = createHash('sha256').update(readFileSync(path.join(from, `${id}.mp4`))).digest('hex');

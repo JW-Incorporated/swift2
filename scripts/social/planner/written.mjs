@@ -79,6 +79,7 @@ export function scriptFindings(script, source) {
     ...lines.filter(({ counted }) => !counted).map((line) => writtenFault(line, record)),
     lines.length < 3 || lines.length > MOST_LINES ? `it has ${lines.length} lines` : null,
     lines[0].counted ? 'it opens on a count and not on a hook' : null,
+    script.day && script.day !== [source.date.month, source.date.day].map((n) => String(n).padStart(2, '0')).join('-') ? `its day is ${script.day} and the record's is not` : null,
     askFault(script.ask, record),
     toldFault(script.told, record),
     script.seal === sealOf(script, source) ? null : 'the source is not what it was when this was written',

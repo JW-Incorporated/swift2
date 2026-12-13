@@ -16,15 +16,13 @@ import { isMain } from '../../lib/is-main.mjs';
 import { buildCarousel } from '../carousel/build.mjs';
 import { checkCarouselDraft, checkStoryDraft, isWarningFinding, recentPostedOpeners } from '../check-drafts.mjs';
 import { PLANNER, mayOpen } from '../lib/made-by.mjs';
-import { endOf } from '../lib/story-item.mjs';
-import { lateStory } from '../lib/story-lead.mjs';
 import { loadStrategyParams } from '../lib/strategy-params.mjs';
-import { readLedger } from '../planner/ledger.mjs';
+import { readMemory } from '../planner/memory.mjs';
 import { addDays } from '../planner/plan.mjs';
 import { buildStory } from '../story/build.mjs';
 import { carouselBriefs, loadPool, storyBriefs } from './choose.mjs';
-import { draftBranches, fromItem, historyOf, readItems } from './history.mjs';
-import { CAROUSEL_WEEKDAY, DAYS_AHEAD, roomFor } from './week.mjs';
+import { fromItem, readHistory } from './history.mjs';
+import { CAROUSEL_WEEKDAYS, DAYS_AHEAD, opensInTime, roomFor, weekday } from './week.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 /** Ways tried for one place before it stays empty. */
@@ -59,30 +57,46 @@ const withCaptions = (briefs) => briefs.flatMap(({ captions, ...brief }, i) => c
  * The places to fill, `{ kind, place, briefs() }`. The briefs of a place are asked for when its turn comes, so the
  * second day knows what the first one took. Nothing is drawn here, so this also answers whether a browser is needed.
  */
-export function placesDue({ today, now, rehearse = false, params, history, pool, log = console.log }) {
+export function placesDue({ today, now, rehearse = false, params, history, pool, env = process.env, log = console.log }) {
   const ctx = { ...pool, history, params };
-  const opens = (kind) => rehearse || mayOpen(kind, params) || (log(`no ${kind}: the owner's plan or media.allowedKinds does not allow it yet`), false);
-  const inTime = (day, kind) => !lateStory({ mediaKind: 'story', expiresAt: endOf(day, kind) }, now);
-  const stories = !opens('story') ? [] : DAYS_AHEAD.map((n) => addDays(today, n)).map((day) => ({ kind: 'story', place: day, briefs: () => storyBriefs(day, ctx).filter((b) => inTime(day, b.kind)) }));
-  const thursday = Array.from({ length: 7 }, (_, i) => addDays(today, i + 1)).find((d) => new Date(d).getUTCDay() === CAROUSEL_WEEKDAY);
-  const due = rehearse || (DAYS_AHEAD.some((n) => addDays(today, n) === thursday) && roomFor('carousel', thursday, history, params) > 0);
-  const carousel = { kind: 'carousel', place: thursday, briefs: () => {
-    const { briefs, skipped } = carouselBriefs(thursday, ctx);
-    for (const { theme, why } of skipped) log(`left out the theme ${theme}: ${why}`);
-    return withCaptions(briefs);
-  } };
-  return [...stories, ...(due && opens('carousel') ? [carousel] : [])];
+  const opens = (kind) => rehearse || mayOpen(kind, params, env) || (log(`no ${kind}: its switch, media.allowedKinds or the owner's plan does not allow it yet`), false);
+  const inTime = (briefs) => briefs.filter(({ until }) => rehearse || opensInTime(until, now));
+  const ahead = (n) => Array.from({ length: n }, (_, i) => addDays(today, i + 1));
+  // A rehearsal is to look at: the next two days that have a story, however far off.
+  const storyDays = rehearse ? ahead(7).filter((day) => storyBriefs(day, ctx).length).slice(0, 2) : ahead(DAYS_AHEAD);
+  const stories = !opens('story') ? [] : storyDays.map((day) => ({ kind: 'story', place: day, briefs: () => inTime(storyBriefs(day, ctx)) }));
+  const days = ahead(rehearse ? 7 : DAYS_AHEAD).filter((d) => CAROUSEL_WEEKDAYS.includes(weekday(d)));
+  // A day whose carousel was refused gets no second one; the next day of the list may.
+  const free = (day) => roomFor('carousel', day, history, params) > 0 && !history.pieces.some((p) => p.kind === 'carousel' && p.date === day);
+  const carousels = !days.length || !opens('carousel') ? [] : (rehearse ? days.slice(0, 1) : days).map((day) => ({ kind: 'carousel', place: day, briefs: () => {
+    if (!rehearse && !free(day)) return [];
+    const { briefs, skipped } = carouselBriefs(day, ctx);
+    const open = inTime(briefs);
+    if (open.length) for (const { theme, why } of skipped) log(`left out the theme ${theme}: ${why}`);
+    return withCaptions(open);
+  } }));
+  return [...stories, ...carousels];
 }
 
-/** Makes what is due and copies each piece to `out/<id>/`. Returns `{ made, dropped }`. */
+/**
+ * What a run leaves for the watchdog, as the name of an artifact: which kinds may be opened, and how many themes could
+ * be a carousel today. Only a run that reached this point leaves it, so a skipped one never looks alive.
+ */
+export const STATE_PREFIX = 'formats-state.';
+export const stateName = ({ today, params, history, pool, env = process.env }) =>
+  `${STATE_PREFIX}${['story', 'carousel'].map((kind) => `${kind}-${mayOpen(kind, params, env) ? 'on' : 'off'}`).join('.')}.themes-${carouselBriefs(today, { ...pool, history, params }).briefs.length}`;
+
+/** Makes what is due and copies each piece to `out/<id>/`. Returns `{ made, dropped, empty }`; `empty` = places where every try failed. */
 export async function makeDue({ root, out, items, openers = [], render, ...plan }) {
   const { rehearse = false, params, history, pool, now, log = console.log } = plan;
   const rules = rehearse ? { ...params, media: { ...params.media, allowedKinds: [...params.media.allowedKinds, 'carousel', 'story'] } } : params;
   const made = [];
   const dropped = [];
+  const empty = [];
   for (const { kind, place, briefs } of placesDue(plan)) {
+    const before = made.length;
     const ways = briefs().slice(0, MAX_TRIES);
-    if (!ways.length) log(`no ${kind} for ${place}: there is one, the week is full or kept for a better day, it is too late, or nothing fits`);
+    if (!ways.length) log(`no ${kind} for ${place}: there is one, the week is full, it is too early or too late, or nothing is good enough`);
     for (const brief of ways) {
       const name = brief.pieceId ?? brief.story ?? brief.eras.join(' or ');
       try {
@@ -102,29 +116,33 @@ export async function makeDue({ root, out, items, openers = [], render, ...plan 
         log(`dropped ${name} for ${place}: ${err.message}`);
       }
     }
+    if (ways.length && made.length === before) empty.push(`${kind} for ${place}`);
   }
-  return { made, dropped };
+  return { made, dropped, empty };
 }
 
 async function main() {
   const { values } = parseArgs({ options: { out: { type: 'string' }, due: { type: 'boolean', default: false }, rehearse: { type: 'boolean', default: false }, today: { type: 'string' } } });
   const now = values.today ? Date.parse(`${values.today}T09:00:00Z`) : Date.now();
   if (Number.isNaN(now)) throw new Error(`--today wants a day like 2026-12-14, not "${values.today}"`);
-  const items = readItems(ROOT);
-  const history = historyOf({ items, branches: draftBranches(), reels: readLedger() });
-  const plan = { today: new Date(now).toISOString().slice(0, 10), now, rehearse: values.rehearse, params: loadStrategyParams(ROOT), history, pool: await loadPool() };
+  const today = new Date(now).toISOString().slice(0, 10);
+  const { items, history } = readHistory({ root: ROOT, today, reels: readMemory({ root: ROOT, today }).entries });
+  const plan = { today, now, rehearse: values.rehearse, params: loadStrategyParams(ROOT), history, pool: await loadPool() };
   const tell = (name, value) => process.env.GITHUB_OUTPUT && appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);
   if (values.due) {
     const due = placesDue(plan).filter(({ briefs }) => briefs().length);
     console.log(due.length ? `due: ${due.map(({ kind, place }) => `${kind} for ${place}`).join(', ')}` : 'nothing is due');
     tell('due', due.length > 0);
+    tell('state', stateName(plan));
     return 0;
   }
   if (!values.out) throw new Error('--out <dir> is required');
-  const { made, dropped } = await makeDue({ root: ROOT, out: path.resolve(values.out), items, openers: await recentPostedOpeners(), ...plan });
+  const { made, dropped, empty } = await makeDue({ root: ROOT, out: path.resolve(values.out), items, openers: await recentPostedOpeners(), ...plan });
   tell('ids', JSON.stringify(made.map((i) => i.pieceId)));
   console.log(`${made.length} made, ${dropped.length} dropped`);
-  return made.length === 0 && (values.rehearse || dropped.length > 0) ? 1 : 0;
+  // The finished pieces go on. The run is red all the same, or nobody would hear that a place stays empty every day.
+  if (empty.length) console.error(`stayed empty although there was something to tell: ${empty.join(', ')}`);
+  return empty.length || (values.rehearse && !made.length) ? 1 : 0;
 }
 
 if (isMain(import.meta.url, process.argv[1])) runMain(main, { name: 'format-planner' });

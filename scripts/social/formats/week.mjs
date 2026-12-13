@@ -1,15 +1,36 @@
 // The week of everything that chooses itself (docs/social/format-planner.md). One table, at most so many
 // from Monday to Sunday, UTC. Photos are not in it: Tree drafts those himself.
+import { STALE_DRAFT_HOURS } from '../lib/draft-prs.mjs';
+import { APPROVAL_LEAD_HOURS, JUDGE_HOURS } from '../lib/story-lead.mjs';
 import { weekOf } from '../planner/plan.mjs';
 
-export const WEEK = Object.freeze({ reel: 4, carousel: 1, story: 5 });
-/** Thursday: between two weekends, and a day with no round-up. */
-export const CAROUSEL_WEEKDAY = 4;
-/** A PR is opened so many days before its piece goes out. An older draft is closed by the daily clean-up. */
-export const DAYS_AHEAD = [1, 2];
+/** `pick` is the share of "This or that" among the stories. */
+export const WEEK = Object.freeze({ reel: 4, carousel: 1, story: 5, pick: 2 });
+/** Wednesday and Sunday. Every other day without an anniversary stays empty: a question a day is wallpaper. */
+export const PICK_WEEKDAYS = Object.freeze([3, 0]);
+/** Thursday, and Friday when Thursday's could not be made. */
+export const CAROUSEL_WEEKDAYS = Object.freeze([4, 5]);
+/** Days ahead that a run looks at; `opensInTime` decides. */
+export const DAYS_AHEAD = 2;
 
-/** `params` is social/strategy-params.json, which the sender obeys; the lower number counts. */
+const HOUR_MS = 3_600_000;
+export const weekday = (date) => new Date(date).getUTCDay();
+
+/**
+ * May a draft be opened now, when its approval is worth something until `until`? Not so early that the clean-up
+ * closes it before that (retire-stale-drafts.mjs: after more than STALE_DRAFT_HOURS whole hours), and not so late
+ * that the judge and the owner's day no longer fit in.
+ */
+export function opensInTime(until, now) {
+  const hours = (Date.parse(until) - now) / HOUR_MS;
+  return hours <= STALE_DRAFT_HOURS + 1 && hours >= APPROVAL_LEAD_HOURS + JUDGE_HOURS;
+}
+
+const inWeek = (history, date, test) => history.pieces.filter((p) => p.counts && weekOf(p.date) === weekOf(date) && test(p)).length;
+
+/** Places left. `params` is social/strategy-params.json, which the sender obeys; the lower number counts. */
 export function roomFor(kind, date, history, params) {
   const most = Math.min(WEEK[kind], params?.[{ carousel: 'carousels', story: 'stories' }[kind]]?.maxPerPlatformPerWeek ?? Infinity);
-  return most - history.pieces.filter((p) => p.kind === kind && p.counts && weekOf(p.date) === weekOf(date)).length;
+  return most - inWeek(history, date, (p) => p.kind === kind);
 }
+export const roomForPick = (date, history) => WEEK.pick - inWeek(history, date, (p) => Boolean(p.pair));

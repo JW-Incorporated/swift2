@@ -115,6 +115,7 @@ const EXACT_TITLES = new Map([
   ['Watchdog: we posted about a withdrawn or corrected story', 'withdrawn-story-posted'],
   ['Watchdog: the check for withdrawn stories itself fails', 'withdrawn-story-posted'],
   ['Watchdog: the format planner needs a look', 'format-planner'],
+  ['Watchdog: the reel planner needs a look', 'reel-planner'],
 ]);
 
 // The two dynamic rows (`${WF}`/`${LANE}` interpolated by watchdog.yml).

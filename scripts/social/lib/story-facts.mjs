@@ -1,9 +1,10 @@
 // May these words be on a story (docs/social/stories.md)? Every word is fixed or copied:
 //   day    a story of the archive that happened on this very day of an earlier year
-//   pick   a fixed question and the names of two eras
+//   pick   a fixed question, plain or naming a song or thing of both (lib/story-picks.mjs), and the names of two eras
 // Runs when the still is built, in the draft gates, and right before it is sent.
 import { altOf, ERA_NAMES, factSlideIssues } from './carousel-facts.mjs';
 import { dayOf, sentences } from './story-item.mjs';
+import { questionsFor } from './story-picks.mjs';
 
 export const PICK_LINES = ['Which era are you in today?', 'Which one gets the next listen?', 'You can only keep one on repeat', 'Which era would you relive?', 'One has to win'];
 export const PICK_NOTE = 'Reply with your pick';
@@ -23,7 +24,8 @@ const RULES = {
   pick(slide) {
     const names = [slide.eraId, slide.otherEraId].map((id) => ERA_NAMES.get(id));
     const ok = names.every(Boolean) && names[0] !== names[1] && JSON.stringify(slide.options) === JSON.stringify(names);
-    return ok && PICK_LINES.includes(slide.title) && slide.note === PICK_NOTE ? [] : [`a question of PICK_LINES, the names of two different eras and the note "${PICK_NOTE}"`];
+    const known = PICK_LINES.includes(slide.title) || questionsFor([slide.eraId, slide.otherEraId]).includes(slide.title);
+    return ok && known && slide.note === PICK_NOTE ? [] : [`a question of PICK_LINES or questionsFor, the names of two different eras and the note "${PICK_NOTE}"`];
   },
 };
 

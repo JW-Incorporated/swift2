@@ -97,8 +97,8 @@ For each issue, match its title:
 node scripts/marjorie/lib/alert-router.mjs match "<exact title>"
 ```
 
-This prints one of the 15 handler keys below, or `unmatched` (exit 1) if the
-title isn't one of the 15 `Watchdog: ...` conditions (e.g. an issue that
+This prints one of the handler keys below, or `unmatched` (exit 1) if the
+title isn't one of those `Watchdog: ...` conditions (e.g. an issue that
 carries the `watchdog-alert` label for some other reason). **Take no action
 on an unmatched issue** — leave it alone, it is not yours.
 
@@ -194,6 +194,7 @@ workflow per sweep.
 | `facebook-crosspost-failing` (`Watchdog: Facebook Page cross-post keeps failing`) | The error in the alert body and the latest `ig-token-scopes.yml` run — did the Page token exchange fail, or did the Page reject the post | **Comment-only diagnosis** naming which half failed. Never dispatch `social-poster.yml` and never ask for a past post to be re-sent: the Instagram posts are live | `ig-token-scopes.yml` is red, or the error says the token is expired or lacks a permission — file the token refresh steps | watchdog self-closes on the next successful cross-post |
 | `withdrawn-story-posted` (`Watchdog: we posted about a withdrawn or corrected story`, and `Watchdog: the check for withdrawn stories itself fails`, where the step is to read the failed run it links) | The alert body: it lists every story with the links of each photo, reel and carousel that told it | **Comment-only**: say which pieces are open. Never delete or edit a `social/posted/` record, and never delete a post yourself. When somebody has taken a piece down or corrected it, open a PR that adds its file name to `social/withdrawn-handled.json` | a piece is still up: an Instagram post can only be deleted by hand in the app, so file that step with the links | watchdog self-closes when every piece is listed in `social/withdrawn-handled.json` |
 | `format-planner` (`Watchdog: the format planner needs a look`) | The alert body: the last run failed, nothing was made for days, or the themes run out; then the log of the last `social-format-planner` run | Last run failed: `gh workflow run social-format-planner.yml -f mode=make` once (it never makes a piece twice). Otherwise file a build-desk issue: new themes go into `scripts/social/formats/themes.mjs`. Never merge or approve a draft | Never | watchdog self-closes |
+| `reel-planner` (`Watchdog: the reel planner needs a look`) | The alert body: the last run failed, no reel was made for days, or the written clues or dates run out; then the log of the last `social-reel-planner` run, which names every candidate it dropped | Last run failed or nothing was made: `gh workflow run social-reel-planner.yml -f mode=make` once (a day that has its reel makes no second one). Scripts run out: file a build-desk issue to write new ones after `docs/social/reel-planner.md`, "Adding to it". Never merge or approve a draft | Never | watchdog self-closes |
 
 ### Build-ticket helper (every "real defect" escalation)
 

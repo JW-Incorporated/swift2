@@ -44,6 +44,7 @@ describe('matchAlertTitle', () => {
     ['Watchdog: news pipeline holding every new item', 'news-pipeline-holding'],
     ['Watchdog: Facebook Page cross-post keeps failing', 'facebook-crosspost-failing'],
     ['Watchdog: the format planner needs a look', 'format-planner'],
+    ['Watchdog: the reel planner needs a look', 'reel-planner'],
   ];
 
   it.each(cases)('matches %s -> %s', (title, key) => {

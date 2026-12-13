@@ -9,8 +9,15 @@ import { REEL_PLAN_ACCEPTED } from './reel-policy.mjs';
 export const PLANNER = 'planner';
 export const plannerMade = (item) => hasOwnLane(item) && item.madeBy === PLANNER;
 
-/** May a planner's piece of this kind become a draft? Until the owner accepts the plan nobody could approve it. */
-export const mayOpen = (kind, params) => REEL_PLAN_ACCEPTED && params.media.allowedKinds.includes(kind);
+/** The switch each lane of the poster waits for (reel-lane, carousel-lane, story-lane). */
+export const LANE_SWITCHES = Object.freeze({ reel: 'SOCIAL_VIDEO_ENABLED', carousel: 'SOCIAL_CAROUSEL_ENABLED', story: 'SOCIAL_STORIES_ENABLED' });
+
+/**
+ * May a planner's piece of this kind become a draft? Not before the owner accepts the plan, and not while the poster
+ * would leave it lying: he would approve a piece that then runs out of time in the queue.
+ */
+export const mayOpen = (kind, params, env = process.env) =>
+  REEL_PLAN_ACCEPTED && params.media.allowedKinds.includes(kind) && env[LANE_SWITCHES[kind]] === 'true';
 
 /** Null when the item does not carry the field, so the ordinary critique rule applies; else what is wrong with it. */
 export function madeByIssues(item) {

@@ -3,29 +3,46 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
+import { pathToFileURL } from 'node:url';
 import { ROOT } from '../../lib/generated-content.mjs';
+import { SEED_ROOT } from '../../lib/seed-moments.mjs';
 import { buildCarousel } from '../carousel/build.mjs';
 import { checkCarouselDraft } from '../check-drafts.mjs';
+import { ERA_NAMES } from '../lib/carousel-facts.mjs';
+import { carouselsEnabled } from '../lib/carousel-lane.mjs';
+import { staleReason } from '../lib/draft-prs.mjs';
+import { LANE_SWITCHES, mayOpen } from '../lib/made-by.mjs';
+import { reelsEnabled } from '../lib/reel-lane.mjs';
+import { storyFormat } from '../lib/story-lane.mjs';
+import { storyAlt, storyIssues } from '../lib/story-facts.mjs';
+import { ERA_THINGS, questionsFor } from '../lib/story-picks.mjs';
 import { reelItem } from '../lib/reel-test-item.ts';
 import { loadStrategyParams } from '../lib/strategy-params.mjs';
 import { isTreeDraftRef } from '../lib/tree-draft-ref.mjs';
 import { addDays, weekOf } from '../planner/plan.mjs';
-import { VARIANTS, captionOf } from './captions.mjs';
-import { carouselBriefs, dayStories, FACTS, loadPool, pairsFor, storiesOf, storyBriefs } from './choose.mjs';
-import { branchOf, draftBranches, historyOf } from './history.mjs';
-import { makeDue, placesDue } from './make.mjs';
+import { refused } from '../planner/world.mjs';
+import { happy } from '../planner/topics.mjs';
+import { MIN_THEMES, QUIET_DAYS, STATE_PREFIX as WATCHED_PREFIX } from '../../watchdog/check-format-planner.mjs';
+import { captionOf } from './captions.mjs';
+import { carouselBriefs, dayStories, FACTS, loadPool, namesOtherEra, pairsFor, storiesOf, storyBriefs } from './choose.mjs';
+import { branchOf } from './history.mjs';
+import { STATE_PREFIX, makeDue, placesDue, stateName } from './make.mjs';
 import { putPiece, reelsToOpen } from './place.mjs';
 import { THEMES } from './themes.mjs';
-import { WEEK } from './week.mjs';
+import { WEEK, opensInTime } from './week.mjs';
 
 const plan = vi.hoisted(() => ({ accepted: true }));
 vi.mock('../lib/reel-policy.mjs', async (original) => {
   const real = await original<object>();
   return { ...real, get REEL_PLAN_ACCEPTED() { return plan.accepted; } };
 });
-beforeEach(() => { plan.accepted = true; });
+beforeEach(() => {
+  plan.accepted = true;
+  for (const name of Object.values(LANE_SWITCHES)) vi.stubEnv(name, 'true');
+});
+afterEach(() => vi.unstubAllEnvs());
 
 type Piece = { kind: string; id: string; date: string; counts: boolean; stories: string[]; pair?: string[]; theme?: string };
 type Brief = { kind: string; story?: string; eras?: string[]; pieceId: string; facts: { story: string }[]; captions: string[] };
@@ -42,32 +59,8 @@ const folder = () => mkdtempSync(join(tmpdir(), 'formats-'));
 const make = (over: object = {}) => {
   const [root, out] = [folder(), folder()];
   const history = { pieces: [] as Piece[] };
-  return makeDue({ root, out, today: '2026-12-15', now: Date.parse('2026-12-15T09:00:00Z'), params, items, pool, history, render, log: () => {}, ...over } as never).then((r) => ({ ...r, root, out, history }));
+  return makeDue({ root, out, today: '2027-01-06', now: Date.parse('2027-01-06T09:17:00Z'), params, items, pool, history, render, log: () => {}, ...over } as never).then((r) => ({ ...r, root, out, history }));
 };
-
-describe('the history', () => {
-  it('remembers refused drafts by the name of their branch, and does not count them for the week', () => {
-    const { pieces } = historyOf({ items, branches: [
-      { ref: 'tree/draft/story-2026-12-14-speak-now-vs-1989', state: 'CLOSED', date: MONDAY },
-      { ref: 'tree/draft/carousel-opening-nights-2026-12-17', state: 'OPEN', date: MONDAY },
-      { ref: 'tree/draft/2026-12-14', state: 'OPEN', date: MONDAY },
-    ] }) as { pieces: Piece[] };
-    expect(pieces).toEqual([
-      expect.objectContaining({ kind: 'story', date: MONDAY, pair: ['speak-now', '1989'], counts: false }),
-      expect.objectContaining({ kind: 'carousel', date: '2026-12-17', theme: 'opening-nights', counts: true }),
-    ]);
-  });
-  it('counts a piece with records on two platforms and a branch once', async () => {
-    const { made } = await make();
-    const item = made[0] as unknown as { pieceId: string };
-    const { pieces } = historyOf({ items: { queue: [{ data: item }], posted: [{ data: item }], failed: [] } as never, branches: [{ ref: branchOf(item), state: 'MERGED', date: MONDAY }] });
-    expect(pieces).toHaveLength(1);
-  });
-  it('stops when GitHub does not answer, or does not show everything', () => {
-    expect(() => draftBranches(() => { throw new Error('HTTP 502'); })).toThrow('502');
-    expect(() => draftBranches(() => JSON.stringify(Array(1000).fill({ headRefName: 'x', state: 'OPEN', createdAt: '2026-12-14T00:00:00Z' })))).toThrow('too many');
-  });
-});
 
 describe('stories', () => {
   const dated = Array.from({ length: 120 }, (_, i) => addDays(MONDAY, i)).find((d) => dayStories(d, ctx()).length > 0)!;
@@ -88,20 +81,50 @@ describe('stories', () => {
     expect(before(30, pair)).toContain([...pair].sort().join());
     expect(pairsFor(MONDAY, ctx([piece({ date: addDays(MONDAY, -1), pair })])).flat()).not.toContain(pair[0]);
   });
-  it('a season holds at most one a day and five a week, and no anniversary is lost to a question', () => {
+  it('half a year holds at most one a day, five a week and two questions a week, on two weekdays, and tells every anniversary', () => {
     const pieces: Piece[] = [];
-    for (let i = 0; i < 70; i += 1) {
+    const titles: string[] = [];
+    for (let i = 0; i < 182; i += 1) {
       const date = addDays(MONDAY, i);
-      const [brief] = storyBriefs(date, ctx(pieces)) as unknown as Brief[];
-      if (brief) pieces.push(piece({ id: `story-${date}`, date, stories: brief.story ? [brief.story] : [], ...(brief.eras ? { pair: brief.eras } : {}) }));
+      const [brief] = storyBriefs(date, ctx(pieces)) as unknown as (Brief & { title: string })[];
+      const good = dayStories(date, ctx(pieces)).length > 0;
+      if (good && pieces.filter((p) => weekOf(p.date) === weekOf(date)).length < WEEK.story) expect(brief.kind).toBe('day');
+      if (!good && ![0, 3].includes(new Date(date).getUTCDay())) expect(brief).toBeUndefined();
+      if (!brief) continue;
+      if (brief.eras) titles.push(brief.title);
+      pieces.push(piece({ id: `story-${date}`, date, stories: brief.story ? [brief.story] : [], ...(brief.eras ? { pair: brief.eras } : {}) }));
     }
-    const weeks = new Map<string, Piece[]>();
-    for (const p of pieces) weeks.set(weekOf(p.date), [...(weeks.get(weekOf(p.date)) ?? []), p]);
-    expect([...weeks.values()].map((w) => w.length)).toEqual(Array(10).fill(WEEK.story));
-    for (const [monday, week] of weeks) {
-      const good = Array.from({ length: 7 }, (_, i) => addDays(monday, i)).filter((d) => dayStories(d, ctx(pieces.filter((p) => p.date < d))).length);
-      expect(week.filter((p) => p.stories.length)).toHaveLength(Math.min(good.length, WEEK.story));
+    const perWeek = (list: Piece[]) => Math.max(...Object.values(Object.groupBy(list, (p) => weekOf(p.date))).map((w) => w!.length));
+    expect(perWeek(pieces)).toBeLessThanOrEqual(WEEK.story);
+    expect(perWeek(pieces.filter((p) => p.pair))).toBe(WEEK.pick);
+    expect(new Set(titles).size).toBe(titles.length);
+    // The alarm waits longer than the longest pause that the plan itself makes.
+    const gaps = pieces.slice(1).map((p, i) => (Date.parse(p.date) - Date.parse(pieces[i].date)) / 86_400_000);
+    expect(Math.max(...gaps)).toBeLessThan(QUIET_DAYS.story);
+  });
+  it('a question names something real of both eras, out of at least twenty for each pair', async () => {
+    expect(Object.keys(ERA_THINGS).sort()).toEqual([...ERA_NAMES.keys()].sort());
+    const tracks = new Map<string, string[]>();
+    for (const name of readdirSync(join(SEED_ROOT, 'tracks')).filter((n) => n.endsWith('.mjs') && !n.startsWith('_'))) {
+      const rows = ((await import(pathToFileURL(join(SEED_ROOT, 'tracks', name)).href)).default?.tracks ?? []) as { trackTitle: string }[];
+      const era = ({ 'the-life-of-a-showgirl': 'tloas', 'tortured-poets': 'ttpd' } as Record<string, string>)[name.slice(0, -4)] ?? name.slice(0, -4);
+      tracks.set(era, rows.map((r) => r.trackTitle.replace(/\s*[([].*$/, '')));
     }
+    const told = pool.archive.map((s: { title: string; lead: string }) => `${s.title} ${s.lead}`).join('\n');
+    for (const [era, { songs, things }] of Object.entries(ERA_THINGS)) {
+      for (const song of songs) expect(tracks.get(era), `${era}: ${song}`).toContain(song);
+      for (const [name, proof] of things) expect(told.includes(proof), `${era}: ${name}`).toBe(true);
+    }
+    for (const pair of pairsFor(MONDAY, ctx())) expect(new Set(questionsFor(pair)).size).toBeGreaterThanOrEqual(20);
+    expect(questionsFor(['red', '1989'])).toContain('The scarf or the seagulls?');
+    const slide = { kind: 'pick', eraId: 'red', otherEraId: '1989', title: 'The scarf or the snake bodysuit?', options: ['Red', '1989'], note: 'Reply with your pick' };
+    expect(storyIssues({ slides: [slide], altText: [storyAlt(slide)], sources: [] }, { archive: [] })).toEqual([expect.stringContaining('questionsFor')]);
+  });
+  it('lost, snubbed and sour anniversaries are in neither format', () => {
+    for (const title of ['She goes 0-for-6 at the Grammys', 'A night of zero wins', 'The snub that started it all', 'Red loses Album of the Year', 'Shut out at the AMAs']) {
+      expect(happy({ title, lead: '' }) && !refused({ id: 'x', title, summary: '', body: '', sources: [] }), title).toBe(false);
+    }
+    expect(pool.stories.filter((s: { title: string; lead: string }) => !happy(s))).toEqual([]);
   });
   it('a day that has or had a draft gets no second one', () => {
     expect(storyBriefs(dated, ctx([piece({ date: dated, counts: false })]))).toEqual([]);
@@ -109,6 +132,47 @@ describe('stories', () => {
 });
 
 describe('carousels', () => {
+  it('a caption names a story of its own carousel', () => {
+    const { briefs } = carouselBriefs('2026-12-17', ctx()) as unknown as { briefs: Brief[] };
+    const plain = (text: string) => text.replace(/["“”‘’']/g, '');
+    for (const { facts, captions } of briefs) {
+      const titles = facts.map((f) => plain(pool.archive.find((s: { id: string }) => s.id === f.story)!.title));
+      for (const body of captions) expect(titles.some((t) => plain(body).includes(t)), body).toBe(true);
+    }
+  });
+  it('a headline that names the album of another era is no picture of this one', () => {
+    for (const [title, eraId, other] of [["Red (Taylor's Version) opens at No. 1", 'evermore', true], ['Lover, the waltz she wrote alone', 'reputation', true], ["folklore's sister arrives", 'evermore', true], ['evermore meets folklore', 'evermore', false], ['Renegade: guesting on Big Red Machine', 'evermore', false], ['A Taylor Swift tax', 'tloas', false]] as const) expect(namesOtherEra({ title, eraId }), title).toBe(other);
+    for (const theme of THEMES.filter((t) => !('dressed' in t))) expect(storiesOf(theme, '2026-12-17', ctx()).filter(namesOtherEra), theme.id).toEqual([]);
+  });
+  it('"She loves a surprise" holds no dress', () => {
+    const theme = THEMES.find((t) => t.id === 'surprises')!;
+    expect(theme.categories).not.toContain('fashion');
+    expect(theme.not!.test('A magenta Jessica Jones gown for the surprise-song set')).toBe(true);
+  });
+  it('a theme the judge turned down comes back after two weeks, with its stories and other words; after the owner said no only after ten', () => {
+    const theme = THEMES.find((t) => t.id === 'opening-nights')!;
+    const stories = storiesOf(theme, '2026-12-17', ctx());
+    const brief = (days: number, judgedDown: boolean) => {
+      const date = addDays('2026-12-17', -days);
+      const old = { ...piece({ kind: 'carousel', theme: theme.id, date, counts: false, stories: stories.map((s) => s.id) }), body: captionOf(theme, stories, 5), judgedDown };
+      return (carouselBriefs('2026-12-17', ctx([old])).briefs as unknown as Brief[]).find((b) => b.pieceId.startsWith('carousel-opening-nights'));
+    };
+    expect(brief(13, true)).toBeUndefined();
+    expect(brief(69, false)).toBeUndefined();
+    const again = brief(14, true)!;
+    expect(again.facts.map((f) => f.story)).toEqual(stories.map((s) => s.id));
+    const before = captionOf(theme, stories, 5).split('\n\n').slice(0, 3);
+    for (const body of again.captions) for (const line of before) expect(body.split('\n\n')).not.toContain(line);
+  });
+  it('half a year of weeks never runs out of themes', () => {
+    const pieces: Piece[] = [];
+    for (let week = 0; week < 26; week += 1) {
+      const date = addDays('2026-12-17', week * 7);
+      const { briefs } = carouselBriefs(date, ctx(pieces)) as unknown as { briefs: Brief[] };
+      expect(briefs.length, date).toBeGreaterThanOrEqual(MIN_THEMES);
+      pieces.push(piece({ kind: 'carousel', id: briefs[0].pieceId, date, theme: briefs[0].pieceId.slice(9, -11), stories: briefs[0].facts.map((f) => f.story) }));
+    }
+  });
   it('at least ten themes are full today, each story once, told in order, and a poor theme is named', () => {
     const { briefs, skipped } = carouselBriefs('2026-12-17', ctx()) as unknown as { briefs: Brief[]; skipped: { theme: string; why: string }[] };
     expect(briefs.length).toBeGreaterThanOrEqual(10);
@@ -132,8 +196,8 @@ describe('carousels', () => {
     const { briefs } = carouselBriefs('2026-12-17', ctx()) as unknown as { briefs: Brief[] };
     for (const brief of briefs) {
       const theme = THEMES.find((t) => brief.pieceId.startsWith(`carousel-${t.id}-`))!;
-      for (let n = 0; n < (brief === briefs[0] ? VARIANTS : 60); n += 7) {
-        const { item, pictures } = await buildCarousel({ ...brief, body: captionOf(theme, n) } as never, { archive: pool.archive, render } as never);
+      for (let n = 0; n < 240; n += 1) {
+        const { item, pictures } = await buildCarousel({ ...brief, body: captionOf(theme, brief.facts.map((f) => pool.archive.find((s: { id: string }) => s.id === f.story)!), n) } as never, { archive: pool.archive, render } as never);
         for (const [i, media] of (item.media as string[]).entries()) {
           mkdirSync(join(root, 'apps/web/public', media, '..'), { recursive: true });
           writeFileSync(join(root, 'apps/web/public', media), pictures[i]);
@@ -146,20 +210,20 @@ describe('carousels', () => {
 });
 
 describe('a run', () => {
-  it('on a Tuesday makes two stories and the carousel, each with its files, signed as the planner\'s and without scores', async () => {
+  it('on a Wednesday makes the story and the carousel of the next day, each with its files, signed as the planner\'s and without scores', async () => {
     const { made, dropped, out } = await make();
     expect(dropped).toEqual([]);
-    expect(made.map((i: { pieceId: string }) => i.pieceId)).toEqual(['story-2026-12-16', 'story-2026-12-17', expect.stringMatching(/^carousel-.+-2026-12-17$/)]);
+    expect(made.map((i: { pieceId: string }) => i.pieceId)).toEqual(['story-2027-01-07', expect.stringMatching(/^carousel-.+-2027-01-07$/)]);
     for (const item of made as unknown as { pieceId: string; media: string[] }[]) {
       expect(item).toMatchObject({ madeBy: 'planner' });
-      for (const field of ['critique', 'approval', 'claims']) expect(item).not.toHaveProperty(field);
+      for (const field of ['critique', 'approval', 'claims', 'until']) expect(item).not.toHaveProperty(field);
       expect(readdirSync(join(out, item.pieceId)).sort()).toEqual(['item.json', ...item.media.map((m) => m.split('/').at(-1)!)].sort());
       expect(isTreeDraftRef(branchOf(item))).toBe(true);
     }
   });
   it('a second run right after it finds nothing to do', async () => {
     const { history } = await make();
-    const due = placesDue({ today: '2026-12-15', now: Date.parse('2026-12-15T09:30:00Z'), params, pool, history, log: () => {} } as never);
+    const due = placesDue({ today: '2027-01-06', now: Date.parse('2027-01-06T09:30:00Z'), params, pool, history, log: () => {} } as never);
     expect(due.filter((p: { briefs: () => unknown[] }) => p.briefs().length)).toEqual([]);
   });
   it('makes nothing while the owner has not accepted the plan, except in a rehearsal', async () => {
@@ -168,17 +232,58 @@ describe('a run', () => {
     expect((await make({ rehearse: true, params: real })).made).toHaveLength(3);
   });
   it('a story that comes too late for its judge and the owner is not made', async () => {
-    const { made } = await make({ now: Date.parse('2026-12-15T23:00:00Z') });
-    expect(made.map((i: { pieceId: string }) => i.pieceId)).not.toContain('story-2026-12-16');
+    const { made } = await make({ now: Date.parse('2027-01-06T14:30:00Z') });
+    expect(made.map((i: { pieceId: string }) => i.pieceId)).toEqual([expect.stringMatching(/^carousel-/)]);
   });
   it('words that do not fit are drawn again without the notes; another fault takes the next piece', async () => {
     const tight = async (slides: { note?: string; kind: string }[]) => { if (slides.some((s) => s.kind === 'fact' && s.note)) throw new Error('slide 2: the words do not fit: x'); return render(slides); };
     const carousel = (await make({ render: tight })).made.at(-1) as unknown as { slides: { kind: string; note?: string }[] };
     expect(carousel.slides.filter((s) => s.kind === 'fact' && s.note)).toEqual([]);
     let calls = 0;
-    const once = async (slides: object[]) => { if ((calls += 1) === 1) throw new Error('broken'); return render(slides); };
+    const once = async (slides: object[]) => { if ((calls += 1) === 2) throw new Error('broken'); return render(slides); };
     const r = await make({ render: once });
-    expect([r.made.length, r.dropped.length]).toEqual([3, 1]);
+    expect([r.made.length, r.dropped.length]).toEqual([2, 1]);
+  });
+  it('makes nothing of a kind whose lane the poster has off', async () => {
+    const kinds = async () => (await make()).made.map((i: { mediaKind: string }) => i.mediaKind);
+    vi.stubEnv('SOCIAL_STORIES_ENABLED', '');
+    expect(await kinds()).toEqual(['carousel']);
+    vi.stubEnv('SOCIAL_STORIES_ENABLED', 'true');
+    vi.stubEnv('SOCIAL_CAROUSEL_ENABLED', 'false');
+    expect(await kinds()).toEqual(['story']);
+    // The same switches, and nothing else, as the lanes themselves read.
+    for (const on of ['true', '']) {
+      const env = Object.fromEntries(Object.values(LANE_SWITCHES).map((name) => [name, on]));
+      expect([mayOpen('reel', params, env), mayOpen('carousel', params, env), mayOpen('story', params, env)]).toEqual([reelsEnabled(env, params), carouselsEnabled(env, params), storyFormat().enabled(env, params)]);
+    }
+  });
+  it('a place that stays empty although something was tried is named, so that the run ends red', async () => {
+    const { made, empty } = await make({ render: async (slides: { kind: string }[]) => { if (slides.length === 1) throw new Error('broken'); return render(slides); } });
+    expect(made).toHaveLength(1);
+    expect(empty).toEqual(['story for 2027-01-07']);
+    expect((await make()).empty).toEqual([]);
+  });
+  it('opens no draft that the clean-up would close before its approval is over', async () => {
+    const pr = { number: 1, labels: [], queuePaths: ['x'], failingChecks: [] };
+    const closes = (created: number, at: number) => staleReason({ ...pr, createdAt: new Date(created).toISOString() }, [{ data: {} }], at) !== null;
+    let opened = 0;
+    for (let hour = 0; hour < 72; hour += 1) {
+      const now = Date.parse('2027-01-05T00:00:00Z') + hour * 3_600_000;
+      for (const place of placesDue({ today: new Date(now).toISOString().slice(0, 10), now, params, pool, history: { pieces: [] }, log: () => {} } as never) as { briefs: () => { until: string }[] }[]) {
+        for (const { until } of place.briefs().slice(0, 1)) {
+          opened += 1;
+          expect(closes(now, Date.parse(until) - 60_000), `${new Date(now).toISOString()} until ${until}`).toBe(false);
+        }
+      }
+    }
+    expect(opened).toBeGreaterThan(40);
+    expect(opensInTime('2027-01-07T16:00:00Z', Date.parse('2027-01-05T14:59:00Z'))).toBe(false);
+  });
+  it('says in its state what it may make and how many themes it has', () => {
+    const plan = { today: '2026-12-16', params, pool, history: { pieces: [] } } as never;
+    vi.stubEnv('SOCIAL_CAROUSEL_ENABLED', '');
+    expect(stateName(plan)).toMatch(/^formats-state\.story-on\.carousel-off\.themes-1\d$/);
+    expect(STATE_PREFIX).toBe(WATCHED_PREFIX);
   });
   it('a missing browser ends the run instead of emptying the list', async () => {
     await expect(make({ render: async () => { throw new Error("browserType.launch: Executable doesn't exist"); } })).rejects.toThrow('launch');
@@ -188,7 +293,7 @@ describe('a run', () => {
 describe('opening a draft', () => {
   const put = (dir: string, id: string, over: object = {}) => {
     const root = folder();
-    return putPiece({ dir, id, root, params, items, now: Date.parse('2026-12-15T10:00:00Z'), archive: pool.archive, ...over } as never).then((pr) => ({ pr, root }));
+    return putPiece({ dir, id, root, params, items, now: Date.parse('2027-01-06T10:00:00Z'), archive: pool.archive, ...over } as never).then((pr) => ({ pr, root }));
   };
   it('puts one item and its pictures into the checkout, on a branch the judge takes', async () => {
     const { out, made } = await make();
@@ -199,6 +304,11 @@ describe('opening a draft', () => {
       expect(isTreeDraftRef(pr.branch)).toBe(true);
       expect(`${pr.title}${pr.body}`).not.toContain('\n');
     }
+  });
+  it('opens nothing of a lane that is off', async () => {
+    const { out, made } = await make();
+    vi.stubEnv('SOCIAL_STORIES_ENABLED', '');
+    await expect(put(out, (made[0] as unknown as { pieceId: string }).pieceId)).rejects.toThrow('may not become a draft yet');
   });
   it('refuses a piece with scores, an approval, a changed picture or a path of its own choice', async () => {
     const { out, made } = await make();
@@ -226,11 +336,14 @@ describe('opening a draft', () => {
     }
     return dir;
   };
-  const list = (dir: string, pieces: Piece[] = [], over: object = {}) => reelsToOpen({ dir, history: { pieces }, params, now: Date.parse('2026-12-15T10:00:00Z'), log: () => {}, ...over } as never);
+  const list = (dir: string, pieces: Piece[] = [], over: object = {}) => reelsToOpen({ dir, history: { pieces }, params, now: Date.parse('2026-12-16T10:00:00Z'), log: () => {}, ...over } as never);
   it('opens at most four reels a week, none twice, and none without the yes to the plan', () => {
     const dir = reels('a', 'b', 'c', 'd', 'e');
     expect(list(dir)).toEqual(['a', 'b', 'c', 'd']);
     expect(list(dir, [piece({ kind: 'reel', id: 'a', date: '2026-12-01', counts: false })])).not.toContain('a');
+    vi.stubEnv('SOCIAL_VIDEO_ENABLED', '');
+    expect(list(dir)).toEqual([]);
+    vi.stubEnv('SOCIAL_VIDEO_ENABLED', 'true');
     plan.accepted = false;
     expect(list(dir)).toEqual([]);
   });
@@ -258,6 +371,8 @@ describe('social-format-planner.yml', () => {
     for (const job of [jobs.make, jobs.reels]) expect(job.if).toMatch(/^vars\.SOCIAL_FORMAT_PLANNER_ENABLED == 'true' && /);
     expect(jobs.open.if).toContain("inputs.mode != 'rehearse'");
     expect(jobs.open.needs).toEqual(['make', 'reels']);
+    expect(jobs.reels.if).toContain("workflow_run.conclusion == 'success'");
+    expect(jobs.reels.if).toContain("endsWith(github.event.workflow_run.display_title, '(make)')");
   });
   it('the clock starts a real run, under the name that its gap check and the watchdog look for', () => {
     expect(table.find((e) => e.workflow === 'social-format-planner.yml')).toMatchObject({ runName: 'social-format-planner (make)', inputs: { mode: 'make' } });
@@ -269,7 +384,7 @@ describe('social-format-planner.yml', () => {
     expect(at('--due')).toBeLessThan(at('playwright install'));
     expect(steps[at('playwright install')].if).toContain('due');
     expect(JSON.stringify([jobs.make, jobs.reels])).not.toContain('secrets.');
-    expect(jobs.make.permissions).toEqual({ contents: 'read', 'pull-requests': 'read' });
+    expect(jobs.make.permissions).toEqual({ contents: 'read', actions: 'read', issues: 'read', 'pull-requests': 'read' });
   });
   it('opens drafts that are not armed, and never approves, posts or merges', () => {
     expect(jobs.open.steps.find((s: { uses?: string }) => s.uses?.includes('commit-and-pr')).with['auto-merge']).toBe('false');

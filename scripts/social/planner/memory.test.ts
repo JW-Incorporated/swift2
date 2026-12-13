@@ -1,0 +1,116 @@
+// What the planner remembers, from where, and what that keeps it from doing twice.
+import { describe, expect, it } from 'vitest';
+import { limits, nothingDue, weekOf } from './due.mjs';
+import { makeWorld } from './fixture';
+import { WEEK_TOTAL, readMix } from './mix.mjs';
+import { ARTIFACT, entryFromItem, memory, recall, reelIdOf } from './memory.mjs';
+import { filledIn, makePlan } from './plan.mjs';
+import { queueItem } from './record.mjs';
+import { loadMaterial } from './material.mjs';
+import { DAY_SCRIPTS } from './written/on-this-day.mjs';
+
+type Loose = ReturnType<typeof JSON.parse>;
+const FROM = '2026-12-14';
+const VIDEO = { sha256: 'a'.repeat(64), bytes: 1, durationSec: 13, width: 1080, height: 1920 } as Loose;
+const NONE = { queue: [], posted: [], failed: [] };
+const firstPieces = async () => (await makePlan({ from: FROM, today: FROM, days: 7, world: makeWorld() })).slots.flatMap((s: Loose) => s.piece ?? []);
+
+describe('names', () => {
+  it('keep their year, however long the headline: no dated piece has the same name next year', async () => {
+    const { vault } = await loadMaterial();
+    const slugs = Object.keys(DAY_SCRIPTS).map((id) => vault.find((s: Loose) => s.id === id)!.slug);
+    expect(slugs.length).toBeGreaterThan(10);
+    const ids = slugs.flatMap((slug) => ['2026', '2027'].map((year) => reelIdOf(`on-this-day-${slug}-${year}`)));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) { expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*-202[67]$/); expect(id.length).toBeLessThanOrEqual(80); }
+    expect(reelIdOf(`site-${'long-'.repeat(30)}2026-12-14`)).toMatch(/-long-2026-12-14$/);
+  });
+});
+
+describe('an earlier reel', () => {
+  it('comes back from its queue item as it was planned', async () => {
+    for (const piece of await firstPieces()) {
+      const back = filledIn(entryFromItem(JSON.parse(JSON.stringify(queueItem(piece, VIDEO)))), makeWorld());
+      for (const field of ['id', 'date', 'kind', 'structure', 'order', 'opening', 'mood', 'track', 'feeling', 'ask', 'sign', 'question', 'eras', 'caption', 'stories', 'photos']) expect(back[field], `${back.id} ${field}`).toEqual(piece.entry[field]);
+    }
+  });
+
+  it('is found in the repo, in a draft PR of any state and in the last runs', async () => {
+    const [a, b, c] = (await firstPieces()).map((piece: Loose) => queueItem(piece, VIDEO));
+    const got = recall({
+      items: { ...NONE, posted: [{ file: 'x', data: { ...a, platform: 'instagram' } }, { file: 'y', data: { ...a, platform: 'facebook' } }] },
+      branches: [{ number: 1, ref: `tree/draft/reel-${a.reelId}`, state: 'MERGED', date: FROM }, { number: 2, ref: `tree/draft/reel-${b.reelId}`, state: 'CLOSED', date: FROM }, { number: 3, ref: 'tree/draft/story-2026-12-14', state: 'OPEN', date: FROM }],
+      made: [{ name: `${ARTIFACT}${c.reelId}`, date: FROM }], today: FROM, readDraft: () => b,
+    } as Loose);
+    expect(got.map((e: Loose) => [e.id, e.counts]).sort()).toEqual([[a.reelId, true], [b.reelId, false], [c.reelId, true]].sort());
+    expect(got.find((e: Loose) => e.id === b.reelId)).toMatchObject({ mood: b.madeWith.mood });
+  });
+
+  it('stops the run when a draft cannot be read', () => {
+    expect(() => recall({ items: NONE, branches: [{ number: 1, ref: 'tree/draft/reel-x', state: 'OPEN', date: FROM }], made: [], today: FROM, readDraft: () => { throw new Error('HTTP 502'); } } as Loose)).toThrow(/502/);
+    expect(() => recall({ items: { ...NONE, queue: [{ data: { mediaKind: 'reel', scheduledAt: 'soon' } }] }, branches: [], made: [], today: FROM } as Loose)).toThrow(/cannot be read/);
+  });
+
+  it('never returns once it was turned down, and leaves its place in the week to another', async () => {
+    const full = await firstPieces();
+    const earlier = full.map(({ entry }: Loose) => ({ ...entry, counts: false }));
+    const again = (await makePlan({ from: FROM, today: FROM, days: 7, earlier, world: makeWorld() })).slots.flatMap((s: Loose) => s.piece ?? []);
+    expect(again.length).toBeGreaterThan(0);
+    const keys = new Set(full.map((p: Loose) => p.candidate.key));
+    expect(again.filter((p: Loose) => keys.has(p.candidate.key))).toEqual([]);
+  });
+
+  it('is known by its name alone, with its era and its stories', () => {
+    const { material } = makeWorld();
+    const clue = filledIn({ id: 'clue-seven-palm-trees-2026', date: FROM, kind: 'clue', counts: true, stories: [] }, { material });
+    expect(clue.eras).toEqual(['lover']);
+    expect(clue.stories).toHaveLength(1);
+    expect(filledIn({ id: 'site-versus-speak-now-red-2026-12-14', date: FROM, kind: 'site-cut', counts: true, stories: [] }, { material })).toMatchObject({ structure: 'versus', eras: expect.arrayContaining(['speak-now', 'red']) });
+    const past = memory([clue], '2026-12-20');
+    expect(past.clueRested('lover')).toBe(false);
+    expect(past.storyRested({ id: clue.stories[0] }, 27)).toBe(false);
+  });
+});
+
+describe('a day at a time', () => {
+  it('makes the same week as a plan of it: never more than four, none twice, when cron and clock both run', async () => {
+    const earlier: Loose[] = [];
+    let made = 0;
+    for (let day = 0; day < 28; day++) {
+      const today = new Date(Date.parse(FROM) + day * 86_400_000).toISOString().slice(0, 10);
+      const madeToday: string[] = [];
+      for (const _run of ['cron', 'clock']) {
+        if (nothingDue({ entries: earlier, madeToday }, { today, perWeek: WEEK_TOTAL, perDay: 1 })) continue;
+        const { slots } = await makePlan({ from: today, today, earlier, world: makeWorld() });
+        const slot = slots.find((s: Loose) => s.piece && Date.parse(s.date) <= Date.parse(today) + 86_400_000) as Loose;
+        if (!slot) continue;
+        earlier.push(slot.piece.entry);
+        madeToday.push(slot.piece.entry.id);
+        made += 1;
+      }
+      expect(madeToday.length).toBeLessThanOrEqual(1);
+    }
+    expect(new Set(earlier.map((e) => e.id)).size).toBe(earlier.length);
+    const weeks = [...new Set(earlier.map((e) => weekOf(e.date)))].map((week) => earlier.filter((e) => weekOf(e.date) === week).length);
+    expect(Math.max(...weeks)).toBeLessThanOrEqual(WEEK_TOTAL);
+    // The fixture has no news, so the round-up's place stays empty.
+    expect(made).toBeGreaterThanOrEqual(10);
+  }, 30_000);
+
+  it('asks before it installs: a made piece, a taken day and a full week end the run', () => {
+    const entry = (date: string, counts = true) => ({ id: `site-x-${date}`, date, counts });
+    const at = (entries: Loose[], madeToday: string[] = []) => nothingDue({ entries, madeToday }, { today: '2026-12-16', perWeek: 4, perDay: 1 });
+    expect(at([])).toBeNull();
+    expect(at([], ['x'])).toMatch(/made today/);
+    expect(at([entry('2026-12-16'), entry('2026-12-17')])).toMatch(/taken/);
+    expect(at(['14', '15', '18', '20'].map((d) => entry(`2026-12-${d}`)))).toMatch(/its 4/);
+    expect(at(['14', '15', '18', '20'].map((d) => entry(`2026-12-${d}`, d !== '18')))).toBeNull();
+  });
+
+  it('takes four a week when nobody set a number, and any number somebody set', async () => {
+    expect(limits()).toEqual({ perWeek: 4, perDay: 1 });
+    const { week } = await readMix({ total: 2, load: async () => { throw new Error('none'); } } as Loose);
+    const { slots } = await makePlan({ from: FROM, today: FROM, days: 7, week, world: makeWorld() });
+    expect(slots.length).toBe(2);
+  });
+});

@@ -64,6 +64,7 @@ export const HANDLER_CLASS = new Map([
   ['knowledge-stale', 'redispatch'],
   ['lane-quiet', 'redispatch'],
   ['format-planner', 'redispatch'],
+  ['reel-planner', 'redispatch'],
 ]);
 
 /** Handler classes that end at a founder either way. */

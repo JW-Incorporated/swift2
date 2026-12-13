@@ -2,20 +2,21 @@
 // archive, the history and the day, so the same input gives the same answer.
 import { createHash } from 'node:crypto';
 import { ERA_NAMES, END_LINES } from '../lib/carousel-facts.mjs';
-import { PICK_LINES } from '../lib/story-facts.mjs';
+import { endOf } from '../lib/story-item.mjs';
+import { questionsFor } from '../lib/story-picks.mjs';
 import { sentencesOf } from '../lib/carousel-words.mjs';
 import { recentUse } from '../links/recent-use.mjs';
 import { loadArchive } from '../links/stories.mjs';
 import { BAR } from '../planner/formats/on-this-day.mjs';
 import { maybeLyric, oncePerEvent } from '../planner/material.mjs';
-import { addDays, weekOf } from '../planner/plan.mjs';
+import { happy } from '../planner/topics.mjs';
 import { loadWorld, refused } from '../planner/world.mjs';
-import { VARIANTS, captionOf } from './captions.mjs';
+import { VARIANTS, freshCaptions } from './captions.mjs';
 import { carouselId } from './history.mjs';
-import { THEME_REST_DAYS, THEMES } from './themes.mjs';
-import { roomFor } from './week.mjs';
+import { JUDGED_REST_DAYS, THEME_REST_DAYS, THEMES } from './themes.mjs';
+import { PICK_WEEKDAYS, roomFor, roomForPick, weekday } from './week.mjs';
 
-export const REST_DAYS = Object.freeze({ pair: 30, theme: THEME_REST_DAYS, story: 60 });
+export const REST_DAYS = Object.freeze({ pair: 30, theme: THEME_REST_DAYS, judged: JUDGED_REST_DAYS, story: 60 });
 /** Slides with a fact. With the cover and the end that is seven or eight, the most a carousel holds. */
 export const FACTS = Object.freeze({ min: 5, max: 6 });
 /** A summary longer than this is too much to read on a slide; then its first sentence, or only the headline. */
@@ -27,17 +28,31 @@ const near = (a, b, days) => Math.abs(Date.parse(a) - Date.parse(b)) < days * DA
 const pairKey = (pair) => [...pair].sort().join(' ');
 const isoOf = ({ year, month, day }) => `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 
-/** The archive as both formats may use it: held back by the link engine, the studio or the quarrel filter = left out. */
+/**
+ * The archive as both formats may use it. Left out: what the link engine, the studio or the reel planner's topic list
+ * (planner/topics.mjs, the one list for all) holds back, and what is no happy news.
+ */
 export async function loadPool({ archive, world } = {}) {
   archive ??= await loadArchive();
   world ??= await loadWorld({ live: [], now: new Date() });
   const worth = new Map(world.material.vault.map((s) => [s.id, s.interest]));
-  const fit = (s) => { const record = world.archive.stories.get(s.id); return !s.hold && s.date?.day && record && !refused(record) && !maybeLyric(`${s.title} ${s.lead}`, world.material.songs); };
+  const fit = (s) => { const record = world.archive.stories.get(s.id); return !s.hold && s.date?.day && record && !refused(record) && happy(s) && !maybeLyric(`${s.title} ${s.lead}`, world.material.songs); };
   return { archive, posts: world.posts, stories: archive.filter(fit).map((s) => ({ ...s, interest: worth.get(s.id) ?? 0 })) };
 }
 
-const rested = ({ history, posts }, date) => (story) =>
-  !history.pieces.some((p) => near(p.date, date, REST_DAYS.story) && p.stories.includes(story.id)) &&
+/**
+ * Does the headline name the album of another era and not its own? The archive files by date, so "Red (Taylor's Version)
+ * opens at No. 1" lies under evermore. True as a story, wrong as the picture of an era. The debut album has her own
+ * name, and "red" is also a colour and a band.
+ */
+export function namesOtherEra({ title, eraId }) {
+  const names = (id) => new RegExp(`(?<!\\w|Big )${ERA_NAMES.get(id)}(?!\\w| carpet| lip| Machine)`).test(title);
+  return !names(eraId) && [...ERA_NAMES.keys()].some((id) => id !== eraId && id !== 'debut' && names(id));
+}
+
+/** `of`: a theme may take the stories back that only the judge saw with it. */
+const rested = ({ history, posts }, date, of) => (story) =>
+  !history.pieces.some((p) => near(p.date, date, REST_DAYS.story) && p.stories.includes(story.id) && !(of && p.theme === of && p.judgedDown)) &&
   !recentUse(story, posts);
 
 export const noteOf = ({ lead }) => [lead, sentencesOf(lead)[0]].find((text) => text && text.length <= NOTE_MAX);
@@ -59,25 +74,23 @@ export function pairsFor(date, { history }) {
     .sort((a, b) => number(date, a) - number(date, b));
 }
 
-/** The briefs for one day, best first; empty when the week is full or keeps its places for later anniversaries. */
+/** The briefs for one day, best first. `until` is the end of the approval's use. A question only on its two weekdays. */
 export function storyBriefs(date, ctx) {
-  if (ctx.history.pieces.some((p) => p.kind === 'story' && p.date === date)) return [];
-  const room = roomFor('story', date, ctx.history, ctx.params);
-  const at = { scheduledAt: `${date}T08:00:00.000Z` };
-  const dated = dayStories(date, ctx).map((s) => ({ ...at, kind: 'day', story: s.id, note: noteOf(s), why: 'The format planner chose the best story of this day.' }));
-  if (room <= 0) return [];
+  if (ctx.history.pieces.some((p) => p.kind === 'story' && p.date === date) || roomFor('story', date, ctx.history, ctx.params) <= 0) return [];
+  const of = (kind) => ({ kind, scheduledAt: `${date}T08:00:00.000Z`, until: endOf(date, kind) });
+  const dated = dayStories(date, ctx).map((s) => ({ ...of('day'), story: s.id, note: noteOf(s), why: 'The format planner chose the best story of this day.' }));
   if (dated.length) return dated;
-  const sunday = addDays(weekOf(date), 6);
-  let kept = 0;
-  for (let day = addDays(date, 1); day <= sunday; day = addDays(day, 1)) if (dayStories(day, ctx).length) kept += 1;
-  if (room <= kept) return [];
-  return pairsFor(date, ctx).map((eras) => ({ ...at, kind: 'pick', eras, title: PICK_LINES[number(date, 'line') % PICK_LINES.length], why: 'The format planner found no story for this day and asks a question.' }));
+  if (!PICK_WEEKDAYS.includes(weekday(date)) || roomForPick(date, ctx.history) <= 0) return [];
+  return pairsFor(date, ctx).map((eras) => {
+    const questions = questionsFor(eras);
+    return { ...of('pick'), eras, title: questions[number(date, ...eras) % questions.length], why: 'The format planner found no story for this day and asks a question.' };
+  });
 }
 
 /** Up to six stories of a theme: one of each era first, then the best of the rest; told from the oldest to the newest. */
 export function storiesOf(theme, date, ctx) {
-  const fits = ctx.stories.filter((s) => theme.categories.includes(s.category) && theme.title.test(s.title) && !theme.not?.test(s.title) && s.interest >= 0);
-  const good = oncePerEvent(fits.filter(rested(ctx, date)));
+  const fits = ctx.stories.filter((s) => theme.categories.includes(s.category) && theme.title.test(s.title) && !theme.not?.test(s.title) && s.interest >= 0 && (theme.dressed || !namesOtherEra(s)));
+  const good = oncePerEvent(fits.filter(rested(ctx, date, theme.id)));
   const eras = new Set();
   const ahead = good.filter((s) => !eras.has(s.eraId) && eras.add(s.eraId));
   return [...ahead, ...good.filter((s) => !ahead.includes(s))].slice(0, FACTS.max).sort((a, b) => isoOf(a.date).localeCompare(isoOf(b.date)));
@@ -87,17 +100,18 @@ export function storiesOf(theme, date, ctx) {
 export function carouselBriefs(date, ctx) {
   const briefs = [];
   const skipped = [];
-  const lastUse = (id) => ctx.history.pieces.filter((p) => p.theme === id).map((p) => p.date).sort().at(-1) ?? '';
+  const uses = (id) => ctx.history.pieces.filter((p) => p.theme === id);
+  const lastUse = (id) => uses(id).map((p) => p.date).sort().at(-1) ?? '';
   for (const theme of [...THEMES].sort((a, b) => lastUse(a.id).localeCompare(lastUse(b.id)) || number(date, a.id) - number(date, b.id))) {
-    const used = lastUse(theme.id);
+    const resting = uses(theme.id).find((p) => near(p.date, date, p.judgedDown ? REST_DAYS.judged : REST_DAYS.theme));
     const stories = storiesOf(theme, date, ctx);
-    if (used && near(used, date, REST_DAYS.theme)) skipped.push({ theme: theme.id, why: `shown or refused on ${used}, less than ten weeks apart` });
+    if (resting) skipped.push({ theme: theme.id, why: `resting since ${resting.date}` });
     else if (stories.length < FACTS.min) skipped.push({ theme: theme.id, why: `only ${stories.length} good stories, ${FACTS.min} are needed` });
     else {
       const n = number(date, theme.id);
       briefs.push({
         pieceId: carouselId(theme.id, date), cover: { title: theme.cover }, facts: stories.map((s) => ({ story: s.id, note: noteOf(s) })), end: { title: END_LINES[n % END_LINES.length] },
-        captions: [0, 1, 2].map((i) => captionOf(theme, (n + i) % VARIANTS)), scheduledAt: `${date}T17:00:00.000Z`, campaign: `carousel:${theme.id}`, why: `The format planner chose the theme "${theme.id}", unused the longest.`,
+        captions: freshCaptions(theme, stories, n % VARIANTS, 3, uses(theme.id).map((p) => p.body ?? '')), scheduledAt: `${date}T17:00:00.000Z`, until: `${date}T17:00:00.000Z`, campaign: `carousel:${theme.id}`, why: `The format planner chose the theme "${theme.id}", unused the longest.`,
       });
     }
   }
