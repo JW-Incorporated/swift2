@@ -1,0 +1,101 @@
+# Rehearses one reel from a draft branch with the real credentials and WITHOUT
+# publishing (docs/social/reels.md). It proves the path before the switch is on.
+#
+# Manual only. Code is main's; the branch gives two data files: the queue item
+# and its poster. `upload` sends the video to Instagram, Facebook and TikTok up
+# to the last step before publishing; scripts/social/rehearse-reel.mjs has no
+# way to publish. SOCIAL_FREEZE stops it like everything else on this lane.
+#
+# RETIRE WHEN reels are switched off for good.
+name: social-reel-rehearsal
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch with the draft (tree/draft/... or main)"
+        type: string
+        required: true
+      reel_id:
+        description: "The reel's id: its file is social/queue/<id>.json"
+        type: string
+        required: true
+      upload:
+        description: "Also upload to each outlet, stopping before the publish call"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: social-reel-rehearsal
+  cancel-in-progress: false
+
+jobs:
+  rehearse:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: social
+    steps:
+      - name: Honour SOCIAL_FREEZE
+        env:
+          FREEZE: ${{ vars.SOCIAL_FREEZE }}
+        run: |
+          if [ -n "${FREEZE:-}" ] && [ "$FREEZE" != "false" ] && [ "$FREEZE" != "0" ]; then
+            echo "::error::SOCIAL_FREEZE is set" >&2
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Install dependencies and ffmpeg
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --silent
+          if ! { command -v ffmpeg && command -v ffprobe; } >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          fi
+
+      - name: Take the draft from its branch, as data
+        env:
+          REF: ${{ inputs.ref }}
+          REEL_ID: ${{ inputs.reel_id }}
+        run: |
+          set -euo pipefail
+          [[ "$REF" =~ ^(main|tree/draft/[A-Za-z0-9._/-]+)$ ]] || { echo "::error::ref must be main or tree/draft/*" >&2; exit 1; }
+          [[ "$REEL_ID" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "::error::not a reel id" >&2; exit 1; }
+          git fetch --no-tags --depth=1 origin "refs/heads/$REF"
+          mkdir -p apps/web/public/social/library/reels
+          git show "FETCH_HEAD:social/queue/$REEL_ID.json" > "social/queue/$REEL_ID.json"
+          git show "FETCH_HEAD:apps/web/public/social/library/reels/$REEL_ID.jpg" > "apps/web/public/social/library/reels/$REEL_ID.jpg"
+
+      # As in social-poster.yml: the token stays out of the process that talks to the platforms.
+      - name: Start the freeze reader
+        env:
+          FREEZE_READER_DIR: ${{ runner.temp }}/freeze-reader
+          FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+        run: |
+          mkdir -p "$FREEZE_READER_DIR"
+          nohup node scripts/social/freeze-reader.mjs > "$RUNNER_TEMP/freeze-reader.log" 2>&1 &
+
+      - name: Rehearse
+        env:
+          REEL_ID: ${{ inputs.reel_id }}
+          REF: ${{ inputs.ref }}
+          UPLOAD: ${{ inputs.upload && '--upload' || '' }}
+          SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
+          FREEZE_READER_DIR: ${{ runner.temp }}/freeze-reader
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+        run: node scripts/social/rehearse-reel.mjs "social/queue/$REEL_ID.json" --ref "$REF" ${UPLOAD:+"$UPLOAD"}

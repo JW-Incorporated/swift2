@@ -3,6 +3,7 @@
 // 2026-11-08 "Shared voice system"). Pure and dependency-free so the
 // trusted plain-node check-drafts and the judge CLI share one definition.
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
+import { judgedContent } from './reel-item.mjs';
 
 export const JUDGE_MODEL = 'claude-opus-5-5';
 export const JUDGE_DIMENSIONS = ['onVoice', 'specific', 'formula', 'notEmbarrassed'];
@@ -123,7 +124,7 @@ export function checkJudge(item, { required = false, key = '', file = '' } = {})
   if (typeof judge.at !== 'string' || Number.isNaN(Date.parse(judge.at))) {
     findings.push('judge: critique.judge.at must be an ISO timestamp.');
   }
-  if (judge.bodyHash !== bodyHash(item.body)) {
+  if (judge.bodyHash !== bodyHash(judgedContent(item))) {
     findings.push('judge: critique.judge.bodyHash does not match the current caption — the body changed after it was judged; re-run the judge.');
   }
   if (key && !verifyJudgeSig(judge, file, key)) {

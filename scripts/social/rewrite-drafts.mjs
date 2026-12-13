@@ -167,6 +167,9 @@ export async function rewriteItem(item, { reasons = {}, claude = callClaude, mod
   if (item?.critique === null || typeof item?.critique !== 'object' || typeof item.body !== 'string') {
     return { item, outcome: { status: 'skipped', reason: 'draft has no critique object or body' } };
   }
+  if (item.mediaKind === 'reel') {
+    return { item, outcome: { status: 'skipped', reason: 'a reel is not rewritten here; new words on a video need a new draft' } };
+  }
   if (!judge || failingDimensions(judge).length === 0) {
     return { item, outcome: { status: 'skipped', reason: 'no failing judge record to rewrite from' } };
   }

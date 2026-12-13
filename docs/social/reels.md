@@ -1,0 +1,122 @@
+# Reels: from a finished file to a published post
+
+**State: built, the switches are off, and Tree cannot approve a reel.** Nothing here posts until the steps under "Switching on" are done. A reel is our own render of the site, 5 to 20 seconds, with music our own code made. Owner decision and rules: `docs/decisions.md` 2026-12-13, guardrails: `docs/social/guardrails.md`.
+
+This is not the older silent library video (`mediaKind: "video"`, `pipeline.md` § Video). That kind is unchanged and still cannot be queued.
+
+## The path
+
+1. **Store it.** `node scripts/social/store-reel.mjs add --id <id> --video <file.mp4> --poster <file.jpg>` checks the file, uploads the video, copies the poster to `apps/web/public/social/library/reels/<id>.jpg` and prints the fields for the queue item. From then on the file is public.
+2. **Queue it.** One file, `social/queue/<id>.json`, on a `tree/draft/*` branch with the poster. No video file goes into the PR; the approve gate refuses one.
+3. **Judge.** `social-draft-judge.yml` downloads the video, checks its hash and bounds, and shows the judge 12 evenly spaced frames, the caption, the on-screen text and the whole text of every source story. The code checks that all of it is there (12 frames that are not blank, the caption, the on-screen text, a full text for every story). If not, the judge is not asked, there is no score, and without a score there is no approval. What the judge says about completeness can only lower the score. A reel is never rewritten: its words are in the video.
+4. **Approve.** Open decision, see below. `social-tree-approve.yml` refuses every reel today. The signature covers the video's hash, the poster, the caption, the platforms, the dates, the on-screen text and the sources.
+5. **Post.** The poster's reel lane (`scripts/social/lib/reel-lane.mjs`) downloads the video, compares its hash with the signed one, and sends those bytes.
+
+## The queue item
+
+| Field | Meaning |
+|---|---|
+| `mediaKind` | `"reel"` |
+| `reelId` | The piece. The queue file must have this name. Single hyphens only |
+| `targets` | Any of `instagram`, `facebook`, `tiktok`. There is no `platform`, and the X + Instagram pair rule does not apply. X is not a target yet |
+| `timing` | `news`, `dated` or `evergreen` |
+| `scheduledAt` | First moment it may go out |
+| `expiresAt` | Required for `dated` |
+| `body` | Caption, at most 2,200 characters. Every reel needs its own: the poster recognises a reel on a platform by it, so the draft check refuses a caption that an earlier or queued reel has |
+| `media` | Exactly the poster |
+| `video` | `sha256`, `bytes`, `durationSec`, `width`, `height` |
+| `onScreenText` | Every line shown, in order |
+| `sources` | Ids of the site stories it is made from. They stay in each posted record |
+| `critique` | As for photos |
+
+Limits are the library's (`VIDEO_BOUNDS`): 1080x1920 or 720x1280, 30 fps, at most 8 MB. Nothing had to be raised. New is that a reel must have one stereo 48 kHz AAC track.
+
+## Slots and order
+
+- At most `reels.maxPerPlatformPerDay` (`social/strategy-params.json`, now 1) per platform per UTC day. The code never goes over 2. An unclear reel counts, because it may be live.
+- Reels and photos do not use each other's slot. One run sends at most one piece, and none when it already posted a photo.
+- **TikTok gets a run of its own**, after Instagram and Facebook, whose records are saved by then. It may take 9 minutes: 4 up to the post, 5 to wait for its address. An address that is not there by then is no error; a later run looks it up. Runs start every 30 minutes, so this does not make a news post miss one. A separate job was considered and not chosen: two jobs would both write the ledger, and one could push over the other's records.
+- No platform is started later than 15 minutes into a run. The post step stops after 45 minutes, the job after 75, so there is always time to save the records.
+- Order: news, dated, the rest; then the oldest first.
+- News is dropped 48 hours after `scheduledAt`, a dated piece at `expiresAt`, any other piece after 14 days. A dropped piece raises an alert and is never posted late.
+
+## Never twice, never lost
+
+The key is piece + platform. Each has its own record, written before the next platform is tried.
+
+### The record files
+
+| File | When | Goes to `main` |
+|---|---|---|
+| `social/posted/<id>--<platform>.json` | Once, when it is live. The item without `targets`, plus `platform`, `postedAt`, `platformPostId`, `url`. `sources` stays in it | Yes |
+| `social/failed/<id>--<platform>.json` | Once, when it is given up for good. The item plus `platform`, `failedAt`, `failureReason` | Yes |
+| `social/reel-state/<id>--<platform>.json` | While it is `retrying` or `unclear`. Changes, and goes away at the end | **Never.** Only on the `social-ledger` branch |
+
+A file in `posted/` or `failed/` is never changed or deleted after it is written, because the merge gate ("LEDGER INTEGRITY" in `auto-merge-content.yml`) refuses any pull request that does so, and the photo records in the same request would wait with it. So whoever reads `failed/` finds only final failures, one per piece and platform. A final record beats an open one.
+
+| What happens | What the lane does |
+|---|---|
+| A platform refuses, or the upload fails | `retrying`. Only that platform is tried again, three times in all, then it is `failed` |
+| The publish call gets no clear answer, or the run is killed during it | `unclear`. It was already written before the call. Nothing is sent again |
+| Later, an `unclear` piece (10 minutes or more) | The platform is asked. Live: recorded as posted. Not live: one last try. No answer: held, red after 24 hours, given up after 48 hours with "check by hand" |
+| The whole run is lost, with its records | Before every publish Instagram and Facebook are searched for the caption, among everything posted since this piece could first go out. Live: recorded, not posted. There, but with a status we do not know: `unclear`. A list that cannot be read to the end: nothing is sent |
+| TikTok is unclear, `POST_HELD` included | A dry run with the same key looks it up. If that finds nothing a person looks. It is never sent again |
+| TikTok refuses it for certain (`POST_FAILED`, not uncertain) | `retrying`, with a new key, because Zernio keeps the refused post under the old one |
+| `SOCIAL_FREEZE` is set while a reel uploads | It is read live right before every publish call. Set, or not readable: nothing is posted, no try is spent, the piece stays |
+| One platform is not set up or is down | That platform says so. The others go on |
+| The store does not answer | The piece waits; no try is spent |
+| The stored file is not the approved one | It is downloaded once more. Still different: refused for good. Nothing is sent |
+| A queue file is malformed (no targets, an unknown one) | It fails alone, with an alert. The reels behind it go on |
+| Facebook accepts it, then fails to process it | `retrying`. A reel counts as posted there only when the Page says published |
+
+Alerts are the photo alerts: a failed, unclear, stale or long-held reel makes the poster run red, which raises the same issue and email.
+
+## Where the video lives
+
+As an asset of one GitHub release, `social-reels`. Not in git and not in Git LFS, because an LFS object can only be removed by GitHub support or by deleting the repo.
+
+- **Limits:** 1,000 files per release, 2 GiB per file, no limit on total size or downloads.
+- **Cost:** none. 10 videos of 8 MB a week is about 80 MB a week and 4.2 GB a year, but only about five weeks, some 400 MB, is ever kept.
+- **Clean-up:** each `add` deletes videos older than 30 days. `store-reel.mjs prune` does only that. A video is kept, whatever its age, while its piece is queued (here, on `main` or on any open pull request) or still open in `social/reel-state/`. When one of those cannot be read, nothing is deleted.
+- Posters (about 0.2 MB) stay in Git LFS like the photo library: Instagram fetches the cover by address, and that host is proven for it.
+
+## Rehearsal
+
+`node scripts/social/rehearse-reel.mjs social/queue/<id>.json` runs the whole path and publishes nothing: gates, download, hash, frames, sources, signature, and the real lane with the publish calls taken out. It works with the switches off. `--out <folder>` keeps the frames, `--judge` also asks the judge.
+
+`social-reel-rehearsal.yml` (by hand, `main` only) does the same with the real keys. With `upload` it sends the video to every platform up to the last step: Instagram containers that are never published (one for each way below, with a line that says which way works), a Facebook upload that is never finished, a TikTok dry run. It also proves that the freeze can be read live.
+
+## Two things worth knowing
+
+**How Instagram gets the video.** Two ways are built; the second is tried when the first fails.
+
+1. Direct upload. Meta says this is "available only for apps that have implemented Facebook Login for Business" ([resumable uploads](https://developers.facebook.com/docs/instagram-platform/content-publishing/resumable-uploads)). We post through `graph.facebook.com` with a Facebook login, but whether our app counts is **not known**.
+2. A public address that Instagram downloads from (`video_url`, "it must be on a public server", [content publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing)). We give the address that the release link leads to. Here Instagram reads the file itself, so our hash check covers our own download, not theirs.
+
+The rehearsal settles it.
+
+**How the freeze is read live.** Only a broad token may read a repo variable (the job token gets a 403). It is given to one small process, `scripts/social/freeze-reader.mjs`, started in a step of its own. The poster asks it through a folder and does not get the token in its environment, and neither do ffmpeg and ffprobe. The checkout still keeps the same token on the runner's disk, because the pushes at the end of the job need it. No answer counts as frozen.
+
+## Open decision for the owner: who approves a reel
+
+Tree clears his own photo drafts. Nobody has decided that he may do so for reels, so `tree-approve-gate.mjs` refuses them, also when `reel` is an allowed kind. That leaves the owner's own approval in Discord, but its message does not show the video. So either the owner lets Tree approve reels (remove that refusal), or the Discord message has to learn to show one. Today the switches are off and Tree cannot approve; the owner's own check mark on a draft counts as soon as `reel` is an allowed kind.
+
+## Switching on
+
+In this order. Each step alone posts nothing until the last one.
+
+1. The owner has seen and heard the first reels and says yes. Then row 5 of `docs/social/guardrails.md` changes; it is his.
+2. Put one reel on a `tree/draft/*` branch and run `social-reel-rehearsal.yml` with `upload` on. All lines must say `ok`.
+3. Add `"reel"` to `media.allowedKinds` in `social/strategy-params.json`, with the reason in `why`. Drafts can now be judged and approved.
+4. Settle the open decision above, and build what it needs.
+5. Set the repo variable `SOCIAL_VIDEO_ENABLED` to `true` with `scripts/ops/set-switch.mjs`. The next run posts.
+
+TikTok also needs `ZERNIO_API_KEY` in the `social` environment and `lib/platforms-tiktok.mjs`. Leave `tiktok` out of `targets` until both are there: a piece that names it is reported every run.
+
+To stop: set `SOCIAL_VIDEO_ENABLED` to anything else. `SOCIAL_FREEZE` stops photos too.
+
+## Not built yet
+
+- The alert for a story that is withdrawn after its reel went out. Every posted record already holds `sources` and `url`.
+- A reel on X, which needs a 720x1280 copy.
+- Making the queue item automatically from a finished studio render.

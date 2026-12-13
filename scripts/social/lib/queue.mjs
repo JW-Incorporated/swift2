@@ -10,6 +10,7 @@
 
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { VIDEO_PREFIX, posterOf } from './video-item.mjs';
+import { REEL_POSTER_PREFIX, isReelItem, reelSignedFields } from './reel-item.mjs';
 
 /** The live site origin queued media paths are resolved against — the
  * single export both post-queue.mjs (publishing) and approval-prompt.mjs
@@ -30,7 +31,7 @@ export const PHOTO_MEDIA_BASE_URL = 'https://media.githubusercontent.com/media/J
 
 /** The public URL a platform should fetch `p` (a /social/... path) from. */
 export function mediaUrlFor(p, mediaBaseUrl = MEDIA_BASE_URL) {
-  return p.startsWith('/social/library/photos/') || p.startsWith(VIDEO_PREFIX) ? `${PHOTO_MEDIA_BASE_URL}${p}` : `${mediaBaseUrl}${p}`;
+  return p.startsWith('/social/library/photos/') || p.startsWith(VIDEO_PREFIX) || p.startsWith(REEL_POSTER_PREFIX) ? `${PHOTO_MEDIA_BASE_URL}${p}` : `${mediaBaseUrl}${p}`;
 }
 
 /** Every file a post can send: `media`, plus a video item's poster still (its fallback photo). */
@@ -553,6 +554,8 @@ export function contentHashPayload(item) {
     scheduledAt: item?.scheduledAt,
     campaign: item?.campaign ?? null,
     ...(isNewsExtra(item) ? { extraSlot: NEWS_EXTRA_SLOT } : {}),
+    // Only a reel carries this key, so no other item's hash changes.
+    ...(isReelItem(item) ? { reel: reelSignedFields(item) } : {}),
   };
 }
 

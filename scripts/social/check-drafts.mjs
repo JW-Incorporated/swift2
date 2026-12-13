@@ -107,6 +107,7 @@ import { THEMED_CAMPAIGN_PREFIXES, findCritiqueIssues, FAST_LANE_LANES, isValidS
 import { parseLessons } from './lib/lessons.mjs';
 import { checkPhotoReuse } from './lib/photo-reuse.mjs';
 import { checkVoiceStyle } from './lib/voice-gates.mjs';
+import { isReelItem, sameCaption, validateReelItem } from './lib/reel-item.mjs';
 import { checkJudge, judgeEnforcement } from './lib/judge-rubric.mjs';
 import { checkImageReuse } from './lib/image-reuse.mjs';
 import { buildLedger, fingerprintMedia, readLedger } from './lib/image-ledger.mjs';
@@ -129,6 +130,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const PARAMS = loadStrategyParams(ROOT);
 export const QUEUE_DIR = path.join(ROOT, 'social', 'queue');
 export const POSTED_DIR = path.join(ROOT, 'social', 'posted');
+const FAILED_DIR = path.join(ROOT, 'social', 'failed');
 const PUBLIC_DIR = path.join(ROOT, 'apps', 'web', 'public');
 
 // (opener window, posted lookback, cross-post similarity threshold and the
@@ -1023,7 +1025,7 @@ export function checkCritique(item, { activeLessonIds = [] } = {}) {
 export async function recentInstagramPosted(
   n = Math.max(PARAMS.photoReuse.igHistoryWindow, PARAMS.photoMix.window, PARAMS.openers.firstWordWindow),
 ) {
-  const posted = (await readJsonDir(POSTED_DIR)).map((p) => p.data).filter((d) => d.platform === 'instagram');
+  const posted = (await readJsonDir(POSTED_DIR)).map((p) => p.data).filter((d) => d.platform === 'instagram' && !isReelItem(d));
   return posted.sort((a, b) => new Date(a.postedAt) - new Date(b.postedAt)).slice(-n);
 }
 
@@ -1071,7 +1073,40 @@ async function resolveTargets(argv) {
   return { targetPaths: rawPaths.map((a) => (path.isAbsolute(a) ? a : path.resolve(ROOT, a))) };
 }
 
+/**
+ * The gates of a reel. The caption meets the same voice, opener, critique and
+ * judge rules as a photo's; pairing and the picture rules do not apply (a reel
+ * is one item for every platform, and its video is our own render). Bounds are
+ * checked from the recorded facts here; the judge and the poster hash the file.
+ */
+export async function checkReelDraft(target, { allQueue, allPosted = [], allFailed, openerContext = [], activeLessonIds = [], params = PARAMS, requireJudge = false, judgeKey = '', now = Date.now() }) {
+  const { file, data } = target;
+  const name = path.basename(file);
+  const findings = validateReelItem(data, { file: name }).map((f) => `reel: ${f}`);
+  if (!params.media.allowedKinds.includes('reel')) findings.push('reel: reels are not allowed yet; `reel` is missing from media.allowedKinds in social/strategy-params.json.');
+  if (findings.some((f) => /^reel: (body|reelId|video)/.test(f))) return findings;
+  // A reel that was given up may still be live, so failed/ counts as well.
+  const others = [...allPosted, ...(allFailed ?? (await readJsonDir(FAILED_DIR))), ...allQueue.filter((q) => path.basename(q.file) !== name)].filter((p) => isReelItem(p.data));
+  const twin = others.find((p) => p.data.reelId === data.reelId || p.data.video?.sha256 === data.video.sha256);
+  if (twin) findings.push(`reel: the same piece or the same video is already in ${twin.file}; a reel goes out once.`);
+  // The poster recognises a reel on a platform by its caption, so two reels may never share one.
+  const echo = others.find((p) => sameCaption(p.data.body, data.body));
+  if (echo) findings.push(`reel: the caption is the same as in ${echo.file}; every reel needs its own.`);
+  return [
+    ...findings,
+    ...(await checkVoice(file, data.body)),
+    ...checkOpeners(file, data, openerContext, params),
+    ...checkCritique(data, { activeLessonIds }),
+    ...checkVoiceStyle(data, allPosted.map((p) => p.data), { now }),
+    ...checkJudge(data, { required: requireJudge, key: judgeKey, file: name }),
+  ];
+}
+
 export async function checkDraft(target, { allQueue, allPosted = [], openerContext, recentIg, activeLessonIds = [], params = PARAMS, imageContext = null, requireJudge = false, judgeKey = '', now = Date.now(), videoLibrary = VIDEO_LIBRARY }) {
+  if (isReelItem(target.data)) return checkReelDraft(target, { allQueue, allPosted, openerContext, activeLessonIds, params, requireJudge, judgeKey, now });
+  // A reel can neither complete a photo pair nor break one.
+  allQueue = allQueue.filter((q) => !isReelItem(q.data));
+  allPosted = allPosted.filter((p) => !isReelItem(p.data));
   const schemaFindings = checkSchema(target.data);
   if (schemaFindings.length) return schemaFindings; // other rules assume a valid shape — don't risk a confusing crash/misfire
 

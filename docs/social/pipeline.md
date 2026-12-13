@@ -88,7 +88,12 @@ repo secrets `IG_ACCESS_TOKEN`, `IG_BUSINESS_ACCOUNT_ID`. X posts can carry
 images too (as of 2026-08-11, WS1+WS5 — up to 4, uploaded via the v1.1 media
 endpoint in `scripts/social/lib/platforms.mjs`).
 
-**Video (owner decision 2026-12-02, `docs/decisions.md`, issue #7318): allowed
+**Reels (2026-12-13) are a separate path: one item for Instagram, Facebook and
+TikTok, with our own music, its own daily slot and its own records. Built and
+switched off: [`reels.md`](reels.md).** A posted reel is not a photo post: it
+does not use the photo slot, count in a pair or get the Facebook cross-post below.
+
+**Silent library video (owner decision 2026-12-02, `docs/decisions.md`, issue #7318): allowed
 on Instagram and X; the poster can send one, nothing can queue one yet.** The rules: only our own silent render of
 the live site, never downloaded or re-uploaded official or broadcast footage
 and never music; a video is a library asset
@@ -209,6 +214,11 @@ of the switch and the gates, the image send paths refuse any file that is not
 image. The same-picture guard and the posted-image ledger read a video item by
 its poster, and the Discord approval brief shows the poster under a
 "VIDEO, N s" line that links the `.mp4`.
+
+**The Instagram record is written before the Facebook step (2026-12-13).** Until
+the Page answers, the record says in `facebookError` that the run stopped there,
+so a run killed at that moment cannot post to Instagram again. The ledger is
+pushed for a cancelled post step too.
 
 **Facebook Page cross-posting (2026-07-17):** every Instagram post also
 posts to the linked Facebook Page's own feed as a genuinely separate post —

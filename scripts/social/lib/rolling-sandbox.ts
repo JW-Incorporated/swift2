@@ -46,7 +46,7 @@ export function stepScript(name: string): string {
   return body.join('\n');
 }
 
-const GH_STUB = [
+export const GH_STUB = [
   'gh() {',
   '  echo "$*" >> "$GH_STUB_LOG"',
   '  case "$1 $2" in',

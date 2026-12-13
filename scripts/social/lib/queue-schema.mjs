@@ -28,6 +28,7 @@ import { SOCIAL_APPROVERS } from './approvers.mjs';
 import { approvalStatus, NEWS_EXTRA_SLOT } from './queue.mjs';
 import { creditsMatch, isBlockedPhotoEntry } from './photo-library.mjs';
 import { validateVideoItem } from './video-item.mjs';
+import { isReelItem, validateReelItem } from './reel-item.mjs';
 
 /** Platforms the poster can actually publish to (post-queue.mjs's postOne). */
 export const PLATFORMS = ['x', 'instagram'];
@@ -501,11 +502,16 @@ export function findCritiqueIssues(item, { activeLessonIds = [] } = {}) {
  * check-drafts.mjs's complementary draft-time gate; this one only answers
  * "can the platform API accept this at all".
  */
-export function validateQueueItem(item, { activeLessonIds = [] } = {}) {
+export function validateQueueItem(item, { activeLessonIds = [], file } = {}) {
   const findings = [];
 
   if (item === null || typeof item !== 'object' || Array.isArray(item)) {
     return ['not a JSON object'];
+  }
+  // A reel has its own shape: several targets, no platform, a video that is not in git.
+  if (isReelItem(item)) {
+    const status = item.approval === undefined ? { ok: true } : approvalStatus(item, { approvers: SOCIAL_APPROVERS });
+    return [...validateReelItem(item, { file }), ...findCritiqueIssues(item, { activeLessonIds }), ...(status.ok ? [] : [`approval: ${status.reason}`])];
   }
 
   // --- platform -----------------------------------------------------------
