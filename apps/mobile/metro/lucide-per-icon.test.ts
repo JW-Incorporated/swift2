@@ -49,15 +49,18 @@ describe('lucide-per-icon', () => {
   it('resolves every icon the shared UI uses, so the barrel never ships', () => {
     const offenders: string[] = [];
     let rewritten = 0;
-    for (const file of [...sourceFiles(join(repoRoot, 'packages/ui/src')), ...sourceFiles(join(here, '../dom'))]) {
+    const dirs = ['packages/ui/src', 'packages/experience/src', 'packages/shared/src', 'packages/content/src', 'apps/mobile/dom'];
+    for (const file of dirs.flatMap((dir) => sourceFiles(join(repoRoot, dir)))) {
       const code = readFileSync(file, 'utf8');
-      if (!/from ['"]lucide-react['"]/.test(code)) continue;
+      if (!/['"]lucide-react['"]/.test(code)) continue;
       const out = transform(code);
       if (out.includes('lucide-react/dist/esm/icons/')) rewritten += 1;
       const left = [...out.matchAll(/import (?!type )([^;]*?) from ["']lucide-react["']/g)].map((m) => m[1]);
       if (left.some((s) => s.replace(/[{}\s]/g, '').length > 0 && !/^\{\s*(type \w+(,\s*)?)+\s*\}$/.test(s))) {
         offenders.push(file);
       }
+      // Forms the plugin does not rewrite.
+      if (/export (?!type )[^;]*? from ["']lucide-react["']|(?:import|require)\(\s*["']lucide-react["']/.test(out)) offenders.push(file);
     }
     expect(offenders).toEqual([]);
     expect(rewritten).toBeGreaterThan(10);
