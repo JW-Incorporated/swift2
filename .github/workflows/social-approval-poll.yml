@@ -178,7 +178,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Say which reels, carousels and stories wait without a message
+      - name: Read the poster's newest records
+        run: node scripts/social/rolling-view.mjs social-poster/state-rolling
+      - name: Say which reels, carousels and stories wait without a message, or went nowhere after the yes
         env:
           GH_TOKEN: ${{ github.token }}
           SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
