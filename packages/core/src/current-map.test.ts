@@ -92,6 +92,8 @@ describe('Current-tier row mappers', () => {
       verifiedAt: '2026-11-08T12:00:00.000Z',
     });
     const legacy = mapCurrentItem(base);
+    const facts = [{ id: 'f1', claim: 'a', attribution: 'People' }, { id: 'f2', claim: 'b', attribution: 'Page Six' }];
+    expect(mapCurrentItem({ ...base, facts }).facts).toEqual([facts[0]]);
     expect(legacy.embed).toBeUndefined();
     expect(legacy.mediaKind).toBeUndefined();
     const bad = mapCurrentItem({ ...base, media_kind: 'gif', embed: { provider: 'vimeo', videoId: 'x' } });

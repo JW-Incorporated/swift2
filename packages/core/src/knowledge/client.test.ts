@@ -28,6 +28,7 @@ function makeQueryBuilder(rows: unknown[]) {
   let result = [...rows] as Record<string, unknown>[];
   const builder = {
     select: () => builder,
+    or: () => builder, // expiry filter: every fixture row is unexpired
     eq: (col: string, val: unknown) => {
       result = result.filter((r) => r[col] === val);
       return builder;
@@ -332,10 +333,9 @@ describe('getRecentItems', () => {
     const six = { name: 'Page Six', url: 'https://news.google.com/rss/articles/six', tier: 'unverified' };
     const tmz = { name: '', url: 'https://www.tmz.com/a', tier: 'unverified' };
     const people = { name: 'People', url: 'https://people.com/a', tier: 'established' };
-    const facts = [{ id: 'f1', claim: 'a', attribution: 'People' }, { id: 'f2', claim: 'b', attribution: 'Page Six' }];
-    const db = fakeDb({ current_item: [itemRow({ id: 'mixed', sources: [six, people, tmz], facts }), itemRow({ id: 'gossip', sources: [six, tmz] })] });
+    const db = fakeDb({ current_item: [itemRow({ id: 'mixed', sources: [six, people, tmz] }), itemRow({ id: 'gossip', sources: [six, tmz] })] });
     for (const result of [await getRecentItems(db, 7), await getCurrentItems(db, 'tloas')]) {
-      expect(result.map((r) => [r.id, r.sources, r.facts])).toEqual([['mixed', [people], [facts[0]]]]);
+      expect(result.map((r) => [r.id, r.sources])).toEqual([['mixed', [people]]]);
     }
   });
 

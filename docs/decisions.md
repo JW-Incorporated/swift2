@@ -143,6 +143,29 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — Gossip outlets are never a news source: one refused list, applied when loading and when serving
+
+**Why.** The owner's rule is no gossip-site sourcing. The code only kept those outlets out of the `established` list, so they still counted as unverified sources: they could be one of the two hosts that clear the floor, their text reached the writer, and merges added them to the card. On 2026-12-12 three live items credited Page Six or Us Weekly.
+
+**Decision (Claude, reversible; applies the owner's rule).** `packages/shared/src/refused-outlets.ts` is the one list, by host and by full name: Page Six, TMZ, Daily Mail, Us Weekly, Radar Online, In Touch Weekly, OK! Magazine, Hollywood Life. These are the gossip names already in the 2026-12-02 refusals or in `significance-rules.ts`.
+
+- **Loading a story** (before the floor, extraction and merging): their articles, links and lead picture are dropped. A story only they carry is finished as `held: refused_outlets_only`, before any model call. It re-opens when its other sources clear the floor.
+- **Repeated claims.** A fact another outlet credits to a refused one is dropped. If it is the first fact, the one the headline rests on (best headline match in 32 of 36 sampled stories), the story is held.
+- **Grouping sources.** When a refused outlet and another carry the same article, the other one keeps the credit.
+- **Serving** (`packages/core`): their credits and facts leave every live card with no data change. A card with no other source is not served.
+
+**Where the line is.** Not refused, still unverified as before: Yahoo, AOL, E! News, InStyle, Cosmopolitan. The 2026-12-02 entry refused them the `established` tier, not a place on a card. Yahoo and AOL mostly carry other newsrooms' stories. New York Post, The Sun and The Mirror are not on the list either: no decision names them. Deuxmoi is left out because a 2026-07-09 ruling allows it when labelled. Curated vault content is untouched.
+
+**Names.** Google News often gives only a publisher name. It must equal a full name on the list, ignoring case and punctuation. "In Touch" and "OK!" alone do not match, because other publishers and headlines use those words.
+
+**Measured (51 live items, 2026-12-12).** Three cards lose credits (VMAs Video of the Year, the Saturday Night Live cameo, Travis Kelce on the wedding). None loses its last source, and all 51 pass the publish gate as before. The Saturday Night Live text also names Page Six; `scripts/news/batches/2026-12-12-refused-outlet-credit.json` removes that sentence when it is applied.
+
+**Known limit.** A Page Six story republished on Yahoo under Yahoo's name cannot be recognised, unless a fact credits Page Six.
+
+**Reversal.** Revert the PR; stored rows were not changed.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.
