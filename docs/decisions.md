@@ -7,6 +7,18 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Social growth engine: video first, more formats, more places (amends 2026-12-02 and 2026-08-11)
+
+**Decision (owner).** Build fully automated social content at a set weekly volume: short videos that show off the site, posts that link old stories to new ones, the newest and the archive stories, on Instagram, Facebook and TikTok, and posts in popular Facebook groups. Plan: `docs/specs/2026-12-13-social-growth-engine.md`.
+
+- **Amends 2026-12-02 (video is silent).** Our own renders may carry music that our own code generates. Samples, her songs, imitations of them and downloaded footage stay out.
+- **Amends 2026-08-11 (nothing is automated in Facebook groups).** The owner asked for group posts. There is no API, so they run in a signed-in browser, each group's exact rules are kept in code, and nothing is posted before those rules are recorded.
+- **Unchanged:** topic guardrails, photo rules, `SOCIAL_FREEZE`, the judge and signed approval. New accounts stay with the owner.
+
+**Why.** In the last 30 days all 66 posts were single still photos and recorded reach was 0. Short video is what platforms show to people who do not follow us yet. **Alternatives considered:** more photos a day (same audience of a few followers); paid promotion (not asked for); AI-generated video (rejected: the site is the thing to show, and AI images of her are banned).
+
+---
+
 ## 2026-12-13 — "This week's news" labels rumors, never reported or confirmed stories
 
 **Decision (owner).** A row in "This week's news" wears a label when its item is a rumor. `reported` (nearly every item) and `confirmed` rows wear none.

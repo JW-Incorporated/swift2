@@ -1,0 +1,93 @@
+# Social growth engine
+
+Status: owner asked for it 2026-12-13 ("develop a complete plan ... begin executing"). Owner of the plan: Claude. Decision entry: `docs/decisions.md` 2026-12-13.
+
+## 1. The problem
+
+In the 30 days to 2026-12-13 we published 33 pairs on Instagram and X. All 66 posts were one still photo. Followers: Instagram 4, Facebook 11, X 1. Recorded reach in December: 0. No video, carousel or story went out, and nothing was published where fans already gather.
+
+More stills will not fix that. Feed photos mostly reach people who already follow. Short video is the format that platforms show to strangers, and communities are where strangers already are. We have three assets that few fan accounts have: a site worth filming, an archive of 800+ sourced stories, and links between them.
+
+## 2. Principles
+
+1. **Video first, one master, many outlets.** Each piece is rendered once at 1080x1920 and published everywhere.
+2. **The first two seconds decide.** Open on motion and a question or a surprising fact. Never open on a logo, a title card or a slow scroll.
+3. **Code owns facts; models choose and phrase.** Every on-screen claim is a field of a vault story or live item. A gate compares each name, number and date with the source. An unconfirmed item is never used in a video.
+4. **Official API where one exists.** A signed-in browser only where none does.
+5. **No double posts.** A ledger key per piece, platform and slot. An unclear result is checked on the platform, never retried blindly.
+6. **Every piece gives something.** It must be worth watching for someone who never visits the site.
+7. **Measure from the first post** and move the mix by results, within hard limits.
+
+## 3. What we make
+
+| Format | What it is | Source | Start | Target per week |
+|---|---|---|---|---|
+| **Site cut** | 12-20 s, fast cuts on the beat through real site features: era worlds, the timeline, Clue Web, the threads, runway | Scripted captures of the live site | 2 | 3 |
+| **Then / Now** | 10-18 s. Today's story opens, the site rewinds to the older story it echoes, and the link is named | Link engine (section 4) | 2 | 4 |
+| **This week in Taylor** | 20-30 s. The three to five biggest stories, newest first | Live feed, tiers 1 and 2 | 1 | 1 |
+| **News flash** | 8-12 s, within hours of a tier 1 or 2 story | News worker | when it happens | when it happens, 1 a day at most |
+| **On this day** | 8-12 s from the archive | Dated stories | 2 | 3 |
+| **Clue file** | 12-18 s. One clue, its payoff, and a question for the viewer | Clue pairs, confirmed only, or clearly labelled theory | 1 | 2 |
+| **Carousel** | 5-8 slides: an era's looks, a timeline, a "did you know" | Vault | 1 | 2 |
+| **Daily story** | "Which era?", polls by text, today's date in the past, the newest reel | All of the above | 5 | 14 |
+
+Start: about 9 feed pieces a week. Target: 14 to 16, reached only while quality holds. Still photos continue for event news and drop to a minority.
+
+## 4. The link engine (old story to new story)
+
+For each new story, score every older vault story on typed links, each of which can be stated as a fact:
+
+- same person, place, venue, song, album, designer or garment, award, brand, collaborator
+- same calendar day, or a round number of years or days apart
+- an existing hand-made link: `relatedIds`, a clue pair, a thread, a motif
+- a first, a return or a repeat ("the last time she was here was ...")
+
+The score favours rare links (a venue seen twice beats "both mention Travis"), distance in time, a good photo on both sides, and no use in the last 60 days. Output: the pair, the link type, the evidence fields on both sides, and one sentence filled from a template. A model may rank the top five and polish the sentence. A gate rejects any word of fact that is not in the evidence. No link above the bar means no post.
+
+The same engine can later fill "Echoes" on the site's story pages.
+
+## 5. Where it goes
+
+| Outlet | How | State |
+|---|---|---|
+| Instagram reels, carousels, stories | Official API, existing poster | Reel sending is built and switched off. Carousels and stories to build |
+| Facebook Page | Official API | Photo cross-post fixed, live proof due 2026-12-13 22:00 UTC. Then reels |
+| X | Official API | Video sending built and off. Lowest priority |
+| TikTok | Account needed (owner). First by signed-in browser or draft upload; the official posting API needs an app audit for public posts | To build |
+| YouTube Shorts | Same master. Account and API audit needed | After TikTok |
+| Facebook groups | Section 6 | To build |
+
+## 6. Facebook groups
+
+There is no API: Meta closed it in 2024. The only route is a signed-in browser on the owner's account, which the owner has asked for. The account is also used by another project, so the two share one daily cap and never run at the same time.
+
+- **A registry of groups with their exact rules in code**: links allowed or not, promotion days, topics, post approval, wording. A post that breaks a rule of that group cannot be built for it.
+- **Value first.** The post stands on its own: a Then / Now pair, a quiz, a timeline. The site is named only where the rules allow it, as our own fan-made site.
+- **Pacing to start**: one post per group per week, two groups a day, never the same piece in two groups on one day. Joining is paced too.
+- **Full stop** for 24 hours on any Facebook warning; a group that removes a post is paused until a person looks.
+- **Answers matter.** Replies to our posts go to the owner's panel with a draft.
+- First step: a list of candidate groups with size, activity and rules. Nothing is posted until a group's rules are in the registry.
+
+## 7. Limits that stay
+
+Guardrails on topics, photo credit, no AI images of Taylor, no fan edits, `SOCIAL_FREEZE`, the judge and signed approval all apply to every new format. Music is original and generated by our own code, with no samples, no songs of hers and no imitation of them. No downloaded official footage. Videos carry no claim from an item marked reported without saying who reported it.
+
+## 8. Measuring
+
+Daily per piece: reach, views, average watch time, share of viewers past 3 seconds, saves, shares, comments, profile visits, follows, and site visits through a tagged link. Weekly: the mix moves by at most 20% towards formats that hold viewers and win follows; a format below half of the median for three weeks is dropped or redesigned. Facebook groups are judged by comments and site visits, and by removals.
+
+First targets, for 30 days after the first reel: a median reel reach above 100 on Instagram, average watch time above 40% of the length, and at least one comment on half of the pieces. Follower count is tracked but is not the first target.
+
+## 9. Phases
+
+1. **Show it (now).** Reel studio: scripted site captures, beat-cut editing, generated music. Three site cuts for the owner to judge the look. Link engine with ten real pairs. Candidate groups.
+2. **Switch on (after the owner likes the look).** Reels on Instagram and Facebook, daily stories, metrics per piece.
+3. **Automate.** Weekly planner fills the slots, renders, judges, approves through Tree's signed workflow and posts. Then / Now and On this day run by themselves.
+4. **Spread.** TikTok, then groups from the registry, then Shorts.
+5. **Tune.** The weekly review moves the mix. Echoes on the site.
+
+**What needs the owner**: judge the look once, create or sign in to a TikTok account, confirm the groups. Everything else runs without him.
+
+## 10. Touch set
+
+New code lives in `scripts/social/studio/**` (capture, edit, music, render), `scripts/social/links/**` (link engine) and `scripts/social/groups/**`. The existing poster, queue schema, approval and judge are extended, not duplicated. Renders run on a CPU, no GPU and no AI video.
