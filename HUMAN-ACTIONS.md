@@ -2,57 +2,9 @@
 
 <!-- ha-format: 2 -->
 
-> **23 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **8 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
-
-## #186 🟡 [DECIDE] #7505 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-11 -->
-<!-- marjorie-chase: 96h issue=7505 -->
-<!-- ha verify: issue-closed 7505 -->
-
-**Why:** Marjorie dispatched it on 2026-12-07 (founder-decision: may Marjorie greenlight her own small, reversible build tickets (era pa…). Nothing has moved since 2026-12-07. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #7505 under stalled.
-
-## #183 🟡 [DECIDE] #7225 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-04 -->
-<!-- marjorie-chase: 96h issue=7225 -->
-<!-- ha verify: issue-closed 7225 -->
-
-**Why:** Marjorie dispatched it on 2026-11-30 (Give each era its own page Google can read (/era/<id>) and list them in the sitemap). Nothing has moved since 2026-11-30. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #7225 under stalled.
-
-## #182 🟡 [DECIDE] #6659 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-04 -->
-<!-- marjorie-chase: 96h issue=6659 -->
-<!-- ha verify: issue-closed 6659 -->
-
-**Why:** Marjorie dispatched it on 2026-11-06 (e2e: vault moment-detail dialog flaky/failing on desktop-chrome (3 scheduled runs in a ro…). Nothing has moved since 2026-11-30. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #6659 under stalled.
-
-## #180 🟡 [DECIDE] #7218 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-04 -->
-<!-- marjorie-chase: 96h issue=7218 -->
-<!-- ha verify: issue-closed 7218 -->
-
-**Why:** Marjorie dispatched it on 2026-11-29 (Fix unhandled timer error in keyboard-inset test failing the Vault Run gate). Nothing has moved since 2026-11-29. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #7218 under stalled.
 
 ## #179 🟡 [DECIDE] #7201 has had no activity for 4 days (~2 min)
 <!-- ha filed=2026-12-04 -->
@@ -66,95 +18,18 @@
 
 **Worked if:** the next brief no longer lists #7201 under stalled.
 
-## #178 🟡 [DECIDE] #7153 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-04 -->
-<!-- marjorie-chase: 96h issue=7153 -->
-<!-- ha verify: issue-closed 7153 -->
-
-**Why:** Marjorie dispatched it on 2026-11-26 (Fix leaked keyboard-inset timer that fails the vitest gate (unhandled ReferenceError)). Nothing has moved since 2026-11-28. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #7153 under stalled.
-
-## #163 🟢 [UPGRADE] Add the two public Supabase secrets the social sensors read (~5 min)
-<!-- ha filed=2026-12-03 -->
-<!-- ha verify: secret-exists NEXT_PUBLIC_SUPABASE_ANON_KEY -->
-
-**Why:** The social event-mode sensor reads `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Neither secret exists, so since 2026-09-22 it has reported "normal" every day and event mode can never start (#7389).
-
-**Steps:**
-1. Open https://supabase.com/dashboard, the Long Live project, Project Settings, API Keys. Copy the Project URL and the Publishable key (starts `sb_publishable_`). Not the secret key.
-2. Open https://github.com/JW-Incorporated/swift2/settings/secrets/actions and click "New repository secret".
-3. Name `NEXT_PUBLIC_SUPABASE_URL`, value the Project URL, "Add secret".
-4. "New repository secret" again. Name `NEXT_PUBLIC_SUPABASE_ANON_KEY`, value the Publishable key, "Add secret".
-5. Do not copy the value from Vercel: per #148 that one holds a secret key.
-
-**Worked if:** both names show under Repository secrets and the next `social-event-status` run logs real event data.
-
-## #158 🟡 [DECIDE] GitHub now blocks the workflows that judge social drafts and auto-merge content (~1 min)
-<!-- ha filed=2026-12-02 -->
-<!-- ha verify: workflow-green auto-merge-content.yml -->
-
-**Why:** Since 2026-12-02 GitHub blocks `pull_request_target` workflows on public repos. Ours are the social draft judge, the approval notice and content auto-merge. No draft can be judged, so no post goes out from 12-03, and content PRs stop landing on their own.
-**Steps:**
-1. Optional: read issue #7355 for the evidence and both options.
-2. Decide: `allow` — Claude re-allows that trigger for those 3 workflow files only (undo: delete the policy); `rebuild` — keep the block and rework them (days; posts need your ✅ meanwhile).
-**Worked if:** A new `auto-merge-content` run on a pull request starts and finishes green instead of `startup_failure`.
-
-## #153 🟡 [DECIDE] Close or route Tree's 9 stuck draft PRs (stale-PR budget over for 26+ days) (~5 min)
-<!-- ha filed=2026-11-24 -->
-
-**Why:** The work-ownership check has flagged too many stale PRs every day since 2026-10-29 (26 days straight) — 8 are Tree's own daily-draft/expire PRs from Oct 9-20 that never merged or closed, plus Tree's weekly-plan PR. Marjorie cannot close another desk's PRs herself.
-**Steps:**
-1. Open each PR and either merge it (if still worth posting) or close it: #5443, #5495, #5998, #6027, #6057, #6094, #6112, #6141, #6744.
-2. Decide: `close-all` — close every PR above as expired; `route` — send to Tree's desk to find why they never auto-closed.
-**Worked if:** `node scripts/check-work-ownership.mjs` shows stalePr at or under its budget (9).
-
-## #152 🔴 [BLOCKING] Give every story on the site its own web address Google can find (~5 min)
-<!-- ha filed=2026-11-14 -->
-<!-- ha verify: issue-closed 6306 -->
-
-**Why:** Search engines see the whole site as one page, so none of the stories we publish can be found by a fan searching Google (search sent just 3 of 30 pageviews last week). This is the week's growth bet 3; it is already decided and only needs one Claude Code session to build.
-**Steps:**
-1. Open Claude Code in Documents\Claude\Projects\Swift2.
-2. Paste the prompt from issue #6306 (the copy button on its code block) and let it run.
-**Worked if:** Issue #6306 is closed — moments and eras have their own web addresses with unique titles, listed in the sitemap.
-
-## #151 🔴 [BLOCKING] Fix the build fleet that runs green but ships no dispatched work (~10 min)
-<!-- ha filed=2026-11-14 -->
-<!-- ha verify: issue-closed 6690 -->
-
-**Why:** The engineering fleet completes every run green but lands no dispatched ticket — 39 are stuck (oldest 27 days), including 3 of this week's growth priorities. Until the pipeline is fixed, re-dispatching does nothing and growth work cannot ship. The ops-fixer already tried and got stuck.
-**Steps:**
-1. Open Claude Code in Documents\Claude\Projects\Swift2.
-2. Paste the prompt from issue #6690 (the copy button on its code block) and let it run.
-**Worked if:** Issue #6690 is closed — an eligible build ticket produces a PR or a logged, surfaced skip reason, and the backlog starts draining.
-
-## #150 🔴 [BLOCKING] Replace the Awin API token so the merch sync runs again (~5 min)
+## #150 🟢 [UPGRADE] Replace the Awin API token so the merch sync runs again (~5 min)
 <!-- ha filed=2026-11-11 -->
 <!-- ha verify: workflow-green merch-awin-sync.yml -->
 
-**Why:** merch-awin-sync has failed every run since early November with `Awin programme request failed (401)`: Awin is rejecting the stored token. Until it is replaced, Awin merch programmes and links stop refreshing (#6660, watchdog #6624).
+**Why:** Not needed now: the Awin sync was paused on 2026-12-12 until there is an audience. Do this before it resumes. Awin has rejected the stored token (401) on every run since early November, so programmes and links cannot refresh (#6660).
 **Steps:**
 1. Sign in at https://ui.awin.com, open the account menu (top right) and choose `API Credentials`.
 2. Create a new token (or copy the current one if it is shown as active) and copy it.
 3. Open https://github.com/JW-Incorporated/swift2/settings/secrets/actions and click `AWIN_API_TOKEN`.
 4. Click Update secret, paste the token, click Update secret.
-5. Open https://github.com/JW-Incorporated/swift2/actions/workflows/merch-awin-sync.yml and click Run workflow.
+5. In Claude Code (Swift2), say: "HA #150: the Awin token is replaced, turn MERCH_AWIN_SYNC_ENABLED back on and run the sync".
 **Worked if:** The newest merch-awin-sync run on that page is green.
-
-## #149 🔴 [BLOCKING] Add SOCIAL_JUDGE_KEY to the social environment (~3 min)
-<!-- ha filed=2026-11-08 -->
-<!-- ha verify: secret-exists SOCIAL_JUDGE_KEY -->
-
-**Why:** Unsigned judge scores are re-judged every run, so approval is not enforced (`judge not enforced`) AND a premature approve run stamps, then dies when the re-judge moves the PR head: 2 posts last week vs 12 (#6890). Fixing the key fixes both.
-**Steps:**
-1. In PowerShell run `[Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Maximum 256 }))` and copy the output.
-2. Open https://github.com/JW-Incorporated/swift2/settings/environments and click `social`.
-3. Under Environment secrets click Add environment secret, Name `SOCIAL_JUDGE_KEY`, paste the value, click Add secret.
-**Worked if:** Settings > Environments > social lists SOCIAL_JUDGE_KEY under Environment secrets.
 
 ## #148 🟢 [UPGRADE] Swap the site's Supabase key from secret to publishable (~10 min)
 <!-- ha filed=2026-11-04 -->
@@ -166,15 +41,6 @@
 3. Vercel → swift2-web → Settings → Environment Variables → NEXT_PUBLIC_SUPABASE_ANON_KEY (Production) → Edit → paste it → Save.
 4. Vercel → Deployments → latest Production → Redeploy.
 **Worked if:** https://www.longlivets.com/vault/live/tloas still returns 95+ items after the redeploy.
-
-## #146 🟡 [DECIDE] PR #5662 (expo bump) stuck red 10 days (~5 min)
-<!-- ha filed=2026-10-23 -->
-
-**Why:** Watchdog alert #6210 flags `dependabot/npm_and_yarn/expo-58.0.7` (PR #5662) blocked on failing checks (`Build (b) DOM entry,build,build-full,parity-gate`) for 10 days, past the 7-day threshold with no agent returning to fix it; auto-merge correctly refuses to land it red.
-**Steps:**
-1. Open https://github.com/JW-Incorporated/swift2/pull/5662 and review the failing checks.
-2. Decide: `fix` — assign a session to repair the expo 58 upgrade; `close` — abandon this bump for now; `wait` — leave it, Dependabot may supersede it.
-**Worked if:** PR #5662 is closed, merged, or superseded by a newer Dependabot PR.
 
 ## #144 🔴 [BLOCKING] Run or repair this week's automated Facebook export (~10 min)
 <!-- ha filed=2026-10-22 -->
@@ -193,28 +59,6 @@ task, checkpoint, 2FA prompt, CAPTCHA or expired DPAPI credential.
 **Worked if:** the current `FB group export due — week of ...` issue closes
 with uploaded/not-member counts and no group says `failed`.
 
-## #140 🟡 [DECIDE] #5900 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-10-20 -->
-<!-- marjorie-chase: 96h issue=5900 -->
-
-**Why:** Marjorie dispatched it on 2026-10-15 (routine failure: routine-marjorie-ask-response 2026-10-15). Nothing has moved since 2026-10-16. Holder: PR #5995 awaiting review.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #5900 under stalled.
-
-## #139 🟡 [DECIDE] #5980 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-10-20 -->
-<!-- marjorie-chase: 96h issue=5980 -->
-
-**Why:** Marjorie dispatched it on 2026-10-16 (link-sweep: dead citation URL in tortured-poets.mjs (The Bolter)). Nothing has moved since 2026-10-16. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #5980 under stalled.
-
 ## #138 🟢 [UPGRADE] Let Instagram posts also post to the Facebook Page (~10 min)
 <!-- ha filed=2026-10-19 -->
 
@@ -229,21 +73,10 @@ with uploaded/not-member counts and no group says `failed`.
 
 **Worked if:** the next Instagram post's poster run logs no "Facebook Page cross-post failed" warning.
 
-## #134 🟡 [DECIDE] #5538 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-10-16 -->
-<!-- marjorie-chase: 96h issue=5538 -->
-
-**Why:** Marjorie dispatched it on 2026-10-11 (weekly scorecard: map legacy campaign prefixes to pillars — 9 of 13 measured posts read a…). Nothing has moved since 2026-10-11. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #5538 under stalled.
-
-## #126 🔴 [BLOCKING] Affiliate accounts: Awin joins and the Amazon store ID (~20 min)
+## #126 🟢 [UPGRADE] Affiliate accounts: Awin joins and the Amazon store ID (~20 min)
 <!-- ha filed=2026-10-14 -->
 
-**Why:** Merch cards can't carry affiliate links until the Awin and Amazon IDs are set in Vercel. Also, with 0 joined Awin advertisers no product index is built, so merch-matcher-authoring fails every run (watchdog #6214) until at least one join below is approved.
+**Why:** Not needed now: the extra merch jobs were paused on 2026-12-12 until there is an audience. Do this before they resume. Merch cards can't earn until the Awin and Amazon IDs are set, and merch-matcher-authoring fails until at least one join below is approved.
 **Steps:**
 1. Go to https://ui.awin.com and note your Publisher ID.
 2. Join these advertisers: agolde.com, alamourthelabel.com, clubllondon.us, jenniferbehr.com, meshki.us.
@@ -252,10 +85,10 @@ with uploaded/not-member counts and no group says `failed`.
 5. Paste both IDs in the Swift2 pipeline PM chat.
 **Worked if:** The PM confirms NEXT_PUBLIC_AWIN_ID and NEXT_PUBLIC_AMAZON_ASSOCIATES_TAG are set in Vercel.
 
-## #100 🔴 [BLOCKING] iOS-1: test the new app on iPhone + iPad (~40 min)
+## #100 🟢 [UPGRADE] iOS-1: test the new app on iPhone + iPad (~40 min)
 <!-- ha filed=2026-10-04 -->
 
-**Why:** One UI's iOS-1 gate. All new screens (Waves 1–4) shipped by OTA on TestFlight build 38; nothing more is built on iOS until iPhone and iPad are checked.
+**Why:** Not needed now: app releases were paused on 2026-12-12 until there is an audience. Do this before they resume. It is One UI's iOS-1 gate: nothing more is built on iOS until iPhone and iPad are checked.
 
 **Steps:**
 1. iPhone (coordinate with the iPhone tester) and your iPad: open TestFlight → Long Live → Install/Update.
@@ -268,7 +101,7 @@ with uploaded/not-member counts and no group says `failed`.
 ## #99 🟢 [UPGRADE] Send two app IDs so longlivets.com links open the app (~5 min)
 <!-- ha filed=2026-10-04 -->
 
-**Why:** One UI H6 (universal links) needs the Apple Team ID and the Play app-signing SHA-256 in the link files. Not needed until Wave 3; nothing is blocked yet.
+**Why:** Not needed now: app work was paused on 2026-12-12 until there is an audience. Do this before it resumes. Universal links (One UI H6) need the Apple Team ID and the Play app-signing SHA-256 in the link files.
 
 **Steps:**
 1. Open https://developer.apple.com/account → Membership details → copy the 10-character Team ID.

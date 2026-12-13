@@ -167,9 +167,15 @@ jobs:
       # regenerated from a stale tree can't silently revert a security bump the
       # moment `build` goes green — the exact #1903 failure. `--depth=1` is
       # enough: the script only reads `FETCH_HEAD:package-lock.json`.
+      # A push to main compares with the main it replaced, not the live tip: by
+      # the time this step runs a later merge may have bumped a dependency, and
+      # against that tip THIS commit reads as a downgrade it never made (5 red
+      # main runs, 2026-11-18 to 2026-12-02).
       - name: Guard against dependency downgrades vs main
+        env:
+          DOWNGRADE_BASE: ${{ github.event_name == 'push' && github.event.before || 'main' }}
         run: |
-          git fetch --no-tags --depth=1 origin main
+          git fetch --no-tags --depth=1 origin "$DOWNGRADE_BASE"
           npm run check:no-downgrade -- --base-ref FETCH_HEAD
       # Voice gate (#461 / #1917 / #1918): house style is "Taylor," not "Swift."
       # This gate used to be enforced only by Karen's scan — which went weekly

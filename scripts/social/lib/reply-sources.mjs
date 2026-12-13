@@ -1,8 +1,9 @@
 // Read-only Graph API collectors for the reply notifier (scripts/social/
 // reply-notifier.mjs): comments + replies on our recent Instagram media,
 // Instagram mentions/tags, and comments on our Facebook Page posts. Nothing
-// here writes to a platform, and nothing here is on the posting path — it only
-// imports GRAPH_VERSION from platforms.mjs so the API version stays one number.
+// here writes to a platform. The posting path uses one thing from here: makeGraph's
+// `exchangePageToken`, for the Facebook cross-post. GRAPH_VERSION comes from
+// platforms.mjs so the API version stays one number.
 //
 // Every collector returns normalized items:
 //   { id, source, kind, username, text, permalink, postSnippet, timestamp }
@@ -47,7 +48,7 @@ export function newBudget(max = MAX_CALLS_PER_RUN) {
 
 export function scrub(message, token) {
   let out = String(message ?? '');
-  if (token) out = out.split(token).join('[token]');
+  if (token) out = out.split(token).join('[token]').split(encodeURIComponent(token)).join('[token]');
   return out.replace(/access_token=[^&\s"']+/g, 'access_token=[token]');
 }
 
@@ -130,12 +131,23 @@ export function makeGraph({
   }
 
   /**
-   * The PAGE access token for `pageId`, from `/{page-id}?fields=access_token`
-   * with the user token — Page-scoped reads (Page posts/comments, IG DMs) are
-   * served with it, and a user token alone is rejected there ("Invalid OAuth
-   * 2.0 Access Token"). Costs one Graph call, cached for the run; resolves null
-   * when the exchange fails or yields nothing new (callers fall back to the user
-   * token). Only a rate limit rethrows.
+   * The PAGE access token for `pageId`, from `/{page-id}?fields=access_token`.
+   * Throws (scrubbed) when Graph refuses or returns none. The one exchange in
+   * the repo: the poster's Facebook cross-post calls it directly because it
+   * must know why it failed; the read-only collectors use `pageTokenFor`.
+   */
+  async function exchangePageToken(pageId) {
+    const res = await get(pageId, { fields: 'access_token' });
+    if (!res?.access_token) throw new Error('Graph returned no access_token for the Page');
+    return res.access_token;
+  }
+
+  /**
+   * `exchangePageToken` for callers with a fallback — Page-scoped reads (Page
+   * posts/comments, IG DMs) are served with the Page token, and a user token
+   * alone is rejected there ("Invalid OAuth 2.0 Access Token"). Costs one Graph
+   * call, cached for the run; resolves null when the exchange fails or yields
+   * nothing new (callers fall back to the user token). Only a rate limit rethrows.
    */
   function pageTokenFor(pageId) {
     if (!pageId) return Promise.resolve(null);
@@ -143,8 +155,8 @@ export function makeGraph({
     if (!cache.has(key)) {
       cache.set(
         key,
-        get(pageId, { fields: 'access_token' }).then(
-          (res) => (res?.access_token && res.access_token !== token ? res.access_token : null),
+        exchangePageToken(pageId).then(
+          (pageToken) => (pageToken !== token ? pageToken : null),
           (err) => {
             if (err instanceof RateLimitError) throw err;
             return null;
@@ -158,7 +170,7 @@ export function makeGraph({
   /** A graph on another token that shares this one's fetch, version and call budget. */
   const withToken = (otherToken) => makeGraph({ token: otherToken, fetchImpl, version, budget });
 
-  return { get, list, cache, budget, pageTokenFor, withToken };
+  return { get, list, cache, budget, exchangePageToken, pageTokenFor, withToken };
 }
 
 /** Our own IG username, fetched at most once per run (shared by comments + tags). */

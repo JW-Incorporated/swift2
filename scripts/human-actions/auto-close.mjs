@@ -6,11 +6,17 @@
 //
 // kinds (a fixed, safe set — never a shell command; every check is one
 // read-only `gh` call):
-//   secret-exists <NAME>             repo Actions secret NAME is present
+//   secret-exists <NAME> [env]       Actions secret NAME is present: in the repo, or in environment `env`
 //   variable-equals <NAME> <VALUE>   repo Actions variable NAME equals VALUE
 //   pr-merged <N>                    PR #N is merged
+//   pr-closed <N> [N…]               every listed PR is merged or closed
 //   issue-closed <N>                 issue #N is closed
-//   workflow-green <file.yml>        the latest completed run of that workflow succeeded
+//   workflow-green <file.yml> [event]  its latest run on main succeeded (skipped and
+//                                    cancelled runs do not count). Name the event when it
+//                                    is `pull_request_target`: those runs are never on main.
+//
+// A chase card (`marjorie-chase: 96h issue=N`) without a verify line is checked as
+// `issue-closed N`.
 //
 // The workflow GITHUB_TOKEN cannot read secret or variable settings; those two
 // kinds alone use the existing OPS_FIXER_PAT (classic PAT, `repo` scope) as
@@ -37,17 +43,21 @@ const NAME = /^[A-Za-z0-9_]{1,100}$/;
 const VALUE = /^[A-Za-z0-9][A-Za-z0-9_.:/@+=-]{0,199}$/;
 const NUM = /^\d{1,9}$/;
 const WORKFLOW = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\.ya?ml$/;
+const ENVIRONMENT = /^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$/;
+const CHASE_LINE = /^<!--\s*marjorie-chase:\s*96h\s+issue=(\d{1,9})\s*-->$/;
+const NO_VERDICT = new Set(['skipped', 'cancelled', 'neutral', 'stale']);
 const SKIP_LEDGER = /^-\s+#(\d+)\s*·[^·]*·\s*skip\s*·/;
 
 /** `kind args…` → { kind, args, label } or null when it is not one of the safe kinds. */
 export function parseVerify(text) {
   const [kind, ...args] = String(text || '').trim().split(/\s+/);
   const ok = {
-    'secret-exists': () => args.length === 1 && NAME.test(args[0]),
+    'secret-exists': () => (args.length === 1 || (args.length === 2 && ENVIRONMENT.test(args[1]))) && NAME.test(args[0]),
     'variable-equals': () => args.length === 2 && NAME.test(args[0]) && VALUE.test(args[1]),
     'pr-merged': () => args.length === 1 && NUM.test(args[0]),
+    'pr-closed': () => args.length >= 1 && args.length <= 20 && args.every((n) => NUM.test(n)),
     'issue-closed': () => args.length === 1 && NUM.test(args[0]),
-    'workflow-green': () => args.length === 1 && WORKFLOW.test(args[0]),
+    'workflow-green': () => (args.length === 1 || (args.length === 2 && args[1] === 'pull_request_target')) && WORKFLOW.test(args[0]),
   }[kind];
   if (!ok || !ok()) return null;
   return { kind, args, label: `${kind} ${args.join(' ')}` };
@@ -72,6 +82,13 @@ export function entriesWithVerify(openMd) {
       cur.verify = parseVerify(v[1]);
     }
   }
+  for (const e of out) {
+    if (e.verifyText !== null) continue;
+    const chase = e.block.map((l) => CHASE_LINE.exec(l.trim())).find(Boolean);
+    if (!chase) continue;
+    e.verifyText = `issue-closed ${chase[1]}`;
+    e.verify = parseVerify(e.verifyText);
+  }
   return out;
 }
 
@@ -95,7 +112,7 @@ export function evaluate(verify, { gh, repo, warn = console.warn }) {
   try {
     switch (verify.kind) {
       case 'secret-exists': {
-        const names = JSON.parse(gh(['secret', 'list', '--repo', repo, '--json', 'name'], { admin: true }) || '[]');
+        const names = JSON.parse(gh(['secret', 'list', '--repo', repo, ...(b ? ['--env', b] : []), '--json', 'name'], { admin: true }) || '[]');
         return names.some((s) => s.name === a) ? 'pass' : 'fail';
       }
       case 'variable-equals': {
@@ -106,13 +123,18 @@ export function evaluate(verify, { gh, repo, warn = console.warn }) {
         const pr = JSON.parse(gh(['pr', 'view', a, '--repo', repo, '--json', 'state']));
         return pr.state === 'MERGED' ? 'pass' : 'fail';
       }
+      case 'pr-closed': {
+        const states = verify.args.map((n) => JSON.parse(gh(['pr', 'view', n, '--repo', repo, '--json', 'state'])).state);
+        return states.every((s) => s === 'MERGED' || s === 'CLOSED') ? 'pass' : 'fail';
+      }
       case 'issue-closed': {
         const issue = JSON.parse(gh(['issue', 'view', a, '--repo', repo, '--json', 'state']));
         return issue.state === 'CLOSED' ? 'pass' : 'fail';
       }
       case 'workflow-green': {
-        const runs = JSON.parse(gh(['run', 'list', '--workflow', a, '--repo', repo, '--branch', 'main', '--status', 'completed', '--limit', '20', '--json', 'conclusion,event']) || '[]');
-        const latest = runs.find((r) => !/^pull_request/.test(r.event || ''));
+        const runs = JSON.parse(gh(['run', 'list', '--workflow', a, '--repo', repo, ...(b ? ['--event', b] : ['--branch', 'main']), '--status', 'completed', '--limit', '20', '--json', 'conclusion,event']) || '[]');
+        const latest = runs.find((r) => (b ? r.event === b : !/^pull_request/.test(r.event || '')) && !NO_VERDICT.has(r.conclusion));
+        if (!latest) warn(`auto-close: ${verify.label} has no run to judge; if it only runs on pull_request_target, name that event`);
         return latest?.conclusion === 'success' ? 'pass' : 'fail';
       }
       default:
