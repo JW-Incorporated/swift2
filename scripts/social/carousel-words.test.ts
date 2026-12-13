@@ -3,11 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { ERAS } from '../../packages/experience/src/eras.ts';
 import { buildCarousel } from './carousel/build.mjs';
 import { pageFor } from './carousel/page.mjs';
 import { checkCarouselDraft } from './check-drafts.mjs';
 import { judgeItem } from './judge-drafts.mjs';
-import { altOf, carouselFactIssues, END_LINES, END_NOTE } from './lib/carousel-facts.mjs';
+import { altOf, carouselFactIssues, END_LINES, END_NOTE, ERA_NAMES } from './lib/carousel-facts.mjs';
 import { validateCarouselItem } from './lib/carousel-item.mjs';
 import { carouselEvidence, judgeCarousel } from './lib/carousel-judge.mjs';
 import { archive, carouselItem, picture, withSlide } from './lib/carousel-test-item.ts';
@@ -96,6 +97,7 @@ describe('the facts', () => {
     expect(bind('opens in')).toContain('number 3 is not');
     expect(issues(carouselItem({ body: 'a sold-out night in omaha' }))).toBe('');
   });
+  it('names the eras as the site does', () => expect([...ERA_NAMES]).toEqual(ERAS.map((era) => [era.id, era.name])));
   it('makes no claim in its own fixed lines', () => expect([...END_LINES, END_NOTE].flatMap(claimsIn)).toEqual([]));
   it.each([
     ["It's her 15th No. 1 album. She smiled.", "It's her 15th No."],
