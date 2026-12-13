@@ -67,6 +67,9 @@ export default {
       moment: {
         context: 'A few sentences of editorial context — still metadata, not a copied article.',
         sources: [{ outlet: 'TBD', url: 'https://www.taylorswift.com' }],
+        // A photo may carry `caption` and `kind`. `kind: 'reference'` marks a stand-in (an earlier
+        // year, a file photo): the reader labels it "For reference" and it is never the moment's real
+        // photo, also when the same picture is the row's `thumbnailUrl`.
         photos: [{ url: 'https://www.taylorswift.com', credit: 'Getty Images' }],
         // products (OPTIONAL, fashion moments): the exact garments worn, each
         // pointing at the retailer's own product-detail page. HARD RULES

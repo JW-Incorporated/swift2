@@ -60,6 +60,27 @@ describe('imagesFrom', () => {
     ]);
   });
 
+  // The seed captions these "Reference photo: … not the game itself". Read as primary, a stand-in
+  // became the moment's share image and lost its "Reference photo" label.
+  it('keeps a thumbnail the seed marks as a stand-in a reference photo, never the primary', () => {
+    const url = 'https://example.com/a.jpg';
+    const out = imagesFrom(url, [
+      { url, credit: 'A. Photographer', caption: 'Reference photo: an earlier year.', kind: 'reference' },
+      { url: 'https://example.com/b.jpg', kind: 'primary' },
+    ]);
+    expect(out).toEqual([
+      { url, credit: 'A. Photographer', caption: 'Reference photo: an earlier year.', kind: 'reference' },
+      { url: 'https://example.com/b.jpg', kind: 'primary' },
+    ]);
+  });
+
+  it('still reads a thumbnail marked archival, or with no kind, as the primary', () => {
+    const url = 'https://example.com/a.jpg';
+    expect(imagesFrom(url, [{ url, kind: 'archival' }])?.[0]?.kind).toBe('primary');
+    expect(imagesFrom(url, [{ url, credit: 'C' }])?.[0]?.kind).toBe('primary');
+    expect(imagesFrom(url, [{ url, kind: 'totally-real' }])?.[0]?.kind).toBe('primary');
+  });
+
   it('drops malformed photo entries (no url / blank url / non-object)', () => {
     expect(
       imagesFrom(null, [null, {}, { url: '   ' }, { credit: 'Getty' }, 'nope']),
