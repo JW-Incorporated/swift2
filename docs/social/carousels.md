@@ -32,7 +32,7 @@ A brief holds `pieceId`, `cover { title, note }`, `facts [{ story, note, big }]`
 
 One file, `social/queue/<pieceId>.json`. `mediaKind: "carousel"`, `pieceId` (starts with `carousel-`, so its records never share a name with a reel's), `targets`, `timing`, `scheduledAt`, `expiresAt`, `body` and `critique` as for reels. `media` and `altText` have one entry per slide. `slides` holds the words, the story and the hash of each picture. `sources` are the stories, and stay in every posted record. The signature covers all of it.
 
-The pictures are Git LFS files under `apps/web/public/social/library/carousels/<pieceId>/`, about 1.5 MB per piece, so about 80 MB a year at one a week. LFS files cannot be deleted one by one; at this size that was preferred over a second release store.
+The pictures are Git LFS files under `apps/web/public/social/library/carousels/<pieceId>/`, about 1.5 MB per piece (8 MB is the most, so that they fit in one Discord message), so about 80 MB a year at one a week. LFS files cannot be deleted one by one; at this size that was preferred over a second release store.
 
 ## Approval
 

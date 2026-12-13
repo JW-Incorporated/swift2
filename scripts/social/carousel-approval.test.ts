@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { buildApprovalPrompt, sendApprovalPrompt } from './approval-prompt.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
+import { slidePictureName } from './lib/carousel-item.mjs';
 import { carouselItem, picture } from './lib/carousel-test-item.ts';
 import { buildJudgeRecord } from './lib/judge-rubric.mjs';
 import { approvalSigPayload, approvalStatus, contentHash, mediaUrlFor, signApproval } from './lib/queue.mjs';
@@ -56,13 +57,14 @@ it('leaves out the alt texts when there is no room, never the claims or the capt
 
 it('holds every picture in order, read from the very commit the message names, and is taken back when one is not whole', async () => {
   const item = carouselItem();
-  const send = async (sizes: number[], bytes = picture) => {
+  const send = async (kept: object[], bytes = picture) => {
     const read: string[] = [];
     vi.stubGlobal('fetch', async (url: string) => { read.push(url); return new Response(new Uint8Array(bytes(read.length > 5 ? read.length - 6 : read.length - 1))); });
-    const discord = vi.fn(async (_url: string, init: { method: string; body: FormData }) => (init.method === 'DELETE' ? new Response(null, { status: 204 }) : Response.json({ id: '1', embeds: [{}], attachments: sizes.map((size) => ({ size })) })));
+    const discord = vi.fn(async (_url: string, init: { method: string; body: FormData }) => (init.method === 'DELETE' ? new Response(null, { status: 204 }) : Response.json({ id: '1', embeds: [{}], attachments: kept })));
     return { read, discord, result: await sendApprovalPrompt(build(item) as never, { webhook: 'https://discord/w', fetchImpl: discord } as never) };
   };
-  const whole = item.slides.map((s) => s.bytes);
+  const whole = item.slides.map((s, i) => ({ filename: slidePictureName(item, i), size: s.bytes }));
+  expect((await send([...whole].reverse())).result.status).toBe('delivered');
   const good = await send(whole);
   expect(good.result.status).toBe('delivered');
   expect(good.read).toEqual(item.media.map((m) => mediaUrlFor(m).replace('/main/', `/${SHA}/`)));
@@ -71,8 +73,14 @@ it('holds every picture in order, read from the very commit the message names, a
     const file = form.get(`files[${i}]`) as File;
     expect([file.name, file.type, Buffer.from(await file.arrayBuffer())]).toEqual([`carousel-first-nights-${i + 1}-${s.sha256.slice(0, 12)}.jpg`, 'image/jpeg', picture(i)]);
   }
-  for (const sizes of [whole.slice(1), whole.map((n, i) => (i === 4 ? n - 1 : n))]) {
-    const bad = await send(sizes);
+  const wrong = [
+    whole.slice(1),
+    whole.map((f, i) => (i === 4 ? { ...f, size: f.size - 1 } : f)),
+    whole.map((f, i) => (i === 4 ? whole[3] : f)),
+    whole.map((f, i) => (i === 4 ? { ...f, filename: f.filename.replace('-5-', '-4-') } : f)),
+  ];
+  for (const kept of wrong) {
+    const bad = await send(kept);
     expect(bad.result.failed).toEqual([expect.objectContaining({ error: expect.stringContaining('Discord did not keep the whole pictures') })]);
     expect(bad.discord.mock.calls[1][1].method).toBe('DELETE');
   }

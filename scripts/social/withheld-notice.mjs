@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Says so when a reel waits and its owner gets no message to approve (docs/social/reels.md, step 1).
-// The message comes after the judge, so a reel the judge refused, never scored or may not score
+// Says so when a reel or a carousel waits and the owner gets no message to approve (docs/social/reels.md, step 1).
+// The message comes after the judge, so a piece the judge refused, never scored or may not score
 // would otherwise sit there in silence. Once per piece, reason and wording: one line in the
 // approval channel, then one PR comment that also marks it as said. In that order on purpose:
 // when the second fails the first is repeated, but nothing is ever marked as said that was not.
@@ -15,7 +15,7 @@ import { runMain } from '../lib/cli.mjs';
 import { isMain } from '../lib/is-main.mjs';
 import { hasCurrentJudgeRecord, listPages, QUEUE_RE, readQueueItem, resolveTarget } from './judge-target.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE } from './lib/judge-rubric.mjs';
-import { isReelItem, judgedContent } from './lib/reel-item.mjs';
+import { hasOwnLane, judgedContent } from './lib/reel-item.mjs';
 import { REEL_PLAN_ACCEPTED } from './lib/reel-policy.mjs';
 import { ghApiJson } from './tree-approve-gate.mjs';
 
@@ -43,7 +43,7 @@ const keyOf = (file, code, item) => createHash('sha256').update(JSON.stringify([
 /** The pieces of one open PR that have waited long enough and were not named yet. */
 export function withheldIn({ repo, pr, ghApi, now, planAccepted }) {
   const files = listPages(ghApi, `repos/${repo}/pulls/${pr.number}/files`).filter((f) => f?.status !== 'removed' && QUEUE_RE.test(f?.filename ?? '')).map((f) => f.filename);
-  const items = files.map((file) => ({ file, item: readQueueItem(ghApi, repo, file, pr.head.sha) })).filter(({ item }) => isReelItem(item) && !item.approval);
+  const items = files.map((file) => ({ file, item: readQueueItem(ghApi, repo, file, pr.head.sha) })).filter(({ item }) => hasOwnLane(item) && !item.approval);
   if (items.length === 0) return [];
   // The author writes this date, so one in the future must not buy silence.
   const age = now - Date.parse(ghApi(`repos/${repo}/commits/${pr.head.sha}`)?.commit?.committer?.date ?? '');

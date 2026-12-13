@@ -11,7 +11,7 @@ import { REEL_TARGETS, SHOWN, hasOwnLane, reelAssetName, reelDeadline, validateR
 import { OWNER_APPROVES_FIRST, REEL_APPROVERS, REEL_PLAN_ACCEPTED } from './reel-policy.mjs';
 import { downloadReel } from './reel-store.mjs';
 
-/** What differs between the formats. `files` = what the owner gets to see, in order, as Discord must hold it. A new format needs an entry here and in SHOWN. */
+/** What differs between the formats. `files` = what the owner gets to see, as Discord must hold it; no name twice. A new format needs an entry here and in SHOWN. */
 const FORMATS = {
   reel: {
     idOf: (item) => item.reelId,
@@ -59,14 +59,17 @@ export function treeReelRefusal({ kind = 'reel', claims = false, posted, key, ju
   return { wait: true, reason: `waiting for the owner: he approves the first ${OWNER_APPROVES_FIRST[kind]} ${kind}s himself with a ✅ in Discord, and ${pieces.size} of them have been posted` };
 }
 
-/** Did Discord keep every file of this piece, whole and in order? Names only when Discord gives them, as on every message read back. */
-const holds = (message, item, { names = true } = {}) => {
+/**
+ * Does this message hold exactly the files of this piece, whole? Found by name, since nothing promises the order of
+ * Discord's list. A name holds the slide's number and part of its hash, so a picture under another number never fits.
+ */
+const holds = (message, item) => {
   const want = FORMATS[item.mediaKind].files(item);
   const got = message?.attachments;
-  return Array.isArray(got) && got.length === want.length && want.every((f, i) => got[i]?.size === f.size && (!names || got[i].filename === f.name));
+  return Array.isArray(got) && got.length === want.length && want.every((f) => got.some((a) => a?.filename === f.name && a.size === f.size));
 };
 /** The same for the answer to a message that was just sent. */
-export const keptWhole = (message, piece) => holds(message, piece.item, { names: false });
+export const keptWhole = (message, piece) => holds(message, piece.item);
 
 /** The hash of what this Discord message shows, if it is exactly the files of `item`; else null. Read from the message itself, every time. */
 export function shownOnMessage(message, item) {

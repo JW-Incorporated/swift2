@@ -234,13 +234,16 @@ describe('a carousel', () => {
     const result = await poll(item, [{ marks, files: pictures }]);
     expect(result.item.approval).toMatchObject({ v: 5, kind: 'carousel-pictures', by: OWNER, message: MESSAGE, pictures: item.slides.map((s) => s.sha256).join(',') });
     expect(result.item.approval.video).toBeUndefined();
+    const reordered = await poll(item, [{ marks, files: [...pictures].reverse() }]);
+    expect(reordered.item.approval.pictures).toBe(result.item.approval.pictures);
     expect(result.merged).toBe(1);
     const check = (change: object) => approvalStatus({ ...result.item, approval: { ...result.item.approval, ...change } }, { approvers: SOCIAL_APPROVERS, key: KEY }).ok;
     expect([check({}), check({ message: '1' }), check({ pictures: 'b' }), check({ kind: 'reel-video', video: reelItem().video.sha256 })]).toEqual([true, false, false, false]);
   });
   it.each<[string, Message, string]>([
     ['with one picture missing', { files: pictures.slice(1) }, 'the one that holds its pictures'],
-    ['with two pictures swapped', { files: [pictures[1], pictures[0], ...pictures.slice(2)] }, 'Discord may have changed the file'],
+    ['with two pictures under each other\'s number', { files: pictures.map((p, i) => (i < 2 ? { ...p, filename: p.filename.replace(/-[12]-([0-9a-f]{12})/, `-${2 - i}-$1`) } : p)) }, 'Discord may have changed the file'],
+    ['with one picture twice and another missing', { files: pictures.map((p, i) => (i === 1 ? pictures[0] : p)) }, 'Discord may have changed the file'],
     ['with one picture of another size', { files: pictures.map((p, i) => (i === 3 ? { ...p, size: 1 } : p)) }, 'Discord may have changed the file'],
     ['with another picture', { files: pictures.map((p, i) => (i === 3 ? { ...p, filename: 'x.jpg' } : p)) }, 'Discord may have changed the file'],
     ['for the whole PR', { target: '*', files: pictures }, 'the one that holds its pictures'],

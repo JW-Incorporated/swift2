@@ -163,7 +163,7 @@ jobs:
           no-changes-message: "No feedback ledger changes to fold back into main."
 
       # main is checked out again above, so this is never a PR's copy of the script.
-      - name: Say which reels wait without a message
+      - name: Say which reels and carousels wait without a message
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
