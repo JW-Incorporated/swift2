@@ -30,4 +30,5 @@
 // is EXPECTED to fail until the line below is replaced with the real id.
 // Replace with exactly one line:
 //   export const SOCIAL_APPROVERS = ['discord:<owner's numeric user id>'];
+// For a reel only one of these counts: REEL_APPROVERS in reel-policy.mjs.
 export const SOCIAL_APPROVERS = ['discord:338508192755482626', 'discord:1421545239650238555'];

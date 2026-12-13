@@ -80,6 +80,9 @@ import { routeChannelId } from '../lib/discord-route.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { appendRows, capReason, classifyTarget, groupTargets, isoWeek, pillarOf } from './lib/feedback.mjs';
 import { approvalStatus, isV4Stamp } from './lib/queue.mjs';
+import { reelEntries } from './lib/reel-approval.mjs';
+import { isReelItem, reelApprovalProblem } from './lib/reel-item.mjs';
+import { REEL_APPROVERS } from './lib/reel-policy.mjs';
 import { isQueueJson, makeGitState, parseJson, short, stampHealth } from './lib/stamp-health.mjs';
 import { confirmRejection } from './lib/reject-confirm.mjs';
 import { parseRefUrl } from './lib/approval-text.mjs';
@@ -1080,6 +1083,8 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
       }
 
       // Listening axis: classify every target over the union of its messages.
+      const reelVideos = new Map(); // message id -> the hash of the reel video it holds
+      const misplaced = new Map(); // reel -> why the owner's ✅ does not count where he put it
       const unresolved = new Set(); // targets with a message whose reactions couldn't be read — could carry a ❌ we can't see
       for (const [key, targetRefs] of groupTargets(refs)) {
         const entries = [];
@@ -1110,10 +1115,19 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
           unresolved.add(key);
           continue;
         }
-        classified.set(key, classifyTarget(entries, { kind: key === '*' ? 'pr' : 'post' }));
+        const itemAt = (sha) => parseJson(gitState.show(sha, key));
+        const acted = entries.some((e) => e.replies.length > 0 || Object.values(e.reactions).some((ids) => ids.length > 0));
+        const isReel = key !== '*' && acted && isReelItem(itemAt(prView.headRefOid));
+        const counted = isReel ? reelEntries(entries, itemAt) : entries;
+        for (const e of isReel ? counted : []) {
+          if (e.video) reelVideos.set(e.message.id, e.video);
+          if (e.ignored) misplaced.set(key, e.ignored);
+        }
+        classified.set(key, classifyTarget(counted, { kind: key === '*' ? 'pr' : 'post' }));
       }
       const headerUnresolved = unresolved.has('*');
       const header = classified.get('*') ?? null;
+      const headerFor = (item) => (isReelItem(item) ? null : header); // a reel is approved on its own message only
       const pendingTargets = [...classified.entries()].filter(([, c]) => c.action === 'pending').map(([key, c]) => ({ key, ...c.pending }));
       // A pending target (an unanswered ✏️/❌, or — set further below — a
       // caption that failed checkDraft or a reaction that can't mint) blocks
@@ -1149,7 +1163,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
               continue;
             }
             const own = classified.get(relPath);
-            const approved = own ? own.action === 'approve' || own.action === 'edit' : header?.action === 'approve';
+            const approved = own ? own.action === 'approve' || own.action === 'edit' : headerFor(item)?.action === 'approve';
             if (approved) unstampedApproved.push(relPath);
           }
           if (unstampedApproved.length > 0) {
@@ -1317,7 +1331,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
           continue;
         }
 
-        const result = stampFiles([key], { by: c.approver, at: nowIso, pr, message: anchor.messageId, sha: headSha, key: approvalKey });
+        const result = stampFiles([key], { by: c.approver, at: nowIso, pr, message: anchor.messageId, video: reelVideos.get(anchor.messageId), sha: headSha, key: approvalKey });
         if (!result.ok) {
           console.error(`::error::social-approval-poll: ${result.reason}`);
           writeFileSync(absPath, raw);
@@ -1367,7 +1381,16 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
         // path, and a stale per-file ✅ must never stand in front of it
         // (PR #4139 round 4, M1).
         const own = classified.get(relPath);
-        const sources = [own?.action === 'approve' ? own : null, header?.action === 'approve' ? header : null].filter(Boolean);
+        if (isReelItem(item) && (own?.action === 'approve' || header?.action === 'approve' || misplaced.has(relPath))) {
+          const at = new Date().toISOString();
+          const anyVideo = reelApprovalProblem(item, { v: 5, by: REEL_APPROVERS[0], at, video: item.video?.sha256 });
+          const why = anyVideo ?? (own?.action === 'approve' ? null : misplaced.get(relPath) ?? reelApprovalProblem(item, { v: 5, by: REEL_APPROVERS[0], at }));
+          if (why) {
+            problems.push({ path: relPath, why });
+            continue;
+          }
+        }
+        const sources = [own?.action === 'approve' ? own : null, headerFor(item)?.action === 'approve' ? headerFor(item) : null].filter(Boolean);
         if (sources.length === 0) {
           if (health.stamped) problems.push(...health.problems);
           continue;
@@ -1411,7 +1434,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
         }
         const allStamped = [];
         for (const { by, message, files } of groups.values()) {
-          const result = stampFiles(files, { by, at: nowIso, pr, message, sha: headSha, key: approvalKey });
+          const result = stampFiles(files, { by, at: nowIso, pr, message, video: reelVideos.get(message), sha: headSha, key: approvalKey });
           if (!result.ok) {
             console.error(`::error::social-approval-poll: ${result.reason}`);
             continue;
