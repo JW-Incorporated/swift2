@@ -13,7 +13,7 @@ export const BAR = 20;
 /** Stories whose calendar day is `date` and that are at least two years old, best first. */
 export function candidates({ vault }, date) {
   const [year, month, day] = date.split('-').map(Number);
-  const same = vault.filter((s) => !s.hold && s.date?.day === day && s.date.month === month && year - s.date.year >= 2 && s.interest >= BAR);
+  const same = vault.filter((s) => !s.hold && !s.pageHold && s.date?.day === day && s.date.month === month && year - s.date.year >= 2 && s.interest >= BAR);
   return oncePerEvent(same).map((story) => ({
     kind: KIND, key: `${KIND}-${story.slug}`, timing: 'dated', date, stories: [story], score: story.interest + ((year - story.date.year) % 5 === 0 ? 15 : 0),
     structures: story.photos.length ? ['rewind', 'close-up', 'era-dive'] : ['rewind', 'era-dive'],

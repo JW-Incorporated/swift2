@@ -6,7 +6,7 @@ import { recentUse } from '../links/recent-use.mjs';
 import { asksFor, feelingsFor } from './captions.mjs';
 import { FORMATS, MOODS_FOR, composePiece, openingOf } from './compose.mjs';
 import { chooseStories } from './formats/site-cut.mjs';
-import { entryOf, memory } from './ledger.mjs';
+import { REST_DAYS, entryOf, memory } from './ledger.mjs';
 import { STARTING_WEEK } from './mix.mjs';
 import { LOOP_COUNT } from './music.mjs';
 
@@ -52,11 +52,11 @@ export async function pieceFor(candidate, entries, world) {
   if (!past.keyRested(candidate)) return { why: 'made not long ago' };
   let ready = candidate;
   if (candidate.kind === 'site-cut') {
-    const stories = chooseStories(candidate, past.storyRested);
+    const stories = chooseStories(candidate, (s) => past.storyRested(s));
     if (stories.length < candidate.needs) return { why: 'too few rested stories' };
     ready = { ...candidate, stories };
   } else if (candidate.kind === 'on-this-day') {
-    if (!candidate.stories.every(past.storyRested)) return { why: 'the story was shown not long ago' };
+    if (!candidate.stories.every((s) => past.storyRested(s, REST_DAYS.anniversary))) return { why: 'the story was shown not long ago' };
     const used = recentUse(candidate.stories[0], world.posts ?? []);
     if (used) return { why: `already a post: ${used.slice(0, 60)}` };
   } else if (candidate.kind === 'clue' && entries.some((e) => e.kind === 'clue' && e.stories.includes(candidate.stories[0].id) && Math.abs(Date.parse(e.date) - Date.parse(candidate.date)) < 20 * DAY_MS)) {
@@ -143,7 +143,10 @@ export async function makePlan({ from, days = 14, today = from, perDay = 2, week
       if (day) await fill('clue', day);
     }
     const most = Math.round(places.total * share);
-    for (const date of quiet()) if (room(date, 'site-cut') && slots.filter((s) => weekOf(s.date) === week).length < most) await fill('site-cut', date);
+    const open = () => most - slots.filter((s) => weekOf(s.date) === week).length;
+    // The quietest days, filled in date order, so each piece has to differ from what came before and not from both sides.
+    const chosen = quiet().filter((d) => room(d, 'site-cut')).slice(0, Math.max(0, open())).sort();
+    for (const date of [...chosen, ...quiet().filter((d) => !chosen.includes(d))]) if (room(date, 'site-cut') && open() > 0) await fill('site-cut', date);
   }
   return { slots: slots.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : order(a) - order(b))), skipped };
 }

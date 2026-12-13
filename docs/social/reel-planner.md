@@ -26,7 +26,7 @@ Order in the plan: news, dated pieces, the rest. "No piece" is a valid answer: a
 
 ## Never the same twice
 
-`social/reels/ledger.json` lists what was made and from what. `ledger.mjs` holds the rest periods: a story or photo 45 days, a site-cut subject 56, a tune 42, a clue or an anniversary 300, a caption line 21. Two neighbouring pieces never share an opening or a mood. An id or a caption is never used again at all, because the posting side recognises a piece by them. The same data, ledger and first day always give the same plan.
+`social/reels/ledger.json` lists what was made and from what. `ledger.mjs` holds the rest periods: a story or photo 30 days (14 before its own anniversary), a site-cut subject 56, a tune 42, a clue or an anniversary 300, a caption line 21. Two neighbouring pieces never share an opening or a mood. An id or a caption is never used again at all, because the posting side recognises a piece by them. The same data, ledger and first day always give the same plan.
 
 Music is our own: eight moods, seven keys, three chord loops, and a melody seed per piece (`music.mjs`).
 

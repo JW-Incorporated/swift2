@@ -13,8 +13,11 @@ const MAX_ID = 80;
 /** A piece's name in the form the posting side takes: lower-case words joined by single hyphens. */
 export const reelIdOf = (id) => id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, MAX_ID).replace(/-$/, '');
 
-/** Days before something may come back. */
-export const REST_DAYS = Object.freeze({ story: 45, photo: 45, subject: 56, 'on-this-day': 300, clue: 300, tune: 42, words: 21 });
+/**
+ * Days before something may come back. `story` is for a story as one card of many in a site cut, which lasts a second
+ * and a half; `anniversary` for one that gets a whole piece on its own date, which it has only once a year.
+ */
+export const REST_DAYS = Object.freeze({ story: 30, anniversary: 14, subject: 56, 'on-this-day': 300, clue: 300, tune: 42, words: 21 });
 /** Pieces before something may come back, counted from the newest. */
 export const REST_PIECES = Object.freeze({ opening: 2, mood: 2, structure: 1 });
 
@@ -54,7 +57,7 @@ export function memory(entries, date) {
   // Days are not filled in order, so a piece is also kept apart from the ones already planned after it.
   const around = (n, of = () => true) => [...recent.filter(of).slice(-n), ...later.filter(of).slice(0, n)];
   return {
-    storyRested: ({ id, photos = [] }) => !near(REST_DAYS.story).some((e) => e.stories.includes(id)) && !near(REST_DAYS.photo).some((e) => e.photos.includes(photos[0]?.url)),
+    storyRested: ({ id, photos = [] }, days = REST_DAYS.story) => !near(days).some((e) => e.stories.includes(id) || e.photos.includes(photos[0]?.url)),
     keyRested: ({ kind, key }) => !near(REST_DAYS[kind] ?? REST_DAYS.subject).some((e) => e.key === key),
     openingRested: (opening) => !around(REST_PIECES.opening).some((e) => e.opening === opening),
     moodRested: (mood) => !around(REST_PIECES.mood).some((e) => e.mood === mood),

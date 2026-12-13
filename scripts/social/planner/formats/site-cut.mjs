@@ -8,9 +8,11 @@ import { ERA_IDS, lookOf } from '../material.mjs';
 
 export const KIND = 'site-cut';
 /** Pairs people really argue over. */
-const RIVALS = [['reputation', 'lover'], ['folklore', 'evermore'], ['red', '1989'], ['midnights', 'ttpd'], ['fearless', 'speak-now'], ['tloas', 'reputation'], ['1989', 'midnights'], ['debut', 'fearless'], ['folklore', 'red'], ['lover', 'tloas'], ['speak-now', 'red'], ['evermore', 'ttpd']];
+const RIVALS = [['reputation', 'lover'], ['folklore', 'evermore'], ['red', '1989'], ['midnights', 'ttpd'], ['fearless', 'speak-now'], ['tloas', 'reputation'], ['1989', 'midnights'], ['debut', 'fearless'], ['folklore', 'red'], ['lover', 'tloas'], ['speak-now', 'red'], ['evermore', 'ttpd'],
+  ['debut', 'tloas'], ['fearless', '1989'], ['reputation', 'midnights'], ['lover', 'folklore'], ['speak-now', 'evermore'], ['red', 'ttpd'], ['1989', 'reputation'], ['midnights', 'tloas']];
 /** Searches a fan would type, each with the era whose colours it is filmed in. No lyric, no person but her. */
-const QUERIES = [['cardigan', 'folklore'], ['piano', 'ttpd'], ['Grammys', '1989'], ['music video', 'reputation'], ['red carpet', 'midnights'], ['guitar', 'fearless'], ['Nashville', 'debut'], ['friendship bracelet', 'tloas'], ['stadium', 'lover'], ['vault', 'red']];
+const QUERIES = [['cardigan', 'folklore'], ['piano', 'ttpd'], ['Grammys', '1989'], ['music video', 'reputation'], ['red carpet', 'midnights'], ['guitar', 'fearless'], ['Nashville', 'debut'], ['friendship bracelet', 'tloas'], ['stadium', 'lover'], ['vault', 'red'],
+  ['AMAs', '1989'], ['VMAs', 'reputation'], ['boots', 'fearless'], ['gown', 'speak-now'], ['sequined', 'midnights'], ['country', 'debut'], ['film', 'tloas'], ['surprise', 'folklore'], ['opening night', 'lover'], ['record', 'red']];
 /** Runs through the Clue Web: dots that came true to tap (studio/stories.mjs refuses any other), then two confirmed clues to open. */
 const WEBS = [
   { taps: ['The Lover house', 'The folklore cabin'], open: ['clue-orange-door-showgirl', 'clue-lover-426-countdown'], trail: 'The Snake' },
@@ -21,7 +23,7 @@ const THEME_STORIES = { 'her looks': /\b(?:gown|dress|corset|suit|bodysuit|jumps
 
 /** Fine in the archive, wrong beside a drum beat. */
 const SOLEMN = /\b(?:protest|leaks?|double standard|masters|feud|death|attack)\b/i;
-const good = (s) => !s.hold && !SOLEMN.test(s.title) && s.photos.length && (s.interest >= 14 || (s.category === 'fashion' && s.interest >= 0)) && !['relationship', 'sighting'].includes(s.category);
+const good = (s) => !s.hold && !s.pageHold && !SOLEMN.test(s.title) && s.photos.length && (s.interest >= 14 || (s.category === 'fashion' && s.interest >= 0)) && !['relationship', 'sighting'].includes(s.category);
 /** An album named at the head of a title must be the era the story is filed under, or the card looks like a mistake. */
 const atHome = (s) => [null, s.eraId].includes(openingAlbum(s.title)) && !s.songEras?.some((era) => era !== s.eraId);
 const says = (s, query) => `${s.title} ${s.lead}`.toLowerCase().includes(query.toLowerCase());

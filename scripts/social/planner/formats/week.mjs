@@ -88,7 +88,7 @@ export function build({ stories, date, key }, { structure, track, question = 0 }
   }
   cut.say(...line(question % 2 ? 'biggest' : 'which-one'), { at: cut.at, len: 2, zone: 'high', most: 150 });
   cut.say(...line('site'), { at: cut.at + 2, len: END - 2, zone: { y: 300, height: 150 }, face: 'plain', most: 116, hard: true });
-  const top = stories.find((s) => !s.outlet && s.photos.length);
+  const top = stories.find((s) => !s.outlet && !s.pageHold && s.photos.length);
   cut.shot(cut.scene('page', top ? { scene: 'story-page', era: top.eraId, item: top.id, start: 0, distance: 220, seconds: 3.4, scale: 3 } : { scene: 'era-hero', era: 'tloas', seconds: 3.4, drift: 120 }), END, { in: 0, speed: 0.9, enter: entrance(4), cam: [{ b: 0, ...HELD }, { b: END, ...HELD, y: 1.6 }] });
   return { ...cut.done({ beat: posterBeat }), facts };
 }
