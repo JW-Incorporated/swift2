@@ -15,7 +15,7 @@ import { TrackDetail } from './TrackDetail';
 import { TheoryGuide } from './TheoryGuide';
 import { ShareFallbackToast } from './ShareFallbackToast';
 import { SearchOverlay } from './SearchOverlay';
-import { SiteFooter } from './SiteFooter';
+import { HomeFooter } from '@/components/findable/HomeFooter';
 import { FeedbackButton } from './FeedbackButton';
 import { CommunitySection } from './CommunitySection';
 const MerchSection = lazyWithRetry(() => import('./MerchSection').then((module) => module.MerchSection));
@@ -42,7 +42,7 @@ const slots: ReaderSlots = {
     ShareFallbackToast,
     SearchOverlay,
   ],
-  footer: SiteFooter,
+  footer: HomeFooter,
   floating: FeedbackButton,
   fallback: EraStream,
 };

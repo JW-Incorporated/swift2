@@ -25,6 +25,29 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — Findable pages: `/era/<eraId>` and `/story/<slug>`, live news gets no indexable page (#7225, #6306)
+
+**Decision (Claude, under the owner's 2026-12-12 go-ahead to build findable pages; reversible in code, expensive to reverse once the URLs are indexed and shared).** Every era gets a server-rendered page at `/era/<eraId>` and, in the next slice, every curated moment gets one at `/story/<slug>`. Spec: `docs/specs/2026-12-12-findable-pages.md`.
+
+- **Eras: `/era/<eraId>`,** the existing `EraId`. Not `/eras/`: `apps/web/public/eras/` already serves the era artwork from that folder.
+- **Stories: `/story/<slug>`, flat, keyed on the seed `slug`.** Not the item id: the id is `vault-<eraId>-<slugify(title)>` (`scripts/lib/moment-ids.mjs`), so it changes when a headline is edited. Not nested under the era: an item's era follows its real-world date (2026-08-25) and can be corrected. 408 of 833 moments have no slug today. The story work backfills one per seed row from a reviewed list (whole words, no trailing hyphen; `slugify` and the ids are not changed) and migrates, in the same PR, everything keyed on `slug ?? title` (the sourcing and rumour-redline exemption lists, tidewatch item keys, content-engine fingerprints). A new moment without a slug is never a build failure: it gets a derived one, and the daily vault run writes it into the seed.
+- **A published story URL never silently 404s.** CI compares every PR's slugs with `main`: a slug that was live must stay live, become an alias (308) or be marked gone (410), in a ledger edited in that same PR. A retired slug is never reused.
+- **Every pre-backfill id is a permanent alias,** for `?item=` and for `/story/`, so a headline edit no longer breaks a saved link.
+- **Two write-ups of one event get one page.** A moment can be marked as covered by another; its address redirects there and the covering page prints it in full. Nothing is deleted from the vault.
+- **Live news items get no `/story/` page, no sitemap entry and no canonical.** They expire within 90 days, merge, get promoted or are retracted. A live story becomes findable when it is promoted into the vault. `?item=<uuid>` keeps working while the item is live.
+- **`?item=` and `?era=` links are unchanged.** Nothing redirects; they keep `/` as canonical. The new pages link into them.
+- **Rendering stays per-request.** The nonce CSP (2026-09-02) rules out static HTML, and that decision is not reopened. Pages read baked seed data only: no database, network or model call.
+- **Sitemap `lastmod` is stated only where true.** `/` keeps the content build stamp. Era pages and the static pages carry none (this removes the deploy-time stamp `/desk` and `/support` carried). Story pages state a date only when the moment records the day it went live (`publishedOn`).
+- **The homepage gains one footer row of links to the era pages,** on the era stream only. The landing page design (2026-08-25) is otherwise untouched; the row is how a crawler gets from `/` to the era pages, since the era grid is buttons.
+
+**Why.** The whole site was one indexable URL; search and social had nothing specific to point at (`sitemap.xml` listed 3 URLs; about 26 visitors a week).
+
+**Alternatives considered.** `/eras/<era>` and `/moments/<slug>` (#6306's sketch): the folder clash above, and "moment" is our internal word. Story URLs on the item id: breaks on every headline edit. Indexable pages for live items: every one would die within 90 days. Static generation: needs a CSP without a nonce. Redirecting `?item=`/`?era=` to the new pages: changes what already-shared links, notifications and posts open.
+
+**Reversal.** Revert the PRs. Once pages are indexed, removing a URL shape needs redirects from the old paths.
+
+---
+
 ## 2026-12-12 — Side projects paused until there is an audience
 
 **Decision (owner, in chat 2026-12-12).** Pause the merch side lanes, `merch-awin-sync`, Tidewatch's shadow report, the community scans and reply lanes, and over-the-air mobile releases on push. Keep `merch-official-sync`, the Tidewatch collector, `community-inbox`, `community-mailer` and manual mobile releases. The lanes, their switches, the reason and what each needs before resuming are in `docs/AUTOMATION.md` "Paused lanes".

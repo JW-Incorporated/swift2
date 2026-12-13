@@ -1,7 +1,7 @@
 'use client';
 
 import { useHost } from '../../host';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { formatRelativeTime, contentGeneratedAt } from '@swift2/experience';
 import { LEGAL_LINKS } from './lib/legal-links';
 import { SOCIAL_LINKS, type SocialLink } from './lib/social';
@@ -16,7 +16,8 @@ const SOCIAL_ICONS: Record<SocialLink['id'], string> = {
   x: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z',
 };
 
-export function SiteFooter() {
+/** `children` is a host's own extra row (the website's links to its era pages); it sits above the legal links. */
+export function SiteFooter({ children }: { children?: ReactNode }) {
   const { Link } = useHost();
   // Content-freshness label ("Vault refreshed 3 days ago"). Computed after
   // mount — relative time depends on the visitor's clock, so rendering it
@@ -41,6 +42,7 @@ export function SiteFooter() {
           Vault refreshed {freshness}
         </p>
       )}
+      {children}
       {/* #800: the legal pages must be reachable from every page, or they may
           as well not exist. Next <Link> (not a bare <a>) so the client router
           handles it like any other in-app navigation. */}
