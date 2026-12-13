@@ -77,6 +77,19 @@ describe('outletLabel', () => {
     expect(outletLabel({ name: 'Google News Initiative', url: 'https://newsinitiative.withgoogle.com/a' })).toBe('Google News Initiative');
   });
 
+  it('ignores extra spaces in a stored name', () => {
+    expect(outletLabel({ name: 'Deadline   —  Taylor  Swift tag ', url: 'https://deadline.com/x' })).toBe('Deadline');
+    expect(outletLabel({ name: 'ABC  News', url: 'https://abcnews.go.com/x' })).toBe('ABC News');
+  });
+
+  it('stays fast on a name full of spaces or separators', () => {
+    const started = performance.now();
+    for (const name of ['a' + ' '.repeat(200_000) + 'b', 'a' + ' - '.repeat(60_000) + 'b', 'a' + ' - '.repeat(60_000) + 'x tag']) {
+      outletLabel({ name, url: 'https://example.org/a' });
+    }
+    expect(performance.now() - started).toBeLessThan(1_000);
+  });
+
   it('cannot name a publisher from an opaque aggregator link alone', () => {
     expect(outletLabel({ name: 'unknown', url: 'https://news.google.com/rss/articles/AU_x' })).toBe('Google News');
   });

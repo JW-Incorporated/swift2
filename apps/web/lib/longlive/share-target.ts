@@ -1,11 +1,14 @@
 import {
   THREADS,
   confidenceLabel,
+  currentItemHeadline,
+  currentItemRowLabel,
   getEra,
   getThread,
   qualifiedHeadline,
   resolveTrackKey,
 } from '@swift2/experience';
+import type { CurrentItem } from '@swift2/shared';
 import type { OgCardCopy } from '@/lib/longlive/og-card';
 import { getContentItemByIdOrSlug } from '@/lib/longlive/content';
 import '@/lib/longlive/vault-wiring';
@@ -78,8 +81,10 @@ function target(param: string, card: OgCardCopy, description = card.subtitle, ti
 
 const enc = encodeURIComponent;
 
-export function liveItemShareTarget(item: { id: string; headline: string; summary: string }, imageUrl?: string): ShareTarget {
-  const built = target(`item=${enc(item.id)}`, { kicker: 'Long Live', title: item.headline, subtitle: item.summary });
+export function liveItemShareTarget(item: Pick<CurrentItem, 'id' | 'headline' | 'summary' | 'status'>, imageUrl?: string): ShareTarget {
+  const label = currentItemRowLabel(item.status);
+  const card = { kicker: 'Long Live', title: item.headline, subtitle: item.summary, ...(label ? { stamp: label } : {}) };
+  const built = target(`item=${enc(item.id)}`, card, label ? `${label}. ${item.summary}` : item.summary, currentItemHeadline(item));
   return imageUrl ? { ...built, imageUrl } : built;
 }
 
