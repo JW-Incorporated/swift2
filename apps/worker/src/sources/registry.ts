@@ -40,13 +40,6 @@ export const PRIMARY_SOURCES: readonly PrimarySourceDefinition[] = [
     tier: 'unverified',
     url: 'https://news.google.com/rss/search?q=%22Taylor+Swift%22&hl=en-US&gl=US&ceid=US:en&scoring=n',
   },
-  {
-    name: 'Republic Records — press feed',
-    sourceType: 'rss',
-    tier: 'established',
-    url: 'https://www.republicrecords.com/blogs/news.atom',
-    requiredMention: 'Taylor Swift',
-  },
 ];
 
 /** source_type -> adapter. Google News search-query URLs are RSS feeds. */

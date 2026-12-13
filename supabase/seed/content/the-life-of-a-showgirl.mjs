@@ -416,9 +416,9 @@ export default {
       // Authored 2026-10-20 (Vault Run, Content Shift lane) from intake #6040.
       // A friend's own on-record red-carpet remark at a documented public
       // event. Two outlets read directly this session carry the same quote,
-      // both crediting Entertainment Tonight's interview: Cheat Sheet (Oct. 15)
-      // and MEAWW. Khaleej Times (Oct. 15) is cited for the event, venue
-      // and date only, since its text does not carry the Taylor quote. ET's own
+      // both crediting Entertainment Tonight's interview: Jang (Oct. 16; it
+      // replaced a Cheat Sheet page that went 404) and MEAWW. Khaleej Times
+      // (Oct. 15) is cited for the event, venue and date only, since its text does not carry the Taylor quote. ET's own
       // page was not found, so it is credited in prose rather than linked.
       // Redlines: clean. Gomez is speaking about a marriage both principals
       // made public, and the venue is a named public event (L2, past).
@@ -432,7 +432,7 @@ export default {
       snippet:
         'Two weeks after her own first wedding anniversary, at the Rare Impact Fund Benefit, Selena was asked whether she’d given her newlywed best friend any marriage advice. She said she doesn’t need to, and that if anything it should go the other way.',
       sourceUrl:
-        'https://www.cheatsheet.com/news/music/selena-gomez-confesses-taylor-swift-has-one-thing-over-her-in-marriage.html/',
+        'https://jang.com.pk/en/74712-selena-gomez-makes-candid-confession-about-bestie-taylor-swift-after-their-weddings-news',
       thumbnailUrl: null,
       moment: {
         context:
@@ -451,12 +451,12 @@ export default {
               'Fetched with a browser User-Agent (HTTP 200). Confirms the event only: the fourth annual benefit at Hollywood Palladium on Oct. 14, 2026 and the near-$3 million total. It does not carry the Taylor quote, which rests on the ET-sourced outlets above.',
           },
           {
-            outlet: 'Cheat Sheet',
-            url: 'https://www.cheatsheet.com/news/music/selena-gomez-confesses-taylor-swift-has-one-thing-over-her-in-marriage.html/',
-            source_title: 'Selena Gomez Confesses Taylor Swift Has One Thing Over Her in Marriage',
-            publisher: 'Cheat Sheet',
+            outlet: 'Jang',
+            url: 'https://jang.com.pk/en/74712-selena-gomez-makes-candid-confession-about-bestie-taylor-swift-after-their-weddings-news',
+            source_title: 'Selena Gomez makes candid confession about bestie Taylor Swift after their weddings',
+            publisher: 'Jang',
             source_type: 'reputable_press',
-            accessed_at: '2026-10-20',
+            accessed_at: '2026-12-13',
             reliability_score: 2,
           },
           {
@@ -19149,6 +19149,7 @@ export default {
       year: 2026,
       month: 12,
       day: 2,
+      publishedOn: '2026-12-04',
       category: 'business',
       title: '"Viewed as quite suspicious": Taylor\'s Sherry Lansing Leadership Award speech',
       snippet:
@@ -19159,6 +19160,12 @@ export default {
       moment: {
         context:
           'Three weeks after the honor was announced, Taylor accepted the Sherry Lansing Leadership Award on Dec. 2, 2026 at The Hollywood Reporter\'s Women in Entertainment breakfast gala at the Beverly Hills Hotel. Before the program started she worked an impromptu receiving line through the banquet tables so guests could say hello or get a photo. Greta Gerwig presented the award. "Taylor is a generational leader, both in ways that the world knows about and in a million ways no one could possibly know about, not even her," Gerwig said.\n\nTaylor called herself a Gerwig fan and thanked Lansing, the first woman to run a Hollywood studio: "I\'m honored to receive an award that bears your name." Then she spoke for close to 10 minutes about leadership. She started out as "the youngest, and least experienced person in every room," she said, and only began thinking about what makes a good leader once people started looking to her for "the answers and the next steps."\n\nThe line that traveled was about the double standard. "For every action or inaction of a female leader in the entertainment industry, there is an unequal and opposite underreaction or an overreaction," she said. "And as many of us have learned firsthand, a woman experiencing extended success is still viewed as quite suspicious." She added that "it is brave to challenge old systems," but "if you do, those old systems will attempt to disrupt you right back."\n\nShe ended on a joke. For anyone asking why this always happens to them: "This is always happening to you because you chose to take on a leadership role in the entertainment industry." Her advice from there was "Just go figure it out!"\n\nNot everyone in the industry agreed. Two days later, on Dec. 4, actor and director Justine Bateman answered the speech on X: "It\'s utter bulls–t and demeans the accomplishments of all the successful women in entertainment who have gone before us." She said she had worked in the business since she was 16 and did "not know what she\'s talking about," and called the refrain "baffling": "Talking like this only holds you, yourself back."\n\nFor the gala she wore a pale-pink tweed Valentino minidress with a rhinestone chain choker at the neckline, baby-pink Jimmy Choo sandals and nails painted with tiny flowers, styled by Joseph Cassell.',
+        // THR upload oEmbed-verified 2026-12-12: HTTP 200 with an embed frame,
+        // author_url youtube.com/@hollywoodreporter, uploaded Dec. 2, 2026, 9:40.
+        video: {
+          youtubeId: '9HydaC6soW0',
+          title: 'Taylor Swift Accepts Sherry Lansing Leadership Award | Full Speech | Women in Entertainment 2026',
+        },
         sources: [
           {
             outlet: 'The Hollywood Reporter',
@@ -19207,6 +19214,16 @@ export default {
             notes:
               'By Alex Welch, Dec. 7, 2026; page text read directly. Primary for Bateman\'s response on X, dated Dec. 4, 2026, and every Bateman quote.',
           },
+          {
+            outlet: 'The Hollywood Reporter (YouTube)',
+            url: 'https://www.youtube.com/watch?v=9HydaC6soW0',
+            source_title: 'Taylor Swift Accepts Sherry Lansing Leadership Award | Full Speech | Women in Entertainment 2026',
+            publisher: 'The Hollywood Reporter (official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-12-12',
+            reliability_score: 4,
+            notes: 'The host publication\'s own upload of the full speech, Dec. 2, 2026. oEmbed-verified 2026-12-12.',
+          },
         ],
         // Downloaded and viewed 2026-12-03: HTTP 200, image/jpeg, 1024x670.
         // Billboard's featured image; its caption places it at the gala on
@@ -19250,6 +19267,7 @@ export default {
       year: 2026,
       month: 12,
       day: 2,
+      publishedOn: '2026-12-04',
       category: 'music',
       title: 'Julia Roberts interviews Taylor: no Eras encore plans, AI "guardrails" and the wedding-dress double standard',
       snippet:
@@ -19352,6 +19370,7 @@ export default {
       year: 2026,
       month: 12,
       day: 3,
+      publishedOn: '2026-12-04',
       category: 'music',
       title: 'Gracie Abrams opens her tour with a surprise song, and credits Taylor for the idea',
       snippet:
@@ -19404,6 +19423,7 @@ export default {
       year: 2026,
       month: 12,
       day: 3,
+      publishedOn: '2026-12-04',
       category: 'sighting',
       title: 'Taylor\'s first Chiefs road game in almost three years, at SoFi with Alana Haim, Dakota Johnson and MGK',
       snippet:
@@ -19449,6 +19469,7 @@ export default {
       year: 2026,
       month: 12,
       day: 2,
+      publishedOn: '2026-12-05',
       category: 'music',
       title: "Drake ends Taylor's three-year run as the UK's most-streamed artist on Spotify",
       snippet:
@@ -19505,6 +19526,7 @@ export default {
       year: 2026,
       month: 12,
       day: 4,
+      publishedOn: '2026-12-06',
       category: 'music',
       title: '"I Knew It, I Knew You" is up for Best Song at the Critics Choice Awards',
       snippet:
@@ -19554,6 +19576,7 @@ export default {
       year: 2026,
       month: 12,
       day: 6,
+      publishedOn: '2026-12-08',
       category: 'music',
       title: 'At a Toy Story 5 awards Q&A, Taylor names the scene that became "I Knew It, I Knew You"',
       snippet:
@@ -19610,6 +19633,7 @@ export default {
       year: 2026,
       month: 12,
       day: 7,
+      publishedOn: '2026-12-08',
       category: 'music',
       title: '"I Knew It, I Knew You" earns Taylor her fifth Golden Globe nomination for Best Original Song',
       snippet:
@@ -19719,6 +19743,7 @@ export default {
       year: 2026,
       month: 12,
       day: 8,
+      publishedOn: '2026-12-10',
       category: 'fashion',
       title: 'A surprise guest at the Academy Women\'s Luncheon, in black Chanel and a braided updo',
       snippet:
@@ -19784,6 +19809,7 @@ export default {
       year: 2026,
       month: 12,
       day: 7,
+      publishedOn: '2026-12-10',
       category: 'business',
       title: 'Taylor is No. 23 on Forbes\' 2026 list of the World\'s Most Powerful Women',
       snippet:
@@ -19840,6 +19866,7 @@ export default {
       year: 2026,
       month: 12,
       day: 8,
+      publishedOn: '2026-12-10',
       category: 'music',
       title: 'Randy Newman debuts a song about Taylor at a secret Largo show, with her in the room',
       snippet:
@@ -19908,6 +19935,7 @@ export default {
       year: 2026,
       month: 12,
       day: 8,
+      publishedOn: '2026-12-11',
       category: 'music',
       title: '"Patient Zero" tops Google Australia\'s trending songs of 2026',
       snippet:
@@ -19966,6 +19994,7 @@ export default {
       year: 2026,
       month: 12,
       day: 11,
+      publishedOn: '2026-12-12',
       category: 'business',
       title: 'Colin Farrell thanks Taylor for licensing a song to his documentary',
       snippet:

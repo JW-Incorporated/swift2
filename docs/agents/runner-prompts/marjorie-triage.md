@@ -171,7 +171,7 @@ anything else): `**From a site submission** — #<n>` (`source`: `issue`),
 (`chat:<URL>`), or `**From Marjorie's weekly growth review** — #<plan issue> / <slug>` (`review`; `<slug>` is a short kebab-case name for this one ticket, unique within the plan, because a plan files several tickets and the dedupe key is `plan/slug`).
 
 Name concrete repository-relative starting files in `paths`, never globs or
-directories. `estimatedLines` is your honest changed-line estimate; omit it
+directories. `ownerOnly` is optional and used only by the weekly review and the brief (#7505). `estimatedLines` is your honest changed-line estimate; omit it
 when unknown. Set `needsSpec` only when the work is large enough to need a
 spec. Set `austinScopeConfirmed` to true only after checking every semantic
 condition in `docs/agents/austin.md` §Scope; omit it when any condition is

@@ -1,0 +1,15 @@
+# Live news items the Vault Run has dealt with. scripts/vault/current-tier-candidates.mjs
+# never offers an id listed here again. One line each, newest last:
+#   <live item id> <promoted|covered|rejected> <UTC date> <vault moment title, or why not>
+43575689-6245-426b-a3b9-41928c00704a covered 2026-12-12 Most decorated in VMAs history
+743c9418-c9b4-42e6-9098-7ea74ec5ec81 covered 2026-12-12 At a Toy Story 5 awards Q&A
+e1e8eb7b-337d-4187-8c9d-e11d60017f1a covered 2026-12-12 Julia Roberts interviews Taylor
+48011e9b-8463-4fbb-8385-83ce8edfed97 covered 2026-12-12 The MFA Boston announces
+aab9842c-8521-4cc7-a25b-df41d6d66aa1 covered 2026-12-12 Five nods for the 2027 Grammys
+e35397bf-2db0-4d90-8664-0690355a6d7f covered 2026-12-12 Sherry Lansing Leadership Award
+5701b88d-42bb-4e95-a4ec-ac6d9aeff623 covered 2026-12-12 Hollywood Music in Media nod
+8b692918-6eeb-4feb-9aff-36b098378d67 covered 2026-12-12 Patient Zero slides to No. 5
+ef25861d-32c6-484a-aec2-7aaebce0e2ba covered 2026-12-12 A secret Grammy Museum show
+be84025d-dad8-4673-9e58-a9224d58cf43 covered 2026-12-12 Dakota Johnson SNL monologue
+ea29691d-c350-4531-bb3a-f19ae7b1b9e7 covered 2026-12-12 Patient Zero arrives with The Encore
+4cf28886-5c25-4474-a04c-c3bdf419e8b5 covered 2026-12-12 Travis on the wedding, on record

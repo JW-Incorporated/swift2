@@ -58,9 +58,10 @@ npm run news --workspace @swift2/worker
   `20260823010000_news_sources_seed_wave2.sql`) — run `npm run db:migrate`
   to apply. Validation: `docs/audits/2026-08-23-news-source-feed-validation.md`
   (`node scripts/validate-news-source-feeds.mjs` to re-check).
-- First-party sources (Taylor's YouTube channel, site and store, the Republic
-  Records press feed) come from `20261015000000_news_sources_primary.sql`. The
-  UMG press feed is retired (`20261202000000_news_source_retire_umg.sql`).
+- First-party sources (Taylor's YouTube channel, site and store)
+  come from `20261015000000_news_sources_primary.sql`. The
+  UMG and Republic Records press feeds in it are retired
+  (`20261202000000_news_source_retire_umg.sql`, `20261212110000_news_source_retire_republic.sql`).
 - Eleven talk-show and awards YouTube channels are sources too
   (`20261202010000_news_sources_video_channels.sql`, video-first slice 6):
   tier `established`, normal cycle only, and only uploads that name Taylor
@@ -70,6 +71,9 @@ npm run news --workspace @swift2/worker
   verified embed with the thumbnail as poster. Ingest drops a video the curated
   seed already cites (`src/sources/curated-videos.ts`). A channel is a source
   only once a migration adds its row; adding it to the allowlist is not enough.
+  The Hollywood Reporter is the twelfth
+  (`20261212100000_news_source_hollywood_reporter_video.sql`). Title-scoped sources
+  also accept the hashtag `#TaylorSwift`.
 - Clustering matches cross-outlet coverage of the same event, not just
   near-identical titles: canonical URL match, cheap-embedding cosine within
   48h, or shared named entity + date
@@ -89,10 +93,17 @@ npm run news --workspace @swift2/worker
   every held target that ends visible (quality cures included); the
   `merge_released` log line marks the writing-judge subset. A held item still absorbs
   new stories about its event (#7350).
-  (`isQualityHoldReason`); a target held for significance, a cap, a retire or
-  any other reason stays held. Each merge logs `news-worker: dedupe: merged ...`
-  and a kept hold `merge_kept_hold ...` (ids and reason codes only); a held item
-  still absorbs new stories about its event (#7350).
+  With `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`, a story matched to an item held for importance
+  (`not_notable:*`) or wording (`writing_quality:*`) does not merge into it at all: `src/extract/held-recovery.ts`
+  judges the new story on its own facts and sources. If it publishes, the held row points at it (`merged_into`); if
+  not, the held row stays as it was. Refused: redline text in either story, an event over 3 days old, an event another
+  row has retracted, retired, capped or redlined, and any judgement after the model rejected the event twice (counted in
+  `significance_verdict.recoveries`; a pass is not counted). An error after the judgement counts as a `v2_attempts` try. Logs: `news-worker: held_recovery action=<kept|matched_other|stand_alone|published> ...`;
+  counters `heldRecovered`, `heldRecoveryRedirected`, `heldRecoveryKept` (by reason); a kept story's outcome is
+  `merged` with detail `held_kept:<reason>`.
+  A draft held only for its headline gets one more try
+  (`src/extract/headline-retry.ts`): `news-worker: headline_retry ...`, counters
+  `headlineRetries` and `headlineRetryPassed`.
 - Story-grouping rule v2 (`packages/shared/src/news/cluster-v2.ts`, switch in
   `src/pipeline/cluster-v2-shadow.ts`, docs/decisions.md 2026-12-02):
   `NEWS_CLUSTER_V2` = `shadow` (default when unset; an unknown value is shadow
@@ -116,12 +127,17 @@ npm run news --workspace @swift2/worker
   unless `off`, `0`, `false`, `disabled` or `no`): a published live item whose story, or a story merged
   into it (`news_story.merged_into_item`, logged `via=merged_story`), gained a verified official
   video in the last 24 hours gets it as its embed (own-story sources must postdate the item, since its
-  extraction already saw them; merged-story sources need not, since it never did), and an embed whose video the
+  extraction already saw them; merged-story sources need not, since it never did, but their title must open with Taylor as its subject,
+  `titleIsAboutTaylor`), and an embed whose video the
   curated seed now cites is removed. At most 5 attached per cycle; the
   `cycle complete` log carries `embeds*` counters and each change logs the item
   id, video id and channel. Both it and the manual `scripts/news/attach-live-video.mjs`
   (`video_pairs` input of the `correct-current-item` workflow, dry run unless `apply_video`)
   write through `src/extract/embed-attach.ts`.
+- `src/extract/video-offer.ts`: when a story that is only a video is held, the embed pass offers the video, in that
+  same cycle, to one live item about the same event: title about Taylor herself, at most 2 days apart, a shared
+  distinctive word, then an Opus answer that must be "certain". At most 3 a cycle; each logs
+  `news-worker: video offer ... outcome=`. A match is stored in `news_story.merged_into_item`.
 - The manual `scripts/news/correct-live-batch.mjs` (`batch` input of the same workflow, dry run
   unless `apply_batch`) applies a reviewed batch of corrections to live items; its merge calls
   `markDuplicateMerged`, `unionSources` and `bestSourceTier` from `src/extract/write-knowledge.ts`.

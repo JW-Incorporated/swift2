@@ -68,6 +68,11 @@ async function main() {
     dedupeMerged: result.extract.dedupeMerged,
     mergedIntoHeld: result.extract.mergedIntoHeld,
     mergeReleased: result.extract.mergeReleased,
+    heldRecovered: result.extract.heldRecovered,
+    heldRecoveryRedirected: result.extract.heldRecoveryRedirected,
+    heldRecoveryKept: result.extract.heldRecoveryKept,
+    headlineRetries: result.extract.headlineRetries,
+    headlineRetryPassed: result.extract.headlineRetryPassed,
     dedupeDiscarded: result.extract.dedupeDiscarded,
     dedupeDiscardReasons: result.extract.dedupeDiscardReasons,
     dedupeHeld: result.extract.dedupeHeld,
@@ -103,6 +108,9 @@ async function main() {
     realErrors: realErrors.length,
     sourceWarnings: result.warnings.length,
     deadSources: result.deadSources,
+    silentSources: result.silentSources,
+    sourceGroupHours: result.sourceGroupHours,
+    groupsWithoutNews: result.groupsWithoutNews,
     mode: primary ? 'primary' : 'all',
   };
   console.log('news-worker: cycle complete', cycleStats);

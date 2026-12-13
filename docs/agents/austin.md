@@ -34,6 +34,11 @@ sits ownerless again.
    (those require human manual-AT testing Austin cannot do) and `a11y:P1`
    (higher blast radius — leave for human review). Same mechanics, verify
    gate, Codex review, diff bounds, and land-it merge (docs/decisions.md 2026-10-09) as any other Austin ticket.
+   **A ticket Marjorie greenlit (2026-12-12, #7505)** is `ready/greenlit` while
+   `node scripts/marjorie/greenlight.mjs verify <n>` exits 0. Any owner comment
+   ends that. Items 2 to 6 apply to it unchanged, and after each run the
+   `greenlight-check` job puts `hold` on a PR for such a ticket if its files break
+   items 4 or 5 or leave `apps/web` and `packages`. Austin never removes a `hold`.
 2. Reversible within a reasonable window (a revert PR fully undoes it) AND
    outside the non-ratchetable set (decisions.md 2026-07-11 reversibility
    criterion).

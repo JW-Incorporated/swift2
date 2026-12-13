@@ -49,6 +49,9 @@ export interface CycleResult {
   errors: string[];
   warnings: string[];
   deadSources: Record<string, number>;
+  silentSources: Record<string, number>;
+  sourceGroupHours?: Record<string, number>;
+  groupsWithoutNews?: Record<string, number>;
 }
 
 export type { CycleOptions } from './ingest-stage';
@@ -76,6 +79,11 @@ export async function runCycle(
       dedupeMerged: 0,
       mergedIntoHeld: 0,
       mergeReleased: 0,
+      heldRecovered: 0,
+      heldRecoveryRedirected: 0,
+      heldRecoveryKept: {},
+      headlineRetries: 0,
+      headlineRetryPassed: 0,
       dedupeDiscarded: 0,
       dedupeHeld: 0,
       attachedToVideo: 0,
@@ -110,6 +118,7 @@ export async function runCycle(
     errors,
     warnings: [],
     deadSources: {},
+    silentSources: {},
   };
 
   // ---- 1. INGEST -----------------------------------------------------------

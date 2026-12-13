@@ -5,7 +5,8 @@
 // "Fresh-draft checks"): a draft whose only gate trips are advisory keeps itself
 // as the fallback, judged as before, if its rewrite does not publish.
 
-import { evaluateCurrentItemWriting, factGrounding, isAdvisoryDraftReason, leadFlags, type DraftCheckHit } from '@swift2/shared';
+import { evaluateCurrentItemWriting, factGrounding, isAdvisoryDraftReason, type DraftCheckHit } from '@swift2/shared';
+import { leadFlags } from '@swift2/shared/current-item-lead';
 import type { ContextPack } from './context-pack';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORES, type JudgeDimension } from './judge-prompt';
 import { judgeWriting } from './judge-client';
@@ -25,6 +26,8 @@ export interface ComposeInput {
   sources: readonly { outletName: string; url: string }[];
   /** Tuning harness only: override the writer model. */
   writerModel?: string;
+  /** Why an earlier compose of this story was rejected (headline-retry.ts). The first draft is then the rewrite, so there is exactly one. */
+  previousReasons?: readonly string[];
 }
 
 /** What the last attempt produced, for the shadow-mode report. */
@@ -96,7 +99,7 @@ function lowestDimension(scores: Record<JudgeDimension, number>): JudgeDimension
 export async function composePost(deps: ComposeDeps, input: ComposeInput): Promise<ComposeResult> {
   const write = deps.write ?? writePost;
   const judge = deps.judgeFn ?? judgeWriting;
-  let rewriteReasons: string[] | undefined;
+  let rewriteReasons: readonly string[] | undefined = input.previousReasons;
   const trace: ComposeTrace = { rewrites: 0 };
   const sources = input.sources.map((s) => ({ name: s.outletName, url: s.url }));
   const { factAttributions, factClaims } = factGrounding(input.facts);

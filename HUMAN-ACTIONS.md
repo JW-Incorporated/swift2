@@ -2,21 +2,9 @@
 
 <!-- ha-format: 2 -->
 
-> **8 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **7 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
-
-## #179 🟡 [DECIDE] #7201 has had no activity for 4 days (~2 min)
-<!-- ha filed=2026-12-04 -->
-<!-- marjorie-chase: 96h issue=7201 -->
-<!-- ha verify: issue-closed 7201 -->
-
-**Why:** Marjorie dispatched it on 2026-11-28 (Photo ledger offers never-used photos that fail the same-picture check). Nothing has moved since 2026-11-28. Holder: unclaimed.
-
-**Steps:**
-1. Reply in #marjorie with one word: `assign` (a session takes it this week), `defer` (she stops chasing; it stays open), or `close`.
-
-**Worked if:** the next brief no longer lists #7201 under stalled.
 
 ## #150 🟢 [UPGRADE] Replace the Awin API token so the merch sync runs again (~5 min)
 <!-- ha filed=2026-11-11 -->
@@ -42,22 +30,21 @@
 4. Vercel → Deployments → latest Production → Redeploy.
 **Worked if:** https://www.longlivets.com/vault/live/tloas still returns 95+ items after the redeploy.
 
-## #144 🔴 [BLOCKING] Run or repair this week's automated Facebook export (~10 min)
+## #144 🟢 [UPGRADE] Reload the Facebook export add-on in Chrome (~1 min)
 <!-- ha filed=2026-10-22 -->
 
-**Why:** The local Facebook collector did not close this week's reminder issue
-within nine days (watchdog #6215). It runs from Joey's personal account (owner
-decision 2026-09-30), so only his logged-in Windows session can clear a stopped
-task, checkpoint, 2FA prompt, CAPTCHA or expired DPAPI credential.
+**Why:** The nightly Facebook export works and uploads posts, but its last step
+(your own group activity) has failed since 2026-10-19, so the weekly reminder
+never closes and watchdog #6215 keeps alerting. The most likely cause is that
+Chrome still runs the add-on as it was before 2026-10-15. Agents cannot open
+Chrome's extensions page.
 **Steps:**
-1. In the project folder, run `npm run knowledge:fb-export`.
-2. If the visible browser stops at a checkpoint, 2FA prompt, or CAPTCHA,
-   complete it yourself and rerun the command. If the credential is missing or
-   expired, recreate it with HUMAN-ACTIONS #88's exact DPAPI commands.
-3. If it prints a selector-repair prompt or another failure, paste that status
-   into the project chat; never attach or paste the credential file.
-**Worked if:** the current `FB group export due — week of ...` issue closes
-with uploaded/not-member counts and no group says `failed`.
+1. Open the Chrome profile the export uses.
+2. Go to `chrome://extensions`.
+3. On the **Long Live FB export** card, click the round reload arrow.
+**Worked if:** after the next nightly run, the open `FB group export due — week of ...`
+issue closes by itself. If it is still open two days later, say so in chat; it
+needs an engineer, not another try by you.
 
 ## #138 🟢 [UPGRADE] Let Instagram posts also post to the Facebook Page (~10 min)
 <!-- ha filed=2026-10-19 -->
