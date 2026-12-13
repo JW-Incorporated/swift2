@@ -2567,12 +2567,8 @@ export default {
       snippet:
         'Stepped out for a swanky Saturday-night dinner in New York City in a pink mini dress with gold buttons and beige heels, Travis alongside her in a plain white top and trousers.',
       sourceUrl: 'https://www.eonline.com/news/1419311/taylor-swift-wears-s22-500-necklace-on-travis-kelce-date-night',
-      // Image-fix pass (2026-07-10): #361 — was the two-panel collage removed from photos[] below;
-      // pointed thumbnailUrl at the same single-frame photo that remains there.
-      // Image-fix pass (2026-07-10 retry): #362 — swapped in the clean, unbordered frame from
-      // the same June 28, 2025 shoot (see photos[] below) to replace the TMZ letterbox crop.
       thumbnailUrl:
-        'https://media.zenfs.com/en/page_six_articles_559/89c5d1c1ef03b7418b67a546d78fe729',
+        'https://hips.hearstapps.com/hmg-prod/images/tid-exclusive-tay-1269104-686291064265f.jpg?resize=980:*',
       moment: {
         context:
           'The Saturday, June 28, 2025 dinner date put her in a $3,500 Balmain houndstooth tweed A-line minidress — chain-metal straps, oversized gold buttons, frayed trim — with taupe Christian Louboutin "Miss Jane" sandals and an Aspinal of London trunk bag, while Travis kept it simple in a fresh white top, trousers, and black shoes.\n\nE! priced the full look near $30,000 once the jewelry was counted: a $22,500 Panthère de Cartier necklace on a gold-and-diamond chain, a $3,400 Ofira "Tattoo" diamond ring, and a diamond-studded gold Rolex — red-carpet hardware deployed for a restaurant run.',
@@ -2606,25 +2602,13 @@ export default {
             accessed_at: '2026-12-12',
           },
         ],
-        // Image-fix pass (2026-07-10): #361 — removed the bdcd54... photo (vision-confirmed a
-        // two-panel collage behind TMZ's black grunge divider, the junk-collage pattern the
-        // protocol rejects). The single-frame photo below already covers the same outing, so this
-        // record keeps at least one photo.
-        // Image-fix pass (2026-07-10 retry): #362 — broadened search beyond the allowlist found a
-        // clean, unbordered single frame of the same June 28, 2025 outing (same construction-site
-        // fence/black SUV backdrop as the old TMZ crop): Yahoo Entertainment's syndication of a
-        // TheImageDirect.com photo — the same agency credited on E! News's coverage of this outing
-        // (already an outlet cited in sources[] above). curl-verified HTTP 200 / image/jpeg;
-        // vision-confirmed full-body shot of Swift in the pale-pink tweed Balmain mini dress with
-        // gold buttons, holding Kelce's hand, a bystander behind — no letterbox, watermark, or
-        // collage. Replaced the TMZ bordered photo with it.
         photos: [
           {
-            url: 'https://media.zenfs.com/en/page_six_articles_559/89c5d1c1ef03b7418b67a546d78fe729',
-            credit: 'The Image Direct',
-            // Photo pass #762 (2026-07-19): viewed — full-body walking shot, face high in the
-            // portrait frame.
-            focalPoint: '53% 12%',
+            url: 'https://hips.hearstapps.com/hmg-prod/images/tid-exclusive-tay-1269104-686291064265f.jpg?resize=980:*',
+            credit: "TheImageDirect.com, via Harper's Bazaar",
+            caption: 'Taylor in the pink Balmain minidress, hand in hand with Travis in New York City, June 28, 2025.',
+            kind: 'primary',
+            focalPoint: '62% 8%',
           },
         ],
         // Stylist source pass (2026-07-21): the headline pieces of this look, linked
@@ -2724,30 +2708,20 @@ export default {
         // game (the point of the item) and the party photos are third-party
         // Instagram posts — so a clearly-labeled reference image of the venue
         // per the audit's §A2 stand-in rule. CC BY-SA 4.0, Wikimedia Commons.
-        // Re-checked 2026-07-18 (#762 enrichment): still nothing verifiable —
-        // the private 1587 Prime party was documented only via Kane Brown's
-        // Instagram (E!/SI/NBC all repost that same IG carousel), which fails
-        // the outlet-own-CDN rule. Deliberately left at one photo.
         photos: [
+          {
+            url: 'https://cdn01.justjared.com/wp-content/uploads/2024/09/taylor-travis-us-open1/taylor-swift-travis-kelce-us-open-mahomes-2024-10.jpg',
+            focalPoint: '15% 37%',
+            credit: 'Getty Images (via Just Jared)',
+            caption: 'Reference photo: Taylor and Travis with Patrick and Brittany Mahomes at the US Open, Sept. 8, 2024, a year before the birthday party.',
+            kind: 'reference',
+          },
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Arrowhead_Stadium_%28October_27%2C_2019_-_2%29.jpg/1280px-Arrowhead_Stadium_%28October_27%2C_2019_-_2%29.jpg',
             credit: 'Kj1595 via Wikimedia Commons, CC BY-SA 4.0',
             caption: 'Reference image: Arrowhead Stadium (2019 file photo). No photos of Taylor surfaced from this game — she attended unseen, confirmed by a source to E!.',
             kind: 'reference',
             focalPoint: '50% 45%',
-          },
-          {
-            // Photo pass (issue #1721, 2026-08-25): TMZ's own CDN re-hosting
-            // (not a raw Instagram hotlink) clears the outlet-own-CDN bar the
-            // prior note above required.
-            url: 'https://imagez.tmz.com/image/6c/4by3/2025/09/16/6c7d014afbfa48a9a60b29d86fbc092d_md.jpg',
-            // Focal point set 2026-08-30 (#762) by viewing: six-person group
-            // shot on a staircase; Taylor and Travis are the rightmost two,
-            // faces in the upper-fifth of the frame — bias right and high.
-            focalPoint: '68% 22%',
-            credit: 'Kane Brown / Instagram, via TMZ',
-            caption: 'Kane Brown\'s Instagram photo of himself with Taylor Swift and Travis Kelce at Patrick Mahomes\' 30th birthday party, September 2025.',
-            kind: 'reference',
           },
         ],
         // Shop pass (#884, 2026-08-25): both SIMKHAI pieces verified live on
@@ -5171,11 +5145,11 @@ export default {
         // allowlisted YouTube thumbnails, verified live and visually confirmed.
         photos: [
           {
-            url: 'https://i.ytimg.com/vi/OpK6oFpUxg4/maxresdefault.jpg',
-            credit: 'MTV footage (via Page Six / YouTube)',
+            url: 'https://www.rollingstone.com/wp-content/uploads/2024/09/taylor-swift-best-vid-win.jpg',
+            credit: 'Mike Coppola/Getty Images for MTV, via Rolling Stone',
             caption: 'Accepting Video of the Year for "Fortnight" with Post Malone and the video team at the 2024 VMAs.',
             kind: 'primary',
-            focalPoint: '55% 32%',
+            focalPoint: '52% 28%',
           },
           {
             url: 'https://i.ytimg.com/vi/rT7DjJel1SU/maxresdefault.jpg',
@@ -6730,9 +6704,9 @@ export default {
           { outlet: 'People (via AOL)', url: 'https://www.aol.com/hot-spots-taylor-swift-travis-224758961.html' },
         ],
         photos: [{
-          url: 'https://imagez.tmz.com/image/04/16by9/2024/10/13/0470896624ca43169938f42ed511de31_xl.jpg',
-          focalPoint: '50% 35%', credit: 'Backgrid, via TMZ',
-          caption: 'Taylor Swift and Travis Kelce arrive for dinner at Torrisi in New York City, Oct. 12, 2024.', kind: 'primary',
+          url: 'https://media.zenfs.com/en/aol_people_articles_471/b390e38edae4a5fc921aa3527fad9e94',
+          focalPoint: '48% 7%', credit: 'Tatiana/BACKGRID, via People',
+          caption: 'Taylor Swift and Travis Kelce hold hands on the way to dinner at Torrisi in New York City, Oct. 12, 2024.', kind: 'primary',
         }],
       },
     },
@@ -6757,8 +6731,8 @@ export default {
           { outlet: 'Newsweek', url: 'https://www.newsweek.com/entertainment/celebrity-news/taylor-swift-best-gameday-looks-2024-kansas-city-chiefs-1966662' },
         ],
         photos: [{
-          url: 'https://imagez.tmz.com/image/ae/16by9/2024/10/08/aea2a6ebf15f476b8d4083287bd61bd3_xl.jpg',
-          focalPoint: '50% 35%', credit: 'Getty Images, via TMZ',
+          url: 'https://media.zenfs.com/en/aol_business_insider_articles_308/e3b72f025b8eb0986bd4089c4f0d2b06',
+          focalPoint: '56% 8%', credit: 'David Eulitt/Getty Images, via Business Insider',
           caption: 'Taylor arrives in her plaid Vivienne Westwood outfit for the October 7, 2024 Chiefs game.', kind: 'primary',
         }],
       },
@@ -6835,8 +6809,8 @@ export default {
           { outlet: 'Cosmopolitan (via Yahoo)', url: 'https://sg.news.yahoo.com/travis-kelce-tells-taylor-swift-123300316.html' },
         ],
         photos: [{
-          url: 'https://www.usmagazine.com/wp-content/uploads/2025/01/GettyImages-2196121416-Taylor-Travis.jpg?crop=0px%2C0px%2C3933px%2C2066px&resize=1200%2C630&quality=78&strip=all',
-          focalPoint: '50% 34%', credit: 'David Eulitt/Getty Images, via Us Weekly',
+          url: 'https://i.abcnewsfe.com/a/5bb420d4-c3a8-46c8-91e6-d0ba2429a491/taylor-swift3-ap-ml-250127_1737980318936_hpMain.jpg?w=992',
+          focalPoint: '62% 22%', credit: 'Ashley Landis/AP, via Good Morning America',
           caption: 'Taylor and Travis kiss on the field after the January 26, 2025 AFC Championship win.', kind: 'primary',
         }],
       },

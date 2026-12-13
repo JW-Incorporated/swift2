@@ -1446,7 +1446,7 @@ export default {
       snippet:
         'Caught on a hot London day in baseball caps and sunglasses, iced coffees in hand — a rare candid, unposed sighting of the notoriously private couple out together.',
       sourceUrl: 'https://www.eonline.com/news/1338054/taylor-swift-and-joe-alwyn-enjoy-cute-coffee-date-while-out-in-london',
-      thumbnailUrl: 'https://hollywoodlife.com/wp-content/uploads/2022/07/taylor-swift-joe-alwyn-london-coffee-date-embed2.jpg',
+      thumbnailUrl: 'https://www.etonline.com/sites/default/files/images/2022-07/Taylor-Swift-Joe-Alwyn-BGUS_2422721_001.jpg',
       moment: {
         context:
           'On July 14, 2022, a hot day in London, paparazzi photographed Taylor and Alwyn strolling through a park with iced coffees.\n\nBoth wore shorts, baseball caps and sneakers. E! Online reported the photos were credited to Backgrid.',
@@ -1456,8 +1456,11 @@ export default {
         ],
         photos: [
           {
-            url: 'https://hollywoodlife.com/wp-content/uploads/2022/07/taylor-swift-joe-alwyn-london-coffee-date-embed2.jpg',
-            credit: 'Backgrid',
+            url: 'https://www.etonline.com/sites/default/files/images/2022-07/Taylor-Swift-Joe-Alwyn-BGUS_2422721_001.jpg',
+            credit: 'Backgrid, via Entertainment Tonight',
+            caption: 'Taylor and Joe Alwyn walk through a London park with iced coffees, July 2022.',
+            kind: 'primary',
+            focalPoint: '48% 4%',
           },
         ],
       },

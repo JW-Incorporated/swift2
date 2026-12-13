@@ -465,7 +465,7 @@ export default {
       title: 'Calvin Harris and Taylor go public at the Billboard Music Awards',
       snippet: 'Introduced by Ellie Goulding that February, the DJ-and-pop-star pairing went fully public a month after a first, subtler social-media hint.',
       sourceUrl: 'https://www.yahoo.com/entertainment/taylor-swift-calvin-harris-relationship-183259939.html',
-      thumbnailUrl: 'https://media.zenfs.com/en/us_magazine_896/a4a28013bda26c2b26c9551a2fc8bcef',
+      thumbnailUrl: 'https://images.hellomagazine.com/horizon/original_aspect_ratio/58dfe8bb04b3-taylor-calvin5-z.jpg',
       moment: {
         context:
           "Ellie Goulding played matchmaker at the February 2015 Elle Style Awards in London, and the two were spotted flirting at a BRIT Awards afterparty the very next night, followed by a trip to Nashville together. Harris dropped the first public hint himself that April — an Instagram post of Taylor's cats — before the paparazzi caught them holding hands leaving a HAIM show at the Troubadour.\n\nThe Billboard Music Awards that May made it unmistakable: they sat together all night, with cameras catching \"a smooch and plenty of hugs\" as she went up to collect her awards. By their one-year mark he was engraving the date — 3.6.15 — on a locket.\n\nThe night itself was a coronation with a witness. The ceremony, held May 17, 2015, at the MGM Grand Garden Arena in Las Vegas, was where the two chose to make the relationship public: Taylor swept eight awards — among them top Billboard 200 album for 1989 — premiered the star-packed \"Bad Blood\" music video, and kissed Harris in the crowd after collecting her album prize. Their pairing quickly became a business fact as much as a tabloid one: a combined $146 million made them the world's highest-paid celebrity couple, dethroning Beyoncé and Jay-Z — and had they stayed together, the projection ran to $233 million across 2016 (Forbes).\n\nThe arc it opened would run about fifteen months, to a public — and pointed — breakup in June 2016. Only afterward did fans learn that Taylor had secretly co-written Harris's 2016 dance smash \"This Is What You Came For\" under the pen name Nils Sjöberg, a reveal that turned the relationship's end into one of the era's sharpest twists.",
@@ -497,19 +497,19 @@ export default {
             url: 'https://www.eonline.com/news/747710/taylor-swift-proudly-wears-calvin-harris-sweet-1-year-anniversary-gift-close-to-her-heart',
           },
         ],
-        // Photo pass 2026-07-19 (defining-events-31-50): 3 more real,
-        // verified photos. Two are recent (2024) individual photos of each
-        // person, honestly captioned as such rather than implying they're
-        // from 2015; the third is Harris's own period-accurate 2015 press
-        // photo (Sony BMG, CC BY 3.0).
         // Photo pass #762 (2026-08-21): no `socialPost` — the "Instagram post
         // of Taylor's cats" the context mentions is on Calvin Harris's own
         // account, not @taylorswift's, so it fails the embed-verification bar
         // (same call already recorded on the Troubadour-sighting page for the
         // same post).
         photos: [
-          // Focal point (#762): the pair sit side-by-side laughing, both faces in the upper third.
-          { url: 'https://media.zenfs.com/en/us_magazine_896/a4a28013bda26c2b26c9551a2fc8bcef', credit: 'Kevin Mazur/BMA2015/WireImage', focalPoint: '50% 30%' },
+          {
+            url: 'https://images.hellomagazine.com/horizon/original_aspect_ratio/58dfe8bb04b3-taylor-calvin5-z.jpg',
+            credit: 'Getty Images, via Hello!',
+            caption: 'Taylor and Calvin Harris side by side in the audience at the Billboard Music Awards, May 17, 2015.',
+            kind: 'primary',
+            focalPoint: '55% 25%',
+          },
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Calvin_Harris_-_Press_Image_1.tif/lossy-page1-250px-Calvin_Harris_-_Press_Image_1.tif.jpg',
             credit: 'Sony BMG, Wikimedia Commons (CC BY 3.0)',
@@ -519,20 +519,11 @@ export default {
             focalPoint: '52% 28%',
           },
           {
-            url: 'https://media.zenfs.com/en/us_magazine_896/5cdacd465b06109bab8c9239f156469e',
-            credit: 'Getty Images, via Us Weekly',
-            caption: 'Taylor at a 2024 event — a recent individual photo, not from the 2015 relationship.',
-            kind: 'reference',
-            // CDN now serves a side-by-side split (Swift left, Harris right); both faces sit high, so center-top holds them.
-            focalPoint: '50% 20%',
-          },
-          {
-            url: 'https://media.zenfs.com/en/us_magazine_896/e7d0e3df697d43aa93972af434ff348b',
-            credit: 'Getty Images, via Us Weekly',
-            caption: 'Harris at a 2024 event — a recent individual photo, not from the 2015 relationship.',
-            kind: 'reference',
-            // CDN now serves a side-by-side split (Swift left, Harris right); both faces sit high.
-            focalPoint: '50% 20%',
+            url: 'https://images.hellomagazine.com/horizon/original_aspect_ratio/cc12d6b5f648-taylor-calvin-z.jpg',
+            credit: 'Getty Images, via Hello!',
+            caption: 'The two hug in the crowd during the 2015 Billboard Music Awards.',
+            kind: 'primary',
+            focalPoint: '55% 24%',
           },
         ],
         // Photo pass #762 (2026-08-14): no `socialPost` — the one Instagram

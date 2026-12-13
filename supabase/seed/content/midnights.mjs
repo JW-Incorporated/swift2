@@ -1128,24 +1128,10 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://imagez.tmz.com/image/cc/4by3/2023/09/25/cc266e4c1e8646149db60f4c03b795ce_md.jpg',
-            focalPoint: '50% 22%',
-            credit: 'TMZ.com',
-            caption: 'Taylor enters Arrowhead in a Chiefs windbreaker, escorted by a member of Kelce\'s public-relations team.',
-            kind: 'primary',
-          },
-          {
-            url: 'https://imagez.tmz.com/image/02/16by9/2023/09/25/02f6bdca4be649f58c60466f10fc0115_md.jpg',
-            focalPoint: '50% 40%',
-            credit: 'X/@paytonsun, via TMZ',
+            url: 'https://cdn1.thecomeback.com/wp-content/uploads/sites/94/2023/09/Capture-2-e1695648764319.png',
+            focalPoint: '70% 29%',
+            credit: 'Jarrett Payton on X, via Awful Announcing',
             caption: 'Taylor and Kelce walk out of Arrowhead side by side after the Chiefs\' win.',
-            kind: 'primary',
-          },
-          {
-            url: 'https://imagez.tmz.com/image/98/4by3/2023/09/25/984b4d79ebce419cbcef97777e65d904_md.jpg',
-            focalPoint: '48% 40%',
-            credit: 'TMZ.com',
-            caption: 'Taylor and Kelce leave Arrowhead together in his metallic purple convertible after the game.',
             kind: 'primary',
           },
         ],
@@ -2812,7 +2798,7 @@ export default {
       snippet:
         'She popped onscreen to introduce her friend Ice Spice, the musical guest, during the season 49 premiere — the same show on which Travis made a cameo of his own.',
       sourceUrl: 'https://www.yahoo.com/entertainment/taylor-swift-makes-surprise-snl-044328927.html',
-      thumbnailUrl: 'https://imagez.tmz.com/image/77/4by3/2023/10/15/77f8e73e44f34d2ead2e55f2444bc657_md.jpg',
+      thumbnailUrl: 'https://variety.com/wp-content/uploads/2023/10/Taylor-Swift-SNL.jpg',
       moment: {
         context:
           'On the Oct. 14, 2023 premiere hosted by Pete Davidson, Travis also got his own cameo — popping up at the end of a sketch spoofing the NFL\'s coverage of Taylor at Chiefs games. Neither performed with the cast.',
@@ -2829,8 +2815,11 @@ export default {
         ],
         photos: [
           {
-            url: 'https://imagez.tmz.com/image/77/4by3/2023/10/15/77f8e73e44f34d2ead2e55f2444bc657_md.jpg',
-            credit: 'TMZ',
+            url: 'https://variety.com/wp-content/uploads/2023/10/Taylor-Swift-SNL.jpg',
+            credit: 'Variety',
+            caption: 'Taylor introduces Ice Spice on the Saturday Night Live premiere, Oct. 14, 2023.',
+            kind: 'primary',
+            focalPoint: '38% 35%',
           },
         ],
       },
@@ -2911,7 +2900,7 @@ export default {
       snippet:
         'Leaving the restaurant BondST in lower Manhattan, she walked arm in arm with Selena Gomez and hand in hand with Brittany Mahomes, with Sophie Turner and Gigi Hadid close behind and Cara Delevingne in the group — a rare all-friends outing between Chiefs games and Eras Tour dates.',
       sourceUrl: 'https://www.foxnews.com/entertainment/taylor-swift-selena-gomez-brittany-mahomes-spotted-nyc-ahead-travis-kelce-game-germany',
-      thumbnailUrl: 'https://imagez.tmz.com/image/b8/4by3/2023/11/05/b8a558e9361042cca1e7b95fea55ef56_md.jpg',
+      thumbnailUrl: 'https://imgix.bustle.com/uploads/getty/2023/11/6/d97c0051-8212-41d5-9919-0e8db8a1874f-getty-1775396255.jpg?w=1200',
       moment: {
         context:
           "The early-November 2023 dinner at BondST, the restaurant in NoHo, assembled a notably current version of the squad: Selena Gomez on one arm, Brittany Mahomes' hand in hers, with Sophie Turner and Gigi Hadid close behind and Cara Delevingne in the group — the frame photographers caught outside becoming the night's defining image.\n\nThe guest list was the story. Brittany Mahomes' presence marked how completely the Kansas City circle had merged with the longtime friend group within six weeks of the first Chiefs game, while Sophie Turner's spot in the lineup, in the middle of her very public divorce proceedings that fall, read as a deliberate closing of ranks. Days later, Taylor flew south for the Buenos Aires leg of the tour.",
@@ -2921,12 +2910,18 @@ export default {
         ],
         photos: [
           {
-            url: 'https://imagez.tmz.com/image/b8/4by3/2023/11/05/b8a558e9361042cca1e7b95fea55ef56_md.jpg',
-            credit: 'TMZ',
+            url: 'https://imgix.bustle.com/uploads/getty/2023/11/6/d97c0051-8212-41d5-9919-0e8db8a1874f-getty-1775396255.jpg?w=1200',
+            credit: 'Gotham/GC Images/Getty Images, via W Magazine',
+            caption: 'Taylor between Brittany Mahomes and Selena Gomez outside BondST, Nov. 4, 2023, with Sophie Turner and Gigi Hadid on the steps behind.',
+            kind: 'primary',
+            focalPoint: '50% 32%',
           },
           {
-            url: 'https://imagez.tmz.com/image/df/4by3/2023/11/05/dfa5b127c6b4466c92fb3894cf22f85c_md.jpg',
-            credit: 'TMZ',
+            url: 'https://imgix.bustle.com/uploads/getty/2023/11/6/74cef48f-1357-4d5f-bb0a-faccfa039ff9-getty-1775452659.jpg?w=1200',
+            credit: 'Gotham/GC Images/Getty Images, via W Magazine',
+            caption: 'Hand in hand with Brittany Mahomes and arm in arm with Selena Gomez as they leave dinner.',
+            kind: 'primary',
+            focalPoint: '55% 12%',
           },
         ],
       },
@@ -6233,16 +6228,14 @@ export default {
           { outlet: 'People (via Yahoo)', url: 'https://ca.news.yahoo.com/taylor-swift-travis-kelce-spotted-124419800.html' },
           { outlet: 'Entertainment Tonight', url: 'https://www.etonline.com/taylor-swift-and-travis-kelce-enjoy-date-night-with-her-bandmates-in-singapore-221285' },
         ],
-        // Photo backfill (t_23e4b90b, 2026-09-06): TMZ's own report photo,
-        // HTTP-verified, downloaded and vision-confirmed this session.
         photos: [
           {
-            url: 'https://imagez.tmz.com/image/29/16by9/2024/03/09/2914720aa3fb49f5b4db062559bc0b71_xl.jpg',
-            credit: 'TMZ (Getty composite)',
+            url: 'https://cdn.mos.cms.futurecdn.net/xo9sD7jbJrMZTKCc8sFW2C-1200-80.jpg',
+            credit: 'Getty Images, via Marie Claire',
             caption:
-              'Taylor and Travis pictured around the Singapore golf-cart mall date, March 8-9, 2024.',
-            kind: 'primary',
-            focalPoint: '50% 40%',
+              'Reference photo: Taylor on stage at the National Stadium in Singapore, March 2, 2024, a week before the date night.',
+            kind: 'reference',
+            focalPoint: '47% 35%',
           },
         ],
       },
