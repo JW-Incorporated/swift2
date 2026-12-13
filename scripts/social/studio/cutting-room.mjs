@@ -87,6 +87,11 @@ async function layOut({ state, films, frame, swarm }) {
     cam.style.filter = layer.grade === 1 ? 'none' : `brightness(${layer.grade}) saturate(${1 + (layer.grade - 1) / 3})`;
     shade.style.opacity = layer.dim;
     const n = layer.cells.length;
+    const cover = (cell, w, h) => {
+      const tall = frame.height / frame.width;
+      const full = Math.max(w / cell.crop.w, h / (cell.crop.h * tall));
+      return `width:${full}px;left:${-cell.crop.x * full - (cell.crop.w * full - w) * cell.focus}px;top:${-cell.crop.y * full * tall}px`;
+    };
     for (const [i, cell] of layer.cells.entries()) {
       const box = cam.children[i];
       const img = box.firstChild;
@@ -98,16 +103,12 @@ async function layOut({ state, films, frame, swarm }) {
         const w = frame.width / n;
         const rise = (1 - cell.show) * frame.height * (i % 2 ? 1 : -1);
         box.style.cssText = `left:${i * w}px;top:0;width:${w + 0.6}px;height:100%;transform:translateY(${rise}px)`;
-        img.style.cssText = `height:100%;width:${frame.width}px;left:${w / 2 - frame.width / 2}px`;
+        img.style.cssText = cell.crop ? cover(cell, w + 0.6, frame.height) : `height:100%;width:${frame.width}px;left:${w / 2 - frame.width / 2}px`;
       } else if (layer.kind === 'wall') {
         const rows = Math.ceil(n / layer.cols);
         const [w, h] = [frame.width / layer.cols, frame.height / rows];
         box.style.cssText = `left:${(i % layer.cols) * w + 3}px;top:${Math.floor(i / layer.cols) * h + 3}px;width:${w - 6}px;height:${h - 6}px;border-radius:16px;opacity:${Math.min(1, cell.show * 1.4)};transform:scale(${0.7 + 0.3 * cell.show})`;
-        if (cell.crop) {
-          const tall = frame.height / frame.width;
-          const full = Math.max((w - 6) / cell.crop.w, (h - 6) / (cell.crop.h * tall));
-          img.style.cssText = `width:${full}px;left:${-cell.crop.x * full - (cell.crop.w * full - w + 6) * cell.focus}px;top:${-cell.crop.y * full * tall}px`;
-        } else img.style.cssText = 'width:100%;left:0;top:0';
+        img.style.cssText = cell.crop ? cover(cell, w - 6, h - 6) : 'width:100%;left:0;top:0';
       } else {
         box.style.cssText = 'inset:0';
         img.style.cssText = 'width:100%;height:100%';
@@ -172,8 +173,8 @@ export async function cutFrames(browser, reel, films, { tableFile, outDir, next,
   const session = await page.context().newCDPSession(page);
   const urls = Object.fromEntries(Object.entries(films).map(([id, film]) => [id, pathToFileURL(film.dir).href]));
   const swarm = { x: 0.5, y: 0.5, seconds: 4, colors: ['#ff8ac6', '#ffb3dd', '#f7a6ff', '#ffd1ea'], ...reel.butterflies };
-  const shoot = async (seconds) => {
-    await page.evaluate(layOut, { state: stateAt(reel, films, seconds), films: urls, frame: FRAME, swarm });
+  const shoot = async (seconds, filmSeconds) => {
+    await page.evaluate(layOut, { state: stateAt(reel, films, seconds, filmSeconds), films: urls, frame: FRAME, swarm });
     const { data } = await session.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true });
     return Buffer.from(data, 'base64');
   };
@@ -183,11 +184,11 @@ export async function cutFrames(browser, reel, films, { tableFile, outDir, next,
     const moved = movement(stateAt(reel, films, at), stateAt(reel, films, at + open));
     const samples = !blur || moved < 5 ? 1 : Math.min(MOST_SAMPLES, Math.ceil(moved / 9) + 2);
     const file = path.join(outDir, name(n));
-    if (samples === 1) await writeFile(file, await shoot(at));
+    if (samples === 1) await writeFile(file, await shoot(at, at));
     else {
       const sum = new Float32Array(FRAME.width * FRAME.height * 3);
       for (let s = 0; s < samples; s++) {
-        const raw = await sharp(await shoot(at + (open * s) / samples)).removeAlpha().raw().toBuffer();
+        const raw = await sharp(await shoot(at + (open * s) / samples, at)).removeAlpha().raw().toBuffer();
         for (let i = 0; i < sum.length; i++) sum[i] += raw[i];
       }
       await sharp(Buffer.from(Uint8Array.from(sum, (v) => Math.round(v / samples))), { raw: { width: FRAME.width, height: FRAME.height, channels: 3 } }).png({ compressionLevel: 1 }).toFile(file);

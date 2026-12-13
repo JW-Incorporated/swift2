@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Renders reels: films the site, cuts it to our own music, writes an mp4 and a
-// poster. Posts nothing and adds nothing to the video library.
+// Renders reels: films the site, cuts it to our own music, writes an mp4 inside
+// the upload cap, a full-quality master and a poster. Posts nothing and adds nothing to the video library.
 //
 //   node scripts/social/studio/render-reel.mjs --reel <file.json> --out-dir <dir>
 //
 //   --reel <file>       a timeline, e.g. scripts/social/studio/reels/twelve-worlds.json
-//   --out-dir <dir>     where <id>.mp4 and <id>.jpg go
+//   --out-dir <dir>     where <id>.mp4, <id>-master.mp4 and <id>.jpg go
 //   --work-dir <dir>    films, frames and the network cache (default: the OS temp folder). Keep it
 //                       between runs and only new scenes are filmed
 //   --refilm <a,b|all>  film these scenes again
@@ -17,7 +17,7 @@
 import { chromium } from '@playwright/test';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
@@ -37,7 +37,7 @@ import { FRAME, SAFE, resolveReel, usedFilm } from './timeline.mjs';
 
 const run = promisify(execFile);
 const ffmpeg = (args) => run('ffmpeg', ['-y', '-loglevel', 'error', ...args], { windowsHide: true, maxBuffer: 16 * 1024 * 1024 });
-const CRF_LADDER = [17, 19, 21, 23, 26];
+const MASTER_CRF = 17;
 const FILM_CREWS = 2;
 
 export function parseArgs(argv) {
@@ -81,16 +81,35 @@ async function filmAll(browser, reel, { workDir, baseUrl, refilm }) {
   return films;
 }
 
-async function encode(frames, wav, file) {
-  for (const crf of CRF_LADDER) {
-    await ffmpeg(['-framerate', String(FRAME.fps), '-i', path.join(frames, 'f-%05d.png'), '-i', wav,
-      '-vf', 'scale=out_color_matrix=bt709:out_range=tv,setsar=1,format=yuv420p', '-c:v', 'libx264', '-threads', '4', '-profile:v', 'high', '-preset', 'slow', '-crf', String(crf),
-      '-bf', '0', '-g', String(FRAME.fps * 2), '-r', String(FRAME.fps), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-      '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-map_metadata', '-1', '-movflags', '+faststart', '-use_editlist', '0', file]);
-    const { size } = await stat(file);
-    if (size <= VIDEO_BOUNDS.maxBytes) return { crf, size };
+const SOUND_BITRATE = 192_000;
+/** AAC's lead-in. With no edit list to hide it, it would hold the first picture 21 ms; that much sound makes way for it. */
+const AAC_LEAD_IN = 1024;
+
+/** Video bits a second that fill a file of `maxBytes` without passing it. */
+export const fittingBitrate = (seconds, maxBytes = VIDEO_BOUNDS.maxBytes) => Math.floor((maxBytes * 8 * 0.95) / seconds - SOUND_BITRATE);
+
+/**
+ * Writes `<id>-master.mp4` at full quality and `<id>.mp4` inside the upload cap: the same picture if
+ * that already fits, otherwise two passes that spend the cap where the motion is.
+ */
+export async function encodeReel({ frames, wav, outDir, id, seconds }) {
+  const source = ['-framerate', String(FRAME.fps), '-i', path.join(frames, 'f-%05d.png'), '-i', wav];
+  const picture = ['-vf', 'scale=out_color_matrix=bt709:out_range=tv,setsar=1,format=yuv420p', '-c:v', 'libx264', '-threads', '4', '-profile:v', 'high', '-preset', 'slow',
+    '-bf', '0', '-g', String(FRAME.fps * 2), '-r', String(FRAME.fps), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709'];
+  const finish = ['-af', `atrim=start_sample=${AAC_LEAD_IN}`, '-c:a', 'aac', '-b:a', String(SOUND_BITRATE), '-ar', '48000', '-shortest', '-map_metadata', '-1', '-movflags', '+faststart', '-use_editlist', '0'];
+  const master = path.join(outDir, `${id}-master.mp4`);
+  const file = path.join(outDir, `${id}.mp4`);
+  await ffmpeg([...source, ...picture, '-crf', String(MASTER_CRF), ...finish, master]);
+  const masterBytes = (await stat(master)).size;
+  if (masterBytes <= VIDEO_BOUNDS.maxBytes) await copyFile(master, file);
+  else {
+    const rate = ['-b:v', String(fittingBitrate(seconds)), '-passlogfile', path.join(path.dirname(wav), `${id}-pass`)];
+    await ffmpeg([...source, ...picture, ...rate, '-pass', '1', '-an', '-f', 'null', os.devNull]);
+    await ffmpeg([...source, ...picture, ...rate, '-pass', '2', ...finish, file]);
   }
-  throw new Error(`${path.basename(file)} is over ${VIDEO_BOUNDS.maxBytes} bytes even at CRF ${CRF_LADDER.at(-1)}`);
+  const { size } = await stat(file);
+  if (size > VIDEO_BOUNDS.maxBytes) throw new Error(`${id}.mp4 is ${size} bytes, over the ${VIDEO_BOUNDS.maxBytes}-byte cap`);
+  return { file, size, master, masterBytes };
 }
 
 export async function renderReel({ reelFile, outDir, workDir, baseUrl = DEFAULT_BASE_URL, refilm = [], workers = 2, proof = 0 }) {
@@ -141,15 +160,14 @@ export async function renderReel({ reelFile, outDir, workDir, baseUrl = DEFAULT_
       if (isBlankFrame(await graySample(path.join(frames, frameName(i))))) throw new Error(`frame ${i} of "${reel.id}" is blank`);
     }
 
-    const mp4 = path.join(outDir, `${reel.id}.mp4`);
-    const { crf, size } = await encode(frames, wav, mp4);
+    const { file: mp4, size, master, masterBytes } = await encodeReel({ frames, wav, outDir, id: reel.id, seconds: cut.seconds });
     const probe = await probeFile(mp4);
     const outside = validateReel(probe, { bytes: size, layout: mp4Layout(await readFile(mp4)) });
     if (outside.length) throw new Error(`"${reel.id}" is outside the bounds: ${outside.join('; ')}`);
     const still = path.join(frames, frameName(Math.min(cut.frames - 1, Math.round(reel.poster.beat * cut.perBeat * FRAME.fps))));
     await ffmpeg(['-i', still, '-vf', `crop=${POSTER_SIZE.width}:${POSTER_SIZE.height}:0:${reel.poster.top ?? 180}`, '-frames:v', '1', '-q:v', '2', path.join(outDir, `${reel.id}.jpg`)]);
     const done = Date.now();
-    return { id: reel.id, file: mp4, seconds: cut.seconds, bytes: size, crf, filmSeconds: (filmed - started) / 1000, cutSeconds: (done - filmed) / 1000, heard };
+    return { id: reel.id, file: mp4, seconds: cut.seconds, bytes: size, master, masterBytes, filmSeconds: (filmed - started) / 1000, cutSeconds: (done - filmed) / 1000, heard };
   } finally {
     await browser.close();
   }

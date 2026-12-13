@@ -4,6 +4,7 @@
 // A reel counts in beats of its track. Shots:
 //   { scene, at, len, in | sync:{mark,beat}, speed, cam:[{b,zoom,x,y,tilt,ease}], enter:{type,len,...}, kick, dim }
 //   { tiles:[scene...], cols, ... } is a wall; { strips:[scene...] } is upright slices.
+// Both arrive one by one with `reveal` beats between them, `lead` beats already gone at the cut.
 // `in` is seconds into the film; `sync` lands a film's mark on a beat instead.
 // `speed` is a number, or [[beat, speed], ...] for a ramp. Camera beats count from the shot's start.
 import { EASE } from './film.mjs';
@@ -121,9 +122,9 @@ export function resolveReel(reel, films) {
   return { ...reel, shots, beats, perBeat, seconds: beats * perBeat, frames: Math.round(beats * perBeat * FRAME.fps) };
 }
 
-function layerAt(reel, films, shot, index, beat, incoming, enter, enterBeat) {
+function layerAt(reel, films, shot, index, { beat, filmBeat }, incoming, enter, enterBeat) {
   const local = beat - shot.at;
-  const t = shot.start + travelled(shot.speed, local, reel.perBeat);
+  const t = shot.start + travelled(shot.speed, Math.max(0, filmBeat - shot.at), reel.perBeat);
   const move = cameraTransform(cameraAt(shot.cam, local));
   const entry = enterStyle(enter, enterBeat, incoming);
   const kick = (shot.kick ?? 0) * Math.exp(-((beat % 1) * reel.perBeat) / 0.09);
@@ -137,7 +138,7 @@ function layerAt(reel, films, shot, index, beat, incoming, enter, enterBeat) {
       frame: frameAt(films[id], shot.scene ? t : t + (shot.stagger ?? 0) * n),
       crop: shot.crops?.[n],
       focus: shot.focus?.[n] ?? 0.5,
-      show: shot.reveal ? snappy((local - n * shot.reveal) / 0.5) : 1,
+      show: shot.reveal ? snappy((local + (shot.lead ?? 0) - n * shot.reveal) / 0.5) : 1,
     })),
     grade: shot.grade ?? 1,
     x: move.x, y: move.y, zoom: move.zoom, tilt: move.tilt,
@@ -154,17 +155,21 @@ function textAt(item, i, beat) {
   return { id: i, opacity: item.hard ? 1 : out, scrim: item.hard ? 1 : clamp(local / 0.35, 0, 1), parts: Array.from({ length: words }, (_, n) => (item.hard ? 1 : snappy((local - n * (item.step ?? 0)) / 0.45))), drift: 1 + 0.02 * local };
 }
 
-/** Everything on screen at `seconds`: layers bottom to top, words, colour flash, butterflies. */
-export function stateAt(reel, films, seconds) {
+/**
+ * Everything on screen at `seconds`: layers bottom to top, words, colour flash, butterflies. `filmSeconds` holds
+ * the films still while the camera moves inside one shutter: two frames of scrolling text averaged is a ghost, not a blur.
+ */
+export function stateAt(reel, films, seconds, filmSeconds = seconds) {
   const beat = seconds / reel.perBeat;
+  const when = { beat, filmBeat: filmSeconds / reel.perBeat };
   let i = reel.shots.findIndex((s) => beat < s.at + s.len);
   if (i < 0) i = reel.shots.length - 1;
   const shot = reel.shots[i];
   const layers = [];
   const since = beat - shot.at;
   const moving = shot.enter && !['cut', 'flash'].includes(shot.enter.type) && since < (shot.enter.len ?? 0.5);
-  if (moving && i > 0) layers.push(layerAt(reel, films, reel.shots[i - 1], i - 1, beat, false, shot.enter, since));
-  layers.push(layerAt(reel, films, shot, i, beat, true, shot.enter, since));
+  if (moving && i > 0) layers.push(layerAt(reel, films, reel.shots[i - 1], i - 1, when, false, shot.enter, since));
+  layers.push(layerAt(reel, films, shot, i, when, true, shot.enter, since));
   const flash = shot.enter?.flash ?? (shot.enter?.type === 'flash' ? 0.85 : 0);
   return {
     layers,
@@ -185,7 +190,7 @@ export function movement(a, b) {
       const [p, q] = [at(old), at(layer)];
       most = Math.max(most, Math.hypot(p[0] - q[0], p[1] - q[1]));
     }
-    most = Math.max(most, ...layer.cells.map((cell, n) => (cell.frame - old.cells[n].frame) * (layer.kind === 'full' ? 6 : 2)));
+    if (layer.kind === 'strips') most = Math.max(most, ...layer.cells.map((cell, n) => Math.abs(cell.show - old.cells[n].show) * FRAME.height));
   }
   return most;
 }

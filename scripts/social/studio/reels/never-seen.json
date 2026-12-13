@@ -3,6 +3,36 @@
  "title": "You have never seen a Taylor site like this",
  "track": "night-bus",
  "scenes": {
+  "red-world": {
+   "scene": "era-tile",
+   "era": "red",
+   "label": false
+  },
+  "fearless-world": {
+   "scene": "era-tile",
+   "era": "fearless",
+   "label": false
+  },
+  "speak-now-world": {
+   "scene": "era-tile",
+   "era": "speak-now",
+   "label": false
+  },
+  "1989-world": {
+   "scene": "era-tile",
+   "era": "1989",
+   "label": false
+  },
+  "lover-world": {
+   "scene": "era-tile",
+   "era": "lover",
+   "label": false
+  },
+  "tloas-world": {
+   "scene": "era-tile",
+   "era": "tloas",
+   "label": false
+  },
   "runway": {
    "scene": "rail-drag",
    "lens": "fashion",
@@ -55,40 +85,72 @@
  },
  "shots": [
   {
-   "scene": "runway",
-   "at": 0,
-   "len": 4,
-   "in": 0.9,
-   "speed": [
-    [
-     0,
-     1.7
-    ],
-    [
-     3,
-     1.3
-    ],
-    [
-     4,
-     0.8
-    ]
+   "strips": [
+    "red-world",
+    "fearless-world",
+    "speak-now-world",
+    "1989-world",
+    "lover-world",
+    "tloas-world"
    ],
+   "crop": "tile",
+   "focus": [
+    0.3,
+    0.5,
+    0.6,
+    0.5,
+    0.4,
+    0.62
+   ],
+   "at": 0,
+   "len": 2,
+   "speed": 0,
+   "grade": 1.6,
+   "reveal": 0.25,
+   "lead": 0.6,
+   "kick": 0.04,
    "cam": [
     {
      "b": 0,
-     "zoom": 0.88,
-     "x": 0.5,
-     "y": 3
+     "zoom": 1.7,
+     "x": 0.3
     },
     {
-     "b": 1,
+     "b": 2,
+     "zoom": 1,
+     "x": 0.5,
+     "ease": "sine"
+    }
+   ]
+  },
+  {
+   "scene": "runway",
+   "at": 2,
+   "len": 2,
+   "in": 1.3,
+   "speed": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     1.4
+    ]
+   ],
+   "enter": {
+    "type": "drop",
+    "len": 0.6
+   },
+   "cam": [
+    {
+     "b": 0,
      "zoom": 0.8,
      "x": 0.5,
-     "y": 1.55,
-     "ease": "out"
+     "y": 1.55
     },
     {
-     "b": 4,
+     "b": 2,
      "zoom": 0.8,
      "x": 0.5,
      "y": 1.62
@@ -375,8 +437,8 @@
     "you've never",
     "seen a"
    ],
-   "size": 140,
-   "y": 270,
+   "size": 146,
+   "y": 820,
    "hard": true,
    "face": "plain",
    "accent": "#ff9a3d"
@@ -425,8 +487,8 @@
    "len": 2.4,
    "fade": 0.3,
    "lines": [
-    "every dot",
-    "is a *clue*"
+    "trace",
+    "every *clue*"
    ],
    "size": 160,
    "y": 262,
@@ -490,8 +552,8 @@
    "len": 2.2,
    "fade": 0.05,
    "lines": [
-    "every story,",
-    "*sourced*"
+    "tap any",
+    "*story*"
    ],
    "size": 145,
    "y": 1120,
