@@ -13912,7 +13912,7 @@ export default {
             credit: 'Late Night with Seth Meyers / NBC (YouTube video thumbnail)',
             caption:
               'Seth Meyers and Taylor Swift mid-conversation on the Late Night set during her sole-guest "TAY/kover" episode, October 8, 2025.',
-            kind: 'reference',
+            kind: 'primary',
           },
         ],
       },
