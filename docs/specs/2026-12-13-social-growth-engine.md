@@ -25,8 +25,8 @@ More stills will not fix that. Feed photos mostly reach people who already follo
 
 | Format | What it is | Source | Start | Target per week |
 |---|---|---|---|---|
-| **Site cut** | 12-20 s, fast cuts on the beat through real site features: era worlds, the timeline, Clue Web, the threads, runway | Scripted captures of the live site | 2 | 3 |
-| **Then / Now** | 10-18 s. Today's story opens, the site rewinds to the older story it echoes, and the link is named | Link engine (section 4) | 2 | 4 |
+| **Site cut** | 12-20 s, fast cuts on the beat through real site features: era worlds, the timeline, Clue Web, the threads, runway | Scripted captures of the live site | 2 | 4 |
+| **Then / Now** | 10-18 s. Today's story opens, the site rewinds to the older story it echoes, and the link is named | Link engine (section 4) | 2 | 2-3 |
 | **This week in Taylor** | 20-30 s. The three to five biggest stories, newest first | Live feed, tiers 1 and 2 | 1 | 1 |
 | **News flash** | 8-12 s, within hours of a tier 1 or 2 story | News worker | when it happens | when it happens, 1 a day at most |
 | **On this day** | 8-12 s from the archive | Dated stories | 2 | 3 |
@@ -47,6 +47,8 @@ For each new story, score every older vault story on typed links, each of which 
 
 The score favours rare links (a venue seen twice beats "both mention Travis"), distance in time, a good photo on both sides, and no use in the last 60 days. Output: the pair, the link type, the evidence fields on both sides, and one sentence filled from a template. A model may rank the top five and polish the sentence. A gate rejects any word of fact that is not in the evidence. No link above the bar means no post.
 
+Measured on 2026-12-13: the live items and the 60 newest vault stories give about one strong pair a week, and the archive holds about 18 more to spread out. Hence two to three a week, not more.
+
 The same engine can later fill "Echoes" on the site's story pages.
 
 ## 5. Where it goes
@@ -66,7 +68,7 @@ There is no API: Meta closed it in 2024. The only route is a signed-in browser o
 
 - **A registry of groups with their exact rules in code**: links allowed or not, promotion days, topics, post approval, wording. A post that breaks a rule of that group cannot be built for it.
 - **Value first.** The post stands on its own: a Then / Now pair, a quiz, a timeline. The site is named only where the rules allow it, as our own fan-made site.
-- **Pacing to start**: one post per group per week, two groups a day, never the same piece in two groups on one day. Joining is paced too.
+- **Pacing to start**: one post per group per week, one group post a day in all, never the same piece in two groups on one day, fresh wording each time. For the first two weeks the owner presses Post.
 - **Full stop** for 24 hours on any Facebook warning; a group that removes a post is paused until a person looks.
 - **Answers matter.** Replies to our posts go to the owner's panel with a draft.
 - First step: a list of candidate groups with size, activity and rules. Nothing is posted until a group's rules are in the registry.
@@ -89,7 +91,7 @@ First targets, for 30 days after the first reel: a median reel reach above 100 o
 4. **Spread.** TikTok, then groups from the registry, then Shorts.
 5. **Tune.** The weekly review moves the mix. Echoes on the site.
 
-**What needs the owner**: judge the look once, create or sign in to a TikTok account, confirm the groups. Everything else runs without him.
+**What needs the owner**: judge the look once and create the TikTok account. He has agreed to group posts from his own profile (2026-12-13). Everything else runs without him.
 
 ## 10. Touch set
 
