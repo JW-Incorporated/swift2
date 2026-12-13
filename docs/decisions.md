@@ -203,7 +203,7 @@ It needs `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`.
 - **Merges** drop an older stored fact that hits.
 - **Last check:** `writeCurrentItem` and the merge screen the facts with the copy. A row with a fact that hits is held as `redline_failed`; a merge rewrite with one is discarded. The pass that finds a missing picture later, and a merge that only supplies one, check the stored facts too.
 
-The rules are unchanged and shared with Clownbot, whose questions need the broad wording. So there are false alarms. Three ordinary phrases are reworded before a fact is screened, and the rest of the fact still meets every rule: revealing a track list, title or date; being voted Album of the Year or best something; and a lawsuit that was dismissed, unless the fact says what it accused someone of. The headline, lead and body keep the broad rules.
+The rules are unchanged and shared with Clownbot, whose questions need the broad wording. So there are false alarms. Two ordinary phrases are reworded before a fact is screened, and the rest of the fact still meets every rule: revealing a track list, title or date; and being voted Album of the Year or best something. A dismissed lawsuit is not one of them: every rewording tried also let "dismissed the tax evasion lawsuit" through, so such a fact is dropped. The headline, lead and body keep the broad rules.
 
 **Measured 2026-12-12 (read-only).**
 

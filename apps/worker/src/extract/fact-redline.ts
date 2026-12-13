@@ -5,21 +5,20 @@
 import { screenTopic } from '@swift2/shared/redline';
 import type { ExtractedCurrentItem, ExtractedFact } from './types';
 
-// The shared rules are written for chat questions, so three ordinary news phrases hit them. Only the
+// The shared rules are written for chat questions, so two ordinary news phrases hit them. Only the
 // phrase is reworded before screening; the rest of the fact still meets every rule. The narrower
-// output rules are no substitute: they miss "Taylor Swift was sued" and still hit "was voted".
+// output rules are no substitute: they miss "Taylor Swift was sued" and still hit "was voted". A dismissed
+// lawsuit stays a hit: every rewording tried also let "dismissed the tax evasion lawsuit" through.
 const REVEALS_NEWS = /\brevealing(?=\s+(?:the|her|his|their|its|a|an)\s+(?:(?!(?:in|on|at|of|with|for|from|and|to|under)\s)[\w'’-]+\s+){0,3}(?:track\s?list|tracks?|titles?|cover|artwork|release|dates?|names?|albums?|songs?|singles?|set\s?list|line-?up|tour)\b)/gi;
 const VOTED_AWARD = /\b(was|were|been|being|is)\s+voted(?=\s+(?:the\s+)?(?:(?:best|favou?rite|top|greatest)\b|(?:[\w'’-]+\s+){1,4}of\s+the\s+(?:year|decade|century)\b))/gi;
-const LAWSUIT_ENDED = /\b(?:dismiss(?:es|ed|ing)?|threw\s+out|toss(?:es|ed)(?:\s+out)?|drop(?:s|ped))\s+(?:the|a|an)\s+(?:[\w'’-]+\s+){0,3}lawsuit\b|\blawsuit\b(?=[^.?!]*\b(?:was|has been)\s+(?:dismissed|thrown\s+out|dropped)\b)/gi;
-/** What a lawsuit accuses her of stays a redline, also when the case is over. */
-const ACCUSES = /\b(?:accus|alleg|claim|steal|stole|cop(?:y|ied)|plagiar|infring|defam|harass|abus|assault)|\bagainst\s+(?:taylor|swift|her)\b/i;
-
-const POLITICAL = /\b(?:democrat|republican|liberal|conservative|ballot|election|endors|politic|president|candidate|senat|vot(?:e|ed|ing)\s+(?:for|against))/i;
+/** Never reworded: the phrase is ordinary, its subject is not. */
+const SENSITIVE = /\b(?:due|bab(?:y|ies)|wedding|lovers?|boyfriends?|exes|sexiest|hottest)\b/i;
+const POLITICAL = /\b(?:trump|biden|harris|democrat|republican|liberal|conservative|ballot|election|endors|politic|president|candidate|senat|vot(?:e|ed|ing)\s+(?:for|against))/i;
 
 function plainNews(text: string): string {
+  if (SENSITIVE.test(text)) return text;
   const revealed = text.replace(REVEALS_NEWS, 'announcing');
-  const worded = POLITICAL.test(text) ? revealed : revealed.replace(VOTED_AWARD, '$1 named');
-  return ACCUSES.test(text) ? worded : worded.replace(LAWSUIT_ENDED, 'ended the case');
+  return POLITICAL.test(text) ? revealed : revealed.replace(VOTED_AWARD, '$1 named');
 }
 
 /** The redline category a stored fact hits, or null. */

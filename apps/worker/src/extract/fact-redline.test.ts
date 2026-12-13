@@ -48,8 +48,6 @@ describe('facts that hit a redline', () => {
 
   it.each([
     'Taylor Swift posted a video revealing the track list of her new album on Good Morning America.',
-    'A judge dismissed the lawsuit over the trademark of her album title, siding with Taylor Swift.',
-    'The lawsuit over the trademark was dismissed on Monday.',
     'Taylor was voted Album of the Year winner by fans at the American Music Awards.',
     'Taylor Swift was voted Album of the Year.',
   ])('does not take ordinary news for a redline: %s', (claim) => {
@@ -57,6 +55,14 @@ describe('facts that hit a redline', () => {
   });
 
   it.each([
+    ['A judge dismissed the tax evasion lawsuit.', 'accusation'],
+    ['Taylor Swift faces a new lawsuit after an earlier one was dismissed.', 'accusation'],
+    ['Taylor Swift filed a lawsuit after her manager was dismissed.', 'accusation'],
+    ['The lawsuit over the trademark was dismissed on Monday.', 'accusation'],
+    ['Taylor posted a video revealing her due date.', 'sexual'],
+    ['A friend is revealing the names of her lovers.', 'sexual'],
+    ['Taylor Swift was voted the sexiest woman of the year.', 'politics'],
+    ['Taylor Swift was voted best Trump critic.', 'politics'],
     ['An insider is revealing that Taylor had IVF.', 'sexual'],
     ['A video revealing the track list of her new album shows Taylor is pregnant.', 'body'],
     ['A friend revealing the album title said Taylor cheated.', 'relationship'],
