@@ -7,6 +7,19 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Carousels and stories: the reel's approval plan, counted per format (proposed, switched off)
+
+**Decision (the owner's coordinator, reversible; the owner has not accepted the plan).** The plan for reels below also holds for carousels, and for daily stories once they are built: the owner approves only on a message that shows exactly what will be posted, and the first ones of each format he approves himself. **Five reels, three carousels, five stories**, counted apart, because with one shared count five reels would open carousels he never saw. One constant, `REEL_PLAN_ACCEPTED`, still switches all of it, and it is `false`. Details: `docs/social/reels.md`, `docs/social/carousels.md`.
+
+- **A carousel's stamp signs the message and the hash of every picture,** in order.
+- **A carousel that backs a big claim with quotes is always the owner's,** also after the first three.
+
+```text
+approval-values: {"REEL_PLAN_ACCEPTED":false,"OWNER_APPROVES_FIRST":{"reel":5,"carousel":3,"story":5},"REEL_APPROVERS":["discord:338508192755482626"],"SOCIAL_APPROVERS":["discord:338508192755482626","discord:1421545239650238555"]}
+```
+
+---
+
 ## 2026-12-13 — Reels: how one would be approved (proposed, switched off), and the values the watchdog guards
 
 **Decision (Claude, reversible; the owner has not accepted the plan).** A reel can be approved only with the owner's ✅ on its own Discord message, the one that holds its video. The first five he approves himself; after that Tree's workflow may too. Until he accepts, `REEL_PLAN_ACCEPTED` is `false` and no reel can be approved by anyone. Details: `docs/social/reels.md`.

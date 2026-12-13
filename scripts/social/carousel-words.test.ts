@@ -9,7 +9,7 @@ import { pageFor } from './carousel/page.mjs';
 import { checkCarouselDraft } from './check-drafts.mjs';
 import { judgeItem } from './judge-drafts.mjs';
 import { altOf, carouselFactIssues, END_LINES, END_NOTE, ERA_NAMES } from './lib/carousel-facts.mjs';
-import { validateCarouselItem } from './lib/carousel-item.mjs';
+import { MAX_CAROUSEL_BYTES, validateCarouselItem } from './lib/carousel-item.mjs';
 import { carouselEvidence, judgeCarousel } from './lib/carousel-judge.mjs';
 import { archive, carouselItem, picture, withSlide } from './lib/carousel-test-item.ts';
 import { claimsIn, isWholeSentences, namesIn, numbersIn, sentencesOf } from './lib/carousel-words.mjs';
@@ -41,6 +41,15 @@ describe('the shape', () => {
     ['a platform', { platform: 'instagram' }, 'platform'],
   ])('refuses %s', (_n, change, message) => {
     expect(validateCarouselItem(carouselItem(change)).join('\n')).toContain(message);
+  });
+  it('refuses pictures that together do not fit in one message to the owner', () => {
+    const item = carouselItem();
+    const sized = (total: number) => {
+      const each = Math.floor(total / item.slides.length);
+      return validateCarouselItem({ ...item, slides: item.slides.map((s, i) => ({ ...s, bytes: i === 0 ? total - each * (item.slides.length - 1) : each })) }).join();
+    };
+    expect(sized(MAX_CAROUSEL_BYTES)).not.toContain('all pictures together');
+    expect(sized(MAX_CAROUSEL_BYTES + 1)).toContain('all pictures together');
   });
   it('signs every word and every picture', () => {
     const signed = contentHash(carouselItem({ scheduledAt: '2026-12-21T17:00:00Z' }));

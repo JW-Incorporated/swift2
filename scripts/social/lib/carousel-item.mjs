@@ -16,12 +16,19 @@ const MAX_CAPTION = 2200;
 const MAX_ALT = 1000;
 /** The picture host and Meta take more; this keeps the repository small. */
 const MAX_SLIDE_BYTES = 1_500_000;
+/**
+ * All pictures go to the owner in one Discord message. Discord documents 20 MiB per file and no limit for the whole
+ * request (docs.discord.com/developers/reference, 2026-12-13). This stays under the 10 MiB that held until September 2026 too.
+ */
+export const MAX_CAROUSEL_BYTES = 8_000_000;
 
 const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
 
 export const isCarouselItem = (item) => item?.mediaKind === CAROUSEL_KIND;
 export const slidePath = (pieceId, index) => `${CAROUSEL_PREFIX}${pieceId}/${index + 1}.jpg`;
+/** The name of a slide's picture on the approval message: it holds part of the hash, as a reel's file name does. */
+export const slidePictureName = (item, index) => `${item.pieceId}-${index + 1}-${item.slides[index].sha256.slice(0, 12)}.jpg`;
 export const factSlides = (item) => item.slides.filter((s) => s.kind === 'fact');
 
 export function carouselSignedFields(item) {
@@ -68,6 +75,7 @@ export function validateCarouselItem(item, { file } = {}) {
       && /^[0-9a-f]{64}$/.test(s.sha256 ?? '') && Number.isInteger(s.bytes) && s.bytes > 0 && s.bytes <= MAX_SLIDE_BYTES && (s.note === undefined || isText(s.note))),
     `slides: the first is a "cover", the last an "end", the rest "fact"; each needs title, eraId, sha256 and bytes (at most ${MAX_SLIDE_BYTES}).`,
   );
+  need(slides.reduce((sum, s) => sum + (s?.bytes ?? 0), 0) <= MAX_CAROUSEL_BYTES, `slides: all pictures together are at most ${MAX_CAROUSEL_BYTES} bytes, so that they fit in one message to the owner. Save them smaller.`);
   need(new Set(slides.map((s) => s?.sha256)).size === count, 'slides: the same picture is there twice.');
   const listed = (v, ok) => Array.isArray(v) && v.length === count && v.every(ok);
   need(listed(item.media, (m, i) => m === slidePath(id, i)), `media: exactly one file per slide, in order: ${slidePath(id, 0)} and so on.`);

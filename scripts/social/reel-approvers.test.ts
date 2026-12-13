@@ -8,6 +8,8 @@ import { OWNER_DISCORD_ID } from '../marjorie/lib/chat-inbox.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { makeFakeGit } from './lib/fake-git.test-helper';
 import { approvalStatus, contentHash, signApproval } from './lib/queue.mjs';
+import { slidePictureName } from './lib/carousel-item.mjs';
+import { carouselItem } from './lib/carousel-test-item.ts';
 import { reelAssetName, reelDeadline } from './lib/reel-item.mjs';
 import { REEL_APPROVERS } from './lib/reel-policy.mjs';
 import { reelItem } from './lib/reel-test-item.ts';
@@ -213,7 +215,7 @@ describe('a stamp that is already there', () => {
 it('the stamp itself cannot be written on a reel without all of that', () => {
   const stamp = (item: object, by: string, hash?: string, at = new Date()) => {
     writeFileSync(FILE, JSON.stringify(item));
-    const { ok } = stampFiles([FILE], { by, at: at.toISOString(), pr: 9, message: 'm', sha: SHA, key: KEY, root, video: hash } as never);
+    const { ok } = stampFiles([FILE], { by, at: at.toISOString(), pr: 9, message: 'm', sha: SHA, key: KEY, root, shown: hash } as never);
     expect(JSON.parse(readFileSync(FILE, 'utf8')).approval !== undefined).toBe(ok);
     return ok;
   };
@@ -222,4 +224,38 @@ it('the stamp itself cannot be written on a reel without all of that', () => {
   expect([stamp(reelItem(), OWNER, hash), stamp(photo, OTHER)]).toEqual([true, true]);
   plan.accepted = false;
   expect([stamp(reelItem(), OWNER, hash), stamp(photo, OTHER)]).toEqual([false, true]);
+});
+
+describe('a carousel', () => {
+  const item = carouselItem();
+  const pictures = item.slides.map((s, i) => ({ filename: slidePictureName(item, i), size: s.bytes }));
+  const marks = { '✅': [OWNER] };
+  it('is approved by the owner on the message with all its pictures, and the stamp signs message and pictures', async () => {
+    const result = await poll(item, [{ marks, files: pictures }]);
+    expect(result.item.approval).toMatchObject({ v: 5, kind: 'carousel-pictures', by: OWNER, message: MESSAGE, pictures: item.slides.map((s) => s.sha256).join(',') });
+    expect(result.item.approval.video).toBeUndefined();
+    const reordered = await poll(item, [{ marks, files: [...pictures].reverse() }]);
+    expect(reordered.item.approval.pictures).toBe(result.item.approval.pictures);
+    expect(result.merged).toBe(1);
+    const check = (change: object) => approvalStatus({ ...result.item, approval: { ...result.item.approval, ...change } }, { approvers: SOCIAL_APPROVERS, key: KEY }).ok;
+    expect([check({}), check({ message: '1' }), check({ pictures: 'b' }), check({ kind: 'reel-video', video: reelItem().video.sha256 })]).toEqual([true, false, false, false]);
+  });
+  it.each<[string, Message, string]>([
+    ['with one picture missing', { files: pictures.slice(1) }, 'the one that holds its pictures'],
+    ['with two pictures under each other\'s number', { files: pictures.map((p, i) => (i < 2 ? { ...p, filename: p.filename.replace(/-[12]-([0-9a-f]{12})/, `-${2 - i}-$1`) } : p)) }, 'Discord may have changed the file'],
+    ['with one picture twice and another missing', { files: pictures.map((p, i) => (i === 1 ? pictures[0] : p)) }, 'Discord may have changed the file'],
+    ['with one picture of another size', { files: pictures.map((p, i) => (i === 3 ? { ...p, size: 1 } : p)) }, 'Discord may have changed the file'],
+    ['with another picture', { files: pictures.map((p, i) => (i === 3 ? { ...p, filename: 'x.jpg' } : p)) }, 'Discord may have changed the file'],
+    ['for the whole PR', { target: '*', files: pictures }, 'the one that holds its pictures'],
+  ])('is not approved on a message %s, and he is told why', async (_n, message, reason) => {
+    const result = await poll(item, [{ marks, ...message }]);
+    refused(result);
+    expect(result.said).toContain(reason);
+  });
+  it('is not approved by the other founder, nor with a photo\'s stamp, nor while the plan is off', async () => {
+    refused(await poll(item, [{ marks: { '✅': [OTHER] }, files: pictures }]));
+    expect(approvalStatus(signed(item, OWNER), { approvers: SOCIAL_APPROVERS, key: KEY }).ok).toBe(false);
+    plan.accepted = false;
+    refused(await poll(item, [{ marks, files: pictures }]));
+  });
 });

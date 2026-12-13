@@ -21,8 +21,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
-import { REEL_VIDEO_KIND, contentHash, signApproval } from './lib/queue.mjs';
-import { isReelItem, reelApprovalProblem } from './lib/reel-item.mjs';
+import { contentHash, signApproval } from './lib/queue.mjs';
+import { hasOwnLane, reelApprovalProblem, shownStamp } from './lib/reel-item.mjs';
 
 /**
  * @param {string[]} files - social/queue/**.json relative (or basename)
@@ -37,7 +37,7 @@ import { isReelItem, reelApprovalProblem } from './lib/reel-item.mjs';
  */
 export function stampFiles(
   files,
-  { by, at, pr, message, sha, key, video, root = process.cwd(), readFileImpl = readFileSync, writeFileImpl = writeFileSync } = {},
+  { by, at, pr, message, sha, key, shown, root = process.cwd(), readFileImpl = readFileSync, writeFileImpl = writeFileSync } = {},
 ) {
   if (!SOCIAL_APPROVERS.includes(by)) {
     return {
@@ -59,7 +59,7 @@ export function stampFiles(
     const absPath = path.join(root, relPath);
     const raw = readFileImpl(absPath, 'utf8');
     const item = JSON.parse(raw);
-    const reel = isReelItem(item) ? { v: 5, kind: REEL_VIDEO_KIND, video } : null;
+    const reel = hasOwnLane(item) ? shownStamp(item, shown ?? null) : null;
     const problem = reel && reelApprovalProblem(item, { ...reel, by, at });
     if (problem) return { ok: false, reason: `refused — ${problem}; ${relPath} not stamped`, stamped };
     const approvalWithoutSig = { v: 3, ...reel, by, at, pr, sha, message, contentHash: contentHash(item) };

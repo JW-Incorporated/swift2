@@ -62,18 +62,29 @@ export function reelDeadline(item) {
   return item.expiresAt ? Math.min(natural, Date.parse(item.expiresAt)) : natural;
 }
 
+/** What the owner sees on a piece's message, and how his stamp (v5) signs it: its kind, the field, and the hash of every file in order. */
+export const SHOWN = {
+  [REEL_KIND]: { stamp: 'reel-video', field: 'video', hash: (item) => item.video?.sha256 },
+  [CAROUSEL_KIND]: { stamp: 'carousel-pictures', field: 'pictures', hash: (item) => (Array.isArray(item.slides) ? item.slides.map((s) => s?.sha256).join(',') : undefined) },
+};
+/** The part of a v5 stamp that says what he saw. */
+export const shownStamp = (item, hash = SHOWN[item.mediaKind].hash(item)) => ({ v: 5, kind: SHOWN[item.mediaKind].stamp, [SHOWN[item.mediaKind].field]: hash });
+
 /**
- * Why this approval does not count for this reel, or null. Asked when a stamp is written and whenever one is
- * used. Only two kinds count: v5, the owner's ✅ on the message that held this very video, and v4, Tree's own.
+ * Why this approval does not count for this reel or carousel, or null. Asked when a stamp is written and whenever one
+ * is used. Only two kinds count: v5, the owner's ✅ on the message that held these very files, and v4, Tree's own.
  */
-export function reelApprovalProblem(item, { v, by, at, video }) {
-  if (!REEL_PLAN_ACCEPTED) return 'no reel can be approved yet: the owner has not accepted the plan (REEL_PLAN_ACCEPTED)';
+export function reelApprovalProblem(item, { v, by, at, ...approval }) {
+  const { mediaKind: noun } = item;
+  const { field, hash } = SHOWN[noun];
+  if (!REEL_PLAN_ACCEPTED) return `no ${noun} can be approved yet: the owner has not accepted the plan (REEL_PLAN_ACCEPTED)`;
+  if (v === 4 && item.claims !== undefined) return 'it backs a big claim with quotes (`claims`); only the owner may approve that';
   if (v !== 4) {
-    if (v !== 5 || !video) return 'a reel is approved only with a ✅ on its own message, the one that holds its video';
-    if (!REEL_APPROVERS.includes(by)) return `approved by "${by}", who cannot approve a reel`;
-    if (video !== item.video?.sha256) return 'the video on the approved message is not the video of this reel';
+    if (v !== 5 || !approval[field]) return `a ${noun} is approved only with a ✅ on its own message, the one that holds its ${field}`;
+    if (!REEL_APPROVERS.includes(by)) return `approved by "${by}", who cannot approve a ${noun}`;
+    if (approval[field] !== hash(item)) return `the ${field} on the approved message ${field === 'video' ? 'is' : 'are'} not the ${field} of this ${noun}`;
   }
-  return Date.parse(at) >= reelDeadline(item) ? 'approved after the reel had expired' : null;
+  return Date.parse(at) >= reelDeadline(item) ? `approved after the ${noun} had expired` : null;
 }
 
 export const compareReels = (a, b) =>

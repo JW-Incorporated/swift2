@@ -9,7 +9,7 @@ import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { buildJudgeRecord } from './lib/judge-rubric.mjs';
 import { contentHash, signApproval } from './lib/queue.mjs';
 import { ownerApproved, treeReelRefusal } from './lib/reel-approval.mjs';
-import { judgedContent, reelDeadline } from './lib/reel-item.mjs';
+import { judgedContent, reelAssetName, reelDeadline } from './lib/reel-item.mjs';
 import { filterAlreadyStamped, makeGitState } from './lib/stamp-health.mjs';
 import { makeFakeGit } from './lib/fake-git.test-helper';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
@@ -120,7 +120,7 @@ describe('the message to the owner', () => {
   /** With the judge's scores for exactly this reel, as its commit on the draft branch leaves it. */
   const judged = (d: object) => ({ ...d, critique: { judge: buildJudgeRecord({ model: 'm', scores: {}, body: judgedContent(d as never), at: '' } as never) } });
   const build = (d: object = draft(), ready = judged(d)) => buildApprovalPrompt(PR as never, [ready] as never, { headSha: SHA } as never) as unknown as { content: string; embeds: { url: string }[]; reel: object }[] & { skipped: unknown[] };
-  const discord = (size = REEL_BYTES.length) => vi.fn<(url: string, init: { body: FormData }) => Promise<Response>>(async () => Response.json({ id: '1', embeds: [{}], attachments: [{ size }] }));
+  const discord = (size = REEL_BYTES.length) => vi.fn<(url: string, init: { body: FormData }) => Promise<Response>>(async () => Response.json({ id: '1', embeds: [{}], attachments: [{ filename: reelAssetName(reelItem()), size }] }));
   const send = (messages: unknown, fetchImpl: unknown, download = async () => REEL_BYTES) => sendApprovalPrompt(messages as never, { webhook: 'https://discord/w', fetchImpl, download } as never);
 
   it('holds the video itself, the platforms, the times, the stories and the whole caption, bound to this file and commit', async () => {

@@ -1,4 +1,4 @@
-// A reel without a message is named once, with the reason and the next step. GitHub and Discord are fakes.
+// A reel or a carousel without a message is named once, with the reason and the next step. GitHub and Discord are fakes.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -57,6 +57,11 @@ describe('a reel that gets no message', () => {
     expect(r.bodies[0]).toContain(why);
     expect(r.bodies[0]).toContain(next);
     expect(r.res).toEqual({ told: [7], errors: 0 });
+  });
+  it('a carousel is named too', async () => {
+    const r = await run({ items: { c1: { mediaKind: 'carousel', pieceId: 'carousel-c1', body: 'caption', slides: [], sources: [] } } });
+    expect(r.order).toEqual(['comment', 'channel']);
+    expect(r.bodies[0]).toContain('`c1`');
   });
   it('several pieces of one PR share one line and one comment', async () => {
     const r = await run({ items: { r1: reel(), r2: reel({ reelId: 'r2' }) } });
