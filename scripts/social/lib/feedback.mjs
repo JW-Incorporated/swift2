@@ -8,7 +8,6 @@
 import path from 'node:path';
 import { neutralizeMentions } from '../../community/discord-delivery.mjs';
 import { SOCIAL_APPROVERS } from './approvers.mjs';
-import { REEL_APPROVERS } from './reel-item.mjs';
 
 const REASON_MAX_LENGTH = 2000; // spec §Data-1 field rules: "reason ... capped at 2000 characters"
 
@@ -202,22 +201,6 @@ export function classifyReaction(reactions = {}, replies = [], { kind = 'draft' 
   }
 
   return { action: 'none', reason: null, editedBody: null, approver: null, replyId: null };
-}
-
-/**
- * The entries of classifyTarget as they count for a reel: only what the ids in REEL_APPROVERS did.
- * Dropped before classifying, because classifying names one approver, and somebody else's earlier ✅
- * would hide his. Returns the same array when there is nothing to drop.
- */
-export function reelEntries(entries) {
-  const other = (id) => !REEL_APPROVERS.includes(id);
-  const touched = entries.some((e) => Object.values(e.reactions ?? {}).some((ids) => ids.some(other)) || (e.replies ?? []).some((r) => other(r.authorId)));
-  if (!touched) return entries;
-  return entries.map((e) => ({
-    ...e,
-    reactions: Object.fromEntries(Object.entries(e.reactions ?? {}).map(([k, ids]) => [k, ids.filter((id) => !other(id))])),
-    replies: (e.replies ?? []).filter((r) => !other(r.authorId)),
-  }));
 }
 
 const QUEUE_REF_FILE_RE = /^social\/queue\/[A-Za-z0-9_.-]+\.json$/;

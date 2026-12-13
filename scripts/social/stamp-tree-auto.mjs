@@ -17,7 +17,8 @@
 // is neither stamped nor refused: the CLI exits 0 with `pending=true` in
 // GITHUB_OUTPUT (the workflow then skips every later step) because
 // social-draft-judge.yml dispatches approval itself once the draft clears
-// (docs/decisions.md 2026-12-02). Every other outcome that is not a stamp
+// (docs/decisions.md 2026-12-02). A reel ends the same way while the owner still
+// approves the first ones himself (docs/social/reels.md). Every other outcome that is not a stamp
 // exits 1.
 //
 // Usage: SOCIAL_APPROVAL_KEY=… node scripts/social/stamp-tree-auto.mjs \
@@ -29,7 +30,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkJudge } from './lib/judge-rubric.mjs';
 import { mediaReader } from './lib/media-file.mjs';
 import { treeReelRefusal } from './lib/reel-approval.mjs';
-import { isReelItem } from './lib/reel-item.mjs';
+import { isReelItem, reelApprovalProblem } from './lib/reel-item.mjs';
 import { TREE_AUTO_BY, TREE_AUTO_KIND, approvalStatus, contentHash, mediaDigest, signApproval } from './lib/queue.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -73,11 +74,11 @@ function readPosted(root) {
  * @param {{ pr: number, at: string, message: string, key: string, judgeKey?: string, root?: string,
  *   checkDraftsImpl?: Function, readFileImpl?: Function, writeFileImpl?: Function }} opts
  * @returns {{ ok: boolean, pending?: boolean, reason?: string, stamped: string[] }} `pending` (never with `ok`) =
- *   judge enforced and no file carries a failing record, but at least one has not been scored yet.
+ *   judge enforced and no file carries a failing record, but at least one has not been scored yet; or a reel while it is the owner's turn.
  */
 export function stampTreeAuto(
   files,
-  { pr, at, message = '', key, judgeKey = '', root = ROOT, checkDraftsImpl = runCheckDrafts, readFileImpl = readFileSync, writeFileImpl = writeFileSync, readMediaImpl, reelPlan } = {},
+  { pr, at, message = '', key, judgeKey = '', root = ROOT, checkDraftsImpl = runCheckDrafts, readFileImpl = readFileSync, writeFileImpl = writeFileSync, readMediaImpl } = {},
 ) {
   const refuse = (reason) => ({ ok: false, reason: `refused — ${reason}; nothing stamped`, stamped: [] });
   if (!key) return refuse('no SOCIAL_APPROVAL_KEY available to sign with');
@@ -119,8 +120,11 @@ export function stampTreeAuto(
   }
 
   if (items.some(isReelItem)) {
-    const why = treeReelRefusal({ posted: readPosted(root), key, judgeKey, accepted: reelPlan });
-    if (why) return refuse(why);
+    const why = treeReelRefusal({ posted: readPosted(root), key, judgeKey });
+    if (why?.wait) return { ok: false, pending: true, reason: `${why.reason}; nothing stamped`, stamped: [] };
+    if (why) return refuse(why.reason);
+    const expired = items.filter(isReelItem).map((item) => reelApprovalProblem(item, { v: 4, at })).find(Boolean);
+    if (expired) return refuse(expired);
   }
 
   // Enforced HERE, in the parent, because the child's env is scrubbed of SOCIAL_JUDGE_KEY.

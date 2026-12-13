@@ -1,4 +1,4 @@
-// Whose Discord ✅ counts: for a reel only the founder who takes the decisions, for a photo both.
+// Which ✅ approves a reel: the owner's, on the one message that holds the reel's own video. Photos stay as they were.
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -8,25 +8,37 @@ import { OWNER_DISCORD_ID } from '../marjorie/lib/chat-inbox.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { makeFakeGit } from './lib/fake-git.test-helper';
 import { approvalStatus, contentHash, signApproval } from './lib/queue.mjs';
-import { REEL_APPROVERS } from './lib/reel-item.mjs';
+import { reelAssetName, reelDeadline } from './lib/reel-item.mjs';
+import { REEL_APPROVERS } from './lib/reel-policy.mjs';
 import { reelItem } from './lib/reel-test-item.ts';
 // @ts-expect-error — plain .mjs module, no type declarations
 import { run } from './social-approval-poll.mjs';
 import { stampFiles } from './stamp-approval.mjs';
 
+/** The owner's yes, for tests only. */
+const plan = vi.hoisted(() => ({ accepted: true }));
+vi.mock('./lib/reel-policy.mjs', async (original) => {
+  const real = await original<typeof import('./lib/reel-policy.mjs')>();
+  return { ...real, get REEL_PLAN_ACCEPTED() { return plan.accepted; } };
+});
+
 const [OWNER, OTHER] = SOCIAL_APPROVERS;
 const KEY = 'test-signing-key';
 const SHA = 'a'.repeat(40);
-const FILE = 'social/queue/2026-12-20-piece.json';
+const FILE = 'social/queue/twelve-worlds.json';
+const MESSAGE = '222222222222222222';
 const HOOK = 'https://discord.com/api/webhooks/999999999999999999/faketoken';
 const MARKS: Record<string, string> = { '✅': '%E2%9C%85', '❌': '%E2%9D%8C', '✏️': '%E2%9C%8F%EF%B8%8F' };
 const photo = { platform: 'x', body: 'hello world', scheduledAt: '2026-12-20T00:00:00Z' };
 const json = (body: unknown) => ({ ok: true, status: 200, json: async () => body, text: async () => JSON.stringify(body) });
+type Reel = ReturnType<typeof reelItem>;
+type Message = { id?: string; target?: string; files?: object[]; marks?: Record<string, string[]>; reply?: string; minute?: number };
 
 let root: string;
 let cwd: string;
 let env: NodeJS.ProcessEnv;
 beforeEach(() => {
+  plan.accepted = true;
   [cwd, env] = [process.cwd(), process.env];
   root = mkdtempSync(path.join(tmpdir(), 'reel-approvers-'));
   mkdirSync(path.join(root, 'social/queue'), { recursive: true });
@@ -44,83 +56,164 @@ afterEach(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
-const signed = (item: Record<string, unknown>, by: string) => {
-  const unsigned = { v: 3, by, at: '2026-12-13T00:00:00Z', pr: 1, message: 'm', sha: SHA, contentHash: contentHash(item) };
+const video = (item: Reel = reelItem(), change = {}) => [{ filename: reelAssetName(item), size: item.video.bytes, ...change }];
+const signed = (item: Record<string, unknown>, by: string, stamp: Record<string, unknown> = {}) => {
+  const unsigned = { v: 3, by, at: new Date().toISOString(), pr: 1, message: 'm', sha: SHA, contentHash: contentHash(item), ...stamp };
   return { ...item, approval: { ...unsigned, sig: signApproval(unsigned, KEY) } };
 };
+const byVideo = { v: 5, kind: 'reel-video', video: reelItem().video.sha256 };
 
-/** One run of the real poll over one PR with one draft. `marks` = who put what on the message, in Discord's order. */
-async function poll(item: object, marks: Record<string, string[]>, { target = FILE, reply }: { target?: string; reply?: string } = {}) {
-  const text = JSON.stringify(item);
-  writeFileSync(FILE, text);
-  const git = makeFakeGit({ trees: { [SHA]: { [FILE]: text } }, head: SHA, root });
+/** One run of the real poll over one PR with one draft. A message holds the reel's video unless it says otherwise. */
+async function poll(item: object, messages: Message[], { git = makeFakeGit({ trees: { [SHA]: { [FILE]: JSON.stringify(item) } }, head: SHA, root }), push = () => '' }: { git?: ReturnType<typeof makeFakeGit>; push?: () => string } = {}) {
+  const at = git.state.trees[git.state.head][FILE];
+  if (at) writeFileSync(FILE, at);
   const merged: string[][] = [];
+  const said: string[] = [];
   const execGh = (args: string[]) => {
     if (args[1] === 'merge') merged.push(args);
     if (args[1] !== 'view') return '';
     return JSON.stringify(args.includes('files') ? { files: [{ path: FILE }] } : { headRefOid: SHA, headRefName: 'tree/draft/x', state: 'OPEN', number: 9 });
   };
-  const messages = [
-    { id: '222222222222222222', webhook_id: '999999999999999999', timestamp: '2026-12-13T00:00:00Z', content: `Draft\nref: PR #9 · ${SHA} · ${target}` },
-    ...(reply ? [{ id: '333333333333333333', author: { id: reply.replace('discord:', '') }, content: 'another caption', timestamp: '2026-12-13T01:00:00Z', message_reference: { message_id: '222222222222222222' } }] : []),
-  ];
-  const fetchImpl = async (url: string) => {
+  const list = messages.flatMap(({ id = MESSAGE, target = FILE, files = video(), reply, minute = 0 }) => [
+    { id, webhook_id: '999999999999999999', timestamp: `2026-12-13T00:${String(minute).padStart(2, '0')}:00Z`, content: `Draft\nref: PR #9 · ${SHA} · ${target}`, attachments: files },
+    ...(reply ? [{ id: '333333333333333333', author: { id: reply.replace('discord:', '') }, content: 'another caption', timestamp: '2026-12-13T01:00:00Z', message_reference: { message_id: id } }] : []),
+  ]);
+  const fetchImpl = async (url: string, init?: { method?: string; body?: string }) => {
+    if (init?.method === 'POST') said.push(JSON.parse(String(init.body)).content);
     const mark = Object.keys(MARKS).find((m) => url.includes(`/reactions/${MARKS[m]}`));
-    if (mark) return json((marks[mark] ?? []).map((id) => ({ id: id.replace('discord:', '') })));
-    return json(url.includes('/messages?') ? messages : {});
+    if (mark) return json((messages.find((m) => url.includes(`/messages/${m.id ?? MESSAGE}/`))?.marks?.[mark] ?? []).map((id) => ({ id: id.replace('discord:', '') })));
+    return json(url.includes('/messages?') ? list : {});
   };
-  await run({ execGh, execGit: git.impl, fetchImpl, sleepImpl: async () => {}, checkDraftImpl: () => ({ ok: true, findings: [] }) });
+  const execGit = (args: string[]) => (args[0] === 'push' && args[2].endsWith('tree/draft/x') ? push() : git.impl(args));
+  const crashed = await run({ execGh, execGit, fetchImpl, sleepImpl: async () => {}, checkDraftImpl: () => ({ ok: true, findings: [] }) }).then(() => null, (err: Error) => err.message);
   const tree = git.state.trees[git.state.head][FILE];
-  return { item: tree ? JSON.parse(tree) : null, merged: merged.length };
+  return { item: tree ? JSON.parse(tree) : null, merged: merged.length, said: said.join('\n'), git, crashed };
 }
+const refused = (result: Awaited<ReturnType<typeof poll>>) => {
+  expect(result.item.approval).toBeUndefined();
+  expect(result.merged).toBe(0);
+};
 
 it('is the one id that the rest of the repo calls the owner, and the photo list is unchanged', () => {
   expect(REEL_APPROVERS).toEqual([`discord:${OWNER_DISCORD_ID}`]);
   expect(SOCIAL_APPROVERS).toEqual([...REEL_APPROVERS, OTHER]);
 });
 
-describe.each([['on its own message', FILE], ['on a message for the whole PR', '*']])('a ✅ %s', (_n, target) => {
-  it('of the other founder does not approve or merge a reel', async () => {
-    const result = await poll(reelItem(), { '✅': [OTHER] }, { target });
-    expect(result.item.approval).toBeUndefined();
-    expect(result.merged).toBe(0);
+describe('the owner\'s ✅ on a reel', () => {
+  const ok = { '✅': [OWNER] };
+  it.each([['alone', [OWNER]], ['after the other founder', [OTHER, OWNER]]])('%s, on the message with its video, approves it and signs which message and which video', async (_n, who) => {
+    const { item, merged } = await poll(reelItem(), [{ marks: { '✅': who } }]);
+    expect(item.approval).toMatchObject({ v: 5, kind: 'reel-video', by: OWNER, message: MESSAGE, video: reelItem().video.sha256 });
+    expect(approvalStatus(item, { approvers: SOCIAL_APPROVERS, key: KEY })).toEqual({ ok: true });
+    for (const change of [{ message: '1' }, { video: 'b'.repeat(64) }, { sha: 'b'.repeat(40) }]) {
+      expect(approvalStatus({ ...item, approval: { ...item.approval, ...change } }, { approvers: SOCIAL_APPROVERS, key: KEY }).ok).toBe(false);
+    }
+    expect(merged).toBe(1);
   });
-  it('of the owner approves a reel, also when the other founder was first', async () => {
-    const result = await poll(reelItem(), { '✅': [OTHER, OWNER] }, { target });
+  it.each<[string, Message]>([
+    ['on the message for the whole PR', { target: '*' }],
+    ['on a message for the whole PR that has a video', { target: '*', files: video() }],
+    ['on a message without a video, like a photo\'s', { files: [] }],
+    ['on a message for several items', { target: `${FILE},social/queue/other.json` }],
+    ['on a message whose video came out smaller', { files: video(reelItem(), { size: 3 }) }],
+    ['on a message with another video', { files: video(reelItem(), { filename: 'twelve-worlds-000000000000.mp4' }) }],
+    ['on a message with two files', { files: [...video(), ...video()] }],
+  ])('%s does nothing, and he is told why', async (_n, message) => {
+    const result = await poll(reelItem(), [{ marks: ok, ...message }]);
+    refused(result);
+    expect(result.said).toContain('the one that holds its video');
+  });
+  it('counts on a good message when a broken one could not be deleted, and the stamp names the good one', async () => {
+    const broken = { id: '444444444444444444', files: video(reelItem(), { size: 3 }), minute: 5 };
+    refused(await poll(reelItem(), [{}, { ...broken, marks: ok }]));
+    const { item } = await poll(reelItem(), [{ marks: ok }, { ...broken, marks: ok }]);
+    expect(item.approval.message).toBe(MESSAGE);
+  });
+  it('does nothing once the reel has expired, and he is told', async () => {
+    const result = await poll(reelItem({ timing: 'news', scheduledAt: new Date(Date.now() - 49 * 3_600_000).toISOString() }), [{ marks: ok }]);
+    refused(result);
+    expect(result.said).toContain('expired');
+  });
+  it.each<[string, Message]>([['on its message', {}], ['on the message for the whole PR', { target: '*' }]])('%s does nothing while the plan is not accepted', async (_n, message) => {
+    plan.accepted = false;
+    const result = await poll(reelItem(), [{ marks: ok, ...message }]);
+    refused(result);
+    expect(result.said).toContain('has not accepted the plan');
+  });
+});
+
+describe('two polls at the same time', () => {
+  const marks = { '✅': [OWNER] };
+  it('the one that read the PR before the other stamped it neither stamps nor merges', async () => {
+    const first = await poll(reelItem(), [{ marks }]);
+    const stamped = first.item.approval;
+    const second = await poll(reelItem(), [{ marks }], { git: first.git });
+    expect([first.merged, second.merged]).toEqual([1, 0]);
+    expect(second.item.approval).toEqual(stamped);
+    expect(first.git.state.commits).toBe(1);
+  });
+  it('the one whose push is refused does not merge', async () => {
+    const late = await poll(reelItem(), [{ marks }], { push: () => { throw new Error('rejected: non-fast-forward'); } });
+    expect(late.merged).toBe(0);
+  });
+});
+
+describe('the other founder', () => {
+  it.each<[string, Message]>([['its own message', {}], ['a message for the whole PR', { target: '*' }]])('does not approve a reel on %s', async (_n, message) => {
+    refused(await poll(reelItem(), [{ marks: { '✅': [OTHER] }, ...message }]));
+  });
+  it('cannot change its caption or hold up the owner\'s ✅ on its message', async () => {
+    const result = await poll(reelItem(), [{ marks: { '✅': [OWNER], '✏️': [OTHER], '❌': [OTHER] }, reply: OTHER }]);
+    expect(result.item.body).toBe(reelItem().body);
     expect(result.item.approval.by).toBe(OWNER);
-    expect(approvalStatus(result.item, { approvers: SOCIAL_APPROVERS, key: KEY })).toEqual({ ok: true });
+  });
+  it.each<[string, Message]>([['its own message', {}], ['a message for the whole PR', { target: '*' }]])('still approves a photo on %s, with the stamp photos always had', async (_n, message) => {
+    const result = await poll(photo, [{ marks: { '✅': [OTHER] }, files: [], ...message }]);
+    expect(Object.keys(result.item.approval)).toEqual(['v', 'by', 'at', 'pr', 'sha', 'message', 'contentHash', 'sig']);
+    expect(result.item.approval).toMatchObject({ v: 3, by: OTHER });
     expect(result.merged).toBe(1);
   });
-  it('of the other founder still approves a photo', async () => {
-    const result = await poll(photo, { '✅': [OTHER] }, { target });
-    expect(result.item.approval.by).toBe(OTHER);
-    expect(result.merged).toBe(1);
+});
+
+it('the owner\'s ❌ rejects a reel on any message, also one without its video', async () => {
+  expect((await poll(reelItem(), [{ files: [], marks: { '❌': [OWNER] } }])).item).toBeNull();
+});
+
+describe('a stamp that is already there', () => {
+  const check = (item: Record<string, unknown>) => approvalStatus(item, { approvers: SOCIAL_APPROVERS, key: KEY });
+  const late = { ...byVideo, at: new Date(reelDeadline(reelItem()) + 60_000).toISOString() };
+  it.each<[string, Record<string, unknown>, string]>([
+    ['is a photo\'s', signed(reelItem(), OWNER), 'the one that holds its video'],
+    ['is the other founder\'s', signed(reelItem(), OTHER, byVideo), 'cannot approve a reel'],
+    ['was given for another video', signed(reelItem(), OWNER, { ...byVideo, video: 'b'.repeat(64) }), 'not the video of this reel'],
+    ['was given after it expired', signed(reelItem(), OWNER, late), 'expired'],
+  ])('is refused when it %s, for merging and for posting', async (_n, item, reason) => {
+    expect(check(item)).toEqual({ ok: false, reason: expect.stringContaining(reason) });
+    expect((await poll(item, [{}])).merged).toBe(0);
+  });
+  it('counts when it is right, and not while the plan is not accepted', async () => {
+    const item = signed(reelItem(), OWNER, byVideo);
+    expect([check(item).ok, (await poll(item, [{}])).merged]).toEqual([true, 1]);
+    plan.accepted = false;
+    expect([check(item).ok, (await poll(item, [{}])).merged]).toEqual([false, 0]);
+  });
+  it('of a reel\'s kind means nothing on a photo, and a photo\'s own is as good as before', async () => {
+    plan.accepted = false;
+    expect(check(signed(photo, OWNER, byVideo))).toEqual({ ok: false, reason: 'malformed approval record' });
+    expect([check(signed(photo, OTHER)).ok, (await poll(signed(photo, OTHER), [{ files: [] }])).merged]).toEqual([true, 1]);
   });
 });
 
-it('the other founder cannot change a reel\'s caption or hold up the owner\'s ✅ on its message', async () => {
-  const result = await poll(reelItem(), { '✅': [OWNER], '✏️': [OTHER], '❌': [OTHER] }, { reply: OTHER });
-  expect(result.item.body).toBe(reelItem().body);
-  expect(result.item.approval.by).toBe(OWNER);
-});
-
-it('a reel already stamped in his name is not merged', async () => {
-  expect((await poll(signed(reelItem(), OTHER), {})).merged).toBe(0);
-  expect((await poll(signed(photo, OTHER), {})).merged).toBe(1);
-});
-
-it('a valid signature in his name is refused for a reel when posting, and kept for a photo', () => {
-  const check = (item: Record<string, unknown>, by: string) => approvalStatus(signed(item, by), { approvers: SOCIAL_APPROVERS, key: KEY });
-  expect(check(reelItem(), OTHER)).toMatchObject({ ok: false, reason: expect.stringContaining('cannot approve a reel') });
-  expect([check(reelItem(), OWNER).ok, check(photo, OTHER).ok]).toEqual([true, true]);
-});
-
-it('the stamp itself cannot be written in his name on a reel', () => {
-  const stamp = (item: object, by: string) => {
+it('the stamp itself cannot be written on a reel without all of that', () => {
+  const stamp = (item: object, by: string, hash?: string, at = new Date()) => {
     writeFileSync(FILE, JSON.stringify(item));
-    return stampFiles([FILE], { by, at: '2026-12-13T00:00:00Z', pr: 9, message: 'm', sha: SHA, key: KEY, root } as never).ok;
+    const { ok } = stampFiles([FILE], { by, at: at.toISOString(), pr: 9, message: 'm', sha: SHA, key: KEY, root, video: hash } as never);
+    expect(JSON.parse(readFileSync(FILE, 'utf8')).approval !== undefined).toBe(ok);
+    return ok;
   };
-  expect(stamp(reelItem(), OTHER)).toBe(false);
-  expect(JSON.parse(readFileSync(FILE, 'utf8')).approval).toBeUndefined();
-  expect([stamp(reelItem(), OWNER), stamp(photo, OTHER)]).toEqual([true, true]);
+  const hash = reelItem().video.sha256;
+  expect([stamp(reelItem(), OTHER, hash), stamp(reelItem(), OWNER), stamp(reelItem(), OWNER, 'b'.repeat(64)), stamp(reelItem(), OWNER, hash, new Date(reelDeadline(reelItem()) + 60_000))]).toEqual([false, false, false, false]);
+  expect([stamp(reelItem(), OWNER, hash), stamp(photo, OTHER)]).toEqual([true, true]);
+  plan.accepted = false;
+  expect([stamp(reelItem(), OWNER, hash), stamp(photo, OTHER)]).toEqual([false, true]);
 });

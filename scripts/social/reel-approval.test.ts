@@ -7,10 +7,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildApprovalPrompt, sendApprovalPrompt } from './approval-prompt.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { contentHash, signApproval } from './lib/queue.mjs';
-import { REEL_PLAN_ACCEPTED, ownerApproved, treeReelRefusal } from './lib/reel-approval.mjs';
+import { ownerApproved, treeReelRefusal } from './lib/reel-approval.mjs';
+import { reelDeadline } from './lib/reel-item.mjs';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
-import { stampTreeAuto } from './stamp-tree-auto.mjs';
+import { runCli, stampTreeAuto } from './stamp-tree-auto.mjs';
 import { evaluateGate } from './tree-approve-gate.mjs';
+
+/** The owner's yes, for tests only. */
+const plan = vi.hoisted(() => ({ accepted: true }));
+vi.mock('./lib/reel-policy.mjs', async (original) => {
+  const real = await original<typeof import('./lib/reel-policy.mjs')>();
+  return { ...real, get REEL_PLAN_ACCEPTED() { return plan.accepted; } };
+});
+beforeEach(() => { plan.accepted = true; });
 
 const KEY = 'test-signing-key';
 const SHA = 'c'.repeat(40);
@@ -20,18 +29,19 @@ const FILE = 'social/queue/twelve-worlds.json';
 /** The posted record of a reel, as the lane writes it, approved by the owner unless told otherwise. */
 function postedReel(reelId: string, platform = 'instagram', approval: Record<string, unknown> = {}, key = KEY) {
   const item = reelItem({ reelId, media: [`/social/library/reels/${reelId}.jpg`], targets: ['facebook', 'instagram'] });
-  const unsigned = { v: 3, by: SOCIAL_APPROVERS[0], at: '2026-12-13T00:00:00Z', pr: 1, message: 'm', sha: SHA, contentHash: contentHash(item), ...approval };
+  const unsigned = { v: 5, kind: 'reel-video', by: SOCIAL_APPROVERS[0], at: new Date().toISOString(), pr: 1, message: 'm', sha: SHA, video: item.video.sha256, contentHash: contentHash(item), ...approval };
   return { ...item, targets: undefined, approval: { ...unsigned, sig: signApproval(unsigned, key) }, platform, postedAt: '2026-12-13T01:00:00Z', platformPostId: '1', url: 'https://ig/1' };
 }
 const five = ['a', 'b', 'c', 'd', 'e'].map((id) => postedReel(id));
 
 it('is off until the owner accepts it', () => {
-  expect(REEL_PLAN_ACCEPTED).toBe(false);
-  expect(treeReelRefusal({ posted: five, key: KEY, judgeKey: 'j' })).toContain('nobody has decided');
+  plan.accepted = false;
+  expect(treeReelRefusal({ posted: five, key: KEY, judgeKey: 'j' })).toMatchObject({ wait: false, reason: expect.stringContaining('nobody has decided') });
+  expect(ownerApproved(five[0], KEY)).toBe(false);
 });
 
 describe('when Tree may approve', () => {
-  const ask = (posted: unknown[], judgeKey = 'j') => treeReelRefusal({ posted, key: KEY, judgeKey, accepted: true } as never);
+  const ask = (posted: unknown[], judgeKey = 'j') => treeReelRefusal({ posted, key: KEY, judgeKey } as never)?.reason ?? null;
 
   it('only after five reels that the owner approved have been posted', () => {
     expect(ask([])).toContain('0 of them');
@@ -43,6 +53,10 @@ describe('when Tree may approve', () => {
   });
   it.each([
     ['approved by Tree', { ...five[4], approval: { ...five[4].approval, v: 4, kind: 'tree-auto', by: 'tree:auto', mediaDigest: 'sha256:x' } }],
+    ['approved without its video, the way a photo is', postedReel('e', 'instagram', { v: 3 })],
+    ['approved on a message with another video', postedReel('e', 'instagram', { video: 'b'.repeat(64) })],
+    ['approved after it had expired', postedReel('e', 'instagram', { at: new Date(reelDeadline(reelItem()) + 60_000).toISOString() })],
+    ['with the message of the approval changed', { ...five[4], approval: { ...five[4].approval, message: 'n' } }],
     ['signed with another key', postedReel('e', 'instagram', {}, 'forged')],
     ['approved by somebody else', postedReel('e', 'instagram', { by: 'discord:11111111111111111' })],
     ['approved by the other founder', postedReel('e', 'instagram', { by: SOCIAL_APPROVERS[1] })],
@@ -70,33 +84,46 @@ describe('in Tree\'s workflow', () => {
   const record = (r: { reelId: string }) => writeFileSync(path.join(root, `social/posted/${r.reelId}--instagram.json`), JSON.stringify(r));
   const stamp = (options = {}) => stampTreeAuto([FILE], { pr: 9, at: new Date().toISOString(), key: KEY, judgeKey: 'j', root, checkDraftsImpl: () => ({ ok: true, output: '' }), readMediaImpl: () => Buffer.from('p'), ...options } as never);
 
-  it('refuses before the fifth, and then still waits for the judge', () => {
+  it('waits for the owner before the fifth, without a red run, and then for the judge', () => {
     five.slice(0, 4).forEach(record);
-    expect(stamp({ reelPlan: true })).toMatchObject({ ok: false, reason: expect.stringContaining('4 of them') });
+    expect(stamp()).toMatchObject({ ok: false, pending: true, stamped: [], reason: expect.stringMatching(/waiting for the owner.*4 of them/) });
+    const said: string[] = [];
+    expect(runCli(['--pr', '9', FILE], { env: { SOCIAL_JUDGE_KEY: 'j' }, stampImpl: () => stamp(), log: (l: string) => said.push(l) } as never)).toBe(0);
+    expect(said.join()).toContain('waiting for the owner');
     record(five[4]);
-    expect(stamp({ reelPlan: true })).toMatchObject({ ok: false, pending: true });
-    expect(stamp()).toMatchObject({ ok: false, reason: expect.stringContaining('nobody has decided') });
+    expect(stamp()).toMatchObject({ pending: true, reason: expect.stringContaining('waiting for the judge') });
+    writeFileSync(path.join(root, FILE), JSON.stringify(reelItem({ scheduledAt: new Date(Date.now() - 15 * 86_400_000).toISOString() })));
+    expect(stamp()).toMatchObject({ ok: false, reason: expect.stringContaining('expired') });
+    plan.accepted = false;
+    const off = stamp();
+    expect(off).toMatchObject({ ok: false, reason: expect.stringContaining('nobody has decided') });
+    expect(off.pending).toBeUndefined();
   });
 
   it('the first gate lets a reel through only with the plan on', () => {
-    const gate = (reelPlan?: boolean) => evaluateGate({
+    const gate = () => evaluateGate({
       actor: 'sffan15-sys', pr: { state: 'open', base: 'main', headRef: 'tree/draft/x', headSha: SHA, author: 'claude[bot]', cross: false }, commitAuthors: ['claude[bot]'],
-      changes: [{ status: 'A', path: FILE, mode: '100644', size: 900 }], drafts: { [FILE]: reelItem() }, reelPlan,
+      changes: [{ status: 'A', path: FILE, mode: '100644', size: 900 }], drafts: { [FILE]: reelItem() },
     } as never);
+    plan.accepted = false;
     expect(gate().ok).toBe(false);
-    expect(gate(true)).toMatchObject({ ok: true, queueFiles: [FILE] });
+    plan.accepted = true;
+    expect(gate()).toMatchObject({ ok: true, queueFiles: [FILE] });
   });
 });
 
 describe('the message to the owner', () => {
   const draft = () => ({ file: FILE, ...reelItem() });
-  const build = (d: unknown = draft()) => buildApprovalPrompt(PR as never, [d] as never, { headSha: SHA, reelPlan: true } as never) as unknown as { content: string; embeds: { url: string }[]; reel: object }[] & { skipped: unknown[] };
+  const build = (d: unknown = draft()) => buildApprovalPrompt(PR as never, [d] as never, { headSha: SHA } as never) as unknown as { content: string; embeds: { url: string }[]; reel: object }[] & { skipped: unknown[] };
   const discord = (size = REEL_BYTES.length) => vi.fn<(url: string, init: { body: FormData }) => Promise<Response>>(async () => Response.json({ id: '1', embeds: [{}], attachments: [{ size }] }));
   const send = (messages: unknown, fetchImpl: unknown, download = async () => REEL_BYTES) => sendApprovalPrompt(messages as never, { webhook: 'https://discord/w', fetchImpl, download } as never);
 
-  it('holds the video itself, the platforms and the whole caption, bound to this file and commit', async () => {
-    const messages = build();
-    expect(messages[0].content).toBe(`REEL, 15 s, for instagram, facebook, tiktok\n\`\`\`\n${reelItem().body}\n\`\`\``);
+  it('holds the video itself, the platforms, the times, the stories and the whole caption, bound to this file and commit', async () => {
+    const at = '2026-12-20T18:00:00Z';
+    const messages = build({ ...draft(), scheduledAt: at, timing: 'news' });
+    const t = Date.parse(at) / 1000;
+    expect(messages[0].content).toBe(`REEL, 15 s, for instagram, facebook, tiktok\nGoes out in the first free slot from <t:${t}:f>. Valid until <t:${t + 48 * 3600}:f>; after that it is never posted.\n\`\`\`\n${reelItem().body}\n\`\`\``);
+    expect(messages[0].embeds[0]).toMatchObject({ description: 'Made from: [red-era-opens](https://www.longlivets.com/?item=red-era-opens), [tloas-cover](https://www.longlivets.com/?item=tloas-cover)' });
     const fetched = discord();
     expect(await send(messages, fetched)).toMatchObject({ status: 'delivered' });
     const form = fetched.mock.calls[0][1].body;
@@ -115,8 +142,21 @@ describe('the message to the owner', () => {
     expect(fetched).not.toHaveBeenCalled();
   });
 
-  it('counts as failed when Discord did not keep the whole video', async () => {
-    expect(await send(build(), discord(3))).toMatchObject({ status: 'partial' });
+  it('is taken back when Discord did not keep the whole video, and says so when that fails too', async () => {
+    const answer = (gone: () => Promise<Response>) => vi.fn((_url: string, init: { method: string }) => (init.method === 'DELETE' ? gone() : discord(3)('', init as never)));
+    const good = answer(async () => new Response(null, { status: 204 }));
+    expect(await send(build(), good)).toMatchObject({ status: 'partial', failed: [{ error: expect.stringContaining('The message was deleted') }] });
+    expect(good.mock.calls[1]).toEqual(['https://discord/w/messages/1', { method: 'DELETE' }]);
+    for (const bad of [async () => new Response(null, { status: 500 }), async () => { throw new Error('down'); }]) {
+      expect(await send(build(), answer(bad))).toMatchObject({ status: 'partial', failed: [{ error: expect.stringContaining('could NOT be deleted') }] });
+    }
+  });
+  it('is never part of another post, and is not sent at all before the owner accepts the plan', () => {
+    const photos = ['instagram', 'x'].map((platform) => ({ file: `social/queue/p-${platform}.json`, platform, body: 'b', campaign: 'c', scheduledAt: '2026-12-20T00:00:00Z', media: ['/social/a.jpg'] }));
+    const all = () => buildApprovalPrompt(PR as never, [...photos, { ...draft(), campaign: 'c' }] as never, { headSha: SHA } as never) as unknown as { embeds: { url: string }[]; reel?: object }[];
+    expect(all().map((m) => [decodeURIComponent(m.embeds[0].url).split('files=')[1], Boolean(m.reel)])).toEqual([['social/queue/p-x.json,social/queue/p-instagram.json', false], [FILE, true]]);
+    plan.accepted = false;
+    expect(all()).toHaveLength(1);
   });
 
   it('is refused, not cut, for a caption that does not fit or a reel that is not sound', () => {
