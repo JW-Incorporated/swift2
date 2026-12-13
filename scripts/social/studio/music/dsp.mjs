@@ -15,7 +15,10 @@ export function rng(seed) {
 }
 
 export const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
-export const stereo = (seconds) => ({ l: new Float64Array(Math.ceil(seconds * SR)), r: new Float64Array(Math.ceil(seconds * SR)) });
+export const stereo = (seconds) => ({
+  l: new Float64Array(Math.ceil(seconds * SR)),
+  r: new Float64Array(Math.ceil(seconds * SR)),
+});
 
 /** Adds a mono voice `fn(t, i)` to a bus at `at` seconds. `pan` runs -1 to 1, equal power. */
 export function play(bus, at, seconds, fn, { gain = 1, pan = 0 } = {}) {
@@ -33,8 +36,13 @@ export function play(bus, at, seconds, fn, { gain = 1, pan = 0 } = {}) {
 /** Band-limited sawtooth step; keep one `phase` per voice. */
 export function saw(phase, step) {
   let v = 2 * phase - 1;
-  if (phase < step) { const x = phase / step; v -= x + x - x * x - 1; }
-  else if (phase > 1 - step) { const x = (phase - 1) / step; v -= x * x + x + x + 1; }
+  if (phase < step) {
+    const x = phase / step;
+    v -= x + x - x * x - 1;
+  } else if (phase > 1 - step) {
+    const x = (phase - 1) / step;
+    v -= x * x + x + x + 1;
+  }
   return v;
 }
 
@@ -56,12 +64,15 @@ export function filter(type = 'low', q = 0.7) {
 }
 
 /** Attack, then exponential fall to nothing: the shape of anything struck. */
-export const struck = (t, attack, decay) => (t < attack ? t / attack : Math.exp(-(t - attack) / decay));
+export const struck = (t, attack, decay) =>
+  t < attack ? t / attack : Math.exp(-(t - attack) / decay);
 /** Attack, sustain, release: the shape of anything held. */
-export const held = (t, length, attack, release) => Math.min(1, t / attack) * (t > length ? Math.max(0, 1 - (t - length) / release) : 1);
+export const held = (t, length, attack, release) =>
+  Math.min(1, t / attack) * (t > length ? Math.max(0, 1 - (t - length) / release) : 1);
 
 export function mix(into, from, gain = 1) {
-  for (const side of ['l', 'r']) for (let i = 0; i < into[side].length; i++) into[side][i] += from[side][i] * gain;
+  for (const side of ['l', 'r'])
+    for (let i = 0; i < into[side].length; i++) into[side][i] += from[side][i] * gain;
   return into;
 }
 
@@ -171,11 +182,15 @@ export function limit(bus, ceiling) {
   const fall = Math.exp(-1 / (0.09 * SR));
   const n = bus.l.length;
   const want = new Float64Array(n);
-  for (let i = 0; i < n; i++) want[i] = Math.min(1, ceiling / Math.max(1e-9, Math.abs(bus.l[i]), Math.abs(bus.r[i])));
+  for (let i = 0; i < n; i++)
+    want[i] = Math.min(1, ceiling / Math.max(1e-9, Math.abs(bus.l[i]), Math.abs(bus.r[i])));
   const queue = [];
   const least = new Float64Array(n);
   for (let i = 0, head = 0; i < n + ahead; i++) {
-    if (i < n) { while (queue.length > head && want[queue.at(-1)] >= want[i]) queue.pop(); queue.push(i); }
+    if (i < n) {
+      while (queue.length > head && want[queue.at(-1)] >= want[i]) queue.pop();
+      queue.push(i);
+    }
     const at = i - ahead;
     if (at < 0) continue;
     while (queue[head] < at) head++;
@@ -196,7 +211,10 @@ export function limit(bus, ceiling) {
 
 /** Final polish: rumble out, light glue, then to `lufs` under `ceiling` (sample peak, with headroom for the codec). */
 export function master(bus, { lufs = -14, ceiling = 0.82, drive = 1.2 } = {}) {
-  eachSide(bus, () => { const cut = filter('high'); return (x) => cut(x, 28); });
+  eachSide(bus, () => {
+    const cut = filter('high');
+    return (x) => cut(x, 28);
+  });
   for (let pass = 0; pass < 4; pass++) {
     const gain = 10 ** ((lufs - loudness(bus)) / 20);
     eachSide(bus, () => (x) => (pass === 0 ? Math.tanh(x * gain * drive) / drive : x * gain));
@@ -208,10 +226,22 @@ export function master(bus, { lufs = -14, ceiling = 0.82, drive = 1.2 } = {}) {
 export function toWav(bus) {
   const n = bus.l.length;
   const out = Buffer.alloc(44 + n * 4);
-  out.write('RIFF', 0); out.writeUInt32LE(36 + n * 4, 4); out.write('WAVEfmt ', 8);
-  out.writeUInt32LE(16, 16); out.writeUInt16LE(1, 20); out.writeUInt16LE(2, 22); out.writeUInt32LE(SR, 24);
-  out.writeUInt32LE(SR * 4, 28); out.writeUInt16LE(4, 32); out.writeUInt16LE(16, 34); out.write('data', 36); out.writeUInt32LE(n * 4, 40);
+  out.write('RIFF', 0);
+  out.writeUInt32LE(36 + n * 4, 4);
+  out.write('WAVEfmt ', 8);
+  out.writeUInt32LE(16, 16);
+  out.writeUInt16LE(1, 20);
+  out.writeUInt16LE(2, 22);
+  out.writeUInt32LE(SR, 24);
+  out.writeUInt32LE(SR * 4, 28);
+  out.writeUInt16LE(4, 32);
+  out.writeUInt16LE(16, 34);
+  out.write('data', 36);
+  out.writeUInt32LE(n * 4, 40);
   const pcm = (v) => Math.max(-32767, Math.min(32767, Math.round(v * 32767)));
-  for (let i = 0; i < n; i++) { out.writeInt16LE(pcm(bus.l[i]), 44 + i * 4); out.writeInt16LE(pcm(bus.r[i]), 46 + i * 4); }
+  for (let i = 0; i < n; i++) {
+    out.writeInt16LE(pcm(bus.l[i]), 44 + i * 4);
+    out.writeInt16LE(pcm(bus.r[i]), 46 + i * 4);
+  }
   return out;
 }

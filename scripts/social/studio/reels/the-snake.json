@@ -1,425 +1,390 @@
 {
- "id": "the-snake",
- "title": "The snake was a clue",
- "track": "shed",
- "backdrop": "#060608",
- "scenes": {
-  "cobra": {
-   "scene": "story-page",
-   "item": "vault-1989-the-snake-video-that-announced-reputation",
-   "start": 690,
-   "distance": 60,
-   "seconds": 3,
-   "scale": 5
+  "id": "the-snake",
+  "title": "The snake was a clue",
+  "track": "shed",
+  "backdrop": "#060608",
+  "scenes": {
+    "cobra": {
+      "scene": "story-page",
+      "item": "vault-1989-the-snake-video-that-announced-reputation",
+      "start": 690,
+      "distance": 60,
+      "seconds": 3,
+      "scale": 5
+    },
+    "news": {
+      "scene": "story-page",
+      "item": "vault-1989-the-snake-video-that-announced-reputation",
+      "distance": 60,
+      "seconds": 3,
+      "scale": 4
+    },
+    "throne": {
+      "scene": "story-page",
+      "item": "vault-1989-the-look-what-you-made-me-do-video-shatters-youtubes-24-hour",
+      "distance": 60,
+      "seconds": 2,
+      "scale": 4
+    },
+    "trail": {
+      "scene": "trail",
+      "trail": "The Snake",
+      "distance": 290,
+      "seconds": 2.6,
+      "scale": 4
+    },
+    "end": {
+      "scene": "trail",
+      "trail": "The Snake",
+      "distance": 640,
+      "seconds": 1.2,
+      "scale": 4
+    },
+    "pastel": {
+      "scene": "story-page",
+      "item": "vault-reputation-seven-pastel-outfit-changes-in-the-me-video",
+      "distance": 40,
+      "seconds": 3,
+      "scale": 5
+    },
+    "list": {
+      "scene": "trail-pick",
+      "trail": "The Number 13",
+      "distance": 620,
+      "roll": 3,
+      "tap": false,
+      "lead": -140,
+      "scale": 3
+    }
   },
-  "news": {
-   "scene": "story-page",
-   "item": "vault-1989-the-snake-video-that-announced-reputation",
-   "distance": 60,
-   "seconds": 3,
-   "scale": 4
+  "shots": [
+    {
+      "scene": "cobra",
+      "at": 0,
+      "len": 4,
+      "in": 0,
+      "speed": 0.4,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 5.6,
+          "x": 0.51,
+          "y": 0.33
+        },
+        {
+          "b": 2,
+          "zoom": 3.5,
+          "x": 0.5,
+          "y": 0.37,
+          "ease": "out"
+        },
+        {
+          "b": 4,
+          "zoom": 3.25,
+          "x": 0.5,
+          "y": 0.365,
+          "ease": "sine"
+        }
+      ],
+      "kick": 0.02
+    },
+    {
+      "scene": "news",
+      "at": 4,
+      "len": 4,
+      "in": 0.1,
+      "speed": 1,
+      "enter": {
+        "type": "cut",
+        "flash": 0.3
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 1.35,
+          "x": 0.55,
+          "y": 0.15
+        },
+        {
+          "b": 4,
+          "zoom": 1.02,
+          "x": 0.5,
+          "y": 0.2,
+          "ease": "out"
+        }
+      ]
+    },
+    {
+      "scene": "trail",
+      "at": 8,
+      "len": 4,
+      "in": 0.3,
+      "speed": [
+        [0, 0.6],
+        [1, 0.8],
+        [2, 1.8],
+        [4, 0.8]
+      ],
+      "enter": {
+        "type": "punch",
+        "len": 0.6,
+        "amount": 0.5
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 1.3,
+          "x": 0.2,
+          "y": 0.62
+        },
+        {
+          "b": 1.2,
+          "zoom": 1.06,
+          "x": 0.2,
+          "y": 0.7
+        },
+        {
+          "b": 4,
+          "zoom": 1.06,
+          "x": 0.2,
+          "y": 0.5
+        }
+      ],
+      "kick": 0.015
+    },
+    {
+      "scene": "throne",
+      "at": 12,
+      "len": 2,
+      "in": 0.1,
+      "speed": 1,
+      "enter": {
+        "type": "punch",
+        "len": 0.5,
+        "amount": 0.6,
+        "flash": 0.5
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 1.3,
+          "x": 0.45,
+          "y": 0
+        },
+        {
+          "b": 2,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "scene": "cobra",
+      "at": 14,
+      "len": 2,
+      "in": 0.4,
+      "speed": 0.4,
+      "enter": {
+        "type": "cut"
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 3.2,
+          "x": 0.5,
+          "y": 0.365
+        },
+        {
+          "b": 2,
+          "zoom": 24,
+          "x": 0.502,
+          "y": 0.333,
+          "ease": "in"
+        }
+      ]
+    },
+    {
+      "scene": "pastel",
+      "at": 16,
+      "len": 2.5,
+      "in": 0,
+      "speed": 1,
+      "enter": {
+        "type": "cut",
+        "flash": 1,
+        "color": "#ff9fd0"
+      },
+      "grade": 1.35,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 2.7,
+          "x": 0.5,
+          "y": 0.17
+        },
+        {
+          "b": 2.5,
+          "zoom": 2.2,
+          "x": 0.5,
+          "y": 0.17,
+          "ease": "out"
+        }
+      ]
+    },
+    {
+      "scene": "end",
+      "at": 18.5,
+      "len": 1.5,
+      "in": 1.35,
+      "speed": 0.5,
+      "enter": {
+        "type": "whip",
+        "len": 0.4,
+        "from": "bottom"
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 1.12,
+          "y": 0.45
+        },
+        {
+          "b": 1.5,
+          "zoom": 1.18,
+          "y": 0.45
+        }
+      ]
+    },
+    {
+      "scene": "list",
+      "at": 20,
+      "len": 4,
+      "in": 0.2,
+      "speed": 1,
+      "enter": {
+        "type": "iris",
+        "len": 0.8
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 1.06,
+          "y": 0.6
+        },
+        {
+          "b": 4,
+          "zoom": 1.02,
+          "y": 0.6
+        }
+      ]
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "len": 2,
+      "lines": ["the snake"],
+      "size": 190,
+      "y": 1100,
+      "hard": true
+    },
+    {
+      "at": 2,
+      "len": 2,
+      "lines": ["was a *clue*"],
+      "size": 170,
+      "y": 1110,
+      "accent": "#e6b84f",
+      "step": 0.1
+    },
+    {
+      "at": 4.4,
+      "len": 3.6,
+      "fade": 0.05,
+      "lines": ["planted", "*August* *2017*"],
+      "size": 140,
+      "y": 1130,
+      "step": 0.2,
+      "accent": "#e6b84f",
+      "scrim": "down",
+      "ink": "12,24,34"
+    },
+    {
+      "at": 8.3,
+      "len": 3.7,
+      "fade": 0.05,
+      "lines": ["so follow", "the *line*"],
+      "size": 160,
+      "y": 1130,
+      "step": 0.1,
+      "accent": "#e6b84f",
+      "scrim": "down",
+      "ink": "10,10,14"
+    },
+    {
+      "at": 12.1,
+      "len": 1.9,
+      "fade": 0.05,
+      "lines": ["solved", "*6* *days* later"],
+      "size": 144,
+      "y": 1175,
+      "step": 0.1,
+      "accent": "#e6b84f",
+      "scrim": "down",
+      "ink": "12,24,34"
+    },
+    {
+      "at": 14,
+      "len": 1.8,
+      "lines": ["she wasn't", "*done*"],
+      "size": 170,
+      "y": 1060,
+      "step": 0.1,
+      "accent": "#e6b84f"
+    },
+    {
+      "at": 16.1,
+      "len": 2.4,
+      "fade": 0.05,
+      "lines": ["it became", "*butterflies*"],
+      "size": 158,
+      "y": 1080,
+      "step": 0.3,
+      "accent": "#ffb3dd",
+      "scrim": "down",
+      "ink": "52,18,44"
+    },
+    {
+      "at": 20.3,
+      "len": 1.9,
+      "lines": ["what else did", "she *plant?*"],
+      "size": 134,
+      "y": 262,
+      "step": 0.08,
+      "accent": "#e6b84f",
+      "scrim": "up"
+    },
+    {
+      "at": 22.2,
+      "len": 1.8,
+      "lines": ["longlivets.com"],
+      "size": 116,
+      "y": 330,
+      "face": "plain",
+      "hard": true,
+      "scrim": "up"
+    }
+  ],
+  "butterflies": {
+    "at": 16,
+    "x": 0.5,
+    "y": 0.42,
+    "count": 44,
+    "seconds": 3.2
   },
-  "throne": {
-   "scene": "story-page",
-   "item": "vault-1989-the-look-what-you-made-me-do-video-shatters-youtubes-24-hour",
-   "distance": 60,
-   "seconds": 2,
-   "scale": 4
-  },
-  "trail": {
-   "scene": "trail",
-   "trail": "The Snake",
-   "distance": 290,
-   "seconds": 2.6,
-   "scale": 4
-  },
-  "end": {
-   "scene": "trail",
-   "trail": "The Snake",
-   "distance": 640,
-   "seconds": 1.2,
-   "scale": 4
-  },
-  "pastel": {
-   "scene": "story-page",
-   "item": "vault-reputation-seven-pastel-outfit-changes-in-the-me-video",
-   "distance": 40,
-   "seconds": 3,
-   "scale": 5
-  },
-  "list": {
-   "scene": "trail-pick",
-   "trail": "The Number 13",
-   "distance": 620,
-   "roll": 3,
-   "tap": false,
-   "lead": -140,
-   "scale": 3
+  "poster": {
+    "beat": 17.5,
+    "top": 55
   }
- },
- "shots": [
-  {
-   "scene": "cobra",
-   "at": 0,
-   "len": 4,
-   "in": 0,
-   "speed": 0.4,
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 5.6,
-     "x": 0.51,
-     "y": 0.33
-    },
-    {
-     "b": 2,
-     "zoom": 3.5,
-     "x": 0.5,
-     "y": 0.37,
-     "ease": "out"
-    },
-    {
-     "b": 4,
-     "zoom": 3.25,
-     "x": 0.5,
-     "y": 0.365,
-     "ease": "sine"
-    }
-   ],
-   "kick": 0.02
-  },
-  {
-   "scene": "news",
-   "at": 4,
-   "len": 4,
-   "in": 0.1,
-   "speed": 1,
-   "enter": {
-    "type": "cut",
-    "flash": 0.3
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 1.35,
-     "x": 0.55,
-     "y": 0.15
-    },
-    {
-     "b": 4,
-     "zoom": 1.02,
-     "x": 0.5,
-     "y": 0.2,
-     "ease": "out"
-    }
-   ]
-  },
-  {
-   "scene": "trail",
-   "at": 8,
-   "len": 4,
-   "in": 0.3,
-   "speed": [
-    [
-     0,
-     0.6
-    ],
-    [
-     1,
-     0.8
-    ],
-    [
-     2,
-     1.8
-    ],
-    [
-     4,
-     0.8
-    ]
-   ],
-   "enter": {
-    "type": "punch",
-    "len": 0.6,
-    "amount": 0.5
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 1.3,
-     "x": 0.2,
-     "y": 0.62
-    },
-    {
-     "b": 1.2,
-     "zoom": 1.06,
-     "x": 0.2,
-     "y": 0.7
-    },
-    {
-     "b": 4,
-     "zoom": 1.06,
-     "x": 0.2,
-     "y": 0.5
-    }
-   ],
-   "kick": 0.015
-  },
-  {
-   "scene": "throne",
-   "at": 12,
-   "len": 2,
-   "in": 0.1,
-   "speed": 1,
-   "enter": {
-    "type": "punch",
-    "len": 0.5,
-    "amount": 0.6,
-    "flash": 0.5
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 1.3,
-     "x": 0.45,
-     "y": 0
-    },
-    {
-     "b": 2,
-     "zoom": 1.2,
-     "x": 0.45,
-     "y": 0
-    }
-   ]
-  },
-  {
-   "scene": "cobra",
-   "at": 14,
-   "len": 2,
-   "in": 0.4,
-   "speed": 0.4,
-   "enter": {
-    "type": "cut"
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 3.2,
-     "x": 0.5,
-     "y": 0.365
-    },
-    {
-     "b": 2,
-     "zoom": 24,
-     "x": 0.502,
-     "y": 0.333,
-     "ease": "in"
-    }
-   ]
-  },
-  {
-   "scene": "pastel",
-   "at": 16,
-   "len": 2.5,
-   "in": 0,
-   "speed": 1,
-   "enter": {
-    "type": "cut",
-    "flash": 1,
-    "color": "#ff9fd0"
-   },
-   "grade": 1.35,
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 2.7,
-     "x": 0.5,
-     "y": 0.17
-    },
-    {
-     "b": 2.5,
-     "zoom": 2.2,
-     "x": 0.5,
-     "y": 0.17,
-     "ease": "out"
-    }
-   ]
-  },
-  {
-   "scene": "end",
-   "at": 18.5,
-   "len": 1.5,
-   "in": 1.35,
-   "speed": 0.5,
-   "enter": {
-    "type": "whip",
-    "len": 0.4,
-    "from": "bottom"
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 1.12,
-     "y": 0.45
-    },
-    {
-     "b": 1.5,
-     "zoom": 1.18,
-     "y": 0.45
-    }
-   ]
-  },
-  {
-   "scene": "list",
-   "at": 20,
-   "len": 4,
-   "in": 0.2,
-   "speed": 1,
-   "enter": {
-    "type": "iris",
-    "len": 0.8
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 1.06,
-     "y": 0.6
-    },
-    {
-     "b": 4,
-     "zoom": 1.02,
-     "y": 0.6
-    }
-   ]
-  }
- ],
- "text": [
-  {
-   "at": 0,
-   "len": 2,
-   "lines": [
-    "the snake"
-   ],
-   "size": 190,
-   "y": 1100,
-   "hard": true
-  },
-  {
-   "at": 2,
-   "len": 2,
-   "lines": [
-    "was a *clue*"
-   ],
-   "size": 170,
-   "y": 1110,
-   "accent": "#e6b84f",
-   "step": 0.1
-  },
-  {
-   "at": 4.4,
-   "len": 3.4,
-   "lines": [
-    "planted",
-    "*August* *2017*"
-   ],
-   "size": 140,
-   "y": 1130,
-   "step": 0.2,
-   "accent": "#e6b84f",
-   "scrim": "down",
-   "ink": "12,24,34"
-  },
-  {
-   "at": 8.3,
-   "len": 3.7,
-   "fade": 0.05,
-   "lines": [
-    "so follow",
-    "the *line*"
-   ],
-   "size": 160,
-   "y": 1130,
-   "step": 0.1,
-   "accent": "#e6b84f",
-   "scrim": "down",
-   "ink": "10,10,14"
-  },
-  {
-   "at": 12.1,
-   "len": 1.9,
-   "fade": 0.05,
-   "lines": [
-    "solved",
-    "*6* *days* later"
-   ],
-   "size": 144,
-   "y": 1175,
-   "step": 0.1,
-   "accent": "#e6b84f",
-   "scrim": "down",
-   "ink": "12,24,34"
-  },
-  {
-   "at": 14,
-   "len": 1.8,
-   "lines": [
-    "she wasn't",
-    "*done*"
-   ],
-   "size": 170,
-   "y": 1060,
-   "step": 0.1,
-   "accent": "#e6b84f"
-  },
-  {
-   "at": 16.1,
-   "len": 2.4,
-   "fade": 0.05,
-   "lines": [
-    "it became",
-    "*butterflies*"
-   ],
-   "size": 158,
-   "y": 1080,
-   "step": 0.3,
-   "accent": "#ffb3dd",
-   "scrim": "down",
-   "ink": "52,18,44"
-  },
-  {
-   "at": 20.3,
-   "len": 1.9,
-   "lines": [
-    "what else did",
-    "she *plant?*"
-   ],
-   "size": 134,
-   "y": 262,
-   "step": 0.08,
-   "accent": "#e6b84f",
-   "scrim": "up"
-  },
-  {
-   "at": 22.2,
-   "len": 1.8,
-   "lines": [
-    "longlivets.com"
-   ],
-   "size": 116,
-   "y": 330,
-   "face": "plain",
-   "hard": true,
-   "scrim": "up"
-  }
- ],
- "butterflies": {
-  "at": 16,
-  "x": 0.5,
-  "y": 0.42,
-  "count": 44,
-  "seconds": 3.2
- },
- "poster": {
-  "beat": 17.5,
-  "top": 55
- }
 }

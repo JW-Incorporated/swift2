@@ -5,9 +5,11 @@
 import { isRefusedImageUrl } from '../../../packages/shared/src/refused-outlets.ts';
 
 /** The site's own words for a story that is not settled (confidence chips, live cards, theory marks). */
-const UNSETTLED = /\b(?:unconfirmed|rumou?r|fan theory|debunked|never confirmed|reported by|speculat\w+)\b/i;
+const UNSETTLED =
+  /\b(?:unconfirmed|rumou?r|fan theory|debunked|never confirmed|reported by|speculat\w+)\b/i;
 /** Guardrail 4's blocklist, as words that would put it on screen. */
-const OFF_LIMITS = /\b(?:pregnan\w*|miscarr\w*|eating disorder|sexual\w*|assault\w*|lawsuit|arrest\w*|stalk\w*|funeral|died|killed|terror\w*|overdose|rehab)\b/i;
+const OFF_LIMITS =
+  /\b(?:pregnan\w*|miscarr\w*|eating disorder|sexual\w*|assault\w*|lawsuit|arrest\w*|stalk\w*|funeral|died|killed|terror\w*|overdose|rehab)\b/i;
 /** The site's era heroes quote a lyric; filming hides it, and this proves it. */
 const MAX_REEL_WORDS = 8;
 
@@ -15,13 +17,18 @@ const MAX_REEL_WORDS = 8;
 export function originalImageUrl(src) {
   try {
     const url = new URL(src, 'https://www.longlivets.com');
-    return url.pathname === '/_next/image' ? new URL(url.searchParams.get('url'), url).href : url.href;
+    return url.pathname === '/_next/image'
+      ? new URL(url.searchParams.get('url'), url).href
+      : url.href;
   } catch {
     return src;
   }
 }
 
-const around = (text, match) => text.slice(Math.max(0, match.index - 50), match.index + match[0].length + 50).replace(/\s+/g, ' ');
+const around = (text, match) =>
+  text
+    .slice(Math.max(0, match.index - 50), match.index + match[0].length + 50)
+    .replace(/\s+/g, ' ');
 
 /** Findings for the used seconds of every film: `used` is timeline.mjs usedFilm(). */
 export function auditFilms(used, films) {
@@ -29,11 +36,19 @@ export function auditFilms(used, films) {
   for (const [scene, spans] of Object.entries(used)) {
     for (const look of films[scene].audit) {
       if (!spans.some(([from, to]) => look.at >= from - 0.21 && look.at <= to + 0.21)) continue;
-      for (const [why, pattern] of [['an unsettled story', UNSETTLED], ['an off-limits topic', OFF_LIMITS]]) {
+      for (const [why, pattern] of [
+        ['an unsettled story', UNSETTLED],
+        ['an off-limits topic', OFF_LIMITS],
+      ]) {
         const match = pattern.exec(look.text);
-        if (match) found.add(`scene "${scene}" shows ${why} at ${look.at.toFixed(1)} s: "${around(look.text, match)}"`);
+        if (match)
+          found.add(
+            `scene "${scene}" shows ${why} at ${look.at.toFixed(1)} s: "${around(look.text, match)}"`,
+          );
       }
-      for (const src of look.images) if (isRefusedImageUrl(originalImageUrl(src))) found.add(`scene "${scene}" shows a refused outlet's photo: ${originalImageUrl(src)}`);
+      for (const src of look.images)
+        if (isRefusedImageUrl(originalImageUrl(src)))
+          found.add(`scene "${scene}" shows a refused outlet's photo: ${originalImageUrl(src)}`);
     }
   }
   return [...found];
@@ -47,12 +62,18 @@ export function auditText(reel, { perBeat, safe }) {
     const words = line.split(/\s+/).length;
     const size = item.size ?? 150;
     const bottom = (item.y ?? 420) + item.lines.length * size;
-    if (words > MAX_REEL_WORDS) found.push(`"${line}" is ${words} words; ${MAX_REEL_WORDS} at most`);
+    if (words > MAX_REEL_WORDS)
+      found.push(`"${line}" is ${words} words; ${MAX_REEL_WORDS} at most`);
     if (size < 64) found.push(`"${line}" is ${size}px; 64 at least`);
-    if ((item.y ?? 420) < safe.top || bottom > safe.bottom) found.push(`"${line}" sits at ${item.y ?? 420}-${bottom}px, outside the safe ${safe.top}-${safe.bottom}px`);
+    if ((item.y ?? 420) < safe.top || bottom > safe.bottom)
+      found.push(
+        `"${line}" sits at ${item.y ?? 420}-${bottom}px, outside the safe ${safe.top}-${safe.bottom}px`,
+      );
     const seconds = (item.len - (item.step ?? 0) * (words - 1)) * perBeat;
-    if (seconds < 0.25 + words * 0.11) found.push(`"${line}" is whole for only ${seconds.toFixed(2)} s`);
-    if (UNSETTLED.test(line) || OFF_LIMITS.test(line)) found.push(`"${line}" uses a word social may not`);
+    if (seconds < 0.25 + words * 0.11)
+      found.push(`"${line}" is whole for only ${seconds.toFixed(2)} s`);
+    if (UNSETTLED.test(line) || OFF_LIMITS.test(line))
+      found.push(`"${line}" uses a word social may not`);
   }
   return found;
 }

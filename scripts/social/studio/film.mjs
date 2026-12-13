@@ -1,3 +1,4 @@
+/* global document, window */
 // Films one scripted scene to numbered frames plus a scene.json: frame rate,
 // size, named moments ("marks") the editor can land on a beat, and what was on
 // screen, so the content audit can check exactly the part a reel uses.
@@ -21,7 +22,8 @@ export const EASE = {
 function createDirector(stage, recorder) {
   const { page } = stage;
   const finger = { x: STAGE.width * 0.7, y: STAGE.height * 0.8, opacity: 0, press: 0 };
-  const showFinger = () => page.evaluate((f) => window.studio.finger(f.x, f.y, f.opacity, f.press), finger);
+  const showFinger = () =>
+    page.evaluate((f) => window.studio.finger(f.x, f.y, f.opacity, f.press), finger);
   const over = async (seconds, each) => {
     const frames = Math.max(1, Math.round(seconds * STAGE.fps));
     for (let i = 1; i <= frames; i++) {
@@ -30,7 +32,9 @@ function createDirector(stage, recorder) {
     }
   };
   const centre = async (target) => {
-    const box = Array.isArray(target) ? { x: target[0], y: target[1], width: 0, height: 0 } : await target.boundingBox();
+    const box = Array.isArray(target)
+      ? { x: target[0], y: target[1], width: 0, height: 0 }
+      : await target.boundingBox();
     if (!box) throw new Error(`nothing on screen to point at: ${target}`);
     return [box.x + box.width / 2, box.y + box.height / 2];
   };
@@ -40,7 +44,12 @@ function createDirector(stage, recorder) {
     /** Notes where something is (fractions of the frame), so a camera move can frame exactly that. */
     spot: async (name, locator) => {
       const box = await locator.boundingBox();
-      recorder.spots[name] = { x: box.x / STAGE.width, y: box.y / STAGE.height, w: box.width / STAGE.width, h: box.height / STAGE.height };
+      recorder.spots[name] = {
+        x: box.x / STAGE.width,
+        y: box.y / STAGE.height,
+        w: box.width / STAGE.width,
+        h: box.height / STAGE.height,
+      };
     },
     hold: (seconds) => over(seconds, () => {}),
     over,
@@ -48,7 +57,8 @@ function createDirector(stage, recorder) {
       let from;
       return over(seconds, async (u) => {
         const read = (el) => (el ?? document.scrollingElement).scrollTop;
-        const write = ([top, el]) => (el ?? document.scrollingElement).scrollTo({ top, behavior: 'instant' });
+        const write = ([top, el]) =>
+          (el ?? document.scrollingElement).scrollTo({ top, behavior: 'instant' });
         const handle = scroller ? await scroller.elementHandle() : null;
         from ??= await page.evaluate(read, handle);
         await page.evaluate(write, [from + distance * EASE[ease](u), handle]);
@@ -59,7 +69,11 @@ function createDirector(stage, recorder) {
       const start = { ...finger };
       await over(seconds, async (u) => {
         const k = EASE[ease](u);
-        Object.assign(finger, { x: start.x + (x - start.x) * k, y: start.y + (y - start.y) * k, opacity: Math.max(start.opacity, Math.min(1, u * 3)) });
+        Object.assign(finger, {
+          x: start.x + (x - start.x) * k,
+          y: start.y + (y - start.y) * k,
+          opacity: Math.max(start.opacity, Math.min(1, u * 3)),
+        });
         await page.mouse.move(finger.x, finger.y);
         await showFinger();
       });
@@ -100,14 +114,22 @@ export async function filmScene(browser, scene, { dir, baseUrl, cacheDir, refilm
   if (!refilm && existsSync(metaFile)) return JSON.parse(await readFile(metaFile, 'utf8'));
   await mkdir(dir, { recursive: true });
   const scale = scene.scale ?? STAGE.scale;
-  const stage = await openStage(browser, { baseUrl, cacheDir, scale, sitePath: scene.path, css: scene.css });
+  const stage = await openStage(browser, {
+    baseUrl,
+    cacheDir,
+    scale,
+    sitePath: scene.path,
+    css: scene.css,
+  });
   const marks = {};
   const audit = [];
   let count = 0;
   let clock = 0;
   const recorder = {
     spots: {},
-    mark: (name) => { marks[name] = count / STAGE.fps; },
+    mark: (name) => {
+      marks[name] = count / STAGE.fps;
+    },
     async frame() {
       count += 1;
       const next = Math.round((count * 1000) / STAGE.fps);
@@ -115,7 +137,11 @@ export async function filmScene(browser, scene, { dir, baseUrl, cacheDir, refilm
       clock = next;
       if (broken.length) throw new Error(`an image on screen failed to load: ${broken[0]}`);
       await stage.shoot(path.join(dir, frameName(count - 1)));
-      if (count % AUDIT_EVERY === 1) audit.push({ at: (count - 1) / STAGE.fps, ...(await stage.page.evaluate(() => window.studio.onScreen())) });
+      if (count % AUDIT_EVERY === 1)
+        audit.push({
+          at: (count - 1) / STAGE.fps,
+          ...(await stage.page.evaluate(() => window.studio.onScreen())),
+        });
     },
   };
   try {
@@ -126,7 +152,15 @@ export async function filmScene(browser, scene, { dir, baseUrl, cacheDir, refilm
   } finally {
     await stage.close();
   }
-  const meta = { fps: STAGE.fps, frames: count, width: STAGE.width * scale, height: STAGE.height * scale, marks, spots: recorder.spots, audit };
+  const meta = {
+    fps: STAGE.fps,
+    frames: count,
+    width: STAGE.width * scale,
+    height: STAGE.height * scale,
+    marks,
+    spots: recorder.spots,
+    audit,
+  };
   await writeFile(metaFile, JSON.stringify(meta));
   return meta;
 }

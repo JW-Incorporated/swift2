@@ -1,595 +1,532 @@
 {
- "id": "never-seen",
- "title": "You have never seen a Taylor site like this",
- "track": "night-bus",
- "scenes": {
-  "red-world": {
-   "scene": "era-tile",
-   "era": "red",
-   "label": false
+  "id": "never-seen",
+  "title": "You have never seen a Taylor site like this",
+  "track": "night-bus",
+  "scenes": {
+    "red-world": {
+      "scene": "era-tile",
+      "era": "red",
+      "label": false
+    },
+    "fearless-world": {
+      "scene": "era-tile",
+      "era": "fearless",
+      "label": false
+    },
+    "speak-now-world": {
+      "scene": "era-tile",
+      "era": "speak-now",
+      "label": false
+    },
+    "1989-world": {
+      "scene": "era-tile",
+      "era": "1989",
+      "label": false
+    },
+    "lover-world": {
+      "scene": "era-tile",
+      "era": "lover",
+      "label": false
+    },
+    "tloas-world": {
+      "scene": "era-tile",
+      "era": "tloas",
+      "label": false
+    },
+    "runway": {
+      "scene": "rail-drag",
+      "lens": "fashion",
+      "from": 0.06,
+      "to": 0.9,
+      "seconds": 3.4,
+      "ease": "sine"
+    },
+    "back": {
+      "scene": "rail-drag",
+      "lens": "fashion",
+      "from": 0.9,
+      "to": 0.06,
+      "seconds": 2.4,
+      "ease": "sine"
+    },
+    "switch": {
+      "scene": "era-switch",
+      "from": "reputation",
+      "to": "Lover"
+    },
+    "sky": {
+      "scene": "constellation",
+      "taps": ["The Lover house", "The folklore cabin"],
+      "gap": 0.6
+    },
+    "door": {
+      "scene": "decode",
+      "clue": "clue-orange-door-showgirl",
+      "scale": 3.5
+    },
+    "search": {
+      "scene": "search",
+      "era": "midnights",
+      "query": "cardigan",
+      "seconds": 1.4
+    },
+    "story": {
+      "scene": "story-open",
+      "era": "midnights",
+      "item": "vault-midnights-custom-schiaparelli-with-a-midnights-clock-hidden-in-the-cho"
+    },
+    "tiles": {
+      "scene": "era-wall",
+      "era": "midnights"
+    }
   },
-  "fearless-world": {
-   "scene": "era-tile",
-   "era": "fearless",
-   "label": false
-  },
-  "speak-now-world": {
-   "scene": "era-tile",
-   "era": "speak-now",
-   "label": false
-  },
-  "1989-world": {
-   "scene": "era-tile",
-   "era": "1989",
-   "label": false
-  },
-  "lover-world": {
-   "scene": "era-tile",
-   "era": "lover",
-   "label": false
-  },
-  "tloas-world": {
-   "scene": "era-tile",
-   "era": "tloas",
-   "label": false
-  },
-  "runway": {
-   "scene": "rail-drag",
-   "lens": "fashion",
-   "from": 0.06,
-   "to": 0.9,
-   "seconds": 3.4,
-   "ease": "sine"
-  },
-  "back": {
-   "scene": "rail-drag",
-   "lens": "fashion",
-   "from": 0.9,
-   "to": 0.06,
-   "seconds": 2.4,
-   "ease": "sine"
-  },
-  "switch": {
-   "scene": "era-switch",
-   "from": "reputation",
-   "to": "Lover"
-  },
-  "sky": {
-   "scene": "constellation",
-   "taps": [
-    "The Lover house",
-    "The folklore cabin"
-   ],
-   "gap": 0.6
-  },
-  "door": {
-   "scene": "decode",
-   "clue": "clue-orange-door-showgirl",
-   "scale": 3.5
-  },
-  "search": {
-   "scene": "search",
-   "era": "midnights",
-   "query": "cardigan",
-   "seconds": 1.4
-  },
-  "story": {
-   "scene": "story-open",
-   "era": "midnights",
-   "item": "vault-midnights-custom-schiaparelli-with-a-midnights-clock-hidden-in-the-cho"
-  },
-  "tiles": {
-   "scene": "era-wall",
-   "era": "midnights"
+  "shots": [
+    {
+      "strips": [
+        "red-world",
+        "fearless-world",
+        "speak-now-world",
+        "1989-world",
+        "lover-world",
+        "tloas-world"
+      ],
+      "crop": "tile",
+      "focus": [0.3, 0.5, 0.6, 0.5, 0.4, 0.62],
+      "at": 0,
+      "len": 2,
+      "speed": 0,
+      "grade": 1.6,
+      "reveal": 0.25,
+      "lead": 0.6,
+      "kick": 0.04,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 1.7,
+          "x": 0.3
+        },
+        {
+          "b": 2,
+          "zoom": 1,
+          "x": 0.5,
+          "ease": "sine"
+        }
+      ]
+    },
+    {
+      "scene": "runway",
+      "at": 2,
+      "len": 2,
+      "in": 1.3,
+      "speed": [
+        [0, 2],
+        [2, 1.4]
+      ],
+      "enter": {
+        "type": "drop",
+        "len": 0.6
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 0.8,
+          "x": 0.5,
+          "y": 1.55
+        },
+        {
+          "b": 2,
+          "zoom": 0.8,
+          "x": 0.5,
+          "y": 1.62
+        }
+      ],
+      "kick": 0.015
+    },
+    {
+      "scene": "switch",
+      "at": 4,
+      "len": 5,
+      "sync": {
+        "mark": "enter",
+        "beat": 7
+      },
+      "enter": {
+        "type": "whip",
+        "len": 0.5,
+        "from": "right"
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 0.8,
+          "x": 0.5,
+          "y": 1.55
+        },
+        {
+          "b": 2.9,
+          "zoom": 0.8,
+          "x": 0.5,
+          "y": 1.55
+        },
+        {
+          "b": 3.5,
+          "zoom": 1.06,
+          "y": 0.2,
+          "ease": "out"
+        },
+        {
+          "b": 5,
+          "zoom": 1.12,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "scene": "sky",
+      "at": 9,
+      "len": 4.5,
+      "sync": {
+        "mark": "tap1",
+        "beat": 11
+      },
+      "enter": {
+        "type": "iris",
+        "len": 0.8,
+        "y": 0.4
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 2.4,
+          "x": 0.75,
+          "y": 0.4
+        },
+        {
+          "b": 2,
+          "zoom": 1.75,
+          "x": 0.68,
+          "y": 0.36,
+          "ease": "out"
+        },
+        {
+          "b": 2.5,
+          "zoom": 1.75,
+          "x": 0.68,
+          "y": 0.36
+        },
+        {
+          "b": 3.1,
+          "zoom": 1.07,
+          "x": 0.5,
+          "y": 0.6,
+          "ease": "inOut"
+        },
+        {
+          "b": 4.5,
+          "zoom": 1.09,
+          "x": 0.5,
+          "y": 0.62
+        }
+      ]
+    },
+    {
+      "scene": "door",
+      "at": 13.5,
+      "len": 4.5,
+      "sync": {
+        "mark": "reveal",
+        "beat": 16
+      },
+      "enter": {
+        "type": "whip",
+        "len": 0.5,
+        "from": "bottom"
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 1
+        },
+        {
+          "b": 2,
+          "zoom": 1.03
+        },
+        {
+          "b": 2.4,
+          "zoom": 1.08,
+          "ease": "out"
+        },
+        {
+          "b": 4,
+          "zoom": 1.1
+        }
+      ]
+    },
+    {
+      "scene": "search",
+      "at": 18,
+      "len": 4,
+      "sync": {
+        "mark": "results",
+        "beat": 20
+      },
+      "enter": {
+        "type": "whip",
+        "len": 0.4,
+        "from": "right"
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 0.8,
+          "x": 0.5,
+          "y": 1.55
+        },
+        {
+          "b": 2,
+          "zoom": 0.78,
+          "x": 0.5,
+          "y": 1.4
+        },
+        {
+          "b": 2.3,
+          "zoom": 0.8,
+          "x": 0.5,
+          "y": 1.55,
+          "ease": "out"
+        },
+        {
+          "b": 4,
+          "zoom": 0.8,
+          "x": 0.5,
+          "y": 1.62
+        }
+      ],
+      "kick": 0.015
+    },
+    {
+      "scene": "story",
+      "at": 22,
+      "len": 4,
+      "sync": {
+        "mark": "open",
+        "beat": 23
+      },
+      "enter": {
+        "type": "punch",
+        "len": 0.5,
+        "amount": 0.4
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 1.1
+        },
+        {
+          "b": 1,
+          "zoom": 1.2,
+          "y": 0.4
+        },
+        {
+          "b": 1.6,
+          "zoom": 1,
+          "ease": "out"
+        },
+        {
+          "b": 4,
+          "zoom": 1.06,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "scene": "tiles",
+      "at": 26,
+      "len": 2,
+      "in": 0.2,
+      "speed": [
+        [0, 2],
+        [2, 1]
+      ],
+      "enter": {
+        "type": "whip",
+        "len": 0.4,
+        "from": "bottom"
+      },
+      "grade": 1.35,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 1.2
+        },
+        {
+          "b": 2,
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "scene": "back",
+      "at": 28,
+      "len": 4,
+      "in": 0.35,
+      "speed": [
+        [0, 1.8],
+        [2.6, 1.2],
+        [4, 1]
+      ],
+      "enter": {
+        "type": "punch",
+        "len": 0.6,
+        "amount": 0.4,
+        "flash": 0.5,
+        "color": "#ff9a3d"
+      },
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 0.8,
+          "x": 0.5,
+          "y": 1.62
+        },
+        {
+          "b": 4,
+          "zoom": 0.8,
+          "x": 0.5,
+          "y": 1.55
+        }
+      ]
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "len": 2,
+      "lines": ["you've never", "seen a"],
+      "size": 146,
+      "y": 820,
+      "hard": true,
+      "face": "plain",
+      "accent": "#ff9a3d"
+    },
+    {
+      "at": 2,
+      "len": 2,
+      "lines": ["Taylor site", "like *this*"],
+      "size": 150,
+      "y": 262,
+      "step": 0.1,
+      "face": "plain",
+      "accent": "#ff9a3d"
+    },
+    {
+      "at": 4.2,
+      "len": 2.7,
+      "lines": ["pick an *era*"],
+      "size": 138,
+      "y": 330,
+      "step": 0.2,
+      "face": "plain",
+      "accent": "#ff9a3d"
+    },
+    {
+      "at": 7.1,
+      "len": 1.9,
+      "lines": ["everything", "*changes*"],
+      "size": 165,
+      "y": 1060,
+      "scrim": "down",
+      "ink": "30,10,38",
+      "face": "plain",
+      "accent": "#ff9fd0"
+    },
+    {
+      "at": 9.2,
+      "len": 2.4,
+      "fade": 0.3,
+      "lines": ["trace", "every *clue*"],
+      "size": 160,
+      "y": 262,
+      "step": 0.1,
+      "scrim": "up",
+      "face": "plain",
+      "accent": "#e6b84f"
+    },
+    {
+      "at": 13.7,
+      "len": 2.3,
+      "fade": 0.05,
+      "lines": ["she *plants*"],
+      "size": 150,
+      "y": 270,
+      "scrim": "up",
+      "face": "plain",
+      "accent": "#ff9a3d"
+    },
+    {
+      "at": 16,
+      "len": 2,
+      "lines": ["you *decode*"],
+      "size": 150,
+      "y": 270,
+      "scrim": "up",
+      "face": "plain",
+      "accent": "#ff9a3d"
+    },
+    {
+      "at": 18.2,
+      "len": 1.8,
+      "lines": ["look up", "anything"],
+      "size": 145,
+      "y": 262,
+      "step": 0.1,
+      "face": "plain",
+      "accent": "#a79bff"
+    },
+    {
+      "at": 20,
+      "len": 2,
+      "lines": ["it has", "*receipts*"],
+      "size": 150,
+      "y": 262,
+      "face": "plain",
+      "accent": "#a79bff"
+    },
+    {
+      "at": 23.8,
+      "len": 2.2,
+      "fade": 0.05,
+      "lines": ["tap any", "*story*"],
+      "size": 145,
+      "y": 1120,
+      "step": 0.1,
+      "scrim": "down",
+      "ink": "10,12,44",
+      "face": "plain",
+      "accent": "#a79bff"
+    },
+    {
+      "at": 28.1,
+      "len": 1.9,
+      "lines": ["go get", "*lost*"],
+      "size": 155,
+      "y": 262,
+      "face": "plain",
+      "accent": "#ff9a3d"
+    },
+    {
+      "at": 30,
+      "len": 2,
+      "lines": ["longlivets.com"],
+      "size": 116,
+      "y": 350,
+      "hard": true,
+      "face": "plain",
+      "accent": "#ff9a3d"
+    }
+  ],
+  "poster": {
+    "beat": 1.85,
+    "top": 285
   }
- },
- "shots": [
-  {
-   "strips": [
-    "red-world",
-    "fearless-world",
-    "speak-now-world",
-    "1989-world",
-    "lover-world",
-    "tloas-world"
-   ],
-   "crop": "tile",
-   "focus": [
-    0.3,
-    0.5,
-    0.6,
-    0.5,
-    0.4,
-    0.62
-   ],
-   "at": 0,
-   "len": 2,
-   "speed": 0,
-   "grade": 1.6,
-   "reveal": 0.25,
-   "lead": 0.6,
-   "kick": 0.04,
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 1.7,
-     "x": 0.3
-    },
-    {
-     "b": 2,
-     "zoom": 1,
-     "x": 0.5,
-     "ease": "sine"
-    }
-   ]
-  },
-  {
-   "scene": "runway",
-   "at": 2,
-   "len": 2,
-   "in": 1.3,
-   "speed": [
-    [
-     0,
-     2
-    ],
-    [
-     2,
-     1.4
-    ]
-   ],
-   "enter": {
-    "type": "drop",
-    "len": 0.6
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 0.8,
-     "x": 0.5,
-     "y": 1.55
-    },
-    {
-     "b": 2,
-     "zoom": 0.8,
-     "x": 0.5,
-     "y": 1.62
-    }
-   ],
-   "kick": 0.015
-  },
-  {
-   "scene": "switch",
-   "at": 4,
-   "len": 5,
-   "sync": {
-    "mark": "enter",
-    "beat": 7
-   },
-   "enter": {
-    "type": "whip",
-    "len": 0.5,
-    "from": "right"
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 0.8,
-     "x": 0.5,
-     "y": 1.55
-    },
-    {
-     "b": 2.9,
-     "zoom": 0.8,
-     "x": 0.5,
-     "y": 1.55
-    },
-    {
-     "b": 3.5,
-     "zoom": 1.06,
-     "y": 0.2,
-     "ease": "out"
-    },
-    {
-     "b": 5,
-     "zoom": 1.12,
-     "y": 0.2
-    }
-   ]
-  },
-  {
-   "scene": "sky",
-   "at": 9,
-   "len": 4.5,
-   "sync": {
-    "mark": "tap1",
-    "beat": 11
-   },
-   "enter": {
-    "type": "iris",
-    "len": 0.8,
-    "y": 0.4
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 2.4,
-     "x": 0.75,
-     "y": 0.4
-    },
-    {
-     "b": 2,
-     "zoom": 1.75,
-     "x": 0.68,
-     "y": 0.36,
-     "ease": "out"
-    },
-    {
-     "b": 2.5,
-     "zoom": 1.75,
-     "x": 0.68,
-     "y": 0.36
-    },
-    {
-     "b": 3.1,
-     "zoom": 1.07,
-     "x": 0.5,
-     "y": 0.6,
-     "ease": "inOut"
-    },
-    {
-     "b": 4.5,
-     "zoom": 1.09,
-     "x": 0.5,
-     "y": 0.62
-    }
-   ]
-  },
-  {
-   "scene": "door",
-   "at": 13.5,
-   "len": 4.5,
-   "sync": {
-    "mark": "reveal",
-    "beat": 16
-   },
-   "enter": {
-    "type": "whip",
-    "len": 0.5,
-    "from": "bottom"
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 1
-    },
-    {
-     "b": 2,
-     "zoom": 1.03
-    },
-    {
-     "b": 2.4,
-     "zoom": 1.08,
-     "ease": "out"
-    },
-    {
-     "b": 4,
-     "zoom": 1.1
-    }
-   ]
-  },
-  {
-   "scene": "search",
-   "at": 18,
-   "len": 4,
-   "sync": {
-    "mark": "results",
-    "beat": 20
-   },
-   "enter": {
-    "type": "whip",
-    "len": 0.4,
-    "from": "right"
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 0.8,
-     "x": 0.5,
-     "y": 1.55
-    },
-    {
-     "b": 2,
-     "zoom": 0.78,
-     "x": 0.5,
-     "y": 1.4
-    },
-    {
-     "b": 2.3,
-     "zoom": 0.8,
-     "x": 0.5,
-     "y": 1.55,
-     "ease": "out"
-    },
-    {
-     "b": 4,
-     "zoom": 0.8,
-     "x": 0.5,
-     "y": 1.62
-    }
-   ],
-   "kick": 0.015
-  },
-  {
-   "scene": "story",
-   "at": 22,
-   "len": 4,
-   "sync": {
-    "mark": "open",
-    "beat": 23
-   },
-   "enter": {
-    "type": "punch",
-    "len": 0.5,
-    "amount": 0.4
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 1.1
-    },
-    {
-     "b": 1,
-     "zoom": 1.2,
-     "y": 0.4
-    },
-    {
-     "b": 1.6,
-     "zoom": 1,
-     "ease": "out"
-    },
-    {
-     "b": 4,
-     "zoom": 1.06,
-     "y": 0.2
-    }
-   ]
-  },
-  {
-   "scene": "tiles",
-   "at": 26,
-   "len": 2,
-   "in": 0.2,
-   "speed": [
-    [
-     0,
-     2
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "enter": {
-    "type": "whip",
-    "len": 0.4,
-    "from": "bottom"
-   },
-   "grade": 1.35,
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 1.2
-    },
-    {
-     "b": 2,
-     "zoom": 1
-    }
-   ]
-  },
-  {
-   "scene": "back",
-   "at": 28,
-   "len": 4,
-   "in": 0.35,
-   "speed": [
-    [
-     0,
-     1.8
-    ],
-    [
-     2.6,
-     1.2
-    ],
-    [
-     4,
-     1
-    ]
-   ],
-   "enter": {
-    "type": "punch",
-    "len": 0.6,
-    "amount": 0.4,
-    "flash": 0.5,
-    "color": "#ff9a3d"
-   },
-   "cam": [
-    {
-     "b": 0,
-     "zoom": 0.8,
-     "x": 0.5,
-     "y": 1.62
-    },
-    {
-     "b": 4,
-     "zoom": 0.8,
-     "x": 0.5,
-     "y": 1.55
-    }
-   ]
-  }
- ],
- "text": [
-  {
-   "at": 0,
-   "len": 2,
-   "lines": [
-    "you've never",
-    "seen a"
-   ],
-   "size": 146,
-   "y": 820,
-   "hard": true,
-   "face": "plain",
-   "accent": "#ff9a3d"
-  },
-  {
-   "at": 2,
-   "len": 2,
-   "lines": [
-    "Taylor site",
-    "like *this*"
-   ],
-   "size": 150,
-   "y": 262,
-   "step": 0.1,
-   "face": "plain",
-   "accent": "#ff9a3d"
-  },
-  {
-   "at": 4.2,
-   "len": 2.7,
-   "lines": [
-    "pick an *era*"
-   ],
-   "size": 138,
-   "y": 330,
-   "step": 0.2,
-   "face": "plain",
-   "accent": "#ff9a3d"
-  },
-  {
-   "at": 7.1,
-   "len": 1.9,
-   "lines": [
-    "everything",
-    "*changes*"
-   ],
-   "size": 165,
-   "y": 1060,
-   "scrim": "down",
-   "ink": "30,10,38",
-   "face": "plain",
-   "accent": "#ff9fd0"
-  },
-  {
-   "at": 9.2,
-   "len": 2.4,
-   "fade": 0.3,
-   "lines": [
-    "trace",
-    "every *clue*"
-   ],
-   "size": 160,
-   "y": 262,
-   "step": 0.1,
-   "scrim": "up",
-   "face": "plain",
-   "accent": "#e6b84f"
-  },
-  {
-   "at": 13.7,
-   "len": 2.3,
-   "fade": 0.05,
-   "lines": [
-    "she *plants*"
-   ],
-   "size": 150,
-   "y": 270,
-   "scrim": "up",
-   "face": "plain",
-   "accent": "#ff9a3d"
-  },
-  {
-   "at": 16,
-   "len": 2,
-   "lines": [
-    "you *decode*"
-   ],
-   "size": 150,
-   "y": 270,
-   "scrim": "up",
-   "face": "plain",
-   "accent": "#ff9a3d"
-  },
-  {
-   "at": 18.2,
-   "len": 1.8,
-   "lines": [
-    "look up",
-    "anything"
-   ],
-   "size": 145,
-   "y": 262,
-   "step": 0.1,
-   "face": "plain",
-   "accent": "#a79bff"
-  },
-  {
-   "at": 20,
-   "len": 2,
-   "lines": [
-    "it has",
-    "*receipts*"
-   ],
-   "size": 150,
-   "y": 262,
-   "face": "plain",
-   "accent": "#a79bff"
-  },
-  {
-   "at": 23.8,
-   "len": 2.2,
-   "fade": 0.05,
-   "lines": [
-    "tap any",
-    "*story*"
-   ],
-   "size": 145,
-   "y": 1120,
-   "step": 0.1,
-   "scrim": "down",
-   "ink": "10,12,44",
-   "face": "plain",
-   "accent": "#a79bff"
-  },
-  {
-   "at": 28.1,
-   "len": 1.9,
-   "lines": [
-    "go get",
-    "*lost*"
-   ],
-   "size": 155,
-   "y": 262,
-   "face": "plain",
-   "accent": "#ff9a3d"
-  },
-  {
-   "at": 30,
-   "len": 2,
-   "lines": [
-    "longlivets.com"
-   ],
-   "size": 116,
-   "y": 350,
-   "hard": true,
-   "face": "plain",
-   "accent": "#ff9a3d"
-  }
- ],
- "poster": {
-  "beat": 8.2,
-  "top": 285
- }
 }
