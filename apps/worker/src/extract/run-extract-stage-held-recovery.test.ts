@@ -99,7 +99,7 @@ describe('runExtractStage: a stronger story matched to a held item', () => {
     expectUntouched(before);
   });
 
-  it('gives one event two model judgements, however many reports arrive', async () => {
+  it('stops asking the model after it rejected an event twice, however many reports arrive', async () => {
     mocks.judgeSignificance.mockResolvedValueOnce(TIER(3)).mockResolvedValueOnce(TIER(3)).mockResolvedValue(TIER(2));
     for (let i = 0; i < 8; i++) {
       mocks.story = { id: `s${i}`, canonical_title: 'x', summary: '' };
@@ -112,7 +112,7 @@ describe('runExtractStage: a stronger story matched to a held item', () => {
   });
 
   it.each([
-    ['the model judged the held item itself and one more report', judgedBy(1), 'judged_twice'],
+    ['the model rejected the held item itself and one more report', judgedBy(1), 'rejected_twice'],
     ['nothing says who judged it', null, 'no_stored_verdict'],
   ])('asks no judge when %s', async (_name, verdict, why) => {
     held().significance_verdict = verdict;
@@ -121,7 +121,59 @@ describe('runExtractStage: a stronger story matched to a held item', () => {
     expect(result.heldRecoveryKept).toEqual({ [why]: 1 });
   });
 
-  it('carries the count onto the row that replaces the held one', async () => {
+  describe('an item that passed importance and was held only for its wording', () => {
+    const report = async (id: string, over: object = {}) => {
+      mocks.story = { id, canonical_title: 'x', summary: '', ...over };
+      mocks.gate.mockReset().mockResolvedValueOnce(merge('dress')).mockResolvedValue({ action: 'publish' });
+      return runExtractStage(fakeDb());
+    };
+    const passed = (tier: 1 | 2) => Object.assign(held(), { quality_hold_reason: 'writing_quality:voice', significance_verdict: { tier, reason: 'r', model: 'm', at: 'x' } });
+
+    it('publishes the good report that follows one that failed writing', async () => {
+      passed(2);
+      mocks.judgeWriting.mockResolvedValue({ ...PASS, pass: false, scores: { ...PASS.scores, voice: 2 } });
+      expect((await report('r1')).heldRecoveryKept).toEqual({ 'writing_quality:voice': 1 });
+      mocks.judgeWriting.mockResolvedValue(PASS);
+      await report('r2');
+      expect(visible()).toHaveLength(1);
+    });
+
+    it('publishes tier 1 news on a day when the tier 2 cap is full', async () => {
+      passed(1);
+      mocks.tier2Today.count = 4;
+      mocks.judgeSignificance.mockResolvedValue(TIER(1));
+      await report('r1');
+      expect(visible()).toHaveLength(1);
+    });
+
+    it('publishes on the next cycle when the writer was out after the judge passed', async () => {
+      passed(2);
+      mocks.write.mockResolvedValueOnce({ status: 'deferred', reason: 'limit' });
+      await report('r1');
+      expect([visible().length, mocks.attempts.mock.calls.length]).toEqual([0, 1]);
+      await report('r1', { v2_attempts: 1 });
+      expect(visible()).toHaveLength(1);
+    });
+
+    it('is not itself a rejection: one weak report does not shut the event out', async () => {
+      passed(2);
+      mocks.judgeSignificance.mockResolvedValueOnce(TIER(3));
+      await report('r1');
+      expect(held().significance_verdict).toMatchObject({ recoveries: 1 });
+      await report('r2');
+      expect(visible()).toHaveLength(1);
+    });
+
+    it('counts a writer error as an attempt, so the story is not judged every cycle without end', async () => {
+      passed(2);
+      mocks.write.mockRejectedValue(new Error('Claude writer returned invalid output'));
+      const result = await report('r1', { v2_attempts: 1 });
+      expect(result.errors).toEqual([expect.stringContaining('extract failed for story r1')]);
+      expect(mocks.attempts).toHaveBeenCalledExactlyOnceWith(expect.anything(), result, 'r1', 1, 'recovery_failed');
+    });
+  });
+
+  it('carries the rejections onto the row that replaces the held one', async () => {
     held().significance_verdict = judgedBy(0);
     await runExtractStage(fakeDb());
     expect(visible()[0]!.significance_verdict).toMatchObject({ tier: 2, model: 'm', recoveries: 1 });

@@ -96,8 +96,8 @@ npm run news --workspace @swift2/worker
   (`not_notable:*`) or wording (`writing_quality:*`) does not merge into it at all: `src/extract/held-recovery.ts`
   judges the new story on its own facts and sources. If it publishes, the held row points at it (`merged_into`); if
   not, the held row stays as it was. Refused: redline text in either story, an event over 3 days old, an event another
-  row has retracted, retired, capped or redlined, and a third model judgement of one event (counted in
-  `significance_verdict.recoveries`). Logs: `news-worker: held_recovery action=<kept|matched_other|stand_alone|published> ...`;
+  row has retracted, retired, capped or redlined, and any judgement after the model rejected the event twice (counted in
+  `significance_verdict.recoveries`; a pass is not counted). An error after the judgement counts as a `v2_attempts` try. Logs: `news-worker: held_recovery action=<kept|matched_other|stand_alone|published> ...`;
   counters `heldRecovered`, `heldRecoveryRedirected`, `heldRecoveryKept` (by reason); a kept story's outcome is
   `merged` with detail `held_kept:<reason>`.
   A draft held only for its headline gets one more try

@@ -130,10 +130,13 @@ Format: date, decision, why, alternatives considered, who approved.
 **Decision (Claude, reversible).** When the same-event gate matches a new story to an item held for importance (`not_notable:*`) or wording (`writing_quality:*`), the story does not merge (`apps/worker/src/extract/held-recovery.ts`).
 
 - **Own evidence only.** The story is judged, written and dated from its own facts and sources. Nothing from the held item reaches the judge, the writer or the card, so the bar is the same as for any new story.
-- **It publishes:** the held item points at it (`merged_into`). **It does not:** the held item keeps its text, facts and reason, so no later merge can release it, and no second row is stored, unless only the new story's picture is missing. A full day never shuts the event out: the last judgement is not spent while the tier 2 cap is full, so a later report can still publish.
+- **It publishes:** the held item points at it (`merged_into`). **It does not:** the held item keeps its text, facts and reason, so no later merge can release it. A story stopped by the importance gate, the daily cap or the writing gate stores no second row. A finished draft stopped at the final write (picture, copy-quality or redline check) is stored as its own held row, like any new story.
 - **Refused without asking the judge:** redline text in either story (the stored reason can hide it behind an importance hold); either report dated over 3 days ago; another hidden item about the event that was retracted, retired, capped or stopped by a redline.
 - **Something already covers it** (a visible item, one only waiting for a picture, or a vault moment or video): that match wins, so there is no second post.
-- **At most 2 model judgements per event**, the held item's own included, counted on the stored row (`significance_verdict.recoveries`) before the answer is used and carried to the row that replaces it. Rule holds cost nothing. No later report about that event is judged after the second.
+- **At most 2 model rejections per event** (tier 3), the held item's own included, counted on the stored row (`significance_verdict.recoveries`) and carried to the row that replaces it. After the second, no later report about that event is judged. Rule holds do not count, and neither does a pass, so a story that passes and is then stopped by the writing gate, the cap or an outage leaves the event open.
+- **Wording holds keep main's repeated release attempts, with three limits.** Every later report gets a try until one publishes, but on its own evidence: it must pass the importance gate (two rejections close the event), the event must be at most 3 days old, and the tier 2 daily cap applies, because the story is a new row. A merge on main checked none of the three.
+- **On a full day** a tier 2 story is judged, then not published, and is not retried the next day. Only another report of the event can publish it, within the 3 days. Tier 1 has no cap.
+- **Bounded per story.** One report is judged once, and once more if its headline is corrected. If the judge or writer is unavailable, or an error is thrown after the judgement, it is tried at most 3 times (`v2_attempts`).
 
 It needs `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`.
 
@@ -141,7 +144,7 @@ It needs `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`.
 
 **Why.** Variety's report that Taylor introduced Randy Newman at his lifetime achievement award merged into a held item about her dress that night, and was never shown. From 4 to 12 December, 25 stories merged into hidden items.
 
-**First version rejected in review.** It judged the two stories' combined evidence. That carried redline text and gossip sources from hidden items onto the page, and let a later merge release a story the judge had just refused.
+**First two versions rejected in review.** The first judged the two stories' combined evidence. That carried redline text and gossip sources from hidden items onto the page, and let a later merge release a story the judge had just refused. The second limited all judgements to 2 per event, passes included, so a wording hold could be shut out for good after one failed draft, one writer outage or a full day.
 
 **Measured (read-only replay of 23 of those 25, 2026-12-12, three judge draws and three writing draws each).** Two would publish: the Newman award (writing passed 2 of 3) and the Golden Globe nomination (3 of 3, one on the headline retry), 7 hours before it was in fact released. The Carly Simon tribute is tier 2 on its own evidence every time, but one of its facts is about Carly Simon's health, so the redline screen stops it. One report of Newman's song about Taylor was tier 2 in 1 draw of 3 and failed the writing gate every time.
 

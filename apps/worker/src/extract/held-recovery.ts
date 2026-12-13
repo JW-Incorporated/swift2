@@ -7,7 +7,6 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { screenTopic } from '@swift2/shared/redline';
-import { countTier2PublishedToday, TIER2_CAP_HOLD, TIER2_DAILY_CAP } from './daily-text-cap';
 import { evaluateSameEventGate, type DedupeCandidateRow, type DedupeDecision, type EvaluateOptions } from './dedupe-gate';
 import type { ExtractStageResult } from './extract-stage-result';
 import { recordExtractOutcome } from './extract-outcome';
@@ -20,8 +19,8 @@ import { markDuplicateMerged, type ClusterSource } from './write-knowledge';
 
 /** An event first seen longer ago than this is never published as new by a recovery. */
 export const RECOVERY_MAX_EVENT_AGE_DAYS = 3;
-/** Importance judgements one event may ever get from the model, the held item's own included. */
-export const MAX_JUDGEMENTS_PER_EVENT = 2;
+/** Times the model may reject one event's importance before it is never asked again, the held item's own rejection included. */
+export const MAX_REJECTIONS_PER_EVENT = 2;
 
 /** Only importance and writing holds may be passed over. Caps, retires, redlines, image holds and unknown reasons never are. */
 export function isRecoverableHold(reason: string | null | undefined): boolean {
@@ -48,13 +47,13 @@ function waitsForImage(row: DedupeCandidateRow): boolean {
   return !row.retractedAt && (row.holdReason === 'missing_image' || row.holdReason === 'image_host_not_allowlisted') && !hitsRedline(row);
 }
 
-/** Model judgements already spent on the event, from the stored row; a rule hold spent none. Undefined without a stored verdict. */
-function judgementsSpent(verdict: SignificanceVerdictRecord | null | undefined): number | undefined {
-  return verdict ? (verdict.model === 'rules' ? 0 : 1) + (verdict.recoveries ?? 0) : undefined;
+/** Model rejections of the event so far, from the stored row. A rule hold is none, and neither is an item that passed importance and was held for its wording. Undefined without a stored verdict. */
+function rejections(verdict: SignificanceVerdictRecord | null | undefined): number | undefined {
+  return verdict ? (verdict.model !== 'rules' && verdict.tier === 3 ? 1 : 0) + (verdict.recoveries ?? 0) : undefined;
 }
 
 export interface Recovered {
-  /** Carries the event's spent judgements onto the new row. */
+  /** Carries the event's rejections onto the new row. */
   verdict: SignificanceVerdictRecord;
   held: DedupeCandidateRow;
 }
@@ -92,7 +91,6 @@ export interface HeldRecoveryArgs extends StoryRun {
   candidates: readonly DedupeCandidateRow[];
   candidateId: string;
   item: V2Item;
-  eraId: string;
   gateOptions: EvaluateOptions;
   today: string;
 }
@@ -129,11 +127,9 @@ export async function recoverFromHeldMatch(args: HeldRecoveryArgs): Promise<Held
     return { action: 'redirect', decision };
   }
 
-  const spent = judgementsSpent(held.verdict);
-  if (spent === undefined) return keep('no_stored_verdict');
-  if (spent >= MAX_JUDGEMENTS_PER_EVENT) return keep('judged_twice');
-  // The last judgement is not spent on a day with no room: a pass would be capped and the event shut out for good.
-  if (spent === MAX_JUDGEMENTS_PER_EVENT - 1 && (await countTier2PublishedToday(db, args.eraId)) >= TIER2_DAILY_CAP) return keep(TIER2_CAP_HOLD);
+  const rejected = rejections(held.verdict);
+  if (rejected === undefined) return keep('no_stored_verdict');
+  if (rejected >= MAX_REJECTIONS_PER_EVENT) return keep('rejected_twice');
   const assessed = await assessSignificance(args.significance, item, sources);
   if (assessed.kind === 'deferred') {
     if (assessed.reason === 'budget_exhausted') result.significanceBudgetExhausted = true;
@@ -143,12 +139,12 @@ export async function recoverFromHeldMatch(args: HeldRecoveryArgs): Promise<Held
     await recordV2Attempt(db, result, story.id, story.v2_attempts, 'recovery_deferred');
     return { action: 'retry' };
   }
-  if (assessed.verdict.model !== 'rules') {
-    // Counted on the held row before the answer is used, so no restart or later story can draw again.
+  if (assessed.kind === 'hold' && assessed.verdict.model !== 'rules') {
+    // Only a rejection counts: a story that passes and is then stopped (writing, cap, outage) must leave the event its chance.
     const { error } = await db.from('current_item')
       .update({ significance_verdict: { ...held.verdict!, recoveries: (held.verdict!.recoveries ?? 0) + 1 } }).eq('id', held.id);
     if (error) {
-      console.warn(`news-worker: held_recovery could not count a judgement on ${held.id}: ${error.message}`);
+      console.warn(`news-worker: held_recovery could not count a rejection on ${held.id}: ${error.message}`);
       return keep('not_counted');
     }
   }
@@ -156,7 +152,7 @@ export async function recoverFromHeldMatch(args: HeldRecoveryArgs): Promise<Held
 
   recordSignificance(result, assessed);
   console.log(`news-worker: held_recovery action=stand_alone story=${story.id} held=${held.id} from=${held.holdReason} tier=${assessed.verdict.tier}`);
-  return { action: 'stand_alone', recovered: { verdict: { ...assessed.verdict, recoveries: spent }, held } };
+  return { action: 'stand_alone', recovered: { verdict: { ...assessed.verdict, recoveries: rejected }, held } };
 }
 
 /** The story published: the old held row points at it. It was never visible; its hold reason stays for the record. */

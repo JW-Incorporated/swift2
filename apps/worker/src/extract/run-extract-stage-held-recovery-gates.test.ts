@@ -41,9 +41,9 @@ describe('runExtractStage: a story recovered from a held match still meets every
   });
 
   it.each([
-    ['a rule', 'rules', 2],
-    ['the model', 'm', 1],
-  ])('a full day never shuts an event out: held by %s, it publishes the next day', async (_name, model, judged) => {
+    ['a rule', 'rules'],
+    ['the model', 'm'],
+  ])('reports capped on a full day do not use up the event: held by %s, a report the next day publishes', async (_name, model) => {
     held().significance_verdict = { tier: 3, reason: 'r', model, at: 'x' };
     const before = { ...held() };
     mocks.tier2Today.count = 4;
@@ -57,7 +57,7 @@ describe('runExtractStage: a story recovered from a held match still meets every
     mocks.gate.mockReset().mockResolvedValueOnce(merge('dress')).mockResolvedValue({ action: 'publish' });
     await runExtractStage(fakeDb());
     expect(visible()).toHaveLength(1);
-    expect(mocks.judgeSignificance).toHaveBeenCalledTimes(judged);
+    expect(mocks.judgeSignificance).toHaveBeenCalledTimes(4);
   });
 
   it('still obeys the image gate, and does not borrow the held picture', async () => {

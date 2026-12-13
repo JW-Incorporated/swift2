@@ -87,6 +87,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
       break;
     }
     result.clustersConsidered += 1;
+    let recovered: Recovered | undefined;
     try {
       const [items, sources] = await Promise.all([
         loadRawItems(db, story.id),
@@ -142,7 +143,6 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
         let theoryImageUrl: string | null | undefined = imageUrl;
         if (currentItem) {
           let decision: Awaited<ReturnType<typeof evaluateSameEventGate>>;
-          let recovered: Recovered | undefined;
           let kept = false;
           const floorHold = writerV2 && hasFacts(currentItem) ? tierFloorHold(currentItem, sources) : undefined;
           if (floorHold) decision = { action: 'hold', reason: 'below_tier_floor' };
@@ -157,7 +157,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
             if (decision.action === 'merge' && gateOptions && v2Stores && sigMode === 'on' && hasFacts(currentItem)) {
               const recovery = await recoverFromHeldMatch({
                 db, result, usage, significance: sigStore, candidates, candidateId: decision.candidateId, story,
-                item: currentItem, eraId: CURRENT_ERA_ID, sources, gateOptions, today,
+                item: currentItem, sources, gateOptions, today,
               });
               if (recovery.action === 'retry') continue;
               if (recovery.action === 'kept') kept = true;
@@ -345,6 +345,8 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
       if (error) errors.push(`could not mark story ${story.id} extracted: ${error.message}`);
     } catch (error) {
       errors.push(`extract failed for story ${story.id}: ${(error as Error).message}`);
+      // Already judged, and a pass is not counted: without a bounded retry a writer that keeps failing would have it judged every cycle.
+      if (recovered) await recordV2Attempt(db, result, story.id, story.v2_attempts, 'recovery_failed');
     }
   }
 
