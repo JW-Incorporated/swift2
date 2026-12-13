@@ -139,15 +139,34 @@ describe('runExtractStage records one extract outcome per story', () => {
       expect(mocks.writeCurrentItem.mock.calls[0]![4]).toEqual([PEOPLE]);
     });
 
-    const fact = (id: string, attribution: string) => ({ id, claim: 'x', attribution, confidence: 'reported' });
+    const fact = (id: string, attribution: string, claim = 'New single announced for Friday') => ({ id, claim, attribution, confidence: 'reported' });
+    const extract = async (headline: string, facts: object[]) => {
+      mocks.writeCurrentItem.mockClear();
+      mocks.record.mockClear();
+      mocks.extractWithLLM.mockResolvedValue({ kind: 'current_item', currentItem: { ...ITEM, headline, facts }, redlineFlags: [] });
+      await runExtractStage(fakeDb());
+      return mocks.writeCurrentItem.mock.calls[0]?.[3].facts ?? recorded()[0]!.slice(1, 3);
+    };
+    const AWARD = 'Taylor presents Randy Newman with a lifetime achievement award';
+    it.each([
+      ['publishes when another outlet carries the main fact too', AWARD, [fact('f1', 'TMZ', 'Taylor gave Randy Newman an award.'), fact('f2', 'Variety', `${AWARD}.`)], ['f2']],
+      ['publishes when both state it equally well', AWARD, [fact('f1', 'TMZ', `${AWARD}!`), fact('f2', 'Variety', `${AWARD}.`)], ['f2']],
+      ['holds when the headline rests on their fact, wherever it stands', 'Taylor wants a Tony award, source says', [fact('f1', 'Variety', 'Taylor attended the dinner.'), fact('f2', 'Yahoo', 'A source told Page Six that Taylor wants a Tony award.')], 'held'],
+      ['holds a headline that credits them', 'Taylor tells Page Six about her award', [fact('f1', 'Variety', 'Taylor won an award.')], 'held'],
+      ['publishes news about them', 'Taylor sues the Daily Mail', [fact('f1', 'Variety', 'Taylor sues the Daily Mail over photos.')], ['f1']],
+    ])('%s', async (_name, headline, facts, expected) => {
+      const got = await extract(headline, facts);
+      expect(expected === 'held' ? got : got.map((kept: { id: string }) => kept.id)).toEqual(expected === 'held' ? ['held', 'refused_outlets_only'] : expected);
+    });
+
     it('drops a side fact another outlet repeats from them, and holds a story whose main fact is theirs', async () => {
-      mocks.extractWithLLM.mockResolvedValue({ kind: 'current_item', currentItem: { ...ITEM, facts: [fact('f1', 'People'), fact('f2', 'Us Weekly')] }, redlineFlags: [] });
+      mocks.extractWithLLM.mockResolvedValue({ kind: 'current_item', currentItem: { ...ITEM, headline: 'New single announced', facts: [fact('f1', 'People'), fact('f2', 'Us Weekly', 'Taylor wore blue')] }, redlineFlags: [] });
       await runExtractStage(fakeDb());
       expect(mocks.writeCurrentItem.mock.calls[0]![3].facts).toEqual([fact('f1', 'People')]);
 
       mocks.writeCurrentItem.mockClear();
       mocks.record.mockClear();
-      mocks.extractWithLLM.mockResolvedValue({ kind: 'current_item', currentItem: { ...ITEM, facts: [fact('f1', 'Us Weekly'), fact('f2', 'People')] }, redlineFlags: [] });
+      mocks.extractWithLLM.mockResolvedValue({ kind: 'current_item', currentItem: { ...ITEM, headline: 'New single announced', facts: [fact('f1', 'Us Weekly'), fact('f2', 'People', 'Taylor wore blue')] }, redlineFlags: [] });
       await runExtractStage(fakeDb());
       expect(mocks.writeCurrentItem).not.toHaveBeenCalled();
       expect(recorded()[0]!.slice(0, 3)).toEqual(['story-1', 'held', 'refused_outlets_only']);

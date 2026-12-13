@@ -879,3 +879,17 @@ not a runtime block. Left unfixed it silently downgraded every re-dispatch row
 reference in a Bash command string — read the variable inside a `node` script
 instead.** The dispatch caps are unchanged: one per workflow per sweep, two per
 day.
+
+## Amendment (2026-12-12, owner decision #7505): she greenlights her own small tickets
+
+Marjorie may approve a build ticket that her own weekly review or daily brief
+filed in that run, when the helper sizes it small or medium, it stays inside the
+build desk's bounds (`docs/agents/austin.md` Scope items 4 and 5) within `apps/web`
+and `packages`, it did not come from a site submission, and it needs no
+spending, no new account and no data deletion. Everything else waits for the owner.
+
+She saves the ticket numbers; the plain `greenlight` job checks them and posts the
+`marjorie-approved` comment (`scripts/marjorie/greenlight.mjs`). Nothing she or any
+other agent writes counts. Any owner comment on the ticket stops it, whatever a bot
+posts later; the owner's own `Plan approved` then works as it always has. Editing
+the ticket, or labelling it `hold`, `deferred` or `founder-decision`, also stops it.

@@ -15,6 +15,7 @@
 
 import { CURRENT_ITEM_CATEGORIES, CURRENT_ITEM_STATUSES, LOCATION_LEVELS } from '@swift2/shared';
 import type { CurrentItemCategory, CurrentItemStatus, LocationLevel } from '@swift2/shared';
+import { withoutRedlineFacts } from './fact-redline';
 import { sanitizeFacts } from './facts';
 import { EXTRACT_SYSTEM_PROMPT, RECORD_KNOWLEDGE_TOOL } from './prompt';
 import type {
@@ -211,8 +212,10 @@ export function sanitizeResult(parsed: unknown): RecordKnowledgeResult {
   const p = (parsed ?? {}) as Record<string, unknown>;
   const kind = RECORD_KNOWLEDGE_KINDS.has(p.kind as RecordKnowledgeKind) ? (p.kind as RecordKnowledgeKind) : 'skip';
   const skipReason = SKIP_REASONS.has(p.skip_reason as SkipReason) ? (p.skip_reason as SkipReason) : undefined;
-  const currentItem =
+  const extracted =
     kind === 'current_item' || kind === 'both' ? sanitizeCurrentItem(p.current_item) : undefined;
+  const currentItem = extracted && withoutRedlineFacts(extracted);
+  if (extracted && !currentItem) return { kind: 'skip', skipReason: 'redline', redlineFlags: strArray(p.redline_flags, 40) };
   const fanSignal = kind === 'fan_signal' || kind === 'both' ? sanitizeFanSignal(p.fan_signal) : undefined;
 
   // A "current_item"/"both" kind the model failed to actually populate is

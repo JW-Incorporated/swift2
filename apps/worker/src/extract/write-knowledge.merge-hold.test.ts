@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { mergeMayClearHold, mergeNewFactsIntoOriginal } from './write-knowledge';
+import { mergeMayClearHold, mergeNewFactsIntoOriginal, writeCurrentItem } from './write-knowledge';
 
 type Row = Record<string, unknown>;
 
@@ -183,6 +183,33 @@ describe('mergeNewFactsIntoOriginal and a writing-judge hold', () => {
       'The photos show Taylor outside Blackbird Studio in Nashville on Tuesday afternoon. She arrived with a small group and left roughly three hours later. Neither her team nor the studio has said what the session was for. Blackbird has hosted sessions for artists across country and pop for decades. Fans noticed the visit within hours and began comparing it with earlier studio sightings. Last autumn the album rollout began with a similarly quiet stretch of studio rumors. That history is why one afternoon outside a recording room now draws such attention. For now the only detail anyone can confirm is the location and the day. Everything about the purpose stays open until Taylor or her representatives say otherwise. Watch her official channels over the coming days, since announcements for this era have usually landed with very little warning, often on a weekday morning.';
     const FACTS = [{ id: 'f1', claim: 'Taylor was photographed outside Blackbird Studio.', attribution: 'People', confidence: 'reported' as const }];
     const V2_MERGE = { ...JUDGED, mergedSummary: V2_LEAD, mergedDetail: V2_BODY, mergedFacts: FACTS };
+
+    const BAD = [...FACTS, { id: 'f2', claim: 'A source says Taylor is pregnant.', attribution: 'Yahoo', confidence: 'reported' as const }];
+
+    it('a fact that hits a redline is never stored with a visible item: the rewrite goes, and its facts with it', async () => {
+      const row: Row = { id: 'orig', redline_ok: true, quality_hold_reason: null, retracted_at: null, facts: FACTS };
+      const result = await mergeNewFactsIntoOriginal(rowDb(row), 'orig', original(IMAGE), { ...V2_MERGE, mergedFacts: BAD });
+      expect(result).toEqual({ redlineOk: true });
+      expect(row).toMatchObject({ facts: FACTS, summary: SUMMARY });
+    });
+
+    it('a merge that only supplies the missing picture does not show a stored fact that hits a redline', async () => {
+      const show = async (facts: typeof BAD) => {
+        const row: Row = { id: 'orig', redline_ok: false, quality_hold_reason: 'missing_image', retracted_at: null, facts };
+        return (await mergeNewFactsIntoOriginal(rowDb(row), 'orig', original(null), { duplicateSources: [], duplicateImageUrl: IMAGE })).redlineOk;
+      };
+      expect([await show(FACTS), await show(BAD)]).toEqual([true, false]);
+    });
+
+    it.each([['clean facts', FACTS, true], ['a fact that hits a redline', BAD, false]])('saving a new item with %s', async (_name, facts, ok) => {
+      let stored: Row = {};
+      const query: Record<string, unknown> = { select: () => query, single: async () => ({ data: { id: 'new' }, error: null }) };
+      const db = { from: () => ({ insert: (row: Row) => { stored = row; return query; } }) } as unknown as SupabaseClient;
+      const item = { observedOn: '2026-12-01', category: 'sighting' as const, tags: [], symbols: [], entities: [], statusHint: 'reported' as const, headline: 'Taylor visits a Nashville studio', summary: V2_LEAD, detail: V2_BODY };
+      const result = await writeCurrentItem(db, 's', 'tloas', item, [{ outletName: 'People', url: 'https://people.com/a', tier: 'established' }], undefined, IMAGE, { facts, writingScore: 16 });
+      expect(result.redlineOk).toBe(ok);
+      expect(stored.quality_hold_reason).toBe(ok ? null : 'redline_failed');
+    });
 
     it('releases when the v2 writing re-check passes', async () => {
       const row = heldRow('writing_quality:grounding');

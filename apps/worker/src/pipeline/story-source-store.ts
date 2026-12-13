@@ -45,7 +45,8 @@ export interface StorySourceStore {
     update: { verification_status: VerificationStatus; verified_at: string; source_count: number },
   ): Promise<void>;
   /** Clears extracted_at on stories that were extracted without producing any current_item row; returns how many. */
-  reopenUnpublished?(storyIds: string[]): Promise<number>;
+  /** With `detail`, only stories whose last extract outcome carries that detail. */
+  reopenUnpublished?(storyIds: string[], detail?: string): Promise<number>;
 }
 
 export function supabaseStore(db: SupabaseClient): StorySourceStore {

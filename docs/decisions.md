@@ -23,6 +23,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — Marjorie may greenlight her own small build tickets (#7505)
+
+**Decision (owner, option A).** A ticket filed by her weekly review or daily brief, sized small or medium, inside the build desk's bounds, with no spending, new account or data deletion, and undone by a `git revert`, needs no owner `Plan approved`. Any owner comment on it stops it.
+
+**Mechanism (Claude, reversible).** A plain job in those two workflows posts `marjorie-approved`. Kevin and Austin run `greenlight.mjs verify`, which accepts the comment only if it was posted while that job was running and re-checks the ticket, its text and the owner's comments. After an Austin run, `greenlight-check` looks at open PRs for greenlit tickets and holds one that broke the desk's bounds, that the owner objected to, or that it could not check. It has no right to merge. If GitHub refuses to let it turn auto-merge off, it closes the PR instead. The three merge sweeps now name the `hold` label as a stop.
+
+**Bounds.** `docs/agents/austin.md` Scope items 4 and 5, through the existing `isAustinAllowedPath`, narrowed to `apps/web` and `packages` as approved (no docs). Tickets from site submissions do not qualify. New pages pass, API routes do not. A ticket that already names over 5 files or 150 lines is not greenlit, because the desk may not build it.
+
+**Not covered.** Any agent with a merge token can already merge. An agent on the owner's account looks like the owner. The Discord approval relay can be forged. A PR that merges before the check runs is not caught, and an objection made after the check waits for the next Austin run. None of this changes how other PRs merge.
+
+**Alternatives.** One job that decides every build-desk merge was built and rejected in review: it refused every real Austin PR and merged other tickets' PRs unchecked.
+
+**Reversal.** Revert the PR; tickets wait for the owner again.
+
+---
+
 ## 2026-12-12 — One failing source never fails a news cycle (replaces the 2026-11-10 and 2026-12-02 escalation rules)
 
 **Decision (owner asked for it, reversible).** In `ingest-stage.ts` a single source that fails is a warning, whatever the failure (404, 403, 429, 5xx, timeout, reset, unreadable body) and however long it lasts. A cycle goes red for: more than half of the sources failing in that run (unchanged), a `SourceSetupError` (a source row with no URL or query, a source type with no adapter, our own database), or a fault in a later stage.
@@ -143,6 +159,68 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — A story matched to a held item gets its own chance, on its own evidence
+
+**Amends** 2026-12-02 "News worker: a merge can no longer publish an item held for significance, a cap or a retire", point "A held item still absorbs new stories about its event". The rest of that entry stands, #7350 included: a merge can still release an item held by the copy-quality gate, and one held by the writing judge when the rewrite passes. With this change the second case only happens when the recovery is off, because a story matched to such an item no longer merges into it.
+
+**Decision (Claude, reversible).** When the same-event gate matches a new story to an item held for importance (`not_notable:*`) or wording (`writing_quality:*`), the story does not merge (`apps/worker/src/extract/held-recovery.ts`).
+
+- **Own evidence only.** The story is judged, written and dated from its own facts and sources. Nothing from the held item reaches the judge, the writer or the card, so the bar is the same as for any new story.
+- **It publishes:** the held item points at it (`merged_into`). **It does not:** the held item keeps its text, facts and reason, so no later merge can release it. A story stopped by the importance gate, the daily cap or the writing gate stores no second row. A finished draft stopped at the final write (picture, copy-quality or redline check) is stored as its own held row, like any new story.
+- **Refused without asking the judge:** redline text in either story (the stored reason can hide it behind an importance hold); either report dated over 3 days ago; another hidden item about the event that was retracted, retired, capped or stopped by a redline.
+- **Something already covers it** (a visible item, one only waiting for a picture, or a vault moment or video): that match wins, so there is no second post.
+- **At most 2 model rejections per event** (tier 3), the held item's own included, counted on the stored row (`significance_verdict.recoveries`) and carried to the row that replaces it. After the second, no later report about that event is judged. Rule holds do not count, and neither does a pass, so a story that passes and is then stopped by the writing gate, the cap or an outage leaves the event open.
+- **Wording holds keep main's repeated release attempts, with three limits.** Every later report gets a try until one publishes, but on its own evidence: it must pass the importance gate (two rejections close the event), the event must be at most 3 days old, and the tier 2 daily cap applies, because the story is a new row. A merge on main checked none of the three.
+- **On a full day** a tier 2 story is judged, then not published, and is not retried the next day. Only another report of the event can publish it, within the 3 days. Tier 1 has no cap.
+- **Bounded per story.** One report is judged once, and once more if its headline is corrected. If the judge or writer is unavailable, or an error is thrown after the judgement, it is tried at most 3 times (`v2_attempts`).
+
+It needs `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`.
+
+**Headline retry.** A draft held only for its headline gets one more try in the same cycle (`headline-retry.ts`), with the judge's reason. A corrected headline must first pass the importance gate again. An error keeps the first result, so the story is always settled and cannot loop.
+
+**Why.** Variety's report that Taylor introduced Randy Newman at his lifetime achievement award merged into a held item about her dress that night, and was never shown. From 4 to 12 December, 25 stories merged into hidden items.
+
+**First two versions rejected in review.** The first judged the two stories' combined evidence. That carried redline text and gossip sources from hidden items onto the page, and let a later merge release a story the judge had just refused. The second limited all judgements to 2 per event, passes included, so a wording hold could be shut out for good after one failed draft, one writer outage or a full day.
+
+**Measured (read-only replay of 23 of those 25, 2026-12-12, three judge draws and three writing draws each).** Two would publish: the Newman award (writing passed 2 of 3) and the Golden Globe nomination (3 of 3, one on the headline retry), 7 hours before it was in fact released. The Carly Simon tribute is tier 2 on its own evidence every time, but one of its facts is about Carly Simon's health, so the redline screen stops it. One report of Newman's song about Taylor was tier 2 in 1 draw of 3 and failed the writing gate every time.
+
+**Cost.** About 3 matches a day, each with 1 or 2 duplicate checks (Haiku) and at most 1 importance judgement (Opus); about half reach the judge (12 of the 22 judged in the replay), since the rules stop most outfit and sighting stories first. Headline holds numbered at most 5 in 9 days, so under 1 retry a day at 2 to 4 Opus calls.
+
+**Alternatives.** Combined evidence (above); publishing the held item on a strong merge (its text was written for the weaker story); never matching against held items (two open rows for one event).
+
+**Reversal.** Revert the PR. `NEWS_SIGNIFICANCE=off` also stops it, with the importance gate.
+
+---
+
+## 2026-12-12 — Each fact of a news story passes the redline screen before it is stored
+
+**Why.** The live feed serves every stored fact of a visible item. The worker screened the headline, lead, body, tags and entities, but not the facts, so a fact the writer left out of the text could still be public.
+
+**Decision (Claude, reversible).**
+
+- **At extraction** (`apps/worker/src/extract/fact-redline.ts`, called by `haiku-client.ts`, so the worker and the backfill both use it): each fact goes through `screenTopic`. A hit drops that fact only, before the judge and the writer see it.
+- **The story is held** when its headline or lead rests on a dropped fact, meaning no remaining fact shares more words with that text. A tie counts as resting on it. The outcome is `skipped: redline`, and no row is written.
+- **Merges** drop an older stored fact that hits.
+- **Last check:** `writeCurrentItem` and the merge screen the facts with the copy. A row with a fact that hits is held as `redline_failed`; a merge rewrite with one is discarded. The pass that finds a missing picture later, and a merge that only supplies one, check the stored facts too.
+
+The rules are unchanged and shared with Clownbot, whose questions need the broad wording. So there are false alarms. Three ordinary phrases are reworded before a fact is screened, and the rest of the fact still meets every rule: revealing a track list, title or date; being voted Album of the Year or best something; and a lawsuit that was dismissed, unless the fact says what it accused someone of. The headline, lead and body keep the broad rules.
+
+**Measured 2026-12-12 (read-only).**
+
+| Facts | Hits | Which |
+|---|---|---|
+| 461 on the 51 live items | 0 | none |
+| 154 from 36 stories of 4 to 12 December | 1 | health, `\bdiagnos`: Carly Simon spoke about her Parkinson's diagnosis. The fact is dropped, the story stands |
+| 189 from 46 calibration stories | 1 | location, `\bprivate jet\b`: Nelly said Taylor offered him money, a private jet and a suite. It is the story's main fact, so the story is held |
+
+Both hits are false alarms. The second costs a whole story.
+
+**Alternatives.** Hold the whole story on any hit (loses the Carly Simon tribute). Use the narrower `screenTopicOutput` rules, for all categories (they miss IVF and cheating claims) or for all but body, health, sexuality, relationship and family (they miss "Taylor Swift was sued", "accused of fraud" and a revealing outfit, and still stop "was voted Album of the Year"). Hide facts when the feed is read (the writer would still see them).
+
+**Reversal.** Revert the PR. No stored row was changed.
+
+---
+
 ## 2026-12-12 — Gossip outlets are never a news source: one refused list, applied when loading and when serving
 
 **Why.** The owner's rule is no gossip-site sourcing. The code only kept those outlets out of the `established` list, so they still counted as unverified sources: they could be one of the two hosts that clear the floor, their text reached the writer, and merges added them to the card. On 2026-12-12 three live items credited Page Six or Us Weekly.
@@ -150,17 +228,19 @@ Format: date, decision, why, alternatives considered, who approved.
 **Decision (Claude, reversible; applies the owner's rule).** `packages/shared/src/refused-outlets.ts` is the one list, by host and by full name: Page Six, TMZ, Daily Mail, Us Weekly, Radar Online, In Touch Weekly, OK! Magazine, Hollywood Life. These are the gossip names already in the 2026-12-02 refusals or in `significance-rules.ts`.
 
 - **Loading a story** (before the floor, extraction and merging): their articles, links and lead picture are dropped. A story only they carry is finished as `held: refused_outlets_only`, before any model call. It re-opens when its other sources clear the floor.
-- **Repeated claims.** A fact another outlet credits to a refused one is dropped. If it is the first fact, the one the headline rests on (best headline match in 32 of 36 sampled stories), the story is held.
+- **Repeated claims.** A fact another outlet credits to a refused one is dropped: any listed name in its attribution ("Yahoo (Page Six)", "Page Six via Yahoo"), or a credit in the claim ("told Page Six", "according to TMZ", "in a Page Six interview"). The story is held only when its headline credits one, or rests on a dropped fact, meaning no remaining fact shares as many words with it.
+- **Coming back.** A story held this way is queued again for each new article by another outlet whose link is resolved, also when its sources had already cleared the floor.
+- **News about them stays.** Only naming an outlet is not a credit, so "Taylor sues the Daily Mail" passes.
 - **Grouping sources.** When a refused outlet and another carry the same article, the other one keeps the credit.
 - **Serving** (`packages/core`): their credits and facts leave every live card with no data change. A card with no other source is not served.
 
 **Where the line is.** Not refused, still unverified as before: Yahoo, AOL, E! News, InStyle, Cosmopolitan. The 2026-12-02 entry refused them the `established` tier, not a place on a card. Yahoo and AOL mostly carry other newsrooms' stories. New York Post, The Sun and The Mirror are not on the list either: no decision names them. Deuxmoi is left out because a 2026-07-09 ruling allows it when labelled. Curated vault content is untouched.
 
-**Names.** Google News often gives only a publisher name. It must equal a full name on the list, ignoring case and punctuation. "In Touch" and "OK!" alone do not match, because other publishers and headlines use those words.
+**Names.** Google News often gives only a publisher name. It must equal a full name on the list, ignoring case and punctuation, alone or followed by the site that carries it ("Us Weekly on MSN"). Google AMP links count as the publisher's. "In Touch" and "OK!" alone do not match, because other publishers and headlines use those words.
 
 **Measured (51 live items, 2026-12-12).** Three cards lose credits (VMAs Video of the Year, the Saturday Night Live cameo, Travis Kelce on the wedding). None loses its last source, and all 51 pass the publish gate as before. The Saturday Night Live text also names Page Six; `scripts/news/batches/2026-12-12-refused-outlet-credit.json` removes that sentence when it is applied.
 
-**Known limit.** A Page Six story republished on Yahoo under Yahoo's name cannot be recognised, unless a fact credits Page Six.
+**Known limit.** A Page Six story republished on Yahoo under Yahoo's name cannot be recognised, unless a fact credits Page Six. A statement by a listed outlet about itself ("The Daily Mail said it will appeal") reads as a credit, so that fact is dropped.
 
 **Reversal.** Revert the PR; stored rows were not changed.
 
@@ -243,6 +323,8 @@ Format: date, decision, why, alternatives considered, who approved.
 ---
 
 ## 2026-12-02 — News worker: a merge can no longer publish an item held for significance, a cap or a retire
+
+**Amended 2026-12-12 (Claude, reversible).** A held item no longer always absorbs new stories about its event: see "A story matched to a held item gets its own chance, on its own evidence".
 
 **Amended 2026-12-02 (Claude, reversible, #7350).** A judge hold `writing_quality:<x>` is no longer kept when the merge writes a rewrite the writing judge passed (the merge input carries a `writingScore`, which `composePost` only returns on a judge pass, and the rewrite passes the quality gate so its text is what gets written): the post-merge quality gate decides, as for a copy-quality hold, and a release logs `news-worker: dedupe: merge_released item=<id> from=<reason>`. Every other reason below is still kept. The `cycle complete` summary now counts `mergedIntoHeld` and `mergeReleased`.
 
