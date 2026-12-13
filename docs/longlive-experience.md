@@ -114,7 +114,7 @@ apps/web/
     FilterBar.tsx                  the one global sticky six-chip filter row (§5.8)
     EraSection.tsx                 one era: hero + lyric + TrackGuideBar + moment grid + PIVOT strip
     EraSecretCard.tsx              the Era Secret card (#688): one sourced obscure fact per era entry
-    ThisWeekNews.tsx               pinned, expandable "This week's news" row under the current era's hero (owner 2026-11-03): the last 7 days of live items (`thisWeekNewsItems`), All filter only; rows open CurrentItemDetail. Those items and the egg doorway cards no longer merge into the stream (`streamExtraEntries`, both merge sites); eggs stay in Threads' "Theories & eggs" lens. When a filter chip hides the strip (`isWeekNewsPinned`), its items stream as cards again. Search lists the current era's live items under "News" (`currentItemSearchDocs`, merged into the baked index at runtime by `search/use-live-search.ts`; picking one opens CurrentItemDetail from SearchOverlay)
+    ThisWeekNews.tsx               pinned, expandable "This week's news" row under the current era's hero (owner 2026-11-03): the last 7 days of live items (`thisWeekNewsItems`), All filter only; rows open CurrentItemDetail. A rumor wears the `Qualifier` chip, in the words its detail uses; `reported` and `confirmed` wear none; `debunked` and `faded` are labelled too (`currentItemRowLabel`, owner 2026-12-13). Those items and the egg doorway cards no longer merge into the stream (`streamExtraEntries`, both merge sites); eggs stay in Threads' "Theories & eggs" lens. When a filter chip hides the strip (`isWeekNewsPinned`), its items stream as cards again. Search lists the current era's live items under "News" (`currentItemSearchDocs`, merged into the baked index at runtime by `search/use-live-search.ts`; picking one opens CurrentItemDetail from SearchOverlay)
     MomentDetail.tsx               immersive single-moment view (opened from a grid card)
     MomentVideo.tsx                click-to-play YouTube embed (per moment; also used by TrackGuide
                                    for paired track videos)
@@ -699,8 +699,10 @@ Rules that must survive edits:
   (`vaultMomentStatus`), so the answer is right before the knowledge sync has
   run (it has no schedule); a row whose story the vault no longer has is at
   most "reported". A rumor note is named "A rumor about “…”". All of it is
-  walked by `clown-moment-status.test.tsx`. Live-news rows have
-  their own status words and are not covered. `era.lyric` is not printed.
+  walked by `clown-moment-status.test.tsx`. Live news has its
+  own status words: a "This week's news" row names a rumor, a debunked or a
+  faded claim (`currentItemRowLabel`). A live item's feed card, search result,
+  countdown banner and link preview still print the headline alone. `era.lyric` is not printed.
 - **The crawl path from `/`** is the era row in `HomeFooter`, shown on the
   era stream only. Do not move it into the shared `SiteFooter`: the app would
   hand a `/era/` link to the browser, and the parity gate compares that footer.
