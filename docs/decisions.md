@@ -152,9 +152,9 @@ Format: date, decision, why, alternatives considered, who approved.
 - **At extraction** (`apps/worker/src/extract/fact-redline.ts`, called by `haiku-client.ts`, so the worker and the backfill both use it): each fact goes through `screenTopic`. A hit drops that fact only, before the judge and the writer see it.
 - **The story is held** when its headline or lead rests on a dropped fact, meaning no remaining fact shares more words with that text. A tie counts as resting on it. The outcome is `skipped: redline`, and no row is written.
 - **Merges** drop an older stored fact that hits.
-- **Last check:** `writeCurrentItem` and the merge screen the facts with the copy. A row with a fact that hits is held as `redline_failed`; a merge rewrite with one is discarded.
+- **Last check:** `writeCurrentItem` and the merge screen the facts with the copy. A row with a fact that hits is held as `redline_failed`; a merge rewrite with one is discarded. The pass that finds a missing picture later, and a merge that only supplies one, check the stored facts too.
 
-The rules are unchanged and shared with Clownbot, whose questions need the broad wording. So there are false alarms.
+The rules are unchanged and shared with Clownbot, whose questions need the broad wording. So there are false alarms. Three ordinary phrases are reworded before a fact is screened, and the rest of the fact still meets every rule: revealing a track list, title or date; being voted Album of the Year or best something; and a lawsuit that was dismissed, unless the fact says what it accused someone of. The headline, lead and body keep the broad rules.
 
 **Measured 2026-12-12 (read-only).**
 
@@ -166,7 +166,7 @@ The rules are unchanged and shared with Clownbot, whose questions need the broad
 
 Both hits are false alarms. The second costs a whole story.
 
-**Alternatives.** Hold the whole story on any hit (loses the Carly Simon tribute). Use the narrower `screenTopicOutput` rules (they let "Taylor is pregnant" through). Hide facts when the feed is read (the writer would still see them).
+**Alternatives.** Hold the whole story on any hit (loses the Carly Simon tribute). Use the narrower `screenTopicOutput` rules, for all categories (they miss IVF and cheating claims) or for all but body, health, sexuality, relationship and family (they miss "Taylor Swift was sued", "accused of fraud" and a revealing outfit, and still stop "was voted Album of the Year"). Hide facts when the feed is read (the writer would still see them).
 
 **Reversal.** Revert the PR. No stored row was changed.
 

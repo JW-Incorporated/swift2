@@ -1,6 +1,6 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { mergeFactLists } from './dedupe-merge';
-import { withoutRedlineFacts } from './fact-redline';
+import { factRedline, withoutRedlineFacts } from './fact-redline';
 import { sanitizeResult } from './haiku-client';
 import type { ExtractedCurrentItem, ExtractedFact } from './types';
 
@@ -44,6 +44,33 @@ describe('facts that hit a redline', () => {
   it('holds the story when it was the only fact, or when nothing ties the headline to a surviving one', () => {
     expect(withoutRedlineFacts(item({ facts: [RUMOR] }))).toBeUndefined();
     expect(withoutRedlineFacts(item({ headline: 'Taylor news', facts: [RUMOR, TRIBUTE] }))).toBeUndefined();
+  });
+
+  it.each([
+    'Taylor Swift posted a video revealing the track list of her new album on Good Morning America.',
+    'A judge dismissed the lawsuit over the trademark of her album title, siding with Taylor Swift.',
+    'The lawsuit over the trademark was dismissed on Monday.',
+    'Taylor was voted Album of the Year winner by fans at the American Music Awards.',
+    'Taylor Swift was voted Album of the Year.',
+  ])('does not take ordinary news for a redline: %s', (claim) => {
+    expect(factRedline({ claim })).toBeNull();
+  });
+
+  it.each([
+    ['An insider is revealing that Taylor had IVF.', 'sexual'],
+    ['A video revealing the track list of her new album shows Taylor is pregnant.', 'body'],
+    ['A friend revealing the album title said Taylor cheated.', 'relationship'],
+    ['Taylor wore a revealing black bodysuit.', 'sexual'],
+    ['Taylor wore a dress revealing her legs on the album cover.', 'sexual'],
+    ['Taylor Swift was sued for plagiarism.', 'accusation'],
+    ['A judge dismissed the lawsuit that accused Taylor Swift of copying lyrics.', 'accusation'],
+    ['A judge dismissed the lawsuit; Taylor Swift still faces fraud claims.', 'accusation'],
+    ['Taylor Swift is accused of fraud.', 'accusation'],
+    ['Taylor was voted Album of the Year and voted for the Democrat.', 'politics'],
+    ['Taylor voted for the candidate on Tuesday.', 'politics'],
+    ['Fans posted the coordinates of the Rhode Island estate.', 'location'],
+  ])('still catches: %s', (claim, category) => {
+    expect(factRedline({ claim })).toBe(category);
   });
 
   it('is applied to every extraction, before any later stage sees the item', () => {

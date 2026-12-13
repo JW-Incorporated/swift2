@@ -193,6 +193,14 @@ describe('mergeNewFactsIntoOriginal and a writing-judge hold', () => {
       expect(row).toMatchObject({ facts: FACTS, summary: SUMMARY });
     });
 
+    it('a merge that only supplies the missing picture does not show a stored fact that hits a redline', async () => {
+      const show = async (facts: typeof BAD) => {
+        const row: Row = { id: 'orig', redline_ok: false, quality_hold_reason: 'missing_image', retracted_at: null, facts };
+        return (await mergeNewFactsIntoOriginal(rowDb(row), 'orig', original(null), { duplicateSources: [], duplicateImageUrl: IMAGE })).redlineOk;
+      };
+      expect([await show(FACTS), await show(BAD)]).toEqual([true, false]);
+    });
+
     it.each([['clean facts', FACTS, true], ['a fact that hits a redline', BAD, false]])('saving a new item with %s', async (_name, facts, ok) => {
       let stored: Row = {};
       const query: Record<string, unknown> = { select: () => query, single: async () => ({ data: { id: 'new' }, error: null }) };
