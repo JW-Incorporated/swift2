@@ -28,7 +28,7 @@
 import { createHash } from 'node:crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { NormalizedNewsItem } from '@swift2/shared/news';
-import type { NewsSourceRow, SourceAdapter } from './types';
+import { SOURCE_FETCH_TIMEOUT_MS, SourceSetupError, type NewsSourceRow, type SourceAdapter } from './types';
 import { createWorkerDbClient } from '../db/client';
 
 const MAX_HTML_BYTES = 2_000_000; // sanity ceiling; taylorswift.com is nowhere near this
@@ -99,14 +99,14 @@ export function supabaseSiteDiffSnapshotStore(db: SupabaseClient): SiteDiffSnaps
         .select('content_hash')
         .eq('source_id', sourceId)
         .maybeSingle();
-      if (error) throw new Error(`site_diff_snapshot read failed: ${error.message}`);
+      if (error) throw new SourceSetupError(`site_diff_snapshot read failed: ${error.message}`);
       return (data?.content_hash as string | undefined) ?? undefined;
     },
     async setHash(sourceId: string, hash: string) {
       const { error } = await db
         .from('site_diff_snapshot')
         .upsert({ source_id: sourceId, content_hash: hash, updated_at: new Date().toISOString() });
-      if (error) throw new Error(`site_diff_snapshot write failed: ${error.message}`);
+      if (error) throw new SourceSetupError(`site_diff_snapshot write failed: ${error.message}`);
     },
   };
 }
@@ -117,6 +117,16 @@ let cachedStore: SiteDiffSnapshotStore | undefined;
 function defaultStore(): SiteDiffSnapshotStore {
   if (!cachedStore) cachedStore = supabaseSiteDiffSnapshotStore(createWorkerDbClient());
   return cachedStore;
+}
+
+/** Page hash of the last fetch per source, saved only once its item is stored, so a failed write is retried next cycle. */
+const pendingHashes = new Map<string, string>();
+
+export async function commitSiteDiff(sourceId: string, store: SiteDiffSnapshotStore): Promise<void> {
+  const hash = pendingHashes.get(sourceId);
+  if (hash === undefined) return;
+  await store.setHash(sourceId, hash);
+  pendingHashes.delete(sourceId);
 }
 
 /**
@@ -131,18 +141,19 @@ export async function fetchSiteDiff(
 ): Promise<NormalizedNewsItem[]> {
   const url = source.config.url;
   if (typeof url !== 'string' || !url) {
-    throw new Error(`site_diff source "${source.name}" has no config.url`);
+    throw new SourceSetupError(`site_diff source "${source.name}" has no config.url`);
   }
 
-  const res = await fetchImpl(url);
+  const res = await fetchImpl(url, { signal: AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS) });
   if (!res.ok) {
-    throw new Error(`site_diff fetch failed for "${source.name}" (${res.status})`);
+    throw new Error(`site_diff fetch failed for "${source.name}" (HTTP ${res.status})`);
   }
   const html = (await res.text()).slice(0, MAX_HTML_BYTES);
+  if (!html.trim()) throw new Error(`site_diff fetch for "${source.name}" returned an empty page`);
   const hash = hashHtml(html);
 
   const previousHash = await store.getHash(source.id);
-  await store.setHash(source.id, hash);
+  pendingHashes.set(source.id, hash);
 
   if (previousHash === undefined) {
     // First-ever poll of this source: nothing to diff against yet. Still
@@ -198,6 +209,9 @@ export const siteDiffAdapter: SourceAdapter = {
   async fetch(source: NewsSourceRow): Promise<NormalizedNewsItem[]> {
     return fetchSiteDiff(source, defaultStore());
   },
+  async onStored(source: NewsSourceRow): Promise<void> {
+    await commitSiteDiff(source.id, defaultStore());
+  },
 };
 
 /**
@@ -241,8 +255,9 @@ export async function resolveVanishedCountdowns(
     const url = (source.config as { url?: unknown })?.url;
     if (typeof url !== 'string' || !url) continue;
     try {
-      const res = await fetchImpl(url);
-      if (!res.ok) continue; // a fetch failure here must never falsely resolve a live countdown
+      const res = await fetchImpl(url, { signal: AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS) });
+      // A fetch failure here must never falsely resolve a live countdown.
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const html = await res.text();
       if (siteHasCountdown(html)) {
         anyStillLive = true;

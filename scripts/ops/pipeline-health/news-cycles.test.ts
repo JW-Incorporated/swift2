@@ -65,6 +65,12 @@ describe('N5 sources', () => {
     expect(n5(hourly(8, 0.5, (i) => ({ sourceWarnings: i < 3 ? 1 : 0 })))).toMatchObject({ level: 'yellow', line: expect.stringContaining('; 3 of the last 6 cycles had source warnings') });
     expect(n5(hourly(8, 0.5, (i) => ({ sourceWarnings: i < 2 ? 1 : 0 }))).level).toBe('green');
   });
+  it('names every source down over 48h in the newest cycle, yellow even with the rest healthy', () => {
+    const r = n5(hourly(8, 0.5, (i) => (i === 0 ? { sourcesPolled: 24, sourceWarnings: 1, deadSources: { republic_records_press_feed: 5, mtv_youtube_channel: -1 } } : {})));
+    expect(r).toMatchObject({ level: 'yellow', line: expect.stringContaining('; no success in over 48h: republic_records_press_feed 5d, mtv_youtube_channel (no success on record)') });
+    expect(n5(hourly(2, 0.5, () => ({ deadSources: { mtv: 3 } }))).level).toBe('yellow');
+    expect(n5(hourly(8, 0.5, (i) => (i > 0 ? { deadSources: { mtv: 3 } } : { deadSources: {} }))).level).toBe('green');
+  });
   it('is red when the newest 2 cycles polled 0 sources, even in a young file', () => {
     expect(n5(hourly(8, 0.5, (i) => ({ sourcesPolled: i < 2 ? 0 : 26 })))).toMatchObject({ level: 'red', line: 'News sources: 0 polled in each of the newest 2 cycles' });
     expect(n5(hourly(2, 0.5, () => ({ sourcesPolled: 0 }))).level).toBe('red');

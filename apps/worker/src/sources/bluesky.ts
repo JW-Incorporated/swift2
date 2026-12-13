@@ -11,14 +11,15 @@
 // (no params, with Referer/Origin set to bsky.app, all identical) — Bluesky
 // appears to have tightened public search access since the proposal was
 // written, this is not a sandbox/network artifact. Built to the documented
-// public contract and fails soft (empty result) on a non-2xx rather than
-// throwing, so one blocked source never takes the run cycle down — if this
-// 403 persists in production, an authenticated app-password session is the
+// public contract; a non-2xx throws so the ingest stage records the source as
+// failing (a warning there, never a failed cycle) — if this 403 persists in
+// production, an authenticated app-password session is the
 // real fix and a separate, larger adapter, not something to build blind here.
 
 import type { NormalizedNewsItem } from '@swift2/shared/news';
-import type { NewsSourceRow, SourceAdapter } from './types';
+import { SOURCE_FETCH_TIMEOUT_MS, SourceSetupError, type NewsSourceRow, type SourceAdapter } from './types';
 import { hashHandle } from './hash-handle';
+import { normalizeItems } from './normalize-items';
 
 const SEARCH_URL = 'https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts';
 const MAX_ITEMS_PER_SOURCE = 30;
@@ -60,25 +61,23 @@ export async function fetchBlueskyPosts(
   fetchImpl: typeof fetch = fetch,
 ): Promise<NormalizedNewsItem[]> {
   const url = `${SEARCH_URL}?q=${encodeURIComponent(query)}&limit=${MAX_ITEMS_PER_SOURCE}`;
-  const res = await fetchImpl(url, { headers: { Accept: 'application/json' } });
+  const res = await fetchImpl(url, {
+    headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS),
+  });
   if (!res.ok) {
-    // Fails soft, see module header — a blocked/rate-limited search must
-    // never take the whole ingest cycle down.
-    console.error(`bluesky searchPosts failed (${res.status}) for query "${query}"`);
-    return [];
+    throw new Error(`bluesky searchPosts failed for "${query}" (HTTP ${res.status})`);
   }
   const body = (await res.json()) as BlueskySearchResponse;
-  return (body.posts ?? [])
-    .slice(0, MAX_ITEMS_PER_SOURCE)
-    .map(normalizePost)
-    .filter((i): i is NormalizedNewsItem => i !== null);
+  if (!Array.isArray(body.posts)) throw new Error(`bluesky searchPosts for "${query}" returned no posts array`);
+  return normalizeItems(body.posts.slice(0, MAX_ITEMS_PER_SOURCE), normalizePost);
 }
 
 export const blueskyAdapter: SourceAdapter = {
   async fetch(source: NewsSourceRow): Promise<NormalizedNewsItem[]> {
     const query = source.config.query;
     if (typeof query !== 'string' || !query) {
-      throw new Error(`bluesky source "${source.name}" has no config.query`);
+      throw new SourceSetupError(`bluesky source "${source.name}" has no config.query`);
     }
     return fetchBlueskyPosts(query);
   },
