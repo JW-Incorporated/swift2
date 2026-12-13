@@ -56,7 +56,7 @@ const fresh = () => ({
   sourcesPolled: 0,
   itemsIngested: 0,
   errors: [] as string[],
-  warnings: [] as string[],
+  warnings: [] as string[], deadSources: {},
 });
 const upload = (videoId: string, title: string, snippet = '') => ({
   externalId: `https://www.youtube.com/watch?v=${videoId}`,

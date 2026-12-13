@@ -53,16 +53,17 @@ describe('fetchBlueskyPosts', () => {
           { author: { handle: 'x.bsky.social' }, record: { text: 'no uri' } },
           { uri: 'at://did:plc:x/app.bsky.feed.post/1', record: { text: 'no author' } },
           { uri: 'at://did:plc:x/app.bsky.feed.post/2', author: { handle: 'y.bsky.social' } },
+          { uri: 'at://did:plc:x/app.bsky.feed.post/3', author: { handle: 'y.bsky.social' }, record: { text: 'whole' } },
         ],
       }),
     );
     const items = await fetchBlueskyPosts('clowning', fetchImpl);
-    expect(items).toEqual([]);
+    expect(items.map((i) => i.title)).toEqual(['whole']);
   });
 
-  it('fails soft (empty array, no throw) on a non-2xx response — real 403 observed 2026-08-24', async () => {
+  it('throws on a non-2xx response so the source is recorded as failing — real 403 observed 2026-08-24', async () => {
     const fetchImpl = vi.fn().mockResolvedValueOnce(jsonResponse({}, false, 403));
-    await expect(fetchBlueskyPosts('taylor swift', fetchImpl)).resolves.toEqual([]);
+    await expect(fetchBlueskyPosts('taylor swift', fetchImpl)).rejects.toThrow(/HTTP 403/);
   });
 
   it('caps at 30 items even when the feed returns more', async () => {

@@ -7,22 +7,21 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
-## 2026-12-12 — The Vault Run reads live items from the public feed and starts from the home clock
+## 2026-12-12 — One failing source never fails a news cycle (replaces the 2026-11-10 and 2026-12-02 escalation rules)
 
-**Decision (Claude, reversible).**
-- **Promotion reads the public feed.** Content Shift's first queue source is now `scripts/vault/current-tier-candidates.mjs`, which reads `/vault/live/tloas`. The charter's bar is unchanged (reported or confirmed, official or established source, heat 0.5 or more).
-- **The repo records what was dealt with.** Every item the run promotes, finds already covered or rejects gets a line in `supabase/seed/live-items-reviewed.txt` and is never offered again. A link the vault already cites does not hide an item, because one article often carries several stories; it is shown with the closest moments instead. The rest rotate, so each one comes up. The run cannot set `promoted_to`, which needs a database write, so a promoted story's live card stays up until it expires.
-- **The home clock starts the run** at the first tick at or after 16:07 UTC. GitHub's cron stays as the backup.
-- **One run a day.** A day runs from 16:07 to 16:07 UTC, and every start belongs to the day it was created in. The `guard` job (`scripts/vault/run-guard.mjs`) skips a clock or cron start when a run already finished that day, so the late cron doubles as one retry. A run started by a person always goes ahead.
-- **A run's colour does not say whether the day was done.** The publish job's `vault-day-done` step does: it succeeds when this run's agents pushed commits that reached a pull request, or when both agent sessions finished, even with nothing to publish. A gate failure afterwards does not undo it. An agent that was paused, failed or cut off by a usage cap has not finished; a capped session stays green, so `session-outcome.mjs` reports it as `limited` through the template's `session` output.
-- **An unreadable run history skips the start.** A second paid run is the costlier mistake, and the other starter comes later in the day.
-- **The cadence watchdog has two signals.** A day that no run finished, judged 22 hours in, and a red run, even when its day was done. It ignores starts the guard turned away.
+**Decision (owner asked for it, reversible).** In `ingest-stage.ts` a single source that fails is a warning, whatever the failure (404, 403, 429, 5xx, timeout, reset, unreadable body) and however long it lasts. A cycle goes red for: more than half of the sources failing in that run (unchanged), a `SourceSetupError` (a source row with no URL or query, a source type with no adapter, our own database), or a fault in a later stage.
 
-**Why.** The run had no database access, so it reported "current-tier unavailable" nearly every day and live items never reached the vault. GitHub started the cron a median 7 hours late, some days after midnight UTC.
+**Why.** The old rules failed the run at 3 failures in a row with no success in 3 hours, and again after 48 hours without a success, until a source had been down 14 days. One dead press feed therefore kept `news-worker` red from 21 November to 1 December. The 2 December fixes retired that feed and covered sources down for 14 days; any other feed would still have cost up to 14 red days. An unreadable body never degraded at all, and neither did any status from the Reddit, Tumblr, GNews or site-watch adapters, whose messages the classifier did not recognise.
 
-**Alternatives.** Give the run a database key (a new secret, refused). Remove the cron, as the daily draft did (loses the backup when the clock is down). Keep both without a guard, as the daily draft first did (two paid agent sessions a day, and the publish job drops a second run's work when the first PR already merged).
+**A dead source stays visible.** A source with no success in over 48 hours logs a `source-dead:` warning and is named, with its days down, in the cycle stats (`deadSources`). Status page check N5 is yellow and lists it for as long as it is down, and turns red after 7 days like any standing yellow. Bluesky refusals and Reddit 429s used to be recorded as a successful empty poll; they now count as failures.
 
-**Reversal.** Remove the clock row and the `guard` job; the cron runs as before.
+**A hung source costs itself only.** The fetch-based adapters time out after 15 seconds, and any one source is cut off after 3 minutes. An RSS request's socket is closed half a second after its 10 second timeout: the parser's own timeout left it open, which kept the finished worker process alive.
+
+**A bad item costs itself only.** Items are read one by one. One that cannot be read or stored (no usable id, link or title, or an id too long for the index) is dropped, logged as `source-items-dropped` and counted in the cycle stats (`itemsMalformed`); a source whose items are all unusable counts as failed. Every database write has NUL bytes and half-cut emoji removed, because Postgres refuses the whole batch over one. A refused database write still turns the run red. The site watch saves a page's new hash only after its item is stored.
+
+**Alternatives.** Shorten the 14-day bar (still red for days with nothing to fix). Disable a source automatically (it would disappear from view and need a hand to bring it back).
+
+**Reversal.** Revert the commit.
 
 ---
 
@@ -43,6 +42,25 @@ Format: date, decision, why, alternatives considered, who approved.
 **Alternatives.** Deleting the crons (several edits to resume, and it does not cover the clock or `workflow_run`); disabling workflows in the GitHub UI (no record in the repo).
 
 **Reversal.** `node scripts/ops/set-switch.mjs <SWITCH> true --reason "..."`.
+
+---
+
+## 2026-12-12 — The Vault Run reads live items from the public feed and starts from the home clock
+
+**Decision (Claude, reversible).**
+- **Promotion reads the public feed.** Content Shift's first queue source is now `scripts/vault/current-tier-candidates.mjs`, which reads `/vault/live/tloas`. The charter's bar is unchanged (reported or confirmed, official or established source, heat 0.5 or more).
+- **The repo records what was dealt with.** Every item the run promotes, finds already covered or rejects gets a line in `supabase/seed/live-items-reviewed.txt` and is never offered again. A link the vault already cites does not hide an item, because one article often carries several stories; it is shown with the closest moments instead. The rest rotate, so each one comes up. The run cannot set `promoted_to`, which needs a database write, so a promoted story's live card stays up until it expires.
+- **The home clock starts the run** at the first tick at or after 16:07 UTC. GitHub's cron stays as the backup.
+- **One run a day.** A day runs from 16:07 to 16:07 UTC, and every start belongs to the day it was created in. The `guard` job (`scripts/vault/run-guard.mjs`) skips a clock or cron start when a run already finished that day, so the late cron doubles as one retry. A run started by a person always goes ahead.
+- **A run's colour does not say whether the day was done.** The publish job's `vault-day-done` step does: it succeeds when this run's agents pushed commits that reached a pull request, or when both agent sessions finished, even with nothing to publish. A gate failure afterwards does not undo it. An agent that was paused, failed or cut off by a usage cap has not finished; a capped session stays green, so `session-outcome.mjs` reports it as `limited` through the template's `session` output.
+- **An unreadable run history skips the start.** A second paid run is the costlier mistake, and the other starter comes later in the day.
+- **The cadence watchdog has two signals.** A day that no run finished, judged 22 hours in, and a red run, even when its day was done. It ignores starts the guard turned away.
+
+**Why.** The run had no database access, so it reported "current-tier unavailable" nearly every day and live items never reached the vault. GitHub started the cron a median 7 hours late, some days after midnight UTC.
+
+**Alternatives.** Give the run a database key (a new secret, refused). Remove the cron, as the daily draft did (loses the backup when the clock is down). Keep both without a guard, as the daily draft first did (two paid agent sessions a day, and the publish job drops a second run's work when the first PR already merged).
+
+**Reversal.** Remove the clock row and the `guard` job; the cron runs as before.
 
 ---
 
