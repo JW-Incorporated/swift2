@@ -8,7 +8,7 @@ import { parseArgs } from './args.mjs';
 import { auditFilms, auditText, originalImageUrl } from './audit.mjs';
 import { SAFE } from './camera.mjs';
 import { fittingBitrate, validateReel } from './encode.mjs';
-import { deadline, toolbox, within } from './limits.mjs';
+import { deadline, patiently, toolbox, within } from './limits.mjs';
 import { openOutput, outputName } from './output.mjs';
 import { arrivalFault, expectedTitle, pageFault, photoFault } from './page-check.mjs';
 import { checkedArchive, filmKey, inTurn, renderReel } from './render-reel.mjs';
@@ -253,6 +253,27 @@ describe('waits', () => {
     expect(exec).toHaveBeenCalledWith('ffmpeg', expect.any(Array), { timeoutMs: 600 });
     now = 1000;
     await expect(toolbox(clock, exec).ffmpeg([])).rejects.toThrow(/render took longer/);
+  });
+
+  it('asks again after a dropped connection or a busy server, then gives up', async () => {
+    const answer = (status: number, headers = {}) => ({
+      status: () => status,
+      headers: () => headers,
+    });
+    const waits: number[] = [];
+    const wait = async (ms: number) => void waits.push(ms);
+    const ask = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('socket hang up'))
+      .mockResolvedValueOnce(answer(429, { 'retry-after': '7' }))
+      .mockResolvedValue(answer(200));
+    expect((await patiently(ask, wait)).status()).toBe(200);
+    expect(waits).toEqual([1000, 7000]);
+    expect((await patiently(async () => answer(404), wait)).status()).toBe(404);
+    expect((await patiently(async () => answer(503), wait)).status()).toBe(503);
+    const dead = vi.fn().mockRejectedValue(new Error('gone'));
+    await expect(patiently(dead, wait)).rejects.toThrow('gone');
+    expect(dead).toHaveBeenCalledTimes(5);
   });
 
   it('says which program is missing or failed', async () => {

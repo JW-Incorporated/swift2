@@ -31,6 +31,30 @@ export async function within(ms, what, work, onLate = () => {}) {
   }
 }
 
+const pause = (ms) =>
+  new Promise((done) => {
+    setTimeout(done, ms);
+  });
+
+/**
+ * `ask()` again after a dropped connection, a 429 or a 5xx, waiting 1, 2, 4 and 8 s, or as long as the
+ * server says up to 20 s. Gives back the last answer, or throws the last error.
+ */
+export async function patiently(ask, wait = pause) {
+  for (let ms = 1000; ; ms *= 2) {
+    const last = ms > 8000;
+    let asked = 0;
+    try {
+      const response = await ask();
+      if (last || (response.status() !== 429 && response.status() < 500)) return response;
+      asked = Number(response.headers()['retry-after']) * 1000 || 0;
+    } catch (err) {
+      if (last) throw err;
+    }
+    await wait(Math.min(20_000, Math.max(ms, asked)));
+  }
+}
+
 /** A clock for the whole render: `left()` is the ms that remain, and throws once there are none. */
 export function deadline(ms = LIMITS.render, now = Date.now) {
   const end = now() + ms;

@@ -7,7 +7,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync } from 'node:fs';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { LIMITS } from './limits.mjs';
+import { LIMITS, patiently } from './limits.mjs';
 import { fitCards, unfitTitles } from './standing.mjs';
 import { installPageKit } from './page-kit.mjs';
 import { expectedTitle, pageFault } from './page-check.mjs';
@@ -48,17 +48,7 @@ async function cacheNetwork(context, dir) {
       return route.fulfill({ status, headers, body: await readFile(`${key}.bin`) }).catch(() => {});
     }
     try {
-      let response = await route.fetch({ timeout: 30_000 });
-      for (
-        let wait = 1000;
-        wait <= 8000 && (response.status() === 429 || response.status() >= 500);
-        wait *= 2
-      ) {
-        await new Promise((done) => {
-          setTimeout(done, wait);
-        });
-        response = await route.fetch({ timeout: 30_000 });
-      }
+      const response = await patiently(() => route.fetch({ timeout: 30_000 }));
       if (!response.ok()) return await route.continue();
       const body = await response.body();
       const headers = { ...response.headers() };
