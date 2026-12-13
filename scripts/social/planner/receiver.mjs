@@ -1,7 +1,7 @@
 // Is anybody there to take a finished reel? The format planner (social-format-planner.yml) turns it into a draft PR, and
 // only while a reel may become one. Without it a reel would be filmed, remembered as made and lost, and a script for a
 // date with it for the year. So this is asked before anything is filmed or remembered; a rehearsal does not need it.
-// No package and no generated file may be needed for it: due.mjs asks this before anything is installed.
+// No package and no file that is not in git may be needed for it: due.mjs asks this before anything is installed.
 import { readFileSync } from 'node:fs';
 import { LANE_SWITCHES, mayOpen } from '../lib/made-by.mjs';
 import { REEL_PLAN_ACCEPTED } from '../lib/reel-policy.mjs';

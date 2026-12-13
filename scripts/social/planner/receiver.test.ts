@@ -60,7 +60,7 @@ describe('without a receiver', () => {
 });
 
 describe('the workflow', () => {
-  it('can ask before anything is installed: due.mjs needs no package and no generated file', () => {
+  it('can ask before anything is installed: due.mjs needs no package and no file that is not in git', () => {
     const seen = new Set<string>();
     const walk = (file: string) => {
       if (seen.has(file)) return;
@@ -69,12 +69,14 @@ describe('the workflow', () => {
         if (from.startsWith('node:')) continue;
         expect(from, file).toMatch(/^\./);
         const next = path.resolve(path.dirname(file), from);
-        expect(next).not.toMatch(/generated/);
         walk(next);
       }
     };
     walk(path.join(ROOT, 'scripts/social/planner/due.mjs'));
-    expect([...seen].map((file) => path.basename(file))).toEqual(expect.arrayContaining(['receiver.mjs', 'made-by.mjs', 'piece-memory.mjs', 'outlet-label.ts']));
+    const files = [...seen].map((file) => path.relative(ROOT, file).replaceAll(path.sep, '/'));
+    const tracked = spawnSync('git', ['ls-files', '--', ...files], { cwd: ROOT, encoding: 'utf8' }).stdout.trim().split('\n');
+    expect([...tracked].sort()).toEqual([...files].sort());
+    expect(files.map((file) => path.basename(file))).toEqual(expect.arrayContaining(['receiver.mjs', 'made-by.mjs', 'piece-memory.mjs', 'outlet-label.ts']));
   });
   it('passes both switches to the job that films, and marks only a rehearsal as one', () => {
     const { jobs } = parse(readFileSync(path.join(ROOT, '.github/workflows/social-reel-planner.yml'), 'utf8'));
