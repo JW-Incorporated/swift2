@@ -24,7 +24,7 @@ const without = (item, keys) => Object.fromEntries(Object.entries(item).filter((
 /** The queue item inside a record. */
 export const pieceOf = (record) => without(record, STATE_FIELDS);
 
-async function readRecords(dir, required) {
+async function readRecords(dir, required, owns) {
   const out = new Map();
   const files = await readdir(dir).catch((err) => {
     if (required || err.code !== 'ENOENT') throw err;
@@ -32,19 +32,19 @@ async function readRecords(dir, required) {
   });
   for (const file of files.filter((f) => RECORD_RE.test(f))) {
     const data = JSON.parse(await readFile(path.join(dir, file), 'utf8'));
-    if (isReelItem(data)) out.set(file, data);
+    if (owns(data)) out.set(file, data);
   }
   return out;
 }
 
-/** Opens the ledger. With `required` an unreadable posted/ or failed/ throws: no ledger, no reel. */
-export async function openReelLedger({ root, now, required }) {
+/** Opens the ledger of one kind of piece. With `required` an unreadable posted/ or failed/ throws: no ledger, no reel. */
+export async function openReelLedger({ root, now, required, owns = isReelItem, idOf = (item) => item.reelId }) {
   const dirOf = (name) => path.join(root, 'social', name);
-  const posted = await readRecords(dirOf('posted'), required);
-  const failed = await readRecords(dirOf('failed'), required);
-  const open = await readRecords(dirOf(REEL_STATE_DIR), false);
+  const posted = await readRecords(dirOf('posted'), required, owns);
+  const failed = await readRecords(dirOf('failed'), required, owns);
+  const open = await readRecords(dirOf(REEL_STATE_DIR), false, owns);
   const json = (data) => `${JSON.stringify(data, null, 2)}\n`;
-  const nameOf = (item, platform) => reelRecordName(item.reelId, platform);
+  const nameOf = (item, platform) => reelRecordName(idOf(item), platform);
 
   const forget = async (file) => {
     await rm(path.join(dirOf(REEL_STATE_DIR), file), { force: true });

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 // @ts-expect-error — implementation is plain .mjs
 import { buildApprovalPrompt, sendApprovalPrompt, DISCORD_MESSAGE_HARD_CAP } from './approval-prompt.mjs';
@@ -77,6 +78,12 @@ describe('buildApprovalPrompt — minimal format (#5989)', () => {
     expect(msg.embeds).toHaveLength(1);
     expect(msg.embeds[0].image?.url).toContain('taylor-fearless-eras-inglewood-2023.jpg');
     expect(msg.flags).toBeUndefined();
+  });
+
+  it('shows the big claims a carousel binds, with their quotes', () => {
+    const [msg] = build([{ ...JOE_X, claims: [{ word: 'first', quotes: ['opens in Omaha', 'kicks off in Glendale'] }] }]) as unknown as Msg[];
+    expect(msg.content).toContain('CLAIM "first", backed by: opens in Omaha | kicks off in Glendale');
+    expect(readFileSync('.github/workflows/social-approval-notify.yml', 'utf8').match(/, claims\}/g)).toHaveLength(2);
   });
 
   it('an IG+X pair gets each caption in its own code box labelled only X / IG, and both images', () => {

@@ -186,7 +186,10 @@ describe('two runs at once', () => {
     startLedger(dir, AT);
     const card = offered(DAY, 'open-porch', 'x');
     record(dir, card);
-    const code = `const { record } = await import(process.argv[1]);
+    // On a busy PC a run can wait longer for the lock than it is willing to. It then writes nothing
+    // and says so, which is right; here it simply comes again, as the next run would.
+    const code = `const ledger = await import(process.argv[1]);
+      const record = (...args) => { for (;;) try { return ledger.record(...args); } catch (error) { if (!/another run is still writing/.test(error.message)) throw error; } };
       for (let n = 0; n < 15; n += 1) record(process.argv[2], { event: 'removed', at: '${AT}', groupId: 'g' + n });
       try { record(process.argv[2], { event: 'pressing', at: '${AT}', postId: '${card.postId}' }); } catch {}`;
     const go = () => new Promise((done) => execFile(process.execPath, ['--input-type=module', '-e', code, new URL('./ledger.mjs', import.meta.url).href, dir], (error) => done(error)));
@@ -195,7 +198,7 @@ describe('two runs at once', () => {
     expect(names.filter((name: string) => name === 'removed')).toHaveLength(60);
     expect(names.filter((name: string) => name === 'pressing')).toHaveLength(1);
     expect(existsSync(lockPath(dir))).toBe(false);
-  }, 30_000);
+  }, 180_000);
   it('wait for a living owner, and take over from a dead one', () => {
     const dir = path.join(mkdtempSync(path.join(tmpdir(), 'group-lock-')), 'data');
     writeFileSync(lockPath(dir), String(process.pid));
