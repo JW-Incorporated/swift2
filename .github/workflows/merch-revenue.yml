@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   generate-report:
+    # Paused 2026-12-12 unless MERCH_EXTRAS_ENABLED is 'true' (docs/AUTOMATION.md "Paused lanes").
+    if: vars.MERCH_EXTRAS_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       # Reuse the existing branch-and-PR token so this report goes through the

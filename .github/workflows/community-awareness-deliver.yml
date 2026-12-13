@@ -9,7 +9,7 @@
 #
 # Needs SUPABASE_*, DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL (same secret as
 # community-mailer), COMMUNITY_ACK_SECRET (optional). Kill switch: repo
-# variable AWARENESS_LANE_ENABLED=false. Any missing piece degrades to a
+# variable AWARENESS_LANE_ENABLED: runs only while it is `true`. Any missing piece degrades to a
 # clean no-op log line, same as community-mailer.
 name: community-awareness-deliver
 
@@ -28,7 +28,8 @@ permissions:
 
 jobs:
   deliver:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # Paused 2026-12-12 unless AWARENESS_LANE_ENABLED is 'true' (docs/AUTOMATION.md "Paused lanes").
+    if: vars.AWARENESS_LANE_ENABLED == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     # DISCORD_BOT_TOKEN lives in the main-only `social` environment. This job is plain run: steps
     # (no agent), and posts each card to its platform channel by id (scripts/lib/discord-route.mjs).

@@ -22,8 +22,8 @@
 // project will NEVER have a Reddit API key (docs/decisions.md): never add an
 // authenticated path, never propose one.
 //
-// Kill switch: repo VARIABLE `AWARENESS_LANE_ENABLED=false` stops the lane
-// (workflow checks it first; re-checked here). Unset means ON.
+// Kill switch: repo VARIABLE `AWARENESS_LANE_ENABLED`. The workflow runs only while
+// it is `true`; unset or `false` pauses the lane. This script's own re-check stops on `false`.
 //
 //   npx tsx scripts/community/awareness-scan.mjs [--dry-run]   # dry-run: no DB writes
 import { serviceClient } from '../lib/supabase.mjs';

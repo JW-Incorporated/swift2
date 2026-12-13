@@ -12,6 +12,10 @@
 # merch-revenue.yml and merch-awin-sync.yml (SOCIAL_POSTER_PAT + a PR that
 # waits on auto-merge-content.yml's required `build` check + check-drafts).
 #
+# A run that only re-confirmed the catalog opens no PR: author-catalogs.mjs leaves
+# the file alone until its `verifiedAt` stamps are 2 days old, then refreshes them
+# once, because the product page drops price and stock at 7 days.
+#
 # Per docs/SPEC.merch-autonomy.md §6.4 ("a batch of genuinely new products =
 # a drop"): when the plan's `added` list is non-empty, this job also authors
 # a social/inbox/*.json fact-sheet intent per new product from

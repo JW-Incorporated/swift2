@@ -99,6 +99,8 @@ const EXACT_TITLES = new Map([
   ["Watchdog: no Founders' Brief", 'no-founders-brief'],
   ['Watchdog: prod smoke check failing', 'prod-smoke-check-failing'],
   ['Watchdog: scheduled workflow(s) not succeeding', 'scheduled-workflows-not-succeeding'],
+  // Same handling: read the failed run, re-dispatch the workflow once.
+  ['Watchdog: Tidewatch collector not running or failing', 'scheduled-workflows-not-succeeding'],
   ['Watchdog: PR(s) stuck on a failing or missing check', 'prs-stuck'],
   ['Watchdog: Karen scanned but filed no tickets', 'karen-no-tickets'],
   ['Watchdog: routine-vault-run scheduled cadence', 'vault-run-cadence'],
