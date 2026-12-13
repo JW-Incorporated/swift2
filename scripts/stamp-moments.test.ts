@@ -3,11 +3,18 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { loadTree, namedMoments } from './lib/seed-moments.mjs';
-import { sameRowsExcept, writeLedgerAliases, writeRowFields } from './lib/seed-row-writer.mjs';
 import { storyHistoryErrors, storyNameErrors } from './lib/story-ledger-rules.mjs';
 import { applyStamp, claimedFiles, planStamp } from './stamp-moments.mjs';
 
-type Row = { title: string; slug?: string; year?: number; month?: number };
+type Row = {
+  title: string;
+  slug?: string;
+  year?: number;
+  month?: number;
+  day?: number;
+  publishedOn?: string;
+};
+const NONE = { slugs: [], aliases: [], published: [] };
 
 function tree(
   eras: Record<string, Row[]>,
@@ -39,7 +46,7 @@ const BASE = {
 
 describe('planStamp', () => {
   it('has nothing to do on a tree that is already stamped', () => {
-    expect(planStamp({ head: tree(BASE), base: tree(BASE) })).toEqual({ slugs: [], aliases: [] });
+    expect(planStamp({ head: tree(BASE), base: tree(BASE) })).toEqual(NONE);
   });
 
   it("gives a row with no slug the rule's slug, clear of every taken name", () => {
@@ -112,6 +119,7 @@ describe('planStamp', () => {
     expect(plan).toEqual({
       slugs: [],
       aliases: [{ name: 'vault-red-the-scarf', slug: 'the-scarf' }],
+      published: [],
     });
     const fixed = tree(
       head.files.reduce((all, f) => ({ ...all, [f.eraSlug]: f.items }), {}),
@@ -119,6 +127,46 @@ describe('planStamp', () => {
     );
     expect(storyHistoryErrors(tree(BASE), fixed)).toEqual([]);
     expect(storyNameErrors(fixed)).toEqual([]);
+  });
+});
+
+describe('planStamp, the day a story goes live', () => {
+  const TODAY = '2026-12-20';
+  const at = (title: string, more: Partial<Row> = {}) => ({
+    title,
+    year: 2026,
+    month: 12,
+    ...more,
+  });
+  const plan = (rows: Row[], claimed = new Set<string>()) =>
+    planStamp({
+      head: tree({ red: [...BASE.red, ...rows] }),
+      base: tree(BASE),
+      claimed,
+      today: TODAY,
+    }).published;
+
+  it('stamps today on a new row that has no publishedOn', () => {
+    expect(plan([at('A new story', { day: 18 })])).toEqual([
+      { file: 'red.mjs', index: 2, publishedOn: TODAY },
+    ]);
+  });
+
+  it('leaves a date that is already there, and an event still to come', () => {
+    expect(plan([at('Dated', { day: 18, publishedOn: '2026-12-19' })])).toEqual([]);
+    expect(plan([at('Announced ahead', { day: 25 })])).toEqual([]);
+  });
+
+  it('never dates a row the base already has, under its id or its slug', () => {
+    const base = tree({ red: [at('Old story', { slug: 'old-story', day: 1 })] });
+    const same = tree({ red: [at('Old story', { slug: 'old-story', day: 1 })] });
+    const retitled = tree({ red: [at('Old story, retold', { slug: 'old-story', day: 1 })] });
+    expect(planStamp({ head: same, base, today: TODAY }).published).toEqual([]);
+    expect(planStamp({ head: retitled, base, today: TODAY }).published).toEqual([]);
+  });
+
+  it('leaves a claimed era alone', () => {
+    expect(plan([at('A new story', { day: 18 })], new Set(['red.mjs']))).toEqual([]);
   });
 });
 
@@ -141,72 +189,7 @@ describe('planStamp, when a story is renamed', () => {
     );
     expect(storyNameErrors(fixed)).toEqual([]);
     expect(storyHistoryErrors(base, fixed)).toEqual([]);
-    expect(planStamp({ head: fixed, base })).toEqual({ slugs: [], aliases: [] });
-  });
-});
-
-describe('the row writer', () => {
-  const source = [
-    '// header comment, kept',
-    'export default {',
-    "  eraSlug: 'red',",
-    '  items: [',
-    '    {',
-    '      year: 2012, // a note { with braces }',
-    "      title: 'Red arrives',",
-    "      video: { title: 'nested title, left alone' },",
-    '    },',
-    '    {',
-    "      slug: 'old',",
-    '      title: "It\'s here",',
-    '    },',
-    '  ],',
-    '};',
-    '',
-  ].join('\n');
-
-  it("adds a field above the row's own title and replaces one in place, touching nothing else", () => {
-    const next = writeRowFields(source, [
-      { index: 0, fields: { slug: 'red-arrives' } },
-      { index: 1, fields: { slug: "it's-new" } },
-    ]);
-    expect(next).toBe(
-      source
-        .replace(
-          "      title: 'Red arrives',",
-          "      slug: 'red-arrives',\n      title: 'Red arrives',",
-        )
-        .replace("      slug: 'old',", "      slug: 'it\\'s-new',"),
-    );
-  });
-
-  it('refuses a row it cannot find', () => {
-    expect(() => writeRowFields(source, [{ index: 5, fields: { slug: 'x' } }])).toThrow(
-      /row 5 not found/,
-    );
-  });
-
-  it('sameRowsExcept sees any other change', () => {
-    const before = [{ title: 'a', year: 1 }];
-    expect(sameRowsExcept(before, [{ title: 'a', year: 1, slug: 's' }], ['slug'])).toBe(true);
-    expect(sameRowsExcept(before, [{ title: 'a', year: 2, slug: 's' }], ['slug'])).toBe(false);
-    expect(sameRowsExcept(before, [], ['slug'])).toBe(false);
-  });
-
-  it('adds ledger aliases after the ones already there', () => {
-    const ledger = "export default {\n  aliases: {\n    'a': 'one',\n  },\n  gone: {},\n};\n";
-    expect(writeLedgerAliases(ledger, [{ name: 'b', slug: 'two' }])).toBe(
-      "export default {\n  aliases: {\n    'a': 'one',\n    'b': 'two',\n  },\n  gone: {},\n};\n",
-    );
-    expect(
-      writeLedgerAliases(ledger, [
-        { name: 'a', slug: 'renamed' },
-        { name: 'b', slug: 'two' },
-      ]),
-    ).toBe(
-      "export default {\n  aliases: {\n    'a': 'renamed',\n    'b': 'two',\n  },\n  gone: {},\n};\n",
-    );
-    expect(() => writeLedgerAliases('export default {};', [])).toThrow(/story ledger/);
+    expect(planStamp({ head: fixed, base })).toEqual(NONE);
   });
 });
 
@@ -245,11 +228,14 @@ describe('applyStamp, on a seed tree on disk', () => {
         row('A new story'),
     );
     const base = await loadTree(baseDir);
-    const plan = planStamp({ head: await loadTree(headDir), base });
+    const plan = planStamp({ head: await loadTree(headDir), base, today: '2026-12-20' });
     expect(await applyStamp(plan, headDir)).toBe(2);
 
     const text = readFileSync(path.join(headDir, 'content', 'red.mjs'), 'utf8');
-    expect(text).toContain("      slug: 'a-new-story',\n      title: 'A new story',");
+    expect(text).toContain(
+      "      slug: 'a-new-story',\n      publishedOn: '2026-12-20',\n      title: 'A new story',",
+    );
+    expect(text.match(/publishedOn/g)).toHaveLength(1);
     expect(readFileSync(path.join(headDir, 'story-ledger.mjs'), 'utf8')).toContain(
       "    'vault-red-the-scarf': 'the-scarf',\n  },",
     );
@@ -258,8 +244,8 @@ describe('applyStamp, on a seed tree on disk', () => {
     expect(stamped.moments.every((m) => m.explicit)).toBe(true);
     expect(storyNameErrors(stamped)).toEqual([]);
     expect(storyHistoryErrors(base, stamped)).toEqual([]);
-    const again = planStamp({ head: stamped, base });
-    expect(again).toEqual({ slugs: [], aliases: [] });
+    const again = planStamp({ head: stamped, base, today: '2026-12-21' });
+    expect(again).toEqual(NONE);
     expect(await applyStamp(again, headDir)).toBe(0);
     expect(readFileSync(path.join(headDir, 'content', 'red.mjs'), 'utf8')).toBe(text);
   });

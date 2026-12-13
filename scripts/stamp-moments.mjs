@@ -10,9 +10,12 @@
 //     rule's slug instead.
 //   - An id or slug the base published that would stop working gets an alias in
 //     the story ledger, when the row can still be told apart.
+//   - A row that is new against the base and has no `publishedOn` gets today's
+//     date (UTC), the day it goes live (scripts/lib/published-on.mjs).
 // It never touches an era claimed in .github/content-ownership.json, never
-// edits anything but `slug` lines and ledger aliases, and re-imports every file
-// it is about to write: if a row differs in any other way, nothing is written.
+// edits anything but `slug` and `publishedOn` lines and ledger aliases, and
+// re-imports every file it is about to write: if a row differs in any other
+// way, nothing is written.
 //
 //   node scripts/stamp-moments.mjs [--base <ref>] [--check]
 //   --check   say what would be written and exit 1 if anything would be
@@ -23,6 +26,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MANIFEST_FILE, fileEra, parseManifest } from './check-content-ownership.mjs';
 import { baseRefFrom, loadBothTrees } from './check-story-urls.mjs';
 import { runMain } from './lib/cli.mjs';
+import { publishedOnErrors } from './lib/published-on.mjs';
 import { LEDGER_FILE, SEED_ROOT, loadLedger, namedMoments } from './lib/seed-moments.mjs';
 import { sameRowsExcept, writeLedgerAliases, writeRowFields } from './lib/seed-row-writer.mjs';
 import { missingAliases } from './lib/story-ledger-rules.mjs';
@@ -38,10 +42,12 @@ export function claimedFiles(manifest, files) {
 
 /**
  * What a run would write: `{ slugs: [{ file, index, slug, was }], aliases:
- * [{ name, slug }] }`. Pure: `head` and `base` are loadTree() results.
+ * [{ name, slug }], published: [{ file, index, publishedOn }] }`. Pure: `head`
+ * and `base` are loadTree() results, `today` a UTC YYYY-MM-DD date.
  */
-export function planStamp({ head, base, claimed = new Set() }) {
+export function planStamp({ head, base, claimed = new Set(), today = utcToday() }) {
   const baseIds = new Set(base.moments.map((m) => m.id));
+  const baseNames = new Set(base.moments.map((m) => m.slug));
   const baseSlugs = new Set(base.moments.filter((m) => m.explicit).map((m) => m.slug));
   const ids = new Map(head.moments.map((m) => [m.id, m]));
   const retired = new Set([...Object.keys(head.ledger.aliases), ...Object.keys(head.ledger.gone)]);
@@ -82,7 +88,18 @@ export function planStamp({ head, base, claimed = new Set() }) {
     ...head,
     moments: named.map((m) => ({ ...m, explicit: m.explicit || !claimed.has(m.file) })),
   };
-  return { slugs, aliases: missingAliases(base, after) };
+  // A row the base knows by neither name is new: it goes live with this change.
+  // Skipped when today would not be a valid value (an event still to come).
+  const published = named
+    .filter((m) => !claimed.has(m.file) && !baseIds.has(m.id) && !baseNames.has(m.slug))
+    .filter((m) => m.item.publishedOn === undefined || m.item.publishedOn === null)
+    .filter((m) => publishedOnErrors({ ...m.item, publishedOn: today }, today).length === 0)
+    .map((m) => ({ file: m.file, index: m.index, publishedOn: today }));
+  return { slugs, aliases: missingAliases(base, after), published };
+}
+
+function utcToday() {
+  return new Date().toISOString().slice(0, 10);
 }
 
 const importItems = async (file) => (await import(pathToFileURL(file).href)).default;
@@ -92,21 +109,31 @@ export async function applyStamp(plan, seedRoot = SEED_ROOT) {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'stamp-moments-'));
   const writes = [];
   try {
-    for (const file of new Set(plan.slugs.map((s) => s.file))) {
+    const rows = [
+      ...plan.slugs.map((s) => ({ file: s.file, index: s.index, fields: { slug: s.slug } })),
+      ...(plan.published ?? []).map((p) => ({
+        file: p.file,
+        index: p.index,
+        fields: { publishedOn: p.publishedOn },
+      })),
+    ];
+    for (const file of new Set(rows.map((r) => r.file))) {
       const real = path.join(seedRoot, 'content', file);
-      const edits = plan.slugs
-        .filter((s) => s.file === file)
-        .map((s) => ({ index: s.index, fields: { slug: s.slug } }));
+      // One edit per row: the writer places each row from the original text.
+      const byRow = new Map();
+      for (const r of rows.filter((r) => r.file === file))
+        byRow.set(r.index, { ...byRow.get(r.index), ...r.fields });
+      const edits = [...byRow].map(([index, fields]) => ({ index, fields }));
       const next = writeRowFields(readFileSync(real, 'utf8'), edits);
       const probe = path.join(tmp, file);
       writeFileSync(probe, next);
       const before = (await importItems(real)).items;
       const after = (await importItems(probe)).items;
       const kept =
-        sameRowsExcept(before, after, ['slug']) &&
-        edits.every((e) => after[e.index].slug === e.fields.slug);
+        sameRowsExcept(before, after, ['slug', 'publishedOn']) &&
+        edits.every((e) => Object.entries(e.fields).every(([k, v]) => after[e.index][k] === v));
       if (!kept)
-        throw new Error(`${file}: writing slugs would change something else; nothing was written`);
+        throw new Error(`${file}: stamping would change something else; nothing was written`);
       writes.push([real, next]);
     }
     if (plan.aliases.length > 0) {
@@ -149,22 +176,23 @@ async function main() {
     console.log(`slug   ${s.file}[${s.index}] ${s.slug}${s.was ? ` (replaces "${s.was}")` : ''}`);
   }
   for (const a of plan.aliases) console.log(`alias  ${a.name} -> ${a.slug}`);
+  for (const p of plan.published) console.log(`live   ${p.file}[${p.index}] ${p.publishedOn}`);
   if (claimed.size > 0)
     console.log(`stamp-moments: left alone (claimed): ${[...claimed].join(', ')}`);
-  const total = plan.slugs.length + plan.aliases.length;
+  const total = plan.slugs.length + plan.aliases.length + plan.published.length;
   if (total === 0) {
     console.log('stamp-moments: nothing to stamp.');
     return 0;
   }
   if (argv.includes('--check')) {
     console.log(
-      `stamp-moments: ${total} name(s) not written down yet. Run \`npm run stamp:moments\`.`,
+      `stamp-moments: ${total} thing(s) not written down yet. Run \`npm run stamp:moments\`.`,
     );
     return 1;
   }
   const files = await applyStamp(plan);
   console.log(
-    `stamp-moments: wrote ${plan.slugs.length} slug(s) and ${plan.aliases.length} alias(es) in ${files} file(s).`,
+    `stamp-moments: wrote ${plan.slugs.length} slug(s), ${plan.aliases.length} alias(es) and ${plan.published.length} publish date(s) in ${files} file(s).`,
   );
   return 0;
 }

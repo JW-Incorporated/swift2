@@ -247,8 +247,8 @@ than steps 2-3 above, not the same research-then-write loop:**
    `docs/specs/2026-12-12-findable-pages.md` §3): unique across every era,
    and never changed on an item that already exists, whatever happens to
    its headline. The publish job's stamper (`scripts/stamp-moments.mjs`)
-   writes one for a row that lacks it and records the old link when a
-   headline changes.
+   writes one for a row that lacks it, dates a new row that has no
+   `publishedOn`, and records the old link when a headline changes.
 5. **Add the item to the review list**, in the same commit: one line at the end
    of `supabase/seed/live-items-reviewed.txt`, `<id> promoted <UTC date> <title>`.
    That line is the only thing that stops the script offering it again. Do not try to set `promoted_to`; it needs a database write

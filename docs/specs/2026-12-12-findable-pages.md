@@ -69,7 +69,7 @@ No prompt or template mentions a moment slug today; the 181 current-era slugs ex
 - **The CI check in §4.3 protects the gap.** A row's effective slug is frozen from the moment it is on `main`, stamped or not: a PR that would change it fails and names the fix (`npm run stamp:moments`, or the alias line).
 - What still fails a PR: a duplicate or malformed explicit slug on a row that is not new, and removing or renaming a published slug without a ledger entry. Both are deliberate acts. The prompts and `_example.mjs` now ask for a slug, but nothing depends on them.
 
-**`publishedOn` is not stamped yet.** #7650 (`fix/honest-freshness-stamp`, open at the time of writing) makes `publishedOn` required on newer moments and relies on a prompt line to get it written. The stamper is the place to cure that (its row writer takes any field), but 2a does not write a field that no merged code reads: whichever of the two PRs lands second adds the one field. Both edit `validate-content.mjs`, `sync-longlive-content.mjs` and the schema fingerprint, so the second one rebases. Story pages use `publishedOn` as `datePublished` and sitemap `lastmod` (§6.4).
+**The stamper also writes `publishedOn`.** #7650 made `publishedOn` (the UTC day a moment went live) required on newer moments and relied on a prompt line to get it written. A row that is new compared with the base and has none gets today's date, unless its event is still to come (the validator rejects a publish day before the event). Rows the base already has are never dated. Both PRs changed the content schema and each took fingerprint 7; merged, it is 8. Story pages use `publishedOn` as `datePublished` and sitemap `lastmod` (§6.4).
 
 ### 3.5 Everything keyed on a slug or id, and what 2a did to each
 
@@ -86,7 +86,7 @@ Found by two sweeps of `scripts/`, `apps/`, `packages/`, `supabase/`, `.github/`
 | `apps/web/lib/longlive/era-page-moments.ts` `LEADS_ITS_DAY` | slug | Unchanged: all three rows already had slugs |
 | `apps/worker/src/extract/context-loader.ts` | only moments that have a slug | No code change. 4 more current-era rows qualify (177 → 181); it keeps at most 3 candidates, so the model's input does not grow |
 | `scripts/social/lib/site-item-reference.mjs` | understood `?item=vault-…` only | Resolves `?item=` and `/story/` by id, slug or alias (§9) |
-| `getContentItemByIdOrSlug` (web, `reader-snapshot/queries.ts`, the mobile shim) | id, then slug | Adds the alias step (`ContentItem.aliases`; schema fingerprint bumped) |
+| `getContentItemByIdOrSlug` (web, `reader-snapshot/queries.ts`, the mobile shim) | id, then slug | Adds the alias step (`ContentItem.aliases`; schema fingerprint 8) |
 | `scripts/validate-content.mjs`, `scripts/sync-longlive-content.mjs` | no moment slug checks; slug copied if present | The rules of §3.2 and §4.3; every moment is emitted with its effective slug and aliases |
 | Prompts and templates: `docs/agents/runner-prompts/vault-lanes/1-content-shift.md`, `docs/agents/content-shift.md`, `supabase/seed/content/_example.mjs`, `docs/content-ops/depth-push.md` | no slug instruction | Ask for one; nothing depends on them |
 
@@ -275,7 +275,7 @@ Slice 2a, all met:
 - [x] Every consumer in §3.5 is migrated, with the before/after tests: exemptions, review keys, tidewatch keys, content-engine keys and posted links are unchanged.
 - [x] The ledger holds all 833 pre-backfill ids; a name the ledger retired opens its moment through the reader's lookup (tests on the snapshot queries and on a seed tree).
 - [x] `check:story-urls` fails a change that drops or reuses a published slug **or strands a published id**, and passes one that adds a row with no slug.
-- [x] The stamper runs in the vault publish job, skips claimed eras and loads under plain node; a run with nothing to stamp changes no file. `site-item-reference` resolves id, slug, alias and `/story/` links.
+- [x] The stamper runs in the vault publish job, skips claimed eras, dates new rows and loads under plain node; a run with nothing to stamp changes no file. `site-item-reference` resolves id, slug, alias and `/story/` links.
 
 Slice 2b (#6306):
 
