@@ -93,10 +93,17 @@ npm run news --workspace @swift2/worker
   every held target that ends visible (quality cures included); the
   `merge_released` log line marks the writing-judge subset. A held item still absorbs
   new stories about its event (#7350).
-  (`isQualityHoldReason`); a target held for significance, a cap, a retire or
-  any other reason stays held. Each merge logs `news-worker: dedupe: merged ...`
-  and a kept hold `merge_kept_hold ...` (ids and reason codes only); a held item
-  still absorbs new stories about its event (#7350).
+  With `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`, a story matched to an item held for importance
+  (`not_notable:*`) or wording (`writing_quality:*`) does not merge into it at all: `src/extract/held-recovery.ts`
+  judges the new story on its own facts and sources. If it publishes, the held row points at it (`merged_into`); if
+  not, the held row stays as it was. Refused: redline text in either story, an event over 3 days old, an event another
+  row has retracted, retired, capped or redlined, and any judgement after the model rejected the event twice (counted in
+  `significance_verdict.recoveries`; a pass is not counted). An error after the judgement counts as a `v2_attempts` try. Logs: `news-worker: held_recovery action=<kept|matched_other|stand_alone|published> ...`;
+  counters `heldRecovered`, `heldRecoveryRedirected`, `heldRecoveryKept` (by reason); a kept story's outcome is
+  `merged` with detail `held_kept:<reason>`.
+  A draft held only for its headline gets one more try
+  (`src/extract/headline-retry.ts`): `news-worker: headline_retry ...`, counters
+  `headlineRetries` and `headlineRetryPassed`.
 - Story-grouping rule v2 (`packages/shared/src/news/cluster-v2.ts`, switch in
   `src/pipeline/cluster-v2-shadow.ts`, docs/decisions.md 2026-12-02):
   `NEWS_CLUSTER_V2` = `shadow` (default when unset; an unknown value is shadow
