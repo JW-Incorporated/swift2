@@ -153,6 +153,8 @@ describe('runExtractStage records one extract outcome per story', () => {
       ['publishes when both state it equally well', AWARD, [fact('f1', 'TMZ', `${AWARD}!`), fact('f2', 'Variety', `${AWARD}.`)], ['f2']],
       ['holds when the headline rests on their fact, wherever it stands', 'Taylor wants a Tony award, source says', [fact('f1', 'Variety', 'Taylor attended the dinner.'), fact('f2', 'Yahoo', 'A source told Page Six that Taylor wants a Tony award.')], 'held'],
       ['holds a headline that credits them', 'Taylor tells Page Six about her award', [fact('f1', 'Variety', 'Taylor won an award.')], 'held'],
+      ['holds a story whose only fact was confirmed to them', 'Taylor Swift will present at the Grammys', [fact('f1', 'Yahoo', 'A rep confirmed to Page Six that Taylor Swift will present at the Grammys.')], 'held'],
+      ['drops a side fact that puts a court word next to their credit', AWARD, [fact('f1', 'Variety', `${AWARD}.`), fact('f2', 'Yahoo', 'TMZ obtained the court documents.')], ['f1']],
       ['publishes news about them', 'Taylor sues the Daily Mail', [fact('f1', 'Variety', 'Taylor sues the Daily Mail over photos.')], ['f1']],
     ])('%s', async (_name, headline, facts, expected) => {
       const got = await extract(headline, facts);

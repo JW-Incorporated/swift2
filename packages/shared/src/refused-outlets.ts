@@ -57,28 +57,40 @@ export function isRefusedOutletName(name: string | null | undefined): boolean {
   return isListedName(text) || isListedName(text.split(/\s+(?:on|via)\s+/i)[0]!);
 }
 
-/** Who a fact is credited to can name several outlets ("Yahoo (Page Six)", "Page Six via Yahoo"): one refused is enough. */
-function isRefusedAttribution(attribution: string): boolean {
-  return attribution.split(/[()/|,;]|\s+(?:via|citing|on|and)\s+/i).some((part) => isListedName(part.replace(/\s+(?:reports?|exclusive|interview)\s*$/i, '').trim())) || creditsRefusedOutlet(attribution);
+const anyCase = (text: string): string => text.replace(/[a-z]/gi, (letter) => `[${letter.toLowerCase()}${letter.toUpperCase()}]`);
+const NAME_PATTERNS = REFUSED_OUTLETS.flatMap(({ hosts, names }) => [
+  ...hosts.map((host) => anyCase(host.replace(/\./g, '\\.'))),
+  ...names.flatMap((name) => [name, name.toUpperCase()])
+    .map((name) => name.replace('!', '!?').replace(/^Us(?= Weekly)/, 'U[Ss]').replace(/Magazine$/, '[Mm]agazine').replace(/^TMZ/, anyCase('TMZ')).replace(/ /g, '[\\s-]*')),
+]).sort((a, b) => b.length - a.length).join('|');
+/** Case matters in a sentence: "Us Weekly" is an outlet, "keep in touch weekly" is not. */
+const NAMED = new RegExp(`\\b(?:${NAME_PATTERNS})(?!\\w)`, 'g');
+const NAMED_ANY_CASE = new RegExp(NAMED.source, 'gi');
+
+// What makes an outlet a party to a dispute stands right next to its name (§). A dispute word elsewhere in
+// the sentence proves nothing: "TMZ obtained the court documents", "a source denied to Page Six that...".
+const THE = String.raw`\s+(?:(?:the|an?|british|uk|gossip|tabloid|outlet|site|website|magazine|newspaper|publishers?|owners?|of)\s+)*`;
+const DEMAND = String.raw`\s+(?:not\s+)?to\s+(?:remove|take|stop|delete|correct|retract|apologi[sz]e|cease|pay|drop|leave|issue|pull|publish|hand)\b`;
+const DISPUTES: readonly RegExp[] = [
+  // Done to it: "sues §", "a case against §", "a cease and desist letter to §", "an apology from §", "told § to remove", "takes § to court".
+  new RegExp(String.raw`\b(?:against|su(?:e|es|ed|ing)|vs?\.?|versus|(?:blast|slam|bann?|order|condemn|boycott|threaten|beat|defeat|mock|roast|denounc|criticiz|criticis|accus|rip|nam)(?:s|e|es|ed|p?ing|ped|ning)?|call(?:s|ed|ing)?\s+out|(?:back|out|aim)\s+at|complain(?:s|ed|ts?)?\s+about|(?:win|victory)\s+over|(?:su(?:e|es|ed|ing)|suit|lawsuit|legal\s+\w+)\s+over|(?:desist|legal|warning)(?:\s+(?:letters?|notices?|threats?|orders?))?\s+to|(?:apology|retraction|correction|damages|payout|settlement)\s+from|(?:settle[sd]?|settlement|feud|dispute|battle|fight)\s+with)${THE}§`, 'gi'),
+  new RegExp(String.raw`\b(?:told|tells?|telling|ask(?:s|ed)?|urge[sd]?|warn(?:s|ed)?)${THE}§(?=${DEMAND})|\b(?:tak(?:e|es|ing)|took)${THE}§(?=\s+to\s+court\b)|\b(?:sen[dt]s?|serve[sd]?)${THE}§(?=\s+(?:with\s+)?(?:an?\s+)?(?:cease|legal|lawsuit)\b)`, 'gi'),
+  // Done by it as a party: "§ apologized", "§ must remove", "§ lost its appeal", "the § lawsuit".
+  /§(?:['’]s)?(?:\s+(?:publishers?|owners?|editors?|libel|defamation|privacy|court|has|have|had|was|is|been|being|must|will|also|publicly|formally|finally|later|agree[sd]?|to|issue[sd]?|reach(?:es|ed)?|an?|its|the))*\s+(?:apolog\w+|retract\w*|corrected|corrects|correction|remov\w+|delet\w+|settle\w*|los(?:t|es?|ing)|pa(?:ys?|id)\s+(?:(?:taylor|swift|her)\b(?!['’])|damages|[$£])|appeal\w*|den(?:y|ies|ied)\s+(?:wrongdoing|liability|it|any|the)|sued|(?:ordered|banned|accused)\s+(?:to|of|by|from|over)|t(?:akes?|ook|aken)\s+down|law\s?suits?|suit|case)\b/gi,
+];
+
+function mentionsAsSource(text: string, named: RegExp): boolean {
+  let rest = text.replace(/§/g, '').replace(named, '§').replace(/§(?:,\s+(?:the\s+)?§)*,?\s+(?:and|or|&)\s+(?:the\s+)?§(?=\s*(?:$|[.,;:]|(?:over|for|after|in|on|from|to)\b))/gi, '§');
+  for (const dispute of DISPUTES) rest = rest.replace(dispute, '');
+  return rest.includes('§');
 }
 
-// Case matters: "Us Weekly" is an outlet, "keep in touch weekly" and "told US magazine Variety" are not.
-const CREDIT_NAME = new RegExp(`\\b(?:${REFUSED_OUTLETS.flatMap((outlet) => [...outlet.hosts, ...outlet.names])
-  .sort((a, b) => b.length - a.length).map((name) => name.replace(/\./g, '\\.').replace('!', '!?').replace(/^Us(?= ?Weekly)/, 'U[Ss]').replace(/ /g, '\\s*')).join('|')})(?!\\w)`, 'g');
-const CREDIT_BEFORE = /\b(?:(told|tells?|telling)|according to|per|via|citing|cites|reported by|obtained by|interview (?:with|for)|(?:spoke|speaks|speaking) (?:to|with))\s+(?:[\w.'’&!]+(?:\s+[\w.'’&!]+){0,2}\s+and\s+)?(?:(?:the|an?)\s+)?(?:(?:outlet|tabloid|gossip site|website|magazine)\s+)?$/i;
-const CREDIT_AFTER = /^(?:\s+(?:exclusively|first|also|has|have|previously))*\s+(?:reports|reported|says?|said|writes|wrote|claims|claimed|reveals|revealed|confirms|confirmed|alleges|alleged)\b|^(?:['’]s)?\s+(?:interview|exclusive|sources?|insiders?)\b/i;
+// A stored fact is JSON: any field can be something other than text.
+const asText = (value: unknown): string => (typeof value === 'string' ? value : '');
 
-/** True when a sentence credits a refused outlet ("told Page Six", "TMZ reports"). Only naming one is not a credit: "Taylor sues the Daily Mail" is news about it. */
+/** True when a sentence names a refused outlet as anything but a party to a dispute ("Taylor sues the Daily Mail"): whatever the wording, its word is what the sentence rests on. */
 export function creditsRefusedOutlet(text: string | null | undefined): boolean {
-  for (const match of (text ?? '').matchAll(CREDIT_NAME)) {
-    const after = text!.slice(match.index + match[0].length);
-    if (CREDIT_AFTER.test(after)) return true;
-    const before = CREDIT_BEFORE.exec(text!.slice(0, match.index));
-    if (!before) continue;
-    // "told the Daily Mail to remove the photos" is an order to the outlet, not a quote in it.
-    if (!(before[1] && /^\s+(?:not\s+)?to\b/i.test(after))) return true;
-  }
-  return false;
+  return mentionsAsSource(asText(text), NAMED);
 }
 
 /** True when the source's link or its outlet name belongs to a refused outlet. A Google News link names the publisher only. */
@@ -88,12 +100,13 @@ export function isRefusedSource(source: { name?: string | null; outletName?: str
 
 /** The facts that do not rest on a refused outlet's word, by their attribution or in the claim itself. */
 export function withoutRefusedFacts<T extends { attribution?: string | null; claim?: string | null }>(facts: readonly T[]): T[] {
-  return facts.filter((fact) => !isRefusedAttribution(fact?.attribution ?? '') && !creditsRefusedOutlet(fact?.claim));
+  return facts.filter((fact) => !mentionsAsSource(asText(fact?.attribution), NAMED_ANY_CASE) && !creditsRefusedOutlet(fact?.claim));
 }
 
-/** True for an article itself: its link, or the " - Outlet" ending Google News puts on a headline. */
+/** True for an article itself: its link, or the " - Outlet" ending Google News puts on a headline. Any other link names its own publisher. */
 export function isRefusedArticle(article: { title: string; url?: string | null }): boolean {
   if (isRefusedUrl(article.url)) return true;
+  if (!/^https?:\/\/news\.google\.com\//i.test(article.url ?? '')) return false;
   const outlet = /\s[-|–—]\s+([^|–—]+?)\s*$/u.exec(article.title)?.[1];
   return isRefusedOutletName(outlet) || isRefusedOutletName(outlet?.split(/\s-\s/).at(-1));
 }

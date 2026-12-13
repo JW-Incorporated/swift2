@@ -58,6 +58,174 @@ describe('refused outlets', () => {
     expect(creditsRefusedOutlet(claim)).toBe(false);
   });
 
+  it.each([
+    'A rep confirmed to Page Six that Taylor Swift will present at the Grammys.',
+    'A friend revealed to Page Six that the dress was custom.',
+    'Her stylist shared with Us Weekly that the dress was custom.',
+    'TMZ obtained the guest list.',
+    'TMZ broke the news of the dinner.',
+    'TMZ published photos of the dinner.',
+    'TMZ has learned that Taylor left early.',
+    'Page Six noted the plaid outfit.',
+    'Page Six spotted Taylor at the dinner.',
+    'A Page Six report said Taylor left early.',
+    "Page Six's report says Taylor left early.",
+    'A friend told People, TMZ and E! News about the party.',
+    'PAGE SIX reported that Taylor left early.',
+    'PageSix.com reported that Taylor left early.',
+    'Taylor left early, DailyMail.com reported.',
+    'A source denied to Page Six that Taylor is engaged.',
+    'TMZ obtained the court documents.',
+    'A judge told TMZ the hearing was moved.',
+    "Page Six was first with Swift's Rhode Island guest list.",
+    'Photos on TMZ show Swift leaving Electric Lady Studios.',
+    'Swift was seen at Nobu on Friday, Us Weekly says.',
+    "In Touch Weekly's insider says the couple is house hunting.",
+    'An insider dished to Radar Online about the wedding.',
+    'Per the Daily Mail, Kelce flew to Nashville on Sunday.',
+    'Speaking with Hollywood Life, a friend praised Swift.',
+    'The couple is engaged (via TMZ).',
+    'TMZ has video of Swift arriving at Arrowhead.',
+    'OK! Magazine quoted a pal as saying Swift is overjoyed.',
+    "Swift's brother gave an interview to Us Weekly.",
+    'Court papers reviewed by TMZ show the stalker was arrested.',
+    'A lawyer for the stalker spoke to Page Six.',
+    'Swift denies the split, sources close to her tell Us Weekly.',
+    'A judge granted Swift the restraining order, TMZ was first to report.',
+    'Legal documents seen by the Daily Mail list Swift as the buyer.',
+    "Swift's attorney said in a statement to TMZ that the claim is false.",
+    'Exclusive from Page Six: Swift books the Plaza.',
+    'In an exclusive for Us Weekly, her stylist explained the dress.',
+    'Footage published by MailOnline shows Swift at the airport.',
+    "US Weekly's cover story claims Swift is planning a June wedding.",
+    'TMZ: Swift and Kelce got a marriage licence.',
+    'Swift settled with a former landlord, according to RadarOnline.com.',
+    'The trial date was moved, Page Six understands.',
+    'A rep denied the pregnancy rumor to the Daily Mail.',
+    'TMZ cameras caught Swift outside the studio.',
+    'Per tmz.com, the tour bus was delayed.',
+    'HollywoodLife was told the album is finished.',
+    'Dailymail.co.uk has photos of the new house.',
+    'Sources told Page Six that Swift is suing her former manager.',
+    'TMZ court documents show Swift bought the house next door.',
+    "TMZ accused Swift's team of hiding the guest list.",
+    "Swift's accuser sat down with the Daily Mail.",
+    'Court filings first surfaced on TMZ on Tuesday.',
+    'Swift won the appeal, her attorney tells TMZ.',
+    "The lawsuit, which Page Six reviewed, names Swift's landlord.",
+    'A judge dismissed the case, per Us Weekly.',
+    'Swift settled the suit for an undisclosed sum, the Daily Mail has learned.',
+    "Us Weekly breaks down Swift's wedding plans.",
+    'A pal gushed to In Touch Weekly that Swift is in love.',
+    'Hollywood Life rounded up the guest list.',
+    'The photos, taken by a Daily Mail photographer, show Swift in Rhode Island.',
+    'Swift sued her former manager, TMZ and People reported.',
+    'The stalker was ordered to stay away from Swift, TMZ reports.',
+    'Swift was caught on camera in clips shared by TMZ Sports.',
+    "The Daily Mail's royal editor says Swift was invited.",
+    "Radar Online's source insists Swift is done with touring.",
+    'A rep for Swift declined to comment to Page Six.',
+    'Page Six exclusively reveals that Swift chose Dior.',
+    'Swift took legal action against a fan site, Page Six reported.',
+    'The feud is over, a friend told OK! magazine.',
+    'As seen in Us Weekly, Swift wore vintage Chanel.',
+    'Swift complained to Page Six that the guest list leaked.',
+    'Taylor sues the Daily Mail and TMZ reports she is furious.',
+  ])('drops the fact: %s', (claim) => {
+    expect(withoutRefusedFacts([{ claim, attribution: 'Yahoo' }])).toEqual([]);
+  });
+
+  it.each([
+    'Taylor Swift filed suit against the Daily Mail over a fabricated interview.',
+    "Swift's lawyers sent a cease and desist letter to TMZ.",
+    'A London court ordered the Daily Mail to pay Swift damages.',
+    'Swift won her defamation case against Radar Online.',
+    'The Daily Mail apologized to Swift for a false story.',
+    'Us Weekly retracted its story about Swift.',
+    "Swift's publicist Tree Paine blasted Page Six for a false report.",
+    'Swift called out TMZ on Instagram.',
+    'Tree Paine accused the Daily Mail of inventing quotes.',
+    'The Daily Mail must remove the photos, a judge ruled.',
+    'Swift is suing Page Six, Variety reported.',
+    'TMZ agreed to settle with Swift.',
+    'The label briefs us weekly on the release.',
+    'The credits appear on page six of the liner notes.',
+    'Swift joined a lawsuit against the Daily Mail publisher.',
+    'Swift banned TMZ from the premiere.',
+    'Swift sues TMZ over drone photos, court filings show.',
+    'The Daily Mail lost its appeal against Swift.',
+    "Kelce's team demanded a correction from Us Weekly.",
+    'Swift sent legal letters to the Daily Mail and Page Six.',
+    'MailOnline paid Swift damages and took down the article.',
+    'People told fans that Swift stays in touch weekly with her band.',
+    'Taylor Swift takes the Daily Mail to court over a fake interview.',
+    'Taylor Swift slams TMZ for flying a drone over her home.',
+    'Judge rules for Taylor Swift in Daily Mail privacy case.',
+    'The Daily Mail has been ordered to pay Swift 100,000 pounds.',
+    'The Daily Mail issued an apology to Taylor Swift.',
+    "Swift's team hit back at Page Six.",
+    'Taylor Swift and Daily Mail reach settlement in libel suit.',
+    'Swift criticized TMZ for publishing her address.',
+    "Swift's lawyers are threatening legal action against Radar Online.",
+    'Taylor Swift demands that the Daily Mail take down the photos.',
+    'Swift testified in her lawsuit against the Daily Mail.',
+    "Us Weekly corrected its report after Swift's team complained.",
+    'Swift obtained an injunction against TMZ.',
+    'Daily Mail pays damages to Taylor Swift.',
+    'Page Six was sued by Swift on Monday.',
+    'Taylor Swift wins apology from the Daily Mail.',
+    "Swift's attorney sent Page Six a cease and desist letter.",
+    "Taylor Swift's legal battle with the Daily Mail is over.",
+    'Swift filed a complaint about the Daily Mail with the press regulator.',
+    "Daily Mail loses bid to have Swift's case thrown out.",
+    'The ruling cites 17 U.S.C. § 106.',
+  ])('keeps the fact: %s', (claim) => {
+    expect(withoutRefusedFacts([{ claim, attribution: 'Variety' }])).toHaveLength(1);
+  });
+
+  it.each([
+    'a source to TMZ',
+    'Page Six reporter',
+    'Page Six & People',
+    'Yahoo: Page Six',
+    'Yahoo quoting Page Six',
+    'Page Six via Yahoo',
+    'reporting by TMZ',
+    'Us Weekly (Yahoo repost)',
+    'Yahoo Entertainment / Us Weekly',
+    'a Page Six insider',
+    'TMZ, citing court documents',
+    'court documents obtained by TMZ',
+    'Yahoo, citing the Daily Mail',
+    'people familiar, per TMZ',
+    "Swift's lawyer to Page Six",
+    'tmz.com',
+    'syndicated from HollywoodLife',
+  ])('drops a fact attributed to: %s', (attribution) => {
+    expect(withoutRefusedFacts([{ claim: 'Taylor wore a blue dress.', attribution }])).toEqual([]);
+  });
+
+  it.each([
+    'People',
+    'Variety',
+    'Yahoo',
+    'a source who keeps in touch',
+    "Taylor Swift's lawsuit against the Daily Mail",
+    'court filing in Swift v. Daily Mail',
+  ])('keeps a fact attributed to: %s', (attribution) => {
+    expect(withoutRefusedFacts([{ claim: 'Taylor wore a blue dress.', attribution }])).toHaveLength(1);
+  });
+
+  it('tolerates stored facts whose fields are not text', () => {
+    const facts = [{ claim: 5, attribution: {} }, { claim: null, attribution: ['Yahoo'] }, null] as unknown as { claim: string }[];
+    expect(withoutRefusedFacts(facts)).toEqual(facts);
+  });
+
+  it('trusts the ending of a headline only on a Google News link', () => {
+    expect(isRefusedArticle({ title: 'Taylor Swift v the tabloids - Daily Mail', url: 'https://variety.com/a' })).toBe(false);
+    expect(isRefusedArticle({ title: 'Taylor Swift at dinner - Daily Mail', url: GOOGLE })).toBe(true);
+  });
+
   it('drops only the facts a refused outlet is the authority for', () => {
     const facts = [{ id: 'f1', attribution: 'NBC News' }, { id: 'f2', attribution: 'Page Six' }, { id: 'f3' }];
     expect(withoutRefusedFacts(facts).map((fact) => fact.id)).toEqual(['f1', 'f3']);
