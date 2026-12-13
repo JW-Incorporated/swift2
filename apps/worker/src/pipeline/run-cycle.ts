@@ -49,6 +49,9 @@ export interface CycleResult {
   errors: string[];
   warnings: string[];
   deadSources: Record<string, number>;
+  silentSources: Record<string, number>;
+  sourceGroupHours?: Record<string, number>;
+  groupsWithoutNews?: Record<string, number>;
 }
 
 export type { CycleOptions } from './ingest-stage';
@@ -110,6 +113,7 @@ export async function runCycle(
     errors,
     warnings: [],
     deadSources: {},
+    silentSources: {},
   };
 
   // ---- 1. INGEST -----------------------------------------------------------
