@@ -60,7 +60,7 @@ describe('a reel that gets no message', () => {
   });
   it('a carousel is named too', async () => {
     const r = await run({ items: { c1: { mediaKind: 'carousel', pieceId: 'carousel-c1', body: 'caption', slides: [], sources: [] } } });
-    expect(r.order).toEqual(['channel', 'comment']);
+    expect(r.order).toEqual(['comment', 'channel']);
     expect(r.bodies[0]).toContain('`c1`');
   });
   it('several pieces of one PR share one line and one comment', async () => {
