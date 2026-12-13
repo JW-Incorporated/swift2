@@ -39,6 +39,8 @@ export const BASE_PREFIX_URLS = [
 ];
 const BASE_PREFIXES = new Set(BASE_PREFIX_URLS.map((p) => p.url));
 const NON_LINK_URL =/\/api\/|\/oembed\b|\/rss\/articles\/|\/feed(?:s)?\/|[?&]$|=$|\/(?:ID|XXXXXXXXXXX)$|\$\{|\{|…|\.\.\./;
+// Includes helper files such as embed-pass.test-helpers.ts: their URLs are made up.
+const TEST_OR_GENERATED = /\.(?:test|spec|generated)(?:-[a-z]+)?\./;
 const SCAN_ROOTS = { app: ['apps/web', 'apps/mobile', 'apps/worker', 'packages'] };
 const SKIP_DIRS = new Set(['node_modules', '.git', '.next', '.expo', 'dist', 'build', 'public', 'fixtures', 'generated']);
 
@@ -182,7 +184,7 @@ export async function enumerateTargets(root, classes = LINK_CLASSES) {
   if (classes.includes('community')) await scan(await walk(join(root, 'data'), ['.json'], () => false), 'community');
   if (classes.includes('app')) {
     for (const dir of SCAN_ROOTS.app) {
-      await scan(await walk(join(root, dir), ['.ts', '.tsx', '.js', '.mjs'], (n) => /\.(?:test|spec|generated)\./.test(n)), 'app');
+      await scan(await walk(join(root, dir), ['.ts', '.tsx', '.js', '.mjs'], (n) => TEST_OR_GENERATED.test(n)), 'app');
     }
   }
   return [...byUrl.values()].map((r) => ({ url: r.url, classes: [...r.classes].sort(), files: [...r.files], soldOut: r.listed && !r.live }));
