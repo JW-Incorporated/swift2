@@ -9,6 +9,8 @@ import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { contentHash, signApproval } from './lib/queue.mjs';
 import { ownerApproved, treeReelRefusal } from './lib/reel-approval.mjs';
 import { reelDeadline } from './lib/reel-item.mjs';
+import { filterAlreadyStamped, makeGitState } from './lib/stamp-health.mjs';
+import { makeFakeGit } from './lib/fake-git.test-helper';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
 import { runCli, stampTreeAuto } from './stamp-tree-auto.mjs';
 import { evaluateGate } from './tree-approve-gate.mjs';
@@ -166,11 +168,28 @@ describe('the message to the owner', () => {
   });
 
   const hasJq = (() => { try { execFileSync('jq', ['--version']); return true; } catch { return false; } })();
-  it.skipIf(!hasJq)('gets everything it needs from both manifests of the workflow, and a photo\'s entry stays as it was', () => {
-    const workflow = readFileSync('.github/workflows/social-approval-notify.yml', 'utf8');
-    const filters = [...workflow.matchAll(/'(\{file: \$file,[^']*)' \\\n +\| jq '([^']*)'/g)].map((m) => `${m[1]} | ${m[2]}`);
+  const workflow = readFileSync('.github/workflows/social-approval-notify.yml', 'utf8');
+  const filters = [...workflow.matchAll(/'(\{file: \$file,[^']*)' \\\n +\| jq '([^']*)'/g)].map((m) => `${m[1]} | ${m[2]}`);
+  const run = (filter: string, item: object) => JSON.parse(execFileSync('jq', ['--arg', 'file', FILE, filter], { input: JSON.stringify(item), encoding: 'utf8', env: { ...process.env, MSYS_NO_PATHCONV: '1' } }));
+
+  it.skipIf(!hasJq)('is not sent again for a reel he has approved: the workflow\'s own jq keeps every signed field, so the filter knows the stamp', () => {
     expect(filters).toHaveLength(2);
-    const run = (filter: string, item: object) => JSON.parse(execFileSync('jq', ['--arg', 'file', 'social/queue/twelve-worlds.json', filter], { input: JSON.stringify(item), encoding: 'utf8', env: { ...process.env, MSYS_NO_PATHCONV: '1' } }));
+    const item = reelItem({ timing: 'dated', expiresAt: new Date(Date.now() + 86_400_000).toISOString() });
+    const unsigned = { v: 5, kind: 'reel-video', by: SOCIAL_APPROVERS[0], at: new Date().toISOString(), pr: 9, message: 'm', sha: SHA, video: item.video.sha256, contentHash: contentHash(item) };
+    const stamped = { ...item, approval: { ...unsigned, sig: signApproval(unsigned, KEY) } };
+    const head = 'd'.repeat(40);
+    const git = makeFakeGit({ root: '.', head, trees: { [SHA]: { [FILE]: JSON.stringify(item) }, [head]: { [FILE]: JSON.stringify(stamped) } } });
+    const asked = (entry: object) => filterAlreadyStamped([entry] as never, { head, gitState: makeGitState(git.impl, 9), approvers: SOCIAL_APPROVERS } as never).length;
+    for (const filter of filters) {
+      expect(asked(run(filter, stamped))).toBe(0);
+      expect(asked(run(filter, item))).toBe(1);
+      for (const field of ['reelId', 'targets', 'timing', 'expiresAt', 'video', 'onScreenText', 'sources']) {
+        expect([field, asked(run(filter.replace(`${field}, `, '').replace(`, ${field}}`, '}'), stamped))]).toEqual([field, 1]);
+      }
+    }
+  });
+  it.skipIf(!hasJq)('gets everything it needs from both manifests of the workflow, and a photo\'s entry stays as it was', () => {
+    expect(filters).toHaveLength(2);
     for (const filter of filters) {
       const entry = run(filter, reelItem());
       expect(contentHash(entry)).toBe(contentHash(reelItem({ scheduledAt: entry.scheduledAt })));
