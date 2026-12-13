@@ -60,7 +60,7 @@ The same engine can later fill "Echoes" on the site's story pages.
 | X | Official API | Video sending built and off. Lowest priority |
 | TikTok | @long.live.taylor2, through the Zernio API, which posts through its own approved TikTok connection (details below) | Account connected 2026-12-13. Needs our own key and the poster step |
 | YouTube Shorts | Same master. Account and API audit needed | After TikTok |
-| Facebook groups | Section 6 | To build |
+| Facebook groups | Section 6 | Cards are built and switched off; a person presses Post |
 
 **TikTok through Zernio** (docs.zernio.com/platforms/tiktok). Presign and upload the video, send the post once as a dry run, then for real with an idempotency key fixed per piece, then read the post until it has a public address. Rules for the build:
 
@@ -81,7 +81,7 @@ The risk is real: if Facebook flags the profile, that can reach the linked Page 
 - **Pacing to start**: one post per group per week, one group post a day in all, never the same piece in two groups on one day, fresh wording each time. For the first two weeks the owner presses Post.
 - **Full stop** for 24 hours on any Facebook warning; a group that removes a post is paused until a person looks.
 - **Answers matter.** Replies to our posts go to the owner's panel with a draft.
-- First step: a list of candidate groups with size, activity and rules. Nothing is posted until a group's rules are in the registry.
+- The groups and their rules are in a local list outside this repo. How it works, and what is still missing: `docs/social/group-posts.md`.
 
 ## 7. Limits that stay
 
