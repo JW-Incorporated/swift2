@@ -32,8 +32,8 @@ export function n1(feed, now, newsCycles) {
   const checked = judged === 0 ? 'checked no stories' : `checked ${judged} ${plural(judged, 'story', 'stories')}`;
   const worker = `the worker ${checked} in ${T.N1_JUDGED_WINDOW_H}h`;
   const { total, unrated } = blockedStories(newsCycles, now, newest + T.N1_BLOCKED_AFTER_H * HOUR);
-  const found = total === 0 ? '' : `${total} important ${plural(total, 'story was', 'stories were')} found but not published`
-    + (unrated ? ` (${unrated} could not be rated; retries count again)` : '');
+  const found = total === 0 ? '' : `important news failed to reach the site ${total === 1 ? 'once' : `${total} times (one story can count up to 3 times)`}`
+    + (unrated ? `; ${unrated} of these could not be rated and may not be important` : '');
   if (judged < T.N1_MIN_JUDGED) return res('N1', 'News', 'red', `${age}; ${worker}${found && `; ${found}`}`);
   const level = total >= T.N1_BLOCKED_YELLOW || hours > T.N1_QUIET_YELLOW_D * 24 ? 'yellow' : 'green';
   return res('N1', 'News', level, found ? `${age}; ${found}; ${worker}` : `${age}; quiet: ${worker} and found nothing important enough to publish`);

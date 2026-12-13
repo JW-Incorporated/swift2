@@ -64,11 +64,11 @@ describe('N1 quiet or broken, with worker numbers', () => {
   });
   it('is yellow when important stories were found but not published (13 December: the writing check held all 4)', () => {
     const r = n1(feed(105), NOW, busy([{ tierCounts: { 2: 1 } }, { tierCounts: { 2: 1, 3: 1 } }, { tierCounts: { 1: 1, 3: 1 } }, { tierCounts: { 2: 1 } }]));
-    expect(r).toMatchObject({ level: 'yellow', line: 'News: newest live item is 4.4d old; 4 important stories were found but not published; the worker checked 67 stories in 48h' });
+    expect(r).toMatchObject({ level: 'yellow', line: 'News: newest live item is 4.4d old; important news failed to reach the site 4 times (one story can count up to 3 times); the worker checked 67 stories in 48h' });
   });
   it('stays green with 1 or 2, and never calls that quiet', () => {
     const r = n1(feed(72), NOW, busy([{ tierCounts: { 2: 1 } }]));
-    expect(r).toMatchObject({ level: 'green', line: expect.stringContaining('; 1 important story was found but not published;') });
+    expect(r).toMatchObject({ level: 'green', line: expect.stringContaining('; important news failed to reach the site once;') });
     expect(r.line).not.toContain('quiet');
     expect(level(n1(feed(72), NOW, busy([{ tierCounts: { 2: 2 } }])))).toBe('green');
   });
@@ -81,7 +81,7 @@ describe('N1 quiet or broken, with worker numbers', () => {
     expect(level(n1(feed(72), NOW, busy([stats, stats, stats])))).toBe('yellow');
   });
   it('names the stories nobody could rate', () => {
-    expect(n1(feed(72), NOW, busy([{ significanceDeferred: 3, tierCounts: { 2: 1 } }])).line).toContain('4 important stories were found but not published (3 could not be rated; retries count again)');
+    expect(n1(feed(72), NOW, busy([{ significanceDeferred: 3, tierCounts: { 2: 1 } }])).line).toContain('important news failed to reach the site 4 times (one story can count up to 3 times); 3 of these could not be rated and may not be important');
   });
   it('counts from one hour after the newest item: the cycle that published it is not a blocked one', () => {
     expect(n1(feed(72), NOW, busy([{ tierCounts: { 2: 5 } }], 71.5)).line).toContain('quiet:');
