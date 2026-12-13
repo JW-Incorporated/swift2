@@ -13754,6 +13754,7 @@ export default {
       month: 10,
       day: 6,
       category: 'music',
+      slug: 'back-on-fallon-after-three-years-with-a-super-bowl-question-to-answer',
       title: 'Back on Fallon after three years — with a Super Bowl question to answer',
       snippet:
         'Her first US late-night appearance since 2022: ~20 minutes on the album, the engagement, and getting her masters back — plus why she isn\'t playing the 2026 Super Bowl halftime show. An extended cut aired as its own NBC special four days later.',
@@ -13827,6 +13828,7 @@ export default {
       month: 10,
       day: 7,
       category: 'music',
+      slug: 'the-zane-lowe-interview-the-showgirl-songbook-over-facetime',
       title: 'The Zane Lowe interview: the Showgirl songbook, over FaceTime',
       snippet:
         'Apple Music\'s extended sit-down, conducted via FaceTime mid-promo-run: a song-by-song walk through the writing process behind The Life of a Showgirl.',
@@ -13872,6 +13874,7 @@ export default {
       month: 10,
       day: 8,
       category: 'music',
+      slug: 'a-sole-guest-tay-kover-of-late-night-with-seth-meyers',
       title: 'A sole-guest "TAY/kover" of Late Night with Seth Meyers',
       snippet:
         'Meyers handed her the whole episode — a sole-guest night billed as a "TAY/kover," covering the album, the engagement, and more, capping a four-stop release-week media run.',
@@ -13919,6 +13922,7 @@ export default {
       month: 12,
       day: 10,
       category: 'music',
+      slug: 'first-time-on-colberts-couch-with-a-docuseries-to-launch',
       title: "First time on Colbert's couch, with a docuseries to launch",
       snippet:
         'Promoting The End of an Era and The Final Show two days before their Disney+ arrival, she recapped a "good year" — engaged, masters back — and gamely started ranking her own top five Taylor Swift songs.',

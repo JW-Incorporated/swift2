@@ -20,6 +20,7 @@ export default {
       month: 6,
       day: 19,
       category: 'music',
+      slug: 'the-math-class-idea-behind-tim-mcgraw',
       title: 'The math-class idea behind "Tim McGraw"',
       snippet: 'The idea for her debut single came to her in freshman-year math class.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Tim_McGraw_(song)',
@@ -99,6 +100,7 @@ export default {
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
       milestone: { id: "m-debut-0", label: "Grand Ole Opry debut", kind: "life" },
+      slug: 'her-grand-ole-opry-debut-in-a-sundress-at-16',
       title: 'Her Grand Ole Opry debut, in a sundress at 16',
       snippet:
         'A white sundress, natural curls, and "Tim McGraw" — before the album that made her famous had even come out.',
@@ -171,6 +173,7 @@ export default {
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
       milestone: { id: "m-debut-3", label: "First CMA Award", kind: "award" },
+      slug: 'wins-her-first-cma-award-the-horizon-award',
       title: 'Wins her first CMA Award — the Horizon Award',
       snippet:
         'Her first career CMA Award, the Horizon Award, at the 41st CMA Awards on Nov. 7, 2007 — the trophy now known as New Artist of the Year.',
@@ -240,6 +243,7 @@ export default {
       month: 10,
       day: 24,
       category: 'music',
+      slug: 'marys-song-borrowed-from-the-couple-next-door',
       title: "Mary's Song, borrowed from the couple next door",
       snippet: "A story of two neighbors who fell in love as kids and stayed married forever — inspired by an actual couple who lived next door.",
       sourceUrl: 'https://au.rollingstone.com/music/music-lists/taylor-swift-most-romantic-love-songs-list-82721/marys-song-oh-my-my-my-82725/',
@@ -282,6 +286,7 @@ export default {
       month: 10,
       day: 24,
       category: 'music',
+      slug: 'shouldve-said-no-written-in-20-minutes',
       title: "Should've Said No, written in 20 minutes",
       snippet: "Written the same week the album was mastered — the whole song took her 20 minutes, the chorus just five.",
       sourceUrl: "https://en.wikipedia.org/wiki/Should've_Said_No",
@@ -338,6 +343,7 @@ export default {
       month: 10,
       day: 24,
       category: 'music',
+      slug: 'a-place-in-this-world-written-at-13',
       title: 'A Place in This World, written at 13',
       snippet: 'Written years before the album came out, after watching a TV special about Faith Hill\'s move to Nashville.',
       sourceUrl: 'https://en.wikipedia.org/wiki/A_Place_in_This_World',
@@ -376,6 +382,7 @@ export default {
       month: 12,
       day: 22,
       category: 'business',
+      slug: 'our-song-becomes-her-first-no-1',
       title: 'Our Song becomes her first No. 1',
       snippet:
         'Six weeks atop Hot Country Songs — the first of what would become seven country No. 1s before her pivot to pop.',
@@ -419,6 +426,7 @@ export default {
       year: 2006,
       month: 8,
       category: 'sighting',
+      slug: 'an-unknown-16-year-old-performing-for-yahoos-whos-next-showcase',
       title: "An unknown 16-year-old, performing for Yahoo's 'Who's Next?' showcase",
       snippet:
         "Months before her album dropped, a 16-year-old Taylor Swift performed at a Yahoo Music showcase — reworking one of her own lyrics mid-song into a shout-out to Yahoo.",
@@ -452,6 +460,7 @@ export default {
       month: 10,
       day: 18,
       category: 'sighting',
+      slug: 'her-diary-entry-the-day-she-got-the-call-to-open-for-rascal-flatts',
       title: "Her diary entry the day she got the call to open for Rascal Flatts",
       snippet:
         '"Oh my God. I am on the Rascal Flatts tour!" — her real, handwritten diary entry from Oct. 18, 2006, the day a fired opening act\'s bad luck became her first big tour break.',
@@ -482,6 +491,7 @@ export default {
       month: 11,
       day: 23,
       category: 'sighting',
+      slug: 'singing-the-anthem-at-a-detroit-lions-thanksgiving-game-16-years-old',
       title: 'Singing the anthem at a Detroit Lions Thanksgiving game, 16 years old',
       snippet:
         '"It felt impossible for a place to be that big, I was sooo insanely nervous" — 16-year-old Taylor on singing the national anthem before a sold-out Ford Field on Thanksgiving Day, 2006.',
@@ -511,6 +521,7 @@ export default {
       month: 4,
       day: 5,
       category: 'sighting',
+      slug: 'home-to-pennsylvania-to-sing-the-anthem-at-a-reading-phillies-game',
       title: 'Home to Pennsylvania to sing the anthem at a Reading Phillies game',
       snippet:
         'Cowboy boots, a knit hat, and a stripped-down national anthem on the grass behind home plate — a hometown moment at her local minor-league team\'s 2007 opening day.',
@@ -542,6 +553,7 @@ export default {
       month: 12,
       day: 6,
       category: 'sighting',
+      slug: 'a-hug-for-dave-grohl-the-second-she-heard-her-first-grammy-nomination',
       title: 'A hug for Dave Grohl the second she heard her first Grammy nomination',
       snippet:
         'Invited on as a presenter, 17-year-old Taylor heard Dave Grohl and Taylor Hawkins read her name for Best New Artist and couldn\'t contain it — stepping up to hug them both on the spot.',
@@ -574,6 +586,7 @@ export default {
       month: 10,
       day: 24,
       category: 'music',
+      slug: 'teardrops-on-my-guitar-and-the-classmate-who-showed-up-in-her-driveway',
       title: 'Teardrops on My Guitar, and the classmate who showed up in her driveway',
       snippet:
         "Written about a real classmate named Drew, later publicly identified as Drew Hardwick -- who didn't know the song was about him until he showed up in her driveway years later.",
@@ -626,6 +639,7 @@ export default {
         'moment:vault-tloas-ruin-the-friendship-a-regret-from-hendersonville-high',
         'moment:vault-debut-picture-to-burn-makes-it-four-straight-top-10s',
       ],
+      slug: 'picture-to-burn-and-the-line-rewritten-for-radio',
       title: 'Picture to Burn, and the line rewritten for radio',
       snippet:
         "Born from an after-school outburst -- \"I hate his stupid truck that he doesn't let me drive. He's such a redneck!\" -- that became the chorus of her only anger-driven song on the debut album.",
@@ -680,6 +694,7 @@ export default {
       month: 8,
       day: 21,
       category: 'sighting',
+      slug: 'a-surprise-duet-with-a-14-year-old-agt-finalist-off-a-red-eye-flight',
       title: 'A surprise duet with a 14-year-old AGT finalist, off a red-eye flight',
       snippet:
         "\"I can't wait to sing with Julienne...she's such a sweetheart\" -- Taylor flew overnight from a Rapid City tour stop to duet on the America's Got Talent finale.",
@@ -706,6 +721,7 @@ export default {
       month: 1,
       day: 17,
       category: 'sighting',
+      slug: 'her-first-ellen-appearance-talking-sony-atv-at-14',
       title: 'Her first Ellen appearance, talking Sony/ATV at 14',
       snippet:
         'At 18, on Ellen for the first time -- talking about landing a Sony/ATV songwriting deal at 14 and the Nashville move that followed.',
@@ -756,6 +772,7 @@ export default {
       month: 4,
       day: 14,
       category: 'business',
+      slug: 'our-song-wins-two-trophies-at-the-2008-cmt-music-awards',
       title: 'Our Song wins two trophies at the 2008 CMT Music Awards',
       snippet:
         '"Our Song" won both Video of the Year and Female Video of the Year at the 2008 CMT Music Awards -- with a cheeky thank-you to the stylist who did her hair and dresses.',
@@ -793,6 +810,7 @@ export default {
       month: 6,
       day: 7,
       category: 'sighting',
+      slug: 'an-all-day-meet-and-greet-marathon-at-cma-fests-fan-fair',
       title: "An all-day meet-and-greet marathon at CMA Fest's Fan Fair",
       snippet:
         'Hours of posing for photos with fans, one after another, at the Big Machine Records booth in the Nashville Convention Center — an early instance of the marathon fan meet-and-greets she\'d become known for.',
@@ -828,6 +846,7 @@ export default {
       year: 2008,
       month: 10,
       category: 'relationship',
+      slug: 'joe-jonas-ends-it-in-a-27-second-phone-call',
       title: 'Joe Jonas ends it in a 27-second phone call',
       snippet: 'Three months of dating, over in less time than it takes to order coffee — she checked the call log after and said, "that\'s got to be a record."',
       sourceUrl: 'https://www.justjared.com/2008/11/06/joe-jonas-taylor-swift-phone-call-dump/',
@@ -2445,6 +2464,7 @@ export default {
       month: 9,
       day: 15,
       category: 'music',
+      slug: 'love-story-and-the-boy-her-family-didnt-approve-of',
       title: "Love Story, and the boy her family didn't approve of",
       snippet:
         "Inspired by a boy she never actually dated — one her family and friends \"all said they didn't like.\"",
@@ -2495,6 +2515,7 @@ export default {
       month: 10,
       day: 28,
       category: 'music',
+      slug: 'youre-not-sorry-and-the-ex-boyfriend-who-felt-like-prince-charming',
       title: "You're Not Sorry, and the ex-boyfriend who felt like Prince Charming",
       snippet: "He \"came across as Prince Charming\" — until Taylor found out how many secrets he'd been keeping from her.",
       sourceUrl: "https://en.wikipedia.org/wiki/You%27re_Not_Sorry",
@@ -2586,6 +2607,7 @@ export default {
       year: 2008,
       month: 10,
       category: 'music',
+      slug: 'i-cant-sing-that-line-taylor-and-def-leppard-on-cmt-crossroads',
       title: '“I can’t sing that line”: the teenage Taylor and Def Leppard on CMT Crossroads',
       snippet:
         'For CMT Crossroads, a teenage Taylor paired with Def Leppard — and, singer Joe Elliott recalled years later, quietly asked to change a lyric in “Pour Some Sugar on Me” she found too risqué.',

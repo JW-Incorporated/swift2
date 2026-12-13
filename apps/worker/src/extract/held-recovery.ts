@@ -103,7 +103,8 @@ export async function recoverFromHeldMatch(args: HeldRecoveryArgs): Promise<Held
   if (!held || held.redlineOk !== false || held.retractedAt || !isRecoverableHold(held.holdReason)) return { action: 'ordinary' };
   const keep = (why: string) => keepHeld(args, held, why);
 
-  if (hitsRedline(held) || hitsRedline(item)) return keep('redline');
+  // The story's summary and detail are a first draft the writer replaces; writeCurrentItem screens the final text.
+  if (hitsRedline(held) || hitsRedline({ ...item, summary: '', detail: '' })) return keep('redline');
   // Either report can show the event is old. The published date stays the new story's own.
   const observedOn = earliestEventDate(held.observedOn, item.observedOn);
   if (!observedOn) return keep('no_event_date');

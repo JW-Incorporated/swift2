@@ -71,9 +71,17 @@ export function getContentItem(id: string): ContentItem | undefined {
   return CONTENT.find((c) => c.id === id);
 }
 
-/** Resolve both legacy share ids and stable seed slugs used by published links. */
+/**
+ * The moment a published link names: by id, else by slug, else by a name it
+ * used to go by (`ContentItem.aliases`). Ids first, so a link shared before
+ * slugs existed keeps opening what it always did.
+ */
 export function getContentItemByIdOrSlug(value: string): ContentItem | undefined {
-  return getContentItem(value) ?? CONTENT.find((c) => c.slug === value);
+  return (
+    getContentItem(value) ??
+    CONTENT.find((c) => c.slug === value) ??
+    CONTENT.find((c) => c.aliases?.includes(value))
+  );
 }
 
 // OS-024: wires this module's getContentItem into packages/experience's

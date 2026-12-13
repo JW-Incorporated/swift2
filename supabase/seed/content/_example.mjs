@@ -39,6 +39,13 @@ export default {
       // content.top-of-feed-photo). No verifiable image means do not ship the
       // item. Use the field only to record which safe connected visual you
       // chose when the obvious one raised a privacy problem.
+      // slug: this story's permanent public name: its page address, and the key
+      // other systems hold for it. Lower-case words joined by single dashes,
+      // unique across every era. Once it is on main it never changes with the
+      // headline; to rename a story, change the slug and run
+      // `npm run stamp:moments`, which keeps the old name working. Leave it
+      // out and the stamper writes one from the headline.
+      slug: 'lover-butterfly-jumpsuit-vmas',
       title: 'Butterfly jumpsuit at the VMAs',
       snippet: 'One-line preview of the look — a hook, not the article.',
       // TODO: No verifiable source exists for this placeholder record as-is.

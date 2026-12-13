@@ -15,7 +15,7 @@ Issues: #7225 (era pages), #6306 (story pages). Decision record: `docs/decisions
 | Slice | What | Branch |
 |---|---|---|
 | 1 | `/era/<id>` for all 12 eras, sitemap entries, crawlable links from `/`, the checks in §10 | `feature/findable-era-pages` |
-| 2a | The slug backfill and everything keyed on a slug (§3.2–§3.5), the story ledger and its CI check (§4.3). No new pages | its own branch |
+| 2a | The slug backfill and everything keyed on a slug (§3.2–§3.5), the story ledger and its CI check (§4.3). No new pages | `feature/story-slugs` |
 | 2b | `/story/<slug>` for every curated moment, era pages listing every story, link writers switched to the slug | its own branch, after 2a |
 | 3 | Shareable links for live news items (§4.2). Specified here, not scheduled | later |
 
@@ -36,65 +36,63 @@ One singular noun per kind, lower-case, kebab-case, no trailing slash, always on
 
 **Why `/story/`, and why flat.** "Story" is the word the owner and the issues use; "moment" is internal. The era is not in the path because an item's era follows its real-world date (`docs/decisions.md` 2026-08-25) and a corrected date can move it; the URL must not move with it.
 
-**Why the slug, not the id.** The `id` that `?item=` uses is derived from the headline: `vault-<eraId>-<slugify(title)>`, with `-2`, `-3` on a collision (`scripts/lib/moment-ids.mjs`). Edit the headline and the id changes; insert a same-titled row above and the suffixes shift. The seed's `slug` is an authored field, so the story URL key is the slug. Today 425 of 833 moments have one (181 of the 185 current-era moments; the gap is older content), all kebab-case, 0 duplicates. Nothing validates them: `validate:content` checks slugs only on the newer record types.
+**Why the slug, not the id.** The `id` that `?item=` uses is derived from the headline: `vault-<eraId>-<slugify(title)>`, with `-2`, `-3` on a collision (`scripts/lib/moment-ids.mjs`). Edit the headline and the id changes; insert a same-titled row above and the suffixes shift. The seed's `slug` is an authored field, so the story URL key is the slug. Before 2a, 425 of 833 moments had one (181 of the 185 current-era moments; the gap was older content) and nothing validated them. 2a gives every moment one and checks them all (§3.2).
 
 ### 3.2 The slug rule
 
-Slug format: `^[a-z0-9]+(?:-[a-z0-9]+)*$` (the `SLUG_RE` already in `validate-content.mjs`), at most 72 characters, unique across all moments, and never equal to a retired name (§4.3).
+Slug format: `^[a-z0-9]+(?:-[a-z0-9]+)*$`, unique across all moments, and never any of: another moment's id (ids are looked up first, so the slug would open that moment), one of the 241 video slugs (a video link is tried after moments, so the moment would hide it), or a retired name (§4.3). `validate:content` enforces all of it, and equally stops a video slug from matching a retired story name.
 
-`storySlug(eraId, title, date)` is one new pure function in `scripts/lib/`, used by the backfill, by the stamper (§3.4) and as the fallback for a row that has no slug yet. **It does not call or change `slugify`; ids keep their rule.**
+`storySlug(title)` is one pure function (`scripts/lib/story-slug.mjs`), used by the backfill, by the stamper (§3.4) and as the stand-in for a row that has no slug yet. **It does not call or change `slugify`; ids keep their rule.**
 
-1. Words: lower-case the headline, fold accents to ASCII (`Hervé` → `herve`), drop quote marks, turn `&` into `and`, split on anything that is not a letter or digit. Drop a leading `a`, `an` or `the`.
-2. Prefix: the era id (`showgirl` for `tloas`, the prefix 124 of its 181 authored slugs use), unless the headline already opens with the era's name.
-3. If prefix plus words fit in 72 characters, that is the slug.
-4. Otherwise cut at the last dash, colon, semicolon, comma or bracket in the headline that fits and leaves two words or more. If there is none, keep whole words up to the limit, then drop a joining word in the last three words and everything after it, so the slug does not end on half a phrase.
-5. Taken already (by a slug, an id, or a retired name)? Append the event year, then month, then day, then `-2`, `-3`.
+1. Words: lower-case the headline, fold accents to ASCII (`Hervé` → `herve`), drop quote marks, turn `&` into `and`, split on anything that is not a letter or digit.
+2. If the words fit in 72 characters, that is the slug: the whole headline, articles included.
+3. Otherwise cut at the last dash, colon, semicolon or comma (not the comma inside a number) that fits and leaves three words or more. If there is none, keep whole words up to the limit, then drop a joining word in the last three words and everything after it, so the slug does not end on half a phrase.
+4. Taken already (by a slug, an id, a video slug or a retired name)? Append the event year, then month, then day, then `-2`, `-3`.
 
-**The backfill list is reviewed before it is frozen.** The script has a dry-run mode that prints every row: new slug, pre-backfill id, headline, and a mark on each headline it had to shorten. A dry run of this rule on 2026-12-12 gave 408 slugs: 0 trailing hyphens (the first draft of this spec would have produced 31), 0 words cut in half, 0 duplicates, 0 clashes, 88 shortened, of which 36 were cut mid-headline rather than at punctuation. Those 36 are read and rewritten by hand where they read badly; a slug in the list may be replaced by any valid one. The reviewed list is then written into the seed rows as string literals (`check:content-inert` allows nothing else) and is never regenerated.
+**No era prefix (changed while building 2a).** The first dry run prefixed the era id. Read as a list, about one slug in eight then named the wrong album: `evermore-fearless-taylors-version…`, `1989-snake-video-that-announced-reputation`, `midnights-ttpd-announced-live…`. A moment is filed by date and its era can change when a date is corrected (§3.1), so the era does not belong in a permanent name. The 181 authored current-era slugs keep their `showgirl-` prefix; nothing requires it. A side effect worth having: for a headline of 60 characters or fewer the slug equals what `slugify` gave, so most stored keys did not move at all.
+
+**The backfill list was read before it was frozen.** The rule gave 408 slugs with 0 duplicates and 0 clashes; 35 were shortened. Those 35 were read against their headlines and 26 rewritten by hand (before and after are in the 2a PR text). A slug may be any valid one; the rule only proposes. The list is written into the seed rows as string literals (`check:content-inert` allows nothing else) and is never regenerated.
 
 ### 3.3 Old addresses stay good: aliases
 
-- **Every pre-backfill id becomes a permanent alias.** The backfill writes all 833 current ids into the ledger (§4.3) as `id → slug`. From then on `/?item=<old id>` opens the moment and `/story/<old id>` answers 308 to `/story/<slug>`, whatever happens to the headline. Today a headline edit breaks every saved `?item=vault-…` link, including the ones slice 1's era pages publish for the 408 unslugged moments; that window closes when 2a merges.
-- `?item=` resolves in this order: live news uuid, current id, slug, alias. It never redirects (§6.6).
-- **After 2b nothing we publish carries an id.** The link writers switch to the slug: the share button and share copy (`packages/experience/src/share-copy.ts`), the address the reader writes while a moment is open (`packages/ui/src/reader/lib/deep-link-url.ts`), the unfurl target (`apps/web/lib/longlive/share-target.ts`), the era pages, and `scripts/social/new-on-site.mjs`.
-- Known and not fixed here: ids are still the key in internal stores (`relatedIds`, the reader's saved and read lists in `ll-progress-v1`, `knowledge_doc`, the social ledgers, merch matcher state). A headline edit still changes them. Curing that means deriving the id from the slug, a migration of its own.
+- **Every pre-backfill id is a permanent alias.** The backfill wrote all 833 ids of 2026-12-12 into the ledger (§4.3) as `id → slug`. `/?item=<old id>` opens the moment whatever happens to its headline, and in 2b `/story/<old id>` answers 308 to `/story/<slug>`.
+- **Every later id is covered too, by a check and not by memory.** 2a saves the ids of one day, while the share button, the address bar and `new-on-site.mjs` go on publishing ids until 2b. A moment added later, shared, then retitled would lose its link, and a check that compared only slugs would pass. Two cures were open: move the link writers to slugs in 2a, or make the check cover ids. **Chosen: the check covers ids.** `check:story-urls` (§4.3) requires that every id on the base commit still opens its story in the PR, as a live id or an alias, and the stamper (§3.4) writes that alias itself. Why: ids are held in more places than the link writers reach (posted captions, the On This Day pool, `relatedIds`, anything shared between a row landing and 2b); a rule about the base commit covers all of them with no list to keep; and it cannot lapse if 2b slips. It also keeps the share button, address bar and unfurl out of a data PR. The link writers still move to slugs in 2b.
+- `?item=` resolves in this order: live news uuid, current id, slug, alias, then a video slug. It never redirects (§6.6). The alias step reads `ContentItem.aliases`, which sync fills from the ledger with only the names that are not the moment's current id, so it adds nothing to the bundle until a headline changes.
+- Known and not fixed here: ids are still the key in internal stores (`relatedIds`, the reader's saved and read lists in `ll-progress-v1`, `knowledge_doc`, the social ledgers, merch matcher state). A headline edit still changes them, and `validate:content` still names each `relatedIds` reference to update. Curing that means deriving the id from the slug, a migration of its own.
 
 ### 3.4 New moments, and why this cannot stop daily publishing
 
 No prompt or template mentions a moment slug today; the 181 current-era slugs exist because agents copy the neighbouring rows. So the rule is built to hold when a writer forgets:
 
 - **A missing slug is a warning, never an error.** Sync gives such a row its *effective slug*, `storySlug(...)`, and every consumer reads the effective slug. A row an agent adds without one still gets a page.
-- **The stamper makes it permanent.** `scripts/stamp-moments.mjs`, a deterministic script, writes the effective slug into any row that lacks an explicit one. On a row that is new compared with `main` it also replaces an invalid or already-taken slug, and writes `publishedOn: '<today, UTC>'` when that is missing. It runs in the daily vault run's publish job, before the existing "vault: regenerate" commit, over every era file, so a row from any other lane is stamped within a day. It re-imports the file afterwards and writes nothing unless the rows are otherwise identical.
-- **The CI check in §4.3 protects the gap.** A row's effective slug is frozen from the moment it is on `main`, stamped or not: a PR that would change it (a headline edit on an unstamped row) fails with the one-line fix, "add `slug: '<the slug on main>'` to this row".
-- The prompts and `_example.mjs` are updated to ask for a slug, but nothing depends on them.
-- What still fails a PR: a duplicate or malformed explicit slug on a row that is not new, and removing or renaming a published slug without a ledger entry. Both are deliberate acts.
+- **The stamper makes it permanent.** `scripts/stamp-moments.mjs` (`npm run stamp:moments`), a deterministic script, writes the effective slug into any row that lacks one. On a row that is new compared with the commit the branch left `main` at, it also replaces a slug that cannot be used (malformed, taken, a video's, retired). It adds the ledger alias for an id or slug that a headline edit, a rename or a move between era files left behind, whenever the row can still be told apart, and re-points older aliases at a renamed slug. **It skips every era claimed in `.github/content-ownership.json`**: the fleet does not edit a claimed era's file (the ledger is not an era file). It runs in the daily vault run's publish job, before the "vault: regenerate" commit, so a row from any lane is stamped within a day; a failure there is a warning, not a stop, because an unstamped row still works. It re-imports each file before writing and writes nothing unless the rows are otherwise identical. A row it cannot write into (one written on a single line) is skipped and named, with the lines to add by hand, and the rest are stamped.
+- **The CI check in §4.3 protects the gap.** A row's effective slug is frozen from the moment it is on `main`, stamped or not: a PR that would change it fails and names the fix (`npm run stamp:moments`, or the alias line).
+- What still fails a PR: a duplicate or malformed explicit slug on a row that is not new, and removing or renaming a published slug without a ledger entry. Both are deliberate acts. The prompts and `_example.mjs` now ask for a slug, but nothing depends on them. Known limit: two PRs that each add the same explicit slug are each green, and `validate:content` then fails on `main`; the remedy is to change the slug of the row that merged second.
 
-**Working with `publishedOn`** (`fix/honest-freshness-stamp`, not merged at the time of writing). That branch makes `publishedOn` required on moments whose event date is on or after 2026-12-16, and relies on a prompt line to get it written. The stamper covers the vault run for both fields, so the daily run cannot fail either rule. The two rules do not overlap: `publishedOn` says when a story went live, the slug says where it lives. Story pages use `publishedOn` as `datePublished` and as sitemap `lastmod` (§6.4); a moment without one states neither. Both branches edit `validate-content.mjs` and `sync-longlive-content.mjs` on different lines; whichever lands second rebases. Outside the vault run a new row without `publishedOn` still fails that branch's check; that is its rule, flagged to its author, and the stamper is the place to cure it.
+**The stamper also writes `publishedOn`.** #7650 made `publishedOn` (the UTC day a moment went live) required on newer moments and relied on a prompt line to get it written. A row that is new compared with the base and has none gets today's date, unless its event is still to come (the validator rejects a publish day before the event). Rows the base already has are never dated. Both PRs changed the content schema and each took fingerprint 7; merged, it is 8. Story pages use `publishedOn` as `datePublished` and sitemap `lastmod` (§6.4).
 
-### 3.5 Everything keyed on a slug or id, and what 2a does to each
+### 3.5 Everything keyed on a slug or id, and what 2a did to each
 
-Found by a sweep of `scripts/`, `apps/`, `packages/`, `supabase/`, `.github/` and the agent prompts on 2026-12-12. The backfill gives 408 rows a slug they did not have, so anything keyed on `slug ?? <something from the title>` changes key for those rows. 2a migrates all of these in the same PR as the backfill. It commits one frozen map, `scripts/lib/moment-legacy-keys.mjs` (`slug → the key that row had before the backfill`), for stores it cannot rewrite.
+Found by two sweeps of `scripts/`, `apps/`, `packages/`, `supabase/`, `.github/`, `social/`, `docs/` and the agent prompts (2026-12-12; the second after review found two misses). The backfill gave 408 rows a slug they did not have, so anything keyed on `slug ?? <something from the title>` would change key for those rows. One frozen map, `scripts/lib/moment-legacy-keys.mjs` (`slug → the keys that row had before`), serves the stores that cannot be rewritten. It is read only for a slug a row carries itself, or one it used to carry (a ledger alias), so renaming such a slug moves no key. **A row with no slug of its own gets nothing that belongs to a stored story:** the slug the rule would give it can equal an older story's (a long headline is cut at its first clause), so it is exempt under no list, and tidewatch and the content engine file it under the slug the whole tree gives it, which no other story has.
 
-| Consumer | Key today | After 2a |
+| Consumer | Key before | After 2a |
 |---|---|---|
-| `scripts/lib/sourcing-gate.mjs:393` `momentKey`; `SINGLE_OUTLET_LEGACY` (19 entries, 13 change) | `file#(slug ?? slugify(title))` | Slug only. The 13 keys are rewritten by the backfill script from its own table, not by hand |
-| `scripts/lib/rumor-redlines.mjs:576` `PROSE_REDLINE_LEGACY` (9 entries, 5 change) | same `momentKey` | Same rewrite. **Add the "matches no moment" error this list lacks** (`validate-content.mjs:675` has it for the two sourcing lists only), so a stale redline exemption can never sit unnoticed |
-| `scripts/lib/moment-media-gate.mjs:252` (`MEDIA_LEGACY` is empty today) | `file#(slug ?? slugify(title))`; fingerprint is a hash of the whole row | Slug only. Note in the file that adding a field changes every row hash |
-| `scripts/tidewatch/adapters/files.mjs:50` → `watch_item.item_key` (unique, in the database) | `moment:<era>:(slug ?? slugify(title))` | `legacy key ?? slug`. Without the map, 408 moments would be inserted as new watch items and sent to the classifier. `adapters.test.ts:55` picks rows without a slug and must be rewritten |
-| `scripts/content-engine/lib/corpus.mjs:94` → finding fingerprints in filed issues, `docs/audits/engine/agent-review-ledger.json` (71 keys in the old form), photo-marker comments | `slug ?? "era\|year\|month\|title"` | `legacy key ?? slug`. Without the map, open findings are re-filed as duplicates and 71 reviewed rows are reviewed again |
-| `apps/web/lib/longlive/content.test.ts:227` artwork allowlist (1 entry is an id) | `slug ?? id` | Entry rewritten to the new slug |
-| `apps/worker/src/extract/context-loader.ts:68` | only moments that have a slug | See below |
-| `scripts/social/lib/site-item-reference.mjs:16,57` | understands `?item=vault-…` only | Resolves `?item=<id, slug or alias>` and `/story/<slug or alias>` (§9) |
-| `getContentItemByIdOrSlug` (`apps/web/lib/longlive/content.ts:75`, `packages/experience/src/reader-snapshot/queries.ts:68`), the mobile shim | id, then slug | Adds the alias step |
-| `scripts/validate-content.mjs` | no moment slug checks | Format, global uniqueness, retired names; missing slug is a warning |
-| `docs/agents/content-shift.md:245` (`promoted_to` is set to "the new seed slug"; the migration comment says "moment id") | mixed | Says slug. Slice 3 resolves both |
-| Prompts and templates: `docs/agents/runner-prompts/vault-lanes/1-content-shift.md`, `supabase/seed/content/_example.mjs`, `docs/content-ops/depth-push.md` | no slug instruction | Ask for one |
+| `scripts/lib/sourcing-gate.mjs` `momentKey`; `SINGLE_OUTLET_LEGACY` (19 entries) | `file#(slug ?? slugify(title))` | `file#slug`, from the slug the row carries; a row with none has no key and no exemption (`exemptedBy`, tested for every list). 7 keys rewritten by script from the snapshot; the other 12 were already equal |
+| `scripts/lib/rumor-redlines.mjs` `PROSE_REDLINE_LEGACY` (9 entries) | same `momentKey` | No key changed. **Added the "matches no moment" error this list lacked**, so a stale redline exemption cannot sit unnoticed |
+| `scripts/lib/moment-media-gate.mjs` (`MEDIA_LEGACY` is empty) | `file#(slug ?? slugify(title))` | the same `momentKey` |
+| `scripts/tidewatch/adapters/files.mjs` → `watch_item.item_key`, `story_id`, `source_ref` (in the database) | `moment:<era>:(slug ?? slugify(title))` | Frozen key for the 408 (through any later rename), slug for the rest. Without it, renamed moments would be inserted as new watch items. `collect.mjs` passes each row's name from the whole tree |
+| `scripts/content-engine/lib/corpus.mjs` key → `finding.mjs` fingerprints in filed issues, `photo-marker.mjs` comments on #762, `docs/audits/engine/agent-review-ledger.json` | `slug ?? "era\|year\|month\|title"` | Frozen key for the 408, slug for the rest. Without it, open findings are re-filed and reviewed rows reviewed again |
+| `scripts/era-date-audit.test.ts` (two exceptions listed by headline), `apps/web/lib/longlive/content.test.ts` artwork allowlist (one entry an id), `scripts/lib/sourcing-gate.test.ts`, `scripts/tidewatch/adapters.test.ts` | `slug ?? title`, `slug ?? id` | Entries are slugs; tests rewritten |
+| `apps/web/lib/longlive/era-page-moments.ts` `LEADS_ITS_DAY` | slug | Unchanged: all three rows already had slugs |
+| `apps/worker/src/extract/context-loader.ts` | only moments that have a slug | No code change. 4 more current-era rows qualify (177 → 181); it keeps at most 3 candidates, so the model's input does not grow |
+| `scripts/social/lib/site-item-reference.mjs` | understood `?item=vault-…` only | Resolves `?item=` and `/story/` by id, slug or alias (§9) |
+| `getContentItemByIdOrSlug` (web, `reader-snapshot/queries.ts`, the mobile shim) | id, then slug | Adds the alias step (`ContentItem.aliases`; schema fingerprint 8) |
+| `scripts/validate-content.mjs`, `scripts/sync-longlive-content.mjs` | no moment slug checks; slug copied if present | The rules of §3.2 and §4.3; every moment is emitted with its effective slug and aliases |
+| Prompts and templates: `docs/agents/runner-prompts/vault-lanes/1-content-shift.md`, `docs/agents/content-shift.md`, `supabase/seed/content/_example.mjs`, `docs/content-ops/depth-push.md` | no slug instruction | Ask for one; nothing depends on them |
 
-Proof the safety lists still mean the same thing, as tests in 2a: every key in `SINGLE_OUTLET_LEGACY`, `UNSOURCED_LEGACY` and `PROSE_REDLINE_LEGACY` matches exactly one moment; and the set of rows each list exempts (by file and headline) is identical before and after the backfill, asserted against a snapshot taken from `main` in the same PR. The same before/after comparison is run for tidewatch item keys and content-engine corpus keys: zero keys change.
+**Proof, as tests that stay.** `scripts/story-names.before.json` was taken with main's code and seed before any slug was written: every moment's id, tidewatch key and content-engine key, the moment behind every exemption-list entry and every review-ledger key, and what every `?item=` link in `social/` and the On This Day pool opened. `scripts/story-names.test.ts` and `apps/web/lib/longlive/story-links.test.ts` assert against it: every id still opens its own story, every stored key is unchanged, each list exempts only moments it exempted before, every review key still belongs to its moment, every link opens what it opened. They are written to stay true as headlines change.
 
-Unaffected, because they key on the id (which the backfill does not touch): `moment-ids.mjs`, the 974 `relatedIds` references, the merch matcher, `knowledge-rows.mjs`, `new-on-site.mjs` diffing, the on-this-day starter pool, search docs, `ll-progress-v1`.
-
-**The worker's context loader.** It offers only slugged, fully dated current-era moments to the cross-lane duplicate check, as a stand-in for "has a stable name". The backfill adds 4 rows (177 → 181); the check then keeps at most 3 candidates within 14 days of the news item, so the model's input does not grow. This widening is wanted: those 4 are real vault moments, and leaving them out lets the news desk re-report them. The filter becomes "has a full date", using the effective slug as the id.
+Keyed on the id and so untouched by the backfill, but protected from now on by §4.3: the 974 `relatedIds` references, ids in `tracks` and `era-secrets` seeds, the On This Day pool, posted social links, the merch matcher, `knowledge-rows.mjs`, search fixtures, `ll-progress-v1`. Three places rebuild an id from a headline besides `moment-ids.mjs` (`merch-engine/demotion-source-scan.mjs`, `content-engine/checkers/crosslink-opportunity.mjs`, `validate-content.mjs`'s `validMomentIds`); they are unchanged.
 
 ## 4. Which content gets a page
 
@@ -126,20 +124,21 @@ The first draft filled a ledger from a scheduled PR. That left a hole: a story p
 
 **The ledger** is one committed file, `supabase/seed/story-ledger.mjs` (literals only):
 
-- `aliases`: `old name → live slug`. An old name is a pre-backfill id, or a slug that was renamed or merged away. Served as a 308 from `/story/<old name>`; resolved by `?item=`.
+- `aliases`: `old name → live slug`. An old name is a pre-backfill id, or a slug that was renamed or merged away. (One of the 408 with frozen keys cannot be merged into a story that already existed: keep both rows or use `gone`.) Served as a 308 from `/story/<old name>`; resolved by `?item=`.
 - `gone`: `slug → { on, reason }` for a story withdrawn for good. Served as a 410 page that says so and links to its era page.
 
 **Rules checked on the ledger alone** (in `validate:content`, so in the required `build` check on content-only and code PRs alike):
 
 - A retired name (any key of `aliases` or `gone`) is never a live slug. **A retired slug can never be reused.**
-- Every alias points at a live slug. No chains: retiring a slug means repointing the aliases that led to it.
+- **A live id never equals a retired name**, unless the name is an alias of that same moment (true of all 833 on the day they were written). Ids are looked up before aliases, so a new row whose headline rebuilds a retired id would take over the old link; the fix is a different headline.
+- Every alias points at a live slug. No chains: retiring a slug means repointing the aliases that led to it (the stamper does). No retired name is a video slug.
 
-**Rules checked against `main`** (`check:story-urls`, same job). CI checks out the PR merged into its base, so the job fetches the base commit and loads its seed and ledger beside the PR's:
+**Rules checked against the base** (`check:story-urls`, same job), loading the base's seed and ledger beside the PR's:
 
-- Every effective slug on `main` is, in the PR, still a live slug, or an alias, or `gone`.
-- Every retired name on `main` is still retired in the PR. Entries are never deleted.
-- On a push to `main` the same comparison runs against the previous commit, which catches two PRs that were each valid alone.
-- If no base commit can be read the check fails; it has no skip path in CI.
+- **Every slug and every id** the base published still opens its story in the PR (live, or an alias), or is `gone`. An id and a slug that named one story never come to name two.
+- An alias is never removed or re-pointed at a different story, and `gone` stays gone. `gone` withdraws a story: it is refused for a name whose story another of its names still opens (that name is an alias).
+- The base is exact. A pull request is checked out as its merge with `main`, so the base is that merge's first parent, not `main`'s live tip (a story `main` gained meanwhile would read as dropped). On a push to `main` it is the commit the push replaced, which catches two PRs that were each valid alone. Run by hand, it is where the branch left `main`.
+- A row with no slug counts as published under the rule's slug only once the base has the ledger: before 2a, `main` published no such slug. If the base cannot be read the check exits 2; it has no skip path.
 
 So a story can be renamed (add an alias), merged into another (add an alias) or withdrawn (add `gone`), each in the PR that does it, and never by accident.
 
@@ -243,7 +242,7 @@ The app is a shell around the shared reader; it does not load `www.longlivets.co
 
 Posts can only link to the homepage or a `?item=` link today.
 
-- **First, in 2a: the fact reference must understand the new links.** The social judge checks a caption against the site's own text for the linked moment, found by `scripts/social/lib/site-item-reference.mjs`. It recognises only `?item=vault-…` and returns empty text for anything else, so a caption linking a slug or a `/story/` address would be judged with no reference at all. 2a teaches it `?item=<id, slug or alias>` and `/story/<slug or alias>`, with tests for each form, and makes a site link that resolves to nothing an explicit "unknown link" result instead of empty text. No send path, queue file or approval is touched.
+- **First, in 2a: the fact reference must understand the new links.** The social judge checks a caption against the site's own text for the linked moment, found by `scripts/social/lib/site-item-reference.mjs`. It recognises only `?item=vault-…` and returns empty text for anything else, so a caption linking a slug or a `/story/` address would be judged with no reference at all. 2a teaches it `?item=<id, slug or alias>` and `/story/<slug or alias>`, with tests for each form, and adds `siteItemReference`, which says what a link leads to: `found`, `live` (a news uuid), `unknown` or `none`. What to do with `unknown` (fail the draft in `check-drafts`, or tell the judge) changes a gate on posting, so 2a leaves the judge's prompt as it is and the social desk decides. No send path, queue file or approval is touched.
 - Only after that may a post link to `https://www.longlivets.com/story/<slug>`. The slug is on the seed row, so a plain-node script builds the link without importing app code. `scripts/social/new-on-site.mjs` switches from the predicted id to the row's slug in 2b.
 - The drafter prompts and `validate:social` gain one rule: a post about a vault moment links to its story page. That change belongs to the social desk.
 - A post about a live item keeps `?item=<uuid>` until slice 3, or links to the story page once the item is promoted.
@@ -270,14 +269,13 @@ Slice 1 (#7225), all met:
 - [x] `sitemap.xml` lists all 12 alongside `/`, `/desk`, `/support`; tests assert the count and no query URLs, and render `generateMetadata` for two eras; the web typecheck passes.
 - [x] `/` links to every era page in its server HTML.
 
-Slice 2a:
+Slice 2a, all met:
 
-- [ ] The dry-run list has been reviewed; every moment has a unique, well-formed slug literal in the seed; `storySlug` has tests for each step of §3.2.
-- [ ] Every consumer in §3.5 is migrated, with the before/after tests: safety-list exemptions, tidewatch keys and content-engine keys are unchanged.
-- [ ] The ledger holds all 833 pre-backfill ids; `?item=<old id>` opens the moment after its headline is edited (test).
-- [ ] `check:story-urls` fails a PR that drops or reuses a published slug, and passes one that adds a row with no slug.
-- [ ] The stamper runs in the vault publish job and loads under plain node; a run with nothing to stamp changes no file.
-- [ ] `site-item-reference` resolves id, slug, alias and `/story/` links.
+- [x] The list was read (§3.2); every moment has a unique, well-formed slug literal in the seed; `storySlug` has a test for each step.
+- [x] Every consumer in §3.5 is migrated, with the before/after tests: exemptions, review keys, tidewatch keys, content-engine keys and posted links are unchanged.
+- [x] The ledger holds all 833 pre-backfill ids; a name the ledger retired opens its moment through the reader's lookup (tests on the snapshot queries and on a seed tree).
+- [x] `check:story-urls` fails a change that drops or reuses a published slug **or strands a published id**, and passes one that adds a row with no slug.
+- [x] The stamper runs in the vault publish job, skips claimed eras, dates new rows and loads under plain node; a run with nothing to stamp changes no file. `site-item-reference` resolves id, slug, alias and `/story/` links.
 
 Slice 2b (#6306):
 
@@ -290,6 +288,8 @@ Slice 2b (#6306):
 ## 12. Files (slice 1)
 
 The route is `apps/web/app/era/[eraId]/page.tsx`. `apps/web/lib/longlive/findable.ts` says which pages exist and what they are called, `era-page-moments.ts` picks the moments, `findable-paths.ts` holds the URL shapes for client code. The markup is in `apps/web/components/findable/` (`EraPage`, `EraIndex`, `JsonLd`, `HomeFooter`). Also touched: `apps/web/app/sitemap.ts`, `packages/ui/src/reader/legal/SiteFooter.tsx` (an optional `children` row; the app passes none), `apps/web/components/longlive/LongLive.tsx` (the footer slot), and `packages/experience/src/eras.ts` with its frozen parity copy (the evermore intro's damaged dash, repaired). `MAP.md` lists them.
+
+**Slice 2a.** Names: `scripts/lib/story-slug.mjs` (the rule), `seed-moments.mjs` (loads a seed tree with every name), `story-ledger-rules.mjs` (the rules of §3.2 and §4.3), `seed-at-ref.mjs`, `seed-row-writer.mjs`. Entry points: `scripts/check-story-urls.mjs`, `scripts/stamp-moments.mjs`. Data: `supabase/seed/story-ledger.mjs`, `scripts/lib/moment-legacy-keys.mjs`, `scripts/story-names.before.json`.
 
 ## 13. Not in these slices
 

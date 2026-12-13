@@ -100,6 +100,25 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — Story names: no era in a slug, CI holds every published id, a stamper so nobody has to remember
+
+**Decision (Claude, reversible in code; the slugs themselves become expensive to change once story pages are indexed).** Slice 2a of findable pages (spec `docs/specs/2026-12-12-findable-pages.md` §3 and §4.3). It refines the "Findable pages" entry of the same day; where they differ, this one stands.
+
+- **A slug is the headline's own words, with no era prefix.** The first dry run prefixed the era id and about one slug in eight then named the wrong album (`evermore-fearless-taylors-version…`), because a moment is filed by date, not by subject. 408 moments got a slug by this rule; 26 were then rewritten by hand. The 181 authored `showgirl-…` slugs stay.
+- **`check:story-urls` holds ids as well as slugs.** Review found that saving the 833 ids of one day was not enough: ids are built from headlines and go on being published until the link writers switch in 2b, so a later moment, shared and then retitled, would lose its link. The check now requires every id and slug on the base commit to still open its story. Chosen over moving the link writers to slugs now, because ids also sit in posted captions, the On This Day pool and `relatedIds`, which no link writer reaches, and because a rule about the base commit needs no list and cannot lapse if 2b slips.
+- **Names are reserved.** A slug may not be a video slug (the reader tries videos after moments), another moment's id (ids are looked up first) or a retired name; a live id may not equal a retired name that leads elsewhere.
+- **A stamper writes what a person would have to remember.** `scripts/stamp-moments.mjs` runs in the Vault Run publish job: a slug for a new row, a ledger alias for an id a headline edit left behind. It also writes `publishedOn` (today, UTC) on a new row that lacks one, so the publish-day rule above no longer rests on a prompt line. It skips eras claimed in `.github/content-ownership.json`. A missing slug is a warning; a failed stamp is a warning; only a broken published name fails a build.
+- **Stored keys do not move.** Tidewatch's `watch_item.item_key` and the content engine's item key (issue fingerprints, photo markers, the review ledger) keep their old values for the 408 through one frozen map, `scripts/lib/moment-legacy-keys.mjs`, which follows a renamed slug back through the ledger. `scripts/story-names.test.ts` proves it against a snapshot taken on main.
+- **Nothing is keyed on a headline any more.** An exemption (sourcing, rumour redlines, media) applies only to the slug a row carries itself, and the frozen keys likewise. A new row with no slug yet is judged on its own, because the slug the rule would give its headline can equal an older story's.
+- **`gone` withdraws a story, never one name of a live one.** The check refuses a `gone` entry while another name of the same story still opens it.
+- **`ContentItem.aliases`** carries retired names to the reader, so `?item=<old name>` opens the story on web and in the app. Schema fingerprint 8 (the publish-day change above took 7).
+
+**Alternatives.** The era prefix (above). Moving the link writers in 2a (above). Deriving the id from the slug, which would cure headline edits at the root but is a migration of every id consumer. A server redirect for retired names instead of `aliases` on the item: it would not reach in-app navigation or the app.
+
+**Reversal.** Until story pages ship, any slug can still be changed: edit it and run `npm run stamp:moments`, which keeps the old one as an alias. A story that had a slug before this change (425 of the 833) takes new tidewatch and content-engine keys when renamed, as before; the other 408 keep theirs. To remove the mechanism, revert the PR but keep `moment-legacy-keys.mjs` in use, or 408 tidewatch and content-engine keys move.
+
+---
+
 ## 2026-12-12 — The Vault Run reads live items from the public feed and starts from the home clock
 
 **Decision (Claude, reversible).**
@@ -167,7 +186,7 @@ Format: date, decision, why, alternatives considered, who approved.
 
 - **Own evidence only.** The story is judged, written and dated from its own facts and sources. Nothing from the held item reaches the judge, the writer or the card, so the bar is the same as for any new story.
 - **It publishes:** the held item points at it (`merged_into`). **It does not:** the held item keeps its text, facts and reason, so no later merge can release it. A story stopped by the importance gate, the daily cap or the writing gate stores no second row. A finished draft stopped at the final write (picture, copy-quality or redline check) is stored as its own held row, like any new story.
-- **Refused without asking the judge:** redline text in either story (the stored reason can hide it behind an importance hold); either report dated over 3 days ago; another hidden item about the event that was retracted, retired, capped or stopped by a redline.
+- **Refused without asking the judge:** redline text in the held item (the stored reason can hide it behind an importance hold), or in the new story's headline, tags, entities or facts. Its extracted summary and body are not screened here, because the writer replaces them; the final text is screened when the row is written, as for any story; either report dated over 3 days ago; another hidden item about the event that was retracted, retired, capped or stopped by a redline.
 - **Something already covers it** (a visible item, one only waiting for a picture, or a vault moment or video): that match wins, so there is no second post.
 - **At most 2 model rejections per event** (tier 3), the held item's own included, counted on the stored row (`significance_verdict.recoveries`) and carried to the row that replaces it. After the second, no later report about that event is judged. Rule holds do not count, and neither does a pass, so a story that passes and is then stopped by the writing gate, the cap or an outage leaves the event open.
 - **Wording holds keep main's repeated release attempts, with three limits.** Every later report gets a try until one publishes, but on its own evidence: it must pass the importance gate (two rejections close the event), the event must be at most 3 days old, and the tier 2 daily cap applies, because the story is a new row. A merge on main checked none of the three.
@@ -218,6 +237,37 @@ Both hits are false alarms. The second costs a whole story.
 **Alternatives.** Hold the whole story on any hit (loses the Carly Simon tribute). Use the narrower `screenTopicOutput` rules, for all categories (they miss IVF and cheating claims) or for all but body, health, sexuality, relationship and family (they miss "Taylor Swift was sued", "accused of fraud" and a revealing outfit, and still stop "was voted Album of the Year"). Hide facts when the feed is read (the writer would still see them).
 
 **Reversal.** Revert the PR. No stored row was changed.
+
+---
+
+## 2026-12-12 — Status check N1 is red when news is broken, not when it is quiet
+
+**Why.** N1 was red whenever the newest live item was over 60 hours old. Only important news is published, so quiet spells are normal: in November the worker checked at least 22 stories in any 48 hours and published two in eleven days.
+
+**Decision (coordinator's rule, reversible).** N1 also reads the worker's cycle statistics.
+
+- **Red:** the feed is empty, or the newest item is over 60 hours old and the worker checked fewer than 5 stories in 48 hours.
+- **Yellow:** over 60 hours old and 3 or more important stories were found but not published since it, or no new item for 7 days. The usual 7-day rule then makes it red.
+- **Green:** otherwise. The line says "quiet" only when no important story was blocked; with 1 or 2 it states the count.
+- **Numbers unreadable:** the old age rule (yellow over 30 hours, red over 60), and the line says so.
+
+"Not published" is `tierCounts[1] + tierCounts[2] + significanceDeferred` from one hour after the newest item. It shows a dead judge, a dead writer, a writing check that fails everything, and a public feed that is stale. A deferred story counts again on each retry, up to three times.
+
+"Checked" is `skipped + v2Held + dedupeMerged + dedupeDiscarded`. `newStories` is not used, because it counts stories before anyone judges them. `extracted` is not used, because it includes fan-signal records.
+
+**Replay, hourly, 19 November to 13 December (statistics from the logs of 668 worker runs).**
+
+- **21 November to 1 December: the new N1 is never red.** It is yellow from 23 to 25 November and green otherwise. The yellow is approximate: some items published on 19 to 21 November carry a later date in today's feed, so the replay counts them as not published. Every run in that window was marked failed, but every one finished its cycle first; one dead press feed set the exit code. The worker checked at least 22 stories in any 48 hours, and items went live on 25 and 30 November. News was quiet, not stopped. The old N1 was red for part of it.
+- **N4 is the check for that failure:** it is red from 21 November 01:00 UTC, about two hours after the first failed run.
+- **If the worker had really stopped** on 21 November at 00:00, N1 would be red 48 hours later, and N4 after 5 hours.
+
+**On 13 December it is yellow:** four stories passed the importance check after the newest item (8 December), and the writing check held all four.
+
+**Also fixed.** N6 counted fan-signal records as published items, which could hide its own "none published" warning. The worker now reports `itemsPublished`; older cycles fall back to `extracted`.
+
+**Limits.** Item ages come from today's feed, so an item edited later or since removed shows as older or missing. An edit or merge into a visible card moves the newest item forward and restarts the count.
+
+**Reversal.** Revert the PR.
 
 ---
 

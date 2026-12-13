@@ -660,6 +660,13 @@ Rules that must survive edits:
 - **The crawl path from `/`** is the era row in `HomeFooter`, shown on the
   era stream only. Do not move it into the shared `SiteFooter`: the app would
   hand a `/era/` link to the browser, and the parity gate compares that footer.
+- **A moment's names are permanent.** `?item=` opens a moment by its id,
+  then its `slug`, then a name it used to go by (`ContentItem.aliases`,
+  filled by sync from `supabase/seed/story-ledger.mjs`), and only then tries
+  a video slug. Every moment has a slug; never change one without leaving
+  the old name in the ledger (`npm run stamp:moments` does it), and never
+  reuse a retired name. `npm run check:story-urls` and `validate:content`
+  hold this in CI (spec §3.2, §4.3).
 - **Sitemap `lastmod` only where true.** Era pages carry none until moments
   record the day they went live (`publishedOn`, spec §6.4).
 - **Which moments an era page leads with** is `lib/longlive/era-page-moments.ts`:

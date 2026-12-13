@@ -31,6 +31,7 @@ export default {
       month: 8,
       day: 8,
       category: 'business',
+      slug: 'folklore-makes-her-the-first-artist-to-top-both-charts-at-once',
       title: 'folklore makes her the first artist to top both charts at once',
       snippet:
         "Announced the day before release — then Taylor became the first artist ever to debut atop the Hot 100 (with 'cardigan') and the Billboard 200 in the same week.",
@@ -69,6 +70,7 @@ export default {
       month: 7,
       day: 24,
       category: 'music',
+      slug: 'a-fictional-teenage-love-triangle-told-across-three-songs',
       title: 'A fictional teenage love triangle, told across three songs',
       snippet:
         'Three songs, one summer romance, three different narrators — cardigan, betty, and august.',
@@ -123,6 +125,7 @@ export default {
       month: 7,
       day: 24,
       category: 'music',
+      slug: 'the-last-great-american-dynasty-and-the-widow-she-found-in-her-own-house',
       title: "The last great american dynasty, and the widow she found in her own house",
       // Cross-link (candidate #1368): Watch Hill's "Holiday House" is where she
       // staged her pre-wedding bachelorette weekend two weeks before the July
@@ -192,6 +195,7 @@ export default {
       month: 7,
       day: 24,
       category: 'music',
+      slug: 'epiphany-from-a-wwii-battlefield-to-a-2020-hospital-ward',
       title: 'epiphany, from a WWII battlefield to a 2020 hospital ward',
       snippet: 'Her grandfather at Guadalcanal in 1942, a nurse on a COVID ward in 2020 — two kinds of trauma nobody comes home able to talk about.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Epiphany_(Taylor_Swift_song)',
@@ -241,6 +245,7 @@ export default {
       month: 7,
       day: 24,
       category: 'music',
+      slug: 'seven-a-childhood-friendship-remembered-in-fragments',
       title: 'seven, a childhood friendship remembered in fragments',
       snippet: 'A seven-year-old\'s memory of a friend in a house she calls "haunted" — too young to understand why, old enough to want to run away with her.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Seven_(Taylor_Swift_song)',
@@ -297,6 +302,7 @@ export default {
       month: 11,
       day: 25,
       category: 'release',
+      slug: 'folklore-the-long-pond-studio-sessions-marks-her-directorial-debut',
       title: 'folklore: The Long Pond Studio Sessions marks her directorial debut',
       // Cross-link (2026-08-07): the Free People velvet dress she wore filming
       // these same sessions.
@@ -345,6 +351,7 @@ export default {
       month: 7,
       day: 24,
       category: 'fashion',
+      slug: 'the-cardigan-video-a-nap-dress-and-the-cottagecore-uniform',
       title: 'The "cardigan" video: a nap dress and the cottagecore uniform',
       snippet:
         'A loose white nightgown-style "nap dress" worn through nearly the whole "cardigan" video, finished with an oversized cable-knit cardigan — the look that helped push cottagecore into the mainstream.',
@@ -387,6 +394,7 @@ export default {
       month: 7,
       day: 24,
       category: 'fashion',
+      slug: 'no-glam-team-self-styled-hair-and-makeup-for-the-folklore-era',
       title: 'No glam team: self-styled hair and makeup for the folklore era',
       snippet:
         'With pandemic protocols keeping hair and makeup artists off set, Taylor did her own — natural, barely-there makeup and two low braided buns — for both the "cardigan" video and the album photoshoot.',
@@ -449,6 +457,7 @@ export default {
       month: 7,
       day: 24,
       category: 'fashion',
+      slug: 'the-folklore-album-cover-a-self-directed-black-and-white-photoshoot',
       title: 'The folklore album cover: a self-directed, black-and-white photoshoot',
       snippet:
         'Shot by Beth Garrabrant with no styling team on hand, in black and white for the first time — Taylor standing alone in a misty forest in a plaid coat over a white prairie dress.',
@@ -545,6 +554,7 @@ export default {
       month: 11,
       day: 25,
       category: 'fashion',
+      slug: 'a-free-people-velvet-shirt-dress-for-the-long-pond-studio-sessions',
       title: 'A Free People velvet shirt dress for the Long Pond Studio Sessions',
       // Cross-link (2026-08-07): the sessions themselves — her directorial
       // debut, filmed the day she wore this.
@@ -629,6 +639,7 @@ export default {
       month: 7,
       day: 24,
       category: 'fashion',
+      slug: 'the-original-folklore-cardigan-sells-out-and-becomes-merch-history',
       title: 'The original folklore cardigan sells out and becomes a piece of merch history',
       snippet:
         'A cream cable-knit cardigan with gray star embroidery and a "folklore album" patch, sold on her official store — it sold out almost instantly in July 2020 and stayed a coveted rarity for years.',
@@ -696,6 +707,7 @@ export default {
       month: 7,
       day: 24,
       category: 'music',
+      slug: 'mirrorball-written-right-after-the-lover-fest-tour-was-scrapped',
       title: 'mirrorball, written right after the Lover Fest tour was scrapped',
       snippet:
         "Taylor and Jack Antonoff wrote mirrorball after her Lover Fest tour was cancelled for the pandemic — her own words: \"a metaphor for celebrity,\" but also for anyone who feels they have to be a different version of themselves for different people.",
@@ -745,6 +757,7 @@ export default {
       month: 12,
       day: 9,
       category: 'music',
+      slug: 'mad-woman-and-the-dispute-taylor-confirmed-inspired-it',
       title: 'mad woman, and the dispute Taylor confirmed inspired it',
       snippet:
         'Written with Aaron Dessner about "female rage," mad woman targets the gaslighting Taylor said she felt during her masters dispute — a connection she confirmed herself in a December 2020 interview, comparing the fallout to a divorce.',
@@ -808,6 +821,7 @@ export default {
       month: 7,
       day: 24,
       category: 'music',
+      slug: 'invisible-string-and-a-single-thread-that-ties-you-to-your-fate',
       title: 'invisible string, and "a single thread that ties you to your fate"',
       snippet:
         'Taylor built the song around one image from her album announcement — "a single thread that, for better or for worse, ties you to your fate" — tracing years of near-misses back to a Nashville park where she read as a girl.',
@@ -867,6 +881,7 @@ export default {
       month: 7,
       day: 24,
       category: 'music',
+      slug: 'hoax-the-last-song-written-for-the-album',
       title: 'hoax, the last song written for the album',
       snippet:
         'Taylor wrote hoax\'s lyrics just days before folklore\'s surprise release, then told Aaron Dessner not to overthink the production — the last song finished became the one that closes the record.',
@@ -929,6 +944,7 @@ export default {
       month: 8,
       day: 2,
       category: 'business',
+      slug: 'folklores-surprise-debut-846-000-units-and-her-seventh-no-1-album',
       title: "folklore's surprise debut: 846,000 units and her seventh No. 1 album",
       snippet:
         'With essentially no advance promotion, folklore opened with 846,000 equivalent album units — 615,000 in pure sales plus 289.85 million on-demand streams, the biggest streaming week of 2020 for any album by a woman.',
@@ -981,6 +997,7 @@ export default {
       month: 10,
       day: 31,
       category: 'business',
+      slug: 'folklore-becomes-the-first-million-selling-album-of-2020-in-the-us',
       title: 'folklore becomes the first million-selling album of 2020 in the US',
       snippet:
         "By late October, folklore had sold 1.038 million copies in the US — the first album to cross a million that year — while returning to No. 1 on the Billboard 200 for an eighth nonconsecutive week.",
@@ -1034,6 +1051,7 @@ export default {
       year: 2020,
       month: 12,
       category: 'business',
+      slug: 'folklore-is-rolling-stones-best-album-of-2020',
       title: "folklore is Rolling Stone's best album of 2020",
       snippet:
         "Topping Rolling Stone's year-end ranking of the 50 best albums of 2020, folklore was called potentially \"the definitive quarantine album.\"",

@@ -196,6 +196,13 @@ jobs:
           D: ${{ steps.branch.outputs.date }}
         run: |
           set -euo pipefail
+          # Write down what nobody should have to remember: a slug and a publish
+          # day for each new story, a ledger alias for an id a headline edit left behind
+          # (scripts/stamp-moments.mjs; it compares with where this branch left
+          # main, which fetch-depth: 0 above provides). Not fatal: an unstamped
+          # row still goes by the slug the rule gives it, and CI's
+          # check:story-urls decides whether a published name would break.
+          node scripts/stamp-moments.mjs || echo "::warning::stamp-moments could not write everything down this run (a slug, a publish day or an alias); its output names what"
           npm run sync:content
           # theory-resolutions.md is a report sync:content rewrites every run, and
           # tokens.generated.css is design-owned: never part of the vault commit.

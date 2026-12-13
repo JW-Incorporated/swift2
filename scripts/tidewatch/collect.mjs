@@ -10,6 +10,7 @@ import { runMain } from '../lib/cli.mjs';
 import { serviceClient } from '../lib/supabase.mjs';
 import { mapLead, mapTheory } from './adapters/community.mjs';
 import { mapMerch, mapMoment, mapReply, mapSocialPost } from './adapters/files.mjs';
+import { loadTree, storyNamesByRow } from '../lib/seed-moments.mjs';
 import { mapIssues } from './adapters/issues.mjs';
 import { mapNews } from './adapters/news.mjs';
 
@@ -108,11 +109,15 @@ export async function liveSources(client, deps = {}) {
     } },
     { name: 'moments', watchSource: 'moment', cursorMode: 'none', load: async () => {
       await requireFullHistory('moments');
+      // Every row's name in the whole tree, so a row with no slug of its own is
+      // never filed under another story's key (scripts/lib/moment-legacy-keys.mjs).
+      const tree = await loadTree(path.dirname(contentDir));
+      const names = storyNamesByRow(tree);
       return (await Promise.all((await readdir(contentDir)).filter((file) => file.endsWith('.mjs') && !file.startsWith('_')).map(async (file) => {
       const full = path.join(contentDir, file);
       const data = (await import(pathToFileURL(full).href)).default;
       const changedAt = await lastCommit(path.relative(ROOT, full));
-      return data.items.map((row) => mapMoment(row, data.eraSlug, changedAt));
+      return data.items.map((row, index) => mapMoment(row, data.eraSlug, changedAt, { slug: names.get(`${file}#${index}`)?.slug, aliases: tree.ledger.aliases }));
       }))).flat();
     } },
   ];

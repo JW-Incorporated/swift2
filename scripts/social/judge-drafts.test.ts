@@ -1,10 +1,11 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROOT } from '../lib/generated-content.mjs';
 import { MISSING_TOKEN, alreadyJudged, judgeCaption, judgeItem, signItem } from './judge-drafts.mjs';
 import { JUDGE_MODEL, SITE_ITEM_MAX_CHARS, bodyHash, checkJudge } from './lib/judge-rubric.mjs';
-import { itemIdFromBody, siteItemText, siteItemTextForBody } from './lib/site-item-reference.mjs';
+import { itemIdFromBody, siteItemReference, siteItemText, siteItemTextForBody } from './lib/site-item-reference.mjs';
 
 const ok = { onVoice: 4, specific: 5, formula: 4, notEmbarrassed: 4, onVoice_reason: 'warm', specific_reason: 'dated', formula_reason: 'clean', notEmbarrassed_reason: 'proud' };
 const draft = { platform: 'x', body: 'speak now was all hers 🤍', critique: { v: 1, total: 20 } };
@@ -116,6 +117,47 @@ describe('site-item-reference (real corpus)', () => {
     expect(await siteItemText('vault-nosuchera-x')).toBe('');
     expect(await siteItemText('news-12345')).toBe('');
     expect(await siteItemTextForBody('no link')).toBe('');
+  });
+
+  it('resolves the same moment by its slug and from a /story/ link', async () => {
+    const SLUG = 'showgirl-voice-trademark-filings-us';
+    const byId = await siteItemText(ID);
+    expect(await siteItemText(SLUG)).toBe(byId);
+    expect(itemIdFromBody(`x https://www.longlivets.com/story/${SLUG}?utm_source=x`)).toBe(SLUG);
+    expect(await siteItemTextForBody(`x https://www.longlivets.com/story/${SLUG}?utm_source=x`)).toBe(byId);
+    expect(await siteItemReference(`x https://www.longlivets.com/?item=${SLUG}`)).toEqual({ name: SLUG, status: 'found', text: byId });
+  });
+
+  it('says which kind of nothing a link leads to', async () => {
+    expect(await siteItemReference('no link')).toEqual({ name: null, status: 'none', text: '' });
+    expect(await siteItemReference('x /?item=vault-tloas-no-such-moment')).toEqual({
+      name: 'vault-tloas-no-such-moment',
+      status: 'unknown',
+      text: '',
+    });
+    const live = 'e1e8eb7b-337d-4187-8c9d-e11d60017f1a';
+    expect(await siteItemReference(`x /?item=${live}`)).toEqual({ name: live, status: 'live', text: '' });
+  });
+
+  it('follows a name the story used to go by, so an old link is still checked against the right page', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'site-item-'));
+    try {
+      mkdirSync(join(root, 'supabase', 'seed', 'content'), { recursive: true });
+      writeFileSync(
+        join(root, 'supabase', 'seed', 'content', 'red.mjs'),
+        "export default { eraSlug: 'red', items: [{ slug: 'the-scarf', title: 'The scarf, retold', snippet: 'A metaphor.' }] };\n",
+      );
+      writeFileSync(
+        join(root, 'supabase', 'seed', 'story-ledger.mjs'),
+        "export default { aliases: { 'vault-red-the-scarf': 'the-scarf', 'old-scarf-name': 'the-scarf' }, gone: {} };\n",
+      );
+      const text = 'Title: The scarf, retold\nSummary: A metaphor.';
+      expect(await siteItemText('vault-red-the-scarf', { root })).toBe(text);
+      expect(await siteItemTextForBody('x /story/old-scarf-name', { root })).toBe(text);
+      expect(await siteItemText('vault-red-the-scarf-retold', { root })).toBe(text);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
 
