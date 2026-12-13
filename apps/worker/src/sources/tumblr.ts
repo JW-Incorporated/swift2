@@ -19,8 +19,9 @@
 // permalink already carries full attribution for citation purposes.
 
 import type { NormalizedNewsItem } from '@swift2/shared/news';
-import type { NewsSourceRow, SourceAdapter } from './types';
+import { SOURCE_FETCH_TIMEOUT_MS, SourceSetupError, type NewsSourceRow, type SourceAdapter } from './types';
 import { hashHandle } from './hash-handle';
+import { normalizeItems } from './normalize-items';
 
 const MAX_ITEMS_PER_SOURCE = 30;
 const TITLE_MAX = 80;
@@ -54,15 +55,13 @@ export async function fetchTumblrTag(
   fetchImpl: typeof fetch = fetch,
 ): Promise<NormalizedNewsItem[]> {
   const url = `https://api.tumblr.com/v2/tagged?tag=${encodeURIComponent(tag)}&filter=text&api_key=${encodeURIComponent(apiKey)}`;
-  const res = await fetchImpl(url);
+  const res = await fetchImpl(url, { signal: AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS) });
   if (!res.ok) {
-    throw new Error(`tumblr tagged fetch failed for tag "${tag}" (${res.status})`);
+    throw new Error(`tumblr tagged fetch failed for tag "${tag}" (HTTP ${res.status})`);
   }
   const body = (await res.json()) as { response?: TumblrPost[] };
-  return (body.response ?? [])
-    .slice(0, MAX_ITEMS_PER_SOURCE)
-    .map(normalizePost)
-    .filter((i): i is NormalizedNewsItem => i !== null);
+  if (!Array.isArray(body.response)) throw new Error(`tumblr tagged fetch for "${tag}" returned no post array`);
+  return normalizeItems(body.response.slice(0, MAX_ITEMS_PER_SOURCE), normalizePost);
 }
 
 export async function fetchTumblrBlogPosts(
@@ -71,15 +70,14 @@ export async function fetchTumblrBlogPosts(
   fetchImpl: typeof fetch = fetch,
 ): Promise<NormalizedNewsItem[]> {
   const url = `https://api.tumblr.com/v2/blog/${encodeURIComponent(blogIdentifier)}/posts?filter=text&api_key=${encodeURIComponent(apiKey)}`;
-  const res = await fetchImpl(url);
+  const res = await fetchImpl(url, { signal: AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS) });
   if (!res.ok) {
-    throw new Error(`tumblr blog posts fetch failed for "${blogIdentifier}" (${res.status})`);
+    throw new Error(`tumblr blog posts fetch failed for "${blogIdentifier}" (HTTP ${res.status})`);
   }
   const body = (await res.json()) as { response?: { posts?: TumblrPost[] } };
-  return (body.response?.posts ?? [])
-    .slice(0, MAX_ITEMS_PER_SOURCE)
-    .map(normalizePost)
-    .filter((i): i is NormalizedNewsItem => i !== null);
+  const posts = body.response?.posts;
+  if (!Array.isArray(posts)) throw new Error(`tumblr blog "${blogIdentifier}" returned no post array`);
+  return normalizeItems(posts.slice(0, MAX_ITEMS_PER_SOURCE), normalizePost);
 }
 
 export const tumblrAdapter: SourceAdapter = {
@@ -93,12 +91,12 @@ export const tumblrAdapter: SourceAdapter = {
     const config = source.config as { mode?: string; tag?: string; blogIdentifier?: string };
     if (config.mode === 'blog') {
       if (typeof config.blogIdentifier !== 'string' || !config.blogIdentifier) {
-        throw new Error(`tumblr source "${source.name}" has no config.blogIdentifier`);
+        throw new SourceSetupError(`tumblr source "${source.name}" has no config.blogIdentifier`);
       }
       return fetchTumblrBlogPosts(config.blogIdentifier, apiKey);
     }
     if (typeof config.tag !== 'string' || !config.tag) {
-      throw new Error(`tumblr source "${source.name}" has no config.tag`);
+      throw new SourceSetupError(`tumblr source "${source.name}" has no config.tag`);
     }
     return fetchTumblrTag(config.tag, apiKey);
   },
