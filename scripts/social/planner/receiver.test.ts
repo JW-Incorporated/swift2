@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { PLANNER, mayOpen } from '../lib/made-by.mjs';
@@ -65,7 +66,8 @@ describe('the workflow', () => {
     const walk = (file: string) => {
       if (seen.has(file)) return;
       seen.add(file);
-      for (const [, from] of readFileSync(file, 'utf8').matchAll(/^(?:import |.*\bfrom )['"]([^'"]+)['"];$/gm)) {
+      // TypeScript's own reader, so an import over several lines or inside a function counts too.
+      for (const { fileName: from } of ts.preProcessFile(readFileSync(file, 'utf8'), true, true).importedFiles) {
         if (from.startsWith('node:')) continue;
         expect(from, file).toMatch(/^\./);
         const next = path.resolve(path.dirname(file), from);

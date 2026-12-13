@@ -19,6 +19,8 @@ const DAY_MS = 86_400_000;
 /** The most runs read back, page by page. Each one costs a question of its own, and GitHub answers 1,000 an hour. */
 const RUNS_PAGE = 100;
 export const MOST_RUNS = 500;
+/** One page more than they fill, for runs that start meanwhile. */
+const MOST_PAGES = MOST_RUNS / RUNS_PAGE + 1;
 
 export const runGh = (args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 
@@ -67,6 +69,7 @@ export function madeByRuns({ workflow, prefix, repo, days = 14, now = Date.now()
   const since = new Date(now - days * DAY_MS).toISOString().slice(0, 10);
   const runs = new Map();
   for (let page = 1, count = null; ; page += 1) {
+    if (page > MOST_PAGES) throw new Error(`GitHub gave the same runs of ${workflow} again and again, so some are missing`);
     const answer = JSON.parse(gh(['api', `repos/${repo}/actions/workflows/${workflow}/runs?branch=main&per_page=${RUNS_PAGE}&page=${page}&created=${encodeURIComponent(`>=${since}`)}`]));
     if (!Array.isArray(answer.workflow_runs) || !Number.isInteger(answer.total_count)) throw new Error(`GitHub gave no list of the runs of ${workflow}`);
     // The first answer counts. A run that starts meanwhile pushes the others down a page; it has made nothing yet.

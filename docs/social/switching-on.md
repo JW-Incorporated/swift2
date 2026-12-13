@@ -9,7 +9,7 @@ Go from top to bottom. Nothing is posted before step 5, and then only what the o
 | # | Step | Needs | How to check |
 |---|---|---|---|
 | 1 | **Rehearse both planners.** `gh workflow run social-reel-planner.yml -f mode=rehearse` and `gh workflow run social-format-planner.yml -f mode=rehearse` | Nothing. No switch, no draft, no post | The run is green and its artifact (`reel-rehearsal`, `formats-rehearsal`) holds the pieces. Watch the reel with sound, look at each picture at phone size. This repo is public: anyone with a GitHub login can download them |
-| 2 | **The poster can see the emergency stop.** The key behind `SOCIAL_POSTER_PAT` gets "Variables: read-only" | The owner, `HUMAN-ACTIONS.md` #187 | Put one reel on a `tree/draft/*` branch and run `social-reel-rehearsal.yml` with its `ref`, its `reel_id` and `upload` on. Every line says `ok`. Without this step every reel, carousel and story is held back |
+| 2 | **The poster can see the emergency stop.** The key behind `SOCIAL_POSTER_PAT` gets "Variables: read-only" | The owner, `HUMAN-ACTIONS.md` #187 | The upload rehearsal below ends green. Without this step every reel, carousel and story is held back. Photo posts are not affected: they do not ask live |
 | 3 | **The owner says yes.** Once to the first reels, then row 5 of [`guardrails.md`](guardrails.md) changes, which is his. Once to the approval plan ([`reels.md`](reels.md), "Open decision for the owner"): one PR sets `REEL_PLAN_ACCEPTED` to `true` in `scripts/social/lib/reel-policy.mjs` and adds an entry with a new `approval-values:` line to `docs/decisions.md` | The owner, after 1 | `node scripts/watchdog/approval-policy-check.mjs` says the values are the decided ones |
 | 4 | **Allow the kinds.** `"reel"`, `"carousel"`, `"story"` in `media.allowedKinds` of `social/strategy-params.json`, with the reason in `why`. One at a time is fine | 3 | The PR is on `main` and its checks were green |
 | 5 | **Open the lanes of the poster.** `SOCIAL_VIDEO_ENABLED` for reels, `SOCIAL_CAROUSEL_ENABLED`, `SOCIAL_STORIES_ENABLED` | 2, 3 and the kind from 4 | The next `social-poster` run is green. With nothing in the queue nothing else happens |
@@ -17,6 +17,27 @@ Go from top to bottom. Nothing is posted before step 5, and then only what the o
 | 7 | **Let reels make themselves.** `SOCIAL_REEL_PLANNER_ENABLED` | 6 and the reel lane from 5. Otherwise it makes none | The run after 08:52 UTC says "One may be due", and its reel becomes a draft PR when it is over |
 
 The switches of 5 to 7 are repo variables, on only when exactly `true`. Set them with `node scripts/ops/set-switch.mjs <NAME> true --reason "..."` and put the line it writes into `docs/ops/switch-ledger.md` on `main`: the watchdog counts silence from there.
+
+### Step 2: the upload rehearsal
+
+It sends one reel to every platform up to the last call and publishes nothing. Before the planners run there is no draft with a reel, so take the film of step 1:
+
+1. Fetch it: `gh run download <run id> -n reel-rehearsal -D <folder>`, from a green `rehearse` run with `-f kind=site-cut`. A site cut has no end date; a round-up or a date that is over fails. It holds `<id>.mp4`, `<id>.jpg` and `<id>.json`.
+2. Make a worktree on a new branch from `main`: `git worktree add -b tree/draft/rehearsal-<id> <path> origin/main`, then `npm ci` in it.
+3. There, store the video (needs ffprobe; the file is public from then on): `node scripts/social/store-reel.mjs add --id <id> --video <folder>/<id>.mp4 --poster <folder>/<id>.jpg`. It also puts the poster in its place.
+4. Copy `<id>.json` to `social/queue/<id>.json` and add the line `"madeBy": "planner"`.
+5. Commit the JSON and `apps/web/public/social/library/reels/<id>.jpg`, and push the branch. **Open no PR:** then nobody is asked to approve it and no planner remembers it.
+6. `gh workflow run social-reel-rehearsal.yml -f ref=tree/draft/rehearsal-<id> -f reel_id=<id> -f upload=true`.
+
+Every line has to say `ok`, and one way for Instagram has to work. How to read a `FAIL`:
+
+- `SOCIAL_FREEZE can be read live: GitHub answered 403`: #187 is not done.
+- `draft gates: critique: required`: `madeBy` from 4 is missing. It says nothing about the upload, but it makes the run red, and #187 closes only on a green one. Add the line and run again. With `madeBy` no critique is asked for here; the judge's record is asked for later, on the way to a real approval.
+- Anything else is a real problem.
+
+Run 49170178023 of 2026-12-13, with a neutral clip, had exactly these two, and all three platforms took the upload.
+
+Afterwards delete the branch (`git push origin --delete tree/draft/rehearsal-<id>`), the worktree, and the video: `gh release delete-asset social-reels <id>-<first 12 characters of its hash>.mp4`. Forgotten videos go after 30 days. What was sent to Meta and Zernio is described in [`reels.md`](reels.md), "Rehearsal".
 
 **The first pieces are the owner's:** five reels, three carousels, five stories, each with a ✅ on the message that shows it. After that Tree's workflow may approve them.
 

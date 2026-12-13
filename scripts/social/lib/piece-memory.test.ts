@@ -81,6 +81,12 @@ describe('what was made before', () => {
       expect(names).toHaveLength(150);
       expect(new Set(names).size).toBe(150);
     });
+    it('gives up after six pages when GitHub repeats itself', () => {
+      let asked = 0;
+      const same = JSON.stringify({ total_count: 300, workflow_runs: many(100) });
+      expect(() => made(() => { asked += 1; if (asked > 20) throw new Error('never ends'); return same; })).toThrow(/again and again/);
+      expect(asked).toBe(6);
+    });
     it('stops with the reason above the limit, and when a page is missing', () => {
       const { gh, asked } = github(many(MOST_RUNS + 1));
       expect(() => made(gh)).toThrow(/ran 501 times on main in 14 days/);
