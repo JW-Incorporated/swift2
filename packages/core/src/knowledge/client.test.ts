@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { dateMath } from './date-math';
 import {
   getChatter,
+  getCurrentItems,
   getPrecedents,
   getRecentItems,
   getSymbolActivity,
@@ -27,6 +28,7 @@ function makeQueryBuilder(rows: unknown[]) {
   let result = [...rows] as Record<string, unknown>[];
   const builder = {
     select: () => builder,
+    or: () => builder, // expiry filter: every fixture row is unexpired
     eq: (col: string, val: unknown) => {
       result = result.filter((r) => r[col] === val);
       return builder;
@@ -325,6 +327,16 @@ describe('getRecentItems', () => {
     const db = fakeDb({ current_item: items });
     const result = await getRecentItems(db, 7);
     expect(result.map((r) => r.id)).toEqual(['ci:1', 'ci:6', 'ci:2']);
+  });
+
+  it('takes refused outlets off a card, and takes the card down when nothing else supports it', async () => {
+    const six = { name: 'Page Six', url: 'https://news.google.com/rss/articles/six', tier: 'unverified' };
+    const tmz = { name: '', url: 'https://www.tmz.com/a', tier: 'unverified' };
+    const people = { name: 'People', url: 'https://people.com/a', tier: 'established' };
+    const db = fakeDb({ current_item: [itemRow({ id: 'mixed', sources: [six, people, tmz] }), itemRow({ id: 'gossip', sources: [six, tmz] })] });
+    for (const result of [await getRecentItems(db, 7), await getCurrentItems(db, 'tloas')]) {
+      expect(result.map((r) => [r.id, r.sources])).toEqual([['mixed', [people]]]);
+    }
   });
 
   it('excludes a row that is redline_ok=true in the DB but fails the Content fix 3/6 quality gate (defense in depth)', async () => {

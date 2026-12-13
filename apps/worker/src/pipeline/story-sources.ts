@@ -1,3 +1,4 @@
+import { isRefusedSource } from '@swift2/shared';
 import {
   computeVerificationStatus,
   lookupOutletTier,
@@ -161,6 +162,9 @@ function urlRank(raw: string): number {
 type NormalizedCandidate = StorySourceCandidate & { outletKey: string; tokens: Set<string> };
 
 function betterCandidate(a: NormalizedCandidate, b: NormalizedCandidate): NormalizedCandidate {
+  // Two outlets can carry one article: a refused one must not stand in for the other, or both are lost.
+  const refusedDelta = Number(isRefusedSource({ name: b.outletName, url: b.url })) - Number(isRefusedSource({ name: a.outletName, url: a.url }));
+  if (refusedDelta !== 0) return refusedDelta > 0 ? a : b;
   const knownDelta = Number(a.outletKey !== UNKNOWN_OUTLET_KEY) -
     Number(b.outletKey !== UNKNOWN_OUTLET_KEY);
   if (knownDelta !== 0) return knownDelta > 0 ? a : b;
