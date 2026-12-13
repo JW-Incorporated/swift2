@@ -5,7 +5,7 @@ import * as week from './formats/week.mjs';
 import * as clueFile from './formats/clue-file.mjs';
 import { glimpse, hook, shortLine, telling } from './headline.mjs';
 import { happy } from './topics.mjs';
-import { markFolded } from './material.mjs';
+import { markFolded, opensOnHers } from './material.mjs';
 import { curly } from './words.mjs';
 import { chooseStories } from './formats/site-cut.mjs';
 import { scriptFindings, scriptFor, sealOf } from './written.mjs';
@@ -143,6 +143,23 @@ describe('the round-up', () => {
   it('opens on her own strongest story whose picture can fill the screen', () => {
     const logo = { interest: 90, photos: [{ url: 'https://example.org/wrapped-logo.jpg', credit: 'Spotify', flat: true }] };
     expect(idsOf([news(0), news(1, { interest: 60 }), news(2, logo)])).toEqual([1, 2, 0]);
+  });
+
+  it('never opens on a title that swears or reads as something else, and still shows that story', () => {
+    const song = (title: string) => ({ ...news(5, { interest: 90, opensOnHers: true }), title });
+    for (const title of ['"Slut!" returns to the stage with a new piano part', 'Taylor sings "Elizabeth Taylor" with a choir', '"Wood" returns to the stage with a new piano part']) {
+      expect(hook(title), title).not.toBeNull();
+      expect(idsOf([song(title), news(0), news(1)]), title).toEqual([0, 5, 1]);
+    }
+    expect(idsOf([song('"Opalite" returns to the stage with a new piano part'), news(0), news(1)])).toEqual([5, 0, 1]);
+  });
+
+  it('takes a title in quotes for hers only when it is, or when she is named with it', () => {
+    const songs = ['"Slut!"', 'Opalite'];
+    for (const [title, own] of [['"Opalite" climbs again', true], ["'Opalite' climbs again", true], ['"Slut!" climbs again', true], ['"Showgirl" climbs again', true], ['"Somebody Else’s Song" climbs again', false], ['Emma Stone sings "Opalite"', false]] as [string, boolean][]) expect(opensOnHers(title, songs), title).toBe(own);
+    expect(week.hers({ title: '"Choosin" climbs again' } as never)).toBe(false);
+    expect(week.hers({ title: '"Choosin" lands Taylor a new friend' } as never)).toBe(true);
+    expect(week.hers({ title: '"Opalite" climbs again', opensOnHers: true } as never)).toBe(true);
   });
 
   it('shows a reported story unless its headline has a number, which nothing here can look up', () => {

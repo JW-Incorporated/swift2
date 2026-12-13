@@ -8,6 +8,7 @@ import { cardFault, fitCards, unfitTitles } from '../studio/standing.mjs';
 import { LINES, wayOf } from './lines.mjs';
 import { memory } from './memory.mjs';
 import { makePlan } from './plan.mjs';
+import { validateReelItem } from '../lib/reel-item.mjs';
 import { queueItem } from './record.mjs';
 import { offScreen, refused, refusedLive } from './topics.mjs';
 import { newsOrNone } from './world.mjs';
@@ -106,6 +107,15 @@ describe('a round-up', () => {
     expect(item.onScreenText).toEqual(expect.arrayContaining(['Taylor plays the piano at a small theater', 'December 18', 'made by fans']));
     // "news" would end after 48 hours on the posting side, whatever the date says.
     expect(item).toMatchObject({ timing: 'dated', scheduledAt: '2026-12-20T17:00:00Z', expiresAt: '2026-12-24T04:00:00Z' });
+  });
+
+  it('tells the judge what the pictures print, a credit too, and the posting side takes it', async () => {
+    const { piece } = await weekOn(SUNDAY);
+    const scenes = { ...piece.reel.scenes, p: { scene: 'drawn', kind: 'print', credit: 'A Photographer (Getty)' }, c: { scene: 'drawn', kind: 'close' }, g: { scene: 'drawn', kind: 'gap', start: 'April 13', end: 'April 26' } };
+    const shots = [...piece.reel.shots, ...['p', 'c', 'g'].map((scene, i) => ({ scene, at: 90 + i, len: 1 }))];
+    const item: Loose = queueItem({ ...piece, reel: { ...piece.reel, scenes, shots } }, VIDEO);
+    expect(item.onScreenText.slice(-3)).toEqual(['A Photographer (Getty)', 'April 13', 'April 26']);
+    expect(validateReelItem(item, { file: `${item.reelId}.json` })).toEqual([]);
   });
 
   it('comes on Monday when Sunday brought none, once, and not on Tuesday', async () => {

@@ -15,8 +15,10 @@ const DAY_ENDS = 'T04:00:00Z';
 const WEEK_LASTS = 4;
 const endOf = ({ kind, date }) => addDays(date, kind === 'week' ? WEEK_LASTS : 1) + DAY_ENDS;
 
-/** Every line in the video, in order: the words laid over it, and those a round-up's cards carry in the picture. */
-const wordsShown = ({ text, shots, scenes }) => [...text, ...shots.flatMap(({ at, scene }) => (scenes[scene]?.kind === 'card' ? [{ at, lines: [scenes[scene].label] }, { at, lines: scenes[scene].lines }] : []))]
+/** What our own pictures print: a card's label and headline, a print's credit, the two dates of a count. A photo that fills the screen prints nothing. */
+const printed = ({ scene, label, credit, start, end, lines = [] } = {}) => (scene === 'drawn' ? [label, credit, start, end, lines.join(' ')].filter(Boolean).map((words) => [words.replace(/\s+/g, ' ')]) : []);
+/** Every line in the video, in order, for the judge and for who approves it: the words laid over it and those in the pictures. */
+const wordsShown = ({ text, shots, scenes }) => [...text, ...shots.flatMap(({ at, scene }) => printed(scenes[scene]).map((lines) => ({ at, lines })))]
   .sort((a, b) => a.at - b.at).map(({ lines }) => lines.join(' ').replaceAll('*', ''));
 
 export function queueItem({ candidate, choice, reel, facts, caption, opening }, video) {

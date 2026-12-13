@@ -9,6 +9,7 @@ import { choosePhoto } from '../links/photos.mjs';
 import { liveStory, vaultStory } from '../links/stories.mjs';
 import { blockedTopic } from '../links/topics.mjs';
 import { loadSongs } from '../links/vocabulary.mjs';
+import { mainClause } from './headline.mjs';
 import { erasOfSongsIn, loadSongEras } from './song-eras.mjs';
 import { clean, loud, phrases, setType, shown } from './words.mjs';
 
@@ -108,6 +109,14 @@ export function markFolded(vault) {
   return vault.map((story) => ({ ...story, folded: days.get(dayOf(story)) >= CLUSTER_MIN_SIZE }));
 }
 
+const bareTitle = (name) => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const ALBUMS = ERAS.flatMap(({ name, shortName }) => [name, shortName]);
+/** Whether the title in quotes that a headline begins with is one of her songs (the archive's track lists) or albums, and not somebody else's. */
+export function opensOnHers(title, songs) {
+  const [, a, b] = /^(?:“([^”]+)”|‘(.+?)’(?!\p{L}))/u.exec(mainClause(title)) ?? [];
+  return Boolean(a ?? b) && [...songs, ...ALBUMS].some((name) => bareTitle(name) === bareTitle(a ?? b));
+}
+
 export async function loadMaterial({ seedRoot = SEED_ROOT, live = [] } = {}) {
   const [{ moments, ledger }, songs, songEras] = await Promise.all([loadTree(seedRoot), loadSongs(seedRoot), loadSongEras(seedRoot)]);
   const standing = moments.filter(({ id, slug }) => !ledger.gone[slug] && !ledger.gone[id]).map((moment) => ({ moment, story: vaultStory(moment) }));
@@ -118,12 +127,14 @@ export async function loadMaterial({ seedRoot = SEED_ROOT, live = [] } = {}) {
       const pictures = [...(row.photos ?? []), { url: moment.item.thumbnailUrl }];
       return {
         ...forVideo(story, picturesOf(pictures, moment.slug), titles),
+        opensOnHers: opensOnHers(story.title, songs),
         // Its page shows a picture that only stands in, or one we refuse.
         standIn: pictures.some((picture) => picture.url && picturesOf([picture], moment.slug).length === 0),
         songEras: erasOfSongsIn(story.title, songEras),
       };
     });
-  const feed = live.map((item) => forVideo(liveStory(item), picturesOf(item.mediaKind === 'image' ? [{ url: item.imageUrl }] : [], item.id), titles));
+  const feed = live.map((item) => forVideo(liveStory(item), picturesOf(item.mediaKind === 'image' ? [{ url: item.imageUrl }] : [], item.id), titles))
+    .map((story) => ({ ...story, opensOnHers: opensOnHers(story.title, songs) }));
   const clues = CLUE_PAIRS.map((clue) => ({ ...clue, hold: clueHold(clue) }));
   return { vault: markFolded(vault), live: feed, clues, songs: titles };
 }

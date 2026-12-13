@@ -6,7 +6,7 @@ import { hook, mainClause } from '../headline.mjs';
 import { line, wayOf } from '../lines.mjs';
 import { ERAS } from '../../../../packages/experience/src/eras.ts';
 import { lookOf, oncePerEvent } from '../material.mjs';
-import { happy } from '../topics.mjs';
+import { happy, misread } from '../topics.mjs';
 import { clean, phrases, readingTime, shown } from '../words.mjs';
 import { viewsFor } from '../views.mjs';
 import { mayPrint } from '../words-gate.mjs';
@@ -30,15 +30,16 @@ const sameNews = (a, b) => [...names(a)].filter((w) => names(b).has(w)).length >
 /** Albums whose name at the head of a headline can only be the album; "Red" and "Lover" may be a carpet or a friend. */
 const ALBUMS = ERAS.map(({ name }) => name).filter((name) => name.length > 5);
 
-/** Its headline is about her or her work, and not about somebody who mentions her. */
-export function hers({ title, outlet }) {
+/** Its headline is about her or her work, and not about somebody who mentions her. A title in quotes may be anybody's, so it has to be one of hers (material.mjs) or stand next to her name. */
+export function hers({ title, outlet, opensOnHers }) {
   const told = mainClause(title);
-  return /^(?:[“‘]|Taylor(?!\p{L})|[^,]{1,40} (?:and|&) Taylor(?!\p{L}))/u.test(told)
+  return Boolean(opensOnHers) || /^[“‘].*(?<!\p{L})Taylor(?!\p{L})/u.test(told)
+    || /^(?:Taylor(?!\p{L})|[^,]{1,40} (?:and|&) Taylor(?!\p{L}))/u.test(told)
     || ALBUMS.some((name) => told.startsWith(name))
     || Boolean(outlet && told.startsWith(outlet) && /\bTaylor\b/.test(told));
 }
 
-const canOpen = (story) => hers(story) && !story.outlet && story.photos.length > 0 && !story.photos[0].flat && Boolean(hook(story.title));
+const canOpen = (story) => hers(story) && !story.outlet && story.photos.length > 0 && !story.photos[0].flat && Boolean(hook(story.title)) && !misread(hook(story.title));
 const byWorth = (a, b) => b.interest - a.interest || (a.id < b.id ? -1 : 1);
 
 /** The seven days up to `date`. One candidate, or none: with fewer than three stories, or none to open on, the week has no round-up. */
