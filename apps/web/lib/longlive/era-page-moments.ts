@@ -21,15 +21,26 @@ export const MAX_ERA_PAGE_MOMENTS = 16;
 /** On the current era, this many of its newest notable-or-better days always show. */
 export const RECENT_ON_CURRENT_ERA = 4;
 
+/**
+ * Hand-picked: the story that stands for its day where the rule below would
+ * lead with a smaller one. Seed slugs, so a headline edit does not undo a pick.
+ */
+export const LEADS_ITS_DAY: ReadonlySet<string> = new Set([
+  'showgirl-four-million-week', // the biggest album debut ever, over the Hot 100 sweep
+  'showgirl-vmas-2026-ceremony', // the most decorated artist in VMAs history, over a video premiere
+  '1989-bad-blood-video-vevo-record', // over a red-carpet debut with a boyfriend
+]);
+
 /** 0 = timeline milestone or "defining", 1 = "notable", 2 = routine (stays in the experience). */
 function momentRank(item: ContentItem): number {
   if (item.milestone || item.significance === 'defining') return 0;
   return item.significance === 'notable' ? 1 : 2;
 }
 
-/** Which of two same-day moments stands for the day: the timeline milestone, then "defining", then the better-sourced, then the longer. */
+/** Which of two same-day moments stands for the day: a hand-picked one, the timeline milestone, then "defining", then the better-sourced, then the longer. */
 function standsForDay(a: ContentItem, b: ContentItem): boolean {
-  const weight = (item: ContentItem) => (item.milestone ? 0 : momentRank(item) + 1);
+  const weight = (item: ContentItem) =>
+    LEADS_ITS_DAY.has(item.slug ?? '') ? -1 : item.milestone ? 0 : momentRank(item) + 1;
   const sources = (item: ContentItem) => item.sources?.length ?? 0;
   const length = (item: ContentItem) => item.body.join('').length;
   return (
@@ -89,7 +100,8 @@ function fill(chosen: ContentItem[], pool: ContentItem[], max: number): ContentI
  * 1. Only timeline milestones, "defining" and "notable" moments qualify.
  * 2. One moment per calendar day. The vault often holds two or three write-ups
  *    of one day (an album's release and its first-day record); the page shows
- *    the milestone, and the others stay one tap away in the experience.
+ *    the milestone, or the one picked by hand in LEADS_ITS_DAY, and the others
+ *    stay one tap away in the experience.
  * 3. Every milestone/"defining" day is shown, so an era's biggest nights are
  *    never cut. When that leaves fewer than twelve, spare places go to the
  *    "notable" days that fill the widest gaps, so the list covers the whole
@@ -110,11 +122,13 @@ export function eraPageMoments(
   const timeline = [...days.values()].sort(byDate);
 
   const pinned = new Set(current ? timeline.slice(-RECENT_ON_CURRENT_ERA) : []);
-  const core = timeline.filter((item) => momentRank(item) === 0 || pinned.has(item));
+  // A hand-picked moment may be only "notable", but its day is still one of the biggest.
+  const leads = (item: ContentItem) => momentRank(item) === 0 || LEADS_ITS_DAY.has(item.slug ?? '');
+  const core = timeline.filter((item) => leads(item) || pinned.has(item));
   const kept = thin(core, MAX_ERA_PAGE_MOMENTS, pinned);
   const chosen = fill(
     kept,
-    timeline.filter((item) => momentRank(item) === 1 && !pinned.has(item)),
+    timeline.filter((item) => !leads(item) && !pinned.has(item)),
     ERA_PAGE_MOMENTS,
   );
 

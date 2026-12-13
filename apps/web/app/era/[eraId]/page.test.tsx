@@ -158,11 +158,9 @@ describe('era page markup (what a crawler or a no-JavaScript browser gets)', () 
   it('explains a gap in the album numbering instead of leaving the count looking wrong', () => {
     const red = pageHtml('red');
     expect(red).toContain('a 29-song track guide');
-    expect(red).toMatch(
-      /Numbered as on the album\. Track 20 has no entry of its own in this guide\./,
-    );
-    expect(pageHtml('fearless')).toMatch(/Track 16 has no entry of its own/);
-    expect(pageHtml('lover')).not.toContain('Numbered as on the album');
+    expect(red).toMatch(/Track numbers match the album\. Track 20 isn’t covered here\./);
+    expect(pageHtml('fearless')).toMatch(/Track 16 isn’t covered here/);
+    expect(pageHtml('lover')).not.toContain('Track numbers match the album');
   });
 
   it('never prints the era lyric', () => {

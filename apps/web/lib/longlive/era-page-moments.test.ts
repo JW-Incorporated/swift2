@@ -4,6 +4,7 @@ import { CURRENT_ERA_ID, ERAS, type ContentItem } from '@swift2/experience';
 import { contentForEra } from './content';
 import {
   ERA_PAGE_MOMENTS,
+  LEADS_ITS_DAY,
   MAX_ERA_PAGE_MOMENTS,
   RECENT_ON_CURRENT_ERA,
   eraPageMoments,
@@ -138,6 +139,13 @@ describe('eraPageMoments on the real vault', () => {
       const top = items.filter((c) => c.milestone || c.significance === 'defining');
       for (const c of top) expect(shown.has(c.date), `${era.id} ${c.date} ${c.title}`).toBe(true);
     }
+  });
+
+  it('shows every hand-picked moment, so a removed or renamed pick is noticed', () => {
+    const shown = ERAS.flatMap((era) =>
+      eraPageMoments(contentForEra(era.id), { current: era.isCurrent }).map((m) => m.key),
+    );
+    for (const slug of LEADS_ITS_DAY) expect(shown, slug).toContain(slug);
   });
 
   // The first cut sorted oldest-first and sliced, so the end of a long era fell off.

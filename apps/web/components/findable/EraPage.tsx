@@ -218,12 +218,9 @@ export function EraPage({ model }: { model: EraPageModel }) {
                 </ol>
                 {trackGaps.length > 0 && (
                   <p className="mt-6 text-sm text-[color:var(--era-ink-soft)]">
-                    Numbered as on the album. {trackGaps.length === 1 ? 'Track' : 'Tracks'}{' '}
+                    Track numbers match the album. {trackGaps.length === 1 ? 'Track' : 'Tracks'}{' '}
                     {listFormat.format(trackGaps.map(String))}{' '}
-                    {trackGaps.length === 1
-                      ? 'has no entry of its own'
-                      : 'have no entries of their own'}{' '}
-                    in this guide.
+                    {trackGaps.length === 1 ? 'isn’t' : 'aren’t'} covered here.
                   </p>
                 )}
                 <p className="mt-10">
