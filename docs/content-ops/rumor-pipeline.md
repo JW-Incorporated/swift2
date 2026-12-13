@@ -152,6 +152,14 @@ which requires only a documented re-check that found nothing.
 | `sourceTier` | `official \| established \| tabloid \| social`. Drives how loudly we present it; a Deuxmoi blind item and a Reuters report are not the same claim. |
 | `locationSpecificity` | `region \| city \| venue`, declared when a claim carries location, so the matrix is machine-checkable rather than vibes. |
 
+**A refused outlet is never the reporter (2026-12-12).** A rumour whose
+`reportedBy`, `url`, `claim`, `note` or resolution uses an outlet on
+`packages/shared/src/refused-outlets.ts` (TMZ, Page Six, Daily Mail, Us Weekly
+and the rest of that list) fails `npm run validate:content`. A site repeating
+that outlet's report is not a second source. Carry such a claim only when an
+established outlet reports it independently, and name that outlet. The
+`tabloid` tier stays for unlisted outlets.
+
 ### The automated ingestion path (knowledge engine, added 2026-08-23)
 
 The `RumorNote` fields above are hand-authored, attached to a Vault moment.

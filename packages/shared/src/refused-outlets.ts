@@ -13,7 +13,7 @@ interface RefusedOutlet {
 const REFUSED_OUTLETS: readonly RefusedOutlet[] = [
   { hosts: ['pagesix.com'], names: ['Page Six', 'New York Post Page Six'] },
   { hosts: ['tmz.com'], names: ['TMZ', 'TMZ Sports'] },
-  { hosts: ['dailymail.co.uk', 'dailymail.com', 'mailonline.co.uk'], names: ['Daily Mail', 'Daily Mail Online', 'Daily Mail UK', 'MailOnline', 'Mail Online'] },
+  { hosts: ['dailymail.co.uk', 'dailymail.com', 'mailonline.co.uk', 'mailonsunday.co.uk'], names: ['Daily Mail', 'Daily Mail Online', 'Daily Mail UK', 'MailOnline', 'Mail Online', 'Mail on Sunday'] },
   { hosts: ['usmagazine.com'], names: ['Us Weekly', 'Us Weekly Magazine', 'Us Magazine'] },
   { hosts: ['radaronline.com'], names: ['Radar Online'] },
   { hosts: ['intouchweekly.com'], names: ['In Touch Weekly'] },
@@ -27,9 +27,19 @@ const nameKey = (name: string): string => name.toLowerCase().trim().replace(/^th
 const REFUSED_HOSTS: ReadonlySet<string> = new Set(REFUSED_OUTLETS.flatMap((outlet) => outlet.hosts));
 const REFUSED_NAMES: ReadonlySet<string> = new Set(REFUSED_OUTLETS.flatMap((outlet) => outlet.names.map(nameKey)));
 
-function isRefusedHost(host: string): boolean {
+/** A refused outlet printed under another paper's address: Page Six is a section of the New York Post, which is not refused. */
+const REFUSED_SECTIONS: readonly { host: string; path: string }[] = [{ host: 'nypost.com', path: '/pagesix' }];
+/** Sites that keep or relay a copy of a page and carry that page's address in their own. A short link ("archive.ph/AbCdE") names nothing and cannot be read here. */
+const COPY_HOSTS: ReadonlySet<string> = new Set(['archive.org', 'archive.ph', 'archive.today', 'archive.is', 'archive.md', 'archive.li', 'archive.vn', 'archive.fo', 'ghostarchive.org', 'webcache.googleusercontent.com', '12ft.io', 'removepaywall.com']);
+
+/** True for a host in `roots` or under one of them ("www.tmz.com" under "tmz.com"). */
+function hostUnder(host: string, roots: ReadonlySet<string>): boolean {
   const labels = host.toLowerCase().replace(/\.$/, '').split('.');
-  return labels.some((_label, index) => REFUSED_HOSTS.has(labels.slice(index).join('.')));
+  return labels.some((_label, index) => roots.has(labels.slice(index).join('.')));
+}
+
+function isRefusedHost(host: string): boolean {
+  return hostUnder(host, REFUSED_HOSTS);
 }
 
 /** The publisher's host behind a Google AMP link, or undefined when the link is not one. */
@@ -38,13 +48,40 @@ function ampHost({ hostname, pathname }: URL): string | undefined {
   return /(?:^|\.)google\.[a-z.]+$/.test(hostname) ? /^\/amp\/(?:s\/)?([^/]+)/.exec(pathname)?.[1] : undefined;
 }
 
-export function isRefusedUrl(url: string | null | undefined): boolean {
+/** A link as written: one with no scheme or too few slashes ("www.tmz.com/a", "//tmz.com/a", "https:/tmz.com/a") is still a link to that page. */
+function parseLink(link: string): URL | undefined {
+  const text = link.trim().replace(/^(?:https?:)?[/\\]*/i, '');
   try {
-    const parsed = new URL(url ?? '');
-    return isRefusedHost(parsed.hostname) || isRefusedHost(ampHost(parsed) ?? '');
+    return new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : `https://${text}`);
   } catch {
-    return false;
+    return undefined;
   }
+}
+
+function isRefusedPage(page: URL): boolean {
+  if (isRefusedHost(page.hostname) || isRefusedHost(ampHost(page) ?? '')) return true;
+  const path = page.pathname.toLowerCase();
+  return REFUSED_SECTIONS.some((section) => hostUnder(page.hostname, new Set([section.host])) && (path === section.path || path.startsWith(`${section.path}/`)));
+}
+
+/** The page an archive or cache address names: "web.archive.org/web/2026/https://www.tmz.com/a" names the TMZ page. Only the first address counts: a later one is part of that page's own link. */
+function copiedPage(page: URL): URL | undefined {
+  if (!hostUnder(page.hostname, COPY_HOSTS)) return undefined;
+  let rest = page.pathname + page.search;
+  try {
+    rest = decodeURIComponent(rest);
+  } catch {
+    // Keep it as written.
+  }
+  const host = /(?<![a-z0-9.-])(?:[a-z0-9-]+\.)+[a-z]{2,}(?=[/:?#&*]|$)/i.exec(rest);
+  // "*" is the archive's wildcard ("/web/2026*/pagesix.com*"), not part of the page's address.
+  return host ? parseLink(rest.slice(host.index).split('*')[0]!) : undefined;
+}
+
+/** True for a refused outlet's page, a copy of one kept by an archive or cache, and Page Six under the New York Post's address. */
+export function isRefusedUrl(url: string | null | undefined): boolean {
+  const page = parseLink(asText(url));
+  return page !== undefined && [page, copiedPage(page)].some((each) => each !== undefined && isRefusedPage(each));
 }
 
 /** Single spaces only, so no pattern below has to repeat over a long run of them. */

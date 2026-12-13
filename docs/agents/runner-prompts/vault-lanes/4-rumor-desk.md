@@ -20,7 +20,10 @@ later adjudicate, from someone we can name?**
 - CONFIRMED and already happened → file as fact.
 - REPORTED BUT UNSETTLED → admit it as a `rumors` entry (status `unconfirmed`,
   with `reportedBy`, `reportedOn`, `url`, `sourceTier`
-  official|established|tabloid|social), not as confirmed narrative.
+  official|established|tabloid|social), not as confirmed narrative. Never one
+  reported by an outlet on `packages/shared/src/refused-outlets.ts` (TMZ, Page
+  Six, Daily Mail, Us Weekly and the rest), nor by a site repeating its report:
+  `validate:content` fails it (docs/content-ops/rumor-pipeline.md).
 
 ## Still refused, absolutely
 

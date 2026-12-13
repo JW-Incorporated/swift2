@@ -859,17 +859,6 @@ export default {
               'Loaded directly (Bryan West, Nashville Tennessean, syndicated). Independent confirmation of the four songs and the debut; source of Taylor\'s on-stage quote, O\'Brien\'s "cherished member of our little \'Toy Story 5\' family" line, the band and backup singers, and the custom Dior gown details.',
           },
           {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2026/10/18/taylor-swift-performs-at-academy-museum-gala/',
-            source_title: 'Taylor Swift Performs Hit Song Live For First Time at Star-Studded Gala',
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-10-18',
-            reliability_score: 3,
-            notes:
-              'Loaded directly. Third independent count of four songs and the "Fate of Ophelia" live debut; custom Dior gown with a crystal-embellished bow.',
-          },
-          {
             outlet: 'Billboard',
             url: 'https://www.billboard.com/music/music-news/taylor-swift-red-carpet-2026-academy-museum-gala-1236362432/',
             source_title: 'Taylor Swift Stuns in Strapless Blue Gown at 2026 Academy Museum Gala',
@@ -1295,15 +1284,6 @@ export default {
             reliability_score: 4,
             notes:
               'rollingstone.com is bot-gated in the run environment (a tollbit paywall redirect), so the article could not be loaded directly; the ring gesture and "that\'s my husband" quote were confirmed against SI, TMZ and Yahoo, which did load.',
-          },
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2026/09/21/taylor-swift-celebrates-travis-kelce-touchdown/',
-            source_title: "Taylor Swift Flashes Wedding Ring After Travis Kelce Scores Touchdown: Video",
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-09-21',
-            reliability_score: 3,
           },
           {
             // Primary game facts: 13-yard Mahomes-to-Kelce TD, 33-30 OT final.
@@ -2238,18 +2218,6 @@ export default {
                 "A Sphere representative told Puck's Matt Belloni: 'While we love and respect Taylor Swift, we are not in conversations with her team about a residency at Sphere.' The denial addresses the Sphere specifically — broader Las Vegas talk resurfaced in April 2026 (next entry).",
             },
             lastCheckedOn: "2026-08-01",
-          },
-          {
-            claim:
-              "Eight months after the Sphere denial, a Daily Mail source revived the Vegas talk — saying residency discussions were 'ongoing' across several Strip venues, with Taylor 'eyeing seven dates' but 'nothing set in stone,' and her 'main focus' a full tour rather than a residency.",
-            reportedBy: "Daily Mail",
-            reportedOn: "2026-04-07",
-            status: "faded",
-            url: "https://www.realitytea.com/2026/04/07/taylor-swift-las-vegas-performance-residency/",
-            sourceTier: "tabloid",
-            lastCheckedOn: "2026-08-24",
-            note:
-              "Faded 2026-08-24 (issue #3137): re-checked — no Vegas residency or Sphere show has been announced, and no further reporting on this tip has surfaced since April 2026. Reported, never confirmed or denied, gone quiet. The July 2026 TicketNews entry below carries the same open question with fresher sourcing.",
           },
           {
             claim:
@@ -4819,11 +4787,8 @@ export default {
       // tee's payoff is Stevie Nicks singing at the MSG wedding reception in this
       // same building 23 days later — the page carried no relatedIds. Target id
       // verified in-seed. (A crosslink-candidate for the pair is filed separately.)
-      // Cross-link (crosslink-opportunity, 2026-08-24): the Watch Hill
-      // bachelorette weekend, same thread and 9 days apart.
       relatedIds: [
         'moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden',
-        'moment:vault-tloas-a-tented-lawn-in-rhode-island-two-weeks-before-the-wedding',
       ],
       title: '"Stevie Knicks" courtside: the Garden, three weeks before the wedding',
       snippet:
@@ -5026,193 +4991,6 @@ export default {
         ],
       },
     },
-    {
-      slug: 'watch-hill-bachelorette-weekend',
-      // End Game thread opt-in (#617): a courtship-year run-up beat, now on
-      // the-proposal so the Aug 2025 -> Jul 2026 stretch renders as beats.
-      threadIds: ['the-proposal'],
-      // Cross-links: the wedding this weekend leads into (candidate #1126); the
-      // Watch Hill estate the weekend was staged at — both the folklore song
-      // that mythologizes it (candidate #1368) and the Red-era purchase that
-      // put it in her hands (candidate #1369).
-      // Cross-link (crosslink-opportunity, 2026-08-24): the Stevie Knicks NBA
-      // Finals sighting, same thread and 9 days apart.
-      relatedIds: [
-        'moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden',
-        'moment:vault-folklore-the-last-great-american-dynasty-and-the-widow-she-found-in-h',
-        'moment:vault-red-she-buys-high-watch-the-watch-hill-mansion-in-cash',
-        'moment:vault-tloas-stevie-knicks-courtside-the-garden-three-weeks-before-the-we',
-      ],
-      year: 2026,
-      month: 6,
-      day: 19,
-      category: 'sighting',
-      // Rumor-tier pilot (2026-07-19): single-outlet TMZ reporting that Swift's
-      // team never confirmed (the context already says so) — the loud
-      // "Reported — not confirmed" banner makes that status unmissable.
-      //
-      // Ledger #1367 (2026-07-25): the ledger asked whether, still single-source
-      // and unconfirmed after the July 3 wedding, this should move toward
-      // privacy-redlines rumor rule 6's "faded" state. It should — and the field
-      // stays 'reputable_reporting' anyway, because 'faded' is NOT a valid
-      // moment-level confidence (THEORY_CONFIDENCE in validate-content.mjs), so
-      // setting it would drop the banner and render the claim as fact. The fade
-      // is therefore expressed in the PROSE ("reported in June 2026 and never
-      // confirmed or denied — a single-source sighting that has since gone
-      // quiet"), which is what rule 6 actually asks for. Not promoted either:
-      // nothing confirmed it, so downgrading toward faded is the only honest move.
-      confidence: 'reputable_reporting',
-      title: 'A tented lawn in Rhode Island, two weeks before the wedding',
-      snippet:
-        'A large tent went up on the Ocean House lawn in Watch Hill and longtime friends were seen arriving for what looked like a bachelorette weekend, two weeks before the wedding.',
-      sourceUrl: 'https://www.tmz.com/2026/06/19/taylor-swift-bachelorette-party-rumors/',
-      // Image-fix pass (2026-07-10): swapped the watermarked TMZ collage
-      // thumbnail for the verified AP tent/Ocean House photo below (see
-      // photos[0]) — same fix as ticket #337.
-      thumbnailUrl: 'https://fortune.com/img-assets/wp-content/uploads/2026/06/AP26171861867196-e1782051050489.jpg?format=webp&w=1440&q=100',
-      moment: {
-        context:
-          'The gathering, the weekend of June 19-20, 2026, was a "bachelorette-style gathering centered around Taylor and her closest girlfriends," per TMZ. The tells were logistical rather than official: a large tent on the Ocean House lawn in Watch Hill, and longtime friends said to be converging on the small Rhode Island town at once. But the single-source read strained against its own evidence. The Boston Globe noted that "no definitive evidence has emerged confirming the nuptials will take place in the Ocean State," and reported that luxury planner Elizabeth Hall Events had disputed on Instagram that the weekend\'s ceremony was Taylor\'s. TMZ\'s own photos showed the tent held little more than a bare wooden dance floor, and the wedding actually booked at the hotel that weekend, per TMZ, was a New York City couple\'s. When a separate rumor claimed Taylor had paid a bride to give up her date, the resort\'s Stephanie Leavitt flatly denied it.\n\nThe Ocean House is Watch Hill\'s Forbes Five-Star beachfront resort, near the home Taylor has kept in the town since 2013, which is why observers folded the two together. That home is its own callback: the "holiday house" of the 2020 folklore song "the last great american dynasty," heiress Rebekah Harkness\'s former mansion, which Taylor bought in 2013 for a reported $17.75 million in cash. A pre-wedding weekend there would have read to fans as a personal-lore send-off, two weeks before the Madison Square Garden ceremony. But nothing ever stood it up: neither Taylor nor her team addressed it, no outlet beyond TMZ backed the bachelorette framing, and the July 3 MSG wedding overtook the rumor rather than settling it. It stands as reported in June 2026 and never confirmed or denied — a single-source sighting that has since gone quiet.',
-        // Rumor Desk lifecycle re-check 2026-10-10 (Vault Run lane 4;
-        // CIE content.rumor-lifecycle P1, banner >14d stale). Re-verified via
-        // WebSearch this session: no reporting on the bachelorette weekend has
-        // surfaced after ~June 21, 2026; neither Swift, her team, nor the Ocean
-        // House ever confirmed it, and the July 3 MSG wedding (already in the
-        // corpus) overtook it rather than settling it. Still single-camp
-        // TMZ/tabloid reporting, gone quiet — the prose already says so.
-        // accessed_at refreshed below to record that someone actually looked
-        // (the distinction the banner rests on). Prior re-check: 2026-08-24.
-        sources: [
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2026/06/19/taylor-swift-bachelorette-party-rumors/',
-            source_title: 'Taylor Swift Bachelorette Party Buzz Grows in Rhode Island as Girlfriends Arrive',
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-10-10',
-            reliability_score: 3,
-          },
-          // Ledger #1367 (2026-07-25): corroborating context that keeps this a
-          // labeled, gone-quiet rumor rather than a fact — the Globe's "no
-          // definitive evidence" + the planner's dispute, and the resort's own
-          // on-record denial of the adjacent buyout rumor. All verified by
-          // direct fetch this session.
-          {
-            outlet: 'The Boston Globe',
-            url: 'https://www.bostonglobe.com/2026/06/19/metro/taylor-swift-wedding-rhode-island-ocean-house/',
-            source_title: 'Is Taylor Swift getting married in Rhode Island? Here\'s what we know.',
-            publisher: 'The Boston Globe',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-25',
-            reliability_score: 4,
-          },
-          {
-            outlet: 'AOL',
-            url: 'https://www.aol.com/articles/venue-just-dispelled-bizarre-rumor-213600635.html',
-            source_title: 'Venue Just Dispelled a Bizarre Rumor About Taylor Swift\'s Wedding',
-            publisher: 'AOL',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-25',
-            reliability_score: 3,
-          },
-          // House + venue backstory that anchors the "last great american
-          // dynasty" callback (town-level only, no address/estate name per
-          // privacy-redlines): the 2013 cash purchase and the resort's identity.
-          {
-            outlet: 'NBC News',
-            url: 'https://www.nbcnews.com/businessmain/taylor-swift-pays-cash-rhode-island-home-6c9826051',
-            source_title: 'Taylor Swift pays cash for Rhode Island home',
-            publisher: 'NBC News',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-25',
-            reliability_score: 4,
-          },
-          {
-            outlet: 'Relais & Châteaux',
-            url: 'https://www.relaischateaux.com/us/hotel/ocean-house/',
-            source_title: 'Ocean House — Watch Hill, Rhode Island',
-            publisher: 'Relais & Châteaux',
-            source_type: 'official',
-            accessed_at: '2026-07-25',
-            reliability_score: 4,
-          },
-        ],
-        // Image-fix pass (2026-07-10): both TMZ photos here (tickets #337,
-        // #338) were junk news-graphics — a watermarked collage with a
-        // celebrity inset, and a watermarked long-lens shot with a blurred
-        // face. Replaced with two AP Photo/Robert F. Bukaty images (June 20,
-        // 2026, Westerly RI) sourced via Fortune and The Washington Times'
-        // wire copy. Curl-verified HTTP 200 + image/jpeg and visually
-        // confirmed — clean, unwatermarked, single photos.
-        //
-        // ONLY THE OCEAN HOUSE TENT REMAINS. The second image — a security
-        // guard at her Watch Hill estate — was REMOVED on 2026-07-22 (#1194)
-        // as a Never-OK #2 violation: security arrangements at her private
-        // residence, on a named date. It had been live on the site and passed
-        // every nightly scan, because image captions were not screened until
-        // that same fix. Do not restore it, and do not source a replacement
-        // like it. The tent photo carries this moment on its own.
-        photos: [
-          {
-            url: 'https://fortune.com/img-assets/wp-content/uploads/2026/06/AP26171861867196-e1782051050489.jpg?format=webp&w=1440&q=100',
-            // Tent peaks and the walking couple sit center-right, just above and below the midline.
-            // Field-order fix (2026-08-30, #762): moved up to sit immediately
-            // after `url`, per the field-order rule — value unchanged.
-            focalPoint: '52% 45%',
-            credit: 'AP Photo/Robert F. Bukaty, via Fortune',
-            caption:
-              'A couple walks past the Ocean House and the event tent on its lawn in Watch Hill, June 20, 2026 — the tent that fueled bachelorette-weekend speculation, though the resort said that weekend\'s booked wedding was an unrelated couple\'s.',
-            kind: 'primary',
-          },
-          {
-            // Photo pass #762 (2026-08-30): a second, unrelated-outlet photo of
-            // the public resort itself (not her home, not security) — the
-            // Boston Globe's own NYT-credited exterior shot, curl-verified 200
-            // image/jpeg on the outlet's own Arc Publishing CDN, downloaded and
-            // vision-confirmed: just the Ocean House facade and unrelated
-            // passersby, no connection to the privacy-redline photo removed
-            // 2026-07-22. Predates the bachelorette weekend by six days, so
-            // captioned honestly as a reference shot of the venue, not the event.
-            url: 'https://bostonglobe-prod.cdn.arcpublishing.com/resizer/v2/2U473J3FQNEC7OCN3PJ7UVWBJM.jpg?auth=b54ee3c066fb2d358665d1864babca74f3b3684470a628f16593dc80d1245912&width=1440',
-            // Full hotel facade fills the upper two-thirds, centered.
-            focalPoint: '50% 35%',
-            credit: 'Sarah Meftah/NYT, via The Boston Globe',
-            caption: 'Reference image: the Ocean House in Watch Hill, June 13, 2026 — six days before the tented-lawn weekend, not the event itself.',
-            kind: 'reference',
-          },
-        ],
-        // Rumor Desk 2026-07-27: formalizes the wedding-DATE rumor this moment's
-        // context references in passing ("paid a bride to give up her date") into
-        // a tracked RumorNote with an honest DEBUNKED terminal state and a
-        // citation — distinct from the June 19-20 bachelorette-tent sighting in
-        // the prose above, which is a separate, single-source claim that faded.
-        // Location stays at the public resort (Ocean House) and the town (Watch
-        // Hill) — a public accommodation that itself denied the booking, and the
-        // same venue this moment already names; her home is never named. This
-        // debunked entry is the cleanest lifecycle example in the vault: a loud
-        // tabloid claim that a definitive on-record outcome settled as false.
-        rumors: [
-          {
-            claim:
-              'Page Six\'s version, reported in early December 2025: Taylor and Kelce would marry on Saturday, June 13, 2026 at the Ocean House resort in Watch Hill, Rhode Island — and Taylor had "paid off" another bride-to-be to free up the date.',
-            reportedBy: 'Page Six (New York Post)',
-            reportedOn: '2025-12-04',
-            status: 'debunked',
-            url: 'https://patch.com/rhode-island/across-ri/taylor-swift-paid-bride-be-get-wedding-date-ocean-house-watch-hill-page-six',
-            note: 'Debunked on several fronts. Ocean House\'s Stephanie Leavitt denied any bought-out booking, and luxury planner Tara Guérard — overseeing a different wedding there that June 13 — said Taylor "is not her bride" that weekend. The couple married at Madison Square Garden on July 3, 2026; per NPR, "tabloid reports of a ceremony there proved unfounded." Location capped at the public resort and town.',
-            sourceTier: 'tabloid',
-            locationSpecificity: 'venue',
-            lastCheckedOn: '2026-07-27',
-            resolution: {
-              on: '2026-07-03',
-              url: 'https://www.npr.org/2026/07/03/nx-s1-5877361/taylor-swift-travis-kelce-wedding-msg',
-              outlet: 'NPR',
-              note: 'Taylor and Kelce married at Madison Square Garden on July 3, 2026 — not on June 13 in Rhode Island. NPR: "tabloid reports of a ceremony there proved unfounded."',
-            },
-          },
-        ],
-      },
-    },
     // Duplicate removed (issue #616, 2026-07-29): "showgirl-rock-hall-
     // ophelia-display" told the same June 26, 2026 Rock Hall exhibit as the
     // richer, better-cross-linked "rock-hall-ophelia-display" item elsewhere
@@ -5234,29 +5012,20 @@ export default {
       month: 6,
       category: 'music',
       confidence: 'reputable_reporting',
-      title: 'The TS13 whispers begin: a late studio night and a "record in the works"',
+      title: 'The TS13 whispers begin: a late studio night and a trail of Easter eggs',
       snippet:
-        'Fans and outlets have started reading the tea leaves on album No. 13. The signs so far: Taylor was spotted at NYC\'s Electric Lady Studios for a marathon overnight session in early June, and a source told Us Weekly back in April she "does have another record in the works." No title, no date, nothing official — just signs, and a fandom that reads everything.',
+        'Fans and outlets have started reading the tea leaves on album No. 13. The signs so far: Taylor was spotted at NYC\'s Electric Lady Studios for a marathon overnight session in mid-June, and the Easter eggs fans have been assembling ever since. No title, no date, nothing official — just signs, and a fandom that reads everything.',
       sourceUrl: 'https://www.yahoo.com/entertainment/music/articles/evidence-taylor-swift-next-album-185356681.html',
       thumbnailUrl: null,
       moment: {
         context:
-          'Nothing here is announced — file it under fans-doing-what-fans-do. The most concrete thread is a working one: Taylor was spotted at Electric Lady Studios in New York for a roughly 12-hour overnight session in early June, which fans read as real recording rather than a quick drop-in. (Reports naming specific collaborators weren\'t backed by the outlets checked this week, so we\'re leaving names out.)\n\nThe line fans keep circling came from an Us Weekly source back in April: she "does have another record in the works, but there\'s no pressure to release it anytime soon" — "still very much in the creative stages." Cosmopolitan and Elite Daily then rounded up the easter-egg layer the internet had already assembled: an "A13" sign in the Eras docuseries finale where an "A12" once teased album 12, opal earrings with 13 stones, and the docuseries framing Life of a Showgirl as her biggest "to date." Read together, the fan case is that TS13 is on the way; read honestly, none of it is a plan Taylor or her team have confirmed.\n\nWorth keeping the tiers straight: a studio sighting is a documented fact, "another record in the works" is a named-but-anonymous source, and the number-13 numerology is pure fan reading. It\'s the kind of rumor that resolves the day an album is announced — and quietly fades if the signs go dark.',
+          'Nothing here is announced — file it under fans-doing-what-fans-do. The most concrete thread is a working one: Taylor was spotted at Electric Lady Studios in New York for a nine-hour overnight session on June 15, which fans read as real recording rather than a quick drop-in. (Reports naming specific collaborators weren\'t backed by the outlets checked this week, so we\'re leaving names out.)\n\nCosmopolitan and Elite Daily rounded up the easter-egg layer the internet had already assembled: an "A13" sign in the Eras docuseries finale where an "A12" once teased album 12, opal earrings with 13 stones, and the docuseries framing Life of a Showgirl as her biggest "to date." Read together, the fan case is that TS13 is on the way; read honestly, none of it is a plan Taylor or her team have confirmed.\n\nWorth keeping the tiers straight: a studio sighting is a documented fact, and the number-13 numerology is pure fan reading. It\'s the kind of rumor that resolves the day an album is announced — and quietly fades if the signs go dark.',
         sources: [
           {
             outlet: 'Cosmopolitan (via Yahoo)',
             url: 'https://www.yahoo.com/entertainment/music/articles/evidence-taylor-swift-next-album-185356681.html',
             source_title: "There's New Evidence That Taylor Swift's Next Album, aka TS13, Is Incoming",
             publisher: 'Cosmopolitan',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-24',
-            reliability_score: 3,
-          },
-          {
-            outlet: 'Us Weekly (via AOL)',
-            url: 'https://www.aol.com/articles/source-speaks-taylor-swift-plans-131746555.html',
-            source_title: 'A Source Speaks on Taylor Swift\'s Album Plans',
-            publisher: 'Us Weekly',
             source_type: 'reputable_press',
             accessed_at: '2026-07-24',
             reliability_score: 3,
@@ -5328,7 +5097,7 @@ export default {
             // Signage sits left-of-center, upper-middle of the frame.
             focalPoint: '45% 35%',
             credit: 'Jhsounds / Wikimedia Commons, CC BY-SA 3.0',
-            caption: 'Electric Lady Studios in New York\'s Greenwich Village, where Taylor was spotted for an overnight session in early June 2026 — not a photo from that night.',
+            caption: 'Electric Lady Studios in New York\'s Greenwich Village, where Taylor was spotted for an overnight session in mid-June 2026 — not a photo from that night.',
             kind: 'archival',
           },
         ],
@@ -5339,27 +5108,9 @@ export default {
         // so the queue can promote them on an announcement or fade them if the
         // signs go dark. Deliberately spread away from the wedding page.
         rumors: [
-          // Rumor Desk re-check 2026-10-14 (Vault Run lane 4): the four older
-          // TS13 / debut-TV / post-wedding notes below were overdue for a
-          // lifecycle check. Re-checked against the current news digest (last
-          // 72h) and the Clownbot lore sweep — the next-record thread is STILL
-          // LIVE, not quiet (fresh TS13/"Karma"/Rep-TV chatter continues),
-          // nothing announced, titled, dated, or denied. STILL LIVE → each
-          // kept `unconfirmed` with lastCheckedOn bumped to today; no fade.
           {
             claim:
-              'A Us Weekly source said in April 2026 that Taylor "does have another record in the works, but there\'s no pressure to release it anytime soon" — "still very much in the creative stages." No album No. 13 (TS13) has been announced, titled, or dated.',
-            reportedBy: 'Us Weekly (via AOL)',
-            reportedOn: '2026-04-07',
-            status: 'unconfirmed',
-            url: 'https://www.aol.com/articles/source-speaks-taylor-swift-plans-131746555.html',
-            note: 'Forward-looking, unannounced-music speculation (allowed by the redlines), sourced to an anonymous Us Weekly tip — tabloid tier. Resolves the day a new album is announced, fades if the signs go dark. No location. Re-checked 2026-11-08 and 2026-11-24: nothing announced; the thread keeps drawing fresh readings, so still live. Still live 2026-12-10.',
-            sourceTier: 'tabloid',
-            lastCheckedOn: '2026-12-10',
-          },
-          {
-            claim:
-              'Entertainment outlets rounded up a fan case that TS13 is imminent: Taylor was spotted at New York\'s Electric Lady Studios for a roughly 12-hour overnight session in early June 2026, and fans point to an "A13" sign in the Eras docuseries finale (where an "A12" once teased album 12) and opal earrings with 13 stones as Easter eggs. Nothing has been confirmed by Taylor or her team.',
+              'Entertainment outlets rounded up a fan case that TS13 is imminent: Taylor was spotted at New York\'s Electric Lady Studios for an overnight session in mid-June 2026, and fans point to an "A13" sign in the Eras docuseries finale (where an "A12" once teased album 12) and opal earrings with 13 stones as Easter eggs. Nothing has been confirmed by Taylor or her team.',
             reportedBy: 'Cosmopolitan (via Yahoo)',
             reportedOn: '2026-07-21',
             status: 'unconfirmed',
@@ -5385,30 +5136,6 @@ export default {
             status: 'unconfirmed',
             url: 'https://www.yahoo.com/entertainment/music/articles/taylor-swift-romantic-green-dress-005404690.html',
             note: "Fan color-symbolism reading carried by entertainment outlets, not a report of any plan, so tabloid tier. Points at the debut re-record (distinct from the TS13 tips). Resolves if \"Taylor Swift (Taylor's Version)\" is announced; fades if quiet. No location. Still live 2026-09-02, 11-08, 11-20 (a fresh CMA-night reading, see the CMA night moment) and 12-10; nothing announced.",
-            sourceTier: 'tabloid',
-            lastCheckedOn: '2026-12-10',
-          },
-          // Rumor Desk 2026-08-29 (news-digest, first-seen 2026-08-28): a fresh,
-          // post-wedding data point on the same next-record thread as the TS13
-          // tips above — this cluster reads the newlywed period itself as the
-          // creative trigger, keeping the thread live rather than fading. The
-          // claim and its corroborating cluster (Contactmusic, IBTimes UK,
-          // Yardbarker, Perez Hilton — all sourcing an anonymous "insider" tip)
-          // were verified via WebSearch; publisher domains are egress-blocked
-          // for direct fetch this session, so the URL is the digest's own named
-          // Contactmusic source, confirmed as a real search result, not a
-          // Google-News redirect. The date in some aggregator summaries garbled
-          // the wedding as "June 13" — a long-debunked Page Six rumor; the
-          // confirmed date is July 3, used here. Forward-looking unannounced-
-          // music speculation (allowed by the redlines); no location.
-          {
-            claim:
-              'A late-August 2026 report cluster said Taylor has made songwriting "her main focus" since the July 3 wedding — an anonymous insider describing her as "incredibly inspired creatively" and drawing on married life as source material, framed alongside fresh fan-spotted "TS" teaser sightings. No new album No. 13 has been announced, titled, or dated.',
-            reportedBy: 'Contactmusic',
-            reportedOn: '2026-08-28',
-            status: 'unconfirmed',
-            url: 'https://www.contactmusic.com/story/467/3598464/taylor-swift-writing-new-music-as-she-and-travis-kelce-settle-into-married-life-amid-fresh-ts-teaser-sightings',
-            note: 'Forward-looking unannounced-music speculation (allowed by the redlines). Cluster originates with a Page Six item (Aug 27, 2026) calling Taylor "incredibly inspired creatively," picked up by Bustle and Cosmopolitan. Post-wedding, distinct from the April and July tips. Tabloid tier; no album No. 13 announced. Fades if quiet. No location. Still live at 2026-11-24 and 2026-12-10.',
             sourceTier: 'tabloid',
             lastCheckedOn: '2026-12-10',
           },
@@ -5457,8 +5184,6 @@ export default {
         'moment:vault-tloas-first-sighting-since-the-wedding-pink-markarian-at-a-friends',
         // Cross-link (candidate #1349): the wedding week's UK catalog chart bump.
         'moment:vault-tloas-the-wedding-week-nudges-the-whole-catalog-back-up-the-uk-cha',
-        // Cross-link (candidate #1126): the Watch Hill bachelorette weekend two weeks before.
-        'moment:vault-tloas-a-tented-lawn-in-rhode-island-two-weeks-before-the-wedding',
       ],
       title: 'Taylor and Travis marry at Madison Square Garden',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
@@ -5474,7 +5199,7 @@ export default {
         'https://assets1.cbsnewsstatic.com/hub/i/r/2026/07/04/dcbf1e43-644d-45c1-9fd7-712be991cd59/thumbnail/620x403/8012c5092c88e86e560c7d3b3cb2ca54/gettyimages-2283939355.jpg',
       moment: {
         context:
-          'The venue was the punchline and the point: after months of "destination wedding" speculation, the destination turned out to be Madison Square Garden — a 20,000-seat arena dressed for a wedding, with curtains hung across the glass entrance in the days before and a jumbotron outside reading "JUST&T MARRIED!" once it was done. Adam Sandler officiated and sang an original song for the couple at the ceremony. There were no bridesmaids or groomsmen: Austin Swift stood as his sister\'s Man of Honor, Jason Kelce as best man.\n\nGuest Jonathan Thomas, CEO of American Century Investments, gave the fullest outsider account of the ceremony itself on "The Compound & Friends" podcast (July 23): vows that ran close to 30 minutes each, Travis going first ("he made himself unbelievably vulnerable," Thomas said, "I looked around and there were all these 300-pound men from the football business crying as well") and Taylor following with her own, "poetic," equally lengthy vows. Sandler\'s officiating, Thomas said, ran another 20 to 30 minutes and "vacillated between funny, very sincere, sang a few things" — landing on two themes: a riff on "for richer or for poorer" ("you\'re not going to have to worry about that") and a repeated instruction to keep kissing each other, "in the morning, at night, after dinner."\n\nBoth bride and groom wore custom Christian Dior Haute Couture, and Stevie Nicks — the elder-showgirl touchstone of Taylor\'s own catalog — performed at the reception. The guest list, roughly 1,000 people, included Hugh Grant, Jason Sudeikis, Ethan Hawke, Abby Wambach, Joe Buck, Benson Boone, Cooper Kupp, and Paulina Gretzky among them, per CBS News\'s reporting. Seth Meyers attended with his wife Alexi Ashe, posing beforehand with longtime friends Brad Paisley and Kimberly Williams-Paisley; Meyers later called the celebration "wonderful," joking on his brother\'s podcast about the NDA that kept him from sharing more. No official ceremony or reception photos had been released in the days after, leaving the arrivals, the curtained Garden, and the jumbotron as the entire public visual record.\n\nAccounts filled in the interior no photo showed: the arena floor built into a garden, peach-and-white at the ceremony and green-and-white beyond, each reading their vows from gold books. Once the ceremony ended, Thomas said, the space itself transformed — "they opened up the venue, you kind of walked through this massive castle that they built. And by the way, you would never guess you\'re in Madison Square Garden the way they did. It was incredible" — resolving months of unconfirmed pre-wedding reporting about a castle set under construction inside the arena. Paul McCartney played "I Want to Hold Your Hand" — a song he told "Jimmy Kimmel Live" in October 2026 he had not performed live since 1964, and played only because Taylor asked: "She asked me to do it," he said, adding that he told her, "You should sing along, and you should sing it to your man" (whether they duetted he left unsaid); guest Pat McAfee said on his show that Avril Lavigne performed "Sk8er Boi" and that Taylor joined Stevie Nicks\'s set. Catering ran through Scott Sartiano: his Sartiano\'s handled the July 2 rehearsal dinner and his club Zero Bond the reception, per Page Six. The couple sang too: per Jason Kelce on Ross Tucker\'s Football Podcast (July 21), the newlyweds performed a duet at the reception, though no song was reported. Jason said Travis "can sing" and "has always been able to carry a tune," if it "paled in comparison to some of the other people singing that night." Favors were embroidered handkerchiefs bearing the couple\'s "T&T" monogram, the July 3 date and a "Blank Space" lyric. It spanned days: a ~100-guest rehearsal dinner at the Garden on July 2, then the ~1,000-guest ceremony July 3 into the early hours. Further confirmed guests: Bradley Cooper, Zoë Kravitz, Steven Spielberg and Tom Brady.',
+          'The venue was the punchline and the point: after months of "destination wedding" speculation, the destination turned out to be Madison Square Garden — a 20,000-seat arena dressed for a wedding, with curtains hung across the glass entrance in the days before and a jumbotron outside reading "JUST&T MARRIED!" once it was done. Adam Sandler officiated and sang an original song for the couple at the ceremony. There were no bridesmaids or groomsmen: Austin Swift stood as his sister\'s Man of Honor, Jason Kelce as best man.\n\nGuest Jonathan Thomas, CEO of American Century Investments, gave the fullest outsider account of the ceremony itself on "The Compound & Friends" podcast (July 23): vows that ran close to 30 minutes each, Travis going first ("he made himself unbelievably vulnerable," Thomas said, "I looked around and there were all these 300-pound men from the football business crying as well") and Taylor following with her own, "poetic," equally lengthy vows. Sandler\'s officiating, Thomas said, ran another 20 to 30 minutes and "vacillated between funny, very sincere, sang a few things" — landing on two themes: a riff on "for richer or for poorer" ("you\'re not going to have to worry about that") and a repeated instruction to keep kissing each other, "in the morning, at night, after dinner."\n\nBoth bride and groom wore custom Christian Dior Haute Couture, and Stevie Nicks — the elder-showgirl touchstone of Taylor\'s own catalog — performed at the reception. The guest list, roughly 1,000 people, included Hugh Grant, Jason Sudeikis, Ethan Hawke, Abby Wambach, Joe Buck, Benson Boone, Cooper Kupp, and Paulina Gretzky among them, per CBS News\'s reporting. Seth Meyers attended with his wife Alexi Ashe, posing beforehand with longtime friends Brad Paisley and Kimberly Williams-Paisley; Meyers later called the celebration "wonderful," joking on his brother\'s podcast about the NDA that kept him from sharing more. No official ceremony or reception photos had been released in the days after, leaving the arrivals, the curtained Garden, and the jumbotron as the entire public visual record.\n\nAccounts filled in the interior no photo showed: the arena floor built into a garden, peach-and-white at the ceremony and green-and-white beyond, each reading their vows from gold books. Once the ceremony ended, Thomas said, the space itself transformed — "they opened up the venue, you kind of walked through this massive castle that they built. And by the way, you would never guess you\'re in Madison Square Garden the way they did. It was incredible" — resolving months of unconfirmed pre-wedding reporting about a castle set under construction inside the arena. Paul McCartney played "I Want to Hold Your Hand" — a song he told "Jimmy Kimmel Live" in October 2026 he had not performed live since 1964, and played only because Taylor asked: "She asked me to do it," he said, adding that he told her, "You should sing along, and you should sing it to your man" (whether they duetted he left unsaid); guest Pat McAfee said on his show that Avril Lavigne performed "Sk8er Boi" and that Taylor joined Stevie Nicks\'s set. Scott Sartiano\'s restaurant Sartiano\'s catered the July 2 rehearsal dinner, per The New York Times. The couple sang too: per Jason Kelce on Ross Tucker\'s Football Podcast (July 21), the newlyweds performed a duet at the reception, though no song was reported. Jason said Travis "can sing" and "has always been able to carry a tune," if it "paled in comparison to some of the other people singing that night." Favors were embroidered handkerchiefs bearing the couple\'s "T&T" monogram, the July 3 date and a "Blank Space" lyric. It spanned days: a ~100-guest rehearsal dinner at the Garden on July 2, then the ~1,000-guest ceremony July 3 into the early hours. Further confirmed guests: Bradley Cooper, Zoë Kravitz, Steven Spielberg and Tom Brady.',
         sources: [
           {
             outlet: 'CBS News',
@@ -5572,15 +5297,6 @@ export default {
             accessed_at: '2026-07-24',
             reliability_score: 3,
           },
-          {
-            outlet: 'Page Six (via Yahoo)',
-            url: 'https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-enlists-help-one-114336219.html',
-            source_title: 'Taylor Swift enlists help of one of her favorite NYC restaurants for Travis Kelce wedding',
-            publisher: 'Page Six / Yahoo Entertainment',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-24',
-            reliability_score: 3,
-          },
           // Enrichment 2026-10-06 (Vault Run, Content Shift lane) from intake
           // #5179: Paul McCartney's first on-the-record account of the wedding
           // performance, on "Jimmy Kimmel Live" (aired Oct. 2-3, 2026). The
@@ -5611,6 +5327,17 @@ export default {
             reliability_score: 4,
             notes:
               'Second established-trade report of the same Kimmel appearance (paywalled/bot-gated in this run; listed for provenance).',
+          },
+          {
+            outlet: 'The New York Times (via The Boston Globe)',
+            url: 'https://www.bostonglobe.com/2026/07/07/lifestyle/taylor-swift-wedding-details/',
+            source_title: 'What it was like inside Taylor Swift and Travis Kelce\'s wedding',
+            accessed_at: '2026-12-12',
+          },
+          {
+            outlet: 'USA Today (via AOL)',
+            url: 'https://www.aol.com/articles/taylor-swift-wedding-nda-had-181111000.html',
+            accessed_at: '2026-12-12',
           },
         ],
         photos: [
@@ -5689,27 +5416,6 @@ export default {
         rumors: [
           {
             claim:
-              'Sources close to the wedding told TMZ a massive white castle was being assembled inside a garden built on the arena floor — crews were filmed craning in a giant white staircase, and scenic crates arrived labeled "Garden Party."',
-            reportedBy: 'TMZ',
-            reportedOn: '2026-06-30',
-            // Resolved 2026-07-23 (news catch-up pass): a named on-record
-            // guest independently described walking through the same castle
-            // build after the ceremony. Still no photos, but the physical
-            // build-out itself is no longer just a pre-wedding tip.
-            status: 'confirmed',
-            url: 'https://www.tmz.com/2026/06/30/taylor-swift-travis-kelce-building-castle-for-wedding-celebration/',
-            note: 'Confirmed 2026-07-23: guest Jonathan Thomas, CEO of American Century Investments, told "The Compound & Friends" podcast the reception space "opened up" into "this massive castle that they built," undetectable as Madison Square Garden. Still no interior photos exist to confirm the specific staircase/"Garden Party" crate details from TMZ\'s original account.',
-            sourceTier: 'tabloid',
-            lastCheckedOn: '2026-07-23',
-            resolution: {
-              on: '2026-07-23',
-              url: 'https://www.nbcnewyork.com/entertainment/entertainment-news/inside-taylor-swift-and-travis-kelce-30-minute-vows-massive-castle-reception/6529543/',
-              outlet: 'NBC New York',
-              note: 'A named, on-record guest confirmed the reception space was built out as a castle, independent of TMZ\'s original pre-wedding tip.',
-            },
-          },
-          {
-            claim:
               'Reports put the cost of hiring Madison Square Garden at roughly $3 million for three days — one to set up, one to marry, one to break it all down.',
             reportedBy: 'Hello!',
             reportedOn: '2026-07-02',
@@ -5738,51 +5444,6 @@ export default {
               url: 'https://www.hollywoodreporter.com/lifestyle/lifestyle-news/taylor-swift-travis-kelce-bridesmaids-groomsmen-1236637288/',
               outlet: 'The Hollywood Reporter',
               note: 'Reported the day of the wedding: no traditional wedding party, only the two siblings.',
-            },
-          },
-          {
-            claim:
-              'Page Six\'s account: invitations had gone to Zoë Kravitz, Ed Sheeran, the Haim sisters and Suki Waterhouse, within a rumored A-list roster running from Selena Gomez to Bradley Cooper — while Blake Lively and Karlie Kloss were reportedly out.',
-            reportedBy: 'Page Six (via Fox News)',
-            reportedOn: '2026-06-29',
-            status: 'partially_confirmed',
-            url: 'https://www.foxnews.com/entertainment/taylor-swifts-wedding-rumors-spark-speculation-close-friends-infamous-fallouts-bridal-party',
-            note: 'Several rumored names were later photographed arriving — including, against the reporting, Karlie Kloss (Rolling Stone, July 6). The full list was never published. Re-checked 2026-11-04 and 2026-11-24: still no published guest list; late-October leaked material is not used as sourcing, and later coverage (Paisley at the CMAs) confirms single guests only. Still live 2026-12-10.',
-            sourceTier: 'tabloid',
-            // Lifecycle re-checks: 2026-08-10 no complete guest list published;
-            // 2026-08-31 re-checked (news digest + web search) — still none.
-            // Stays partially_confirmed, NOT faded: unlike a claim that only
-            // ever went quiet, this one carries real partial confirmation
-            // (several rumored names verified by arrival photos), so a `faded`
-            // terminal state would understate what is actually on the record.
-            // The roster as a whole was never published.
-            lastCheckedOn: '2026-12-10',
-          },
-          {
-            claim:
-              'Per the Daily Mail, save-the-date invitations came bundled with non-disclosure agreements guests had to sign.',
-            reportedBy: 'Daily Mail (via Hello!)',
-            reportedOn: '2026-07-02',
-            // Lifecycle history: originally marked 'debunked' on the strength of
-            // Graham Norton's on-air joke; corrected to 'unconfirmed' on
-            // 2026-07-20 because that joke undercut the story's origin but never
-            // addressed whether the invitations carried an NDA (two different
-            // claims). Now promoted to 'confirmed' the same day: a named,
-            // on-record guest independently confirmed the core claim. The
-            // resolution citation is the confirmation, per the pipeline rule.
-            status: 'confirmed',
-            url: 'https://www.hellomagazine.com/us/910182/inside-taylor-swift-travis-kelce-wild-wedding-rumors/',
-            note: 'Confirmed 2026-07-20: guest Jonathan Thomas, CEO of American Century Investments, told USA Today on the record that receiving an invitation required signing a non-disclosure agreement — "I won\'t get into the details of the NDA. But it had teeth." That settles the core claim (invitations carried NDAs), which the earlier Graham Norton remark had never actually disproven.',
-            sourceTier: 'tabloid',
-            lastCheckedOn: '2026-07-20',
-            resolution: {
-              on: '2026-07-19',
-              // USA Today is the originating publisher; usatoday.com is not
-              // reachable by our fetcher, so we cite its verbatim syndication
-              // on AOL, which we read this session.
-              url: 'https://www.aol.com/articles/taylor-swift-wedding-nda-had-181111000.html',
-              outlet: 'USA Today (via AOL)',
-              note: 'A named guest, on the record, confirmed the invitation process required signing an NDA — "it had teeth."',
             },
           },
           {
@@ -5891,12 +5552,12 @@ export default {
             // attribution rests on the search index — flagged here for the reader.
             claim:
               'Paul McCartney is reported to have given a surprise performance at the July 3 reception, playing The Beatles\' "I Want to Hold Your Hand" — by several accounts his first live rendition of the song in decades — alongside the separately reported Stevie Nicks set.',
-            reportedBy: 'HollywoodLife',
+            reportedBy: 'The Irish Times (Guardian/Reuters)',
             reportedOn: '2026-07-05',
             status: 'confirmed',
-            url: 'https://hollywoodlife.com/2026/07/05/who-performed-at-taylor-swift-wedding/',
-            note: 'Reported days after the wedding by E! News, NME and HollywoodLife with the same "I Want to Hold Your Hand" detail; the couple released no photos or video. Re-checked 2026-10-30: McCartney himself described the performance on Jimmy Kimmel Live! (AAP, Oct. 3), so it resolves confirmed; the exact song is still second-hand (an unnamed source to People, plus wire reports). No location beyond MSG.',
-            sourceTier: 'tabloid',
+            url: 'https://www.irishtimes.com/world/us/2026/07/05/taylor-swift-wedding-paul-mccartney-stevie-nicks-perform-at-garden-within-the-garden/',
+            note: 'Reported days after the wedding by E! News, NME and The Irish Times with the same "I Want to Hold Your Hand" detail; the couple released no photos or video. Re-checked 2026-10-30: McCartney himself described the performance on Jimmy Kimmel Live! (AAP, Oct. 3), so it resolves confirmed; the exact song is still second-hand (an unnamed source to People, plus wire reports). No location beyond MSG.',
+            sourceTier: 'established',
             lastCheckedOn: '2026-10-30',
             resolution: {
               on: '2026-10-03',
@@ -6050,15 +5711,6 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-11-28',
             reliability_score: 4,
-          },
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2026/08/01/maren-morris-talks-taylor-swift-travis-kelce-wedding-vows/',
-            source_title: "Maren Morris Gives Insight into Taylor Swift and Travis Kelce's Vows",
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-08-04',
-            reliability_score: 3,
           },
           {
             outlet: 'HOLA!',
@@ -6481,21 +6133,12 @@ export default {
       title: 'A $2 million gift to the families of New York\'s fallen first responders',
       snippet:
         'Ahead of their wedding, Taylor and Travis directed $2 million of their reported $26 million in charitable giving to Answer the Call, the fund supporting families of NYC police, fire, Port Authority and EMS personnel killed in the line of duty.',
-      sourceUrl: 'https://www.tmz.com/2026/07/02/how-taylor-swift-travis-kelce-charity-donations-are-being-used/',
+      sourceUrl: 'https://www.firerescue1.com/fundraising/taylor-swift-travis-kelce-give-2m-to-families-of-fallen-nyc-first-responders',
       thumbnailUrl: "https://www.answerthecall.org/wp-content/uploads/2014/08/banner-who-we-are.jpg",
       moment: {
         context:
-          'The gift went to Answer the Call — formally the New York Police and Fire Widows\' & Children\'s Benefit Fund — which currently supports roughly 500 families with annual $15,000 stipends. It was one piece of a reported $26 million the couple gave to more than 20 organizations around their wedding.\n\nThe confidence tiers matter here: the couple\'s representative confirmed the $26 million aggregate to Rolling Stone but did not itemize it, so the individual gift amounts surfaced only through the recipients themselves. On that basis the roughly 20 organizations sort into about nine food banks (City Harvest, which said it received $1 million; Feeding America, which thanked the couple for $2 million; Food Bank for NYC; the Los Angeles Regional Food Bank; Harvesters in Kansas City; and others), three children\'s hospitals (MSK Kids at Memorial Sloan Kettering, Hassenfeld Children\'s Hospital at NYU Langone, and Children\'s Mercy in Kansas City), seven education and youth programs (Education Through Music, Musical Mentors, After-School All-Stars, Grammy In The Schools, Dolly Parton\'s Imagination Library among them), an animal-welfare gift to the ASPCA, and the $2 million to Answer the Call. That $2 million figure was not stated by the couple\'s reps either; it comes from the fund\'s own public thank-you, which called the gift generous and said it would "make a tangible difference" for families but did not spell out how the money would be spent. No personal FDNY or NYPD connection has been reported — the link appears to be the New York wedding itself. Against the fund\'s scale — it has distributed more than $140 million to line-of-duty families since 1985, paying $50,000 immediately after a death and lifelong stipends thereafter — $2 million covers well over a hundred family-years of support. The giving was announced ahead of the Madison Square Garden ceremony and framed throughout as marking the wedding; whether any of it was structured as a multi-year pledge, and whether this was a first-time gift to these groups, has not been reported.',
+          'The gift went to Answer the Call — formally the New York Police and Fire Widows\' & Children\'s Benefit Fund — which says it supports more than 500 families. It was one piece of a reported $26 million the couple gave to more than 20 organizations around their wedding.\n\nThe confidence tiers matter here: the couple\'s representative confirmed the $26 million aggregate to Rolling Stone but did not itemize it, so the individual gift amounts surfaced only through the recipients themselves. On that basis the roughly 20 organizations sort into about nine food banks (City Harvest, which said it received $1 million; Feeding America, which thanked the couple for $2 million; Food Bank for NYC; the Los Angeles Regional Food Bank; Harvesters in Kansas City; and others), three children\'s hospitals (MSK Kids at Memorial Sloan Kettering, Hassenfeld Children\'s Hospital at NYU Langone, and Children\'s Mercy in Kansas City), seven education and youth programs (Education Through Music, Musical Mentors, After-School All-Stars, Grammy In The Schools, Dolly Parton\'s Imagination Library among them), an animal-welfare gift to the ASPCA, and the $2 million to Answer the Call. That $2 million figure was not stated by the couple\'s reps either; it comes from the fund\'s own public thank-you, which called the gift generous and said it would "make a tangible difference" for families but did not spell out how the money would be spent. No personal FDNY or NYPD connection has been reported — the link appears to be the New York wedding itself. The fund, which has provided for families since 1985, says it has distributed more than $200 million directly to them. The giving was announced ahead of the Madison Square Garden ceremony and framed throughout as marking the wedding; whether any of it was structured as a multi-year pledge, and whether this was a first-time gift to these groups, has not been reported.',
         sources: [
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2026/07/02/how-taylor-swift-travis-kelce-charity-donations-are-being-used/',
-            source_title: "How Taylor Swift and Travis Kelce's $26 Million Charity Donation is Being Used",
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-23',
-            reliability_score: 3,
-          },
           {
             outlet: 'The Kansas City Star (via FireRescue1)',
             url: 'https://www.firerescue1.com/fundraising/taylor-swift-travis-kelce-give-2m-to-families-of-fallen-nyc-first-responders',
@@ -6534,6 +6177,12 @@ export default {
             source_type: 'official',
             accessed_at: '2026-07-24',
             reliability_score: 5,
+          },
+          {
+            outlet: 'Answer the Call',
+            url: 'https://www.answerthecall.org/',
+            source_title: 'Answer the Call (home page)',
+            accessed_at: '2026-12-12',
           },
         ],
         photos: [
@@ -6647,7 +6296,7 @@ export default {
       category: 'relationship',
       relatedIds: [
         'moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden',
-        'moment:vault-tloas-watermarked-invitations-and-a-copyright-takedown',
+        'moment:vault-tloas-watermarked-invitations-and-a-post-that-came-down',
       ],
       title: 'How the wedding raffle worked: guests earned their tickets',
       snippet:
@@ -6656,13 +6305,13 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'The July 3 reception ran a raffle, and it had a catch: you couldn\'t just collect a ticket, you had to earn one. Retired NFL tight end Rob Gronkowski, a guest, laid out the mechanics in a People exclusive at the end of July — attendees played games through the celebration to win tickets. "You had to play the games in order to get the raffle tickets," he said, and "It wasn\'t no hand-me-outs, you had to earn the raffle tickets, and that\'s what made it so much fun." Gronkowski said he threw himself in hoping to win something for his longtime girlfriend, Camille Kostek.\n\nThe prizes ran from the wearable to the drivable: designer handbags and watches on one end, a 1970 Chevrolet Chevelle on the other. One winning ticket surfaced in public: Jackie Tranquill, married to Chiefs linebacker Drue Tranquill, shared a photo of a Chanel handbag — reported around $6,700 — beside her winning ticket, which carried the couple\'s "T&T" wedding logo and the word "winner." It was a small, telling detail about the day\'s tone: even the giveaways were built to be played for rather than handed out.\n\nA later interview added a complementary detail: there was a no-gifts rule. Asked whether he had brought the newlyweds a present, Gronkowski told NBC Sports, "Didn\'t get him anything. You weren\'t supposed to get them gifts, so it\'s a good thing I didn\'t." It fit the reception\'s whole logic — nothing was expected at the door, and the prizes worth taking home were the ones guests played for.\n\nThe rule had a second half, and it surfaced in November. The couple had asked guests to give to charity in lieu of gifts, and on Nov. 11 the Hancock County Humane Foundation, a small cat rescue in New Cumberland, West Virginia, thanked one of them: Mike Simon, Travis\'s agent since the 2013 NFL Draft, and his wife Lisa had chosen the foundation for their wedding-gift donation. "The amazing bride and groom asked for donations to charities in lieu of gifts and Mike and Lisa chose us!!" the rescue wrote, posting a photo of the four of them. The foundation has spent more than 30 years finding homes for stray and unwanted cats and kittens.',
+          'The July 3 reception ran a raffle, and it had a catch: you couldn\'t just collect a ticket, you had to earn one. Retired NFL tight end Rob Gronkowski, a guest, laid out the mechanics to People at the end of July — attendees played games through the celebration to win tickets. "You had to play the games in order to get the raffle tickets," he said, and "It wasn\'t no hand-me-outs, you had to earn the raffle tickets, and that\'s what made it so much fun." Gronkowski said he threw himself in hoping to win something for his longtime girlfriend, Camille Kostek.\n\nThe prizes ran from the wearable to the drivable: designer handbags and watches on one end, a 1970 Chevrolet Chevelle on the other. One winning ticket surfaced in public: Jackie Tranquill, married to Chiefs linebacker Drue Tranquill, shared a photo of a Chanel handbag — reported around $6,700 — beside her winning ticket, which carried the couple\'s "T&T" wedding logo and the word "winner." It was a small, telling detail about the day\'s tone: even the giveaways were built to be played for rather than handed out.\n\nA later interview added a complementary detail: there was a no-gifts rule. Asked whether he had brought the newlyweds a present, Gronkowski told NBC\'s Eddie Scheidler, "Didn\'t get him anything. You weren\'t supposed to get them gifts, so it\'s a good thing I didn\'t." It fit the reception\'s whole logic — nothing was expected at the door, and the prizes worth taking home were the ones guests played for.\n\nThe rule had a second half, and it surfaced in November. The couple had asked guests to give to charity in lieu of gifts, and on Nov. 11 the Hancock County Humane Foundation, a small cat rescue in New Cumberland, West Virginia, thanked one of them: Mike Simon, Travis\'s agent since the 2013 NFL Draft, and his wife Lisa had chosen the foundation for their wedding-gift donation. "The amazing bride and groom asked for donations to charities in lieu of gifts and Mike and Lisa chose us!!" the rescue wrote, posting a photo of the four of them. The foundation has spent more than 30 years finding homes for stray and unwanted cats and kittens.',
         sources: [
           {
-            outlet: 'Yahoo Entertainment',
+            outlet: 'Entertainment Weekly (via Yahoo)',
             url: 'https://www.yahoo.com/entertainment/celebrity/articles/rob-gronkowski-explains-raffles-worked-165208547.html',
             source_title: 'Rob Gronkowski explains how raffles worked at Taylor Swift and Travis Kelce\'s wedding',
-            publisher: 'Yahoo Entertainment (via People)',
+            publisher: 'Entertainment Weekly',
             source_type: 'reputable_press',
             accessed_at: '2026-08-02',
             reliability_score: 3,
@@ -6717,15 +6366,6 @@ export default {
             url: 'https://www.wvnews.com/news/wvnews/taylor-swift-travis-kelce-wedding-gift-benefits-west-virginia-cat-rescue/article_c46ebd3c-d535-440d-aa62-fcdea55839fd.html',
             source_title: 'Taylor Swift, Travis Kelce wedding gift benefits West Virginia cat rescue',
             publisher: 'WV News',
-            source_type: 'reputable_press',
-            accessed_at: '2026-11-13',
-            reliability_score: 3,
-          },
-          {
-            outlet: 'Us Weekly',
-            url: 'https://www.usmagazine.com/celebrity-news/news/taylor-swift-travis-kelce-asked-wedding-guests-for-donations/',
-            source_title: 'Taylor Swift and Travis Kelce Asked Wedding Guests to Donate to Charity in Lieu of Gifts',
-            publisher: 'Us Weekly',
             source_type: 'reputable_press',
             accessed_at: '2026-11-13',
             reliability_score: 3,
@@ -6785,47 +6425,35 @@ export default {
         'moment:vault-tloas-how-the-wedding-raffle-worked-guests-earned-their-tickets',
       ],
       // Photo pass #762 (2026-08-15): no `socialPost` — the Instagram post in
-      // this story is a guest's (removed within minutes by a copyright
-      // complaint), not @taylorswift's, and it no longer exists to embed even
-      // if it were. Consistent with the no-photo call above: the leaked
-      // material itself is never reproduced or linked.
-      title: 'Watermarked invitations and a copyright takedown',
+      // this story is a guest's (since deleted; why is not established), not
+      // @taylorswift's, and it no longer exists to embed even if it were.
+      // Consistent with the no-photo call above: the leaked material itself is
+      // never reproduced or linked.
+      // 2026-12-12: the copyright-complaint half rested on In Touch Weekly alone and
+      // went out with that citation (docs/decisions.md, refused outlets), and the
+      // headline followed it. NBC New York settles that the invitation was digital.
+      // Reality Tea says the guest's Instagram post is "now-deleted" and that a fan
+      // page on X "posted the invite"; it does not say the X post was removed.
+      title: 'Watermarked invitations, and a post that came down',
       snippet:
-        'The couple\'s leak-control ran deep: each invitation reportedly carried a unique per-guest watermark, and when a guest posted one to Instagram, it came down. A tabloid-reported takedown notice says that was a copyright complaint naming Taylor as the rights owner; that part is unconfirmed.',
-      sourceUrl: 'https://www.yahoo.com/entertainment/videos/taylor-swift-wedding-invitation-removed-123225164.html',
+        'The couple\'s leak-control ran deep: each digital invitation carried its guests\' names as a watermark, and when a guest posted one to Instagram, the post was later deleted. Why it came down has never been established.',
+      sourceUrl: 'https://www.nbcnewyork.com/entertainment/entertainment-news/inside-taylor-swift-travis-kelces-high-security-wedding-invite/6528526/',
       thumbnailUrl: "https://www.billboard.com/wp-content/uploads/2024/04/Taylor-Swift-and-Travis-Kelce-coachella-2024-billboard-1548.jpg?w=1024",
       moment: {
         context:
-          'One of the more striking things about the July 3 wedding was how little of it leaked — Jason Kelce, among others, marveled that no real photos got out. Part of the reason was engineered into the paper. Each physical invitation carried its own unique watermark keyed to the guest\'s name, reportedly so any leaked image could be traced straight back to whoever leaked it: a personalized tripwire built into the stationery.\n\nIt was tested almost immediately. A guest briefly posted a photo of an invitation to Instagram on July 6 and then the post came down; screenshots had already circulated in the minutes it was up. Why it came down is less settled. A month later, In Touch Weekly reported, citing a takedown notice that journalist Rob Shuter shared with it, that a copyright-infringement complaint identified Taylor as the rights owner. Neither Instagram, Taylor nor the couple has confirmed that, and the notice has not been independently verified, so treat it as a tabloid report rather than established fact. If it is accurate, it would fit the wider picture: the wedding\'s information handled as the couple\'s intellectual property, the operational counterpart to all the "no photos leaked" talk.',
-        rumors: [
-          {
-            claim:
-              "Instagram removed a guest's post of the wedding invitation after a copyright-infringement complaint that named Taylor as the rights owner.",
-            reportedBy: "In Touch Weekly (via Yahoo Entertainment), citing journalist Rob Shuter",
-            reportedOn: "2026-08-01",
-            status: "faded",
-            url: "https://www.yahoo.com/entertainment/videos/taylor-swift-wedding-invitation-removed-123225164.html",
-            sourceTier: "tabloid",
-            note:
-              "Rests on a takedown notice Shuter shared with In Touch; Instagram, Taylor and the couple never commented. Re-checked 2026-11-18, 109 days on: no confirmation or denial and no new reporting since the August recaps. Faded: reported in August 2026, never confirmed or denied.",
-            lastCheckedOn: "2026-11-18",
-          },
-        ],
+          'One of the more striking things about the July 3 wedding was how little of it leaked — Jason Kelce, among others, marveled that no real photos got out. Part of the reason was engineered into the invitation. It was digital, sent by text, and each copy carried its guests\' names as a watermark in the background, guest Jonathan Thomas said on the podcast "The Compound & Friends": "So if you took a screenshot, shared it, everybody would know who it was."\n\nIt was tested almost immediately. Within days a guest shared the invitation in an Instagram post that was later deleted, and a fan account posted it on X. Why the Instagram post came down has never been established: neither Instagram nor the couple has said.',
         sources: [
           {
-            outlet: 'Yahoo Entertainment',
-            url: 'https://www.yahoo.com/entertainment/videos/taylor-swift-wedding-invitation-removed-123225164.html',
-            source_title: 'Taylor Swift Has Wedding Invitation Removed From Instagram With Copyright Infringement Complaint',
-            publisher: 'In Touch Weekly via Yahoo Entertainment',
-            source_type: 'reputable_press',
-            accessed_at: '2026-08-02',
-            reliability_score: 3,
+            outlet: 'NBC New York',
+            url: 'https://www.nbcnewyork.com/entertainment/entertainment-news/inside-taylor-swift-travis-kelces-high-security-wedding-invite/6528526/',
+            source_title: 'Inside Taylor Swift and Travis Kelce\'s high security wedding invite and 4 a.m. venue reveal',
+            accessed_at: '2026-12-12',
           },
           {
-            outlet: 'AOL / "Real"',
+            outlet: 'Reality Tea (via AOL)',
             url: 'https://www.aol.com/articles/first-look-taylor-swift-real-063110000.html',
             source_title: 'First Look at Taylor Swift\'s Watermarked Wedding Invitation',
-            publisher: 'AOL',
+            publisher: 'Reality Tea',
             source_type: 'reputable_press',
             accessed_at: '2026-08-02',
             reliability_score: 3,
@@ -7027,15 +6655,6 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-23',
             reliability_score: 4,
-          },
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2026/07/14/shania-twain-explains-missing-taylor-swifts-wedding-for-harry-styles-concert/',
-            source_title: "Shania Twain Says She Couldn't Ditch Harry Styles Concert For Taylor Swift's Wedding",
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-23',
-            reliability_score: 3,
           },
           // Ledger #1267 (2026-07-24): verbatim eTalk + Fallon quotes, the
           // Twain-as-influence backstory, and the other invited guests who
@@ -7251,7 +6870,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Taylor, Travis and longtime stylist Joseph Cassell worked directly with Jonathan Anderson and the Dior ateliers on Avenue Montaigne on an entirely custom design. The commission is now confirmed on both sides: publicist Tree Paine\'s wedding-night press release said both ceremony looks were "created by Christian Dior Haute Couture" by Anderson "in close collaboration with the bride and groom," calling it "the designer\'s first couture wedding dress for a world-renowned celebrity"; days later, at his Dior couture show, Anderson spoke on the record — "It was a joy to work with her. We became very good friends. It\'s an emotional thing doing someone\'s wedding." Official photos of the gown remain unreleased and the viral "first look" images were AI fakes (Snopes), so the gallery uses only clearly-labeled reference images. Taylor changed into a second gown for the reception, per Harper\'s Bazaar — the house wasn\'t named.\n\nThe groom\'s half of that Dior commission stayed unspecified until September 14, 2026, when Travis Kelce confirmed his own look in an ESPN interview with Chris Berman ahead of the Chiefs\' season opener: a large white top hat as part of his custom Christian Dior Haute Couture, "Oh yeah! I had the full gamut, man," finished — per the same coverage — with Christian Louboutin shoes. Both ceremony looks were the same Anderson-designed Dior couture.\n\nThe commission caps a whirlwind first year for Anderson at Dior: named creative director of womenswear and haute couture on June 2, 2025 — on top of Dior Men — he became the first designer since Christian Dior himself to lead all three lines, succeeding Maria Grazia Chiuri after his acclaimed run at Loewe. A widely reported but designer-unconfirmed touchstone is Elizabeth Taylor\'s gown for her May 6, 1950 wedding to Conrad "Nicky" Hilton: designed by MGM\'s Helen Rose and gifted by the studio, which turned the wedding into a publicity event for Father of the Bride — the film in which Rose also dressed the 18-year-old Elizabeth as a bride, the lace-and-veil look in the reference image here.\n\nThat Elizabeth Taylor echo completes a circle the album drew first: track two of The Life of a Showgirl is named for her. Anderson did not confirm the reference. Per Tree Paine\'s release and WWD, the finishing pieces were custom Christian Louboutin shoes and Cartier jewelry; the specific styles were not disclosed.\n\nNo official image has been published, so everything about the garment itself is still eyewitness account. A source told People the ceremony look had a "long veil and train" and was "perfectly Taylor," not straying from her signature style; guests told the Daily Mail it was a big white, off-the-shoulder gown with a very long train — one estimated it at roughly 25 feet — worn under a long lace veil, the waist fitted and "old-fashioned" in feel. The same guest reporting says she changed into a more comfortable second dress for the reception, whose house — as Harper\'s Bazaar first noted — has still not been named. The circulating specifics that go further (bespoke lace counts, embroidery-hour figures) trace to unreliable sites and contradict the guest accounts, so they are left out here until a reputable source or the official reveal confirms them.\n\nThe Elizabeth Taylor thread runs deeper than the dress: a source said Taylor "spent so much time looking at old photos of Elizabeth Taylor when she was making her music video for that song that she became enamored with the movie queen\'s style" — the same fascination that named track two. Her stylist Joseph Cassell Falconer has dressed her for the better part of two decades, since she was a teenager, across red carpets, music videos and the Eras Tour costumes (built with Nicole + Felicia Couture\'s Nicole Chang); his other clients include Reba McEntire, Kerry Washington and Maitreyi Ramakrishnan.',
+          'Taylor, Travis and longtime stylist Joseph Cassell worked directly with Jonathan Anderson and the Dior ateliers on Avenue Montaigne on an entirely custom design. The commission is now confirmed on both sides: publicist Tree Paine\'s wedding-night press release said both ceremony looks were "created by Christian Dior Haute Couture" by Anderson "in close collaboration with the bride and groom," calling it "the designer\'s first couture wedding dress for a world-renowned celebrity"; days later, at his Dior couture show, Anderson spoke on the record — "It was a joy to work with her. We became very good friends. It\'s an emotional thing doing someone\'s wedding." Official photos of the gown remain unreleased and the viral "first look" images were AI fakes (Snopes), so the gallery uses only clearly-labeled reference images.\n\nThe groom\'s half of that Dior commission stayed unspecified until September 14, 2026, when Travis Kelce confirmed his own look in an ESPN interview with Chris Berman ahead of the Chiefs\' season opener: a large white top hat as part of his custom Christian Dior Haute Couture, "Oh yeah! I had the full gamut, man," finished — per the same coverage — with Christian Louboutin shoes. Both ceremony looks were the same Anderson-designed Dior couture.\n\nThe commission caps a whirlwind first year for Anderson at Dior: named creative director of womenswear and haute couture on June 2, 2025 — on top of Dior Men — he became the first designer since Christian Dior himself to lead all three lines, succeeding Maria Grazia Chiuri after his acclaimed run at Loewe. A widely reported but designer-unconfirmed touchstone is Elizabeth Taylor\'s gown for her May 6, 1950 wedding to Conrad "Nicky" Hilton: designed by MGM\'s Helen Rose and gifted by the studio, which turned the wedding into a publicity event for Father of the Bride — the film in which Rose also dressed the 18-year-old Elizabeth as a bride, the lace-and-veil look in the reference image here.\n\nThat Elizabeth Taylor echo completes a circle the album drew first: track two of The Life of a Showgirl is named for her. Anderson did not confirm the reference. Per Tree Paine\'s release and WWD, the finishing pieces were custom Christian Louboutin shoes and Cartier jewelry; the specific styles were not disclosed.\n\nNo official image has been published, so everything about the garment itself is still eyewitness account. A source told People the ceremony look had a "long veil and train" and was "perfectly Taylor," not straying from her signature style. The circulating specifics that go further (train measurements, a second dress, bespoke lace counts, embroidery-hour figures) trace to tabloids and unreliable sites, so they are left out here until a reputable source or the official reveal confirms them.\n\nThe Elizabeth Taylor thread runs deeper than the dress: a source said Taylor "spent so much time looking at old photos of Elizabeth Taylor when she was making her music video for that song that she became enamored with the movie queen\'s style" — the same fascination that named track two. Her stylist Joseph Cassell Falconer has dressed her for the better part of two decades, since she was a teenager, across red carpets, music videos and the Eras Tour costumes (built with Nicole + Felicia Couture\'s Nicole Chang); his other clients include Reba McEntire, Kerry Washington and Maitreyi Ramakrishnan.',
         sources: [
           {
             outlet: 'The Hollywood Reporter',
@@ -7329,18 +6948,6 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-22',
             reliability_score: 3,
-          },
-          {
-            // Guest accounts (off-the-shoulder, ~25-ft train, lace veil, a more
-            // comfortable reception dress) and the Elizabeth Taylor-video quote —
-            // tabloid-sourced and secondhand, hence the low score.
-            outlet: 'Daily Mail (via Yahoo)',
-            url: 'https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-wedding-dress-had-113412656.html',
-            source_title: "Taylor Swift's Wedding Dress Had a 25-Foot Train, Per Guests",
-            publisher: 'Daily Mail (via Yahoo Entertainment)',
-            source_type: 'tabloid',
-            accessed_at: '2026-07-22',
-            reliability_score: 2,
           },
           {
             // Joseph Cassell Falconer's tenure and other clients.
@@ -8234,15 +7841,6 @@ export default {
             accessed_at: '2026-07-28',
             reliability_score: 4,
           },
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2025/12/25/taylor-swift-attends-chiefs-christmas-game/',
-            source_title: 'Taylor Swift Attends Chiefs Christmas Game With Family, Supports Fiancé Travis Kelce',
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-28',
-            reliability_score: 3,
-          },
         ],
         // Image-fix pass (2026-07-10 retry, ticket #339): first pass
         // rejected Marie Claire's futurecdn frame (moire'd screenshot-of-a-
@@ -8719,22 +8317,13 @@ export default {
       ],
       title: 'Back in the suite window for an overtime nail-biter',
       snippet:
-        'After weeks of slipping into Arrowhead unphotographed, she was visible celebrating the Colts game from the suite — playfully shaking her dad by the shoulders as Butker\'s kick won it 23-20 in OT.',
-      sourceUrl: 'https://www.tmz.com/2025/11/23/taylor-swift-watches-travis-kelce-win-nailbiter-kansas-city/',
+        'After weeks of slipping into Arrowhead unphotographed, she was visible celebrating the Colts game from the suite — grabbing her dad by the shoulders in a game Butker\'s kick won 23-20 in OT.',
+      sourceUrl: 'https://www.eonline.com/news/1425412/taylor-swift-supports-travis-kelce-at-chiefs-vs-colts-game',
       thumbnailUrl: null,
       moment: {
         context:
-          'The Nov. 23, 2025 game was her most visible Arrowhead appearance in weeks — E! noted she\'d been keeping a deliberately low profile at games through the fall, attending without being shown on broadcasts. This time the suite window gave her away: fans in the stands filmed her reaction as Harrison Butker\'s overtime kick beat the Colts 23-20, TMZ describing her screaming and jumping, and E! reporting she was seen playfully shaking her father Scott by the shoulders in celebration.\n\nThe game earned the "nail-biter" billing. On CBS, the Chiefs rallied from an 11-point deficit — Patrick Mahomes threw for a season-high 352 yards and Kareem Hunt ran for 104 and a touchdown — and it came down to Butker, who made all five of his field goals for 15 of Kansas City\'s 23 points, forcing overtime with a 25-yarder as regulation expired and winning it with a 27-yard kick. The Colts iced him with a timeout first: "that probably helped me slow the heart rate down," he said afterward. Her celebration was caught only on fan video from the stands, not a network cut — of a piece with a season she spent largely off the broadcast.\n\nThe sighting marked the practical end of the invisible-fan experiment: with the Chiefs\' playoff hopes fading, the remaining home slate was short — the Christmas Broncos game a month later was expected to be Kelce\'s last at home that season — and her appearances got more visible, not less, as the season wound down. The win only nudged Kansas City to 6-5, and the math kept slipping: the Chiefs finished 6-11 and missed the postseason for the first time since 2014 — clinched by a Week 15 loss to the Chargers in which Mahomes tore his ACL — the first missed playoffs of the stretch since Taylor started attending. The low-profile run itself became part of the era\'s story: the most-photographed woman in the NFL\'s orbit spending most of a season successfully unphotographed.\n\nBy the count, that run was every Arrowhead home game of the fall. She attended all six Chiefs home dates from September through this one — the Eagles (Sept. 14), Ravens (Sept. 28), Lions (Oct. 12), Raiders (Oct. 19), Commanders (Oct. 27) and Colts (Nov. 23) — while skipping every road game, her documented home-only pattern. Three of the six she took in entirely off-broadcast: she slipped behind a rolling partition against the Eagles, went unspotted again at the Ravens game, and here against the Colts wasn\'t found until eagle-eyed fans caught her in the crowd on the final play. The exceptions proved the rule — she was televised laughing beside Caitlin Clark at the Lions game, and surfaced on the Commanders broadcast only after a Kelce touchdown in the third quarter.',
+          'The Nov. 23, 2025 game was her most visible Arrowhead appearance in weeks — E! noted she\'d been keeping a deliberately low profile at games through the fall, attending without being shown on broadcasts. This time the suite window gave her away: a video shared to X showed her reacting to a successful play in the 23-20 overtime win over the Colts — jumping up and down, E! reported, and grabbing her father Scott by the shoulders in celebration.\n\nThe game earned the "nail-biter" billing. On CBS, the Chiefs rallied from an 11-point deficit — Patrick Mahomes threw for a season-high 352 yards and Kareem Hunt ran for 104 and a touchdown — and it came down to Butker, who made all five of his field goals for 15 of Kansas City\'s 23 points, forcing overtime with a 25-yarder as regulation expired and winning it with a 27-yard kick. The Colts iced him with a timeout first: "that probably helped me slow the heart rate down," he said afterward. Her celebration was caught only on fan video from the stands, not a network cut — of a piece with a season she spent largely off the broadcast.\n\nThe sighting marked the practical end of the invisible-fan experiment: with the Chiefs\' playoff hopes fading, the remaining home slate was short — the Christmas Broncos game a month later was expected to be Kelce\'s last at home that season — and her appearances got more visible, not less, as the season wound down. The win only nudged Kansas City to 6-5, and the math kept slipping: the Chiefs finished 6-11 and missed the postseason for the first time since 2014 — clinched by a Week 15 loss to the Chargers in which Mahomes tore his ACL — the first missed playoffs of the stretch since Taylor started attending. The low-profile run itself became part of the era\'s story: the most-photographed woman in the NFL\'s orbit spending most of a season successfully unphotographed.\n\nBy the count, that run was every Arrowhead home game of the fall. She attended all six Chiefs home dates from September through this one — the Eagles (Sept. 14), Ravens (Sept. 28), Lions (Oct. 12), Raiders (Oct. 19), Commanders (Oct. 27) and Colts (Nov. 23) — while skipping every road game, her documented home-only pattern. Three of the six she took in entirely off-broadcast: she slipped behind a rolling partition against the Eagles, went unspotted again at the Ravens game, and here against the Colts surfaced only in a video shared to X, reacting to a successful play from her suite window. The exceptions proved the rule — she was televised laughing beside Caitlin Clark at the Lions game, and surfaced on the Commanders broadcast only after a Kelce touchdown in the third quarter.',
         sources: [
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2025/11/23/taylor-swift-watches-travis-kelce-win-nailbiter-kansas-city/',
-            source_title: 'Taylor Swift Watches Travis Kelce, Chiefs Beat Colts in Week 12 Nail-Biter',
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-08',
-            reliability_score: 3,
-          },
           {
             outlet: 'E! Online',
             url: 'https://www.eonline.com/news/1425412/taylor-swift-supports-travis-kelce-at-chiefs-vs-colts-game',
@@ -10008,15 +9597,6 @@ export default {
             reliability_score: 4,
           },
           {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2026/07/08/travis-kelce-details-taylor-swift-proposal/',
-            source_title: 'Travis Kelce Opens Up On Taylor Swift Proposal, Confirms Fan Theory',
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-29',
-            reliability_score: 3,
-          },
-          {
             outlet: 'Sports Illustrated',
             url: 'https://lifestyle.si.com/celebrities/travis-kelce-reflects-on-proposal-to-taylor-swift-new-heights',
             source_title: "Travis Kelce Reflects on Proposal to Taylor Swift in 'New Heights' Season Finale Episode",
@@ -10024,16 +9604,6 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-29',
             reliability_score: 3,
-          },
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2025/08/26/taylor-swift-new-heights-world-record/',
-            source_title: "Taylor Swift's 'New Heights' Episode Breaks Guinness World Record",
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-29',
-            reliability_score: 3,
-            notes: 'the ~1.3 million concurrent-viewer Guinness record for the Aug. 13, 2025 episode, and the Aug. 26 engagement-announcement date',
           },
           // Added 2026-09-06 (CIE #3885): the blackout-drapes/"secret garden"
           // staging comes from Taylor's Oct. 2025 Tonight Show interview with
@@ -10046,6 +9616,12 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-09-06',
             reliability_score: 4,
+          },
+          {
+            outlet: 'Guinness World Records',
+            url: 'https://www.guinnessworldrecords.com/news/2025/8/taylor-swift-earns-podcast-record-with-appearance-on-boyfriend-travis-kelces-new-heights',
+            source_title: 'Taylor Swift earns podcast record with appearance on boyfriend Travis Kelce\'s New Heights',
+            accessed_at: '2026-12-12',
           },
         ],
         // Primary: the July 8, 2026 season-finale episode itself (EP 198,
@@ -10333,12 +9909,12 @@ export default {
       ],
       title: "First sighting since the wedding: pink Markarian, at a friend's big day",
       snippet:
-        'Eight days after their own Madison Square Garden wedding, Taylor and Travis showed up as guests at Kansas City teammate JuJu Smith-Schuster\'s wedding — Taylor in a pink Markarian gown, both of them visibly wearing their new rings.',
-      sourceUrl: 'https://www.tmz.com/2026/07/10/taylor-swift-and-travis-kelce-seen-first-time-since-wedding/',
+        'A week after their own Madison Square Garden wedding, Taylor and Travis showed up as guests at Kansas City teammate JuJu Smith-Schuster\'s wedding — Taylor in a pink Markarian gown, both of them visibly wearing their new rings.',
+      sourceUrl: 'https://www.marieclaire.com/fashion/celebrity-style/taylor-swift-markarian-floral-gown-wedding-dress-travis-kelce/',
       thumbnailUrl: 'https://imagez.tmz.com/image/43/16by9/2026/07/11/435b7e695e334893923e269c987b46f6_xl.jpg',
       moment: {
         context:
-          'Eight days after their July 3 wedding at Madison Square Garden, Taylor and Travis made their first public appearance as a married couple — not at a press event or a project of their own, but as guests at former Kansas City teammate JuJu Smith-Schuster\'s wedding to Laura Kruk, held July 10 at the Ritz-Carlton in Laguna Niguel, California.\n\nTaylor wore Markarian\'s strapless "Laila" gown — a $4,115 pink floral-brocade ball gown from the New York label (founded by designer Alexandra O\'Neill), its corset bodice flaring into a voluminous skirt — with her usual red lipstick, a Cartier Love bracelet, a pair of (already sold-out) Larkspur & Hawk "Posy" drop earrings and tortoiseshell Crap Eyewear sunglasses; Travis wore a double-breasted black suit. The couple were photographed holding hands on the way in — the first clear public look at both of their wedding bands, Taylor\'s set alongside her 10-carat old-mine-cut Kindred Lubeck engagement ring; the bands\' own designer and specifics went undisclosed. Smith-Schuster was Travis\'s teammate — alongside Patrick Mahomes — through the Chiefs\' Super Bowl LVII run and stayed close with the couple afterward; he and Kruk were among the roughly 1,000 guests at Taylor and Travis\'s own Madison Square Garden wedding a week earlier, making this something of a return trip.\n\nThe newlyweds came as guests and nothing more — no toast, reading or performance — photographed cheering from the crowd and in group shots with the couple; fellow Chiefs alumni Patrick and Brittany Mahomes were there as well. Smith-Schuster, who caught six passes in the Chiefs\' Super Bowl LVII comeback and shared three non-consecutive Kansas City seasons with Kelce (2022, 2024 and 2025), had by then moved on — he signed with the New York Giants in June 2026. Taylor and Travis had spent the days right after their own wedding privately in Montana, which makes this California trip their first photographed outing as a married couple.',
+          'A week after their July 3 wedding at Madison Square Garden, Taylor and Travis made their first public appearance as a married couple — not at a press event or a project of their own, but as guests at former Kansas City teammate JuJu Smith-Schuster\'s wedding to Laura Kruk, held July 10 at the Ritz-Carlton in Laguna Niguel, California.\n\nTaylor wore Markarian\'s strapless "Laila" gown — a $4,115 pink floral-brocade ball gown from the New York label (founded by designer Alexandra O\'Neill), its corset bodice flaring into a voluminous skirt — with her usual red lipstick, a Cartier Love bracelet, a pair of (already sold-out) Larkspur & Hawk "Posy" drop earrings and tortoiseshell Crap Eyewear sunglasses; Travis wore a dark suit. The couple were photographed holding hands on the way in — the first clear public look at both of their wedding bands, Taylor\'s set alongside her 10-carat old-mine-cut Kindred Lubeck engagement ring; the bands\' own designer and specifics went undisclosed. Smith-Schuster was Travis\'s teammate — alongside Patrick Mahomes — through the Chiefs\' Super Bowl LVII run and stayed close with the couple afterward; he and Kruk were among the roughly 1,000 guests at Taylor and Travis\'s own Madison Square Garden wedding a week earlier, making this something of a return trip.\n\nThe newlyweds came as guests; fellow Chiefs alumni Patrick and Brittany Mahomes were there as well. Smith-Schuster, who caught six passes in the Chiefs\' Super Bowl LVII comeback and shared three non-consecutive Kansas City seasons with Kelce (2022, 2024 and 2025), had by then moved on — he signed with the New York Giants in June 2026. In the days after their own wedding Taylor had been spotted in Montana with Jason and Kylie Kelce, according to a People report relayed by NBC Montana.',
         sources: [
           {
             outlet: 'Billboard',
@@ -10348,15 +9924,6 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-12',
             reliability_score: 4,
-          },
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2026/07/10/taylor-swift-and-travis-kelce-seen-first-time-since-wedding/',
-            source_title: 'Newlyweds Taylor Swift & Travis Kelce: See First Photos of Couple Since Wedding',
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-12',
-            reliability_score: 3,
           },
           // Added 2026-07-23 (ledger #1148): the gown provenance (Markarian's
           // $4,115 "Laila" brocade ball gown) and the full accessory list
@@ -10370,18 +9937,25 @@ export default {
             accessed_at: '2026-07-23',
             reliability_score: 4,
           },
-          // Added 2026-07-29 (ledger #1148 Q6/Q7/Q8): the guest list (Patrick &
-          // Brittany Mahomes), the couple's guests-only role, and JuJu's move
-          // to the New York Giants after three non-consecutive Chiefs seasons
-          // with Kelce (2022/2024/2025, incl. the Super Bowl LVII comeback).
           {
-            outlet: 'Yahoo Entertainment',
-            url: 'https://www.yahoo.com/entertainment/celebrity/articles/inside-nfl-star-juju-smith-234309045.html',
-            source_title: "Inside NFL Star JuJu Smith-Schuster's Wedding, Attended By Newlyweds Taylor Swift and Travis Kelce",
-            publisher: 'Yahoo',
+            outlet: 'People (via AOL)',
+            url: 'https://www.aol.com/articles/inside-juju-smith-schuster-laura-181952735.html',
+            source_title:
+              "Inside JuJu Smith-Schuster and Laura Kruk's Wedding, Attended by Taylor Swift, Travis Kelce, Patrick Mahomes and More",
+            publisher: 'People',
             source_type: 'reputable_press',
-            accessed_at: '2026-07-29',
-            reliability_score: 3,
+            accessed_at: '2026-12-12',
+            reliability_score: 4,
+          },
+          {
+            // The Montana days between the two weddings (relaying a People report).
+            outlet: 'NBC Montana',
+            url: 'https://nbcmontana.com/news/entertainment/taylor-swift-spotted-in-montana-with-kelce-family-a-week-after-wedding-report',
+            source_title: 'Taylor Swift spotted in Montana with Kelce family a week after wedding: report',
+            publisher: 'NBC Montana (KECI)',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-12',
+            reliability_score: 4,
           },
           {
             outlet: 'New York Giants (official)',
@@ -10409,7 +9983,7 @@ export default {
             focalPoint: '50% 22%',
             credit: 'TMZ.com',
             caption:
-              "Taylor in the pink Markarian gown and Travis in a black suit, arriving at JuJu Smith-Schuster's wedding.",
+              "Taylor in the pink Markarian gown and Travis in a dark suit, arriving at JuJu Smith-Schuster's wedding.",
             kind: 'primary',
           },
           {
@@ -11590,26 +11164,6 @@ export default {
             sourceTier: 'established',
             lastCheckedOn: '2026-12-10',
             note: 'Her own on-record quote (Always-OK); the adjudicable part is the read that her next work leans country. Resolves against the genre of her next release; fades if the read goes nowhere. No location. Rechecked 2026-10-26: the Encore was a deluxe of the pop album. Rechecked 2026-11-18: she performs at the Nov. 18 CMA Awards (Variety), but no country album is announced. Still live 2026-12-10.',
-          },
-          {
-            // Added 2026-08-31 (Rumor Desk, news digest + web search): the
-            // "is a new record actually in the works" question, complementary to
-            // the country-direction read above — that one is about the GENRE of
-            // the next project, this is about whether there IS one. Distinct
-            // reporting (a Page Six insider, late August), not the Grammy Museum
-            // event itself; filed here as the era's what-comes-next hub. Public-
-            // facing music speculation, no location, no redline. Sourcing
-            // confirmed via web search (Just Jared carrying Page Six, plus
-            // SheKnows/IBTimes); direct fetches were egress-blocked this session.
-            claim:
-              'A Page Six insider said Taylor has been "pouring herself into writing new music" and is "incredibly inspired creatively" in the weeks since her July wedding — with songwriting described as "her main focus" — read across outlets as the first stirring of a next album, unannounced.',
-            reportedBy: 'Page Six (via Just Jared)',
-            reportedOn: '2026-08-27',
-            status: 'unconfirmed',
-            url: 'https://www.justjared.com/2026/08/27/taylor-swift-is-reportedly-working-on-new-music/',
-            note: 'Unnamed-insider report, not an announcement; outlets all trace to the same Page Six sourcing. Resolves if she announces new original music; fades if the reports go nowhere. No location. Rechecked 2026-10-26: the Encore does not settle it, since those songs were written in 2025, before the wedding (Business Insider). Rechecked 2026-11-18: no new album announced. Still live 2026-12-10.',
-            sourceTier: 'tabloid',
-            lastCheckedOn: '2026-12-10',
           },
         ],
       },
@@ -14123,7 +13677,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Forty-one days after marrying Travis Kelce at Madison Square Garden, Taylor made her first solo public appearance as a newlywed — a night out in London on Aug. 12, 2026. The clothes did the talking: a lilac floral minidress, the “Mini Isabelle” by the New York label Delphine (designer Tanya Taylor), worn with metallic-gold Aquazzura “Love Struck” sandals, a crystal-ombré Christian Louboutin clutch and a Cartier Santos watch.\n\nThe bigger story for fans was the hair. Taylor debuted a noticeably shorter cut — the long lengths of the Eras and Showgirl years trimmed to roughly shoulder-length and worn sleek and straight, with her signature blunt bangs kept — a change E! News was first to flag. Coming weeks after a wedding the couple has otherwise kept almost entirely to themselves, the outing read less like a red-carpet statement than a newlywed easing back into public view on her own terms, and within a day the head-to-toe change had been logged everywhere from Marie Claire to People and Page Six.',
+          'Forty-one days after marrying Travis Kelce at Madison Square Garden, Taylor made her first solo public appearance as a newlywed — a night out in London on Aug. 12, 2026. The clothes did the talking: a lilac floral minidress, the “Mini Isabelle” by the New York label Delphine (designer Tanya Taylor), worn with metallic-gold Aquazzura “Love Struck” sandals, a crystal-ombré Christian Louboutin clutch and a Cartier Santos watch.\n\nThe bigger story for fans was the hair. Taylor debuted a noticeably shorter cut — the long lengths of the Eras and Showgirl years trimmed to roughly shoulder-length and worn sleek and straight, with her signature blunt bangs kept — a change E! News was first to flag. Coming weeks after a wedding the couple has otherwise kept almost entirely to themselves, the outing read less like a red-carpet statement than a newlywed easing back into public view on her own terms, and within a day the head-to-toe change had been logged everywhere from Marie Claire to People.',
         sources: [
           {
             outlet: 'Marie Claire',
@@ -14698,38 +14252,20 @@ export default {
       category: 'fashion',
       title: 'A navy Costarellos gown at her engineers\' wedding — solo, with the new band on show',
       snippet:
-        'Taylor turned wedding guest for two of her longtime engineers, Laura Sisk and Oli Jacobs — solo, in a plunging navy Costarellos tulle gown threaded with gold appliqué, the new gold band from her own July wedding stacked over her engagement ring.',
+        'Taylor turned wedding guest for two of her longtime engineers, Laura Sisk and Oli Jacobs — solo, in a plunging navy Costarellos tulle gown threaded with gold appliqué, the new gold band from her own July wedding worn with her engagement ring.',
       sourceUrl:
-        'https://pagesix.com/2026/08/16/style/taylor-swift-rocks-elegant-navy-tulle-gown-at-pals-uk-wedding/',
+        'https://www.fashiontimes.co.uk/taylor-swift-navy-tulle-gown-wedding-1762762',
       thumbnailUrl: null,
       moment: {
         context:
-          'On Saturday, Aug. 15, 2026, Taylor was a guest at one of the more low-key but meaningful weddings of her year: two of her longtime studio collaborators, recording engineers Laura Sisk and Oli Jacobs, marrying at Peter Gabriel\'s Real World Studios in England. Sisk has engineered a huge stretch of Taylor\'s catalog — 1989, reputation, Lover, folklore, evermore, Midnights and The Tortured Poets Department — and Jacobs worked on Tortured Poets as well, so the guest list ran heavy on her inner musical circle, with Jack Antonoff, Sabrina Carpenter and Phoebe Bridgers all there.\n\nShe came solo — Travis Kelce stayed stateside for the Chiefs\' preseason — and the look did the talking. Taylor wore a deep-navy Costarellos "Arcangela" gown in sheer tulle, cut to a plunging V-neck and scattered with champagne-gold, foliage-inspired appliqué that clustered at the bodice and fanned out down the skirt, a piece reported at around $3,500. Pearls and a gold bracelet finished it, and the detail fans zeroed in on was the jewelry from home: her engagement ring stacked with the new gold wedding band from her July marriage to Kelce.',
+          'On Saturday, Aug. 15, 2026, Taylor was a guest at one of the more low-key but meaningful weddings of her year: two of her longtime studio collaborators, recording engineers Laura Sisk and Oli Jacobs, marrying at Peter Gabriel\'s Real World Studios in England. Sisk has engineered a huge stretch of Taylor\'s catalog — 1989, reputation, Lover, folklore, evermore, Midnights and The Tortured Poets Department — and Jacobs worked on Tortured Poets as well, so the guest list ran heavy on her inner musical circle, with Jack Antonoff, Sabrina Carpenter and Phoebe Bridgers all there.\n\nShe came solo — Travis Kelce stayed stateside for the Chiefs\' preseason — and the look did the talking. Taylor wore a deep-navy Costarellos gown in sheer tulle, cut to a plunging V-neck and scattered with champagne-gold, foliage-inspired appliqué that clustered at the bodice and fanned out down the skirt, a piece reported at around $3,500. Pearls and a gold bracelet finished it, and the detail fans zeroed in on was the jewelry from home: her engagement ring worn with the new gold wedding band from her July marriage to Kelce.',
         sources: [
-          {
-            outlet: 'Page Six',
-            url: 'https://pagesix.com/2026/08/16/style/taylor-swift-rocks-elegant-navy-tulle-gown-at-pals-uk-wedding/',
-            source_title: 'Taylor Swift rocks elegant navy tulle gown at pals\' UK wedding',
-            publisher: 'Page Six',
-            source_type: 'reputable_press',
-            accessed_at: '2026-08-17',
-            reliability_score: 4,
-          },
           {
             outlet: 'Fashion Times',
             url: 'https://www.fashiontimes.co.uk/taylor-swift-navy-tulle-gown-wedding-1762762',
             source_title:
               'Taylor Swift Takes Wedding Guest Dressing to Another Level in Ethereal Navy Tulle Gown at Laura Sisk and Oli Jacobs\' Wedding',
             publisher: 'Fashion Times',
-            source_type: 'reputable_press',
-            accessed_at: '2026-08-17',
-            reliability_score: 3,
-          },
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2026/08/16/taylor-swift-seen-at-wedding-in-england/',
-            source_title: 'Taylor Swift Seen at Wedding in England',
-            publisher: 'TMZ',
             source_type: 'reputable_press',
             accessed_at: '2026-08-17',
             reliability_score: 3,
@@ -14745,7 +14281,7 @@ export default {
             focalPoint: '58% 22%',
             credit: 'SplashNews.com, via TMZ',
             caption:
-              'Taylor at Laura Sisk and Oli Jacobs\' Aug. 15, 2026 wedding in England, in the navy Costarellos "Arcangela" gown.',
+              'Taylor at Laura Sisk and Oli Jacobs\' Aug. 15, 2026 wedding in England, in the navy Costarellos gown.',
             kind: 'primary',
           },
           {
@@ -15277,13 +14813,10 @@ export default {
             reliability_score: 3,
           },
           {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2026/07/03/dolly-parton-thanks-taylor-swift-travis-kelce-for-charity-donation/',
-            source_title: 'Taylor Swift, Travis Kelce Get Special Thanks from Dolly Parton for Charitable Donation',
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-08-26',
-            reliability_score: 3,
+            outlet: 'WVLT (Knoxville)',
+            url: 'https://www.wvlt.tv/2026/07/03/dolly-parton-is-blown-away-taylor-swift-travis-kelce-donate-millions-imagination-library/',
+            source_title: 'Dolly Parton is \'blown away\' | Taylor Swift, Travis Kelce donate millions to Imagination Library',
+            accessed_at: '2026-12-12',
           },
         ],
         // Photo pass #762 (2026-08-27): TMZ's own hero image for this exact
@@ -15381,7 +14914,7 @@ export default {
       thumbnailUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Travis_Kelce_KC_Chiefs_2023_season_%28cropped%29.jpg/960px-Travis_Kelce_KC_Chiefs_2023_season_%28cropped%29.jpg",
       moment: {
         context:
-          'It was a matter of public record, which is how it surfaced at all: Travis Kelce closed on a $5.35 million lakefront property in Bratenahl, Ohio — a village on Lake Erie just east of downtown Cleveland, a few miles from where the Chiefs tight end grew up — back in March 2026, roughly four months before he and Taylor married at Madison Square Garden on July 3. Local Cleveland outlets and national entertainment press picked it up in early September, reporting it as a home for the couple; the deed names Travis as the purchaser.\n\nWhat the coverage amounts to is the fact of the purchase, its price, the village, and its timing against the wedding — a professional-athlete real-estate deal that happens to sit inside the biggest personal year of his life, closed quietly that spring and only reported now. This entry deliberately stops there. A home the couple actually lives in is capped by Long Live\'s privacy rules at city/village level no matter how many outlets print the street, the house\'s nickname, or its room count — so the address, the name, and the physical description that all circulated are left out here on purpose, and no photograph of the property is attached.',
+          'It was a matter of public record, which is how it surfaced at all: Travis Kelce closed on a $5.35 million lakefront property in Bratenahl, Ohio — a village on Lake Erie just east of downtown Cleveland, a few miles from where the Chiefs tight end grew up — back in March 2026, roughly four months before he and Taylor married at Madison Square Garden on July 3. Local Cleveland outlets and national entertainment press picked it up in early September, reporting it as a home for the couple.\n\nWhat the coverage amounts to is the fact of the purchase, its price, the village, and its timing against the wedding — a professional-athlete real-estate deal that happens to sit inside the biggest personal year of his life, closed quietly that spring and only reported now. This entry deliberately stops there. A home the couple actually lives in is capped by Long Live\'s privacy rules at city/village level no matter how many outlets print the street, the house\'s nickname, or its room count — so the address, the name, and the physical description that all circulated are left out here on purpose, and no photograph of the property is attached.',
         sources: [
           {
             outlet: 'News 5 Cleveland',
@@ -15410,16 +14943,6 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-09-02',
             reliability_score: 3,
-          },
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2026/09/01/travis-kelce-bought-lakefront-ohio-mansion-before-taylor-swift-wedding/',
-            source_title:
-              'Travis Kelce Bought $5.3 Million Lakefront Ohio Mansion Months Before Taylor Swift Wedding',
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-09-02',
-            reliability_score: 2,
           },
         ],
         photos: [
@@ -15739,16 +15262,6 @@ export default {
             accessed_at: '2026-11-26',
             reliability_score: 4,
             notes: 'By Ariana Brockington, TODAY, Mar. 27, 2026; read this run. For: arrived separately, Kelce beside her in the first row, the kiss after Pop Album of the Year, first award show attended together.',
-          },
-          {
-            outlet: 'Page Six (via AOL)',
-            url: 'https://www.aol.com/lifestyle/taylor-swift-travis-kelce-awards-011820556.html',
-            source_title: 'Taylor Swift and Travis Kelce make their awards show debut at iHeartRadio Music Awards 2026',
-            publisher: 'Page Six',
-            source_type: 'reputable_press',
-            accessed_at: '2026-11-26',
-            reliability_score: 3,
-            notes: 'By Jolie Zenna, Mar. 27, 2026; read this run. Independent second source for: no joint red carpet, by her side in the audience, the kiss before she took the stage, awards-show debut as a couple.',
           },
         ],
         // Re-downloaded and viewed 2026-11-26: HTTP 200, image/jpeg, 1000x667.
@@ -18110,17 +17623,6 @@ export default {
               'By Hannah Dailey, Oct. 28, 2026; loaded directly. Source for Travis\'s reply on the Oct. 28 New Heights episode. Intake #6420.',
           },
           {
-            outlet: 'Page Six',
-            url: 'https://pagesix.com/2026/10/28/entertainment/travis-kelce-reacts-to-prince-williams-cheeky-confession-about-viral-taylor-swift-selfie/',
-            source_title: "Travis Kelce reacts to Prince William's cheeky confession about viral Taylor Swift selfie",
-            publisher: 'Page Six',
-            source_type: 'reputable_press',
-            accessed_at: '2026-10-29',
-            reliability_score: 3,
-            notes:
-              'By Vanessa Serna, Oct. 28, 2026; loaded directly. Independently carries the same quotes. CUT: the "doesn\'t go south" joke, which Page Six gives to Jason and Billboard to Travis. Intake #6420.',
-          },
-          {
             outlet: 'New Heights',
             url: 'https://www.youtube.com/watch?v=aVF6UiGPQQs',
             source_title: 'Prince William Tried to Kick Travis Out of His Photo With Taylor Swift',
@@ -18835,11 +18337,11 @@ export default {
       snippet:
         'For the Chiefs\' Nov. 8 home game against the Jets, Taylor watched from the suite with Karlie Kloss, her mom Andrea and Donna Kelce, four months after Kloss turned up at the wedding.',
       sourceUrl:
-        'https://pagesix.com/2026/11/08/entertainment/frenemies-taylor-swift-and-karlie-kloss-reunite-at-chiefs-game-after-surprise-travis-kelce-wedding-invite/',
+        'https://newschannel9.com/news/entertainment/taylor-swift-and-karlie-kloss-reunite-at-chiefs-game-years-after-rumored-rift',
       thumbnailUrl: null,
       moment: {
         context:
-          'Taylor was back at Arrowhead Stadium on Sunday, Nov. 8, 2026, for the Chiefs\' home game against the New York Jets, and the guest who got everyone talking was Karlie Kloss. The two watched the first half together from the suite, with Taylor\'s mom Andrea and Donna Kelce there too. Taylor wore a red-and-pink striped Tommy Hilfiger sweater polo. Just Jared noted the game was also a milestone for Travis: his 200th NFL appearance.\n\nThe reason it landed the way it did is the history. Taylor and Karlie were inseparable from 2013 on, from a joint Vogue cover in 2015 to the years of the famous "squad". In later years they were rarely seen together, and fans read that as a falling-out. Neither has ever said what happened, and Karlie told The New York Times in 2018, "Don\'t believe everything you read." The thaw went public this summer, when Karlie and her husband Joshua Kushner were among the guests at Taylor and Travis\'s July wedding at Madison Square Garden, and Sunday put the two of them in the same suite.\n\nWTVC (NewsChannel 9) notes the pair had last been photographed together in 2018, at the Reputation Stadium Tour stop in Nashville. Kloss has said little about the reunion. Weeks after her own wedding she told NBC\'s Today, "Listen, I try to protect the privacy of my friends\' personal lives," and called Taylor and Travis "an amazing couple." Neither Taylor nor her representatives commented on the Chiefs game.',
+          'Taylor was back at Arrowhead Stadium on Sunday, Nov. 8, 2026, for the Chiefs\' home game against the New York Jets, and the guest who got everyone talking was Karlie Kloss. The two watched together from the suite, with Taylor\'s mom Andrea and Donna Kelce there too. Taylor wore a red-and-pink striped Tommy Hilfiger sweater polo. Just Jared noted the game was also a milestone for Travis: his 200th NFL appearance.\n\nThe reason it landed the way it did is the history. Taylor and Karlie were inseparable from 2013 on, from a joint Vogue cover in 2015 to the years of the famous "squad". In later years they were rarely seen together, and fans read that as a falling-out. Neither has ever said what happened, and Karlie told The New York Times in 2018, "Don\'t believe everything you read." The thaw went public this summer, when Karlie and her husband Joshua Kushner were among the guests at Taylor and Travis\'s July wedding at Madison Square Garden, and Sunday put the two of them in the same suite.\n\nWTVC (NewsChannel 9) notes the pair had last been photographed together in 2018, at the Reputation Stadium Tour stop in Nashville. Kloss has said little about the reunion. Weeks after her own wedding she told NBC\'s Today, "Listen, I try to protect the privacy of my friends\' personal lives," and called Taylor and Travis "an amazing couple." Neither Taylor nor her representatives commented on the Chiefs game.',
         photos: [
           {
             url: 'https://www.justjared.com/wp-content/uploads/2026/11/karlie-kloss-taylor-swift-chiefs-788x525.jpg',
@@ -18857,18 +18359,6 @@ export default {
           },
         ],
         sources: [
-          {
-            outlet: 'Page Six',
-            url: 'https://pagesix.com/2026/11/08/entertainment/frenemies-taylor-swift-and-karlie-kloss-reunite-at-chiefs-game-after-surprise-travis-kelce-wedding-invite/',
-            source_title:
-              'Frenemies Taylor Swift and Karlie Kloss reunite at Chiefs game after surprise Travis Kelce wedding invite',
-            publisher: 'Page Six',
-            source_type: 'reputable_press',
-            accessed_at: '2026-11-08',
-            reliability_score: 3,
-            notes:
-              'By Chris Rogers, Nov. 8, 2026; read in full. Primary for Arrowhead vs. the Jets, the suite in the first half, Andrea Swift and Donna Kelce, the Tommy Hilfiger sweater polo, Kloss and Kushner at the July wedding, the 2013 start of the friendship, the 2015 Vogue cover and the 2018 rumors. Intake #6713.',
-          },
           {
             outlet: 'Just Jared',
             url: 'https://www.justjared.com/2026/11/08/taylor-swift-karlie-kloss-travis-kelce-chiefs-game-reunion-november-2026/',
@@ -18892,25 +18382,31 @@ export default {
             notes:
               'By Elizabeth Stanton, Nov. 9, 2026; read in full. Third independent confirmation of Kloss in the suite with Andrea Swift and Donna Kelce. Primary for the 2018 Nashville Reputation Stadium Tour as the last time the two were photographed together and for Kloss\'s Today quote. Reports no score and no statement from Taylor or her reps.',
           },
+          {
+            outlet: 'Marie Claire Australia',
+            url: 'https://www.marieclaire.com.au/news/celebrity/taylor-swift-karlie-kloss-chiefs-game/',
+            source_title: 'Taylor Swift Brought On-Off Friend Karlie Kloss To A Chiefs Game',
+            accessed_at: '2026-12-12',
+          },
+          {
+            // The red-and-pink striped Tommy Hilfiger sweater polo.
+            outlet: 'EntertainmentNow',
+            url: 'https://entertainmentnow.com/taylor-swift/taylor-swift-karlie-kloss-spark-frenzy-reunion-photos/',
+            source_title: 'Taylor Swift & Karlie Kloss Spark Frenzy With Surprise Reunion at Chiefs Game: Photos',
+            accessed_at: '2026-12-12',
+          },
+          {
+            // The joint cover of American Vogue's March 2015 issue.
+            outlet: 'RTÉ',
+            url: 'https://www.rte.ie/entertainment/2015/0214/680169-look-taylor-swift-karlie-kloss-share-vogue-cover/',
+            source_title: 'Look! Taylor Swift, Karlie Kloss share Vogue cover',
+            accessed_at: '2026-12-12',
+          },
         ],
         // Rumor Desk 2026-11-14 (Vault Run lane 4), intake #6871. The suite
         // sighting above is documented fact; only the reconciliation is
         // unsettled, so it lives here and not in the narrative. No location
         // in the claim.
-        rumors: [
-          {
-            claim:
-              'Taylor and Karlie Kloss patched up their years-long rift "a few years ago" and have since "gotten a lot closer," according to an unnamed source in Page Six on Nov. 9, 2026.',
-            reportedBy: 'Page Six (via OK! / Yahoo Style Canada)',
-            reportedOn: '2026-11-09',
-            status: 'unconfirmed',
-            url: 'https://ca.style.yahoo.com/taylor-swift-karlie-kloss-gotten-213357508.html',
-            note: 'A single anonymous source; neither Taylor nor Kloss has addressed it, and neither has ever said publicly what caused the falling-out. Adjudicable: either one confirming or denying a reconciliation settles it. Read in full via the OK! syndication (Taylor Camp, Nov. 12, 2026), which links the Page Six original. Re-checked 2026-11-28: no new reporting, and no statement from either side.',
-            sourceTier: 'tabloid',
-            locationSpecificity: 'region',
-            lastCheckedOn: '2026-11-28',
-          },
-        ],
       },
     },
     {
@@ -19785,17 +19281,6 @@ export default {
               'By Julia Elbaba, Dec. 8, 2026; loaded directly. Primary for the 2023 "Carolina" nomination and for this being her fifth nomination in the Best Original Song category.',
           },
           {
-            outlet: 'Us Weekly',
-            url: 'https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-reacts-2027-golden-234421784.html',
-            source_title: "Taylor Swift Reacts to 2027 Golden Globe Nomination for 'Toy Story 5' Song 'I Knew It, I Knew You'",
-            publisher: 'Us Weekly (via Yahoo Entertainment)',
-            source_type: 'reputable_press',
-            accessed_at: '2026-12-09',
-            reliability_score: 3,
-            notes:
-              'By Samantha Benitz, Dec. 7, 2026; read in full 2026-12-09. Primary for her Instagram Stories reaction, quoted verbatim.',
-          },
-          {
             outlet: 'TODAY (YouTube)',
             url: 'https://www.youtube.com/watch?v=d0KV8K2dg10',
             source_title: '‘The Odyssey,’ Taylor Swift, ‘Beef,’ Score Golden Globe Nods',
@@ -19822,19 +19307,6 @@ export default {
         // Rumor Desk 2026-12-10 (Vault Run), from the news digest. Page Six ran
         // it on the day of the nomination, so it lives here. Career-plan
         // speculation about public work; no location, no redline.
-        rumors: [
-          {
-            claim:
-              'A Page Six source said Taylor has her sights on Broadway and would love to win a Tony, which would leave her an Oscar short of an EGOT. The source said "Broadway is something that genuinely excites her" and that working on Cats "only deepened that interest."',
-            reportedBy: 'Page Six (Sarah Jones)',
-            reportedOn: '2026-12-07',
-            status: 'unconfirmed',
-            url: 'https://pagesix.com/2026/12/07/entertainment/taylor-swift-plotting-next-career-move-after-golden-globe-nomination/',
-            note: 'Anonymous insider in a Page Six exclusive, so tabloid tier; her rep did not comment. Heavy, BroadwayWorld and Cosmopolitan only relayed it (re-checked 2026-12-10). Carried for the adjudicable part, that she is pursuing stage work. Resolves if a stage project with Taylor attached is announced or she rules it out; fades if nothing follows. No location.',
-            sourceTier: 'tabloid',
-            lastCheckedOn: '2026-12-10',
-          },
-        ],
       },
     },
     {

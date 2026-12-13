@@ -1444,15 +1444,15 @@ export default {
       slug: 'a-paparazzi-caught-coffee-stroll-through-a-london-park-with-joe-alwyn',
       title: 'A paparazzi-caught coffee stroll through a London park with Joe Alwyn',
       snippet:
-        'Caught mid-heatwave in baseball caps, sunglasses and iced coffees, holding hands and talking — a rare candid, unposed sighting of the notoriously private couple out together.',
-      sourceUrl: 'https://hollywoodlife.com/2022/07/14/taylor-swift-joe-alwyn-holding-hands-london-denim-shorts-photos/',
+        'Caught on a hot London day in baseball caps and sunglasses, iced coffees in hand — a rare candid, unposed sighting of the notoriously private couple out together.',
+      sourceUrl: 'https://www.eonline.com/news/1338054/taylor-swift-and-joe-alwyn-enjoy-cute-coffee-date-while-out-in-london',
       thumbnailUrl: 'https://hollywoodlife.com/wp-content/uploads/2022/07/taylor-swift-joe-alwyn-london-coffee-date-embed2.jpg',
       moment: {
         context:
-          'On July 14, 2022, during a London heatwave with temperatures near 90 degrees, paparazzi photographed Taylor and Alwyn holding hands and talking over iced coffees in a park.\n\nShe wore dark denim shorts, sunglasses and a white baseball cap; he wore blue shorts, a white t-shirt, sneakers and a blue cap. E! Online reported the photos were credited to Backgrid.',
+          'On July 14, 2022, a hot day in London, paparazzi photographed Taylor and Alwyn strolling through a park with iced coffees.\n\nBoth wore shorts, baseball caps and sneakers. E! Online reported the photos were credited to Backgrid.',
         sources: [
           { outlet: 'E! Online', url: 'https://www.eonline.com/news/1338054/taylor-swift-and-joe-alwyn-enjoy-cute-coffee-date-while-out-in-london' },
-          { outlet: 'HollywoodLife', url: 'https://hollywoodlife.com/2022/07/14/taylor-swift-joe-alwyn-holding-hands-london-denim-shorts-photos/' },
+          { outlet: 'Entertainment Tonight', url: 'https://www.etonline.com/taylor-swift-and-joe-alwyn-enjoy-a-hot-summer-stroll-in-london-187419' },
         ],
         photos: [
           {
