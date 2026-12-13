@@ -285,6 +285,33 @@ Both hits are false alarms. The second costs a whole story.
 
 ---
 
+## 2026-12-12 — Gossip outlets are never a news source: one refused list, applied when loading and when serving
+
+**Why.** The owner's rule is no gossip-site sourcing. The code only kept those outlets out of the `established` list, so they still counted as unverified sources: they could be one of the two hosts that clear the floor, their text reached the writer, and merges added them to the card. On 2026-12-12 three live items credited Page Six or Us Weekly.
+
+**Decision (Claude, reversible; applies the owner's rule).** `packages/shared/src/refused-outlets.ts` is the one list, by host and by full name: Page Six, TMZ, Daily Mail, Us Weekly, Radar Online, In Touch Weekly, OK! Magazine, Hollywood Life. These are the gossip names already in the 2026-12-02 refusals or in `significance-rules.ts`.
+
+- **Loading a story** (before the floor, extraction and merging): their articles, links and lead picture are dropped. A story only they carry is finished as `held: refused_outlets_only`, before any model call. It re-opens when its other sources clear the floor.
+- **Repeated claims.** A fact is dropped when its claim or its attribution names a listed outlet, whatever the wording. The one exception is an outlet that is a party to a dispute, read from the words right next to its name: "sues the Daily Mail", "a cease and desist letter to TMZ", "the Daily Mail apologized". A dispute word elsewhere in the sentence does not count, so "TMZ obtained the court documents" is a credit. The story is held only when its headline credits one, or rests on a dropped fact, meaning no remaining fact shares as many words with it.
+- **Coming back.** A story held this way is queued again for each new article by another outlet whose link is resolved, also when its sources had already cleared the floor.
+- **News about them stays.** "Taylor sues the Daily Mail" is a dispute with the outlet, not a credit.
+- **Grouping sources.** When a refused outlet and another carry the same article, the other one keeps the credit.
+- **Serving** (`packages/core`): their credits and facts leave every live card with no data change. A card with no other source is not served.
+
+**Where the line is.** Not refused, still unverified as before: Yahoo, AOL, E! News, InStyle, Cosmopolitan. The 2026-12-02 entry refused them the `established` tier, not a place on a card. Yahoo and AOL mostly carry other newsrooms' stories. New York Post, The Sun and The Mirror are not on the list either: no decision names them. Deuxmoi is left out because a 2026-07-09 ruling allows it when labelled. Curated vault content is untouched.
+
+**Names.** Google News often gives only a publisher name. It must equal a full name on the list, ignoring case and punctuation, alone or followed by the site that carries it ("Us Weekly on MSN"). Google AMP links count as the publisher's. "In Touch" and "OK!" alone do not match, because other publishers and headlines use those words. The outlet at the end of a headline ("... - Daily Mail") is read only on a Google News link; any other link names its own publisher.
+
+**Measured (51 live items, 2026-12-12).** Three cards lose credits (VMAs Video of the Year, the Saturday Night Live cameo, Travis Kelce on the wedding). None loses its last source, and all 51 pass the publish gate as before. The Saturday Night Live text also names Page Six; `scripts/news/batches/2026-12-12-refused-outlet-credit.json` removes that sentence when it is applied.
+
+**Why credits are the default.** A list of crediting verbs ("told", "according to") was tried first and missed most ordinary wordings ("confirmed to Page Six", "TMZ obtained"). Exempting any sentence with a dispute word was also tried: it missed 9 of 22 credits written after the rule was fixed, and dropped 12 of 22 dispute sentences. The rule above missed 0 and dropped 7 on its first run; 5 of those 7 wordings were then added.
+
+**Known limits.** A Page Six story republished on Yahoo under Yahoo's name cannot be recognised, unless a fact credits Page Six. A few dispute wordings are still read as a credit ("Swift wrote that TMZ had invaded her privacy"), and so are an outlet's statement about itself ("The Daily Mail said it will appeal") and a denial of its report ("Swift denied a Daily Mail report"). That fact is dropped, and the story is held when its headline is worded that way. In the other direction, a sentence that reports a dispute and also passes on the outlet's claim gets through ("Swift hits back at TMZ report she is engaged", "TMZ removed its post but says..."). So do names the list does not hold ("Page 6", "Radar") and, inside a claim, names without capitals ("page six").
+
+**Reversal.** Revert the PR; stored rows were not changed.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.

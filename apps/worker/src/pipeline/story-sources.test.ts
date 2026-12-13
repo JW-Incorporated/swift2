@@ -23,6 +23,18 @@ function source(overrides: Partial<StorySourceCandidate> = {}): StorySourceCandi
 }
 
 describe('story source invariant', () => {
+  it('keeps the other outlet when a refused one carries the same article', () => {
+    const title = 'Taylor Swift announces a new project';
+    const url = (host: string) => ({ title, publisherUrl: `https://${host}`, articleUrl: `https://${host}/a`, url: `https://${host}/a` });
+    const pair = [
+      source({ ...url('pagesix.com'), externalId: 'six', outletName: 'Page Six' }),
+      source({ ...url('www.komonews.com'), rawItemId: 'raw-2', externalId: 'komo', outletName: 'KOMO' }),
+    ];
+    for (const order of [pair, [...pair].reverse()]) {
+      expect(planStorySources(order).rows.map((row) => row.outlet_name)).toEqual(['KOMO']);
+    }
+  });
+
   it('case 1: collapses syndicated wire copies to one article and keeps its best tier and URL', () => {
     const matchingTitle = [
       source({

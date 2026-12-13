@@ -38,6 +38,7 @@ describe('runExtractStage: a stronger story matched to a held item', () => {
 
   it.each([
     ['facts', { facts: [fact('f1', 'A source says Taylor is pregnant and hid it at the dinner.')] }],
+    ['fact, said by a refused outlet,', { facts: [fact('f0', 'Taylor wore a bib dress.'), { ...fact('f1', 'A source says Taylor is pregnant.'), attribution: 'Page Six' }] }],
     ['headline', { headline: 'Taylor wears loose dress amid pregnancy rumors' }],
     ['tags', { tags: ['pregnancy rumors'] }],
   ])('keeps a held row whose %s hit a redline the stored reason hides', async (_name, over) => {

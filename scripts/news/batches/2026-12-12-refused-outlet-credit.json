@@ -1,0 +1,11 @@
+[
+  {
+    "op": "edit",
+    "id": "51447585-d713-41e5-8e89-6ed3e2e49972",
+    "field": "detail",
+    "old": "carrying a birthday cake. Page Six zeroed in on the plaid outfit Taylor wore for the bit. From haunting her",
+    "new": "carrying a birthday cake. From haunting her",
+    "basis": "Deletion only. Page Six is a refused outlet (docs/decisions.md 2026-12-12), and no other listed source gives the outfit detail.",
+    "verified": true
+  }
+]

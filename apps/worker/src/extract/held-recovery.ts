@@ -35,12 +35,12 @@ export function earliestEventDate(a: string | null | undefined, b: string | null
   return dates.sort()[0];
 }
 
-interface Screened { headline: string; summary: string; detail: string; tags?: readonly string[]; entities?: readonly string[]; facts?: readonly { claim: string }[] | null }
+interface Screened { headline: string; summary: string; detail: string; tags?: readonly string[]; entities?: readonly string[]; facts?: readonly { claim: string }[] | null; redlineFact?: boolean }
 
 /** The stored hold reason hides a redline hit behind an importance hold, so the text itself is screened. */
 function hitsRedline(row: Screened): boolean {
   return [row.headline, row.summary, row.detail, ...(row.tags ?? []), ...(row.entities ?? [])]
-    .some((text) => Boolean(text) && screenTopic(text) !== null) || !factsAreClean(row.facts);
+    .some((text) => Boolean(text) && screenTopic(text) !== null) || row.redlineFact === true || !factsAreClean(row.facts);
 }
 
 /** Passed every gate but the picture, so an ordinary merge may still complete it. */

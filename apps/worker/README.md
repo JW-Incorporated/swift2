@@ -189,6 +189,12 @@ the same identity path as before. Thus tier, `source_count` and
 `verification_status` are unaffected, and only a resolved publisher link earns
 a tier or corroborates.
 
+Gossip outlets (`packages/shared/src/refused-outlets.ts`, one list by host and name)
+are never a source. The extract stage drops their articles, links, lead picture and
+facts before the floor; a story only they carry, or whose headline rests on them, ends as `held: refused_outlets_only`
+and is queued again when another outlet reports it (`src/pipeline/story-source-reopen.ts`).
+The live feed drops their credits and facts again when it is read.
+
 Before writing, planned rows collapse again by the database conflict key
 `(story_id, outlet_name)`. The worker upserts those winners, then deletes only
 superseded ids whose stored conflict key is neither kept nor present among the

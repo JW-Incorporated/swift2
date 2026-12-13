@@ -1338,7 +1338,7 @@ export default {
       coveredBy: 'prop-wsj-confirm',
       title: 'Travis makes it official, on the record',
       snippet:
-        '"I\'ve never dated anyone with that kind of aura about them" — his first on-record confirmation of the relationship, in WSJ. Magazine.',
+        '"I\'ve never dated anyone with that kind of aura about them" — his first in-depth interview about the relationship, in WSJ. Magazine.',
       sourceUrl: 'https://www.today.com/popculture/travis-kelce-dating-taylor-swift-wsj-magazine-rcna125990',
       thumbnailUrl:
         'https://www.inquirer.com/resizer/v2/WZM56FNWJVQU4MGIKUF22L3Q2Q.jpg?auth=01fbce1493c6c84b5774b263114dc5841e2f76b4491df6f62ec647e96e55ef1a&width=760&height=507&smart=true',
@@ -1533,7 +1533,7 @@ export default {
       category: 'fashion',
       slug: 'custom-schiaparelli-with-a-midnights-clock-hidden-in-the-choker',
       title: 'Custom Schiaparelli, with a Midnights clock hidden in the choker',
-      snippet: 'A strapless white Schiaparelli gown with a thigh-high slit — and a choker shaped like a clock face set to midnight.',
+      snippet: 'A custom off-white Schiaparelli haute couture gown with a thigh-high slit — and a choker shaped like a clock face set to midnight.',
       sourceUrl: 'https://wwd.com/pop-culture/celebrity-news/taylor-swift-schiaparelli-dress-2024-grammys-1236164497/',
       thumbnailUrl: 'https://www.hollywoodreporter.com/wp-content/uploads/2024/02/GettyImages-1986392520-EMBED-2024.jpg?w=408',
       // Video backfill 2026-12-02: the official upload on GRAMMYS's own channel
@@ -1544,11 +1544,15 @@ export default {
       },
       moment: {
         context:
-          'Schiaparelli\'s Daniel Roseberry adapted the design for her from the house\'s fall 2023 ready-to-wear, and stylist Joseph Cassell finished it with black opera-length gloves — but the choker was the story: a Lorraine Schwartz piece holding over 300 carats of black and white diamonds around a vintage watch, its hands set to midnight for the album she was nominated for.\n\nShe played it up on the red carpet, asking publicist Tree Paine, "Do you need to set my watch?" ("Nope, it\'s already perfect. Midnight.") The black-and-white palette had fans betting on a reputation (Taylor\'s Version) announcement that night; the actual reveal turned out to be The Tortured Poets Department.',
+          'The house billed it as custom Schiaparelli Haute Couture: Daniel Roseberry adapted the design for her from a fall 2023 ready-to-wear look, and stylist Joseph Cassell finished it with black opera-length gloves — but the choker was the story: a Lorraine Schwartz piece holding over 300 carats of black and white diamonds around a vintage watch, its hands set to midnight for the album she was nominated for.\n\nShe played it up on the red carpet, asking publicist Tree Paine, "Do you need to set my watch?" ("Nope, it\'s already perfect. Midnight.") The black-and-white palette had fans betting on a reputation (Taylor\'s Version) announcement that night; the actual reveal turned out to be The Tortured Poets Department.',
         sources: [
           {
             outlet: 'WWD',
             url: 'https://wwd.com/pop-culture/celebrity-news/taylor-swift-schiaparelli-dress-2024-grammys-1236164497/',
+          },
+          {
+            outlet: 'Schiaparelli',
+            url: 'https://www.schiaparelli.com/en/news/2024-02-04-taylor-swift-wore-custom-schiaparelli-haute-couture-to-the-66th-grammy-awards',
           },
           {
             outlet: 'The Hollywood Reporter',
@@ -5573,7 +5577,7 @@ export default {
       thumbnailUrl: 'https://wsjshop.com/cdn/shop/files/WSJmag120923_1024x1024@2x.jpg?v=1702301778',
       moment: {
         context:
-          'Published Nov. 20, 2023 as WSJ. Magazine\'s December cover story — written by Pulitzer winner J.R. Moehringer, fresh off ghost-writing Prince Harry\'s memoir — this was Travis\'s first extended sit-down about the relationship, not his first word on it: he had already told the bracelet story on his New Heights podcast that July. He recapped how it began, saying he had "somebody playing Cupid" after failing to hand her a friendship bracelet at her Kansas City Eras show, and that she "told me exactly what was going on and how I got lucky enough to get her to reach out." Of their first New York dinner: "We had already kind of been talking, so I knew we could have a nice dinner and, like, a conversation." He put it plainly — "I\'ve never dated anyone with that kind of aura about them" — and spoke to the scrutiny it brought: "The scrutiny she gets, how much she has a magnifying glass on her, every single day, paparazzi outside her house... she\'s just living, enjoying life. When she acts like that I better not be the one acting all strange." Photographed by Gregory Harris for the cover, the interview was picked up within hours by CNN, TODAY and NBC News. It landed nine days after her own on-stage acknowledgment — the Nov. 11 "Karma is the guy on the Chiefs" line in Buenos Aires — so the print confirmation followed her public one, not the other way around.',
+          'Published Nov. 20, 2023 as WSJ. Magazine\'s December cover story — written by Pulitzer winner J.R. Moehringer, fresh off ghost-writing Prince Harry\'s memoir — this was Travis\'s first extended sit-down about the relationship, not his first word on it: he had told the bracelet story on his New Heights podcast that July, and on Sept. 27, after her first Chiefs game, said on the same podcast, "Shoutout to Taylor for pulling up — that was pretty ballsy." He recapped how it began, saying he had "somebody playing Cupid" after failing to hand her a friendship bracelet at her Kansas City Eras show, and that she "told me exactly what was going on and how I got lucky enough to get her to reach out." Of their first New York dinner: "We had already kind of been talking, so I knew we could have a nice dinner and, like, a conversation." He put it plainly — "I\'ve never dated anyone with that kind of aura about them" — and spoke to the scrutiny it brought: "The scrutiny she gets, how much she has a magnifying glass on her, every single day, paparazzi outside her house... she\'s just living, enjoying life. When she acts like that I better not be the one acting all strange." Photographed by Gregory Harris for the cover, the interview was picked up within hours by CNN, TODAY and NBC News. It landed nine days after her own on-stage acknowledgment — the Nov. 11 "Karma is the guy on the Chiefs" line in Buenos Aires — so the print confirmation followed her public one, not the other way around.',
         sources: [
           {
             outlet: 'WSJ. Magazine',
@@ -5583,6 +5587,15 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-07-24',
             reliability_score: 5,
+          },
+          {
+            outlet: 'Sports Illustrated',
+            url: 'https://www.si.com/nfl/2023/09/27/travis-kelce-taylor-swift-new-details-from-podcast',
+            publisher: 'Sports Illustrated',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-13',
+            reliability_score: 4,
+            notes: 'The Sept. 27, 2023 New Heights remarks, quoted the day they aired.',
           },
           {
             outlet: 'TODAY',
