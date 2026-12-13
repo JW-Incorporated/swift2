@@ -50,6 +50,12 @@ describe('runExtractStage: a stronger story matched to a held item', () => {
     expectUntouched(before);
   });
 
+  it('screens a fact as extraction does, so a track list reveal is not lost here', async () => {
+    mocks.item = { ...mocks.item, facts: [...AWARD_FACTS, fact('f3', 'Taylor posted a video revealing the track list of her new album.')] };
+    await runExtractStage(fakeDb());
+    expect(visible()).toHaveLength(1);
+  });
+
   it.each([
     ['the judge says no', 'writing_quality:voice', 0, 'not_notable_judge'],
     ['the judge says no to an importance hold', 'not_notable:sighting_no_event', 0, 'not_notable_judge'],

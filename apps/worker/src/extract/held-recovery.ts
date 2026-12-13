@@ -9,6 +9,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { screenTopic } from '@swift2/shared/redline';
 import { evaluateSameEventGate, type DedupeCandidateRow, type DedupeDecision, type EvaluateOptions } from './dedupe-gate';
 import type { ExtractStageResult } from './extract-stage-result';
+import { factsAreClean } from './fact-redline';
 import { recordExtractOutcome } from './extract-outcome';
 import { assessSignificance, recordSignificance } from './significance-stage';
 import type { SignificanceVerdictRecord } from './significance-prompt';
@@ -38,8 +39,8 @@ interface Screened { headline: string; summary: string; detail: string; tags?: r
 
 /** The stored hold reason hides a redline hit behind an importance hold, so the text itself is screened. */
 function hitsRedline(row: Screened): boolean {
-  return [row.headline, row.summary, row.detail, ...(row.tags ?? []), ...(row.entities ?? []), ...(row.facts ?? []).map((fact) => fact.claim)]
-    .some((text) => Boolean(text) && screenTopic(text) !== null);
+  return [row.headline, row.summary, row.detail, ...(row.tags ?? []), ...(row.entities ?? [])]
+    .some((text) => Boolean(text) && screenTopic(text) !== null) || !factsAreClean(row.facts);
 }
 
 /** Passed every gate but the picture, so an ordinary merge may still complete it. */
