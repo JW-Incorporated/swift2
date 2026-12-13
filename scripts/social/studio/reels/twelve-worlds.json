@@ -78,7 +78,7 @@
     "red-card": {
       "scene": "story-card",
       "era": "red",
-      "item": "vault-red-all-too-well-gets-its-first-tv-performance-alone-at-a-piano-"
+      "item": "vault-red-red-sells-1-2-million-copies-the-biggest-week-in-a-decade"
     },
     "red-face": {
       "scene": "story-card",
@@ -188,7 +188,8 @@
       "era": "evermore",
       "item": "vault-evermore-folklore-makes-her-the-first-woman-to-win-album-of-the-year-",
       "seconds": 0.4,
-      "drift": 0
+      "drift": 0,
+      "crossEra": "Only the photo shows, no title: her at the March 2021 Grammys, in the evermore era."
     },
     "midnights-world": {
       "scene": "era-tile",
@@ -209,7 +210,8 @@
       "era": "midnights",
       "item": "vault-midnights-1989-taylors-version-announced-at-the-final-us-show-on-the-d",
       "seconds": 0.4,
-      "drift": 0
+      "drift": 0,
+      "crossEra": "Only the photo shows, no title: her on the Eras Tour in August 2023, in the Midnights era."
     },
     "ttpd-world": {
       "scene": "era-tile",
@@ -228,7 +230,7 @@
     "ttpd-face": {
       "scene": "story-card",
       "era": "ttpd",
-      "item": "vault-ttpd-an-endorsement-signed-childless-cat-lady",
+      "item": "vault-ttpd-2024-vmas-red-carpet-a-tartan-dior-corset-and-cape",
       "seconds": 0.4,
       "drift": 0
     },
@@ -1115,7 +1117,13 @@
       "size": 258,
       "y": 940,
       "hard": true,
-      "align": "center"
+      "align": "center",
+      "claims": [
+        {
+          "says": "twelve",
+          "count": "eras"
+        }
+      ]
     },
     {
       "at": 2,
@@ -1124,7 +1132,13 @@
       "size": 258,
       "y": 940,
       "align": "center",
-      "accent": "#ffd166"
+      "accent": "#ffd166",
+      "claims": [
+        {
+          "says": "twelve",
+          "count": "eras"
+        }
+      ]
     },
     {
       "at": 28.8,

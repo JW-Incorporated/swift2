@@ -92,10 +92,7 @@ export const SCENES = {
       await d.hold(0.2);
       await d.tap(menu, 'menu', 0.35);
       await d.hold(0.5);
-      const tile = d.page
-        .getByRole('dialog')
-        .getByRole('button', { name: new RegExp(to, 'i') })
-        .first();
+      const tile = d.page.locator('.era-tile').nth(eraTileIndex(to));
       const box = await tile.boundingBox();
       const scroller = d.page.getByRole('dialog');
       const need = box.y + box.height / 2 - 430;

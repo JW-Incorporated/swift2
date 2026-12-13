@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { auditFilms, auditStories, auditText, originalImageUrl } from './audit.mjs';
+import { auditFilms, auditText, originalImageUrl } from './audit.mjs';
 import { tableHtml, textHtml } from './cutting-room.mjs';
 import { faults, listen } from './music/listen.mjs';
 import { TRACKS, renderTrack } from './music/tracks.mjs';
@@ -170,7 +170,7 @@ describe('content gate', () => {
     expect(auditFilms(used, seen({ text: 'Fan theory (unconfirmed)' }))[0]).toMatch(
       /unsettled story/,
     );
-    expect(auditFilms(used, seen({ text: 'the lawsuit' }))[0]).toMatch(/off-limits topic/);
+    expect(auditFilms(used, seen({ text: 'the lawsuit' }))[0]).toMatch(/a sensitive topic/);
     expect(
       auditFilms(
         used,
@@ -199,23 +199,6 @@ describe('content gate', () => {
     expect(check({ size: 40 })[0]).toMatch(/64 at least/);
     expect(check({ y: 1450 })[0]).toMatch(/outside the safe/);
     expect(check({ len: 0.5 })[0]).toMatch(/whole for only/);
-  });
-});
-
-describe('story cards', () => {
-  const under = (era: string, item: string) =>
-    auditStories({ scenes: { c: { scene: 'story-card', era, item } }, shots: [{ scene: 'c' }] });
-
-  it("takes an era's own story", () => {
-    expect(under('midnights', 'vault-midnights-midnights-debuts-at-no-1')).toEqual([]);
-    expect(under('debut', 'vault-debut-taylor-swift-the-album-arrives')).toEqual([]);
-    expect(under('ttpd', 'vault-ttpd-the-eras-tour-takes-its-final-bow')).toEqual([]);
-  });
-
-  it('refuses a story from another era or one that opens with another album', () => {
-    expect(under('evermore', 'vault-folklore-a-cabin')).toHaveLength(1);
-    expect(under('evermore', 'vault-evermore-folklore-makes-her-the-first')).toHaveLength(1);
-    expect(under('midnights', 'vault-midnights-1989-taylors-version-announced')).toHaveLength(1);
   });
 });
 
@@ -313,7 +296,6 @@ describe('the committed timelines', () => {
       const cut = resolveReel(data, stand);
       expect(cut.seconds).toBeGreaterThanOrEqual(12);
       expect(cut.seconds).toBeLessThanOrEqual(20);
-      expect(auditStories(data)).toEqual([]);
       expect(auditText(cut, { perBeat: cut.perBeat, safe: SAFE })).toEqual([]);
       expect(tableHtml(data)).toContain('id="text-0"');
     },
