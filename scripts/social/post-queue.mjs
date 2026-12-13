@@ -118,7 +118,7 @@ import { asPosterItem, isVideoItem } from './lib/video-item.mjs';
 import { mediaReader } from './lib/media-file.mjs';
 import { hasOwnLane, isReelItem, validateReelItem } from './lib/reel-item.mjs';
 import { isCarouselItem, validateCarouselItem } from './lib/carousel-item.mjs';
-import { isStoryItem, validateStoryItem } from './lib/story-item.mjs';
+import { isOver, isStoryItem, validateStoryItem } from './lib/story-item.mjs';
 import { runReelLane } from './lib/reel-lane.mjs';
 import { REEL_STATE_DIR } from './lib/reel-ledger.mjs';
 import { reelAdapters } from './lib/platforms-reel.mjs';
@@ -379,8 +379,15 @@ export async function main() {
     const readMedia = mediaReader(root);
     const approval = approvalStatus(entry.data, { approvers: SOCIAL_APPROVERS, key: process.env.SOCIAL_APPROVAL_KEY ?? '', readMedia });
     if (!approval.ok) {
-      if (isStaleDue(entry.data, now)) {
-        const failureReason = `Unapproved for >48h past scheduledAt — ${approval.reason}`;
+      const over = isStoryItem(entry.data) && isOver(entry.data, now);
+      if (over && !entry.data.approval) {
+        // Nobody wanted it and its day is gone: no failure, so no record and no alarm.
+        await rm(entry.full);
+        console.log(`social-poster: ${entry.file} was not approved and its day is over — removed from the queue, not sent.`);
+        continue;
+      }
+      if (over || isStaleDue(entry.data, now)) {
+        const failureReason = `Unapproved ${over ? 'when its day ended' : 'for >48h past scheduledAt'} — ${approval.reason}`;
         await moveToFailed(failedDir, entry, {
           ...entry.data,
           failureReason,
@@ -452,7 +459,7 @@ export async function main() {
 /** The lanes of the drawn pieces, loaded only when there is work for them. */
 const DRAWN = {
   carousel: { plural: 'carousels', load: async () => ({ format: (await import('./lib/carousel-lane.mjs')).carouselFormat(), adapters: (await import('./lib/platforms-carousel.mjs')).carouselAdapters() }) },
-  story: { plural: 'stories', load: async (root) => ({ format: (await import('./lib/story-lane.mjs')).storyFormat({ root }), adapters: (await import('./lib/platforms-story.mjs')).storyAdapters() }) },
+  story: { plural: 'stories', load: async () => ({ format: (await import('./lib/story-lane.mjs')).storyFormat(), adapters: (await import('./lib/platforms-story.mjs')).storyAdapters() }) },
 };
 
 /** After photos and reels. Without such a piece in the queue or left open by an earlier run it does nothing and loads nothing. Returns true when it sent one. */
@@ -460,7 +467,7 @@ async function postDrawn(kind, { root, queued, now, outcomes, busy }) {
   const left = await readdir(path.join(root, 'social', REEL_STATE_DIR)).catch(() => []);
   if (!queued.length && !left.some((f) => f.startsWith(`${kind}-`))) return false;
   try {
-    return await runReelLane({ root, queued, now, params: loadStrategyParams(root), outcomes, isFrozen: liveFreeze(), photoPosted: busy, ...(await DRAWN[kind].load(root)) });
+    return await runReelLane({ root, queued, now, params: loadStrategyParams(root), outcomes, isFrozen: liveFreeze(), photoPosted: busy, ...(await DRAWN[kind].load()) });
   } catch (err) {
     const error = `the ${kind} lane stopped: ${sanitizeLastError(err)}`;
     console.error(`social-poster: ${error}`);

@@ -70,11 +70,13 @@ export async function openReelLedger({ root, now, required, owns = isReelItem, i
       await finish('posted', posted, nameOf(item, platform), record);
       return record;
     },
-    recordFailed: (item, platform, attempts, reason) =>
+    /** `unconfirmed`: nobody could find out whether it is live. */
+    recordFailed: (item, platform, attempts, reason, unconfirmed = false) =>
       finish('failed', failed, nameOf(item, platform), {
         ...withFailureMetadata({ ...without(item, ['targets']), attempts, failureReason: reason }, { now, error: reason }),
         platform,
         lastAttemptAt: now.toISOString(),
+        ...(unconfirmed ? { unconfirmed } : {}),
       }),
     /** `state` is retrying or unclear. `handle` is what the outlet needs to find its own upload again. */
     async recordOpen(item, platform, state, { attempts, reason, handle }) {

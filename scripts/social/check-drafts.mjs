@@ -1121,7 +1121,7 @@ function checkDrawnPictures(data, root) {
 }
 
 /** The gates of a daily story. Its words are copied or fixed and it has no caption, so no caption rule applies; the judge still scores it. */
-export async function checkStoryDraft({ file, data }, { allQueue, allPosted = [], allFailed, activeLessonIds = [], params = PARAMS, requireJudge = false, judgeKey = '', root = ROOT, archive, posted }) {
+export async function checkStoryDraft({ file, data }, { allQueue, allPosted = [], allFailed, activeLessonIds = [], params = PARAMS, requireJudge = false, judgeKey = '', root = ROOT, archive }) {
   const name = path.basename(file);
   const findings = validateStoryItem(data, { file: name }).map((f) => `story: ${f}`);
   if (findings.length) return findings;
@@ -1131,8 +1131,8 @@ export async function checkStoryDraft({ file, data }, { allQueue, allPosted = []
   if (twin) findings.push(`story: the day already has ${twin.file}; a day has one story.`);
   const echo = others.find((p) => p.data.body === data.body && Math.abs(Date.parse(p.data.scheduledAt) - Date.parse(data.scheduledAt)) < 60 * 86_400_000);
   if (echo) findings.push(`story: the same words are in ${echo.file}, less than 60 days apart.`);
-  const [{ readPosted, storyIssues }, { loadArchive }] = await Promise.all([import('./lib/story-facts.mjs'), import('./links/stories.mjs')]);
-  findings.push(...storyIssues(data, { archive: archive ?? (await loadArchive(path.join(ROOT, 'supabase', 'seed'))), posted: posted ?? readPosted(root) }).map((f) => `story: ${f}.`));
+  const [{ storyIssues }, { loadArchive }] = await Promise.all([import('./lib/story-facts.mjs'), import('./links/stories.mjs')]);
+  findings.push(...storyIssues(data, { archive: archive ?? (await loadArchive(path.join(ROOT, 'supabase', 'seed'))) }).map((f) => `story: ${f}.`));
   return [...findings, ...checkDrawnPictures(data, root), ...checkCritique(data, { activeLessonIds }), ...checkJudge(data, { required: requireJudge, key: judgeKey, file: name })];
 }
 

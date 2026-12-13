@@ -8,20 +8,21 @@ import { judgeItem } from './judge-drafts.mjs';
 import { contentHash, mediaUrlFor } from './lib/queue.mjs';
 import { validateQueueItem } from './lib/queue-schema.mjs';
 import { hasOwnLane } from './lib/reel-item.mjs';
-import { captionLines, storyIssues } from './lib/story-facts.mjs';
+import { storyIssues } from './lib/story-facts.mjs';
 import { endOfDay, storyWords, validateStoryItem } from './lib/story-item.mjs';
 import { judgeStory, storyEvidence } from './lib/story-judge.mjs';
-import { archive, AT, POST, posted, STILL, story, type Story } from './lib/story-test-item.ts';
+import { archive, AT, STILL, story, type Story } from './lib/story-test-item.ts';
 import { loadStrategyParams, mergeParams } from './lib/strategy-params.mjs';
 import { imageMediaOf } from './lib/video-library.mjs';
+import { storyPage } from './story/page.mjs';
 import { evaluateGate } from './tree-approve-gate.mjs';
 
-const issues = (item: Story, options: object = {}) => storyIssues(item, { archive: archive(), posted: posted(), ...options } as never).join('\n');
+const issues = (item: Story, options: object = {}) => storyIssues(item, { archive: archive(), ...options } as never).join('\n');
 const withSlide = (item: Story, change: object): Story => { const slide = { ...item.slides[0], ...change }; return { ...item, slides: [slide], body: storyWords(slide) as string }; };
 
 describe('the shape', () => {
-  it('accepts all three kinds, each under the name of its day', async () => {
-    for (const kind of ['day', 'nudge', 'pick'] as const) {
+  it('accepts both kinds, each under the name of its day', async () => {
+    for (const kind of ['day', 'pick'] as const) {
       const item = await story(kind);
       expect(validateStoryItem(item, { file: 'story-2027-03-13.json' })).toEqual([]);
       expect(validateQueueItem(item, { file: 'story-2027-03-13.json' } as never)).toEqual([]);
@@ -35,14 +36,23 @@ describe('the shape', () => {
     ['no end at all', { expiresAt: undefined }, 'expiresAt'],
     ['a timing that may wait', { timing: 'evergreen' }, 'expiresAt'],
     ['an unknown target', { targets: ['tiktok'] }, 'targets'],
+    ['Facebook, which is off until the first live story has been looked at', { targets: ['instagram', 'facebook'] }, 'targets'],
+    ['a kind that does not exist', { slides: [{ kind: 'nudge' }] }, 'of kind day, pick'],
     ['two stills', { slides: [{}, {}] }, 'exactly one still'],
     ['another picture', { media: ['/social/a.jpg'] }, 'media'],
     ['a body that is not the still', { body: 'hello' }, 'body'],
     ['bound claims', { claims: [] }, 'claims'],
     ['no time', { scheduledAt: 'soon' }, 'scheduledAt'],
   ])('refuses %s', async (_n, change, message) => expect(validateStoryItem({ ...(await story()), ...change }).join('\n')).toContain(message));
+  it.each([
+    ['day', '08:00:00', '12:00:00', ['00:00:00', '07:59:59', '12:00:01', '23:00:00']],
+    ['pick', '08:00:00', '20:00:00', ['00:00:00', '07:59:59', '20:00:01']],
+  ] as const)('a "%s" story is planned from %s to %s UTC only', async (kind, from, to, outside) => {
+    for (const time of [from, to]) expect(validateStoryItem(await story(kind, { scheduledAt: `2027-03-13T${time}Z` }))).toEqual([]);
+    for (const time of outside) await expect(story(kind, { scheduledAt: `2027-03-13T${time}Z` })).rejects.toThrow('must be planned between 8:00');
+  });
   it('counts the day in UTC, whatever zone the time is written in', async () => {
-    expect((await story('pick', { scheduledAt: '2027-03-13T20:00:00-07:00' })).pieceId).toBe('story-2027-03-14');
+    expect((await story('pick', { scheduledAt: '2027-03-13T23:00:00-11:00' })).pieceId).toBe('story-2027-03-14');
     expect(endOfDay('2027-12-31')).toBe('2028-01-01T00:00:00.000Z');
   });
   it('signs every word and the picture, comes from the LFS host, and is no photo post', async () => {
@@ -62,46 +72,36 @@ describe('the words', () => {
     expect(issues(item, { archive: archive().slice(0, 2) })).toContain('not in the archive');
     const held = archive(); held[2].hold = 'unconfirmed (rumor)';
     expect(issues(item, { archive: held })).toContain('unconfirmed');
-    await expect(story('day', { scheduledAt: '2027-03-14T17:00:00Z' })).rejects.toThrow('did not happen on this day');
-    await expect(story('day', { scheduledAt: '2013-03-13T17:00:00Z' })).rejects.toThrow('of an earlier year');
+    await expect(story('day', { scheduledAt: '2027-03-14T09:00:00Z' })).rejects.toThrow('did not happen on this day');
+    await expect(story('day', { scheduledAt: '2013-03-13T09:00:00Z' })).rejects.toThrow('of an earlier year');
     await expect(story('day', { story: 'vault-a' })).rejects.toThrow('did not happen on this day');
   });
-  it('nudge: takes the newest post on Instagram and its own opening words', async () => {
-    expect((await story('nudge')).slides[0].post).toBe(POST);
-    expect((await story('nudge')).targets).toEqual(['instagram']);
-    expect((await story('nudge', { title: undefined })).slides[0].title).toBe('my showgirl is on the list!! eight albums and she is one');
-  });
-  it.each([
-    ['words the post does not open with', { title: 'eight albums' }, {}, 'must open the caption'],
-    ['half a sentence', { title: 'my showgirl is' }, {}, 'must open the caption'],
-    ['a post older than two days', { post: 'older-ig.json', title: 'older', scheduledAt: '2027-03-13T19:00:00Z' }, {}, 'at most 48 hours'],
-    ['a post that does not exist', { post: 'gone.json' }, {}, 'there is no posted'],
-    ['a post on X', { post: 'x.json', title: 'on x' }, {}, 'there is no posted'],
-    ['Facebook, where the post may not be', { targets: ['facebook'] }, {}, 'Instagram only'],
-    ['a post that was taken down', {}, { posted: posted({ handled: { [POST]: 'x' } }) }, 'taken down'],
-    ['a post whose story was withdrawn', {}, { archive: archive().filter((s) => s.id !== 'vault-b') }, 'was withdrawn'],
-    ['an era that does not exist', { eraId: 'nope' }, {}, 'no era'],
-  ])('nudge: refuses %s', async (_n, brief, options, message) => { await expect(story('nudge', brief, options)).rejects.toThrow(message); });
   it('this or that: a fixed question and two real eras', async () => {
     expect((await story('pick')).body).toBe('This or that. One has to win. folklore or evermore. Reply with your pick');
     for (const brief of [{ title: 'Who wore it better?' }, { eras: ['folklore', 'folklore'] }, { eras: ['folklore', 'nope'] }]) await expect(story('pick', brief)).rejects.toThrow('PICK_LINES');
-    expect(issues(withSlide(await story('pick'), { note: 'Vote in the poll' }))).toContain('the note must read');
+    expect(issues(withSlide(await story('pick'), { note: 'Vote in the poll' }))).toContain('PICK_LINES');
     expect(issues(withSlide(await story('pick'), { options: ['folklore', 'Joe'] }))).toContain('PICK_LINES');
+  });
+  it('the call to reply is plain text: nothing that looks like a button', async () => {
+    const html = storyPage((await story('pick')).slides as never);
+    expect(html).toContain('<div class="note">Reply with your&nbsp;pick</div>');
+    expect(html).not.toContain('class="pill"');
+    expect((await story('pick', { title: 'Which era are you in today?' })).altText[0]).toContain('today? folklore or evermore');
   });
   it('the alt text and the sources follow from the still', async () => {
     const item = await story();
     expect(issues({ ...item, altText: ['She was arrested'] })).toContain('the alt text must be');
     expect(issues({ ...item, sources: [] })).toContain('sources');
-  });
-  it('reads a caption without emoji, links, tags and credits', () => {
-    expect(captionLines('one 🥹\n\n📸 via Heavy.\n#TaylorSwift\nlink in bio ✨\nlonglivets.com/?x\ntwo')).toEqual(['one', 'two']);
+    const alt = (eras: string[]) => story('pick', { eras }).then((s) => s.altText[0]);
+    expect(await alt(['tloas', 'red'])).toMatch(/^Slide in the colors of The Life of a Showgirl era\. It reads: /);
+    expect(await alt(['red', 'tloas'])).toMatch(/^Slide in the colors of the Red era\. It reads: /);
   });
 });
 
 describe('the draft gates and the judge', () => {
   let root: string;
   const params = mergeParams({ media: { allowedKinds: ['photo', 'story'] } });
-  const check = async (item: Story, options = {}) => (await checkStoryDraft({ file: `${item.pieceId}.json`, data: item }, { allQueue: [], allFailed: [], params, root, archive: archive(), posted: posted(), ...options } as never)).join('\n');
+  const check = async (item: Story, options = {}) => (await checkStoryDraft({ file: `${item.pieceId}.json`, data: item }, { allQueue: [], allFailed: [], params, root, archive: archive(), ...options } as never)).join('\n');
   beforeEach(async () => {
     root = await mkdtemp(path.join(tmpdir(), 'story-'));
     await mkdir(path.join(root, 'apps/web/public/social/library/stories'), { recursive: true });

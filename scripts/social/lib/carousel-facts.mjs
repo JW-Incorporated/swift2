@@ -27,7 +27,7 @@ export const ERA_NAMES = new Map(ERAS.map((era) => [era.id, era.name]));
 
 /** What a screen reader says for a slide: nothing but the slide itself. */
 export const altOf = (slide) =>
-  [`Slide in the colors of the ${ERA_NAMES.get(slide.eraId)} era.`, 'It reads:', [slide.kicker, slide.title, slide.note].filter(Boolean).join('. ')].join(' ');
+  [`Slide in the colors of the ${ERA_NAMES.get(slide.eraId)} era.`.replace('the The ', 'The '), 'It reads:', [slide.kicker, slide.title, slide.note].filter(Boolean).join('. ')].join(' ');
 
 const toldBy = (story) => `${story.title} ${story.lead} ${dateLabel(story)}`;
 /**

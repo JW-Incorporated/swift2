@@ -5,7 +5,6 @@ import { drawnPrompt } from './carousel-judge.mjs';
 import { assertApproved } from './carousel-lane.mjs';
 import { resolveImageBytes } from './image-ledger.mjs';
 import { askVisualJudge, readSources } from './reel-judge.mjs';
-import { readPosted } from './story-facts.mjs';
 import { validateStoryItem } from './story-item.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -16,9 +15,7 @@ export async function storyEvidence(item, { root = ROOT, read = resolveImageByte
   if (findings.length) throw new Error(findings.join(' '));
   const [still] = assertApproved(item, [await read(item.media[0], { root })]);
   const { default: sharp } = await import('sharp');
-  const { post } = item.slides[0];
-  const told = item.sources.length ? await sources(item.sources) : '';
-  return { sheets: [still, await sharp(still).resize(390).jpeg({ quality: 85 }).toBuffer()], sourceText: post ? `${told}\nTHE POST IT POINTS TO:\n${readPosted(root).records.get(post)?.body}` : told };
+  return { sheets: [still, await sharp(still).resize(390).jpeg({ quality: 85 }).toBuffer()], sourceText: item.sources.length ? await sources(item.sources) : '' };
 }
 export const judgeStory = (item, { root, evidence = (i) => storyEvidence(i, { root }), ...options } = {}) =>
   askVisualJudge(item, { ...options, evidence, noun: 'story', prompt: PROMPT, platform: () => `24-hour story for ${item.targets.join(', ')}`, words: () => `WORDS ON THE STILL:\n${item.body}` });

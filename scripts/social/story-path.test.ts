@@ -16,7 +16,7 @@ import { STILL, story, type Story } from './lib/story-test-item.ts';
 
 const KEY = 'test-signing-key-do-not-use-in-prod';
 const G = 'https://graph.facebook.com/v25.0';
-const NOW = new Date(Date.now() - 1000).toISOString();
+const NOW = '2027-03-16T09:30:00.000Z'; // the clock of every test: a story has its hours
 const NAME = `story-${NOW.slice(0, 10)}`;
 const ON = { SOCIAL_STORIES_ENABLED: 'true' };
 const savedEnv = { ...process.env };
@@ -26,14 +26,16 @@ let still: Story;
 let carousel: Item;
 
 beforeEach(async () => {
+  vi.useFakeTimers({ toFake: ['Date'], now: Date.parse(NOW) + 1000 });
   root = await mkdtemp(path.join(tmpdir(), 'story-path-'));
   for (const d of ['social/queue', 'social/posted', 'social/failed', 'freeze', 'apps/web/public/social/library/reels', 'apps/web/public/social/library/stories', 'apps/web/public/social/library/carousels/carousel-x']) await mkdir(path.join(root, d), { recursive: true });
-  still = await story('pick', { scheduledAt: NOW, targets: ['instagram'] });
+  still = await story('pick', { scheduledAt: NOW });
   const facts = ['vault-fearless-the-fearless-tour-opens-to-a-sold-out-crowd-in-30-seconds', 'vault-speak-now-the-speak-now-world-tour-opens-in-singapore', 'vault-red-the-red-tour-opens-with-ed-sheeran-in-omaha'].map((id) => ({ story: id }));
   const brief = { pieceId: 'carousel-x', cover: { title: 'Three opening nights' }, facts, end: { title: 'Which one were you there for?' }, body: 'three opening nights i love', scheduledAt: NOW, targets: ['instagram'] };
   carousel = (await buildCarousel(brief, { render: async (slides: unknown[]) => slides.map((_, i) => picture(i)) } as never)).item as unknown as Item;
 });
 afterEach(async () => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   process.env = { ...savedEnv };
   process.exitCode = 0;
@@ -104,6 +106,19 @@ describe('the poster', () => {
     await queueStory();
     await queueReel();
     expect((await post(ON)).outcomes.map((o) => o.kind)).toEqual(['failed', 'posted']);
+  });
+
+  it('drops a story nobody approved once its day is over, without a record or an alarm', async () => {
+    const put = (item: object) => writeFile(path.join(root, `social/queue/${NAME}.json`), JSON.stringify(item));
+    await put(still);
+    vi.setSystemTime('2027-03-16T23:59:00Z');
+    expect((await post(ON)).outcomes).toEqual([expect.objectContaining({ kind: 'unapproved' })]);
+    vi.setSystemTime('2027-03-17T00:00:00Z');
+    expect(await post(ON)).toEqual({ outcomes: [], calls: [] });
+    expect([await ls('queue'), await ls('failed'), process.exitCode || 0]).toEqual([[], [], 0]);
+    await put({ ...still, approval: { v: 4 } }); // somebody did approve it, and the stamp does not hold: that is a failure
+    expect((await post(ON)).outcomes).toEqual([expect.objectContaining({ kind: 'failed', error: expect.stringContaining('when its day ended') })]);
+    expect(await ls('failed')).toEqual([`${NAME}.json`]);
   });
 
   it.each([
