@@ -206,7 +206,7 @@ to the installed `@playwright/test` version). Triggers: `packages/ui/**`, `packa
 the web files that reach the parity routes (`apps/web/components/**`, `apps/web/lib/**`, top-level files in `apps/web`,
 `apps/web/app` and `apps/web/public`, plus `support`, `embed`, `parity-probe`, `eras`, `fonts`, `threads`; other pages, API
 routes and `public/social` do not count since 2026-12-12),
-`apps/mobile/parity-entry/**`, `e2e/parity/**` and the harness files. Linux
+`apps/mobile/metro/**`, `apps/mobile/parity-entry/**`, `e2e/parity/**` and the harness files. Linux
 only.
 
 **The gate.** The workflow runs on every pull request (no top-level `paths:`),

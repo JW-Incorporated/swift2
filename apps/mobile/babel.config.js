@@ -10,6 +10,6 @@ module.exports = function (api) {
     // Reanimated 4 moved the worklet transform out to `react-native-worklets`
     // (react-native-reanimated/plugin now just re-exports it); point at the
     // canonical package. Keep it the LAST plugin (worklets requirement).
-    plugins: [require.resolve('react-native-worklets/plugin')],
+    plugins: [require.resolve('./metro/lucide-per-icon.js'), require.resolve('react-native-worklets/plugin')],
   };
 };
