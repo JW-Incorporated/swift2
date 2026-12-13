@@ -9,7 +9,7 @@
 #
 # Needs SUPABASE_*, DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL (same secret as
 # community-mailer), COMMUNITY_ACK_SECRET (optional). Kill switch: repo
-# variable AWARENESS_LANE_ENABLED=false. Any missing piece degrades to a
+# variable AWARENESS_LANE_ENABLED: runs only while it is `true`. Any missing piece degrades to a
 # clean no-op log line, same as community-mailer.
 name: community-awareness-deliver
 

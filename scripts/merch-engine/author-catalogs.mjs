@@ -184,8 +184,9 @@ export function authorFanmadeCatalog({ curation = [], verifiedAt = new Date().to
 // merchProductJsonLd (packages/content-enrichment/src/merch.ts) drops a
 // product's price and stock from the page once `verifiedAt` is over 7 days old.
 // So a re-check that found nothing new is not committed until the committed
-// timestamps reach this age, two days before that reader gives up on them.
-export const VERIFIED_REFRESH_DAYS = 5;
+// timestamps reach this age. Worst case: 2 days, +12h to the next run, +3 days
+// blocked by an open sync PR = 5.5 days, leaving 1.5 days to merge.
+export const VERIFIED_REFRESH_DAYS = 2;
 
 const contentOf = (row) =>
   JSON.stringify(Object.entries(row).filter(([key]) => key !== 'verifiedAt').sort(([a], [b]) => (a < b ? -1 : 1)));

@@ -8,7 +8,8 @@ looks wrong. The engineering spec is
 written for card P3-1 (Phase 3, the last build card in that plan).
 
 **Paused 2026-12-12 (owner), until there is an audience:** the awareness lane
-(scan, draft, deliver), the Community Answerer, the reaction poll and the crawl.
+(scan, draft, deliver), the Community Answerer, the reaction poll and the crawl. The crawl's switch was
+already `true`, so it stops only once `COMMUNITY_CRAWL_ENABLED` is set to `false`.
 `community-inbox` and `community-mailer` still run. How to resume each:
 [`AUTOMATION.md` "Paused lanes"](../AUTOMATION.md#paused-lanes). The table below is
 the state they return to.

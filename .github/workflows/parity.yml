@@ -48,6 +48,8 @@ jobs:
           filters: |
             relevant:
               - 'packages/ui/**'
+              - 'packages/core/**'
+              - 'packages/shared/**'
               - 'packages/content/**'
               - 'packages/content-enrichment/**'
               - 'packages/experience/**'

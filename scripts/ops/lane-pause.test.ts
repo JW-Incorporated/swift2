@@ -45,6 +45,20 @@ describe('paused lanes', () => {
     expect(listPaused({ switches: set('true') })).toEqual([]);
   });
 
+  it('reads each switch on its own: one left `true` keeps only its lanes running', () => {
+    // The live values on 2026-12-12: everything unset except the crawl.
+    const live = (crawl: string) => parseSwitches(SWITCHES.map((n) => `${n}=${n === 'COMMUNITY_CRAWL_ENABLED' ? crawl : ''}`).join(' '));
+    const paused = (crawl: string) => listPaused({ switches: live(crawl) }).map((l: { file: string }) => l.file);
+    const others = Object.keys(LANES).filter((f) => f !== 'community-crawl.yml').sort();
+    expect(paused('true')).toEqual(others);
+    expect(paused('false')).toEqual(Object.keys(LANES).sort());
+    for (const on of SWITCHES) {
+      const switches = new Map(SWITCHES.map((n) => [n, n === on ? 'true' : 'false']));
+      const running = Object.keys(LANES).filter((f) => !pausedBy(f, { switches }));
+      expect(running.sort()).toEqual(Object.keys(LANES).filter((f) => LANES[f] === on).sort());
+    }
+  });
+
   it('treats a switch it was not told about, or a missing file, as running so alerts survive', () => {
     expect(pausedBy('merch-verify.yml', { switches: new Map() })).toBeNull();
     expect(pausedBy('no-such.yml', { switches: set('') })).toBeNull();

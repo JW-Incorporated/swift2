@@ -13,7 +13,7 @@
 # waits on auto-merge-content.yml's required `build` check + check-drafts).
 #
 # A run that only re-confirmed the catalog opens no PR: author-catalogs.mjs leaves
-# the file alone until its `verifiedAt` stamps are 5 days old, then refreshes them
+# the file alone until its `verifiedAt` stamps are 2 days old, then refreshes them
 # once, because the product page drops price and stock at 7 days.
 #
 # Per docs/SPEC.merch-autonomy.md §6.4 ("a batch of genuinely new products =

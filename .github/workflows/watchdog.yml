@@ -424,6 +424,39 @@ jobs:
             scripts/watchdog/upsert-alert.sh open "$ALERT_TITLE" /tmp/alert-body.md
           fi
 
+      # Tidewatch's collector is dispatch-only, so neither the cadence view above nor
+      # the per-workflow view below sees it, and its own alarm
+      # (tidewatch-shadow-report --alert) is a paused lane. Checked on every
+      # trigger; opens once, closes when healthy. A failed lookup changes nothing.
+      - name: Tidewatch collector running (started, and not failing)
+        if: (!cancelled())
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          . scripts/watchdog/gh-retry.sh
+          ALERT_TITLE="Watchdog: Tidewatch collector not running or failing"
+          RUNS=$(gh run list --repo "$REPO" --workflow tidewatch.yml --limit 50 --json createdAt,conclusion) \
+            || { echo "::warning::tidewatch run lookup failed; alert state unchanged"; exit 0; }
+          PROBLEMS=$(printf '%s' "$RUNS" | node scripts/watchdog/tidewatch-check.mjs)
+          IS_OPEN=$(gh_retry gh issue list --repo "$REPO" --label watchdog-alert --state open --limit 200 --json title --jq '.[].title' | grep -cxF "$ALERT_TITLE" || true)
+          if [ -n "$PROBLEMS" ]; then
+            echo "$PROBLEMS"
+            if [ "$IS_OPEN" = "0" ]; then
+              { echo "The Tidewatch news collector needs a look:"; printf '%s\n' "$PROBLEMS" | sed 's/^/- /'; echo ""; echo "Runs: https://github.com/${REPO}/actions/workflows/tidewatch.yml"; } > /tmp/alert-body.md
+              scripts/watchdog/upsert-alert.sh open "$ALERT_TITLE" /tmp/alert-body.md
+            fi
+          elif [ "$IS_OPEN" != "0" ]; then
+            echo "The Tidewatch collector is starting and succeeding again as of $(date -u +'%H:%M UTC')." > /tmp/alert-body.md
+            scripts/watchdog/upsert-alert.sh close "$ALERT_TITLE" /tmp/alert-body.md
+          fi
+
       # Per-workflow "failed its last 2 scheduled runs" alert (task A1, widened
       # 2026-10-06). Targets are EVERY workflow file with a `schedule:`
       # trigger (scripts/watchdog/scheduled-failures.mjs, minus its EXCLUDE

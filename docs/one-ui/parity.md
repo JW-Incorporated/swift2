@@ -200,7 +200,7 @@ after `npm run sync:content`.
 `.github/workflows/parity.yml`: `build-web` (a, plus the fixture) and
 `build-dom` (b, plus the bundle check) run in parallel, then one Playwright job
 per project in `mcr.microsoft.com/playwright:v1.63.0-noble` (keep the tag equal
-to the installed `@playwright/test` version). Triggers: `packages/ui/**`,
+to the installed `@playwright/test` version). Triggers: `packages/ui/**`, `packages/core/**`, `packages/shared/**`,
 `packages/content/**`, `packages/content-enrichment/**`, `packages/experience/**`,
 `scripts/sync-longlive-content.mjs`, `scripts/parity/**` (incl. the fixture), `apps/mobile/dom/**`,
 the web files that reach the parity routes (`apps/web/components/**`, `apps/web/lib/**`, top-level files in `apps/web`,

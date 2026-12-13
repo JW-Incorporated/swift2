@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -9,6 +9,7 @@ import {
   authorFanmadeCatalog,
   authorOfficialCatalog,
   catalogChange,
+  VERIFIED_REFRESH_DAYS,
   moduleSource,
 } from './author-catalogs.mjs';
 
@@ -36,10 +37,13 @@ describe('catalogChange', () => {
 
   it('ignores a run that only moved fresh timestamps, whatever the key order', () => {
     const { item, ...rest } = row('1', 0);
-    expect(catalogChange([row('1', 4.9)], [{ ...rest, item }], now)).toBe('timestamps-only');
+    expect(catalogChange([row('1', 1.9)], [{ ...rest, item }], now)).toBe('timestamps-only');
+  });
+  it('leaves over a day to merge after the next run and a 3-day PR block', () => {
+    expect(VERIFIED_REFRESH_DAYS + 0.5 + 3).toBeLessThanOrEqual(6);
   });
   it('refreshes before the 7-day reader drops the price', () => {
-    expect(catalogChange([row('1', 5), row('2', 1)], [row('1', 0), row('2', 0)], now)).toBe('refresh');
+    expect(catalogChange([row('1', 2), row('2', 1)], [row('1', 0), row('2', 0)], now)).toBe('refresh');
   });
   it('an old row the sync no longer sees does not force a refresh', () => {
     expect(catalogChange([row('1', 60), row('2', 1)], [row('1', 60), row('2', 0)], now)).toBe('timestamps-only');
@@ -50,9 +54,30 @@ describe('catalogChange', () => {
   it('a price, stock, added or removed row is a real change', () => {
     expect(catalogChange([row('1', 1)], [row('1', 0, { price: '$1.00' })], now)).toBe('content');
     expect(catalogChange([row('1', 1)], [row('1', 0, { inStock: false })], now)).toBe('content');
+    expect(catalogChange([row('1', 1)], [row('1', 0, { imageUrl: 'https://cdn.shopify.com/new.jpg' })], now)).toBe('content');
     expect(catalogChange([row('1', 1)], [row('1', 1), row('2', 0)], now)).toBe('content');
     expect(catalogChange([row('1', 1), row('2', 1)], [row('1', 1)], now)).toBe('content');
     expect(catalogChange([row('1', 1)], [row('1', 1)], now)).toBe('none');
+  });
+});
+
+describe('author-catalogs command', () => {
+  it('rewrites the catalog for a new image, and leaves the file untouched when only timestamps moved', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'catalog-'));
+    const out = join(dir, 'official.mjs');
+    const plan = join(dir, 'plan.json');
+    const ago = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
+    const committed = moduleSource('OFFICIAL', [{ ...official, verifiedAt: ago(24) }]);
+    const run = (product: object) => {
+      writeFileSync(out, committed);
+      writeFileSync(plan, JSON.stringify({ products: [product] }));
+      const stdout = execFileSync(process.execPath, ['scripts/merch-engine/author-catalogs.mjs', '--official-plan', plan, '--write-official', out], { encoding: 'utf8' });
+      return { change: JSON.parse(stdout).official.change, file: readFileSync(out, 'utf8') };
+    };
+    expect(run({ ...official, verifiedAt: ago(0) })).toEqual({ change: 'timestamps-only', file: committed });
+    const changed = run({ ...official, verifiedAt: ago(0), imageUrl: 'https://cdn.shopify.com/new.jpg' });
+    expect(changed.change).toBe('content');
+    expect(changed.file).toContain('new.jpg');
   });
 });
 
