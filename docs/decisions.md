@@ -7,6 +7,23 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Reels: the video lives in a GitHub release, and the record key is piece + platform
+
+**Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A finished reel is an asset of the release `social-reels`, deleted 30 days after upload. The queue item holds its SHA-256, which the approval signs and the poster checks before it sends the bytes.
+
+- **One item, several platforms.** A reel has `targets` and no `platform`, so the pair rule of 2026-09-10 does not touch it. Every platform has its own record file, written once when the outcome is final. What is still open (a retry, an unclear publish) is kept in `social/reel-state/` on the `social-ledger` branch only, because records on `main` are append-only. The queue file holds no outcomes, because the rolling state PR can bring back an older copy of it.
+- **Own slot.** One a day per platform, in `social/strategy-params.json`; the code refuses more than two.
+- **Waiting.** News keeps the 48-hour rule. A dated piece ends on its date. Any other piece may wait 14 days for a slot, so its signed approval also lives that long. The photo rule of 48 hours is unchanged.
+- **Unclear is never resent.** The platform is asked first; if it cannot say, a person looks.
+- **TikTok stays in the poster job,** in a run of its own of at most 9 minutes. A second job would write the same ledger at the same time.
+- **The broad token is not in the poster's environment.** A separate process reads `SOCIAL_FREEZE` with it and answers yes or no. The checkout still keeps it on the runner's disk for the pushes.
+- **Two switches, both off:** `SOCIAL_VIDEO_ENABLED` and `reel` in `media.allowedKinds`.
+- **Open, for the owner:** who approves a reel. Tree's approval workflow refuses them until he decides.
+
+**Why a release.** Free, public, no limit on downloads, and a file can be deleted. **Alternatives considered:** Git LFS as for photos (an object can only be removed by GitHub support or by deleting the repo, so 4 GB a year would stay for good); Vercel Blob or Supabase storage (a new secret in the poster, and a bill); plain git (worst of all). **Cost:** none; about 400 MB is kept at any time at 10 videos of 8 MB a week. Full behaviour: `docs/social/reels.md`.
+
+---
+
 ## 2026-12-13 — Social growth engine: video first, more formats, more places (amends 2026-12-02 and 2026-08-11)
 
 **Decision (owner).** Build fully automated social content at a set weekly volume: short videos that show off the site, posts that link old stories to new ones, the newest and the archive stories, on Instagram, Facebook and TikTok, and posts in popular Facebook groups. Plan: `docs/specs/2026-12-13-social-growth-engine.md`.

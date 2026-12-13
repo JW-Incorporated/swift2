@@ -156,7 +156,8 @@ async function requireNotFrozen(client, isFrozen) {
  * call's post instead of posting again, also after Zernio's own 24-hour window.
  * `dryRun` must be an explicit true or false. Optional: `disclosure`
  * (TIKTOK_DISCLOSURE) and `allowComment` / `allowDuet` / `allowStitch` (true);
- * in `deps`, `isFrozen`, a live read of SOCIAL_FREEZE: the environment of a
+ * in `deps`, `time`, shorter limits than TIKTOK_TIME for a caller that looks the
+ * address up in a later run, and `isFrozen`, a live read of SOCIAL_FREEZE: the environment of a
  * running step never changes, so without it a freeze set mid-run is not seen.
  *
  * Returns `{ postId, publicUrl }`, both null after a dry run; throws TikTokPostError.
@@ -172,7 +173,8 @@ export async function postTikTokVideo(
   if (typeof caption !== 'string' || !caption.trim()) throw invalid('The caption is empty.');
   if (caption.length > TIKTOK_CAPTION_MAX) throw invalid(`The caption has ${caption.length} characters; TikTok allows ${TIKTOK_CAPTION_MAX}.`);
   if (!DISCLOSURES.includes(disclosure)) throw invalid(`disclosure must be one of ${DISCLOSURES.join(', ')}.`);
-  client.limit(TIKTOK_TIME.beforePostMs);
+  const time = deps.time ?? TIKTOK_TIME;
+  client.limit(time.beforePostMs);
   if (!dryRun) await requireNotFrozen(client, deps.isFrozen);
   const video = await readTikTokVideo(videoPath).catch((err) => {
     throw client.fail('INVALID_VIDEO', `The video cannot be posted: ${err.message}.`);
@@ -184,7 +186,7 @@ export async function postTikTokVideo(
   if (earlier.unread) throw client.fail('LOOKUP_FAILED', `Could not check whether this piece was posted before: ${earlier.unread}.`);
   if (earlier.post) {
     client.log(`tiktok: this key already has Zernio post ${earlier.post._id}; not posting again.`);
-    if (!dryRun) client.limit(TIKTOK_TIME.afterPostMs);
+    if (!dryRun) client.limit(time.afterPostMs);
     return waitForAddress(client, earlier.post, account._id);
   }
 
@@ -215,8 +217,8 @@ export async function postTikTokVideo(
     return { postId: null, publicUrl: null };
   }
   await requireNotFrozen(client, deps.isFrozen);
-  if (client.left() <= 0) throw client.fail('OUT_OF_TIME', `The checks and the upload took over ${TIKTOK_TIME.beforePostMs / 60_000} minutes, so the video was not posted.`);
-  client.limit(TIKTOK_TIME.afterPostMs);
+  if (client.left() <= 0) throw client.fail('OUT_OF_TIME', `The checks and the upload took over ${time.beforePostMs / 60_000} minutes, so the video was not posted.`);
+  client.limit(time.afterPostMs);
   const post = await publish(client, body, key, account._id);
   client.log(`tiktok: Zernio accepted post ${post._id}; waiting for its public address.`);
   return waitForAddress(client, post, account._id);

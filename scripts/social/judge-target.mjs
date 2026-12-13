@@ -26,6 +26,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DRAFT_LABEL } from './lib/draft-prs.mjs';
 import { bodyHash } from './lib/judge-rubric.mjs';
+import { judgedContent } from './lib/reel-item.mjs';
 import { TREE_COMMIT_AUTHORS, TREE_PR_AUTHORS, buildMeta, ghApiJson, isTreeDraftRef, normalizePrNumber } from './tree-approve-gate.mjs';
 
 export const JUDGE_WORKFLOW = 'social-draft-judge.yml';
@@ -95,7 +96,7 @@ function listPages(ghApi, base, maxPages = 30) {
 /** True when the draft carries a judge record for its CURRENT body (the bodyHash judge-drafts.mjs writes). */
 export function hasCurrentJudgeRecord(item) {
   const judge = item?.critique?.judge;
-  return Boolean(judge) && typeof judge === 'object' && judge.bodyHash === bodyHash(item?.body);
+  return Boolean(judge) && typeof judge === 'object' && judge.bodyHash === bodyHash(judgedContent(item));
 }
 
 function readQueueItem(ghApi, repo, file, sha) {

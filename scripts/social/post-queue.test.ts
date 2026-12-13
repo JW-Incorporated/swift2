@@ -1059,6 +1059,28 @@ describe('post-queue: a Facebook cross-post failure is visible, but never redden
     expect(posted).not.toHaveProperty('facebookError');
   });
 
+  it('has the Instagram record on disk before the Page is asked anything, so a run killed there cannot post again', async () => {
+    process.env.FB_PAGE_ID = 'dummy-page';
+    const inner = stubIgFetch();
+    const seen: Array<{ postId: string; error: string; queued: string[] }> = [];
+    vi.stubGlobal('fetch', async (url: string, init?: { method?: string; body?: string }) => {
+      if (String(url).includes('/dummy-page')) {
+        const record = await readPosted();
+        seen.push({ postId: record.platformPostId, error: record.facebookError, queued: await readdir(path.join(root, 'social', 'queue')) });
+      }
+      return inner(url, init);
+    });
+    await seedQueueItem('a-ig.json', igItem());
+
+    await runPoster();
+
+    expect(seen).toHaveLength(2); // the token exchange, then the photo
+    for (const s of seen) expect(s).toEqual({ postId: 'ig-post-1', error: expect.stringContaining('stopped before the Page answered'), queued: [] });
+    // The finished record is the one it always was.
+    expect(await readPosted()).toMatchObject({ platformPostId: 'ig-post-1', facebookPostId: 'fb-post-1' });
+    expect(await readPosted()).not.toHaveProperty('facebookError');
+  });
+
   it('still works when IG_ACCESS_TOKEN is itself the Page token', async () => {
     process.env.FB_PAGE_ID = 'dummy-page';
     stubIgFetch({ pageToken: { body: { access_token: 'dummy-ig-token' } } });
