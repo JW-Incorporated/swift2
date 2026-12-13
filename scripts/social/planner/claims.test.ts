@@ -48,13 +48,14 @@ describe('stories the studio would refuse', () => {
 
   it('are held back before a plan can build on them', () => {
     expect(refused(record())).toBeNull();
-    expect(refused(record({ title: 'A nude lace gown' }))).toMatch(/touches sexual/);
+    expect(refused(record({ title: 'A rumored lace gown' }))).toMatch(/rumored/);
+    expect(refused(record({ body: 'She wore it to the Chiefs game.' }))).toMatch(/touches/);
     expect(refused(undefined)).toBeTruthy();
   });
 
   it('a page that may not be filmed still leaves the story fit to be named', () => {
-    const inside = record({ body: 'It had a nude lining.' });
+    const inside = record({ body: 'It was reportedly sewn overnight.' });
     expect(refused(inside)).toBeNull();
-    expect(refused(inside, { page: true })).toMatch(/touches sexual/);
+    expect(refused(inside, { page: true })).toMatch(/reportedly/);
   });
 });

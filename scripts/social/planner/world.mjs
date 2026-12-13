@@ -3,8 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readPosts } from '../links/recent-use.mjs';
 import { loadArchive } from '../studio/archive.mjs';
-import { unsettled } from '../studio/standing.mjs';
-import { blockedTopic, politicalSource } from '../studio/topics.mjs';
+import { storyFault } from '../studio/standing.mjs';
+import { politicalSource } from '../studio/topics.mjs';
 import { loadMaterial } from './material.mjs';
 import { focusPoints, photoLook } from './photo-looks.mjs';
 
@@ -22,12 +22,8 @@ export async function readFeed(fetchImpl = globalThis.fetch) {
 }
 
 /** Why the studio would refuse a story wherever it is shown, or null. One such story would sink every piece it is put in. */
-export function refused(record, { page = false } = {}) {
-  const open = unsettled(record, { wholePage: true });
-  if (open) return open;
-  const hit = blockedTopic([record.title, record.summary, ...(page ? [record.body] : [])].filter(Boolean).join('. '));
-  return hit ? `touches ${hit.topic}` : politicalSource(record.sources ?? []) ? 'is filed under politics' : null;
-}
+export const refused = (record, { page = false } = {}) =>
+  storyFault(record, { wholePage: page }) ?? (politicalSource(record.sources ?? []) ? 'is filed under politics' : null);
 
 export async function loadWorld({ live, now, cacheDir }) {
   const archive = await loadArchive();

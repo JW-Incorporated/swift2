@@ -28,7 +28,7 @@ export const DAY_SCRIPTS = {
       ['she filmed it *in secret*', 'lead', 'filmed secretly', ['close', { at: [0.4, 0.12], from: 2.6, to: 1.6 }]],
       ['years', ['close', { at: [0.45, 0.35], from: 1.02, to: 1.2 }]],
       ['the *whole* reputation show', 'body', 'preserves the full six-act show', 'tile'],
-      ['on *New Year’s Eve*', 'title', "New Year's Eve", 'page'],
+      ['then it hit *Netflix*', 'title', 'premieres on Netflix', 'page'],
     ],
   },
   'vault-midnights-a-sparkling-green-gucci-gown-at-the-golden-globes': {
@@ -47,15 +47,6 @@ export const DAY_SCRIPTS = {
       ['even the *shoes* match', 'body', 'matching checked shoes', ['close', { at: [0.5, 0.3], from: 1.05, to: 1.25 }]],
       ['for *her own* documentary', 'lead', 'premiere of her documentary', 'page'],
       ['years', ['close', { at: [0.52, 0.2], from: 2.2, to: 1.5 }]],
-    ],
-  },
-  'vault-ttpd-2025-grammys-red-carpet-sequined-vivienne-westwood-in-chiefs': {
-    seal: '37e14be02023', ask: 'did you see it right away?',
-    lines: [
-      ['she wore *a letter*', 'lead', 'thigh chain spelling "T"', ['close', { of: 1, at: [0.44, 0.34], from: 1.9, to: 1.3 }]],
-      ['years', ['close', { at: [0.5, 0.2], from: 1.02, to: 1.2 }]],
-      ['just *a T*', 'body', 'dangling a single "T"', 'page'],
-      ['T for *Travis*', 'lead', 'for Travis', ['close', { of: 1, at: [0.44, 0.4], from: 1.05, to: 1.5 }]],
     ],
   },
   'vault-1989-one-show-in-2017-super-saturday-night-in-houston': {
@@ -92,15 +83,6 @@ export const DAY_SCRIPTS = {
       ['years', ['close', { of: 1, at: [0.45, 0.28], from: 1.05, to: 1.3 }]],
       ['she opened *the Grammys*', 'body', 'Opening the Grammys', 'tile'],
       ['with a *whole circus*', 'title', 'The circus-themed Grammy opener', 'page'],
-    ],
-  },
-  'vault-midnights-super-bowl-lviii-a-sheer-corset-area-jeans-and-his-number-in': {
-    seal: 'cc1e86b0bd50', ask: 'did you spot it live?',
-    lines: [
-      ['find the number *87*', 'lead', 'jewelry stamped 87', ['close', { at: [0.51, 0.2], from: 2.4, to: 1.5 }]],
-      ['years', ['close', { of: 1, at: [0.6, 0.4], from: 1.05, to: 1.3 }]],
-      ['her jewelry, *his number*', 'title', 'his number in rubies', 'page'],
-      ['yes, *rubies*', 'title', 'his number in rubies', ['close', { at: [0.5, 0.45], from: 1.02, to: 1.2 }]],
     ],
   },
   'vault-speak-now-mean-wins-two-grammys-the-same-night': {
@@ -158,12 +140,12 @@ export const DAY_SCRIPTS = {
     ],
   },
   'vault-evermore-folklore-makes-her-the-first-woman-to-win-album-of-the-year-': {
-    seal: '212df818245f', ask: 'which song got you first?',
+    seal: '212df818245f', ask: 'which song is yours?',
     lines: [
       ['*no woman* had done this', 'title', 'the first woman to win Album of the Year three times', ['close', { at: [0.5, 0.3], from: 2.2, to: 1.4 }]],
       ['years', ['close', { of: 1, at: [0.42, 0.35], from: 1.05, to: 1.3 }]],
       ['*folklore* made it', 'title', 'folklore makes her the first woman', ['tile', { era: 'folklore' }]],
-      ['Album of the Year, *three times*', 'title', 'win Album of the Year three times', 'page'],
+      ['Album of the Year, *three times*', 'title', 'win Album of the Year three times', ['close', { at: [0.5, 0.3], from: 1.02, to: 1.5 }]],
     ],
   },
   'vault-midnights-the-eras-tour-kicks-off-in-glendale': {

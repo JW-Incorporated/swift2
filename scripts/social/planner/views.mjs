@@ -1,9 +1,10 @@
 // What is seen while a line is said: the ways a piece can look at its story, its clue or an era. Each
 // view is `(len, enter, options)` and puts one shot on the cutting bench (cut.mjs). A view moves from
 // its first frame to its last, so nothing on screen stands still while words are read.
+import { CROSS_ERA as CROSSING } from '../studio/stories.mjs';
 import { HELD, RUN_UP } from './cut.mjs';
 
-const CROSS_ERA = 'The archive files this story under the era it happened in; the clue belongs to the era it led to.';
+const CROSS_ERA = 'The archive files this story under the era it happened in; the piece is about the album it belongs to.';
 /** Under this width a photo is soft edge to edge, so it is shown as a print or barely enlarged. */
 const SMALL = 600;
 /** Seconds one look at a photo may last. */
@@ -15,7 +16,7 @@ const LONG = 2.2;
  */
 export function viewsFor(cut, { look, looksAt = {}, story = null, clue = null, thing = null }) {
   const room = { bg: look.bg, art: look.art, accent: look.accent };
-  const shown = story ? { item: story.id, era: story.eraId } : {};
+  const shown = story ? { item: story.id, era: story.eraId, ...(CROSSING[story.id] === story.eraId ? { crossEra: CROSS_ERA } : {}) } : {};
   const film = (options) => cut.scene(`view${Object.keys(cut.reel.scenes).length}`, options);
   const photoOf = (of = 0) => {
     const photo = story?.photos[of];
@@ -80,7 +81,7 @@ export function viewsFor(cut, { look, looksAt = {}, story = null, clue = null, t
     },
     /** The site held in the hand, for the last words. */
     held(len, enter) {
-      const scene = story && !story.pageHold && story.eraId === look.id
+      const scene = story && !story.pageHold && !CROSSING[story.id] && story.eraId === look.id
         ? { scene: 'story-page', era: look.id, item: story.id, start: 0, distance: 240, seconds: cut.film(len), scale: 3 }
         : clue
           ? { scene: 'decode', era: look.id, clue: clue.id, seconds: cut.film(len), scale: 3 }

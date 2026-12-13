@@ -33,9 +33,11 @@ const words = text(/^[^<>{}\\]{1,64}$/u, 'up to 64 plain characters');
 const spot = tuple(part, part);
 const tilt = number(-12, 12);
 const story = { era: oneOf(ERAS), item: text(ITEM_ID_RE, 'a story id') };
+/** Why a story may stand under an era that is not its own; which may is the studio's list (studio/stories.mjs). */
+const crossEra = text(/^[^<>{}\\]{20,240}$/, 'a reason in 20 to 240 characters');
 const KINDS = {
-  print: [{ photo, focus: spot, ratio: number(0.2, 5) }, { credit: either((v) => (v === null ? () => [] : words)), label: words, tilt, push: part, ...story }],
-  close: [{ photo, focus: spot, from: number(1, 4), to: number(1, 4) }, story],
+  print: [{ photo, focus: spot, ratio: number(0.2, 5) }, { credit: either((v) => (v === null ? () => [] : words)), label: words, tilt, push: part, ...story, crossEra }],
+  close: [{ photo, focus: spot, from: number(1, 4), to: number(1, 4) }, { ...story, crossEra }],
   deal: [{ photos: list(photo, 2, 5), focus: list(spot, 2, 5), every: number(0.1, 1) }],
   gap: [{ start: words, end: words, days: whole(1, 9999), count: number(0.3, 4) }],
   ...Object.fromEntries(['door', 'button', 'countdown', 'letters', 'neon', 'blackout', 'butterflies', 'palms', 'briefcase'].map((kind) => [kind, [{}, { label: text(/^[A-Z0-9a-z.:\n ]{1,24}$/, 'a short label'), count: whole(1, 13) }]])),

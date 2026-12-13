@@ -11,7 +11,7 @@ const DRESS = { at: [0.5, 0.75], from: 1.5, to: 1.05 };
 /** In the first Showgirl portrait: her among the feathers, then all of it. */
 const STAR = { at: [0.42, 0.38], from: 2.8, to: 1.7 };
 const STAGE = { at: [0.42, 0.38], from: 1.5, to: 1.02 };
-const ORANGE = 'vault-tloas-orange-sequins-and-feathers';
+const ORANGE = 'vault-tloas-all-12-tracks-debut-as-the-hot-100s-entire-top-12';
 
 export const CLUE_SCRIPTS = {
   'clue-seven-palm-trees': {
@@ -40,8 +40,8 @@ export const CLUE_SCRIPTS = {
       ['she left through *a door*', 'plant', 'Taylor exited through an orange door', 'thing'],
       ['not the *usual* lift', 'plant', 'instead of the usual lift', 'near'],
       ['fans saw it *immediately*', 'plant', 'a change fans flagged immediately', 'plant'],
-      ['gap', ['close', { at: [0.53, 0.15], from: 2.8, to: 1.8 }]],
-      ['the new era was *orange*', 'payoff', 'a strongly orange visual identity', ['close', { at: [0.5, 0.3], from: 1.4, to: 1.02 }]],
+      ['gap', ['close', { from: 2.4, to: 1.5 }]],
+      ['the new era was *orange*', 'payoff', 'a strongly orange visual identity', ['close', { from: 1.3, to: 1.02 }]],
     ],
   },
   'clue-1989-elevator-eighteen': {
