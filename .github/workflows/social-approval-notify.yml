@@ -44,8 +44,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: social-approval-notify-${{ github.event.pull_request.number || inputs.pr || 'digest' }}
-  cancel-in-progress: true
+  # A run sends one message per post and must get to the end: cancelled halfway it would leave a part of
+  # the set. Two groups, because a waiting run is replaced by the next one in its group, and a push must
+  # never replace the message the judge asked for. A message sent twice is harmless.
+  group: social-approval-notify-${{ github.event_name }}-${{ github.event.pull_request.number || inputs.pr || 'digest' }}
+  cancel-in-progress: false
 
 jobs:
   notify-new:

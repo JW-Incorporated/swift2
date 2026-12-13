@@ -161,3 +161,11 @@ jobs:
             correctness depends on this PR merging; social-ledger is already
             the durable, authoritative copy every reader overlays.
           no-changes-message: "No feedback ledger changes to fold back into main."
+
+      # main is checked out again above, so this is never a PR's copy of the script.
+      - name: Say which reels wait without a message
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
+        run: node scripts/social/withheld-notice.mjs --repo "$GITHUB_REPOSITORY"
