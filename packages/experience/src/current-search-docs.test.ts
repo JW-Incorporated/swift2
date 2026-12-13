@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CurrentItem } from '@swift2/shared';
+import { CURRENT_ITEM_STATUSES, type CurrentItem } from '@swift2/shared';
 import { currentItemSearchDocs } from './current-search-docs';
 import { searchDocs } from './search-index';
 
@@ -35,6 +35,15 @@ describe('currentItemSearchDocs', () => {
     expect(groups.map((g) => g.label)).toEqual(['News']);
     expect(groups[0]!.results[0]!.doc.target).toEqual({ kind: 'current', itemId: 'cma' });
     expect(groups[0]!.results[0]!.doc.snippet).toContain('People');
+  });
+
+  it.each(CURRENT_ITEM_STATUSES)('labels a %s story only when it is not settled, and ranks it the same', (status) => {
+    const [plain] = currentItemSearchDocs([cma]);
+    const [doc] = currentItemSearchDocs([{ ...cma, status }]);
+    const statusLabel = { rumor: 'Rumor — unconfirmed', debunked: 'Debunked', faded: 'Never confirmed or denied' }[
+      status as string
+    ];
+    expect(doc).toStrictEqual(statusLabel ? { ...plain, statusLabel } : plain);
   });
 
   it('matches words from the summary too', () => {

@@ -699,10 +699,18 @@ Rules that must survive edits:
   (`vaultMomentStatus`), so the answer is right before the knowledge sync has
   run (it has no schedule); a row whose story the vault no longer has is at
   most "reported". A rumor note is named "A rumor about “…”". All of it is
-  walked by `clown-moment-status.test.tsx`. Live news has its
-  own status words: a "This week's news" row names a rumor, a debunked or a
-  faded claim (`currentItemRowLabel`). A live item's feed card, search result,
-  countdown banner and link preview still print the headline alone. `era.lyric` is not printed.
+  walked by `clown-moment-status.test.tsx`. `era.lyric` is not printed.
+- **A live item that is a rumor, debunked or faded is labelled wherever its
+  headline is printed**, in the words its opened item uses
+  (`currentItemRowLabel`); `reported` and `confirmed` wear none. The
+  `Qualifier` chip leads the headline in the "This week's news" row, the feed
+  card, the search result and the countdown banner. Where the headline is text
+  only, `currentItemHeadline` puts the label first: the link preview's title
+  (its description and picture text too), the banner's announcement, the opened
+  item's dialog name, and the name of its photo and of an untitled video. The line over the
+  headline, on the card and the opened item, says "Live · source: …" for a labelled
+  item, never "reported by" (`currentItemSourceLine`). Walked by
+  `reader/era/live-item-labels.test.tsx` and `live-share.test.ts`.
 - **The crawl path from `/`** is the era row in `HomeFooter`, shown on the
   era stream only. Do not move it into the shared `SiteFooter`: the app would
   hand a `/era/` link to the browser, and the parity gate compares that footer.

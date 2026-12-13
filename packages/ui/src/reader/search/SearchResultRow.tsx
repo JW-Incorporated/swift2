@@ -23,7 +23,7 @@ import {
 import { useHost } from '../../host/context';
 import { useReader } from '../../snapshot/context';
 import { cn } from '../lib/utils';
-import { QualifierFor } from '../moment/ConfidenceBanner';
+import { Qualifier, QualifierFor } from '../moment/ConfidenceBanner';
 
 const TYPE_ICON: Record<SearchDocType, typeof Search> = {
   era: Compass,
@@ -79,8 +79,23 @@ export const ResultRow = memo(function ResultRow({
         isActive && 'bg-[color:var(--era-surface-2)]',
       )}
     >
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--era-accent)]" aria-hidden />
+      <Icon
+        className={cn(
+          'mt-0.5 h-4 w-4 shrink-0 text-[color:var(--era-accent)]',
+          doc.statusLabel && 'max-[20em]:hidden',
+        )}
+        aria-hidden
+      />
       <span className="min-w-0 flex-1">
+        {/* A live item's label is a phrase, so it has its own line and the title keeps both of its. */}
+        {doc.statusLabel && (
+          <span className="mb-0.5 block leading-tight">
+            <Qualifier
+              label={doc.statusLabel}
+              className="ml-0 text-[color:var(--era-ink)] wrap-anywhere"
+            />{' '}
+          </span>
+        )}
         {/* The qualifier leads, so the clamp can never cut it off; a row that has one gets a
             third line, so a narrow or zoomed row still shows the headline after it. Its words
             are in ink: the accent falls below 4.5:1 on the highlighted row in four eras. */}

@@ -9,7 +9,7 @@ import { useScrollLock } from '../lib/useScrollLock';
 import { useBackDismiss } from '../lib/useBackDismiss';
 import { useFocusTrap } from '../moment/lib/useFocusTrap';
 import { formatFullDate } from '@swift2/experience';
-import { CURRENT_ITEM_STATUS_COPY, outletFor } from '@swift2/experience';
+import { CURRENT_ITEM_STATUS_COPY, currentItemHeadline, currentItemSourceLine } from '@swift2/experience';
 import { eraStyle } from '../lib/theme';
 import { useAppActions } from '../store';
 import { useHost } from '../../host/context';
@@ -75,7 +75,6 @@ export function CurrentItemDetail({
 
   if (!item) return null;
   const status = CURRENT_ITEM_STATUS_COPY[item.status];
-  const outlet = outletFor(item);
   const video = currentItemVideo(item);
   const showImage = !video && Boolean(item.imageUrl) && !imageFailed;
   const paragraphs = splitParagraphs(item.detail);
@@ -114,7 +113,7 @@ export function CurrentItemDetail({
       tabIndex={-1}
       role="dialog"
       aria-modal="true"
-      aria-label={item.headline}
+      aria-label={currentItemHeadline(item)}
       className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-[color:var(--era-bg)]"
       style={eraStyle(era)}
     >
@@ -138,7 +137,7 @@ export function CurrentItemDetail({
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pr-24">
           <span className="text-[11px] font-semibold uppercase tracking-widest text-[color:var(--era-accent)]">
-            Live{outlet ? ` · reported by ${outlet}` : ''}
+            {currentItemSourceLine(item)}
           </span>
           <span
             role="note"
@@ -167,7 +166,7 @@ export function CurrentItemDetail({
           <div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-xl">
             <Image
               src={item.imageUrl!}
-              alt={item.headline}
+              alt={currentItemHeadline(item)}
               fill
               unoptimized={isRemoteUrl(item.imageUrl!)}
               loading="lazy"
