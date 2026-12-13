@@ -5,12 +5,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   MAX_ARTICLE_SOURCES,
-  MAX_CHARS_PER_ARTICLE,
-  articleText,
   fetchArticleText,
   fetchTopArticleTexts,
-  stripHtml,
 } from './fetch-article-text';
+import { MAX_CHARS_PER_ARTICLE } from './article-html';
 
 function htmlResponse(html: string, opts: { ok?: boolean; status?: number; contentType?: string } = {}) {
   return {
@@ -24,73 +22,6 @@ function htmlResponse(html: string, opts: { ok?: boolean; status?: number; conte
 function robotsAllowAll() {
   return { ok: false } as unknown as Response; // non-OK robots.txt -> fail open
 }
-
-describe('stripHtml', () => {
-  it('removes script/style blocks and tags, decodes entities, collapses whitespace', () => {
-    const html = `<html><head><style>.a{color:red}</style></head><body>
-      <script>trackStuff();</script>
-      <h1>Taylor announces   new single</h1>
-      <p>She said it&#39;s &quot;a surprise&quot; &amp; fans are thrilled.</p>
-    </body></html>`;
-    const text = stripHtml(html);
-    expect(text).not.toContain('trackStuff');
-    expect(text).not.toContain('color:red');
-    expect(text).toContain('Taylor announces new single');
-    expect(text).toContain(`a surprise" & fans are thrilled`);
-  });
-
-  it('strips html comments', () => {
-    expect(stripHtml('<p>Real text<!-- hidden note --></p>')).toBe('Real text');
-  });
-
-  it('does not double-unescape: &amp;lt; stays the literal text &lt;', () => {
-    expect(stripHtml('<p>Use &amp;lt;b&amp;gt; for bold</p>')).toBe('Use &lt;b&gt; for bold');
-  });
-});
-
-describe('articleText', () => {
-  const MENU = `<nav><ul>${'<li><a>Celebrity News</a></li>'.repeat(300)}</ul></nav>`;
-  const para = (i: number) => `Taylor told the audience in city number ${i} that the new song was finished that week.`;
-  const story = (from: number, to: number) => Array.from({ length: to - from }, (_, i) => `<p>${para(from + i)}</p>`).join('');
-
-  it('puts the article before the menu that used to fill the cut', () => {
-    const html = `${MENU}<h1>Title</h1>${story(0, 30)}`;
-    expect(stripHtml(html).slice(0, MAX_CHARS_PER_ARTICLE)).not.toContain(para(0));
-    const text = articleText(html);
-    expect(text.startsWith(para(0))).toBe(true);
-    expect(text).toContain(para(29));
-    expect(text.length).toBeLessThanOrEqual(MAX_CHARS_PER_ARTICLE);
-  });
-
-  it('keeps subheadings, quotes and full-sentence list items in order, and leaves menu items and teaser headings out', () => {
-    const html = `${story(0, 12)}<h3>Her Favorite Album</h3><blockquote>Right now, it has to be Folklore.</blockquote>
-      <ul><li>The exhibition opens in Boston on April 10 next year.</li><li>Shopping</li></ul><h3>Ten Gifts Under $20</h3><div>ad</div>${story(12, 45)}`;
-    const text = articleText(html);
-    expect(text).toContain(`${para(11)} Her Favorite Album Right now, it has to be Folklore. The exhibition opens in Boston on April 10 next year. ${para(12)}`);
-    expect(text).not.toContain('Shopping');
-    expect(text).not.toContain('Ten Gifts');
-  });
-
-  it('reads the page as before when the article is not in paragraphs', () => {
-    const article = Array.from({ length: 30 }, (_, i) => para(i)).join(' ');
-    const teasers = Array.from({ length: 40 }, (_, i) => `<p>Read what the neighbours said about garden number ${i} this weekend.</p>`).join('');
-    const html = `<div>${article}</div>${teasers}`;
-    expect(articleText(html)).toBe(stripHtml(html).slice(0, MAX_CHARS_PER_ARTICLE));
-  });
-
-  it('reads paragraphs whose end tags are left out, and does not repeat one shown twice', () => {
-    const text = articleText(`${MENU}${story(0, 45).replaceAll('</p>', '')}<div>footer</div>${story(0, 1)}`);
-    expect(text).toContain(`${para(0)} ${para(1)}`);
-    expect(text.split(para(0))).toHaveLength(2);
-  });
-
-  it.each([
-    ['a meta tag', '<meta property="article:published_time" content="2024-03-05T10:00:00Z">'],
-    ['JSON-LD', '<script type="application/ld+json">{"datePublished": "2024-03-05T10:00:00Z"}</script>'],
-  ])('keeps the publish date from %s, so an old article is still recognised', (_name, tag) => {
-    expect(articleText(`<head>${tag}</head>${MENU}${story(0, 45)}`)).toMatch(/^Published: 2024-03-05\. Taylor told/);
-  });
-});
 
 describe('fetchArticleText', () => {
   afterEach(() => vi.unstubAllGlobals());

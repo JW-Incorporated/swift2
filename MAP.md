@@ -520,6 +520,7 @@ device-identity schema — `platform='web'` devices reuse the entire Phase
 
 | Path | What |
 |---|---|
+| `apps/worker/src/sources/article-html.ts` | Article page to text for the extractor: publish date, then paragraphs and other blocks with sentences, then the whole page; 4,000 characters; one forward pass, so a broken 3 MB page cannot stall the worker |
 | `apps/worker/src/sources/registry.test.ts` | Primary source inventory/adapter coverage and deliberate GDELT exclusion |
 | `apps/worker/src/sources/relevance.ts` | Per-source required-mention filter; keeps shared label feeds Taylor-only in fast and normal cycles; `mentionScope: "title"` for the YouTube channel sources |
 | `apps/worker/src/sources/relevance.test.ts` | Label-feed Taylor mention and unfiltered official-channel coverage |

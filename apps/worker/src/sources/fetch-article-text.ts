@@ -8,7 +8,7 @@
 //
 // No new HTML-parsing dependency is added (apps/worker intentionally has a
 // minimal dependency set — rss-parser is its only content-fetching lib);
-// `stripHtml` below is a deliberately simple, bounded regex pass, good
+// article-html.ts is a deliberately simple, bounded regex pass, good
 // enough to hand the extraction LLM real paragraph text instead of markup.
 // It does not need to be a perfect readability extractor — the extraction
 // model is already instructed to ground facts only in what it's given and
@@ -18,13 +18,12 @@
 // the extent it invents anything.
 
 import { SOURCE_TIERS, type SourceTier } from '@swift2/shared/news';
+import { articleText } from './article-html';
 
 /** Hard per-request timeout — a hung publisher connection must not stall extraction. */
 const FETCH_TIMEOUT_MS = 5_000;
 /** Card 2's "top 1-3 publisher sources" bound. */
 export const MAX_ARTICLE_SOURCES = 3;
-/** Per-article cap so one long page cannot crowd out the rest of the prompt. */
-export const MAX_CHARS_PER_ARTICLE = 4_000;
 /** Refuse to buffer an unreasonably large response body before even stripping tags. */
 const MAX_RESPONSE_BYTES = 3_000_000;
 
@@ -78,81 +77,6 @@ async function robotsAllow(url: string, fetchImpl: typeof fetch): Promise<boolea
   } catch {
     return true; // robots.txt unreachable/unparseable — fail open, never block on this
   }
-}
-
-function withoutHiddenBlocks(html: string): string {
-  return html
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<(script|style|noscript|svg|head)[\s\S]*?<\/\1>/gi, ' ');
-}
-
-const BLOCK_START = /<(p|li|blockquote|h[2-4])(?=[\s>])[^>]{0,2000}>/gi;
-/** Where a block ends: its own end tag, or the next block when the page leaves the end tag out. */
-const BLOCK_END = /<\/(?:p|li|blockquote|h[2-4])\s*>|<\/?(?:div|section|article|aside|main|footer|header|nav|form|table|ul|ol|dl|figure|h[156])\b/i;
-/** Below these shares of the plain cut's prose (all of it, or the part naming her), the article is not in the blocks: it sits in a bare `<div>`, and the blocks are site text or teasers for other stories. */
-const MIN_PROSE_SHARE = 0.8;
-const MIN_NAMED_SHARE = 0.7;
-const NAMES_HER = /\b(?:Taylor|Swift)\b/;
-
-/** How much of a text is sentences (that match `about`); menus and link lists have no full stops. */
-function proseLength(text: string, about?: RegExp): number {
-  return text.split(/(?<=[.!?]["”’']?)\s+/)
-    .filter((part) => part.length >= 40 && part.length <= 600 && /[.!?]["”’']?$/.test(part) && (!about || about.test(part)))
-    .reduce((sum, part) => sum + part.length, 0);
-}
-
-/** The page's own publish date: the visible one sits in the header, which the blocks leave out, and an old article is recognised by it. */
-function publishedLine(html: string): string {
-  const meta = /<meta\b[^>]{0,500}article:published_time[^>]{0,500}>/i.exec(html)?.[0] ?? /"datePublished"\s{0,9}:\s{0,9}"[^"]{0,60}"/.exec(html)?.[0];
-  const date = /\b20\d\d-\d\d-\d\d/.exec(meta ?? '')?.[0];
-  return date ? `Published: ${date}. ` : '';
-}
-
-/**
- * The part of a page worth the per-article budget: its paragraphs, subheadings, quotes and full-sentence list
- * items first, then the whole page if there is room. Menus used to come first and push the article out of the cut.
- * A page whose blocks hold clearly less prose than the plain cut is read as before.
- */
-export function articleText(html: string): string {
-  const whole = stripHtml(html);
-  const visible = withoutHiddenBlocks(html);
-  const starts = [...visible.matchAll(BLOCK_START)];
-  const blocks = new Set<string>();
-  starts.forEach((start, i) => {
-    const raw = visible.slice(start.index + start[0].length, starts[i + 1]?.index);
-    const end = raw.search(BLOCK_END);
-    const text = stripHtml(end < 0 ? raw : raw.slice(0, end));
-    const tag = start[1]!.toLowerCase();
-    // A heading counts when text follows it directly; a list item when it is a sentence. The rest are menus and teasers.
-    const wanted = tag.startsWith('h') ? /^(?:p|blockquote)$/i.test(starts[i + 1]?.[1] ?? '') && !stripHtml(raw.slice(Math.max(end, 0)))
-      : tag !== 'li' || proseLength(text) > 0;
-    if (text && wanted) blocks.add(text);
-  });
-  const plain = whole.slice(0, MAX_CHARS_PER_ARTICLE);
-  const first = `${publishedLine(html)}${[...blocks].join(' ')} ${whole}`.slice(0, MAX_CHARS_PER_ARTICLE).trim();
-  const missed = proseLength(first) < MIN_PROSE_SHARE * proseLength(plain)
-    || proseLength(first, NAMES_HER) < MIN_NAMED_SHARE * proseLength(plain, NAMES_HER);
-  return missed ? plain : first;
-}
-
-/** Strips a page down to visible text — removes script/style/noscript blocks
- * and tags, decodes the handful of entities real article HTML actually
- * uses, and collapses whitespace. Deliberately not a readability algorithm
- * (no main-content detection) — see the file header for why that's an
- * acceptable, intentional bound here. */
-export function stripHtml(html: string): string {
-  const withoutTags = withoutHiddenBlocks(html).replace(/<[^>]+>/g, ' ');
-  // `&amp;` is decoded LAST so an escaped entity like `&amp;lt;` stays the
-  // literal text `&lt;` instead of being double-unescaped to `<` (CodeQL
-  // js/double-escaping).
-  const decoded = withoutTags
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&');
-  return decoded.replace(/\s+/g, ' ').trim();
 }
 
 /** Fetches and strips one article's readable body text. Returns null — never
