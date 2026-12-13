@@ -213,7 +213,7 @@ export function pickBannerCandidate(
 export const CURRENT_ITEM_STATUS_COPY: Record<CurrentItemStatus, { label: string; blurb: string }> = {
   rumor: {
     label: 'Rumor — unconfirmed',
-    blurb: 'Circulating among fans, not yet reported by a news outlet.',
+    blurb: 'Unverified talk. Not confirmed by Taylor, her team, or an official source.',
   },
   reported: {
     label: 'Reported — not confirmed',
