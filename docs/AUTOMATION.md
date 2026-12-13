@@ -83,7 +83,7 @@ purpose" in the daily run summary (`scripts/ops/lane-pause.mjs`).
 | `TIDEWATCH_REPORT_ENABLED` | `tidewatch-shadow-report` | a daily shadow-week report nobody acts on. The collector `tidewatch` keeps running, and the watchdog took over this lane's two collector alarms (nothing started for 2 hours, 3 failed sweeps in 6 hours; `scripts/watchdog/tidewatch-check.mjs`). Its third, router-versus-classifier disagreement, is off while paused | nothing |
 | `AWARENESS_LANE_ENABLED` | `community-awareness-scan`, `community-draft-replies`, `community-awareness-deliver` | Reddit blocks the runners, 0 threads found | a home relay; also set `COMMUNITY_REPLIES_ENABLED`, which reads the owner's ✅/❌ |
 | `COMMUNITY_REPLIES_ENABLED` | `routine-community-answerer`, `community-reaction-poll` | no leads to draft, no cards to read | nothing; leads `community-inbox` files meanwhile wait as `new` |
-| `COMMUNITY_CRAWL_ENABLED` | `community-crawl` | Reddit answers 429 on every sub, 0 bundles. **Not paused by the merge alone:** this switch was already `true` on 2026-12-12, so the lane keeps running until it is set to `false` | a home relay |
+| `COMMUNITY_CRAWL_ENABLED` | `community-crawl` | Reddit answers 429 on every sub, 0 bundles. This switch was `true` until it was set to `false` on 2026-12-13 01:43Z (`docs/ops/switch-ledger.md`) | a home relay |
 | `MOBILE_AUTO_RELEASE_ENABLED` | `mobile-release` **on push only**; manual dispatch still works | the app has no public users | nothing; then dispatch it once to catch up |
 
 **Resume:** `node scripts/ops/set-switch.mjs <SWITCH> true --reason "..."` and commit the
