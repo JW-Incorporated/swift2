@@ -114,6 +114,7 @@ import { isStoryItem, validateStoryItem } from './lib/story-item.mjs';
 import { lateStory } from './lib/story-lead.mjs';
 import { mediaReader } from './lib/media-file.mjs';
 import { checkJudge, judgeEnforcement } from './lib/judge-rubric.mjs';
+import { judgeRequired } from './lib/made-by.mjs';
 import { checkImageReuse } from './lib/image-reuse.mjs';
 import { buildLedger, fingerprintMedia, readLedger } from './lib/image-ledger.mjs';
 import { fingerprintEngineMissing } from './lib/image-fingerprint.mjs';
@@ -1302,7 +1303,7 @@ async function main() {
   let hadFindings = false;
   let hadWarnings = false;
   for (const target of targets) {
-    const findings = await checkDraft(target, { allQueue, allPosted, openerContext, recentIg, activeLessonIds: ACTIVE_LESSON_IDS, imageContext, requireJudge: enforcement.requireJudge, judgeKey: enforcement.key });
+    const findings = await checkDraft(target, { allQueue, allPosted, openerContext, recentIg, activeLessonIds: ACTIVE_LESSON_IDS, imageContext, requireJudge: judgeRequired(target.data, enforcement), judgeKey: enforcement.key });
     // A warning (currently only checkLength's over-270-but-within-280 case)
     // is advisory: it prints, but never flips the exit code on its own — see
     // WARNING_PREFIX/isWarningFinding. Any non-warning finding is a hard

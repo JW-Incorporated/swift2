@@ -160,6 +160,14 @@ Details: `docs/social/carousels.md`.
 
 **Why.** The owner's 2026-12-12 go-ahead: every era and every story gets its own indexable, shareable page. **Not checked:** the Vercel plan's function allowance (spec §7). A crawler fetching every page daily adds about 25,000 invocations a month.
 
+## 2026-12-13 — A piece the planner made needs no self-critique, but always the judge
+
+**Decision (Claude, reversible; not the owner's).** A reel, a carousel or a daily story may come without Tree's self-critique if it says openly that a script made it: `madeBy: "planner"`. Then the record of the independent judge, on exactly this content and with every score at the bar, is required in the draft check on the way to an approval, for every stamp (Tree's and the owner's), for the merge and for the post. A missing `SOCIAL_JUDGE_KEY` refuses it too.
+
+**Why.** The critique asks the drafter to score its own work. A script has no opinion, so the scores would be invented, and an invented score is worse than none. The judge reads the piece either way.
+
+**How it holds.** `scripts/social/lib/made-by.mjs`. The judge's signature is checked where a stamp is written, so `social-approval-poll.yml` now gets the judge's key as well. The approval signs the field and the judge's record, and every later reader of an approval asks for the record again. A planner's piece that carries scores of its own is refused. **Photos do not change:** the critique rule stays, and a photo with the field is refused.
+
 ## 2026-12-13 — TikTok becomes a channel: policy and crisis stop for @long.live.taylor2
 
 **Decision.** TikTok is an outlet for our finished videos (owner, 2026-12-13: he created and connected the account for this). This is the entry `docs/agents/tree.md` invariant 7 requires before a channel may be used. The rules below and the way we connect are Claude's, reversible. The code is `scripts/social/lib/platforms-tiktok.mjs`; nothing calls it yet, and Tree still plans no TikTok (invariant 5) until the poster step lands.

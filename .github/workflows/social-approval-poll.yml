@@ -103,6 +103,8 @@ jobs:
           DISCORD_TREE_FACEBOOK_CHANNEL_ID: ${{ vars.DISCORD_TREE_FACEBOOK_CHANNEL_ID }}
           SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
           SOCIAL_APPROVAL_KEY: ${{ secrets.SOCIAL_APPROVAL_KEY }}
+          # Only to check the judge's signature on a piece the planner made (lib/made-by.mjs).
+          SOCIAL_JUDGE_KEY: ${{ secrets.SOCIAL_JUDGE_KEY }}
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
           REPO: ${{ github.repository }}
         run: node scripts/social/social-approval-poll.mjs

@@ -61,6 +61,7 @@ import { isReelItem, judgedContent } from './lib/reel-item.mjs';
 import { judgeReel } from './lib/reel-judge.mjs';
 import { isCarouselItem } from './lib/carousel-item.mjs';
 import { isStoryItem } from './lib/story-item.mjs';
+import { plannerMade } from './lib/made-by.mjs';
 
 const MODEL_PATTERN = /^[a-z0-9.-]+$/;
 
@@ -118,7 +119,8 @@ export function signItem(item, file, key) {
 
 /** Judges one parsed draft; returns `{ item, outcome }` where item has `critique.judge` set on success. */
 export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () => new Date(), key = '', file = '', siteItemLookup, reelJudge = judgeReel, carouselJudge, storyJudge, root } = {}) {
-  if (item?.critique === null || typeof item?.critique !== 'object' || typeof item.body !== 'string') {
+  const own = plannerMade(item) && item.critique === undefined;
+  if ((!own && (item?.critique === null || typeof item?.critique !== 'object')) || typeof item.body !== 'string') {
     return { item, outcome: { status: 'invalid', reason: 'draft has no critique object or body' } };
   }
   if (alreadyJudged(item, model, { key, file })) return { item, outcome: { status: 'skipped', reason: 'already judged' } };
