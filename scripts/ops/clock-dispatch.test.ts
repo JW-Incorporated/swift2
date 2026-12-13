@@ -118,7 +118,7 @@ describe('clock-table.json', () => {
   it('names only real, dispatchable workflows', () => {
     expect(TABLE.map((e: { workflow: string }) => e.workflow)).toEqual([
       'bot-failure-triage.yml', 'watchdog.yml', 'routine-marjorie-ops.yml', 'news-worker.yml',
-      'routine-news-triage.yml', 'routine-tree-daily-draft.yml', 'tidewatch.yml', 'tidewatch.yml', 'marjorie-status.yml', 'auto-merge-keepup.yml',
+      'routine-news-triage.yml', 'routine-tree-daily-draft.yml', 'routine-vault-run.yml', 'tidewatch.yml', 'tidewatch.yml', 'marjorie-status.yml', 'auto-merge-keepup.yml',
       'social-approval-poll.yml', 'social-judge-sweep.yml', 'community-reaction-poll.yml', 'social-poster.yml', 'social-event-status.yml', 'concert-photo-sourcing.yml',
       'tidewatch-shadow-report.yml', 'tidewatch-shadow-report.yml',
     ]);
@@ -128,6 +128,19 @@ describe('clock-table.json', () => {
       expect(readFileSync(f, 'utf8')).toMatch(/^ {2}workflow_dispatch:/m);
       expect(e.minGapMinutes).toBeGreaterThan(0);
     }
+  });
+
+  it('starts the Vault Run once a day, ignoring the backup cron in its gap check', () => {
+    const row = TABLE.find((e: { workflow: string }) => e.workflow === 'routine-vault-run.yml');
+    const at = (time: string, runs: object[]) => {
+      const gh = (args: string[]) => (args[0] === 'run' ? JSON.stringify(runs) : '');
+      return clockDispatch({ gh, repo: 'o/r', now: Date.parse(time), log: () => {}, table: [row] })[0].result;
+    };
+    const clock = { createdAt: '2026-12-13T16:10:00Z', event: 'workflow_dispatch', displayTitle: 'routine-vault-run' };
+    const cron = { createdAt: '2026-12-14T15:50:00Z', event: 'schedule', displayTitle: 'routine-vault-run (backup cron)' };
+    expect(at('2026-12-13T16:05:00Z', [])).toBe('skipped');
+    expect(at('2026-12-13T23:59:00Z', [clock])).toBe('skipped');
+    expect(at('2026-12-14T16:08:00Z', [cron, clock])).toBe('dispatched');
   });
 
   it('gates scheduled Tidewatch before setup and scopes classifier credentials', () => {
