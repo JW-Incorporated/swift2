@@ -74,7 +74,8 @@
 // counter, social/failed/ and the `ambiguous` rule are otherwise unchanged.
 //
 // Reels are not handled here: an approved `mediaKind: "reel"` item goes to
-// lib/reel-lane.mjs, which has its own slot, records and rules.
+// lib/reel-lane.mjs, which has its own slot, records and rules. Carousels go to
+// lib/carousel-lane.mjs in the same way, after the reels.
 //
 // Environment overrides (all for tests only, never set in the workflow):
 //   SOCIAL_ROOT             — repo root to read social/** from.
@@ -114,8 +115,10 @@ import { postVideoToX, postVideoToInstagram } from './lib/platforms-video.mjs';
 import { makeGraph, scrub } from './lib/reply-sources.mjs';
 import { asPosterItem, isVideoItem } from './lib/video-item.mjs';
 import { mediaReader } from './lib/media-file.mjs';
-import { isReelItem, validateReelItem } from './lib/reel-item.mjs';
+import { hasOwnLane, isReelItem, validateReelItem } from './lib/reel-item.mjs';
+import { isCarouselItem, validateCarouselItem } from './lib/carousel-item.mjs';
 import { runReelLane } from './lib/reel-lane.mjs';
+import { REEL_STATE_DIR } from './lib/reel-ledger.mjs';
 import { reelAdapters } from './lib/platforms-reel.mjs';
 import { liveFreeze } from './lib/live-freeze.mjs';
 import { loadStrategyParams } from './lib/strategy-params.mjs';
@@ -349,6 +352,7 @@ export async function main() {
   // everything below (see isValidScheduledAt's docstring in lib/queue.mjs).
   const validQueued = [];
   const reels = [];
+  const carousels = [];
   for (const entry of queued) {
     if (!isValidScheduledAt(entry.data)) {
       const failureReason = `Invalid or missing "scheduledAt" (${JSON.stringify(entry.data.scheduledAt)}) — this item could never become due or stale, so it would have sat unprocessed forever.`;
@@ -401,6 +405,16 @@ export async function main() {
       continue;
     }
 
+    if (isCarouselItem(entry.data)) {
+      const findings = validateCarouselItem(entry.data, { file: entry.file });
+      if (!findings.length) carousels.push(entry);
+      else {
+        const failureReason = `This carousel cannot be posted: ${findings.join(' ')}`;
+        await moveToFailed(failedDir, entry, { ...entry.data, failureReason, lastAttemptAt: now.toISOString() });
+        outcomes.push({ kind: OUTCOME.FAILED, file: entry.file, platform: 'carousels', error: failureReason });
+      }
+      continue;
+    }
     if (!isReelItem(entry.data)) {
       validQueued.push(entry);
       continue;
@@ -419,14 +433,29 @@ export async function main() {
 
   // Reels after the photos, in their own lane with their own slot (lib/reel-lane.mjs).
   // Nothing that goes wrong there may hide what the photo part did.
+  const photoPosted = outcomes.some((o) => o.kind === OUTCOME.POSTED);
+  let reelSent = true; // unless the lane says otherwise
   try {
-    const photoPosted = outcomes.some((o) => o.kind === OUTCOME.POSTED);
-    await runReelLane({ root, queued: reels, now, params: loadStrategyParams(root), outcomes, adapters: reelAdapters(), isFrozen: liveFreeze(), photoPosted });
+    reelSent = await runReelLane({ root, queued: reels, now, params: loadStrategyParams(root), outcomes, adapters: reelAdapters(), isFrozen: liveFreeze(), photoPosted });
   } catch (err) {
     console.error(`social-poster: the reel lane stopped: ${sanitizeLastError(err)}`);
     outcomes.push({ kind: OUTCOME.FAILED, file: 'reel lane', platform: 'reels', error: `the reel lane stopped: ${sanitizeLastError(err)}` });
   }
+  await postCarousels({ root, queued: carousels, now, outcomes, busy: photoPosted || reelSent });
   return finish(outcomes, { abortReason });
+}
+
+/** The carousel part, last. Without a carousel in the queue or left open by an earlier run it does nothing and loads nothing. */
+async function postCarousels({ root, queued, now, outcomes, busy }) {
+  const left = await readdir(path.join(root, 'social', REEL_STATE_DIR)).catch(() => []);
+  if (!queued.length && !left.some((f) => f.startsWith('carousel-'))) return;
+  try {
+    const [{ carouselFormat }, { carouselAdapters }] = await Promise.all([import('./lib/carousel-lane.mjs'), import('./lib/platforms-carousel.mjs')]);
+    await runReelLane({ root, queued, now, params: loadStrategyParams(root), outcomes, adapters: carouselAdapters(), isFrozen: liveFreeze(), photoPosted: busy, format: carouselFormat() });
+  } catch (err) {
+    console.error(`social-poster: the carousel lane stopped: ${sanitizeLastError(err)}`);
+    outcomes.push({ kind: OUTCOME.FAILED, file: 'carousel lane', platform: 'carousels', error: `the carousel lane stopped: ${sanitizeLastError(err)}` });
+  }
 }
 
 /** The photo part of a run. Returns `{ abortReason }` when due work could not be attempted at all. */
@@ -434,7 +463,7 @@ async function postPhotos({ validQueued, outcomes, now, postedDir, failedDir }) 
 
   // `required` — fail closed. See readJsonDir's docstring and issue #2031:
   // this read IS the dedupe source of truth, so it must never degrade to [].
-  const allPosted = (await readJsonDir(postedDir, { required: true })).filter((p) => !isReelItem(p.data));
+  const allPosted = (await readJsonDir(postedDir, { required: true })).filter((p) => !hasOwnLane(p.data));
   const allPostedData = allPosted.map((p) => p.data);
   const postedToday = countPostedToday(allPostedData, now);
   const newsPostedToday = countNewsPostedToday(allPostedData, now);

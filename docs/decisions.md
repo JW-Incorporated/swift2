@@ -23,6 +23,19 @@ approval-values: {"REEL_PLAN_ACCEPTED":false,"OWNER_APPROVES_FIRST":5,"REEL_APPR
 
 ---
 
+## 2026-12-13 — Carousels: drawn slides in Git LFS, words copied from the archive, the reel lane sends them
+
+**Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A carousel is 5 to 8 typographic slides. A fact slide copies a confirmed archive story word for word, and that is checked again right before sending. The reel lane sends it, with its own switch (`SOCIAL_CAROUSEL_ENABLED`), record names and weekly limit; a photo or a reel in the same run always goes first.
+
+- **Slides are in Git LFS, unlike reels.** About 80 MB a year, on the host every photo post already uses. An LFS object cannot be deleted alone, which was the reason against it for 4 GB a year of video.
+- **The era art is a backdrop here.** The ban of 2026-08-12 is on a bare era tile as the whole picture. It stays.
+- **A handled withdrawal is written in `social/withdrawn-handled.json`,** because posted records are append-only.
+- **Open, for the owner:** who approves a carousel, as for reels.
+
+Details: `docs/social/carousels.md`.
+
+---
+
 ## 2026-12-13 — Reels: the video lives in a GitHub release, and the record key is piece + platform
 
 **Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A finished reel is an asset of the release `social-reels`, deleted 30 days after upload. The queue item holds its SHA-256, which the approval signs and the poster checks before it sends the bytes.

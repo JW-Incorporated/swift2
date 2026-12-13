@@ -18,7 +18,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { cardSidecarPath } from './lib/draft-taste.mjs';
-import { isReelItem } from './lib/reel-item.mjs';
+import { hasOwnLane, isReelItem } from './lib/reel-item.mjs';
 import { REEL_PLAN_ACCEPTED } from './lib/reel-policy.mjs';
 import { isTreeDraftRef } from './lib/tree-draft-ref.mjs';
 
@@ -133,6 +133,9 @@ export function evaluateGate({ actor, pr, commitAuthors, changes, drafts }) {
     // Open decision of the owner: may Tree approve reels? Until he says so, no (docs/social/reels.md).
     // With the plan accepted, stamp-tree-auto.mjs decides: it holds the key that proves the owner's first approvals.
     if (isReelItem(item) && !REEL_PLAN_ACCEPTED) fail(`${q}: a reel is not approved by this workflow; nobody has decided yet that it may be`);
+    if (hasOwnLane(item) && !isReelItem(item)) fail(`${q}: a carousel is not approved by this workflow; nobody has decided yet that it may be`);
+    // Stays when reels and carousels are opened to Tree: whether a quote proves a claim is a person's call.
+    if (item.claims !== undefined) fail(`${q}: it backs a big claim with quotes (\`claims\`); only the owner may approve that`);
     for (const m of referencedMedia(item)) referenced.add(m);
   }
   for (const m of mediaFiles) {

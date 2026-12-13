@@ -6,7 +6,7 @@
 // BEFORE the publish call, so a killed run leaves a question to settle, not a hole.
 import { rm } from 'node:fs/promises';
 import { hoursOverdue, sanitizeLastError, utcDateOnly } from './queue.mjs';
-import { compareReels, reelDeadline, reelRecordName } from './reel-item.mjs';
+import { compareReels, isReelItem, reelDeadline, reelRecordName } from './reel-item.mjs';
 import { openReelLedger, pieceOf } from './reel-ledger.mjs';
 import { downloadReel, withReelFile } from './reel-store.mjs';
 import { OUTCOME } from './run-report.mjs';
@@ -29,20 +29,41 @@ const freezeUnread = async () => {
 export const reelsEnabled = (env, params) => env.SOCIAL_VIDEO_ENABLED === 'true' && params.media.allowedKinds.includes('reel');
 export const reelDailyCap = (params) => Math.min(Math.max(0, params.reels.maxPerPlatformPerDay), REEL_HARD_DAILY_MAX);
 
+/** What the lane needs to know about one kind of piece. lib/carousel-lane.mjs has the other one. */
+export const REEL_FORMAT = {
+  noun: 'reel',
+  owns: isReelItem,
+  idOf: (item) => item.reelId,
+  enabled: reelsEnabled,
+  off: 'reels are switched off (SOCIAL_VIDEO_ENABLED and media.allowedKinds in social/strategy-params.json must both allow them). Left in the queue.',
+  perDay: reelDailyCap,
+  perWeek: () => Infinity,
+  /** The approved bytes. A throw with code CHANGED is final; any other one means: try again later. */
+  load: downloadReel,
+  withFile: withReelFile,
+};
+/** Monday 00:00 UTC of the week of `at`, in ms. */
+const weekOf = (at) => {
+  const day = new Date(at);
+  return Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
+};
+
 /**
  * Runs the lane once. `queued` = `[{ full, data }]`, approved and sound. At most one
  * piece is sent per run, and none in a run that already posted a photo.
  * Pushes to `outcomes`; a thrown error is one outlet's outcome, never the run's.
+ * Returns true when it started to send a piece, so that a later lane waits.
  */
-export async function runReelLane({ root, queued, now = new Date(), env = process.env, params, outcomes, adapters, isFrozen = freezeUnread, photoPosted = false, clock = Date.now, sleep, log = console.log }) {
-  const ledger = await openReelLedger({ root, now, required: queued.length > 0 });
+export async function runReelLane({ root, queued, now = new Date(), env = process.env, params, outcomes, adapters, isFrozen = freezeUnread, photoPosted = false, format = REEL_FORMAT, clock = Date.now, sleep, log = console.log }) {
+  const { noun, idOf } = format;
+  const ledger = await openReelLedger({ root, now, required: queued.length > 0, owns: format.owns, idOf });
   const clean = (err) => scrub(scrub(err?.message ?? err, env.IG_ACCESS_TOKEN), env.ZERNIO_API_KEY);
-  const report = (kind, item, platform, rest) => outcomes.push({ kind, file: reelRecordName(item.reelId, platform), platform, ...rest });
+  const report = (kind, item, platform, rest) => outcomes.push({ kind, file: reelRecordName(idOf(item), platform), platform, ...rest });
 
   const succeed = async (item, platform, result) => {
     const record = await ledger.recordPosted(item, platform, result);
     report(OUTCOME.POSTED, item, platform, { url: record.url ?? '(no address returned)' });
-    log(`social-poster: reel ${reelRecordName(item.reelId, platform)} is live -> ${record.url}`);
+    log(`social-poster: ${noun} ${reelRecordName(idOf(item), platform)} is live -> ${record.url}`);
   };
   const fail = async (item, platform, attempts, reason) => {
     await ledger.recordFailed(item, platform, attempts, reason);
@@ -54,14 +75,14 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     const age = (now.getTime() - Date.parse(record.lastAttemptAt)) / 3_600_000;
     if (age * 60 < SETTLE_AFTER_MINUTES) return;
     const item = pieceOf(record);
-    const stillQueued = queued.some((q) => q.data.reelId === record.reelId);
+    const stillQueued = queued.some((q) => idOf(q.data) === idOf(record));
     const missing = await adapters[platform].missing(env);
     const look = missing.length ? { state: 'unknown', reason: `missing ${missing.join(', ')}` } : await adapters[platform].settle({ item, env, sleep, log }, handle);
     if (look.state === 'live') await succeed(item, platform, look);
     else if (look.state === 'absent' && stillQueued && attempts < REEL_MAX_ATTEMPTS) {
       // One more try, and that one is the last.
       await ledger.recordOpen(item, platform, 'retrying', { attempts: REEL_MAX_ATTEMPTS - 1, reason: 'an unclear try turned out not to be live' });
-      log(`social-poster: reel ${item.reelId} is not live on ${platform}; it gets one more try.`);
+      log(`social-poster: ${noun} ${idOf(item)} is not live on ${platform}; it gets one more try.`);
     } else if (look.state === 'absent') await fail(item, platform, attempts, 'the last try turned out not to be live, and no try is left');
     else if (age >= GIVE_UP_SETTLING_HOURS) await fail(item, platform, attempts, `it could not be found out in ${GIVE_UP_SETTLING_HOURS} h whether this is live (${clean(look.reason)}). It will not be sent again; check the account by hand`);
     else report(OUTCOME.SKIPPED, item, platform, { error: `held: it may be live on ${platform} and that could not be settled (${clean(look.reason)}). It is not sent again`, overdueHours: age });
@@ -75,10 +96,10 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
 
   // 2. The queue, in order: news, dated, the rest.
   const today = utcDateOnly(now);
-  const cap = reelDailyCap(params);
-  const usedToday = (platform, reelId) => {
+  const [cap, weekCap] = [format.perDay(params), format.perWeek(params)];
+  const used = (platform, id, within) => {
     const days = [...[...ledger.posted.values()].map((r) => [r, r.postedAt]), ...[...ledger.open.values()].filter((r) => r.state === 'unclear').map((r) => [r, r.lastAttemptAt])];
-    return days.filter(([r, at]) => r.platform === platform && r.reelId !== reelId && utcDateOnly(at) === today).length;
+    return days.filter(([r, at]) => r.platform === platform && idOf(r) !== id && within(at)).length;
   };
   let sent = false;
 
@@ -100,12 +121,12 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
       continue;
     }
     if (Date.parse(item.scheduledAt) > now.getTime()) continue;
-    if (!reelsEnabled(env, params)) {
-      for (const platform of open) report(OUTCOME.SKIPPED, item, platform, { error: 'reels are switched off (SOCIAL_VIDEO_ENABLED and media.allowedKinds in social/strategy-params.json must both allow them). Left in the queue.', overdueHours });
+    if (!format.enabled(env, params)) {
+      for (const platform of open) report(OUTCOME.SKIPPED, item, platform, { error: format.off, overdueHours });
       continue;
     }
     if (sent || photoPosted) {
-      log(`social-poster: reel ${item.reelId} waits for a later run (one post per run).`);
+      log(`social-poster: ${noun} ${idOf(item)} waits for a later run (one post per run).`);
       continue;
     }
 
@@ -113,7 +134,8 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     for (const platform of open) {
       const missing = await adapters[platform].missing(env);
       if (missing.length) report(OUTCOME.SKIPPED, item, platform, { error: `${platform} is not set up (missing ${missing.join(', ')}). The other outlets go on.`, overdueHours });
-      else if (usedToday(platform, item.reelId) >= cap) log(`social-poster: reel ${item.reelId} waits: ${platform} has had its ${cap} reel(s) today.`);
+      else if (used(platform, idOf(item), (at) => utcDateOnly(at) === today) >= cap) log(`social-poster: ${noun} ${idOf(item)} waits: ${platform} has had its ${cap} ${noun}(s) today.`);
+      else if (used(platform, idOf(item), (at) => weekOf(at) === weekOf(now)) >= weekCap) log(`social-poster: ${noun} ${idOf(item)} waits: ${platform} has had its ${weekCap} ${noun}(s) this week.`);
       else ready.push(platform);
     }
     if (!ready.length) continue;
@@ -122,12 +144,12 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
       // Fewest tries first, so a failing outlet cannot keep TikTok waiting. A tie goes to the others.
       const tries = (p) => recordOf(p)?.attempts ?? 0;
       ready = Math.min(...others.map(tries)) <= tries(SLOW) ? others : [SLOW];
-      log(`social-poster: reel ${item.reelId} goes to ${ready.join(' and ')} in this run; the rest follows in a later one.`);
+      log(`social-poster: ${noun} ${idOf(item)} goes to ${ready.join(' and ')} in this run; the rest follows in a later one.`);
     }
 
     let bytes;
     try {
-      bytes = await downloadReel(item);
+      bytes = await format.load(item);
     } catch (err) {
       for (const platform of open) {
         if (err.code === 'CHANGED') await fail(item, platform, recordOf(platform)?.attempts ?? 0, `refused: ${err.message}. Nothing was sent`);
@@ -138,10 +160,10 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     }
 
     sent = true;
-    await withReelFile(bytes, async (file) => {
+    await format.withFile(bytes, async (file) => {
       for (const platform of ready) {
         if (clock() - now.getTime() > START_WITHIN_MINUTES * 60_000) {
-          log(`social-poster: this run has taken long enough; reel ${item.reelId} goes to ${platform} in a later one.`);
+          log(`social-poster: this run has taken long enough; ${noun} ${idOf(item)} goes to ${platform} in a later one.`);
           break;
         }
         const adapter = adapters[platform];
@@ -154,7 +176,7 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
           // A lost run leaves no record at all, so the outlet itself is asked first.
           const already = await adapter.find(ctx);
           if (already.state === 'live') {
-            log(`social-poster: reel ${item.reelId} is already on ${platform}; recording it instead of posting.`);
+            log(`social-poster: ${noun} ${idOf(item)} is already on ${platform}; recording it instead of posting.`);
             await succeed(item, platform, already);
             continue;
           }
@@ -166,7 +188,7 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
           const prepared = await adapter.prepare(ctx);
           const frozen = await isFrozen().catch((err) => `unknown (${clean(err)})`);
           if (frozen) throw Object.assign(new Error(frozen === true ? 'SOCIAL_FREEZE is set' : `SOCIAL_FREEZE is ${frozen}`), { code: 'FROZEN' });
-          await ledger.recordOpen(item, platform, 'unclear', { attempts, reason: 'the run stopped during the publish call; the reel may be live', handle: prepared });
+          await ledger.recordOpen(item, platform, 'unclear', { attempts, reason: `the run stopped during the publish call; the ${noun} may be live`, handle: prepared });
           handle = prepared;
           result = await adapter.publish(ctx, handle);
           await succeed(item, platform, result);
@@ -183,7 +205,7 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
             const id = err.postId ?? result?.id;
             await ledger.recordOpen(item, platform, 'unclear', { attempts, reason, handle: { ...handle, ...(id ? { postId: id } : {}) } }).catch(() => {});
             if (err.pending) report(OUTCOME.SKIPPED, item, platform, { error: `sent; ${platform} has not given its public address yet. A later run looks it up`, overdueHours: 0 });
-            else report(OUTCOME.FAILED, item, platform, { attempts, unclear: true, error: `UNCLEAR, the reel may be live, and it is not sent again until that is settled: ${reason}` });
+            else report(OUTCOME.FAILED, item, platform, { attempts, unclear: true, error: `UNCLEAR, the ${noun} may be live, and it is not sent again until that is settled: ${reason}` });
           } else if (attempts >= REEL_MAX_ATTEMPTS) await fail(item, platform, attempts, `failed ${attempts} time(s): ${reason}`);
           else {
             await ledger.recordOpen(item, platform, 'retrying', { attempts, reason, handle: err.nextHandle ?? before?.handle });
@@ -197,4 +219,5 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
 
   // Looking TikTok up can take minutes as well, so only when this run sent nothing.
   if (!sent) await settle((platform) => platform === SLOW);
+  return sent;
 }

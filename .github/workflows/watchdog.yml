@@ -1300,6 +1300,38 @@ jobs:
             exit 1
           fi
 
+      # A story can be withdrawn or corrected after we posted about it. One alert
+      # lists every piece that used it, and closes when each is handled
+      # (docs/social/carousels.md). Read-only over social/posted/ and the seed. A
+      # check that cannot run leaves that alert alone, opens one about itself and
+      # fails this step.
+      - name: Withdrawn or corrected stories we posted about
+        if: (!cancelled()) && ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          GONE_TITLE="Watchdog: we posted about a withdrawn or corrected story"
+          GONE_SELF_TITLE="Watchdog: the check for withdrawn stories itself fails"
+          STATUS=0
+          node scripts/watchdog/check-withdrawn-posts.mjs --alert-body /tmp/withdrawn-posts.md || STATUS=$?
+          if [ "$STATUS" -eq 1 ]; then
+            scripts/watchdog/upsert-alert.sh open "$GONE_TITLE" /tmp/withdrawn-posts.md
+          elif [ "$STATUS" -eq 0 ]; then
+            scripts/watchdog/upsert-alert.sh close "$GONE_TITLE" /tmp/withdrawn-posts.md
+          else
+            echo "check-withdrawn-posts.mjs exited $STATUS in $GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID. Until it runs again nobody notices when a story we posted about is withdrawn." > /tmp/withdrawn-check.md
+            scripts/watchdog/upsert-alert.sh open "$GONE_SELF_TITLE" /tmp/withdrawn-check.md
+            exit 1
+          fi
+          echo "The check for withdrawn stories ran." > /tmp/withdrawn-check.md
+          scripts/watchdog/upsert-alert.sh close "$GONE_SELF_TITLE" /tmp/withdrawn-check.md
+
       # docs/social/RULINGS-SOCIAL.md A6 — "a watchdog that reddens and emails when an
       # OPEN [BLOCKING] human action is older than 24h." Tonight's near-miss
       # (#56, the freeze, filed but not executed until a session caught it

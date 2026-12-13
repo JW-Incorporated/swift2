@@ -174,6 +174,15 @@ describe('social-poster.yml — social-ledger direct-push dedupe (issue #2040)',
   });
 });
 
+describe('social-poster.yml — the carousel switch', () => {
+  it('reaches the post step and no other', () => {
+    const wf = read('.github/workflows/social-poster.yml');
+    const step = wf.slice(wf.indexOf('- name: Post due queue items'), wf.indexOf('\n      - name:', wf.indexOf('- name: Post due queue items') + 1));
+    expect(step).toContain('          SOCIAL_CAROUSEL_ENABLED: ${{ vars.SOCIAL_CAROUSEL_ENABLED }}');
+    expect(wf.split('SOCIAL_CAROUSEL_ENABLED').length - 1).toBe(2);
+  });
+});
+
 describe('social-poster.yml — what a reel needs', () => {
   const wf = read('.github/workflows/social-poster.yml');
   const step = (name: string) => wf.slice(wf.indexOf(`- name: ${name}`), wf.indexOf('\n      - name:', wf.indexOf(`- name: ${name}`) + 1));
