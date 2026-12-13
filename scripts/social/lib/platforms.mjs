@@ -340,22 +340,29 @@ export async function publishContainer(base, accessToken, creationId, inspect) {
  * post, not a cross-post flag — Instagram's Graph API has no "also share to
  * Facebook" parameter for automated posts (that toggle is native-app-only),
  * so an Instagram publish and a Facebook Page publish are always two
- * independent API calls. Requires the Page token to carry `pages_manage_posts`
- * (the read-only pages_show_list/pages_read_engagement scopes set up for
- * Instagram publishing do not cover writing to the Page's feed).
+ * independent API calls. `creds.accessToken` must be a PAGE access token (the
+ * poster exchanges IG_ACCESS_TOKEN for one): with a user token Graph answers
+ * "(#200) ... publish_actions ... has been deprecated" even when that token
+ * carries `pages_manage_posts` (#5820). The user token still needs that scope.
  *
  * Not wrapped in publishFetch: post-queue.mjs's crosspostToFacebook() already
  * never retries this on failure (a Facebook failure is logged and dropped,
- * the Instagram post it rode in on already succeeded), so the
- * ambiguous/ordinary distinction has no behavioral effect here either way.
+ * the Instagram post it rode in on already succeeded). The message still keeps
+ * the two apart, because a person reads it: only a 4xx is a refusal. A timeout,
+ * a dropped connection, a 5xx or an answer without an id may have posted. The
+ * request is time-bounded: the caller records the Instagram post only after
+ * this returns, so a hang here must not outlive the run.
  */
 export async function postToFacebookPage(item, creds, mediaBaseUrl) {
   if (!item.media?.length) throw new Error('Facebook Page posts require at least one image in `media`.');
   assertStillImage(item.media[0], 'Facebook Page photo');
 
+  const unclear = (detail, cause) =>
+    new Error(`no clear answer from the Page, the post may be live: ${detail}`, { cause });
   const base = `https://graph.facebook.com/${GRAPH_VERSION}/${creds.facebookPageId}`;
-  const res = await fetch(`${base}/photos`, {
+  const request = {
     method: 'POST',
+    signal: globalThis.AbortSignal.timeout(60_000),
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       url: mediaUrlFor(item.media[0], mediaBaseUrl),
@@ -366,10 +373,17 @@ export async function postToFacebookPage(item, creds, mediaBaseUrl) {
       // degraded single-image copy, A4).
       ...(item.altText?.[0] ? { alt_text_custom: item.altText[0] } : {}),
     }),
-  });
-  const { json: body, text } = await parseResponse(res);
-  if (!res.ok) throw new Error(`Facebook Page post failed: ${text}`);
+  };
+  let res, body, text;
+  try {
+    res = await fetch(`${base}/photos`, request);
+    ({ json: body, text } = await parseResponse(res));
+  } catch (err) {
+    throw unclear(err.message ?? err, err);
+  }
+  if (res.status >= 500) throw unclear(`HTTP ${res.status}: ${text}`);
+  if (!res.ok) throw new Error(`the Page rejected the post (${res.status}): ${text}`);
   const id = body.post_id ?? body.id;
-  if (!id) throw new Error(`Facebook Page post returned ${res.status} with no post_id/id: ${text}`);
+  if (!id) throw unclear(`HTTP ${res.status} with no post_id/id: ${text}`);
   return { id, url: `https://www.facebook.com/${id}` };
 }

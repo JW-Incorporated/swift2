@@ -6,7 +6,8 @@ name: Parity (DOM visual)
 # committed Linux baselines in e2e/parity/__screenshots__. Rules and the
 # baseline-update order: docs/one-ui/parity.md. The workflow always runs on every PR (no top-level
 # `paths:`); the `changes` job decides relevance and `parity-gate` is the one
-# stable-named job meant to be marked required (docs/one-ui/parity.md).
+# stable-named job, REQUIRED by the main ruleset (docs/one-ui/parity.md): a
+# top-level `paths:` would leave it unreported and block every other PR.
 #
 # Build (a) and build (b) run as parallel jobs; the Playwright jobs (one per
 # project) run in the image whose tag must equal the installed
@@ -47,11 +48,25 @@ jobs:
           filters: |
             relevant:
               - 'packages/ui/**'
+              - 'packages/core/**'
+              - 'packages/shared/**'
               - 'packages/content/**'
               - 'packages/content-enrichment/**'
               - 'packages/experience/**'
               - 'scripts/sync-longlive-content.mjs'
-              - 'apps/web/**'
+              # Web files that reach the two routes the app mirrors (plus the footer
+              # page). Other pages, API routes and social images cannot change them.
+              - 'apps/web/app/*'
+              - 'apps/web/app/parity-probe/**'
+              - 'apps/web/app/support/**'
+              - 'apps/web/app/embed/**'
+              - 'apps/web/components/**'
+              - 'apps/web/lib/**'
+              - 'apps/web/public/*'
+              - 'apps/web/public/eras/**'
+              - 'apps/web/public/fonts/**'
+              - 'apps/web/public/threads/**'
+              - 'apps/web/*'
               - 'apps/mobile/dom/**'
               - 'apps/mobile/parity-entry/**'
               - 'apps/mobile/metro.config.js'

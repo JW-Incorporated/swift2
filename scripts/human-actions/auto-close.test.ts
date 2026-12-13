@@ -46,7 +46,7 @@ describe('parseVerify', () => {
     expect(parseVerify('pr-merged 12')).toBeTruthy();
     expect(parseVerify('issue-closed 12')).toBeTruthy();
     expect(parseVerify('workflow-green db-seed.yml')).toBeTruthy();
-    for (const bad of ['rm -rf /', 'secret-exists a b', 'pr-merged x', 'workflow-green ../x.yml', 'workflow-green -x.yml', 'variable-equals A -x', 'variable-equals A $(id)', 'secret-exists A;ls', '']) {
+    for (const bad of ['rm -rf /', 'secret-exists a b c', 'pr-merged x', 'workflow-green ../x.yml', 'workflow-green -x.yml', 'variable-equals A -x', 'variable-equals A $(id)', 'secret-exists A;ls', '']) {
       expect(parseVerify(bad)).toBeNull();
     }
   });
@@ -104,6 +104,46 @@ describe('evaluate', () => {
   });
 });
 
+describe('checks that could never pass before 2026-12-12', () => {
+  const repo = 'o/r';
+  it('HA #149: reads the named environment, not the repo list', () => {
+    const gh = (args: string[]) => (args.includes('--env') && args[args.indexOf('--env') + 1] === 'social' ? '[{"name":"KEY"}]' : '[]');
+    expect(evaluate(parseVerify('secret-exists KEY social')!, { repo, gh })).toBe('pass');
+    expect(evaluate(parseVerify('secret-exists KEY ops')!, { repo, gh })).toBe('fail');
+    expect(evaluate(parseVerify('secret-exists KEY')!, { repo, gh })).toBe('fail');
+    for (const bad of ['secret-exists KEY --json', 'secret-exists KEY social x', 'secret-exists KEY ../x']) expect(parseVerify(bad)).toBeNull();
+  });
+  it('HA #158: a pull_request_target workflow is judged by that event, on any branch', () => {
+    let seen: string[] = [];
+    const gh = (args: string[]) => { seen = args; return '[{"conclusion":"cancelled","event":"pull_request_target"},{"conclusion":"success","event":"pull_request_target"}]'; };
+    expect(evaluate(parseVerify('workflow-green a.yml pull_request_target')!, { repo, gh })).toBe('pass');
+    expect(seen).not.toContain('--branch');
+    const startup = () => '[{"conclusion":"startup_failure","event":"pull_request_target"}]';
+    expect(evaluate(parseVerify('workflow-green a.yml pull_request_target')!, { repo, gh: startup })).toBe('fail');
+    expect(parseVerify('workflow-green a.yml pull_request')).toBeNull();
+  });
+  it('a paused (skipped) workflow keeps the verdict of its last real run, and no run warns', () => {
+    const warns: string[] = [];
+    const v = parseVerify('workflow-green a.yml')!;
+    expect(evaluate(v, { repo, gh: () => '[{"conclusion":"skipped","event":"schedule"},{"conclusion":"failure","event":"schedule"}]' })).toBe('fail');
+    expect(evaluate(v, { repo, gh: () => '[]', warn: (m: string) => warns.push(m) })).toBe('fail');
+    expect(warns[0]).toContain('no run to judge');
+  });
+  it('HA #146 and #153: pr-closed needs every PR merged or closed', () => {
+    const gh = (states: Record<string, string>) => (args: string[]) => JSON.stringify({ state: states[args[2]] });
+    const v = parseVerify('pr-closed 1 2')!;
+    expect(evaluate(v, { repo, gh: gh({ 1: 'CLOSED', 2: 'MERGED' }) })).toBe('pass');
+    expect(evaluate(v, { repo, gh: gh({ 1: 'CLOSED', 2: 'OPEN' }) })).toBe('fail');
+    expect(parseVerify('pr-closed')).toBeNull();
+  });
+  it('HA #134, #139 and #140: a chase card with no verify line is checked by its issue', () => {
+    const open = item(140, '<!-- marjorie-chase: 96h issue=5900 -->');
+    expect(evaluateAll(open, DONE, { repo, gh: fakeGh({ 'issue view': '{"state":"CLOSED"}' }) }).passed).toEqual([{ number: 140, label: 'issue-closed 5900' }]);
+    const own = item(141, '<!-- marjorie-chase: 96h issue=5900 -->\n<!-- ha verify: pr-merged 7 -->');
+    expect(evaluateAll(own, DONE, { repo, gh: fakeGh({ 'pr view': '{"state":"OPEN"}' }) }).failed).toEqual([141]);
+  });
+});
+
 describe('evaluateAll', () => {
   const gh = fakeGh({ 'secret list': '[{"name":"FOO_KEY"}]', 'issue view': '{"state":"OPEN"}' });
   it('passes only entries whose check passes; no verify line, bad line untouched', () => {
@@ -148,6 +188,11 @@ describe('check:human-actions warnings', () => {
     expect(w).toHaveLength(2);
     expect(w[0]).toContain('#9');
     expect(w[1]).toContain('#6');
+  });
+  it('warns when an environment secret is checked as a repo secret', () => {
+    const worked = 'social lists KEY under Environment secrets';
+    expect(warnings(item(9, '<!-- ha verify: secret-exists KEY -->', worked))[0]).toContain('add the environment name');
+    expect(warnings(item(9, '<!-- ha verify: secret-exists KEY social -->', worked))).toEqual([]);
   });
 });
 
