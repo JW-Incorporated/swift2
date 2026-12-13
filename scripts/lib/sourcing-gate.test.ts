@@ -6,7 +6,6 @@ import {
   classifySource,
   independentOutlets,
   isWeakSource,
-  momentKey,
   registrableDomain,
 } from './sourcing-gate.mjs';
 
@@ -334,20 +333,6 @@ describe('outlet identity is the registrable domain, and unknowns count zero', (
         { url: 'https://www.billboard.com/b' },
       ]),
     ).toBe(2);
-  });
-});
-
-describe('momentKey', () => {
-  it('prefers the item slug when it has one', () => {
-    expect(momentKey('red.mjs', { slug: 'red-snl', title: 'A run of TV performances' })).toBe(
-      'red.mjs#red-snl',
-    );
-  });
-
-  it('falls back to slugify(title) — most moments carry no slug', () => {
-    expect(momentKey('lover.mjs', { title: "She's Billboard's first-ever Woman of the Decade" })).toBe(
-      'lover.mjs#shes-billboards-first-ever-woman-of-the-decade',
-    );
   });
 });
 

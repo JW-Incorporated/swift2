@@ -22,6 +22,7 @@ export default {
         'moment:vault-red-red-sells-1-2-million-copies-the-biggest-week-in-a-decade',
         'moment:vault-speak-now-speak-now-sells-over-a-million-copies-in-a-single-week',
       ],
+      slug: '1989-becomes-her-third-million-copy-opening-week',
       title: '1989 becomes her third million-copy opening week',
       snippet:
         "1.287 million copies in week one — the biggest sales week for any album since Eminem's The Eminem Show in 2002, and her third album to cross a million copies in its first week.",
@@ -64,6 +65,7 @@ export default {
       month: 11,
       day: 10,
       category: 'music',
+      slug: 'blank-space-and-the-joke-half-the-audience-missed',
       title: 'Blank Space, and the joke half the audience missed',
       snippet:
         "Satire aimed at her own tabloid image — \"a girl who's crazy but seductive but glamorous but nuts but manipulative.\"",
@@ -101,6 +103,7 @@ export default {
       month: 10,
       day: 27,
       category: 'music',
+      slug: 'bad-blood-and-the-friendship-it-ended',
       title: 'Bad Blood, and the friendship it ended',
       snippet:
         "Not about an ex — by her own account, about a friend who tried to sabotage an entire arena tour.",
@@ -144,6 +147,7 @@ export default {
       day: 5,
       category: 'tour',
       significance: 'notable', // a real tour-opening record, but not on the career-defining tier next to the Eras Tour opening or the Stadium Tour (docs/decisions.md, 2026-07-19)
+      slug: 'the-1989-world-tour-opens-with-two-sold-out-nights-in-tokyo',
       title: 'The 1989 World Tour opens with two sold-out nights in Tokyo',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -222,6 +226,7 @@ export default {
       month: 10,
       day: 27,
       category: 'music',
+      slug: 'new-romantics-the-deluxe-track-called-one-of-the-decades-best',
       title: 'New Romantics, the deluxe-track Rolling Stone later called one of the decade\'s best',
       snippet: '"Heartbreak is the national anthem" — a synth-pop rallying cry for coming back from it with your friends beside you.',
       sourceUrl: 'https://en.wikipedia.org/wiki/New_Romantics_(song)',
@@ -252,6 +257,7 @@ export default {
       month: 10,
       day: 27,
       category: 'music',
+      slug: 'clean-and-the-storm-that-washes-everything-out',
       title: 'Clean, and the storm that washes everything out',
       snippet: 'The album\'s closing track, built entirely around one metaphor: heartbreak as addiction, and finally getting clean of it.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Clean_(song)',
@@ -294,6 +300,7 @@ export default {
       month: 9,
       day: 2,
       category: 'music',
+      slug: 'wildest-dreams-video-draws-colonialism-criticism',
       title: 'Wildest Dreams draws colonialism criticism for its overwhelmingly white 1950s Africa',
       snippet:
         'A romance set on a 1950s film shoot in Africa, with critics calling its overwhelmingly white cast a colonial-nostalgia fantasy.',
@@ -319,6 +326,7 @@ export default {
       relatedIds: [
         'moment:vault-1989-wildest-dreams-draws-colonialism-criticism-for-its-overwhelm',
       ],
+      slug: 'scott-eastwood-on-wildest-dreams-his-agents-said-no',
       title: 'Scott Eastwood on Wildest Dreams: his agents said no, he said "why the hell not"',
       snippet:
         'Taylor\'s "Wildest Dreams" co-star later revealed his own agents tried to talk him out of the role — "Why would you go be Taylor Swift\'s boy toy?" — and that he waved them off: "Why the hell not?"',
@@ -393,6 +401,7 @@ export default {
       month: 3,
       day: 29,
       category: 'fashion',
+      slug: 'a-black-cutout-kaufmanfranco-mini-at-the-iheartradio-awards',
       title: 'A black cutout KaufmanFranco mini at the iHeartRadio Awards',
       snippet: 'Bandeau cutouts and intricate beadwork — the night she also won Artist of the Year.',
       sourceUrl: 'https://www.refinery29.com/en-us/2015/03/84671/taylor-swift-iheart-radio-awards',
@@ -452,6 +461,7 @@ export default {
         'moment:vault-1989-taylor-and-calvin-harris-split-after-15-months',
         'moment:vault-1989-nils-sj-berg-unmasked-she-secretly-wrote-calvin-harriss-bigg',
       ],
+      slug: 'calvin-harris-and-taylor-go-public-at-the-billboard-music-awards',
       title: 'Calvin Harris and Taylor go public at the Billboard Music Awards',
       snippet: 'Introduced by Ellie Goulding that February, the DJ-and-pop-star pairing went fully public a month after a first, subtler social-media hint.',
       sourceUrl: 'https://www.yahoo.com/entertainment/taylor-swift-calvin-harris-relationship-183259939.html',
@@ -539,6 +549,7 @@ export default {
       month: 5,
       day: 17,
       category: 'fashion',
+      slug: 'a-sparkling-white-balmain-jumpsuit-for-the-billboard-music-awards',
       title: 'A sparkling white Balmain jumpsuit for the Billboard Music Awards',
       snippet: 'Waist cutouts, all-over sparkle, and a "Bad Blood" video premiere the same night.',
       sourceUrl: 'https://www.eonline.com/photos/31611/taylor-swift-at-the-billboard-music-awards',
@@ -583,6 +594,7 @@ export default {
       month: 6,
       day: 1,
       category: 'relationship',
+      slug: 'taylor-and-calvin-harris-split-after-15-months',
       title: 'Taylor and Calvin Harris split after 15 months',
       snippet: '"It just wasn\'t working anymore" — a breakup Harris addressed directly on social media, citing love and respect that remained.',
       sourceUrl: 'https://www.billboard.com/music/music-news/calvin-harris-taylor-swift-breakup-twitter-rant-british-gq-interview-7850101/',
@@ -610,6 +622,7 @@ export default {
       month: 7,
       day: 14,
       category: 'relationship',
+      slug: 'tom-hiddleston-weeks-after-the-calvin-harris-split',
       title: 'Tom Hiddleston, weeks after the Calvin Harris split',
       snippet: '"Taylor Swift and I are together, and we\'re very happy... it\'s not a publicity stunt" — his own words to The Hollywood Reporter.',
       sourceUrl: 'https://www.hellomagazine.com/celebrities/877239/why-tom-hiddleston-really-split-from-taylor-swift-after-whirlwind-three-month-romance/',
@@ -649,6 +662,7 @@ export default {
       month: 7,
       day: 3,
       category: 'sighting',
+      slug: 'a-fourth-of-july-beach-walk-in-rhode-island',
       title: 'A Fourth of July beach walk in Rhode Island',
       snippet: "Spotted walking the shore at her Rhode Island house in matching \"I ❤ T.S.\" gear, part of a holiday party with her regular friend group.",
       sourceUrl: 'https://www.yahoo.com/entertainment/timeline-events-leading-taylor-swift-022000915.html',
@@ -680,6 +694,7 @@ export default {
       month: 9,
       day: 6,
       category: 'relationship',
+      slug: 'hiddleswift-ends-after-three-months',
       title: 'Hiddleswift ends after three months',
       snippet: 'A brief, intensely-covered romance that started at the Met Gala ended quietly by September.',
       sourceUrl: 'https://www.hellomagazine.com/celebrities/877239/why-tom-hiddleston-really-split-from-taylor-swift-after-whirlwind-three-month-romance/',
@@ -717,6 +732,7 @@ export default {
       month: 10,
       day: 22,
       category: 'tour',
+      slug: 'her-only-concert-of-2016-at-the-formula-1-u-s-grand-prix',
       title: 'Her only concert of 2016, at the Formula 1 U.S. Grand Prix',
       snippet:
         'Three months after the Snapchat clips, Taylor played Circuit of the Americas in Austin after Saturday qualifying, to a crowd estimated at around 80,000.',
@@ -756,6 +772,7 @@ export default {
       month: 12,
       day: 9,
       category: 'release',
+      slug: 'i-dont-wanna-live-forever-breaks-the-silence-with-zayn',
       title: '"I Don\'t Wanna Live Forever" breaks the silence with Zayn',
       snippet:
         'Her first original song since 1989 arrived as a duet with Zayn for the Fifty Shades Darker soundtrack, and debuted at No. 6 on the Hot 100.',
@@ -798,6 +815,7 @@ export default {
       month: 2,
       day: 4,
       category: 'tour',
+      slug: 'one-show-in-2017-super-saturday-night-in-houston',
       title: 'One show in 2017: Super Saturday Night in Houston',
       snippet:
         'The night before Super Bowl LI she headlined DirecTV\'s Super Saturday Night for about 9,000 fans and played "Better Man" and the Zayn duet live for the first time.',
@@ -838,6 +856,7 @@ export default {
       month: 5,
       day: 16,
       category: 'relationship',
+      slug: 'the-sun-breaks-the-news-quietly-dating-joe-alwyn-since-the-fall',
       title: 'The Sun breaks the news: quietly dating Joe Alwyn since the fall',
       snippet: "She'd kept it secret for months, renting a North London house and using scarves and hats to avoid being recognized.",
       sourceUrl: 'https://www.today.com/popculture/music/taylor-swift-joe-alwyn-relationship-timeline-rcna51604',
@@ -877,6 +896,7 @@ export default {
       month: 8,
       day: 14,
       category: 'business',
+      slug: 'the-denver-trial-ends-with-the-single-dollar-she-asked-for',
       title: 'The Denver trial ends with the single dollar she asked for',
       snippet:
         'Eight jurors needed less than four hours: David Mueller assaulted and battered her at a 2013 meet-and-greet — and owed her exactly the symbolic $1 she had requested.',
@@ -940,6 +960,7 @@ export default {
       month: 8,
       day: 30,
       category: 'fashion',
+      slug: 'houndstooth-ashish-pantsuit-leads-the-bad-blood-squad-at-the-2015-vmas',
       title: 'A houndstooth Ashish crop-top pantsuit leads the "Bad Blood" squad onto the VMAs carpet',
       snippet: 'Sequined, metallic houndstooth crop top and trousers, dark cat-eye makeup, and an entire squad of models and actresses walking in formation behind her.',
       sourceUrl: 'https://www.etonline.com/news/170949_taylor_swift_dominated_the_2015_vmas_red_carpet_with_her_entire_bad_blood_squad',
@@ -984,6 +1005,7 @@ export default {
       month: 5,
       day: 5,
       category: 'fashion',
+      slug: 'the-1989-world-tour-wardrobe-a-rotating-closet-of-sparkle',
       title: 'The 1989 World Tour wardrobe: a rotating closet of sparkle',
       snippet: 'Beaded fringe minidresses, a jeweled bodysuit, a Marilyn Monroe-style playsuit, a leather catsuit — a different sequined look for nearly every section of the show.',
       sourceUrl: 'https://www.marieclaire.com/fashion/news/a14342/taylor-swift-1989-tour-costumes/',
@@ -1035,6 +1057,7 @@ export default {
       month: 2,
       day: 15,
       category: 'fashion',
+      slug: 'red-bandeau-top-and-magenta-maxi-skirt-at-the-2016-grammys',
       title: 'A red bandeau top and a thigh-slit magenta maxi skirt at the 2016 Grammys',
       snippet: 'A strapless red crop top paired with a voluminous hot-pink satin skirt slit to the hip — worn the same night 1989 won Album of the Year.',
       sourceUrl: 'https://www.eonline.com/news/740307/taylor-swift-s-grammys-2016-red-carpet-outfit-looks-very-familiar-and-this-is-why',
@@ -1097,6 +1120,7 @@ export default {
       month: 2,
       day: 15,
       category: 'fashion',
+      slug: 'a-blunt-bob-with-bangs-replaces-the-signature-curls-at-the-2016-grammys',
       title: 'A blunt bob with bangs replaces the signature curls at the 2016 Grammys',
       snippet: 'A dramatically shorter, blunt-cut bob with heavy fringe — a sharp departure from the long waves she\'d worn through most of the 1989 era, debuted on one of the year\'s biggest red carpets.',
       sourceUrl: 'https://www.eonline.com/news/740307/taylor-swift-s-grammys-2016-red-carpet-outfit-looks-very-familiar-and-this-is-why',
@@ -1141,6 +1165,7 @@ export default {
       year: 2016,
       month: 8,
       category: 'fashion',
+      slug: 'denim-overall-dress-street-style-on-a-new-york-afternoon',
       title: 'Denim overall-dress street style on a New York afternoon',
       snippet: 'A cutoff denim overall dress over a coral tank, worn with white sneakers for a walk through the city — the off-duty, un-styled half of her public image.',
       sourceUrl: 'https://www.eonline.com/photos/25013/taylor-swift-s-new-york-city-style',
@@ -1179,6 +1204,7 @@ export default {
       month: 5,
       day: 2,
       category: 'fashion',
+      slug: 'a-silver-snakeskin-louis-vuitton-mini-co-chairing-the-2016-met-gala',
       title: 'A silver snakeskin Louis Vuitton mini co-chairing the 2016 Met Gala',
       snippet:
         'Co-chairing the "Manus x Machina" Met Gala alongside Idris Elba and Anna Wintour, she wore a sequined Louis Vuitton mini with a snakeskin pattern, leather panels, and a cutout waist, finished with a platinum bob and burgundy lipstick.',
@@ -1228,6 +1254,7 @@ export default {
       month: 5,
       day: 17,
       category: 'fashion',
+      slug: 'bad-blood-videos-warrior-makeup-winged-eyes-and-a-red-lip-by-lorrie-turk',
       title: '"Bad Blood" video\'s warrior makeup: winged eyes and a red lip by Lorrie Turk',
       snippet:
         'For the video\'s final battle scene, longtime makeup artist Lorrie Turk built a dramatic smoky eye — black and midnight-blue shadow with exaggerated winged liner — paired with a bold red lip.',
@@ -1283,6 +1310,7 @@ export default {
       month: 4,
       day: 2,
       category: 'sighting',
+      slug: 'first-calvin-harris-sighting-after-a-haim-show-at-the-troubadour',
       title: 'Hand in hand after a HAIM show at the Troubadour — the first Calvin Harris sighting',
       snippet:
         'Weeks before either confirmed it, paparazzi caught Taylor and Calvin Harris holding hands leaving a HAIM concert at West Hollywood\'s Troubadour — the sighting that kicked off the dating rumors.',
@@ -1310,6 +1338,7 @@ export default {
       month: 5,
       day: 28,
       category: 'sighting',
+      slug: 'gigi-hadid-and-karlie-kloss-stop-by-the-nyc-apartment-for-a-night-in',
       title: "Gigi Hadid and Karlie Kloss stop by the NYC apartment for a night in",
       snippet:
         "Gigi Hadid, Karlie Kloss, Lena Dunham, and Jack Antonoff swing by Taylor's New York apartment on a Thursday night — the low-key, at-home counterpart to the era's red-carpet squad appearances.",
@@ -1344,6 +1373,7 @@ export default {
       // Cross-link (Stage 3, 2026-08-10): the Rhode Island beach kiss weeks
       // later — the same summer, Calvin Harris to Hiddleswift.
       relatedIds: ['moment:vault-1989-caught-kissing-on-a-rhode-island-beach-the-first-hiddleswift'],
+      slug: 'matching-flag-onesies-for-the-fourth-of-july-calvin-harris-included',
       title: 'Matching flag onesies for the Fourth of July, Calvin Harris included',
       snippet:
         'Gigi Hadid and Joe Jonas brought American-flag onesies for the whole group; Ed Sheeran, the HAIM sisters, and boyfriend Calvin Harris rounded out the guest list at the Rhode Island beach house.',
@@ -1384,6 +1414,7 @@ export default {
         'moment:vault-1989-matching-flag-onesies-for-the-fourth-of-july-calvin-harris-i',
         'moment:vault-1989-sightseeing-at-the-colosseum-hand-in-hand-in-matching-outfit',
       ],
+      slug: 'caught-kissing-on-a-rhode-island-beach-the-first-hiddleswift-sighting',
       title: 'Caught kissing on a Rhode Island beach — the first Hiddleswift sighting',
       snippet:
         'Weeks after the Calvin Harris breakup, paparazzi photographed Taylor and Tom Hiddleston kissing on a beach in Westerly, Rhode Island — the candid that broke the story before either side said a word.',
@@ -1410,6 +1441,7 @@ export default {
       // Cross-link (Stage 3, 2026-08-10): the Rhode Island beach kiss two
       // weeks before — the relationship's first sighting.
       relatedIds: ['moment:vault-1989-caught-kissing-on-a-rhode-island-beach-the-first-hiddleswift'],
+      slug: 'sightseeing-at-the-colosseum-hand-in-hand-in-matching-outfits',
       title: 'Sightseeing at the Colosseum, hand in hand, in matching outfits',
       snippet:
         "Two weeks into the relationship, Taylor and Tom Hiddleston toured Rome's Colosseum in coordinated ensembles, photographed holding hands through the cobblestone streets.",
@@ -1427,6 +1459,7 @@ export default {
       month: 7,
       day: 6,
       category: 'sighting',
+      slug: 'matching-outfits-in-los-angeles-before-flying-to-australia',
       title: 'Matching outfits in Los Angeles before flying to Australia',
       snippet:
         'Navy jackets for both of them — Taylor in a blue plaid skirt, Tom in a white v-neck tee — photographed together in Los Angeles before leaving for Australia.',
@@ -1457,6 +1490,7 @@ export default {
       day: 15,
       category: 'business',
       significance: 'defining', // first woman to win AOTY twice — a historic record (docs/decisions.md, 2026-07-19)
+      slug: '1989-wins-album-of-the-year-making-her-the-first-woman-to-win-it-twice',
       title: '1989 wins Album of the Year — making her the first woman to win it twice',
       snippet:
         '"There are going to be people along the way who will try to undercut your success or take credit for your accomplishments or your fame" — her message to young women, accepting music\'s top prize for the second time.',
@@ -1569,6 +1603,7 @@ export default {
       month: 11,
       day: 3,
       category: 'business',
+      slug: 'pulls-her-entire-catalog-from-spotify',
       title: 'Pulls her entire catalog from Spotify',
       snippet:
         "Days after 1989's record-breaking opening week, her label withdrew everything — arguing free, ad-supported streaming undermined the paid tier that pays songwriters and artists more.",
@@ -1623,6 +1658,7 @@ export default {
       month: 6,
       day: 21,
       category: 'business',
+      slug: 'to-apple-love-taylor-open-letter-reverses-apple-musics-royalty-policy',
       title: '"To Apple, Love, Taylor" — an open letter reverses Apple Music\'s royalty policy in under a day',
       snippet:
         '"We don\'t ask you for free iPhones. Please don\'t ask us to provide you with our music for no compensation" — a Tumblr post that got Apple to pay artists during its free trial period.',
@@ -1653,6 +1689,7 @@ export default {
       month: 12,
       day: 12,
       category: 'tour',
+      slug: 'the-1989-world-tour-closes-in-melbourne',
       title: 'The 1989 World Tour closes in Melbourne: 85 shows, $250.7 million, 2.28 million tickets',
       snippet:
         '"This has been the most incredible adventure" — eight months, 53 cities, 78 guest cameos, and the highest-grossing tour in the world for 2015.',
@@ -2391,6 +2428,7 @@ export default {
       day: 11,
       category: 'music',
       significance: 'defining', // the inciting incident of the whole Kimye saga and reputation era (docs/decisions.md, 2026-07-19)
+      slug: 'the-night-famous-premiered-and-she-said-no',
       title: 'The night "Famous" premiered, and she said no',
       snippet: 'Kanye West debuts "Famous" at Madison Square Garden and says she approved the line "I made that bitch famous."',
       sourceUrl: 'https://time.com/4411055/kanye-west-taylor-swift-kim-kardashian-feud/',
@@ -2498,6 +2536,7 @@ export default {
       day: 17,
       category: 'music',
       significance: 'defining', // the defining controversy of her career, direct catalyst for reputation (docs/decisions.md, 2026-07-19)
+      slug: 'snakes-snapchat-and-excluded-from-this-narrative',
       title: 'Snakes, Snapchat, and "excluded from this narrative"',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -2952,6 +2991,7 @@ export default {
       month: 8,
       day: 24,
       category: 'music',
+      slug: 'look-what-you-made-me-do-and-the-phone-call-it-started-with',
       title: 'Look What You Made Me Do, and the phone call it started with',
       snippet: 'By her own account, it began as a poem about deciding who she could trust.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Look_What_You_Made_Me_Do',
@@ -2995,6 +3035,7 @@ export default {
         // …and the July 2016 pile-on (told in the 1989 era) that caused it.
         'moment:vault-1989-snakes-snapchat-and-excluded-from-this-narrative',
       ],
+      slug: 'the-year-of-silence',
       title: 'The year of silence',
       snippet:
         'After the summer 2016 pile-on, the most-watched woman in pop did the one thing no one expected — she vanished, and stayed gone for roughly a year.',
@@ -3066,6 +3107,7 @@ export default {
         // first Swift shoot since this reputation cover reveal.
         'moment:vault-tloas-the-showgirl-portraits-mert-and-marcus-rhinestones-and-an-op',
       ],
+      slug: 'the-snake-video-that-announced-reputation',
       title: 'The snake video that announced reputation',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -3145,6 +3187,7 @@ export default {
       month: 11,
       day: 9,
       category: 'music',
+      slug: 'new-years-day-closes-reputation-on-a-quiet-acoustic-note',
       title: "New Year's Day closes reputation on a quiet, acoustic note",
       snippet: 'After an album about scandal and revenge, the final track is a piano ballad about who does the dishes the morning after.',
       sourceUrl: "https://en.wikipedia.org/wiki/New_Year's_Day_(Taylor_Swift_song)",
@@ -3214,6 +3257,7 @@ export default {
         'moment:vault-1989-look-what-you-made-me-do-and-the-phone-call-it-started-with',
         'moment:vault-1989-the-look-what-you-made-me-do-video-shatters-youtubes-24-hour',
       ],
+      slug: 'zombie-makeup-for-look-what-you-made-me-do',
       title: 'Zombie makeup for Look What You Made Me Do',
       snippet:
         'The grave-crawling zombie look that opens the video was created by Bill Corso — the makeup artist behind Deadpool\'s scarred face — confirmed on record by director Joseph Kahn.',
@@ -3249,6 +3293,7 @@ export default {
       month: 11,
       day: 3,
       category: 'music',
+      slug: 'call-it-what-you-want-closes-the-arc-rebellion-then-falling-in-love',
       title: 'Call It What You Want closes the arc: rebellion, then falling in love',
       snippet:
         "\"It starts with...rebellion, or anger, or angst...and then falling in love, and realizing you settle into what your priorities are\" — her own map of reputation, with this song as the landing point.",

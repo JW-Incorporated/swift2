@@ -22,7 +22,7 @@ import type { z } from 'zod';
 import { isSchemaVersionSupported } from './compat';
 import { manifestSchema, type Manifest } from './schema';
 
-export const SCHEMA_FINGERPRINT = 'schema-fp-7';
+export const SCHEMA_FINGERPRINT = 'schema-fp-8';
 
 export type BundleFilesRecord = Record<string, unknown>;
 export interface WarmBundle {

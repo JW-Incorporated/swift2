@@ -249,6 +249,15 @@ describe('createReaderQueries ordering and lookup edge cases', () => {
     expect(r.getContentItemByIdOrSlug('missing')).toBeUndefined();
   });
 
+  it('getContentItemByIdOrSlug: a name the item used to go by opens it, after ids and slugs', () => {
+    const renamed = { ...item('new-id', '2020-01-01', 'the-slug'), aliases: ['old-id', 'old-slug', 'taken'] };
+    const r = synthetic([renamed, item('taken', '2020-02-01', 'other')]);
+    expect(r.getContentItemByIdOrSlug('old-id')?.id).toBe('new-id');
+    expect(r.getContentItemByIdOrSlug('old-slug')?.id).toBe('new-id');
+    expect(r.getContentItemByIdOrSlug('taken')?.id).toBe('taken');
+    expect(r.getContentItemByIdOrSlug('never-used')).toBeUndefined();
+  });
+
   it('getContentItemByIdOrSlug: slug-only collision returns the first item', () => {
     const r = synthetic([item('x1', '2020-01-01', 'dup'), item('x2', '2020-02-01', 'dup')]);
     expect(r.getContentItemByIdOrSlug('dup')?.id).toBe('x1');
