@@ -219,11 +219,24 @@ Facebook failure is logged loudly but never fails or retries the Instagram
 post it rode in on, since that one already succeeded and is the thing the
 founder actually approved. Requires `FB_PAGE_ID` (the Page's numeric ID —
 not sensitive, safe as a plain secret) and the *same* `IG_ACCESS_TOKEN`
-regenerated to include the `pages_manage_posts` scope (the original
+carrying the `pages_manage_posts` scope (the original
 Instagram-only permission set — `instagram_basic`, `instagram_content_publish`,
 `pages_read_engagement`, `business_management`, `pages_show_list` — is all
 read-oriented for Pages and doesn't cover writing to the Page's feed).
 Omitting `FB_PAGE_ID` entirely skips cross-posting with no error.
+
+The Page accepts only a **Page** token, so the poster first exchanges
+`IG_ACCESS_TOKEN` through `/{page}?fields=access_token` (`exchangePageToken` in
+`lib/reply-sources.mjs`, shared with the reply notifier). Every cross-post failed
+from 2026-10-01, when the secret was replaced, with `(#200) ... publish_actions ...
+has been deprecated`, although the scope was granted (`ig-token-scopes.yml` checks
+it weekly); the poster was sending that token unexchanged (#5820). A failure now
+reads `could not get a Page token` or `the Page rejected the post`, is kept as
+`facebookError` on the `social/posted/` record, and opens one self-closing alert
+when the newest 2 Instagram posts both failed
+(`scripts/watchdog/check-facebook-crosspost.mjs`, daily). Posts that missed
+Facebook are never backfilled: the cross-post runs only for an item published to
+Instagram in that same run.
 
 **State-commit identity (2026-07-17):** the workflow's own "record what
 posted" commit runs as Joey (repo secret `SOCIAL_POSTER_PAT`, a fine-grained
@@ -330,7 +343,7 @@ minutes (`:13/:43`), reads our accounts through the Graph API, and posts
 one short Discord message per new item to #longlive-tree as "Tree · Replies"
 (`flags: 4`, `allowed_mentions: {parse: []}`). It is read-only toward the
 platforms — it never replies, likes, hides or posts — and sits entirely off the
-posting path (it imports only `GRAPH_VERSION` from `lib/platforms.mjs`).
+posting path (the poster shares only its Page token exchange).
 
 | Source | Graph call | Scope |
 |---|---|---|

@@ -1127,6 +1127,33 @@ jobs:
             ALERT_MENTION_FOUNDER=1 scripts/watchdog/upsert-alert.sh open "$BROKEN_TITLE" /tmp/posting-gap.md
           fi
 
+      # Facebook cross-post alarm (#5820). A failed cross-post must not fail the
+      # poster (the Instagram post is live), so 60+ in a row hid inside green
+      # runs. Read-only over social/posted/. Exit 2 = the check broke: leave the
+      # alert as it is; the posting-gap step above already alarms on an
+      # unreadable social/posted/.
+      - name: Facebook cross-post alarm
+        if: (!cancelled()) && ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          FB_TITLE="Watchdog: Facebook Page cross-post keeps failing"
+          STATUS=0
+          node scripts/watchdog/check-facebook-crosspost.mjs --alert-body /tmp/fb-crosspost.md || STATUS=$?
+          if [ "$STATUS" -eq 1 ]; then
+            scripts/watchdog/upsert-alert.sh open "$FB_TITLE" /tmp/fb-crosspost.md
+          elif [ "$STATUS" -eq 0 ]; then
+            scripts/watchdog/upsert-alert.sh close "$FB_TITLE" /tmp/fb-crosspost.md
+          else
+            echo "::warning::check-facebook-crosspost.mjs exited $STATUS - cross-post health is unverified, not clear."
+          fi
+
       # docs/social/RULINGS-SOCIAL.md A6 — "a watchdog that reddens and emails when an
       # OPEN [BLOCKING] human action is older than 24h." Tonight's near-miss
       # (#56, the freeze, filed but not executed until a session caught it

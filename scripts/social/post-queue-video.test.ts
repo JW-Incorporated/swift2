@@ -101,6 +101,7 @@ function stubPlatforms(steps: Steps = {}) {
         if (url === `${GRAPH}/dummy-ig-account/media`) return json?.media_type === 'REELS' ? pick('reel', ok({ id: 'reel-1' })) : pick('imageContainer', ok({ id: 'image-1' }));
         if (/^https:\/\/graph\.facebook\.com\/v25\.0\/(reel|image)-1\?fields=status_code/.test(url)) return pick('status', ok({ status_code: 'FINISHED' }));
         if (url === `${GRAPH}/dummy-ig-account/media_publish`) return pick('publish', ok({ id: `ig-post-${json?.creation_id}` }));
+        if (url.startsWith(`${GRAPH}/page-1?fields=access_token`)) return ok({ access_token: 'page-token' });
         if (url === `${GRAPH}/page-1/photos`) return pick('facebook', ok({ post_id: 'fb-1' }));
         if (url === VIDEO_URL || url === POSTER_URL) return ok();
         if (url === `${X_UPLOAD}/initialize`) return pick('xInit', ok({ data: { id: '777' } }));

@@ -108,6 +108,7 @@ import {
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { postToX, postToInstagram, postToFacebookPage } from './lib/platforms.mjs';
 import { postVideoToX, postVideoToInstagram } from './lib/platforms-video.mjs';
+import { makeGraph, scrub } from './lib/reply-sources.mjs';
 import { asPosterItem, isVideoItem } from './lib/video-item.mjs';
 import { mediaReader } from './lib/media-file.mjs';
 import { mediaUrlsReachable } from './lib/preflight.mjs';
@@ -221,20 +222,33 @@ async function postOne(item, { video = false } = {}) {
  * that or trigger a retry of the whole item (which would re-post to
  * Instagram too). Only runs when FB_PAGE_ID is configured.
  *
- * It IS reported, though: the caller records a `facebookError` on the
- * outcome so a Page that silently stopped accepting posts (an expired token,
- * a dropped `pages_manage_posts` scope) shows up in the run report instead of
- * living only in a log line. It still doesn't redden the run.
+ * The Page only accepts a PAGE token, so IG_ACCESS_TOKEN is exchanged for one
+ * first (#5820), with no fallback to the unexchanged token. The error names
+ * which half failed: "could not get a Page token" (nothing was sent) or "the
+ * Page rejected the post".
+ *
+ * It IS reported, though: the caller records a `facebookError` on the outcome
+ * (run report) and on the posted record, where
+ * scripts/watchdog/check-facebook-crosspost.mjs alarms when it repeats. It
+ * still doesn't redden the run, and nothing re-attempts a past post's
+ * cross-post: this runs only for an item published in this same run.
  */
 async function crosspostToFacebook(item) {
   const facebookPageId = process.env.FB_PAGE_ID;
   if (!facebookPageId || item.platform !== 'instagram') return { result: null, error: null };
+  const userToken = process.env.IG_ACCESS_TOKEN;
+  let pageToken;
   try {
-    const result = await postToFacebookPage(item, { accessToken: process.env.IG_ACCESS_TOKEN, facebookPageId }, MEDIA_BASE_URL);
+    pageToken = await makeGraph({ token: userToken })
+      .exchangePageToken(facebookPageId)
+      .catch((err) => {
+        throw new Error(`could not get a Page token, nothing was sent to the Page: ${err.message ?? err}`, { cause: err });
+      });
+    const result = await postToFacebookPage(item, { accessToken: pageToken, facebookPageId }, MEDIA_BASE_URL);
     console.log(`social-poster: cross-posted to Facebook Page -> ${result.url}`);
     return { result, error: null };
   } catch (err) {
-    const error = String(err.message ?? err);
+    const error = scrub(scrub(err.message ?? err, userToken), pageToken);
     console.error(`social-poster: Facebook Page cross-post failed (Instagram post itself still succeeded): ${error}`);
     return { result: null, error };
   }
@@ -651,6 +665,7 @@ export async function main() {
         url: result.url,
         ...(fallback ?? {}),
         ...(facebook ? { facebookPostId: facebook.id, facebookUrl: facebook.url } : {}),
+        ...(facebookError ? { facebookError: sanitizeLastError(facebookError) } : {}),
       };
       await writeFile(path.join(postedDir, entry.file), JSON.stringify(posted, null, 2) + '\n');
       await rm(entry.full);
