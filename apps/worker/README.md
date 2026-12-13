@@ -219,6 +219,7 @@ when the story left the pending queue.
 |---|---|---|
 | `item_written` | — | a servable `current_item` row was written |
 | `held` | hold reason, `same_event_gate:<code>`, `not_notable:*` or `screened_out` | a held row was written, or the same-event gate held the story |
+| `held` | `headline_only` | every fact only repeats a headline (no row); queued again when a new link joins the story |
 | `below_tier_floor` | the worth-gate reason | the two-source / tier floor held it (no row) |
 | `merged` | — | folded into an existing item (`merged_into_item`) |
 | `discarded` | see below | not published as its own item |

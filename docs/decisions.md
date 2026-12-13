@@ -266,6 +266,7 @@ Both hits are false alarms. The second costs a whole story.
 - **Copy that describes our material never publishes** ("a headline says", "a published report credits"): four more `process_text` patterns, which also block a rewrite.
 - **Judge prompt.** A planned event told as done is an invented event, unless a fact or context item says it happened.
 - **An error while scoring a held draft costs only the advice.** The story is still held, stored and finished.
+- **Headline-only hold (`headline_only`).** When every fact only repeats a headline ("A headline reports that..."), no article was read. The story stops before the importance judge and the writer, at no Opus cost. It writes no row, so the event stays open: a later report is judged on its own, and the story itself is queued again when a new link joins it (`story-source-reopen.ts`). Beside a real fact, the headline fact is dropped. In a replay of the 474 stories since 1 December it held 14, all with no readable article and one claim, and none of the 51 live items.
 - **Log.** `news-worker: writing_hold` gives scores, reasons and a lead excerpt. The run logs are public, so when anything in the story trips the redline screen only rule codes and scores are printed.
 
 **Why.** From 1 to 12 December, 18 stories passed the importance gate and 13 were held for writing. In a replay, 15 of 18 runs spent their only rewrite on a mechanical check, so the writer never heard the judge.
@@ -274,7 +275,7 @@ Both hits are false alarms. The second costs a whole story.
 
 **Cost.** At most 3 more Opus calls per held story (judge the second draft, write, judge), or 4 when a headline is corrected, inside the existing writer, judge and importance budgets.
 
-**Known limit.** A story whose only fact is one headline can still publish when the draft does not say so (the Newman award: 2 of 4 runs). No wording check can see that.
+**Known limit.** The rule reads the wording of the fact. In the same replay 24 more stories without a readable article had their headline written as a plain fact, and go on.
 
 **Alternatives.** More tries (one more draw also means one more chance for a weak draft to pass); lower thresholds (rejected: the bar stays).
 

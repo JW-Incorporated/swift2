@@ -14,7 +14,7 @@ const MIGRATIONS = path.resolve(import.meta.dirname, '..', '..', '..', '..', 'su
 const STORY = '20000000-0000-4000-8000-000000000001';
 
 // Column names the reopen path touches, checked against the real migrations rather than trusted.
-const REAL_COLUMNS: Record<string, string[]> = { news_story: ['id', 'extracted_at'], current_item: ['story_id'] };
+const REAL_COLUMNS: Record<string, string[]> = { news_story: ['id', 'extracted_at', 'extract_detail'], current_item: ['story_id'] };
 
 describe('columns used by the reopen path exist in the real schema', () => {
   it('news_story.extracted_at and current_item.story_id are migrated', () => {
@@ -22,6 +22,8 @@ describe('columns used by the reopen path exist in the real schema', () => {
       .toMatch(/news_story add column if not exists extracted_at/);
     expect(readFileSync(path.join(MIGRATIONS, '20260901000000_knowledge_engine.sql'), 'utf8'))
       .toMatch(/story_id\s+uuid references public\.news_story/);
+    expect(readFileSync(path.join(MIGRATIONS, '20261202020000_news_story_extract_outcome.sql'), 'utf8'))
+      .toMatch(/news_story add column if not exists extract_detail/);
   });
 });
 
@@ -40,6 +42,7 @@ function fakeDb(tables: Record<string, Record<string, unknown>[]>): SupabaseClie
         select(columns: string) { check(columns); projection = columns; return query; },
         update(values: Record<string, unknown>) { Object.keys(values).forEach(check); patch = values; return query; },
         in(column: string, values: unknown[]) { check(column); matched = matched.filter((row) => values.includes(row[column])); return query; },
+        eq(column: string, value: unknown) { check(column); matched = matched.filter((row) => row[column] === value); return query; },
         not(column: string) { check(column); matched = matched.filter((row) => row[column] !== null); return query; },
         then(resolve: (value: { data: unknown; error: null }) => void) {
           if (patch) matched.forEach((row) => Object.assign(row, patch));
@@ -59,7 +62,7 @@ function raw(id: string, url: string, tier: RawItemRow['resolved_tier']): RawIte
   };
 }
 
-function memoryStore(rawItems: RawItemRow[], sources: ExistingSourceRow[], reopen: StorySourceStore['reopenUnpublished']): StorySourceStore {
+function memoryStore(rawItems: RawItemRow[], sources: ExistingSourceRow[], hooks: Pick<StorySourceStore, 'reopenUnpublished' | 'reopenHeadlineOnly'>): StorySourceStore {
   return {
     async loadRawItems(ids) { return rawItems.filter((item) => ids.includes(item.id)); },
     async loadExisting() { return [...sources]; },
@@ -72,7 +75,8 @@ function memoryStore(rawItems: RawItemRow[], sources: ExistingSourceRow[], reope
     },
     async deleteSources() {},
     async updateStory() {},
-    reopenUnpublished: reopen,
+    reopenUnpublished: hooks.reopenUnpublished,
+    reopenHeadlineOnly: hooks.reopenHeadlineOnly,
   };
 }
 
@@ -91,8 +95,7 @@ function setup(initial: RawItemRow[], incoming: RawItemRow[]) {
     id: `seed-${index}`, story_id: STORY, raw_item_id: item.id,
     outlet_name: new URL(item.url).host, url: item.url, tier: item.resolved_tier ?? 'fan',
   }));
-  const reopen = supabaseStore(fakeDb({ news_story: stories, current_item: items })).reopenUnpublished;
-  return memoryStore([...initial, ...incoming], sources, reopen);
+  return memoryStore([...initial, ...incoming], sources, supabaseStore(fakeDb({ news_story: stories, current_item: items })));
 }
 
 async function attach(store: StorySourceStore, ...ids: string[]) {
@@ -145,5 +148,28 @@ describe('re-opening a floor-held story when its evidence improves', () => {
     const store = { ...setup([raw('a', 'https://gossip.example/a', 'unverified')], [raw('b', 'https://www.reuters.com/b', 'established')]), reopenUnpublished: undefined };
     await attach(store, 'b');
     expect(stories[0]!.extracted_at).toBe('2026-12-01T00:00:00Z');
+  });
+});
+
+describe('re-opening a story held because only a headline could be read', () => {
+  const PEOPLE = raw('a', 'https://people.com/a', 'established');
+  const VARIETY = raw('b', 'https://variety.com/b', 'established');
+
+  it('re-opens for each new link that joins, once, although its sources always cleared the floor', async () => {
+    stories[0]!.extract_detail = 'headline_only';
+    const store = setup([PEOPLE], [VARIETY]);
+    await attach(store, 'a');
+    expect(stories[0]!.extracted_at).not.toBeNull();
+    await attach(store, 'b');
+    expect(stories[0]!.extracted_at).toBeNull();
+    stories[0]!.extracted_at = '2026-12-02T00:00:00Z';
+    await attach(store, 'a', 'b');
+    expect(stories[0]!.extracted_at).toBe('2026-12-02T00:00:00Z');
+  });
+
+  it.each(['no_truth_value', 'not_notable:sighting_no_event', null])('leaves a story last recorded as %s alone', async (detail) => {
+    stories[0]!.extract_detail = detail;
+    await attach(setup([PEOPLE], [VARIETY]), 'b');
+    expect(stories[0]!.extracted_at).not.toBeNull();
   });
 });

@@ -8,30 +8,34 @@ import type { StorySourceRow } from './story-sources';
  * extraction again, once: the transition cannot repeat without sources being removed, so a re-opened
  * story settles after one pass. Stories that already have a current_item row (published, significance
  * or quality hold) are never re-opened; the extract stage gates the rest through the whole normal path.
+ * A story held because only a headline could be read is queued again for every new link that joins it, each once.
  */
 export async function reopenNewlyWorthy(
   store: StorySourceStore,
   existing: ExistingSourceRow[],
   rows: StorySourceRow[],
 ): Promise<void> {
-  if (!store.reopenUnpublished) return;
   const before = new Map<string, ExistingSourceRow[]>();
   for (const row of existing) before.set(row.story_id, [...(before.get(row.story_id) ?? []), row]);
   const worthy = [...before].filter(([storyId, prior]) =>
     !sourcesClearFloor(prior) && sourcesClearFloor(rows.filter((row) => row.story_id === storyId))
   ).map(([storyId]) => storyId);
-  if (worthy.length === 0) return;
-  const reopened = await store.reopenUnpublished(worthy);
+  const joined = [...before].filter(([storyId, prior]) => !worthy.includes(storyId)
+    && rows.some((row) => row.story_id === storyId && !prior.some((old) => old.url === row.url))).map(([storyId]) => storyId);
+  let reopened = worthy.length > 0 ? await store.reopenUnpublished?.(worthy) ?? 0 : 0;
+  if (joined.length > 0) reopened += await store.reopenHeadlineOnly?.(joined) ?? 0;
   if (reopened > 0) console.log(`news-worker: reopened ${reopened} held ${reopened === 1 ? 'story' : 'stories'} after new sources arrived`);
 }
 
-export function supabaseReopenUnpublished(db: SupabaseClient): (storyIds: string[]) => Promise<number> {
+/** `detail` limits it to stories whose last recorded outcome carries that code. */
+export function supabaseReopenUnpublished(db: SupabaseClient, detail?: string): (storyIds: string[]) => Promise<number> {
   return async (storyIds) => {
-    const { data: extracted, error } = await db
+    const query = db
       .from('news_story')
       .select('id')
       .in('id', storyIds)
       .not('extracted_at', 'is', null);
+    const { data: extracted, error } = await (detail ? query.eq('extract_detail', detail) : query);
     if (error) throw new Error(error.message);
     const extractedIds = (extracted ?? []).map((row) => row.id as string);
     if (extractedIds.length === 0) return 0;
