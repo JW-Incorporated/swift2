@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { VIDEO_BOUNDS } from '../lib/video-library.mjs';
 import { POSTER_SIZE, mp4Layout, validatePoster, validateProbe } from '../lib/video-render.mjs';
-import { FRAME } from './timeline.mjs';
+import { FRAME } from './camera.mjs';
 import { watchVideo } from './watch.mjs';
 
 const MASTER_CRF = 17;

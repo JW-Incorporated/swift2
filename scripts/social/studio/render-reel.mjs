@@ -23,6 +23,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { runMain } from '../../lib/cli.mjs';
 import { isMain } from '../../lib/is-main.mjs';
+import { parseArgs } from './args.mjs';
 import { loadArchive, loadPublished } from './archive.mjs';
 import { auditFilms } from './audit.mjs';
 import { reelFindings } from './check-reel.mjs';
@@ -36,44 +37,12 @@ import { renderTrack } from './music/tracks.mjs';
 import { openOutput, outputName } from './output.mjs';
 import { SCENES, sceneFor } from './scenes.mjs';
 import { parseTimeline } from './schema.mjs';
-import { FRAME, resolveReel, usedFilm } from './timeline.mjs';
-import { siteOrigin } from './vocabulary.mjs';
+import { FRAME } from './camera.mjs';
+import { resolveReel, usedFilm } from './timeline.mjs';
 
 const FILM_CREWS = 2;
 const WORK_PREFIX = 'reel-studio-';
 const DAY_MS = 86_400_000;
-const FLAGS = ['reel', 'out-dir', 'as', 'cache-dir', 'refilm', 'proof', 'workers', 'base-url'];
-
-export function parseArgs(argv) {
-  const out = {};
-  for (let i = 0; i < argv.length; i += 2) {
-    const name = argv[i].slice(2);
-    if (!argv[i].startsWith('--') || argv[i + 1] === undefined)
-      throw new Error(`expected --name value, got ${argv.slice(i).join(' ')}`);
-    if (!FLAGS.includes(name)) throw new Error(`unknown flag --${name}`);
-    out[name] = argv[i + 1];
-  }
-  if (!out.reel || !out['out-dir'])
-    throw new Error('--reel <file.json> and --out-dir <dir> are required');
-  if (out.refilm && !out['cache-dir'])
-    throw new Error('--refilm only means something with --cache-dir');
-  const whole = (name, fallback, low, high) => {
-    const value = Number(out[name] ?? fallback);
-    if (!Number.isInteger(value) || value < low || value > high)
-      throw new Error(`--${name} must be a whole number from ${low} to ${high}`);
-    return value;
-  };
-  return {
-    reelFile: path.resolve(out.reel),
-    outDir: path.resolve(out['out-dir']),
-    as: out.as,
-    cacheDir: out['cache-dir'] ? path.resolve(out['cache-dir']) : undefined,
-    refilm: out.refilm ? out.refilm.split(',') : [],
-    proof: whole('proof', 0, 0, 10),
-    workers: whole('workers', 2, 1, 4),
-    baseUrl: siteOrigin(out['base-url']),
-  };
-}
 
 /** A film is named after what was asked for and the script that shot it: reels share films, and an edited scene is filmed again. */
 export const filmKey = (options) =>
@@ -141,7 +110,7 @@ async function filmAll(browser, reel, { cacheDir, baseUrl, refilm, archive, cloc
 }
 
 async function makeSound(reel, file) {
-  const track = renderTrack(reel.track);
+  const track = renderTrack(reel.track, reel.seed);
   const heard = listen(track);
   const wrong = faults(heard);
   if (wrong.length) throw new Error(`track "${reel.track}" is not fit to use: ${wrong.join('; ')}`);

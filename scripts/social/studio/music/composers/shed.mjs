@@ -68,7 +68,7 @@ export function planShed(random) {
     motif: [pick(random, MOTIFS), pick(random, MOTIFS)],
     kick: pick(random, KICKS),
     hats: pick(random, HATS),
-    clock: pick(random, [0.5, 1 / 3, 1]),
+    clock: pick(random, [0.5, 1, 0.25]),
     bells: pick(random, [1 / 3, 0.5, 0.25]),
     marks: {
       hook: 0,

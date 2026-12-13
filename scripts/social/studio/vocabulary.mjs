@@ -44,6 +44,9 @@ export const LENSES = Object.freeze(Object.keys(LENS_NAMES));
 export const homeEra = (item) =>
   ERAS.find((era) => String(item).startsWith(`vault-${era}-`)) ?? null;
 
+/** How a shot may arrive. */
+export const ENTERS = Object.freeze(['cut', 'punch', 'whip', 'iris', 'slash', 'flash', 'drop']);
+
 const SITE = 'https://www.longlivets.com';
 
 /**
