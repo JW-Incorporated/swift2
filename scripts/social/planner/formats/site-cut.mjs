@@ -180,8 +180,11 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
       { least: 4, go: (len) => { cut.say(...line('or', names), { at: 0, len, hard: true, most: 180 }); strips(len, [face(ofA[0]), face(ofB[0])], { cam: [{ b: 0, zoom: 1.5, x: 0.25 }, { b: len, zoom: 1, x: 0.5, ease: 'out' }] }); } },
       ...(question % 2 ? [side(a, ofA, 0), side(b, ofB, 1)] : [duel]),
       { least: 5, go: (len) => {
-        cut.say(...line('all-changes'), { at: cut.at + 3.1, len: len - 3.1, ...low });
-        cut.shot(cut.scene('switch', { scene: 'era-switch', from: a, to: b }), len, { sync: { mark: 'enter', beat: cut.at + Math.min(3, cut.after(RUN_UP.enter)) }, enter: { type: 'whip', len: 0.5, from: 'right' }, cam: [{ b: 0, ...HELD }, { b: 2.9, ...HELD }, { b: 3.5, zoom: 1.06, y: 0.2, ease: 'out' }, { b: len, zoom: 1.12, y: 0.2 }] });
+        // The newest eras are at the top of the menu; for the others it scrolls first.
+        const near = ERA_IDS.length - 1 - ERA_IDS.indexOf(b) < 4;
+        const enter = Math.min(3, cut.after(near ? RUN_UP.enterNear : RUN_UP.enter));
+        cut.say(...line('all-changes'), { at: cut.at + enter + 0.1, len: len - enter - 0.1, ...low });
+        cut.shot(cut.scene('switch', { scene: 'era-switch', from: a, to: b, seconds: Math.max(1.6, cut.film(len - enter)) }), len, { sync: { mark: 'enter', beat: cut.at + enter }, enter: { type: 'whip', len: 0.5, from: 'right' }, cam: [{ b: 0, ...HELD }, { b: enter - 0.1, ...HELD }, { b: enter + 0.5, zoom: 1.06, y: 0.2, ease: 'out' }, { b: len, zoom: 1.12, y: 0.2 }] });
       } },
       { least: 5, go: (len) => {
         cut.say(...line('pick-side'), { at: cut.at, len: len - 2, zone: 'middle', most: 180 });

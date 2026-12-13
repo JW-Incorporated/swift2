@@ -13,12 +13,12 @@ Both need the content bundle (`npm run sync:content`).
 
 | Format | Made from | Ways to tell it | When |
 |---|---|---|---|
-| On this day | One vault story at least two years old, on its own date | `rewind`, `close-up`, `era-dive` | Any date with a story worth it |
-| This week in Taylor | Three or four stories of the last seven days | `countdown`, `straight-in`, `diary` | Sunday, made that day |
-| Clue file | One confirmed pair with an entry in `clue-props.mjs` | `thing-first`, `payoff-first`, `case-file` | About once a week |
+| On this day | One vault story with a script in `written/on-this-day.mjs` | As its script says | Its own date |
+| This week in Taylor | Two to four stories of the last seven days that have a real photo | `countdown`, `straight-in`, `front-page` | Sunday, made that day |
+| Clue file | One confirmed pair with a script in `written/clues.mjs` | As its script says | Once a week |
 | Site cut | The site itself | `era`, `versus`, `search`, `theme`, `web` | Fills what is left |
 
-Nine places a week at most. `mix.mjs` divides them by the measured mix (`loadMix` in `scripts/social/lib/reel-mix.mjs`, `results.md`) once that exists, and by the growth plan's starting volumes when it is missing or odd. A dropped format gets nothing, any other at least one place, the round-up never more than one. Site cuts may take one place that another format left open.
+Seven places a week at most, one a day; five to seven is the aim, and an empty day is better than a weak piece. `mix.mjs` divides them by the measured mix (`loadMix` in `scripts/social/lib/reel-mix.mjs`, `results.md`) once that exists, and by the growth plan's starting volumes when it is missing or odd. A dropped format gets nothing, any other at least one place, the round-up never more than one. Site cuts may take one place that another format left open.
 
 Order in the plan: news, dated pieces, the rest. "No piece" is a valid answer: a day without a good story stays empty.
 
@@ -32,7 +32,13 @@ Music is our own: eight moods, seven keys, three chord loops, and a melody seed 
 
 ## Words
 
-A line on screen is either a run of the story's own words or one of the fixed lines in `lines.mjs`. `words-gate.mjs` checks each against its source and works out every number, date, name and era again. A headline is told whole or not at all. A caption is a feeling without any fact in it, whole sentences of the story, a question, and who we are (`captions.mjs`). Anything else is refused, whoever wrote it.
+A line on screen is one of three things, and `words-gate.mjs` refuses anything else:
+
+- **A line someone wrote** (`written/*.mjs`), for clues and dates. Each stands on a quote from the record, and a number or name in it must be in the record too. `seal` is a hash of what was read: when the title, the date or a field it stands on changes, the script is out of use. `node scripts/social/planner/written.mjs` lists those, with the seal to set after reading the script against its source again.
+- **A fixed line** (`lines.mjs`) without any fact. A fact is a slot, worked out again by the gate.
+- **A short line from a headline** (`headline.mjs`), for the week's news, which nobody can write in advance. It only drops the end, at a stop or before a phrase that can go, and never where a number, a "not" or the source of the claim would go with it. When no line results, the video shows the story's photo and then its page with the whole headline.
+
+A caption is a feeling without any fact in it, whole sentences of the story, a question, and who we are (`captions.mjs`). Anything else is refused, whoever wrote it.
 
 A story known only from the live feed is used only in "This week", and only with "<outlet> reports" on screen. It is left out when its headline has a number, because the studio cannot look that number up.
 
@@ -50,6 +56,7 @@ Each piece comes out as `<id>.mp4`, `<id>.jpg` and `<id>.json`. The JSON is a re
 
 ## Adding to it
 
-- **A clue:** one entry in `clue-props.mjs`. The picture may show only what the clue's own note says.
+- **A clue or a date:** a script in `written/`. Hook first, payoff last, three to five lines of two to five words, a question of its own. Run `written.mjs` for the seal. A drawn thing may show only what the clue's own note says.
+- The dates are written up to the end of March 2027, and the clues last about eleven weeks. After that both formats stop by themselves until someone writes more.
 - **A way to tell a format:** a structure in its file, with its own opening in `OPENINGS`.
 - **A fixed line:** `lines.mjs`. It may hold no fact; a fact is a slot, and a slot needs a rule in `words-gate.mjs`.

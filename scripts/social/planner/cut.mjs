@@ -9,7 +9,7 @@ import { loud, readingTime, setType } from './words.mjs';
 /** Where words go: under a picture, above a held phone, or alone in the middle. Pixels on 1080x1920. */
 export const ZONES = { low: { y: 1130, height: 340 }, high: { y: 262, height: 300 }, middle: { y: 700, height: 460 } };
 /** Seconds of film before the moment each scene is synced on (studio/scenes.mjs). */
-export const RUN_UP = { decode: 1.15, open: 0.6, tap1: 0.95, enter: 2.3 };
+export const RUN_UP = { decode: 1.15, open: 0.6, tap1: 0.95, enter: 2.3, enterNear: 1.4 };
 /** The site as a phone in the hand, lower half of the frame. */
 export const HELD = { zoom: 0.8, x: 0.5, y: 1.55 };
 

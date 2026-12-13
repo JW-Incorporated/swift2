@@ -4,7 +4,7 @@ import { entrance, fillCut, startCut } from '../cut.mjs';
 import { shortLine } from '../headline.mjs';
 import { line } from '../lines.mjs';
 import { lookOf, oncePerEvent } from '../material.mjs';
-import { readingTime } from '../words.mjs';
+import { clean, readingTime } from '../words.mjs';
 import { viewsFor } from '../views.mjs';
 
 export const KIND = 'week';
@@ -17,6 +17,8 @@ const MOST_WITHOUT_PHOTO = 1;
 const END = 5;
 /** How long a photo stands alone before its page. */
 const PHOTO_SECONDS = 1.1;
+/** Longest a page stands: past this it is a slide and not a film. */
+const PAGE_SECONDS = 2.9;
 const at = ({ year, month, day }) => Date.UTC(year, month - 1, day);
 const names = (story) => new Set((story.title.match(/\p{Lu}[\p{L}’']{3,}/gu) ?? []).filter((w) => !['Taylor', 'Swift', 'Knew', 'With'].includes(w)));
 
@@ -50,19 +52,25 @@ export function candidates({ vault, live }, date) {
 }
 
 export const OPENINGS = { countdown: 'deal', 'straight-in': 'story-first', 'front-page': 'front-page' };
+/** A round-up about Taylor opens on news she makes herself, not on a guest's, when there is any. */
+const herFirst = (stories) => {
+  const own = stories.find((s) => !s.outlet && s.photos.length && /(?:^|, )Taylor (?!Swift[’'])/.test(clean(s.title)));
+  return own ? [own, ...stories.filter((s) => s !== own)] : stories;
+};
 const NEXT = ['and-this', 'then-this', 'also-this'];
 
 /** Beats to see a story and read what is said: more where the page's whole headline is the text. */
 const beatsOf = (story, perBeat) => {
   const page = showing(story) === 'page';
-  const read = readingTime(page ? story.title : shortLine(story.title)) + (story.outlet ? 0.8 : 0);
-  return Math.max(4, Math.ceil((read + (page ? 0.1 : 0.5)) / perBeat) + (page ? Math.ceil(0.6 / perBeat) : 0));
+  // A headline on a page is read in one sweep, faster than lines that come and go.
+  const read = page ? PHOTO_SECONDS + Math.min(PAGE_SECONDS, 0.5 + 0.17 * story.title.split(' ').length) : readingTime(shortLine(story.title)) + 0.5 + (story.outlet ? 0.8 : 0);
+  return Math.max(4, Math.ceil(read / perBeat));
 };
 
 export function build({ stories, date, key }, { structure, track, question = 0 }, looksAt) {
   const [year, month, day] = date.split('-').map(Number);
   // The biggest comes last when counting down, and first when going straight in.
-  const order = structure === 'countdown' ? [...stories].reverse() : stories;
+  const order = structure === 'countdown' ? [...stories].reverse() : herFirst(stories);
   const look = lookOf('tloas');
   const facts = { stories: order, date: { year, month, day } };
   const cut = startCut({ id: key, title: 'This week in Taylor', track, look, backdrop: look.bg, facts });
