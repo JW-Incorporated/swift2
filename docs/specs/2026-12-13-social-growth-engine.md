@@ -93,7 +93,7 @@ Guardrails on topics, photo credit, no AI images of Taylor, no fan edits, `SOCIA
 |---|---|
 | The site is down, or a capture shows an error page, a blank frame or a half-loaded photo | The render checks its frames and refuses. The judge looks at frames as well. No reel that day |
 | More pieces are ready than slots | News first, then dated pieces, then the rest. Dated pieces expire; the others wait. Nothing is posted late to catch up |
-| A story is withdrawn after its video went out | The piece keeps its source stories, so a withdrawn story raises an alert with the links. TikTok and Facebook: deleted through the API where that exists. Instagram has no delete in its API, so the owner gets the link |
+| A story is withdrawn after its video went out | The piece keeps its source stories, so a withdrawn story raises an alert with the links. Facebook: deleted through the API. TikTok and Instagram cannot be deleted that way, so the owner gets the link and deletes it in the app |
 | Zernio is down, changes its price or loses the connection | TikTok alone stops and says so. Other outlets go on. The finished file is kept, so it can be posted by hand |
 | A key leaks | It is replaced at the provider and in the `social` environment. Each key reaches one brand only |
 | A music claim, although the music is ours | The piece is paused on that outlet and the owner told. The code that made the track is the proof |
