@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "site-evermore-19f309b396",
+  "media": [
+    "/social/library/photos/site-evermore-19f309b396.jpg"
+  ],
+  "mediaCredit": "E! News / Getty Images",
+  "mediaSource": "https://akns-images.eonline.com/eol_images/Entire_Site/2021214/rs_1200x1200-210314182056-1200.-taylor-swift-performance-2021-grammy-awards-red-carpet-fashion.jpg",
+  "altText": [
+    "\"willow\" performed live for the first time at the 2021 Grammy Awards, March 14, 2021."
+  ],
+  "scheduledAt": "2026-12-14T22:00:00Z",
+  "campaign": "thread:fashion:single-best-item:2026-12-hero-etro-grammys",
+  "body": "years later and i STILL want the Etro gown from her 2021 Grammys set so badly 🌿\n\npurple and gold sequins, ruffles down the sleeves, a thin gold headpiece, and Taylor singing on a stage covered in moss. March 14, 2021\n\nhttps://www.longlivets.com/?lens=fashion&utm_source=x&utm_medium=social&utm_campaign=thread",
+  "why": "Runway thread hero for December, angle single-best-item (calendar 2026-12-14). Same X caption the judge passed 4/5/5/4 in refused PR #7688 (only the IG half was refused); redrafted as a pair. Facts: Runway lens entry look-folklore-grammys-etro (supabase/seed/lenses/runway-looks.mjs; sources Vanity Fair 2021-03-14, W 2021-03-15): custom sequined purple-and-gold Etro gown, ruffled hemline and sleeves, thin golden headpiece, 63rd Grammys performance March 14, 2021, moss-covered set. Photo is the precomputed evermore pick (alt: willow live at the 2021 Grammys), viewed via fetch-photo: this gown on the moss set. The inputs' default beat pick was a TTPD tour dress with no lens entry and the calendar bars naming tortured-poets. Thread post, no share hook. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 23,
+    "rationale": "One garment, one night, exactly as the December Runway angle asks: the custom Etro gown from the 63rd Grammys, with designer, details and date straight off the lens entry. The photo is that gown on the moss set, so the image carries the post.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

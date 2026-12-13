@@ -1,0 +1,35 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "site-evermore-19f309b396",
+  "media": [
+    "/social/library/photos/site-evermore-19f309b396.jpg"
+  ],
+  "mediaCredit": "E! News / Getty Images",
+  "mediaSource": "https://akns-images.eonline.com/eol_images/Entire_Site/2021214/rs_1200x1200-210314182056-1200.-taylor-swift-performance-2021-grammy-awards-red-carpet-fashion.jpg",
+  "altText": [
+    "\"willow\" performed live for the first time at the 2021 Grammy Awards, March 14, 2021."
+  ],
+  "scheduledAt": "2026-12-14T22:00:00Z",
+  "campaign": "thread:fashion:single-best-item:2026-12-hero-etro-grammys",
+  "body": "March 14, 2021, and the purple and gold Etro gown i would steal off a stage if i ever got the chance!!\n\nit was custom, sequined all over, with ruffles at the sleeves and the hem and a thin golden headpiece in her hair. she wore it to sing cardigan, august and willow with Jack Antonoff and Aaron Dessner at the 63rd Grammys, starting out on a set covered in moss.\n\nand folklore won Album of the Year that same night. if i got to keep one thing she has ever performed in, i'm taking this one and i'm not sorry 💜\n\n📷 E! News / Getty Images\n\nhttps://www.longlivets.com/?lens=fashion&utm_source=instagram&utm_medium=social&utm_campaign=thread",
+  "why": "Runway thread hero for December, angle single-best-item (calendar 2026-12-14). Redraft of refused PR #7688 (judge: formula 3 for stock reaction phrases \"still not over it\"/\"my heart has not recovered\" and a soft \"it's all there\" close) — both phrases and the close are gone; the ending is the single-best-item pick itself. Facts: Runway lens entry look-folklore-grammys-etro (supabase/seed/lenses/runway-looks.mjs; sources Vanity Fair 2021-03-14, W 2021-03-15): custom sequined purple-and-gold Etro gown, ruffled hemline and sleeves, thin golden headpiece, performed cardigan, august and willow with Jack Antonoff and Aaron Dessner, beginning on a moss-covered set, 63rd Grammys, March 14, 2021. folklore's Album of the Year win that night is from look-folklore-grammys-red-carpet (Vogue 2021-03-15, W). Photo viewed via fetch-photo: this gown on the moss set. Thread post, no share hook. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 23,
+    "rationale": "Executes the Runway hero as one look told whole: the custom Etro gown from her 63rd Grammys performance, with designer, details, songs and date off the lens entry. The photo is that gown on the moss set, so the picture is the argument.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
