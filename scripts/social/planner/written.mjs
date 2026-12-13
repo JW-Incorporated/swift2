@@ -39,14 +39,19 @@ export function sealOf(script, source) {
   return createHash('sha256').update(JSON.stringify(seen)).digest('hex').slice(0, 12);
 }
 
+/** The first name or figure that is nowhere in the record. */
+function strangerIn(words, record) {
+  const known = tokens(plain([record.title, record.plant, record.payoff, record.lead, record.body].filter(Boolean).join(' ')));
+  return words.find((word) => (named(word) || tokens(word).some(counts)) && !tokens(plain(word)).every((t) => known.includes(t)));
+}
+
 /** Why the words of one line may not be said, or null. */
 export function writtenFault({ say, field, quote }, record) {
   if (field === 'dates' || !Object.hasOwn(record, field ?? '')) return `"${say}" names no field`;
   if (!within(quote, record[field])) return `"${say}" stands on "${quote}", which the ${field} does not say`;
   const words = clean(say).replaceAll('*', '').split(' ');
   if (words.length < 2 || words.length > 6) return `"${say}" is ${words.length} words long`;
-  const known = tokens(plain([record.title, record.plant, record.payoff, record.lead, record.body].filter(Boolean).join(' ')));
-  const stranger = words.find((word) => (named(word) || tokens(word).some(counts)) && !tokens(plain(word)).every((t) => known.includes(t)));
+  const stranger = strangerIn(words, record);
   return stranger ? `"${say}" says "${stranger}", which the record does not` : null;
 }
 
@@ -58,6 +63,14 @@ function askFault(ask, { title }) {
   return odd ? `the question says "${odd}"` : null;
 }
 
+/** The caption's sentence goes by the record too: no name and no figure it does not have. */
+function toldFault(told, record) {
+  const words = clean(told ?? '').split(' ');
+  if (words.length < 5 || words.length > 22) return `the caption line is ${words.length} words long`;
+  const odd = strangerIn(words, record);
+  return odd ? `the caption says "${odd}", which the record does not` : null;
+}
+
 /** Findings for a whole script against its source as it is now. `[]` when it may be used. */
 export function scriptFindings(script, source) {
   const record = recordOf(source);
@@ -67,6 +80,7 @@ export function scriptFindings(script, source) {
     lines.length < 3 || lines.length > MOST_LINES ? `it has ${lines.length} lines` : null,
     lines[0].counted ? 'it opens on a count and not on a hook' : null,
     askFault(script.ask, record),
+    toldFault(script.told, record),
     script.seal === sealOf(script, source) ? null : 'the source is not what it was when this was written',
   ].filter(Boolean);
 }

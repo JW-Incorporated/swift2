@@ -2,9 +2,11 @@
 // The form is the one of clues.mjs; the fields are the story's own: 'title', 'lead', 'body'. 'years' is
 // the line "N years ago today", counted by the code, so a script serves again in another year.
 // `of` picks the photo when a story has more than one; `at` is where to look in it.
+// `told` is the story in the caption, as a fan would say it.
 export const DAY_SCRIPTS = {
   'vault-debut-our-song-becomes-her-first-no-1': {
     seal: '8bdf29b4630e', ask: 'can you still sing it?',
+    told: 'she wrote it for a school talent show, and it became her first No. 1.',
     lines: [
       ['she wrote it for *school*', 'body', 'for her ninth-grade talent show', ['close', { at: [0.34, 0.2], from: 2.5, to: 1.7 }]],
       ['years', ['close', { of: 1, at: [0.42, 0.16], from: 1.1, to: 1.4 }]],
@@ -14,6 +16,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-evermore-evermore-makes-her-the-first-artist-to-top-both-charts-at-on': {
     seal: '9bba2c64bd2d', ask: 'your favorite song on it?',
+    told: 'an album and a song, both debuting at No. 1 together, twice. nobody else had done that.',
     lines: [
       ['she did it *twice*', 'lead', 'pull off that double feat twice', ['close', { at: [0.5, 0.6], from: 3.2, to: 1.9 }]],
       ['years', ['close', { at: [0.5, 0.57], from: 1.15, to: 1.02 }]],
@@ -24,6 +27,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-reputation-the-reputation-stadium-tour-film-premieres-on-netflix-new-ye': {
     seal: '3cfdd1d763d6', ask: 'did you stay up for it?',
+    told: 'she had the whole reputation show filmed in secret, and then it was just there on Netflix.',
     lines: [
       ['she filmed it *in secret*', 'lead', 'filmed secretly', ['close', { at: [0.4, 0.12], from: 2.6, to: 1.6 }]],
       ['years', ['close', { at: [0.45, 0.35], from: 1.02, to: 1.2 }]],
@@ -33,6 +37,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-midnights-a-sparkling-green-gucci-gown-at-the-golden-globes': {
     seal: '2aecaa249d9a', ask: 'did you catch it?',
+    told: 'green from head to toe, and then somebody zoomed in on her rings and saw a snake.',
     lines: [
       ['green, *head to toe*', 'lead', 'paired with green Christian Louboutin pumps', ['close', { at: [0.5, 0.8], from: 2.4, to: 1.5 }]],
       ['years', ['close', { at: [0.5, 0.3], from: 1.1, to: 1.3 }]],
@@ -42,6 +47,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-lover-head-to-toe-plaid-at-the-miss-americana-sundance-premiere': {
     seal: '3d865f975e39', ask: 'too much, or perfect?',
+    told: 'plaid on plaid with shoes to match, for the premiere of her own documentary.',
     lines: [
       ['plaid on *plaid* on plaid', 'body', 'all in matching grey-and-white plaid', ['close', { at: [0.52, 0.7], from: 2.6, to: 1.6 }]],
       ['even the *shoes* match', 'body', 'matching checked shoes', ['close', { at: [0.5, 0.3], from: 1.05, to: 1.25 }]],
@@ -51,6 +57,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-1989-one-show-in-2017-super-saturday-night-in-houston': {
     seal: 'ead85aa1bc7b', ask: 'were you there?',
+    told: 'one show in all of 2017, and about 9,000 people got to be in the room.',
     lines: [
       ['she played *one show*', 'title', 'One show in 2017', ['close', { at: [0.5, 0.45], from: 2.3, to: 1.4 }]],
       ['in all of *2017*', 'title', 'One show in 2017', ['close', { at: [0.5, 0.3], from: 1.02, to: 1.2 }]],
@@ -60,6 +67,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-midnights-a-midnight-blue-star-scattered-roberto-cavalli-look-at-the-2': {
     seal: '67ddb8db6bfe', ask: 'best Grammys look?',
+    told: 'she came dressed as the night sky, in the Midnights era. of course she did.',
     lines: [
       ['she wore *the night sky*', 'lead', 'meant to read as a night sky', ['close', { of: 1, at: [0.5, 0.7], from: 2.6, to: 1.6 }]],
       ['years', ['close', { at: [0.53, 0.2], from: 1.02, to: 1.25 }]],
@@ -69,6 +77,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-speak-now-the-speak-now-world-tour-opens-in-singapore': {
     seal: '30ea0d13401d', ask: 'did you see this tour?',
+    told: 'it all started in Singapore, confetti and trapezes and all.',
     lines: [
       ['*110 shows* started here', 'lead', 'the start of a 110-show tour', ['close', { at: [0.5, 0.2], from: 1.9, to: 1.2 }]],
       ['years', 'tile'],
@@ -78,6 +87,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-red-the-circus-themed-grammy-opener': {
     seal: '72965eed4a49', ask: 'remember the hat?',
+    told: 'she opened the Grammys as the ringmaster, with a whole circus behind her.',
     lines: [
       ['she came as *ringmaster*', 'body', "with a ringmaster's flourish", ['close', { at: [0.48, 0.2], from: 2, to: 1.2 }]],
       ['years', ['close', { of: 1, at: [0.45, 0.28], from: 1.05, to: 1.3 }]],
@@ -87,6 +97,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-speak-now-mean-wins-two-grammys-the-same-night': {
     seal: '7896dafedbf9', ask: 'who needed this song?',
+    told: 'somebody was mean to her, so she wrote Mean, and it won two Grammys.',
     lines: [
       ['someone was *mean* to her', 'body', 'someone who hates you and is mean to you', ['close', { at: [0.52, 0.35], from: 2.2, to: 1.5 }]],
       ['so she wrote *Mean*', 'body', 'writing a song about someone who hates you', 'tile'],
@@ -96,6 +107,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-1989-a-red-bandeau-top-and-a-thigh-slit-magenta-maxi-skirt-at-the': {
     seal: '8f34aa2f7bad', ask: 'the top or the skirt?',
+    told: 'a coral top, a hot pink skirt, and 1989 took Album of the Year that same night.',
     lines: [
       ['coral on *hot pink*', 'body', 'a coral-red bandeau over a floor-length hot-pink silk skirt', ['close', { of: 1, at: [0.45, 0.6], from: 2, to: 1.3 }]],
       ['years', ['close', { at: [0.5, 0.1], from: 1.02, to: 1.2 }]],
@@ -105,6 +117,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-midnights-96-000-a-night-at-the-mcg-the-biggest-shows-of-her-career': {
     seal: 'b8391c4dcb2a', ask: 'were you in that crowd?',
+    told: '96,000 people a night in Melbourne, the biggest shows of her career.',
     lines: [
       ['*96,000* people a night', 'title', '96,000 a night at the MCG', ['close', { at: [0.5, 0.35], from: 1.9, to: 1.1 }]],
       ['years', 'tile'],
@@ -114,6 +127,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-red-the-22-video-her-actual-friends-an-actual-party': {
     seal: '9b2e60903d34', ask: 'who would be in yours?',
+    told: 'she put her real friends in the 22 video, cat ears and trampoline included.',
     lines: [
       ['she cast her *real friends*', 'body', 'It cast her real friends rather than actors', ['close', { at: [0.5, 0.3], from: 2.2, to: 1.5 }]],
       ['years', 'tile'],
@@ -123,6 +137,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-red-the-red-tour-opens-with-ed-sheeran-in-omaha': {
     seal: '7756521b04c3', ask: 'which duet is your favorite?',
+    told: 'opening night in Omaha, with Ed Sheeran and a surprise duet.',
     lines: [
       ['the opener was *Ed Sheeran*', 'lead', 'opening act Ed Sheeran', ['close', { at: [0.47, 0.2], from: 1.9, to: 1.3 }]],
       ['years', 'tile'],
@@ -132,6 +147,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-lover-shake-it-off-becomes-her-first-diamond-certified-single': {
     seal: '1d6fc7e7d53c', ask: 'would you have guessed it?',
+    told: 'her first song to go Diamond was Shake It Off.',
     lines: [
       ['guess which song went *Diamond*', 'title', 'becomes her first Diamond-certified single', ['close', { at: [0.45, 0.24], from: 2.2, to: 1.4 }]],
       ['years', ['close', { at: [0.5, 0.5], from: 1.02, to: 1.2 }]],
@@ -141,6 +157,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-evermore-folklore-makes-her-the-first-woman-to-win-album-of-the-year-': {
     seal: '212df818245f', ask: 'which song is yours?',
+    told: 'folklore made her the first woman to win Album of the Year three times.',
     lines: [
       ['*no woman* had done this', 'title', 'the first woman to win Album of the Year three times', ['close', { at: [0.5, 0.3], from: 2.2, to: 1.4 }]],
       ['years', ['close', { of: 1, at: [0.42, 0.35], from: 1.05, to: 1.3 }]],
@@ -150,6 +167,7 @@ export const DAY_SCRIPTS = {
   },
   'vault-midnights-the-eras-tour-kicks-off-in-glendale': {
     seal: '0a1c7a8e918b', ask: 'which era were you waiting for?',
+    told: '44 songs from 10 albums, on the very first night of the Eras Tour.',
     lines: [
       ['44 songs, *3 hours*', 'lead', '44 songs, 3 hours', ['close', { of: 1, at: [0.5, 0.3], from: 2.2, to: 1.3 }]],
       ['years', ['close', { at: [0.43, 0.25], from: 1.05, to: 1.35 }]],

@@ -1,11 +1,10 @@
-// Captions: a feeling first, then the story's own headline, then a question, then who we are
-// (docs/marketing/social-strategy.md, Voice). Each sentence is one of the frames below or a whole
-// sentence of the story; words-gate.mjs refuses anything else. A feeling may hold no fact at all:
+// Captions: a feeling first, then the story as a fan would say it, then a question, and now and then
+// who we are (docs/marketing/social-strategy.md, Voice). Each sentence is one of the frames below, with
+// the hand-written line of the piece's script in it where there is one; words-gate.mjs refuses the rest. A feeling may hold no fact at all:
 // no name, number, date or song.
 import { checkOpeners, checkVoice } from '../check-drafts.mjs';
 import { checkVoiceStyle } from '../lib/voice-gates.mjs';
-import { bannedIn, gateCaption } from './words-gate.mjs';
-import { curly, dayLabel } from './words.mjs';
+import { bannedIn, gateCaption, glimpsesOf } from './words-gate.mjs';
 
 const FEELINGS = {
   'on-this-day': [
@@ -70,35 +69,44 @@ const ASKS = {
   theme: ['which era wins this?', 'which stop would you get off at?', 'whose favorite did i just skip past?'],
   web: ['which clue got you the worst?', 'which clue would you follow first?', 'what is the best clue she ever left?'],
 };
-const SITE = 'long live is a fan-made archive, every story with its sources: longlivets.com';
-const DATED = '{day}, {year}:';
-const REPORTED = '{outlet} reports:';
-const TAGS = '#taylorswift #swifties';
-export const CAPTION_FRAMES = [...Object.values(FEELINGS).flat(), ...Object.values(ABOUT), ...Object.values(ASKS).flat(), SITE, DATED, REPORTED, TAGS];
+const TOLD = '{told}';
+const GAVE = 'this week gave us {glimpses}.';
+/** Who we are. The profile links the site, so half of the captions leave it out. */
+const SITE = [
+  'long live is a fan-made archive, every story with its sources: longlivets.com',
+  'it all lives at longlivets.com, made by fans',
+  'the long version, with sources, is on longlivets.com',
+  'we keep every era in one place: longlivets.com',
+  'there is more where this came from: longlivets.com',
+  'fans built this, fans run it: longlivets.com',
+  'go dig for yourself at longlivets.com',
+];
+const TAGS = ['#taylorswift #swifties', '#swiftie #taylorswift', '#taylorswift #swiftie #swifties', '#taylorswift', '#swifties #taylorswift'];
+/** Ways to sign off: every second one only has the tags. */
+export const SIGNS = SITE.length * 2;
+const signed = (sign) => ({ site: sign % 2 ? null : SITE[sign / 2], tags: TAGS[sign % TAGS.length] });
+export const CAPTION_FRAMES = [...Object.values(FEELINGS).flat(), ...Object.values(ABOUT), ...Object.values(ASKS).flat(), TOLD, GAVE, ...SITE, ...TAGS];
 export const feelingsFor = (kind) => FEELINGS[kind];
 export const asksFor = ({ kind, structures }) => ASKS[kind] ?? ASKS[structures[0]];
 
-const ended = (sentence) => (/[.!?…]”?$/.test(sentence) ? sentence : `${sentence}.`);
-
-/** `{ body, parts }`. `feeling` and `ask` are indexes into the lists, so the plan can keep them from repeating. */
-export function writeCaption({ candidate, feeling, ask, facts }) {
+/** `{ body, parts }`. `feeling`, `ask` and `sign` are indexes into the lists, so the plan can keep them from repeating. */
+export function writeCaption({ candidate, feeling, ask, sign = 0, facts }) {
   const { kind, structures } = candidate;
   const own = (frame, values = {}) => {
     const slots = Object.fromEntries([...frame.matchAll(/\{(\w+)\}/g)].map(([, name]) => [name, values[name]]));
     return { text: frame.replace(/\{(\w+)\}/g, (_all, name) => slots[name]), frame, slots };
   };
-  const told = (story, field, text) => ({ text: ended(curly(text)), story, field });
   const middle = [];
-  if (facts.clue) middle.push([told(facts.clue.id, 'connection', facts.clue.connection)]);
-  else if (kind === 'on-this-day') {
-    const [story] = facts.stories;
-    middle.push([own(DATED, { day: dayLabel(story.date), year: String(story.date.year) }), told(story.id, 'title', story.title)]);
-  } else if (kind === 'week') for (const story of facts.stories) middle.push([...(story.outlet ? [own(REPORTED, { outlet: story.outlet })] : []), told(story.id, 'title', story.title)]);
-  else {
+  if (facts.script) middle.push([own(TOLD, { told: facts.script.told })]);
+  else if (kind === 'week') {
+    const glimpses = glimpsesOf(facts.stories);
+    if (glimpses) middle.push([own(GAVE, { glimpses })]);
+  } else {
     const [era, other] = facts.eras;
     middle.push([own(ABOUT[structures[0]], { era, other, query: facts.query, theme: facts.theme })]);
   }
-  const blocks = [[own(FEELINGS[kind][feeling])], ...middle, [own(asksFor(candidate)[ask])], [own(SITE)], [own(TAGS)]];
+  const { site, tags } = signed(sign);
+  const blocks = [[own(FEELINGS[kind][feeling])], ...middle, [own(asksFor(candidate)[ask])], ...(site ? [[own(site)]] : []), [own(tags)]];
   return { parts: blocks.flat(), body: blocks.map((block) => block.map(({ text }) => text).join(' ')).join('\n\n') };
 }
 

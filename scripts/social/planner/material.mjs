@@ -84,6 +84,9 @@ function forVideo(story, photos, songs) {
   return { ...full, interest: interest(full) };
 }
 
+/** A logo, a sleeve or a page of text: fine in a card, nothing to see when it fills the screen. */
+const FLAT = /(?<!\p{L})(?:logos?|branding|wordmark|posters?|cover art|artwork|graphic|screenshot|infographic|title card|chart|key art|vinyl)(?!\p{L})/iu;
+
 /** Every usable picture of a story, the link engine's choice first; pictures that only stand in are left out. */
 function picturesOf(candidates, name) {
   const seen = new Set();
@@ -91,7 +94,7 @@ function picturesOf(candidates, name) {
     .map((candidate) => choosePhoto([candidate], name))
     .filter(({ photo, photoCheck }) => photo && !photo.standIn && photoCheck.state !== 'rejected' && !seen.has(photo.url) && seen.add(photo.url))
     .sort((a, b) => (a.photoCheck.state === 'approved' ? 0 : 1) - (b.photoCheck.state === 'approved' ? 0 : 1))
-    .map(({ photo }) => ({ url: photo.url, credit: creditLine(photo.credit) }));
+    .map(({ photo }) => ({ url: photo.url, credit: creditLine(photo.credit), flat: FLAT.test(`${decodeURIComponent(new URL(photo.url).pathname)} ${photo.caption ?? ''}`) }));
 }
 
 /** The credit as it is printed under a picture: who took it, without our own notes. */

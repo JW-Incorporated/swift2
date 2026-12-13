@@ -3,7 +3,7 @@
 // slot worked out again from the source. So no name, number, date or claim can come in from
 // outside, whoever wrote it: a template, a person or a model.
 import { LINES, THEMES, fill } from './lines.mjs';
-import { shortLine } from './headline.mjs';
+import { glimpse, shortLine } from './headline.mjs';
 import { clean, curly, dayLabel } from './words.mjs';
 import { linesOf, scriptFindings } from './written.mjs';
 
@@ -11,6 +11,12 @@ const DAY_MS = 86_400_000;
 const bare = (text) => curly(text).toLowerCase().replace(/[*“”‘’"',.;:!?()—–-]+/g, ' ').replace(/\s+/g, ' ').trim();
 const within = (part, whole) => ` ${bare(whole)} `.includes(` ${bare(part)} `);
 export const daysApart = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY_MS);
+
+/** What the week gave us, in a caption: up to three glimpses, of stories that need no outlet named. "Behind it" needs the page next to it. */
+export const glimpsesOf = (stories) => {
+  const list = [...new Set(stories.filter(({ outlet }) => !outlet).map(({ title }) => glimpse(title)).filter((words) => words && !words.endsWith(' it')))].slice(0, 3);
+  return list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : (list[0] ?? '');
+};
 
 const FIELDS = new Set(['title', 'lead', 'what', 'label', 'connection']);
 
@@ -26,6 +32,8 @@ const SLOTS = {
   era: (facts, value) => (facts.eras ?? []).includes(value),
   other: (facts, value) => (facts.eras ?? []).includes(value),
   query: (facts, value) => facts.query === value && facts.stories.every(({ title, lead, body }) => bare(`${title} ${lead} ${body}`).includes(bare(value))),
+  glimpses: (facts, value) => value !== '' && glimpsesOf(facts.stories) === value,
+  told: (facts, value) => facts.script?.told === value,
   theme: (facts, value) => facts.theme === value && Object.hasOwn(THEMES, value),
 };
 
@@ -45,6 +53,10 @@ function lineFault({ text, story, field, frame, slots = {}, written, line }, fac
   if (field === 'short') {
     const whole = facts.stories.find(({ id }) => id === story)?.title;
     return whole && shortLine(whole) === text ? null : `"${text}" is not the short line of ${story}`;
+  }
+  if (field === 'glimpse') {
+    const whole = facts.stories.find(({ id }) => id === story)?.title;
+    return whole && glimpse(whole) === text ? null : `"${text}" is not in the headline of ${story}`;
   }
   if (!FIELDS.has(field)) return `"${text}" names no source`;
   const source = story === facts.clue?.id ? clueText(facts.clue, field) : facts.stories.find(({ id }) => id === story)?.[field];

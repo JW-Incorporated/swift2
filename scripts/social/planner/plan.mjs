@@ -3,7 +3,7 @@
 // the first day, so the same input always gives the same plan.
 import { createHash } from 'node:crypto';
 import { recentUse } from '../links/recent-use.mjs';
-import { asksFor, feelingsFor } from './captions.mjs';
+import { SIGNS, asksFor, feelingsFor } from './captions.mjs';
 import { FORMATS, MOODS_FOR, composePiece, openingOf } from './compose.mjs';
 import { chooseStories } from './formats/site-cut.mjs';
 import { REST_DAYS, entryOf, memory } from './ledger.mjs';
@@ -34,12 +34,14 @@ function choicesFor(candidate, past) {
     const order = Array.from({ length: count }, (_, i) => (start + i) % count);
     return order.find((i) => past.wordsRested(kind, part, i)) ?? start;
   };
+  const signs = byRest([...Array(SIGNS).keys()], (s) => past.lastUse((e) => e.sign === s), salt);
+  const sign = signs.find(past.signRested) ?? signs[0];
   const tunes = KEYS.flatMap((k) => Array.from({ length: LOOP_COUNT }, (_, loop) => ({ key: k, loop })));
   const questions = Array.from({ length: 60 }, (_, i) => (number(salt, 'question') + i) % 60);
   const askedAs = questions.find((q) => past.questionRested(kind, q)) ?? questions[0];
   return structures.flatMap((structure) => moods.slice(0, 2).flatMap((mood) => {
     const tune = [...tunes].sort((a, b) => number(salt, mood, a.key, a.loop) - number(salt, mood, b.key, b.loop)).find((t) => past.tuneRested(mood, t.key, t.loop));
-    return tune ? [{ structure, mood, ...tune, seed: 1 + (number(salt, 'seed') % 99_991), question: askedAs, feeling: pick('feeling', feelingsFor(kind).length), ask: pick('ask', asksFor(candidate).length) }] : [];
+    return tune ? [{ structure, mood, ...tune, seed: 1 + (number(salt, 'seed') % 99_991), question: askedAs, feeling: pick('feeling', feelingsFor(kind).length), ask: pick('ask', asksFor(candidate).length), sign }] : [];
   }));
 }
 

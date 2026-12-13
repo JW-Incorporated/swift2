@@ -34,7 +34,7 @@ export async function composePiece(candidate, choice, { looksAt, archive }) {
   const track = trackFor(candidate, choice.structure, choice);
   if (!track) throw new Error('it would run too long');
   const { reel, said, facts } = FORMATS[candidate.kind].build(candidate, { ...choice, track }, looksAt);
-  const caption = writeCaption({ candidate, feeling: choice.feeling, ask: choice.ask, facts });
+  const caption = writeCaption({ candidate, feeling: choice.feeling, ask: choice.ask, sign: choice.sign, facts });
   const found = [
     ...gateScreen(said, facts),
     ...pictureFaults(reel, facts),

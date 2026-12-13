@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CAPTION_FRAMES, checkCaption, writeCaption } from './captions.mjs';
+import { CAPTION_FRAMES, SIGNS, checkCaption, writeCaption } from './captions.mjs';
 import { story } from './fixture';
 import { line } from './lines.mjs';
 import { maybeLyric } from './material.mjs';
@@ -63,23 +63,44 @@ describe('words on screen', () => {
 });
 
 describe('captions', () => {
+  const told = 'she wrote it for a school show, and it became her first No. 1.';
+  const scripted = { ...facts, script: { told } };
   const candidate = { kind: 'on-this-day', structures: ['rewind'] };
-  const good = () => writeCaption({ candidate, feeling: 0, ask: 0, facts });
+  const good = () => writeCaption({ candidate, feeling: 0, ask: 0, facts: scripted });
 
-  it('opens on a feeling, quotes the story, names the site as fan-made, and passes every house rule', async () => {
+  it('opens on a feeling, tells the story in the words of its script, and passes every house rule', async () => {
     const caption = good();
-    expect(caption.body).toContain('December 22, 2007: Our Song becomes her first No. 1.');
-    expect(caption.body).toMatch(/fan-made/);
-    expect(await checkCaption(caption, facts)).toEqual([]);
+    expect(caption.body).toContain(told);
+    expect(await checkCaption(caption, scripted)).toEqual([]);
   });
 
   it('refuses added words, a changed fact and a quote cut short', () => {
     const caption = good();
-    expect(gateCaption({ ...caption, body: `${caption.body} and it went platinum` }, facts, CAPTION_FRAMES)).not.toEqual([]);
-    const changed = caption.parts.map((part: { slots?: { year?: string }; text: string }) => (part.slots?.year ? { ...part, text: 'December 22, 2006:', slots: { ...part.slots, year: '2006' } } : part));
-    expect(gateCaption({ parts: changed, body: changed.map((p: { text: string }) => p.text).join(' ') }, facts, CAPTION_FRAMES).join()).toMatch(/year "2006"/);
+    expect(gateCaption({ ...caption, body: `${caption.body} and it went platinum` }, scripted, CAPTION_FRAMES)).not.toEqual([]);
+    const changed = caption.parts.map((part: { slots?: { told?: string }; text: string }) => (part.slots?.told ? { ...part, text: 'it won nine Grammys.', slots: { told: 'it won nine Grammys.' } } : part));
+    expect(gateCaption({ parts: changed, body: changed.map((p: { text: string }) => p.text).join(' ') }, scripted, CAPTION_FRAMES).join()).toMatch(/told "it won nine Grammys."/);
     const short = [{ text: 'Our Song becomes', story: song.id, field: 'title' }];
-    expect(gateCaption({ parts: short, body: 'Our Song becomes' }, facts, CAPTION_FRAMES).join()).toMatch(/only part of/);
+    expect(gateCaption({ parts: short, body: 'Our Song becomes' }, scripted, CAPTION_FRAMES).join()).toMatch(/only part of/);
+  });
+
+  it('names the site in half of them, never twice the same way, with three hashtags at most', async () => {
+    const all = Array.from({ length: SIGNS }, (_, sign) => writeCaption({ candidate, feeling: 0, ask: 0, sign, facts: scripted }));
+    const sites = all.flatMap(({ body }) => body.split('\n\n').filter((block: string) => block.includes('longlivets.com')));
+    expect(sites).toHaveLength(SIGNS / 2);
+    expect(new Set(sites).size).toBeGreaterThanOrEqual(6);
+    expect(new Set(all.map(({ body }) => body.split('\n\n').at(-1))).size).toBeGreaterThan(2);
+    for (const caption of all) {
+      expect(caption.body.match(/#/g)!.length).toBeLessThanOrEqual(3);
+      expect(await checkCaption(caption, scripted)).toEqual([]);
+    }
+  });
+
+  it('tells a week by its glimpses, without the ones an outlet only reported', () => {
+    const stories = [story('vault-tloas-a', 'Gracie Abrams opens her tour with a surprise song', '2026-12-03'), story('vault-tloas-b', 'MTV creates a new VMA honor', '2026-12-03'), story('vault-tloas-c', 'She wears a yellow gown', '2026-12-03', { outlet: 'ELLE' })];
+    const week = { stories, date: { year: 2026, month: 12, day: 6 } };
+    const caption = writeCaption({ candidate: { kind: 'week', structures: ['straight-in'] }, feeling: 0, ask: 0, facts: week });
+    expect(caption.body).toContain('this week gave us a surprise song and a new VMA honor.');
+    expect(gateCaption(caption, week, CAPTION_FRAMES)).toEqual([]);
   });
 
   it('keeps figures, dates and names out of every feeling', () => {

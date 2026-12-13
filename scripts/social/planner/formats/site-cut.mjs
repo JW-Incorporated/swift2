@@ -14,9 +14,9 @@ const RIVALS = [['reputation', 'lover'], ['folklore', 'evermore'], ['red', '1989
   ['debut', 'tloas'], ['fearless', '1989'], ['reputation', 'midnights'], ['lover', 'folklore'], ['speak-now', 'evermore'], ['1989', 'reputation'], ['midnights', 'tloas']];
 /** Era pages that open on what the studio refuses: in the newest a story that is only reported, in TTPD a look back at a past romance. */
 const UNFILMED = ['tloas', 'ttpd'];
-/** Searches a fan would type, each with the era whose colours it is filmed in. No lyric, no person but her. */
+/** Not "VMAs": its result list shows a politics story, which the studio refuses. Searches a fan would type, each with the era whose colours it is filmed in. No lyric, no person but her. */
 const QUERIES = [['cardigan', 'folklore'], ['piano', 'evermore'], ['Grammys', '1989'], ['music video', 'reputation'], ['red carpet', 'midnights'], ['guitar', 'fearless'], ['Nashville', 'debut'], ['friendship bracelet', 'tloas'], ['stadium', 'lover'], ['vault', 'red'],
-  ['AMAs', '1989'], ['VMAs', 'reputation'], ['boots', 'fearless'], ['gown', 'speak-now'], ['sequined', 'midnights'], ['country', 'debut'], ['film', 'tloas'], ['surprise', 'folklore'], ['opening night', 'lover'], ['record', 'red']];
+  ['AMAs', '1989'], ['boots', 'fearless'], ['gown', 'speak-now'], ['sequined', 'midnights'], ['country', 'debut'], ['film', 'tloas'], ['surprise', 'folklore'], ['opening night', 'lover'], ['record', 'red']];
 /** Runs through the Clue Web: dots that came true to tap (studio/stories.mjs refuses any other), then two confirmed clues to open. */
 const WEBS = [
   { taps: ['The Lover house', 'The folklore cabin'], open: ['clue-orange-door-showgirl', 'clue-lover-426-countdown'], trail: 'The Snake' },

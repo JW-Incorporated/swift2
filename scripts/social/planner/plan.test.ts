@@ -144,7 +144,7 @@ it('writes a queue item the posting side can take, with a dated piece ending tha
   world.material.vault.push(story('vault-debut-our-song', 'Our Song becomes her first No. 1', '2007-12-22', { interest: 90 }));
   const own = world.material.vault.at(-1)!;
   world.archive.stories.set(own.id, { ...world.archive.stories.values().next().value!, id: own.id, eraId: 'debut', title: own.title, body: own.title, date: '2007-12-22' });
-  const script = { seal: '', ask: 'can you still sing it?', lines: [['her *first* No. 1', 'title', 'her first No. 1', 'close'], ['years', 'close'], ['it was *Our Song*', 'title', 'Our Song', 'page']] };
+  const script = { seal: '', ask: 'can you still sing it?', told: 'it was Our Song that gave her a first No. 1.', lines: [['her *first* No. 1', 'title', 'her first No. 1', 'close'], ['years', 'close'], ['it was *Our Song*', 'title', 'Our Song', 'page']] };
   (DAY_SCRIPTS as Loose)[own.id] = { ...script, seal: sealOf(script, own) };
   const { slots } = (await makePlan({ from: '2026-12-22', today: '2026-12-22', days: 1, ledger: [], world })) as { slots: Slot[] };
   const item: Loose = queueItem(slots.find((s) => s.kind === 'on-this-day')!.piece, { sha256: 'a'.repeat(64), bytes: 1, durationSec: 13, width: 1080, height: 1920 } as Loose);

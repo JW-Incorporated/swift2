@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { makeWorld, story } from './fixture';
 import * as week from './formats/week.mjs';
 import * as clueFile from './formats/clue-file.mjs';
-import { shortLine } from './headline.mjs';
+import { glimpse, shortLine } from './headline.mjs';
 import { markFolded } from './material.mjs';
 import { chooseStories } from './formats/site-cut.mjs';
 import { scriptFindings, scriptFor, sealOf } from './written.mjs';
@@ -13,7 +13,7 @@ import { DAY_SCRIPTS } from './written/on-this-day.mjs';
 const source = story('vault-debut-x', 'Our Song becomes her first No. 1', '2007-12-22', { body: 'She wrote it for her ninth-grade talent show. It stayed six weeks.' });
 const script = (extra = {}) => {
   const own = {
-    seal: '', ask: 'can you still sing it?',
+    seal: '', ask: 'can you still sing it?', told: 'she wrote it for a show, and it went to No. 1.',
     lines: [['she wrote it for *school*', 'body', 'for her ninth-grade talent show', 'close'], ['years', 'close'], ['and stayed *six weeks*', 'body', 'stayed six weeks', 'page']],
     ...extra,
   };
@@ -38,6 +38,8 @@ describe('a script written by hand', () => {
     ['a name from nowhere', lineOf('she wrote it with *Adele*', 'body', 'She wrote it', 'close'), /Adele/],
     ['a long line', lineOf('she wrote it for a talent *show*', 'body', 'She wrote it', 'close'), /words long/],
     ['a question with a fact in it', script({ ask: 'best of the 14?' }), /the question says/],
+    ['a caption line with a name from nowhere', script({ told: 'she wrote it with Adele for a school show.' }), /caption says "Adele"/],
+    ['a script without a caption line', script({ told: undefined }), /caption line/],
     ['a script that opens on a count', script({ lines: [['years', 'close'], ['and stayed *six weeks*', 'body', 'stayed six weeks', 'page'], ['she wrote it', 'body', 'She wrote it', 'close']] }), /not on a hook/],
   ])('refuses %s', (_name, bad, why) => {
     expect(scriptFindings(bad, source).join('\n')).toMatch(why);
@@ -84,6 +86,18 @@ describe('a short line from a headline', () => {
   });
 });
 
+describe('a glimpse of a headline', () => {
+  it.each([
+    ['Gracie Abrams opens her tour with a surprise song, and credits Taylor for the idea', 'a surprise song'],
+    ['At a Toy Story 5 awards Q&A, Taylor names the scene that became "I Knew It, I Knew You"', 'the scene behind it'],
+    ['"I Knew It, I Knew You" earns Taylor her fifth Golden Globe nomination for Best Original Song', 'fifth Golden Globe nomination'],
+    ['"I Knew It, I Knew You" picks up a Hollywood Music in Media nod', null],
+    ['The wedding week nudges the whole catalog back up the charts', 'the whole catalog'],
+    ['Taylor never planned a surprise song', null],
+    ['The debut turns 20', null],
+  ])('%s', (title, words) => expect(glimpse(title)).toBe(words));
+});
+
 describe('the round-up', () => {
   const news = (n: number, extra = {}) => story(`vault-tloas-news-${n}`, ['Gracie Abrams opens her tour with a surprise song, and credits Taylor for the idea', 'Julia Roberts interviews Taylor: no encore plans', 'Phoebe Waller answers a question nobody had asked her about touring until now'][n], '2026-12-04', extra);
   const of = (vault: unknown[], live: unknown[] = []) => week.candidates({ vault, live }, '2026-12-06');
@@ -99,6 +113,19 @@ describe('the round-up', () => {
     expect(week.showing(news(0, { photos: [] }))).toBeNull();
     expect(week.showing(news(0, { standIn: true }))).toBeNull();
     expect(of([news(1), news(2, { photos: [], standIn: true })])).toEqual([]);
+  });
+
+  it('tells only news a fan is happy about, and nothing rather than a loss', () => {
+    for (const title of ["Drake ends Taylor's three-year run as the UK's most-streamed artist on Spotify", 'Taylor loses a Grammy to a friend', '"Patient Zero" falls from No. 1 to No. 5']) expect(week.happy({ title, lead: '' })).toBe(false);
+    expect(week.happy({ title: 'Taylor takes a bow', lead: 'She finished the year second, with Drake first: the runner-up.' })).toBe(false);
+    expect(week.happy({ title: 'Taylor calls "Lost Weekend" a triumph', lead: 'The shoot inspired her.' })).toBe(true);
+    const loss = story('vault-tloas-loss', 'Drake ends her run at the top', '2026-12-04');
+    expect(of([news(0), loss])).toEqual([]);
+  });
+
+  it('never fills the screen with a logo', () => {
+    const logo = { photos: [{ url: 'https://example.org/wrapped-logo.jpg', credit: 'Spotify', flat: true }] };
+    expect(week.showing(news(1, logo))).toBe('page');
   });
 
   it('films no page of a story that is only reported, and takes at most one shown as era art', () => {

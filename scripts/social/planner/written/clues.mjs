@@ -3,6 +3,7 @@
 // words stand on (written.mjs checks it), the view is what is seen (views.mjs). 'gap' is the line
 // "N days later", counted by the code. `seal` is the hash of what was read when this was written;
 // when the source changes, the script is out of use until someone reads it again.
+// `told` is the story in the caption, as a fan would say it.
 const ME = 'vault-reputation-seven-pastel-outfit-changes-in-the-me-video';
 const SHOWGIRL = 'vault-tloas-the-showgirl-portraits-mert-and-marcus-rhinestones-and-an-op';
 /** In the ME! picture: her, then the dress and the whole scene. */
@@ -16,6 +17,7 @@ const ORANGE = 'vault-tloas-all-12-tracks-debut-as-the-hot-100s-entire-top-12';
 export const CLUE_SCRIPTS = {
   'clue-seven-palm-trees': {
     seal: '679c98e30e9c', stories: [ME], thing: { kind: 'palms', count: 7 }, ask: 'did you count them?',
+    told: 'seven palm trees, for album number seven. and she confirmed it later.',
     lines: [
       ['count the *palm trees*', 'plant', 'seven palm trees', 'thing'],
       ['she posted *seven*', 'plant', 'posted an Instagram photo of seven palm trees', 'near'],
@@ -26,6 +28,7 @@ export const CLUE_SCRIPTS = {
   },
   'clue-lover-neon-sign': {
     seal: 'e0a2ddcae7a7', stories: [ME], thing: { kind: 'neon', label: 'Lover' }, ask: 'did you spot it?',
+    told: 'the album title was glowing on a sign in the ME! video, and she told us it was hidden in there.',
     lines: [
       ['the title was *right there*', 'plant', 'the word “Lover” glowing in neon', 'thing'],
       ['in the *ME!* video', 'plant', 'The “ME!” video featured the word “Lover”', ['close', HER]],
@@ -36,6 +39,7 @@ export const CLUE_SCRIPTS = {
   },
   'clue-orange-door-showgirl': {
     seal: '1cbef8e7f75b', stories: [ORANGE], thing: { kind: 'door' }, ask: 'did you see it coming?',
+    told: 'she walked out through an orange door, and then the whole next era was orange.',
     lines: [
       ['she left through *a door*', 'plant', 'Taylor exited through an orange door', 'thing'],
       ['not the *usual* lift', 'plant', 'instead of the usual lift', 'near'],
@@ -46,6 +50,7 @@ export const CLUE_SCRIPTS = {
   },
   'clue-1989-elevator-eighteen': {
     seal: '0da983b1ee71', stories: [], thing: { kind: 'button', label: '18' }, ask: 'what would you have guessed?',
+    told: 'she kept pressing 18, and on August 18 she announced 1989.',
     lines: [
       ['why *18?*', 'plant', 'an elevator button marked 18', 'thing'],
       ['she *kept pressing* it', 'plant', 'being pressed repeatedly', 'near'],
@@ -56,6 +61,7 @@ export const CLUE_SCRIPTS = {
   },
   'clue-iheartradio-butterfly-stilettos': {
     seal: 'df3575f3f9a3', stories: [ME], thing: { kind: 'butterflies' }, ask: 'what else did she plant?',
+    told: 'she wore butterflies on her shoes, and then a snake burst into them.',
     lines: [
       ['after all those *snakes*', 'plant', 'the snake-heavy reputation palette', ['tile', { era: 'reputation', from: 2 }]],
       ['look at her *shoes*', 'plant', 'wearing butterfly-accented shoes', ['thing', { start: 0.7 }]],
@@ -65,6 +71,7 @@ export const CLUE_SCRIPTS = {
   },
   'clue-lover-426-countdown': {
     seal: 'e54a86eb4505', stories: [ME], thing: { kind: 'countdown', label: '4.26' }, ask: 'what was your guess?',
+    told: 'a countdown to 4.26 and not a word about why. the answer was ME!',
     lines: [
       ['*4.26* and no reason', 'plant', 'pointing to 4.26, without initially saying what would happen', 'thing'],
       ['just a *countdown*', 'plant', 'Taylor launched a countdown on her site and social channels', 'plant'],
@@ -75,6 +82,7 @@ export const CLUE_SCRIPTS = {
   },
   'clue-lover-nashville-butterfly-mural': {
     seal: '70837d1a926c', stories: [ME], thing: { kind: 'butterflies', shade: 0.15 }, ask: 'would you have gone?',
+    told: 'a butterfly mural in Nashville, then her standing there with fans, and the next day we had ME!',
     lines: [
       ['a *mural* showed up', 'plant', 'A butterfly mural appeared in Nashville', ['thing', { start: 0.7 }]],
       ['*butterflies,* in Nashville', 'plant', 'A butterfly mural appeared in Nashville', 'plant'],
@@ -85,6 +93,7 @@ export const CLUE_SCRIPTS = {
   },
   'clue-fearless-april-ninth': {
     seal: 'e162df36606e', stories: [], thing: { kind: 'letters', label: 'APRIL\nNINTH' }, ask: 'do you read every capital now?',
+    told: 'the random capitals in her letter spelled APRIL NINTH, and that is exactly when Fearless came out.',
     lines: [
       ['read the *capital letters*', 'plant', 'random capital letters', 'thing'],
       ['they were in *her letter*', 'plant', 'a letter whose random capital letters', 'plant'],
@@ -95,6 +104,7 @@ export const CLUE_SCRIPTS = {
   },
   'clue-fearless-vault-scramble': {
     seal: '3d44602bf954', stories: [], thing: { kind: 'letters', label: 'VAULT\nTRACKS' }, ask: 'how fast did you solve it?',
+    told: 'she scrambled the letters, let us decode them, and then posted the full list.',
     lines: [
       ['she *scrambled* the letters', 'plant', 'a vault video with scrambled letters', 'thing'],
       ['we had to *decode* it', 'plant', 'for fans to decode', 'near'],
@@ -105,6 +115,7 @@ export const CLUE_SCRIPTS = {
   },
   'clue-showgirl-1212-countdown': {
     seal: '572c16184b1a', stories: [SHOWGIRL], thing: { kind: 'countdown', label: '12:12' }, ask: 'were you refreshing too?',
+    told: 'the countdown on her website was set to run out at 12:12, and it led to album number 12.',
     lines: [
       ['why *12:12?*', 'plant', 'set to expire at 12:12 a.m. ET', 'thing'],
       ['on *her own* website', 'plant', 'Taylor’s website displayed', 'plant'],
@@ -115,6 +126,7 @@ export const CLUE_SCRIPTS = {
   },
   'clue-showgirl-briefcase-colors': {
     seal: '2774a56b472e', stories: [SHOWGIRL], thing: { kind: 'briefcase', label: 'T.S.' }, ask: 'what did you think it was?',
+    told: 'a mint green briefcase, orange initials, a blurred album, and then The Life of a Showgirl.',
     lines: [
       ['what’s in the *briefcase?*', 'plant', 'a mint-green briefcase', 'thing'],
       ['mint green, *orange* initials', 'plant', 'a mint-green briefcase marked with orange “T.S.” initials', 'plant'],

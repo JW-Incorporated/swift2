@@ -1,7 +1,7 @@
 // This week in Taylor: two to four stories, each as its real photo or its own page on the site, with
 // one short line. Confirmed stories from the vault, and reported ones only with the outlet named.
 import { entrance, fillCut, startCut } from '../cut.mjs';
-import { shortLine } from '../headline.mjs';
+import { glimpse, shortLine } from '../headline.mjs';
 import { line } from '../lines.mjs';
 import { lookOf, oncePerEvent } from '../material.mjs';
 import { clean, readingTime } from '../words.mjs';
@@ -19,6 +19,11 @@ const END = 5;
 const PHOTO_SECONDS = 1.1;
 /** Longest a page stands: past this it is a slide and not a film. */
 const PAGE_SECONDS = 2.9;
+/** News no fan is happy about: she loses, is passed or is criticised. Better no round-up than one with that in it. */
+const SOUR = /\b(?:ends? (?:taylor|her|its)|los(?:es?|ing|t)|beat(?:s|en)?|over taylor|overt(?:akes?|ook)|falls|fell|slid(?:es?)?|slips?|drops? (?:from|to|out)|dethron\w*|snub\w*|miss(?:es|ed)|critici\w+|slams?|mocks?|jab|questions|behind|no longer|walks? back|rejects?|0 for|cancel\w*|shut out|wouldn[’']t|backlash|too [“"]?poor|boo(?:s|ed)|flops?)\b/i;
+const SOUR_LEAD = /\b(?:taylor (?:was |came |in )?second|runner-up|hasn[’']t topped|lost to)\b/i;
+const unquoted = (text) => clean(text).replace(/[“"][^”"]+[”"]/g, ' ');
+export const happy = ({ title, lead }) => !SOUR.test(unquoted(title)) && !SOUR_LEAD.test(unquoted(lead ?? ''));
 const at = ({ year, month, day }) => Date.UTC(year, month - 1, day);
 const names = (story) => new Set((story.title.match(/\p{Lu}[\p{L}’']{3,}/gu) ?? []).filter((w) => !['Taylor', 'Swift', 'Knew', 'With'].includes(w)));
 
@@ -32,7 +37,7 @@ const sameNews = (a, b) => [...names(a)].filter((w) => names(b).has(w)).length >
 export function showing(story) {
   const said = shortLine(story.title);
   const filmed = !story.outlet && !story.pageHold && !story.standIn;
-  if (story.photos.length && said) return 'photo';
+  if (story.photos.length && !story.photos[0].flat && said) return 'photo';
   if (filmed && story.photos.length) return 'page';
   return said && !story.outlet ? 'art' : null;
 }
@@ -40,7 +45,7 @@ export function showing(story) {
 /** The seven days up to `date`. One candidate, or none when fewer than two stories can be shown well. */
 export function candidates({ vault, live }, date) {
   const end = Date.parse(date);
-  const fresh = (s) => !s.hold && s.date?.day && at(s.date) <= end && at(s.date) > end - 7 * DAY_MS && s.interest >= BAR && showing(s);
+  const fresh = (s) => !s.hold && s.date?.day && at(s.date) <= end && at(s.date) > end - 7 * DAY_MS && s.interest >= BAR && happy(s) && showing(s);
   const told = oncePerEvent(vault.filter(fresh));
   for (const story of live.filter(fresh).sort((a, b) => b.interest - a.interest)) if (!told.some((other) => sameNews(other, story))) told.push(story);
   const byWorth = told.sort((a, b) => b.interest - a.interest || (a.id < b.id ? -1 : 1));
@@ -54,10 +59,10 @@ export function candidates({ vault, live }, date) {
 export const OPENINGS = { countdown: 'deal', 'straight-in': 'story-first', 'front-page': 'front-page' };
 /** A round-up about Taylor opens on news she makes herself, not on a guest's, when there is any. */
 const herFirst = (stories) => {
-  const own = stories.find((s) => !s.outlet && s.photos.length && /(?:^|, )Taylor (?!Swift[’'])/.test(clean(s.title)));
-  return own ? [own, ...stories.filter((s) => s !== own)] : stories;
+  const own = stories.find((s) => !s.outlet && s.photos.length && !s.photos[0].flat && /(?:^|, )Taylor (?!Swift[’'])/.test(clean(s.title)));
+  const first = own ?? stories.find((s) => s.photos.length && !s.photos[0].flat);
+  return first ? [first, ...stories.filter((s) => s !== first)] : stories;
 };
-const NEXT = ['and-this', 'then-this', 'also-this'];
 
 /** Beats to see a story and read what is said: more where the page's whole headline is the text. */
 const beatsOf = (story, perBeat) => {
@@ -84,9 +89,11 @@ export function build({ stories, date, key }, { structure, track, question = 0 }
       const enter = i === 0 && structure === 'straight-in' ? { type: 'cut' } : entrance(i * 2 + question);
       const start = cut.at;
       if (how === 'page') {
-        // The photo, with a word to say it is this week's; then the page, which tells it itself.
+        // The photo with what it is about, then the page, which tells it itself. Without a person to see, or words of its own, the page alone.
+        const words = glimpse(story.title);
+        if (start > 0 && (story.photos[0].flat || !words)) return void view('headline', len, enter);
         const photo = Math.max(2, Math.ceil(PHOTO_SECONDS / cut.perBeat));
-        cut.say(...line(start === 0 ? 'this-week' : NEXT[i % NEXT.length]), { at: start, len: photo, most: 180, ...(start === 0 ? { hard: true } : {}) });
+        cut.say(...(start === 0 ? line('this-week') : [words, { story: story.id, field: 'glimpse' }]), { at: start, len: photo, most: 180, ...(start === 0 ? { hard: true } : {}) });
         view('close', photo, enter, { from: 1.9, to: 1.3 });
         view('headline', len - photo, { type: 'whip', len: 0.5, from: 'bottom' });
         return;

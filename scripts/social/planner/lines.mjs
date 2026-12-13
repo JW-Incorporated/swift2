@@ -6,9 +6,6 @@ export const LINES = {
   'years-ago': '{years} years ago today',
   // this week
   'this-week': 'this week in Taylor',
-  'and-this': 'and this',
-  'then-this': 'then this',
-  'also-this': 'this too',
   'outlet-says': '{outlet} reports',
   'which-one': 'what made you scream?',
   'biggest': 'what was the biggest?',
