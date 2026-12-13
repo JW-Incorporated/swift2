@@ -580,7 +580,7 @@ export function contentHash(item) {
  */
 export function approvalSigPayload(a) {
   if (a.v === 4) return `${a.v}|${a.kind}|${a.by}|${a.at}|${a.pr}|${a.contentHash}|${a.mediaDigest}`;
-  if (a.v === 5) return `${a.v}|${a.kind}|${a.by}|${a.at}|${a.pr}|${a.sha}|${a.message}|${a.kind === SHOWN.carousel.stamp ? a.pictures : a.video}|${a.contentHash}`;
+  if (a.v === 5) return `${a.v}|${a.kind}|${a.by}|${a.at}|${a.pr}|${a.sha}|${a.message}|${a[Object.values(SHOWN).find((s) => s.stamp === a.kind)?.field ?? 'video']}|${a.contentHash}`;
   if (a.v === 3) return `${a.v}|${a.by}|${a.at}|${a.pr}|${a.sha}|${a.contentHash}`;
   return `${a.v}|${a.by}|${a.at}|${a.pr}|${a.contentHash}`;
 }
@@ -595,8 +595,8 @@ const HEAD_SHA_RE = /^[0-9a-f]{40}$/;
 export const TREE_AUTO_KIND = 'tree-auto';
 export const TREE_AUTO_BY = 'tree:auto';
 
-// Schema v5 (2026-12-13): the owner's ✅ on a reel or a carousel. Like v3, and it also signs which Discord message
-// he reacted on and the hash of every file on it (SHOWN in lib/reel-item.mjs). The only ✅ those two accept.
+// Schema v5 (2026-12-13): the owner's ✅ on a reel, a carousel or a story. Like v3, and it also signs which Discord message
+// he reacted on and the hash of every file on it (SHOWN in lib/reel-item.mjs). The only ✅ those three accept.
 
 /**
  * `sha256:<hex>` over the BYTES of every media file a draft names, in order

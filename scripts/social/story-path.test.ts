@@ -14,6 +14,9 @@ import { reelUrl } from './lib/reel-store.mjs';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
 import { STILL, story, type Story } from './lib/story-test-item.ts';
 
+/** The owner's yes, for tests only. */
+vi.mock('./lib/reel-policy.mjs', async (original) => ({ ...(await original<typeof import('./lib/reel-policy.mjs')>()), REEL_PLAN_ACCEPTED: true }));
+
 const KEY = 'test-signing-key-do-not-use-in-prod';
 const G = 'https://graph.facebook.com/v25.0';
 const NOW = '2027-03-16T09:30:00.000Z'; // the clock of every test: a story has its hours

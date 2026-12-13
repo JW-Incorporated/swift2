@@ -1,6 +1,6 @@
 # Daily stories: one still, one day
 
-**State: built, the switches are off, and Tree cannot approve a story.** A story is one drawn still of 1080x1920 for Instagram that disappears after 24 hours. It looks like a carousel slide and is sent by the same lane, so read [`carousels.md`](carousels.md) and [`reels.md`](reels.md) first. This file says what differs.
+**State: built, the switches are off, and nobody can approve a story yet.** A story is one drawn still of 1080x1920 for Instagram that disappears after 24 hours. It looks like a carousel slide and is sent by the same lane, so read [`carousels.md`](carousels.md) and [`reels.md`](reels.md) first. This file says what differs.
 
 ## The two kinds
 
@@ -25,6 +25,14 @@ About 236 days of the year have a usable story for `day`.
 ## The queue item
 
 `social/queue/story-<day>.json`, `mediaKind: "story"`. The day is the UTC day of `scheduledAt`, and it is the name: a day has one story and one record per platform. `expiresAt` is the end of its kind on that day: 16:00 UTC for `day`, the next midnight UTC for `pick`; any other value is refused. `body` is the list of words on the still, for the approval, the judge and the record; it is never sent, because a story has no caption. The picture is a Git LFS file in `apps/web/public/social/library/stories/`, about 0.3 MB.
+
+## Approval
+
+The plan for reels ([`reels.md`](reels.md), "Open decision for the owner") holds here too, behind the same switch, which is off. What differs:
+
+- **The message** holds the one still, the words on it and the moment until which an approval helps. After that moment there is no message any more and a ✅ does nothing.
+- **A day to approve it.** An "On this day" ends at 16:00 UTC, 8 in the morning in California. So the message has to reach the owner 24 hours before the end, and it goes out when the judge has scored the story. The draft check therefore refuses a story drafted later than 26 hours before its end (two hours for the judge), or scored later than 24 hours before: for `day` that is 14:00 and 16:00 UTC of the day before, for `pick` 22:00 and 24:00 UTC. The planner has to open the PR before that. A story scored in time stays in time, so a late ✅ is not refused for it. The hours are in `lib/story-lead.mjs`.
+- **The first five** he approves himself, counted apart from reels and carousels.
 
 ## Slots and switches
 
@@ -69,5 +77,5 @@ Sources: [Instagram publishing](https://developers.facebook.com/docs/instagram-p
 
 ## Open
 
-- Who approves a story. Five a week need five approvals, each before the end of its day.
+- Whether the owner accepts the plan above. Five a week need five approvals, each before the end of its story.
 - Only a live story can prove: that our token may post stories and read the list, how soon a new story is listed, and whether Instagram copies it to Facebook.

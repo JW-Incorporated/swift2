@@ -43,7 +43,8 @@ approval-values: {"REEL_PLAN_ACCEPTED":false,"OWNER_APPROVES_FIRST":5,"REEL_APPR
 - **Never late.** It ends at midnight UTC, also when it was approved and only had to wait. It is planned for 08:00 to 12:00 UTC ("on this day") or 08:00 to 20:00 UTC ("this or that"), so that Americans see it on the right day.
 - **Doubt is never a second send, and never "posted".** A story has no caption to look for, so a story made since the planned time counts as ours, with a note that says so. If nobody can say until the day is over, it is recorded as "could not be confirmed" and raises the poster's failure alert. A lost story costs less than a double one.
 - **Instagram only to start.** Instagram may copy stories to the Facebook Page by itself; Meta's documentation does not say. The first live story shows it.
-- **Open, for the owner:** who approves a story. Five a week need five approvals.
+- **A day to approve it.** A story is refused when it is drafted later than 26 hours before its end, or judged later than 24 hours before, so that the owner's message is there a whole day earlier.
+- **Open, for the owner:** whether he accepts the approval plan above. Five a week need five approvals.
 
 Details: `docs/social/stories.md`.
 

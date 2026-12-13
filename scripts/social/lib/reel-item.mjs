@@ -67,6 +67,7 @@ export function reelDeadline(item) {
 export const SHOWN = {
   [REEL_KIND]: { stamp: 'reel-video', field: 'video', hash: (item) => item.video?.sha256 },
   [CAROUSEL_KIND]: { stamp: 'carousel-pictures', field: 'pictures', hash: (item) => (Array.isArray(item.slides) ? item.slides.map((s) => s?.sha256).join(',') : undefined) },
+  [STORY_KIND]: { stamp: 'story-still', field: 'still', hash: (item) => item.slides?.[0]?.sha256 },
 };
 /** The part of a v5 stamp that says what he saw. */
 export const shownStamp = (item, hash = SHOWN[item.mediaKind].hash(item)) => ({ v: 5, kind: SHOWN[item.mediaKind].stamp, [SHOWN[item.mediaKind].field]: hash });

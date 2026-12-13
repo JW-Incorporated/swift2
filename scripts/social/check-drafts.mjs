@@ -111,6 +111,7 @@ import { checkVoiceStyle } from './lib/voice-gates.mjs';
 import { hasOwnLane, isReelItem, sameCaption, validateReelItem } from './lib/reel-item.mjs';
 import { isCarouselItem, validateCarouselItem } from './lib/carousel-item.mjs';
 import { isStoryItem, validateStoryItem } from './lib/story-item.mjs';
+import { lateStory } from './lib/story-lead.mjs';
 import { mediaReader } from './lib/media-file.mjs';
 import { checkJudge, judgeEnforcement } from './lib/judge-rubric.mjs';
 import { checkImageReuse } from './lib/image-reuse.mjs';
@@ -1121,11 +1122,13 @@ function checkDrawnPictures(data, root) {
 }
 
 /** The gates of a daily story. Its words are copied or fixed and it has no caption, so no caption rule applies; the judge still scores it. */
-export async function checkStoryDraft({ file, data }, { allQueue, allPosted = [], allFailed, activeLessonIds = [], params = PARAMS, requireJudge = false, judgeKey = '', root = ROOT, archive }) {
+export async function checkStoryDraft({ file, data }, { allQueue, allPosted = [], allFailed, activeLessonIds = [], params = PARAMS, requireJudge = false, judgeKey = '', now = Date.now(), root = ROOT, archive }) {
   const name = path.basename(file);
   const findings = validateStoryItem(data, { file: name }).map((f) => `story: ${f}`);
   if (findings.length) return findings;
   if (!params.media.allowedKinds.includes('story')) findings.push('story: stories are not allowed yet; `story` is missing from media.allowedKinds in social/strategy-params.json.');
+  const late = lateStory(data, now);
+  if (late) findings.push(`story: too late, ${late}.`);
   const others = [...allPosted, ...(allFailed ?? (await readJsonDir(FAILED_DIR))), ...allQueue.filter((q) => path.basename(q.file) !== name)].filter((p) => isStoryItem(p.data));
   const twin = others.find((p) => p.data.pieceId === data.pieceId);
   if (twin) findings.push(`story: the day already has ${twin.file}; a day has one story.`);
@@ -1160,7 +1163,7 @@ export async function checkCarouselDraft(target, { allQueue, allPosted = [], all
 export async function checkDraft(target, { allQueue, allPosted = [], openerContext, recentIg, activeLessonIds = [], params = PARAMS, imageContext = null, requireJudge = false, judgeKey = '', now = Date.now(), videoLibrary = VIDEO_LIBRARY }) {
   if (isReelItem(target.data)) return checkReelDraft(target, { allQueue, allPosted, openerContext, activeLessonIds, params, requireJudge, judgeKey, now });
   if (isCarouselItem(target.data)) return checkCarouselDraft(target, { allQueue, allPosted, openerContext, activeLessonIds, params, requireJudge, judgeKey, now });
-  if (isStoryItem(target.data)) return checkStoryDraft(target, { allQueue, allPosted, activeLessonIds, params, requireJudge, judgeKey });
+  if (isStoryItem(target.data)) return checkStoryDraft(target, { allQueue, allPosted, activeLessonIds, params, requireJudge, judgeKey, now });
   // A reel, a carousel or a story can neither complete a photo pair nor break one.
   allQueue = allQueue.filter((q) => !hasOwnLane(q.data));
   allPosted = allPosted.filter((p) => !hasOwnLane(p.data));

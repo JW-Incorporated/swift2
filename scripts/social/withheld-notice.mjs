@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Says so when a reel or a carousel waits and the owner gets no message to approve (docs/social/reels.md, step 1).
+// Says so when a reel, a carousel or a story waits and the owner gets no message to approve (docs/social/reels.md, step 1).
 // The message comes after the judge, so a piece the judge refused, never scored or may not score
 // would otherwise sit there in silence. Once per piece, reason and wording: one PR comment
 // that marks it as said, then one line in the approval channel. A PR that takes no comment (a locked
@@ -16,8 +16,9 @@ import { runMain } from '../lib/cli.mjs';
 import { isMain } from '../lib/is-main.mjs';
 import { hasCurrentJudgeRecord, listPages, QUEUE_RE, readQueueItem, resolveTarget } from './judge-target.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE } from './lib/judge-rubric.mjs';
-import { hasOwnLane, judgedContent } from './lib/reel-item.mjs';
+import { hasOwnLane, judgedContent, reelDeadline } from './lib/reel-item.mjs';
 import { REEL_PLAN_ACCEPTED } from './lib/reel-policy.mjs';
+import { lateStory } from './lib/story-lead.mjs';
 import { ghApiJson } from './tree-approve-gate.mjs';
 
 /** Two judge runs, each started by a 14-minute sweep and allowed 20 minutes, fit in this. */
@@ -27,8 +28,11 @@ export const NOTICE_AUTHOR = 'github-actions[bot]';
 const MARKER_RE = /<!-- social-withheld: ([0-9a-f]{16}) -->/g;
 
 /** Why this piece has no message that could be approved, and what to do about it; null when nothing holds it back. */
-export function withheldReason(item, { pr, target, planAccepted = REEL_PLAN_ACCEPTED }) {
+export function withheldReason(item, { pr, target, now, planAccepted = REEL_PLAN_ACCEPTED }) {
+  if (now >= reelDeadline(item)) return null; // over: nobody can do anything about it any more
   if (!planAccepted) return { code: 'plan', why: 'the owner has not accepted the plan for this format', next: 'wait for his yes (docs/social/reels.md) or close the PR' };
+  const late = lateStory(item, now);
+  if (late) return { code: 'late', why: late, next: 'close the PR; this day gets no story' };
   if (hasCurrentJudgeRecord(item)) {
     const low = JUDGE_DIMENSIONS.filter((d) => !(item.critique.judge.scores?.[d] >= JUDGE_MIN_SCORE));
     if (low.length === 0) return null;
@@ -51,7 +55,7 @@ export function withheldIn({ repo, pr, ghApi, now, planAccepted }) {
   if (age >= 0 && age < WAIT_MINUTES * 60_000) return [];
   const target = resolveTarget({ repo, pr: String(pr.number), ghApi });
   if (target.error) throw new Error(target.detail);
-  const held = items.map(({ file, item }) => ({ file, item, reason: withheldReason(item, { pr: pr.number, target, planAccepted }) })).filter((h) => h.reason);
+  const held = items.map(({ file, item }) => ({ file, item, reason: withheldReason(item, { pr: pr.number, target, now, planAccepted }) })).filter((h) => h.reason);
   if (held.length === 0) return [];
   const said = new Set(listPages(ghApi, `repos/${repo}/issues/${pr.number}/comments`)
     .filter((c) => c?.user?.login === NOTICE_AUTHOR)
