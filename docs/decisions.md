@@ -21,6 +21,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Social growth engine: video first, more formats, more places (amends 2026-12-02 and 2026-08-11)
+
+**Decision (owner).** Build fully automated social content at a set weekly volume: short videos that show off the site, posts that link old stories to new ones, the newest and the archive stories, on Instagram, Facebook and TikTok, and posts in popular Facebook groups. Plan: `docs/specs/2026-12-13-social-growth-engine.md`.
+
+- **Amends 2026-12-02 (video is silent).** Our own renders may carry music that our own code generates. Samples, her songs, imitations of them and downloaded footage stay out.
+- **Amends 2026-08-11 (no bot that reads Facebook groups) and builds on 2026-09-30 (browser collector on the owner's profile).** The owner asked for group posts and agreed on 2026-12-13 that they come from his own profile. There is no API, so they run in a signed-in browser. The 2026-08-11 reason still holds: Facebook acts on the account, and that can reach the Page linked to it, so also our Page posts. The plan limits that risk (one post a day, each group's rules in code, the owner presses Post at first, full stop on any warning); it does not remove it. Reading groups to collect content stays banned.
+- **Amends 2026-09-10 (every campaign on both X and Instagram).** The pair rule stays for photo posts. Reels, TikTok and stories may run on one platform.
+- **Amends 2026-12-02 (poster caps).** Photo caps stay. Reels get their own slot, at most one per platform per day to start, two at the very most. Stories get their own count and never use a feed slot.
+- **New channel: TikTok (@long.live.taylor2).** The owner created the account for this on 2026-12-13, which is the approval that guardrail 6 asks for. Its channel policy and crisis-stop rule come in their own entry with the connector.
+- **Documents that change, and when.** They describe what runs today, so each is edited in the pull request that makes it true, never before: `docs/social/pipeline.md` (video), `docs/agents/tree.md` (scope, invariants 5 and 10, owner-posted channels) and `docs/marketing/social-strategy.md` (who does what). `docs/social/guardrails.md` row 5 (silent, Instagram and X only) is the owner's: it changes only after he has seen and heard the first reels and said yes. Until then the switches stay off.
+- **Unchanged:** topic guardrails, photo rules, `SOCIAL_FREEZE`, the judge and signed approval, human replies. New accounts stay with the owner.
+
+**Why.** In the last 30 days all 66 posts were single still photos and recorded reach was 0. Short video is what platforms show to people who do not follow us yet. **Alternatives considered:** more photos a day (same audience of a few followers); paid promotion (not asked for); AI-generated video (rejected: the site is the thing to show, and AI images of her are banned).
+
+---
+
 ## 2026-12-13 — "This week's news" labels rumors, never reported or confirmed stories
 
 **Decision (owner).** A row in "This week's news" wears a label when its item is a rumor. `reported` (nearly every item) and `confirmed` rows wear none.
