@@ -20,7 +20,7 @@
 import { createKnowledgeClient, dateMath, type KnowledgeDataSource } from '@swift2/core';
 import type { CurrentItem, EggLedgerEntry, FanSignal, KnowledgeDoc } from '@swift2/shared';
 
-import { allClownDocs } from './clown-index';
+import { allClownDocs, vaultMomentStatus } from './clown-index';
 import { docToRetrievedItem, type ItemSource, type ItemStatus, type RetrievedItem } from './clown-fallback';
 import { hasRelevantTopic, retrieveClownDocs } from './clown-retrieve';
 
@@ -75,6 +75,24 @@ function toItemStatus(status: string): ItemStatus {
   }
 }
 
+const MOMENT_ID_PREFIX = 'moment:';
+
+/**
+ * A moment's status is its story's own, read from the Vault this build ships: a
+ * stored row keeps the word it had when the knowledge sync last ran, and rows
+ * from before 2026-12-13 say 'reported' for any story with an open rumor note.
+ * A row whose story the Vault no longer has cannot vouch for itself, so it is
+ * at most 'reported'.
+ */
+function knowledgeDocStatus(doc: KnowledgeDoc): ItemStatus {
+  const stored = toItemStatus(doc.status);
+  if (!doc.id.startsWith(MOMENT_ID_PREFIX)) return stored;
+  return (
+    vaultMomentStatus(doc.id.slice(MOMENT_ID_PREFIX.length)) ??
+    (stored === 'confirmed' ? 'reported' : stored)
+  );
+}
+
 function toItemSources(sources: readonly { name: string; url: string }[]): ItemSource[] {
   return sources.map((s) => ({ name: s.name, url: s.url }));
 }
@@ -88,7 +106,7 @@ export function knowledgeDocToItem(doc: KnowledgeDoc): RetrievedItem {
     id: doc.id,
     headline: doc.title,
     detail: doc.text,
-    status: toItemStatus(doc.status),
+    status: knowledgeDocStatus(doc),
     date: doc.date ?? doc.recencyDate ?? 'undated',
     sources: toItemSources(doc.sources),
   };

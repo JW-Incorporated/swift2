@@ -90,13 +90,20 @@ const STATUS_PREFIX: Record<ItemStatus, string> = {
  * The same hedge for a line of the model's prompt, where a Vault moment is
  * otherwise only an id, a date and a headline: ", rumor only, not confirmed"
  * for a moment the vault marks below the confirmed tier, nothing for a fact.
- * The same for a moment's rumor note, whose headline is the moment's own.
+ * A rumor note always says how it turned out (its headline is `docHeadline`).
  * Lore and theories already reach the model with their own hedged prose.
  */
 export function momentStatusNote(id: string, status: ItemStatus): string {
-  return /^(moment|rumor):/.test(id) && status !== 'confirmed'
-    ? `, ${STATUS_PREFIX[status].toLowerCase()}`
-    : '';
+  const says = id.startsWith('rumor:') || (id.startsWith('moment:') && status !== 'confirmed');
+  return says ? `, ${STATUS_PREFIX[status].toLowerCase()}` : '';
+}
+
+/**
+ * The headline to print beside a doc's status. A rumor note's `title` is its
+ * story's, so on its own "Debunked: <title>" would call the story debunked.
+ */
+export function docHeadline(doc: Pick<ClownDoc, 'kind' | 'title'>): string {
+  return doc.kind === 'rumor' ? `A rumor about “${doc.title}”` : doc.title;
 }
 
 function formatSources(sources: ItemSource[]): string {
@@ -122,7 +129,7 @@ export function formatItem(item: RetrievedItem): string {
 export function docToRetrievedItem(doc: ClownDoc): RetrievedItem {
   return {
     id: doc.id,
-    headline: doc.title,
+    headline: docHeadline(doc),
     detail: doc.text,
     status: doc.status,
     date: doc.date ?? doc.recencyDate ?? 'undated',

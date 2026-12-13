@@ -34,7 +34,7 @@
  */
 
 import type { ClownTurn } from '@swift2/shared';
-import { momentStatusNote } from './clown-fallback';
+import { docHeadline, momentStatusNote } from './clown-fallback';
 import type { ClownDoc } from './clown-index';
 import { CLOWN_DAILY_CAP, CLOWN_GLOBAL_SCOPE, type ClownUsage } from './clown-usage';
 import { reserveGlobalUsage } from './usage-db-gate';
@@ -161,7 +161,7 @@ function firstLine(text: string, max = 240): string {
 /** Format the retrieved `ClownDoc`s into the citable list the prompt shows. */
 function docsForPrompt(docs: readonly ClownDoc[]): string {
   return docs
-    .map((d) => `[${d.id}] (${d.date ?? 'undated'}${d.open ? ', open' : ''}${momentStatusNote(d.id, d.status)}) ${d.title} — ${firstLine(d.text)}`)
+    .map((d) => `[${d.id}] (${d.date ?? 'undated'}${d.open ? ', open' : ''}${momentStatusNote(d.id, d.status)}) ${docHeadline(d)} — ${firstLine(d.text)}`)
     .join('\n');
 }
 

@@ -693,7 +693,13 @@ Rules that must survive edits:
   card's warning mark), walked by `labels-reader.test.tsx` beside it.
   Clownbot follows the same rule: a moment's status is its own tier
   (`clown-index.ts` `mapConfidence` and `scripts/lib/knowledge-rows.mjs`, which
-  must agree), so it is never answered as "Confirmed". Live-news rows have
+  must agree), so an unconfirmed one is never answered as "Confirmed", and an
+  open rumor note never makes a confirmed one "not confirmed". For a stored
+  `knowledge_doc` row the vault in the build wins over the row's own status
+  (`vaultMomentStatus`), so the answer is right before the knowledge sync has
+  run (it has no schedule); a row whose story the vault no longer has is at
+  most "reported". A rumor note is named "A rumor about “…”". All of it is
+  walked by `clown-moment-status.test.tsx`. Live-news rows have
   their own status words and are not covered. `era.lyric` is not printed.
 - **The crawl path from `/`** is the era row in `HomeFooter`, shown on the
   era stream only. Do not move it into the shared `SiteFooter`: the app would

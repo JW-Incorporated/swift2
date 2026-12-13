@@ -236,9 +236,9 @@ describe('a sub-confirmed story is labelled wherever the reader prints its headl
     expect(momentStatusNote('moment:x', 'rumor')).toBe(', rumor only, not confirmed');
     expect(momentStatusNote('moment:x', 'reported')).toBe(', reported, not confirmed');
     expect(momentStatusNote('moment:x', 'debunked')).toBe(', debunked');
-    // A rumor note's headline is its moment's, so its line says so too; lore hedges in its own prose.
+    // A rumor note always says how it turned out; lore hedges in its own prose.
     expect(momentStatusNote('rumor:x:0', 'rumor')).toBe(', rumor only, not confirmed');
-    expect(momentStatusNote('rumor:x:0', 'confirmed')).toBe('');
+    expect(momentStatusNote('rumor:x:0', 'confirmed')).toBe(', confirmed');
     expect(momentStatusNote('lore:x', 'rumor')).toBe('');
   });
 

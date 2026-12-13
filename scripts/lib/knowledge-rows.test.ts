@@ -46,9 +46,9 @@ describe('buildMomentDoc', () => {
     expect(doc.symbols).toEqual(['heartbreak']);
   });
 
-  it('flags status/open from an unresolved rumor', () => {
+  it('flags open, and leaves the status alone, for an unresolved rumor', () => {
     const doc = buildMomentDoc({ ...item, rumors: [{ status: 'unconfirmed' }] }, '1989', lexicon);
-    expect(doc.status).toBe('reported');
+    expect(doc.status).toBe('confirmed');
     expect(doc.open).toBe(true);
   });
 

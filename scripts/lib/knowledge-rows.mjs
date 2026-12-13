@@ -53,11 +53,11 @@ export function buildMomentDoc(item, eraId, lexicon) {
   const text = item.body.join('\n\n');
   const hasOpenRumor =
     Array.isArray(item.rumors) && item.rumors.some((r) => !RESOLVED_RUMOR_STATUSES.has(r?.status));
-  // A moment the vault itself marks as a report or a rumour is never 'confirmed',
-  // whatever its rumor notes say: Clownbot leads its answer with this status.
-  const ownStatus = Object.hasOwn(MOMENT_STATUS_BY_CONFIDENCE, item.confidence ?? '')
+  // The story's own tier and nothing else: Clownbot leads its answer with this
+  // status. An open rumor note is about the rumor, and `open` records it.
+  const status = Object.hasOwn(MOMENT_STATUS_BY_CONFIDENCE, item.confidence ?? '')
     ? MOMENT_STATUS_BY_CONFIDENCE[item.confidence]
-    : null;
+    : 'confirmed';
   return {
     id: `moment:${item.id}`,
     kind: 'moment',
@@ -67,7 +67,7 @@ export function buildMomentDoc(item, eraId, lexicon) {
     date: item.date,
     recency_date: item.date,
     open: hasOpenRumor,
-    status: ownStatus ?? (hasOpenRumor ? 'reported' : 'confirmed'),
+    status,
     source_tier: sourceTierFrom(item.sources),
     sources: item.sources ?? [],
     era_id: eraId,

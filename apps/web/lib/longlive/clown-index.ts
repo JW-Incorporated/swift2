@@ -29,7 +29,7 @@
  * but this file does not extend it; build A is being retired.
  */
 
-import { CONTENT } from './content';
+import { CONTENT, getContentItemByIdOrSlug } from './content';
 import { THEORIES_RAW } from './theories.generated';
 import { LORE } from './clownbot-lore';
 import { screenTopic } from './clown-blocklist';
@@ -148,6 +148,17 @@ function mapConfidence(confidence: Confidence | undefined): ItemStatus {
   if (confidence === 'disproven') return 'debunked';
   if (confidence === 'reputable_reporting') return 'reported';
   return 'rumor';
+}
+
+/**
+ * The status of the Vault story a stored `moment:<id>` row is about, or null
+ * when the Vault has no such story (withdrawn, or renamed before old names were
+ * kept). Reads the Vault itself, not `allClownDocs()`: the blocklist leaves some
+ * stories out of that list, and they still have rows.
+ */
+export function vaultMomentStatus(momentId: string): ItemStatus | null {
+  const story = getContentItemByIdOrSlug(momentId);
+  return story ? mapConfidence(story.confidence) : null;
 }
 
 /** The later of two ISO dates, tolerating either being absent. */
