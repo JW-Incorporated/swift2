@@ -42,6 +42,17 @@ describe('runExtractStage: a story with nothing behind it but a headline', () =>
     expect(JSON.stringify([...mocks.judgeSignificance.mock.calls, ...mocks.gate.mock.calls])).not.toContain('report headline states');
   });
 
+  it('is held when the headline rests on the headline fact and the real fact is about something else', async () => {
+    mocks.item = {
+      ...mocks.item,
+      headline: 'Taylor honored Randy Newman with an award',
+      facts: [HEADLINE_FACT, fact('f2', 'Taylor released The Life of a Showgirl on October 3, 2025.')],
+    };
+    const result = await runExtractStage(fakeDb());
+    for (const model of [mocks.gate, mocks.judgeSignificance, mocks.write, mocks.judgeWriting]) expect(model).not.toHaveBeenCalled();
+    expect(result.heldPassReasons).toEqual({ [HEADLINE_ONLY_HOLD]: 1 });
+  });
+
   it('never merges into a held or live item about the event', async () => {
     const before = { ...held() };
     mocks.gate.mockReset().mockResolvedValue({ action: 'merge', candidateId: 'dress' });

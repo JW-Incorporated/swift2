@@ -168,9 +168,11 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           await recordV2Attempt(db, result, story.id, story.v2_attempts, 'missing_facts');
           continue;
         }
-        // Only a headline was readable: nothing to judge or write. A headline fact beside a real one is dropped, so the writer never sees it.
+        // Only a headline was readable, or the item's own headline rests on one: nothing to judge or write. Otherwise a headline fact beside a real one is dropped, so the writer never sees it.
         const realFacts = writerV2 && hasFacts(currentItem) ? withoutHeadlineFacts(currentItem.facts) : undefined;
-        const headlineOnly = realFacts?.length === 0;
+        const headlineFacts = realFacts ? (currentItem?.facts ?? []).filter((fact) => !realFacts.includes(fact)) : [];
+        const headlineOnly = Boolean(currentItem && realFacts && headlineFacts.length > 0
+          && (realFacts.length === 0 || restsOnDropped(currentItem.headline, realFacts, headlineFacts, true)));
         if (currentItem && realFacts && !headlineOnly) currentItem = { ...currentItem, facts: realFacts };
         const imageUrl = currentItem
           ? await resolveImageUrl(isRefusedUrl(story.top_image_url) ? null : story.top_image_url, sources)

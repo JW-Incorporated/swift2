@@ -139,7 +139,7 @@ export function recordDraftChecks(
 ): void {
   for (const hit of trace?.draftChecks ?? []) {
     result.draftCheckTrips[hit.reason] = (result.draftCheckTrips[hit.reason] ?? 0) + 1;
-    console.log(`news-worker: draft check story=${storyId} check=${hit.reason} matched=${JSON.stringify(hit.match)}`);
+    console.log(`news-worker: draft check story=${storyId} check=${hit.reason}`);
   }
   if (trace?.advisoryAfterRewrite?.length) {
     console.log(`news-worker: draft check story=${storyId} advisory_after_rewrite=${trace.advisoryAfterRewrite.join(',')} (ignored)`);
