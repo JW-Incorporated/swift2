@@ -85,7 +85,7 @@ describe('captions', () => {
 
   it('names the site in half of them, never twice the same way, with three hashtags at most', async () => {
     const all = Array.from({ length: SIGNS }, (_, sign) => writeCaption({ candidate, feeling: 0, ask: 0, sign, facts: scripted }));
-    const sites = all.flatMap(({ body }) => body.split('\n\n').filter((block: string) => block.includes('longlivets.com')));
+    const sites = all.flatMap(({ body }) => body.split('\n\n').filter((block: string) => /\blonglivets\.com\b/.test(block)));
     expect(sites).toHaveLength(SIGNS / 2);
     expect(new Set(sites).size).toBeGreaterThanOrEqual(6);
     expect(new Set(all.map(({ body }) => body.split('\n\n').at(-1))).size).toBeGreaterThan(2);
