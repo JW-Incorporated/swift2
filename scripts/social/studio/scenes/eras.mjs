@@ -94,7 +94,7 @@ export const ERA_SCENES = {
     path: eraPath('tloas'),
     scale,
     photo: '.era-tile img',
-    css: `.era-tile > div:last-of-type { ${label ? 'bottom: 24% !important; transform: scale(1.3); transform-origin: 0 100%' : 'display: none !important'} } .era-tile > span { display: none !important }`,
+    css: `.era-tile > div:last-of-type { ${label ? 'bottom: 24% !important; transform: scale(1.3); transform-origin: 0 100%' : 'display: none !important'} } .era-tile > span { display: none !important }${label ? '' : ' .era-tile, .era-tile > * { border-radius: 0 !important }'}`,
     prepare: async (page) => {
       await page
         .getByRole('button', { name: /open the eras menu/ })

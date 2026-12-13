@@ -213,6 +213,23 @@ const idIn = (json, file) => {
   }
 };
 
+/** How the error begins when no browser starts: the machine's fault, not the reel's. */
+export const NO_BROWSER = 'the browser did not start';
+
+/** A browser, at the second try if need be. */
+export async function openBrowser(launch = () => chromium.launch({ timeout: LIMITS.browser })) {
+  try {
+    return await launch();
+  } catch {
+    return await launch().catch((err) => {
+      throw new Error(
+        `${NO_BROWSER}, tried twice. Is Playwright's chromium installed, and does it start on this machine at all? ${err.message.split('\n')[0]}`,
+        { cause: err },
+      );
+    });
+  }
+}
+
 export async function renderReel({
   reelFile,
   outDir,
@@ -222,6 +239,7 @@ export async function renderReel({
   refilm,
   workers,
   proof,
+  closed,
 }) {
   const clock = deadline();
   const tools = toolbox(clock);
@@ -234,8 +252,8 @@ export async function renderReel({
   try {
     const reel = parseTimeline(json);
     await tools.ready();
-    const archive = await checkedArchive(reel, { baseUrl });
-    browser = await chromium.launch({ timeout: LIMITS.browser });
+    const archive = { ...(await checkedArchive(reel, { baseUrl })), closed };
+    browser = await openBrowser();
     const made = await within(
       clock.left(),
       'the render',
