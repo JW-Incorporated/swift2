@@ -59,9 +59,10 @@ export function drawnFindings({ scene: _scene, kind, ...options }, where = kind)
 }
 
 SCENES.drawn = ({ seconds = 2, marks = {}, scale, ...options }) => ({
-  path: '/robots.txt',
+  // The lightest page of the site that carries its name, which the stage asks of every page it films.
+  path: '/terms',
   scale,
-  css: FONTS,
+  css: `${FONTS} img{max-width:none!important}`,
   prepare: async (page) => {
     await page.evaluate(installDrawn);
     await page.evaluate(installProps);

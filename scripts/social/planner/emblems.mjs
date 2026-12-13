@@ -56,7 +56,7 @@ export function installEmblems() {
   };
 
   kinds.emblem = (root, { name, item, accent, label, ...look }) => {
-    const light = room(root, { ...look, accent, shade: 0.5 });
+    const light = room(root, { ...look, accent, shade: 0.5, ground: 0.8 });
     const beams = [-1, 1].map((side) => el(root, `left:${CX - 70}px;top:-120px;width:140px;height:640px;background:linear-gradient(#fff,transparent 88%);opacity:.16;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);transform-origin:50% 0`, '', 'div')).map((node, i) => [node, i ? 1 : -1]);
     const { body, move } = draw[name](accent);
     const host = el(root, `left:${CX - 176}px;top:56px;width:352px;height:374px;filter:drop-shadow(0 24px 34px rgba(0,0,0,.55))`, svg(body));

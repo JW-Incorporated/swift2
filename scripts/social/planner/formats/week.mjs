@@ -83,7 +83,7 @@ export function build({ stories, date, key }, { structure, track, question = 0 }
     if (first < beats[i]) {
       cut.reel.scenes[name].seconds = Math.ceil((cut.seconds(beats[i]) + 0.45) * 10) / 10;
       const len = beats[i] - first;
-      cut.shot(name, len, { in: Number(cut.seconds(first).toFixed(3)), enter: { type: 'punch', len: 0.5, amount: 0.35, flash: 0.2 }, cam: [{ b: 0, zoom: 1.28, x: 0.3, y: 0.47 }, { b: len, zoom: 1.38, x: 0.3, y: 0.47, ease: 'sine' }] });
+      cut.shot(name, len, { in: Number(cut.seconds(first).toFixed(3)), enter: { type: 'punch', len: 0.5, amount: 0.35, flash: 0.2 }, cam: [{ b: 0, zoom: 1.18, x: 0.36, y: 0.51 }, { b: len, zoom: 1.27, x: 0.36, y: 0.51, ease: 'sine' }] });
     }
   }
   cut.say(...line(question % 2 ? 'biggest' : 'which-one'), { at: cut.at, len: 2, zone: 'high', most: 150 });
@@ -104,7 +104,7 @@ function tellStory(cut, pieces, start, len, accent) {
   let from = start;
   pieces.forEach(([piece, source], i) => {
     const until = i === pieces.length - 1 ? start + len : Math.max(from + 1, Math.round((from + (need[i] / total) * len) * 2) / 2);
-    cut.say(piece, source, { at: from, len: until - from, most: 150, accent, scrim: 'down', ...(i === 0 && from === 0 ? { hard: true } : {}) });
+    cut.say(piece, source, { at: from, len: until - from, most: 150, accent, ...(i === 0 && from === 0 ? { hard: true } : {}) });
     from = until;
   });
 }

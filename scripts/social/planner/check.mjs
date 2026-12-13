@@ -1,14 +1,14 @@
 // The last look at a finished video, before anyone is asked to approve it: is it whole, can it be
 // heard, does it catch the eye at once, and does it show the stories it says it does. The studio
-// has already refused unsettled stories, refused photos, unreadable words and broken pictures.
+// has already refused unsettled stories, refused photos, unreadable words, a wrong page, broken
+// pictures, and blank or frozen stretches.
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { filmKey, validateReel } from '../studio/render-reel.mjs';
+import { filmKey } from '../studio/render-reel.mjs';
 import { REEL_SECONDS } from '../studio/schema.mjs';
 import { probeFile } from '../lib/video-capture.mjs';
-import { mp4Layout } from '../lib/video-render.mjs';
 
 const run = promisify(execFile);
 /** Loudness the platforms play back without turning it down, with room either side. */
@@ -37,7 +37,8 @@ export function filmFaults(reel, films) {
   for (const [name, options] of Object.entries(reel.scenes)) {
     const looks = films[name]?.audit ?? [];
     if (!looks.length) found.push(`scene "${name}" left no record of what it showed`);
-    if (options.item && !looks.some(({ items }) => items?.includes(options.item))) found.push(`scene "${name}" never showed ${options.item}`);
+    // A story's own page is proved by its title (studio/page-check.mjs); it holds no cards to count.
+    if (options.item && options.scene !== 'story-page' && !looks.some(({ items }) => items?.includes(options.item))) found.push(`scene "${name}" never showed ${options.item}`);
     const wall = looks.map(({ text }) => NOT_THE_SITE.exec(text)).find(Boolean);
     if (wall) found.push(`scene "${name}" shows an error page: "${wall[0]}"`);
   }
@@ -45,10 +46,10 @@ export function filmFaults(reel, films) {
 }
 
 /** `{ findings, video }`; `video` is what a queue item says about the file. */
-export async function checkVideo({ reel, file, workDir }) {
+export async function checkVideo({ reel, file, cacheDir }) {
   const bytes = await readFile(file);
   const probe = await probeFile(file);
-  const findings = validateReel(probe, { bytes: bytes.length, layout: mp4Layout(bytes) });
+  const findings = [];
   const picture = probe.streams.find((s) => s.codec_type === 'video');
   const seconds = Number(probe.format.duration);
   if (!(seconds >= REEL_SECONDS.min - 0.1 && seconds <= REEL_SECONDS.max)) findings.push(`it runs ${seconds} s`);
@@ -58,7 +59,7 @@ export async function checkVideo({ reel, file, workDir }) {
   const moved = frames.slice(1).reduce((sum, frame, i) => sum + motion(frames[i], frame), 0) / Math.max(1, frames.length - 1);
   if (!(moved >= LEAST_MOTION)) findings.push(`the first second hardly moves (${moved.toFixed(1)}, ${LEAST_MOTION} at least)`);
   const films = {};
-  for (const [name, options] of Object.entries(reel.scenes)) films[name] = JSON.parse(await readFile(path.join(workDir, 'films', filmKey(options), 'scene.json'), 'utf8').catch(() => '{}'));
+  for (const [name, options] of Object.entries(reel.scenes)) films[name] = JSON.parse(await readFile(path.join(cacheDir, 'films', filmKey(options), 'scene.json'), 'utf8').catch(() => '{}'));
   findings.push(...filmFaults(reel, films));
   return { findings, video: { bytes: bytes.length, durationSec: Number(seconds.toFixed(3)), width: picture.width, height: picture.height }, loud, moved };
 }

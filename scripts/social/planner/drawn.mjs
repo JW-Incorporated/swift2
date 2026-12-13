@@ -19,10 +19,12 @@ export function installDrawn() {
   const picture = (parent, css, src) => { const img = el(parent, css, '', 'img'); img.src = src; return img; };
 
   /** The room every picture sits in: the era's own art out of focus, its colour as light. */
-  const room = (root, { art, bg, accent, blur = 26, shade = 0.55 }) => {
+  const room = (root, { art, bg, accent, blur = 26, shade = 0.55, ground = 0 }) => {
     el(root, `inset:0;background:${bg}`);
     const back1 = art ? picture(root, `left:-15%;top:-10%;width:130%;height:120%;object-fit:cover;filter:blur(${blur}px) saturate(1.5)`, art) : null;
     el(root, `inset:0;background:${bg};opacity:${shade}`);
+    // The darker floor that words stand on, part of the picture, so it stays while the lines change.
+    if (ground) el(root, `inset:0;background:linear-gradient(transparent 46%,${bg} 66%);opacity:${ground}`);
     const light = el(root, `left:-60%;top:-30%;width:220%;height:120%;background:radial-gradient(ellipse at 50% 50%,${accent} 0%,transparent 58%);opacity:.34`);
     return (t) => {
       if (back1) back1.style.transform = `scale(${1.05 + t * 0.03}) translateX(${Math.sin(t * 0.7) * 10}px)`;
@@ -68,7 +70,7 @@ export function installDrawn() {
 
     /** One photo as a print that lands on the table, `at` the bottom of the top half, credit under it. */
     print(root, { photo, credit, item, accent, focus = [0.5, 0.4], ratio = 1, tilt = -3, label, push = 0.05, ...look }) {
-      const light = room(root, { ...look, art: photo, accent, shade: 0.5 });
+      const light = room(root, { ...look, art: photo, accent, shade: 0.5, ground: 0.8 });
       const width = ratio > 1.15 ? 376 : 318;
       const height = Math.min(330, Math.max(240, width / ratio));
       const top = 400 - height;
@@ -123,7 +125,7 @@ export function installDrawn() {
 
     /** One leaf of a calendar, for a story with no picture of its own. */
     leaf(root, { day, name, item, accent, tilt = -3, label, ...look }) {
-      const light = room(root, { ...look, accent, shade: 0.35, blur: 12 });
+      const light = room(root, { ...look, accent, shade: 0.35, blur: 12, ground: 0.8 });
       const sheet = leafOf(root, { day, name, accent });
       sheet.dataset.llItem = item;
       const chip = label ? text(root, `left:62px;top:88px;padding:7px 15px 8px;background:${accent};color:#0b0b10;font:800 24px/1 Plain;border-radius:4px`, label) : null;
@@ -137,7 +139,7 @@ export function installDrawn() {
 
     /** Leaves torn off one after another. */
     leaves(root, { days, every = 0.5, accent, ...look }) {
-      const light = room(root, { ...look, accent, shade: 0.35, blur: 12 });
+      const light = room(root, { ...look, accent, shade: 0.35, blur: 12, ground: 0.8 });
       const sheets = [...days].reverse().map((d) => leafOf(root, { ...d, accent })).reverse();
       return (t) => {
         light(t);

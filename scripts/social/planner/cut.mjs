@@ -13,6 +13,9 @@ export const RUN_UP = { decode: 1.15, open: 0.6, tap1: 0.95, enter: 2.3 };
 /** The site as a phone in the hand, lower half of the frame. */
 export const HELD = { zoom: 0.8, x: 0.5, y: 1.55 };
 
+/** A backdrop colour as the dark ground behind words, so a scrim keeps the era's tint and is not plain black. */
+const inkOf = (hex) => [1, 3, 5].map((i) => Math.round(Number.parseInt(hex.slice(i, i + 2), 16) * 0.7)).join(',');
+
 export function startCut({ id, title, track, look, backdrop = '#07070b', facts }) {
   const { beats, framesPerBeat } = addTrack(track);
   const perBeat = beatSeconds({ framesPerBeat });
@@ -45,7 +48,7 @@ export function startCut({ id, title, track, look, backdrop = '#07070b', facts }
       const { y, height } = typeof zone === 'string' ? ZONES[zone] : zone;
       const { lines, size } = setType(loud(piece), { face, height, most });
       const top = zone === 'middle' ? y + Math.round((height - lines.length * size) / 2) : y;
-      reel.text.push({ at, len, lines, size, y: top, accent: look.accent, ...(face === 'serif' ? {} : { face }), ...(hard ? { hard: true } : { step: 0.08, fade: 0.12 }), ...style });
+      reel.text.push({ at, len, lines, size, y: top, accent: look.accent, ...(face === 'serif' ? {} : { face }), ...(hard ? { hard: true } : { step: 0.08, fade: 0.12 }), ...(style.scrim ? { ink: inkOf(look.bg) } : {}), ...style });
       const claims = claimsFor(piece, from, facts);
       if (claims.length) reel.text.at(-1).claims = claims;
       said.push({ text: piece, ...from });

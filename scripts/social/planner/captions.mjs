@@ -43,6 +43,13 @@ const FEELINGS = {
     'the rabbit hole has wallpaper and i live here now',
     'tell me you could scroll past this, i dare you',
     'my favorite way to lose an hour',
+    'i came in for a minute and the sun is down',
+    'putting this here for everyone who reads every caption',
+    'this belongs in a museum, so we built a museum',
+    'me, opening it again, like the story might have changed',
+    'cozy blanket, warm drink, this',
+    'my screen time report has questions 🫣',
+    'for whoever needs a soft place to land today',
   ],
 };
 /** What a site cut shows, said plainly; each is true of the timeline it goes with (formats/site-cut.mjs). */

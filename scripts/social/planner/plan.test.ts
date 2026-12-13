@@ -7,7 +7,8 @@ import { filmFaults } from './check.mjs';
 import { makeWorld, story } from './fixture';
 import { memory, readLedger } from './ledger.mjs';
 import { MAX_ATTEMPTS, makeDue } from './make.mjs';
-import { WEEK, makePlan, weekOf } from './plan.mjs';
+import { makePlan, weekOf } from './plan.mjs';
+import { STARTING_WEEK, WEEK_TOTAL, readMix } from './mix.mjs';
 import { queueItem } from './record.mjs';
 import { drawnFindings } from './scenes.mjs';
 
@@ -38,7 +39,7 @@ describe('the plan', () => {
     const { slots } = await plan({ perDay: 1 });
     expect(new Set(slots.map((s) => s.date)).size).toBe(slots.length);
     const full = (await plan()).slots;
-    for (const week of new Set(full.map((s) => weekOf(s.date)))) expect(full.filter((s) => weekOf(s.date) === week).length).toBeLessThanOrEqual(WEEK.total);
+    for (const week of new Set(full.map((s) => weekOf(s.date)))) expect(full.filter((s) => weekOf(s.date) === week).length).toBeLessThanOrEqual(WEEK_TOTAL);
   });
 
   it('leaves a coming week\'s round-up open, and makes none from too little news', async () => {
@@ -118,7 +119,7 @@ it('writes a queue item the posting side can take, with a dated piece ending tha
   world.archive.stories.set(own.id, { ...world.archive.stories.values().next().value!, id: own.id, eraId: 'debut', title: own.title, body: own.title, date: '2007-12-22' });
   const { slots } = (await makePlan({ from: '2026-12-22', today: '2026-12-22', days: 1, ledger: [], world })) as { slots: Slot[] };
   const item: any = queueItem(slots.find((s) => s.kind === 'on-this-day')!.piece, { sha256: 'a'.repeat(64), bytes: 1, durationSec: 13, width: 1080, height: 1920 } as any);
-  expect(item).toMatchObject({ mediaKind: 'reel', timing: 'dated', scheduledAt: '2026-12-22T15:00:00Z', expiresAt: '2026-12-23T04:00:00Z', sources: [own.id], targets: ['instagram', 'facebook'], media: [`/social/library/reels/${item.reelId}.jpg`] });
+  expect(item).toMatchObject({ mediaKind: 'reel', format: 'on-this-day', timing: 'dated', scheduledAt: '2026-12-22T15:00:00Z', expiresAt: '2026-12-23T04:00:00Z', sources: [own.id], targets: ['instagram', 'facebook'], media: [`/social/library/reels/${item.reelId}.jpg`] });
   expect(item.reelId).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   expect(item.onScreenText[0]).toMatch(/2007|19 years/);
   for (const field of ['approval', 'platform', 'critique']) expect(item).not.toHaveProperty(field);
@@ -139,5 +140,31 @@ describe('social-reel-planner.yml', () => {
     const make = code.slice(code.indexOf('\n  make:'), code.indexOf('\n  ledger:'));
     expect(make).not.toMatch(/secrets\./);
     expect(code).toMatch(/\npermissions:\n {2}contents: read\n\n/);
+  });
+});
+
+describe('the weekly mix', () => {
+  const load = (mix: unknown) => readMix({ load: async () => ({ loadMix: () => mix }) } as any);
+  const shares = { 'site-cut': 0.2, 'on-this-day': 0.5, 'clue-file': 0.15, 'this-week': 0.08, 'then-now': 0.07 };
+
+  it('divides the week by the measured shares, and takes a dropped format out', async () => {
+    const { week } = await load({ shares, dropped: [], reasons: [] });
+    expect(week).toMatchObject({ week: 1, 'site-cut': 2, 'on-this-day': 5, clue: 1, total: WEEK_TOTAL });
+    expect((await load({ shares, dropped: ['clue-file', 'this-week'], reasons: [] })).week).toMatchObject({ week: 0, clue: 0 });
+  });
+
+  it.each([null, {}, { shares: {} }, { shares: { ...shares, 'site-cut': '5' } }, { shares, dropped: 'all' }, { shares, dropped: ['site-cut', 'on-this-day', 'clue-file'] }])('starts from the plan\'s own volumes when the mix is %j', async (mix) => {
+    expect((await load(mix)).week).toEqual(STARTING_WEEK);
+  });
+
+  it('goes on when the module is missing or throws', async () => {
+    for (const bad of [async () => { throw new Error('gone'); }, async () => ({})]) expect((await readMix({ load: bad } as any)).week).toEqual(STARTING_WEEK);
+  });
+
+  it('is what the plan keeps to, with one spare place for site cuts', async () => {
+    const week = { week: 1, 'on-this-day': 0, clue: 0, 'site-cut': 2, spare: 1, total: 9 };
+    const { slots } = await plan({ week, days: 7 });
+    expect(slots.filter((s) => s.kind === 'site-cut')).toHaveLength(3);
+    expect(slots.filter((s) => s.kind === 'clue' || s.kind === 'on-this-day')).toEqual([]);
   });
 });

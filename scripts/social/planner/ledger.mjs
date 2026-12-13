@@ -61,6 +61,8 @@ export function memory(entries, date) {
     structureRested: (kind, structure) => !around(REST_PIECES.structure, (e) => e.kind === kind).some((e) => e.structure === structure),
     tuneRested: (mood, key, loop) => !near(REST_DAYS.tune).some((e) => e.track.startsWith(`${mood}.${key}.${loop}.`)),
     wordsRested: (kind, part, index) => !near(REST_DAYS.words).some((e) => e.kind === kind && e[part] === index),
+    /** The fixed lines of a piece go by its question number; neighbours of a kind take another third of them. */
+    questionRested: (kind, question) => !around(1, (e) => e.kind === kind).some((e) => e.question % 3 === question % 3),
     /** How long ago, in pieces, something was last used; never used sorts first. */
     lastUse: (test) => recent.findLastIndex(test),
   };

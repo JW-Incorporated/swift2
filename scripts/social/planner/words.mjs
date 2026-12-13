@@ -66,7 +66,7 @@ export function loud(piece) {
   const pick = (test) => words.map(test);
   let open = false;
   const quoted = pick((w) => { if (/[“]/.test(w)) open = true; const on = open; if (/”/.test(w)) open = false; return on; });
-  const figures = pick((w) => /\d/.test(w) || /^(?:first|only|never|record|ever)\W*$/i.test(w));
+  const figures = pick((w) => /\d/.test(w) || /^(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|only|never|record|ever)\W*$/i.test(w));
   // In a line of ours the name is what matters: "step into *Lover*".
   const names = pick((w, i) => i > 0 && /^\p{Lu}/u.test(w) && !PLAIN.test(w));
   if (/^\p{Ll}/u.test(piece) && names.filter(Boolean).length === 1) return words.map((w, i) => (names[i] ? `*${w.replace(/[.,!?]$/, '')}*${/[.,!?]$/.exec(w)?.[0] ?? ''}` : w)).join(' ');

@@ -30,7 +30,7 @@ export function build({ clue, stories: [story], date, key }, { structure, track,
 
   const thing = (name, extra = {}) => cut.scene(name, { scene: 'drawn', ...room(paid), ...picture, ...extra });
   /** The same thing a moment later, closer: past its opening move, dimmed so the words read. */
-  const again = (len, enter) => cut.shot(thing('again', { seconds: Math.ceil((cut.seconds(len) + 2) * 10) / 10, accent: planted.accent }), len, { in: 1.4, dim: 0.42, enter, cam: [{ b: 0, zoom: 1.18, x: 0.5, y: 0.36 }, { b: len, zoom: 1.75, x: 0.5, y: 0.34, ease: 'sine' }] });
+  const again = (len, enter, name = 'again') => cut.shot(thing(name, { seconds: Math.ceil((cut.seconds(len) + 2) * 10) / 10, accent: planted.accent }), len, { in: 1.4, dim: 0.42, enter, cam: [{ b: 0, zoom: 1.18, x: 0.5, y: 0.36 }, { b: len, zoom: 1.75, x: 0.5, y: 0.34, ease: 'sine' }] });
   const gap = () => cut.scene('gap', { scene: 'drawn', kind: 'gap', start: clue.plant.dateLabel, end: clue.payoff.dateLabel, days, count: Number(cut.seconds(2.4).toFixed(2)), ...room(paid) });
   const later = days === 1 ? line('one-day-later') : line('n-days-later', { days: String(days) });
   const world = () => cut.scene('world', { scene: 'era-tile', era: clue.payoff.eraId, label: false });
@@ -65,8 +65,12 @@ export function build({ clue, stories: [story], date, key }, { structure, track,
   }
   const spare = cut.left() - 5 - afterBeats;
   if (spare < 0) throw new Error(`"${key}" needs ${-spare} more beats`);
-  cut.tell(after, source, { at: cut.at, len: afterBeats + spare, most: 150 });
-  cut.shot(world(), afterBeats + spare, { speed: 0, grade: 1.45, kick: 0.03, enter: { type: 'punch', len: 0.6, amount: 0.6, flash: 0.8, color: paid.accent }, cam: [{ b: 0, spot: 'tile', zoom: 1.3 }, { b: afterBeats + spare, spot: 'tile', zoom: 1, ease: 'out' }] });
+  // Two pictures under a long line: the era it led to, then the thing again.
+  const rest = afterBeats + spare;
+  const first = rest >= 7 && after.length > 1 ? Math.ceil(rest / 2) : rest;
+  cut.tell(after, source, { at: cut.at, len: rest, most: 150 });
+  cut.shot(world(), first, { speed: 0, grade: 1.45, kick: 0.03, enter: { type: 'punch', len: 0.6, amount: 0.6, flash: 0.8, color: paid.accent }, cam: [{ b: 0, spot: 'tile', zoom: 1.3 }, { b: first, spot: 'tile', zoom: 1, ease: 'out' }] });
+  if (rest > first) again(rest - first, entrance(4), 'back');
   cut.say(...line(CLOSERS[question % CLOSERS.length]), { at: cut.at, len: 3, zone: 'high', most: 150, scrim: 'up' });
   cut.say(...line('site'), { at: cut.at + 3, len: 2, zone: { y: 300, height: 150 }, face: 'plain', most: 116, hard: true, scrim: 'up' });
   cut.shot(decode(), 5, { sync: { mark: 'reveal', beat: cut.at + cut.after(RUN_UP.decode) }, enter: entrance(3), cam: [{ b: 0, zoom: 1.02, y: 0.4 }, { b: 5, zoom: 1.1, y: 0.4 }] });
