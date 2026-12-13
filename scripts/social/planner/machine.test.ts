@@ -42,7 +42,8 @@ describe('social-reel-planner.yml', () => {
 
   it('only uploads in a rehearsal, under another name, and does not remember it', () => {
     expect(stepOf('Hand the piece over').with.name).toBe("${{ inputs.mode == 'rehearse' && 'reel-rehearsal' || format('reels-{0}', github.run_id) }}");
-    expect(stepOf('Remember the piece').if).toContain("inputs.mode != 'rehearse'");
+    // No cancelled() or always() in it: a piece of a failed run gets no draft, so it must not be remembered.
+    expect(stepOf('Remember the piece').if).toBe("inputs.mode != 'rehearse' && steps.hand-over.outcome == 'success'");
     expect(stepOf('Remember the piece').with.name).toBe(`${ARTIFACT}\${{ steps.make.outputs.made }}`);
   });
 

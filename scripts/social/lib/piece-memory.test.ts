@@ -13,7 +13,10 @@ describe('what was made before', () => {
     let asked: string[] = [];
     expect(draftBranches((args: string[]) => { asked = args; return JSON.stringify([pr]); })).toEqual([{ number: 7, ref: 'tree/draft/reel-x', state: 'CLOSED', date: '2026-12-13' }]);
     expect(asked.join(' ')).toContain('--state all --label social-draft');
-    expect(() => draftBranches(() => JSON.stringify(Array(1000).fill(pr)))).toThrow(/too many/);
+    const many = Array.from({ length: 2300 }, (_, i) => ({ ...pr, number: 2300 - i, createdAt: new Date(Date.parse('2027-12-13T09:00:00Z') - i * 3_600_000).toISOString() }));
+    const search = (args: string[]) => many.filter(({ createdAt }) => createdAt <= (/created:<=(\S+)/.exec(args.join(' '))?.[1] ?? '9')).slice(0, 1000);
+    expect(new Set(draftBranches((args: string[]) => JSON.stringify(search(args))).map(({ number }) => number)).size).toBe(2300);
+    expect(() => draftBranches(() => JSON.stringify(many.slice(0, 1000)))).toThrow(/twice/);
     expect(() => draftBranches(() => '{"message":"Bad credentials"}')).toThrow(/no list/);
     expect(() => draftBranches(down)).toThrow();
   });
@@ -27,8 +30,8 @@ describe('what was made before', () => {
     expect(() => draftItem({ number: 7, id: 'x', repo: 'o/r', gh: down })).toThrow();
   });
 
-  it('finds what the last runs made, also of a run that failed afterwards', () => {
-    const gh = (args: string[]) => (args[1].includes('/runs/') ? JSON.stringify({ artifacts: [{ name: 'reels-1' }, { name: 'reel-made-x' }] }) : JSON.stringify({ total_count: 2, workflow_runs: [{ id: 2, status: 'in_progress', created_at: '2026-12-13T09:00:00Z' }, { id: 1, status: 'completed', conclusion: 'failure', created_at: '2026-12-13T08:52:00Z' }] }));
+  it('finds what the last runs made, and not what one that still runs is making', () => {
+    const gh = (args: string[]) => (args[1].includes('/runs/') ? JSON.stringify({ artifacts: [{ name: 'reels-1' }, { name: 'reel-made-x' }] }) : JSON.stringify({ total_count: 2, workflow_runs: [{ id: 2, status: 'in_progress', created_at: '2026-12-13T09:00:00Z' }, { id: 1, status: 'completed', conclusion: 'success', created_at: '2026-12-13T08:52:00Z' }] }));
     expect(madeByRuns({ workflow: 'w.yml', prefix: 'reel-made-', repo: 'o/r', gh })).toEqual([{ name: 'reel-made-x', date: '2026-12-13' }]);
     expect(() => madeByRuns({ workflow: 'w.yml', prefix: 'x', repo: 'o/r', gh: () => '{"total_count":300,"workflow_runs":[]}' })).toThrow(/no full list/);
     expect(() => madeByRuns({ workflow: 'w.yml', prefix: 'x', repo: 'o/r', gh: gone })).toThrow();

@@ -79,7 +79,7 @@ describe('a day at a time', () => {
     for (let day = 0; day < 28; day++) {
       const today = new Date(Date.parse(FROM) + day * 86_400_000).toISOString().slice(0, 10);
       const madeToday: string[] = [];
-      for (const _run of ['cron', 'clock']) {
+      for (let start = 0; start < 2; start++) {
         if (nothingDue({ entries: earlier, madeToday }, { today, perWeek: WEEK_TOTAL, perDay: 1 })) continue;
         const { slots } = await makePlan({ from: today, today, earlier, world: makeWorld() });
         const slot = slots.find((s: Loose) => s.piece && Date.parse(s.date) <= Date.parse(today) + 86_400_000) as Loose;

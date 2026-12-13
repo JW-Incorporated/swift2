@@ -164,6 +164,10 @@ describe('what a reel leaves alone', () => {
     expect(asVault(title, lead)).toBeTruthy();
     expect(asLive(title, lead)).toBeTruthy();
   });
+  it.each(['Taylor goes 0-for-6 at the Grammys', 'Six nominations, zero wins', 'A snub for Showgirl', 'Taylor loses Album of the Year', 'Taylor shut out at the VMAs'])('%s', (title) => {
+    expect(asVault(title)).toBeTruthy();
+    expect(asLive(title)).toBeTruthy();
+  });
   it.each([['Miss Americana & the Heartbreak Prince opens the show'], ['Christmas Tree Farm, with a video cut from real home movies'], ['The Eras Tour opens in Glendale']])('and what it does not: %s', (title) => {
     expect(asVault(title)).toBeNull();
     expect(asLive(title)).toBeNull();

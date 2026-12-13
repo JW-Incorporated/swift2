@@ -148,9 +148,10 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-      # The next run reads this name until the piece has its draft PR.
+      # The next run reads this name until the piece has its draft PR. Only after a good run: the
+      # opener takes nothing from a failed one, so a piece of that is made again.
       - name: Remember the piece
-        if: ${{ !cancelled() && inputs.mode != 'rehearse' && steps.hand-over.outcome == 'success' }}
+        if: inputs.mode != 'rehearse' && steps.hand-over.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
           name: reel-made-${{ steps.make.outputs.made }}

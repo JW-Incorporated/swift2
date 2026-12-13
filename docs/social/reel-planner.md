@@ -14,11 +14,13 @@ Both need the content bundle (`npm run sync:content`).
 | Format | Made from | Ways to tell it | When |
 |---|---|---|---|
 | On this day | One vault story with a script in `written/on-this-day.mjs` | As its script says | Its own date |
-| This week in Taylor | Two to four stories of the last seven days that have a real photo and that a fan is happy about | `countdown`, `straight-in`, `front-page` | Sunday, made that day |
+| This week in Taylor | Two to four stories of the last seven days that have a real photo and that a fan is happy about | `countdown`, `straight-in`, `front-page` | Sunday, made that day, or Monday when Sunday brought none |
 | Clue file | One confirmed pair with a script in `written/clues.mjs` | As its script says | Once a week |
 | Site cut | The site itself | `era`, `versus`, `search`, `theme`, `web` | Fills what is left |
 
-Seven places a week at most, one a day; five to seven is the aim, and an empty day is better than a weak piece. `mix.mjs` divides them by the measured mix (`loadMix` in `scripts/social/lib/reel-mix.mjs`, `results.md`) once that exists, and by the growth plan's starting volumes when it is missing or odd. A dropped format gets nothing, any other at least one place, the round-up never more than one. Site cuts may take one place that another format left open.
+Four places a week at most, one a day, and an empty day is better than a weak piece. Both numbers are `reels.maxPerPlatformPerWeek` and `reels.maxPerPlatformPerDay` in `social/strategy-params.json`, and 4 and 1 when it names none. `mix.mjs` divides them by the measured mix (`loadMix` in `scripts/social/lib/reel-mix.mjs`, `results.md`) once that exists, and by the growth plan's starting volumes when it is missing or odd. A dropped format gets nothing, any other at least one place, the round-up never more than one. Site cuts may take one place that another format left open. Clues and site cuts go on the quietest days of a week.
+
+Each format has at least three orders for its beats (`telling.mjs`, `site-cut.mjs`), fifteen or more feelings and fifteen or more questions, and several wordings of every fixed line.
 
 Order in the plan: news, dated pieces, the rest. "No piece" is a valid answer: a day without a good story stays empty.
 
@@ -26,7 +28,15 @@ Order in the plan: news, dated pieces, the rest. "No piece" is a valid answer: a
 
 ## Never the same twice
 
-`social/reels/ledger.json` lists what was made and from what. `ledger.mjs` holds the rest periods: a story or photo 30 days (14 before its own anniversary), a site-cut subject 56, a tune 42, a clue or an anniversary 300, a caption line 21. Two neighbouring pieces never share an opening or a mood. An id or a caption is never used again at all, because the posting side recognises a piece by them. The same data, ledger and first day always give the same plan.
+Nothing is kept for this. `memory.mjs` reads what exists anyway, through `scripts/social/lib/piece-memory.mjs`, which the planner of stories and carousels can use too:
+
+- `social/queue`, `social/posted` and `social/failed`;
+- the draft PRs on `tree/draft/reel-<id>`, closed ones too, with the queue item at their head;
+- the artifacts `reel-made-<id>` of the planner's own runs of the last 14 days, for a piece that has no draft yet.
+
+A queue item carries `madeWith`: mood, tune, structure, order, eras and wording. When only a name is left, the archive fills in the stories and the era. A draft that was closed is not made again, and its place in the week is free. When any of this cannot be read, the run fails and makes nothing.
+
+The rest periods are in `memory.mjs`: a story 45 days (14 before its own anniversary, 27 for a clue), an era in a site cut 9 days and in a clue 13, a site-cut subject 56, a tune 42, a caption line 60, a clue or an anniversary 300. Two neighbouring pieces never share an opening or a mood, and two neighbouring site cuts are never told the same way. An id or a caption is never used again at all, because the posting side recognises a piece by them. A long id loses its middle, never its year. The same data, memory and first day always give the same plan.
 
 Music is our own: eight moods, seven keys, three chord loops, and a melody seed per piece (`music.mjs`).
 
@@ -39,15 +49,15 @@ A line on screen is one of three things, and `words-gate.mjs` refuses anything e
 - **Two to four words from a headline**, also `headline.mjs`: "a surprise song", over the photo of a story whose page follows. Whole from its "a" or "her" to a border in the sentence, or nothing.
 - **A short line from a headline** (`headline.mjs`), for the week's news, which nobody can write in advance. It only drops the end, at a stop or before a phrase that can go, and never where a number, a "not" or the source of the claim would go with it. When no line results, the video shows the story's photo and then its page with the whole headline.
 
-A caption is a feeling without any fact in it, the story as a fan would say it, and a question (`captions.mjs`). The story is the `told` line of the script, held to the record like the lines on screen, or for a round-up the glimpses of its headlines. Half of the captions also say who we are, in one of seven ways. Three hashtags at most. Anything else is refused, whoever wrote it.
+A caption is a feeling without any fact in it, the story as a fan would say it, and a question (`captions.mjs`). The story is the `told` line of the script, held to the record like the lines on screen, or for a round-up the glimpses of its headlines. Every caption says that fans made this, in one of nine ways of two to five words, and half of them also name the site. The end card says "made by fans" under the address. Three hashtags at most. Anything else is refused, whoever wrote it.
 
 A story known only from the live feed is used only in "This week", and only with "<outlet> reports" on screen. It is left out when its headline has a number, because the studio cannot look that number up.
 
 ## Which stories
 
-The studio's `storyFault` decides whether a story may be shown, as a card or as a whole page. On top of that `world.mjs` leaves out old quarrels, in every format: named people anywhere in the record, and words like "feud" or "backlash" in the title or lead.
+The studio's `storyFault` decides whether a story may be shown, as a card or as a whole page. On top of that `topics.mjs` leaves out, in every format and for live items too: old quarrels (named people anywhere in the record, words like "feud" or "answers a critic" in the title or lead), death, hospital and crime, stories of heartbreak, and unhappy news such as losses, ticket anger or emissions. A song or album title is a name and is not held against a story. While filming, the same stories are taken off the page, so none shows up in a search list or on an era page.
 
-"This week" also leaves out news in which she loses, is passed or is criticised (`SOUR` in `week.mjs`). With fewer than two stories left there is no round-up. A logo, poster or sleeve never fills the screen: that story goes straight to its page.
+With fewer than two stories left there is no round-up. When the live feed does not answer, only the round-up waits; everything else is made. A logo, poster or sleeve never fills the screen: that story goes straight to its page.
 
 The TTPD and Showgirl era pages are not filmed as a front door, because they open on stories the studio refuses.
 
@@ -57,15 +67,22 @@ Before filming: the studio's schema, stories, claims and text checks, then the w
 
 ## Handing over
 
-Each piece comes out as `<id>.mp4`, `<id>.jpg` and `<id>.json`. The JSON is a reel queue item. `record.mjs` is the only file that knows that format. It carries `format`, so the results can tell the formats apart. It has no `critique` and no approval: Tree adds the first, his workflow the second.
+Each piece comes out as `<id>.mp4`, `<id>.jpg` and `<id>.json`. The JSON is a reel queue item. `record.mjs` is the only file that knows that format. It carries `format`, so the results can tell the formats apart. It has no `critique` and no approval: Tree adds the first, his workflow the second. A round-up may be posted for four days: its timing is `dated`, because an item with the timing `news` ends after 48 hours.
+
+A real run leaves them as the artifact `reels-<run id>`. `social-format-planner.yml` picks it up when the run is over and opens the draft PR.
 
 ## Switching on
 
-`social-reel-planner.yml` runs daily and does nothing unless the repo variable `SOCIAL_REEL_PLANNER_ENABLED` is `true`. Two modes by hand need no switch. `plan` (the default) prints the plan and makes nothing. `rehearse` makes one real piece and only uploads it as the run's artifact: no ledger entry, no pull request, no draft, no post. Choose a format and a day with it: `kind: week`, `date: 2026-12-06` gives that Sunday's round-up. It fails when nothing was made, and the log names every candidate it dropped. The plan follows `reels.maxPerPlatformPerDay` in `social/strategy-params.json`: at 1, at most seven pieces a week.
+`social-reel-planner.yml` runs daily and does nothing unless the repo variable `SOCIAL_REEL_PLANNER_ENABLED` is `true` (`scripts/ops/set-switch.mjs`). The cron and the home clock (`scripts/ops/clock-table.json`) both start it, because GitHub often drops a cron. Runs wait for each other, and a day that has its piece makes no second one. `due.mjs` decides that before anything is installed, and the browser is installed only when the plan has a piece.
+
+Two modes by hand need no switch. `plan` (the default) prints the plan and makes nothing. `rehearse` makes one real piece and only uploads it as `reel-rehearsal`: no draft, no post, and it is not remembered. Choose a format and a day with it: `kind: week`, `date: 2026-12-06` gives that Sunday's round-up. It fails when nothing was made, and the log names every candidate it dropped. A run is called `social-reel-planner (make)` only when it is real.
+
+The watchdog looks once a day while the switch is on (`scripts/watchdog/check-reel-planner.mjs`). It opens "Watchdog: the reel planner needs a look" when the last real run failed, when no reel was made for four days, or when fewer than 30 days of written clues or dates are left.
 
 ## Adding to it
 
 - **A clue or a date:** a script in `written/`. Hook first, payoff last, three to five lines of two to five words, a question of its own, and `told` for the caption. Run `written.mjs` for the seal. A drawn thing may show only what the clue's own note says.
-- The dates are written up to the end of March 2027, and the clues last about eleven weeks. After that both formats stop by themselves until someone writes more.
+- The dates are written up to 17 March 2027, and there are eleven clues, one a week. After that both formats stop by themselves until someone writes more; the watchdog says so a month ahead.
+- A date's script has a `day`. The test and the watchdog read it.
 - **A way to tell a format:** a structure in its file, with its own opening in `OPENINGS`.
 - **A fixed line:** `lines.mjs`. It may hold no fact; a fact is a slot, and a slot needs a rule in `words-gate.mjs`.

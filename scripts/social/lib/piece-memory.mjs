@@ -13,8 +13,8 @@ import path from 'node:path';
 import { DRAFT_LABEL } from './draft-prs.mjs';
 
 export const DRAFT_PREFIX = 'tree/draft/';
-/** Over a year of drafts. A full page means some are missing, and then nothing may be planned. */
-const MAX_PRS = 1000;
+/** The most GitHub's search gives at once, newest first. A full page is followed by the one before it. */
+const PAGE = 1000;
 const DAY_MS = 86_400_000;
 
 export const runGh = (args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -30,10 +30,17 @@ export function readItems(root) {
 
 /** Every draft PR there was: `{ number, ref, state, date }`, `state` OPEN, MERGED or CLOSED. */
 export function draftBranches(gh = runGh) {
-  const prs = JSON.parse(gh(['pr', 'list', '--state', 'all', '--label', DRAFT_LABEL, '--limit', String(MAX_PRS), '--json', 'number,headRefName,state,createdAt']));
-  if (!Array.isArray(prs)) throw new Error('GitHub gave no list of draft PRs');
-  if (prs.length >= MAX_PRS) throw new Error('too many draft PRs to read them all');
-  return prs.map(({ number, headRefName, state, createdAt }) => ({ number, ref: headRefName, state, date: createdAt.slice(0, 10) }));
+  const all = new Map();
+  for (let until = null; ;) {
+    const page = JSON.parse(gh(['pr', 'list', '--state', 'all', '--label', DRAFT_LABEL, '--limit', String(PAGE), '--json', 'number,headRefName,state,createdAt', ...(until ? ['--search', `created:<=${until} sort:created-desc`] : [])]));
+    if (!Array.isArray(page)) throw new Error('GitHub gave no list of draft PRs');
+    const known = all.size;
+    for (const pr of page) all.set(pr.number, pr);
+    if (page.length < PAGE) break;
+    if (all.size === known) throw new Error('GitHub gave the same draft PRs twice, so older ones are missing');
+    until = page.reduce((oldest, { createdAt }) => (createdAt < oldest ? createdAt : oldest), page[0].createdAt);
+  }
+  return [...all.values()].map(({ number, headRefName, state, createdAt }) => ({ number, ref: headRefName, state, date: createdAt.slice(0, 10) }));
 }
 
 /** The queue item `id` as a draft PR holds it, also when the PR is closed and its branch is gone. Null when it was taken out of the PR. */
@@ -48,8 +55,8 @@ export function draftItem({ number, id, repo, gh = runGh }) {
 }
 
 /**
- * The artifacts a workflow's runs of the last days left, newest run first: `{ name, date }`, whatever the run's
- * end, because a run can fail after it handed its piece over. `prefix` is the start of the names that count.
+ * The artifacts a workflow's runs of the last days left, newest run first: `{ name, date }`.
+ * `prefix` is the start of the names that count.
  */
 export function madeByRuns({ workflow, prefix, repo, days = 14, now = Date.now(), gh = runGh }) {
   const since = new Date(now - days * DAY_MS).toISOString().slice(0, 10);
