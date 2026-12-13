@@ -24,11 +24,16 @@ export const N5_DROP_SHARE = 0.7;
 export const N5_MIN_MEDIAN = 5;
 export const N5_WARNINGS_YELLOW = 3;
 export const N5_GROUP_RED_H = 24;
+// In a row: one failure after a late worker, or a new source's first fetch, is not an outage.
+export const N5_GROUP_RED_CYCLES = 2;
 // A silent or empty feed colours the light only when it is in all of the newest 3 cycles (one odd
 // answer is not silence) and for its first 6 days. After that it is still named, without a colour: a
-// feed that stopped for good must not keep the page yellow. The stats file holds 7 days.
+// feed that stopped for good must not keep the page yellow. "Same silence" means silent in most of the
+// file's cycles, so one odd answer a week ago does not make a new silence old. The stats file holds 7
+// days. A whole group gone silent has no such limit: it stays yellow until YELLOW_TO_RED_DAYS.
 export const N5_SILENT_CYCLES = 3;
 export const N5_SILENT_NEW_DAYS = 6;
+export const N5_SILENT_OLD_SHARE = 0.8;
 
 export const N6_WINDOW_H = 24;
 export const N6_QUIET_WINDOW_H = 48;

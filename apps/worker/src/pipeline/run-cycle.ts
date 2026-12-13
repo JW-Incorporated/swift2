@@ -51,6 +51,7 @@ export interface CycleResult {
   deadSources: Record<string, number>;
   silentSources: Record<string, number>;
   sourceGroupHours?: Record<string, number>;
+  groupsWithoutNews?: Record<string, number>;
 }
 
 export type { CycleOptions } from './ingest-stage';

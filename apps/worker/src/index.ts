@@ -105,6 +105,7 @@ async function main() {
     deadSources: result.deadSources,
     silentSources: result.silentSources,
     sourceGroupHours: result.sourceGroupHours,
+    groupsWithoutNews: result.groupsWithoutNews,
     mode: primary ? 'primary' : 'all',
   };
   console.log('news-worker: cycle complete', cycleStats);

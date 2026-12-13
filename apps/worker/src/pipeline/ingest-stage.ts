@@ -67,8 +67,10 @@ interface IngestResult {
   deadSources: Record<string, number>;
   /** Feeds that answer but publish nothing: name slug -> days silent, 0 = listed no items. Published too. */
   silentSources?: Record<string, number>;
-  /** Source group -> hours since any of its enabled sources worked (-1 = never). Published too; normal cycle only. */
+  /** Source group -> hours since any of its enabled, not silent sources worked (-1 = never). Published too; normal cycle only. */
   sourceGroupHours?: Record<string, number>;
+  /** Source groups that delivered nothing this cycle -> how many of their sources answered silently. Same lanes. */
+  groupsWithoutNews?: Record<string, number>;
 }
 
 /** Ingests one cycle and returns selected source ids, or null when source loading fails. */
@@ -116,12 +118,10 @@ export async function runIngestStage(
       sourceType: source.source_type,
       config: source.config ?? {},
     };
-    let rows: Awaited<ReturnType<typeof rowsFrom>>['rows'];
+    let read: Awaited<ReturnType<typeof rowsFrom>>;
     const malformedBefore = runStats.itemsMalformed;
     try {
-      const read = await rowsFrom(adapter, adapterSource, options.primary === true);
-      rows = read.rows;
-      if (read.silent !== null) silentSources[deadSourceKey(source.name)] = read.silent;
+      read = await rowsFrom(adapter, adapterSource, options.primary === true);
     } catch (fetchError) {
       const message = `ingest failed for "${source.name}": ${reasonOf(fetchError)}`;
       const newFailures = (source.consecutive_failures ?? 0) + 1;
@@ -152,6 +152,7 @@ export async function runIngestStage(
       failedFetches++;
       continue;
     }
+    const { rows, silent } = read;
     const malformed = runStats.itemsMalformed - malformedBefore;
     if (malformed > 0) {
       // Counted in the cycle stats too, but not a source failure: the source still works.
@@ -174,7 +175,8 @@ export async function runIngestStage(
       if (stored) await adapter.onStored?.(adapterSource);
       result.sourcesPolled++;
       const nowIso = new Date().toISOString();
-      if (stored) groups.seen(source, nowIso);
+      if (silent !== null) silentSources[deadSourceKey(source.name)] = silent;
+      if (stored) groups.answered(source, silent !== null);
       await db
         .from('news_source')
         .update(
@@ -187,7 +189,10 @@ export async function runIngestStage(
       result.errors.push(`ingest failed for "${source.name}": ${reasonOf(stageError)}`);
     }
   }
-  if (!options.primary) result.sourceGroupHours = groups.hours();
+  if (!options.primary) {
+    result.sourceGroupHours = groups.hours();
+    result.groupsWithoutNews = groups.withoutNews();
+  }
   if (selected.length > 0 && failedFetches * 2 > selected.length) {
     if (failedFetches === selected.length) {
       result.errors.push(`all ${selected.length} source(s) failed to fetch this run`);

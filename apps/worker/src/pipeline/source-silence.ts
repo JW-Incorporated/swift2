@@ -1,4 +1,4 @@
-// Two failures `deadSources` cannot see (docs/decisions.md 2026-12-12): a whole group of sources with
+// Failures `deadSources` cannot see (docs/decisions.md 2026-12-12): a whole group of sources with
 // no success, and a feed that answers 200 but has stopped publishing. Counts only; the status page
 // check N5 sets the colours (scripts/ops/pipeline-health/thresholds.mjs).
 
@@ -44,18 +44,49 @@ export function silentDays(source: SourceLike, items: readonly NormalizedNewsIte
   return silence > Math.max(minDays * DAY_MS, SILENT_GAP_FACTOR * longestGap) ? Math.floor(silence / DAY_MS) : null;
 }
 
-/** Hours since any source in each group last worked; -1 when none has a success on record. */
-export class GroupHealth {
-  private readonly lastOk = new Map<string, number>();
+interface SourceState { group: string; lastOk: number; answered: boolean; silent: boolean }
 
+/** What each key group delivered this cycle. A silent source never speaks for its group. */
+export class GroupHealth {
+  private readonly states = new Map<SourceLike, SourceState>();
+
+  /** Registers a source with its last recorded success; it counts as failed until `answered`. */
   seen(source: SourceLike, lastOk: string | null | undefined): void {
     const group = sourceGroup(source);
-    if (!group) return;
     const at = Date.parse(lastOk ?? '');
-    this.lastOk.set(group, Math.max(this.lastOk.get(group) ?? 0, Number.isNaN(at) ? 0 : at));
+    if (group) this.states.set(source, { group, lastOk: Number.isNaN(at) ? 0 : at, answered: false, silent: false });
   }
 
+  answered(source: SourceLike, silent: boolean, now = Date.now()): void {
+    const state = this.states.get(source);
+    if (state) Object.assign(state, { lastOk: now, answered: true, silent });
+  }
+
+  private groups(): Map<string, SourceState[]> {
+    const groups = new Map<string, SourceState[]>();
+    for (const state of this.states.values()) groups.set(state.group, [...(groups.get(state.group) ?? []), state]);
+    return groups;
+  }
+
+  /** Hours since any source that is not silent last worked; -1 when none has a success on record. */
   hours(now = Date.now()): Record<string, number> {
-    return Object.fromEntries([...this.lastOk].map(([group, at]) => [group, at === 0 ? -1 : Math.max(0, Math.floor((now - at) / HOUR_MS))]));
+    const out: Record<string, number> = {};
+    for (const [group, states] of this.groups()) {
+      const speaking = states.filter((state) => !state.silent);
+      if (speaking.length === 0) continue;
+      const at = Math.max(...speaking.map((state) => state.lastOk));
+      out[group] = at === 0 ? -1 : Math.max(0, Math.floor((now - at) / HOUR_MS));
+    }
+    return out;
+  }
+
+  /** Groups where no source both answered and had news: group -> how many answered silently (0 = all failed). */
+  withoutNews(): Record<string, number> {
+    const out: Record<string, number> = {};
+    for (const [group, states] of this.groups()) {
+      if (states.some((state) => state.answered && !state.silent)) continue;
+      out[group] = states.filter((state) => state.silent).length;
+    }
+    return out;
   }
 }

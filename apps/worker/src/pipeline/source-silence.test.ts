@@ -43,15 +43,25 @@ describe('silentDays', () => {
 });
 
 describe('GroupHealth', () => {
-  it('reports hours since the best source in each group, -1 with no success on record', () => {
+  const hoursAgo = (h: number) => new Date(NOW - h * 3_600_000).toISOString();
+  const health = (sources: [typeof yt | typeof gnews, number | null, ('ok' | 'silent' | 'failed')][]) => {
     const groups = new GroupHealth();
-    const hoursAgo = (h: number) => new Date(NOW - h * 3_600_000).toISOString();
-    groups.seen(yt, hoursAgo(90));
-    groups.seen(yt, hoursAgo(30));
-    groups.seen(press, hoursAgo(50));
-    groups.seen(press, hoursAgo(0));
-    groups.seen(gnews, null);
-    expect(groups.hours(NOW)).toEqual({ youtube: 30, press_feeds: 0, google_news: -1 });
+    for (const [source, last, outcome] of sources) {
+      const row = { ...source };
+      groups.seen(row, last === null ? null : hoursAgo(last));
+      if (outcome !== 'failed') groups.answered(row, outcome === 'silent', NOW);
+    }
+    return [groups.hours(NOW), groups.withoutNews()];
+  };
+
+  it.each([
+    ['one source works', [[yt, 90, 'failed'], [yt, 30, 'ok']], { youtube: 0 }, {}],
+    ['all failed: the best last success counts', [[yt, 90, 'failed'], [yt, 30, 'failed']], { youtube: 30 }, { youtube: 0 }],
+    ['never worked', [[gnews, null, 'failed']], { google_news: -1 }, { google_news: 0 }],
+    ['a silent source hides no outage of the others', [[yt, 1, 'silent'], [yt, 30, 'failed']], { youtube: 30 }, { youtube: 1 }],
+    ['all silent', [[yt, 1, 'silent'], [yt, 1, 'silent']], {}, { youtube: 2 }],
+  ] as [string, Parameters<typeof health>[0], object, object][])('%s', (_name, sources, hours, without) => {
+    expect(health(sources)).toEqual([hours, without]);
   });
 });
 
@@ -83,7 +93,8 @@ describe('runIngestStage', () => {
   it('publishes both signals without failing or warning about a silent feed', async () => {
     const result = await run();
     expect(result.silentSources).toEqual({ quiet: 20, empty: 0 });
-    expect(result.sourceGroupHours).toEqual({ youtube: 30, press_feeds: 0 });
+    expect(result.sourceGroupHours).toEqual({ youtube: 30 });
+    expect(result.groupsWithoutNews).toEqual({ youtube: 0, press_feeds: 2 });
     expect(result.errors).toEqual([]);
     expect(result.warnings).toHaveLength(1);
   });

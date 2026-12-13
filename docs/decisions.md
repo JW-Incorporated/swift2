@@ -7,25 +7,6 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
-## 2026-12-12 — The status page sees a lost source group and a silent feed
-
-**Decision (Claude, reversible).** N5 gains two signals, both published by the news worker in its counts-only cycle stats (`apps/worker/src/pipeline/source-silence.ts`).
-
-- **Red:** no enabled source in a key group (Google News, YouTube, press feeds) has worked for 24 hours. One failing source still never fails the cycle (entry below); this catches the case where a whole kind of source is gone.
-- **Yellow:** a feed answers but publishes nothing. Its newest item is older than 3 times the longest gap between its own listed items, and at least 10 days old (2 for the Google News search), or it lists no items at all. It must hold for 3 cycles in a row.
-
-**Never a permanent yellow.** A silent feed colours the light for its first 6 days only. After that the line still names it, without a colour.
-
-**Why.** A feed that answers 200 counts as a success, so nothing noticed that the Republic Records feed is empty.
-
-**Measured on the 24 live feeds, 2026-12-12.** Two feeds would be flagged: Republic Records (lists no items) and the American Music Awards channel (199 days; it uploads in one burst around the show, so it is out of season, not broken). The other 22 pass, including Taylor's own channel (24 days) and the closed Late Show channel (123 days, with an 81-day gap of its own). Billboard's tag feed (40 days) also passes, because it has had gaps of up to 114 days: this rule cannot see a feed that was always thin.
-
-**Alternatives.** A fixed number of days for every feed (wrong for either the daily shows or the tag feeds); a yearly calendar of shows (upkeep).
-
-**Reversal.** Revert the PR; thresholds are the `N5_*` constants in `scripts/ops/pipeline-health/thresholds.mjs`.
-
----
-
 ## 2026-12-12 — One failing source never fails a news cycle (replaces the 2026-11-10 and 2026-12-02 escalation rules)
 
 **Decision (owner asked for it, reversible).** In `ingest-stage.ts` a single source that fails is a warning, whatever the failure (404, 403, 429, 5xx, timeout, reset, unreadable body) and however long it lasts. A cycle goes red for: more than half of the sources failing in that run (unchanged), a `SourceSetupError` (a source row with no URL or query, a source type with no adapter, our own database), or a fault in a later stage.
@@ -80,6 +61,26 @@ Format: date, decision, why, alternatives considered, who approved.
 **Alternatives.** Give the run a database key (a new secret, refused). Remove the cron, as the daily draft did (loses the backup when the clock is down). Keep both without a guard, as the daily draft first did (two paid agent sessions a day, and the publish job drops a second run's work when the first PR already merged).
 
 **Reversal.** Remove the clock row and the `guard` job; the cron runs as before.
+
+---
+
+## 2026-12-12 — The status page sees a lost source group and a silent feed; the Republic Records feed is retired
+
+**Decision (Claude, reversible).** The news worker publishes three more counts in its cycle stats (`apps/worker/src/pipeline/source-silence.ts`), and check N5 reads them.
+
+- **Red:** no source in a key group (Google News, YouTube, press feeds) has worked for 24 hours, in 2 cycles in a row. Silent sources are left out, so an idle channel cannot hide an outage of the others. One failing source still never fails the cycle (the "One failing source" entry above).
+- **Yellow, no time limit:** nothing in a whole group has had anything new for 3 cycles in a row, and at least one of its sources answered. If it lasts, the page's own rule turns it red after 7 days of yellow.
+- **Yellow for 6 days, then only named:** a single feed answers but publishes nothing. Its newest item is older than 3 times the longest gap between its own listed items, and at least 10 days old (2 for the Google News search), or it lists no items. A feed that stopped for good must not keep the page yellow while its group still works.
+
+**Republic Records retired.** Its site is now a shop whose News blog has no posts, and it offers no other feed. It is disabled the way the Universal feed was (`20261212110000_news_source_retire_republic.sql`).
+
+**Why.** A feed that answers 200 counts as a success, so an empty or frozen feed looked healthy.
+
+**Measured on the live feeds, 2026-12-12.** Besides Republic Records, one of the other 23 is flagged: the American Music Awards channel (199 days; it uploads in one burst around the show). Billboard's tag feed (40 days) is not flagged, because it has had gaps of up to 114 days: the rule cannot see a feed that was always thin.
+
+**Alternatives.** A fixed number of days for every feed (wrong for either the daily shows or the tag feeds); a yearly calendar of shows (upkeep).
+
+**Reversal.** Revert the PR; thresholds are the `N5_*` constants in `scripts/ops/pipeline-health/thresholds.mjs`. To bring the Republic feed back, set `is_enabled` on its row; the migration never resets it.
 
 ---
 
