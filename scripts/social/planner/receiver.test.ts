@@ -60,6 +60,22 @@ describe('without a receiver', () => {
 });
 
 describe('the workflow', () => {
+  it('can ask before anything is installed: due.mjs needs no package and no generated file', () => {
+    const seen = new Set<string>();
+    const walk = (file: string) => {
+      if (seen.has(file)) return;
+      seen.add(file);
+      for (const [, from] of readFileSync(file, 'utf8').matchAll(/^(?:import |.*\bfrom )['"]([^'"]+)['"];$/gm)) {
+        if (from.startsWith('node:')) continue;
+        expect(from, file).toMatch(/^\./);
+        const next = path.resolve(path.dirname(file), from);
+        expect(next).not.toMatch(/generated/);
+        walk(next);
+      }
+    };
+    walk(path.join(ROOT, 'scripts/social/planner/due.mjs'));
+    expect([...seen].map((file) => path.basename(file))).toEqual(expect.arrayContaining(['receiver.mjs', 'made-by.mjs', 'piece-memory.mjs', 'outlet-label.ts']));
+  });
   it('passes both switches to the job that films, and marks only a rehearsal as one', () => {
     const { jobs } = parse(readFileSync(path.join(ROOT, '.github/workflows/social-reel-planner.yml'), 'utf8'));
     for (const name of RECEIVER_SWITCHES) expect(jobs.make.env[name]).toBe(`\${{ vars.${name} }}`);
