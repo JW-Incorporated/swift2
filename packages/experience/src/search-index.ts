@@ -48,6 +48,8 @@ export interface SearchDoc {
   snippet: string;
   /** Era the doc belongs to, for the era chip in results. Null = cross-era. */
   eraId: EraId | null;
+  /** What the result row says before the title when a live item is not settled fact. */
+  statusLabel?: string;
   target: SearchTarget;
   /** Precomputed normalized title (ranking reads these, never re-normalizes). */
   titleNorm: string;
