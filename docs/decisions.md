@@ -7,6 +7,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Reels: the video lives in a GitHub release, and the record key is piece + platform
+
+**Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A finished reel is an asset of the release `social-reels`, deleted 30 days after upload. The queue item holds its SHA-256, which the approval signs and the poster checks before it sends the bytes.
+
+- **One item, several platforms.** A reel has `targets` and no `platform`, so the pair rule of 2026-09-10 does not touch it. Every platform has its own record file. The queue file holds no outcomes, because the rolling state PR can bring back an older copy of it.
+- **Own slot.** One a day per platform, in `social/strategy-params.json`; the code refuses more than two.
+- **Waiting.** News keeps the 48-hour rule. A dated piece ends on its date. Any other piece may wait 14 days for a slot, so its signed approval also lives that long. The photo rule of 48 hours is unchanged.
+- **Unclear is never resent.** The platform is asked first; if it cannot say, a person looks.
+- **Two switches, both off:** `SOCIAL_VIDEO_ENABLED` and `reel` in `media.allowedKinds`.
+
+**Why a release.** Free, public, no limit on downloads, and a file can be deleted. **Alternatives considered:** Git LFS as for photos (an object can only be removed by GitHub support or by deleting the repo, so 4 GB a year would stay for good); Vercel Blob or Supabase storage (a new secret in the poster, and a bill); plain git (worst of all). **Cost:** none; about 400 MB is kept at any time at 10 videos of 8 MB a week. Full behaviour: `docs/social/reels.md`.
+
+---
+
 ## 2026-12-13 — "This week's news" labels rumors, never reported or confirmed stories
 
 **Decision (owner).** A row in "This week's news" wears a label when its item is a rumor. `reported` (nearly every item) and `confirmed` rows wear none.

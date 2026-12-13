@@ -153,11 +153,12 @@ describe('never twice', () => {
     expect(sentTo).toEqual(['facebook', 'tiktok']);
   });
 
-  it('refuses to run without a readable ledger while a reel is queued', async () => {
+  it.each(['posted', 'failed'])('refuses to run without a readable %s ledger while a reel is queued', async (ledger) => {
     await queue();
-    await rm(dir('failed'), { recursive: true });
+    await rm(dir(ledger), { recursive: true });
     await expect(run()).rejects.toThrow(/ENOENT/);
     expect(sentTo).toEqual([]);
+    expect(adapters.instagram.find).not.toHaveBeenCalled();
   });
 });
 
@@ -302,8 +303,8 @@ describe('slots and order', () => {
 });
 
 describe('the approved file is the posted file', () => {
-  it('sends nothing, for good, when the stored file has other bytes', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('something else entirely, same name..')));
+  it('sends nothing, for good, when the stored file has other bytes of the same length', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(Buffer.alloc(REEL_BYTES.length, 'x'))));
     await queue();
     expect(new Set(Object.values(kinds(await run())))).toEqual(new Set(['failed']));
     expect(sentTo).toEqual([]);
