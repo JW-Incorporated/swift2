@@ -1,6 +1,7 @@
-/* global scrollBy, window */
+/* global scrollBy */
 // The Clue Web, its trails and The Decode.
 import { lensPath, BARE, centreOf, buttonWith } from './kit.mjs';
+import { settled } from '../loads.mjs';
 
 export const CLUE_SCENES = {
   /** The Clue Web map: `taps` are clue names, pressed one after another. `trail` filters the map to one trail. */
@@ -57,7 +58,7 @@ export const CLUE_SCENES = {
     prepare: async (page) => {
       await buttonWith(page, trail).click();
       await page.waitForTimeout(900);
-      await page.evaluate(() => window.studio.settle());
+      await settled(page);
     },
     play: async (d) => {
       await d.hold(0.3);

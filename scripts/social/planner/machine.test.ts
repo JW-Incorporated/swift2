@@ -19,11 +19,11 @@ const steps: Loose[] = flow.jobs.make.steps;
 const stepOf = (name: string) => steps.find((s) => s.name === name);
 
 describe('social-reel-planner.yml', () => {
-  it('makes nothing for keeps unless its switch is exactly true, and only on main', () => {
-    expect(flow.jobs.make.if).toBe(`vars.${SWITCH} == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'make') || (github.ref == 'refs/heads/main' && inputs.mode == 'rehearse')`);
+  it('makes nothing for keeps unless its switch is exactly true, and only on main; a rehearsal may run on a branch', () => {
+    expect(flow.jobs.make.if).toBe(`vars.${SWITCH} == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'make') || (inputs.mode == 'rehearse')`);
     expect(flow.jobs.plan.if).toBe("github.ref == 'refs/heads/main' && inputs.mode == 'plan'");
     expect(Object.keys(flow.jobs)).toEqual(['make', 'plan']);
-    expect(flow.concurrency).toEqual({ group: 'social-reel-planner', 'cancel-in-progress': false });
+    expect(flow.concurrency).toEqual({ group: "social-reel-planner${{ inputs.mode == 'rehearse' && '-rehearsal' || '' }}", 'cancel-in-progress': false });
   });
 
   it('is called "(make)" when it is a real run, and never for a plan or a rehearsal', () => {

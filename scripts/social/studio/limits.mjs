@@ -9,16 +9,19 @@ export const LIMITS = Object.freeze({
   browser: 60_000,
   page: 45_000,
   photo: 12_000,
+  /** Every photo on a page: two tries of `photo`, and the pause a host may ask for in between. */
+  photos: 50_000,
+  font: 30_000,
   ffmpeg: 6 * 60_000,
   probe: 60_000,
 });
 
-/** `work`, or an error once `ms` have passed. `onLate` should stop the work, since a promise cannot be. */
-export async function within(ms, what, work, onLate = () => {}) {
+/** `work`, or an error (`late`, when given) once `ms` have passed. `onLate` should stop the work, since a promise cannot be. */
+export async function within(ms, what, work, onLate = () => {}, late = null) {
   let timer;
-  const late = new Promise((_, reject) => {
+  const tooLate = new Promise((_, reject) => {
     timer = setTimeout(() => {
-      reject(new Error(`${what} took longer than ${Math.round(ms / 1000)} s`));
+      reject(late ?? new Error(`${what} took longer than ${Math.round(ms / 1000)} s`));
       Promise.resolve()
         .then(onLate)
         .catch(() => {});
@@ -26,7 +29,7 @@ export async function within(ms, what, work, onLate = () => {}) {
   });
   work.catch(() => {});
   try {
-    return await Promise.race([work, late]);
+    return await Promise.race([work, tooLate]);
   } finally {
     clearTimeout(timer);
   }
