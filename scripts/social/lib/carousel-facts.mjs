@@ -7,7 +7,8 @@
 //
 // Runs three times: when the piece is built, in the draft gates, and right before
 // it is sent. So a story that was withdrawn or corrected meanwhile stops the piece.
-import { ERAS } from '../../../packages/experience/src/eras.ts';
+import { eras } from '../../../supabase/seed/eras-data.mjs';
+import { eraIdOf } from '../../lib/story-slug.mjs';
 import { blockedTopic } from '../links/topics.mjs';
 import { dateLabel } from '../links/text.mjs';
 import { factSlides } from './carousel-item.mjs';
@@ -23,7 +24,8 @@ export const END_LINES = [
 export const END_NOTE = 'These stories, with their sources, are in our archive.';
 
 const ALWAYS_NAMED = new Set(['taylor', 'swift', 'taylor swift', 'swiftie', 'swifties', 'i', "i'm", "i'd", "i've", "i'll"]);
-const ERA_NAMES = new Map(ERAS.map((era) => [era.id, era.name]));
+/** From the seed: the site's own list (eras.ts) has types that only exist after `sync:content`, which the poster does not run. A test keeps the two equal. */
+export const ERA_NAMES = new Map(eras.map((era) => [eraIdOf(era.slug), era.album]));
 
 /** What a screen reader says for a slide: nothing but the slide itself. */
 export const altOf = (slide) =>
