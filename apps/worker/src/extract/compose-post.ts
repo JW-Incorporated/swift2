@@ -105,7 +105,7 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
   const judgeHeld = deps.judgeHeld === true && !input.previous;
   const draft = deps.draftChecks === true && draftChecksEnabled(deps.env);
 
-  /** Score a draft the gate or validation rejected; the hold outcome is unchanged. */
+  /** Score a draft the gate or validation rejected. Advice only: the hold outcome is unchanged, and a judge error must not cost the story its row. */
   const scoreAnyway = async (lead: string, body: string, citations: WriterParagraph['sentences']): Promise<void> => {
     const scored = await judge(deps.judge, {
       observedOn: input.observedOn,
@@ -116,8 +116,9 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
       attributions: factAttributions,
       context: input.context.text,
       citations,
-    });
-    if (scored.status === 'deferred') return;
+    }).catch(() => undefined);
+    if (!scored) console.warn('news-worker: judge error while scoring a held draft; the hold stands without its advice');
+    if (!scored || scored.status === 'deferred') return;
     trace.judgeScores = scored.scores;
     trace.judgeReasons = scored.reasons;
   };

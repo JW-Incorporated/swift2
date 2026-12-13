@@ -7,8 +7,8 @@ import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORES, type JudgeDimension } from './judge
 
 const DRAFT_FIX: Record<string, string> = {
   stock_closer: 'a stock line that could end any story; cut it and end on a stated fact',
-  process_text: 'the post describes how the news was gathered; cut that sentence, readers only get the news',
-  hedge_said_to: 'a hedge on a fact the FACTS state; state it plainly',
+  process_text: 'the post describes our material or how the news was gathered; cut that sentence, readers only get the news',
+  hedge_said_to: 'a hedge that names nobody; name who says it, and state it plainly only if the fact is confirmed',
 };
 
 const GATE_FIX: Record<string, string> = {

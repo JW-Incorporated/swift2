@@ -12,7 +12,7 @@ import type { ExtractUsageStore } from './usage-store';
 import type { ExtractedFact } from './types';
 import { extraRewriteReasons } from './writing-feedback';
 
-type Subject = { headline: string; facts?: ExtractedFact[] };
+type Subject = { headline: string; facts?: ExtractedFact[]; tags?: string[]; entities?: string[] };
 type Composed = { v2: { holdReason?: string }; trace: ComposeTrace };
 
 interface RetryArgs<T extends Subject, R extends Composed> {
@@ -30,18 +30,20 @@ const EXCERPT_CHARS = 200;
 const REASON_CHARS = 240;
 
 /**
- * One public log line per rejected draft: codes and scores always; reasons and the lead only when nothing in
- * the story trips the redline screen, because the run logs are public.
+ * One public log line per rejected draft: rule codes and scores always; reasons and the lead only when nothing
+ * in the story trips the redline screen, because the run logs are public.
  */
 export function logWritingHold(storyId: string, attempt: 'first' | 'extra', item: Subject, held: Composed): void {
   const { trace } = held;
   const reasons = Object.entries(trace.judgeReasons ?? {}).filter(([, reason]) => reason).map(([name, reason]) => `${name}: ${oneLineFenced(reason).slice(0, REASON_CHARS)}`);
-  const texts = [item.headline, trace.lead ?? '', trace.body ?? '', ...Object.values(trace.judgeReasons ?? {}), ...(item.facts ?? []).flatMap((fact) => [fact.claim, fact.attribution])];
-  const text = texts.some((value) => value && screenTopic(value))
+  const gate = trace.gateReasons ?? [];
+  const texts = [item.headline, ...(item.tags ?? []), ...(item.entities ?? []), ...gate, trace.lead ?? '', trace.body ?? '', ...Object.values(trace.judgeReasons ?? {}), ...(item.facts ?? []).flatMap((fact) => [fact.claim, fact.attribution])];
+  const withheld = texts.some((value) => value && screenTopic(value));
+  const text = withheld
     ? 'text=withheld'
     : `why=${JSON.stringify(reasons.join(' | '))} lead=${JSON.stringify(oneLineFenced(trace.lead ?? '').slice(0, EXCERPT_CHARS))}`;
-  const gate = (trace.gateReasons ?? []).map((reason) => oneLineFenced(reason).slice(0, 80)).join(',');
-  console.log(`news-worker: writing_hold story=${storyId} try=${attempt} reason=${held.v2.holdReason} scores=${JSON.stringify(trace.judgeScores ?? {})} gate=${gate || 'ok'} ${text}`);
+  const codes = gate.map((reason) => (withheld ? /^[a-z]+(?:_[a-z]+)+/.exec(reason)?.[0] ?? 'invalid_draft' : oneLineFenced(reason).slice(0, 80))).join(',');
+  console.log(`news-worker: writing_hold story=${storyId} try=${attempt} reason=${held.v2.holdReason} scores=${JSON.stringify(trace.judgeScores ?? {})} gate=${codes || 'ok'} ${text}`);
 }
 
 /**
@@ -60,7 +62,8 @@ export async function retryWritingHold<T extends Subject, R extends Composed>(ar
   try {
     ({ outcome, second } = await tryAgain(args));
   } catch (error) {
-    outcome = `error:${oneLineFenced((error as Error).message).slice(0, 120)}`;
+    // Never the message: it can quote the model's output, and this log is public.
+    outcome = `error:${(error as Error).name}`;
   }
   console.log(`news-worker: writing_retry story=${storyId} from=${held} outcome=${outcome}`);
   if (second) result.writingRetryPassed += 1;

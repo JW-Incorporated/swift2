@@ -318,6 +318,26 @@ describe('runExtractStage two-pass writer', () => {
     expect([result.writingRetries, result.writingRetryPassed]).toEqual([1, 1]);
   });
 
+  it('a judge error while scoring a held draft costs only its advice: the story still gets its row and is finished', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    mocks.writePost.mockResolvedValue(draft('Too short a lead.'));
+    mocks.judgeWriting.mockRejectedValue(new Error('Claude writing judge returned invalid output'));
+    const { row, result } = await run();
+    expect(mocks.writePost).toHaveBeenCalledTimes(3);
+    expect(row).toMatchObject({ redline_ok: false, quality_hold_reason: 'writing_quality:lead_length' });
+    expect(result.v2Held).toBe(1);
+    expect(mocks.storyMarks.count).toBe(1);
+  });
+
+  it('holds copy that describes our material, after every rewrite too', async () => {
+    const good = draft();
+    const named = 'Newman picked up the honor at a dinner in town, and a headline says Taylor was the one paying tribute to him.';
+    mocks.writePost.mockResolvedValue({ ...good, draft: { ...good.draft, body: `${good.draft.body} ${named}`, paragraphs: [...good.draft.paragraphs, { sentences: [{ text: named, refs: ['f1'] }] }] } });
+    const { row } = await run();
+    expect(mocks.writePost).toHaveBeenCalledTimes(3);
+    expect(row).toMatchObject({ redline_ok: false, quality_hold_reason: 'writing_quality:process_text:the material speaks' });
+  });
+
   it('never writes more than three drafts across the gate and the judge', async () => {
     mocks.writePost.mockResolvedValueOnce(draft('Too short a lead.')).mockResolvedValue(draft());
     mocks.judgeWriting.mockResolvedValue(FAIL);

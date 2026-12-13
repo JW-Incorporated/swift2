@@ -232,15 +232,20 @@ Both hits are false alarms. The second costs a whole story.
 - **Same gate, same judge, same thresholds.** If the extra draft fails, the first result stands and the story stays held.
 - **Prompt.** The lead must still not state a reported or rumor fact as settled. The prompt no longer suggests "is said to have", which the draft check rejects.
 - **Sentence splitter.** "E! News", "OK! Magazine" and "Jeopardy! Masters" are one name, not a sentence end. The fact screen's lead check uses the same splitter.
-- **Log.** `news-worker: writing_hold` gives scores, reasons and a lead excerpt. The run logs are public, so all text is withheld when the draft, a judge reason or a fact trips the redline screen.
+- **Copy that describes our material never publishes** ("a headline says", "a published report credits"): four more `process_text` patterns, which also block a rewrite.
+- **Judge prompt.** A planned event told as done is an invented event, unless a fact or context item says it happened.
+- **An error while scoring a held draft costs only the advice.** The story is still held, stored and finished.
+- **Log.** `news-worker: writing_hold` gives scores, reasons and a lead excerpt. The run logs are public, so when anything in the story trips the redline screen only rule codes and scores are printed.
 
 **Why.** From 1 to 12 December, 18 stories passed the importance gate and 13 were held for writing. In a replay, 15 of 18 runs spent their only rewrite on a mechanical check, so the writer never heard the judge.
 
-**Measured (9 held or published stories, 2 runs each, real writer and judge).** 4 of 18 passed before and 9 of 18 after. In the new run the first two drafts passed 4; the extra rewrite added 5 of 14 tried. Voice did not improve: 6 of the 13 extra drafts that reached the judge still failed it. Two runs per story is a small sample.
+**Measured (9 held or published stories, 2 runs each, real writer and judge).** 4 of 18 runs passed before, 9 of 18 in a first version and 16 of 18 in this one. Most of the last step is luck, not a better writer or a softer judge: the same 91 drafts, judged with the old and the new judge prompt, passed 35 and 37 times, and the verdict changed on 18 of them. Expect a rate between the two.
 
 **Cost.** At most 3 more Opus calls per held story (judge the second draft, write, judge), or 4 when a headline is corrected, inside the existing writer, judge and importance budgets.
 
-**Alternatives.** More tries (voice did not move with one); lower thresholds (rejected: the bar stays).
+**Known limit.** A story whose only fact is one headline can still publish when the draft does not say so (the Newman award: 2 of 4 runs). No wording check can see that.
+
+**Alternatives.** More tries (one more draw also means one more chance for a weak draft to pass); lower thresholds (rejected: the bar stays).
 
 **Reversal.** Revert the PR.
 

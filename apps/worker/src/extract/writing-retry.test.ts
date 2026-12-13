@@ -98,10 +98,20 @@ describe('retryWritingHold', () => {
   it.each([
     ['the body', { first: held('writing_quality:voice', { ...FLAT, body: 'A source says Taylor is pregnant.' }) }],
     ['the judge reason', { first: held('writing_quality:voice', { ...FLAT, judgeReasons: why({ voice: 'Says Taylor is pregnant.' }) }) }],
+    ['a tag', { item: { ...ITEM, tags: ['Taylor is pregnant'] } }],
+    ['an entity', { item: { ...ITEM, entities: ['Taylor is pregnant'] } }],
     ['a fact', { item: { ...ITEM, facts: [{ ...FACTS[0]!, claim: 'Taylor is pregnant.' }] } }],
+    ['a gate reason', { first: held('writing_quality:headline_lead_overlap', { ...FLAT, gateReasons: ['headline_lead_overlap', 'ref Taylor is pregnant is not a provided fact or context id', 'attribution_unknown_outlet: Taylor is pregnant'] }) }],
   ])('withholds all text when %s trips the redline screen', async (_name, over) => {
     await retryWritingHold(args(over));
     expect(lines()[0]).toContain('text=withheld');
     expect(lines().join('\n')).not.toMatch(/pregnant|wire report/);
+  });
+
+  it('prints only rule codes when text is withheld, and never an error message', async () => {
+    const trace = { ...FLAT, gateReasons: ['headline_lead_overlap', 'ref Taylor is pregnant is not a provided id', 'process_text:the material speaks'] };
+    await retryWritingHold(args({ first: held('writing_quality:headline_lead_overlap', trace), compose: vi.fn(async () => { throw new Error('quoted: Taylor is pregnant'); }) }));
+    expect(lines()[0]).toContain('gate=headline_lead_overlap,invalid_draft,process_text text=withheld');
+    expect(lines()[1]).toBe('news-worker: writing_retry story=s1 from=writing_quality:headline_lead_overlap outcome=error:Error');
   });
 });
