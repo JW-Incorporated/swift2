@@ -1,36 +1,41 @@
 // One shape for the two kinds of story the link engine reads, live items and vault stories, and
 // the reasons a story may not be used. A held story still counts when the engine says "the
 // first one in our archive": a reader can see it on the site.
-import { isRefusedCreditLine, isRefusedImageUrl, isRefusedSource } from '../../../packages/shared/src/refused-outlets.ts';
+import { creditsRefusedOutlet, isRefusedSource, withoutRefusedFacts } from '../../../packages/shared/src/refused-outlets.ts';
 import { loadTree } from '../../lib/seed-moments.mjs';
-import { blockedTopic } from './topics.mjs';
+import { choosePhoto } from './photos.mjs';
+import { blockedTopic, looksAhead } from './topics.mjs';
 import { plain } from './text.mjs';
 
-const UNCONFIRMED = new Set(['plausible', 'speculative', 'unconfirmed', 'rumor', 'debunked', 'disputed', 'fan_theory']);
-const isHttps = (url) => typeof url === 'string' && url.startsWith('https://');
+/**
+ * What may be told as fact. A vault row leaves `confidence` out when the story is a confirmed fact
+ * (scripts/sync-longlive-content.mjs `confidenceFrom`); any other word there must be on this list.
+ */
+const VAULT_CONFIRMED = new Set(['official', 'confirmed_interview']);
+const LIVE_CLASSES = { confirmed: new Set(['official', 'confirmed_interview', 'reputable_reporting']), reported: new Set(['reputable_reporting']) };
 
-/** Our own credits say when a picture is of another night: "archival, era context; not the Paisley tour". */
-const STAND_IN = /\b(?:era context|archival|file photo|representative|stand-?in|not (?:the|from|at)\b)/i;
+const vaultDoubt = (confidence) => (confidence == null || VAULT_CONFIRMED.has(confidence) ? null : `unconfirmed (${confidence})`);
 
-/** The first photo a post could use: ours to show, not supplied by or credited to a refused outlet. */
-function usablePhoto(candidates) {
-  const photo = candidates.find(({ url, credit }) => isHttps(url) && !isRefusedImageUrl(url) && !isRefusedCreditLine(credit));
-  if (!photo) return null;
-  const { url, credit = null, caption = null } = photo;
-  return { url, credit, caption, standIn: STAND_IN.test(`${credit} ${caption}`) };
+function liveDoubt({ status, confidence }, outlet) {
+  if (!Object.hasOwn(LIVE_CLASSES, status ?? '')) return `unconfirmed (status ${status ?? 'missing'})`;
+  if (!LIVE_CLASSES[status].has(confidence)) return `unconfirmed (confidence ${confidence ?? 'missing'})`;
+  return status === 'reported' && !outlet ? 'reported by no established outlet we can name' : null;
 }
 
-function holdReason(story, { confidence, sources, coveredBy }) {
+function holdReason(story, { doubt, sources, coveredBy, photoText }) {
   if (!story.date) return 'no usable date';
   if (coveredBy) return `told by another story (${coveredBy})`;
-  if (UNCONFIRMED.has(confidence)) return `unconfirmed (${confidence})`;
+  if (doubt) return doubt;
   if (sources.length === 0) return 'no source';
   if (sources.every((source) => isRefusedSource(source))) return 'only refused outlets as sources';
-  return blockedTopic(story);
+  if (creditsRefusedOutlet(story.title) || creditsRefusedOutlet(story.lead)) return 'rests on a refused outlet';
+  if (looksAhead(story.title)) return 'the headline looks ahead, so it may be out of date';
+  return blockedTopic({ ...story, photoText });
 }
 
-export function vaultStory({ id, slug, eraId, item }) {
+export function vaultStory({ id, slug, eraId, item }, looks) {
   const { moment = {} } = item;
+  const photos = moment.photos ?? [];
   const story = {
     kind: 'vault',
     id,
@@ -46,14 +51,32 @@ export function vaultStory({ id, slug, eraId, item }) {
     names: [],
     relatedIds: (item.relatedIds ?? []).map((name) => String(name).replace(/^moment:/, '')),
     threadIds: item.threadIds ?? [],
-    photo: usablePhoto([...(moment.photos ?? []), { url: item.thumbnailUrl }]),
+    outlet: null,
+    ...choosePhoto([...photos, { url: item.thumbnailUrl }], slug, looks),
   };
   const sources = (moment.sources ?? []).map(({ outlet, url }) => ({ name: outlet, url }));
-  return { ...story, hold: holdReason(story, { confidence: item.confidence, sources, coveredBy: item.coveredBy }) };
+  const photoText = [story.photo?.credit, story.photo?.caption].filter(Boolean).join(' ');
+  return { ...story, hold: holdReason(story, { doubt: vaultDoubt(item.confidence ?? moment.confidence), sources, coveredBy: item.coveredBy, photoText }) };
 }
 
-export function liveStory(item) {
+const nameKey = (name) => plain(name).toLowerCase().replace(/^the /, '');
+const words = (text) => new Set(plain(text).toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []);
+
+/** The outlet to name for a reported headline: an established source, the one whose fact says most of what the headline says. */
+function outletFor({ headline, sources = [], facts = [] }) {
+  const established = sources.filter((source) => source.tier === 'established' && source.name && !isRefusedSource(source));
+  const said = words(headline);
+  const shared = ({ claim }) => [...words(claim)].filter((word) => said.has(word)).length;
+  const byFact = withoutRefusedFacts(facts)
+    .sort((a, b) => shared(b) - shared(a))
+    .map(({ attribution }) => established.find(({ name }) => nameKey(name) === nameKey(attribution)))
+    .find(Boolean);
+  return (byFact ?? established[0])?.name ?? null;
+}
+
+export function liveStory(item, looks) {
   const [year, month, day] = String(item.observedOn ?? '').split('-').map(Number);
+  const outlet = outletFor(item);
   const story = {
     kind: 'live',
     id: item.id,
@@ -69,15 +92,15 @@ export function liveStory(item) {
     names: item.entities ?? [],
     relatedIds: [],
     threadIds: [],
-    photo: usablePhoto(item.mediaKind === 'image' ? [{ url: item.imageUrl }] : []),
+    outlet: item.status === 'reported' ? outlet : null,
+    ...choosePhoto(item.mediaKind === 'image' ? [{ url: item.imageUrl }] : [], item.id, looks),
   };
-  const hold = item.redlineOk === true && !item.retractedAt && !item.mergedInto ? null : 'withdrawn or not cleared';
-  const confidence = item.status === 'rumor' || item.status === 'debunked' ? item.status : item.confidence;
-  return { ...story, hold: hold ?? holdReason(story, { confidence, sources: item.sources ?? [] }) };
+  const withdrawn = item.redlineOk === true && !item.retractedAt && !item.mergedInto ? null : 'withdrawn or not cleared';
+  return { ...story, hold: withdrawn ?? holdReason(story, { doubt: liveDoubt(item, outlet), sources: item.sources ?? [] }) };
 }
 
 /** Every vault story that is still on the site, with the names it goes by. Withdrawn ones have left the seed; the ledger check covers a row that came back by mistake. */
-export async function loadArchive(seedRoot) {
+export async function loadArchive(seedRoot, looks) {
   const { moments, ledger } = await loadTree(seedRoot);
-  return moments.filter(({ id, slug }) => !ledger.gone[slug] && !ledger.gone[id]).map(vaultStory);
+  return moments.filter(({ id, slug }) => !ledger.gone[slug] && !ledger.gone[id]).map((moment) => vaultStory(moment, looks));
 }

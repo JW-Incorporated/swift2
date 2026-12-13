@@ -1,16 +1,20 @@
 // Finds which known names a story carries, and where: in its headline, its summary or its body.
-// Songs come from the track guide, so a new album brings its own names. A short song title is
-// an ordinary phrase ("Our Song", "Clean"), so it counts only in quotes or at the head of a headline.
+// Two people can share a name, so a name counts only when the text settles whose it is:
+//   - a name that runs on into another capitalised word is somebody else ("Abigail Spencer",
+//     "Wembley Arena"), and from then on the bare short name in that story is too;
+//   - a short name needs a full one in the same story, or a telling word in its own sentence;
+//   - a short song title, or one written like ordinary words, counts only in quotes.
+// `mentions` is strict, for joining stories. `possibleMentions` is loose, for saying "the first" and
+// "the last": there a story that only may be about her friend is enough to keep us from saying it.
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { SEED_ROOT } from '../../lib/seed-moments.mjs';
-import { ENTITIES, NOT_A_LINK } from './entities.mjs';
-import { escapeRe, plain } from './text.mjs';
+import { ENTITIES, NOT_A_LINK, TOO_BIG } from './entities.mjs';
+import { escapeRe, MONTHS, plain } from './text.mjs';
 
-const ALBUMS = ['Fearless', 'Speak Now', 'Red', '1989', 'reputation', 'Lover', 'folklore', 'evermore', 'Midnights', 'The Tortured Poets Department', 'The Life of a Showgirl'];
-/** Title tracks and this site's own name. */
-const NOT_SONGS = new Set([...ALBUMS.map((name) => name.toLowerCase()), 'long live']);
+/** Title tracks, which are album names first, and this site's own name. */
+const NOT_SONGS = new Set(['fearless', 'speak now', 'red', 'reputation', 'lover', 'folklore', 'evermore', 'midnights', 'the tortured poets department', 'the life of a showgirl', 'long live']);
 
 export async function loadSongs(seedRoot = SEED_ROOT) {
   const dir = path.join(seedRoot, 'tracks');
@@ -22,65 +26,121 @@ export async function loadSongs(seedRoot = SEED_ROOT) {
   return [...names].filter((name) => name.length > 1 && !NOT_SONGS.has(name.toLowerCase()));
 }
 
-const bounded = (name) => `(?<![\\p{L}\\p{N}])${escapeRe(name)}(?![\\p{L}\\p{N}])`;
-const inQuotes = (name) => `(?<=["'])${escapeRe(name)}(?=[,.!?]?["'])`;
+const EDGE = { before: '(?<![\\p{L}\\p{N}])', after: '(?![\\p{L}\\p{N}])' };
+const bounded = (name) => new RegExp(`${EDGE.before}${escapeRe(name)}${EDGE.after}`, 'gu');
+const quoted = (name) => new RegExp(`(?<=["'])${escapeRe(name)}(?=[,.!?]?["'])`, 'gu');
 
-function songPatterns(name) {
-  const words = name.split(' ').length;
-  if (words > 2) return { anywhere: bounded(name) };
-  return { anywhere: inQuotes(name), headline: `^${escapeRe(name)}${words === 1 ? '(?=[,:])' : '(?![\\p{L}\\p{N}])'}` };
-}
+/** "All Too Well" can only be a title; "long story short" and "Our Song" are things people say. */
+const isUnmistakable = (title) => {
+  const words = title.split(' ');
+  return words.length > 2 && words.filter((word) => /^\p{Lu}/u.test(word)).length > words.length / 2;
+};
 
-/** The vocabulary as matchers, longest spelling first, so "Grammy Museum" is never read as "Grammy". */
+/** Rows to look for, longest spelling first, so "Grammy Museum" is never read as "Grammy". */
 export function buildVocabulary(songs) {
-  const rows = [
-    ...ENTITIES.flatMap(({ type, name, spellings }) => spellings.map((spelling) => ({ type, name: plain(name), length: spelling.length, anywhere: bounded(plain(spelling)) }))),
-    ...ALBUMS.filter((name) => name.length > 4).map((name) => ({ type: 'album', name, length: name.length, anywhere: bounded(name) })),
-    ...songs.map((name) => ({ type: 'song', name, length: name.length, ...songPatterns(name) })),
-  ];
-  return rows
-    .sort((a, b) => b.length - a.length)
-    .map(({ anywhere, headline, ...row }) => ({ ...row, anywhere: new RegExp(anywhere, 'gu'), headline: headline ? new RegExp(headline, 'u') : null }));
+  const entityNames = new Set(ENTITIES.map(({ name }) => plain(name)));
+  const rows = ENTITIES.flatMap(({ type, name, when, full, short }) => [
+    ...full.map((spelling) => ({ type, name: plain(name), spelling: plain(spelling), short: false })),
+    ...short.map((spelling) => ({ type, name: plain(name), spelling: plain(spelling), short: true, when })),
+  ]).map((row) => ({ ...row, pattern: bounded(row.spelling) }));
+  // "Tim McGraw" is a song and a singer: the song has a key of its own, and quotes tell them apart.
+  const titles = songs.map((title) => ({
+    type: 'song', name: entityNames.has(title) ? `${title} (the song)` : title, spelling: title, short: false,
+    pattern: isUnmistakable(title) && !entityNames.has(title) ? bounded(title) : quoted(title),
+  }));
+  const loose = [
+    ...ENTITIES.map(({ type, name, full, short, loose: vague }) => {
+      const surname = ['person', 'collaborator'].includes(type) && name.includes(' ') ? [plain(name).split(' ').at(-1)] : [];
+      return [plain(name), [name, ...full, ...short, ...vague, ...surname]];
+    }),
+    ...titles.map(({ name, spelling }) => [name, [spelling]]),
+  ].map(([name, spellings]) => ({ name, pattern: new RegExp(`${EDGE.before}(?:${spellings.map(plain).map(escapeRe).join('|')})${EDGE.after}`, 'u') }));
+  return { strict: [...titles, ...rows].sort((a, b) => b.spelling.length - a.spelling.length), loose };
 }
 
-function readField(text, vocabulary, isHeadline) {
-  let rest = text;
-  const found = new Map();
-  for (const { type, name, anywhere, headline } of vocabulary) {
-    const blank = (match) => {
-      if (!found.has(name)) found.set(name, { type, name, spelling: match });
-      return '_'.repeat(match.length);
-    };
-    rest = rest.replace(anywhere, blank);
-    if (isHeadline && headline) rest = rest.replace(headline, blank);
-  }
-  return found;
+/** Capitalised words that may stand right after a name without being part of it. */
+const NOT_A_NAME = new Set(['I', ...MONTHS, 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
+/** What an award's name runs on into: its own categories. */
+const CATEGORIES = new Set(['Award', 'Awards', 'Entertainer', 'Album', 'Song', 'Single', 'Record', 'Pinnacle', 'Horizon', 'Female', 'Best', 'Video']);
+const runsOn = (text, end, type) => {
+  const next = (type === 'brand' ? /^(?:[ -]|: )(\p{Lu}\p{L}*)/u : /^[ -](?:(?:de|la|van|von|del|bin|al|of the) )?(\p{Lu}\p{L}*)/u).exec(text.slice(end))?.[1];
+  return Boolean(next) && !NOT_A_NAME.has(next) && !(type === 'award' && CATEGORIES.has(next));
+};
+/** "Victoria's Secret Fashion Show" is still Victoria's Secret; "Paul Simon Cowell" is not Paul Simon. */
+const PEOPLE = new Set(['person', 'collaborator', 'name']);
+
+function belongsToAnother(row, text, start, end) {
+  if (row.type === 'song') return someoneElses(text, start, end);
+  const brief = row.short || !row.spelling.includes(' ');
+  return ((brief || PEOPLE.has(row.type)) && runsOn(text, end, row.type)) || (brief && startsLate(text, start));
 }
+
+/** Capitalised words that may stand right before a one-word name inside a sentence. */
+const INTRODUCES = new Set(['The', 'In', 'At', 'With', 'On', 'From', 'A', 'An', 'And', 'For', 'MTV', 'ABC', 'CBS', 'NBC', 'Taylor', 'Swift']);
+const startsLate = (text, start) => {
+  const [, opening, before] = /(^|[.!?:;"(]\s*|\s)(\p{Lu}[\p{L}.]*)[ -]$/u.exec(text.slice(0, start)) ?? [];
+  // A headline's own first word is a verb as often as a name: "Wears Gucci".
+  return Boolean(before) && opening === ' ' && !INTRODUCES.has(before);
+};
+
+/** The song of another artist: `Chris Stapleton's hit "White Horse"`, `"White Horse" by Chris Stapleton`. */
+const someoneElses = (text, start, end) => {
+  const owner = /(\p{Lu}[\p{L}.]*)'s? (?:[\p{Ll}\d-]+ ){0,3}["']$/u.exec(text.slice(0, start))?.[1] ?? /^[,.!?]?["'],? (?:\p{Ll}+ )?by (?:the )?(\p{Lu}[\p{L}]*)/u.exec(text.slice(end))?.[1];
+  return Boolean(owner) && !['Taylor', 'Swift', 'She', 'It', 'That', 'Here', 'There'].includes(owner);
+};
+
+const sentenceAround = (text, start, end) => {
+  const from = Math.max(...['. ', '! ', '? '].map((stop) => text.lastIndexOf(stop, start)));
+  const ends = ['. ', '! ', '? '].map((stop) => text.indexOf(stop, end)).filter((at) => at >= 0);
+  return text.slice(from + 1, ends.length ? Math.min(...ends) : undefined);
+};
 
 const FIELDS = ['title', 'lead', 'body'];
-const COMMON = /^(?:Taylor|Taylor Swift|Travis Kelce|The Eras Tour|Eras Tour|Billboard.*|Hot 100|Spotify|People\.com|Variety|Deadline|Vogue|ELLE|Elle|Reuters|USA Today|Today|NBC.*|ABC|CBS|Disney.*|Hulu|The Guardian|Getty Images|InStyle|Page Six|New York.*|The Hollywood Reporter|Rolling Stone|Kansas City.*)$/;
 
-/**
- * `story` -> Map of name -> { type, name, spelling, field }, the strongest field winning.
- * `extra` are names from live items that the vocabulary does not know; they are typed `name`
- * and matched as written.
- */
-export function mentions(story, vocabulary, extra = []) {
-  const found = new Map();
-  const skip = new Set(NOT_A_LINK);
+function occurrences(story, rows) {
+  const hits = [];
   for (const field of FIELDS) {
-    for (const [name, hit] of readField(story[field], vocabulary, field === 'title')) if (!found.has(name)) found.set(name, { ...hit, field });
-    for (const { name, pattern } of extra)
-      if (!found.has(name) && !skip.has(name) && pattern.test(story[field])) found.set(name, { type: 'name', name, spelling: name, field });
+    const text = story[field];
+    let rest = text;
+    for (const row of rows)
+      rest = rest.replace(row.pattern, (match, start) => {
+        const end = start + match.length;
+        hits.push({ row, field, spelling: match, other: belongsToAnother(row, text, start, end), told: Boolean(row.when?.test(sentenceAround(text, start, end))) });
+        return '_'.repeat(match.length);
+      });
+  }
+  return hits;
+}
+
+/** `story` -> Map of name -> { type, name, spelling, field }, the strongest field winning. `extra` are further rows, from `unknownNames`. */
+export function mentions(story, vocabulary, extra = []) {
+  const hits = occurrences(story, [...vocabulary.strict, ...extra]);
+  const someoneElse = new Set(hits.filter(({ other }) => other).map(({ row }) => row.name));
+  const inFull = new Set(hits.filter(({ row, other }) => !row.short && !other).map(({ row }) => row.name));
+  const found = new Map();
+  for (const { row, field, spelling, other, told } of hits) {
+    if (other || found.has(row.name)) continue;
+    const asSong = inFull.has(`${row.name} (the song)`);
+    if (row.short && (someoneElse.has(row.name) || asSong || !(inFull.has(row.name) || told))) continue;
+    found.set(row.name, { type: row.type, name: row.name, spelling, field });
   }
   return found;
 }
 
-/** Names a live item lists that the vocabulary lacks: two words or more, and not an outlet or a name every story has. */
+/** Every name the story may be about, by any spelling. */
+export function possibleMentions(story, vocabulary, extra = []) {
+  const text = FIELDS.map((field) => story[field]).join(' \n ');
+  return new Set([...vocabulary.loose, ...extra].filter(({ pattern }) => text.search(pattern) >= 0).map(({ name }) => name));
+}
+
+const COMMON = /^(?:Taylor|Taylor Swift|Travis Kelce|The Eras Tour|Eras Tour|Billboard.*|Hot 100|Spotify|People\.com|Variety|Deadline|Vogue|ELLE|Elle|Reuters|USA Today|Today|NBC.*|ABC|CBS|Disney.*|Hulu|The Guardian|Getty Images|InStyle|Page Six|New York.*|The Hollywood Reporter|Rolling Stone|Kansas City.*)$/;
+
+/** Names a live item lists that the vocabulary lacks: two words or more, and not an outlet, a city, or a name every story has. */
 export function unknownNames(stories, vocabulary) {
-  const known = new Set(vocabulary.map(({ name }) => name));
+  const skip = new Set([...NOT_A_LINK, ...TOO_BIG].map(plain));
   const names = new Set(stories.flatMap((story) => story.names.map(plain)));
+  const known = (name) => vocabulary.strict.some(({ spelling }) => name.search(bounded(spelling)) >= 0);
   return [...names]
-    .filter((name) => name.includes(' ') && !COMMON.test(name) && readField(name, vocabulary, true).size === 0 && !known.has(name))
-    .map((name) => ({ name, pattern: new RegExp(bounded(name), 'u') }));
+    .filter((name) => name.includes(' ') && !COMMON.test(name) && !skip.has(name) && !known(name))
+    .map((name) => ({ type: 'name', name, spelling: name, short: false, pattern: bounded(name) }));
 }
