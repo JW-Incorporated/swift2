@@ -106,7 +106,7 @@ function holder(issue, prs) {
 
 function nextStep(issue, prs) {
   if (prs.length) return `merge/review #${prs[0].number}`;
-  if (!commentsOf(issue).some((comment) => /\bPlan approved\b/i.test(String(comment.body || ''))))
+  if (!commentsOf(issue).some((comment) => /\bPlan approved\b|<!-- marjorie-approved: run=/i.test(String(comment.body || ''))))
     return 'a founder comment "Plan approved"';
   return 'pick up or close';
 }

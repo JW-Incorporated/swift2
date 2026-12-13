@@ -23,6 +23,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — Marjorie may greenlight her own small build tickets (#7505)
+
+**Decision (owner, option A).** A ticket filed by her weekly review or daily brief, sized small or medium, inside the build desk's bounds, with no spending, new account or data deletion, and undone by a `git revert`, needs no owner `Plan approved`. Any owner comment on it stops it.
+
+**Mechanism (Claude, reversible).** A plain job in those two workflows posts `marjorie-approved`. Kevin and Austin run `greenlight.mjs verify`, which accepts the comment only if it was posted while that job was running and re-checks the ticket, its text and the owner's comments. After an Austin run, `greenlight-check` looks at open PRs for greenlit tickets and holds one that broke the desk's bounds, that the owner objected to, or that it could not check. It has no right to merge. If GitHub refuses to let it turn auto-merge off, it closes the PR instead. The three merge sweeps now name the `hold` label as a stop.
+
+**Bounds.** `docs/agents/austin.md` Scope items 4 and 5, through the existing `isAustinAllowedPath`, narrowed to `apps/web` and `packages` as approved (no docs). Tickets from site submissions do not qualify. New pages pass, API routes do not. A ticket that already names over 5 files or 150 lines is not greenlit, because the desk may not build it.
+
+**Not covered.** Any agent with a merge token can already merge. An agent on the owner's account looks like the owner. The Discord approval relay can be forged. A PR that merges before the check runs is not caught, and an objection made after the check waits for the next Austin run. None of this changes how other PRs merge.
+
+**Alternatives.** One job that decides every build-desk merge was built and rejected in review: it refused every real Austin PR and merged other tickets' PRs unchecked.
+
+**Reversal.** Revert the PR; tickets wait for the owner again.
+
+---
+
 ## 2026-12-12 — One failing source never fails a news cycle (replaces the 2026-11-10 and 2026-12-02 escalation rules)
 
 **Decision (owner asked for it, reversible).** In `ingest-stage.ts` a single source that fails is a warning, whatever the failure (404, 403, 429, 5xx, timeout, reset, unreadable body) and however long it lasts. A cycle goes red for: more than half of the sources failing in that run (unchanged), a `SourceSetupError` (a source row with no URL or query, a source type with no adapter, our own database), or a fault in a later stage.
