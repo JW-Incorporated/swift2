@@ -65,16 +65,18 @@ export async function openReelLedger({ root, now, required, owns = isReelItem, i
     stateOf: (item, platform) => open.get(nameOf(item, platform)),
     isDone: (item, platform) => posted.has(nameOf(item, platform)) || failed.has(nameOf(item, platform)),
     /** `sources` stays in the record: a withdrawn story must lead to its posts. */
-    async recordPosted(item, platform, { id = null, url = null }) {
-      const record = { ...without(item, ['targets']), platform, postedAt: now.toISOString(), platformPostId: id, url };
+    async recordPosted(item, platform, { id = null, url = null, note }) {
+      const record = { ...without(item, ['targets']), platform, postedAt: now.toISOString(), platformPostId: id, url, ...(note ? { note } : {}) };
       await finish('posted', posted, nameOf(item, platform), record);
       return record;
     },
-    recordFailed: (item, platform, attempts, reason) =>
+    /** `unconfirmed`: nobody could find out whether it is live. */
+    recordFailed: (item, platform, attempts, reason, unconfirmed = false) =>
       finish('failed', failed, nameOf(item, platform), {
         ...withFailureMetadata({ ...without(item, ['targets']), attempts, failureReason: reason }, { now, error: reason }),
         platform,
         lastAttemptAt: now.toISOString(),
+        ...(unconfirmed ? { unconfirmed } : {}),
       }),
     /** `state` is retrying or unclear. `handle` is what the outlet needs to find its own upload again. */
     async recordOpen(item, platform, state, { attempts, reason, handle }) {

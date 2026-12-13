@@ -60,6 +60,7 @@ import { siteItemTextForBody } from './lib/site-item-reference.mjs';
 import { isReelItem, judgedContent } from './lib/reel-item.mjs';
 import { judgeReel } from './lib/reel-judge.mjs';
 import { isCarouselItem } from './lib/carousel-item.mjs';
+import { isStoryItem } from './lib/story-item.mjs';
 
 const MODEL_PATTERN = /^[a-z0-9.-]+$/;
 
@@ -116,7 +117,7 @@ export function signItem(item, file, key) {
 }
 
 /** Judges one parsed draft; returns `{ item, outcome }` where item has `critique.judge` set on success. */
-export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () => new Date(), key = '', file = '', siteItemLookup, reelJudge = judgeReel, carouselJudge, root } = {}) {
+export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () => new Date(), key = '', file = '', siteItemLookup, reelJudge = judgeReel, carouselJudge, storyJudge, root } = {}) {
   if (item?.critique === null || typeof item?.critique !== 'object' || typeof item.body !== 'string') {
     return { item, outcome: { status: 'invalid', reason: 'draft has no critique object or body' } };
   }
@@ -124,6 +125,7 @@ export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () =>
   let result;
   if (isReelItem(item)) result = await reelJudge(item, { claude, model, now });
   else if (isCarouselItem(item)) result = await (carouselJudge ?? (await import('./lib/carousel-judge.mjs')).judgeCarousel)(item, { claude, model, now, root });
+  else if (isStoryItem(item)) result = await (storyJudge ?? (await import('./lib/story-judge.mjs')).judgeStory)(item, { claude, model, now, root });
   else result = await judgeCaption(item, { claude, model, now, siteItemLookup });
   if (result.status !== 'ok') return { item, outcome: result };
   const judge = buildJudgeRecord({ model, scores: result.scores, body: judgedContent(item), at: now().toISOString() });

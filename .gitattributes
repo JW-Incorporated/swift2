@@ -31,3 +31,4 @@ apps/web/public/social/library/video/** filter=lfs diff=lfs merge=lfs -text
 apps/web/public/social/library/reels/** filter=lfs diff=lfs merge=lfs -text
 # Slides of carousels, same store (docs/social/carousels.md)
 apps/web/public/social/library/carousels/** filter=lfs diff=lfs merge=lfs -text
+apps/web/public/social/library/stories/** filter=lfs diff=lfs merge=lfs -text

@@ -110,6 +110,7 @@ import { checkPhotoReuse } from './lib/photo-reuse.mjs';
 import { checkVoiceStyle } from './lib/voice-gates.mjs';
 import { hasOwnLane, isReelItem, sameCaption, validateReelItem } from './lib/reel-item.mjs';
 import { isCarouselItem, validateCarouselItem } from './lib/carousel-item.mjs';
+import { isStoryItem, validateStoryItem } from './lib/story-item.mjs';
 import { mediaReader } from './lib/media-file.mjs';
 import { checkJudge, judgeEnforcement } from './lib/judge-rubric.mjs';
 import { checkImageReuse } from './lib/image-reuse.mjs';
@@ -1109,6 +1110,32 @@ async function checkPieceWords({ file, data }, { allPosted, openerContext, activ
   ];
 }
 
+/** The committed pictures (or their LFS pointers) of a carousel or a story are the ones the item names. */
+function checkDrawnPictures(data, root) {
+  const read = mediaReader(root);
+  return data.media.flatMap((media, i) => {
+    const found = read(media);
+    const hash = found && (found.sha256 ?? parseLfsPointer(found)?.oid ?? createHash('sha256').update(found).digest('hex'));
+    return hash === data.slides[i].sha256 ? [] : [`${data.mediaKind}: ${media} ${found ? 'is not the picture the item names' : 'is not in this checkout'}.`];
+  });
+}
+
+/** The gates of a daily story. Its words are copied or fixed and it has no caption, so no caption rule applies; the judge still scores it. */
+export async function checkStoryDraft({ file, data }, { allQueue, allPosted = [], allFailed, activeLessonIds = [], params = PARAMS, requireJudge = false, judgeKey = '', root = ROOT, archive }) {
+  const name = path.basename(file);
+  const findings = validateStoryItem(data, { file: name }).map((f) => `story: ${f}`);
+  if (findings.length) return findings;
+  if (!params.media.allowedKinds.includes('story')) findings.push('story: stories are not allowed yet; `story` is missing from media.allowedKinds in social/strategy-params.json.');
+  const others = [...allPosted, ...(allFailed ?? (await readJsonDir(FAILED_DIR))), ...allQueue.filter((q) => path.basename(q.file) !== name)].filter((p) => isStoryItem(p.data));
+  const twin = others.find((p) => p.data.pieceId === data.pieceId);
+  if (twin) findings.push(`story: the day already has ${twin.file}; a day has one story.`);
+  const echo = others.find((p) => p.data.body === data.body && Math.abs(Date.parse(p.data.scheduledAt) - Date.parse(data.scheduledAt)) < 60 * 86_400_000);
+  if (echo) findings.push(`story: the same words are in ${echo.file}, less than 60 days apart.`);
+  const [{ storyIssues }, { loadArchive }] = await Promise.all([import('./lib/story-facts.mjs'), import('./links/stories.mjs')]);
+  findings.push(...storyIssues(data, { archive: archive ?? (await loadArchive(path.join(ROOT, 'supabase', 'seed'))) }).map((f) => `story: ${f}.`));
+  return [...findings, ...checkDrawnPictures(data, root), ...checkCritique(data, { activeLessonIds }), ...checkJudge(data, { required: requireJudge, key: judgeKey, file: name })];
+}
+
 /** The gates of a carousel: its shape, its slides as committed, every word against its stories, and no second copy. */
 export async function checkCarouselDraft(target, { allQueue, allPosted = [], allFailed, openerContext = [], activeLessonIds = [], params = PARAMS, requireJudge = false, judgeKey = '', now = Date.now(), root = ROOT, archive }) {
   const { file, data } = target;
@@ -1116,12 +1143,7 @@ export async function checkCarouselDraft(target, { allQueue, allPosted = [], all
   const findings = validateCarouselItem(data, { file: name }).map((f) => `carousel: ${f}`);
   if (findings.length) return findings;
   if (!params.media.allowedKinds.includes('carousel')) findings.push('carousel: carousels are not allowed yet; `carousel` is missing from media.allowedKinds in social/strategy-params.json.');
-  const read = mediaReader(root);
-  for (const [i, media] of data.media.entries()) {
-    const found = read(media);
-    const hash = found && (found.sha256 ?? parseLfsPointer(found)?.oid ?? createHash('sha256').update(found).digest('hex'));
-    if (hash !== data.slides[i].sha256) findings.push(`carousel: ${media} ${found ? 'is not the picture the item names' : 'is not in this checkout'}.`);
-  }
+  findings.push(...checkDrawnPictures(data, root));
   // A carousel that was given up may still be live, so failed/ counts as well. Photos count
   // for the caption: the poster recognises a carousel on an outlet by its caption.
   const others = [...allPosted, ...(allFailed ?? (await readJsonDir(FAILED_DIR))), ...allQueue.filter((q) => path.basename(q.file) !== name)];
@@ -1138,7 +1160,8 @@ export async function checkCarouselDraft(target, { allQueue, allPosted = [], all
 export async function checkDraft(target, { allQueue, allPosted = [], openerContext, recentIg, activeLessonIds = [], params = PARAMS, imageContext = null, requireJudge = false, judgeKey = '', now = Date.now(), videoLibrary = VIDEO_LIBRARY }) {
   if (isReelItem(target.data)) return checkReelDraft(target, { allQueue, allPosted, openerContext, activeLessonIds, params, requireJudge, judgeKey, now });
   if (isCarouselItem(target.data)) return checkCarouselDraft(target, { allQueue, allPosted, openerContext, activeLessonIds, params, requireJudge, judgeKey, now });
-  // A reel or a carousel can neither complete a photo pair nor break one.
+  if (isStoryItem(target.data)) return checkStoryDraft(target, { allQueue, allPosted, activeLessonIds, params, requireJudge, judgeKey });
+  // A reel, a carousel or a story can neither complete a photo pair nor break one.
   allQueue = allQueue.filter((q) => !hasOwnLane(q.data));
   allPosted = allPosted.filter((p) => !hasOwnLane(p.data));
   const schemaFindings = checkSchema(target.data);

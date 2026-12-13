@@ -7,6 +7,7 @@ import { createClaudeCaller } from '../lib/claude-call.mjs';
 import { routedPost } from '../lib/discord-route.mjs';
 import { createClaudeUsageLogger } from '../lib/llm-usage.mjs';
 import { serviceClient } from '../lib/supabase.mjs';
+import { isStoryItem } from '../social/lib/story-item.mjs';
 import { scoreItems } from './critic.mjs';
 import { DIMENSIONS } from './critic-prompts.mjs';
 
@@ -24,8 +25,9 @@ const round = (n) => (n === null ? null : Math.round(n * 100) / 100);
 export function loadShipped(dir = POSTED_DIR) {
   return readdirSync(dir).filter((f) => f.endsWith('.json')).sort().flatMap((f) => {
     try {
-      const body = JSON.parse(readFileSync(`${dir}${f}`, 'utf8')).body;
-      return typeof body === 'string' && body.trim() ? [{ id: f.replace(/\.json$/, ''), text: body.trim() }] : [];
+      const record = JSON.parse(readFileSync(`${dir}${f}`, 'utf8'));
+      const { body } = record;
+      return typeof body === 'string' && body.trim() && !isStoryItem(record) ? [{ id: f.replace(/\.json$/, ''), text: body.trim() }] : [];
     } catch {
       return [];
     }

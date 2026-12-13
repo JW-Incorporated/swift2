@@ -8,6 +8,8 @@
 // Deterministic and deliberately cheap — Tree's own run still decides draft vs.
 // decline against the rubric and the #36 blocklist; this only bounds WHICH
 // events get a run, and how many per day.
+import { isStoryItem } from './story-item.mjs';
+
 /** Dedupe marker, put on the intake issue BEFORE dispatching (never re-dispatched). */
 export const DISPATCH_LABEL = 'tree-event-dispatched';
 // 48h, matching docs/marketing/social-strategy.md §1(e2)'s own same-day floor
@@ -142,7 +144,7 @@ export function coveredBy(issue, socialItems, { nowMs, windowHours = COVERED_WIN
   const floor = nowMs - windowHours * 3_600_000;
   const mention = Number.isFinite(Number(issue?.number)) ? new RegExp(`(^|[^\\w/])#${Number(issue.number)}(?!\\d)`) : null;
   for (const item of socialItems ?? []) {
-    if (!item?.data) continue;
+    if (!item?.data || isStoryItem(item.data)) continue; // a story tells an old day, never the news
     const at = itemTimeMs(item.data);
     if (at !== null && at < floor) continue;
     const text = itemText(item.data);

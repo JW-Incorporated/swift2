@@ -62,12 +62,12 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
 
   const succeed = async (item, platform, result) => {
     const record = await ledger.recordPosted(item, platform, result);
-    report(OUTCOME.POSTED, item, platform, { url: record.url ?? '(no address returned)' });
+    report(OUTCOME.POSTED, item, platform, { url: record.url ?? '(no address returned)', ...(record.note ? { note: record.note } : {}) });
     log(`social-poster: ${noun} ${reelRecordName(idOf(item), platform)} is live -> ${record.url}`);
   };
-  const fail = async (item, platform, attempts, reason) => {
-    await ledger.recordFailed(item, platform, attempts, reason);
-    report(OUTCOME.FAILED, item, platform, { attempts, error: reason });
+  const fail = async (item, platform, attempts, reason, unconfirmed) => {
+    await ledger.recordFailed(item, platform, attempts, reason, unconfirmed);
+    report(OUTCOME.FAILED, item, platform, { attempts, error: reason, ...(unconfirmed ? { unconfirmed } : {}) });
   };
 
   const settleOne = async (record) => {
@@ -79,11 +79,16 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     const missing = await adapters[platform].missing(env);
     const look = missing.length ? { state: 'unknown', reason: `missing ${missing.join(', ')}` } : await adapters[platform].settle({ item, env, sleep, log }, handle);
     if (look.state === 'live') await succeed(item, platform, look);
-    else if (look.state === 'absent' && stillQueued && attempts < REEL_MAX_ATTEMPTS) {
+    else if (look.state === 'absent' && format.lookAgainMinutes && !(now.getTime() - Date.parse(handle.absentAt) >= format.lookAgainMinutes * 60_000)) {
+      // The list may lag. Only a second look, in a later run, makes it a no.
+      if (!handle.absentAt) await ledger.recordOpen(item, platform, 'unclear', { attempts, reason: record.lastError, handle: { ...handle, absentAt: now.toISOString() } });
+      report(OUTCOME.SKIPPED, item, platform, { error: `held: ${platform} does not list it. It is looked up again after ${format.lookAgainMinutes} minutes, and not sent before that`, overdueHours: age });
+    } else if (look.state === 'absent' && stillQueued && attempts < REEL_MAX_ATTEMPTS) {
       // One more try, and that one is the last.
-      await ledger.recordOpen(item, platform, 'retrying', { attempts: REEL_MAX_ATTEMPTS - 1, reason: 'an unclear try turned out not to be live' });
+      await ledger.recordOpen(item, platform, 'retrying', { attempts: REEL_MAX_ATTEMPTS - 1, reason: 'an unclear try turned out not to be live', handle: handle?.absentAt ? handle : undefined });
       log(`social-poster: ${noun} ${idOf(item)} is not live on ${platform}; it gets one more try.`);
     } else if (look.state === 'absent') await fail(item, platform, attempts, 'the last try turned out not to be live, and no try is left');
+    else if (format.oneDay && now.getTime() >= reelDeadline(item)) await fail(item, platform, attempts, `could not be confirmed: its day is over, and ${platform} did not say whether it went out (${clean(look.reason)}). It is not sent again; look at the account by hand`, true);
     else if (age >= GIVE_UP_SETTLING_HOURS) await fail(item, platform, attempts, `it could not be found out in ${GIVE_UP_SETTLING_HOURS} h whether this is live (${clean(look.reason)}). It will not be sent again; check the account by hand`);
     else report(OUTCOME.SKIPPED, item, platform, { error: `held: it may be live on ${platform} and that could not be settled (${clean(look.reason)}). It is not sent again`, overdueHours: age });
   };
@@ -98,8 +103,8 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
   const today = utcDateOnly(now);
   const [cap, weekCap] = [format.perDay(params), format.perWeek(params)];
   const used = (platform, id, within) => {
-    const days = [...[...ledger.posted.values()].map((r) => [r, r.postedAt]), ...[...ledger.open.values()].filter((r) => r.state === 'unclear').map((r) => [r, r.lastAttemptAt])];
-    return days.filter(([r, at]) => r.platform === platform && idOf(r) !== id && within(at)).length;
+    const days = [...[...ledger.posted.values()].map((r) => [r, r.postedAt]), ...[...ledger.open.values()].filter((r) => r.state === 'unclear').map((r) => [r, r.lastAttemptAt]), ...[...ledger.failed.values()].filter((r) => r.unconfirmed).map((r) => [r, r.lastAttemptAt])];
+    return days.filter(([r, at]) => r.platform === platform && idOf(r) !== id && within(format.oneDay ? r.scheduledAt : at)).length;
   };
   let sent = false;
 
@@ -175,6 +180,11 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
         try {
           // A lost run leaves no record at all, so the outlet itself is asked first.
           const already = await adapter.find(ctx);
+          if (already.note && before && !before.handle?.absentAt) {
+            // Our own try was refused, so this may well be somebody else's: do not hide that behind it.
+            await fail(item, platform, before.attempts, `could not be confirmed: our own try failed (${before.lastError}), and ${platform} shows one that may be ours or made by hand. Nothing more is sent; look at the account`, true);
+            continue;
+          }
           if (already.state === 'live') {
             log(`social-poster: ${noun} ${idOf(item)} is already on ${platform}; recording it instead of posting.`);
             await succeed(item, platform, already);

@@ -29,7 +29,7 @@ export const ERA_NAMES = new Map(eras.map((era) => [eraIdOf(era.slug), era.album
 
 /** What a screen reader says for a slide: nothing but the slide itself. */
 export const altOf = (slide) =>
-  [`Slide in the colors of the ${ERA_NAMES.get(slide.eraId)} era.`, 'It reads:', [slide.kicker, slide.title, slide.note].filter(Boolean).join('. ')].join(' ');
+  [`Slide in the colors of the ${ERA_NAMES.get(slide.eraId)} era.`.replace('the The ', 'The '), 'It reads:', [slide.kicker, slide.title, slide.note].filter(Boolean).join('. ')].join(' ');
 
 const toldBy = (story) => `${story.title} ${story.lead} ${dateLabel(story)}`;
 /**
@@ -50,6 +50,19 @@ function claimIssues(item, cover, stories) {
     for (const claim of claimsIn(text)) if (!bound.has(claim) && !(says.length && backed(claim))) issues.push(`${where}: the claim "${claim}" is not in ${where === 'the cover' ? 'every one' : 'any'} of the stories; say it otherwise or bind it in \`claims\``);
   }
   return issues;
+}
+
+/** Is one still what its archive story says? Also used by the daily stories (lib/story-facts.mjs). */
+export function factSlideIssues(slide, story) {
+  if (!story.date) return [`the story ${slide.story} may not be used: ${story.hold}`];
+  return [
+    story.hold && `the story ${slide.story} may not be used: ${story.hold}`,
+    slide.eraId !== story.eraId && `the story belongs to the era ${story.eraId}`,
+    slide.kicker !== dateLabel(story) && `the date must read "${dateLabel(story)}"`,
+    slide.title !== story.title && !isWholeSentences(slide.title, story.lead) && "the headline is not the story's own headline or whole sentences of its summary",
+    slide.note !== undefined && (slide.note === slide.title || !isWholeSentences(slide.note, story.lead)) && "the note is not whole sentences of the story's summary",
+    slide.big !== undefined && !(/\d/.test(slide.big) && ` ${slide.title} `.includes(` ${slide.big} `)) && `"${slide.big}" is not a number in the headline`,
+  ].filter(Boolean);
 }
 
 /** A number beside a name or another number must share one story with it: "17 songs in Tokyo" mixes two. `n` = the number of stories. */
@@ -78,14 +91,9 @@ export function carouselFactIssues(item, archive) {
       issues.push(`${at}: the story ${slide.story} is not in the archive (withdrawn, or a wrong id)`);
       continue;
     }
-    if (story.hold) issues.push(`${at}: the story ${slide.story} may not be used: ${story.hold}`);
+    issues.push(...factSlideIssues(slide, story).map((issue) => `${at}: ${issue}`));
     if (!story.date) continue;
     stories.push(story);
-    if (slide.eraId !== story.eraId) issues.push(`${at}: the story belongs to the era ${story.eraId}`);
-    if (slide.kicker !== dateLabel(story)) issues.push(`${at}: the date must read "${dateLabel(story)}"`);
-    if (slide.title !== story.title && !isWholeSentences(slide.title, story.lead)) issues.push(`${at}: the headline is not the story's own headline or whole sentences of its summary`);
-    if (slide.note !== undefined && (slide.note === slide.title || !isWholeSentences(slide.note, story.lead))) issues.push(`${at}: the note is not whole sentences of the story's summary`);
-    if (slide.big !== undefined && !(/\d/.test(slide.big) && ` ${slide.title} `.includes(` ${slide.big} `))) issues.push(`${at}: "${slide.big}" is not a number in the headline`);
     const when = [story.date.year, story.date.month, story.date.day ?? 0].map((n) => String(n).padStart(4, '0')).join('-');
     if (when < last) issues.push(`${at}: the slides must run from the oldest to the newest`);
     last = when;
