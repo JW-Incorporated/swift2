@@ -15,7 +15,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const SEED = 'supabase/seed';
 const PATHS = [`${SEED}/content`, `${SEED}/videos`, `${SEED}/${LEDGER_FILE}`];
 
-const git = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+const git = (args) =>
+  execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
 
 /**
  * The commit this branch left main at. A branch is compared with that, not

@@ -98,7 +98,8 @@ export const effectiveSlug = (item) =>
 export function effectiveSlugs(files, reserved = []) {
   const taken = new Set(reserved);
   for (const { items } of files) {
-    for (const item of items ?? []) if (typeof item?.slug === 'string' && item.slug) taken.add(item.slug);
+    for (const item of items ?? [])
+      if (typeof item?.slug === 'string' && item.slug) taken.add(item.slug);
   }
   return files.map(({ items }) =>
     (items ?? []).map((item) =>

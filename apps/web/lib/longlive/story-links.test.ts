@@ -8,7 +8,10 @@ import { describe, expect, it } from 'vitest';
 import ledger from '../../../../supabase/seed/story-ledger.mjs';
 import { CONTENT, getContentItem, getContentItemByIdOrSlug } from './content';
 
-type Before = { moments: [id: string, slug: string, hadSlug: 0 | 1][]; links: Record<string, Record<string, string>> };
+type Before = {
+  moments: [id: string, slug: string, hadSlug: 0 | 1][];
+  links: Record<string, Record<string, string>>;
+};
 const before: Before = JSON.parse(
   readFileSync(path.join(__dirname, '../../../../scripts/story-names.before.json'), 'utf8'),
 );
@@ -37,7 +40,7 @@ describe('story links', () => {
     }
   });
 
-  it('every moment has a slug, and no slug is shared or is another moment\'s id', () => {
+  it("every moment has a slug, and no slug is shared or is another moment's id", () => {
     const slugs = CONTENT.map((item) => item.slug);
     expect(slugs.every((slug) => typeof slug === 'string' && slug.length > 0)).toBe(true);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -49,7 +52,8 @@ describe('story links', () => {
 
   it('a name the ledger retired still opens the moment it points at', () => {
     for (const item of CONTENT) {
-      for (const name of item.aliases ?? []) expect(getContentItemByIdOrSlug(name), name).toBe(item);
+      for (const name of item.aliases ?? [])
+        expect(getContentItemByIdOrSlug(name), name).toBe(item);
     }
   });
 });

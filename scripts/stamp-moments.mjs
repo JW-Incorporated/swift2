@@ -47,7 +47,8 @@ export function planStamp({ head, base, claimed = new Set() }) {
   const retired = new Set([...Object.keys(head.ledger.aliases), ...Object.keys(head.ledger.gone)]);
   const videos = new Set(head.videoSlugs);
   const holders = new Map();
-  for (const m of head.moments) if (m.explicit) holders.set(m.slug, [...(holders.get(m.slug) ?? []), m]);
+  for (const m of head.moments)
+    if (m.explicit) holders.set(m.slug, [...(holders.get(m.slug) ?? []), m]);
 
   const unusable = (m) => {
     if (!STORY_SLUG_RE.test(m.slug) || videos.has(m.slug)) return true;
@@ -56,10 +57,14 @@ export function planStamp({ head, base, claimed = new Set() }) {
     if (sharing.length === 1) return false;
     // Among rows sharing a slug, the one the base knows keeps it; among new rows, the first.
     const owners = sharing.filter((other) => baseIds.has(other.id));
-    return owners.length === 1 || (owners.length === 0 && !baseSlugs.has(m.slug) && sharing[0] !== m);
+    return (
+      owners.length === 1 || (owners.length === 0 && !baseSlugs.has(m.slug) && sharing[0] !== m)
+    );
   };
   const replace = new Set(
-    head.moments.filter((m) => m.explicit && !claimed.has(m.file) && !baseIds.has(m.id) && unusable(m)),
+    head.moments.filter(
+      (m) => m.explicit && !claimed.has(m.file) && !baseIds.has(m.id) && unusable(m),
+    ),
   );
 
   // Name the tree again with those slugs taken away, so each gets the rule's.
@@ -69,10 +74,14 @@ export function planStamp({ head, base, claimed = new Set() }) {
   const slugs = [];
   named.forEach((m, i) => {
     const was = head.moments[i].item.slug ?? null;
-    if (!claimed.has(m.file) && m.slug !== was) slugs.push({ file: m.file, index: m.index, slug: m.slug, was });
+    if (!claimed.has(m.file) && m.slug !== was)
+      slugs.push({ file: m.file, index: m.index, slug: m.slug, was });
   });
 
-  const after = { ...head, moments: named.map((m) => ({ ...m, explicit: m.explicit || !claimed.has(m.file) })) };
+  const after = {
+    ...head,
+    moments: named.map((m) => ({ ...m, explicit: m.explicit || !claimed.has(m.file) })),
+  };
   return { slugs, aliases: missingAliases(base, after) };
 }
 
@@ -85,14 +94,19 @@ export async function applyStamp(plan, seedRoot = SEED_ROOT) {
   try {
     for (const file of new Set(plan.slugs.map((s) => s.file))) {
       const real = path.join(seedRoot, 'content', file);
-      const edits = plan.slugs.filter((s) => s.file === file).map((s) => ({ index: s.index, fields: { slug: s.slug } }));
+      const edits = plan.slugs
+        .filter((s) => s.file === file)
+        .map((s) => ({ index: s.index, fields: { slug: s.slug } }));
       const next = writeRowFields(readFileSync(real, 'utf8'), edits);
       const probe = path.join(tmp, file);
       writeFileSync(probe, next);
       const before = (await importItems(real)).items;
       const after = (await importItems(probe)).items;
-      const kept = sameRowsExcept(before, after, ['slug']) && edits.every((e) => after[e.index].slug === e.fields.slug);
-      if (!kept) throw new Error(`${file}: writing slugs would change something else; nothing was written`);
+      const kept =
+        sameRowsExcept(before, after, ['slug']) &&
+        edits.every((e) => after[e.index].slug === e.fields.slug);
+      if (!kept)
+        throw new Error(`${file}: writing slugs would change something else; nothing was written`);
       writes.push([real, next]);
     }
     if (plan.aliases.length > 0) {
@@ -102,10 +116,17 @@ export async function applyStamp(plan, seedRoot = SEED_ROOT) {
       writeFileSync(probe, next);
       const before = await loadLedger(seedRoot);
       const after = await importItems(probe);
-      const want = { ...before.aliases, ...Object.fromEntries(plan.aliases.map((a) => [a.name, a.slug])) };
+      const want = {
+        ...before.aliases,
+        ...Object.fromEntries(plan.aliases.map((a) => [a.name, a.slug])),
+      };
       const kept =
-        JSON.stringify(after.aliases) === JSON.stringify(want) && JSON.stringify(after.gone) === JSON.stringify(before.gone);
-      if (!kept) throw new Error(`${LEDGER_FILE}: adding aliases would change something else; nothing was written`);
+        JSON.stringify(after.aliases) === JSON.stringify(want) &&
+        JSON.stringify(after.gone) === JSON.stringify(before.gone);
+      if (!kept)
+        throw new Error(
+          `${LEDGER_FILE}: adding aliases would change something else; nothing was written`,
+        );
       writes.push([real, next]);
     }
     for (const [file, text] of writes) writeFileSync(file, text);
@@ -119,24 +140,32 @@ async function main() {
   const argv = process.argv.slice(2);
   const { base, head } = await loadBothTrees(baseRefFrom(argv));
   const manifest = parseManifest(readFileSync(path.join(ROOT, MANIFEST_FILE), 'utf8'));
-  const claimed = claimedFiles(manifest, head.files.map((f) => f.file));
+  const claimed = claimedFiles(
+    manifest,
+    head.files.map((f) => f.file),
+  );
   const plan = planStamp({ head, base, claimed });
   for (const s of plan.slugs) {
     console.log(`slug   ${s.file}[${s.index}] ${s.slug}${s.was ? ` (replaces "${s.was}")` : ''}`);
   }
   for (const a of plan.aliases) console.log(`alias  ${a.name} -> ${a.slug}`);
-  if (claimed.size > 0) console.log(`stamp-moments: left alone (claimed): ${[...claimed].join(', ')}`);
+  if (claimed.size > 0)
+    console.log(`stamp-moments: left alone (claimed): ${[...claimed].join(', ')}`);
   const total = plan.slugs.length + plan.aliases.length;
   if (total === 0) {
     console.log('stamp-moments: nothing to stamp.');
     return 0;
   }
   if (argv.includes('--check')) {
-    console.log(`stamp-moments: ${total} name(s) not written down yet. Run \`npm run stamp:moments\`.`);
+    console.log(
+      `stamp-moments: ${total} name(s) not written down yet. Run \`npm run stamp:moments\`.`,
+    );
     return 1;
   }
   const files = await applyStamp(plan);
-  console.log(`stamp-moments: wrote ${plan.slugs.length} slug(s) and ${plan.aliases.length} alias(es) in ${files} file(s).`);
+  console.log(
+    `stamp-moments: wrote ${plan.slugs.length} slug(s) and ${plan.aliases.length} alias(es) in ${files} file(s).`,
+  );
   return 0;
 }
 

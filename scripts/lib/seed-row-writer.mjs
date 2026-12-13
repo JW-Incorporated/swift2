@@ -45,7 +45,8 @@ export function writeRowFields(source, edits) {
 /** True when `after` is `before` with nothing changed but the named fields of its rows. */
 export function sameRowsExcept(before, after, names) {
   if (before.length !== after.length) return false;
-  const strip = (item) => Object.fromEntries(Object.entries(item).filter(([key]) => !names.includes(key)));
+  const strip = (item) =>
+    Object.fromEntries(Object.entries(item).filter(([key]) => !names.includes(key)));
   return before.every((item, i) => isDeepStrictEqual(strip(item), strip(after[i])));
 }
 

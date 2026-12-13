@@ -44,7 +44,8 @@ export async function loadVideoSlugs(seedRoot = SEED_ROOT) {
   const slugs = [];
   for (const name of readdirSync(dir).filter((n) => n.endsWith('.mjs') && !n.startsWith('_'))) {
     const data = await importDefault(path.join(dir, name));
-    for (const video of data?.videos ?? []) if (typeof video?.slug === 'string') slugs.push(video.slug);
+    for (const video of data?.videos ?? [])
+      if (typeof video?.slug === 'string') slugs.push(video.slug);
   }
   return slugs;
 }
@@ -114,7 +115,9 @@ export async function loadTree(seedRoot = SEED_ROOT) {
  * without its own current id (which already opens it).
  */
 export function storyNamesByRow({ moments, ledger }) {
-  const out = new Map(moments.map((m) => [`${m.file}#${m.index}`, { id: m.id, slug: m.slug, aliases: [] }]));
+  const out = new Map(
+    moments.map((m) => [`${m.file}#${m.index}`, { id: m.id, slug: m.slug, aliases: [] }]),
+  );
   const bySlug = new Map(moments.map((m) => [m.slug, out.get(`${m.file}#${m.index}`)]));
   for (const [name, target] of Object.entries(ledger.aliases)) {
     const row = bySlug.get(target);

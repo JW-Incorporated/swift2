@@ -26,9 +26,14 @@ export function storyNameErrors({ moments, ledger, videoSlugs = [] }) {
   for (const m of moments) {
     if (!m.explicit) continue;
     const first = bySlug.get(m.slug);
-    if (first) err(where(m), `slug "${m.slug}" is already the slug of ${where(first)}: a slug names one story`);
+    if (first)
+      err(
+        where(m),
+        `slug "${m.slug}" is already the slug of ${where(first)}: a slug names one story`,
+      );
     else bySlug.set(m.slug, m);
-    if (!STORY_SLUG_RE.test(m.slug)) err(where(m), `slug "${m.slug}" must be lower-case words joined by single dashes`);
+    if (!STORY_SLUG_RE.test(m.slug))
+      err(where(m), `slug "${m.slug}" must be lower-case words joined by single dashes`);
   }
   for (const m of moments) if (!bySlug.has(m.slug)) bySlug.set(m.slug, m);
 
@@ -36,13 +41,24 @@ export function storyNameErrors({ moments, ledger, videoSlugs = [] }) {
     if (!m.explicit) continue;
     const other = byId.get(m.slug);
     if (other && other !== m) {
-      err(where(m), `slug "${m.slug}" is the id of ${where(other)}: ids are looked up first, so this slug would open that story`);
+      err(
+        where(m),
+        `slug "${m.slug}" is the id of ${where(other)}: ids are looked up first, so this slug would open that story`,
+      );
     }
-    if (videos.has(m.slug)) err(where(m), `slug "${m.slug}" is a video's slug: the story would hide the video's link`);
+    if (videos.has(m.slug))
+      err(where(m), `slug "${m.slug}" is a video's slug: the story would hide the video's link`);
     if (Object.hasOwn(ledger.aliases, m.slug)) {
-      err(where(m), `slug "${m.slug}" is a retired name (an alias of "${ledger.aliases[m.slug]}"): a retired name is never reused`);
+      err(
+        where(m),
+        `slug "${m.slug}" is a retired name (an alias of "${ledger.aliases[m.slug]}"): a retired name is never reused`,
+      );
     }
-    if (Object.hasOwn(ledger.gone, m.slug)) err(where(m), `slug "${m.slug}" was withdrawn (ledger \`gone\`): a retired name is never reused`);
+    if (Object.hasOwn(ledger.gone, m.slug))
+      err(
+        where(m),
+        `slug "${m.slug}" was withdrawn (ledger \`gone\`): a retired name is never reused`,
+      );
   }
 
   for (const [name, target] of Object.entries(ledger.aliases)) {
@@ -50,14 +66,20 @@ export function storyNameErrors({ moments, ledger, videoSlugs = [] }) {
     if (!NAME_RE.test(name)) err(at, 'is not a name a link can carry');
     const to = bySlug.get(target);
     if (!to) {
-      err(at, `points at "${target}", which is not a live slug: an alias points straight at the story that answers for it`);
+      err(
+        at,
+        `points at "${target}", which is not a live slug: an alias points straight at the story that answers for it`,
+      );
     }
     const sameId = byId.get(name);
     if (to && sameId && sameId !== to) {
-      err(at, `is also the id of ${where(sameId)}: ids are looked up first, so the old link would open that story. Change that headline`);
+      err(
+        at,
+        `is also the id of ${where(sameId)}: ids are looked up first, so the old link would open that story. Change that headline`,
+      );
     }
     if (Object.hasOwn(ledger.gone, name)) err(at, 'is also listed under `gone`');
-    if (videos.has(name)) err(at, 'is a video\'s slug: the alias would hide the video\'s link');
+    if (videos.has(name)) err(at, "is a video's slug: the alias would hide the video's link");
   }
 
   for (const [name, entry] of Object.entries(ledger.gone)) {
@@ -66,8 +88,12 @@ export function storyNameErrors({ moments, ledger, videoSlugs = [] }) {
     if (!DAY_RE.test(String(entry?.on ?? '')) || !String(entry?.reason ?? '').trim()) {
       err(at, "needs `on: 'YYYY-MM-DD'` and a `reason`");
     }
-    if (byId.has(name)) err(at, `is the id of ${where(byId.get(name))}: a withdrawn name is never reused. Change that headline`);
-    if (videos.has(name)) err(at, 'is a video\'s slug');
+    if (byId.has(name))
+      err(
+        at,
+        `is the id of ${where(byId.get(name))}: a withdrawn name is never reused. Change that headline`,
+      );
+    if (videos.has(name)) err(at, "is a video's slug");
   }
   return errors;
 }
@@ -116,17 +142,27 @@ export function storyHistoryErrors(base, head) {
   for (const [name, target] of Object.entries(base.ledger.aliases)) {
     if (gone(name)) continue;
     if (!Object.hasOwn(head.ledger.aliases, name)) {
-      errors.push({ name, message: `the alias "${name}" was removed from ${LEDGER}: an alias is permanent` });
+      errors.push({
+        name,
+        message: `the alias "${name}" was removed from ${LEDGER}: an alias is permanent`,
+      });
       continue;
     }
     const was = now.resolve(target);
     const is = now.resolve(head.ledger.aliases[name]);
     if (was && is && was !== is) {
-      errors.push({ name, message: `the alias "${name}" was re-pointed from "${target}" to another story ("${is.slug}")` });
+      errors.push({
+        name,
+        message: `the alias "${name}" was re-pointed from "${target}" to another story ("${is.slug}")`,
+      });
     }
   }
   for (const name of Object.keys(base.ledger.gone)) {
-    if (!gone(name)) errors.push({ name, message: `"${name}" was withdrawn and must stay under \`gone\` in ${LEDGER}` });
+    if (!gone(name))
+      errors.push({
+        name,
+        message: `"${name}" was withdrawn and must stay under \`gone\` in ${LEDGER}`,
+      });
   }
   return errors;
 }

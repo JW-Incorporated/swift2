@@ -21,12 +21,15 @@ type Before = {
   review: Record<string, Record<string, string>>;
   links: Record<string, Record<string, string>>;
 };
-const before: Before = JSON.parse(readFileSync(path.join(__dirname, 'story-names.before.json'), 'utf8'));
+const before: Before = JSON.parse(
+  readFileSync(path.join(__dirname, 'story-names.before.json'), 'utf8'),
+);
 
 const tree = await loadTree();
 const names = resolver(tree.moments, tree.ledger);
 type Moment = (typeof tree.moments)[number];
-const retired = (name: string) => Object.hasOwn(tree.ledger.aliases, name) || Object.hasOwn(tree.ledger.gone, name);
+const retired = (name: string) =>
+  Object.hasOwn(tree.ledger.aliases, name) || Object.hasOwn(tree.ledger.gone, name);
 
 // The content engine's item for each moment: same file, same order.
 const corpusKeyOf = new Map<Moment, string>();
@@ -95,7 +98,10 @@ describe('the 833 moments of 2026-12-12', () => {
       before.moments
         .filter((row) => row[2] === 0)
         .map(([id, slug, , tidewatchKey, corpusKey]) => {
-          const era = tree.files.find((f) => tidewatchKey.startsWith(`moment:${f.eraSlug}:`) && id.startsWith(`vault-${f.eraId}-`))!;
+          const era = tree.files.find(
+            (f) =>
+              tidewatchKey.startsWith(`moment:${f.eraSlug}:`) && id.startsWith(`vault-${f.eraId}-`),
+          )!;
           return [slug, [tidewatchKey.slice(`moment:${era.eraSlug}:`.length), corpusKey]];
         }),
     );
@@ -112,30 +118,44 @@ describe('exemption lists', () => {
   ];
   const byKey = new Map(tree.moments.map((m) => [momentKey(m.file, m.item), m]));
 
-  it.each(lists)('%s exempts only moments it exempted before, and each entry matches one', (name, list) => {
-    const exemptBefore = new Set(Object.values(before.gates[name]).map((id) => names.resolve(id)));
-    const keys = [...list];
-    expect(keys.length).toBeLessThanOrEqual(Object.keys(before.gates[name]).length);
-    for (const key of keys) {
-      const story = byKey.get(key);
-      expect(story, `${name} "${key}" matches no moment`).toBeDefined();
-      expect(exemptBefore.has(story!), `${name} "${key}" exempts a moment that was not exempt on 2026-12-12`).toBe(true);
-    }
-  });
+  it.each(lists)(
+    '%s exempts only moments it exempted before, and each entry matches one',
+    (name, list) => {
+      const exemptBefore = new Set(
+        Object.values(before.gates[name]).map((id) => names.resolve(id)),
+      );
+      const keys = [...list];
+      expect(keys.length).toBeLessThanOrEqual(Object.keys(before.gates[name]).length);
+      for (const key of keys) {
+        const story = byKey.get(key);
+        expect(story, `${name} "${key}" matches no moment`).toBeDefined();
+        expect(
+          exemptBefore.has(story!),
+          `${name} "${key}" exempts a moment that was not exempt on 2026-12-12`,
+        ).toBe(true);
+      }
+    },
+  );
 });
 
 describe('review approvals', () => {
-  it.each(['factual', 'safety'])('every %s review key still belongs to the moment it was written for', (kind) => {
-    const entries = Object.entries(before.review[kind]);
-    expect(entries.length).toBeGreaterThan(0);
-    for (const [key, id] of entries) {
-      const row = before.moments.find((r) => r[0] === id)!;
-      const story = own(row);
-      if (!story) continue;
-      const corpusKey = corpusKeyOf.get(story)!;
-      expect(key === corpusKey || key.startsWith(`${corpusKey}|`), `${key} no longer matches ${id}`).toBe(true);
-    }
-  });
+  it.each(['factual', 'safety'])(
+    'every %s review key still belongs to the moment it was written for',
+    (kind) => {
+      const entries = Object.entries(before.review[kind]);
+      expect(entries.length).toBeGreaterThan(0);
+      for (const [key, id] of entries) {
+        const row = before.moments.find((r) => r[0] === id)!;
+        const story = own(row);
+        if (!story) continue;
+        const corpusKey = corpusKeyOf.get(story)!;
+        expect(
+          key === corpusKey || key.startsWith(`${corpusKey}|`),
+          `${key} no longer matches ${id}`,
+        ).toBe(true);
+      }
+    },
+  );
 });
 
 describe('links already posted or scheduled', () => {

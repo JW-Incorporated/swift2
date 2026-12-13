@@ -128,6 +128,7 @@ The body is JSON carrying `kind` and `key`, so you never guess where content liv
   kind "release"     -> supabase/seed/releases/
   kind "era-secrets" -> supabase/seed/era-secrets/<era>.mjs
 Older ledgers may lack those fields; fall back to matching the title.
+A moment's `slug` is its permanent address: never change or remove it while deepening the item.
 
 === PRIVACY REDLINES (ABSOLUTE) ===
 Read docs/content-ops/privacy-redlines.md. Its Never-OK list overrides everything, including 'a real outlet reported it': security arrangements (including any CHANGE in protection around a place - 'security tightened around', 'extra security'), health/pregnancy, sexuality, private individuals' private lives, minors beyond family-published facts, leaked/hacked material as sourcing, legal accusations outside court records. Location specificity is capped by provenance: announced or documented-past may name a venue; speculation caps at REGION level; her residence caps at city; street addresses never. If a ledger question asks for redlined material, answer it 'unanswerable - privacy redline' on the ledger and move on.
