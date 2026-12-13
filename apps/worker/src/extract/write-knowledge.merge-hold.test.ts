@@ -113,6 +113,23 @@ describe('mergeNewFactsIntoOriginal may cure a hold the quality gate set', () =>
   });
 });
 
+describe("mergeNewFactsIntoOriginal and a refused outlet's picture", () => {
+  const REFUSED = 'https://media.zenfs.com/en/us_magazine_896/a4a28013';
+
+  it("replaces the original's with the duplicate's picture", async () => {
+    const row: Row = { id: 'item-orig', redline_ok: true, quality_hold_reason: null, retracted_at: null, image_url: REFUSED };
+    expect(await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(REFUSED), PASSING_MERGE)).toEqual({ redlineOk: true });
+    expect(row).toMatchObject({ redline_ok: true, image_url: IMAGE });
+  });
+
+  it("never takes the duplicate's", async () => {
+    const row = heldRow('missing_image');
+    const result = await mergeNewFactsIntoOriginal(rowDb(row), 'item-orig', original(null), { ...PASSING_MERGE, duplicateImageUrl: REFUSED });
+    expect(result).toMatchObject({ redlineOk: false, holdReason: 'missing_image' });
+    expect(row).toMatchObject({ redline_ok: false, image_url: null });
+  });
+});
+
 describe('mergeNewFactsIntoOriginal and a writing-judge hold', () => {
   const JUDGED = { ...PASSING_MERGE, writingScore: 16 };
 

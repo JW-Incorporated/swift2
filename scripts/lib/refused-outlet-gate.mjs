@@ -9,6 +9,7 @@
 import {
   creditsRefusedOutlet,
   isRefusedCreditLine,
+  isRefusedImageUrl,
   isRefusedOutletName,
   isRefusedUrl,
 } from '../../packages/shared/src/refused-outlets.ts';
@@ -87,27 +88,6 @@ export function refusedOutletFindings(item) {
 //     on a stale line, so the list only shrinks.
 /** @type {ReadonlySet<string>} */
 export const REFUSED_PHOTO_LEGACY = new Set([]);
-
-const decoded = (url) => {
-  try {
-    return decodeURIComponent(url);
-  } catch {
-    return url;
-  }
-};
-
-/**
- * True for an image a refused outlet hosts or supplied: on its own server, behind
- * a resizing proxy that carries its address, or on Yahoo's CDN, which files each
- * supplier's pictures under that supplier's name ("media.zenfs.com/en/us_magazine_896/...").
- */
-export function isRefusedImageUrl(url) {
-  if (typeof url !== 'string') return false;
-  const text = decoded(url);
-  if (refusedLink(url) || (text.match(/https?:\/\/[^\s]+?(?=https?:\/\/|$)/g) ?? []).some(refusedLink)) return true;
-  const supplier = /\bzenfs\.com\/[a-z-]+\/([a-z0-9_.-]+)\//i.exec(text)?.[1];
-  return supplier !== undefined && isRefusedCreditLine(supplier.replace(/[_.-]+/g, ' '));
-}
 
 const IMAGE_FIELDS = ['thumbnailUrl', 'imageUrl', 'image', 'photoUrl', 'src', 'poster', 'posterUrl'];
 const PHOTO_FIELDS = ['credit', 'caption', 'kind', 'focalPoint', 'alt'];

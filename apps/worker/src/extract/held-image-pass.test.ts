@@ -131,6 +131,25 @@ describe('reresolveHeldImages', () => {
     expect(updates[1]).toMatchObject({ redline_ok: false, quality_hold_reason: 'missing_image' });
   });
 
+  it("passes over a refused outlet's picture on Yahoo's servers and publishes with the next source's", async () => {
+    const sources = [{ name: 'Yahoo', url: 'https://www.yahoo.com/a', tier: 'unverified' }, { name: 'Site', url: 'https://site.example/a', tier: 'unverified' }];
+    const refused = 'https://media.zenfs.com/en/us_magazine_896/a4a28013';
+    const good = 'https://www.billboard.com/wp-content/og.jpg';
+    const { db, updates } = fakeDb([row({ image_url: refused, sources })]);
+    const fetchImpl = vi.fn(async (url: string | URL | Request) => pageWith(String(url).includes('yahoo') ? refused : good));
+    const result = await reresolveHeldImages(db, fetchImpl as unknown as typeof fetch);
+    expect(result).toMatchObject({ checked: 1, published: 1, errors: [] });
+    expect(updates[0]).toMatchObject({ image_url: good });
+  });
+
+  it("keeps the row held when a refused outlet's picture is the only one", async () => {
+    const { db, updates } = fakeDb([row({ sources: [{ name: 'Yahoo', url: 'https://www.yahoo.com/a', tier: 'unverified' }] })]);
+    const fetchImpl = vi.fn(async () => pageWith('https://media.zenfs.com/en/us_magazine_896/a4a28013'));
+    expect(await reresolveHeldImages(db, fetchImpl as unknown as typeof fetch)).toMatchObject({ checked: 1, published: 0 });
+    expect(updates[0]).toMatchObject({ image_url: null });
+    expect(updates[1]).toEqual({ redline_ok: false, quality_hold_reason: 'missing_image' });
+  });
+
   it('only bumps the attempt counter when nothing resolves', async () => {
     const { db, updates } = fakeDb([
       row({ sources: [{ name: 'unknown', url: 'https://news.google.com/rss/articles/AU_yqLopaque', tier: 'unverified' }] }),
