@@ -9,6 +9,7 @@
 //   recheck [--card ID]                                    may the card be posted now? exit 1 = no
 //   record pressing --actor person [--card ID]             checks again, then notes that Post is about to be pressed
 //   record pending|posted|skipped [--card ID]              for the last card, on whatever day it is noted
+//   record unused|unanswered [--card ID]                   a person says nothing went out / nobody said anything
 //   record removed|resumed --group ID                      a group removed a post / a person has looked
 //   record warning [--group ID] --note "..."               Facebook warned: stop for 72 hours at least
 //   record cleared                                         a person has looked at the warning
@@ -30,7 +31,7 @@ import { cardOf, MAY_PRESS, recheck } from './recheck.mjs';
 import { groupById, loadGroups } from './registry.mjs';
 import { switchReasons } from './switches.mjs';
 
-const FOR_A_CARD = new Set(['pressing', 'pending', 'posted', 'skipped']);
+const FOR_A_CARD = new Set(['pressing', 'pending', 'posted', 'skipped', 'unused', 'unanswered']);
 
 export const loadStories = async () => new Map((await loadArchive(SEED_ROOT, PHOTO_LOOKS)).map((story) => [story.slug, story]));
 
@@ -44,7 +45,7 @@ function offerOf(events, id) {
 }
 
 /** The card as it lies on the disk: the steps and the messages from one file, the readable card from the other. */
-function savedCard(dir, { day, postId }) {
+export function savedCard(dir, { day, postId }) {
   const { card } = JSON.parse(readFileSync(cardPath(dir, day, 'json'), 'utf8'));
   if (card?.post?.postId !== postId) throw new Error(`the card of ${day} is not ${postId}`);
   return { ...card, file: readFileSync(cardPath(dir, day, 'md'), 'utf8') };

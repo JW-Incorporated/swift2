@@ -8,7 +8,7 @@ export const SWITCH = 'GROUP_POSTS_ENABLED';
 const REPO = 'JW-Incorporated/swift2';
 
 const ghList = () =>
-  execFileSync('gh', ['variable', 'list', '-R', REPO, '--json', 'name,value'], { encoding: 'utf8', timeout: 30_000, stdio: ['ignore', 'pipe', 'pipe'] });
+  execFileSync('gh', ['variable', 'list', '-R', REPO, '--json', 'name,value'], { encoding: 'utf8', timeout: 30_000, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
 
 /** Reasons to refuse: unreadable, frozen or switched off. */
 export function switchReasons(list = ghList) {

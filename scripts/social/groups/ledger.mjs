@@ -11,8 +11,8 @@ import { homedir } from 'node:os';
 import path from 'node:path';
 import { locked } from './lock.mjs';
 
-export const EVENTS = ['started', 'offered', 'pressing', 'posted', 'pending', 'skipped', 'removed', 'warning', 'cleared', 'resumed'];
-const NEEDS_POST = new Set(['offered', 'pressing', 'posted', 'pending', 'skipped']);
+export const EVENTS = ['started', 'offered', 'pressing', 'posted', 'pending', 'skipped', 'unused', 'unanswered', 'removed', 'warning', 'cleared', 'resumed'];
+const NEEDS_POST = new Set(['offered', 'pressing', 'posted', 'pending', 'skipped', 'unused', 'unanswered']);
 const NEEDS_GROUP = new Set(['offered', 'removed', 'resumed']);
 
 export const dataDir = (env = process.env) => env.GROUP_POSTS_DIR || path.join(homedir(), '.longlive', 'groups');
@@ -105,13 +105,14 @@ export const startLedger = (dir, at, { again = false } = {}) => locked(dir, () =
 
 /**
  * Every card that is or may be on Facebook, by day. A card without an answer counts as posted,
- * because an unclear one must never lead to a second post. Only "skipped" gives its place back,
- * and only when nobody has pressed Post.
+ * because an unclear one must never lead to a second post; "unanswered" changes nothing about that.
+ * Two words give its place back: "skipped", when nobody was about to press Post, and "unused", when
+ * a person says that nothing went out after all.
  */
 export function usedPosts(events) {
   const has = (postId, name) => events.some((event) => event.postId === postId && event.event === name);
   return events
     .filter(({ event }) => event === 'offered')
-    .filter(({ postId }) => !has(postId, 'skipped') || ['posted', 'pending', 'pressing'].some((name) => has(postId, name)))
+    .filter(({ postId }) => ['posted', 'pending'].some((name) => has(postId, name)) || !(has(postId, 'unused') || (has(postId, 'skipped') && !has(postId, 'pressing'))))
     .sort((a, b) => a.day.localeCompare(b.day));
 }

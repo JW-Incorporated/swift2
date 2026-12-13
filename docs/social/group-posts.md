@@ -15,6 +15,7 @@ Facebook has no API for groups, so a person posts. This tool does everything bef
 | `recheck` | Asks everything again. Exit code 1 means no |
 | `record pressing --actor person` | Asks everything again, then notes that Post is about to be pressed |
 | `record posted`, `pending`, `skipped` | What happened to the card. `pending` means it waits for an admin. Belongs to the last card, also after midnight; `--card ID` names another |
+| `record unused`, `unanswered` | A person says nothing went out after all, which frees the card. Nobody answered, which does not |
 | `record removed --group ID`, `resumed --group ID` | A group removed a post. A person has looked |
 | `record warning --group ID --note "..."` | Facebook warned. Everything stops for 72 hours, and until `record cleared` |
 | `record cleared` | A person has looked at the warning. Does not shorten the 72 hours |
@@ -42,11 +43,24 @@ This repo is public. The names, addresses and rules of the real groups, every pl
 | The ledger is missing, empty, cut off or edited | `ledger.mjs` |
 | The card, its steps or its messages are not letter by letter what the builder makes now | `recheck.mjs` |
 
-A card without an answer counts as posted. Only `skipped`, before anyone pressed Post, gives its place back.
+A card without an answer counts as posted. `skipped`, before anyone was about to press Post, gives its place back, and so does `unused`, when a person says that nothing went out.
 
 **Posts are text only.** The photos in our archive belong to agencies and photographers, and a credit line is not permission to post them in a group.
 
 **A lost ledger does not reset the limits.** `init` refuses while a ledger, a card or the mark beside the folder is left. `init --again` is the way out: it keeps the old files under another name, carries the saved cards over, holds everything for a week, and holds each group until `record resumed`. One run writes at a time (`lock.mjs`). The checks catch accidents and quick edits. They do not stop someone who rebuilds every file, or who deletes the folder and the mark.
+
+## How the card reaches the person
+
+A hidden Windows task starts `daily.mjs` at 9:00, or when the PC is on again. It ends without a trace when the switch is off or nothing is due. Otherwise it opens a page in the default browser: copy the text, open the group, say what happened. The answers go into the ledger.
+
+- **Its own copy of the repo**, `~/.longlive/swift2`: a small clone, detached at `origin/main`, updated before each run and again before a copy of the text. No `node_modules`. When the update fails, a copy younger than two days is used, an older one is not.
+- **The page** (`page.mjs`, `page-server.mjs`) is on 127.0.0.1 with a free port and a new secret address each time. It checks host and origin, escapes every text and loads nothing from outside.
+- **Copying is the check.** The copy button asks everything again and notes `pressing`. A no means no copy.
+- **One page per card.** A mark is written before the browser opens, so a restart does not open a second one. While the screen is locked or an app is full screen it waits, and after 10 pm in New York it lets the day go.
+- **It ends by itself**, ten minutes after the answer or an hour after midnight in New York. Without an answer the ledger says `unanswered`, and the next page asks.
+- **Setting it up:** `install-task.ps1`, once. The log is `~/.longlive/swift2.log`.
+
+After a removal or a warning, a person has to tell Claude when it is sorted out (`record resumed`, `record cleared`): no page opens while everything is stopped.
 
 ## Adding to it
 
@@ -56,9 +70,8 @@ A card without an answer counts as posted. Only `skipped`, before anyone pressed
 
 ## Not there yet
 
-- **The card is not sent.** It is built as messages for the `tree-facebook` channel (`card.mjs`). Sending needs a bot token that only a workflow has, while the ledger is on a PC. One of the two has to move.
-- **A warning is told on screen only**, for the same reason.
-- **The person who posts answers in chat** ("posted", "removed"), and Claude records it.
+- **Nothing reaches a phone.** The card is also built as messages for the `tree-facebook` channel (`card.mjs`), but sending needs a bot token that only a workflow has, and a public repo is no place to hand the card over.
+- **A broken setup is silent.** It only shows in the log.
 - **Other uses of the same Facebook account** are not visible here, so the shared daily cap of the spec is a step, not a check in code.
 - **A browser worker cannot press Post.** `steps.mjs` writes the card as steps that it can follow. The press, the last check before it and the look at the mood of the group are marked for a person. A worker needs an approval that code can read, and a decision entry.
 - **Pictures and videos.** Only what we make ourselves, without photos of others, could go along. Nothing of that kind exists yet.

@@ -27,7 +27,7 @@ export function recheck({ card, now, events, stories, switches, groups, pieces }
 
   const mine = events.filter(({ postId }) => postId === post.postId).map(({ event }) => event);
   if (!mine.includes('offered')) reasons.push('this card was never offered');
-  for (const done of ['pressing', 'pending', 'posted', 'skipped']) if (mine.includes(done)) reasons.push(`this card is already marked "${done}"; never press twice`);
+  for (const done of ['pressing', 'pending', 'posted', 'skipped', 'unused', 'unanswered']) if (mine.includes(done)) reasons.push(`this card is already marked "${done}"; never press twice`);
 
   const group = groupById(post.groupId, groups);
   const piece = pieceById(post.pieceId, pieces);
