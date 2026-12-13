@@ -16,7 +16,8 @@ Facebook has no API for groups, so a person posts. This tool does everything bef
 | `record pressing --actor person` | Asks everything again, then notes that Post is about to be pressed |
 | `record posted`, `pending`, `skipped` | What happened to the card. `pending` means it waits for an admin. Belongs to the last card, also after midnight; `--card ID` names another |
 | `record removed --group ID`, `resumed --group ID` | A group removed a post. A person has looked |
-| `record warning --group ID --note "..."` | Facebook warned. Everything stops for 24 hours, and that group until a person has looked |
+| `record warning --group ID --note "..."` | Facebook warned. Everything stops for 72 hours, and until `record cleared` |
+| `record cleared` | A person has looked at the warning. Does not shorten the 72 hours |
 
 ## What is not in this repo
 
@@ -29,13 +30,13 @@ This repo is public. The names, addresses and rules of the real groups, every pl
 | Protection | Where |
 |---|---|
 | `GROUP_POSTS_ENABLED` is not exactly `true`. `SOCIAL_FREEZE` is on, or cannot be read | `switches.mjs` |
-| A Facebook warning in the last 24 hours | `limits.mjs` |
+| A Facebook warning in the last 72 hours, or one that no person has cleared | `limits.mjs` |
 | The group is paused or closed, talks in another or an unchecked language, or its rules were read more than 30 days ago | `limits.mjs`, `build.mjs` |
 | The group bans AI text, or may ban it. Our facts are written by a model as much as our sentences are, so it gets no card at all | `build.mjs` |
-| A removal, a warning, a post that waits for approval or a question without an answer, in this group or in one with the same `sharedAdmin` | `limits.mjs` |
+| A removal, a post that waits for approval or a question without an answer, in this group or in one with the same `sharedAdmin` | `limits.mjs` |
 | More than one card a day in all, or one a week per group | `limits.mjs` |
 | The same piece twice on a day or within 28 days, the same words ever, or prose close to an earlier post | `limits.mjs`, `text-rules.mjs` |
-| The site is named where the group does not allow it, where its rules were read only in part, in our first post there, twice in a row, or in words that are not on our list. Saturday has to be Saturday in New York and in UTC | `limits.mjs`, `text-rules.mjs` |
+| The site is named where the group does not allow it, where its rules were read only in part, in our first post there, twice in a row, or in words that are not on our list. "Saturdays only" means 08:00 to 22:00 UTC, when it is Saturday from the US West Coast to Central Europe | `limits.mjs`, `text-rules.mjs` |
 | A source story is held, withdrawn, or its body does not say what we quote. A number, name, title or "first/most/only" that is not in the quotes | `facts.mjs` |
 | A blocked topic, brand talk, bait, an order, a fake question, an "I" or "we", or a feeling that nobody told us about | `text-rules.mjs`, `../links/topics.mjs` |
 | The ledger is missing, empty, cut off or edited | `ledger.mjs` |
@@ -45,7 +46,7 @@ A card without an answer counts as posted. Only `skipped`, before anyone pressed
 
 **Posts are text only.** The photos in our archive belong to agencies and photographers, and a credit line is not permission to post them in a group.
 
-**A lost ledger does not reset the limits.** `init` refuses while a ledger, a card or the mark beside the folder is left. `init --again` is the way out: it keeps the old files under another name, carries the saved cards over, holds everything for a week, and holds each group until `record resumed`. The checks catch accidents and quick edits. They do not stop someone who rebuilds every file, or who deletes the folder and the mark.
+**A lost ledger does not reset the limits.** `init` refuses while a ledger, a card or the mark beside the folder is left. `init --again` is the way out: it keeps the old files under another name, carries the saved cards over, holds everything for a week, and holds each group until `record resumed`. One run writes at a time (`lock.mjs`). The checks catch accidents and quick edits. They do not stop someone who rebuilds every file, or who deletes the folder and the mark.
 
 ## Adding to it
 

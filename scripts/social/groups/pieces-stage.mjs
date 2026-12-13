@@ -48,7 +48,7 @@ export const STAGE_PIECES = [
     },
     wordings: [
       { open: 'Before the stadiums she was the opener.', close: 'Did anyone here see her back then?' },
-      { open: 'Somebody bought a ticket for one of these and got Taylor Swift as the opener:', close: 'And somebody probably went to get a drink during her set.' },
+      { open: 'Somebody bought a ticket for one of these and got Taylor Swift as the opener:', close: 'Imagine finding that ticket in a drawer now.' },
     ],
   },
   {

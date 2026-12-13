@@ -9,8 +9,9 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync, appendFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
+import { locked } from './lock.mjs';
 
-export const EVENTS = ['started', 'offered', 'pressing', 'posted', 'pending', 'skipped', 'removed', 'warning', 'resumed'];
+export const EVENTS = ['started', 'offered', 'pressing', 'posted', 'pending', 'skipped', 'removed', 'warning', 'cleared', 'resumed'];
 const NEEDS_POST = new Set(['offered', 'pressing', 'posted', 'pending', 'skipped']);
 const NEEDS_GROUP = new Set(['offered', 'removed', 'resumed']);
 
@@ -36,10 +37,8 @@ const START = 'start';
 
 /** Every event, oldest first, and the last fingerprint. Throws at the first thing that is not right. */
 function open(dir) {
-  const file = ledgerPath(dir);
-  if (!existsSync(file)) throw new Error(`there is no ledger at ${file}`);
   let last = START;
-  const events = readFileSync(file, 'utf8').split('\n').filter(Boolean).map((line, index) => {
+  const events = readFileSync(ledgerPath(dir), 'utf8').split('\n').filter(Boolean).map((line, index) => {
     try {
       const { print, ...event } = JSON.parse(line);
       checked(event);
@@ -56,7 +55,12 @@ function open(dir) {
   return { events, last };
 }
 
-export const readLedger = (dir) => open(dir).events;
+const ready = (dir) => { if (!existsSync(ledgerPath(dir))) throw new Error(`there is no ledger at ${ledgerPath(dir)}`); };
+
+export function readLedger(dir) {
+  ready(dir);
+  return locked(dir, () => open(dir).events);
+}
 
 function append(dir, event, count, last) {
   const print = fingerprint(last, event);
@@ -67,11 +71,16 @@ function append(dir, event, count, last) {
 
 export function record(dir, event) {
   checked(event);
-  const { events, last } = open(dir);
-  if (event.event === 'started') throw new Error('a ledger starts once');
-  if (NEEDS_POST.has(event.event) && event.event !== 'offered' && !events.some((old) => old.event === 'offered' && old.postId === event.postId))
-    throw new Error(`no card was offered as ${event.postId}`);
-  append(dir, JSON.parse(JSON.stringify(event)), events.length, last);
+  ready(dir);
+  locked(dir, () => {
+    const { events, last } = open(dir);
+    if (event.event === 'started') throw new Error('a ledger starts once');
+    const before = events.filter(({ postId }) => postId && postId === event.postId).map((old) => old.event);
+    if (NEEDS_POST.has(event.event) && event.event !== 'offered' && !before.includes('offered')) throw new Error(`no card was offered as ${event.postId}`);
+    // Asked here, inside the lock: two presses at once must not both get a yes.
+    if (event.event === 'pressing' && before.length > 1) throw new Error(`this card is already marked "${before.at(-1)}"; never press twice`);
+    append(dir, JSON.parse(JSON.stringify(event)), events.length, last);
+  });
 }
 
 const tracesOf = (dir) => [ledgerPath(dir), headPath(dir), cardsDir(dir), markPath(dir)].filter((file) => existsSync(file));
@@ -81,7 +90,7 @@ const tracesOf = (dir) => [ledgerPath(dir), headPath(dir), cardsDir(dir), markPa
  * old files are kept under another name, the cards that are still there are carried over, nothing
  * goes out for a week, and every group waits until a person has cleared it (./limits.mjs).
  */
-export function startLedger(dir, at, { again = false } = {}) {
+export const startLedger = (dir, at, { again = false } = {}) => locked(dir, () => {
   const traces = tracesOf(dir);
   if (traces.length && !again) throw new Error(`there was a ledger here before (${traces.join(', ')}). Find it, or start again on purpose`);
   // Read before anything is moved: a card that cannot be read stops this, and nothing has changed.
@@ -92,7 +101,7 @@ export function startLedger(dir, at, { again = false } = {}) {
   writeFileSync(markPath(dir), `A group-post ledger was started on ${at}. Do not delete this file.\n`);
   const events = [{ event: 'started', at, again: traces.length > 0 }, ...offers].map(checked);
   events.reduce((last, event, index) => append(dir, event, index, last), START);
-}
+});
 
 /**
  * Every card that is or may be on Facebook, by day. A card without an answer counts as posted,

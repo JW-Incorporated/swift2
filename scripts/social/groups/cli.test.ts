@@ -1,3 +1,4 @@
+import { execFile, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -7,6 +8,7 @@ import { cardFile, cardMessages } from './card.mjs';
 import { run } from './cli.mjs';
 import { type Loose, archive, DAY, example, exampleList, group, NOW, offered, question, timeline } from './fixtures.test-helper';
 import { cardsDir, headPath, ledgerPath, markPath, readLedger, record, startLedger } from './ledger.mjs';
+import { locked, lockPath } from './lock.mjs';
 import { pickCard, planDays } from './plan.mjs';
 import { cardOf, recheck } from './recheck.mjs';
 import { groupListProblems, groupsPath, loadGroups } from './registry.mjs';
@@ -178,6 +180,31 @@ describe('the ledger', () => {
   });
 });
 
+describe('two runs at once', () => {
+  it('keep the chain whole, and only one of them may press', async () => {
+    const dir = path.join(mkdtempSync(path.join(tmpdir(), 'group-lock-')), 'data');
+    startLedger(dir, AT);
+    const card = offered(DAY, 'open-porch', 'x');
+    record(dir, card);
+    const code = `const { record } = await import(process.argv[1]);
+      for (let n = 0; n < 15; n += 1) record(process.argv[2], { event: 'removed', at: '${AT}', groupId: 'g' + n });
+      try { record(process.argv[2], { event: 'pressing', at: '${AT}', postId: '${card.postId}' }); } catch {}`;
+    const go = () => new Promise((done) => execFile(process.execPath, ['--input-type=module', '-e', code, new URL('./ledger.mjs', import.meta.url).href, dir], (error) => done(error)));
+    expect(await Promise.all([go(), go(), go(), go()])).toEqual([null, null, null, null]);
+    const names = readLedger(dir).map(({ event }: Loose) => event);
+    expect(names.filter((name: string) => name === 'removed')).toHaveLength(60);
+    expect(names.filter((name: string) => name === 'pressing')).toHaveLength(1);
+    expect(existsSync(lockPath(dir))).toBe(false);
+  }, 30_000);
+  it('wait for a living owner, and take over from a dead one', () => {
+    const dir = path.join(mkdtempSync(path.join(tmpdir(), 'group-lock-')), 'data');
+    writeFileSync(lockPath(dir), String(process.pid));
+    expect(() => locked(dir, () => 1, 50)).toThrow(/another run is still writing/);
+    writeFileSync(lockPath(dir), String(spawnSync(process.execPath, ['-e', '']).pid));
+    expect(locked(dir, () => 1)).toBe(1);
+  });
+});
+
 describe('the commands', () => {
   let dir: string;
   let said: string[];
@@ -193,9 +220,11 @@ describe('the commands', () => {
     expect(await call(['record', 'warning', '--note', 'slow down'])).toBe(0);
     expect(said.join('\n')).toMatch(/TELL THE PERSON WHO POSTS NOW/);
     expect(await call(['card'])).toBe(1);
-    expect(said.at(-1)).toMatch(/^- Facebook gave a warning/);
+    expect(said.at(-2)).toMatch(/^- Facebook gave a warning/);
+    expect(said.at(-1)).toMatch(/nobody has cleared/);
     expect(existsSync(cardsDir(dir))).toBe(false);
-    expect(events()).toEqual(['started', 'warning']);
+    await call(['record', 'cleared']);
+    expect(events()).toEqual(['started', 'warning', 'cleared']);
   });
   it('takes one card from offer to posted, never makes a second one that day, and lets no worker press', async () => {
     await call(['init']);

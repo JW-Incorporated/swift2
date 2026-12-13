@@ -10,7 +10,8 @@
 //   record pressing --actor person [--card ID]             checks again, then notes that Post is about to be pressed
 //   record pending|posted|skipped [--card ID]              for the last card, on whatever day it is noted
 //   record removed|resumed --group ID                      a group removed a post / a person has looked
-//   record warning [--group ID] --note "..."               Facebook warned: stop for 24 hours
+//   record warning [--group ID] --note "..."               Facebook warned: stop for 72 hours at least
+//   record cleared                                         a person has looked at the warning
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { runMain } from '../../lib/cli.mjs';
@@ -141,9 +142,10 @@ export async function run(args, { env = process.env, now = Date.now(), log = con
       }
       record(dir, { event: what, at, postId: offer.postId, groupId: offer.groupId });
     } else if (what === 'removed' || what === 'resumed') record(dir, { event: what, at, groupId: group });
+    else if (what === 'cleared') record(dir, { event: what, at });
     else if (what === 'warning') record(dir, { event: what, at, groupId: group, note: value('--note') ?? '' });
     else throw new Error(`cannot record "${what}"`);
-    if (what === 'warning') log('TELL THE PERSON WHO POSTS NOW: Facebook gave a warning. Every group post stops for 24 hours, and the Page could be affected too.');
+    if (what === 'warning') log('TELL THE PERSON WHO POSTS NOW: Facebook gave a warning. Every group post stops for 72 hours and until a person has cleared it, and the Page could be affected too.');
     else if (what === 'removed') log(`TELL THE PERSON WHO POSTS: ${groupById(group, groups).name} removed a post. It is paused until a person has looked, and so is every group with the same admin.`);
     else log(`Noted: ${what}.`);
     return 0;

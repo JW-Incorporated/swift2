@@ -47,13 +47,18 @@ describe('the rules of the group', () => {
     expect(asks({ state: 'granted', on: '2026-12-17' })).toMatch(/admin's permission/);
     expect(asks({ state: 'granted', on: '2026-12-15' })).toBe('');
   });
-  it('a Saturday has to be one in New York and in UTC', () => {
+  it('a Saturday post keeps to the hours when it is Saturday from the West Coast to Central Europe', () => {
     const sat = (day: string, now: number) => why({ group: example('saturday-club'), site: true, events: gaveIn('saturday-club'), day, now });
     expect(sat('2026-12-19', at('2026-12-19'))).toBe('');
     expect(sat('2026-12-16', NOW)).toMatch(/Saturdays only/);
     // Friday evening in New York is Saturday in UTC, and Saturday evening there is Sunday.
     expect(sat('2026-12-18', at('2026-12-19', '01:00'))).toMatch(/Saturdays only/);
     expect(sat('2026-12-19', at('2026-12-20', '00:30'))).toMatch(/Saturdays only/);
+    for (const [time, fits] of [['07:59', false], ['08:00', true], ['21:59', true], ['22:00', false]] as const) expect(sat('2026-12-19', at('2026-12-19', time)) === '').toBe(fits);
+    // The day of the card and the clock both have to say Saturday.
+    expect(sat('2026-12-19', at('2026-12-18'))).toMatch(/Saturdays only/);
+    expect(sat('2026-12-18', at('2026-12-19'))).toMatch(/Saturdays only/);
+    for (const weekday of ['2026-12-18', '2026-12-20']) expect(sat(weekday, at(weekday))).toMatch(/Saturdays only/);
   });
   it('never names the site in our first post, or twice in a row', () => {
     expect(why({ site: true })).toMatch(/first post in a group never/);
@@ -89,10 +94,13 @@ describe('the limits', () => {
     expect(why({ wording: 1, events: [offered('2026-11-01', 'other', 'announcements')] })).toBe('');
     expect(why({ events: [offered('2026-11-01', 'other', 'other', { prose: 'Some of the ways she has told everyone: things. Which one was the best?' })] })).toMatch(/too close to an earlier post/);
   });
-  it('a warning stops all for 24 hours', () => {
+  it('a warning stops all for 72 hours, and until a person has cleared it', () => {
     const warning = (hours: number) => ({ event: 'warning', at: new Date(NOW - hours * 3_600_000).toISOString() });
-    expect(why({ events: [warning(23)] })).toMatch(/Nothing goes out for 24 hours/);
-    expect(why({ events: [warning(25)] })).toBe('');
+    const cleared = { event: 'cleared', at: new Date(NOW).toISOString() };
+    expect(why({ events: [warning(71), cleared] })).toMatch(/Nothing goes out for 72 hours/);
+    expect(why({ events: [warning(73)] })).toMatch(/nobody has cleared/);
+    expect(why({ events: [cleared, warning(73)] })).toMatch(/nobody has cleared/);
+    expect(why({ events: [warning(73), cleared] })).toBe('');
   });
   it('a ledger that was started again stops all for a week, and each group until a person cleared it', () => {
     const again = (days: number) => [{ event: 'started', again: true, at: new Date(NOW - days * 86_400_000).toISOString() }];
@@ -107,8 +115,8 @@ describe('the limits', () => {
 describe('two groups with one admin', () => {
   const old = offered('2026-11-01', 'lake-readers-2', 'other');
   const inLake = (events: Loose[], extra: object = {}) => why({ group: example('lake-readers'), events, ...extra });
-  it.each(['removed', 'warning'])('%s in one pauses both, and no other group, until a person has looked', (event) => {
-    const trouble = answer(event, old);
+  it('a removal in one pauses both, and no other group, until a person has looked', () => {
+    const trouble = answer('removed', old);
     expect(inLake([old, trouble])).toMatch(/in lake-readers-2\. Invented Lake Readers is paused/);
     expect(why({ group: example('lake-readers-2'), events: [old, trouble] })).toMatch(/is paused until a person has looked/);
     expect(why({ events: [old, trouble] })).toBe('');

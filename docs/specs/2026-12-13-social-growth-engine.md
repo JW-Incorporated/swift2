@@ -79,7 +79,7 @@ The risk is real: if Facebook flags the profile, that can reach the linked Page 
 - **A registry of groups with their exact rules in code**: links allowed or not, promotion days, topics, post approval, wording. A post that breaks a rule of that group cannot be built for it.
 - **Value first.** The post stands on its own: a Then / Now pair, a quiz, a timeline. The site is named only where the rules allow it, as our own fan-made site.
 - **Pacing to start**: one post per group per week, one group post a day in all, never the same piece in two groups on one day, fresh wording each time. For the first two weeks the owner presses Post.
-- **Full stop** for 24 hours on any Facebook warning; a group that removes a post is paused until a person looks.
+- **Full stop** on any Facebook warning, for 72 hours and until a person has cleared it; a group that removes a post is paused until a person looks.
 - **Answers matter.** Replies to our posts go to the owner's panel with a draft.
 - The groups and their rules are in a local list outside this repo. How it works, and what is still missing: `docs/social/group-posts.md`.
 
