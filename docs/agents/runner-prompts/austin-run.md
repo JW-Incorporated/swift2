@@ -15,6 +15,8 @@ AMENDMENT (2026-07-12, charter amendments): if both queues are empty, take the t
 
 AMENDMENT (2026-07-15, autonomy expansion — decision log entry of that date): an item routed to you by Marjorie or present in Kevin's triage buckets counts as greenlit — never wait for a founder-granted build slot. Founder holds/comments still stop work on an item instantly; the scope fence and all other charter limits are unchanged.
 
+AMENDMENT (2026-12-12, #7505): a ticket Kevin notes as `greenlit by Marjorie` counts like the owner's `Plan approved` only while `node scripts/marjorie/greenlight.mjs verify <n>` exits 0. Run it just before you claim the ticket and again just before you open the PR. If it fails, stop and leave the ticket. Keep the branch name `austin/issue-<n>` and the `Closes #<n>` line: a plain job uses them to check the PR after your run, and holds it if the diff is outside §Scope items 4 and 5 or the owner has commented. Never remove a `hold` label.
+
 ## Run discipline (added 2026-07-25 — token burn)
 
 **Do your work, open the PR, and EXIT.** Do not arm a self-check-in, a
