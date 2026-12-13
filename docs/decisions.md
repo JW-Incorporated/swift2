@@ -25,26 +25,6 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
-## 2026-12-12 — Side projects paused until there is an audience
-
-**Decision (owner, in chat 2026-12-12).** Pause the merch side lanes, `merch-awin-sync`, Tidewatch's shadow report, the community scans and reply lanes, and over-the-air mobile releases on push. Keep `merch-official-sync`, the Tidewatch collector, `community-inbox`, `community-mailer` and manual mobile releases. The lanes, their switches, the reason and what each needs before resuming are in `docs/AUTOMATION.md` "Paused lanes".
-
-**Mechanism (Claude, reversible).** One repo variable per group, read by the workflow's own job (`if: vars.<SWITCH> == 'true'`), so unset means paused and every way of starting a lane is covered in one place. Every switch was unset on 2026-12-12 except `COMMUNITY_CRAWL_ENABLED`, which was `true` and was set to `false` at 01:43Z on 2026-12-13 (`docs/ops/switch-ledger.md`). `AWARENESS_LANE_ENABLED` used to mean "on when unset"; it now means "paused when unset". `scripts/ops/lane-pause.mjs` reads the switch back from the workflow file for the home clock and the watchdog. A switch the reader was not given counts as running, so a wiring mistake keeps alerts instead of hiding them.
-
-**Official store sync.** A run that only re-confirmed the catalog no longer opens a PR. The `verifiedAt` stamps are still refreshed once they are 2 days old, because `merchProductJsonLd` stops publishing a product's price and stock at 7 days: 2 days, plus up to 12 hours to the next run, plus the 3 days an open sync PR can block a new one, leaves about a day and a half to merge. So a timestamp-only PR can still appear, at most once every 2 days, and only when nothing real changed in between.
-
-**Tidewatch.** The paused report was the only alarm on the collector, so the watchdog now checks on every trigger that a collector run started in the last 2 hours and that fewer than 3 failed in 6 hours (`scripts/watchdog/tidewatch-check.mjs`).
-
-**Parity.** `parity-gate` is a required check, so the workflow still runs and reports on every PR. Its path filter no longer counts web pages, API routes and social images the app does not render; web components and libraries still count, because the parity baselines are the only visual check on the shared reader.
-
-**Why.** About 26 visitors a week. These lanes ran green with no visible output and hid the ones that matter.
-
-**Alternatives.** Deleting the crons (several edits to resume, and it does not cover the clock or `workflow_run`); disabling workflows in the GitHub UI (no record in the repo).
-
-**Reversal.** `node scripts/ops/set-switch.mjs <SWITCH> true --reason "..."`.
-
----
-
 ## 2026-12-12 — Findable pages: `/era/<eraId>` and `/story/<slug>`, live news gets no indexable page (#7225, #6306)
 
 **Decision (Claude, under the owner's 2026-12-12 go-ahead to build findable pages; reversible in code, expensive to reverse once the URLs are indexed and shared).** Every era gets a server-rendered page at `/era/<eraId>` and, in the next slice, every curated moment gets one at `/story/<slug>`. Spec: `docs/specs/2026-12-12-findable-pages.md`.
@@ -65,6 +45,26 @@ Format: date, decision, why, alternatives considered, who approved.
 **Alternatives considered.** `/eras/<era>` and `/moments/<slug>` (#6306's sketch): the folder clash above, and "moment" is our internal word. Story URLs on the item id: breaks on every headline edit. Indexable pages for live items: every one would die within 90 days. Static generation: needs a CSP without a nonce. Redirecting `?item=`/`?era=` to the new pages: changes what already-shared links, notifications and posts open.
 
 **Reversal.** Revert the PRs. Once pages are indexed, removing a URL shape needs redirects from the old paths.
+
+---
+
+## 2026-12-12 — Side projects paused until there is an audience
+
+**Decision (owner, in chat 2026-12-12).** Pause the merch side lanes, `merch-awin-sync`, Tidewatch's shadow report, the community scans and reply lanes, and over-the-air mobile releases on push. Keep `merch-official-sync`, the Tidewatch collector, `community-inbox`, `community-mailer` and manual mobile releases. The lanes, their switches, the reason and what each needs before resuming are in `docs/AUTOMATION.md` "Paused lanes".
+
+**Mechanism (Claude, reversible).** One repo variable per group, read by the workflow's own job (`if: vars.<SWITCH> == 'true'`), so unset means paused and every way of starting a lane is covered in one place. Every switch was unset on 2026-12-12 except `COMMUNITY_CRAWL_ENABLED`, which was `true` and was set to `false` at 01:43Z on 2026-12-13 (`docs/ops/switch-ledger.md`). `AWARENESS_LANE_ENABLED` used to mean "on when unset"; it now means "paused when unset". `scripts/ops/lane-pause.mjs` reads the switch back from the workflow file for the home clock and the watchdog. A switch the reader was not given counts as running, so a wiring mistake keeps alerts instead of hiding them.
+
+**Official store sync.** A run that only re-confirmed the catalog no longer opens a PR. The `verifiedAt` stamps are still refreshed once they are 2 days old, because `merchProductJsonLd` stops publishing a product's price and stock at 7 days: 2 days, plus up to 12 hours to the next run, plus the 3 days an open sync PR can block a new one, leaves about a day and a half to merge. So a timestamp-only PR can still appear, at most once every 2 days, and only when nothing real changed in between.
+
+**Tidewatch.** The paused report was the only alarm on the collector, so the watchdog now checks on every trigger that a collector run started in the last 2 hours and that fewer than 3 failed in 6 hours (`scripts/watchdog/tidewatch-check.mjs`).
+
+**Parity.** `parity-gate` is a required check, so the workflow still runs and reports on every PR. Its path filter no longer counts web pages, API routes and social images the app does not render; web components and libraries still count, because the parity baselines are the only visual check on the shared reader.
+
+**Why.** About 26 visitors a week. These lanes ran green with no visible output and hid the ones that matter.
+
+**Alternatives.** Deleting the crons (several edits to resume, and it does not cover the clock or `workflow_run`); disabling workflows in the GitHub UI (no record in the repo).
+
+**Reversal.** `node scripts/ops/set-switch.mjs <SWITCH> true --reason "..."`.
 
 ---
 
