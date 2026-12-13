@@ -1,10 +1,9 @@
 // The TikTok adapter through the REAL connector (platforms-tiktok.mjs), with the
 // connector's own fake Zernio behind fetch.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { KEY, PUBLIC_URL, fakeZernio, mp4, post } from './fake-zernio.test-helper.ts';
+import { KEY, PUBLIC_URL, fakeZernio, mp4, post, tempVideo } from './fake-zernio.test-helper.ts';
 import { postTikTokVideo } from './platforms-tiktok.mjs';
 import { tiktokAdapter } from './platforms-reel.mjs';
-import { tempVideo } from './fake-zernio.test-helper.ts';
 import { reelUrl, sha256 } from './reel-store.mjs';
 import { reelItem } from './reel-test-item.ts';
 
@@ -25,7 +24,10 @@ function world(routes: object = {}) {
 }
 const failing = async (ctx: object, handle?: object) => (await adapter.publish(ctx as never, handle as never).catch((e: unknown) => e)) as Err;
 const created = (entry: object) => ({ create: { status: 201, body: { post: post({ platformPostUrl: undefined, ...entry }) } }, read: { status: 200, body: { post: post({ platformPostUrl: undefined, ...entry }) } } });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 describe('tiktok, through the real connector', () => {
   it('posts once, under the key of the piece', async () => {
@@ -63,9 +65,18 @@ describe('tiktok, through the real connector', () => {
     ['without an answer', { create: 'network' }, { code: 'POST_UNCONFIRMED', pending: false }],
     ['waiting for its address', created({ status: 'published' }), { code: 'ADDRESS_PENDING', pending: true }],
   ])('a post %s may be live', async (_n, routes, expected) => {
-    const { ctx, keys } = world(routes);
+    const { ctx, keys, fake } = world(routes);
+    const start = fake.clock.now;
+    vi.spyOn(Date, 'now').mockImplementation(() => fake.clock.now); // the adapter runs on the real clock
     expect(await failing(ctx)).toMatchObject({ ambiguous: true, ...expected });
+    expect(fake.clock.now - start).toBeLessThanOrEqual(9 * 60_000); // the connector alone would take up to 20
     expect(keys()).toEqual([FIRST]);
+  });
+
+  it('an error that does not say whether it was posted counts as perhaps live', async () => {
+    const { ctx } = world();
+    const silent = tiktokAdapter(async () => ({ postTikTokVideo: async () => { throw new Error('boom'); } }) as never);
+    await expect(silent.publish(ctx as never)).rejects.toMatchObject({ ambiguous: true, nextHandle: { keyNo: 1 } });
   });
 
   it('is looked up by its key and never created a second time', async () => {
