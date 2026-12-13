@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 101
 
 ## Taylor Swift Celebrates Her 37th Birthday Reflecting on Her Career
 
@@ -83,14 +83,6 @@ Stories: 103
 - sources:
   - [unverified] The Mercury News — https://www.mercurynews.com/2026/12/13/horoscopes-december-13-2026-taylor-swift-your-voice-will-carry-weight/
 
-## Taylor Swift's Attendance at Chiefs Game and Birthday Plans
-
-- first seen: 2026-12-13 11:56 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Reports suggest Taylor Swift may be in Cincinnati for the Chiefs game. Additionally, there are details about her birthday plans. No official confirmation of her attendance has been made yet.
-- sources:
-  - [unverified] Diario AS — https://en.as.com/nfl/is-taylor-swift-in-cincinnati-for-the-chiefs-game-today-what-we-know-about-the-singers-birthday-plans-f202612-n/
-
 ## Review Highlights Taylor Swift's Exceptional Stage Presence
 
 - first seen: 2026-12-13 11:56 UTC | category: tour | importance: 5
@@ -98,6 +90,15 @@ Stories: 103
 - summary: A new YouTube review emphasizes Taylor Swift's remarkable stage presence during her performances, describing it as 'unreal.' The video showcases her ability to engage with the audience effectively.
 - sources:
   - [unverified] Howl.Link — https://t.co/3zdRr95rn6
+
+## Taylor Swift's Attendance at Chiefs Game and Birthday Plans
+
+- first seen: 2026-12-13 11:56 UTC | category: sighting | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: Reports suggest Taylor Swift may be in Cincinnati for the Chiefs game. Additionally, there are details about her birthday plans. No official confirmation of her attendance has been made yet.
+- sources:
+  - [unverified] Diario AS — https://en.as.com/nfl/is-taylor-swift-in-cincinnati-for-the-chiefs-game-today-what-we-know-about-the-singers-birthday-plans-f202612-n/
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/13/will-taylor-swift-be-at-the-chiefs-vs-bengals-game-what-we-know-about-her-attendance-today.html
 
 ## Swifties Call for Shutdown of Taylor Swift Snark Subreddit
 
@@ -159,10 +160,11 @@ Stories: 103
 ## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
 
 - first seen: 2026-12-13 05:37 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Travis Kelce's recent two-word comment on Instagram has led to speculation regarding Taylor Swift's potential pregnancy. Details remain unclear as fans discuss the implications of his remark.
 - sources:
   - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/music/news/did-travis-kelce-hint-at-taylor-swifts-pregnancy-nfl-stars-two-word-instagram-comment-on-a-podcast-clip-has-fans-divided/articleshow/136692323.cms
+  - [unverified] WKYC — https://www.wkyc.com/video/entertainment/music/rock-hall/clevelands-rock-roll-hall-of-fame-celebrates-taylor-swifts-birthday/95-d3fbe58c-16eb-4269-b961-e6301e9af188
 
 ## Bengals-Chiefs Game Information
 
@@ -853,19 +855,3 @@ Stories: 103
 - summary: Randy Newman has released a new song that draws inspiration from Taylor Swift. The debut was reported by Stereogum.
 - sources:
   - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2534481/randy-newman-debuts-new-song-about-taylor-swift/music/
-
-## Taylor Swift's Bib Dress Creates Buzz Among Fans
-
-- first seen: 2026-12-10 15:25 UTC | category: fashion | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Fans react enthusiastically to Taylor Swift's bedazzled bib dress, calling it an 'Easter egg'. The outfit has generated significant attention as part of her latest public appearance.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/news/taylor-swifts-bedazzled-bib-dress-sends-fans-into-a-frenzy-this-is-an-easter-egg
-
-## Travis Kelce Praises Taylor Swift's Football Knowledge
-
-- first seen: 2026-12-10 15:25 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce has stated that his wife, Taylor Swift, possesses a significant understanding of football, indicating that she knows more about the sport than many fans. This highlights their connection through shared interests.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-says-wife-taylor-053525784.html
