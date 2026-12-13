@@ -2,7 +2,9 @@
 // names every moment goes by: its id (scripts/lib/moment-ids.mjs) and its slug
 // (scripts/lib/story-slug.mjs). `seedRoot` is a `supabase/seed` directory, the
 // working tree's by default, so the same code can read a second copy of the
-// seed taken from another commit (scripts/check-story-urls.mjs).
+// seed taken from another commit (scripts/check-story-urls.mjs). `read` gives the
+// default export of one file: by default it is imported, so its code runs here.
+// A caller that does not trust the files passes data it got in another way.
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -16,14 +18,14 @@ export const LEDGER_FILE = 'story-ledger.mjs';
 const importDefault = async (file) => (await import(pathToFileURL(file).href)).default;
 
 /** Era files of a seed tree, by file name: `[{ file, eraSlug, eraId, items }]`. */
-export async function loadEraFiles(seedRoot = SEED_ROOT) {
+export async function loadEraFiles(seedRoot = SEED_ROOT, read = importDefault) {
   const dir = path.join(seedRoot, 'content');
   const names = readdirSync(dir)
     .filter((name) => name.endsWith('.mjs') && !name.startsWith('_'))
     .sort();
   const files = [];
   for (const file of names) {
-    const data = await importDefault(path.join(dir, file));
+    const data = await read(path.join(dir, file));
     const eraSlug = data?.eraSlug ?? file.slice(0, -'.mjs'.length);
     files.push({ file, eraSlug, eraId: eraIdOf(eraSlug), items: data?.items ?? [] });
   }
@@ -31,19 +33,19 @@ export async function loadEraFiles(seedRoot = SEED_ROOT) {
 }
 
 /** The story ledger of a seed tree: `{ aliases: { name: slug }, gone: { slug: { on, reason } } }`. */
-export async function loadLedger(seedRoot = SEED_ROOT) {
+export async function loadLedger(seedRoot = SEED_ROOT, read = importDefault) {
   const file = path.join(seedRoot, LEDGER_FILE);
-  const data = existsSync(file) ? await importDefault(file) : null;
+  const data = existsSync(file) ? await read(file) : null;
   return { aliases: { ...(data?.aliases ?? {}) }, gone: { ...(data?.gone ?? {}) } };
 }
 
 /** Slugs of the video catalogue: a moment may not take one (spec §3.2). */
-export async function loadVideoSlugs(seedRoot = SEED_ROOT) {
+export async function loadVideoSlugs(seedRoot = SEED_ROOT, read = importDefault) {
   const dir = path.join(seedRoot, 'videos');
   if (!existsSync(dir)) return [];
   const slugs = [];
   for (const name of readdirSync(dir).filter((n) => n.endsWith('.mjs') && !n.startsWith('_'))) {
-    const data = await importDefault(path.join(dir, name));
+    const data = await read(path.join(dir, name));
     for (const video of data?.videos ?? [])
       if (typeof video?.slug === 'string') slugs.push(video.slug);
   }
@@ -95,10 +97,10 @@ export function resolver(moments, ledger) {
  * `{ files, moments, ledger, videoSlugs, hasLedger }`. A slug the rule gives
  * never lands on a video's slug or a retired name.
  */
-export async function loadTree(seedRoot = SEED_ROOT) {
-  const files = await loadEraFiles(seedRoot);
-  const ledger = await loadLedger(seedRoot);
-  const videoSlugs = await loadVideoSlugs(seedRoot);
+export async function loadTree(seedRoot = SEED_ROOT, read = importDefault) {
+  const files = await loadEraFiles(seedRoot, read);
+  const ledger = await loadLedger(seedRoot, read);
+  const videoSlugs = await loadVideoSlugs(seedRoot, read);
   const reserved = [...videoSlugs, ...Object.keys(ledger.aliases), ...Object.keys(ledger.gone)];
   return {
     files,

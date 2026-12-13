@@ -44,9 +44,10 @@ function rank(piece, group, day, { events, pieces, site }) {
   return score;
 }
 
-/** `{ post, refused }` for one day: the best post any group may have, or null and the reasons. */
+/** `{ post, refused, due }` for one day: the best post any group may have, or null, the reasons, and the groups that could have had one. */
 export function pickCard({ day, now, events, stories, groups, pieces = PIECES }) {
   const refused = [];
+  const due = [];
   const world = { events, groups, pieces };
   const order = [...groups].sort((a, b) => lastPostDaysAgo(b, day, events) - lastPostDaysAgo(a, day, events) || 0);
   for (const group of order) {
@@ -54,6 +55,7 @@ export function pickCard({ day, now, events, stories, groups, pieces = PIECES })
     if (against.length) { refused.push({ group: group.id, reasons: against }); continue; }
     if (waitsForSaturday(group, day, events)) { refused.push({ group: group.id, reasons: ['waits for Saturday'] }); continue; }
     if (keepFree(group, day, world)) { refused.push({ group: group.id, reasons: ['kept free for a dated piece'] }); continue; }
+    if (isDue(group, day, events, groups)) due.push(group.id);
     const site = siteReasons(group, day, events, now).length === 0;
     const ranked = pieces
       .filter((piece) => inSeason(piece, day))
@@ -62,12 +64,12 @@ export function pickCard({ day, now, events, stories, groups, pieces = PIECES })
     for (const { piece } of ranked) {
       for (const wording of piece.wordings.keys()) {
         const { post, reasons } = buildPost({ group, groups, piece, wording, day, now, events, stories, site: site && canCarrySiteLine(piece) });
-        if (post) return { post, refused };
+        if (post) return { post, refused, due };
         refused.push({ group: group.id, piece: piece.id, reasons });
       }
     }
   }
-  return { post: null, refused };
+  return { post: null, refused, due };
 }
 
 /** A plan for `days` days that assumes every card is posted. It writes nothing and offers nothing. */
