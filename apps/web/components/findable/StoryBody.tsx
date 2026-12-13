@@ -94,6 +94,21 @@ export function StoryBody({
         <ConfidenceBanner confidence={item.confidence} outlet={chipOutlet(item.sources?.[0])} />
       )}
       {playable && <MomentVideo video={playable} priority={!nested} />}
+      {/* The poster above plays through a script. Without one it cannot, so the video gets a plain link. */}
+      {playable && (
+        <noscript>
+          <p className="mt-3 text-sm">
+            <a
+              href={`https://www.youtube.com/watch?v=${playable.youtubeId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-block py-1 ${textLink}`}
+            >
+              Watch “{playable.title}” on YouTube
+            </a>
+          </p>
+        </noscript>
+      )}
       {lead && (
         <div className="mt-6">
           <StoryFigure img={lead} title={item.title} lead={!nested && !playable} />
@@ -114,6 +129,22 @@ export function StoryBody({
             <StoryFigure key={`${img.url}-${i}`} img={img} title={item.title} />
           ))}
       </div>
+
+      {/* The reader embeds the post a moment is about; this page loads nothing from a third party,
+          so it links to the post instead: a story built on a post always shows where to read it. */}
+      {item.socialPost && (
+        <p className="mt-8 text-sm leading-relaxed text-[color:var(--era-ink-soft)]">
+          {item.socialPost.label}{' '}
+          <a
+            href={`https://www.instagram.com/p/${item.socialPost.shortcode}/`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-block py-0.5 text-[color:var(--era-ink)] ${textLink}`}
+          >
+            See the post on Instagram
+          </a>
+        </p>
+      )}
 
       {hasRumors && item.rumors && <RumorSection rumors={item.rumors} />}
       {item.confidence && <ConfidenceNote confidence={item.confidence} />}

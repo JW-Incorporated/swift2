@@ -673,8 +673,15 @@ Rules that must survive edits:
   `/?item=<slug>`, `/?guide=`, `/?lens=`). Nothing redirects, and those query
   URLs keep `/` as their canonical. Links between findable pages go to the
   pages (`/era/<id>`, `/story/<slug>`), never to a query URL.
-- **A sub-confirmed moment keeps its "Unconfirmed"/"Debunked" qualifier** on
-  the page, as on the feed card. `era.lyric` is not printed.
+- **A sub-confirmed moment is labelled wherever its headline is printed**,
+  not only under its chip on its own page: first in the page title, the
+  preview titles and descriptions and the structured data, on its share card
+  (always the card, never its photo), in the `?item=` preview, and beside the
+  headline in every list row and card. The words come from
+  `packages/experience/src/confidence-copy.ts`; a new place that prints a
+  headline uses `qualifiedHeadline` or the `Qualifier` chip, and
+  `app/story/[slug]/labels.test.tsx` fails if one does not. `era.lyric` is
+  not printed.
 - **The crawl path from `/`** is the era row in `HomeFooter`, shown on the
   era stream only. Do not move it into the shared `SiteFooter`: the app would
   hand a `/era/` link to the browser, and the parity gate compares that footer.

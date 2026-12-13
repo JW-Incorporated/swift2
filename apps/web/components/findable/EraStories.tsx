@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Era } from '@swift2/experience';
 import { eraPhrase, storyPath, type EraPageStory } from '@/lib/longlive/findable';
-import { eyebrow, sectionHeading } from './shared';
+import { Qualifier, eyebrow, sectionHeading } from './shared';
 
 // Every story of the era, each a plain link to its own page
 // (docs/specs/2026-12-12-findable-pages.md §6.5): the list a crawler follows
@@ -39,6 +39,7 @@ export function EraStories({ era, stories }: { era: Era; stories: EraPageStory[]
               <Link href={storyPath(story.key)} prefetch={false}>
                 {story.title}
               </Link>
+              {story.qualifier ? <Qualifier label={story.qualifier} /> : null}
             </li>
           ))}
         </ol>

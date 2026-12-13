@@ -1,9 +1,11 @@
 import {
   ERAS,
   THREADS,
+  confidenceLabel,
   getEra,
   hasRealPrimaryImage,
   primaryImageRef,
+  qualifiedHeadline,
   type ContentItem,
   type Era,
 } from '@swift2/experience';
@@ -92,6 +94,8 @@ export function storyNames(): string[] {
 
 export interface StoryPageMeta {
   title: string;
+  /** The headline as a preview or structured data prints it: "Unconfirmed: …" for a sub-confirmed story. */
+  headline: string;
   description: string;
   /** Site-relative canonical path. */
   path: string;
@@ -105,13 +109,22 @@ const MAX_DESCRIPTION = 160;
 export function storyPageMeta(item: ContentItem): StoryPageMeta {
   const year = item.date.slice(0, 4);
   // A headline that never says whose story it is gets her name, so the title stands on its own in a result list.
+  // A sub-confirmed story says so first, in every line a result list or a shared link shows: these
+  // are read without the page, so its chip cannot speak for them (docs/decisions.md 2026-07-19).
+  const headline = qualifiedHeadline(item);
+  const label = confidenceLabel(item.confidence);
   const title = /\bTaylor\b/.test(item.title)
-    ? `${item.title} (${year}) — Long Live`
-    : `${item.title} — Taylor Swift, ${year} — Long Live`;
-  const photo = hasRealPrimaryImage(item) ? primaryImageRef(item) : undefined;
+    ? `${headline} (${year}) — Long Live`
+    : `${headline} — Taylor Swift, ${year} — Long Live`;
+  // Its photo would pass for proof on its own, so it is shared as the card, which carries the label.
+  const photo = !label && hasRealPrimaryImage(item) ? primaryImageRef(item) : undefined;
   return {
     title,
-    description: clampOnWord(`${item.dateLabel}: ${item.summary}`, MAX_DESCRIPTION),
+    headline,
+    description: clampOnWord(
+      `${label ? `${label}. ` : ''}${item.dateLabel}: ${item.summary}`,
+      MAX_DESCRIPTION,
+    ),
     path: storyPath(storyKey(item)),
     indexable: isIndexableStory(item),
     // The moment's own photo when it has a real one, else the same card the `?item=` unfurl shows (§6.3).
@@ -119,7 +132,7 @@ export function storyPageMeta(item: ContentItem): StoryPageMeta {
       ? { url: photo.url, alt: photo.caption ?? item.title, card: false }
       : {
           url: `/api/og?item=${encodeURIComponent(storyKey(item))}`,
-          alt: `Long Live card: ${item.title} (${getEra(item.eraId).name} · ${item.dateLabel})`,
+          alt: `Long Live card: ${label ? `${label}. ` : ''}${item.title} (${getEra(item.eraId).name} · ${item.dateLabel})`,
           card: true,
         },
   };
@@ -184,6 +197,7 @@ export function storyPageJsonLd(
   meta: StoryPageMeta,
 ): Record<string, unknown> {
   const { item, era } = model;
+  const label = confidenceLabel(item.confidence);
   const url = `${CANONICAL_ORIGIN}${meta.path}`;
   const site = { '@type': 'WebSite', name: 'Long Live', url: `${CANONICAL_ORIGIN}/` };
   const desk = { '@type': 'Organization', name: 'Long Live', url: `${CANONICAL_ORIGIN}/` };
@@ -195,8 +209,8 @@ export function storyPageJsonLd(
         '@id': url,
         url,
         mainEntityOfPage: url,
-        headline: item.title,
-        description: item.summary,
+        headline: meta.headline,
+        description: label ? `${label}. ${item.summary}` : item.summary,
         inLanguage: 'en',
         // The event's date is not a publication date: stated only when the day it went live is on record.
         ...(item.publishedOn
@@ -217,7 +231,7 @@ export function storyPageJsonLd(
             name: era.name,
             item: `${CANONICAL_ORIGIN}${eraPath(era.id)}`,
           },
-          { '@type': 'ListItem', position: 3, name: item.title, item: url },
+          { '@type': 'ListItem', position: 3, name: meta.headline, item: url },
         ],
       },
     ],

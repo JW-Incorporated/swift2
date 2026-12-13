@@ -17,10 +17,17 @@ export const sectionHeading =
 export const navLink = `rounded-sm py-2 transition-colors hover:text-[color:var(--era-ink)] ${focusRing}`;
 export const buttonLink = `inline-flex min-h-12 items-center justify-center rounded-full bg-[color:var(--era-accent)] px-7 py-3 text-base font-semibold text-[color:var(--era-accent-fg)] transition-opacity hover:opacity-90 ${focusRing}`;
 
-/** "Unconfirmed" / "Debunked" beside a sub-confirmed moment (docs/decisions.md 2026-07-19). */
+/**
+ * "Unconfirmed" / "Debunked" beside a sub-confirmed moment (docs/decisions.md 2026-07-19). It goes
+ * wherever such a headline is printed away from its own page: a list row, a card, a related link.
+ * `data-qualifier` is what `labels.test.tsx` looks for beside every one of them.
+ */
 export function Qualifier({ label }: { label: string }) {
   return (
-    <span className="ml-3 inline-flex rounded-full border border-dashed border-[color:var(--era-accent-text)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[color:var(--era-accent-text)]">
+    <span
+      data-qualifier={label}
+      className="ml-3 inline-flex rounded-full border border-dashed border-[color:var(--era-accent-text)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[color:var(--era-accent-text)]"
+    >
       {label}
     </span>
   );
@@ -67,6 +74,8 @@ export interface Neighbour {
   href: string;
   title: string;
   detail: string;
+  /** "Unconfirmed" / "Debunked", for a sub-confirmed story. */
+  qualifier?: string;
 }
 
 /** The page before and the page after, as two cards. */
@@ -95,7 +104,10 @@ export function NeighbourLinks({
             prefetch={false}
             className={`era-card rounded-2xl border p-5 ${focusRing}`}
           >
-            <span className={kicker}>&larr; {before}</span>
+            <span className={kicker}>
+              &larr; {before}
+              {previous.qualifier ? <Qualifier label={previous.qualifier} /> : null}
+            </span>
             <span className="mt-1 block font-era text-xl font-semibold">{previous.title}</span>
             <span className="block text-sm text-[color:var(--era-ink-soft)]">
               {previous.detail}
@@ -110,7 +122,9 @@ export function NeighbourLinks({
             prefetch={false}
             className={`era-card rounded-2xl border p-5 sm:text-right ${focusRing}`}
           >
-            <span className={kicker}>{after} &rarr;</span>
+            <span className={kicker}>
+              {next.qualifier ? <Qualifier label={next.qualifier} /> : null} {after} &rarr;
+            </span>
             <span className="mt-1 block font-era text-xl font-semibold">{next.title}</span>
             <span className="block text-sm text-[color:var(--era-ink-soft)]">{next.detail}</span>
           </Link>

@@ -16,7 +16,7 @@ import { CONTENT } from '@/lib/longlive/content';
 import { findablePaths } from '@/lib/longlive/findable';
 import { findStory, storyKey, storyNames } from '@/lib/longlive/story';
 import { TestHostProvider } from '@/lib/test-host';
-import { isWithdrawnStoryPath, proxy } from '@/proxy';
+import { decodedPathname, isWithdrawnStoryPath, proxy } from '@/proxy';
 import Page, { generateMetadata, generateStaticParams } from './page';
 
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
@@ -45,6 +45,36 @@ describe('a withdrawn story', () => {
     expect(gone.headers.get('x-middleware-rewrite')).toBe(
       'http://localhost/story/a-story-we-withdrew',
     );
+  });
+
+  // The router decodes a name before the page sees it, so an escaped spelling renders the same
+  // "no longer here" page; without the same decoding here it would go out as a 200.
+  it('is still a 410 when its name is written with percent-escapes', () => {
+    for (const path of [
+      '/story/a%2Dstory%2Dwe%2Dwithdrew',
+      '/story/%61-story-we-withdrew',
+      '/story/withdrawn%2dwith%2dno%2dera',
+    ]) {
+      expect(isWithdrawnStoryPath(path), path).toBe(true);
+      const gone = proxy(new NextRequest(`http://localhost${path}`));
+      expect(gone.status, path).toBe(410);
+      expect(gone.headers.get('x-middleware-rewrite')).toBe(`http://localhost${path}`);
+    }
+  });
+
+  // The router throws on a malformed escape while matching `/story/[slug]` or `/era/[eraId]`,
+  // which reached the visitor as a 500. It names nothing: the not-found page, with a 404.
+  it('answers a malformed escape with the not-found page, not a server error', () => {
+    for (const path of ['/story/%', '/era/%', '/%', '/story/%E0%A4%A', '/era/%zz']) {
+      expect(decodedPathname(path), path).toBeUndefined();
+      expect(isWithdrawnStoryPath(path), path).toBe(false);
+      const missing = proxy(new NextRequest(`http://localhost${path}`));
+      expect(missing.status, path).toBe(404);
+      expect(missing.headers.get('x-middleware-rewrite')).toBe('http://localhost/_not-found');
+      expect(missing.headers.get('Content-Security-Policy')).toBeTruthy();
+      expect(missing.headers.get('x-frame-options')).toBe('DENY');
+    }
+    expect(decodedPathname('/era/r%65d')).toBe('/era/red');
   });
 
   it('leaves every other address alone: a live story, an unknown one, a lookalike path', () => {

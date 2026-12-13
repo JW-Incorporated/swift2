@@ -1,4 +1,11 @@
-import { THREADS, getEra, getThread, resolveTrackKey } from '@swift2/experience';
+import {
+  THREADS,
+  confidenceLabel,
+  getEra,
+  getThread,
+  qualifiedHeadline,
+  resolveTrackKey,
+} from '@swift2/experience';
 import type { OgCardCopy } from '@/lib/longlive/og-card';
 import { getContentItemByIdOrSlug } from '@/lib/longlive/content';
 import '@/lib/longlive/vault-wiring';
@@ -65,7 +72,7 @@ function target(param: string, card: OgCardCopy, description = card.subtitle, ti
     title: clampOnWord(title, MAX_TITLE),
     description: clampOnWord(description, MAX_DESCRIPTION),
     path: `/?${param}`,
-    imageAlt: card.kicker === 'Long Live' ? `Long Live card: ${card.title}` : `Long Live card: ${card.title} (${card.kicker})`,
+    imageAlt: `Long Live card: ${card.stamp ? `${card.stamp}. ` : ''}${card.title}${card.kicker === 'Long Live' ? '' : ` (${card.kicker})`}`,
   };
 }
 
@@ -89,7 +96,11 @@ export function resolveShareTarget(params: ShareParams): ShareTarget | null {
   if (item) {
     const era = getEra(item.eraId);
     // The slug is the moment's permanent name; its id changes with the headline (spec §3.1).
-    return target(`item=${enc(item.slug ?? item.id)}`, { kicker: `${era.name} · ${item.dateLabel}`, title: item.title, subtitle: item.summary });
+    // A sub-confirmed moment says so in the title, first in the description and on the card itself:
+    // a preview is read without the page, so the reader's chip cannot speak for it.
+    const label = confidenceLabel(item.confidence);
+    const card = { kicker: `${era.name} · ${item.dateLabel}`, title: item.title, subtitle: item.summary, ...(label ? { stamp: label } : {}) };
+    return target(`item=${enc(item.slug ?? item.id)}`, card, label ? `${label}. ${item.summary}` : item.summary, qualifiedHeadline(item));
   }
 
   const track = song ? resolveTrackKey(song) : null;

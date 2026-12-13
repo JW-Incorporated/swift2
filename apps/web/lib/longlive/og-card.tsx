@@ -15,9 +15,53 @@ export interface OgCardCopy {
    * generic "Long Live" brand lockup once a real feature is known. */
   title: string;
   subtitle: string;
+  /** "Reported — not confirmed" and the like, for a sub-confirmed moment: printed over everything else. */
+  stamp?: string;
 }
 
-export function renderOgCard({ kicker, title, subtitle }: OgCardCopy, headers?: Record<string, string>): ImageResponse {
+// A feature's name is a word or two; a moment's headline is a sentence, and so is its summary. The
+// title steps down with its length and both are cut on a word, so neither can run into the other.
+const TITLE_STEPS: [maxChars: number, fontSize: number][] = [
+  [14, 148],
+  [28, 110],
+  [50, 84],
+  [80, 62],
+];
+const TITLE_MIN_SIZE = 52;
+const TITLE_MAX_CHARS = 110;
+const SUBTITLE_MAX_CHARS = 130;
+
+function cut(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const head = text.slice(0, max + 1);
+  const space = head.lastIndexOf(' ');
+  return `${(space > 0 ? head.slice(0, space) : text.slice(0, max)).replace(/[\s,;:.\-–—]+$/, '')}…`;
+}
+
+export interface OgCardLayout {
+  title: string;
+  titleSize: number;
+  titleLineHeight: number;
+  subtitle: string;
+}
+
+export function ogCardLayout(copy: OgCardCopy): OgCardLayout {
+  const title = cut(copy.title, TITLE_MAX_CHARS);
+  const step = TITLE_STEPS.find(([maxChars]) => title.length <= maxChars);
+  const long = title.length > 28;
+  return {
+    title,
+    titleSize: step ? step[1] : TITLE_MIN_SIZE,
+    // A headline runs to two or three lines; a feature's name keeps the tight setting it always had.
+    titleLineHeight: long ? 1.08 : 1,
+    // Beside a feature's name the subtitle is one line of copy; under a headline it is cut to two lines.
+    subtitle: long ? cut(copy.subtitle, SUBTITLE_MAX_CHARS) : copy.subtitle,
+  };
+}
+
+export function renderOgCard(copy: OgCardCopy, headers?: Record<string, string>): ImageResponse {
+  const { kicker, stamp } = copy;
+  const { title, titleSize, titleLineHeight, subtitle } = ogCardLayout(copy);
   return new ImageResponse(
     <div
       style={{
@@ -31,6 +75,24 @@ export function renderOgCard({ kicker, title, subtitle }: OgCardCopy, headers?: 
         padding: '80px',
       }}
     >
+      {stamp ? (
+        <div
+          style={{
+            display: 'flex',
+            fontSize: 30,
+            fontWeight: 700,
+            letterSpacing: 4,
+            textTransform: 'uppercase',
+            color: '#2a1405',
+            background: '#ffd45e',
+            borderRadius: 999,
+            padding: '10px 28px',
+            marginBottom: 30,
+          }}
+        >
+          {stamp}
+        </div>
+      ) : null}
       <div
         style={{
           display: 'flex',
@@ -48,10 +110,10 @@ export function renderOgCard({ kicker, title, subtitle }: OgCardCopy, headers?: 
       <div
         style={{
           display: 'flex',
-          fontSize: title.length > 14 ? 110 : 148,
+          fontSize: titleSize,
           fontWeight: 700,
           color: '#ffe9d0',
-          lineHeight: 1,
+          lineHeight: titleLineHeight,
           textAlign: 'center',
         }}
       >

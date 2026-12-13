@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ERAS, hasRealPrimaryImage } from '@swift2/experience';
+import { ERAS, confidenceLabel, hasRealPrimaryImage } from '@swift2/experience';
 
 import sitemap from '@/app/sitemap';
 import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
@@ -25,6 +25,9 @@ import {
 const DAMAGED_TEXT = /\uFFFD|\u00E2\u20AC|\u00C3[\u0080-\u00BF]/;
 const covered = CONTENT.filter((item) => coverOf(item));
 const metas = stories().map((item) => ({ item, meta: storyPageMeta(item) }));
+/** A story below the confirmed tier is shared as the labelled card, never as its photo (labels.test.tsx). */
+const sharesPhoto = (item: (typeof CONTENT)[number]) =>
+  hasRealPrimaryImage(item) && !confidenceLabel(item.confidence);
 const textLength = (item: (typeof CONTENT)[number]) =>
   item.summary.length + item.body.reduce((n, para) => n + para.length, 0);
 
@@ -105,7 +108,9 @@ describe('story pages: every page is distinct', () => {
     ];
     expect(new Set(descriptions).size).toBe(descriptions.length);
     for (const { item, meta } of metas) {
-      expect(meta.description.startsWith(`${item.dateLabel}: `), item.id).toBe(true);
+      const label = confidenceLabel(item.confidence);
+      const opening = `${label ? `${label}. ` : ''}${item.dateLabel}: `;
+      expect(meta.description.startsWith(opening), item.id).toBe(true);
       expect(meta.description.length, item.id).toBeGreaterThanOrEqual(40);
       expect(meta.description.length, item.id).toBeLessThanOrEqual(161);
     }
@@ -120,10 +125,10 @@ describe('story pages: every page is distinct', () => {
     }
   });
 
-  it('uses the moment’s own photo as its share image when it has a real one, else the site card', () => {
+  it('uses an established moment’s own photo as its share image when it has a real one, else the site card', () => {
     for (const { item, meta } of metas) {
       expect(meta.path).toBe(`/story/${storyKey(item)}`);
-      if (hasRealPrimaryImage(item)) {
+      if (sharesPhoto(item)) {
         expect(meta.ogImage.card, item.id).toBe(false);
         expect(item.images.map((img) => img.url)).toContain(meta.ogImage.url);
         expect(meta.ogImage.url).not.toMatch(/^\/eras\//);
@@ -281,7 +286,7 @@ describe('storyPageJsonLd', () => {
       const { story } = article(item);
       expect(story.datePublished, item.id).toBe(item.publishedOn);
       expect(story.dateModified, item.id).toBe(item.publishedOn);
-      expect('image' in story, item.id).toBe(hasRealPrimaryImage(item));
+      expect('image' in story, item.id).toBe(sharesPhoto(item));
       expect(story['@type']).toBe('Article');
     }
   });

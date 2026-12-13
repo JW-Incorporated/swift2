@@ -1,5 +1,5 @@
 import { AlertTriangle } from 'lucide-react';
-import { isSubConfirmed, type Confidence, type SubConfirmed } from '@swift2/experience';
+import { CONFIDENCE_BANNER, isSubConfirmed, type Confidence } from '@swift2/experience';
 import { outletLabel } from '@swift2/shared';
 
 /** Vault sources often carry the article's headline as `name`; a chip wants
@@ -18,36 +18,9 @@ export function chipOutlet(source?: { name?: string; url: string }): string | un
 // no longer pushes the story below the fold (owner 2026-11-09: "I want them
 // both to look the same" — the same chip + footer treatment the live news
 // detail uses, `era/CurrentItemDetail.tsx`). This replaced the 2026-07-19
-// full-width dashed box. Keyed by SubConfirmed (derived in types.ts from the
-// same tuple as CONFIRMED_TIER), so moving a value across the tier is a
-// compile error here, not a runtime undefined.
-const CONFIDENCE_BANNER: Record<SubConfirmed, { label: string; blurb: string }> = {
-  reputable_reporting: {
-    label: 'Reported — not confirmed',
-    blurb: 'Press reporting. Not confirmed by Taylor, her team, or an official source.',
-  },
-  strong_fan_consensus: {
-    label: 'Rumor — unconfirmed',
-    blurb: 'Widely believed by fans, but never confirmed.',
-  },
-  plausible: {
-    label: 'Rumor — unconfirmed',
-    blurb: 'A plausible but unconfirmed claim.',
-  },
-  clowning: {
-    label: 'Rumor — unconfirmed',
-    blurb: 'Fans are joking-but-hoping. Nothing here is confirmed.',
-  },
-  disproven: {
-    label: 'Debunked',
-    blurb: 'This claim has been disproven.',
-  },
-  joke_meme: {
-    label: 'Joke / meme — not a real claim',
-    blurb: 'Circulating as a joke, not as fact.',
-  },
-};
-
+// full-width dashed box. The words live in `CONFIDENCE_BANNER`
+// (packages/experience/src/confidence-copy.ts), shared with every other place
+// that prints a sub-confirmed headline.
 /**
  * The sub-confirmed chip: a small dashed pill directly under the title, on
  * the era's own tokens (no hard-coded colors, per docs/longlive-experience.md

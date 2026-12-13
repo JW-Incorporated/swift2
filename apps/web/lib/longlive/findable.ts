@@ -1,4 +1,10 @@
-import { ERAS, type Era, type TrackNote } from '@swift2/experience';
+import {
+  ERAS,
+  confidenceQualifier,
+  type ConfidenceQualifier,
+  type Era,
+  type TrackNote,
+} from '@swift2/experience';
 import { CANONICAL_ORIGIN } from '../canonical-origin';
 import { contentForEra } from './content';
 import { eraPageMoments, type EraPageMoment } from './era-page-moments';
@@ -84,6 +90,8 @@ export interface EraPageStory {
   date: string;
   dateLabel: string;
   title: string;
+  /** "Unconfirmed" / "Debunked", for a sub-confirmed story. */
+  qualifier?: ConfidenceQualifier;
 }
 
 function trackGaps(tracks: TrackNote[]): number[] {
@@ -115,6 +123,7 @@ export function eraPageModel(era: Era): EraPageModel {
       date: item.date,
       dateLabel: item.dateLabel,
       title: item.title,
+      qualifier: confidenceQualifier(item.confidence),
     })),
   };
 }

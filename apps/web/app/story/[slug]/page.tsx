@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     // Below the §4.1 floor the page still works and its links still count.
     ...(meta.indexable ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
-      title: found.item.title,
+      title: meta.headline,
       description: meta.description,
       type: 'article',
       siteName: 'Long Live',
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: found.item.title,
+      title: meta.headline,
       description: meta.description,
       images,
     },

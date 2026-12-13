@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PERSONAS, getEra, type ContentItem } from '@swift2/experience';
+import { PERSONAS, confidenceQualifier, getEra, type ContentItem } from '@swift2/experience';
 import { SignificanceBadge } from '@swift2/ui/reader/era/SignificanceBadge';
 import { TAG_META } from '@swift2/ui/reader/lib/tags';
 import { eraStyle } from '@swift2/ui/reader/lib/theme';
@@ -9,6 +9,7 @@ import { storyKey, type StoryPageModel } from '@/lib/longlive/story';
 import { StoryBody } from './StoryBody';
 import {
   NeighbourLinks,
+  Qualifier,
   SiteHeader,
   SkipLink,
   buttonLink,
@@ -50,7 +51,12 @@ function Byline({ item }: { item: ContentItem }) {
 }
 
 const storyNeighbour = (item?: ContentItem) =>
-  item && { href: storyPath(storyKey(item)), title: item.title, detail: item.dateLabel };
+  item && {
+    href: storyPath(storyKey(item)),
+    title: item.title,
+    detail: item.dateLabel,
+    qualifier: confidenceQualifier(item.confidence),
+  };
 
 export function StoryPage({ model }: { model: StoryPageModel }) {
   const { item, era, covered, related, threads, previous, next } = model;
@@ -168,6 +174,9 @@ export function StoryPage({ model }: { model: StoryPageModel }) {
                       <p className="text-xs uppercase tracking-widest text-[color:var(--era-ink-soft)]">
                         {getEra(other.eraId).name} ·{' '}
                         <time dateTime={other.date}>{other.dateLabel}</time>
+                        {confidenceQualifier(other.confidence) ? (
+                          <Qualifier label={confidenceQualifier(other.confidence)!} />
+                        ) : null}
                       </p>
                       <Link
                         href={storyPath(storyKey(other))}
