@@ -28,7 +28,23 @@ function refuse(code, message) {
  * The reel's bytes, proven to be the approved ones. Throws with `code`
  * UNAVAILABLE (try again later) or CHANGED (these are not the approved bytes).
  */
-export async function downloadReel(item, { timeoutMs = 120_000 } = {}) {
+export async function downloadReel(item, options) {
+  // A cut-off or half-replaced answer also looks like another file, and CHANGED is final: look twice.
+  return downloadOnce(item, options).catch((err) => {
+    if (err.code !== 'CHANGED') throw err;
+    return downloadOnce(item, options);
+  });
+}
+
+/** Where GitHub really serves the asset: the release address only redirects, and Meta does not say it follows one. Valid for minutes. */
+export async function reelDirectUrl(item) {
+  const res = await fetch(reelUrl(item), { method: 'HEAD', redirect: 'manual', signal: globalThis.AbortSignal.timeout(30_000) });
+  const to = res.headers.get('location');
+  if (!to || new URL(to).protocol !== 'https:' || !new URL(to).hostname.endsWith('.githubusercontent.com')) throw new Error(`GitHub gave no address for ${reelUrl(item)} (HTTP ${res.status})`);
+  return to;
+}
+
+async function downloadOnce(item, { timeoutMs = 120_000 } = {}) {
   const url = reelUrl(item);
   let bytes;
   try {
@@ -58,8 +74,11 @@ export async function withReelFile(bytes, fn) {
   }
 }
 
-/** Names of the assets to delete: our own, older than REEL_KEEP_DAYS. An unreadable date is kept. */
-export function expiredAssets(assets, now = Date.now()) {
+/** Names of the assets to delete: our own, older than REEL_KEEP_DAYS, of no piece in `neededIds`. An unreadable name or date is kept. */
+export function expiredAssets(assets, neededIds, now = Date.now()) {
   const cutoff = now - REEL_KEEP_DAYS * 24 * 60 * 60 * 1000;
-  return (assets ?? []).filter((a) => /\.mp4$/.test(a?.name ?? '') && Date.parse(a.createdAt) < cutoff).map((a) => a.name);
+  return (assets ?? []).filter((a) => {
+    const id = /^(.+)-[0-9a-f]{12}\.mp4$/.exec(a?.name ?? '')?.[1];
+    return id && !neededIds.has(id) && Date.parse(a.createdAt) < cutoff;
+  }).map((a) => a.name);
 }

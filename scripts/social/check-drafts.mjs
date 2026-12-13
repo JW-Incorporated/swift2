@@ -107,7 +107,7 @@ import { THEMED_CAMPAIGN_PREFIXES, findCritiqueIssues, FAST_LANE_LANES, isValidS
 import { parseLessons } from './lib/lessons.mjs';
 import { checkPhotoReuse } from './lib/photo-reuse.mjs';
 import { checkVoiceStyle } from './lib/voice-gates.mjs';
-import { isReelItem, validateReelItem } from './lib/reel-item.mjs';
+import { isReelItem, sameCaption, validateReelItem } from './lib/reel-item.mjs';
 import { checkJudge, judgeEnforcement } from './lib/judge-rubric.mjs';
 import { checkImageReuse } from './lib/image-reuse.mjs';
 import { buildLedger, fingerprintMedia, readLedger } from './lib/image-ledger.mjs';
@@ -130,6 +130,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const PARAMS = loadStrategyParams(ROOT);
 export const QUEUE_DIR = path.join(ROOT, 'social', 'queue');
 export const POSTED_DIR = path.join(ROOT, 'social', 'posted');
+const FAILED_DIR = path.join(ROOT, 'social', 'failed');
 const PUBLIC_DIR = path.join(ROOT, 'apps', 'web', 'public');
 
 // (opener window, posted lookback, cross-post similarity threshold and the
@@ -1078,15 +1079,19 @@ async function resolveTargets(argv) {
  * is one item for every platform, and its video is our own render). Bounds are
  * checked from the recorded facts here; the judge and the poster hash the file.
  */
-export async function checkReelDraft(target, { allQueue, allPosted = [], openerContext = [], activeLessonIds = [], params = PARAMS, requireJudge = false, judgeKey = '', now = Date.now() }) {
+export async function checkReelDraft(target, { allQueue, allPosted = [], allFailed, openerContext = [], activeLessonIds = [], params = PARAMS, requireJudge = false, judgeKey = '', now = Date.now() }) {
   const { file, data } = target;
   const name = path.basename(file);
   const findings = validateReelItem(data, { file: name }).map((f) => `reel: ${f}`);
   if (!params.media.allowedKinds.includes('reel')) findings.push('reel: reels are not allowed yet; `reel` is missing from media.allowedKinds in social/strategy-params.json.');
   if (findings.some((f) => /^reel: (body|reelId|video)/.test(f))) return findings;
-  const others = [...allPosted, ...allQueue.filter((q) => path.basename(q.file) !== name)].filter((p) => isReelItem(p.data));
+  // A reel that was given up may still be live, so failed/ counts as well.
+  const others = [...allPosted, ...(allFailed ?? (await readJsonDir(FAILED_DIR))), ...allQueue.filter((q) => path.basename(q.file) !== name)].filter((p) => isReelItem(p.data));
   const twin = others.find((p) => p.data.reelId === data.reelId || p.data.video?.sha256 === data.video.sha256);
   if (twin) findings.push(`reel: the same piece or the same video is already in ${twin.file}; a reel goes out once.`);
+  // The poster recognises a reel on a platform by its caption, so two reels may never share one.
+  const echo = others.find((p) => sameCaption(p.data.body, data.body));
+  if (echo) findings.push(`reel: the caption is the same as in ${echo.file}; every reel needs its own.`);
   return [
     ...findings,
     ...(await checkVoice(file, data.body)),

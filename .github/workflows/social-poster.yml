@@ -163,6 +163,7 @@ jobs:
     # restricted to `main` by a custom deployment-branch policy — no
     # `pull_request` workflow run on a branch can ever read it.
     environment: social
+    timeout-minutes: 75
     steps:
       # SOCIAL_FREEZE first, before anything at all (2026-08-12, PR #2039
       # review): while a founder holds the freeze, runs must be GREEN no-ops —
@@ -275,7 +276,9 @@ jobs:
             # overlay from the ledger for this dir this run" instead of
             # failing the whole step (and the run) closed.
             PATHS=""
-            for d in social/posted social/failed social/feedback; do
+            # social/reel-state exists on this branch only (reels still being sent
+            # or settled, docs/social/reels.md) and is never folded into main.
+            for d in social/posted social/failed social/feedback social/reel-state; do
               if git cat-file -e "FETCH_HEAD:$d" 2>/dev/null; then
                 PATHS="$PATHS $d"
               fi
@@ -319,9 +322,24 @@ jobs:
       # Exits non-zero when a post permanently failed (2026-08-11) — see the
       # "Failure surfacing" note in the header. Writes its run report to
       # $SOCIAL_POSTER_REPORT, which the commit step below puts in the PR.
+      # Answers the reel lane's question "is SOCIAL_FREEZE set right now?". The
+      # job token may not read variables (403), and the token that may is broad, so
+      # it stays in this one small process: the post step never gets it.
+      - name: Start the freeze reader
+        if: steps.freeze.outputs.frozen != 'true'
+        env:
+          FREEZE_READER_DIR: ${{ runner.temp }}/freeze-reader
+          FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+        run: |
+          mkdir -p "$FREEZE_READER_DIR"
+          nohup node scripts/social/freeze-reader.mjs > "$RUNNER_TEMP/freeze-reader.log" 2>&1 &
+
       - name: Post due queue items
         id: post
         if: steps.freeze.outputs.frozen != 'true'
+        # A hung call may not hold the poster for hours. The reel lane starts no
+        # platform after 15 minutes, and the slowest one needs less than 30.
+        timeout-minutes: 45
         env:
           SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
           SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
@@ -336,10 +354,8 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           # TikTok, for reels only (docs/social/reels.md). Empty until the owner adds it.
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
-          # Read by the reel lane only, right before it publishes, to see a freeze
-          # set since this step started. The job token cannot read variables (403).
-          # The job has no timeout-minutes: one TikTok post can take 20 minutes.
-          FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+          # Where the reel lane asks the reader above. A path, not a token.
+          FREEZE_READER_DIR: ${{ runner.temp }}/freeze-reader
           SOCIAL_APPROVAL_KEY: ${{ secrets.SOCIAL_APPROVAL_KEY }}
         # No GH_TOKEN here any more (docs/social/RULINGS-SOCIAL.md A2): the poster is now
         # the sole approval-enforcement point and reads only the `approval`
@@ -405,7 +421,18 @@ jobs:
           # poll.mjs's own pushLedgerRows already persists feedback rows the
           # moment it resolves them, independent of this workflow ever running.
           git add social/queue social/posted social/failed social/feedback
-          if git diff --cached --quiet -- social/queue social/posted social/failed; then
+          # The open reels as a tree id, here and on the ledger. Not staged in the
+          # real index: the fold-back below must never carry them into main.
+          SCRATCH_INDEX_DIR=$(mktemp -d)
+          stage_reel_state() {
+            GIT_INDEX_FILE="$1" git rm -r -f -q --cached --ignore-unmatch -- social/reel-state
+            if [ -n "$(ls -A social/reel-state 2>/dev/null)" ]; then GIT_INDEX_FILE="$1" git add social/reel-state; fi
+          }
+          GIT_INDEX_FILE="$SCRATCH_INDEX_DIR/reels" git read-tree --empty
+          stage_reel_state "$SCRATCH_INDEX_DIR/reels"
+          REELS_NOW=$(GIT_INDEX_FILE="$SCRATCH_INDEX_DIR/reels" git ls-files -s)
+          REELS_BEFORE=$(git ls-tree -r "origin/$LEDGER_BRANCH" -- social/reel-state 2>/dev/null | sed 's/ blob / /; s/\t/ 0\t/' || true)
+          if git diff --cached --quiet -- social/queue social/posted social/failed && [ "$REELS_NOW" = "$REELS_BEFORE" ]; then
             echo "No queue/ledger changes this run — social-ledger unchanged."
             exit 0
           fi
@@ -432,7 +459,6 @@ jobs:
           # fold-back PR step below still needs — exactly as-is. Bounded so a
           # genuinely stuck branch (e.g. protected out from under us) still
           # fails the run loudly rather than looping forever.
-          SCRATCH_INDEX_DIR=$(mktemp -d)
           ATTEMPT=1
           MAX_ATTEMPTS=5
           while true; do
@@ -446,13 +472,16 @@ jobs:
             if git rev-parse --verify --quiet "origin/$LEDGER_BRANCH" >/dev/null 2>&1; then
               GIT_INDEX_FILE="$SCRATCH_INDEX_DIR/index" git read-tree "origin/$LEDGER_BRANCH"
               GIT_INDEX_FILE="$SCRATCH_INDEX_DIR/index" git add social/queue social/posted social/failed
+              stage_reel_state "$SCRATCH_INDEX_DIR/index"
               NEW_TREE=$(GIT_INDEX_FILE="$SCRATCH_INDEX_DIR/index" git write-tree)
               NEW_COMMIT=$(git commit-tree "$NEW_TREE" -p "origin/$LEDGER_BRANCH" -m "social-poster: ledger update $(date -u +%Y-%m-%dT%H:%M:%SZ)")
             else
               # First push ever: no tip to preserve — this checkout's own
               # staged tree (main + this run's queue/posted/failed/feedback)
               # seeds the branch, exactly as before.
-              NEW_TREE=$(git write-tree)
+              cp "$(git rev-parse --git-path index)" "$SCRATCH_INDEX_DIR/index"
+              stage_reel_state "$SCRATCH_INDEX_DIR/index"
+              NEW_TREE=$(GIT_INDEX_FILE="$SCRATCH_INDEX_DIR/index" git write-tree)
               NEW_COMMIT=$(git commit-tree "$NEW_TREE" -m "social-poster: ledger update $(date -u +%Y-%m-%dT%H:%M:%SZ) (first push)")
             fi
             if git push origin "$NEW_COMMIT:refs/heads/$LEDGER_BRANCH"; then

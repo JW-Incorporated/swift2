@@ -19,7 +19,7 @@ picking a winner.
   schedules. The old Claude desk-routine fleet has **0 enabled triggers** as
   of 2026-09-06; its work is retired or superseded by Actions callers such as
   the four quality-and-integrity workflows listed below.
-- **Manual-only: 13 workflows**, `workflow_dispatch` and nothing else, badged
+- **Manual-only: 14 workflows**, `workflow_dispatch` and nothing else, badged
   **MANUAL** below. They never fire by themselves and are **not** counted as
   scheduled routines; most sit behind a typed confirmation because they spend
   money, call a vision model, or delete something live. Indexed anyway,

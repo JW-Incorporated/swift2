@@ -2,7 +2,8 @@
 // (lib/reel-lane.mjs) decides and the adapters only talk:
 //
 //   missing(env)          names of what is not set up; [] = ready
-//   find(ctx)             is this piece already there? { state, id, url }
+//   find(ctx)             is this piece already there? { state, id, url, handle }.
+//                         Only posts made after the piece could first be sent count
 //   prepare(ctx)          upload. Nothing is visible yet. Returns a small `handle`
 //   publish(ctx, handle)  the one call that makes it visible. { id, url }
 //   settle(ctx, handle)   after an unclear publish: { state, id, url, reason }
@@ -17,7 +18,8 @@ import { GRAPH_VERSION, parseResponse, publishContainer, publishFetch } from './
 import { definiteAnswerOrAmbiguous } from './platforms-video.mjs';
 import { waitForContainerReady } from './ig-container.mjs';
 import { mediaUrlFor } from './queue.mjs';
-import { downloadReel, withReelFile } from './reel-store.mjs';
+import { sameCaption } from './reel-item.mjs';
+import { downloadReel, reelDirectUrl, withReelFile } from './reel-store.mjs';
 import { makeGraph, scrub } from './reply-sources.mjs';
 
 const GRAPH = `https://graph.facebook.com/${GRAPH_VERSION}`;
@@ -28,7 +30,9 @@ const POLL = { timeoutMs: 300_000, intervalMs: 10_000 };
 
 const ambiguous = (message) => Object.assign(new Error(message), { ambiguous: true });
 const missingOf = (names) => (env) => names.filter((n) => !env[n]);
-const sameCaption = (a, b) => String(a ?? '').replace(/\s+/g, ' ').trim() === String(b ?? '').replace(/\s+/g, ' ').trim();
+/** A platform's clock may differ a little from ours. */
+const CLOCK_SLACK_MS = 2 * 60_000;
+const MAX_PAGES = 20;
 
 async function graphGet(pathAndQuery, token) {
   const res = await fetch(`${GRAPH}/${pathAndQuery}`, { headers: { Authorization: `Bearer ${token}` }, signal: globalThis.AbortSignal.timeout(READ_MS) });
@@ -70,25 +74,64 @@ async function settled(look) {
   }
 }
 
+/**
+ * Every entry of a newest-first Graph list since the piece could first be sent.
+ * Throws when it cannot look that far back: a search with a hole proves nothing.
+ */
+async function listSince(query, timeOf, item, token, what) {
+  const since = Date.parse(item.scheduledAt) - CLOCK_SLACK_MS;
+  const found = [];
+  let after = '';
+  for (let page = 0; page < MAX_PAGES; page += 1) {
+    const { data, paging } = await graphGet(`${query}&limit=50${after && `&after=${encodeURIComponent(after)}`}`, token);
+    if (!Array.isArray(data)) throw new Error(`${what} returned no list`);
+    const times = data.map((entry) => Date.parse(timeOf(entry)));
+    if (times.some(Number.isNaN)) throw new Error(`${what} returned an entry without a time`);
+    found.push(...data.filter((_, i) => times[i] >= since));
+    // A pinned or odd entry may be out of order, so only a whole page of older ones ends the search.
+    if (!paging?.next || (times.length && times.every((t) => t < since))) return found;
+    after = paging.cursors?.after;
+    if (!after) throw new Error(`${what} has a next page but does not say where`);
+  }
+  throw new Error(`${what} could not be read back to ${item.scheduledAt}`);
+}
+
 const igAuth = ({ env }) => ({ token: env.IG_ACCESS_TOKEN, user: env.IG_BUSINESS_ACCOUNT_ID });
 
 export const instagram = {
   missing: missingOf(['IG_ACCESS_TOKEN', 'IG_BUSINESS_ACCOUNT_ID']),
   async find(ctx) {
     const { token, user } = igAuth(ctx);
-    const { data } = await graphGet(`${user}/media?fields=id,caption,permalink,media_product_type&limit=50`, token);
-    if (!Array.isArray(data)) throw new Error('Instagram returned no media list');
+    const data = await listSince(`${user}/media?fields=id,caption,permalink,media_product_type,timestamp`, (m) => m.timestamp, ctx.item, token, 'Instagram');
     const hit = data.find((m) => m.media_product_type === 'REELS' && sameCaption(m.caption, ctx.item.body));
     return hit ? { state: 'live', id: hit.id, url: hit.permalink ?? null } : { state: 'absent' };
   },
-  async prepare(ctx) {
+  /**
+   * One of two ways to hand the video over. `upload` sends the checked bytes; Meta
+   * documents it "only for apps that have implemented Facebook Login for Business"
+   * and does not say whether ours counts. `address` lets Meta fetch the file.
+   */
+  async prepareBy(route, ctx) {
     const { token, user } = igAuth(ctx);
-    const body = { media_type: 'REELS', upload_type: 'resumable', caption: ctx.item.body, cover_url: ctx.coverUrl ?? mediaUrlFor(ctx.item.media[0]), share_to_feed: true };
+    const source = route === 'upload' ? { upload_type: 'resumable' } : { video_url: await reelDirectUrl(ctx.item) };
+    const body = { media_type: 'REELS', ...source, caption: ctx.item.body, cover_url: ctx.coverUrl ?? mediaUrlFor(ctx.item.media[0]), share_to_feed: true };
     const { id, uri } = await graphPost(`${user}/media`, token, body, 'Instagram reel container');
     if (!id) throw new Error('Instagram returned no reel container id');
-    await ruploadBytes(uri, token, ctx.bytes);
+    if (route === 'upload') await ruploadBytes(uri, token, ctx.bytes);
     await waitForContainerReady(GRAPH, token, id, { ...POLL, ...(ctx.sleep ? { sleep: ctx.sleep } : {}) });
     return { containerId: id };
+  },
+  routes: ['upload', 'address'],
+  /** Nothing is visible before `publish`, so trying the second way can never post twice. */
+  async prepare(ctx) {
+    try {
+      return await instagram.prepareBy('upload', ctx);
+    } catch (first) {
+      (ctx.log ?? console.log)(`social-poster: Instagram did not take the upload (${scrub(first.message, ctx.env.IG_ACCESS_TOKEN)}); giving it the address instead.`);
+      return instagram.prepareBy('address', ctx).catch((second) => {
+        throw new Error(`neither way worked. Upload: ${first.message}. Address: ${second.message}`, { cause: second });
+      });
+    }
   },
   async publish(ctx, { containerId }) {
     const { token, user } = igAuth(ctx);
@@ -121,10 +164,12 @@ export function facebookVideoState(status) {
 export const facebook = {
   missing: missingOf(['IG_ACCESS_TOKEN', 'FB_PAGE_ID']),
   async find(ctx) {
-    const { data } = await graphGet(`${ctx.env.FB_PAGE_ID}/video_reels?fields=id,description,status&limit=50`, await pageToken(ctx));
-    if (!Array.isArray(data)) throw new Error('the Page returned no reel list');
-    const hit = data.find((v) => sameCaption(v.description, ctx.item.body) && facebookVideoState(v.status) !== 'absent');
-    return hit ? { state: 'live', id: hit.id, url: fbUrl(hit.id) } : { state: 'absent' };
+    const data = await listSince(`${ctx.env.FB_PAGE_ID}/video_reels?fields=id,description,status,created_time`, (v) => v.created_time, ctx.item, await pageToken(ctx), 'the Page');
+    const hits = data.filter((v) => sameCaption(v.description, ctx.item.body)).map((v) => ({ id: v.id, state: facebookVideoState(v.status) }));
+    const live = hits.find((h) => h.state === 'live');
+    if (live) return { state: 'live', id: live.id, url: fbUrl(live.id) };
+    const open = hits.find((h) => h.state === 'unknown');
+    return open ? { state: 'unknown', handle: { videoId: open.id }, reason: `video ${open.id} is not clearly published or refused` } : { state: 'absent' };
   },
   async prepare(ctx) {
     const token = await pageToken(ctx);
@@ -167,25 +212,26 @@ export const facebook = {
     }),
 };
 
+/** At most 9 minutes: the rest of the wait for the address is a later run's, so news is never held up long. */
+const TIKTOK_TIME = { beforePostMs: 4 * 60_000, afterPostMs: 5 * 60_000 };
+const LOOKUP_TIME = { beforePostMs: 2 * 60_000, afterPostMs: 2 * 60_000 };
 const tiktokModule = async () => (existsSync(TIKTOK_MODULE) ? import(TIKTOK_MODULE.href) : null);
 
 /**
- * TikTok through lib/platforms-tiktok.mjs. An unclear post is never sent again.
- * When the error named the post, that post is read until it has its public
- * address. Otherwise a dry run with the same key looks it up: the module returns
- * an earlier post instead of rehearsing. Finding none proves nothing, so then a
- * person looks.
+ * TikTok through lib/platforms-tiktok.mjs. An unclear post is never sent again. A
+ * dry run with the same key looks it up: the module returns an earlier post
+ * instead of rehearsing. Finding none proves nothing, so then a person looks.
  *
  * Zernio keeps a refused post under its key, so after POST_FAILED the next try
  * gets a new one. After any other refusal the key stays.
  */
 export function tiktokAdapter(load = tiktokModule) {
-  const send = async (ctx, dryRun, { keyNo = 1 } = {}) => {
+  const send = async (ctx, dryRun, { keyNo = 1, time = TIKTOK_TIME } = {}) => {
     const mod = await load();
     if (!mod) throw new Error('lib/platforms-tiktok.mjs is not there');
     const { item, file, env, sleep, log, isFrozen } = ctx;
     const idempotencyKey = `reel:${item.reelId}:tiktok${keyNo > 1 ? `:${keyNo}` : ''}`;
-    return mod.postTikTokVideo({ videoPath: file, caption: item.body, idempotencyKey, dryRun }, { fetch: globalThis.fetch, apiKey: env.ZERNIO_API_KEY, sleep, log, isFrozen });
+    return mod.postTikTokVideo({ videoPath: file, caption: item.body, idempotencyKey, dryRun }, { fetch: globalThis.fetch, apiKey: env.ZERNIO_API_KEY, sleep, log, isFrozen, time });
   };
   return {
     missing: async (env) => [...missingOf(['ZERNIO_API_KEY'])(env), ...((await load()) ? [] : ['scripts/social/lib/platforms-tiktok.mjs'])],
@@ -202,6 +248,8 @@ export function tiktokAdapter(load = tiktokModule) {
         throw Object.assign(new Error(`TikTok${err.code ? ` (${err.code})` : ''}: ${scrub(err.message ?? err, ctx.env.ZERNIO_API_KEY)}`, { cause: err }), {
           code: err.code,
           ambiguous: !refused,
+          // Accepted, and TikTok needs a few more minutes: the normal case, not a failure.
+          pending: err.code === 'ADDRESS_PENDING',
           postId: err.postId ?? null,
           nextHandle: { keyNo: refused && err.code === 'POST_FAILED' ? keyNo + 1 : keyNo },
         });
@@ -209,17 +257,10 @@ export function tiktokAdapter(load = tiktokModule) {
       if (!result?.postId) throw ambiguous('TikTok gave no post id');
       return { id: result.postId, url: result.publicUrl ?? null };
     },
-    settle: (ctx, { postId, keyNo } = {}) =>
+    settle: (ctx, { keyNo } = {}) =>
       settled(async () => {
-        const { env, sleep, log } = ctx;
-        if (!postId) {
-          const found = await withReelFile(await downloadReel(ctx.item), (file) => send({ ...ctx, file }, true, { keyNo }));
-          return found?.postId ? { state: 'live', id: found.postId, url: found.publicUrl ?? null } : { state: 'unknown', reason: 'Zernio lists no post for this piece, which does not prove that there is none; look at the account' };
-        }
-        const read = (await load())?.readTikTokStats;
-        if (!read) return { state: 'unknown', reason: 'TikTok cannot be checked from here; look at the account' };
-        const { publicUrl, status } = await read({ postId }, { fetch: globalThis.fetch, apiKey: env.ZERNIO_API_KEY, sleep, log });
-        return publicUrl ? { state: 'live', id: postId, url: publicUrl } : { state: 'unknown', reason: `the post is ${status ?? 'without a status'} and has no public address` };
+        const found = await withReelFile(await downloadReel(ctx.item), (file) => send({ ...ctx, file }, true, { keyNo, time: LOOKUP_TIME }));
+        return found?.postId ? { state: 'live', id: found.postId, url: found.publicUrl ?? null } : { state: 'unknown', reason: 'Zernio lists no post for this piece, which does not prove that there is none; look at the account' };
       }),
   };
 }

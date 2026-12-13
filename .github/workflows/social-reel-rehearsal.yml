@@ -36,7 +36,7 @@ jobs:
   rehearse:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     environment: social
     steps:
       - name: Honour SOCIAL_FREEZE
@@ -78,13 +78,22 @@ jobs:
           git show "FETCH_HEAD:social/queue/$REEL_ID.json" > "social/queue/$REEL_ID.json"
           git show "FETCH_HEAD:apps/web/public/social/library/reels/$REEL_ID.jpg" > "apps/web/public/social/library/reels/$REEL_ID.jpg"
 
+      # As in social-poster.yml: the token stays out of the process that talks to the platforms.
+      - name: Start the freeze reader
+        env:
+          FREEZE_READER_DIR: ${{ runner.temp }}/freeze-reader
+          FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+        run: |
+          mkdir -p "$FREEZE_READER_DIR"
+          nohup node scripts/social/freeze-reader.mjs > "$RUNNER_TEMP/freeze-reader.log" 2>&1 &
+
       - name: Rehearse
         env:
           REEL_ID: ${{ inputs.reel_id }}
           REF: ${{ inputs.ref }}
           UPLOAD: ${{ inputs.upload && '--upload' || '' }}
           SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
-          FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+          FREEZE_READER_DIR: ${{ runner.temp }}/freeze-reader
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}

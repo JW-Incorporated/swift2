@@ -1,62 +1,9 @@
-// The reel lane with fake outlets: slots, order, and above all that one piece
-// never goes out twice on one platform and never gets lost.
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
-import { mergeParams } from './strategy-params.mjs';
-import { runReelLane } from './reel-lane.mjs';
+// The reel lane: slots, order, switches, the freeze, and one outlet never stopping another.
+import { describe, expect, it, vi } from 'vitest';
+import { adapters, kinds, later, names, params, queue, read, run, sentTo, unclear, useLane } from './reel-lane-harness.ts';
 import { HOUR, REEL_BYTES, reelItem } from './reel-test-item.ts';
 
-type Look = { state: string; id?: string; url?: string; reason?: string };
-let root: string;
-let sentTo: string[];
-let adapters: Record<string, ReturnType<typeof outlet>>;
-
-function outlet(name: string) {
-  return {
-    missing: vi.fn((): string[] | Promise<string[]> => []),
-    find: vi.fn(async (): Promise<Look> => ({ state: 'absent' })),
-    prepare: vi.fn(async () => ({ ref: `${name}-upload` })),
-    publish: vi.fn(async () => {
-      sentTo.push(name);
-      return { id: `${name}-1`, url: `https://example.com/${name}` } as { id: string; url: string };
-    }),
-    settle: vi.fn(async (): Promise<Look> => ({ state: 'unknown', reason: 'no answer' })),
-  };
-}
-
-const ON = { SOCIAL_VIDEO_ENABLED: 'true' };
-const params = (max = 1, kinds = ['photo', 'reel']) => mergeParams({ media: { allowedKinds: kinds }, reels: { maxPerPlatformPerDay: max } });
-const dir = (d: string) => path.join(root, 'social', d);
-const names = async (d: string) => (await readdir(dir(d))).sort();
-const read = async (d: string, f: string) => JSON.parse(await readFile(path.join(dir(d), f), 'utf8'));
-const queue = (item = reelItem()) => writeFile(path.join(dir('queue'), `${item.reelId}.json`), JSON.stringify(item));
-const unclear = () => Object.assign(new Error('timed out'), { ambiguous: true });
-
-type Outcome = { kind: string; file: string; platform: string; error?: string; overdueHours?: number };
-async function run(options: Record<string, unknown> = {}) {
-  const outcomes: Outcome[] = [];
-  const queued = await Promise.all((await names('queue')).map(async (f) => ({ full: path.join(dir('queue'), f), data: await read('queue', f) })));
-  await runReelLane({ root, queued, env: ON, params: params(), outcomes, adapters, isFrozen: async () => false, log: () => {}, ...options } as never);
-  return outcomes;
-}
-/** Two runs: TikTok has one of its own. */
-const runTwice = async () => [...(await run()), ...(await run())];
-const later = (minutes: number) => ({ now: new Date(Date.now() + minutes * 60_000) });
-const kinds = (outcomes: Outcome[]) => Object.fromEntries(outcomes.map((o) => [o.platform, o.kind]));
-
-beforeEach(async () => {
-  root = await mkdtemp(path.join(tmpdir(), 'reel-lane-'));
-  for (const d of ['queue', 'posted', 'failed']) await mkdir(dir(d), { recursive: true });
-  sentTo = [];
-  adapters = { instagram: outlet('instagram'), facebook: outlet('facebook'), tiktok: outlet('tiktok') };
-  vi.stubGlobal('fetch', vi.fn(async () => new Response(REEL_BYTES)));
-});
-afterEach(async () => {
-  vi.unstubAllGlobals();
-  await rm(root, { recursive: true, force: true });
-});
+useLane();
 
 describe('the happy path', () => {
   it('sends one piece to each platform, with one record per platform that keeps the source stories', async () => {
@@ -67,6 +14,7 @@ describe('the happy path', () => {
     expect(await names('posted')).toEqual(['twelve-worlds--facebook.json', 'twelve-worlds--instagram.json', 'twelve-worlds--tiktok.json']);
     expect(await names('queue')).toEqual([]);
     expect(await names('failed')).toEqual([]);
+    expect(await names('reel-state')).toEqual([]);
     expect(await read('posted', 'twelve-worlds--tiktok.json')).toMatchObject({ platform: 'tiktok', mediaKind: 'reel', sources: ['red-era-opens', 'tloas-cover'], url: 'https://example.com/tiktok' });
   });
 
@@ -85,7 +33,7 @@ describe('the happy path', () => {
     await queue();
     let seen: Record<string, unknown> = {};
     adapters.instagram.publish.mockImplementation(async () => {
-      seen = await read('failed', 'twelve-worlds--instagram.json');
+      seen = await read('reel-state', 'twelve-worlds--instagram.json');
       return { id: '1', url: 'u' };
     });
     await run();
@@ -122,51 +70,6 @@ describe('one outlet failing does not stop the others', () => {
   });
 });
 
-describe('never twice', () => {
-  it('a retry goes only to the platform that failed', async () => {
-    adapters.facebook.publish.mockRejectedValueOnce(new Error('refused'));
-    await queue();
-    expect(kinds(await run())).toMatchObject({ facebook: 'retrying' });
-    expect(sentTo).toEqual(['instagram']);
-    await runTwice();
-    expect(sentTo).toEqual(['instagram', 'tiktok', 'facebook']);
-    expect(await names('queue')).toEqual([]);
-    expect(await names('failed')).toEqual([]);
-  });
-
-  it('a queue file that comes back after everything was posted sends nothing', async () => {
-    await queue();
-    await runTwice();
-    await queue();
-    expect(await run()).toEqual([]);
-    expect(sentTo).toHaveLength(3);
-    expect(await names('queue')).toEqual([]);
-  });
-
-  it('asks the platform first: a piece that is already there is recorded, not posted', async () => {
-    adapters.instagram.find.mockResolvedValue({ state: 'live', id: 'old', url: 'https://example.com/old' });
-    await queue();
-    await runTwice();
-    expect(sentTo).toEqual(['facebook', 'tiktok']);
-    expect(await read('posted', 'twelve-worlds--instagram.json')).toMatchObject({ platformPostId: 'old' });
-  });
-
-  it('does not publish when the platform cannot be asked', async () => {
-    adapters.instagram.find.mockRejectedValue(new Error('HTTP 500'));
-    await queue();
-    expect(kinds(await run())).toMatchObject({ instagram: 'retrying' });
-    expect(sentTo).toEqual(['facebook']);
-  });
-
-  it.each(['posted', 'failed'])('refuses to run without a readable %s ledger while a reel is queued', async (ledger) => {
-    await queue();
-    await rm(dir(ledger), { recursive: true });
-    await expect(run()).rejects.toThrow(/ENOENT/);
-    expect(sentTo).toEqual([]);
-    expect(adapters.instagram.find).not.toHaveBeenCalled();
-  });
-});
-
 describe('a freeze set while a reel is uploading', () => {
   it.each([
     ['set', async () => true, /SOCIAL_FREEZE is set/],
@@ -180,6 +83,7 @@ describe('a freeze set while a reel is uploading', () => {
     expect(adapters.instagram.prepare).toHaveBeenCalledTimes(1);
     expect(sentTo).toEqual([]);
     expect(await names('failed')).toEqual([]);
+    expect(await names('reel-state')).toEqual([]);
     await run();
     expect(sentTo).toEqual(['instagram', 'facebook']);
   });
@@ -188,12 +92,33 @@ describe('a freeze set while a reel is uploading', () => {
     await queue(reelItem({ targets: ['tiktok'] }));
     adapters.tiktok.publish.mockRejectedValueOnce(Object.assign(new Error('no'), { nextHandle: { keyNo: 2 } }));
     await run();
-    const before = await read('failed', 'twelve-worlds--tiktok.json');
+    const before = await read('reel-state', 'twelve-worlds--tiktok.json');
     expect(before).toMatchObject({ state: 'retrying', attempts: 1, handle: { keyNo: 2 } });
     adapters.tiktok.publish.mockRejectedValueOnce(Object.assign(new Error('frozen'), { code: 'FROZEN', ambiguous: false }));
     expect(kinds(await run())).toEqual({ tiktok: 'skipped' });
-    expect(await read('failed', 'twelve-worlds--tiktok.json')).toEqual(before);
+    expect(await read('reel-state', 'twelve-worlds--tiktok.json')).toEqual(before);
     expect((adapters.tiktok.prepare.mock.calls as unknown[][])[1][0]).toMatchObject({ previous: { keyNo: 2 } });
+  });
+});
+
+describe('time', () => {
+  it('starts no further platform once the run has taken 15 minutes; the piece goes on later', async () => {
+    await queue();
+    let minutes = 0;
+    adapters.instagram.publish.mockImplementation(async () => { minutes = 16; return { id: '1', url: 'u' }; });
+    const now = new Date();
+    expect(kinds(await run({ now, clock: () => now.getTime() + minutes * 60_000 }))).toEqual({ instagram: 'posted' });
+    expect(adapters.facebook.find).not.toHaveBeenCalled();
+    expect(kinds(await run())).toEqual({ facebook: 'posted' });
+  });
+
+  it('TikTok still looking for its address is no alarm, and is looked up later', async () => {
+    adapters.tiktok.publish.mockRejectedValueOnce(Object.assign(unclear(), { pending: true, postId: 'z1' }));
+    await queue(reelItem({ targets: ['tiktok'] }));
+    expect(await run()).toEqual([expect.objectContaining({ kind: 'skipped', overdueHours: 0 })]);
+    adapters.tiktok.settle.mockResolvedValue({ state: 'live', id: 'z1', url: 'https://tt/1' });
+    expect(kinds(await run(later(11)))).toEqual({ tiktok: 'posted' });
+    expect(adapters.tiktok.publish).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -210,82 +135,6 @@ describe('TikTok is slow', () => {
     expect(adapters.tiktok.settle).toHaveBeenCalledTimes(1);
     expect(adapters.tiktok.publish).toHaveBeenCalledTimes(1);
   });
-});
-
-describe('an unclear publish', () => {
-  const only = () => queue(reelItem({ targets: ['instagram'] }));
-  beforeEach(() => {
-    adapters.instagram.publish.mockRejectedValueOnce(unclear());
-  });
-
-  it('is loud, is not retried, and is left alone for ten minutes', async () => {
-    await only();
-    const [first] = await run();
-    expect(first).toMatchObject({ kind: 'failed', error: expect.stringContaining('may be live') });
-    expect(await run()).toEqual([]);
-    expect(adapters.instagram.settle).not.toHaveBeenCalled();
-    expect(adapters.instagram.publish).toHaveBeenCalledTimes(1);
-  });
-
-  it('becomes a posted record when the platform has it', async () => {
-    await only();
-    await run();
-    adapters.instagram.settle.mockResolvedValue({ state: 'live', id: 'ig-9', url: 'https://example.com/9' });
-    expect(kinds(await run(later(11)))).toEqual({ instagram: 'posted' });
-    const record = await read('posted', 'twelve-worlds--instagram.json');
-    expect(record).toMatchObject({ platformPostId: 'ig-9', sources: ['red-era-opens', 'tloas-cover'] });
-    for (const gone of ['state', 'handle', 'lastError', 'failureReason']) expect(record).not.toHaveProperty(gone);
-    expect(await names('failed')).toEqual([]);
-    expect(await names('queue')).toEqual([]);
-    expect(sentTo).toEqual([]);
-  });
-
-  it('keeps the post id the error named, for settling', async () => {
-    adapters.instagram.publish.mockReset().mockRejectedValueOnce(Object.assign(unclear(), { postId: 'z9' }));
-    await only();
-    await run();
-    await run(later(11));
-    expect((adapters.instagram.settle.mock.calls as unknown[][])[0][1]).toMatchObject({ ref: 'instagram-upload', postId: 'z9' });
-  });
-
-  it('gets exactly one more try when it is not live', async () => {
-    await only();
-    await run();
-    adapters.instagram.settle.mockResolvedValue({ state: 'absent' });
-    adapters.instagram.publish.mockRejectedValueOnce(new Error('refused'));
-    expect(kinds(await run(later(11)))).toEqual({ instagram: 'failed' });
-    expect(await read('failed', 'twelve-worlds--instagram.json')).toMatchObject({ state: 'failed' });
-    await run(later(22));
-    expect(adapters.instagram.publish).toHaveBeenCalledTimes(2);
-    expect(await names('queue')).toEqual([]);
-  });
-
-  it('is held, never resent, when the platform cannot say, and given up loudly after 48 h', async () => {
-    await only();
-    await run();
-    expect(await run(later(25 * 60))).toEqual([expect.objectContaining({ kind: 'skipped', overdueHours: expect.closeTo(25, 0) })]);
-    expect(await run(later(49 * 60))).toEqual([expect.objectContaining({ kind: 'failed', error: expect.stringContaining('by hand') })]);
-    expect(adapters.instagram.publish).toHaveBeenCalledTimes(1);
-  });
-
-  it('still counts as unclear when the post went through but its record could not be written', async () => {
-    adapters.instagram.publish.mockReset().mockImplementation(async () => {
-      await rm(dir('posted'), { recursive: true }); // the disk refuses the posted record
-      return { id: 'x', url: 'u' };
-    });
-    await only();
-    expect(kinds(await run())).toEqual({ instagram: 'failed' });
-    expect(await read('failed', 'twelve-worlds--instagram.json')).toMatchObject({ state: 'unclear' });
-  });
-});
-
-it('gives up on a platform after three definite failures', async () => {
-  adapters.instagram.publish.mockRejectedValue(new Error('refused'));
-  await queue(reelItem({ targets: ['instagram'] }));
-  expect([kinds(await run()), kinds(await run()), kinds(await run())]).toEqual([{ instagram: 'retrying' }, { instagram: 'retrying' }, { instagram: 'failed' }]);
-  expect(await run()).toEqual([]);
-  expect(adapters.instagram.publish).toHaveBeenCalledTimes(3);
-  expect(await names('queue')).toEqual([]);
 });
 
 describe('slots and order', () => {
@@ -361,10 +210,20 @@ describe('the approved file is the posted file', () => {
     expect(await names('queue')).toEqual([]);
   });
 
+  it('looks twice before it gives a changed file up for good', async () => {
+    const fetched = vi.fn().mockResolvedValueOnce(new Response('cut off')).mockResolvedValueOnce(new Response(REEL_BYTES));
+    vi.stubGlobal('fetch', fetched);
+    await queue();
+    await run();
+    expect(sentTo).toEqual(['instagram', 'facebook']);
+    expect(fetched).toHaveBeenCalledTimes(2);
+  });
+
   it('waits, without spending a try, while the store does not answer', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 503 })));
     await queue();
     expect(new Set(Object.values(kinds(await run())))).toEqual(new Set(['waiting']));
     expect(await names('failed')).toEqual([]);
+    expect(await names('reel-state')).toEqual([]);
   });
 });
