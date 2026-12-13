@@ -1,12 +1,18 @@
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   REFUSED_CREDIT_LEGACY,
+  REFUSED_PHOTO_LEGACY,
   creditKey,
+  isCitingSeedFile,
   namesRefusedOutlet,
+  refusedCitingFindings,
   refusedCredits,
   refusedOutletFindings,
   refusedSourceReason,
 } from './refused-outlet-gate.mjs';
+import { loadSeedFiles } from './wikimedia-original-gate.mjs';
 
 // --- the ratchet, asserted -------------------------------------------------
 // Same idea as PHOTO_HOST_LEGACY_CEILING in photo-host-gate.test.ts: the list
@@ -182,4 +188,73 @@ describe('refusedCredits', () => {
   it('gives a row with no slug no key, so it can never be listed', () => {
     expect(creditKey('red.mjs', { title: 'No slug' }, 'TMZ')).toBeNull();
   });
+});
+
+describe('refusedCitingFindings', () => {
+  const messages = (value: unknown, text = '') => refusedCitingFindings({ default: value }, text).messages;
+  const entry = (change: Record<string, unknown> = {}) => [
+    {
+      id: 'an-entry',
+      headline: 'A clue is back in circulation',
+      sources: [{ name: 'Glamour (via Yahoo)', url: 'https://www.yahoo.com/entertainment/a-story-1.html' }],
+      ...change,
+    },
+  ];
+
+  it('passes an entry that cites other outlets', () => {
+    expect(messages(entry(), '// Sources: reported by People.\n// https://people.com/a-story')).toEqual([]);
+  });
+
+  it.each([
+    ['a source link', { sources: [{ name: 'Some Site', url: 'https://pagesix.com/2026/01/01/a-story/' }] }],
+    ['a source name', { sources: [{ name: 'Us Weekly', url: 'https://example.com/a-story' }] }],
+    ['a relayed source', { sources: [{ name: 'Page Six (via Just Jared)', url: 'https://example.com/a-story' }] }],
+    ['a headline', { headline: 'A Page Six source says Broadway is next' }],
+    ['a detail', { detail: 'On 2 November a Daily Mail insider (via Cosmopolitan) went further.' }],
+    ['a prompt', { prompts: ['One Page Six source says Broadway is next. Give me odds.'] }],
+  ])('flags %s', (_, change) => {
+    expect(messages(entry(change))).toHaveLength(1);
+  });
+
+  it('flags a link and an outlet named in a "Sources:" comment', () => {
+    expect(messages([], '    // Sources: first seen in December.\n    // https://hollywoodlife.com/feature/a-timeline/\n')).toHaveLength(1);
+    expect(messages([], '    // Sources: first seen in June; split reported by\n    // People/Us Weekly in September.\n')).toHaveLength(1);
+  });
+
+  it('leaves the listed photos alone, and no other photo from the same site', () => {
+    const [listed] = REFUSED_PHOTO_LEGACY;
+    const photo = (url: string | undefined) => [{ thumbnailUrl: url, moment: { photos: [{ url, credit: 'Via Page Six' }] } }];
+    const allowed = refusedCitingFindings({ default: photo(listed) }, `"url": "${listed}"`);
+    expect(allowed.messages).toEqual([]);
+    expect([...allowed.photos]).toEqual([listed]);
+    expect(messages(photo('https://pagesix.com/wp-content/uploads/another.jpg'))).toHaveLength(2);
+  });
+
+  it('REFUSED_PHOTO_LEGACY only ever shrinks', () => {
+    expect(REFUSED_PHOTO_LEGACY.size).toBeLessThanOrEqual(3);
+  });
+});
+
+describe('the lenses, lore and candidates in the seed', () => {
+  const seed = join(import.meta.dirname, '..', '..', 'supabase', 'seed');
+  const files = loadSeedFiles(seed).filter(({ file }: { file: string }) => isCitingSeedFile(file));
+
+  it('covers the files that used to cite refused outlets', () => {
+    expect(files.map(({ file }: { file: string }) => file)).toEqual(
+      expect.arrayContaining([
+        'lenses/clue-pairs.mjs',
+        'lenses/relationships.mjs',
+        'clownbot-lore/clownbot-lore.mjs',
+        'candidates/00-orbit.mjs',
+      ]),
+    );
+  });
+
+  it.each(files.map(({ file, text }: { file: string; text: string }) => [file, text]))(
+    '%s cites no refused outlet',
+    async (file, text) => {
+      const exported = await import(/* @vite-ignore */ pathToFileURL(join(seed, file)).href);
+      expect(refusedCitingFindings(exported, text).messages).toEqual([]);
+    },
+  );
 });

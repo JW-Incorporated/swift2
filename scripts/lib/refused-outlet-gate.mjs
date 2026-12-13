@@ -128,3 +128,60 @@ export const REFUSED_CREDIT_LEGACY = new Set([
   'tortured-poets.mjs#a-plaid-vivienne-westwood-corset-for-monday-night-football | Getty Images, via TMZ',
   'tortured-poets.mjs#a-field-kiss-after-the-afc-championship-win | David Eulitt/Getty Images, via Us Weekly',
 ]);
+
+// The seed folders whose files are not vault rows: the lenses (clue pairs,
+// relationships and the rest), Clownbot's lore, and the staged candidates.
+const CITING_FOLDERS = /^(?:lenses|clownbot-lore|candidates)\//;
+export const isCitingSeedFile = (file) => CITING_FOLDERS.test(file);
+
+// EXCEPTION: photos in candidates/00-orbit.mjs served from pagesix.com the day
+// these files joined the gate (2026-12-13). Whether to keep a photo taken from
+// a gossip outlet is the owner's open question, so they are listed by address
+// and not forced. Same ratchet as REFUSED_CREDIT_LEGACY: never add a line, and
+// a line whose photo is gone must go too.
+export const REFUSED_PHOTO_LEGACY = new Set([
+  'https://pagesix.com/wp-content/uploads/sites/3/2023/06/NYPICHPDPICT000013376132.jpg',
+  'https://pagesix.com/wp-content/uploads/sites/3/2024/01/editorial-use-taylor-swift-attends-75968812.jpg',
+  'https://pagesix.com/wp-content/uploads/sites/3/2024/10/travis-kelce-taylor-swift-andrew-91239522_d72876.jpg?w=820',
+]);
+
+/** The "// Sources: ..." comment blocks of a file: relationships.mjs has no sources field and cites there. */
+const sourceComments = (text) =>
+  (text.match(/(?:^[ \t]*\/\/.*(?:\r?\n|$))+/gm) ?? [])
+    .map((block) => block.replace(/^[ \t]*\/\/ ?/gm, '').trim())
+    .filter((block) => /^Sources?:/i.test(block));
+
+/**
+ * Every use of a refused outlet in one of those files: any link (comments
+ * included), and any exported text or "Sources:" comment that names one as a
+ * source. Returns the messages and the REFUSED_PHOTO_LEGACY photos it met.
+ * `exported` is the imported module, `text` the file as written.
+ */
+export function refusedCitingFindings(exported, text) {
+  const links = new Set();
+  const photos = new Set();
+  const found = [];
+  const seen = new Set();
+  const addLink = (url) => (REFUSED_PHOTO_LEGACY.has(url) ? photos : links).add(url);
+
+  const walk = (value, at) => {
+    if (typeof value === 'string') {
+      if (!/\s/.test(value) && refusedLink(value)) addLink(value);
+      else if (namesRefusedOutlet(value)) found.push(`${at} rests on a refused outlet ("${value}"): ${RULE}`);
+      return;
+    }
+    if (value === null || typeof value !== 'object' || seen.has(value)) return;
+    seen.add(value);
+    for (const [key, child] of Object.entries(value))
+      if (!(key === 'credit' && REFUSED_PHOTO_LEGACY.has(value.url)))
+        walk(child, `${at}.${value.id ?? value.slug ?? ''}${value.id ?? value.slug ? '.' : ''}${key}`);
+  };
+  for (const [name, value] of Object.entries(exported)) walk(value, name);
+
+  for (const [url] of text.matchAll(/https?:\/\/[^\s'"`<>)]+/g)) if (refusedLink(url)) addLink(url);
+  for (const comment of sourceComments(text))
+    if (restsOn(comment.replace(/https?:\/\/\S+/g, '')))
+      found.push(`the comment "${comment.slice(0, 80)}..." cites a refused outlet: ${RULE}`);
+
+  return { messages: [...[...links].map((url) => `links a refused outlet (${url}): ${RULE}`), ...found], photos };
+}

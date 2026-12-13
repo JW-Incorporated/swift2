@@ -60,6 +60,9 @@ import { trackConfirmTierFields } from './lib/track-confirm-tier.mjs';
 import { PHOTO_HOST_LEGACY, hostOf as photoHostOf } from './lib/photo-host-gate.mjs';
 import {
   REFUSED_CREDIT_LEGACY,
+  REFUSED_PHOTO_LEGACY,
+  isCitingSeedFile,
+  refusedCitingFindings,
   refusedCreditMessage,
   refusedCredits,
   refusedOutletFindings,
@@ -1400,6 +1403,27 @@ for (const finding of surfaceMediaLegacyFindings(SURFACE_MEDIA_LEGACY, {
     console.warn(`WARN  scripts/lib/moment-media-gate.mjs: ${finding.message}`);
     warnings += 1;
   }
+}
+
+// -- refused outlets outside the vault rows --
+// Lenses, Clownbot's lore and the staged candidates cite outlets in shapes of
+// their own, so these files are read whole (scripts/lib/refused-outlet-gate.mjs).
+const seenRefusedPhotos = new Set();
+for (const { file, text } of loadSeedFiles(seed).filter((entry) => isCitingSeedFile(entry.file))) {
+  const exported = file.endsWith('.mjs')
+    ? await import(pathToFileURL(join(seed, file)).href)
+    : { default: JSON.parse(text) };
+  const { messages, photos } = refusedCitingFindings(exported, text);
+  const { err } = makeReporters(file);
+  for (const message of messages) err(message);
+  for (const photo of photos) seenRefusedPhotos.add(photo);
+}
+for (const photo of REFUSED_PHOTO_LEGACY) {
+  if (seenRefusedPhotos.has(photo)) continue;
+  console.error(
+    `ERROR scripts/lib/refused-outlet-gate.mjs: REFUSED_PHOTO_LEGACY lists "${photo}", which no seed file uses — delete the entry`,
+  );
+  errors += 1;
 }
 
 // -- Wikimedia hot-link gate --

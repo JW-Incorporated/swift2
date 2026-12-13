@@ -776,7 +776,7 @@ export const CLUE_PAIRS = [
     confirmed: false,
     sources: [
       { name: 'Glamour', url: 'https://www.glamour.com/story/taylor-swift-has-been-hiding-tortured-poets-easter-eggs-in-street-style-fits-for-6-months' },
-      { name: 'Us Weekly', url: 'https://www.usmagazine.com/stylish/news/taylor-swifts-style-has-been-full-of-ttpd-easter-eggs-for-months/' },
+      { name: 'Elite Daily', url: 'https://www.elitedaily.com/fashion/taylor-swift-outfit-easter-eggs-for-tortured-poets' },
     ],
   },
   {
@@ -798,7 +798,7 @@ export const CLUE_PAIRS = [
     confirmed: false,
     sources: [
       { name: 'People', url: 'https://people.com/taylor-swift-was-spotted-wearing-the-ysl-cassandra-bag-5-months-before-releasing-a-song-of-the-same-name-8636853' },
-      { name: 'Page Six', url: 'https://pagesix.com/2024/04/22/taylor-swift-the-tortured-poets-department-fashion-easter-eggs/' },
+      { name: 'Elite Daily', url: 'https://www.elitedaily.com/fashion/taylor-swift-outfit-easter-eggs-for-tortured-poets' },
     ],
   },
   {
@@ -820,7 +820,7 @@ export const CLUE_PAIRS = [
     confirmed: false,
     sources: [
       { name: 'Elite Daily', url: 'https://www.elitedaily.com/fashion/taylor-swift-outfit-easter-eggs-for-tortured-poets' },
-      { name: 'Page Six', url: 'https://pagesix.com/2024/04/22/taylor-swift-the-tortured-poets-department-fashion-easter-eggs/' },
+      { name: 'Glamour (via Yahoo)', url: 'https://www.yahoo.com/entertainment/taylor-swift-hiding-tortured-poets-191947557.html' },
     ],
   },
   {
@@ -830,7 +830,7 @@ export const CLUE_PAIRS = [
       date: '2023-10-01',
       dateLabel: 'October 2023',
       eraId: 'ttpd',
-      what: 'In the months before TTPD, Taylor repeatedly wore preppy, literary-academia-coded street-style pieces: pleated skirts, loafers, checked coats, and dark neutral layers.',
+      what: 'In the months before TTPD, Taylor repeatedly wore preppy, dark-academia-inspired street style: pleated skirts, loafers, plaid coats, and cozy sweaters, usually in beige, brown, and gray.',
     },
     payoff: {
       date: '2024-04-19',
@@ -842,7 +842,8 @@ export const CLUE_PAIRS = [
     confirmed: false,
     sources: [
       { name: 'Vanity Fair', url: 'https://www.vanityfair.com/style/story/poetics-of-taylor-swift-style' },
-      { name: 'Page Six', url: 'https://pagesix.com/2024/04/19/style/taylor-swift-tortured-poets-department-style-meaning/' },
+      { name: 'Elite Daily', url: 'https://www.elitedaily.com/fashion/taylor-swift-tortured-poets-department-aesthetic' },
+      { name: 'Marie Claire', url: 'https://www.marieclaire.com/fashion/taylor-swift-tortured-poets-department-fashion-explained' },
     ],
   },
   {

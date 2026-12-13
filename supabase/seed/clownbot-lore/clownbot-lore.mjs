@@ -400,11 +400,11 @@ export default {
       lastCheckedOn: '2026-12-12',
       headline: 'The green “TS” clue: debut, Reputation, TS13 — or a skyscraper trolling',
       detail:
-        'The Empire State Building posted itself lit green with “WhaTS happening?” while a separate green TS logo circulated online. Coverage documented fans splitting among a debut anniversary release, reputation vault tracks, and TS13. Nothing from Taylor or her team connects either image to a release, so the clue remains fandom interpretation, not an announcement.',
+        'The Empire State Building posted itself lit green with “WhaTS happening?” while a separate green TS logo circulated online. Coverage documented fans splitting among the debut re-record, Reputation, and TS13. Nothing from Taylor or her team connects either image to a release, so the clue remains fandom interpretation, not an announcement.',
       sources: [
         {
-          name: 'Us Weekly',
-          url: 'https://www.usmagazine.com/entertainment/news/is-taylor-swift-teasing-her-13th-album-fan-theories-clues/',
+          name: 'IBTimes UK',
+          url: 'https://www.ibtimes.co.uk/empire-state-building-green-taylor-swift-speculation-1815429',
         },
         {
           name: 'Creative Bloq',
@@ -443,11 +443,11 @@ export default {
       lastCheckedOn: '2026-12-12',
       headline: 'The lilac TS13 cipher is back in circulation',
       detail:
-        'Fans have linked a run of lavender styling to the lilac thirteenth-floor button in the “Bejeweled” video and argued that it sketches a TS13 palette. The visual details and the fan theory are documented; an album title, color system, and release plan are not confirmed.',
+        'Fans have linked a floral lilac dress Taylor wore on a London outing to the lilac floor 13 of the elevator in the “Bejeweled” video, and argued that it foreshadows the main color of TS13. The visual details and the fan theory are documented; neither Taylor nor her team has confirmed any of it.',
       sources: [
         {
-          name: 'Us Weekly',
-          url: 'https://www.usmagazine.com/entertainment/news/is-taylor-swift-teasing-her-13th-album-fan-theories-clues/',
+          name: 'Rolling Stone Australia',
+          url: 'https://au.rollingstone.com/music/music-features/taylor-swift-color-theory-explained-new-music-100442/',
         },
         {
           name: 'Elle',
@@ -458,97 +458,6 @@ export default {
         'Lavender dress, lilac thirteenth-floor button, TS13: build the strongest version of the color theory, then tell me where it breaks.',
       ],
       tags: ['ts13', 'color-coding', 'easter-eggs'],
-    },
-    {
-      id: 'writing-new-music-post-wedding',
-      status: 'reported',
-      // Rechecked 2026-09-26 (Vault Run): the "writing new music" tip is now
-      // partly borne out — she released four brand-new songs on 25 Sept — but
-      // the TS13/next-era read it feeds is still unconfirmed, so status stays
-      // `reported`. Added the Encore as a corroborating source.
-      // Rechecked 2026-10-26 (Vault Run): CORRECTED the "borne out" read. Per
-      // Business Insider (24 Oct), the Encore songs were written in 2025,
-      // shortly after the original album, so they predate the wedding and do
-      // not corroborate post-wedding writing. Still `reported`; no new album
-      // announced.
-      // Rechecked 2026-11-02 (Vault Run): still `reported`. No TS13 album,
-      // title or timeline announced as of the Nov 1-2 news cycle.
-      // Rechecked 2026-11-04 (Vault Run, intake #6587): a second blind tip,
-      // a Daily Mail insider (via Cosmopolitan, 2 Nov) saying she has "enough
-      // material to fill her next two albums". Added as tabloid-tier support
-      // for the same open question. Still `reported`; nothing announced. The
-      // same insider's post-wedding relationship colour is deliberately left out.
-      date: '2026-08-27',
-      // Rechecked 2026-11-08 (Vault Run): still no album announced; an early-Nov. Daily Mail insider report (via Yahoo) of two albums of unreleased music keeps it `reported`.
-      // Rechecked 2026-11-10 (Vault Run): nothing in the Nov. 7-10 news digest changes this; status unchanged.
-      // Rechecked 2026-11-18 (Vault Run): nothing in the Nov. 15-18 news digest touches this; status unchanged.
-      // Rechecked 2026-11-22 (Vault Run): still no album announced; a web search finds no TS13 announcement and the Nov. 18-22 digest adds no new insider claim. Status unchanged.
-      // Rechecked 2026-11-24 (Vault Run): web searches and the Nov. 18-24 news digest show no announcement or resolution; status unchanged.
-      // Rechecked 2026-11-26 (Vault Run): still no album announced and no new insider claim in the digest; status unchanged.
-      // Rechecked 2026-11-28 (Vault Run): a web search and the news digest (Nov. 17-20 entries) show no announcement, confirmation or denial; status unchanged.
-      // Rechecked 2026-12-02 (Vault Run): web searches and the news digest show no official announcement, confirmation or denial; status unchanged.
-      // Rechecked 2026-12-04 (Vault Run): still no album announced. In her 2 Dec THR interview she said she has "no ideas" yet about following the Eras Tour (Billboard, 3 Dec), which is about touring, not records. Status unchanged.
-      // Rechecked 2026-12-06 (Vault Run): the Dec. 3-6 news digest has no confirmation, denial or new reputable report on this; status unchanged.
-      // Rechecked 2026-12-08 (Vault Run): still no album announced. In the 2 Dec THR interview (read directly) she said "I'm so focused on music that I wouldn't shoehorn directing a film into this phase of my life," which is consistent with the tip but names no record or timeline. Status unchanged.
-      // Rechecked 2026-12-10 (Vault Run): still no album announced; a web search and the Dec. 7-10 digest show no confirmation or denial. Status unchanged.
-      // Rechecked 2026-12-12 (Vault Run): still no album announced in the Dec. 11-12 digest; status unchanged.
-      lastCheckedOn: '2026-12-12',
-      headline: 'Reportedly "writing new music" since the wedding — still unannounced',
-      detail:
-        'A Page Six insider said Taylor had been "pouring herself into writing new music" and was "incredibly inspired creatively" in the weeks after her July wedding, with songwriting "her main focus." On 25 Sept 2026 she did release new songs, the four on "The Life of a Showgirl: The Encore" (led by "Patient Zero"). But she said she wrote those in 2025, shortly after the original album, in Sweden with Max Martin and Shellback, so they predate the wedding and don\'t prove the tip. On 2 Nov 2026 a Daily Mail insider (via Cosmopolitan) went further, saying she has "enough material to fill her next two albums". That is another anonymous tip, not an announcement. No next-era (TS13) album, title, or timeline has been announced. Status stays `reported`.',
-      sources: [
-        {
-          name: 'Page Six (via Just Jared)',
-          url: 'https://www.justjared.com/2026/08/27/taylor-swift-is-reportedly-working-on-new-music/',
-        },
-        {
-          name: 'Rolling Stone',
-          url: 'https://www.rollingstone.com/music/music-news/taylor-swift-color-theory-explained-new-music-1235617057/',
-        },
-        {
-          name: 'Variety — "The Life of a Showgirl: The Encore"',
-          url: 'https://variety.com/2026/music/news/taylor-swift-reveals-life-of-showgirl-encore-new-songs-1236872982/',
-        },
-        {
-          name: 'Business Insider',
-          url: 'https://www.businessinsider.com/taylor-swift-debut-album-anniversary-showgirl-deluxe-2026-10',
-        },
-        {
-          name: 'Daily Mail (via Cosmopolitan)',
-          url: 'https://www.cosmopolitan.com/entertainment/celebs/a74310472/taylor-swift-two-new-albums/',
-        },
-      ],
-      prompts: [
-        'An insider said she was "writing new music" after the wedding. The Encore songs were written before it. So is there a TS13 in the works, or was the tip just noise? Commit.',
-      ],
-      tags: ['ts13', 'next-era', 'tloas'],
-    },
-    {
-      id: 'broadway-tony-egot-tip',
-      status: 'reported',
-      // Added 2026-12-10 (Vault Run, Rumor Desk): Page Six exclusive (7 Dec),
-      // read directly. Anonymous insider, tabloid tier. Mirrors the Vault
-      // rumor on the Dec. 7 Golden Globe moment.
-      date: '2026-12-07',
-      // Rechecked 2026-12-12 (Vault Run): nothing in the Dec. 11-12 digest on Broadway; status unchanged.
-      lastCheckedOn: '2026-12-12',
-      headline: 'A Page Six source says Broadway is next, with a Tony and an EGOT in mind',
-      detail:
-        'On 7 December 2026, the day of her Golden Globe nomination, a source told Page Six that Taylor would "love to join the ranks of EGOT winners" and that "Broadway is something that genuinely excites her," adding that working on Cats "only deepened that interest." She has an Emmy (2015, for the AMEX Unstaged interactive Blank Space experience) and 14 Grammys, but no Oscar or Tony. No stage project, role or musical has been announced, and her team has not commented. It is one anonymous tip. Status stays `reported`.',
-      sources: [
-        {
-          name: 'Page Six',
-          url: 'https://pagesix.com/2026/12/07/entertainment/taylor-swift-plotting-next-career-move-after-golden-globe-nomination/',
-        },
-        {
-          name: 'Heavy (via Yahoo)',
-          url: 'https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-eyes-risky-career-042527844.html',
-        },
-      ],
-      prompts: [
-        'One Page Six source says Broadway is next. Writing a musical, starring in one, or nothing at all? Give me odds on each.',
-      ],
-      tags: ['awards', 'rumor'],
     },
     {
       id: 'engagement-announcement',
