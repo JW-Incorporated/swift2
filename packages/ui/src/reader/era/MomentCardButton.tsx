@@ -11,6 +11,7 @@ import { TAG_META } from '../lib/tags';
 import { TAG_COLORS } from '../lib/tagBadges';
 import {
   autoFocalPoint,
+  confidenceQualifier,
   focalPointOf,
   isSubConfirmed,
 } from '@swift2/experience';
@@ -62,7 +63,10 @@ export function MomentMeta({
             style={{ borderColor: 'var(--era-accent)' }}
           >
             <AlertTriangle className="h-3 w-3" aria-hidden />
-            {size === 'default' && (item.confidence === 'disproven' ? 'Debunked' : 'Unconfirmed')}
+            {/* A compact card has room for the mark only; the word is still there to be read out. */}
+            <span className={size === 'default' ? undefined : 'sr-only'}>
+              {confidenceQualifier(item.confidence)}
+            </span>
           </span>
         )}
         {hasClue && (

@@ -12,7 +12,7 @@
 // any item. Quoted spans are removed first, so a real person's words never trip.
 
 export interface DraftCheckHit {
-  /** The gate reason: `stock_closer:<label>`, `process_text:<label>` or `hedge_said_to`. */
+  /** The gate reason: `stock_closer:<label>`, `process_text:<label>`, `hedge_said_to` or `oscar_not_nominated`. */
   reason: string;
   /** The text that matched, for the log line and the rewrite feedback. */
   match: string;
@@ -36,7 +36,7 @@ export const STOCK_CLOSERS: readonly DraftPattern[] = [
   { label: 'a lovely way to close', re: /\b(?:a|such a) (?:lovely|sweet|warm) way to (?:close|end|share|wrap|cap)\b/i },
 ];
 
-/** The pipeline describing itself: monitoring, alerts, the facts it was handed, leaked fact ids. */
+/** The pipeline describing itself: monitoring, alerts, the facts it was handed, leaked fact ids, an article it has only the headline of. */
 export const PROCESS_TEXT: readonly DraftPattern[] = [
   { label: 'automated monitoring', re: /\bautomated (?:monitoring|monitors?|alerts?|tracking|trackers?)\b/i },
   { label: 'alerts do not specify', re: /\balerts? (?:do|does|did) not (?:specify|say|show|detail|indicate)\b/i },
@@ -44,6 +44,11 @@ export const PROCESS_TEXT: readonly DraftPattern[] = [
   { label: 'the provided facts', re: /\bthe (?:provided|supplied) (?:facts|sources|context)\b/i },
   { label: 'context pack', re: /\bcontext pack\b/i },
   { label: 'leaked fact id', re: /\[f\d+\]/i },
+  // Lowercase words only before the noun, and no `i` flag: "a published report credits" is our material, "the Billboard report says" is an outlet credit.
+  { label: 'the material speaks', re: /\b(?:[Aa]n?|[Oo]ne|[Tt]h(?:e|is|at|ese|ose))\s+(?:[a-z-]+\s+){0,2}(?:headlines?|articles?|reports?|sources?|coverage|write-?ups?|snippets?|excerpts?)\s+(?:(?:do|does|did)(?:n['’]t|\s+not)|(?:that\s+)?(?:says?|states?|credits?|notes?|mentions?|names?))\b/ },
+  { label: 'the news credits', re: /\bthe news (?:credits|traces|says)\b/i },
+  { label: 'comes from a headline', re: /\b(?:comes?|came|traces?|based|rests?)\s+(?:back\s+)?(?:from|to|on)\s+(?:an?|one|the)\s+(?:\w+\s+)?(?:headline|article|snippet|excerpt)\b/i },
+  { label: 'could not read', re: /\b(?:could\s?n['’]t|could not|cannot|can['’]t)\s+(?:be\s+)?(?:read|open(?:ed)?|load(?:ed)?|access(?:ed)?|fetch(?:ed)?)\s+(?:the|this|that)\s+(?:full\s+)?(?:article|page|report|story|source)\b/i },
 ];
 
 /** Passive hedges the existing counter misses; counted toward the existing hedge thresholds. */

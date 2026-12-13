@@ -3,8 +3,9 @@
 import { useHost } from '@swift2/ui';
 import { useResolveUrl } from '../../host/context';
 import { ArrowRight, Compass } from 'lucide-react';
+import { Qualifier } from '../moment/ConfidenceBanner';
 import { useAppActions } from '../store';
-import { getEra } from '@swift2/experience';
+import { confidenceQualifier, getEra } from '@swift2/experience';
 import { autoFocalPoint, focalPointOf, primaryImageRef, type ContentItem } from '@swift2/experience';
 
 // Hotlinked photo URLs bypass Next's image optimizer (whose remotePatterns
@@ -51,6 +52,7 @@ export function FromTheEras({
           const era = getEra(item.eraId);
           const img = primaryImageRef(item);
           const imgUrl = img?.url ?? '/placeholder.svg';
+          const qualifier = confidenceQualifier(item.confidence);
           return (
             <button
               key={item.id}
@@ -76,6 +78,12 @@ export function FromTheEras({
                 <span className="block truncate text-xs" style={{ color: 'var(--era-ink-soft)' }}>
                   {era.shortName} · {item.dateLabel}
                 </span>
+                {/* Both lines above truncate, and on a phone there is no room beside the date: its own line. */}
+                {qualifier && (
+                  <span className="mt-1 block">
+                    <Qualifier label={qualifier} className="ml-0" />
+                  </span>
+                )}
               </span>
               <ArrowRight className="h-4 w-4 shrink-0" style={{ color: 'var(--era-ink-soft)' }} />
             </button>

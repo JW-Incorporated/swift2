@@ -11,6 +11,11 @@ one release, or reaches neither.** Nobody decides per platform, nobody runs
 a build from a laptop, and a check that does not depend on the pipeline
 proves the two stores are carrying the same thing.
 
+> **Push releases are paused since 2026-12-12** (owner): a merge no longer starts
+> the train while the repo variable `MOBILE_AUTO_RELEASE_ENABLED` is not `true`.
+> Manual dispatch works as before. See
+> [`AUTOMATION.md` "Paused lanes"](AUTOMATION.md#paused-lanes).
+
 ## How a change ships
 
 ```
@@ -213,6 +218,10 @@ launch re-downloads the bundle and does one update check.
 
 CI (`node scripts/parity/size-check.mjs`, right after the two `expo export` steps) totals the uncompressed bytes of every file in each platform's export dir (`apps/mobile/dist-ios`, `dist-android`: Hermes bundle, assets, any DOM `www.bundle`; `metadata.json` excluded) and fails the PR if either platform grows more than 15% over `e2e/parity/size-baseline.json`. It is a proxy for update download growth, not the exact payload: the JS bundle is re-downloaded in full on every update, assets only when their hash changes. It runs in both build-full and build-content (seed changes regenerate code in the bundle).
 
+Metro does not tree-shake, so an import from a package's barrel ships the whole package. Two build-time rules in `apps/mobile/metro/` keep that out of the app: `lucide-per-icon.js` (Babel plugin) turns `import { X } from 'lucide-react'` into one import per icon, and `metro.config.js` points zod's translations at an English-only file. Together with moving `leadFlags` out of the `@swift2/shared` barrel they took the iOS export from 10.30 MB (+13.8%) to 7.70 MB (-15.0%) on 2026-12-12. Add icons and zod schemas as usual; nothing in `packages/ui` has to know. Worker-only helpers go behind their own `@swift2/shared/<name>` export, not in the barrel.
+
+When comparing two checkouts locally, pass `--clear` and give each its own `TEMP`: Metro's cache is shared across worktrees and can serve one checkout's files to the other.
+
 To accept an intentional jump: run both exports with `--output-dir dist-ios` / `dist-android` in `apps/mobile`, then `node scripts/parity/size-check.mjs --update` and commit the baseline in the same PR.
 
 ## When the parity check fails
@@ -233,7 +242,8 @@ Three alert issues exist, because they mean different things:
   merge-base --is-ancestor`). A platform containing it via neither, with the
   commit older than `--main-ahead-hours` (default 6), raises the alert. Flags:
   `--main-ahead-hours <n>`, `--main-ref <ref>` (default `origin/main`). The
-  workflow checks out with `fetch-depth: 0` for the ancestry queries. Any
+  workflow checks out with `fetch-depth: 0` for the ancestry queries. While push
+  releases are paused this state is expected and raises no alert. Any
   other finding wins: exit 1 beats exit 3. Exit 0 closes all three alerts.
 
 Each carries the script output. By code:

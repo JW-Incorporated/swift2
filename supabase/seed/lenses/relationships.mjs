@@ -65,11 +65,12 @@ export const RELATIONSHIPS = [
     end: '2010-02-01',
     eraIds: ['fearless'],
     songs: [{ title: 'Dear John', relatedId: 'song:dear-john' }],
-    // Sources: reported as an official couple from Dec 2009; end date is
-    // genuinely imprecise in public reporting (some outlets cite a Feb 2010
-    // split; Mayer publicly presented Swift an award with warm remarks in
-    // June 2010) — using the earlier, more-cited Feb 2010 window rather than
-    // asserting false precision. https://hollywoodlife.com/feature/taylor-swift-john-mayer-relationship-timeline-5130309/
+    // Sources: romance speculation dates from a shared Dec 2009 concert; end
+    // date is genuinely imprecise in public reporting (split rumors in Feb
+    // 2010, yet Mayer honored Swift at the Songwriters Hall of Fame ceremony
+    // in June 2010) — using the earlier Feb 2010 window rather than asserting
+    // false precision. People, via Yahoo:
+    // https://uk.news.yahoo.com/taylor-swift-john-mayers-relationship-164209002.html
     note: 'Brief and complicated — "Dear John" is seven minutes long for a reason.',
   },
   {
@@ -128,7 +129,7 @@ export const RELATIONSHIPS = [
     // Sources: first photographed together early Dec 2012; breakup reported
     // Jan 7 2013 during a British Virgin Islands trip. Songs are all 1989
     // tracks (fed directly into that album's sessions).
-    // https://hollywoodlife.com/feature/taylor-swift-and-harry-styles-complete-relationship-timeline-5180276/
+    // https://www.bustle.com/entertainment/when-did-taylor-swift-and-harry-styles-date
     note: 'A headline-making New Year’s romance that fed directly into the 1989 sessions.',
   },
   {
@@ -163,7 +164,8 @@ export const RELATIONSHIPS = [
     eraIds: ['1989', 'reputation'],
     songs: [{ title: 'Getaway Car', relatedId: 'song:getaway-car' }],
     // Sources: first publicly documented June 15 2016 (The Sun published
-    // photos); split reported by People/Us Weekly Sept 6 2016.
+    // photos); split reported Sept 6 2016.
+    // https://www.cbsnews.com/news/taylor-swift-and-tom-hiddleston-split-up
     // https://www.billboard.com/music/pop/taylor-swift-tom-hiddleston-relationship-timeline-7424146/
     note: 'The "Hiddleswift" summer — "Getaway Car" and reputation were already loading.',
   },

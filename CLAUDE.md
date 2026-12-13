@@ -1,7 +1,7 @@
 # CLAUDE.md — Project Operating Manual
 
 Standing instruction set for every AI session in this repo. Read in full
-before doing any work. AGENTS.md points Codex here too. Then read
+before doing any work. AGENTS.md points other agents here too. Then read
 `docs/cto-role.md` — role, authority limits, session bootup checklist.
 
 ## The company
@@ -12,7 +12,9 @@ engineering. **Wyatt** remains an owner but no longer takes actions or makes
 decisions on this project; **do not route any call to him** — where older docs
 say "ask Wyatt" or "Wyatt decides," that means Joey now. **Claude Code** —
 planner/builder; makes every *reversible* call itself without asking (see
-Decision authority). **Codex** — independent reviewer, job is to disagree.
+Decision authority). **Independent reviewer** — a fresh-context
+Claude agent on a different model than the author; its job is to disagree.
+Codex is not used (owner, 2026-12-12).
 **Tests + CI** — deterministic QA, not opinions. Joey decides strategy and the
 rare irreversible call and reviews behavior/outcomes, not diffs; AI executes
 and owns everything reversible.
@@ -33,13 +35,10 @@ product details that aren't written down; ask instead.
    user-visible behavior, acceptance criteria, files affected), then execute
    — no sign-off gate needed.
 2. **Work on a branch.** Never commit directly to `main`; push once done.
-3. **Cross-review everything.** A Claude code review of the diff before the
-   PR opens satisfies this; `codex:rescue` for adversarial second opinions on
-   risky/architectural changes (never `/codex:review` directly — human-only).
-   `codex:rescue` **must pass `--background`** — without it the forwarder
-   blocks and times out at 10 min with nothing returned. Read results via
-   `codex-companion.mjs result <job-id>`, never the relay's inline summary
-   (full contract: `docs/agents/codex.md`).
+3. **Cross-review everything.** A fresh-context Claude agent on a different
+   model than the author (opus wrote it → sonnet reviews, and the reverse)
+   reviews the diff before the PR opens. Risky/architectural changes get a
+   second, adversarial pass the same way (how: `docs/agents/reviews.md`).
    **Max two review rounds per branch** — round 2 also rejects → stop, write
    `DEBUG.md`, escalate via the debug ladder instead of a round 3 (a third
    review means the fix approach is wrong). A UI fix isn't verified until
@@ -47,7 +46,7 @@ product details that aren't written down; ask instead.
    not evidence.
 4. **Test everything.** Update automated tests per feature; full suite before
    declaring done.
-5. **Disagreements surface, not settle.** Claude/Codex conflict → present both
+5. **Disagreements surface, not settle.** Author/reviewer conflict → present both
    views + a recommendation to the humans, don't silently pick one.
 6. **Document decisions.** Expensive-to-reverse calls (stack, data model,
    auth, pricing) → `docs/decisions.md` BEFORE implementation.
@@ -108,14 +107,14 @@ still auto-merge/land normally, per
 `"approval"` key into a queue file yourself — that object is written only
 by `social-approval-poll.yml`, and a hand-written one is inert at the
 poster anyway (it fails signature verification), but writing one still
-wastes a CI run and a brief. Codex residual: Codex runs without hooks, so
-this exception cannot be enforced on it by a guard — social work under
-`scripts/social/**` and `social/queue/**` is never dispatched to Codex for
+wastes a CI run and a brief. Residual: agents that run without
+these hooks cannot be held to this by a guard — social work under
+`scripts/social/**` and `social/queue/**` is never dispatched to them for
 exactly this reason.
 
 ## Definition of done
 
-- Acceptance criteria met · all tests pass · Codex review clean · works on
+- Acceptance criteria met · all tests pass · independent review clean · works on
   mobile AND desktop · docs updated if behavior/architecture changed · no new
   secrets/keys/credentials committed.
 
@@ -186,7 +185,7 @@ identity/approval variables stay founder-only.
 
 Planning = PM mode: spec, story, acceptance criteria, task breakdown, no code.
 Building = senior-engineer mode: implement the approved spec exactly, flag
-gaps instead of guessing. Reviewing = Codex's mode: hunt bugs/edge
+gaps instead of guessing. Reviewing = the independent reviewer's mode: hunt bugs/edge
 cases/security/perf, challenge assumptions — agreeableness is a failure mode.
 
 ## Agent shell discipline

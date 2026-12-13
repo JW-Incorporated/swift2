@@ -1,23 +1,27 @@
-// Resolves the `?item=<id>` a caption links to into the site's own public text for
-// that item, so the social judge can check a caption detail against the page the
-// caption sends people to. Offline and deterministic: it reads the authored seed
-// modules (supabase/seed/content/<era>.mjs) and derives ids with the same
-// momentIds() the content sync and new-on-site use, so no built content-vault
-// (and no network, no DB) is needed under plain node. Never throws: any failure
-// is "no reference" and the judge behaves as it did before.
-import { existsSync, readdirSync } from 'node:fs';
+// Resolves the item a caption links to into the site's own public text for that
+// item, so the social judge can check a caption detail against the page the
+// caption sends people to. A link names its item as `?item=<name>` or
+// `/story/<name>`, and a name is an id, a slug or a name the story used to go by
+// (supabase/seed/story-ledger.mjs), looked up in the reader's own order
+// (scripts/lib/seed-moments.mjs). Offline and deterministic: it reads the
+// authored seed, so no built content-vault (and no network, no DB) is needed
+// under plain node. Never throws: any failure is "no reference" and the judge
+// behaves as it did before.
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { SLUG_TO_ERA_ID } from '../../lib/longlive-sync-shared.mjs';
-import { momentIds } from '../../lib/moment-ids.mjs';
+import { fileURLToPath } from 'node:url';
+import { loadTree, resolver } from '../../lib/seed-moments.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const CONTENT_DIR = 'supabase/seed/content';
-const ITEM_PARAM = /[?&]item=([A-Za-z0-9][A-Za-z0-9._-]*)/;
+const NAME = '([A-Za-z0-9][A-Za-z0-9._-]*)';
+const ITEM_PARAM = new RegExp(`[?&]item=${NAME}`);
+const STORY_PATH = new RegExp(`/story/${NAME}`);
+/** Live news items go by a database uuid; the seed does not hold them. */
+const LIVE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** The first `?item=` id in a caption body, or null. */
+/** The name of the item a caption body links to (`?item=` first, then `/story/`), or null. */
 export function itemIdFromBody(body) {
-  return ITEM_PARAM.exec(String(body ?? ''))?.[1] ?? null;
+  const text = String(body ?? '');
+  return ITEM_PARAM.exec(text)?.[1] ?? STORY_PATH.exec(text)?.[1] ?? null;
 }
 
 const clean = (value) => (typeof value === 'string' ? value.trim() : '');
@@ -40,40 +44,45 @@ export function itemText(item) {
   return lines.filter(Boolean).join('\n');
 }
 
-/** Era files whose id prefix could own `id` (`vault-<eraId>-…`); the era id is the file slug unless SLUG_TO_ERA_ID renames it. */
-function candidateFiles(root, id) {
-  const dir = path.join(root, CONTENT_DIR);
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((f) => f.endsWith('.mjs') && !f.startsWith('_'))
-    .filter((f) => {
-      const slug = f.slice(0, -'.mjs'.length);
-      return id.startsWith(`vault-${SLUG_TO_ERA_ID[slug] ?? slug}-`);
-    });
+const trees = new Map();
+/** The seed's names under `root`, loaded once per process. */
+function namesUnder(root) {
+  const seedRoot = path.join(root, 'supabase', 'seed');
+  if (!trees.has(seedRoot)) {
+    trees.set(seedRoot, loadTree(seedRoot).then((tree) => resolver(tree.moments, tree.ledger)));
+  }
+  return trees.get(seedRoot);
 }
 
 /**
- * The site's own text for a `vault-…` item id, or '' when the id is not a seed
- * moment (live-news ids, unknown ids) or anything fails to load.
+ * What a caption's link leads to: `{ name, status, text }`. `status` is
+ * `none` (no link), `found` (a seed moment; `text` is its public text),
+ * `live` (a live-news uuid, which the seed cannot check) or `unknown` (a
+ * name that opens nothing on the site).
  */
-export async function siteItemText(id, { root = ROOT } = {}) {
-  if (typeof id !== 'string' || !id.startsWith('vault-')) return '';
+export async function siteItemReference(body, { root = ROOT } = {}) {
+  const name = itemIdFromBody(body);
+  if (!name) return { name: null, status: 'none', text: '' };
+  if (LIVE_ID.test(name)) return { name, status: 'live', text: '' };
   try {
-    for (const file of candidateFiles(root, id)) {
-      const mod = (await import(pathToFileURL(path.join(root, CONTENT_DIR, file)).href)).default;
-      const items = mod?.items ?? [];
-      const ids = momentIds(mod?.eraSlug ?? file.slice(0, -'.mjs'.length), items);
-      const at = ids.indexOf(id);
-      if (at !== -1) return itemText(items[at]);
-    }
+    const moment = (await namesUnder(root)).resolve(name);
+    return moment ? { name, status: 'found', text: itemText(moment.item) } : { name, status: 'unknown', text: '' };
   } catch {
-    return '';
+    return { name, status: 'unknown', text: '' };
   }
-  return '';
+}
+
+/**
+ * The site's own text for an item name (id, slug or alias), or '' when the
+ * name is not a seed moment (live-news ids, unknown names) or anything fails
+ * to load.
+ */
+export async function siteItemText(name, options) {
+  if (typeof name !== 'string' || !name) return '';
+  return (await siteItemReference(`?item=${name}`, options)).text;
 }
 
 /** Default judge lookup: the caption body in, the linked item's text (or '') out. */
 export async function siteItemTextForBody(body, options) {
-  const id = itemIdFromBody(body);
-  return id ? siteItemText(id, options) : '';
+  return (await siteItemReference(body, options)).text;
 }

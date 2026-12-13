@@ -1,5 +1,8 @@
 # AGENTS.md — Instructions for Codex
 
+> Codex is not part of the workflow since 2026-12-12 (owner is Claude-only). This file applies only if
+> the owner starts a Codex session by hand.
+
 Read `CLAUDE.md` — all workflow rules, the definition of done, and decision
 authority limits there apply to you identically.
 

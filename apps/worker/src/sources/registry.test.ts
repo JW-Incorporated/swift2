@@ -7,19 +7,15 @@ const MIGRATION = readFileSync(
   'utf8',
 );
 
-const RETIRE_UMG = readFileSync(
-  'supabase/migrations/20261202000000_news_source_retire_umg.sql',
-  'utf8',
-);
+const retirement = (file: string) => readFileSync(`supabase/migrations/${file}`, 'utf8');
 
 describe('primary source registry', () => {
-  it('contains the five keyless fast-lane sources and no GNews calls', () => {
+  it('contains the four keyless fast-lane sources and no GNews calls', () => {
     expect(PRIMARY_SOURCES.map((source) => source.name)).toEqual([
       'Taylor Swift — official YouTube channel',
       'Taylor Swift — official site',
       'Taylor Swift — official store',
       'Google News — "Taylor Swift" fast lane',
-      'Republic Records — press feed',
     ]);
     expect(PRIMARY_SOURCES.map((source) => source.sourceType)).not.toContain('gnews');
   });
@@ -29,15 +25,12 @@ describe('primary source registry', () => {
     expect(getAdapter('gdelt')).toBeUndefined();
   });
 
-  it('uses newest-first Google News and established, Taylor-filtered label feeds', () => {
+  it('uses newest-first Google News and no label press feed', () => {
     const google = PRIMARY_SOURCES.find((source) => source.sourceType === 'google_news');
     expect(google?.name).toContain('fast lane');
     expect(google?.url).toContain('scoring=n');
 
-    const labels = PRIMARY_SOURCES.filter((source) => source.name.includes('press feed'));
-    expect(labels).toHaveLength(1);
-    expect(labels.every((source) => source.tier === 'established')).toBe(true);
-    expect(labels.every((source) => source.requiredMention === 'Taylor Swift')).toBe(true);
+    expect(PRIMARY_SOURCES.filter((source) => source.name.includes('press feed'))).toEqual([]);
   });
 
   it('seeds a distinct fast source and never resets an explicit primary setting', () => {
@@ -52,10 +45,14 @@ describe('primary source registry', () => {
     expect(MIGRATION.match(/requiredMention/g)).toHaveLength(2);
   });
 
-  it('retires the UMG press feed from both lanes, once', () => {
-    expect(RETIRE_UMG).toContain("where name = 'Universal Music Group — press feed'");
-    expect(RETIRE_UMG).toContain('set is_enabled = false');
-    expect(RETIRE_UMG).toContain('"primary":false');
-    expect(RETIRE_UMG).toContain("and not (config ? 'retiredAt')");
+  it.each([
+    ['Universal Music Group', '20261202000000_news_source_retire_umg.sql'],
+    ['Republic Records', '20261212110000_news_source_retire_republic.sql'],
+  ])('retires the %s press feed from both lanes, once', (label, file) => {
+    const sql = retirement(file);
+    expect(sql).toContain(`where name = '${label} — press feed'`);
+    expect(sql).toContain('set is_enabled = false');
+    expect(sql).toContain('"primary":false');
+    expect(sql).toContain("and not (config ? 'retiredAt')");
   });
 });

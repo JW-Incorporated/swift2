@@ -232,7 +232,7 @@ describe('CONTENT dataset invariants', () => {
       'fearless-billboard-no-1-debut',
       // Calendar-era placement (#3314): this Speak Now catalog story happened
       // before that era began, and its existing primary image is single art.
-      'vault-fearless-back-to-december-her-first-apology-song',
+      'back-to-december-her-first-apology-song',
     ]);
     expect(fearless.length).toBeGreaterThan(0);
 

@@ -8,6 +8,7 @@ import {
   collectInstagramComments,
   collectInstagramMentions,
   makeGraph,
+  scrub,
 } from './lib/reply-sources.mjs';
 import {
   BATCH_CAP,
@@ -169,6 +170,10 @@ describe('collectors', () => {
       await graph.pageTokenFor('page1');
       await collectFacebookComments(graph, { pageId: 'page1', now: NOW });
       expect(used(fetchImpl).filter((u) => u.startsWith('page1:'))).toHaveLength(1);
+    });
+
+    it('scrubs a token echoed back URL-encoded', () => {
+      expect(scrub('bad token ab%7Ccd%2B1', 'ab|cd+1')).toBe('bad token [token]');
     });
 
     it('falls back to the user token with a scrubbed warning when the exchange is rejected', async () => {

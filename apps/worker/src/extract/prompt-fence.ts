@@ -5,7 +5,7 @@
 export function stripFences(text: string): string {
   let current = text.replace(/[\u200b-\u200f\u2060\ufeff]/g, '');
   for (;;) {
-    const next = current.replace(/<\s*\/?\s*(?:facts|context|citations|headline|sources)\s*>/gi, '');
+    const next = current.replace(/<\s*\/?\s*(?:facts|context|citations|headline|sources|previous_draft)\s*>/gi, '');
     if (next === current) return current;
     current = next;
   }

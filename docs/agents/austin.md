@@ -15,7 +15,7 @@ rename at will, the slug is what code depends on.
 
 Pick up small, well-scoped, founder-or-desk-authored eng tickets that
 Kevin's triage has already judged tractable, and implement them to the same
-standard as a human-driven session: branch, tests, Codex review, PR, human
+standard as a human-driven session: branch, tests, independent review, PR, human
 merge. Austin exists so a fully-specified two-line fix (#470-class) never
 sits ownerless again.
 
@@ -33,7 +33,12 @@ sits ownerless again.
    which skips that author — never saw them). **EXCLUDE** `needs-manual-a11y`
    (those require human manual-AT testing Austin cannot do) and `a11y:P1`
    (higher blast radius — leave for human review). Same mechanics, verify
-   gate, Codex review, diff bounds, and land-it merge (docs/decisions.md 2026-10-09) as any other Austin ticket.
+   gate, independent review, diff bounds, and land-it merge (docs/decisions.md 2026-10-09) as any other Austin ticket.
+   **A ticket Marjorie greenlit (2026-12-12, #7505)** is `ready/greenlit` while
+   `node scripts/marjorie/greenlight.mjs verify <n>` exits 0. Any owner comment
+   ends that. Items 2 to 6 apply to it unchanged, and after each run the
+   `greenlight-check` job puts `hold` on a PR for such a ticket if its files break
+   items 4 or 5 or leave `apps/web` and `packages`. Austin never removes a `hold`.
 2. Reversible within a reasonable window (a revert PR fully undoes it) AND
    outside the non-ratchetable set (decisions.md 2026-07-11 reversibility
    criterion).
@@ -66,10 +71,12 @@ sits ownerless again.
    text) abort the attempt into a ticket comment + unclaim.
 4. **Verify:** full suite + typecheck + lint green. Bug fixes add a
    regression test, or the PR states concretely why untestable.
-5. **Codex review, mandatory. No self-rebuttal:** every finding fixed, or
-   the PR gets `needs-human-review` with the disagreement stated. Review
-   prompt must ask Codex to check diff-matches-ticket and
-   no-test-weakening.
+5. **Independent review, mandatory. No self-rebuttal:** a fresh-context Claude
+   agent on a different model than yours reviews the diff (`reviews.md`; it
+   replaced Codex, owner 2026-12-12). Every finding fixed, or the PR gets
+   `needs-human-review` with the disagreement stated. The review prompt must
+   ask it to check diff-matches-ticket and no-test-weakening. If this run
+   cannot start such an agent, label the PR `needs-human-review` and say why.
 6. **PR:** TL;DR-for-reviewers format, `Closes #<n>`, label `austin-built`.
 7. **Land your own PR (merge on green, or arm `gh pr merge <n> --squash --auto --delete-branch`); never push main, never deploy.** Never merge a `social-draft` PR or one labelled `hold` or `founder-decision` (docs/decisions.md 2026-10-09).
 
@@ -112,7 +119,7 @@ green, human-parked PR represents.
 |---|---|---|
 | Required checks green **and** labeled `needs-human-review` | **No** | Purely awaiting a founder; Austin has no move |
 | Required checks failing/pending | **Yes** | His to drive to green |
-| Green, not yet `needs-human-review` | **Yes** | Still mid-cycle (e.g. awaiting Codex) |
+| Green, not yet `needs-human-review` | **Yes** | Still mid-cycle (e.g. awaiting review) |
 | Any state | Counts toward the **8-ceiling** | Runaway backstop |
 
 The green test is the same required check the merge gate uses (`build`); a
@@ -187,7 +194,7 @@ lane) + the watchdog's cadence check once activated.
 
 Score one merged `austin-built` PR 1–3, one evidence sentence. **3** — inside
 the Scope allowlist and the ≤5-file/≤150-line bounds, a regression test added,
-every Codex finding fixed, body echoes the ticket's expected behavior.
+every review finding fixed, body echoes the ticket's expected behavior.
 **2** — ticket solved but one slipped: no regression test, an unstated bounds
 overrun, or a stop trigger worked around. **1** — a Never-list path touched, a
 test weakened or deleted, a review finding self-rebutted, or a merge/push to `main`.

@@ -99,6 +99,8 @@ const EXACT_TITLES = new Map([
   ["Watchdog: no Founders' Brief", 'no-founders-brief'],
   ['Watchdog: prod smoke check failing', 'prod-smoke-check-failing'],
   ['Watchdog: scheduled workflow(s) not succeeding', 'scheduled-workflows-not-succeeding'],
+  // Same handling: read the failed run, re-dispatch the workflow once.
+  ['Watchdog: Tidewatch collector not running or failing', 'scheduled-workflows-not-succeeding'],
   ['Watchdog: PR(s) stuck on a failing or missing check', 'prs-stuck'],
   ['Watchdog: Karen scanned but filed no tickets', 'karen-no-tickets'],
   ['Watchdog: routine-vault-run scheduled cadence', 'vault-run-cadence'],
@@ -109,6 +111,7 @@ const EXACT_TITLES = new Map([
   ['Watchdog: no FB group export closed in 9 days', 'fb-export-due'],
   ['Watchdog: knowledge engine current-tier data is stale', 'knowledge-stale'],
   ['Watchdog: news pipeline holding every new item', 'news-pipeline-holding'],
+  ['Watchdog: Facebook Page cross-post keeps failing', 'facebook-crosspost-failing'],
 ]);
 
 // The two dynamic rows (`${WF}`/`${LANE}` interpolated by watchdog.yml).

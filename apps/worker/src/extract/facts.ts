@@ -14,6 +14,20 @@ export function isMetaFact(claim: string): boolean {
   return META_FACT_RE.test(claim);
 }
 
+/** Hold reason of a story with no fact of its own; it writes no row, and the story is queued again when a new source joins it (story-source-reopen.ts). */
+export const HEADLINE_ONLY_HOLD = 'headline_only';
+
+/**
+ * A claim that only repeats a headline ("A headline reports that..."): the extractor writes it when no article
+ * could be read, so nothing behind it was seen. "The article says..." is not one: that article was read.
+ */
+export const HEADLINE_FACT_RE = /^(?:(?!(?:said|says?|told|tells|called|denied|denies|mocked|shared|posted|about)\b)[\p{L}\p{N}&.'’-]+\s+){0,5}headlines?\s+(?:that\s+)?(?:states?|stated|reports?|reported|says?|said|describes?|described|credits?|names?|notes?|indicates?|announces?|claims?|suggests?|gives?)\b|\baccording to\s+(?:[\p{L}\p{N}&.'’-]+\s+){0,5}headlines?\b/iu;
+
+/** The facts that rest on more than a headline. */
+export function withoutHeadlineFacts<T extends { claim: string }>(facts: readonly T[]): T[] {
+  return facts.filter((fact) => !HEADLINE_FACT_RE.test(fact.claim));
+}
+
 function clean(value: unknown, max: number): string {
   if (typeof value !== 'string') return '';
   return value.replace(/\s+/g, ' ').trim().slice(0, max);

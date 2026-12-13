@@ -3,7 +3,7 @@
 // single-pass path exactly; unset or anything unrecognised means off; shadow runs v2 beside it; only 'on' enables v2.
 
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { composePost, type ComposeTrace } from './compose-post';
+import { composePost, type ComposeTrace, type PreviousDraft } from './compose-post';
 import { recordDraftChecks, type ExtractStageResult } from './extract-stage-result';
 import { recordV2Attempt } from './v2-retry';
 import { recordExtractOutcome } from './extract-outcome';
@@ -21,6 +21,7 @@ import {
 } from './usage-store';
 import type { ClusterSource, WriterV2Write } from './write-knowledge';
 import { worthAPost } from './worth-gate';
+import { retryWritingHold } from './writing-retry';
 
 export type WriterMode = 'off' | 'shadow' | 'on';
 
@@ -63,11 +64,12 @@ export interface ItemIdentity {
 /** Runs pass B + the writing gate + the judge. A hold keeps the pass-A text on the (unservable) row; it is never served. */
 export async function composeV2Item(
   db: SupabaseClient,
-  stores: { writer: ExtractUsageStore; judge: ExtractUsageStore; draftChecks?: boolean },
+  stores: { writer: ExtractUsageStore; judge: ExtractUsageStore; draftChecks?: boolean; judgeHeld?: boolean },
   item: V2Item,
   sources: readonly ClusterSource[],
   eraId: string,
   identity: ItemIdentity = {},
+  previous?: PreviousDraft,
 ): Promise<{ item: ExtractedCurrentItem; v2: WriterV2Write; trace: ComposeTrace; contextIds: string[]; context: ContextPack }> {
   const era = await loadEraContext(eraId);
   const context = buildContextPack({
@@ -89,6 +91,7 @@ export async function composeV2Item(
     facts: item.facts,
     context,
     sources,
+    ...(previous ? { previous } : {}),
   });
   const contextIds = context.items.map((i) => i.id);
   if (composed.status === 'hold') {
@@ -126,12 +129,19 @@ export async function rewriteMergedOriginal(
 type Stores = { writer: ExtractUsageStore; judge: ExtractUsageStore };
 type StoryAttempts = { id: string; v2_attempts?: number };
 
-/** Live path for one story (the only callers that opt in to the fresh-draft checks, with the merge path below): compose, record the draft-check stats, and on a deferral count it and record the attempt (undefined = retry next cycle). */
+/** Live path for one story (the only callers that opt in to the fresh-draft checks, with the merge path below): compose, record the draft-check stats, and on a deferral count it and record the attempt (undefined = retry next cycle). A draft held only for its writing gets one more try (writing-retry.ts); `stillImportant` re-checks a corrected headline. */
 export async function composeForStory(
   db: SupabaseClient, result: ExtractStageResult, stores: Stores, story: StoryAttempts, item: V2Item, sources: readonly ClusterSource[], eraId: string,
+  stillImportant: (item: V2Item) => Promise<boolean> = async () => true,
 ): Promise<{ item: ExtractedCurrentItem; v2: WriterV2Write } | undefined> {
-  const composed = await composeV2Item(db, { ...stores, draftChecks: true }, item, sources, eraId);
-  recordDraftChecks(result, story.id, composed.trace);
+  const compose = async (subject: V2Item, previous?: PreviousDraft) => {
+    const made = await composeV2Item(db, { ...stores, draftChecks: true, judgeHeld: true }, subject, sources, eraId, {}, previous);
+    recordDraftChecks(result, story.id, made.trace);
+    return made;
+  };
+  const composed = await retryWritingHold({
+    result, storyId: story.id, writer: stores.writer, item, first: await compose(item), compose, stillImportant,
+  });
   if (composed.v2.holdReason && DEFERRED_HOLDS.includes(composed.v2.holdReason)) {
     result.v2Deferred += 1;
     await recordExtractOutcome(db, result, story.id, 'deferred', composed.v2.holdReason, { sources });

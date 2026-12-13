@@ -402,6 +402,12 @@ export interface ContentItem {
   id: string;
   /** Stable content slug from the seed (deep-linking / cross-refs). Optional. */
   slug?: string;
+  /**
+   * Names this moment was published under before: an id built from an earlier
+   * headline, a slug it used to have (supabase/seed/story-ledger.mjs). A link
+   * carrying one still opens it. Absent when it has none.
+   */
+  aliases?: string[];
   eraId: EraId;
   /** ISO date (YYYY-MM-DD) — drives chronological ordering + timeline position. */
   date: string;
@@ -519,6 +525,17 @@ export interface ContentItem {
    * threads derive from tagged moments instead of hand-authored beat lists).
    */
   pullQuote?: string;
+  /**
+   * Day the moment went live on the site (YYYY-MM-DD, UTC), not the event's
+   * date. Feeds the masthead's freshness line; absent on older moments.
+   */
+  publishedOn?: string;
+  /**
+   * Slug of the story whose page carries this moment (spec
+   * docs/specs/2026-12-12-findable-pages.md §4.4): another write-up of the
+   * same event. Site pages only; the reader shows the moment as its own card.
+   */
+  coveredBy?: string;
   /**
    * Shoppable products worn in this moment (fashion moments, mostly) — the
    * exact garments with direct retailer product pages. Rendered as the

@@ -49,6 +49,20 @@ describe('momentShareCopy', () => {
       'The wedding gown (The Life of a Showgirl, July 3, 2026) [reported — not confirmed] — A custom Dior commission, per reporting.',
     );
   });
+
+  it('leads the title with the qualifier, since some share targets show the title alone', () => {
+    const moment = { title: 'The wedding gown', summary: 'S.', dateLabel: 'July 3, 2026' };
+    const era = { name: 'The Life of a Showgirl' };
+    expect(momentShareCopy({ ...moment, confidence: 'reputable_reporting' }, era).title).toBe(
+      'Unconfirmed: The wedding gown — The Life of a Showgirl · Long Live',
+    );
+    expect(momentShareCopy({ ...moment, confidence: 'disproven' }, era).title).toBe(
+      'Debunked: The wedding gown — The Life of a Showgirl · Long Live',
+    );
+    expect(momentShareCopy({ ...moment, confidence: 'official' }, era).title).toBe(
+      'The wedding gown — The Life of a Showgirl · Long Live',
+    );
+  });
 });
 
 describe('trackShareCopy', () => {
@@ -115,6 +129,17 @@ describe('buildShareUrl', () => {
     expect(buildShareUrl({ kind: 'community' }, base)).toBe(`${base}?mode=community`);
     expect(buildShareUrl({ kind: 'merch' }, base)).toBe(`${base}?mode=merch`);
     expect(buildShareUrl({ kind: 'site' }, base)).toBe(base);
+  });
+
+  it('shares a curated moment by its own story page, at the site root whatever page the reader is on', () => {
+    const target = { kind: 'item', itemId: 'vault-red-the-scarf', slug: 'the-scarf' } as const;
+    expect(buildShareUrl(target, base)).toBe(`${base}/story/the-scarf`);
+    expect(buildShareUrl(target, `${base}/`)).toBe(`${base}/story/the-scarf`);
+    expect(buildShareUrl(target, `${base}/privacy`)).toBe(`${base}/story/the-scarf`);
+    // Rendered on the server there is no origin to build on: the path alone still names the page.
+    expect(buildShareUrl(target, '/')).toBe('/story/the-scarf');
+    // A live news item has no slug and no page: it keeps the reader's link.
+    expect(buildShareUrl({ kind: 'item', itemId: 'a1b2' }, base)).toBe(`${base}?item=a1b2`);
   });
 
   it('strips a trailing slash from baseUrl before appending params', () => {

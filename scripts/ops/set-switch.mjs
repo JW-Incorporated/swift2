@@ -17,11 +17,17 @@ export const BOOL_SWITCHES = new Set([
   'AWARENESS_LANE_ENABLED',
   'BOT_CHAT_ENABLED',
   'COMMUNITY_CRAWL_ENABLED',
+  'COMMUNITY_REPLIES_ENABLED',
   'COMMUNITY_SCAN_ENABLED',
   'CONCERT_PHOTO_SOURCING_ENABLED',
+  'GROUP_POSTS_ENABLED',
+  'MERCH_AWIN_SYNC_ENABLED',
+  'MERCH_EXTRAS_ENABLED',
+  'MOBILE_AUTO_RELEASE_ENABLED',
   'REPLY_NOTIFIER_ENABLED',
   'SOCIAL_RESCUE_ENABLED',
   'SOCIAL_VIDEO_ENABLED',
+  'TIDEWATCH_REPORT_ENABLED',
 ]);
 export const INT_SWITCHES = new Set(['COMMUNITY_CRAWL_BUDGET']);
 // Brakes and safety nets: agents may engage them (freezes -> true, scanning
@@ -42,7 +48,7 @@ export const DENYLIST = {
 };
 const DENY_FRAGMENT = /TOKEN|KEY|SECRET|PASSWORD|WEBHOOK|ID|EMAIL/;
 // Allowlisted names that only spell a deny fragment by accident ("ID" in TIDEWATCH and VIDEO).
-const FRAGMENT_EXEMPT = new Set(['TIDEWATCH_FREEZE', 'SOCIAL_VIDEO_ENABLED']);
+const FRAGMENT_EXEMPT = new Set(['TIDEWATCH_FREEZE', 'TIDEWATCH_REPORT_ENABLED', 'SOCIAL_VIDEO_ENABLED']);
 
 export const LEDGER_PATH = resolve(
   dirname(fileURLToPath(import.meta.url)),

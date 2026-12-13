@@ -10,7 +10,7 @@ import { screenTopic } from '@swift2/shared/redline';
 import { SOURCE_TIERS, type SourceTier } from '@swift2/shared/news';
 import type { CurrentItemCategory, CurrentItemEmbed, CurrentItemStatus, TheoryConfidence } from '@swift2/shared';
 import {
-  frontDoorLink, theoriesBoardLink, evaluateCurrentItemQuality, isQualityHoldReason, outletLabel, withChipTags, type QualityHoldReason,
+  frontDoorLink, theoriesBoardLink, evaluateCurrentItemQuality, isQualityHoldReason, outletLabel, withChipTags, withoutRefusedImage, type QualityHoldReason,
 } from '@swift2/shared';
 import { insertEvent } from '@swift2/core';
 import type { ExtractedCurrentItem, ExtractedFact, ExtractedFanSignal, ExtractedTheory } from './types';
@@ -20,6 +20,7 @@ import {
   FAN_SIGNAL_EXPIRY_DAYS,
   LIVE_THEORY_EXPIRY_DAYS,
 } from './expiry';
+import { factsAreClean } from './fact-redline';
 import { isMissingSignificanceColumn } from './daily-text-cap';
 import type { SignificanceVerdictRecord } from './significance-prompt';
 import { findTheoryMatch } from './theory-match';
@@ -225,12 +226,13 @@ export async function writeCurrentItem(
   // resolved `imageUrl` PARAMETER (Card 1 / #5628 threads it positionally,
   // and it is exactly what lands in the `image_url` column below) — never
   // read off `item`, or every row would be held as `missing_image`.
+  const image = withoutRefusedImage(imageUrl);
   const quality = evaluateCurrentItemQuality({
     headline: item.headline,
     summary: item.summary,
     detail: item.detail,
-    imageUrl,
-    redlineOk: screen.ok,
+    imageUrl: image,
+    redlineOk: screen.ok && factsAreClean(v2?.facts),
     ...(v2 ? { facts: v2.facts, sources: sources.map((s) => ({ name: s.outletName, url: s.url })) } : {}),
   });
   const held = v2?.holdReason ?? (quality.ok ? undefined : quality.reason);
@@ -257,7 +259,7 @@ export async function writeCurrentItem(
     // twitter:image fallback resolved in image-resolve.ts) through to the
     // row the feed actually renders from — this is the exact write that was
     // previously missing, leaving every current_item imageless.
-    image_url: imageUrl ?? null,
+    image_url: image ?? null,
     symbols: item.symbols,
     entities: item.entities,
     heat: sources.length,
@@ -327,15 +329,17 @@ export async function mergeNewFactsIntoOriginal(
   input: MergeIntoOriginalInput,
 ): Promise<{ redlineOk: boolean; holdReason?: string; targetWasHeld?: true; released?: true }> {
   const { data: current, error: readError } = await db.from('current_item')
-    .select('redline_ok, quality_hold_reason, retracted_at')
+    .select('redline_ok, quality_hold_reason, retracted_at, facts')
     .eq('id', originalId)
     .maybeSingle();
   if (readError) throw new Error(`mergeNewFactsIntoOriginal read failed: ${readError.message}`);
-  const state = current as { redline_ok?: boolean; quality_hold_reason?: string | null; retracted_at?: string | null } | null;
+  const state = current as { redline_ok?: boolean; quality_hold_reason?: string | null; retracted_at?: string | null; facts?: unknown[] | null } | null;
+  // Facts stay on the row unless the rewrite replaces them, so a merge that shows the row shows them too.
+  const storedFacts = state?.facts;
   const existingHold = state?.quality_hold_reason ?? null;
   const targetWasHeld = state?.redline_ok === false;
   const sources = unionSources(original.sources, input.duplicateSources);
-  const imageUrl = original.imageUrl ?? (input.duplicateImageUrl || null);
+  const imageUrl = withoutRefusedImage(original.imageUrl) ?? withoutRefusedImage(input.duplicateImageUrl) ?? null;
 
   const hasRewrite = input.mergedSummary !== undefined || input.mergedDetail !== undefined;
   const rewriteSummary = input.mergedSummary ?? original.summary;
@@ -356,7 +360,7 @@ export async function mergeNewFactsIntoOriginal(
     summary: rewriteSummary,
     detail: rewriteDetail,
     imageUrl: imageUrl ?? undefined,
-    redlineOk: rewriteScreen.ok,
+    redlineOk: rewriteScreen.ok && factsAreClean(input.mergedFacts ?? storedFacts),
     ...(hasRewrite && input.mergedFacts
       ? { facts: input.mergedFacts, sources: sources.map((s) => ({ name: s.outletName, url: s.url })) }
       : {}),
@@ -383,7 +387,7 @@ export async function mergeNewFactsIntoOriginal(
         summary,
         detail,
         imageUrl: imageUrl ?? undefined,
-        redlineOk: screen.ok,
+        redlineOk: screen.ok && factsAreClean(storedFacts),
       });
 
   const facts: Record<string, unknown> = {
@@ -547,7 +551,7 @@ export async function upsertLiveTheory(
   const evidenceIds = [...(evidence.evidenceIds ?? [])];
 
   if (match) {
-    const hadImage = Boolean(match.image_url);
+    const hadImage = Boolean(withoutRefusedImage(match.image_url));
     const gainsImage = !hadImage && image.published;
     const { error: updateError } = await db
       .from('live_theory')

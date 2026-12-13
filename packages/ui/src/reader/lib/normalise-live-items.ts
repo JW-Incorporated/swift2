@@ -8,7 +8,8 @@ import { CURRENT_ITEM_STATUSES } from '@swift2/shared';
  * dropped only when it cannot be shown at all: no id, headline or date.
  * Everything else is defaulted. A status this build does not know (one a
  * later migration adds) keeps the row and reads as "reported, not confirmed",
- * so a new status can never make stories vanish silently.
+ * so a new status can never make stories vanish silently. Case and outer spaces
+ * are ignored first, so a mistyped "Rumor" is still labelled as a rumor.
  * Hand-written on purpose: no schema library on the client path.
  */
 type Raw = Record<string, unknown>;
@@ -38,7 +39,8 @@ function normaliseItem(raw: unknown): CurrentItem | null {
   if (typeof raw.id !== 'string' || !raw.id) return null;
   if (typeof raw.headline !== 'string' || !raw.headline.trim()) return null;
   if (typeof raw.observedOn !== 'string' || !raw.observedOn) return null;
-  const status = (CURRENT_ITEM_STATUSES as readonly unknown[]).includes(raw.status) ? raw.status : UNKNOWN_STATUS;
+  const written = text(raw.status).trim().toLowerCase();
+  const status = CURRENT_ITEM_STATUSES.find((known) => known === written) ?? UNKNOWN_STATUS;
 
   const embed = isRecord(raw.embed) && typeof raw.embed.videoId === 'string' ? raw.embed : undefined;
   const socialPost =

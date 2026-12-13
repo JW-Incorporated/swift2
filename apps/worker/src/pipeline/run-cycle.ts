@@ -48,6 +48,10 @@ export interface CycleResult {
   cluster: ClusterV2Stats;
   errors: string[];
   warnings: string[];
+  deadSources: Record<string, number>;
+  silentSources: Record<string, number>;
+  sourceGroupHours?: Record<string, number>;
+  groupsWithoutNews?: Record<string, number>;
 }
 
 export type { CycleOptions } from './ingest-stage';
@@ -66,6 +70,7 @@ export async function runCycle(
     extract: {
       clustersConsidered: 0,
       extracted: 0,
+      itemsPublished: 0,
       screenedOut: 0,
       skipped: 0,
       deferred: 0,
@@ -75,6 +80,11 @@ export async function runCycle(
       dedupeMerged: 0,
       mergedIntoHeld: 0,
       mergeReleased: 0,
+      heldRecovered: 0,
+      heldRecoveryRedirected: 0,
+      heldRecoveryKept: {},
+      writingRetries: 0,
+      writingRetryPassed: 0,
       dedupeDiscarded: 0,
       dedupeHeld: 0,
       attachedToVideo: 0,
@@ -108,6 +118,8 @@ export async function runCycle(
     cluster: emptyClusterV2Stats(),
     errors,
     warnings: [],
+    deadSources: {},
+    silentSources: {},
   };
 
   // ---- 1. INGEST -----------------------------------------------------------

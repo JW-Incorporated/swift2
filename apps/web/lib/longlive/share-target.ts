@@ -1,4 +1,14 @@
-import { THREADS, getEra, getThread, resolveTrackKey } from '@swift2/experience';
+import {
+  THREADS,
+  confidenceLabel,
+  currentItemHeadline,
+  currentItemRowLabel,
+  getEra,
+  getThread,
+  qualifiedHeadline,
+  resolveTrackKey,
+} from '@swift2/experience';
+import type { CurrentItem } from '@swift2/shared';
 import type { OgCardCopy } from '@/lib/longlive/og-card';
 import { getContentItemByIdOrSlug } from '@/lib/longlive/content';
 import '@/lib/longlive/vault-wiring';
@@ -65,14 +75,16 @@ function target(param: string, card: OgCardCopy, description = card.subtitle, ti
     title: clampOnWord(title, MAX_TITLE),
     description: clampOnWord(description, MAX_DESCRIPTION),
     path: `/?${param}`,
-    imageAlt: card.kicker === 'Long Live' ? `Long Live card: ${card.title}` : `Long Live card: ${card.title} (${card.kicker})`,
+    imageAlt: `Long Live card: ${card.stamp ? `${card.stamp}. ` : ''}${card.title}${card.kicker === 'Long Live' ? '' : ` (${card.kicker})`}`,
   };
 }
 
 const enc = encodeURIComponent;
 
-export function liveItemShareTarget(item: { id: string; headline: string; summary: string }, imageUrl?: string): ShareTarget {
-  const built = target(`item=${enc(item.id)}`, { kicker: 'Long Live', title: item.headline, subtitle: item.summary });
+export function liveItemShareTarget(item: Pick<CurrentItem, 'id' | 'headline' | 'summary' | 'status'>, imageUrl?: string): ShareTarget {
+  const label = currentItemRowLabel(item.status);
+  const card = { kicker: 'Long Live', title: item.headline, subtitle: item.summary, ...(label ? { stamp: label } : {}) };
+  const built = target(`item=${enc(item.id)}`, card, label ? `${label}. ${item.summary}` : item.summary, currentItemHeadline(item));
   return imageUrl ? { ...built, imageUrl } : built;
 }
 
@@ -88,7 +100,12 @@ export function resolveShareTarget(params: ShareParams): ShareTarget | null {
   const item = itemId ? getContentItemByIdOrSlug(itemId) : undefined;
   if (item) {
     const era = getEra(item.eraId);
-    return target(`item=${enc(item.id)}`, { kicker: `${era.name} · ${item.dateLabel}`, title: item.title, subtitle: item.summary });
+    // The slug is the moment's permanent name; its id changes with the headline (spec §3.1).
+    // A sub-confirmed moment says so in the title, first in the description and on the card itself:
+    // a preview is read without the page, so the reader's chip cannot speak for it.
+    const label = confidenceLabel(item.confidence);
+    const card = { kicker: `${era.name} · ${item.dateLabel}`, title: item.title, subtitle: item.summary, ...(label ? { stamp: label } : {}) };
+    return target(`item=${enc(item.slug ?? item.id)}`, card, label ? `${label}. ${item.summary}` : item.summary, qualifiedHeadline(item));
   }
 
   const track = song ? resolveTrackKey(song) : null;

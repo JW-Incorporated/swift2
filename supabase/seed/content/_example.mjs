@@ -19,6 +19,16 @@ export default {
       // real "August 26, 2019" label instead of just "August 2019". Most
       // items are still month-only — omit rather than guess a day.
       // day: 26,
+      // publishedOn: the day this goes live on the site (today, UTC), NOT the
+      // event date. Drives the homepage's "Updated … · N new this week".
+      // validate:content requires it for events from 2026-12-16 on.
+      // publishedOn: '2026-12-16',
+      // coveredBy (OPTIONAL): the slug of another moment that tells the same
+      // story. This one then has no /story/ page of its own: its address goes
+      // to that story's page, which prints it in full under "More from this
+      // story". It stays its own card in the reader. An editor's call, for
+      // two write-ups of one event; leave it out when in doubt.
+      // coveredBy: 'the-other-moments-slug',
       category: 'fashion',
       // significance (OPTIONAL): 'defining' | 'notable' | omit (routine, the
       // default). An explicit judgment call, not inferred from how many
@@ -35,6 +45,13 @@ export default {
       // content.top-of-feed-photo). No verifiable image means do not ship the
       // item. Use the field only to record which safe connected visual you
       // chose when the obvious one raised a privacy problem.
+      // slug: this story's permanent public name: its page address, and the key
+      // other systems hold for it. Lower-case words joined by single dashes,
+      // unique across every era. Once it is on main it never changes with the
+      // headline; to rename a story, change the slug and run
+      // `npm run stamp:moments`, which keeps the old name working. Leave it
+      // out and the stamper writes one from the headline.
+      slug: 'lover-butterfly-jumpsuit-vmas',
       title: 'Butterfly jumpsuit at the VMAs',
       snippet: 'One-line preview of the look — a hook, not the article.',
       // TODO: No verifiable source exists for this placeholder record as-is.
@@ -56,6 +73,9 @@ export default {
       moment: {
         context: 'A few sentences of editorial context — still metadata, not a copied article.',
         sources: [{ outlet: 'TBD', url: 'https://www.taylorswift.com' }],
+        // A photo may carry `caption` and `kind`. `kind: 'reference'` marks a stand-in (an earlier
+        // year, a file photo): the reader labels it "For reference" and it is never the moment's real
+        // photo, also when the same picture is the row's `thumbnailUrl`.
         photos: [{ url: 'https://www.taylorswift.com', credit: 'Getty Images' }],
         // products (OPTIONAL, fashion moments): the exact garments worn, each
         // pointing at the retailer's own product-detail page. HARD RULES

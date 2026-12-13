@@ -125,6 +125,23 @@ jobs:
       # full-model battery stays a separate manual pre-flight.
       - run: npm run clown:battery
       - run: npm run validate:content
+      # Story names are permanent (docs/specs/2026-12-12-findable-pages.md §4.3):
+      # an id, slug or alias that main published must still open its story.
+      # The base is named exactly. A pull request is checked out as its merge
+      # with main, so that merge's first parent is the main it would land on;
+      # main's live tip may already hold a story this merge never saw, which
+      # would read as one dropped. A push compares with the commit it replaced.
+      - name: Story names stay permanent
+        env:
+          PUSHED_OVER: ${{ github.event_name == 'push' && github.event.before || '' }}
+        run: |
+          if [ -n "$PUSHED_OVER" ]; then
+            git fetch --no-tags --depth=1 origin "$PUSHED_OVER"
+            npm run check:story-urls -- --base FETCH_HEAD
+          else
+            git fetch --no-tags --depth=2 origin "$GITHUB_SHA"
+            npm run check:story-urls -- --base "$GITHUB_SHA^1"
+          fi
       # Schema gate for social/queue/** (2026-08-11). validate:content only
       # ever covered supabase/seed/**, so until now the first validator a
       # queue item met was the live platform API — see
@@ -167,9 +184,15 @@ jobs:
       # regenerated from a stale tree can't silently revert a security bump the
       # moment `build` goes green — the exact #1903 failure. `--depth=1` is
       # enough: the script only reads `FETCH_HEAD:package-lock.json`.
+      # A push to main compares with the main it replaced, not the live tip: by
+      # the time this step runs a later merge may have bumped a dependency, and
+      # against that tip THIS commit reads as a downgrade it never made (5 red
+      # main runs, 2026-11-18 to 2026-12-02).
       - name: Guard against dependency downgrades vs main
+        env:
+          DOWNGRADE_BASE: ${{ github.event_name == 'push' && github.event.before || 'main' }}
         run: |
-          git fetch --no-tags --depth=1 origin main
+          git fetch --no-tags --depth=1 origin "$DOWNGRADE_BASE"
           npm run check:no-downgrade -- --base-ref FETCH_HEAD
       # Voice gate (#461 / #1917 / #1918): house style is "Taylor," not "Swift."
       # This gate used to be enforced only by Karen's scan — which went weekly
@@ -219,6 +242,12 @@ jobs:
       # them first, as build-full does, or check:generated hits ENOENT.
       - run: npm run sync:content
       - run: npm run validate:content
+      # Story names are permanent; see build-full for why the base is the
+      # first parent of the merge this job checked out.
+      - name: Story names stay permanent
+        run: |
+          git fetch --no-tags --depth=2 origin "$GITHUB_SHA"
+          npm run check:story-urls -- --base "$GITHUB_SHA^1"
       # Content-only PRs are exactly the ones that change the mobile bundle,
       # so they must build it too (build-full gets this after sync:content).
       - run: npm run check:content-bundle

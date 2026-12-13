@@ -47,6 +47,7 @@ import {
   UNSOURCED_LEGACY,
   classifySource,
   independentOutlets,
+  exemptedBy,
   momentKey,
 } from './lib/sourcing-gate.mjs';
 import {
@@ -57,6 +58,15 @@ import {
 } from './lib/rumor-redlines.mjs';
 import { trackConfirmTierFields } from './lib/track-confirm-tier.mjs';
 import { PHOTO_HOST_LEGACY, hostOf as photoHostOf } from './lib/photo-host-gate.mjs';
+import {
+  REFUSED_PHOTO_LEGACY,
+  isCitingSeedFile,
+  refusedCitingFindings,
+  refusedOutletFindings,
+  refusedPhotoMessage,
+  refusedPhotos,
+  refusedSourceReason,
+} from './lib/refused-outlet-gate.mjs';
 import {
   VIDEO_PRESENTATION_EXCEPTIONS,
   videoPresentationErrors,
@@ -72,11 +82,15 @@ import {
   surfaceMediaPublicationVerdict,
 } from './lib/moment-media-gate.mjs';
 import { cardMediaRatchetFindings } from './lib/card-media-ratchet.mjs';
+import { coveredByErrors } from './lib/covered-by.mjs';
+import { loadTree } from './lib/seed-moments.mjs';
+import { storyNameErrors } from './lib/story-ledger-rules.mjs';
 import { textOnlyRatchetFindings } from './lib/text-only-ratchet.mjs';
 import { loadKnownSmall, loadSeedFiles, wikimediaOriginalFindings } from './lib/wikimedia-original-gate.mjs';
 import { CONFIG } from './content-engine/config.mjs';
 import { runMain } from './lib/cli.mjs';
 import { runwaySourceErrors } from './lib/runway-sources-gate.mjs';
+import { publishedOnErrors } from './lib/published-on.mjs';
 import { routeAuthor } from './copy-desk/routing.mjs';
 
 async function main() {
@@ -217,6 +231,28 @@ for (const finding of cardMediaRatchetFindings(loaded)) {
   errors += 1;
 }
 
+// Story names (docs/specs/2026-12-12-findable-pages.md §3.2, §4.3): a slug is a
+// story's permanent public name, so it must be well-formed, its own, not a
+// video's, and never a retired name; the ledger must point only at live
+// stories. A row with no slug yet is only a warning: the stamper writes it
+// (scripts/stamp-moments.mjs), and until then the rule's slug stands in.
+// What a change does to names already published is scripts/check-story-urls.mjs.
+// A row another story covers (`coveredBy`, spec §4.4) must name a live story
+// that has its own page.
+{
+  const storyTree = await loadTree();
+  for (const { at, message } of [...storyNameErrors(storyTree), ...coveredByErrors(storyTree.moments)]) {
+    console.error(`ERROR ${at}: ${message}`);
+    errors += 1;
+  }
+  const unstamped = storyTree.moments.filter((m) => !m.explicit);
+  if (unstamped.length > 0) {
+    const sample = unstamped.slice(0, 3).map((m) => `${m.file}[${m.index}] -> ${m.slug}`).join('; ');
+    console.warn(`WARN  ${unstamped.length} moment(s) have no slug yet (${sample}). Run \`npm run stamp:moments\`.`);
+    warnings += 1;
+  }
+}
+
 // Every real `moment:vault-<eraId>-<slug>` id the sync script would generate
 // — same id-derivation the sync script uses (title -> slugify, eraSlug ->
 // SLUG_TO_ERA_ID mapping) so `relatedIds` can be checked for real resolution,
@@ -297,6 +333,7 @@ for (const { file, data } of loaded) {
           `dated in the future (${it.year}-${String(it.month).padStart(2, '0')}-${String(d).padStart(2, '0')}, today is ${new Date().toISOString().slice(0, 10)}) — confirm the event has actually happened and fix the date, or remove/hold this item until it has`,
         );
     }
+    for (const problem of publishedOnErrors(it)) err(problem);
     if (!CATEGORIES.has(it.category))
       err(`category "${it.category}" not in ${[...CATEGORIES].join('|')}`);
     if (!it.title) err('missing title');
@@ -325,7 +362,7 @@ for (const { file, data } of loaded) {
       ].filter(Boolean);
       const officialCited = hasOfficialCitation(citeUrls);
       const proseKey = momentKey(file, it);
-      const grandfathered = PROSE_REDLINE_LEGACY.has(proseKey);
+      const grandfathered = exemptedBy(PROSE_REDLINE_LEGACY, file, it);
       for (const [field, text] of [
         ['snippet', it.snippet],
         ['moment.context', it.moment?.context],
@@ -344,10 +381,12 @@ for (const { file, data } of loaded) {
     // nothing behind them on a site whose whole proposition is receipts.
     // Both gates below are ERRORS with a shrinking grandfather list —
     // see the long note at the top of scripts/lib/sourcing-gate.mjs.
+    // null for a row with no slug of its own: never exempt, never counted as
+    // the row a list entry stands for (scripts/lib/sourcing-gate.mjs).
     const key = momentKey(file, it);
-    seenMomentKeys.add(key);
+    if (key) seenMomentKeys.add(key);
     const hasSource = Boolean(it.sourceUrl) || it.moment?.sources?.length > 0;
-    const grandfathered = UNSOURCED_LEGACY.has(key);
+    const grandfathered = exemptedBy(UNSOURCED_LEGACY, file, it);
     if (!hasSource && !grandfathered)
       err(
         'no sourceUrl and no moment.sources — every moment needs at least one source (link-first model)',
@@ -381,7 +420,7 @@ for (const { file, data } of loaded) {
     // already met it; the 21 that did not are listed in SINGLE_OUTLET_LEGACY.
     if (TWO_OUTLET_CATEGORIES.has(it.category) && hasSource) {
       const outlets = independentOutlets(it.moment?.sources);
-      const listed = SINGLE_OUTLET_LEGACY.has(key);
+      const listed = exemptedBy(SINGLE_OUTLET_LEGACY, file, it);
       if (outlets < 2 && !listed)
         err(
           `${it.category} item has ${outlets} independent outlet(s) — this category requires two (wiki/forum/social citations, video-platform links like YouTube, and taylorswift.com all count ZERO toward them — issue #2036; cite real press)`,
@@ -439,6 +478,14 @@ for (const { file, data } of loaded) {
         `photo host "${host}" is not on CONFIG.hostAllowlist and not grandfathered in PHOTO_HOST_LEGACY (scripts/lib/photo-host-gate.mjs) — vet the host and add it to one of those lists, or re-source the photo from a reputable host`,
       );
     }
+
+    // --- refused outlets (2026-12-12) ---------------------------------------
+    // A gossip tabloid is never a source: not as the row's link, one of its
+    // sources, or a rumour's reporter. The outlets are the one shared list
+    // (packages/shared/src/refused-outlets.ts); where to look in a row is
+    // scripts/lib/refused-outlet-gate.mjs. Hard errors: a warning here is how
+    // 43 stories came to cite one. Photos are checked below, in every seed file.
+    for (const message of refusedOutletFindings(it)) err(message);
 
     // Shoppable products (moment.products — see Product in
     // apps/web/lib/longlive/types.ts). Hard errors, not warnings: a malformed
@@ -672,14 +719,17 @@ for (const { file, data } of loaded) {
 // an error too — otherwise deleting or retitling a record leaves behind a line
 // that looks like a live exemption, and the next reader trusts a list that has
 // quietly stopped describing the corpus.
-for (const [label, list] of [
-  ['UNSOURCED_LEGACY', UNSOURCED_LEGACY],
-  ['SINGLE_OUTLET_LEGACY', SINGLE_OUTLET_LEGACY],
+for (const [label, list, home] of [
+  ['UNSOURCED_LEGACY', UNSOURCED_LEGACY, 'scripts/lib/sourcing-gate.mjs'],
+  ['SINGLE_OUTLET_LEGACY', SINGLE_OUTLET_LEGACY, 'scripts/lib/sourcing-gate.mjs'],
+  // Same key, same ratchet: without this a redline exemption whose moment was
+  // deleted stayed on the list, ready to exempt whatever took the name next.
+  ['PROSE_REDLINE_LEGACY', PROSE_REDLINE_LEGACY, 'scripts/lib/rumor-redlines.mjs'],
 ]) {
   for (const key of list) {
     if (seenMomentKeys.has(key)) continue;
     console.error(
-      `ERROR scripts/lib/sourcing-gate.mjs: ${label} lists "${key}", which matches no moment — the record was deleted or retitled; delete the entry`,
+      `ERROR ${home}: ${label} lists "${key}", which matches no moment — the record was deleted or its slug changed; delete the entry`,
     );
     errors += 1;
   }
@@ -768,6 +818,9 @@ function checkCommon({ row, fileEra, file, err }, slugSeen) {
     err('no sources — every new-type record requires >= 1 source (hard rule)');
   for (const s of sources) {
     if (!s.source_url) err('source entry missing source_url');
+    const refused = refusedSourceReason(s, 'source_url');
+    if (refused)
+      err(`source ${refused}: a gossip tabloid is never a source (docs/decisions.md 2026-12-12)`);
     if (s.source_type != null && !SOURCE_TYPES.has(s.source_type))
       err(`source_type "${s.source_type}" not a known type`);
     if (
@@ -937,6 +990,9 @@ for (const entry of await loadTypeDir('era-secrets', 'secrets')) {
     err('no sources — every Era Secret must be sourced (hard rule; no invented trivia)');
   for (const s of sources) {
     if (!s.source_url) err('source entry missing source_url');
+    const refused = refusedSourceReason(s, 'source_url');
+    if (refused)
+      err(`source ${refused}: a gossip tabloid is never a source (docs/decisions.md 2026-12-12)`);
     if (s.accessed_at != null && !ISO_DATE_RE.test(s.accessed_at))
       err(`accessed_at "${s.accessed_at}" is not YYYY-MM-DD`);
     if (
@@ -1321,6 +1377,30 @@ for (const finding of surfaceMediaLegacyFindings(SURFACE_MEDIA_LEGACY, {
     console.warn(`WARN  scripts/lib/moment-media-gate.mjs: ${finding.message}`);
     warnings += 1;
   }
+}
+
+// -- refused outlets outside the vault rows, and refused photos everywhere --
+// Lenses, Clownbot's lore and the staged candidates cite outlets in shapes of
+// their own, so these files are read whole. A photo is checked in every seed
+// file (scripts/lib/refused-outlet-gate.mjs).
+const seenRefusedPhotos = new Set();
+for (const { file, text } of loadSeedFiles(seed)) {
+  const exported = file.endsWith('.mjs')
+    ? await import(pathToFileURL(join(seed, file)).href)
+    : { default: JSON.parse(text) };
+  const { err } = makeReporters(file);
+  if (isCitingSeedFile(file)) for (const message of refusedCitingFindings(exported, text)) err(message);
+  for (const photo of refusedPhotos(exported)) {
+    if (REFUSED_PHOTO_LEGACY.has(photo.url)) seenRefusedPhotos.add(photo.url);
+    else err(refusedPhotoMessage(photo));
+  }
+}
+for (const photo of REFUSED_PHOTO_LEGACY) {
+  if (seenRefusedPhotos.has(photo)) continue;
+  console.error(
+    `ERROR scripts/lib/refused-outlet-gate.mjs: REFUSED_PHOTO_LEGACY lists "${photo}", which no seed file uses — delete the entry`,
+  );
+  errors += 1;
 }
 
 // -- Wikimedia hot-link gate --

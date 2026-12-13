@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { isRefusedSource, withoutRefusedFacts } from '@swift2/shared';
 import type { WorkerClaudeCaller } from '../claude-call';
 import {
   checkSameEvent,
@@ -11,6 +12,8 @@ import {
 import { mergeFactLists } from './dedupe-merge';
 import { selectCrossLaneCandidates, type CrossLaneCandidate, type CrossLaneInput } from './dedupe-crosslane';
 import { buildShortlist, MAX_CANDIDATES_TO_LLM, MAX_SHORTLIST_UNION } from './dedupe-shortlist';
+import { factsAreClean } from './fact-redline';
+import type { SignificanceVerdictRecord } from './significance-prompt';
 import type { ExtractedCurrentItem, ExtractedFact } from './types';
 import type { ExtractUsageStore } from './usage-store';
 import type { ClusterSource } from './write-knowledge';
@@ -30,6 +33,14 @@ export interface DedupeCandidateRow extends DedupeCandidate {
   heat: number;
   entities?: readonly string[];
   facts?: readonly ExtractedFact[] | null;
+  /** Visibility, read only by held-recovery.ts. */
+  redlineOk?: boolean;
+  holdReason?: string | null;
+  /** A stored fact hits a redline, also one left out of `facts` because a refused outlet said it. */
+  redlineFact?: boolean;
+  retractedAt?: string | null;
+  tags?: readonly string[];
+  verdict?: SignificanceVerdictRecord | null;
 }
 
 export async function loadDedupeCandidates(
@@ -43,7 +54,7 @@ export async function loadDedupeCandidates(
   const nowIso = new Date().toISOString();
   const { data, error } = await db
     .from('current_item')
-    .select('id, headline, summary, detail, sources, image_url, heat, entities, facts, observed_on')
+    .select('id, headline, summary, detail, sources, image_url, heat, entities, facts, observed_on, redline_ok, quality_hold_reason, retracted_at, tags, significance_verdict')
     .eq('era_id', eraId)
     .is('promoted_to', null)
     .is('merged_into', null)
@@ -57,12 +68,18 @@ export async function loadDedupeCandidates(
     headline: row.headline as string,
     summary: row.summary as string,
     detail: (row.detail as string) ?? '',
-    sources: ((row.sources as unknown[]) ?? []).map(storedSourceToCluster),
+    sources: ((row.sources as unknown[]) ?? []).map(storedSourceToCluster).filter((source) => !isRefusedSource(source)),
     imageUrl: (row.image_url as string | null) ?? null,
     heat: (row.heat as number) ?? 0,
     observedOn: (row.observed_on as string | null) ?? null,
     entities: (row.entities as string[] | null) ?? [],
-    facts: (row.facts as ExtractedFact[] | null) ?? null,
+    facts: row.facts ? withoutRefusedFacts(row.facts as ExtractedFact[]) : null,
+    redlineFact: !factsAreClean(row.facts as ExtractedFact[] | null),
+    redlineOk: row.redline_ok === true,
+    holdReason: (row.quality_hold_reason as string | null) ?? null,
+    retractedAt: (row.retracted_at as string | null) ?? null,
+    tags: (row.tags as string[] | null) ?? [],
+    verdict: (row.significance_verdict as SignificanceVerdictRecord | null) ?? null,
   }));
 }
 

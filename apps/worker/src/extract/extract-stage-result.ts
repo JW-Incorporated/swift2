@@ -3,6 +3,8 @@ import { DAILY_TEXT_CAP_HOLD, TIER2_CAP_HOLD } from './daily-text-cap';
 export interface ExtractStageResult {
   clustersConsidered: number;
   extracted: number;
+  /** News items published. `extracted` also counts fan-signal records. */
+  itemsPublished: number;
   screenedOut: number;
   skipped: number;
   deferred: number;
@@ -13,6 +15,13 @@ export interface ExtractStageResult {
   /** Merges whose target was held before the merge; mergeReleased counts those that ended visible. */
   mergedIntoHeld: number;
   mergeReleased: number;
+  /** Stories matched to a held item (held-recovery.ts): published in its place, sent to another match, or not published with the held row left alone (by reason). */
+  heldRecovered: number;
+  heldRecoveryRedirected: number;
+  heldRecoveryKept: Record<string, number>;
+  /** Drafts held only for their writing that got their one extra rewrite, and those that passed it. */
+  writingRetries: number;
+  writingRetryPassed: number;
   dedupeDiscarded: number;
   dedupeHeld: number;
   attachedToVideo: number;
@@ -66,6 +75,7 @@ export function emptyResult(): ExtractStageResult {
   return {
     clustersConsidered: 0,
     extracted: 0,
+    itemsPublished: 0,
     screenedOut: 0,
     skipped: 0,
     deferred: 0,
@@ -75,6 +85,11 @@ export function emptyResult(): ExtractStageResult {
     dedupeMerged: 0,
     mergedIntoHeld: 0,
     mergeReleased: 0,
+    heldRecovered: 0,
+    heldRecoveryRedirected: 0,
+    heldRecoveryKept: {},
+    writingRetries: 0,
+    writingRetryPassed: 0,
     dedupeDiscarded: 0,
     dedupeHeld: 0,
     attachedToVideo: 0,
@@ -124,7 +139,7 @@ export function recordDraftChecks(
 ): void {
   for (const hit of trace?.draftChecks ?? []) {
     result.draftCheckTrips[hit.reason] = (result.draftCheckTrips[hit.reason] ?? 0) + 1;
-    console.log(`news-worker: draft check story=${storyId} check=${hit.reason} matched=${JSON.stringify(hit.match)}`);
+    console.log(`news-worker: draft check story=${storyId} check=${hit.reason}`);
   }
   if (trace?.advisoryAfterRewrite?.length) {
     console.log(`news-worker: draft check story=${storyId} advisory_after_rewrite=${trace.advisoryAfterRewrite.join(',')} (ignored)`);

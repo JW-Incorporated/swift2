@@ -5,8 +5,9 @@ import { Radio } from 'lucide-react';
 import type { CurrentItem } from '@swift2/shared';
 import type { EraId } from '@swift2/experience';
 import { formatFullDate } from '@swift2/experience';
-import { outletFor } from '@swift2/experience';
+import { currentItemHeadline, currentItemRowLabel, currentItemSourceLine } from '@swift2/experience';
 import { useHost } from '../../host/context';
+import { Qualifier } from '../moment/ConfidenceBanner';
 import { MomentVideo } from './MomentVideo';
 import { currentItemVideo } from './current-item-video';
 
@@ -43,6 +44,8 @@ function isRemoteUrl(url: string): boolean {
  * A failed load hides the slot entirely rather than leaving a broken-image
  * icon in a dashed "unconfirmed" card, which would read as a second kind of
  * red flag on top of the live-styling one that's already doing that job.
+ *
+ * A rumor, debunked or faded item wears its label above the headline.
  */
 export function CurrentItemCard({
   item,
@@ -59,7 +62,7 @@ export function CurrentItemCard({
   displayDate: string | null;
   onOpen: () => void;
 }) {
-  const outlet = outletFor(item);
+  const label = currentItemRowLabel(item.status);
   const { Image } = useHost();
   const [imageFailed, setImageFailed] = useState(false);
   const video = currentItemVideo(item);
@@ -70,7 +73,7 @@ export function CurrentItemCard({
         <span className="relative -mx-5 -mt-5 mb-4 block aspect-[16/9] overflow-hidden rounded-t-xl">
           <Image
             src={item.imageUrl!}
-            alt={item.headline}
+            alt={currentItemHeadline(item)}
             fill
             unoptimized={isRemoteUrl(item.imageUrl!)}
             loading="lazy"
@@ -82,8 +85,13 @@ export function CurrentItemCard({
       )}
       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[color:var(--era-accent)]">
         <Radio className="h-3.5 w-3.5" aria-hidden />
-        Live{outlet ? ` · reported by ${outlet}` : ''}
+        {currentItemSourceLine(item)}
       </span>
+      {label && (
+        <span className="mt-2 block leading-tight">
+          <Qualifier label={label} className="ml-0 text-[color:var(--era-ink)] wrap-anywhere" />{' '}
+        </span>
+      )}
       <h3 className="mt-2 font-[family-name:var(--era-font)] text-xl font-semibold leading-snug">
         {item.headline}
       </h3>

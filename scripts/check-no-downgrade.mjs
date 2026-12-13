@@ -11,7 +11,8 @@
 // A per-PR check that only looks at the PR's own diff cannot catch this: #1903's
 // diff was internally consistent. The regression only exists RELATIVE TO what
 // `main` had grown to while the PR sat open. So this guard compares the merge
-// result's lockfile against the CURRENT base branch and fails if any package's
+// result's lockfile against the CURRENT base branch (on a push to `main`: the
+// `main` that push replaced, see ci.yml) and fails if any package's
 // highest resolved version went DOWN. That is the exact guarantee that makes
 // auto-merge safe against merge-order regressions: a stale lockfile can no
 // longer land a silent downgrade the moment `build` goes green.

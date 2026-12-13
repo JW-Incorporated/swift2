@@ -13,6 +13,7 @@ export default {
       month: 9,
       day: 1,
       category: 'business',
+      slug: 'lover-makes-her-the-first-woman-with-six-half-million-album-weeks',
       title: 'Lover makes her the first woman with six half-million album weeks',
       snippet:
         '867,000 units in week one — her sixth consecutive No. 1 album, and the first time a woman had six albums each sell over 500,000 copies in a week.',
@@ -56,6 +57,7 @@ export default {
       month: 8,
       day: 23,
       category: 'music',
+      slug: 'the-man-and-the-double-standard-behind-it',
       title: 'The Man, and the double standard behind it',
       snippet:
         'Her own words: "We [women] have to curate and cater everything, but we have to make it look like an accident."',
@@ -86,6 +88,7 @@ export default {
       month: 8,
       day: 23,
       category: 'music',
+      slug: 'soon-youll-get-better-written-for-her-mother',
       title: "Soon You'll Get Better, written for her mother",
       snippet: "The hardest song she's ever had to write, by her own account — about her mother's cancer diagnosis.",
       sourceUrl: "https://en.wikipedia.org/wiki/Soon_You'll_Get_Better",
@@ -116,6 +119,7 @@ export default {
       month: 8,
       day: 23,
       category: 'music',
+      slug: 'death-by-a-thousand-cuts-borrowed-from-a-netflix-movie',
       title: 'Death By A Thousand Cuts, borrowed from a Netflix movie that borrowed from her',
       snippet: 'A song written after crying over a rom-com — whose director had made that movie while listening to Taylor\'s own 1989.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Death_by_a_Thousand_Cuts_(song)',
@@ -144,6 +148,7 @@ export default {
       month: 8,
       day: 26,
       category: 'fashion',
+      slug: 'a-rainbow-versace-blazer-for-the-2019-vmas',
       title: 'A rainbow Versace blazer for the 2019 VMAs',
       snippet: 'An 80s-shouldered, kaleidoscope Versace blazer dress and thigh-high sequined boots, three days after Lover dropped.',
       sourceUrl: 'https://www.bustle.com/p/taylor-swifts-2019-mtv-vmas-outfit-had-her-wearing-versace-a-second-time-in-a-row-18687070',
@@ -187,6 +192,7 @@ export default {
         'moment:vault-lover-miss-americana-the-heartbreak-prince-a-high-school-built-fro',
         'moment:vault-lover-miss-americana-opens-sundance-then-hits-netflix',
       ],
+      slug: 'miss-americana-is-announced-amid-a-fight-over-her-own-back-catalog',
       title: 'Miss Americana is announced amid a fight over her own back catalog',
       snippet:
         'She said the men who now owned her masters, Scooter Braun and Scott Borchetta, refused to let her use any old music or performance footage in the documentary.',
@@ -272,6 +278,7 @@ export default {
       month: 11,
       day: 24,
       category: 'business',
+      slug: 'artist-of-the-decade-and-a-record-29-ama-wins',
       title: 'Artist of the Decade, and a record 29 AMA wins',
       snippet: 'Named Artist of the Decade, then broke Michael Jackson\'s all-time AMA wins record in the same night.',
       sourceUrl: 'https://www.goodmorningamerica.com/culture/story/american-music-awards-2019-taylor-swift-breaks-records-67284943',
@@ -324,6 +331,7 @@ export default {
       // Cross-link (Stage 3, 2026-08-10): the "Julien Macdonald" designer
       // cluster.
       relatedIds: ['moment:vault-red-a-gold-julien-macdonald-gown-altered-with-a-hidden-message'],
+      slug: 'a-shimmering-green-julien-macdonald-gown-at-the-2019-amas',
       title: 'A shimmering green Julien Macdonald gown at the 2019 AMAs',
       snippet: 'She walked the American Music Awards red carpet in a green Julien Macdonald gown before changing into a shirt printed with the names of her old albums to perform "The Man."',
       sourceUrl: 'https://www.eonline.com/news/1095478/revisiting-taylor-swift-s-gorgeous-american-music-awards-looks',
@@ -373,6 +381,7 @@ export default {
       month: 12,
       day: 16,
       category: 'fashion',
+      slug: 'floral-oscar-de-la-renta-gown-at-the-cats-premiere',
       title: 'A floral Oscar de la Renta gown, by Laura Kim and Fernando Garcia, at the Cats premiere',
       snippet:
         'For the Cats world premiere in New York, she wore a strapless Oscar de la Renta gown with giant 3D floral appliqué across the bodice and a train — designed by the label\'s Laura Kim and Fernando Garcia.',
@@ -410,6 +419,7 @@ export default {
       month: 2,
       day: 27,
       category: 'fashion',
+      slug: 'bill-corsos-six-person-prosthetic-transformation-for-the-man',
       title: 'Bill Corso\'s six-person prosthetic transformation for The Man',
       snippet:
         'To play her male alter ego in The Man, makeup artist Bill Corso spent four to six hours a day building a new jawline, nose, brows, and facial hair with a muscle suit and dark contacts.',
@@ -445,6 +455,7 @@ export default {
       month: 1,
       day: 23,
       category: 'fashion',
+      slug: 'head-to-toe-plaid-at-the-miss-americana-sundance-premiere',
       title: 'Head-to-toe plaid at the Miss Americana Sundance premiere',
       snippet: 'A grey-and-white checked Carmen March jumpsuit, coat, and heels for the Sundance Film Festival premiere of her documentary — a notable, more mature departure from her usual red-carpet look.',
       sourceUrl: 'https://www.billboard.com/music/music-news/taylor-swift-plaid-outfit-sundance-photo-8548953/',
@@ -496,6 +507,7 @@ export default {
       month: 8,
       day: 26,
       category: 'sighting',
+      slug: 'a-sequined-jumpsuit-and-a-hadid-sister-hang-at-the-vmas-after-party',
       title: 'A sequined jumpsuit and a Hadid-sister hang at the VMAs after-party',
       snippet:
         "Fresh off three VMA wins, she changed into a black sequined jumpsuit and spent Republic Records' after-party at The Fleur Room posing with longtime friends Gigi and Bella Hadid.",
@@ -530,6 +542,7 @@ export default {
       month: 10,
       day: 5,
       category: 'sighting',
+      slug: 'hand-in-hand-with-joe-alwyn-at-the-snl-after-party',
       title: 'Hand-in-hand with Joe Alwyn at the SNL after-party',
       snippet:
         'Straight from a stripped-down "Lover" and "False God"\'s saxophone-led live debut on SNL, she and Joe Alwyn were photographed holding hands heading into Zuma for the cast\'s after-party.',
@@ -565,6 +578,7 @@ export default {
       // Cross-link (Stage 3, 2026-08-10): the "Blake Lively and Ryan
       // Reynolds" recurring-friends cluster.
       relatedIds: ['moment:vault-evermore-a-tribeca-q-a-ends-in-a-surprise-all-too-well-singalong-blak'],
+      slug: 'blake-lively-and-ryan-reynolds-help-her-ring-in-30-at-oscar-wilde',
       title: 'Blake Lively and Ryan Reynolds help her ring in 30 at Oscar Wilde',
       snippet:
         "After opening Z100's Jingle Ball, she gathered close friends — Blake Lively, Ryan Reynolds, and Gigi Hadid among them — for a 10 p.m. birthday dinner at Oscar Wilde restaurant in New York.",
@@ -597,6 +611,7 @@ export default {
       month: 12,
       day: 16,
       category: 'sighting',
+      slug: 'hand-in-hand-under-an-umbrella-after-the-cats-premiere',
       title: 'Hand in hand under an umbrella after the Cats premiere',
       snippet:
         'Days after they celebrated her 30th birthday together, cameras caught her and Joe Alwyn walking hand-in-hand under a shield of umbrellas as they left the Cats premiere in New York.',
@@ -625,6 +640,7 @@ export default {
       month: 1,
       day: 5,
       category: 'sighting',
+      slug: 'kisses-at-the-bar-during-the-golden-globes-after-party',
       title: 'Kisses at the bar during the Golden Globes after-party',
       snippet:
         'At the CAA after-party for the 2020 Golden Globes, an eyewitness said she leaned in to kiss Joe Alwyn "several times" as the two grabbed drinks and mingled at the Sunset Tower Hotel.',
@@ -658,6 +674,7 @@ export default {
       month: 4,
       day: 29,
       category: 'sighting',
+      slug: 'joe-alwyns-instagram-gives-away-a-quarantine-with-taylors-cat',
       title: "Joe Alwyn's Instagram gives away a quarantine with Taylor's cat",
       snippet:
         "Notoriously private about their relationship, the couple's lockdown togetherness leaked out sideways: Joe Alwyn posted Instagram Stories of Taylor's cat Benjamin Button hiding in a grocery bag, a box, and under a rug.",
@@ -699,6 +716,7 @@ export default {
       month: 8,
       day: 23,
       category: 'music',
+      slug: 'cruel-summer-born-from-a-casual-jam-with-st-vincent-and-jack-antonoff',
       title: 'Cruel Summer, born from a casual jam with St. Vincent and Jack Antonoff',
       snippet:
         'St. Vincent, on writing it: "Gosh, it was really casual... just some people in a room jammin\'." Taylor\'s own pitch: "a desperate summer love that might be doomed from the start."',
@@ -733,6 +751,7 @@ export default {
       month: 8,
       day: 23,
       category: 'music',
+      slug: 'i-forgot-that-you-existed-built-to-end-reputations-cycle-of-grieving',
       title: "I Forgot That You Existed, the track built to end reputation's cycle of grieving",
       snippet:
         'The Lover opener started nearly finished, by design: "I wanted to come in with an idea that was pretty much all there, melody and lyrics."',
@@ -773,6 +792,7 @@ export default {
         'moment:vault-lover-miss-americana-is-announced-amid-a-fight-over-her-own-back-c',
         'moment:vault-lover-miss-americana-opens-sundance-then-hits-netflix',
       ],
+      slug: 'miss-americana-and-the-heartbreak-prince',
       title: "Miss Americana & the Heartbreak Prince, a high school built from 2018's political disillusionment",
       snippet:
         'Written with Joel Little after the midterms: "This song is about disillusionment with our crazy world of politics and inequality, set in a metaphorical high school."',
@@ -812,6 +832,7 @@ export default {
       month: 12,
       day: 12,
       category: 'business',
+      slug: 'shes-billboards-first-ever-woman-of-the-decade',
       title: "She's Billboard's first-ever Woman of the Decade",
       snippet:
         'Accepting the inaugural award, she said: "The pressure that could have crushed us made us into diamonds instead" — then used the speech to relitigate the Scooter Braun masters fight.',
@@ -874,6 +895,7 @@ export default {
       month: 1,
       day: 5,
       category: 'fashion',
+      slug: 'a-custom-etro-floral-gown-a-lover-coded-look-for-the-2020-golden-globes',
       title: 'A custom Etro floral gown, a "Lover"-coded look for the 2020 Golden Globes',
       snippet:
         'Nominated for Best Original Song ("Beautiful Ghosts," from Cats), she wore a navy Etro ball gown with a bold gold floral print, keyhole cutout, and low-cut back — a nod to the Lover era\'s rainbow palette.',
@@ -963,10 +985,6 @@ export default {
             reliability_score: 4,
           },
         ],
-        // Photo pass (#762, 2026-08-07): added 2 verified Getty/Dave Hogan
-        // frames from this exact Sept 9 2019 L'Olympia show (EXIF caption
-        // confirms venue/date), served via HollywoodLife's own CDN.
-        // Downloaded and vision-confirmed; focalPoint set individually.
         photos: [
           {
             url: 'https://i.ytimg.com/vi/d_2WyBcFbFY/hqdefault.jpg',
@@ -976,17 +994,17 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://media.hollywoodlife.com/uploads/2020/05/taylor-swift-city-of-lover-6.jpg',
-            focalPoint: '40% 25%',
-            credit: "Dave Hogan, via HollywoodLife",
+            url: 'https://www.nme.com/wp-content/uploads/2019/09/DSC_0432_2019090991642817.jpg',
+            focalPoint: '55% 8%',
+            credit: 'NME',
             caption:
               "Taylor Swift performing at her City of Lover concert at L'Olympia, Paris, Sept. 9, 2019.",
             kind: 'primary',
           },
           {
-            url: 'https://media.hollywoodlife.com/uploads/2020/05/taylor-swift-city-of-lover-7.jpg',
-            focalPoint: '50% 25%',
-            credit: "Dave Hogan, via HollywoodLife",
+            url: 'https://www.rte.ie/images/0012a971-1600.jpg',
+            focalPoint: '46% 25%',
+            credit: 'Dave J. Hogan/Getty Images, via RTÉ',
             caption:
               "Taylor Swift mid-performance at the same L'Olympia show, Sept. 9, 2019.",
             kind: 'archival',
@@ -2136,6 +2154,7 @@ export default {
       month: 3,
       day: 13,
       category: 'business',
+      slug: 'shake-it-off-becomes-her-first-diamond-certified-single',
       title: '"Shake It Off" becomes her first Diamond-certified single',
       snippet:
         'Crossing 10 million units in the U.S. made her the first female artist in history to hold both a Diamond-certified single and a Diamond-certified album.',
@@ -2186,6 +2205,7 @@ export default {
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
       milestone: { id: "m-89-6", label: "Full call leaks", kind: "life" },
+      slug: 'the-full-call-leaks-and-she-was-telling-the-truth',
       title: 'The full call leaks, and she was telling the truth',
       snippet:
         'Four years after the Snapchat clips, the full 25-minute "Famous" call leaks — and the "that bitch" line is nowhere in it. He never read it to her. Her response points everyone to Feeding America instead.',
@@ -2222,9 +2242,8 @@ export default {
         // Photo pass 2026-07-19 (defining-events-31-50): genuinely thin —
         // this is a March 2020 pandemic-lockdown, Instagram-Stories-only
         // event with no public appearance or press photo op of its own.
-        // 3 real, verified reference photos: the most recent public sighting
-        // of both parties before the leak, none claiming to depict the leak
-        // itself.
+        // Reference photos only: both parties before the leak, none claiming
+        // to depict the leak itself.
         photos: [
           {
             url: 'https://www.deseret.com/resizer/v2/3SBWN62DPKVBNOM5OCEMSLB4CY.jpg?auth=f2f1556df77c838ffb25beba3cd481a6d23be38d2b195ee46ba46d063b9fcc19&focal=1216%2C845&width=800&height=556',
@@ -2233,14 +2252,6 @@ export default {
             kind: 'reference',
             // Over-the-shoulder pose; her face sits upper-left of center.
             focalPoint: '40% 25%',
-          },
-          {
-            url: 'https://hollywoodlife.com/wp-content/uploads/2020/03/taylor-swift-kimye-full-phone-call-leaked-rex-ftr-1-1.jpg',
-            credit: 'Rex, via HollywoodLife',
-            caption: 'A composite of both parties around this period: Taylor at Sundance, West and Kardashian at a 2020 event.',
-            kind: 'reference',
-            // Left/right split composite; all faces read in the upper band.
-            focalPoint: '50% 22%',
           },
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Kim_Kardashian_and_Kanye_West_at_the_Met_Gala_in_2019.png/960px-Kim_Kardashian_and_Kanye_West_at_the_Met_Gala_in_2019.png',

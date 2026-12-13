@@ -14,6 +14,7 @@
     "./reader/shell/ReaderShell": "./src/reader/shell/ReaderShell.tsx",
     "./reader/shell/TopBar": "./src/reader/shell/TopBar.tsx",
     "./reader/shell/TimelineScrubber": "./src/reader/shell/TimelineScrubber.tsx",
+    "./reader/shell/ScrubberPreview": "./src/reader/shell/ScrubberPreview.tsx",
     "./reader/shell/BottomNav": "./src/reader/shell/BottomNav.tsx",
     "./reader/shell/EraSelector": "./src/reader/shell/EraSelector.tsx",
     "./reader/shell/EraGrid": "./src/reader/shell/EraGrid.tsx",
@@ -23,6 +24,7 @@
     "./reader/shell/topbarLayout": "./src/reader/shell/topbarLayout.ts",
     "./reader/moment": "./src/reader/moment/index.ts",
     "./reader/moment/lib/*": "./src/reader/moment/lib/*.ts",
+    "./reader/moment/momentShared": "./src/reader/moment/momentShared.ts",
     "./reader/moment/*": "./src/reader/moment/*.tsx",
     "./reader/threads": "./src/reader/threads/index.ts",
     "./reader/threads/lib/*": "./src/reader/threads/lib/*.ts",
@@ -50,7 +52,7 @@
     "./reader/legal/*": "./src/reader/legal/*.tsx"
   },
   "dependencies": {
-    "@radix-ui/react-slot": "^1.4.0",
+    "@radix-ui/react-slot": "^1.5.3",
     "@swift2/content": "*",
     "@swift2/content-enrichment": "*",
     "@swift2/experience": "*",
@@ -58,7 +60,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.52.0",
-    "tailwind-merge": "^3.7.0"
+    "tailwind-merge": "^3.7.3"
   },
   "peerDependencies": {
     "react": "^18 || ^19"

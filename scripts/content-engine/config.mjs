@@ -96,8 +96,7 @@ export const CONFIG = {
     'www.redcarpet-fashionawards.com', 'fashiongonerogue.com',
     'skift.com', 'petapixel.com', 'consequence.net',
     'www.wideopencountry.com', 'www.thelist.com', 'www.nickiswift.com',
-    'hollywoodlife.com', 'headlineplanet.com', 'assets.purewow.com',
-    'imagez.tmz.com', 'i.iheart.com',
+    'headlineplanet.com', 'assets.purewow.com', 'i.iheart.com',
     'nypost.com', 'www.nypost.com',
     'jj-justjared-media.s3.amazonaws.com',
     'jj-justjared-media.s3.us-east-1.amazonaws.com',
@@ -115,7 +114,7 @@ export const CONFIG = {
     'www.answerthecall.org',
     // Reviewed TTPD event images and their publisher origins, 2026-09-15.
     'assets.vogue.com', 'atozsports.com', 'ichef.bbci.co.uk',
-    'www.usatoday.com', 'www.usmagazine.com',
+    'www.usatoday.com',
     'cloudfront-us-east-1.images.arcpublishing.com',
     'd3i6fh83elv35t.cloudfront.net',
     'wish-media.s3.us-east-2.amazonaws.com',
@@ -132,7 +131,6 @@ export const CONFIG = {
     'www.femestella.com', // Established entertainment/pop-culture outlet (Femestella Media).
     'www.shefinds.com', // SheFinds Media, founded 2004, established shopping/lifestyle outlet.
     'www.blogilates.com', // Cassey Ho's own site — primary source for her Popflex brand's Taylor Swift tie-in, already cited elsewhere in this corpus.
-    'media.hollywoodlife.com', // hollywoodlife.com's own media subdomain — same publisher already trusted above.
     'www.thewrap.com', // Established Hollywood trade publication.
     'medias.spotern.com', // Spotern's own dedicated media subdomain (outfit/prop-ID catalog), already cited alongside Wikipedia in this corpus.
     'tayswiftstyle.wordpress.com', // Dedicated single-blog WordPress.com subdomain (not the shared wordpress.com/i0.wp.com CDN); cited 18x corpus-wide as a fashion-ID source.
@@ -140,6 +138,10 @@ export const CONFIG = {
     'stealherstyle.net', // Dedicated style-ID blog; cited 5x corpus-wide.
     'fashionsizzle.com', // Dedicated fashion-ID blog; cited 4x corpus-wide.
     'bostonglobe-prod.cdn.arcpublishing.com', // The Boston Globe's own dedicated Arc Publishing tenant subdomain (not the shared cloudfront-us-east-1 host above) — bostonglobe.com is already cited corpus-wide with source_type: 'reputable_press' (2026-08-30, #762 photo pass).
+    'hips.hearstapps.com', // Hearst Magazines' own image host (Harper's Bazaar, ELLE, Cosmopolitan).
+    'www.hola.com', // HOLA!, the parent title of Hello! (images.hellomagazine.com above).
+    'hermes.media.static.aol.com', // AOL's own article images. Not on the worker's list: the address does not say who supplied the picture, so a person must check it.
+    'cdn1.thecomeback.com', // Image host of Awful Announcing, the sports-media news site.
   ],
 
   // ── Scoped multi-tenant CDN allowlist (host + path prefix) ────────────────

@@ -40,9 +40,9 @@ describe('fetchTumblrTag', () => {
   it('drops posts missing a post_url or id', async () => {
     const fetchImpl = vi
       .fn()
-      .mockResolvedValueOnce(jsonResponse({ response: [{ title: 'no url or id' }] }));
+      .mockResolvedValueOnce(jsonResponse({ response: [{ title: 'no url or id' }, { id: 1, post_url: 'https://t.test/1', title: 'whole' }] }));
     const items = await fetchTumblrTag('taylor swift', 'test-key', fetchImpl);
-    expect(items).toEqual([]);
+    expect(items.map((i) => i.title)).toEqual(['whole']);
   });
 
   it('throws with the real endpoint-exists 401 shape when the key is rejected', async () => {

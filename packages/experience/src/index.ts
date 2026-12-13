@@ -65,6 +65,7 @@ export * from './era-secrets';
 export * from './progress';
 export * from './search-index';
 export * from './share-copy';
+export * from './confidence-copy';
 
 export {
   TOKENS,

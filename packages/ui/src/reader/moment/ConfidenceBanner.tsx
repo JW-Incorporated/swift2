@@ -1,6 +1,44 @@
 import { AlertTriangle } from 'lucide-react';
-import { isSubConfirmed, type Confidence, type SubConfirmed } from '@swift2/experience';
+import {
+  CONFIDENCE_BANNER,
+  confidenceQualifier,
+  isSubConfirmed,
+  type Confidence,
+} from '@swift2/experience';
 import { outletLabel } from '@swift2/shared';
+import { cn } from '../lib/utils';
+
+/**
+ * "Unconfirmed" / "Debunked" beside a sub-confirmed moment (docs/decisions.md 2026-07-19). It goes
+ * wherever such a headline is printed away from its own page: a list row, a card, a related link,
+ * a search result. `data-qualifier` is what `labels.test.tsx` and `labels-reader.test.tsx` look
+ * for beside every one of them. `className` overrides the left margin, for a row it leads.
+ */
+export function Qualifier({ label, className }: { label: string; className?: string }) {
+  return (
+    <span
+      data-qualifier={label}
+      className={cn(
+        'ml-3 inline-flex rounded-full border border-dashed border-[color:var(--era-accent-text)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[color:var(--era-accent-text)]',
+        className,
+      )}
+    >
+      {label}
+    </span>
+  );
+}
+
+/** The qualifier a moment of this confidence wears; nothing for an established fact. */
+export function QualifierFor({
+  confidence,
+  className,
+}: {
+  confidence: Confidence | undefined;
+  className?: string;
+}) {
+  const label = confidenceQualifier(confidence);
+  return label ? <Qualifier label={label} className={className} /> : null;
+}
 
 /** Vault sources often carry the article's headline as `name`; a chip wants
  * the outlet ("TMZ"), so a long name yields to the host-derived label. */
@@ -18,36 +56,9 @@ export function chipOutlet(source?: { name?: string; url: string }): string | un
 // no longer pushes the story below the fold (owner 2026-11-09: "I want them
 // both to look the same" — the same chip + footer treatment the live news
 // detail uses, `era/CurrentItemDetail.tsx`). This replaced the 2026-07-19
-// full-width dashed box. Keyed by SubConfirmed (derived in types.ts from the
-// same tuple as CONFIRMED_TIER), so moving a value across the tier is a
-// compile error here, not a runtime undefined.
-const CONFIDENCE_BANNER: Record<SubConfirmed, { label: string; blurb: string }> = {
-  reputable_reporting: {
-    label: 'Reported — not confirmed',
-    blurb: 'Press reporting. Not confirmed by Taylor, her team, or an official source.',
-  },
-  strong_fan_consensus: {
-    label: 'Rumor — unconfirmed',
-    blurb: 'Widely believed by fans, but never confirmed.',
-  },
-  plausible: {
-    label: 'Rumor — unconfirmed',
-    blurb: 'A plausible but unconfirmed claim.',
-  },
-  clowning: {
-    label: 'Rumor — unconfirmed',
-    blurb: 'Fans are joking-but-hoping. Nothing here is confirmed.',
-  },
-  disproven: {
-    label: 'Debunked',
-    blurb: 'This claim has been disproven.',
-  },
-  joke_meme: {
-    label: 'Joke / meme — not a real claim',
-    blurb: 'Circulating as a joke, not as fact.',
-  },
-};
-
+// full-width dashed box. The words live in `CONFIDENCE_BANNER`
+// (packages/experience/src/confidence-copy.ts), shared with every other place
+// that prints a sub-confirmed headline.
 /**
  * The sub-confirmed chip: a small dashed pill directly under the title, on
  * the era's own tokens (no hard-coded colors, per docs/longlive-experience.md

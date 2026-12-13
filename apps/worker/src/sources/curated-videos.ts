@@ -10,6 +10,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extractYouTubeId } from '@swift2/shared';
+import { SourceSetupError } from './types';
 import type { NormalizedNewsItem } from '@swift2/shared/news';
 import { videoIdsIn } from '@swift2/shared/youtube-video-ids';
 
@@ -27,10 +28,19 @@ export function readCuratedVideoIds(seedDir: string = SEED_DIR): Set<string> {
   return ids;
 }
 
+/** An unreadable seed is our fault, not the source's, so it must fail the run. */
+function loadCurated(): Set<string> {
+  try {
+    return (cached ??= readCuratedVideoIds());
+  } catch (err) {
+    throw new SourceSetupError(`curated video seed could not be read: ${(err as Error).message}`);
+  }
+}
+
 /** Drops items whose URL is a YouTube video the curated seed already carries. The seed is read once per process, and only when an item is a video. */
 export function dropCuratedVideos(
   items: readonly NormalizedNewsItem[],
-  curated: () => Set<string> = () => (cached ??= readCuratedVideoIds()),
+  curated: () => Set<string> = loadCurated,
 ): NormalizedNewsItem[] {
   return items.filter((item) => {
     const videoId = extractYouTubeId(item.url);

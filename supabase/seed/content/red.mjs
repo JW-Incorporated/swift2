@@ -29,6 +29,7 @@ export default {
       category: 'business',
       significance: 'defining', // stands in for the whole Red era's arrival — no dedicated release-day item exists yet (docs/decisions.md, 2026-07-19)
       relatedIds: ['moment:vault-evermore-red-gets-its-do-over-red-taylors-version-opens-at-no-1', 'moment:vault-speak-now-speak-now-sells-over-a-million-copies-in-a-single-week', 'moment:vault-1989-1989-becomes-her-third-million-copy-opening-week'],
+      slug: 'red-sells-1-2-million-copies-the-biggest-week-in-a-decade',
       title: 'Red sells 1.2 million copies — the biggest week in a decade',
       snippet:
         "1.208 million copies in week one — the strongest opening week for any album since Eminem's The Eminem Show in 2002, and her second million-selling debut in a row.",
@@ -113,6 +114,7 @@ export default {
       month: 10,
       day: 22,
       category: 'music',
+      slug: 'all-too-well-and-the-scarf-that-became-a-metaphor',
       title: 'All Too Well, and the scarf that became a metaphor',
       snippet:
         "The scarf in the lyrics — Taylor's called it \"a metaphor,\" then stopped herself before saying more.",
@@ -151,6 +153,7 @@ export default {
       month: 10,
       day: 22,
       category: 'music',
+      slug: '22-a-birthday-letter-to-her-closest-friends',
       title: '22, a birthday letter to her closest friends',
       snippet: 'Not a love song — a carefree ode to being "happy, free, confused, and lonely" all in the same year, with her girls beside her.',
       sourceUrl: 'https://www.songfacts.com/facts/taylor-swift/22',
@@ -184,6 +187,7 @@ export default {
       month: 10,
       day: 22,
       category: 'music',
+      slug: 'starlight-built-from-an-old-photo-of-two-teenagers-dancing',
       title: 'Starlight, built from an old photo of two teenagers dancing',
       snippet: 'A black-and-white photo of a young couple sneaking into a yacht-club party — she imagined the rest, and wrote a whole song around it.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Starlight_(Taylor_Swift_song)',
@@ -222,6 +226,7 @@ export default {
         'moment:vault-red-the-red-tour-opens-with-ed-sheeran-in-omaha',
         'moment:vault-red-the-last-time-turns-an-on-again-off-again-relationship-into-',
       ],
+      slug: 'everything-has-changed-written-on-a-trampoline-with-ed-sheeran',
       title: 'Everything Has Changed, written on a trampoline with Ed Sheeran',
       snippet: "Written together on a trampoline in her backyard, with an up-and-coming Ed Sheeran she'd discovered on tour.",
       sourceUrl: 'https://en.wikipedia.org/wiki/Everything_Has_Changed',
@@ -257,6 +262,7 @@ export default {
       day: 13,
       category: 'tour',
       significance: 'notable', // her first arena-to-stadium-scale headlining run at the height of Red, but not a record-setting tour opening on the site's defining tier (docs/decisions.md, 2026-07-19)
+      slug: 'the-red-tour-opens-with-ed-sheeran-in-omaha',
       title: 'The Red Tour opens with Ed Sheeran in Omaha',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -349,6 +355,7 @@ export default {
       // (issue #722, 2026-08-24: the sibling Billboard Awards look was
       // routed off the Speak Now timeline into the Runway thread, so that
       // leg of the cluster no longer resolves to a moment id.)
+      slug: 'a-wine-red-elie-saab-gown-for-a-historic-pinnacle-award',
       title: 'A wine-red Elie Saab gown for a historic Pinnacle Award',
       snippet: 'A wine-colored Elie Saab gown at the CMAs, the night she became the first woman ever to receive the Pinnacle Award.',
       sourceUrl: 'https://www.refinery29.com/en-us/2013/11/56892/taylor-swift-cma-awards',
@@ -394,6 +401,7 @@ export default {
       month: 6,
       day: 5,
       category: 'fashion',
+      slug: 'an-ankle-length-red-dress-with-a-thigh-high-slit-for-red-at-the-cmts',
       title: "An ankle-length red dress with a thigh-high slit for 'Red' at the CMTs",
       snippet:
         'A red dress, a red guitar, a red light show — she introduced the title track to CMT viewers at the 2013 CMT Music Awards.',
@@ -424,6 +432,7 @@ export default {
       year: 2013,
       month: 2,
       category: 'fashion',
+      slug: 'the-red-lip-becomes-the-era-defining-signature',
       title: 'The red lip becomes the era-defining signature',
       snippet:
         'A crimson lipstick makeup artist Gucci Westman first put on her in 2009 hardened into a full-blown signature during Red — inseparable from the album\'s visual identity.',
@@ -477,6 +486,7 @@ export default {
       month: 2,
       day: 10,
       category: 'fashion',
+      slug: 'a-j-mendel-gown-and-a-heidi-braid-at-the-2013-grammys',
       title: 'A J. Mendel gown and a Heidi braid at the 2013 Grammys',
       snippet:
         'A cream-and-white chiffon J. Mendel gown with silver beaded straps, paired with a loose, disheveled braid — soft and youthful instead of formal Old Hollywood.',
@@ -517,6 +527,7 @@ export default {
       month: 3,
       day: 13,
       category: 'fashion',
+      slug: '128-costumes-for-the-red-tour-hand-built-in-three-weeks',
       title: '128 costumes for the Red Tour, hand-built in three weeks',
       snippet:
         "Designer Marina Toybina built more than 125 pieces — 23 custom looks for Taylor and over 100 for her dancers — draped, sewn, and hand-finished in just over three weeks to match the tour's choreography and set list.",
@@ -574,6 +585,7 @@ export default {
       month: 3,
       day: 13,
       category: 'fashion',
+      slug: 'a-rhinestone-cat-ear-headband-defines-the-22-video-look',
       title: "A rhinestone cat-ear headband defines the '22' video look",
       snippet:
         'A thin metal cat-ear headband topped with rhinestones, worn through a girls\'-weekend disco party — one of the most requested and recreated accessories to come out of the Red era.',
@@ -625,6 +637,7 @@ export default {
       // (issue #722, 2026-08-24: the sibling People's Choice look was routed
       // off the Fearless timeline into the Runway thread, so that leg of
       // the cluster no longer resolves to a moment id.)
+      slug: 'a-jenny-packham-lace-gown-blooms-with-red-at-the-2012-cmas',
       title: 'A Jenny Packham lace gown blooms with red at the 2012 CMAs',
       snippet:
         'A nude lace Jenny Packham gown embellished with sparkling red-and-gold rose appliques on the red carpet at the 46th CMA Awards, paired with straightened hair and bangs instead of her usual curls.',
@@ -657,19 +670,18 @@ export default {
       month: 5,
       day: 19,
       category: 'fashion',
+      slug: 'zuhair-murad-mini-dress-and-pink-lip-at-the-2013-billboard-music-awards',
       title: 'A Zuhair Murad mini dress and a bright pink lip at the Billboard Music Awards',
       snippet:
-        'A long-sleeved blue Zuhair Murad mini dress with sheer side panels — hair pulled into a ponytail to show off the cutouts, makeup built around a dramatic cat eye and an unexpected bright pink lip instead of her usual red.',
-      sourceUrl: 'https://hollywoodlife.com/2013/05/19/taylor-swift-billboard-awards-dress-2013-pics/',
+        'A blue sequined Zuhair Murad mini dress — hair swept up into a simple ponytail, makeup built around a dramatic cat eye and an unexpected bright pink lip instead of her usual red.',
+      sourceUrl: 'https://www.hellomagazine.com/fashion/2013052012672/billboard-awards-fashion-2013',
       thumbnailUrl: 'https://akns-images.eonline.com/eol_images/Entire_Site/2013420/rs_634x1024-130520071003-634.gomez.swift.ls.52013_copy.jpg',
       moment: {
         context:
-          'Worn to the May 19, 2013 Billboard Music Awards at the MGM Grand Garden Arena, the vibrant blue long-sleeve mini by Zuhair Murad had sheer inserts along the sides; she pulled her hair into a ponytail specifically to keep the cutout detail visible, then paired it with strappy metallic Jimmy Choo pumps and Ofira jewelry. The makeup swapped her signature red lip for a bright pink one under a dramatic cat eye — a rare departure from the era\'s usual red-lip formula.\n\nThe dress got plenty of camera time: Taylor was the night\'s biggest winner, taking home eight trophies including Top Artist, Top Female Artist, and Top Billboard 200 Album for Red — a haul that made the 2013 Billboard Music Awards one of the single most decorated evenings of the entire era.',
+          'Worn to the May 19, 2013 Billboard Music Awards at the MGM Grand Garden Arena, the vibrant blue sequined mini by Zuhair Murad took center stage; she swept her hair up into a simple ponytail, then paired the dress with Jimmy Choo shoes and Lorraine Schwartz jewelry. The makeup swapped her signature red lip for a bright pink one under a dramatic cat eye — a rare departure from the era\'s usual red-lip formula.\n\nThe dress got plenty of camera time: Taylor was the night\'s biggest winner, taking home eight trophies including Top Artist, Top Female Artist, and Top Billboard 200 Album for Red — a haul that made the 2013 Billboard Music Awards one of the single most decorated evenings of the entire era.',
         sources: [
-          {
-            outlet: 'Hollywood Life',
-            url: 'https://hollywoodlife.com/2013/05/19/taylor-swift-billboard-awards-dress-2013-pics/',
-          },
+          { outlet: 'Hello!', url: 'https://www.hellomagazine.com/fashion/2013052012672/billboard-awards-fashion-2013' },
+          { outlet: 'International Business Times UK', url: 'https://www.ibtimes.co.uk/billboard-music-awards-2013-red-carpet-photos-469007' },
           { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/2013_Billboard_Music_Awards' },
         ],
         // T16 image-fix pass (2026-07-10): the HollywoodLife URL was a
@@ -711,6 +723,7 @@ export default {
       month: 8,
       day: 25,
       category: 'fashion',
+      slug: 'retro-pin-curls-and-a-crimson-crystal-herve-leger-gown-at-the-2013-vmas',
       title: 'Retro pin curls and a crimson-crystal Hervé Léger gown at the 2013 VMAs',
       snippet:
         'A plunging, crystal-embellished black Hervé Léger by Max Azria gown at the MTV VMAs, styled with retro pin curls, a smokey eye, and a crimson-coated lip and nails for a full vintage-glam look the night she won Best Female Video.',
@@ -751,6 +764,7 @@ export default {
       // Cross-link (Stage 3, 2026-08-10): the "Julien Macdonald" designer
       // cluster.
       relatedIds: ['moment:vault-lover-a-shimmering-green-julien-macdonald-gown-at-the-2019-amas'],
+      slug: 'a-gold-julien-macdonald-gown-altered-with-a-hidden-message',
       title: 'A gold Julien Macdonald gown, altered with a hidden message',
       snippet:
         "A gold-spangled Julien Macdonald gown at the American Music Awards, tousled bedhead waves instead of a formal updo — pulled straight off the Fall 2013 runway and modified with a sheer mesh panel over the torso cutout.",
@@ -788,6 +802,7 @@ export default {
       month: 1,
       day: 26,
       category: 'fashion',
+      slug: 'a-crystal-mesh-gucci-premiere-gown-for-the-2014-grammys',
       title: 'A crystal-mesh Gucci Première gown for the 2014 Grammys',
       snippet:
         'A gold lamé, short-sleeve Gucci Première gown with a crystal mesh overlay and crystal gemstone detail at the neckline, arms, and waist — a rare designer-runway red carpet moment mid-Red-era.',
@@ -842,6 +857,7 @@ export default {
       month: 8,
       day: 24,
       category: 'fashion',
+      slug: 'a-mary-katrantzou-romper-signals-the-turn-toward-1989',
       title: 'A Mary Katrantzou romper signals the turn toward 1989',
       snippet:
         "A powder-blue, alphabet-printed Mary Katrantzou romper at the 2014 VMAs — paired with a blunt bob and a bolder, more pop-leaning silhouette that fans and critics read as the first visible sign of the shift toward 1989.",
@@ -905,6 +921,7 @@ export default {
       month: 12,
       day: 2,
       category: 'sighting',
+      slug: 'a-central-park-stroll-confirms-shes-dating-harry-styles',
       title: "A Central Park stroll confirms she's dating Harry Styles",
       snippet:
         'Photographed walking through Central Park with Harry Styles on December 2, 2012 — the first public sighting of the two together, joined by his stylist Lou Teasdale.',
@@ -945,6 +962,7 @@ export default {
       month: 12,
       day: 13,
       category: 'sighting',
+      slug: 'a-birthday-minibreak-to-the-lake-district',
       title: 'A birthday minibreak to the Lake District, spotted feeding doves and shopping for Beatrix Potter gifts',
       // Cross-link (2026-08-07): "the lakes," the folklore song built on the
       // same Lake District she actually retreated to here.
@@ -991,22 +1009,24 @@ export default {
       month: 1,
       day: 3,
       category: 'sighting',
+      slug: 'a-virgin-islands-getaway-spotted-at-dinner-at-cocomaya',
       title: 'A Virgin Islands getaway, spotted at dinner at CocoMaya',
       snippet:
-        "Days after the Times Square kiss, fans spotted Taylor and Styles having dinner and drinks at the beachfront restaurant CocoMaya on Virgin Gorda on January 3, 2013 — a surprise trip for her, per Us Weekly.",
-      sourceUrl: 'https://hollywoodlife.com/2013/01/04/harry-styles-taylor-swift-virgin-islands-vacation-gorda/',
+        "Days after the Times Square kiss, Taylor and Styles were spotted posing with friends at the restaurant CocoMaya on Virgin Gorda, where they had arrived on January 1, 2013.",
+      sourceUrl: 'https://www.eonline.com/news/376598/taylor-swift-spotted-on-boat-without-harry-styles-amid-breakup-reports',
       thumbnailUrl: 'https://imgix.bustle.com/uploads/getty/2023/10/26/4391b9c6-1852-4f20-a292-5dd1acba75cf-getty-474684387.jpg?w=800',
       moment: {
         context:
-          "The pair were photographed at CocoMaya, a beach restaurant on Virgin Gorda in the British Virgin Islands, the day after arriving on the island. Fans at the restaurant posted photos of the two at dinner and drinks — the kind of low-key sighting that had defined the whole two-month relationship, from Central Park to the Lake District.\n\nThe vacation ended abruptly: reports at the time described a blowout fight, and Taylor flew home alone on January 4. She was photographed that day leaving U.S. Customs in St. Johns with her bodyguards — five bags in tow — boarding a boat by herself, with a source telling E! News she \"looked a bit sad and not very happy.\" One frame from that departure, sitting alone on the back of the boat in a blue dress, became the breakup's defining image — one she'd reference a decade later in \"Is It Over Now?\"",
+          "The pair were spotted posing with friends at CocoMaya, a restaurant on Virgin Gorda in the British Virgin Islands, after arriving on the island on January 1 — the kind of low-key sighting that had defined the whole two-month relationship, from Central Park to the Lake District.\n\nThe vacation ended abruptly: amid breakup reports, Taylor left the island alone on January 4. She was photographed that day leaving U.S. Customs in St. Johns with her bodyguards — five bags in tow — boarding a boat by herself, with a source telling E! News she \"looked a bit sad and not very happy.\" One frame from that departure, sitting alone on the back of the boat in a blue dress, became the breakup's defining image — one she'd reference a decade later in \"Is It Over Now?\"",
         sources: [
-          {
-            outlet: 'HollywoodLife',
-            url: 'https://hollywoodlife.com/2013/01/04/harry-styles-taylor-swift-virgin-islands-vacation-gorda/',
-          },
           {
             outlet: 'E! News',
             url: 'https://www.eonline.com/news/376598/taylor-swift-spotted-on-boat-without-harry-styles-amid-breakup-reports',
+          },
+          {
+            outlet: 'New York Post (via Fox News)',
+            url: 'https://www.foxnews.com/entertainment/taylor-swift-and-harry-styles-reportedly-break-up',
+            accessed_at: '2026-12-12',
           },
         ],
         // T16 image-fix pass (2026-07-10): the HollywoodLife URL was a
@@ -1034,6 +1054,7 @@ export default {
       month: 2,
       day: 21,
       category: 'sighting',
+      slug: 'a-late-night-out-with-singer-songwriter-tom-odell-after-the-brits',
       title: 'A late-night out with singer-songwriter Tom Odell after the BRITs',
       snippet:
         "Spotted leaving a London pub with fellow musician Tom Odell on February 21, 2013 — the night after both attended the BRIT Awards, where Odell won Critics' Choice — before the pair headed to the Groucho Club together.",
@@ -1071,6 +1092,7 @@ export default {
       month: 3,
       day: 11,
       category: 'sighting',
+      slug: 'caught-mid-rehearsal-for-the-red-tour-days-before-it-opened',
       title: 'Caught mid-rehearsal for the Red Tour, days before it opened',
       snippet:
         "Photographed rehearsing in all-black practice clothes with her hair in a messy ponytail, mid-choreography, just two days before the Red Tour's March 13, 2013 opening night in Omaha.",
@@ -1106,6 +1128,7 @@ export default {
       month: 7,
       day: 3,
       category: 'business',
+      slug: 'the-red-tour-closes-as-the-highest-grossing-country-tour-of-all-time',
       title: 'The Red Tour closes as the highest-grossing country tour of all time',
       snippet:
         '86 shows across 12 countries sold 1.7 million tickets and grossed $150,184,971 — surpassing the $141 million record set by Tim McGraw and Faith Hill\'s Soul2Soul tour.',
@@ -1153,6 +1176,7 @@ export default {
       month: 1,
       day: 26,
       category: 'business',
+      slug: 'red-goes-into-the-grammys-with-two-nominations-and-leaves-with-neither',
       title: 'Red goes into the Grammys with two nominations — and leaves with neither',
       snippet:
         'Album of the Year and Best Country Album nods at the January 26, 2014 ceremony — losing Album of the Year to Daft Punk\'s Random Access Memories and Best Country Album to Kacey Musgraves\' debut, Same Trailer Different Park.',
@@ -1205,6 +1229,7 @@ export default {
       month: 10,
       day: 22,
       category: 'music',
+      slug: 'the-last-time-turns-an-on-again-off-again-romance-into-a-duet',
       title: 'The Last Time turns an on-again-off-again relationship into a two-voice duet',
       snippet:
         'A duet with Snow Patrol\'s Gary Lightbody, born from a relationship where "you never know when he\'s going to leave... but he always does come back" — Ed Sheeran made the introduction.',
@@ -1248,6 +1273,7 @@ export default {
       day: 31,
       category: 'relationship',
       significance: 'notable', // one of the most-photographed paparazzi moments of the era, widely credited with inspiring several Red-adjacent and 1989 songs (docs/decisions.md, 2026-07-19)
+      slug: 'a-new-years-eve-kiss-with-harry-styles-in-times-square',
       title: "A New Year's Eve kiss with Harry Styles in Times Square",
       snippet: 'Caught on camera by a reveler as the ball dropped — the clearest public confirmation of a relationship that had started weeks earlier.',
       sourceUrl: 'https://www.billboard.com/music/music-news/taylor-swift-rocks-times-square-kisses-harry-styles-on-new-years-eve-watch-1481640/',
@@ -1294,6 +1320,7 @@ export default {
       month: 1,
       day: 4,
       category: 'relationship',
+      slug: 'a-british-virgin-islands-trip-ends-the-relationship',
       title: 'A British Virgin Islands trip ends the relationship',
       snippet: 'A vacation together turned into a breakup, and a photo of her alone on the back of a boat went viral in its aftermath.',
       sourceUrl: 'https://www.today.com/popculture/taylor-swift-harry-styles-relationship-timeline-rcna122164',
@@ -1339,6 +1366,7 @@ export default {
       month: 3,
       day: 6,
       category: 'sighting',
+      slug: 'a-california-road-trip-with-new-best-friend-karlie-kloss',
       title: 'A California road trip with new best friend Karlie Kloss',
       snippet:
         'Days spent driving up the Pacific Coast Highway with Karlie Kloss in March 2014 — redwoods, cliffs, and a beach stop at Pfeiffer Big Sur State Park, all documented on Instagram as "the best road trip ever."',
@@ -1384,6 +1412,7 @@ export default {
       month: 9,
       day: 16,
       category: 'sighting',
+      slug: 'carrying-kitten-olivia-benson-down-the-street-without-a-cat-carrier',
       title: 'Carrying kitten Olivia Benson down the street instead of using a cat carrier',
       snippet:
         "Paparazzi photos of Taylor walking around New York carrying her new Scottish Fold kitten by hand sparked a wave of coverage — she later explained why: \"the kitten freaks out about being put in the cat carrier.\"",
@@ -1425,12 +1454,12 @@ export default {
       category: 'relationship',
       title: 'The Conor Kennedy summer quietly ends',
       snippet:
-        'Us Weekly broke it on October 25: the Hyannis Port romance had "quietly parted ways a while ago" — a source blamed distance and the wall-to-wall Red promo schedule, not drama.',
+        'The news broke on October 25: the Hyannis Port romance had "quietly parted ways a while ago" — a friend blamed distance and the wall-to-wall Red promo schedule, not drama.',
       sourceUrl: 'https://www.eonline.com/news/357246/taylor-swift-and-conor-kennedy-breakup-anatomy-of-a-split',
       thumbnailUrl: null,
       moment: {
         context:
-          'The split was reported three days after Red\'s release, ending a roughly three-month romance that began when the two were first spotted together in Mount Kisco, New York on July 31.\n\nThe summer had folded her deep into the family — Cape Cod stays around the Kennedy compound, a visit to the grave of Conor\'s mother, and open enthusiasm from grandmother Ethel Kennedy (the same Ethel whose 1940s photo inspired "Starlight"). The ending, by all accounts, was undramatic: a source told Us Weekly "They quietly parted ways a while ago. It was just a distance thing. No hard feelings. They\'re fine," as her promotional calendar ran without a break through the end of the year.',
+          'The split was reported three days after Red\'s release, ending a roughly three-month romance that began when the two were first spotted together in Mount Kisco, New York on July 31.\n\nThe summer had folded her deep into the family — Cape Cod stays around the Kennedy compound, a visit to the grave of Conor\'s mother, and open enthusiasm from grandmother Ethel Kennedy (the same Ethel whose 1940s photo inspired "Starlight"). The ending, by all accounts, was undramatic: a friend was quoted as saying, "They quietly parted ways a while ago. It was just a distance thing. No hard feelings. They\'re fine," as her promotional calendar ran without a break through the end of the year.',
         sources: [
           {
             outlet: 'E! News',
@@ -1651,11 +1680,6 @@ export default {
     },
     {
       slug: 'red-buys-high-watch',
-      // Cross-link (candidate #1369): the estate she staged her pre-wedding
-      // bachelorette weekend at, two weeks before the July 2026 MSG wedding.
-      relatedIds: [
-        'moment:vault-tloas-a-tented-lawn-in-rhode-island-two-weeks-before-the-wedding',
-      ],
       year: 2013,
       month: 4,
       day: 28,
@@ -1847,7 +1871,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'The courtship had played out in public for almost two years: Taylor spotted Kloss\'s photo during a 2012 Vogue interview at Prabal Gurung\'s studio and blurted the cookies line, and Kloss tweeted right back in January 2012 — "Hey @taylorswift13 love the @voguemagazine cover! Your kitchen or mine? :)"\n\nAfter finally meeting at the show, the friendship moved fast: the March 2014 Big Sur road trip, regular New York outings, and by the time Rolling Stone toured Taylor\'s Tribeca apartment that September, Kloss had her own guest room there, stocked with a basket of her favorite Whole Foods snacks. It became one of the defining squad relationships of the 1989 era that followed.',
+          'The courtship had played out in public for almost two years: Taylor spotted Kloss\'s photo during a 2012 Vogue interview at Prabal Gurung\'s studio and blurted the cookies line, and Kloss tweeted right back in January 2012 — "Hey @taylorswift13 love the @voguemagazine cover! Your kitchen or mine? :)"\n\nAfter finally meeting at the show, the friendship moved fast: a March 2014 road trip, regular New York outings, and by the time Rolling Stone toured Taylor\'s Tribeca apartment that September, Kloss had her own guest room there, stocked with a basket of her favorite Whole Foods snacks. It became one of the defining squad relationships of the 1989 era that followed.',
         sources: [
           {
             outlet: 'E! News',
@@ -1859,13 +1883,10 @@ export default {
             reliability_score: 4,
           },
           {
-            outlet: 'Hollywood Life',
-            url: 'https://hollywoodlife.com/feature/taylor-swift-karlie-kloss-4299380/',
-            source_title: "Taylor Swift & Karlie Kloss' Friendship Timeline",
-            publisher: 'Hollywood Life',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-08',
-            reliability_score: 3,
+            outlet: 'Today',
+            url: 'https://www.today.com/popculture/karlie-kloss-taylor-swift-friendship-timeline-rcna99273',
+            source_title: 'Karlie Kloss and Taylor Swift\'s friendship timeline, in their own words',
+            accessed_at: '2026-12-12',
           },
         ],
         // T16 full-standard pass (2026-07-09): Getty press photo of Swift
@@ -2256,6 +2277,7 @@ export default {
       month: 10,
       day: 23,
       category: 'music',
+      slug: 'taking-over-times-square-on-good-morning-america-one-day-after-red',
       title: 'Taking over Times Square on Good Morning America, one day after Red',
       snippet:
         'The morning after release day: a GMA concert set in Times Square, playing the new album to a crowd that already knew the words.',
@@ -2301,6 +2323,7 @@ export default {
       month: 8,
       day: 18,
       category: 'music',
+      slug: 'shake-it-off-and-the-pivot-from-victim-to-punchline-maker',
       title: 'Shake It Off, and the pivot from victim to punchline-maker',
       snippet: 'The tonal opposite of Mean — critics get a shrug and a wink instead of a wound.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Shake_It_Off',
@@ -2342,17 +2365,16 @@ export default {
     // and an airport look. Every photo URL hotlinked to the outlet's own CDN
     // and checked for a 2xx image response before being added.
     {
-      // Cross-link (Stage 3, 2026-08-06; TTPD Fourth added 2026-09-17): the
-      // "Fourth of July" cluster — the squad beach-house years and the later
-      // quieter holidays.
+      // Cross-link (Stage 3, 2026-08-06): the "Fourth of July" cluster — the
+      // squad beach-house years and the later quieter holidays.
       relatedIds: [
         'moment:vault-1989-a-fourth-of-july-beach-walk-in-rhode-island',
         'moment:vault-reputation-a-rare-fourth-of-july-just-the-two-of-them-in-turks-and-caic',
-        'moment:vault-ttpd-a-quiet-fourth-of-july-at-montanas-yellowstone-club',
       ],
       year: 2014,
       month: 7,
       category: 'sighting',
+      slug: 'a-rain-soaked-fourth-of-july-family-portrait-in-rhode-island',
       title: 'A rain-soaked Fourth of July family portrait in Rhode Island',
       snippet:
         "Emma Stone, Lena Dunham, and a Slip 'N Slide built to fight the rain — the first of what became an annual squad tradition at her Rhode Island beach house.",
@@ -2388,6 +2410,7 @@ export default {
       month: 10,
       day: 14,
       category: 'music',
+      slug: 'out-of-the-woods-a-voice-memo-written-to-jack-antonoffs-track-mid-flight',
       title: 'Out of the Woods: a voice memo written to Jack Antonoff\'s track mid-flight',
       snippet:
         'She called it the song that "best represents" the album — built around a real snowmobile accident and twenty stitches she\'d kept out of the tabloids.',
@@ -2612,6 +2635,7 @@ export default {
       month: 8,
       day: 22,
       category: 'business',
+      slug: 'we-are-never-ever-getting-back-together-becomes-her-first-hot-100-no-1',
       title: "'We Are Never Ever Getting Back Together' becomes her first-ever Hot 100 No. 1",
       // Era-timeline milestone + video (issue #616, 2026-07-29): moved here
       // from the now-deleted duplicate stub `red-wanegbt`, which told the
@@ -2667,6 +2691,7 @@ export default {
       month: 10,
       day: 16,
       category: 'music',
+      slug: 'state-of-grace-opens-red-with-her-first-arena-rock-swing',
       title: 'State of Grace opens Red with her first arena-rock swing',
       snippet:
         'A "howling, U2-style epic with reverb-drenched guitars," per Rolling Stone — Taylor\'s own description was simpler: "This sounds like the feeling of falling in love in an epic way."',
@@ -2810,7 +2835,7 @@ export default {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Taylor_Swift_%22Ronan%22_SVG_Cover.svg/1280px-Taylor_Swift_%22Ronan%22_SVG_Cover.svg.png',
             credit: 'Big Machine Records (vector replica via Wikimedia Commons)',
             caption: 'The "Ronan" single cover — shown here as a faithful vector replica of the text-only artwork, hosted on Wikimedia Commons.',
-            kind: 'reference',
+            kind: 'primary',
             focalPoint: '50% 42%',
           },
         ],

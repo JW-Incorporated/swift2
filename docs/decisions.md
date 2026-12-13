@@ -7,6 +7,452 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Social growth engine: video first, more formats, more places (amends 2026-12-02 and 2026-08-11)
+
+**Decision (owner).** Build fully automated social content at a set weekly volume: short videos that show off the site, posts that link old stories to new ones, the newest and the archive stories, on Instagram, Facebook and TikTok, and posts in popular Facebook groups. Plan: `docs/specs/2026-12-13-social-growth-engine.md`.
+
+- **Amends 2026-12-02 (video is silent).** Our own renders may carry music that our own code generates. Samples, her songs, imitations of them and downloaded footage stay out.
+- **Amends 2026-08-11 (no bot that reads Facebook groups) and builds on 2026-09-30 (browser collector on the owner's profile).** The owner asked for group posts and agreed on 2026-12-13 that they come from his own profile. There is no API, so they run in a signed-in browser. The 2026-08-11 reason still holds: Facebook acts on the account, and that can reach the Page linked to it, so also our Page posts. The plan limits that risk (one post a day, each group's rules in code, the owner presses Post at first, full stop on any warning); it does not remove it. Reading groups to collect content stays banned.
+- **Amends 2026-09-10 (every campaign on both X and Instagram).** The pair rule stays for photo posts. Reels, TikTok and stories may run on one platform.
+- **Amends 2026-12-02 (poster caps).** Photo caps stay. Reels get their own slot, at most one per platform per day to start, two at the very most. Stories get their own count and never use a feed slot.
+- **New channel: TikTok (@long.live.taylor2).** The owner created the account for this on 2026-12-13, which is the approval that guardrail 6 asks for. Its channel policy and crisis-stop rule come in their own entry with the connector.
+- **Documents that change, and when.** They describe what runs today, so each is edited in the pull request that makes it true, never before: `docs/social/pipeline.md` (video), `docs/agents/tree.md` (scope, invariants 5 and 10, owner-posted channels) and `docs/marketing/social-strategy.md` (who does what). `docs/social/guardrails.md` row 5 (silent, Instagram and X only) is the owner's: it changes only after he has seen and heard the first reels and said yes. Until then the switches stay off.
+- **Unchanged:** topic guardrails, photo rules, `SOCIAL_FREEZE`, the judge and signed approval, human replies. New accounts stay with the owner.
+
+**Why.** In the last 30 days all 66 posts were single still photos and recorded reach was 0. Short video is what platforms show to people who do not follow us yet. **Alternatives considered:** more photos a day (same audience of a few followers); paid promotion (not asked for); AI-generated video (rejected: the site is the thing to show, and AI images of her are banned).
+
+---
+
+## 2026-12-13 — "This week's news" labels rumors, never reported or confirmed stories
+
+**Decision (owner).** A row in "This week's news" wears a label when its item is a rumor. `reported` (nearly every item) and `confirmed` rows wear none.
+
+- **Our addition to the owner's rule (Claude, reversible): debunked and faded rows are labelled too.** The owner asked for a label on rumors only and named neither status. A debunked claim must not be listed as plain fact, and a faded one was never confirmed or denied. Neither status was in the live feed on this date.
+- **The words are the opened item's own** (`CURRENT_ITEM_STATUS_COPY`): "Rumor — unconfirmed", "Debunked", "Never confirmed or denied".
+- **The same label goes wherever a live item's headline is printed or spoken:** the feed card, search, the countdown banner, the link preview and the opened item's spoken names. The card and the opened item then say "source:", not "reported by".
+
+**Why.** A label on nearly every row says nothing; on the rare rumor it does. **Alternatives considered:** a label on every status (rejected by the owner); the vault chip's "Unconfirmed" (the row and its item would use different words).
+
+---
+
+## 2026-12-13 — News worker: qualifying for an Oscar race is tier 2 (amends 2026-11-08)
+
+**Decision (owner).** When Taylor qualifies for an Oscar race, before any nomination, the news worker may publish it, at tier 2. That means a song or film she is credited on is on the Academy's eligibility list, voting checklist or shortlist, as reported by an established outlet.
+
+- **Not covered:** predictions, "could be eligible", campaign or "for your consideration" pieces, betting odds, opinion, and films she is not credited on. They are judged as before. So are nominations, wins and the eligibility rounds of other awards.
+- **Mechanism (Claude, reversible).** One owner rule in the judge's prompt (`significance-prompt.ts`). In a headline about qualifying for the Oscars, the listicle rule treats a category such as "Best Original Song" as a name, so "2027 Best Original Song" is not a list.
+- **Never called a nomination.** A fresh draft whose facts only say qualified, eligible or shortlisted is sent back if its headline, lead or body states an Oscar nomination for her, and held if the rewrite still does (`oscar_not_nominated`). Holding a real nomination is worse than missing a wrong word, so the check is silent whenever a fact reports a nomination that could be this one; the writing judge still reads every draft.
+
+**Why.** On 2026-12-11 the judge held TheWrap's report that "I Knew It, I Knew You" qualified for Best Original Song.
+
+**Alternatives.** A fixed rule that passes these stories without the judge (rejected: it cannot tell an official list from a prediction). Leaving "nominated" to the writing judge alone (rejected: it usually catches it, but a wrong award claim should not depend on a score).
+
+**Reversal.** Revert the PR.
+
+## 2026-12-13 — Photos from refused gossip outlets are replaced; seven other outlets stay allowed
+
+**Decision (owner, reversible).** This settles the question the 2026-12-12 entry "The vault drops gossip outlets" left open about photos.
+
+- **The photos go.** Every story photo credited to, hosted by or supplied by an outlet on `packages/shared/src/refused-outlets.ts` is replaced with one of the same event from an established outlet, or with a labelled stand-in (`kind: 'reference'`) where none was found. A photo is dropped only where the story keeps others. All 20 stories and the three staged candidates are done; no story lost its last photo.
+- **Seven outlets are not refused.** The New York Post, The Sun, The Mirror, Just Jared, Reality Tea, Deuxmoi and Naughty But Nice stay usable for photos and as sources, under the rules that already apply to them. Page Six stays refused, at its own address and under the Post's.
+- **The gate (Claude, reversible).** `validate:content` fails on a photo in any seed file whose credit, host or card image is a refused outlet's. That includes its pictures on Yahoo's CDN, which are filed under the supplier's name (`us_magazine_896`, `page_six_articles_559`). An agency picture counts as the agency's when another outlet carries it. `REFUSED_PHOTO_LEGACY` is the one exception list, by exact image address; it is empty, and a test holds it there. TMZ, Us Weekly and HollywoodLife also leave both lists of trusted image hosts, so the news worker takes nothing from their own servers. The worker reads the supplier's name on Yahoo's CDN with the same check as the seed gate (`isRefusedImageUrl` in `refused-outlets.ts`), also inside the address `s.yimg.com` wraps. When it meets one it goes on to the next source's article page. It searches the trusted sources first and then the rest; in each search, a page that fails or has no usable picture ends it. It reads at most five pages for a story and never a refused outlet's own; with no picture by then, the story is held as `missing_image`. The site's read gate uses the check too, so a stored item that carries such a picture is not shown. AOL's article images are trusted for the seed only: their address does not say who supplied them.
+
+**Why.** A site that refuses an outlet as a source should not show its photos.
+
+**Not covered.** `social/photo-library.json` still holds seven agency photos credited "via" Us Weekly or HollywoodLife. They are the social desk's library, not story photos.
+
+## 2026-12-13 — A withdrawn story: the proxy sends the 410 and the page itself, not a rewrite
+
+**Decision (Claude, reversible in code).** Replaces one bullet of the entry below ("410 comes from the proxy"); the rest of that entry stands.
+
+- **What went wrong.** The proxy answered a withdrawn name with `NextResponse.rewrite(request.nextUrl, { status: 410 })` and the story route rendered the notice. Under `next start` that works. On Vercel the address answered 410 with the platform's own error page: `X-Vercel-Error: GONE`, `text/plain`, "The deployment has been removed"; a browser showed "410: GONE". The response still carried the proxy's `Content-Security-Policy`, so the proxy ran and only the body was replaced. No local run and no test could show it, and there are no PR previews.
+- **Why, as far as it can be known.** Next documents `rewrite()` as taking a URL; a `status` on it is not a documented option, and `next start` honours it only because its router copies the proxy's status before following the rewrite. Vercel's builder for Next (`vercel/vercel` `packages/next/src/server-build.ts`) emits error-phase routes for 404 and 500 only, so any other error status reached while routing has no page of ours to fall to. The live site agrees: the same proxy's rewrite with a 404 (`/story/%FF`) does render our not-found page. Vercel's production router is closed source, so that it treats a rewrite's status this way is inferred from those three things, not read.
+- **Decision.** The proxy returns its own complete response for a withdrawn name: status 410 and one self-contained HTML document built by `apps/web/lib/longlive/story-gone-page.ts` (era colours, the site's own font files, one `<style>` carrying the response's nonce, no script, every ledger value escaped), with the security headers every page gets, `X-Robots-Tag: noindex` and `no-store`. Responding from the proxy is the documented path (Next's proxy reference, "Producing a response") and does not pass through the platform's routing of a status. HEAD gets the status and headers with no body. The withdrawn names are no longer names the story route knows; `StoryGone.tsx` and the `gone` case of `findStory` are removed.
+- **Rejected.** A route handler at the same address: it would have to sit beside `app/story/[slug]/page.tsx`, which Next does not allow, or move every story behind a handler. A rewrite to a separate route handler that sets 410 itself: probably sound, but it is one more hop through the same routing layer that produced the fault, for no gain. Keeping the React page and changing only the status: there is no status a page can set.
+- **The cost.** The notice is HTML and CSS kept by hand beside the React pages, about 160 lines. A test holds its footer sentence to the shared footer's and its font files to the font manifest; the header and measures are copied from `components/findable` and can drift.
+- **What is not proved until it is live.** That Vercel passes a 410 answered directly by the proxy through untouched. `e2e/withdrawn-story.spec.ts` checks exactly that in the daily synthetic monitor (410, our words, no `x-vercel-error`); it fails against the site as it was and passes against a local production build. `/story/%` and `/%` are answered by Vercel itself with a 400 before the proxy runs; that is the platform's and is left alone.
+
+## 2026-12-13 — Story pages: one page answers a slug, the proxy sets 410, shared links and previews write the slug
+
+**Decision (Claude, reversible in code; the addresses become expensive to change once they are indexed and shared).** Slice 2b of findable pages (spec `docs/specs/2026-12-12-findable-pages.md` §4.4, §5.2, §6, §7). It builds on the two entries of 2026-12-12 and changes neither.
+
+- **`/story/<slug>` is the only address that renders a story.** Every other name a story has had (its id, a ledger alias) answers 308 to the slug from the page itself (`permanentRedirect`), and every known name is a static param with `dynamicParams = false`, so an unknown name is a 404 at the router. Chosen over a redirect table in `next.config.mjs` (about 860 rules that would have to be regenerated and kept in step with the ledger) and over redirecting in the proxy (the proxy would have to load the whole vault on every request).
+- **A covered moment has no page.** `coveredBy: '<slug>'` on a seed row sends its address to the covering story, at the section that prints it in full. Four pairs are marked; the spec records which pairs were left as two stories and why. The field travels with the item (`ContentItem.coveredBy`, schema fingerprint 9), so the reader is free to use it later; today only the pages do.
+- **410 comes from the proxy.** A page cannot set an arbitrary status. `apps/web/proxy.ts` rewrites the response for a withdrawn name to 410 while the route renders the "no longer here" page with its date, reason and era link. The proxy reads the names from `apps/web/lib/longlive/story-ledger.generated.ts`, a second output of `sync:content` (gitignored, kept out of content auto-merge like the vault file). The ledger has no withdrawn story yet; the path was proved on a production build with entries that were not committed.
+- **The share button shares the story page; a `?item=` link still opens the reader.** `buildShareUrl` returns `/story/<slug>` for a curated moment, on the website and in the app. Nothing redirects from `?item=` (2026-12-12): its preview keeps `/` as canonical and now names the moment by slug in `og:url` and the card address. A covered moment is shared by its own address, which lands on its section of the covering page.
+- **The indexing floor is in code, not in a list.** A story with a source and 250 characters of summary plus body is indexable; 12 are below it today and are served `noindex, follow` and left out of the sitemap, and the suite prints the count on every run.
+- **`new-on-site.mjs` writes the slug but not yet the story link into `deepLink`.** The drafters and `validate:social` accept `?item=` links only; switching what they link to changes a posting gate, which belongs to the social desk. The feed carries the story address beside it as `storyLink`, unused.
+- **A sub-confirmed story is labelled wherever its headline is printed (review round 2).** The 2026-07-19 rule covered the reader's card and detail view. A page adds places that are read without the page: a result list, a shared link, structured data, a list row on another page. So the short qualifier ("Unconfirmed: ", "Debunked: ") goes first in the `<title>`, `og:title`, `twitter:title`, the JSON-LD `headline` and breadcrumb; the full label ("Reported — not confirmed.") goes first in the descriptions, where truncation cannot drop it; the `Qualifier` chip sits beside the headline in the era list, the previous and next cards and "Keep reading". **Such a story is shared as the card, never as its photo**: a photo passes for proof, and the card carries the label as a stamp. The `?item=` preview of the same moment is labelled the same way. One module holds the words (`packages/experience/src/confidence-copy.ts`); `labels.test.tsx` walks every such story and every place. Not changed: the share sheet's own text (it already appends "[reported — not confirmed]"), and the preview of a live news item (`?item=<uuid>`), which has its own status vocabulary and no label in its preview yet.
+- **A debunked rumour is dimmed to 0.85, not 0.75.** The old value put its soft text below 4.5:1 on the reputation, folklore and TTPD themes, in the reader as well as on the new pages.
+
+**Why.** The owner's 2026-12-12 go-ahead: every era and every story gets its own indexable, shareable page. **Not checked:** the Vercel plan's function allowance (spec §7). A crawler fetching every page daily adds about 25,000 invocations a month.
+
+## 2026-12-13 — TikTok becomes a channel: policy and crisis stop for @long.live.taylor2
+
+**Decision.** TikTok is an outlet for our finished videos (owner, 2026-12-13: he created and connected the account for this). This is the entry `docs/agents/tree.md` invariant 7 requires before a channel may be used. The rules below and the way we connect are Claude's, reversible. The code is `scripts/social/lib/platforms-tiktok.mjs`; nothing calls it yet, and Tree still plans no TikTok (invariant 5) until the poster step lands.
+
+**Channel policy.**
+- **What goes there:** our own rendered videos only, under the same guardrails, judge and signed approval as every other post. Original music from our own code, no trending sounds. The owner picks the first video.
+- **How:** Zernio's official connection, one video per call, public at once. The code posts only to the exact username `long.live.taylor2` with that name in its TikTok address too, and refuses on any doubt, because the same Zernio workspace holds another brand.
+- **How many:** Zernio's ceiling is 15 videos in 24 hours. Past it the service would publish the extra video later by itself, so the code counts and refuses. Our own daily number is set with the poster step.
+- **Labelled "Promotional content" (`brand_organic`).** TikTok requires disclosure of content that promotes your own brand, and these videos show off our site. `none` is for a video that does not.
+- **Comments and messages:** the owner answers them in the TikTok app. No agent replies (invariant 11). Comments are on, as are duets and stitches. The reply notifier does not read TikTok yet, so until it does nobody is told about a new comment.
+
+**Crisis stop.**
+- **`SOCIAL_FREEZE` stops it**, like every other outlet: the connector refuses a real post while it is set. Any agent may set it; only the owner lifts it. It checks at the start and again right before the post. The workflow that posts must pass the variable to the step, and a live read of it (`isFrozen`) to catch a freeze set during the upload.
+- **A video that is already public can only be deleted in the TikTok app**, by the owner. Zernio has no call for it on TikTok. A post Zernio still holds is deleted in Zernio's dashboard.
+- **When it is unclear whether a video went out, nothing is sent again** until someone has looked at the profile.
+
+**Why.** Short video is what platforms show to people who do not follow us yet. **Alternatives considered:** TikTok's own API (needs an app audit; until then posts are private); posting by hand (the plan is automated); label `none` (no label, but not accurate, and TikTok may remove or restrict undisclosed promotion). **Known limit:** the code uses Zernio's API v1, which gets fixes until 2027-03-07. **Reversal:** remove the key from the `social` environment; nothing else depends on it.
+
+---
+
+## 2026-12-12 — The homepage "Updated" line counts curated moments by the day they went live
+
+**Decision (owner asked for it, reversible).** "Updated N ago · N new this week" now covers both lanes: live items and the current era's curated moments. A moment carries `publishedOn` (YYYY-MM-DD, UTC), the day it went live, and counts by that date, never by its event date.
+- **A backfilled old story never counts.** A moment whose event is more than 30 days older than its `publishedOn` moves neither the "Updated" label nor the count.
+- **One story counts once.** A live item that shares a source link with a counted moment is not counted again.
+- **No time is invented.** The date has no hour, so a curated update reads "today", "yesterday" or "N days ago".
+- **Enforced.** `validate:content` requires `publishedOn` on any moment whose event is dated 2026-12-16 or later, and rejects a future date or one before the event. Moments from December 1 on were stamped from the commit that first put them on `main`.
+
+**Why.** The line read only the live feed. On 12 December it said "Updated 4 days ago · 2 new this week" although five curated moments had gone live in the previous three days. Nothing on a moment recorded when it was published.
+
+**Alternatives.** Read git history at build time (Vercel's clone is shallow). Use the event date (undercounts a story written up late, and gives no publish time). Use the build stamp (any code deploy would read as news).
+
+**Reversal.** Revert the commit; the field is optional everywhere.
+
+---
+
+## 2026-12-12 — Marjorie may greenlight her own small build tickets (#7505)
+
+**Decision (owner, option A).** A ticket filed by her weekly review or daily brief, sized small or medium, inside the build desk's bounds, with no spending, new account or data deletion, and undone by a `git revert`, needs no owner `Plan approved`. Any owner comment on it stops it.
+
+**Mechanism (Claude, reversible).** A plain job in those two workflows posts `marjorie-approved`. Kevin and Austin run `greenlight.mjs verify`, which accepts the comment only if it was posted while that job was running and re-checks the ticket, its text and the owner's comments. After an Austin run, `greenlight-check` looks at open PRs for greenlit tickets and holds one that broke the desk's bounds, that the owner objected to, or that it could not check. It has no right to merge. If GitHub refuses to let it turn auto-merge off, it closes the PR instead. The three merge sweeps now name the `hold` label as a stop.
+
+**Bounds.** `docs/agents/austin.md` Scope items 4 and 5, through the existing `isAustinAllowedPath`, narrowed to `apps/web` and `packages` as approved (no docs). Tickets from site submissions do not qualify. New pages pass, API routes do not. A ticket that already names over 5 files or 150 lines is not greenlit, because the desk may not build it.
+
+**Not covered.** Any agent with a merge token can already merge. An agent on the owner's account looks like the owner. The Discord approval relay can be forged. A PR that merges before the check runs is not caught, and an objection made after the check waits for the next Austin run. None of this changes how other PRs merge.
+
+**Alternatives.** One job that decides every build-desk merge was built and rejected in review: it refused every real Austin PR and merged other tickets' PRs unchecked.
+
+**Reversal.** Revert the PR; tickets wait for the owner again.
+
+---
+
+## 2026-12-12 — One failing source never fails a news cycle (replaces the 2026-11-10 and 2026-12-02 escalation rules)
+
+**Decision (owner asked for it, reversible).** In `ingest-stage.ts` a single source that fails is a warning, whatever the failure (404, 403, 429, 5xx, timeout, reset, unreadable body) and however long it lasts. A cycle goes red for: more than half of the sources failing in that run (unchanged), a `SourceSetupError` (a source row with no URL or query, a source type with no adapter, our own database), or a fault in a later stage.
+
+**Why.** The old rules failed the run at 3 failures in a row with no success in 3 hours, and again after 48 hours without a success, until a source had been down 14 days. One dead press feed therefore kept `news-worker` red from 21 November to 1 December. The 2 December fixes retired that feed and covered sources down for 14 days; any other feed would still have cost up to 14 red days. An unreadable body never degraded at all, and neither did any status from the Reddit, Tumblr, GNews or site-watch adapters, whose messages the classifier did not recognise.
+
+**A dead source stays visible.** A source with no success in over 48 hours logs a `source-dead:` warning and is named, with its days down, in the cycle stats (`deadSources`). Status page check N5 is yellow and lists it for as long as it is down, and turns red after 7 days like any standing yellow. Bluesky refusals and Reddit 429s used to be recorded as a successful empty poll; they now count as failures.
+
+**A hung source costs itself only.** The fetch-based adapters time out after 15 seconds, and any one source is cut off after 3 minutes. An RSS request's socket is closed half a second after its 10 second timeout: the parser's own timeout left it open, which kept the finished worker process alive.
+
+**A bad item costs itself only.** Items are read one by one. One that cannot be read or stored (no usable id, link or title, or an id too long for the index) is dropped, logged as `source-items-dropped` and counted in the cycle stats (`itemsMalformed`); a source whose items are all unusable counts as failed. Every database write has NUL bytes and half-cut emoji removed, because Postgres refuses the whole batch over one. A refused database write still turns the run red. The site watch saves a page's new hash only after its item is stored.
+
+**Alternatives.** Shorten the 14-day bar (still red for days with nothing to fix). Disable a source automatically (it would disappear from view and need a hand to bring it back).
+
+**Reversal.** Revert the commit.
+
+---
+
+## 2026-12-12 — Findable pages: `/era/<eraId>` and `/story/<slug>`, live news gets no indexable page (#7225, #6306)
+
+**Decision (Claude, under the owner's 2026-12-12 go-ahead to build findable pages; reversible in code, expensive to reverse once the URLs are indexed and shared).** Every era gets a server-rendered page at `/era/<eraId>` and, in the next slice, every curated moment gets one at `/story/<slug>`. Spec: `docs/specs/2026-12-12-findable-pages.md`.
+
+- **Eras: `/era/<eraId>`,** the existing `EraId`. Not `/eras/`: `apps/web/public/eras/` already serves the era artwork from that folder.
+- **Stories: `/story/<slug>`, flat, keyed on the seed `slug`.** Not the item id: the id is `vault-<eraId>-<slugify(title)>` (`scripts/lib/moment-ids.mjs`), so it changes when a headline is edited. Not nested under the era: an item's era follows its real-world date (2026-08-25) and can be corrected. 408 of 833 moments have no slug today. The story work backfills one per seed row from a reviewed list (whole words, no trailing hyphen; `slugify` and the ids are not changed) and migrates, in the same PR, everything keyed on `slug ?? title` (the sourcing and rumour-redline exemption lists, tidewatch item keys, content-engine fingerprints). A new moment without a slug is never a build failure: it gets a derived one, and the daily vault run writes it into the seed.
+- **A published story URL never silently 404s.** CI compares every PR's slugs with `main`: a slug that was live must stay live, become an alias (308) or be marked gone (410), in a ledger edited in that same PR. A retired slug is never reused.
+- **Every pre-backfill id is a permanent alias,** for `?item=` and for `/story/`, so a headline edit no longer breaks a saved link.
+- **Two write-ups of one event get one page.** A moment can be marked as covered by another; its address redirects there and the covering page prints it in full. Nothing is deleted from the vault.
+- **Live news items get no `/story/` page, no sitemap entry and no canonical.** They expire within 90 days, merge, get promoted or are retracted. A live story becomes findable when it is promoted into the vault. `?item=<uuid>` keeps working while the item is live.
+- **`?item=` and `?era=` links are unchanged.** Nothing redirects; they keep `/` as canonical. The new pages link into them.
+- **Rendering stays per-request.** The nonce CSP (2026-09-02) rules out static HTML, and that decision is not reopened. Pages read baked seed data only: no database, network or model call.
+- **Sitemap `lastmod` is stated only where true.** `/` keeps the content build stamp. Era pages and the static pages carry none (this removes the deploy-time stamp `/desk` and `/support` carried). Story pages state a date only when the moment records the day it went live (`publishedOn`).
+- **The homepage gains one footer row of links to the era pages,** on the era stream only. The landing page design (2026-08-25) is otherwise untouched; the row is how a crawler gets from `/` to the era pages, since the era grid is buttons.
+
+**Why.** The whole site was one indexable URL; search and social had nothing specific to point at (`sitemap.xml` listed 3 URLs; about 26 visitors a week).
+
+**Alternatives considered.** `/eras/<era>` and `/moments/<slug>` (#6306's sketch): the folder clash above, and "moment" is our internal word. Story URLs on the item id: breaks on every headline edit. Indexable pages for live items: every one would die within 90 days. Static generation: needs a CSP without a nonce. Redirecting `?item=`/`?era=` to the new pages: changes what already-shared links, notifications and posts open.
+
+**Reversal.** Revert the PRs. Once pages are indexed, removing a URL shape needs redirects from the old paths.
+
+---
+
+## 2026-12-12 — Side projects paused until there is an audience
+
+**Decision (owner, in chat 2026-12-12).** Pause the merch side lanes, `merch-awin-sync`, Tidewatch's shadow report, the community scans and reply lanes, and over-the-air mobile releases on push. Keep `merch-official-sync`, the Tidewatch collector, `community-inbox`, `community-mailer` and manual mobile releases. The lanes, their switches, the reason and what each needs before resuming are in `docs/AUTOMATION.md` "Paused lanes".
+
+**Mechanism (Claude, reversible).** One repo variable per group, read by the workflow's own job (`if: vars.<SWITCH> == 'true'`), so unset means paused and every way of starting a lane is covered in one place. Every switch was unset on 2026-12-12 except `COMMUNITY_CRAWL_ENABLED`, which was `true` and was set to `false` at 01:43Z on 2026-12-13 (`docs/ops/switch-ledger.md`). `AWARENESS_LANE_ENABLED` used to mean "on when unset"; it now means "paused when unset". `scripts/ops/lane-pause.mjs` reads the switch back from the workflow file for the home clock and the watchdog. A switch the reader was not given counts as running, so a wiring mistake keeps alerts instead of hiding them.
+
+**Official store sync.** A run that only re-confirmed the catalog no longer opens a PR. The `verifiedAt` stamps are still refreshed once they are 2 days old, because `merchProductJsonLd` stops publishing a product's price and stock at 7 days: 2 days, plus up to 12 hours to the next run, plus the 3 days an open sync PR can block a new one, leaves about a day and a half to merge. So a timestamp-only PR can still appear, at most once every 2 days, and only when nothing real changed in between.
+
+**Tidewatch.** The paused report was the only alarm on the collector, so the watchdog now checks on every trigger that a collector run started in the last 2 hours and that fewer than 3 failed in 6 hours (`scripts/watchdog/tidewatch-check.mjs`).
+
+**Parity.** `parity-gate` is a required check, so the workflow still runs and reports on every PR. Its path filter no longer counts web pages, API routes and social images the app does not render; web components and libraries still count, because the parity baselines are the only visual check on the shared reader.
+
+**Why.** About 26 visitors a week. These lanes ran green with no visible output and hid the ones that matter.
+
+**Alternatives.** Deleting the crons (several edits to resume, and it does not cover the clock or `workflow_run`); disabling workflows in the GitHub UI (no record in the repo).
+
+**Reversal.** `node scripts/ops/set-switch.mjs <SWITCH> true --reason "..."`.
+
+---
+
+## 2026-12-12 — Story names: no era in a slug, CI holds every published id, a stamper so nobody has to remember
+
+**Decision (Claude, reversible in code; the slugs themselves become expensive to change once story pages are indexed).** Slice 2a of findable pages (spec `docs/specs/2026-12-12-findable-pages.md` §3 and §4.3). It refines the "Findable pages" entry of the same day; where they differ, this one stands.
+
+- **A slug is the headline's own words, with no era prefix.** The first dry run prefixed the era id and about one slug in eight then named the wrong album (`evermore-fearless-taylors-version…`), because a moment is filed by date, not by subject. 408 moments got a slug by this rule; 26 were then rewritten by hand. The 181 authored `showgirl-…` slugs stay.
+- **`check:story-urls` holds ids as well as slugs.** Review found that saving the 833 ids of one day was not enough: ids are built from headlines and go on being published until the link writers switch in 2b, so a later moment, shared and then retitled, would lose its link. The check now requires every id and slug on the base commit to still open its story. Chosen over moving the link writers to slugs now, because ids also sit in posted captions, the On This Day pool and `relatedIds`, which no link writer reaches, and because a rule about the base commit needs no list and cannot lapse if 2b slips.
+- **Names are reserved.** A slug may not be a video slug (the reader tries videos after moments), another moment's id (ids are looked up first) or a retired name; a live id may not equal a retired name that leads elsewhere.
+- **A stamper writes what a person would have to remember.** `scripts/stamp-moments.mjs` runs in the Vault Run publish job: a slug for a new row, a ledger alias for an id a headline edit left behind. It also writes `publishedOn` (today, UTC) on a new row that lacks one, so the publish-day rule above no longer rests on a prompt line. It skips eras claimed in `.github/content-ownership.json`. A missing slug is a warning; a failed stamp is a warning; only a broken published name fails a build.
+- **Stored keys do not move.** Tidewatch's `watch_item.item_key` and the content engine's item key (issue fingerprints, photo markers, the review ledger) keep their old values for the 408 through one frozen map, `scripts/lib/moment-legacy-keys.mjs`, which follows a renamed slug back through the ledger. `scripts/story-names.test.ts` proves it against a snapshot taken on main.
+- **Nothing is keyed on a headline any more.** An exemption (sourcing, rumour redlines, media) applies only to the slug a row carries itself, and the frozen keys likewise. A new row with no slug yet is judged on its own, because the slug the rule would give its headline can equal an older story's.
+- **`gone` withdraws a story, never one name of a live one.** The check refuses a `gone` entry while another name of the same story still opens it.
+- **`ContentItem.aliases`** carries retired names to the reader, so `?item=<old name>` opens the story on web and in the app. Schema fingerprint 8 (the publish-day change above took 7).
+
+**Alternatives.** The era prefix (above). Moving the link writers in 2a (above). Deriving the id from the slug, which would cure headline edits at the root but is a migration of every id consumer. A server redirect for retired names instead of `aliases` on the item: it would not reach in-app navigation or the app.
+
+**Reversal.** Until story pages ship, any slug can still be changed: edit it and run `npm run stamp:moments`, which keeps the old one as an alias. A story that had a slug before this change (425 of the 833) takes new tidewatch and content-engine keys when renamed, as before; the other 408 keep theirs. To remove the mechanism, revert the PR but keep `moment-legacy-keys.mjs` in use, or 408 tidewatch and content-engine keys move.
+
+---
+
+## 2026-12-12 — The Vault Run reads live items from the public feed and starts from the home clock
+
+**Decision (Claude, reversible).**
+- **Promotion reads the public feed.** Content Shift's first queue source is now `scripts/vault/current-tier-candidates.mjs`, which reads `/vault/live/tloas`. The charter's bar is unchanged (reported or confirmed, official or established source, heat 0.5 or more).
+- **The repo records what was dealt with.** Every item the run promotes, finds already covered or rejects gets a line in `supabase/seed/live-items-reviewed.txt` and is never offered again. A link the vault already cites does not hide an item, because one article often carries several stories; it is shown with the closest moments instead. The rest rotate, so each one comes up. The run cannot set `promoted_to`, which needs a database write, so a promoted story's live card stays up until it expires.
+- **The home clock starts the run** at the first tick at or after 16:07 UTC. GitHub's cron stays as the backup.
+- **One run a day.** A day runs from 16:07 to 16:07 UTC, and every start belongs to the day it was created in. The `guard` job (`scripts/vault/run-guard.mjs`) skips a clock or cron start when a run already finished that day, so the late cron doubles as one retry. A run started by a person always goes ahead.
+- **A run's colour does not say whether the day was done.** The publish job's `vault-day-done` step does: it succeeds when this run's agents pushed commits that reached a pull request, or when both agent sessions finished, even with nothing to publish. A gate failure afterwards does not undo it. An agent that was paused, failed or cut off by a usage cap has not finished; a capped session stays green, so `session-outcome.mjs` reports it as `limited` through the template's `session` output.
+- **An unreadable run history skips the start.** A second paid run is the costlier mistake, and the other starter comes later in the day.
+- **The cadence watchdog has two signals.** A day that no run finished, judged 22 hours in, and a red run, even when its day was done. It ignores starts the guard turned away.
+
+**Why.** The run had no database access, so it reported "current-tier unavailable" nearly every day and live items never reached the vault. GitHub started the cron a median 7 hours late, some days after midnight UTC.
+
+**Alternatives.** Give the run a database key (a new secret, refused). Remove the cron, as the daily draft did (loses the backup when the clock is down). Keep both without a guard, as the daily draft first did (two paid agent sessions a day, and the publish job drops a second run's work when the first PR already merged).
+
+**Reversal.** Remove the clock row and the `guard` job; the cron runs as before.
+
+---
+
+## 2026-12-12 — Official videos reach the live story about the same event
+
+**Decision (Claude, reversible).** Three changes, none of which publishes anything new.
+
+1. The Hollywood Reporter's YouTube channel joins the embed allowlist and the worker's video sources (tier `established`, title-scoped). It hosts the Women in Entertainment gala and posted Taylor's award speech in full. It is marked `discovery: false`, so appearance discovery does not file an intake issue for each of its uploads.
+2. `#TaylorSwift` in a title counts as naming her, wherever a title check already accepted "Taylor Swift".
+3. When a story that is only a video is held, the embed pass offers the video to one live item about the same event (`apps/worker/src/extract/video-offer.ts`). The title must open with Taylor as its subject, the dates must be at most 2 days apart, a distinctive word must be shared, and Opus must answer "certain". Anything else attaches nothing. Every late video now needs the same kind of title or Taylor's own channel, including one that joined the item's own story.
+
+**Why.** The late-video pass checked 0 videos in 231 runs from 4 to 12 December. That was not a fault: it only looks at a live item's own story or one merged into it, and every video in that period was a story of its own that was held, skipped or merged into a hidden item. A wrong video on a story is worse than none, so every rule leans towards no video.
+
+**What the hashtag lets in.** In the last 15 uploads of all 15 channels on 2026-12-12 it added 4 titles, all on The Hollywood Reporter: two of Taylor speaking, and two of other people praising her (Joan Cusack, Mckenna Grace). The last two can become stories, which the importance gate judges as before, but cannot be attached to another story.
+
+**Cost.** At most 3 Opus calls a cycle. In the period measured there were about 5 video stories in 10 days, so under 1 call a day.
+
+**Alternatives.** Matching on shared words alone (no way to tell a reaction clip from the event); letting the same-event gate see video stories before they are held (it would merge roundups into live items).
+
+**Reversal.** `NEWS_EMBED_PASS=off` stops the pass; disable the source row to stop the channel.
+
+---
+
+## 2026-12-12 — The status page sees a lost source group and a silent feed; the Republic Records feed is retired
+
+**Decision (Claude, reversible).** The news worker publishes three more counts in its cycle stats (`apps/worker/src/pipeline/source-silence.ts`), and check N5 reads them.
+
+- **Red:** no source in a key group (Google News, YouTube, press feeds) has worked for 24 hours, in 2 cycles in a row. Silent sources are left out, so an idle channel cannot hide an outage of the others. One failing source still never fails the cycle (the "One failing source" entry above).
+- **Yellow, no time limit:** nothing in a whole group has had anything new for 3 cycles in a row, and at least one of its sources answered. If it lasts, the page's own rule turns it red after 7 days of yellow.
+- **Yellow for 6 days, then only named:** a single feed answers but publishes nothing. Its newest item is older than 3 times the longest gap between its own listed items, and at least 10 days old (2 for the Google News search), or it lists no items. A feed that stopped for good must not keep the page yellow while its group still works. A feed already silent for 60 days is only named from the start.
+
+**Republic Records retired.** Its site is now a shop whose News blog has no posts, and it offers no other feed. It is disabled the way the Universal feed was (`20261212110000_news_source_retire_republic.sql`).
+
+**Why.** A feed that answers 200 counts as a success, so an empty or frozen feed looked healthy.
+
+**Measured on the live feeds, 2026-12-12.** Besides Republic Records, one of the other 23 is flagged: the American Music Awards channel (199 days; it uploads in one burst around the show). Billboard's tag feed (40 days) is not flagged, because it has had gaps of up to 114 days: the rule cannot see a feed that was always thin.
+
+**Alternatives.** A fixed number of days for every feed (wrong for either the daily shows or the tag feeds); a yearly calendar of shows (upkeep).
+
+**Reversal.** Revert the PR; thresholds are the `N5_*` constants in `scripts/ops/pipeline-health/thresholds.mjs`. To bring the Republic feed back, set `is_enabled` on its row; the migration never resets it.
+
+---
+
+## 2026-12-12 — A story matched to a held item gets its own chance, on its own evidence
+
+**Amends** 2026-12-02 "News worker: a merge can no longer publish an item held for significance, a cap or a retire", point "A held item still absorbs new stories about its event". The rest of that entry stands, #7350 included: a merge can still release an item held by the copy-quality gate, and one held by the writing judge when the rewrite passes. With this change the second case only happens when the recovery is off, because a story matched to such an item no longer merges into it.
+
+**Decision (Claude, reversible).** When the same-event gate matches a new story to an item held for importance (`not_notable:*`) or wording (`writing_quality:*`), the story does not merge (`apps/worker/src/extract/held-recovery.ts`).
+
+- **Own evidence only.** The story is judged, written and dated from its own facts and sources. Nothing from the held item reaches the judge, the writer or the card, so the bar is the same as for any new story.
+- **It publishes:** the held item points at it (`merged_into`). **It does not:** the held item keeps its text, facts and reason, so no later merge can release it. A story stopped by the importance gate, the daily cap or the writing gate stores no second row. A finished draft stopped at the final write (picture, copy-quality or redline check) is stored as its own held row, like any new story.
+- **Refused without asking the judge:** redline text in the held item (the stored reason can hide it behind an importance hold), or in the new story's headline, tags, entities or facts. Its extracted summary and body are not screened here, because the writer replaces them; the final text is screened when the row is written, as for any story; either report dated over 3 days ago; another hidden item about the event that was retracted, retired, capped or stopped by a redline.
+- **Something already covers it** (a visible item, one only waiting for a picture, or a vault moment or video): that match wins, so there is no second post.
+- **At most 2 model rejections per event** (tier 3), the held item's own included, counted on the stored row (`significance_verdict.recoveries`) and carried to the row that replaces it. After the second, no later report about that event is judged. Rule holds do not count, and neither does a pass, so a story that passes and is then stopped by the writing gate, the cap or an outage leaves the event open.
+- **Wording holds keep main's repeated release attempts, with three limits.** Every later report gets a try until one publishes, but on its own evidence: it must pass the importance gate (two rejections close the event), the event must be at most 3 days old, and the tier 2 daily cap applies, because the story is a new row. A merge on main checked none of the three.
+- **On a full day** a tier 2 story is judged, then not published, and is not retried the next day. Only another report of the event can publish it, within the 3 days. Tier 1 has no cap.
+- **Bounded per story.** One report is judged once, and once more if its headline is corrected. If the judge or writer is unavailable, or an error is thrown after the judgement, it is tried at most 3 times (`v2_attempts`).
+
+It needs `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`.
+
+**Headline retry.** A draft held only for its headline gets one more try in the same cycle (`headline-retry.ts`), with the judge's reason. A corrected headline must first pass the importance gate again. An error keeps the first result, so the story is always settled and cannot loop.
+
+**Why.** Variety's report that Taylor introduced Randy Newman at his lifetime achievement award merged into a held item about her dress that night, and was never shown. From 4 to 12 December, 25 stories merged into hidden items.
+
+**First two versions rejected in review.** The first judged the two stories' combined evidence. That carried redline text and gossip sources from hidden items onto the page, and let a later merge release a story the judge had just refused. The second limited all judgements to 2 per event, passes included, so a wording hold could be shut out for good after one failed draft, one writer outage or a full day.
+
+**Measured (read-only replay of 23 of those 25, 2026-12-12, three judge draws and three writing draws each).** Two would publish: the Newman award (writing passed 2 of 3) and the Golden Globe nomination (3 of 3, one on the headline retry), 7 hours before it was in fact released. The Carly Simon tribute is tier 2 on its own evidence every time, but one of its facts is about Carly Simon's health, so the redline screen stops it. One report of Newman's song about Taylor was tier 2 in 1 draw of 3 and failed the writing gate every time.
+
+**Cost.** About 3 matches a day, each with 1 or 2 duplicate checks (Haiku) and at most 1 importance judgement (Opus); about half reach the judge (12 of the 22 judged in the replay), since the rules stop most outfit and sighting stories first. Headline holds numbered at most 5 in 9 days, so under 1 retry a day at 2 to 4 Opus calls.
+
+**Alternatives.** Combined evidence (above); publishing the held item on a strong merge (its text was written for the weaker story); never matching against held items (two open rows for one event).
+
+**Reversal.** Revert the PR. `NEWS_SIGNIFICANCE=off` also stops it, with the importance gate.
+
+---
+
+## 2026-12-12 — Each fact of a news story passes the redline screen before it is stored
+
+**Why.** The live feed serves every stored fact of a visible item. The worker screened the headline, lead, body, tags and entities, but not the facts, so a fact the writer left out of the text could still be public.
+
+**Decision (Claude, reversible).**
+
+- **At extraction** (`apps/worker/src/extract/fact-redline.ts`, called by `haiku-client.ts`, so the worker and the backfill both use it): each fact goes through `screenTopic`. A hit drops that fact only, before the judge and the writer see it.
+- **The story is held** when its headline or lead rests on a dropped fact, meaning no remaining fact shares more words with that text. A tie counts as resting on it. The outcome is `skipped: redline`, and no row is written.
+- **Merges** drop an older stored fact that hits.
+- **Last check:** `writeCurrentItem` and the merge screen the facts with the copy. A row with a fact that hits is held as `redline_failed`; a merge rewrite with one is discarded. The pass that finds a missing picture later, and a merge that only supplies one, check the stored facts too.
+
+The rules are unchanged and shared with Clownbot, whose questions need the broad wording. So there are false alarms. Two ordinary phrases are reworded before a fact is screened, and the rest of the fact still meets every rule: revealing a track list, title or date; and being voted Album of the Year or best something. A dismissed lawsuit is not one of them: every rewording tried also let "dismissed the tax evasion lawsuit" through, so such a fact is dropped. The headline, lead and body keep the broad rules.
+
+**Measured 2026-12-12 (read-only).**
+
+| Facts | Hits | Which |
+|---|---|---|
+| 461 on the 51 live items | 0 | none |
+| 154 from 36 stories of 4 to 12 December | 1 | health, `\bdiagnos`: Carly Simon spoke about her Parkinson's diagnosis. The fact is dropped, the story stands |
+| 189 from 46 calibration stories | 1 | location, `\bprivate jet\b`: Nelly said Taylor offered him money, a private jet and a suite. It is the story's main fact, so the story is held |
+
+Both hits are false alarms. The second costs a whole story.
+
+**Alternatives.** Hold the whole story on any hit (loses the Carly Simon tribute). Use the narrower `screenTopicOutput` rules, for all categories (they miss IVF and cheating claims) or for all but body, health, sexuality, relationship and family (they miss "Taylor Swift was sued", "accused of fraud" and a revealing outfit, and still stop "was voted Album of the Year"). Hide facts when the feed is read (the writer would still see them).
+
+**Reversal.** Revert the PR. No stored row was changed.
+
+---
+
+## 2026-12-12 — Status check N1 is red when news is broken, not when it is quiet
+
+**Why.** N1 was red whenever the newest live item was over 60 hours old. Only important news is published, so quiet spells are normal: in November the worker checked at least 22 stories in any 48 hours and published two in eleven days.
+
+**Decision (coordinator's rule, reversible).** N1 also reads the worker's cycle statistics.
+
+- **Red:** the feed is empty, or the newest item is over 60 hours old and the worker checked fewer than 5 stories in 48 hours.
+- **Yellow:** over 60 hours old and 3 or more important stories were found but not published since it, or no new item for 7 days. The usual 7-day rule then makes it red.
+- **Green:** otherwise. The line says "quiet" only when no important story was blocked; with 1 or 2 it states the count.
+- **Numbers unreadable:** the old age rule (yellow over 30 hours, red over 60), and the line says so.
+
+"Not published" is `tierCounts[1] + tierCounts[2] + significanceDeferred` from one hour after the newest item. It shows a dead judge, a dead writer, a writing check that fails everything, and a public feed that is stale. A deferred story counts again on each retry, up to three times.
+
+"Checked" is `skipped + v2Held + dedupeMerged + dedupeDiscarded`. `newStories` is not used, because it counts stories before anyone judges them. `extracted` is not used, because it includes fan-signal records.
+
+**Replay, hourly, 19 November to 13 December (statistics from the logs of 668 worker runs).**
+
+- **21 November to 1 December: the new N1 is never red.** It is yellow from 23 to 25 November and green otherwise. The yellow is approximate: some items published on 19 to 21 November carry a later date in today's feed, so the replay counts them as not published. Every run in that window was marked failed, but every one finished its cycle first; one dead press feed set the exit code. The worker checked at least 22 stories in any 48 hours, and items went live on 25 and 30 November. News was quiet, not stopped. The old N1 was red for part of it.
+- **N4 is the check for that failure:** it is red from 21 November 01:00 UTC, about two hours after the first failed run.
+- **If the worker had really stopped** on 21 November at 00:00, N1 would be red 48 hours later, and N4 after 5 hours.
+
+**On 13 December it is yellow:** four stories passed the importance check after the newest item (8 December), and the writing check held all four.
+
+**Also fixed.** N6 counted fan-signal records as published items, which could hide its own "none published" warning. The worker now reports `itemsPublished`; older cycles fall back to `extracted`.
+
+**Limits.** Item ages come from today's feed, so an item edited later or since removed shows as older or missing. An edit or merge into a visible card moves the newest item forward and restarts the count.
+
+**Reversal.** Revert the PR.
+
+---
+
+## 2026-12-12 — The vault drops gossip outlets: no refused outlet as a row link, source, rumour or photo credit
+
+**Why.** The entry below left curated vault content untouched. The owner's rule is that a gossip tabloid is never a source, and on 2026-12-12 the vault broke it in three places: 43 stories cited a refused outlet (13 as the story's own link), 14 rumour entries rested on one, and 26 photo credits named one.
+
+**Decision (Claude, reversible; applies the owner's rule).**
+
+- **The gate.** `npm run validate:content` fails when a seed row uses an outlet on `packages/shared/src/refused-outlets.ts` as its `sourceUrl`, as a source (`url`, `outlet` or `publisher`), in a rumour (`reportedBy`, `url`, `claim`, `note`, or its resolution), or in a photo credit. `scripts/lib/refused-outlet-gate.mjs` imports the shared list and holds no names of its own. A copy carried by Yahoo or AOL counts when its label names the outlet ("Us Weekly (via AOL)").
+- **Stories.** 41 stories lost the citation. Every detail that only the tabloid carried went with it. Where the tabloid was the story's own link, the link now points at a page read on 2026-12-12.
+- **Withdrawn.** Two private-life stories had nothing established behind them: the Watch Hill tent weekend and the Yellowstone Club Fourth of July. Both rows are deleted and their slugs and old ids are in the ledger's `gone` list (`supabase/seed/story-ledger.mjs`).
+- **Rumours.** 12 entries are removed because no established outlet reported the claim independently; a site repeating the tabloid's report does not count. One is kept, re-sourced to The Irish Times (Paul McCartney at the reception). One more went with a withdrawn story.
+- **Photo credits.** *Superseded 2026-12-13: the owner had these photos replaced; see "Photos from refused gossip outlets are replaced".* The 26 credits stay: what to do with each photo is the owner's call. They are listed in `REFUSED_CREDIT_LEGACY` (20 lines), which can only shrink, and a new credit of that kind fails the build.
+
+**Where the line is.** Only the shared list is enforced. New York Post, Reality Tea, Just Jared and Deuxmoi are not on it, and stories citing them are unchanged. The gate does not read a story's title, summary or body text, and it does not look at where a photo is hosted (27 photos are served from a refused outlet's site).
+
+**Links by another road (added in review, same day).** The shared list now reads three more kinds of link as the outlet's own, for the seed gate and for the news worker alike: a copy kept by an archive or cache whose address names the page (`web.archive.org/web/.../https://www.tmz.com/...`, archive.ph and its sister sites, Google's cache), a link written without `https://`, and Page Six under the New York Post's address (`nypost.com/pagesix/`; the rest of the Post is unchanged). An archive's short link (`archive.ph/AbCdE`) names no page and cannot be read. "Mail on Sunday" joins the Daily Mail's names. "Radar" alone does not join Radar Online's: it would also refuse "Under the Radar", a music magazine.
+
+**Lenses, Clownbot's lore and candidates (added 2026-12-13).** The gate now also reads every file in `supabase/seed/lenses`, `clownbot-lore` and `candidates`: any link, any exported text that names a refused outlet as a source, and the `// Sources:` comments `relationships.mjs` cites in. Two lore entries are withdrawn because only a refused outlet reported them (songwriting since the wedding, and the Broadway tip). Three candidate photos served from pagesix.com stay, listed in `REFUSED_PHOTO_LEGACY`, until the owner decides about such photos.
+
+**Known limits.** A refused outlet's article republished under Yahoo's or AOL's own name cannot be recognised by the gate; three such sources were found by reading the page and removed. Three headlines named a detail that went with the tabloid and were rewritten to what the remaining sources say (the SNL cameo, the watermarked invitations, the TS13 whispers); each story keeps its slug, and its old id was already an alias in the ledger, so every old link still opens. Five other stories named a refused outlet in their text: four no longer do, and the fifth (the Elizabeth Taylor song, which says a detail traces to Daily Mail reporting) waits on the owner.
+
+**Reversal.** Revert the PR. To bring a withdrawn story back, restore its row and its alias and remove its two `gone` lines in the same change.
+
+---
+
+## 2026-12-12 — Gossip outlets are never a news source: one refused list, applied when loading and when serving
+
+**Why.** The owner's rule is no gossip-site sourcing. The code only kept those outlets out of the `established` list, so they still counted as unverified sources: they could be one of the two hosts that clear the floor, their text reached the writer, and merges added them to the card. On 2026-12-12 three live items credited Page Six or Us Weekly.
+
+**Decision (Claude, reversible; applies the owner's rule).** `packages/shared/src/refused-outlets.ts` is the one list, by host and by full name: Page Six, TMZ, Daily Mail, Us Weekly, Radar Online, In Touch Weekly, OK! Magazine, Hollywood Life. These are the gossip names already in the 2026-12-02 refusals or in `significance-rules.ts`.
+
+- **Loading a story** (before the floor, extraction and merging): their articles, links and lead picture are dropped. A story only they carry is finished as `held: refused_outlets_only`, before any model call. It re-opens when its other sources clear the floor.
+- **Repeated claims.** A fact is dropped when its claim or its attribution names a listed outlet, whatever the wording. The one exception is an outlet that is a party to a dispute, read from the words right next to its name: "sues the Daily Mail", "a cease and desist letter to TMZ", "the Daily Mail apologized". A dispute word elsewhere in the sentence does not count, so "TMZ obtained the court documents" is a credit. The story is held only when its headline credits one, or rests on a dropped fact, meaning no remaining fact shares as many words with it.
+- **Coming back.** A story held this way is queued again for each new article by another outlet whose link is resolved, also when its sources had already cleared the floor.
+- **News about them stays.** "Taylor sues the Daily Mail" is a dispute with the outlet, not a credit.
+- **Grouping sources.** When a refused outlet and another carry the same article, the other one keeps the credit.
+- **Serving** (`packages/core`): their credits and facts leave every live card with no data change. A card with no other source is not served.
+
+**Where the line is.** Not refused, still unverified as before: Yahoo, AOL, E! News, InStyle, Cosmopolitan. The 2026-12-02 entry refused them the `established` tier, not a place on a card. Yahoo and AOL mostly carry other newsrooms' stories. New York Post, The Sun and The Mirror are not on the list either: no decision names them. Deuxmoi is left out because a 2026-07-09 ruling allows it when labelled. Curated vault content is untouched.
+
+**Names.** Google News often gives only a publisher name. It must equal a full name on the list, ignoring case and punctuation, alone or followed by the site that carries it ("Us Weekly on MSN"). Google AMP links count as the publisher's. "In Touch" and "OK!" alone do not match, because other publishers and headlines use those words. The outlet at the end of a headline ("... - Daily Mail") is read only on a Google News link; any other link names its own publisher.
+
+**Measured (51 live items, 2026-12-12).** Three cards lose credits (VMAs Video of the Year, the Saturday Night Live cameo, Travis Kelce on the wedding). None loses its last source, and all 51 pass the publish gate as before. The Saturday Night Live text also names Page Six; `scripts/news/batches/2026-12-12-refused-outlet-credit.json` removes that sentence when it is applied.
+
+**Why credits are the default.** A list of crediting verbs ("told", "according to") was tried first and missed most ordinary wordings ("confirmed to Page Six", "TMZ obtained"). Exempting any sentence with a dispute word was also tried: it missed 9 of 22 credits written after the rule was fixed, and dropped 12 of 22 dispute sentences. The rule above missed 0 and dropped 7 on its first run; 5 of those 7 wordings were then added.
+
+**Known limits.** A Page Six story republished on Yahoo under Yahoo's name cannot be recognised, unless a fact credits Page Six. A few dispute wordings are still read as a credit ("Swift wrote that TMZ had invaded her privacy"), and so are an outlet's statement about itself ("The Daily Mail said it will appeal") and a denial of its report ("Swift denied a Daily Mail report"). That fact is dropped, and the story is held when its headline is worded that way. In the other direction, a sentence that reports a dispute and also passes on the outlet's claim gets through ("Swift hits back at TMZ report she is engaged", "TMZ removed its post but says..."). So do names the list does not hold ("Page 6", "Radar") and, inside a claim, names without capitals ("page six").
+
+**Reversal.** Revert the PR; stored rows were not changed.
+
+---
+
+## 2026-12-12 — One extra rewrite for a story held only for its writing
+
+**Amends** the "Headline retry" point of 2026-12-12 "A story matched to a held item gets its own chance", and the "Known limit" of the fresh-draft checks entry of 2026-12-02 (a third writer call is now allowed, once).
+
+**Decision (Claude, reversible).** A story held for any `writing_quality:*` reason gets one extra rewrite in the same cycle (`apps/worker/src/extract/writing-retry.ts`). It replaces the retry for a repeated headline. The correction of a headline the judge rejected stays, and uses the same single try.
+
+- **Both kinds of fault are fed back.** A second draft stopped by a mechanical check is now also scored by the judge, for its reasons only: a good score cannot lift the hold. The writer gets its rejected draft, each fault in words, and what the first draft was sent back for.
+- **Voice or repetition failed:** the writer is also told to cut background the story does not need.
+- **Same gate, same judge, same thresholds.** If the extra draft fails, the first result stands and the story stays held.
+- **Prompt.** The lead must still not state a reported or rumor fact as settled. The prompt no longer suggests "is said to have", which the draft check rejects.
+- **Sentence splitter.** "E! News", "OK! Magazine" and "Jeopardy! Masters" are one name, not a sentence end. The fact screen's lead check uses the same splitter.
+- **Copy that describes our material never publishes** ("a headline says", "a published report credits"): four more `process_text` patterns, which also block a rewrite.
+- **Judge prompt.** A planned event told as done is an invented event, unless a fact or context item says it happened.
+- **An error while scoring a held draft costs only the advice.** The story is still held, stored and finished.
+- **Headline-only hold (`headline_only`).** When every fact only repeats a headline ("A headline reports that..."), no article was read. The story stops before the importance judge and the writer, at no Opus cost. It writes no row, so the event stays open: a later report is judged on its own, and the story itself is queued again when an article by another outlet joins it (`story-source-reopen.ts`, the same path as a story held for its refused outlets). Beside a real fact, the headline fact is dropped, unless the item's own headline rests on it: then the story is held too (the reviewer estimates 2 more in the replay). In a replay of the 474 stories since 1 December the first rule held 14, all with no readable article and one claim, and none of the 51 live items.
+- **Log.** `news-worker: writing_hold` gives scores, reasons and a lead excerpt. The run logs are public, so when anything in the story trips the redline screen or rests on a refused outlet, only rule codes and scores are printed. The `draft check` line no longer prints `matched=`, for the same reason.
+
+**Why.** From 1 to 12 December, 18 stories passed the importance gate and 13 were held for writing. In a replay, 15 of 18 runs spent their only rewrite on a mechanical check, so the writer never heard the judge.
+
+**Measured (9 held or published stories, 2 runs each, real writer and judge).** 4 of 18 runs passed before, 9 of 18 in a first version and 16 of 18 in this one. The drafts are of about the same quality, and the judge is noisy: the same 91 drafts, judged with the old and the new judge prompt, passed 35 and 37 times, and the verdict changed on 18 of them. So more held stories get published, but how many more is uncertain. The runs were made before the headline-only hold.
+
+**Cost.** At most 3 more Opus calls per held story (judge the second draft, write, judge), or 4 when a headline is corrected, inside the existing writer, judge and importance budgets.
+
+**Known limit.** The rule reads the wording of the fact. In the same replay 24 more stories without a readable article had their headline written as a plain fact, and go on.
+
+**Alternatives.** More tries (one more draw also means one more chance for a weak draft to pass); lower thresholds (rejected: the bar stays).
+
+**Reversal.** Revert the PR.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.
@@ -84,6 +530,8 @@ Format: date, decision, why, alternatives considered, who approved.
 ---
 
 ## 2026-12-02 — News worker: a merge can no longer publish an item held for significance, a cap or a retire
+
+**Amended 2026-12-12 (Claude, reversible).** A held item no longer always absorbs new stories about its event: see "A story matched to a held item gets its own chance, on its own evidence".
 
 **Amended 2026-12-02 (Claude, reversible, #7350).** A judge hold `writing_quality:<x>` is no longer kept when the merge writes a rewrite the writing judge passed (the merge input carries a `writingScore`, which `composePost` only returns on a judge pass, and the rewrite passes the quality gate so its text is what gets written): the post-merge quality gate decides, as for a copy-quality hold, and a release logs `news-worker: dedupe: merge_released item=<id> from=<reason>`. Every other reason below is still kept. The `cycle complete` summary now counts `mergedIntoHeld` and `mergeReleased`.
 

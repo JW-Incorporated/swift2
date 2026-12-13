@@ -13,6 +13,7 @@ export default {
       month: 11,
       day: 11,
       category: 'music',
+      slug: 'fifteen-written-for-her-best-friend-abigail',
       title: "Fifteen, written for her best friend Abigail",
       snippet: "A freshman-year memory, built around one line about her best friend Abigail's heartbreak.",
       sourceUrl: 'https://en.wikipedia.org/wiki/Fifteen_(song)',
@@ -59,6 +60,7 @@ export default {
       day: 31,
       category: 'business',
       significance: 'defining', // youngest-ever AOTY win; the first of her (now-record) 4 (docs/decisions.md, 2026-07-19)
+      slug: 'fearless-makes-her-the-youngest-album-of-the-year-winner-for-a-decade',
       title: 'Fearless makes her the youngest Album of the Year winner — for a decade',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -180,6 +182,7 @@ export default {
       // pair — the sold-out crowd, and the marching-band reveal that opened
       // the show — now interlink.
       relatedIds: ['moment:vault-fearless-a-marching-band-reveal-to-open-the-fearless-tour'],
+      slug: 'the-fearless-tour-opens-to-a-sold-out-crowd-in-30-seconds',
       title: 'The Fearless Tour opens to a sold-out crowd in 30 seconds',
       snippet:
         "Evansville, Indiana gave her the key to the city and declared it \"Taylor Swift Day\" — the start of her first-ever headlining tour.",
@@ -256,6 +259,7 @@ export default {
       month: 11,
       day: 11,
       category: 'music',
+      slug: 'the-best-day-a-secret-christmas-gift-for-her-mom',
       title: 'The Best Day, a secret Christmas gift for her mom',
       snippet: 'Recorded in secret while on tour, then given to her mother as a Christmas surprise with a home-movie video to match.',
       sourceUrl: 'https://en.wikipedia.org/wiki/The_Best_Day_(Taylor_Swift_song)',
@@ -301,6 +305,7 @@ export default {
       day: 13,
       category: 'business',
       significance: 'defining', // the first mass cultural flashpoint of her career (docs/decisions.md, 2026-07-19)
+      slug: 'wins-best-female-video-then-kanye-west-takes-the-mic',
       title: 'Wins Best Female Video, then Kanye West takes the mic',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -319,7 +324,7 @@ export default {
       hiddenClue: { clue: "She later wrote a song thanking the moment for making her stronger.", payoff: "“Innocent” and, years later, the framing of the reputation era both trace back here." },
       moment: {
         context:
-          'The Radio City crowd went from stunned silence to a standing ovation for Taylor; West was escorted out of the venue and apologized on his blog that night — "i\'m in the wrong for going on stage and taking away from her moment!" When presenter Wale suggested you "can\'t fault a man for speaking his mind," the audience booed him too.\n\nBeyoncé, who went on to win Video of the Year, used her own acceptance to invite Taylor back onstage to finish the speech she\'d been denied — a gesture remembered as vividly as the interruption itself.\n\nLost in the noise were the trophy and the performance. "You Belong with Me" had won Best Female Video, and earlier that night Taylor had turned in one of the broadcast\'s signature numbers — opening the song in a brown trench coat and black beanie inside a New York subway station, singing on through a moving subway car as she shed the coat to reveal a red cocktail dress, then finishing atop a yellow taxi once the train reached its stop. That neither the win nor a marquee performance is what anyone remembers about the evening is itself the measure of what those seconds at the microphone did.\n\nThe backlash reached all the way to the White House. The very next day, in an off-the-record aside while taping a CNBC interview, President Barack Obama called West\'s stunt the work of a "jackass" — a remark an ABC News reporter posted online before it was meant to be public, prompting the network to apologize for airing an off-record comment. Obama would say much the same on the record years later. That a music-awards interruption drew a sitting president into the conversation is the measure of how far the moment traveled: it stopped being a VMAs story and became a national one, the first time the culture at large treated a Taylor moment as its own event.',
+          'The Radio City crowd went from stunned silence to a standing ovation for Taylor; West was escorted out of the venue and apologized on his blog that night — "i\'m in the wrong for going on stage and taking away from her moment!" When presenter Wale suggested you "can\'t fault a man for speaking his mind," the audience booed him too.\n\nBeyoncé, who went on to win Video of the Year, used her own acceptance to invite Taylor back onstage to finish the speech she\'d been denied — a gesture remembered as vividly as the interruption itself.\n\nLost in the noise were the trophy and the performance. "You Belong with Me" had won Best Female Video, and earlier that night Taylor had turned in one of the broadcast\'s signature numbers — opening the song in a brown trench coat and black beanie inside a New York subway station, singing on through a moving subway car as she shed the coat to reveal a red cocktail dress, then finishing atop a yellow taxi once the train reached its stop. That neither the win nor a marquee performance is what anyone remembers about the evening is itself the measure of what those seconds at the microphone did.\n\nThe backlash reached all the way to the White House. The very next day, in an off-the-record aside while taping a CNBC interview, President Barack Obama called West\'s stunt the work of a "jackass" — a remark an ABC News reporter posted online before it was meant to be public, prompting the network to apologize for tweeting an off-the-record remark. Obama would say much the same on the record years later. That a music-awards interruption drew a sitting president into the conversation is the measure of how far the moment traveled: it stopped being a VMAs story and became a national one, the first time the culture at large treated a Taylor moment as its own event.',
         sources: [
           {
             outlet: 'Rolling Stone',
@@ -328,19 +333,6 @@ export default {
           {
             outlet: 'Taste of Country',
             url: 'https://tasteofcountry.com/taylor-swift-kanye-west-interruption-2009-vmas/',
-          },
-          {
-            // Added 2026-07-28 (ledger #719, residual (b)): the Obama "jackass"
-            // aftermath. Off-the-record CNBC remark, Sept. 14 2009, surfaced by
-            // ABC's Terry Moran; contemporaneous TMZ report + Rolling Stone's
-            // later on-record coverage. Public-event commentary — no redline.
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2009/09/15/obama-caught-on-tape-calling-kanye-jackass-taylor-swift/',
-            source_title: "Obama Caught on Tape Calling Kanye 'Jackass'",
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-28',
-            reliability_score: 3,
           },
           {
             outlet: 'Rolling Stone',
@@ -362,6 +354,12 @@ export default {
             source_type: 'wiki',
             accessed_at: '2026-08-14',
             reliability_score: 3,
+          },
+          {
+            outlet: 'CBS News',
+            url: 'https://www.cbsnews.com/news/obamas-kanye-criticism-spreads-on-twitter/',
+            source_title: 'Obama\'s Kanye Criticism Spreads on Twitter',
+            accessed_at: '2026-12-12',
           },
         ],
         photos: [
@@ -468,6 +466,7 @@ export default {
       month: 4,
       day: 23,
       category: 'fashion',
+      slug: 'a-marching-band-reveal-to-open-the-fearless-tour',
       title: 'A marching-band reveal to open the Fearless Tour',
       snippet:
         'The opening number: a drum majorette uniform torn away mid-song to reveal a sparkling silver cocktail dress underneath.',
@@ -489,7 +488,7 @@ export default {
         photos: [
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Taylor_Swift_-_Fearless_Tour_-_Los_Angeles.jpg/500px-Taylor_Swift_-_Fearless_Tour_-_Los_Angeles.jpg',
-            credit: 'Wikimedia Commons',
+            credit: 'Yae Steadly / Wikimedia Commons (CC BY-SA 2.0)',
             caption: 'For reference — Taylor performing on the Fearless Tour stage in Los Angeles; not the specific band-uniform reveal described here.',
             kind: 'reference',
           },
@@ -521,6 +520,7 @@ export default {
       month: 9,
       day: 13,
       category: 'fashion',
+      slug: 'a-silver-sequined-gown-worn-into-an-interruption-no-one-saw-coming',
       title: 'A silver sequined gown, worn into an interruption no one saw coming',
       snippet: 'A floor-length silver gown, matching the Moonman she was mid-speech with when Kanye West took the mic.',
       sourceUrl: 'https://www.eonline.com/news/1407066/revisiting-taylor-swift-and-kanye-wests-mtv-vmas-feud-15-years-later',
@@ -566,6 +566,7 @@ export default {
       month: 7,
       day: 30,
       category: 'sighting',
+      slug: 'caught-on-the-valentines-day-set-with-taylor-lautner',
       title: 'Caught on the Valentine’s Day set with Taylor Lautner',
       snippet: 'Paparazzi photograph her and co-star Taylor Lautner filming track-and-field scenes at an LA high school — months before their romance went public.',
       sourceUrl: 'https://www.justjaredjr.com/photo-gallery/231981/taylor-lautner-taylor-swift-team-01/',
@@ -630,6 +631,7 @@ export default {
       month: 10,
       day: 25,
       category: 'sighting',
+      slug: 'a-hockey-date-with-taylor-lautner-at-the-staples-center',
       title: 'A hockey date with Taylor Lautner at the Staples Center',
       snippet: 'Spotted together at a Kings–Blue Jackets game after she picked him up from LAX — the outing that confirmed the "Taylor Squared" romance rumors.',
       sourceUrl: 'https://theboot.com/taylor-swift-taylor-lautner-3/',
@@ -670,6 +672,7 @@ export default {
       year: 2009,
       month: 12,
       category: 'relationship',
+      slug: 'a-few-months-with-her-valentines-day-co-star-taylor-lautner',
       title: 'A few months with her Valentine\'s Day co-star, Taylor Lautner',
       snippet: 'A set romance that became real, then ended quietly by December — Lautner later confirmed on the record that she was the one who ended it.',
       sourceUrl: 'https://www.billboard.com/music/music-news/taylor-lautner-talks-taylor-swift-relationship-call-her-daddy-1235556301/',
@@ -728,6 +731,7 @@ export default {
       month: 12,
       day: 3,
       category: 'sighting',
+      slug: 'benihana-and-menchies-frozen-yogurt-with-taylor-lautner',
       title: 'Benihana and Menchie’s frozen yogurt with Taylor Lautner',
       snippet: 'Photographed leaving a Beverly Hills dinner with Taylor Lautner, carrying a giant pink box and a stuffed polar bear.',
       sourceUrl: 'https://www.justjaredjr.com/2009/12/04/taylor-lautner-taylor-swift-benihana-buds/',
@@ -775,6 +779,7 @@ export default {
       month: 12,
       day: 9,
       category: 'sighting',
+      slug: 'ice-cream-with-emma-stone-after-a-day-of-photo-shoots',
       title: 'Ice cream with Emma Stone after a day of photo shoots',
       snippet: 'Peering into the case at a Baskin-Robbins in New York City with new friend Emma Stone, after a full day on set.',
       sourceUrl: 'https://www.justjaredjr.com/2009/12/10/taylor-swift-emma-stone-baskin-robbins-besties/',
@@ -826,6 +831,7 @@ export default {
       month: 12,
       day: 11,
       category: 'relationship',
+      slug: 'a-duet-with-john-mayer-fuels-dating-rumors',
       title: 'A duet with John Mayer fuels dating rumors',
       snippet: "A live 'Half of My Heart' at Z100's Jingle Ball, obvious onstage chemistry, a 12-year age gap — and rumors that became a real, brief relationship.",
       sourceUrl: 'https://www.billboard.com/music/music-news/john-mayer-taylor-swift-duet-half-of-my-heart-performance-1235291747/',
@@ -866,6 +872,7 @@ export default {
       month: 2,
       day: 5,
       category: 'sighting',
+      slug: 'touching-down-in-sydney-for-the-tours-australian-leg',
       title: 'Touching down in Sydney for the tour’s Australian leg',
       snippet: "Photographed arriving at Sydney Airport mid-leg — the day after the Fearless Tour's five-city Australian run opened in Brisbane, and the day before her two Acer Arena shows.",
       sourceUrl: 'https://taylorpictures.net/thumbnails.php?album=812',
@@ -896,6 +903,7 @@ export default {
       day: 23,
       category: 'sighting',
       relatedIds: ['moment:vault-ttpd-a-sequined-gucci-set-for-a-masters-buyback-dinner-with-selen', 'moment:vault-tloas-selena-gomez-on-marriage-advice-for-taylor-i-think-shes-prob'],
+      slug: 'bowling-with-selena-gomez-in-studio-city',
       title: 'Bowling with Selena Gomez in Studio City',
       snippet: 'An off-duty afternoon at Pinz Bowling Center with Selena Gomez, early in a friendship that would become one of her most enduring.',
       sourceUrl: 'https://www.taylorpictures.net/displayimage.php?album=874&pid=47589',
@@ -927,6 +935,7 @@ export default {
       month: 11,
       day: 11,
       category: 'music',
+      slug: 'the-way-i-loved-you-written-with-john-rich-about-missing-the-chaos',
       title: 'The Way I Loved You, written with John Rich about missing the chaos',
       snippet: 'She met a guy who seemed perfect on paper — then wrote a song, with country outlaw John Rich, about missing an ex who wasn\'t.',
       sourceUrl: 'https://en.wikipedia.org/wiki/The_Way_I_Loved_You',
@@ -956,6 +965,7 @@ export default {
       month: 11,
       day: 11,
       category: 'music',
+      slug: 'forever-and-always-added-a-day-before-the-tracklist-was-locked',
       title: 'Forever & Always, added a day before the tracklist was locked',
       snippet: 'Written about her breakup with Joe Jonas — the last song she finished for Fearless, one day before the album was mastered.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Forever_%26_Always',
@@ -998,6 +1008,7 @@ export default {
       month: 10,
       day: 26,
       category: 'music',
+      slug: 'untouchable-the-one-fearless-song-she-didnt-write-alone-from-scratch',
       title: "Untouchable, the one Fearless song she didn't write alone from scratch",
       snippet: 'A cover of a Luna Halo rock song her label president introduced her to — reworked into a stripped-down country-pop bonus track.',
       sourceUrl: 'https://theboot.com/taylor-swift-untouchable/',
@@ -1026,6 +1037,7 @@ export default {
       month: 3,
       day: 14,
       category: 'business',
+      slug: 'fearless-spends-11-weeks-at-no-1-a-record-for-the-whole-decade',
       title: 'Fearless spends 11 weeks at No. 1 — a record for the whole decade',
       snippet: 'Eleven non-consecutive weeks atop the Billboard 200: the longest run for a female country album, and for any album released in the 2000s.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Fearless_(Taylor_Swift_album)',
@@ -1082,6 +1094,7 @@ export default {
       month: 1,
       day: 7,
       category: 'business',
+      slug: 'the-best-selling-album-in-america-for-all-of-2009',
       title: 'The best-selling album in America — for all of 2009',
       snippet: '3.217 million copies sold in the US in 2009 alone, making 20-year-old Taylor the youngest artist — and only female country act — with a calendar-year best-seller.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Fearless_(Taylor_Swift_album)',
@@ -1121,6 +1134,7 @@ export default {
       month: 6,
       day: 5,
       category: 'tour',
+      slug: 'first-woman-to-headline-and-sell-out-gillette-stadium',
       title: 'First woman to headline and sell out Gillette Stadium',
       snippet: '56,868 fans and $3.7 million in ticket sales — the Fearless Tour\'s single highest-grossing night.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Fearless_Tour',
@@ -2022,6 +2036,7 @@ export default {
       month: 10,
       day: 12,
       category: 'music',
+      slug: 'back-to-december-her-first-apology-song',
       title: 'Back to December, her first apology song',
       snippet:
         '"Guys get what they deserve in my songs, and if they deserve an apology, they should get one" — her first-ever apology track, later confirmed by Taylor Lautner as being about him.',

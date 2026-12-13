@@ -10,6 +10,7 @@
 
 import { allowedOutlets, unknownAttributions } from './current-item-attribution.ts';
 import { findDraftPhrases, findSaidToHedges, type DraftCheckHit } from './current-item-draft-checks.ts';
+import { findUnsupportedOscarNomination } from './current-item-oscar-status.ts';
 import { voiceCitationReasons } from './current-item-voice.ts';
 import rules from './voice/rules.json' with { type: 'json' };
 
@@ -43,7 +44,7 @@ export interface WritingInput {
 export interface WritingOptions {
   /** Skip the citation checks (eval harness, backfill comparison of legacy rows). */
   legacy?: boolean;
-  /** Fresh writer draft only: also run the stock-closer, process-text and said-to hedge checks. Never set on stored rows. */
+  /** Fresh writer draft only: also run the stock-closer, process-text, said-to hedge and Oscar-nomination checks. Never set on stored rows. */
   draft?: boolean;
 }
 
@@ -81,6 +82,8 @@ const ABBREVIATIONS = new Set([
   'p.m', 'a.m', 'e.g', 'i.e', 'vol',
 ]);
 
+/** "E! News", "OK! Magazine", "Jeopardy! Masters": a capitalised name with its own mark, then the noun that completes it. */
+const MARKED_NAME = /(?<![\p{L}\p{N}'’])(?:[A-Z]{1,4}|[A-Z]\p{Ll}+)[!?](?=\s+(?:News|Magazine|Weekly|Online|Tonight|TV|Radio|Network|Entertainment|Sports|Finance|Masters)\b)/gu;
 const SENTENCE_BREAK = /([.!?])(["'”’)\]]?)\s+(?=["'“‘([]?[A-Z0-9])/g;
 
 /**
@@ -92,7 +95,9 @@ const SENTENCE_BREAK = /([.!?])(["'”’)\]]?)\s+(?=["'“‘([]?[A-Z0-9])/g;
 export function splitSentences(text: string): string[] {
   const out: string[] = [];
   let start = 0;
+  const inName = new Set([...text.matchAll(MARKED_NAME)].map((name) => name.index + name[0].length - 1));
   for (const match of text.matchAll(SENTENCE_BREAK)) {
+    if (inName.has(match.index)) continue;
     if (match[1] === '.') {
       const token = /(?:^|[\s(])([A-Za-z]+(?:\.[A-Za-z]+)*)$/.exec(text.slice(0, match.index))?.[1];
       if (token && ABBREVIATIONS.has(token)) continue;
@@ -151,11 +156,17 @@ export function hasBodySelfRepeat(body: string): boolean {
 
 const EXCLAMATION_PHRASE = 'exclamation-stacked hype';
 
+/** Exclamation marks in a sentence, not counting the ones that belong to a name such as "E! News". */
+function exclamations(sentence: string): number {
+  const inNames = (sentence.match(MARKED_NAME) ?? []).filter((name) => name.endsWith('!')).length;
+  return (sentence.match(/!/g) ?? []).length - inNames;
+}
+
 export function findAiTells(text: string): string[] {
   const found = AI_TELL_PATTERNS.filter(({ re }) => re.test(text)).map(({ phrase }) => phrase);
   if (
     !found.includes(EXCLAMATION_PHRASE)
-    && splitSentences(text).some((sentence) => (sentence.match(/!/g) ?? []).length >= 2)
+    && splitSentences(text).some((sentence) => exclamations(sentence) >= 2)
   ) {
     found.push(EXCLAMATION_PHRASE);
   }
@@ -245,6 +256,8 @@ export function evaluateCurrentItemWriting(
       draftHits.push({ reason: 'hedge_said_to', match: saidTo.flat().join(' | ') });
     }
     draftHits.push(...findDraftPhrases(`${lead}\n\n${body}`));
+    const nominated = findUnsupportedOscarNomination([headline, ...splitSentences(lead), ...splitSentences(body)], input.factClaims ?? []);
+    if (nominated) draftHits.push({ reason: 'oscar_not_nominated', match: nominated });
     reasons.push(...draftHits.map((hit) => hit.reason));
   }
 

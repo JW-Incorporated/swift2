@@ -56,7 +56,9 @@ Image-free compact rows, media/hero scoring, and video-image suppression are unc
 ## 1. The one-paragraph mental model
 
 The app is a single client-rendered experience (`app/page.tsx` → `<LongLive/>`)
-with **two modes**:
+with **two modes**. (Beside it, each era has a plain server-rendered page at
+`/era/<id>` for search and sharing; see §7b. Those pages link into the
+experience and are not part of it.)
 
 - **Era mode** (`mode: 'era'`) — a vertical, immersive scroll through the 12
   eras (`debut` → `tloas`). Each era re-skins the entire UI via CSS variables.
@@ -112,7 +114,7 @@ apps/web/
     FilterBar.tsx                  the one global sticky six-chip filter row (§5.8)
     EraSection.tsx                 one era: hero + lyric + TrackGuideBar + moment grid + PIVOT strip
     EraSecretCard.tsx              the Era Secret card (#688): one sourced obscure fact per era entry
-    ThisWeekNews.tsx               pinned, expandable "This week's news" row under the current era's hero (owner 2026-11-03): the last 7 days of live items (`thisWeekNewsItems`), All filter only; rows open CurrentItemDetail. Those items and the egg doorway cards no longer merge into the stream (`streamExtraEntries`, both merge sites); eggs stay in Threads' "Theories & eggs" lens. When a filter chip hides the strip (`isWeekNewsPinned`), its items stream as cards again. Search lists the current era's live items under "News" (`currentItemSearchDocs`, merged into the baked index at runtime by `search/use-live-search.ts`; picking one opens CurrentItemDetail from SearchOverlay)
+    ThisWeekNews.tsx               pinned, expandable "This week's news" row under the current era's hero (owner 2026-11-03): the last 7 days of live items (`thisWeekNewsItems`), All filter only; rows open CurrentItemDetail. A rumor wears the `Qualifier` chip, in the words its detail uses; `reported` and `confirmed` wear none; `debunked` and `faded` are labelled too (`currentItemRowLabel`, owner 2026-12-13). Those items and the egg doorway cards no longer merge into the stream (`streamExtraEntries`, both merge sites); eggs stay in Threads' "Theories & eggs" lens. When a filter chip hides the strip (`isWeekNewsPinned`), its items stream as cards again. Search lists the current era's live items under "News" (`currentItemSearchDocs`, merged into the baked index at runtime by `search/use-live-search.ts`; picking one opens CurrentItemDetail from SearchOverlay)
     MomentDetail.tsx               immersive single-moment view (opened from a grid card)
     MomentVideo.tsx                click-to-play YouTube embed (per moment; also used by TrackGuide
                                    for paired track videos)
@@ -511,7 +513,7 @@ Consequences for component code:
 | Surface | Component | Notes |
 |---|---|---|
 | Mobile navigation | `BottomNav` | mobile-only (`md:hidden`) fixed bottom tab bar with four tabs: Eras, Threads, Mood, Clownbot. Mounted on every surface including the front door, because the front door is the main page, not a separate landing page. `lib/longlive/bottom-nav-layout.ts` — pure `layoutBottomNavTabs()` decides label-vs-icon-only for the whole bar at once: icon-only at 5+ tabs, so Marketplace and Community can arrive without a redesign; never a mixed bar. Padded with `env(safe-area-inset-bottom)` to clear the iPhone home indicator and mobile browser chrome. Unmounts entirely while a text input, textarea, or contenteditable holds focus, so Mood's keyboard never fights it. `LongLive.tsx` renders a spacer of `calc(3.5rem + env(safe-area-inset-bottom))` below the footer, `md:hidden`, because a fixed bar cannot push content — without it the last card of every surface sits under the bar. On mobile, `TopBar` shows a context label instead of the pill toggle: "Era: <short name>" in an era, "Thread: <title>" in a thread. On desktop the pill rail is unchanged and there is no bottom bar. `TopBar`'s own `ModeToggle` is desktop-only, so mobile does not show the same four destinations twice. `FeedbackButton` floats above the bar on mobile. Below `md` (767px) it is a 44px icon-only circle at every scroll position, with no floating X, and it is hidden on the Clownbot tab. This is pure CSS (`max-md:`), so the server HTML and first paint are already compact. Expanded, the label plus X sat on the hero's "Track guide" / "Share as image" controls. On phones the session dismiss is a "Hide this button for this session" control inside the open panel (`md:hidden`). From `md` up the trigger keeps its "Feedback" label, with a quiet `.era-icon-btn--quiet` X beside it. Both controls write the host session-storage key `ll-feedback-dismissed-v1`, which is read before paint after mount. Never show a lone X without the label: a high-contrast X alone in the corner read as the close button of a pop-up that had failed to render. |
-| The masthead | `LandingMasthead` | mounted once by `EraStream`, above the first era section — the front door's eyebrow, wordmark, and tagline, structure and styling unchanged from before, plus one rotating gloss line. Tagline: "Real-time updates on her whole life — every moment sourced and dated, back through all twelve eras." `lib/longlive/gloss-rotation.ts` — `dailyGloss(dayKey)` picks one section's gloss per day, deterministically, reusing `epochDay` from `era-secrets.ts` (the same daily-rotation mechanism, not a second one). It teaches one section at a time so the line never grows as sections are added. Sections carry a `built` flag; unbuilt ones (Marketplace, Community) can sit in the data and are never selected, so no "coming soon" surface is ever shown. |
+| The masthead | `LandingMasthead` | mounted once by `EraStream`, above the first era section — the front door's eyebrow, wordmark, and tagline, structure and styling unchanged from before, plus one rotating gloss line. Tagline: "Real-time updates on her whole life — every moment sourced and dated, back through all twelve eras." Once live items load, that line becomes "Updated N ago · N new this week" (`summarizeCurrentActivity`): live items plus the current era's curated moments, counted by `publishedOn`, the day each went live, never by event date (docs/decisions.md 2026-12-12). `lib/longlive/gloss-rotation.ts` — `dailyGloss(dayKey)` picks one section's gloss per day, deterministically, reusing `epochDay` from `era-secrets.ts` (the same daily-rotation mechanism, not a second one). It teaches one section at a time so the line never grows as sections are added. Sections carry a `built` flag; unbuilt ones (Marketplace, Community) can sit in the data and are never selected, so no "coming soon" surface is ever shown. |
 | Era scroll | `EraStream` → `EraSection` | hero + lyric + `TrackGuideBar` + moment grid + pivot strip. There is no first-party music player in the era body — the Spotify embed component and the three-pill guide row (Track guide / Theories & eggs / Videos) were both removed 2026-08-13, and `TrackGuideBar` now sits alone in the old player's slot (decision 2, `docs/decisions.md`). **ONE video treatment (#2080):** every playable video in the feed — video record or story moment carrying `video` — renders the same `VideoPoster` (exported from `MomentVideo.tsx`): full-width 16:9, the video's own YouTube thumbnail, one large centered accent play glyph. Tapping the poster plays inline in the feed; tapping the card still opens `MomentDetail` (#2051). Three rules hold it together: (a) the poster is a DOM sibling of the card button — never nested — but sits INSIDE the card's border, because the box is drawn by a wrapper rather than by the button (`lib/longlive/card-chrome.ts`); (b) a card that plays a video is at least `media` tier (`withInlineVideoTiers`) — a full-width poster under a 56px `chip` or inside the no-photo `text` breather destroys the silhouette that IS that tier; (c) only the card that PLAYS a video hides a photo, and only a photo that is a frame of that very video (`feedCardImageHidden`; its own poster is about to render the same footage, #2080). Every feed card with any photo or video shows a visual (owner's rule, 2026-12-02): a card that DEFERS its embed (another, newer card owns that `youtubeId`) keeps its own photo even when it is a frame of the shared video, or, with no photo, shows the video's YouTube poster as a plain non-playing image (`feedCardStill`, `packages/experience/src/card-still.ts`; its tier is floored at `media` so the still has an image silhouette). Tapping it opens the story. A still that fails to load in the browser (dead URL, hot-link block, a 429 from a throttled host) falls through to the next one in `feedCardStills` — the card's other real photos in gallery order, then the poster of a video it does not play — via `useStillFallback` next to `MomentCardButton`; each URL is tried once per mount. When every candidate fails the card renders exactly as an image-less card of its tier (no image block, never a broken-image icon); era art is never a candidate. The content gate (`scripts/lib/card-media-ratchet.mjs`) counts only a photo or video as card media; an Instagram embed alone does not render on the card Rejected predecessors: #2055's pill outside the box read as "no video here" (#2057), and #2063's compact 96px row was a second vocabulary for the same thing — Joey rejected both on his phone. When two moments in one era embed the same `youtubeId`, only the first in feed order plays it; the later one keeps its full text and its own detail-page embed (`inlineVideoMomentIds`) |
 | Current tier / live feed | `CurrentItemCard` + `CurrentItemDetail` | Knowledge-engine Stage 5 (`docs/proposals/2026-08-23-knowledge-engine.md`). `current_item` rows for the current/ongoing era merge into `mergeEraFeed` as a 5th `EraFeedEntry` kind, `'current'` (`current-feed.ts`'s `currentFeedEntries`), fetched via `app/vault/current/[eraId]/route.ts` → `packages/core/src/knowledge` at request time, ISR `revalidate: 900` — the Vault stays static, only the current era's live slice is dynamic. The card reuses `MomentDetail`'s dashed-unconfirmed visual language (`border-2 border-dashed`, era-accent) rather than the component itself — every `current_item` is provisional by definition (not yet promoted into the Vault) so the treatment is unconditional, not gated on a rumor status. Header chip reads "Live" or "Live · reported by `<outlet>`" (`outletFor()`, first source's outlet name). `CurrentItemDetail`'s status is MANDATORY at every status (unlike `MomentDetail`'s banner, which hides once confirmed) but compact since 2026-11-09 (owner: the old dashed box pushed the story below the fold): a small dashed `role="note"` chip beside the eyebrow, with the status blurb repeated in a quiet "About this story" footer that also holds the sources and the "Help us verify this" button (an `/api/intake` POST). The detail reads like an article: eyebrow + chip, headline, date, image, the `summary` as an accent-ruled dek, then `detail` split on newlines into real paragraphs (`splitParagraphs`; the writer emits 2-4 paragraphs and a single `<p>` used to collapse them into one wall). Rows with `promoted_to` set are hidden from the feed. The masthead (`LandingMasthead`) swaps its tagline to "Updated Nh ago · N new this week" (`summarizeCurrentActivity`) once the current era has live data, computed client-only after mount. |
 | Era scrubber | `TimelineScrubber` | morph-on-grab; snaps to era boundaries. The rail never sits over card content: the era's sections (feed, this-week news, era secret, threads pivot) reserve its footprint as right padding (`SCRUBBER_GUTTER_CLASS`, 3rem, 3.5rem from `md`), and the Track guide bar is inset to the same column. Idle, the date pill is a slim vertical one inside that gutter; the wide pill, milestone labels and year labels show only on hover, touch drag or keyboard focus and fade 1.2s after release (`prefers-reduced-motion`: no fade). The rail is `visibility:hidden` until its first measurement so hydration cannot shift it |
@@ -632,6 +634,107 @@ Rules that must survive edits:
 
 ---
 
+### 7b. Findable pages (`/era/<id>`, `/story/<slug>`)
+
+Spec: `docs/specs/2026-12-12-findable-pages.md`. Decisions: `docs/decisions.md`
+2026-12-12 and 2026-12-13. Each era and each curated moment has a real page a
+search engine can index and a person can share. `app/era/[eraId]/page.tsx`
+renders `components/findable/EraPage.tsx` from `eraPageModel`
+(`lib/longlive/findable.ts`); `app/story/[slug]/page.tsx` renders
+`StoryPage.tsx` from `storyPageModel` (`lib/longlive/story.ts`).
+
+Rules that must survive edits:
+
+- **A story page answers its slug only.** `findStory(name)` is the one place
+  that says what a name does: the slug renders, an id or a ledger alias
+  redirects (308) to the slug, a covered moment redirects to its section of
+  the covering story, anything else is a router 404. Do not add a second lookup.
+- **A withdrawn story is answered by the proxy, whole.** `apps/web/proxy.ts`
+  sends the 410 and the notice itself (`lib/longlive/story-gone-page.ts`: plain
+  HTML and CSS, no script, every ledger value escaped) before the router is
+  reached. It must stay the proxy's own response: a rewrite to a route with a
+  410 is served on Vercel as the platform's "GONE" error page, which no local
+  run shows. `e2e/withdrawn-story.spec.ts` watches the live address.
+- **`coveredBy` removes a page, never a moment.** The covered moment is printed
+  in full under "More from this story" and is still its own card in the
+  reader. Lists on these pages show the covering story only.
+- **The indexing floor is `isIndexableStory`** (a source and 250 characters).
+  Below it a page is `noindex, follow` and out of the sitemap; nothing else on
+  these pages sets `noindex`.
+- **The share button shares `/story/<slug>`** for a curated moment
+  (`buildShareUrl`); a live news item keeps `?item=<uuid>`.
+- **`story-ledger.generated.ts` is written by `sync:content`** from the
+  ledger's `gone` entries, so the proxy never imports the vault.
+
+- **Server components only, no client state.** The page must read the same
+  with JavaScript off. The only client code on it is the shared `SiteFooter`.
+- **Baked data only.** No database, network or model call in the render.
+- **One list of pages.** `findablePaths()` feeds the sitemap and the
+  uniqueness and completeness tests. Add a page kind there, not in the
+  sitemap.
+- **Unknown ids are router 404s** (`dynamicParams = false`). Never fall back
+  to `getEra()`, which returns the current era for any string.
+- **Links into the reader use its existing deep links** (`/?era=`,
+  `/?item=<slug>`, `/?guide=`, `/?lens=`). Nothing redirects, and those query
+  URLs keep `/` as their canonical. Links between findable pages go to the
+  pages (`/era/<id>`, `/story/<slug>`), never to a query URL.
+- **A sub-confirmed moment is labelled wherever its headline is printed**,
+  not only under its chip on its own page: first in the page title, the
+  preview titles and descriptions and the structured data, on its share card
+  (always the card, never its photo), in the `?item=` preview, and beside the
+  headline in every list row and card. The words come from
+  `packages/experience/src/confidence-copy.ts`; a new place that prints a
+  headline uses `qualifiedHeadline` or the `Qualifier` chip, and
+  `app/story/[slug]/labels.test.tsx` fails if one does not. The reader keeps
+  the same rule for the rows that print a headline away from its own detail
+  (a search result, "Keep reading", "From the Eras", a Proposal beat, the
+  timeline rail's hover card, the share sheet's title and body, a Proposal
+  point where threads cross, a release-day cluster's summary line, a compact
+  card's warning mark), walked by `labels-reader.test.tsx` beside it.
+  Clownbot follows the same rule: a moment's status is its own tier
+  (`clown-index.ts` `mapConfidence` and `scripts/lib/knowledge-rows.mjs`, which
+  must agree), so an unconfirmed one is never answered as "Confirmed", and an
+  open rumor note never makes a confirmed one "not confirmed". For a stored
+  `knowledge_doc` row the vault in the build wins over the row's own status
+  (`vaultMomentStatus`), so the answer is right before the knowledge sync has
+  run (it has no schedule); a row whose story the vault no longer has is at
+  most "reported". A rumor note is named "A rumor about “…”". All of it is
+  walked by `clown-moment-status.test.tsx`. `era.lyric` is not printed.
+- **A live item that is a rumor, debunked or faded is labelled wherever its
+  headline is printed**, in the words its opened item uses
+  (`currentItemRowLabel`); `reported` and `confirmed` wear none. The
+  `Qualifier` chip leads the headline in the "This week's news" row, the feed
+  card, the search result and the countdown banner. Where the headline is text
+  only, `currentItemHeadline` puts the label first: the link preview's title
+  (its description and picture text too), the banner's announcement, the opened
+  item's dialog name, and the name of its photo and of an untitled video. The line over the
+  headline, on the card and the opened item, says "Live · source: …" for a labelled
+  item, never "reported by" (`currentItemSourceLine`). Walked by
+  `reader/era/live-item-labels.test.tsx` and `live-share.test.ts`.
+- **The crawl path from `/`** is the era row in `HomeFooter`, shown on the
+  era stream only. Do not move it into the shared `SiteFooter`: the app would
+  hand a `/era/` link to the browser, and the parity gate compares that footer.
+- **A moment's names are permanent.** `?item=` opens a moment by its id,
+  then its `slug`, then a name it used to go by (`ContentItem.aliases`,
+  filled by sync from `supabase/seed/story-ledger.mjs`), and only then tries
+  a video slug. Every moment has a slug; never change one without leaving
+  the old name in the ledger (`npm run stamp:moments` does it), and never
+  reuse a retired name. `npm run check:story-urls` and `validate:content`
+  hold this in CI (spec §3.2, §4.3).
+- **Sitemap `lastmod` only where true.** A story carries its `publishedOn`
+  when it has one, an era page the newest among its stories, and a page with
+  neither carries none (spec §6.4). Never the deploy time.
+- **Which moments an era page leads with** is `lib/longlive/era-page-moments.ts`:
+  one per calendar day, every milestone or defining day, spare places to the
+  notable days that fill the widest gaps, and on the current era the four
+  newest qualifying days always. Do not go back to "sort and slice": that cut
+  the end off long eras.
+- **No link on the page prefetches** (`prefetch={false}`). Every route is
+  rendered per request, so a prefetch is a function call for a click that may
+  never come.
+- **Track numbers are the album's.** Where a number has no guide row the page
+  says so (`trackGaps`); do not renumber.
+
 ### Casual-language guardrails
 
 Mood's keyword fallback recognizes the issue-named casual register (including
@@ -749,8 +852,11 @@ Two structural tools, both authored on the seed row in
   naming the first source's outlet (keep the outlet that reported the claim
   FIRST in `moment.sources` on sub-confirmed items). The qualifier follows
   the item to its other surfaces too: an "Unconfirmed" chip on the era-feed
-  card (`MomentMeta`) and a `[reported — not confirmed]` marker in outbound
-  share copy (`momentShareCopy`). Confirmed items (no `confidence`) are
+  card (`MomentMeta`), the same chip (`Qualifier`) on its search result, its
+  "Keep reading" and "From the Eras" rows, its Proposal beat and its timeline
+  hover card, and in outbound share copy (`momentShareCopy`) "Unconfirmed: "
+  before the title plus a `[reported — not confirmed]` marker in the text.
+  Confirmed items (no `confidence`) are
   unchanged everywhere.
 - **Confirmed core + a rumor cloud around it** → keep the confirmed narrative
   in `moment.context` and add `moment.rumors` entries (`claim` ≤400 +

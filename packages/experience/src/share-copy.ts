@@ -9,8 +9,8 @@
  * these strings. Pure and framework-free: no React, no DOM, no `navigator`.
  */
 
+import { confidenceLabel, qualifiedHeadline } from './confidence-copy';
 import { truncate } from './format';
-import { isSubConfirmed } from './types';
 import type { ContentItem, Era, EraId, LensId, TrackNote } from './types';
 
 export interface ShareCopy {
@@ -29,7 +29,8 @@ export interface ShareCopy {
 export type ShareTarget =
   | { kind: 'era'; eraId: EraId }
   | { kind: 'lens'; lensId: LensId }
-  | { kind: 'item'; itemId: string }
+  /** `slug`: a curated moment's permanent name. With it the link is the moment's own page. */
+  | { kind: 'item'; itemId: string; slug?: string }
   // #707 — every immersive overlay is now shareable. A `track` carries the
   // composite trackKey that reopens the song dossier (over its album guide);
   // `trackGuide`/`theoryGuide` reopen the per-era guides; `site` is the bare
@@ -65,10 +66,12 @@ export function momentShareCopy(
   item: Pick<ContentItem, 'title' | 'summary' | 'dateLabel' | 'confidence'>,
   era: Pick<Era, 'name'>,
 ): ShareCopy {
-  const qualifier =
-    item.confidence && isSubConfirmed(item.confidence) ? ' [reported — not confirmed]' : '';
+  // The moment's own label, so a debunked claim is not sent out as "reported".
+  const label = confidenceLabel(item.confidence);
+  const qualifier = label ? ` [${label.toLowerCase()}]` : '';
   return {
-    title: `${item.title} — ${era.name} · Long Live`,
+    // The title is all some share targets show, so the qualifier leads it too.
+    title: `${qualifiedHeadline(item)} — ${era.name} · Long Live`,
     text: `${item.title} (${era.name}, ${item.dateLabel})${qualifier} — ${truncate(item.summary, SHARE_SUMMARY_MAX)}`,
   };
 }
@@ -209,8 +212,22 @@ export function topbarShareTarget(
  * links the web reads on mount (`AppProvider`'s `?item=`/`?lens=`/`?era=`
  * handling), instead of a second, driftable copy of this param mapping.
  */
+function storyUrl(baseUrl: string, slug: string): string {
+  const path = `/story/${encodeURIComponent(slug)}`;
+  try {
+    return new URL(path, baseUrl).href;
+  } catch {
+    return path;
+  }
+}
+
 export function buildShareUrl(target: ShareTarget, baseUrl: string): string {
   const base = baseUrl.replace(/\/$/, '');
+  // A curated moment is shared by its own page, the address a recipient can
+  // open and a search engine can index (docs/specs/2026-12-12-findable-pages.md
+  // §8). It sits at the site's root whatever path the reader is on. A live news
+  // item has no page, so it keeps the reader's `?item=` link.
+  if (target.kind === 'item' && target.slug) return storyUrl(baseUrl, target.slug);
   if (target.kind === 'item') return `${base}?item=${encodeURIComponent(target.itemId)}`;
   if (target.kind === 'lens') return `${base}?lens=${encodeURIComponent(target.lensId)}`;
   if (target.kind === 'era') return `${base}?era=${encodeURIComponent(target.eraId)}`;

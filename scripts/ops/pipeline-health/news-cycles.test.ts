@@ -65,6 +65,58 @@ describe('N5 sources', () => {
     expect(n5(hourly(8, 0.5, (i) => ({ sourceWarnings: i < 3 ? 1 : 0 })))).toMatchObject({ level: 'yellow', line: expect.stringContaining('; 3 of the last 6 cycles had source warnings') });
     expect(n5(hourly(8, 0.5, (i) => ({ sourceWarnings: i < 2 ? 1 : 0 }))).level).toBe('green');
   });
+  it('names every source down over 48h in the newest cycle, yellow even with the rest healthy', () => {
+    const r = n5(hourly(8, 0.5, (i) => (i === 0 ? { sourcesPolled: 24, sourceWarnings: 1, deadSources: { republic_records_press_feed: 5, mtv_youtube_channel: -1 } } : {})));
+    expect(r).toMatchObject({ level: 'yellow', line: expect.stringContaining('; no success in over 48h: republic_records_press_feed 5d, mtv_youtube_channel (no success on record)') });
+    expect(n5(hourly(2, 0.5, () => ({ deadSources: { mtv: 3 } }))).level).toBe('yellow');
+    expect(n5(hourly(8, 0.5, (i) => (i > 0 ? { deadSources: { mtv: 3 } } : { deadSources: {} }))).level).toBe('green');
+  });
+  it('is red when a whole source group has had no success for 24h in the newest 2 cycles', () => {
+    const group = (hours: number, from = 0, to = 2) => n5(hourly(8, 0.5, (i) => ({ sourceGroupHours: { google_news: 0, youtube: i >= from && i < to ? hours : 0 } })));
+    expect(group(24)).toMatchObject({ level: 'red', line: expect.stringContaining('every source in a group has failed for over 24h: youtube 24h; 26 polled') });
+    expect(group(-1)).toMatchObject({ level: 'red', line: expect.stringContaining('youtube (no success on record)') });
+    expect(group(23).level).toBe('green');
+    expect(group(60, 1, 3).level).toBe('green');
+  });
+  it('is not red for one failure after a late worker or a new source\'s first fetch', () => {
+    for (const hours of [30, -1]) {
+      expect(n5(hourly(8, 0.5, (i) => ({ sourceGroupHours: { google_news: i === 0 ? hours : 0 } }))).level).toBe('green');
+      expect(n5(hourly(8, 0.5, (i) => (i === 0 ? { sourceGroupHours: { google_news: hours } } : {}))).level).toBe('green');
+    }
+  });
+  it('is yellow for a feed newly silent in the newest 3 cycles, and names an empty one', () => {
+    const silent = (from: number, to: number, n = 8) => n5(hourly(n, 0.5, (i) => ({ silentSources: i >= from && i < to ? { wwd: 18, republic: 0 } : {} })));
+    expect(silent(0, 3)).toMatchObject({ level: 'yellow', line: expect.stringContaining('; answers but publishes nothing new: republic (lists no items), wwd 18d') });
+    expect(silent(0, 2).level).toBe('green');
+    expect(silent(1, 8).level).toBe('green');
+    expect(silent(0, 3, 4).level).toBe('yellow');
+  });
+  it('goes back to green after 6 days of the same silence but still names the feed', () => {
+    const week = (startedH: number) => n5(hourly(160, 0.5, (i) => ({ silentSources: i < startedH ? { wwd: 18 } : {} })));
+    expect(week(100).level).toBe('yellow');
+    expect(week(160)).toMatchObject({ level: 'green', line: expect.stringContaining('; long silent: wwd 18d') });
+  });
+  it('only names a feed that was already silent for 60 days, but not its silent group', () => {
+    const ama = (over: object = {}) => n5(hourly(8, 0.5, () => ({ silentSources: { ama: 199 }, ...over })));
+    expect(ama()).toMatchObject({ level: 'green', line: expect.stringContaining('; long silent: ama 199d') });
+    expect(ama({ groupsWithoutNews: { youtube: 1 } }).level).toBe('yellow');
+    expect(n5(hourly(8, 0.5, () => ({ silentSources: { ama: 59 } }))).level).toBe('yellow');
+  });
+  it('treats a new silence as new despite one empty answer 6 to 7 days earlier', () => {
+    expect(n5(hourly(168, 0.5, (i) => ({ silentSources: i < 3 || i === 150 ? { gn: 0 } : {} })))).toMatchObject({ level: 'yellow', line: expect.stringContaining('publishes nothing new: gn (lists no items)') });
+  });
+  it('is yellow with no time limit while a whole group has nothing new, through failed fetches', () => {
+    const group = (over: (i: number) => Stats, n = 168) => n5(hourly(n, 0.5, (i) => ({ groupsWithoutNews: over(i) })));
+    expect(group(() => ({ google_news: 1 }))).toMatchObject({ level: 'yellow', line: expect.stringContaining('; no source in a whole group has anything new: google_news') });
+    expect(group((i) => ({ google_news: i < 3 ? 0 : 1 })).level).toBe('yellow');
+    expect(group((i) => (i < 2 ? { google_news: 1 } : {})).level).toBe('green');
+    expect(group((i) => (i === 1 ? {} : { google_news: 1 })).level).toBe('green');
+    expect(group(() => ({ google_news: 0 })).level).toBe('green');
+  });
+  it('ignores cycles from before the new fields existed', () => {
+    expect(n5(hourly(160, 0.5, (i) => (i < 5 ? { silentSources: { wwd: 18 } } : {}))).level).toBe('yellow');
+    expect(n5(hourly(8, 0.5, () => ({ silentSources: null, sourceGroupHours: 'x' }))).level).toBe('green');
+  });
   it('is red when the newest 2 cycles polled 0 sources, even in a young file', () => {
     expect(n5(hourly(8, 0.5, (i) => ({ sourcesPolled: i < 2 ? 0 : 26 })))).toMatchObject({ level: 'red', line: 'News sources: 0 polled in each of the newest 2 cycles' });
     expect(n5(hourly(2, 0.5, () => ({ sourcesPolled: 0 }))).level).toBe('red');
@@ -97,6 +149,7 @@ describe('N6 news flow', () => {
     const quiet = hourly(40, 0.5, () => ({ newStories: 1, extracted: 0, mergeReleased: 0, dedupeMerged: 0 }));
     expect(n6(quiet, NOW)).toMatchObject({ level: 'yellow', line: expect.stringContaining('; 48h: 40 new stories but none published, merged or released') });
     expect(n6(hourly(40, 0.5, (i) => ({ newStories: 1, dedupeMerged: i === 30 ? 1 : 0 })), NOW).level).toBe('info');
+    expect(n6(hourly(40, 0.5, () => ({ newStories: 1, extracted: 1, itemsPublished: 0 })), NOW)).toMatchObject({ level: 'yellow', line: expect.stringContaining(' 0 published as new items') });
     expect(n6(hourly(19, 0.5, () => ({ newStories: 1 })), NOW).level).toBe('info');
     expect(n6(hourly(40, 0.5, (i) => ({ newStories: 1, mergeReleased: i === 30 ? 1 : 0 })), NOW).level).toBe('info');
   });

@@ -1,5 +1,12 @@
 export const N1_YELLOW_H = 30;
 export const N1_RED_H = 60;
+/** Past N1_RED_H, N1 is red only when the worker checked fewer stories than this in the window (decision 2026-12-12). */
+export const N1_JUDGED_WINDOW_H = 48;
+export const N1_MIN_JUDGED = 5;
+export const N1_QUIET_YELLOW_D = 7;
+/** Important stories found after the newest item and not published: this many turns N1 yellow past N1_RED_H. */
+export const N1_BLOCKED_YELLOW = 3;
+export const N1_BLOCKED_AFTER_H = 1;
 
 export const N3_YELLOW_SHARE = 0.3;
 export const N3_RED_SHARE = 0.15;
@@ -23,6 +30,19 @@ export const N5_ZERO_RED_CYCLES = 2;
 export const N5_DROP_SHARE = 0.7;
 export const N5_MIN_MEDIAN = 5;
 export const N5_WARNINGS_YELLOW = 3;
+export const N5_GROUP_RED_H = 24;
+// In a row: one failure after a late worker, or a new source's first fetch, is not an outage.
+export const N5_GROUP_RED_CYCLES = 2;
+// A silent or empty feed colours the light only when it is in all of the newest 3 cycles (one odd
+// answer is not silence) and for its first 6 days. After that it is still named, without a colour: a
+// feed that stopped for good must not keep the page yellow. "Same silence" means silent in most of the
+// file's cycles, so one odd answer a week ago does not make a new silence old. The stats file holds 7
+// days. A whole group gone silent has no such limit: it stays yellow until YELLOW_TO_RED_DAYS.
+export const N5_SILENT_CYCLES = 3;
+export const N5_SILENT_NEW_DAYS = 6;
+export const N5_SILENT_OLD_SHARE = 0.8;
+// Silent this long when the checks first see it means out of season, not broken (the AMAs channel uploads once a year).
+export const N5_SILENT_LONG_DAYS = 60;
 
 export const N6_WINDOW_H = 24;
 export const N6_QUIET_WINDOW_H = 48;

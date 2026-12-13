@@ -38,6 +38,9 @@ import {
 } from './lib/longlive-sync-shared.mjs';
 import { runMain } from './lib/cli.mjs';
 import { baseMomentId, claimMomentId } from './lib/moment-ids.mjs';
+import { coveredByOf } from './lib/covered-by.mjs';
+import { loadLedger, loadTree, storyNamesByRow } from './lib/seed-moments.mjs';
+import { publishedOnFrom } from './lib/published-on.mjs';
 
 // slugify now lives in the dependency-free shared module (so the content-engine
 // can import it without @supabase/supabase-js); re-exported here because
@@ -60,6 +63,7 @@ export { CONFIDENCE_VALUES, LOCATION_SPECIFICITY, MILESTONE_KINDS, RESOLVED_RUMO
 
 const SEED_DIR = path.join(ROOT, 'supabase', 'seed', 'content');
 const OUT_FILE = path.join(ROOT, 'apps', 'web', 'lib', 'longlive', 'content-vault.generated.ts');
+const LEDGER_OUT_FILE = path.join(ROOT, 'apps', 'web', 'lib', 'longlive', 'story-ledger.generated.ts');
 
 // Same column list as packages/core/src/vault.ts's Tier 0 skeleton fetch —
 // keep these in sync if that query changes.
@@ -313,7 +317,9 @@ const IMAGE_KINDS = new Set(['primary', 'reference', 'archival']);
  * may also carry an explicit `caption`/`kind` — unknown kinds default to
  * 'archival' so a stand-in never silently reads as the real photo). De-dupes
  * by url; when a photo repeats the thumbnail url its credit/caption are
- * merged into the primary instead of being dropped. Returns undefined (field
+ * merged into the primary instead of being dropped, and if the seed marks that
+ * same picture `reference` it stays a reference photo: a stand-in is never the
+ * moment's real photo because it is also the thumbnail. Returns undefined (field
  * omitted) when there is no imagery at all — the engine's build() then falls
  * back to era art. Exported for unit tests.
  */
@@ -333,6 +339,7 @@ export function imagesFrom(thumbnailUrl, photos) {
       existing.credit ??= credit;
       existing.caption ??= caption;
       existing.focalPoint ??= focalPoint;
+      if (p.kind === 'reference') existing.kind = 'reference';
     } else {
       byUrl.set(p.url, {
         url: p.url,
@@ -405,6 +412,7 @@ export function addItem(
     thumbnailUrl,
     photos,
     slug,
+    aliases,
     tags,
     threadIds,
     video,
@@ -419,6 +427,8 @@ export function addItem(
     hiddenClue,
     milestone,
     pullQuote,
+    publishedOn,
+    coveredBy,
   },
 ) {
   const eraId = SLUG_TO_ERA_ID[eraSlug] ?? eraSlug;
@@ -464,6 +474,7 @@ export function addItem(
   (byEra[eraId] ??= []).push({
     id,
     slug: typeof slug === 'string' && slug ? slug : undefined,
+    aliases: Array.isArray(aliases) && aliases.length > 0 ? aliases : undefined,
     date,
     dateLabel,
     title,
@@ -494,6 +505,8 @@ export function addItem(
     milestone: milestoneFrom(milestone, slug),
     // Thread-card pull-quote (stage 3): a caption/lyric/statement string.
     pullQuote: typeof pullQuote === 'string' && pullQuote.trim() ? pullQuote.trim() : undefined,
+    publishedOn: publishedOnFrom(publishedOn),
+    coveredBy: coveredByOf({ coveredBy }) ?? undefined,
     relatedIds: relatedIdsFrom(relatedIds),
     threadIds: threadIdsFrom(threadIds),
     significance: significanceFrom(significance),
@@ -676,6 +689,8 @@ export function seedItemToInput(item) {
     hiddenClue: item.hiddenClue ?? null,
     milestone: item.milestone ?? null,
     pullQuote: item.pullQuote ?? null,
+    publishedOn: item.publishedOn ?? null,
+    coveredBy: item.coveredBy ?? null,
   };
 }
 
@@ -685,13 +700,18 @@ async function fetchFromLocalFiles() {
 
   const byEra = {};
   const seenIdsByEra = {};
+  // A story's names (docs/specs/2026-12-12-findable-pages.md §3): its slug, which
+  // a row has here even before the stamper has written it down, and the names it
+  // used to go by, so a link that carries one still opens it.
+  const names = storyNamesByRow(await loadTree());
 
   for (const file of files) {
     const mod = await import(pathToFileURL(path.join(SEED_DIR, file)).href);
     const { eraSlug, items } = mod.default;
 
-    for (const item of items) {
-      addItem(byEra, seenIdsByEra, item.eraSlug ?? eraSlug, seedItemToInput(item));
+    for (const [index, item] of items.entries()) {
+      const { slug, aliases } = names.get(`${file}#${index}`) ?? {};
+      addItem(byEra, seenIdsByEra, item.eraSlug ?? eraSlug, { ...seedItemToInput(item), slug, aliases });
     }
   }
 
@@ -734,6 +754,7 @@ export function buildOutputSource(byEra) {
   lines.push('type VaultRawItem = {');
   lines.push('  id: string;');
   lines.push('  slug?: string;');
+  lines.push('  aliases?: string[];');
   lines.push('  date: string;');
   lines.push('  dateLabel: string;');
   lines.push('  title: string;');
@@ -747,6 +768,8 @@ export function buildOutputSource(byEra) {
   lines.push('  hiddenClue?: HiddenClue;');
   lines.push('  milestone?: { id: string; label: string; kind: MilestoneKind };');
   lines.push('  pullQuote?: string;');
+  lines.push('  publishedOn?: string;');
+  lines.push('  coveredBy?: string;');
   lines.push('  relatedIds?: string[];');
   lines.push('  threadIds?: LensId[];');
   lines.push("  significance?: 'defining' | 'notable';");
@@ -763,6 +786,7 @@ export function buildOutputSource(byEra) {
       lines.push('    {');
       lines.push(`      id: ${esc(it.id)},`);
       if (it.slug) lines.push(`      slug: ${esc(it.slug)},`);
+      if (it.aliases) lines.push(`      aliases: [${it.aliases.map(esc).join(', ')}],`);
       lines.push(`      date: ${esc(it.date)},`);
       lines.push(`      dateLabel: ${esc(it.dateLabel)},`);
       lines.push(`      title: ${esc(it.title)},`);
@@ -813,6 +837,10 @@ export function buildOutputSource(byEra) {
       if (it.pullQuote) {
         lines.push(`      pullQuote: ${esc(it.pullQuote)},`);
       }
+      if (it.publishedOn) {
+        lines.push(`      publishedOn: ${esc(it.publishedOn)},`);
+      }
+      if (it.coveredBy) lines.push(`      coveredBy: ${esc(it.coveredBy)},`);
       if (it.relatedIds && it.relatedIds.length) {
         lines.push(`      relatedIds: [${it.relatedIds.map(esc).join(', ')}],`);
       }
@@ -902,6 +930,27 @@ export function buildOutputSource(byEra) {
   return lines.join('\n');
 }
 
+/**
+ * The names the story ledger withdrew for good (spec §4.3), as their own small
+ * module: the request proxy answers 410 for them and must not carry the vault.
+ */
+export function buildLedgerSource(gone) {
+  const lines = [
+    '// AUTO-GENERATED by scripts/sync-longlive-content.mjs from supabase/seed/story-ledger.mjs. Do not edit.',
+    '',
+    '/** Story names withdrawn for good: `/story/<name>` answers 410 (apps/web/proxy.ts). */',
+    'export const STORY_GONE: Record<string, { on: string; reason: string; era?: string }> = {',
+  ];
+  for (const name of Object.keys(gone).sort()) {
+    const { on, reason, era } = gone[name] ?? {};
+    const parts = [`on: ${esc(String(on ?? ''))}`, `reason: ${esc(String(reason ?? ''))}`];
+    if (typeof era === 'string' && era) parts.push(`era: ${esc(era)}`);
+    lines.push(`  ${esc(name)}: { ${parts.join(', ')} },`);
+  }
+  lines.push('};', '');
+  return lines.join('\n');
+}
+
 async function main() {
   await loadWebEnvLocal();
   const byEra = preferDbSource()
@@ -910,6 +959,7 @@ async function main() {
 
   const source = buildOutputSource(byEra);
   await writeFile(OUT_FILE, source, 'utf-8');
+  await writeFile(LEDGER_OUT_FILE, buildLedgerSource((await loadLedger()).gone), 'utf-8');
 
   const total = Object.values(byEra).reduce((n, arr) => n + arr.length, 0);
   console.log(`Synced ${total} items across ${Object.keys(byEra).length} eras -> ${path.relative(ROOT, OUT_FILE)}`);

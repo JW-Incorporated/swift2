@@ -29,6 +29,20 @@ describe('sharePayloadForTarget', () => {
     });
   });
 
+  it('shares a moment that has a slug by its story page, with the same words', () => {
+    const slugged = { ...item, id: 'vault-fearless-the-interrupted-speech', slug: 'the-interrupted-speech' };
+    const withSlug = { ...data, getContentItem: (id: string) => (id === slugged.id ? (slugged as never) : undefined) };
+    expect(sharePayloadForTarget({ kind: 'item', itemId: slugged.id }, baseUrl, withSlug)).toEqual({
+      title: 'The interrupted speech — Fearless · Long Live',
+      text: 'The interrupted speech (Fearless, September 2009) — A defining public turning point.',
+      url: 'https://www.longlivets.com/story/the-interrupted-speech',
+    });
+    // From a page that is not the front door, the link is still the story's own address.
+    expect(sharePayloadForTarget({ kind: 'item', itemId: slugged.id }, 'https://www.longlivets.com/privacy', withSlug).url).toBe(
+      'https://www.longlivets.com/story/the-interrupted-speech',
+    );
+  });
+
   it('keeps an era share target specific and canonical', () => {
     const era = getEra('fearless');
 

@@ -46,6 +46,10 @@ npm run build --workspace @swift2/web
 **CI gates — safe, no prod (these must pass; CI runs them):**
 ```
 npm run validate:content # seed content vs DB constraints (category/month/length/era)
+npm run check:story-urls # story names are permanent: every id, slug and alias main published still
+                         # opens its story (compares with where your branch left main; --base <ref>)
+npm run stamp:moments    # not a gate, the fix for the one above: writes a slug and publishedOn into any new moment without them, and a ledger alias for an
+                         # id or slug an edit left behind (supabase/seed/story-ledger.mjs)
 npm run check:content-bundle # builds the mobile content bundle twice: schema-validates every
                              # entry and fails on any hash drift. Runs in BOTH CI jobs, so a
                              # content-only PR can't ship a bundle the installed apps reject.

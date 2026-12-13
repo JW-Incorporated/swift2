@@ -1,18 +1,19 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { dropCuratedVideos } from '../sources/curated-videos';
+import { runStats } from '../run-stats';
+import { normalizeItems, toStorable } from '../sources/normalize-items';
 import { getAdapter } from '../sources/registry';
 import { filterRelevantItems } from '../sources/relevance';
 import { resolveGoogleNewsItem } from '../sources/resolve-google-news';
-import { isBlockedError, isUpstreamError, isYouTubeFeedUrl } from '../sources/retry';
-import type { SourceAdapter } from '../sources/types';
+import { SourceSetupError, type NewsSourceRow, type SourceAdapter } from '../sources/types';
+import { daysDown, deadSourceKey, reasonOf, validTimestamp, withDeadline } from './source-health';
+import { GroupHealth, silentDays } from './source-silence';
 
 export interface CycleOptions {
   primary?: boolean;
   adapterFor?: (sourceType: string) => SourceAdapter | undefined;
 }
 
-const ESCALATION_THRESHOLD = 3;
-const ESCALATION_MIN_MS = 3 * 3_600_000;
 const BASE_COLUMNS = 'id, name, source_type, config, last_polled_at';
 const TRACKED_COLUMNS = `${BASE_COLUMNS}, consecutive_failures, last_ok_at`;
 
@@ -33,25 +34,44 @@ function isMissingErrorStateColumn(error: { message: string; code?: string }): b
   );
 }
 
+/** Fetches one source and shapes its items into news_raw_item rows. Anything it throws is this source's failure. */
+async function rowsFrom(adapter: SourceAdapter, source: NewsSourceRow, primary: boolean) {
+  const fetched = normalizeItems(await withDeadline(adapter.fetch(source)), toStorable);
+  const relevant = dropCuratedVideos(filterRelevantItems(source.config, fetched));
+  const items = source.sourceType === 'google_news' && !primary
+    ? await Promise.all(relevant.map((item) => resolveGoogleNewsItem(item)))
+    : relevant;
+  const rows = items.map((item) => ({
+    source_id: source.id,
+    external_id: item.externalId,
+    url: item.url,
+    title: item.title,
+    snippet: item.snippet ?? '',
+    author: item.author ?? null,
+    published_at: validTimestamp(item.publishedAt),
+    image_url: item.imageUrl ?? null,
+    publisher: item.publisher ?? null,
+    publisher_url: item.publisherUrl ?? null,
+    resolved_tier: 'resolvedTier' in item ? item.resolvedTier : null,
+  }));
+  return { rows, silent: silentDays({ source_type: source.sourceType, config: source.config }, fetched) };
+}
+
 interface IngestResult {
   sourcesPolled: number;
   itemsIngested: number;
   errors: string[];
-  /** Upstream HTTP/network failures of a single source — logged, never exit 1. */
+  /** Failures of a single source — logged, never exit 1. */
   warnings: string[];
+  /** Sources with no success in >48h: name slug -> whole days down. Published in the cycle stats. */
+  deadSources: Record<string, number>;
+  /** Feeds that answer but publish nothing: name slug -> days silent, 0 = listed no items. Published too. */
+  silentSources?: Record<string, number>;
+  /** Source group -> hours since any of its enabled, not silent sources worked (-1 = never). Published too; normal cycle only. */
+  sourceGroupHours?: Record<string, number>;
+  /** Source groups that delivered nothing this cycle -> how many of their sources answered silently. Same lanes. */
+  groupsWithoutNews?: Record<string, number>;
 }
-
-// last_polled_at is only written after a successful fetch, so it is the
-// per-source last-success timestamp.
-const STALE_SOURCE_MS = 48 * 3_600_000;
-// Past this bar a source is dead, not stale: nothing in this repo can fix an
-// upstream feed that has 404'd for a fortnight, so the 48h rule above would
-// just redden every run forever (issue #7062 — the UMG press feed did exactly
-// that for 12 days, and with it every news-triage run downstream). A dead
-// source stays in `warnings`, surfaced as ::warning by index.ts, and the first
-// successful fetch resets both signals and restores normal escalation.
-const DEAD_SOURCE_MS = 14 * 24 * 3_600_000;
-const DEAD_SOURCE_FAILURES = 24;
 
 /** Ingests one cycle and returns selected source ids, or null when source loading fails. */
 export async function runIngestStage(
@@ -81,7 +101,10 @@ export async function runIngestStage(
     : (sources ?? []);
   const adapterFor = options.adapterFor ?? getAdapter;
   let failedFetches = 0;
+  const groups = new GroupHealth();
+  const silentSources = (result.silentSources ??= {});
   for (const source of selected) {
+    groups.seen(source, source.last_ok_at ?? source.last_polled_at);
     const adapter = adapterFor(source.source_type);
     if (!adapter) {
       result.errors.push(
@@ -89,46 +112,33 @@ export async function runIngestStage(
       );
       continue;
     }
-    let fetched: Awaited<ReturnType<SourceAdapter['fetch']>>;
+    const adapterSource: NewsSourceRow = {
+      id: source.id,
+      name: source.name,
+      sourceType: source.source_type,
+      config: source.config ?? {},
+    };
+    let read: Awaited<ReturnType<typeof rowsFrom>>;
+    const malformedBefore = runStats.itemsMalformed;
     try {
-      fetched = await adapter.fetch({
-        id: source.id,
-        name: source.name,
-        sourceType: source.source_type,
-        config: source.config ?? {},
-      });
+      read = await rowsFrom(adapter, adapterSource, options.primary === true);
     } catch (fetchError) {
-      const message = `ingest failed for "${source.name}": ${(fetchError as Error).message}`;
-      const lastOk = source.last_polled_at ? Date.parse(source.last_polled_at) : NaN;
-      const stale = !(Date.now() - lastOk < STALE_SOURCE_MS);
-      const upstream = isUpstreamError(fetchError) || isBlockedError(fetchError);
-      const newFailures = ((source.consecutive_failures as number | undefined) ?? 0) + 1;
-      const okAt = source.last_ok_at ? Date.parse(source.last_ok_at) : NaN;
-      const noRecentSuccess = Number.isNaN(okAt) || Date.now() - okAt >= ESCALATION_MIN_MS;
-      // YouTube's feed server answers 404/500 to every feed for hours at a
-      // stretch (recurring since late 2025, no status page; retry.ts already
-      // waits it out within a cycle). 2026-11-10 it outlasted the 3h/3-cycle
-      // escalation and turned every hourly run red with nothing to fix, so a
-      // YouTube feed never escalates on the counter — only the 48h stale rule
-      // above can fail the run for it. A 403 is a block, not the flake, and
-      // still escalates.
-      const knownFlaky = isUpstreamError(fetchError) && isYouTubeFeedUrl(String(source.config?.url ?? ''));
-      const repeated = tracking && !knownFlaky && newFailures >= ESCALATION_THRESHOLD && noRecentSuccess;
-      // Never succeeded at all (no last_ok_at) plus the failure bar is also dead.
-      const deadFor = Number.isNaN(okAt) ? Infinity : Date.now() - okAt;
-      const presumedDead = tracking && newFailures >= DEAD_SOURCE_FAILURES && deadFor >= DEAD_SOURCE_MS;
-      if (!upstream) {
+      const message = `ingest failed for "${source.name}": ${reasonOf(fetchError)}`;
+      const newFailures = (source.consecutive_failures ?? 0) + 1;
+      // One source is never the cycle's fault, however it fails and for however
+      // long: only a setup fault (our config or database) or a majority of
+      // sources failing (below) reddens the run. A source with no success in
+      // >48h is named in the cycle stats, which the status page check N5 shows.
+      const down = daysDown(source.last_ok_at ?? source.last_polled_at);
+      if (fetchError instanceof SourceSetupError) {
         result.errors.push(message);
-      } else if (presumedDead) {
-        result.warnings.push(
-          `${message} (presumed dead: ${newFailures} consecutive failures, no success in >${DEAD_SOURCE_MS / 86_400_000}d — fix or disable the source)`,
-        );
-      } else if (stale) {
-        result.errors.push(`${message} (no success in >48h)`);
-      } else if (repeated) {
-        result.errors.push(`${message} (${newFailures} consecutive failures)`);
-      } else {
+      } else if (down === null) {
         result.warnings.push(message);
+      } else {
+        result.deadSources[deadSourceKey(source.name)] = down;
+        result.warnings.push(
+          `source-dead: ${message} (no success in >48h${tracking ? `, ${newFailures} consecutive failures` : ''} — fix or disable the source)`,
+        );
       }
       if (tracking) {
         const { error: counterError } = await db
@@ -142,36 +152,31 @@ export async function runIngestStage(
       failedFetches++;
       continue;
     }
+    const { rows, silent } = read;
+    const malformed = runStats.itemsMalformed - malformedBefore;
+    if (malformed > 0) {
+      // Counted in the cycle stats too, but not a source failure: the source still works.
+      console.warn(`::warning title=source-items-dropped::${malformed} malformed item(s) from "${source.name}" dropped`);
+    }
+    // From here on a failure is our database's, so it fails the run.
     try {
-      const relevant = dropCuratedVideos(filterRelevantItems(source.config ?? {}, fetched));
-      if (relevant.length > 0) {
-        const items = source.source_type === 'google_news' && !options.primary
-          ? await Promise.all(relevant.map((item) => resolveGoogleNewsItem(item)))
-          : relevant;
-        const rows = items.map((item) => ({
-          source_id: source.id,
-          external_id: item.externalId,
-          url: item.url,
-          title: item.title,
-          snippet: item.snippet ?? '',
-          author: item.author ?? null,
-          published_at: item.publishedAt ?? null,
-          image_url: item.imageUrl ?? null,
-          publisher: item.publisher ?? null,
-          publisher_url: item.publisherUrl ?? null,
-          resolved_tier: 'resolvedTier' in item ? item.resolvedTier : null,
-        }));
+      let stored = true;
+      if (rows.length > 0) {
         const { error: upsertError } = await db
           .from('news_raw_item')
           .upsert(rows, { onConflict: 'source_id,external_id', ignoreDuplicates: true });
         if (upsertError) {
+          stored = false;
           result.errors.push(`raw_item upsert failed for "${source.name}": ${upsertError.message}`);
         } else {
           result.itemsIngested += rows.length;
         }
       }
+      if (stored) await adapter.onStored?.(adapterSource);
       result.sourcesPolled++;
       const nowIso = new Date().toISOString();
+      if (silent !== null) silentSources[deadSourceKey(source.name)] = silent;
+      if (stored) groups.answered(source, silent !== null);
       await db
         .from('news_source')
         .update(
@@ -181,8 +186,12 @@ export async function runIngestStage(
         )
         .eq('id', source.id);
     } catch (stageError) {
-      result.errors.push(`ingest failed for "${source.name}": ${(stageError as Error).message}`);
+      result.errors.push(`ingest failed for "${source.name}": ${reasonOf(stageError)}`);
     }
+  }
+  if (!options.primary) {
+    result.sourceGroupHours = groups.hours();
+    result.groupsWithoutNews = groups.withoutNews();
   }
   if (selected.length > 0 && failedFetches * 2 > selected.length) {
     if (failedFetches === selected.length) {

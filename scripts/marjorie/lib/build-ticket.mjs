@@ -8,6 +8,16 @@ const NEXT_DYNAMIC_SEGMENT =
   /^(?:\[[A-Za-z0-9_-]+\]|\[\.\.\.[A-Za-z0-9_-]+\]|\[\[\.\.\.[A-Za-z0-9_-]+\]\])$/;
 const TICKET_STRUCTURE =
   /[\r\n]|\*\*(?:Expected|Where|Size|Acceptance criteria|Reporter said|From (?:a site submission|watchdog alert|founder chat|Marjorie's weekly growth review))\*\*|<!-- marjorie-build:/;
+// Marjorie's greenlight (#7505) needs the ticket to say it has none of these.
+const OWNER_ONLY = ['spending', 'new account', 'data deletion'];
+export const OWNER_ONLY_NONE = 'Owner-only parts: none (no spending, no new account, no data deletion)';
+function ownerOnlyLine(parts) {
+  if (parts === undefined) return [];
+  if (!Array.isArray(parts) || parts.some((part) => !OWNER_ONLY.includes(part))) {
+    throw new Error(`ownerOnly must be a list of: ${OWNER_ONLY.join(', ')} (or [] for none)`);
+  }
+  return [parts.length ? `Owner-only parts: ${parts.join(', ')}` : OWNER_ONLY_NONE];
+}
 export const AUSTIN_PATH_ALLOWLIST = Object.freeze(['apps/web/', 'packages/', 'docs/']);
 export const AUSTIN_PATH_EXCLUSIONS = Object.freeze({
   prefixes: [
@@ -174,6 +184,7 @@ export function renderBuildTicket(input = {}) {
   const reporter = String(input.reporterSaid ?? '').trim();
   if (reporter) sections.push(`**Reporter said**\n${quoteVerbatim(reporter)}`);
   sections.push(`<!-- marjorie-build: size=${size} source=${source} -->`);
+  sections.push(...ownerOnlyLine(input.ownerOnly));
   const sourceContext = requiredText(input.sourceContext, 'sourceContext');
   if (/[\r\n]/.test(sourceContext)) {
     throw new Error('sourceContext must be one nonempty line');

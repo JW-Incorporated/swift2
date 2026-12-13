@@ -3,7 +3,7 @@ import { outletLabel, passesCurrentItemQualityGate } from '@swift2/shared';
 import { resolveAnchor } from './anchor-date';
 import { formatRelativeTime } from './format';
 import type { EraFeedEntry } from './era-feed';
-import type { VideoNote } from './types';
+import type { ContentItem, VideoNote } from './types';
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 
@@ -213,7 +213,7 @@ export function pickBannerCandidate(
 export const CURRENT_ITEM_STATUS_COPY: Record<CurrentItemStatus, { label: string; blurb: string }> = {
   rumor: {
     label: 'Rumor — unconfirmed',
-    blurb: 'Circulating among fans, not yet reported by a news outlet.',
+    blurb: 'Unverified talk. Not confirmed by Taylor, her team, or an official source.',
   },
   reported: {
     label: 'Reported — not confirmed',
@@ -233,28 +233,102 @@ export const CURRENT_ITEM_STATUS_COPY: Record<CurrentItemStatus, { label: string
   },
 };
 
+/** Which statuses are named wherever a live item's headline is printed (owner
+ * 2026-12-13: a rumor, never `reported` or `confirmed`). `debunked` and `faded`
+ * are named too, so a claim that fell through is never printed as plain fact. A
+ * Record, so a new status has to be decided here. */
+const ROW_NAMES_STATUS: Record<CurrentItemStatus, boolean> = {
+  rumor: true,
+  reported: false,
+  confirmed: false,
+  debunked: true,
+  faded: true,
+};
+
+/** The label a live item's headline wears, in the words the opened item uses; undefined for none. */
+export function currentItemRowLabel(status: CurrentItemStatus): string | undefined {
+  return ROW_NAMES_STATUS[status] ? CURRENT_ITEM_STATUS_COPY[status].label : undefined;
+}
+
+/** A live headline for a place that is text only (a link preview, a spoken name):
+ * the label goes first, so no truncation can drop it. */
+export function currentItemHeadline(item: Pick<CurrentItem, 'headline' | 'status'>): string {
+  const label = currentItemRowLabel(item.status);
+  return label ? `${label}: ${item.headline}` : item.headline;
+}
+
+/** The line over a live item's headline, on its card and on its own page. A labelled
+ * item's outlet is a "source": "reported by" would read as a claim of fact. */
+export function currentItemSourceLine(item: CurrentItem): string {
+  const outlet = outletFor(item);
+  if (!outlet) return 'Live';
+  return `Live · ${currentItemRowLabel(item.status) ? 'source:' : 'reported by'} ${outlet}`;
+}
+
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** A moment counts as news only when it went live within this many days of the event. */
+const NEWS_LAG_MS = 30 * 24 * 60 * 60 * 1000;
+
+type PublishedMoment = Pick<ContentItem, 'date' | 'publishedOn' | 'sources'>;
+
+/** When a curated moment went live, or null when unknown or when it is a backfilled older story. */
+function newsPublishedMs(moment: PublishedMoment): number | null {
+  const published = Date.parse(moment.publishedOn ?? '');
+  const happened = Date.parse(moment.date);
+  return published - happened <= NEWS_LAG_MS ? published : null;
+}
+
+/** "today" / "yesterday" / "3 days ago" for a bare date, on the reader's own calendar. */
+function daysAgoLabel(dateMs: number, nowMs: number): string {
+  const now = new Date(nowMs);
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((today - dateMs) / (24 * 60 * 60 * 1000));
+  return days <= 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
+}
 
 /**
  * The masthead's "Updated Nh ago · N new this week" line (PLAN.md Stage 5) —
  * null when there's no live data yet, so the masthead keeps its static copy
  * rather than claiming freshness it can't back up.
+ *
+ * Covers both lanes: live items and curated `moments`. A moment counts by the
+ * day it went live (`publishedOn`), never by its event date, and a backfilled
+ * older story never counts. A story told in both lanes (a shared source link)
+ * counts once.
  */
 export function summarizeCurrentActivity(
   items: readonly CurrentItem[],
   nowMs: number,
+  moments: readonly PublishedMoment[] = [],
 ): { updatedLabel: string; newThisWeek: number } | null {
   if (items.length === 0) return null;
   const mostRecentMs = items.reduce((latest, it) => {
     const t = Date.parse(it.updatedAt);
     return Number.isNaN(t) ? latest : Math.max(latest, t);
   }, 0);
-  const updatedLabel =
-    mostRecentMs > 0 ? (formatRelativeTime(new Date(mostRecentMs).toISOString(), nowMs) ?? 'recently') : 'recently';
   const weekAgo = nowMs - WEEK_MS;
-  const newThisWeek = items.filter((it) => {
+  let newestMomentMs = 0;
+  let newMoments = 0;
+  const countedUrls = new Set<string>();
+  for (const moment of moments) {
+    const t = newsPublishedMs(moment);
+    if (t === null) continue;
+    newestMomentMs = Math.max(newestMomentMs, t);
+    if (t < weekAgo) continue;
+    newMoments++;
+    for (const source of moment.sources ?? []) if (source.url) countedUrls.add(source.url);
+  }
+  // A bare date has no time of day, so it wins only over a live edit from an earlier day.
+  const updatedLabel =
+    newestMomentMs > mostRecentMs
+      ? daysAgoLabel(newestMomentMs, nowMs)
+      : mostRecentMs > 0
+        ? (formatRelativeTime(new Date(mostRecentMs).toISOString(), nowMs) ?? 'recently')
+        : 'recently';
+  const newLive = items.filter((it) => {
     const t = Date.parse(it.observedOn);
-    return !Number.isNaN(t) && t >= weekAgo;
+    return !Number.isNaN(t) && t >= weekAgo && !it.sources.some((s) => countedUrls.has(s.url));
   }).length;
-  return { updatedLabel, newThisWeek };
+  return { updatedLabel, newThisWeek: newLive + newMoments };
 }

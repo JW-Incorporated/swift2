@@ -75,9 +75,11 @@ describe('generateMetadata (og:image selection)', () => {
     expect(meta.openGraph?.images).toMatchObject([{ url: '/api/og?lens=fashion' }]);
   });
 
+  // A moment is named by its slug in everything a preview writes: the slug is permanent, the id
+  // changes with the headline (docs/specs/2026-12-12-findable-pages.md §3.1).
   it('routes item, era, song, guide, and theories targets to their own cached OG cards', async () => {
-    await expect(metadataFor({ item: item.id })).resolves.toMatchObject({ openGraph: { images: [{ url: '/api/og?item=interrupted-speech' }] } });
-    await expect(metadataFor({ item: item.slug })).resolves.toMatchObject({ openGraph: { images: [{ url: '/api/og?item=interrupted-speech' }] } });
+    await expect(metadataFor({ item: item.id })).resolves.toMatchObject({ openGraph: { images: [{ url: '/api/og?item=interrupted-speech-slug' }] } });
+    await expect(metadataFor({ item: item.slug })).resolves.toMatchObject({ openGraph: { images: [{ url: '/api/og?item=interrupted-speech-slug' }] } });
     await expect(metadataFor({ era: 'fearless' })).resolves.toMatchObject({ openGraph: { images: [{ url: '/api/og?era=fearless' }] } });
     await expect(metadataFor({ song: trackKey('fearless', track) })).resolves.toMatchObject({ openGraph: { images: [{ url: `/api/og?song=${encodeURIComponent(trackKey('fearless', track))}` }] } });
     await expect(metadataFor({ guide: 'fearless' })).resolves.toMatchObject({ openGraph: { images: [{ url: '/api/og?guide=fearless' }] } });
@@ -86,7 +88,8 @@ describe('generateMetadata (og:image selection)', () => {
 
   it('sets og:url to the shared target, not the bare site', async () => {
     await expect(metadataFor({ era: 'fearless' })).resolves.toMatchObject({ openGraph: { url: '/?era=fearless' } });
-    await expect(metadataFor({ item: item.slug })).resolves.toMatchObject({ openGraph: { url: '/?item=interrupted-speech' } });
+    await expect(metadataFor({ item: item.slug })).resolves.toMatchObject({ openGraph: { url: '/?item=interrupted-speech-slug' } });
+    await expect(metadataFor({ item: item.id })).resolves.toMatchObject({ openGraph: { url: '/?item=interrupted-speech-slug' } });
     await expect(metadataFor({ lens: 'hidden-clues' })).resolves.toMatchObject({ openGraph: { url: '/?lens=hidden-clues' } });
   });
 
@@ -97,7 +100,7 @@ describe('generateMetadata (og:image selection)', () => {
 
   it('gives deep-link card images 1200x630 dimensions and target alt text', async () => {
     const meta = await metadataFor({ item: item.id });
-    const image = { url: '/api/og?item=interrupted-speech', width: 1200, height: 630, alt: 'Long Live card: The interrupted speech (Fearless · September 2009)' };
+    const image = { url: '/api/og?item=interrupted-speech-slug', width: 1200, height: 630, alt: 'Long Live card: The interrupted speech (Fearless · September 2009)' };
     expect(meta.openGraph?.images).toEqual([image]);
     expect(meta.twitter?.images).toEqual([image]);
     const lens = await metadataFor({ lens: 'hidden-clues' });

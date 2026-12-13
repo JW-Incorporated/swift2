@@ -1,54 +1,58 @@
 import type { MetadataRoute } from 'next';
-import { contentGeneratedAt } from '@swift2/experience';
+import { CURRENT_ERA_ID, contentGeneratedAt } from '@swift2/experience';
+import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
+import { eraPath, findableEntries } from '@/lib/longlive/findable';
 import { legalSitemapEntries } from '@/lib/longlive/legal';
 import '@/lib/longlive/vault-wiring';
 
-// Closes the #653 gap (Nils, 2026-07-15; still open as of 07-21 recheck):
-// sitemap.xml was a 404 in production.
+// Closes the #653 gap (Nils, 2026-07-15): sitemap.xml was a 404 in production.
 //
-// Deliberately lists only the one real URL: the whole experience (eras,
-// threads, individual moments) is client-rendered behind `/` with
-// `?item=`/`?lens=`/`?era=` query-param deep links (docs/longlive-
-// experience.md), not real per-surface routes a crawler can discover and
-// index separately. Listing those query-param variants here would be
-// dishonest — Next serves the identical shell HTML for all of them before
-// client hydration, so they'd read as duplicate content, not distinct
-// pages. Giving individual eras/moments their own real, server-rendered,
-// uniquely-titled URLs is a genuinely separate, larger project (see the
-// still-open architecture gap in docs/architecture.md re: the Vault),
-// not a sitemap-config fix.
+// Lists every real, server-rendered, uniquely-titled URL and nothing else
+// (docs/specs/2026-12-12-findable-pages.md):
 //
-// `/desk` and `/support` are the same kind of real, server-rendered,
-// uniquely-titled, indexable route (own canonical), so they are listed too.
+// - `/`, the experience.
+// - `/era/<id>` for each era (#7225) and `/story/<slug>` for each indexable
+//   story (#6306), from `findableEntries()`: the same lists the routes are
+//   generated from, so the sitemap and the routes cannot drift apart. A story
+//   below the indexing floor, a covered one, an alias and a withdrawn name are
+//   never listed.
+// - `/desk`, `/support`, and the legal pages once counsel has approved them
+//   (#800). While they are drafts they render `noindex`, and listing a
+//   `noindex` URL here would be a contradictory signal.
 //
-// The legal pages (#800) ARE real, server-rendered, uniquely-titled routes, so
-// they belong here — but only once counsel has approved them. While they are
-// drafts they render `noindex`, and listing a `noindex` URL in the sitemap is
-// exactly the contradictory signal the comment above is careful to avoid. The
-// entries appear automatically when `LEGAL_STATUS` flips to `'approved'`.
+// Query-param deep links (`?item=`, `?lens=`, `?era=`) are never listed: Next
+// serves the same shell HTML for all of them, with `/` as the canonical.
 //
-// `lastModified` is the content build stamp (`CONTENT_GENERATED_AT`, written
-// once by prebuild), never the time the sitemap happens to be rendered. With
-// no stamp (dev, tests) the field is omitted rather than guessed.
+// `lastModified` is only stated where it is true. `/` carries the content
+// build stamp (`CONTENT_GENERATED_AT`, written once by prebuild), because the
+// experience really does change with every content build; with no stamp (dev,
+// tests) it is omitted rather than guessed. A story carries the day it went
+// live (`publishedOn`) when that is on record, and an era the newest such day
+// among its stories. The static pages carry none: the stamp is the deploy
+// time, not the time that page last changed, and a `lastmod` that moves on
+// every deploy teaches a crawler to ignore the field.
 export default function sitemap(): MetadataRoute.Sitemap {
   const stamp = contentGeneratedAt();
-  const lastModified = stamp ? new Date(stamp) : undefined;
   return [
     {
-      url: 'https://www.longlivets.com/',
-      lastModified,
+      url: `${CANONICAL_ORIGIN}/`,
+      lastModified: stamp ? new Date(stamp) : undefined,
       changeFrequency: 'daily',
       priority: 1,
     },
+    ...findableEntries().map(({ path, lastModified }) => ({
+      url: `${CANONICAL_ORIGIN}${path}`,
+      lastModified: lastModified ? new Date(`${lastModified}T00:00:00Z`) : undefined,
+      changeFrequency: path === eraPath(CURRENT_ERA_ID) ? ('daily' as const) : ('monthly' as const),
+      priority: path.startsWith('/era/') ? 0.8 : 0.6,
+    })),
     ...['desk', 'support'].map((path) => ({
-      url: `https://www.longlivets.com/${path}`,
-      lastModified,
+      url: `${CANONICAL_ORIGIN}/${path}`,
       changeFrequency: 'yearly' as const,
       priority: 0.3,
     })),
     ...legalSitemapEntries().map((entry) => ({
       url: entry.url,
-      lastModified,
       changeFrequency: 'yearly' as const,
       priority: 0.3,
     })),
