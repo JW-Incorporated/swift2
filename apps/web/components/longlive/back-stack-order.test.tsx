@@ -15,9 +15,13 @@ const llId = () => (window.history.state as { llId?: number } | null)?.llId;
 // Waits for that pop and any buried-entry skip it chains, not for a fixed delay a loaded runner can outlast.
 const webBack = async () => {
   await act(async () => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const popped = new Promise((r) => window.addEventListener('popstate', r, { once: true }));
+    const stuck = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('history.back() fired no popstate within 10s')), 10_000);
+    });
     window.history.back();
-    await popped;
+    await Promise.race([popped, stuck]).finally(() => clearTimeout(timer));
     await waitForBackStackIdle();
   });
   await settle();

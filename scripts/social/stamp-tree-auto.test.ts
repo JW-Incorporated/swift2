@@ -177,7 +177,8 @@ describe('runCheckDrafts — credentials never reach the checker (L8)', () => {
 // committed fingerprint ledger) LFS downloads. So `main` went red on whatever had
 // been posted that week: photo reuse (#6686), the first-word cap (#7609), and 30s
 // timeouts once enough photos needed downloading. The live data has its own gates:
-// `npm run validate:social` in CI, and check-drafts on every social-draft PR.
+// `npm run validate:social` in CI (schema, libraries, fingerprint ledger format), and
+// check-drafts on every social-draft PR (photo reuse, openings, same-picture).
 //
 // check-drafts finds its data from its own location, so the fixture root links the
 // repo's code and node runs it with --preserve-symlinks: the same files, unmodified,
@@ -260,7 +261,8 @@ describe('stampTreeAuto — a real passing draft through the real check-drafts',
   const fixtureGate = (relPaths: string[], opts: Record<string, unknown>) =>
     runCheckDrafts(relPaths, {
       ...opts,
-      spawnImpl: (node: string, [, ...args]: string[], spawnOpts: object) => {
+      spawnImpl: (node: string, [script, ...args]: string[], spawnOpts: object) => {
+        expect(path.resolve(script)).toBe(path.join(ROOT, 'scripts', 'social', 'check-drafts.mjs'));
         const result = spawnSync(node, ['--preserve-symlinks', '--preserve-symlinks-main', '--import', NO_NETWORK, path.join(root, 'scripts', 'social', 'check-drafts.mjs'), ...args], { ...spawnOpts, encoding: 'utf8' });
         expect(result.status, 'check-drafts reached for the network; the fixture must hold everything it reads').not.toBe(NETWORK_EXIT);
         return result;
