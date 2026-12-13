@@ -108,6 +108,9 @@ function piecesOf(visible: string): { tag: string; text: string }[] {
   return pieces;
 }
 
+/** Half an emoji: from a broken code, or where the cut falls. It is not valid text to send to a model. */
+const LONE_HALF = /\p{Surrogate}/gu;
+
 const isParagraph = (tag: string | undefined) => tag === 'p' || tag === 'blockquote';
 
 /** A real calendar day, not in the future (a day of slack for time zones), as YYYY-MM-DD. */
@@ -160,5 +163,5 @@ export function articleText(html: string): string {
   });
   const day = publishedDay(html);
   const text = withLetters(`${[...kept].join(' ')} ${textOf(visible)}`);
-  return `${day ? `Published: ${day}. ` : ''}${text}`.slice(0, MAX_CHARS_PER_ARTICLE).trim();
+  return `${day ? `Published: ${day}. ` : ''}${text}`.slice(0, MAX_CHARS_PER_ARTICLE).replace(LONE_HALF, '').trim();
 }

@@ -120,3 +120,16 @@ describe('articleText', () => {
     expect(performance.now() - start).toBeLessThan(10_000);
   }, 60_000);
 });
+
+describe('articleText: half an emoji', () => {
+  it('drops a lone half and keeps a whole pair', () => {
+    const text = articleText('<p>Lone &#55357; half, pair &#55357;&#56832; whole.</p>');
+    expect(text).toContain('Lone  half, pair \u{1F600} whole.');
+    expect(text).not.toMatch(/\p{Surrogate}/u);
+  });
+
+  it('drops the half left where the cut falls', () => {
+    const text = articleText(`<p>${'a'.repeat(MAX_CHARS_PER_ARTICLE - 1)}\u{1F600}</p>`);
+    expect(text).toBe('a'.repeat(MAX_CHARS_PER_ARTICLE - 1));
+  });
+});
