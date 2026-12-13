@@ -13,6 +13,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { NO_BROWSER, renderReel } from '../studio/render-reel.mjs';
+import { loadFailed } from '../studio/loads.mjs';
 import { siteOrigin } from '../studio/vocabulary.mjs';
 import { checkVideo } from './check.mjs';
 import { addDays, dayFrom, limits } from './due.mjs';
@@ -26,7 +27,7 @@ import { loadWorld, newsOrNone, readFeed } from './world.mjs';
 /** Candidates tried for one place in the plan before it stays empty. A weak piece is worse than none. */
 export const MAX_ATTEMPTS = 3;
 /** The studio's words for a story without a card on its era's page, and for a photo that stayed dead. */
-const NOT_ON_SITE = /has no card on its era's page|did not load/;
+const NOT_ON_SITE = /has no card on its era's page|photo did not load/;
 
 /** Renders one planned piece and checks it. Returns the queue item, or throws with the reasons. */
 export async function makePiece(piece, { outDir, workDir, render = renderReel, check = checkVideo }) {
@@ -73,7 +74,7 @@ export async function makeDue({ plan, isDue, make, keep, most, deadline, now = D
       // The machine's fault and no story's: the next candidate would meet the same.
       if (err.message.startsWith(NO_BROWSER)) throw err;
       exclude.add(key);
-      dropped.push({ place, key, why: err.message });
+      dropped.push({ place, key, why: err.message, load: loadFailed(err) });
       // A story the site does not show today says nothing about the next one: it costs a third of a try.
       attempts.set(place, (attempts.get(place) ?? 0) + (NOT_ON_SITE.test(err.message) ? 1 / 3 : 1));
       if (attempts.get(place) >= MAX_ATTEMPTS) full.add(place);
@@ -81,6 +82,17 @@ export async function makeDue({ plan, isDue, make, keep, most, deadline, now = D
     }
   }
   return { made, dropped };
+}
+
+/**
+ * Throws when nothing was made and some place lost every candidate to loads that failed. That is the site, a photo host or
+ * the runner, and no choice of the planner, so the run ends red. A run that made its piece stays green: the opener takes
+ * nothing from a red one.
+ */
+export function checkOutage({ made, dropped }) {
+  if (made.length) return;
+  const lost = [...new Set(dropped.map(({ place }) => place))].find((place) => dropped.every((d) => d.place !== place || d.load));
+  if (lost) throw new Error(`nothing was made, and every candidate for ${lost} failed on something that did not load: ${dropped.find(({ place }) => place === lost).why}`);
 }
 
 async function main() {
@@ -123,6 +135,7 @@ async function main() {
     deadline: started + Number(values.minutes) * 60_000,
   });
   console.log(`${made.length} made, ${dropped.length} dropped, in ${Math.round((Date.now() - started) / 60_000)} min`);
+  checkOutage({ made, dropped });
   if (values.must && made.length === 0) throw new Error('nothing was made');
 }
 

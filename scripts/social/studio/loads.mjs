@@ -16,6 +16,10 @@ export const mayPass = (err) =>
     err?.message ?? '',
   );
 
+/** Whether something that did not load is behind an error, a photo its host refuses included, however it was wrapped on the way. */
+export const loadFailed = (err) =>
+  Boolean(err) && (mayPass(err) || /did not load/.test(err.message ?? '') || loadFailed(err.cause));
+
 /** `work()`, and once more when the first try only failed to load something. */
 export async function onceMore(work, what, log = console.log) {
   try {
