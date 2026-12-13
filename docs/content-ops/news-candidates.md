@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 105
+Stories: 106
+
+## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
+
+- first seen: 2026-12-13 05:37 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce's recent two-word comment on Instagram has led to speculation regarding Taylor Swift's potential pregnancy. Details remain unclear as fans discuss the implications of his remark.
+- sources:
+  - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/music/news/did-travis-kelce-hint-at-taylor-swifts-pregnancy-nfl-stars-two-word-instagram-comment-on-a-podcast-clip-has-fans-divided/articleshow/136692323.cms
+
+## Taylor Swift's Bedroom Design Emphasizes Comfort and Aesthetic Appeal
+
+- first seen: 2026-12-13 05:37 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's bedroom is designed with dusty rose and cream tones, reflecting a style that focuses on comfort and neuroaesthetic principles. This design choice showcases her unique taste in home decor.
+- sources:
+  - [unverified] Homes and Gardens — https://www.homesandgardens.com/celebrity-homes/taylor-swift-rose-and-cream-bedroom
+
+## Bengals-Chiefs Game Information
+
+- first seen: 2026-12-13 05:37 UTC | category: sighting | importance: 3
+- verification_status: rumor | source_count: 1
+- summary: The Cincinnati Enquirer provides details on the channel for the Bengals-Chiefs game and the playing status of Tee Higgins.
+- sources:
+  - [unverified] Cincinnati Enquirer — https://www.cincinnati.com/story/sports/nfl/bengals/2026/12/13/bengals-vs-chiefs-tv-streaming-tee-higgins-taylor-swift/93189884007/
 
 ## Mckenna Grace Enthusiastically Supports Taylor Swift at Event
 
@@ -874,19 +898,3 @@ Stories: 105
   - [established] People — https://people.com/taylor-swift-appears-at-2026-society-of-composers-and-lyricists-holiday-dinner-in-prada-dress-12360399
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/music/news/taylor-swift-speech-randy-newman-society-composers-lyricists-1236971546/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-honors-randy-newman-164321115.html
-
-## Taylor Swift Attends Randy Newman's Surprise Show in L.A.
-
-- first seen: 2026-12-10 04:42 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift inspired Randy Newman's new song and made a surprise appearance at his show in Los Angeles.
-- sources:
-  - [established] People — https://people.com/taylor-swift-inspired-randy-newman-new-song-made-appearance-at-surprise-la-show-12362034
-
-## Taylor Swift Appears in Black Chanel Dress Following Golden Globe Nomination
-
-- first seen: 2026-12-10 04:42 UTC | category: fashion | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift made a surprise appearance wearing a black Chanel dress just one day after receiving a Golden Globe nomination. The outing drew attention to her fashion choice coinciding with this notable recognition in her career.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-makes-surprise-appearance-043035243.html
