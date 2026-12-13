@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 106
+Stories: 103
 
 ## Taylor Swift Shines at Brittany Mahomes' Christmas Party
 
@@ -874,35 +874,3 @@ Stories: 106
 - summary: Taylor Swift made a surprise appearance wearing a black Chanel dress just one day after receiving a Golden Globe nomination. The outing drew attention to her fashion choice coinciding with this notable recognition in her career.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-makes-surprise-appearance-043035243.html
-
-## Taylor Swift and Randy Newman Friendship Highlighted
-
-- first seen: 2026-12-10 01:42 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 6
-- summary: A recent article from Vulture discusses the friendship between Taylor Swift and renowned musician Randy Newman.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74662672/randy-newman-taylor-swift-song-lyrics/
-  - [unverified] Detroit Free Press — https://www.freep.com/story/entertainment/music/2026/12/10/randy-newman-sings-take-me-back-taylor-swift-song/93174596007/
-  - [established] People — https://people.com/randy-newman-surprise-song-taylor-swift-travis-kelce-cleveland-football-days-12364590
-  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/10/randy-newman-sings-take-me-back-taylor-swift-song/93174596007/
-  - [established] Vulture — https://www.vulture.com/article/randy-newman-taylor-swift-song.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/randy-newman-debuts-song-taylor-015326615.html
-
-## Randy Newman Debuts Song About Taylor Swift at Secret Los Angeles Show
-
-- first seen: 2026-12-10 01:42 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 3
-- summary: Randy Newman performed a new song inspired by Taylor Swift during a secret show in Los Angeles, where Swift was present in the audience. The event highlighted Newman's creative tribute to the pop star.
-- sources:
-  - [established] Pitchfork — https://pitchfork.com/story/randy-newman-wrote-a-song-about-taylor-swift/
-  - [established] Rolling Stone — Taylor Swift tag — https://www.rollingstone.com/music/music-news/randy-newman-taylor-swift-song-secret-show-los-angeles-1235673220/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-attends-event-honoring-110200415.html
-
-## Taylor Swift and Travis Kelce's Ohio Estate Sparking Neighborhood Debate
-
-- first seen: 2026-12-10 01:42 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift and Travis Kelce's $5.35 million estate in Ohio is currently the focus of a heated neighborhood discussion. The property has drawn attention, leading to differing opinions among local residents.
-- sources:
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318487815.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-travis-kelce-5-003658839.html
