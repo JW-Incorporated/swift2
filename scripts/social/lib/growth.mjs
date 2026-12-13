@@ -5,10 +5,11 @@
 // own name is unrelated to and unrenamed by Tree Overhaul T1, 2026-09-12).
 
 import { utcDateOnly } from './queue.mjs';
+import { isStoryItem } from './story-item.mjs';
 
 /** Counts social/posted/**.json entries whose postedAt falls on `date` (YYYY-MM-DD, UTC). */
 export function countPostsOn(postedItems, date) {
-  return postedItems.filter((item) => utcDateOnly(item.postedAt) === date).length;
+  return postedItems.filter((item) => !isStoryItem(item) && utcDateOnly(item.postedAt) === date).length;
 }
 
 /**
@@ -39,7 +40,7 @@ export function countPostsByPlatformSince(postedItems, now, windowHours = 24) {
   // reach here after post-queue.mjs's own hardcoded platform gate, but
   // the shape is identical to the others this round fixed).
   const counts = Object.assign(Object.create(null), { total: 0, x: 0, instagram: 0, facebook: 0 });
-  for (const item of postedItems) {
+  for (const item of postedItems.filter((p) => !isStoryItem(p))) { // a 24-hour story must not hide a page without posts
     const at = new Date(item.postedAt).getTime();
     if (Number.isNaN(at) || at <= cutoff || at > end) continue;
     counts.total += 1;

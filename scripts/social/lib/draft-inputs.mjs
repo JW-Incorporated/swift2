@@ -12,6 +12,7 @@ import { liveNewsSection } from './live-news.mjs';
 import { isNewsExtra } from './queue.mjs';
 import { assignBeatPhotos, buildPhotoLedger, eraAvailability } from './photo-ledger.mjs';
 import { refusedToday } from './rescue-marker.mjs';
+import { isStoryItem } from './story-item.mjs';
 
 export const DAY_MS = 86_400_000;
 /** Step 3 of the prompt: at this many queued/open items the calendar has runway — skip calendar drafting. */
@@ -166,7 +167,7 @@ export function recentRejections(closedPrs, nowMs, days = 14) {
  * booking announcement landed inside `hours`), so the two halves never list it twice.
  */
 export function uncoveredEvents(intakeIssues, socialItems, nowMs, { hours = EVENT_WINDOW_HOURS, scheduled = [] } = {}) {
-  const coveredBy = (text) => socialItems.some(({ data }) => textMatches(`${data?.body ?? ''} ${data?.campaign ?? ''} ${data?.why ?? ''}`, keywordsOf(text)));
+  const coveredBy = (text) => socialItems.some(({ data }) => !isStoryItem(data) && textMatches(`${data?.body ?? ''} ${data?.campaign ?? ''} ${data?.why ?? ''}`, keywordsOf(text)));
   const events = (intakeIssues ?? [])
     .filter((i) => /^intake:/i.test(i.title ?? '') && Date.parse(i.createdAt) >= nowMs - hours * 3_600_000)
     .map((issue) => ({
