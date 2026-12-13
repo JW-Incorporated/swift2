@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 108
+Stories: 107
+
+## Taylor Swift Shines at Brittany Mahomes' Christmas Party
+
+- first seen: 2026-12-13 00:37 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift made a notable appearance at Brittany Mahomes' Christmas party, attracting attention amid ongoing pregnancy rumors. The event highlighted her presence and engagement in social settings.
+- sources:
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-steals--show-brittany-mahomes-christmas-party-amid-pregnancy-rumors
 
 ## Discussion Highlights Jay-Z's Power Compared to Taylor Swift
 
@@ -906,19 +914,3 @@ Stories: 108
 - summary: Taylor Swift's stylist has shared hints that have led to renewed rumors about her potential pregnancy. The clues have caught the attention of fans and media alike.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-stylists-drops-clues-222412119.html
-
-## Taylor Swift's Comments Spark Pregnancy Speculation
-
-- first seen: 2026-12-09 23:47 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent comments about a baby blanket have led to renewed speculation regarding her potential pregnancy. Fans and media outlets are analyzing her words for further clues.
-- sources:
-  - [unverified] HOLA — https://www.hola.com/us/celebrities/20261209939991/taylor-swift-pregnancy-rumors-baby-blanket-comment/
-
-## Taylor Swift's Chiefs Game Attendance Schedule for Upcoming Season
-
-- first seen: 2026-12-09 23:47 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The article outlines Taylor Swift's likely attendance schedule for the Kansas City Chiefs games for the remainder of the season, offering insights into her anticipated appearances.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74653625/taylor-swift-chiefs-games-schedule/
