@@ -43,7 +43,7 @@ describe('the message of a story', () => {
     const item = judged(await story());
     const messages = build(item);
     const unix = (iso: string) => Date.parse(iso) / 1000;
-    expect(messages[0].content).toBe(`STORY, one still, gone after 24 hours, for instagram\nPlanned for <t:${unix('2027-03-13T09:00:00Z')}:f>. Approve it before <t:${unix('2027-03-13T16:00:00Z')}:f>: after that it is never sent, and a ✅ does nothing.\nThe words on the still (a story has no caption):\n\`\`\`\n${item.body}\n\`\`\``);
+    expect(messages[0].content).toBe(`STORY, one still, gone after 24 hours, for instagram\nPlanned for <t:${unix('2027-03-13T09:00:00Z')}:f>. Approve it at least 2 hours before <t:${unix('2027-03-13T16:00:00Z')}:f>: stamp, tests and sending need that time, and after it the story is never sent.\nThe words on the still (a story has no caption):\n\`\`\`\n${item.body}\n\`\`\``);
     expect(messages[0].embeds[0].description).toContain('[vault-c]');
     const kept = [{ filename: slidePictureName(item, 0), size: STILL.length }];
     const send = async (attachments: object[]) => {

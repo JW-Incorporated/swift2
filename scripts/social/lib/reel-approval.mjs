@@ -37,7 +37,7 @@ const FORMATS = {
     type: 'image/jpeg',
     files: (item) => [{ name: slidePictureName(item, 0), size: item.slides[0].bytes }],
     load: (item, ref, download = downloadSlides) => download(item, { ref }),
-    times: (from, until) => `Planned for ${from}. Approve it before ${until}: after that it is never sent, and a ✅ does nothing.\nThe words on the still (a story has no caption):`,
+    times: (from, until) => `Planned for ${from}. Approve it at least 2 hours before ${until}: stamp, tests and sending need that time, and after it the story is never sent.\nThe words on the still (a story has no caption):`,
   },
 };
 

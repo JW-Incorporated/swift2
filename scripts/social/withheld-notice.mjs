@@ -6,17 +6,21 @@
 // one) gets no line either, or the line would come back every 15 minutes. When the channel does not
 // take the line the comment is removed again, so the next run says both.
 //
+// The same for a piece that was approved and went nowhere: its PR is still open, or it was given up unposted.
+//
 // Run by social-approval-poll.yml, in a job of its own. Reads PR files through the API as data.
 // Never approves, judges, stamps, merges or posts.
 //   node scripts/social/withheld-notice.mjs --repo OWNER/NAME
 // Env: GH_TOKEN, SOCIAL_APPROVAL_WEBHOOK_URL.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 import { runMain } from '../lib/cli.mjs';
 import { isMain } from '../lib/is-main.mjs';
 import { hasCurrentJudgeRecord, listPages, QUEUE_RE, readQueueItem, resolveTarget } from './judge-target.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORE } from './lib/judge-rubric.mjs';
-import { hasOwnLane, judgedContent, reelDeadline } from './lib/reel-item.mjs';
+import { hasOwnLane, judgedContent, reelDeadline, reelRecordName } from './lib/reel-item.mjs';
 import { REEL_PLAN_ACCEPTED } from './lib/reel-policy.mjs';
 import { lateStory } from './lib/story-lead.mjs';
 import { ghApiJson } from './tree-approve-gate.mjs';
@@ -25,6 +29,8 @@ import { ghApiJson } from './tree-approve-gate.mjs';
 export const WAIT_MINUTES = 90;
 /** Only a comment by the workflow's own token marks something as said: anybody may comment on a public repo. */
 export const NOTICE_AUTHOR = 'github-actions[bot]';
+/** An older failure is history, and main keeps its record for good. */
+const UNSENT_DAYS = 7;
 const MARKER_RE = /<!-- social-withheld: ([0-9a-f]{16}) -->/g;
 
 /** Why this piece has no message that could be approved, and what to do about it; null when nothing holds it back. */
@@ -42,43 +48,78 @@ export function withheldReason(item, { pr, target, now, planAccepted = REEL_PLAN
   return { code: 'never-judged', why: 'the judge has not scored it', next: `look at the runs of social-draft-judge.yml, then start it again: gh workflow run social-draft-judge.yml -f pr=${pr}` };
 }
 
+/** Approved, and the PR is still open after the wait, or its time ran out first. */
+const unmerged = (item, now) =>
+  now >= reelDeadline(item)
+    ? { code: 'unmerged', why: 'it was approved, but its PR was not merged in time, so it is never sent', next: 'close the PR, and see in its checks what held it' }
+    : { code: 'unmerged', why: 'it was approved, but its PR is not merged', next: 'look at the checks of this PR; once they are green it merges by itself' };
+
 /** A new wording or another reason is said again; a mere branch update is not. */
 const keyOf = (file, code, item) => createHash('sha256').update(JSON.stringify([file, code, judgedContent(item)])).digest('hex').slice(0, 16);
 
 /** The pieces of one open PR that have waited long enough and were not named yet. */
 export function withheldIn({ repo, pr, ghApi, now, planAccepted }) {
   const files = listPages(ghApi, `repos/${repo}/pulls/${pr.number}/files`).filter((f) => f?.status !== 'removed' && QUEUE_RE.test(f?.filename ?? '')).map((f) => f.filename);
-  const items = files.map((file) => ({ file, item: readQueueItem(ghApi, repo, file, pr.head.sha) })).filter(({ item }) => hasOwnLane(item) && !item.approval);
+  const items = files.map((file) => ({ file, item: readQueueItem(ghApi, repo, file, pr.head.sha) })).filter(({ item }) => hasOwnLane(item));
   if (items.length === 0) return [];
   // The author writes this date, so one in the future must not buy silence.
   const age = now - Date.parse(ghApi(`repos/${repo}/commits/${pr.head.sha}`)?.commit?.committer?.date ?? '');
-  if (age >= 0 && age < WAIT_MINUTES * 60_000) return [];
+  const waiting = age >= 0 && age < WAIT_MINUTES * 60_000;
+  if (waiting && !items.some(({ item }) => item.approval && now >= reelDeadline(item))) return [];
   const target = resolveTarget({ repo, pr: String(pr.number), ghApi });
   if (target.error) throw new Error(target.detail);
-  const held = items.map(({ file, item }) => ({ file, item, reason: withheldReason(item, { pr: pr.number, target, now, planAccepted }) })).filter((h) => h.reason);
+  const held = items.map(({ file, item }) => ({ file, item, reason: item.approval ? unmerged(item, now) : waiting ? null : withheldReason(item, { pr: pr.number, target, now, planAccepted }) })).filter((h) => h.reason);
   if (held.length === 0) return [];
-  const said = new Set(listPages(ghApi, `repos/${repo}/issues/${pr.number}/comments`)
-    .filter((c) => c?.user?.login === NOTICE_AUTHOR)
-    .flatMap((c) => [...String(c.body ?? '').matchAll(MARKER_RE)].map((m) => m[1])));
-  return held.map(({ file, item, reason }) => ({ name: file.slice('social/queue/'.length, -'.json'.length), key: keyOf(file, reason.code, item), ...reason })).filter((h) => !said.has(h.key));
+  return notSaid({ repo, pr: pr.number, ghApi, held: held.map(({ file, item, reason }) => ({ name: file.slice('social/queue/'.length, -'.json'.length), key: keyOf(file, reason.code, item), ...reason })) });
 }
 
+function notSaid({ repo, pr, ghApi, held }) {
+  const said = new Set(listPages(ghApi, `repos/${repo}/issues/${pr}/comments`)
+    .filter((c) => c?.user?.login === NOTICE_AUTHOR)
+    .flatMap((c) => [...String(c.body ?? '').matchAll(MARKER_RE)].map((m) => m[1])));
+  return held.filter((h) => !said.has(h.key));
+}
+
+/**
+ * Approved and merged, but not sent: given up on a platform, or still queued after its time (the poster did not run).
+ * Read from the checkout, with the poster's newest records laid over it. A Map from the PR that brought the piece to its pieces.
+ */
+export function unsentIn({ root, now }) {
+  const read = (dir) => {
+    const full = path.join(root, 'social', dir);
+    return (existsSync(full) ? readdirSync(full) : []).filter((f) => f.endsWith('.json')).map((f) => ({ name: f.slice(0, -5), item: JSON.parse(readFileSync(path.join(full, f), 'utf8')) })).filter(({ item }) => hasOwnLane(item) && Number.isInteger(item.approval?.pr));
+  };
+  const failed = read('failed').filter(({ item }) => now - Date.parse(item.failedAt) < UNSENT_DAYS * 86_400_000);
+  const done = (name, platform) => ['posted', 'failed'].some((dir) => existsSync(path.join(root, 'social', dir, reelRecordName(name, platform))));
+  const stuck = read('queue').filter(({ name, item }) => now - reelDeadline(item) > WAIT_MINUTES * 60_000 && item.targets.some((t) => !done(name, t)));
+  const all = [
+    ...failed.map(({ name, item }) => ({ name, item, why: `it was approved, but ${item.unconfirmed ? 'nobody can tell whether it is live' : 'not sent'} on ${item.platform}: ${String(item.lastError).replace(/[`\s]+/g, ' ').slice(0, 200)}`, next: 'it is not sent again by itself; look at the account and at the last runs of social-poster.yml' })),
+    ...stuck.map(({ name, item }) => ({ name, item, why: 'it was approved, but its time passed while it was still in the queue', next: 'look at the last runs of social-poster.yml' })),
+  ];
+  const byPr = new Map();
+  for (const { name, item, why, next } of all) byPr.set(item.approval.pr, [...(byPr.get(item.approval.pr) ?? []), { name, key: keyOf(name, 'unsent', item), code: 'unsent', why, next }]);
+  return byPr;
+}
+
+const WENT_NOWHERE = ['unmerged', 'unsent'];
 // No embed, and a last line of its own kind: the poll binds a ✅ by the first and the last line of our messages,
 // and a "notice:" line would keep its own notice for this PR quiet for a day.
 export const channelLine = (repo, pr, held) =>
-  `No approval message for ${held.length === 1 ? `\`${held[0].name}\`` : `${held.length} pieces`} in PR #${pr}: ${[...new Set(held.map((h) => h.why))].join('; ')}. Next step in the PR: <https://github.com/${repo}/pull/${pr}>\nwaiting: PR #${pr}`;
+  `${held.some((h) => WENT_NOWHERE.includes(h.code)) ? 'Not posted' : 'No approval message for'} ${held.length === 1 ? `\`${held[0].name}\`` : `${held.length} pieces`} in PR #${pr}: ${[...new Set(held.map((h) => h.why))].join('; ')}. Next step in the PR: <https://github.com/${repo}/pull/${pr}>\nwaiting: PR #${pr}`;
 export const commentBody = (held) =>
-  ['These pieces cannot be approved yet, and no message for them is on its way:', '', ...held.map((h) => `- \`${h.name}\`: ${h.why}. Next: ${h.next}.`), '', ...held.map((h) => `<!-- social-withheld: ${h.key} -->`)].join('\n');
+  [held.some((h) => WENT_NOWHERE.includes(h.code)) ? 'These pieces did not go out:' : 'These pieces cannot be approved yet, and no message for them is on its way:', '', ...held.map((h) => `- \`${h.name}\`: ${h.why}. Next: ${h.next}.`), '', ...held.map((h) => `<!-- social-withheld: ${h.key} -->`)].join('\n');
 
 const runGh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
 /** One PR that cannot be read or told about never hides the others; it is a warning and comes round again. */
-export async function tellWithheld({ repo, webhook, ghApi = ghApiJson, gh = runGh, fetchImpl = fetch, now = Date.now(), planAccepted, log = console.log }) {
+export async function tellWithheld({ repo, webhook, ghApi = ghApiJson, gh = runGh, fetchImpl = fetch, now = Date.now(), planAccepted, root, log = console.log }) {
   let errors = 0;
   const told = [];
-  for (const pr of listPages(ghApi, `repos/${repo}/pulls?state=open&base=main`)) {
+  const open = listPages(ghApi, `repos/${repo}/pulls?state=open&base=main`).map((pr) => [pr, () => withheldIn({ repo, pr, ghApi, now, planAccepted })]);
+  const unsent = root ? [...unsentIn({ root, now })].map(([number, held]) => [{ number }, () => notSaid({ repo, pr: number, ghApi, held })]) : [];
+  for (const [pr, find] of [...open, ...unsent]) {
     try {
-      const held = withheldIn({ repo, pr, ghApi, now, planAccepted });
+      const held = find();
       if (held.length === 0) continue;
       if (!webhook) throw new Error('SOCIAL_APPROVAL_WEBHOOK_URL is not set');
       const stored = gh(['pr', 'comment', String(pr.number), '--repo', repo, '--body', commentBody(held)]);
@@ -102,7 +143,7 @@ async function main() {
   const argv = process.argv.slice(2);
   const repo = argv[argv.indexOf('--repo') + 1] ?? '';
   if (!argv.includes('--repo') || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) throw new Error('usage: withheld-notice.mjs --repo OWNER/NAME');
-  const { errors } = await tellWithheld({ repo, webhook: process.env.SOCIAL_APPROVAL_WEBHOOK_URL });
+  const { errors } = await tellWithheld({ repo, webhook: process.env.SOCIAL_APPROVAL_WEBHOOK_URL, root: process.cwd() });
   return errors > 0 ? 1 : 0;
 }
 
