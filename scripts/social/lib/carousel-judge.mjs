@@ -48,5 +48,5 @@ export const judgeCarousel = (item, { root, evidence = (i) => carouselEvidence(i
     noun: 'carousel',
     prompt: PROMPT,
     platform: () => `carousel of ${item.slides.length} slides for ${item.targets.join(', ')}`,
-    words: () => `WORDS ON THE SLIDES:\n${slideLines(item).join('\n')}`,
+    words: () => `WORDS ON THE SLIDES:\n${slideLines(item).join('\n')}${(item.claims ?? []).map((c) => `\nTHE WRITER BACKS "${c.word}" WITH THESE QUOTES, ONE PER STORY: ${c.quotes.join(' | ')}`).join('')}`,
   });

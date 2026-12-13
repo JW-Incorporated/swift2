@@ -27,7 +27,7 @@ beforeEach(async () => {
   for (const d of ['social/queue', 'social/posted', 'social/failed', 'freeze', 'apps/web/public/social/library/reels', `apps/web/public/social/library/carousels/${NAME}`]) await mkdir(path.join(root, d), { recursive: true });
   // Real stories of the archive: the poster reads them again before it sends.
   const facts = ['vault-fearless-the-fearless-tour-opens-to-a-sold-out-crowd-in-30-seconds', 'vault-speak-now-the-speak-now-world-tour-opens-in-singapore', 'vault-red-the-red-tour-opens-with-ed-sheeran-in-omaha'];
-  const brief = { pieceId: NAME, cover: { title: 'The first night' }, facts: facts.map((story) => ({ story })), end: { title: 'Which one were you there for?' }, body: 'every first night', scheduledAt: NOW, targets: ['instagram'] };
+  const brief = { pieceId: NAME, cover: { title: 'Three opening nights' }, facts: facts.map((story) => ({ story })), end: { title: 'Which one were you there for?' }, body: 'three opening nights i love', scheduledAt: NOW, targets: ['instagram'] };
   carousel = (await buildCarousel(brief, { render: async (slides: unknown[]) => slides.map((_, i) => picture(i)) } as never)).item as unknown as typeof carousel;
 });
 afterEach(async () => {

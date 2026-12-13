@@ -62,6 +62,11 @@ describe('the carousel slot', () => {
     expect(kinds(outcomes)).toEqual({ instagram: 'failed', facebook: 'failed' });
     expect(outcomes[0].error).toContain('a story changed after the approval');
   });
+  it('does not send an alt text that is not derived from its slide', async () => {
+    await put(carouselItem({ altText: carouselItem().altText.map((t, i) => (i === 1 ? 'She was arrested at Willow Island' : t)) }));
+    expect((await go())[0].error).toContain('slide 2: the alt text must be');
+    expect(sentTo).toEqual([]);
+  });
   it('waits when the archive cannot be read, and fails when a slide is another picture', async () => {
     await put();
     expect(kinds(await go({ format: carouselFormat({ archive: async () => { throw new Error('no seed'); } } as never) }))).toEqual({ instagram: 'waiting', facebook: 'waiting' });

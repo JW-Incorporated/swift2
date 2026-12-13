@@ -3,8 +3,8 @@
 // every piece that used the story, so that a person or an agent can take each one down.
 //
 // Which stories a piece used: `sources` on a reel or a carousel, the link in the caption of
-// a photo post. A carousel also keeps its words, so for it a correction shows as well: its
-// slides no longer match the story. A reel or a photo post does not say what the story read
+// a photo post. A carousel also keeps its words, so for it a correction shows as well: a
+// date, number, name or claim its story no longer has. A typo put right does not count. A reel or a photo post does not say what the story read
 // like on that day, so only a withdrawal shows there. Live news (a uuid) is not in the seed
 // and cannot be checked here; the number of such posts is printed.
 //
@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { runMain } from '../lib/cli.mjs';
 import { loadTree, resolver } from '../lib/seed-moments.mjs';
 import { vaultStory } from '../social/links/stories.mjs';
-import { carouselFactIssues } from '../social/lib/carousel-facts.mjs';
+import { outdatedFact } from '../social/lib/carousel-facts.mjs';
 import { isCarouselItem } from '../social/lib/carousel-item.mjs';
 import { itemIdFromBody } from '../social/lib/site-item-reference.mjs';
 
@@ -51,10 +51,10 @@ export function evaluate({ records, names, ledger, stories, handled = {} }) {
       add(id, gone ? `withdrawn on ${gone.on}: ${gone.reason}` : 'no longer on the site', file, data);
     }
     if (lost.length || !isCarouselItem(data)) continue;
-    // Only the slides: a new rule for captions is not a correction of a story.
-    for (const issue of carouselFactIssues(data, stories).filter((i) => /^slide \d+: /.test(i))) {
-      const slide = data.slides[Number(/\d+/.exec(issue)[0]) - 1];
-      add(slide.story, `corrected since: ${issue}`, file, data);
+    for (const slide of data.slides.filter((s) => s.kind === 'fact')) {
+      const story = stories.find((s) => s.id === names.resolve(slide.story).id);
+      const issue = story && outdatedFact(slide, story);
+      if (issue) add(slide.story, `corrected since: ${issue}`, file, data);
     }
   }
   const pieces = [...open.values()].flatMap((s) => s.pieces);

@@ -11,11 +11,11 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { runMain } from '../../lib/cli.mjs';
 import { SEED_ROOT } from '../../lib/seed-moments.mjs';
-import { carouselFactIssues, END_NOTE } from '../lib/carousel-facts.mjs';
+import { altOf, carouselFactIssues, END_NOTE } from '../lib/carousel-facts.mjs';
 import { CAROUSEL_KIND, CAROUSEL_SIZE, factSlides, slidePath, validateCarouselItem } from '../lib/carousel-item.mjs';
 import { dateLabel } from '../links/text.mjs';
 import { loadArchive } from '../links/stories.mjs';
-import { ERA, fitType, pageFor } from './page.mjs';
+import { fitType, pageFor } from './page.mjs';
 
 /** Draws every slide. Throws when words do not fit: a slide is never cut off. */
 export async function renderSlides(slides) {
@@ -37,12 +37,9 @@ export async function renderSlides(slides) {
   }
 }
 
-const altOf = (slide) =>
-  [`Slide in the colors of the ${ERA.get(slide.eraId).name} era.`, 'It reads:', [slide.kicker, slide.title, slide.note].filter(Boolean).join('. ')].join(' ');
-
 /**
  * `brief` = { pieceId, cover: { title, note? }, facts: [{ story, title?, note?, big? }],
- * end: { title, note? }, body, scheduledAt, timing?, expiresAt?, targets?, campaign?, why?, critique? }.
+ * end: { title, note? }, claims?: [{ word, quotes }], body, scheduledAt, timing?, expiresAt?, targets?, campaign?, why?, critique? }.
  * A fact's `title` is the story's headline unless given; `note: true` means its whole summary.
  * Returns `{ item, pictures }`: the queue item (no approval, no judge) and one JPEG per `item.media`.
  */
@@ -58,7 +55,7 @@ export async function buildCarousel(brief, { archive, render = renderSlides } = 
   const draft = {
     mediaKind: CAROUSEL_KIND, pieceId: brief.pieceId, targets: brief.targets ?? ['instagram', 'facebook'], timing: brief.timing ?? 'evergreen',
     scheduledAt: brief.scheduledAt, ...(brief.expiresAt ? { expiresAt: brief.expiresAt } : {}), body: brief.body,
-    ...Object.fromEntries(['campaign', 'why', 'critique'].filter((k) => brief[k]).map((k) => [k, brief[k]])),
+    ...Object.fromEntries(['campaign', 'why', 'critique', 'claims'].filter((k) => brief[k]).map((k) => [k, brief[k]])),
     media: words.map((_, i) => slidePath(brief.pieceId, i)), altText: words.map(altOf), slides: words,
   };
   draft.sources = factSlides(draft).map((s) => s.story);

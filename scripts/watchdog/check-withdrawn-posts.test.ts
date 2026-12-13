@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { archive, carouselItem } from '../social/lib/carousel-test-item.ts';
 import { evaluate } from './check-withdrawn-posts.mjs';
 
+type Stories = ReturnType<typeof archive>;
 const carousel = (platform: string) => ({ file: `c--${platform}.json`, data: { ...carouselItem(), platform, url: `https://${platform}/c` } });
 const reel = { file: 'r--instagram.json', data: { mediaKind: 'reel', platform: 'instagram', body: 'x', sources: ['vault-b'], url: 'https://ig/r' } };
 const photo = { file: 'p.json', data: { mediaKind: 'photo', platform: 'instagram', body: 'see https://www.longlivets.com/?item=old-b', url: 'https://ig/p', facebookPostId: 'page_9' } };
@@ -35,6 +37,34 @@ describe('stories withdrawn or corrected after we posted', () => {
     expect(body.split('https://instagram/c')).toHaveLength(2);
     expect(body).toContain('vault-c');
     expect(body).not.toContain('https://ig/r');
+  });
+
+  it.each([
+    ['a typo put right in the headline', (a: Stories) => { a[2].title = 'The Red Tour opens in Ommaha'; a[2].lead = 'A sold-out crowd got 17 songs.'; }],
+    ['a nicer headline', (a: Stories) => { a[2].title = 'Opening night: The Red Tour in Omaha'; }],
+    ['a new rule about what we may post', (a: Stories) => { a[1].hold = 'politics'; a[2].hold = 'told by another story (x)'; }],
+  ])('stays quiet after %s', (_n, change) => {
+    const now = archive();
+    change(now);
+    expect(look(now).exitCode).toBe(0);
+  });
+  it.each([
+    ['another number', (a: Stories) => { a[1].title = 'Fearless spends 10 weeks at No. 1'; a[1].lead = 'Ten weeks on top.'; }, '"11"'],
+    ['another place', (a: Stories) => { a[2].title = 'The Red Tour opens in Dallas'; }, '"omaha"'],
+    ['doubt about the story', (a: Stories) => { a[2].hold = 'unconfirmed (rumor)'; }, 'no longer confirmed'],
+    ['a story told anew', (a: Stories) => { a[0].lead = 'Some 60 people on the shore.'; a[0].title = 'Willow Island'; }, 'reads very differently'],
+  ])('speaks up after %s', (_n, change, message) => {
+    const now = archive();
+    change(now);
+    expect(look(now)).toMatchObject({ exitCode: 1, body: expect.stringContaining(message) });
+  });
+  it('a check that cannot run opens an alert of its own and leaves the other one alone', () => {
+    const step = readFileSync('.github/workflows/watchdog.yml', 'utf8').split('- name: Withdrawn or corrected stories we posted about')[1].split('- name:')[0];
+    const broken = step.split('          else\n')[1].split('          fi\n')[0];
+    expect(broken).toContain('upsert-alert.sh open "$GONE_SELF_TITLE"');
+    expect(broken).toContain('exit 1');
+    expect(broken).not.toContain('"$GONE_TITLE"');
+    expect(step.split('          fi\n')[1]).toContain('upsert-alert.sh close "$GONE_SELF_TITLE"');
   });
 
   it('closes only when every piece is written down as handled', () => {

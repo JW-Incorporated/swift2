@@ -2,41 +2,52 @@
 // A fact slide says nothing of its own: its date, headline and note are copied
 // from one story of the site's archive that may be used (links/stories.mjs `hold`),
 // and are compared with that story here. The cover and the caption are free
-// words, so every number and name in them has to come from those stories.
+// words, so every number, name and big claim in them has to come from those stories;
+// what else they say is for the judge. The alt text is derived from the slide.
 //
 // Runs three times: when the piece is built, in the draft gates, and right before
 // it is sent. So a story that was withdrawn or corrected meanwhile stops the piece.
+import { ERAS } from '../../../packages/experience/src/eras.ts';
 import { blockedTopic } from '../links/topics.mjs';
-import { dateLabel, plain } from '../links/text.mjs';
+import { dateLabel } from '../links/text.mjs';
 import { factSlides } from './carousel-item.mjs';
+import { capitalsIn, claimsIn, isWholeSentences, namesIn, numbersIn, wordsOf } from './carousel-words.mjs';
 
-/** The last slide asks one of these, or says the first line and points to the site. */
+/** The last slide asks one of these and points to the site. */
 export const END_LINES = [
-  'There is a story for every day of it',
   'Which one were you there for?',
   'Which one do you remember best?',
   'Which one still gives you chills?',
   'Which one should we tell next?',
 ];
-export const END_NOTE = 'Every story, with its sources, is in our archive.';
+export const END_NOTE = 'These stories, with their sources, are in our archive.';
 
-const NUMBER_WORDS = 'two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
-const ALWAYS_NAMED = new Set(['taylor', 'swift', 'swiftie', 'swifties', 'i', "i'm", "i'd", "i've", "i'll"]);
+const ALWAYS_NAMED = new Set(['taylor', 'swift', 'taylor swift', 'swiftie', 'swifties', 'i', "i'm", "i'd", "i've", "i'll"]);
+const ERA_NAMES = new Map(ERAS.map((era) => [era.id, era.name]));
 
-/** Every number in `text`, words and digits alike, as digits. */
-function numbersIn(text) {
-  const spelled = (plain(text).toLowerCase().match(/\p{L}+/gu) ?? []).map((w) => NUMBER_WORDS.indexOf(w)).filter((i) => i >= 0).map((i) => String(i + 2));
-  return [...(plain(text).match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(/,/g, '')), ...spelled];
-}
-const wordsOf = (text) => plain(text).toLowerCase().match(/[\p{L}\p{N}']+/gu) ?? [];
-/** Capitalised words that do not open a sentence or a line. */
-const namesIn = (text) =>
-  String(text ?? '').split(/\n+|(?<=[.!?:])\s+/).flatMap((s) => (plain(s).match(/[\p{L}\p{N}'’]+/gu) ?? []).slice(1)).filter((w) => /^\p{Lu}/u.test(w)).map((w) => w.toLowerCase());
+/** What a screen reader says for a slide: nothing but the slide itself. */
+export const altOf = (slide) =>
+  [`Slide in the colors of the ${ERA_NAMES.get(slide.eraId)} era.`, 'It reads:', [slide.kicker, slide.title, slide.note].filter(Boolean).join('. ')].join(' ');
 
-/** Whole sentences of `lead`, from anywhere in it. A cut sentence can say something else than the story does. */
-export function isWholeSentences(text, lead) {
-  const sentences = plain(lead).split(/(?<=[.!?]["”']?)\s+(?=\S)/);
-  return sentences.some((_, from) => sentences.slice(from).some((__, n) => sentences.slice(from, from + n + 1).join(' ') === text));
+const toldBy = (story) => `${story.title} ${story.lead} ${dateLabel(story)}`;
+/**
+ * Is a big claim backed? On the cover it speaks for every slide, so every story must say it;
+ * in the caption one story is enough. Where the story says it in other words, `claims` binds
+ * it: [{ word, quotes }], one quote per fact slide, each found in its story.
+ */
+function claimIssues(item, cover, stories) {
+  const issues = [];
+  const bound = new Set();
+  for (const { word, quotes } of item.claims ?? []) {
+    const wrong = stories.findIndex((s, i) => !` ${wordsOf(toldBy(s)).join(' ')} `.includes(` ${wordsOf(quotes[i]).join(' ') || '?'} `));
+    if (quotes.length !== stories.length || wrong >= 0) issues.push(`claims: "${word}" needs one quote per story, found in it; number ${wrong + 1 || quotes.length} is not`);
+    else bound.add(word);
+  }
+  const says = stories.map((s) => new Set(claimsIn(toldBy(s))));
+  for (const [where, text, backed] of [['the cover', cover, (c) => says.every((s) => s.has(c))], ['the caption', item.body, (c) => says.some((s) => s.has(c))]]) {
+    for (const claim of claimsIn(text)) if (!bound.has(claim) && !(says.length && backed(claim))) issues.push(`${where}: the claim "${claim}" is not in ${where === 'the cover' ? 'every one' : 'any'} of the stories; say it otherwise or bind it in \`claims\``);
+  }
+  return issues;
 }
 
 /** What is wrong with the words; `[]` when every fact stands. `archive` = links/stories.mjs `loadArchive`. */
@@ -46,8 +57,10 @@ export function carouselFactIssues(item, archive) {
   const stories = [];
   let last = '';
   for (const [i, slide] of item.slides.entries()) {
-    if (slide.kind !== 'fact') continue;
     const at = `slide ${i + 1}`;
+    if (!ERA_NAMES.has(slide.eraId)) issues.push(`${at}: there is no era "${slide.eraId}"`);
+    else if (item.altText?.[i] !== altOf(slide)) issues.push(`${at}: the alt text must be the text derived from the slide: "${altOf(slide)}"`);
+    if (slide.kind !== 'fact') continue;
     const story = byId.get(slide.story);
     if (!story) {
       issues.push(`${at}: the story ${slide.story} is not in the archive (withdrawn, or a wrong id)`);
@@ -69,17 +82,43 @@ export function carouselFactIssues(item, archive) {
   if (!END_LINES.includes(end.title) || (end.note !== undefined && end.note !== END_NOTE)) issues.push('the last slide: only the fixed lines of END_LINES and END_NOTE');
 
   const cover = item.slides[0];
-  const told = stories.map((s) => `${s.title} ${s.lead} ${dateLabel(s)}`).join(' ');
+  const told = stories.map(toldBy).join(' ');
   const numbers = new Set([...numbersIn(told), String(factSlides(item).length)]);
   const words = new Set(wordsOf(told));
   for (const [where, text] of [['the cover', [cover.title, cover.note].filter(Boolean).join('. ')], ['the caption', item.body]]) {
     const blocked = blockedTopic({ title: text, lead: '' });
     if (blocked) issues.push(`${where}: ${blocked}`);
     for (const n of numbersIn(text)) if (!numbers.has(n)) issues.push(`${where}: the number ${n} is in none of the stories`);
-    for (const name of namesIn(text)) {
-      const bare = name.replace(/’/g, "'").replace(/'s$/, '');
-      if (!words.has(bare) && !ALWAYS_NAMED.has(bare)) issues.push(`${where}: the name "${bare}" is in none of the stories`);
-    }
+    for (const name of namesIn(text, archive)) if (!name.split(' ').every((w) => words.has(w)) && !ALWAYS_NAMED.has(name)) issues.push(`${where}: the name "${name}" is in none of the stories`);
   }
-  return issues;
+  return [...issues, ...claimIssues(item, [cover.title, cover.note].filter(Boolean).join('. '), stories)];
+}
+
+const near = (a, b) => {
+  if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 2) return a === b;
+  let row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i += 1) row = row.reduce((next, _, j) => [...next, j ? Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : i], []);
+  return row[b.length] <= 2;
+};
+/** A hold that says the story itself is in doubt now. Any other one is our rule about what to post, which says nothing about its truth. */
+const IN_DOUBT = /^(?:unconfirmed|no source|withdrawn)/;
+
+/**
+ * Does a posted fact slide say something its story no longer does? Looks at what matters: the
+ * date, numbers, names and big claims, and whether the story is still confirmed. A typo put
+ * right or a nicer headline is no correction, unless most of the slide's words are gone.
+ */
+export function outdatedFact(slide, story) {
+  if (IN_DOUBT.test(story.hold ?? '')) return `the story is no longer confirmed: ${story.hold}`;
+  if (story.date && slide.kicker !== dateLabel(story)) return `the date is now ${dateLabel(story)}`;
+  const told = [slide.title, slide.note].filter(Boolean).join('. ');
+  const now = `${story.title}. ${story.lead} ${story.body ?? ''}`;
+  const has = new Set([...numbersIn(now), ...claimsIn(now)]);
+  const lost = [...numbersIn(told), ...claimsIn(told)].find((f) => !has.has(f));
+  const words = wordsOf(now);
+  const gone = (w) => !words.some((x) => near(w, x.replace(/'s$/, '')));
+  const name = capitalsIn(told).find(gone);
+  if (lost ?? name) return `"${lost ?? name}" is no longer in the story`;
+  const long = wordsOf(told).filter((w) => w.length > 3);
+  return long.filter(gone).length > long.length / 2 ? 'the story reads very differently now' : null;
 }

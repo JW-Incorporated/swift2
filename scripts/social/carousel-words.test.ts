@@ -7,10 +7,12 @@ import { buildCarousel } from './carousel/build.mjs';
 import { pageFor } from './carousel/page.mjs';
 import { checkCarouselDraft } from './check-drafts.mjs';
 import { judgeItem } from './judge-drafts.mjs';
-import { carouselFactIssues, isWholeSentences } from './lib/carousel-facts.mjs';
+import { altOf, carouselFactIssues, END_LINES, END_NOTE } from './lib/carousel-facts.mjs';
 import { validateCarouselItem } from './lib/carousel-item.mjs';
 import { carouselEvidence, judgeCarousel } from './lib/carousel-judge.mjs';
 import { archive, carouselItem, picture, withSlide } from './lib/carousel-test-item.ts';
+import { claimsIn, isWholeSentences, namesIn, numbersIn, sentencesOf } from './lib/carousel-words.mjs';
+import { loadArchive } from './links/stories.mjs';
 import { contentHash, mediaUrlFor } from './lib/queue.mjs';
 import { mergeParams } from './lib/strategy-params.mjs';
 import { evaluateGate } from './tree-approve-gate.mjs';
@@ -57,6 +59,17 @@ describe('the facts', () => {
     ['a number on the cover that no story has', withSlide(0, { note: 'From 2006 to 2014' }), 'the number 2014'],
     ['a spelled number that no story has', carouselItem({ body: 'twelve nights i never forget' }), 'the number 12'],
     ['a name in the caption that no story has', carouselItem({ body: 'i was there with Beyoncé' }), 'the name "beyoncé"'],
+    ['an alt text of its own', carouselItem({ altText: carouselItem().altText.map((t, i) => (i === 1 ? 'She was arrested at Willow Island' : t)) }), 'slide 2: the alt text must be'],
+    ['an era that does not exist', withSlide(0, { eraId: 'nope' }), 'there is no era "nope"'],
+    ['lowercase names that no story of the piece has', carouselItem({ body: 'travis kelce and selena gomez were both in the crowd that night' }), 'the name "selena gomez"'],
+    ['a lowercase first name', carouselItem({ body: 'selena was there' }), 'the name "selena"'],
+    ['an ordinal no story has', carouselItem({ body: 'her ninth night' }), 'the number 9'],
+    ['a large number in words', carouselItem({ body: 'a million people' }), 'the number million'],
+    ['a big claim in the caption', carouselItem({ body: 'the biggest night of all time' }), 'the caption: the claim "biggest"'],
+    ['a claim on the cover that only one story makes', withSlide(0, { title: 'Three sold-out nights' }), 'the cover: the claim "sold out" is not in every one'],
+    ['a claim bound to words a story does not have', carouselItem({ claims: [{ word: 'first', quotes: ['A free set', 'on top', 'opens in Dallas'] }] }), 'number 3 is not'],
+    ['a claim bound for two of three stories', carouselItem({ claims: [{ word: 'first', quotes: ['A free set', 'on top'] }] }), 'one quote per story'],
+    ['one quote too many', carouselItem({ claims: [{ word: 'first', quotes: ['A free set', 'on top', 'opens in Omaha', 'more'] }] }), 'one quote per story'],
     ['politics on the cover', withSlide(0, { title: 'Her vote in the election' }), 'the cover: '],
   ])('refuses %s', (_n, item, message) => expect(issues(item)).toContain(message));
   it('refuses a withdrawn, a held and a corrected story', () => {
@@ -68,9 +81,39 @@ describe('the facts', () => {
     const s = carouselItem().slides;
     expect(issues(carouselItem({ slides: [s[0], s[2], s[1], s[3], s[4]] }))).toContain('oldest to the newest');
   });
+  it('lets a claim pass when every story backs it, or one does for the caption', () => {
+    const cover = { ...withSlide(0, { title: 'Three first nights' }) };
+    expect(issues(cover)).toContain('the claim "first"');
+    expect(issues({ ...cover, claims: [{ word: 'first', quotes: ['A free set', 'Eleven weeks', 'opens in Omaha'] }] })).toBe('');
+    expect(issues(carouselItem({ body: 'a sold-out night in omaha' }))).toBe('');
+  });
+  it('makes no claim in its own fixed lines', () => expect([...END_LINES, END_NOTE].flatMap(claimsIn)).toEqual([]));
+  it.each([
+    ["It's her 15th No. 1 album. She smiled.", "It's her 15th No."],
+    ['It opened in Glendale, Ariz. Fans cried.', 'It opened in Glendale, Ariz.'],
+    ['Her first U.S. Stadium show. It rained.', 'Her first U.S.'],
+    ['The Chiefs vs. Broncos game.', 'The Chiefs vs.'],
+    ['A dove-grey J. Mendel dress.', 'A dove-grey J.'],
+    ['Out Sept. 15 at 10 p.m. ET. She sang.', 'Out Sept. 15 at 10 p.m.'],
+    ['Maybe... Not tonight.', 'Maybe...'],
+    ['The ME! Video premiered.', 'The ME!'],
+  ])('does not end a sentence inside "%s"', (lead, cut) => expect(isWholeSentences(cut, lead)).toBe(false));
+  it('never ends a sentence at a short form anywhere in the real archive', async () => {
+    const leads = (await loadArchive(undefined)).map((s) => s.lead);
+    const pieces = leads.flatMap((lead) => sentencesOf(lead).slice(0, -1));
+    expect(leads.filter((l) => /\b(?:No|Nos|vs|Sept|Oct|Nov|Dec|Jan|Feb|Aug|U\.S|a\.m|p\.m|St|Jr)\. /.test(l)).length).toBeGreaterThan(40);
+    expect(pieces.filter((p) => /(?:^|[\s"(])(?:No|Nos|vs|Sept|Oct|Nov|Dec|Jan|Feb|Aug|St|Jr|Co|\p{Lu}|[\p{L}.]*\.\p{L})\.["')]*$/u.test(p))).toEqual([]);
+    expect(pieces.length).toBeGreaterThan(100); // and it still finds plenty
+  });
+  it('reads names and numbers the way fans write them', async () => {
+    const real = await loadArchive(undefined);
+    expect(namesIn('travis and jack antonoff at arrowhead', real)).toEqual(expect.arrayContaining(['travis', 'jack antonoff', 'arrowhead']));
+    expect(namesIn('i love this red dress and the story of us', real)).toEqual([]);
+    expect(numbersIn('number one for the third time, thirty million')).toEqual(['1', '3', '30', 'million']);
+  });
   it('knows a whole sentence', () => {
-    expect(isWholeSentences('One. Two.', 'One. Two. Three.')).toBe(true);
-    expect(isWholeSentences('One. Three.', 'One. Two. Three.')).toBe(false);
+    expect(isWholeSentences('She sang. They cried.', 'She sang. They cried. Nobody left.')).toBe(true);
+    expect(isWholeSentences('She sang. Nobody left.', 'She sang. They cried. Nobody left.')).toBe(false);
   });
 });
 
@@ -87,6 +130,11 @@ describe('the builder', () => {
     render.mockClear();
     await expect(buildCarousel({ ...brief, cover: { title: 'All 99 nights' } }, { archive: archive(), render } as never)).rejects.toThrow('the number 99');
     expect(render).not.toHaveBeenCalled();
+  });
+  it('refuses an unknown era and derives every alt text', async () => {
+    await expect(buildCarousel({ ...brief, cover: { title: 'Three nights', eraId: 'nope' } }, { archive: archive(), render } as never)).rejects.toThrow('there is no era "nope"');
+    const { item } = await buildCarousel(brief, { archive: archive(), render } as never);
+    expect(item.altText).toEqual(item.slides.map(altOf));
   });
   it('draws words as words, never as markup', () => {
     const html = pageFor(withSlide(0, { title: '<img src=x>' }).slides, 0);
@@ -117,6 +165,9 @@ describe('the draft gates', () => {
     await rm(file(2));
     expect((await check()).join('\n')).toMatch(/2\.jpg is not the picture[\s\S]*3\.jpg is not in this checkout/);
     expect((await check(undefined, { params: mergeParams(null) })).join('\n')).toContain('not allowed yet');
+  });
+  it('refuse an alt text that is not derived from its slide', async () => {
+    expect((await check(carouselItem({ critique, altText: ['x', ...carouselItem().altText.slice(1)] }))).join('\n')).toContain('slide 1: the alt text must be');
   });
   it('refuse a withdrawn story, a second copy, and a caption some photo already has', async () => {
     expect((await check(undefined, { archive: archive().slice(1) })).join('\n')).toContain('not in the archive');

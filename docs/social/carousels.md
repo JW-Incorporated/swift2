@@ -4,16 +4,20 @@
 
 ## What it looks like
 
-A cover, one fact per slide with its date, and a last slide with a question and the address of the site. Every slide uses the colors, font and art of the era its story belongs to, and one line runs through all slides like the site's timeline. The slides are typographic: there is no photograph on them, so no photo rule is touched. The era art is the site's own backdrop and shows objects only. A bare era tile as a post of its own stays banned (`guardrails.md`); here it is the ground behind the words.
+A cover, one fact per slide with its date, and a last slide with a question and the address of the site. Every slide uses the colors, font and art of the era its story belongs to, and one line runs through all slides like the site's timeline. The slides are typographic: there is no photograph on them, so no photo rule is touched. The era art is the site's own backdrop and shows objects only. A bare era tile as a post of its own stays banned (`guardrails.md`); here it is the ground behind the words. Whether that is allowed is an open question to the owner; `ERA_ART = false` in `scripts/social/carousel/page.mjs` puts every slide on the plain colors of its era instead.
 
 ## What may be on it
 
 `scripts/social/lib/carousel-facts.mjs` checks this when the piece is built, in the draft gates, and again right before it is sent:
 
-- A fact slide copies: the story's headline or whole sentences of its summary, and its date. Nothing is rewritten.
+- A fact slide copies: the story's headline or whole sentences of its summary, and its date. Nothing is rewritten. A sentence never ends at "No.", "vs.", "Ariz.", an initial or the like, and in doubt it does not end (`lib/carousel-words.mjs`).
+- The alt text of every slide is derived from the slide (`altOf`). Any other text is refused.
 - Only stories the link engine would use (`scripts/social/links/stories.mjs`, `hold === null`): confirmed, sourced, no politics, health, family, past relationships or feuds.
-- The cover and the caption are free words, but every number and every name in them must come from the stories on the slides. Whether the sentence around them is true is the judge's question: it sees all slides, the caption and the whole stories.
-- The last slide uses one of the fixed lines in `END_LINES`.
+- The cover and the caption are free words with three limits. **Numbers**, in digits or words, must be in the stories on the slides. **Names** are found in lowercase too, as long as the archive knows them, and must be in those stories. **Big claims** (biggest, first, last, only, every, never, ever, most, record, all time, sold out and the like) must be said by every story when they stand on the cover, and by one of them in the caption. If the stories say it in other words, the brief binds the claim: `claims: [{ word: "first", quotes: [one quote per story] }]`.
+- The last slide uses one of the fixed lines in `END_LINES`, which claim nothing.
+
+**What this does not catch, and only the judge and the person who approves can:** a sentence that uses the right names and numbers in a wrong way ("17 songs in Tokyo"); a lowercase name that the archive has never written, or one that is also an ordinary word (red, will, jack in a box); a claim made without one of the listed words ("nobody has topped it since"); a claim that one story makes about something else than the caption does; and whether bound quotes really say what the claim says. The judge sees all slides, the caption, the quotes and the whole stories. It has never scored a real carousel.
+
 - Slides run from the oldest story to the newest.
 
 ## Making one
@@ -22,7 +26,7 @@ A cover, one fact per slide with its date, and a last slide with a question and 
 
 `node scripts/social/carousel/build.mjs <brief.json> --out <folder> [--public apps/web/public]`
 
-A brief holds `pieceId`, `cover { title, note }`, `facts [{ story, note, big }]` (`note: true` = the whole summary, `big` = the number to set large), `end { title }`, `body`, `scheduledAt`. It needs Playwright's Chromium. Look at every slide at phone size before you queue it.
+A brief holds `pieceId`, `cover { title, note }`, `facts [{ story, note, big }]` (`note: true` = the whole summary, `big` = the number to set large), `end { title }`, `claims` when a claim needs binding, `body`, `scheduledAt`. It needs Playwright's Chromium. Look at every slide at phone size before you queue it.
 
 ## The queue item
 
@@ -52,10 +56,11 @@ The pictures are Git LFS files under `apps/web/public/social/library/carousels/<
 
 `scripts/watchdog/check-withdrawn-posts.mjs` runs daily and keeps one alert, with the links of every photo post, reel and carousel that told the story. Posted records are never edited, so what was handled goes into `social/withdrawn-handled.json`: `{ "<record file>": "<date: what was done>" }`. The alert closes when every piece is there.
 
-It sees a **withdrawn** archive story for every kind of post. It sees a **corrected** one only for carousels, because only they keep the words they told. Posts about live news cannot be checked: those stories are not in the seed. The check prints how many there are.
+It sees a **withdrawn** archive story for every kind of post. It sees a **corrected** one only for carousels, because only they keep the words they told: when the date changed, when a number, a name or a big claim on the slide is no longer in the story, when the story is no longer confirmed, or when more than half of the slide's words are gone. A typo put right, a nicer headline or a new rule about what we may post raises nothing. A change of one ordinary word ("won" to "lost") is not noticed. Posts about live news cannot be checked: those stories are not in the seed. The check prints how many there are. A check that cannot run opens an alert about itself and leaves the other one as it is.
 
 ## Open
 
+- Whether the era art may stand behind the words (the image rule).
 - Who approves a carousel (the same open decision as for reels).
 - Only a live post can prove: that Meta accepts a first piece with our token, how Instagram crops the cover in the profile grid, and that the Page list shows the caption exactly as sent, which the search after a lost answer relies on.
 

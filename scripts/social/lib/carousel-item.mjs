@@ -5,9 +5,9 @@
 //
 // Leaf module: lib/queue.mjs imports it for the signed payload, so nothing here
 // may import the queue.
-import { REEL_ID_RE, REEL_TIMINGS } from './reel-item.mjs';
+import { CAROUSEL_KIND, REEL_ID_RE, REEL_TIMINGS } from './reel-item.mjs';
 
-export const CAROUSEL_KIND = 'carousel';
+export { CAROUSEL_KIND };
 export const CAROUSEL_TARGETS = ['instagram', 'facebook'];
 export const CAROUSEL_PREFIX = '/social/library/carousels/';
 export const CAROUSEL_SIZE = { width: 1080, height: 1350 };
@@ -32,6 +32,7 @@ export function carouselSignedFields(item) {
     expiresAt: item?.expiresAt ?? null,
     slides: item?.slides,
     sources: item?.sources,
+    claims: item?.claims ?? null,
   };
 }
 
@@ -74,6 +75,7 @@ export function validateCarouselItem(item, { file } = {}) {
   const stories = slides.filter((s) => s?.kind === 'fact').map((s) => s.story);
   need(stories.every(isText) && new Set(stories).size === stories.length, 'slides: every fact slide names a story of its own.');
   need(Array.isArray(item.sources) && JSON.stringify(item.sources) === JSON.stringify(stories), 'sources: the story ids of the fact slides, in order.');
+  need(item.claims === undefined || (Array.isArray(item.claims) && item.claims.every((c) => isText(c?.word) && Array.isArray(c.quotes) && c.quotes.every(isText))), 'claims: a list of { word, quotes }, one quote per fact slide.');
   for (const field of ['campaign', 'why', 'title']) need(item[field] === undefined || isText(item[field]), `${field}: must be a non-empty string when present.`);
   return findings;
 }

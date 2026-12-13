@@ -7,6 +7,8 @@ import { CAROUSEL_SIZE } from '../lib/carousel-item.mjs';
 
 const PUBLIC = new URL('../../../apps/web/public/', import.meta.url);
 const dataUri = (file, type) => `data:${type};base64,${readFileSync(new URL(file, PUBLIC)).toString('base64')}`;
+/** false = every slide stands on the plain colors of its era instead of the site's era art. */
+export const ERA_ART = true;
 export const ERA = new Map(ERAS.map((era) => [era.id, era]));
 const FONTS = { Playfair: 'playfair-display.5d91eb5d', Inter: 'inter.c9407645', Type: 'special-elite.3cf06771', Script: 'dancing-script.5e08eb55' };
 const FACE = {
@@ -33,7 +35,8 @@ const cropFor = (slides, index) => {
   return crop ? `background-size:${crop[0]};background-position:${crop[1]}` : '';
 };
 
-const art = (era, style = '') => `<div class="art" style="background-image:url(${dataUri(era.image.slice(1), 'image/png')});background-position:${FOCUS[era.id] ?? '50% 50%'};${style}"></div>`;
+const ground = (era) => (ERA_ART ? `background-image:url(${dataUri(era.image.slice(1), 'image/png')});background-position:${FOCUS[era.id] ?? '50% 50%'}` : `background-image:linear-gradient(160deg,${era.theme.accent},${era.theme.bg})`);
+const art = (era, style = '') => `<div class="art" style="${ground(era)};${style}"></div>`;
 const fit = (html, { max, box, min = 40, cls = '', style = '' }) => `<div class="fit ${cls}" data-max="${max}" data-min="${min}" style="max-height:${box}px;${style}">${html}</div>`;
 
 /** The site's timeline, laid on its side: one line through the whole carousel, a dot for every story. */
