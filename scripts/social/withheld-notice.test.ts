@@ -33,7 +33,7 @@ async function run({ items = { r1: reel() } as Record<string, object>, age = WAI
   const res = await tellWithheld({
     repo: REPO, webhook, now: NOW, planAccepted, log: (l: string) => logs.push(l),
     ghApi: (p: string) => { if (!(p in routes)) throw new Error(`HTTP 404 ${p}`); return routes[p]; },
-    gh: (args: string[]) => { order.push('comment'); if (failComment) throw new Error('HTTP 502'); bodies.push(args.at(-1)!); return ''; },
+    gh: (args: string[]) => { if (args[0] === 'api') { order.push(`removed ${args.at(-1)}`); return ''; } order.push('comment'); if (failComment) throw new Error('HTTP 502'); bodies.push(args.at(-1)!); return 'https://github.com/o/r/pull/7#issuecomment-55\n'; },
     fetchImpl: (async (_u: string, init: { body: string }) => { order.push('channel'); lines.push(JSON.parse(init.body)); return { ok: status < 300, status }; }) as never,
   } as never);
   return { res, order, lines, bodies, logs };
@@ -45,12 +45,14 @@ describe('a reel that gets no message', () => {
     ['the scores failed', { items: { r1: scored(reel(), 3) } }, 'formula below 4', 'change it and push'],
     ['the judge does not take the branch', { ref: 'feature/reel' }, 'does not take this PR (not-draft-ref)', 'tree/draft/'],
     ['the plan is not accepted', { planAccepted: false }, 'has not accepted the plan', 'docs/social/reels.md'],
-  ])('%s: one line in the channel, then one comment', async (_name, over, why, next) => {
+  ])('%s: one comment, then one line in the channel', async (_name, over, why, next) => {
     const r = await run(over);
-    expect(r.order).toEqual(['channel', 'comment']);
+    expect(r.order).toEqual(['comment', 'channel']);
     expect(r.lines[0].content).toContain(why);
     expect(r.lines[0].content).toContain('/pull/7');
-    expect(r.lines[0].content).not.toContain('\n');
+    // Nothing the poll could take for a message to approve, or for its own notice.
+    expect(r.lines[0].content.split('\n').slice(1)).toEqual(['waiting: PR #7']);
+    expect(r.lines[0]).not.toHaveProperty('embeds');
     expect(r.lines[0].allowed_mentions).toEqual({ parse: [] });
     expect(r.bodies[0]).toContain(why);
     expect(r.bodies[0]).toContain(next);
@@ -58,34 +60,34 @@ describe('a reel that gets no message', () => {
   });
   it('several pieces of one PR share one line and one comment', async () => {
     const r = await run({ items: { r1: reel(), r2: reel({ reelId: 'r2' }) } });
-    expect(r.order).toEqual(['channel', 'comment']);
+    expect(r.order).toEqual(['comment', 'channel']);
     expect(r.lines[0].content).toContain('2 pieces');
     expect(r.bodies[0]).toMatch(/`r1`[\s\S]*`r2`/);
   });
   it('is said once, and again only when the piece or the reason changed', async () => {
     const said = [{ user: { login: 'github-actions[bot]' }, body: (await run()).bodies[0] }];
     expect((await run({ comments: said })).order).toEqual([]);
-    expect((await run({ comments: said, items: { r1: reel({ body: 'new caption' }) } })).order).toEqual(['channel', 'comment']);
-    expect((await run({ comments: said, items: { r1: scored(reel(), 3) } })).order).toEqual(['channel', 'comment']);
+    expect((await run({ comments: said, items: { r1: reel({ body: 'new caption' }) } })).order).toEqual(['comment', 'channel']);
+    expect((await run({ comments: said, items: { r1: scored(reel(), 3) } })).order).toEqual(['comment', 'channel']);
   });
   it('a stranger who copies the marker silences nothing', async () => {
     const body = (await run()).bodies[0];
-    expect((await run({ comments: [{ user: { login: 'mallory' }, body }] })).order).toEqual(['channel', 'comment']);
+    expect((await run({ comments: [{ user: { login: 'mallory' }, body }] })).order).toEqual(['comment', 'channel']);
   });
   it('waits for the judge first, but not for a commit dated in the future', async () => {
     expect((await run({ age: WAIT_MINUTES - 1 })).order).toEqual([]);
-    expect((await run({ age: -600 })).order).toEqual(['channel', 'comment']);
+    expect((await run({ age: -600 })).order).toEqual(['comment', 'channel']);
   });
-  it('is not marked as said when the channel did not get it', async () => {
+  it('takes the comment back when the channel did not get the line, so the next run says both', async () => {
     const r = await run({ status: 500 });
-    expect(r).toMatchObject({ order: ['channel'], res: { told: [], errors: 1 } });
+    expect(r).toMatchObject({ order: ['comment', 'channel', `removed repos/${REPO}/issues/comments/55`], res: { told: [], errors: 1 } });
     expect(await run({ webhook: '' })).toMatchObject({ order: [], res: { told: [], errors: 1 } });
   });
-  it('a failed comment makes the run red, so it is said again', async () => {
-    expect((await run({ failComment: true })).res).toEqual({ told: [], errors: 1 });
+  it('a PR that takes no comment, as a locked one, gets no line in the channel either', async () => {
+    expect(await run({ failComment: true })).toMatchObject({ order: ['comment'], res: { told: [], errors: 1 }, logs: [expect.stringMatching(/^::warning::/)] });
   });
   it('a PR that cannot be read does not hide the next one', async () => {
-    expect(await run({ broken: true })).toMatchObject({ order: ['channel', 'comment'], res: { told: [7], errors: 1 } });
+    expect(await run({ broken: true })).toMatchObject({ order: ['comment', 'channel'], res: { told: [7], errors: 1 } });
   });
   it.each([
     ['a reel that passed', { r1: scored(reel(), 5) }],
@@ -101,11 +103,13 @@ describe('a reel that gets no message', () => {
 
 describe('the workflows', () => {
   const wf = (name: string) => parse(readFileSync(join(ROOT, '.github', 'workflows', name), 'utf8'));
-  it('the poll job says it even when the poll failed, from main and after the PR branches are gone', () => {
-    const steps = wf('social-approval-poll.yml').jobs.poll.steps as { name?: string; run?: string; if?: string }[];
-    const at = steps.findIndex((s) => s.run?.includes('withheld-notice.mjs'));
-    expect(steps[at].if).toBe('always()');
-    expect(at).toBeGreaterThan(steps.findIndex((s) => s.run?.includes('git checkout -B main origin/main')));
+  it('the notice runs beside the poll, from main, and can neither delay it nor turn it red', () => {
+    const { poll, withheld } = wf('social-approval-poll.yml').jobs;
+    expect(withheld.steps.at(-1).run).toContain('withheld-notice.mjs');
+    expect(withheld.steps[0].with.ref).toBe('main');
+    expect(withheld['continue-on-error']).toBe(true);
+    expect([withheld.needs, poll.needs]).toEqual([undefined, undefined]);
+    expect(JSON.stringify(poll.steps)).not.toContain('withheld-notice');
   });
   it('a run that sends messages is never cancelled, and a push never replaces the one the judge asked for', () => {
     const { concurrency } = wf('social-approval-notify.yml');
