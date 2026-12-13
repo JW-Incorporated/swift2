@@ -4,6 +4,7 @@ import { makeWorld, story } from './fixture';
 import * as week from './formats/week.mjs';
 import * as clueFile from './formats/clue-file.mjs';
 import { glimpse, shortLine } from './headline.mjs';
+import { happy } from './topics.mjs';
 import { markFolded } from './material.mjs';
 import { chooseStories } from './formats/site-cut.mjs';
 import { scriptFindings, scriptFor, sealOf } from './written.mjs';
@@ -116,9 +117,9 @@ describe('the round-up', () => {
   });
 
   it('tells only news a fan is happy about, and nothing rather than a loss', () => {
-    for (const title of ["Drake ends Taylor's three-year run as the UK's most-streamed artist on Spotify", 'Taylor loses a Grammy to a friend', '"Patient Zero" falls from No. 1 to No. 5']) expect(week.happy({ title, lead: '' })).toBe(false);
-    expect(week.happy({ title: 'Taylor takes a bow', lead: 'She finished the year second, with Drake first: the runner-up.' })).toBe(false);
-    expect(week.happy({ title: 'Taylor calls "Lost Weekend" a triumph', lead: 'The shoot inspired her.' })).toBe(true);
+    for (const title of ["Drake ends Taylor's three-year run as the UK's most-streamed artist on Spotify", 'Taylor loses a Grammy to a friend', '"Patient Zero" falls from No. 1 to No. 5']) expect(happy({ title, lead: '' })).toBe(false);
+    expect(happy({ title: 'Taylor takes a bow', lead: 'She finished the year second, with Drake first: the runner-up.' })).toBe(false);
+    expect(happy({ title: 'Taylor calls "Lost Weekend" a triumph', lead: 'The shoot inspired her.' })).toBe(true);
     const loss = story('vault-tloas-loss', 'Drake ends her run at the top', '2026-12-04');
     expect(of([news(0), loss])).toEqual([]);
   });

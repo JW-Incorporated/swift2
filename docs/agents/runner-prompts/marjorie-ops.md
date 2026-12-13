@@ -97,8 +97,8 @@ For each issue, match its title:
 node scripts/marjorie/lib/alert-router.mjs match "<exact title>"
 ```
 
-This prints one of the 15 handler keys below, or `unmatched` (exit 1) if the
-title isn't one of the 15 `Watchdog: ...` conditions (e.g. an issue that
+This prints one of the handler keys below, or `unmatched` (exit 1) if the
+title isn't one of those `Watchdog: ...` conditions (e.g. an issue that
 carries the `watchdog-alert` label for some other reason). **Take no action
 on an unmatched issue** — leave it alone, it is not yours.
 
@@ -192,6 +192,7 @@ workflow per sweep.
 | `knowledge-stale` (`Watchdog: knowledge engine current-tier data is stale`) | `scripts/knowledge-freshness.mjs` exit code + the worker's last run (alert body) | Re-dispatch the knowledge worker once | A missing/expired API key | watchdog self-closes |
 | `news-pipeline-holding` (`Watchdog: news pipeline holding every new item`) | The hold reasons in the alert body (feed-quality-check --check hold-rate wrote them) + the news-worker last image/enrichment run — is every hold the same reason | **Comment-only diagnosis** naming the dominant hold reason and the last good run. Nothing else — the publish gate is report-only per PLAN.md Stage 1, holds block no merge, and the image/enrichment stage runs in the news-worker image, not a workflow she may re-dispatch | Holds stay at 100% for 3 straight days, or the dominant reason is a missing/expired worker credential | watchdog self-closes (the hourly hold-rate check closes it on exit 0) |
 | `facebook-crosspost-failing` (`Watchdog: Facebook Page cross-post keeps failing`) | The error in the alert body and the latest `ig-token-scopes.yml` run — did the Page token exchange fail, or did the Page reject the post | **Comment-only diagnosis** naming which half failed. Never dispatch `social-poster.yml` and never ask for a past post to be re-sent: the Instagram posts are live | `ig-token-scopes.yml` is red, or the error says the token is expired or lacks a permission — file the token refresh steps | watchdog self-closes on the next successful cross-post |
+| `reel-planner` (`Watchdog: the reel planner needs a look`) | The alert body: the last run failed, no reel was made for days, or the written clues or dates run out; then the log of the last `social-reel-planner` run, which names every candidate it dropped | Last run failed or nothing was made: `gh workflow run social-reel-planner.yml -f mode=make` once (a day that has its reel makes no second one). Scripts run out: file a build-desk issue to write new ones after `docs/social/reel-planner.md`, "Adding to it". Never merge or approve a draft | Never | watchdog self-closes |
 
 ### Build-ticket helper (every "real defect" escalation)
 

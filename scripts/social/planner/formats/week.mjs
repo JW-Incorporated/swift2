@@ -2,8 +2,9 @@
 // one short line. Confirmed stories from the vault, and reported ones only with the outlet named.
 import { entrance, fillCut, startCut } from '../cut.mjs';
 import { glimpse, shortLine } from '../headline.mjs';
-import { line } from '../lines.mjs';
+import { line, wayOf } from '../lines.mjs';
 import { lookOf, oncePerEvent } from '../material.mjs';
+import { happy } from '../topics.mjs';
 import { clean, readingTime } from '../words.mjs';
 import { viewsFor } from '../views.mjs';
 
@@ -19,11 +20,6 @@ const END = 5;
 const PHOTO_SECONDS = 1.1;
 /** Longest a page stands: past this it is a slide and not a film. */
 const PAGE_SECONDS = 2.9;
-/** News no fan is happy about: she loses, is passed or is criticised. Better no round-up than one with that in it. */
-const SOUR = /\b(?:ends? (?:taylor|her|its)|los(?:es?|ing|t)|beat(?:s|en)?|over taylor|overt(?:akes?|ook)|falls|fell|slid(?:es?)?|slips?|drops? (?:from|to|out)|dethron\w*|snub\w*|miss(?:es|ed)|critici\w+|slams?|mocks?|jab|questions|behind|no longer|walks? back|rejects?|0 for|cancel\w*|shut out|wouldn[’']t|backlash|too [“"]?poor|boo(?:s|ed)|flops?)\b/i;
-const SOUR_LEAD = /\b(?:taylor (?:was |came |in )?second|runner-up|hasn[’']t topped|lost to)\b/i;
-const unquoted = (text) => clean(text).replace(/[“"][^”"]+[”"]/g, ' ');
-export const happy = ({ title, lead }) => !SOUR.test(unquoted(title)) && !SOUR_LEAD.test(unquoted(lead ?? ''));
 const at = ({ year, month, day }) => Date.UTC(year, month - 1, day);
 const names = (story) => new Set((story.title.match(/\p{Lu}[\p{L}’']{3,}/gu) ?? []).filter((w) => !['Taylor', 'Swift', 'Knew', 'With'].includes(w)));
 
@@ -52,8 +48,8 @@ export function candidates({ vault, live }, date) {
   const plain = byWorth.filter((s) => showing(s) === 'art').slice(0, MOST_WITHOUT_PHOTO);
   const best = byWorth.filter((s) => showing(s) !== 'art' || plain.includes(s)).slice(0, MOST);
   if (best.length < LEAST) return [];
-  const structures = best.filter((s) => s.photos.length).length >= 3 ? ['countdown', 'straight-in'] : ['straight-in', 'front-page'];
-  return [{ kind: KIND, key: `${KIND}-${date}`, timing: 'news', date, stories: best, score: 100, structures }];
+  const structures = [...(best.filter((s) => s.photos.length).length >= 3 ? ['countdown'] : []), 'straight-in', 'front-page'];
+  return [{ kind: KIND, key: `${KIND}-${date}`, timing: 'dated', date, stories: best, score: 100, structures }];
 }
 
 export const OPENINGS = { countdown: 'deal', 'straight-in': 'story-first', 'front-page': 'front-page' };
@@ -93,14 +89,14 @@ export function build({ stories, date, key }, { structure, track, question = 0 }
         const words = glimpse(story.title);
         if (start > 0 && (story.photos[0].flat || !words)) return void view('headline', len, enter);
         const photo = Math.max(2, Math.ceil(PHOTO_SECONDS / cut.perBeat));
-        cut.say(...(start === 0 ? line('this-week') : [words, { story: story.id, field: 'glimpse' }]), { at: start, len: photo, most: 180, ...(start === 0 ? { hard: true } : {}) });
+        cut.say(...(start === 0 ? line(wayOf('week', question)) : [words, { story: story.id, field: 'glimpse' }]), { at: start, len: photo, most: 180, ...(start === 0 ? { hard: true } : {}) });
         view('close', photo, enter, { from: 1.9, to: 1.3 });
         view('headline', len - photo, { type: 'whip', len: 0.5, from: 'bottom' });
         return;
       }
       const opens = i === 0 && structure === 'straight-in';
       const first = opens || story.outlet ? Math.min(2, len / 2) : 0;
-      if (opens) cut.say(...line('this-week'), { at: 0, len: first, hard: true, most: 180 });
+      if (opens) cut.say(...line(wayOf('week', question)), { at: 0, len: first, hard: true, most: 180 });
       else if (story.outlet) cut.say(...line('outlet-says', { outlet: story.outlet }), { at: start, len: first, most: 130 });
       cut.say(shortLine(story.title), { story: story.id, field: 'short' }, { at: start + first, len: len - first, most: 160 });
       poster = start + first + 1.2;
@@ -118,11 +114,11 @@ export function build({ stories, date, key }, { structure, track, question = 0 }
     countdown: { least: 4, go(len) {
       const pictured = order.filter((s) => s.photos.length);
       cut.scene('deal', { scene: 'drawn', kind: 'deal', photos: pictured.map((s) => s.photos[0].url), focus: pictured.map((s) => looksAt[s.photos[0].url].focus), every: Number((cut.perBeat / 2).toFixed(3)), bg: look.bg, art: look.art, accent: look.accent });
-      cut.say(...line('this-week'), { at: 0, len, hard: true, most: 180 });
+      cut.say(...line(wayOf('week', question)), { at: 0, len, hard: true, most: 180 });
       cut.shot('deal', len, { kick: 0.03 });
     } },
     'front-page': { least: 4, go(len) {
-      cut.say(...line('this-week'), { at: 0, len, hard: true, most: 180 });
+      cut.say(...line(wayOf('week', question)), { at: 0, len, hard: true, most: 180 });
       viewsFor(cut, { look })('tile', len, { type: 'cut' }, { from: 2.6 });
     } },
   }[structure];
@@ -131,8 +127,8 @@ export function build({ stories, date, key }, { structure, track, question = 0 }
     ...(opening ? [opening] : []),
     ...order.map(tell),
     { least: END, go(len) {
-      cut.say(...line(question % 2 ? 'biggest' : 'which-one'), { at: cut.at, len: len - 2, zone: 'high', most: 150 });
-      cut.say(...line('site'), { at: cut.at + len - 2, len: 2, zone: { y: 300, height: 150 }, face: 'plain', most: 116, hard: true });
+      cut.say(...line(wayOf('scream', question)), { at: cut.at, len: len - 2, zone: 'high', most: 150 });
+      cut.address({ at: cut.at + len - 2, len: 2 });
       const top = order.find((s) => !s.outlet && !s.pageHold && !s.standIn && s.photos.length);
       viewsFor(cut, { look: lookOf(top?.eraId ?? 'tloas'), story: top })('held', len, entrance(4));
     } },

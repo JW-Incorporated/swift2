@@ -18,12 +18,12 @@ describe('words on screen', () => {
   it.each([
     ['a word that is not in the headline', [told('Our Song becomes her last No. 1')], /is not in the title/],
     ['a wrong count of years', [own('years-ago', { years: '18' })], /years "18" does not follow/],
-    ['an era that is not in the piece', [own('era-world', { era: 'Lover' })], /era "Lover" does not follow/],
+    ['an era that is not in the piece', [own('enter-0', { era: 'Lover' })], /era "Lover" does not follow/],
     ['half a headline', [told('Our Song becomes')], /headline of .* is told as/],
     ['a story that is not in the piece', [told('Our Song', 'title', 'vault-red-x')], /not in this piece/],
     ['a free sentence with no source', [{ text: 'she wrote it in ten minutes' }], /names no source/],
     ['a made-up frame', [{ text: 'huge news', frame: 'huge' }], /no line we know/],
-    ['a frame whose words were changed', [{ ...own('receipts'), text: 'it has every receipt' }], /is not "it has receipts"/],
+    ['a frame whose words were changed', [{ ...own('proof-0'), text: 'it has every receipt' }], /is not "it has receipts"/],
   ])('refuses %s', (_name, said, why) => {
     expect(gateScreen(said, facts).join('\n')).toMatch(why);
   });
@@ -99,7 +99,7 @@ describe('captions', () => {
     const stories = [story('vault-tloas-a', 'Gracie Abrams opens her tour with a surprise song', '2026-12-03'), story('vault-tloas-b', 'MTV creates a new VMA honor', '2026-12-03'), story('vault-tloas-c', 'She wears a yellow gown', '2026-12-03', { outlet: 'ELLE' })];
     const week = { stories, date: { year: 2026, month: 12, day: 6 } };
     const caption = writeCaption({ candidate: { kind: 'week', structures: ['straight-in'] }, feeling: 0, ask: 0, facts: week });
-    expect(caption.body).toContain('this week gave us a surprise song and a new VMA honor.');
+    expect(caption.body).toMatch(/: a surprise song and a new VMA honor\.|gave us a surprise song and a new VMA honor\./);
     expect(gateCaption(caption, week, CAPTION_FRAMES)).toEqual([]);
   });
 

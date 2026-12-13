@@ -3,15 +3,16 @@
 // other, a search, a theme through the eras, the web of clues.
 import { openingAlbum } from '../../studio/stories.mjs';
 import { HELD, RUN_UP, entrance, fillCut, startCut } from '../cut.mjs';
-import { line, THEMES } from '../lines.mjs';
+import { line, THEMES, wayOf } from '../lines.mjs';
 import { ERA_IDS, lookOf } from '../material.mjs';
+import { happy } from '../topics.mjs';
 import { viewsFor } from '../views.mjs';
 import { CLUE_SCRIPTS } from '../written/clues.mjs';
 
 export const KIND = 'site-cut';
-/** Pairs people really argue over. */
-const RIVALS = [['reputation', 'lover'], ['folklore', 'evermore'], ['red', '1989'], ['fearless', 'speak-now'], ['tloas', 'reputation'], ['1989', 'midnights'], ['debut', 'fearless'], ['folklore', 'red'], ['lover', 'tloas'], ['speak-now', 'red'], ['red', 'lover'],
-  ['debut', 'tloas'], ['fearless', '1989'], ['reputation', 'midnights'], ['lover', 'folklore'], ['speak-now', 'evermore'], ['1989', 'reputation'], ['midnights', 'tloas']];
+/** Pairs people really argue over. No era is in more than four of them. */
+const RIVALS = [['reputation', 'lover'], ['folklore', 'evermore'], ['red', '1989'], ['fearless', 'speak-now'], ['tloas', 'reputation'], ['1989', 'midnights'], ['debut', 'fearless'], ['folklore', 'red'], ['speak-now', 'red'], ['tloas', '1989'],
+  ['evermore', 'midnights'], ['fearless', '1989'], ['reputation', 'midnights'], ['lover', 'folklore'], ['speak-now', 'evermore'], ['debut', 'speak-now'], ['lover', 'fearless'], ['debut', 'evermore']];
 /** Era pages that open on what the studio refuses: in the newest a story that is only reported, in TTPD a look back at a past romance. */
 const UNFILMED = ['tloas', 'ttpd'];
 /** Not "VMAs": its result list shows a politics story, which the studio refuses. Searches a fan would type, each with the era whose colours it is filmed in. No lyric, no person but her. */
@@ -25,9 +26,7 @@ const WEBS = [
 ];
 const THEME_STORIES = { 'her looks': /\b(?:gown|dress|corset|suit|bodysuit|jumpsuit|carpet)\b/i, 'the re-recordings': /Taylor[’']s Version/i };
 
-/** Fine in the archive, wrong beside a drum beat. */
-const SOLEMN = /\b(?:protest|leaks?|double standard|masters|feud|death|attack|loses|lost|zero wins|shut out)\b/i;
-const good = (s) => !s.hold && !s.pageHold && !s.folded && !SOLEMN.test(s.title) && s.photos.length && (s.interest >= 14 || (s.category === 'fashion' && s.interest >= 0)) && !['relationship', 'sighting'].includes(s.category);
+const good = (s) => !s.hold && !s.pageHold && !s.folded && happy(s) && s.photos.length && (s.interest >= 14 || (s.category === 'fashion' && s.interest >= 0)) && !['relationship', 'sighting'].includes(s.category);
 /** An album named at the head of a title must be the era the story is filed under, or the card looks like a mistake. */
 const atHome = (s) => [null, s.eraId].includes(openingAlbum(s.title)) && !s.songEras?.some((era) => era !== s.eraId);
 const says = (s, query) => `${s.title} ${s.lead}`.toLowerCase().includes(query.toLowerCase());
@@ -35,7 +34,7 @@ const says = (s, query) => `${s.title} ${s.lead}`.toLowerCase().includes(query.t
 export function candidates({ vault, clues }, date) {
   const usable = vault.filter((s) => good(s) && atHome(s)).sort((a, b) => b.interest - a.interest || (a.id < b.id ? -1 : 1));
   const of = (era) => usable.filter((s) => s.eraId === era);
-  const make = (structure, subject, stories, extra) => ({ kind: KIND, key: `site-${structure}-${subject}`, timing: 'evergreen', date, stories, pool: stories, score: 0, structures: [structure], ...extra });
+  const make = (structure, subject, stories, extra) => ({ kind: KIND, key: `site-${structure}-${subject}`, timing: 'evergreen', date, stories, pool: stories, score: 0, structures: [structure], orders: ORDERS[structure], ...extra });
   return [
     ...ERA_IDS.filter((era) => !UNFILMED.includes(era)).map((era) => make('era', era, of(era), { eras: [era], needs: 4 })),
     ...RIVALS.map(([a, b]) => make('versus', `${a}-${b}`, [...of(a), ...of(b)], { eras: [a, b], needs: 4 })),
@@ -67,20 +66,23 @@ export function chooseStories({ pool, needs, spread, eras, structures }, rested)
   return firsts.slice(0, needs + SPARE);
 }
 
-/** Ways to say the same thing, so two site cuts in a row do not share their words. */
-const WAYS = {
-  proof: ['receipts', 'dates-sources', 'keeps-going'],
-  open: ['tap-any', 'full-story', 'step-inside'],
-  word: ['your-word', 'you-type', 'try-yours'],
-  era: ['your-favorite', 'your-era', 'miss-most'],
+/** The beats of each video and the orders they may come in. Every order opens on a beat that can be a hook. */
+const ORDERS = {
+  era: ['face, hero, looks, story', 'face, looks, hero, story', 'face, story, looks', 'looks, hero, story'],
+  versus: ['or, duel, switch, side', 'or, sides, switch, side', 'or, switch, duel, side'],
+  search: ['type, found, looks, story', 'found, type, looks', 'type, looks, found'],
+  theme: ['rail, looks', 'looks, rail', 'look, rail, look'],
+  web: ['sky, first, second', 'first, sky, second', 'first, second, sky'],
 };
 
-export const OPENINGS = { era: 'era-tile', versus: 'strips', search: 'search', theme: 'rail', web: 'constellation' };
+/** What a video opens on, by the first beat of its order. */
+const FIRST = { face: 'era-face', or: 'strips', type: 'search', found: 'deal', rail: 'rail', looks: 'looks', look: 'looks', sky: 'constellation', first: 'decode' };
+export const openingFor = (_candidate, _structure, order) => FIRST[order.split(', ')[0]];
 
 const TILE = (zoom, len) => [{ b: 0, spot: 'tile', zoom }, { b: len, spot: 'tile', zoom: 1.06, ease: 'out' }];
 const held = (len) => [{ b: 0, ...HELD }, { b: len, ...HELD, y: 1.62 }];
 
-export function build({ stories, date, key, eras, query, theme, web, opened, structures: [structure] }, { track, question = 0 }, looksAt = {}) {
+export function build({ stories, date, key, eras, query, theme, web, opened, structures: [structure] }, { track, order, question = 0 }, looksAt = {}) {
   const [year, month, day] = date.split('-').map(Number);
   const home = eras[0] ?? stories[0].eraId;
   const look = lookOf(home);
@@ -98,14 +100,14 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
     const base = Math.floor(len / count);
     steps.slice(0, count).forEach(([s, how], i) => {
       const part = base + (i >= count - (len - base * count) ? 1 : 0);
-      const enter = entrance(n + i);
+      const enter = cut.at ? entrance(n + i) : { type: 'cut' };
       if (how === 'card') cardShot(s, part, enter);
       else view(s, 'close', part, enter, i % 4 ? { from: 1.15, to: 1.6 } : { from: 1.7, to: 1.15 });
     });
   };
   const rail = (name, options) => cut.scene(name, { scene: 'rail-drag', from: 0.06, to: 0.9, seconds: 3.6, ease: 'sine', ...options });
   const open = (s) => cut.scene('open', { scene: 'story-open', era: s.eraId, item: s.id });
-  const way = (what, step = 1) => WAYS[what][Math.floor(question / step) % WAYS[what].length];
+  const way = (pool) => wayOf(pool, question);
   const high = { zone: 'high', face: 'plain', most: 150 };
   const low = { face: 'plain', most: 160, scrim: 'down' };
 
@@ -114,7 +116,7 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
     least: 6,
     go(len) {
       cut.say(...line(frame), { at: cut.at, len: len - 3, ...high });
-      cut.say(...line('site'), { at: cut.at + len - 3, len: 3, zone: { y: 300, height: 150 }, face: 'plain', most: 116, hard: true });
+      cut.address({ at: cut.at + len - 3, len: 3 });
       cut.shot(scene, len, { in: 0.3, speed: 1.1, enter: { type: 'punch', len: 0.6, amount: 0.4, flash: 0.5, color: look.accent }, cam: held(len), ...options });
     },
   });
@@ -128,29 +130,38 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
   const railShot = (name, options, frame, least = 4) => ({
     least, grow: true,
     go(len) {
-      cut.say(...line(frame, frame === 'era-by-era' ? { theme } : {}), { at: cut.at, len, ...high, hard: cut.at === 0 });
+      if (frame) cut.say(...line(frame, { theme }), { at: cut.at, len, ...high, hard: cut.at === 0 });
       cut.shot(rail(name, { seconds: Math.max(3, cut.film(len, 1.45)), ...options }), len, { in: 0.4, speed: [[0, 1.8], [len, 1]], enter: cut.at ? { type: 'drop', len: 0.6 } : { type: 'cut' }, kick: 0.015, cam: held(len) });
     },
   });
 
+  /** Puts the beats in the order chosen, then the ending. */
+  const play = (beats, end) => fillCut(cut, [...order.split(', ').map((name) => beats[name]), end].filter(Boolean));
+  /** The first words of a video, over whatever it opens on. */
+  const hook = (pool, values) => [...line(way(pool), values)];
+
   if (structure === 'era') {
     const [era] = eras;
-    fillCut(cut, [
-      { least: 5, go: (len) => {
-        cut.say(...line('era-world', { era: look.name }), { at: 0, len, hard: true, most: 190 });
+    const world1 = { era: look.name };
+    play({
+      face: { least: 5, go: (len) => {
+        cut.say(...hook('enter', world1), { at: 0, len, hard: true, most: 190 });
         // Her face first, then the world behind it.
         view(stories[0], 'close', len - 2, { type: 'cut' }, { from: 1.7, to: 1.2 });
         cut.shot(world(era), 2, { speed: 0, grade: 1.5, kick: 0.04, enter: entrance(1), cam: TILE(1.9, 2) });
       } },
       // Not the era's time rail: it runs on into the newest era, where some stories are only reported.
-      { least: 4, go: (len) => {
-        cut.say(...line('her-era', { era: look.name }), { at: cut.at, len, ...high });
+      hero: { least: 4, go: (len) => {
+        cut.say(...line(way('hero'), world1), { at: cut.at, len, ...high });
         cut.shot(cut.scene('hero', { scene: 'era-hero', era, seconds: cut.film(len), drift: 420 }), len, { in: 0.2, enter: entrance(5), cam: held(len) });
       } },
-      { least: 6, grow: true, go: (len) => { cut.say(...line(way('proof')), { at: cut.at, len: 2, ...low }); looks(stories.slice(1), len, question); } },
-      opening(stories[0], way('open', 3)),
-      ending(cut.scene('wall', { scene: 'era-hero', era, seconds: cut.film(7, 1.1), drift: 160 }), way('era', 9)),
-    ]);
+      looks: { least: 6, grow: true, go: (len) => {
+        const opens = cut.at === 0;
+        cut.say(...(opens ? hook('enter', world1) : line(way('proof'))), { at: cut.at, len: opens ? 3 : 2, ...low, ...(opens ? { hard: true, face: 'serif', most: 190 } : {}) });
+        looks(stories.slice(1), len, question);
+      } },
+      story: opening(stories[0], way('open')),
+    }, ending(cut.scene('wall', { scene: 'era-hero', era, seconds: cut.film(7, 1.1), drift: 160 }), way('era')));
   } else if (structure === 'versus') {
     const [a, b] = eras;
     const names = { era: lookOf(a).name, other: lookOf(b).name };
@@ -159,84 +170,92 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
     const face = (s) => cut.scene(`face-${s.eraId}`, { scene: 'drawn', kind: 'close', item: s.id, era: s.eraId, photo: s.photos[0].url, focus: looksAt[s.photos[0].url].focus, from: 1.5, to: 1.25, bg: look.bg, art: look.art, accent: look.accent });
     const [ofA, ofB] = [a, b].map((era) => stories.filter((s) => s.eraId === era));
     const [left, right] = ['left', 'right'].map((from) => ({ type: 'whip', len: 0.45, from }));
-    const name = (era, len) => cut.say(...line('era-world', { era: lookOf(era).name }), { at: cut.at, len, most: 190, accent: lookOf(era).accent });
-    /** Blow for blow: each era answers the other, from its own side. */
-    const duel = { least: 12, grow: true, go: (len) => {
-      const part = Math.floor(len / 6);
-      const rest = len - part * 6;
-      name(a, part); view(ofA[1], 'close', part, left, { from: 1.7, to: 1.15 });
-      name(b, part); view(ofB[1], 'close', part, right, { from: 1.7, to: 1.15 });
-      cardShot(ofA[1], part + (rest > 0), left);
-      cardShot(ofB[1], part + (rest > 1), right);
-      view(ofA[0], 'close', part + (rest > 2), left, { from: 1.05, to: 1.5 });
-      view(ofB[0], 'close', part + (rest > 3) + Math.max(0, rest - 4), right, { from: 1.05, to: 1.5 });
-    } };
-    /** One whole case, then the other. */
-    const side = (era, own, n) => ({ least: 6, grow: true, go: (len) => {
+    const name = (era, len) => cut.say(...line(way('name'), { era: lookOf(era).name }), { at: cut.at, len, most: 190, accent: lookOf(era).accent });
+    /** One whole case. */
+    const side = (era, own, n, len) => {
       name(era, 2);
       cut.shot(world(era), 2, { speed: 0, grade: 1.5, kick: 0.03, enter: entrance(n), cam: TILE(1.7, 2) });
       looks([own[1], own[0]], len - 2, n);
-    } });
-    fillCut(cut, [
-      { least: 4, go: (len) => { cut.say(...line('or', names), { at: 0, len, hard: true, most: 180 }); strips(len, [face(ofA[0]), face(ofB[0])], { cam: [{ b: 0, zoom: 1.5, x: 0.25 }, { b: len, zoom: 1, x: 0.5, ease: 'out' }] }); } },
-      ...(question % 2 ? [side(a, ofA, 0), side(b, ofB, 1)] : [duel]),
-      { least: 5, go: (len) => {
+    };
+    play({
+      or: { least: 4, go: (len) => { cut.say(...hook('or', names), { at: 0, len, hard: true, most: 180 }); strips(len, [face(ofA[0]), face(ofB[0])], { cam: [{ b: 0, zoom: 1.5, x: 0.25 }, { b: len, zoom: 1, x: 0.5, ease: 'out' }] }); } },
+      /** Blow for blow: each era answers the other, from its own side. */
+      duel: { least: 12, grow: true, go: (len) => {
+        const part = Math.floor(len / 6);
+        const rest = len - part * 6;
+        name(a, part); view(ofA[1], 'close', part, left, { from: 1.7, to: 1.15 });
+        name(b, part); view(ofB[1], 'close', part, right, { from: 1.7, to: 1.15 });
+        cardShot(ofA[1], part + (rest > 0), left);
+        cardShot(ofB[1], part + (rest > 1), right);
+        view(ofA[0], 'close', part + (rest > 2), left, { from: 1.05, to: 1.5 });
+        view(ofB[0], 'close', part + (rest > 3) + Math.max(0, rest - 4), right, { from: 1.05, to: 1.5 });
+      } },
+      sides: { least: 12, grow: true, go: (len) => { side(a, ofA, 0, Math.ceil(len / 2)); side(b, ofB, 1, Math.floor(len / 2)); } },
+      switch: { least: 5, go: (len) => {
         // The newest eras are at the top of the menu; for the others it scrolls first.
         const near = ERA_IDS.length - 1 - ERA_IDS.indexOf(b) < 4;
         const enter = Math.min(3, cut.after(near ? RUN_UP.enterNear : RUN_UP.enter));
-        cut.say(...line('all-changes'), { at: cut.at + enter + 0.1, len: len - enter - 0.1, ...low });
+        cut.say(...line(way('change')), { at: cut.at + enter + 0.1, len: len - enter - 0.1, ...low });
         cut.shot(cut.scene('switch', { scene: 'era-switch', from: a, to: b, seconds: Math.max(1.6, cut.film(len - enter)) }), len, { sync: { mark: 'enter', beat: cut.at + enter }, enter: { type: 'whip', len: 0.5, from: 'right' }, cam: [{ b: 0, ...HELD }, { b: enter - 0.1, ...HELD }, { b: enter + 0.5, zoom: 1.06, y: 0.2, ease: 'out' }, { b: len, zoom: 1.12, y: 0.2 }] });
       } },
-      { least: 5, go: (len) => {
-        cut.say(...line('pick-side'), { at: cut.at, len: len - 2, zone: 'middle', most: 180 });
-        cut.say(...line('site'), { at: cut.at + len - 2, len: 2, zone: 'middle', face: 'plain', most: 116, hard: true });
-        strips(len, two, { crop: 'tile', grade: 1.5, dim: { from: 0, to: 0.45 }, enter: { type: 'punch', len: 0.5, amount: 0.5, flash: 0.5 }, cam: [{ b: 0, zoom: 1 }, { b: len, zoom: 1.12, ease: 'sine' }] });
-      } },
-    ]);
+    }, { least: 5, go: (len) => {
+      cut.say(...line(way('side')), { at: cut.at, len: len - 2, zone: 'middle', most: 180 });
+      cut.address({ at: cut.at + len - 2, len: 2, middle: true });
+      strips(len, two, { crop: 'tile', grade: 1.5, dim: { from: 0, to: 0.45 }, enter: { type: 'punch', len: 0.5, amount: 0.5, flash: 0.5 }, cam: [{ b: 0, zoom: 1 }, { b: len, zoom: 1.12, ease: 'sine' }] });
+    } });
   } else if (structure === 'search') {
-    fillCut(cut, [
-      { least: 5, go: (len) => {
+    const short = !order.endsWith('story');
+    play({
+      type: { least: 5, go: (len) => {
         // The answer comes when the last letter is typed; how many beats that takes hangs on the tempo.
         const typed = Math.max(2, Math.min(len - 2, cut.after(0.85 + query.length * 0.07)));
-        cut.say(...line('look-up', { query }), { at: 0, len, ...high, hard: true });
-        cut.shot(cut.scene('search', { scene: 'search', era: home, query, seconds: cut.film(len - typed + 0.5) }), len, { sync: { mark: 'results', beat: typed }, kick: 0.02, cam: held(len) });
+        cut.say(...hook('look', { query }), { at: cut.at, len, ...high, hard: cut.at === 0 });
+        cut.shot(cut.scene('search', { scene: 'search', era: home, query, seconds: cut.film(len - typed + 0.5) }), len, { sync: { mark: 'results', beat: cut.at + typed }, kick: 0.02, cam: held(len), ...(cut.at ? { enter: entrance(1) } : {}) });
       } },
-      // What it found comes raining down, then a closer look.
-      { least: 4, go: (len) => {
-        cut.say(...line(way('proof')), { at: cut.at, len, face: 'plain', most: 160 });
-        const shots = stories.map((s) => s.photos[0].url);
-        cut.shot(cut.scene('found', { scene: 'drawn', kind: 'deal', photos: shots, focus: shots.map((url) => looksAt[url].focus), every: Number((cut.seconds(len) / (shots.length + 1)).toFixed(3)), bg: look.bg, art: look.art, accent: look.accent }), len, { kick: 0.03, enter: entrance(0) });
+      // What it found comes raining down: the answer to the search, or the riddle before it.
+      found: { least: 4, go: (len) => {
+        const opens = cut.at === 0;
+        cut.say(...line(way(opens ? 'guess' : 'proof')), { at: cut.at, len, face: 'plain', most: 160, hard: opens });
+        const shots = stories.slice(0, 5).map((s) => s.photos[0].url);
+        cut.shot(cut.scene('found', { scene: 'drawn', kind: 'deal', photos: shots, focus: shots.map((url) => looksAt[url].focus), every: Number((cut.seconds(len) / (shots.length + 1)).toFixed(3)), bg: look.bg, art: look.art, accent: look.accent }), len, { kick: 0.03, enter: opens ? { type: 'cut' } : entrance(0) });
       } },
-      { least: 6, grow: true, go: (len) => looks(stories.slice(1), len, question + 1) },
-      opening(stories[0], way('open', 3)),
-      ending(cut.scene('hero', { scene: 'era-hero', era: home, seconds: cut.film(7, 1.1), drift: 160 }), way('word', 9)),
-    ]);
+      looks: { least: 6, grow: true, go: (len) => {
+        if (short) cut.say(...line(way('open')), { at: cut.at, len: 3, ...low });
+        looks(stories.slice(short ? 0 : 1), len, question + 1);
+      } },
+      story: opening(stories[0], way('open')),
+    }, ending(cut.scene('hero', { scene: 'era-hero', era: home, seconds: cut.film(7, 1.1), drift: 160 }), way('word')));
   } else if (structure === 'theme') {
-    fillCut(cut, [
-      railShot('rail', { lens: THEMES[theme] }, 'era-by-era'),
-      { least: 12, grow: true, go: (len) => looks(stories.slice(0, 4), len, question) },
-      ending(rail('back', { lens: THEMES[theme], from: 0.9, to: 0.1, seconds: 3.6 }), 'which-wins'),
-    ]);
+    const half = { least: 6, grow: true };
+    const titled = (list, n) => (len) => {
+      if (cut.at === 0) cut.say(...hook('theme', { theme }), { at: 0, len: 4, hard: true, most: 180 });
+      looks(list, len, question + n);
+    };
+    const two = [stories.slice(0, 2), stories.slice(2, 4)];
+    play({
+      rail: railShot('rail', { lens: THEMES[theme] }, order.startsWith('rail') ? way('theme') : way('proof')),
+      looks: { ...half, least: 12, go: titled(stories.slice(0, 4), 0) },
+      look: { ...half, go: (len) => titled(two.shift(), 2 - two.length)(len) },
+    }, ending(rail('back', { lens: THEMES[theme], from: 0.9, to: 0.1, seconds: 3.6 }), way('wins')));
   } else {
     const tap = cut.after(RUN_UP.tap1);
     const decode = (clue, i, frame) => ({
       least: 5, grow: true,
       go(len) {
         const reveal = cut.after(RUN_UP.decode);
-        cut.say(...line(frame), { at: cut.at, len, ...high, scrim: 'up' });
-        cut.shot(cut.scene(`decode-${i}`, { scene: 'decode', era: clue.payoff.eraId, clue: clue.id, seconds: cut.film(len), scale: 3.5 }), len, { sync: { mark: 'reveal', beat: cut.at + reveal }, enter: entrance(i * 3), cam: [{ b: 0, zoom: 1.02, y: 0.4 }, { b: reveal, zoom: 1.03, y: 0.4 }, { b: reveal + 0.5, zoom: 1.08, y: 0.4, ease: 'out' }, { b: len, zoom: 1.12, y: 0.4 }] });
+        cut.say(...line(frame), { at: cut.at, len, ...high, scrim: 'up', hard: cut.at === 0 });
+        cut.shot(cut.scene(`decode-${i}`, { scene: 'decode', era: clue.payoff.eraId, clue: clue.id, seconds: cut.film(len), scale: 3.5 }), len, { sync: { mark: 'reveal', beat: cut.at + reveal }, enter: cut.at ? entrance(i * 3) : { type: 'cut' }, cam: [{ b: 0, zoom: 1.02, y: 0.4 }, { b: reveal, zoom: 1.03, y: 0.4 }, { b: reveal + 0.5, zoom: 1.08, y: 0.4, ease: 'out' }, { b: len, zoom: 1.12, y: 0.4 }] });
       },
     });
-    fillCut(cut, [
-      { least: 6, grow: true, go: (len) => {
-        cut.say(...line('every-clue'), { at: 0, len: 3, ...high, scrim: 'up', hard: true });
-        cut.say(...line('follow-line'), { at: 3, len: len - 3, ...high, scrim: 'up' });
-        cut.shot(cut.scene('sky', { scene: 'constellation', taps: web.taps, gap: 0.6, seconds: cut.film(len) }), len, { sync: { mark: 'tap1', beat: tap }, kick: 0.02, cam: [{ b: 0, zoom: 2.4, x: 0.75, y: 0.4 }, { b: tap, zoom: 1.75, x: 0.68, y: 0.36, ease: 'out' }, { b: tap + 1.2, zoom: 1.07, x: 0.5, y: 0.6, ease: 'inOut' }, { b: len, zoom: 1.12, x: 0.5, y: 0.62 }] });
+    play({
+      sky: { least: 6, grow: true, go: (len) => {
+        cut.say(...hook('dots'), { at: cut.at, len: 3, ...high, scrim: 'up', hard: cut.at === 0 });
+        cut.say(...line(way('follow')), { at: cut.at + 3, len: len - 3, ...high, scrim: 'up' });
+        cut.shot(cut.scene('sky', { scene: 'constellation', taps: web.taps, gap: 0.6, seconds: cut.film(len) }), len, { sync: { mark: 'tap1', beat: cut.at + tap }, kick: 0.02, ...(cut.at ? { enter: entrance(1) } : {}), cam: [{ b: 0, zoom: 2.4, x: 0.75, y: 0.4 }, { b: tap, zoom: 1.75, x: 0.68, y: 0.36, ease: 'out' }, { b: tap + 1.2, zoom: 1.07, x: 0.5, y: 0.6, ease: 'inOut' }, { b: len, zoom: 1.12, x: 0.5, y: 0.62 }] });
       } },
-      decode(opened[0], 1, 'she-plants'),
-      decode(opened[1], 2, 'you-decode'),
-      ending(cut.scene('trail', { scene: 'trail', trail: web.trail, distance: 620, seconds: cut.film(6, 1.1) }), 'get-lost'),
-    ]);
+      first: decode(opened[0], 1, way('plants')),
+      second: decode(opened[1], 2, way('decode')),
+    }, ending(cut.scene('trail', { scene: 'trail', trail: web.trail, distance: 620, seconds: cut.film(6, 1.1) }), way('lost')));
   }
   // Only what is really on screen counts as a source, and as used.
   const shown = new Set(Object.values(cut.reel.scenes).map(({ item }) => item));
@@ -244,5 +263,6 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
   return { ...cut.done({ beat: 1.6 }), facts };
 }
 
+/** Beats each video needs at least: what its parts need, and one or two to breathe. */
 const LEAST = { era: 25, versus: 26, search: 25, theme: 22, web: 22 };
 export const beatsNeeded = ({ structures: [structure] }) => LEAST[structure];

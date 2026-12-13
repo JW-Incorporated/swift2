@@ -19,12 +19,12 @@ export const MOODS_FOR = {
   clue: ['neon-drive', 'late-train', 'lantern', 'music-box'],
   'site-cut': ['mirrorball', 'daylight', 'front-row', 'porchlight', 'neon-drive', 'late-train'],
 };
-export const openingOf = (candidate, structure) => FORMATS[candidate.kind].OPENINGS?.[structure] ?? FORMATS[candidate.kind].openingFor(candidate);
+export const openingOf = (candidate, structure, order) => FORMATS[candidate.kind].OPENINGS?.[structure] ?? FORMATS[candidate.kind].openingFor(candidate, structure, order);
 
 /** The track for a piece: as long as it needs, in whole bars. Null when that is longer than a reel may run. */
-export function trackFor(candidate, structure, { mood, key, loop, seed }) {
+export function trackFor(candidate, structure, { mood, key, loop, seed, order }) {
   const perBeat = moodFrames(mood) / 30;
-  const need = FORMATS[candidate.kind].beatsNeeded(candidate, perBeat, structure);
+  const need = FORMATS[candidate.kind].beatsNeeded(candidate, perBeat, structure, order);
   const beats = Math.ceil(Math.max(need, REEL_SECONDS.min / perBeat) / 4) * 4;
   return beats * perBeat > REEL_SECONDS.max || beats > 64 ? null : trackName({ mood, key, loop, seed, beats });
 }
@@ -34,7 +34,7 @@ export async function composePiece(candidate, choice, { looksAt, archive }) {
   const track = trackFor(candidate, choice.structure, choice);
   if (!track) throw new Error('it would run too long');
   const { reel, said, facts } = FORMATS[candidate.kind].build(candidate, { ...choice, track }, looksAt);
-  const caption = writeCaption({ candidate, feeling: choice.feeling, ask: choice.ask, sign: choice.sign, facts });
+  const caption = writeCaption({ candidate, feeling: choice.feeling, ask: choice.ask, sign: choice.sign, question: choice.question, facts });
   const found = [
     ...gateScreen(said, facts),
     ...pictureFaults(reel, facts),
