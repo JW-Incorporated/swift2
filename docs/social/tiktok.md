@@ -1,0 +1,83 @@
+# TikTok through Zernio
+
+Posts one finished video to **@long.live.taylor2**. Built 2026-12-13; **nothing calls it yet and nothing has been posted with it.** Channel policy and crisis stop: `docs/decisions.md`, 2026-12-13 "TikTok becomes a channel". Zernio's docs: <https://docs.zernio.com/platforms/tiktok/posts.md>.
+
+## How to call it
+
+```js
+import { postTikTokVideo, readTikTokStats } from './lib/platforms-tiktok.mjs';
+const { postId, publicUrl } = await postTikTokVideo(
+  { videoPath, caption, idempotencyKey, dryRun },
+  { fetch, apiKey: process.env.ZERNIO_API_KEY, sleep, log },
+);
+const numbers = await readTikTokStats({ postId }, { fetch, apiKey: process.env.ZERNIO_API_KEY });
+```
+
+- `dryRun` must be exactly `true` or `false`. A dry run uploads the file, runs Zernio's own dry run and returns both values as `null`.
+- `idempotencyKey` is fixed per piece. Calling again with a used key returns the first post and never makes a second one.
+- Optional: `disclosure`, `allowComment`, `allowDuet`, `allowStitch` (all three on by default; a setting the owner switched off in the app stays off).
+- The caller must pass the repo variable into its environment (`SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}`). With it set, a real post is refused; without that line the connector cannot see the freeze. It is checked at the start and again right before the real post. A running step's environment never changes, so to catch a freeze set during the upload, also pass `isFrozen` in the second argument: an async function that reads the variable live. If it fails or hangs, nothing is posted.
+- **One run ends within 20 minutes**, enforced by the code (`TIKTOK_TIME`), so give the job at least 25. Checks, upload and dry run get 8; if they use that up, the video is not posted. The other 12 are kept for the post and its result. A dry run ends within 8 minutes.
+
+## What happens, in order
+
+1. The file is checked: complete mp4, one upright 9:16 picture at least 540 wide, 3 to 60 s, 10 KB to 200 MB. The caption has at most 2,200 characters.
+2. The account is looked up: exactly one, platform TikTok, name exactly ours, and its profile address an https tiktok.com one with our name (a missing or unreadable address refuses). Then: was this key used before, is the account able to post, what does TikTok allow it today, are there 15 videos from the last 24 hours or still waiting at Zernio, however old.
+3. Upload to the https address Zernio gives. The key is not sent there and redirects are refused.
+4. Zernio's dry run must say yes for our account.
+5. The real post, sent once and never repeated. If the answer is unclear, the post is looked up by its key for a minute.
+6. Wait up to 10 minutes, within the 20 in all, for the public address, which must be on our account.
+
+## When it throws
+
+Every error has `code`, `uncertain` and, when known, Zernio's `postId`. **`uncertain: true` means the video may already be public: never send it again under a new key without looking at the profile.**
+
+| Code | Uncertain | Meaning |
+|---|---|---|
+| `NO_API_KEY`, `INVALID_INPUT`, `INVALID_VIDEO`, `FROZEN` | no | Refused before any call |
+| `ACCOUNT_NOT_FOUND`, `ACCOUNT_AMBIGUOUS`, `ACCOUNT_MISMATCH`, `ACCOUNT_CHECK_FAILED`, `ACCOUNT_UNHEALTHY` | no | Not certainly our account, or it cannot post now |
+| `DAILY_LIMIT`, `LIMIT_CHECK_FAILED`, `LOOKUP_FAILED`, `DISCLOSURE_UNAVAILABLE` | no | The limit of 15 a day, or a check that could not be made |
+| `UPLOAD_FAILED`, `UPLOAD_REFUSED`, `DRY_RUN_REFUSED`, `OUT_OF_TIME` | no | Stopped before the real post |
+| `POST_REFUSED`, `RATE_LIMITED` | no | Zernio said no and created nothing |
+| `POST_FAILED` | depends | TikTok refused it (no), or the reason leaves room for doubt (yes). Zernio keeps the failed post under this key, so a new attempt needs a new key |
+| `ADDRESS_PENDING` | yes | TikTok has it, no address yet. Call again with the same key |
+| `POST_HELD` | yes | Still at Zernio, in a known or unknown waiting state. It may publish it by itself at any time. Call again with the same key |
+| `POST_UNCONFIRMED`, `DUPLICATE_CONTENT`, `DUPLICATE_POSTS`, `POST_CANCELLED`, `POST_REMOVED`, `WRONG_POST`, `WRONG_ADDRESS`, `DRY_RUN_POSTED` | yes | Look at the profile first |
+
+`uncertain: false` speaks about the call that threw. If an earlier call with the same key was uncertain, it still is.
+
+## The "Promotional content" label
+
+TikTok requires commercial content to be disclosed and counts content "that promotes your brand"; its "Your brand" choice means "you are promoting yourself or your own business". Our videos show off our own site, so the default is `brand_organic`, which puts the public label "Promotional content" on the post. `none` is only for a video that does not promote the site. The label also means TikTok's commercial music rules apply; we use only our own music. Sources: [Community Guidelines](https://www.tiktok.com/community-guidelines/en/accounts-features/), [Content Sharing Guidelines](https://developers.tiktok.com/docs/en/content-sharing-guidelines).
+
+## Deleting a post
+
+**Zernio cannot delete a published TikTok video** (its unpublish call does not support TikTok), and neither can our code.
+
+- Public video: the owner deletes it in the TikTok app (open the video, Share, Delete).
+- Held or waiting post (`POST_HELD`): delete the post in Zernio's dashboard, which stops it unless sending has already started.
+
+## Numbers
+
+`readTikTokStats` gives views, likes, comments, shares and average watch time, after the same account check. A number not reported yet is `null`. Average watch time needs an account connected through TikTok's business app, which the docs say every new connection is. Zernio also offers the share still watching at each second and the completion rate; nothing reads them yet.
+
+## The key and the rehearsal
+
+The key is the secret `ZERNIO_API_KEY` in the GitHub environment `social`, limited to the Long Live profile. Limited keys start with `zrk_`, so no code checks a prefix.
+
+`social-tiktok-rehearsal.yml` (by hand, `main` only, no inputs) runs steps 1 to 4 with a test clip. It cannot post: the script has no switch for it, and its network layer refuses any create call that is not a dry run. Run it after the key or the connection changes. It ends within 8 minutes; the job has 15.
+
+**If it fails with `ACCOUNT_MISMATCH`**, the message says whether Zernio supplied no profile address at all or one we cannot read, and what else could confirm the account. The docs describe `profileUrl` for every account but show no TikTok example. The other witnesses they offer are `platformUserId` (TikTok's fixed id for the account, which we would have to record first) and the addresses of the account's latest TikTok videos (empty until there is one).
+
+**What it cannot prove**, because Zernio's dry run always says yes for accounts connected through TikTok's business app:
+
+- that TikTok accepts our video, caption and label, and that the label shows as expected;
+- how long the public address takes, and its exact form;
+- that a lost answer can really be found again by its key;
+- that the numbers arrive.
+
+## Good to know
+
+- Zernio calls API v1, used here, "legacy". It gets fixes until 2027-03-07 and the docs say it keeps working after that. v2 lives on another host (`api.zernio.com`) with other shapes; moving is its own change.
+- Past 15 videos in 24 hours Zernio does not refuse. It holds the video and publishes it later, so the connector counts first.
+- A dry run leaves an unused upload behind; Zernio drops it after 7 days.
