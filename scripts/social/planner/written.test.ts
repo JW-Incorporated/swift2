@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { makeWorld, story } from './fixture';
 import * as week from './formats/week.mjs';
 import * as clueFile from './formats/clue-file.mjs';
-import { glimpse, shortLine } from './headline.mjs';
+import { glimpse, hook, shortLine, telling } from './headline.mjs';
 import { happy } from './topics.mjs';
 import { markFolded } from './material.mjs';
+import { curly } from './words.mjs';
 import { chooseStories } from './formats/site-cut.mjs';
 import { scriptFindings, scriptFor, sealOf } from './written.mjs';
 import { CLUE_SCRIPTS } from './written/clues.mjs';
@@ -99,21 +100,55 @@ describe('a glimpse of a headline', () => {
   ])('%s', (title, words) => expect(glimpse(title)).toBe(words));
 });
 
-describe('the round-up', () => {
-  const news = (n: number, extra = {}) => story(`vault-tloas-news-${n}`, ['Gracie Abrams opens her tour with a surprise song, and credits Taylor for the idea', 'Julia Roberts interviews Taylor: no encore plans', 'Phoebe Waller answers a question nobody had asked her about touring until now'][n], '2026-12-04', extra);
-  const of = (vault: unknown[], live: unknown[] = []) => week.candidates({ vault, live }, '2026-12-06');
+describe('what a round-up takes from a headline', () => {
+  it.each([
+    ['At a Toy Story 5 awards Q&A, Taylor names the scene that became "I Knew It, I Knew You"', 'Taylor names the scene', 'the scene'],
+    ['"The Fate of Ophelia" goes live for the first time, closing the Academy Museum Gala', '“The Fate of Ophelia” goes live for the first time', '“The Fate of Ophelia”'],
+    ['"I Knew It, I Knew You" picks up a Hollywood nod', '“I Knew It, I Knew You” picks up a Hollywood nod', 'a Hollywood nod'],
+    ['Taylor plans a new tour of small theaters in spring, a source close to her says', null, 'a new tour'],
+    ['Taylor says she clicks best with collaborators, in a long Q&A', null, 'she clicks best'],
+    ['Taylor never plays the song that became a hit', null, 'the song'],
+  ])('%s', (title, opens, lit) => {
+    expect(hook(title)).toBe(opens);
+    expect(curly(title).split(' ').slice(...telling(title)).join(' ')).toBe(lit);
+  });
+});
 
-  it('needs two stories that can be shown well', () => {
-    expect(of([news(0)])).toEqual([]);
-    expect(of([news(0), news(1)])[0].stories).toHaveLength(2);
+describe('the round-up', () => {
+  const TITLES = ['Taylor opens the show with a surprise song', 'Taylor plays the piano at a small theater', 'Taylor wears a yellow gown to the gala', 'Gracie Abrams opens her tour with a new song, and credits Taylor', 'Emma Stone thanks Taylor for a long talk', 'Taylor sings with the choir', 'Taylor brings a friend on stage', 'Taylor signs a guitar for the museum'];
+  const news = (n: number, extra = {}) => story(`vault-tloas-news-${n}`, TITLES[n], `2026-12-0${1 + (n % 6)}`, extra);
+  const of = (vault: unknown[], live: unknown[] = []) => week.candidates({ vault, live }, '2026-12-06');
+  const idsOf = (vault: unknown[], live: unknown[] = []) => of(vault, live)[0]?.stories.map(({ id }: { id: string }) => Number(id.at(-1)));
+
+  it('needs three stories with a photo, and takes five at most', () => {
+    expect(of([news(0), news(1)])).toEqual([]);
+    expect(of([news(0), news(1), news(2, { photos: [] })])).toEqual([]);
+    expect(idsOf([news(0), news(1), news(2)])).toEqual([0, 1, 2]);
+    expect(idsOf([0, 1, 2, 5, 6, 7].map((n) => news(n)))).toHaveLength(5);
   });
 
-  it('leaves out a story with neither a picture nor a line, or whose page shows a stand-in', () => {
-    expect(week.showing(news(0))).toBe('page');
-    expect(week.showing(news(1))).toBe('photo');
-    expect(week.showing(news(0, { photos: [] }))).toBeNull();
-    expect(week.showing(news(0, { standIn: true }))).toBeNull();
-    expect(of([news(1), news(2, { photos: [], standIn: true })])).toEqual([]);
+  it('puts news of somebody who mentions her last, and takes only one such story', () => {
+    const loud = { interest: 90 };
+    expect(idsOf([news(3, loud), news(4), news(0), news(1)])).toEqual([0, 1, 3]);
+    expect(of([news(3, loud), news(4, loud), news(0)])).toEqual([]);
+    expect(idsOf([0, 1, 2, 3, 5, 6].map((n) => news(n)))!.at(-1)).toBe(3);
+    const [c] = of([news(3, loud), news(0), news(1)]);
+    const looksAt = Object.fromEntries(c.stories.map((s: { photos: { url: string }[] }) => [s.photos[0].url, { focus: [0.5, 0.3], width: 1200 }]));
+    for (const structure of c.structures) {
+      const { facts } = week.build(c, { structure, track: `front-row.0.0.5.${Math.ceil(week.beatsNeeded(c, 0.4) / 4) * 4 + 4}` }, looksAt);
+      expect(facts.stories.at(-1)!.id, structure).toBe('vault-tloas-news-3');
+    }
+  });
+
+  it('opens on her own strongest story whose picture can fill the screen', () => {
+    const logo = { interest: 90, photos: [{ url: 'https://example.org/wrapped-logo.jpg', credit: 'Spotify', flat: true }] };
+    expect(idsOf([news(0), news(1, { interest: 60 }), news(2, logo)])).toEqual([1, 2, 0]);
+  });
+
+  it('shows a reported story unless its headline has a number, which nothing here can look up', () => {
+    const reported = (title: string) => ({ ...news(5, { outlet: 'Variety' }), title });
+    expect(idsOf([news(0), news(1)], [reported(TITLES[5])])).toEqual([0, 1, 5]);
+    expect(of([news(0), news(1)], [reported('Taylor sings with five choirs')])).toEqual([]);
   });
 
   it('tells only news a fan is happy about, and nothing rather than a loss', () => {
@@ -121,19 +156,9 @@ describe('the round-up', () => {
     expect(happy({ title: 'Taylor takes a bow', lead: 'She finished the year second, with Drake first: the runner-up.' })).toBe(false);
     expect(happy({ title: 'Taylor calls "Lost Weekend" a triumph', lead: 'The shoot inspired her.' })).toBe(true);
     const loss = story('vault-tloas-loss', 'Drake ends her run at the top', '2026-12-04');
-    expect(of([news(0), loss])).toEqual([]);
+    expect(of([news(0), news(1), loss])).toEqual([]);
   });
 
-  it('never fills the screen with a logo', () => {
-    const logo = { photos: [{ url: 'https://example.org/wrapped-logo.jpg', credit: 'Spotify', flat: true }] };
-    expect(week.showing(news(1, logo))).toBe('page');
-  });
-
-  it('films no page of a story that is only reported, and takes at most one shown as era art', () => {
-    expect(week.showing(news(0, { outlet: 'Variety' }))).toBeNull();
-    const art = (n: number) => story(`vault-tloas-art-${n}`, `${['Emma', 'Olivia'][n]} Stone praises Taylor: a long talk`, '2026-12-03', { photos: [] });
-    expect(of([art(0), art(1)])).toEqual([]);
-  });
 });
 
 describe('what the site can show', () => {

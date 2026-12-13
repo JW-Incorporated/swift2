@@ -3,6 +3,9 @@
 // its first frame to its last, so nothing on screen stands still while words are read.
 import { CROSS_ERA as CROSSING } from '../studio/stories.mjs';
 import { HELD, RUN_UP } from './cut.mjs';
+import { telling } from './headline.mjs';
+import { labelOf } from './words-gate.mjs';
+import { wrap } from './words.mjs';
 
 const CROSS_ERA = 'The archive files this story under the era it happened in; the piece is about the album it belongs to.';
 /** Under this width a photo is soft edge to edge, so it is shown as a print or barely enlarged. */
@@ -16,7 +19,8 @@ const LONG = 2.2;
  */
 export function viewsFor(cut, { look, looksAt = {}, story = null, clue = null, thing = null }) {
   const room = { bg: look.bg, art: look.art, accent: look.accent };
-  const shown = story ? { item: story.id, era: story.eraId, ...(CROSSING[story.id] === story.eraId ? { crossEra: CROSS_ERA } : {}) } : {};
+  // An item of the feed has no id the studio knows.
+  const shown = story?.id ? { item: story.id, era: story.eraId, ...(CROSSING[story.id] === story.eraId ? { crossEra: CROSS_ERA } : {}) } : {};
   const film = (options) => cut.scene(`view${Object.keys(cut.reel.scenes).length}`, options);
   const photoOf = (of = 0) => {
     const photo = story?.photos[of];
@@ -46,14 +50,16 @@ export function viewsFor(cut, { look, looksAt = {}, story = null, clue = null, t
       const { photo, seen } = photoOf(of);
       cut.shot(drawn({ kind: 'print', ...shown, photo: photo.url, credit: photo.credit, focus: at ?? seen.focus, ratio: seen.ratio, tilt, push: 0.12 }), len, { enter });
     },
+    /** A story of the week in one look: its photo, who says so or its day, its whole headline with the telling words lit up. */
+    card(len, enter, { near = true } = {}) {
+      const { photo, seen } = photoOf();
+      const [from, to] = photo.flat ? [1, 1.06] : near ? [1.02, 1.3] : [1.3, 1.02];
+      cut.shot(drawn({ kind: 'card', ...shown, photo: photo.url, focus: seen.focus, from, to, ...wrap(story.title, { width: 340, height: 190, most: 38 }), label: labelOf(story), mark: telling(story.title) }), len, { enter, kick: 0.02 });
+    },
     /** The story's own page on the site: its picture, its date, its headline. */
     page(len, enter) {
       const cross = story.eraId === look.id ? {} : { crossEra: CROSS_ERA };
       cut.shot(film({ scene: 'story-page', era: look.id, item: story.id, ...cross, start: 0, distance: 90, seconds: cut.film(len), scale: 4 }), len, { in: 0.1, speed: 1, enter, cam: [{ b: 0, zoom: 1.12, x: 0.5, y: 0.1 }, { b: len, zoom: 1, x: 0.5, y: 0.14, ease: 'out' }] });
-    },
-    /** The same page with its whole headline as the text to read. */
-    headline(len, enter) {
-      cut.shot(film({ scene: 'story-page', era: look.id, item: story.id, start: 0, distance: 70, seconds: cut.film(len), scale: 4 }), len, { in: 0, speed: 1, enter, kick: 0.02, cam: [{ b: 0, zoom: 1, x: 0.5, y: 0 }, { b: len, zoom: 1.05, x: 0.5, y: 0.2, ease: 'sine' }] });
     },
     /** The art of an era, from near to whole. */
     tile(len, enter, { era = look.id, from = 1.9 } = {}) {

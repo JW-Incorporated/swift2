@@ -66,6 +66,34 @@ export function installDrawn() {
       return (t) => { const u = clamp(t / seconds); img.style.transform = `scale(${from + (to - from) * (0.45 * u + 0.55 * out(u))})`; edge.style.opacity = 0.22 + 0.12 * Math.sin(t * 3); };
     },
 
+    /** One story of the week: the photo moves, the headline rises under it, its telling words light up one by one. */
+    card(root, { photo, item, accent, bg, focus = [0.5, 0.4], from = 1, to = 1.3, seconds = 2, lines, size, label, mark }) {
+      el(root, `inset:0;background:${bg}`);
+      const frame = el(root, `left:0;top:0;width:100%;height:400px;overflow:hidden`);
+      const img = picture(frame, `left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${focus[0] * 100}% ${focus[1] * 100}%;transform-origin:${focus[0] * 100}% ${focus[1] * 100}%`, photo);
+      if (item) img.dataset.llItem = item;
+      el(root, `left:0;top:250px;width:100%;height:152px;background:linear-gradient(transparent,${bg})`);
+      const block = el(root, 'left:28px;top:352px;width:352px');
+      text(block, `position:relative;display:inline-block;padding:5px 10px 6px;background:${accent};color:#0b0b10;font:800 21px/1 Plain;letter-spacing:-.02em;border-radius:4px;margin-bottom:12px`, label);
+      let n = 0;
+      const lit = [];
+      for (const said of lines) {
+        const row = el(block, `position:relative;font:900 ${size}px/1.14 Display;letter-spacing:-.025em;color:#fff;white-space:pre`);
+        for (const [i, word] of said.split(' ').entries()) {
+          const node = document.createElement('span');
+          node.textContent = i ? ` ${word}` : word;
+          row.append(node);
+          if (n >= mark[0] && n < mark[1]) lit.push(node);
+          n += 1;
+        }
+      }
+      return (t) => {
+        img.style.transform = `scale(${from + (to - from) * (0.6 * clamp(t / seconds) + 0.4 * out(t / seconds))})`;
+        block.style.transform = `translateY(${(1 - out(t / 0.35)) * 70 - t * 3}px)`;
+        for (const [i, node] of lit.entries()) node.style.color = t > 0.4 + i * 0.09 ? accent : '#fff';
+      };
+    },
+
     /** Prints dealt on to the table, one every `every` seconds: the opening of a round-up. */
     deal(root, { photos, accent, every = 0.25, focus = [], ...look }) {
       const light = room(root, { ...look, accent, shade: 0.4 });

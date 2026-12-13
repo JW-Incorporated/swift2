@@ -16,7 +16,7 @@ type Loose = ReturnType<typeof JSON.parse>;
 const DAY = '2026-12-14';
 const VIDEO = { sha256: 'a'.repeat(64), bytes: 1, durationSec: 13, width: 1080, height: 1920 } as Loose;
 const piecesOf = ({ slots }: Loose) => slots.flatMap((s: Loose) => s.piece ?? []);
-const news = (day: string) => [0, 1, 2].map((n) => story(`vault-tloas-news-${n}`, ['Julia Roberts interviews Taylor: no encore plans', 'Emma Stone praises Taylor: a long talk', 'Gracie Abrams opens her tour with a surprise song'][n], day));
+const news = (day: string) => [0, 1, 2].map((n) => story(`vault-tloas-news-${n}`, ['Taylor opens the show with a surprise song', 'Taylor plays the piano at a small theater', 'Gracie Abrams opens her tour with a surprise song'][n], day));
 function worldWithNews(day = '2026-12-18') {
   const world = makeWorld();
   for (const own of news(day)) {

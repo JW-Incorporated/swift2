@@ -5,7 +5,7 @@ import { linesOf } from './written.mjs';
 
 /** A settled story with the album's name in its headline: what stands behind the era name "1989". */
 const ALBUM_1989 = 'vault-1989-1989-wins-album-of-the-year-making-her-the-first-woman-to-wi';
-const FIELDS = { title: 'title', short: 'title', lead: 'summary', body: 'body' };
+const FIELDS = { title: 'title', hook: 'title', lead: 'summary', body: 'body' };
 const dayOf = ({ year, month, day }) => [year, month, day].map((n) => String(n).padStart(2, '0')).join('-');
 
 /** Runs of neighbouring words that count something, as they stand in the line. */

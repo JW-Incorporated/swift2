@@ -17,7 +17,6 @@ export const LINES = {
 /** The same thing said in different ways, so two pieces in a row do not share their words. Each is a frame of its own, `<pool>-<n>`. */
 const WAYS = {
   week: ['this week in Taylor', 'your week in Taylor', 'a week of Taylor'],
-  scream: ['what made you scream?', 'what was the biggest?', 'what was your favorite?', 'what did we miss?', 'tell me your pick'],
   inside: ['the whole story is here', 'there is more inside', 'with dates and sources', 'go read the rest', 'all of it is in here'],
   enter: ['step into {era}', 'take me back to {era}', 'come with me to {era}', 'open up {era}', 'straight into {era}'],
   hero: ['the {era} era', 'all of {era}', 'welcome to {era}', 'back in {era}', '{era}, the whole page'],

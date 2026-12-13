@@ -3,7 +3,8 @@
 // slot worked out again from the source. So no name, number, date or claim can come in from
 // outside, whoever wrote it: a template, a person or a model.
 import { LINES, THEMES, fill } from './lines.mjs';
-import { glimpse, shortLine } from './headline.mjs';
+import { counts, tokens } from '../studio/claims.mjs';
+import { hook } from './headline.mjs';
 import { clean, curly, dayLabel } from './words.mjs';
 import { linesOf, scriptFindings } from './written.mjs';
 
@@ -12,11 +13,10 @@ const bare = (text) => curly(text).toLowerCase().replace(/[*“”‘’"',.;:!?
 const within = (part, whole) => ` ${bare(whole)} `.includes(` ${bare(part)} `);
 export const daysApart = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY_MS);
 
-/** What the week gave us, in a caption: up to three glimpses, of stories that need no outlet named. "Behind it" needs the page next to it. */
-export const glimpsesOf = (stories) => {
-  const list = [...new Set(stories.filter(({ outlet }) => !outlet).map(({ title }) => glimpse(title)).filter((words) => words && !words.endsWith(' it')))].slice(0, 3);
-  return list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list.at(-1)}` : (list[0] ?? '');
-};
+/** A card prints the whole headline. A number in one that was only reported has no record to look it up in, so that story has no card. */
+export const mayPrint = ({ title, outlet }) => !outlet || !tokens(title).some(counts);
+/** What stands over the headline on a card: who reported it, or the day. */
+export const labelOf = ({ outlet, date }) => (outlet ? fill('outlet-says', { outlet }) : dayLabel(date));
 
 const FIELDS = new Set(['title', 'lead', 'what', 'label', 'connection']);
 
@@ -32,7 +32,6 @@ const SLOTS = {
   era: (facts, value) => (facts.eras ?? []).includes(value),
   other: (facts, value) => (facts.eras ?? []).includes(value),
   query: (facts, value) => facts.query === value && facts.stories.every(({ title, lead, body }) => bare(`${title} ${lead} ${body}`).includes(bare(value))),
-  glimpses: (facts, value) => value !== '' && glimpsesOf(facts.stories) === value,
   told: (facts, value) => facts.script?.told === value,
   theme: (facts, value) => facts.theme === value && Object.hasOwn(THEMES, value),
 };
@@ -50,13 +49,9 @@ function lineFault({ text, story, field, frame, slots = {}, written, line }, fac
     if (frame === 'one-day-later' && daysApart(facts.clue?.plant.date, facts.clue?.payoff.date) !== 1) return `"${text}" is not true of this clue`;
     return clean(fill(frame, slots)) === clean(text) ? null : `"${text}" is not "${fill(frame, slots)}"`;
   }
-  if (field === 'short') {
+  if (field === 'hook') {
     const whole = facts.stories.find(({ id }) => id === story)?.title;
-    return whole && shortLine(whole) === text ? null : `"${text}" is not the short line of ${story}`;
-  }
-  if (field === 'glimpse') {
-    const whole = facts.stories.find(({ id }) => id === story)?.title;
-    return whole && glimpse(whole) === text ? null : `"${text}" is not in the headline of ${story}`;
+    return whole && within(text, hook(whole) ?? '') ? null : `"${text}" is not how the headline of ${story} opens`;
   }
   if (!FIELDS.has(field)) return `"${text}" names no source`;
   const source = story === facts.clue?.id ? clueText(facts.clue, field) : facts.stories.find(({ id }) => id === story)?.[field];
@@ -71,6 +66,10 @@ export function pictureFaults(reel, facts) {
   const found = [];
   for (const s of Object.values(reel.scenes).filter(({ scene }) => scene === 'drawn')) {
     if (s.kind === 'gap' && !(s.days === daysApart(facts.clue.plant.date, facts.clue.payoff.date) && s.start === facts.clue.plant.dateLabel && s.end === facts.clue.payoff.dateLabel)) found.push(`the count runs to ${s.days}`);
+    if (s.kind === 'card') {
+      const story = facts.stories.find(({ photos }) => photos[0]?.url === s.photo);
+      if (!story || !mayPrint(story) || s.lines.join(' ') !== curly(story.title) || s.label !== labelOf(story)) found.push(`a card does not say what its story says: "${s.lines.join(' ')}"`);
+    }
     if (['print', 'close'].includes(s.kind) && !facts.stories.some((story) => story.photos.some(({ url }) => url === s.photo))) found.push(`a photo is from no story here: ${s.photo}`);
   }
   return found;
@@ -82,6 +81,10 @@ function orderFaults(said, facts) {
   for (const { id, title } of facts.stories) {
     const told = said.filter((item) => item.story === id && item.field === 'title').map(({ text }) => bare(text)).join(' ');
     if (told && told !== bare(title)) found.push(`the headline of ${id} is told as "${told}"`);
+  }
+  for (const { id, title } of facts.stories) {
+    const told = said.filter((item) => item.story === id && item.field === 'hook').map(({ text }) => bare(text)).join(' ');
+    if (told && told !== bare(hook(title))) found.push(`the opening of ${id} is cut short: "${told}"`);
   }
   for (const { id, lead } of facts.stories) {
     const told = said.filter((item) => item.story === id && item.field === 'lead').map(({ text }) => bare(text)).join(' ');

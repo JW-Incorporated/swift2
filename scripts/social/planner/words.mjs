@@ -105,6 +105,19 @@ export function setType(piece, { face = 'serif', height = 420, most = 190, least
   return { lines: best.lines.map((line) => line.replaceAll(NBSP, ' ')), size: best.size };
 }
 
+/** A whole headline as the lines of a card, as large as the card's `width` and `height` let it be: `{ lines, size }`. */
+export function wrap(text, { width, height, most }) {
+  for (let size = most; ; size -= 1) {
+    const lines = [];
+    for (const word of curly(text).split(' ')) {
+      const longer = lines.length ? `${lines.at(-1)} ${word}` : word;
+      if (lines.length && widthOf(longer, 'serif', size) <= width) lines[lines.length - 1] = longer;
+      else lines.push(word);
+    }
+    if (lines.length * size * 1.14 <= height && lines.every((one) => widthOf(one, 'serif', size) <= width)) return { lines, size };
+  }
+}
+
 /** Seconds a viewer needs for a piece, with a little air. */
 export const readingTime = (piece) => 0.35 + piece.split(' ').length * 0.21;
 

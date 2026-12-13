@@ -50,11 +50,21 @@ describe('words on screen', () => {
     expect(said('it went to No. 1', 0, 'vault-red-x').join()).toMatch(/from no script/);
   });
 
-  it('takes a short line only as the rules cut it', () => {
-    const talk = story('vault-tloas-talk', 'Julia Roberts interviews Taylor: no encore plans', '2026-12-04');
-    const said = (text: string) => gateScreen([told(text, 'short', talk.id)], { ...facts, stories: [talk] }).join();
-    expect(said('Julia Roberts interviews Taylor')).toBe('');
-    expect(said('Julia Roberts interviews')).toMatch(/not the short line/);
+  it('opens a round-up on the words of the headline, whole, and on nothing else', () => {
+    const talk = story('vault-tloas-talk', 'At the gala, Taylor names the scene that became a song', '2026-12-04');
+    const said = (...texts: string[]) => gateScreen(texts.map((text) => told(text, 'hook', talk.id)), { ...facts, stories: [talk] }).join();
+    expect(said('Taylor names the scene', 'that became a song')).toBe('');
+    expect(said('Taylor names the scene')).toMatch(/cut short/);
+    expect(said('Taylor names the song')).toMatch(/not how the headline/);
+  });
+
+  it('lets a card say only its story\'s headline and who reported it', () => {
+    const gown = story('live-gown', 'Taylor wears a yellow gown', '2026-12-04', { outlet: 'ELLE' });
+    const card = (extra = {}, of = gown) => pictureFaults({ scenes: { c: { scene: 'drawn', kind: 'card', photo: of.photos[0].url, lines: ['Taylor wears', 'a yellow gown'], label: 'ELLE reports', ...extra } } }, { ...facts, stories: [of] });
+    expect(card()).toEqual([]);
+    expect(card({ label: 'December 4' })).toHaveLength(1);
+    expect(card({ lines: ['Taylor wears', 'a red gown'] })).toHaveLength(1);
+    expect(card({ lines: ['Taylor wears', 'five gowns'] }, { ...gown, title: 'Taylor wears five gowns' })).toHaveLength(1);
   });
 
   it('refuses a photo that is not of the piece', () => {
@@ -95,11 +105,11 @@ describe('captions', () => {
     }
   });
 
-  it('tells a week by its glimpses, without the ones an outlet only reported', () => {
-    const stories = [story('vault-tloas-a', 'Gracie Abrams opens her tour with a surprise song', '2026-12-03'), story('vault-tloas-b', 'MTV creates a new VMA honor', '2026-12-03'), story('vault-tloas-c', 'She wears a yellow gown', '2026-12-03', { outlet: 'ELLE' })];
+  it('names every story of a week by its whole headline, and who reported it', () => {
+    const stories = [story('vault-tloas-a', 'Gracie Abrams opens her tour with a surprise song', '2026-12-03'), story('vault-tloas-c', 'She wears a yellow gown', '2026-12-03', { outlet: 'ELLE' })];
     const week = { stories, date: { year: 2026, month: 12, day: 6 } };
     const caption = writeCaption({ candidate: { kind: 'week', structures: ['straight-in'] }, feeling: 0, ask: 0, facts: week });
-    expect(caption.body).toMatch(/: a surprise song and a new VMA honor\.|gave us a surprise song and a new VMA honor\./);
+    expect(caption.body).toContain('Gracie Abrams opens her tour with a surprise song\n\nShe wears a yellow gown (via ELLE)\n');
     expect(gateCaption(caption, week, CAPTION_FRAMES)).toEqual([]);
   });
 

@@ -183,11 +183,13 @@ export async function makePlan({ from, days = 14, today = from, perDay = 1, week
 
   // The news of a week: on its Sunday, or on the Monday after when Sunday brought none.
   const told = (sunday) => counting.some((e) => e.kind === 'week' && [sunday, addDays(sunday, 1)].includes(e.date));
+  // A Sunday is kept for it, until there turns out to be too little news: then the day is as open as any other.
+  const quiet = new Set();
   for (const date of dates) {
     const sunday = weekday(date) === 0 ? date : weekday(date) === 1 && date === today ? addDays(date, -1) : null;
     if (!sunday || !places.week || told(sunday) || onDay(date) >= perDay || inWeek(date) >= places.total) continue;
     if (date > today || world.news === false) slots.push({ date, kind: 'week', waiting: true });
-    else await fill('week', date);
+    else if (!(await fill('week', date))) quiet.add(date);
   }
   for (const date of dates) if (room(date, 'on-this-day')) await fill('on-this-day', date);
   // Clues and site cuts take the quietest days, so a week is even.
@@ -197,7 +199,7 @@ export async function makePlan({ from, days = 14, today = from, perDay = 1, week
       const tried = new Set();
       for (;;) {
         const taken = all().map((e) => e.date);
-        const [day] = own.filter((d) => !tried.has(d) && room(d, kind) && weekday(d) !== 0).sort((a, b) => quietAround(b, taken) - quietAround(a, taken) || number(week, a) - number(week, b));
+        const [day] = own.filter((d) => !tried.has(d) && room(d, kind) && (weekday(d) !== 0 || quiet.has(d))).sort((a, b) => quietAround(b, taken) - quietAround(a, taken) || number(week, a) - number(week, b));
         if (!day) break;
         tried.add(day);
         await fill(kind, day);
