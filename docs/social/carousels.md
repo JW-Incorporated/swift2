@@ -1,0 +1,70 @@
+# Carousels: from archive stories to a published post
+
+**State: built, the switches are off, and Tree cannot approve a carousel.** One a week to start: 5 to 8 drawn slides, 1080x1350, for Instagram and Facebook. The rules of sending are the reel lane's, so read [`reels.md`](reels.md) for the records, the retries and the live freeze. This file says only what differs. Daily stories (24-hour posts) are not built yet; what Meta allows for them is at the end.
+
+## What it looks like
+
+A cover, one fact per slide with its date, and a last slide with a question and the address of the site. Every slide uses the colors, font and art of the era its story belongs to, and one line runs through all slides like the site's timeline. The slides are typographic: there is no photograph on them, so no photo rule is touched. The era art is the site's own backdrop and shows objects only. A bare era tile as a post of its own stays banned (`guardrails.md`); here it is the ground behind the words.
+
+## What may be on it
+
+`scripts/social/lib/carousel-facts.mjs` checks this when the piece is built, in the draft gates, and again right before it is sent:
+
+- A fact slide copies: the story's headline or whole sentences of its summary, and its date. Nothing is rewritten.
+- Only stories the link engine would use (`scripts/social/links/stories.mjs`, `hold === null`): confirmed, sourced, no politics, health, family, past relationships or feuds.
+- The cover and the caption are free words, but every number and every name in them must come from the stories on the slides. Whether the sentence around them is true is the judge's question: it sees all slides, the caption and the whole stories.
+- The last slide uses one of the fixed lines in `END_LINES`.
+- Slides run from the oldest story to the newest.
+
+## Making one
+
+`buildCarousel(brief)` in `scripts/social/carousel/build.mjs` is the one call for the planner. It returns the queue item and one JPEG per slide, and refuses words that are not backed or do not fit. By hand:
+
+`node scripts/social/carousel/build.mjs <brief.json> --out <folder> [--public apps/web/public]`
+
+A brief holds `pieceId`, `cover { title, note }`, `facts [{ story, note, big }]` (`note: true` = the whole summary, `big` = the number to set large), `end { title }`, `body`, `scheduledAt`. It needs Playwright's Chromium. Look at every slide at phone size before you queue it.
+
+## The queue item
+
+One file, `social/queue/<pieceId>.json`. `mediaKind: "carousel"`, `pieceId` (starts with `carousel-`, so its records never share a name with a reel's), `targets`, `timing`, `scheduledAt`, `expiresAt`, `body` and `critique` as for reels. `media` and `altText` have one entry per slide. `slides` holds the words, the story and the hash of each picture. `sources` are the stories, and stay in every posted record. The signature covers all of it.
+
+The pictures are Git LFS files under `apps/web/public/social/library/carousels/<pieceId>/`, about 1.5 MB per piece, so about 80 MB a year at one a week. LFS files cannot be deleted one by one; at this size that was preferred over a second release store.
+
+## Slots and switches
+
+- At most one per platform per day, and `carousels.maxPerPlatformPerWeek` (now 1, never over 2) from Monday to Sunday, UTC.
+- A run sends photos first, then a reel, then a carousel, and one piece at most. So a carousel can only wait, never take a place.
+- Switches: `SOCIAL_CAROUSEL_ENABLED` exactly `"true"`, and `carousel` in `media.allowedKinds`. Without a carousel in the queue the poster does not even load this code.
+
+## When something goes wrong
+
+| What happens | What the poster does |
+|---|---|
+| A slide is refused, or the upload stops halfway | Nothing is visible: both platforms show a carousel only with the last call. Tried again, three times in all |
+| One platform is down | The other goes out; only the missing one is tried again |
+| The last call gets no clear answer | `unclear`, never sent again blindly; a later run looks for the caption on the account |
+| A story is withdrawn or corrected before posting | Given up as `failed`, with the reason. Nothing is sent |
+| The slide on the server is another picture | Given up as `failed` |
+| The run happens twice | The record, and the caption on the platform, stop the second one |
+| It is withdrawn between the two platforms | The first stays up and the alert below names it; the second is not sent |
+
+## Withdrawn or corrected after posting
+
+`scripts/watchdog/check-withdrawn-posts.mjs` runs daily and keeps one alert, with the links of every photo post, reel and carousel that told the story. Posted records are never edited, so what was handled goes into `social/withdrawn-handled.json`: `{ "<record file>": "<date: what was done>" }`. The alert closes when every piece is there.
+
+It sees a **withdrawn** archive story for every kind of post. It sees a **corrected** one only for carousels, because only they keep the words they told. Posts about live news cannot be checked: those stories are not in the seed. The check prints how many there are.
+
+## Open
+
+- Who approves a carousel (the same open decision as for reels).
+- Only a live post can prove: that Meta accepts a first piece with our token, how Instagram crops the cover in the profile grid, and that the Page list shows the caption exactly as sent, which the search after a lost answer relies on.
+
+## What Meta allows for stories
+
+Read in Meta's documentation on 2026-12-13, for the branch that builds them:
+
+- **Instagram:** a still of 9:16 through `media_type=STORIES`. No caption and no alt text. "Publishing stickers (link, poll, or location) is not supported." So no tappable link and no poll; a this-or-that question can only be text. `GET /{ig-user}/stories` lists a story for 24 hours only.
+- **Facebook Page:** upload the photo with `published=false`, then `POST /{page}/photo_stories` with its id. The photo must not have been in a published post. The documentation mentions no link, sticker or button.
+- A story has no caption, so a lost answer cannot be settled by looking for one, as reels and carousels do.
+
+Sources: [Instagram content publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing), [Page stories](https://developers.facebook.com/docs/page-stories-api/), [Page photos](https://developers.facebook.com/docs/graph-api/reference/page/photos/).

@@ -26,7 +26,7 @@ const words = (text) => esc(curly(text)).replace(/ — /g, '&nbsp;— ').replace
 
 /** Slides of one era after another show other parts of the same picture: [size, focus]. */
 const erasOf = (slides) => [...new Set(slides.filter((s) => s.story).map((s) => s.eraId))];
-const CROPS = [null, ['225% auto', '88% 22%'], ['190% auto', '8% 20%'], ['230% auto', '50% 92%'], ['200% auto', '100% 70%'], ['260% auto', '40% 45%']];
+const CROPS = [null, ['225% auto', '88% 22%'], ['190% auto', '8% 20%'], ['230% auto', '50% 92%'], ['200% auto', '96% 70%'], ['260% auto', '40% 45%']];
 const cropFor = (slides, index) => {
   // With one or two eras the cover shows the whole picture already.
   const crop = CROPS[slides.slice(erasOf(slides).length > 2 ? 1 : 0, index).filter((s) => s.eraId === slides[index].eraId).length % CROPS.length];

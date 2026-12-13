@@ -86,6 +86,13 @@ describe('the poster', () => {
     expect((await post(ON)).calls).toEqual([]);
   });
 
+  it('a posted carousel does not use up the photo slot or count as a photo', async () => {
+    const record = { ...carousel, platform: 'instagram', campaign: 'launch:worlds', postedAt: new Date().toISOString() };
+    await writeFile(path.join(root, `social/posted/${NAME}--instagram.json`), JSON.stringify(record));
+    await queuePhoto();
+    expect((await post()).outcomes).toEqual([expect.objectContaining({ kind: 'posted', file: 'p.json' })]);
+  });
+
   it('refuses a word changed after the approval, and fails a broken one alone', async () => {
     await queueCarousel();
     const file = path.join(root, `social/queue/${NAME}.json`);
