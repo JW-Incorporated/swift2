@@ -12,7 +12,7 @@
 // any item. Quoted spans are removed first, so a real person's words never trip.
 
 export interface DraftCheckHit {
-  /** The gate reason: `stock_closer:<label>`, `process_text:<label>` or `hedge_said_to`. */
+  /** The gate reason: `stock_closer:<label>`, `process_text:<label>`, `hedge_said_to` or `oscar_not_nominated`. */
   reason: string;
   /** The text that matched, for the log line and the rewrite feedback. */
   match: string;

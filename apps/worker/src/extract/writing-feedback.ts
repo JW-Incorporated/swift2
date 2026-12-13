@@ -9,6 +9,7 @@ const DRAFT_FIX: Record<string, string> = {
   stock_closer: 'a stock line that could end any story; cut it and end on a stated fact',
   process_text: 'the post describes our material or how the news was gathered; cut that sentence, readers only get the news',
   hedge_said_to: 'a hedge that names nobody; name who says it, and state it plainly only if the fact is confirmed',
+  oscar_not_nominated: 'not what the FACTS say: it has only qualified; use their word (qualified, eligible or shortlisted), never nominated',
 };
 
 const GATE_FIX: Record<string, string> = {

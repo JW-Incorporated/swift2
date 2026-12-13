@@ -72,6 +72,14 @@ describe('significance prompt', () => {
     expect(SIGNIFICANCE_SYSTEM_PROMPT).toContain('<headline>, <sources> and <facts>');
   });
 
+  it('makes official Oscar qualification tier 2 and keeps predictions and campaign pieces out of it', () => {
+    const rule = SIGNIFICANCE_SYSTEM_PROMPT.split('\n').find((line) => line.startsWith('Owner rule on the Oscars'))!;
+    for (const words of ['established outlet', 'Taylor is credited on', 'eligibility list, voting checklist or shortlist', 'that is tier 2', 'before any nomination', 'Oscars only']) expect(rule).toContain(words);
+    const excluded = rule.slice(rule.indexOf('Predictions'));
+    for (const words of ['could be eligible', 'campaign', 'for your consideration', 'betting odds', 'opinion', 'not credited on', 'gain nothing']) expect(excluded).toContain(words);
+    expect(SIGNIFICANCE_SYSTEM_PROMPT).toContain('award nominations, wins and confirmed performances');
+  });
+
   it('fences the headline and sources and strips forged or spaced fences from every field', () => {
     const message = buildSignificanceUserMessage({
       ...INPUT,
