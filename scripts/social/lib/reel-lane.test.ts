@@ -189,6 +189,14 @@ describe('an unclear publish', () => {
     expect(sentTo).toEqual([]);
   });
 
+  it('keeps the post id the error named, for settling', async () => {
+    adapters.instagram.publish.mockReset().mockRejectedValueOnce(Object.assign(unclear(), { postId: 'z9' }));
+    await only();
+    await run();
+    await run(later(11));
+    expect((adapters.instagram.settle.mock.calls as unknown[][])[0][1]).toMatchObject({ ref: 'instagram-upload', postId: 'z9' });
+  });
+
   it('gets exactly one more try when it is not live', async () => {
     await only();
     await run();

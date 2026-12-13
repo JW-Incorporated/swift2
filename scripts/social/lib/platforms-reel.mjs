@@ -167,7 +167,11 @@ export const facebook = {
 
 const tiktokModule = async () => (existsSync(TIKTOK_MODULE) ? import(TIKTOK_MODULE.href) : null);
 
-/** TikTok through lib/platforms-tiktok.mjs. It cannot be searched from here, so an unclear post is held for a person. */
+/**
+ * TikTok through lib/platforms-tiktok.mjs. An unclear post is never sent again.
+ * When the error named the post, that post is read until it has its public
+ * address; without a name it is held for a person.
+ */
 export function tiktokAdapter(load = tiktokModule) {
   const send = async (ctx, dryRun) => {
     const mod = await load();
@@ -186,12 +190,18 @@ export function tiktokAdapter(load = tiktokModule) {
         result = await send(ctx, false);
       } catch (err) {
         // Only an explicit `uncertain: false` says that nothing was posted.
-        throw Object.assign(new Error(`TikTok${err.code ? ` (${err.code})` : ''}: ${scrub(err.message ?? err, ctx.env.ZERNIO_API_KEY)}`, { cause: err }), { ambiguous: err.uncertain !== false });
+        throw Object.assign(new Error(`TikTok${err.code ? ` (${err.code})` : ''}: ${scrub(err.message ?? err, ctx.env.ZERNIO_API_KEY)}`, { cause: err }), { ambiguous: err.uncertain !== false, postId: err.postId ?? null });
       }
       if (!result?.postId) throw ambiguous('TikTok gave no post id');
       return { id: result.postId, url: result.publicUrl ?? null };
     },
-    settle: async () => ({ state: 'unknown', reason: 'TikTok cannot be checked from here; look at the account' }),
+    settle: ({ env, sleep, log }, { postId } = {}) =>
+      settled(async () => {
+        const read = (await load())?.readTikTokStats;
+        if (!postId || !read) return { state: 'unknown', reason: 'TikTok cannot be checked from here; look at the account' };
+        const { publicUrl, status } = await read({ postId }, { fetch: globalThis.fetch, apiKey: env.ZERNIO_API_KEY, sleep, log });
+        return publicUrl ? { state: 'live', id: postId, url: publicUrl } : { state: 'unknown', reason: `the post is ${status ?? 'without a status'} and has no public address` };
+      }),
   };
 }
 

@@ -188,7 +188,8 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
           const reason = clean(err);
           if (handle && (result || err.ambiguous)) {
             // Live, or perhaps live: the unclear record stays and a later run settles it.
-            await recordFailed(item, platform, 'unclear', attempts, reason, handle).catch(() => {});
+            const id = err.postId ?? result?.id;
+            await recordFailed(item, platform, 'unclear', attempts, reason, { ...handle, ...(id ? { postId: id } : {}) }).catch(() => {});
             report(OUTCOME.FAILED, item, platform, { attempts, unclear: true, error: `UNCLEAR, the reel may be live, and it is not sent again until that is settled: ${reason}` });
           } else if (attempts >= REEL_MAX_ATTEMPTS) await fail(item, platform, attempts, `failed ${attempts} time(s): ${reason}`);
           else {
