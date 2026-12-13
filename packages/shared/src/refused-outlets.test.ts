@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isRefusedUrl, creditsRefusedOutlet, isRefusedArticle, isRefusedOutletName, isRefusedSource, withoutRefusedFacts } from './refused-outlets';
+import { isRefusedUrl, creditsRefusedOutlet, isRefusedArticle, isRefusedImageUrl, isRefusedOutletName, isRefusedSource, withoutRefusedFacts, withoutRefusedImage } from './refused-outlets';
 
 const GOOGLE = 'https://news.google.com/rss/articles/x';
 
@@ -287,6 +287,72 @@ describe('isRefusedUrl: odd links', () => {
     isRefusedUrl(`https://web.archive.org/web/2026/${'a.co*'.repeat(20_000)}`);
     isRefusedUrl(`https://web.archive.org/web/2026/${'a.'.repeat(50_000)}`);
     isRefusedUrl(`https:${'/'.repeat(100_000)}`);
+    isRefusedUrl(`https://${'a.'.repeat(50_000)}com/a`);
     expect(performance.now() - started).toBeLessThan(1_000);
+  });
+});
+
+describe('isRefusedImageUrl', () => {
+  it.each([
+    ['its own server', 'https://imagez.tmz.com/image/ab/4by3/2026/01/01/ab_md.jpg'],
+    ['its media subdomain', 'https://media.hollywoodlife.com/uploads/2020/05/a.jpg'],
+    ["Yahoo's CDN, filed under its name", 'https://media.zenfs.com/en/us_magazine_896/a4a28013'],
+    ["Yahoo's CDN, filed under its articles", 'https://media.zenfs.com/en/page_six_articles_559/89c5d1c1'],
+    ["Yahoo's CDN, filed under its site", 'https://media.zenfs.com/en/hollywoodlife_com_1/89c5d1c1'],
+    ["Yahoo's CDN, filed under a desk of it", 'https://media.zenfs.com/en/page_six_hollywood_897/89c5d1c1'],
+    ["AOL's share of that CDN", 'https://media.zenfs.com/en/aol_us_weekly_articles_12/89c5d1c1'],
+    [
+      "Yahoo's resizer around that address",
+      'https://s.yimg.com/lo/mysterio/api/5cd0/lightyear_networkapi/resizefill_w976%3Bquality_80/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpage_six_articles_559%2Fe2c3.jpg',
+    ],
+    ['a resizer around its own server', 'https://s.yimg.com/api/res/1.2/x/https%3A%2F%2Fpagesix.com%2Fwp-content%2Fa.jpg'],
+    ["Yahoo's CDN, with a folder before the supplier", 'https://media.zenfs.com/en-US/homerun/us_magazine_896/a4a28013'],
+    ["Yahoo's CDN, filed under its address", 'https://media.zenfs.com/en/ok.co.uk/a4a28013'],
+    ['the resizer with the address unescaped', 'https://s.yimg.com/ny/api/res/1.2/a--/YXBw--/https://media.zenfs.com/en/us_magazine_896/a4a28013'],
+    ['the resizer with one slash lost', 'https://s.yimg.com/ny/api/res/1.2/a--/YXBw--/https%3A/media.zenfs.com/en/us_magazine_896/a4a28013'],
+    ['a resizer inside a resizer', 'https://s.yimg.com/ny/api/res/1.2/a/b/https%3A%2F%2Fs.yimg.com%2Flo%2Fapi%2Fc%2Fhttps%253A%252F%252Fmedia.zenfs.com%252Fen%252Fpage_six_articles_559%252Fe2c3.jpg'],
+    ['an escaped address beside a malformed escape', 'https://s.yimg.com/lo/api/c/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpage_six_articles_559%2Fe2c3.jpg?w=100%'],
+    ['capitals', 'https://MEDIA.ZENFS.COM/en/US_Magazine_896/a4a28013'],
+    ['backslashes, which a browser reads as slashes', 'https://media.zenfs.com\\en\\us_magazine_896\\a4a28013'],
+  ])('refuses %s', (_, url) => {
+    expect(isRefusedImageUrl(url)).toBe(true);
+  });
+
+  it.each([
+    ['an established supplier on the same CDN', 'https://media.zenfs.com/en/people_218/c537ab3e'],
+    ["that supplier through AOL's share", 'https://media.zenfs.com/en/aol_people_articles_471/b390e38e'],
+    ['a supplier after another folder', 'https://media.zenfs.com/en-US/homerun/elle_570/932921f2'],
+    ['AP', 'https://media.zenfs.com/en/ap.org/932921f2'],
+    ['the New York Post on that CDN', 'https://media.zenfs.com/en/new_york_post_articles_12/932921f2'],
+    ['The Sun on that CDN', 'https://media.zenfs.com/en/the_sun_77/932921f2'],
+    ['The Mirror on that CDN', 'https://media.zenfs.com/en/the_mirror_us_articles_5/932921f2'],
+    ['Just Jared on that CDN', 'https://media.zenfs.com/en/just_jared_31/932921f2'],
+    ['Reality Tea on that CDN', 'https://media.zenfs.com/en/reality_tea_694/053f0e33'],
+    ['Deuxmoi on that CDN', 'https://media.zenfs.com/en/deuxmoi_4/932921f2'],
+    ['Naughty But Nice on that CDN', 'https://media.zenfs.com/en/naughty_but_nice_9/932921f2'],
+    ["Yahoo's own upload, with no supplier", 'https://s.yimg.com/ny/api/res/1.2/a--/YXBw--/https://s.yimg.com/os/creatr-uploaded-images/2023-10/8c1753b0'],
+    ['an address with no supplier folder', 'https://media.zenfs.com/a4a28013'],
+    ['the New York Post', 'https://nypost.com/wp-content/uploads/sites/2/2026/01/a.jpg'],
+    ['The Sun', 'https://www.thesun.co.uk/wp-content/uploads/2026/01/a.jpg'],
+    ['Just Jared', 'https://www.justjared.com/wp-content/uploads/2026/01/a.jpg'],
+    ['a malformed escape', 'https://example.com/100%.jpg'],
+    ['no address', undefined],
+  ])('passes %s', (_, url) => {
+    expect(isRefusedImageUrl(url)).toBe(false);
+  });
+
+  it('keeps a usable address and drops a refused or missing one', () => {
+    expect(withoutRefusedImage('https://media.zenfs.com/en/people_218/c537ab3e')).toBe('https://media.zenfs.com/en/people_218/c537ab3e');
+    expect(withoutRefusedImage('https://media.zenfs.com/en/us_magazine_896/a4a28013')).toBeUndefined();
+    for (const none of [undefined, null, '']) expect(withoutRefusedImage(none)).toBeUndefined();
+  });
+
+  it('reads a hostile address quickly', () => {
+    for (const part of ['zenfs.com/', 'https://', 'https%3A%2F%2F', '%25', '/', 'a/', 'us-', 'us_', '_', 'zenfs.com/en/us_', 'zenfs.com/us_magazine/', 'a.', 'tmz_the_', 'against_the_', ' ']) {
+      const started = performance.now();
+      isRefusedImageUrl(`https://media.zenfs.com/en/${part.repeat(Math.ceil(100_000 / part.length))}`);
+      isRefusedImageUrl(`https://media.zenfs.com/en/${part.repeat(Math.ceil(100_000 / part.length))}/a.jpg`);
+      expect(performance.now() - started, part).toBeLessThan(1_500);
+    }
   });
 });

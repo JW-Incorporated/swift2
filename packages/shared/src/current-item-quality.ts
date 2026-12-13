@@ -16,6 +16,7 @@
 import { evaluateCurrentItemWriting } from './current-item-writing.ts';
 import { factGrounding } from './current-item-attribution.ts';
 import { IMAGE_HOST_ALLOWLIST, SCOPED_IMAGE_HOST_ALLOWLIST } from './current-item-image-hosts.ts';
+import { isRefusedImageUrl } from './refused-outlets.ts';
 export { IMAGE_HOST_ALLOWLIST, SCOPED_IMAGE_HOST_ALLOWLIST, type ScopedImageHost } from './current-item-image-hosts.ts';
 
 
@@ -119,7 +120,8 @@ export function wordCount(text: string): number {
 }
 
 /** Whether `url`'s hostname is on the image-host allowlist (bare host
- * match) or the scoped allowlist (host + path prefix match). Returns false
+ * match) or the scoped allowlist (host + path prefix match), and the picture
+ * is not one a refused outlet supplied to that host. Returns false
  * for an unparseable URL — never throws, same fail-closed posture as the
  * rest of this gate. */
 export function isAllowlistedImageHost(url: string): boolean {
@@ -129,6 +131,7 @@ export function isAllowlistedImageHost(url: string): boolean {
   } catch {
     return false;
   }
+  if (isRefusedImageUrl(url)) return false;
   const host = parsed.hostname.toLowerCase();
   if (IMAGE_HOST_ALLOWLIST.includes(host)) return true;
   return SCOPED_IMAGE_HOST_ALLOWLIST.some(

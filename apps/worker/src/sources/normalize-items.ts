@@ -1,3 +1,4 @@
+import { withoutRefusedImage } from '@swift2/shared';
 import type { NormalizedNewsItem } from '@swift2/shared/news';
 import { asText, cleanText } from '../clean-text';
 import { runStats } from '../run-stats';
@@ -46,7 +47,7 @@ export function toStorable(item: NormalizedNewsItem): NormalizedNewsItem | null 
     snippet: cleanText((asText(item.snippet) ?? '').slice(0, SNIPPET_MAX)),
     author: asText(item.author),
     publishedAt: asText(item.publishedAt),
-    imageUrl: asText(item.imageUrl),
+    imageUrl: withoutRefusedImage(asText(item.imageUrl)),
     publisher: asText(item.publisher),
     publisherUrl: asText(item.publisherUrl),
   };

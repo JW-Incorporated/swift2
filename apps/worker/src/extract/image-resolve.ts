@@ -24,7 +24,7 @@
 // write-knowledge.ts stores that as a null `image_url`; Card 3 is what turns
 // "no image" into a publish-gate hold, not this module.
 
-import { decodeUrlEntities, extractYouTubeId, isAllowlistedImageHost } from '@swift2/shared';
+import { decodeUrlEntities, extractYouTubeId, isAllowlistedImageHost, isRefusedImageUrl } from '@swift2/shared';
 import { PHOTO_HOST_LEGACY, hostOf } from '../../../../scripts/lib/photo-host-gate.mjs';
 import { runStats } from '../run-stats';
 import type { ClusterSource } from './write-knowledge';
@@ -118,11 +118,13 @@ export async function fetchPageImage(
   return (await fetchPageImageOutcome(articleUrl, fetchImpl)).image;
 }
 
+type AllowedPageImage = { image?: string; refused?: boolean };
+
 /** Fetches a page image and tallies the outcome into the run stats. */
 async function fetchAllowedPageImage(
   articleUrl: string,
   fetchImpl: typeof fetch,
-): Promise<string | undefined> {
+): Promise<AllowedPageImage> {
   const { image, failed } = await fetchPageImageOutcome(articleUrl, fetchImpl);
   if (failed) runStats.imageFetchFailed++;
   else if (!image) runStats.imageNoOg++;
@@ -134,30 +136,43 @@ async function fetchAllowedPageImage(
     } catch {
       // keep 'invalid-url'
     }
-    runStats.imageRejectedHosts[host] = (runStats.imageRejectedHosts[host] ?? 0) + 1;
+    const refused = isRefusedImageUrl(image);
+    const key = refused ? `${host} (refused outlet's picture)` : host;
+    runStats.imageRejectedHosts[key] = (runStats.imageRejectedHosts[key] ?? 0) + 1;
+    return { refused };
   } else {
     runStats.imageResolved++;
-    return image;
+    return { image };
   }
-  return undefined;
+  return {};
 }
 
-/** The best (highest-tier) cluster source whose URL is a real publisher link
+/** The best source's page image. Only a refused outlet's picture moves on to
+ * the next source: a page that fails or carries no usable image ends the search. */
+async function firstAllowedPageImage(
+  ranked: readonly ClusterSource[],
+  fetchImpl: typeof fetch,
+): Promise<{ image?: string; tried: readonly ClusterSource[] }> {
+  for (const [index, source] of ranked.entries()) {
+    const { image, refused } = await fetchAllowedPageImage(source.url, fetchImpl);
+    if (!refused) return { image, tried: ranked.slice(0, index + 1) };
+  }
+  return { tried: ranked };
+}
+
+/** The sources whose URL is a real publisher link, highest tier first
  * — never a news.google link (resolved to the publisher by
  * resolve-google-news.ts at ingest and again before extract; an unresolved
  * one has no page worth fetching). */
-export function bestSourceForImage(sources: readonly ClusterSource[]): ClusterSource | undefined {
-  const citable = sources.filter((s) => !GOOGLE_NEWS_HOST.test(s.url));
-  if (citable.length === 0) return undefined;
-  return [...citable].sort(
-    (a, b) => SOURCE_TIER_ORDER.indexOf(a.tier) - SOURCE_TIER_ORDER.indexOf(b.tier),
-  )[0];
+function rankedSourcesForImage(sources: readonly ClusterSource[]): ClusterSource[] {
+  return sources
+    .filter((s) => !GOOGLE_NEWS_HOST.test(s.url))
+    .sort((a, b) => SOURCE_TIER_ORDER.indexOf(a.tier) - SOURCE_TIER_ORDER.indexOf(b.tier));
 }
 
-function bestTrustedSourceForImage(sources: readonly ClusterSource[]): ClusterSource | undefined {
-  return bestSourceForImage(
-    sources.filter((source) => source.tier === 'official' || source.tier === 'established'),
-  );
+/** The best (highest-tier) of those sources. */
+export function bestSourceForImage(sources: readonly ClusterSource[]): ClusterSource | undefined {
+  return rankedSourcesForImage(sources)[0];
 }
 
 /** Deterministic hotlink poster for a YouTube video id. */
@@ -185,20 +200,20 @@ export async function resolveFallbackImage(
   const thumbnail = officialYouTubeThumbnail(sources);
   if (thumbnail) return thumbnail;
 
-  const trusted = bestTrustedSourceForImage(sources);
-  if (trusted) {
-    const image = await fetchAllowedPageImage(trusted.url, fetchImpl);
-    if (image) return image;
-  }
+  const trusted = await firstAllowedPageImage(
+    rankedSourcesForImage(sources.filter((source) => source.tier === 'official' || source.tier === 'established')),
+    fetchImpl,
+  );
+  if (trusted.image) return trusted.image;
 
   // Preserve the earlier best-effort path for lower-tier items so the new
   // critical-news fallback cannot create new held rows elsewhere.
-  const best = bestSourceForImage(sources.filter((source) => source !== trusted));
-  if (!best) {
+  const rest = rankedSourcesForImage(sources.filter((source) => !trusted.tried.includes(source)));
+  if (rest.length === 0) {
     if (sources.some((source) => GOOGLE_NEWS_HOST.test(source.url))) runStats.imageGnewsUnresolved++;
     return undefined;
   }
-  return fetchAllowedPageImage(best.url, fetchImpl);
+  return (await firstAllowedPageImage(rest, fetchImpl)).image;
 }
 
 /** The single entry point run-extract-stage.ts calls before writeCurrentItem:

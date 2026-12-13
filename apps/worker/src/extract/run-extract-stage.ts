@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { creditsRefusedOutlet, isRefusedArticle, isRefusedSource, isRefusedUrl, withoutRefusedFacts } from '@swift2/shared';
+import { creditsRefusedOutlet, isRefusedArticle, isRefusedSource, withoutRefusedFacts, withoutRefusedImage } from '@swift2/shared';
 import { hasClaudeSubscriptionToken } from '../claude-call';
 import { fetchTopArticleTexts } from '../sources/fetch-article-text';
 import { evaluateSameEventGate, loadDedupeCandidates } from './dedupe-gate';
@@ -175,7 +175,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           && (realFacts.length === 0 || restsOnDropped(currentItem.headline, realFacts, headlineFacts, true)));
         if (currentItem && realFacts && !headlineOnly) currentItem = { ...currentItem, facts: realFacts };
         const imageUrl = currentItem
-          ? await resolveImageUrl(isRefusedUrl(story.top_image_url) ? null : story.top_image_url, sources)
+          ? await resolveImageUrl(story.top_image_url, sources)
           : undefined;
         let evidenceDocId: string | undefined;
         let theoryImageUrl: string | null | undefined = imageUrl;
@@ -250,7 +250,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                 .eq('id', decision.candidateId)
                 .single();
               if (error) throw new Error(error.message);
-              dedupeOriginalImage = original.image_url as string | null;
+              dedupeOriginalImage = withoutRefusedImage(original.image_url as string | null) ?? null;
               if (dedupeOriginalImage) {
                 theoryImageUrl = dedupeOriginalImage;
               }

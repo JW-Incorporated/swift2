@@ -444,6 +444,26 @@ describe('upsertLiveTheory', () => {
   });
 });
 
+describe("writeCurrentItem and a refused outlet's picture", () => {
+  it('holds the row without the picture, so the held-image pass looks for another', async () => {
+    const inserted: Record<string, unknown>[] = [];
+    const db = fakeDb(() => {
+      const query = chain({ data: { id: 'item-1' }, error: null });
+      for (const method of ['insert', 'upsert']) query[method] = (row: Record<string, unknown>) => { inserted.push(row); return query; };
+      return query;
+    });
+    const item = {
+      observedOn: '2026-08-23', category: 'release', tags: [], headline: 'New single announced', symbols: [], entities: [], statusHint: 'confirmed',
+      summary: 'Taylor announced a new single today during a surprise livestream event watched by millions. Fans immediately began speculating about which upcoming album the single belongs to.',
+      detail: Array(60).fill('detail').join(' '),
+    };
+    const result = await writeCurrentItem(db, 'story-1', 'tloas', item as never, [{ outletName: 'Yahoo', url: 'https://www.yahoo.com/a', tier: 'unverified' }],
+      undefined, 'https://s.yimg.com/lo/mysterio/api/5cd0/lightyear_networkapi/resizefill_w976%3Bquality_80/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpage_six_articles_559%2Fe2c3.jpg');
+    expect(result).toMatchObject({ redlineOk: false, holdReason: 'missing_image' });
+    expect(inserted[0]).toMatchObject({ image_url: null, redline_ok: false, quality_hold_reason: 'missing_image' });
+  });
+});
+
 describe('upsertLiveTheory media gate', () => {
   const THEORY = { name: 'Brand New Theory', claim: 'Something new' };
   const GOOD_IMAGE = 'https://www.people.com/photo.jpg';
@@ -521,6 +541,15 @@ describe('upsertLiveTheory media gate', () => {
       quality_hold_reason: null,
       evidence_ids: ['current:old', 'current:ci-2'],
     });
+  });
+
+  it("a re-observation replaces a refused outlet's picture", async () => {
+    const { db, writes } = recordingDb([
+      { id: 'theory-existing', name: 'Brand New Theory', symbols: ['owl'], heat: 2, image_url: 'https://media.zenfs.com/en/us_magazine_896/a4a28013', evidence_ids: [] },
+    ]);
+    const result = await upsertLiveTheory(db, THEORY, ['owl'], '2026-10-29', { imageUrl: GOOD_IMAGE });
+    expect(result).toMatchObject({ published: true, holdReason: null });
+    expect(writes[0]?.patch).toMatchObject({ image_url: GOOD_IMAGE, quality_hold_reason: null });
   });
 
   it('a re-observation never overwrites an existing valid image and stays published', async () => {

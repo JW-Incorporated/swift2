@@ -318,3 +318,51 @@ describe('Google News source handling', () => {
     expect(runStats.imageRejectedHosts).toEqual({});
   });
 });
+
+describe("a refused outlet's picture on Yahoo's servers", () => {
+  const US_WEEKLY = 'https://media.zenfs.com/en/us_magazine_896/a4a28013';
+  const PAGE_SIX = 'https://s.yimg.com/lo/mysterio/api/5cd0/lightyear_networkapi/resizefill_w976%3Bquality_80/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpage_six_articles_559%2Fe2c3.jpg';
+  const PEOPLE = 'https://media.zenfs.com/en/people_218/c537ab3e';
+  const GOOD = 'https://www.billboard.com/og.jpg';
+  const yahoo = (n: number, tier: ClusterSource['tier'] = 'unverified'): ClusterSource => ({ outletName: 'Yahoo', url: `https://www.yahoo.com/${n}`, tier });
+  const other: ClusterSource = { outletName: 'Site', url: 'https://site.example/a', tier: 'unverified' };
+  const pages = (images: Record<string, string | null>) =>
+    vi.fn(async (url: string | URL | Request) => {
+      const image = images[String(url)];
+      if (image === undefined) throw new Error('down');
+      return htmlResponse(image ? `<meta property="og:image" content="${image}">` : '<p>none</p>');
+    }) as unknown as typeof fetch;
+
+  it.each([US_WEEKLY, PAGE_SIX])('is passed over as the lead picture for the article page: %s', async (top) => {
+    expect(await resolveImageUrl(top, [other], pages({ [other.url]: GOOD }))).toBe(GOOD);
+  });
+
+  it("keeps another supplier's lead picture without a fetch", async () => {
+    const fetchImpl = pages({});
+    expect(await resolveImageUrl(PEOPLE, [other], fetchImpl)).toBe(PEOPLE);
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it.each(['unverified', 'established'] as const)('on a page moves on to the next %s source until one has a usable picture', async (tier) => {
+    const images = { [yahoo(1).url]: US_WEEKLY, [yahoo(2).url]: PAGE_SIX, [other.url]: GOOD };
+    expect(await resolveFallbackImage([yahoo(1, tier), yahoo(2, tier), { ...other, tier }], pages(images))).toBe(GOOD);
+  });
+
+  it('resolves to nothing when every source carries one, and says so in the stats', async () => {
+    resetRunStats();
+    expect(await resolveImageUrl(US_WEEKLY, [yahoo(1), yahoo(2)], pages({ [yahoo(1).url]: US_WEEKLY, [yahoo(2).url]: PAGE_SIX }))).toBeUndefined();
+    expect(runStats).toMatchObject({
+      imageHostNotAllowlisted: 2,
+      imageRejectedHosts: { "media.zenfs.com (refused outlet's picture)": 1, "s.yimg.com (refused outlet's picture)": 1 },
+    });
+  });
+
+  it.each([
+    ['has no picture', null],
+    ['has one from a host that is not allowlisted', 'https://evil-cdn.example.com/a.jpg'],
+  ])('does not widen the search when a page %s', async (_, image) => {
+    const fetchImpl = pages({ [yahoo(1).url]: image, [other.url]: GOOD });
+    expect(await resolveFallbackImage([yahoo(1), other], fetchImpl)).toBeUndefined();
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+});
