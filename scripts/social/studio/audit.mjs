@@ -4,7 +4,7 @@
 // a topic social may not touch stops the render. It is the second net: what the
 // archive says about each story is checked first, by stories.mjs.
 import { isRefusedImageUrl } from '../../../packages/shared/src/refused-outlets.ts';
-import { unsettled } from './standing.mjs';
+import { cardFault, unfitTitles } from './standing.mjs';
 import { blockedTopic } from './topics.mjs';
 
 /** The site's own words for a story that is not settled, and the press's. */
@@ -37,6 +37,7 @@ const around = (text, match) =>
  */
 export function auditFilms(used, films, archive) {
   const found = new Set();
+  const unfit = archive ? unfitTitles(archive) : new Map();
   for (const [scene, spans] of Object.entries(used)) {
     for (const look of films[scene].audit) {
       if (!spans.some(([from, to]) => look.at >= from - 0.21 && look.at <= to + 0.21)) continue;
@@ -51,8 +52,12 @@ export function auditFilms(used, films, archive) {
             `scene "${scene}" shows ${why} at ${look.at.toFixed(1)} s: "${around(look.text, match)}"`,
           );
       for (const id of archive ? (look.items ?? []) : []) {
-        const why = unsettled(archive.stories.get(id));
+        const why = cardFault(id, archive);
         if (why) found.add(`scene "${scene}" shows ${id}, which ${why}`);
+      }
+      for (const line of look.text.split(' · ')) {
+        const why = unfit.get(line.replace(/\s+/g, ' ').trim());
+        if (why) found.add(`scene "${scene}" names the story "${line}", which ${why}`);
       }
       for (const src of look.images)
         if (isRefusedImageUrl(originalImageUrl(src)))

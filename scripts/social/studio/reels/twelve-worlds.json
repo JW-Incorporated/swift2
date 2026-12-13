@@ -3,15 +3,8 @@
   "title": "Twelve worlds",
   "track": "glasshouse",
   "scenes": {
-    "debut-world": {
-      "scene": "era-tile",
-      "era": "debut",
-      "label": false
-    },
-    "debut-tile": {
-      "scene": "era-tile",
-      "era": "debut"
-    },
+    "debut-world": { "scene": "era-tile", "era": "debut", "label": false },
+    "debut-tile": { "scene": "era-tile", "era": "debut" },
     "debut-card": {
       "scene": "story-card",
       "era": "debut",
@@ -24,15 +17,8 @@
       "seconds": 0.4,
       "drift": 0
     },
-    "fearless-world": {
-      "scene": "era-tile",
-      "era": "fearless",
-      "label": false
-    },
-    "fearless-tile": {
-      "scene": "era-tile",
-      "era": "fearless"
-    },
+    "fearless-world": { "scene": "era-tile", "era": "fearless", "label": false },
+    "fearless-tile": { "scene": "era-tile", "era": "fearless" },
     "fearless-card": {
       "scene": "story-card",
       "era": "fearless",
@@ -45,15 +31,8 @@
       "seconds": 0.4,
       "drift": 0
     },
-    "speak-now-world": {
-      "scene": "era-tile",
-      "era": "speak-now",
-      "label": false
-    },
-    "speak-now-tile": {
-      "scene": "era-tile",
-      "era": "speak-now"
-    },
+    "speak-now-world": { "scene": "era-tile", "era": "speak-now", "label": false },
+    "speak-now-tile": { "scene": "era-tile", "era": "speak-now" },
     "speak-now-card": {
       "scene": "story-card",
       "era": "speak-now",
@@ -66,15 +45,8 @@
       "seconds": 0.4,
       "drift": 0
     },
-    "red-world": {
-      "scene": "era-tile",
-      "era": "red",
-      "label": false
-    },
-    "red-tile": {
-      "scene": "era-tile",
-      "era": "red"
-    },
+    "red-world": { "scene": "era-tile", "era": "red", "label": false },
+    "red-tile": { "scene": "era-tile", "era": "red" },
     "red-card": {
       "scene": "story-card",
       "era": "red",
@@ -87,15 +59,8 @@
       "seconds": 0.4,
       "drift": 0
     },
-    "1989-world": {
-      "scene": "era-tile",
-      "era": "1989",
-      "label": false
-    },
-    "1989-tile": {
-      "scene": "era-tile",
-      "era": "1989"
-    },
+    "1989-world": { "scene": "era-tile", "era": "1989", "label": false },
+    "1989-tile": { "scene": "era-tile", "era": "1989" },
     "1989-card": {
       "scene": "story-card",
       "era": "1989",
@@ -106,15 +71,8 @@
       "era": "1989",
       "item": "vault-1989-1989-wins-album-of-the-year-making-her-the-first-woman-to-wi"
     },
-    "reputation-world": {
-      "scene": "era-tile",
-      "era": "reputation",
-      "label": false
-    },
-    "reputation-tile": {
-      "scene": "era-tile",
-      "era": "reputation"
-    },
+    "reputation-world": { "scene": "era-tile", "era": "reputation", "label": false },
+    "reputation-tile": { "scene": "era-tile", "era": "reputation" },
     "reputation-card": {
       "scene": "story-card",
       "era": "reputation",
@@ -127,15 +85,8 @@
       "seconds": 0.4,
       "drift": 0
     },
-    "lover-world": {
-      "scene": "era-tile",
-      "era": "lover",
-      "label": false
-    },
-    "lover-tile": {
-      "scene": "era-tile",
-      "era": "lover"
-    },
+    "lover-world": { "scene": "era-tile", "era": "lover", "label": false },
+    "lover-tile": { "scene": "era-tile", "era": "lover" },
     "lover-card": {
       "scene": "story-card",
       "era": "lover",
@@ -148,15 +99,8 @@
       "seconds": 0.4,
       "drift": 0
     },
-    "folklore-world": {
-      "scene": "era-tile",
-      "era": "folklore",
-      "label": false
-    },
-    "folklore-tile": {
-      "scene": "era-tile",
-      "era": "folklore"
-    },
+    "folklore-world": { "scene": "era-tile", "era": "folklore", "label": false },
+    "folklore-tile": { "scene": "era-tile", "era": "folklore" },
     "folklore-card": {
       "scene": "story-card",
       "era": "folklore",
@@ -169,15 +113,8 @@
       "seconds": 0.4,
       "drift": 0
     },
-    "evermore-world": {
-      "scene": "era-tile",
-      "era": "evermore",
-      "label": false
-    },
-    "evermore-tile": {
-      "scene": "era-tile",
-      "era": "evermore"
-    },
+    "evermore-world": { "scene": "era-tile", "era": "evermore", "label": false },
+    "evermore-tile": { "scene": "era-tile", "era": "evermore" },
     "evermore-card": {
       "scene": "story-card",
       "era": "evermore",
@@ -191,15 +128,8 @@
       "drift": 0,
       "crossEra": "Only the photo shows, no title: her at the March 2021 Grammys, in the evermore era."
     },
-    "midnights-world": {
-      "scene": "era-tile",
-      "era": "midnights",
-      "label": false
-    },
-    "midnights-tile": {
-      "scene": "era-tile",
-      "era": "midnights"
-    },
+    "midnights-world": { "scene": "era-tile", "era": "midnights", "label": false },
+    "midnights-tile": { "scene": "era-tile", "era": "midnights" },
     "midnights-card": {
       "scene": "story-card",
       "era": "midnights",
@@ -213,15 +143,8 @@
       "drift": 0,
       "crossEra": "Only the photo shows, no title: her on the Eras Tour in August 2023, in the Midnights era."
     },
-    "ttpd-world": {
-      "scene": "era-tile",
-      "era": "ttpd",
-      "label": false
-    },
-    "ttpd-tile": {
-      "scene": "era-tile",
-      "era": "ttpd"
-    },
+    "ttpd-world": { "scene": "era-tile", "era": "ttpd", "label": false },
+    "ttpd-tile": { "scene": "era-tile", "era": "ttpd" },
     "ttpd-card": {
       "scene": "story-card",
       "era": "ttpd",
@@ -234,15 +157,8 @@
       "seconds": 0.4,
       "drift": 0
     },
-    "tloas-world": {
-      "scene": "era-tile",
-      "era": "tloas",
-      "label": false
-    },
-    "tloas-tile": {
-      "scene": "era-tile",
-      "era": "tloas"
-    },
+    "tloas-world": { "scene": "era-tile", "era": "tloas", "label": false },
+    "tloas-tile": { "scene": "era-tile", "era": "tloas" },
     "tloas-card": {
       "scene": "story-card",
       "era": "tloas",
@@ -281,17 +197,8 @@
       "in": 0.9,
       "kick": 0.04,
       "cam": [
-        {
-          "b": 0,
-          "zoom": 2.95,
-          "x": 0.5,
-          "y": 0.43
-        },
-        {
-          "b": 1.7,
-          "zoom": 1,
-          "ease": "out"
-        }
+        { "b": 0, "zoom": 2.95, "x": 0.5, "y": 0.43 },
+        { "b": 1.7, "zoom": 1, "ease": "out" }
       ]
     },
     {
@@ -316,27 +223,11 @@
       "speed": 0,
       "grade": 1.5,
       "kick": 0.04,
-      "enter": {
-        "type": "iris",
-        "len": 0.8,
-        "y": 0.42
-      },
+      "enter": { "type": "iris", "len": 0.8, "y": 0.42 },
       "cam": [
-        {
-          "b": 0,
-          "zoom": 1
-        },
-        {
-          "b": 1.2,
-          "zoom": 1.03
-        },
-        {
-          "b": 2,
-          "zoom": 4,
-          "x": 0.125,
-          "y": 0.125,
-          "ease": "in"
-        }
+        { "b": 0, "zoom": 1 },
+        { "b": 1.2, "zoom": 1.03 },
+        { "b": 2, "zoom": 4, "x": 0.125, "y": 0.125, "ease": "in" }
       ]
     },
     {
@@ -347,16 +238,8 @@
       "grade": 1.5,
       "kick": 0.02,
       "cam": [
-        {
-          "b": 0,
-          "spot": "tile"
-        },
-        {
-          "b": 1,
-          "spot": "tile",
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "tile" },
+        { "b": 1, "spot": "tile", "zoom": 1.06, "ease": "sine" }
       ]
     },
     {
@@ -367,27 +250,10 @@
       "in": 0.2,
       "kick": 0.02,
       "grade": 1.12,
-      "enter": {
-        "type": "punch",
-        "len": 0.45,
-        "amount": 0.7,
-        "flash": 0.3,
-        "color": "#e0a83c"
-      },
+      "enter": { "type": "punch", "len": 0.45, "amount": 0.7, "flash": 0.3, "color": "#e0a83c" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 1
-        },
-        {
-          "b": 1,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 0.97,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "card", "fill": "width", "zoom": 1 },
+        { "b": 1, "spot": "card", "fill": "width", "zoom": 0.97, "ease": "sine" }
       ]
     },
     {
@@ -397,22 +263,10 @@
       "speed": 0,
       "grade": 1.5,
       "kick": 0.02,
-      "enter": {
-        "type": "whip",
-        "len": 0.4,
-        "from": "bottom"
-      },
+      "enter": { "type": "whip", "len": 0.4, "from": "bottom" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "tile"
-        },
-        {
-          "b": 1,
-          "spot": "tile",
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "tile" },
+        { "b": 1, "spot": "tile", "zoom": 1.06, "ease": "sine" }
       ]
     },
     {
@@ -423,27 +277,10 @@
       "in": 0.2,
       "kick": 0.02,
       "grade": 1.12,
-      "enter": {
-        "type": "punch",
-        "len": 0.45,
-        "amount": 0.7,
-        "flash": 0.3,
-        "color": "#f0c948"
-      },
+      "enter": { "type": "punch", "len": 0.45, "amount": 0.7, "flash": 0.3, "color": "#f0c948" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 1
-        },
-        {
-          "b": 1,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 0.97,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "card", "fill": "width", "zoom": 1 },
+        { "b": 1, "spot": "card", "fill": "width", "zoom": 0.97, "ease": "sine" }
       ]
     },
     {
@@ -453,21 +290,10 @@
       "speed": 0,
       "grade": 1.5,
       "kick": 0.02,
-      "enter": {
-        "type": "slash",
-        "len": 0.4
-      },
+      "enter": { "type": "slash", "len": 0.4 },
       "cam": [
-        {
-          "b": 0,
-          "spot": "tile"
-        },
-        {
-          "b": 1,
-          "spot": "tile",
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "tile" },
+        { "b": 1, "spot": "tile", "zoom": 1.06, "ease": "sine" }
       ]
     },
     {
@@ -478,27 +304,10 @@
       "in": 0.2,
       "kick": 0.02,
       "grade": 1.12,
-      "enter": {
-        "type": "punch",
-        "len": 0.45,
-        "amount": 0.7,
-        "flash": 0.3,
-        "color": "#b06be0"
-      },
+      "enter": { "type": "punch", "len": 0.45, "amount": 0.7, "flash": 0.3, "color": "#b06be0" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 1
-        },
-        {
-          "b": 1,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 0.97,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "card", "fill": "width", "zoom": 1 },
+        { "b": 1, "spot": "card", "fill": "width", "zoom": 0.97, "ease": "sine" }
       ]
     },
     {
@@ -508,22 +317,10 @@
       "speed": 0,
       "grade": 1.5,
       "kick": 0.02,
-      "enter": {
-        "type": "whip",
-        "len": 0.4,
-        "from": "right"
-      },
+      "enter": { "type": "whip", "len": 0.4, "from": "right" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "tile"
-        },
-        {
-          "b": 1,
-          "spot": "tile",
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "tile" },
+        { "b": 1, "spot": "tile", "zoom": 1.06, "ease": "sine" }
       ]
     },
     {
@@ -534,27 +331,10 @@
       "in": 0.2,
       "kick": 0.02,
       "grade": 1.12,
-      "enter": {
-        "type": "punch",
-        "len": 0.45,
-        "amount": 0.7,
-        "flash": 0.3,
-        "color": "#d8433a"
-      },
+      "enter": { "type": "punch", "len": 0.45, "amount": 0.7, "flash": 0.3, "color": "#d8433a" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 1
-        },
-        {
-          "b": 1,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 0.97,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "card", "fill": "width", "zoom": 1 },
+        { "b": 1, "spot": "card", "fill": "width", "zoom": 0.97, "ease": "sine" }
       ]
     },
     {
@@ -564,22 +344,10 @@
       "speed": 0,
       "grade": 1.5,
       "kick": 0.02,
-      "enter": {
-        "type": "whip",
-        "len": 0.4,
-        "from": "bottom"
-      },
+      "enter": { "type": "whip", "len": 0.4, "from": "bottom" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "tile"
-        },
-        {
-          "b": 1,
-          "spot": "tile",
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "tile" },
+        { "b": 1, "spot": "tile", "zoom": 1.06, "ease": "sine" }
       ]
     },
     {
@@ -590,27 +358,10 @@
       "in": 0.2,
       "kick": 0.02,
       "grade": 1.12,
-      "enter": {
-        "type": "punch",
-        "len": 0.45,
-        "amount": 0.7,
-        "flash": 0.3,
-        "color": "#6fb7d8"
-      },
+      "enter": { "type": "punch", "len": 0.45, "amount": 0.7, "flash": 0.3, "color": "#6fb7d8" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 1
-        },
-        {
-          "b": 1,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 0.97,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "card", "fill": "width", "zoom": 1 },
+        { "b": 1, "spot": "card", "fill": "width", "zoom": 0.97, "ease": "sine" }
       ]
     },
     {
@@ -620,21 +371,10 @@
       "speed": 0,
       "grade": 1.5,
       "kick": 0.02,
-      "enter": {
-        "type": "slash",
-        "len": 0.4
-      },
+      "enter": { "type": "slash", "len": 0.4 },
       "cam": [
-        {
-          "b": 0,
-          "spot": "tile"
-        },
-        {
-          "b": 1,
-          "spot": "tile",
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "tile" },
+        { "b": 1, "spot": "tile", "zoom": 1.06, "ease": "sine" }
       ]
     },
     {
@@ -645,27 +385,10 @@
       "in": 0.2,
       "kick": 0.02,
       "grade": 1.12,
-      "enter": {
-        "type": "punch",
-        "len": 0.45,
-        "amount": 0.7,
-        "flash": 0.3,
-        "color": "#d6d6d6"
-      },
+      "enter": { "type": "punch", "len": 0.45, "amount": 0.7, "flash": 0.3, "color": "#d6d6d6" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 1
-        },
-        {
-          "b": 1,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 0.97,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "card", "fill": "width", "zoom": 1 },
+        { "b": 1, "spot": "card", "fill": "width", "zoom": 0.97, "ease": "sine" }
       ]
     },
     {
@@ -675,22 +398,10 @@
       "speed": 0,
       "grade": 1.5,
       "kick": 0.02,
-      "enter": {
-        "type": "whip",
-        "len": 0.4,
-        "from": "right"
-      },
+      "enter": { "type": "whip", "len": 0.4, "from": "right" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "tile"
-        },
-        {
-          "b": 1,
-          "spot": "tile",
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "tile" },
+        { "b": 1, "spot": "tile", "zoom": 1.06, "ease": "sine" }
       ]
     },
     {
@@ -701,27 +412,10 @@
       "in": 0.2,
       "kick": 0.02,
       "grade": 1.12,
-      "enter": {
-        "type": "punch",
-        "len": 0.45,
-        "amount": 0.7,
-        "flash": 0.3,
-        "color": "#f07fb8"
-      },
+      "enter": { "type": "punch", "len": 0.45, "amount": 0.7, "flash": 0.3, "color": "#f07fb8" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 1
-        },
-        {
-          "b": 1,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 0.97,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "card", "fill": "width", "zoom": 1 },
+        { "b": 1, "spot": "card", "fill": "width", "zoom": 0.97, "ease": "sine" }
       ]
     },
     {
@@ -731,21 +425,10 @@
       "speed": 0,
       "grade": 1.5,
       "kick": 0.02,
-      "enter": {
-        "type": "iris",
-        "len": 0.7
-      },
+      "enter": { "type": "iris", "len": 0.7 },
       "cam": [
-        {
-          "b": 0,
-          "spot": "tile"
-        },
-        {
-          "b": 1,
-          "spot": "tile",
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "tile" },
+        { "b": 1, "spot": "tile", "zoom": 1.06, "ease": "sine" }
       ]
     },
     {
@@ -756,25 +439,10 @@
       "in": 0.2,
       "kick": 0.02,
       "grade": 1.12,
-      "enter": {
-        "type": "iris",
-        "len": 0.6,
-        "y": 0.35
-      },
+      "enter": { "type": "iris", "len": 0.6, "y": 0.35 },
       "cam": [
-        {
-          "b": 0,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 1
-        },
-        {
-          "b": 1,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 0.97,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "card", "fill": "width", "zoom": 1 },
+        { "b": 1, "spot": "card", "fill": "width", "zoom": 0.97, "ease": "sine" }
       ]
     },
     {
@@ -784,21 +452,10 @@
       "speed": 0,
       "grade": 1.5,
       "kick": 0.02,
-      "enter": {
-        "type": "iris",
-        "len": 0.7
-      },
+      "enter": { "type": "iris", "len": 0.7 },
       "cam": [
-        {
-          "b": 0,
-          "spot": "tile"
-        },
-        {
-          "b": 1,
-          "spot": "tile",
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "tile" },
+        { "b": 1, "spot": "tile", "zoom": 1.06, "ease": "sine" }
       ]
     },
     {
@@ -809,25 +466,10 @@
       "in": 0.2,
       "kick": 0.02,
       "grade": 1.12,
-      "enter": {
-        "type": "iris",
-        "len": 0.6,
-        "y": 0.35
-      },
+      "enter": { "type": "iris", "len": 0.6, "y": 0.35 },
       "cam": [
-        {
-          "b": 0,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 1
-        },
-        {
-          "b": 1,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 0.97,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "card", "fill": "width", "zoom": 1 },
+        { "b": 1, "spot": "card", "fill": "width", "zoom": 0.97, "ease": "sine" }
       ]
     },
     {
@@ -837,21 +479,10 @@
       "speed": 0,
       "grade": 1.5,
       "kick": 0.02,
-      "enter": {
-        "type": "punch",
-        "len": 0.3
-      },
+      "enter": { "type": "punch", "len": 0.3 },
       "cam": [
-        {
-          "b": 0,
-          "spot": "tile"
-        },
-        {
-          "b": 0.5,
-          "spot": "tile",
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "tile" },
+        { "b": 0.5, "spot": "tile", "zoom": 1.06, "ease": "sine" }
       ]
     },
     {
@@ -862,23 +493,10 @@
       "in": 0.2,
       "kick": 0.02,
       "grade": 1.12,
-      "enter": {
-        "type": "cut"
-      },
+      "enter": { "type": "cut" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 1
-        },
-        {
-          "b": 0.5,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 0.97,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "card", "fill": "width", "zoom": 1 },
+        { "b": 0.5, "spot": "card", "fill": "width", "zoom": 0.97, "ease": "sine" }
       ]
     },
     {
@@ -888,21 +506,10 @@
       "speed": 0,
       "grade": 1.5,
       "kick": 0.02,
-      "enter": {
-        "type": "punch",
-        "len": 0.3
-      },
+      "enter": { "type": "punch", "len": 0.3 },
       "cam": [
-        {
-          "b": 0,
-          "spot": "tile"
-        },
-        {
-          "b": 0.5,
-          "spot": "tile",
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "tile" },
+        { "b": 0.5, "spot": "tile", "zoom": 1.06, "ease": "sine" }
       ]
     },
     {
@@ -913,23 +520,10 @@
       "in": 0.2,
       "kick": 0.02,
       "grade": 1.12,
-      "enter": {
-        "type": "cut"
-      },
+      "enter": { "type": "cut" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 1
-        },
-        {
-          "b": 0.5,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 0.97,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "card", "fill": "width", "zoom": 1 },
+        { "b": 0.5, "spot": "card", "fill": "width", "zoom": 0.97, "ease": "sine" }
       ]
     },
     {
@@ -939,24 +533,10 @@
       "speed": 0,
       "grade": 1.5,
       "kick": 0.02,
-      "enter": {
-        "type": "punch",
-        "len": 0.9,
-        "amount": 1.2,
-        "flash": 0.9,
-        "color": "#ff8a1e"
-      },
+      "enter": { "type": "punch", "len": 0.9, "amount": 1.2, "flash": 0.9, "color": "#ff8a1e" },
       "cam": [
-        {
-          "b": 0,
-          "spot": "tile"
-        },
-        {
-          "b": 1.25,
-          "spot": "tile",
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "tile" },
+        { "b": 1.25, "spot": "tile", "zoom": 1.06, "ease": "sine" }
       ]
     },
     {
@@ -967,24 +547,10 @@
       "in": 0.2,
       "kick": 0.02,
       "grade": 1.12,
-      "enter": {
-        "type": "slash",
-        "len": 0.4
-      },
+      "enter": { "type": "slash", "len": 0.4 },
       "cam": [
-        {
-          "b": 0,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 1
-        },
-        {
-          "b": 1.25,
-          "spot": "card",
-          "fill": "width",
-          "zoom": 0.97,
-          "ease": "sine"
-        }
+        { "b": 0, "spot": "card", "fill": "width", "zoom": 1 },
+        { "b": 1.25, "spot": "card", "fill": "width", "zoom": 0.97, "ease": "sine" }
       ]
     },
     {
@@ -1010,60 +576,15 @@
       "in": 0.9,
       "speed": 0,
       "kick": 0.02,
-      "enter": {
-        "type": "punch",
-        "len": 0.4,
-        "amount": 0.3,
-        "flash": 0.4
-      },
+      "enter": { "type": "punch", "len": 0.4, "amount": 0.3, "flash": 0.4 },
       "cam": [
-        {
-          "b": 0,
-          "zoom": 2.95,
-          "x": 0.8333333333333334,
-          "y": 0.875,
-          "ease": "inOut"
-        },
-        {
-          "b": 0.35,
-          "zoom": 2.95,
-          "x": 0.8333333333333334,
-          "y": 0.875,
-          "ease": "inOut"
-        },
-        {
-          "b": 0.7,
-          "zoom": 2.95,
-          "x": 0.5,
-          "y": 0.875,
-          "ease": "inOut"
-        },
-        {
-          "b": 0.9,
-          "zoom": 2.95,
-          "x": 0.5,
-          "y": 0.875,
-          "ease": "inOut"
-        },
-        {
-          "b": 1.2,
-          "zoom": 2.95,
-          "x": 0.16666666666666666,
-          "y": 0.375,
-          "ease": "inOut"
-        },
-        {
-          "b": 1.4,
-          "zoom": 2.95,
-          "x": 0.16666666666666666,
-          "y": 0.375,
-          "ease": "inOut"
-        },
-        {
-          "b": 2,
-          "zoom": 1,
-          "ease": "inOut"
-        }
+        { "b": 0, "zoom": 2.95, "x": 0.8333333333333334, "y": 0.875, "ease": "inOut" },
+        { "b": 0.35, "zoom": 2.95, "x": 0.8333333333333334, "y": 0.875, "ease": "inOut" },
+        { "b": 0.7, "zoom": 2.95, "x": 0.5, "y": 0.875, "ease": "inOut" },
+        { "b": 0.9, "zoom": 2.95, "x": 0.5, "y": 0.875, "ease": "inOut" },
+        { "b": 1.2, "zoom": 2.95, "x": 0.16666666666666666, "y": 0.375, "ease": "inOut" },
+        { "b": 1.4, "zoom": 2.95, "x": 0.16666666666666666, "y": 0.375, "ease": "inOut" },
+        { "b": 2, "zoom": 1, "ease": "inOut" }
       ]
     },
     {
@@ -1087,25 +608,11 @@
       "len": 3.5,
       "speed": 0,
       "grade": 1.5,
-      "dim": {
-        "from": 0,
-        "to": 0.62
-      },
-      "enter": {
-        "type": "iris",
-        "len": 0.7,
-        "y": 0.42
-      },
+      "dim": { "from": 0.3, "to": 0.68 },
+      "enter": { "type": "iris", "len": 0.7, "y": 0.42 },
       "cam": [
-        {
-          "b": 0,
-          "zoom": 1
-        },
-        {
-          "b": 3.5,
-          "zoom": 1.06,
-          "ease": "sine"
-        }
+        { "b": 0, "zoom": 1 },
+        { "b": 3.5, "zoom": 1.06, "ease": "sine" }
       ]
     }
   ],
@@ -1118,12 +625,7 @@
       "y": 940,
       "hard": true,
       "align": "center",
-      "claims": [
-        {
-          "says": "twelve",
-          "count": "eras"
-        }
-      ]
+      "claims": [{ "says": "twelve", "count": "eras" }]
     },
     {
       "at": 2,
@@ -1133,12 +635,7 @@
       "y": 940,
       "align": "center",
       "accent": "#ffd166",
-      "claims": [
-        {
-          "says": "twelve",
-          "count": "eras"
-        }
-      ]
+      "claims": [{ "says": "twelve", "count": "eras" }]
     },
     {
       "at": 28.8,
@@ -1160,8 +657,5 @@
       "hard": true
     }
   ],
-  "poster": {
-    "beat": 1.8,
-    "top": 480
-  }
+  "poster": { "beat": 1.8, "top": 480 }
 }

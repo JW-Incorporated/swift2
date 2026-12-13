@@ -1,4 +1,4 @@
-/* global document, Element, innerHeight, innerWidth, MessageChannel, NodeFilter, performance, requestAnimationFrame, window */
+/* global document, Element, MutationObserver, innerHeight, innerWidth, MessageChannel, NodeFilter, performance, requestAnimationFrame, window */
 // The stage a scene is filmed on: the real site at phone size, with time under
 // our control. The page's clock, its CSS animations and its smooth scrolls only
 // move when step() is called, so a frame can take as long as it needs to paint
@@ -7,6 +7,11 @@ import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync } from 'node:fs';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { LIMITS } from './limits.mjs';
+import { fitCards, unfitTitles } from './standing.mjs';
+import { expectedTitle, pageFault } from './page-check.mjs';
+
+const TITLE_WAIT_MS = 12_000;
 
 /** 432x768 CSS px: the `reel` viewport of capture-targets.mjs. Scale 2.5 is 1080x1920; detail scenes ask for more. */
 export const STAGE = Object.freeze({ width: 432, height: 768, scale: 2.5, fps: 60 });
@@ -66,7 +71,32 @@ function installPageKit() {
   patch(window, 'scrollTo', root);
   patch(window, 'scrollBy', root);
 
+  /** A card's id; a look in The Runway carries none, so it goes by its name. */
+  const cardId = (el) =>
+    el.dataset.llItem?.replace(/^true$/, '') ||
+    `look:${el.querySelector('h3')?.textContent.trim()}`;
+
   window.studio = {
+    /** Takes every card off the page that is not in `ids`, and every link or search row that names one of `titles`, now and when one mounts later. The rail skips a card with no date. */
+    only({ ids, titles }) {
+      const fit = new Set(ids);
+      const unfit = new Set(titles);
+      const flat = (text) => text.replace(/\s+/g, ' ').trim();
+      const sweep = () => {
+        for (const card of document.querySelectorAll('[data-ll-item]:not([data-studio-hide])')) {
+          const id = cardId(card);
+          if (fit.has(id) || id.startsWith('era-thread-') || id.endsWith('__end')) continue;
+          card.setAttribute('data-studio-hide', '');
+          card.removeAttribute('data-ll-date');
+        }
+        const rows = 'button:not([data-studio-hide]), a:not([data-studio-hide]), [role="option"]';
+        for (const row of document.querySelectorAll(rows))
+          if ([row, ...row.querySelectorAll('*')].some((el) => unfit.has(flat(el.textContent))))
+            (row.closest('li') ?? row).setAttribute('data-studio-hide', '');
+      };
+      sweep();
+      new MutationObserver(sweep).observe(document.body, { childList: true, subtree: true });
+    },
     /** Ends whatever was moving off camera, so the first frame is a settled page. */
     rest() {
       for (const animation of document.getAnimations()) {
@@ -139,6 +169,24 @@ function installPageKit() {
         box.top < innerHeight &&
         box.right > 0 &&
         box.left < innerWidth;
+      /** In view, not hidden, and on top at one of nine points at least: a card behind an open page is not shown. */
+      const showing = (el) => {
+        const box = el.getBoundingClientRect();
+        if (
+          !inView(box) ||
+          !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+        )
+          return false;
+        const [left, right] = [Math.max(0, box.left), Math.min(innerWidth, box.right)];
+        const [top, bottom] = [Math.max(0, box.top), Math.min(innerHeight, box.bottom)];
+        return [0.15, 0.5, 0.85].some((u) =>
+          [0.15, 0.5, 0.85].some((v) =>
+            el.contains(
+              document.elementFromPoint(left + (right - left) * u, top + (bottom - top) * v),
+            ),
+          ),
+        );
+      };
       const images = [...document.images]
         .filter((img) => inView(img.getBoundingClientRect()))
         .map((img) => img.currentSrc || img.src);
@@ -156,9 +204,9 @@ function installPageKit() {
         if (inView(range.getBoundingClientRect())) text.push(node.data.trim());
       }
       const items = [...document.querySelectorAll('[data-ll-item]')]
-        .filter((el) => inView(el.getBoundingClientRect()))
-        .map((el) => el.dataset.llItem)
-        .filter((id) => id && !id.endsWith('__end'));
+        .filter((el) => showing(el))
+        .map(cardId)
+        .filter((id) => !id.endsWith('__end'));
       return { images, items, text: text.join(' · ') };
     },
   };
@@ -211,10 +259,20 @@ async function cacheNetwork(context, dir) {
   });
 }
 
+/** Waits for the page to carry the title it should, and throws what is wrong with it if it never does. */
+async function checkTitle(page, { status, expected }) {
+  for (let waited = 0; ; waited += 250) {
+    const fault = pageFault({ status, title: await page.title(), expected });
+    if (!fault) return;
+    if (waited >= TITLE_WAIT_MS || status !== 200) throw new Error(fault);
+    await page.waitForTimeout(250);
+  }
+}
+
 /** Opens `sitePath` on a stage. Time runs normally until freeze(); after that only step() moves it. */
 export async function openStage(
   browser,
-  { baseUrl, sitePath, cacheDir, scale = STAGE.scale, css = '' },
+  { baseUrl, sitePath, archive, cacheDir, scale = STAGE.scale, css = '' },
 ) {
   const context = await browser.newContext({
     viewport: { width: STAGE.width, height: STAGE.height },
@@ -227,10 +285,19 @@ export async function openStage(
   const page = await context.newPage();
   await page.clock.install();
   await page.addInitScript(installPageKit);
-  await page.goto(new URL(sitePath, baseUrl).toString(), { waitUntil: 'load' });
+  const address = new URL(sitePath, baseUrl).toString();
+  const response = await page.goto(address, { waitUntil: 'load', timeout: LIMITS.page });
+  await checkTitle(page, {
+    status: response?.status(),
+    expected: expectedTitle(sitePath, archive.stories),
+  });
   await page.addStyleTag({ content: STAGE_CSS + css });
   await page.waitForLoadState('networkidle').catch(() => {});
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate((fit) => window.studio.only(fit), {
+    ids: fitCards(archive),
+    titles: [...unfitTitles(archive).keys()],
+  });
   const session = await context.newCDPSession(page);
   return {
     page,

@@ -29,8 +29,8 @@ export function textHtml(item, i) {
   const foot = top + item.lines.length * (item.size ?? 150);
   const ink = item.ink ?? '5,5,10';
   const scrim = {
-    down: `top:${top - 230}px;bottom:0;background:linear-gradient(rgba(${ink},0),rgba(${ink},.975) 210px)`,
-    up: `top:0;height:${foot + 260}px;background:linear-gradient(rgba(${ink},.95),rgba(${ink},.97) ${foot + 20}px,rgba(${ink},0))`,
+    down: `top:${top - 230}px;bottom:0;background:linear-gradient(rgba(${ink},0),rgba(${ink},1) 200px)`,
+    up: `top:0;height:${foot + 200}px;background:linear-gradient(rgba(${ink},1) ${foot + 40}px,rgba(${ink},0))`,
   }[item.scrim];
   const css = [
     `top:${item.y ?? 420}px`,

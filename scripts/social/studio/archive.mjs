@@ -29,27 +29,31 @@ const siteJson = (baseUrl, fetchImpl) => async (name) => {
   return response.json();
 };
 
-async function readStories(readJson) {
+async function readPublished(readJson) {
   const { bundleVersion } = await readJson('current.json');
   if (!/^[0-9a-f]{64}$/.test(bundleVersion ?? ''))
     throw new Error('the content bundle has no version');
   const eras = await Promise.all(ERAS.map((era) => readJson(`${bundleVersion}/eras/${era}.json`)));
-  return new Map(eras.flatMap(({ items }) => items.map((item) => [item.id, item])));
+  const theories = await readJson(`${bundleVersion}/theories.json`);
+  return {
+    stories: new Map(eras.flatMap(({ items }) => items.map((item) => [item.id, item]))),
+    theories: theories.flatMap((era) => era.theories),
+  };
 }
 
-/** Stories as the live site publishes them now. */
-export const loadLiveStories = (baseUrl, { fetchImpl = globalThis.fetch } = {}) =>
-  readStories(siteJson(baseUrl, fetchImpl));
+/** `{ stories, theories }` as the live site publishes them now. */
+export const loadPublished = (baseUrl, { fetchImpl = globalThis.fetch } = {}) =>
+  readPublished(siteJson(baseUrl, fetchImpl));
 
-/** `{ stories, clues, trails, dots }`: Maps by story id, clue id, trail name and Clue Web label. */
+/** `{ stories, theories, clues, trails, dots, looks }`: Maps by story id, clue id, trail name, Clue Web label and look name, and the theories as a list. */
 export async function loadArchive() {
-  const stories = await readStories(localJson);
+  const published = await readPublished(localJson);
   const lens = await import('../../../packages/experience/src/lenses.generated.ts').catch((err) => {
     throw new Error('the lens data is not here: run "npm run sync:content" first', { cause: err });
   });
   const dots = new Map(lens.EGG_NODES.map((dot) => [dot.id, dot]));
   return {
-    stories,
+    ...published,
     clues: new Map(lens.CLUE_PAIRS.map((clue) => [clue.id, clue])),
     trails: new Map(
       lens.MOTIFS.map((motif) => [
@@ -57,6 +61,7 @@ export async function loadArchive() {
         lens.MOTIF_MEMBERSHIP[motif.id].map((dotId) => dots.get(dotId)),
       ]),
     ),
+    looks: new Map(lens.RUNWAY_LOOKS.map((look) => [look.name, look])),
     dots: new Map(lens.EGG_NODES.map((dot) => [dot.label, dot])),
   };
 }

@@ -5,6 +5,8 @@
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { LIMITS, within } from './limits.mjs';
+import { arrivalFault, photoFault } from './page-check.mjs';
 import { STAGE, openStage } from './stage.mjs';
 
 export const frameName = (i) => `f-${String(i).padStart(5, '0')}.png`;
@@ -109,18 +111,16 @@ function createDirector(stage, recorder) {
 }
 
 /** Films `scene` into `dir`, or returns the film already there. */
-export async function filmScene(browser, scene, { dir, baseUrl, cacheDir, refilm = false }) {
+export async function filmScene(
+  browser,
+  scene,
+  { dir, baseUrl, cacheDir, archive, refilm = false, limit = LIMITS.scene },
+) {
   const metaFile = path.join(dir, 'scene.json');
   if (!refilm && existsSync(metaFile)) return JSON.parse(await readFile(metaFile, 'utf8'));
   await mkdir(dir, { recursive: true });
   const scale = scene.scale ?? STAGE.scale;
-  const stage = await openStage(browser, {
-    baseUrl,
-    cacheDir,
-    scale,
-    sitePath: scene.path,
-    css: scene.css,
-  });
+  let stage;
   const marks = {};
   const audit = [];
   let count = 0;
@@ -144,13 +144,32 @@ export async function filmScene(browser, scene, { dir, baseUrl, cacheDir, refilm
         });
     },
   };
-  try {
+  const shootScene = async () => {
+    stage = await openStage(browser, {
+      baseUrl,
+      cacheDir,
+      scale,
+      archive,
+      sitePath: scene.path,
+      css: scene.css,
+    });
     await scene.prepare?.(stage.page);
     await stage.page.evaluate(() => window.studio.settle());
+    const photo = scene.photo ? await stage.page.evaluate(photoFault, scene.photo) : null;
+    if (photo) throw new Error(photo);
     await stage.freeze();
     await scene.play(createDirector(stage, recorder));
+    if (scene.ends) {
+      const { era, item } = scene.ends;
+      const wanted = item ? { heading: archive.stories.get(item)?.title } : { era };
+      const fault = await stage.page.evaluate(arrivalFault, wanted);
+      if (fault) throw new Error(fault);
+    }
+  };
+  try {
+    await within(limit, 'filming', shootScene(), () => stage?.close());
   } finally {
-    await stage.close();
+    await stage?.close();
   }
   const meta = {
     fps: STAGE.fps,
