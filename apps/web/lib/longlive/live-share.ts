@@ -1,6 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import { CURRENT_ERA_ID } from '@swift2/experience';
-import { isAllowlistedImageHost } from '@swift2/shared';
+import { isAllowlistedImageHost, type CurrentItemStatus } from '@swift2/shared';
 import { loadCurrentItems } from '@/lib/current';
 import { getContentItemByIdOrSlug } from '@/lib/longlive/content';
 import { liveItemShareTarget, resolveShareTarget, type ShareParams, type ShareTarget } from './share-target';
@@ -9,6 +9,7 @@ export interface LiveShareItem {
   id: string;
   headline: string;
   summary: string;
+  status: CurrentItemStatus;
   imageUrl?: string;
 }
 
@@ -20,9 +21,9 @@ const LOOKUP_TIMEOUT_MS = 3000;
 export const loadLiveShareItems = unstable_cache(
   async (): Promise<LiveShareItem[]> => {
     const items = await loadCurrentItems(CURRENT_ERA_ID);
-    return items.map((i) => ({ id: i.id, headline: i.headline, summary: i.summary, imageUrl: i.imageUrl }));
+    return items.map((i) => ({ id: i.id, headline: i.headline, summary: i.summary, status: i.status, imageUrl: i.imageUrl }));
   },
-  ['live-share-items-v1'],
+  ['live-share-items-v2'],
   { revalidate: 900 },
 );
 

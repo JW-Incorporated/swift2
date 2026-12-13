@@ -1,0 +1,533 @@
+{
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Taylor_Swift_en_Fifteen_cantando.jpg/1280px-Taylor_Swift_en_Fifteen_cantando.jpg": {
+    "ok": true,
+    "why": "Fearless Tour, June 2009, singing this song; she is small in the frame",
+    "stories": [
+      "fifteen-written-for-her-best-friend-abigail"
+    ]
+  },
+  "https://i.ytimg.com/vi/c51ND9Hdbw0/maxres1.jpg": {
+    "ok": false,
+    "why": "A cartoon frame from the film trailer; Taylor is not in it",
+    "stories": [
+      "showgirl-toy-story-5-screening-abigail-napoleon-dynamite"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg/1280px-Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg": {
+    "ok": false,
+    "why": "A Fearless Tour show in Portland, not Madison Square Garden",
+    "stories": [
+      "msg-sold-out-minute"
+    ]
+  },
+  "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/1f03/live/7ee1f340-7742-11f1-9510-1546718f668b.jpg": {
+    "ok": false,
+    "why": "BBC News logo, and a passer-by instead of Taylor"
+  },
+  "https://taylorpictures.net/albums/candids/2010/23-3%20Selena%20Gomez%20and%20Taylor%20Swift%20at%20Pinz%20Bowling%20in%20Studio%20City/normal_001.jpg": {
+    "ok": false,
+    "why": "Only 304 by 400 pixels"
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Selena_Gomez_at_the_2024_Golden_Globes_00001.jpg/960px-Selena_Gomez_at_the_2024_Golden_Globes_00001.jpg": {
+    "ok": false,
+    "why": "Selena alone at the 2024 Golden Globes, not at this event",
+    "stories": [
+      "showgirl-selena-gomez-marriage-advice-rare-impact"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Selena_Gomez_at_White_House.jpg/500px-Selena_Gomez_at_White_House.jpg": {
+    "ok": false,
+    "why": "Selena alone in a 2022 White House video, not at this event",
+    "stories": [
+      "showgirl-selena-gomez-marriage-advice-rare-impact"
+    ]
+  },
+  "https://images.hellomagazine.com/horizon/original_aspect_ratio/f710f8fef400-road-trip-z.jpg": {
+    "ok": false,
+    "why": "Black bars, and both of them too small to recognise"
+  },
+  "https://images.hellomagazine.com/horizon/original_aspect_ratio/73900276f68b-road-trip2-z.jpg": {
+    "ok": true,
+    "why": "Taylor and Karlie Kloss, close up, on this trip",
+    "stories": [
+      "a-california-road-trip-with-new-best-friend-karlie-kloss"
+    ]
+  },
+  "https://images.hellomagazine.com/horizon/original_aspect_ratio/2269843edce4-road-trip3-z.jpg": {
+    "ok": true,
+    "why": "Taylor and Karlie Kloss on this trip, both faces clear",
+    "stories": [
+      "a-california-road-trip-with-new-best-friend-karlie-kloss"
+    ]
+  },
+  "https://www.justjared.com/wp-content/uploads/2026/11/karlie-kloss-taylor-swift-chiefs-788x525.jpg": {
+    "ok": false,
+    "why": "A child sits beside Karlie Kloss, and strangers fill the front"
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Taylor_Swift_%282007%29_retouched.jpg/1280px-Taylor_Swift_%282007%29_retouched.jpg": {
+    "ok": false,
+    "why": "A Yahoo event in May 2007, not this night",
+    "stories": [
+      "bonfires-amplifiers-fall-leg",
+      "her-grand-ole-opry-debut-in-a-sundress-at-16"
+    ]
+  },
+  "https://i.ytimg.com/vi/z58kj4QtH1Y/maxresdefault.jpg": {
+    "ok": false,
+    "why": "Two Good Morning America logos and a frame, and the picture is stretched"
+  },
+  "https://i.ytimg.com/vi/Jb2stN7kH28/sd2.jpg": {
+    "ok": true,
+    "why": "Her close-up in the official video of this song",
+    "stories": [
+      "debut-our-song"
+    ]
+  },
+  "https://www.rollingstone.com/wp-content/uploads/2026/11/taylor-perform-cma.jpg?crop=0px%2C16px%2C1800px%2C1014px&resize=1600%2C900": {
+    "ok": true,
+    "why": "On the CMA stage that night",
+    "stories": [
+      "11d9087d-954d-458a-a1ed-c6b23b539223"
+    ]
+  },
+  "https://townsquare.media/site/252/files/2013/12/TaylorSwift26.jpg?w=980&q=75": {
+    "ok": true,
+    "why": "On the runway of this show",
+    "stories": [
+      "red-meets-karlie-kloss"
+    ]
+  },
+  "https://townsquare.media/site/252/files/2014/01/TaylorSwift.jpg?w=980&q=75": {
+    "ok": true,
+    "why": "At the piano during this performance",
+    "stories": [
+      "red-all-too-well-grammys-2014"
+    ]
+  },
+  "https://www.billboard.com/wp-content/uploads/media/taylor-swift-grammys-2014-show-650-430.jpg": {
+    "ok": true,
+    "why": "At the piano during this performance, seen from further away",
+    "stories": [
+      "red-all-too-well-grammys-2014"
+    ]
+  },
+  "https://www.hollywoodreporter.com/wp-content/uploads/2026/08/GettyImages-2281159351.jpg?crop=0px%2C133px%2C3393px%2C1898px&resize=1440%2C810": {
+    "ok": false,
+    "why": "The carpet of the Songwriters Hall of Fame, not the Grammy Museum",
+    "stories": [
+      "ef25861d-32c6-484a-aec2-7aaebce0e2ba"
+    ]
+  },
+  "https://static3.refinery29.com/bin/entry/218/1155x/1120498/rexusa-1815036m.jpg": {
+    "ok": false,
+    "why": "Only 335 by 447 pixels"
+  },
+  "https://deadline.com/wp-content/uploads/2026/11/GettyImages-2305799371.jpg?w=1024": {
+    "ok": true,
+    "why": "On the CMA stage that night",
+    "stories": [
+      "f52244bc-395d-4d59-8777-f8f3eec187f7"
+    ]
+  },
+  "https://cdn.abcotvs.com/dip/images/20053709_111826-ap-taylor-swift-cmas-img.jpg?w=1600": {
+    "ok": true,
+    "why": "On the CMA stage that night",
+    "stories": [
+      "showgirl-cma-awards-2026-night"
+    ]
+  },
+  "https://jj-justjaredjr-media.s3.amazonaws.com/wp-content/uploads/2015/05/taylor-studded/taylor-swift-hosts-star-studded-party-at-her-nyc-apartment-02.JPG": {
+    "ok": false,
+    "why": "Just Jared watermark, and Taylor is not in it"
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Gaylord_Entertainment_Center_2005-12-07.jpg/1280px-Gaylord_Entertainment_Center_2005-12-07.jpg": {
+    "ok": false,
+    "why": "The arena from the air in 2005; Taylor is not in it",
+    "stories": [
+      "wins-her-first-cma-award-the-horizon-award"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Bridgestone_Arena_%2897058907%29.jpg/1280px-Bridgestone_Arena_%2897058907%29.jpg": {
+    "ok": false,
+    "why": "The arena from the street in 2006; Taylor is not in it",
+    "stories": [
+      "wins-her-first-cma-award-the-horizon-award"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Swift%2C_Taylor_%282007%29.jpg/500px-Swift%2C_Taylor_%282007%29.jpg": {
+    "ok": false,
+    "why": "A concert three months earlier, not this night",
+    "stories": [
+      "wins-her-first-cma-award-the-horizon-award"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/TaylorSwift4.jpg/1280px-TaylorSwift4.jpg": {
+    "ok": false,
+    "why": "A Yahoo event in May 2007, not this night",
+    "stories": [
+      "wins-her-first-cma-award-the-horizon-award"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Terry_%26_Filo_honor_country_music_star_Taylor_Swift_1.jpg/1280px-Terry_%26_Filo_honor_country_music_star_Taylor_Swift_1.jpg": {
+    "ok": false,
+    "why": "A Yahoo event in May 2007, not this night",
+    "stories": [
+      "wins-her-first-cma-award-the-horizon-award"
+    ]
+  },
+  "https://hips.hearstapps.com/hmg-prod/images/4977dc2c-dd81-4f15-8f96-ca8b2333923f.jpg?crop=1xw:0.889xh;0xw,0.028xh&resize=1200:*": {
+    "ok": false,
+    "why": "A collage of three pictures"
+  },
+  "https://www.billboard.com/wp-content/uploads/2026/11/2305806644-e1795060451382.jpg?w=1024": {
+    "ok": true,
+    "why": "Taylor behind Brooks & Dunn as they take the award",
+    "stories": [
+      "37074cfc-8245-4669-8e48-375fed0a357a"
+    ]
+  },
+  "https://www.rollingstone.com/wp-content/uploads/2026/11/ella-miranda-cma.jpg?crop=0px%2C0px%2C1800px%2C1014px&resize=1600%2C900": {
+    "ok": false,
+    "why": "Ella Langley and Miranda Lambert; Taylor is not in it"
+  },
+  "https://akns-images.eonline.com/eol_images/Entire_Site/2016926/rs_634x1024-161026143557-634.Taylor-Swift-CMA-2009-Nashville.kg.102616.jpg": {
+    "ok": true,
+    "why": "On the carpet of the 2009 CMA Awards, in the gown she won in",
+    "stories": [
+      "cma-entertainer-2009"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Grand_Ole_Opry_%2897056906%29.jpg/1280px-Grand_Ole_Opry_%2897056906%29.jpg": {
+    "ok": false,
+    "why": "The building; Taylor is not in it",
+    "stories": [
+      "her-grand-ole-opry-debut-in-a-sundress-at-16"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Dolly_parton_grand_ole_opry.jpg/1280px-Dolly_parton_grand_ole_opry.jpg": {
+    "ok": false,
+    "why": "Dolly Parton on that stage; Taylor is not in it",
+    "stories": [
+      "her-grand-ole-opry-debut-in-a-sundress-at-16"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/101207-Nashville-GrandOleOpry-001.JPG/1280px-101207-Nashville-GrandOleOpry-001.JPG": {
+    "ok": false,
+    "why": "The building; Taylor is not in it",
+    "stories": [
+      "her-grand-ole-opry-debut-in-a-sundress-at-16"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Grand_Ole_Opry_House_%28entrance_sign%29.jpg/1280px-Grand_Ole_Opry_House_%28entrance_sign%29.jpg": {
+    "ok": false,
+    "why": "A sign on the building; Taylor is not in it",
+    "stories": [
+      "her-grand-ole-opry-debut-in-a-sundress-at-16"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Taylor_Swift_at_Yahoo_2007.jpg/1280px-Taylor_Swift_at_Yahoo_2007.jpg": {
+    "ok": false,
+    "why": "A Yahoo event in May 2007, not this night",
+    "stories": [
+      "her-grand-ole-opry-debut-in-a-sundress-at-16"
+    ]
+  },
+  "https://i.ytimg.com/vi/orXAg5dIMa8/hqdefault.jpg": {
+    "ok": false,
+    "why": "Vevo logo, black bars, and only 480 by 360 pixels"
+  },
+  "https://s.yimg.com/ny/api/res/1.2/TmpRmXOhymizENHuGyIN.A--/YXBwaWQ9aGlnaGxhbmRlcjt3PTI0MDA7aD0xNjAwO2NmPXdlYnA-/https%3A/media.zenfs.com/en/people_218/9d99fe8a2ee79a9cb9d58992c1632444": {
+    "ok": true,
+    "why": "Taylor and Selena Gomez leaving this dinner, in this outfit",
+    "stories": [
+      "a-sequined-gucci-set-for-a-masters-buyback-dinner-with-selena-gomez"
+    ]
+  },
+  "https://townsquare.media/site/252/files/2013/11/taylor-swift5.jpg?w=980&q=75": {
+    "ok": true,
+    "why": "Full length in this dress on the 2013 AMAs carpet",
+    "stories": [
+      "a-gold-julien-macdonald-gown-altered-with-a-hidden-message"
+    ]
+  },
+  "https://townsquare.media/site/252/files/2013/11/taylor-swift-11.jpg?w=980&q=75": {
+    "ok": true,
+    "why": "Full length in this dress on the 2013 AMAs carpet",
+    "stories": [
+      "a-gold-julien-macdonald-gown-altered-with-a-hidden-message"
+    ]
+  },
+  "https://akns-images.eonline.com/eol_images/Entire_Site/20191024/rs_634x1024-191124163526-634-taylor-swift-2019-AMAs-red-carpet-fashion.jpg": {
+    "ok": true,
+    "why": "Full length in this gown on the 2019 AMAs carpet",
+    "stories": [
+      "a-shimmering-green-julien-macdonald-gown-at-the-2019-amas"
+    ]
+  },
+  "https://www.billboard.com/wp-content/uploads/2024/12/taylor-swift-eras-tour-vancouver-fearless-dec-2024-billboard-1548.jpg?w=942&h=628&crop=1": {
+    "ok": false,
+    "why": "Our archive does not say which of the three Vancouver nights this is",
+    "stories": [
+      "the-eras-tour-takes-its-final-bow-in-vancouver"
+    ]
+  },
+  "https://media-cldnry.s-nbcnews.com/image/upload/t_fit-1240w,f_auto,q_auto:best/rockcms/2024-12/241208-taylor-swift-mn-1245-48703f.jpg": {
+    "ok": false,
+    "why": "The first Vancouver night, not the last one",
+    "stories": [
+      "the-eras-tour-takes-its-final-bow-in-vancouver"
+    ]
+  },
+  "https://media-cldnry.s-nbcnews.com/image/upload/t_fit-1240w,f_auto,q_auto:best/rockcms/2024-12/surprise-songs-me-241208-6e1f8f.jpg": {
+    "ok": true,
+    "why": "The acoustic set of the last night",
+    "stories": [
+      "the-eras-tour-takes-its-final-bow-in-vancouver"
+    ]
+  },
+  "https://media-cldnry.s-nbcnews.com/image/upload/t_fit-1240w,f_auto,q_auto:best/rockcms/2024-12/taylor-swift-acousitic-set-ae-241208-d4cacc.jpg": {
+    "ok": true,
+    "why": "The acoustic set of the last night",
+    "stories": [
+      "the-eras-tour-takes-its-final-bow-in-vancouver"
+    ]
+  },
+  "https://media-cldnry.s-nbcnews.com/image/upload/t_fit-1240w,f_auto,q_auto:best/rockcms/2024-12/eras-tour-orbs-ae-241208-90dc8a.jpg": {
+    "ok": false,
+    "why": "The crowd; Taylor is not in it",
+    "stories": [
+      "the-eras-tour-takes-its-final-bow-in-vancouver"
+    ]
+  },
+  "https://i.ytimg.com/vi/M2lX9XESvDE/hqdefault.jpg": {
+    "ok": false,
+    "why": "A video thumbnail with a logo and black bars, only 480 by 360 pixels"
+  },
+  "https://media-cldnry.s-nbcnews.com/image/upload/t_fit-1240w,f_auto,q_auto:best/rockcms/2025-08/250814-travis-kelce-taylor-swift-16x9-mn-1200-675781.jpg": {
+    "ok": false,
+    "why": "New Heights logo"
+  },
+  "https://townsquare.media/site/182/files/2013/03/taylorswift22.jpg?w=980&q=75": {
+    "ok": true,
+    "why": "The cat ears, close up, in the official video",
+    "stories": [
+      "a-rhinestone-cat-ear-headband-defines-the-22-video-look"
+    ]
+  },
+  "https://www.billboard.com/wp-content/uploads/2023/03/05-Taylor-Swift-outfit-gallery-night-1-billboard-1548.jpg": {
+    "ok": true,
+    "why": "On stage in this outfit on the opening night",
+    "stories": [
+      "the-ashish-22-outfit-recreated-for-red"
+    ]
+  },
+  "https://s.yimg.com/lo/mysterio/api/51607632d8b138ca2eb5ef4309f5f62efba2de679c41c5aa011b6eea7ffc78ff/lightyear_networkapi/resizefill_w976;quality_80;format_webp/https:%2F%2Fmedia.zenfs.com%2Fen%2Fpeople_218%2F6f5cc6c4b72bc346bb5078ba6b322161": {
+    "ok": false,
+    "why": "Taylor is half hidden behind a stranger"
+  },
+  "https://upload.wikimedia.org/wikipedia/en/5/5b/Fearless_%28Taylor%27s_Version%29_%282021_album_cover%29_by_Taylor_Swift.png": {
+    "ok": false,
+    "why": "The album cover at only 300 by 300 pixels"
+  },
+  "https://akns-images.eonline.com/eol_images/Entire_Site/2013420/rs_634x1024-130520071003-634.gomez.swift.ls.52013_copy.jpg": {
+    "ok": true,
+    "why": "Taylor in this dress beside Selena Gomez at the 2013 awards",
+    "stories": [
+      "zuhair-murad-mini-dress-and-pink-lip-at-the-2013-billboard-music-awards"
+    ]
+  },
+  "https://www.redcarpet-fashionawards.com/wp-content/uploads/2021/11/Taylor-Swift-Wore-Zuhair-Murad-On-Jimmy-Fallon-.jpg": {
+    "ok": true,
+    "why": "Taylor in this dress on The Tonight Show sofa",
+    "stories": [
+      "a-gold-beaded-zuhair-murad-shift-dress-for-the-tonight-show"
+    ]
+  },
+  "https://www.nme.com/wp-content/uploads/2018/06/taylor-swift-robbie-williams-angels-wembley.jpg": {
+    "ok": false,
+    "why": "Two pictures joined into one"
+  },
+  "https://www.hollywoodreporter.com/wp-content/uploads/2024/08/Taylor-Swift-Getty-H-2024-1.jpg?w=1296&h=730&crop=1": {
+    "ok": true,
+    "why": "On stage at Wembley that August",
+    "stories": [
+      "eight-nights-at-wembley-more-than-any-solo-artist-ever"
+    ]
+  },
+  "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/ec36/live/7f6ceb20-5f58-11ef-b43e-6916dcba5cbf.jpg": {
+    "ok": true,
+    "why": "With Florence Welch at this show",
+    "stories": [
+      "an-eighth-record-breaking-wembley-show-closes-the-european-leg"
+    ]
+  },
+  "https://i.ytimg.com/vi/aXzVF3XeS8M/maxresdefault.jpg": {
+    "ok": false,
+    "why": "A lyric video frame with text, around a small picture"
+  },
+  "https://www.rollingstone.com/wp-content/uploads/2023/02/GettyImages-1463251082.jpg?w=1600&h=900&crop=1": {
+    "ok": true,
+    "why": "On the carpet of the 2023 Grammys, where the film won",
+    "stories": [
+      "all-too-well-grammy-best-music-video"
+    ]
+  },
+  "https://www.billboard.com/wp-content/uploads/2023/02/04-taylor-swift-2023-grammys-red-carpet-billboard-1548.jpg?w=1024": {
+    "ok": true,
+    "why": "On the carpet of the 2023 Grammys, where the film won",
+    "stories": [
+      "all-too-well-grammy-best-music-video"
+    ]
+  },
+  "https://i.ytimg.com/vi/tollGa3S0o8/maxresdefault.jpg": {
+    "ok": false,
+    "why": "Two actors in the short film; Taylor is not in it"
+  },
+  "https://www.billboard.com/wp-content/uploads/2021/11/taylor-swift-snl-all-too-well-11142021-billboard-1548-1636905415.jpg?w=942&h=628&crop=1": {
+    "ok": true,
+    "why": "Singing this version on Saturday Night Live nine days before",
+    "stories": [
+      "all-too-well-10-minute-version-becomes-the-longest-song-ever-to-hit-no-1"
+    ]
+  },
+  "https://www.billboard.com/wp-content/uploads/2021/11/taylor-swift-all-too-well-premiere-2021-billboard-1548-1636758898.png?w=942&h=628&crop=1": {
+    "ok": true,
+    "why": "At the premiere of the short film ten days before",
+    "stories": [
+      "all-too-well-10-minute-version-becomes-the-longest-song-ever-to-hit-no-1"
+    ]
+  },
+  "https://jj-justjaredjr-media.s3.amazonaws.com/wp-content/uploads/2021/11/dylan-sadie-taylor/dylan-obrien-sadie-sink-join-taylor-swift-at-all-too-well-premiere-02.jpg": {
+    "ok": false,
+    "why": "Just Jared watermark"
+  },
+  "https://jj-justjaredjr-media.s3.amazonaws.com/wp-content/uploads/2021/11/dylan-sadie-taylor/dylan-obrien-sadie-sink-join-taylor-swift-at-all-too-well-premiere-01.jpg": {
+    "ok": false,
+    "why": "Just Jared watermark, and Taylor is not in it"
+  },
+  "https://jj-justjaredjr-media.s3.amazonaws.com/wp-content/uploads/2021/11/dylan-sadie-taylor/dylan-obrien-sadie-sink-join-taylor-swift-at-all-too-well-premiere-03.jpg": {
+    "ok": false,
+    "why": "Just Jared watermark"
+  },
+  "https://www.rollingstone.com/wp-content/uploads/2021/11/taylor-swift-all-too-well-car.jpg?w=1600&h=900&crop=1": {
+    "ok": false,
+    "why": "A portrait for the album, not a still from the film as its credit says"
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg/1280px-Taylor_Swift_at_Yahoo_2007_%28cropped%29.jpg": {
+    "ok": false,
+    "why": "A Yahoo event in May 2007, not this night",
+    "stories": [
+      "nsai-songwriter-artist-2007"
+    ]
+  },
+  "https://www.billboard.com/wp-content/uploads/2022/09/taylor-swift-performs-nsai-nashville-songwriter-awards-2022-billboard-1548.png?w=1024": {
+    "ok": true,
+    "why": "On stage at this ceremony",
+    "stories": [
+      "nashville-songwriters-name-her-songwriter-artist-of-the-decade"
+    ]
+  },
+  "https://townsquare.media/site/204/files/2022/09/attachment-taylor-swift-songwriter-2.jpg": {
+    "ok": true,
+    "why": "On the carpet of this ceremony",
+    "stories": [
+      "nashville-songwriters-name-her-songwriter-artist-of-the-decade"
+    ]
+  },
+  "https://i.ytimg.com/vi/e-ORhEE9VVg/maxresdefault.jpg": {
+    "ok": false,
+    "why": "Black bars above and below"
+  },
+  "https://i.ytimg.com/vi/21Ki96Lsxhc/hqdefault.jpg": {
+    "ok": false,
+    "why": "SNL logo and black bars, only 480 by 360 pixels"
+  },
+  "https://i.ytimg.com/vi/W2twcSFYlt0/hqdefault.jpg": {
+    "ok": false,
+    "why": "SNL logo and black bars, only 480 by 360 pixels"
+  },
+  "https://media-cldnry.s-nbcnews.com/image/upload/rockcms/2026-10/261004-dakota-johnson-taylor-swift-vl-1109a-a229c7.jpg": {
+    "ok": true,
+    "why": "Dakota Johnson and Taylor during this monologue",
+    "stories": [
+      "showgirl-dakota-johnson-snl-monologue-cameo"
+    ]
+  },
+  "https://www.billboard.com/wp-content/uploads/2026/10/dakota-johnson-taylor-swift-snl-2026-billboard-1800.jpg?w=1024": {
+    "ok": true,
+    "why": "Dakota Johnson and Taylor during this monologue, seen from further away",
+    "stories": [
+      "showgirl-dakota-johnson-snl-monologue-cameo"
+    ]
+  },
+  "https://deadline.com/wp-content/uploads/2026/11/kloss-swift.png?w=1024": {
+    "ok": false,
+    "why": "A child sits beside Karlie Kloss, and strangers fill the front"
+  },
+  "https://i.guim.co.uk/img/media/23e35ad4f38a7f35a890c78d9be910a7561ffa3c/266_0_1292_1034/master/1292.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=a8dd2ca9652858f5b9aee5a363b441f9": {
+    "ok": false,
+    "why": "A Guardian logo covers the corner"
+  },
+  "https://i.ytimg.com/vi/D1Xr-JFLxik/hqdefault.jpg": {
+    "ok": false,
+    "why": "Only 480 by 360 pixels"
+  },
+  "https://upload.wikimedia.org/wikipedia/en/8/82/Taylor_Swift_-_Beautiful_Ghosts.png": {
+    "ok": false,
+    "why": "The single cover at only 300 by 300 pixels"
+  },
+  "https://i.ytimg.com/vi/trIjpVH8h88/maxresdefault.jpg": {
+    "ok": false,
+    "why": "Vevo logo, and Taylor is not in it"
+  },
+  "https://akns-images.eonline.com/eol_images/Entire_Site/2014823/rs_634x1024-140923101708-634.Taylor-Swift-Olivia-Benson-JR-92314.jpg": {
+    "ok": true,
+    "why": "Taylor on the street with the kitten on her arm",
+    "stories": [
+      "carrying-kitten-olivia-benson-down-the-street-without-a-cat-carrier"
+    ]
+  },
+  "https://www.thewrap.com/wp-content/uploads/2026/09/taylor-swift-mariska-hargitay-emmys.jpg": {
+    "ok": false,
+    "why": "NBC and Peacock logos"
+  },
+  "https://www.justjared.com/wp-content/uploads/2026/09/taylor-swift-instagram-story-01.jpg": {
+    "ok": false,
+    "why": "A phone screenshot full of text"
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/AndrewLloydWebber3_%28cropped%29.png/960px-AndrewLloydWebber3_%28cropped%29.png": {
+    "ok": false,
+    "why": "Andrew Lloyd Webber alone; Taylor is not in it",
+    "stories": [
+      "showgirl-andrew-lloyd-webber-ophelia-praise"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg": {
+    "ok": false,
+    "why": "A painting; Taylor is not in it",
+    "stories": [
+      "showgirl-andrew-lloyd-webber-ophelia-praise"
+    ]
+  },
+  "https://assets1.cbsnewsstatic.com/hub/i/r/2026/07/04/dcbf1e43-644d-45c1-9fd7-712be991cd59/thumbnail/620x403/8012c5092c88e86e560c7d3b3cb2ca54/gettyimages-2283939355.jpg": {
+    "ok": true,
+    "why": "The screen outside Madison Square Garden says \"JUST&T MARRIED!\" that night",
+    "stories": [
+      "msg-wedding"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Phil_Collins_-_Royal_Albert_Hall_-_Wednesday_7th_June_2017_PhilCollinsRAH070617-20_%2835255872705%29.jpg/1280px-Phil_Collins_-_Royal_Albert_Hall_-_Wednesday_7th_June_2017_PhilCollinsRAH070617-20_%2835255872705%29.jpg": {
+    "ok": false,
+    "why": "Phil Collins in 2017; Taylor is not in it",
+    "stories": [
+      "phil-collins-white-horse-blown-away"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Phil_Collins%2C_2025_for_%22Eras%22.jpg/960px-Phil_Collins%2C_2025_for_%22Eras%22.jpg": {
+    "ok": false,
+    "why": "Phil Collins alone; Taylor is not in it",
+    "stories": [
+      "phil-collins-white-horse-blown-away"
+    ]
+  }
+}
