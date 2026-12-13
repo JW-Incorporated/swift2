@@ -1,5 +1,4 @@
 import {
-  ERAS,
   THREADS,
   confidenceLabel,
   getEra,
@@ -14,7 +13,6 @@ import { CANONICAL_ORIGIN } from '../canonical-origin';
 import { CONTENT, getContentItemByIdOrSlug } from './content';
 import { eraPath, storyPath } from './findable-paths';
 import { clampOnWord } from './share-target';
-import { STORY_GONE } from './story-ledger.generated';
 import './vault-wiring';
 
 // Story pages (docs/specs/2026-12-12-findable-pages.md §3-§6): which curated
@@ -63,27 +61,24 @@ export function isIndexableStory(item: ContentItem): boolean {
 export type StoryLookup =
   | { kind: 'story'; item: ContentItem }
   /** An old id, an alias or a covered moment: answers 308 to `to`. */
-  | { kind: 'moved'; to: string }
-  /** Withdrawn for good (the ledger's `gone`): answers 410. */
-  | { kind: 'gone'; name: string; on: string; reason: string; era?: Era };
+  | { kind: 'moved'; to: string };
 
-/** What `/story/<name>` is. Undefined for a name no story ever had: a 404. */
+/**
+ * What `/story/<name>` is. Undefined for a name no story has: a 404. A name the ledger withdrew
+ * for good never gets here: the request proxy answers it with a 410 before the router sees it.
+ */
 export function findStory(name: string): StoryLookup | undefined {
   const item = BY_KEY.get(name) ?? getContentItemByIdOrSlug(name);
-  if (!item) {
-    if (!Object.hasOwn(STORY_GONE, name)) return undefined;
-    const { on, reason, era } = STORY_GONE[name]!;
-    return { kind: 'gone', name, on, reason, era: ERAS.find((e) => e.id === era) };
-  }
+  if (!item) return undefined;
   const cover = coverOf(item);
   if (cover) return { kind: 'moved', to: `${storyPath(storyKey(cover))}#${storyKey(item)}` };
   if (storyKey(item) !== name) return { kind: 'moved', to: storyPath(storyKey(item)) };
   return { kind: 'story', item };
 }
 
-/** Every name `/story/` answers for: slugs, the ids and aliases that redirect to them, and withdrawn names. */
+/** Every name the `/story/` route answers for: slugs, and the ids and aliases that redirect to them. */
 export function storyNames(): string[] {
-  const names = new Set<string>(Object.keys(STORY_GONE));
+  const names = new Set<string>();
   for (const item of CONTENT) {
     names.add(storyKey(item));
     names.add(item.id);
