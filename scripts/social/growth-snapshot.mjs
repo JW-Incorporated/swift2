@@ -19,6 +19,7 @@
 // hiccup yields `null` (or, for a post, no file written today) rather than
 // failing the whole snapshot.
 
+// Reels are read by lib/reel-snapshot.mjs (docs/social/results.md).
 import { readdir, readFile, mkdir, writeFile, appendFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, URLSearchParams } from 'node:url';
@@ -27,6 +28,8 @@ import { GRAPH_VERSION } from './lib/platforms.mjs';
 import { countPostsOn, countPostsByPlatformSince, buildSnapshot, findSeriesGaps, recentGaps } from './lib/growth.mjs';
 import { utcDateOnly } from './lib/queue.mjs';
 import { selectInstagramPostsForMetrics, postMetricsLocation, buildPostMetricRecord, fetchMediaInsights } from './lib/post-metrics.mjs';
+import { snapshotReels } from './lib/reel-snapshot.mjs';
+import { readTikTokStats } from './lib/platforms-tiktok.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const POSTED_DIR = path.join(ROOT, 'social', 'posted');
@@ -188,6 +191,14 @@ async function main() {
   reportGaps(gaps, date);
 
   await writePostMetrics(postedItems, now);
+
+  // Everything above is on disk and gets committed; the workflow still ends red.
+  try {
+    await snapshotReels({ root: ROOT, now, env: process.env, readTikTokStats });
+  } catch (err) {
+    console.log(`::error title=growth-snapshot: the reel part failed::${err.message ?? err}`);
+    process.exitCode = 1;
+  }
 }
 
 /** YYYY-MM-DDs already present in social/metrics/. */
@@ -233,4 +244,7 @@ function reportGaps(gaps, date) {
   }
 }
 
-main();
+// Only as a command: a check that merely loads this file must not read or write anything.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}

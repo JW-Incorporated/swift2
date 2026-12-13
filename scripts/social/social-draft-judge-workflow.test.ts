@@ -61,6 +61,13 @@ describe('social-draft-judge.yml', () => {
     expect(wf).not.toMatch(/Dispatch social-tree-approve[\s\S]{0,200}steps\.rewrite/);
   });
 
+  it('asks the owner about a reel only after the commit with the scores, because his ✅ counts for the commit his message names', () => {
+    const step = wf.slice(wf.indexOf('- name: Send the owner the message of a judged reel'));
+    expect(wf.indexOf('- name: Send the owner the message of a judged reel')).toBeGreaterThan(wf.indexOf('id: push'));
+    expect(step).toMatch(/^[^\n]+\n\s+if: steps\.push\.outputs\.pushed == 'true' && \(steps\.judge\.outputs\.all_pass == 'true'/);
+    expect(step).toContain('gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"');
+  });
+
   it('comments both judge passes and the rewrite on the PR as one comment', () => {
     expect(wf).toContain('for f in judge-summary.md rewrite-summary.md judge-summary-2.md; do');
     expect(wf).toContain('--body-file "$RUNNER_TEMP/judge-comment.md"');

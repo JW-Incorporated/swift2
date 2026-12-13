@@ -5,6 +5,7 @@
 //
 // Leaf module: lib/queue.mjs imports it for the signed payload, so nothing here
 // may import the queue.
+import { REEL_APPROVERS, REEL_PLAN_ACCEPTED } from './reel-policy.mjs';
 import { VIDEO_BOUNDS } from './video-library.mjs';
 
 export const REEL_KIND = 'reel';
@@ -59,6 +60,20 @@ export function reelDeadline(item) {
   const from = Date.parse(item.scheduledAt);
   const natural = from + (item.timing === 'news' ? NEWS_LIFE_HOURS : EVERGREEN_WAIT_DAYS * 24) * HOUR_MS;
   return item.expiresAt ? Math.min(natural, Date.parse(item.expiresAt)) : natural;
+}
+
+/**
+ * Why this approval does not count for this reel, or null. Asked when a stamp is written and whenever one is
+ * used. Only two kinds count: v5, the owner's ✅ on the message that held this very video, and v4, Tree's own.
+ */
+export function reelApprovalProblem(item, { v, by, at, video }) {
+  if (!REEL_PLAN_ACCEPTED) return 'no reel can be approved yet: the owner has not accepted the plan (REEL_PLAN_ACCEPTED)';
+  if (v !== 4) {
+    if (v !== 5 || !video) return 'a reel is approved only with a ✅ on its own message, the one that holds its video';
+    if (!REEL_APPROVERS.includes(by)) return `approved by "${by}", who cannot approve a reel`;
+    if (video !== item.video?.sha256) return 'the video on the approved message is not the video of this reel';
+  }
+  return Date.parse(at) >= reelDeadline(item) ? 'approved after the reel had expired' : null;
 }
 
 export const compareReels = (a, b) =>

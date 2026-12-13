@@ -13,6 +13,9 @@ import { contentHash, mediaDigest, mediaUrlFor, signApproval } from './lib/queue
 import { reelUrl } from './lib/reel-store.mjs';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
 
+/** The owner's yes, for tests only: the reel next to the carousel needs it. */
+vi.mock('./lib/reel-policy.mjs', async (original) => ({ ...(await original<typeof import('./lib/reel-policy.mjs')>()), REEL_PLAN_ACCEPTED: true }));
+
 const KEY = 'test-signing-key-do-not-use-in-prod';
 const G = 'https://graph.facebook.com/v25.0';
 const NAME = 'carousel-opening-nights';

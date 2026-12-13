@@ -44,6 +44,8 @@ export function countPostsByPlatformSince(postedItems, now, windowHours = 24) {
     if (Number.isNaN(at) || at <= cutoff || at > end) continue;
     counts.total += 1;
     if (item.platform in counts) counts[item.platform] += 1;
+    // Only there once something went out, so older snapshots and their readers stay the same.
+    else if (item.platform === 'tiktok') counts.tiktok = 1;
     // An Instagram post that also cross-posted to the Facebook Page is one
     // approved item but two real published posts — count the Facebook one so
     // a Page that stopped accepting cross-posts is visible as FB going to 0.

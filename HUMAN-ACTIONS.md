@@ -6,6 +6,18 @@
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
 
+## #187 🟢 [UPGRADE] Let the poster see the emergency stop (~1 min)
+<!-- ha filed=2026-12-13 -->
+<!-- ha verify: workflow-green social-reel-rehearsal.yml -->
+
+**Why:** Right before a reel goes out, the poster checks the emergency stop live. Its GitHub key may not read it, so every reel would refuse to post. Photo posts are not affected.
+**Steps:**
+1. Open https://github.com/settings/personal-access-tokens and click `swift2-social-poster`, then Edit.
+2. Under Repository permissions, set "Variables" to "Read-only". Change nothing else, and do not click Regenerate.
+3. Click Update. The key itself stays the same, so there is nothing to copy.
+4. Reply `done` here.
+**Worked if:** the next reel rehearsal run ends green.
+
 ## #150 🟢 [UPGRADE] Replace the Awin API token so the merch sync runs again (~5 min)
 <!-- ha filed=2026-11-11 -->
 <!-- ha verify: workflow-green merch-awin-sync.yml -->
@@ -45,20 +57,6 @@ Chrome's extensions page.
 **Worked if:** after the next nightly run, the open `FB group export due — week of ...`
 issue closes by itself. If it is still open two days later, say so in chat; it
 needs an engineer, not another try by you.
-
-## #138 🟢 [UPGRADE] Let Instagram posts also post to the Facebook Page (~10 min)
-<!-- ha filed=2026-10-19 -->
-
-**Why:** IG and X posts work again (10-19 posted 23:52Z), but every Facebook Page cross-post fails: `(#200) The permission(s)…`. The Instagram token lacks `pages_manage_posts`, so the Page gets nothing.
-
-**Steps:**
-1. Open https://developers.facebook.com/tools/explorer and pick the Long Live app.
-2. Under Permissions keep every permission already listed, add `pages_manage_posts` and `instagram_manage_messages`, then click Generate Access Token and approve.
-3. Make it long-lived the same way you did for the original token (docs/social/pipeline.md, Facebook Page cross-posting).
-4. In PowerShell in the swift2 folder run `gh secret set IG_ACCESS_TOKEN --repo JW-Incorporated/swift2` and paste the token when asked.
-5. Reply `done` here.
-
-**Worked if:** the next Instagram post's poster run logs no "Facebook Page cross-post failed" warning.
 
 ## #126 🟢 [UPGRADE] Affiliate accounts: Awin joins and the Amazon store ID (~20 min)
 <!-- ha filed=2026-10-14 -->

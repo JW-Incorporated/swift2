@@ -7,6 +7,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Reels: how one would be approved (proposed, switched off), and the values the watchdog guards
+
+**Decision (Claude, reversible; the owner has not accepted the plan).** A reel can be approved only with the owner's ✅ on its own Discord message, the one that holds its video. The first five he approves himself; after that Tree's workflow may too. Until he accepts, `REEL_PLAN_ACCEPTED` is `false` and no reel can be approved by anyone. Details: `docs/social/reels.md`.
+
+- **A stamp of its own (v5).** It signs the message and the hash of the video on it, so a posted record shows how it was approved. Photos keep their stamps.
+- **One founder only.** Photos still accept both ids.
+- **The line below is read by a machine:** `scripts/watchdog/approval-policy-check.mjs` compares it with the code every day, and a test does so in every PR. Changing a value means a new entry with a new line.
+
+```text
+approval-values: {"REEL_PLAN_ACCEPTED":false,"OWNER_APPROVES_FIRST":5,"REEL_APPROVERS":["discord:338508192755482626"],"SOCIAL_APPROVERS":["discord:338508192755482626","discord:1421545239650238555"]}
+```
+
+**What this does not do.** These are constants, so any merged PR can change them, for photos as for reels. The check makes that loud within a day; it does not prevent it, and a PR that also edits the line above is not caught. **Alternatives considered:** a required review on these files (rejected: one for the whole repo is more than this needs).
+
+---
+
 ## 2026-12-13 — Carousels: drawn slides in Git LFS, words copied from the archive, the reel lane sends them
 
 **Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A carousel is 5 to 8 typographic slides. A fact slide copies a confirmed archive story word for word, and that is checked again right before sending. The reel lane sends it, with its own switch (`SOCIAL_CAROUSEL_ENABLED`), record names and weekly limit; a photo or a reel in the same run always goes first.

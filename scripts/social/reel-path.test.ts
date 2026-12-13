@@ -11,6 +11,14 @@ import { reelUrl } from './lib/reel-store.mjs';
 import { rehearsalAdapters, rehearse } from './rehearse-reel.mjs';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
 
+/** The owner's yes, for tests only. */
+const plan = vi.hoisted(() => ({ accepted: true }));
+vi.mock('./lib/reel-policy.mjs', async (original) => {
+  const real = await original<typeof import('./lib/reel-policy.mjs')>();
+  return { ...real, get REEL_PLAN_ACCEPTED() { return plan.accepted; } };
+});
+beforeEach(() => { plan.accepted = true; });
+
 const KEY = 'test-signing-key-do-not-use-in-prod';
 const critique = { v: 1, scores: { onStrategy: 4, onVoice: 4, specific: 4, mediaEarnsItsPlace: 4, notEmbarrassed: 4 }, total: 20, rationale: 'a tour of the site', rulesChecked: ['L001'], revision: 1 };
 const sound = (overrides = {}) => reelItem({ critique, ...overrides });
@@ -83,6 +91,13 @@ describe('the poster', () => {
   ])('touches no platform when %s', async (_n, env) => {
     await seed();
     expect((await post(env)).calls).toEqual([]);
+  });
+  it('touches no platform while the owner has not accepted the plan, whatever the stamp says', async () => {
+    await seed();
+    plan.accepted = false;
+    const { outcomes, calls } = await post();
+    expect(calls).toEqual([]);
+    expect(outcomes).toEqual([expect.objectContaining({ kind: 'unapproved' })]);
   });
   it.each([
     ['was set after the run started', async () => true],
@@ -176,6 +191,7 @@ describe('the rehearsal', () => {
   };
 
   it('runs the whole path with the switches off, and publishes nothing', async () => {
+    plan.accepted = false;
     const { problems, adapters } = await go();
     expect(problems).toEqual([]);
     expect(adapters.instagram.prepare).not.toHaveBeenCalled();

@@ -282,8 +282,9 @@ describe('readTikTokStats', () => {
     stats: reply({ platformAnalytics: [{ platform: 'tiktok', accountId: ACCOUNT_ID, syncStatus: 'synced', platformPostUrl: PUBLIC_URL, ...over }] }, status),
   });
   const analytics = { views: 120, likes: 9, comments: 0, shares: 2, igReelsAvgWatchTime: 6400, lastUpdated: '2026-12-13T10:00:00Z' };
-  it('returns the five numbers', async () => {
-    expect(await read(entry({ analytics }))).toEqual({
+  it('returns the numbers, and null for those of the first two days that still read 0', async () => {
+    const early = { reach: 0, saves: 0, follows: 0, profileViews: 0, retentionCurve: {} };
+    expect(await read(entry({ analytics: { ...analytics, ...early } }))).toEqual({
       postId: 'post1',
       publicUrl: PUBLIC_URL,
       status: 'synced',
@@ -292,8 +293,17 @@ describe('readTikTokStats', () => {
       comments: 0,
       shares: 2,
       averageWatchSeconds: 6.4,
+      reach: null,
+      saves: null,
+      follows: null,
+      profileViews: null,
+      heldAt3s: null,
       updatedAt: '2026-12-13T10:00:00Z',
     });
+  });
+  it('returns the later numbers once they are there, a real 0 included', async () => {
+    const later = { reach: 110, saves: 0, follows: 1, profileViews: 4, retentionCurve: { 0: 1, 3: 0.61 } };
+    expect(await read(entry({ analytics: { ...analytics, ...later } }))).toMatchObject({ reach: 110, saves: 0, follows: 1, profileViews: 4, heldAt3s: 0.61 });
   });
   it('gives null, not 0, for what is not reported yet', async () => {
     expect(await read(entry({ syncStatus: 'pending', analytics: { views: 0 } }, 202))).toMatchObject({ status: 'pending', views: null, averageWatchSeconds: null });

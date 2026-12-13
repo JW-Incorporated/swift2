@@ -13,18 +13,24 @@ const SHARED_GATES = { body: BODY, health: HEALTH, sexuality: SEXUALITY, family:
 /** The folding those patterns expect: packages/shared/src/redline.ts `normalize`, which plain node cannot load (its imports have no extension). */
 const folded = (text) => ` ${plain(text).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/'/g, '').replace(/[^a-z0-9]+/g, ' ').trim()} `;
 
-const BLOCKED = [
+const UNCONFIRMED = [
   ['unconfirmed', /\b(?:rumou?r(?:s|ed)?|reportedly|allegedly|unconfirmed|speculat\w+|theor(?:y|ies|i[sz]e[sd]?)|fans (?:think|believe|suspect|are convinced)|word is|reports (?:say|claim|suggest)|(?:looks?|sounds?) (?:like (?:she|he|they|it|taylor|travis)\b|set|poised)|eye(?:s|ing) an? |whispers?|sources? (?:[\w']+ ){0,4}(?:say|says|said|claims?|told|tells?|confirm(?:s|ed)?)|insiders?|linked to|not a nominee|alleged|likely|potentially|unverified|reported to|(?:not|yet to be|never) confirmed|in talks|poised to|tipped)\b/i],
   ['unconfirmed', /\b(?:said to(?! (?:him|her|them|me|us)\b)|(?:may|might|could) (?:have|be)|appears?|appeared to|seems?|believed|believes|thought to|understood to|claims?|claimed|claiming|apparently|seemingly|supposedly|possibly|perhaps|purported\w*|hint(?:s|ed) (?:at|that))\b/i],
+];
+/** Topics social stays away from, by guardrail 4. The reel studio reads this list too (../studio/topics.mjs). */
+export const SENSITIVE = [
   ['grief or violence', /\b(?:die[sd]?|dead|death|funeral|grave(?:site)?|memorial|mourn\w*|griev\w*|grief|killed|terror\w*|foiled|attack(?:s|ed)?|assault\w*|stabb\w+|shot (?:dead|and)|fatally shot|shots fired|was shot (?:near|outside|in the)|knife|bomb(?:s|ings?)?|burglar\w*|break-ins?|intruders?|opened fire|murdere\w+|homicide|manslaughter|kidnap\w*|suicid\w+|overdos\w+|shielding|fallen|without dolly|cancer|gun(?:s|man|men|fire|shots?)?|shootings?(?! stars?\b)|shooters?|stalk\w*)\b/i],
   ['legal dispute', /\b(?:lawsuits?|sue[sd]?|suing|trial|court|courtroom|judge|guilty|plagiarism|scam|testif\w+|jury|trademarks?|arrest\w*|police|jail\w*|prison|restraining order|harass\w+|grop(?:ed|ing))\b/i],
   ['past relationship', /\b(?:divorc\w+|break[- ]?ups?|breaks up|broke up|breaking up|splits? (?:from|with|up)|(?:and \w+|taylor) splits?|separated from|exes|ex-(?:boy|girl)friends?|(?:her|his|their|taylor's) ex)\b/i],
   ['health or pregnancy', /\b(?:pregnan\w+|baby bump|expecting (?:a|her|their)|hospitali[sz]ed|miscarriage|abortions?|diagnos\w+|rehab|eating disorder|surgery)\b/i],
   ['politics', /\b(?:trump\w*|biden|kamala|senate|senator|election|voter registrations?|republicans?|democrats?|surtax|tax|political|charlie kirk|vance|israel\w*|gaza|protests|protesters?)\b/i],
   ['children', /\b(?:toddlers?|minors|kids|child|children|daughters?|prince george|princess charlotte|prince louis)\b/i],
+];
+const TASTE = [
   ['controversy', /\b(?:controvers\w+|colonialism|racis\w+|backlash|deepfakes?|nudes|nude (?:photos?|pictures?|images?)|criticized|draws .{0,30}criticism)\b/i],
   ['feud', /\b(?:feud(?:s|ing)?|fall(?:ing|en)?[- ]out|fell out|rift|kanye|kimye|censori|diss track|booed|snubbed|fakest|masters? (?:sale|dispute)|masters get sold|boos)\b/i],
 ];
+const BLOCKED = [...UNCONFIRMED, ...SENSITIVE, ...TASTE];
 
 const anyOf = (names) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${names.map(escapeRe).join('|')})(?![\\p{L}\\p{N}])`, 'u');
 const PAST = anyOf(PAST_ROMANCES);
