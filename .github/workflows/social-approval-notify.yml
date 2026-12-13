@@ -114,7 +114,7 @@ jobs:
             first=0
             gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/$f?ref=$SHA" \
               | jq --arg file "$f" \
-                '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason, extraSlot, reelId, targets, timing, expiresAt, video, onScreenText, sources}' \
+                '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason, extraSlot, reelId, targets, timing, expiresAt, video, onScreenText, sources, claims}' \
               | jq 'if .mediaKind == "reel" then with_entries(select(.value != null)) else del(.reelId, .targets, .timing, .expiresAt, .video, .onScreenText, .sources) end' \
               >> /tmp/drafts.json
           done <<<"$QUEUE_FILES"
@@ -223,7 +223,7 @@ jobs:
               first=0
               gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/$f?ref=$SHA" \
                 | jq --arg file "$f" \
-                  '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason, extraSlot, reelId, targets, timing, expiresAt, video, onScreenText, sources}' \
+                  '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason, extraSlot, reelId, targets, timing, expiresAt, video, onScreenText, sources, claims}' \
                 | jq 'if .mediaKind == "reel" then with_entries(select(.value != null)) else del(.reelId, .targets, .timing, .expiresAt, .video, .onScreenText, .sources) end' \
                 >> /tmp/digest-drafts.json
             done <<<"$QUEUE_FILES"

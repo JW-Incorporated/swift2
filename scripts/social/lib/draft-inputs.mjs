@@ -6,6 +6,7 @@
 // the model selects and writes instead of searching. I/O lives in
 // ../prepare-draft-inputs.mjs.
 import { keywordsOf, textMatches } from '../../marjorie/lib/growth-coverage.mjs';
+import { hasOwnLane } from './reel-item.mjs';
 import { parseLessons } from './lessons.mjs';
 import { liveNewsSection } from './live-news.mjs';
 import { isNewsExtra } from './queue.mjs';
@@ -110,7 +111,7 @@ function groupedForDay(items, day, news) {
   const byCampaign = new Map();
   for (const { ref, data } of items) {
     if (typeof data?.scheduledAt !== 'string' || data.scheduledAt.slice(0, 10) !== day) continue;
-    if (isNewsExtra(data) !== news || data.mediaKind === 'reel') continue; // a reel never fills a photo beat
+    if (isNewsExtra(data) !== news || hasOwnLane(data)) continue; // a reel or a carousel never fills a photo beat
     const key = data.campaign ?? ref;
     if (!byCampaign.has(key)) byCampaign.set(key, { campaign: data.campaign ?? null, platforms: [], where: ref });
     byCampaign.get(key).platforms.push(data.platform);

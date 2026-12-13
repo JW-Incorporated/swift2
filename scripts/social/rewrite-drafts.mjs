@@ -170,6 +170,9 @@ export async function rewriteItem(item, { reasons = {}, claude = callClaude, mod
   if (item.mediaKind === 'reel') {
     return { item, outcome: { status: 'skipped', reason: 'a reel is not rewritten here; new words on a video need a new draft' } };
   }
+  if (item.mediaKind === 'carousel') {
+    return { item, outcome: { status: 'skipped', reason: 'a carousel is not rewritten here; its words are drawn on the slides, so it needs a new draft' } };
+  }
   if (!judge || failingDimensions(judge).length === 0) {
     return { item, outcome: { status: 'skipped', reason: 'no failing judge record to rewrite from' } };
   }

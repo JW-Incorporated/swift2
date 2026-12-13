@@ -55,8 +55,11 @@ export function groupPosts(drafts) {
   return posts;
 }
 
+const prepared = (text) => neutralizeRefLikeLines(escapeFences(neutralizeMentions(text)));
+/** A carousel that backs a big claim with quotes shows both: whether they prove it is for the person who approves. */
+const claimLines = (draft) => asArray(draft.claims).map((c) => `\n\nCLAIM "${c?.word}", backed by: ${asArray(c?.quotes).join(' | ')}`).join('');
 function preparedBody(draft) {
-  return neutralizeRefLikeLines(escapeFences(neutralizeMentions(draft.body ?? '(no body on file)')));
+  return prepared(`${draft.body ?? '(no body on file)'}${claimLines(draft)}`);
 }
 
 /** Builds the one message for `post` (an array of drafts from groupPosts).

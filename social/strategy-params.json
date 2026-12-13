@@ -70,5 +70,9 @@
   "reels": {
     "maxPerPlatformPerDay": 1,
     "why": "2026-12-13: reels have their own slot beside the photo posts, one per platform per day to start, two at the very most (docs/decisions.md 2026-12-13). Nothing is sent while `reel` is missing from media.allowedKinds or SOCIAL_VIDEO_ENABLED is off."
+  },
+  "carousels": {
+    "maxPerPlatformPerWeek": 1,
+    "why": "2026-12-13: carousels have a slot of their own, one per platform per week (Monday to Sunday, UTC) to start, two at the very most. Nothing is sent while `carousel` is missing from media.allowedKinds or SOCIAL_CAROUSEL_ENABLED is off (docs/social/carousels.md)."
   }
 }
