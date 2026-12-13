@@ -129,7 +129,7 @@ export const NEVER_ALLOWLIST = {
   '.github/': 'Workflows, this allowlist, dependabot config and CODEOWNERS ARE the gate. A gate that can widen itself unreviewed is not a gate.',
   'CODEOWNERS': 'Decides who must review. Self-ratifying if it could merge itself.',
   'CLAUDE.md': 'The standing instruction set for every AI session in this repo.',
-  'AGENTS.md': "Codex's instruction set — the independent reviewer's own rules.",
+  'AGENTS.md': 'The instruction set for any non-Claude agent.',
   'docs/agents/': 'Desk charters. `docs/agents/README.md`: "no agent may edit any charter, including its own."',
   'docs/decisions.md': 'The authority trail. A grant that could record itself is not a grant.',
   'docs/cto-role.md': 'Role and authority limits.',
