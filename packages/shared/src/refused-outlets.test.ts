@@ -191,6 +191,7 @@ describe('refused outlets', () => {
     'Yahoo quoting Page Six',
     'Page Six via Yahoo',
     'reporting by TMZ',
+    'page six insider, via yahoo',
     'Us Weekly (Yahoo repost)',
     'Yahoo Entertainment / Us Weekly',
     'a Page Six insider',
