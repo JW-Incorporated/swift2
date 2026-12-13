@@ -50,3 +50,29 @@ jobs:
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       SOCIAL_POSTER_PAT: ${{ secrets.SOCIAL_POSTER_PAT }}
+
+  # #7505: looks only at open Austin PRs for a ticket Marjorie greenlit. Holds one
+  # that left the desk's bounds, that the owner objected to, or that cannot be
+  # checked. It never merges, and `contents: read` means it could not. Skipped only
+  # when no session ran (routines paused or no token left).
+  greenlight-check:
+    needs: run
+    if: always() && needs.run.outputs.session != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Check PRs for greenlit tickets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/marjorie/greenlight.mjs check

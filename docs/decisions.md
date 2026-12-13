@@ -23,6 +23,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — Marjorie may greenlight her own small build tickets (#7505)
+
+**Decision (owner, option A).** A ticket filed by her weekly review or daily brief, sized small or medium, inside the build desk's bounds, with no spending, new account or data deletion, and undone by a `git revert`, needs no owner `Plan approved`. Any owner comment on it stops it.
+
+**Mechanism (Claude, reversible).** A plain job in those two workflows posts `marjorie-approved`. Kevin and Austin run `greenlight.mjs verify`, which accepts the comment only if it was posted while that job was running and re-checks the ticket, its text and the owner's comments. After an Austin run, `greenlight-check` looks at open PRs for greenlit tickets and holds one that broke the desk's bounds, that the owner objected to, or that it could not check. It has no right to merge. If GitHub refuses to let it turn auto-merge off, it closes the PR instead. The three merge sweeps now name the `hold` label as a stop.
+
+**Bounds.** `docs/agents/austin.md` Scope items 4 and 5, through the existing `isAustinAllowedPath`, narrowed to `apps/web` and `packages` as approved (no docs). Tickets from site submissions do not qualify. New pages pass, API routes do not. A ticket that already names over 5 files or 150 lines is not greenlit, because the desk may not build it.
+
+**Not covered.** Any agent with a merge token can already merge. An agent on the owner's account looks like the owner. The Discord approval relay can be forged. A PR that merges before the check runs is not caught, and an objection made after the check waits for the next Austin run. None of this changes how other PRs merge.
+
+**Alternatives.** One job that decides every build-desk merge was built and rejected in review: it refused every real Austin PR and merged other tickets' PRs unchecked.
+
+**Reversal.** Revert the PR; tickets wait for the owner again.
+
+---
+
 ## 2026-12-12 — One failing source never fails a news cycle (replaces the 2026-11-10 and 2026-12-02 escalation rules)
 
 **Decision (owner asked for it, reversible).** In `ingest-stage.ts` a single source that fails is a warning, whatever the failure (404, 403, 429, 5xx, timeout, reset, unreadable body) and however long it lasts. A cycle goes red for: more than half of the sources failing in that run (unchanged), a `SourceSetupError` (a source row with no URL or query, a source type with no adapter, our own database), or a fault in a later stage.
@@ -162,6 +178,39 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — A story matched to a held item gets its own chance, on its own evidence
+
+**Amends** 2026-12-02 "News worker: a merge can no longer publish an item held for significance, a cap or a retire", point "A held item still absorbs new stories about its event". The rest of that entry stands, #7350 included: a merge can still release an item held by the copy-quality gate, and one held by the writing judge when the rewrite passes. With this change the second case only happens when the recovery is off, because a story matched to such an item no longer merges into it.
+
+**Decision (Claude, reversible).** When the same-event gate matches a new story to an item held for importance (`not_notable:*`) or wording (`writing_quality:*`), the story does not merge (`apps/worker/src/extract/held-recovery.ts`).
+
+- **Own evidence only.** The story is judged, written and dated from its own facts and sources. Nothing from the held item reaches the judge, the writer or the card, so the bar is the same as for any new story.
+- **It publishes:** the held item points at it (`merged_into`). **It does not:** the held item keeps its text, facts and reason, so no later merge can release it. A story stopped by the importance gate, the daily cap or the writing gate stores no second row. A finished draft stopped at the final write (picture, copy-quality or redline check) is stored as its own held row, like any new story.
+- **Refused without asking the judge:** redline text in either story (the stored reason can hide it behind an importance hold); either report dated over 3 days ago; another hidden item about the event that was retracted, retired, capped or stopped by a redline.
+- **Something already covers it** (a visible item, one only waiting for a picture, or a vault moment or video): that match wins, so there is no second post.
+- **At most 2 model rejections per event** (tier 3), the held item's own included, counted on the stored row (`significance_verdict.recoveries`) and carried to the row that replaces it. After the second, no later report about that event is judged. Rule holds do not count, and neither does a pass, so a story that passes and is then stopped by the writing gate, the cap or an outage leaves the event open.
+- **Wording holds keep main's repeated release attempts, with three limits.** Every later report gets a try until one publishes, but on its own evidence: it must pass the importance gate (two rejections close the event), the event must be at most 3 days old, and the tier 2 daily cap applies, because the story is a new row. A merge on main checked none of the three.
+- **On a full day** a tier 2 story is judged, then not published, and is not retried the next day. Only another report of the event can publish it, within the 3 days. Tier 1 has no cap.
+- **Bounded per story.** One report is judged once, and once more if its headline is corrected. If the judge or writer is unavailable, or an error is thrown after the judgement, it is tried at most 3 times (`v2_attempts`).
+
+It needs `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`.
+
+**Headline retry.** A draft held only for its headline gets one more try in the same cycle (`headline-retry.ts`), with the judge's reason. A corrected headline must first pass the importance gate again. An error keeps the first result, so the story is always settled and cannot loop.
+
+**Why.** Variety's report that Taylor introduced Randy Newman at his lifetime achievement award merged into a held item about her dress that night, and was never shown. From 4 to 12 December, 25 stories merged into hidden items.
+
+**First two versions rejected in review.** The first judged the two stories' combined evidence. That carried redline text and gossip sources from hidden items onto the page, and let a later merge release a story the judge had just refused. The second limited all judgements to 2 per event, passes included, so a wording hold could be shut out for good after one failed draft, one writer outage or a full day.
+
+**Measured (read-only replay of 23 of those 25, 2026-12-12, three judge draws and three writing draws each).** Two would publish: the Newman award (writing passed 2 of 3) and the Golden Globe nomination (3 of 3, one on the headline retry), 7 hours before it was in fact released. The Carly Simon tribute is tier 2 on its own evidence every time, but one of its facts is about Carly Simon's health, so the redline screen stops it. One report of Newman's song about Taylor was tier 2 in 1 draw of 3 and failed the writing gate every time.
+
+**Cost.** About 3 matches a day, each with 1 or 2 duplicate checks (Haiku) and at most 1 importance judgement (Opus); about half reach the judge (12 of the 22 judged in the replay), since the rules stop most outfit and sighting stories first. Headline holds numbered at most 5 in 9 days, so under 1 retry a day at 2 to 4 Opus calls.
+
+**Alternatives.** Combined evidence (above); publishing the held item on a strong merge (its text was written for the weaker story); never matching against held items (two open rows for one event).
+
+**Reversal.** Revert the PR. `NEWS_SIGNIFICANCE=off` also stops it, with the importance gate.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.
@@ -239,6 +288,8 @@ Format: date, decision, why, alternatives considered, who approved.
 ---
 
 ## 2026-12-02 — News worker: a merge can no longer publish an item held for significance, a cap or a retire
+
+**Amended 2026-12-12 (Claude, reversible).** A held item no longer always absorbs new stories about its event: see "A story matched to a held item gets its own chance, on its own evidence".
 
 **Amended 2026-12-02 (Claude, reversible, #7350).** A judge hold `writing_quality:<x>` is no longer kept when the merge writes a rewrite the writing judge passed (the merge input carries a `writingScore`, which `composePost` only returns on a judge pass, and the rewrite passes the quality gate so its text is what gets written): the post-merge quality gate decides, as for a copy-quality hold, and a release logs `news-worker: dedupe: merge_released item=<id> from=<reason>`. Every other reason below is still kept. The `cycle complete` summary now counts `mergedIntoHeld` and `mergeReleased`.
 
