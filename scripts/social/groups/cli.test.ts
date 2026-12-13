@@ -69,7 +69,7 @@ describe('the last check before Post', () => {
   it('says no on another day, to a card that was never offered, and to a second press', () => {
     expect(check({ now: NOW + 24 * HOUR })).toMatch(/the card is for/);
     expect(check({ events: [] })).toMatch(/never offered/);
-    for (const done of ['pressing', 'pending', 'posted', 'skipped']) expect(check({ events: [event, { ...event, event: done }] })).toMatch(/never press twice/);
+    for (const done of ['pressing', 'pending', 'posted', 'unused', 'unanswered']) expect(check({ events: [event, { ...event, event: done }] })).toMatch(/never press twice/);
   });
   it('asks every limit again', () => {
     expect(check({ switches: ['SOCIAL_FREEZE is on'] })).toMatch(/FREEZE/);

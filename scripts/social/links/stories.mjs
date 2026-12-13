@@ -103,7 +103,7 @@ export function liveStory(item, looks) {
 }
 
 /** Every vault story that is still on the site, with the names it goes by. Withdrawn ones have left the seed; the ledger check covers a row that came back by mistake. */
-export async function loadArchive(seedRoot, looks) {
-  const { moments, ledger } = await loadTree(seedRoot);
+export async function loadArchive(seedRoot, looks, read) {
+  const { moments, ledger } = await loadTree(seedRoot, read);
   return moments.filter(({ id, slug }) => !ledger.gone[slug] && !ledger.gone[id]).map((moment) => vaultStory(moment, looks));
 }
