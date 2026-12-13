@@ -221,6 +221,37 @@ Both hits are false alarms. The second costs a whole story.
 
 ---
 
+## 2026-12-12 — Status check N1 is red when news is broken, not when it is quiet
+
+**Why.** N1 was red whenever the newest live item was over 60 hours old. Only important news is published, so quiet spells are normal: in November the worker checked at least 22 stories in any 48 hours and published two in eleven days.
+
+**Decision (coordinator's rule, reversible).** N1 also reads the worker's cycle statistics.
+
+- **Red:** the feed is empty, or the newest item is over 60 hours old and the worker checked fewer than 5 stories in 48 hours.
+- **Yellow:** over 60 hours old and 3 or more important stories were found but not published since it, or no new item for 7 days. The usual 7-day rule then makes it red.
+- **Green:** otherwise. The line says "quiet" only when no important story was blocked; with 1 or 2 it states the count.
+- **Numbers unreadable:** the old age rule (yellow over 30 hours, red over 60), and the line says so.
+
+"Not published" is `tierCounts[1] + tierCounts[2] + significanceDeferred` from one hour after the newest item. It shows a dead judge, a dead writer, a writing check that fails everything, and a public feed that is stale. A deferred story counts again on each retry, up to three times.
+
+"Checked" is `skipped + v2Held + dedupeMerged + dedupeDiscarded`. `newStories` is not used, because it counts stories before anyone judges them. `extracted` is not used, because it includes fan-signal records.
+
+**Replay, hourly, 19 November to 13 December (statistics from the logs of 668 worker runs).**
+
+- **21 November to 1 December: the new N1 is never red.** It is yellow from 23 to 25 November and green otherwise. The yellow is approximate: some items published on 19 to 21 November carry a later date in today's feed, so the replay counts them as not published. Every run in that window was marked failed, but every one finished its cycle first; one dead press feed set the exit code. The worker checked at least 22 stories in any 48 hours, and items went live on 25 and 30 November. News was quiet, not stopped. The old N1 was red for part of it.
+- **N4 is the check for that failure:** it is red from 21 November 01:00 UTC, about two hours after the first failed run.
+- **If the worker had really stopped** on 21 November at 00:00, N1 would be red 48 hours later, and N4 after 5 hours.
+
+**On 13 December it is yellow:** four stories passed the importance check after the newest item (8 December), and the writing check held all four.
+
+**Also fixed.** N6 counted fan-signal records as published items, which could hide its own "none published" warning. The worker now reports `itemsPublished`; older cycles fall back to `extracted`.
+
+**Limits.** Item ages come from today's feed, so an item edited later or since removed shows as older or missing. An edit or merge into a visible card moves the newest item forward and restarts the count.
+
+**Reversal.** Revert the PR.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.
