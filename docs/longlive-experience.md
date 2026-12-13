@@ -660,8 +660,18 @@ Rules that must survive edits:
 - **The crawl path from `/`** is the era row in `HomeFooter`, shown on the
   era stream only. Do not move it into the shared `SiteFooter`: the app would
   hand a `/era/` link to the browser, and the parity gate compares that footer.
-- **Sitemap `lastmod` only where true.** Era pages carry none until per-page
-  dates exist (the story ledger in the spec).
+- **Sitemap `lastmod` only where true.** Era pages carry none until moments
+  record the day they went live (`publishedOn`, spec §6.4).
+- **Which moments an era page leads with** is `lib/longlive/era-page-moments.ts`:
+  one per calendar day, every milestone or defining day, spare places to the
+  notable days that fill the widest gaps, and on the current era the four
+  newest qualifying days always. Do not go back to "sort and slice": that cut
+  the end off long eras.
+- **No link on the page prefetches** (`prefetch={false}`). Every route is
+  rendered per request, so a prefetch is a function call for a click that may
+  never come.
+- **Track numbers are the album's.** Where a number has no guide row the page
+  says so (`trackGaps`); do not renumber.
 
 ### Casual-language guardrails
 

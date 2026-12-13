@@ -13,7 +13,9 @@ import { eraPath } from '@/lib/longlive/findable-paths';
  * buttons, not links). It is website-only: the app mounts the shared footer
  * itself, and would hand a `/era/` link to the browser. It shows on the era
  * stream only, the surface the server renders for `/`; the other surfaces keep
- * the footer the parity gate compares against the app.
+ * the footer the parity gate compares against the app. The row is
+ * inset on both sides: the reader's timeline rail is fixed over the right edge
+ * and would sit on top of the last link of each line.
  */
 export function HomeFooter() {
   const { mode } = useAppState();
@@ -22,14 +24,14 @@ export function HomeFooter() {
     <SiteFooter>
       <nav
         aria-label="Eras"
-        className="mx-auto mt-5 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs"
+        className="mx-auto mt-5 flex max-w-4xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-9 text-xs"
       >
         {[...ERAS].reverse().map((era) => (
           <Link
             key={era.id}
             href={eraPath(era.id)}
             prefetch={false}
-            className="py-1 text-[color:var(--era-ink-soft)] underline underline-offset-4 transition-opacity hover:text-[color:var(--era-ink)]"
+            className="py-1.5 text-[color:var(--era-ink-soft)] underline underline-offset-4 transition-opacity hover:text-[color:var(--era-ink)]"
           >
             {era.shortName}
           </Link>

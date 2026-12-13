@@ -240,7 +240,7 @@ export const ERAS: Era[] = [
     yearLabel: '2020–2022',
     tagline: "folklore's autumn sister. Flannel, woods, piano ballads.",
     intro:
-      'The woods in late autumn. A warmer, rustier companion to folklore �� flannel and firelight, with some of her most intricate storytelling.',
+      'The woods in late autumn. A warmer, rustier companion to folklore — flannel and firelight, with some of her most intricate storytelling.',
     lyric: { line: 'You booked the night train for a reason', song: 'champagne problems' },
     image: '/eras/evermore.png',
     media: { spotifyAlbumId: '40zKHK0aGM4PITqPy5vfQh', albumTitle: 'evermore' },

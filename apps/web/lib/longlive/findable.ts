@@ -1,12 +1,7 @@
-import {
-  ERAS,
-  isSubConfirmed,
-  type ContentItem,
-  type Era,
-  type TrackNote,
-} from '@swift2/experience';
+import { ERAS, type Era, type TrackNote } from '@swift2/experience';
 import { CANONICAL_ORIGIN } from '../canonical-origin';
 import { contentForEra } from './content';
+import { eraPageMoments, type EraPageMoment } from './era-page-moments';
 import { eraPath } from './findable-paths';
 import { clampOnWord, resolveShareTarget } from './share-target';
 import { tracksForEra } from './tracks';
@@ -18,6 +13,7 @@ import './vault-wiring';
 // so a page cannot be listed without existing or exist without being listed.
 
 export { eraExperiencePath, eraPath } from './findable-paths';
+export { eraPageMoments, type EraPageMoment } from './era-page-moments';
 
 /** Strict lookup: `getEra` falls back to the current era, which would turn a typo into a page. */
 export function findEra(eraId: string): Era | undefined {
@@ -28,6 +24,11 @@ export function findEra(eraId: string): Era | undefined {
 export function eraPhrase(era: Era): string {
   if (era.id === 'debut') return 'debut era';
   return `${era.name.replace(/^The\s+/, '')} era`;
+}
+
+/** "a" or "an" before a count read aloud: an 8-, 11- or 18-song guide, an 80-moment era. */
+export function indefiniteArticle(count: number): 'a' | 'an' {
+  return /^(8\d*|1[18](\d{3})*)$/.test(String(count)) ? 'an' : 'a';
 }
 
 export interface EraPageMeta {
@@ -53,17 +54,6 @@ export function eraPageMeta(era: Era): EraPageMeta {
   };
 }
 
-export interface EraPageMoment {
-  /** What `?item=` is given: the seed slug when there is one (it survives a headline edit), else the id. */
-  key: string;
-  date: string;
-  dateLabel: string;
-  title: string;
-  summary: string;
-  /** "Unconfirmed" / "Debunked" for a sub-confirmed moment; a rumour never reads as fact. */
-  qualifier?: 'Unconfirmed' | 'Debunked';
-}
-
 export interface EraPageModel {
   era: Era;
   /** 1-based position in career order. */
@@ -73,48 +63,21 @@ export interface EraPageModel {
   next?: Era;
   momentCount: number;
   tracks: TrackNote[];
+  /** Album track numbers below the highest one that have no guide row (an alternate take, say). */
+  trackGaps: number[];
   moments: EraPageMoment[];
 }
 
-const MAX_MOMENTS = 12;
-
-function momentRank(item: ContentItem): number {
-  if (item.milestone || item.significance === 'defining') return 0;
-  return item.significance === 'notable' ? 1 : 2;
-}
-
-/**
- * The moments an era page leads with: timeline milestones and "defining"
- * moments first, then "notable" ones, capped, and read oldest to newest so the
- * page tells the era in order. Routine moments stay in the experience.
- */
-export function eraPageMoments(items: ContentItem[]): EraPageMoment[] {
-  return items
-    .filter((item) => momentRank(item) < 2)
-    .sort(
-      (a, b) =>
-        momentRank(a) - momentRank(b) || a.date.localeCompare(b.date) || a.id.localeCompare(b.id),
-    )
-    .slice(0, MAX_MOMENTS)
-    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
-    .map((item) => {
-      const moment: EraPageMoment = {
-        key: item.slug ?? item.id,
-        date: item.date,
-        dateLabel: item.dateLabel,
-        title: item.title,
-        summary: item.summary,
-      };
-      if (item.confidence && isSubConfirmed(item.confidence)) {
-        moment.qualifier = item.confidence === 'disproven' ? 'Debunked' : 'Unconfirmed';
-      }
-      return moment;
-    });
+function trackGaps(tracks: TrackNote[]): number[] {
+  const numbers = new Set(tracks.map((track) => track.trackNumber));
+  const highest = Math.max(0, ...tracks.map((track) => track.trackNumber ?? 0));
+  return Array.from({ length: highest }, (_, i) => i + 1).filter((n) => !numbers.has(n));
 }
 
 export function eraPageModel(era: Era): EraPageModel {
   const index = ERAS.findIndex((e) => e.id === era.id);
   const items = contentForEra(era.id);
+  const tracks = tracksForEra(era.id);
   return {
     era,
     position: index + 1,
@@ -122,8 +85,9 @@ export function eraPageModel(era: Era): EraPageModel {
     previous: ERAS[index - 1],
     next: ERAS[index + 1],
     momentCount: items.length,
-    tracks: tracksForEra(era.id),
-    moments: eraPageMoments(items),
+    tracks,
+    trackGaps: trackGaps(tracks),
+    moments: eraPageMoments(items, { current: era.isCurrent }),
   };
 }
 

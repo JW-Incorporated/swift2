@@ -144,6 +144,27 @@ describe('era page markup (what a crawler or a no-JavaScript browser gets)', () 
     expect(html).toContain('Not affiliated with');
   });
 
+  it('prints no damaged characters on any era page', () => {
+    for (const era of ERAS) {
+      expect(pageHtml(era.id), era.id).not.toMatch(/\uFFFD|\u00E2\u20AC|\u00C3[\u0080-\u00BF]/);
+    }
+  });
+
+  it('reads its counts as a person would say them', () => {
+    expect(pageHtml('lover')).toContain('an 18-song track guide');
+    expect(pageHtml('debut')).toContain('a 14-song track guide');
+  });
+
+  it('explains a gap in the album numbering instead of leaving the count looking wrong', () => {
+    const red = pageHtml('red');
+    expect(red).toContain('a 29-song track guide');
+    expect(red).toMatch(
+      /Numbered as on the album\. Track 20 has no entry of its own in this guide\./,
+    );
+    expect(pageHtml('fearless')).toMatch(/Track 16 has no entry of its own/);
+    expect(pageHtml('lover')).not.toContain('Numbered as on the album');
+  });
+
   it('never prints the era lyric', () => {
     for (const era of ERAS) {
       if (era.lyric)

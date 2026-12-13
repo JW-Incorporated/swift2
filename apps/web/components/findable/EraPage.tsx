@@ -2,14 +2,22 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { eraStyle } from '@swift2/ui/reader/lib/theme';
 import { SiteFooter } from '@/components/longlive/SiteFooter';
-import { eraExperiencePath, eraPath, eraPhrase, type EraPageModel } from '@/lib/longlive/findable';
+import {
+  eraExperiencePath,
+  eraPath,
+  eraPhrase,
+  indefiniteArticle,
+  type EraPageModel,
+} from '@/lib/longlive/findable';
 import { EraIndex } from './EraIndex';
 
 // The server-rendered page for one era (docs/specs/2026-12-12-findable-pages.md).
 // Everything here is plain HTML styled with the era's own theme tokens: no
 // client state, so it reads the same with JavaScript off. The reader's hero
 // (packages/ui EraSection) is the visual reference; the links into `/?era=`,
-// `/?item=` and `/?guide=` are the reader's existing deep links.
+// `/?item=` and `/?guide=` are the reader's existing deep links. No link here
+// prefetches: every route is rendered per request (nonce CSP), so a prefetch
+// is a function call spent on a visitor who may never click.
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--era-ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--era-bg)]';
@@ -17,6 +25,7 @@ const textLink = `rounded-sm underline decoration-[color:var(--era-line)] underl
 const eyebrow =
   'text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--era-accent-text)]';
 const sectionHeading = 'font-era text-3xl font-semibold leading-tight tracking-tight sm:text-4xl';
+const listFormat = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
 
 function Qualifier({ label }: { label: string }) {
   return (
@@ -27,7 +36,7 @@ function Qualifier({ label }: { label: string }) {
 }
 
 export function EraPage({ model }: { model: EraPageModel }) {
-  const { era, position, total, previous, next, momentCount, tracks, moments } = model;
+  const { era, position, total, previous, next, momentCount, tracks, trackGaps, moments } = model;
   const phrase = eraPhrase(era);
   const experience = eraExperiencePath(era.id);
 
@@ -44,6 +53,7 @@ export function EraPage({ model }: { model: EraPageModel }) {
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
           <Link
             href="/"
+            prefetch={false}
             className={`rounded-md font-era text-lg font-semibold tracking-tight transition-opacity hover:opacity-70 md:text-xl ${focusRing}`}
           >
             Long Live
@@ -60,6 +70,7 @@ export function EraPage({ model }: { model: EraPageModel }) {
             </a>
             <Link
               href="/"
+              prefetch={false}
               className={`rounded-sm py-2 transition-colors hover:text-[color:var(--era-ink)] ${focusRing}`}
             >
               The time machine
@@ -96,7 +107,7 @@ export function EraPage({ model }: { model: EraPageModel }) {
               >
                 <ol className="flex list-none items-center justify-center gap-2 p-0">
                   <li>
-                    <Link href="/" className={textLink}>
+                    <Link href="/" prefetch={false} className={textLink}>
                       Long Live
                     </Link>
                   </li>
@@ -121,14 +132,17 @@ export function EraPage({ model }: { model: EraPageModel }) {
               <div className="mt-8 flex flex-col items-center gap-4">
                 <Link
                   href={experience}
+                  prefetch={false}
                   className={`inline-flex min-h-12 items-center justify-center rounded-full bg-[color:var(--era-accent)] px-7 py-3 text-base font-semibold text-[color:var(--era-accent-fg)] transition-opacity hover:opacity-90 ${focusRing}`}
                 >
                   Step into the {phrase}
                 </Link>
                 <p className="text-sm text-[color:var(--era-ink-soft)]">
                   {momentCount} sourced {momentCount === 1 ? 'moment' : 'moments'}
-                  {tracks.length > 0 ? `, a ${tracks.length}-song track guide` : ''} and the
-                  theories, in the full experience.
+                  {tracks.length > 0
+                    ? `, ${indefiniteArticle(tracks.length)} ${tracks.length}-song track guide`
+                    : ''}{' '}
+                  and the theories, in the full experience.
                 </p>
               </div>
             </div>
@@ -170,7 +184,7 @@ export function EraPage({ model }: { model: EraPageModel }) {
                 ))}
               </ol>
               <p className="mt-10">
-                <Link href={experience} className={textLink}>
+                <Link href={experience} prefetch={false} className={textLink}>
                   Read all {momentCount} moments of the {phrase}, newest first
                 </Link>
               </p>
@@ -202,6 +216,16 @@ export function EraPage({ model }: { model: EraPageModel }) {
                     </li>
                   ))}
                 </ol>
+                {trackGaps.length > 0 && (
+                  <p className="mt-6 text-sm text-[color:var(--era-ink-soft)]">
+                    Numbered as on the album. {trackGaps.length === 1 ? 'Track' : 'Tracks'}{' '}
+                    {listFormat.format(trackGaps.map(String))}{' '}
+                    {trackGaps.length === 1
+                      ? 'has no entry of its own'
+                      : 'have no entries of their own'}{' '}
+                    in this guide.
+                  </p>
+                )}
                 <p className="mt-10">
                   <Link href={`/?guide=${era.id}`} prefetch={false} className={textLink}>
                     Open the full track guide, with sources for every song

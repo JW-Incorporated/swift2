@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ERAS, type ContentItem } from '@swift2/experience';
+import { ERAS } from '@swift2/experience';
 
 import sitemap from '@/app/sitemap';
 import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
@@ -8,14 +8,16 @@ import {
   eraPageJsonLd,
   eraPageMeta,
   eraPageModel,
-  eraPageMoments,
   eraPath,
   eraPhrase,
   findEra,
   findablePaths,
+  indefiniteArticle,
 } from './findable';
 
 const metas = ERAS.map((era) => ({ era, meta: eraPageMeta(era) }));
+/** U+FFFD, or UTF-8 read as Latin-1 (the two usual shapes of a mis-saved dash or accent). */
+const DAMAGED_TEXT = /\uFFFD|\u00E2\u20AC|\u00C3[\u0080-\u00BF]/;
 
 describe('findable pages: every page is distinct and worth indexing', () => {
   it('gives every era a unique title that names the era and its years', () => {
@@ -60,6 +62,16 @@ describe('findable pages: every page is distinct and worth indexing', () => {
       expect(model.moments.length, era.id).toBeGreaterThanOrEqual(2);
       expect(model.tracks.length, era.id).toBeGreaterThan(0);
       expect(era.intro.length, era.id).toBeGreaterThan(80);
+    }
+  });
+
+  // packages/experience/src/eras.ts once carried a dash saved in the wrong
+  // encoding, and it reached a page title, description and structured data.
+  it('carries no damaged characters into a title, description, page model or structured data', () => {
+    for (const { era, meta } of metas) {
+      const model = eraPageModel(era);
+      const text = JSON.stringify([meta, model, eraPageJsonLd(model, meta)]);
+      expect(text, era.id).not.toMatch(DAMAGED_TEXT);
     }
   });
 });
@@ -109,75 +121,34 @@ describe('eraPageModel', () => {
   it('counts the era’s real moments', () => {
     expect(eraPageModel(findEra('fearless')!).momentCount).toBe(contentForEra('fearless').length);
   });
+
+  // Red and Fearless are numbered as their Taylor's Version albums, where one
+  // track is an alternate take with no row. The page says so instead of
+  // showing a count and a last number that disagree.
+  it('accounts for every album track number: a row, or a named gap', () => {
+    for (const era of ERAS) {
+      const { tracks, trackGaps } = eraPageModel(era);
+      const numbers = tracks.map((track) => track.trackNumber);
+      expect(
+        numbers.every((n) => typeof n === 'number'),
+        era.id,
+      ).toBe(true);
+      expect(new Set(numbers).size, era.id).toBe(tracks.length);
+      const highest = Math.max(...(numbers as number[]));
+      expect(tracks.length + trackGaps.length, era.id).toBe(highest);
+      for (const gap of trackGaps) expect(numbers, era.id).not.toContain(gap);
+    }
+    expect(eraPageModel(findEra('red')!).trackGaps).toEqual([20]);
+    expect(eraPageModel(findEra('lover')!).trackGaps).toEqual([]);
+  });
 });
 
-describe('eraPageMoments', () => {
-  const item = (over: Partial<ContentItem>): ContentItem =>
-    ({
-      id: 'x',
-      eraId: 'red',
-      date: '2013-01-01',
-      dateLabel: 'January 2013',
-      title: 'T',
-      summary: 'S',
-      body: [],
-      tags: [],
-      images: [],
-      ...over,
-    }) as ContentItem;
-
-  it('leads with milestones and defining moments, drops routine ones, and reads oldest first', () => {
-    const moments = eraPageMoments([
-      item({ id: 'routine', date: '2013-05-01' }),
-      item({ id: 'notable', date: '2013-04-01', significance: 'notable' }),
-      item({ id: 'defining', date: '2013-03-01', significance: 'defining' }),
-      item({
-        id: 'milestone',
-        date: '2013-02-01',
-        milestone: { id: 'm', label: 'L', kind: 'album' },
-      }),
-    ]);
-    expect(moments.map((m) => m.key)).toEqual(['milestone', 'defining', 'notable']);
-  });
-
-  it('caps the list, keeping the highest-ranked moments', () => {
-    const notable = Array.from({ length: 20 }, (_, i) =>
-      item({
-        id: `n${i}`,
-        date: `2013-01-${String(i + 1).padStart(2, '0')}`,
-        significance: 'notable',
-      }),
-    );
-    const moments = eraPageMoments([
-      ...notable,
-      item({ id: 'late-defining', date: '2014-06-01', significance: 'defining' }),
-    ]);
-    expect(moments).toHaveLength(12);
-    expect(moments.at(-1)?.key).toBe('late-defining');
-  });
-
-  it('links by the seed slug when there is one, because the id follows the headline', () => {
-    expect(
-      eraPageMoments([
-        item({ id: 'vault-red-a-title', slug: 'red-stable', significance: 'defining' }),
-      ])[0]?.key,
-    ).toBe('red-stable');
-  });
-
-  it('never lets a sub-confirmed moment read as fact', () => {
-    const [rumour, debunked, fact] = eraPageMoments([
-      item({
-        id: 'a',
-        date: '2013-01-01',
-        significance: 'defining',
-        confidence: 'reputable_reporting',
-      }),
-      item({ id: 'b', date: '2013-01-02', significance: 'defining', confidence: 'disproven' }),
-      item({ id: 'c', date: '2013-01-03', significance: 'defining', confidence: 'official' }),
-    ]);
-    expect(rumour?.qualifier).toBe('Unconfirmed');
-    expect(debunked?.qualifier).toBe('Debunked');
-    expect(fact?.qualifier).toBeUndefined();
+describe('indefiniteArticle', () => {
+  it('reads the count aloud', () => {
+    for (const n of [8, 11, 18, 80, 85, 800, 11_000, 18_000])
+      expect(indefiniteArticle(n), String(n)).toBe('an');
+    for (const n of [1, 5, 10, 12, 17, 19, 21, 100, 110, 180, 181, 1100])
+      expect(indefiniteArticle(n), String(n)).toBe('a');
   });
 });
 
