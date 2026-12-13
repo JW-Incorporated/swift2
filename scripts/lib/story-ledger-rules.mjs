@@ -7,6 +7,7 @@
 //                       (scripts/check-story-urls.mjs)
 // `moments` are scripts/lib/seed-moments.mjs namedMoments(); `ledger` is
 // loadLedger().
+import { legacyKeysOf } from './moment-legacy-keys.mjs';
 import { resolver } from './seed-moments.mjs';
 import { STORY_SLUG_RE } from './story-slug.mjs';
 
@@ -111,9 +112,10 @@ function publishedNames(tree) {
 /**
  * Errors in what `head` does to the names `base` published. Each is
  * `{ name, message }`. Nothing here depends on what changed in between, only
- * on the two trees.
+ * on the two trees. `storedKeys(slug, aliases)` says whether other systems hold
+ * frozen keys for a story (scripts/lib/moment-legacy-keys.mjs).
  */
-export function storyHistoryErrors(base, head) {
+export function storyHistoryErrors(base, head, { storedKeys = legacyKeysOf } = {}) {
   const errors = [];
   const now = resolver(head.moments, head.ledger);
   const gone = (name) => Object.hasOwn(head.ledger.gone, name);
@@ -139,6 +141,30 @@ export function storyHistoryErrors(base, head) {
       });
     }
   }
+  // `gone` is for a story that was withdrawn, never for one of a live story's
+  // names: marking an old id `gone` while the slug still opens the story would
+  // kill that link with every other rule satisfied.
+  const leadingTo = new Map();
+  for (const [name, target] of Object.entries(base.ledger.aliases))
+    leadingTo.set(target, [...(leadingTo.get(target) ?? []), name]);
+  for (const m of base.moments) {
+    const published = m.explicit || base.hasLedger;
+    const all = [
+      ...new Set([m.id, ...(published ? [m.slug, ...(leadingTo.get(m.slug) ?? [])] : [])]),
+    ];
+    const withdrawn = all.filter((n) => gone(n) && !Object.hasOwn(base.ledger.gone, n));
+    if (withdrawn.length === 0) continue;
+    const alive = all.filter((n) => !gone(n)).find((n) => now.resolve(n));
+    if (!alive) continue;
+    for (const name of withdrawn) {
+      errors.push({
+        name,
+        message:
+          `"${name}" is listed under \`gone\` in ${LEDGER}, but its story is still live ("${alive}" opens "${now.resolve(alive).slug}"). ` +
+          `A live story's old name is an alias: move it to \`aliases\` with that slug. \`gone\` is only for a story that was withdrawn`,
+      });
+    }
+  }
   for (const [name, target] of Object.entries(base.ledger.aliases)) {
     if (gone(name)) continue;
     if (!Object.hasOwn(head.ledger.aliases, name)) {
@@ -156,6 +182,22 @@ export function storyHistoryErrors(base, head) {
         message: `the alias "${name}" was re-pointed from "${target}" to another story ("${is.slug}")`,
       });
     }
+  }
+  // An alias says "the same story under an older name", and the frozen keys
+  // follow it. Pointing one at a story that already existed would hand that
+  // story the other's tidewatch records and review approvals.
+  const was = resolver(base.moments, base.ledger);
+  for (const m of base.moments) {
+    const target = head.ledger.aliases[m.slug];
+    const other = target === undefined ? undefined : was.bySlug.get(target);
+    if (!other || other === m || !storedKeys(m.slug, base.ledger.aliases)) continue;
+    errors.push({
+      name: m.slug,
+      message:
+        `"${m.slug}" was made an alias of "${target}", a story that already existed. Other systems hold stored keys for "${m.slug}" ` +
+        "(scripts/lib/moment-legacy-keys.mjs) and would read them as that story's. Keep both rows " +
+        '(`coveredBy` makes one page of two write-ups, spec §4.4), or withdraw the story with `gone`',
+    });
   }
   for (const name of Object.keys(base.ledger.gone)) {
     if (!gone(name))

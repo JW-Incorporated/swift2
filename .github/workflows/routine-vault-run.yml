@@ -202,7 +202,7 @@ jobs:
           # main, which fetch-depth: 0 above provides). Not fatal: an unstamped
           # row still goes by the slug the rule gives it, and CI's
           # check:story-urls decides whether a published name would break.
-          node scripts/stamp-moments.mjs || echo "::warning::stamp-moments failed; slugs, publish days and aliases were not written down this run"
+          node scripts/stamp-moments.mjs || echo "::warning::stamp-moments could not write everything down this run (a slug, a publish day or an alias); its output names what"
           npm run sync:content
           # theory-resolutions.md is a report sync:content rewrites every run, and
           # tokens.generated.css is design-owned: never part of the vault commit.

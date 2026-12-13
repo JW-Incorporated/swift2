@@ -15,7 +15,8 @@
 // It never touches an era claimed in .github/content-ownership.json, never
 // edits anything but `slug` and `publishedOn` lines and ledger aliases, and
 // re-imports every file it is about to write: if a row differs in any other
-// way, nothing is written.
+// way, nothing is written. A row it cannot write into (one written on a single
+// line, say) is skipped and named, and every other row is still stamped.
 //
 //   node scripts/stamp-moments.mjs [--base <ref>] [--check]
 //   --check   say what would be written and exit 1 if anything would be
@@ -27,7 +28,7 @@ import { MANIFEST_FILE, fileEra, parseManifest } from './check-content-ownership
 import { baseRefFrom, loadBothTrees } from './check-story-urls.mjs';
 import { runMain } from './lib/cli.mjs';
 import { publishedOnErrors } from './lib/published-on.mjs';
-import { LEDGER_FILE, SEED_ROOT, loadLedger, namedMoments } from './lib/seed-moments.mjs';
+import { LEDGER_FILE, SEED_ROOT, loadLedger, namedMoments, resolver } from './lib/seed-moments.mjs';
 import { sameRowsExcept, writeLedgerAliases, writeRowFields } from './lib/seed-row-writer.mjs';
 import { missingAliases } from './lib/story-ledger-rules.mjs';
 import { STORY_SLUG_RE } from './lib/story-slug.mjs';
@@ -47,7 +48,6 @@ export function claimedFiles(manifest, files) {
  */
 export function planStamp({ head, base, claimed = new Set(), today = utcToday() }) {
   const baseIds = new Set(base.moments.map((m) => m.id));
-  const baseNames = new Set(base.moments.map((m) => m.slug));
   const baseSlugs = new Set(base.moments.filter((m) => m.explicit).map((m) => m.slug));
   const ids = new Map(head.moments.map((m) => [m.id, m]));
   const retired = new Set([...Object.keys(head.ledger.aliases), ...Object.keys(head.ledger.gone)]);
@@ -88,14 +88,25 @@ export function planStamp({ head, base, claimed = new Set(), today = utcToday() 
     ...head,
     moments: named.map((m) => ({ ...m, explicit: m.explicit || !claimed.has(m.file) })),
   };
-  // A row the base knows by neither name is new: it goes live with this change.
-  // Skipped when today would not be a valid value (an event still to come).
+  // A row that no name the base published leads to is new: it goes live with
+  // this change. (A row retitled and renamed at once is reached through its
+  // aliases, so it is not dated as new.) Skipped when today would not be a
+  // valid value (an event still to come).
+  const aliases = missingAliases(base, after);
+  const now = resolver(named, {
+    aliases: {
+      ...head.ledger.aliases,
+      ...Object.fromEntries(aliases.map((a) => [a.name, a.slug])),
+    },
+    gone: head.ledger.gone,
+  });
+  const known = new Set(base.moments.flatMap((m) => [now.resolve(m.id), now.resolve(m.slug)]));
   const published = named
-    .filter((m) => !claimed.has(m.file) && !baseIds.has(m.id) && !baseNames.has(m.slug))
+    .filter((m) => !claimed.has(m.file) && !known.has(m))
     .filter((m) => m.item.publishedOn === undefined || m.item.publishedOn === null)
     .filter((m) => publishedOnErrors({ ...m.item, publishedOn: today }, today).length === 0)
     .map((m) => ({ file: m.file, index: m.index, publishedOn: today }));
-  return { slugs, aliases: missingAliases(base, after), published };
+  return { slugs, aliases, published };
 }
 
 function utcToday() {
@@ -104,10 +115,15 @@ function utcToday() {
 
 const importItems = async (file) => (await import(pathToFileURL(file).href)).default;
 
-/** Applies a plan to the seed under `seedRoot`. Every file is proved before it is written. */
+/**
+ * Applies a plan to the seed under `seedRoot`. Every file is proved before it
+ * is written. Returns `{ files, skipped: [{ file, index, fields, reason }] }`:
+ * the number of files written, and the rows the writer could not place.
+ */
 export async function applyStamp(plan, seedRoot = SEED_ROOT) {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'stamp-moments-'));
   const writes = [];
+  const skipped = [];
   try {
     const rows = [
       ...plan.slugs.map((s) => ({ file: s.file, index: s.index, fields: { slug: s.slug } })),
@@ -123,8 +139,21 @@ export async function applyStamp(plan, seedRoot = SEED_ROOT) {
       const byRow = new Map();
       for (const r of rows.filter((r) => r.file === file))
         byRow.set(r.index, { ...byRow.get(r.index), ...r.fields });
-      const edits = [...byRow].map(([index, fields]) => ({ index, fields }));
-      const next = writeRowFields(readFileSync(real, 'utf8'), edits);
+      const source = readFileSync(real, 'utf8');
+      // One row the writer cannot place must not cost the rows beside it.
+      const edits = [...byRow]
+        .map(([index, fields]) => ({ index, fields }))
+        .filter((e) => {
+          try {
+            writeRowFields(source, [e]);
+            return true;
+          } catch (error) {
+            skipped.push({ file, ...e, reason: error.message });
+            return false;
+          }
+        });
+      if (edits.length === 0) continue;
+      const next = writeRowFields(source, edits);
       const probe = path.join(tmp, file);
       writeFileSync(probe, next);
       const before = (await importItems(real)).items;
@@ -160,7 +189,7 @@ export async function applyStamp(plan, seedRoot = SEED_ROOT) {
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
-  return writes.length;
+  return { files: writes.length, skipped };
 }
 
 async function main() {
@@ -190,11 +219,17 @@ async function main() {
     );
     return 1;
   }
-  const files = await applyStamp(plan);
+  const { files, skipped } = await applyStamp(plan);
+  for (const s of skipped) {
+    const lines = Object.entries(s.fields).map(([k, v]) => `${k}: '${v}',`);
+    console.error(
+      `skipped ${s.file}[${s.index}]: ${s.reason}. Write the row over several lines, or add by hand: ${lines.join(' ')}`,
+    );
+  }
   console.log(
-    `stamp-moments: wrote ${plan.slugs.length} slug(s), ${plan.aliases.length} alias(es) and ${plan.published.length} publish date(s) in ${files} file(s).`,
+    `stamp-moments: ${total} thing(s) to write, ${skipped.length} row(s) skipped, ${files} file(s) written.`,
   );
-  return 0;
+  return skipped.length > 0 ? 1 : 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

@@ -165,6 +165,16 @@ describe('planStamp, the day a story goes live', () => {
     expect(planStamp({ head: retitled, base, today: TODAY }).published).toEqual([]);
   });
 
+  it('never dates a row retitled and renamed at once, when the ledger leads to it', () => {
+    const base = tree({ red: [at('Old story', { slug: 'old-story', day: 1 })] });
+    const rows = [at('A new headline', { slug: 'a-new-name', day: 1 })];
+    const lost = tree({ red: rows });
+    const kept = tree({ red: rows }, { 'old-story': 'a-new-name' });
+    // With no alias nothing says the row is the old story; check:story-urls fails that change first.
+    expect(planStamp({ head: lost, base, today: TODAY }).published).toHaveLength(1);
+    expect(planStamp({ head: kept, base, today: TODAY }).published).toEqual([]);
+  });
+
   it('leaves a claimed era alone', () => {
     expect(plan([at('A new story', { day: 18 })], new Set(['red.mjs']))).toEqual([]);
   });
@@ -229,7 +239,7 @@ describe('applyStamp, on a seed tree on disk', () => {
     );
     const base = await loadTree(baseDir);
     const plan = planStamp({ head: await loadTree(headDir), base, today: '2026-12-20' });
-    expect(await applyStamp(plan, headDir)).toBe(2);
+    expect(await applyStamp(plan, headDir)).toEqual({ files: 2, skipped: [] });
 
     const text = readFileSync(path.join(headDir, 'content', 'red.mjs'), 'utf8');
     expect(text).toContain(
@@ -246,7 +256,36 @@ describe('applyStamp, on a seed tree on disk', () => {
     expect(storyHistoryErrors(base, stamped)).toEqual([]);
     const again = planStamp({ head: stamped, base, today: '2026-12-21' });
     expect(again).toEqual(NONE);
-    expect(await applyStamp(again, headDir)).toBe(0);
+    expect(await applyStamp(again, headDir)).toEqual({ files: 0, skipped: [] });
     expect(readFileSync(path.join(headDir, 'content', 'red.mjs'), 'utf8')).toBe(text);
+  });
+
+  it('skips and names a row written on one line, and still stamps the row beside it', async () => {
+    const oneLine = "    { year: 2012, title: 'Squeezed onto one line' },\n";
+    const baseDir = seed(row('Red arrives', 'red-arrives'));
+    const headDir = seed(row('Red arrives', 'red-arrives') + oneLine + row('A new story'));
+    const base = await loadTree(baseDir);
+    const plan = planStamp({ head: await loadTree(headDir), base, today: '2026-12-20' });
+    const result = await applyStamp(plan, headDir);
+    expect(result.files).toBe(1);
+    expect(result.skipped).toEqual([
+      {
+        file: 'red.mjs',
+        index: 1,
+        fields: { slug: 'squeezed-onto-one-line', publishedOn: '2026-12-20' },
+        reason: 'row 1 has no title line',
+      },
+    ]);
+    const text = readFileSync(path.join(headDir, 'content', 'red.mjs'), 'utf8');
+    expect(text).toContain("      slug: 'a-new-story',\n      publishedOn: '2026-12-20',");
+    expect(text).toContain(oneLine);
+
+    // The skipped row still works under the slug the rule gives it, and is asked for again.
+    const stamped = await reread(headDir);
+    expect(storyNameErrors(stamped)).toEqual([]);
+    expect(storyHistoryErrors(base, stamped)).toEqual([]);
+    expect(planStamp({ head: stamped, base, today: '2026-12-20' }).slugs).toEqual([
+      { file: 'red.mjs', index: 1, slug: 'squeezed-onto-one-line', was: null },
+    ]);
   });
 });

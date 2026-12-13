@@ -47,10 +47,14 @@ export function mapReply([id, detectedAt]) {
   });
 }
 
-export function mapMoment(row, eraSlug, changedAt) {
-  // A moment that got its slug on 2026-12-12 keeps the key its headline gave it:
-  // `watch_item.item_key` rows already hold that one.
-  const slug = tidewatchMomentKey(effectiveSlug(row));
+/**
+ * `names` comes from the seed tree: `slug` is the name a row without a slug
+ * of its own goes by (unique in the tree), `aliases` the story ledger's.
+ */
+export function mapMoment(row, eraSlug, changedAt, names = {}) {
+  // A moment that got its slug on 2026-12-12 keeps the key its headline gave it,
+  // through any later rename: `watch_item.item_key` rows already hold that one.
+  const slug = tidewatchMomentKey(row, names.slug ?? effectiveSlug(row), names.aliases);
   return watchCandidate({
     itemKey: `moment:${eraSlug}:${slug}`,
     source: 'moment',

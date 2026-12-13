@@ -71,4 +71,24 @@ describe('Tidewatch adapters', () => {
       'moment:red:a-brand-new-story-not-stamped-yet',
     );
   });
+
+  it('never files a row with no slug of its own under an older story\'s stored key', () => {
+    const legacy = 'an-eighth-record-breaking-wembley-show-closes-the-european-leg';
+    const stored = `moment:tortured-poets:${MOMENT_LEGACY_KEYS[legacy][0]}`;
+    const row = { title: 'An eighth, record-breaking Wembley show closes the European leg' };
+    expect(mapMoment({ ...row, slug: legacy }, 'tortured-poets', at).item.item_key).toBe(stored);
+    expect(mapMoment(row, 'tortured-poets', at).item.item_key).not.toBe(stored);
+    // In a seed tree the row goes by a slug no other story has.
+    expect(mapMoment(row, 'tortured-poets', at, { slug: `${legacy}-2024` }).item.item_key).toBe(
+      `moment:tortured-poets:${legacy}-2024`,
+    );
+  });
+
+  it('keeps the stored key when a story is renamed, through the ledger alias', () => {
+    const legacy = 'an-eighth-record-breaking-wembley-show-closes-the-european-leg';
+    const renamed = { slug: 'wembley-finale', title: 'Any' };
+    expect(
+      mapMoment(renamed, 'tortured-poets', at, { aliases: { [legacy]: 'wembley-finale' } }).item.item_key,
+    ).toBe(`moment:tortured-poets:${MOMENT_LEGACY_KEYS[legacy][0]}`);
+  });
 });

@@ -42,8 +42,12 @@ const corpusKeyOf = new Map<Moment, string>();
   for (const m of tree.moments) corpusKeyOf.set(m, byFile.get(m.file)![m.index].key);
 }
 
-/** The moment a row of the fixture is today, or null once its story was merged away or withdrawn. */
-const own = (row: Row): Moment | null => names.bySlug.get(row[1]) ?? null;
+/**
+ * The moment a row of the fixture is today: under the slug it had, or the one
+ * it was renamed to (a ledger alias). Null only once the story was withdrawn.
+ */
+const own = (row: Row): Moment | null =>
+  names.bySlug.get(row[1]) ?? names.bySlug.get(tree.ledger.aliases[row[1]]) ?? null;
 
 describe('the 833 moments of 2026-12-12', () => {
   it('the evidence is whole', () => {
@@ -70,10 +74,18 @@ describe('the 833 moments of 2026-12-12', () => {
     for (const [id] of before.moments) expect(retired(id), id).toBe(true);
   });
 
-  it('a slug a moment already had was not touched', () => {
+  it('a slug a moment had is the slug it has, or is kept in the ledger as its old name', () => {
     for (const row of before.moments) {
       const story = own(row);
-      if (row[2] === 1 && story) expect(story.item.slug).toBe(row[1]);
+      if (!story) continue;
+      expect(story.explicit, `${row[1]} lost its slug`).toBe(true);
+      if (story.item.slug !== row[1]) expect(tree.ledger.aliases[row[1]], row[1]).toBe(story.slug);
+    }
+  });
+
+  it('no story is skipped: each of the 833 is live or withdrawn on the record', () => {
+    for (const row of before.moments) {
+      if (!own(row)) expect(Object.hasOwn(tree.ledger.gone, row[1]), row[1]).toBe(true);
     }
   });
 
@@ -81,7 +93,10 @@ describe('the 833 moments of 2026-12-12', () => {
     for (const row of before.moments) {
       const story = own(row);
       if (!story) continue;
-      const key = mapMoment(story.item, story.eraSlug, '2026-12-12T00:00:00.000Z').item.item_key;
+      const key = mapMoment(story.item, story.eraSlug, '2026-12-12T00:00:00.000Z', {
+        slug: story.slug,
+        aliases: tree.ledger.aliases,
+      }).item.item_key;
       expect(key, row[0]).toBe(row[3]);
     }
   });

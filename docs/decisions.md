@@ -86,41 +86,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ## 2026-12-12 — Story names: no era in a slug, CI holds every published id, a stamper so nobody has to remember
 
-**Decision (Claude, reversible in code; the slugs themselves become expensive to change once story pages are indexed).** Slice 2a of findable pages (spec `docs/specs/2026-12-12-findable-pages.md` §3 and §4.3). It refines the entry below; where they differ, this one stands.
+**Decision (Claude, reversible in code; the slugs themselves become expensive to change once story pages are indexed).** Slice 2a of findable pages (spec `docs/specs/2026-12-12-findable-pages.md` §3 and §4.3). It refines the "Findable pages" entry of the same day; where they differ, this one stands.
 
 - **A slug is the headline's own words, with no era prefix.** The first dry run prefixed the era id and about one slug in eight then named the wrong album (`evermore-fearless-taylors-version…`), because a moment is filed by date, not by subject. 408 moments got a slug by this rule; 26 were then rewritten by hand. The 181 authored `showgirl-…` slugs stay.
 - **`check:story-urls` holds ids as well as slugs.** Review found that saving the 833 ids of one day was not enough: ids are built from headlines and go on being published until the link writers switch in 2b, so a later moment, shared and then retitled, would lose its link. The check now requires every id and slug on the base commit to still open its story. Chosen over moving the link writers to slugs now, because ids also sit in posted captions, the On This Day pool and `relatedIds`, which no link writer reaches, and because a rule about the base commit needs no list and cannot lapse if 2b slips.
 - **Names are reserved.** A slug may not be a video slug (the reader tries videos after moments), another moment's id (ids are looked up first) or a retired name; a live id may not equal a retired name that leads elsewhere.
 - **A stamper writes what a person would have to remember.** `scripts/stamp-moments.mjs` runs in the Vault Run publish job: a slug for a new row, a ledger alias for an id a headline edit left behind. It also writes `publishedOn` (today, UTC) on a new row that lacks one, so the publish-day rule above no longer rests on a prompt line. It skips eras claimed in `.github/content-ownership.json`. A missing slug is a warning; a failed stamp is a warning; only a broken published name fails a build.
-- **Stored keys do not move.** Tidewatch's `watch_item.item_key` and the content engine's item key (issue fingerprints, photo markers, the review ledger) keep their old values for the 408 through one frozen map, `scripts/lib/moment-legacy-keys.mjs`. `scripts/story-names.test.ts` proves it against a snapshot taken on main.
+- **Stored keys do not move.** Tidewatch's `watch_item.item_key` and the content engine's item key (issue fingerprints, photo markers, the review ledger) keep their old values for the 408 through one frozen map, `scripts/lib/moment-legacy-keys.mjs`, which follows a renamed slug back through the ledger. `scripts/story-names.test.ts` proves it against a snapshot taken on main.
+- **Nothing is keyed on a headline any more.** An exemption (sourcing, rumour redlines, media) applies only to the slug a row carries itself, and the frozen keys likewise. A new row with no slug yet is judged on its own, because the slug the rule would give its headline can equal an older story's.
+- **`gone` withdraws a story, never one name of a live one.** The check refuses a `gone` entry while another name of the same story still opens it.
 - **`ContentItem.aliases`** carries retired names to the reader, so `?item=<old name>` opens the story on web and in the app. Schema fingerprint 8 (the publish-day change above took 7).
 
 **Alternatives.** The era prefix (above). Moving the link writers in 2a (above). Deriving the id from the slug, which would cure headline edits at the root but is a migration of every id consumer. A server redirect for retired names instead of `aliases` on the item: it would not reach in-app navigation or the app.
 
 **Reversal.** Until story pages ship, any slug can still be changed: edit it and run `npm run stamp:moments`, which keeps the old one as an alias. To remove the mechanism, revert the PR but keep `moment-legacy-keys.mjs` in use, or 408 tidewatch and content-engine keys move.
-
----
-
-## 2026-12-12 — Findable pages: `/era/<eraId>` and `/story/<slug>`, live news gets no indexable page (#7225, #6306)
-
-**Decision (Claude, under the owner's 2026-12-12 go-ahead to build findable pages; reversible in code, expensive to reverse once the URLs are indexed and shared).** Every era gets a server-rendered page at `/era/<eraId>` and, in the next slice, every curated moment gets one at `/story/<slug>`. Spec: `docs/specs/2026-12-12-findable-pages.md`.
-
-- **Eras: `/era/<eraId>`,** the existing `EraId`. Not `/eras/`: `apps/web/public/eras/` already serves the era artwork from that folder.
-- **Stories: `/story/<slug>`, flat, keyed on the seed `slug`.** Not the item id: the id is `vault-<eraId>-<slugify(title)>` (`scripts/lib/moment-ids.mjs`), so it changes when a headline is edited. Not nested under the era: an item's era follows its real-world date (2026-08-25) and can be corrected. 408 of 833 moments have no slug today. The story work backfills one per seed row from a reviewed list (whole words, no trailing hyphen; `slugify` and the ids are not changed) and migrates, in the same PR, everything keyed on `slug ?? title` (the sourcing and rumour-redline exemption lists, tidewatch item keys, content-engine fingerprints). A new moment without a slug is never a build failure: it gets a derived one, and the daily vault run writes it into the seed.
-- **A published story URL never silently 404s.** CI compares every PR's slugs with `main`: a slug that was live must stay live, become an alias (308) or be marked gone (410), in a ledger edited in that same PR. A retired slug is never reused.
-- **Every pre-backfill id is a permanent alias,** for `?item=` and for `/story/`, so a headline edit no longer breaks a saved link.
-- **Two write-ups of one event get one page.** A moment can be marked as covered by another; its address redirects there and the covering page prints it in full. Nothing is deleted from the vault.
-- **Live news items get no `/story/` page, no sitemap entry and no canonical.** They expire within 90 days, merge, get promoted or are retracted. A live story becomes findable when it is promoted into the vault. `?item=<uuid>` keeps working while the item is live.
-- **`?item=` and `?era=` links are unchanged.** Nothing redirects; they keep `/` as canonical. The new pages link into them.
-- **Rendering stays per-request.** The nonce CSP (2026-09-02) rules out static HTML, and that decision is not reopened. Pages read baked seed data only: no database, network or model call.
-- **Sitemap `lastmod` is stated only where true.** `/` keeps the content build stamp. Era pages and the static pages carry none (this removes the deploy-time stamp `/desk` and `/support` carried). Story pages state a date only when the moment records the day it went live (`publishedOn`).
-- **The homepage gains one footer row of links to the era pages,** on the era stream only. The landing page design (2026-08-25) is otherwise untouched; the row is how a crawler gets from `/` to the era pages, since the era grid is buttons.
-
-**Why.** The whole site was one indexable URL; search and social had nothing specific to point at (`sitemap.xml` listed 3 URLs; about 26 visitors a week).
-
-**Alternatives considered.** `/eras/<era>` and `/moments/<slug>` (#6306's sketch): the folder clash above, and "moment" is our internal word. Story URLs on the item id: breaks on every headline edit. Indexable pages for live items: every one would die within 90 days. Static generation: needs a CSP without a nonce. Redirecting `?item=`/`?era=` to the new pages: changes what already-shared links, notifications and posts open.
-
-**Reversal.** Revert the PRs. Once pages are indexed, removing a URL shape needs redirects from the old paths.
 
 ---
 

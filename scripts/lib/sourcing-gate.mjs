@@ -28,7 +28,6 @@
 // index or title: an index shifts when anything is inserted above it, and a
 // title is editorial copy that gets rewritten.
 
-import { effectiveSlug } from './story-slug.mjs';
 
 /**
  * Moments that shipped with no `sourceUrl` and no `moment.sources` before the
@@ -378,13 +377,24 @@ export const SINGLE_OUTLET_LEGACY = new Set([
 ]);
 
 /**
- * The key both lists are addressed by: `<seed file>#<slug>`. Every moment has
- * a slug since 2026-12-12 and a slug never follows the headline, so a title
- * rewrite no longer moves an entry. A row not stamped yet (scripts/
- * stamp-moments.mjs) goes by the slug the rule gives its headline
- * (scripts/lib/story-slug.mjs), which is the one the stamper writes.
+ * The key every exemption list is addressed by: `<seed file>#<slug>`, from
+ * the slug the row itself carries, or `null` for a row that carries none.
+ * Every moment has a slug since 2026-12-12 and a slug never follows the
+ * headline, so a title rewrite no longer moves an entry.
+ *
+ * A row with no slug of its own is never exempt: it is new, and the slug the
+ * rule would give its headline (scripts/lib/story-slug.mjs) can equal an older
+ * story's, which would hand the new story that story's exemption. `null` is in
+ * no list, so such a row is judged on its own until the stamper names it.
  *
  * validate-content.mjs errors on any list entry that matches no record, so an
  * entry can never stop applying to anything without a loud "stale entry".
  */
-export const momentKey = (file, item) => `${file}#${effectiveSlug(item)}`;
+export const momentKey = (file, item) =>
+  typeof item?.slug === 'string' && item.slug !== '' ? `${file}#${item.slug}` : null;
+
+/** Whether `list` (a Set or Map of keys) exempts this row. The one test every list goes through. */
+export const exemptedBy = (list, file, item) => {
+  const key = momentKey(file, item);
+  return key !== null && list.has(key);
+};

@@ -47,6 +47,7 @@ import {
   UNSOURCED_LEGACY,
   classifySource,
   independentOutlets,
+  exemptedBy,
   momentKey,
 } from './lib/sourcing-gate.mjs';
 import {
@@ -349,7 +350,7 @@ for (const { file, data } of loaded) {
       ].filter(Boolean);
       const officialCited = hasOfficialCitation(citeUrls);
       const proseKey = momentKey(file, it);
-      const grandfathered = PROSE_REDLINE_LEGACY.has(proseKey);
+      const grandfathered = exemptedBy(PROSE_REDLINE_LEGACY, file, it);
       for (const [field, text] of [
         ['snippet', it.snippet],
         ['moment.context', it.moment?.context],
@@ -368,10 +369,12 @@ for (const { file, data } of loaded) {
     // nothing behind them on a site whose whole proposition is receipts.
     // Both gates below are ERRORS with a shrinking grandfather list —
     // see the long note at the top of scripts/lib/sourcing-gate.mjs.
+    // null for a row with no slug of its own: never exempt, never counted as
+    // the row a list entry stands for (scripts/lib/sourcing-gate.mjs).
     const key = momentKey(file, it);
-    seenMomentKeys.add(key);
+    if (key) seenMomentKeys.add(key);
     const hasSource = Boolean(it.sourceUrl) || it.moment?.sources?.length > 0;
-    const grandfathered = UNSOURCED_LEGACY.has(key);
+    const grandfathered = exemptedBy(UNSOURCED_LEGACY, file, it);
     if (!hasSource && !grandfathered)
       err(
         'no sourceUrl and no moment.sources — every moment needs at least one source (link-first model)',
@@ -405,7 +408,7 @@ for (const { file, data } of loaded) {
     // already met it; the 21 that did not are listed in SINGLE_OUTLET_LEGACY.
     if (TWO_OUTLET_CATEGORIES.has(it.category) && hasSource) {
       const outlets = independentOutlets(it.moment?.sources);
-      const listed = SINGLE_OUTLET_LEGACY.has(key);
+      const listed = exemptedBy(SINGLE_OUTLET_LEGACY, file, it);
       if (outlets < 2 && !listed)
         err(
           `${it.category} item has ${outlets} independent outlet(s) — this category requires two (wiki/forum/social citations, video-platform links like YouTube, and taylorswift.com all count ZERO toward them — issue #2036; cite real press)`,

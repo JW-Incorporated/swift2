@@ -3,9 +3,12 @@
 // such a moment on its headline (`moment:<era>:<slugify(title)>`, stored in
 // `watch_item.item_key`) and the content engine on `era|year|month|headline`
 // (issue fingerprints, photo markers on #762, the agent review ledger). Both
-// now look a moment up here by slug first, so those records keep pointing at
-// the same moment whatever its headline becomes. A moment added later is
-// keyed on its slug and never appears here.
+// now look a moment up here by the slug it carries, so those records keep
+// pointing at the same moment whatever its headline becomes, and by a slug it
+// used to carry (the story ledger's aliases), so renaming one of these slugs
+// does not move its keys either. A moment added later is keyed on its slug and
+// never appears here; a row with no slug of its own is never looked up here,
+// because the slug the rule would give it can equal an older story's.
 //
 // slug -> [tidewatch key part, content-engine key]
 export const MOMENT_LEGACY_KEYS = Object.freeze({
@@ -419,8 +422,33 @@ export const MOMENT_LEGACY_KEYS = Object.freeze({
   'first-public-outing-since-the-engagement-at-a-college-football-game': ['first-public-outing-since-the-engagement-at-a-college-footba', 'tortured-poets|2025|8|First public outing since the engagement, at a college football game'],
 });
 
-/** The part of a tidewatch item key that names the moment within its era. */
-export const tidewatchMomentKey = (slug) => MOMENT_LEGACY_KEYS[slug]?.[0] ?? slug;
+const storedSlug = (row) => (typeof row?.slug === 'string' && row.slug !== '' ? row.slug : null);
 
-/** The content engine's key for a moment. */
-export const corpusMomentKey = (slug) => MOMENT_LEGACY_KEYS[slug]?.[1] ?? slug;
+/**
+ * The frozen keys of the story stored under `slug`: its own entry, or the
+ * entry of a slug it was renamed from (`aliases` is the story ledger's
+ * `old name -> live slug`). Undefined for every other story.
+ */
+export function legacyKeysOf(slug, aliases = {}) {
+  if (Object.hasOwn(MOMENT_LEGACY_KEYS, slug)) return MOMENT_LEGACY_KEYS[slug];
+  const earlier = Object.keys(aliases)
+    .filter((name) => aliases[name] === slug && Object.hasOwn(MOMENT_LEGACY_KEYS, name))
+    .sort();
+  return earlier.length > 0 ? MOMENT_LEGACY_KEYS[earlier[0]] : undefined;
+}
+
+const keyOf = (part) => (row, name, aliases) => {
+  const slug = storedSlug(row);
+  return slug === null ? name : (legacyKeysOf(slug, aliases)?.[part] ?? slug);
+};
+
+/**
+ * The part of a tidewatch item key that names the moment within its era.
+ * `row` is the seed row, `name` the slug it goes by while it has none of its
+ * own (scripts/lib/seed-moments.mjs gives one that no other story has),
+ * `aliases` the story ledger's.
+ */
+export const tidewatchMomentKey = keyOf(0);
+
+/** The content engine's key for a moment; same arguments. */
+export const corpusMomentKey = keyOf(1);
