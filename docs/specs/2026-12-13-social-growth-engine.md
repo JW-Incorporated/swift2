@@ -6,6 +6,8 @@ Status: owner asked for it 2026-12-13 ("develop a complete plan ... begin execut
 
 In the 30 days to 2026-12-13 we published 33 pairs on Instagram and X. All 66 posts were one still photo. Followers: Instagram 4, Facebook 11, X 1. Recorded reach in December: 0. No video, carousel or story went out, and nothing was published where fans already gather.
 
+The measurement is sound: the stored zeros are numbers Instagram returned, and posts are re-read for 30 days. The profile is public. No post has reached more accounts than we have followers. The likely cause, not yet confirmed, is that Instagram does not recommend the account: press reports from April 2026 say it stopped recommending accounts that mostly repost other people's photos, and our posts are credited photos by others. The owner can confirm it on the app's Account Status screen.
+
 More stills will not fix that. Feed photos mostly reach people who already follow. Short video is the format that platforms show to strangers, and communities are where strangers already are. We have three assets that few fan accounts have: a site worth filming, an archive of 800+ sourced stories, and links between them.
 
 ## 2. Principles
@@ -16,7 +18,8 @@ More stills will not fix that. Feed photos mostly reach people who already follo
 4. **Official API where one exists.** A signed-in browser only where none does.
 5. **No double posts.** A ledger key per piece, platform and slot. An unclear result is checked on the platform, never retried blindly.
 6. **Every piece gives something.** It must be worth watching for someone who never visits the site.
-7. **Measure from the first post** and move the mix by results, within hard limits.
+7. **Original first.** The lead visual of every piece is something we made: the site in motion, our own graphics, our own edit. A photo by someone else may appear inside a piece, never as the whole piece, except for event news.
+8. **Measure from the first post** and move the mix by results, within hard limits.
 
 ## 3. What we make
 
