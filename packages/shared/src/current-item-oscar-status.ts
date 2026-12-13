@@ -31,7 +31,7 @@ const UNSURE = /\b(?:not|never|yet|if|whether|unless|until|before|once|when|coul
 /** Titles become one word the subject can end in; any other quoted words are dropped. */
 function withoutQuotes(text: string): string {
   return text
-    .replace(/(["“])([^"”\n]*)["”]|(?<![\p{L}\p{N}])['‘]([^'’\n]+)['’](?!\p{L})/gu, (_all, _open, double?: string, single?: string) =>
+    .replace(/(["“])([^"“”\n]*)["”]|(?<![\p{L}\p{N}])['‘]([^'‘’\n]+)['’](?!\p{L})/gu, (_all, _open, double?: string, single?: string) =>
       (NOMINATION.test(double ?? single ?? '') ? ' ' : ' TITLE '))
     .replace(/\s+/g, ' ')
     .trim();
