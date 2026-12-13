@@ -3,6 +3,8 @@
 // in the log instead of only as held rows (#6114, #6211).
 
 export interface NewsRunStats {
+  /** Feed items dropped because they could not be read or stored. */
+  itemsMalformed: number;
   gnewsResolved: number;
   gnewsUnresolved: number;
   imageResolved: number;
@@ -14,6 +16,7 @@ export interface NewsRunStats {
 }
 
 const ZERO: NewsRunStats = {
+  itemsMalformed: 0,
   gnewsResolved: 0,
   gnewsUnresolved: 0,
   imageResolved: 0,

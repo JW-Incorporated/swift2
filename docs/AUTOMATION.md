@@ -65,6 +65,35 @@ is narrower: unless it is exactly `true`, the poster sends a video item's
 poster still as a photo instead of the video
 ([`social/pipeline.md`](social/pipeline.md), #7318).
 
+### Paused lanes
+
+Paused by the owner on 2026-12-12 until there is an audience
+([decision](decisions.md)). **This is not a fault: do not repair, retry or
+re-enable one without the owner's go-ahead.** One mechanism for all of them: the
+workflow's job carries `if: vars.<SWITCH> == 'true'`, so with the switch unset or
+`false` every start (cron, home clock, `workflow_run`, push, manual) is skipped
+and costs no runner time. The home clock also stops dispatching it, and the
+watchdog neither alerts on it nor counts it as healthy: it lists it as "Paused on
+purpose" in the daily run summary (`scripts/ops/lane-pause.mjs`).
+
+| Switch | Lanes | Why paused | Before resuming |
+|---|---|---|---|
+| `MERCH_EXTRAS_ENABLED` | `merch-fanmade`, `merch-fanmade-curate`, `merch-verify`, `merch-audit-detect`, `merch-matcher-authoring`, `merch-revenue` | no change a fan could see, revenue 0 | nothing |
+| `MERCH_AWIN_SYNC_ENABLED` | `merch-awin-sync` | Awin has rejected the token (HTTP 401) since 2026-11-02 | a new Awin token (HUMAN-ACTIONS #150) |
+| `TIDEWATCH_REPORT_ENABLED` | `tidewatch-shadow-report` | a daily shadow-week report nobody acts on. The collector `tidewatch` keeps running, and the watchdog took over this lane's two collector alarms (nothing started for 2 hours, 3 failed sweeps in 6 hours; `scripts/watchdog/tidewatch-check.mjs`). Its third, router-versus-classifier disagreement, is off while paused | nothing |
+| `AWARENESS_LANE_ENABLED` | `community-awareness-scan`, `community-draft-replies`, `community-awareness-deliver` | Reddit blocks the runners, 0 threads found | a home relay; also set `COMMUNITY_REPLIES_ENABLED`, which reads the owner's ✅/❌ |
+| `COMMUNITY_REPLIES_ENABLED` | `routine-community-answerer`, `community-reaction-poll` | no leads to draft, no cards to read | nothing; leads `community-inbox` files meanwhile wait as `new` |
+| `COMMUNITY_CRAWL_ENABLED` | `community-crawl` | Reddit answers 429 on every sub, 0 bundles. This switch was `true` until it was set to `false` on 2026-12-13 01:43Z (`docs/ops/switch-ledger.md`) | a home relay |
+| `MOBILE_AUTO_RELEASE_ENABLED` | `mobile-release` **on push only**; manual dispatch still works | the app has no public users | nothing; then dispatch it once to catch up |
+
+**Resume:** `node scripts/ops/set-switch.mjs <SWITCH> true --reason "..."` and commit the
+ledger line. **Pause again:** the same with `false`. Nothing else to edit.
+
+Visitor link submissions still arrive as `link-submission` issues; while
+`merch-fanmade` is paused nothing turns the merch ones into catalog candidates.
+While push releases are paused `mobile-parity` treats "production is behind main"
+as expected and still alerts on any iOS/Android divergence.
+
 > **Account note.** The live fleet runs on Joey's account (verified
 > 2026-08-27), and Joey's 2026-08-31 decision (D1=B) confirms that as the
 > permanent, intended policy — the prior stated policy naming Wyatt's account
@@ -174,21 +203,21 @@ workflows.
 
 | Workflow | Engine | Trigger | LLM / spend | Mutates |
 |---|---|---|---|---|
-| [`merch-awin-sync.yml`](../.github/workflows/merch-awin-sync.yml) | E0 | daily 07:53 | no | gated PR (advertiser map) + Actions cache |
-| [`merch-verify.yml`](../.github/workflows/merch-verify.yml) | E1/E2 detect | daily 09:46 | no | artifacts only |
-| [`merch-fanmade.yml`](../.github/workflows/merch-fanmade.yml) | E5 | daily 09:47 | no | files candidate issues |
-| [`merch-official-sync.yml`](../.github/workflows/merch-official-sync.yml) | E4 | 08:17 + 20:17 | no | gated PR: catalog + store-drop `social/queue` pair |
-| [`merch-audit-detect.yml`](../.github/workflows/merch-audit-detect.yml) | E3 detect | Mon 15:24 + push to content paths | no | scoring-queue artifact |
+| [`merch-awin-sync.yml`](../.github/workflows/merch-awin-sync.yml) **PAUSED** | E0 | daily 07:53 | no | gated PR (advertiser map) + Actions cache |
+| [`merch-verify.yml`](../.github/workflows/merch-verify.yml) **PAUSED** | E1/E2 detect | daily 09:46 | no | artifacts only |
+| [`merch-fanmade.yml`](../.github/workflows/merch-fanmade.yml) **PAUSED** | E5 | daily 09:47 | no | files candidate issues |
+| [`merch-official-sync.yml`](../.github/workflows/merch-official-sync.yml) | E4 | 08:17 + 20:17 | no | gated PR only when the catalog really changed, or once its `verifiedAt` stamps are 2 days old (the product page drops price and stock at 7); store-drop fact sheet |
+| [`merch-audit-detect.yml`](../.github/workflows/merch-audit-detect.yml) **PAUSED** | E3 detect | Mon 15:24 + push to content paths | no | scoring-queue artifact |
 | [`merch-audit-authoring.yml`](../.github/workflows/merch-audit-authoring.yml) | E3 author | **MANUAL** + typed `RUN_AUTHORED_VISION_AUDIT` | **vision model, $5/run cap** | artifacts + issues |
 | [`merch-matcher.yml`](../.github/workflows/merch-matcher.yml) | E6 detect | **MANUAL** | no | deterministic handoff plan |
-| [`merch-matcher-authoring.yml`](../.github/workflows/merch-matcher-authoring.yml) | E6 author | Tue + Fri; manual overage or non-`main` dispatch needs typed `RUN_MATCHER_AUTHORING` | **vision + paid search, 2 runs/ISO week on `main`, 3 looks + 5 searches/run** | seed-only diff artifact -> isolated PAT author job |
+| [`merch-matcher-authoring.yml`](../.github/workflows/merch-matcher-authoring.yml) **PAUSED** | E6 author | Tue + Fri; manual overage or non-`main` dispatch needs typed `RUN_MATCHER_AUTHORING` | **vision + paid search, 2 runs/ISO week on `main`, 3 looks + 5 searches/run** | seed-only diff artifact -> isolated PAT author job |
 
 The E6 two-run weekly cap is enforced only for runs dispatched on `main`:
 GitHub Actions cache scope prevents a run on another ref from seeing main's
 matcher-state cache. A non-main manual dispatch therefore fails unless the
 operator supplies the same typed `RUN_MATCHER_AUTHORING` override used for an
 intentional cap overage.
-| [`merch-revenue.yml`](../.github/workflows/merch-revenue.yml) | reporting | Mon 15:23 | no | gated PR (`docs/ops/MERCH-REVENUE.json`) |
+| [`merch-revenue.yml`](../.github/workflows/merch-revenue.yml) **PAUSED** | reporting | Mon 15:23 | no | gated PR (`docs/ops/MERCH-REVENUE.json`) |
 | [`merch-terms-recheck.yml`](../.github/workflows/merch-terms-recheck.yml) | compliance | quarterly, 1st of Jan/Apr/Jul/Oct 15:17 | no | one review ticket per quarter |
 | [`merch-e5-evidence.yml`](../.github/workflows/merch-e5-evidence.yml) | E5 evidence | **MANUAL** + typed `COLLECT_E5_EVIDENCE` | no (Etsy API) | artifacts only |
 | [`merch-awin-directory-shortlist.yml`](../.github/workflows/merch-awin-directory-shortlist.yml) | E0 join | **MANUAL** + typed confirmation | no | artifacts only |
@@ -240,11 +269,11 @@ workflow — see its row in the Tier 2 table below.
 | Workflow | Trigger | LLM | Mutates | Card that creates it |
 |---|---|---|---|---|
 | [`community-scan.yml`](../.github/workflows/community-scan.yml) | **retired 2026-10-18** (schedule removed, manual dispatch only; was daily 08:17 UTC) | no | RSS hot-thread scan per `community_watchlist` → `engagement_lead`, deduped vs `community_post_ledger`; gated by repo variable `COMMUNITY_SCAN_ENABLED` (shipped off; **flipped to `true` 2026-09-07 by P1-7** after its fixture end-to-end dry run — see `docs/community/p1-7-dry-run.md`) | P1-2 (landed) |
-| [`community-crawl.yml`](../.github/workflows/community-crawl.yml) | daily 07:13 UTC, bounded | no | year-deep Reddit top-post walker (RSS `t=year` feed, real ceiling ~100 posts/sub) + bounded home-relay full-tree fetch; writes to a transient 24h Actions artifact only, never the repo/DB; gated by repo variables `COMMUNITY_CRAWL_ENABLED` (default `false`, **ships OFF**) and `COMMUNITY_CRAWL_BUDGET` (threads/run cap) | P2-1 (landed) |
+| [`community-crawl.yml`](../.github/workflows/community-crawl.yml) **PAUSED once `COMMUNITY_CRAWL_ENABLED` is `false`** | daily 07:13 UTC, bounded | no | year-deep Reddit top-post walker (RSS `t=year` feed, real ceiling ~100 posts/sub) + bounded home-relay full-tree fetch; writes to a transient 24h Actions artifact only, never the repo/DB; gated by repo variables `COMMUNITY_CRAWL_ENABLED` (default `false`, **ships OFF**) and `COMMUNITY_CRAWL_BUDGET` (threads/run cap) | P2-1 (landed) |
 | [`community-inbox.yml`](../.github/workflows/community-inbox.yml) | every 30 min | no | reads Marjorie's Gmail (Reddit alert/reply mail, DKIM-verified) → `engagement_lead`; also parses founder `posted <id>`/`skip <id>` replies | P1-1 (landed) |
 | [`community-mailer.yml`](../.github/workflows/community-mailer.yml) | daily 15:36 UTC (after the Community Answerer desk) + a bounded 21:12 UTC replies-waiting second send (`reply_to_us` leads only) | no | reads `engagement_lead` rows the Answerer desk drafted (`status='drafted'`) → sends the daily "Community Tasks" HTML email (paste-ready drafts, one-click ack/skip links via `/api/community/ack`, P1-5) → marks each lead `status='emailed'`; degrades to a clean no-op when `SUPABASE_*`/`COMMUNITY_ACK_SECRET`/`MARJORIE_EMAIL`+`GMAIL_APP_PASSWORD` are unset | P1-6 (landed) |
-| [`community-awareness-scan.yml`](../.github/workflows/community-awareness-scan.yml) | every 20 minutes (minutes 7, 27, 47; jittered) | no | awareness image-reply lane discovery: many tiny anonymous runs, 2 RSS requests each, rotating through per-sub hot+new and search feeds from `scripts/community/awareness-subs.json` (cursor + 429 cooldowns in `awareness_source_state`; never a Reddit API key) → filters → `engagement_lead(kind='awareness_reply', status='new')` with a validated share-card `image_ref`; kill switch repo variable `AWARENESS_LANE_ENABLED=false` | owner direction 2026-10-01 |
-| [`community-awareness-deliver.yml`](../.github/workflows/community-awareness-deliver.yml) | after each `community-draft-replies` success (every 3 hours) | no | picks ≤5 drafted awareness leads (≤3 per sub/day, 4 for r/TaylorSwift and r/swifties, ≤15/day), posts two Discord messages each (the bare thread link + ✅/❌ reaction footer, then the reply alone in a code box; no batch header), marks them `delivered`; the owner posts every reply. Replies are **text-only by default** — the share-card PNG is attached to the first message only when the drafting step set an `image_ref` for that lead AND the sub allows image comments (#4767) | owner direction 2026-10-01; text-only default #4767 |
+| [`community-awareness-scan.yml`](../.github/workflows/community-awareness-scan.yml) **PAUSED** | every 20 minutes (minutes 7, 27, 47; jittered) | no | awareness image-reply lane discovery: many tiny anonymous runs, 2 RSS requests each, rotating through per-sub hot+new and search feeds from `scripts/community/awareness-subs.json` (cursor + 429 cooldowns in `awareness_source_state`; never a Reddit API key) → filters → `engagement_lead(kind='awareness_reply', status='new')` with a validated share-card `image_ref`; kill switch repo variable `AWARENESS_LANE_ENABLED=false` | owner direction 2026-10-01 |
+| [`community-awareness-deliver.yml`](../.github/workflows/community-awareness-deliver.yml) **PAUSED** | after each `community-draft-replies` success (every 3 hours) | no | picks ≤5 drafted awareness leads (≤3 per sub/day, 4 for r/TaylorSwift and r/swifties, ≤15/day), posts two Discord messages each (the bare thread link + ✅/❌ reaction footer, then the reply alone in a code box; no batch header), marks them `delivered`; the owner posts every reply. Replies are **text-only by default** — the share-card PNG is attached to the first message only when the drafting step set an `image_ref` for that lead AND the sub allows image comments (#4767) | owner direction 2026-10-01; text-only default #4767 |
 | [`theory-miner.yml`](../.github/workflows/theory-miner.yml) | daily 08:20 UTC (after `community-crawl.yml`) | yes (Haiku 4.5 extract, `apps/worker/src/extract/theory-haiku-client.ts`'s forced `record_fan_theories` tool) | downloads the latest successful `community-crawl.yml` run's transient artifact (`gh run download`, since this is a separately scheduled workflow, not a `workflow_run` trigger); one Haiku call per post+comment bundle; every theory screened (`screenTopic()`) before `fan_theory_candidate` upsert, deduped by `theory_key`; a redline hit is never stored at all (no "written but unservable" state, unlike `current_item`/`fan_signal`); has nothing to mine while `COMMUNITY_CRAWL_ENABLED` stays off, which is a clean no-op, not a failure | P2-2 (landed) |
 | [`theory-promote.yml`](../.github/workflows/theory-promote.yml) | weekly, Sunday 09:45 UTC | no (deterministic merge — see `apps/worker/src/extract/theory-promote.ts`'s header for why this is not the Opus call the plan's §4 table originally described) | reads `fan_theory_candidate` rows `status='candidate'`, merges near-duplicates via the existing name-similarity + symbol-overlap rule (`theory-match.ts`), promotes clusters with `mention_count >= 3` (and stance not `debunked_by_fans`) into `live_theory` (origin='fan', persistent=true, carries `track_slug` — added by P2-6, see below); merged rows marked `status='merged'`, rejected/held clusters marked accordingly; degrades to a clean no-op when `SUPABASE_*` are unset | P2-3 (landed) |
 | [`theory-weaving-intake.yml`](../.github/workflows/theory-weaving-intake.yml) | weekly, Sunday 09:52 UTC (after `theory-promote.yml`) | no (deterministic — reads `live_theory`, no model call) | reads `live_theory` rows `origin='fan'`, `persistent=true`, `track_slug is not null`, not `debunked`, `mention_count >= 8` (a higher bar than P2-3's own `mention_count >= 3` promotion floor — see the script's header for why); files one `intake`-labeled GitHub issue per not-already-filed theory (fingerprint-deduped the same fail-closed way as `appearance-discovery`) pointing Content Shift at `docs/content-ops/theory-weaving.md`'s mainstream-coverage sourcing bar — a LEAD, never a song-page edit; degrades to a clean no-op when `SUPABASE_*` are unset | P2-6 (landed) |
@@ -383,7 +412,7 @@ runs in CI as `npm run check:routines` to enforce their routine invariants.
 
 | Routine | Cadence (UTC) | Model | Charter | Prompt file |
 |---|---|---|---|---|
-| The Vault Run (orchestrator, all six lanes) | daily 16:07 | Opus 4.8 | [`agents/vault-run-plan.md`](agents/vault-run-plan.md) | [`vault-run.md`](agents/runner-prompts/vault-run.md) + [`vault-lanes/`](agents/runner-prompts/vault-lanes/) |
+| The Vault Run (orchestrator, all six lanes) | daily, home clock from 16:07 (cron is the backup) | Opus 4.8 | [`agents/vault-run-plan.md`](agents/vault-run-plan.md) | [`vault-run.md`](agents/runner-prompts/vault-run.md) + [`vault-lanes/`](agents/runner-prompts/vault-lanes/) |
 | Content Shift | daily 17:00 | Opus 4.8 | [`agents/content-shift.md`](agents/content-shift.md) | [`content-shift-run.md`](agents/runner-prompts/content-shift-run.md) |
 | Answerer | daily 13:50 | Opus 4.8 | *none* | [`answerer.md`](agents/runner-prompts/answerer.md) |
 | Photo Enrichment worker | daily 06:21 | Sonnet 5 | *none* | [`photo-enrichment-worker.md`](agents/runner-prompts/photo-enrichment-worker.md) |
@@ -392,8 +421,8 @@ runs in CI as `npm run check:routines` to enforce their routine invariants.
 | Stylist | Sun 16:33 | Sonnet 5 | *none* | [`stylist.md`](agents/runner-prompts/stylist.md) |
 | News Triage | daily 15:40, dispatched by the home clock (`scripts/ops/clock-table.json`, no cron) | Opus 4.8 (T-3 trial: Sonnet 5, pending account access — `docs/agents/runners.md` § News Triage) | *none* | [`news-triage.md`](agents/runner-prompts/news-triage.md) |
 | Lex depth | **disabled** (warm spare) | Opus 4.8 | *none* | [`lex-depth.md`](agents/runner-prompts/lex-depth.md) |
-| Community Answerer — engagement drafts (P1-4, `routine-community-answerer.yml`) | daily 14:46 (after `community-scan.yml`, P1-2) | Sonnet 5 (§8-Q4) | [`community-answerer.md`](agents/community-answerer.md) | [`community-answerer.md`](agents/runner-prompts/community-answerer.md) |
-| Awareness reply drafter — image replies (`community-draft-replies.yml`, P1-10; no longer an agentic routine) | every 3 hours, 22 min after each awareness scan (minute 41); `scripts/community/draft-replies.mjs` makes one single-shot call per lead (<=6 a run) through the subscription wrapper at P3 (limit-gate pause), thread text transient and never stored | Sonnet 5.5 | [`community-answerer.md`](agents/community-answerer.md) (hard rails) | [`awareness-answerer.md`](agents/runner-prompts/awareness-answerer.md) |
+| **PAUSED** Community Answerer — engagement drafts (P1-4, `routine-community-answerer.yml`) | daily 14:46 (after `community-scan.yml`, P1-2) | Sonnet 5 (§8-Q4) | [`community-answerer.md`](agents/community-answerer.md) | [`community-answerer.md`](agents/runner-prompts/community-answerer.md) |
+| **PAUSED** Awareness reply drafter — image replies (`community-draft-replies.yml`, P1-10; no longer an agentic routine) | every 3 hours, 22 min after each awareness scan (minute 41); `scripts/community/draft-replies.mjs` makes one single-shot call per lead (<=6 a run) through the subscription wrapper at P3 (limit-gate pause), thread text transient and never stored | Sonnet 5.5 | [`community-answerer.md`](agents/community-answerer.md) (hard rails) | [`awareness-answerer.md`](agents/runner-prompts/awareness-answerer.md) |
 
 ⚠️ **The six standalone lanes above run *in addition to* the Vault Run built
 to replace them** — Phase 4 never landed, so Rumor Desk content lands daily

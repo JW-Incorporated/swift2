@@ -15,7 +15,7 @@
 # `new` for the next run. The subscription token is exposed to the drafting
 # step only. Nothing here posts anywhere; the owner pastes every reply.
 #
-# Kill switch: the repo variable AWARENESS_LANE_ENABLED=false.
+# Kill switch: the repo variable AWARENESS_LANE_ENABLED. Runs only while it is `true`.
 name: community-draft-replies
 
 on:
@@ -33,6 +33,8 @@ permissions:
 
 jobs:
   draft:
+    # Paused 2026-12-12 unless AWARENESS_LANE_ENABLED is 'true' (docs/AUTOMATION.md "Paused lanes").
+    if: vars.AWARENESS_LANE_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

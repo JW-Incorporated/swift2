@@ -1,17 +1,12 @@
 // Upstream-failure classification + bounded retry for source fetches. A single
-// flaky feed (YouTube emits transient 404s, 429s and 5xx) must not redden the
-// whole run; the ingest stage downgrades these to warnings.
+// flaky feed (YouTube emits transient 404s, 429s and 5xx) is worth another try;
+// a 403 is a block, not a blip, so it is not.
 
 const UPSTREAM_ERROR =
   /Status code (404|408|429|5\d\d)|HTTP (404|408|429|5\d\d)|ENOTFOUND|ECONNRESET|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|socket hang up|fetch failed|timed? ?out/i;
 
 export function isUpstreamError(err: unknown): boolean {
   return UPSTREAM_ERROR.test(err instanceof Error ? err.message : String(err));
-}
-
-// A 403 is a block, not a blip: never retried, but still a source-level failure.
-export function isBlockedError(err: unknown): boolean {
-  return /Status code 403|HTTP 403/i.test(err instanceof Error ? err.message : String(err));
 }
 
 export interface RetryOptions {

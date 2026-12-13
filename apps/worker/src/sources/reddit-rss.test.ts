@@ -84,14 +84,13 @@ describe('fetchSubredditRss', () => {
     expect(url).toContain('/r/SwiftlyNeutral/top/.rss?t=day');
   });
 
-  it('backs off on 429 — returns empty, never retries', async () => {
+  it('reports a 429 as a failed fetch and never retries', async () => {
     const fetchImpl = vi.fn().mockResolvedValueOnce(textResponse('rate limited', 429));
-    const items = await fetchSubredditRss('TaylorSwift', 'new', fetchImpl);
-    expect(items).toEqual([]);
+    await expect(fetchSubredditRss('TaylorSwift', 'new', fetchImpl)).rejects.toThrow(/HTTP 429/);
     expect(fetchImpl).toHaveBeenCalledTimes(1); // no retry-storm
   });
 
-  it('throws on a non-429 non-2xx so run-cycle can log+isolate it', async () => {
+  it('throws on a 404 so run-cycle can log+isolate it', async () => {
     const fetchImpl = vi.fn().mockResolvedValueOnce(textResponse('gone', 404));
     await expect(fetchSubredditRss('NotARealSub', 'new', fetchImpl)).rejects.toThrow(/404/);
   });

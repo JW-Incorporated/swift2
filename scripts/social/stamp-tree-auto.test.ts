@@ -2,17 +2,20 @@
 // check-drafts gate passes over ALL given files, signs a digest of the media
 // bytes, refuses a draft scheduled > 48h after the stamp, scrubs credentials
 // from the checker's env, and a refusal writes nothing.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it, vi } from 'vitest';
+import sharp from 'sharp';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runCheckDrafts, scrubbedEnv, stampTreeAuto } from './stamp-tree-auto.mjs';
 import { approvalStatus, mediaDigest } from './lib/queue.mjs';
 import { buildDraftInputs } from './lib/draft-inputs.mjs';
 import { igUsablePhotos } from './lib/photo-dimensions.mjs';
+import { mediaReader } from './lib/media-file.mjs';
 import { readJsonDir } from './lib/social-fs.mjs';
-import { firstWord } from './check-drafts.mjs';
-import { loadStrategyParams } from './lib/strategy-params.mjs';
+import { VIDEO_LIBRARY_RELATIVE } from './lib/video-library.mjs';
 
 const KEY = 'test-key';
 const AT = '2026-10-09T12:00:00.000Z';
@@ -166,113 +169,124 @@ describe('runCheckDrafts — credentials never reach the checker (L8)', () => {
   });
 });
 
-// One REAL draft pair through the REAL check-drafts CLI. Built the way
-// tree-daily-draft.md says to (the pre-compute's never-used photo on BOTH
-// halves), written briefly into the real social/queue/, stamped with the real
-// runCheckDrafts, then removed. The stamper's own writes are captured, not applied.
+// One draft pair through the REAL check-drafts CLI, against FIXTURE data. Built the
+// way tree-daily-draft.md says to: the pre-compute's never-used photo on both halves.
 //
-// The pre-compute is fed the LIVE queue (issue #6686): with `queue: []` it
-// handed back a photo a real queued draft was already using, and the real
-// gate's queue-vs-queue reuse rules (L001, founder rule #5990) then refused
-// the stamp — the publish gate went red on what was in social/queue/ that day,
-// not on anything about the stamper. The gate reads the real social/queue/
-// directory by its own ROOT, so the pair has to be written there (its names
-// carry the pid and are removed in `finally`); staying immune to what else is
-// queued is therefore the pick's job, exactly as it is the drafter's.
+// This used to write the pair into the live social/queue/ and be judged against the
+// live queue, posted history, photo library and (for posted photos not yet in the
+// committed fingerprint ledger) LFS downloads. So `main` went red on whatever had
+// been posted that week: photo reuse (#6686), the first-word cap (#7609), and 30s
+// timeouts once enough photos needed downloading. The live data has its own gates:
+// `npm run validate:social` in CI (schema, libraries, fingerprint ledger format), and
+// check-drafts on every social-draft PR (photo reuse, openings, same-picture).
+//
+// check-drafts finds its data from its own location, so the fixture root links the
+// repo's code and node runs it with --preserve-symlinks: the same files, unmodified,
+// see the fixture's social/ and apps/web/public/ instead of the repo's.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const NETWORK_EXIT = 97;
+const NO_NETWORK = `data:text/javascript,globalThis.fetch=()=>process.exit(${NETWORK_EXIT})`;
 const critique = { v: 1, scores: { onStrategy: 5, onVoice: 4, specific: 5, mediaEarnsItsPlace: 4, notEmbarrassed: 5 }, total: 23, rationale: 'Executes the calendar slot with the record as the hook; the photo is the era it is about. A dated, checkable number carries it.', rulesChecked: ['L001'], revision: 1 };
 const CALENDAR = '## 2026-10-01 (Thu) — a Speak Now beat\n\n- **`23:00Z` · `heartbeat:era-deep-cut:speak-now-record`** — direction only.\n';
+const LESSONS = '### L001 — never reuse a photo across campaigns\n- **Status:** active\n';
 
-// The first-word diversity cap (#6747) counts a draft's opening word against
-// the LIVE social/posted/ Instagram tail, so ONE hardcoded opener goes red on
-// its own schedule as real posts move on: on 2026-12-11 "the" had opened 3 of
-// the last 7 posted IG items and this test took the whole vault-run publish
-// gate down with it (#7609) — test drift, nothing wrong with the stamper or
-// the gate. So the opener is PICKED here against that same live history,
-// exactly as the photo above is picked against the live queue (#6686): staying
-// immune to what has already shipped is the draft's job, not the gate's.
-//
-// Four distinct opening words cannot all be saturated at once — the window is
-// 7 and the cap is 2, so at most floor(7 / 3) = 2 words can sit at the cap —
-// and the assertion below locks that arithmetic in, so a future tightening of
-// strategy-params fails loudly here instead of drifting red months later.
-const IG_OPENER_SENTENCES = [
-  'the very first album was written by a sixteen year old in her bedroom and it still holds up.',
-  'sixteen years old, a bedroom and a guitar, and the debut she wrote herself still holds up.',
-  'nobody wrote that debut for her. a sixteen year old did, in her bedroom, and it still holds up.',
-  'picture a sixteen year old writing a whole debut album in her bedroom that still holds up today.',
-];
-const IG_BODY_TAIL =
-  ' a debut that went platinum on her own songs, one very loud answer to everyone who doubted it.\n\nlonglivets.com/?era=debut&utm_source=instagram&utm_medium=social&utm_campaign=debut-2007';
-
-/**
- * The first candidate opener still under the live first-word cap, or null.
- * `posted` is readJsonDir(social/posted) — the same ledger
- * recentInstagramPosted() reads, ordered and windowed the same way.
- */
-function pickIgBody(posted: Array<{ data: Record<string, unknown> }>, openers: { firstWordWindow: number; firstWordMaxRepeats: number }) {
-  const recentFirstWords = posted
-    .map((p) => p.data as { platform?: string; postedAt?: string; body?: string })
-    .filter((d) => d.platform === 'instagram')
-    .sort((a, b) => new Date(a.postedAt ?? 0).getTime() - new Date(b.postedAt ?? 0).getTime())
-    .slice(-openers.firstWordWindow)
-    .map((d) => firstWord(d.body));
-  const sentence = IG_OPENER_SENTENCES.find(
-    (s) => recentFirstWords.filter((w) => w === firstWord(s)).length <= openers.firstWordMaxRepeats,
-  );
-  return sentence ? sentence + IG_BODY_TAIL : null;
-}
+const photo = (id: string) => ({
+  id,
+  mediaPath: `/social/library/photos/${id}.png`,
+  width: 64,
+  height: 64,
+  credit: 'A Photographer (CC BY 2.0), via Wikimedia Commons',
+  source: `https://commons.wikimedia.org/wiki/File:${id}.png`,
+  alt: `Taylor Swift on stage with an acoustic guitar in 2007, ${id}.`,
+  tags: ['fan-photo', 'debut'],
+});
+// Three free ones: the pre-compute sets two aside (the calendar beat's and the spare event photo).
+const LIBRARY = ['debut-posted', 'debut-queued', 'debut-free-1', 'debut-free-2', 'debut-free-3'].map(photo);
+const shipped = (id: string, platform: string, campaign: string, extra = {}) => {
+  const p = photo(id);
+  return { platform, lane: 'calendar', campaign, body: `${id} ${platform} ${campaign}`, media: [p.mediaPath], mediaKind: 'photo', photoId: id, mediaCredit: p.credit, mediaSource: p.source, altText: [p.alt], ...extra };
+};
 
 describe('stampTreeAuto — a real passing draft through the real check-drafts', () => {
-  it('stamps a drafter-happy-path pair, and the stamp verifies against the real media bytes', async () => {
-    const library = JSON.parse(readFileSync(path.join(ROOT, 'social', 'photo-library.json'), 'utf8')).photos;
-    const queueDir = path.join(ROOT, 'social', 'queue');
-    const posted = await readJsonDir(path.join(ROOT, 'social', 'posted'));
-    const liveQueue = await readJsonDir(queueDir);
-    const { usable } = await igUsablePhotos(library, path.join(ROOT, 'apps', 'web', 'public'));
-    const inputs = buildDraftInputs({ now: '2026-10-01T11:00:00Z', library, igUsable: usable, calendarMd: CALENDAR, lessonsMd: readFileSync(path.join(ROOT, 'social', 'lessons.md'), 'utf8'), posted, queue: liveQueue, openDrafts: [], closedPrs: [], intents: [], intakeIssues: [] });
-    const photo = inputs.photos.eras.debut.next;
-    // Null only if the debut era has no never-used, IG-sized photo left at all — a library
-    // problem, not a stamper one; say so instead of dying on `photo.media`.
-    expect(photo, 'the pre-compute has no never-used debut photo left for this test to draft with').toBeTruthy();
-    // The regression itself: the pick must not be a photo the live queue already holds.
-    const queuedMedia = new Set(liveQueue.flatMap((q) => ((q.data as { media?: string[] }).media ?? []).map(String)));
-    expect(photo.media.filter((m: string) => queuedMedia.has(m)), 'pre-compute pick collides with a live queued draft (#6686)').toEqual([]);
-    const base = { lane: 'calendar', campaign: 'heartbeat:era-deep-cut:debut-2007-2026-10-01', scheduledAt: '2026-10-01T23:00:00Z', media: photo.media, mediaKind: 'photo', photoId: photo.photoId, photoEra: 'debut', mediaCredit: photo.mediaCredit, mediaSource: photo.mediaSource, altText: photo.altText, why: 'Calendar 10-01 beat; one never-used debut photo from the pre-compute on both halves of the pair.', critique };
-    const openers = loadStrategyParams(ROOT).openers;
-    // Proof the candidate list cannot saturate: more distinct opening words than
-    // the cap can ever block at once (see IG_OPENER_SENTENCES).
-    const distinctOpeners = new Set(IG_OPENER_SENTENCES.map((s) => firstWord(s)));
-    expect(
-      distinctOpeners.size,
-      'the opener candidates no longer outnumber the words the first-word cap can block — add another candidate on a new first word',
-    ).toBeGreaterThan(Math.floor(openers.firstWordWindow / (openers.firstWordMaxRepeats + 1)));
-    const igBody = pickIgBody(posted, openers);
-    expect(igBody, 'every candidate opener is at the first-word cap against the live posted history (#7609)').toBeTruthy();
-    const ig = { ...base, platform: 'instagram', body: igBody as string };
-    const x = { ...base, platform: 'x', body: 'Sixteen, a guitar, and a self-titled debut that went platinum. Every song still on the record is hers. https://longlivets.com/?era=debut&utm_source=x&utm_medium=social&utm_campaign=debut-2007' };
-    // Pid-scoped so a leftover from a crashed run can never be mistaken for this run's pair.
-    const names = [`zz-p3a-real-${process.pid}-ig.json`, `zz-p3a-real-${process.pid}-x.json`];
-    mkdirSync(queueDir, { recursive: true });
-    try {
-      writeFileSync(path.join(queueDir, names[0]), JSON.stringify(ig, null, 2) + '\n');
-      writeFileSync(path.join(queueDir, names[1]), JSON.stringify(x, null, 2) + '\n');
-      const writes = new Map<string, string>();
-      const result = stampTreeAuto(names, { pr: 99, at: '2026-10-01T12:00:00.000Z', message: 'test', key: KEY, writeFileImpl: (p: string, t: string) => void writes.set(path.basename(p), t) });
-      expect(result.reason ?? '').toBe('');
-      expect(result.ok).toBe(true);
-      expect([...writes.keys()].sort()).toEqual([...names].sort());
-      const stamped = JSON.parse(writes.get(names[1]) as string);
-      const readReal = (m: string) => {
-        try {
-          return readFileSync(path.join(ROOT, 'apps', 'web', 'public', m));
-        } catch {
-          return null;
-        }
-      };
-      expect(approvalStatus(stamped, { key: KEY, readMedia: readReal })).toEqual({ ok: true, kind: 'tree-auto' });
-    } finally {
-      for (const n of names) rmSync(path.join(queueDir, n), { force: true });
+  let root: string;
+  const links = ['scripts', 'packages', 'node_modules'];
+  const social = (...p: string[]) => path.join(root, 'social', ...p);
+  const writeJson = (p: string, data: unknown) => writeFileSync(p, JSON.stringify(data, null, 2) + '\n');
+  const NAMES = ['draft-ig.json', 'draft-x.json'];
+
+  beforeEach(async () => {
+    root = realpathSync(mkdtempSync(path.join(tmpdir(), 'stamp-tree-auto-')));
+    for (const dir of links) symlinkSync(path.join(ROOT, dir), path.join(root, dir), process.platform === 'win32' ? 'junction' : 'dir');
+    for (const dir of ['queue', 'posted', 'library']) mkdirSync(social(dir), { recursive: true });
+    const photos = path.join(root, 'apps', 'web', 'public', 'social', 'library', 'photos');
+    mkdirSync(photos, { recursive: true });
+    // Genuinely different pictures (seeded 12x12 colour grids), so the same-picture check (#5990) has something to compare.
+    let state = 7;
+    const nextByte = () => (state = (Math.imul(state, 1664525) + 1013904223) >>> 0) >>> 24;
+    for (const p of LIBRARY) {
+      const cells = Buffer.from(Array.from({ length: 12 * 12 * 3 }, nextByte));
+      await sharp(cells, { raw: { width: 12, height: 12, channels: 3 } }).resize(64, 64, { kernel: 'cubic' }).png().toFile(path.join(photos, `${p.id}.png`));
     }
+    writeJson(social('photo-library.json'), { photos: LIBRARY });
+    writeJson(path.join(root, VIDEO_LIBRARY_RELATIVE), { videos: [] });
+    writeFileSync(social('lessons.md'), LESSONS);
+    for (const platform of ['instagram', 'x']) {
+      writeJson(social('posted', `old-${platform}.json`), shipped('debut-posted', platform, 'thread:old:posted', { postedAt: '2026-09-20T00:00:00Z' }));
+      writeJson(social('queue', `waiting-${platform}.json`), shipped('debut-queued', platform, 'thread:other:queued', { scheduledAt: '2026-10-02T23:00:00Z' }));
+    }
+  });
+
+  afterEach(() => {
+    // Links go first, by themselves: the recursive delete must never see into the repo.
+    for (const dir of links) unlinkSync(path.join(root, dir));
+    rmSync(root, { recursive: true, force: true });
+  });
+
+  async function draftPair(photoOverride?: ReturnType<typeof photo>) {
+    const posted = await readJsonDir(social('posted'));
+    const queue = await readJsonDir(social('queue'));
+    const { usable } = await igUsablePhotos(LIBRARY, path.join(root, 'apps', 'web', 'public'));
+    const inputs = buildDraftInputs({ now: '2026-10-01T11:00:00Z', library: LIBRARY, igUsable: usable, calendarMd: CALENDAR, lessonsMd: LESSONS, posted, queue, openDrafts: [], closedPrs: [], intents: [], intakeIssues: [] });
+    const next = inputs.photos.eras.debut.next;
+    const pick = photoOverride
+      ? { photoId: photoOverride.id, media: [photoOverride.mediaPath], mediaCredit: photoOverride.credit, mediaSource: photoOverride.source, altText: [photoOverride.alt] }
+      : { photoId: next.photoId, media: next.media, mediaCredit: next.mediaCredit, mediaSource: next.mediaSource, altText: next.altText };
+    const base = { lane: 'calendar', campaign: 'heartbeat:era-deep-cut:debut-2007-2026-10-01', scheduledAt: '2026-10-01T23:00:00Z', mediaKind: 'photo', photoEra: 'debut', ...pick, why: 'Calendar 10-01 beat; one never-used debut photo from the pre-compute on both halves of the pair.', critique };
+    writeJson(social('queue', NAMES[0]), { ...base, platform: 'instagram', body: 'the very first album was written by a sixteen year old in her bedroom and it still holds up. a debut that went platinum on her own songs, one very loud answer to everyone who doubted it.\n\nlonglivets.com/?era=debut&utm_source=instagram&utm_medium=social&utm_campaign=debut-2007' });
+    writeJson(social('queue', NAMES[1]), { ...base, platform: 'x', body: 'Sixteen, a guitar, and a self-titled debut that went platinum. Every song still on the record is hers. https://longlivets.com/?era=debut&utm_source=x&utm_medium=social&utm_campaign=debut-2007' });
+    return pick.photoId;
+  }
+
+  /** The real runCheckDrafts, with only the script path and node flags pointed at the fixture root. */
+  const fixtureGate = (relPaths: string[], opts: Record<string, unknown>) =>
+    runCheckDrafts(relPaths, {
+      ...opts,
+      spawnImpl: (node: string, [script, ...args]: string[], spawnOpts: object) => {
+        expect(path.resolve(script)).toBe(path.join(ROOT, 'scripts', 'social', 'check-drafts.mjs'));
+        const result = spawnSync(node, ['--preserve-symlinks', '--preserve-symlinks-main', '--import', NO_NETWORK, path.join(root, 'scripts', 'social', 'check-drafts.mjs'), ...args], { ...spawnOpts, encoding: 'utf8' });
+        expect(result.status, 'check-drafts reached for the network; the fixture must hold everything it reads').not.toBe(NETWORK_EXIT);
+        return result;
+      },
+    });
+  const stamp = () => stampTreeAuto(NAMES, { pr: 99, at: '2026-10-01T12:00:00.000Z', message: 'test', key: KEY, root, checkDraftsImpl: fixtureGate });
+
+  it('stamps a drafter-happy-path pair, and the stamp verifies against the real media bytes', async () => {
+    // The pick avoids both the posted photo and the one another campaign has queued (#6686).
+    expect(await draftPair()).toMatch(/^debut-free-/);
+    const result = stamp();
+    expect(result.reason ?? '').toBe('');
+    expect(result.stamped).toEqual(NAMES.map((n) => `social/queue/${n}`));
+    for (const name of NAMES) {
+      const stamped = JSON.parse(readFileSync(social('queue', name), 'utf8'));
+      expect(approvalStatus(stamped, { key: KEY, readMedia: mediaReader(root) })).toEqual({ ok: true, kind: 'tree-auto' });
+    }
+  });
+
+  it('the same pair is refused when its photo is already queued, and nothing is stamped (the gate really read the fixture)', async () => {
+    await draftPair(LIBRARY[1]);
+    const result = stamp();
+    expect(result.ok).toBe(false);
+    expect(result.reason).toMatch(/check-drafts did not pass[\s\S]*already queued in social\/queue\/waiting-/);
+    for (const name of NAMES) expect(JSON.parse(readFileSync(social('queue', name), 'utf8')).approval).toBeUndefined();
   });
 });

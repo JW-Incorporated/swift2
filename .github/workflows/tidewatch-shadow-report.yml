@@ -24,7 +24,8 @@ permissions: {}
 
 jobs:
   report:
-    if: github.ref == 'refs/heads/main'
+    # Paused 2026-12-12 unless TIDEWATCH_REPORT_ENABLED is 'true' (docs/AUTOMATION.md "Paused lanes").
+    if: vars.TIDEWATCH_REPORT_ENABLED == 'true' && (github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Only to read DISCORD_MARJORIE_WEBHOOK_URL, as marjorie-status.yml's render job does.

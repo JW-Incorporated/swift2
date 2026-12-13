@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   detect:
+    # Paused 2026-12-12 unless MERCH_EXTRAS_ENABLED is 'true' (docs/AUTOMATION.md "Paused lanes").
+    if: vars.MERCH_EXTRAS_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
