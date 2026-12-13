@@ -71,6 +71,10 @@ export function storyFault(story, { wholePage = false } = {}) {
   return mark ? `says "${mark[0].replace(/^ · /, '')}" where the film would show it` : null;
 }
 
+/** `storyFault`, and what whoever ordered the film wants kept off the page besides: `archive.closed(story)` says why, or null. */
+const cardStoryFault = (story, archive) =>
+  storyFault(story) ?? (story && archive.closed?.(story)) ?? null;
+
 /**
  * Why a card seen on screen may not be there, or null, from the id the site gives it. A door to a thread is
  * a feature of the site; a look from The Runway and a clue are looked up; anything else must be a settled story.
@@ -90,7 +94,7 @@ export function cardFault(id, archive) {
     const topic = blockedTopic(`${dot.label}. ${dot.detail ?? ''}`, { song: true });
     return topic ? `touches ${topic.topic}: "${topic.match[0].trim()}"` : null;
   }
-  return storyFault(archive.stories.get(id));
+  return cardStoryFault(archive.stories.get(id), archive);
 }
 
 /** Why a fan theory may not be named, or null: only one that came true, on her word, may. */
@@ -106,7 +110,7 @@ const openTopic = (title) => {
 export const unfitTitles = (archive) =>
   new Map(
     [
-      ...[...archive.stories.values()].map((story) => [story.title, storyFault(story)]),
+      ...[...archive.stories.values()].map((story) => [story.title, cardStoryFault(story, archive)]),
       ...archive.theories.map((theory) => [
         theory.title,
         openTheory(theory) ?? openTopic(theory.title),

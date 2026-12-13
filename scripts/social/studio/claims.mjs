@@ -18,13 +18,13 @@ const OTHER = new Set(
 );
 const DAY_MS = 86_400_000;
 
-const tokens = (line) =>
+export const tokens = (line) =>
   line
     .toLowerCase()
     .replaceAll('*', '')
     .split(/[^\p{L}\p{N}']+/u)
     .filter(Boolean);
-const counts = (word) =>
+export const counts = (word) =>
   /\p{N}/u.test(word) || MONTHS.includes(word) || COUNTS.includes(word) || OTHER.has(word);
 const numberIn = (words) => {
   for (const word of words) {
@@ -68,15 +68,48 @@ export function distance(from, to, unit) {
   return unit === 'months' ? months : Math.floor(months / 12);
 }
 
-function claimFault(claim, archive) {
+/** "19 years ago today" and "on this day in 2007", on the day the reel goes out. */
+function anniversaryFault(words, date, on) {
+  if (date.slice(5) !== on.slice(5)) return `the story is dated ${date}, not ${on.slice(5)}`;
+  const years = Number(on.slice(0, 4)) - Number(date.slice(0, 4));
+  const said = words.join(' ');
+  return years > 0 && [`${years} years ago today`, `day in ${date.slice(0, 4)}`].includes(said)
+    ? null
+    : `${date} is ${years} years before ${on}`;
+}
+
+/** "This week": every story shown is from the seven days up to `to`. */
+function weekFault(words, to, shown, archive) {
+  if (words.join(' ') !== 'week') return 'it does not say week';
+  if (shown.length === 0) return 'the reel shows no story';
+  const late = shown.find((id) => {
+    const days = distance(archive.stories.get(id)?.date ?? '1900-01-01', to, 'days');
+    return !(days >= 0 && days < 7);
+  });
+  return late ? `${late} is not from that week` : null;
+}
+
+function claimFault(claim, archive, shown) {
   const words = tokens(claim.says);
   if (claim.count) return numberIn(words) === ERAS.length ? null : `there are ${ERAS.length} eras`;
   if (claim.clue) {
     const clue = archive.clues.get(claim.clue);
     if (clue?.confirmed !== true) return `${claim.clue} is not a confirmed clue`;
+    if (claim.at === 'gap') {
+      const real = distance(clue.plant.date, clue.payoff.date, 'days');
+      const said = words.join(' ');
+      return said === `${real} days` || (real === 1 && said === 'one day')
+        ? null
+        : `the clue ran ${real} days`;
+    }
+    if (claim.at === 'words')
+      return indexOfWords(tokens(`${clue.title} ${clue.plant.what} ${clue.payoff.what}`), words) >= 0
+        ? null
+        : 'the clue does not say that';
     const { date } = clue[claim.at];
     return saysDate(words, date) ? null : `the clue's ${claim.at} is dated ${date}`;
   }
+  if (claim.weekTo) return weekFault(words, claim.weekTo, shown, archive);
   const ids = claim.from ? [claim.from, claim.to] : [claim.story];
   const records = ids.map((id) => archive.stories.get(id));
   const bad = records.findIndex((story) => unsettled(story));
@@ -91,6 +124,7 @@ function claimFault(claim, archive) {
       : `${records[0].date} to ${records[1].date} is ${real ?? 'not a whole number of'} ${claim.unit}`;
   }
   const [story] = records;
+  if (claim.on) return anniversaryFault(words, story.date, claim.on);
   if (claim.field === 'date')
     return saysDate(words, story.date) ? null : `the story is dated ${story.date}`;
   return indexOfWords(tokens([story[claim.field]].flat().join(' ')), words) >= 0
@@ -101,6 +135,7 @@ function claimFault(claim, archive) {
 /** Findings for the dates, numbers and distances in a timeline's words. */
 export function claimFindings(reel, archive) {
   const found = [];
+  const shown = Object.values(reel.scenes).flatMap(({ item }) => item ?? []);
   for (const { lines, claims = [] } of reel.text) {
     const said = lines.join(' ').replaceAll('*', '');
     const words = tokens(said);
@@ -108,7 +143,7 @@ export function claimFindings(reel, archive) {
     for (const claim of claims) {
       const part = tokens(claim.says);
       const at = indexOfWords(words, part);
-      const fault = at < 0 ? 'the text does not say it' : claimFault(claim, archive);
+      const fault = at < 0 ? 'the text does not say it' : claimFault(claim, archive, shown);
       if (fault) found.push(`text "${said}" claims "${claim.says}", but ${fault}`);
       else part.forEach((_, n) => backed.add(at + n));
     }

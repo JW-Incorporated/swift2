@@ -19,7 +19,8 @@ const ease = oneOf(['linear', 'in', 'out', 'inOut', 'sine']);
 const part = number(0, 1);
 const px = number(-2000, 20_000);
 
-const OPTIONS = {
+/** Required and optional fields of each scene. The planner adds its drawn pictures here (planner/scenes.mjs). */
+export const OPTIONS = {
   'era-hero': [{ era }, { seconds, drift: px, scale }],
   'era-ride': [{ era }, { start: px, distance, seconds, ease }],
   'era-switch': [{ from: era, to: era }, { seconds }],

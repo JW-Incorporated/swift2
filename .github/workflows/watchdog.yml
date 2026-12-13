@@ -356,6 +356,7 @@ jobs:
             AWARENESS_LANE_ENABLED=${{ vars.AWARENESS_LANE_ENABLED }}
             COMMUNITY_REPLIES_ENABLED=${{ vars.COMMUNITY_REPLIES_ENABLED }}
             COMMUNITY_CRAWL_ENABLED=${{ vars.COMMUNITY_CRAWL_ENABLED }}
+            SOCIAL_REEL_PLANNER_ENABLED=${{ vars.SOCIAL_REEL_PLANNER_ENABLED }}
         run: |
           set -euo pipefail
           # Lanes paused by their switch (scripts/ops/lane-pause.mjs) are not checked:
@@ -495,6 +496,7 @@ jobs:
             AWARENESS_LANE_ENABLED=${{ vars.AWARENESS_LANE_ENABLED }}
             COMMUNITY_REPLIES_ENABLED=${{ vars.COMMUNITY_REPLIES_ENABLED }}
             COMMUNITY_CRAWL_ENABLED=${{ vars.COMMUNITY_CRAWL_ENABLED }}
+            SOCIAL_REEL_PLANNER_ENABLED=${{ vars.SOCIAL_REEL_PLANNER_ENABLED }}
           IS_DAILY: ${{ ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *') && '1' || '0' }}
         run: |
           set -euo pipefail
@@ -1222,6 +1224,32 @@ jobs:
             echo "::warning::check-facebook-crosspost.mjs exited $STATUS - cross-post health is unverified, not clear."
           fi
 
+      # The planner of short videos: its last run failed, it made nothing for
+      # days, or its written scripts run out (docs/social/reel-planner.md). Says
+      # nothing while its switch is off. A check that breaks changes nothing.
+      - name: Reel planner alarm
+        if: (!cancelled()) && ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SOCIAL_REEL_PLANNER_ENABLED: ${{ vars.SOCIAL_REEL_PLANNER_ENABLED }}
+        run: |
+          set -uo pipefail
+          ALERT_TITLE="Watchdog: the reel planner needs a look"
+          STATUS=0
+          node scripts/watchdog/check-reel-planner.mjs --alert-body /tmp/reel-planner.md || STATUS=$?
+          if [ "$STATUS" -eq 1 ]; then
+            scripts/watchdog/upsert-alert.sh open "$ALERT_TITLE" /tmp/reel-planner.md
+          elif [ "$STATUS" -eq 0 ]; then
+            scripts/watchdog/upsert-alert.sh close "$ALERT_TITLE" /tmp/reel-planner.md
+          else
+            echo "::warning::check-reel-planner.mjs exited $STATUS - the planner is unverified, not clear."
+          fi
+
       # Who may approve a social post is a constant in the code, so any merged PR
       # can change it. This compares it with docs/decisions.md once a day.
       - name: Social approval values are the decided ones
@@ -1690,4 +1718,5 @@ jobs:
             AWARENESS_LANE_ENABLED=${{ vars.AWARENESS_LANE_ENABLED }}
             COMMUNITY_REPLIES_ENABLED=${{ vars.COMMUNITY_REPLIES_ENABLED }}
             COMMUNITY_CRAWL_ENABLED=${{ vars.COMMUNITY_CRAWL_ENABLED }}
+            SOCIAL_REEL_PLANNER_ENABLED=${{ vars.SOCIAL_REEL_PLANNER_ENABLED }}
         run: node scripts/ops/clock-dispatch.mjs
