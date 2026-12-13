@@ -45,11 +45,11 @@ describe('the story slot', () => {
     expect(sentTo).toEqual([]);
     expect([await names('queue'), await names('failed')]).toEqual([[`${NAME}.json`], []]);
   });
-  it('is retired at midnight, even one that still had tries left', async () => {
+  it.each([['day', '2027-03-13T15:50:00Z', '2027-03-13T16:00:00Z'], ['pick', '2027-03-13T23:50:00Z', '2027-03-14T00:00:00Z']] as const)('a "%s" story is retired at its end, even one that still had tries left', async (kind, before, end) => {
     adapters.instagram.prepare.mockRejectedValue(new Error('HTTP 500'));
-    await put(await story());
-    await go(at('2027-03-13T23:50:00Z'));
-    const late = await go(at('2027-03-14T00:00:00Z'));
+    await put(await story(kind));
+    await go(at(before));
+    const late = await go(at(end));
     expect(late).toEqual([expect.objectContaining({ kind: 'failed', error: expect.stringContaining('stale') })]);
     expect([sentTo, await names('queue')]).toEqual([[], []]);
   });
@@ -75,7 +75,7 @@ describe('the story slot', () => {
 
   it('a story settled after midnight counts for its own day, so the next one still goes out', async () => {
     adapters.instagram.publish.mockRejectedValueOnce(unclear());
-    await put();
+    await put(await story('pick'));
     await go(at('2027-03-13T23:50:00Z'));
     adapters.instagram.settle.mockResolvedValue({ state: 'live' });
     await go(at('2027-03-14T00:20:00Z'));
@@ -86,7 +86,7 @@ describe('the story slot', () => {
   });
   it('a lost answer nobody can settle ends as "could not be confirmed", never as posted', async () => {
     adapters.instagram.publish.mockRejectedValueOnce(unclear());
-    await put();
+    await put(await story('pick'));
     expect((await go())[0].error).toContain('UNCLEAR, the story may be live');
     expect(kinds(await go(at('2027-03-13T23:40:00Z')))).toEqual({ instagram: 'skipped' });
     const last = await go(at('2027-03-14T00:10:00Z'));
@@ -101,6 +101,26 @@ describe('the story slot', () => {
     expect(formatPostedNotification(last as never)).toBeNull();
     expect(adapters.instagram.publish).toHaveBeenCalledTimes(1);
     expect(await go(at('2027-03-14T00:40:00Z'))).toEqual([]);
+  });
+  it.each([['day', '2027-03-13T15:59:00Z', 2], ['day', '2027-03-13T16:00:00Z', 1], ['day', '2027-03-13T23:30:00Z', 1], ['pick', '2027-03-13T23:30:00Z', 2], ['pick', '2027-03-14T00:00:00Z', 1]] as const)(
+    'a "%s" story whose first try is held from 08:00 UTC is sent a second time at %s: %i send(s) in all', async (kind, second, sends) => {
+      adapters.instagram.publish.mockRejectedValueOnce(unclear());
+      adapters.instagram.settle.mockResolvedValue({ state: 'absent' });
+      await put(await story(kind, { scheduledAt: '2027-03-13T08:00:00Z' }));
+      await go(at('2027-03-13T08:00:00Z'));
+      await go(at('2027-03-13T08:31:00Z'));
+      await go(at(second));
+      expect(adapters.instagram.publish).toHaveBeenCalledTimes(sends);
+    });
+  it('a "day" story that could not be confirmed at 16:05 is never tried again, and the next day still has its place', async () => {
+    adapters.instagram.publish.mockRejectedValueOnce(unclear());
+    await put(await story('day', { scheduledAt: '2027-03-13T08:00:00Z' }));
+    await go(at('2027-03-13T08:00:00Z'));
+    expect(await go(at('2027-03-13T16:05:00Z'))).toEqual([expect.objectContaining({ kind: 'failed', unconfirmed: true })]);
+    for (const iso of ['2027-03-13T16:40:00Z', '2027-03-14T00:40:00Z', '2027-03-14T07:00:00Z']) expect(await go(at(iso))).toEqual([]);
+    await put(await story('pick', { scheduledAt: '2027-03-14T09:00:00Z' }));
+    await go(at('2027-03-14T09:05:00Z'));
+    expect([sentTo, adapters.instagram.publish.mock.calls.length]).toEqual([['instagram'], 2]);
   });
   it('one that could not be confirmed still uses up its place in the week', async () => {
     const old = { mediaKind: 'story', pieceId: 'story-2027-03-12', platform: 'instagram', scheduledAt: '2027-03-12T09:00:00Z', lastAttemptAt: '2027-03-13T00:10:00Z' };
@@ -145,7 +165,7 @@ describe('the story slot', () => {
   it('one not listed at all after its day is over is a plain failure, after a second look', async () => {
     adapters.instagram.publish.mockRejectedValueOnce(unclear());
     adapters.instagram.settle.mockResolvedValue({ state: 'absent' });
-    await put();
+    await put(await story('pick'));
     await go(at('2027-03-13T23:50:00Z'));
     expect(kinds(await go(at('2027-03-14T00:20:00Z')))).toEqual({ instagram: 'skipped' });
     const last = await go(at('2027-03-14T00:51:00Z'));
@@ -210,9 +230,18 @@ describe('the outlets', () => {
     expect(await facebook.publish(ctx, handle)).toEqual({ id: 's1' });
     expect(calls.at(-1)?.body).toEqual({ photo_id: 'p1' });
   });
+  it('Instagram looks at the clock again between the container and the publish', async () => {
+    const calls = meta({ 'POST /ig/media_publish': { id: 'm1' }, 'POST /ig/media': { id: 'c1' }, 'GET /c1?': { status_code: 'FINISHED' } });
+    let now = Date.parse('2027-03-13T15:59:00Z');
+    const ctx = { ...(await ctxAt(SENT)), now: () => now };
+    const handle = await instagram.prepare(ctx);
+    now = Date.parse('2027-03-13T16:00:00Z');
+    await expect(instagram.publish(ctx, handle)).rejects.toThrow('the day of this story is over');
+    expect(calls.filter((c) => c.call.includes('media_publish'))).toEqual([]);
+  });
   it('neither outlet shows anything once the day is over, however long the upload took', async () => {
     const calls = meta({ 'POST ': { id: 'x', success: true, post_id: 'x' } });
-    const ctx = await ctxAt('2027-03-14T00:00:00Z');
+    const ctx = await ctxAt('2027-03-13T16:00:00Z');
     for (const send of [() => instagram.publish(ctx, { containerId: 'c1' }), () => facebook.publish(ctx, { photoId: 'p1' })]) {
       const err = await send().catch((e: Error & { ambiguous?: boolean }) => e) as Error & { ambiguous?: boolean };
       expect(err.message).toContain('the day of this story is over');

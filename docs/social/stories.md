@@ -4,12 +4,12 @@
 
 ## The two kinds
 
-| Kind | Words | Planned for |
+| Kind | Words | Planned for, sent until |
 |---|---|---|
-| `day`, "On this day" | Headline, date and summary of an archive story that happened on this very day of an earlier year, copied. Only stories a carousel may use | 08:00 to 12:00 UTC |
-| `pick`, "This or that" | One of the questions in `PICK_LINES` and the names of two eras. Readers answer with a reply | 08:00 to 20:00 UTC |
+| `day`, "On this day" | Headline, date and summary of an archive story that happened on this very day of an earlier year, copied. Only stories a carousel may use | 08:00 to 12:00 UTC, sent until 16:00 UTC |
+| `pick`, "This or that" | One of the questions in `PICK_LINES` and the names of two eras. Readers answer with a reply | 08:00 to 20:00 UTC, sent until midnight UTC |
 
-**Why these hours.** 08:00 UTC is midnight in California (1 am in summer). Before that it is still the day before in America, and an "on this day" that goes out late runs into the next day there. `validateStoryItem` refuses other hours. The poster runs around the clock, about every 30 minutes (checked 2026-12-13: 400 runs in 8 days, every hour of every day). After a busy run or a retry a story can still go out later than planned, until midnight UTC.
+**Why these hours.** 08:00 UTC is midnight in California (1 am in summer). Before that it is still the day before in America, and an "on this day" that goes out late shows a stale date for most of the next day there (16:00 UTC is 11 am to noon in New York). `validateStoryItem` refuses other hours, and `STORY_HOURS` in `lib/story-item.mjs` is the one place that holds all three limits per kind. The poster runs around the clock, about every 30 minutes (checked 2026-12-13: 400 runs in 8 days, every hour of every day). After a busy run or a retry a story can still go out later than planned, but never after its end: the lane (before it starts), the outlet (again right before the publish) and the poster all read it from the signed `expiresAt`. A story that is over is retired unsent, and one whose answer was lost is `unconfirmed` and never sent again. The day it belongs to (one a day, the week, the look-back) stays the UTC day of `scheduledAt`.
 
 `scripts/social/lib/story-facts.mjs` checks the words when the still is built, in the draft gates and right before sending. So a story does not go out when its archive story was withdrawn or corrected. No words stand in the top and bottom 250 px, which the apps cover; the builder refuses a still that breaks this.
 
@@ -24,7 +24,7 @@ About 236 days of the year have a usable story for `day`.
 
 ## The queue item
 
-`social/queue/story-<day>.json`, `mediaKind: "story"`. The day is the UTC day of `scheduledAt`, and it is the name: a day has one story and one record per platform. `expiresAt` is always the next midnight UTC. `body` is the list of words on the still, for the approval, the judge and the record; it is never sent, because a story has no caption. The picture is a Git LFS file in `apps/web/public/social/library/stories/`, about 0.3 MB.
+`social/queue/story-<day>.json`, `mediaKind: "story"`. The day is the UTC day of `scheduledAt`, and it is the name: a day has one story and one record per platform. `expiresAt` is the end of its kind on that day: 16:00 UTC for `day`, the next midnight UTC for `pick`; any other value is refused. `body` is the list of words on the still, for the approval, the judge and the record; it is never sent, because a story has no caption. The picture is a Git LFS file in `apps/web/public/social/library/stories/`, about 0.3 MB.
 
 ## Slots and switches
 

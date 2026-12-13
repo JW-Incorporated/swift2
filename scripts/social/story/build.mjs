@@ -15,7 +15,7 @@ import { ERA_NAMES } from '../lib/carousel-facts.mjs';
 import { dateLabel } from '../links/text.mjs';
 import { loadArchive } from '../links/stories.mjs';
 import { PICK_NOTE, sourcesOf, storyAlt, storyIssues } from '../lib/story-facts.mjs';
-import { dayOf, endOfDay, storyId, storyPath, storyWords, STORY_KIND, STORY_LABELS, STORY_SIZE, STORY_TARGETS, STORY_TEXT_AREA, validateStoryItem } from '../lib/story-item.mjs';
+import { dayOf, endOf, storyId, storyPath, storyWords, STORY_KIND, STORY_LABELS, STORY_SIZE, STORY_TARGETS, STORY_TEXT_AREA, validateStoryItem } from '../lib/story-item.mjs';
 import { storyPage } from './page.mjs';
 
 const draw = (slides) => renderSlides(slides, { size: STORY_SIZE, page: storyPage, area: STORY_TEXT_AREA });
@@ -43,7 +43,7 @@ export async function buildStory(brief, { archive, render = draw } = {}) {
   const slide = { kind: brief.kind, label: STORY_LABELS[brief.kind], ...SLIDE[brief.kind](brief, archive) };
   const day = dayOf(brief);
   const draft = {
-    mediaKind: STORY_KIND, pieceId: storyId(day), targets: brief.targets ?? STORY_TARGETS, timing: 'dated', scheduledAt: brief.scheduledAt, expiresAt: endOfDay(day),
+    mediaKind: STORY_KIND, pieceId: storyId(day), targets: brief.targets ?? STORY_TARGETS, timing: 'dated', scheduledAt: brief.scheduledAt, expiresAt: endOf(day, brief.kind),
     body: storyWords(slide), ...Object.fromEntries(['campaign', 'why', 'critique'].filter((k) => brief[k]).map((k) => [k, brief[k]])),
     media: [storyPath(storyId(day))], altText: [storyAlt(slide)], slides: [slide], sources: sourcesOf(slide),
   };

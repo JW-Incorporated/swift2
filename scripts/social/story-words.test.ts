@@ -9,7 +9,7 @@ import { contentHash, mediaUrlFor } from './lib/queue.mjs';
 import { validateQueueItem } from './lib/queue-schema.mjs';
 import { hasOwnLane } from './lib/reel-item.mjs';
 import { storyIssues } from './lib/story-facts.mjs';
-import { endOfDay, storyWords, validateStoryItem } from './lib/story-item.mjs';
+import { endOf, storyWords, validateStoryItem } from './lib/story-item.mjs';
 import { judgeStory, storyEvidence } from './lib/story-judge.mjs';
 import { archive, AT, STILL, story, type Story } from './lib/story-test-item.ts';
 import { loadStrategyParams, mergeParams } from './lib/strategy-params.mjs';
@@ -33,6 +33,7 @@ describe('the shape', () => {
   it.each([
     ['another name than its day', { pieceId: 'story-2027-03-14' }, 'pieceId'],
     ['a life beyond its day', { expiresAt: '2027-03-15T00:00:00.000Z' }, 'expiresAt'],
+    ['the old end of the day, for "on this day"', { expiresAt: '2027-03-14T00:00:00.000Z' }, '2027-03-13T16:00:00.000Z'],
     ['no end at all', { expiresAt: undefined }, 'expiresAt'],
     ['a timing that may wait', { timing: 'evergreen' }, 'expiresAt'],
     ['an unknown target', { targets: ['tiktok'] }, 'targets'],
@@ -53,7 +54,7 @@ describe('the shape', () => {
   });
   it('counts the day in UTC, whatever zone the time is written in', async () => {
     expect((await story('pick', { scheduledAt: '2027-03-13T23:00:00-11:00' })).pieceId).toBe('story-2027-03-14');
-    expect(endOfDay('2027-12-31')).toBe('2028-01-01T00:00:00.000Z');
+    expect([endOf('2027-12-31', 'pick'), endOf('2027-12-31', 'day')]).toEqual(['2028-01-01T00:00:00.000Z', '2027-12-31T16:00:00.000Z']);
   });
   it('signs every word and the picture, comes from the LFS host, and is no photo post', async () => {
     const item = await story();
