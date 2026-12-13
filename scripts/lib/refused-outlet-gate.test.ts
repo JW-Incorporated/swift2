@@ -43,14 +43,22 @@ const clean = {
         reportedBy: 'Billboard',
         url: 'https://www.billboard.com/a-story/',
         note: 'Billboard cited two people with knowledge of the plans.',
-        resolution: { on: '2026-01-01', url: 'https://www.nbcnews.com/a-story', outlet: 'NBC News' },
+        resolution: {
+          on: '2026-01-01',
+          url: 'https://www.nbcnews.com/a-story',
+          outlet: 'NBC News',
+        },
       },
     ],
   },
 };
 const withRow = (change: Record<string, unknown>) => ({ ...clean, ...change });
-const withMoment = (change: Record<string, unknown>) => ({ ...clean, moment: { ...clean.moment, ...change } });
-const withRumor = (change: Record<string, unknown>) => withMoment({ rumors: [{ ...clean.moment.rumors[0], ...change }] });
+const withMoment = (change: Record<string, unknown>) => ({
+  ...clean,
+  moment: { ...clean.moment, ...change },
+});
+const withRumor = (change: Record<string, unknown>) =>
+  withMoment({ rumors: [{ ...clean.moment.rumors[0], ...change }] });
 
 describe('refusedOutletFindings', () => {
   it('passes a row that cites established outlets, syndicated copies included', () => {
@@ -58,7 +66,9 @@ describe('refusedOutletFindings', () => {
   });
 
   it('flags a row link to a refused outlet', () => {
-    const found = refusedOutletFindings(withRow({ sourceUrl: 'https://www.tmz.com/2026/01/01/a-story/' }));
+    const found = refusedOutletFindings(
+      withRow({ sourceUrl: 'https://www.tmz.com/2026/01/01/a-story/' }),
+    );
     expect(found).toHaveLength(1);
     expect(found[0]).toContain('sourceUrl links a refused outlet');
   });
@@ -66,10 +76,17 @@ describe('refusedOutletFindings', () => {
   it.each([
     ['its link', { outlet: 'Some Site', url: 'https://pagesix.com/2026/01/01/a-story/' }],
     ['its name', { outlet: 'Hollywood Life', url: 'https://example.com/a-story' }],
-    ['a syndicated copy named for it', { outlet: 'Us Weekly (via AOL)', url: 'https://www.aol.com/articles/a-story-1.html' }],
+    [
+      'a syndicated copy named for it',
+      { outlet: 'Us Weekly (via AOL)', url: 'https://www.aol.com/articles/a-story-1.html' },
+    ],
     [
       'its publisher',
-      { outlet: 'Yahoo Entertainment', publisher: 'In Touch Weekly via Yahoo Entertainment', url: 'https://www.yahoo.com/a-story-1.html' },
+      {
+        outlet: 'Yahoo Entertainment',
+        publisher: 'In Touch Weekly via Yahoo Entertainment',
+        url: 'https://www.yahoo.com/a-story-1.html',
+      },
     ],
   ])('flags a source by %s', (_, source) => {
     const found = refusedOutletFindings(withMoment({ sources: [clean.moment.sources[0], source] }));
@@ -80,11 +97,21 @@ describe('refusedOutletFindings', () => {
   it.each([
     ['who reported it', { reportedBy: 'Page Six (via Fox News)' }, 'reportedBy'],
     ['its link', { url: 'https://www.usmagazine.com/celebrity-news/news/a-story/' }, 'url links'],
-    ['a claim resting on its word', { claim: 'A source told Us Weekly a second leg is planned.' }, 'claim rests'],
+    [
+      'a claim resting on its word',
+      { claim: 'A source told Us Weekly a second leg is planned.' },
+      'claim rests',
+    ],
     ['a note resting on its word', { note: 'Sourced to an anonymous tip, per TMZ.' }, 'note rests'],
     [
       'the outlet said to settle it',
-      { resolution: { on: '2026-01-01', url: 'https://www.dailymail.co.uk/a-story', outlet: 'Daily Mail' } },
+      {
+        resolution: {
+          on: '2026-01-01',
+          url: 'https://www.dailymail.co.uk/a-story',
+          outlet: 'Daily Mail',
+        },
+      },
       'resolution',
     ],
   ])('flags a rumour by %s', (_, change, expected) => {

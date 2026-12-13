@@ -31,7 +31,8 @@ const restsOn = (text) => typeof text === 'string' && creditsRefusedOutlet(text)
 export function refusedSourceReason(source, urlField = 'url') {
   if (refusedLink(source?.[urlField])) return `links a refused outlet (${source[urlField]})`;
   for (const field of ['outlet', 'publisher'])
-    if (namesRefusedOutlet(source?.[field])) return `names a refused outlet (${field} "${source[field]}")`;
+    if (namesRefusedOutlet(source?.[field]))
+      return `names a refused outlet (${field} "${source[field]}")`;
   return null;
 }
 
@@ -43,12 +44,17 @@ export function refusedSourceReason(source, urlField = 'url') {
 export function refusedOutletFindings(item) {
   const found = [];
   if (refusedLink(item?.sourceUrl))
-    found.push(`sourceUrl links a refused outlet (${item.sourceUrl}): ${RULE}. Point it at an established outlet that carries the story`);
+    found.push(
+      `sourceUrl links a refused outlet (${item.sourceUrl}): ${RULE}. Point it at an established outlet that carries the story`,
+    );
 
   const sources = item?.moment?.sources;
   for (const [i, source] of (Array.isArray(sources) ? sources : []).entries()) {
     const reason = refusedSourceReason(source);
-    if (reason) found.push(`sources[${i}] ${reason}: ${RULE}. Cite an established outlet, or drop what only this one carries`);
+    if (reason)
+      found.push(
+        `sources[${i}] ${reason}: ${RULE}. Cite an established outlet, or drop what only this one carries`,
+      );
   }
 
   const rumors = item?.moment?.rumors ?? item?.rumors;
@@ -57,9 +63,11 @@ export function refusedOutletFindings(item) {
     const fix = `${RULE}. Keep a rumour only when an established outlet reports the same claim, and name that outlet`;
     if (namesRefusedOutlet(rumor?.reportedBy))
       found.push(`${at} reportedBy "${rumor.reportedBy}" is a refused outlet: ${fix}`);
-    if (refusedLink(rumor?.url)) found.push(`${at} url links a refused outlet (${rumor.url}): ${fix}`);
+    if (refusedLink(rumor?.url))
+      found.push(`${at} url links a refused outlet (${rumor.url}): ${fix}`);
     for (const field of ['claim', 'note'])
-      if (restsOn(rumor?.[field])) found.push(`${at} ${field} rests on a refused outlet's word: ${fix}`);
+      if (restsOn(rumor?.[field]))
+        found.push(`${at} ${field} rests on a refused outlet's word: ${fix}`);
     const resolution = rumor?.resolution;
     if (namesRefusedOutlet(resolution?.outlet))
       found.push(`${at} resolution.outlet "${resolution.outlet}" is a refused outlet: ${RULE}`);
