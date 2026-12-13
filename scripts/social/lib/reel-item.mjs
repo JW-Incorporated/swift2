@@ -9,6 +9,7 @@ import { VIDEO_BOUNDS } from './video-library.mjs';
 
 export const REEL_KIND = 'reel';
 export const CAROUSEL_KIND = 'carousel';
+export const STORY_KIND = 'story';
 export const REEL_TARGETS = ['instagram', 'facebook', 'tiktok'];
 /** Posting order: news first, then pieces tied to a date, then the rest. */
 export const REEL_TIMINGS = ['news', 'dated', 'evergreen'];
@@ -25,8 +26,8 @@ const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const isTextList = (v) => Array.isArray(v) && v.length > 0 && v.every(isText);
 
 export const isReelItem = (item) => item?.mediaKind === REEL_KIND;
-/** Reels and carousels (lib/carousel-item.mjs) have slots and records of their own: no photo rule may count or pair them. */
-export const hasOwnLane = (item) => isReelItem(item) || item?.mediaKind === CAROUSEL_KIND;
+/** Reels, carousels (lib/carousel-item.mjs) and daily stories (lib/story-item.mjs) have slots and records of their own: no photo rule may count or pair them. */
+export const hasOwnLane = (item) => isReelItem(item) || item?.mediaKind === CAROUSEL_KIND || item?.mediaKind === STORY_KIND;
 export const reelPosterPath = (reelId) => `${REEL_POSTER_PREFIX}${reelId}.jpg`;
 export const reelAssetName = (item) => `${item.reelId}-${item.video.sha256.slice(0, 12)}.mp4`;
 /** Same caption, whatever a platform did to the spaces. */
@@ -48,7 +49,7 @@ export function reelSignedFields(item) {
   };
 }
 
-/** What the judge scored, as one string: for a reel or a carousel the caption alone is not the post. */
+/** What the judge scored, as one string: for a reel, a carousel or a story the caption alone is not the post. */
 export const judgedContent = (item) => {
   if (isReelItem(item)) return JSON.stringify(['reel', item.body, item.video?.sha256, item.onScreenText, item.sources]);
   return hasOwnLane(item) ? JSON.stringify([item.mediaKind, item.body, item.slides, item.sources, ...(item.claims ? [item.claims] : [])]) : item?.body;

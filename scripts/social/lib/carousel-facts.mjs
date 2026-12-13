@@ -23,7 +23,7 @@ export const END_LINES = [
 export const END_NOTE = 'These stories, with their sources, are in our archive.';
 
 const ALWAYS_NAMED = new Set(['taylor', 'swift', 'taylor swift', 'swiftie', 'swifties', 'i', "i'm", "i'd", "i've", "i'll"]);
-const ERA_NAMES = new Map(ERAS.map((era) => [era.id, era.name]));
+export const ERA_NAMES = new Map(ERAS.map((era) => [era.id, era.name]));
 
 /** What a screen reader says for a slide: nothing but the slide itself. */
 export const altOf = (slide) =>
@@ -50,6 +50,19 @@ function claimIssues(item, cover, stories) {
   return issues;
 }
 
+/** Is one still what its archive story says? Also used by the daily stories (lib/story-facts.mjs). */
+export function factSlideIssues(slide, story) {
+  if (!story.date) return [`the story ${slide.story} may not be used: ${story.hold}`];
+  return [
+    story.hold && `the story ${slide.story} may not be used: ${story.hold}`,
+    slide.eraId !== story.eraId && `the story belongs to the era ${story.eraId}`,
+    slide.kicker !== dateLabel(story) && `the date must read "${dateLabel(story)}"`,
+    slide.title !== story.title && !isWholeSentences(slide.title, story.lead) && "the headline is not the story's own headline or whole sentences of its summary",
+    slide.note !== undefined && (slide.note === slide.title || !isWholeSentences(slide.note, story.lead)) && "the note is not whole sentences of the story's summary",
+    slide.big !== undefined && !(/\d/.test(slide.big) && ` ${slide.title} `.includes(` ${slide.big} `)) && `"${slide.big}" is not a number in the headline`,
+  ].filter(Boolean);
+}
+
 /** What is wrong with the words; `[]` when every fact stands. `archive` = links/stories.mjs `loadArchive`. */
 export function carouselFactIssues(item, archive) {
   const byId = new Map(archive.map((story) => [story.id, story]));
@@ -66,14 +79,9 @@ export function carouselFactIssues(item, archive) {
       issues.push(`${at}: the story ${slide.story} is not in the archive (withdrawn, or a wrong id)`);
       continue;
     }
-    if (story.hold) issues.push(`${at}: the story ${slide.story} may not be used: ${story.hold}`);
+    issues.push(...factSlideIssues(slide, story).map((issue) => `${at}: ${issue}`));
     if (!story.date) continue;
     stories.push(story);
-    if (slide.eraId !== story.eraId) issues.push(`${at}: the story belongs to the era ${story.eraId}`);
-    if (slide.kicker !== dateLabel(story)) issues.push(`${at}: the date must read "${dateLabel(story)}"`);
-    if (slide.title !== story.title && !isWholeSentences(slide.title, story.lead)) issues.push(`${at}: the headline is not the story's own headline or whole sentences of its summary`);
-    if (slide.note !== undefined && (slide.note === slide.title || !isWholeSentences(slide.note, story.lead))) issues.push(`${at}: the note is not whole sentences of the story's summary`);
-    if (slide.big !== undefined && !(/\d/.test(slide.big) && ` ${slide.title} `.includes(` ${slide.big} `))) issues.push(`${at}: "${slide.big}" is not a number in the headline`);
     const when = [story.date.year, story.date.month, story.date.day ?? 0].map((n) => String(n).padStart(4, '0')).join('-');
     if (when < last) issues.push(`${at}: the slides must run from the oldest to the newest`);
     last = when;
