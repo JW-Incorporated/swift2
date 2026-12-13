@@ -36,6 +36,9 @@ const REMARK_EXEMPT_SUBJECT = /\b(Taylor|Swift|Travis|Kelce|Billboard|Reuters|Pi
 const GAME_TERMS = /\b(touchdowns?|games?|away game|kickoff|sidelines?|NFL|Chiefs)\b/i;
 const TRAVIS = /\b(Travis|Kelce)\b/i;
 const LISTICLE = /\branked:|\b(listicle|\d+ best|best \d+|top \d+|power ranking|best moments|every (song|time|look|outfit)|things to know|net worth|private jet|jet use|security (cost|bill)|ticket resale|predicts?|predictions?)\b/i;
+/** The award year in "the 2027 Best Original Song race" reads as "<n> best" to LISTICLE. */
+const OSCAR_QUALIFYING = /^(?=.*\b(Oscars?|Academy)\b)(?=.*\b(qualif(y|ies|ied)|eligible|eligibility|short-?list(s|ed)?)\b)/i;
+const AWARD_YEAR = /\b20\d{2}(?= best\b)/gi;
 const ANNIVERSARY = /\banniversary\b|\b(\d+|[a-z]+) (years?|decades?) (since|after|ago)\b|\bmarks? \d+ years\b|\blooks? back\b|\brevisits?\b/i;
 const PRODUCT_NOUN = /\b(vinyl|editions?|re-?releases?|Taylor's Version|tour|single|album)\b/i;
 const SPECULATION = /\b(fans? (are )?(think|thinks|speculate|speculating|debat\w+|are convinced|want to know|lip-?read)|fan theor\w+|theories|spark(s|ed|ing)? (speculation|theories|debate)|lip-?read)\b/i;
@@ -79,7 +82,8 @@ export function significanceRuleHold(input: SignificanceRuleInput): Significance
     return 'celebrity_remark';
   }
   if (GAME_TERMS.test(headline) && TRAVIS.test(headline) && !confirmed) return 'travis_filler';
-  if (LISTICLE.test(headline) || (ANNIVERSARY.test(headline) && !PRODUCT_NOUN.test(headline))) return 'listicle';
+  const listText = OSCAR_QUALIFYING.test(headline) ? headline.replace(AWARD_YEAR, '') : headline;
+  if (LISTICLE.test(listText) || (ANNIVERSARY.test(headline) && !PRODUCT_NOUN.test(headline))) return 'listicle';
   if (SPECULATION.test(headline)) return 'speculation';
   return undefined;
 }
