@@ -1,6 +1,13 @@
-// URL shapes for the findable pages (docs/specs/2026-12-12-findable-pages.md).
-// Dependency-free on purpose: client components link with these, and must not
-// pull the page models in `findable.ts` (vault content, tracks) into a bundle.
+// URL shapes for the findable pages (docs/specs/2026-12-12-findable-pages.md),
+// and the one phrase that names an era in a link to them.
+// Dependency-free on purpose: client components and the request proxy use these,
+// and must not pull the page models in `findable.ts` (vault content, tracks) into a bundle.
+
+/** "Fearless era", "Tortured Poets Department era", "debut era" — reads after "Taylor Swift’s" or "The". */
+export function eraPhrase(era: { id: string; name: string }): string {
+  if (era.id === 'debut') return 'debut era';
+  return `${era.name.replace(/^The\s+/, '')} era`;
+}
 
 /** The era's own page. */
 export function eraPath(eraId: string): string {
