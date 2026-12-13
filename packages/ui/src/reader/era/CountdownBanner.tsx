@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react';
 import { Flame, Timer } from 'lucide-react';
 import type { CurrentItem, LiveTheory } from '@swift2/shared';
-import { pickBannerCandidate } from '@swift2/experience';
+import { currentItemHeadline, currentItemRowLabel, pickBannerCandidate } from '@swift2/experience';
 import { useLiveTheories } from '../lib/use-live-theories';
+import { Qualifier } from '../moment/ConfidenceBanner';
 
 /**
  * The auto-pin banner (t_09dc269f's approved design, extended by
@@ -56,7 +57,7 @@ export function CountdownBanner({ currentItems }: { currentItems: CurrentItem[] 
       ? ''
       : candidate.kind === 'countdown'
         ? candidate.item.countdownTargetAt
-          ? `${candidate.item.headline} ${countdownLabel(candidate.item.countdownTargetAt, nowMs)}`
+          ? `${currentItemHeadline(candidate.item)} ${countdownLabel(candidate.item.countdownTargetAt, nowMs)}`
           : ''
         : `Fans are onto something: ${candidate.theory.name}`;
 
@@ -76,6 +77,7 @@ export function CountdownBanner({ currentItems }: { currentItems: CurrentItem[] 
 
 function CountdownSlot({ item, nowMs }: { item: CurrentItem; nowMs: number }) {
   if (!item.countdownTargetAt) return null;
+  const label = currentItemRowLabel(item.status);
   return (
     <div
       aria-hidden
@@ -87,6 +89,10 @@ function CountdownSlot({ item, nowMs }: { item: CurrentItem; nowMs: number }) {
       }}
       data-ll-countdown-banner={item.id}
     >
+      {/* Outside the row below, which cannot wrap: enlarged text moves the headline under the label. */}
+      {label && (
+        <Qualifier label={label} className="ml-0 mr-2 text-[color:var(--era-ink)] wrap-anywhere" />
+      )}
       <span className="inline-flex items-center justify-center gap-2">
         <Timer className="h-4 w-4 text-[color:var(--era-accent)]" aria-hidden />
         <span>{item.headline}</span>

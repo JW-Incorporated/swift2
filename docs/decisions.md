@@ -7,12 +7,29 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Social growth engine: video first, more formats, more places (amends 2026-12-02 and 2026-08-11)
+
+**Decision (owner).** Build fully automated social content at a set weekly volume: short videos that show off the site, posts that link old stories to new ones, the newest and the archive stories, on Instagram, Facebook and TikTok, and posts in popular Facebook groups. Plan: `docs/specs/2026-12-13-social-growth-engine.md`.
+
+- **Amends 2026-12-02 (video is silent).** Our own renders may carry music that our own code generates. Samples, her songs, imitations of them and downloaded footage stay out.
+- **Amends 2026-08-11 (no bot that reads Facebook groups) and builds on 2026-09-30 (browser collector on the owner's profile).** The owner asked for group posts and agreed on 2026-12-13 that they come from his own profile. There is no API, so they run in a signed-in browser. The 2026-08-11 reason still holds: Facebook acts on the account, and that can reach the Page linked to it, so also our Page posts. The plan limits that risk (one post a day, each group's rules in code, the owner presses Post at first, full stop on any warning); it does not remove it. Reading groups to collect content stays banned.
+- **Amends 2026-09-10 (every campaign on both X and Instagram).** The pair rule stays for photo posts. Reels, TikTok and stories may run on one platform.
+- **Amends 2026-12-02 (poster caps).** Photo caps stay. Reels get their own slot, at most one per platform per day to start, two at the very most. Stories get their own count and never use a feed slot.
+- **New channel: TikTok (@long.live.taylor2).** The owner created the account for this on 2026-12-13, which is the approval that guardrail 6 asks for. Its channel policy and crisis-stop rule come in their own entry with the connector.
+- **Documents that change, and when.** They describe what runs today, so each is edited in the pull request that makes it true, never before: `docs/social/pipeline.md` (video), `docs/agents/tree.md` (scope, invariants 5 and 10, owner-posted channels) and `docs/marketing/social-strategy.md` (who does what). `docs/social/guardrails.md` row 5 (silent, Instagram and X only) is the owner's: it changes only after he has seen and heard the first reels and said yes. Until then the switches stay off.
+- **Unchanged:** topic guardrails, photo rules, `SOCIAL_FREEZE`, the judge and signed approval, human replies. New accounts stay with the owner.
+
+**Why.** In the last 30 days all 66 posts were single still photos and recorded reach was 0. Short video is what platforms show to people who do not follow us yet. **Alternatives considered:** more photos a day (same audience of a few followers); paid promotion (not asked for); AI-generated video (rejected: the site is the thing to show, and AI images of her are banned).
+
+---
+
 ## 2026-12-13 — "This week's news" labels rumors, never reported or confirmed stories
 
 **Decision (owner).** A row in "This week's news" wears a label when its item is a rumor. `reported` (nearly every item) and `confirmed` rows wear none.
 
 - **Our addition to the owner's rule (Claude, reversible): debunked and faded rows are labelled too.** The owner asked for a label on rumors only and named neither status. A debunked claim must not be listed as plain fact, and a faded one was never confirmed or denied. Neither status was in the live feed on this date.
 - **The words are the opened item's own** (`CURRENT_ITEM_STATUS_COPY`): "Rumor — unconfirmed", "Debunked", "Never confirmed or denied".
+- **The same label goes wherever a live item's headline is printed or spoken:** the feed card, search, the countdown banner, the link preview and the opened item's spoken names. The card and the opened item then say "source:", not "reported by".
 
 **Why.** A label on nearly every row says nothing; on the rare rumor it does. **Alternatives considered:** a label on every status (rejected by the owner); the vault chip's "Unconfirmed" (the row and its item would use different words).
 
@@ -69,6 +86,26 @@ Format: date, decision, why, alternatives considered, who approved.
 - **A debunked rumour is dimmed to 0.85, not 0.75.** The old value put its soft text below 4.5:1 on the reputation, folklore and TTPD themes, in the reader as well as on the new pages.
 
 **Why.** The owner's 2026-12-12 go-ahead: every era and every story gets its own indexable, shareable page. **Not checked:** the Vercel plan's function allowance (spec §7). A crawler fetching every page daily adds about 25,000 invocations a month.
+
+## 2026-12-13 — TikTok becomes a channel: policy and crisis stop for @long.live.taylor2
+
+**Decision.** TikTok is an outlet for our finished videos (owner, 2026-12-13: he created and connected the account for this). This is the entry `docs/agents/tree.md` invariant 7 requires before a channel may be used. The rules below and the way we connect are Claude's, reversible. The code is `scripts/social/lib/platforms-tiktok.mjs`; nothing calls it yet, and Tree still plans no TikTok (invariant 5) until the poster step lands.
+
+**Channel policy.**
+- **What goes there:** our own rendered videos only, under the same guardrails, judge and signed approval as every other post. Original music from our own code, no trending sounds. The owner picks the first video.
+- **How:** Zernio's official connection, one video per call, public at once. The code posts only to the exact username `long.live.taylor2` with that name in its TikTok address too, and refuses on any doubt, because the same Zernio workspace holds another brand.
+- **How many:** Zernio's ceiling is 15 videos in 24 hours. Past it the service would publish the extra video later by itself, so the code counts and refuses. Our own daily number is set with the poster step.
+- **Labelled "Promotional content" (`brand_organic`).** TikTok requires disclosure of content that promotes your own brand, and these videos show off our site. `none` is for a video that does not.
+- **Comments and messages:** the owner answers them in the TikTok app. No agent replies (invariant 11). Comments are on, as are duets and stitches. The reply notifier does not read TikTok yet, so until it does nobody is told about a new comment.
+
+**Crisis stop.**
+- **`SOCIAL_FREEZE` stops it**, like every other outlet: the connector refuses a real post while it is set. Any agent may set it; only the owner lifts it. It checks at the start and again right before the post. The workflow that posts must pass the variable to the step, and a live read of it (`isFrozen`) to catch a freeze set during the upload.
+- **A video that is already public can only be deleted in the TikTok app**, by the owner. Zernio has no call for it on TikTok. A post Zernio still holds is deleted in Zernio's dashboard.
+- **When it is unclear whether a video went out, nothing is sent again** until someone has looked at the profile.
+
+**Why.** Short video is what platforms show to people who do not follow us yet. **Alternatives considered:** TikTok's own API (needs an app audit; until then posts are private); posting by hand (the plan is automated); label `none` (no label, but not accurate, and TikTok may remove or restrict undisclosed promotion). **Known limit:** the code uses Zernio's API v1, which gets fixes until 2027-03-07. **Reversal:** remove the key from the `social` environment; nothing else depends on it.
+
+---
 
 ## 2026-12-12 — The homepage "Updated" line counts curated moments by the day they went live
 

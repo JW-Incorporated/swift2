@@ -17808,7 +17808,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'In August the Nashville Songwriters Hall of Fame elected Taylor, at 36, the youngest songwriter in its history. The ceremony came on Monday, Oct. 26, 2026, at the hall\'s 56th Anniversary Gala at Music City Center in Nashville. Brad Paisley did the induction. The rest of the class was Lyle Lovett, Bruce Channel, Shawn Camp and Lee Thomas Miller, with J.I. Allison inducted posthumously, and George Strait got the hall\'s Career Maker Award. As is the hall\'s custom, Taylor didn\'t play; Lainey Wilson sang a stripped-back "Love Story" for her.\n\nShe opened by thanking Paisley, whose tour she opened for in 2007, with a joke: "I\'m really surprised to see you here, actually because we\'ve been estranged since 2007." The reason, she said, was crickets: "He took a tour prank too far. Filled my entire tour bus with live crickets. Thousands of them." She couldn\'t sleep for months and "considered buying a pet lizard to eradicate the problem," but after his introduction she called it even: "I think we can let bygones be bygones." Paisley answered on Instagram the next day that he still stands by the crickets "as a legit truly boss prank."\n\nThen she went back to the beginning. "I was lucky enough to get a publishing deal with Sony Publishing when I was 14 and I just hit the ground running," she said. She described running up the stairs to Liz Rose\'s room after school and saying, "Liz, this happened at school today." On the craft: "I learned by repetition. I think you truly learn a craft when you do it over and over and over." On the town: "Nashville is the place that I went to in my middle school daydreams."\n\nThe speech ran nearly 10 minutes. GMA and TODAY both covered it the next morning.',
+          'In August the Nashville Songwriters Hall of Fame elected Taylor, at 36, the youngest songwriter in its history. The ceremony came on Monday, Oct. 26, 2026, at the hall\'s 56th Anniversary Gala at Music City Center in Nashville. Brad Paisley did the induction. The rest of the class was Lyle Lovett, Bruce Channel, Shawn Camp and Lee Thomas Miller, with J.I. Allison inducted posthumously, and George Strait got the hall\'s Career Maker Award. As is the hall\'s custom, Taylor didn\'t play; Lainey Wilson sang a stripped-back "Love Story" for her.\n\nShe opened by thanking Paisley, whose tour she opened for in 2007, with a joke: "I\'m really surprised to see you here, actually because we\'ve been estranged since 2007." The reason, she said, was crickets: "He took a tour prank too far. Filled my entire tour bus with live crickets. Thousands of them." She couldn\'t sleep for months and "considered buying a pet lizard to eradicate the problem," but after his introduction she called it even: "I think we can let bygones be bygones." Paisley answered on Instagram the next day that he still stands by the crickets "as a legit truly boss prank."\n\nThen she went back to the beginning. "I was lucky enough to get a publishing deal with Sony Publishing when I was 14 and I just hit the ground running," she said. She described running up the stairs to Liz Rose\'s room after school and saying, "Liz, this happened at school today." On the craft: "I learned by repetition. I think you truly learn a craft when you do it over and over and over." On the town: "Nashville is the place that I went to in my middle school daydreams."\n\nThe speech ran nearly 10 minutes. GMA and TODAY both covered it the next morning.\n\nFor the night she wore a burgundy velvet minidress by Raisa Vanessa, with a custom Leviev necklace of pear-shaped diamonds, matching pear-shaped studs and Jimmy Choo\'s Saeda sandals. Fans read its plum tone as a nod to Speak Now, the album she wrote entirely by herself, which came wrapped in purple in 2010.',
         sources: [
           {
             outlet: 'Taste of Country',
@@ -17885,6 +17885,29 @@ export default {
             accessed_at: '2026-10-28',
             reliability_score: 4,
             notes: 'TODAY\'s own channel, Oct. 27, 2026; oEmbed 200, author "TODAY". Intake #6365.',
+          },
+          {
+            outlet: 'Grazia USA',
+            url: 'https://graziamagazine.com/us/articles/taylor-swift-nashville-songwriters-hall-of-fame-dress-speak-now/',
+            source_title:
+              "Say Goodbye to the Little Black Dress: Taylor Swift Just Made a Strong Case for the Chicest Dress Color of Fall 2026, and Swifties Think It's a Nod to Her 'Speak Now' Era",
+            publisher: 'Grazia USA',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-13',
+            reliability_score: 3,
+            notes:
+              'By Anna Maria Giano, Oct. 29, 2026; read directly (added by the Vault Run 2026-12-13, current-tier 7aed93f5). Primary for the burgundy velvet Raisa Vanessa minidress, the custom Leviev pear-shaped diamond necklace and matching studs, and the fans\' Speak Now reading. The Speak Now link is a fan interpretation, labeled as such in the copy.',
+          },
+          {
+            outlet: 'WWD (Footwear News)',
+            url: 'https://wwd.com/footwear-news/shoe-trends/taylor-swift-jimmy-choo-heels-nashville-songwriters-1239387187/',
+            source_title: 'Taylor Swift Adds Extra Jewels to Her Nashville Look With Jimmy Choos',
+            publisher: 'WWD',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-13',
+            reliability_score: 4,
+            notes:
+              'By Jaden Thompson, Oct. 27, 2026; read directly. Corroborates the Raisa Vanessa dress and Leviev diamonds; primary for the Jimmy Choo shoes, identified in its image caption as the Saeda Sandal 100.',
           },
         ],
         // Visual (charter step 3b): GMA's frame from the night, used as a
@@ -19562,6 +19585,105 @@ export default {
             accessed_at: '2026-12-12',
             reliability_score: 3,
             notes: 'Published March 2, 2026; read directly. Primary for the Feb. 28, 2026 Dublin International Film Festival premiere and for Farrell and Fogarty as the film\'s principals.',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-13 (current-tier c171fd5f).
+      // Billboard's Chart Beat post read directly. The row's other two links
+      // (a Facebook post and an unrelated NBC New York Halloween story) are
+      // not sources for this and are not cited.
+      slug: 'showgirl-patient-zero-pop-airplay-30th-top-10-ties-rihanna',
+      year: 2026,
+      month: 10,
+      day: 27,
+      publishedOn: '2026-12-13',
+      category: 'music',
+      title: '"Patient Zero" climbs to No. 10 on Pop Airplay, tying Rihanna\'s record 30 top 10s',
+      snippet:
+        'Taylor\'s 30th Pop Airplay top 10 matched Rihanna for the most in the chart\'s history. The two are also level on total entries, 52 each, and she still holds the record for No. 1s.',
+      sourceUrl: 'https://www.billboard.com/music/chart-beat/taylor-swift-ties-rihanna-most-pop-airplay-top-10s-1236368645/',
+      thumbnailUrl: null,
+      // oEmbed verified 2026-12-13: HTTP 200, title "Taylor Swift - Patient
+      // Zero (Official Music Video)", author_url youtube.com/@TaylorSwift.
+      video: {
+        youtubeId: 'mw3kSNIxjqo',
+        title: 'Taylor Swift - Patient Zero (Official Music Video)',
+      },
+      moment: {
+        context:
+          '"Patient Zero" rose three spots to No. 10 on Billboard\'s Pop Airplay chart dated Oct. 31, 2026, and that gave Taylor her 30th top 10 on the list. It tied her with Rihanna for the most in the chart\'s history. The two are also level on total appearances, with 52 songs each on the 40-position survey.\n\nThe No. 1 record is hers alone. She has 16 Pop Airplay leaders, three more than Bruno Mars in second place. Her first top 10 there came back in February 2008, when "Teardrops on My Guitar" reached No. 7.\n\nPop Airplay started in October 1992 and counts weekly plays on nearly 150 U.S. mainstream top 40 radio stations. By then "Patient Zero" had already spent its first three weeks at No. 1 on the Hot 100 before it reached the top 10 at pop radio.',
+        sources: [
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/chart-beat/taylor-swift-ties-rihanna-most-pop-airplay-top-10s-1236368645/',
+            source_title: 'Taylor Swift Ties Rihanna for Most Pop Airplay Chart Top 10s, Thanks to \'Patient Zero\'',
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-13',
+            reliability_score: 5,
+            notes:
+              'By Gary Trust, Oct. 27, 2026; read directly. Primary for the climb of three spots to No. 10 on the Oct. 31-dated chart, the 30 top 10s each, 52 appearances each, her 16 No. 1s vs Bruno Mars\'s 13, "Teardrops on My Guitar" at No. 7 in February 2008, the chart\'s October 1992 start and its panel of nearly 150 stations, and the song\'s first three weeks atop the Hot 100.',
+          },
+          {
+            outlet: 'Taylor Swift (YouTube)',
+            url: 'https://www.youtube.com/watch?v=mw3kSNIxjqo',
+            source_title: 'Taylor Swift - Patient Zero (Official Music Video)',
+            publisher: 'Taylor Swift (official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-12-13',
+            reliability_score: 5,
+            notes: 'The official music video for the song, oEmbed-verified on her channel.',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-13 (intake #7635). Variety read
+      // directly. The same night's Prada dress (#7595) is left out: People
+      // and InStyle are both blocked from this runner, and Variety does not
+      // describe the outfit. The ticket said "around Dec 10"; Variety's
+      // Dec. 10 report says Wednesday night, which is Dec. 9.
+      slug: 'showgirl-randy-newman-scl-lifetime-achievement-introduction',
+      year: 2026,
+      month: 12,
+      day: 9,
+      publishedOn: '2026-12-13',
+      category: 'music',
+      title: '"Every new generation born creates Randy Newman fans — like me": Taylor introduces his lifetime award',
+      snippet:
+        'At the Society of Composers & Lyricists event, Taylor was the surprise introduction for Randy Newman\'s Lifetime Achievement Award. He played "Take Me Back," his song about their premiere night, for the second night running.',
+      sourceUrl: 'https://variety.com/2026/music/news/taylor-swift-speech-randy-newman-society-composers-lyricists-1236971546/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'The night after she was in the audience for his surprise Largo show, Taylor was back in a room with Randy Newman, this time on stage. On Wednesday, Dec. 9, the Society of Composers & Lyricists gave Newman its Lifetime Achievement Award at the Skirball Cultural Center in Los Angeles, and she was the surprise introduction. Newman scored "Toy Story 5," and she wrote and sings "I Knew It, I Knew You" at the end of it.\n\nShe called him "a man who has dedicated his life to creating music that either allows us to escape or brings us home again," with "a cleverly designed bait-and-switch, and suddenly we see ourselves, our family, our city, our dreams, our heartache and loss, our old friend." Then the line that made it personal: "Because his music is so timeless, so evergreen, every new generation born creates Randy Newman fans — like me." She welcomed "the one — and absolutely the only — Randy Newman."\n\nThe backdrop opened on Newman, already at the piano. "This girl\'s been following me around, and they let her on stage to speak," he said. "I\'m not a big pop music fan, so I\'m not sure who that was." For a crowd of 360 composers and songwriters he played "Political Science," the theme from "Avalon," and, for the second night in a row, "Take Me Back," his new song about the June 9 "Toy Story 5" premiere they did together: "Take me back, I miss the spotlight, I miss the applause / To tell the truth, I miss her most of all."',
+        // Downloaded and viewed 2026-12-13: HTTP 200, image/jpeg, 960px.
+        // Commons "Randy Newman, 2014.jpg", CC BY-SA 2.0, protestphotos1:
+        // Newman at the piano at the JFK Presidential Library. No free image
+        // of the SCL night exists; this is a dated reference, same as the
+        // Largo moment above.
+        photos: [
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Randy_Newman%2C_2014.jpg/960px-Randy_Newman%2C_2014.jpg',
+            credit: 'protestphotos1 / Wikimedia Commons (CC BY-SA 2.0)',
+            caption: 'Randy Newman at the piano during a 2014 appearance at the JFK Presidential Library in Boston.',
+            kind: 'reference',
+            focalPoint: '35% 45%',
+          },
+        ],
+        sources: [
+          {
+            outlet: 'Variety',
+            url: 'https://variety.com/2026/music/news/taylor-swift-speech-randy-newman-society-composers-lyricists-1236971546/',
+            source_title: 'Taylor Swift Presents Randy Newman With Composers\' Lifetime Honor',
+            publisher: 'Variety',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-13',
+            reliability_score: 5,
+            notes:
+              'By Jon Burlingame, Dec. 10, 2026; read directly. Primary for the Wednesday-night award, the Skirball Cultural Center, the surprise introduction and every speech quote, Newman\'s two quips, the 360-person crowd, the "Political Science," "Avalon" and "Take Me Back" set, the song being about the June 9 premiere and its second performance in two nights, and her Largo attendance the night before.',
           },
         ],
       },
