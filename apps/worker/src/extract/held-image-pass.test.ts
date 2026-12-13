@@ -108,6 +108,21 @@ describe('reresolveHeldImages', () => {
     expect(guards).toEqual([true, true]);
   });
 
+  it.each([
+    ['publishes a row with clean facts', 'Taylor was photographed outside Blackbird Studio.', { redline_ok: true, quality_hold_reason: null }],
+    ['keeps a row held when a fact hits a redline', 'A source says Taylor is pregnant.', { redline_ok: false, quality_hold_reason: 'redline_failed' }],
+  ])('%s, once its picture is found', async (_name, claim, expected) => {
+    const { db, updates } = fakeDb([row({
+      headline: 'Taylor visits a Nashville studio',
+      summary: 'Taylor stepped into a quiet Nashville recording room this week, and the photos that followed have fans wondering what the next chapter of The Life of a Showgirl might sound like. The visit was brief, but the timing lands in a stretch of careful silence.',
+      detail: 'The photos show Taylor outside Blackbird Studio in Nashville on Tuesday afternoon. She arrived with a small group and left roughly three hours later. Neither her team nor the studio has said what the session was for. Blackbird has hosted sessions for artists across country and pop for decades. Fans noticed the visit within hours and began comparing it with earlier studio sightings. Last autumn the album rollout began with a similarly quiet stretch of studio rumors. That history is why one afternoon outside a recording room now draws such attention. For now the only detail anyone can confirm is the location and the day. Everything about the purpose stays open until Taylor or her representatives say otherwise. Watch her official channels over the coming days, since announcements for this era have usually landed with very little warning, often on a weekday morning.',
+      facts: [{ id: 'f1', claim, attribution: 'People', confidence: 'reported' }],
+    })]);
+    const fetchImpl = vi.fn().mockResolvedValue(pageWith('https://www.billboard.com/wp-content/og.jpg'));
+    await reresolveHeldImages(db, fetchImpl as unknown as typeof fetch);
+    expect(updates[1]).toEqual(expected);
+  });
+
   it('keeps the row held when the publisher page has no usable image', async () => {
     const { db, updates } = fakeDb([row()]);
     const fetchImpl = vi.fn().mockResolvedValue(new Response('<p/>', { headers: { 'content-type': 'text/html' } }));
