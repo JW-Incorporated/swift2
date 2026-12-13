@@ -16,3 +16,7 @@ export const addDays = (day, count) => new Date(utc(day) + count * MS).toISOStri
 export const daysApart = (from, to) => Math.round((utc(to) - utc(from)) / MS);
 export const isSaturday = (day) => new Date(utc(day)).getUTCDay() === 6;
 export const weekday = (day) => new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: 'UTC' }).format(new Date(utc(day)));
+
+const longDay = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+/** "Wednesday, December 16" */
+export const dayName = (day) => longDay.format(new Date(`${day}T00:00:00Z`));
