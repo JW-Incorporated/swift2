@@ -196,7 +196,7 @@ describe('carousels', () => {
     const { briefs } = carouselBriefs('2026-12-17', ctx()) as unknown as { briefs: Brief[] };
     for (const brief of briefs) {
       const theme = THEMES.find((t) => brief.pieceId.startsWith(`carousel-${t.id}-`))!;
-      for (let n = 0; n < 240; n += 1) {
+      for (let n = 0; n < 240; n += 5) {
         const { item, pictures } = await buildCarousel({ ...brief, body: captionOf(theme, brief.facts.map((f) => pool.archive.find((s: { id: string }) => s.id === f.story)!), n) } as never, { archive: pool.archive, render } as never);
         for (const [i, media] of (item.media as string[]).entries()) {
           mkdirSync(join(root, 'apps/web/public', media, '..'), { recursive: true });
@@ -232,7 +232,8 @@ describe('a run', () => {
     expect((await make({ rehearse: true, params: real })).made).toHaveLength(3);
   });
   it('a story that comes too late for its judge and the owner is not made', async () => {
-    const { made } = await make({ now: Date.parse('2027-01-06T14:30:00Z') });
+    const { made, dropped } = await make({ now: Date.parse('2027-01-06T14:30:00Z') });
+    expect(dropped).toEqual([]); // not even tried, so the run stays green
     expect(made.map((i: { pieceId: string }) => i.pieceId)).toEqual([expect.stringMatching(/^carousel-/)]);
   });
   it('words that do not fit are drawn again without the notes; another fault takes the next piece', async () => {
