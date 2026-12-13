@@ -1,16 +1,17 @@
 # Daily stories: one still, one day
 
-**State: built, the switches are off, and Tree cannot approve a story.** A story is one drawn still of 1080x1920 for Instagram and Facebook that disappears after 24 hours. It looks like a carousel slide and is sent by the same lane, so read [`carousels.md`](carousels.md) and [`reels.md`](reels.md) first. This file says what differs.
+**State: built, the switches are off, and Tree cannot approve a story.** A story is one drawn still of 1080x1920 for Instagram that disappears after 24 hours. It looks like a carousel slide and is sent by the same lane, so read [`carousels.md`](carousels.md) and [`reels.md`](reels.md) first. This file says what differs.
 
-## The three kinds
+## The two kinds
 
-| Kind | Words | Goes to |
+| Kind | Words | Planned for |
 |---|---|---|
-| `day`, "On this day" | Headline, date and summary of an archive story that happened on this very day of an earlier year, copied. Only stories a carousel may use | both |
-| `nudge`, "New on our page" | The opening words of our newest Instagram post, reel or carousel, at most 48 hours old | Instagram only: our records do not say for sure that the post is on the Facebook Page |
-| `pick`, "This or that" | One of the questions in `PICK_LINES` and the names of two eras. Readers answer with a reply | both |
+| `day`, "On this day" | Headline, date and summary of an archive story that happened on this very day of an earlier year, copied. Only stories a carousel may use | 08:00 to 12:00 UTC |
+| `pick`, "This or that" | One of the questions in `PICK_LINES` and the names of two eras. Readers answer with a reply | 08:00 to 20:00 UTC |
 
-`scripts/social/lib/story-facts.mjs` checks this when the still is built, in the draft gates and right before sending. So a story does not go out when the archive story was withdrawn or corrected, or when the post it points to is listed in `social/withdrawn-handled.json`. No words stand in the top and bottom 250 px, which the apps cover; the builder refuses a still that breaks this.
+**Why these hours.** 08:00 UTC is midnight in California (1 am in summer). Before that it is still the day before in America, and an "on this day" that goes out late runs into the next day there. `validateStoryItem` refuses other hours. The poster runs around the clock, about every 30 minutes (checked 2026-12-13: 400 runs in 8 days, every hour of every day). After a busy run or a retry a story can still go out later than planned, until midnight UTC.
+
+`scripts/social/lib/story-facts.mjs` checks the words when the still is built, in the draft gates and right before sending. So a story does not go out when its archive story was withdrawn or corrected. No words stand in the top and bottom 250 px, which the apps cover; the builder refuses a still that breaks this.
 
 About 236 days of the year have a usable story for `day`.
 
@@ -19,7 +20,6 @@ About 236 days of the year have a usable story for `day`.
 `buildStory(brief)` in `scripts/social/story/build.mjs` is the one call for the planner. It returns the queue item and one JPEG. By hand: `node scripts/social/story/build.mjs <brief.json> --out <folder> [--public apps/web/public]`.
 
 - `{ kind: "day", scheduledAt, story, title?, note? }` (`note: true` = the whole summary)
-- `{ kind: "nudge", scheduledAt, post?, title?, eraId? }` (without `post`, the newest one)
 - `{ kind: "pick", scheduledAt, eras: ["folklore", "evermore"], title }`
 
 ## The queue item
@@ -28,20 +28,35 @@ About 236 days of the year have a usable story for `day`.
 
 ## Slots and switches
 
-- One a day, `stories.maxPerPlatformPerWeek` (now 5, never over 7) from Monday to Sunday, UTC.
+- One a day, `stories.maxPerPlatformPerWeek` (now 5, never over 7) from Monday to Sunday, UTC. A story counts for the day it is for, also when it was settled after midnight.
 - Last in a run, after photo, reel and carousel, one piece per run. On a busy day a story can miss its day; then it is never sent.
 - `SOCIAL_STORIES_ENABLED` exactly `"true"`, and `story` in `media.allowedKinds`.
-- A story that missed its day becomes a `failed` record, and the run reports it. Do not queue stories while the switch is off.
+- An approved story that missed its day becomes a `failed` record, and the run reports it. Do not queue stories while the switch is off.
+- A story nobody approved is taken out of the queue when its day is over, without a record or an alarm. The run log has one line.
 
 ## When nobody knows whether it went out
 
-There is no caption to look for. Both platforms list the stories of an account with their times, so:
+There is no caption to look for. The platforms list the stories of an account with their times, so:
 
-1. Before the first try, any story made since the planned time counts as this one. A story somebody made by hand that day therefore replaces ours. The record says "Recognised by its time only".
-2. After a lost answer, a later run looks for a story made since the try, and on Instagram asks the upload itself. Only a list that can be read, reaches back far enough and shows nothing allows one more try, on the same day only.
-3. If that gives no answer until the day is over, the story **counts as sent**. The record says "Counted as sent without proof".
+1. **Before the first try**, a story made since the planned time counts as this one, never one of the day before. A story somebody makes by hand after that time therefore replaces ours. The record and the run report say "Recognised by its time only".
+2. **After a try that failed for sure**, a story found that way may be somebody else's. Nothing more is sent, and it is recorded as "could not be confirmed", with the reason our try failed.
+3. **After a lost answer**, a later run asks the upload itself (Instagram) and then the list. "Not there" has to be found twice, at least 30 minutes apart and in two runs, with a list that still reaches back. Only then is it sent once more, on the same day only.
+4. **When the day is over** and nobody can say, it is recorded in `social/failed/` with `unconfirmed: true`. The run report lists it under "could not be confirmed", the run turns red, and the poster's failure alert carries the report. Look at the account by hand.
 
-So a story can be lost. It is not sent twice, as long as the platforms list a story within ten minutes.
+So a story can be lost. It is not sent twice, as long as the platforms list a story within that time.
+
+## Facebook: off until the first live story
+
+Instagram can pass stories on to the linked Facebook Page by itself (Accounts Center). Meta's documentation does not say whether it does so for stories published through the API. With our own Facebook story on top, the Page would show two. So `STORY_TARGETS` in `scripts/social/lib/story-item.mjs` is `['instagram']`, and an item with another target is refused.
+
+To find out: when the first story is live on Instagram, look at the stories of the Facebook Page about an hour later.
+
+- **A copy is there:** leave it as it is. Facebook is served.
+- **No copy:** add `'facebook'` to `STORY_TARGETS`. The adapter in `lib/platforms-story.mjs` is built and tested. From then on `buildStory` makes items for both.
+
+## Other readers of `social/posted`
+
+A story leaves a record there like every piece, but it is not a post on the page and its numbers and link are gone after a day. So growth counts, numbers per post, the scorecard, the posting-gap alarm, pipeline health, the status page, the voice sample, the X-sibling check and event coverage all skip it (`scripts/social/story-records.test.ts`). The withdrawn-story watchdog looks at it for its 24 hours. A new reader that counts posts has to skip `isStoryItem` too.
 
 ## What Meta allows
 
@@ -55,4 +70,4 @@ Sources: [Instagram publishing](https://developers.facebook.com/docs/instagram-p
 ## Open
 
 - Who approves a story. Five a week need five approvals, each before the end of its day.
-- Only a live post can prove: that our token may post stories and read both lists, how soon a new story is listed, and whether the Instagram account passes its stories on to Facebook by itself. If it does, step 1 finds that copy on Facebook and ours is not sent on top.
+- Only a live story can prove: that our token may post stories and read the list, how soon a new story is listed, and whether Instagram copies it to Facebook.
