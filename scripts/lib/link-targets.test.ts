@@ -93,6 +93,7 @@ describe('enumerateTargets', () => {
     await write('data/communities.json', JSON.stringify({ communities: [{ url: 'https://forum.example.net/taylor' }] }));
     await write('apps/web/lib/links.ts', `export const OUT = 'https://press.example.net/story'; export const ONLY_APP = 'https://app.example.net/x';`);
     await write('apps/web/lib/links.test.ts', `const t = 'https://test.example.net/never';`);
+    await write('apps/worker/src/x.test-helpers.ts', `const h = 'https://helper.example.net/never';`);
     await write('apps/web/lib/x.generated.ts', `const g = 'https://generated.example.net/never';`);
 
     const rows = await enumerateTargets(root);
@@ -105,7 +106,7 @@ describe('enumerateTargets', () => {
     expect(byUrl['https://forum.example.net/taylor']).toEqual(['community']);
     expect(byUrl['https://app.example.net/x']).toEqual(['app']);
     const all = JSON.stringify(rows);
-    for (const never of ['staged.', 'template.', 'test.example', 'generated.']) expect(all).not.toContain(never);
+    for (const never of ['staged.', 'template.', 'test.example', 'helper.', 'generated.']) expect(all).not.toContain(never);
     expect(rows.filter((r) => r.url === 'https://press.example.net/story')).toHaveLength(1);
   });
 

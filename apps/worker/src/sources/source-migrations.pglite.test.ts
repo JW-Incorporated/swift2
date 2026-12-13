@@ -9,6 +9,7 @@ const MIGRATIONS = [
   '20261202000000_news_source_retire_umg.sql',
   '20261202010000_news_sources_video_channels.sql',
   '20261212100000_news_source_hollywood_reporter_video.sql',
+  '20261212110000_news_source_retire_republic.sql',
 ].map((name) =>
   readFileSync(
     path.resolve(import.meta.dirname, '..', '..', '..', '..', 'supabase', 'migrations', name),
@@ -17,6 +18,7 @@ const MIGRATIONS = [
 );
 
 const UMG = 'Universal Music Group — press feed';
+const REPUBLIC = 'Republic Records — press feed';
 
 interface SourceRow {
   name: string;
@@ -61,26 +63,26 @@ afterEach(async () => {
 });
 
 describe('news_source data migrations', () => {
-  it('retires the UMG press feed from the normal cycle and the primary lane', async () => {
+  it('retires the UMG and Republic press feeds from the normal cycle and the primary lane', async () => {
     await migrate();
     const umg = await source(UMG);
     expect(umg?.is_enabled).toBe(false);
     expect(umg?.config.primary).toBe(false);
     expect(umg?.config.url).toBe('https://www.universalmusic.com/feed/');
 
-    const republic = await source('Republic Records — press feed');
-    expect(republic?.is_enabled).toBe(true);
-    expect(republic?.config.primary).toBe(true);
+    const republic = await source(REPUBLIC);
+    expect(republic?.is_enabled).toBe(false);
+    expect(republic?.config.primary).toBe(false);
   });
 
-  it('never resets an operator who re-enables the UMG feed later', async () => {
+  it.each([UMG, REPUBLIC])('never resets an operator who re-enables %s later', async (name) => {
     await migrate();
     await db.query(
       `update public.news_source set is_enabled = true, config = config || '{"primary":true}'::jsonb where name = $1`,
-      [UMG],
+      [name],
     );
     await migrate();
-    const umg = await source(UMG);
+    const umg = await source(name);
     expect(umg?.is_enabled).toBe(true);
     expect(umg?.config.primary).toBe(true);
   });
