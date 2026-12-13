@@ -2608,7 +2608,7 @@ export default {
             credit: "TheImageDirect.com, via Harper's Bazaar",
             caption: 'Taylor in the pink Balmain minidress, hand in hand with Travis in New York City, June 28, 2025.',
             kind: 'primary',
-            focalPoint: '62% 18%',
+            focalPoint: '62% 8%',
           },
         ],
         // Stylist source pass (2026-07-21): the headline pieces of this look, linked
@@ -2710,18 +2710,18 @@ export default {
         // per the audit's §A2 stand-in rule. CC BY-SA 4.0, Wikimedia Commons.
         photos: [
           {
+            url: 'https://cdn01.justjared.com/wp-content/uploads/2024/09/taylor-travis-us-open1/taylor-swift-travis-kelce-us-open-mahomes-2024-10.jpg',
+            focalPoint: '15% 37%',
+            credit: 'Getty Images (via Just Jared)',
+            caption: 'Reference photo: Taylor and Travis with Patrick and Brittany Mahomes at the US Open, Sept. 8, 2024, a year before the birthday party.',
+            kind: 'reference',
+          },
+          {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Arrowhead_Stadium_%28October_27%2C_2019_-_2%29.jpg/1280px-Arrowhead_Stadium_%28October_27%2C_2019_-_2%29.jpg',
             credit: 'Kj1595 via Wikimedia Commons, CC BY-SA 4.0',
             caption: 'Reference image: Arrowhead Stadium (2019 file photo). No photos of Taylor surfaced from this game — she attended unseen, confirmed by a source to E!.',
             kind: 'reference',
             focalPoint: '50% 45%',
-          },
-          {
-            url: 'https://www.thelist.com/img/gallery/taylor-swifts-killer-legs-steal-the-spotlight-from-patrick-mahomes-at-his-birthday-bash/taylor-swifts-gams-drew-attention-away-from-the-controversy-in-the-photo-1758044135.jpg',
-            focalPoint: '54% 20%',
-            credit: 'Kane and Katelyn Brown on Instagram, via The List',
-            caption: 'Kane and Katelyn Brown with Brittany and Patrick Mahomes, Taylor and Travis at Patrick\'s 30th birthday party, September 2025.',
-            kind: 'primary',
           },
         ],
         // Shop pass (#884, 2026-08-25): both SIMKHAI pieces verified live on
@@ -6705,7 +6705,7 @@ export default {
         ],
         photos: [{
           url: 'https://media.zenfs.com/en/aol_people_articles_471/b390e38edae4a5fc921aa3527fad9e94',
-          focalPoint: '48% 16%', credit: 'Tatiana/BACKGRID, via People',
+          focalPoint: '48% 7%', credit: 'Tatiana/BACKGRID, via People',
           caption: 'Taylor Swift and Travis Kelce hold hands on the way to dinner at Torrisi in New York City, Oct. 12, 2024.', kind: 'primary',
         }],
       },
@@ -6732,7 +6732,7 @@ export default {
         ],
         photos: [{
           url: 'https://media.zenfs.com/en/aol_business_insider_articles_308/e3b72f025b8eb0986bd4089c4f0d2b06',
-          focalPoint: '56% 14%', credit: 'David Eulitt/Getty Images, via Business Insider',
+          focalPoint: '56% 8%', credit: 'David Eulitt/Getty Images, via Business Insider',
           caption: 'Taylor arrives in her plaid Vivienne Westwood outfit for the October 7, 2024 Chiefs game.', kind: 'primary',
         }],
       },
@@ -6810,7 +6810,7 @@ export default {
         ],
         photos: [{
           url: 'https://i.abcnewsfe.com/a/5bb420d4-c3a8-46c8-91e6-d0ba2429a491/taylor-swift3-ap-ml-250127_1737980318936_hpMain.jpg?w=992',
-          focalPoint: '62% 34%', credit: 'Ashley Landis/AP, via Good Morning America',
+          focalPoint: '62% 22%', credit: 'Ashley Landis/AP, via Good Morning America',
           caption: 'Taylor and Travis kiss on the field after the January 26, 2025 AFC Championship win.', kind: 'primary',
         }],
       },

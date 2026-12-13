@@ -1460,7 +1460,7 @@ export default {
             credit: 'Backgrid, via Entertainment Tonight',
             caption: 'Taylor and Joe Alwyn walk through a London park with iced coffees, July 2022.',
             kind: 'primary',
-            focalPoint: '48% 14%',
+            focalPoint: '48% 4%',
           },
         ],
       },

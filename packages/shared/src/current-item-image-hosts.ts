@@ -82,7 +82,7 @@ export const IMAGE_HOST_ALLOWLIST: readonly string[] = [
   'stealherstyle.net',
   'fashionsizzle.com',
   'bostonglobe-prod.cdn.arcpublishing.com',
-  'www.hola.com', 'hermes.media.static.aol.com', 'cdn1.thecomeback.com',
+  'www.hola.com',
   'stereogum.com', 'www.stereogum.com',
   'theguardian.com', 'www.theguardian.com',
   'bbc.co.uk', 'www.bbc.co.uk', 'bbc.com', 'www.bbc.com',
@@ -112,4 +112,6 @@ export const SCOPED_IMAGE_HOST_ALLOWLIST: readonly ScopedImageHost[] = [
   { host: 'format.creatorcdn.com', pathPrefix: '/9fcd0df5-9285-4916-8837-8946bbc00b90/' },
   { host: 'images.squarespace-cdn.com', pathPrefix: '/content/v1/6616cae0172b170a8dd0818d/' },
   { host: 'images.prismic.io', pathPrefix: '/birchbox/' },
+  // Awful Announcing's uploads; its sister sites share the host.
+  { host: 'cdn1.thecomeback.com', pathPrefix: '/wp-content/uploads/sites/94/' },
 ];

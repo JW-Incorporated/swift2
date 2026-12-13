@@ -1129,7 +1129,7 @@ export default {
           },
           {
             url: 'https://cdn1.thecomeback.com/wp-content/uploads/sites/94/2023/09/Capture-2-e1695648764319.png',
-            focalPoint: '70% 35%',
+            focalPoint: '70% 29%',
             credit: 'Jarrett Payton on X, via Awful Announcing',
             caption: 'Taylor and Kelce walk out of Arrowhead side by side after the Chiefs\' win.',
             kind: 'primary',
@@ -2921,7 +2921,7 @@ export default {
             credit: 'Gotham/GC Images/Getty Images, via W Magazine',
             caption: 'Hand in hand with Brittany Mahomes and arm in arm with Selena Gomez as they leave dinner.',
             kind: 'primary',
-            focalPoint: '55% 20%',
+            focalPoint: '55% 12%',
           },
         ],
       },
@@ -6233,7 +6233,7 @@ export default {
             url: 'https://cdn.mos.cms.futurecdn.net/xo9sD7jbJrMZTKCc8sFW2C-1200-80.jpg',
             credit: 'Getty Images, via Marie Claire',
             caption:
-              'Taylor on stage at the National Stadium in Singapore, March 2, 2024, a week before the date night.',
+              'Reference photo: Taylor on stage at the National Stadium in Singapore, March 2, 2024, a week before the date night.',
             kind: 'reference',
             focalPoint: '47% 35%',
           },

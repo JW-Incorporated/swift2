@@ -8,6 +8,7 @@
 // file only says where in a seed row to look.
 import {
   creditsRefusedOutlet,
+  isRefusedCreditLine,
   isRefusedOutletName,
   isRefusedUrl,
 } from '../../packages/shared/src/refused-outlets.ts';
@@ -105,35 +106,41 @@ export function isRefusedImageUrl(url) {
   const text = decoded(url);
   if (refusedLink(url) || (text.match(/https?:\/\/[^\s]+?(?=https?:\/\/|$)/g) ?? []).some(refusedLink)) return true;
   const supplier = /\bzenfs\.com\/[a-z-]+\/([a-z0-9_.-]+)\//i.exec(text)?.[1];
-  if (!supplier) return false;
-  const name = supplier.replace(/^aol_/i, '').replace(/_\d+$/, '').replace(/_(?:articles|slideshows|videos)$/i, '');
-  return isRefusedOutletName(name.replace(/_/g, ' '));
+  return supplier !== undefined && isRefusedCreditLine(supplier.replace(/[_.-]+/g, ' '));
 }
 
-const IMAGE_FIELDS = ['thumbnailUrl', 'imageUrl', 'image'];
+const IMAGE_FIELDS = ['thumbnailUrl', 'imageUrl', 'image', 'photoUrl', 'src', 'poster', 'posterUrl'];
+const PHOTO_FIELDS = ['credit', 'caption', 'kind', 'focalPoint', 'alt'];
+const PHOTO_LISTS = /^(?:photos?|images?|gallery|hero)$/i;
+const addressOf = (photo) => photo.url ?? IMAGE_FIELDS.map((field) => photo[field]).find(Boolean);
 
 /**
  * Every photo in a seed module that a refused outlet hosts, supplied or is
- * credited for: `[{ at, url, reason }]`. A photo is any object with a `credit`,
- * and any image address in IMAGE_FIELDS, whatever the record type.
+ * credited for: `[{ at, url, reason }]`. A photo is an entry of a photo list, any
+ * object with one of PHOTO_FIELDS, and any address in IMAGE_FIELDS.
  */
 export function refusedPhotos(exported) {
   const found = [];
   const seen = new Set();
-  const walk = (value, at) => {
+  const walk = (value, at, listed) => {
     if (value === null || typeof value !== 'object' || seen.has(value)) return;
     seen.add(value);
     const here = value.slug ?? value.id ?? at;
-    if (namesRefusedOutlet(value.credit))
-      found.push({ at: here, url: value.url ?? value.image ?? value.imageUrl, reason: `photo credit "${value.credit}" names a refused outlet` });
-    else if (typeof value.credit === 'string' && isRefusedImageUrl(value.url))
+    const isPhoto = listed || PHOTO_FIELDS.some((field) => field in value);
+    if (isRefusedCreditLine(value.credit))
+      found.push({ at: here, url: addressOf(value), reason: `photo credit "${value.credit}" names a refused outlet` });
+    else if (isPhoto && isRefusedImageUrl(value.url))
       found.push({ at: here, url: value.url, reason: `photo is a refused outlet's (${value.url})` });
     for (const field of IMAGE_FIELDS)
       if (isRefusedImageUrl(value[field]))
         found.push({ at: here, url: value[field], reason: `${field} is a refused outlet's picture (${value[field]})` });
-    for (const child of Object.values(value)) walk(child, here);
+    for (const [key, child] of Object.entries(value)) {
+      if (listed && isRefusedImageUrl(child) && Array.isArray(value))
+        found.push({ at: here, url: child, reason: `photo is a refused outlet's (${child})` });
+      walk(child, here, PHOTO_LISTS.test(key) || (listed && Array.isArray(value)));
+    }
   };
-  for (const [name, value] of Object.entries(exported)) walk(value, name);
+  for (const [name, value] of Object.entries(exported)) walk(value, name, false);
   return found;
 }
 

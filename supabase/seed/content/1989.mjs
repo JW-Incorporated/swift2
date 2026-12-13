@@ -508,7 +508,7 @@ export default {
             credit: 'Getty Images, via Hello!',
             caption: 'Taylor and Calvin Harris side by side in the audience at the Billboard Music Awards, May 17, 2015.',
             kind: 'primary',
-            focalPoint: '55% 32%',
+            focalPoint: '55% 25%',
           },
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Calvin_Harris_-_Press_Image_1.tif/lossy-page1-250px-Calvin_Harris_-_Press_Image_1.tif.jpg',

@@ -140,7 +140,7 @@ export const CONFIG = {
     'bostonglobe-prod.cdn.arcpublishing.com', // The Boston Globe's own dedicated Arc Publishing tenant subdomain (not the shared cloudfront-us-east-1 host above) — bostonglobe.com is already cited corpus-wide with source_type: 'reputable_press' (2026-08-30, #762 photo pass).
     'hips.hearstapps.com', // Hearst Magazines' own image host (Harper's Bazaar, ELLE, Cosmopolitan).
     'www.hola.com', // HOLA!, the parent title of Hello! (images.hellomagazine.com above).
-    'hermes.media.static.aol.com', // AOL's own article-image host; the credit names the outlet AOL carries.
+    'hermes.media.static.aol.com', // AOL's own article images. Not on the worker's list: the address does not say who supplied the picture, so a person must check it.
     'cdn1.thecomeback.com', // Image host of Awful Announcing, the sports-media news site.
   ],
 

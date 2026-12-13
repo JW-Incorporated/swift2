@@ -995,7 +995,7 @@ export default {
           },
           {
             url: 'https://www.nme.com/wp-content/uploads/2019/09/DSC_0432_2019090991642817.jpg',
-            focalPoint: '55% 18%',
+            focalPoint: '55% 8%',
             credit: 'NME',
             caption:
               "Taylor Swift performing at her City of Lover concert at L'Olympia, Paris, Sept. 9, 2019.",

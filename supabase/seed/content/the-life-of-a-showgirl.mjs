@@ -6089,7 +6089,7 @@ export default {
             focalPoint: '50% 45%',
             credit: 'Backgrid/The Grosby Group, via HOLA!',
             caption:
-              'The couple\'s white puppy on the steps of a private jet behind Travis, Florida, July 2026 — weeks before the dog\'s name was reported.',
+              'A white dog at the steps of a private jet, July 2026, weeks before its name was reported. HOLA! says it was following Travis.',
             kind: 'primary',
           },
           {
@@ -6604,12 +6604,12 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://media.zenfs.com/en/people_218/3c6a83a32c0859170790411e0f19fb1e.jpg',
-            focalPoint: '42% 28%',
-            credit: 'SplashNews.com, via People',
+            url: 'https://cdn.mos.cms.futurecdn.net/PoAkvMbawLH7gTHm9rMgmd-1200-80.jpg',
+            focalPoint: '50% 44%',
+            credit: 'Getty Images, via Marie Claire',
             caption:
-              'Taylor at Oli Jacobs and Laura Sisk\'s Aug. 15, 2026 wedding in Gloucestershire, England — the outing where clearer photos of her wedding band, worn beneath her engagement ring, first surfaced.',
-            kind: 'primary',
+              'Reference photo: Taylor\'s rings in close-up at the 2026 MTV VMAs that September, after the sightings in this story.',
+            kind: 'reference',
           },
         ],
       },
@@ -9954,17 +9954,10 @@ export default {
         photos: [
           {
             url: 'https://hermes.media.static.aol.com/media/2026/07/14/03b609d7-0214-3cba-9a98-7594c766bfaf/36e87ebf-376f-4adc-bcff-fc5c409e2eb8.jpg',
-            focalPoint: '62% 25%',
+            focalPoint: '62% 8%',
             credit: 'BACKGRID, via People',
             caption:
               "Taylor, in the pink Markarian gown, walks hand in hand with Travis at JuJu Smith-Schuster's wedding.",
-            kind: 'primary',
-          },
-          {
-            url: 'https://hermes.media.static.aol.com/media/2026/07/14/03b609d7-0214-3cba-9a98-7594c766bfaf/ebc48303-381a-4ad2-bf67-f8fae74271f2.jpg',
-            focalPoint: '56% 28%',
-            credit: 'BACKGRID, via People',
-            caption: 'Three frames from the wedding: JuJu Smith-Schuster and Laura Kruk, Taylor and Travis among the guests, and Patrick and Brittany Mahomes.',
             kind: 'primary',
           },
         ],
@@ -13658,7 +13651,7 @@ export default {
         photos: [
           {
             url: 'https://www.hola.com/us/horizon/original_aspect_ratio/1a2af56cb0b4-spntlrsft26081402.jpg',
-            focalPoint: '45% 16%',
+            focalPoint: '45% 4%',
             credit: 'Splash News/The Grosby Group, via HOLA!',
             caption:
               'Taylor at Annabel\'s in London, Aug. 12, 2026, in the lavender Delphine minidress — her first solo outing since the wedding, and the debut of her shorter cut.',
@@ -14776,12 +14769,12 @@ export default {
         ],
         photos: [
           {
-            url: 'https://i.ytimg.com/vi/86PpDON1jgw/maxresdefault.jpg',
-            focalPoint: '50% 28%',
+            url: 'https://i.ytimg.com/vi/86PpDON1jgw/oar2.jpg',
+            focalPoint: '50% 27%',
             credit: 'Dolly Parton on Instagram, via USA TODAY Entertainment (YouTube)',
             caption:
               'Dolly Parton in her thank-you video to Taylor and Travis for the $2 million Imagination Library gift.',
-            kind: 'primary',
+            kind: 'archival',
           },
         ],
       },

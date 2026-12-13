@@ -165,6 +165,8 @@ describe('isRefusedImageUrl', () => {
     ['its media subdomain', 'https://media.hollywoodlife.com/uploads/2020/05/a.jpg'],
     ["Yahoo's CDN, filed under its name", 'https://media.zenfs.com/en/us_magazine_896/a4a28013'],
     ["Yahoo's CDN, filed under its articles", 'https://media.zenfs.com/en/page_six_articles_559/89c5d1c1'],
+    ["Yahoo's CDN, filed under its site", 'https://media.zenfs.com/en/hollywoodlife_com_1/89c5d1c1'],
+    ["Yahoo's CDN, filed under a desk of it", 'https://media.zenfs.com/en/page_six_hollywood_897/89c5d1c1'],
     ["AOL's share of that CDN", 'https://media.zenfs.com/en/aol_us_weekly_articles_12/89c5d1c1'],
     [
       "Yahoo's resizer around that address",
@@ -198,11 +200,22 @@ describe('refusedPhotos', () => {
 
   it.each([
     ['a credit', { photos: [{ url: 'https://example.com/a.jpg', credit: 'SplashNews.com, via TMZ' }] }],
+    ['a lowercase credit', { photos: [{ url: 'https://example.com/a.jpg', credit: 'getty images, via us weekly' }] }],
     ['a host under a clean credit', { photos: [{ url: tmz, credit: 'Getty Images' }] }],
+    ['a host with no credit', { photos: [{ url: tmz }] }],
+    ['a bare address in a photo list', { photos: [tmz] }],
   ])('flags a photo by %s, naming the story', (_, change) => {
     const found = refusedPhotos(seed(withMoment(change)));
     expect(found).toHaveLength(1);
     expect(refusedPhotoMessage(found[0]!)).toContain('a-clean-row: photo');
+  });
+
+  it.each(['src', 'poster', 'posterUrl', 'photoUrl'])('reads an image address in "%s"', (field) => {
+    expect(refusedPhotos(seed(withMoment({ video: { [field]: tmz } })))).toHaveLength(1);
+  });
+
+  it('leaves the link of a source to the source check', () => {
+    expect(refusedPhotos(seed(withMoment({ sources: [{ outlet: 'TMZ', url: 'https://www.tmz.com/a/' }] })))).toEqual([]);
   });
 
   it('flags a card image that is in no photo list, and a product image', () => {
