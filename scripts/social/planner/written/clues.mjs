@@ -57,7 +57,7 @@ export const CLUE_SCRIPTS = {
   'clue-iheartradio-butterfly-stilettos': {
     seal: 'df3575f3f9a3', stories: [ME], thing: { kind: 'butterflies' }, ask: 'what else did she plant?',
     lines: [
-      ['after all those *snakes*', 'plant', 'the snake-heavy reputation palette', ['tile', { era: 'reputation', from: 3.2 }]],
+      ['after all those *snakes*', 'plant', 'the snake-heavy reputation palette', ['tile', { era: 'reputation', from: 2 }]],
       ['look at her *shoes*', 'plant', 'wearing butterfly-accented shoes', ['thing', { start: 0.7 }]],
       ['gap', ['close', HER]],
       ['the snake became *butterflies*', 'payoff', 'a snake bursting into butterflies', ['close', { ...DRESS, burst: true }]],
