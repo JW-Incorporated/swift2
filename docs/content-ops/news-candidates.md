@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 104
+
+## Taylor Swift's Top 13 Jimmy Choo Shoe Moments Featured
+
+- first seen: 2026-12-13 09:04 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: A collection of 13 standout moments showcasing Taylor Swift's fashion choices with Jimmy Choo shoes has been compiled. The article highlights her stylish footwear selections in various settings.
+- sources:
+  - [established] WWD — https://wwd.com/footwear-news/shoe-trends/gallery/taylor-swift-best-jimmy-choo-shoe-moments-photos-1239492087/
 
 ## Op-Ed Discusses Speculation Guidelines for Taylor Swift Fans
 
