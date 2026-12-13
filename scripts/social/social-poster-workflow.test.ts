@@ -108,7 +108,7 @@ describe('social-poster.yml — social-ledger direct-push dedupe (issue #2040)',
     expect(pushAt).toBeLessThan(alertAt);
     expect(pushAt).toBeLessThan(foldbackAt);
     expect(wf).toContain(
-      "if: always() && (steps.post.conclusion == 'success' || steps.post.conclusion == 'failure')",
+      "if: always() && (steps.post.conclusion == 'success' || steps.post.conclusion == 'failure' || steps.post.conclusion == 'cancelled')",
     );
   });
 

@@ -124,6 +124,9 @@ import { runMain } from '../lib/cli.mjs';
 
 const MAX_ATTEMPTS = 3;
 
+/** What a posted record says about the Page while the cross-post is still running. */
+const FACEBOOK_INTERRUPTED = 'the run stopped before the Page answered; the photo may or may not be there';
+
 function resolveRoot() {
   return process.env.SOCIAL_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 }
@@ -649,7 +652,6 @@ export async function main() {
           throw err;
         }
       }
-      const { result: facebook, error: facebookError } = await crosspostToFacebook(photoItem);
       // Approval provenance is now the `approval` object already on
       // `item` (docs/social/RULINGS-SOCIAL-2.md B1) — it rode in via the `...item`
       // spread below, written once by social-approval-poll.yml reacting to
@@ -658,17 +660,24 @@ export async function main() {
       // whose response never carries merged_by) is deleted; nothing in
       // this file talks to GitHub's API any more, so posting has no
       // network dependency beyond the platforms themselves.
+      const base = { ...item, postedAt: now.toISOString(), platformPostId: result.id, url: result.url, ...(fallback ?? {}) };
+      const writePosted = (record) => writeFile(path.join(postedDir, entry.file), JSON.stringify(record, null, 2) + '\n');
+      // The record goes to disk BEFORE the Facebook step: a run killed during
+      // the cross-post used to lose the proof that Instagram succeeded, so the
+      // next run would post it again.
+      const willCrosspost = item.platform === 'instagram' && Boolean(process.env.FB_PAGE_ID);
+      await writePosted(willCrosspost ? { ...base, facebookError: FACEBOOK_INTERRUPTED } : base);
+      await rm(entry.full);
+      const { result: facebook, error: facebookError } = await crosspostToFacebook(photoItem);
       const posted = {
-        ...item,
-        postedAt: now.toISOString(),
-        platformPostId: result.id,
-        url: result.url,
-        ...(fallback ?? {}),
+        ...base,
         ...(facebook ? { facebookPostId: facebook.id, facebookUrl: facebook.url } : {}),
         ...(facebookError ? { facebookError: sanitizeLastError(facebookError) } : {}),
       };
-      await writeFile(path.join(postedDir, entry.file), JSON.stringify(posted, null, 2) + '\n');
-      await rm(entry.full);
+      // Never thrown: the post is live, and the catch below would queue it again.
+      if (willCrosspost) {
+        await writePosted(posted).catch((err) => console.error(`social-poster: could not add the Facebook result to ${entry.file}: ${err.message ?? err}`));
+      }
       console.log(`social-poster: posted ${entry.file} -> ${result.url}`);
       outcomes.push({
         kind: OUTCOME.POSTED,
