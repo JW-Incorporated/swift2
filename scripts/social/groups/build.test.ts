@@ -84,8 +84,8 @@ describe('the limits', () => {
   });
   it('a card without an answer counts as posted; only an unpressed skip gives the day back', () => {
     const card = offered(DAY, 'other', 'other');
-    expect(why({ events: [card, answer('skipped', card)] })).toBe('');
-    for (const done of ['pressing', 'pending', 'posted']) expect(why({ events: [card, answer(done, card), answer('skipped', card)] })).toMatch(/one group post a day/);
+    expect(why({ events: [card, answer('unused', card)] })).toBe('');
+    for (const done of ['pending', 'posted']) expect(why({ events: [card, answer(done, card), answer('unused', card)] })).toMatch(/one group post a day/);
   });
   it('never the same piece in two groups on one day, or soon after, or in the same words', () => {
     expect(why({ events: [offered(DAY, 'other', 'announcements')] })).toMatch(/another group on the same day/);

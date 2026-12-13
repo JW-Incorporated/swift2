@@ -52,7 +52,7 @@ export const numbersIn = (text) => [...(lower(text).match(/\d+(?:[.,]\d+)*/g) ??
 
 const CLAIM = /\b(?:biggest|largest|highest|greatest|longest|youngest|oldest|fastest|first|last|only|every|everyone|nobody|never|always|ever|most|records?|all[- ]time|unprecedented|sold[- ]out|best|loudest|brightest|no one else|unlike any(?: other)?|top|history)\b/g;
 /** The big claims a text makes, each in one spelling. */
-export const claimsIn = (text) => [...new Set((lower(text).match(CLAIM) ?? []).map((c) => c.replace('-', ' ').replace('records', 'record')))];
+export const claimsIn = (text) => [...new Set((lower(text).match(CLAIM) ?? []).map((c) => c.replace(/-/g, ' ').replace(/^records$/, 'record')))];
 
 /** Other ways a story says the same. A quote that binds a claim holds the claim itself or one of these. */
 const EQUALS = { first: ['opens', 'opening', 'kicks off', 'debut', 'debuts'], last: ['final', 'closes', 'closing', 'ends'], biggest: ['largest'], largest: ['biggest'], 'sold out': ['sells out', 'sellout'], 'no one else': ['only'], only: ['no one else'] };

@@ -99,7 +99,7 @@ export function selectInstagramPostsForMetrics(postedItems, { now = Date.now(), 
   const end = new Date(now).getTime();
   const cutoff = end - windowDays * 24 * 60 * 60 * 1000;
   return (postedItems ?? []).filter((item) => {
-    if (item?.platform !== 'instagram' || !item?.platformPostId || isStoryItem(item)) return false; // a story has no numbers left after a day
+    if (item?.platform !== 'instagram' || item.mediaKind === 'reel' || isStoryItem(item) || !item?.platformPostId) return false; // a story has no numbers left after a day
     const at = new Date(item.postedAt).getTime();
     return !Number.isNaN(at) && at > cutoff && at <= end;
   });
@@ -256,7 +256,7 @@ export function aggregateEngagement(records) {
 /** `readPostMetrics` + `aggregateEngagement` in one call — the single line
  * weekly-scorecard.mjs's buildScorecard wires in. */
 export function buildEngagementSummary(dir) {
-  return aggregateEngagement(readPostMetrics(dir));
+  return aggregateEngagement(readPostMetrics(dir).filter((r) => r.mediaKind !== 'reel'));
 }
 
 const NO_ENGAGEMENT_SENTENCE = 'no Instagram post metrics on file yet for this window';

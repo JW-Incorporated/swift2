@@ -1,0 +1,181 @@
+# Makes the short videos ("reels") that are due, from the site's own data.
+# No LLM. Posts nothing, queues nothing, approves nothing.
+#
+# WHAT IT DOES. Once a day scripts/social/planner plans the next 14 days, makes
+# the one piece that is due today or tomorrow, checks it, and drops a weak one
+# for the next candidate. At most four a week (social/strategy-params.json). The
+# finished files are handed over as the artifact `reels-<run id>`: the video, its
+# poster and its queue item. social-format-planner.yml turns them into a draft PR.
+#
+# ITS MEMORY is what exists anyway: social/{queue,posted,failed}, the draft PRs
+# (closed ones too) and the artifacts `reel-made-<piece>` of its last runs
+# (scripts/social/lib/piece-memory.mjs). When any of that cannot be read the run
+# fails and makes nothing.
+#
+# SAFE TO REPEAT. The cron and the home clock (scripts/ops/clock-table.json) both
+# start it. Runs wait for each other, and a day that has made its piece makes no
+# second one. That is decided before anything is installed.
+#
+# OFF unless the repo variable SOCIAL_REEL_PLANNER_ENABLED is exactly `true`, for
+# the cron, the clock and `make` by hand alike. Two modes by hand need no switch:
+# `plan` prints the plan and makes nothing; `rehearse` makes one piece and only
+# uploads it, and is not remembered. `rehearse` also runs on a branch, so a change can be filmed before
+# it is merged: the job only reads and knows no secret. This repo is public, so anyone with a GitHub
+# login can download that artifact.
+#
+# REJECTED. (1) A list of made pieces on main: its daily PR ran into the one of
+# the day before. (2) Committing videos: a finished reel is 8 MB and git keeps it
+# for ever. (3) Opening the draft PR here: the token that can push stays away
+# from the job with the browser.
+#
+# WATCHED by watchdog.yml (scripts/watchdog/check-reel-planner.mjs). RETIRE WHEN
+# reels are made some other way, or switched off for good.
+name: social-reel-planner
+# The opener and the clock know a real run by this "(make)".
+run-name: social-reel-planner (${{ inputs.mode || 'make' }})
+
+on:
+  schedule:
+    - cron: '52 8 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'plan: print 14 days. rehearse: make one piece, only upload it. make: what the schedule does'
+        type: choice
+        options: [plan, rehearse, make]
+        default: plan
+      kind:
+        description: 'rehearse: the format to make'
+        type: choice
+        options: [any, week, clue, on-this-day, site-cut]
+        default: any
+      date:
+        description: 'rehearse: the day to make it for, like 2026-12-06 (empty: today)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  # A rehearsal does not stand in the way of a real run, or push one out of the queue.
+  group: social-reel-planner${{ inputs.mode == 'rehearse' && '-rehearsal' || '' }}
+  cancel-in-progress: false
+
+jobs:
+  make:
+    if: vars.SOCIAL_REEL_PLANNER_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'make') || (inputs.mode == 'rehearse')
+    runs-on: ubuntu-latest
+    # Setup 5, the last start at 35, one render 25 at most (studio/limits.mjs).
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      actions: read # what its own last runs made
+      pull-requests: read # the drafts there were
+    env:
+      MODE: ${{ inputs.mode || 'make' }}
+      KIND: ${{ inputs.kind || 'any' }}
+      DAY: ${{ inputs.mode == 'rehearse' && inputs.date || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-repo
+
+      - name: Can anything be due?
+        id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          args=(--memory "$RUNNER_TEMP/memory.json" --today "$DAY")
+          if [ "$MODE" = rehearse ]; then args+=(--always); fi
+          node scripts/social/planner/due.mjs "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Install what the plan needs
+        if: steps.due.outputs.due == 'true'
+        run: |
+          npm ci --silent
+          npm run sync:content --silent
+
+      - name: Is something due?
+        id: look
+        if: steps.due.outputs.due == 'true'
+        run: |
+          set -euo pipefail
+          args=(--look --memory "$RUNNER_TEMP/memory.json" --work "$RUNNER_TEMP/work" --today "$DAY")
+          if [ "$MODE" = rehearse ]; then
+            args+=(--must)
+            if [ "$KIND" != any ]; then args+=(--kind "$KIND" --ahead 13); fi
+          fi
+          node scripts/social/planner/make.mjs "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Install Playwright chromium
+        if: steps.look.outputs.due == 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: ffmpeg and ffprobe with libx264
+        if: steps.look.outputs.due == 'true'
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          fi
+          # Not `grep -q`: it stops reading early, and pipefail would take that for a failure.
+          ffmpeg -hide_banner -encoders | grep -c libx264
+
+      - name: Make what is due
+        id: make
+        if: steps.look.outputs.due == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/reels"
+          args=(--out "$RUNNER_TEMP/reels" --work "$RUNNER_TEMP/work" --memory "$RUNNER_TEMP/memory.json" --minutes 35 --today "$DAY")
+          if [ "$MODE" = rehearse ]; then
+            args+=(--must)
+            if [ "$KIND" != any ]; then args+=(--kind "$KIND" --ahead 13); fi
+          fi
+          node scripts/social/planner/make.mjs "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # The next run reads this name until the piece has its draft PR. It comes before the hand-over:
+      # when that fails, the piece is lost, and that is better than the same piece twice.
+      - name: Remember the piece
+        id: remember
+        if: ${{ !cancelled() && inputs.mode != 'rehearse' && steps.make.outputs.made }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: reel-made-${{ steps.make.outputs.made }}
+          path: ${{ runner.temp }}/reels/*.json
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Hand the piece over
+        if: ${{ !cancelled() && steps.make.outputs.made && (inputs.mode == 'rehearse' || steps.remember.outcome == 'success') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.mode == 'rehearse' && 'reel-rehearsal' || format('reels-{0}', github.run_id) }}
+          path: |
+            ${{ runner.temp }}/reels/*.mp4
+            ${{ runner.temp }}/reels/*.jpg
+            ${{ runner.temp }}/reels/*.json
+            !${{ runner.temp }}/reels/*-master.mp4
+          retention-days: 14
+          if-no-files-found: error
+
+
+  plan:
+    if: github.ref == 'refs/heads/main' && inputs.mode == 'plan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-repo
+        with:
+          npm-ci: 'true'
+      - run: npm run sync:content --silent
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/social/planner/dry-run.mjs --why | tee -a "$GITHUB_STEP_SUMMARY"

@@ -37,6 +37,10 @@ describe('selectInstagramPostsForMetrics', () => {
     expect(selectInstagramPostsForMetrics([item], { now: NOW })).toHaveLength(0);
   });
 
+  it('excludes a reel: those are read and reported by piece, on every platform', () => {
+    expect(selectInstagramPostsForMetrics([igItem({ mediaKind: 'reel' })], { now: NOW })).toHaveLength(0);
+  });
+
   it('excludes an Instagram post with no recorded platformPostId (legacy posted/ items)', () => {
     const item = igItem({ platformPostId: undefined });
     expect(selectInstagramPostsForMetrics([item], { now: NOW })).toHaveLength(0);

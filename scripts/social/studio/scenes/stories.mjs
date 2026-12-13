@@ -1,0 +1,90 @@
+/* global scrollBy */
+// One story: its card, the card opening, its own page.
+import {
+  itemPath,
+  cardPath,
+  SHEET_BARE,
+  BARE,
+  warm,
+  hideLyrics,
+  centreOf,
+  cardOf,
+  shownCard,
+} from './kit.mjs';
+
+export const STORY_SCENES = {
+  /** One story card alone in its era's colours, drifting up. Spots: `card`, `photo`. */
+  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3 }) => ({
+    path: cardPath(item, era),
+    dateOnly: Boolean(crossEra),
+    scale,
+    photo: `${cardOf(item)} img`,
+    css: `${BARE} [data-ll-topbar], .sticky { visibility: hidden !important } [data-ll-item]:not([data-ll-item="${item}"]) { visibility: hidden !important }`,
+    prepare: async (page) => {
+      await hideLyrics(page);
+      const card = await shownCard(page, item);
+      for (let pass = 0; pass < 3; pass++) {
+        await centreOf(card);
+        await page.waitForTimeout(600);
+      }
+      await page.evaluate((y) => scrollBy({ top: -y / 2, behavior: 'instant' }), drift);
+      await page.waitForTimeout(300);
+    },
+    play: async (d) => {
+      await d.scroll(drift / 2, seconds / 2, 'linear');
+      const card = d.page.locator(cardOf(item));
+      await d.spot('card', card);
+      await d.spot('photo', card.locator('img').first());
+      await d.scroll(drift / 2, seconds / 2, 'linear');
+    },
+  }),
+
+  /** A story card is tapped and opens into its own page. */
+  'story-open': ({ era, item, crossEra, seconds = 1.2, read = 110, pause = 0.25 }) => ({
+    path: cardPath(item, era),
+    ends: { item },
+    dateOnly: Boolean(crossEra),
+    photo: `${cardOf(item)} img`,
+    css: `${BARE} ${SHEET_BARE} ${crossEra ? '[data-ll-topbar] { visibility: hidden !important }' : ''}`,
+    prepare: async (page) => {
+      await hideLyrics(page);
+      await warm(page, { distance: 4500, top: 0 });
+      await centreOf(await shownCard(page, item));
+      await page.waitForTimeout(700);
+    },
+    play: async (d) => {
+      await d.hold(0.25);
+      await d.tap(d.page.locator(cardOf(item)), 'open', 0.3);
+      await d.lift(0.12);
+      await d.hold(pause);
+      const sheet = d.page.getByRole('dialog').first();
+      await d.scroll(read, seconds, 'out', sheet);
+    },
+  }),
+
+  /** One story's own page, sliding from `start`. Its round buttons stay off camera. */
+  'story-page': ({
+    item,
+    crossEra,
+    start = 0,
+    distance = 120,
+    seconds = 2.4,
+    ease = 'sine',
+    scale,
+  }) => ({
+    path: itemPath(item),
+    dateOnly: Boolean(crossEra),
+    ends: { item },
+    scale,
+    photo: '[role="dialog"] img',
+    css: SHEET_BARE,
+    prepare: async (page) => {
+      const sheet = page.getByRole('dialog').first();
+      for (const top of [start / 2, start + distance, start]) {
+        await sheet.evaluate((el, y) => el.scrollTo({ top: y, behavior: 'instant' }), top);
+        await page.waitForTimeout(500);
+      }
+    },
+    play: (d) => d.scroll(distance, seconds, ease, d.page.getByRole('dialog').first()),
+  }),
+};

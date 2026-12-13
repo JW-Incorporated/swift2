@@ -9,7 +9,9 @@ import { buildCarousel } from './carousel/build.mjs';
 import { picture } from './lib/carousel-test-item.ts';
 import { answerFreezeQuestions } from './lib/live-freeze.mjs';
 import { mediaReader } from './lib/media-file.mjs';
-import { contentHash, mediaDigest, mediaUrlFor, signApproval } from './lib/queue.mjs';
+import { approvalStatus, contentHash, mediaDigest, mediaUrlFor, signApproval } from './lib/queue.mjs';
+import { shownStamp } from './lib/reel-item.mjs';
+import { REEL_APPROVERS } from './lib/reel-policy.mjs';
 import { reelUrl } from './lib/reel-store.mjs';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
 import { STILL, story, type Story } from './lib/story-test-item.ts';
@@ -56,12 +58,14 @@ const queuePhoto = () => queue('p.json', { platform: 'instagram', body: 'a photo
 const queueReel = () => queue('twelve-worlds.json', reelItem({ targets: ['instagram'], scheduledAt: NOW }) as never, () => Buffer.from('poster'));
 const queueCarousel = () => queue('carousel-x.json', carousel, picture);
 
-async function post(env: Record<string, string> = {}) {
+/** `during` sees every call before it is answered. */
+async function post(env: Record<string, string> = {}, during: (call: string) => void = () => {}) {
   process.env = { ...savedEnv, SOCIAL_ROOT: root, SOCIAL_APPROVAL_KEY: KEY, SOCIAL_VIDEO_ENABLED: 'true', SOCIAL_CAROUSEL_ENABLED: 'true', SOCIAL_STORIES_ENABLED: '', SOCIAL_FREEZE: '', GITHUB_STEP_SUMMARY: '', IG_ACCESS_TOKEN: 't', IG_BUSINESS_ACCOUNT_ID: 'ig', FB_PAGE_ID: '', FREEZE_READER_DIR: path.join(root, 'freeze'), ...env };
   await writeFile(path.join(root, 'social/strategy-params.json'), JSON.stringify({ media: { allowedKinds: ['photo', 'reel', 'carousel', 'story'] } }));
   const calls: string[] = [];
   vi.stubGlobal('fetch', vi.fn(async (url: string, init: { method?: string; body?: unknown } = {}) => {
     const call = `${init.method ?? 'GET'} ${url}`;
+    during(call);
     calls.push(`${call} ${typeof init.body === 'string' ? init.body : ''}`);
     if (call === `GET ${mediaUrlFor(still.media[0])}`) return new Response(new Uint8Array(STILL));
     const slide = carousel.media.findIndex((m) => call === `GET ${mediaUrlFor(m)}`);
@@ -122,6 +126,62 @@ describe('the poster', () => {
     await put({ ...still, approval: { v: 4 } }); // somebody did approve it, and the stamp does not hold: that is a failure
     expect((await post(ON)).outcomes).toEqual([expect.objectContaining({ kind: 'failed', error: expect.stringContaining('when its day ended') })]);
     expect(await ls('failed')).toEqual([`${NAME}.json`]);
+  });
+
+  it('an "On this day" nobody approved is dropped at 16:00, not at midnight', async () => {
+    const day = await story('day');
+    expect(day).toMatchObject({ pieceId: 'story-2027-03-13', expiresAt: '2027-03-13T16:00:00.000Z' });
+    await writeFile(path.join(root, 'social/queue/story-2027-03-13.json'), JSON.stringify(day));
+    vi.setSystemTime('2027-03-13T15:59:00Z');
+    expect((await post(ON)).outcomes).toEqual([expect.objectContaining({ kind: 'unapproved' })]);
+    vi.setSystemTime('2027-03-13T16:00:00Z');
+    expect(await post(ON)).toEqual({ outcomes: [], calls: [] });
+    expect([await ls('queue'), await ls('failed')]).toEqual([[], []]);
+  });
+
+  it('sends nothing when its end comes while the run is at work, and retires it in the next one', async () => {
+    await queueStory();
+    vi.setSystemTime('2027-03-16T23:58:00Z');
+    const { outcomes, calls } = await post(ON, (call) => { if (call.startsWith(`GET ${G}/c1?`)) vi.setSystemTime('2027-03-17T00:00:00Z'); });
+    expect(calls.some((c) => c.startsWith(`POST ${G}/ig/media `))).toBe(true); // the picture was already uploaded
+    expect(outcomes).toEqual([expect.objectContaining({ kind: 'retrying' })]);
+    expect(await ls('reel-state')).toEqual([`${NAME}--instagram.json`]);
+    expect(JSON.parse(await readFile(path.join(root, 'social/reel-state', `${NAME}--instagram.json`), 'utf8'))).toMatchObject({ state: 'retrying' });
+    vi.setSystemTime('2027-03-17T00:20:00Z');
+    const next = await post(ON);
+    expect(next.outcomes).toEqual([expect.objectContaining({ kind: 'failed', error: expect.stringContaining('stale') })]);
+    expect([...calls, ...next.calls].filter((c) => c.includes('media_publish'))).toEqual([]);
+    expect([await ls('queue'), await ls('posted')]).toEqual([[], []]);
+  });
+
+  it.each(['soon', '', null, 42])('sends nothing when the end reads %j, approved or not', async (expiresAt) => {
+    still = { ...still, expiresAt } as never;
+    await writeFile(path.join(root, `social/queue/${NAME}.json`), JSON.stringify(still));
+    expect(await post(ON)).toEqual({ outcomes: [expect.objectContaining({ kind: 'unapproved' })], calls: [] });
+    await queueStory();
+    const { outcomes, calls } = await post(ON);
+    expect(calls).toEqual([]);
+    expect(outcomes).toEqual([expect.objectContaining({ kind: 'failed', error: expect.stringContaining('expiresAt') })]);
+  });
+
+  it('a story with any kind of stamp never stops the run: the photo next to it goes out', async () => {
+    for (const approval of [{ v: 5, kind: 'reel-video', video: 'x' }, { v: 4, kind: 'tree-auto' }, { v: 3 }, 'yes']) {
+      await writeFile(path.join(root, `social/queue/${NAME}.json`), JSON.stringify({ ...still, approval }));
+      await queuePhoto();
+      const kinds = (await post(ON)).outcomes.map((o) => [o.file, o.kind]);
+      expect(kinds).toContainEqual(['p.json', 'posted']);
+      expect(kinds).toContainEqual([`${NAME}.json`, 'unapproved']);
+      await rm(path.join(root, 'social/posted/p.json'));
+    }
+  });
+
+  it("the owner's stamp on a story signs the still: another one breaks the signature", () => {
+    const unsigned = { ...shownStamp(still as never), by: REEL_APPROVERS[0], at: NOW, pr: 1, message: 'm', sha: 'a'.repeat(40), contentHash: contentHash(still) };
+    const approval = { ...unsigned, sig: signApproval(unsigned, KEY) };
+    const status = (stamp: object) => approvalStatus({ ...still, approval: stamp } as never, { approvers: REEL_APPROVERS, key: KEY });
+    expect(status(approval)).toMatchObject({ ok: true });
+    expect(signApproval({ ...unsigned, still: 'b'.repeat(64) }, KEY)).not.toBe(approval.sig);
+    expect(status({ ...approval, still: 'b'.repeat(64) })).toMatchObject({ ok: false });
   });
 
   it.each([
