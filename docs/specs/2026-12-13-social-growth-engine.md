@@ -6,7 +6,7 @@ Status: owner asked for it 2026-12-13 ("develop a complete plan ... begin execut
 
 In the 30 days to 2026-12-13 we published 33 pairs on Instagram and X. All 66 posts were one still photo. Followers: Instagram 4, Facebook 11, X 1. Recorded reach in December: 0. No video, carousel or story went out, and nothing was published where fans already gather.
 
-The measurement is sound: the stored zeros are numbers Instagram returned, and posts are re-read for 30 days. The profile is public. No post has reached more accounts than we have followers. The likely cause, not yet confirmed, is that Instagram does not recommend the account: press reports from April 2026 say it stopped recommending accounts that mostly repost other people's photos, and our posts are credited photos by others. The owner can confirm it on the app's Account Status screen.
+The measurement is sound: the stored zeros are numbers Instagram returned, and posts are re-read for 30 days. The profile is public. No post has reached more accounts than we have followers. The likely cause, not yet confirmed, is that Instagram does not recommend the account: press reports from April 2026 (not checked against Instagram's own rules) say it stopped recommending accounts that mostly repost other people's photos, and our posts are credited photos by others. The owner can confirm it on the app's Account Status screen.
 
 More stills will not fix that. Feed photos mostly reach people who already follow. Short video is the format that platforms show to strangers, and communities are where strangers already are. We have three assets that few fan accounts have: a site worth filming, an archive of 800+ sourced stories, and links between them.
 
@@ -30,7 +30,7 @@ More stills will not fix that. Feed photos mostly reach people who already follo
 | **This week in Taylor** | 20-30 s. The three to five biggest stories, newest first | Live feed, tiers 1 and 2 | 1 | 1 |
 | **News flash** | 8-12 s, within hours of a tier 1 or 2 story | News worker | when it happens | when it happens, 1 a day at most |
 | **On this day** | 8-12 s from the archive | Dated stories | 2 | 4 |
-| **Clue file** | 12-18 s. One clue, its payoff, and a question for the viewer | Clue pairs, confirmed only, or clearly labelled theory | 1 | 2 |
+| **Clue file** | 12-18 s. One clue, its payoff, and a question for the viewer | Clue pairs, confirmed only. Fan theories never go in a video | 1 | 2 |
 | **Carousel** | 5-8 slides: an era's looks, a timeline, a "did you know" | Vault | 1 | 2 |
 | **Daily story** | "Which era?", polls by text, today's date in the past, the newest reel | All of the above | 5 | 14 |
 
@@ -58,7 +58,7 @@ The same engine can later fill "Echoes" on the site's story pages.
 | Instagram reels, carousels, stories | Official API, existing poster | Reel sending is built and switched off. Carousels and stories to build |
 | Facebook Page | Official API | Photo cross-post fixed, live proof due 2026-12-13 22:00 UTC. Then reels |
 | X | Official API | Video sending built and off. Lowest priority |
-| TikTok | @long.live.taylor2, through the Zernio API, which posts through its own approved TikTok connection (details below) | Account connected 2026-12-13. Needs our own key (HUMAN-ACTIONS #187) and the poster step |
+| TikTok | @long.live.taylor2, through the Zernio API, which posts through its own approved TikTok connection (details below) | Account connected 2026-12-13. Needs our own key and the poster step |
 | YouTube Shorts | Same master. Account and API audit needed | After TikTok |
 | Facebook groups | Section 6 | To build |
 
@@ -69,11 +69,12 @@ The same engine can later fill "Echoes" on the site's story pages.
 - Videos are public at once, there is no private test, so the judge and the signed approval come first. At most 15 in 24 hours.
 - No trending sounds: our own music only, which is our rule anyway.
 - The free plan holds two accounts and both are used. Do not connect Instagram, Facebook or X there: that starts charges, and they have their own routes.
-- The first video is the owner's choice.
 
 ## 6. Facebook groups
 
-There is no API: Meta closed it in 2024. The only route is a signed-in browser on the owner's account, which the owner has asked for. The account is also used by another project, so the two share one daily cap and never run at the same time.
+There is no API: Meta closed it in 2024. The only route is a signed-in browser on the owner's account, which the owner has asked for. The account has other uses too, so all posting from it shares one daily cap and only one job runs at a time.
+
+The risk is real: if Facebook flags the profile, that can reach the linked Page and stop our Page posts as well. The browser runs on the owner's PC, where the poster workflow cannot reach, so the group tool itself must check `SOCIAL_FREEZE` and the approval of the piece right before each post, and refuse when it cannot read either.
 
 - **A registry of groups with their exact rules in code**: links allowed or not, promotion days, topics, post approval, wording. A post that breaks a rule of that group cannot be built for it.
 - **Value first.** The post stands on its own: a Then / Now pair, a quiz, a timeline. The site is named only where the rules allow it, as our own fan-made site.
@@ -85,6 +86,20 @@ There is no API: Meta closed it in 2024. The only route is a signed-in browser o
 ## 7. Limits that stay
 
 Guardrails on topics, photo credit, no AI images of Taylor, no fan edits, `SOCIAL_FREEZE`, the judge and signed approval all apply to every new format. Music is original and generated by our own code, with no samples, no songs of hers and no imitation of them. No downloaded official footage. Videos carry no claim from an item marked reported without saying who reported it.
+
+## 7a. When nobody is watching
+
+| What can go wrong | What the system does |
+|---|---|
+| The site is down, or a capture shows an error page, a blank frame or a half-loaded photo | The render checks its frames and refuses. The judge looks at frames as well. No reel that day |
+| More pieces are ready than slots | News first, then dated pieces, then the rest. Dated pieces expire; the others wait. Nothing is posted late to catch up |
+| A story is withdrawn after its video went out | The piece keeps its source stories, so a withdrawn story raises an alert with the links. TikTok and Facebook: deleted through the API where that exists. Instagram has no delete in its API, so the owner gets the link |
+| Zernio is down, changes its price or loses the connection | TikTok alone stops and says so. Other outlets go on. The finished file is kept, so it can be posted by hand |
+| A key leaks | It is replaced at the provider and in the `social` environment. Each key reaches one brand only |
+| A music claim, although the music is ours | The piece is paused on that outlet and the owner told. The code that made the track is the proof |
+| Video files fill the repo | Finished files are not kept in git history for good. The publishing build decides the store and the clean-up |
+| A platform accepts a post but the answer is lost | The platform is checked first. Nothing is sent again blindly |
+| Nothing goes out for two days | An alert, the same as for photos |
 
 ## 8. Measuring
 
@@ -100,7 +115,7 @@ First targets, for 30 days after the first reel: a median reel reach above 100 o
 4. **Spread.** TikTok, then groups from the registry, then Shorts.
 5. **Tune.** The weekly review moves the mix. Echoes on the site.
 
-**What needs the owner**: judge the look once, pick the first TikTok video and create the Zernio key (HUMAN-ACTIONS #187). He has agreed to group posts from his own profile (2026-12-13). Everything else runs without him.
+**What needs the owner**: judge the look and the music once, and create the Zernio key (in progress, 2026-12-13). Claude picks the first TikTok video, at the owner's request. He has agreed to group posts from his own profile (2026-12-13). Everything else runs without him.
 
 ## 10. Touch set
 

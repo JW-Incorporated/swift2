@@ -2,21 +2,9 @@
 
 <!-- ha-format: 2 -->
 
-> **8 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **7 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
-
-## #187 🟢 [UPGRADE] Create a Zernio key so Long Live can post to TikTok (~3 min)
-<!-- ha filed=2026-12-13 -->
-<!-- ha verify: secret-exists ZERNIO_API_KEY social -->
-
-**Why:** Zernio can post to @long.live.taylor2 without a browser, but Long Live has no key of its own. The existing key belongs to another brand and reaches its accounts too. Until this is done, TikTok videos cannot go out by themselves.
-**Steps:**
-1. Open https://zernio.com, sign in, and go to API Keys.
-2. Create a key named `Long Live`. If it offers a choice of profiles, pick only `Long Live`. Copy the key.
-3. Open https://github.com/JW-Incorporated/swift2/settings/environments and click `social`.
-4. Under Environment secrets click Add environment secret. Name: `ZERNIO_API_KEY`. Paste the key as the value and save.
-**Worked if:** `ZERNIO_API_KEY` is listed under the `social` environment's secrets.
 
 ## #150 🟢 [UPGRADE] Replace the Awin API token so the merch sync runs again (~5 min)
 <!-- ha filed=2026-11-11 -->
