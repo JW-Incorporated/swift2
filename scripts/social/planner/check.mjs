@@ -7,7 +7,8 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { filmKey, validateReel } from '../studio/render-reel.mjs';
 import { REEL_SECONDS } from '../studio/schema.mjs';
-import { mp4Layout, probeFile } from '../lib/video-render.mjs';
+import { probeFile } from '../lib/video-capture.mjs';
+import { mp4Layout } from '../lib/video-render.mjs';
 
 const run = promisify(execFile);
 /** Loudness the platforms play back without turning it down, with room either side. */

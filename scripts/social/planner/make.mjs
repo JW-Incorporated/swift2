@@ -12,9 +12,10 @@ import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { renderReel } from '../studio/render-reel.mjs';
 import { checkVideo } from './check.mjs';
-import { LEDGER_FILE, readLedger, writeLedger } from './ledger.mjs';
+import { LEDGER_FILE, readLedger, reelIdOf, writeLedger } from './ledger.mjs';
 import { addDays, makePlan } from './plan.mjs';
-import { queueItem, reelIdOf } from './record.mjs';
+import { readMix } from './mix.mjs';
+import { queueItem } from './record.mjs';
 import { loadWorld, readFeed } from './world.mjs';
 
 /** Candidates tried for one place in the plan before it stays empty. A weak piece is worse than none. */
@@ -82,8 +83,9 @@ async function main() {
   const world = await loadWorld({ live, now: new Date(), cacheDir: path.join(workDir, 'looks') });
   const ledger = readLedger(values.ledger);
   const perDay = Number(values['per-day'] ?? slotsPerDay());
+  const { week } = await readMix();
   const { made, dropped } = await makeDue({
-    plan: (exclude) => makePlan({ from: today, today, days: 14, perDay, ledger, world, exclude }),
+    plan: (exclude) => makePlan({ from: today, today, days: 14, perDay, week, ledger, world, exclude }),
     isDue: ({ date, kind }) => date <= last && (!values.kind || kind === values.kind),
     make: (piece) => makePiece(piece, { outDir, workDir }),
     keep: async (piece, item) => {

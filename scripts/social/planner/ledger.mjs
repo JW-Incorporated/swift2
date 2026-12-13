@@ -1,5 +1,6 @@
 // What was made and from what, so the planner never makes the same thing twice. One JSON list in
 // the repo, social/reels/ledger.json, oldest first; `plan.mjs` reads it, `make.mjs` adds to it.
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -7,6 +8,10 @@ import { fileURLToPath } from 'node:url';
 
 export const LEDGER_FILE = fileURLToPath(new URL('../../../social/reels/ledger.json', import.meta.url));
 const DAY_MS = 86_400_000;
+const MAX_ID = 80;
+
+/** A piece's name in the form the posting side takes: lower-case words joined by single hyphens. */
+export const reelIdOf = (id) => id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, MAX_ID).replace(/-$/, '');
 
 /** Days before something may come back. */
 export const REST_DAYS = Object.freeze({ story: 45, photo: 45, subject: 56, 'on-this-day': 300, clue: 300, tune: 42, words: 21 });
@@ -33,10 +38,11 @@ export async function writeLedger(pieces, file = LEDGER_FILE) {
 }
 
 /** What the plan remembers of a piece. */
-export const entryOf = ({ candidate, choice, reel, facts, opening }) => ({
-  id: reel.id, date: candidate.date, kind: candidate.kind, key: candidate.key, structure: choice.structure, opening, mood: choice.mood, track: reel.track,
+export const entryOf = ({ candidate, choice, reel, facts, opening, caption }) => ({
+  id: reelIdOf(reel.id), date: candidate.date, kind: candidate.kind, key: candidate.key, structure: choice.structure, opening, mood: choice.mood, track: reel.track,
   stories: facts.stories.map(({ id }) => id),
   photos: [...new Set(facts.stories.flatMap(({ photos }) => photos.slice(0, 1).map(({ url }) => url)))],
+  caption: createHash('sha256').update(caption.body.replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 16),
   feeling: choice.feeling, ask: choice.ask, question: choice.question,
 });
 

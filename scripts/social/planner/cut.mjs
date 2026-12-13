@@ -8,6 +8,8 @@ import { loud, readingTime, setType } from './words.mjs';
 
 /** Where words go: under a picture, above a held phone, or alone in the middle. Pixels on 1080x1920. */
 export const ZONES = { low: { y: 1130, height: 340 }, high: { y: 262, height: 300 }, middle: { y: 700, height: 460 } };
+/** Seconds of film before the moment each scene is synced on (studio/scenes.mjs). */
+export const RUN_UP = { decode: 1.15, open: 0.6, tap1: 0.95, enter: 2.3 };
 /** The site as a phone in the hand, lower half of the frame. */
 export const HELD = { zoom: 0.8, x: 0.5, y: 1.55 };
 
@@ -21,6 +23,10 @@ export function startCut({ id, title, track, look, backdrop = '#07070b', facts }
     at: 0,
     left: () => beats - cut.at,
     seconds: (n) => n * perBeat,
+    /** Film long enough for `n` beats at `speed`, with a little over. */
+    film: (n, speed = 1) => Math.ceil((n * perBeat * speed + 0.5) * 10) / 10,
+    /** Where the moment a film calls `mark` falls: as late as its run-up allows, on a half beat. */
+    after: (runUp) => Math.max(0.5, Math.floor((runUp / perBeat) * 2) / 2),
     scene(name, options) {
       reel.scenes[name] = options;
       return name;

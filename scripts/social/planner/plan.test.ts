@@ -1,0 +1,143 @@
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { reelFindings } from '../studio/check-reel.mjs';
+import { filmFaults } from './check.mjs';
+import { makeWorld, story } from './fixture';
+import { memory, readLedger } from './ledger.mjs';
+import { MAX_ATTEMPTS, makeDue } from './make.mjs';
+import { WEEK, makePlan, weekOf } from './plan.mjs';
+import { queueItem } from './record.mjs';
+import { drawnFindings } from './scenes.mjs';
+
+type Slot = { date: string; kind: string; waiting?: boolean; piece?: any };
+const FROM = '2026-12-14';
+const plan = async (extra = {}) => (await makePlan({ from: FROM, today: FROM, days: 14, ledger: [], world: makeWorld(), ...extra })) as { slots: Slot[] };
+const ids = (slots: Slot[]) => slots.map((s) => `${s.date} ${s.piece?.reel.id ?? 'waiting'} ${s.piece?.reel.track ?? ''}`);
+
+describe('the plan', () => {
+  it('is the same for the same input, and every piece passes the studio', async () => {
+    const [a, b] = [await plan(), await plan()];
+    expect(ids(a.slots)).toEqual(ids(b.slots));
+    expect(a.slots.filter((s) => s.piece).length).toBeGreaterThan(6);
+    const { archive } = makeWorld();
+    for (const { piece } of a.slots) if (piece) expect(reelFindings(piece.reel, archive)).toEqual([]);
+  });
+
+  it('never repeats a story, a subject, a tune or the last openings and moods', async () => {
+    const pieces = (await plan()).slots.flatMap((s) => s.piece ?? []);
+    const entries = pieces.map((p: any) => p.entry);
+    const main = entries.filter((e: any) => e.kind !== 'clue').flatMap((e: any) => e.stories);
+    expect(new Set(main).size).toBe(main.length);
+    for (const part of ['key', 'id', 'track']) expect(new Set(entries.map((e: any) => e[part])).size).toBe(entries.length);
+    entries.slice(1).forEach((e: any, i: number) => { expect(e.opening).not.toBe(entries[i].opening); expect(e.mood).not.toBe(entries[i].mood); });
+  });
+
+  it('keeps to the limits of a day and a week', async () => {
+    const { slots } = await plan({ perDay: 1 });
+    expect(new Set(slots.map((s) => s.date)).size).toBe(slots.length);
+    const full = (await plan()).slots;
+    for (const week of new Set(full.map((s) => weekOf(s.date)))) expect(full.filter((s) => weekOf(s.date) === week).length).toBeLessThanOrEqual(WEEK.total);
+  });
+
+  it('leaves a coming week\'s round-up open, and makes none from too little news', async () => {
+    const { slots } = await plan();
+    expect(slots.filter((s) => s.kind === 'week')).toEqual([expect.objectContaining({ date: '2026-12-20', waiting: true }), expect.objectContaining({ date: '2026-12-27', waiting: true })]);
+    const sunday = await plan({ from: '2026-12-20', today: '2026-12-20', days: 1 });
+    expect(sunday.slots.some((s) => s.kind === 'week')).toBe(false);
+  });
+
+  it('makes nothing for a day the ledger already has', async () => {
+    const first = await plan({ days: 2, perDay: 1 });
+    const ledger = first.slots.flatMap((s) => s.piece?.entry ?? []);
+    expect(ledger.length).toBeGreaterThan(0);
+    const again = await plan({ days: 2, perDay: 1, ledger });
+    expect(again.slots.filter((s) => ledger.some((e: any) => e.date === s.date))).toEqual([]);
+  });
+});
+
+describe('the ledger', () => {
+  it('starts empty, and a broken one stops the run', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'reel-ledger-'));
+    expect(readLedger(path.join(dir, 'none.json'))).toEqual([]);
+    writeFileSync(path.join(dir, 'bad.json'), '{"pieces":[{"id":"x"}]}');
+    expect(() => readLedger(path.join(dir, 'bad.json'))).toThrow(/not a ledger/);
+    expect(readLedger()).toBeInstanceOf(Array);
+  });
+
+  it('looks both ways, because days are not filled in order', () => {
+    const entry = { id: 'a', date: '2026-12-20', kind: 'clue', key: 'k', opening: 'door', mood: 'lantern', track: 'lantern.0.0.5.16', stories: ['s'], photos: [] };
+    const past = memory([entry], '2026-12-18');
+    expect(past.storyRested({ id: 's' })).toBe(false);
+    expect(past.moodRested('lantern')).toBe(false);
+    expect(past.tuneRested('lantern', 0, 0)).toBe(false);
+    expect(memory([entry], '2027-06-18').storyRested({ id: 's' })).toBe(true);
+  });
+});
+
+describe('making', () => {
+  const slot = (key: string) => ({ date: FROM, kind: 'clue', piece: { candidate: { key } } });
+  const world = (keys: string[]) => async (exclude: Set<string>) => ({ slots: keys.filter((k) => !exclude.has(k)).slice(0, 1).map(slot) });
+
+  it('drops a weak piece, tries the next, and gives up after three', async () => {
+    const tried: string[] = [];
+    const run = (bad: number) => makeDue({ plan: world(['a', 'b', 'c', 'd', 'e']), isDue: () => true, most: 1, deadline: Infinity, log: () => {}, keep: async () => {},
+      make: async (piece: any) => { tried.push(piece.candidate.key); if (tried.length <= bad) throw new Error('weak'); return { reelId: piece.candidate.key }; } });
+    expect((await run(2)).made).toEqual([{ reelId: 'c' }]);
+    tried.length = 0;
+    const none = await run(9);
+    expect(none.made).toEqual([]);
+    expect(tried).toHaveLength(MAX_ATTEMPTS);
+  });
+
+  it('stops at its deadline', async () => {
+    const { made } = await makeDue({ plan: world(['a']), isDue: () => true, most: 1, deadline: 5, now: () => 6, make: async () => ({}), keep: async () => {}, log: () => {} });
+    expect(made).toEqual([]);
+  });
+
+  it('refuses a film that never showed its story, or showed an error page', () => {
+    const reel = { scenes: { card: { scene: 'story-card', item: 'vault-red-x' } } };
+    const seen = (items: string[], text = '') => ({ card: { audit: [{ items, text }] } });
+    expect(filmFaults(reel, seen(['vault-red-x']))).toEqual([]);
+    expect(filmFaults(reel, seen(['vault-red-y'])).join()).toMatch(/never showed/);
+    expect(filmFaults(reel, seen(['vault-red-x'], 'Application error: a client-side')).join()).toMatch(/error page/);
+    expect(filmFaults(reel, {}).join()).toMatch(/no record/);
+  });
+
+  it('refuses a drawn picture with a field of another kind', () => {
+    expect(drawnFindings({ scene: 'drawn', kind: 'leaf', day: 7, name: 'MON', bg: '#000000' })).toEqual([]);
+    expect(drawnFindings({ scene: 'drawn', kind: 'leaf', day: 7, name: 'MON', photo: 'https://example.org/a.jpg' }).join()).toMatch(/unknown field/);
+  });
+});
+
+it('writes a queue item the posting side can take, with a dated piece ending that night', async () => {
+  const world = makeWorld();
+  world.material.vault.push(story('vault-debut-our-song', 'Our Song becomes her first No. 1', '2007-12-22', { interest: 90 }));
+  const own = world.material.vault.at(-1)!;
+  world.archive.stories.set(own.id, { ...world.archive.stories.values().next().value!, id: own.id, eraId: 'debut', title: own.title, body: own.title, date: '2007-12-22' });
+  const { slots } = (await makePlan({ from: '2026-12-22', today: '2026-12-22', days: 1, ledger: [], world })) as { slots: Slot[] };
+  const item: any = queueItem(slots.find((s) => s.kind === 'on-this-day')!.piece, { sha256: 'a'.repeat(64), bytes: 1, durationSec: 13, width: 1080, height: 1920 } as any);
+  expect(item).toMatchObject({ mediaKind: 'reel', timing: 'dated', scheduledAt: '2026-12-22T15:00:00Z', expiresAt: '2026-12-23T04:00:00Z', sources: [own.id], targets: ['instagram', 'facebook'], media: [`/social/library/reels/${item.reelId}.jpg`] });
+  expect(item.reelId).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+  expect(item.onScreenText[0]).toMatch(/2007|19 years/);
+  for (const field of ['approval', 'platform', 'critique']) expect(item).not.toHaveProperty(field);
+});
+
+describe('social-reel-planner.yml', () => {
+  const code = readFileSync(new URL('../../../.github/workflows/social-reel-planner.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n').replace(/^\s*#.*\n/gm, '');
+
+  it('makes nothing unless its switch is exactly true, and only on main', () => {
+    const jobs = code.slice(code.indexOf('\njobs:'));
+    expect(jobs).toMatch(/\n {2}make:\n {4}if: github\.ref == 'refs\/heads\/main' && vars\.SOCIAL_REEL_PLANNER_ENABLED == 'true' &&/);
+    expect(jobs).toMatch(/\n {2}plan:\n {4}if: github\.ref == 'refs\/heads\/main' &&/);
+    expect(code.match(/timeout-minutes:/g)).toHaveLength(3);
+  });
+
+  it('cannot post: no social environment, no poster, and the push token stays out of the job with the browser', () => {
+    expect(code).not.toMatch(/environment:|post-queue|social-tree-approve|APPROVAL/);
+    const make = code.slice(code.indexOf('\n  make:'), code.indexOf('\n  ledger:'));
+    expect(make).not.toMatch(/secrets\./);
+    expect(code).toMatch(/\npermissions:\n {2}contents: read\n\n/);
+  });
+});

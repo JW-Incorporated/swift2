@@ -7,12 +7,11 @@ import { asksFor, feelingsFor } from './captions.mjs';
 import { FORMATS, MOODS_FOR, composePiece, openingOf } from './compose.mjs';
 import { chooseStories } from './formats/site-cut.mjs';
 import { entryOf, memory } from './ledger.mjs';
+import { STARTING_WEEK } from './mix.mjs';
 import { LOOP_COUNT } from './music.mjs';
 
 const DAY_MS = 86_400_000;
 const KEYS = [-5, -3, -1, 0, 2, 4, 6];
-/** The most of each format in a week, and the most in all. */
-export const WEEK = Object.freeze({ week: 1, 'on-this-day': 4, clue: 1, 'site-cut': 5, total: 9 });
 /** Candidates tried for one slot before it is left empty. */
 const MAX_TRIES = 12;
 
@@ -78,7 +77,11 @@ export async function pieceFor(candidate, entries, world) {
     try {
       const piece = await composePiece(ready, choice, { looksAt, archive: world.archive });
       const opening = openingOf(ready, choice.structure);
-      return { piece: { candidate: ready, choice, opening, ...piece, entry: entryOf({ candidate: ready, choice, opening, ...piece }) } };
+      const entry = entryOf({ candidate: ready, choice, opening, ...piece });
+      // The posting side knows a piece by its id and, on a platform, by its caption: neither may come back, ever.
+      const twin = entries.find((e) => e.id === entry.id || (e.caption && e.caption === entry.caption));
+      if (twin) throw new Error(`same ${twin.id === entry.id ? 'id' : 'caption'} as ${twin.id}`);
+      return { piece: { candidate: ready, choice, opening, ...piece, entry } };
     } catch (err) {
       why.push(`${choice.structure}/${choice.mood}: ${err.message}`);
     }
@@ -98,16 +101,17 @@ export function rankedFor(kind, date, entries, { material }) {
 
 /**
  * `{ slots, skipped }` for `days` days from `from`. A slot is `{ date, time, kind, piece }`, or `waiting` for
- * a round-up of a week that has not happened. `exclude` is a set of keys that were tried and failed.
+ * a round-up of a week that has not happened. `week` is the most of each format in a week (mix.mjs).
+ * `exclude` is a set of keys that were tried and failed.
  */
-export async function makePlan({ from, days = 14, today = from, perDay = 2, ledger, world, exclude = new Set() }) {
+export async function makePlan({ from, days = 14, today = from, perDay = 2, week: places = STARTING_WEEK, ledger, world, exclude = new Set() }) {
   const dates = Array.from({ length: days }, (_, i) => addDays(from, i));
   const slots = [];
   const skipped = [];
   const entries = () => [...ledger, ...slots.flatMap(({ piece }) => (piece ? [piece.entry] : []))].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   const counted = (week, kind) => ledger.filter((e) => weekOf(e.date) === week && e.date < from && (!kind || e.kind === kind)).length + slots.filter((s) => weekOf(s.date) === week && (!kind || s.kind === kind)).length;
   const onDay = (date) => slots.filter((s) => s.date === date).length + ledger.filter((e) => e.date === date).length;
-  const room = (date, kind) => onDay(date) < perDay && counted(weekOf(date), kind) < WEEK[kind] && counted(weekOf(date)) < WEEK.total
+  const room = (date, kind) => onDay(date) < perDay && counted(weekOf(date), kind) < places[kind] + (kind === 'site-cut' ? places.spare : 0) && counted(weekOf(date)) < places.total
     && !slots.some((s) => s.date === date && s.kind === kind) && !ledger.some((e) => e.date === date && e.kind === kind);
   const fill = async (kind, date) => {
     let tries = 0;
@@ -132,9 +136,11 @@ export async function makePlan({ from, days = 14, today = from, perDay = 2, ledg
     const own = dates.filter((d) => weekOf(d) === week);
     const share = own.length / 7;
     const quiet = () => own.filter((d) => onDay(d) < perDay).sort((a, b) => onDay(a) - onDay(b) || number(week, a) - number(week, b));
-    const clueDay = quiet().find((d) => room(d, 'clue') && weekday(d) !== 0);
-    if (clueDay && share > 0.4) await fill('clue', clueDay);
-    const most = Math.round(WEEK.total * share);
+    for (let i = 0; i < Math.round(places.clue * share); i += 1) {
+      const day = quiet().find((d) => room(d, 'clue') && weekday(d) !== 0);
+      if (day) await fill('clue', day);
+    }
+    const most = Math.round(places.total * share);
     for (const date of quiet()) if (room(date, 'site-cut') && slots.filter((s) => weekOf(s.date) === week).length < most) await fill('site-cut', date);
   }
   return { slots: slots.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : order(a) - order(b))), skipped };

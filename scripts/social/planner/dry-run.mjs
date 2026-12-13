@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { beatSeconds } from '../studio/music/tracks.mjs';
 import { addTrack, moodFeel } from './music.mjs';
 import { readLedger } from './ledger.mjs';
+import { readMix } from './mix.mjs';
 import { makePlan } from './plan.mjs';
 import { loadWorld, readFeed } from './world.mjs';
 
@@ -29,7 +30,9 @@ async function main() {
   const from = values.from ?? now.toISOString().slice(0, 10);
   const live = values.feed ? JSON.parse(readFileSync(values.feed, 'utf8')).items : await readFeed();
   const world = await loadWorld({ live, now, cacheDir: values.cache });
-  const { slots, skipped } = await makePlan({ from, today: values.today ?? now.toISOString().slice(0, 10), days: Number(values.days), perDay: Number(values['per-day']), ledger: readLedger(), world });
+  const { week, reasons } = await readMix();
+  console.log(`Most in a week: ${Object.entries(week).map(([kind, n]) => `${kind} ${n}`).join(', ')}. ${reasons.join(' ')}`);
+  const { slots, skipped } = await makePlan({ from, today: values.today ?? now.toISOString().slice(0, 10), days: Number(values.days), perDay: Number(values['per-day']), week, ledger: readLedger(), world });
   let last = '';
   for (const slot of slots) {
     if (slot.date !== last) console.log(`\n${DAYS[new Date(slot.date).getUTCDay()]} ${slot.date}`);

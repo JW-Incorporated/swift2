@@ -1,6 +1,6 @@
 // Clue file: one confirmed clue, shown as the thing itself, then what it meant. 12 to 18 seconds.
 import { lookOf } from '../material.mjs';
-import { beatsFor, entrance, startCut } from '../cut.mjs';
+import { RUN_UP, beatsFor, entrance, startCut } from '../cut.mjs';
 import { line } from '../lines.mjs';
 import { daysApart } from '../words-gate.mjs';
 
@@ -22,7 +22,7 @@ export function build({ clue, stories: [story], date, key }, { structure, track,
   const facts = { stories: [story], clue, date: { year, month, day }, eras: [lookOf(clue.payoff.eraId).name] };
   const [planted, paid] = [lookOf(clue.plant.eraId), lookOf(clue.payoff.eraId)];
   const { picture, opens, where, after } = clue.prop;
-  const cut = startCut({ id: key, title: clue.title, track, look: paid, backdrop: paid.bg, facts });
+  const cut = startCut({ id: `${key}-${year}`, title: clue.title, track, look: paid, backdrop: paid.bg, facts });
   const source = { story: clue.id, field: 'what' };
   const days = daysApart(clue.plant.date, clue.payoff.date);
   const room = (look) => ({ bg: look.bg, art: look.art, accent: look.accent });
@@ -34,7 +34,7 @@ export function build({ clue, stories: [story], date, key }, { structure, track,
   const gap = () => cut.scene('gap', { scene: 'drawn', kind: 'gap', start: clue.plant.dateLabel, end: clue.payoff.dateLabel, days, count: Number(cut.seconds(2.4).toFixed(2)), ...room(paid) });
   const later = days === 1 ? line('one-day-later') : line('n-days-later', { days: String(days) });
   const world = () => cut.scene('world', { scene: 'era-tile', era: clue.payoff.eraId, label: false });
-  const decode = () => cut.scene('decode', { scene: 'decode', era: clue.payoff.eraId, clue: clue.id, seconds: 2.6, scale: 3.5 });
+  const decode = () => cut.scene('decode', { scene: 'decode', era: clue.payoff.eraId, clue: clue.id, seconds: cut.film(5), scale: 3.5 });
 
   const whereBeats = beatsFor(where, cut.perBeat, 4);
   const afterBeats = beatsFor(after, cut.perBeat, 4);
@@ -69,7 +69,7 @@ export function build({ clue, stories: [story], date, key }, { structure, track,
   cut.shot(world(), afterBeats + spare, { speed: 0, grade: 1.45, kick: 0.03, enter: { type: 'punch', len: 0.6, amount: 0.6, flash: 0.8, color: paid.accent }, cam: [{ b: 0, spot: 'tile', zoom: 1.3 }, { b: afterBeats + spare, spot: 'tile', zoom: 1, ease: 'out' }] });
   cut.say(...line(CLOSERS[question % CLOSERS.length]), { at: cut.at, len: 3, zone: 'high', most: 150, scrim: 'up' });
   cut.say(...line('site'), { at: cut.at + 3, len: 2, zone: { y: 300, height: 150 }, face: 'plain', most: 116, hard: true, scrim: 'up' });
-  cut.shot(decode(), 5, { sync: { mark: 'reveal', beat: cut.at + 2 }, enter: entrance(3), cam: [{ b: 0, zoom: 1.02, y: 0.4 }, { b: 5, zoom: 1.1, y: 0.4 }] });
+  cut.shot(decode(), 5, { sync: { mark: 'reveal', beat: cut.at + cut.after(RUN_UP.decode) }, enter: entrance(3), cam: [{ b: 0, zoom: 1.02, y: 0.4 }, { b: 5, zoom: 1.1, y: 0.4 }] });
   return { ...cut.done({ beat: structure === 'case-file' ? 5.5 : 1.5 }), facts };
 }
 

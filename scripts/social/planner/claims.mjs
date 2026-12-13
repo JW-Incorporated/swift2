@@ -26,7 +26,6 @@ function frameClaims({ frame, slots }, facts) {
   const clue = facts.clue?.id;
   switch (frame) {
     case 'years-ago': return [{ says: `${slots.years} years ago today`, story: story.id, on }];
-    case 'on-this-day': return [{ says: `day in ${slots.year}`, story: story.id, on }];
     case 'back-to': return [{ says: slots.year, story: story.id, field: 'date' }];
     case 'the-date': return [{ says: `${slots.day}, ${slots.year}`, story: story.id, field: 'date' }];
     case 'this-week': case 'her-week': return [{ says: 'week', weekTo: on }];

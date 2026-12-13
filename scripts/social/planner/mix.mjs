@@ -1,0 +1,46 @@
+// How many pieces of each format a week gets. The measured mix (scripts/social/lib/reel-mix.mjs,
+// docs/social/results.md) divides the places; when it is missing or odd, the starting mix below does.
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+
+/** Our formats under the names the results side knows them by; a queue item carries that name as `format`. */
+export const FORMAT_NAMES = Object.freeze({ week: 'this-week', 'on-this-day': 'on-this-day', clue: 'clue-file', 'site-cut': 'site-cut' });
+/** Pieces in a week, all formats together. */
+export const WEEK_TOTAL = 9;
+/** The growth plan's own volumes (docs/specs/2026-12-13-social-growth-engine.md section 3) for the formats made here. */
+const STARTING = Object.freeze({ 'site-cut': 5, 'on-this-day': 4, 'clue-file': 2, 'this-week': 1 });
+/** Dated pieces and clues often run short; site cuts may take this many of the places left open. */
+const SPARE = 1;
+
+/** `{ week, 'on-this-day', clue, 'site-cut', spare, total }`: the most of each format in a week. A round-up is never made twice. */
+export function weekFrom(shares, dropped = []) {
+  const sharing = Object.entries(FORMAT_NAMES).filter(([kind, name]) => kind !== 'week' && !dropped.includes(name));
+  const sum = sharing.reduce((all, [, name]) => all + shares[name], 0);
+  const week = dropped.includes('this-week') ? 0 : 1;
+  const places = Object.fromEntries(Object.keys(FORMAT_NAMES).map((kind) => [kind, 0]));
+  // One place at least: a format that is not dropped must be able to show that it got better.
+  for (const [kind, name] of sharing) places[kind] = Math.max(1, Math.round((shares[name] / (sum || 1)) * (WEEK_TOTAL - week)));
+  return Object.freeze({ ...places, week, spare: places['site-cut'] ? SPARE : 0, total: WEEK_TOTAL });
+}
+
+export const STARTING_WEEK = weekFrom(STARTING);
+
+const isShare = (value) => typeof value === 'number' && value >= 0 && value <= 1;
+
+/** `{ week, reasons }`. Never throws: without a sound mix the planner goes on with the starting one. */
+export async function readMix({ root = ROOT, load = () => import('../lib/reel-mix.mjs') } = {}) {
+  const start = (why) => ({ week: STARTING_WEEK, reasons: [why] });
+  let mix;
+  try {
+    mix = (await load()).loadMix(root);
+  } catch (err) {
+    return start(`No measured mix (${err.code ?? err.message}): the starting mix of the plan.`);
+  }
+  const names = Object.values(FORMAT_NAMES);
+  const dropped = mix?.dropped ?? [];
+  if (!names.every((name) => isShare(mix?.shares?.[name])) || !Array.isArray(dropped)) return start('The measured mix cannot be read: the starting mix of the plan.');
+  if (names.every((name) => dropped.includes(name) || name === 'this-week' || !mix.shares[name])) return start('The measured mix leaves nothing to make: the starting mix of the plan.');
+  return { week: weekFrom(mix.shares, dropped), reasons: Array.isArray(mix.reasons) ? mix.reasons : [] };
+}
