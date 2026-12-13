@@ -13,6 +13,13 @@ export interface ExtractStageResult {
   /** Merges whose target was held before the merge; mergeReleased counts those that ended visible. */
   mergedIntoHeld: number;
   mergeReleased: number;
+  /** Stories matched to a held item that were judged again (held-recovery.ts): published in its place, sent to a visible match, or folded in as before (by reason). */
+  heldRecovered: number;
+  heldRecoveryRedirected: number;
+  heldRecoveryKept: Record<string, number>;
+  /** Drafts held only for their headline that got their one retry, and those that passed it. */
+  headlineRetries: number;
+  headlineRetryPassed: number;
   dedupeDiscarded: number;
   dedupeHeld: number;
   attachedToVideo: number;
@@ -75,6 +82,11 @@ export function emptyResult(): ExtractStageResult {
     dedupeMerged: 0,
     mergedIntoHeld: 0,
     mergeReleased: 0,
+    heldRecovered: 0,
+    heldRecoveryRedirected: 0,
+    heldRecoveryKept: {},
+    headlineRetries: 0,
+    headlineRetryPassed: 0,
     dedupeDiscarded: 0,
     dedupeHeld: 0,
     attachedToVideo: 0,

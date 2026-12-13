@@ -105,6 +105,8 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ## 2026-12-02 — News worker: a merge can no longer publish an item held for significance, a cap or a retire
 
+**Amended 2026-12-12 (Claude, reversible).** "A held item still absorbs new stories about its event" is no longer always true: see "A stronger story is judged again before it disappears into a held item". The merge itself still never publishes a held row.
+
 **Amended 2026-12-02 (Claude, reversible, #7350).** A judge hold `writing_quality:<x>` is no longer kept when the merge writes a rewrite the writing judge passed (the merge input carries a `writingScore`, which `composePost` only returns on a judge pass, and the rewrite passes the quality gate so its text is what gets written): the post-merge quality gate decides, as for a copy-quality hold, and a release logs `news-worker: dedupe: merge_released item=<id> from=<reason>`. Every other reason below is still kept. The `cycle complete` summary now counts `mergedIntoHeld` and `mergeReleased`.
 
 **Decision (Claude, reversible).** `mergeNewFactsIntoOriginal` (same-event dedupe, Content fix 7) reads the original's `redline_ok` and `quality_hold_reason` before it writes visibility.

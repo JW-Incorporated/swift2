@@ -25,6 +25,8 @@ export interface ComposeInput {
   sources: readonly { outletName: string; url: string }[];
   /** Tuning harness only: override the writer model. */
   writerModel?: string;
+  /** Why an earlier compose of this story was rejected (headline-retry.ts). The first draft is then the rewrite, so there is exactly one. */
+  previousReasons?: readonly string[];
 }
 
 /** What the last attempt produced, for the shadow-mode report. */
@@ -96,7 +98,7 @@ function lowestDimension(scores: Record<JudgeDimension, number>): JudgeDimension
 export async function composePost(deps: ComposeDeps, input: ComposeInput): Promise<ComposeResult> {
   const write = deps.write ?? writePost;
   const judge = deps.judgeFn ?? judgeWriting;
-  let rewriteReasons: string[] | undefined;
+  let rewriteReasons: readonly string[] | undefined = input.previousReasons;
   const trace: ComposeTrace = { rewrites: 0 };
   const sources = input.sources.map((s) => ({ name: s.outletName, url: s.url }));
   const { factAttributions, factClaims } = factGrounding(input.facts);
