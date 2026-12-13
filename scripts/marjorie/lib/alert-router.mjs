@@ -109,6 +109,7 @@ const EXACT_TITLES = new Map([
   ['Watchdog: no FB group export closed in 9 days', 'fb-export-due'],
   ['Watchdog: knowledge engine current-tier data is stale', 'knowledge-stale'],
   ['Watchdog: news pipeline holding every new item', 'news-pipeline-holding'],
+  ['Watchdog: Facebook Page cross-post keeps failing', 'facebook-crosspost-failing'],
 ]);
 
 // The two dynamic rows (`${WF}`/`${LANE}` interpolated by watchdog.yml).
