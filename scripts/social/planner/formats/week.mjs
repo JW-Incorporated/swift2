@@ -82,6 +82,8 @@ export function build({ stories, date, key }, { structure, track, question = 0 }
   const look = lookOf('tloas');
   const facts = { stories: order, date: { year, month, day } };
   const cut = startCut({ id: key, title: 'This week in Taylor', track, look, backdrop: look.bg, facts });
+  // The opening showed its first photo; its card shows another when there is one.
+  const second = (story) => (story === opener && story.photos[1] && !story.photos[1].flat ? 1 : 0);
   const viewOf = (story) => viewsFor(cut, { look: lookOf(story.eraId), looksAt, story: story.outlet ? { ...story, id: undefined, eraId: undefined } : story });
 
   // The track comes in whole bars. What is over goes to the opening and the address first, so no card stands long.
@@ -92,7 +94,7 @@ export function build({ stories, date, key }, { structure, track, question = 0 }
       cut.say(...line(wayOf('week', question)), { at: 0, len, zone: { y: 262, height: 80 }, face: 'plain', most: 64, least: 64, hard: true });
       viewOf(opener)('close', len, { type: 'cut' }, { from: 1.9, to: 1.3 });
     } },
-    ...order.map((story, i) => ({ least: cardBeats(story, cut.perBeat), grow: true, go: (len) => viewOf(story)('card', len, entrance(i * 2 + question), { near: i % 2 === 0 }) })),
+    ...order.map((story, i) => ({ least: cardBeats(story, cut.perBeat), grow: true, go: (len) => viewOf(story)('card', len, entrance(i * 2 + question), { near: i % 2 === 0, of: second(story) }) })),
     { least: beatsOf(END_SECONDS, cut.perBeat) + (spare > 1 ? 1 : 0), go(len) {
       cut.address({ at: cut.at, len, middle: true });
       viewsFor(cut, { look })('tile', len, entrance(4 + question), { from: 2.2 });

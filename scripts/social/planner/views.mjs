@@ -51,8 +51,8 @@ export function viewsFor(cut, { look, looksAt = {}, story = null, clue = null, t
       cut.shot(drawn({ kind: 'print', ...shown, photo: photo.url, credit: photo.credit, focus: at ?? seen.focus, ratio: seen.ratio, tilt, push: 0.12 }), len, { enter });
     },
     /** A story of the week in one look: its photo, who says so or its day, its whole headline with the telling words lit up. */
-    card(len, enter, { near = true } = {}) {
-      const { photo, seen } = photoOf();
+    card(len, enter, { of = 0, near = true } = {}) {
+      const { photo, seen } = photoOf(of);
       const [from, to] = photo.flat ? [1, 1.06] : near ? [1.02, 1.3] : [1.3, 1.02];
       cut.shot(drawn({ kind: 'card', ...shown, photo: photo.url, focus: seen.focus, from, to, ...wrap(story.title, { width: 340, height: 190, most: 38 }), label: labelOf(story), mark: telling(story.title) }), len, { enter, kick: 0.02 });
     },

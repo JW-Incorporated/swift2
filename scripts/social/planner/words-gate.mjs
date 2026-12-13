@@ -67,7 +67,7 @@ export function pictureFaults(reel, facts) {
   for (const s of Object.values(reel.scenes).filter(({ scene }) => scene === 'drawn')) {
     if (s.kind === 'gap' && !(s.days === daysApart(facts.clue.plant.date, facts.clue.payoff.date) && s.start === facts.clue.plant.dateLabel && s.end === facts.clue.payoff.dateLabel)) found.push(`the count runs to ${s.days}`);
     if (s.kind === 'card') {
-      const story = facts.stories.find(({ photos }) => photos[0]?.url === s.photo);
+      const story = facts.stories.find(({ photos }) => photos.some(({ url }) => url === s.photo));
       if (!story || !mayPrint(story) || s.lines.join(' ') !== curly(story.title) || s.label !== labelOf(story)) found.push(`a card does not say what its story says: "${s.lines.join(' ')}"`);
     }
     if (['print', 'close'].includes(s.kind) && !facts.stories.some((story) => story.photos.some(({ url }) => url === s.photo))) found.push(`a photo is from no story here: ${s.photo}`);

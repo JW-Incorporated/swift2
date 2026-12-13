@@ -102,6 +102,8 @@ describe('a round-up', () => {
   it('may still go out for four days, and no longer', async () => {
     const { piece } = await weekOn(SUNDAY);
     const item: Loose = queueItem(piece, VIDEO);
+    // The judge refuses words it can read in the frames and not in this list.
+    expect(item.onScreenText).toEqual(expect.arrayContaining(['Taylor plays the piano at a small theater', 'December 18', 'made by fans']));
     // "news" would end after 48 hours on the posting side, whatever the date says.
     expect(item).toMatchObject({ timing: 'dated', scheduledAt: '2026-12-20T17:00:00Z', expiresAt: '2026-12-24T04:00:00Z' });
   });
