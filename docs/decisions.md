@@ -12,8 +12,8 @@ Format: date, decision, why, alternatives considered, who approved.
 **Decision (owner).** When Taylor qualifies for an Oscar race, before any nomination, the news worker may publish it, at tier 2. That means a song or film she is credited on is on the Academy's eligibility list, voting checklist or shortlist, as reported by an established outlet.
 
 - **Not covered:** predictions, "could be eligible", campaign or "for your consideration" pieces, betting odds, opinion, and films she is not credited on. They are judged as before. So are nominations, wins and the eligibility rounds of other awards.
-- **Mechanism (Claude, reversible).** One owner rule in the judge's prompt (`significance-prompt.ts`). The listicle rule no longer reads the year in "2027 Best Original Song" as a list when the headline is about qualifying for the Oscars.
-- **Never called a nomination.** A fresh draft whose facts only say qualified, eligible or shortlisted is sent back if its headline, lead or body says nominated, and held if the rewrite still does (`oscar_not_nominated`).
+- **Mechanism (Claude, reversible).** One owner rule in the judge's prompt (`significance-prompt.ts`). In a headline about qualifying for the Oscars, the listicle rule treats a category such as "Best Original Song" as a name, so "2027 Best Original Song" is not a list.
+- **Never called a nomination.** A fresh draft whose facts only say qualified, eligible or shortlisted is sent back if its headline, lead or body states an Oscar nomination for her, and held if the rewrite still does (`oscar_not_nominated`). Holding a real nomination is worse than missing a wrong word, so the check is silent whenever a fact reports a nomination that could be this one; the writing judge still reads every draft.
 
 **Why.** On 2026-12-11 the judge held TheWrap's report that "I Knew It, I Knew You" qualified for Best Original Song.
 
