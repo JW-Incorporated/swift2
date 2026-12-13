@@ -80,7 +80,7 @@ async function waitForAddress(client, firstPost, accountId) {
 
 /** The post made earlier with this key: `{ post }`, `{ post: null }` when there is none, or `{ unread }`. */
 async function findByKey(client, key, accountId, attempts) {
-  const query = new URLSearchParams({ externalId: key, sortBy: 'created-desc', limit: '100' });
+  const query = new globalThis.URLSearchParams({ externalId: key, sortBy: 'created-desc', limit: '100' });
   const answer = await client.api('GET', `/posts?${query}`, { attempts });
   if (answer.status !== 200 || !Array.isArray(answer.json?.posts)) return { unread: answer };
   const posts = answer.json.posts.filter((post) => post?.externalId === key && post._id);
@@ -206,7 +206,7 @@ export async function readTikTokStats({ postId } = {}, deps = {}) {
   const client = createZernioClient(deps);
   if (typeof postId !== 'string' || !/^\w+$/.test(postId)) throw client.fail('INVALID_INPUT', 'postId is missing or malformed.');
   const account = await findAccount(client);
-  const answer = await client.api('GET', `/analytics?${new URLSearchParams({ postId, accountId: account._id })}`, { attempts: 3 });
+  const answer = await client.api('GET', `/analytics?${new globalThis.URLSearchParams({ postId, accountId: account._id })}`, { attempts: 3 });
   if (![200, 202].includes(answer.status) || !answer.json) throw client.fail('STATS_FAILED', `The numbers could not be read: ${client.describe(answer)}.`);
   const entries = Array.isArray(answer.json.platformAnalytics) ? answer.json.platformAnalytics : [];
   if (entries.length === 0 && answer.status === 202) {

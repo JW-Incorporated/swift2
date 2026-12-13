@@ -68,7 +68,7 @@ export async function readTikTokVideo(videoPath) {
   try {
     video = readMp4(bytes);
   } catch (err) {
-    throw new Error(`it is not a readable mp4 (${err.message})`);
+    throw new Error(`it is not a readable mp4 (${err.message})`, { cause: err });
   }
   if (video.rotated || video.width < 540 || Math.abs(video.width * 16 - video.height * 9) > 16) {
     throw new Error(`its picture is ${video.width}x${video.height}${video.rotated ? ' and rotated' : ''}, not upright 9:16 such as 1080x1920`);

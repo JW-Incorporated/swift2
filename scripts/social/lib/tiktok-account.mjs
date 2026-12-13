@@ -105,7 +105,7 @@ export async function readCreatorLimits(client, account, disclosure) {
  */
 export async function requireRoomToday(client, account, now) {
   const since = now - DAY_MS;
-  const query = new URLSearchParams({ platform: 'tiktok', accountId: account._id, sortBy: 'created-desc', limit: '100', view: 'summary', updatedSince: new Date(since).toISOString() });
+  const query = new globalThis.URLSearchParams({ platform: 'tiktok', accountId: account._id, sortBy: 'created-desc', limit: '100', view: 'summary', updatedSince: new Date(since).toISOString() });
   const answer = await client.api('GET', `/posts?${query}`, { attempts: 3 });
   if (answer.status !== 200 || !Array.isArray(answer.json?.posts)) {
     throw client.fail('LIMIT_CHECK_FAILED', `The posts of the last 24 hours could not be counted: ${client.describe(answer)}.`);
