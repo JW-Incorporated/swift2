@@ -62,7 +62,8 @@ SCENES.drawn = ({ seconds = 2, marks = {}, scale, ...options }) => ({
   // The lightest page of the site that carries its name, which the stage asks of every page it films.
   path: '/terms',
   scale,
-  css: `${FONTS} img{max-width:none!important}`,
+  // Light and shade lie over a picture without hiding it from the studio, which asks what is on top.
+  css: `${FONTS} img{max-width:none!important} *{pointer-events:none!important} [data-ll-item],[data-ll-item] *{pointer-events:auto!important}`,
   prepare: async (page) => {
     await page.evaluate(installDrawn);
     await page.evaluate(installProps);
