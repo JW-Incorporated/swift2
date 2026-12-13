@@ -30,7 +30,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkJudge } from './lib/judge-rubric.mjs';
 import { mediaReader } from './lib/media-file.mjs';
 import { treeReelRefusal } from './lib/reel-approval.mjs';
-import { isReelItem, reelApprovalProblem } from './lib/reel-item.mjs';
+import { hasOwnLane, reelApprovalProblem } from './lib/reel-item.mjs';
 import { TREE_AUTO_BY, TREE_AUTO_KIND, approvalStatus, contentHash, mediaDigest, signApproval } from './lib/queue.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -119,11 +119,12 @@ export function stampTreeAuto(
     items.push(item);
   }
 
-  if (items.some(isReelItem)) {
-    const why = treeReelRefusal({ posted: readPosted(root), key, judgeKey });
+  const pieces = items.filter(hasOwnLane);
+  for (const kind of new Set(pieces.map((item) => item.mediaKind))) {
+    const why = treeReelRefusal({ kind, claims: pieces.some((item) => item.mediaKind === kind && item.claims !== undefined), posted: readPosted(root), key, judgeKey });
     if (why?.wait) return { ok: false, pending: true, reason: `${why.reason}; nothing stamped`, stamped: [] };
     if (why) return refuse(why.reason);
-    const expired = items.filter(isReelItem).map((item) => reelApprovalProblem(item, { v: 4, at })).find(Boolean);
+    const expired = pieces.map((item) => reelApprovalProblem(item, { v: 4, at })).find(Boolean);
     if (expired) return refuse(expired);
   }
 

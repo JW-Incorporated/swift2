@@ -40,8 +40,8 @@ import { loadVideoLibrary } from './lib/video-library.mjs';
 import { DISCORD_MESSAGE_HARD_CAP } from './lib/approval-text.mjs';
 import { suppressPreviews } from '../community/discord-delivery.mjs';
 import { buildPostMessage, groupPosts } from './lib/approval-post.mjs';
-import { isReelItem } from './lib/reel-item.mjs';
-import { buildReelMessage, reelForm } from './lib/reel-approval.mjs';
+import { hasOwnLane } from './lib/reel-item.mjs';
+import { buildReelMessage, keptWhole, reelForm } from './lib/reel-approval.mjs';
 import { REEL_PLAN_ACCEPTED } from './lib/reel-policy.mjs';
 import { hasCurrentJudgeRecord } from './judge-target.mjs';
 import { runMain } from '../lib/cli.mjs';
@@ -83,15 +83,15 @@ export function buildApprovalPrompt(pr, drafts, { now = new Date(), headSha, rep
   // loudly, and listed on `.skipped` so the CLI can still fail the run.
   const messages = [];
   const skipped = [];
-  // A reel is never part of another post, and it has no message at all while nobody may approve it. It also
+  // A reel or a carousel is never part of another post, and it has no message at all while nobody may approve it. It also
   // waits for the judge, whose scores are a commit of their own: a ✅ from before that commit would not count.
-  const allReels = drafts.filter(isReelItem);
+  const allReels = drafts.filter(hasOwnLane);
   const reels = allReels.filter(hasCurrentJudgeRecord);
-  if (reels.length < allReels.length) console.log(`approval-prompt: ${allReels.length - reels.length} reel(s) get their message after the judge.`);
-  if (reels.length && !REEL_PLAN_ACCEPTED) console.log(`approval-prompt: ${reels.length} reel(s) get no message; the owner has not accepted the plan for them (docs/social/reels.md).`);
-  for (const post of [...groupPosts(drafts.filter((d) => !isReelItem(d))), ...(REEL_PLAN_ACCEPTED ? reels.map((d) => [d]) : [])]) {
+  if (reels.length < allReels.length) console.log(`approval-prompt: ${allReels.length - reels.length} reel(s) or carousel(s) get their message after the judge.`);
+  if (reels.length && !REEL_PLAN_ACCEPTED) console.log(`approval-prompt: ${reels.length} reel(s) or carousel(s) get no message; the owner has not accepted the plan for them (docs/social/reels.md).`);
+  for (const post of [...groupPosts(drafts.filter((d) => !hasOwnLane(d))), ...(REEL_PLAN_ACCEPTED ? reels.map((d) => [d]) : [])]) {
     try {
-      if (isReelItem(post[0])) messages.push(buildReelMessage(post[0], pr, { headSha }));
+      if (hasOwnLane(post[0])) messages.push(buildReelMessage(post[0], pr, { headSha }));
       else messages.push(buildPostMessage(post, pr, { now, headSha, repo, facebookCrosspost, videos }));
     } catch (err) {
       const files = post.map((d) => String(d?.file ?? '').slice(0, 120));
@@ -150,7 +150,7 @@ export async function sendApprovalPrompt(
       const payload = await response.json();
       if (!payload?.id) throw new Error('Discord approval-channel delivery returned no message id');
       sentId = payload.id;
-      if (reel && payload.attachments?.[0]?.size !== reel.video.bytes) throw new Error('Discord did not keep the whole video, so the owner cannot judge this reel from the message');
+      if (reel && !keptWhole(payload, reel)) throw new Error(`Discord did not keep the whole ${reel.holds}, so the owner cannot judge this ${reel.noun} from the message`);
       if (embeds.length) {
         embedsSent += embeds.length;
         const acceptedCount = Array.isArray(payload.embeds) ? payload.embeds.length : 0;
@@ -167,7 +167,7 @@ export async function sendApprovalPrompt(
       if (reel && sentId) {
         // The poll looks at the video on the message itself, so one that stays cannot be approved either.
         const gone = await fetchImpl(`${webhook}/messages/${sentId}`, { method: 'DELETE' }).then((r) => r.ok, () => false);
-        error += gone ? '. The message was deleted' : '. The message could NOT be deleted; a ✅ on it does not count unless it holds the whole video';
+        error += gone ? '. The message was deleted' : `. The message could NOT be deleted; a ✅ on it does not count unless it holds the whole ${reel.holds}`;
       }
       failed.push({ message: m, error });
     }

@@ -22,6 +22,8 @@ const isText = (v) => typeof v === 'string' && v.trim() !== '';
 
 export const isCarouselItem = (item) => item?.mediaKind === CAROUSEL_KIND;
 export const slidePath = (pieceId, index) => `${CAROUSEL_PREFIX}${pieceId}/${index + 1}.jpg`;
+/** The name of a slide's picture on the approval message: it holds part of the hash, as a reel's file name does. */
+export const slidePictureName = (item, index) => `${item.pieceId}-${index + 1}-${item.slides[index].sha256.slice(0, 12)}.jpg`;
 export const factSlides = (item) => item.slides.filter((s) => s.kind === 'fact');
 
 export function carouselSignedFields(item) {

@@ -13,7 +13,7 @@ A cover, one fact per slide with its date, and a last slide with a question and 
 - A fact slide copies: the story's headline or whole sentences of its summary, and its date. Nothing is rewritten. A sentence never ends at "No.", "vs.", "Ariz.", an initial or the like, and in doubt it does not end (`lib/carousel-words.mjs`).
 - The alt text of every slide is derived from the slide (`altOf`). Any other text is refused.
 - Only stories the link engine would use (`scripts/social/links/stories.mjs`, `hold === null`): confirmed, sourced, no politics, health, family, past relationships or feuds.
-- The cover and the caption are free words with three limits. **Numbers**, in digits or words, must be in the stories on the slides. **Names** are found in lowercase too, as long as the archive knows them, and must be in those stories. **Big claims** (biggest, best, first, last, only, every, never, ever, most, top, record, history, all time, sold out and the like; the list is `CLAIM` in `lib/carousel-words.mjs`) must be said by every story when they stand on the cover, and by one of them in the caption. If the stories say it in other words, the brief binds the claim: `claims: [{ word: "first", quotes: [one quote per story] }]`. A quote has three words or more, stands in its story, and holds the claim or a word that means the same ("opens" for "first"). The approval message shows the claim and its quotes, and Tree's workflow refuses every piece with `claims`, for good. A number next to a name or another number must share one story with it.
+- The cover and the caption are free words with three limits. **Numbers**, in digits or words, must be in the stories on the slides. **Names** are found in lowercase too, as long as the archive knows them, and must be in those stories. **Big claims** (biggest, best, first, last, only, every, never, ever, most, top, record, history, all time, sold out and the like; the list is `CLAIM` in `lib/carousel-words.mjs`) must be said by every story when they stand on the cover, and by one of them in the caption. If the stories say it in other words, the brief binds the claim: `claims: [{ word: "first", quotes: [one quote per story] }]`. A quote has three words or more, stands in its story, and holds the claim or a word that means the same ("opens" for "first"). The approval message shows the claim and its quotes, and Tree's workflow never approves a piece with `claims`. A number next to a name or another number must share one story with it.
 - The last slide uses one of the fixed lines in `END_LINES`, which claim nothing.
 
 **What this does not catch, and only the judge and the person who approves can:** a sentence that uses the right names and numbers in a wrong way, when both are in the same story or in different parts of the sentence ("17 songs, and then Tokyo"); a lowercase name that the archive has never written, or one that is also an ordinary word (red, will, jack in a box); a claim made without one of the listed words ("nobody has topped it since"); a claim that one story makes about something else than the caption does; and whether bound quotes really say what the claim says. The judge sees all slides, the caption, the quotes and the whole stories. It has never scored a real carousel.
@@ -33,6 +33,17 @@ A brief holds `pieceId`, `cover { title, note }`, `facts [{ story, note, big }]`
 One file, `social/queue/<pieceId>.json`. `mediaKind: "carousel"`, `pieceId` (starts with `carousel-`, so its records never share a name with a reel's), `targets`, `timing`, `scheduledAt`, `expiresAt`, `body` and `critique` as for reels. `media` and `altText` have one entry per slide. `slides` holds the words, the story and the hash of each picture. `sources` are the stories, and stay in every posted record. The signature covers all of it.
 
 The pictures are Git LFS files under `apps/web/public/social/library/carousels/<pieceId>/`, about 1.5 MB per piece, so about 80 MB a year at one a week. LFS files cannot be deleted one by one; at this size that was preferred over a second release store.
+
+## Approval
+
+The plan for reels ([`reels.md`](reels.md), "Open decision for the owner") holds here too, behind the same switch, which is off. What differs:
+
+- **The message** comes after the judge and holds every picture as a file, in order, read from the commit the message names and checked against the hashes in the draft. With it: the whole caption, when it can go out and until when, every bound claim with its quotes, links to the stories, and the alt texts if there is room. A caption, claims or stories that do not fit are refused, not cut.
+- **The ✅** counts when the message holds exactly these pictures, in this order, by name (it holds part of the hash) and size. The stamp signs the message and the hash of every picture.
+- **The first three** the owner approves himself. Reels do not count for this, nor carousels for reels.
+- **A carousel with `claims`** is always his. Tree's workflow ends without an error and says so.
+
+A new format, such as stories, needs an entry in `FORMATS` (`lib/reel-approval.mjs`) and in `SHOWN` (`lib/reel-item.mjs`). Its number is already in `OWNER_APPROVES_FIRST`.
 
 ## Slots and switches
 
@@ -61,8 +72,8 @@ It sees a **withdrawn** archive story for every kind of post. It sees a **correc
 ## Open
 
 - Whether the era art may stand behind the words (the image rule).
-- The approval message shows only the first slide, and a picture that is not on main yet may not load there. Before anyone approves carousels from Discord, it has to show all slides.
-- Who approves a carousel (the same open decision as for reels).
+- Who approves a carousel: the same open decision as for reels, see "Approval".
+- Whether Discord keeps the name and size of every picture. The approval depends on both; if not, the ✅ does not count and the channel says so.
 - Only a live post can prove: that Meta accepts a first piece with our token, how Instagram crops the cover in the profile grid, and that the Page list shows the caption exactly as sent, which the search after a lost answer relies on.
 
 ## What Meta allows for stories

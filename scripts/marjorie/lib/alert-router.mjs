@@ -113,6 +113,7 @@ const EXACT_TITLES = new Map([
   ['Watchdog: news pipeline holding every new item', 'news-pipeline-holding'],
   ['Watchdog: Facebook Page cross-post keeps failing', 'facebook-crosspost-failing'],
   ['Watchdog: we posted about a withdrawn or corrected story', 'withdrawn-story-posted'],
+  ['Watchdog: the check for withdrawn stories itself fails', 'withdrawn-story-posted'],
 ]);
 
 // The two dynamic rows (`${WF}`/`${LANE}` interpolated by watchdog.yml).

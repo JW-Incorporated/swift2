@@ -10,7 +10,7 @@
 
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { VIDEO_PREFIX, posterOf } from './video-item.mjs';
-import { REEL_POSTER_PREFIX, isReelItem, reelApprovalProblem, reelSignedFields } from './reel-item.mjs';
+import { REEL_POSTER_PREFIX, SHOWN, hasOwnLane, isReelItem, reelApprovalProblem, reelSignedFields } from './reel-item.mjs';
 import { CAROUSEL_PREFIX, carouselSignedFields, isCarouselItem } from './carousel-item.mjs';
 
 /** The live site origin queued media paths are resolved against — the
@@ -578,7 +578,7 @@ export function contentHash(item) {
  */
 export function approvalSigPayload(a) {
   if (a.v === 4) return `${a.v}|${a.kind}|${a.by}|${a.at}|${a.pr}|${a.contentHash}|${a.mediaDigest}`;
-  if (a.v === 5) return `${a.v}|${a.kind}|${a.by}|${a.at}|${a.pr}|${a.sha}|${a.message}|${a.video}|${a.contentHash}`;
+  if (a.v === 5) return `${a.v}|${a.kind}|${a.by}|${a.at}|${a.pr}|${a.sha}|${a.message}|${a.kind === SHOWN.carousel.stamp ? a.pictures : a.video}|${a.contentHash}`;
   if (a.v === 3) return `${a.v}|${a.by}|${a.at}|${a.pr}|${a.sha}|${a.contentHash}`;
   return `${a.v}|${a.by}|${a.at}|${a.pr}|${a.contentHash}`;
 }
@@ -593,9 +593,8 @@ const HEAD_SHA_RE = /^[0-9a-f]{40}$/;
 export const TREE_AUTO_KIND = 'tree-auto';
 export const TREE_AUTO_BY = 'tree:auto';
 
-/** Schema v5 (2026-12-13): the owner's ✅ on a reel. Like v3, and it also signs which Discord message he
- * reacted on and the hash of the video on it. The only kind of ✅ a reel accepts, and for reels only. */
-export const REEL_VIDEO_KIND = 'reel-video';
+// Schema v5 (2026-12-13): the owner's ✅ on a reel or a carousel. Like v3, and it also signs which Discord message
+// he reacted on and the hash of every file on it (SHOWN in lib/reel-item.mjs). The only ✅ those two accept.
 
 /**
  * `sha256:<hex>` over the BYTES of every media file a draft names, in order
@@ -719,7 +718,7 @@ export function approvalStatus(item, options = {}) {
         approval.by === TREE_AUTO_BY &&
         typeof approval.mediaDigest === 'string' &&
         approval.mediaDigest.startsWith('sha256:')) ||
-      (approval.v === 5 && isReelItem(item) && approval.kind === REEL_VIDEO_KIND && typeof approval.video === 'string' && typeof approval.sha === 'string' && HEAD_SHA_RE.test(approval.sha)) ||
+      (approval.v === 5 && hasOwnLane(item) && approval.kind === SHOWN[item.mediaKind].stamp && typeof approval[SHOWN[item.mediaKind].field] === 'string' && typeof approval.sha === 'string' && HEAD_SHA_RE.test(approval.sha)) ||
       (approval.v === 3 && typeof approval.sha === 'string' && HEAD_SHA_RE.test(approval.sha))) &&
     typeof approval.by === 'string' &&
     approval.by.trim() !== '' &&
@@ -743,7 +742,7 @@ export function approvalStatus(item, options = {}) {
   if (!treeAuto && (!Array.isArray(approvers) || !approvers.includes(approval.by))) {
     return { ok: false, reason: `approved by "${approval.by}", who is not in SOCIAL_APPROVERS` };
   }
-  const reelProblem = isReelItem(item) ? reelApprovalProblem(item, approval) : null;
+  const reelProblem = hasOwnLane(item) ? reelApprovalProblem(item, approval) : null;
   if (reelProblem) return { ok: false, reason: reelProblem };
   if (approval.contentHash !== contentHash(item)) {
     return {
