@@ -48,7 +48,7 @@ export function newBudget(max = MAX_CALLS_PER_RUN) {
 
 export function scrub(message, token) {
   let out = String(message ?? '');
-  if (token) out = out.split(token).join('[token]');
+  if (token) out = out.split(token).join('[token]').split(encodeURIComponent(token)).join('[token]');
   return out.replace(/access_token=[^&\s"']+/g, 'access_token=[token]');
 }
 

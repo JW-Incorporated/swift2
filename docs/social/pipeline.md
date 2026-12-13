@@ -231,7 +231,8 @@ The Page accepts only a **Page** token, so the poster first exchanges
 from 2026-10-01, when the secret was replaced, with `(#200) ... publish_actions ...
 has been deprecated`, although the scope was granted (`ig-token-scopes.yml` checks
 it weekly); the poster was sending that token unexchanged (#5820). A failure now
-reads `could not get a Page token` or `the Page rejected the post`, is kept as
+reads `could not get a Page token`, `the Page rejected the post` or `no clear answer
+from the Page` (timeout or 5xx: the copy may be live, so check the Page first), is kept as
 `facebookError` on the `social/posted/` record, and opens one self-closing alert
 when the newest 2 Instagram posts both failed
 (`scripts/watchdog/check-facebook-crosspost.mjs`, daily). Posts that missed

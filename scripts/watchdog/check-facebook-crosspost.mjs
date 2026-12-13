@@ -45,12 +45,12 @@ export function evaluateCrossposts(records) {
     const [newest] = failures;
     return {
       exitCode: 1,
-      line: `facebook-crosspost: FAILING — the newest ${failures.length} Instagram posts did not reach the Facebook Page.`,
+      line: `facebook-crosspost: FAILING — the newest ${failures.length} Instagram posts have no confirmed Facebook Page copy.`,
       body:
-        `The newest **${failures.length}** Instagram posts did not reach the Facebook Page. The Instagram posts themselves are live; do not re-send them.\n\n` +
+        `The newest **${failures.length}** Instagram posts have no confirmed copy on the Facebook Page. The Instagram posts themselves are live; do not re-send them.\n\n` +
         `Latest: \`${newest.name}\` at ${newest.postedAt}\n\n> ${newest.facebookError}\n\n` +
-        '"could not get a Page token" = the token exchange failed, so start with the latest `ig-token-scopes.yml` run. "the Page rejected the post" = the token was fine and Facebook refused this content or permission. See docs/social/pipeline.md, Facebook Page cross-posting.\n\n' +
-        'This alert closes itself after the next successful cross-post.\n',
+        '"could not get a Page token" = the token exchange failed, so start with the latest `ig-token-scopes.yml` run. "the Page rejected the post" = the token was fine and Facebook refused this content or permission. "no clear answer from the Page" = the copy may be live, so look at the Page before posting anything by hand. See docs/social/pipeline.md, Facebook Page cross-posting.\n\n' +
+        'This alert closes itself once the newest Instagram post no longer records a failure.\n',
     };
   }
   const line = `facebook-crosspost: OK — ${failures.length} failed in a row (alarm at ${FAILURE_STREAK}).`;

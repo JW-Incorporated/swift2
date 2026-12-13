@@ -1051,6 +1051,8 @@ describe('post-queue: a Facebook cross-post failure is visible, but never redden
 
     expect(callsTo(spy, '/dummy-page?fields=access_token')).toHaveLength(1);
     expect(JSON.parse(callsTo(spy, '/photos')[0][1]?.body ?? '').access_token).toBe('dummy-page-token');
+    // Unbounded, a hang here could outlive the run before the Instagram post is recorded.
+    expect(callsTo(spy, '/photos')[0][1]).toHaveProperty('signal', expect.any(globalThis.AbortSignal));
     expect(JSON.parse(callsTo(spy, '/media_publish')[0][1]?.body ?? '').access_token).toBe('dummy-ig-token');
     const posted = await readPosted();
     expect(posted.facebookPostId).toBe('fb-post-1');
@@ -1090,7 +1092,9 @@ describe('post-queue: a Facebook cross-post failure is visible, but never redden
 
   it.each([
     ['a refusal', { ok: false, status: 400, body: { error: { message: 'bad dummy-page-token dummy-ig-token' } } }, /^the Page rejected the post \(400\)/],
-    ['no answer', new Error('timed out (dummy-page-token)'), /^timed out/],
+    ['no answer', new Error('timed out (dummy-page-token)'), /^no clear answer from the Page, the post may be live: timed out/],
+    ['a server error', { ok: false, status: 503, body: { error: { message: 'try later' } } }, /^no clear answer from the Page, the post may be live: HTTP 503/],
+    ['an answer without an id', { body: {} }, /^no clear answer from the Page, the post may be live: HTTP 200/],
   ])('when the Page post gets %s: the error says so, without a token, and Instagram is not re-sent', async (_label, facebook, expected) => {
     process.env.FB_PAGE_ID = 'dummy-page';
     const spy = stubIgFetch({ facebook });

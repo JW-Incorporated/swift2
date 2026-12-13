@@ -224,8 +224,8 @@ async function postOne(item, { video = false } = {}) {
  *
  * The Page only accepts a PAGE token, so IG_ACCESS_TOKEN is exchanged for one
  * first (#5820), with no fallback to the unexchanged token. The error names
- * which half failed: "could not get a Page token" (nothing was sent) or "the
- * Page rejected the post".
+ * what happened: "could not get a Page token" (nothing was sent), "the Page
+ * rejected the post", or "no clear answer from the Page" (it may be live).
  *
  * It IS reported, though: the caller records a `facebookError` on the outcome
  * (run report) and on the posted record, where
