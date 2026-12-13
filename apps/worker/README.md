@@ -155,7 +155,10 @@ npm run news --workspace @swift2/worker
   `composePost` judges the original draft as before. Each trip logs
   `news-worker: draft check story=... check=... matched=...`, and the
   `cycle complete` log carries `draftCheckTrips` and `draftFallbacksToOriginal`.
-  Stored rows are never checked.
+  Stored rows are never checked. One more strict check, `oscar_not_nominated`
+  (`packages/shared/src/current-item-oscar-status.ts`): a story whose facts say a song or film
+  qualified for the Oscars, and report no nomination that could be this one, may not state that Taylor or
+  her work is nominated for an Oscar, headline included. It stays silent when in doubt.
 
 - Extract stage (`src/extract/`, PLAN.md Stage 3): Claude Code runs
   `claude-haiku-5-5` through the subscription wrapper with structured output.

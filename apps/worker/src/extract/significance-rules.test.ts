@@ -97,6 +97,26 @@ describe('significanceRuleHold rules', () => {
     }
   });
 
+  it('lets a story about qualifying for the Oscars reach the judge, but not a prediction', () => {
+    const award = (headline: string) => significanceRuleHold(item({ headline, category: 'award' }));
+    for (const headline of [
+      "Taylor's \"I Knew It, I Knew You\" from Toy Story 5 qualifies in the Oscar Best Original Song race",
+      "Taylor's Toy Story 5 song is eligible in the 2027 Best Original Song Oscar race",
+      'The Academy shortlists Taylor for 2027 Best Original Song',
+      'The Academy says Taylor is on its Best Original Song shortlist',
+      'Academy shortlists 15 Best Original Song contenders including Taylor Swift',
+      'Oscars: 67 Best Original Song contenders eligible',
+      'Taylor Swift, Lady Gaga and John Williams Qualify in Oscar Music Races: See the Complete List',
+    ]) expect(award(headline), headline).toBeUndefined();
+    expect(award('Variety predicts Taylor will make the 2027 Best Original Song Oscar shortlist')).toBe('listicle');
+    for (const list of [
+      'The 10 best songs eligible for an Oscar, Taylor included',
+      '2026 best songs eligible for the Oscars: Taylor Swift in the mix',
+      'Gallery: 2027 best Oscar-eligible songs',
+    ]) expect(award(list), list).toBe('listicle');
+    expect(award('Fans think Taylor is eligible for an Oscar')).toBe('speculation');
+  });
+
   it('still holds list-shaped rankings and Travis game filler', () => {
     expect(significanceRuleHold(item({ headline: 'Taylor Swift songs ranked: every single, worst to best' }))).toBe('listicle');
     expect(significanceRuleHold(item({ headline: 'Travis Kelce scores a touchdown and Taylor Swift cheers' }))).toBe('travis_filler');

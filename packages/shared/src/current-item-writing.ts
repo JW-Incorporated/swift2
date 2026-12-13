@@ -10,6 +10,7 @@
 
 import { allowedOutlets, unknownAttributions } from './current-item-attribution.ts';
 import { findDraftPhrases, findSaidToHedges, type DraftCheckHit } from './current-item-draft-checks.ts';
+import { findUnsupportedOscarNomination } from './current-item-oscar-status.ts';
 import { voiceCitationReasons } from './current-item-voice.ts';
 import rules from './voice/rules.json' with { type: 'json' };
 
@@ -43,7 +44,7 @@ export interface WritingInput {
 export interface WritingOptions {
   /** Skip the citation checks (eval harness, backfill comparison of legacy rows). */
   legacy?: boolean;
-  /** Fresh writer draft only: also run the stock-closer, process-text and said-to hedge checks. Never set on stored rows. */
+  /** Fresh writer draft only: also run the stock-closer, process-text, said-to hedge and Oscar-nomination checks. Never set on stored rows. */
   draft?: boolean;
 }
 
@@ -255,6 +256,8 @@ export function evaluateCurrentItemWriting(
       draftHits.push({ reason: 'hedge_said_to', match: saidTo.flat().join(' | ') });
     }
     draftHits.push(...findDraftPhrases(`${lead}\n\n${body}`));
+    const nominated = findUnsupportedOscarNomination([headline, ...splitSentences(lead), ...splitSentences(body)], input.factClaims ?? []);
+    if (nominated) draftHits.push({ reason: 'oscar_not_nominated', match: nominated });
     reasons.push(...draftHits.map((hit) => hit.reason));
   }
 
