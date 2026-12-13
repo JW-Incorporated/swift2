@@ -884,7 +884,8 @@ day.
 
 Marjorie may approve a build ticket that her own weekly review or daily brief
 filed in that run, when the helper sizes it small or medium, it stays inside the
-build desk's bounds (`docs/agents/austin.md` Scope items 4 and 5), and it needs no
+build desk's bounds (`docs/agents/austin.md` Scope items 4 and 5) within `apps/web`
+and `packages`, it did not come from a site submission, and it needs no
 spending, no new account and no data deletion. Everything else waits for the owner.
 
 She saves the ticket numbers; the plain `greenlight` job checks them and posts the

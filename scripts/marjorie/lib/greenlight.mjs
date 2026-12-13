@@ -49,6 +49,7 @@ export function ticketProblems(issue, run) {
   if (held.length) problems.push(`labelled ${held.join(', ')}`);
   const checked = checkBuildTicket(body); // also refuses `large`
   if (!checked.ok) problems.push(`not a build-ticket helper ticket (${checked.errors[0]})`);
+  if (/<!-- marjorie-build: size=\w+ source=issue -->/.test(body)) problems.push('it came from a site submission, not from her own review');
   const ownerOnly = body.match(/^Owner-only parts: .*$/gm) ?? [];
   if (ownerOnly.length !== 1 || ownerOnly[0].trim() !== OWNER_ONLY_NONE) problems.push('not marked free of spending, new accounts and data deletion');
   const paths = [...sectionBody(body, '**Where**', ['**Size**']).matchAll(/^- `([^`]+)`\s*$/gm)].map((m) => m[1]);
@@ -56,9 +57,12 @@ export function ticketProblems(issue, run) {
   return [...problems, ...fenceProblems(paths, lines)];
 }
 
+// #7505 approved apps/web and packages only; the desk's own bounds also allow docs.
+const isInside = (p) => isAustinAllowedPath(p) && /^(?:apps\/web|packages)\//.test(p);
+
 function fenceProblems(paths, lines) {
   const problems = [];
-  const outside = paths.filter((p) => !isAustinAllowedPath(p));
+  const outside = paths.filter((p) => !isInside(p));
   if (outside.length) problems.push(`outside the build desk's scope: ${outside.slice(0, 5).join(', ')}`);
   if (paths.length > MAX_FILES || lines > MAX_LINES) problems.push(`${paths.length} files and ${lines} lines is over the desk's ${MAX_FILES}-file, ${MAX_LINES}-line limit`);
   return problems;
@@ -81,7 +85,7 @@ export function greenlightProblems({ issue, comments, run, jobs }) {
 export function diffProblems(files) {
   if (!files.length) return ['no changed files could be read'];
   const problems = fenceProblems([...new Set(files.map((f) => f.filename))], files.reduce((n, f) => n + f.additions + f.deletions, 0));
-  const movedFrom = files.map((f) => f.previous_filename).filter((p) => p && !isAustinAllowedPath(p));
+  const movedFrom = files.map((f) => f.previous_filename).filter((p) => p && !isInside(p));
   if (movedFrom.length) problems.push(`moves files from outside the build desk's scope: ${movedFrom.slice(0, 5).join(', ')}`);
   const isTest = (p) => /\.(?:test|spec)\.\w+$/.test(p ?? '');
   if (files.some((f) => (f.status === 'removed' && isTest(f.filename)) || (isTest(f.previous_filename) && !isTest(f.filename)))) problems.push('deletes a test');

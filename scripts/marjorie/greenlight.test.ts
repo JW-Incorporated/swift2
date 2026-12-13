@@ -72,6 +72,8 @@ describe('the go', () => {
     ['marked as spending', { body: ticketBody({ ownerOnly: ['spending'] }) }],
     ['not marked at all', { body: ticketBody({ ownerOnly: undefined }) }],
     ['for an API route', { body: ticketBody({ paths: ['apps/web/app/api/era/route.ts'] }) }],
+    ['that names a doc', { body: ticketBody({ paths: ['docs/vision.md'] }) }],
+    ['from a site submission', { body: ticketBody().replace('source=review', 'source=issue') }],
     ['on hold', { labels: [...ticket().labels, { name: 'hold' }] }],
   ])('refuses a ticket %s', (_name, over) => {
     const issue = ticket(over);
@@ -102,6 +104,7 @@ describe('the check on the PR', () => {
   });
   it.each([
     ['outside the fence', { files: [file('apps/web/app/api/era/route.ts')] }, 'outside the build desk'],
+    ['that also edits a doc', { files: [file(ERA[0]), file('docs/vision.md')] }, 'outside the build desk'],
     ['over 150 lines', { files: [file(ERA[0], { additions: 151 })] }, 'over the desk'],
     ['that cannot be read', { files: new Error() }, 'could not be checked'],
     ['the owner objected to on the ticket', { comments: [go(), say(OWNER, 'No'), say(bot('claude[bot]'), 'Plan approved', '2026-12-15T09:00:00Z')] }, 'the owner has commented'],
@@ -129,6 +132,14 @@ describe('the check on the PR', () => {
   it('refuses a deleted test and a file moved out of a place the desk may not touch', () => {
     expect(diffProblems([file(ERA[1], { status: 'removed' })])).toEqual(['deletes a test']);
     expect(diffProblems([file('apps/web/lib/a.ts', { status: 'renamed', previous_filename: 'scripts/a.ts' })])).toHaveLength(1);
+  });
+});
+
+describe('the prompts', () => {
+  const prompt = (name: string) => readFileSync(join(__dirname, '../../docs/agents/runner-prompts', name), 'utf8');
+  it('tell every merge sweep that a `hold` label stops a merge, because the check can do no more than add one', () => {
+    for (const name of ['marjorie-brief.md', 'marjorie-delta.md', 'marjorie-hermes-daily.md']) expect(prompt(name), name).toMatch(/no [^.]*`hold` label/);
+    expect(prompt('austin-run.md')).toContain('On a greenlit ticket never run a direct `gh pr merge`');
   });
 });
 
