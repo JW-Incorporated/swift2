@@ -123,6 +123,26 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — The status page sees a lost source group and a silent feed; the Republic Records feed is retired
+
+**Decision (Claude, reversible).** The news worker publishes three more counts in its cycle stats (`apps/worker/src/pipeline/source-silence.ts`), and check N5 reads them.
+
+- **Red:** no source in a key group (Google News, YouTube, press feeds) has worked for 24 hours, in 2 cycles in a row. Silent sources are left out, so an idle channel cannot hide an outage of the others. One failing source still never fails the cycle (the "One failing source" entry above).
+- **Yellow, no time limit:** nothing in a whole group has had anything new for 3 cycles in a row, and at least one of its sources answered. If it lasts, the page's own rule turns it red after 7 days of yellow.
+- **Yellow for 6 days, then only named:** a single feed answers but publishes nothing. Its newest item is older than 3 times the longest gap between its own listed items, and at least 10 days old (2 for the Google News search), or it lists no items. A feed that stopped for good must not keep the page yellow while its group still works. A feed already silent for 60 days is only named from the start.
+
+**Republic Records retired.** Its site is now a shop whose News blog has no posts, and it offers no other feed. It is disabled the way the Universal feed was (`20261212110000_news_source_retire_republic.sql`).
+
+**Why.** A feed that answers 200 counts as a success, so an empty or frozen feed looked healthy.
+
+**Measured on the live feeds, 2026-12-12.** Besides Republic Records, one of the other 23 is flagged: the American Music Awards channel (199 days; it uploads in one burst around the show). Billboard's tag feed (40 days) is not flagged, because it has had gaps of up to 114 days: the rule cannot see a feed that was always thin.
+
+**Alternatives.** A fixed number of days for every feed (wrong for either the daily shows or the tag feeds); a yearly calendar of shows (upkeep).
+
+**Reversal.** Revert the PR; thresholds are the `N5_*` constants in `scripts/ops/pipeline-health/thresholds.mjs`. To bring the Republic feed back, set `is_enabled` on its row; the migration never resets it.
+
+---
+
 ## 2026-12-12 — A story matched to a held item gets its own chance, on its own evidence
 
 **Amends** 2026-12-02 "News worker: a merge can no longer publish an item held for significance, a cap or a retire", point "A held item still absorbs new stories about its event". The rest of that entry stands, #7350 included: a merge can still release an item held by the copy-quality gate, and one held by the writing judge when the rewrite passes. With this change the second case only happens when the recovery is off, because a story matched to such an item no longer merges into it.

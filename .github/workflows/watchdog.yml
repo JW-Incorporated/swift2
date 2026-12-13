@@ -706,12 +706,13 @@ jobs:
           RERUNS=0
 
           gh pr list --repo "$REPO" --state open --limit 100 \
-            --json number,headRefName,createdAt,isDraft,headRefOid,labels \
+            --json number,headRefName,createdAt,isDraft,headRefOid,labels,autoMergeRequest \
             --jq '.[] | select(.isDraft | not)
                   | [.number, .headRefName, .createdAt, .headRefOid,
+                     (if .autoMergeRequest then "auto-merge on" else "auto-merge off" end),
                      ([.labels[].name] | join(","))] | @tsv' > /tmp/open-prs.tsv
 
-          while IFS="$(printf '\t')" read -r N BR CREATED SHA LABELS; do
+          while IFS="$(printf '\t')" read -r N BR CREATED SHA ARMED LABELS; do
             if [ -z "${N:-}" ]; then continue; fi
             # Give every PR a fair chance to go green on its own first.
             if [ "$CREATED" ">" "$RED_CUTOFF" ]; then continue; fi
@@ -740,14 +741,14 @@ jobs:
 
             REASON=""
             if [ "$B_CONCL" = "MISSING" ]; then
-              REASON="no \`build\` check on head \`$(printf '%s' "$SHA" | cut -c1-7)\` — CI never fired, so auto-merge waits on it forever"
+              REASON="no \`build\` check on head \`$(printf '%s' "$SHA" | cut -c1-7)\` — CI never fired for it"
             elif [ -n "$FAILING" ]; then
               REASON="failing: \`${FAILING}\`"
             fi
             if [ -z "$REASON" ]; then continue; fi
 
             AGE_D=$(( ( NOW - $(date -u -d "$CREATED" +%s) ) / 86400 ))
-            printf -- '- #%s (`%s`, open %sd) — %s\n' "$N" "$BR" "$AGE_D" "$REASON" >> /tmp/stuck.md
+            printf -- '- #%s (`%s`, open %sd, %s) — %s\n' "$N" "$BR" "$AGE_D" "$ARMED" "$REASON" >> /tmp/stuck.md
 
             # Re-trigger ONLY a stale red `build` — the documented case where CI
             # died for a reason unrelated to the PR (freeze, billing, infra),
@@ -791,7 +792,7 @@ jobs:
               cat /tmp/retried.md
               echo ""
             fi
-            echo "Why these strand: auto-merge is armed and correctly refuses to land a PR whose checks are not green, and since 2026-07-25 agents no longer babysit their own PRs — the next scheduled run opens a NEW PR instead of fixing the old one. See docs/agents/vault-run-plan.md § Phase 3.5."
+            echo "Why these strand: with auto-merge on, GitHub lands the PR once its checks are green and not before; with it off, someone must also merge it. Since 2026-07-25 agents no longer babysit their own PRs — the next scheduled run opens a NEW PR instead of fixing the old one. See docs/agents/vault-run-plan.md § Phase 3.5."
             echo ""
             echo "Triage: a **missing** \`build\` means CI never fired for that push (a push made with GITHUB_TOKEN does not trigger workflows) — push an empty commit to the branch. A failing \`enable\` is the auto-merge gate, not the content; read its job summary, which says whether it declined deliberately or the gate is misconfigured. A failing \`build\` on a *content-invariant* test (feed tiers, substance spread) usually means the corpus statistics moved, not that the content is bad — that was the cause on 2026-07-28 (#1628), and relaxing the threshold would have been the wrong fix."
           } > /tmp/alert-body.md
