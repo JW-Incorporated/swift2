@@ -77,6 +77,7 @@ import { loadKnownSmall, loadSeedFiles, wikimediaOriginalFindings } from './lib/
 import { CONFIG } from './content-engine/config.mjs';
 import { runMain } from './lib/cli.mjs';
 import { runwaySourceErrors } from './lib/runway-sources-gate.mjs';
+import { publishedOnErrors } from './lib/published-on.mjs';
 import { routeAuthor } from './copy-desk/routing.mjs';
 
 async function main() {
@@ -297,6 +298,7 @@ for (const { file, data } of loaded) {
           `dated in the future (${it.year}-${String(it.month).padStart(2, '0')}-${String(d).padStart(2, '0')}, today is ${new Date().toISOString().slice(0, 10)}) — confirm the event has actually happened and fix the date, or remove/hold this item until it has`,
         );
     }
+    for (const problem of publishedOnErrors(it)) err(problem);
     if (!CATEGORIES.has(it.category))
       err(`category "${it.category}" not in ${[...CATEGORIES].join('|')}`);
     if (!it.title) err('missing title');

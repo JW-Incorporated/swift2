@@ -19149,6 +19149,7 @@ export default {
       year: 2026,
       month: 12,
       day: 2,
+      publishedOn: '2026-12-04',
       category: 'business',
       title: '"Viewed as quite suspicious": Taylor\'s Sherry Lansing Leadership Award speech',
       snippet:
@@ -19250,6 +19251,7 @@ export default {
       year: 2026,
       month: 12,
       day: 2,
+      publishedOn: '2026-12-04',
       category: 'music',
       title: 'Julia Roberts interviews Taylor: no Eras encore plans, AI "guardrails" and the wedding-dress double standard',
       snippet:
@@ -19352,6 +19354,7 @@ export default {
       year: 2026,
       month: 12,
       day: 3,
+      publishedOn: '2026-12-04',
       category: 'music',
       title: 'Gracie Abrams opens her tour with a surprise song, and credits Taylor for the idea',
       snippet:
@@ -19404,6 +19407,7 @@ export default {
       year: 2026,
       month: 12,
       day: 3,
+      publishedOn: '2026-12-04',
       category: 'sighting',
       title: 'Taylor\'s first Chiefs road game in almost three years, at SoFi with Alana Haim, Dakota Johnson and MGK',
       snippet:
@@ -19449,6 +19453,7 @@ export default {
       year: 2026,
       month: 12,
       day: 2,
+      publishedOn: '2026-12-05',
       category: 'music',
       title: "Drake ends Taylor's three-year run as the UK's most-streamed artist on Spotify",
       snippet:
@@ -19505,6 +19510,7 @@ export default {
       year: 2026,
       month: 12,
       day: 4,
+      publishedOn: '2026-12-06',
       category: 'music',
       title: '"I Knew It, I Knew You" is up for Best Song at the Critics Choice Awards',
       snippet:
@@ -19554,6 +19560,7 @@ export default {
       year: 2026,
       month: 12,
       day: 6,
+      publishedOn: '2026-12-08',
       category: 'music',
       title: 'At a Toy Story 5 awards Q&A, Taylor names the scene that became "I Knew It, I Knew You"',
       snippet:
@@ -19610,6 +19617,7 @@ export default {
       year: 2026,
       month: 12,
       day: 7,
+      publishedOn: '2026-12-08',
       category: 'music',
       title: '"I Knew It, I Knew You" earns Taylor her fifth Golden Globe nomination for Best Original Song',
       snippet:
@@ -19719,6 +19727,7 @@ export default {
       year: 2026,
       month: 12,
       day: 8,
+      publishedOn: '2026-12-10',
       category: 'fashion',
       title: 'A surprise guest at the Academy Women\'s Luncheon, in black Chanel and a braided updo',
       snippet:
@@ -19784,6 +19793,7 @@ export default {
       year: 2026,
       month: 12,
       day: 7,
+      publishedOn: '2026-12-10',
       category: 'business',
       title: 'Taylor is No. 23 on Forbes\' 2026 list of the World\'s Most Powerful Women',
       snippet:
@@ -19840,6 +19850,7 @@ export default {
       year: 2026,
       month: 12,
       day: 8,
+      publishedOn: '2026-12-10',
       category: 'music',
       title: 'Randy Newman debuts a song about Taylor at a secret Largo show, with her in the room',
       snippet:
@@ -19908,6 +19919,7 @@ export default {
       year: 2026,
       month: 12,
       day: 8,
+      publishedOn: '2026-12-11',
       category: 'music',
       title: '"Patient Zero" tops Google Australia\'s trending songs of 2026',
       snippet:
@@ -19966,6 +19978,7 @@ export default {
       year: 2026,
       month: 12,
       day: 11,
+      publishedOn: '2026-12-12',
       category: 'business',
       title: 'Colin Farrell thanks Taylor for licensing a song to his documentary',
       snippet:

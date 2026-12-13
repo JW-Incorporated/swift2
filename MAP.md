@@ -123,9 +123,11 @@ Live task state lives in GitHub Issues/PRs.
 ## The longlive reader (`apps/web`) — read `docs/longlive-experience.md` first
 
 The whole reader is ONE client page: `app/page.tsx` → `LongLive.tsx`, with
-React context state in `lib/longlive/store.tsx`. **There are no routes for
-eras/threads/mood/clownbot** — `?item=`/`?lens=`/`?era=`/`?guide=`/`?song=` are
-read once on mount (`deepLink.ts`) and never written back.
+React context state in `lib/longlive/store.tsx`. **Inside the reader there are no
+routes for eras/threads/mood/clownbot** — `?item=`/`?lens=`/`?era=`/`?guide=`/`?song=` are
+read once on mount (`deepLink.ts`) and never written back. Separate from the
+reader, each era has a server-rendered, indexable page at `/era/<id>` (the
+findable pages, below) that links into the reader.
 
 | Path (under `apps/web/`) | Responsibility |
 |---|---|
@@ -138,7 +140,7 @@ read once on mount (`deepLink.ts`) and never written back.
 | `lib/longlive/era-feed.ts` | Pure feed logic: `EraFeedEntry` (5 kinds — Stage 5 added `current`), `mergeEraFeed`, `visibleFeed` — one signature each (P3 step 14b). Doorway construction in `doorways.ts`, spacing in `space-doorways.ts`, live-item construction in `current-feed.ts` |
 | `lib/longlive/era-feed-clusters.ts` | #696 release-day pileups: `clusterSameDayMoments`/`CLUSTER_MIN_SIZE` collapse a same-day `moment` run into one `ClusterEntry`, applied AFTER `visibleFeed` — render-only, never touches filtering/tiering |
 | `lib/longlive/doorways.ts` | Builds `thread`/`egg` doorway entries (`threadDoorwaysForEra` clamps out-of-window anchors, `eggDoorwaysForEra`); `theoryThreadId` — the R4 theory→thread mapping, shared with `TheoryCard.tsx` |
-| `lib/longlive/current-feed.ts` | Knowledge-engine Stage 5: `currentFeedEntries` (builds the `current` `EraFeedEntry` kind from `current_item` rows), `outletFor`, `CURRENT_ITEM_STATUS_COPY`, `summarizeCurrentActivity` (masthead line) |
+| `lib/longlive/current-feed.ts` | Knowledge-engine Stage 5: `currentFeedEntries` (builds the `current` `EraFeedEntry` kind from `current_item` rows), `outletFor`, `CURRENT_ITEM_STATUS_COPY`, `summarizeCurrentActivity` (masthead line: live items plus curated moments by `publishedOn`, validated by `scripts/lib/published-on.mjs`) |
 | `lib/longlive/use-current-items.ts` | Client hook: fetches the current era's live rows from `/vault/current/[eraId]`, fails soft to `[]` |
 | `lib/current.ts` | Server-side Current-tier loader (`loadCurrentItems`) — mirrors `lib/vault.ts`'s env detection, no v0-preview fallback |
 | `app/vault/current/[eraId]/route.ts` | The Current tier's one read route — `packages/core/src/knowledge`, ISR `revalidate: 900` |
@@ -192,6 +194,9 @@ read once on mount (`deepLink.ts`) and never written back.
 | `lib/longlive/share-card-fonts.ts` · `share-fonts/` | Vendored Playfair/Inter `.woff` (OFL) read with fs; `next.config.mjs` `outputFileTracingIncludes` ships them with the function |
 | `lib/longlive/share-target.ts` (+ `.test.ts`) | The one deep-link resolver (`?item`/`song`/`guide`/`theories`/`lens`/`mode`/`era`, reader precedence) shared by `app/page.tsx` `generateMetadata` (title, description, og/twitter text) and `app/api/og/route.tsx` (card copy), so text and image cannot disagree. Static content only; live news ids resolve in `live-share.ts` |
 | `lib/longlive/live-share.ts` (+ `.test.ts`) | Link previews for live news: `?item=<uuid>` (not a vault id) is looked up in the current era feed (`loadCurrentItems` via `unstable_cache`, 900s, 3s timeout, fails soft to generic metadata); headline/summary/https allowlisted image become the page's og/twitter tags |
+| `app/era/[eraId]/page.tsx` (+ test) · `lib/longlive/findable.ts` (+ test) · `era-page-moments.ts` (+ test) · `findable-paths.ts` | **Findable pages** (spec `docs/specs/2026-12-12-findable-pages.md`, decisions 2026-12-12): one server-rendered page per era at `/era/<id>`, own title/description/canonical/JSON-LD, share image `/api/og?era=`. `dynamicParams = false`, so an unknown id is a router 404. `findable.ts` is the one list of indexable paths (`findablePaths()`, read by `app/sitemap.ts`) and builds each page's meta and model from baked data only; `era-page-moments.ts` picks the moments an era page leads with (one per day, every milestone day, the whole era covered, the current era's newest days always); `findable-paths.ts` holds the URL shapes with no imports, for client code. Story pages (`/story/<slug>`) are the next slice |
+| `components/findable/{EraPage,EraIndex,JsonLd}.tsx` · `HomeFooter.tsx` (+ test) | `EraPage`: the era page body, server components only (works with JavaScript off), themed with `eraStyle`. `EraIndex`: the twelve-era tile grid as links. `JsonLd`: the one structured-data sink for these pages (allow-listed in `lib/no-html-sink.test.ts`). `HomeFooter`: the website reader's footer slot, the shared `SiteFooter` plus a row of links to the era pages on the era stream only (the crawl path from `/`; other surfaces keep the plain footer the parity gate compares with the app) |
+| `app/sitemap.ts` (+ test) · `app/robots.ts` (+ test) | `sitemap.xml`: `/`, every `findablePaths()` entry, `/desk`, `/support`, legal pages once approved; no query URLs; `lastmod` only on `/` (the content build stamp), never the deploy time on a page it says nothing about. `robots.txt`: allow `/` and `/api/og`, disallow the rest of `/api/` and `/vault/` |
 | `components/longlive/ShareImageMenu.tsx` · `packages/ui/src/reader/shell/YourLongLiveCard.tsx` | "Share as image" Story/Post menu (moment detail, era hero) and the "Your Long Live" entry, rendered by the shared `EraSelector` (web and app slot; `YourLongLiveCard` MOVED from `components/longlive/`, the web `EraSelector.tsx` is a one-line re-export); `lib/longlive/share-action.ts` `triggerImageShare` + `share-payload.ts` `shareCardImage` do file-share-or-download |
 | `components/longlive/TrackGuide.tsx` | Full-screen track-guide modal; plays a paired song video inline (~20% of tracks pair) |
 | `packages/ui/src/reader/threads/TheoryGuide.tsx` (shim: `components/longlive/TheoryGuide.tsx`) | Full-screen theories & eggs modal shell; scroll-to-highlight + `ReturnPoint` pop on close |
@@ -964,7 +969,7 @@ A1 (clown board/chat client modules only; Mood and all server-side `clown-*` sta
 | `apps/mobile/lib/site-url.ts` | WP2.13-A2b: canonical `SITE_URL` (`EXPO_PUBLIC_SITE_URL` override). |
 | `apps/mobile/dom/slots/{legal.ts,legal-overlay.tsx,legal-route.ts,use-legal-page.ts}` (+ tests) | WP2.13-D + W3-legal: slots `overlay:legal` (full-bleed `LegalDocument`/`SupportPage` keyed on `host.currentUrl()`, each with the web `SiteFooter`) ; no `floating` of its own (D2 registers the feedback button): the layer is portaled to <body> (root palette), z-80 above it, keyed per page, and sets the other body children `inert` while open; `dom/bridge/dom-path-commit.ts` = commit-aware `showDomPath` for native `navigate`. Native `LegalPageScreen`/`SiteShell` untouched. `legal.test.ts` drives the REAL `createAppAdapter` + `dom-path` (mocks `react` to apps/web's copy; apps/mobile pins its own) |
 | `apps/mobile/dom/bridge/dom-path.ts` (+ test) | W3-legal: in-DOM page path for exactly `/privacy`, `/terms`, `/support` (allow-list). Lives in `history.state.swift2Path` (page pathname seeds it on web/dev/parity), first legal page pushes, legal-to-legal and back-to-root replace, `swift2:dompath` event + `popstate` notify, `backFromDomPath` answers native back. `AppReader` `getPath` = `currentDomUrl()`; `reader-nav`/`navigate-subscriber` keep these paths in the DOM |
-| `packages/ui/src/reader/legal/{SiteFooter.tsx,lib/social.ts}` (+ `social.test.ts`) | W3-legal: MOVED from `apps/web` (`components/longlive/SiteFooter.tsx` and `lib/longlive/social.ts` are one-line `export *` shims); web output identical |
+| `packages/ui/src/reader/legal/{SiteFooter.tsx,lib/social.ts}` (+ `social.test.ts`) | W3-legal: MOVED from `apps/web` (`components/longlive/SiteFooter.tsx` and `lib/longlive/social.ts` are one-line `export *` shims); web output identical. `SiteFooter` takes optional `children`, rendered above the legal links (the website's era-page row, `components/findable/HomeFooter.tsx`); the app passes none |
 
 ## CI concurrency (2026-10-01)
 
