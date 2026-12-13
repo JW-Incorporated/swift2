@@ -11,12 +11,12 @@ import { ERAS } from '../../../packages/experience/src/eras.ts';
 import { blockedTopic } from '../links/topics.mjs';
 import { dateLabel } from '../links/text.mjs';
 import { factSlides } from './carousel-item.mjs';
-import { capitalsIn, claimsIn, isWholeSentences, namesIn, numbersIn, wordsOf } from './carousel-words.mjs';
+import { capitalsIn, carriesClaim, claimsIn, isWholeSentences, namesIn, numbersIn, wordsOf } from './carousel-words.mjs';
 
 /** The last slide asks one of these and points to the site. */
 export const END_LINES = [
   'Which one were you there for?',
-  'Which one do you remember best?',
+  'Which one do you still think about?',
   'Which one still gives you chills?',
   'Which one should we tell next?',
 ];
@@ -33,14 +33,14 @@ const toldBy = (story) => `${story.title} ${story.lead} ${dateLabel(story)}`;
 /**
  * Is a big claim backed? On the cover it speaks for every slide, so every story must say it;
  * in the caption one story is enough. Where the story says it in other words, `claims` binds
- * it: [{ word, quotes }], one quote per fact slide, each found in its story.
+ * it: [{ word, quotes }], one quote per fact slide, each found in its story and saying the claim.
  */
 function claimIssues(item, cover, stories) {
   const issues = [];
   const bound = new Set();
   for (const { word, quotes } of item.claims ?? []) {
-    const wrong = stories.findIndex((s, i) => !` ${wordsOf(toldBy(s)).join(' ')} `.includes(` ${wordsOf(quotes[i]).join(' ') || '?'} `));
-    if (quotes.length !== stories.length || wrong >= 0) issues.push(`claims: "${word}" needs one quote per story, found in it; number ${wrong + 1 || quotes.length} is not`);
+    const wrong = stories.findIndex((s, i) => !carriesClaim(quotes[i], word, toldBy(s)));
+    if (quotes.length !== stories.length || wrong >= 0) issues.push(`claims: "${word}" needs one quote per story, of three words or more, found in it and saying "${word}" or the like; number ${wrong + 1 || quotes.length} is not`);
     else bound.add(word);
   }
   const says = stories.map((s) => new Set(claimsIn(toldBy(s))));
@@ -61,6 +61,16 @@ export function factSlideIssues(slide, story) {
     slide.note !== undefined && (slide.note === slide.title || !isWholeSentences(slide.note, story.lead)) && "the note is not whole sentences of the story's summary",
     slide.big !== undefined && !(/\d/.test(slide.big) && ` ${slide.title} `.includes(` ${slide.big} `)) && `"${slide.big}" is not a number in the headline`,
   ].filter(Boolean);
+}
+
+/** A number beside a name or another number must share one story with it: "17 songs in Tokyo" mixes two. `n` = the number of stories. */
+function mixedUp(text, stories, archive, n) {
+  const told = stories.map((s) => ({ numbers: new Set(numbersIn(toldBy(s))), words: new Set(wordsOf(toldBy(s)).map((w) => w.replace(/'s$/, ''))) }));
+  return String(text ?? '').split(/[.,;:!?]+\s|\n|—| (?:and|then|to|while|but) /i).find((part) => {
+    const numbers = numbersIn(part).filter((x) => x !== String(n));
+    const names = namesIn(part, archive).filter((x) => !ALWAYS_NAMED.has(x));
+    return numbers.length && numbers.length + names.length > 1 && !told.some((t) => numbers.every((x) => t.numbers.has(x)) && names.every((x) => x.split(' ').every((w) => t.words.has(w))));
+  });
 }
 
 /** What is wrong with the words; `[]` when every fact stands. `archive` = links/stories.mjs `loadArchive`. */
@@ -97,6 +107,8 @@ export function carouselFactIssues(item, archive) {
     const blocked = blockedTopic({ title: text, lead: '' });
     if (blocked) issues.push(`${where}: ${blocked}`);
     for (const n of numbersIn(text)) if (!numbers.has(n)) issues.push(`${where}: the number ${n} is in none of the stories`);
+    const mixed = mixedUp(text, stories, archive, factSlides(item).length);
+    if (mixed) issues.push(`${where}: "${mixed.trim()}" puts together what no single story says`);
     for (const name of namesIn(text, archive)) if (!name.split(' ').every((w) => words.has(w)) && !ALWAYS_NAMED.has(name)) issues.push(`${where}: the name "${name}" is in none of the stories`);
   }
   return [...issues, ...claimIssues(item, [cover.title, cover.note].filter(Boolean).join('. '), stories)];
@@ -120,8 +132,10 @@ export function outdatedFact(slide, story) {
   if (IN_DOUBT.test(story.hold ?? '')) return `the story is no longer confirmed: ${story.hold}`;
   if (story.date && slide.kicker !== dateLabel(story)) return `the date is now ${dateLabel(story)}`;
   const told = [slide.title, slide.note].filter(Boolean).join('. ');
-  const now = `${story.title}. ${story.lead} ${story.body ?? ''}`;
-  const has = new Set([...numbersIn(now), ...claimsIn(now)]);
+  // The slide was copied from title and summary; the long text may still hold an old number.
+  const source = `${story.title}. ${story.lead}`;
+  const now = `${source} ${story.body ?? ''}`;
+  const has = new Set([...numbersIn(source), ...claimsIn(source)]);
   const lost = [...numbersIn(told), ...claimsIn(told)].find((f) => !has.has(f));
   const words = wordsOf(now);
   const gone = (w) => !words.some((x) => near(w, x.replace(/'s$/, '')));

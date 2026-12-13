@@ -50,6 +50,7 @@ describe('stories withdrawn or corrected after we posted', () => {
   });
   it.each([
     ['another number', (a: Stories) => { a[1].title = 'Fearless spends 10 weeks at No. 1'; a[1].lead = 'Ten weeks on top.'; }, '"11"'],
+    ['a number put right in the summary only', (a: Stories) => { a[0].lead = 'She played ten songs. A crowd of roughly 50 heard them.'; a[0].body = 'Some say 60.'; }, '"60"'],
     ['another place', (a: Stories) => { a[2].title = 'The Red Tour opens in Dallas'; }, '"omaha"'],
     ['doubt about the story', (a: Stories) => { a[2].hold = 'unconfirmed (rumor)'; }, 'no longer confirmed'],
     ['a story told anew', (a: Stories) => { a[0].lead = 'Some 60 people on the shore.'; a[0].title = 'Willow Island'; }, 'reads very differently'],

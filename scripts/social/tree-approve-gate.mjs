@@ -132,6 +132,8 @@ export function evaluateGate({ actor, pr, commitAuthors, changes, drafts }) {
     // Open decision of the owner: may Tree approve reels and carousels? Until he says so, no (docs/social/reels.md).
     if (isReelItem(item)) fail(`${q}: a reel is not approved by this workflow; nobody has decided yet that it may be`);
     else if (hasOwnLane(item)) fail(`${q}: a carousel is not approved by this workflow; nobody has decided yet that it may be`);
+    // Stays when reels and carousels are opened to Tree: whether a quote proves a claim is a person's call.
+    if (item.claims !== undefined) fail(`${q}: it backs a big claim with quotes (\`claims\`); only the owner may approve that`);
     for (const m of referencedMedia(item)) referenced.add(m);
   }
   for (const m of mediaFiles) {

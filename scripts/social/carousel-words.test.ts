@@ -67,8 +67,13 @@ describe('the facts', () => {
     ['a large number in words', carouselItem({ body: 'a million people' }), 'the number million'],
     ['a big claim in the caption', carouselItem({ body: 'the biggest night of all time' }), 'the caption: the claim "biggest"'],
     ['a claim on the cover that only one story makes', withSlide(0, { title: 'Three sold-out nights' }), 'the cover: the claim "sold out" is not in every one'],
-    ['a claim bound to words a story does not have', carouselItem({ claims: [{ word: 'first', quotes: ['A free set', 'on top', 'opens in Dallas'] }] }), 'number 3 is not'],
     ['a claim bound for two of three stories', carouselItem({ claims: [{ word: 'first', quotes: ['A free set', 'on top'] }] }), 'one quote per story'],
+    ['a claim bound to "the"', carouselItem({ claims: [{ word: 'first', quotes: ['A', 'on', 'the'] }] }), 'of three words or more'],
+    ['a claim bound to quotes that do not say it', carouselItem({ claims: [{ word: 'first', quotes: ['She played ten songs', 'Eleven weeks on top', 'opens in Omaha'] }] }), 'number 1 is not'],
+    ['a number beside the place of another story', carouselItem({ body: '17 songs at willow island' }), 'puts together what no single story says'],
+    ['a number beside the year of another story', carouselItem({ body: 'a crowd of 60 in 2013' }), 'puts together what no single story says'],
+    ...['the best night', 'the loudest crowd', 'the brightest lights', 'like no one else', 'unlike any other', 'pure history'].map((body) => ['the claim in "' + body + '"', carouselItem({ body }), 'the caption: the claim'] as const),
+    ['a claim with "top" on the cover', withSlide(0, { title: 'The top of the world' }), 'the claim "top" is not in every one'],
     ['one quote too many', carouselItem({ claims: [{ word: 'first', quotes: ['A free set', 'on top', 'opens in Omaha', 'more'] }] }), 'one quote per story'],
     ['politics on the cover', withSlide(0, { title: 'Her vote in the election' }), 'the cover: '],
   ])('refuses %s', (_n, item, message) => expect(issues(item)).toContain(message));
@@ -84,7 +89,11 @@ describe('the facts', () => {
   it('lets a claim pass when every story backs it, or one does for the caption', () => {
     const cover = { ...withSlide(0, { title: 'Three first nights' }) };
     expect(issues(cover)).toContain('the claim "first"');
-    expect(issues({ ...cover, claims: [{ word: 'first', quotes: ['A free set', 'Eleven weeks', 'opens in Omaha'] }] })).toBe('');
+    const tell = (a: ReturnType<typeof archive>) => { a[0].lead = 'It was her first free set. A crowd of roughly 60 heard them.'; a[1].lead = 'It opens at the top.'; };
+    const bind = (last: string) => issues({ ...cover, claims: [{ word: 'first', quotes: ['her first free set', 'opens at the top', last] }] }, tell);
+    expect(bind('opens in Omaha')).toBe('');
+    expect(bind('opens in Dallas')).toContain('number 3 is not');
+    expect(bind('opens in')).toContain('number 3 is not');
     expect(issues(carouselItem({ body: 'a sold-out night in omaha' }))).toBe('');
   });
   it('makes no claim in its own fixed lines', () => expect([...END_LINES, END_NOTE].flatMap(claimsIn)).toEqual([]));
@@ -97,6 +106,7 @@ describe('the facts', () => {
     ['Out Sept. 15 at 10 p.m. ET. She sang.', 'Out Sept. 15 at 10 p.m.'],
     ['Maybe... Not tonight.', 'Maybe...'],
     ['The ME! Video premiered.', 'The ME!'],
+    ['A crowd of ca. 60 came.', 'A crowd of ca.'],
   ])('does not end a sentence inside "%s"', (lead, cut) => expect(isWholeSentences(cut, lead)).toBe(false));
   it('never ends a sentence at a short form anywhere in the real archive', async () => {
     const leads = (await loadArchive(undefined)).map((s) => s.lead);
@@ -184,6 +194,12 @@ describe('the draft gates', () => {
     expect((await ask({ ...ok, claimsSupported: false })).scores.specific).toBe(1);
     const judged = await judgeItem(carouselItem({ critique }), { carouselJudge: () => ask(ok) } as never);
     expect(judged.outcome.status).toBe('ok');
+  });
+  it('Tree may never approve bound claims, whatever kind the piece is', () => {
+    const q = 'social/queue/x.json';
+    const gate = (item: object) => evaluateGate({ actor: 'x', pr: {}, commitAuthors: [], changes: [{ path: q, status: 'A', mode: '100644', size: 10 }], drafts: { [q]: item } } as never).problems.join('\n');
+    expect(gate({ mediaKind: 'photo', claims: [] })).toContain('only the owner may approve that');
+    expect(gate({ mediaKind: 'photo' })).not.toContain('only the owner may approve that');
   });
   it('Tree may not approve a carousel, and its slides come from the LFS host', () => {
     const q = 'social/queue/carousel-first-nights.json';
