@@ -155,11 +155,17 @@ export function hasBodySelfRepeat(body: string): boolean {
 
 const EXCLAMATION_PHRASE = 'exclamation-stacked hype';
 
+/** Exclamation marks in a sentence, not counting the ones that belong to a name such as "E! News". */
+function exclamations(sentence: string): number {
+  const inNames = (sentence.match(MARKED_NAME) ?? []).filter((name) => name.endsWith('!')).length;
+  return (sentence.match(/!/g) ?? []).length - inNames;
+}
+
 export function findAiTells(text: string): string[] {
   const found = AI_TELL_PATTERNS.filter(({ re }) => re.test(text)).map(({ phrase }) => phrase);
   if (
     !found.includes(EXCLAMATION_PHRASE)
-    && splitSentences(text).some((sentence) => (sentence.replace(MARKED_NAME, '').match(/!/g) ?? []).length >= 2)
+    && splitSentences(text).some((sentence) => exclamations(sentence) >= 2)
   ) {
     found.push(EXCLAMATION_PHRASE);
   }
