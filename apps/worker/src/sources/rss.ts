@@ -17,7 +17,7 @@ import {
   youtubePlaylistFallbackUrl,
   type RetryOptions,
 } from './retry';
-import type { NewsSourceRow, SourceAdapter } from './types';
+import { SourceSetupError, type NewsSourceRow, type SourceAdapter } from './types';
 
 /**
  * `source` is a standard RSS 2.0 element that Google News sets on every item
@@ -121,7 +121,7 @@ export const rssAdapter: SourceAdapter = {
   async fetch(source: NewsSourceRow): Promise<NormalizedNewsItem[]> {
     const url = source.config.url;
     if (typeof url !== 'string' || !url) {
-      throw new Error(`rss source "${source.name}" has no config.url`);
+      throw new SourceSetupError(`rss source "${source.name}" has no config.url`);
     }
     const feed = await parseFeed(url);
     if (feed.viaFallbackUrl) {

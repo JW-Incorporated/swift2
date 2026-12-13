@@ -2,8 +2,8 @@
 // / PLAN.md Stage 6 / HUMAN-ACTIONS.md #15). Public per-subreddit RSS/Atom
 // feeds, no auth, but Reddit actively blocks a bare default user agent
 // (confirmed 2026-08-24: default curl UA -> 403; a descriptive UA -> 200)
-// and rate-limits aggressive polling with 429 — this adapter backs off and
-// skips on 429, never retries in the same run (retry-storming a 429'd feed
+// and rate-limits aggressive polling with 429 — this adapter reports a 429 as
+// a failed fetch and never retries in the same run (retry-storming a 429'd feed
 // is exactly how it gets permanently blocked). Feature-flagged via
 // REDDIT_RSS_ENABLED so the day Reddit's Data API is approved this whole
 // source type disables in one place, in the same PR that wires OAuth.
@@ -41,7 +41,7 @@
 
 import Parser from 'rss-parser';
 import type { NormalizedNewsItem } from '@swift2/shared/news';
-import type { NewsSourceRow, SourceAdapter } from './types';
+import { SOURCE_FETCH_TIMEOUT_MS, SourceSetupError, type NewsSourceRow, type SourceAdapter } from './types';
 import { hashHandle } from './hash-handle';
 
 const USER_AGENT =
@@ -70,14 +70,11 @@ export async function fetchSubredditRss(
 ): Promise<NormalizedNewsItem[]> {
   const res = await fetchImpl(feedUrl(subreddit, sort), {
     headers: { 'User-Agent': USER_AGENT },
+    signal: AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS),
   });
-  if (res.status === 429) {
-    // Back off, never retry-storm — the next scheduled run tries again.
-    console.error(`reddit-rss backed off: r/${subreddit} returned 429`);
-    return [];
-  }
+  // A 429 is never retried (no retry-storm); the next scheduled run tries again.
   if (!res.ok) {
-    throw new Error(`reddit-rss fetch failed for r/${subreddit} (${res.status})`);
+    throw new Error(`reddit-rss fetch failed for r/${subreddit} (HTTP ${res.status})`);
   }
   const xml = await res.text();
   const feed = await parser.parseString(xml);
@@ -132,6 +129,7 @@ export async function fetchPostComments(
   const boundedLimit = Math.min(limit, MAX_COMMENTS_PER_POST);
   const res = await fetchImpl(commentsFeedUrl(postUrl, boundedLimit), {
     headers: { 'User-Agent': USER_AGENT },
+    signal: AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS),
   });
   if (res.status === 429) {
     console.error(`reddit-rss comment fetch backed off: ${postUrl} returned 429`);
@@ -171,7 +169,7 @@ export const redditRssAdapter: SourceAdapter = {
     if (process.env.REDDIT_RSS_ENABLED === 'false') return [];
     const subreddit = source.config.subreddit;
     if (typeof subreddit !== 'string' || !subreddit) {
-      throw new Error(`reddit-rss source "${source.name}" has no config.subreddit`);
+      throw new SourceSetupError(`reddit-rss source "${source.name}" has no config.subreddit`);
     }
     const sort: RedditSort = source.config.sort === 'top-day' ? 'top-day' : 'new';
     return fetchSubredditRss(subreddit, sort);

@@ -3,16 +3,14 @@ import { dropCuratedVideos } from '../sources/curated-videos';
 import { getAdapter } from '../sources/registry';
 import { filterRelevantItems } from '../sources/relevance';
 import { resolveGoogleNewsItem } from '../sources/resolve-google-news';
-import { isBlockedError, isUpstreamError, isYouTubeFeedUrl } from '../sources/retry';
-import type { SourceAdapter } from '../sources/types';
+import { SourceSetupError, type SourceAdapter } from '../sources/types';
+import { daysDown, deadSourceKey, stripNul, validTimestamp, withDeadline } from './source-health';
 
 export interface CycleOptions {
   primary?: boolean;
   adapterFor?: (sourceType: string) => SourceAdapter | undefined;
 }
 
-const ESCALATION_THRESHOLD = 3;
-const ESCALATION_MIN_MS = 3 * 3_600_000;
 const BASE_COLUMNS = 'id, name, source_type, config, last_polled_at';
 const TRACKED_COLUMNS = `${BASE_COLUMNS}, consecutive_failures, last_ok_at`;
 
@@ -37,21 +35,11 @@ interface IngestResult {
   sourcesPolled: number;
   itemsIngested: number;
   errors: string[];
-  /** Upstream HTTP/network failures of a single source — logged, never exit 1. */
+  /** Failures of a single source — logged, never exit 1. */
   warnings: string[];
+  /** Sources with no success in >48h: name slug -> whole days down. Published in the cycle stats. */
+  deadSources: Record<string, number>;
 }
-
-// last_polled_at is only written after a successful fetch, so it is the
-// per-source last-success timestamp.
-const STALE_SOURCE_MS = 48 * 3_600_000;
-// Past this bar a source is dead, not stale: nothing in this repo can fix an
-// upstream feed that has 404'd for a fortnight, so the 48h rule above would
-// just redden every run forever (issue #7062 — the UMG press feed did exactly
-// that for 12 days, and with it every news-triage run downstream). A dead
-// source stays in `warnings`, surfaced as ::warning by index.ts, and the first
-// successful fetch resets both signals and restores normal escalation.
-const DEAD_SOURCE_MS = 14 * 24 * 3_600_000;
-const DEAD_SOURCE_FAILURES = 24;
 
 /** Ingests one cycle and returns selected source ids, or null when source loading fails. */
 export async function runIngestStage(
@@ -91,44 +79,33 @@ export async function runIngestStage(
     }
     let fetched: Awaited<ReturnType<SourceAdapter['fetch']>>;
     try {
-      fetched = await adapter.fetch({
-        id: source.id,
-        name: source.name,
-        sourceType: source.source_type,
-        config: source.config ?? {},
-      });
+      fetched = await withDeadline(
+        adapter.fetch({
+          id: source.id,
+          name: source.name,
+          sourceType: source.source_type,
+          config: source.config ?? {},
+        }),
+      );
     } catch (fetchError) {
-      const message = `ingest failed for "${source.name}": ${(fetchError as Error).message}`;
-      const lastOk = source.last_polled_at ? Date.parse(source.last_polled_at) : NaN;
-      const stale = !(Date.now() - lastOk < STALE_SOURCE_MS);
-      const upstream = isUpstreamError(fetchError) || isBlockedError(fetchError);
-      const newFailures = ((source.consecutive_failures as number | undefined) ?? 0) + 1;
-      const okAt = source.last_ok_at ? Date.parse(source.last_ok_at) : NaN;
-      const noRecentSuccess = Number.isNaN(okAt) || Date.now() - okAt >= ESCALATION_MIN_MS;
-      // YouTube's feed server answers 404/500 to every feed for hours at a
-      // stretch (recurring since late 2025, no status page; retry.ts already
-      // waits it out within a cycle). 2026-11-10 it outlasted the 3h/3-cycle
-      // escalation and turned every hourly run red with nothing to fix, so a
-      // YouTube feed never escalates on the counter — only the 48h stale rule
-      // above can fail the run for it. A 403 is a block, not the flake, and
-      // still escalates.
-      const knownFlaky = isUpstreamError(fetchError) && isYouTubeFeedUrl(String(source.config?.url ?? ''));
-      const repeated = tracking && !knownFlaky && newFailures >= ESCALATION_THRESHOLD && noRecentSuccess;
-      // Never succeeded at all (no last_ok_at) plus the failure bar is also dead.
-      const deadFor = Number.isNaN(okAt) ? Infinity : Date.now() - okAt;
-      const presumedDead = tracking && newFailures >= DEAD_SOURCE_FAILURES && deadFor >= DEAD_SOURCE_MS;
-      if (!upstream) {
+      // One line: a multi-line parser message would be cut off in the ::warning annotation.
+      const reason = (fetchError as Error).message.replace(/\s+/g, ' ').slice(0, 300);
+      const message = `ingest failed for "${source.name}": ${reason}`;
+      const newFailures = (source.consecutive_failures ?? 0) + 1;
+      // One source is never the cycle's fault, however it fails and for however
+      // long: only a setup fault (our config or database) or a majority of
+      // sources failing (below) reddens the run. A source with no success in
+      // >48h is named in the cycle stats, which the status page check N5 shows.
+      const down = daysDown(source.last_ok_at ?? source.last_polled_at);
+      if (fetchError instanceof SourceSetupError) {
         result.errors.push(message);
-      } else if (presumedDead) {
-        result.warnings.push(
-          `${message} (presumed dead: ${newFailures} consecutive failures, no success in >${DEAD_SOURCE_MS / 86_400_000}d — fix or disable the source)`,
-        );
-      } else if (stale) {
-        result.errors.push(`${message} (no success in >48h)`);
-      } else if (repeated) {
-        result.errors.push(`${message} (${newFailures} consecutive failures)`);
-      } else {
+      } else if (down === null) {
         result.warnings.push(message);
+      } else {
+        result.deadSources[deadSourceKey(source.name)] = down;
+        result.warnings.push(
+          `source-dead: ${message} (no success in >48h${tracking ? `, ${newFailures} consecutive failures` : ''} — fix or disable the source)`,
+        );
       }
       if (tracking) {
         const { error: counterError } = await db
@@ -150,12 +127,12 @@ export async function runIngestStage(
           : relevant;
         const rows = items.map((item) => ({
           source_id: source.id,
-          external_id: item.externalId,
-          url: item.url,
-          title: item.title,
-          snippet: item.snippet ?? '',
-          author: item.author ?? null,
-          published_at: item.publishedAt ?? null,
+          external_id: stripNul(item.externalId),
+          url: stripNul(item.url),
+          title: stripNul(item.title),
+          snippet: stripNul(item.snippet ?? ''),
+          author: item.author ? stripNul(item.author) : null,
+          published_at: validTimestamp(item.publishedAt),
           image_url: item.imageUrl ?? null,
           publisher: item.publisher ?? null,
           publisher_url: item.publisherUrl ?? null,

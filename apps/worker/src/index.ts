@@ -102,6 +102,7 @@ async function main() {
     schemaPending: pendingErrors.length,
     realErrors: realErrors.length,
     sourceWarnings: result.warnings.length,
+    deadSources: result.deadSources,
     mode: primary ? 'primary' : 'all',
   };
   console.log('news-worker: cycle complete', cycleStats);

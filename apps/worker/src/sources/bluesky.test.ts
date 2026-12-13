@@ -60,9 +60,9 @@ describe('fetchBlueskyPosts', () => {
     expect(items).toEqual([]);
   });
 
-  it('fails soft (empty array, no throw) on a non-2xx response — real 403 observed 2026-08-24', async () => {
+  it('throws on a non-2xx response so the source is recorded as failing — real 403 observed 2026-08-24', async () => {
     const fetchImpl = vi.fn().mockResolvedValueOnce(jsonResponse({}, false, 403));
-    await expect(fetchBlueskyPosts('taylor swift', fetchImpl)).resolves.toEqual([]);
+    await expect(fetchBlueskyPosts('taylor swift', fetchImpl)).rejects.toThrow(/HTTP 403/);
   });
 
   it('caps at 30 items even when the feed returns more', async () => {

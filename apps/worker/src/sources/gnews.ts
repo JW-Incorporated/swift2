@@ -26,7 +26,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { NormalizedNewsItem, SourceTier } from '@swift2/shared/news';
 import { lookupOutletTier } from '@swift2/shared/news';
-import type { NewsSourceRow, SourceAdapter } from './types';
+import { SOURCE_FETCH_TIMEOUT_MS, SourceSetupError, type NewsSourceRow, type SourceAdapter } from './types';
 import { UsageStore } from '../classify/usage-store';
 import { apiUsageDailyDb } from './api-usage-daily';
 import { createWorkerDbClient } from '../db/client';
@@ -83,12 +83,13 @@ export async function fetchGnewsQuery(
     return [];
   }
   const url = `${SEARCH_URL}?q=${encodeURIComponent(query)}&lang=en&sortby=publishedAt&apikey=${encodeURIComponent(apiKey)}`;
-  const res = await fetchImpl(url);
+  const res = await fetchImpl(url, { signal: AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS) });
   if (!res.ok) {
-    throw new Error(`gnews search failed for "${query}" (${res.status})`);
+    throw new Error(`gnews search failed for "${query}" (HTTP ${res.status})`);
   }
   const body = (await res.json()) as { articles?: GnewsArticle[] };
-  return (body.articles ?? [])
+  if (!Array.isArray(body.articles)) throw new Error(`gnews search for "${query}" returned no articles array`);
+  return body.articles
     .slice(0, MAX_ITEMS_PER_SOURCE)
     .map(normalizeArticle)
     .filter((i): i is NormalizedNewsItem & { resolvedTier: SourceTier } => i !== null);
@@ -107,7 +108,7 @@ export const gnewsAdapter: SourceAdapter = {
     if (!apiKey) return []; // no key configured — same "no key, no call" posture as tumblr/openai-client
     const query = source.config.query;
     if (typeof query !== 'string' || !query) {
-      throw new Error(`gnews source "${source.name}" has no config.query`);
+      throw new SourceSetupError(`gnews source "${source.name}" has no config.query`);
     }
     const usage = await UsageStore.create(apiUsageDailyDb(workerDb(), GNEWS_USAGE_SCOPE), GNEWS_DAILY_CAP);
     return fetchGnewsQuery(query, apiKey, usage);
