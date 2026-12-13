@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-14T22:00:00Z",
   "campaign": "thread:fashion:single-best-item:2026-12-hero-etro-grammys",
-  "body": "i have wanted this exact gown since March 14, 2021 and i am not over it!!\n\nfor her 63rd Grammys performance Taylor wore custom Etro: sequined purple and gold, ruffles down the sleeves and around the hem, and a thin golden headpiece.\n\nshe sang cardigan, august and willow with Jack Antonoff and Aaron Dessner on a set covered in moss. folklore won Album of the Year that same night 💛\n\nthe whole look lives on the Runway thread\n\n📷 E! News / Getty Images\n\nhttps://www.longlivets.com/?lens=fashion&utm_source=instagram&utm_medium=social&utm_campaign=thread",
+  "body": "i have wanted this exact gown since March 14, 2021 and i am still not over it!!\n\ncustom Etro for her 63rd Grammys performance, and i could list every piece of it from memory: the sequined purple and gold, the ruffles running down her sleeves and around the hem, and that thin golden headpiece that made her look like she wandered out of a fairytale.\n\nthen she stood on a set covered in moss and sang cardigan, august and willow with Jack Antonoff and Aaron Dessner, and folklore won Album of the Year that same night. my heart has not recovered 💛\n\ni keep going back to the full look on the Runway thread, it's all there 🌿\n\n📷 E! News / Getty Images\n\nhttps://www.longlivets.com/?lens=fashion&utm_source=instagram&utm_medium=social&utm_campaign=thread",
   "why": "Runway thread hero for December, angle single-best-item (calendar 2026-12-14). Look: Runway lens entry look-folklore-grammys-etro (supabase/seed/lenses/runway-looks.mjs; sources Vanity Fair 2021-03-14, W 2021-03-15): custom sequined purple-and-gold Etro gown, ruffled hemline and sleeves, thin golden headpiece; she performed cardigan, august and willow with Jack Antonoff and Aaron Dessner on a moss-covered set at the 63rd Grammys, March 14, 2021. folklore's Album of the Year win that night is from the same lens's look-folklore-grammys-red-carpet entry (Vogue 2021-03-15, W). Photo viewed via fetch-photo: that gown on the moss set. Thread post, no share hook. Pre-flight judge score was manual (L003).",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-13T11:06:06.356Z",
+      "fromBodyHash": "sha256:9847ab221ef4697f0f2645176956f907231ccb76fefef4216f53cbebce095bc8",
+      "changes": "I fixed onVoice (3) by rewriting the two middle paragraphs in the fan's own voice. Before, they read like a narrator listing facts. The outfit details are now framed as \"i could list every piece of it from memory\", and the performance paragraph ends on a reaction of mine (\"my heart has not recovered\") instead of a plain statement.\n\nI also rewrote the Runway thread line, which the judge flagged as sounding like an announcement. It's now something personal: \"i keep going back to the full look on the Runway thread\". I added one emoji (🌿), so there are two in total.\n\nEverything else is the same:\n- **Facts:** all kept, including March 14 2021, the 63rd Grammys, custom Etro, the sequined purple and gold, the ruffles on the sleeves and hem, the golden headpiece, the three songs with Antonoff and Dessner, the moss set and the Album of the Year win that night.\n- **Credit and link:** the photo credit and the Instagram link are unchanged.\n- **No new frames:** I didn't add any em dashes, contrast lines, closing aphorisms or calls to action.\n- **Sibling:** the opener and wording still don't match the X caption.\n\nThere is one new descriptive phrase: the headpiece \"made her look like she wandered out of a fairytale\". It's my own description, not a factual claim, but you can cut it if you want only what's in the reference."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 3,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-13T11:06:14.430Z",
+      "bodyHash": "sha256:537d7b0866522040050666adcedc57e06188afaf82ffa987459706b5eaa6b4f1",
+      "sig": "9ce82a8c868a12d79d180e851dc7813808e575b788454286bccaf8369775642d"
+    }
   }
 }
