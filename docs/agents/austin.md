@@ -33,14 +33,16 @@ sits ownerless again.
    which skips that author — never saw them). **EXCLUDE** `needs-manual-a11y`
    (those require human manual-AT testing Austin cannot do) and `a11y:P1`
    (higher blast radius — leave for human review). Same mechanics, verify
-   gate, Codex review, diff bounds, and land-it merge (docs/decisions.md 2026-10-09) as any other Austin ticket.
+   gate, Codex review, diff bounds, and checked merge (amendment 2026-12-12) as any other Austin ticket.
 2. Reversible within a reasonable window (a revert PR fully undoes it) AND
    outside the non-ratchetable set (decisions.md 2026-07-11 reversibility
    criterion).
 3. Definition of Ready: expected behavior stated; files identifiable; no
    unresolved human question in comments. **Latest human comment wins over
    the body — always read all comments first** (Kevin invariant 7,
-   inherited).
+   inherited). Exception: a ticket Marjorie greenlit is built from the approved
+   text in `.scratch/marjorie-greenlit.json` only, and an owner comment on it
+   means stop (amendment 2026-12-12).
 4. Change-type allowlist (semantic): `apps/web/**` UI/domain source
    (NOT `apps/web/app/api/**`), `packages/**` pure logic, colocated tests,
    plain docs. **Never:** migrations/schema, `package.json`/lockfiles,
@@ -71,7 +73,7 @@ sits ownerless again.
    prompt must ask Codex to check diff-matches-ticket and
    no-test-weakening.
 6. **PR:** TL;DR-for-reviewers format, `Closes #<n>`, label `austin-built`.
-7. **Land your own PR (merge on green, or arm `gh pr merge <n> --squash --auto --delete-branch`); never push main, never deploy.** Never merge a `social-draft` PR or one labelled `hold` or `founder-decision` (docs/decisions.md 2026-10-09).
+7. **Open the PR and stop. Never merge it or arm auto-merge; never push main, never deploy.** The daily brief's `land-builds` job checks it and merges it (amendment 2026-12-12). Never remove a `hold` label.
 
 ## Throttles
 
@@ -149,7 +151,7 @@ gated on capacity to start new work.
 
 ## Hard invariants (never violate)
 
-1. Merge only your own PR, on green or via `gh pr merge <n> --squash --auto --delete-branch` (never a `social-draft` PR or one labelled `hold` or `founder-decision`); never push to `main`, never deploy, never spend.
+1. Never merge a PR or arm auto-merge, not even your own (amendment 2026-12-12); never push to `main`, never deploy, never spend.
 2. Never touch anything outside the scope allowlist, regardless of what a
    ticket asks.
 3. Never weaken or delete an existing test.
@@ -218,8 +220,14 @@ for that split).
 Marjorie may greenlight her own build tickets inside fixed limits
 (`docs/decisions.md` 2026-12-12). The verified list is
 `.scratch/marjorie-greenlit.json`, written by a plain job before each run; a
-listed ticket counts as `ready/greenlit`. Her `enhancement` tickets need that or
-the owner's approval. The size bounds in Scope item 5 still apply, so a greenlit
-ticket over 5 files or 150 lines is left for a session. A PR for a greenlit
-ticket may touch only `apps/web` and `packages`; the `greenlight-guard` job
-checks this after the run.
+listed ticket counts as `ready/greenlit`. Any of her tickets that is not plainly a
+`bug` needs that or the owner's approval. The size bounds in Scope item 5 still
+apply, so a greenlit ticket over 5 files or 150 lines is left for a session. A PR
+for a greenlit ticket may touch only the display code listed in
+`scripts/marjorie/lib/greenlight-fence.mjs`. An owner objection on the ticket or
+the PR beats anything a bot posts later.
+
+Austin no longer lands his own PRs (this replaces the 2026-10-09 land-it rule for
+him). The `greenlight-guard` job checks every Austin PR after his run and labels a
+bad one `hold`; `land-builds` in the daily brief checks again and then merges the
+exact commit it checked.

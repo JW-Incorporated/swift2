@@ -133,6 +133,37 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/marjorie/greenlight.mjs announce
 
+  # #7505: the only automated merge of Austin's PRs. Checks each open one against
+  # its ticket, the owner's comments and the greenlight limits at its current head
+  # commit, then merges that exact commit if it passes and is green. One that
+  # fails goes on `hold`. The agent above must not merge them itself.
+  # CONTENT_AUTOMERGE_FREEZE stops the merging, not the checking.
+  land-builds:
+    needs: [guard, run]
+    if: always() && needs.guard.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # turning auto-merge off needs it
+      issues: write
+      pull-requests: write
+      actions: read
+      checks: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Check every build PR, then merge the ones that pass
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MERGE_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }} # the merge only
+          FREEZE: ${{ vars.CONTENT_AUTOMERGE_FREEZE }}
+        run: node scripts/marjorie/greenlight.mjs land
+
   # #7226: step 9b asks for the build desk by saving
   # .scratch/out/start-build-desk.json; this plain job starts it on the workflow
   # token (`actions: write`) — the agent's claude[bot] token cannot dispatch. The

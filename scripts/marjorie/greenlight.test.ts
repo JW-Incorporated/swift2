@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
 // @ts-expect-error — plain .mjs module, no type declarations
-import { announce, client, grant, guard, linkedIssues, list } from './greenlight.mjs';
+import { announce, client, grant, list } from './greenlight.mjs';
 // @ts-expect-error — plain .mjs module, no type declarations
 import * as rules from './lib/greenlight.mjs';
 // @ts-expect-error — plain .mjs module, no type declarations
@@ -19,7 +19,7 @@ const ticketBody = (over = {}) =>
   renderBuildTicket({
     expected: 'Every era has its own page in search results',
     surface: 'Era pages',
-    paths: ['apps/web/app/era/[eraId]/page.tsx', 'packages/shared/src/eras.ts'],
+    paths: ['packages/ui/src/reader/era/EraSection.tsx', 'packages/experience/src/eras.ts'],
     estimatedLines: 90,
     austinScopeConfirmed: true,
     acceptanceCriteria: ['Each era page has its own title'],
@@ -41,8 +41,12 @@ const run = (over = {}) => ({
   id: Number(RUN),
   path: '.github/workflows/routine-marjorie-weekly-review.yml',
   head_branch: 'main',
+  head_sha: 'a'.repeat(40),
+  on_main: true,
   event: 'schedule',
+  status: 'completed',
   created_at: '2026-12-14T01:50:00Z',
+  updated_at: '2026-12-14T02:03:00Z',
   repository: { full_name: REPO },
   head_repository: { full_name: REPO },
   ...over,
@@ -97,11 +101,25 @@ describe('imitated greenlights never count', () => {
     ['another workflow', { path: '.github/workflows/routine-tree-ask.yml' }],
     ['her chat', { path: '.github/workflows/routine-marjorie-chat.yml' }],
     ['a branch', { head_branch: 'evil' }],
+    ['another repo', { repository: { full_name: 'evil/r' } }],
     ['a fork', { head_repository: { full_name: 'evil/r' } }],
     ['a pull request', { event: 'pull_request' }],
     ['a different run', { id: 5 }],
     ['a run that began after the ticket', { created_at: '2026-12-14T01:56:00Z' }],
+    ['a tag named main', { on_main: false }],
+    ['a commit nobody could place', { on_main: undefined }],
   ])('refuses a run from %s', (_name, over) => expect(verify({ run: run(over) }).ok).toBe(false));
+  it('refuses a record whose own time does not fit the run', () => {
+    const times = (granted_at: string, over = {}) => verify({ record: record(ticket(), { granted_at }), run: run(over) }).ok;
+    expect(times('2026-12-14T02:00:30Z')).toBe(true);
+    expect(times('2026-12-14T02:01:01Z')).toBe(false); // after the comment it announced
+    expect(times('2026-12-14T02:00:30Z', { updated_at: '2026-12-14T02:00:10Z' })).toBe(false); // after the run ended
+    expect(times('2026-12-14T02:00:30Z', { status: 'in_progress', updated_at: '2026-12-14T02:00:10Z' })).toBe(true);
+    expect(times('2099-01-01T00:00:00Z')).toBe(false);
+    expect(times('soon')).toBe(false);
+    const early = ticket({ created_at: '2026-12-14T01:40:00Z' });
+    expect(verify({ issue: early, record: record(early, { granted_at: '2026-12-14T01:45:00Z' }) }).ok).toBe(false);
+  });
   it('refuses a ticket filed after the record was written', () => {
     const late = ticket({ created_at: '2026-12-14T02:00:01Z' });
     expect(verify({ issue: late, record: record(late) }).ok).toBe(false);
@@ -137,8 +155,8 @@ describe('ticket limits', () => {
     expect(bad({ body: 'Do it. size=small' })).toBe(true);
     expect(bad({ body: ticketBody().replaceAll('small', 'large') })).toBe(true);
   });
-  it.each(['scripts/x.mjs', '.github/workflows/ci.yml', 'docs/guide.md', 'apps/web/app/api/x/route.ts', 'apps/web/package.json', 'packages/db/src/migrations/1.ts', 'apps/worker/src/a.ts', 'apps/web/lib/auth.ts'])('refuses %s', (p) => {
-    expect(bad({ body: ticketBody({ paths: ['apps/web/app/page.tsx', p] }) })).toBe(true);
+  it.each(['scripts/x.mjs', '.github/workflows/ci.yml', 'docs/guide.md', 'apps/web/app/api/x/route.ts', 'apps/web/package.json', 'packages/db/src/migrations/1.ts', 'apps/worker/src/a.ts', 'apps/web/lib/auth.ts', 'apps/web/app/page.tsx', 'packages/ui/src/reader/legal/Byline.tsx'])('refuses %s', (p) => {
+    expect(bad({ body: ticketBody({ paths: ['packages/ui/src/reader/era/EraSection.tsx', p] }) })).toBe(true);
   });
   it.each([
     'Purchase a better font licence',
@@ -152,7 +170,7 @@ describe('ticket limits', () => {
     'Needs a migration first',
   ])('refuses a ticket that says: %s', (expected) => expect(bad({ body: ticketBody({ expected }) })).toBe(true));
   it('does not trip on ordinary site wording', () => {
-    expect(rules.ticketProblems(ticket({ title: 'Use the accent colour token and structured data on album pages', body: ticketBody({ expected: 'Remove the duplicate heading and add schema markup' }) }))).toEqual([]);
+    expect(rules.ticketProblems(ticket({ title: 'Use the accent colour token on album pages', body: ticketBody({ expected: 'Remove the duplicate heading and add schema markup' }) }))).toEqual([]);
   });
 });
 
@@ -170,17 +188,6 @@ describe('agent request', () => {
   });
 });
 
-describe('diff fence', () => {
-  it('holds files outside the fence, renames out of it, and big or unreadable diffs', () => {
-    const ok = { filename: 'apps/web/app/page.tsx', additions: 10, deletions: 2 };
-    expect(rules.diffProblems([ok])).toEqual([]);
-    expect(rules.diffProblems([])).not.toEqual([]);
-    expect(rules.diffProblems([ok, { filename: 'scripts/a.mjs', additions: 1 }])).not.toEqual([]);
-    expect(rules.diffProblems([{ ...ok, previous_filename: 'scripts/a.mjs' }])).not.toEqual([]);
-    expect(rules.diffProblems([{ ...ok, additions: 151 }])).not.toEqual([]);
-  });
-});
-
 describe('commands', () => {
   const home = process.cwd();
   beforeEach(() => process.chdir(mkdtempSync(join(tmpdir(), 'greenlight-test-'))));
@@ -188,7 +195,7 @@ describe('commands', () => {
   const entry = { issue: 8001, ...Object.fromEntries(rules.CONFIRMATIONS.map((k: string) => [k, true])) };
   const now = new Date('2026-12-14T02:00:00Z');
 
-  function fake({ issue = ticket(), comments = [] as unknown[], prs = [] as unknown[], merged = [] as unknown[], files = [] as unknown[], rec = record() as unknown, fail = '' } = {}) {
+  function fake({ issue = ticket(), comments = [] as unknown[], rec = record() as unknown, runOver = {}, ancestry = 'ahead', fail = '' } = {}) {
     const writes: string[][] = [];
     const gh = vi.fn((args: string[]) => {
       const call = args.join(' ');
@@ -206,11 +213,10 @@ describe('commands', () => {
       if (p.startsWith('issues?')) return json([[issue]]);
       if (/^issues\/\d+\/comments/.test(p)) return json([p.startsWith('issues/8001/') ? comments : []]);
       if (/^issues\/\d+$/.test(p)) return json(issue);
-      if (p.startsWith('actions/runs/')) return json(run());
+      if (p.startsWith('actions/runs/')) return json(run(runOver));
+      if (p === 'git/ref/heads/main') return json({ object: { sha: 'b'.repeat(40) } });
+      if (p.startsWith('compare/')) return json({ status: ancestry });
       if (p.startsWith('collaborators/')) return json({ role_name: p.includes('/owner/') ? 'admin' : 'read' });
-      if (p.startsWith('pulls?state=open')) return json([prs]);
-      if (p.startsWith('pulls?state=closed')) return json(merged);
-      if (/^pulls\/\d+\/files/.test(p)) return json([files]);
       throw new Error(`unexpected ${call}`);
     });
     return { api: client({ repo: REPO, gh }), writes };
@@ -232,6 +238,24 @@ describe('commands', () => {
     const rec = JSON.parse(readFileSync('.scratch/greenlight/record.json', 'utf8'));
     list({ api: fake({ comments: [note({ body: first.writes[0].at(-1) })], rec }).api, log });
     expect(listed()).toEqual([8001]);
+    // The desk builds from the text that was approved, so it is in the list itself.
+    const [entry8001] = JSON.parse(readFileSync('.scratch/marjorie-greenlit.json', 'utf8')).greenlit;
+    expect(entry8001).toEqual({ issue: 8001, title: ticket().title, body: ticketBody(), sha256: rules.ticketHash(ticket()) });
+  });
+  it('grant refuses a ticket outside the limits and a run that did not file it', () => {
+    request();
+    const refused = (over: object) => {
+      grant({ api: fake(over).api, runId: RUN, now, log });
+      expect(existsSync('.scratch/greenlight/record.json')).toBe(false);
+    };
+    refused({ issue: ticket({ labels: [{ name: 'marjorie-filed' }] }) });
+    refused({ issue: ticket({ body: ticketBody({ paths: ['scripts/x.mjs'] }) }) });
+    refused({ issue: ticket({ title: 'Buy it for $20' }) });
+    refused({ runOver: { path: '.github/workflows/ci.yml' } });
+    refused({ runOver: { created_at: '2026-12-14T01:56:00Z' } });
+    refused({ ancestry: 'diverged' });
+    grant({ api: fake().api, runId: RUN, now, log });
+    expect(existsSync('.scratch/greenlight/record.json')).toBe(true);
   });
   it('grant writes nothing when refused, when a lookup fails, or with no request', () => {
     grant({ api: fake().api, runId: RUN, now, log });
@@ -240,7 +264,7 @@ describe('commands', () => {
     grant({ api: fake({ fail: 'comments' }).api, runId: RUN, now, log });
     expect(existsSync('.scratch/greenlight/record.json')).toBe(false);
   });
-  it.each(['issues?', 'comments', 'actions/runs', 'run download'])('list is empty when "%s" fails', (fail) => {
+  it.each(['issues?', 'comments', 'actions/runs', 'git/ref', 'compare', 'run download'])('list is empty when "%s" fails', (fail) => {
     list({ api: fake({ comments: [note()], fail }).api, log });
     expect(listed()).toEqual([]);
   });
@@ -249,39 +273,6 @@ describe('commands', () => {
     expect(listed()).toEqual([]);
   });
 
-  const pr = (over = {}) => ({ number: 9001, head: { ref: 'austin/issue-8001', repo: { full_name: REPO } }, body: 'Closes #8001', labels: [], auto_merge: {}, ...over });
-  const inside = [{ filename: 'apps/web/app/page.tsx', additions: 5, deletions: 0 }];
-  const runGuard = (over: object) => {
-    const f = fake(over);
-    const code = guard({ api: f.api, since: '2026-12-14T04:00:00Z', log });
-    return { code, verbs: f.writes.map((w) => w.slice(0, 2).join(' ') + (w.includes('--disable-auto') ? ' off' : '')) };
-  };
-  const heldVerbs = ['pr merge off', 'pr edit', 'pr comment'];
-  it('guard leaves a valid build alone', () => expect(runGuard({ comments: [note()], prs: [pr()], files: inside })).toEqual({ code: 0, verbs: [] }));
-  it('guard holds a vetoed, unapproved, out-of-fence or uncheckable build', () => {
-    for (const over of [
-      { comments: [note(), said('owner', 'stop')], files: inside },
-      { comments: [said('stranger', rules.renderGreenlight(RUN))], files: inside },
-      { comments: [note()], files: [{ filename: 'scripts/a.mjs', additions: 1 }] },
-      { comments: [note()], files: inside, fail: 'issues/8001/comments' },
-    ])
-      expect(runGuard({ prs: [pr()], ...over })).toEqual({ code: 1, verbs: heldVerbs });
-  });
-  it('guard respects the owner\'s own approval and small bugs, and ignores forks', () => {
-    expect(runGuard({ comments: [said('owner', 'Plan approved')], prs: [pr()] }).code).toBe(0);
-    expect(runGuard({ issue: ticket({ labels: [{ name: 'marjorie-filed' }, { name: 'desk:build' }, { name: 'bug' }] }), prs: [pr()] }).code).toBe(0);
-    expect(runGuard({ prs: [pr({ head: { ref: 'austin/issue-8001', repo: { full_name: 'evil/r' } } })] }).code).toBe(0);
-  });
-  it('guard reports a build that merged first, and a closed ticket alone is not a fault', () => {
-    const done = pr({ merged_at: '2026-12-14T05:00:00Z', auto_merge: null });
-    const closed = ticket({ state: 'closed' });
-    expect(runGuard({ issue: closed, merged: [done], comments: [note()], files: inside }).code).toBe(0);
-    expect(runGuard({ issue: closed, merged: [done] })).toEqual({ code: 1, verbs: ['pr comment'] });
-  });
-  it('finds the ticket from the branch as well as the body', () => {
-    expect(linkedIssues(pr({ body: 'no reference' }))).toEqual([8001]);
-    expect(linkedIssues(pr({ body: 'Fixes #12' }))).toEqual([8001, 12]);
-  });
 });
 
 describe('workflow wiring', () => {

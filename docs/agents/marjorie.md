@@ -883,12 +883,17 @@ day.
 ## Amendment (2026-12-12, owner decision #7505): she greenlights her own small tickets
 
 Marjorie may approve a build ticket she filed in her weekly review or daily
-brief when it is sized small or medium, touches only `apps/web` or `packages`
-inside the build desk's fence, spends nothing, needs no new account, deletes no
+brief when it is sized small or medium, touches only the display code listed in
+`scripts/marjorie/lib/greenlight-fence.mjs`, spends nothing, needs no new account, deletes no
 data, touches no secret or database change, and a `git revert` undoes it.
 Everything else still waits for the owner.
 
 She names the tickets in `.scratch/out/greenlight.json`; a plain job checks each
 limit and posts the greenlight (`scripts/marjorie/greenlight.mjs`). Her own
-comments approve nothing. Any comment by the owner on the ticket stops it, and so
-does editing the ticket afterwards. A greenlight lapses after 30 days.
+comments approve nothing. Any comment by the owner on the ticket or its PR stops
+it, and so does editing the ticket afterwards. A greenlight lapses after 30 days.
+
+Her merge authority above does not cover Austin's PRs or anything labelled
+`hold`. The brief's `land-builds` job checks each Austin PR at its current commit
+and merges the ones that pass. A `hold` a bot removes comes back; one a person
+with write access removes stays off, and that PR is theirs to merge.

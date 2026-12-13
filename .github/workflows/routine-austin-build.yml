@@ -10,7 +10,7 @@
 #
 # Build desk's autonomous lane: claims a ticket from the Kevin/a11y queues,
 # implements within its charter's allowlist, runs the full suite, and opens
-# a PR (never merges, never pushes main) labeled `austin-built`. Needs
+# a PR (never merges it, never pushes main) labeled `austin-built`. Needs
 # `contents: write` + `pull-requests: write` + `issues: write` (ticket
 # claim/ledger comments), checked out with SOCIAL_POSTER_PAT since main is
 # branch-protected (built-in GITHUB_TOKEN cannot trigger the required
@@ -81,9 +81,9 @@ jobs:
       SOCIAL_POSTER_PAT: ${{ secrets.SOCIAL_POSTER_PAT }}
 
   # #7505: runs from main's copy after the agent, so the agent cannot skip it.
-  # Re-checks every open Austin PR against its ticket and takes a PR off
-  # auto-merge (label `hold`) when the greenlight is missing, vetoed or stale,
-  # or the diff left apps/web and packages.
+  # Checks every open Austin PR against its ticket and puts it on `hold` when the
+  # greenlight is missing, vetoed or stale, or the diff left the display code it
+  # covers. Nothing merges here: the daily brief's `land-builds` job does that.
   greenlight-guard:
     needs: run
     if: always() && needs.run.result != 'skipped'
