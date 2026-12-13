@@ -73,6 +73,19 @@ describe('normaliseCurrentItems', () => {
     expect(items[0]!.status).toBe('reported');
   });
 
+  it.each([
+    ['Rumor', 'rumor'],
+    [' rumor', 'rumor'],
+    ['DEBUNKED\n', 'debunked'],
+    ['Faded ', 'faded'],
+    ['rumoured', 'reported'],
+    [' ', 'reported'],
+    [7, 'reported'],
+  ])('reads the status %j as %s', (status, expected) => {
+    const [item] = normaliseCurrentItems([{ id: 'a', headline: 'H', observedOn: '2026-12-01', status }]);
+    expect(item!.status).toBe(expected);
+  });
+
   it.each(['rumor', 'reported', 'confirmed', 'debunked', 'faded'])('leaves the known status %s alone', (status) => {
     expect(normaliseCurrentItems([row({ status })])[0]!.status).toBe(status);
   });

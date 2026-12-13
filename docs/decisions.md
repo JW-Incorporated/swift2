@@ -7,6 +7,17 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — "This week's news" labels rumors, never reported or confirmed stories
+
+**Decision (owner).** A row in "This week's news" wears a label when its item is a rumor. `reported` (nearly every item) and `confirmed` rows wear none.
+
+- **Our addition to the owner's rule (Claude, reversible): debunked and faded rows are labelled too.** The owner asked for a label on rumors only and named neither status. A debunked claim must not be listed as plain fact, and a faded one was never confirmed or denied. Neither status was in the live feed on this date.
+- **The words are the opened item's own** (`CURRENT_ITEM_STATUS_COPY`): "Rumor — unconfirmed", "Debunked", "Never confirmed or denied".
+
+**Why.** A label on nearly every row says nothing; on the rare rumor it does. **Alternatives considered:** a label on every status (rejected by the owner); the vault chip's "Unconfirmed" (the row and its item would use different words).
+
+---
+
 ## 2026-12-13 — News worker: qualifying for an Oscar race is tier 2 (amends 2026-11-08)
 
 **Decision (owner).** When Taylor qualifies for an Oscar race, before any nomination, the news worker may publish it, at tier 2. That means a song or film she is credited on is on the Academy's eligibility list, voting checklist or shortlist, as reported by an established outlet.
