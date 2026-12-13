@@ -120,6 +120,38 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/ops/start-build-desk.mjs
 
+  # #7505: the agent saves the numbers of the build tickets it filed in this run as
+  # .scratch/out/greenlight.json; this plain job checks each one and posts the
+  # greenlight. The job's NAME and run time are the proof the comment is real
+  # (scripts/marjorie/lib/greenlight.mjs), so do not rename it.
+  greenlight:
+    needs: run
+    if: always() && needs.run.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Download the agent's output files (same run)
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: marjorie-brief-out
+          path: .scratch/out
+      - name: Greenlight the tickets inside the limits (data only)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ROUTINES_PAUSED: ${{ vars.ROUTINES_PAUSED }}
+        run: node scripts/marjorie/greenlight.mjs grant
+
   # Marjorie Overhaul C2 (docs/specs/marjorie-overhaul/c2-brief.md):
   # delivery is a second, plain (non-agent) job, not a final step in `run` —
   # an environment secret is only visible to a job that declares that

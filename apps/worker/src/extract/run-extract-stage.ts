@@ -19,9 +19,10 @@ import { resolveImageUrl, youtubeThumbnail } from './image-resolve';
 import { resolveYouTubeEmbed } from './youtube-embed';
 import { ExtractUsageStore, supabaseExtractUsageDb } from './usage-store';
 import { loadEraContext } from './context-loader';
+import { foldHeldRow, keepHeld, recoverFromHeldMatch, type Recovered } from './held-recovery';
 import { dailyTextCapHold, tierCapHold } from './daily-text-cap';
 import {
-  createSignificanceStore, runSignificanceStep, significanceMode, type SignificanceAssessment, type SignificanceStep,
+  assessSignificance, createSignificanceStore, runSignificanceStep, significanceMode, type SignificanceAssessment, type SignificanceStep,
 } from './significance-stage';
 import {
   composeForStory, createJudgeStore, createWriterStore, hasFacts, rewriteMergedForStory, tierFloorHold, writerMode,
@@ -86,6 +87,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
       break;
     }
     result.clustersConsidered += 1;
+    let recovered: Recovered | undefined;
     try {
       const [items, sources] = await Promise.all([
         loadRawItems(db, story.id),
@@ -141,21 +143,36 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
         let theoryImageUrl: string | null | undefined = imageUrl;
         if (currentItem) {
           let decision: Awaited<ReturnType<typeof evaluateSameEventGate>>;
+          let kept = false;
           const floorHold = writerV2 && hasFacts(currentItem) ? tierFloorHold(currentItem, sources) : undefined;
           if (floorHold) decision = { action: 'hold', reason: 'below_tier_floor' };
           else try {
             const candidates = await loadDedupeCandidates(db, CURRENT_ERA_ID);
-            decision = writerV2
-              ? await evaluateSameEventGate(usage, candidates, currentItem, undefined, {
-                eraId: CURRENT_ERA_ID,
-                crossLane: (await loadEraContext(CURRENT_ERA_ID)).crossLane,
-                newItemSources: sources,
-              })
+            const gateOptions = writerV2
+              ? { eraId: CURRENT_ERA_ID, crossLane: (await loadEraContext(CURRENT_ERA_ID)).crossLane, newItemSources: sources }
+              : undefined;
+            decision = gateOptions
+              ? await evaluateSameEventGate(usage, candidates, currentItem, undefined, gateOptions)
               : await evaluateSameEventGate(usage, candidates, currentItem);
+            if (decision.action === 'merge' && gateOptions && v2Stores && sigMode === 'on' && hasFacts(currentItem)) {
+              const recovery = await recoverFromHeldMatch({
+                db, result, usage, significance: sigStore, candidates, candidateId: decision.candidateId, story,
+                item: currentItem, sources, gateOptions, today,
+              });
+              if (recovery.action === 'retry') continue;
+              if (recovery.action === 'kept') kept = true;
+              if (recovery.action === 'redirect') decision = recovery.decision;
+              if (recovery.action === 'stand_alone') {
+                recovered = recovery.recovered;
+                decision = { action: 'publish' };
+              }
+            }
           } catch (error) {
             decision = { action: 'hold', reason: (error as Error).message };
           }
-          if (floorHold) {
+          if (kept) {
+            // held-recovery.ts recorded it; the held row stays as it was.
+          } else if (floorHold) {
             recordV2Hold(result, 'below_tier_floor');
             logExtractOutcome('held', 'below_tier_floor', story.id, currentItem.headline, sources);
             await recordExtractOutcome(db, result, story.id, 'below_tier_floor', floorHold.holdReason, { sources });
@@ -238,7 +255,9 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
               await recordExtractOutcome(db, result, story.id, 'discarded', 'merge_failed', { sources });
             }
           } else {
-            const sig: SignificanceStep = sigMode === 'off'
+            const sig: SignificanceStep = recovered
+              ? { action: 'proceed', verdict: recovered.verdict }
+              : sigMode === 'off'
               ? { action: 'proceed' }
               : await runSignificanceStep({
                 db, result, mode: sigMode, store: sigStore, memo: sigMemo, story, item: currentItem, sources,
@@ -256,7 +275,11 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
               if (capHold) {
                 v2Write = capHold;
               } else if (writerV2 && v2Stores && hasFacts(currentItem)) {
-                const composed = await composeForStory(db, result, v2Stores, story, currentItem, sources, CURRENT_ERA_ID);
+                const composed = await composeForStory(db, result, v2Stores, story, currentItem, sources, CURRENT_ERA_ID, async (renamed) => {
+                  if (sigMode !== 'on') return true;
+                  const again = await assessSignificance(sigStore, renamed, sources);
+                  return again.kind === 'pass' && again.verdict.tier === sig.verdict?.tier;
+                });
                 if (!composed) continue;
                 toWrite = composed.item;
                 v2Write = composed.v2;
@@ -265,32 +288,39 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
                   console.warn(`news-worker: v2 shadow failed for story ${story.id}: ${error.message}`);
                 });
               }
-              const embed = await resolveYouTubeEmbed(sources);
-              const written = await writeCurrentItem(
-                db,
-                story.id,
-                CURRENT_ERA_ID,
-                toWrite,
-                sources,
-                countdownTargetAt,
-                imageUrl ?? (embed ? youtubeThumbnail(embed.videoId) : undefined),
-                v2Write,
-                embed,
-                sig.verdict,
-              );
-              if (!written.redlineOk) {
-                if (v2Write?.holdReason) {
-                  recordV2Hold(result, v2Write.holdReason);
-                  logExtractOutcome('held', v2Write.holdReason, story.id, toWrite.headline, sources);
-                } else result.screenedOut += 1;
-                await recordExtractOutcome(db, result, story.id, 'held', v2Write?.holdReason ?? 'screened_out', { sources });
-              }
-              else {
-                result.extracted += 1;
-                result.itemsPublished += 1;
-                await recordExtractOutcome(db, result, story.id, 'item_written', null, { sources });
-                evidenceDocId = `current:${written.id}`;
-                await projectCurrentItemDoc(db, evidenceDocId, toWrite, sources, CURRENT_ERA_ID, written);
+              if (recovered && v2Write?.holdReason) {
+                // Not published, so nothing is written: the event keeps its one held row and a later report its chance.
+                recordV2Hold(result, v2Write.holdReason);
+                await keepHeld({ db, result, story, sources }, recovered.held, v2Write.holdReason);
+              } else {
+                const embed = await resolveYouTubeEmbed(sources);
+                const written = await writeCurrentItem(
+                  db,
+                  story.id,
+                  CURRENT_ERA_ID,
+                  toWrite,
+                  sources,
+                  countdownTargetAt,
+                  imageUrl ?? (embed ? youtubeThumbnail(embed.videoId) : undefined),
+                  v2Write,
+                  embed,
+                  sig.verdict,
+                );
+                if (recovered && written.redlineOk) await foldHeldRow(db, result, recovered.held, written.id);
+                if (!written.redlineOk) {
+                  if (v2Write?.holdReason) {
+                    recordV2Hold(result, v2Write.holdReason);
+                    logExtractOutcome('held', v2Write.holdReason, story.id, toWrite.headline, sources);
+                  } else result.screenedOut += 1;
+                  await recordExtractOutcome(db, result, story.id, 'held', v2Write?.holdReason ?? 'screened_out', { sources });
+                }
+                else {
+                  result.extracted += 1;
+                  result.itemsPublished += 1;
+                  await recordExtractOutcome(db, result, story.id, 'item_written', null, { sources });
+                  evidenceDocId = `current:${written.id}`;
+                  await projectCurrentItemDoc(db, evidenceDocId, toWrite, sources, CURRENT_ERA_ID, written);
+                }
               }
             }
           }
@@ -316,6 +346,8 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
       if (error) errors.push(`could not mark story ${story.id} extracted: ${error.message}`);
     } catch (error) {
       errors.push(`extract failed for story ${story.id}: ${(error as Error).message}`);
+      // Already judged, and a pass is not counted: without a bounded retry a writer that keeps failing would have it judged every cycle.
+      if (recovered) await recordV2Attempt(db, result, story.id, story.v2_attempts, 'recovery_failed');
     }
   }
 
