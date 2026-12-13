@@ -27,13 +27,45 @@ so far".
 
 Stories: 103
 
+## Taylor Swift Celebrates Her 37th Birthday Reflecting on Her Career
+
+- first seen: 2026-12-13 14:56 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift marks her 37th birthday by looking back at her musical evolution across different eras. Her journey highlights significant moments in her career and contributions to the music industry.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/picture-gallery/entertainment/2026/12/13/taylor-swift-through-the-years-from-country-star-to-pop-icon/93143282007/
+
+## Miley Cyrus’ Wedding Features Unforeseen Link to Taylor Swift
+
+- first seen: 2026-12-13 14:56 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Miley Cyrus’ recent wedding reportedly included a connection to Taylor Swift that surprised many. Details on this intriguing link were shared in a Yahoo article.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/miley-cyrus-wedding-had-one-134205654.html
+
+## Brittany Mahomes Ignores Taylor Swift in New Video Amid Pregnancy Speculation
+
+- first seen: 2026-12-13 14:56 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent video, Brittany Mahomes does not acknowledge Taylor Swift, leading to speculation about her relationship with the pop star amid rumors regarding her pregnancy. The video has sparked conversations about both celebrities.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/13/brittany-mahomes-avoids-taylor-swift-in-her-latest-video-amid-pregnancy-rumors.html
+
+## Taylor Swift's Most Iconic Moments of the Year Highlighted
+
+- first seen: 2026-12-13 14:56 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Girls' Life Magazine features a list of Taylor Swift's 13 most iconic moments from this year, showcasing significant events and achievements in her career.
+- sources:
+  - [unverified] Girls' Life Magazine — https://girlslife.com/trending/334300/13-of-taylor-swifts-most-iconic-moments-this-year/
+
 ## Taylor Swift's 37th Birthday Highlights Significant Past Year
 
 - first seen: 2026-12-13 13:56 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
+- verification_status: single_source | source_count: 1
 - summary: As Taylor Swift celebrates her 37th birthday, a compilation of seven key highlights from her past year showcases her achievements and milestones. This retrospective looks at what has been arguably one of her best years yet.
 - sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-turns-37-7-130000574.html
+  - [established] Billboard — https://www.billboard.com/lists/taylor-swift-birthday-2026-highlights/
 
 ## Travis Kelce Responds to Podcast Clip on Taylor Swift Pregnancy Speculation
 
@@ -837,35 +869,3 @@ Stories: 103
 - summary: Travis Kelce has stated that his wife, Taylor Swift, possesses a significant understanding of football, indicating that she knows more about the sport than many fans. This highlights their connection through shared interests.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-says-wife-taylor-053525784.html
-
-## Study Examines Taylor Swift's Link to Cancer Misinformation
-
-- first seen: 2026-12-10 14:25 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A West Virginia University study analyzes the connection between Taylor Swift and cancer misinformation. The findings highlight the impact of celebrity influence on health-related misconceptions.
-- sources:
-  - [unverified] West Virginia University — https://enews.wvu.edu/articles/2026/12/10/the-relationship-between-taylor-swift-and-cancer-misinformation
-
-## Taylor Swift's Holiday Merch Drops Under Review
-
-- first seen: 2026-12-10 14:25 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An analysis suggests that Taylor Swift's 24-hour holiday merchandise drops may require a strategic reconsideration. The article highlights potential enhancements to the merchandising approach.
-- sources:
-  - [unverified] Bloomberg.com — https://www.bloomberg.com/opinion/articles/2026-12-10/taylor-swift-s-24-hour-holiday-merch-drops-need-a-rethink
-
-## Travis Kelce Discusses Initial Conversations with Taylor Swift
-
-- first seen: 2026-12-10 14:25 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce shares insights on the initial topics he and Taylor Swift discussed when they first started talking, as reported by Cosmopolitan.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74662863/when-travis-kelce-taylor-swift-first-started-talking/
-
-## Taylor Swift Sparks Pregnancy Speculation at LA Event
-
-- first seen: 2026-12-10 14:25 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: At a recent event in Los Angeles, Taylor Swift's appearance has led to intensified speculation regarding a potential pregnancy among fans and media. The details surrounding the event have fueled discussions online.
-- sources:
-  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16359897/Taylor-Swift-pregnancy-speculation-hollywood-travis-kelce.html
