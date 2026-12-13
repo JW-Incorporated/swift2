@@ -33,9 +33,22 @@ describe('articleText', () => {
     const html = `${MENU}<h1>Title</h1>${story(0, 30)}`;
     expect(stripHtml(html).slice(0, MAX_CHARS_PER_ARTICLE)).not.toContain(para(0));
     const text = articleText(html);
-    expect(text.startsWith(para(0))).toBe(true);
+    expect(text.startsWith(`Title ${para(0)}`)).toBe(true);
     expect(text).toContain(para(29));
     expect(text.length).toBeLessThanOrEqual(MAX_CHARS_PER_ARTICLE);
+  });
+
+  it.each([
+    ['one', '<h1>Taylor Swift&#8217;s New Song</h1>'],
+    ['one after the site name', '<h1>Pop Daily</h1><h1 class="title"><span>Taylor Swift&#x2019;s</span> New Song</h1>'],
+  ])('keeps the title of a long article with %s <h1>, spelled as its feed spells it', (_name, heading) => {
+    const text = articleText(`${MENU}${heading}${story(0, 60)}`);
+    expect(text).toContain(`Taylor Swift’s New Song ${para(0)}`);
+    expect(text).not.toContain('Celebrity News');
+  });
+
+  it('decodes quotes and accents written as codes, but never into markup or a crash', () => {
+    expect(articleText('<p>&#8220;Beyonc&#xE9;&#x27;s&#8221; &amp;lt; &#60; &#x3C; &#038; &#99999999; &#xFFFFFF;</p>')).toContain('“Beyoncé\'s” &lt; &#60; &#x3C; &#038; &#99999999; &#xFFFFFF;');
   });
 
   it('keeps subheadings, quotes and full-sentence list items in order, and leaves menu items and teaser headings out', () => {
@@ -89,6 +102,7 @@ describe('articleText', () => {
     ['the earliest when no object is the article', '<script>x = [{"datePublished":"2026-12-01"},{"datePublished":"2024-03-05"}]</script>', '2024-03-05'],
     ['a valid date over an impossible or future one', '<meta property="article:published_time" content="2099-01-01"><script>x = [{"datePublished":"2024-02-31"},{"datePublished":"0000-00-00"},{"datePublished":"2024-03-05"}]</script>', '2024-03-05'],
     ['a date from broken JSON-LD', '<script type="application/ld+json">{"@type":"Article",, "datePublished": "2024-03-05"}</script>', '2024-03-05'],
+    ['an old article object over a recent meta tag', '<meta property="article:published_time" content="2026-12-01">' + ld({ '@type': 'NewsArticle', datePublished: '2024-03-05' }), '2024-03-05'],
     ['a meta tag with content first', "<meta content='2024-03-05T09:00' property='article:published_time'>", '2024-03-05'],
   ])('dates the page by %s', (_name, head, day) => {
     expect(articleText(`${head}${story(0, 5)}`)).toMatch(new RegExp(`^Published: ${day}\\. `));
@@ -99,7 +113,7 @@ describe('articleText', () => {
   });
 
   // The old reading took 11 to 15 seconds on 300 KB of these, and a hundred times that at 3 MB.
-  it.each(['<svg ', '<!--', '<p ', '<', '<meta ', '<p>', '<p>a.</p>', '<h2>x</h2>', '<div hidden>', '<script type="application/ld+json">', '<script type="application/ld+json">[</script>', '"datePublished":"2024-01-01",'])('reads a 3 MB page of %s in seconds, not minutes', (part) => {
+  it.each(['<svg ', '<!--', '<p ', '<', '<meta ', '<p>', '<p>a.</p>', '<h2>x</h2>', '<div hidden>', '<h1>x</h1>', '&#8217;', '<script type="application/ld+json">', '<script type="application/ld+json">[</script>', '"datePublished":"2024-01-01",'])('reads a 3 MB page of %s in seconds, not minutes', (part) => {
     const page = part.repeat(Math.floor(3_000_000 / part.length));
     const start = performance.now();
     articleText(page);

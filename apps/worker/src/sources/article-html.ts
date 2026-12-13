@@ -65,6 +65,10 @@ export function stripHtml(html: string): string {
   return textOf(visibleHtml(html));
 }
 
+/** Curly quotes, dashes and accents written as codes. `<`, `>` and `&` stay codes, so text never turns into markup. */
+const LETTER_CODE = /&#(?:(0?39|[1-9]\d{2,4})|x(27|20[\da-f]{2}|[c-f][\da-f]));/gi;
+const withLetters = (text: string) => text.replace(LETTER_CODE, (_code, decimal, hex) => String.fromCodePoint(decimal ? Number(decimal) : parseInt(hex, 16)));
+
 const BLOCK_TAG = /<(\/?)(p|li|blockquote|h[1-6]|div|section|article|aside|main|footer|header|nav|form|table|tr|td|th|ul|ol|dl|dt|dd|figure|figcaption)(?=[\s>/])[^<>]{0,2000}>/gi;
 
 /** Menus and link lists have no full stops. A run over 600 characters without one is a menu with a sentence behind it. */
@@ -132,27 +136,29 @@ function articleObjectDates(html: string): unknown[] {
   return dates;
 }
 
-/** The page's own publish date. When nothing says which date is the article's, the earliest: a related story must not make an old article look new. */
+/** The page's own publish date: the earliest of its meta tag and article objects, else the earliest anywhere. A related story must not make an old article look new. */
 function publishedDay(html: string): string | undefined {
   const meta = [...html.matchAll(/<meta\b[^<>]{0,1000}>/gi)].map(([tag]) => tag)
     .filter((tag) => /\barticle:published_time\b/i.test(tag))
     .map((tag) => /\bcontent\s*=\s*["']?([^"'>]*)/i.exec(tag)?.[1]);
-  return earliest(meta) ?? earliest(articleObjectDates(html))
+  return earliest([...meta, ...articleObjectDates(html)])
     ?? earliest([...html.matchAll(/"datePublished"\s{0,9}:\s{0,9}"([^"]{0,60})"/g)].map((match) => match[1]));
 }
 
 /**
- * The part of a page worth the per-article budget, in page order: paragraphs, quotes, subheadings directly above
- * them, and any other block that holds a sentence (some sites put the article in bare `<div>`s). Menus used to come
- * first and push the article out of the cut. The whole page follows if there is room. The publish date goes on
- * top: the visible one sits among the menus, and an old article is recognised by it.
+ * The part of a page worth the per-article budget, in page order: the title, paragraphs, quotes, subheadings directly
+ * above them, and any other block that holds a sentence (some sites put the article in bare `<div>`s). Menus used to
+ * come first and push the article out of the cut. The whole page follows if there is room. The publish date goes on
+ * top: the visible one sits among the menus, and an old article is recognised by it. The `<h1>` is the title the
+ * outlet's feed carries, and the Tidewatch fact checker accepts a page only when it finds that title word for word.
  */
 export function articleText(html: string): string {
   const visible = visibleHtml(html);
   const kept = new Set<string>();
   piecesOf(visible).forEach(({ tag, text }, i, pieces) => {
-    if (isParagraph(tag) || (/^h[2-4]$/.test(tag) && isParagraph(pieces[i + 1]?.tag)) || hasSentence(text)) kept.add(text);
+    if (tag === 'h1' || isParagraph(tag) || (/^h[2-4]$/.test(tag) && isParagraph(pieces[i + 1]?.tag)) || hasSentence(text)) kept.add(text);
   });
   const day = publishedDay(html);
-  return `${day ? `Published: ${day}. ` : ''}${[...kept].join(' ')} ${textOf(visible)}`.slice(0, MAX_CHARS_PER_ARTICLE).trim();
+  const text = withLetters(`${[...kept].join(' ')} ${textOf(visible)}`);
+  return `${day ? `Published: ${day}. ` : ''}${text}`.slice(0, MAX_CHARS_PER_ARTICLE).trim();
 }
