@@ -27,6 +27,22 @@ so far".
 
 Stories: 100
 
+## Taylor Swift Celebrates Birthday at Chiefs Game with Special Gift
+
+- first seen: 2026-12-13 23:56 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: At the Chiefs game, Taylor Swift received a unique birthday gift, enhancing her celebration. The occasion was highlighted by her presence at the game, where Travis Kelce played.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/news/travis-kelce-scores-touchdown-on-taylor-swift-birthday
+
+## Travis Kelce Celebrates Taylor Swift's Birthday with Special Chiefs Record
+
+- first seen: 2026-12-13 23:56 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce marked Taylor Swift's birthday with a notable Chiefs record that featured a unique numerology connection. The celebration has drawn attention to their relationship and its intertwining with sports milestones.
+- sources:
+  - [unverified] شبكة تواصل الإخبارية — https://twaslnews1.twaslnews.com/9491306/
+
 ## Kobe Bryant's 2019 Praise for Taylor Swift Resurfaces on Her Birthday
 
 - first seen: 2026-12-13 21:56 UTC | category: music | importance: 5
@@ -251,10 +267,13 @@ Stories: 100
 ## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
 
 - first seen: 2026-12-13 05:37 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 6
 - summary: Travis Kelce's recent two-word comment on Instagram has led to speculation regarding Taylor Swift's potential pregnancy. Details remain unclear as fans discuss the implications of his remark.
 - sources:
   - [established] Fox News — https://www.foxnews.com/outkick-sports/travis-kelce-scores-crucial-touchdown-taylor-swift-birthday-pregnancy-rumors-persist
+  - [unverified] Headline Surfer — http://www.headlinesurfer.com/content/pregnancy-rumors-swirling-around-taylor-swift-travis-kelce-comment-he-made-podcast-clip
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/13/travis-kelce-delivers-blunt-quote-after-losing-to-the-bengals-and-not-shouting-out-taylor-swift-on-tv-on-her-birthday.html
+  - [unverified] New York Post — https://news.google.com/rss/articles/CBMinwFBVV95cUxNNFp2cElHWlIzb0pCbUNyMGkyeFFGWFpKNVlNamhnZ2l4UURBbk9Idy0xUUhVS1lreDNkRDFqcnRjSEtzTlVNbVNxcWpkOW5Ub2tlQUV0Rmo3MHF3cnV1bHB1QzVvWlpZemRLMERqM0FiSnFCamRxdmhOQVp6WmNWQWZTRi0tTDlWbDdISUJrR3haZGJLc1ZRZ1pTbHVSdjA?oc=5
   - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/music/news/did-travis-kelce-hint-at-taylor-swifts-pregnancy-nfl-stars-two-word-instagram-comment-on-a-podcast-clip-has-fans-divided/articleshow/136692323.cms
   - [unverified] WKYC — https://www.wkyc.com/video/entertainment/music/rock-hall/clevelands-rock-roll-hall-of-fame-celebrates-taylor-swifts-birthday/95-d3fbe58c-16eb-4269-b961-e6301e9af188
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-scores-touchdown-taylor-215500819.html
@@ -834,19 +853,3 @@ Stories: 100
 - summary: Taylor Swift's latest public appearance has led to increased speculation about a potential pregnancy. Fans and media outlets are discussing the signs and implications of her recent look.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swifts-latest-appearance-pregnancy-133235884.html
-
-## Swifties Challenge Reddit Community Claiming $15 Million Revenue
-
-- first seen: 2026-12-10 23:20 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A group of Taylor Swift fans, known as Swifties, are addressing a Reddit community that they allege generates $15 million annually from trolling content related to the pop star. This situation highlights the ongoing interactions between Swift's fanbase and online discourse surrounding her.
-- sources:
-  - [unverified] Howl.Link — https://t.co/xRPVD8MAof
-
-## Taylor Swift and Jessica Alba Attend Academy Women's Luncheon in Chic Black Outfits
-
-- first seen: 2026-12-10 23:20 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: At the Academy Women's Luncheon, Taylor Swift and Jessica Alba showcased stylish black ensembles, highlighting their fashion sense at the event.
-- sources:
-  - [unverified] HOLA — https://www.hola.com/us/celebrities/20261210940239/taylor-swift-jessica-alba-black-looks-academy-womens-luncheon-photos/
