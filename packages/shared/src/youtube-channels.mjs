@@ -91,7 +91,28 @@ export const CHANNELS = [
     handle: '@JimmyKimmelLive',
     why: 'Late-night appearances.',
   },
+  {
+    channelId: 'UCZ8Sxmkweh65HetaZfR8YuA',
+    name: 'The Hollywood Reporter',
+    handle: '@hollywoodreporter',
+    discovery: false,
+    why: 'Hosts the Women in Entertainment gala and posts its speeches in full. Trade news desk, so most uploads that name her are other people talking; not watched by appearance discovery, which would file an intake issue for each.',
+  },
 ];
+
+/** True when a TITLE names Taylor Swift, spaced or as the hashtag #TaylorSwift. */
+export function titleNamesTaylor(title) {
+  return /taylor\s+swift|#taylorswift(?![\p{L}\p{N}])/iu.test(title ?? '');
+}
+
+/**
+ * True when the title opens with Taylor as its subject ("Taylor Swift Accepts…", "#TaylorSwift reflects…").
+ * False for "Greta Gerwig praises Taylor Swift", "Taylor Swift fans…", "Taylor Swift's brother…" and roundups.
+ * Deliberately strict: it guards videos that reach a live item from another story.
+ */
+export function titleIsAboutTaylor(title) {
+  return /^[\s"'“‘]*(?:(?:watch|full speech|exclusive)\s*[:|]\s*)?#?taylor\s*swift(?![\p{L}\p{N}]|['’]s|\s+fans?\b|\s*(?:,|&|and\b))/iu.test(title ?? '');
+}
 
 /** RSS feed URL for a channel id — free, keyless, ~15 most recent uploads. */
 export function feedUrl(channelId) {
