@@ -24,7 +24,7 @@ export function noteOpened(home, { postId, url }, protect = onlyMine) {
 export async function livePage(home, postId) {
   try {
     const mark = JSON.parse(readFileSync(openedPath(home), 'utf8'));
-    if (mark.postId !== postId || new URL(mark.url).hostname !== '127.0.0.1') return null;
+    if (new URL(mark.url).hostname !== '127.0.0.1') return null;
     const answer = await fetch(`${mark.url}/alive`, { signal: globalThis.AbortSignal.timeout(3_000), redirect: 'error' });
     return answer.ok && (await answer.json()).card === postId ? mark.url : null;
   } catch {

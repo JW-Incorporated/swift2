@@ -72,7 +72,7 @@ Everything is in `~/.longlive/group-page`:
 - **It ends by itself**, ten minutes after the answer or an hour after midnight in New York. A page without a card ends after half an hour without use.
 - **Trouble is told.** A first failure is noted, because the next start may work. A second one, or more than two days without a good start, is shown in plain words, and the next page that works shows it too, until somebody has seen it. A broken sign-in to GitHub reads as that and not as a switch that is off.
 
-**Setting it up, and updating the tool:** `powershell -File scripts/social/groups/install-task.ps1`. It can be run again at any time, also after a run that broke off. With `-Remove` it takes away the task, the shortcut and the folder without a word, and keeps `~/.longlive/groups` with the ledger and the list of groups.
+**Setting it up, and updating the tool:** `powershell -ExecutionPolicy Bypass -File scripts/social/groups/install-task.ps1`. It can be run again at any time, also after a run that broke off. With `-Remove` it takes away the task, the shortcut and the folder without a word, and keeps `~/.longlive/groups` with the ledger and the list of groups.
 
 After a removal or a warning, a person has to tell Claude when it is sorted out (`record resumed`, `record cleared`): no page opens while everything is stopped.
 

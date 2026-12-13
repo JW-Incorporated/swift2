@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { daily, isBusy } from './daily.mjs';
 import { type Loose, archive, DAY, example, group, NOW, offered, question, timeline } from './fixtures.test-helper';
 import { readLedger, record, startLedger, usedPosts } from './ledger.mjs';
-import { noteOpened, openedPath } from './opened.mjs';
+import { livePage, noteOpened, openedPath } from './opened.mjs';
 import { esc } from './page.mjs';
 import { storiesAway } from './seed-away.mjs';
 import { OFF, switchReasons, UNREAD } from './switches.mjs';
@@ -41,7 +41,8 @@ describe('the day', () => {
       serve: { graceMs: 0, tickMs: 5 }, ...extra,
       world: { switches: () => [], stories: async () => archive(), groups: [group(), example('saturday-club')], pieces: [timeline(), question()], ...extra.world },
     } as Loose);
-    return done.then(async (word: string) => { const error = await visited; if (error) throw error; return word; });
+    // What went wrong in the visit counts first, also when the day itself is meant to fail.
+    return done.finally(async () => { const error = await visited; if (error) throw new Error('the visit failed', { cause: error }); });
   };
   const id = () => readLedger(dir).findLast(({ event }: Loose) => event === 'offered')!.postId;
 
@@ -139,6 +140,18 @@ describe('the day', () => {
     expect(shown).toHaveLength(3);
     expect(names()).toEqual(['started', 'offered', 'posted']);
   });
+  it('takes no other page for the one of this card', async () => {
+    await day(async (url, clock) => {
+      expect(await livePage(home, id())).toBe(url);
+      expect(await livePage(home, 'another')).toBeNull();
+      // The port may belong to another program by now, or to the page of another card.
+      writeFileSync(openedPath(home), JSON.stringify({ postId: 'another', url }));
+      expect(await livePage(home, 'another')).toBeNull();
+      writeFileSync(openedPath(home), JSON.stringify({ postId: 'another', url: 'http://example.com/' }));
+      expect(await livePage(home, 'another')).toBeNull();
+      clock.ms += 24 * HOUR;
+    });
+  });
   it('is shown by a later start when the browser did not open, or the mark could not be closed to others', async () => {
     await expect(day(async () => {}, { open: () => { throw new Error('no browser'); } })).rejects.toThrow(/no browser/);
     // The second failure in a row is shown, so this one has a page.
@@ -216,6 +229,13 @@ describe('the day', () => {
       await day(async (url) => { expect((await ask(url)).text).toMatch(/It works again now.*did not work/s); await look(url); await post(url, '/answer', { card: id(), answer: 'no' }); });
       await day(async () => {}, off);
       expect(shown).toHaveLength(1);
+    });
+    it('keeps saying it while nobody has seen the page', async () => {
+      await expect(day(async () => {}, broken)).rejects.toThrow();
+      const visit = async (url: string, clock: Loose) => { expect((await ask(url)).text).toMatch(/did not work/); clock.ms += 2 * HOUR; };
+      await day(visit, off);
+      await day(visit, off);
+      expect(shown).toHaveLength(2);
     });
     it('says it when nothing has worked for more than two days', async () => {
       await day(async () => {}, off);
