@@ -174,6 +174,16 @@ describe('social-poster.yml — social-ledger direct-push dedupe (issue #2040)',
   });
 });
 
+describe('social-poster.yml — what a reel needs', () => {
+  const wf = read('.github/workflows/social-poster.yml');
+  it('has no time limit that could cut off a 20-minute TikTok post', () => {
+    for (const [, minutes] of wf.matchAll(/^\s*timeout-minutes:\s*(\d+)/gm)) expect(Number(minutes)).toBeGreaterThanOrEqual(45);
+  });
+  it('hands the post step a token that can read the freeze live', () => {
+    expect(wf.split('FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}').length - 1).toBe(1);
+  });
+});
+
 describe('social-poster.yml — permanent-failure alert (Marjorie Overhaul C3, retiring bot email)', () => {
   const wf = read('.github/workflows/social-poster.yml');
 

@@ -35,6 +35,7 @@ Limits are the library's (`VIDEO_BOUNDS`): 1080x1920 or 720x1280, 30 fps, at mos
 
 - At most `reels.maxPerPlatformPerDay` (`social/strategy-params.json`, now 1) per platform per UTC day. The code never goes over 2. An unclear reel counts, because it may be live.
 - Reels and photos do not use each other's slot. One run sends at most one piece, and none when it already posted a photo.
+- **TikTok gets a run of its own**, after Instagram and Facebook, because one TikTok post can take 20 minutes. So it never delays the other two, and their records are already saved. It can hold up the next photo run by those 20 minutes. The poster job has no time limit of its own; do not give it one under 45 minutes.
 - Order: news, dated, the rest; then the oldest first.
 - News is dropped 48 hours after `scheduledAt`, a dated piece at `expiresAt`, any other piece after 14 days. A dropped piece raises an alert and is never posted late.
 
@@ -48,7 +49,9 @@ The key is piece + platform. Each has its own record, written before the next pl
 | The publish call gets no clear answer, or the run is killed during it | `unclear`. It was already written before the call. Nothing is sent again |
 | Later, an `unclear` piece (10 minutes or more) | The platform is asked. Live: recorded as posted. Not live: one last try. No answer: held, red after 24 hours, given up after 48 hours with "check by hand" |
 | The whole run is lost, with its records | Before every publish Instagram and Facebook are searched for the caption. A match is recorded, not posted |
-| TikTok is unclear | When Zernio named the post, it is read until its address is there. Otherwise a person looks. It is never sent again |
+| TikTok is unclear, `POST_HELD` included | When Zernio named the post, it is read until its address is there. Otherwise a dry run with the same key looks it up. If that finds nothing a person looks. It is never sent again |
+| TikTok refuses it for certain (`POST_FAILED`, not uncertain) | `retrying`, with a new key, because Zernio keeps the refused post under the old one |
+| `SOCIAL_FREEZE` is set while a reel uploads | It is read live right before every publish call. Set, or not readable: nothing is posted, no try is spent, the piece stays |
 | One platform is not set up or is down | That platform says so. The others go on |
 | The store does not answer | The piece waits; no try is spent |
 | The stored file is not the approved one | Refused for good. Nothing is sent |
@@ -69,7 +72,7 @@ As an asset of one GitHub release, `social-reels`. Not in git and not in Git LFS
 
 `node scripts/social/rehearse-reel.mjs social/queue/<id>.json` runs the whole path and publishes nothing: gates, download, hash, frames, sources, signature, and the real lane with the publish calls taken out. It works with the switches off. `--out <folder>` keeps the frames, `--judge` also asks the judge.
 
-`social-reel-rehearsal.yml` (by hand, `main` only) does the same with the real keys. With `upload` it sends the video to every platform up to the last step: an Instagram container that is never published, a Facebook upload that is never finished, a TikTok dry run.
+`social-reel-rehearsal.yml` (by hand, `main` only) does the same with the real keys. With `upload` it sends the video to every platform up to the last step: an Instagram container that is never published, a Facebook upload that is never finished, a TikTok dry run. It also proves that the freeze can be read live (`SOCIAL_POSTER_PAT`, because the job token may not read variables).
 
 ## Switching on
 

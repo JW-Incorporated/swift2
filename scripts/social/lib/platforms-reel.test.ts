@@ -4,8 +4,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { facebook, facebookVideoState, instagram, tiktokAdapter } from './platforms-reel.mjs';
 import { REEL_BYTES, reelItem } from './reel-test-item.ts';
 
+const isFrozen = async () => false;
 const env = { IG_ACCESS_TOKEN: 'ig-token', IG_BUSINESS_ACCOUNT_ID: 'ig', FB_PAGE_ID: 'page', ZERNIO_API_KEY: 'z-key' };
-const ctx = { item: reelItem(), bytes: REEL_BYTES, file: '/tmp/reel.mp4', env, sleep: async () => {}, log: () => {} };
+const ctx = { item: reelItem(), bytes: REEL_BYTES, file: '/tmp/reel.mp4', env, sleep: async () => {}, log: () => {}, isFrozen };
 const G = 'https://graph.facebook.com/v25.0';
 type Answer = { status?: number; json?: unknown; raw?: string } | Error;
 type Call = { method: string; url: string; init: { headers?: Record<string, string>; body?: unknown } };
@@ -142,7 +143,7 @@ describe('tiktok, through the other builder\'s module', () => {
     expect(await adapter.publish(ctx)).toEqual({ id: 't1', url: 'https://tt/1' });
     expect(postTikTokVideo.mock.calls[0]).toEqual([
       { videoPath: '/tmp/reel.mp4', caption: ctx.item.body, idempotencyKey: 'reel:twelve-worlds:tiktok', dryRun: false },
-      { fetch: globalThis.fetch, apiKey: 'z-key', sleep: ctx.sleep, log: ctx.log },
+      { fetch: globalThis.fetch, apiKey: 'z-key', sleep: ctx.sleep, log: ctx.log, isFrozen },
     ]);
     await adapter.rehearse(ctx);
     expect((postTikTokVideo.mock.calls[1] as unknown as [{ dryRun: boolean }])[0].dryRun).toBe(true);
@@ -155,10 +156,32 @@ describe('tiktok, through the other builder\'s module', () => {
     expect(err.message).not.toContain('z-key');
   });
 
-  it('treats an answer without a post id as unclear, and cannot settle that', async () => {
-    const { adapter } = stub(async () => ({}));
-    await expect(adapter.publish(ctx)).rejects.toMatchObject({ ambiguous: true });
-    expect(await adapter.settle(ctx, {})).toMatchObject({ state: 'unknown' });
+  it.each([
+    ['a held post', { code: 'POST_HELD', uncertain: true }, 1, true],
+    ['a refused post, which keeps its key', { code: 'POST_FAILED', uncertain: false }, 2, false],
+    ['a doubtful refusal', { code: 'POST_FAILED', uncertain: true }, 1, true],
+    ['a failure before the post', { code: 'UPLOAD_FAILED', uncertain: false }, 1, false],
+  ])('after %s the right key comes next', async (_n, failure, keyNo, ambiguous) => {
+    const { adapter, postTikTokVideo } = stub(async () => { throw Object.assign(new Error('x'), failure); });
+    const first = await adapter.prepare({ ...ctx, previous: undefined });
+    const err = (await adapter.publish(ctx, first).catch((e: Error) => e)) as Error & { nextHandle: { keyNo: number } };
+    expect(err).toMatchObject({ ambiguous, nextHandle: { keyNo }, code: failure.code });
+    await adapter.publish(ctx, await adapter.prepare({ ...ctx, previous: err.nextHandle })).catch(() => {});
+    const keys = (postTikTokVideo.mock.calls as unknown as [{ idempotencyKey: string }][]).map(([a]) => a.idempotencyKey);
+    expect(keys).toEqual(['reel:twelve-worlds:tiktok', `reel:twelve-worlds:tiktok${keyNo === 2 ? ':2' : ''}`]);
+  });
+
+  it('looks a nameless unclear post up with a dry run under the same key, never a real one', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(REEL_BYTES)));
+    const { adapter, postTikTokVideo } = stub(vi.fn().mockResolvedValueOnce({ postId: null, publicUrl: null }).mockResolvedValueOnce({ postId: 'z1', publicUrl: 'https://tt/1' }).mockRejectedValue(new Error('down')));
+    const states = [];
+    for (let i = 0; i < 3; i += 1) states.push((await adapter.settle(ctx, { keyNo: 2 } as never)).state);
+    expect(states).toEqual(['unknown', 'live', 'unknown']);
+    for (const [input] of postTikTokVideo.mock.calls as unknown as [object][]) expect(input).toMatchObject({ dryRun: true, idempotencyKey: 'reel:twelve-worlds:tiktok:2' });
+  });
+
+  it('treats an answer without a post id as unclear', async () => {
+    await expect(stub(async () => ({})).adapter.publish(ctx)).rejects.toMatchObject({ ambiguous: true });
   });
 
   it('settles a named post by reading it, never by sending it again', async () => {

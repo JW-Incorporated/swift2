@@ -108,13 +108,13 @@ describe('what is signed', () => {
 
 describe('the judge', () => {
   const checks = { framesReadable: true, claimsSupported: true, onScreenTextMatches: true, noSiteError: true, checks_reason: 'because' };
-  const answer = (change = {}) => vi.fn(async (_input: Record<string, unknown>) => ({ status: 'ok', data: { ...scores, ...checks, ...change } }));
+  const answer = (change = {}) => vi.fn(async () => ({ status: 'ok', data: { ...scores, ...checks, ...change } }));
   const evidence = async () => ({ sheets: [Buffer.from('a'), Buffer.from('b')], sourceText: 'STORY red-era-opens:\nTitle: red', bytes: REEL_BYTES });
 
   it('gets both frame sheets, the caption, the on-screen text and the stories', async () => {
     const claude = answer();
     expect(await judgeReel(sound(), { claude, evidence } as never)).toMatchObject({ status: 'ok', scores });
-    const call = claude.mock.calls[0][0] as { images: unknown[]; user: string };
+    const call = (claude.mock.calls as unknown[][])[0][0] as { images: unknown[]; user: string };
     expect(call.images).toHaveLength(2);
     for (const part of [sound().body, 'twelve worlds', 'STORY red-era-opens']) expect(call.user).toContain(part);
   });
@@ -183,14 +183,15 @@ describe('the poster', () => {
     const file = path.join(root, 'social/queue/twelve-worlds.json');
     await writeFile(file, JSON.stringify({ ...JSON.parse(await readFile(file, 'utf8')), ...change }));
   };
-  async function post(env: Record<string, string> = {}) {
-    process.env = { ...savedEnv, SOCIAL_ROOT: root, SOCIAL_APPROVAL_KEY: KEY, SOCIAL_VIDEO_ENABLED: 'true', SOCIAL_FREEZE: '', GITHUB_STEP_SUMMARY: '', IG_ACCESS_TOKEN: 't', IG_BUSINESS_ACCOUNT_ID: 'ig', ...env };
+  async function post(env: Record<string, string> = {}, freeze: () => Response = () => Response.json({ name: 'SOCIAL_FREEZE', value: 'false' })) {
+    process.env = { ...savedEnv, SOCIAL_ROOT: root, SOCIAL_APPROVAL_KEY: KEY, SOCIAL_VIDEO_ENABLED: 'true', SOCIAL_FREEZE: '', GITHUB_STEP_SUMMARY: '', IG_ACCESS_TOKEN: 't', IG_BUSINESS_ACCOUNT_ID: 'ig', FREEZE_READ_TOKEN: 'pat', GITHUB_REPOSITORY: 'o/r', ...env };
     await writeFile(path.join(root, 'social/strategy-params.json'), JSON.stringify({ media: { allowedKinds: ['photo', 'reel'] } }));
     const calls: string[] = [];
     const G = 'https://graph.facebook.com/v25.0';
     vi.stubGlobal('fetch', vi.fn(async (url: string, init: { method?: string } = {}) => {
       const call = `${init.method ?? 'GET'} ${url}`;
       calls.push(call);
+      if (call === 'GET https://api.github.com/repos/o/r/actions/variables/SOCIAL_FREEZE') return freeze();
       if (call.startsWith('HEAD ')) return new Response('', { headers: { 'content-type': 'image/jpeg' } });
       if (call === `GET ${reelUrl(sound())}`) return new Response(REEL_BYTES);
       if (call.startsWith(`GET ${G}/ig/media?`)) return Response.json({ data: [] });
@@ -220,6 +221,17 @@ describe('the poster', () => {
   ])('touches no platform when %s', async (_n, env) => {
     await seed();
     expect((await post(env)).calls).toEqual([]);
+  });
+  it.each([
+    ['was set after the run started', () => Response.json({ name: 'SOCIAL_FREEZE', value: 'true' })],
+    ['may not be read', () => new Response('', { status: 403 })],
+    ['is not found', () => new Response('', { status: 404 })],
+  ])('does not publish when the freeze %s', async (_n, freeze) => {
+    await seed();
+    const { outcomes, calls } = await post({}, freeze);
+    expect(calls.some((c) => c.includes('media_publish'))).toBe(false);
+    expect(outcomes).toEqual([expect.objectContaining({ kind: 'skipped', error: expect.stringContaining('SOCIAL_FREEZE') })]);
+    expect(await readdir(path.join(root, 'social/queue'))).toEqual(['twelve-worlds.json']);
   });
   it.each([
     ['another video', { video: { ...reelItem().video, sha256: 'd'.repeat(64) } }],
@@ -279,7 +291,7 @@ describe('the rehearsal', () => {
     await writeFile(file, JSON.stringify(sound(change)));
     vi.stubGlobal('fetch', vi.fn(async () => new Response(REEL_BYTES)));
     const adapters = real();
-    const problems = await rehearse(file, { root, adapters, evidence, log: () => {}, env: {}, ...options } as never);
+    const problems = await rehearse(file, { root, adapters, evidence, isFrozen: async () => false, log: () => {}, env: {}, ...options } as never);
     for (const a of Object.values(adapters)) expect(a.publish).not.toHaveBeenCalled();
     expect(await readdir(path.join(root, 'social/posted'))).toEqual([]);
     expect(await readdir(path.join(root, 'social/queue'))).toEqual(['twelve-worlds.json']);
@@ -296,6 +308,11 @@ describe('the rehearsal', () => {
     expect(problems).toEqual([]);
     for (const a of Object.values(adapters)) expect(a.prepare).toHaveBeenCalledTimes(1);
     expect(adapters.tiktok.rehearse).toHaveBeenCalledTimes(1);
+  });
+  it('uses the cover on the draft branch, and says when the freeze cannot be read', async () => {
+    const { problems, adapters } = await go({ upload: true, ref: 'tree/draft/x', isFrozen: async () => { throw new Error('HTTP 403'); } });
+    expect(problems).toEqual([expect.stringContaining('HTTP 403')]);
+    expect((adapters.instagram.prepare.mock.calls as unknown[][])[0][0]).toMatchObject({ coverUrl: expect.stringContaining('/swift2/tree/draft/x/apps/web/public/social/library/reels/') });
   });
   it('names what is wrong', async () => {
     const { problems } = await go({ evidence: async () => { throw new Error('no such story'); } }, { sources: [] });

@@ -38,9 +38,11 @@ type Outcome = { kind: string; file: string; platform: string; error?: string; o
 async function run(options: Record<string, unknown> = {}) {
   const outcomes: Outcome[] = [];
   const queued = await Promise.all((await names('queue')).map(async (f) => ({ full: path.join(dir('queue'), f), data: await read('queue', f) })));
-  await runReelLane({ root, queued, env: ON, params: params(), outcomes, adapters, log: () => {}, ...options } as never);
+  await runReelLane({ root, queued, env: ON, params: params(), outcomes, adapters, isFrozen: async () => false, log: () => {}, ...options } as never);
   return outcomes;
 }
+/** Two runs: TikTok has one of its own. */
+const runTwice = async () => [...(await run()), ...(await run())];
 const later = (minutes: number) => ({ now: new Date(Date.now() + minutes * 60_000) });
 const kinds = (outcomes: Outcome[]) => Object.fromEntries(outcomes.map((o) => [o.platform, o.kind]));
 
@@ -59,7 +61,8 @@ afterEach(async () => {
 describe('the happy path', () => {
   it('sends one piece to each platform, with one record per platform that keeps the source stories', async () => {
     await queue();
-    expect(kinds(await run())).toEqual({ instagram: 'posted', facebook: 'posted', tiktok: 'posted' });
+    expect(kinds(await run())).toEqual({ instagram: 'posted', facebook: 'posted' });
+    expect(kinds(await run())).toEqual({ tiktok: 'posted' });
     expect(sentTo).toEqual(['instagram', 'facebook', 'tiktok']);
     expect(await names('posted')).toEqual(['twelve-worlds--facebook.json', 'twelve-worlds--instagram.json', 'twelve-worlds--tiktok.json']);
     expect(await names('queue')).toEqual([]);
@@ -112,7 +115,9 @@ describe('one outlet failing does not stop the others', () => {
   ])('instagram is %s', async (_name, breakIt, kind) => {
     breakIt();
     await queue();
-    expect(kinds(await run())).toEqual({ instagram: kind, facebook: 'posted', tiktok: 'posted' });
+    const first = kinds(await run());
+    expect(first).toEqual({ instagram: kind, facebook: 'posted' });
+    expect(kinds(await run())).toMatchObject({ tiktok: 'posted' });
     expect(await names('queue')).toEqual(['twelve-worlds.json']);
   });
 });
@@ -122,8 +127,8 @@ describe('never twice', () => {
     adapters.facebook.publish.mockRejectedValueOnce(new Error('refused'));
     await queue();
     expect(kinds(await run())).toMatchObject({ facebook: 'retrying' });
-    expect(sentTo).toEqual(['instagram', 'tiktok']);
-    await run();
+    expect(sentTo).toEqual(['instagram']);
+    await runTwice();
     expect(sentTo).toEqual(['instagram', 'tiktok', 'facebook']);
     expect(await names('queue')).toEqual([]);
     expect(await names('failed')).toEqual([]);
@@ -131,7 +136,7 @@ describe('never twice', () => {
 
   it('a queue file that comes back after everything was posted sends nothing', async () => {
     await queue();
-    await run();
+    await runTwice();
     await queue();
     expect(await run()).toEqual([]);
     expect(sentTo).toHaveLength(3);
@@ -141,7 +146,7 @@ describe('never twice', () => {
   it('asks the platform first: a piece that is already there is recorded, not posted', async () => {
     adapters.instagram.find.mockResolvedValue({ state: 'live', id: 'old', url: 'https://example.com/old' });
     await queue();
-    await run();
+    await runTwice();
     expect(sentTo).toEqual(['facebook', 'tiktok']);
     expect(await read('posted', 'twelve-worlds--instagram.json')).toMatchObject({ platformPostId: 'old' });
   });
@@ -150,7 +155,7 @@ describe('never twice', () => {
     adapters.instagram.find.mockRejectedValue(new Error('HTTP 500'));
     await queue();
     expect(kinds(await run())).toMatchObject({ instagram: 'retrying' });
-    expect(sentTo).toEqual(['facebook', 'tiktok']);
+    expect(sentTo).toEqual(['facebook']);
   });
 
   it.each(['posted', 'failed'])('refuses to run without a readable %s ledger while a reel is queued', async (ledger) => {
@@ -159,6 +164,51 @@ describe('never twice', () => {
     await expect(run()).rejects.toThrow(/ENOENT/);
     expect(sentTo).toEqual([]);
     expect(adapters.instagram.find).not.toHaveBeenCalled();
+  });
+});
+
+describe('a freeze set while a reel is uploading', () => {
+  it.each([
+    ['set', async () => true, /SOCIAL_FREEZE is set/],
+    ['unreadable', async () => { throw new Error('HTTP 403'); }, /unknown \(HTTP 403\)/],
+    ['not wired', undefined, /no way|gave the lane/],
+  ])('publishes nothing when it is %s, spends no try and goes on later', async (_name, isFrozen, why) => {
+    await queue();
+    const [outcome, ...rest] = await run({ isFrozen });
+    expect(outcome).toMatchObject({ kind: 'skipped', platform: 'instagram', error: expect.stringMatching(why) });
+    expect(rest).toEqual([]);
+    expect(adapters.instagram.prepare).toHaveBeenCalledTimes(1);
+    expect(sentTo).toEqual([]);
+    expect(await names('failed')).toEqual([]);
+    await run();
+    expect(sentTo).toEqual(['instagram', 'facebook']);
+  });
+
+  it('puts an earlier record back as it was when the TikTok module sees the freeze', async () => {
+    await queue(reelItem({ targets: ['tiktok'] }));
+    adapters.tiktok.publish.mockRejectedValueOnce(Object.assign(new Error('no'), { nextHandle: { keyNo: 2 } }));
+    await run();
+    const before = await read('failed', 'twelve-worlds--tiktok.json');
+    expect(before).toMatchObject({ state: 'retrying', attempts: 1, handle: { keyNo: 2 } });
+    adapters.tiktok.publish.mockRejectedValueOnce(Object.assign(new Error('frozen'), { code: 'FROZEN', ambiguous: false }));
+    expect(kinds(await run())).toEqual({ tiktok: 'skipped' });
+    expect(await read('failed', 'twelve-worlds--tiktok.json')).toEqual(before);
+    expect((adapters.tiktok.prepare.mock.calls as unknown[][])[1][0]).toMatchObject({ previous: { keyNo: 2 } });
+  });
+});
+
+describe('TikTok is slow', () => {
+  it('is looked up only in a run that sends nothing', async () => {
+    adapters.tiktok.publish.mockRejectedValueOnce(unclear());
+    await queue(reelItem({ targets: ['tiktok'] }));
+    await run();
+    await queue(reelItem({ reelId: 'other', targets: ['instagram'] }));
+    await run(later(11));
+    expect(sentTo).toEqual(['instagram']);
+    expect(adapters.tiktok.settle).not.toHaveBeenCalled();
+    await run(later(22));
+    expect(adapters.tiktok.settle).toHaveBeenCalledTimes(1);
+    expect(adapters.tiktok.publish).toHaveBeenCalledTimes(1);
   });
 });
 

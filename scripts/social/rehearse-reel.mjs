@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Runs the whole path of one reel WITHOUT publishing (docs/social/reels.md).
 //
-//   node scripts/social/rehearse-reel.mjs <queue file> [--judge] [--upload] [--out <folder>]
+//   node scripts/social/rehearse-reel.mjs <queue file> [--judge] [--upload] [--ref <branch>] [--out <folder>]
 //
 // Always: the draft gates, the download and hash check, ffprobe, the frames the
 // judge would see, the source stories, a signature made and checked with a
@@ -21,8 +21,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { runMain } from '../lib/cli.mjs';
 import { checkReelDraft, isWarningFinding } from './check-drafts.mjs';
 import { mediaReader } from './lib/media-file.mjs';
+import { liveFreeze } from './lib/live-freeze.mjs';
 import { reelAdapters } from './lib/platforms-reel.mjs';
-import { TREE_AUTO_BY, TREE_AUTO_KIND, approvalStatus, contentHash, mediaDigest, signApproval } from './lib/queue.mjs';
+import { TREE_AUTO_BY, TREE_AUTO_KIND, approvalStatus, contentHash, mediaDigest, mediaUrlFor, signApproval } from './lib/queue.mjs';
 import { isReelItem } from './lib/reel-item.mjs';
 import { judgeReel, reelEvidence } from './lib/reel-judge.mjs';
 import { runReelLane } from './lib/reel-lane.mjs';
@@ -31,14 +32,14 @@ import { loadStrategyParams } from './lib/strategy-params.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /** The real adapters with `publish` replaced. Without `upload` nothing talks to an outlet at all. */
-export function rehearsalAdapters(real, { upload = false } = {}) {
+export function rehearsalAdapters(real, { upload = false, coverUrl } = {}) {
   return Object.fromEntries(
     Object.entries(real).map(([name, a]) => [
       name,
       {
         missing: upload ? a.missing : async () => [],
         find: upload ? a.find : async () => ({ state: 'absent' }),
-        prepare: upload ? async (ctx) => { const handle = await a.prepare(ctx); await a.rehearse?.(ctx); return handle; } : async () => ({ rehearsal: true }),
+        prepare: upload ? async (ctx) => { const handle = await a.prepare({ ...ctx, coverUrl }); await a.rehearse?.(ctx); return handle; } : async () => ({ rehearsal: true }),
         publish: async () => ({ id: 'rehearsal', url: 'rehearsal: nothing was published' }),
         settle: async () => ({ state: 'unknown', reason: 'rehearsal' }),
       },
@@ -61,7 +62,7 @@ export function rehearseApproval(item, root) {
 
 const readAll = async (dir) => Promise.all((await readdir(dir)).filter((f) => f.endsWith('.json')).map(async (file) => ({ file, data: JSON.parse(await readFile(path.join(dir, file), 'utf8')) })));
 
-export async function rehearse(file, { root = ROOT, judge = false, upload = false, out, env = process.env, adapters = reelAdapters(), evidence = reelEvidence, judgeImpl = judgeReel, log = console.log } = {}) {
+export async function rehearse(file, { root = ROOT, judge = false, upload = false, ref = 'main', isFrozen = liveFreeze(), out, env = process.env, adapters = reelAdapters(), evidence = reelEvidence, judgeImpl = judgeReel, log = console.log } = {}) {
   const item = JSON.parse(await readFile(file, 'utf8'));
   if (!isReelItem(item)) throw new Error(`${file} is not a reel`);
   const problems = [];
@@ -97,6 +98,9 @@ export async function rehearse(file, { root = ROOT, judge = false, upload = fals
     }
   }
 
+  // Without this read the real lane posts nothing, so it is proven here with the real token.
+  if (upload) step('SOCIAL_FREEZE can be read live', await isFrozen().then((on) => (on ? 'it is set' : null), (err) => err.message));
+
   const dir = await mkdtemp(path.join(tmpdir(), 'reel-rehearsal-'));
   try {
     for (const d of ['queue', 'posted', 'failed']) await mkdir(path.join(dir, 'social', d), { recursive: true });
@@ -104,7 +108,11 @@ export async function rehearse(file, { root = ROOT, judge = false, upload = fals
     await copyFile(file, full);
     const outcomes = [];
     const due = { ...item, scheduledAt: new Date(Math.min(Date.now(), Date.parse(item.scheduledAt))).toISOString() };
-    await runReelLane({ root: dir, queued: [{ full, data: due }], env: { ...env, SOCIAL_VIDEO_ENABLED: 'true' }, params, outcomes, adapters: rehearsalAdapters(adapters, { upload }), log: () => {} });
+    // The poster still of a draft is on its branch, not on main yet.
+    const coverUrl = ref === 'main' ? undefined : mediaUrlFor(item.media[0]).replace('/main/', `/${ref}/`);
+    const lane = { root: dir, queued: [{ full, data: due }], env: { ...env, SOCIAL_VIDEO_ENABLED: 'true' }, params, outcomes, adapters: rehearsalAdapters(adapters, { upload, coverUrl }), isFrozen: async () => false, log: () => {} };
+    await runReelLane(lane);
+    await runReelLane(lane); // TikTok has a run of its own
     for (const platform of item.targets) {
       const outcome = outcomes.find((o) => o.platform === platform);
       step(`${platform}${upload ? ' (uploaded, not published)' : ''}`, outcome?.kind === 'posted' ? null : outcome?.error ?? 'the lane did not reach it');
@@ -118,11 +126,11 @@ export async function rehearse(file, { root = ROOT, judge = false, upload = fals
 
 async function main() {
   const args = process.argv.slice(2);
-  const outAt = args.indexOf('--out');
-  const out = outAt === -1 ? undefined : path.resolve(args[outAt + 1]);
-  const file = args.find((a, i) => !a.startsWith('--') && (outAt === -1 || i !== outAt + 1));
-  if (!file) throw new Error('usage: rehearse-reel.mjs <queue file> [--judge] [--upload] [--out <folder>]');
-  return (await rehearse(path.resolve(file), { judge: args.includes('--judge'), upload: args.includes('--upload'), out })).length ? 1 : 0;
+  const valueOf = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+  const out = valueOf('--out') && path.resolve(valueOf('--out'));
+  const file = args.find((a, i) => !a.startsWith('--') && !['--out', '--ref'].includes(args[i - 1]));
+  if (!file) throw new Error('usage: rehearse-reel.mjs <queue file> [--judge] [--upload] [--ref <branch of the poster still>] [--out <folder>]');
+  return (await rehearse(path.resolve(file), { judge: args.includes('--judge'), upload: args.includes('--upload'), ref: valueOf('--ref'), out })).length ? 1 : 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) runMain(main, { name: 'rehearse-reel' });

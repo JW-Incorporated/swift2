@@ -117,6 +117,7 @@ import { mediaReader } from './lib/media-file.mjs';
 import { isReelItem } from './lib/reel-item.mjs';
 import { runReelLane } from './lib/reel-lane.mjs';
 import { reelAdapters } from './lib/platforms-reel.mjs';
+import { liveFreeze } from './lib/live-freeze.mjs';
 import { loadStrategyParams } from './lib/strategy-params.mjs';
 import { mediaUrlsReachable } from './lib/preflight.mjs';
 import {
@@ -409,7 +410,7 @@ export async function main() {
   // Nothing that goes wrong there may hide what the photo part did.
   try {
     const photoPosted = outcomes.some((o) => o.kind === OUTCOME.POSTED);
-    await runReelLane({ root, queued: reels, now, params: loadStrategyParams(root), outcomes, adapters: reelAdapters(), photoPosted });
+    await runReelLane({ root, queued: reels, now, params: loadStrategyParams(root), outcomes, adapters: reelAdapters(), isFrozen: liveFreeze(), photoPosted });
   } catch (err) {
     console.error(`social-poster: the reel lane stopped: ${sanitizeLastError(err)}`);
     outcomes.push({ kind: OUTCOME.FAILED, file: 'reel lane', platform: 'reels', error: `the reel lane stopped: ${sanitizeLastError(err)}` });

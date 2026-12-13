@@ -81,9 +81,12 @@ jobs:
       - name: Rehearse
         env:
           REEL_ID: ${{ inputs.reel_id }}
+          REF: ${{ inputs.ref }}
           UPLOAD: ${{ inputs.upload && '--upload' || '' }}
+          SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
+          FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
-        run: node scripts/social/rehearse-reel.mjs "social/queue/$REEL_ID.json" ${UPLOAD:+"$UPLOAD"}
+        run: node scripts/social/rehearse-reel.mjs "social/queue/$REEL_ID.json" --ref "$REF" ${UPLOAD:+"$UPLOAD"}

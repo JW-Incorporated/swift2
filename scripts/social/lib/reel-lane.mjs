@@ -22,6 +22,12 @@ export const REEL_MAX_ATTEMPTS = 3;
 export const REEL_HARD_DAILY_MAX = 2; // strategy-params can ask for 1 or 2, never more
 export const SETTLE_AFTER_MINUTES = 10;
 export const GIVE_UP_SETTLING_HOURS = 48;
+/** One TikTok post can take 20 minutes. It gets a run without the others, so it never delays them or their records. */
+const SLOW = 'tiktok';
+
+const freezeUnread = async () => {
+  throw new Error('nobody gave the lane a way to read it');
+};
 
 const HOUR_MS = 60 * 60 * 1000;
 /** What a failed record adds to the item; gone again when the piece turns out to be live. */
@@ -53,7 +59,7 @@ async function readRecords(dir, required) {
  * piece is sent per run, and none in a run that already posted a photo.
  * Pushes to `outcomes`; a thrown error is one outlet's outcome, never the run's.
  */
-export async function runReelLane({ root, queued, now = new Date(), env = process.env, params, outcomes, adapters, photoPosted = false, sleep, log = console.log }) {
+export async function runReelLane({ root, queued, now = new Date(), env = process.env, params, outcomes, adapters, isFrozen = freezeUnread, photoPosted = false, sleep, log = console.log }) {
   const dirs = { posted: path.join(root, 'social', 'posted'), failed: path.join(root, 'social', 'failed') };
   const posted = await readRecords(dirs.posted, queued.length > 0);
   const failed = await readRecords(dirs.failed, queued.length > 0);
@@ -83,12 +89,10 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     report(OUTCOME.FAILED, item, platform, { attempts, error: reason });
   };
 
-  // 1. Settle what an earlier run left unclear. Reads only; runs with the switches off too.
-  for (const [file, record] of [...failed]) {
-    if (record.state !== 'unclear') continue;
+  const settleOne = async (file, record) => {
     const { platform, handle, attempts } = record;
     const age = (now.getTime() - Date.parse(record.lastAttemptAt)) / HOUR_MS;
-    if (age * 60 < SETTLE_AFTER_MINUTES) continue;
+    if (age * 60 < SETTLE_AFTER_MINUTES) return;
     const source = queued.find((q) => q.data.reelId === record.reelId)?.data;
     const item = without(record, FAILURE_FIELDS);
     const ctx = { item, env, sleep, log };
@@ -102,7 +106,13 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     } else if (look.state === 'absent') await fail(item, platform, attempts, 'the last try turned out not to be live, and no try is left');
     else if (age >= GIVE_UP_SETTLING_HOURS) await fail(item, platform, attempts, `it could not be found out in ${GIVE_UP_SETTLING_HOURS} h whether this is live (${clean(look.reason)}). It will not be sent again; check the account by hand`);
     else report(OUTCOME.SKIPPED, item, platform, { error: `held: it may be live on ${platform} and that could not be settled (${clean(look.reason)}). It is not sent again`, overdueHours: age });
-  }
+  };
+  const settle = async (wanted) => {
+    for (const [file, record] of [...failed]) if (record.state === 'unclear' && wanted(record.platform)) await settleOne(file, record);
+  };
+
+  // 1. Settle what an earlier run left unclear. Publishes nothing; runs with the switches off too.
+  await settle((platform) => platform !== SLOW);
 
   // 2. The queue, in order: news, dated, the rest.
   const today = utcDateOnly(now);
@@ -142,7 +152,7 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
       continue;
     }
 
-    const ready = [];
+    let ready = [];
     for (const platform of open) {
       const missing = await adapters[platform].missing(env);
       if (missing.length) report(OUTCOME.SKIPPED, item, platform, { error: `${platform} is not set up (missing ${missing.join(', ')}). The other outlets go on.`, overdueHours });
@@ -150,6 +160,13 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
       else ready.push(platform);
     }
     if (!ready.length) continue;
+    const others = ready.filter((p) => p !== SLOW);
+    if (others.length && ready.length > others.length) {
+      // Fewest tries first, so a failing outlet cannot keep TikTok waiting. A tie goes to the others.
+      const tries = (p) => recordOf(p)?.attempts ?? 0;
+      ready = Math.min(...others.map(tries)) <= tries(SLOW) ? others : [SLOW];
+      log(`social-poster: reel ${item.reelId} goes to ${ready.join(' and ')} in this run; the rest follows in a later one.`);
+    }
 
     let bytes;
     try {
@@ -167,8 +184,9 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     await withReelFile(bytes, async (file) => {
       for (const platform of ready) {
         const adapter = adapters[platform];
-        const ctx = { item, bytes, file, env, sleep, log };
-        const attempts = (recordOf(platform)?.attempts ?? 0) + 1;
+        const before = recordOf(platform);
+        const ctx = { item, bytes, file, env, sleep, log, isFrozen, previous: before?.handle };
+        const attempts = (before?.attempts ?? 0) + 1;
         let handle = null;
         let result = null;
         try {
@@ -180,12 +198,27 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
             continue;
           }
           const prepared = await adapter.prepare(ctx);
+          const frozen = await isFrozen().catch((err) => `unknown (${clean(err)})`);
+          if (frozen) throw Object.assign(new Error(frozen === true ? 'SOCIAL_FREEZE is set' : `SOCIAL_FREEZE is ${frozen}`), { code: 'FROZEN' });
           await recordFailed(item, platform, 'unclear', attempts, 'the run stopped during the publish call; the reel may be live', prepared);
           handle = prepared;
           result = await adapter.publish(ctx, handle);
           await recordPosted(item, platform, result);
         } catch (err) {
           const reason = clean(err);
+          if (err.code === 'FROZEN' && !err.ambiguous) {
+            // Not a failure of the piece: no try is spent, and the record is what it was.
+            const name = reelRecordName(item.reelId, platform);
+            if (before) {
+              await write('failed', name, before);
+              failed.set(name, before);
+            } else {
+              await rm(path.join(dirs.failed, name), { force: true });
+              failed.delete(name);
+            }
+            report(OUTCOME.SKIPPED, item, platform, { error: `not posted: ${reason}`, overdueHours });
+            break;
+          }
           if (handle && (result || err.ambiguous)) {
             // Live, or perhaps live: the unclear record stays and a later run settles it.
             const id = err.postId ?? result?.id;
@@ -193,7 +226,7 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
             report(OUTCOME.FAILED, item, platform, { attempts, unclear: true, error: `UNCLEAR, the reel may be live, and it is not sent again until that is settled: ${reason}` });
           } else if (attempts >= REEL_MAX_ATTEMPTS) await fail(item, platform, attempts, `failed ${attempts} time(s): ${reason}`);
           else {
-            await recordFailed(item, platform, 'retrying', attempts, reason);
+            await recordFailed(item, platform, 'retrying', attempts, reason, err.nextHandle ?? before?.handle);
             report(OUTCOME.RETRYING, item, platform, { attempts, error: sanitizeLastError(reason) });
           }
         }
@@ -201,4 +234,7 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     });
     await finishIfDone();
   }
+
+  // Looking TikTok up can take minutes as well, so only when this run sent nothing.
+  if (!sent) await settle((platform) => platform === SLOW);
 }

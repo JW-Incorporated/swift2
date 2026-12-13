@@ -336,6 +336,10 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           # TikTok, for reels only (docs/social/reels.md). Empty until the owner adds it.
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          # Read by the reel lane only, right before it publishes, to see a freeze
+          # set since this step started. The job token cannot read variables (403).
+          # The job has no timeout-minutes: one TikTok post can take 20 minutes.
+          FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
           SOCIAL_APPROVAL_KEY: ${{ secrets.SOCIAL_APPROVAL_KEY }}
         # No GH_TOKEN here any more (docs/social/RULINGS-SOCIAL.md A2): the poster is now
         # the sole approval-enforcement point and reads only the `approval`

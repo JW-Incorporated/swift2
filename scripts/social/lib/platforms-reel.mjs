@@ -9,13 +9,15 @@
 //
 // `state` is live | absent | unknown. `unknown` is never treated as absent. An
 // error with `ambiguous: true` means: it may be live, do not send it again.
-// ctx = { item, bytes, file, env, sleep, log }. Meta gets the verified bytes
+// ctx = { item, bytes, file, env, sleep, log, isFrozen, previous }. `previous` is
+// the handle of an earlier failed try. Meta gets the verified bytes
 // themselves, not an address, so the approved file is the file that is posted.
 import { existsSync } from 'node:fs';
 import { GRAPH_VERSION, parseResponse, publishContainer, publishFetch } from './platforms.mjs';
 import { definiteAnswerOrAmbiguous } from './platforms-video.mjs';
 import { waitForContainerReady } from './ig-container.mjs';
 import { mediaUrlFor } from './queue.mjs';
+import { downloadReel, withReelFile } from './reel-store.mjs';
 import { makeGraph, scrub } from './reply-sources.mjs';
 
 const GRAPH = `https://graph.facebook.com/${GRAPH_VERSION}`;
@@ -81,7 +83,7 @@ export const instagram = {
   },
   async prepare(ctx) {
     const { token, user } = igAuth(ctx);
-    const body = { media_type: 'REELS', upload_type: 'resumable', caption: ctx.item.body, cover_url: mediaUrlFor(ctx.item.media[0]), share_to_feed: true };
+    const body = { media_type: 'REELS', upload_type: 'resumable', caption: ctx.item.body, cover_url: ctx.coverUrl ?? mediaUrlFor(ctx.item.media[0]), share_to_feed: true };
     const { id, uri } = await graphPost(`${user}/media`, token, body, 'Instagram reel container');
     if (!id) throw new Error('Instagram returned no reel container id');
     await ruploadBytes(uri, token, ctx.bytes);
@@ -170,35 +172,52 @@ const tiktokModule = async () => (existsSync(TIKTOK_MODULE) ? import(TIKTOK_MODU
 /**
  * TikTok through lib/platforms-tiktok.mjs. An unclear post is never sent again.
  * When the error named the post, that post is read until it has its public
- * address; without a name it is held for a person.
+ * address. Otherwise a dry run with the same key looks it up: the module returns
+ * an earlier post instead of rehearsing. Finding none proves nothing, so then a
+ * person looks.
+ *
+ * Zernio keeps a refused post under its key, so after POST_FAILED the next try
+ * gets a new one. After any other refusal the key stays.
  */
 export function tiktokAdapter(load = tiktokModule) {
-  const send = async (ctx, dryRun) => {
+  const send = async (ctx, dryRun, { keyNo = 1 } = {}) => {
     const mod = await load();
     if (!mod) throw new Error('lib/platforms-tiktok.mjs is not there');
-    const { item, file, env, sleep, log } = ctx;
-    return mod.postTikTokVideo({ videoPath: file, caption: item.body, idempotencyKey: `reel:${item.reelId}:tiktok`, dryRun }, { fetch: globalThis.fetch, apiKey: env.ZERNIO_API_KEY, sleep, log });
+    const { item, file, env, sleep, log, isFrozen } = ctx;
+    const idempotencyKey = `reel:${item.reelId}:tiktok${keyNo > 1 ? `:${keyNo}` : ''}`;
+    return mod.postTikTokVideo({ videoPath: file, caption: item.body, idempotencyKey, dryRun }, { fetch: globalThis.fetch, apiKey: env.ZERNIO_API_KEY, sleep, log, isFrozen });
   };
   return {
     missing: async (env) => [...missingOf(['ZERNIO_API_KEY'])(env), ...((await load()) ? [] : ['scripts/social/lib/platforms-tiktok.mjs'])],
     find: async () => ({ state: 'absent' }),
-    prepare: async () => ({ idempotencyKey: 'fixed per piece' }),
+    prepare: async ({ previous }) => ({ keyNo: previous?.keyNo ?? 1 }),
     rehearse: (ctx) => send(ctx, true),
-    async publish(ctx) {
+    async publish(ctx, { keyNo = 1 } = {}) {
       let result;
       try {
-        result = await send(ctx, false);
+        result = await send(ctx, false, { keyNo });
       } catch (err) {
         // Only an explicit `uncertain: false` says that nothing was posted.
-        throw Object.assign(new Error(`TikTok${err.code ? ` (${err.code})` : ''}: ${scrub(err.message ?? err, ctx.env.ZERNIO_API_KEY)}`, { cause: err }), { ambiguous: err.uncertain !== false, postId: err.postId ?? null });
+        const refused = err.uncertain === false;
+        throw Object.assign(new Error(`TikTok${err.code ? ` (${err.code})` : ''}: ${scrub(err.message ?? err, ctx.env.ZERNIO_API_KEY)}`, { cause: err }), {
+          code: err.code,
+          ambiguous: !refused,
+          postId: err.postId ?? null,
+          nextHandle: { keyNo: refused && err.code === 'POST_FAILED' ? keyNo + 1 : keyNo },
+        });
       }
       if (!result?.postId) throw ambiguous('TikTok gave no post id');
       return { id: result.postId, url: result.publicUrl ?? null };
     },
-    settle: ({ env, sleep, log }, { postId } = {}) =>
+    settle: (ctx, { postId, keyNo } = {}) =>
       settled(async () => {
+        const { env, sleep, log } = ctx;
+        if (!postId) {
+          const found = await withReelFile(await downloadReel(ctx.item), (file) => send({ ...ctx, file }, true, { keyNo }));
+          return found?.postId ? { state: 'live', id: found.postId, url: found.publicUrl ?? null } : { state: 'unknown', reason: 'Zernio lists no post for this piece, which does not prove that there is none; look at the account' };
+        }
         const read = (await load())?.readTikTokStats;
-        if (!postId || !read) return { state: 'unknown', reason: 'TikTok cannot be checked from here; look at the account' };
+        if (!read) return { state: 'unknown', reason: 'TikTok cannot be checked from here; look at the account' };
         const { publicUrl, status } = await read({ postId }, { fetch: globalThis.fetch, apiKey: env.ZERNIO_API_KEY, sleep, log });
         return publicUrl ? { state: 'live', id: postId, url: publicUrl } : { state: 'unknown', reason: `the post is ${status ?? 'without a status'} and has no public address` };
       }),
