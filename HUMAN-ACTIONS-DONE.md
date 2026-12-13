@@ -9,15 +9,15 @@
 - #151 · 2026-12-12 · skip · Fix the build fleet that runs green but ships no dispatched work — "agent work, not an owner action: tracked in #6690, which stays open" · by cleanup
 - #163 · 2026-12-12 · skip · Add the two public Supabase secrets the social sensors read — "no longer needed: the sensor reads the public feed instead, and its issue #7389 is closed" · by cleanup
 - #186 · 2026-12-12 · done · #7505 has had no activity for 4 days — "owner said yes to option A in chat 2026-12-12 (recorded on #7505)" · by chat · <!-- marjorie-chase: 96h issue=7505 -->
-- #180 · 2026-12-12 · done · #7218 has had no activity for 4 days — "auto-closed: issue-closed 7218 passed 2026-12-12" · by auto-close · <!-- marjorie-chase: 96h issue=7218 -->
-- #178 · 2026-12-12 · done · #7153 has had no activity for 4 days — "auto-closed: issue-closed 7153 passed 2026-12-12" · by auto-close · <!-- marjorie-chase: 96h issue=7153 -->
-- #158 · 2026-12-12 · done · GitHub now blocks the workflows that judge social drafts and auto-merge content — "auto-closed: workflow-green auto-merge-content.yml pull_request_target passed 2026-12-12" · by auto-close
-- #153 · 2026-12-12 · done · Close or route Tree's 9 stuck draft PRs (stale-PR budget over for 26+ days) — "auto-closed: pr-closed passed 2026-12-12 for all nine listed PRs" · by auto-close
-- #149 · 2026-12-12 · done · Add SOCIAL_JUDGE_KEY to the social environment — "auto-closed: secret-exists SOCIAL_JUDGE_KEY social passed 2026-12-12" · by auto-close
-- #146 · 2026-12-12 · done · PR #5662 (expo bump) stuck red 10 days — "auto-closed: pr-closed 5662 passed 2026-12-12" · by auto-close
-- #140 · 2026-12-12 · done · #5900 has had no activity for 4 days — "auto-closed: issue-closed 5900 passed 2026-12-12" · by auto-close · <!-- marjorie-chase: 96h issue=5900 -->
-- #139 · 2026-12-12 · done · #5980 has had no activity for 4 days — "auto-closed: issue-closed 5980 passed 2026-12-12" · by auto-close · <!-- marjorie-chase: 96h issue=5980 -->
-- #134 · 2026-12-12 · done · #5538 has had no activity for 4 days — "auto-closed: issue-closed 5538 passed 2026-12-12" · by auto-close · <!-- marjorie-chase: 96h issue=5538 -->
+- #180 · 2026-12-12 · done · #7218 has had no activity for 4 days — "check passed 2026-12-12, closed by hand: issue-closed 7218" · by cleanup · <!-- marjorie-chase: 96h issue=7218 -->
+- #178 · 2026-12-12 · done · #7153 has had no activity for 4 days — "check passed 2026-12-12, closed by hand: issue-closed 7153" · by cleanup · <!-- marjorie-chase: 96h issue=7153 -->
+- #158 · 2026-12-12 · done · GitHub now blocks the workflows that judge social drafts and auto-merge content — "check passed 2026-12-12, closed by hand: workflow-green auto-merge-content.yml pull_request_target" · by cleanup
+- #153 · 2026-12-12 · done · Close or route Tree's 9 stuck draft PRs (stale-PR budget over for 26+ days) — "check passed 2026-12-12, closed by hand: pr-closed for all nine listed PRs" · by cleanup
+- #149 · 2026-12-12 · done · Add SOCIAL_JUDGE_KEY to the social environment — "check passed 2026-12-12, closed by hand: secret-exists SOCIAL_JUDGE_KEY social" · by cleanup
+- #146 · 2026-12-12 · done · PR #5662 (expo bump) stuck red 10 days — "check passed 2026-12-12, closed by hand: pr-closed 5662" · by cleanup
+- #140 · 2026-12-12 · done · #5900 has had no activity for 4 days — "check passed 2026-12-12, closed by hand: issue-closed 5900" · by cleanup · <!-- marjorie-chase: 96h issue=5900 -->
+- #139 · 2026-12-12 · done · #5980 has had no activity for 4 days — "check passed 2026-12-12, closed by hand: issue-closed 5980" · by cleanup · <!-- marjorie-chase: 96h issue=5980 -->
+- #134 · 2026-12-12 · done · #5538 has had no activity for 4 days — "check passed 2026-12-12, closed by hand: issue-closed 5538" · by cleanup · <!-- marjorie-chase: 96h issue=5538 -->
 - #185 · 2026-12-12 · skip · #7251 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7251 -->
 - #181 · 2026-12-12 · done · #6699 has had no activity for 4 days — "auto-closed: issue-closed 6699 passed 2026-12-12" · by auto-close · <!-- marjorie-chase: 96h issue=6699 -->
 - #159 · 2026-12-10 · skip · #6660 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6660 -->
