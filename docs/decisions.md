@@ -7,6 +7,24 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — Side projects paused until there is an audience
+
+**Decision (owner, in chat 2026-12-12).** Pause the merch side lanes, `merch-awin-sync`, Tidewatch's shadow report, the community scans and reply lanes, and over-the-air mobile releases on push. Keep `merch-official-sync`, the Tidewatch collector, `community-inbox`, `community-mailer` and manual mobile releases. The lanes, their switches, the reason and what each needs before resuming are in `docs/AUTOMATION.md` "Paused lanes".
+
+**Mechanism (Claude, reversible).** One repo variable per group, read by the workflow's own job (`if: vars.<SWITCH> == 'true'`), so unset means paused and every way of starting a lane is covered in one place. `AWARENESS_LANE_ENABLED` used to mean "on when unset"; it now means "paused when unset". `scripts/ops/lane-pause.mjs` reads the switch back from the workflow file for the home clock and the watchdog. A switch the reader was not given counts as running, so a wiring mistake keeps alerts instead of hiding them.
+
+**Official store sync.** A run that only re-confirmed the catalog no longer opens a PR. The `verifiedAt` stamps are still refreshed once they are 5 days old, because `merchProductJsonLd` stops publishing a product's price and stock at 7 days. So a timestamp-only PR can still appear, at most once every 5 days, and only when nothing real changed in between.
+
+**Parity.** `parity-gate` is a required check, so the workflow still runs and reports on every PR. Its path filter no longer counts web pages, API routes and social images the app does not render; web components and libraries still count, because the parity baselines are the only visual check on the shared reader.
+
+**Why.** About 26 visitors a week. These lanes ran green with no visible output and hid the ones that matter.
+
+**Alternatives.** Deleting the crons (several edits to resume, and it does not cover the clock or `workflow_run`); disabling workflows in the GitHub UI (no record in the repo).
+
+**Reversal.** `node scripts/ops/set-switch.mjs <SWITCH> true --reason "..."`.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.

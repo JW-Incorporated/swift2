@@ -33,6 +33,8 @@ permissions:
 
 jobs:
   draft:
+    # Paused 2026-12-12 unless AWARENESS_LANE_ENABLED is 'true' (docs/AUTOMATION.md "Paused lanes").
+    if: vars.AWARENESS_LANE_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

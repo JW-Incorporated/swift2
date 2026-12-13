@@ -4,13 +4,15 @@
 // 5-minute poll (primary) and watchdog.yml's backup job call this: for each
 // entry in clock-table.json it dispatches the workflow on main unless a
 // `schedule` or `workflow_dispatch` run started within minGapMinutes (an optional
-// `notBeforeUtc` "HH:MM" also holds the entry until that UTC time of day).
+// `notBeforeUtc` "HH:MM" also holds the entry until that UTC time of day). A lane
+// whose switch is off (lane-pause.mjs, from LANE_SWITCHES) is not dispatched.
 // One entry's gh error never stops the others; the script always exits 0.
 //
 //   GH_TOKEN=... node scripts/ops/clock-dispatch.mjs [--repo owner/name]
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { pausedBy } from './lane-pause.mjs';
 
 export const TABLE = JSON.parse(readFileSync(new URL('./clock-table.json', import.meta.url), 'utf8'));
 
@@ -23,6 +25,11 @@ export function dispatchOne(entry, { gh, repo, now, log }) {
   if (disabled) {
     log(`${workflow}: disabled${entry.disabledReason ? ` (${entry.disabledReason})` : ''}`);
     return 'disabled';
+  }
+  const pauseSwitch = pausedBy(workflow);
+  if (pauseSwitch) {
+    log(`${workflow}: paused on purpose (${pauseSwitch} is not "true") - not dispatched`);
+    return 'paused';
   }
   if (notBeforeUtc) {
     const [h, m] = notBeforeUtc.split(":").map(Number);

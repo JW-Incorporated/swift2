@@ -349,8 +349,23 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          LANE_SWITCHES: >-
+            MERCH_EXTRAS_ENABLED=${{ vars.MERCH_EXTRAS_ENABLED }}
+            MERCH_AWIN_SYNC_ENABLED=${{ vars.MERCH_AWIN_SYNC_ENABLED }}
+            TIDEWATCH_REPORT_ENABLED=${{ vars.TIDEWATCH_REPORT_ENABLED }}
+            AWARENESS_LANE_ENABLED=${{ vars.AWARENESS_LANE_ENABLED }}
+            COMMUNITY_REPLIES_ENABLED=${{ vars.COMMUNITY_REPLIES_ENABLED }}
+            COMMUNITY_CRAWL_ENABLED=${{ vars.COMMUNITY_CRAWL_ENABLED }}
         run: |
           set -euo pipefail
+          # Lanes paused by their switch (scripts/ops/lane-pause.mjs) are not checked:
+          # no alert, and named as paused so they never read as healthy.
+          PAUSED=$(node scripts/ops/lane-pause.mjs list) || PAUSED=""
+          PAUSED_NOTE=""
+          if [ -n "$PAUSED" ]; then
+            PAUSED_NOTE=$(echo "Paused on purpose, not checked (docs/AUTOMATION.md, Paused lanes):"; printf '%s\n' "$PAUSED" | sed 's/^/- /')
+            printf '%s\n' "$PAUSED_NOTE" >> "$GITHUB_STEP_SUMMARY"
+          fi
           WATCHED=""
           for F in .github/workflows/routine-*.yml \
                    .github/workflows/output-sampling.yml \
@@ -364,6 +379,7 @@ jobs:
             [ -f "$F" ] || continue
             WF=$(basename "$F")
             [ "$WF" = "routine-template.yml" ] && continue
+            if printf '%s\n' "$PAUSED" | cut -d' ' -f1 | grep -qxF "$WF"; then continue; fi
             MAXAGE=$(node scripts/watchdog/cron-maxage-hours.mjs "$F" 2>/dev/null) || {
               # Dispatch-only via the home clock (no cron to derive from): hourly alert runs, 6h floor; daily news triage and daily Tree draft, 30h.
               if [ "$WF" = "tidewatch-shadow-report.yml" ]; then MAXAGE=6; elif [ "$WF" = "routine-news-triage.yml" ] || [ "$WF" = "routine-tree-daily-draft.yml" ]; then MAXAGE=30; else continue; fi
@@ -393,6 +409,7 @@ jobs:
 
           if [ -z "$BROKEN" ]; then
             echo "All watched workflows are succeeding as of $(date -u +'%H:%M UTC')." > /tmp/alert-body.md
+            if [ -n "$PAUSED_NOTE" ]; then printf '\n%s\n' "$PAUSED_NOTE" >> /tmp/alert-body.md; fi
             scripts/watchdog/upsert-alert.sh close "$ALERT_TITLE" /tmp/alert-body.md
             echo "cadence OK"
           else
@@ -438,6 +455,13 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          LANE_SWITCHES: >-
+            MERCH_EXTRAS_ENABLED=${{ vars.MERCH_EXTRAS_ENABLED }}
+            MERCH_AWIN_SYNC_ENABLED=${{ vars.MERCH_AWIN_SYNC_ENABLED }}
+            TIDEWATCH_REPORT_ENABLED=${{ vars.TIDEWATCH_REPORT_ENABLED }}
+            AWARENESS_LANE_ENABLED=${{ vars.AWARENESS_LANE_ENABLED }}
+            COMMUNITY_REPLIES_ENABLED=${{ vars.COMMUNITY_REPLIES_ENABLED }}
+            COMMUNITY_CRAWL_ENABLED=${{ vars.COMMUNITY_CRAWL_ENABLED }}
           IS_DAILY: ${{ ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *') && '1' || '0' }}
         run: |
           set -euo pipefail
@@ -447,11 +471,21 @@ jobs:
           # health now). If the lookup itself fails, fall back to all.
           ACTIVE=$(gh workflow list --repo "$REPO" --all --limit 500 --json path,state \
             | node scripts/watchdog/scheduled-failures.mjs active) || ACTIVE=""
+          PAUSED=$(node scripts/ops/lane-pause.mjs list) || PAUSED=""
           for WF in $(node scripts/watchdog/scheduled-failures.mjs list); do
             if [ -n "$ACTIVE" ] && ! printf '%s\n' "$ACTIVE" | grep -qxF "$WF"; then
               continue
             fi
             ALERT_TITLE="Watchdog: ${WF} failed its last 2 scheduled runs"
+            # Paused by its switch: no new alert, and an open one closes as paused, not as recovered.
+            SWITCH=$(printf '%s\n' "$PAUSED" | awk -v wf="$WF" '$1 == wf { print $2 }')
+            if [ -n "$SWITCH" ]; then
+              if printf '%s\n' "$OPEN_TITLES" | grep -qxF "$ALERT_TITLE"; then
+                echo "\`${WF}\` is paused on purpose (\`${SWITCH}\` is not \`true\`). This is not a recovery: the failure returns if the lane is resumed unfixed. See docs/AUTOMATION.md, Paused lanes." > /tmp/alert-body.md
+                scripts/watchdog/upsert-alert.sh close "$ALERT_TITLE" /tmp/alert-body.md
+              fi
+              continue
+            fi
             # Per-event lists: an unfiltered list lets push/PR runs crowd out
             # the schedule/dispatch runs. Manual workflow_dispatch runs count
             # too (the clock's dispatches need to) — accepted trade-off.
@@ -1567,4 +1601,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          LANE_SWITCHES: >-
+            MERCH_EXTRAS_ENABLED=${{ vars.MERCH_EXTRAS_ENABLED }}
+            MERCH_AWIN_SYNC_ENABLED=${{ vars.MERCH_AWIN_SYNC_ENABLED }}
+            TIDEWATCH_REPORT_ENABLED=${{ vars.TIDEWATCH_REPORT_ENABLED }}
+            AWARENESS_LANE_ENABLED=${{ vars.AWARENESS_LANE_ENABLED }}
+            COMMUNITY_REPLIES_ENABLED=${{ vars.COMMUNITY_REPLIES_ENABLED }}
+            COMMUNITY_CRAWL_ENABLED=${{ vars.COMMUNITY_CRAWL_ENABLED }}
         run: node scripts/ops/clock-dispatch.mjs

@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   detect:
+    # Paused 2026-12-12 unless MERCH_AWIN_SYNC_ENABLED is 'true' (docs/AUTOMATION.md "Paused lanes").
+    if: vars.MERCH_AWIN_SYNC_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

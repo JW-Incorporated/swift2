@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
   authorFanmadeCatalog,
   authorOfficialCatalog,
+  catalogChange,
   moduleSource,
 } from './author-catalogs.mjs';
 
@@ -27,6 +28,33 @@ const official = {
   discoveredAt: fetchedAt,
   verifiedAt: fetchedAt,
 };
+
+describe('catalogChange', () => {
+  const now = Date.parse('2026-12-12T00:00:00Z');
+  const at = (days: number) => new Date(now - days * 86_400_000).toISOString();
+  const row = (id: string, days: number, extra = {}) => ({ ...official, sourceId: id, verifiedAt: at(days), ...extra });
+
+  it('ignores a run that only moved fresh timestamps, whatever the key order', () => {
+    const { item, ...rest } = row('1', 0);
+    expect(catalogChange([row('1', 4.9)], [{ ...rest, item }], now)).toBe('timestamps-only');
+  });
+  it('refreshes before the 7-day reader drops the price', () => {
+    expect(catalogChange([row('1', 5), row('2', 1)], [row('1', 0), row('2', 0)], now)).toBe('refresh');
+  });
+  it('an old row the sync no longer sees does not force a refresh', () => {
+    expect(catalogChange([row('1', 60), row('2', 1)], [row('1', 60), row('2', 0)], now)).toBe('timestamps-only');
+  });
+  it('an unreadable committed timestamp counts as due', () => {
+    expect(catalogChange([row('1', 1, { verifiedAt: 'x' })], [row('1', 0)], now)).toBe('refresh');
+  });
+  it('a price, stock, added or removed row is a real change', () => {
+    expect(catalogChange([row('1', 1)], [row('1', 0, { price: '$1.00' })], now)).toBe('content');
+    expect(catalogChange([row('1', 1)], [row('1', 0, { inStock: false })], now)).toBe('content');
+    expect(catalogChange([row('1', 1)], [row('1', 1), row('2', 0)], now)).toBe('content');
+    expect(catalogChange([row('1', 1), row('2', 1)], [row('1', 1)], now)).toBe('content');
+    expect(catalogChange([row('1', 1)], [row('1', 1)], now)).toBe('none');
+  });
+});
 
 describe('E4/E5 catalog authoring', () => {
   it('authors only direct, detector-verified official rows and adds an era only from a proven collection mapping', () => {

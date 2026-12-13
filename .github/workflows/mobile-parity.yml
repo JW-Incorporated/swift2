@@ -21,6 +21,8 @@ permissions:
 
 jobs:
   parity:
+    # A push whose release was skipped (push releases paused) changed nothing to check.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'skipped'
     runs-on: ubuntu-latest
     environment: ops
     env:
@@ -56,6 +58,7 @@ jobs:
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           EAS_BIN: eas
+          AUTO_RELEASE: ${{ vars.MOBILE_AUTO_RELEASE_ENABLED }}
         run: |
           set +e
           if [ -z "$EXPO_TOKEN" ]; then
@@ -64,7 +67,11 @@ jobs:
             exit 0
           fi
           node ../../scripts/mobile/check-parity.mjs | tee /tmp/parity.txt
-          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          code=${PIPESTATUS[0]}
+          # Production behind main is the expected state while push releases are
+          # paused. Every other finding still alerts.
+          if [ "$code" = "3" ] && [ "$AUTO_RELEASE" != "true" ]; then code=paused; fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
       - name: Raise or refresh the "diverged" alert
         if: steps.parity.outputs.code == '1'
         env:
@@ -102,8 +109,18 @@ jobs:
           echo "Parity check ran on $(date -u +'%Y-%m-%d %H:%M UTC') (result: behind main — see the \"$BEHIND_TITLE\" issue)." > /tmp/recovered.md
           scripts/watchdog/upsert-alert.sh close "$UNCHECKED_TITLE" /tmp/recovered.md
           scripts/watchdog/upsert-alert.sh close "$DIVERGED_TITLE" /tmp/recovered.md
+      - name: Releases paused (behind main on purpose)
+        if: steps.parity.outputs.code == 'paused'
+        env:
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+        run: |
+          echo "Mobile push releases are paused (MOBILE_AUTO_RELEASE_ENABLED is not true), so production is behind main on purpose. iOS and Android agree with each other. See docs/AUTOMATION.md, Paused lanes." | tee /tmp/paused.md >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::Mobile push releases are paused; production is behind main on purpose."
+          for title in "$BEHIND_TITLE" "$DIVERGED_TITLE" "$UNCHECKED_TITLE"; do
+            scripts/watchdog/upsert-alert.sh close "$title" /tmp/paused.md
+          done
       - name: Raise or refresh the "could not run" alert
-        if: steps.parity.outputs.code != '0' && steps.parity.outputs.code != '1' && steps.parity.outputs.code != '3'
+        if: steps.parity.outputs.code != 'paused' && steps.parity.outputs.code != '0' && steps.parity.outputs.code != '1' && steps.parity.outputs.code != '3'
         env:
           DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
         run: |
@@ -133,5 +150,5 @@ jobs:
           scripts/watchdog/upsert-alert.sh close "$UNCHECKED_TITLE" /tmp/alert-body.md
           scripts/watchdog/upsert-alert.sh close "$BEHIND_TITLE" /tmp/alert-body.md
       - name: Fail the run when diverged
-        if: steps.parity.outputs.code != '0'
+        if: steps.parity.outputs.code != '0' && steps.parity.outputs.code != 'paused'
         run: exit 1

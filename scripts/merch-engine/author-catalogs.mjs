@@ -181,6 +181,36 @@ export function authorFanmadeCatalog({ curation = [], verifiedAt = new Date().to
   };
 }
 
+// merchProductJsonLd (packages/content-enrichment/src/merch.ts) drops a
+// product's price and stock from the page once `verifiedAt` is over 7 days old.
+// So a re-check that found nothing new is not committed until the committed
+// timestamps reach this age, two days before that reader gives up on them.
+export const VERIFIED_REFRESH_DAYS = 5;
+
+const contentOf = (row) =>
+  JSON.stringify(Object.entries(row).filter(([key]) => key !== 'verifiedAt').sort(([a], [b]) => (a < b ? -1 : 1)));
+
+/**
+ * Why the catalog file should change: `content` (a real difference), `refresh`
+ * (only timestamps, but a committed one is due), `timestamps-only` (leave the
+ * file alone) or `none`. Rows the sync no longer sees keep their old timestamp
+ * in both catalogs, so they never force a refresh.
+ */
+export function catalogChange(before, after, now = Date.now()) {
+  const old = new Map(before.map((row) => [row.sourceId, row]));
+  if (old.size !== after.length) return 'content';
+  let oldest = Infinity;
+  for (const row of after) {
+    const prior = old.get(row.sourceId);
+    if (!prior || contentOf(prior) !== contentOf(row)) return 'content';
+    if (prior.verifiedAt === row.verifiedAt) continue;
+    const at = Date.parse(prior.verifiedAt);
+    oldest = Math.min(oldest, Number.isFinite(at) ? at : 0);
+  }
+  if (oldest === Infinity) return 'none';
+  return now - oldest >= VERIFIED_REFRESH_DAYS * 86_400_000 ? 'refresh' : 'timestamps-only';
+}
+
 export function moduleSource(exportName, catalog) {
   if (!/^[A-Z_]+$/.test(exportName)) throw new Error('export name must be uppercase snake case');
   if (!Array.isArray(catalog)) throw new Error('catalog must be an array');
@@ -239,8 +269,10 @@ async function main() {
       verifiedAmazonTwins,
       currentCatalog,
     });
-    await writeModule(officialOut, 'OFFICIAL', result.catalog);
+    const change = catalogChange(currentCatalog, result.catalog);
+    if (change === 'content' || change === 'refresh') await writeModule(officialOut, 'OFFICIAL', result.catalog);
     summary.official = {
+      change,
       authored: result.catalog.length,
       rejected: result.rejected.length,
       ...result.summary,

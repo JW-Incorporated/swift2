@@ -371,7 +371,7 @@ describe('workflow wiring', () => {
   });
   it('is also dispatched by bot-chat-poll (primary) and watchdog (backup) via the one throttled clock script', () => {
     const poll = readFileSync(path.join(root, '.github/workflows/bot-chat-poll.yml'), 'utf8');
-    expect(poll).toMatch(/if: always\(\)\n {8}env:\n {10}GH_TOKEN: \$\{\{ github.token \}\}\n {10}REPO: \$\{\{ github.repository \}\}\n {8}run: node scripts\/ops\/clock-dispatch.mjs/);
+    expect(poll).toMatch(/if: always\(\)\n {8}env:\n {10}GH_TOKEN: \$\{\{ github.token \}\}\n {10}REPO: \$\{\{ github.repository \}\}\n(?: {10}LANE_SWITCHES: >-\n(?: {12}\S+=.*\n)+)? {8}run: node scripts\/ops\/clock-dispatch.mjs/);
     expect(poll).toMatch(/^ {2}actions: write/m);
     const wd = readFileSync(path.join(root, '.github/workflows/watchdog.yml'), 'utf8');
     const job = wd.slice(wd.indexOf('  triage-sweep-dispatch:'));
