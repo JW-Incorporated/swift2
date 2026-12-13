@@ -203,7 +203,7 @@ per project in `mcr.microsoft.com/playwright:v1.63.0-noble` (keep the tag equal
 to the installed `@playwright/test` version). Triggers: `packages/ui/**`,
 `packages/content/**`, `packages/content-enrichment/**`, `packages/experience/**`,
 `scripts/sync-longlive-content.mjs`, `scripts/parity/**` (incl. the fixture), `apps/web/**`, `apps/mobile/dom/**`,
-`apps/mobile/parity-entry/**`, `e2e/parity/**` and the harness files. Linux
+`apps/mobile/metro/**`, `apps/mobile/parity-entry/**`, `e2e/parity/**` and the harness files. Linux
 only.
 
 **The gate.** The workflow runs on every pull request (no top-level `paths:`),

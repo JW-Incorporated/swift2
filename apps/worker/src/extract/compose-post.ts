@@ -5,7 +5,8 @@
 // "Fresh-draft checks"): a draft whose only gate trips are advisory keeps itself
 // as the fallback, judged as before, if its rewrite does not publish.
 
-import { evaluateCurrentItemWriting, factGrounding, isAdvisoryDraftReason, leadFlags, type DraftCheckHit } from '@swift2/shared';
+import { evaluateCurrentItemWriting, factGrounding, isAdvisoryDraftReason, type DraftCheckHit } from '@swift2/shared';
+import { leadFlags } from '@swift2/shared/current-item-lead';
 import type { ContextPack } from './context-pack';
 import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORES, type JudgeDimension } from './judge-prompt';
 import { judgeWriting } from './judge-client';

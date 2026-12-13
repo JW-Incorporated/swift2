@@ -213,6 +213,10 @@ launch re-downloads the bundle and does one update check.
 
 CI (`node scripts/parity/size-check.mjs`, right after the two `expo export` steps) totals the uncompressed bytes of every file in each platform's export dir (`apps/mobile/dist-ios`, `dist-android`: Hermes bundle, assets, any DOM `www.bundle`; `metadata.json` excluded) and fails the PR if either platform grows more than 15% over `e2e/parity/size-baseline.json`. It is a proxy for update download growth, not the exact payload: the JS bundle is re-downloaded in full on every update, assets only when their hash changes. It runs in both build-full and build-content (seed changes regenerate code in the bundle).
 
+Metro does not tree-shake, so an import from a package's barrel ships the whole package. Two build-time rules in `apps/mobile/metro/` keep that out of the app: `lucide-per-icon.js` (Babel plugin) turns `import { X } from 'lucide-react'` into one import per icon, and `metro.config.js` points zod's translations at an English-only file. Together with moving `leadFlags` out of the `@swift2/shared` barrel they took the iOS export from 10.30 MB (+13.8%) to 7.70 MB (-15.0%) on 2026-12-12. Add icons and zod schemas as usual; nothing in `packages/ui` has to know. Worker-only helpers go behind their own `@swift2/shared/<name>` export, not in the barrel.
+
+When comparing two checkouts locally, pass `--clear` and give each its own `TEMP`: Metro's cache is shared across worktrees and can serve one checkout's files to the other.
+
 To accept an intentional jump: run both exports with `--output-dir dist-ios` / `dist-android` in `apps/mobile`, then `node scripts/parity/size-check.mjs --update` and commit the baseline in the same PR.
 
 ## When the parity check fails
