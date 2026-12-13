@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   CURRENT_ITEM_QUALITY_THRESHOLDS,
   IMAGE_HOST_ALLOWLIST,
@@ -102,6 +102,20 @@ describe('isAllowlistedImageHost', () => {
 
   it("rejects AOL's article images, which do not say who supplied them", () => {
     expect(isAllowlistedImageHost('https://hermes.media.static.aol.com/media/2026/07/14/a/b.jpg')).toBe(false);
+  });
+
+  it("rejects a refused outlet's picture on Yahoo's servers and takes another supplier's", () => {
+    expect(isAllowlistedImageHost('https://media.zenfs.com/en/us_magazine_896/a4a28013')).toBe(false);
+    expect(isAllowlistedImageHost('https://s.yimg.com/lo/mysterio/api/5cd0/lightyear_networkapi/resizefill_w976%3Bquality_80/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpage_six_articles_559%2Fe2c3.jpg')).toBe(false);
+    expect(isAllowlistedImageHost('https://media.zenfs.com/en/people_218/c537ab3e')).toBe(true);
+  });
+
+  it('rejects an address over 4,096 characters without parsing it', () => {
+    const parse = vi.spyOn(globalThis, 'URL');
+    expect(isAllowlistedImageHost('https://www.people.com/'.padEnd(4097, 'a'))).toBe(false);
+    expect(parse).not.toHaveBeenCalled();
+    parse.mockRestore();
+    expect(isAllowlistedImageHost('https://www.people.com/'.padEnd(4096, 'a'))).toBe(true);
   });
 
   it('every bare allowlist entry is actually checked by the function', () => {

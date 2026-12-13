@@ -34,8 +34,8 @@ const COPY_HOSTS: ReadonlySet<string> = new Set(['archive.org', 'archive.ph', 'a
 
 /** True for a host in `roots` or under one of them ("www.tmz.com" under "tmz.com"). */
 function hostUnder(host: string, roots: ReadonlySet<string>): boolean {
-  const labels = host.toLowerCase().replace(/\.$/, '').split('.');
-  return labels.some((_label, index) => roots.has(labels.slice(index).join('.')));
+  const name = host.toLowerCase().replace(/\.$/, '');
+  return [...roots].some((root) => name === root || name.endsWith(`.${root}`));
 }
 
 function isRefusedHost(host: string): boolean {
@@ -137,6 +137,38 @@ export function creditsRefusedOutlet(text: string | null | undefined): boolean {
 /** True when a credit line names a refused outlet, in any case: "via us weekly" is a credit as "via Us Weekly" is. */
 export function isRefusedCreditLine(credit: string | null | undefined): boolean {
   return mentionsAsSource(asText(credit), NAMED_ANY_CASE);
+}
+
+/** The longest image address read; real ones are a few hundred characters. */
+const IMAGE_URL_MAX = 4096;
+
+/** An address with its escapes undone, also where one address is escaped inside another. A malformed escape stays as written. */
+function unescaped(address: string): string {
+  let text = address;
+  for (let level = 0; level < 3; level++) text = text.replace(/%([0-7][0-9a-f])/gi, (_escape, code: string) => String.fromCharCode(parseInt(code, 16)));
+  return text;
+}
+
+/** The folders a picture on Yahoo's CDN is filed under. One is its supplier's name: "media.zenfs.com/en/us_magazine_896/...", "media.zenfs.com/en-US/homerun/elle_570/...". */
+function yahooFolders(address: string): string[] {
+  return address.split(/\bzenfs\.com(?::\d*)?(?=[/\\])/i).slice(1).flatMap((path) => path.split(/[?#]/)[0]!.split(/[/\\]/).slice(0, -1).filter(Boolean));
+}
+
+/**
+ * True for an image a refused outlet hosts or supplied: on its own server, behind a resizing proxy that
+ * carries its address, or on Yahoo's CDN under its name. An address too long to be real is refused unread. The seed gate and the news worker both use this one.
+ */
+export function isRefusedImageUrl(url: string | null | undefined): boolean {
+  const written = asText(url);
+  if (written.length > IMAGE_URL_MAX) return true;
+  const address = unescaped(written);
+  return isRefusedUrl(written) || address.split(/(?=https?:[/\\])/i).some(isRefusedUrl)
+    || yahooFolders(address).some((folder) => isRefusedUrl(folder) || isRefusedCreditLine(folder.replace(/[_.-]+/g, ' ')));
+}
+
+/** The image address, or undefined when there is none or it is a refused outlet's picture. */
+export function withoutRefusedImage(url: string | null | undefined): string | undefined {
+  return url && !isRefusedImageUrl(url) ? url : undefined;
 }
 
 /** True when the source's link or its outlet name belongs to a refused outlet. A Google News link names the publisher only. */

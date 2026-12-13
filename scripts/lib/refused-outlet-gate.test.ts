@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import {
   REFUSED_PHOTO_LEGACY,
   isCitingSeedFile,
-  isRefusedImageUrl,
   refusedCitingFindings,
   refusedOutletFindings,
   refusedPhotoMessage,
@@ -14,6 +13,7 @@ import {
 import { loadSeedFiles } from './wikimedia-original-gate.mjs';
 import { CONFIG } from '../content-engine/config.mjs';
 import { IMAGE_HOST_ALLOWLIST } from '../../packages/shared/src/current-item-image-hosts.ts';
+import { isRefusedImageUrl } from '../../packages/shared/src/refused-outlets.ts';
 
 describe('REFUSED_PHOTO_LEGACY only ever shrinks', () => {
   // It reached zero on 2026-12-13. A line added to make a build green fails here.
@@ -156,37 +156,6 @@ describe('refusedSourceReason', () => {
     const source = { outlet: 'Some Site', source_url: 'https://www.tmz.com/2026/01/01/a-story/' };
     expect(refusedSourceReason(source)).toBeNull();
     expect(refusedSourceReason(source, 'source_url')).toContain('links a refused outlet');
-  });
-});
-
-describe('isRefusedImageUrl', () => {
-  it.each([
-    ['its own server', 'https://imagez.tmz.com/image/ab/4by3/2026/01/01/ab_md.jpg'],
-    ['its media subdomain', 'https://media.hollywoodlife.com/uploads/2020/05/a.jpg'],
-    ["Yahoo's CDN, filed under its name", 'https://media.zenfs.com/en/us_magazine_896/a4a28013'],
-    ["Yahoo's CDN, filed under its articles", 'https://media.zenfs.com/en/page_six_articles_559/89c5d1c1'],
-    ["Yahoo's CDN, filed under its site", 'https://media.zenfs.com/en/hollywoodlife_com_1/89c5d1c1'],
-    ["Yahoo's CDN, filed under a desk of it", 'https://media.zenfs.com/en/page_six_hollywood_897/89c5d1c1'],
-    ["AOL's share of that CDN", 'https://media.zenfs.com/en/aol_us_weekly_articles_12/89c5d1c1'],
-    [
-      "Yahoo's resizer around that address",
-      'https://s.yimg.com/lo/mysterio/api/5cd0/lightyear_networkapi/resizefill_w976%3Bquality_80/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpage_six_articles_559%2Fe2c3.jpg',
-    ],
-    ['a resizer around its own server', 'https://s.yimg.com/api/res/1.2/x/https%3A%2F%2Fpagesix.com%2Fwp-content%2Fa.jpg'],
-  ])('refuses %s', (_, url) => {
-    expect(isRefusedImageUrl(url)).toBe(true);
-  });
-
-  it.each([
-    ['an established supplier on the same CDN', 'https://media.zenfs.com/en/people_218/c537ab3e'],
-    ["that supplier through AOL's share", 'https://media.zenfs.com/en/aol_people_articles_471/b390e38e'],
-    ['the New York Post', 'https://nypost.com/wp-content/uploads/sites/2/2026/01/a.jpg'],
-    ['The Sun', 'https://www.thesun.co.uk/wp-content/uploads/2026/01/a.jpg'],
-    ['Just Jared', 'https://www.justjared.com/wp-content/uploads/2026/01/a.jpg'],
-    ['a malformed escape', 'https://example.com/100%.jpg'],
-    ['no address', undefined],
-  ])('passes %s', (_, url) => {
-    expect(isRefusedImageUrl(url)).toBe(false);
   });
 });
 
