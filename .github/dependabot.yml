@@ -35,6 +35,9 @@ updates:
       - dependency-name: "@react-native-*/*"
       - dependency-name: "react"
       - dependency-name: "react-dom"
+      # Releases redraw icons the site uses, so a bump changes how it looks and needs
+      # new parity baselines (#7095 sat red over this). Bumped by hand.
+      - dependency-name: "lucide-react"
     groups:
       # Playwright is pinned to the parity container image and version guard in
       # .github/workflows/parity.yml (image tag + `npx playwright --version` check,
