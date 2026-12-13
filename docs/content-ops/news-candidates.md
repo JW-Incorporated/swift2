@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 100
+
+## Taylor Swift's Golden Globe nomination faces scrutiny following report
+
+- first seen: 2026-12-13 16:51 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's nomination for a Golden Globe has come under scrutiny following an early report, prompting discussions around the circumstances of her nomination.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swifts-golden-globe-nomination-160853541.html
 
 ## Taylor Swift Celebrates Her 37th Birthday Reflecting on Her Career
 
@@ -222,14 +230,6 @@ Stories: 101
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-lights-she-receives-180036182.html
 
-## Taylor Swift's Birthday Celebration Scheduled at Rock & Roll Hall of Fame
-
-- first seen: 2026-12-12 17:11 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A birthday celebration for Taylor Swift is taking place this weekend at the Rock & Roll Hall of Fame in Cleveland. Fans can look forward to an exciting event honoring the artist.
-- sources:
-  - [unverified] WKYC — https://www.wkyc.com/article/entertainment/music/rock-hall/taylor-swift-cleveland-rock-and-roll-hall-of-fame-birthday-celebration/95-9ff0db2e-63b9-4846-8430-0f1fb0c4040d
-
 ## Taylor Swift Could Win First Golden Globe After Five Nominations
 
 - first seen: 2026-12-12 17:11 UTC | category: music | importance: 7
@@ -253,6 +253,14 @@ Stories: 101
 - summary: Taylor Swift was spotted at the Chiefs WAGs party wearing a $4,400 dress by Alexander McQueen. The event showcases her fashion choices and presence in the NFL community.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-wears-4-400-151929192.html
+
+## Taylor Swift's Birthday Celebration Scheduled at Rock & Roll Hall of Fame
+
+- first seen: 2026-12-12 17:11 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A birthday celebration for Taylor Swift is taking place this weekend at the Rock & Roll Hall of Fame in Cleveland. Fans can look forward to an exciting event honoring the artist.
+- sources:
+  - [unverified] WKYC — https://www.wkyc.com/article/entertainment/music/rock-hall/taylor-swift-cleveland-rock-and-roll-hall-of-fame-birthday-celebration/95-9ff0db2e-63b9-4846-8430-0f1fb0c4040d
 
 ## Taylor Swift Discussed in Context of Narcissistic Abuse
 
@@ -309,7 +317,7 @@ Stories: 101
 - verification_status: corroborated | source_count: 5
 - summary: Max Strus shares the story behind his unintentional placement behind Taylor Swift at Travis Kelce's suite during an event, revealing the circumstances that led to his unexpected proximity to the pop star.
 - sources:
-  - [established] CNN — https://www.cnn.com/2026/12/12/entertainment/travis-kelce-taylor-swift-pregnancy-rumors
+  - [established] CNN — https://edition.cnn.com/2026/12/12/entertainment/travis-kelce-taylor-swift-pregnancy-rumors
   - [unverified] New York Daily News — https://www.nydailynews.com/2026/12/12/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/
   - [unverified] New York Post — https://nypost.com/2026/12/12/sports/travis-kelces-cryptic-response-to-video-discussing-taylor-swifts-pregnancy-rumors/
   - [unverified] PinkNews — https://www.thepinknews.com/2026/12/12/taylor-swift-pregnancy-2026/
@@ -839,19 +847,3 @@ Stories: 101
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74679287/taylor-swift-black-dresses-easter-egg/
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-makes-her-third-162138580.html
-
-## Taylor Swift Wears Bejeweled Bib Dress to Holiday Party
-
-- first seen: 2026-12-10 16:25 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was spotted wearing a holiday party dress featuring a bejeweled bib, as reported by Vogue. The outfit highlights Swift's fashion choices during the festive season.
-- sources:
-  - [established] Vogue — https://www.vogue.com/article/taylor-swift-holiday-party-dress-came-with-a-jeweled-bib-2026-12-10
-
-## Randy Newman Unveils New Song Inspired by Taylor Swift
-
-- first seen: 2026-12-10 16:25 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Randy Newman has released a new song that draws inspiration from Taylor Swift. The debut was reported by Stereogum.
-- sources:
-  - [established] Stereogum — Taylor Swift tag — https://stereogum.com/2534481/randy-newman-debuts-new-song-about-taylor-swift/music/
