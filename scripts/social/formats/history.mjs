@@ -37,7 +37,8 @@ export function readItems(root) {
   }));
 }
 
-function fromItem(item) {
+/** A queue item or a record as the history keeps it. */
+export function fromItem(item) {
   const date = item.scheduledAt.slice(0, 10);
   const slide = item.slides?.[0];
   return {

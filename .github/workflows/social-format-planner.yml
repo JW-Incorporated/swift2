@@ -1,0 +1,191 @@
+# Daily stories and the weekly carousel that choose themselves, and the drafts of both planners.
+# No LLM. Posts nothing, approves nothing, merges nothing.
+#
+# WHAT IT DOES. Once a day scripts/social/formats/make.mjs chooses a story for tomorrow and the day
+# after, and once a week a carousel, from the site's archive; draws and checks them. Each piece then
+# becomes ONE draft PR on a tree/draft/ branch, where the judge and the owner's approval take over.
+# When the reel planner has finished, its reels become drafts the same way (job `reels`): only then
+# is a reel's video put into the store, which is public.
+#
+# SAFE TO REPEAT. The cron and the home clock (scripts/ops/clock-table.json) both start it. Runs wait
+# for each other, and what has a draft PR, open or closed, is not made again. Whether anything is due
+# is decided before a browser is installed.
+#
+# OFF unless the repo variable SOCIAL_FORMAT_PLANNER_ENABLED is exactly `true`, and nothing is opened
+# before the owner accepts the plan (docs/social/format-planner.md). `rehearse` by hand needs no
+# switch: it only uploads what it made. This repo is public, so anyone with a GitHub login can
+# download that artifact.
+#
+# WATCHED by watchdog.yml (check-format-planner.mjs). RETIRE WHEN somebody chooses these pieces again.
+name: social-format-planner
+run-name: social-format-planner (${{ github.event_name == 'workflow_run' && 'reels' || inputs.mode || 'make' }})
+
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_run:
+    workflows: [social-reel-planner]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'rehearse: make the pieces and only upload them. make: what the schedule does'
+        type: choice
+        options: [rehearse, make]
+        default: rehearse
+
+permissions:
+  contents: read
+
+concurrency:
+  group: social-format-planner-${{ github.event_name == 'workflow_run' && 'reels' || inputs.mode || 'make' }}
+  cancel-in-progress: false
+
+jobs:
+  make:
+    if: vars.SOCIAL_FORMAT_PLANNER_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'make') || (github.ref == 'refs/heads/main' && inputs.mode == 'rehearse')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      pull-requests: read # the names of earlier drafts are the planner's memory
+    outputs:
+      ids: ${{ steps.make.outputs.ids }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REHEARSE: ${{ inputs.mode == 'rehearse' && '--rehearse' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-repo
+        with:
+          npm-ci: 'true'
+
+      - name: Write the content bundle the checks read
+        run: npm run sync:content --silent
+
+      - name: Is anything due?
+        id: due
+        run: |
+          set -euo pipefail
+          node scripts/social/formats/make.mjs --due $REHEARSE | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Install Playwright chromium
+        if: steps.due.outputs.due == 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Make what is due
+        id: make
+        if: steps.due.outputs.due == 'true'
+        run: |
+          set -euo pipefail
+          node scripts/social/formats/make.mjs --out "$RUNNER_TEMP/formats" $REHEARSE | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Hand the pieces over
+        if: ${{ !cancelled() && steps.make.conclusion != 'skipped' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.mode == 'rehearse' && 'formats-rehearsal' || 'formats' }}
+          path: ${{ runner.temp }}/formats
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Which of the reel planner's new reels may become drafts. A rehearsal of that planner never counts:
+  # its own runs are the scheduled ones and those named "(make)".
+  reels:
+    if: vars.SOCIAL_FORMAT_PLANNER_ENABLED == 'true' && github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'schedule' || endsWith(github.event.workflow_run.display_title, '(make)'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      ids: ${{ steps.reels.outputs.ids }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-repo
+        with:
+          npm-ci: 'true'
+      - name: Write the content bundle the checks read
+        run: npm run sync:content --silent
+
+      - name: Read the reels of that run
+        id: reels
+        run: |
+          set -euo pipefail
+          NAMES=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[].name')
+          if ! grep -qx "reels-$RUN_ID" <<< "$NAMES"; then
+            echo "That run made no reel." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "reels-$RUN_ID" --dir "$RUNNER_TEMP/pieces"
+          node scripts/social/formats/place.mjs reels --dir "$RUNNER_TEMP/pieces" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # A job of its own, so the token that can push is never near the browser.
+  open:
+    needs: [make, reels]
+    if: ${{ !cancelled() && inputs.mode != 'rehearse' && (needs.make.outputs.ids || needs.reels.outputs.ids || '[]') != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # a reel's video goes into the store, a release of this repo
+      actions: read
+      pull-requests: read
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        id: ${{ fromJSON(needs.make.outputs.ids || needs.reels.outputs.ids || '[]') }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ID: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-repo
+        with:
+          token: ${{ secrets.SOCIAL_POSTER_PAT }}
+          npm-ci: 'true'
+
+      - name: Write the content bundle the checks read
+        run: npm run sync:content --silent
+
+      - name: Fetch the pieces
+        env:
+          RUN_ID: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || github.run_id }}
+          NAME: ${{ github.event_name == 'workflow_run' && format('reels-{0}', github.event.workflow_run.id) || 'formats' }}
+        run: gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$NAME" --dir "$RUNNER_TEMP/pieces"
+
+      - name: ffprobe, which checks a reel before it is stored
+        if: github.event_name == 'workflow_run'
+        run: |
+          set -euo pipefail
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          fi
+
+      - name: Put the piece into the checkout
+        id: put
+        run: node scripts/social/formats/place.mjs put --dir "$RUNNER_TEMP/pieces" --id "$ID"
+
+      # GitHub starts the required checks only for a PR of a real account, and the judge only takes Tree's.
+      - name: Open its draft PR
+        uses: ./.github/actions/commit-and-pr
+        with:
+          token: ${{ secrets.SOCIAL_POSTER_PAT }}
+          paths: ${{ steps.put.outputs.paths }}
+          branch: ${{ steps.put.outputs.branch }}
+          commit-message: ${{ steps.put.outputs.title }}
+          pr-title: ${{ steps.put.outputs.title }}
+          pr-body: ${{ steps.put.outputs.body }}
+          auto-merge: 'false'
+
+      # The label is how the planner finds the draft again; the sweep would add it within 15 minutes.
+      - name: Label it as a draft
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+          BRANCH: ${{ steps.put.outputs.branch }}
+        run: gh pr edit "$BRANCH" --repo "$GITHUB_REPOSITORY" --add-label social-draft

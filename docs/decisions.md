@@ -160,6 +160,14 @@ Details: `docs/social/carousels.md`.
 
 **Why.** The owner's 2026-12-12 go-ahead: every era and every story gets its own indexable, shareable page. **Not checked:** the Vercel plan's function allowance (spec §7). A crawler fetching every page daily adds about 25,000 invocations a month.
 
+## 2026-12-13 — Stories and carousels choose themselves, and one workflow opens all planner drafts
+
+**Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** `social-format-planner.yml` chooses a daily story and a weekly carousel without a language model, and opens one draft PR per piece, also for the reels of the reel planner. At most 4 reels, 1 carousel and 5 stories a week. It is off, and opens nothing before the owner accepts the plan in `docs/social/reels.md`.
+
+**Why one PR per piece, one or two days ahead.** The daily clean-up closes drafts that wait longer, and one refused piece must not hold back another.
+
+**Why no ledger.** The names of the draft branches, also of closed PRs, already say what was made and refused. A list on `main` would need a PR of its own every day.
+
 ## 2026-12-13 — A piece the planner made needs no self-critique, but always the judge
 
 **Decision (Claude, reversible; not the owner's).** A reel, a carousel or a daily story may come without Tree's self-critique if it says openly that a script made it: `madeBy: "planner"`. Then the record of the independent judge, on exactly this content and with every score at the bar, is required in the draft check on the way to an approval, for every stamp (Tree's and the owner's), for the merge and for the post. A missing `SOCIAL_JUDGE_KEY` refuses it too.

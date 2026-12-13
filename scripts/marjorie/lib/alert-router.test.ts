@@ -43,6 +43,7 @@ describe('matchAlertTitle', () => {
     ['Watchdog: knowledge engine current-tier data is stale', 'knowledge-stale'],
     ['Watchdog: news pipeline holding every new item', 'news-pipeline-holding'],
     ['Watchdog: Facebook Page cross-post keeps failing', 'facebook-crosspost-failing'],
+    ['Watchdog: the format planner needs a look', 'format-planner'],
   ];
 
   it.each(cases)('matches %s -> %s', (title, key) => {

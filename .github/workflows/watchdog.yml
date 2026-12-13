@@ -356,6 +356,7 @@ jobs:
             AWARENESS_LANE_ENABLED=${{ vars.AWARENESS_LANE_ENABLED }}
             COMMUNITY_REPLIES_ENABLED=${{ vars.COMMUNITY_REPLIES_ENABLED }}
             COMMUNITY_CRAWL_ENABLED=${{ vars.COMMUNITY_CRAWL_ENABLED }}
+            SOCIAL_FORMAT_PLANNER_ENABLED=${{ vars.SOCIAL_FORMAT_PLANNER_ENABLED }}
         run: |
           set -euo pipefail
           # Lanes paused by their switch (scripts/ops/lane-pause.mjs) are not checked:
@@ -495,6 +496,7 @@ jobs:
             AWARENESS_LANE_ENABLED=${{ vars.AWARENESS_LANE_ENABLED }}
             COMMUNITY_REPLIES_ENABLED=${{ vars.COMMUNITY_REPLIES_ENABLED }}
             COMMUNITY_CRAWL_ENABLED=${{ vars.COMMUNITY_CRAWL_ENABLED }}
+            SOCIAL_FORMAT_PLANNER_ENABLED=${{ vars.SOCIAL_FORMAT_PLANNER_ENABLED }}
           IS_DAILY: ${{ ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *') && '1' || '0' }}
         run: |
           set -euo pipefail
@@ -1275,6 +1277,32 @@ jobs:
           echo "The check for withdrawn stories ran." > /tmp/withdrawn-check.md
           scripts/watchdog/upsert-alert.sh close "$GONE_SELF_TITLE" /tmp/withdrawn-check.md
 
+      # The planner of daily stories and carousels: its last run failed, it made
+      # nothing for days, or its themes run out (docs/social/format-planner.md).
+      # Says nothing while its switch is off. A check that breaks changes nothing.
+      - name: Format planner alarm
+        if: (!cancelled()) && ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SOCIAL_FORMAT_PLANNER_ENABLED: ${{ vars.SOCIAL_FORMAT_PLANNER_ENABLED }}
+        run: |
+          set -uo pipefail
+          ALERT_TITLE="Watchdog: the format planner needs a look"
+          STATUS=0
+          node scripts/watchdog/check-format-planner.mjs --alert-body /tmp/format-planner.md || STATUS=$?
+          if [ "$STATUS" -eq 1 ]; then
+            scripts/watchdog/upsert-alert.sh open "$ALERT_TITLE" /tmp/format-planner.md
+          elif [ "$STATUS" -eq 0 ]; then
+            scripts/watchdog/upsert-alert.sh close "$ALERT_TITLE" /tmp/format-planner.md
+          else
+            echo "::warning::check-format-planner.mjs exited $STATUS - the planner is unverified, not clear."
+          fi
+
       # docs/social/RULINGS-SOCIAL.md A6 — "a watchdog that reddens and emails when an
       # OPEN [BLOCKING] human action is older than 24h." Tonight's near-miss
       # (#56, the freeze, filed but not executed until a session caught it
@@ -1722,4 +1750,5 @@ jobs:
             AWARENESS_LANE_ENABLED=${{ vars.AWARENESS_LANE_ENABLED }}
             COMMUNITY_REPLIES_ENABLED=${{ vars.COMMUNITY_REPLIES_ENABLED }}
             COMMUNITY_CRAWL_ENABLED=${{ vars.COMMUNITY_CRAWL_ENABLED }}
+            SOCIAL_FORMAT_PLANNER_ENABLED=${{ vars.SOCIAL_FORMAT_PLANNER_ENABLED }}
         run: node scripts/ops/clock-dispatch.mjs

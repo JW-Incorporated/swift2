@@ -12,10 +12,10 @@ import { addDays, weekOf } from '../planner/plan.mjs';
 import { loadWorld, refused } from '../planner/world.mjs';
 import { VARIANTS, captionOf } from './captions.mjs';
 import { carouselId } from './history.mjs';
-import { THEMES } from './themes.mjs';
+import { THEME_REST_DAYS, THEMES } from './themes.mjs';
 import { roomFor } from './week.mjs';
 
-export const REST_DAYS = Object.freeze({ pair: 30, theme: 70, story: 60 });
+export const REST_DAYS = Object.freeze({ pair: 30, theme: THEME_REST_DAYS, story: 60 });
 /** Slides with a fact. With the cover and the end that is seven or eight, the most a carousel holds. */
 export const FACTS = Object.freeze({ min: 5, max: 6 });
 /** A summary longer than this is too much to read on a slide; then its first sentence, or only the headline. */
@@ -37,8 +37,7 @@ export async function loadPool({ archive, world } = {}) {
 }
 
 const rested = ({ history, posts }, date) => (story) =>
-  !history.pieces.some((p) => p.counts !== false && near(p.date, date, REST_DAYS.story) && p.stories.includes(story.id)) &&
-  !history.pieces.some((p) => p.kind === 'made' && near(p.date, date, REST_DAYS.story) && p.stories.includes(story.id)) &&
+  !history.pieces.some((p) => near(p.date, date, REST_DAYS.story) && p.stories.includes(story.id)) &&
   !recentUse(story, posts);
 
 export const noteOf = ({ lead }) => [lead, sentencesOf(lead)[0]].find((text) => text && text.length <= NOTE_MAX);
@@ -78,7 +77,7 @@ export function storyBriefs(date, ctx) {
 /** Up to six stories of a theme: one of each era first, then the best of the rest; told from the oldest to the newest. */
 export function storiesOf(theme, date, ctx) {
   const fits = ctx.stories.filter((s) => theme.categories.includes(s.category) && theme.title.test(s.title) && !theme.not?.test(s.title) && s.interest >= 0);
-  const good = oncePerEvent(fits.filter(rested(ctx, date)).map((s) => ({ ...s, id: s.id })));
+  const good = oncePerEvent(fits.filter(rested(ctx, date)));
   const eras = new Set();
   const ahead = good.filter((s) => !eras.has(s.eraId) && eras.add(s.eraId));
   return [...ahead, ...good.filter((s) => !ahead.includes(s))].slice(0, FACTS.max).sort((a, b) => isoOf(a.date).localeCompare(isoOf(b.date)));

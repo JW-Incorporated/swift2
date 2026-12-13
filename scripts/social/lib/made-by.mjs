@@ -4,9 +4,13 @@
 // draft check, for a stamp, for the merge and for the post (docs/decisions.md 2026-12-13).
 import { checkJudge } from './judge-rubric.mjs';
 import { hasOwnLane } from './reel-item.mjs';
+import { REEL_PLAN_ACCEPTED } from './reel-policy.mjs';
 
 export const PLANNER = 'planner';
 export const plannerMade = (item) => hasOwnLane(item) && item.madeBy === PLANNER;
+
+/** May a planner's piece of this kind become a draft? Until the owner accepts the plan nobody could approve it. */
+export const mayOpen = (kind, params) => REEL_PLAN_ACCEPTED && params.media.allowedKinds.includes(kind);
 
 /** Null when the item does not carry the field, so the ordinary critique rule applies; else what is wrong with it. */
 export function madeByIssues(item) {
