@@ -11,7 +11,7 @@ const dataUri = (file, type) => `data:${type};base64,${readFileSync(new URL(file
 export const ERA_ART = true;
 export const ERA = new Map(ERAS.map((era) => [era.id, era]));
 const FONTS = { Playfair: 'playfair-display.5d91eb5d', Inter: 'inter.c9407645', Type: 'special-elite.3cf06771', Script: 'dancing-script.5e08eb55' };
-const FACE = {
+export const FACE = {
   serif: 'font-family:Playfair;font-weight:700;letter-spacing:-.018em;line-height:1.04',
   sans: 'font-family:Inter;font-weight:800;letter-spacing:-.04em;line-height:1.02',
   mono: 'font-family:Type;font-weight:400;letter-spacing:-.03em;line-height:1.1',
@@ -24,7 +24,7 @@ const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 /** Straight quotes are for code; on a poster they look like a mistake. */
 const curly = (text) => String(text).replace(/(^|[\s([—–-])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s([—–“-])'(?=\S)/g, '$1‘').replace(/'/g, '’');
 /** A dash stays with the word before it, and a word with a hyphen stays whole. */
-const words = (text) => esc(curly(text)).replace(/ — /g, '&nbsp;— ').replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, (w) => `<span class="whole">${w}</span>`).replace(/ ([^\s<>]{1,9})$/, '&nbsp;$1');
+export const words = (text) => esc(curly(text)).replace(/ — /g, '&nbsp;— ').replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, (w) => `<span class="whole">${w}</span>`).replace(/ ([^\s<>]{1,9})$/, '&nbsp;$1');
 
 /** Slides of one era after another show other parts of the same picture: [size, focus]. */
 const erasOf = (slides) => [...new Set(slides.filter((s) => s.story).map((s) => s.eraId))];
@@ -36,8 +36,8 @@ const cropFor = (slides, index) => {
 };
 
 const ground = (era) => (ERA_ART ? `background-image:url(${dataUri(era.image.slice(1), 'image/png')});background-position:${FOCUS[era.id] ?? '50% 50%'}` : `background-image:linear-gradient(160deg,${era.theme.accent},${era.theme.bg})`);
-const art = (era, style = '') => `<div class="art" style="${ground(era)};${style}"></div>`;
-const fit = (html, { max, box, min = 40, cls = '', style = '' }) => `<div class="fit ${cls}" data-max="${max}" data-min="${min}" style="max-height:${box}px;${style}">${html}</div>`;
+export const art = (era, style = '') => `<div class="art" style="${ground(era)};${style}"></div>`;
+export const fit = (html, { max, box, min = 40, cls = '', style = '' }) => `<div class="fit ${cls}" data-max="${max}" data-min="${min}" style="max-height:${box}px;${style}">${html}</div>`;
 
 /** The site's timeline, laid on its side: one line through the whole carousel, a dot for every story. */
 function timeline(slides, at) {
@@ -61,7 +61,7 @@ function headline(slide, face, room) {
 
 const brand = (era, right = '') => `<div class="top"><span class="mark">Long Live</span><span class="right">${esc(right)}</span></div>`;
 const foot = '<div class="foot">Fan-made · longlivets.com</div>';
-const kicker = (text) => `<div class="kicker">${esc(text)}</div>`;
+export const kicker = (text) => `<div class="kicker">${esc(text)}</div>`;
 const strips = (eras) => eras.map((era, i) => {
   const w = 1080 / eras.length;
   const skew = 70;
@@ -88,12 +88,8 @@ const BODY = {
   },
 };
 
-/** The page for slide `index`. */
-export function pageFor(slides, index) {
-  const { width, height } = CAROUSEL_SIZE;
-  const slide = slides[index];
-  const { theme } = ERA.get(slide.eraId);
-  const body = BODY[slide.kind](slide, { slides, index });
+/** One page in the colors of `theme`; the daily stories (story/page.mjs) use it too. */
+export function documentFor({ size: { width, height }, theme, css = '', inner }) {
   return `<!doctype html><meta charset="utf-8"><style>
     ${Object.entries(FONTS).map(([name, file]) => `@font-face{font-family:${name};src:url(${dataUri(`fonts/${file}.woff2`, 'font/woff2')}) format('woff2');font-weight:100 900}`).join('')}
     *{box-sizing:border-box;margin:0}body{width:${width}px;height:${height}px;overflow:hidden;position:relative;--bg:${theme.bg};--ink:${theme.ink};--soft:${theme.inkSoft};--accent:${theme.accent};--small:${theme.accentText ?? theme.accent};--fg:${theme.accentFg ?? '#000'};background:var(--bg);color:var(--ink);font-family:Inter}
@@ -102,12 +98,18 @@ export function pageFor(slides, index) {
     .stack{position:absolute;left:72px;right:72px;display:flex;flex-direction:column;gap:22px}.fit{width:100%;text-wrap:balance;font-variant-numeric:lining-nums;text-shadow:0 0 40px var(--bg),0 2px 10px var(--bg)}.whole{white-space:nowrap}.big{color:var(--accent);margin:-6px 0 2px -6px}
     .kicker{align-self:flex-start;font:800 31px/1 Inter;letter-spacing:.02em;color:var(--fg);background:var(--accent);padding:15px 24px 16px;border-radius:999px}
     .note{font:500 37px/1.38 Inter;color:var(--soft);text-wrap:pretty}.pill{align-self:flex-start;margin-top:20px;font:800 44px/1 Inter;color:var(--fg);background:var(--accent);padding:28px 46px 30px;border-radius:999px}
-    .line{position:absolute;left:0;bottom:78px}.foot{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:600 25px/1 Inter;letter-spacing:.05em;color:var(--soft)}
-  </style><body>${body}${timeline(slides, index)}${foot}</body>`;
+    .line{position:absolute;left:0;bottom:78px}.foot{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:600 25px/1 Inter;letter-spacing:.05em;color:var(--soft)}${css}
+  </style><body>${inner}</body>`;
 }
 
-/** Runs in the page: sets every `.fit` as large as its box allows. Returns the texts that do not fit. */
-export function fitType() {
+/** The page for slide `index`. */
+export function pageFor(slides, index) {
+  const slide = slides[index];
+  return documentFor({ size: CAROUSEL_SIZE, theme: ERA.get(slide.eraId).theme, inner: `${BODY[slide.kind](slide, { slides, index })}${timeline(slides, index)}${foot}` });
+}
+
+/** Runs in the page: sets every `.fit` as large as its box allows. Returns the texts that do not fit, or stand outside `area`. */
+export function fitType({ top = 110, bottom = Infinity } = {}) {
   const bad = [];
   for (const node of globalThis.document.querySelectorAll('.fit')) {
     const box = Number.parseFloat(node.style.maxHeight);
@@ -116,6 +118,9 @@ export function fitType() {
     for (node.style.fontSize = `${size}px`; over() && size > Number(node.dataset.min); node.style.fontSize = `${size}px`) size -= 2;
     if (over()) bad.push(node.textContent);
   }
-  for (const node of globalThis.document.querySelectorAll('.stack')) if (node.getBoundingClientRect().top < 110) bad.push(`too tall: ${node.textContent.slice(0, 60)}`);
+  for (const node of globalThis.document.querySelectorAll('.stack')) {
+    const box = node.getBoundingClientRect();
+    if (box.top < top || box.bottom > bottom) bad.push(`too tall: ${node.textContent.slice(0, 60)}`);
+  }
   return bad;
 }

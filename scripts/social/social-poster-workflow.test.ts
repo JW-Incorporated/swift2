@@ -180,6 +180,8 @@ describe('social-poster.yml — the carousel switch', () => {
     const step = wf.slice(wf.indexOf('- name: Post due queue items'), wf.indexOf('\n      - name:', wf.indexOf('- name: Post due queue items') + 1));
     expect(step).toContain('          SOCIAL_CAROUSEL_ENABLED: ${{ vars.SOCIAL_CAROUSEL_ENABLED }}');
     expect(wf.split('SOCIAL_CAROUSEL_ENABLED').length - 1).toBe(2);
+    expect(step).toContain('          SOCIAL_STORIES_ENABLED: ${{ vars.SOCIAL_STORIES_ENABLED }}');
+    expect(wf.split('SOCIAL_STORIES_ENABLED').length - 1).toBe(2);
   });
 });
 

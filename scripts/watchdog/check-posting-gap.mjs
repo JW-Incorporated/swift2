@@ -26,6 +26,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runMain } from '../lib/cli.mjs';
 import { post } from '../marjorie/lib/discord.mjs';
+import { isStoryItem } from '../social/lib/story-item.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const ROOT = join(HERE, '..', '..');
@@ -66,7 +67,9 @@ export function readPostedTimestamps(dir = POSTED_DIR, { readDir = readdirSync, 
   for (const name of readDir(dir).filter((file) => file.endsWith('.json'))) {
     let postedAt;
     try {
-      postedAt = JSON.parse(readFile(join(dir, name), 'utf8'))?.postedAt;
+      const record = JSON.parse(readFile(join(dir, name), 'utf8'));
+      if (isStoryItem(record)) continue; // gone after a day: it must not hide that no post lands
+      postedAt = record?.postedAt;
     } catch {
       malformed.push(name);
       continue;

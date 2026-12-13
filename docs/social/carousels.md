@@ -1,6 +1,6 @@
 # Carousels: from archive stories to a published post
 
-**State: built, the switches are off, and Tree cannot approve a carousel.** One a week to start: 5 to 8 drawn slides, 1080x1350, for Instagram and Facebook. The rules of sending are the reel lane's, so read [`reels.md`](reels.md) for the records, the retries and the live freeze. This file says only what differs. Daily stories (24-hour posts) are not built yet; what Meta allows for them is at the end.
+**State: built, the switches are off, and Tree cannot approve a carousel.** One a week to start: 5 to 8 drawn slides, 1080x1350, for Instagram and Facebook. The rules of sending are the reel lane's, so read [`reels.md`](reels.md) for the records, the retries and the live freeze. This file says only what differs. Daily stories (24-hour posts) are in [`stories.md`](stories.md).
 
 ## What it looks like
 
@@ -75,13 +75,3 @@ It sees a **withdrawn** archive story for every kind of post. It sees a **correc
 - Who approves a carousel: the same open decision as for reels, see "Approval".
 - Whether Discord keeps the name and size of every picture. The approval depends on both; if not, the ✅ does not count and the channel says so.
 - Only a live post can prove: that Meta accepts a first piece with our token, how Instagram crops the cover in the profile grid, and that the Page list shows the caption exactly as sent, which the search after a lost answer relies on.
-
-## What Meta allows for stories
-
-Read in Meta's documentation on 2026-12-13, for the branch that builds them:
-
-- **Instagram:** a still of 9:16 through `media_type=STORIES`. No caption and no alt text. "Publishing stickers (link, poll, or location) is not supported." So no tappable link and no poll; a this-or-that question can only be text. `GET /{ig-user}/stories` lists a story for 24 hours only.
-- **Facebook Page:** upload the photo with `published=false`, then `POST /{page}/photo_stories` with its id. The photo must not have been in a published post. The documentation mentions no link, sticker or button.
-- A story has no caption, so a lost answer cannot be settled by looking for one, as reels and carousels do.
-
-Sources: [Instagram content publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing), [Page stories](https://developers.facebook.com/docs/page-stories-api/), [Page photos](https://developers.facebook.com/docs/graph-api/reference/page/photos/).
