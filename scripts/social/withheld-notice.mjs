@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Says so when a reel or a carousel waits and the owner gets no message to approve (docs/social/reels.md, step 1).
 // The message comes after the judge, so a piece the judge refused, never scored or may not score
-// would otherwise sit there in silence. Once per piece, reason and wording: one line in the
-// approval channel, then one PR comment that also marks it as said. In that order on purpose:
-// when the second fails the first is repeated, but nothing is ever marked as said that was not.
+// would otherwise sit there in silence. Once per piece, reason and wording: one PR comment
+// that marks it as said, then one line in the approval channel. A PR that takes no comment (a locked
+// one) gets no line either, or the line would come back every 15 minutes. When the channel does not
+// take the line the comment is removed again, so the next run says both.
 //
-// Run by social-approval-poll.yml after the poll. Reads PR files through the API as data.
+// Run by social-approval-poll.yml, in a job of its own. Reads PR files through the API as data.
 // Never approves, judges, stamps, merges or posts.
 //   node scripts/social/withheld-notice.mjs --repo OWNER/NAME
 // Env: GH_TOKEN, SOCIAL_APPROVAL_WEBHOOK_URL.
@@ -58,14 +59,16 @@ export function withheldIn({ repo, pr, ghApi, now, planAccepted }) {
   return held.map(({ file, item, reason }) => ({ name: file.slice('social/queue/'.length, -'.json'.length), key: keyOf(file, reason.code, item), ...reason })).filter((h) => !said.has(h.key));
 }
 
+// No embed, and a last line of its own kind: the poll binds a ✅ by the first and the last line of our messages,
+// and a "notice:" line would keep its own notice for this PR quiet for a day.
 export const channelLine = (repo, pr, held) =>
-  `No approval message for ${held.length === 1 ? `\`${held[0].name}\`` : `${held.length} pieces`} in PR #${pr}: ${[...new Set(held.map((h) => h.why))].join('; ')}. Next step in the PR: <https://github.com/${repo}/pull/${pr}>`;
+  `No approval message for ${held.length === 1 ? `\`${held[0].name}\`` : `${held.length} pieces`} in PR #${pr}: ${[...new Set(held.map((h) => h.why))].join('; ')}. Next step in the PR: <https://github.com/${repo}/pull/${pr}>\nwaiting: PR #${pr}`;
 export const commentBody = (held) =>
   ['These pieces cannot be approved yet, and no message for them is on its way:', '', ...held.map((h) => `- \`${h.name}\`: ${h.why}. Next: ${h.next}.`), '', ...held.map((h) => `<!-- social-withheld: ${h.key} -->`)].join('\n');
 
 const runGh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
-/** One PR that cannot be read or told about never hides the others; it makes the run red and comes round again. */
+/** One PR that cannot be read or told about never hides the others; it is a warning and comes round again. */
 export async function tellWithheld({ repo, webhook, ghApi = ghApiJson, gh = runGh, fetchImpl = fetch, now = Date.now(), planAccepted, log = console.log }) {
   let errors = 0;
   const told = [];
@@ -74,14 +77,18 @@ export async function tellWithheld({ repo, webhook, ghApi = ghApiJson, gh = runG
       const held = withheldIn({ repo, pr, ghApi, now, planAccepted });
       if (held.length === 0) continue;
       if (!webhook) throw new Error('SOCIAL_APPROVAL_WEBHOOK_URL is not set');
-      const res = await fetchImpl(webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: channelLine(repo, pr.number, held), flags: 4, allowed_mentions: { parse: [] } }) });
-      if (!res.ok) throw new Error(`the channel answered HTTP ${res.status}`);
-      gh(['pr', 'comment', String(pr.number), '--repo', repo, '--body', commentBody(held)]);
+      const stored = gh(['pr', 'comment', String(pr.number), '--repo', repo, '--body', commentBody(held)]);
+      const res = await fetchImpl(webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: channelLine(repo, pr.number, held), flags: 4, allowed_mentions: { parse: [] } }) }).catch(() => ({ ok: false, status: 'nothing' }));
+      if (!res.ok) {
+        const id = /#issuecomment-(\d+)/.exec(stored)?.[1];
+        if (id) gh(['api', '-X', 'DELETE', `repos/${repo}/issues/comments/${id}`]);
+        throw new Error(`the channel answered ${res.status}`);
+      }
       told.push(pr.number);
       log(`withheld-notice: PR #${pr.number}, ${held.map((h) => `${h.name} ${h.code}`).join(', ')}`);
     } catch (err) {
       errors += 1;
-      log(`::error::withheld-notice: PR #${pr.number}: ${String(err?.message ?? err).split('\n')[0]}`);
+      log(`::warning::withheld-notice: PR #${pr.number}: ${String(err?.message ?? err).split('\n')[0]}`);
     }
   }
   return { told, errors };
