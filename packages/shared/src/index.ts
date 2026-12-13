@@ -10,6 +10,7 @@ export * from './current-types';
 export * from './current-item-quality';
 export * from './current-item-chips';
 export * from './outlet-label';
+export * from './refused-outlets';
 export * from './image-url';
 export * from './current-item-writing';
 export * from './current-item-attribution';

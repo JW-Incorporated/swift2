@@ -38,11 +38,11 @@ const words = (text: string): Set<string> =>
   new Set((text.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []).filter((word) => !SUBJECT.has(word)));
 const shared = (a: Set<string>, b: Set<string>): number => [...a].filter((word) => b.has(word)).length;
 
-/** True when no surviving fact covers `text` better than a dropped one. Ties count as resting on the dropped fact. */
-function restsOnDropped(text: string, kept: readonly ExtractedFact[], dropped: readonly ExtractedFact[]): boolean {
+/** True when no surviving fact covers `text` better than a dropped one. A tie rests on the dropped fact, unless `tieStands`: then a surviving fact that covers it equally well carries it. */
+export function restsOnDropped(text: string, kept: readonly ExtractedFact[], dropped: readonly ExtractedFact[], tieStands = false): boolean {
   const target = words(text);
   const best = (facts: readonly ExtractedFact[]) => Math.max(0, ...facts.map((fact) => shared(target, words(fact.claim))));
-  return best(dropped) >= best(kept);
+  return tieStands && best(kept) > 0 ? best(dropped) > best(kept) : best(dropped) >= best(kept);
 }
 
 /** The item without the facts that hit a redline, or undefined when its headline or lead rests on one. */

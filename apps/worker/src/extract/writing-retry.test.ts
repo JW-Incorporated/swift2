@@ -108,6 +108,14 @@ describe('retryWritingHold', () => {
     expect(lines().join('\n')).not.toMatch(/pregnant|wire report/);
   });
 
+  it('withholds all text that rests on a refused outlet, and prints text that names an accepted one', async () => {
+    await retryWritingHold(args({ first: held('writing_quality:voice', { ...FLAT, lead: 'A rep confirmed the news to Page Six.' }) }));
+    expect(lines()[0]).toContain('text=withheld');
+    expect(lines().join('\n')).not.toContain('Page Six');
+    await retryWritingHold(args({ first: held('writing_quality:voice', { ...FLAT, lead: 'A rep confirmed the news to Variety.' }) }));
+    expect(lines().join('\n')).toContain('confirmed the news to Variety');
+  });
+
   it('prints only rule codes when text is withheld, and never an error message', async () => {
     const trace = { ...FLAT, gateReasons: ['headline_lead_overlap', 'ref Taylor is pregnant is not a provided id', 'process_text:the material speaks'] };
     await retryWritingHold(args({ first: held('writing_quality:headline_lead_overlap', trace), compose: vi.fn(async () => { throw new Error('quoted: Taylor is pregnant'); }) }));

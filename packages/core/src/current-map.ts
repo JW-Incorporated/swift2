@@ -25,7 +25,7 @@ import type {
   Technique,
   TechniqueReliability,
 } from '@swift2/shared';
-import { decodeUrlEntities, outletLabel } from '@swift2/shared';
+import { decodeUrlEntities, isRefusedSource, outletLabel, withoutRefusedFacts } from '@swift2/shared';
 
 const asStringArray = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [];
@@ -90,6 +90,12 @@ export interface CurrentItemRow {
   countdown_resolved_at: string | null;
 }
 
+/** True when every source the row names is a refused outlet: such an item is not served at all. */
+export function hasOnlyRefusedSources(row: Pick<CurrentItemRow, 'sources'>): boolean {
+  const sources = asKnowledgeSources(row.sources);
+  return sources.length > 0 && sources.every(isRefusedSource);
+}
+
 export function mapCurrentItem(row: CurrentItemRow): CurrentItem {
   const socialPost =
     row.social_post && typeof row.social_post === 'object' ? (row.social_post as Record<string, unknown>) : null;
@@ -106,7 +112,7 @@ export function mapCurrentItem(row: CurrentItemRow): CurrentItem {
     status: row.status as CurrentItemStatus,
     confidence: row.confidence,
     sourceTier: row.source_tier as SourceTier,
-    sources: asKnowledgeSources(row.sources),
+    sources: asKnowledgeSources(row.sources).filter((source) => !isRefusedSource(source)),
     ...(row.location_level ? { locationLevel: row.location_level as LocationLevel } : {}),
     ...(row.image_url ? { imageUrl: decodeUrlEntities(row.image_url) } : {}),
     ...(asCurrentEmbed(row.embed) ? { embed: asCurrentEmbed(row.embed) } : {}),
@@ -131,7 +137,7 @@ export function mapCurrentItem(row: CurrentItemRow): CurrentItem {
     expiresAt: row.expires_at,
     updatedAt: row.updated_at,
     redlineOk: row.redline_ok,
-    ...(Array.isArray(row.facts) ? { facts: row.facts as CurrentItemFact[] } : {}),
+    ...(Array.isArray(row.facts) ? { facts: withoutRefusedFacts(row.facts as CurrentItemFact[]) } : {}),
     ...(typeof row.writing_score === 'number' ? { writingScore: row.writing_score } : {}),
     ...(row.countdown_target_at ? { countdownTargetAt: row.countdown_target_at } : {}),
     ...(row.countdown_resolved_at ? { countdownResolvedAt: row.countdown_resolved_at } : {}),
@@ -354,7 +360,7 @@ export function mapKnowledgeDoc(row: KnowledgeDocRow): KnowledgeDoc {
     open: row.open,
     status: row.status,
     sourceTier: row.source_tier,
-    sources: asKnowledgeSources(row.sources),
+    sources: asKnowledgeSources(row.sources).filter((source) => row.tier !== 'current' || !isRefusedSource(source)),
     ...(row.era_id ? { eraId: row.era_id } : {}),
     symbols: asStringArray(row.symbols),
     entities: asStringArray(row.entities),

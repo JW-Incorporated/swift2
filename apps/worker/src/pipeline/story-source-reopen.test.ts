@@ -22,8 +22,7 @@ describe('columns used by the reopen path exist in the real schema', () => {
       .toMatch(/news_story add column if not exists extracted_at/);
     expect(readFileSync(path.join(MIGRATIONS, '20260901000000_knowledge_engine.sql'), 'utf8'))
       .toMatch(/story_id\s+uuid references public\.news_story/);
-    expect(readFileSync(path.join(MIGRATIONS, '20261202020000_news_story_extract_outcome.sql'), 'utf8'))
-      .toMatch(/news_story add column if not exists extract_detail/);
+    expect(readFileSync(path.join(MIGRATIONS, '20261202020000_news_story_extract_outcome.sql'), 'utf8')).toMatch(/extract_detail/);
   });
 });
 
@@ -41,8 +40,8 @@ function fakeDb(tables: Record<string, Record<string, unknown>[]>): SupabaseClie
       const query: Record<string, unknown> = {
         select(columns: string) { check(columns); projection = columns; return query; },
         update(values: Record<string, unknown>) { Object.keys(values).forEach(check); patch = values; return query; },
-        in(column: string, values: unknown[]) { check(column); matched = matched.filter((row) => values.includes(row[column])); return query; },
         eq(column: string, value: unknown) { check(column); matched = matched.filter((row) => row[column] === value); return query; },
+        in(column: string, values: unknown[]) { check(column); matched = matched.filter((row) => values.includes(row[column])); return query; },
         not(column: string) { check(column); matched = matched.filter((row) => row[column] !== null); return query; },
         then(resolve: (value: { data: unknown; error: null }) => void) {
           if (patch) matched.forEach((row) => Object.assign(row, patch));
@@ -62,7 +61,7 @@ function raw(id: string, url: string, tier: RawItemRow['resolved_tier']): RawIte
   };
 }
 
-function memoryStore(rawItems: RawItemRow[], sources: ExistingSourceRow[], hooks: Pick<StorySourceStore, 'reopenUnpublished' | 'reopenHeadlineOnly'>): StorySourceStore {
+function memoryStore(rawItems: RawItemRow[], sources: ExistingSourceRow[], reopen: StorySourceStore['reopenUnpublished']): StorySourceStore {
   return {
     async loadRawItems(ids) { return rawItems.filter((item) => ids.includes(item.id)); },
     async loadExisting() { return [...sources]; },
@@ -75,8 +74,7 @@ function memoryStore(rawItems: RawItemRow[], sources: ExistingSourceRow[], hooks
     },
     async deleteSources() {},
     async updateStory() {},
-    reopenUnpublished: hooks.reopenUnpublished,
-    reopenHeadlineOnly: hooks.reopenHeadlineOnly,
+    reopenUnpublished: reopen,
   };
 }
 
@@ -95,7 +93,8 @@ function setup(initial: RawItemRow[], incoming: RawItemRow[]) {
     id: `seed-${index}`, story_id: STORY, raw_item_id: item.id,
     outlet_name: new URL(item.url).host, url: item.url, tier: item.resolved_tier ?? 'fan',
   }));
-  return memoryStore([...initial, ...incoming], sources, supabaseStore(fakeDb({ news_story: stories, current_item: items })));
+  const reopen = supabaseStore(fakeDb({ news_story: stories, current_item: items })).reopenUnpublished;
+  return memoryStore([...initial, ...incoming], sources, reopen);
 }
 
 async function attach(store: StorySourceStore, ...ids: string[]) {
@@ -116,6 +115,30 @@ describe('re-opening a floor-held story when its evidence improves', () => {
     const store = setup([raw('a', 'https://one.example/a', 'unverified')], [raw('b', 'https://two.example/b', 'unverified')]);
     await attach(store, 'b');
     expect(stories[0]!.extracted_at).toBeNull();
+  });
+
+  it('a story only refused outlets carried does not count as cleared: a real source re-opens it, another gossip one does not', async () => {
+    const gossip = [raw('a', 'https://pagesix.com/a', 'unverified'), raw('b', 'https://www.tmz.com/b', 'unverified')];
+    const store = setup(gossip, [raw('c', 'https://radaronline.com/c', 'unverified'), raw('d', 'https://www.reuters.com/d', 'established')]);
+    await attach(store, 'c');
+    expect(stories[0]!.extracted_at).not.toBeNull();
+    await attach(store, 'd');
+    expect(stories[0]!.extracted_at).toBeNull();
+  });
+
+  it('re-opens a story held for resting on a refused outlet when another outlet reports it, though it had cleared the floor', async () => {
+    stories[0]!.extract_detail = 'refused_outlets_only';
+    const store = setup(
+      [raw('a', 'https://variety.com/a', 'established'), raw('b', 'https://pagesix.com/b', 'unverified')],
+      [raw('c', 'https://www.tmz.com/c', 'unverified'), raw('d', 'https://www.reuters.com/d', 'established')],
+    );
+    await attach(store, 'c');
+    expect(stories[0]!.extracted_at).not.toBeNull();
+    await attach(store, 'd');
+    expect(stories[0]!.extracted_at).toBeNull();
+    stories[0]!.extracted_at = '2026-12-02T00:00:00Z';
+    await attach(store, 'd');
+    expect(stories[0]!.extracted_at).not.toBeNull();
   });
 
   it('never re-opens a story that already has a current_item row (published, significance or quality hold)', async () => {

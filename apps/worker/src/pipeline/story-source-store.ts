@@ -8,7 +8,6 @@ import {
   type StorySourceCandidate,
   type StorySourceRow,
 } from './story-sources';
-import { HEADLINE_ONLY_HOLD } from '../extract/facts';
 import { reopenNewlyWorthy, supabaseReopenUnpublished } from './story-source-reopen';
 import { normalizedOutletHost } from './story-source-identity';
 import { readPublisher } from '../sources/rss';
@@ -46,9 +45,8 @@ export interface StorySourceStore {
     update: { verification_status: VerificationStatus; verified_at: string; source_count: number },
   ): Promise<void>;
   /** Clears extracted_at on stories that were extracted without producing any current_item row; returns how many. */
-  reopenUnpublished?(storyIds: string[]): Promise<number>;
-  /** The same for stories held because only a headline could be read (extract_detail `headline_only`). */
-  reopenHeadlineOnly?(storyIds: string[]): Promise<number>;
+  /** With `detail`, only stories whose last extract outcome carries that detail. */
+  reopenUnpublished?(storyIds: string[], detail?: string): Promise<number>;
 }
 
 export function supabaseStore(db: SupabaseClient): StorySourceStore {
@@ -88,7 +86,6 @@ export function supabaseStore(db: SupabaseClient): StorySourceStore {
       if (error) throw new Error(error.message);
     },
     reopenUnpublished: supabaseReopenUnpublished(db),
-    reopenHeadlineOnly: supabaseReopenUnpublished(db, HEADLINE_ONLY_HOLD),
   };
 }
 
@@ -187,7 +184,7 @@ export async function recordStorySources(
 ): Promise<void> {
   const store = supabaseStore(db);
   await recordStorySourcesWithStore(
-    writerMode() === 'on' ? store : { ...store, reopenUnpublished: undefined, reopenHeadlineOnly: undefined },
+    writerMode() === 'on' ? store : { ...store, reopenUnpublished: undefined },
     attachments,
     errors,
   );

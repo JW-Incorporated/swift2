@@ -104,7 +104,7 @@ npm run news --workspace @swift2/worker
   A draft held only for its writing gets one extra rewrite with every fault fed back
   (`src/extract/writing-retry.ts`): `news-worker: writing_retry ...`, counters `writingRetries` and
   `writingRetryPassed`. `news-worker: writing_hold ...` logs each rejected draft's scores, reasons and a lead
-  excerpt (`text=withheld`, with rule codes only, when the redline screen trips).
+  excerpt (`text=withheld`, with rule codes only, when the redline screen trips or the text rests on a refused outlet).
 - Story-grouping rule v2 (`packages/shared/src/news/cluster-v2.ts`, switch in
   `src/pipeline/cluster-v2-shadow.ts`, docs/decisions.md 2026-12-02):
   `NEWS_CLUSTER_V2` = `shadow` (default when unset; an unknown value is shadow
@@ -189,6 +189,12 @@ identity. The label names and folds stored rows, while counting
 the same identity path as before. Thus tier, `source_count` and
 `verification_status` are unaffected, and only a resolved publisher link earns
 a tier or corroborates.
+
+Gossip outlets (`packages/shared/src/refused-outlets.ts`, one list by host and name)
+are never a source. The extract stage drops their articles, links, lead picture and
+facts before the floor; a story only they carry, or whose headline rests on them, ends as `held: refused_outlets_only`
+and is queued again when another outlet reports it (`src/pipeline/story-source-reopen.ts`).
+The live feed drops their credits and facts again when it is read.
 
 Before writing, planned rows collapse again by the database conflict key
 `(story_id, outlet_name)`. The worker upserts those winners, then deletes only

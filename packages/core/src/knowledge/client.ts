@@ -17,6 +17,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { CurrentItem, EggLedgerEntry, FanSignal, KnowledgeDoc, KnowledgeDocTier, SymbolActivity } from '@swift2/shared';
 import { passesCurrentItemQualityGate } from '@swift2/shared';
 import {
+  hasOnlyRefusedSources,
   mapCurrentItem,
   mapEggLedgerEntry,
   mapFanSignal,
@@ -111,6 +112,11 @@ async function selectCurrentItems(
 // single era's live slice should never approach this in practice.
 const CURRENT_ITEM_MAX_ROWS = 500;
 
+/** Read-time gates: no item resting on refused outlets alone, and the publish quality gate. */
+function servable(rows: CurrentItemRow[]): CurrentItem[] {
+  return rows.filter((row) => !hasOnlyRefusedSources(row)).map(mapCurrentItem).filter((item) => passesCurrentItemQualityGate(item));
+}
+
 export async function getCurrentItems(db: SupabaseClient, eraId: string): Promise<CurrentItem[]> {
   const { data, error } = await selectCurrentItems((cols) =>
     db
@@ -138,7 +144,7 @@ export async function getCurrentItems(db: SupabaseClient, eraId: string): Promis
   // itself, so a failing item is never visible through any caller even if a
   // future write path (or a service-role query that bypasses RLS) ever
   // forgets the write-time gate.
-  return ((data ?? []) as CurrentItemRow[]).map(mapCurrentItem).filter((item) => passesCurrentItemQualityGate(item));
+  return servable((data ?? []) as CurrentItemRow[]);
 }
 
 /** `recent(days)` — same `promoted_to` exclusion as `getCurrentItems`, plus
@@ -163,7 +169,7 @@ export async function getRecentItems(db: SupabaseClient, days: number, signal?: 
 
   if (error) throw new Error(`recent: ${error.message}`);
   // Content fix 3/6: same defense-in-depth quality-gate filter as getCurrentItems above.
-  return ((data ?? []) as CurrentItemRow[]).map(mapCurrentItem).filter((item) => passesCurrentItemQualityGate(item));
+  return servable((data ?? []) as CurrentItemRow[]);
 }
 
 const KNOWLEDGE_DOC_COLS =

@@ -20,6 +20,9 @@ export interface ExtractOutcomeExtra {
   sources?: readonly { url: string }[];
 }
 
+/** extract_detail of a story that rests on a refused gossip outlet. story-source-reopen.ts looks for it. */
+export const REFUSED_OUTLETS_HOLD = 'refused_outlets_only';
+
 const DETAIL_MAX = 80;
 
 /** A reason code for extract_detail: lower-case, only [a-z0-9_:], at most 80 chars; null when nothing is left. */

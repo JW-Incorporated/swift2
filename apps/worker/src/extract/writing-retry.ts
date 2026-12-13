@@ -3,6 +3,7 @@
 // the judge. The extra try gets every reason and the rejected draft, and faces the same gate and judge.
 // It runs inside the cycle and the story is then marked extracted, so it can never run twice.
 
+import { creditsRefusedOutlet } from '@swift2/shared';
 import { screenTopic } from '@swift2/shared/redline';
 import type { ComposeTrace, PreviousDraft } from './compose-post';
 import type { ExtractStageResult } from './extract-stage-result';
@@ -31,14 +32,14 @@ const REASON_CHARS = 240;
 
 /**
  * One public log line per rejected draft: rule codes and scores always; reasons and the lead only when nothing
- * in the story trips the redline screen, because the run logs are public.
+ * in the story trips the redline screen or rests on a refused outlet, because the run logs are public.
  */
 export function logWritingHold(storyId: string, attempt: 'first' | 'extra', item: Subject, held: Composed): void {
   const { trace } = held;
   const reasons = Object.entries(trace.judgeReasons ?? {}).filter(([, reason]) => reason).map(([name, reason]) => `${name}: ${oneLineFenced(reason).slice(0, REASON_CHARS)}`);
   const gate = trace.gateReasons ?? [];
   const texts = [item.headline, ...(item.tags ?? []), ...(item.entities ?? []), ...gate, trace.lead ?? '', trace.body ?? '', ...Object.values(trace.judgeReasons ?? {}), ...(item.facts ?? []).flatMap((fact) => [fact.claim, fact.attribution])];
-  const withheld = texts.some((value) => value && screenTopic(value));
+  const withheld = texts.some((value) => value && (screenTopic(value) || creditsRefusedOutlet(value)));
   const text = withheld
     ? 'text=withheld'
     : `why=${JSON.stringify(reasons.join(' | '))} lead=${JSON.stringify(oneLineFenced(trace.lead ?? '').slice(0, EXCERPT_CHARS))}`;
