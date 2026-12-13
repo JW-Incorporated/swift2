@@ -145,7 +145,7 @@ export function posterJob(workflow = wf) {
     /** Every commit of a branch, newest first: its message without the time, and the files it changed. */
     history: (ref: string) =>
       git(s.origin, ['log', '--first-parent', '--diff-merges=first-parent', '--no-renames', '--name-status', '--format=%x00%s', ref]).split('\0').slice(1)
-        .map((c) => c.replace(/\d{4}-\d\d-\d\dT[\d:]+Z/g, '<time>').split('\n').filter(Boolean).map((l) => l.replace('\t', ' '))),
+        .map((c) => c.replace(/\d{4}-\d\d-\d\dT[\d:]+Z/g, '<time>').split('\n').filter(Boolean).map((l) => l.replaceAll('\t', ' '))),
     /** The content of every commit of every branch (sorted: two commits of one second have no fixed order), for comparing two versions of the workflow. */
     fingerprint: () => Object.fromEntries(refs().map((ref) => [ref, git(s.origin, ['log', '--format=%T %s', ref]).replace(/\d{4}-\d\d-\d\dT[\d:]+Z/g, '<time>').split('\n').sort()])),
   };
