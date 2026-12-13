@@ -34,7 +34,7 @@ describe('runExtractStage: a story recovered from a held match still meets every
   });
 
   it('never replaces a retracted row', async () => {
-    held().retracted_at = '2026-12-01T00:00:00Z';
+    Object.assign(held(), { retracted_at: '2026-12-01T00:00:00Z' });
     await runExtractStage(fakeDb());
     expect(mocks.rows).toHaveLength(1);
     expect(visible()).toEqual([]);
