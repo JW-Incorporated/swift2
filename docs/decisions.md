@@ -7,6 +7,18 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Photos from refused gossip outlets are replaced; seven other outlets stay allowed
+
+**Decision (owner, reversible).** This settles the question the 2026-12-12 entry "The vault drops gossip outlets" left open about photos.
+
+- **The photos go.** Every story photo credited to, hosted by or supplied by an outlet on `packages/shared/src/refused-outlets.ts` is replaced with one of the same event from an established outlet, or with a labelled stand-in (`kind: 'reference'`) where none was found. A photo is dropped only where the story keeps others. All 20 stories and the three staged candidates are done; no story lost its last photo.
+- **Seven outlets are not refused.** The New York Post, The Sun, The Mirror, Just Jared, Reality Tea, Deuxmoi and Naughty But Nice stay usable for photos and as sources, under the rules that already apply to them. Page Six stays refused, at its own address and under the Post's.
+- **The gate (Claude, reversible).** `validate:content` fails on a photo in any seed file whose credit, host or card image is a refused outlet's. That includes its pictures on Yahoo's CDN, which are filed under the supplier's name (`us_magazine_896`, `page_six_articles_559`). An agency picture counts as the agency's when another outlet carries it. `REFUSED_PHOTO_LEGACY` is the one exception list, by exact image address; it is empty, and a test holds it there. TMZ, Us Weekly and HollywoodLife also leave both lists of trusted image hosts, so the news worker cannot pick their pictures either.
+
+**Why.** A site that refuses an outlet as a source should not show its photos.
+
+**Not covered.** `social/photo-library.json` still holds seven agency photos credited "via" Us Weekly or HollywoodLife. They are the social desk's library, not story photos.
+
 ## 2026-12-13 — A withdrawn story: the proxy sends the 410 and the page itself, not a rewrite
 
 **Decision (Claude, reversible in code).** Replaces one bullet of the entry below ("410 comes from the proxy"); the rest of that entry stands.

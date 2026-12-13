@@ -985,10 +985,6 @@ export default {
             reliability_score: 4,
           },
         ],
-        // Photo pass (#762, 2026-08-07): added 2 verified Getty/Dave Hogan
-        // frames from this exact Sept 9 2019 L'Olympia show (EXIF caption
-        // confirms venue/date), served via HollywoodLife's own CDN.
-        // Downloaded and vision-confirmed; focalPoint set individually.
         photos: [
           {
             url: 'https://i.ytimg.com/vi/d_2WyBcFbFY/hqdefault.jpg',
@@ -998,17 +994,17 @@ export default {
             kind: 'archival',
           },
           {
-            url: 'https://media.hollywoodlife.com/uploads/2020/05/taylor-swift-city-of-lover-6.jpg',
-            focalPoint: '40% 25%',
-            credit: "Dave Hogan, via HollywoodLife",
+            url: 'https://www.nme.com/wp-content/uploads/2019/09/DSC_0432_2019090991642817.jpg',
+            focalPoint: '55% 18%',
+            credit: 'NME',
             caption:
               "Taylor Swift performing at her City of Lover concert at L'Olympia, Paris, Sept. 9, 2019.",
             kind: 'primary',
           },
           {
-            url: 'https://media.hollywoodlife.com/uploads/2020/05/taylor-swift-city-of-lover-7.jpg',
-            focalPoint: '50% 25%',
-            credit: "Dave Hogan, via HollywoodLife",
+            url: 'https://www.rte.ie/images/0012a971-1600.jpg',
+            focalPoint: '46% 25%',
+            credit: 'Dave J. Hogan/Getty Images, via RTÉ',
             caption:
               "Taylor Swift mid-performance at the same L'Olympia show, Sept. 9, 2019.",
             kind: 'archival',
@@ -2246,9 +2242,8 @@ export default {
         // Photo pass 2026-07-19 (defining-events-31-50): genuinely thin —
         // this is a March 2020 pandemic-lockdown, Instagram-Stories-only
         // event with no public appearance or press photo op of its own.
-        // 3 real, verified reference photos: the most recent public sighting
-        // of both parties before the leak, none claiming to depict the leak
-        // itself.
+        // Reference photos only: both parties before the leak, none claiming
+        // to depict the leak itself.
         photos: [
           {
             url: 'https://www.deseret.com/resizer/v2/3SBWN62DPKVBNOM5OCEMSLB4CY.jpg?auth=f2f1556df77c838ffb25beba3cd481a6d23be38d2b195ee46ba46d063b9fcc19&focal=1216%2C845&width=800&height=556',
@@ -2257,14 +2252,6 @@ export default {
             kind: 'reference',
             // Over-the-shoulder pose; her face sits upper-left of center.
             focalPoint: '40% 25%',
-          },
-          {
-            url: 'https://hollywoodlife.com/wp-content/uploads/2020/03/taylor-swift-kimye-full-phone-call-leaked-rex-ftr-1-1.jpg',
-            credit: 'Rex, via HollywoodLife',
-            caption: 'A composite of both parties around this period: Taylor at Sundance, West and Kardashian at a 2020 event.',
-            kind: 'reference',
-            // Left/right split composite; all faces read in the upper band.
-            focalPoint: '50% 22%',
           },
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Kim_Kardashian_and_Kanye_West_at_the_Met_Gala_in_2019.png/960px-Kim_Kardashian_and_Kanye_West_at_the_Met_Gala_in_2019.png',

@@ -6083,36 +6083,20 @@ export default {
             lastCheckedOn: '2026-09-04',
           },
         ],
-        // Photo pass #762 (2026-08-06): re-confirms the deliberate no-photo
-        // call above. The only image circulating with this story is a
-        // Deuxmoi-branded Canva composite (a "Sandlot" still + a generic
-        // stock dog photo) — a fan-made graphic, not a real photo of the
-        // couple's actual pet. No outlet has published one. Left as-is.
-        // Photo pass #762 (2026-08-18): that "no outlet has published one"
-        // call was about the Wendy-name report specifically; a real photo of
-        // this same dog exists from its July 13, 2026 public debut (TMZ/Page
-        // Six, weeks before Deuxmoi's name report) — the dog descending the
-        // couple's private jet in Palm Beach. Backgrid via TMZ, curl-verified
-        // 200 image/jpeg, downloaded and vision-confirmed this session.
         photos: [
           {
-            url: 'https://imagez.tmz.com/image/46/4by3/2026/07/13/46db502410134307b5c424ac4208553d_md.jpg',
-            focalPoint: '42% 48%',
-            credit: 'Backgrid, via TMZ',
+            url: 'https://www.hola.com/us/horizon/original_aspect_ratio/6b4518eb6d0f-bkggwpx26071404.jpg',
+            focalPoint: '50% 45%',
+            credit: 'Backgrid/The Grosby Group, via HOLA!',
             caption:
-              'The couple\'s fluffy white puppy descending the stairs of Taylor\'s private jet in Palm Beach, July 13, 2026 — its first public sighting, weeks before Deuxmoi\'s "Wendy" name report.',
+              'The couple\'s white puppy on the steps of a private jet behind Travis, Florida, July 2026 — weeks before the dog\'s name was reported.',
             kind: 'primary',
           },
           {
-            // Photo pass (issue #1721, 2026-08-25): a second, distinct frame
-            // from the same July 13, 2026 sighting.
-            url: 'https://imagez.tmz.com/image/8a/4by3/2026/07/13/8a085596e58e4a1993d0ba23a1b39c43_md.jpg',
-            // Photo pass #762 (2026-08-25): downloaded and vision-confirmed —
-            // two-panel frame; the puppy (the caption's subject) is in the
-            // right panel, biasing the crop there.
-            focalPoint: '72% 55%',
-            credit: 'TMZ',
-            caption: 'Taylor Swift and Travis Kelce\'s white puppy descends the stairs of their private jet, Palm Beach, Florida, July 2026.',
+            url: 'https://media.cnn.com/api/v1/images/stellar/prod/fa26-th-t1-october-msw-hero-2-d-qc.jpg?c=16x9&q=w_800,c_fill',
+            focalPoint: '60% 35%',
+            credit: 'Lachlan Bailey/Tommy Hilfiger, via CNN',
+            caption: 'Travis Kelce and Wendy, the couple\'s Samoyed, in a fall 2026 Tommy Hilfiger campaign.',
             kind: 'primary',
           },
         ],
@@ -6620,9 +6604,9 @@ export default {
             kind: 'primary',
           },
           {
-            url: 'https://imagez.tmz.com/image/eb/o/2026/08/16/eb982d6051f24feb90ed3c65dc91a4e1_lg.jpg',
-            focalPoint: '60% 18%',
-            credit: 'SplashNews.com, via TMZ',
+            url: 'https://media.zenfs.com/en/people_218/3c6a83a32c0859170790411e0f19fb1e.jpg',
+            focalPoint: '42% 28%',
+            credit: 'SplashNews.com, via People',
             caption:
               'Taylor at Oli Jacobs and Laura Sisk\'s Aug. 15, 2026 wedding in Gloucestershire, England — the outing where clearer photos of her wedding band, worn beneath her engagement ring, first surfaced.',
             kind: 'primary',
@@ -9911,7 +9895,7 @@ export default {
       snippet:
         'A week after their own Madison Square Garden wedding, Taylor and Travis showed up as guests at Kansas City teammate JuJu Smith-Schuster\'s wedding — Taylor in a pink Markarian gown, both of them visibly wearing their new rings.',
       sourceUrl: 'https://www.marieclaire.com/fashion/celebrity-style/taylor-swift-markarian-floral-gown-wedding-dress-travis-kelce/',
-      thumbnailUrl: 'https://imagez.tmz.com/image/43/16by9/2026/07/11/435b7e695e334893923e269c987b46f6_xl.jpg',
+      thumbnailUrl: 'https://hermes.media.static.aol.com/media/2026/07/14/03b609d7-0214-3cba-9a98-7594c766bfaf/36e87ebf-376f-4adc-bcff-fc5c409e2eb8.jpg',
       moment: {
         context:
           'A week after their July 3 wedding at Madison Square Garden, Taylor and Travis made their first public appearance as a married couple — not at a press event or a project of their own, but as guests at former Kansas City teammate JuJu Smith-Schuster\'s wedding to Laura Kruk, held July 10 at the Ritz-Carlton in Laguna Niguel, California.\n\nTaylor wore Markarian\'s strapless "Laila" gown — a $4,115 pink floral-brocade ball gown from the New York label (founded by designer Alexandra O\'Neill), its corset bodice flaring into a voluminous skirt — with her usual red lipstick, a Cartier Love bracelet, a pair of (already sold-out) Larkspur & Hawk "Posy" drop earrings and tortoiseshell Crap Eyewear sunglasses; Travis wore a dark suit. The couple were photographed holding hands on the way in — the first clear public look at both of their wedding bands, Taylor\'s set alongside her 10-carat old-mine-cut Kindred Lubeck engagement ring; the bands\' own designer and specifics went undisclosed. Smith-Schuster was Travis\'s teammate — alongside Patrick Mahomes — through the Chiefs\' Super Bowl LVII run and stayed close with the couple afterward; he and Kruk were among the roughly 1,000 guests at Taylor and Travis\'s own Madison Square Garden wedding a week earlier, making this something of a return trip.\n\nThe newlyweds came as guests; fellow Chiefs alumni Patrick and Brittany Mahomes were there as well. Smith-Schuster, who caught six passes in the Chiefs\' Super Bowl LVII comeback and shared three non-consecutive Kansas City seasons with Kelce (2022, 2024 and 2025), had by then moved on — he signed with the New York Giants in June 2026. In the days after their own wedding Taylor had been spotted in Montana with Jason and Kylie Kelce, according to a People report relayed by NBC Montana.',
@@ -9967,36 +9951,21 @@ export default {
             reliability_score: 4,
           },
         ],
-        // Verified 2026-07-12: HTTP 200, real JPEG (2048x1152), downloaded
-        // and viewed directly — confirms Travis in a black suit + sunglasses
-        // and Taylor in the pink floral-brocade gown, outdoor wedding
-        // setting. TMZ's own hosted/watermarked photo, not a hotlink to a
-        // third party's copy.
         photos: [
           {
-            url: 'https://imagez.tmz.com/image/43/16by9/2026/07/11/435b7e695e334893923e269c987b46f6_xl.jpg',
-            // Focal point set 2026-07-18 (photo-enrichment run 7, #762) by viewing:
-            // TMZ two-panel frame — Travis's face upper-left panel, Taylor's face
-            // upper-right panel; both sit in the top quarter, so bias the crop high.
-            // Field-order fix (2026-08-30, #762): moved up to sit immediately
-            // after `url`, per the field-order rule — value unchanged.
-            focalPoint: '50% 22%',
-            credit: 'TMZ.com',
+            url: 'https://hermes.media.static.aol.com/media/2026/07/14/03b609d7-0214-3cba-9a98-7594c766bfaf/36e87ebf-376f-4adc-bcff-fc5c409e2eb8.jpg',
+            focalPoint: '62% 25%',
+            credit: 'BACKGRID, via People',
             caption:
-              "Taylor in the pink Markarian gown and Travis in a dark suit, arriving at JuJu Smith-Schuster's wedding.",
+              "Taylor, in the pink Markarian gown, walks hand in hand with Travis at JuJu Smith-Schuster's wedding.",
             kind: 'primary',
           },
           {
-            // Photo pass #762 (2026-08-30): a second TMZ gallery frame from the
-            // same event/article, curl-verified 200 image/jpeg, downloaded and
-            // vision-confirmed — Taylor and Travis seated among guests during
-            // the reception, a distinct moment from the arrival photo above.
-            url: 'https://imagez.tmz.com/image/66/16by9/2026/07/11/66235653fbbb4643883469aadf9fc9a9_xl.jpg',
-            // Both faces sit left-of-center, upper third (Taylor lower, Travis just above her).
-            focalPoint: '38% 30%',
-            credit: 'TMZ.com',
-            caption: "Taylor and Travis seated among guests at JuJu Smith-Schuster's wedding reception, both still in sunglasses.",
-            kind: 'reference',
+            url: 'https://hermes.media.static.aol.com/media/2026/07/14/03b609d7-0214-3cba-9a98-7594c766bfaf/ebc48303-381a-4ad2-bf67-f8fae74271f2.jpg',
+            focalPoint: '56% 28%',
+            credit: 'BACKGRID, via People',
+            caption: 'Three frames from the wedding: JuJu Smith-Schuster and Laura Kruk, Taylor and Travis among the guests, and Patrick and Brittany Mahomes.',
+            kind: 'primary',
           },
         ],
         // Stylist lane (Vault Run, 2026-08-09): sourcing the named garments.
@@ -13670,10 +13639,6 @@ export default {
         'Six weeks after the MSG wedding, Taylor stepped out solo for the first time — a lilac Delphine minidress and a noticeably shorter, sleeker cut that had fashion desks talking within a day.',
       sourceUrl:
         'https://www.marieclaire.com/fashion/celebrity-style/taylor-swift-lavender-mini-dress-delphine/',
-      // Photo pass #762 (2026-08-21): the "no cleanly licensable image" call
-      // below is superseded — Page Six's own paparazzi photo (via Yahoo's
-      // CDN) surfaced this session, curl-verified 200 image/jpeg, downloaded
-      // and vision-confirmed.
       thumbnailUrl: null,
       moment: {
         context:
@@ -13692,11 +13657,11 @@ export default {
         ],
         photos: [
           {
-            url: 'https://s.yimg.com/lo/mysterio/api/5cd08d923da5e9fc7ecc92c5aef97cca9ce51c890ab090605e3510634a153f1d/lightyear_networkapi/resizefill_w976%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpage_six_articles_559%2Fe2c30699edcf6deecd13fe00d14ce7a4.jpg',
-            focalPoint: '78% 15%',
-            credit: 'Page Six, via Yahoo',
+            url: 'https://www.hola.com/us/horizon/original_aspect_ratio/1a2af56cb0b4-spntlrsft26081402.jpg',
+            focalPoint: '45% 16%',
+            credit: 'Splash News/The Grosby Group, via HOLA!',
             caption:
-              'Taylor leaving Annabel\'s in London, Aug. 12, 2026, in the lavender Delphine minidress — her first solo outing since the wedding, and the debut of her shorter cut.',
+              'Taylor at Annabel\'s in London, Aug. 12, 2026, in the lavender Delphine minidress — her first solo outing since the wedding, and the debut of her shorter cut.',
             kind: 'primary',
           },
           // Photo pass #762 (2026-08-27): the second photo previously here
@@ -13718,7 +13683,7 @@ export default {
             focalPoint: '45% 35%',
             credit: 'Splash News, via Marie Claire',
             caption: 'Taylor Swift snuck out of a London members\' club in the lavender Delphine minidress, Aug. 12, 2026.',
-            kind: 'reference',
+            kind: 'primary',
           },
         ],
         // Stylist run 2026-08-16: verified live retailer product pages for
@@ -14271,32 +14236,22 @@ export default {
             reliability_score: 3,
           },
         ],
-        // Photo pass #762 (2026-08-21): TMZ's own reception photo, curl-verified
-        // 200 image/jpeg, downloaded and vision-confirmed — the navy Costarellos
-        // gown with gold floral appliqué, pearl necklace, mid-conversation with
-        // another guest.
         photos: [
           {
-            url: 'https://imagez.tmz.com/image/eb/o/2026/08/16/eb982d6051f24feb90ed3c65dc91a4e1_lg.jpg',
-            focalPoint: '58% 22%',
-            credit: 'SplashNews.com, via TMZ',
+            url: 'https://media.zenfs.com/en/people_218/3c6a83a32c0859170790411e0f19fb1e.jpg',
+            focalPoint: '42% 28%',
+            credit: 'SplashNews.com, via People',
             caption:
               'Taylor at Laura Sisk and Oli Jacobs\' Aug. 15, 2026 wedding in England, in the navy Costarellos gown.',
             kind: 'primary',
           },
           {
-            // Photo pass #762 (2026-08-30): a second TMZ frame from the same
-            // gallery, curl-verified 200 image/jpeg, downloaded and
-            // vision-confirmed — a two-panel crop of the same reception,
-            // Taylor's face and the gown's gold appliqué clearly visible in
-            // both panels; a distinct moment from the photo above.
-            url: 'https://imagez.tmz.com/image/33/4by3/2026/08/16/3371a9a6afba4453afb1ec589225192a_md.jpg',
-            // Two-panel split image; her face sits in the upper half of both panels.
-            focalPoint: '58% 20%',
-            credit: 'SplashNews.com, via TMZ',
+            url: 'https://media.zenfs.com/en/people_218/f5b07e7a91cfeb812558143cb4679fca.jpg',
+            focalPoint: '62% 32%',
+            credit: 'SplashNews.com, via People',
             caption:
               'Taylor mid-conversation with wedding guests at Laura Sisk and Oli Jacobs\' Aug. 15, 2026 wedding, in the navy Costarellos gown.',
-            kind: 'reference',
+            kind: 'primary',
           },
         ],
       },
@@ -14819,23 +14774,13 @@ export default {
             accessed_at: '2026-12-12',
           },
         ],
-        // Photo pass #762 (2026-08-27): TMZ's own hero image for this exact
-        // story (imagez.tmz.com, TMZ's own CDN), curl-verified 200 image/png,
-        // downloaded and vision-confirmed — a still from Parton's thank-you
-        // video (home setting, white cardigan) with an inset photo of Taylor
-        // and Travis. Supersedes the prior "no reusable still" call: the
-        // article's own og:image is TMZ's editorial composite of the actual
-        // video, not a generic stock photo of either party.
         photos: [
           {
-            url: 'https://imagez.tmz.com/image/01/16by9/2026/07/03/013454ea9da94fababeafb76a850bbc5_xl.png',
-            // Dolly's face (the thank-you video itself) is the primary
-            // subject, upper-left-of-center in the frame; the Taylor/Travis
-            // inset sits lower-right and stays in view under a wide crop.
-            focalPoint: '48% 24%',
-            credit: 'TMZ',
+            url: 'https://i.ytimg.com/vi/86PpDON1jgw/maxresdefault.jpg',
+            focalPoint: '50% 28%',
+            credit: 'Dolly Parton on Instagram, via USA TODAY Entertainment (YouTube)',
             caption:
-              'Dolly Parton records her thank-you video to Taylor and Travis for the $2 million Imagination Library gift, with a photo of the couple inset.',
+              'Dolly Parton in her thank-you video to Taylor and Travis for the $2 million Imagination Library gift.',
             kind: 'primary',
           },
         ],

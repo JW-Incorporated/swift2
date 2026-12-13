@@ -2,35 +2,28 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
-  REFUSED_CREDIT_LEGACY,
   REFUSED_PHOTO_LEGACY,
-  creditKey,
   isCitingSeedFile,
-  namesRefusedOutlet,
+  isRefusedImageUrl,
   refusedCitingFindings,
-  refusedCredits,
   refusedOutletFindings,
+  refusedPhotoMessage,
+  refusedPhotos,
   refusedSourceReason,
 } from './refused-outlet-gate.mjs';
 import { loadSeedFiles } from './wikimedia-original-gate.mjs';
+import { CONFIG } from '../content-engine/config.mjs';
+import { IMAGE_HOST_ALLOWLIST } from '../../packages/shared/src/current-item-image-hosts.ts';
 
-// --- the ratchet, asserted -------------------------------------------------
-// Same idea as PHOTO_HOST_LEGACY_CEILING in photo-host-gate.test.ts: the list
-// is the size it was the day the gate went up (2026-12-12). Adding a line to
-// make a build green makes this FAIL. Lower the number when a line goes.
-const REFUSED_CREDIT_LEGACY_CEILING = 20;
-
-describe('REFUSED_CREDIT_LEGACY only ever shrinks', () => {
-  it(`never exceeds its ${REFUSED_CREDIT_LEGACY_CEILING}-entry ceiling`, () => {
-    expect(REFUSED_CREDIT_LEGACY.size).toBeLessThanOrEqual(REFUSED_CREDIT_LEGACY_CEILING);
+describe('REFUSED_PHOTO_LEGACY only ever shrinks', () => {
+  // It reached zero on 2026-12-13. A line added to make a build green fails here.
+  it('is empty', () => {
+    expect([...REFUSED_PHOTO_LEGACY]).toEqual([]);
   });
 
-  it('every entry is "<file>.mjs#<slug> | <credit>" and the credit names a refused outlet', () => {
-    for (const entry of REFUSED_CREDIT_LEGACY) {
-      const match = /^[a-z0-9-]+\.mjs#[a-z0-9-]+ \| (.+)$/.exec(entry);
-      expect(match, entry).not.toBeNull();
-      expect(namesRefusedOutlet(match?.[1]), entry).toBe(true);
-    }
+  it('no refused outlet is on either list of trusted image hosts', () => {
+    const hosts = [...CONFIG.hostAllowlist, ...IMAGE_HOST_ALLOWLIST];
+    expect(hosts.filter((host) => isRefusedImageUrl(`https://${host}/a.jpg`))).toEqual([]);
   });
 });
 
@@ -166,32 +159,68 @@ describe('refusedSourceReason', () => {
   });
 });
 
-describe('refusedCredits', () => {
-  it('passes an agency credit taken from an established outlet', () => {
-    expect(refusedCredits('red.mjs', clean)).toEqual([]);
+describe('isRefusedImageUrl', () => {
+  it.each([
+    ['its own server', 'https://imagez.tmz.com/image/ab/4by3/2026/01/01/ab_md.jpg'],
+    ['its media subdomain', 'https://media.hollywoodlife.com/uploads/2020/05/a.jpg'],
+    ["Yahoo's CDN, filed under its name", 'https://media.zenfs.com/en/us_magazine_896/a4a28013'],
+    ["Yahoo's CDN, filed under its articles", 'https://media.zenfs.com/en/page_six_articles_559/89c5d1c1'],
+    ["AOL's share of that CDN", 'https://media.zenfs.com/en/aol_us_weekly_articles_12/89c5d1c1'],
+    [
+      "Yahoo's resizer around that address",
+      'https://s.yimg.com/lo/mysterio/api/5cd0/lightyear_networkapi/resizefill_w976%3Bquality_80/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpage_six_articles_559%2Fe2c3.jpg',
+    ],
+    ['a resizer around its own server', 'https://s.yimg.com/api/res/1.2/x/https%3A%2F%2Fpagesix.com%2Fwp-content%2Fa.jpg'],
+  ])('refuses %s', (_, url) => {
+    expect(isRefusedImageUrl(url)).toBe(true);
   });
 
-  it('returns each credit that names a refused outlet, with its key', () => {
-    const row = withMoment({
-      photos: [
-        { url: 'https://example.com/a.jpg', credit: 'SplashNews.com, via TMZ' },
-        { url: 'https://example.com/b.jpg', credit: 'Getty Images' },
-        { url: 'https://example.com/c.jpg', credit: 'Page Six' },
-      ],
-    });
-    expect(refusedCredits('red.mjs', row)).toEqual([
-      { credit: 'SplashNews.com, via TMZ', key: 'red.mjs#a-clean-row | SplashNews.com, via TMZ' },
-      { credit: 'Page Six', key: 'red.mjs#a-clean-row | Page Six' },
-    ]);
-  });
-
-  it('gives a row with no slug no key, so it can never be listed', () => {
-    expect(creditKey('red.mjs', { title: 'No slug' }, 'TMZ')).toBeNull();
+  it.each([
+    ['an established supplier on the same CDN', 'https://media.zenfs.com/en/people_218/c537ab3e'],
+    ["that supplier through AOL's share", 'https://media.zenfs.com/en/aol_people_articles_471/b390e38e'],
+    ['the New York Post', 'https://nypost.com/wp-content/uploads/sites/2/2026/01/a.jpg'],
+    ['The Sun', 'https://www.thesun.co.uk/wp-content/uploads/2026/01/a.jpg'],
+    ['Just Jared', 'https://www.justjared.com/wp-content/uploads/2026/01/a.jpg'],
+    ['a malformed escape', 'https://example.com/100%.jpg'],
+    ['no address', undefined],
+  ])('passes %s', (_, url) => {
+    expect(isRefusedImageUrl(url)).toBe(false);
   });
 });
 
+describe('refusedPhotos', () => {
+  const seed = (row: unknown) => ({ default: { items: [row] } });
+  const tmz = 'https://imagez.tmz.com/a.jpg';
+
+  it('passes an agency credit taken from an established outlet', () => {
+    expect(refusedPhotos(seed(clean))).toEqual([]);
+  });
+
+  it.each([
+    ['a credit', { photos: [{ url: 'https://example.com/a.jpg', credit: 'SplashNews.com, via TMZ' }] }],
+    ['a host under a clean credit', { photos: [{ url: tmz, credit: 'Getty Images' }] }],
+  ])('flags a photo by %s, naming the story', (_, change) => {
+    const found = refusedPhotos(seed(withMoment(change)));
+    expect(found).toHaveLength(1);
+    expect(refusedPhotoMessage(found[0]!)).toContain('a-clean-row: photo');
+  });
+
+  it('flags a card image that is in no photo list, and a product image', () => {
+    expect(refusedPhotos(seed(withRow({ thumbnailUrl: tmz })))).toHaveLength(1);
+    expect(refusedPhotos(seed(withMoment({ products: [{ imageUrl: tmz }] })))).toHaveLength(1);
+  });
+
+  it.each(['New York Post', 'The Sun', 'The Mirror', 'Just Jared', 'Reality Tea', 'Deuxmoi', 'Naughty But Nice'])(
+    'leaves a photo credited to %s alone (owner, 2026-12-13)',
+    (outlet) => {
+      const row = withMoment({ photos: [{ url: 'https://example.com/a.jpg', credit: `via ${outlet}` }] });
+      expect(refusedPhotos(seed(row))).toEqual([]);
+    },
+  );
+});
+
 describe('refusedCitingFindings', () => {
-  const messages = (value: unknown, text = '') => refusedCitingFindings({ default: value }, text).messages;
+  const messages = (value: unknown, text = '') => refusedCitingFindings({ default: value }, text);
   const entry = (change: Record<string, unknown> = {}) => [
     {
       id: 'an-entry',
@@ -221,17 +250,11 @@ describe('refusedCitingFindings', () => {
     expect(messages([], '    // Sources: first seen in June; split reported by\n    // People/Us Weekly in September.\n')).toHaveLength(1);
   });
 
-  it('leaves the listed photos alone, and no other photo from the same site', () => {
-    const [listed] = REFUSED_PHOTO_LEGACY;
-    const photo = (url: string | undefined) => [{ thumbnailUrl: url, moment: { photos: [{ url, credit: 'Via Page Six' }] } }];
-    const allowed = refusedCitingFindings({ default: photo(listed) }, `"url": "${listed}"`);
-    expect(allowed.messages).toEqual([]);
-    expect([...allowed.photos]).toEqual([listed]);
+  it('leaves an excepted photo alone, and no other photo from the same site', () => {
+    const listed = 'https://pagesix.com/wp-content/uploads/listed.jpg';
+    const photo = (url: string) => [{ thumbnailUrl: url, moment: { photos: [{ url, credit: 'Via Page Six' }] } }];
+    expect(refusedCitingFindings({ default: photo(listed) }, `"url": "${listed}"`, new Set([listed]))).toEqual([]);
     expect(messages(photo('https://pagesix.com/wp-content/uploads/another.jpg'))).toHaveLength(2);
-  });
-
-  it('REFUSED_PHOTO_LEGACY only ever shrinks', () => {
-    expect(REFUSED_PHOTO_LEGACY.size).toBeLessThanOrEqual(3);
   });
 });
 
@@ -254,7 +277,7 @@ describe('the lenses, lore and candidates in the seed', () => {
     '%s cites no refused outlet',
     async (file, text) => {
       const exported = await import(/* @vite-ignore */ pathToFileURL(join(seed, file)).href);
-      expect(refusedCitingFindings(exported, text).messages).toEqual([]);
+      expect(refusedCitingFindings(exported, text)).toEqual([]);
     },
   );
 });
