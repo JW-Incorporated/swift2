@@ -104,7 +104,9 @@ function collect(keyOf, { posted, postMetrics, ledgerRows }, window) {
  * `{ window, byFormat, byCampaign, overall, calibration }`.
  */
 export function buildPerformanceReport({ posted, postMetrics, ledgerRows, calibration = null, window }) {
-  const data = { posted, postMetrics, ledgerRows };
+  // A reel is one piece on several platforms and has its own summary (lib/reel-report.mjs).
+  const photos = (rows) => (rows ?? []).filter((r) => r?.mediaKind !== 'reel');
+  const data = { posted: photos(posted), postMetrics: photos(postMetrics), ledgerRows };
   const byFormat = collect((campaign) => familyOf(campaign), data, window);
   const byCampaign = collect((campaign, src) => (typeof src?.pillar === 'string' && src.pillar ? src.pillar : campaignOf(campaign)), data, window);
   const overall = Object.values(byFormat).reduce((acc, f) => {

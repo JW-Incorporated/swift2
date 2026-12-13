@@ -1271,6 +1271,35 @@ jobs:
             ALERT_MENTION_FOUNDER=1 scripts/watchdog/upsert-alert.sh open "$ALERT_TITLE" /tmp/approval-policy.md
           fi
 
+      # Reel engine alarm (docs/social/results.md): silence although reels were
+      # due, one platform failing, reach 0, the Meta token's end, numbers not
+      # read. One title per problem; it opens and closes them itself through
+      # upsert-alert.sh. While reels are off only the token can alarm. A check
+      # that cannot run, not even start, touches none of them, opens an alert
+      # about itself and fails this step.
+      - name: Reel engine alarm
+        if: (!cancelled()) && ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
+          SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          SELF_TITLE="Watchdog: the reel engine check itself fails"
+          if node scripts/watchdog/check-social-engine.mjs --alerts; then
+            echo "The reel engine check ran." > /tmp/reel-check.md
+            scripts/watchdog/upsert-alert.sh close "$SELF_TITLE" /tmp/reel-check.md
+          else
+            echo "check-social-engine.mjs failed in $GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID. Until it runs again nobody notices when reels go quiet." > /tmp/reel-check.md
+            scripts/watchdog/upsert-alert.sh open "$SELF_TITLE" /tmp/reel-check.md
+            exit 1
+          fi
+
       # docs/social/RULINGS-SOCIAL.md A6 — "a watchdog that reddens and emails when an
       # OPEN [BLOCKING] human action is older than 24h." Tonight's near-miss
       # (#56, the freeze, filed but not executed until a session caught it
