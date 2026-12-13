@@ -3,7 +3,6 @@ import { headers } from 'next/headers';
 import { notFound, permanentRedirect } from 'next/navigation';
 
 import { JsonLd } from '@/components/findable/JsonLd';
-import { StoryGone } from '@/components/findable/StoryGone';
 import { StoryPage } from '@/components/findable/StoryPage';
 import { OG_IMAGE_SIZE } from '@/lib/longlive/og-card';
 import {
@@ -22,7 +21,8 @@ import {
 //   the story's slug               the page
 //   an old id or a ledger alias    308 to the slug
 //   a moment another story covers  308 to that story, at the moment's own section
-//   a name the ledger withdrew     the page below, sent with a 410 by proxy.ts
+//   a name the ledger withdrew     a 410 and its own notice, answered by proxy.ts
+//                                  before this route is reached (story-gone-page.ts)
 // `dynamicParams = false` makes every other name a 404 at the router, before
 // anything streams, so it is a real 404 status and not a soft one.
 export const dynamicParams = false;
@@ -41,9 +41,6 @@ export async function generateViewport({ params }: Params): Promise<Viewport> {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const found = findStory((await params).slug);
-  if (found?.kind === 'gone') {
-    return { title: 'Story withdrawn — Long Live', robots: { index: false, follow: true } };
-  }
   if (found?.kind !== 'story') return {};
   const meta = storyPageMeta(found.item);
   const { url, alt, card } = meta.ogImage;
@@ -76,8 +73,6 @@ export default async function Page({ params }: Params) {
   const found = findStory((await params).slug);
   if (!found) notFound();
   if (found.kind === 'moved') permanentRedirect(found.to);
-  if (found.kind === 'gone')
-    return <StoryGone on={found.on} reason={found.reason} era={found.era} />;
   const model = storyPageModel(found.item);
   const nonce = (await headers()).get('x-nonce') ?? undefined;
   return (

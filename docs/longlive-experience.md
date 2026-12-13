@@ -648,8 +648,13 @@ Rules that must survive edits:
 - **A story page answers its slug only.** `findStory(name)` is the one place
   that says what a name does: the slug renders, an id or a ledger alias
   redirects (308) to the slug, a covered moment redirects to its section of
-  the covering story, a withdrawn name renders `StoryGone` (the proxy makes
-  the status 410), anything else is a router 404. Do not add a second lookup.
+  the covering story, anything else is a router 404. Do not add a second lookup.
+- **A withdrawn story is answered by the proxy, whole.** `apps/web/proxy.ts`
+  sends the 410 and the notice itself (`lib/longlive/story-gone-page.ts`: plain
+  HTML and CSS, no script, every ledger value escaped) before the router is
+  reached. It must stay the proxy's own response: a rewrite to a route with a
+  410 is served on Vercel as the platform's "GONE" error page, which no local
+  run shows. `e2e/withdrawn-story.spec.ts` watches the live address.
 - **`coveredBy` removes a page, never a moment.** The covered moment is printed
   in full under "More from this story" and is still its own card in the
   reader. Lists on these pages show the covering story only.

@@ -8,7 +8,7 @@ import {
 import { CANONICAL_ORIGIN } from '../canonical-origin';
 import { contentForEra } from './content';
 import { eraPageMoments, type EraPageMoment } from './era-page-moments';
-import { eraPath, storyPath } from './findable-paths';
+import { eraPath, eraPhrase, storyPath } from './findable-paths';
 import { clampOnWord, resolveShareTarget } from './share-target';
 import {
   coverOf,
@@ -26,18 +26,18 @@ import './vault-wiring';
 // called. The route, the sitemap and the uniqueness tests all read from here,
 // so a page cannot be listed without existing or exist without being listed.
 
-export { eraExperiencePath, eraPath, storyExperiencePath, storyPath } from './findable-paths';
+export {
+  eraExperiencePath,
+  eraPath,
+  eraPhrase,
+  storyExperiencePath,
+  storyPath,
+} from './findable-paths';
 export { eraPageMoments, type EraPageMoment } from './era-page-moments';
 
 /** Strict lookup: `getEra` falls back to the current era, which would turn a typo into a page. */
 export function findEra(eraId: string): Era | undefined {
   return ERAS.find((era) => era.id === eraId);
-}
-
-/** "Fearless era", "Tortured Poets Department era", "debut era" — reads after "Taylor Swift’s" or "The". */
-export function eraPhrase(era: Era): string {
-  if (era.id === 'debut') return 'debut era';
-  return `${era.name.replace(/^The\s+/, '')} era`;
 }
 
 /** "a" or "an" before a count read aloud: an 8-, 11- or 18-song guide, an 80-moment era. */
