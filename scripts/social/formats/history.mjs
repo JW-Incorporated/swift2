@@ -27,7 +27,7 @@ export function fromItem(item) {
   const slide = item.slides?.[0];
   return {
     kind: item.mediaKind, id: item.reelId ?? item.pieceId, date: item.scheduledAt.slice(0, 10), counts: true, stories: item.sources ?? [],
-    ...(slide?.kind === 'pick' ? { pair: [slide.eraId, slide.otherEraId] } : {}),
+    ...(slide?.kind === 'pick' ? { pair: [slide.eraId, slide.otherEraId], title: slide.title } : {}),
     ...(item.mediaKind === 'carousel' ? { theme: PIECE_RE.exec(item.pieceId)?.[1], body: item.body } : {}),
   };
 }

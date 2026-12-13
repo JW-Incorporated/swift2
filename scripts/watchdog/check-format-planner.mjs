@@ -19,6 +19,8 @@ export const QUIET_DAYS = Object.freeze({ story: 5, carousel: 9 });
 export const MIN_THEMES = 2;
 /** The cron and the clock start it daily. Also the time within which a fault has to be heard. */
 const SILENT_DAYS = 2;
+/** The second daily run has its own name, so that the clock can tell the two apart. */
+const RUNS = { make: ['make', 'second'], reels: ['reels'] };
 const FAILED = new Set(['failure', 'timed_out', 'startup_failure', 'action_required']);
 
 /** What is wrong, as sentences; `[]` when nothing is. `runs` and `states` newest first, `states` as `{ name, date }`. */
@@ -27,7 +29,7 @@ export function formatPlannerProblems({ runs, states, branches, now }) {
   const since = (date) => (now - Date.parse(date)) / DAY_MS;
   const settled = runs.filter((r) => r.status === 'completed' && !['skipped', 'cancelled'].includes(r.conclusion));
   for (const [mode, what] of [['make', 'The run that makes stories and carousels'], ['reels', 'The run that opens the drafts of new reels']]) {
-    const own = settled.filter((r) => r.displayTitle === `social-format-planner (${mode})`);
+    const own = settled.filter((r) => RUNS[mode].some((name) => r.displayTitle === `social-format-planner (${name})`));
     const failed = own.filter((r) => FAILED.has(r.conclusion));
     if (own[0] && FAILED.has(own[0].conclusion)) problems.push(`${what} failed the last time: ${own[0].url}`);
     // The second run of a day can be green only because nothing was left to try.
@@ -35,9 +37,11 @@ export function formatPlannerProblems({ runs, states, branches, now }) {
   }
   // A run in which every job was skipped leaves no state, whatever colour GitHub gives it.
   const newest = runs.length ? since(runs[0].createdAt) : Infinity;
-  const green = settled.filter((r) => r.displayTitle.endsWith('(make)') && r.conclusion === 'success' && since(r.createdAt) <= SILENT_DAYS);
+  const green = settled.filter((r) => /\((?:make|second)\)$/.test(r.displayTitle) && r.conclusion === 'success' && since(r.createdAt) <= SILENT_DAYS);
   if (runs.length && newest > SILENT_DAYS) problems.push(`Nothing has started it for ${Math.floor(newest)} days.`);
   else if (green.length > 1 && !states.some(({ date }) => since(date) <= SILENT_DAYS + 1)) problems.push(`It is started, but no run did anything for ${SILENT_DAYS} days.`);
+  const missed = states.filter(({ name, date }) => name.includes('.missed') && since(date) <= SILENT_DAYS).at(-1);
+  if (missed) problems.push(`A story or carousel was lost: the run of ${missed.date} came too late for its approval.`);
   for (const [kind, days] of Object.entries(QUIET_DAYS)) {
     // Counted from the day this kind was switched on, so neither a new planner nor a new lane owes anything yet.
     let from = null;

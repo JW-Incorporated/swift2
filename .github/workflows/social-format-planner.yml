@@ -1,7 +1,7 @@
 # Daily stories and the weekly carousel that choose themselves, and the drafts of both planners.
 # No LLM. Posts nothing, approves nothing, merges nothing.
 #
-# WHAT IT DOES. Once a day scripts/social/formats/make.mjs chooses a story for tomorrow and the day
+# WHAT IT DOES. Twice a day, the second time only for what the first left open, scripts/social/formats/make.mjs chooses a story for tomorrow and the day
 # after, when it is time for it, and once a week a carousel, from the site's archive; draws and checks them. Each piece then
 # becomes ONE draft PR on a tree/draft/ branch, where the judge and the owner's approval take over.
 # When the reel planner has finished, its reels become drafts the same way (job `reels`): only then
@@ -19,20 +19,22 @@
 #
 # WATCHED by watchdog.yml (check-format-planner.mjs). RETIRE WHEN somebody chooses these pieces again.
 name: social-format-planner
-run-name: social-format-planner (${{ github.event_name == 'workflow_run' && 'reels' || inputs.mode || 'make' }})
+run-name: social-format-planner (${{ github.event_name == 'workflow_run' && 'reels' || github.event.schedule == '47 11 * * *' && 'second' || inputs.mode || 'make' }})
 
 on:
   schedule:
     - cron: '17 9 * * *'
+    # Again, in case the first did not start or failed: at 14:00 UTC tomorrow's story is lost.
+    - cron: '47 11 * * *'
   workflow_run:
     workflows: [social-reel-planner]
     types: [completed]
   workflow_dispatch:
     inputs:
       mode:
-        description: 'rehearse: make the pieces and only upload them. make: what the schedule does'
+        description: 'rehearse: make the pieces and only upload them. make, second: what the schedule does in the morning and again before noon'
         type: choice
-        options: [rehearse, make]
+        options: [rehearse, make, second]
         default: rehearse
 
 permissions:
@@ -45,12 +47,12 @@ env:
   SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
 
 concurrency:
-  group: social-format-planner-${{ github.event_name == 'workflow_run' && 'reels' || inputs.mode || 'make' }}
+  group: social-format-planner-${{ github.event_name == 'workflow_run' && 'reels' || inputs.mode == 'rehearse' && 'rehearse' || 'make' }}
   cancel-in-progress: false
 
 jobs:
   make:
-    if: vars.SOCIAL_FORMAT_PLANNER_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'make') || (github.ref == 'refs/heads/main' && inputs.mode == 'rehearse')
+    if: vars.SOCIAL_FORMAT_PLANNER_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'make' || inputs.mode == 'second') || (github.ref == 'refs/heads/main' && inputs.mode == 'rehearse')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:

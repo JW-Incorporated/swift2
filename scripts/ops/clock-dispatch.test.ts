@@ -120,7 +120,7 @@ describe('clock-table.json', () => {
       'bot-failure-triage.yml', 'watchdog.yml', 'routine-marjorie-ops.yml', 'news-worker.yml',
       'routine-news-triage.yml', 'routine-tree-daily-draft.yml', 'routine-vault-run.yml', 'tidewatch.yml', 'tidewatch.yml', 'marjorie-status.yml', 'auto-merge-keepup.yml',
       'social-approval-poll.yml', 'social-judge-sweep.yml', 'community-reaction-poll.yml', 'social-poster.yml', 'social-event-status.yml', 'concert-photo-sourcing.yml',
-      'tidewatch-shadow-report.yml', 'tidewatch-shadow-report.yml', 'social-reel-planner.yml', 'social-format-planner.yml',
+      'tidewatch-shadow-report.yml', 'tidewatch-shadow-report.yml', 'social-reel-planner.yml', 'social-format-planner.yml', 'social-format-planner.yml',
     ]);
     for (const e of TABLE) {
       const f = path.join(root, '.github/workflows', e.workflow);

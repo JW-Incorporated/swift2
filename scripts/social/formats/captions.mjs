@@ -1,5 +1,5 @@
 // The caption of a carousel: a feeling, what it is about, one story of it by name, a question, now and then who we
-// are, the tags. Only a headline copied from one of its own stories says a fact; the fixed lines hold no name,
+// are, the tags. Only a short headline, or a thing, copied from one of its own stories says a fact; the fixed lines hold no name,
 // number or big claim ("first", "best", "ever"), so nothing here can be untrue.
 const FEELINGS = [
   'lost a whole evening in the archive and came back with this 🥹',
@@ -24,21 +24,23 @@ const FEELINGS = [
   'a bedtime story, but for us',
   'the kind of homework i would do for free',
   'found my old notes app and it was all this',
-  'class is in session and it is this again 📎',
   'it is giving scrapbook and i am not sorry',
 ];
-/** `{t}` is the headline of one of the stories. */
+/** `{t}` is the short headline of one of the stories, in quotes, or a thing from a long one. */
 const NAMED = [
-  '“{t}” and i am on the floor again',
-  'stay for “{t}”, i will wait here',
-  '“{t}” is my slide, hands off',
-  'i still think about “{t}” more than is normal',
-  'if you swipe to just one, make it “{t}”',
-  'we do not talk enough about “{t}”',
-  'my comfort slide: “{t}”',
-  '“{t}” lives in my head and pays no rent',
-  'yes, “{t}” is in here, i would not do that to you',
-  'came for the pictures, stayed for “{t}”',
+  '{t} and i am on the floor again', 'stay for {t}, i will wait here', 'my slide is {t}, hands off', 'i still think about {t} more than is normal', 'if you swipe to just one, make it {t}',
+  'we do not talk enough about {t}', 'my comfort slide: {t}', 'still in my head: {t}', 'please do not rush past {t}', 'came for the pictures, stayed for {t}',
+];
+/** A headline longer than this is a newspaper in the middle of a sentence. */
+export const QUOTE_MAX = 45;
+/** What to call a story with a longer one: the words as they stand in its headline. */
+const THINGS = [
+  'Super Saturday Night', 'Gillette Stadium', 'Madison Square Garden', 'Times Square', 'Sabrina Carpenter',
+  ...['nights in Tokyo', 'European leg', 'Rolling Stones record', 'single-day record', 'surprise debut', 'entire holiday season', 'top of the Hot 100', 'Horizon Award', 'Global Icon award', 'dove-grey J. Mendel gown', 'crop-top pantsuit', 'magenta maxi skirt',
+    'blunt bob', 'shimmering green Julien Macdonald gown', 'sparkling green Gucci gown', 'star-scattered Roberto Cavalli look', 'gold buttons', 'Heidi braid', 'lace gown', 'side ponytail', 'tartan Dior corset', 'pink-toned Versace bodysuit', 'gold fringe', 'reputation catsuit',
+    'princess gown', 'purple Alberta Ferretti dress', 'magenta Jessica Jones gown', 'Look What You Made Me Do video', 'Style video', 'Out of the Woods video', '22 video', 'End Game video', 'squad runway', 'Grand Ole Opry House', 'countdown gala', 'Wembley nights', 'nights at Wembley',
+    'O2 Arena show', 'college football broadcast', 'Google+ Hangout', 'victory lap', 'million-copy opening week', 'half-million album weeks', 'rest of the chart', 'million copies', 'vinyl LPs', 'prosthetic transformation', 'costumes for the Red Tour', 'snake bodysuit', 'showgirl portraits',
+    'crystal bodysuit', 'burlesque scene', 'Apple Music exclusive', 'Stadium Tour film', 'Official Release Party', 'Vancouver closer', 'Eras Tour film'].map((thing) => `the ${thing}`),
 ];
 const ASKS = [
   'which one takes you right back?', 'which one were you there for?', 'what did i leave out?', 'which slide is yours?', 'which one do you still think about?',
@@ -48,26 +50,29 @@ const SITE = ['the stories, with their sources, are at longlivets.com', null, 'f
 const TAGS = ['#taylorswift #swifties', '#swiftie #taylorswift', '#taylorswift', '#swifties #taylorswift'];
 export const VARIANTS = FEELINGS.length * ASKS.length * NAMED.length;
 
-/** A headline that reads well inside a sentence: short, no dash, its own quotes made single. No possessive: the fact gate takes "YouTube's" for another name than "YouTube". */
-const named = (stories) => {
-  const short = stories.map((s) => s.title).filter((t) => t.length <= 75 && !/[—–]|['’]s?(?=\s|$)/.test(t));
-  return (short.length ? short : stories.map((s) => s.title)).map((t) => t.replace(/["“”]([^"“”]+)["“”]/g, '‘$1’'));
-};
+/**
+ * What a caption can call these stories. A headline is quoted when it is short and has no dash, its own quotes made
+ * single. And no possessive: the fact gate takes "YouTube's" for another name than "YouTube".
+ */
+export const namesOf = (stories) => stories.flatMap(({ title }) => {
+  if (title.length <= QUOTE_MAX && !/[—–]|['’]s?(?=\s|$)/.test(title)) return [`“${title.replace(/["“”]([^"“”]+)["“”]/g, '‘$1’')}”`];
+  return THINGS.filter((thing) => title.includes(thing.replace(/^the /, ''))).slice(0, 1);
+});
 
 /** Caption number `n` for a theme with these stories. Neighbouring numbers differ in every part. */
-export function captionOf({ lines }, stories, n) {
+export function captionOf({ lines }, stories, n, names = namesOf(stories)) {
   const turn = Math.floor(n / FEELINGS.length);
-  const titles = named(stories);
   return [
-    FEELINGS[n % FEELINGS.length], lines[(n + turn) % lines.length], NAMED[(n + turn) % NAMED.length].replace('{t}', () => titles[(n + turn) % titles.length]),
+    FEELINGS[n % FEELINGS.length], lines[(n + turn) % lines.length], NAMED[(n + turn) % NAMED.length].replace('{t}', () => names[(n + turn) % names.length]),
     ASKS[(n + 3 * turn) % ASKS.length], SITE[(n + turn) % SITE.length], TAGS[n % TAGS.length],
   ].filter(Boolean).join('\n\n');
 }
 
 /** `count` captions from number `n` on that repeat no feeling and no line of the `earlier` ones; the tags and who we are may return. */
 export function freshCaptions(theme, stories, n, count, earlier = []) {
-  const used = new Set(earlier.flatMap((body) => body.split('\n\n')).filter((line) => FEELINGS.includes(line) || theme.lines.includes(line) || line.includes('“')));
-  const all = Array.from({ length: VARIANTS }, (_, i) => captionOf(theme, stories, (n + i) % VARIANTS));
+  const used = new Set(earlier.flatMap((body) => body.split('\n\n')).filter((line) => ![...ASKS, ...SITE, ...TAGS].includes(line)));
+  const names = namesOf(stories);
+  const all = Array.from({ length: VARIANTS }, (_, i) => captionOf(theme, stories, (n + i) % VARIANTS, names));
   const fresh = all.filter((body) => !body.split('\n\n').some((line) => used.has(line)));
   return (fresh.length >= count ? fresh : all).slice(0, count);
 }

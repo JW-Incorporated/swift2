@@ -8,7 +8,7 @@ import { weekOf } from '../planner/plan.mjs';
 export const WEEK = Object.freeze({ reel: 4, carousel: 1, story: 5, pick: 2 });
 /** Wednesday and Sunday. Every other day without an anniversary stays empty: a question a day is wallpaper. */
 export const PICK_WEEKDAYS = Object.freeze([3, 0]);
-/** Thursday, and Friday when Thursday's could not be made. */
+/** Thursday, and Friday when there was no draft for Thursday. */
 export const CAROUSEL_WEEKDAYS = Object.freeze([4, 5]);
 /** Days ahead that a run looks at; `opensInTime` decides. */
 export const DAYS_AHEAD = 2;
@@ -22,9 +22,9 @@ export const weekday = (date) => new Date(date).getUTCDay();
  * that the judge and the owner's day no longer fit in.
  */
 export function opensInTime(until, now) {
-  const hours = (Date.parse(until) - now) / HOUR_MS;
-  return hours <= STALE_DRAFT_HOURS + 1 && hours >= APPROVAL_LEAD_HOURS + JUDGE_HOURS;
+  return (Date.parse(until) - now) / HOUR_MS <= STALE_DRAFT_HOURS + 1 && !tooLate(until, now);
 }
+export const tooLate = (until, now) => (Date.parse(until) - now) / HOUR_MS < APPROVAL_LEAD_HOURS + JUDGE_HOURS;
 
 const inWeek = (history, date, test) => history.pieces.filter((p) => p.counts && weekOf(p.date) === weekOf(date) && test(p)).length;
 

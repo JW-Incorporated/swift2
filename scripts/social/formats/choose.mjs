@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto';
 import { ERA_NAMES, END_LINES } from '../lib/carousel-facts.mjs';
 import { endOf } from '../lib/story-item.mjs';
-import { questionsFor } from '../lib/story-picks.mjs';
+import { picksFor } from '../lib/story-picks.mjs';
 import { sentencesOf } from '../lib/carousel-words.mjs';
 import { recentUse } from '../links/recent-use.mjs';
 import { loadArchive } from '../links/stories.mjs';
@@ -11,12 +11,14 @@ import { BAR } from '../planner/formats/on-this-day.mjs';
 import { maybeLyric, oncePerEvent } from '../planner/material.mjs';
 import { happy } from '../planner/topics.mjs';
 import { loadWorld, refused } from '../planner/world.mjs';
-import { VARIANTS, freshCaptions } from './captions.mjs';
+import { VARIANTS, freshCaptions, namesOf } from './captions.mjs';
 import { carouselId } from './history.mjs';
 import { JUDGED_REST_DAYS, THEME_REST_DAYS, THEMES } from './themes.mjs';
 import { PICK_WEEKDAYS, roomFor, roomForPick, weekday } from './week.mjs';
 
-export const REST_DAYS = Object.freeze({ pair: 30, theme: THEME_REST_DAYS, judged: JUDGED_REST_DAYS, story: 60 });
+export const REST_DAYS = Object.freeze({ pair: 30, theme: THEME_REST_DAYS, judged: JUDGED_REST_DAYS, story: 60, words: 70 });
+/** Within `REST_DAYS.words` a song, a thing or the frame of a question comes at most this often. */
+export const SAME_WORDS = 2;
 /** Slides with a fact. With the cover and the end that is seven or eight, the most a carousel holds. */
 export const FACTS = Object.freeze({ min: 5, max: 6 });
 /** A summary longer than this is too much to read on a slide; then its first sentence, or only the headline. */
@@ -74,6 +76,13 @@ export function pairsFor(date, { history }) {
     .sort((a, b) => number(date, a) - number(date, b));
 }
 
+/** The questions for this pair that were never asked and whose frame and things were not heard too often lately. */
+function freshQuestions(eras, date, { history }) {
+  const past = history.pieces.filter((p) => p.pair);
+  const heard = past.filter((p) => near(p.date, date, REST_DAYS.words)).flatMap((p) => picksFor(p.pair).find((q) => q.title === p.title)?.parts ?? []);
+  return picksFor(eras).filter(({ title, parts }) => !past.some((p) => p.title === title) && parts.every((part) => heard.filter((h) => h === part).length < SAME_WORDS));
+}
+
 /** The briefs for one day, best first. `until` is the end of the approval's use. A question only on its two weekdays. */
 export function storyBriefs(date, ctx) {
   if (ctx.history.pieces.some((p) => p.kind === 'story' && p.date === date) || roomFor('story', date, ctx.history, ctx.params) <= 0) return [];
@@ -81,11 +90,9 @@ export function storyBriefs(date, ctx) {
   const dated = dayStories(date, ctx).map((s) => ({ ...of('day'), story: s.id, note: noteOf(s), why: 'The format planner chose the best story of this day.' }));
   if (dated.length) return dated;
   if (!PICK_WEEKDAYS.includes(weekday(date)) || roomForPick(date, ctx.history) <= 0) return [];
-  return pairsFor(date, ctx).map((eras) => {
-    // The next one of its list each time the pair comes back, so a question is not asked twice.
-    const questions = questionsFor(eras);
-    const asked = ctx.history.pieces.filter((p) => p.pair && pairKey(p.pair) === pairKey(eras)).length;
-    return { ...of('pick'), eras, title: questions[(number(...[...eras].sort()) + asked) % questions.length], why: 'The format planner found no story for this day and asks a question.' };
+  return pairsFor(date, ctx).flatMap((eras) => {
+    const questions = freshQuestions(eras, date, ctx);
+    return questions.length ? [{ ...of('pick'), eras, title: questions[number(date, ...eras) % questions.length].title, why: 'The format planner found no story for this day and asks a question.' }] : [];
   });
 }
 
@@ -109,6 +116,7 @@ export function carouselBriefs(date, ctx) {
     const stories = storiesOf(theme, date, ctx);
     if (resting) skipped.push({ theme: theme.id, why: `resting since ${resting.date}` });
     else if (stories.length < FACTS.min) skipped.push({ theme: theme.id, why: `only ${stories.length} good stories, ${FACTS.min} are needed` });
+    else if (!namesOf(stories).length) skipped.push({ theme: theme.id, why: 'no story with a short name for the caption' });
     else {
       const n = number(date, theme.id);
       briefs.push({

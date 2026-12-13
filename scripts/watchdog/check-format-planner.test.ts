@@ -20,6 +20,12 @@ describe('the format planner alarm', () => {
     const runs = [run(0), run(0.2, 'failure'), run(1), run(1.2, 'failure'), run(2)];
     expect(check({ runs })).toEqual([expect.stringContaining('more than once')]);
     expect(check({ runs: [run(0), run(0.2, 'failure'), run(1), run(2)] })).toEqual([]);
+    expect(check({ runs: [run(0, 'failure', 'second'), run(0.1), run(1)] })).toEqual([expect.stringContaining('https://run/second/0')]);
+  });
+  it('tells for two days that a story was lost because a run came too late', () => {
+    const missed = (day: number) => ({ states: daily.map((d) => state(d, `story-on.carousel-on${d === day ? '.missed' : ''}.themes-5`)) });
+    expect(check(missed(1))).toEqual([expect.stringContaining('was lost')]);
+    expect(check(missed(3))).toEqual([]);
   });
   it('a kind owes something from the day it was switched on', () => {
     const on = (days: number) => ({ branches: [], states: daily.map((d) => state(d, d <= days ? 'story-on.carousel-on.themes-5' : 'story-off.carousel-off.themes-5')) });

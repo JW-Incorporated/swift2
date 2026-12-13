@@ -17,7 +17,7 @@ import { LANE_SWITCHES, mayOpen } from '../lib/made-by.mjs';
 import { reelsEnabled } from '../lib/reel-lane.mjs';
 import { storyFormat } from '../lib/story-lane.mjs';
 import { storyAlt, storyIssues } from '../lib/story-facts.mjs';
-import { ERA_THINGS, questionsFor } from '../lib/story-picks.mjs';
+import { ERA_THINGS, picksFor, questionsFor } from '../lib/story-picks.mjs';
 import { reelItem } from '../lib/reel-test-item.ts';
 import { loadStrategyParams } from '../lib/strategy-params.mjs';
 import { isTreeDraftRef } from '../lib/tree-draft-ref.mjs';
@@ -25,7 +25,7 @@ import { addDays, weekOf } from '../planner/plan.mjs';
 import { refused } from '../planner/world.mjs';
 import { happy } from '../planner/topics.mjs';
 import { MIN_THEMES, QUIET_DAYS, STATE_PREFIX as WATCHED_PREFIX } from '../../watchdog/check-format-planner.mjs';
-import { captionOf } from './captions.mjs';
+import { QUOTE_MAX, captionOf, namesOf } from './captions.mjs';
 import { carouselBriefs, dayStories, FACTS, loadPool, namesOtherEra, pairsFor, storiesOf, storyBriefs } from './choose.mjs';
 import { branchOf } from './history.mjs';
 import { STATE_PREFIX, makeDue, placesDue, stateName } from './make.mjs';
@@ -44,7 +44,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllEnvs());
 
-type Piece = { kind: string; id: string; date: string; counts: boolean; stories: string[]; pair?: string[]; theme?: string };
+type Piece = { kind: string; id: string; date: string; counts: boolean; stories: string[]; pair?: string[]; title?: string; theme?: string };
 type Brief = { kind: string; story?: string; eras?: string[]; pieceId: string; facts: { story: string }[]; captions: string[] };
 const real = loadStrategyParams(ROOT);
 const params = { ...real, media: { ...real.media, allowedKinds: ['photo', 'reel', 'carousel', 'story'] } };
@@ -92,12 +92,18 @@ describe('stories', () => {
       if (!good && ![0, 3].includes(new Date(date).getUTCDay())) expect(brief).toBeUndefined();
       if (!brief) continue;
       if (brief.eras) titles.push(brief.title);
-      pieces.push(piece({ id: `story-${date}`, date, stories: brief.story ? [brief.story] : [], ...(brief.eras ? { pair: brief.eras } : {}) }));
+      pieces.push(piece({ id: `story-${date}`, date, stories: brief.story ? [brief.story] : [], ...(brief.eras ? { pair: brief.eras, title: brief.title } : {}) }));
     }
     const perWeek = (list: Piece[]) => Math.max(...Object.values(Object.groupBy(list, (p) => weekOf(p.date))).map((w) => w!.length));
     expect(perWeek(pieces)).toBeLessThanOrEqual(WEEK.story);
     expect(perWeek(pieces.filter((p) => p.pair))).toBe(WEEK.pick);
     expect(new Set(titles).size).toBe(titles.length);
+    // In no ten weeks the same song, thing or frame of a question more than twice.
+    const asked = pieces.filter((p) => p.pair).map((p) => ({ date: p.date, parts: picksFor(p.pair as never).find((q) => q.title === p.title)!.parts }));
+    for (const { date } of asked) {
+      const heard = asked.filter((q) => q.date >= date && q.date < addDays(date, 70)).flatMap((q) => q.parts);
+      for (const part of heard) expect(heard.filter((h) => h === part).length, `${part} from ${date}`).toBeLessThanOrEqual(2);
+    }
     // The alarm waits longer than the longest pause that the plan itself makes.
     const gaps = pieces.slice(1).map((p, i) => (Date.parse(p.date) - Date.parse(pieces[i].date)) / 86_400_000);
     expect(Math.max(...gaps)).toBeLessThan(QUIET_DAYS.story);
@@ -132,13 +138,20 @@ describe('stories', () => {
 });
 
 describe('carousels', () => {
-  it('a caption names a story of its own carousel', () => {
+  it('a caption names a story of its own carousel: a short headline in quotes, or the thing of a long one', () => {
     const { briefs } = carouselBriefs('2026-12-17', ctx()) as unknown as { briefs: Brief[] };
-    const plain = (text: string) => text.replace(/["“”‘’']/g, '');
     for (const { facts, captions } of briefs) {
-      const titles = facts.map((f) => plain(pool.archive.find((s: { id: string }) => s.id === f.story)!.title));
-      for (const body of captions) expect(titles.some((t) => plain(body).includes(t)), body).toBe(true);
+      const names = namesOf(facts.map((f) => pool.archive.find((s: { id: string }) => s.id === f.story)!));
+      for (const body of captions) expect(names.some((name) => body.includes(name)), body).toBe(true);
+      for (const name of names) expect(name.length).toBeLessThanOrEqual(QUOTE_MAX + 2);
     }
+    expect(namesOf([{ title: 'A new crystal bodysuit, and a dress covered in lyrics' }, { title: 'A third Album of the Year' }, { title: 'A long headline without anything that has a name of its own' }])).toEqual(['the crystal bodysuit', '“A third Album of the Year”']);
+  });
+  it('"Live, and we felt it" holds neither a dress nor a chart', () => {
+    const theme = THEMES.find((t) => t.id === 'live-moments')!;
+    expect(theme.categories).not.toContain('fashion');
+    expect(theme.categories).not.toContain('business');
+    expect(storiesOf(theme, '2026-12-17', ctx()).length).toBeGreaterThanOrEqual(FACTS.min);
   });
   it('a headline that names the album of another era is no picture of this one', () => {
     for (const [title, eraId, other] of [["Red (Taylor's Version) opens at No. 1", 'evermore', true], ['Lover, the waltz she wrote alone', 'reputation', true], ["folklore's sister arrives", 'evermore', true], ['evermore meets folklore', 'evermore', false], ['Renegade: guesting on Big Red Machine', 'evermore', false], ['A Taylor Swift tax', 'tloas', false]] as const) expect(namesOtherEra({ title, eraId }), title).toBe(other);
@@ -225,6 +238,29 @@ describe('a run', () => {
     const { history } = await make();
     const due = placesDue({ today: '2027-01-06', now: Date.parse('2027-01-06T09:30:00Z'), params, pool, history, log: () => {} } as never);
     expect(due.filter((p: { briefs: () => unknown[] }) => p.briefs().length)).toEqual([]);
+  });
+  it('a refused carousel is not replaced in the same week', () => {
+    const friday = (pieces: Piece[]) => (placesDue({ today: '2027-01-07', now: Date.parse('2027-01-07T09:17:00Z'), params, pool, history: { pieces }, log: () => {} } as never) as { kind: string; briefs: () => unknown[] }[]).filter((p) => p.kind === 'carousel').flatMap((p) => p.briefs()).length;
+    expect(friday([])).toBeGreaterThan(0);
+    expect(friday([piece({ kind: 'carousel', theme: 'fan-days', date: '2027-01-07', counts: false })])).toBe(0);
+  });
+  it('a story lost because the run came too late stands in the state; before noon nothing is lost', () => {
+    const state = (time: string, pieces: Piece[] = []) => {
+      const plan = { today: '2027-01-06', now: Date.parse(`2027-01-06T${time}Z`), params, pool, history: { pieces }, log: () => {} } as never;
+      return stateName(plan, placesDue(plan) as never);
+    };
+    expect(state('11:47:00')).not.toContain('missed');
+    expect(state('14:30:00')).toMatch(/\.missed\.themes-\d+$/);
+    expect(state('14:30:00', [piece({ id: 'story-2027-01-07', date: '2027-01-07' })])).not.toContain('missed');
+  });
+  it('the second run of the day comes while there is still time, and only one of the two runs at a time', () => {
+    const file = parse(readFileSync(join(ROOT, '.github/workflows/social-format-planner.yml'), 'utf8'));
+    expect(file.on.schedule.map((s: { cron: string }) => s.cron)).toEqual(['17 9 * * *', '47 11 * * *']);
+    expect(file['run-name']).toContain("github.event.schedule == '47 11 * * *' && 'second'");
+    expect(file.jobs.make.if).toContain("inputs.mode == 'second'");
+    expect(file.concurrency.group).toContain("inputs.mode == 'rehearse' && 'rehearse' || 'make'");
+    const rows = JSON.parse(readFileSync(join(ROOT, 'scripts/ops/clock-table.json'), 'utf8')).filter((r: { workflow: string }) => r.workflow === 'social-format-planner.yml');
+    expect(rows.map((r: { runName: string; inputs: { mode: string } }) => [r.runName, r.inputs.mode])).toEqual([['social-format-planner (make)', 'make'], ['social-format-planner (second)', 'second']]);
   });
   it('makes nothing while the owner has not accepted the plan, except in a rehearsal', async () => {
     plan.accepted = false;

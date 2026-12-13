@@ -19,15 +19,16 @@ export const ERA_THINGS = Object.freeze({
 });
 
 const ASKS = {
-  songs: ['{a} or {b}?', 'One on repeat: {a} or {b}?', 'Louder in the car: {a} or {b}?', 'Last song of the night: {a} or {b}?'],
-  things: ['{a} or {b}?', 'More you today: {a} or {b}?', 'You may keep one: {a} or {b}?', 'See one up close: {a} or {b}?'],
+  songs: ['{a} or {b}?', 'One on repeat: {a} or {b}?', 'Louder in the car: {a} or {b}?', 'Last song of the night: {a} or {b}?', 'On a rainy day: {a} or {b}?', 'One live tonight: {a} or {b}?', 'Sing one out loud: {a} or {b}?'],
+  things: ['{a} or {b}?', 'More you today: {a} or {b}?', 'You may keep one: {a} or {b}?', 'See one up close: {a} or {b}?', 'One for the museum: {a} or {b}?', 'On your wall: {a} or {b}?', 'Draw one right now: {a} or {b}?'],
 };
 const capital = (text) => text.replace(/^the /, 'The ');
 
-/** Every question for these two eras, in this order. A song only meets a song, a thing only a thing. */
-export function questionsFor([first, second]) {
+/** Every question for these two eras, in this order, as `{ title, parts }`: `parts` are its frame and its two things. A song only meets a song. */
+export function picksFor([first, second]) {
   const [one, two] = [ERA_THINGS[first], ERA_THINGS[second]];
   if (!one || !two) return [];
   const names = (era, kind) => (kind === 'songs' ? era.songs : era.things.map(([name]) => name));
-  return Object.entries(ASKS).flatMap(([kind, asks]) => names(one, kind).flatMap((a) => names(two, kind).flatMap((b) => asks.map((ask) => capital(ask.replace('{a}', () => a).replace('{b}', () => b))))));
+  return Object.entries(ASKS).flatMap(([kind, asks]) => names(one, kind).flatMap((a) => names(two, kind).flatMap((b) => asks.map((ask) => ({ title: capital(ask.replace('{a}', () => a).replace('{b}', () => b)), parts: [ask, a, b] })))));
 }
+export const questionsFor = (pair) => picksFor(pair).map(({ title }) => title);
