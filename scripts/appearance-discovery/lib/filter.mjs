@@ -1,7 +1,8 @@
 // Taylor-relevance filter — deterministic, documented in channels.mjs.
 // Pure: no I/O, no dates read from the clock (the caller passes `now`).
 
-const TAYLOR_SWIFT = /taylor\s+swift/i;
+import { titleNamesTaylor } from '../../../packages/shared/src/youtube-channels.mjs';
+
 // Capital-S "Swift" as a whole word. \b keeps "Swiftie(s)" and any suffix out;
 // requiring the capital keeps prose adjectives ("a swift reaction") out.
 const SWIFT_WORD = /\bSwift\b/;
@@ -10,7 +11,7 @@ const SWIFT_WORD = /\bSwift\b/;
  * Why this entry is relevant, or null when it is not.
  * Rules (first match wins — see channels.mjs for the rationale):
  *   'all-uploads'   — channel.allUploads (Taylor's own channel)
- *   'taylor-swift'  — "taylor swift" in the TITLE (case-insensitive)
+ *   'taylor-swift'  — "taylor swift" or "#TaylorSwift" in the TITLE (case-insensitive)
  *   'swift-title'   — word "Swift" in the TITLE (capitalised, word-boundaried)
  *
  * TITLE ONLY, never the description — see channels.mjs. The first live dry run
@@ -18,7 +19,7 @@ const SWIFT_WORD = /\bSwift\b/;
  */
 export function matchRule(entry, channel) {
   if (channel?.allUploads) return 'all-uploads';
-  if (TAYLOR_SWIFT.test(entry.title)) return 'taylor-swift';
+  if (titleNamesTaylor(entry.title)) return 'taylor-swift';
   if (SWIFT_WORD.test(entry.title)) return 'swift-title';
   return null;
 }

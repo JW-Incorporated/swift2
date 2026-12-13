@@ -48,7 +48,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gh, httpsRequest } from '../lib/gh.mjs';
 import { serviceClient } from '../lib/supabase.mjs';
-import { CHANNELS, feedUrl } from './channels.mjs';
+import { WATCHED, feedUrl } from './channels.mjs';
 import { parseFeed, looksLikeFeed, playlistFeedUrl } from './lib/feed.mjs';
 import { matchRule, isFresh } from './lib/filter.mjs';
 import { videoIdsIn, planFilings, fingerprintMarker } from './lib/dedupe.mjs';
@@ -304,11 +304,11 @@ async function main() {
   let totalEntries = 0;
 
   console.log(
-    `appearance-discovery: ${FILE_MODE ? 'FILE mode' : 'DRY RUN (no gh calls)'} — ${CHANNELS.length} channels, window ${MAX_AGE_DAYS}d, cap ${MAX_PER_RUN}/run`,
+    `appearance-discovery: ${FILE_MODE ? 'FILE mode' : 'DRY RUN (no gh calls)'} — ${WATCHED.length} channels, window ${MAX_AGE_DAYS}d, cap ${MAX_PER_RUN}/run`,
   );
 
   const fetched = await fetchAllFeeds({
-    channels: CHANNELS,
+    channels: WATCHED,
     fetchOne: fetchChannel,
     fallbackOne: fetchChannelViaPlaylist,
     sleep,
@@ -317,7 +317,7 @@ async function main() {
   const { outage, fatal } = splitFailures(fetched.failures);
   const failedBy = new Map(fetched.failures.map((f) => [f.channel, f.error]));
 
-  for (const channel of CHANNELS) {
+  for (const channel of WATCHED) {
     try {
       if (failedBy.has(channel)) throw failedBy.get(channel);
       const { channelTitle, entries } = fetched.results.get(channel);
@@ -472,12 +472,12 @@ async function main() {
   }
 
   console.log(
-    `summary: ${CHANNELS.length - failures.length}/${CHANNELS.length} channels ok, ${totalEntries} entries, ` +
+    `summary: ${WATCHED.length - failures.length}/${WATCHED.length} channels ok, ${totalEntries} entries, ` +
       `${candidates.length} relevant+fresh, ${plan.toFile.length} ${FILE_MODE ? 'to file' : 'would file'}, ` +
       `${plan.skipped.length} skipped, ${filed} filed, ${staged} staged${plan.refuse ? ', REFUSED (fail closed)' : ''}, ${fetched.fallbackUsed.length} via playlist fallback`,
   );
   if (outage.length) {
-    const all = outage.length === CHANNELS.length ? 'ALL channels' : `${outage.length} channel(s)`;
+    const all = outage.length === WATCHED.length ? 'ALL channels' : `${outage.length} channel(s)`;
     console.log(
       `::warning::appearance-discovery: ${all} hit a YouTube feed outage (404/5xx on the channel and playlist feeds); not failing the run for an upstream outage`,
     );

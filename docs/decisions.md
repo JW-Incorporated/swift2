@@ -7,6 +7,26 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — Official videos reach the live story about the same event
+
+**Decision (Claude, reversible).** Three changes, none of which publishes anything new.
+
+1. The Hollywood Reporter's YouTube channel joins the embed allowlist and the worker's video sources (tier `established`, title-scoped). It hosts the Women in Entertainment gala and posted Taylor's award speech in full. It is marked `discovery: false`, so appearance discovery does not file an intake issue for each of its uploads.
+2. `#TaylorSwift` in a title counts as naming her, wherever a title check already accepted "Taylor Swift".
+3. When a story that is only a video is held, the embed pass offers the video to one live item about the same event (`apps/worker/src/extract/video-offer.ts`). The title must open with Taylor as its subject, the dates must be at most 2 days apart, a distinctive word must be shared, and Opus must answer "certain". Anything else attaches nothing. Videos of merged stories now need the same kind of title.
+
+**Why.** The late-video pass checked 0 videos in 231 runs from 4 to 12 December. That was not a fault: it only looks at a live item's own story or one merged into it, and every video in that period was a story of its own that was held, skipped or merged into a hidden item. A wrong video on a story is worse than none, so every rule leans towards no video.
+
+**What the hashtag lets in.** In the last 15 uploads of all 15 channels on 2026-12-12 it added 4 titles, all on The Hollywood Reporter: two of Taylor speaking, and two of other people praising her (Joan Cusack, Mckenna Grace). The last two can become stories, which the importance gate judges as before, but cannot be attached to another story.
+
+**Cost.** At most 3 Opus calls a cycle. In the period measured there were about 5 video stories in 10 days, so under 1 call a day.
+
+**Alternatives.** Matching on shared words alone (no way to tell a reaction clip from the event); letting the same-event gate see video stories before they are held (it would merge roundups into live items).
+
+**Reversal.** `NEWS_EMBED_PASS=off` stops the pass; disable the source row to stop the channel.
+
+---
+
 ## 2026-12-12 — Side projects paused until there is an audience
 
 **Decision (owner, in chat 2026-12-12).** Pause the merch side lanes, `merch-awin-sync`, Tidewatch's shadow report, the community scans and reply lanes, and over-the-air mobile releases on push. Keep `merch-official-sync`, the Tidewatch collector, `community-inbox`, `community-mailer` and manual mobile releases. The lanes, their switches, the reason and what each needs before resuming are in `docs/AUTOMATION.md` "Paused lanes".
