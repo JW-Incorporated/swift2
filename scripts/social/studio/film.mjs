@@ -8,6 +8,7 @@ import path from 'node:path';
 import { LIMITS, within } from './limits.mjs';
 import { arrivalFault, photoFault } from './page-check.mjs';
 import { STAGE, openStage } from './stage.mjs';
+import { ERA_LABELS } from './vocabulary.mjs';
 
 export const frameName = (i) => `f-${String(i).padStart(5, '0')}.png`;
 const AUDIT_EVERY = 12;
@@ -153,6 +154,8 @@ export async function filmScene(
       sitePath: scene.path,
       css: scene.css,
     });
+    if (scene.dateOnly)
+      await stage.page.evaluate((names) => window.studio.dateOnly(names), ERA_LABELS);
     await scene.prepare?.(stage.page);
     await stage.page.evaluate(() => window.studio.settle());
     const photo = scene.photo ? await stage.page.evaluate(photoFault, scene.photo) : null;
@@ -164,6 +167,8 @@ export async function filmScene(
       const wanted = item ? { heading: archive.stories.get(item)?.title } : { era };
       const fault = await stage.page.evaluate(arrivalFault, wanted);
       if (fault) throw new Error(fault);
+      if (item && scene.dateOnly && !(await stage.page.evaluate(() => window.studio.redated)))
+        throw new Error('the era word beside the date was not found, so it may still show');
     }
   };
   try {

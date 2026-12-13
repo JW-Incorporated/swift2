@@ -85,8 +85,9 @@ export const CLUE_SCENES = {
   }),
 
   /** The Decode: one planted clue alone, `top` px down the screen, the button, the payoff opening. */
-  decode: ({ clue, seconds = 1.6, scale, top = 215 }) => ({
+  decode: ({ clue, crossEra, seconds = 1.6, scale, top = 215 }) => ({
     path: lensPath('hidden-clues'),
+    dateOnly: Boolean(crossEra),
     scale,
     css: `${BARE} [id^="decode-card-"]:not(#decode-card-${clue}) { visibility: hidden !important }`,
     prepare: async (page) => {
