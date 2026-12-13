@@ -224,6 +224,50 @@ describe('what is really on the page', () => {
     expect(shows()).toMatch(/no photo/);
   });
 
+  it('reads the words a viewer can see, not those behind an open page', () => {
+    const parent = { checkVisibility: () => true };
+    const inside = { checkVisibility: () => true };
+    const dialog = { contains: (el: object) => el === inside };
+    const at = (node: object) => ({
+      left: 0,
+      right: 100,
+      width: 100,
+      height: 20,
+      ...(node as { box: object }).box,
+    });
+    const nodes = [
+      { data: 'behind the page', parentElement: parent, box: { top: 10, bottom: 30 } },
+      { data: 'on the page', parentElement: inside, box: { top: 10, bottom: 30 } },
+      { data: 'beside the page', parentElement: parent, box: { top: 500, bottom: 520 } },
+      { data: 'below the fold', parentElement: parent, box: { top: 900, bottom: 920 } },
+    ];
+    let next = -1;
+    let picked: object;
+    page({
+      body: {},
+      images: [],
+      querySelectorAll: () => [],
+      createRange: () => ({
+        selectNodeContents: (node: object) => (picked = node),
+        getBoundingClientRect: () => at(picked),
+      }),
+      createTreeWalker: () => ({
+        nextNode: () => ++next < nodes.length,
+        get currentNode() {
+          return nodes[next];
+        },
+      }),
+      elementFromPoint: (_x: number, y: number) => ({ closest: () => (y < 100 ? dialog : null) }),
+    });
+    const view = {} as { studio: { onScreen: () => { text: string } } };
+    vi.stubGlobal('innerWidth', 432);
+    vi.stubGlobal('NodeFilter', { SHOW_TEXT: 4 });
+    vi.stubGlobal('Element', { prototype: {} });
+    vi.stubGlobal('window', view);
+    installPageKit();
+    expect(view.studio.onScreen().text).toBe('on the page · beside the page');
+  });
+
   it('cuts a date line down to its date, whatever the era, and leaves other words alone', () => {
     const line = (...texts: string[]) => ({
       childNodes: texts.map((data) => ({ nodeType: 3, data })),

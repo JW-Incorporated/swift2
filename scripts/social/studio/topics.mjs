@@ -20,6 +20,7 @@ const HARMLESS = new RegExp(
     'travis scott',
     'kiss,? or kill me',
     'dead[- ]end',
+    'knife[- ]twist',
     'love bombs?',
     'bot attacks?',
     'mourning[- ]gown\\w*',
@@ -52,7 +53,7 @@ const ALWAYS = [
   [
     'her private life',
     new RegExp(
-      `\\b(?:(?:her|their|taylor['’]s|(?:the|a|her) (?:january|june|july)) (?:[\\w-]+ ){0,2}(?:${LOVE_WORDS})|the (?:wedding|engagement)(?! (?:dress|scene))|wedding (?:week|bump|guests?|gown|ring)|newlyweds?|(?:hockey|dinner|movie|coffee|lunch|breakfast|bowling|pub) dates?|date nights?|double dates?|a date with|ex-(?:boy|girl)friends?|love life|got engaged|get(?:s|ting)? (?:engaged|married)|got married|(?:she|he|they|taylor)(?:['’]s|['’]re|['’]d| is| are| was| were| had| has) (?:been |once |now |briefly |secretly )?(?:dating|engaged(?! (?:with|in|by)\\b)|married)|(?:she|he|they|two|taylor) dated|romantically linked|kiss(?:es|ed|ing)? (?:at|on|goodbye))\\b`,
+      `\\b(?:(?:her|their|taylor['’]s|(?:the|a|her) (?:january|june|july)) (?:[\\w-]+ ){0,2}(?:${LOVE_WORDS})|the engagement|(?:before|since|after|at) the wedding|wedding (?:week|bump|guests?|gown|ring)|newlyweds?|(?:hockey|dinner|movie|coffee|lunch|breakfast|bowling|pub) dates?|date nights?|double dates?|a date with|ex-(?:boy|girl)friends?|love life|got engaged|get(?:s|ting)? (?:engaged|married)|got married|(?:she|he|they|taylor)(?:['’]s|['’]re|['’]d| is| are| was| were| had| has) (?:been |once |now |briefly |secretly )?(?:dating|engaged(?! (?:with|in|by)\\b)|married)|(?:she|he|they|two|taylor) dated|romantically linked|kiss(?:es|ed|ing)? (?:at|on|goodbye))\\b`,
       'i',
     ),
   ],
