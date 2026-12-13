@@ -71,13 +71,12 @@ describe('the read itself', () => {
       pages(vars(many, 31), vars(['LAST'], 31));
       expect(await read()).toBe(false);
       expect(fetch).toHaveBeenLastCalledWith('https://api.github.com/repos/o/r/actions/variables?per_page=30&page=2', expect.objectContaining({ redirect: 'error', headers: expect.objectContaining({ Authorization: 'Bearer t' }) }));
-      pages(vars([]));
-      expect(await read()).toBe(false);
     });
     it.each([
       ['the list is refused', () => [new Response('', { status: 403 })]],
       ['the list is not found either', () => [new Response('', { status: 404 })]],
       ['the second page is refused', () => [vars(many, 31), new Response('', { status: 500 })]],
+      ['the list is empty, which a token without the right may also get', () => [vars([])]],
       ['the list ends too early', () => [vars(many, 31), vars([], 31)]],
       ['the list has no total', () => [Response.json({ variables: [] })]],
       ['the list is empty of everything', () => [Response.json({})]],

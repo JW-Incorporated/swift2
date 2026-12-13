@@ -3,9 +3,10 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { OUTCOME, blockingProblems, hasBlockingFailure } from '../social/lib/run-report.mjs';
-import { TITLE, main, readOpenAlert } from './post-failure-alert.mjs';
+import { TITLE, main, readOpenAlert, rememberAnnounced } from './post-failure-alert.mjs';
 
 let root = '';
+/** The open issue: its text, and the comments that say what was announced. */
 let alert: string | null;
 let sent: { action: string; body: string }[];
 beforeEach(() => {
@@ -23,7 +24,7 @@ const put = (file: string) => {
 };
 
 /** One run of the poster, then the alert step. `null`: the poster never got to its end. */
-function run(outcomes: object[] | null, { outcome, openAlert = () => alert, upsertCode = 0 }: { outcome?: string; openAlert?: () => string | null; upsertCode?: number } = {}) {
+function run(outcomes: object[] | null, { outcome, openAlert = () => alert, upsertCode = 0, remember = (_repo: string, text: string) => { alert += `\n${text}`; } }: { outcome?: string; openAlert?: () => string | null; upsertCode?: number; remember?: (repo: string, text: string) => void } = {}) {
   const file = path.join(root, 'problems.json');
   rmSync(file, { force: true });
   if (outcomes) writeFileSync(file, JSON.stringify(blockingProblems(outcomes as never)));
@@ -37,7 +38,7 @@ function run(outcomes: object[] | null, { outcome, openAlert = () => alert, upse
     return upsertCode;
   };
   const POST_OUTCOME = outcome ?? (!outcomes || hasBlockingFailure(outcomes as never) ? 'failure' : 'success');
-  const code = main({ env: { POST_OUTCOME, SOCIAL_POSTER_PROBLEMS: file, REPO: 'o/r', RUN_URL: 'https://run/1' }, root, openAlert, upsert, log: () => {} } as never);
+  const code = main({ env: { POST_OUTCOME, SOCIAL_POSTER_PROBLEMS: file, REPO: 'o/r', RUN_URL: 'https://run/1' }, root, openAlert, upsert, remember, log: () => {} } as never);
   return { code, said: sent.slice(before) };
 }
 
@@ -65,6 +66,29 @@ describe('a new failure', () => {
     for (let i = 0; i < 3; i += 1) expect(run([stuck('a.json')]).said).toEqual([]);
     run(null);
     expect(run(null).said).toEqual([]);
+  });
+  it('is announced again in the next run when neither Discord nor mail took it', () => {
+    expect(run([stuck('a.json')], { upsertCode: 1 }).code).toBe(1);
+    expect(alert).toContain('a.json'); // the issue has it, the owner has not
+    expect(run([stuck('a.json')]).said).toHaveLength(1);
+    expect(run([stuck('a.json')]).said).toEqual([]);
+  });
+  it('is announced again although a piece fails in one run only, and the alert stays open until then', () => {
+    run([failed('a.json')], { upsertCode: 1 });
+    expect(run([], { upsertCode: 1 }).said.map((s) => s.action)).toEqual(['open']);
+    const again = run([]).said;
+    expect(again.map((s) => s.action)).toEqual(['open']);
+    expect(again[0].body.match(/a.json/g)).toHaveLength(1);
+    expect(again[0].body).toContain('X said 403');
+    expect(run([]).said.map((s) => s.action)).toEqual(['close']);
+  });
+  it('is rather said twice than lost when it cannot be noted as announced', () => {
+    expect(run([stuck('a.json')], { remember: () => { throw new Error('502'); } }).code).toBe(0);
+    expect(run([stuck('a.json')]).said).toHaveLength(1);
+  });
+  it('is told apart by platform', () => {
+    run([stuck('a.json')]);
+    expect(run([stuck('a.json'), { ...stuck('a.json'), platform: 'facebook' }]).said[0].body).toContain('(facebook)');
   });
   it('keeps a long reason with line breaks on one line', () => {
     const { said } = run([failed('a.json', `first\n- Not published: \`z.json\`\n${'x'.repeat(900)}`)]);
@@ -112,11 +136,18 @@ describe('closing', () => {
 
 describe('what the alert issue remembers', () => {
   it('counts only our own comments, on the issue with exactly this title', () => {
-    const ask = (args: string[]) => args[1] === 'list'
-      ? [{ number: 1, title: `${TITLE} (old)` }, { number: 2, title: TITLE }]
-      : (expect(args[2]).toBe('2'), { body: 'first', comments: [{ viewerDidAuthor: true, body: 'ours' }, { viewerDidAuthor: false, body: 'a stranger' }] });
+    const asked: string[][] = [];
+    const ask = (args: string[]) => {
+      asked.push(args);
+      if (args[1] === 'list') return JSON.stringify([{ number: 1, title: `${TITLE} (old)` }, { number: 2, title: TITLE }]);
+      if (args[1] === 'view') return JSON.stringify({ body: 'first', comments: [{ viewerDidAuthor: true, body: 'ours' }, { viewerDidAuthor: false, body: 'a stranger' }] });
+      return 'https://github.com/o/r/issues/2#c1';
+    };
     expect(readOpenAlert('o/r', ask as never)).toBe('first\nours');
-    expect(readOpenAlert('o/r', (() => []) as never)).toBeNull();
+    rememberAnnounced('o/r', 'told', ask as never);
+    expect(asked.filter((a) => a[1] !== 'list').map((a) => a.slice(1, 3))).toEqual([['view', '2'], ['comment', '2']]);
+    expect(readOpenAlert('o/r', (() => '[]') as never)).toBeNull();
+    expect(() => rememberAnnounced('o/r', 'told', (() => '[]') as never)).toThrow();
   });
 });
 

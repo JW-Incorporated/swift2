@@ -310,7 +310,8 @@ surface), never an agent's.
 
 **Who hears of a failure (since 2026-12-13).** After each run the poster lists
 what failed, and `scripts/watchdog/post-failure-alert.mjs` posts every new
-failure once in the owner's channel, with the piece and the reason. The issue
+failure once in the owner's channel, with the piece and the reason. If neither
+Discord nor mail takes it, the next run says it again. The issue
 "Watchdog: a social post permanently failed" remembers what was said. It closes
 itself after a run without a failure, but not while a stuck piece is still in
 the queue, and never because of a run that was frozen, skipped or crashed.

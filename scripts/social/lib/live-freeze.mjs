@@ -31,8 +31,8 @@ async function proveDeleted(get) {
     if (!Number.isInteger(total) || !Array.isArray(variables)) throw new Error('GitHub answered 404, and gave no list of variables');
     for (const v of variables) names.add(String(v.name).toUpperCase());
     if (names.has('SOCIAL_FREEZE')) throw new Error('GitHub answered 404, but the variable is in the list');
+    if (!variables.length) throw new Error('GitHub answered 404, and the list of variables is empty or incomplete');
     if (names.size >= total) return;
-    if (!variables.length) throw new Error('GitHub answered 404, and the list of variables is incomplete');
   }
 }
 

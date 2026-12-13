@@ -52,7 +52,7 @@ export const TITLES = {
   unread: 'Watchdog: the numbers of our reels are not being read',
   mix: 'Watchdog: the file with the reel mix is damaged',
 };
-export const ALL_TITLES = [TITLES.quiet, TITLES.token, TITLES.tokenUnread,TITLES.unread, TITLES.mix, ...REEL_TARGETS.flatMap((p) => [TITLES.failing(p), TITLES.unseen(p)])];
+export const ALL_TITLES = [TITLES.quiet, TITLES.token, TITLES.tokenUnread, TITLES.unread, TITLES.mix, ...REEL_TARGETS.flatMap((p) => [TITLES.failing(p), TITLES.unseen(p)])];
 
 const ms = (iso) => Date.parse(iso ?? '');
 const newest = (list, at) => list.reduce((max, x) => Math.max(max, ms(x[at]) || 0), 0);
@@ -136,11 +136,11 @@ function tokenEnding(health, now) {
 }
 
 /**
- * Without a fresh date `tokenEnding` would stay silent for ever. `readAt` is when the
- * key was last read; `checkedAt` only says that the numbers of the reels were stored.
+ * Without a fresh date `tokenEnding` would stay silent for ever. `readAt` is when Meta last
+ * told us about the key. `checkedAt` is no proof: it moves on when Meta says nothing.
  */
 function tokenUnread(health, now) {
-  const read = ms(health?.metaToken?.readAt) || ms(health?.checkedAt) || 0;
+  const read = ms(health?.metaToken?.readAt) || 0;
   if (now - Math.max(read, FIRST_READ) <= TOKEN_READ_HOURS * HOUR_MS) return null;
   return {
     title: TITLES.tokenUnread,

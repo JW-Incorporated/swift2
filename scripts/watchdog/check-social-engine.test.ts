@@ -16,7 +16,7 @@ const iso = (hours: number) => new Date(ago(hours)).toISOString();
 
 const waiting = (reelId: string, dueHoursAgo: number, over = {}) => ({ reelId, scheduledAt: iso(dueHoursAgo), approvedAt: iso(dueHoursAgo + 5), targets: ['instagram', 'facebook'], ...over });
 const trouble = (reelId: string, platform: string, tries: number, hoursAgo: number, over = {}) => ({ reelId, platform, tries, at: iso(hoursAgo), scheduledAt: iso(hoursAgo + 10), reason: 'refused', ...over });
-const health = (over = {}) => ({ checkedAt: iso(3), reelsOnSince: iso(30 * 24), metaToken: { endsAt: null, dataEndsAt: null }, ...over });
+const health = (over = {}) => ({ checkedAt: iso(3), reelsOnSince: iso(30 * 24), metaToken: { endsAt: null, dataEndsAt: null, readAt: iso(3) }, ...over });
 
 function titles({ env = ON as object, params = PARAMS, records = [] as unknown[], ...over }: Record<string, unknown> & { env?: object; params?: object; records?: unknown[] } = {}) {
   const { health: h = health(), ...reels } = over;
@@ -30,7 +30,7 @@ describe('switched off, silence is normal', () => {
     waiting: [waiting('a', 200)],
     troubles: [trouble('b', 'tiktok', 3, 5)],
     records: Array.from({ length: 6 }, (_, i) => ({ mediaKind: 'reel', platform: 'instagram', postId: `p${i}-instagram`, reach: 0, status: { reach: 'ok' } })),
-    health: health({ checkedAt: iso(500), metaToken: { endsAt: null, dataEndsAt: null, readAt: iso(3) } }),
+    health: health({ checkedAt: iso(500) }),
   };
   it('alarms about all of it when reels are on', () => {
     expect(titles(worst).sort()).toEqual([TITLES.quiet, TITLES.failing('tiktok'), TITLES.unseen('instagram'), TITLES.unread].sort());
@@ -44,7 +44,7 @@ describe('switched off, silence is normal', () => {
     expect(titles({ ...worst, ...off })).toEqual([]);
   });
   it('still warns about the key, which photos need too', () => {
-    expect(titles({ env: {}, health: health({ metaToken: { endsAt: iso(-5 * 24), dataEndsAt: null } }) })).toEqual([TITLES.token]);
+    expect(titles({ env: {}, health: health({ metaToken: { endsAt: iso(-5 * 24), dataEndsAt: null, readAt: iso(3) } }) })).toEqual([TITLES.token]);
   });
 });
 
@@ -176,27 +176,27 @@ describe('numbers that no longer come in', () => {
     expect(titles({ published: [published('new', 'tiktok', ago(20))] })).toEqual([]);
   });
   it('alarms when the whole snapshot stopped', () => {
-    expect(titles({ ...posts(() => all('ok')), health: health({ checkedAt: iso(80) }) })).toEqual([TITLES.tokenUnread, TITLES.unread]);
+    expect(titles({ ...posts(() => all('ok')), health: health({ checkedAt: iso(80) }) })).toEqual([TITLES.unread]);
   });
 });
 
 describe('the key', () => {
-  const token = (endsAt: string | null, dataEndsAt: string | null = null) => titles({ health: health({ metaToken: { endsAt, dataEndsAt } }) });
+  const token = (endsAt: string | null, dataEndsAt: string | null = null) => titles({ health: health({ metaToken: { endsAt, dataEndsAt, readAt: iso(3) } }) });
   it('warns ten days ahead of either date, and once it is over', () => {
     expect(token(iso(-11 * 24))).toEqual([]);
     expect(token(iso(-9 * 24))).toEqual([TITLES.token]);
     expect(token(null, iso(-2 * 24))).toEqual([TITLES.token]);
     expect(token(iso(24))).toEqual([TITLES.token]);
   });
-  it('is silent about a key without an end, or one nobody could read', () => {
+  it('is silent about a key that was read and has no end', () => {
     expect(token(null)).toEqual([]);
-    expect(titles({ health: health({ metaToken: null }) })).toEqual([]);
+  });
+  it('is not silent when nobody could read the key, however fresh the rest is', () => {
+    expect(titles({ env: {}, health: health({ checkedAt: iso(1), metaToken: null }) })).toEqual([TITLES.tokenUnread]);
   });
   it('alarms when its end was not read for three days, also with reels off', () => {
     const readAt = (hours: number) => health({ metaToken: { endsAt: iso(-60 * 24), dataEndsAt: null, readAt: iso(hours) } });
     expect(titles({ env: {}, health: null })).toEqual([TITLES.tokenUnread]);
-    expect(titles({ env: {}, health: health({ checkedAt: iso(73) }) })).toEqual([TITLES.tokenUnread]);
-    expect(titles({ env: {}, health: health({ checkedAt: iso(71) }) })).toEqual([]);
     expect(titles({ env: {}, health: readAt(73) })).toEqual([TITLES.tokenUnread]);
     expect(titles({ env: {}, health: readAt(71) })).toEqual([]);
   });

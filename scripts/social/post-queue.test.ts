@@ -19,6 +19,7 @@ import { mkdtemp, mkdir, writeFile, readFile, readdir, rm } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { contentHash, signApproval } from './lib/queue.mjs';
+import { blockingProblems } from './lib/run-report.mjs';
 
 // docs/social/RULINGS-SOCIAL-2.md B1: production's SOCIAL_APPROVERS (lib/approvers.mjs)
 // is intentionally EMPTY until the owner's real Discord user id is pinned
@@ -27,6 +28,11 @@ import { contentHash, signApproval } from './lib/queue.mjs';
 // every fixture below is stamped as approved by.
 const VALID_APPROVER = 'discord:100000000000000001';
 vi.mock('./lib/approvers.mjs', () => ({ SOCIAL_APPROVERS: [VALID_APPROVER] }));
+// The real one, except where a test breaks it for one call.
+vi.mock('./lib/run-report.mjs', async (original) => {
+  const real = await original<typeof import('./lib/run-report.mjs')>();
+  return { ...real, blockingProblems: vi.fn(real.blockingProblems) };
+});
 
 const TEST_SIGNING_KEY = 'test-signing-key-do-not-use-in-prod';
 
@@ -1182,6 +1188,27 @@ describe('post-queue: SOCIAL_POSTER_NOTIFY (founder success-email payload)', () 
     const payload = JSON.parse(await readFile(notifyPath, 'utf-8'));
     expect(payload.subject).toContain('1 post went live');
     expect(payload.body).toContain('https://x.com/longlivetscom/status/2086959658460230140');
+  });
+
+  it('comes also when the list for the alert breaks', async () => {
+    const notifyPath = path.join(root, 'notify.json');
+    process.env.SOCIAL_POSTER_NOTIFY = notifyPath;
+    process.env.SOCIAL_POSTER_PROBLEMS = path.join(root, 'problems.json');
+    vi.mocked(blockingProblems).mockImplementationOnce(() => { throw new Error('broken'); });
+    stubFetch({ ok: true, status: 200, body: { data: { id: '1' } } });
+    await seedQueueItem('a-x.json', xItem());
+    await runPoster();
+    expect(JSON.parse(await readFile(notifyPath, 'utf-8')).subject).toContain('1 post went live');
+  });
+
+  it('a broken list for the alert does not hide a failure from the exit code', async () => {
+    process.env.SOCIAL_POSTER_PROBLEMS = path.join(root, 'problems.json');
+    stubFetch({ ok: false, status: 403, body: { title: 'Forbidden' } });
+    await seedQueueItem('a-x.json', xItem({ attempts: 2 }));
+    vi.mocked(blockingProblems).mockImplementationOnce(() => { throw new Error('broken'); });
+    await runPoster();
+    expect(process.exitCode).toBe(1);
+    await expect(readFile(process.env.SOCIAL_POSTER_PROBLEMS, 'utf-8')).rejects.toThrow(/ENOENT/);
   });
 
   it('writes nothing when the env var is unset', async () => {
