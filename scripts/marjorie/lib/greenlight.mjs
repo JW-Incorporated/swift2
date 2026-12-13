@@ -17,7 +17,7 @@ const STOP_LABELS = ['hold', 'founder-decision', 'deferred'];
 const MAX_FILES = 5;
 const MAX_LINES = 150;
 const LEAD = 'Marjorie greenlit this ticket for the build desk (#7505). Any comment from the owner stops it.';
-const COMMENT = new RegExp(`^${LEAD.replace(/[.()]/g, '\\$&')}\\n<!-- marjorie-approved: run=(\\d+) sha=([0-9a-f]{64}) -->$`);
+const COMMENT = new RegExp(`^${LEAD.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\n<!-- marjorie-approved: run=(\\d+) sha=([0-9a-f]{64}) -->$`);
 
 export const labelsOf = (item) => (item.labels ?? []).map((l) => l.name ?? l);
 const byActionsBot = (c) => c.user?.type === 'Bot' && c.user.login === 'github-actions[bot]';
