@@ -48,6 +48,7 @@ needs an engineer, not another try by you.
 
 ## #138 🟢 [UPGRADE] Let Instagram posts also post to the Facebook Page (~10 min)
 <!-- ha filed=2026-10-19 -->
+<!-- ha verify: issue-closed 5820 -->
 
 **Why:** IG and X posts work again (10-19 posted 23:52Z), but every Facebook Page cross-post fails: `(#200) The permission(s)…`. The Instagram token lacks `pages_manage_posts`, so the Page gets nothing.
 
