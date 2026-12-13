@@ -165,7 +165,7 @@ describe('social-poster.yml — social-ledger direct-push dedupe (issue #2040)',
   it.each([
     ['SOCIAL_VIDEO_ENABLED', [POST, FREEZE_ALERT]],
     ['SOCIAL_CAROUSEL_ENABLED', [POST, FREEZE_ALERT]],
-    ['SOCIAL_STORIES_ENABLED', [FREEZE_ALERT]], // the story lane adds POST here when it lands
+    ['SOCIAL_STORIES_ENABLED', [POST, FREEZE_ALERT]],
   ])('hands the switch %s to exactly these steps (#7318): %j', (name, names) => {
     const holders = wf.split('\n      - name: ').slice(1).filter((s) => s.includes(name));
     expect(holders.map((s) => s.split('\n')[0])).toEqual(names);
@@ -176,15 +176,6 @@ describe('social-poster.yml — social-ledger direct-push dedupe (issue #2040)',
   it('counts anything but exactly "true" as off', () => {
     // The poster treats anything but exactly "true" as off, so an unset variable (empty string) is off.
     expect(read('scripts/social/post-queue.mjs')).toContain("process.env.SOCIAL_VIDEO_ENABLED === 'true'");
-  });
-});
-
-describe('social-poster.yml — the carousel switch', () => {
-  it('reaches the post step and no other', () => {
-    const wf = read('.github/workflows/social-poster.yml');
-    const step = wf.slice(wf.indexOf('- name: Post due queue items'), wf.indexOf('\n      - name:', wf.indexOf('- name: Post due queue items') + 1));
-    expect(step).toContain('          SOCIAL_CAROUSEL_ENABLED: ${{ vars.SOCIAL_CAROUSEL_ENABLED }}');
-    expect(wf.split('SOCIAL_CAROUSEL_ENABLED').length - 1).toBe(4); // this step and the alert about the emergency stop
   });
 });
 

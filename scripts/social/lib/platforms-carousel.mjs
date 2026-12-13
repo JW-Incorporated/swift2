@@ -58,6 +58,20 @@ export const instagram = {
   settle: settleContainer((ctx) => instagram.find(ctx)),
 };
 
+/** The one call that shows a piece on the Page. `idOf` reads the id out of a clear yes; no clear answer is ambiguous. */
+export async function publishOnPage(ctx, edge, body, what, idOf) {
+  const token = await pageToken(ctx);
+  const res = await publishFetch(
+    `${GRAPH}/${ctx.env.FB_PAGE_ID}/${edge}`,
+    { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(body), signal: globalThis.AbortSignal.timeout(READ_MS) },
+    `Facebook ${what}`,
+  );
+  const { json, text } = await parseResponse(res);
+  definiteAnswerOrAmbiguous(`Facebook ${what}`)(res, scrub(text, token), idOf(json));
+  if (!res.ok) throw new Error(`Facebook refused the ${what} (${res.status}): ${scrub(text, token)}`);
+  return { id: idOf(json) };
+}
+
 export const facebook = {
   missing: missingOf(['IG_ACCESS_TOKEN', 'FB_PAGE_ID']),
   async find(ctx) {
@@ -70,22 +84,8 @@ export const facebook = {
     return { photoIds: await uploadSlides(ctx.item, (url, alt, what) => graphPost(`${ctx.env.FB_PAGE_ID}/photos`, token, { url, published: false, alt_text_custom: alt }, `Facebook ${what}`)) };
   },
   async publish(ctx, { photoIds }) {
-    const token = await pageToken(ctx);
-    const what = 'Facebook post with several photos';
-    const res = await publishFetch(
-      `${GRAPH}/${ctx.env.FB_PAGE_ID}/feed`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ message: ctx.item.body, attached_media: photoIds.map((id) => ({ media_fbid: id })) }),
-        signal: globalThis.AbortSignal.timeout(READ_MS),
-      },
-      what,
-    );
-    const { json, text } = await parseResponse(res);
-    definiteAnswerOrAmbiguous(what)(res, scrub(text, token), json.id);
-    if (!res.ok) throw new Error(`Facebook refused the carousel (${res.status}): ${scrub(text, token)}`);
-    return { id: json.id, url: `https://www.facebook.com/${json.id}` };
+    const { id } = await publishOnPage(ctx, 'feed', { message: ctx.item.body, attached_media: photoIds.map((id) => ({ media_fbid: id })) }, 'post with several photos', (json) => json.id);
+    return { id, url: `https://www.facebook.com/${id}` };
   },
   settle: (ctx) => settled(() => facebook.find(ctx)),
 };
