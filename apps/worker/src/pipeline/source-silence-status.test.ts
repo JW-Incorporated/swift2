@@ -90,7 +90,7 @@ describe('news source outages on the status page', () => {
   it('lets one silent feed fade after 6 days while its group works, and keeps naming it', async () => {
     const days = await simulate(DAY_9, (id, hour) => (hour >= 0 && id === 'press_b' ? 'empty' : 'news'));
     expect([2, 72, 143].map((hour) => days.get(hour)!.level)).toEqual(['yellow', 'yellow', 'yellow']);
-    expect(days.get(9 * 24)).toMatchObject({ level: 'green', line: expect.stringContaining('silent for over 6d: press_b (lists no items)') });
+    expect(days.get(9 * 24)).toMatchObject({ level: 'green', line: expect.stringContaining('long silent: press_b (lists no items)') });
     expect(days.get(9 * 24)!.verdict).toBe('green');
   }, 60_000);
 

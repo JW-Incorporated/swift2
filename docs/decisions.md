@@ -70,7 +70,7 @@ Format: date, decision, why, alternatives considered, who approved.
 
 - **Red:** no source in a key group (Google News, YouTube, press feeds) has worked for 24 hours, in 2 cycles in a row. Silent sources are left out, so an idle channel cannot hide an outage of the others. One failing source still never fails the cycle (the "One failing source" entry above).
 - **Yellow, no time limit:** nothing in a whole group has had anything new for 3 cycles in a row, and at least one of its sources answered. If it lasts, the page's own rule turns it red after 7 days of yellow.
-- **Yellow for 6 days, then only named:** a single feed answers but publishes nothing. Its newest item is older than 3 times the longest gap between its own listed items, and at least 10 days old (2 for the Google News search), or it lists no items. A feed that stopped for good must not keep the page yellow while its group still works.
+- **Yellow for 6 days, then only named:** a single feed answers but publishes nothing. Its newest item is older than 3 times the longest gap between its own listed items, and at least 10 days old (2 for the Google News search), or it lists no items. A feed that stopped for good must not keep the page yellow while its group still works. A feed already silent for 60 days is only named from the start.
 
 **Republic Records retired.** Its site is now a shop whose News blog has no posts, and it offers no other feed. It is disabled the way the Universal feed was (`20261212110000_news_source_retire_republic.sql`).
 

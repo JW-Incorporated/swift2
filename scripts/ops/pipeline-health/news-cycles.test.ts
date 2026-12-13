@@ -94,7 +94,13 @@ describe('N5 sources', () => {
   it('goes back to green after 6 days of the same silence but still names the feed', () => {
     const week = (startedH: number) => n5(hourly(160, 0.5, (i) => ({ silentSources: i < startedH ? { wwd: 18 } : {} })));
     expect(week(100).level).toBe('yellow');
-    expect(week(160)).toMatchObject({ level: 'green', line: expect.stringContaining('; silent for over 6d: wwd 18d') });
+    expect(week(160)).toMatchObject({ level: 'green', line: expect.stringContaining('; long silent: wwd 18d') });
+  });
+  it('only names a feed that was already silent for 60 days, but not its silent group', () => {
+    const ama = (over: object = {}) => n5(hourly(8, 0.5, () => ({ silentSources: { ama: 199 }, ...over })));
+    expect(ama()).toMatchObject({ level: 'green', line: expect.stringContaining('; long silent: ama 199d') });
+    expect(ama({ groupsWithoutNews: { youtube: 1 } }).level).toBe('yellow');
+    expect(n5(hourly(8, 0.5, () => ({ silentSources: { ama: 59 } }))).level).toBe('yellow');
   });
   it('treats a new silence as new despite one empty answer 6 to 7 days earlier', () => {
     expect(n5(hourly(168, 0.5, (i) => ({ silentSources: i < 3 || i === 150 ? { gn: 0 } : {} })))).toMatchObject({ level: 'yellow', line: expect.stringContaining('publishes nothing new: gn (lists no items)') });

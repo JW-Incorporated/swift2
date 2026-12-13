@@ -62,7 +62,8 @@ function silentFeeds(cycles) {
     const name = cleanKey(key);
     if (!name || !recent.every((c) => key in c.stats.silentSources)) continue;
     const silent = all.filter((c) => key in c.stats.silentSources);
-    const old = newest.t - silent[0].t >= T.N5_SILENT_NEW_DAYS * 24 * HOUR && silent.length >= T.N5_SILENT_OLD_SHARE * all.length;
+    // Long out of season when first measured: nothing just broke, so it is named and never colours the light.
+    const old = num(days) >= T.N5_SILENT_LONG_DAYS || newest.t - silent[0].t >= T.N5_SILENT_NEW_DAYS * 24 * HOUR && silent.length >= T.N5_SILENT_OLD_SHARE * all.length;
     (old ? standing : fresh).push(num(days) > 0 ? `${name} ${num(days)}d` : `${name} (lists no items)`);
   }
   return { fresh: fresh.sort(), standing: standing.sort() };
@@ -117,7 +118,7 @@ export function n5(input) {
   const down = (dead ? `; no success in over 48h: ${dead}` : '')
     + (quiet.length ? `; no source in a whole group has anything new: ${quiet.join(', ')}` : '')
     + (fresh.length ? `; answers but publishes nothing new: ${fresh.join(', ')}` : '')
-    + (standing.length ? `; silent for over ${T.N5_SILENT_NEW_DAYS}d: ${standing.join(', ')}` : '');
+    + (standing.length ? `; long silent: ${standing.join(', ')}` : '');
   const lastTwo = cycles.slice(-T.N5_ZERO_RED_CYCLES);
   if (lastTwo.length === T.N5_ZERO_RED_CYCLES && lastTwo.every((c) => c.stats.sourcesPolled === 0)) {
     return res('N5', 'News', 'red', `News sources: 0 polled in each of the newest ${T.N5_ZERO_RED_CYCLES} cycles`);

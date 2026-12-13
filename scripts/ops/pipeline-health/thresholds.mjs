@@ -34,6 +34,8 @@ export const N5_GROUP_RED_CYCLES = 2;
 export const N5_SILENT_CYCLES = 3;
 export const N5_SILENT_NEW_DAYS = 6;
 export const N5_SILENT_OLD_SHARE = 0.8;
+// Silent this long when the checks first see it means out of season, not broken (the AMAs channel uploads once a year).
+export const N5_SILENT_LONG_DAYS = 60;
 
 export const N6_WINDOW_H = 24;
 export const N6_QUIET_WINDOW_H = 48;
