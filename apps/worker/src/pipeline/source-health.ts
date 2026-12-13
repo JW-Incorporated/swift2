@@ -42,8 +42,10 @@ export function reasonOf(thrown: unknown): string {
   return (text || 'unknown error').replace(/\s+/g, ' ').slice(0, 300);
 }
 
-// Postgres rejects a whole batch over one unreadable date.
+// Postgres rejects a whole batch over one unreadable date, and JavaScript reads
+// years Postgres will not take from an ISO string (a typo like "20261", or year 0).
 export function validTimestamp(value: string | undefined): string | null {
-  const at = value ? Date.parse(value) : NaN;
-  return Number.isNaN(at) ? null : new Date(at).toISOString();
+  const at = new Date(value || NaN);
+  const year = at.getUTCFullYear();
+  return year >= 1 && year <= 9999 ? at.toISOString() : null;
 }
