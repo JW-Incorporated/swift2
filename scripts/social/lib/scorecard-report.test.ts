@@ -119,6 +119,13 @@ describe('weekly-scorecard CLI (issue #4297)', () => {
     expect(performance.window.label).toBe('2026-W40');
     expect(performance.byFormat.thread).toMatchObject({ posts: 1, reach: 300, saved: 8, shares: 2, approvalRate: 50 });
     expect(performance.calibration).toMatchObject({ verdict: 'insufficient' });
+    expect(card.reels).toBeNull();
+  });
+
+  it('takes the reels from the same folder as everything else', () => {
+    const dirs = fixture();
+    writeFileSync(path.join(dirs.postedDir, 'b--tiktok.json'), JSON.stringify({ mediaKind: 'reel', reelId: 'b', platform: 'tiktok', platformPostId: '2', postedAt: '2026-09-29T12:00:00Z' }));
+    expect(runScorecard({ week: '2026-W40', dirs }).card.reels?.out).toHaveLength(1);
   });
 
   it('the real entry point prints a table, supports --json, and rejects a bad --week', () => {

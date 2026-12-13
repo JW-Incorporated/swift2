@@ -114,7 +114,7 @@ describe('reach 0 on the last five reels', () => {
     const none = { reach: null, status: { reach: 'not_offered' } };
     expect(titles({ ...posts(Array(5).fill({ ...none, views: 0 }), 'facebook'), health: health({ mayReadPageInsights: false }) })).toEqual([TITLES.unseen('facebook')]);
     expect(titles({ ...posts(Array(5).fill({ ...none, views: 12 }), 'facebook'), health: health({ mayReadPageInsights: false }) })).toEqual([]);
-    expect(titles(posts(Array(5).fill({ reach: 0, views: 0 }), 'tiktok'))).toEqual([TITLES.unseen('tiktok')]);
+    expect(titles(posts(Array(5).fill({ reach: null, views: 0, avg_watch_sec: null, status: { reach: 'pending', avg_watch_sec: 'pending' } }), 'tiktok'))).toEqual([TITLES.unseen('tiktok')]);
   });
   it('never takes a reach that is still to come, or an old one, for a 0', () => {
     expect(titles(posts(Array(5).fill({ reach: null, views: 0, status: { reach: 'pending' } })))).not.toContain(TITLES.unseen('instagram'));
@@ -145,6 +145,24 @@ describe('numbers that no longer come in', () => {
     expect(titles(posts(() => all('ok', { reach: 'pending' })))).toEqual([TITLES.unread]);
     const one = posts(() => all('ok', { reach: 'pending' }));
     expect(titles({ published: one.published.slice(0, 1), records: one.records.slice(0, 1) })).toEqual([]);
+  });
+  it('hears of a renamed number from a single reel, because the platform said so', () => {
+    const one = posts(() => all('ok', { views: 'not_offered' }));
+    expect(titles({ published: one.published.slice(0, 1), records: one.records.slice(0, 1) })).toEqual([TITLES.unread]);
+  });
+  it('misses a needed number even if it never came', () => {
+    expect(titles(posts(() => ({ reach: null, ...all('ok', { reach: 'pending' }) })))).toEqual([TITLES.unread]);
+  });
+  it('looks at the last run, also when it only asked for a fresh reel', () => {
+    const reels = { published: [published('old', 'instagram', ago(240)), published('new', 'instagram', ago(20))] };
+    const record = (id: string, hours: number, state: string) => ({ mediaKind: 'reel', platform: 'instagram', postId: `${id}-instagram`, fetchedAt: iso(hours), ...all(state) });
+    expect(titles({ ...reels, records: [record('old', 51, 'ok'), record('new', 3, 'failed')] })).toEqual([TITLES.unread]);
+    expect(titles({ ...reels, records: [record('old', 51, 'ok'), record('new', 3, 'ok')] })).toEqual([]);
+  });
+  it('alarms when one platform has not been read for four days', () => {
+    const at = (hours: number) => posts(() => ({ fetchedAt: iso(hours), ...all('ok') }));
+    expect(titles(at(97))).toEqual([TITLES.unread]);
+    expect(titles(at(90))).toEqual([]);
   });
   it('does not ask for Facebook numbers our key may not read', () => {
     const counts = posts(() => ({ reach: null, views: null, ...all('not_offered', { like_count: 'ok', comments_count: 'ok' }) }), 'facebook');

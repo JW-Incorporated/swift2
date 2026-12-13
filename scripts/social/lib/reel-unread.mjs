@@ -34,7 +34,9 @@ function problemOn(platform, posts, records, health, now) {
   const newest = read.filter(({ r }) => ms(r.fetchedAt) === last);
   if (!newest.some(({ r }) => Object.values(r.status ?? {}).includes('ok'))) return `${NAMES[platform]}: the last run asked for ${newest.length} reel(s) and got no number at all. If you removed a reel there yourself, that explains it.`;
 
-  const settled = newest.filter(({ p }) => age(p) >= SETTLE_HOURS * HOUR_MS && age(p) <= YOUNG_DAYS * DAY_MS).map(({ r }) => r);
+  const settled = newest.filter(({ p }) => age(p) >= SETTLE_HOURS * HOUR_MS && age(p) <= YOUNG_DAYS * DAY_MS).map(({ r }) => r)
+    // TikTok has no reach or watch time for a reel nobody saw; that one belongs to the alert about reach 0.
+    .filter((r) => !(platform === 'tiktok' && r.status?.views === 'ok' && r.views === 0));
   if (!settled.length) return null;
   const onlyCounts = platform === 'facebook' && health?.mayReadPageInsights === false;
   const missing = Object.keys(LABELS).filter((metric) => {

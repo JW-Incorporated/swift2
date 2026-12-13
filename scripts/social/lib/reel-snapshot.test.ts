@@ -79,6 +79,12 @@ describe('snapshotReels', () => {
     expect(existsSync(at('social/metrics/posts/2026-12/abc.json'))).toBe(true);
     expect(JSON.parse(read('social/metrics/reels/health.json')).checkedAt).toBe(NOW.toISOString());
   });
+  it('also fails when this week was already decided', async () => {
+    put('social/posted/a-b--tiktok.json', reel);
+    await run();
+    put(MIX_FILE, '{ broken');
+    await expect(run()).rejects.toThrow(/damaged/);
+  });
   it('does not claim a check when the numbers could not be written', async () => {
     put('social/posted/a-b--tiktok.json', reel);
     put('social/metrics/posts', 'a file where the folder should be');

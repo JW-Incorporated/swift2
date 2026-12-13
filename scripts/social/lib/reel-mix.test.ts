@@ -45,6 +45,15 @@ describe('a move', () => {
     expect(Math.min(...Object.values(mix.shares))).toBeGreaterThanOrEqual(MIN_SHARE - 0.001);
     expect(total(mix.shares)).toBeCloseTo(1, 3);
   });
+  it('never takes a format below its floor', () => {
+    const near = { ...decide([]), forWeek: '2026-W51', shares: { 'site-cut': 0.45, 'on-this-day': 0.11, 'clue-file': 0.2, 'this-week': 0.12, 'then-now': 0.12 } };
+    const low = { ...near, shares: { ...near.shares, 'site-cut': 0.15, 'clue-file': 0.5 } };
+    for (const previous of [near, low]) {
+      const mix = decide(clear(), previous);
+      expect(mix.outcome).toBe('changed');
+      expect(Math.min(...Object.values(mix.shares))).toBeGreaterThanOrEqual(MIN_SHARE - 0.001);
+    }
+  });
   it('uses its evidence up: the same pieces do not move the mix again', () => {
     const pieces = clear();
     const first = decide(pieces);
@@ -106,6 +115,13 @@ describe('dropping a format', () => {
     expect(mixes[back].evidence['clue-file']).toMatchObject({ lowWeeks: 0 });
     expect(mixes[back + 1]?.dropped ?? []).toEqual([]);
   });
+});
+
+it('does not hold the pieces from before against a format in its second trial', () => {
+  const pieces = [...some('site-cut', 0.9, 30, { now: week(3) }), ...some('on-this-day', 0.9, 30, { now: week(3) }), ...some('clue-file', 0.2, 20, { now: week(0) })];
+  const back = { ...decide([]), forWeek: '2026-W51', trialFrom: { 'clue-file': week(0).toISOString() } };
+  const mix = decide([...pieces, ...some('clue-file', 0.9, 6, { now: week(3) })], back, week(3));
+  expect(mix.evidence['clue-file']).toMatchObject({ lowWeeks: 0, pieces: 6 });
 });
 
 describe('the rank test', () => {
