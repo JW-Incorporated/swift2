@@ -1335,6 +1335,7 @@ export default {
       day: 20,
       category: 'relationship',
       slug: 'travis-makes-it-official-on-the-record',
+      coveredBy: 'prop-wsj-confirm',
       title: 'Travis makes it official, on the record',
       snippet:
         '"I\'ve never dated anyone with that kind of aura about them" — his first in-depth interview about the relationship, in WSJ. Magazine.',
@@ -5955,6 +5956,7 @@ export default {
       day: 4,
       category: 'fashion',
       slug: 'a-draped-schiaparelli-gown-the-same-night-ttpd-was-announced',
+      coveredBy: 'custom-schiaparelli-with-a-midnights-clock-hidden-in-the-choker',
       title: 'A draped Schiaparelli gown the same night TTPD was announced',
       snippet:
         'A custom off-white Schiaparelli Haute Couture gown by Daniel Roseberry — draped silk crepe with corset-style lacing at the back and a thigh-high slit — worn on the 2024 Grammys red carpet hours before revealing the new album.',

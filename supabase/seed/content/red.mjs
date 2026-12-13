@@ -2835,7 +2835,7 @@ export default {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Taylor_Swift_%22Ronan%22_SVG_Cover.svg/1280px-Taylor_Swift_%22Ronan%22_SVG_Cover.svg.png',
             credit: 'Big Machine Records (vector replica via Wikimedia Commons)',
             caption: 'The "Ronan" single cover — shown here as a faithful vector replica of the text-only artwork, hosted on Wikimedia Commons.',
-            kind: 'reference',
+            kind: 'primary',
             focalPoint: '50% 42%',
           },
         ],

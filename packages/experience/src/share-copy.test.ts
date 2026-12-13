@@ -117,6 +117,17 @@ describe('buildShareUrl', () => {
     expect(buildShareUrl({ kind: 'site' }, base)).toBe(base);
   });
 
+  it('shares a curated moment by its own story page, at the site root whatever page the reader is on', () => {
+    const target = { kind: 'item', itemId: 'vault-red-the-scarf', slug: 'the-scarf' } as const;
+    expect(buildShareUrl(target, base)).toBe(`${base}/story/the-scarf`);
+    expect(buildShareUrl(target, `${base}/`)).toBe(`${base}/story/the-scarf`);
+    expect(buildShareUrl(target, `${base}/privacy`)).toBe(`${base}/story/the-scarf`);
+    // Rendered on the server there is no origin to build on: the path alone still names the page.
+    expect(buildShareUrl(target, '/')).toBe('/story/the-scarf');
+    // A live news item has no slug and no page: it keeps the reader's link.
+    expect(buildShareUrl({ kind: 'item', itemId: 'a1b2' }, base)).toBe(`${base}?item=a1b2`);
+  });
+
   it('strips a trailing slash from baseUrl before appending params', () => {
     expect(buildShareUrl({ kind: 'era', eraId: 'tloas' }, `${base}/`)).toBe(`${base}?era=tloas`);
   });

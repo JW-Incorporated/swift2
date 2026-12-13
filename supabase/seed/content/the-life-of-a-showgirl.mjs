@@ -13444,7 +13444,7 @@ export default {
             credit: 'Late Night with Seth Meyers / NBC (YouTube video thumbnail)',
             caption:
               'Seth Meyers and Taylor Swift mid-conversation on the Late Night set during her sole-guest "TAY/kover" episode, October 8, 2025.',
-            kind: 'reference',
+            kind: 'primary',
           },
         ],
       },
@@ -15761,6 +15761,17 @@ export default {
             reliability_score: 3,
             notes:
               'Trade-press coverage confirming the 58 count and situating it against the earlier "Opalite" YouTube-first window.',
+          },
+        ],
+        // Credit pass (2026-12-13): the thumbnail had no credit or caption. Author and licence
+        // read from the Commons file page. It is a 2023 photo, so it is a stand-in.
+        photos: [
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png/1280px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%281%29.png',
+            credit: 'iHeartRadioCA / Wikimedia Commons, CC BY 3.0',
+            caption:
+              'Reference photo: Taylor at the 2023 MTV Video Music Awards — not tied to the September 2026 Spotify rollout.',
+            kind: 'reference',
           },
         ],
       },

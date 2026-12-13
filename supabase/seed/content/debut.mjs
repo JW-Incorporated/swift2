@@ -461,6 +461,7 @@ export default {
       day: 18,
       category: 'sighting',
       slug: 'her-diary-entry-the-day-she-got-the-call-to-open-for-rascal-flatts',
+      coveredBy: 'rascal-flatts-opening-run',
       title: "Her diary entry the day she got the call to open for Rascal Flatts",
       snippet:
         '"Oh my God. I am on the Rascal Flatts tour!" — her real, handwritten diary entry from Oct. 18, 2006, the day a fired opening act\'s bad luck became her first big tour break.',

@@ -49,6 +49,7 @@ export const SYNC_TARGETS = [
     out: `${EXPERIENCE_GENERATED_DIR}/content-ids.generated.ts`,
   },
   { sync: 'scripts/sync-longlive-content.mjs', out: `${GENERATED_DIR}/content-vault.generated.ts` },
+  { sync: 'scripts/sync-longlive-content.mjs', out: `${GENERATED_DIR}/story-ledger.generated.ts` },
   { sync: 'scripts/sync-longlive-tracks.mjs', out: `${GENERATED_DIR}/tracks.generated.ts` },
   { sync: 'scripts/sync-longlive-theories.mjs', out: `${GENERATED_DIR}/theories.generated.ts` },
   { sync: 'scripts/sync-longlive-videos.mjs', out: `${GENERATED_DIR}/videos.generated.ts` },

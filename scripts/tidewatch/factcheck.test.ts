@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { factCheckStory } from './factcheck.mjs';
 import { verifyWithSonnet } from './factcheck-judgment.mjs';
+import { checkSourceEvidence } from './factcheck-sources.mjs';
+import { fetchArticleText } from '../../apps/worker/src/sources/fetch-article-text.ts';
 
 const CLAIM = 'Taylor Swift announces a new studio album';
 const WORDS = {
@@ -129,6 +131,18 @@ describe('Tidewatch fact-check module', () => {
     expect(paywall.basis).toBe('code_bar_not_met');
     expect(weak.basis).toBe('code_bar_not_met');
     expect(disagreement.basis).toBe('sonnet_disagreed');
+  });
+
+  it('finds the feed headline in a long fetched page whose title is not a sentence', async () => {
+    const headline = 'Taylor Swift’s New Album: Everything We Know';
+    const body = Array.from({ length: 80 }, (_, i) => `<p>Taylor Swift told the audience in city number ${i} that the album was finished.</p>`).join('');
+    const page = `<nav>${'<li>Music</li>'.repeat(50)}</nav><h1>Taylor Swift&#8217;s New Album: Everything We Know</h1>${body}`;
+    const fetchPage = async () => new Response(page, { headers: { 'content-type': 'text/html' } });
+    const [checked] = await checkSourceEvidence(
+      story('critical_breaking', [source('Billboard', 'https://www.billboard.com/music/fixture', '', { headline, articleText: null })]),
+      { judgeSource: dependencies().judgeSource, fetchArticle: (url) => fetchArticleText(url, fetchPage) },
+    );
+    expect(checked?.matchedAnchors).toEqual([headline]);
   });
 
   it('applies the personal-life official, rep, two-tier1, and re-check bar', async () => {

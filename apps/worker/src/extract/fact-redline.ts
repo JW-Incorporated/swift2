@@ -2,6 +2,7 @@
 // the copy (docs/decisions.md 2026-12-12). A hit drops that fact alone, before the judge and the writer
 // see it, unless the headline or the lead rests on it: then the story has nothing left to say.
 
+import { splitSentences } from '@swift2/shared';
 import { screenTopic } from '@swift2/shared/redline';
 import type { ExtractedCurrentItem, ExtractedFact } from './types';
 
@@ -50,7 +51,7 @@ export function withoutRedlineFacts(item: ExtractedCurrentItem): ExtractedCurren
   const dropped = facts.filter((fact) => factRedline(fact));
   if (dropped.length === 0) return item;
   const kept = facts.filter((fact) => !factRedline(fact));
-  const lead = item.summary.split(/(?<=[.!?])\s+/)[0] ?? item.summary;
+  const lead = splitSentences(item.summary)[0] ?? item.summary;
   const held = [item.headline, lead].some((text) => restsOnDropped(text, kept, dropped));
   console.log(`news-worker: fact_redline action=${held ? 'held' : 'dropped'} facts=${dropped.length}/${facts.length} `
     + `categories=${[...new Set(dropped.map(factRedline))].join(',')}`);

@@ -5,11 +5,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   MAX_ARTICLE_SOURCES,
-  MAX_CHARS_PER_ARTICLE,
   fetchArticleText,
   fetchTopArticleTexts,
-  stripHtml,
 } from './fetch-article-text';
+import { MAX_CHARS_PER_ARTICLE } from './article-html';
 
 function htmlResponse(html: string, opts: { ok?: boolean; status?: number; contentType?: string } = {}) {
   return {
@@ -23,29 +22,6 @@ function htmlResponse(html: string, opts: { ok?: boolean; status?: number; conte
 function robotsAllowAll() {
   return { ok: false } as unknown as Response; // non-OK robots.txt -> fail open
 }
-
-describe('stripHtml', () => {
-  it('removes script/style blocks and tags, decodes entities, collapses whitespace', () => {
-    const html = `<html><head><style>.a{color:red}</style></head><body>
-      <script>trackStuff();</script>
-      <h1>Taylor announces   new single</h1>
-      <p>She said it&#39;s &quot;a surprise&quot; &amp; fans are thrilled.</p>
-    </body></html>`;
-    const text = stripHtml(html);
-    expect(text).not.toContain('trackStuff');
-    expect(text).not.toContain('color:red');
-    expect(text).toContain('Taylor announces new single');
-    expect(text).toContain(`a surprise" & fans are thrilled`);
-  });
-
-  it('strips html comments', () => {
-    expect(stripHtml('<p>Real text<!-- hidden note --></p>')).toBe('Real text');
-  });
-
-  it('does not double-unescape: &amp;lt; stays the literal text &lt;', () => {
-    expect(stripHtml('<p>Use &amp;lt;b&amp;gt; for bold</p>')).toBe('Use &lt;b&gt; for bold');
-  });
-});
 
 describe('fetchArticleText', () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -132,6 +108,20 @@ describe('fetchTopArticleTexts', () => {
     expect(results.length).toBeLessThanOrEqual(MAX_ARTICLE_SOURCES);
     expect(results[0]?.url).toBe('https://official.example/b');
     expect(results.map((r) => r.url)).not.toContain('https://unverified.example/c');
+  });
+
+  it('offers the place of a page that cannot be read to the next source, once', async () => {
+    const asked: string[] = [];
+    const fetchImpl = vi.fn().mockImplementation(async (url: string) => {
+      if (String(url).endsWith('robots.txt')) return robotsAllowAll();
+      asked.push(new URL(url).hostname);
+      if (/[ad]\.example/.test(url)) return htmlResponse('', { ok: false, status: 403 });
+      return htmlResponse(`<p>Body for ${url}</p>`);
+    });
+    const sources = ['a', 'b', 'c', 'd', 'e'].map((h) => ({ url: `https://${h}.example/x`, tier: 'established' as const }));
+    const results = await fetchTopArticleTexts(sources, fetchImpl);
+    expect(results.map((r) => new URL(r.url).hostname)).toEqual(['b.example', 'c.example']);
+    expect(asked).toEqual(['a.example', 'b.example', 'c.example', 'd.example']);
   });
 
   it('omits a failing source without dropping the others', async () => {

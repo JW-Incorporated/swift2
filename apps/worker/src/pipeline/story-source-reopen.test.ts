@@ -173,3 +173,26 @@ describe('re-opening a floor-held story when its evidence improves', () => {
     expect(stories[0]!.extracted_at).toBe('2026-12-01T00:00:00Z');
   });
 });
+
+describe('re-opening a story held because only a headline could be read', () => {
+  const PEOPLE = raw('a', 'https://people.com/a', 'established');
+  const VARIETY = raw('b', 'https://variety.com/b', 'established');
+
+  it('re-opens for each new link that joins, once, although its sources always cleared the floor', async () => {
+    stories[0]!.extract_detail = 'headline_only';
+    const store = setup([PEOPLE], [VARIETY]);
+    await attach(store, 'a');
+    expect(stories[0]!.extracted_at).not.toBeNull();
+    await attach(store, 'b');
+    expect(stories[0]!.extracted_at).toBeNull();
+    stories[0]!.extracted_at = '2026-12-02T00:00:00Z';
+    await attach(store, 'a', 'b');
+    expect(stories[0]!.extracted_at).toBe('2026-12-02T00:00:00Z');
+  });
+
+  it.each(['no_truth_value', 'not_notable:sighting_no_event', null])('leaves a story last recorded as %s alone', async (detail) => {
+    stories[0]!.extract_detail = detail;
+    await attach(setup([PEOPLE], [VARIETY]), 'b');
+    expect(stories[0]!.extracted_at).not.toBeNull();
+  });
+});

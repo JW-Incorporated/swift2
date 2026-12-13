@@ -37,6 +37,7 @@ describe('facts that hit a redline', () => {
   it.each([
     ['the headline, in words the screen does not catch', { headline: 'Taylor hid something at the awards dinner, a source says' }],
     ['the lead', { summary: 'A source says Taylor hid it at the awards dinner. A second sentence.' }],
+    ['the part of the lead after a name with its own mark', { summary: 'Taylor paid tribute on E! News, and a source says she hid it at the awards dinner. A second sentence.' }],
   ])('holds the story when %s rests on it', (_name, over) => {
     expect(withoutRedlineFacts(item({ facts: [TRIBUTE, RUMOR], ...over }))).toBeUndefined();
   });

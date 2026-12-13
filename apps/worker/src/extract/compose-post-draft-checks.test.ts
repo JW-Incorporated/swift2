@@ -215,11 +215,11 @@ describe('recordDraftChecks', () => {
     expect(result.draftCheckTrips).toEqual({ [STOCK]: 2, hedge_said_to: 1 });
     expect(result.draftFallbacksToOriginal).toBe(1);
     expect(lines).toEqual([
-      `news-worker: draft check story=story-1 check=${STOCK} matched="a very Showgirl kind of flex"`,
-      'news-worker: draft check story=story-1 check=hedge_said_to matched="is said to have"',
+      `news-worker: draft check story=story-1 check=${STOCK}`,
+      'news-worker: draft check story=story-1 check=hedge_said_to',
       `news-worker: draft check story=story-1 advisory_after_rewrite=${STOCK} (ignored)`,
       'news-worker: draft check story=story-1 rewrite did not publish; judged the original draft instead',
-      `news-worker: draft check story=story-2 check=${STOCK} matched="a very Lover kind of moment"`,
+      `news-worker: draft check story=story-2 check=${STOCK}`,
     ]);
   });
 });

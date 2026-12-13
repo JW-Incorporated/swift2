@@ -21,19 +21,16 @@ a few things and see."
 
 ## Escalation ladder after DEBUG.md — in this order, autonomously
 
-1. **Fresh context, different model first: Codex.** If the Codex CLI is
-   available, hand off via `codex exec` (or `/codex:rescue`) with `DEBUG.md`
-   and the 2–3 relevant files only. A genuinely different model is a better
-   fresh look than a fresh Claude, and it spends the other plan.
-2. **Fresh-context Claude agent** with the same brief: `DEBUG.md` + the 2–3
-   relevant files, nothing else.
-3. **If the fresh-context agent returns without a fix → `architect` (Fable),
+1. **Fresh-context Claude agent on a different model** (sonnet stuck -> opus,
+   opus stuck -> sonnet) with `DEBUG.md` + the 2–3 relevant files, nothing
+   else. Codex is not used (owner, 2026-12-12).
+2. **If the fresh-context agent returns without a fix → `architect` (Fable),
    immediately.** This is the mechanical, mandatory half of the escalation
    rule: no deliberation, no "one more try." Log it in `STATE.md` →
    **Architect invocations**.
-4. **If still unfixed: revert to last green state** and note it. Never leave
+3. **If still unfixed: revert to last green state** and note it. Never leave
    the repo broken.
-5. **Then escalate to the owner** with `DEBUG.md`. This is an efficiency
+4. **Then escalate to the owner** with `DEBUG.md`. This is an efficiency
    escalation, not a request for permission.
 
 ## Rules that hold throughout

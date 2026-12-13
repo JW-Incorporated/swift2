@@ -7,6 +7,21 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Story pages: one page answers a slug, the proxy sets 410, shared links and previews write the slug
+
+**Decision (Claude, reversible in code; the addresses become expensive to change once they are indexed and shared).** Slice 2b of findable pages (spec `docs/specs/2026-12-12-findable-pages.md` §4.4, §5.2, §6, §7). It builds on the two entries of 2026-12-12 and changes neither.
+
+- **`/story/<slug>` is the only address that renders a story.** Every other name a story has had (its id, a ledger alias) answers 308 to the slug from the page itself (`permanentRedirect`), and every known name is a static param with `dynamicParams = false`, so an unknown name is a 404 at the router. Chosen over a redirect table in `next.config.mjs` (about 860 rules that would have to be regenerated and kept in step with the ledger) and over redirecting in the proxy (the proxy would have to load the whole vault on every request).
+- **A covered moment has no page.** `coveredBy: '<slug>'` on a seed row sends its address to the covering story, at the section that prints it in full. Four pairs are marked; the spec records which pairs were left as two stories and why. The field travels with the item (`ContentItem.coveredBy`, schema fingerprint 9), so the reader is free to use it later; today only the pages do.
+- **410 comes from the proxy.** A page cannot set an arbitrary status. `apps/web/proxy.ts` rewrites the response for a withdrawn name to 410 while the route renders the "no longer here" page with its date, reason and era link. The proxy reads the names from `apps/web/lib/longlive/story-ledger.generated.ts`, a second output of `sync:content` (gitignored, kept out of content auto-merge like the vault file). The ledger has no withdrawn story yet; the path was proved on a production build with entries that were not committed.
+- **The share button shares the story page; a `?item=` link still opens the reader.** `buildShareUrl` returns `/story/<slug>` for a curated moment, on the website and in the app. Nothing redirects from `?item=` (2026-12-12): its preview keeps `/` as canonical and now names the moment by slug in `og:url` and the card address. A covered moment is shared by its own address, which lands on its section of the covering page.
+- **The indexing floor is in code, not in a list.** A story with a source and 250 characters of summary plus body is indexable; 12 are below it today and are served `noindex, follow` and left out of the sitemap, and the suite prints the count on every run.
+- **`new-on-site.mjs` writes the slug but not yet the story link into `deepLink`.** The drafters and `validate:social` accept `?item=` links only; switching what they link to changes a posting gate, which belongs to the social desk. The feed carries the story address beside it as `storyLink`, unused.
+- **A sub-confirmed story is labelled wherever its headline is printed (review round 2).** The 2026-07-19 rule covered the reader's card and detail view. A page adds places that are read without the page: a result list, a shared link, structured data, a list row on another page. So the short qualifier ("Unconfirmed: ", "Debunked: ") goes first in the `<title>`, `og:title`, `twitter:title`, the JSON-LD `headline` and breadcrumb; the full label ("Reported — not confirmed.") goes first in the descriptions, where truncation cannot drop it; the `Qualifier` chip sits beside the headline in the era list, the previous and next cards and "Keep reading". **Such a story is shared as the card, never as its photo**: a photo passes for proof, and the card carries the label as a stamp. The `?item=` preview of the same moment is labelled the same way. One module holds the words (`packages/experience/src/confidence-copy.ts`); `labels.test.tsx` walks every such story and every place. Not changed: the share sheet's own text (it already appends "[reported — not confirmed]"), and the preview of a live news item (`?item=<uuid>`), which has its own status vocabulary and no label in its preview yet.
+- **A debunked rumour is dimmed to 0.85, not 0.75.** The old value put its soft text below 4.5:1 on the reputation, folklore and TTPD themes, in the reader as well as on the new pages.
+
+**Why.** The owner's 2026-12-12 go-ahead: every era and every story gets its own indexable, shareable page. **Not checked:** the Vercel plan's function allowance (spec §7). A crawler fetching every page daily adds about 25,000 invocations a month.
+
 ## 2026-12-12 — The homepage "Updated" line counts curated moments by the day they went live
 
 **Decision (owner asked for it, reversible).** "Updated N ago · N new this week" now covers both lanes: live items and the current era's curated moments. A moment carries `publishedOn` (YYYY-MM-DD, UTC), the day it went live, and counts by that date, never by its event date.
@@ -315,6 +330,37 @@ Both hits are false alarms. The second costs a whole story.
 **Known limits.** A Page Six story republished on Yahoo under Yahoo's name cannot be recognised, unless a fact credits Page Six. A few dispute wordings are still read as a credit ("Swift wrote that TMZ had invaded her privacy"), and so are an outlet's statement about itself ("The Daily Mail said it will appeal") and a denial of its report ("Swift denied a Daily Mail report"). That fact is dropped, and the story is held when its headline is worded that way. In the other direction, a sentence that reports a dispute and also passes on the outlet's claim gets through ("Swift hits back at TMZ report she is engaged", "TMZ removed its post but says..."). So do names the list does not hold ("Page 6", "Radar") and, inside a claim, names without capitals ("page six").
 
 **Reversal.** Revert the PR; stored rows were not changed.
+
+---
+
+## 2026-12-12 — One extra rewrite for a story held only for its writing
+
+**Amends** the "Headline retry" point of 2026-12-12 "A story matched to a held item gets its own chance", and the "Known limit" of the fresh-draft checks entry of 2026-12-02 (a third writer call is now allowed, once).
+
+**Decision (Claude, reversible).** A story held for any `writing_quality:*` reason gets one extra rewrite in the same cycle (`apps/worker/src/extract/writing-retry.ts`). It replaces the retry for a repeated headline. The correction of a headline the judge rejected stays, and uses the same single try.
+
+- **Both kinds of fault are fed back.** A second draft stopped by a mechanical check is now also scored by the judge, for its reasons only: a good score cannot lift the hold. The writer gets its rejected draft, each fault in words, and what the first draft was sent back for.
+- **Voice or repetition failed:** the writer is also told to cut background the story does not need.
+- **Same gate, same judge, same thresholds.** If the extra draft fails, the first result stands and the story stays held.
+- **Prompt.** The lead must still not state a reported or rumor fact as settled. The prompt no longer suggests "is said to have", which the draft check rejects.
+- **Sentence splitter.** "E! News", "OK! Magazine" and "Jeopardy! Masters" are one name, not a sentence end. The fact screen's lead check uses the same splitter.
+- **Copy that describes our material never publishes** ("a headline says", "a published report credits"): four more `process_text` patterns, which also block a rewrite.
+- **Judge prompt.** A planned event told as done is an invented event, unless a fact or context item says it happened.
+- **An error while scoring a held draft costs only the advice.** The story is still held, stored and finished.
+- **Headline-only hold (`headline_only`).** When every fact only repeats a headline ("A headline reports that..."), no article was read. The story stops before the importance judge and the writer, at no Opus cost. It writes no row, so the event stays open: a later report is judged on its own, and the story itself is queued again when an article by another outlet joins it (`story-source-reopen.ts`, the same path as a story held for its refused outlets). Beside a real fact, the headline fact is dropped, unless the item's own headline rests on it: then the story is held too (the reviewer estimates 2 more in the replay). In a replay of the 474 stories since 1 December the first rule held 14, all with no readable article and one claim, and none of the 51 live items.
+- **Log.** `news-worker: writing_hold` gives scores, reasons and a lead excerpt. The run logs are public, so when anything in the story trips the redline screen or rests on a refused outlet, only rule codes and scores are printed. The `draft check` line no longer prints `matched=`, for the same reason.
+
+**Why.** From 1 to 12 December, 18 stories passed the importance gate and 13 were held for writing. In a replay, 15 of 18 runs spent their only rewrite on a mechanical check, so the writer never heard the judge.
+
+**Measured (9 held or published stories, 2 runs each, real writer and judge).** 4 of 18 runs passed before, 9 of 18 in a first version and 16 of 18 in this one. The drafts are of about the same quality, and the judge is noisy: the same 91 drafts, judged with the old and the new judge prompt, passed 35 and 37 times, and the verdict changed on 18 of them. So more held stories get published, but how many more is uncertain. The runs were made before the headline-only hold.
+
+**Cost.** At most 3 more Opus calls per held story (judge the second draft, write, judge), or 4 when a headline is corrected, inside the existing writer, judge and importance budgets.
+
+**Known limit.** The rule reads the wording of the fact. In the same replay 24 more stories without a readable article had their headline written as a plain fact, and go on.
+
+**Alternatives.** More tries (one more draw also means one more chance for a weak draft to pass); lower thresholds (rejected: the bar stays).
+
+**Reversal.** Revert the PR.
 
 ---
 

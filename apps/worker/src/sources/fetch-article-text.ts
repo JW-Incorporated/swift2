@@ -8,7 +8,7 @@
 //
 // No new HTML-parsing dependency is added (apps/worker intentionally has a
 // minimal dependency set — rss-parser is its only content-fetching lib);
-// `stripHtml` below is a deliberately simple, bounded regex pass, good
+// article-html.ts is a deliberately simple, bounded regex pass, good
 // enough to hand the extraction LLM real paragraph text instead of markup.
 // It does not need to be a perfect readability extractor — the extraction
 // model is already instructed to ground facts only in what it's given and
@@ -18,13 +18,12 @@
 // the extent it invents anything.
 
 import { SOURCE_TIERS, type SourceTier } from '@swift2/shared/news';
+import { articleText } from './article-html';
 
 /** Hard per-request timeout — a hung publisher connection must not stall extraction. */
 const FETCH_TIMEOUT_MS = 5_000;
 /** Card 2's "top 1-3 publisher sources" bound. */
 export const MAX_ARTICLE_SOURCES = 3;
-/** Per-article cap so one long page cannot crowd out the rest of the prompt. */
-export const MAX_CHARS_PER_ARTICLE = 4_000;
 /** Refuse to buffer an unreasonably large response body before even stripping tags. */
 const MAX_RESPONSE_BYTES = 3_000_000;
 
@@ -80,29 +79,6 @@ async function robotsAllow(url: string, fetchImpl: typeof fetch): Promise<boolea
   }
 }
 
-/** Strips a page down to visible text — removes script/style/noscript blocks
- * and tags, decodes the handful of entities real article HTML actually
- * uses, and collapses whitespace. Deliberately not a readability algorithm
- * (no main-content detection) — see the file header for why that's an
- * acceptable, intentional bound here. */
-export function stripHtml(html: string): string {
-  const withoutBlocks = html
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<(script|style|noscript|svg|head)[\s\S]*?<\/\1>/gi, ' ');
-  const withoutTags = withoutBlocks.replace(/<[^>]+>/g, ' ');
-  // `&amp;` is decoded LAST so an escaped entity like `&amp;lt;` stays the
-  // literal text `&lt;` instead of being double-unescaped to `<` (CodeQL
-  // js/double-escaping).
-  const decoded = withoutTags
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&');
-  return decoded.replace(/\s+/g, ' ').trim();
-}
-
 /** Fetches and strips one article's readable body text. Returns null — never
  * throws — for any failure: network error/timeout, non-OK status, a
  * non-HTML content type, an oversized body, robots disallow, or an empty
@@ -125,7 +101,7 @@ export async function fetchArticleText(
     if (contentLength > MAX_RESPONSE_BYTES) return null;
     const html = await res.text();
     if (html.length > MAX_RESPONSE_BYTES) return null;
-    const text = stripHtml(html).slice(0, MAX_CHARS_PER_ARTICLE);
+    const text = articleText(html);
     return text.length > 0 ? text : null;
   } catch {
     return null; // timeout, network error, aborted — fail soft, same as resolve-google-news.ts
@@ -136,18 +112,24 @@ export async function fetchArticleText(
  * Fetches the readable body text for the cluster's top 1-3 publisher
  * sources (best tier first), bounded and fail-soft end to end — a failure
  * on any one source simply omits it, never aborts the others or the caller.
+ * Places left empty by a failure are offered once to the next sources in line.
  */
 export async function fetchTopArticleTexts(
   sources: readonly ArticleSourceRef[],
   fetchImpl: typeof fetch = fetch,
 ): Promise<FetchedArticleText[]> {
-  const top = rankByTier(sources).slice(0, MAX_ARTICLE_SOURCES);
-  const results = await Promise.all(
-    top.map(async (source): Promise<FetchedArticleText | null> => {
-      const text = await fetchArticleText(source.url, fetchImpl);
-      if (!text) return null;
-      return { url: source.url, outletName: source.outletName, text };
-    }),
-  );
-  return results.filter((r): r is FetchedArticleText => r !== null);
+  const ranked = rankByTier(sources);
+  const read = async (batch: ArticleSourceRef[]): Promise<FetchedArticleText[]> => {
+    const results = await Promise.all(
+      batch.map(async (source): Promise<FetchedArticleText | null> => {
+        const text = await fetchArticleText(source.url, fetchImpl);
+        if (!text) return null;
+        return { url: source.url, outletName: source.outletName, text };
+      }),
+    );
+    return results.filter((r): r is FetchedArticleText => r !== null);
+  };
+  const first = await read(ranked.slice(0, MAX_ARTICLE_SOURCES));
+  const open = MAX_ARTICLE_SOURCES - first.length;
+  return [...first, ...await read(ranked.slice(MAX_ARTICLE_SOURCES, MAX_ARTICLE_SOURCES + open))];
 }

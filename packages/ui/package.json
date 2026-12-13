@@ -23,6 +23,7 @@
     "./reader/shell/topbarLayout": "./src/reader/shell/topbarLayout.ts",
     "./reader/moment": "./src/reader/moment/index.ts",
     "./reader/moment/lib/*": "./src/reader/moment/lib/*.ts",
+    "./reader/moment/momentShared": "./src/reader/moment/momentShared.ts",
     "./reader/moment/*": "./src/reader/moment/*.tsx",
     "./reader/threads": "./src/reader/threads/index.ts",
     "./reader/threads/lib/*": "./src/reader/threads/lib/*.ts",

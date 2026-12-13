@@ -80,6 +80,7 @@ import {
   surfaceMediaPublicationVerdict,
 } from './lib/moment-media-gate.mjs';
 import { cardMediaRatchetFindings } from './lib/card-media-ratchet.mjs';
+import { coveredByErrors } from './lib/covered-by.mjs';
 import { loadTree } from './lib/seed-moments.mjs';
 import { storyNameErrors } from './lib/story-ledger-rules.mjs';
 import { textOnlyRatchetFindings } from './lib/text-only-ratchet.mjs';
@@ -234,9 +235,11 @@ for (const finding of cardMediaRatchetFindings(loaded)) {
 // stories. A row with no slug yet is only a warning: the stamper writes it
 // (scripts/stamp-moments.mjs), and until then the rule's slug stands in.
 // What a change does to names already published is scripts/check-story-urls.mjs.
+// A row another story covers (`coveredBy`, spec §4.4) must name a live story
+// that has its own page.
 {
   const storyTree = await loadTree();
-  for (const { at, message } of storyNameErrors(storyTree)) {
+  for (const { at, message } of [...storyNameErrors(storyTree), ...coveredByErrors(storyTree.moments)]) {
     console.error(`ERROR ${at}: ${message}`);
     errors += 1;
   }
