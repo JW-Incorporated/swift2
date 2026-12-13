@@ -1,4 +1,6 @@
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { parse } from 'yaml';
@@ -124,27 +126,75 @@ describe('routine-vault-run.yml', () => {
     for (const id of ids) expect(steps.some((s) => s.id === id)).toBe(true);
     const template = parse(readFileSync(join(ROOT, '.github', 'workflows', 'routine-template.yml'), 'utf8'));
     expect(template.on.workflow_call.outputs.session.value).toBe('${{ jobs.run-routine.outputs.session }}');
-    expect(template.jobs['run-routine'].outputs.session).toBe('${{ steps.outcome.outcome }}');
+    expect(template.jobs['run-routine'].outputs.session).toBe('${{ steps.outcome.outputs.session || steps.outcome.outcome }}');
     expect(template.jobs['run-routine'].steps.find((s: Step) => s.id === 'outcome').name).toBe('Decide routine outcome');
   });
 
   const expression = (steps.find((s) => s.name === DONE_STEP)?.if ?? '').replace(/^\$\{\{|\}\}\s*$/g, '');
-  const marked = (exists: string, prOutcome: string, judgment: string, craft: string, branch = 'success') =>
+  // `commits`: what this run's agents pushed, on the branch or already merged with it.
+  const marked = (exists: string, prOutcome: string, judgment: string, craft: string, commits = '0', branch = 'success') =>
     new Function('steps', 'needs', 'cancelled', `return Boolean(${expression})`)(
-      { branch: { outcome: branch, outputs: { exists } }, pr: { outcome: prOutcome } },
+      {
+        branch: { outcome: branch, outputs: exists === 'true' ? { exists } : { exists, landed: commits } },
+        checkout: { outputs: exists === 'true' ? { commits } : {} },
+        pr: { outcome: prOutcome },
+      },
       { judgment: { outputs: { session: judgment } }, craft: { outputs: { session: craft } } },
       () => false,
     );
   it.each([
-    ['published', ['true', 'success', 'success', 'success'], true],
-    ['published after one lane failed', ['true', 'success', 'failure', 'success'], true],
+    ['published', ['true', 'success', 'success', 'success', '3'], true],
+    ['published after one lane failed', ['true', 'success', 'failure', 'success', '3'], true],
+    ['published, then both agents hit a cap', ['true', 'success', 'limited', 'limited', '1'], true],
+    ['both worked and added nothing to an older branch', ['true', 'success', 'success', 'success'], true],
+    ['both agents failed, an older branch still there', ['true', 'success', 'failure', 'failure'], false],
+    ['both agents hit a cap, an older branch still there', ['true', 'success', 'limited', 'limited'], false],
+    ['the PR merged and its branch went before craft failed', ['false', 'skipped', 'success', 'failure', '2', 'failure'], true],
     ['a quiet day: both worked, nothing to publish', ['false', 'skipped', 'success', 'success'], true],
     ['both agents paused or out of quota', ['false', 'skipped', 'skipped', 'skipped'], false],
     ['both agents paused, an older branch still there', ['true', 'success', 'skipped', 'skipped'], false],
     ['one agent ran, the other was out of quota, nothing pushed', ['false', 'skipped', 'success', 'skipped'], false],
-    ['the PR step failed', ['true', 'failure', 'success', 'success'], false],
-    ['an agent failed and pushed nothing', ['false', 'skipped', 'failure', 'success', 'failure'], false],
+    ['the PR step failed', ['true', 'failure', 'success', 'success', '3'], false],
+    ['an agent failed and pushed nothing', ['false', 'skipped', 'failure', 'success', '0', 'failure'], false],
   ] as const)('%s', (_label, args, expected) => {
-    expect(marked(...(args as unknown as [string, string, string, string, string?]))).toBe(expected);
+    expect(marked(...(args as unknown as [string, string, string, string, string?, string?]))).toBe(expected);
+  });
+
+  // The real script on a real result message, read through the template's own
+  // `session` expression: a capped session passes, but it did not finish.
+  const session = (result: object | null, stepOutcome = 'failure') => {
+    const dir = mkdtempSync(join(tmpdir(), 'vault-session-'));
+    try {
+      const [log, out] = [join(dir, 'log.json'), join(dir, 'out')];
+      writeFileSync(out, '');
+      if (result) writeFileSync(log, JSON.stringify([{ type: 'result', subtype: 'success', num_turns: 1, ...result }]));
+      const { status } = spawnSync(process.execPath, [join(ROOT, 'scripts', 'routines', 'session-outcome.mjs')], {
+        // No token: the weekly cap must not reach GitHub from a test.
+        env: { ...process.env, GH_TOKEN: '', GITHUB_REPOSITORY: '', GITHUB_STEP_SUMMARY: '', GITHUB_OUTPUT: out, STEP_OUTCOME: stepOutcome, MAX_TURNS: '100', EXECUTION_FILE: log },
+      });
+      const template = parse(readFileSync(join(ROOT, '.github', 'workflows', 'routine-template.yml'), 'utf8'));
+      const value = template.jobs['run-routine'].outputs.session.replace(/^\$\{\{|\}\}$/g, '');
+      const outputs = Object.fromEntries(readFileSync(out, 'utf8').split('\n').filter(Boolean).map((l) => l.split('=')));
+      return { status, session: new Function('steps', `return ${value}`)({ outcome: { outcome: status === 0 ? 'success' : 'failure', outputs } }) as string };
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  };
+  it.each([
+    ['weekly', "You've hit your weekly limit · resets 11pm (UTC)"],
+    ['session', "You've hit your session limit · resets 6:30pm (UTC)"],
+    ['monthly spend', "You've hit your org's monthly spend limit · ask your admin to raise it at https://claude.ai/admin-settings/usage · your weekly limit resets 11pm (UTC)"],
+  ])('a %s cap stays green but does not finish the day', (_kind, result) => {
+    const capped = session({ is_error: true, result });
+    expect(capped.status).toBe(0);
+    expect(marked('false', 'skipped', capped.session, capped.session)).toBe(false);
+    expect(marked('false', 'skipped', 'success', capped.session)).toBe(false);
+    expect(capped.session).toBe('limited');
+  });
+  it('reports every other session by its outcome', () => {
+    expect(session(null, 'success')).toEqual({ status: 0, session: 'success' });
+    expect(session({ is_error: false, num_turns: 101 })).toEqual({ status: 0, session: 'success' });
+    expect(session({ is_error: true, result: 'boom' })).toEqual({ status: 1, session: 'failure' });
+    expect(session(null)).toEqual({ status: 1, session: 'failure' });
   });
 });

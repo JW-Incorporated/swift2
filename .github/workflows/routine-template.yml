@@ -30,7 +30,7 @@ on:
   workflow_call:
     outputs:
       session:
-        description: "The agent session's outcome: success, failure, or skipped (routines paused, no token left). Empty if the job died."
+        description: "The agent session's outcome: success, limited (a plan cap cut it off; the job is still green), failure, or skipped (routines paused, no token left). Empty if the job died."
         value: ${{ jobs.run-routine.outputs.session }}
     inputs:
       routine_name:
@@ -212,7 +212,7 @@ jobs:
   run-routine:
     runs-on: ubuntu-latest
     outputs:
-      session: ${{ steps.outcome.outcome }}
+      session: ${{ steps.outcome.outputs.session || steps.outcome.outcome }}
     env:
       ROUTINE_CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     timeout-minutes: ${{ inputs.timeout_minutes }}

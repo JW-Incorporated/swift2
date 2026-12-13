@@ -18,7 +18,7 @@
 //
 // Usage (the workflow's `guard` job): node scripts/vault/run-guard.mjs
 //   env: EVENT_NAME, ACTOR, RUN_ID, REPO, GH_TOKEN, GITHUB_OUTPUT
-//   → run=true|false, date=<UTC date of this start>
+//   → run=true|false, date=<UTC date of this start>, started=<UTC time of this start>
 import { appendFileSync } from 'node:fs';
 import { runMain } from '../lib/cli.mjs';
 import { isMain } from '../lib/is-main.mjs';
@@ -59,8 +59,8 @@ export async function guard({ env = process.env, load = loadRuns, now = Date.now
 
 if (isMain(import.meta.url, process.argv[1])) {
   runMain(async () => {
-    const date = new Date().toISOString().slice(0, 10);
+    const started = `${new Date().toISOString().slice(0, 19)}Z`;
     const { run } = await guard();
-    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `run=${run}\ndate=${date}\n`);
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `run=${run}\ndate=${started.slice(0, 10)}\nstarted=${started}\n`);
   }, { name: 'vault-run-guard' });
 }
