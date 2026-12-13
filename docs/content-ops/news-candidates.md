@@ -25,7 +25,32 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 100
+
+## BuzzFeed Explores Which Taylor Swift Album You Would Be
+
+- first seen: 2026-12-13 20:56 UTC | category: music | importance: 3
+- verification_status: rumor | source_count: 1
+- summary: BuzzFeed poses a fun question asking readers to identify which Taylor Swift album best represents them. The interactive piece engages fans with the artist's discography.
+- sources:
+  - [unverified] BuzzFeed — https://www.buzzfeed.com/discuss/taylor-swift-album-dq
+
+## Taylor Swift and Travis Kelce Discuss Marriage and Future Plans
+
+- first seen: 2026-12-13 20:56 UTC | category: relationship | importance: 7
+- verification_status: corroborated | source_count: 2
+- summary: Taylor Swift and Travis Kelce share their perspectives on marriage and future intentions in a recent report. The details reveal their thoughts on commitment and what lies ahead for the couple.
+- sources:
+  - [established] Elle — https://www.elle.com/culture/celebrities/a74680660/taylor-swift-travis-kelce-chiefs-bengals-birthday-game-attendance/
+  - [unverified] IMDb — https://www.imdb.com/news/ni66152430/?ref_=nmnw_art_perm
+
+## Taylor Swift's Pregnancy Rumors Surface Alongside Career Plans for 2027
+
+- first seen: 2026-12-13 20:56 UTC | category: relationship | importance: 7
+- verification_status: single_source | source_count: 0
+- summary: Recent reports suggest Taylor Swift's pregnancy has been confirmed, coinciding with news about her career plans for 2027. Fans are eager to see how these developments will impact her future projects.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-pregnancy-confirmation-comes-192431700.html
 
 ## Taylor Swift Reflects on Childhood Experiences at Christmas Tree Farm
 
@@ -75,14 +100,6 @@ Stories: 98
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swifts-golden-globe-nomination-160853541.html
 
-## Taylor Swift Celebrates Her 37th Birthday Reflecting on Her Career
-
-- first seen: 2026-12-13 14:56 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift marks her 37th birthday by looking back at her musical evolution across different eras. Her journey highlights significant moments in her career and contributions to the music industry.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/picture-gallery/entertainment/2026/12/13/taylor-swift-through-the-years-from-country-star-to-pop-icon/93143282007/
-
 ## Miley Cyrus’ Wedding Features Unforeseen Link to Taylor Swift
 
 - first seen: 2026-12-13 14:56 UTC | category: relationship | importance: 5
@@ -106,6 +123,15 @@ Stories: 98
 - summary: Girls' Life Magazine features a list of Taylor Swift's 13 most iconic moments from this year, showcasing significant events and achievements in her career.
 - sources:
   - [unverified] Girls' Life Magazine — https://girlslife.com/trending/334300/13-of-taylor-swifts-most-iconic-moments-this-year/
+
+## Taylor Swift Celebrates Her 37th Birthday Reflecting on Her Career
+
+- first seen: 2026-12-13 14:56 UTC | category: music | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: Taylor Swift marks her 37th birthday by looking back at her musical evolution across different eras. Her journey highlights significant moments in her career and contributions to the music industry.
+- sources:
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/nfl/kansas-city-chiefs/article318536746.html
+  - [established] USA Today — https://www.usatoday.com/picture-gallery/entertainment/2026/12/13/taylor-swift-through-the-years-from-country-star-to-pop-icon/93143282007/
 
 ## Taylor Swift's 37th Birthday Highlights Significant Past Year
 
@@ -821,11 +847,3 @@ Stories: 98
 - summary: Reports suggest signs of an alleged pregnancy for Taylor Swift, including a size increase and ceasing her blonde hair dye. Additionally, she has been spotted knitting a baby blanket.
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/10/the-definitive-clues-pointing-to-taylor-swift-s-alleged-pregnancy-she-s-gone-up-to-size-4-stopped-dyeing-her-hair-blonde-and-is-knitting-baby-blanket.html
-
-## Fans Interpret Taylor Swift's Dress Amid Pregnancy Speculation
-
-- first seen: 2026-12-10 20:25 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent choice of dress has led fans to speculate about a possible pregnancy, prompting discussions and interpretations within the fan community.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-fans-believe-her-181755224.html
