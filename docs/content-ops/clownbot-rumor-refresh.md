@@ -53,6 +53,13 @@ meant deliberately dropping two otherwise attractive items — an aggregated
 banned outright by the redlines) and an unsourced "erased writing in the promo
 says June 13" theory (no named outlet). The empty slot is the honest outcome.
 
+A refused outlet is never that source (decision 2026-12-12). `npm run
+validate:content` fails when an item links or names an outlet on
+`packages/shared/src/refused-outlets.ts` (TMZ, Page Six, Daily Mail, Us Weekly
+and the rest of that list) in its sources, headline, detail or prompts. A site
+repeating that outlet's report does not count either: carry the claim only when
+an established outlet reports it independently.
+
 ## Schema
 
 The authoring shape in the seed file matches the `LoreItem` type
