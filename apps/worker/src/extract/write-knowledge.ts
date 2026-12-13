@@ -160,6 +160,9 @@ function screenAll(strings: readonly string[]): { ok: boolean; categories: strin
   return { ok: categories.size === 0, categories: [...categories] };
 }
 
+/** Facts are served publicly with the item. Extraction already drops the ones that hit (fact-redline.ts); this is the last check before a row is stored. */
+const factStrings = (facts: readonly ExtractedFact[] | undefined): string[] => (facts ?? []).flatMap((fact) => [fact.claim, fact.attribution]);
+
 /** Unlike current_item/fan_signal (written-but-unservable on a failed
  * screen), a live_theory that fails the screen must never be upserted at
  * all — screen BEFORE calling upsertLiveTheory, never after. live_theory
@@ -216,6 +219,7 @@ export async function writeCurrentItem(
     item.detail,
     ...item.tags,
     ...item.entities,
+    ...factStrings(v2?.facts),
   ]);
   // Content fix 3/6 hard publish gate (packages/shared/src/current-item-
   // quality.ts): a row is only ever servable once it clears the SAME shared
@@ -350,7 +354,7 @@ export async function mergeNewFactsIntoOriginal(
   // have just changed). imageUrl is whatever this update is about to set
   // on the row — the original's existing image, or the duplicate's when
   // the original had none.
-  const rewriteScreen = screenAll([original.headline, rewriteSummary, rewriteDetail]);
+  const rewriteScreen = screenAll([original.headline, rewriteSummary, rewriteDetail, ...factStrings(input.mergedFacts)]);
   const rewriteQuality = evaluateCurrentItemQuality({
     headline: original.headline,
     summary: rewriteSummary,

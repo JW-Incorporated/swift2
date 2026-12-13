@@ -156,7 +156,9 @@ npm run news --workspace @swift2/worker
   runs it as P3. Content backfill inherits the P1 news-extract priority.
   Results are screened through `packages/shared/src/redline.ts`'s
   `screenTopic()`, written to `current_item`/`fan_signal`/`live_theory`, and
-  projected into `knowledge_doc tier='current'`. The shared extract ledger is
+  projected into `knowledge_doc tier='current'`. Facts are screened one by one
+  (`src/extract/fact-redline.ts`): a hit drops that fact, or the whole story
+  (`skipped: redline`) when its headline or lead rests on it. The shared extract ledger is
   capped at 150 calls/run and 600/day (`usage_daily(scope='extract')`); over
   cap defers work, never drops it. Run-summary poster
   (`scripts/knowledge-engine/run-summary.mjs`) exists but is not called by the
