@@ -49,7 +49,7 @@ A new format, such as stories, needs an entry in `FORMATS` (`lib/reel-approval.m
 
 - At most one per platform per day, and `carousels.maxPerPlatformPerWeek` (now 1, never over 2) from Monday to Sunday, UTC.
 - A run sends photos first, then a reel, then a carousel, and one piece at most. So a carousel can only wait, never take a place.
-- Switches: `SOCIAL_CAROUSEL_ENABLED` exactly `"true"`, and `carousel` in `media.allowedKinds`. Without a carousel in the queue the poster does not even load this code.
+- Switches (order: [`switching-on.md`](switching-on.md)): `SOCIAL_CAROUSEL_ENABLED` exactly `"true"`, and `carousel` in `media.allowedKinds`. Without a carousel in the queue the poster does not even load this code.
 
 ## When something goes wrong
 

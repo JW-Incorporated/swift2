@@ -16,6 +16,9 @@ export const DRAFT_PREFIX = 'tree/draft/';
 /** The most GitHub's search gives at once, newest first. A full page is followed by the one before it. */
 const PAGE = 1000;
 const DAY_MS = 86_400_000;
+/** The most runs read back, page by page. Each one costs a question of its own, and GitHub answers 1,000 an hour. */
+const RUNS_PAGE = 100;
+export const MOST_RUNS = 500;
 
 export const runGh = (args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 
@@ -58,13 +61,24 @@ export function draftItem({ number, id, repo, gh = runGh }) {
  * The artifacts a workflow's runs of the last days left, newest run first: `{ name, date }`.
  * `prefix` is the start of the names that count. Only runs of this repo's main are believed: a workflow on a branch can
  * name its artifacts as it likes. A run that does not say where it ran is not believed either.
+ * Throws when there are more than MOST_RUNS, or when GitHub does not give all of them: a missing one could mean a repeat.
  */
 export function madeByRuns({ workflow, prefix, repo, days = 14, now = Date.now(), gh = runGh }) {
   const since = new Date(now - days * DAY_MS).toISOString().slice(0, 10);
-  const { total_count: count, workflow_runs: runs } = JSON.parse(gh(['api', `repos/${repo}/actions/workflows/${workflow}/runs?per_page=100&created=${encodeURIComponent(`>=${since}`)}`]));
-  if (!Array.isArray(runs) || count > runs.length) throw new Error(`GitHub gave no full list of the runs of ${workflow}`);
+  const runs = new Map();
+  for (let page = 1, count = null; ; page += 1) {
+    const answer = JSON.parse(gh(['api', `repos/${repo}/actions/workflows/${workflow}/runs?branch=main&per_page=${RUNS_PAGE}&page=${page}&created=${encodeURIComponent(`>=${since}`)}`]));
+    if (!Array.isArray(answer.workflow_runs) || !Number.isInteger(answer.total_count)) throw new Error(`GitHub gave no list of the runs of ${workflow}`);
+    // The first answer counts. A run that starts meanwhile pushes the others down a page; it has made nothing yet.
+    count ??= answer.total_count;
+    if (count > MOST_RUNS) throw new Error(`${workflow} ran ${count} times on main in ${days} days, and only ${MOST_RUNS} are read back: look for what starts it so often`);
+    for (const run of answer.workflow_runs) runs.set(run.id, run);
+    if (runs.size >= count) break;
+    if (answer.workflow_runs.length < RUNS_PAGE) throw new Error(`GitHub gave no full list of the runs of ${workflow}`);
+  }
   const onMain = (run) => run.head_branch === 'main' && run.head_repository?.full_name?.toLowerCase() === repo.toLowerCase();
-  return runs.filter((run) => run.status === 'completed' && onMain(run)).flatMap(({ id, created_at: at }) => {
+  // A run in which every job was skipped holds nothing, so it is not asked.
+  return [...runs.values()].filter((run) => run.status === 'completed' && run.conclusion !== 'skipped' && onMain(run)).flatMap(({ id, created_at: at }) => {
     const { artifacts } = JSON.parse(gh(['api', `repos/${repo}/actions/runs/${id}/artifacts?per_page=100`]));
     return artifacts.filter(({ name }) => name.startsWith(prefix)).map(({ name }) => ({ name, date: at.slice(0, 10) }));
   });

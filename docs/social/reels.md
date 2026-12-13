@@ -1,6 +1,6 @@
 # Reels: from a finished file to a published post
 
-**State: built, the switches are off, and Tree cannot approve a reel.** Nothing here posts until the steps under "Switching on" are done. A reel is our own render of the site, 5 to 20 seconds, with music our own code made. Owner decision and rules: `docs/decisions.md` 2026-12-13, guardrails: `docs/social/guardrails.md`.
+**State: built, the switches are off, and Tree cannot approve a reel.** Nothing here posts until the steps in [`switching-on.md`](switching-on.md) are done. A reel is our own render of the site, 5 to 20 seconds, with music our own code made. Owner decision and rules: `docs/decisions.md` 2026-12-13, guardrails: `docs/social/guardrails.md`.
 
 This is not the older silent library video (`mediaKind: "video"`, `pipeline.md` § Video). That kind is unchanged and still cannot be queued.
 
@@ -111,7 +111,7 @@ Tree clears his own photo drafts. Nobody has decided that he may do so for reels
 4. He approves the first five reels. Each format is counted apart (`OWNER_APPROVES_FIRST`: five reels, three carousels, five stories). A reel counts when it has been posted and its record carries that signature, once however many platforms it went to. `stamp-tree-auto.mjs` counts them, because it holds the key that proves a signature. Until then Tree's workflow ends without an error and says it is the owner's turn.
 5. After that Tree's workflow may approve reels too. The judge is then required, with no exception when its key is missing, and all draft checks stay.
 
-If he accepts: do steps 1, 3, 4 and 5 under "Switching on". If not: leave it.
+If he accepts: go on with [`switching-on.md`](switching-on.md). If not: leave it.
 
 **What this cannot do**
 
@@ -120,17 +120,7 @@ If he accepts: do steps 1, 3, 4 and 5 under "Switching on". If not: leave it.
 
 ## Switching on
 
-In this order. Each step alone posts nothing until the last one.
-
-1. The owner has seen and heard the first reels and says yes. Then row 5 of `docs/social/guardrails.md` changes; it is his.
-2. Put one reel on a `tree/draft/*` branch and run `social-reel-rehearsal.yml` with `upload` on. All lines must say `ok`.
-3. Add `"reel"` to `media.allowedKinds` in `social/strategy-params.json`, with the reason in `why`. Drafts can now be judged.
-4. When the owner accepts the plan above, set `REEL_PLAN_ACCEPTED` to `true`, with the entry in `docs/decisions.md`. Until then no reel can be approved.
-5. Set the repo variable `SOCIAL_VIDEO_ENABLED` to `true` with `scripts/ops/set-switch.mjs`. The next run posts.
-
-TikTok also needs `ZERNIO_API_KEY` in the `social` environment and `lib/platforms-tiktok.mjs`. Leave `tiktok` out of `targets` until both are there: a piece that names it is reported every run.
-
-To stop: set `SOCIAL_VIDEO_ENABLED` to anything else. `SOCIAL_FREEZE` stops photos too.
+The order, what each switch needs, how to check it and how to go back: [`switching-on.md`](switching-on.md).
 
 ## Not built yet
 

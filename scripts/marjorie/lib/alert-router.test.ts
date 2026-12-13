@@ -45,6 +45,8 @@ describe('matchAlertTitle', () => {
     ['Watchdog: Facebook Page cross-post keeps failing', 'facebook-crosspost-failing'],
     ['Watchdog: the format planner needs a look', 'format-planner'],
     ['Watchdog: the reel planner needs a look', 'reel-planner'],
+    ['Watchdog: the format planner check itself fails', 'format-planner'],
+    ['Watchdog: the reel planner check itself fails', 'reel-planner'],
   ];
 
   it.each(cases)('matches %s -> %s', (title, key) => {

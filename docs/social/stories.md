@@ -38,7 +38,7 @@ The plan for reels ([`reels.md`](reels.md), "Open decision for the owner") holds
 
 - One a day, `stories.maxPerPlatformPerWeek` (now 5, never over 7) from Monday to Sunday, UTC. A story counts for the day it is for, also when it was settled after midnight.
 - Last in a run, after photo, reel and carousel, one piece per run. On a busy day a story can miss its day; then it is never sent.
-- `SOCIAL_STORIES_ENABLED` exactly `"true"`, and `story` in `media.allowedKinds`.
+- `SOCIAL_STORIES_ENABLED` exactly `"true"`, and `story` in `media.allowedKinds`. Order: [`switching-on.md`](switching-on.md).
 - An approved story that missed its day becomes a `failed` record, and the run reports it. Do not queue stories while the switch is off.
 - A story nobody approved is taken out of the queue when its day is over, without a record or an alarm. The run log has one line.
 

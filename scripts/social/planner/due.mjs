@@ -1,10 +1,13 @@
-// Asks, before anything is installed, whether a reel can be due at all: none was made today, and today or tomorrow
-// still has room. Prints the answer, writes `due` for the workflow, and leaves what it read for the steps after it.
+// Asks, before anything is installed, whether a reel can be due at all: somebody takes it (receiver.mjs), none was made
+// today, and today or tomorrow still has room. Prints the answer, writes `due` for the workflow, and leaves what it read
+// for the steps after it.
 //   node scripts/social/planner/due.mjs --memory <file> [--today 2026-12-14] [--always]
+//   --always: a rehearsal, which is due on any day and only uploaded
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { readMemory } from './memory.mjs';
+import { noReceiver } from './receiver.mjs';
 
 const DAY_MS = 86_400_000;
 const PARAMS = new URL('../../../social/strategy-params.json', import.meta.url);
@@ -39,9 +42,13 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const { values } = parseArgs({ options: { memory: { type: 'string' }, today: { type: 'string' }, always: { type: 'boolean', default: false } } });
   if (!values.memory) throw new Error('--memory <file> is required');
   const today = dayFrom(values.today);
-  const found = readMemory({ today });
-  writeFileSync(values.memory, JSON.stringify(found));
-  const why = values.always ? null : nothingDue(found, { today, ...limits() });
-  console.log(`${found.entries.length} earlier reels read. ${why ? `Nothing is due: ${why}.` : 'One may be due.'}`);
+  let why = values.always ? null : noReceiver();
+  if (!why) {
+    const found = readMemory({ today });
+    writeFileSync(values.memory, JSON.stringify(found));
+    why = values.always ? null : nothingDue(found, { today, ...limits() });
+    console.log(`${found.entries.length} earlier reels read.`);
+  }
+  console.log(why ? `Nothing is due: ${why}.` : 'One may be due.');
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `due=${!why}\n`);
 }

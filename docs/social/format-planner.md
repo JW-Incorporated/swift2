@@ -34,14 +34,12 @@ When a draft may be opened is computed, not guessed (`opensInTime` in `week.mjs`
 
 Every piece says `madeBy: "planner"`. It has no self-critique, because a script has no opinion of its work; in exchange the judge's signed record is required everywhere (`lib/made-by.mjs`).
 
-**Reels.** When a real run of `social-reel-planner`, named "(make)", ends well, the job `reels` reads its artifact (`reels-<run id>`: `<id>.mp4`, `<id>.jpg`, `<id>.json`). After all checks the video goes into the store with `store-reel.mjs`. That file is public from then on, so it happens only when everything under "Switching on" is done.
+**Reels.** When a real run of `social-reel-planner`, named "(make)", ends well, the job `reels` reads its artifact (`reels-<run id>`: `<id>.mp4`, `<id>.jpg`, `<id>.json`). After all checks the video goes into the store with `store-reel.mjs`. That file is public from then on, so it happens only when the steps in [`switching-on.md`](switching-on.md) are done.
 
 ## Switching on
 
 1. Rehearse: start `social-format-planner.yml` by hand. `rehearse` is the default and needs no switch. It makes two stories of the coming week and a carousel and uploads them as the run's artifact `formats-rehearsal`; nothing is opened. Look at every picture at phone size. **This repo is public: anyone with a GitHub login can download that artifact.**
-2. The owner has accepted the plan ([`reels.md`](reels.md), "Switching on"), and `story` and `carousel` are in `media.allowedKinds`. Before that the planner makes nothing, whatever its switch says.
-3. The lanes of the poster are on: `SOCIAL_STORIES_ENABLED`, `SOCIAL_CAROUSEL_ENABLED` and, for reels, `SOCIAL_VIDEO_ENABLED`, each exactly `"true"`. Nothing is made for a lane that is off: the owner would approve a piece that then runs out of time in the queue.
-4. `SOCIAL_FORMAT_PLANNER_ENABLED` exactly `"true"`.
+2. Then the order in [`switching-on.md`](switching-on.md). `SOCIAL_FORMAT_PLANNER_ENABLED` comes after the owner's yes, the kinds and the lanes of the poster, and before `SOCIAL_REEL_PLANNER_ENABLED`. Nothing is made for a lane that is off: the owner would approve a piece that then runs out of time in the queue.
 
 The cron (09:17 and 11:47 UTC) and the home clock (two rows) both start it. Runs wait for each other, and a later one finds the drafts of the one before. What is due is decided before a browser is installed.
 
@@ -55,7 +53,7 @@ The cron (09:17 and 11:47 UTC) and the home clock (two rows) both start it. Runs
 - there was no story draft for 5 days, or no carousel draft for 9, counted from the day that lane was switched on;
 - fewer than two themes could be used today. Resting ones and ones with too few stories do not count.
 
-It knows this from the name of a small artifact that every real run leaves, like `formats-state.story-on.carousel-off.themes-9`; with `.missed` when something was lost. A skipped run leaves none. While the switch is off it says nothing.
+It knows this from the name of a small artifact that every real run leaves, like `formats-state.story-on.carousel-off.themes-9`; with `.missed` when something was lost. A skipped run leaves none. While the switch is off it says nothing. When the check itself cannot run it opens "Watchdog: the format planner check itself fails".
 
 ## Adding a theme
 

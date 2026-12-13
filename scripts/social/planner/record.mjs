@@ -4,7 +4,7 @@ import { FORMAT_NAMES } from './mix.mjs';
 import { addDays } from './due.mjs';
 import { madeWith, reelIdOf } from './memory.mjs';
 
-/** TikTok joins when its sender and key are there (docs/social/reels.md, Switching on). */
+/** TikTok joins when its sender and key are there (docs/social/switching-on.md). */
 export const TARGETS = ['instagram', 'facebook'];
 /** First moment a piece may go out, UTC: late morning in New York for a dated one, so "today" is true everywhere in the States. */
 const HOUR = { week: 'T17:00:00Z', 'on-this-day': 'T15:00:00Z', clue: 'T20:00:00Z', 'site-cut': 'T20:00:00Z' };

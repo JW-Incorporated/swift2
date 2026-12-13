@@ -3,7 +3,7 @@
 // Usage: node scripts/watchdog/check-format-planner.mjs --alert-body <file>
 // Env: SOCIAL_FORMAT_PLANNER_ENABLED, GH_TOKEN, REPO.
 // Exit: 0 = fine or switched off (caller closes the alert), 1 = it needs a look (caller opens it),
-//       2 = the check itself broke (caller changes nothing).
+//       2 = the check itself broke (caller leaves that alert alone and opens one about the check).
 import { writeFileSync } from 'node:fs';
 import { runMain } from '../lib/cli.mjs';
 import { isMain } from '../lib/is-main.mjs';

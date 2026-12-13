@@ -13,7 +13,7 @@
 #
 # OFF for each kind whose lane the poster has off (SOCIAL_STORIES_ENABLED, SOCIAL_CAROUSEL_ENABLED,
 # SOCIAL_VIDEO_ENABLED), and as a whole unless the repo variable SOCIAL_FORMAT_PLANNER_ENABLED is exactly `true`, and nothing is opened
-# before the owner accepts the plan (docs/social/format-planner.md). `rehearse` by hand needs no
+# before the owner accepts the plan (docs/social/switching-on.md). `rehearse` by hand needs no
 # switch: it only uploads what it made. This repo is public, so anyone with a GitHub login can
 # download that artifact.
 #
