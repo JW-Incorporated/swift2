@@ -3,14 +3,15 @@
 // from, so the gate can check the words against their source without trusting the format.
 import { beatSeconds } from '../studio/music/tracks.mjs';
 import { addTrack } from './music.mjs';
+import { claimsFor } from './claims.mjs';
 import { loud, readingTime, setType } from './words.mjs';
 
 /** Where words go: under a picture, above a held phone, or alone in the middle. Pixels on 1080x1920. */
-export const ZONES = { low: { y: 1075, height: 385 }, high: { y: 262, height: 300 }, middle: { y: 700, height: 460 } };
+export const ZONES = { low: { y: 1130, height: 340 }, high: { y: 262, height: 300 }, middle: { y: 700, height: 460 } };
 /** The site as a phone in the hand, lower half of the frame. */
 export const HELD = { zoom: 0.8, x: 0.5, y: 1.55 };
 
-export function startCut({ id, title, track, look, backdrop = '#07070b' }) {
+export function startCut({ id, title, track, look, backdrop = '#07070b', facts }) {
   const { beats, framesPerBeat } = addTrack(track);
   const perBeat = beatSeconds({ framesPerBeat });
   const reel = { id, title, track, backdrop, scenes: {}, shots: [], text: [], poster: { beat: 1, top: 180 } };
@@ -39,6 +40,8 @@ export function startCut({ id, title, track, look, backdrop = '#07070b' }) {
       const { lines, size } = setType(loud(piece), { face, height, most });
       const top = zone === 'middle' ? y + Math.round((height - lines.length * size) / 2) : y;
       reel.text.push({ at, len, lines, size, y: top, accent: look.accent, ...(face === 'serif' ? {} : { face }), ...(hard ? { hard: true } : { step: 0.08, fade: 0.12 }), ...style });
+      const claims = claimsFor(piece, from, facts);
+      if (claims.length) reel.text.at(-1).claims = claims;
       said.push({ text: piece, ...from });
       return cut;
     },
@@ -67,6 +70,16 @@ export function startCut({ id, title, track, look, backdrop = '#07070b' }) {
 
 /** Beats the pieces need to be read, rounded up to an even number so a shot ends on a strong beat. */
 export const beatsFor = (pieces, perBeat, least = 2) => Math.max(least, Math.ceil((pieces.reduce((sum, p) => sum + readingTime(p), 0) / perBeat) / 2) * 2);
+
+/** Runs segments `{ least, grow?, go(len) }` so that together they fill what is left of the track. */
+export function fillCut(cut, segments) {
+  let spare = cut.left() - segments.reduce((sum, { least }) => sum + least, 0);
+  if (spare < 0) throw new Error(`the cut needs ${-spare} more beats`);
+  const lengths = segments.map(({ least }) => least);
+  const growing = segments.flatMap(({ grow }, i) => (grow ? [i] : []));
+  for (let i = 0; spare > 0; i++, spare--) lengths[growing[i % growing.length]] += 1;
+  segments.forEach(({ go }, i) => go(lengths[i]));
+}
 
 /** The way one shot becomes the next, cycled from a start so neighbours differ. */
 const ENTRANCES = [

@@ -70,13 +70,14 @@ export function installDrawn() {
     print(root, { photo, credit, item, accent, focus = [0.5, 0.4], ratio = 1, tilt = -3, label, push = 0.05, ...look }) {
       const light = room(root, { ...look, art: photo, accent, shade: 0.5 });
       const width = ratio > 1.15 ? 376 : 318;
-      const height = Math.min(392, Math.max(250, width / Math.max(0.8, Math.min(1.5, ratio))));
-      const card = el(root, `left:${(W - width - 20) / 2}px;top:${104 + (392 - height) / 2}px;width:${width + 20}px;height:${height + 40}px;background:#f7f3ea;border-radius:5px;box-shadow:0 26px 60px rgba(0,0,0,.6)`);
+      const height = Math.min(330, Math.max(240, width / ratio));
+      const top = 400 - height;
+      const card = el(root, `left:${(W - width - 20) / 2}px;top:${top}px;width:${width + 20}px;height:${height + 40}px;background:#f7f3ea;border-radius:5px;box-shadow:0 26px 60px rgba(0,0,0,.6)`);
       card.dataset.llItem = item;
       const window1 = el(card, `left:10px;top:10px;width:${width}px;height:${height}px;overflow:hidden;background:#111`);
       const img = picture(window1, `left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${focus[0] * 100}% ${focus[1] * 100}%;transform-origin:${focus[0] * 100}% ${focus[1] * 100}%`, photo);
       if (credit) text(card, `left:12px;right:12px;bottom:9px;font:800 9.5px/1.1 Plain;color:#4b463c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis`, credit);
-      const chip = label ? text(root, `left:${(W - width) / 2 - 6}px;top:${88 + (392 - height) / 2}px;padding:7px 13px 8px;background:${accent};color:#0b0b10;font:800 21px/1 Plain;letter-spacing:-.02em;border-radius:4px`, label) : null;
+      const chip = label ? text(root, `left:${(W - width) / 2 - 6}px;top:${Math.max(62, top - 16)}px;padding:7px 13px 8px;background:${accent};color:#0b0b10;font:800 21px/1 Plain;letter-spacing:-.02em;border-radius:4px`, label) : null;
       const shine = el(window1, `left:-60%;top:-20%;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:rotate(14deg)`);
       return (t) => {
         light(t);
@@ -99,12 +100,11 @@ export function installDrawn() {
     },
 
     /** Prints dealt on to the table, one every `every` seconds: the opening of a round-up. */
-    deal(root, { photos, items, accent, every = 0.25, focus = [], ...look }) {
+    deal(root, { photos, accent, every = 0.25, focus = [], ...look }) {
       const light = room(root, { ...look, accent, shade: 0.4 });
       const spots = [[-88, -128, -9], [92, -84, 7], [-74, 60, 5], [84, 104, -6], [0, -10, 2]];
       const cards = photos.map((src, i) => {
         const card = el(root, `left:${W / 2 - 122}px;top:${H * 0.36 - 140}px;width:244px;height:280px;background:#f7f3ea;border-radius:5px;box-shadow:0 18px 44px rgba(0,0,0,.55)`);
-        card.dataset.llItem = items[i];
         const at = focus[i] ?? [0.5, 0.4];
         picture(card, `left:9px;top:9px;width:226px;height:240px;object-fit:cover;object-position:${at[0] * 100}% ${at[1] * 100}%`, src);
         return card;

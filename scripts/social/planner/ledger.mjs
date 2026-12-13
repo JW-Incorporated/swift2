@@ -1,0 +1,61 @@
+// What was made and from what, so the planner never makes the same thing twice. One JSON list in
+// the repo, social/reels/ledger.json, oldest first; `plan.mjs` reads it, `make.mjs` adds to it.
+import { readFileSync } from 'node:fs';
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const LEDGER_FILE = fileURLToPath(new URL('../../../social/reels/ledger.json', import.meta.url));
+const DAY_MS = 86_400_000;
+
+/** Days before something may come back. */
+export const REST_DAYS = Object.freeze({ story: 45, photo: 45, subject: 56, 'on-this-day': 300, clue: 300, tune: 42, words: 21 });
+/** Pieces before something may come back, counted from the newest. */
+export const REST_PIECES = Object.freeze({ opening: 2, mood: 2, structure: 1 });
+
+/** The ledger, or `[]` when there is none yet. A broken one stops everything: guessing would repeat pieces. */
+export function readLedger(file = LEDGER_FILE) {
+  let text;
+  try {
+    text = readFileSync(file, 'utf8');
+  } catch (err) {
+    if (err.code === 'ENOENT') return [];
+    throw err;
+  }
+  const pieces = JSON.parse(text)?.pieces;
+  if (!Array.isArray(pieces) || pieces.some(({ id, date, kind, key, stories }) => !id || !date || !kind || !key || !Array.isArray(stories))) throw new Error(`${file} is not a ledger of pieces`);
+  return pieces;
+}
+
+export async function writeLedger(pieces, file = LEDGER_FILE) {
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, `${JSON.stringify({ pieces }, null, 2)}\n`);
+}
+
+/** What the plan remembers of a piece. */
+export const entryOf = ({ candidate, choice, reel, facts, opening }) => ({
+  id: reel.id, date: candidate.date, kind: candidate.kind, key: candidate.key, structure: choice.structure, opening, mood: choice.mood, track: reel.track,
+  stories: facts.stories.map(({ id }) => id),
+  photos: [...new Set(facts.stories.flatMap(({ photos }) => photos.slice(0, 1).map(({ url }) => url)))],
+  feeling: choice.feeling, ask: choice.ask, question: choice.question,
+});
+
+/** Questions about the past of a list of entries, seen from `date`. Entries are compared by day, either way round. */
+export function memory(entries, date) {
+  const near = (days) => entries.filter((e) => Math.abs(Date.parse(e.date) - Date.parse(date)) < days * DAY_MS);
+  const recent = [...entries].sort((a, b) => Date.parse(a.date) - Date.parse(b.date)).filter((e) => Date.parse(e.date) <= Date.parse(date));
+  const later = [...entries].filter((e) => Date.parse(e.date) > Date.parse(date)).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  // Days are not filled in order, so a piece is also kept apart from the ones already planned after it.
+  const around = (n, of = () => true) => [...recent.filter(of).slice(-n), ...later.filter(of).slice(0, n)];
+  return {
+    storyRested: ({ id, photos = [] }) => !near(REST_DAYS.story).some((e) => e.stories.includes(id)) && !near(REST_DAYS.photo).some((e) => e.photos.includes(photos[0]?.url)),
+    keyRested: ({ kind, key }) => !near(REST_DAYS[kind] ?? REST_DAYS.subject).some((e) => e.key === key),
+    openingRested: (opening) => !around(REST_PIECES.opening).some((e) => e.opening === opening),
+    moodRested: (mood) => !around(REST_PIECES.mood).some((e) => e.mood === mood),
+    structureRested: (kind, structure) => !around(REST_PIECES.structure, (e) => e.kind === kind).some((e) => e.structure === structure),
+    tuneRested: (mood, key, loop) => !near(REST_DAYS.tune).some((e) => e.track.startsWith(`${mood}.${key}.${loop}.`)),
+    wordsRested: (kind, part, index) => !near(REST_DAYS.words).some((e) => e.kind === kind && e[part] === index),
+    /** How long ago, in pieces, something was last used; never used sorts first. */
+    lastUse: (test) => recent.findLastIndex(test),
+  };
+}

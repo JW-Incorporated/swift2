@@ -2,7 +2,7 @@
 // run of the source story's own words, unbroken and in order, or one of our fixed lines with every
 // slot worked out again from the source. So no name, number, date or claim can come in from
 // outside, whoever wrote it: a template, a person or a model.
-import { LINES, fill } from './lines.mjs';
+import { LINES, THEMES, fill } from './lines.mjs';
 import { clean, curly, dayLabel } from './words.mjs';
 
 const DAY_MS = 86_400_000;
@@ -10,17 +10,16 @@ const bare = (text) => curly(text).toLowerCase().replace(/[*“”‘’"',.;:!?
 const within = (part, whole) => ` ${bare(whole)} `.includes(` ${bare(part)} `);
 export const daysApart = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY_MS);
 
+export const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 const FIELDS = new Set(['title', 'lead', 'what', 'label', 'connection']);
 
 /**
- * What each slot must be, from the piece's own facts: `{ date, stories, clue, eras, count, query,
- * theme, trails }`. A slot with no rule here can never be filled.
+ * What each slot must be, from the piece's own facts: `{ date, stories, clue, eras, query, theme }`. A slot with no rule here can never be filled.
  */
 const SLOTS = {
   year: (facts, value) => facts.stories.some(({ date }) => String(date.year) === value),
   day: (facts, value) => facts.stories.some(({ date }) => date.day && dayLabel(date) === value),
   years: (facts, value) => facts.stories.some(({ date }) => date.month === facts.date.month && date.day === facts.date.day && String(facts.date.year - date.year) === value),
-  count: (facts, value) => String(facts.stories.length) === value,
   outlet: (facts, value) => facts.stories.some(({ outlet }) => outlet === value),
   thing: (facts, value) => Boolean(facts.clue) && (within(value, facts.clue.title) || within(value, facts.clue.plant.what)),
   plantLabel: (facts, value) => facts.clue?.plant.dateLabel === value,
@@ -28,8 +27,7 @@ const SLOTS = {
   era: (facts, value) => (facts.eras ?? []).includes(value),
   other: (facts, value) => (facts.eras ?? []).includes(value),
   query: (facts, value) => facts.query === value && facts.stories.every(({ title, lead, body }) => bare(`${title} ${lead} ${body}`).includes(bare(value))),
-  theme: (facts, value) => facts.theme?.label === value && facts.stories.every(({ title, lead }) => new RegExp(facts.theme.pattern, 'i').test(`${title} ${lead}`)),
-  trail: (facts, value) => facts.trail === value,
+  theme: (facts, value) => facts.theme === value && Object.hasOwn(THEMES, value),
 };
 
 function lineFault({ text, story, field, frame, slots = {} }, facts) {
@@ -46,6 +44,18 @@ function lineFault({ text, story, field, frame, slots = {} }, facts) {
 }
 
 const clueText = ({ title, plant, payoff, connection }, field) => (field === 'label' ? title : field === 'connection' ? connection : `${plant.what} \n ${payoff.what}`);
+
+/** The figures the planner draws into its own pictures, worked out again. */
+export function pictureFaults(reel, facts) {
+  const found = [];
+  for (const s of Object.values(reel.scenes).filter(({ scene }) => scene === 'drawn')) {
+    if (s.kind === 'years' && !(s.from === facts.date.year && facts.stories.some(({ date }) => date.year === s.to && dayLabel(date) === s.day))) found.push(`the years run to ${s.day}, ${s.to}`);
+    if (s.kind === 'gap' && !(s.days === daysApart(facts.clue.plant.date, facts.clue.payoff.date) && s.start === facts.clue.plant.dateLabel && s.end === facts.clue.payoff.dateLabel)) found.push(`the count runs to ${s.days}`);
+    if (s.kind === 'leaf' && !facts.stories.some(({ date }) => date.day === s.day && WEEKDAYS[new Date(Date.UTC(date.year, date.month - 1, date.day)).getUTCDay()] === s.name)) found.push(`the calendar shows ${s.name} ${s.day}`);
+    if (['print', 'close'].includes(s.kind) && !facts.stories.some((story) => story.photos.some(({ url }) => url === s.photo))) found.push(`a photo is from no story here: ${s.photo}`);
+  }
+  return found;
+}
 
 /** The order a title's words appear in must be kept, or a true word can tell a false story. */
 function orderFaults(said, facts) {

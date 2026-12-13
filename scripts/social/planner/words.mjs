@@ -59,6 +59,7 @@ export function phrases(text, most = MAX_WORDS) {
 /** A standing dash or a comma at the end of a piece is a pause the cut already makes. */
 export const shown = (piece) => piece.replace(/^[—–]\s*/, '').replace(/\s*[,;:—–]$/, '').replace(/(?<!\b[A-Z]|St|No|Mr|Dr|vs)\.$/, '');
 
+const PLAIN = /^(?:taylor(?:[’']s)?|swift|with|from|their|about|through|that|this|into)\W*$/i;
 /** Marks the telling words: a quoted name, else a figure, else the longest word. At most half the piece. */
 export function loud(piece) {
   const words = piece.split(' ');
@@ -66,8 +67,10 @@ export function loud(piece) {
   let open = false;
   const quoted = pick((w) => { if (/[“]/.test(w)) open = true; const on = open; if (/”/.test(w)) open = false; return on; });
   const figures = pick((w) => /\d/.test(w) || /^(?:first|only|never|record|ever)\W*$/i.test(w));
-  const most = Math.max(...words.map((w) => w.length));
-  const longest = pick((w, i) => w.length === most && words.findIndex((x) => x.length === most) === i);
+  // Her name is in every other line, so it is never the word that stands out.
+  const weight = words.map((w) => (PLAIN.test(w) ? 0 : w.length));
+  const longest = pick((_w, i) => weight.indexOf(Math.max(...weight)) === i);
+  if (/^“[^”]+”$/.test(piece)) return words.map((w) => `*${w}*`).join(' ');
   const marks = [quoted, figures, longest].find((m) => m.some(Boolean) && m.filter(Boolean).length <= Math.ceil(words.length / 2)) ?? longest;
   return words.map((w, i) => (marks[i] ? `*${w.replace(/[.,!?]$/, '')}*${/[.,!?]$/.exec(w)?.[0] ?? ''}` : w)).join(' ');
 }

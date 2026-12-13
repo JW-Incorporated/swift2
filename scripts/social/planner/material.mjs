@@ -9,6 +9,7 @@ import { liveStory, vaultStory } from '../links/stories.mjs';
 import { blockedTopic } from '../links/topics.mjs';
 import { loadSongs } from '../links/vocabulary.mjs';
 import { CLUE_PROPS } from './clue-props.mjs';
+import { erasOfSongsIn, loadSongEras } from './song-eras.mjs';
 import { clean, loud, phrases, setType, shown } from './words.mjs';
 
 const SITE = 'https://www.longlivets.com';
@@ -56,6 +57,8 @@ function leadPieces({ lead }, songs) {
 const WORTH = { release: 20, music: 16, tour: 18, business: 14, video: 16, fashion: 4, sighting: -16, relationship: -30 };
 /** Words that mark a story a stranger would care about, and ones that mark an errand. */
 const BIG = /\b(?:first|only|record|no\. ?1|number one|history|youngest|surprise|grammys?|tops?|breaks|wins?|nominat\w+|nominees?|nods?|awards?|opens|premieres?|debuts?|announce[sd]?)\b/i;
+/** The few names that make anyone look up. */
+const HUGE = /\b(?:grammys?|golden globes?|oscars?|no\. ?1|record)\b/i;
 const SMALL = /\b(?:shopping|spotted|street style|dinner|steps? out|arriv(?:es|ing) (?:at|with)|stroll|coat|boots|cardigan sells|merch)\b/i;
 
 /** How much a stranger would care, as a number the plan can sort on. */
@@ -64,6 +67,7 @@ export function interest(story) {
   sum += { defining: 40, notable: 22 }[story.significance] ?? 0;
   if (story.milestone) sum += 26;
   if (BIG.test(story.title)) sum += 16;
+  if (HUGE.test(story.title)) sum += 12;
   if (SMALL.test(story.title)) sum -= 18;
   sum += story.photos.length ? Math.min(3, story.photos.length) * 4 : -10;
   sum -= Math.max(0, story.title.split(' ').length - 11) * 3;
@@ -94,13 +98,13 @@ function picturesOf(candidates, name) {
 export const creditLine = (credit) => clean(credit).replace(/\s*\((?:official|via|promotional|theatrical|single)[^)]*\)\s*$/i, '').slice(0, 64) || null;
 
 export async function loadMaterial({ seedRoot = SEED_ROOT, live = [] } = {}) {
-  const [{ moments, ledger }, songs] = await Promise.all([loadTree(seedRoot), loadSongs(seedRoot)]);
+  const [{ moments, ledger }, songs, songEras] = await Promise.all([loadTree(seedRoot), loadSongs(seedRoot), loadSongEras(seedRoot)]);
   const standing = moments.filter(({ id, slug }) => !ledger.gone[slug] && !ledger.gone[id]).map((moment) => ({ moment, story: vaultStory(moment) }));
   const titles = new Set([...songs.map(plainName), ...namedInQuotes(standing.map(({ story }) => story))]);
   const vault = standing
     .map(({ moment, story }) => {
       const row = moment.item.moment ?? {};
-      return forVideo(story, picturesOf([...(row.photos ?? []), { url: moment.item.thumbnailUrl }], moment.slug), titles);
+      return { ...forVideo(story, picturesOf([...(row.photos ?? []), { url: moment.item.thumbnailUrl }], moment.slug), titles), songEras: erasOfSongsIn(story.title, songEras) };
     });
   const feed = live.map((item) => forVideo(liveStory(item), picturesOf(item.mediaKind === 'image' ? [{ url: item.imageUrl }] : [], item.id), titles));
   const clues = CLUE_PAIRS.map((clue) => ({ ...clue, prop: CLUE_PROPS[clue.id] ?? null, hold: clueHold(clue) }));

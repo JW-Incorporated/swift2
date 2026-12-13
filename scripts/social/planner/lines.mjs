@@ -16,13 +16,12 @@ export const LINES = {
   'this-week': 'this week in Taylor',
   'her-week': 'Taylor’s week, fast',
   'you-missed': 'what did you miss?',
-  'n-things': '{count} Taylor stories this week',
   'outlet-says': '{outlet} reports',
-  'which-one': 'which one got you?',
+  'which-one': 'what made you scream?',
   'biggest': 'what was the biggest?',
   // clue file
-  'this-was': 'this {thing} was a clue',
-  'these-were': 'these {thing} were a clue',
+  'this-was': 'the {thing} was a clue',
+  'these-were': 'the {thing} were a clue',
   'she-did': 'then she {thing}',
   'planted': 'planted {plantLabel}',
   'n-days-later': '{days} days later',
@@ -32,25 +31,28 @@ export const LINES = {
   'what-next': 'what else did she plant?',
   'clue-solved': 'clue solved',
   // site cuts
-  'era-in': '{era} in {count} stories',
   'era-world': 'step into {era}',
-  'your-favorite': 'what’s your favorite?',
+  'her-era': 'the {era} era',
   'or': '{era} or {other}?',
-  'pick-one': 'you can only keep one',
-  'say-it': 'say it in the comments',
+  'pick-side': 'pick a side',
+  'all-changes': 'everything changes',
+  'scroll-era': 'scroll the whole era',
+  'tap-any': 'tap any story',
+  'receipts': 'it has receipts',
   'look-up': 'look up “{query}”',
-  'it-remembers': 'the archive remembers',
   'your-word': 'what would you search?',
-  'every-year': '{theme}, year by year',
-  'which-year': 'which year wins?',
-  'one-swipe': 'one swipe',
-  'every-look': 'a whole closet',
-  'get-lost': 'go get lost',
+  'era-by-era': '{theme}, era by era',
+  'which-wins': 'which era wins?',
+  'every-clue': 'trace every clue',
   'follow-line': 'follow the line',
-  'trail-of': '{trail}',
   'how-far': 'how far back does it go?',
+  'get-lost': 'go get lost',
+  'your-favorite': 'what’s your favorite?',
   site: 'longlivets.com',
 };
+
+/** What a run through the eras may be about; each is a lens of the site. */
+export const THEMES = { 'her looks': 'fashion', 'the re-recordings': 'taylors-version', 'the Easter eggs': 'easter-eggs' };
 
 export const fill = (frame, slots = {}) => LINES[frame].replace(/\{(\w+)\}/g, (_all, name) => { if (slots[name] === undefined) throw new Error(`"${frame}" needs ${name}`); return slots[name]; });
 /** Arguments for `cut.say`: the finished words and where they come from. */

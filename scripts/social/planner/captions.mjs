@@ -45,25 +45,41 @@ const FEELINGS = {
     'my favorite way to lose an hour',
   ],
 };
+/** What a site cut shows, said plainly; each is true of the timeline it goes with (formats/site-cut.mjs). */
+const ABOUT = {
+  era: 'the {era} era on the site, from the front door to the stories inside.',
+  versus: '{era} or {other}. the whole site changes color with your answer.',
+  search: 'i typed “{query}” and it kept going.',
+  theme: '{theme}, era by era, on a line you can drag.',
+  web: 'every dot is a clue, and the lines show where it leads.',
+};
 const ASKS = {
   'on-this-day': ['where were you for this one?', 'who else remembers?', 'tell me your version of this day.'],
   week: ['which one made you scream?', 'what should have made the cut?', 'which one is still living in your head?'],
   clue: ['be honest, did you catch it?', 'what is the best clue she ever left?', 'which clue got past you?'],
-  'site-cut': ['which one are you opening first?', 'what would you look up?', 'tell me your pick and i will try to stay calm.'],
+  era: ['what is your favorite thing about this era?', 'which era should i walk through next?', 'is this your era or are you just visiting?'],
+  versus: ['so which is it?', 'pick a side and defend it.', 'tell me your pick and i will try to stay calm.'],
+  search: ['what would you type first?', 'give me a word and i will go look.', 'what should i search next?'],
+  theme: ['which era wins this?', 'which stop would you get off at?', 'whose favorite did i just skip past?'],
+  web: ['which clue got you the worst?', 'which clue would you follow first?', 'what is the best clue she ever left?'],
 };
 const SITE = 'long live is a fan-made archive, every story with its sources: longlivets.com';
 const DATED = '{day}, {year}:';
 const REPORTED = '{outlet} reports:';
 const TAGS = '#taylorswift #swifties';
-export const CAPTION_FRAMES = [...Object.values(FEELINGS).flat(), ...Object.values(ASKS).flat(), SITE, DATED, REPORTED, TAGS];
+export const CAPTION_FRAMES = [...Object.values(FEELINGS).flat(), ...Object.values(ABOUT), ...Object.values(ASKS).flat(), SITE, DATED, REPORTED, TAGS];
 export const feelingsFor = (kind) => FEELINGS[kind];
-export const asksFor = (kind) => ASKS[kind];
+export const asksFor = ({ kind, structures }) => ASKS[kind] ?? ASKS[structures[0]];
 
 const ended = (sentence) => (/[.!?…]”?$/.test(sentence) ? sentence : `${sentence}.`);
 
 /** `{ body, parts }`. `feeling` and `ask` are indexes into the lists, so the plan can keep them from repeating. */
-export function writeCaption({ kind, feeling, ask, facts }) {
-  const own = (frame, slots) => ({ text: frame.replace(/\{(\w+)\}/g, (_all, name) => slots[name]), frame, ...(slots ? { slots } : {}) });
+export function writeCaption({ candidate, feeling, ask, facts }) {
+  const { kind, structures } = candidate;
+  const own = (frame, values = {}) => {
+    const slots = Object.fromEntries([...frame.matchAll(/\{(\w+)\}/g)].map(([, name]) => [name, values[name]]));
+    return { text: frame.replace(/\{(\w+)\}/g, (_all, name) => slots[name]), frame, slots };
+  };
   const told = (story, field, text) => ({ text: ended(curly(text)), story, field });
   const middle = [];
   if (facts.clue) middle.push([told(facts.clue.id, 'connection', facts.clue.connection)]);
@@ -71,7 +87,11 @@ export function writeCaption({ kind, feeling, ask, facts }) {
     const [story] = facts.stories;
     middle.push([own(DATED, { day: dayLabel(story.date), year: String(story.date.year) }), told(story.id, 'title', story.title)]);
   } else if (kind === 'week') for (const story of facts.stories) middle.push([...(story.outlet ? [own(REPORTED, { outlet: story.outlet })] : []), told(story.id, 'title', story.title)]);
-  const blocks = [[own(FEELINGS[kind][feeling])], ...middle, [own(ASKS[kind][ask])], [own(SITE)], [own(TAGS)]];
+  else {
+    const [era, other] = facts.eras;
+    middle.push([own(ABOUT[structures[0]], { era, other, query: facts.query, theme: facts.theme })]);
+  }
+  const blocks = [[own(FEELINGS[kind][feeling])], ...middle, [own(asksFor(candidate)[ask])], [own(SITE)], [own(TAGS)]];
   return { parts: blocks.flat(), body: blocks.map((block) => block.map(({ text }) => text).join(' ')).join('\n\n') };
 }
 

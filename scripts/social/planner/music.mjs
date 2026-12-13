@@ -99,7 +99,7 @@ const MOODS = {
       b.kick(bus.drums, at(0), { gain: big ? 1 : 0.75 }); hits.push(at(0));
       if (big) { b.kick(bus.drums, at(2.5), { gain: 0.8 }); hits.push(at(2.5)); b.clap(bus.drums, at(2), { gain: 0.6, decay: 0.18 }); for (const s of range(16)) b.hat(bus.drums, at(s / 4), { gain: s % 4 === 2 ? 0.28 : 0.12, decay: 0.025 }); }
       else b.kick(bus.drums, at(0.3), { gain: 0.45, punch: 0.3, low: 40, decay: 0.12 });
-      b.sub(bus.bass, at(0), beat(2.3), root + 3 - 3, { gain: big ? 0.75 : 0.5 });
+      b.sub(bus.bass, at(0), beat(2.3), root, { gain: big ? 0.75 : 0.5 });
       if (big) b.saws(bus.music, at(0), beat(3.6), chord.map((n) => n + 12), { gain: 0.95, open: 5000, shut: 1300, sweep: 1, attack: 0.02, release: 0.1 });
       else b.pad(bus.music, at(0), beat(3.8), chord, { gain: 0.8, from: 250, to: 1100, attack: 0.05, release: 0.2 });
       for (const [x, n] of tune(bar)) b.piano(bus.keys, beat(x), n + (big ? 12 : 0), { gain: 0.95, soft: big ? 0.5 : 0.9 });
@@ -159,7 +159,7 @@ const MOODS = {
       const at = (x) => beat(bar * 4 + x);
       const big = bar >= lift;
       const gap = bar === lift - 1;
-      for (const x of gap ? [0] : [0, 1.5, 3.25]) { b.kick(bus.drums, at(x), { gain: 1 }); hits.push(at(x)); b.sub(bus.bass, at(x), beat(1), root + 5 - 5, { gain: 0.7 }); }
+      for (const x of gap ? [0] : [0, 1.5, 3.25]) { b.kick(bus.drums, at(x), { gain: 1 }); hits.push(at(x)); b.sub(bus.bass, at(x), beat(1), root, { gain: 0.7 }); }
       if (!gap) { b.snare(bus.drums, at(2), { gain: 0.8, decay: 0.16 }); b.clap(bus.drums, at(2), { gain: 0.6, decay: 0.14 }); }
       for (const s of range(gap ? 8 : 16)) b.hat(bus.drums, at(s / 4), { gain: s % 2 ? 0.1 : 0.24, decay: 0.022, pan: s % 4 ? 0.2 : -0.2 });
       for (const [x, len] of [[0, 1.2], [1.5, 1.2], [3, 0.8]]) b.saws(bus.music, at(x), beat(len), chord, { gain: big ? 1.05 : 0.75, open: big ? 6200 : 2400, shut: 700, sweep: 0.3 });
@@ -187,6 +187,7 @@ const MOODS = {
 export const MOOD_NAMES = Object.freeze(Object.keys(MOODS));
 export const moodFeel = (mood) => MOODS[mood].feel;
 export const LOOP_COUNT = 3;
+export const moodFrames = (mood) => MOODS[mood].framesPerBeat;
 
 const NAME = /^([a-z-]+)\.(-?\d+)\.(\d)\.(\d+)\.(\d+)$/;
 export const trackName = ({ mood, key, loop, seed, beats }) => `${mood}.${key}.${loop}.${seed}.${beats}`;
