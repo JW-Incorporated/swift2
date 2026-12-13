@@ -1,14 +1,15 @@
 // What a follower of many weeks would notice: the same words, the same order, the same era, the wrong topic.
 import { describe, expect, it } from 'vitest';
-import { CAPTION_FRAMES, SAYS_FANS, SIGNS, asksFor, checkCaption, feelingsFor, signed, writeCaption } from './captions.mjs';
+import { CAPTION_FRAMES, SAYS_FANS, SIGNS, aboutOf, asksFor, checkCaption, feelingsFor, signed, writeCaption } from './captions.mjs';
 import { FORMATS, MOODS_FOR, composePiece } from './compose.mjs';
 import { makeWorld, story } from './fixture';
 import { chooseStories } from './formats/site-cut.mjs';
+import { cardFault, fitCards, unfitTitles } from '../studio/standing.mjs';
 import { LINES, wayOf } from './lines.mjs';
 import { memory } from './memory.mjs';
 import { makePlan } from './plan.mjs';
 import { queueItem } from './record.mjs';
-import { refused, refusedLive } from './topics.mjs';
+import { offScreen, refused, refusedLive } from './topics.mjs';
 import { newsOrNone } from './world.mjs';
 
 type Loose = ReturnType<typeof JSON.parse>;
@@ -70,6 +71,17 @@ describe('the plan over weeks', () => {
       for (const other of cuts.slice(0, i + 1)) if (Math.abs(Date.parse(e.date) - Date.parse(other.date)) < 9 * 86_400_000) expect(e.eras.filter((era: string) => other.eras.includes(era))).toEqual([]);
     });
     for (const e of pieces.filter((p: Loose) => p.kind === 'clue')) for (const other of pieces) if (other !== e && other.kind === 'clue' && Math.abs(Date.parse(e.date) - Date.parse(other.date)) < 27 * 86_400_000) expect(other.stories.filter((id: string) => e.stories.includes(id))).toEqual([]);
+  }, 30_000);
+
+  it('never tells two neighbouring site cuts the same way, nor describes a search in the words of the last one', async () => {
+    const cuts = piecesOf(await makePlan({ from: DAY, today: DAY, days: 56, world: makeWorld() })).map((p: Loose) => p.entry).filter((e: Loose) => e.kind === 'site-cut');
+    const last = new Map<string, number>();
+    cuts.forEach((e: Loose, i: number) => {
+      if (i) expect(e.structure, e.id).not.toBe(cuts[i - 1].structure);
+      const about = aboutOf(e.structure, e.question);
+      expect(about, e.id).not.toBe(last.get(e.structure));
+      last.set(e.structure, about);
+    });
   }, 30_000);
 
   it('lets an era rest that a site cut was just about', () => {
@@ -155,6 +167,15 @@ describe('what a reel leaves alone', () => {
   it.each([['Miss Americana & the Heartbreak Prince opens the show'], ['Christmas Tree Farm, with a video cut from real home movies'], ['The Eras Tour opens in Glendale']])('and what it does not: %s', (title) => {
     expect(asVault(title)).toBeNull();
     expect(asLive(title)).toBeNull();
+  });
+  it('takes such a story off the page too, from a search list and from an era', () => {
+    const record = (id: string, title: string) => [id, { id, title, summary: '', body: '', confidence: 'official', sources }] as const;
+    const archive: Loose = { stories: new Map([record('vault-a', 'no body, no crime, a murder ballad with HAIM'), record('vault-b', 'The Eras Tour opens in Glendale')]), looks: new Map(), dots: new Map(), theories: [] };
+    expect(fitCards(archive)).toEqual(['vault-a', 'vault-b']);
+    const ours = { ...archive, closed: offScreen };
+    expect(fitCards(ours)).toEqual(['vault-b']);
+    expect([...unfitTitles(ours).keys()]).toEqual(['no body, no crime, a murder ballad with HAIM']);
+    expect(cardFault('vault-a', ours)).toMatch(/murder/);
   });
   it('holds a live item to it before any piece is made of it', () => {
     expect(asLive('A quiet week', 'Kanye West was asked about it.')).toMatch(/old quarrel/);

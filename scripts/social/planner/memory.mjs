@@ -36,7 +36,7 @@ const familyFor = ({ key, date }) => familyOf(reelIdOf(`${key}-${date.slice(0, 4
  * picture a clue is told over, `anniversary` for a story that gets a whole piece on its own date. `era` is for the
  * eras a site cut is about, `clueEra` for the era a clue leads to. `week` only keeps one round-up from coming twice.
  */
-export const REST_DAYS = Object.freeze({ story: 30, clueStory: 27, anniversary: 14, subject: 56, era: 9, clueEra: 13, week: 5, 'on-this-day': 300, clue: 300, tune: 42, words: 60, sign: 10 });
+export const REST_DAYS = Object.freeze({ story: 45, clueStory: 27, anniversary: 14, subject: 56, era: 9, clueEra: 13, week: 5, 'on-this-day': 300, clue: 300, tune: 42, words: 60, sign: 10 });
 /** Pieces before something may come back, counted from the newest. */
 export const REST_PIECES = Object.freeze({ opening: 2, mood: 2, structure: 1 });
 

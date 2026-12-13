@@ -36,6 +36,9 @@ export function unwanted({ title, summary, body }, { page = false } = {}) {
   return null;
 }
 
+/** What the film must not even show in passing, in a search list or on an era's page: the words a card prints. */
+export const offScreen = ({ title, summary }) => unwanted({ title, summary });
+
 const political = (sources = []) => (politicalSource(sources) ? 'is filed under politics' : null);
 
 /** Why a vault story may not be used, or null. `record` is the studio's (studio/archive.mjs). */

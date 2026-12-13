@@ -3,7 +3,7 @@
 // pieces and the first day, so the same input always gives the same plan.
 import { createHash } from 'node:crypto';
 import { recentUse } from '../links/recent-use.mjs';
-import { SIGNS, asksFor, feelingsFor, signed } from './captions.mjs';
+import { SIGNS, aboutOf, asksFor, feelingsFor, signed } from './captions.mjs';
 import { FORMATS, MOODS_FOR, composePiece, openingOf } from './compose.mjs';
 import { chooseStories } from './formats/site-cut.mjs';
 import { addDays, weekOf, weekday } from './due.mjs';
@@ -21,7 +21,7 @@ const MAX_TRIES = 12;
 
 export { addDays, weekOf };
 /** Reasons that say nothing about the candidate, only that its time has not come. */
-const NOT_YET = ['made not long ago', 'too few rested stories', 'its era was shown just now', 'a clue to the same era was just made', 'its picture was shown just now'];
+const NOT_YET = ['made not long ago', 'too few rested stories', 'its era was shown just now', 'the site cut next to it is told the same way', 'a clue to the same era was just made', 'its picture was shown just now'];
 
 /** An earlier piece of which only the name is left, with what the name and the archive say about it. */
 export function filledIn(entry, { material }) {
@@ -61,7 +61,9 @@ function choicesFor(candidate, past) {
   const tunes = KEYS.flatMap((k) => Array.from({ length: LOOP_COUNT }, (_, loop) => ({ key: k, loop })));
   const questions = Array.from({ length: 60 }, (_, i) => (number(salt, 'question') + i) % 1000);
   const spoken = past.around(3, (e) => e.kind === kind && Number.isInteger(e.question)).map((e) => e.question);
-  const echo = (q) => spoken.reduce((sum, other) => sum + sameWays(q, other), 0);
+  // What the caption says of a search weighs more: it is a whole sentence, and there are three or four of them.
+  const said = kind === 'site-cut' ? past.around(2, (e) => e.structure === candidate.structures[0] && Number.isInteger(e.question)).map((e) => aboutOf(e.structure, e.question)) : [];
+  const echo = (q) => spoken.reduce((sum, other) => sum + sameWays(q, other), 0) + 10 * said.filter((way) => way === aboutOf(candidate.structures[0], q)).length;
   const askedAs = questions.reduce((best, q) => (echo(q) < echo(best) ? q : best));
   return shapes.flatMap(({ structure, order }) => moods.slice(0, 2).flatMap((mood) => {
     const tune = [...tunes].sort((a, b) => number(salt, mood, a.key, a.loop) - number(salt, mood, b.key, b.loop)).find((t) => past.tuneRested(mood, t.key, t.loop));
@@ -78,6 +80,7 @@ export async function pieceFor(candidate, entries, world) {
   if (!past.keyRested(candidate)) return { why: 'made not long ago' };
   let ready = candidate;
   if (candidate.kind === 'site-cut') {
+    if (!past.structureRested('site-cut', candidate.structures[0])) return { why: 'the site cut next to it is told the same way' };
     if (!past.erasRested(candidate.eras)) return { why: 'its era was shown just now' };
     const stories = chooseStories(candidate, (s) => past.storyRested(s));
     if (stories.length < candidate.needs) return { why: 'too few rested stories' };
@@ -133,15 +136,21 @@ export async function pieceFor(candidate, entries, world) {
 export function rankedFor(kind, date, entries, { material }) {
   const past = memory(entries, date);
   const all = FORMATS[kind].candidates(material, date);
+  const shown = (c) => (kind === 'site-cut' ? Math.max(-1, ...(c.eras ?? []).map((era) => past.lastUse((e) => e.eras?.includes(era)))) : 0);
   return all.sort((a, b) =>
     b.score - a.score ||
     past.lastUse((e) => e.kind === kind && e.structure === a.structures[0]) * (kind === 'site-cut' ? 1 : 0) - past.lastUse((e) => e.kind === kind && e.structure === b.structures[0]) * (kind === 'site-cut' ? 1 : 0) ||
     (kind === 'clue') * (past.lastUse((e) => e.eras?.includes(a.clue?.payoff.eraId)) - past.lastUse((e) => e.eras?.includes(b.clue?.payoff.eraId))) ||
+    // Of the eras, the one that was away the longest; of a pair, the one seen last decides.
+    shown(a) - shown(b) ||
     number(date, a.key) - number(date, b.key));
 }
 
-/** Days between a day and the nearest one that has a piece: the rest of a week goes where it is quietest. */
-const quietAround = (date, taken) => Math.min(4, ...taken.map((other) => Math.abs(Date.parse(other) - Date.parse(date)) / DAY_MS));
+/** Days to the nearest piece, then to the second nearest: the rest of a week goes where it is quietest. */
+function quietAround(date, taken) {
+  const [near = 4, next = 4] = taken.map((other) => Math.min(4, Math.abs(Date.parse(other) - Date.parse(date)) / DAY_MS)).sort((a, b) => a - b);
+  return near * 10 + next;
+}
 
 /**
  * `{ slots, skipped }` for `days` days from `from`. A slot is `{ date, kind, piece }`, or `waiting` for a round-up

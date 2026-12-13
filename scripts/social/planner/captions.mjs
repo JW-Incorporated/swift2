@@ -88,10 +88,12 @@ const FEELINGS = {
 const ABOUT = {
   era: ['the {era} era on the site, from the front door to the stories inside.', '{era} has a whole page of its own, and every story in it opens.', 'photos, dates, the full stories: this is where we keep {era}.', 'a walk through {era}, one story at a time.'],
   versus: ['{era} or {other}. the whole site changes color with your answer.', '{era} on one side, {other} on the other, and you in the middle.', 'we put {era} next to {other} and now nobody is speaking to each other.', 'two eras, one question: {era} or {other}?'],
-  search: ['i typed “{query}” and it kept going.', '“{query}” is one word you can hand the search box, and this is what comes back.', 'one search, “{query}”, and a pile of stories to go through.', 'all of this is under “{query}”.'],
+  search: ['i typed “{query}” and it kept going.', '“{query}” is all you have to type, and this is what comes back.', 'one search, “{query}”, and a pile of stories to go through.', 'all of this is under “{query}”.'],
   theme: ['{theme}, era by era, on a line you can drag.', 'you can drag through {theme} from the first era to the latest one.', 'one long line of {theme}, and you hold the end of it.'],
   web: ['every dot is a clue, and the lines show where it leads.', 'a map of the clues, with a line from each one to where it led.', 'tap a dot and it shows you what the clue turned into.'],
 };
+/** Which of the sentences above a site cut takes. */
+export const aboutOf = (structure, question) => turnOf('about', question, ABOUT[structure]?.length ?? 1);
 const ASKS = {
   'on-this-day': [
     'where were you for this one?', 'who else remembers?', 'tell me your version of this day.', 'how old were you? you do not have to answer.', 'who were you with?', 'does it feel that long ago to you?', 'what else do you remember from back then?', 'were you already a fan?',
@@ -152,7 +154,7 @@ export function writeCaption({ candidate, feeling, ask, sign = 0, question = 0, 
   } else {
     const [era, other] = facts.eras;
     const about = ABOUT[structures[0]];
-    middle.push([own(about[turnOf('about', question, about.length)], { era, other, query: facts.query, theme: facts.theme })]);
+    middle.push([own(about[aboutOf(structures[0], question)], { era, other, query: facts.query, theme: facts.theme })]);
   }
   const { site, label, tags } = signed(sign);
   const blocks = [[own(FEELINGS[kind][feeling])], ...middle, [own(asksFor(candidate)[ask])], ...(site ? [[own(site)]] : []), [own(label), own(tags)]];

@@ -20,6 +20,7 @@ import { readMemory, reelIdOf } from './memory.mjs';
 import { makePlan } from './plan.mjs';
 import { readMix } from './mix.mjs';
 import { queueItem } from './record.mjs';
+import { offScreen } from './topics.mjs';
 import { loadWorld, newsOrNone, readFeed } from './world.mjs';
 
 /** Candidates tried for one place in the plan before it stays empty. A weak piece is worse than none. */
@@ -34,7 +35,7 @@ export async function makePiece(piece, { outDir, workDir, render = renderReel, c
   const reelFile = path.join(workDir, 'timelines', `${id}.json`);
   await mkdir(path.dirname(reelFile), { recursive: true });
   await writeFile(reelFile, `${JSON.stringify(reel, null, 2)}\n`);
-  const { files } = await render({ reelFile, outDir, cacheDir: workDir, baseUrl: siteOrigin(), refilm: [], workers: 2, proof: 0 });
+  const { files } = await render({ reelFile, outDir, cacheDir: workDir, baseUrl: siteOrigin(), refilm: [], workers: 2, proof: 0, closed: offScreen });
   const file = files['.mp4'];
   const { findings, video } = await check({ reel, file, cacheDir: workDir });
   if (findings.length) {
