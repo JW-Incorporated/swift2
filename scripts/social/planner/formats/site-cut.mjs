@@ -10,10 +10,12 @@ import { CLUE_SCRIPTS } from '../written/clues.mjs';
 
 export const KIND = 'site-cut';
 /** Pairs people really argue over. */
-const RIVALS = [['reputation', 'lover'], ['folklore', 'evermore'], ['red', '1989'], ['midnights', 'ttpd'], ['fearless', 'speak-now'], ['tloas', 'reputation'], ['1989', 'midnights'], ['debut', 'fearless'], ['folklore', 'red'], ['lover', 'tloas'], ['speak-now', 'red'], ['evermore', 'ttpd'],
-  ['debut', 'tloas'], ['fearless', '1989'], ['reputation', 'midnights'], ['lover', 'folklore'], ['speak-now', 'evermore'], ['red', 'ttpd'], ['1989', 'reputation'], ['midnights', 'tloas']];
+const RIVALS = [['reputation', 'lover'], ['folklore', 'evermore'], ['red', '1989'], ['fearless', 'speak-now'], ['tloas', 'reputation'], ['1989', 'midnights'], ['debut', 'fearless'], ['folklore', 'red'], ['lover', 'tloas'], ['speak-now', 'red'], ['red', 'lover'],
+  ['debut', 'tloas'], ['fearless', '1989'], ['reputation', 'midnights'], ['lover', 'folklore'], ['speak-now', 'evermore'], ['1989', 'reputation'], ['midnights', 'tloas']];
+/** Era pages that open on what the studio refuses: in the newest a story that is only reported, in TTPD a look back at a past romance. */
+const UNFILMED = ['tloas', 'ttpd'];
 /** Searches a fan would type, each with the era whose colours it is filmed in. No lyric, no person but her. */
-const QUERIES = [['cardigan', 'folklore'], ['piano', 'ttpd'], ['Grammys', '1989'], ['music video', 'reputation'], ['red carpet', 'midnights'], ['guitar', 'fearless'], ['Nashville', 'debut'], ['friendship bracelet', 'tloas'], ['stadium', 'lover'], ['vault', 'red'],
+const QUERIES = [['cardigan', 'folklore'], ['piano', 'evermore'], ['Grammys', '1989'], ['music video', 'reputation'], ['red carpet', 'midnights'], ['guitar', 'fearless'], ['Nashville', 'debut'], ['friendship bracelet', 'tloas'], ['stadium', 'lover'], ['vault', 'red'],
   ['AMAs', '1989'], ['VMAs', 'reputation'], ['boots', 'fearless'], ['gown', 'speak-now'], ['sequined', 'midnights'], ['country', 'debut'], ['film', 'tloas'], ['surprise', 'folklore'], ['opening night', 'lover'], ['record', 'red']];
 /** Runs through the Clue Web: dots that came true to tap (studio/stories.mjs refuses any other), then two confirmed clues to open. */
 const WEBS = [
@@ -24,7 +26,7 @@ const WEBS = [
 const THEME_STORIES = { 'her looks': /\b(?:gown|dress|corset|suit|bodysuit|jumpsuit|carpet)\b/i, 'the re-recordings': /Taylor[’']s Version/i };
 
 /** Fine in the archive, wrong beside a drum beat. */
-const SOLEMN = /\b(?:protest|leaks?|double standard|masters|feud|death|attack)\b/i;
+const SOLEMN = /\b(?:protest|leaks?|double standard|masters|feud|death|attack|loses|lost|zero wins|shut out)\b/i;
 const good = (s) => !s.hold && !s.pageHold && !s.folded && !SOLEMN.test(s.title) && s.photos.length && (s.interest >= 14 || (s.category === 'fashion' && s.interest >= 0)) && !['relationship', 'sighting'].includes(s.category);
 /** An album named at the head of a title must be the era the story is filed under, or the card looks like a mistake. */
 const atHome = (s) => [null, s.eraId].includes(openingAlbum(s.title)) && !s.songEras?.some((era) => era !== s.eraId);
@@ -35,8 +37,7 @@ export function candidates({ vault, clues }, date) {
   const of = (era) => usable.filter((s) => s.eraId === era);
   const make = (structure, subject, stories, extra) => ({ kind: KIND, key: `site-${structure}-${subject}`, timing: 'evergreen', date, stories, pool: stories, score: 0, structures: [structure], ...extra });
   return [
-    // The newest era's page is never without a story that is only reported, which the studio rightly refuses.
-    ...ERA_IDS.filter((era) => era !== 'tloas').map((era) => make('era', era, of(era), { eras: [era], needs: 4 })),
+    ...ERA_IDS.filter((era) => !UNFILMED.includes(era)).map((era) => make('era', era, of(era), { eras: [era], needs: 4 })),
     ...RIVALS.map(([a, b]) => make('versus', `${a}-${b}`, [...of(a), ...of(b)], { eras: [a, b], needs: 4 })),
     ...QUERIES.map(([query, era]) => make('search', query.toLowerCase().replaceAll(' ', '-'), usable.filter((s) => says(s, query)), { eras: [era], query, needs: 3 })),
     ...Object.entries(THEME_STORIES).map(([theme, pattern]) => make('theme', THEMES[theme], usable.filter((s) => pattern.test(s.title) && (THEMES[theme] !== 'fashion' || s.category === 'fashion')), { eras: [], theme, needs: 4, spread: true })),
@@ -202,7 +203,7 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
       } },
       // What it found comes raining down, then a closer look.
       { least: 4, go: (len) => {
-        cut.say(...line(way('proof')), { at: cut.at, len, ...low });
+        cut.say(...line(way('proof')), { at: cut.at, len, face: 'plain', most: 160 });
         const shots = stories.map((s) => s.photos[0].url);
         cut.shot(cut.scene('found', { scene: 'drawn', kind: 'deal', photos: shots, focus: shots.map((url) => looksAt[url].focus), every: Number((cut.seconds(len) / (shots.length + 1)).toFixed(3)), bg: look.bg, art: look.art, accent: look.accent }), len, { kick: 0.03, enter: entrance(0) });
       } },
