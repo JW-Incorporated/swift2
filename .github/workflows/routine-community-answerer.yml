@@ -32,6 +32,8 @@ permissions:
 
 jobs:
   run:
+    # Paused 2026-12-12 unless COMMUNITY_REPLIES_ENABLED is 'true' (docs/AUTOMATION.md "Paused lanes").
+    if: vars.COMMUNITY_REPLIES_ENABLED == 'true'
     uses: ./.github/workflows/routine-template.yml
     with:
       routine_name: "Community Answerer — engagement drafts"
