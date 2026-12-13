@@ -32,42 +32,7 @@ export function installDrawn() {
     };
   };
 
-  const leafOf = (root, { day, name, accent }) => {
-    const sheet = el(root, `left:${W / 2 - 138}px;top:112px;width:276px;height:330px;background:#f7f3ea;border-radius:10px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.6)`);
-    const bar = el(sheet, `left:0;right:0;top:0;height:74px;background:${accent}`);
-    text(bar, 'left:0;right:0;top:20px;text-align:center;font:800 34px/1 Plain;letter-spacing:.06em;color:#0b0b10', name);
-    text(sheet, 'left:0;right:0;top:92px;text-align:center;font:900 208px/1 Display;letter-spacing:-.05em;color:#1b1713;font-variant-numeric:lining-nums', String(day));
-    return sheet;
-  };
-
   const kinds = {
-    /** Years racing back to the one that matters. Lands at `land`. */
-    years(root, { from, to, day, accent, land = 1.3, ...look }) {
-      const light = room(root, { ...look, accent });
-      const host = el(root, `left:0;right:0;top:0;height:${H}px;overflow:hidden`);
-      const step = from > to ? -1 : 1;
-      const years = Array.from({ length: Math.abs(from - to) + 1 }, (_, i) => from + i * step);
-      const rows = years.map((year) => text(host, `left:0;width:${W}px;text-align:center;font:900 150px/1 Display;letter-spacing:-.05em;color:#fff`, String(year)));
-      const tag = text(root, `left:0;width:${W}px;top:${H * 0.5 - 8}px;text-align:center;font:800 30px/1 Plain;letter-spacing:.02em;color:${accent};opacity:0`, day);
-      const ticks = Array.from({ length: 44 }, (_, i) => el(root, `left:0;top:0;width:${i % 4 ? 18 : 34}px;height:2px;background:${accent};opacity:.7`));
-      return (t) => {
-        light(t);
-        const u = clamp(t / land);
-        const at = (years.length - 1) * (u < 1 ? 1 - (1 - u) ** 2.6 : 1);
-        const speed = u < 1 ? 1 - u : 0;
-        for (const [i, row] of rows.entries()) {
-          const d = i - at;
-          row.style.transform = `translateY(${H * 0.36 - 75 + d * 164}px) scale(${1 + (u >= 1 && d === 0 ? 0.06 * Math.exp(-(t - land) * 6) : 0)})`;
-          row.style.opacity = clamp(1.15 - Math.abs(d) * (0.35 + 0.45 * (1 - speed)));
-          row.style.color = u >= 1 && d === 0 ? accent : '#fff';
-          row.style.filter = speed > 0.12 ? `blur(${(speed * 3).toFixed(1)}px)` : 'none';
-        }
-        tag.style.opacity = clamp((t - land) * 8);
-        tag.style.transform = `translateY(${(1 - out((t - land) * 4)) * 20}px)`;
-        for (const [i, tick] of ticks.entries()) tick.style.transform = `translateY(${(((i * 36 - at * 144) % 1584) + 1584) % 1584 - 60}px)`;
-      };
-    },
-
     /** One photo as a print that lands on the table, `at` the bottom of the top half, credit under it. */
     print(root, { photo, credit, item, accent, focus = [0.5, 0.4], ratio = 1, tilt = -3, label, push = 0.05, ...look }) {
       const light = room(root, { ...look, art: photo, accent, shade: 0.5, ground: 0.8 });
@@ -98,7 +63,7 @@ export function installDrawn() {
       img.dataset.llItem = item;
       el(root, `inset:0;background:linear-gradient(transparent 38%,${bg} 88%)`);
       const edge = el(root, `left:0;bottom:0;width:100%;height:60%;background:radial-gradient(ellipse at 50% 110%,${accent},transparent 62%);opacity:.3`);
-      return (t) => { img.style.transform = `scale(${from + (to - from) * out(t / seconds)})`; edge.style.opacity = 0.22 + 0.12 * Math.sin(t * 3); };
+      return (t) => { const u = clamp(t / seconds); img.style.transform = `scale(${from + (to - from) * (0.45 * u + 0.55 * out(u))})`; edge.style.opacity = 0.22 + 0.12 * Math.sin(t * 3); };
     },
 
     /** Prints dealt on to the table, one every `every` seconds: the opening of a round-up. */
@@ -119,33 +84,6 @@ export function installDrawn() {
           const u = out(local / 0.34);
           card.style.opacity = local > 0 ? 1 : 0;
           card.style.transform = `translate(${x * (0.9 + t * 0.06) + (1 - u) * (i % 2 ? 420 : -420)}px,${y * (0.9 + t * 0.06) + (1 - u) * 260}px) rotate(${turn + (1 - u) * (i % 2 ? 50 : -50)}deg)`;
-        }
-      };
-    },
-
-    /** One leaf of a calendar, for a story with no picture of its own. */
-    leaf(root, { day, name, item, accent, tilt = -3, label, ...look }) {
-      const light = room(root, { ...look, accent, shade: 0.35, blur: 12, ground: 0.8 });
-      const sheet = leafOf(root, { day, name, accent });
-      sheet.dataset.llItem = item;
-      const chip = label ? text(root, `left:62px;top:88px;padding:7px 15px 8px;background:${accent};color:#0b0b10;font:800 24px/1 Plain;border-radius:4px`, label) : null;
-      return (t) => {
-        light(t);
-        const u = back(t / 0.32);
-        sheet.style.transform = `translateY(${(1 - out(t / 0.3)) * -160}px) rotate(${tilt + (1 - u) * 13 + t * 0.6}deg) scale(${1 + (1 - u) * 0.5 + t * 0.014})`;
-        if (chip) chip.style.transform = `rotate(${-5 + (1 - back((t - 0.16) / 0.25)) * 20}deg)`;
-      };
-    },
-
-    /** Leaves torn off one after another. */
-    leaves(root, { days, every = 0.5, accent, ...look }) {
-      const light = room(root, { ...look, accent, shade: 0.35, blur: 12, ground: 0.8 });
-      const sheets = [...days].reverse().map((d) => leafOf(root, { ...d, accent })).reverse();
-      return (t) => {
-        light(t);
-        for (const [i, sheet] of sheets.entries()) {
-          const gone = i === sheets.length - 1 ? 0 : clamp((t - (i + 0.55) * every) / (every * 0.62));
-          sheet.style.transform = `translate(${gone * gone * (i % 2 ? 560 : -560)}px,${-gone * 130 + gone * gone * 260}px) rotate(${[-2, 1.5, -1, 2, 0][i % 5] + gone * (i % 2 ? 48 : -48)}deg) scale(${1 + t * 0.012})`;
         }
       };
     },

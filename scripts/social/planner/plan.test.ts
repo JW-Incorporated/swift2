@@ -11,6 +11,8 @@ import { makePlan, weekOf } from './plan.mjs';
 import { STARTING_WEEK, WEEK_TOTAL, readMix } from './mix.mjs';
 import { queueItem } from './record.mjs';
 import { drawnFindings } from './scenes.mjs';
+import { sealOf } from './written.mjs';
+import { DAY_SCRIPTS } from './written/on-this-day.mjs';
 
 // The plan's records are plain JSON to these tests.
 type Loose = ReturnType<typeof JSON.parse>;
@@ -123,8 +125,8 @@ describe('making', () => {
   });
 
   it('refuses a drawn picture with a field of another kind', () => {
-    expect(drawnFindings({ scene: 'drawn', kind: 'leaf', day: 7, name: 'MON', bg: '#000000' })).toEqual([]);
-    expect(drawnFindings({ scene: 'drawn', kind: 'leaf', day: 7, name: 'MON', photo: 'https://example.org/a.jpg' }).join()).toMatch(/unknown field/);
+    expect(drawnFindings({ scene: 'drawn', kind: 'door', bg: '#000000' })).toEqual([]);
+    expect(drawnFindings({ scene: 'drawn', kind: 'door', photo: 'https://example.org/a.jpg' }).join()).toMatch(/unknown field/);
   });
 });
 
@@ -133,11 +135,13 @@ it('writes a queue item the posting side can take, with a dated piece ending tha
   world.material.vault.push(story('vault-debut-our-song', 'Our Song becomes her first No. 1', '2007-12-22', { interest: 90 }));
   const own = world.material.vault.at(-1)!;
   world.archive.stories.set(own.id, { ...world.archive.stories.values().next().value!, id: own.id, eraId: 'debut', title: own.title, body: own.title, date: '2007-12-22' });
+  const script = { seal: '', ask: 'can you still sing it?', lines: [['her *first* No. 1', 'title', 'her first No. 1', 'close'], ['years', 'close'], ['it was *Our Song*', 'title', 'Our Song', 'page']] };
+  (DAY_SCRIPTS as Loose)[own.id] = { ...script, seal: sealOf(script, own) };
   const { slots } = (await makePlan({ from: '2026-12-22', today: '2026-12-22', days: 1, ledger: [], world })) as { slots: Slot[] };
   const item: Loose = queueItem(slots.find((s) => s.kind === 'on-this-day')!.piece, { sha256: 'a'.repeat(64), bytes: 1, durationSec: 13, width: 1080, height: 1920 } as Loose);
   expect(item).toMatchObject({ mediaKind: 'reel', format: 'on-this-day', timing: 'dated', scheduledAt: '2026-12-22T15:00:00Z', expiresAt: '2026-12-23T04:00:00Z', sources: [own.id], targets: ['instagram', 'facebook'], media: [`/social/library/reels/${item.reelId}.jpg`] });
   expect(item.reelId).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-  expect(item.onScreenText[0]).toMatch(/2007|19 years/);
+  expect(item.onScreenText.slice(0, 2)).toEqual(['her first No. 1', '19 years ago today']);
   for (const field of ['approval', 'platform', 'critique']) expect(item).not.toHaveProperty(field);
 });
 
@@ -165,7 +169,7 @@ describe('the weekly mix', () => {
 
   it('divides the week by the measured shares, and takes a dropped format out', async () => {
     const { week } = await load({ shares, dropped: [], reasons: [] });
-    expect(week).toMatchObject({ week: 1, 'site-cut': 2, 'on-this-day': 5, clue: 1, total: WEEK_TOTAL });
+    expect(week).toMatchObject({ week: 1, 'site-cut': 1, 'on-this-day': 4, clue: 1, total: WEEK_TOTAL });
     expect((await load({ shares, dropped: ['clue-file', 'this-week'], reasons: [] })).week).toMatchObject({ week: 0, clue: 0 });
   });
 

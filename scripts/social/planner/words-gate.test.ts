@@ -40,10 +40,24 @@ describe('words on screen', () => {
     expect(gateScreen([], { ...facts, clue }).join()).toMatch(/not a confirmed clue/);
   });
 
-  it('works out the figures in drawn pictures again', () => {
-    const years = { scene: 'drawn', kind: 'years', from: 2026, to: 2007, day: 'December 22' };
-    expect(pictureFaults({ scenes: { years } }, facts)).toEqual([]);
-    expect(pictureFaults({ scenes: { years: { ...years, to: 2008 } } }, facts)).toHaveLength(1);
+  it('takes a line of a script only as it was written', () => {
+    const script = { seal: '', ask: 'can you still sing it?', lines: [['it went to *No. 1*', 'title', 'her first No. 1', 'close']] };
+    const said = (text: string, at: number | string = 0, id = song.id) => gateScreen([{ text, written: id, line: at }], { ...facts, script }).filter((found: string) => found.startsWith('"'));
+    expect(said('it went to No. 1')).toEqual([]);
+    expect(said('can you still sing it?', 'ask')).toEqual([]);
+    expect(said('it went to No. 2').join()).toMatch(/not what the script says/);
+    expect(said('it went to No. 1', 4).join()).toMatch(/from no script/);
+    expect(said('it went to No. 1', 0, 'vault-red-x').join()).toMatch(/from no script/);
+  });
+
+  it('takes a short line only as the rules cut it', () => {
+    const talk = story('vault-tloas-talk', 'Julia Roberts interviews Taylor: no encore plans', '2026-12-04');
+    const said = (text: string) => gateScreen([told(text, 'short', talk.id)], { ...facts, stories: [talk] }).join();
+    expect(said('Julia Roberts interviews Taylor')).toBe('');
+    expect(said('Julia Roberts interviews')).toMatch(/not the short line/);
+  });
+
+  it('refuses a photo that is not of the piece', () => {
     expect(pictureFaults({ scenes: { p: { scene: 'drawn', kind: 'print', photo: 'https://elsewhere.org/a.jpg' } } }, facts)).toHaveLength(1);
   });
 });

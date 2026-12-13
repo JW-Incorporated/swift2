@@ -1,5 +1,5 @@
 // Prints the next days' plan for a person to read; makes nothing, writes nothing but a photo cache.
-//   node scripts/social/planner/dry-run.mjs [--from 2026-12-14] [--days 14] [--per-day 2] [--feed file.json] [--cache dir] [--why]
+//   node scripts/social/planner/dry-run.mjs [--from 2026-12-14] [--days 14] [--per-day 1] [--feed file.json] [--cache dir] [--why]
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
@@ -25,7 +25,7 @@ export function describe({ kind, piece, waiting }) {
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { from: { type: 'string' }, today: { type: 'string' }, days: { type: 'string', default: '14' }, 'per-day': { type: 'string', default: '2' }, feed: { type: 'string' }, cache: { type: 'string' }, why: { type: 'boolean', default: false } } });
+  const { values } = parseArgs({ options: { from: { type: 'string' }, today: { type: 'string' }, days: { type: 'string', default: '14' }, 'per-day': { type: 'string', default: '1' }, feed: { type: 'string' }, cache: { type: 'string' }, why: { type: 'boolean', default: false } } });
   const now = new Date();
   const from = values.from ?? now.toISOString().slice(0, 10);
   const live = values.feed ? JSON.parse(readFileSync(values.feed, 'utf8')).items : await readFeed();

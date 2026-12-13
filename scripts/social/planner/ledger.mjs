@@ -46,6 +46,7 @@ export const entryOf = ({ candidate, choice, reel, facts, opening, caption }) =>
   stories: facts.stories.map(({ id }) => id),
   photos: [...new Set(facts.stories.flatMap(({ photos }) => photos.slice(0, 1).map(({ url }) => url)))],
   caption: createHash('sha256').update(caption.body.replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 16),
+  ...(candidate.clue ? { era: candidate.clue.payoff.eraId } : {}),
   feeling: choice.feeling, ask: choice.ask, question: choice.question,
 });
 
@@ -59,6 +60,8 @@ export function memory(entries, date) {
   return {
     storyRested: ({ id, photos = [] }, days = REST_DAYS.story) => !near(days).some((e) => e.stories.includes(id) || e.photos.includes(photos[0]?.url)),
     keyRested: ({ kind, key }) => !near(REST_DAYS[kind] ?? REST_DAYS.subject).some((e) => e.key === key),
+    /** Two clues running may not lead to the same era. */
+    clueRested: (era) => !around(1, (e) => e.kind === 'clue').some((e) => e.era === era),
     openingRested: (opening) => !around(REST_PIECES.opening).some((e) => e.opening === opening),
     moodRested: (mood) => !around(REST_PIECES.mood).some((e) => e.mood === mood),
     structureRested: (kind, structure) => !around(REST_PIECES.structure, (e) => e.kind === kind).some((e) => e.structure === structure),

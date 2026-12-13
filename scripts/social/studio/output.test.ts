@@ -192,6 +192,10 @@ describe('the page that was asked for', () => {
       /wanted "Red/,
     );
     expect(pageFault({ status: 200, title: 'Lover — Long Live', expected })).toMatch(/wanted "Red/);
+    // The site cuts a long headline in its title; a short piece of one still proves nothing.
+    const long = `${'A headline that runs on '.repeat(6).trim()} — Long Live`;
+    expect(pageFault({ status: 200, title: `${long.slice(0, 109)}… — Long Live`, expected: long })).toBeNull();
+    expect(pageFault({ status: 200, title: 'A headline… — Long Live', expected: long })).toMatch(/wanted/);
   });
 });
 

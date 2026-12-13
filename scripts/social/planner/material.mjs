@@ -1,6 +1,7 @@
 // What a reel may be made from: the vault, the live feed and the clue pairs, each with its reason
 // for staying out. The rules on topics and doubt are the link engine's (links/stories.mjs); this
 // adds what a video needs on top: words that fit, pictures of the moment itself, and interest.
+import { CLUSTER_MIN_SIZE } from '../../../packages/experience/src/era-feed-clusters.ts';
 import { ERAS } from '../../../packages/experience/src/eras.ts';
 import { CLUE_PAIRS } from '../../../supabase/seed/lenses/clue-pairs.mjs';
 import { SEED_ROOT, loadTree } from '../../lib/seed-moments.mjs';
@@ -8,7 +9,6 @@ import { choosePhoto } from '../links/photos.mjs';
 import { liveStory, vaultStory } from '../links/stories.mjs';
 import { blockedTopic } from '../links/topics.mjs';
 import { loadSongs } from '../links/vocabulary.mjs';
-import { CLUE_PROPS } from './clue-props.mjs';
 import { erasOfSongsIn, loadSongEras } from './song-eras.mjs';
 import { clean, loud, phrases, setType, shown } from './words.mjs';
 
@@ -97,6 +97,14 @@ function picturesOf(candidates, name) {
 /** The credit as it is printed under a picture: who took it, without our own notes. */
 export const creditLine = (credit) => clean(credit).replace(/\s*\((?:official|via|promotional|theatrical|single)[^)]*\)\s*$/i, '').slice(0, 64) || null;
 
+/** Marks the stories of a day so full that the site folds it into one card: they have no card of their own to film. */
+export function markFolded(vault) {
+  const dayOf = ({ eraId, date }) => `${eraId} ${date?.year}-${date?.month}-${date?.day}`;
+  const days = new Map();
+  for (const story of vault) days.set(dayOf(story), (days.get(dayOf(story)) ?? 0) + 1);
+  return vault.map((story) => ({ ...story, folded: days.get(dayOf(story)) >= CLUSTER_MIN_SIZE }));
+}
+
 export async function loadMaterial({ seedRoot = SEED_ROOT, live = [] } = {}) {
   const [{ moments, ledger }, songs, songEras] = await Promise.all([loadTree(seedRoot), loadSongs(seedRoot), loadSongEras(seedRoot)]);
   const standing = moments.filter(({ id, slug }) => !ledger.gone[slug] && !ledger.gone[id]).map((moment) => ({ moment, story: vaultStory(moment) }));
@@ -104,16 +112,21 @@ export async function loadMaterial({ seedRoot = SEED_ROOT, live = [] } = {}) {
   const vault = standing
     .map(({ moment, story }) => {
       const row = moment.item.moment ?? {};
-      return { ...forVideo(story, picturesOf([...(row.photos ?? []), { url: moment.item.thumbnailUrl }], moment.slug), titles), songEras: erasOfSongsIn(story.title, songEras) };
+      const pictures = [...(row.photos ?? []), { url: moment.item.thumbnailUrl }];
+      return {
+        ...forVideo(story, picturesOf(pictures, moment.slug), titles),
+        // Its page shows a picture that only stands in, or one we refuse.
+        standIn: pictures.some((picture) => picture.url && picturesOf([picture], moment.slug).length === 0),
+        songEras: erasOfSongsIn(story.title, songEras),
+      };
     });
   const feed = live.map((item) => forVideo(liveStory(item), picturesOf(item.mediaKind === 'image' ? [{ url: item.imageUrl }] : [], item.id), titles));
-  const clues = CLUE_PAIRS.map((clue) => ({ ...clue, prop: CLUE_PROPS[clue.id] ?? null, hold: clueHold(clue) }));
-  return { vault, live: feed, clues, songs: titles };
+  const clues = CLUE_PAIRS.map((clue) => ({ ...clue, hold: clueHold(clue) }));
+  return { vault: markFolded(vault), live: feed, clues, songs: titles };
 }
 
 function clueHold(clue) {
   if (clue.confirmed !== true) return 'a fan theory, not a confirmed clue';
-  if (!CLUE_PROPS[clue.id]) return 'nothing to draw for it yet';
   const topic = blockedTopic({ title: clue.title, lead: `${clue.plant.what} ${clue.payoff.what}`, category: null });
   // The word list calls "appears in the video" a doubt. These pairs are marked confirmed by hand.
   return topic === 'unconfirmed' ? null : topic;

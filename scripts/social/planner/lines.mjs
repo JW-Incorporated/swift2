@@ -4,28 +4,17 @@
 export const LINES = {
   // on this day
   'years-ago': '{years} years ago today',
-  'back-to': 'back to {year}',
-  'the-date': '{day}, {year}',
-  'who-remembers': 'who remembers this?',
-  'how-old': 'how old were you?',
-  'first-listen': 'remember where you were?',
-  'feels-like': 'feels like yesterday?',
   // this week
   'this-week': 'this week in Taylor',
-  'her-week': 'Taylor’s week, fast',
-  'you-missed': 'what did you miss?',
+  'and-this': 'and this',
+  'then-this': 'then this',
+  'also-this': 'this too',
   'outlet-says': '{outlet} reports',
   'which-one': 'what made you scream?',
   'biggest': 'what was the biggest?',
   // clue file
-  'this-was': 'the {thing} was a clue',
-  'these-were': 'the {thing} were a clue',
-  'planted': 'planted {plantLabel}',
   'n-days-later': '{days} days later',
   'one-day-later': 'one day later',
-  'did-you-catch': 'did you catch it?',
-  'would-you': 'would you have caught it?',
-  'what-next': 'what else did she plant?',
   // site cuts
   'era-world': 'step into {era}',
   'her-era': 'the {era} era',

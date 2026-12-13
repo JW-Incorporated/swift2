@@ -3,14 +3,15 @@
 // slot worked out again from the source. So no name, number, date or claim can come in from
 // outside, whoever wrote it: a template, a person or a model.
 import { LINES, THEMES, fill } from './lines.mjs';
+import { shortLine } from './headline.mjs';
 import { clean, curly, dayLabel } from './words.mjs';
+import { linesOf, scriptFindings } from './written.mjs';
 
 const DAY_MS = 86_400_000;
 const bare = (text) => curly(text).toLowerCase().replace(/[*“”‘’"',.;:!?()—–-]+/g, ' ').replace(/\s+/g, ' ').trim();
 const within = (part, whole) => ` ${bare(whole)} `.includes(` ${bare(part)} `);
 export const daysApart = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY_MS);
 
-export const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 const FIELDS = new Set(['title', 'lead', 'what', 'label', 'connection']);
 
 /**
@@ -21,8 +22,6 @@ const SLOTS = {
   day: (facts, value) => facts.stories.some(({ date }) => date.day && dayLabel(date) === value),
   years: (facts, value) => facts.stories.some(({ date }) => date.month === facts.date.month && date.day === facts.date.day && String(facts.date.year - date.year) === value),
   outlet: (facts, value) => facts.stories.some(({ outlet }) => outlet === value),
-  thing: (facts, value) => Boolean(facts.clue) && (within(value, facts.clue.title) || within(value, facts.clue.plant.what)),
-  plantLabel: (facts, value) => facts.clue?.plant.dateLabel === value,
   days: (facts, value) => facts.clue && String(daysApart(facts.clue.plant.date, facts.clue.payoff.date)) === value,
   era: (facts, value) => (facts.eras ?? []).includes(value),
   other: (facts, value) => (facts.eras ?? []).includes(value),
@@ -30,12 +29,22 @@ const SLOTS = {
   theme: (facts, value) => facts.theme === value && Object.hasOwn(THEMES, value),
 };
 
-function lineFault({ text, story, field, frame, slots = {} }, facts) {
+function lineFault({ text, story, field, frame, slots = {}, written, line }, facts) {
+  if (written) {
+    const own = line === 'ask' ? facts.script?.ask : linesOf(facts.script ?? { lines: [] })[line]?.say;
+    const source = written === facts.clue?.id ? facts.clue : facts.stories.find(({ id }) => id === written);
+    if (!own || !source) return `"${text}" is from no script of this piece`;
+    return own.replaceAll('*', '') === text ? null : `"${text}" is not what the script says`;
+  }
   if (frame) {
     if (!Object.hasOwn(LINES, frame)) return `"${text}" is from no line we know`;
     for (const [name, value] of Object.entries(slots)) if (!SLOTS[name]?.(facts, String(value))) return `"${text}": ${name} "${value}" does not follow from the source`;
     if (frame === 'one-day-later' && daysApart(facts.clue?.plant.date, facts.clue?.payoff.date) !== 1) return `"${text}" is not true of this clue`;
     return clean(fill(frame, slots)) === clean(text) ? null : `"${text}" is not "${fill(frame, slots)}"`;
+  }
+  if (field === 'short') {
+    const whole = facts.stories.find(({ id }) => id === story)?.title;
+    return whole && shortLine(whole) === text ? null : `"${text}" is not the short line of ${story}`;
   }
   if (!FIELDS.has(field)) return `"${text}" names no source`;
   const source = story === facts.clue?.id ? clueText(facts.clue, field) : facts.stories.find(({ id }) => id === story)?.[field];
@@ -49,9 +58,7 @@ const clueText = ({ title, plant, payoff, connection }, field) => (field === 'la
 export function pictureFaults(reel, facts) {
   const found = [];
   for (const s of Object.values(reel.scenes).filter(({ scene }) => scene === 'drawn')) {
-    if (s.kind === 'years' && !(s.from === facts.date.year && facts.stories.some(({ date }) => date.year === s.to && dayLabel(date) === s.day))) found.push(`the years run to ${s.day}, ${s.to}`);
     if (s.kind === 'gap' && !(s.days === daysApart(facts.clue.plant.date, facts.clue.payoff.date) && s.start === facts.clue.plant.dateLabel && s.end === facts.clue.payoff.dateLabel)) found.push(`the count runs to ${s.days}`);
-    if (s.kind === 'leaf' && !facts.stories.some(({ date }) => date.day === s.day && WEEKDAYS[new Date(Date.UTC(date.year, date.month - 1, date.day)).getUTCDay()] === s.name)) found.push(`the calendar shows ${s.name} ${s.day}`);
     if (['print', 'close'].includes(s.kind) && !facts.stories.some((story) => story.photos.some(({ url }) => url === s.photo))) found.push(`a photo is from no story here: ${s.photo}`);
   }
   return found;
@@ -79,6 +86,7 @@ export function gateScreen(said, facts) {
     if (story.outlet && said.some((item) => item.story === story.id) && !said.some((item) => item.frame === 'outlet-says' && item.slots?.outlet === story.outlet))
       found.push(`${story.id} is only reported by ${story.outlet}, and the video does not say so`);
   }
+  if (facts.script) found.push(...scriptFindings(facts.script, facts.clue ?? facts.stories[0]));
   if (facts.clue && facts.clue.confirmed !== true) found.push(`${facts.clue.id} is not a confirmed clue`);
   return [...found, ...orderFaults(said, facts)];
 }

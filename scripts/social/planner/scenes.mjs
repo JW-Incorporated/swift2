@@ -10,7 +10,6 @@ import { ERAS } from '../studio/vocabulary.mjs';
 import { ITEM_ID_RE } from '../lib/video-render.mjs';
 import { SCENES } from '../studio/scenes.mjs';
 import { installDrawn } from './drawn.mjs';
-import { EMBLEMS, installEmblems } from './emblems.mjs';
 import { installProps } from './props.mjs';
 
 const require = createRequire(import.meta.url);
@@ -31,19 +30,13 @@ const part = number(0, 1);
 const hex = text(/^#[0-9a-fA-F]{6}$/, 'a colour');
 const photo = text(/^https:\/\/[^\s<>"'\\]{8,600}$/, 'a photo address');
 const words = text(/^[^<>{}\\]{1,64}$/u, 'up to 64 plain characters');
-const day = whole(1, 31);
-const weekday = oneOf(['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']);
 const spot = tuple(part, part);
 const tilt = number(-12, 12);
 const story = { era: oneOf(ERAS), item: text(ITEM_ID_RE, 'a story id') };
 const KINDS = {
-  years: [{ from: whole(2006, 2100), to: whole(1989, 2100), day: words, land: number(0.2, 4) }],
   print: [{ photo, focus: spot, ratio: number(0.2, 5) }, { credit: either((v) => (v === null ? () => [] : words)), label: words, tilt, push: part, ...story }],
   close: [{ photo, focus: spot, from: number(1, 4), to: number(1, 4) }, story],
   deal: [{ photos: list(photo, 2, 5), focus: list(spot, 2, 5), every: number(0.1, 1) }],
-  leaf: [{ day, name: weekday }, { label: either((v) => (v === null ? () => [] : words)), tilt, ...story }],
-  emblem: [{ name: oneOf(EMBLEMS) }, { label: words, ...story }],
-  leaves: [{ days: list(object({ day, name: weekday }), 2, 5), every: number(0.2, 2) }],
   gap: [{ start: words, end: words, days: whole(1, 9999), count: number(0.3, 4) }],
   ...Object.fromEntries(['door', 'button', 'countdown', 'letters', 'neon', 'blackout', 'butterflies', 'palms', 'briefcase'].map((kind) => [kind, [{}, { label: text(/^[A-Z0-9a-z.:\n ]{1,24}$/, 'a short label'), count: whole(1, 13) }]])),
 };
@@ -69,7 +62,6 @@ SCENES.drawn = ({ seconds = 2, marks = {}, scale, ...options }) => ({
   prepare: async (page) => {
     await page.evaluate(installDrawn);
     await page.evaluate(installProps);
-    await page.evaluate(installEmblems);
     await page.evaluate((o) => window.drawn.mount(o), options);
     await page.evaluate(() => Promise.all([...document.fonts].map((f) => f.load())));
     await page.waitForFunction(() => [...document.images].every((img) => img.complete), null, { timeout: 20_000 });
@@ -86,5 +78,5 @@ SCENES.drawn = ({ seconds = 2, marks = {}, scale, ...options }) => ({
   },
 });
 // A film is kept under its scene's own source (render-reel.mjs filmKey); for this one that is the drawing code.
-const source = `${SCENES.drawn}${installDrawn}${installProps}${installEmblems}`;
+const source = `${SCENES.drawn}${installDrawn}${installProps}`;
 SCENES.drawn.toString = () => source;

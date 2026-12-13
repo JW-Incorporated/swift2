@@ -1,7 +1,7 @@
 // A small archive to plan from: no network, no content bundle.
 import { CLUE_PAIRS } from '../../../supabase/seed/lenses/clue-pairs.mjs';
-import { CLUE_PROPS } from './clue-props.mjs';
 import { ERA_IDS, piecesOf } from './material.mjs';
+import { CLUE_SCRIPTS } from './written/clues.mjs';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -18,9 +18,9 @@ export function makeWorld({ live = [] as unknown[] } = {}) {
   const WORDS = ['Alpha', 'Bravo', 'Carol', 'Delta', 'Echo', 'Fable', 'Grove', 'Harbor'];
   const vault = ERA_IDS.flatMap((era: string, e: number) =>
     WORDS.map((word, i) => story(`vault-${era}-${word.toLowerCase()}`, `${word} opens a stadium night with piano`, `${2008 + e}-${pad(1 + ((e * 5 + i) % 12))}-${pad(3 + i * 3)}`)));
-  for (const { story: slug } of Object.values(CLUE_PROPS) as { story: string }[])
-    if (!vault.some((s) => s.slug === slug)) vault.push(story(`vault-lover-${slug}`, 'Payoff night at last', '2019-04-26', { slug }));
-  const clues = CLUE_PAIRS.map((clue: { id: string; confirmed?: boolean }) => ({ ...clue, prop: (CLUE_PROPS as Record<string, unknown>)[clue.id] ?? null, hold: clue.confirmed && (CLUE_PROPS as Record<string, unknown>)[clue.id] ? null : 'a theory' }));
+  for (const id of new Set(Object.values(CLUE_SCRIPTS).flatMap(({ stories }) => stories as string[])))
+    vault.push(story(id, 'Payoff night at last', '2019-04-26', { photos: [1, 2, 3].map((n) => ({ url: `https://example.org/${id}-${n}.jpg`, credit: 'A Photographer' })) }));
+  const clues = CLUE_PAIRS.map((clue: { id: string; confirmed?: boolean }) => ({ ...clue, hold: clue.confirmed ? null : 'a theory' }));
   const sources = [{ name: 'Billboard', url: 'https://www.billboard.com/x' }];
   const iso = ({ year, month, day }: { year: number; month: number; day: number }) => `${year}-${pad(month)}-${pad(day)}`;
   const archive = {

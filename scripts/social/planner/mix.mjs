@@ -10,8 +10,8 @@ const MIX_MODULE = new URL('../lib/reel-mix.mjs', import.meta.url).href;
 
 /** Our formats under the names the results side knows them by; a queue item carries that name as `format`. */
 export const FORMAT_NAMES = Object.freeze({ week: 'this-week', 'on-this-day': 'on-this-day', clue: 'clue-file', 'site-cut': 'site-cut' });
-/** Pieces in a week, all formats together. */
-export const WEEK_TOTAL = 9;
+/** Most pieces in a week, all formats together: one a day. A day with nothing good stays empty. */
+export const WEEK_TOTAL = 7;
 /** The growth plan's Start column (docs/specs/2026-12-13-social-growth-engine.md section 3). Then / Now is not made here, so its place goes to the others. */
 const STARTING = Object.freeze({ 'site-cut': 3, 'on-this-day': 2, 'clue-file': 1, 'this-week': 1 });
 /** Dated pieces and clues often run short; site cuts may take this many of the places left open. */

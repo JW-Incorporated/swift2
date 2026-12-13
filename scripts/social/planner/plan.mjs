@@ -59,12 +59,13 @@ export async function pieceFor(candidate, entries, world) {
     if (!candidate.stories.every((s) => past.storyRested(s, REST_DAYS.anniversary))) return { why: 'the story was shown not long ago' };
     const used = recentUse(candidate.stories[0], world.posts ?? []);
     if (used) return { why: `already a post: ${used.slice(0, 60)}` };
-  } else if (candidate.kind === 'clue' && entries.some((e) => e.kind === 'clue' && e.stories.includes(candidate.stories[0].id) && Math.abs(Date.parse(e.date) - Date.parse(candidate.date)) < 20 * DAY_MS)) {
-    return { why: 'another clue to the same thing was just made' };
+  } else if (candidate.kind === 'clue' && !past.clueRested(candidate.clue.payoff.eraId)) {
+    return { why: 'a clue to the same era was just made' };
   }
   const looksAt = {};
-  // A site cut shows the site's own pages with their own pictures; only drawn pictures need a look.
-  for (const story of candidate.kind === 'site-cut' ? [] : ready.stories) {
+  // The site's web is filmed as it is; every other picture is looked at first.
+  const asFilmed = ready.structures[0] === 'web';
+  for (const story of asFilmed ? [] : ready.stories) {
     const photos = [];
     for (const photo of story.photos.slice(0, 2)) {
       const look = await world.lookFor(photo.url);
@@ -72,8 +73,16 @@ export async function pieceFor(candidate, entries, world) {
     }
     ready = { ...ready, stories: ready.stories.map((s) => (s === story ? { ...s, photos } : s)) };
   }
-  const near = looksAt[ready.stories[0]?.photos[0]?.url]?.close;
-  if (candidate.kind === 'on-this-day' && !near) ready = { ...ready, structures: ready.structures.filter((s) => s !== 'close-up') };
+  if (candidate.kind === 'site-cut' && !asFilmed) {
+    const seen = ready.stories.filter((s) => s.photos.length);
+    if (seen.length < candidate.needs || ready.eras.length > 1 && ready.eras.some((era) => seen.filter((s) => s.eraId === era).length < 2)) return { why: 'too few of its photos load' };
+    ready = { ...ready, stories: ready.structures[0] === 'versus' ? seen : seen.slice(0, candidate.needs + 2) };
+  }
+  // A story of the week whose photo would not load is shown another way, or not at all.
+  if (candidate.kind === 'week') {
+    [ready] = FORMATS.week.candidates({ vault: ready.stories.filter((s) => !s.outlet), live: ready.stories.filter((s) => s.outlet) }, candidate.date);
+    if (!ready) return { why: 'too few of its stories can be shown' };
+  }
   const why = [];
   for (const choice of choicesFor(ready, past)) {
     try {
@@ -106,7 +115,7 @@ export function rankedFor(kind, date, entries, { material }) {
  * a round-up of a week that has not happened. `week` is the most of each format in a week (mix.mjs).
  * `exclude` is a set of keys that were tried and failed.
  */
-export async function makePlan({ from, days = 14, today = from, perDay = 2, week: places = STARTING_WEEK, ledger, world, exclude = new Set() }) {
+export async function makePlan({ from, days = 14, today = from, perDay = 1, week: places = STARTING_WEEK, ledger, world, exclude = new Set() }) {
   const dates = Array.from({ length: days }, (_, i) => addDays(from, i));
   const slots = [];
   const skipped = [];

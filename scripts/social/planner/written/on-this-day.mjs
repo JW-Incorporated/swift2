@@ -1,0 +1,178 @@
+// What is said on each date, written by hand. A story that is not here gets no piece on its day.
+// The form is the one of clues.mjs; the fields are the story's own: 'title', 'lead', 'body'. 'years' is
+// the line "N years ago today", counted by the code, so a script serves again in another year.
+// `of` picks the photo when a story has more than one; `at` is where to look in it.
+export const DAY_SCRIPTS = {
+  'vault-debut-our-song-becomes-her-first-no-1': {
+    seal: '8bdf29b4630e', ask: 'can you still sing it?',
+    lines: [
+      ['she wrote it for *school*', 'body', 'for her ninth-grade talent show', ['close', { at: [0.34, 0.2], from: 2.5, to: 1.7 }]],
+      ['years', ['close', { of: 1, at: [0.42, 0.16], from: 1.1, to: 1.4 }]],
+      ['it went to *No. 1*', 'title', 'her first No. 1', ['close', { at: [0.45, 0.6], from: 1.5, to: 1.05 }]],
+      ['and stayed *six weeks*', 'lead', 'Six weeks atop Hot Country Songs', 'page'],
+    ],
+  },
+  'vault-evermore-evermore-makes-her-the-first-artist-to-top-both-charts-at-on': {
+    seal: '9bba2c64bd2d', ask: 'your favorite song on it?',
+    lines: [
+      ['she did it *twice*', 'lead', 'pull off that double feat twice', ['close', { at: [0.5, 0.6], from: 3.2, to: 1.9 }]],
+      ['years', ['close', { at: [0.5, 0.57], from: 1.15, to: 1.02 }]],
+      ['an *album* at No. 1', 'lead', 'Her eighth No. 1 album', 'tile'],
+      ['a *song* at No. 1', 'lead', 'also debuting at No. 1', 'page'],
+      ['*nobody* else had', 'body', 'no other artist had ever pulled off', ['close', { at: [0.5, 0.25], from: 1.3, to: 1.7 }]],
+    ],
+  },
+  'vault-reputation-the-reputation-stadium-tour-film-premieres-on-netflix-new-ye': {
+    seal: '3cfdd1d763d6', ask: 'did you stay up for it?',
+    lines: [
+      ['she filmed it *in secret*', 'lead', 'filmed secretly', ['close', { at: [0.4, 0.12], from: 2.6, to: 1.6 }]],
+      ['years', ['close', { at: [0.45, 0.35], from: 1.02, to: 1.2 }]],
+      ['the *whole* reputation show', 'body', 'preserves the full six-act show', 'tile'],
+      ['on *New Year’s Eve*', 'title', "New Year's Eve", 'page'],
+    ],
+  },
+  'vault-midnights-a-sparkling-green-gucci-gown-at-the-golden-globes': {
+    seal: '2aecaa249d9a', ask: 'did you catch it?',
+    lines: [
+      ['green, *head to toe*', 'lead', 'paired with green Christian Louboutin pumps', ['close', { at: [0.5, 0.8], from: 2.4, to: 1.5 }]],
+      ['years', ['close', { at: [0.5, 0.3], from: 1.1, to: 1.3 }]],
+      ['fans found *a snake*', 'lead', 'a snake-like ring stack', 'page'],
+      ['it was in *her rings*', 'lead', 'ring stack fans read as a reputation nod', ['tile', { era: 'reputation' }]],
+    ],
+  },
+  'vault-lover-head-to-toe-plaid-at-the-miss-americana-sundance-premiere': {
+    seal: '3d865f975e39', ask: 'too much, or perfect?',
+    lines: [
+      ['plaid on *plaid* on plaid', 'body', 'all in matching grey-and-white plaid', ['close', { at: [0.52, 0.7], from: 2.6, to: 1.6 }]],
+      ['even the *shoes* match', 'body', 'matching checked shoes', ['close', { at: [0.5, 0.3], from: 1.05, to: 1.25 }]],
+      ['for *her own* documentary', 'lead', 'premiere of her documentary', 'page'],
+      ['years', ['close', { at: [0.52, 0.2], from: 2.2, to: 1.5 }]],
+    ],
+  },
+  'vault-ttpd-2025-grammys-red-carpet-sequined-vivienne-westwood-in-chiefs': {
+    seal: '37e14be02023', ask: 'did you see it right away?',
+    lines: [
+      ['she wore *a letter*', 'lead', 'thigh chain spelling "T"', ['close', { of: 1, at: [0.44, 0.34], from: 1.9, to: 1.3 }]],
+      ['years', ['close', { at: [0.5, 0.2], from: 1.02, to: 1.2 }]],
+      ['just *a T*', 'body', 'dangling a single "T"', 'page'],
+      ['T for *Travis*', 'lead', 'for Travis', ['close', { of: 1, at: [0.44, 0.4], from: 1.05, to: 1.5 }]],
+    ],
+  },
+  'vault-1989-one-show-in-2017-super-saturday-night-in-houston': {
+    seal: 'ead85aa1bc7b', ask: 'were you there?',
+    lines: [
+      ['she played *one show*', 'title', 'One show in 2017', ['close', { at: [0.5, 0.45], from: 2.3, to: 1.4 }]],
+      ['in all of *2017*', 'title', 'One show in 2017', ['close', { at: [0.5, 0.3], from: 1.02, to: 1.2 }]],
+      ['years', 'tile'],
+      ['about *9,000* got in', 'lead', 'for about 9,000 fans', 'page'],
+    ],
+  },
+  'vault-midnights-a-midnight-blue-star-scattered-roberto-cavalli-look-at-the-2': {
+    seal: '67ddb8db6bfe', ask: 'best Grammys look?',
+    lines: [
+      ['she wore *the night sky*', 'lead', 'meant to read as a night sky', ['close', { of: 1, at: [0.5, 0.7], from: 2.6, to: 1.6 }]],
+      ['years', ['close', { at: [0.53, 0.2], from: 1.02, to: 1.25 }]],
+      ['*sequins,* edge to edge', 'lead', 'covered edge to edge in silver and blue sequins', ['close', { of: 1, at: [0.45, 0.25], from: 1.5, to: 1.1 }]],
+      ['a nod to *Midnights*', 'lead', 'a direct nod to the Midnights album', 'tile'],
+    ],
+  },
+  'vault-speak-now-the-speak-now-world-tour-opens-in-singapore': {
+    seal: '30ea0d13401d', ask: 'did you see this tour?',
+    lines: [
+      ['*110 shows* started here', 'lead', 'the start of a 110-show tour', ['close', { at: [0.5, 0.2], from: 1.9, to: 1.2 }]],
+      ['years', 'tile'],
+      ['opening night, *Singapore*', 'body', 'From opening night at the Singapore Indoor Stadium', ['print', { at: [0.5, 0.2] }]],
+      ['confetti, trapezes, *everything*', 'body', 'confetti, aerialists on trapezes', 'page'],
+    ],
+  },
+  'vault-red-the-circus-themed-grammy-opener': {
+    seal: '72965eed4a49', ask: 'remember the hat?',
+    lines: [
+      ['she came as *ringmaster*', 'body', "with a ringmaster's flourish", ['close', { at: [0.48, 0.2], from: 2, to: 1.2 }]],
+      ['years', ['close', { of: 1, at: [0.45, 0.28], from: 1.05, to: 1.3 }]],
+      ['she opened *the Grammys*', 'body', 'Opening the Grammys', 'tile'],
+      ['with a *whole circus*', 'title', 'The circus-themed Grammy opener', 'page'],
+    ],
+  },
+  'vault-midnights-super-bowl-lviii-a-sheer-corset-area-jeans-and-his-number-in': {
+    seal: 'cc1e86b0bd50', ask: 'did you spot it live?',
+    lines: [
+      ['find the number *87*', 'lead', 'jewelry stamped 87', ['close', { at: [0.51, 0.2], from: 2.4, to: 1.5 }]],
+      ['years', ['close', { of: 1, at: [0.6, 0.4], from: 1.05, to: 1.3 }]],
+      ['her jewelry, *his number*', 'title', 'his number in rubies', 'page'],
+      ['yes, *rubies*', 'title', 'his number in rubies', ['close', { at: [0.5, 0.45], from: 1.02, to: 1.2 }]],
+    ],
+  },
+  'vault-speak-now-mean-wins-two-grammys-the-same-night': {
+    seal: '7896dafedbf9', ask: 'who needed this song?',
+    lines: [
+      ['someone was *mean* to her', 'body', 'someone who hates you and is mean to you', ['close', { at: [0.52, 0.35], from: 2.2, to: 1.5 }]],
+      ['so she wrote *Mean*', 'body', 'writing a song about someone who hates you', 'tile'],
+      ['it won *two Grammys*', 'title', 'Mean wins two Grammys', ['close', { at: [0.52, 0.4], from: 1.02, to: 1.2 }]],
+      ['years', 'page'],
+    ],
+  },
+  'vault-1989-a-red-bandeau-top-and-a-thigh-slit-magenta-maxi-skirt-at-the': {
+    seal: '8f34aa2f7bad', ask: 'the top or the skirt?',
+    lines: [
+      ['coral on *hot pink*', 'body', 'a coral-red bandeau over a floor-length hot-pink silk skirt', ['close', { of: 1, at: [0.45, 0.6], from: 2, to: 1.3 }]],
+      ['years', ['close', { at: [0.5, 0.1], from: 1.02, to: 1.2 }]],
+      ['the night *1989* won', 'lead', 'worn the same night 1989 won Album of the Year', 'tile'],
+      ['*$900,000* of sapphires', 'body', 'roughly $900,000 of Lorraine Schwartz sapphires', 'page'],
+    ],
+  },
+  'vault-midnights-96-000-a-night-at-the-mcg-the-biggest-shows-of-her-career': {
+    seal: 'b8391c4dcb2a', ask: 'were you in that crowd?',
+    lines: [
+      ['*96,000* people a night', 'title', '96,000 a night at the MCG', ['close', { at: [0.5, 0.35], from: 1.9, to: 1.1 }]],
+      ['years', 'tile'],
+      ['*three nights* in Melbourne', 'lead', 'Three Melbourne Cricket Ground nights', ['close', { at: [0.8, 0.4], from: 1.05, to: 1.3 }]],
+      ['the *biggest* of her career', 'title', 'the biggest shows of her career', 'page'],
+    ],
+  },
+  'vault-red-the-22-video-her-actual-friends-an-actual-party': {
+    seal: '9b2e60903d34', ask: 'who would be in yours?',
+    lines: [
+      ['she cast her *real friends*', 'body', 'It cast her real friends rather than actors', ['close', { at: [0.5, 0.3], from: 2.2, to: 1.5 }]],
+      ['years', 'tile'],
+      ['a party, *a trampoline*', 'lead', 'at a house party, trampoline', ['print', { at: [0.5, 0.45] }]],
+      ['and the *cat ears*', 'lead', 'cat-ear headband included', 'page'],
+    ],
+  },
+  'vault-red-the-red-tour-opens-with-ed-sheeran-in-omaha': {
+    seal: '7756521b04c3', ask: 'which duet is your favorite?',
+    lines: [
+      ['the opener was *Ed Sheeran*', 'lead', 'opening act Ed Sheeran', ['close', { at: [0.47, 0.2], from: 1.9, to: 1.3 }]],
+      ['years', 'tile'],
+      ['opening night, *Omaha*', 'title', 'opens with Ed Sheeran in Omaha', 'page'],
+      ['then a *surprise duet*', 'lead', 'a surprise duet', ['print', { at: [0.47, 0.2] }]],
+    ],
+  },
+  'vault-lover-shake-it-off-becomes-her-first-diamond-certified-single': {
+    seal: '1d6fc7e7d53c', ask: 'would you have guessed it?',
+    lines: [
+      ['guess which song went *Diamond*', 'title', 'becomes her first Diamond-certified single', ['close', { at: [0.45, 0.24], from: 2.2, to: 1.4 }]],
+      ['years', ['close', { at: [0.5, 0.5], from: 1.02, to: 1.2 }]],
+      ['it was *Shake It Off*', 'title', '"Shake It Off" becomes her first Diamond', 'page'],
+      ['over *10 million*', 'body', 'surpassing 10 million combined', ['tile', { era: '1989' }]],
+    ],
+  },
+  'vault-evermore-folklore-makes-her-the-first-woman-to-win-album-of-the-year-': {
+    seal: '212df818245f', ask: 'which song got you first?',
+    lines: [
+      ['*no woman* had done this', 'title', 'the first woman to win Album of the Year three times', ['close', { at: [0.5, 0.3], from: 2.2, to: 1.4 }]],
+      ['years', ['close', { of: 1, at: [0.42, 0.35], from: 1.05, to: 1.3 }]],
+      ['*folklore* made it', 'title', 'folklore makes her the first woman', ['tile', { era: 'folklore' }]],
+      ['Album of the Year, *three times*', 'title', 'win Album of the Year three times', 'page'],
+    ],
+  },
+  'vault-midnights-the-eras-tour-kicks-off-in-glendale': {
+    seal: '0a1c7a8e918b', ask: 'which era were you waiting for?',
+    lines: [
+      ['44 songs, *3 hours*', 'lead', '44 songs, 3 hours', ['close', { of: 1, at: [0.5, 0.3], from: 2.2, to: 1.3 }]],
+      ['years', ['close', { at: [0.43, 0.25], from: 1.05, to: 1.35 }]],
+      ['*opening night,* Glendale', 'lead', 'opening night moved era by era', 'tile'],
+      ['all *10 albums*', 'lead', 'songs from all 10 studio albums', 'page'],
+    ],
+  },
+};

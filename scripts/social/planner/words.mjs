@@ -59,9 +59,14 @@ export function phrases(text, most = MAX_WORDS) {
 /** A standing dash or a comma at the end of a piece is a pause the cut already makes. */
 export const shown = (piece) => piece.replace(/^[—–]\s*/, '').replace(/\s*[,;:—–]$/, '').replace(/(?<!\b[A-Z]|St|No|Mr|Dr|vs)\.$/, '');
 
+/** "*two words*" as "*two* *words*", so a line may break between them. */
+const markEach = (piece) => piece.replace(/\*([^*]+)\*/g, (_all, run) => run.split(' ').map((w) => `*${w.replace(/[,]$/, '')}*${/,$/.test(w) ? ',' : ''}`).join(' '));
+
 const PLAIN = /^(?:taylor(?:[’']s)?|swift|with|from|their|about|through|that|this|into)\W*$/i;
 /** Marks the telling words: a quoted name, else a figure, else the longest word. At most half the piece. */
 export function loud(piece) {
+  // Someone already marked the word.
+  if (piece.includes('*')) return markEach(piece);
   const words = piece.split(' ');
   const pick = (test) => words.map(test);
   let open = false;

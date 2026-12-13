@@ -27,7 +27,7 @@ export function queueItem({ candidate, choice, reel, facts, caption }, video) {
     media: [`/social/library/reels/${reelId}.jpg`],
     video,
     onScreenText: [...reel.text].sort((a, b) => a.at - b.at).map(({ lines }) => lines.join(' ').replaceAll('*', '')),
-    sources: facts.stories.map(({ id }) => id),
+    sources: [...(facts.clue ? [facts.clue.id] : []), ...facts.stories.map(({ id }) => id)],
     campaign: `reel:${candidate.kind}`,
     why: `Made by the reel planner: ${candidate.kind}, told as "${choice.structure}".`,
   };

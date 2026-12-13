@@ -43,15 +43,16 @@ export function startCut({ id, title, track, look, backdrop = '#07070b', facts }
       cut.at += len;
       return cut;
     },
-    /** A line on screen. `from` is `{ story, field }` for words of a story, or `{ frame, slots }` for ours. */
+    /** A line on screen. `from` is `{ story, field }` for words of a story, `{ frame, slots }` for ours, `{ written, line }` for a script's. */
     say(piece, from, { at, len, zone = 'low', face = 'serif', most = 190, hard = false, ...style }) {
       const { y, height } = typeof zone === 'string' ? ZONES[zone] : zone;
       const { lines, size } = setType(loud(piece), { face, height, most });
       const top = zone === 'middle' ? y + Math.round((height - lines.length * size) / 2) : y;
       reel.text.push({ at, len, lines, size, y: top, accent: look.accent, ...(face === 'serif' ? {} : { face }), ...(hard ? { hard: true } : { step: 0.08, fade: 0.12 }), ...(style.scrim ? { ink: inkOf(look.bg) } : {}), ...style });
-      const claims = claimsFor(piece, from, facts);
+      const plain = piece.replaceAll('*', '');
+      const claims = claimsFor(plain, from, facts);
       if (claims.length) reel.text.at(-1).claims = claims;
-      said.push({ text: piece, ...from });
+      said.push({ text: plain, ...from });
       return cut;
     },
     /** Several pieces one after another inside `len` beats, each with time for its words. */
@@ -77,8 +78,8 @@ export function startCut({ id, title, track, look, backdrop = '#07070b', facts }
   return cut;
 }
 
-/** Beats the pieces need to be read, rounded up to an even number so a shot ends on a strong beat. */
-export const beatsFor = (pieces, perBeat, least = 2) => Math.max(least, Math.ceil((pieces.reduce((sum, p) => sum + readingTime(p), 0) / perBeat) / 2) * 2);
+/** Beats the pieces need to be read, rounded up to `step`: even numbers end a shot on a strong beat. */
+export const beatsFor = (pieces, perBeat, least = 2, step = 2) => Math.max(least, Math.ceil((pieces.reduce((sum, p) => sum + readingTime(p), 0) / perBeat) / step) * step);
 
 /** Runs segments `{ least, grow?, go(len) }` so that together they fill what is left of the track. */
 export function fillCut(cut, segments) {

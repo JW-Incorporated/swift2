@@ -1,6 +1,6 @@
 /* global window */
 // The clue itself, drawn: a door that opens, a button that gets pressed, letters that fall into
-// place. One picture per sort of clue; which clue gets which is data, in clue-props.mjs. Runs in
+// place. One picture per sort of clue; which clue gets which is data, in written/clues.mjs. Runs in
 // the browser after `installDrawn`.
 export function installProps() {
   const { el, text, room, clamp, out, back, W, kinds } = window.drawn;

@@ -20,13 +20,20 @@ export function expectedTitle(path, stories) {
   return name ? name + SUFFIX : null;
 }
 
+/** The site cuts a headline over 110 characters at a word and ends it in "…" (share-card-spec.ts). */
+const LEAST_OF_A_CUT_TITLE = 80;
+function isCutShort(shown, expected) {
+  const head = shown.endsWith(`…${SUFFIX}`) ? shown.slice(0, -SUFFIX.length - 1) : '';
+  return head.length >= LEAST_OF_A_CUT_TITLE && expected.startsWith(head);
+}
+
 /** Why a page is not the one that was asked for, or null. */
 export function pageFault({ status, title, expected }) {
   if (status !== 200) return `the site answered ${status ?? 'nothing'}`;
   const shown = tidy(title);
   if (/not found|error|something went wrong/i.test(shown) && shown !== expected)
     return `the site shows an error page, "${shown}"`;
-  if (expected !== null && shown !== expected)
+  if (expected !== null && shown !== expected && !isCutShort(shown, expected))
     return `the page is "${shown}", wanted "${expected}"`;
   return shown.includes('Long Live') ? null : `"${shown}" is not a page of Long Live`;
 }

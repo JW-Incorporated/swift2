@@ -19,7 +19,7 @@ export const MOODS_FOR = {
   clue: ['neon-drive', 'late-train', 'lantern', 'music-box'],
   'site-cut': ['mirrorball', 'daylight', 'front-row', 'porchlight', 'neon-drive', 'late-train'],
 };
-export const openingOf = ({ kind }, structure) => FORMATS[kind].OPENINGS[structure];
+export const openingOf = (candidate, structure) => FORMATS[candidate.kind].OPENINGS?.[structure] ?? FORMATS[candidate.kind].openingFor(candidate);
 
 /** The track for a piece: as long as it needs, in whole bars. Null when that is longer than a reel may run. */
 export function trackFor(candidate, structure, { mood, key, loop, seed }) {
