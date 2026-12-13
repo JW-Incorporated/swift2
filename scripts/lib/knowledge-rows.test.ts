@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { CONFIRMED_TIER, type Confidence } from '../../packages/experience/src/types';
+import { CONFIDENCE_VALUES } from './content-vocab.mjs';
 import {
+  MOMENT_STATUS_BY_CONFIDENCE,
   buildEggLedgerRow,
   buildMomentDoc,
   buildTheoryDoc,
@@ -53,6 +56,38 @@ describe('buildMomentDoc', () => {
     const doc = buildMomentDoc({ ...item, rumors: [{ status: 'confirmed' }] }, '1989', lexicon);
     expect(doc.status).toBe('confirmed');
     expect(doc.open).toBe(false);
+  });
+
+  // Clownbot leads an answer with this status ("Confirmed: …"), so a moment the vault
+  // marks below the confirmed tier carries the weaker word, never rounded up.
+  it.each([
+    ['official', 'confirmed'],
+    ['confirmed_interview', 'confirmed'],
+    ['reputable_reporting', 'reported'],
+    ['strong_fan_consensus', 'rumor'],
+    ['plausible', 'rumor'],
+    ['clowning', 'rumor'],
+    ['joke_meme', 'rumor'],
+    ['disproven', 'debunked'],
+  ])('takes a moment with confidence %s as %s', (confidence, status) => {
+    expect(buildMomentDoc({ ...item, confidence }, '1989', lexicon).status).toBe(status);
+    // A resolved rumor note does not lift the moment's own tier.
+    const resolved = { ...item, confidence, rumors: [{ status: 'confirmed' }] };
+    expect(buildMomentDoc(resolved, '1989', lexicon).status).toBe(status);
+  });
+
+  it('has a status for every confidence below the confirmed tier, and for no other', () => {
+    for (const confidence of CONFIDENCE_VALUES) {
+      expect(Object.hasOwn(MOMENT_STATUS_BY_CONFIDENCE, confidence), confidence).toBe(
+        !CONFIRMED_TIER.has(confidence as Confidence),
+      );
+    }
+    expect(Object.keys(MOMENT_STATUS_BY_CONFIDENCE).every((c) => CONFIDENCE_VALUES.has(c))).toBe(
+      true,
+    );
+    expect(buildMomentDoc({ ...item, confidence: 'constructor' }, '1989', lexicon).status).toBe(
+      'confirmed',
+    );
   });
 });
 

@@ -683,8 +683,13 @@ Rules that must survive edits:
   `app/story/[slug]/labels.test.tsx` fails if one does not. The reader keeps
   the same rule for the rows that print a headline away from its own detail
   (a search result, "Keep reading", "From the Eras", a Proposal beat, the
-  timeline rail's hover card, the share sheet's title), walked by
-  `labels-reader.test.tsx` beside it. `era.lyric` is not printed.
+  timeline rail's hover card, the share sheet's title and body, a Proposal
+  point where threads cross, a release-day cluster's summary line, a compact
+  card's warning mark), walked by `labels-reader.test.tsx` beside it.
+  Clownbot follows the same rule: a moment's status is its own tier
+  (`clown-index.ts` `mapConfidence` and `scripts/lib/knowledge-rows.mjs`, which
+  must agree), so it is never answered as "Confirmed". Live-news rows have
+  their own status words and are not covered. `era.lyric` is not printed.
 - **The crawl path from `/`** is the era row in `HomeFooter`, shown on the
   era stream only. Do not move it into the shared `SiteFooter`: the app would
   hand a `/era/` link to the browser, and the parity gate compares that footer.

@@ -7,7 +7,7 @@
  * (the three hard caps); this file has no cap/budget logic of its own.
  */
 import type { ClownTurn } from './clown-client';
-import type { RetrievedItem } from './clown-fallback';
+import { momentStatusNote, type RetrievedItem } from './clown-fallback';
 import type { InvestigationStep } from './clown-answer';
 import type { KnowledgeDataSource } from '@swift2/core';
 import {
@@ -44,7 +44,7 @@ export interface AgentMessage {
 function formatItemsForPrompt(items: readonly RetrievedItem[]): string {
   return items
     .slice(0, 8)
-    .map((item) => `[${item.id}] (${item.date}) ${item.headline} — ${item.detail.replace(/\s+/g, ' ').trim().slice(0, 240)}`)
+    .map((item) => `[${item.id}] (${item.date}${momentStatusNote(item.id, item.status)}) ${item.headline} — ${item.detail.replace(/\s+/g, ' ').trim().slice(0, 240)}`)
     .join('\n');
 }
 

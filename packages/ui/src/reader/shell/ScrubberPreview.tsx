@@ -23,7 +23,8 @@ export function ScrubberPreview({
       {/* Its own line: the card is too narrow for the date and the label side by side. */}
       {qualifier && (
         <div className="mt-1">
-          <Qualifier label={qualifier} className="ml-0" />
+          {/* Words in ink: the accent is under 4.5:1 on a raised surface in four eras. */}
+          <Qualifier label={qualifier} className="ml-0 text-[color:var(--era-ink)]" />
         </div>
       )}
       <div className="mt-0.5 text-[12px] font-medium leading-snug text-[color:var(--era-ink)]">

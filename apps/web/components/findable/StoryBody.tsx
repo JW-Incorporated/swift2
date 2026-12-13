@@ -3,6 +3,7 @@ import {
   focalPointOf,
   isEraArtFallback,
   primaryImageRef,
+  qualifiedHeadline,
   type ContentItem,
   type ImageRef,
 } from '@swift2/experience';
@@ -111,7 +112,7 @@ export function StoryBody({
       )}
       {lead && (
         <div className="mt-6">
-          <StoryFigure img={lead} title={item.title} lead={!nested && !playable} />
+          <StoryFigure img={lead} title={qualifiedHeadline(item)} lead={!nested && !playable} />
         </div>
       )}
 
@@ -126,7 +127,7 @@ export function StoryBody({
         {photos
           .filter((img) => img !== lead)
           .map((img, i) => (
-            <StoryFigure key={`${img.url}-${i}`} img={img} title={item.title} />
+            <StoryFigure key={`${img.url}-${i}`} img={img} title={qualifiedHeadline(item)} />
           ))}
       </div>
 

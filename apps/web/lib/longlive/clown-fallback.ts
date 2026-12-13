@@ -86,6 +86,19 @@ const STATUS_PREFIX: Record<ItemStatus, string> = {
   rumor: 'Rumor only, not confirmed',
 };
 
+/**
+ * The same hedge for a line of the model's prompt, where a Vault moment is
+ * otherwise only an id, a date and a headline: ", rumor only, not confirmed"
+ * for a moment the vault marks below the confirmed tier, nothing for a fact.
+ * The same for a moment's rumor note, whose headline is the moment's own.
+ * Lore and theories already reach the model with their own hedged prose.
+ */
+export function momentStatusNote(id: string, status: ItemStatus): string {
+  return /^(moment|rumor):/.test(id) && status !== 'confirmed'
+    ? `, ${STATUS_PREFIX[status].toLowerCase()}`
+    : '';
+}
+
 function formatSources(sources: ItemSource[]): string {
   return sources.map((s) => s.name).join(', ');
 }

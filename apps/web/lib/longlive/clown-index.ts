@@ -35,7 +35,8 @@ import { LORE } from './clownbot-lore';
 import { screenTopic } from './clown-blocklist';
 import type { ItemStatus } from './clown-fallback';
 import type { LoreStatus } from './clownbot-lore';
-import type { EraId, RumorNote, RumorStatus, TheoryOutcome } from '@swift2/experience';
+import { isSubConfirmed } from '@swift2/experience';
+import type { Confidence, EraId, RumorNote, RumorStatus, TheoryOutcome } from '@swift2/experience';
 
 export type ClownDocKind = 'theory' | 'lore' | 'moment' | 'rumor';
 
@@ -136,6 +137,19 @@ function mapRumorStatus(status: RumorStatus): ItemStatus {
   }
 }
 
+/**
+ * A vault moment's own tier. Most are dated, sourced records and carry no
+ * `confidence`; one that sits below the confirmed tier is a report or a
+ * rumour and must not be answered as fact. Never rounded up: anything
+ * sub-confirmed that is neither debunked nor press reporting is a rumour.
+ */
+function mapConfidence(confidence: Confidence | undefined): ItemStatus {
+  if (!confidence || !isSubConfirmed(confidence)) return 'confirmed';
+  if (confidence === 'disproven') return 'debunked';
+  if (confidence === 'reputable_reporting') return 'reported';
+  return 'rumor';
+}
+
 /** The later of two ISO dates, tolerating either being absent. */
 function laterDate(a: string | null | undefined, b: string | null | undefined): string | null {
   if (!a) return b ?? null;
@@ -230,9 +244,10 @@ function buildMomentDocs(): ClownDoc[] {
         date: item.date,
         recencyDate: item.date,
         open: false,
-        // Vault moments are dated, sourced records of things that actually
-        // happened — never speculation — so they are always 'confirmed'.
-        status: 'confirmed',
+        // The moment's own tier: 'confirmed' for a dated, sourced record, and
+        // the honest weaker word for one the vault itself marks as a report
+        // or a rumour (`confidence`), so the answer never says "Confirmed".
+        status: mapConfidence(item.confidence),
         sources: (item.sources ?? []).map((s) => ({ name: s.name, url: s.url })),
         eraId: item.eraId,
       });

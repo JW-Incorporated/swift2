@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import { CONFIDENCE_BANNER, CONFIRMED_TIER } from '@swift2/experience';
 import type { ContentItem, TheoryNote } from '@swift2/experience';
 import type { LoreItem } from './clownbot-lore';
 
@@ -61,6 +62,27 @@ const fixtures = vi.hoisted(() => ({
     tags: [],
     images: [{ url: '/eras/lover.png', kind: 'primary' }],
   },
+  MOMENTS_BY_CONFIDENCE: [
+    'official',
+    'confirmed_interview',
+    'reputable_reporting',
+    'strong_fan_consensus',
+    'plausible',
+    'clowning',
+    'joke_meme',
+    'disproven',
+  ].map((confidence) => ({
+    id: `moment-${confidence}`,
+    eraId: 'lover',
+    date: '2026-01-01',
+    dateLabel: 'January 2026',
+    title: `A moment the vault marks ${confidence}`,
+    summary: 'Carries its own confidence.',
+    body: ['Body.'],
+    tags: [],
+    confidence,
+    images: [{ url: '/eras/lover.png', kind: 'primary' }],
+  })),
 }));
 
 vi.mock('./clown-blocklist', () => ({ screenTopic: (): null => null }));
@@ -68,7 +90,11 @@ vi.mock('./clown-blocklist', () => ({ screenTopic: (): null => null }));
 vi.mock('./clownbot-lore', () => ({ LORE: fixtures.LORE_BY_STATUS as LoreItem[] }));
 
 vi.mock('./content', () => ({
-  CONTENT: [fixtures.MOMENT_WITH_RUMORS_BY_STATUS, fixtures.PLAIN_MOMENT] as unknown as ContentItem[],
+  CONTENT: [
+    fixtures.MOMENT_WITH_RUMORS_BY_STATUS,
+    fixtures.PLAIN_MOMENT,
+    ...fixtures.MOMENTS_BY_CONFIDENCE,
+  ] as unknown as ContentItem[],
 }));
 
 vi.mock('./theories.generated', () => ({
@@ -121,8 +147,30 @@ describe('clown-index — status mapping (rumors)', () => {
 });
 
 describe('clown-index — status mapping (moments)', () => {
-  it('a Vault moment is always confirmed', () => {
-    const docs = buildClownDocs();
+  const docs = buildClownDocs();
+
+  it('a Vault moment with no confidence of its own is confirmed', () => {
     expect(docs.find((d) => d.id === 'moment:plain-moment')?.status).toBe('confirmed');
+  });
+
+  // A moment the vault itself marks below the confirmed tier must never be answered as
+  // "Confirmed: …" (clown-fallback.ts STATUS_PREFIX keys on this status).
+  it.each([
+    ['official', 'confirmed'],
+    ['confirmed_interview', 'confirmed'],
+    ['reputable_reporting', 'reported'],
+    ['strong_fan_consensus', 'rumor'],
+    ['plausible', 'rumor'],
+    ['clowning', 'rumor'],
+    ['joke_meme', 'rumor'],
+    ['disproven', 'debunked'],
+  ] as const)('a moment with confidence %s -> status %s', (confidence, expected) => {
+    expect(docs.find((d) => d.id === `moment:moment-${confidence}`)?.status).toBe(expected);
+  });
+
+  it('has a row here for every confidence value there is', () => {
+    expect(fixtures.MOMENTS_BY_CONFIDENCE.map((m) => m.confidence).sort()).toEqual(
+      [...CONFIRMED_TIER, ...Object.keys(CONFIDENCE_BANNER)].sort(),
+    );
   });
 });

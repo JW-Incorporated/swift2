@@ -31,6 +31,7 @@
  */
 
 import { useMemo } from 'react';
+import { confidenceQualifier } from '@swift2/experience';
 import { useHost, useReader } from '@swift2/ui';
 import { ExternalLink } from 'lucide-react';
 import { useAppActions } from '../store';
@@ -50,6 +51,10 @@ export function MerchCard({ item }: { item: MerchItem }) {
   const exactPiece = item.matchTier ? item.matchTier === 'exact' : item.isAlternative !== true;
   const monogram = item.brand.charAt(0) || '?';
   const moment = item.source ? q.getContentItem(item.source.momentId) : undefined;
+  // The moment's headline, with its qualifier when the vault marks it below the confirmed tier.
+  const qualifier = confidenceQualifier(moment?.confidence);
+  const momentTitle =
+    item.source && (qualifier ? `${qualifier}: ${item.source.momentTitle}` : item.source.momentTitle);
   const image = merchItemImage(item, q.getContentItem);
   const productLabel = showsMatch
     ? exactPiece
@@ -161,7 +166,7 @@ export function MerchCard({ item }: { item: MerchItem }) {
         {item.source && (
           <p className="mt-1.5 text-xs leading-relaxed text-[color:var(--merch-muted)]">
             Worn in{' '}
-            <span className="text-[color:var(--merch-cream)]">{item.source.momentTitle}</span>
+            <span className="text-[color:var(--merch-cream)]">{momentTitle}</span>
             {moment?.dateLabel ? ` · ${moment.dateLabel}` : ''}
           </p>
         )}
@@ -236,7 +241,7 @@ export function MerchCard({ item }: { item: MerchItem }) {
             onClick={() => openItem(item.source!.momentId)}
             className="mt-2 inline-flex min-h-[44px] items-center text-xs font-medium text-[color:var(--merch-muted)] underline-offset-2 hover:underline"
           >
-            Her look · {item.source.momentTitle}
+            Her look · {momentTitle}
           </button>
         )}
       </div>

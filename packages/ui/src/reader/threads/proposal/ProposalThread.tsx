@@ -3,7 +3,7 @@
 import { useHost, useReader } from '@swift2/ui';
 import { useResolveUrl } from '../../../host/context';
 import { Quote } from 'lucide-react';
-import { confidenceQualifier, getEra } from '@swift2/experience';
+import { confidenceQualifier, getEra, qualifiedHeadline } from '@swift2/experience';
 import { accentFgFor } from '../../lib/theme';
 import { Qualifier } from '../../moment/ConfidenceBanner';
 import { useAppActions } from '../../store';
@@ -62,7 +62,7 @@ export function ProposalThread() {
                 <div className="relative aspect-[16/10] w-full">
                   <Image
                     src={resolveUrl(image.url)}
-                    alt={image.caption ?? item.title}
+                    alt={image.caption ?? qualifiedHeadline(item)}
                     fill
                     unoptimized={isRemoteUrl(image.url)}
                     className="object-cover"

@@ -5,7 +5,7 @@ import { useScrollLock } from '../lib/useScrollLock';
 import { useFocusTrap } from './lib/useFocusTrap';
 import { useReader } from '../../snapshot/context';
 import { useAppState, useAppActions, useProgressActions } from '../store';
-import { getEra } from '@swift2/experience';
+import { getEra, qualifiedHeadline } from '@swift2/experience';
 import { resolveMotifTrail, resolveRelatedMoments } from './lib/related';
 import { eraStyle } from '../lib/theme';
 import { MomentVideo } from '../era/MomentVideo';
@@ -260,7 +260,7 @@ export function MomentDetail() {
           index={lightboxIndex}
           onIndex={setLightboxIndex}
           onClose={() => setLightboxIndex(null)}
-          title={item.title}
+          title={qualifiedHeadline(item)}
         />
       )}
     </div>
