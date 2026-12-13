@@ -1,7 +1,8 @@
 'use client';
 
-import { useLayoutEffect, useState } from 'react';
-import { dailyGloss, GLOSS_SECTIONS } from '@swift2/experience';
+import { useLayoutEffect, useMemo, useState } from 'react';
+import { CURRENT_ERA_ID, dailyGloss, GLOSS_SECTIONS } from '@swift2/experience';
+import { useReader } from '../../snapshot/context';
 import { useAppActions, type AppMode } from '../store';
 import type { CurrentItem } from '@swift2/shared';
 import { summarizeCurrentActivity } from '@swift2/experience';
@@ -32,7 +33,8 @@ function todayKey(): string {
  *
  * `currentItems` (PLAN.md Stage 5): when the current era has live data, the
  * tagline swaps to "Updated Nh ago · N new this week" — the "real-time
- * updates" claim made concrete instead of aspirational. Computed
+ * updates" claim made concrete instead of aspirational. The era's curated
+ * moments count too, by the day they went live. Computed
  * client-only via `nowMs` (same SSR-safe swap-after-mount pattern as
  * `dayKey`/the gloss below) since a relative-time label is only stable
  * once we know the reader's actual clock.
@@ -51,7 +53,9 @@ export function LandingMasthead({
 
   const [nowMs, setNowMs] = useState<number | null>(null);
   useLayoutEffect(() => setNowMs(Date.now()), []);
-  const activity = nowMs != null ? summarizeCurrentActivity(currentItems ?? [], nowMs) : null;
+  const { contentForEra } = useReader();
+  const moments = useMemo(() => contentForEra(CURRENT_ERA_ID), [contentForEra]);
+  const activity = nowMs != null ? summarizeCurrentActivity(currentItems ?? [], nowMs, moments) : null;
 
   return (
     <div className="flex flex-col items-center gap-2">
