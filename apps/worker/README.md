@@ -71,6 +71,9 @@ npm run news --workspace @swift2/worker
   verified embed with the thumbnail as poster. Ingest drops a video the curated
   seed already cites (`src/sources/curated-videos.ts`). A channel is a source
   only once a migration adds its row; adding it to the allowlist is not enough.
+  The Hollywood Reporter is the twelfth
+  (`20261212100000_news_source_hollywood_reporter_video.sql`). Title-scoped sources
+  also accept the hashtag `#TaylorSwift`.
 - Clustering matches cross-outlet coverage of the same event, not just
   near-identical titles: canonical URL match, cheap-embedding cosine within
   48h, or shared named entity + date
@@ -117,12 +120,17 @@ npm run news --workspace @swift2/worker
   unless `off`, `0`, `false`, `disabled` or `no`): a published live item whose story, or a story merged
   into it (`news_story.merged_into_item`, logged `via=merged_story`), gained a verified official
   video in the last 24 hours gets it as its embed (own-story sources must postdate the item, since its
-  extraction already saw them; merged-story sources need not, since it never did), and an embed whose video the
+  extraction already saw them; merged-story sources need not, since it never did, but their title must open with Taylor as its subject,
+  `titleIsAboutTaylor`), and an embed whose video the
   curated seed now cites is removed. At most 5 attached per cycle; the
   `cycle complete` log carries `embeds*` counters and each change logs the item
   id, video id and channel. Both it and the manual `scripts/news/attach-live-video.mjs`
   (`video_pairs` input of the `correct-current-item` workflow, dry run unless `apply_video`)
   write through `src/extract/embed-attach.ts`.
+- `src/extract/video-offer.ts`: when a story that is only a video is held, the embed pass offers the video, in that
+  same cycle, to one live item about the same event: title about Taylor herself, at most 2 days apart, a shared
+  distinctive word, then an Opus answer that must be "certain". At most 3 a cycle; each logs
+  `news-worker: video offer ... outcome=`. A match is stored in `news_story.merged_into_item`.
 - The manual `scripts/news/correct-live-batch.mjs` (`batch` input of the same workflow, dry run
   unless `apply_batch`) applies a reviewed batch of corrections to live items; its merge calls
   `markDuplicateMerged`, `unionSources` and `bestSourceTier` from `src/extract/write-knowledge.ts`.

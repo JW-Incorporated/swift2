@@ -27,7 +27,8 @@
 //   1. `all-uploads`   — the channel is Taylor's own (allUploads: true):
 //                        every upload is relevant by definition.
 //   2. `taylor-swift`  — "taylor swift" (case-insensitive, any whitespace
-//                        between the words) appears in the TITLE.
+//                        between the words) or the hashtag #TaylorSwift appears
+//                        in the TITLE.
 //   3. `swift-title`   — the word "Swift" (capital S, word-boundaried, so
 //                        "Swiftie"/"swift reaction" do NOT match) appears in
 //                        the TITLE.
@@ -59,5 +60,9 @@
 
 // The list itself lives in packages/shared/src/youtube-channels.mjs so the news worker
 // can reuse it as the embed allowlist. The worker also reads `handle` (matched against the
-// oEmbed author_url), so keep handles accurate.
+// oEmbed author_url), so keep handles accurate. A channel marked `discovery: false` is on the
+// embed allowlist only: WATCHED leaves it out, so it files no intake issues.
+import { CHANNELS } from '../../packages/shared/src/youtube-channels.mjs';
+
 export { CHANNELS, feedUrl } from '../../packages/shared/src/youtube-channels.mjs';
+export const WATCHED = CHANNELS.filter((channel) => channel.discovery !== false);

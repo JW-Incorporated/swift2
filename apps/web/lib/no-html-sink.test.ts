@@ -47,11 +47,14 @@ describe('no user/content HTML sink (issue #1975)', () => {
   }
 
   it('has only the reviewed JSON-LD sinks', () => {
-    expect(hits).toHaveLength(2);
+    expect(hits).toHaveLength(3);
     expect(hits.map((hit) => hit.file.replace(/\\/g, '/'))).toEqual(
       expect.arrayContaining([
         expect.stringMatching(/\/app\/layout\.tsx$/),
         expect.stringMatching(/\/reader\/merch\/MerchCard\.tsx$/),
+        // Findable pages' structured data (era pages, #7225): built from
+        // authored era/vault data in lib/longlive/findable.ts, same strip.
+        expect.stringMatching(/\/components\/findable\/JsonLd\.tsx$/),
       ]),
     );
   });

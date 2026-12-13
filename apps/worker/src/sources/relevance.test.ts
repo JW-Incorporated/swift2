@@ -35,6 +35,12 @@ describe('filterRelevantItems', () => {
     ).toEqual([items[0]]);
   });
 
+  it('accepts the hashtag in the title of a title-scoped source only', () => {
+    const items = [item('#TaylorSwift reflects on her career'), item('Gala clips', '#TaylorSwift was there')];
+    expect(filterRelevantItems({ requiredMention: 'Taylor Swift', mentionScope: 'title' }, items)).toEqual([items[0]]);
+    expect(filterRelevantItems({ requiredMention: 'Taylor Swift' }, items)).toEqual([]);
+  });
+
   it('keeps all items from an official channel with no subject guard', () => {
     const items = [item('A message from the official channel')];
     expect(filterRelevantItems({}, items)).toEqual(items);

@@ -179,6 +179,47 @@ describe('summarizeCurrentActivity', () => {
     expect(summary?.updatedLabel).toBe('3 hours ago');
     expect(summary?.newThisWeek).toBe(2);
   });
+
+  const url = (u: string) => [{ name: 'x', url: u, tier: 'established' as const }];
+  const live = currentItem({ id: 'ci1', observedOn: '2026-08-19', updatedAt: '2026-08-19T12:00:00.000Z', sources: url('https://x.test/live') });
+  const moment = (date: string, publishedOn?: string, u = 'https://x.test/moment') => ({
+    date,
+    publishedOn,
+    sources: [{ name: 'x', url: u }],
+  });
+
+  it('counts a curated moment by the day it went live, not its event date', () => {
+    // The event was 12 days ago; it went live yesterday.
+    expect(summarizeCurrentActivity([live], NOW, [moment('2026-08-11', '2026-08-22')])).toEqual({
+      updatedLabel: 'yesterday',
+      newThisWeek: 2,
+    });
+    expect(summarizeCurrentActivity([live], NOW, [moment('2026-08-22', '2026-08-23')])?.updatedLabel).toBe('today');
+  });
+
+  it('never lets a backfilled old story, or a moment with no publish date, count as new', () => {
+    expect(
+      summarizeCurrentActivity([live], NOW, [moment('2016-10-22', '2026-08-23'), moment('2026-08-22')]),
+    ).toEqual({ updatedLabel: '4 days ago', newThisWeek: 1 });
+  });
+
+  it('counts one story told in both lanes once', () => {
+    expect(
+      summarizeCurrentActivity([live], NOW, [moment('2026-08-19', '2026-08-20', 'https://x.test/live')])?.newThisWeek,
+    ).toBe(1);
+  });
+
+  it('keeps the exact time of a live edit made on or after the newest publish day', () => {
+    const edited = { ...live, updatedAt: '2026-08-23T15:00:00.000Z' };
+    expect(summarizeCurrentActivity([edited], NOW, [moment('2026-08-22', '2026-08-23')])?.updatedLabel).toBe('3 hours ago');
+  });
+
+  it('drops a moment published over a week ago from the count', () => {
+    expect(summarizeCurrentActivity([live], NOW, [moment('2026-08-10', '2026-08-12')])).toEqual({
+      updatedLabel: '4 days ago',
+      newThisWeek: 1,
+    });
+  });
 });
 
 describe('isLiveCountdown', () => {

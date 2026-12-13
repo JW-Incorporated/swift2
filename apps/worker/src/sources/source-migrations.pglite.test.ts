@@ -8,6 +8,7 @@ const MIGRATIONS = [
   '20261015000000_news_sources_primary.sql',
   '20261202000000_news_source_retire_umg.sql',
   '20261202010000_news_sources_video_channels.sql',
+  '20261212100000_news_source_hollywood_reporter_video.sql',
   '20261212110000_news_source_retire_republic.sql',
 ].map((name) =>
   readFileSync(
@@ -105,7 +106,7 @@ describe('video-first slice 6: YouTube channel sources', () => {
     const expected = CHANNELS.filter(
       (channel) => !channel.allUploads && !NOT_SOURCES.includes(channel.name),
     );
-    expect(expected).toHaveLength(11);
+    expect(expected).toHaveLength(12);
     expect(rows.map((row) => row.name).sort()).toEqual(
       expected.map((channel) => `${channel.name} — YouTube channel`).sort(),
     );
@@ -142,7 +143,7 @@ describe('video-first slice 6: YouTube channel sources', () => {
     `);
     await migrate();
     const rows = await channelSources();
-    expect(rows).toHaveLength(11);
+    expect(rows).toHaveLength(12);
     expect(rows.find((row) => row.config.channelId === 'UChDKyKQ59fYz3JO2fl0Z6sg')).toMatchObject({
       is_enabled: false,
       tier: 'unverified',
