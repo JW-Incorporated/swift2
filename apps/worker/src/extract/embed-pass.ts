@@ -70,9 +70,9 @@ export function embedPassEnabled(env: NodeJS.ProcessEnv = process.env): boolean 
  * Keeps a published live item's video in step with its story and with the curated lane.
  * - Clear: an embed whose video id the curated seed now cites is removed (the curated lane owns it).
  * - Attach: an item with no embed takes a video from a source of its story that attached after the item was
- *   written, or from any source of a story merged into it or offered to it (extraction never saw those; the
- *   title must then be about Taylor herself, `titleIsAboutTaylor`), within the last
- *   EMBED_SOURCE_WINDOW_HOURS, if `resolveYouTubeEmbed` accepts it and it is
+ *   written, or from any source of a story merged into it or offered to it (extraction never saw those), within the last
+ *   EMBED_SOURCE_WINDOW_HOURS, if `resolveYouTubeEmbed` accepts it, it is from her own channel or its title is
+ *   about Taylor herself (`titleIsAboutTaylor`), and it is
  *   neither curated nor already on another live item. A source that fails is retried only while it is
  *   inside that window, so nothing is retried forever and no marker is stored.
  * - One video per item: Taylor Swift's own channel first, then the earliest upload, then the video id.
@@ -259,7 +259,7 @@ async function attachLateEmbeds(
         const embed = await verify(source);
         if (!verified.has(source.videoId)) continue;
         if (!embed) skip('not verified on an allowlisted channel');
-        else if (source.story_id !== item.story_id && !aboutTaylor(embed)) skip('its title is not about Taylor herself');
+        else if (!aboutTaylor(embed)) skip('its title is not about Taylor herself');
         else accepted.push({ source, embed });
       }
     }

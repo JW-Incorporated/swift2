@@ -13,7 +13,7 @@ Format: date, decision, why, alternatives considered, who approved.
 
 1. The Hollywood Reporter's YouTube channel joins the embed allowlist and the worker's video sources (tier `established`, title-scoped). It hosts the Women in Entertainment gala and posted Taylor's award speech in full. It is marked `discovery: false`, so appearance discovery does not file an intake issue for each of its uploads.
 2. `#TaylorSwift` in a title counts as naming her, wherever a title check already accepted "Taylor Swift".
-3. When a story that is only a video is held, the embed pass offers the video to one live item about the same event (`apps/worker/src/extract/video-offer.ts`). The title must open with Taylor as its subject, the dates must be at most 2 days apart, a distinctive word must be shared, and Opus must answer "certain". Anything else attaches nothing. Videos of merged stories now need the same kind of title.
+3. When a story that is only a video is held, the embed pass offers the video to one live item about the same event (`apps/worker/src/extract/video-offer.ts`). The title must open with Taylor as its subject, the dates must be at most 2 days apart, a distinctive word must be shared, and Opus must answer "certain". Anything else attaches nothing. Every late video now needs the same kind of title or Taylor's own channel, including one that joined the item's own story.
 
 **Why.** The late-video pass checked 0 videos in 231 runs from 4 to 12 December. That was not a fault: it only looks at a live item's own story or one merged into it, and every video in that period was a story of its own that was held, skipped or merged into a hidden item. A wrong video on a story is worse than none, so every rule leans towards no video.
 

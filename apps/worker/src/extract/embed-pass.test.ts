@@ -125,6 +125,13 @@ describe('runEmbedPass', () => {
     expect(updates).toEqual([]);
   });
 
+  it('leaves out a video of someone else talking about her, even when it joined the item\'s own story', async () => {
+    const { db, updates } = fakeDb({ items: [item()], sources: [source()] });
+    const { fetchImpl } = oembed({ [vid('A')]: { title: 'Greta Gerwig praises Taylor Swift at the gala', author_url: FALLON } });
+    expect(await run(db, fetchImpl)).toMatchObject({ checked: 1, attached: 0 });
+    expect(updates).toEqual([]);
+  });
+
   it("prefers Taylor Swift's own channel, then the earliest upload, with one oEmbed call per video", async () => {
     const fallon = { title: 'Taylor Swift on The Tonight Show', author_url: FALLON };
     const sources = [
