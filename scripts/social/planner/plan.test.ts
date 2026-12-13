@@ -96,6 +96,15 @@ describe('making', () => {
     expect(tried).toHaveLength(MAX_ATTEMPTS);
   });
 
+  it('does not give a day up for stories the site does not show', async () => {
+    const keys = Array.from({ length: 6 }, (_, i) => `k${i}`);
+    const { made, dropped } = await makeDue({ plan: world(keys), isDue: () => true, most: 1, deadline: Infinity, log: () => {}, keep: async () => {},
+      make: async (piece: Loose) => { if (piece.candidate.key !== 'k5') throw new Error(`vault-red-x has no card on its era's page: show it with "story-page"`); return { reelId: 'k5' }; } });
+    expect(made).toEqual([{ reelId: 'k5' }]);
+    expect(dropped).toHaveLength(5);
+    expect(dropped[0].why).toMatch(/vault-red-x/);
+  });
+
   it('keeps the file of a good piece and takes a refused one away', async () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'reel-made-'));
     const file = path.join(dir, 'x.mp4');

@@ -22,8 +22,16 @@ export async function readFeed(fetchImpl = globalThis.fetch) {
 }
 
 /** Why the studio would refuse a story wherever it is shown, or null. One such story would sink every piece it is put in. */
+/** Old quarrels: nothing an account that nobody reads first should stir up. The people anywhere in a record, the words where they are shown. */
+const RIVALS = /\b(?:Kanye|Kardashian|Scooter|Borchetta|Calvin Harris|Damon Albarn)\b/i;
+const QUARREL = /\b(?:feud\w*|beef|diss(?:es|ed|ing)?|backlash|controvers\w+|lawsuit|sue[sd]?|snub\w*|slam(?:s|med)|claps? back|masters|outrage|boycott\w*|fell out|falling out|friendship it ended)\b/i;
+function quarrel({ title, summary, body }) {
+  const hit = RIVALS.exec([title, summary, body].flat().join(' ')) ?? QUARREL.exec(`${title} ${summary}`);
+  return hit && `stirs an old quarrel: "${hit[0]}"`;
+}
+
 export const refused = (record, { page = false } = {}) =>
-  storyFault(record, { wholePage: page }) ?? (politicalSource(record.sources ?? []) ? 'is filed under politics' : null);
+  storyFault(record, { wholePage: page }) ?? quarrel(record) ?? (politicalSource(record.sources ?? []) ? 'is filed under politics' : null);
 
 export async function loadWorld({ live, now, cacheDir }) {
   const archive = await loadArchive();

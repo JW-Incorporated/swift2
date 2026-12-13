@@ -21,6 +21,8 @@ import { loadWorld, readFeed } from './world.mjs';
 
 /** Candidates tried for one place in the plan before it stays empty. A weak piece is worse than none. */
 export const MAX_ATTEMPTS = 3;
+/** The studio's words for a story without a card on its era's page, and for a photo that stayed dead. */
+const NOT_ON_SITE = /has no card on its era's page|photo did not load/;
 
 /** Renders one planned piece and checks it. Returns the queue item, or throws with the reasons. */
 export async function makePiece(piece, { outDir, workDir, render = renderReel, check = checkVideo }) {
@@ -66,7 +68,8 @@ export async function makeDue({ plan, isDue, make, keep, most, deadline, now = D
     } catch (err) {
       exclude.add(key);
       dropped.push({ place, key, why: err.message });
-      attempts.set(place, (attempts.get(place) ?? 0) + 1);
+      // A story the site does not show today says nothing about the next one: it costs a third of a try.
+      attempts.set(place, (attempts.get(place) ?? 0) + (NOT_ON_SITE.test(err.message) ? 1 / 3 : 1));
       if (attempts.get(place) >= MAX_ATTEMPTS) full.add(place);
       log(`dropped ${key} for ${place}: ${err.message}`);
     }

@@ -50,6 +50,8 @@ describe('stories the studio would refuse', () => {
     expect(refused(record())).toBeNull();
     expect(refused(record({ title: 'A rumored lace gown' }))).toMatch(/rumored/);
     expect(refused(record({ body: 'She wore it to the Chiefs game.' }))).toMatch(/touches/);
+    expect(refused(record({ title: 'A feud ends in a duet' }))).toMatch(/old quarrel/);
+    expect(refused(record({ body: 'Kanye West took the microphone.' }))).toMatch(/old quarrel/);
     expect(refused(undefined)).toBeTruthy();
   });
 
