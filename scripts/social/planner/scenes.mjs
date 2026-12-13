@@ -1,10 +1,12 @@
-/* global document, window */
+/* global window */
 // Adds the planner's own pictures to the studio's scene book, as one scene called `drawn`.
 // They are filmed on the site's own address, so photos load the way they do on the site.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { OPTIONS } from '../studio/scene-options.mjs';
+import { fontsOf, picturesOf } from '../studio/loads.mjs';
+import { deadPhotoError } from '../studio/film.mjs';
 import { either, list, number, object, oneOf, text, tuple, whole } from '../studio/shape.mjs';
 import { ERAS } from '../studio/vocabulary.mjs';
 import { ITEM_ID_RE } from '../lib/video-render.mjs';
@@ -61,14 +63,16 @@ SCENES.drawn = ({ seconds = 2, marks = {}, scale, ...options }) => ({
   scale,
   // Light and shade lie over a picture without hiding it from the studio, which asks what is on top.
   css: `${FONTS} img{max-width:none!important} *{pointer-events:none!important} [data-ll-item],[data-ll-item] *{pointer-events:auto!important}`,
-  prepare: async (page) => {
+  prepare: async (page, { lost = new Map() } = {}) => {
     await page.evaluate(installDrawn);
     await page.evaluate(installProps);
     await page.evaluate((o) => window.drawn.mount(o), options);
-    await page.evaluate(() => Promise.all([...document.fonts].map((f) => f.load())));
-    await page.waitForFunction(() => [...document.images].every((img) => img.complete), null, { timeout: 20_000 });
-    const small = await page.evaluate((least) => [...document.images].find((img) => img.naturalWidth < least)?.src ?? null, MIN_PHOTO_WIDTH);
-    if (small) throw new Error(`a photo did not load, or is under ${MIN_PHOTO_WIDTH}px wide: ${small}`);
+    // Its own two, not every font of the page (studio/loads.mjs loadFaces).
+    await fontsOf(page, ['Display', 'Plain']);
+    for (const { src, width } of await picturesOf(page)) {
+      if (!width) throw deadPhotoError(src, { lost, item: options.item });
+      if (width < MIN_PHOTO_WIDTH) throw new Error(`photo is under ${MIN_PHOTO_WIDTH}px wide: ${src}`);
+    }
   },
   play: async (d) => {
     const due = Object.entries(marks).sort((a, b) => a[1] - b[1]);

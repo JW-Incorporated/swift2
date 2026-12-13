@@ -1,8 +1,9 @@
-/* global document, MutationObserver, scrollTo, scrollY, window */
+/* global document, MutationObserver, scrollTo, scrollY */
 // What the scenes share: addresses, what stays off camera, and getting a page
 // ready before the film runs.
 import { SHEET_CHROME_SELECTORS } from '../../lib/video-render.mjs';
 import { ERAS, homeEra } from '../vocabulary.mjs';
+import { settled } from '../loads.mjs';
 
 /** The page a story's card is on: the era it is filed under, whatever era the reel tells it for. */
 export const cardPath = (item, era) => eraPath(homeEra(item) ?? era);
@@ -19,7 +20,7 @@ export async function warm(page, { distance = 3000, top = null } = {}) {
     await page.evaluate((to) => scrollTo({ top: to, behavior: 'instant' }), y);
     await page.waitForTimeout(140);
   }
-  await page.evaluate(() => window.studio.settle());
+  await settled(page);
   await page.evaluate((to) => scrollTo({ top: to, behavior: 'instant' }), start);
   await page.waitForTimeout(900);
 }

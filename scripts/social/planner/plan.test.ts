@@ -6,7 +6,8 @@ import { reelFindings } from '../studio/check-reel.mjs';
 import { filmFaults } from './check.mjs';
 import { makeWorld, story } from './fixture';
 import { memory } from './memory.mjs';
-import { MAX_ATTEMPTS, makeDue, makePiece } from './make.mjs';
+import { LoadError } from '../studio/loads.mjs';
+import { MAX_ATTEMPTS, checkOutage, makeDue, makePiece } from './make.mjs';
 import { makePlan, weekOf } from './plan.mjs';
 import { STARTING_WEEK, WEEK_TOTAL, readMix } from './mix.mjs';
 import { queueItem } from './record.mjs';
@@ -96,6 +97,25 @@ describe('making', () => {
     expect(made).toEqual([{ reelId: 'k5' }]);
     expect(dropped).toHaveLength(5);
     expect(dropped[0].why).toMatch(/vault-red-x/);
+  });
+
+  it('spends a whole try on a font, a frame or a time limit, and a third on a photo', async () => {
+    const tries = async (why: string) => {
+      const { dropped } = await makeDue({ plan: world(Array.from({ length: 12 }, (_, i) => `k${i}`)), isDue: () => true, most: 1, deadline: Infinity, log: () => {}, keep: async () => {}, make: async () => { throw new Error(why); } });
+      return dropped.length;
+    };
+    for (const why of ['scene "a": font "Display" 900 normal did not load: A network error occurred.', 'frame did not load: drawn-1/f-00007.png (x)', 'scene "a": did not load in 50 s: photo https://a/1.jpg']) expect(await tries(why), why).toBe(MAX_ATTEMPTS);
+    expect(await tries('scene "a": photo did not load in vault-red-x: https://a/1.jpg (it answered 404)')).toBeGreaterThan(MAX_ATTEMPTS);
+  });
+
+  it('ends red when loads took every candidate of a place, and green when a piece was weak or one was made', async () => {
+    const run = async (errors: Error[], good = false) => makeDue({ plan: world(errors.map((_, i) => `k${i}`).concat(good ? ['good'] : [])), isDue: () => true, most: 1, deadline: Infinity, log: () => {}, keep: async () => {},
+      make: async (piece: Loose) => { const err = errors[Number(piece.candidate.key.slice(1))]; if (err) throw err; return { reelId: piece.candidate.key }; } });
+    const lost = () => new Error('scene "a": page.goto: gone', { cause: new LoadError('font Inter') });
+    const photo = () => new Error('scene "a": photo did not load: https://a/1.jpg (it answered 404)');
+    const outage = await run([lost(), photo()]);
+    expect(() => checkOutage(outage)).toThrow(/every candidate for .* did not load/);
+    for (const fine of [await run([lost(), new Error('it is silent')]), await run([lost()], true), await run([])]) expect(() => checkOutage(fine)).not.toThrow();
   });
 
   it('stops at once when no browser starts, and blames no story for it', async () => {

@@ -80,6 +80,9 @@ it, or null.
 - **The wrong page**: a bad status, an error page, a title that is not the era,
   thread or story asked for, or a photo that did not load. A photo gets 12 s and
   one more try; the message then names it and its story, so another can be taken.
+  Fonts and frames also have a time limit and are named (`loads.mjs`). When only a
+  load failed, the scene is filmed once more. A scene loads its own fonts only: the
+  stand-ins of the site's fonts need Arial, which a GitHub runner does not have.
 - **A bad file**: blank for over 0.3 s or still for over 1.2 s anywhere, a track
   that clips or misses its loudness, text that is too small, too brief or outside
   the safe area, or a file outside `VIDEO_BOUNDS`.
