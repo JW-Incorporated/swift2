@@ -1,6 +1,6 @@
 import type { CurrentItem } from '@swift2/shared';
 import { passesCurrentItemQualityGate } from '@swift2/shared';
-import { collapseMergedDuplicates, outletFor } from './current-feed';
+import { collapseMergedDuplicates, currentItemRowLabel, outletFor } from './current-feed';
 import { formatFullDate } from './format';
 import { makeSearchDoc, type SearchDoc } from './search-index';
 import type { EraId } from './types';
@@ -18,7 +18,8 @@ export function currentItemSearchDocs(items: readonly CurrentItem[]): SearchDoc[
     .filter((item) => passesCurrentItemQualityGate(item))
     .map((item) => {
       const snippet = [outletFor(item), formatFullDate(item.observedOn)].filter(Boolean).join(' · ');
-      return makeSearchDoc(
+      const statusLabel = currentItemRowLabel(item.status);
+      const doc = makeSearchDoc(
         'news',
         item.id,
         item.headline,
@@ -27,5 +28,6 @@ export function currentItemSearchDocs(items: readonly CurrentItem[]): SearchDoc[
         { kind: 'current', itemId: item.id },
         [item.summary, ...item.tags, ...item.entities],
       );
+      return statusLabel ? { ...doc, statusLabel } : doc;
     });
 }

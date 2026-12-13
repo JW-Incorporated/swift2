@@ -9,7 +9,7 @@ import { useScrollLock } from '../lib/useScrollLock';
 import { useBackDismiss } from '../lib/useBackDismiss';
 import { useFocusTrap } from '../moment/lib/useFocusTrap';
 import { formatFullDate } from '@swift2/experience';
-import { CURRENT_ITEM_STATUS_COPY, outletFor } from '@swift2/experience';
+import { CURRENT_ITEM_STATUS_COPY, currentItemHeadline, outletFor } from '@swift2/experience';
 import { eraStyle } from '../lib/theme';
 import { useAppActions } from '../store';
 import { useHost } from '../../host/context';
@@ -114,7 +114,7 @@ export function CurrentItemDetail({
       tabIndex={-1}
       role="dialog"
       aria-modal="true"
-      aria-label={item.headline}
+      aria-label={currentItemHeadline(item)}
       className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-[color:var(--era-bg)]"
       style={eraStyle(era)}
     >
@@ -167,7 +167,7 @@ export function CurrentItemDetail({
           <div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-xl">
             <Image
               src={item.imageUrl!}
-              alt={item.headline}
+              alt={currentItemHeadline(item)}
               fill
               unoptimized={isRemoteUrl(item.imageUrl!)}
               loading="lazy"

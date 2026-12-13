@@ -233,10 +233,10 @@ export const CURRENT_ITEM_STATUS_COPY: Record<CurrentItemStatus, { label: string
   },
 };
 
-/** Which statuses a "This week's news" row names (owner 2026-12-13: a rumor,
- * never `reported` or `confirmed`). `debunked` and `faded` are named too, so a
- * claim that fell through is never listed as plain fact. A Record, so a new
- * status has to be decided here. */
+/** Which statuses are named wherever a live item's headline is printed (owner
+ * 2026-12-13: a rumor, never `reported` or `confirmed`). `debunked` and `faded`
+ * are named too, so a claim that fell through is never printed as plain fact. A
+ * Record, so a new status has to be decided here. */
 const ROW_NAMES_STATUS: Record<CurrentItemStatus, boolean> = {
   rumor: true,
   reported: false,
@@ -245,9 +245,16 @@ const ROW_NAMES_STATUS: Record<CurrentItemStatus, boolean> = {
   faded: true,
 };
 
-/** The label a news row wears, in the words its opened item uses; undefined for none. */
+/** The label a live item's headline wears, in the words the opened item uses; undefined for none. */
 export function currentItemRowLabel(status: CurrentItemStatus): string | undefined {
   return ROW_NAMES_STATUS[status] ? CURRENT_ITEM_STATUS_COPY[status].label : undefined;
+}
+
+/** A live headline for a place that is text only (a link preview, a spoken name):
+ * the label goes first, so no truncation can drop it. */
+export function currentItemHeadline(item: Pick<CurrentItem, 'headline' | 'status'>): string {
+  const label = currentItemRowLabel(item.status);
+  return label ? `${label}: ${item.headline}` : item.headline;
 }
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
