@@ -42,7 +42,7 @@ export function videoOnMessage(message, item) {
 }
 
 const ELSEWHERE = 'a reel is approved only with a ✅ on its own message, the one that holds its video';
-const CHANGED = 'the video file on its message does not have the name or size of this reel, so your ✅ there does not count. Discord may have changed the file. The reel needs a new message: the daily digest sends one, or it comes at once when somebody re-runs the last social-approval-notify run of this PR (GitHub, Actions, "Re-run all jobs"). If the new one is refused too, Discord always changes it and the check in lib/reel-approval.mjs needs a look';
+const CHANGED = 'the video file on its message does not have the name or size of this reel, so your ✅ there does not count. Discord may have changed the file. The reel needs a new message: the daily digest sends one, or it comes at once when somebody starts social-approval-notify for this PR (GitHub, Actions, "Run workflow", the PR number). If the new one is refused too, Discord always changes it and the check in lib/reel-approval.mjs needs a look';
 
 /**
  * The entries of classifyTarget (lib/feedback.mjs) as they count for a reel. Two things are dropped before

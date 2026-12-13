@@ -43,6 +43,7 @@ import { buildPostMessage, groupPosts } from './lib/approval-post.mjs';
 import { isReelItem } from './lib/reel-item.mjs';
 import { buildReelMessage, reelForm } from './lib/reel-approval.mjs';
 import { REEL_PLAN_ACCEPTED } from './lib/reel-policy.mjs';
+import { hasCurrentJudgeRecord } from './judge-target.mjs';
 import { runMain } from '../lib/cli.mjs';
 
 export { DISCORD_MESSAGE_HARD_CAP };
@@ -82,8 +83,11 @@ export function buildApprovalPrompt(pr, drafts, { now = new Date(), headSha, rep
   // loudly, and listed on `.skipped` so the CLI can still fail the run.
   const messages = [];
   const skipped = [];
-  // A reel is never part of another post, and it has no message at all while nobody may approve it.
-  const reels = drafts.filter(isReelItem);
+  // A reel is never part of another post, and it has no message at all while nobody may approve it. It also
+  // waits for the judge, whose scores are a commit of their own: a ✅ from before that commit would not count.
+  const allReels = drafts.filter(isReelItem);
+  const reels = allReels.filter(hasCurrentJudgeRecord);
+  if (reels.length < allReels.length) console.log(`approval-prompt: ${allReels.length - reels.length} reel(s) get their message after the judge.`);
   if (reels.length && !REEL_PLAN_ACCEPTED) console.log(`approval-prompt: ${reels.length} reel(s) get no message; the owner has not accepted the plan for them (docs/social/reels.md).`);
   for (const post of [...groupPosts(drafts.filter((d) => !isReelItem(d))), ...(REEL_PLAN_ACCEPTED ? reels.map((d) => [d]) : [])]) {
     try {

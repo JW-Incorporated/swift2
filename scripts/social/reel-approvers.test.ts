@@ -127,7 +127,7 @@ describe('the owner\'s ✅ on a reel', () => {
   ])('on its own message does nothing when the file has another %s, and he is told that and how to get a new one', async (_n, message) => {
     const result = await poll(reelItem(), [{ marks: ok, ...message }]);
     refused(result);
-    expect(result.said).toMatch(/Discord may have changed the file[\s\S]*re-runs the last social-approval-notify run/);
+    expect(result.said).toMatch(/Discord may have changed the file[\s\S]*starts social-approval-notify for this PR/);
   });
   it('counts on a good message when a broken one could not be deleted, and the stamp names the good one', async () => {
     const broken = { id: '444444444444444444', files: video(reelItem(), { size: 3 }), minute: 5 };

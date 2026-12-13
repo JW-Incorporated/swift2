@@ -48,6 +48,14 @@ describe('social-approval-notify.yml — the already-stamped filter (PR #4139)',
     }
   });
 
+  it('can be started for one PR, on main only, without touching the others', () => {
+    expect(wf).toContain("if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')");
+    const filter = /OPEN=\$\(awk -F '\\t' -v pr="\$ONLY_PR" '([^']+)' <<<"\$OPEN"\)/.exec(wf)?.[1];
+    const only = (pr: string) => execFileSync('awk', ['-F', '\t', '-v', `pr=${pr}`, String(filter)], { input: '12\tu12\ts\tb\n2\tu2\ts\tb\n', encoding: 'utf8' }).trim();
+    expect(only('2')).toBe('2\tu2\ts\tb');
+    expect(only('7')).toBe('');
+  });
+
   const hasJq = (() => { try { execFileSync('jq', ['--version']); return true; } catch { return false; } })();
   it.skipIf(!hasJq)('recognises a real approved news photo in BOTH jobs: `extraSlot` is signed, so it must reach the filter', () => {
     const posted = readFileSync(join(ROOT, 'social', 'posted', 'heartbeat-event-news-carly-simon-gma-tribute-2026-12-11-x.json'), 'utf8');

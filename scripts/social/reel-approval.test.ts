@@ -6,9 +6,10 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildApprovalPrompt, sendApprovalPrompt } from './approval-prompt.mjs';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
+import { buildJudgeRecord } from './lib/judge-rubric.mjs';
 import { contentHash, signApproval } from './lib/queue.mjs';
 import { ownerApproved, treeReelRefusal } from './lib/reel-approval.mjs';
-import { reelDeadline } from './lib/reel-item.mjs';
+import { judgedContent, reelDeadline } from './lib/reel-item.mjs';
 import { filterAlreadyStamped, makeGitState } from './lib/stamp-health.mjs';
 import { makeFakeGit } from './lib/fake-git.test-helper';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
@@ -116,7 +117,9 @@ describe('in Tree\'s workflow', () => {
 
 describe('the message to the owner', () => {
   const draft = () => ({ file: FILE, ...reelItem() });
-  const build = (d: unknown = draft()) => buildApprovalPrompt(PR as never, [d] as never, { headSha: SHA } as never) as unknown as { content: string; embeds: { url: string }[]; reel: object }[] & { skipped: unknown[] };
+  /** With the judge's scores for exactly this reel, as its commit on the draft branch leaves it. */
+  const judged = (d: object) => ({ ...d, critique: { judge: buildJudgeRecord({ model: 'm', scores: {}, body: judgedContent(d as never), at: '' } as never) } });
+  const build = (d: object = draft(), ready = judged(d)) => buildApprovalPrompt(PR as never, [ready] as never, { headSha: SHA } as never) as unknown as { content: string; embeds: { url: string }[]; reel: object }[] & { skipped: unknown[] };
   const discord = (size = REEL_BYTES.length) => vi.fn<(url: string, init: { body: FormData }) => Promise<Response>>(async () => Response.json({ id: '1', embeds: [{}], attachments: [{ size }] }));
   const send = (messages: unknown, fetchImpl: unknown, download = async () => REEL_BYTES) => sendApprovalPrompt(messages as never, { webhook: 'https://discord/w', fetchImpl, download } as never);
 
@@ -155,10 +158,16 @@ describe('the message to the owner', () => {
   });
   it('is never part of another post, and is not sent at all before the owner accepts the plan', () => {
     const photos = ['instagram', 'x'].map((platform) => ({ file: `social/queue/p-${platform}.json`, platform, body: 'b', campaign: 'c', scheduledAt: '2026-12-20T00:00:00Z', media: ['/social/a.jpg'] }));
-    const all = () => buildApprovalPrompt(PR as never, [...photos, { ...draft(), campaign: 'c' }] as never, { headSha: SHA } as never) as unknown as { embeds: { url: string }[]; reel?: object }[];
+    const all = () => buildApprovalPrompt(PR as never, [...photos, judged({ ...draft(), campaign: 'c' })] as never, { headSha: SHA } as never) as unknown as { embeds: { url: string }[]; reel?: object }[];
     expect(all().map((m) => [decodeURIComponent(m.embeds[0].url).split('files=')[1], Boolean(m.reel)])).toEqual([['social/queue/p-x.json,social/queue/p-instagram.json', false], [FILE, true]]);
     plan.accepted = false;
     expect(all()).toHaveLength(1);
+  });
+
+  it('waits for the judge: his ✅ would not count for the commit that brings the scores', () => {
+    expect(build(draft(), draft() as never)).toHaveLength(0);
+    expect(build(draft(), { ...judged(draft()), body: 'changed after the judge' } as never)).toHaveLength(0);
+    expect(build()).toHaveLength(1);
   });
 
   it('is refused, not cut, for a caption that does not fit or a reel that is not sound', () => {
