@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { renderToString } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { CURRENT_ERA_ID } from '@swift2/experience';
 import { fromBakedCore } from '@swift2/experience/reader-snapshot';
 import { eraVideoFeed } from '@swift2/content-enrichment';
@@ -45,6 +45,10 @@ function onlyEra(keep: string): Mods {
  * byte-identical, so no differing-region allowlist is needed.
  */
 describe('reader first-render HTML depends only on the current era', () => {
+  // One instant for every render: the scrubber snaps "now" to 5-minute steps, so
+  // two renders either side of a step differ (red main run 43632298321, at 19:35:00).
+  vi.useFakeTimers({ toFake: ['Date'] });
+  afterAll(() => void vi.useRealTimers());
   const full = html(bakedModules());
 
   it('is byte-identical with the full corpus and with the current era alone', () => {

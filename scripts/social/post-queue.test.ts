@@ -163,8 +163,8 @@ function stubFetch(response: StubResponse) {
  * URL-aware stub for the full Instagram flow, which is now five possible
  * distinct calls: the deploy-lag HEAD preflight, POST /media (container),
  * GET the container's status_code (lib/ig-container.mjs's readiness poll),
- * POST /media_publish, and — when FB_PAGE_ID is set — POST /photos for the
- * Facebook Page cross-post. Keyed by URL/method rather than by call order so
+ * POST /media_publish, and — when FB_PAGE_ID is set — the GET that exchanges
+ * the token for a Page token and POST /photos for the Facebook Page cross-post. Keyed by URL/method rather than by call order so
  * a test asserting on one step doesn't have to know how many calls the
  * others make (the status poll in particular may run more than once).
  */
@@ -173,7 +173,8 @@ function stubIgFetch(steps: {
   container?: StubResponse;
   status?: StubResponse;
   publish?: StubResponse;
-  facebook?: StubResponse;
+  pageToken?: StubResponse;
+  facebook?: StubResponse | Error;
 } = {}) {
   const ok = (body: unknown): StubResponse => ({ ok: true, status: 200, body });
   const resolved = {
@@ -181,15 +182,18 @@ function stubIgFetch(steps: {
     container: steps.container ?? ok({ id: 'container-1' }),
     status: steps.status ?? ok({ status_code: 'FINISHED' }),
     publish: steps.publish ?? ok({ id: 'ig-post-1' }),
+    pageToken: steps.pageToken ?? ok({ id: 'dummy-page', access_token: 'dummy-page-token' }),
     facebook: steps.facebook ?? ok({ post_id: 'fb-post-1' }),
   };
-  const spy = vi.fn(async (url: string, init?: { method?: string }) => {
-    let step: StubResponse;
+  const spy = vi.fn(async (url: string, init?: { method?: string; body?: string }) => {
+    let step: StubResponse | Error;
     if (init?.method === 'HEAD') step = resolved.preflight;
+    else if (String(url).includes('/dummy-page?')) step = resolved.pageToken;
     else if (String(url).includes('/media_publish')) step = resolved.publish;
     else if (String(url).includes('/photos')) step = resolved.facebook;
     else if (init?.method === 'POST') step = resolved.container;
     else step = resolved.status;
+    if (step instanceof Error) throw step;
     return toFetchResponse(step);
   });
   vi.stubGlobal('fetch', spy);
@@ -1033,6 +1037,90 @@ describe('post-queue: a Facebook cross-post failure is visible, but never redden
     expect(outcomes[0]).toMatchObject({ kind: 'posted', platform: 'instagram' });
     expect(outcomes[0].facebookUrl).toContain('fb-post-77');
     expect(outcomes[0].facebookError).toBeUndefined();
+  });
+
+  const readPosted = async () => JSON.parse(await readFile(path.join(root, 'social', 'posted', 'a-ig.json'), 'utf-8'));
+  const callsTo = (spy: ReturnType<typeof stubIgFetch>, part: string) => spy.mock.calls.filter(([url]) => String(url).includes(part));
+
+  it('posts to the Page with the exchanged Page token, and to Instagram with the original one (#5820)', async () => {
+    process.env.FB_PAGE_ID = 'dummy-page';
+    const spy = stubIgFetch();
+    await seedQueueItem('a-ig.json', igItem());
+
+    await runPoster();
+
+    expect(callsTo(spy, '/dummy-page?fields=access_token')).toHaveLength(1);
+    expect(JSON.parse(callsTo(spy, '/photos')[0][1]?.body ?? '').access_token).toBe('dummy-page-token');
+    // Unbounded, a hang here could outlive the run before the Instagram post is recorded.
+    expect(callsTo(spy, '/photos')[0][1]).toHaveProperty('signal', expect.any(globalThis.AbortSignal));
+    expect(JSON.parse(callsTo(spy, '/media_publish')[0][1]?.body ?? '').access_token).toBe('dummy-ig-token');
+    const posted = await readPosted();
+    expect(posted.facebookPostId).toBe('fb-post-1');
+    expect(posted).not.toHaveProperty('facebookError');
+  });
+
+  it('still works when IG_ACCESS_TOKEN is itself the Page token', async () => {
+    process.env.FB_PAGE_ID = 'dummy-page';
+    stubIgFetch({ pageToken: { body: { access_token: 'dummy-ig-token' } } });
+    await seedQueueItem('a-ig.json', igItem());
+
+    expect((await runPoster())[0].facebookUrl).toContain('fb-post-1');
+  });
+
+  it.each([
+    ['is refused', { ok: false, status: 400, body: { error: { message: 'Session expired for dummy-ig-token', code: 190 } } }],
+    ['returns no token', { body: { id: 'dummy-page' } }],
+  ])('when the exchange %s: Instagram stays posted once, nothing is sent to the Page, no token leaks', async (_label, pageToken) => {
+    process.env.FB_PAGE_ID = 'dummy-page';
+    const logged = [vi.spyOn(console, 'log'), vi.spyOn(console, 'error')];
+    const spy = stubIgFetch({ pageToken });
+    await seedQueueItem('a-ig.json', igItem());
+
+    const outcomes = await runPoster();
+    await runPoster(); // the next scheduled run has nothing left to send
+
+    expect(process.exitCode).toBe(0);
+    expect(outcomes[0].kind).toBe('posted');
+    expect(outcomes[0].facebookError).toMatch(/^could not get a Page token/);
+    expect(callsTo(spy, '/media_publish')).toHaveLength(1);
+    expect(callsTo(spy, '/photos')).toHaveLength(0);
+    const posted = await readPosted();
+    expect(posted.facebookError).toMatch(/^could not get a Page token/);
+    const seen = JSON.stringify([outcomes, posted, logged.map((l) => l.mock.calls)]) + (await readFile(reportPath, 'utf-8'));
+    expect(seen).not.toMatch(/dummy-(ig|page)-token/);
+  });
+
+  it.each([
+    ['a refusal', { ok: false, status: 400, body: { error: { message: 'bad dummy-page-token dummy-ig-token' } } }, /^the Page rejected the post \(400\)/],
+    ['no answer', new Error('timed out (dummy-page-token)'), /^no clear answer from the Page, the post may be live: timed out/],
+    ['a server error', { ok: false, status: 503, body: { error: { message: 'try later' } } }, /^no clear answer from the Page, the post may be live: HTTP 503/],
+    ['an answer without an id', { body: {} }, /^no clear answer from the Page, the post may be live: HTTP 200/],
+  ])('when the Page post gets %s: the error says so, without a token, and Instagram is not re-sent', async (_label, facebook, expected) => {
+    process.env.FB_PAGE_ID = 'dummy-page';
+    const spy = stubIgFetch({ facebook });
+    await seedQueueItem('a-ig.json', igItem());
+
+    const outcomes = await runPoster();
+    await runPoster();
+
+    expect(outcomes[0].facebookError).toMatch(expected);
+    expect(JSON.stringify([outcomes, await readPosted()])).not.toMatch(/dummy-(ig|page)-token/);
+    expect(callsTo(spy, '/media_publish')).toHaveLength(1);
+    expect(callsTo(spy, '/photos')).toHaveLength(1);
+  });
+
+  it('never backfills: posted records that missed Facebook cause no Graph call', async () => {
+    process.env.FB_PAGE_ID = 'dummy-page';
+    for (const [i, extra] of [{}, { facebookError: 'the Page rejected the post' }].entries()) {
+      await writeFile(
+        path.join(root, 'social', 'posted', `old-${i}-ig.json`),
+        JSON.stringify({ ...igItem({ campaign: `old-${i}` }), postedAt: new Date().toISOString(), platformPostId: `p${i}`, ...extra }),
+      );
+    }
+    const spy = stubIgFetch();
+
+    expect(await runPoster()).toEqual([]);
+    expect(spy).not.toHaveBeenCalled();
   });
 });
 

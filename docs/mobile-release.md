@@ -11,6 +11,11 @@ one release, or reaches neither.** Nobody decides per platform, nobody runs
 a build from a laptop, and a check that does not depend on the pipeline
 proves the two stores are carrying the same thing.
 
+> **Push releases are paused since 2026-12-12** (owner): a merge no longer starts
+> the train while the repo variable `MOBILE_AUTO_RELEASE_ENABLED` is not `true`.
+> Manual dispatch works as before. See
+> [`AUTOMATION.md` "Paused lanes"](AUTOMATION.md#paused-lanes).
+
 ## How a change ships
 
 ```
@@ -233,7 +238,8 @@ Three alert issues exist, because they mean different things:
   merge-base --is-ancestor`). A platform containing it via neither, with the
   commit older than `--main-ahead-hours` (default 6), raises the alert. Flags:
   `--main-ahead-hours <n>`, `--main-ref <ref>` (default `origin/main`). The
-  workflow checks out with `fetch-depth: 0` for the ancestry queries. Any
+  workflow checks out with `fetch-depth: 0` for the ancestry queries. While push
+  releases are paused this state is expected and raises no alert. Any
   other finding wins: exit 1 beats exit 3. Exit 0 closes all three alerts.
 
 Each carries the script output. By code:

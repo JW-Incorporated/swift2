@@ -7,6 +7,13 @@ looks wrong. The engineering spec is
 (Fable-approved, board `swift2`); this doc is the plain-English companion,
 written for card P3-1 (Phase 3, the last build card in that plan).
 
+**Paused 2026-12-12 (owner), until there is an audience:** the awareness lane
+(scan, draft, deliver), the Community Answerer, the reaction poll and the crawl. The crawl's switch was
+already `true`, so it stops only once `COMMUNITY_CRAWL_ENABLED` is set to `false`.
+`community-inbox` and `community-mailer` still run. How to resume each:
+[`AUTOMATION.md` "Paused lanes"](../AUTOMATION.md#paused-lanes). The table below is
+the state they return to.
+
 **Lane status (2026-10-18, founder):**
 
 | Lane | State |
@@ -112,8 +119,8 @@ post. Either way: no link, no site name in the text. The reply earns its place
 by being useful in the thread; if someone asks what the site is, that is the
 moment to talk about it.
 
-How it works, in three workflows (kill switch: repo variable
-`AWARENESS_LANE_ENABLED=false`; unset means on):
+How it works, in three workflows (they run only while the repo variable
+`AWARENESS_LANE_ENABLED` is `true`; unset means paused):
 
 1. The owner-installed home Reddit reader runs hourly, discovers
    threads through public RSS, and enriches at most 20 through anonymous public

@@ -13,8 +13,8 @@
 # when nothing is waiting) and community-awareness-deliver posts each batch to
 # Discord.
 #
-# Kill switch: repo VARIABLE AWARENESS_LANE_ENABLED=false stops all three
-# steps (unset = on). Nothing here posts anywhere; the owner posts every reply.
+# Switch: repo VARIABLE AWARENESS_LANE_ENABLED must be 'true' for any of the
+# three steps to run (unset = paused, since 2026-12-12). Nothing here posts anywhere; the owner posts every reply.
 name: community-awareness-scan
 
 on:
@@ -31,6 +31,8 @@ permissions:
 
 jobs:
   scan:
+    # Paused 2026-12-12 unless AWARENESS_LANE_ENABLED is 'true' (docs/AUTOMATION.md "Paused lanes").
+    if: vars.AWARENESS_LANE_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

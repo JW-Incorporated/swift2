@@ -14,6 +14,10 @@ name: Mobile release train
 # Fires only on `main` (after ci.yml's `build` gate passed on the PR), so
 # there is no separate approval step.
 #
+# Push releases are PAUSED (owner, 2026-12-12): a push releases only while the
+# repo variable MOBILE_AUTO_RELEASE_ENABLED is 'true'. Manual dispatch always
+# works. See docs/AUTOMATION.md "Paused lanes".
+#
 # Steps (each maps to a job of the retired EAS workflow, see the table in
 # docs/mobile-release.md):
 #   plan        fingerprint + existing-build lookup per platform (train-plan.mjs)
@@ -64,6 +68,7 @@ concurrency:
 
 jobs:
   trigger:
+    if: github.event_name == 'workflow_dispatch' || vars.MOBILE_AUTO_RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
     # Hard ceiling (WP0.0, #4771) so a hung EAS wait cannot hold the
     # `mobile-release` concurrency group for GitHub's 360-min default.

@@ -7,8 +7,8 @@
 #   X_API_KEY, X_API_KEY_SECRET, X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET
 #     — from a Read+Write X (Twitter) developer App on @longlivetscom.
 #   IG_ACCESS_TOKEN            — long-lived Meta Graph API token. Also used
-#     for the Facebook Page cross-post below (same Page token, needs the
-#     pages_manage_posts scope added on top of the original Instagram set).
+#     for the Facebook Page cross-post below: the poster exchanges it for a
+#     Page token, which needs the pages_manage_posts scope on this token.
 #   IG_BUSINESS_ACCOUNT_ID     — the linked IG account's numeric Graph ID.
 #   FB_PAGE_ID                 — the linked Facebook Page's numeric ID
 #     (optional: an Instagram post cross-posts to this Page's own feed as a
