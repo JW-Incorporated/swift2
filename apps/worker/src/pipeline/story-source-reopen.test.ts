@@ -115,6 +115,15 @@ describe('re-opening a floor-held story when its evidence improves', () => {
     expect(stories[0]!.extracted_at).toBeNull();
   });
 
+  it('a story only refused outlets carried does not count as cleared: a real source re-opens it, another gossip one does not', async () => {
+    const gossip = [raw('a', 'https://pagesix.com/a', 'unverified'), raw('b', 'https://www.tmz.com/b', 'unverified')];
+    const store = setup(gossip, [raw('c', 'https://radaronline.com/c', 'unverified'), raw('d', 'https://www.reuters.com/d', 'established')]);
+    await attach(store, 'c');
+    expect(stories[0]!.extracted_at).not.toBeNull();
+    await attach(store, 'd');
+    expect(stories[0]!.extracted_at).toBeNull();
+  });
+
   it('never re-opens a story that already has a current_item row (published, significance or quality hold)', async () => {
     items.push({ story_id: STORY });
     const store = setup([raw('a', 'https://gossip.example/a', 'unverified')], [raw('b', 'https://www.reuters.com/b', 'established')]);

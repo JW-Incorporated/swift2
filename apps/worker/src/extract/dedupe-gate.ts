@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { isRefusedSource, withoutRefusedFacts } from '@swift2/shared';
 import type { WorkerClaudeCaller } from '../claude-call';
 import {
   checkSameEvent,
@@ -57,12 +58,12 @@ export async function loadDedupeCandidates(
     headline: row.headline as string,
     summary: row.summary as string,
     detail: (row.detail as string) ?? '',
-    sources: ((row.sources as unknown[]) ?? []).map(storedSourceToCluster),
+    sources: ((row.sources as unknown[]) ?? []).map(storedSourceToCluster).filter((source) => !isRefusedSource(source)),
     imageUrl: (row.image_url as string | null) ?? null,
     heat: (row.heat as number) ?? 0,
     observedOn: (row.observed_on as string | null) ?? null,
     entities: (row.entities as string[] | null) ?? [],
-    facts: (row.facts as ExtractedFact[] | null) ?? null,
+    facts: row.facts ? withoutRefusedFacts(row.facts as ExtractedFact[]) : null,
   }));
 }
 

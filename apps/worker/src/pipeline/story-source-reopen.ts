@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { isRefusedSource } from '@swift2/shared';
 import { sourcesClearFloor } from '../extract/worth-gate';
 import type { ExistingSourceRow, StorySourceStore } from './story-source-store';
 import type { StorySourceRow } from './story-sources';
@@ -17,8 +18,11 @@ export async function reopenNewlyWorthy(
   if (!store.reopenUnpublished) return;
   const before = new Map<string, ExistingSourceRow[]>();
   for (const row of existing) before.set(row.story_id, [...(before.get(row.story_id) ?? []), row]);
+  // Refused outlets never count, so a story only they carried is re-opened by its first real source pair.
+  const clears = (sources: (ExistingSourceRow | StorySourceRow)[]) =>
+    sourcesClearFloor(sources.filter((row) => !isRefusedSource({ name: row.outlet_name, url: row.url })));
   const worthy = [...before].filter(([storyId, prior]) =>
-    !sourcesClearFloor(prior) && sourcesClearFloor(rows.filter((row) => row.story_id === storyId))
+    !clears(prior) && clears(rows.filter((row) => row.story_id === storyId))
   ).map(([storyId]) => storyId);
   if (worthy.length === 0) return;
   const reopened = await store.reopenUnpublished(worthy);

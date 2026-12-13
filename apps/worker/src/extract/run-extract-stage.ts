@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { isRefusedArticle, isRefusedSource, isRefusedUrl, withoutRefusedFacts } from '@swift2/shared';
 import { hasClaudeSubscriptionToken } from '../claude-call';
 import { fetchTopArticleTexts } from '../sources/fetch-article-text';
 import { evaluateSameEventGate, loadDedupeCandidates } from './dedupe-gate';
@@ -41,6 +42,19 @@ const CURRENT_ERA_ID = 'tloas';
 const MAX_CLUSTERS_PER_CYCLE = 50;
 
 export type { ExtractStageResult } from './extract-stage-result';
+
+async function markExtracted(db: SupabaseClient, errors: string[], storyId: string): Promise<void> {
+  const { error } = await db.from('news_story').update({ extracted_at: new Date().toISOString() }).eq('id', storyId);
+  if (error) errors.push(`could not mark story ${storyId} extracted: ${error.message}`);
+}
+
+/** Finished without a row: nothing but a refused outlet supports the story. */
+async function settleRefused(db: SupabaseClient, result: ExtractStageResult, story: PendingStory, sources: readonly ClusterSource[]): Promise<void> {
+  recordV2Hold(result, 'refused_outlets_only');
+  logExtractOutcome('held', 'refused_outlets_only', story.id, story.canonical_title, sources);
+  await recordExtractOutcome(db, result, story.id, 'held', 'refused_outlets_only', { sources });
+  await markExtracted(db, result.errors, story.id);
+}
 
 export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageResult> {
   const result = emptyResult();
@@ -87,10 +101,17 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
     }
     result.clustersConsidered += 1;
     try {
-      const [items, sources] = await Promise.all([
+      const [loadedItems, loadedSources] = await Promise.all([
         loadRawItems(db, story.id),
         loadClusterSources(db, story.id).then((loaded) => resolveClusterSources(db, story.id, loaded)),
       ]);
+      const items = loadedItems.filter((item) => !isRefusedArticle(item));
+      const sources = loadedSources.filter((source) => !isRefusedSource(source));
+      if ((loadedItems.length > 0 && items.length === 0) || (loadedSources.length > 0 && sources.length === 0)) {
+        // Only gossip outlets carry it. Later reports by other outlets re-open it (story-source-reopen.ts).
+        await settleRefused(db, result, story, sources);
+        continue;
+      }
       const clusterItems = items.length > 0
         ? items.map(({ title, snippet }) => ({ title, snippet }))
         : [{ title: story.canonical_title, snippet: story.summary ?? '' }];
@@ -126,7 +147,16 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
         logExtractOutcome('skipped', extracted.skipReason ?? 'unspecified', story.id, story.canonical_title, sources);
         await recordExtractOutcome(db, result, story.id, 'skipped', extracted.skipReason ?? 'unspecified', { sources });
       } else {
-        const currentItem = extracted.currentItem;
+        let currentItem = extracted.currentItem;
+        if (currentItem && hasFacts(currentItem)) {
+          // Another outlet's article can repeat a gossip outlet's claim. f1 is the claim the headline rests on.
+          const facts = withoutRefusedFacts(currentItem.facts);
+          if (facts[0] !== currentItem.facts[0]) {
+            await settleRefused(db, result, story, sources);
+            continue;
+          }
+          currentItem = { ...currentItem, facts };
+        }
         if (writerV2 && currentItem && !hasFacts(currentItem)) {
           result.v2MissingFacts += 1;
           console.warn(`news-worker: story ${story.id} returned a current_item without facts; retrying next cycle`);
@@ -135,7 +165,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           continue;
         }
         const imageUrl = currentItem
-          ? await resolveImageUrl(story.top_image_url, sources)
+          ? await resolveImageUrl(isRefusedUrl(story.top_image_url) ? null : story.top_image_url, sources)
           : undefined;
         let evidenceDocId: string | undefined;
         let theoryImageUrl: string | null | undefined = imageUrl;
@@ -308,11 +338,7 @@ export async function runExtractStage(db: SupabaseClient): Promise<ExtractStageR
           );
         }
       }
-      const { error } = await db
-        .from('news_story')
-        .update({ extracted_at: new Date().toISOString() })
-        .eq('id', story.id);
-      if (error) errors.push(`could not mark story ${story.id} extracted: ${error.message}`);
+      await markExtracted(db, errors, story.id);
     } catch (error) {
       errors.push(`extract failed for story ${story.id}: ${(error as Error).message}`);
     }
