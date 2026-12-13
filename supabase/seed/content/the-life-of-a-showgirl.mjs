@@ -657,7 +657,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Two weeks after the Encore pushed it back to the top, "The Life of a Showgirl" kept going: on the Billboard 200 dated Oct. 24, 2026, it logged a 15th nonconsecutive week at No. 1 — up from 13 when "Patient Zero" debuted atop the Hot 100.\n\nAcross the Atlantic, "Patient Zero" held No. 1 on the Official Singles Chart on Oct. 16 for a third consecutive week. The song had already been her eighth UK No. 1 single when it debuted, and the hat-trick left Taylor the only artist with three UK No. 1 singles in 2026.',
+          'Two weeks after the Encore pushed it back to the top, "The Life of a Showgirl" kept going: on the Billboard 200 dated Oct. 24, 2026, it logged a 15th nonconsecutive week at No. 1 — up from 13 when "Patient Zero" debuted atop the Hot 100.\n\nThe week in between set a record of its own. The album\'s 14th week on top, on the chart dated Oct. 17, was Taylor\'s 100th career week at No. 1 on the Billboard 200, the most of any solo artist. The Beatles are the only other act to reach 100.\n\nAcross the Atlantic, "Patient Zero" held No. 1 on the Official Singles Chart on Oct. 16 for a third consecutive week. The song had already been her eighth UK No. 1 single when it debuted, and the hat-trick left Taylor the only artist with three UK No. 1 singles in 2026.',
         // No `video` field, same reasoning as the 13th-week moment: the
         // official-video frame is a plain credited photo.
         // Distinct-image pass (2026-12-02): the video thumbnail led three
@@ -746,6 +746,32 @@ export default {
             reliability_score: 5,
             notes:
               'Oct. 2, 2026 debut-week report: "Patient Zero" is Taylor\'s eighth UK Number 1 single and her third of 2026.',
+          },
+          // Vault Run 2026-12-13 (Content Shift): the 100-week record, from
+          // current-tier row fdec3496. Billboard and Variety were tollbit-gated
+          // this run; the record rests on the two readable reports below.
+          {
+            outlet: 'RTTNews',
+            url: 'https://www.rttnews.com/story.aspx?Id=3699461',
+            source_title:
+              "Taylor Swift's 'The Life Of A Showgirl' Earns 14th Total Week Atop Billboard 200",
+            publisher: 'RTTNews',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-13',
+            reliability_score: 3,
+            notes:
+              'Oct. 15, 2026; page text read directly. Primary for the 14th week on the chart dated Oct. 17, "Swift\'s 100th career week at No. 1 on the chart", and the soloist record.',
+          },
+          {
+            outlet: 'Minute Mirror',
+            url: 'https://minutemirror.com.pk/taylor-swift-makes-billboard-history-with-100-weeks-at-no-1-643100/',
+            source_title: 'Taylor Swift makes Billboard history with 100 weeks at No. 1',
+            publisher: 'Minute Mirror',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-13',
+            reliability_score: 2,
+            notes:
+              'Oct. 12, 2026; page text read directly. Corroborates the cumulative 100 weeks with the 14th Showgirl week and that she joins the Beatles as the only acts to reach it.',
           },
         ],
       },
@@ -18943,6 +18969,66 @@ export default {
               'Taylor cheering from a suite at Arrowhead Stadium during the Chiefs-Chargers game on Oct. 18, 2026, about six weeks before the SoFi road trip.',
             kind: 'primary',
             focalPoint: '55% 35%',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift (Vault Run 2026-12-13), current-tier row e437aa0e.
+      // Billboard's own list was tollbit-gated; every fact below was read
+      // directly on Complex and the Cox Media Group desk (WSB-TV), which agree.
+      // Complex's "13 weeks atop" count for the tracking window is CUT: it
+      // conflicts with the 14th week on the Oct. 17 chart, which is inside it.
+      // The Top Artists order below No. 1 was not read directly, so it is cut.
+      slug: 'showgirl-billboard-top-artist-2026-year-end',
+      year: 2026,
+      month: 11,
+      day: 30,
+      publishedOn: '2026-12-13',
+      category: 'music',
+      title: "Top Artist of 2026: Taylor's record fifth year-end crown",
+      snippet:
+        'Taylor finished 2026 at No. 1 on the year-end Top Artists chart for a record fifth time, and "The Life of a Showgirl" came in No. 2 among albums.',
+      sourceUrl: 'https://www.complex.com/music/a/alex-ocho/billboard-year-end-charts-2026-ella-langley',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Billboard\'s 2026 year-end charts arrived on Nov. 30, 2026, with Taylor at No. 1 on Top Artists. It is her fifth time finishing a year as Billboard\'s top artist, after 2009, 2015, 2023 and 2024, and no act has done it more. She was also the year\'s top female artist for the fifth year running.\n\nThe rankings cover the weekly charts dated Oct. 25, 2025 through Oct. 17, 2026. "The Life of a Showgirl" finished No. 2 on the year-end Billboard 200, behind Morgan Wallen\'s "I\'m the Problem." On the year-end Hot 100, Ella Langley\'s "Choosin\' Texas" was No. 1 and "The Fate of Ophelia" was No. 5. "The Fate of Ophelia" also finished the year at No. 1 on the Billboard Global 200.',
+        sources: [
+          {
+            outlet: 'Complex',
+            url: 'https://www.complex.com/music/a/alex-ocho/billboard-year-end-charts-2026-ella-langley',
+            source_title: 'Billboard 2026 Year-End: Drake, Ella Langley and Taylor Swift Dominate Charts',
+            publisher: 'Complex',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-13',
+            reliability_score: 4,
+            notes:
+              'By Alex Ocho, Dec. 1, 2026; page text read directly. Primary for the record fifth Top Artist title (2009, 2015, 2023, 2024), the tracking window, Showgirl at No. 2 behind "I\'m the Problem", "Ophelia" at No. 5 on the Hot 100 and atop the global song charts.',
+          },
+          {
+            outlet: 'WSB-TV (Cox Media Group)',
+            url: 'https://www.wsbtv.com/news/trending/billboard-announces-2026s-top-songs/RM553IAQGFBZLA3FZE656M5Q6M/',
+            source_title: 'It’s a wrap: Billboard announces 2026’s top songs',
+            publisher: 'Cox Media Group National Content Desk',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-13',
+            reliability_score: 4,
+            notes:
+              'By Natalie Dreier, Dec. 1, 2026; page text read directly. Independently confirms Top Artist for the fifth time (2009, 2015, 2023, 2024), top female artist for the fifth consecutive year, and the year-end list positions cited.',
+          },
+        ],
+        // Downloaded and viewed 2026-12-13: HTTP 200, image/jpeg, 1600x899.
+        // Complex's lead image for this story, a three-panel collage: Drake,
+        // Ella Langley, and Taylor on the right in a sequinned bodysuit.
+        photos: [
+          {
+            url: 'https://images.complex.com/complex/image/upload/c_crop,h_1081,w_1920,x_0,y_0/q_auto,f_jpg,c_fill,ar_1.78,w_1600/sanity-new/muvhmy2ao01rlu1jab1f',
+            credit: 'Prince Williams/WireImage; Terry Wyatt/WireImage; John Medina/Getty Images, via Complex',
+            caption:
+              'Drake, Ella Langley and Taylor, the collage Complex ran with its report on Billboard\'s 2026 year-end charts.',
+            kind: 'primary',
+            focalPoint: '83% 30%',
           },
         ],
       },
