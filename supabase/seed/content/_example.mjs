@@ -19,6 +19,10 @@ export default {
       // real "August 26, 2019" label instead of just "August 2019". Most
       // items are still month-only — omit rather than guess a day.
       // day: 26,
+      // publishedOn: the day this goes live on the site (today, UTC), NOT the
+      // event date. Drives the homepage's "Updated … · N new this week".
+      // validate:content requires it for events from 2026-12-16 on.
+      // publishedOn: '2026-12-16',
       category: 'fashion',
       // significance (OPTIONAL): 'defining' | 'notable' | omit (routine, the
       // default). An explicit judgment call, not inferred from how many

@@ -240,6 +240,7 @@ export const contentItemSchema = z.object({
     .object({ id: z.string(), label: z.string(), kind: milestoneKindSchema })
     .optional(),
   pullQuote: z.string().optional(),
+  publishedOn: z.string().optional(),
   products: z.array(productSchema).optional(),
 });
 export type ContentItem = z.infer<typeof contentItemSchema>;

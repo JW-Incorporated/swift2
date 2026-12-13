@@ -39,6 +39,7 @@ import {
 import { runMain } from './lib/cli.mjs';
 import { baseMomentId, claimMomentId } from './lib/moment-ids.mjs';
 import { loadTree, storyNamesByRow } from './lib/seed-moments.mjs';
+import { publishedOnFrom } from './lib/published-on.mjs';
 
 // slugify now lives in the dependency-free shared module (so the content-engine
 // can import it without @supabase/supabase-js); re-exported here because
@@ -421,6 +422,7 @@ export function addItem(
     hiddenClue,
     milestone,
     pullQuote,
+    publishedOn,
   },
 ) {
   const eraId = SLUG_TO_ERA_ID[eraSlug] ?? eraSlug;
@@ -497,6 +499,7 @@ export function addItem(
     milestone: milestoneFrom(milestone, slug),
     // Thread-card pull-quote (stage 3): a caption/lyric/statement string.
     pullQuote: typeof pullQuote === 'string' && pullQuote.trim() ? pullQuote.trim() : undefined,
+    publishedOn: publishedOnFrom(publishedOn),
     relatedIds: relatedIdsFrom(relatedIds),
     threadIds: threadIdsFrom(threadIds),
     significance: significanceFrom(significance),
@@ -679,6 +682,7 @@ export function seedItemToInput(item) {
     hiddenClue: item.hiddenClue ?? null,
     milestone: item.milestone ?? null,
     pullQuote: item.pullQuote ?? null,
+    publishedOn: item.publishedOn ?? null,
   };
 }
 
@@ -756,6 +760,7 @@ export function buildOutputSource(byEra) {
   lines.push('  hiddenClue?: HiddenClue;');
   lines.push('  milestone?: { id: string; label: string; kind: MilestoneKind };');
   lines.push('  pullQuote?: string;');
+  lines.push('  publishedOn?: string;');
   lines.push('  relatedIds?: string[];');
   lines.push('  threadIds?: LensId[];');
   lines.push("  significance?: 'defining' | 'notable';");
@@ -822,6 +827,9 @@ export function buildOutputSource(byEra) {
       }
       if (it.pullQuote) {
         lines.push(`      pullQuote: ${esc(it.pullQuote)},`);
+      }
+      if (it.publishedOn) {
+        lines.push(`      publishedOn: ${esc(it.publishedOn)},`);
       }
       if (it.relatedIds && it.relatedIds.length) {
         lines.push(`      relatedIds: [${it.relatedIds.map(esc).join(', ')}],`);

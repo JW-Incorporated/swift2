@@ -526,6 +526,11 @@ export interface ContentItem {
    */
   pullQuote?: string;
   /**
+   * Day the moment went live on the site (YYYY-MM-DD, UTC), not the event's
+   * date. Feeds the masthead's freshness line; absent on older moments.
+   */
+  publishedOn?: string;
+  /**
    * Shoppable products worn in this moment (fashion moments, mostly) — the
    * exact garments with direct retailer product pages. Rendered as the
    * "Shop the look" block in MomentDetail, always linked through
