@@ -7,6 +7,22 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — The homepage "Updated" line counts curated moments by the day they went live
+
+**Decision (owner asked for it, reversible).** "Updated N ago · N new this week" now covers both lanes: live items and the current era's curated moments. A moment carries `publishedOn` (YYYY-MM-DD, UTC), the day it went live, and counts by that date, never by its event date.
+- **A backfilled old story never counts.** A moment whose event is more than 30 days older than its `publishedOn` moves neither the "Updated" label nor the count.
+- **One story counts once.** A live item that shares a source link with a counted moment is not counted again.
+- **No time is invented.** The date has no hour, so a curated update reads "today", "yesterday" or "N days ago".
+- **Enforced.** `validate:content` requires `publishedOn` on any moment whose event is dated 2026-12-16 or later, and rejects a future date or one before the event. Moments from December 1 on were stamped from the commit that first put them on `main`.
+
+**Why.** The line read only the live feed. On 12 December it said "Updated 4 days ago · 2 new this week" although five curated moments had gone live in the previous three days. Nothing on a moment recorded when it was published.
+
+**Alternatives.** Read git history at build time (Vercel's clone is shallow). Use the event date (undercounts a story written up late, and gives no publish time). Use the build stamp (any code deploy would read as news).
+
+**Reversal.** Revert the commit; the field is optional everywhere.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.
