@@ -63,6 +63,30 @@ async function run(drafts: (WriterAttempt | WriterResult)[], judges: { d0?: unkn
   return { result, write, judgeFn, judgedBodies: judgeFn.mock.calls.map((c) => c[1].body) };
 }
 
+describe('a song that only qualified for the Oscars', () => {
+  const facts: ComposeInput['facts'] = [{ id: 'f1', claim: 'Her song qualified in the Oscars Best Original Song race.', attribution: 'TheWrap', confidence: 'reported' }];
+  const NOMINATED = 'The song is nominated for an Oscar.';
+  const compose = async (bodies: WriterAttempt[]) => {
+    const write = vi.fn();
+    for (const d of bodies) write.mockResolvedValueOnce({ status: 'ok', draft: d });
+    const judgeFn = vi.fn(async () => PASS);
+    const result = await composePost({ writer: store, judge: store, write: write as never, judgeFn: judgeFn as never, env: {}, draftChecks: true }, { ...INPUT, facts });
+    return { result, write };
+  };
+  const nominated = () => draft([], `${LEAD} ${NOMINATED}`);
+
+  it('is sent back when the draft says nominated, with the word to use', async () => {
+    const { result, write } = await compose([nominated(), draft()]);
+    expect(write.mock.calls[1]![1].rewriteReasons).toEqual([expect.stringMatching(/^oscar_not_nominated: "nominated for an Oscar" .*qualified, eligible or shortlisted/)]);
+    expect(result.status).toBe('ok');
+  });
+
+  it('is held when the rewrite still says nominated, even if the judge would pass it', async () => {
+    const { result } = await compose([nominated(), nominated()]);
+    expect(result).toMatchObject({ status: 'hold', reason: 'writing_quality:oscar_not_nominated' });
+  });
+});
+
 describe('advisory checks (stock closer, said-to hedge): can improve a post, never hold one', () => {
   it('D1 passes: the rewrite is published, and its feedback named the check and the matched text', async () => {
     const d0 = draft([CLOSER]);
