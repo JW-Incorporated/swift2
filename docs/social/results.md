@@ -6,7 +6,7 @@ Three things that run on their own, with no AI and no write to any platform:
 2. **Summary.** `scripts/social/weekly-scorecard.mjs`: a reel block under the weekly scorecard, so it is in Tree's Monday report and in #longlive-tree. No reels yet, no block.
 3. **Alarm.** `scripts/watchdog/check-social-engine.mjs`, daily in `watchdog.yml`.
 
-`scripts/social/lib/reel-records.mjs` is the only file that reads the reel lane's records. Those are append-only; nothing here changes or deletes one.
+`scripts/social/lib/reel-records.mjs` is the only file that reads the reel lane's records. Those are final; nothing here changes or deletes one. A piece that is still being retried has no record on `main`, so it counts as waiting.
 
 ## Which numbers
 
@@ -79,7 +79,7 @@ One title per problem. It opens once and closes itself, by the same route as the
 | Alert | When |
 |---|---|
 | No reel published | 48 hours without a reel although one was approved and due all that time |
-| Failing, per platform | three tries in a row failed there since the last success |
+| Failing, per platform | three tries failed there since the last success. Seen when a piece is given up, so on the third try of one piece |
 | Reached nobody, per platform | the last five reels, each at least 72 hours old, have a real 0. A missing number is not a 0 |
 | Access key ends soon | 10 days before the Meta key or its data access ends, or after |
 | Numbers not read | the snapshot has not landed for 72 hours although reels are out |

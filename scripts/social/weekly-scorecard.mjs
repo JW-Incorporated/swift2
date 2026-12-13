@@ -142,8 +142,7 @@ export function buildScorecard({ now = Date.now(), postedDir, failedDir, metrics
   const postEngagement = buildEngagementSummary(postsMetricsDir); // Tree Overhaul T3
 
   const posts = countPostsByPlatformSince(posted, now, WEEK_HOURS);
-  // A reel that is still being tried has a record here too; those are in the reel summary.
-  const failedRecent = failed.filter((f) => f.mediaKind !== 'reel').filter((f) => {
+  const failedRecent = failed.filter((f) => {
     // Real shape (social/failed/*.json): lastAttemptAt is the field that
     // actually exists; scheduledAt as a fallback for a record that somehow
     // lacks it rather than dropping it from the count silently.

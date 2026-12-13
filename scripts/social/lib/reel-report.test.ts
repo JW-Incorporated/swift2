@@ -70,16 +70,16 @@ describe('from the files to the scorecard', () => {
   const item = (over: object) => ({ mediaKind: 'reel', reelId: 'a-b', format: 'site-cut', campaign: 'thread:x:y', video: { durationSec: 15 }, scheduledAt: new Date(ago(5)).toISOString(), ...over });
   const live = item({ platform: 'instagram', platformPostId: '11', postedAt: new Date(ago(4)).toISOString(), url: 'https://x' });
 
-  it('groups any number of records per piece and platform, whatever the files are called', () => {
-    put('failed/a-b--tiktok.json', item({ platform: 'tiktok', state: 'retrying', attempts: 1, lastAttemptAt: new Date(ago(4)).toISOString(), failureReason: 'one' }));
-    put('failed/a-b--tiktok--2.json', item({ platform: 'tiktok', state: 'failed', attempts: 2, lastAttemptAt: new Date(ago(3)).toISOString(), failureReason: 'two' }));
-    put('failed/a-b--instagram.json', item({ platform: 'instagram', attempts: 1, lastAttemptAt: new Date(ago(4.5)).toISOString() }));
+  it('reads final records by what is in them, whatever the files are called', () => {
+    put('failed/a-b--tiktok.json', item({ platform: 'tiktok', attempts: 3, failedAt: new Date(ago(3)).toISOString(), failureReason: 'failed 3 time(s): no' }));
+    put('failed/a-b--instagram.json', item({ platform: 'instagram', attempts: 1, failedAt: new Date(ago(4.5)).toISOString() }));
     put('posted/whatever.json', live);
     put('posted/photo.json', { platform: 'instagram', mediaKind: 'photo', postedAt: new Date(ago(1)).toISOString() });
     put('posted/broken.json', '{');
     const { published, troubles } = readReels(root);
     expect(published).toMatchObject([{ reelId: 'a-b', platform: 'instagram', postId: '11', format: 'site-cut', durationSec: 15 }]);
-    expect(troubles).toMatchObject([{ platform: 'tiktok', tries: 2, reason: 'two' }]);
+    expect(troubles).toMatchObject([{ platform: 'tiktok', tries: 3, reason: 'failed 3 time(s): no' }]);
+    expect(troubles).toHaveLength(1);
   });
   it('changes no file', () => {
     put('posted/a.json', live);
@@ -90,13 +90,13 @@ describe('from the files to the scorecard', () => {
   });
   it('puts the summary under the scorecard and keeps reels out of the photo numbers', () => {
     put('posted/a-b--instagram.json', live);
-    put('failed/a-b--tiktok.json', item({ platform: 'tiktok', state: 'retrying', attempts: 1, lastAttemptAt: new Date(ago(2)).toISOString() }));
+    put('failed/a-b--tiktok.json', item({ platform: 'tiktok', attempts: 3, failedAt: new Date(ago(2)).toISOString() }));
     const numbers = { postId: '11', platform: 'instagram', mediaKind: 'reel', campaign: 'thread:x:y', postedAt: live.postedAt, reach: 999, views: 1200, avg_watch_sec: 9, like_count: 7, comments_count: 0, status: {} };
     put('metrics/posts/2026-12/11.json', numbers);
     const s = (d: string) => path.join(root, 'social', d);
     const card = buildScorecard({ now: END, postedDir: s('posted'), failedDir: s('failed'), metricsDir: s('metrics'), feedbackDir: s('feedback'), postsMetricsDir: s('metrics/posts'), reelsRoot: root } as never);
     const out = renderScorecard(card as never);
-    expect(out).toContain('**Failed posts this week:** 0');
+    expect(out).toContain('**Failed posts this week:** 1');
     expect(out).toContain('Instagram (1 piece): typical reach 999');
     expect(card.postEngagement.totalPosts).toBe(0);
     const report = buildPerformanceReport({ posted: [live], postMetrics: [numbers], ledgerRows: [], window } as never);
