@@ -71,28 +71,40 @@ export async function reelEvidence(item, { download = downloadReel, inspect = in
 const strip = (value) => String(value ?? '').replace(/<\/?(?:caption|reference)>/gi, '');
 
 /** Same result shape as judgeCaption: `{ status: 'ok', scores, reasons }`, or a status that writes no record. */
-export async function judgeReel(item, { claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), evidence = reelEvidence } = {}) {
+export const judgeReel = (item, { evidence = reelEvidence, ...options } = {}) =>
+  askVisualJudge(item, {
+    ...options,
+    evidence,
+    noun: 'reel',
+    prompt: REEL_PROMPT,
+    shapeOf: () => validateReelItem(item).filter((f) => /^(body|onScreenText|sources|video)/.test(f)),
+    platform: () => `short video for ${item.targets.join(', ')}; ${item.video.durationSec} seconds`,
+    words: () => `ON-SCREEN TEXT:\n${item.onScreenText.join('\n')}`,
+  });
+
+/** One post the judge looks at: two sheets of pictures, the caption, its words on screen and its stories. */
+export async function askVisualJudge(item, { claude = callClaude, model = JUDGE_MODEL, now = () => new Date(), evidence, noun, prompt, shapeOf = () => [], platform, words }) {
   let proof;
   try {
     proof = await evidence(item);
-    const shape = validateReelItem(item).filter((f) => /^(body|onScreenText|sources|video)/.test(f));
+    const shape = shapeOf();
     if (shape.length) throw new Error(shape.join(' '));
     if (proof.sheets?.length !== SHEETS || proof.sheets.some((s) => !s?.length)) throw new Error('the frames are incomplete');
     const lost = item.sources.filter((id) => !proof.sourceText.includes(`STORY ${id}:\n`));
     if (lost.length) throw new Error(`no text for ${lost.join(', ')}`);
   } catch (err) {
-    return { status: 'invalid', reason: `the reel could not be shown to the judge: ${err.message ?? err}` };
+    return { status: 'invalid', reason: `the ${noun} could not be shown to the judge: ${err.message ?? err}` };
   }
   const response = await claude({
     caller: 'social-draft-judge',
     priority: 'P1',
     model,
-    system: `${REEL_PROMPT}\nReturn only JSON matching the required schema.`,
+    system: `${prompt}\nReturn only JSON matching the required schema.`,
     user: [
       `TODAY (UTC): ${now().toISOString().slice(0, 10)}`,
-      `PLATFORM: short video for ${item.targets.join(', ')}; ${item.video.durationSec} seconds`,
+      `PLATFORM: ${platform()}`,
       '<caption>', strip(item.body), '</caption>',
-      '<reference>', strip(`ON-SCREEN TEXT:\n${item.onScreenText.join('\n')}\n\n${proof.sourceText}`), '</reference>',
+      '<reference>', strip(`${words()}\n\n${proof.sourceText}`), '</reference>',
     ].join('\n'),
     schema: REEL_JUDGE_SCHEMA,
     images: proof.sheets.map((buffer) => ({ buffer, mimeType: 'image/jpeg' })),

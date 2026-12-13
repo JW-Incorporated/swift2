@@ -29,19 +29,19 @@ const UPLOAD_MS = 180_000;
 const POLL = { timeoutMs: 300_000, intervalMs: 10_000 };
 
 const ambiguous = (message) => Object.assign(new Error(message), { ambiguous: true });
-const missingOf = (names) => (env) => names.filter((n) => !env[n]);
+export const missingOf = (names) => (env) => names.filter((n) => !env[n]);
 /** A platform's clock may differ a little from ours. */
 const CLOCK_SLACK_MS = 2 * 60_000;
 const MAX_PAGES = 20;
 
-async function graphGet(pathAndQuery, token) {
+export async function graphGet(pathAndQuery, token) {
   const res = await fetch(`${GRAPH}/${pathAndQuery}`, { headers: { Authorization: `Bearer ${token}` }, signal: globalThis.AbortSignal.timeout(READ_MS) });
   const { json, text } = await parseResponse(res);
   if (!res.ok) throw new Error(`Graph answered ${res.status}: ${scrub(text, token)}`);
   return json;
 }
 
-async function graphPost(path, token, body, what) {
+export async function graphPost(path, token, body, what) {
   const res = await fetch(`${GRAPH}/${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -66,7 +66,7 @@ async function ruploadBytes(uri, token, bytes) {
   if (!res.ok || json.success !== true) throw new Error(`video upload failed (${res.status}): ${scrub(text, token)}`);
 }
 
-async function settled(look) {
+export async function settled(look) {
   try {
     return await look();
   } catch (err) {
@@ -78,7 +78,7 @@ async function settled(look) {
  * Every entry of a newest-first Graph list since the piece could first be sent.
  * Throws when it cannot look that far back: a search with a hole proves nothing.
  */
-async function listSince(query, timeOf, item, token, what) {
+export async function listSince(query, timeOf, item, token, what) {
   const since = Date.parse(item.scheduledAt) - CLOCK_SLACK_MS;
   const found = [];
   let after = '';
@@ -96,7 +96,17 @@ async function listSince(query, timeOf, item, token, what) {
   throw new Error(`${what} could not be read back to ${item.scheduledAt}`);
 }
 
-const igAuth = ({ env }) => ({ token: env.IG_ACCESS_TOKEN, user: env.IG_BUSINESS_ACCOUNT_ID });
+export const igAuth = ({ env }) => ({ token: env.IG_ACCESS_TOKEN, user: env.IG_BUSINESS_ACCOUNT_ID });
+
+/** After an unclear Instagram publish: the account first, then what the container says of itself. */
+export const settleContainer = (find) => (ctx, { containerId }) =>
+  settled(async () => {
+    const found = await find(ctx);
+    if (found.state === 'live') return found;
+    const { status_code: status } = await graphGet(`${containerId}?fields=status_code`, igAuth(ctx).token);
+    if (status === 'PUBLISHED') return { state: 'live', id: null, url: null };
+    return ['FINISHED', 'ERROR', 'EXPIRED'].includes(status) ? { state: 'absent' } : { state: 'unknown', reason: `the container is ${status ?? 'without a status'}` };
+  });
 
 export const instagram = {
   missing: missingOf(['IG_ACCESS_TOKEN', 'IG_BUSINESS_ACCOUNT_ID']),
@@ -139,17 +149,10 @@ export const instagram = {
     const url = await graphGet(`${id}?fields=permalink`, token).then((r) => r.permalink ?? null, () => null);
     return { id, url };
   },
-  settle: (ctx, { containerId }) =>
-    settled(async () => {
-      const found = await instagram.find(ctx);
-      if (found.state === 'live') return found;
-      const { status_code: status } = await graphGet(`${containerId}?fields=status_code`, igAuth(ctx).token);
-      if (status === 'PUBLISHED') return { state: 'live', id: null, url: null };
-      return ['FINISHED', 'ERROR', 'EXPIRED'].includes(status) ? { state: 'absent' } : { state: 'unknown', reason: `the container is ${status ?? 'without a status'}` };
-    }),
+  settle: settleContainer((ctx) => instagram.find(ctx)),
 };
 
-const pageToken = ({ env }) => makeGraph({ token: env.IG_ACCESS_TOKEN }).exchangePageToken(env.FB_PAGE_ID);
+export const pageToken = ({ env }) => makeGraph({ token: env.IG_ACCESS_TOKEN }).exchangePageToken(env.FB_PAGE_ID);
 const fbUrl = (id) => `https://www.facebook.com/reel/${id}`;
 
 /** live | absent | unknown from a Page video's `status`. Anything not clearly one of the first two is unknown. */

@@ -5,7 +5,7 @@
 //
 // Leaf module: lib/queue.mjs imports it for the signed payload, so nothing here
 // may import the queue.
-import { REEL_ID_RE, REEL_TIMINGS, reelDeadline } from './reel-item.mjs';
+import { REEL_ID_RE, REEL_TIMINGS } from './reel-item.mjs';
 
 export const CAROUSEL_KIND = 'carousel';
 export const CAROUSEL_TARGETS = ['instagram', 'facebook'];
@@ -22,7 +22,6 @@ const isText = (v) => typeof v === 'string' && v.trim() !== '';
 
 export const isCarouselItem = (item) => item?.mediaKind === CAROUSEL_KIND;
 export const slidePath = (pieceId, index) => `${CAROUSEL_PREFIX}${pieceId}/${index + 1}.jpg`;
-export const carouselDeadline = reelDeadline;
 export const factSlides = (item) => item.slides.filter((s) => s.kind === 'fact');
 
 export function carouselSignedFields(item) {
@@ -38,9 +37,6 @@ export function carouselSignedFields(item) {
 
 /** Every word on the slides, in order. */
 export const slideLines = (item) => item.slides.map((s, i) => `${i + 1}. ${[s.kicker, s.title, s.note].filter(Boolean).join(' | ')}`);
-
-/** What the judge scored, as one string. */
-export const judgedCarousel = (item) => JSON.stringify(['carousel', item.body, item.slides, item.sources]);
 
 /** Shape findings; `[]` when it is sound. Whether the words are true is lib/carousel-facts.mjs. */
 export function validateCarouselItem(item, { file } = {}) {

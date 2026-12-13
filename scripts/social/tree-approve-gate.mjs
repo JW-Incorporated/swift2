@@ -18,7 +18,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { cardSidecarPath } from './lib/draft-taste.mjs';
-import { isReelItem } from './lib/reel-item.mjs';
+import { hasOwnLane, isReelItem } from './lib/reel-item.mjs';
 import { isTreeDraftRef } from './lib/tree-draft-ref.mjs';
 
 export const TREE_DISPATCHERS = ['sffan15-sys'];
@@ -129,8 +129,9 @@ export function evaluateGate({ actor, pr, commitAuthors, changes, drafts }) {
       fail(`${q}: not a readable JSON object`);
       continue;
     }
-    // Open decision of the owner: may Tree approve reels? Until he says so, no (docs/social/reels.md).
+    // Open decision of the owner: may Tree approve reels and carousels? Until he says so, no (docs/social/reels.md).
     if (isReelItem(item)) fail(`${q}: a reel is not approved by this workflow; nobody has decided yet that it may be`);
+    else if (hasOwnLane(item)) fail(`${q}: a carousel is not approved by this workflow; nobody has decided yet that it may be`);
     for (const m of referencedMedia(item)) referenced.add(m);
   }
   for (const m of mediaFiles) {

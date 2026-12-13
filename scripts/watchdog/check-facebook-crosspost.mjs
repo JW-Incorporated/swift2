@@ -32,8 +32,8 @@ export function readInstagramRecords(dir = POSTED_DIR) {
       continue;
     }
     const ms = Date.parse(data?.postedAt ?? '');
-    // A reel goes to the Page as its own post, so it says nothing about the photo copy.
-    if (data?.platform === 'instagram' && data.mediaKind !== 'reel' && !Number.isNaN(ms)) records.push({ ...data, name, ms });
+    // A reel or a carousel goes to the Page as its own post, so it says nothing about the photo copy.
+    if (data?.platform === 'instagram' && !['reel', 'carousel'].includes(data.mediaKind) && !Number.isNaN(ms)) records.push({ ...data, name, ms });
   }
   return records.sort((a, b) => b.ms - a.ms);
 }
