@@ -4,7 +4,7 @@
 import { ENTITIES } from '../links/entities.mjs';
 import { plain } from '../links/text.mjs';
 
-const ABBREVIATIONS = new Set('no nos vs jr sr mr mrs ms dr prof st mt ft feat co inc ltd corp bros dept est approx etc vol pt ed jan feb mar apr jun jul aug sep sept oct nov dec mon tue tues wed thu thur thurs fri sat sun'.split(' '));
+const ABBREVIATIONS = new Set('no nos vs jr sr mr mrs ms dr prof st mt ft feat co inc ltd corp bros dept est approx ca cf al ave blvd rd etc vol pt ed jan feb mar apr jun jul aug sep sept oct nov dec mon tue tues wed thu thur thurs fri sat sun'.split(' '));
 /** Names that carry their own mark: "ME!", "...Ready for It?", "Yahoo!". */
 const MARKED_NAMES = /^(?:ME|It|Yahoo|Jeopardy)[!?]$/;
 
@@ -50,9 +50,19 @@ export const wordsOf = (text) => lower(text).match(/[\p{L}\p{N}']+/gu) ?? [];
 /** Every number in `text`, words and digits alike, as digits; "million" and the like as themselves. */
 export const numbersIn = (text) => [...(lower(text).match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(/,/g, '')), ...(lower(text).match(/\p{L}+/gu) ?? []).map(spelled).filter(Boolean)];
 
-const CLAIM = /\b(?:biggest|largest|highest|greatest|longest|youngest|oldest|fastest|first|last|only|every|everyone|nobody|never|always|ever|most|records?|all[- ]time|in history|unprecedented|sold[- ]out)\b/g;
+const CLAIM = /\b(?:biggest|largest|highest|greatest|longest|youngest|oldest|fastest|first|last|only|every|everyone|nobody|never|always|ever|most|records?|all[- ]time|unprecedented|sold[- ]out|best|loudest|brightest|no one else|unlike any(?: other)?|top|history)\b/g;
 /** The big claims a text makes, each in one spelling. */
 export const claimsIn = (text) => [...new Set((lower(text).match(CLAIM) ?? []).map((c) => c.replace('-', ' ').replace('records', 'record')))];
+
+/** Other ways a story says the same. A quote that binds a claim holds the claim itself or one of these. */
+const EQUALS = { first: ['opens', 'opening', 'kicks off', 'debut', 'debuts'], last: ['final', 'closes', 'closing', 'ends'], biggest: ['largest'], largest: ['biggest'], 'sold out': ['sells out', 'sellout'], 'no one else': ['only'], only: ['no one else'] };
+const QUOTE_WORDS = 3;
+/** Does `quote` stand in `told`, long enough to mean something, and does it carry the claim `word`? */
+export function carriesClaim(quote, word, told) {
+  const words = wordsOf(quote);
+  const line = ` ${words.join(' ')} `;
+  return words.length >= QUOTE_WORDS && ` ${wordsOf(told).join(' ')} `.includes(line) && (claimsIn(quote).includes(word) || (EQUALS[word] ?? []).some((e) => line.includes(` ${e} `)));
+}
 
 const bare = (word) => word.toLowerCase().replace(/’/g, "'").replace(/'s$|'$/, '');
 /** Capitalised words that do not open a sentence or a line. */
