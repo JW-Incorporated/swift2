@@ -11,16 +11,20 @@ import { entriesWithVerify } from './auto-close.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CHECKABLE = /\b(secret|variable)\b.*\b(exists?|set|present|added|equals?)\b|\b(PR|pull request|issue)\s*#?\d+\b.*\b(merged|closed)\b|\bworkflow\b.*\b(green|passes|succeeds|succeeded)\b|\b[\w-]+\.ya?ml\b.*\b(green|passes|succeeds)\b/i;
+const ENV_SECRET = /\benvironment secrets?\b/i;
 
 /** Pure: warning strings for an open file's text. */
 export function warnings(openMd) {
   const out = [];
   for (const e of entriesWithVerify(openMd)) {
     if (e.verifyText !== null && !e.verify) {
-      out.push(`#${e.number}: verify line is not a recognized kind (secret-exists, variable-equals, pr-merged, issue-closed, workflow-green)`);
+      out.push(`#${e.number}: verify line is not a recognized kind (secret-exists, variable-equals, pr-merged, pr-closed, issue-closed, workflow-green)`);
       continue;
     }
     const worked = e.block.find((l) => /^\*\*Worked if:\*\*/.test(l)) || '';
+    if (e.verify?.kind === 'secret-exists' && e.verify.args.length === 1 && ENV_SECRET.test(e.block.join(' '))) {
+      out.push(`#${e.number}: asks for an environment secret, but "${e.verifyText}" only looks at repo secrets; add the environment name`);
+    }
     if (e.verifyText === null && CHECKABLE.test(worked)) {
       out.push(`#${e.number}: "Worked if" looks machine-checkable but has no <!-- ha verify: ... --> line`);
     }

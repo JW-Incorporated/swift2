@@ -3,6 +3,21 @@
 <!-- ha-format: 2. Machine record: nothing here needs you. One line per item, newest first.
      Full bodies are in git history. Numbers here are never reused. -->
 
+- #182 · 2026-12-12 · skip · #6659 has had no activity for 4 days — "auto-deferred after 7 days of silence (PR #7610); the e2e run has been green since 2026-11-18" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6659 -->
+- #183 · 2026-12-12 · skip · #7225 has had no activity for 4 days — "auto-deferred after 7 days of silence (PR #7610); agent work, the owner's session is building #7225" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7225 -->
+- #152 · 2026-12-12 · skip · Give every story on the site its own web address Google can find — "agent work, not an owner action: the owner's session is building #6306, which stays open" · by cleanup
+- #151 · 2026-12-12 · skip · Fix the build fleet that runs green but ships no dispatched work — "agent work, not an owner action: tracked in #6690, which stays open" · by cleanup
+- #163 · 2026-12-12 · skip · Add the two public Supabase secrets the social sensors read — "no longer needed: the sensor reads the public feed instead, and its issue #7389 is closed" · by cleanup
+- #186 · 2026-12-12 · done · #7505 has had no activity for 4 days — "owner said yes to option A in chat 2026-12-12 (recorded on #7505)" · by chat · <!-- marjorie-chase: 96h issue=7505 -->
+- #180 · 2026-12-12 · done · #7218 has had no activity for 4 days — "auto-closed: issue-closed 7218 passed 2026-12-12" · by auto-close · <!-- marjorie-chase: 96h issue=7218 -->
+- #178 · 2026-12-12 · done · #7153 has had no activity for 4 days — "auto-closed: issue-closed 7153 passed 2026-12-12" · by auto-close · <!-- marjorie-chase: 96h issue=7153 -->
+- #158 · 2026-12-12 · done · GitHub now blocks the workflows that judge social drafts and auto-merge content — "auto-closed: workflow-green auto-merge-content.yml pull_request_target passed 2026-12-12" · by auto-close
+- #153 · 2026-12-12 · done · Close or route Tree's 9 stuck draft PRs (stale-PR budget over for 26+ days) — "auto-closed: pr-closed passed 2026-12-12 for all nine listed PRs" · by auto-close
+- #149 · 2026-12-12 · done · Add SOCIAL_JUDGE_KEY to the social environment — "auto-closed: secret-exists SOCIAL_JUDGE_KEY social passed 2026-12-12" · by auto-close
+- #146 · 2026-12-12 · done · PR #5662 (expo bump) stuck red 10 days — "auto-closed: pr-closed 5662 passed 2026-12-12" · by auto-close
+- #140 · 2026-12-12 · done · #5900 has had no activity for 4 days — "auto-closed: issue-closed 5900 passed 2026-12-12" · by auto-close · <!-- marjorie-chase: 96h issue=5900 -->
+- #139 · 2026-12-12 · done · #5980 has had no activity for 4 days — "auto-closed: issue-closed 5980 passed 2026-12-12" · by auto-close · <!-- marjorie-chase: 96h issue=5980 -->
+- #134 · 2026-12-12 · done · #5538 has had no activity for 4 days — "auto-closed: issue-closed 5538 passed 2026-12-12" · by auto-close · <!-- marjorie-chase: 96h issue=5538 -->
 - #185 · 2026-12-12 · skip · #7251 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=7251 -->
 - #181 · 2026-12-12 · done · #6699 has had no activity for 4 days — "auto-closed: issue-closed 6699 passed 2026-12-12" · by auto-close · <!-- marjorie-chase: 96h issue=6699 -->
 - #159 · 2026-12-10 · skip · #6660 has had no activity for 4 days — "auto-deferred after 7 days of silence (founder decision 2026-10-06)" · by marjorie (auto-defer) · <!-- marjorie-chase: 96h issue=6660 -->
