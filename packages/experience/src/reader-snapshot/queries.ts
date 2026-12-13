@@ -67,6 +67,8 @@ export function createReaderQueries<W extends VideoNote = VideoNote, M extends W
   const corpus: ReaderCorpus = corpusFromInputs(inputs);
   const slugs = new Map<string, ContentItem>();
   for (const c of inputs.content) if (c.slug !== undefined && !slugs.has(c.slug)) slugs.set(c.slug, c);
+  const aliases = new Map<string, ContentItem>();
+  for (const c of inputs.content) for (const name of c.aliases ?? []) if (!aliases.has(name)) aliases.set(name, c);
   const rawVideos = (eraId: EraId): VideoNote[] => domains.videos[eraId] ?? [];
 
   return {
@@ -77,7 +79,7 @@ export function createReaderQueries<W extends VideoNote = VideoNote, M extends W
       [...(domains.content[eraId] ?? [])].sort((a, b) => b.date.localeCompare(a.date)),
     getContentItem: (id: string): ContentItem | undefined => corpus.getContentItem(id),
     getContentItemByIdOrSlug: (value: string): ContentItem | undefined =>
-      corpus.getContentItem(value) ?? slugs.get(value),
+      corpus.getContentItem(value) ?? slugs.get(value) ?? aliases.get(value),
     milestonesForEra: (eraId: EraId): Milestone[] =>
       domains.milestones.filter((m) => m.eraId === eraId).sort((a, b) => a.date.localeCompare(b.date)),
     tracksForEra: (eraId: EraId) => tracksForEraIn(corpus, eraId),

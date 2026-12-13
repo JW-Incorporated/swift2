@@ -1,5 +1,12 @@
 export const N1_YELLOW_H = 30;
 export const N1_RED_H = 60;
+/** Past N1_RED_H, N1 is red only when the worker checked fewer stories than this in the window (decision 2026-12-12). */
+export const N1_JUDGED_WINDOW_H = 48;
+export const N1_MIN_JUDGED = 5;
+export const N1_QUIET_YELLOW_D = 7;
+/** Important stories found after the newest item and not published: this many turns N1 yellow past N1_RED_H. */
+export const N1_BLOCKED_YELLOW = 3;
+export const N1_BLOCKED_AFTER_H = 1;
 
 export const N3_YELLOW_SHARE = 0.3;
 export const N3_RED_SHARE = 0.15;

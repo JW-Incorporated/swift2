@@ -73,6 +73,28 @@ describe('runExtractStage: a story recovered from a held match still meets every
     expect(visible()).toEqual([]);
   });
 
+  it('ignores a redline in the first draft, which the writer replaces (the Carly Simon tribute, 2026-12-11)', async () => {
+    mocks.item = { ...mocks.item, summary: "Simon also spoke about her Parkinson's diagnosis.", detail: "Simon's diagnosis came up again." };
+    await runExtractStage(fakeDb());
+    expect(visible()).toHaveLength(1);
+    expect(JSON.stringify(visible())).not.toMatch(/diagnosis/);
+  });
+
+  it.each([['headline', { headline: 'Taylor presents an award amid pregnancy rumors' }], ['entities', { entities: ['Gaylor'] }], ['facts', { facts: [fact('f1', 'A source says Taylor is pregnant.')] }]])(
+    'refuses a new story whose %s hit a redline, before the judge', async (_name, over) => {
+      mocks.item = { ...mocks.item, ...over };
+      expect((await runExtractStage(fakeDb())).heldRecoveryKept).toEqual({ redline: 1 });
+      expect(mocks.judgeSignificance).not.toHaveBeenCalled();
+    });
+
+  it('screens the text the writer returns, and leaves the held row alone when it hits', async () => {
+    mocks.write.mockReset().mockResolvedValue(draft(LEAD.replace('a full-circle night', 'a night about her diagnosis and a full-circle moment')));
+    await runExtractStage(fakeDb());
+    expect(visible()).toEqual([]);
+    expect(mocks.rows[1]).toMatchObject({ redline_ok: false, quality_hold_reason: 'redline_failed' });
+    expect(held().merged_into).toBeNull();
+  });
+
   it('waits when the judge is out, and gives up on the last attempt', async () => {
     mocks.judgeSignificance.mockResolvedValue({ status: 'deferred', reason: 'no_token' });
     const before = { ...held() };

@@ -96,7 +96,7 @@ npm run news --workspace @swift2/worker
   With `NEWS_WRITER_V2=on` and `NEWS_SIGNIFICANCE=on`, a story matched to an item held for importance
   (`not_notable:*`) or wording (`writing_quality:*`) does not merge into it at all: `src/extract/held-recovery.ts`
   judges the new story on its own facts and sources. If it publishes, the held row points at it (`merged_into`); if
-  not, the held row stays as it was. Refused: redline text in either story, an event over 3 days old, an event another
+  not, the held row stays as it was. Refused: redline text in the held item or in the new story's headline, tags, entities or facts (the final text is screened at the write), an event over 3 days old, an event another
   row has retracted, retired, capped or redlined, and any judgement after the model rejected the event twice (counted in
   `significance_verdict.recoveries`; a pass is not counted). An error after the judgement counts as a `v2_attempts` try. Logs: `news-worker: held_recovery action=<kept|matched_other|stand_alone|published> ...`;
   counters `heldRecovered`, `heldRecoveryRedirected`, `heldRecoveryKept` (by reason); a kept story's outcome is
@@ -163,7 +163,9 @@ npm run news --workspace @swift2/worker
   runs it as P3. Content backfill inherits the P1 news-extract priority.
   Results are screened through `packages/shared/src/redline.ts`'s
   `screenTopic()`, written to `current_item`/`fan_signal`/`live_theory`, and
-  projected into `knowledge_doc tier='current'`. The shared extract ledger is
+  projected into `knowledge_doc tier='current'`. Facts are screened one by one
+  (`src/extract/fact-redline.ts`): a hit drops that fact, or the whole story
+  (`skipped: redline`) when its headline or lead rests on it. The shared extract ledger is
   capped at 150 calls/run and 600/day (`usage_daily(scope='extract')`); over
   cap defers work, never drops it. Run-summary poster
   (`scripts/knowledge-engine/run-summary.mjs`) exists but is not called by the

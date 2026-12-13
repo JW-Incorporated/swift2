@@ -217,6 +217,7 @@ export type LensId = z.infer<typeof lensIdSchema>;
 export const contentItemSchema = z.object({
   id: z.string(),
   slug: z.string().optional(),
+  aliases: z.array(z.string()).optional(),
   eraId: eraIdSchema,
   date: z.string(),
   dateLabel: z.string(),

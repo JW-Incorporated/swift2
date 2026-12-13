@@ -17,6 +17,7 @@ export default {
       month: 12,
       day: 26,
       category: 'business',
+      slug: 'evermore-makes-her-the-first-artist-to-top-both-charts-at-once-twice',
       title: 'evermore makes her the first artist to top both charts at once — twice',
       snippet:
         "Her eighth No. 1 album, with 'willow' also debuting at No. 1 — the only artist ever to pull off that double feat twice, let alone in the same year.",
@@ -66,6 +67,7 @@ export default {
       month: 12,
       day: 11,
       category: 'music',
+      slug: 'willow-and-the-spell-its-supposed-to-sound-like',
       title: "willow, and the spell it's supposed to sound like",
       snippet: 'Taylor\'s own description: it "sounds like casting a spell to make someone fall in love with you."',
       sourceUrl: 'https://en.wikipedia.org/wiki/Willow_(song)',
@@ -94,6 +96,7 @@ export default {
       month: 12,
       day: 11,
       category: 'music',
+      slug: 'no-body-no-crime-a-murder-ballad-with-haim',
       title: 'no body, no crime, a murder ballad with HAIM',
       snippet:
         'A fictional murder mystery, complete with a cheating husband, a framed mistress, and a sister for an alibi.',
@@ -172,6 +175,7 @@ export default {
       // Cross-link (crosslink-opportunity, 2026-08-13): the song page for
       // "marjorie" — same subject (grandmother Marjorie Finlay), same day.
       relatedIds: ['moment:vault-evermore-marjorie-for-her-grandmother'],
+      slug: 'marjorie-sung-back-by-her-grandmothers-own-voice',
       title: "marjorie, sung back by her grandmother's own voice",
       snippet: "A tribute to her grandmother, the opera singer Marjorie Finlay — and, in the outro, literally her voice.",
       sourceUrl: 'https://en.wikipedia.org/wiki/Marjorie_(song)',
@@ -230,6 +234,7 @@ export default {
       month: 12,
       day: 11,
       category: 'music',
+      slug: 'champagne-problems-a-fictional-proposal-gone-wrong',
       title: 'champagne problems, a fictional proposal gone wrong',
       snippet: 'A Christmas-party engagement, planned in secret and turned down on the spot — entirely invented, co-written with Joe Alwyn under his William Bowery pseudonym.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Champagne_Problems_(Taylor_Swift_song)',
@@ -296,6 +301,7 @@ export default {
       month: 12,
       day: 11,
       category: 'music',
+      slug: 'coney-island-a-duet-built-for-the-national',
       title: 'coney island, a duet built for The National',
       snippet: 'A breakup told from both sides, with The National\'s Matt Berninger trading verses with her over a slow, aching duet.',
       sourceUrl: 'https://en.wikipedia.org/wiki/Coney_Island_(Taylor_Swift_song)',
@@ -335,6 +341,7 @@ export default {
         'moment:vault-evermore-fearless-taylors-version-26-songs-six-from-the-vault',
         'moment:vault-evermore-red-gets-its-do-over-red-taylors-version-opens-at-no-1',
       ],
+      slug: 'fearless-taylors-version-is-the-first-re-recorded-album-ever-to-hit-no-1',
       title: 'Fearless (Taylor\'s Version) is the first re-recorded album ever to hit No. 1',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -450,6 +457,7 @@ export default {
       category: 'business',
       significance: 'defining', // an unprecedented chart record for a song fans had wanted for a decade (docs/decisions.md, 2026-07-19)
       relatedIds: ['moment:vault-midnights-all-too-well-the-short-film-wins-the-grammy-that-makes-her-a', 'moment:vault-evermore-red-gets-its-do-over-red-taylors-version-opens-at-no-1'],
+      slug: 'all-too-well-10-minute-version-becomes-the-longest-song-ever-to-hit-no-1',
       title: 'All Too Well (10 Minute Version) becomes the longest song ever to hit No. 1',
       // Era-timeline milestone (stage 2b, 2026-07-19): derived MILESTONES
       // now come from these markers — legacy id kept for stability.
@@ -580,6 +588,7 @@ export default {
       month: 11,
       day: 23,
       category: 'business',
+      slug: 'evermore-gets-an-album-of-the-year-nod-its-only-nomination',
       title: 'evermore gets an Album of the Year nod, its only nomination',
       snippet:
         "Nominated for the Grammys' biggest award, with no other nods for the album — it lost to Jon Batiste's We Are at the 64th ceremony.",
@@ -636,6 +645,7 @@ export default {
       month: 3,
       day: 14,
       category: 'fashion',
+      slug: 'a-folklore-medley-staged-like-a-cabin-in-an-enchanted-forest',
       title: 'A folklore medley, staged like a cabin in an enchanted forest',
       snippet: 'A blue-and-gold Etro "nap dress," performing "cardigan," "august," and "willow" from a set built to look like a tiny forest cabin.',
       sourceUrl: 'https://www.billboard.com/music/pop/taylor-swift-floral-2021-grammy-awards-dress-video-9540868/',
@@ -732,6 +742,7 @@ export default {
       month: 12,
       day: 11,
       category: 'fashion',
+      slug: 'the-ivory-zimmermann-gown-from-the-willow-video',
       title: 'The ivory Zimmermann gown from the "willow" video',
       snippet:
         'A lace-paneled Zimmermann "Charm Star" dress that read as bridal to fans within hours — paired with a Jennifer Behr tiara and antique diamond earrings.',
@@ -791,6 +802,7 @@ export default {
         'moment:vault-evermore-fearless-taylors-version-is-the-first-re-recorded-album-ever',
         'moment:vault-evermore-fearless-taylors-version-26-songs-six-from-the-vault',
       ],
+      slug: 'a-sepia-fearless-taylors-version-cover-with-a-love-story-easter-egg',
       title: "A sepia Fearless (Taylor's Version) cover, with a Love Story Easter egg",
       snippet:
         'Revealed on Good Morning America, the cover recreates her original 2008 pose in sepia tone — in a cream Ulla Johnson blouse fans clocked as a nod to Romeo\'s shirt from the "Love Story" video.',
@@ -836,6 +848,7 @@ export default {
       month: 6,
       day: 18,
       category: 'fashion',
+      slug: 'a-vintage-chevrolet-a-burgundy-cap-and-the-red-taylors-version-cover',
       title: "A vintage Chevrolet, a burgundy cap, and the Red (Taylor's Version) cover",
       snippet:
         'Beige peacoat, red lipstick, and a sold-out-within-hours burgundy velvet "Mattie" cap by independent designer Janessa Leoné, shot in a 1932 Chevrolet Cabriolet.',
@@ -889,6 +902,7 @@ export default {
       // Cross-link (Stage 3, 2026-08-10): another Red (TV) release-week look,
       // the same week.
       relatedIds: ['moment:vault-evermore-a-crystal-strewn-david-koma-mini-dress-for-late-night-with-s'],
+      slug: 'the-siren-red-lip-and-cat-eye-that-came-to-define-the-red-tv-era',
       title: "The 'siren red' lip and cat eye that came to define the Red (TV) era",
       snippet:
         'Overlined red-liner-and-matte-lipstick "siren red" mouth, a fine-tipped black liquid cat eye, and flat-ironed, straight-across bangs — the signature beauty look of the re-release run.',
@@ -945,6 +959,7 @@ export default {
       month: 11,
       day: 13,
       category: 'fashion',
+      slug: 'a-skin-tight-alaia-jumpsuit-for-all-too-well-on-snl',
       title: 'A skin-tight Alaïa jumpsuit for "All Too Well" on SNL, then a houndstooth blazer after',
       snippet:
         'An off-the-shoulder Alaïa knit jumpsuit for the 10-minute "All Too Well" performance on SNL, swapped for an Anine Bing houndstooth blazer and Aquazzura platform boots at the after-party with Blake Lively.',
@@ -1027,6 +1042,7 @@ export default {
       month: 12,
       day: 11,
       category: 'fashion',
+      slug: 'the-willow-videos-final-scene-a-gucci-liberty-print-floral-maxi-dress',
       title: 'The "willow" video\'s final scene: a Gucci Liberty-print floral maxi dress',
       snippet:
         'Beyond the Zimmermann "bridal" gown, the video\'s closing scene puts her in a $4,800 Gucci maxi dress made from Liberty London floral fabric — a third, lesser-discussed look from the same shoot.',
@@ -1073,6 +1089,7 @@ export default {
       month: 3,
       day: 14,
       category: 'fashion',
+      slug: 'a-3d-floral-oscar-de-la-renta-mini-dress-for-the-2021-grammys-red-carpet',
       title: 'A 3D-floral Oscar de la Renta mini dress for the 2021 Grammys red carpet',
       snippet:
         'A separate look from her Etro performance gown: a vividly floral Oscar de la Renta Spring \'21 mini dress with mesh bell sleeves and individually tacked-on botanical appliqués, worn to arrive at the (pandemic-scaled) red carpet before her folklore/evermore medley.',
@@ -1127,6 +1144,7 @@ export default {
       month: 11,
       day: 12,
       category: 'fashion',
+      slug: 'a-purple-velvet-etro-pantsuit-for-the-all-too-well-short-film-premiere',
       title: 'A purple velvet Etro pantsuit for the "All Too Well" short film premiere',
       snippet:
         'A double-breasted, gold-buttoned Etro velvet suit with contrast black lapels, worn to the November 12, 2021 New York premiere of her self-directed "All Too Well" short film with Dylan O\'Brien and Sadie Sink.',
@@ -1184,6 +1202,7 @@ export default {
       month: 11,
       day: 11,
       category: 'fashion',
+      slug: 'a-gold-beaded-zuhair-murad-shift-dress-for-the-tonight-show',
       title: 'A gold-beaded Zuhair Murad shift dress for The Tonight Show',
       snippet:
         'An ivory mod-style mini dress from Zuhair Murad\'s Resort 2022 collection, gold beaded trim at the neckline and sleeves, worn to promote Red (Taylor\'s Version) on Jimmy Fallon\'s show days before the album\'s release.',
@@ -1231,6 +1250,7 @@ export default {
       month: 11,
       day: 11,
       category: 'fashion',
+      slug: 'a-crystal-strewn-david-koma-mini-dress-for-late-night-with-seth-meyers',
       title: 'A crystal-strewn David Koma mini dress for Late Night with Seth Meyers',
       snippet:
         'An off-the-shoulder David Koma mini dress worked in the designer\'s signature crystal embellishment, paired with Aquazzura "Love Link" crystal slingbacks for a same-week Red (TV) promo stop on Seth Meyers\' show.',
@@ -1268,6 +1288,7 @@ export default {
       month: 11,
       day: 13,
       category: 'fashion',
+      slug: 'david-koma-sequin-mini-dress-for-her-three-sad-virgins-snl-cameo',
       title: 'A David Koma sequin mini dress for her surprise "Three Sad Virgins" SNL cameo',
       snippet:
         'A navy one-shoulder sequined David Koma mini dress, worn for her surprise sung cameo in the "Please Don\'t Destroy" trio\'s viral "Three Sad Virgins" sketch on the same November 13, 2021 SNL episode as her "All Too Well" performance.',
@@ -1352,6 +1373,7 @@ export default {
       month: 9,
       day: 9,
       category: 'sighting',
+      slug: 'a-belfast-weekend-a-restaurant-selfie-then-a-three-hour-bar-set',
       title: 'A Belfast weekend: a restaurant selfie, then a three-hour bar set',
       snippet:
         "While Joe Alwyn wrapped filming in Belfast, she turned up at Shu Restaurant for staff selfies one night, then stayed for a local busker's entire three-hour set at The Tipsy Bird the next.",
@@ -1378,6 +1400,7 @@ export default {
       month: 7,
       day: 21,
       category: 'sighting',
+      slug: 'a-surprise-cameo-at-haims-sold-out-o2-arena-show',
       title: "A surprise cameo at HAIM's sold-out O2 Arena show",
       snippet:
         'Fans spotted her walk out mid-set for a "Gasoline"/"Love Story" mashup with her old 1989 tourmates — a rare return to a concert stage.',
@@ -1418,6 +1441,7 @@ export default {
       month: 7,
       day: 14,
       category: 'sighting',
+      slug: 'a-paparazzi-caught-coffee-stroll-through-a-london-park-with-joe-alwyn',
       title: 'A paparazzi-caught coffee stroll through a London park with Joe Alwyn',
       snippet:
         'Caught mid-heatwave in baseball caps, sunglasses and iced coffees, holding hands and talking — a rare candid, unposed sighting of the notoriously private couple out together.',
@@ -1443,6 +1467,7 @@ export default {
       month: 8,
       day: 28,
       category: 'sighting',
+      slug: 'spotted-leaving-the-vmas-in-a-midnights-teasing-star-romper',
       title: 'Spotted leaving the VMAs in a Midnights-teasing star romper',
       snippet:
         "Straight from the ceremony where she announced her next album, she was photographed arriving at the after-party in a Moschino romper embroidered with silver stars — a color and motif nodding to Midnights.",
@@ -1488,6 +1513,7 @@ export default {
       month: 12,
       day: 11,
       category: 'music',
+      slug: 'cowboy-like-me-cut-at-marcus-mumfords-home-studio',
       title: "cowboy like me, cut at Marcus Mumford's home studio",
       snippet:
         'Taylor recorded this late-album duet during the pandemic at Marcus Mumford\'s home studio in Devon, where he called her "the most phenomenal houseguest" before she asked him to sing on it: "I chose Cowboy Like Me. Man, I love that song."',
@@ -1545,6 +1571,7 @@ export default {
       month: 12,
       day: 11,
       category: 'music',
+      slug: 'evermore-title-tracks-bridge-written-after-the-fact-by-justin-vernon',
       title: "the evermore title track's bridge, written after the fact by Bon Iver's Justin Vernon",
       snippet:
         'Aaron Dessner: "Taylor wrote \'Evermore\' with William Bowery, and then we sent it to Justin, who wrote the bridge, and all of a sudden, that\'s when it started to become clear that there was a sister record."',
@@ -1612,6 +1639,7 @@ export default {
       month: 12,
       day: 11,
       category: 'music',
+      slug: 'tolerate-it-the-10-8-track-dessner-almost-didnt-send-her',
       title: "tolerate it, the 10/8 track Dessner almost didn't send her",
       snippet:
         'Aaron Dessner: "This song is intense. It\'s in 10/8, which is an odd time signature... maybe I shouldn\'t send it to her." He sent it anyway — and: "I think I cried when I first heard it."',
@@ -1646,6 +1674,7 @@ export default {
       month: 11,
       day: 27,
       category: 'business',
+      slug: 'red-taylors-version-sets-a-new-hot-100-record-26-debuts-in-a-single-week',
       title: "Red (Taylor's Version) sets a new Hot 100 record: 26 debuts in a single week",
       snippet:
         "Every re-recorded and vault track hit the Hot 100 at once — Billboard: \"the 26 arrivals set a new record for the most single-week debuts by an artist in the Hot 100's history.\"",
@@ -1691,6 +1720,7 @@ export default {
       month: 9,
       day: 20,
       category: 'business',
+      slug: 'nashville-songwriters-name-her-songwriter-artist-of-the-decade',
       title: 'Nashville Songwriters name her Songwriter-Artist of the Decade — and she debuts her "pen" framework',
       snippet:
         'Accepting NSAI\'s Songwriter-Artist of the Decade award, Taylor publicly explained her three lyric-writing styles for the first time: "Quill," "Fountain Pen" and "Glitter Gel Pen."',
@@ -1739,6 +1769,7 @@ export default {
       month: 5,
       day: 18,
       category: 'sighting',
+      slug: 'an-honorary-nyu-doctorate-and-a-graduation-cap-first',
       title: "An honorary NYU doctorate, and a graduation-cap 'first'",
       snippet:
         'She wore a cap and gown "for the very first time," per her own Instagram caption, to receive an honorary Doctor of Fine Arts from NYU and deliver its 2022 commencement address at Yankee Stadium.',
@@ -1796,6 +1827,7 @@ export default {
       // Cross-link (Stage 3, 2026-08-10): the "Blake Lively and Ryan
       // Reynolds" recurring-friends cluster.
       relatedIds: ['moment:vault-lover-blake-lively-and-ryan-reynolds-help-her-ring-in-30-at-oscar-'],
+      slug: 'a-tribeca-q-and-a-ends-in-a-surprise-all-too-well-singalong',
       title: "A Tribeca Q&A ends in a surprise \"All Too Well\" singalong, Blake Lively and Ryan Reynolds in the crowd",
       snippet:
         'At the Beacon Theatre for a live conversation about her short film, Taylor revealed easter eggs, talked directing ambitions, and broke into an unplanned performance of the 10-minute song — with Lively and Reynolds singing along from the audience.',
@@ -3626,6 +3658,7 @@ export default {
       month: 12,
       day: 14,
       category: 'music',
+      slug: 'on-kimmel-three-days-after-evermore-how-the-secret-held',
       title: 'On Kimmel, three days after evermore: how the secret held',
       snippet:
         'A talk-show stop days after evermore\'s surprise drop and the night after she turned 31 — keeping an album secret in quarantine, fan theories, and the "William Bowery" pseudonym question.',
@@ -3689,6 +3722,7 @@ export default {
         'moment:vault-1989-1989-wins-album-of-the-year-making-her-the-first-woman-to-wi',
         'moment:vault-fearless-fearless-makes-her-the-youngest-album-of-the-year-winner-for',
       ],
+      slug: 'folklore-makes-her-the-first-woman-to-win-album-of-the-year-three-times',
       title: 'folklore makes her the first woman to win Album of the Year three times',
       snippet:
         'A third Grammy for Album of the Year — joining Frank Sinatra, Paul Simon, and Stevie Wonder as the only artists ever to do it three times.',
@@ -3785,6 +3819,7 @@ export default {
       month: 3,
       day: 14,
       category: 'fashion',
+      slug: 'a-custom-etro-gown-for-the-folklore-evermore-medley',
       title: 'A custom Etro gown for the folklore/evermore medley',
       snippet:
         'A blue-and-gold Etro gown for a Grammy-night medley of "cardigan," "august," and "willow" with Aaron Dessner and Jack Antonoff.',
@@ -3968,6 +4003,7 @@ export default {
       month: 10,
       day: 7,
       category: 'music',
+      slug: 'a-mad-men-rerun-gave-midnights-its-opening-track',
       title: 'A Mad Men rerun gave Midnights its opening track',
       snippet:
         'She found "lavender haze" watching Mad Men, looked up its 1950s meaning — "an all-encompassing love glow" — and turned it into an opening track defending her relationship from tabloid noise.',
@@ -4115,6 +4151,7 @@ export default {
       month: 8,
       day: 28,
       category: 'release',
+      slug: 'meet-me-at-midnight-a-new-album-announced-mid-acceptance-speech',
       title: '"Meet me at midnight": a new album, announced mid-acceptance-speech',
       snippet:
         'Accepting Video of the Year at the VMAs — her record third — Taylor drops it almost as an aside: the brand-new album is out October 21, and she\'ll "tell you more at midnight." She did.',

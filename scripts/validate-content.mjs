@@ -47,6 +47,7 @@ import {
   UNSOURCED_LEGACY,
   classifySource,
   independentOutlets,
+  exemptedBy,
   momentKey,
 } from './lib/sourcing-gate.mjs';
 import {
@@ -72,6 +73,8 @@ import {
   surfaceMediaPublicationVerdict,
 } from './lib/moment-media-gate.mjs';
 import { cardMediaRatchetFindings } from './lib/card-media-ratchet.mjs';
+import { loadTree } from './lib/seed-moments.mjs';
+import { storyNameErrors } from './lib/story-ledger-rules.mjs';
 import { textOnlyRatchetFindings } from './lib/text-only-ratchet.mjs';
 import { loadKnownSmall, loadSeedFiles, wikimediaOriginalFindings } from './lib/wikimedia-original-gate.mjs';
 import { CONFIG } from './content-engine/config.mjs';
@@ -218,6 +221,26 @@ for (const finding of cardMediaRatchetFindings(loaded)) {
   errors += 1;
 }
 
+// Story names (docs/specs/2026-12-12-findable-pages.md §3.2, §4.3): a slug is a
+// story's permanent public name, so it must be well-formed, its own, not a
+// video's, and never a retired name; the ledger must point only at live
+// stories. A row with no slug yet is only a warning: the stamper writes it
+// (scripts/stamp-moments.mjs), and until then the rule's slug stands in.
+// What a change does to names already published is scripts/check-story-urls.mjs.
+{
+  const storyTree = await loadTree();
+  for (const { at, message } of storyNameErrors(storyTree)) {
+    console.error(`ERROR ${at}: ${message}`);
+    errors += 1;
+  }
+  const unstamped = storyTree.moments.filter((m) => !m.explicit);
+  if (unstamped.length > 0) {
+    const sample = unstamped.slice(0, 3).map((m) => `${m.file}[${m.index}] -> ${m.slug}`).join('; ');
+    console.warn(`WARN  ${unstamped.length} moment(s) have no slug yet (${sample}). Run \`npm run stamp:moments\`.`);
+    warnings += 1;
+  }
+}
+
 // Every real `moment:vault-<eraId>-<slug>` id the sync script would generate
 // — same id-derivation the sync script uses (title -> slugify, eraSlug ->
 // SLUG_TO_ERA_ID mapping) so `relatedIds` can be checked for real resolution,
@@ -327,7 +350,7 @@ for (const { file, data } of loaded) {
       ].filter(Boolean);
       const officialCited = hasOfficialCitation(citeUrls);
       const proseKey = momentKey(file, it);
-      const grandfathered = PROSE_REDLINE_LEGACY.has(proseKey);
+      const grandfathered = exemptedBy(PROSE_REDLINE_LEGACY, file, it);
       for (const [field, text] of [
         ['snippet', it.snippet],
         ['moment.context', it.moment?.context],
@@ -346,10 +369,12 @@ for (const { file, data } of loaded) {
     // nothing behind them on a site whose whole proposition is receipts.
     // Both gates below are ERRORS with a shrinking grandfather list —
     // see the long note at the top of scripts/lib/sourcing-gate.mjs.
+    // null for a row with no slug of its own: never exempt, never counted as
+    // the row a list entry stands for (scripts/lib/sourcing-gate.mjs).
     const key = momentKey(file, it);
-    seenMomentKeys.add(key);
+    if (key) seenMomentKeys.add(key);
     const hasSource = Boolean(it.sourceUrl) || it.moment?.sources?.length > 0;
-    const grandfathered = UNSOURCED_LEGACY.has(key);
+    const grandfathered = exemptedBy(UNSOURCED_LEGACY, file, it);
     if (!hasSource && !grandfathered)
       err(
         'no sourceUrl and no moment.sources — every moment needs at least one source (link-first model)',
@@ -383,7 +408,7 @@ for (const { file, data } of loaded) {
     // already met it; the 21 that did not are listed in SINGLE_OUTLET_LEGACY.
     if (TWO_OUTLET_CATEGORIES.has(it.category) && hasSource) {
       const outlets = independentOutlets(it.moment?.sources);
-      const listed = SINGLE_OUTLET_LEGACY.has(key);
+      const listed = exemptedBy(SINGLE_OUTLET_LEGACY, file, it);
       if (outlets < 2 && !listed)
         err(
           `${it.category} item has ${outlets} independent outlet(s) — this category requires two (wiki/forum/social citations, video-platform links like YouTube, and taylorswift.com all count ZERO toward them — issue #2036; cite real press)`,
@@ -674,14 +699,17 @@ for (const { file, data } of loaded) {
 // an error too — otherwise deleting or retitling a record leaves behind a line
 // that looks like a live exemption, and the next reader trusts a list that has
 // quietly stopped describing the corpus.
-for (const [label, list] of [
-  ['UNSOURCED_LEGACY', UNSOURCED_LEGACY],
-  ['SINGLE_OUTLET_LEGACY', SINGLE_OUTLET_LEGACY],
+for (const [label, list, home] of [
+  ['UNSOURCED_LEGACY', UNSOURCED_LEGACY, 'scripts/lib/sourcing-gate.mjs'],
+  ['SINGLE_OUTLET_LEGACY', SINGLE_OUTLET_LEGACY, 'scripts/lib/sourcing-gate.mjs'],
+  // Same key, same ratchet: without this a redline exemption whose moment was
+  // deleted stayed on the list, ready to exempt whatever took the name next.
+  ['PROSE_REDLINE_LEGACY', PROSE_REDLINE_LEGACY, 'scripts/lib/rumor-redlines.mjs'],
 ]) {
   for (const key of list) {
     if (seenMomentKeys.has(key)) continue;
     console.error(
-      `ERROR scripts/lib/sourcing-gate.mjs: ${label} lists "${key}", which matches no moment — the record was deleted or retitled; delete the entry`,
+      `ERROR ${home}: ${label} lists "${key}", which matches no moment — the record was deleted or its slug changed; delete the entry`,
     );
     errors += 1;
   }
