@@ -3,6 +3,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { isFounderFacing } from '../marjorie/lib/alert-notify.mjs';
+import { matchAlertTitle } from '../marjorie/lib/alert-router.mjs';
 import { ALL_TITLES, TITLES, findProblems, main } from './check-social-engine.mjs';
 import { HOUR, published } from '../social/lib/reel-results.test-helper';
 
@@ -243,6 +245,10 @@ describe('the alert route', () => {
   });
   it('has titles that are all different', () => {
     expect(new Set(ALL_TITLES).size).toBe(ALL_TITLES.length);
+  });
+  it('has a handler for every title, and all of them are announced', () => {
+    expect(ALL_TITLES.filter((title) => matchAlertTitle(title) === null)).toEqual([]);
+    expect(ALL_TITLES.filter((title) => !isFounderFacing(title))).toEqual([]);
   });
 });
 
