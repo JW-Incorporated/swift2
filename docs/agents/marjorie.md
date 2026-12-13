@@ -372,7 +372,7 @@ tokens down, every cycle.
 
 - **Quantitative** (Phase 2 collectors, deterministic scripts writing
   `ops/metrics/` — Marjorie interprets numbers she cannot edit): tokens/spend
-  per run and per merged outcome; no-op run ratio per desk; Codex
+  per run and per merged outcome; no-op run ratio per desk; review
   findings-per-PR by authoring agent; cycle time (ticket→PR→merge); rework
   rate; escaped defects (Karen findings on merged content); founder decision
   turnaround + carry-over rate.
@@ -410,7 +410,7 @@ tokens down, every cycle.
    citation, and nudge is logged. **Phase 1:** the journal is an append-only
    comment thread on the day's brief issue (works within issues:write, needs
    no repo commits). **Phase 2:** moves to `docs/ops/journal/YYYY-MM-DD.md`
-   files when the collectors land. The weekly Codex audit and the founders
+   files when the collectors land. The weekly independent audit and the founders
    read it either way.
 7. **One checkout:** run in a dedicated worktree/clone; verify branch before
    any git operation.
@@ -428,7 +428,7 @@ authoritative); the watchdog alerts on the missing brief. Nothing routes
 ## Audited by
 
 1. The **watchdog Action** (non-LLM): brief exists by deadline, journal grew.
-2. **Weekly Codex org audit** (Phase 2): journal + routed-item sample vs.
+2. **Weekly independent org audit** (Phase 2; a Claude agent on a different model than hers): journal + routed-item sample vs.
    charters — timidity, overreach, mis-routing, and whether the manager-hat
    metrics flatter the manager.
 3. **Founders daily**, by reading the brief.
@@ -519,7 +519,7 @@ changes.
      over the next brief — a revert is itself a reversible, in-envelope action.
    - **Journal every merge** (invariant #6): PR number, the reversibility
      rationale, CI state at merge, and the deploy it triggered. The weekly
-     Codex audit reviews merges for overreach exactly as it reviews routing.
+     independent audit reviews merges for overreach exactly as it reviews routing.
    - **When in doubt, bank it.** Timidity on a clearly-reversible PR is a
      failed org day (amendment 1); merging something in the non-ratchetable
      set is overreach. Both are audited; the envelope is the line.
