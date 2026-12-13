@@ -40,7 +40,7 @@ describe('N1 quiet or broken, with worker numbers', () => {
   const judged = (n: number) => ({ cycles: [cycle(5, { skipped: n - 3, v2Held: 1, dedupeMerged: 1, dedupeDiscarded: 1 })] });
   it('is green while the worker judges stories and none is important enough', () => {
     const r = n1(feed(72), NOW, judged(67));
-    expect(r).toMatchObject({ level: 'green', line: 'News: newest live item is 3.0d old; quiet: 67 judged in 48h, none important enough' });
+    expect(r).toMatchObject({ level: 'green', line: 'News: newest live item is 3.0d old; quiet: the worker checked 67 stories in 48h and found nothing important enough to publish' });
     expect(level(n1(feed(31), NOW, judged(67)))).toBe('green');
   });
   it('is red past 60h with fewer than 5 judged in 48h, and not before', () => {
@@ -56,6 +56,36 @@ describe('N1 quiet or broken, with worker numbers', () => {
   it('does not count cycles older than 48h, new stories nobody judged, deferred ones, or the published count', () => {
     expect(level(n1(feed(61), NOW, { cycles: [cycle(49, { skipped: 50 })] }))).toBe('red');
     expect(level(n1(feed(61), NOW, { cycles: [cycle(1, { newStories: 50, clustersConsidered: 50, deferred: 50, extracted: 50 })] }))).toBe('red');
+  });
+  const busy = (extra: Record<string, unknown>[], hoursAgo = 20) => ({ cycles: [...extra.map((x, i) => cycle(hoursAgo - i, x)), ...judged(67).cycles] });
+  it('says when the worker checked nothing', () => {
+    expect(n1(feed(61), NOW, { cycles: [cycle(1, {})] }).line).toContain('; the worker checked no stories in 48h');
+    expect(n1(feed(61), NOW, { cycles: [cycle(1, { skipped: 1 })] }).line).toContain('checked 1 story in 48h');
+  });
+  it('is yellow when important stories were found but not published (13 December: the writing check held all 4)', () => {
+    const r = n1(feed(105), NOW, busy([{ tierCounts: { 2: 1 } }, { tierCounts: { 2: 1, 3: 1 } }, { tierCounts: { 1: 1, 3: 1 } }, { tierCounts: { 2: 1 } }]));
+    expect(r).toMatchObject({ level: 'yellow', line: 'News: newest live item is 4.4d old; 4 important stories were found but not published; the worker checked 67 stories in 48h' });
+  });
+  it('stays green with 1 or 2, and never calls that quiet', () => {
+    const r = n1(feed(72), NOW, busy([{ tierCounts: { 2: 1 } }]));
+    expect(r).toMatchObject({ level: 'green', line: expect.stringContaining('; 1 important story was found but not published;') });
+    expect(r.line).not.toContain('quiet');
+    expect(level(n1(feed(72), NOW, busy([{ tierCounts: { 2: 2 } }])))).toBe('green');
+  });
+  it.each([
+    ['a dead judge', { significanceDeferred: 1 }],
+    ['a dead writer', { tierCounts: { 2: 1 }, v2Deferred: 1 }],
+    ['a writing check that fails everything', { tierCounts: { 2: 1 }, v2Held: 1 }],
+    ['a stale public feed', { tierCounts: { 2: 1 }, itemsPublished: 1, extracted: 1 }],
+  ])('%s turns it yellow while the worker looks busy', (_name, stats) => {
+    expect(level(n1(feed(72), NOW, busy([stats, stats, stats])))).toBe('yellow');
+  });
+  it('names the stories nobody could rate', () => {
+    expect(n1(feed(72), NOW, busy([{ significanceDeferred: 3, tierCounts: { 2: 1 } }])).line).toContain('4 important stories were found but not published (3 could not be rated; retries count again)');
+  });
+  it('counts from one hour after the newest item: the cycle that published it is not a blocked one', () => {
+    expect(n1(feed(72), NOW, busy([{ tierCounts: { 2: 5 } }], 71.5)).line).toContain('quiet:');
+    expect(level(n1(feed(72), NOW, busy([{ tierCounts: { 2: 5 } }], 71)))).toBe('yellow');
   });
   it('is red for an empty feed however busy the worker is', () => {
     expect(level(n1({ items: [] }, NOW, judged(67)))).toBe('red');

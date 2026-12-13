@@ -62,6 +62,7 @@ async function main() {
     clusterShadowErrors: result.cluster.clusterShadowErrors,
     clustersConsidered: result.extract.clustersConsidered,
     extracted: result.extract.extracted,
+    itemsPublished: result.extract.itemsPublished,
     screenedOut: result.extract.screenedOut,
     skipped: result.extract.skipped,
     deferred: result.extract.deferred,

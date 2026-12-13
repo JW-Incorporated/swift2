@@ -5,7 +5,7 @@
 import { evaluateVisibleItems } from '../../watchdog/feed-quality-check.mjs';
 import { isLiveVideo, mediaMixRow } from '../../lib/media-mix.mjs';
 import { countPostedToday } from '../../social/lib/queue.mjs';
-import { judgedStories, n4, n5, n6 } from './assertions-news-cycles.mjs';
+import { blockedStories, judgedStories, n4, n5, n6 } from './assertions-news-cycles.mjs';
 import * as T from './thresholds.mjs';
 
 const HOUR = 3_600_000;
@@ -18,18 +18,25 @@ const ageText = (h) => (h >= 48 ? `${(h / 24).toFixed(1)}d` : `${h.toFixed(h < 1
 const byAge = (hours, yellow, red) => (hours > red ? 'red' : hours > yellow ? 'yellow' : 'green');
 const nums = (rows, cap = 8) => `${rows.slice(0, cap).map((r) => `#${r.number}`).join(' ')}${rows.length > cap ? ' …' : ''}`;
 
-/** Red means broken, not quiet: an old newest item is fine while the worker keeps judging stories (decision 2026-12-12). */
+/** Red means broken, not quiet: an old newest item is fine while the worker keeps checking stories and important ones get through (decision 2026-12-12). */
 export function n1(feed, now, newsCycles) {
   const times = (feed?.items ?? []).map((i) => ms(i?.updatedAt)).filter(Number.isFinite);
   if (!feed || !Array.isArray(feed.items)) return unknown('N1', 'News', 'Newest live item');
   if (!times.length) return res('N1', 'News', 'red', 'News: the live feed is serving no items');
-  const hours = (now - Math.max(...times)) / HOUR;
+  const newest = Math.max(...times);
+  const hours = (now - newest) / HOUR;
   const age = `News: newest live item is ${ageText(hours)} old`;
   const judged = judgedStories(newsCycles, now, T.N1_JUDGED_WINDOW_H);
   if (judged === null) return res('N1', 'News', byAge(hours, T.N1_YELLOW_H, T.N1_RED_H), `${age} (worker numbers could not be read, so judged by age alone)`);
   if (hours <= T.N1_RED_H) return res('N1', 'News', 'green', age);
-  if (judged < T.N1_MIN_JUDGED) return res('N1', 'News', 'red', `${age} and the worker judged only ${judged} stories in ${T.N1_JUDGED_WINDOW_H}h`);
-  return res('N1', 'News', hours > T.N1_QUIET_YELLOW_D * 24 ? 'yellow' : 'green', `${age}; quiet: ${judged} judged in ${T.N1_JUDGED_WINDOW_H}h, none important enough`);
+  const checked = judged === 0 ? 'checked no stories' : `checked ${judged} ${plural(judged, 'story', 'stories')}`;
+  const worker = `the worker ${checked} in ${T.N1_JUDGED_WINDOW_H}h`;
+  const { total, unrated } = blockedStories(newsCycles, now, newest + T.N1_BLOCKED_AFTER_H * HOUR);
+  const found = total === 0 ? '' : `${total} important ${plural(total, 'story was', 'stories were')} found but not published`
+    + (unrated ? ` (${unrated} could not be rated; retries count again)` : '');
+  if (judged < T.N1_MIN_JUDGED) return res('N1', 'News', 'red', `${age}; ${worker}${found && `; ${found}`}`);
+  const level = total >= T.N1_BLOCKED_YELLOW || hours > T.N1_QUIET_YELLOW_D * 24 ? 'yellow' : 'green';
+  return res('N1', 'News', level, found ? `${age}; ${found}; ${worker}` : `${age}; quiet: ${worker} and found nothing important enough to publish`);
 }
 
 export function n2(feed) {
