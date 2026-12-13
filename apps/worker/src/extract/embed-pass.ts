@@ -2,14 +2,17 @@
 // 2026-12-02). An official upload usually reaches a story hours after the item
 // was written, and extraction never looks at that story again, so the embed is
 // resolved here instead. DB reads/writes plus one keyless oEmbed call per
-// candidate video; no LLM calls. Nothing here publishes, un-holds or rewrites.
+// candidate video. The only LLM call is video-offer.ts's, for a video whose own story was
+// held this cycle (at most 3). Nothing here publishes, un-holds or rewrites.
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { extractYouTubeId, type CurrentItemEmbed } from '@swift2/shared';
 import type { SourceTier } from '@swift2/shared/news';
-import { CHANNELS } from '@swift2/shared/youtube-channels';
+import { CHANNELS, titleIsAboutTaylor } from '@swift2/shared/youtube-channels';
+import type { WorkerClaudeCaller } from '../claude-call';
 import { readCuratedVideoIds } from '../sources/curated-videos';
 import { attachVerifiedEmbed, channelName, liveItems, type Credit } from './embed-attach';
+import { offerHeldVideos } from './video-offer';
 import { resolveYouTubeEmbed } from './youtube-embed';
 
 const EMBED_SOURCE_WINDOW_HOURS = 24;
@@ -53,6 +56,7 @@ export interface EmbedPassOptions {
   now?: Date;
   env?: NodeJS.ProcessEnv;
   curatedIds?: () => Set<string>;
+  claude?: WorkerClaudeCaller;
 }
 
 const OFF_WORDS = new Set(['off', '0', 'false', 'disabled', 'no']);
@@ -66,8 +70,9 @@ export function embedPassEnabled(env: NodeJS.ProcessEnv = process.env): boolean 
  * Keeps a published live item's video in step with its story and with the curated lane.
  * - Clear: an embed whose video id the curated seed now cites is removed (the curated lane owns it).
  * - Attach: an item with no embed takes a video from a source of its story that attached after the item was
- *   written, or from any source of a story merged into it (extraction never saw those), within the last
- *   EMBED_SOURCE_WINDOW_HOURS, if `resolveYouTubeEmbed` accepts it and it is
+ *   written, or from any source of a story merged into it or offered to it (extraction never saw those), within the last
+ *   EMBED_SOURCE_WINDOW_HOURS, if `resolveYouTubeEmbed` accepts it, it is from her own channel or its title is
+ *   about Taylor herself (`titleIsAboutTaylor`), and it is
  *   neither curated nor already on another live item. A source that fails is retried only while it is
  *   inside that window, so nothing is retried forever and no marker is stored.
  * - One video per item: Taylor Swift's own channel first, then the earliest upload, then the video id.
@@ -85,7 +90,7 @@ export async function runEmbedPass(
     let curated: Set<string> | undefined;
     const isCurated = (videoId: string) => (curated ??= (options.curatedIds ?? readCuratedVideoIds)()).has(videoId);
     const onLiveItems = await clearCuratedEmbeds(db, eraId, now, isCurated, result);
-    await attachLateEmbeds(db, eraId, now, isCurated, onLiveItems, options.fetchImpl, result);
+    await attachLateEmbeds(db, eraId, now, isCurated, onLiveItems, options, result);
   } catch (error) {
     warn(result, `embed pass failed: ${(error as Error).message}`);
   }
@@ -167,7 +172,7 @@ const isMissingColumn = (error: { code?: string; message: string }) =>
   error.code === '42703' || error.code === 'PGRST204' || /schema cache|does not exist/i.test(error.message);
 
 /** Story id -> the live item it was merged into (news_story.merged_into_item, #7369), for the candidates' stories. */
-async function loadMergedInto(db: SupabaseClient, storyIds: string[], result: EmbedPassResult): Promise<Map<string, string>> {
+async function loadMergedInto(db: SupabaseClient, storyIds: string[], result: EmbedPassResult): Promise<Map<string, string> | undefined> {
   const { data, error } = await db
     .from('news_story')
     .select('id,merged_into_item')
@@ -178,7 +183,7 @@ async function loadMergedInto(db: SupabaseClient, storyIds: string[], result: Em
     warn(result, isMissingColumn(error)
       ? `embed pass used own stories only: news_story.merged_into_item does not exist yet (${error.message})`
       : `embed pass used own stories only: merged story load failed: ${error.message}`);
-    return new Map();
+    return undefined;
   }
   return new Map(((data ?? []) as { id: string; merged_into_item: string }[]).map((row) => [row.id, row.merged_into_item]));
 }
@@ -189,13 +194,42 @@ async function attachLateEmbeds(
   now: Date,
   isCurated: (videoId: string) => boolean,
   onLiveItems: Set<string>,
-  fetchImpl: typeof fetch | undefined,
+  options: EmbedPassOptions,
   result: EmbedPassResult,
 ): Promise<void> {
   const candidates = await loadCandidates(db, now);
   if (candidates.length === 0) return;
   const storyIds = [...new Set(candidates.map((candidate) => candidate.story_id))];
-  const mergedInto = await loadMergedInto(db, storyIds, result);
+  const merged = await loadMergedInto(db, storyIds, result);
+  const mergedInto = merged ?? new Map<string, string>();
+  const verified = new Map<string, CurrentItemEmbed | undefined>();
+  const verify = async (source: Candidate): Promise<CurrentItemEmbed | undefined> => {
+    if (!verified.has(source.videoId)) {
+      if (result.checked >= MAX_EMBEDS_VERIFIED_PER_RUN) return undefined;
+      result.checked++;
+      verified.set(source.videoId, await resolveYouTubeEmbed(
+        [{ outletName: source.outlet_name, url: source.url, tier: source.tier }], options.fetchImpl, () => now,
+      ));
+    }
+    return verified.get(source.videoId);
+  };
+  const aboutTaylor = (embed: CurrentItemEmbed) => embed.channelId === TAYLOR_CHANNEL_ID || titleIsAboutTaylor(embed.title);
+  const open = merged
+    ? candidates.filter((candidate) => !merged.has(candidate.story_id) && !isCurated(candidate.videoId) && !onLiveItems.has(candidate.videoId))
+    : [];
+  try {
+    const offered = await offerHeldVideos(db, eraId, open, {
+      now,
+      claude: options.claude,
+      describe: async (offer) => {
+        const embed = await verify(open.find((candidate) => candidate.videoId === offer.videoId)!);
+        return embed?.title && aboutTaylor(embed) ? { title: embed.title, channel: channelName(embed.channelId) } : undefined;
+      },
+    });
+    for (const [storyId, itemId] of offered) mergedInto.set(storyId, itemId);
+  } catch (error) {
+    warn(result, `video offers skipped: ${(error as Error).message}`);
+  }
   const targets = [...new Set(mergedInto.values())];
   const items = liveItems(db, eraId, now, 'id,story_id,created_at,sources');
   const { data, error } = await (targets.length > 0
@@ -205,7 +239,6 @@ async function attachLateEmbeds(
     .order('observed_on', { ascending: false })
     .order('id', { ascending: true });
   if (error) throw new Error(`live item load failed: ${error.message}`);
-  const verified = new Map<string, CurrentItemEmbed | undefined>();
 
   for (const item of (data ?? []) as unknown as ItemRow[]) {
     if (result.attached >= MAX_EMBEDS_ATTACHED_PER_RUN) break;
@@ -223,16 +256,11 @@ async function attachLateEmbeds(
       if (isCurated(source.videoId)) skip('already a curated record');
       else if (onLiveItems.has(source.videoId)) skip('already on another live item');
       else {
-        if (!verified.has(source.videoId)) {
-          if (result.checked >= MAX_EMBEDS_VERIFIED_PER_RUN) continue;
-          result.checked++;
-          verified.set(source.videoId, await resolveYouTubeEmbed(
-            [{ outletName: source.outlet_name, url: source.url, tier: source.tier }], fetchImpl, () => now,
-          ));
-        }
-        const embed = verified.get(source.videoId);
-        if (embed) accepted.push({ source, embed });
-        else skip('not verified on an allowlisted channel');
+        const embed = await verify(source);
+        if (!verified.has(source.videoId)) continue;
+        if (!embed) skip('not verified on an allowlisted channel');
+        else if (!aboutTaylor(embed)) skip('its title is not about Taylor herself');
+        else accepted.push({ source, embed });
       }
     }
     const pick = accepted.sort((a, b) =>

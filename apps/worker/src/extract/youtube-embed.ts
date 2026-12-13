@@ -5,14 +5,13 @@
 // (packages/shared/src/youtube-channels.mjs). Every failure resolves to
 // "no embed" — a story is never blocked on this.
 import { extractYouTubeId, type CurrentItemEmbed } from '@swift2/shared';
-import { CHANNELS, type YouTubeChannel } from '@swift2/shared/youtube-channels';
+import { CHANNELS, titleNamesTaylor, type YouTubeChannel } from '@swift2/shared/youtube-channels';
 import type { ClusterSource } from './write-knowledge';
 
 const OEMBED_URL = 'https://www.youtube.com/oembed';
 const OEMBED_TIMEOUT_MS = 5_000;
 const MAX_CANDIDATES = 3;
 const TIER_ORDER = ['official', 'established', 'fan', 'unverified'] as const;
-const TAYLOR_TITLE = /taylor\s+swift/i;
 
 export interface OEmbedResult {
   title?: string;
@@ -50,7 +49,7 @@ export async function verifyYouTubeVideo(
     if (!channel) return undefined;
     const title = typeof body.title === 'string' && body.title.trim() ? body.title.trim() : undefined;
     // Talk-show and awards channels cover many people; only Taylor-titled clips qualify.
-    if (!channel.allUploads && !(title && TAYLOR_TITLE.test(title))) return undefined;
+    if (!channel.allUploads && !titleNamesTaylor(title)) return undefined;
     return { ...(title ? { title } : {}), channel };
   } catch {
     return undefined;
