@@ -26,7 +26,7 @@ import { loadWorld, newsOrNone, readFeed } from './world.mjs';
 /** Candidates tried for one place in the plan before it stays empty. A weak piece is worse than none. */
 export const MAX_ATTEMPTS = 3;
 /** The studio's words for a story without a card on its era's page, and for a photo that stayed dead. */
-const NOT_ON_SITE = /has no card on its era's page|photo did not load/;
+const NOT_ON_SITE = /has no card on its era's page|did not load/;
 
 /** Renders one planned piece and checks it. Returns the queue item, or throws with the reasons. */
 export async function makePiece(piece, { outDir, workDir, render = renderReel, check = checkVideo }) {

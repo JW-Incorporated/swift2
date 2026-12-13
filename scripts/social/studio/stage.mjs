@@ -1,4 +1,4 @@
-/* global document, window */
+/* global window */
 // The stage a scene is filmed on: the real site at phone size, with time under
 // our control. The page's clock, its CSS animations and its smooth scrolls only
 // move when step() is called, so a frame can take as long as it needs to paint
@@ -8,6 +8,7 @@ import { existsSync, mkdirSync } from 'node:fs';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { LIMITS, patiently } from './limits.mjs';
+import { settled, siteFonts } from './loads.mjs';
 import { fitCards, unfitTitles } from './standing.mjs';
 import { installPageKit } from './page-kit.mjs';
 import { expectedTitle, pageFault } from './page-check.mjs';
@@ -113,7 +114,7 @@ export async function openStage(
   });
   await page.addStyleTag({ content: STAGE_CSS + css });
   await page.waitForLoadState('networkidle').catch(() => {});
-  await page.evaluate(() => document.fonts.ready);
+  await siteFonts(page);
   await page.evaluate((fit) => window.studio.only(fit), {
     ids: fitCards(archive),
     titles: [...unfitTitles(archive).keys()],
@@ -130,10 +131,7 @@ export async function openStage(
     },
     async step(ms) {
       await page.clock.runFor(ms);
-      return page.evaluate(async (dt) => {
-        window.studio.animate(dt);
-        return window.studio.settle();
-      }, ms);
+      return settled(page, { step: ms });
     },
     async shoot(file) {
       const { data } = await session.send('Page.captureScreenshot', {
