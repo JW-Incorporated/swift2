@@ -110,6 +110,17 @@ describe('ThisWeekNews', () => {
     if (chip) expect(chip).toBe(opened);
   });
 
+  it('a label has the full width of its row, above the picture and the text', () => {
+    const { container } = mount({ items: [{ ...items[0]!, status: 'rumor' }] });
+    fireEvent.click(screen.getByRole('button', { name: /This week's news/ }));
+    const row = container.querySelector('li > button')!;
+    expect(row.className).toContain('flex-wrap');
+    expect(row.children).toHaveLength(3);
+    expect(row.children[0]!.className).toContain('w-full');
+    expect(row.children[0]!.querySelector('[data-qualifier]')).toBeTruthy();
+    expect(row.children[1]!.querySelector('img')).toBeTruthy();
+  });
+
   it('a row without a label has the markup it had before labels, and keeps its picture at any width', () => {
     const { container } = mount({});
     fireEvent.click(screen.getByRole('button', { name: /This week's news/ }));

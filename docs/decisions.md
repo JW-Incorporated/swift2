@@ -7,11 +7,11 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
-## 2026-12-13 — "This week's news" labels a rumor, and only a rumor
+## 2026-12-13 — "This week's news" labels rumors, never reported or confirmed stories
 
 **Decision (owner).** A row in "This week's news" wears a label when its item is a rumor. `reported` (nearly every item) and `confirmed` rows wear none.
 
-- **Debunked and faded rows are labelled too (Claude, reversible).** The owner's rule names neither. A debunked claim must not be listed as plain fact, and a faded one was never confirmed or denied. Neither status was in the live feed on this date.
+- **Our addition to the owner's rule (Claude, reversible): debunked and faded rows are labelled too.** The owner asked for a label on rumors only and named neither status. A debunked claim must not be listed as plain fact, and a faded one was never confirmed or denied. Neither status was in the live feed on this date.
 - **The words are the opened item's own** (`CURRENT_ITEM_STATUS_COPY`): "Rumor — unconfirmed", "Debunked", "Never confirmed or denied".
 
 **Why.** A label on nearly every row says nothing; on the rare rumor it does. **Alternatives considered:** a label on every status (rejected by the owner); the vault chip's "Unconfirmed" (the row and its item would use different words).

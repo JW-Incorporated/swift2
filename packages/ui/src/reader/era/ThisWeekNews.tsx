@@ -86,20 +86,25 @@ export function ThisWeekNews({
           onClick={toggle}
           aria-expanded={expanded}
           aria-controls={panelId}
-          className={cn('flex w-full items-center gap-2 rounded-2xl px-3 py-2.5 text-left', focusRing)}
+          className={cn(
+            'flex w-full items-center gap-2 rounded-2xl px-3 py-2.5 text-left',
+            !expanded && newestLabel && 'sm:flex-wrap',
+            focusRing,
+          )}
         >
           <Radio className="h-3.5 w-3.5 shrink-0 text-[color:var(--era-accent)]" aria-hidden />
           <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--era-accent)]">
             This week&apos;s news
           </span>
           <span className="shrink-0 text-xs text-[color:var(--era-ink-soft)]">{count}</span>
+          {/* A labelled headline moves to a second line where the first is too short for both. */}
           {!expanded && newestLabel && (
-            <Qualifier
-              label={newestLabel}
-              className="ml-0 hidden shrink-0 text-[color:var(--era-ink)] sm:inline-flex"
-            />
+            <span className="hidden min-w-0 grow basis-[min(26rem,calc(100%-2rem))] items-center gap-2 sm:flex">
+              <Qualifier label={newestLabel} className="ml-0 shrink-0 text-[color:var(--era-ink)]" />
+              <span className="min-w-0 flex-1 truncate text-sm">{items[0]!.headline}</span>
+            </span>
           )}
-          {!expanded && (
+          {!expanded && !newestLabel && (
             <span className="hidden min-w-0 flex-1 truncate text-sm sm:block">{items[0]!.headline}</span>
           )}
           <span className={expanded ? 'flex-1' : 'flex-1 sm:hidden'} />
@@ -121,16 +126,21 @@ export function ThisWeekNews({
                     <button
                       type="button"
                       onClick={() => onOpen(item)}
-                      className={cn('flex w-full items-center gap-3 px-3 py-2.5 text-left', focusRing)}
+                      className={cn(
+                        'flex w-full items-center gap-3 px-3 py-2.5 text-left',
+                        label && 'flex-wrap gap-y-1',
+                        focusRing,
+                      )}
                     >
+                      {/* The label has the row's full width: beside the picture, enlarged text would push it out. */}
+                      {label && (
+                        <span className="block w-full leading-tight">
+                          <Qualifier label={label} className="ml-0 text-[color:var(--era-ink)] wrap-anywhere" />{' '}
+                        </span>
+                      )}
                       {/* Below 20em (a phone at 200% zoom) a labelled row gives the picture's room to the words. */}
                       <Thumb item={item} className={label && 'max-[20em]:hidden'} />
                       <span className="min-w-0 flex-1">
-                        {label && (
-                          <span className="mb-1 block leading-tight">
-                            <Qualifier label={label} className="ml-0 text-[color:var(--era-ink)]" />{' '}
-                          </span>
-                        )}
                         <span className="line-clamp-2 block text-sm font-medium leading-snug">
                           {item.headline}
                         </span>
