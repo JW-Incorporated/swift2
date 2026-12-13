@@ -76,6 +76,8 @@ describe('refused outlets', () => {
     'Taylor left early, DailyMail.com reported.',
     'A source denied to Page Six that Taylor is engaged.',
     'TMZ obtained the court documents.',
+    'A lawyer for Swift told TMZ the suit has no merit.',
+    'A neighbor told the Daily Mail the case is over.',
     'A judge told TMZ the hearing was moved.',
     "Page Six was first with Swift's Rhode Island guest list.",
     'Photos on TMZ show Swift leaving Electric Lady Studios.',
