@@ -7,6 +7,7 @@ import { filterRelevantItems } from '../sources/relevance';
 import { resolveGoogleNewsItem } from '../sources/resolve-google-news';
 import { SourceSetupError, type NewsSourceRow, type SourceAdapter } from '../sources/types';
 import { daysDown, deadSourceKey, reasonOf, validTimestamp, withDeadline } from './source-health';
+import { GroupHealth, silentDays } from './source-silence';
 
 export interface CycleOptions {
   primary?: boolean;
@@ -40,7 +41,7 @@ async function rowsFrom(adapter: SourceAdapter, source: NewsSourceRow, primary: 
   const items = source.sourceType === 'google_news' && !primary
     ? await Promise.all(relevant.map((item) => resolveGoogleNewsItem(item)))
     : relevant;
-  return items.map((item) => ({
+  const rows = items.map((item) => ({
     source_id: source.id,
     external_id: item.externalId,
     url: item.url,
@@ -53,6 +54,7 @@ async function rowsFrom(adapter: SourceAdapter, source: NewsSourceRow, primary: 
     publisher_url: item.publisherUrl ?? null,
     resolved_tier: 'resolvedTier' in item ? item.resolvedTier : null,
   }));
+  return { rows, silent: silentDays({ source_type: source.sourceType, config: source.config }, fetched) };
 }
 
 interface IngestResult {
@@ -63,6 +65,10 @@ interface IngestResult {
   warnings: string[];
   /** Sources with no success in >48h: name slug -> whole days down. Published in the cycle stats. */
   deadSources: Record<string, number>;
+  /** Feeds that answer but publish nothing: name slug -> days silent, 0 = listed no items. Published too. */
+  silentSources?: Record<string, number>;
+  /** Source group -> hours since any of its enabled sources worked (-1 = never). Published too; normal cycle only. */
+  sourceGroupHours?: Record<string, number>;
 }
 
 /** Ingests one cycle and returns selected source ids, or null when source loading fails. */
@@ -93,7 +99,10 @@ export async function runIngestStage(
     : (sources ?? []);
   const adapterFor = options.adapterFor ?? getAdapter;
   let failedFetches = 0;
+  const groups = new GroupHealth();
+  const silentSources = (result.silentSources ??= {});
   for (const source of selected) {
+    groups.seen(source, source.last_ok_at ?? source.last_polled_at);
     const adapter = adapterFor(source.source_type);
     if (!adapter) {
       result.errors.push(
@@ -107,10 +116,12 @@ export async function runIngestStage(
       sourceType: source.source_type,
       config: source.config ?? {},
     };
-    let rows: Awaited<ReturnType<typeof rowsFrom>>;
+    let rows: Awaited<ReturnType<typeof rowsFrom>>['rows'];
     const malformedBefore = runStats.itemsMalformed;
     try {
-      rows = await rowsFrom(adapter, adapterSource, options.primary === true);
+      const read = await rowsFrom(adapter, adapterSource, options.primary === true);
+      rows = read.rows;
+      if (read.silent !== null) silentSources[deadSourceKey(source.name)] = read.silent;
     } catch (fetchError) {
       const message = `ingest failed for "${source.name}": ${reasonOf(fetchError)}`;
       const newFailures = (source.consecutive_failures ?? 0) + 1;
@@ -163,6 +174,7 @@ export async function runIngestStage(
       if (stored) await adapter.onStored?.(adapterSource);
       result.sourcesPolled++;
       const nowIso = new Date().toISOString();
+      if (stored) groups.seen(source, nowIso);
       await db
         .from('news_source')
         .update(
@@ -175,6 +187,7 @@ export async function runIngestStage(
       result.errors.push(`ingest failed for "${source.name}": ${reasonOf(stageError)}`);
     }
   }
+  if (!options.primary) result.sourceGroupHours = groups.hours();
   if (selected.length > 0 && failedFetches * 2 > selected.length) {
     if (failedFetches === selected.length) {
       result.errors.push(`all ${selected.length} source(s) failed to fetch this run`);

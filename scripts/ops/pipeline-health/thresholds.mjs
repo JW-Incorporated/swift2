@@ -23,6 +23,12 @@ export const N5_ZERO_RED_CYCLES = 2;
 export const N5_DROP_SHARE = 0.7;
 export const N5_MIN_MEDIAN = 5;
 export const N5_WARNINGS_YELLOW = 3;
+export const N5_GROUP_RED_H = 24;
+// A silent or empty feed colours the light only when it is in all of the newest 3 cycles (one odd
+// answer is not silence) and for its first 6 days. After that it is still named, without a colour: a
+// feed that stopped for good must not keep the page yellow. The stats file holds 7 days.
+export const N5_SILENT_CYCLES = 3;
+export const N5_SILENT_NEW_DAYS = 6;
 
 export const N6_WINDOW_H = 24;
 export const N6_QUIET_WINDOW_H = 48;

@@ -41,6 +41,37 @@ export function n4(input, now) {
   return res('N4', 'News', level, `News worker: newest cycle is ${ageText(hours)} old${late}; ${recent.length - failed} of the last ${recent.length} ${plural(recent.length, 'cycle', 'cycles')} ran ok${errs}`);
 }
 
+const isMap = (map) => Boolean(map) && typeof map === 'object' && !Array.isArray(map);
+const cleanKey = (k) => String(k).toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 60);
+
+/** Feeds silent in all of the newest cycles, split into new (colours the light) and standing (only named). */
+function silentFeeds(cycles) {
+  const tracked = cycles.filter((c) => isMap(c.stats.silentSources));
+  const recent = tracked.slice(-T.N5_SILENT_CYCLES);
+  const newest = recent[recent.length - 1];
+  if (recent.length < T.N5_SILENT_CYCLES || newest !== cycles[cycles.length - 1]) return { fresh: [], standing: [] };
+  const old = tracked.filter((c) => newest.t - c.t >= T.N5_SILENT_NEW_DAYS * 24 * HOUR);
+  const fresh = [];
+  const standing = [];
+  for (const [key, days] of Object.entries(newest.stats.silentSources)) {
+    const name = cleanKey(key);
+    if (!name || !recent.every((c) => key in c.stats.silentSources)) continue;
+    const text = num(days) > 0 ? `${name} ${num(days)}d` : `${name} (lists no items)`;
+    (old.some((c) => key in c.stats.silentSources) ? standing : fresh).push(text);
+  }
+  return { fresh: fresh.sort(), standing: standing.sort() };
+}
+
+/** Groups with no working source for a day, from the newest cycle: "youtube 30h". */
+function downGroups(map) {
+  if (!isMap(map)) return [];
+  return Object.entries(map)
+    .map(([k, v]) => [cleanKey(k), num(v)])
+    .filter(([k, h]) => k && (h < 0 || h >= T.N5_GROUP_RED_H))
+    .map(([k, h]) => (h < 0 ? `${k} (no success on record)` : `${k} ${h}h`))
+    .sort();
+}
+
 /** "name 5d, other 12d": the sources the newest cycle reported as down over 48h (-1 = never seen working). */
 function deadSourceText(map) {
   if (!map || typeof map !== 'object') return '';
@@ -58,19 +89,26 @@ export function n5(input) {
   const newest = cycles[cycles.length - 1].stats.sourcesPolled;
   if (typeof newest !== 'number' || !Number.isFinite(newest)) return unknown('N5', 'Sources');
   const dead = deadSourceText(cycles[cycles.length - 1].stats.deadSources);
-  const down = dead ? `; no success in over 48h: ${dead}` : '';
+  const { fresh, standing } = silentFeeds(cycles);
+  const groups = downGroups(cycles[cycles.length - 1].stats.sourceGroupHours);
+  const down = (dead ? `; no success in over 48h: ${dead}` : '')
+    + (fresh.length ? `; answers but publishes nothing new: ${fresh.join(', ')}` : '')
+    + (standing.length ? `; silent for over ${T.N5_SILENT_NEW_DAYS}d, not counted: ${standing.join(', ')}` : '');
   const lastTwo = cycles.slice(-T.N5_ZERO_RED_CYCLES);
   if (lastTwo.length === T.N5_ZERO_RED_CYCLES && lastTwo.every((c) => c.stats.sourcesPolled === 0)) {
     return res('N5', 'News', 'red', `News sources: 0 polled in each of the newest ${T.N5_ZERO_RED_CYCLES} cycles`);
   }
+  if (groups.length) {
+    return res('N5', 'News', 'red', `News sources: every source in a group has failed for over ${T.N5_GROUP_RED_H}h: ${groups.join(', ')}; ${newest} polled in the newest cycle${down}`);
+  }
   if (cycles.length < T.N5_MIN_CYCLES) {
-    return res('N5', 'News', dead ? 'yellow' : 'green', `News sources: ${newest} polled in the newest cycle; baseline still filling (${cycles.length} of ${T.N5_MIN_CYCLES} cycles)${down}`);
+    return res('N5', 'News', dead || fresh.length ? 'yellow' : 'green', `News sources: ${newest} polled in the newest cycle; baseline still filling (${cycles.length} of ${T.N5_MIN_CYCLES} cycles)${down}`);
   }
   const earlier = cycles.slice(0, -1).map((c) => c.stats.sourcesPolled).filter((v) => typeof v === 'number' && Number.isFinite(v));
   const base = earlier.length ? median(earlier) : newest;
   const warned = cycles.slice(-T.N5_RECENT).filter((c) => num(c.stats.sourceWarnings) > 0).length;
   const drop = base >= T.N5_MIN_MEDIAN && newest < T.N5_DROP_SHARE * base;
-  const level = dead || drop || warned >= T.N5_WARNINGS_YELLOW ? 'yellow' : 'green';
+  const level = dead || fresh.length || drop || warned >= T.N5_WARNINGS_YELLOW ? 'yellow' : 'green';
   const warns = warned >= T.N5_WARNINGS_YELLOW ? `; ${warned} of the last ${T.N5_RECENT} cycles had source warnings` : '';
   return res('N5', 'News', level, `News sources: ${newest} polled in the newest cycle (median ${base} over ${earlier.length} earlier cycles)${warns}${down}`);
 }

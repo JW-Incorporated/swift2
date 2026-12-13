@@ -7,6 +7,25 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — The status page sees a lost source group and a silent feed
+
+**Decision (Claude, reversible).** N5 gains two signals, both published by the news worker in its counts-only cycle stats (`apps/worker/src/pipeline/source-silence.ts`).
+
+- **Red:** no enabled source in a key group (Google News, YouTube, press feeds) has worked for 24 hours. One failing source still never fails the cycle (entry below); this catches the case where a whole kind of source is gone.
+- **Yellow:** a feed answers but publishes nothing. Its newest item is older than 3 times the longest gap between its own listed items, and at least 10 days old (2 for the Google News search), or it lists no items at all. It must hold for 3 cycles in a row.
+
+**Never a permanent yellow.** A silent feed colours the light for its first 6 days only. After that the line still names it, without a colour.
+
+**Why.** A feed that answers 200 counts as a success, so nothing noticed that the Republic Records feed is empty.
+
+**Measured on the 24 live feeds, 2026-12-12.** Two feeds would be flagged: Republic Records (lists no items) and the American Music Awards channel (199 days; it uploads in one burst around the show, so it is out of season, not broken). The other 22 pass, including Taylor's own channel (24 days) and the closed Late Show channel (123 days, with an 81-day gap of its own). Billboard's tag feed (40 days) also passes, because it has had gaps of up to 114 days: this rule cannot see a feed that was always thin.
+
+**Alternatives.** A fixed number of days for every feed (wrong for either the daily shows or the tag feeds); a yearly calendar of shows (upkeep).
+
+**Reversal.** Revert the PR; thresholds are the `N5_*` constants in `scripts/ops/pipeline-health/thresholds.mjs`.
+
+---
+
 ## 2026-12-12 — One failing source never fails a news cycle (replaces the 2026-11-10 and 2026-12-02 escalation rules)
 
 **Decision (owner asked for it, reversible).** In `ingest-stage.ts` a single source that fails is a warning, whatever the failure (404, 403, 429, 5xx, timeout, reset, unreadable body) and however long it lasts. A cycle goes red for: more than half of the sources failing in that run (unchanged), a `SourceSetupError` (a source row with no URL or query, a source type with no adapter, our own database), or a fault in a later stage.
