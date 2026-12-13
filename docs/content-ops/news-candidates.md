@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 98
 
 ## Taylor Swift Reflects on Childhood Experiences at Christmas Tree Farm
 
@@ -829,27 +829,3 @@ Stories: 101
 - summary: Taylor Swift's recent choice of dress has led fans to speculate about a possible pregnancy, prompting discussions and interpretations within the fan community.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-fans-believe-her-181755224.html
-
-## Claire Kittle Discusses Julia Roberts' Phone Number Issue at Wedding
-
-- first seen: 2026-12-10 19:25 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Claire Kittle shared insights about Julia Roberts' phone number dilemma during the Taylor Swift and Travis Kelce wedding, as reported by People.com. The event attracted significant attention within celebrity circles.
-- sources:
-  - [established] People — https://people.com/claire-kittle-julia-roberts-phone-number-dilemma-taylor-swift-travis-kelce-wedding-exclusive-12353123
-
-## Taylor Swift Honors Randy Newman with Lifetime Achievement Award
-
-- first seen: 2026-12-10 19:25 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: At a recent event, Taylor Swift presented Randy Newman with the Composers' Lifetime Honor, recognizing his contributions to music. The partnership highlights Swift's support for fellow artists in the industry.
-- sources:
-  - [established] Variety — https://variety.com/2026/music/news/taylor-swift-speech-randy-newman-society-composers-lyricists-1236971546/
-
-## Taylor Swift Stuns in Prada Minidress and New Hairstyle
-
-- first seen: 2026-12-10 19:25 UTC | category: fashion | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift showcased a striking Prada bib minidress along with a notable hair transformation. The appearance has captured the attention of fans and fashion critics alike.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-wows-prada-bib-191606495.html
