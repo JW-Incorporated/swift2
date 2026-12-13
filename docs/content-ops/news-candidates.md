@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 106
+Stories: 102
 
 ## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
 
@@ -860,41 +860,3 @@ Stories: 106
 - summary: The New York Times offers a retrospective on its cultural critiques, highlighting the ongoing challenge of articulating the experience of art. This deep dive reflects the publication's commitment to interpreting cultural phenomena.
 - sources:
   - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/10/arts/nyt-critic-culture-archives.html
-
-## Taylor Swift Wears Fleur du Mal Lace Tights with Wool Coat
-
-- first seen: 2026-12-10 06:37 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted in $78 Fleur du Mal lace tights, which appeared sheer under her cozy wool coat. The outfit showcases her fashion choice during a recent outing.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-78-fleur-du-053757383.html
-
-## Taylor Swift Styles Gucci Wool Coat as Minidress
-
-- first seen: 2026-12-10 06:37 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift showcased her fashion prowess by transforming a Gucci wool coat into a minidress during a moment dedicated to Randy Newman.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-turns-gucci-wool-053635853.html
-
-## Taylor Swift Pregnancy Rumors Explained
-
-- first seen: 2026-12-10 06:37 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Rumors regarding Taylor Swift's potential pregnancy have surfaced, with discussions circulating around Prague. The details surrounding these speculations remain unclear as of now.
-- sources:
-  - [unverified] Around Prague — https://aroundprague.cz/en/news/us/is-taylor-swift-pregnant-what-we-know-about-the-pregnancy-rumors
-
-## Taylor Swift Wears $5,000 Prada Dress at Holiday Dinner
-
-- first seen: 2026-12-10 05:37 UTC | category: fashion | importance: 6
-- verification_status: corroborated | source_count: 7
-- summary: Taylor Swift attended the 2026 Society of Composers and Lyricists Holiday Dinner, wearing a $5,000 Prada bib dress. The outfit drew attention at the event.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-honors-randy-newman-composers-lyricists-dinner-1236401789/
-  - [unverified] E! News — https://www.eonline.com/news/1438749/taylor-swift-wears-s5-000-prada-bib-dress-at-l-a-event-with-tree-paine
-  - [established] Elle — https://www.elle.com/culture/celebrities/a74663661/taylor-swift-black-looks-prada-dress-los-angeles-december-2026/
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-prada-minidress-new-hairstyle-12363197
-  - [established] People — https://people.com/taylor-swift-appears-at-2026-society-of-composers-and-lyricists-holiday-dinner-in-prada-dress-12360399
-  - [established] Variety — Taylor Swift tag — https://variety.com/2026/music/news/taylor-swift-speech-randy-newman-society-composers-lyricists-1236971546/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-honors-randy-newman-164321115.html
