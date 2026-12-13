@@ -1,6 +1,44 @@
 import { AlertTriangle } from 'lucide-react';
-import { CONFIDENCE_BANNER, isSubConfirmed, type Confidence } from '@swift2/experience';
+import {
+  CONFIDENCE_BANNER,
+  confidenceQualifier,
+  isSubConfirmed,
+  type Confidence,
+} from '@swift2/experience';
 import { outletLabel } from '@swift2/shared';
+import { cn } from '../lib/utils';
+
+/**
+ * "Unconfirmed" / "Debunked" beside a sub-confirmed moment (docs/decisions.md 2026-07-19). It goes
+ * wherever such a headline is printed away from its own page: a list row, a card, a related link,
+ * a search result. `data-qualifier` is what `labels.test.tsx` and `labels-reader.test.tsx` look
+ * for beside every one of them. `className` overrides the left margin, for a row it leads.
+ */
+export function Qualifier({ label, className }: { label: string; className?: string }) {
+  return (
+    <span
+      data-qualifier={label}
+      className={cn(
+        'ml-3 inline-flex rounded-full border border-dashed border-[color:var(--era-accent-text)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[color:var(--era-accent-text)]',
+        className,
+      )}
+    >
+      {label}
+    </span>
+  );
+}
+
+/** The qualifier a moment of this confidence wears; nothing for an established fact. */
+export function QualifierFor({
+  confidence,
+  className,
+}: {
+  confidence: Confidence | undefined;
+  className?: string;
+}) {
+  const label = confidenceQualifier(confidence);
+  return label ? <Qualifier label={label} className={className} /> : null;
+}
 
 /** Vault sources often carry the article's headline as `name`; a chip wants
  * the outlet ("TMZ"), so a long name yields to the host-derived label. */

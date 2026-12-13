@@ -3,8 +3,9 @@
 import { useHost, useReader } from '@swift2/ui';
 import { useResolveUrl } from '../../../host/context';
 import { Quote } from 'lucide-react';
-import { getEra } from '@swift2/experience';
+import { confidenceQualifier, getEra } from '@swift2/experience';
 import { accentFgFor } from '../../lib/theme';
+import { Qualifier } from '../../moment/ConfidenceBanner';
 import { useAppActions } from '../../store';
 import { autoFocalPoint, focalPointOf, hasRealPrimaryImage, primaryImageRef } from '@swift2/experience';
 import type { ImageKind } from '@swift2/experience';
@@ -49,6 +50,7 @@ export function ProposalThread() {
           const era = getEra(item.eraId);
           const image = hasRealPrimaryImage(item) ? primaryImageRef(item) : undefined;
           const source = item.sources?.[0]?.name;
+          const qualifier = confidenceQualifier(item.confidence);
           return (
             <article key={item.id} className="era-card overflow-hidden rounded-2xl border">
               <button
@@ -107,6 +109,12 @@ export function ProposalThread() {
                 </div>
 
                 <h3 className="mt-2 font-[family-name:var(--era-font)] text-xl font-semibold">{item.title}</h3>
+                {/* Under the headline, where the moment's own page puts its chip. */}
+                {qualifier && (
+                  <p className="mt-1.5">
+                    <Qualifier label={qualifier} className="ml-0" />
+                  </p>
+                )}
                 <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--era-ink-soft)' }}>
                   {item.summary}
                 </p>

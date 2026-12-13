@@ -22,6 +22,7 @@ import {
 import { useHost } from '../../host/context';
 import { useReader } from '../../snapshot/context';
 import { cn } from '../lib/utils';
+import { QualifierFor } from '../moment/ConfidenceBanner';
 
 const TYPE_ICON: Record<SearchDocType, typeof Search> = {
   era: Compass,
@@ -78,7 +79,11 @@ export const ResultRow = memo(function ResultRow({
     >
       <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--era-accent)]" aria-hidden />
       <span className="min-w-0 flex-1">
-        <span className="line-clamp-2 text-sm font-medium">{doc.title}</span>
+        {/* The qualifier leads, so the two-line clamp can never cut it off. */}
+        <span className="line-clamp-2 text-sm font-medium">
+          <QualifierFor confidence={item?.confidence} className="ml-0 mr-2 align-[1px]" />
+          {doc.title}
+        </span>
         {meta && (
           <span className="block truncate text-[11px] font-medium uppercase tracking-wider text-[color:var(--era-ink-soft)]">
             {meta}

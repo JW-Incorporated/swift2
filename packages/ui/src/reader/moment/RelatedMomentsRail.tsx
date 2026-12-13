@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { useHost, useResolveUrl } from '../../host/context';
 import { autoFocalPoint, focalPointOf, getEra, primaryImageRef } from '@swift2/experience';
+import { QualifierFor } from './ConfidenceBanner';
 import type { RelatedMoment } from './lib/related';
 import { isRemoteUrl } from './momentShared';
 
@@ -65,7 +66,9 @@ export function RelatedMomentsRail({
                   <span className="block truncate text-[15px] font-medium text-[color:var(--era-ink)]">
                     {target.title}
                   </span>
+                  {/* The headline above truncates; this line does not, so the qualifier sits here. */}
                   <span className="mt-0.5 block text-xs text-[color:var(--era-ink-soft)]">
+                    <QualifierFor confidence={target.confidence} className="ml-0 mr-2" />
                     {targetEra?.shortName ?? eraId}
                   </span>
                 </span>
