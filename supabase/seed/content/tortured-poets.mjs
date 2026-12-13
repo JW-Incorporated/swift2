@@ -827,7 +827,7 @@ export default {
         'https://www.rollingstone.com/wp-content/uploads/2024/10/taylor-swift-florence-welch-florida-miami-show.jpg?w=1600&h=900&crop=1',
       moment: {
         context:
-          'The first show since Wembley on Aug. 20 — Oct. 18, 2024 at Hard Rock Stadium, and the start of the tour\'s last lap. Over its first two nights (Oct. 18–19) the run drew more than 122,000, breaking Billy Joel and Elton John\'s 1995 two-night Hard Rock Stadium record of 103,694 — with Billy Joel himself in the crowd the night it fell; a third sold-out show followed Oct. 20 with no separately published count. The layoff showed in the wardrobe: new Roberto Cavalli looks by Fausto Puglisi, headlined by the first new reputation outfit of the entire tour — a gold-and-black one-leg bodysuit with a 3-D cobra, retiring the red-sequin-snake catsuit worn at every show since March 2023 — plus a new sapphire-fringe Fearless dress and a four-color crystal ombré wrap dress for the acoustic set (fashion desks documented three new Miami looks in all).\n\nThe TTPD set had the marquee guest: Florence Welch walked out for a live "Florida!!!" on all three nights. It wasn\'t the song\'s debut — that had come at the Aug. 20 Wembley finale — but Miami made the duet a fixture. Otherwise the setlist held; only the nightly two-song surprise changed: "Tim McGraw" / "Timeless" and "this is me trying" / "Daylight" (18th); "Should\'ve Said No" / "I Did Something Bad" and "loml" / "White Horse" (19th); "Out of the Woods" / "All You Had to Do Was Stay" and "mirrorball" / "Guilty as Sin?" (20th). Rain soaked the open-canopy opener — "a little rain never stopped Swift," wrote Deadline. Travis Kelce, mid-NFL season, missed the run, though his mother Donna and brother Jason\'s family came opening night.\n\nThe three nights sat inside a documented South Florida tourism surge: FIU analysts projected the run would push Miami\'s average hotel rate above $200 for the first October in more than a decade, against an Eras Tour per-attendee spend they estimated near $1,327 a head — likely higher in a costlier market like Miami.',
+          'The first show since Wembley on Aug. 20 — Oct. 18, 2024 at Hard Rock Stadium, and the start of the tour\'s last lap. Over its first two nights (Oct. 18–19) the run drew more than 122,000, breaking Billy Joel and Elton John\'s 1995 two-night Hard Rock Stadium record of 103,694 — with Billy Joel himself in the crowd the night it fell; a third sold-out show followed Oct. 20 with no separately published count. The layoff showed in the wardrobe: new Roberto Cavalli looks by Fausto Puglisi, headlined by the first new reputation outfit of the entire tour — a gold-and-black one-leg bodysuit with a 3-D cobra, retiring the red-sequin-snake catsuit worn at every show since March 2023 — plus a new sapphire-fringe Fearless dress and a four-color crystal ombré wrap dress for the acoustic set (fashion desks documented three new Miami looks in all).\n\nThe TTPD set had the marquee guest: Florence Welch walked out for a live "Florida!!!" on all three nights. It wasn\'t the song\'s debut — that had come at the Aug. 20 Wembley finale — but Miami made the duet a fixture. Otherwise the setlist held; only the nightly two-song surprise changed: "Tim McGraw" / "Timeless" and "this is me trying" / "Daylight" (18th); "Should\'ve Said No" / "I Did Something Bad" and "loml" / "White Horse" (19th); "Out of the Woods" / "All You Had to Do Was Stay" and "mirrorball" / "Guilty as Sin?" (20th). Rain soaked the open-canopy opener — "a little rain never stopped Swift," wrote Deadline. Travis Kelce, mid-NFL season, could not attend opening night, though his mother Donna and brother Jason\'s family did.\n\nThe three nights sat inside a documented South Florida tourism surge: FIU analysts projected the run would push Miami\'s average hotel rate above $200 for the first October in more than a decade, against an Eras Tour per-attendee spend they estimated near $1,327 a head — likely higher in a costlier market like Miami.',
         sources: [
           {
             outlet: 'Deadline',
@@ -918,16 +918,6 @@ export default {
             notes: 'Three new Miami looks (reputation cobra bodysuit, Fearless fringe, acoustic ombré dress) — no new Midnights look',
           },
           {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2024/10/18/travis-kelce-family-taylor-swift-eras-tour-miami/',
-            source_title: "Travis Kelce's Family Supports Taylor Swift at Eras Tour in Miami",
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-21',
-            reliability_score: 3,
-            notes: 'Travis absent (NFL season); Donna, Jason and Kylie Kelce attended opening night',
-          },
-          {
             outlet: 'WWD',
             url: 'https://wwd.com/pop-culture/celebrity-news/taylor-swift-new-eras-tour-outfits-miami-1236692034/',
             source_title: "Taylor Swift's New Eras Tour Outfits: Reputation, Fearless & More",
@@ -966,6 +956,17 @@ export default {
             accessed_at: '2026-07-24',
             reliability_score: 4,
             notes: 'Miami RevPAR up 80%+ over the Oct 18–20 weekend on ~60% ADR growth; Saturday ADR ~$332.',
+          },
+          {
+            outlet: 'A to Z Sports',
+            url: 'https://atozsports.com/?p=127092',
+            source_title: 'Taylor Swift brings back viral tribute to Travis Kelce in Miami while his family was in the audience',
+            accessed_at: '2026-12-12',
+          },
+          {
+            outlet: 'Fox News',
+            url: 'https://www.foxnews.com/entertainment/taylor-swifts-man-travis-kelce-ribs-brother-jason-sleeping-eras-tour-concert-after-photo-goes-viral',
+            accessed_at: '2026-12-12',
           },
         ],
         photos: [
@@ -1534,17 +1535,6 @@ export default {
         // deliberately spread away from the wedding page.
         rumors: [
           {
-            claim:
-              'As the Eras Tour wound down, an Us Weekly cover story reported that Taylor was weighing another tour — "albeit on a smaller scale than the Eras Tour" — as soon as 2026, a source saying "She had such a great experience on Eras. She really wants to do it again," while cautioning nothing was locked: "A lot of it hinges on what happens over the next year with Travis."',
-            reportedBy: 'Us Weekly',
-            reportedOn: '2024-12-03',
-            status: 'faded',
-            url: 'https://www.usmagazine.com/celebrity-news/news/taylor-swifts-next-album-engagement-burning-questions-answered-excl/',
-            note: 'Faded 2026-08-24 (issue #3137): the 2026 window this report named has fully lapsed with no tour announced — Taylor spent that stretch releasing The Life of a Showgirl and marrying Kelce instead. Re-checked again this pass: still no follow-up tour announced or denied, gone quiet nearly two years on. The Deuxmoi entry below carries the live version of the same question with a still-open 2027 window.',
-            sourceTier: 'tabloid',
-            lastCheckedOn: '2026-08-24',
-          },
-          {
             // Rumor Desk 2026-08-03: a later, distinct data point on the same
             // open "will she tour again?" question — the Aug. 2025 Deuxmoi
             // report that pushed the projected start from 2026 to 2027, which
@@ -1557,7 +1547,7 @@ export default {
             reportedOn: '2025-08-20',
             status: 'unconfirmed',
             url: 'https://www.yahoo.com/entertainment/music/articles/taylor-swift-upcoming-tour-reportedly-132936634.html',
-            note: 'A later data point on the same open question as the Us Weekly report above, pushing the projected start from 2026 to 2027. Blind-item sourcing (Deuxmoi), carried at the lowest tier. Resolves on an official tour announcement; fades otherwise. No location. Re-checked 2026-10-30 and 2026-11-20: no tour announced; 2027 still open. Still live 2026-12-10.',
+            note: 'A data point on the open question of a follow-up tour, with a projected 2027 start. Blind-item sourcing (Deuxmoi), carried at the lowest tier. Resolves on an official tour announcement; fades otherwise. No location. Re-checked 2026-10-30 and 2026-11-20: no tour announced; 2027 still open. Still live 2026-12-10.',
             sourceTier: 'social',
             lastCheckedOn: '2026-12-10',
           },
@@ -2576,7 +2566,7 @@ export default {
       title: 'A pink mini dress for a Saturday-night dinner date',
       snippet:
         'Stepped out for a swanky Saturday-night dinner in New York City in a pink mini dress with gold buttons and beige heels, Travis alongside her in a plain white top and trousers.',
-      sourceUrl: 'https://www.tmz.com/2025/06/29/taylor-swift-travis-kelce-new-york-city-dinner-date/',
+      sourceUrl: 'https://www.eonline.com/news/1419311/taylor-swift-wears-s22-500-necklace-on-travis-kelce-date-night',
       // Image-fix pass (2026-07-10): #361 — was the two-panel collage removed from photos[] below;
       // pointed thumbnailUrl at the same single-frame photo that remains there.
       // Image-fix pass (2026-07-10 retry): #362 — swapped in the clean, unbordered frame from
@@ -2585,9 +2575,8 @@ export default {
         'https://media.zenfs.com/en/page_six_articles_559/89c5d1c1ef03b7418b67a546d78fe729',
       moment: {
         context:
-          'The Saturday, June 28, 2025 dinner date put her in a $3,500 Balmain houndstooth tweed A-line minidress — chain-metal straps, oversized gold buttons, frayed trim — with taupe Christian Louboutin "Miss Jane" sandals and an Aspinal of London trunk bag, while Travis kept it simple in a fresh white top, trousers, and black loafers.\n\nE! priced the full look near $30,000 once the jewelry was counted: a $22,500 Panthère de Cartier necklace on a gold-and-diamond chain, a $3,400 Ofira "Tattoo" diamond ring, and a diamond-studded gold Rolex — red-carpet hardware deployed for a restaurant run, photographed on the way in and published the next morning.',
+          'The Saturday, June 28, 2025 dinner date put her in a $3,500 Balmain houndstooth tweed A-line minidress — chain-metal straps, oversized gold buttons, frayed trim — with taupe Christian Louboutin "Miss Jane" sandals and an Aspinal of London trunk bag, while Travis kept it simple in a fresh white top, trousers, and black shoes.\n\nE! priced the full look near $30,000 once the jewelry was counted: a $22,500 Panthère de Cartier necklace on a gold-and-diamond chain, a $3,400 Ofira "Tattoo" diamond ring, and a diamond-studded gold Rolex — red-carpet hardware deployed for a restaurant run.',
         sources: [
-          { outlet: 'TMZ', url: 'https://www.tmz.com/2025/06/29/taylor-swift-travis-kelce-new-york-city-dinner-date/' },
           {
             outlet: 'E! News',
             url: 'https://www.eonline.com/news/1419311/taylor-swift-wears-s22-500-necklace-on-travis-kelce-date-night',
@@ -2609,6 +2598,12 @@ export default {
             source_type: 'reputable_press',
             accessed_at: '2026-08-24',
             reliability_score: 4,
+          },
+          {
+            outlet: 'People (via AOL)',
+            url: 'https://www.aol.com/taylor-swift-wows-3-500-153711955.html',
+            source_title: 'Taylor Swift Wows in $3,500 Balmain Mini Dress and $895 Sandals During N.Y.C. Date Night with Travis Kelce',
+            accessed_at: '2026-12-12',
           },
         ],
         // Image-fix pass (2026-07-10): #361 — removed the bdcd54... photo (vision-confirmed a
@@ -6021,7 +6016,7 @@ export default {
           postedOn: '2025-08-26',
         },
         context:
-          'The couple made it official themselves on Aug. 26, 2025 — two weeks after Taylor used Kelce\'s New Heights podcast to reveal The Life of a Showgirl — in a single joint Instagram post rather than a statement to any outlet. The carousel ran five photos from a flower-filled garden proposal, one a close-up of the ring, under Taylor\'s caption: "Your English teacher and your gym teacher are getting married 🧨" — a line that became one of the year\'s most-repeated. The photos show the scale of the staging: a floral arch and urns overflowing with pink-and-white blooms deep in a wooded garden, Kelce in navy and Taylor in a striped summer dress.\n\nThe ring, shown in close-up in the post, is an Old Mine Cut brilliant diamond — an elongated cushion-cut stone of undisclosed size (expert guesses ranged from about 7 to 15 carats, most clustering near 8 to 10), set in warm yellow gold — designed by Kelce together with Kindred Lubeck, the goldsmith, hand engraver and vintage-jewelry collector behind New York\'s Artifex Fine Jewelry; Lubeck was later invited to the couple\'s wedding. The post itself is the primary document of the moment, cited below, and the caption\'s teacher framing became era canon — quoted back at the couple everywhere from morning shows to the wedding\'s own coverage ten months later.\n\nThe post rewrote Instagram\'s records: about 14 million likes in its first hour and over a million reposts within six — the platform\'s most-reposted post ever — passing 46 million likes by early September. The proposal came ~two weeks earlier, around Aug. 10, 2025, in a flower-filled garden at his home in Leawood, Kansas — Ed Kelce learned of it by FaceTime while attending a Philadelphia Eagles public practice that Sunday, which is the source of the "Eagles" detail; the proposal itself has no connection to the Eagles beyond his father\'s location when the couple called with the news (exact proposal date otherwise unconfirmed). Ed Kelce misspoke the location in his first TV interview, naming Lee\'s Summit, Missouri; Kansas City\'s own NPR station, KCUR, ran a correction the next day confirming Leawood once fans geolocated the photos to Kelce\'s house. On-the-record congratulations followed from the Kansas City Chiefs ("Today is a fairytale"), the NFL and Brittany Mahomes. The closing dynamite emoji went officially unexplained but fits the couple\'s running "T&T"/"TNT" initials motif — the play that later lit the "JusT&T Married" marquee.\n\nHow the scene was made came out only later, when Taylor detailed it on The Graham Norton Show. Kelce staged the whole thing during the three-to-four-hour taping of the New Heights album-reveal episode — having his Leawood backyard turned into a flower-filled "secret garden" while they recorded inside, and building a wall of hedges that had not been there before, with Taylor\'s own tour photographer hidden inside them to shoot the carousel. That is why the professionally lit frames carry only the couple\'s @taylorswift/Instagram credit and no outside photographer was ever named. Per Travis\'s father, Ed Kelce, the florists who dressed the set were still finishing and had to duck into the bushes when the couple came out — so the floral architecture was a temporary installation built for the occasion, not a standing garden feature. No event designer or florist has been publicly named, but florists reading the images for the press catalogued garden roses, "Limelight" hydrangeas, delphinium, ranunculus, lilies and southern smilax draping a domed metal arbor; Kansas City florist Sarah Burch (EverWild Florals) put the flowers alone at $10,000–$15,000. The caption had its own afterlife: within hours brands were riffing on it — Pixar paired "Your English teacher and your gym teacher are getting married" with the Incredibles — and it hardened into a documented meme format, with its own Know Your Meme entry, recycled onto countless other couples.',
+          'The couple made it official themselves on Aug. 26, 2025 — two weeks after Taylor used Kelce\'s New Heights podcast to reveal The Life of a Showgirl — in a single joint Instagram post rather than a statement to any outlet. The carousel ran five photos from a flower-filled garden proposal, one a close-up of the ring, under Taylor\'s caption: "Your English teacher and your gym teacher are getting married 🧨" — a line that became one of the year\'s most-repeated. The photos show the scale of the staging: a floral arch and urns overflowing with pink-and-white blooms deep in a wooded garden, Kelce in navy and Taylor in a striped summer dress.\n\nThe ring, shown in close-up in the post, is an Old Mine Cut brilliant diamond — an elongated cushion-cut stone of undisclosed size (expert guesses ranged from about 7 to 15 carats, most clustering near 8 to 10), set in warm yellow gold — designed by Kelce together with Kindred Lubeck, the goldsmith, hand engraver and vintage-jewelry collector behind New York\'s Artifex Fine Jewelry; Lubeck was later invited to the couple\'s wedding. The post itself is the primary document of the moment, cited below, and the caption\'s teacher framing became era canon — quoted back at the couple everywhere from morning shows to the wedding\'s own coverage ten months later.\n\nThe post rewrote Instagram\'s records: about 14 million likes in its first hour and over a million reposts within six — the platform\'s most-reposted post ever — passing 46 million likes by early September. The proposal came ~two weeks earlier, around Aug. 10, 2025, in a flower-filled garden at his home in Leawood, Kansas — Ed Kelce learned of it by FaceTime while attending a Philadelphia Eagles public practice that Sunday, which is the source of the "Eagles" detail; the proposal itself has no connection to the Eagles beyond his father\'s location when the couple called with the news (exact proposal date otherwise unconfirmed). Ed Kelce misspoke the location in his first TV interview, naming Lee\'s Summit, Missouri; Kansas City\'s own NPR station, KCUR, ran a correction the next day confirming Leawood once fans geolocated the photos to Kelce\'s house. On-the-record congratulations followed from the Kansas City Chiefs ("Today is a fairytale"), the NFL and Brittany Mahomes. The closing dynamite emoji went officially unexplained but fits the couple\'s running "T&T"/"TNT" initials motif — the play that later lit the "JusT&T Married" marquee.\n\nHow the scene was made came out only later, when Taylor detailed it on The Graham Norton Show. Kelce staged the whole thing during the taping of the New Heights album-reveal episode — having a garden built behind his Leawood house while they recorded, as Taylor later told Graham Norton. The professionally lit frames carry only the couple\'s @taylorswift/Instagram credit; no outside photographer was ever named. Per Travis\'s father, Ed Kelce, the florists who dressed the set were still finishing and had to duck into the bushes when the couple came out — so the floral architecture was a temporary installation built for the occasion, not a standing garden feature. No event designer or florist has been publicly named, but florists reading the images for the press catalogued garden roses, "Limelight" hydrangeas, delphinium, ranunculus, lilies and southern smilax draping a domed metal arbor; Kansas City florist Sarah Burch (EverWild Florals) put the flowers alone at $10,000–$15,000. The caption had its own afterlife: within hours brands were riffing on it — Pixar paired "Your English teacher and your gym teacher are getting married" with the Incredibles — and it hardened into a documented meme format, with its own Know Your Meme entry, recycled onto countless other couples.',
         // 2026-07-09, relaxed image policy: the gallery now hotlinks the couple's
         // own official post imagery via ABC News' stable copies (i.abcnewsfe.com),
         // credited "@taylorswift/Instagram" as ABC credits them. Instagram's own
@@ -6115,20 +6110,6 @@ export default {
             accessed_at: '2026-07-21',
             reliability_score: 4,
           },
-          // Depth ledger #1468 (2026-07-25): the production/provenance of the
-          // proposal scene — Swift's Graham Norton account (the secret-garden
-          // build, the hidden tour photographer), Ed Kelce on the florists
-          // hiding, the florist-catalogued flowers + cost, and the caption's
-          // documented meme afterlife.
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2025/10/03/taylor-swift-travis-kelce-proposal-graham-norton-show/',
-            source_title: "Taylor Swift Details Travis Kelce Proposal on 'The Graham Norton Show'",
-            publisher: 'TMZ',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-25',
-            reliability_score: 3,
-          },
           {
             outlet: 'HGTV',
             url: 'https://www.hgtv.com/outdoors/gardens/what-to-know-about-taylor-swifts-engagement-garden',
@@ -6155,6 +6136,16 @@ export default {
             source_type: 'reference',
             accessed_at: '2026-07-25',
             reliability_score: 2,
+          },
+          {
+            outlet: 'Good Morning America',
+            url: 'https://www.goodmorningamerica.com/culture/story/taylor-swift-opens-engagement-wedding-planning-fun-126178267',
+            accessed_at: '2026-12-12',
+          },
+          {
+            outlet: 'Fox News',
+            url: 'https://www.foxnews.com/entertainment/taylor-swift-inside-look-travis-kelces-romantic-proposal-wedding-planning',
+            accessed_at: '2026-12-12',
           },
         ],
         photos: [
@@ -6569,7 +6560,7 @@ export default {
       slug: 'a-surprise-eras-tour-stage-debut-in-a-tuxedo-and-top-hat',
       title: 'A surprise Eras Tour stage debut, in a tuxedo and top hat',
       snippet:
-        'Kelce joined Taylor onstage during "I Can Do It With a Broken Heart" at her third and final London show, carrying her across the stage before the two partied at Chiltern Firehouse until 4 a.m.',
+        'Kelce joined Taylor onstage during "I Can Do It With a Broken Heart" at the third of her three June London shows, carrying her across the stage before the two partied at Chiltern Firehouse until 4 a.m.',
       sourceUrl: 'https://www.cnn.com/2024/06/23/entertainment/taylor-swift-travis-kelce-on-stage',
       thumbnailUrl: null,
       moment: {
@@ -6578,7 +6569,8 @@ export default {
         sources: [
           { outlet: 'PEOPLE', url: 'https://people.com/taylor-swift-travis-kelce-party-4am-london-eras-tour-stage-debut-8667987' },
           { outlet: 'CNN', url: 'https://www.cnn.com/2024/06/23/entertainment/taylor-swift-travis-kelce-on-stage' },
-          { outlet: 'Us Weekly', url: 'https://www.usmagazine.com/celebrity-news/news/taylor-swift-and-travis-kelce-have-london-date-night-after-eras-tour/' },
+          { outlet: 'Entertainment Tonight', url: 'https://www.etonline.com/travis-kelce-and-taylor-swift-party-until-4-am-in-london-with-pals-sophie-turner-and-ellie-goulding' },
+          { outlet: 'RTÉ', url: 'https://www.rte.ie/entertainment/2024/0624/1456332-travis-kelce-goes-on-stage-in-london-with-taylor-swift' },
         ],
         photos: [{
           url: 'https://people.com/thmb/bb7rpEeXkPfe9bOEs4u2UEHx8qs%3D/4000x0/filters%3Ano_upscale%28%29%3Amax_bytes%28150000%29%3Astrip_icc%28%29%3Afocal%281148x482%3A1150x484%29%3Aformat%28webp%29/taylor-swift-travis-kelce-london-062424_3602-1dae1b3719184a6f8b7b31beb9cdf52c.jpg',
@@ -6650,9 +6642,8 @@ export default {
         context:
           'Coincided with the end of Kelce\'s preseason schedule and Taylor\'s Eras Tour hiatus before the October North American resumption.',
         sources: [
-          { outlet: 'Billboard / Yahoo', url: 'https://www.yahoo.com/entertainment/taylor-swift-travis-kelce-dance-102901229.html' },
           { outlet: 'People', url: 'https://people.com/everyone-who-joined-taylor-swift-travis-kelce-in-rhode-island-celebrity-guests-8701057' },
-          { outlet: 'Us Weekly', url: 'https://www.usmagazine.com/celebrity-news/news/taylor-swifts-rhode-island-getaway-was-grounding-source-says/' },
+          { outlet: 'Hello!', url: 'https://www.hellomagazine.com/celebrities/714493/taylor-swift-reunites-with-lover-travis-kelce-after-month-long-break' },
         ],
         photos: [{
           url: 'https://www.billboard.com/wp-content/uploads/2024/04/Taylor-Swift-and-Travis-Kelce-coachella-2024-billboard-1548.jpg?w=1024',
@@ -6728,7 +6719,7 @@ export default {
         sources: [
           { outlet: 'People', url: 'https://people.com/taylor-swift-and-travis-kelce-cute-nyc-dinner-date-8727621' },
           { outlet: 'Heavy.com', url: 'https://web.archive.org/web/20241114021212/https://heavy.com/entertainment/travis-kelce-paprazzi-pic' },
-          { outlet: 'TMZ', url: 'https://www.tmz.com/2024/10/13/taylor-swift-travis-kelce-dinner-date-nyc/' },
+          { outlet: 'People (via AOL)', url: 'https://www.aol.com/hot-spots-taylor-swift-travis-224758961.html' },
         ],
         photos: [{
           url: 'https://imagez.tmz.com/image/04/16by9/2024/10/13/0470896624ca43169938f42ed511de31_xl.jpg',
@@ -6754,7 +6745,8 @@ export default {
           'First Chiefs game Taylor attended after missing two road games during Eras Tour prep.',
         sources: [
           { outlet: 'People', url: 'https://people.com/taylor-swift-serves-sexy-cheerleader-to-support-travis-kelce-chiefs-game-8715641' },
-          { outlet: 'TMZ', url: 'https://tmz.com/2024/10/07/taylor-swift-arrives-travis-kelce-chiefs-monday-night-football-game' },
+          { outlet: 'Business Insider (via AOL)', url: 'https://www.aol.com/taylor-swift-brought-luxury-fashion-155639513.html' },
+          { outlet: 'Newsweek', url: 'https://www.newsweek.com/entertainment/celebrity-news/taylor-swift-best-gameday-looks-2024-kansas-city-chiefs-1966662' },
         ],
         photos: [{
           url: 'https://imagez.tmz.com/image/ae/16by9/2024/10/08/aea2a6ebf15f476b8d4083287bd61bd3_xl.jpg',
@@ -6832,7 +6824,7 @@ export default {
           'AFC Championship Game, sending the Chiefs to a third straight Super Bowl.',
         sources: [
           { outlet: 'People', url: 'https://people.com/travis-kelce-taylor-swift-tell-each-other-i-love-you-after-chiefs-win-8780926' },
-          { outlet: 'Us Weekly', url: 'https://www.usmagazine.com/entertainment/news/taylor-swift-kisses-and-cuddles-travis-kelce-on-field-after-chiefs-win/' },
+          { outlet: 'Cosmopolitan (via Yahoo)', url: 'https://sg.news.yahoo.com/travis-kelce-tells-taylor-swift-123300316.html' },
         ],
         photos: [{
           url: 'https://www.usmagazine.com/wp-content/uploads/2025/01/GettyImages-2196121416-Taylor-Travis.jpg?crop=0px%2C0px%2C3933px%2C2066px&resize=1200%2C630&quality=78&strip=all',
@@ -6983,56 +6975,6 @@ export default {
     },
     {
       year: 2025,
-      month: 7,
-      day: 4,
-      category: 'relationship',
-      slug: 'a-quiet-fourth-of-july-at-montanas-yellowstone-club',
-      title: 'A quiet Fourth of July at Montana\'s Yellowstone Club',
-      // Cross-link (crosslink-opportunity, 2026-09-17): the recurring Fourth of
-      // July tradition across eras.
-      relatedIds: [
-        'moment:vault-red-a-rain-soaked-fourth-of-july-family-portrait-in-rhode-island',
-        'moment:vault-1989-a-fourth-of-july-beach-walk-in-rhode-island',
-        'moment:vault-reputation-a-rare-fourth-of-july-just-the-two-of-them-in-turks-and-caic',
-      ],
-      snippet:
-        'Skipping her traditional Rhode Island bash for a second year, Taylor and Kelce spent the July 4th weekend low-key at the exclusive Yellowstone Club resort in Big Sky, Montana.',
-      sourceUrl: 'https://pagesix.com/2025/07/09/celebrity-news/taylor-swift-and-travis-kelce-spent-fourth-of-july-in-montana/',
-      thumbnailUrl: null,
-      moment: {
-        context:
-          'Reported days after the holiday weekend, the couple spent it at the members-only Yellowstone Club in Big Sky, Montana — a break from the Rhode Island Fourth of July gathering Taylor had hosted for years. The coverage was tabloid-led: Page Six and Cosmopolitan framed the low-key trip as a grounding "turning point" ahead of Kelce\'s 2025 NFL season. No first-party account of the weekend has surfaced, so every detail here rests on that secondhand reporting rather than anything the couple said.',
-        sources: [
-          {
-            outlet: 'Page Six',
-            url: 'https://pagesix.com/2025/07/09/celebrity-news/taylor-swift-and-travis-kelce-spent-fourth-of-july-in-montana/',
-            source_title: 'Taylor Swift and Travis Kelce spent Fourth of July in Montana',
-            publisher: 'Page Six',
-            source_type: 'reputable_press',
-            accessed_at: '2026-09-17',
-            reliability_score: 3,
-            notes: 'Tabloid-tier; reports the Yellowstone Club (Big Sky, Montana) weekend and the break from her usual Rhode Island Fourth of July. No first-party confirmation.',
-          },
-          {
-            outlet: 'Cosmopolitan',
-            url: 'https://www.cosmopolitan.com/entertainment/celebs/a65363853/taylor-swift-travis-kelce-fourth-of-july-2025-yellowstone/',
-            source_title: 'Taylor Swift and Travis Kelce spent the Fourth of July at the Yellowstone Club',
-            publisher: 'Cosmopolitan',
-            source_type: 'reputable_press',
-            accessed_at: '2026-09-17',
-            reliability_score: 3,
-            notes: 'Entertainment coverage corroborating the Yellowstone Club weekend; not a first-party account. (Replaces a prior Yahoo/Billboard link that resolved to an unrelated article.)',
-          },
-        ],
-        photos: [{
-          url: 'https://www.billboard.com/wp-content/uploads/2024/04/Taylor-Swift-and-Travis-Kelce-coachella-2024-billboard-1548.jpg?w=1024',
-          focalPoint: '50% 30%', credit: 'Gilbert Flores/WWD, via Billboard',
-          caption: 'Reference photo: Taylor Swift and Travis Kelce at Coachella, April 2024.', kind: 'reference',
-        }],
-      },
-    },
-    {
-      year: 2025,
       month: 8,
       day: 28,
       category: 'sighting',
@@ -7044,7 +6986,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Two days after the August 26, 2025 engagement announcement — a five-photo joint Instagram post — Taylor and Travis Kelce turned up together at Arrowhead Stadium for Cincinnati\'s Thursday-night college-football opener against Nebraska, their first public appearance as an engaged couple. The setting was personal for Kelce: he played tight end for the Cincinnati Bearcats in college, and per the Associated Press he was down on the field during warmups before joining Taylor in the stands. Also there, per the AP, were his brother Jason Kelce — the retired center and his "New Heights" co-host — and Chiefs safety Bryan Cook. The night doubled as the first public sighting of Taylor\'s engagement ring.',
+          'Two days after the August 26, 2025 engagement announcement — a five-photo joint Instagram post — Taylor and Travis Kelce turned up together at Arrowhead Stadium for Cincinnati\'s Thursday-night college-football opener against Nebraska, their first public appearance as an engaged couple. The setting was personal for Kelce: he played tight end for the Cincinnati Bearcats in college, and per the Associated Press he was down on the field during warmups before joining Taylor in a suite. Also there, per the AP, were his brother Jason Kelce — the retired center and his "New Heights" co-host — and Chiefs safety Bryan Cook. The night doubled as the first public sighting of Taylor\'s engagement ring.',
         sources: [
           {
             outlet: 'Associated Press',
@@ -7058,14 +7000,10 @@ export default {
               'AP wire: first public appearance as an engaged couple at the Cincinnati-Nebraska opener; Kelce (a former Cincinnati Bearcat) on the field during warmups; Jason Kelce and Chiefs safety Bryan Cook also present; engagement announced two days earlier via a five-photo joint Instagram post.',
           },
           {
-            outlet: 'Page Six',
-            url: 'https://pagesix.com/2025/08/30/celebrity-news/newly-engaged-taylor-swift-surfaces-in-nashville-for-brittany-mahomes-30th-birthday-party',
-            source_title: 'Newly engaged Taylor Swift surfaces in Nashville for Brittany Mahomes\' 30th birthday party',
-            publisher: 'Page Six',
-            source_type: 'reputable_press',
-            accessed_at: '2026-09-17',
-            reliability_score: 3,
-            notes: 'Tabloid-tier; covers the separate Nashville outing two days later, kept out of the AP-sourced game narrative above.',
+            outlet: 'Associated Press (via News4Jax)',
+            url: 'https://www.news4jax.com/sports/2025/08/29/travis-kelce-and-taylor-swift-attend-nebraska-cincinnati-game-after-engagement/',
+            source_title: 'Travis Kelce and Taylor Swift attend Nebraska-Cincinnati game after engagement',
+            accessed_at: '2026-12-12',
           },
         ],
         // Photo backfill (t_23e4b90b, 2026-09-06): AP's own game photo,

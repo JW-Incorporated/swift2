@@ -673,17 +673,15 @@ export default {
       slug: 'zuhair-murad-mini-dress-and-pink-lip-at-the-2013-billboard-music-awards',
       title: 'A Zuhair Murad mini dress and a bright pink lip at the Billboard Music Awards',
       snippet:
-        'A long-sleeved blue Zuhair Murad mini dress with sheer side panels — hair pulled into a ponytail to show off the cutouts, makeup built around a dramatic cat eye and an unexpected bright pink lip instead of her usual red.',
-      sourceUrl: 'https://hollywoodlife.com/2013/05/19/taylor-swift-billboard-awards-dress-2013-pics/',
+        'A blue sequined Zuhair Murad mini dress — hair swept up into a simple ponytail, makeup built around a dramatic cat eye and an unexpected bright pink lip instead of her usual red.',
+      sourceUrl: 'https://www.hellomagazine.com/fashion/2013052012672/billboard-awards-fashion-2013',
       thumbnailUrl: 'https://akns-images.eonline.com/eol_images/Entire_Site/2013420/rs_634x1024-130520071003-634.gomez.swift.ls.52013_copy.jpg',
       moment: {
         context:
-          'Worn to the May 19, 2013 Billboard Music Awards at the MGM Grand Garden Arena, the vibrant blue long-sleeve mini by Zuhair Murad had sheer inserts along the sides; she pulled her hair into a ponytail specifically to keep the cutout detail visible, then paired it with strappy metallic Jimmy Choo pumps and Ofira jewelry. The makeup swapped her signature red lip for a bright pink one under a dramatic cat eye — a rare departure from the era\'s usual red-lip formula.\n\nThe dress got plenty of camera time: Taylor was the night\'s biggest winner, taking home eight trophies including Top Artist, Top Female Artist, and Top Billboard 200 Album for Red — a haul that made the 2013 Billboard Music Awards one of the single most decorated evenings of the entire era.',
+          'Worn to the May 19, 2013 Billboard Music Awards at the MGM Grand Garden Arena, the vibrant blue sequined mini by Zuhair Murad took center stage; she swept her hair up into a simple ponytail, then paired the dress with Jimmy Choo shoes and Lorraine Schwartz jewelry. The makeup swapped her signature red lip for a bright pink one under a dramatic cat eye — a rare departure from the era\'s usual red-lip formula.\n\nThe dress got plenty of camera time: Taylor was the night\'s biggest winner, taking home eight trophies including Top Artist, Top Female Artist, and Top Billboard 200 Album for Red — a haul that made the 2013 Billboard Music Awards one of the single most decorated evenings of the entire era.',
         sources: [
-          {
-            outlet: 'Hollywood Life',
-            url: 'https://hollywoodlife.com/2013/05/19/taylor-swift-billboard-awards-dress-2013-pics/',
-          },
+          { outlet: 'Hello!', url: 'https://www.hellomagazine.com/fashion/2013052012672/billboard-awards-fashion-2013' },
+          { outlet: 'International Business Times UK', url: 'https://www.ibtimes.co.uk/billboard-music-awards-2013-red-carpet-photos-469007' },
           { outlet: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/2013_Billboard_Music_Awards' },
         ],
         // T16 image-fix pass (2026-07-10): the HollywoodLife URL was a
@@ -1014,20 +1012,21 @@ export default {
       slug: 'a-virgin-islands-getaway-spotted-at-dinner-at-cocomaya',
       title: 'A Virgin Islands getaway, spotted at dinner at CocoMaya',
       snippet:
-        "Days after the Times Square kiss, fans spotted Taylor and Styles having dinner and drinks at the beachfront restaurant CocoMaya on Virgin Gorda on January 3, 2013 — a surprise trip for her, per Us Weekly.",
-      sourceUrl: 'https://hollywoodlife.com/2013/01/04/harry-styles-taylor-swift-virgin-islands-vacation-gorda/',
+        "Days after the Times Square kiss, Taylor and Styles were spotted posing with friends at the restaurant CocoMaya on Virgin Gorda, where they had arrived on January 1, 2013.",
+      sourceUrl: 'https://www.eonline.com/news/376598/taylor-swift-spotted-on-boat-without-harry-styles-amid-breakup-reports',
       thumbnailUrl: 'https://imgix.bustle.com/uploads/getty/2023/10/26/4391b9c6-1852-4f20-a292-5dd1acba75cf-getty-474684387.jpg?w=800',
       moment: {
         context:
-          "The pair were photographed at CocoMaya, a beach restaurant on Virgin Gorda in the British Virgin Islands, the day after arriving on the island. Fans at the restaurant posted photos of the two at dinner and drinks — the kind of low-key sighting that had defined the whole two-month relationship, from Central Park to the Lake District.\n\nThe vacation ended abruptly: reports at the time described a blowout fight, and Taylor flew home alone on January 4. She was photographed that day leaving U.S. Customs in St. Johns with her bodyguards — five bags in tow — boarding a boat by herself, with a source telling E! News she \"looked a bit sad and not very happy.\" One frame from that departure, sitting alone on the back of the boat in a blue dress, became the breakup's defining image — one she'd reference a decade later in \"Is It Over Now?\"",
+          "The pair were spotted posing with friends at CocoMaya, a restaurant on Virgin Gorda in the British Virgin Islands, after arriving on the island on January 1 — the kind of low-key sighting that had defined the whole two-month relationship, from Central Park to the Lake District.\n\nThe vacation ended abruptly: amid breakup reports, Taylor left the island alone on January 4. She was photographed that day leaving U.S. Customs in St. Johns with her bodyguards — five bags in tow — boarding a boat by herself, with a source telling E! News she \"looked a bit sad and not very happy.\" One frame from that departure, sitting alone on the back of the boat in a blue dress, became the breakup's defining image — one she'd reference a decade later in \"Is It Over Now?\"",
         sources: [
-          {
-            outlet: 'HollywoodLife',
-            url: 'https://hollywoodlife.com/2013/01/04/harry-styles-taylor-swift-virgin-islands-vacation-gorda/',
-          },
           {
             outlet: 'E! News',
             url: 'https://www.eonline.com/news/376598/taylor-swift-spotted-on-boat-without-harry-styles-amid-breakup-reports',
+          },
+          {
+            outlet: 'New York Post (via Fox News)',
+            url: 'https://www.foxnews.com/entertainment/taylor-swift-and-harry-styles-reportedly-break-up',
+            accessed_at: '2026-12-12',
           },
         ],
         // T16 image-fix pass (2026-07-10): the HollywoodLife URL was a
@@ -1681,11 +1680,6 @@ export default {
     },
     {
       slug: 'red-buys-high-watch',
-      // Cross-link (candidate #1369): the estate she staged her pre-wedding
-      // bachelorette weekend at, two weeks before the July 2026 MSG wedding.
-      relatedIds: [
-        'moment:vault-tloas-a-tented-lawn-in-rhode-island-two-weeks-before-the-wedding',
-      ],
       year: 2013,
       month: 4,
       day: 28,
@@ -1877,7 +1871,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'The courtship had played out in public for almost two years: Taylor spotted Kloss\'s photo during a 2012 Vogue interview at Prabal Gurung\'s studio and blurted the cookies line, and Kloss tweeted right back in January 2012 — "Hey @taylorswift13 love the @voguemagazine cover! Your kitchen or mine? :)"\n\nAfter finally meeting at the show, the friendship moved fast: the March 2014 Big Sur road trip, regular New York outings, and by the time Rolling Stone toured Taylor\'s Tribeca apartment that September, Kloss had her own guest room there, stocked with a basket of her favorite Whole Foods snacks. It became one of the defining squad relationships of the 1989 era that followed.',
+          'The courtship had played out in public for almost two years: Taylor spotted Kloss\'s photo during a 2012 Vogue interview at Prabal Gurung\'s studio and blurted the cookies line, and Kloss tweeted right back in January 2012 — "Hey @taylorswift13 love the @voguemagazine cover! Your kitchen or mine? :)"\n\nAfter finally meeting at the show, the friendship moved fast: a March 2014 road trip, regular New York outings, and by the time Rolling Stone toured Taylor\'s Tribeca apartment that September, Kloss had her own guest room there, stocked with a basket of her favorite Whole Foods snacks. It became one of the defining squad relationships of the 1989 era that followed.',
         sources: [
           {
             outlet: 'E! News',
@@ -1889,13 +1883,10 @@ export default {
             reliability_score: 4,
           },
           {
-            outlet: 'Hollywood Life',
-            url: 'https://hollywoodlife.com/feature/taylor-swift-karlie-kloss-4299380/',
-            source_title: "Taylor Swift & Karlie Kloss' Friendship Timeline",
-            publisher: 'Hollywood Life',
-            source_type: 'reputable_press',
-            accessed_at: '2026-07-08',
-            reliability_score: 3,
+            outlet: 'Today',
+            url: 'https://www.today.com/popculture/karlie-kloss-taylor-swift-friendship-timeline-rcna99273',
+            source_title: 'Karlie Kloss and Taylor Swift\'s friendship timeline, in their own words',
+            accessed_at: '2026-12-12',
           },
         ],
         // T16 full-standard pass (2026-07-09): Getty press photo of Swift
@@ -2374,13 +2365,11 @@ export default {
     // and an airport look. Every photo URL hotlinked to the outlet's own CDN
     // and checked for a 2xx image response before being added.
     {
-      // Cross-link (Stage 3, 2026-08-06; TTPD Fourth added 2026-09-17): the
-      // "Fourth of July" cluster — the squad beach-house years and the later
-      // quieter holidays.
+      // Cross-link (Stage 3, 2026-08-06): the "Fourth of July" cluster — the
+      // squad beach-house years and the later quieter holidays.
       relatedIds: [
         'moment:vault-1989-a-fourth-of-july-beach-walk-in-rhode-island',
         'moment:vault-reputation-a-rare-fourth-of-july-just-the-two-of-them-in-turks-and-caic',
-        'moment:vault-ttpd-a-quiet-fourth-of-july-at-montanas-yellowstone-club',
       ],
       year: 2014,
       month: 7,

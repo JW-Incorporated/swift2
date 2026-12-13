@@ -2809,16 +2809,17 @@ export default {
       slug: 'a-wordless-snl-cameo-then-dinner-at-nobu',
       title: 'A wordless SNL cameo, then dinner at Nobu',
       snippet:
-        'She popped onscreen for four words — "Once again, Ice Spice" — during the season 49 premiere, then that night was seen cuddling through an intimate sushi dinner with Travis at Nobu, the first time the two had shown that much public affection.',
-      sourceUrl: 'https://www.tmz.com/2023/10/15/taylor-swift-ice-spice-snl-travis-kelce-pete-davidson-nobu/',
+        'She popped onscreen to introduce her friend Ice Spice, the musical guest, during the season 49 premiere — the same show on which Travis made a cameo of his own.',
+      sourceUrl: 'https://www.yahoo.com/entertainment/taylor-swift-makes-surprise-snl-044328927.html',
       thumbnailUrl: 'https://imagez.tmz.com/image/77/4by3/2023/10/15/77f8e73e44f34d2ead2e55f2444bc657_md.jpg',
       moment: {
         context:
-          'On the Oct. 14, 2023 premiere hosted by Pete Davidson, Travis also got his own cameo — popping up after Kenan Thompson joked about wanting real football talk instead of Taylor gossip. Neither performed with the cast.\n\nHours later, TMZ caught the couple holding hands past the sushi bar at Nobu in Manhattan, Travis greeting the chefs, before sitting down to a meal an eyewitness described as spent "cuddling throughout."',
+          'On the Oct. 14, 2023 premiere hosted by Pete Davidson, Travis also got his own cameo — popping up at the end of a sketch spoofing the NFL\'s coverage of Taylor at Chiefs games. Neither performed with the cast.',
         sources: [
           {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2023/10/15/taylor-swift-ice-spice-snl-travis-kelce-pete-davidson-nobu/',
+            outlet: 'Deadline (via Yahoo)',
+            url: 'https://www.yahoo.com/entertainment/taylor-swift-makes-surprise-snl-044328927.html',
+            accessed_at: '2026-12-12',
           },
           {
             outlet: 'Variety',
@@ -2907,17 +2908,15 @@ export default {
       slug: 'a-girls-only-night-out-on-bond-street',
       title: 'A girls-only night out on Bond Street',
       snippet:
-        'Leaving a Japanese restaurant on Bond Street, she locked arms with Selena Gomez and held Brittany Mahomes\'s hand, with Sophie Turner, Gigi Hadid, and Cara Delevingne close behind — a rare all-friends outing between Chiefs games and Eras Tour dates.',
-      sourceUrl: 'https://www.tmz.com/2023/11/05/taylor-swift-selena-gomez-sophie-turner-gigi-hadid-brittany-mahomes-dinner-new-york/',
+        'Leaving the restaurant BondST in lower Manhattan, she walked arm in arm with Selena Gomez and hand in hand with Brittany Mahomes, with Sophie Turner and Gigi Hadid close behind and Cara Delevingne in the group — a rare all-friends outing between Chiefs games and Eras Tour dates.',
+      sourceUrl: 'https://www.foxnews.com/entertainment/taylor-swift-selena-gomez-brittany-mahomes-spotted-nyc-ahead-travis-kelce-game-germany',
       thumbnailUrl: 'https://imagez.tmz.com/image/b8/4by3/2023/11/05/b8a558e9361042cca1e7b95fea55ef56_md.jpg',
       moment: {
         context:
-          "The early-November 2023 dinner at Bond Street, the Japanese restaurant in NoHo, assembled a notably current version of the squad: Selena Gomez on one arm, Brittany Mahomes' hand in hers, with Sophie Turner, Gigi Hadid, and Cara Delevingne walking out just behind — the frame TMZ's cameras caught becoming the night's defining image.\n\nThe guest list was the story. Brittany Mahomes' presence marked how completely the Kansas City circle had merged with the longtime friend group within six weeks of the first Chiefs game, while Sophie Turner's spot in the lineup, in the middle of her very public divorce proceedings that fall, read as a deliberate closing of ranks. Days later, Taylor flew south for the Buenos Aires leg of the tour.",
+          "The early-November 2023 dinner at BondST, the restaurant in NoHo, assembled a notably current version of the squad: Selena Gomez on one arm, Brittany Mahomes' hand in hers, with Sophie Turner and Gigi Hadid close behind and Cara Delevingne in the group — the frame photographers caught outside becoming the night's defining image.\n\nThe guest list was the story. Brittany Mahomes' presence marked how completely the Kansas City circle had merged with the longtime friend group within six weeks of the first Chiefs game, while Sophie Turner's spot in the lineup, in the middle of her very public divorce proceedings that fall, read as a deliberate closing of ranks. Days later, Taylor flew south for the Buenos Aires leg of the tour.",
         sources: [
-          {
-            outlet: 'TMZ',
-            url: 'https://www.tmz.com/2023/11/05/taylor-swift-selena-gomez-sophie-turner-gigi-hadid-brittany-mahomes-dinner-new-york/',
-          },
+          { outlet: 'Fox News', url: 'https://www.foxnews.com/entertainment/taylor-swift-selena-gomez-brittany-mahomes-spotted-nyc-ahead-travis-kelce-game-germany' },
+          { outlet: 'W Magazine', url: 'https://www.wmagazine.com/culture/taylor-swift-selena-gomez-gigi-hadid-squad-nyc' },
         ],
         photos: [
           {
@@ -6101,7 +6100,7 @@ export default {
           'A source told Entertainment Tonight that Alwyn also attended the afterparty at Chateau Marmont with Taylor, even though he did not accompany her on the Grammys red carpet.',
         sources: [
           { outlet: 'People', url: 'https://people.com/style/taylor-swift-wears-joe-alwyn-jacket-to-grammys-afterparty/' },
-          { outlet: 'Page Six', url: 'https://pagesix.com/2023/02/08/taylor-swift-borrows-joe-alwyns-jacket-at-grammys-2023-afterparty/' },
+          { outlet: 'People (via Yahoo)', url: 'https://www.yahoo.com/now/taylor-swift-gives-sweet-nod-030720282.html' },
         ],
       },
     },
@@ -6165,7 +6164,7 @@ export default {
           'Healy had appeared at Taylor\'s Nashville Eras Tour shows in early May 2023; the pair reportedly split around June 5, 2023, weeks after the romance was first reported.',
         sources: [
           { outlet: 'People', url: 'https://people.com/music/taylor-swift-matty-healy-relationship-timeline/' },
-          { outlet: 'TMZ', url: 'https://www.tmz.com/2023/06/05/taylor-swift-matty-healy-break-up-split/' },
+          { outlet: 'People (via Yahoo)', url: 'https://uk.news.yahoo.com/taylor-swift-1975s-matty-healy-193116274.html' },
         ],
       },
     },
@@ -6221,7 +6220,7 @@ export default {
       slug: 'a-golf-cart-date-night-in-singapore-mid-eras-tour',
       title: 'A golf-cart date night in Singapore mid-Eras Tour',
       snippet:
-        'After her fifth Singapore show, Taylor and Kelce were spotted on a date night March 8-9, 2024 — riding a golf cart at a mall, hugging and holding hands, then dining with her band and backup singers before her two-month tour hiatus.',
+        'After her fifth Singapore show, Taylor and Kelce were spotted on a date night March 8-9, 2024 — riding a golf cart at a mall, hugging and holding hands, then dining with her bandmates and backup dancers before her two-month tour hiatus.',
       sourceUrl: 'https://people.com/taylor-swift-and-travis-kelce-spotted-on-date-night-in-singapore-8606812',
       thumbnailUrl: null,
       moment: {
@@ -6229,8 +6228,8 @@ export default {
           'Kelce flew to Singapore to support Taylor during her Eras Tour residency; the pair kissed backstage after her show before the group dinner date.',
         sources: [
           { outlet: 'People', url: 'https://people.com/taylor-swift-and-travis-kelce-spotted-on-date-night-in-singapore-8606812' },
-          { outlet: 'Page Six', url: 'https://pagesix.com/2024/03/09/entertainment/taylor-swift-and-travis-kelce-enjoy-group-date-night-in-singapore-with-her-bandmates/' },
-          { outlet: 'TMZ', url: 'https://www.tmz.com/2024/03/09/taylor-swift-travis-kelce-singapore-date-night-mall/' },
+          { outlet: 'People (via Yahoo)', url: 'https://ca.news.yahoo.com/taylor-swift-travis-kelce-spotted-124419800.html' },
+          { outlet: 'Entertainment Tonight', url: 'https://www.etonline.com/taylor-swift-and-travis-kelce-enjoy-date-night-with-her-bandmates-in-singapore-221285' },
         ],
         // Photo backfill (t_23e4b90b, 2026-09-06): TMZ's own report photo,
         // HTTP-verified, downloaded and vision-confirmed this session.
@@ -6254,15 +6253,15 @@ export default {
       slug: 'a-coachella-debut-as-a-couple',
       title: 'A Coachella debut as a couple',
       snippet:
-        'On April 13, 2024, Taylor and Kelce were spotted dancing, kissing and holding hands backstage at Coachella watching Bleachers and Ice Spice — their first Coachella appearance together as a couple.',
+        'On April 13, 2024, Taylor and Kelce were spotted dancing backstage at Coachella watching Bleachers and Ice Spice, with no shortage of PDA — their first Coachella appearance together as a couple.',
       sourceUrl: 'https://people.com/coachella-2024-what-you-didnt-see-taylor-swift-and-travis-kelce-dancing-and-more-exclusive-8631334',
       thumbnailUrl: null,
       moment: {
         context:
-          'A rare public, unguarded festival date night; eyewitnesses told Us Weekly the couple was "screaming, dancing and full-on making out" during the Bleachers set.',
+          'A rare public, unguarded festival date night, spent dancing through the Bleachers and Ice Spice sets.',
         sources: [
           { outlet: 'People', url: 'https://people.com/coachella-2024-what-you-didnt-see-taylor-swift-and-travis-kelce-dancing-and-more-exclusive-8631334' },
-          { outlet: 'Us Weekly', url: 'https://www.usmagazine.com/celebrity-news/news/taylor-swift-and-teresa-giudice-meet-at-coachella-2024/' },
+          { outlet: 'Today', url: 'https://www.today.com/today/amp/rcna147625' },
         ],
         // Photo backfill (t_23e4b90b, 2026-09-06): People's own report photo,
         // HTTP-verified, downloaded and vision-confirmed this session.

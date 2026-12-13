@@ -59,6 +59,13 @@ import {
 import { trackConfirmTierFields } from './lib/track-confirm-tier.mjs';
 import { PHOTO_HOST_LEGACY, hostOf as photoHostOf } from './lib/photo-host-gate.mjs';
 import {
+  REFUSED_CREDIT_LEGACY,
+  refusedCreditMessage,
+  refusedCredits,
+  refusedOutletFindings,
+  refusedSourceReason,
+} from './lib/refused-outlet-gate.mjs';
+import {
   VIDEO_PRESENTATION_EXCEPTIONS,
   videoPresentationErrors,
 } from './lib/video-presentation-gate.mjs';
@@ -267,6 +274,10 @@ const seenMomentKeys = new Set();
 // PHOTO_HOST_LEGACY ratchet below (scripts/lib/photo-host-gate.mjs).
 const seenPhotoHosts = new Set();
 
+// Every grandfathered refused-outlet photo credit the corpus still carries, for
+// the REFUSED_CREDIT_LEGACY ratchet below (scripts/lib/refused-outlet-gate.mjs).
+const seenRefusedCredits = new Set();
+
 for (const { file, data } of loaded) {
   const fileEra = data?.eraSlug;
   const rows = data?.items;
@@ -465,6 +476,18 @@ for (const { file, data } of loaded) {
       err(
         `photo host "${host}" is not on CONFIG.hostAllowlist and not grandfathered in PHOTO_HOST_LEGACY (scripts/lib/photo-host-gate.mjs) — vet the host and add it to one of those lists, or re-source the photo from a reputable host`,
       );
+    }
+
+    // --- refused outlets (2026-12-12) ---------------------------------------
+    // A gossip tabloid is never a source: not as the row's link, one of its
+    // sources, a rumour's reporter, or a photo credit. The outlets are the one
+    // shared list (packages/shared/src/refused-outlets.ts); where to look in a
+    // row is scripts/lib/refused-outlet-gate.mjs. Hard errors: a warning here
+    // is how 43 stories came to cite one.
+    for (const message of refusedOutletFindings(it)) err(message);
+    for (const { credit, key } of refusedCredits(file, it)) {
+      if (key !== null && REFUSED_CREDIT_LEGACY.has(key)) seenRefusedCredits.add(key);
+      else err(refusedCreditMessage(credit));
     }
 
     // Shoppable products (moment.products — see Product in
@@ -726,6 +749,23 @@ for (const host of PHOTO_HOST_LEGACY) {
   errors += 1;
 }
 
+// Same ratchet for REFUSED_CREDIT_LEGACY, plus one line that says the list is
+// still open: each entry is a photo credited to a refused outlet that is
+// waiting on a decision (scripts/lib/refused-outlet-gate.mjs).
+for (const key of REFUSED_CREDIT_LEGACY) {
+  if (seenRefusedCredits.has(key)) continue;
+  console.error(
+    `ERROR scripts/lib/refused-outlet-gate.mjs: REFUSED_CREDIT_LEGACY lists "${key}", which matches no photo credit in the corpus — delete the entry`,
+  );
+  errors += 1;
+}
+if (seenRefusedCredits.size > 0) {
+  console.warn(
+    `WARN  scripts/lib/refused-outlet-gate.mjs: ${seenRefusedCredits.size} photo credit(s) still name a refused outlet (REFUSED_CREDIT_LEGACY) — re-credit or replace the photo, then delete the entry`,
+  );
+  warnings += 1;
+}
+
 // ---------------------------------------------------------------------------
 // Non-month-scoped types (releases / tours / theories / videos)
 // ---------------------------------------------------------------------------
@@ -798,6 +838,9 @@ function checkCommon({ row, fileEra, file, err }, slugSeen) {
     err('no sources — every new-type record requires >= 1 source (hard rule)');
   for (const s of sources) {
     if (!s.source_url) err('source entry missing source_url');
+    const refused = refusedSourceReason(s, 'source_url');
+    if (refused)
+      err(`source ${refused}: a gossip tabloid is never a source (docs/decisions.md 2026-12-12)`);
     if (s.source_type != null && !SOURCE_TYPES.has(s.source_type))
       err(`source_type "${s.source_type}" not a known type`);
     if (
@@ -967,6 +1010,9 @@ for (const entry of await loadTypeDir('era-secrets', 'secrets')) {
     err('no sources — every Era Secret must be sourced (hard rule; no invented trivia)');
   for (const s of sources) {
     if (!s.source_url) err('source entry missing source_url');
+    const refused = refusedSourceReason(s, 'source_url');
+    if (refused)
+      err(`source ${refused}: a gossip tabloid is never a source (docs/decisions.md 2026-12-12)`);
     if (s.accessed_at != null && !ISO_DATE_RE.test(s.accessed_at))
       err(`accessed_at "${s.accessed_at}" is not YYYY-MM-DD`);
     if (
