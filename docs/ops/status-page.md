@@ -36,7 +36,7 @@ PR/issue numbers and platform names only, never headlines, captions, URLs or use
 | N3 | Share of the current era's curated moments with a video (seed file) | under 30% / under 15% |
 | N3L | Live items from the last 14 days with a video | shown only, never counted |
 | N4 | News worker cycles (stats file, see below): newest cycle age and `ok` over the last 6 | newest over 2h (hourly dispatch late), 1–2 of 6 not ok, or `realErrors` in 3+ of 6 / newest over 5h or 3+ of 6 not ok |
-| N5 | Sources polled in the newest cycle against the median of the earlier ones | under 70% of a median of 5+, `sourceWarnings` in 3+ of the last 6, or any source with no success in over 48h (`deadSources`, named with its days down) / 0 polled in the newest 2 cycles; under 6 cycles green, "baseline still filling" |
+| N5 | Sources polled in the newest cycle against the median of the earlier ones | under 70% of a median of 5+, `sourceWarnings` in 3+ of the last 6, or any source with no success in over 48h (`deadSources`, named with its days down), or a feed or a whole group that answers without publishing (below) / 0 polled in the newest 2 cycles, or no source in a key group (Google News, YouTube, press feeds) has worked for 24h, in 2 cycles in a row; under 6 cycles green, "baseline still filling" |
 | N6 | Info: last 24h new stories, published, merged, released, held story-cycles, top 3 hold reasons | 20+ new stories and nothing published, merged or released in 48h, or a writer/significance budget exhausted in 3+ of the last 24 cycles / never |
 | S1 | Each of the last 3 complete UTC days has an Instagram and an X post (ledger branch + main) | 1 platform-day missing / 2+ missing, or yesterday missing both |
 | S2 | Each platform has a queue item carrying an `approval` due in the next 48h | either has none / never |
@@ -72,6 +72,14 @@ blip cannot sit yellow long enough to roll up to red. A list cut at the page or 
 green. It only sees runs that were attempted: a workflow nobody triggers shows nothing. Lines name
 the file, count, the still-broken event(s) and the ages of the first and latest failure; if a
 lookup fails that workflow says "start check unavailable" and counts as broken at 2+ failures.
+
+**Silent feeds (N5).** The worker calls a feed silent when its newest item is older than 3 times the
+longest gap between its own listed items, and at least 10 days old (2 for the Google News search), or
+when it lists no items (`silentSources`, `apps/worker/src/pipeline/source-silence.ts`). N5 turns yellow
+when that holds for the newest 3 cycles, and only for the first 6 days. After that the feed is still
+named in the line but no longer colours it, so a channel that closed or is out of season cannot keep
+the page yellow. A whole group with nothing new (`groupsWithoutNews`) has no such limit: N5 stays yellow
+and the 7-day rule turns it red.
 
 **N4–N6 and the stats file.** They read `docs/content-ops/news-cycle-stats.json` on the
 `news-digest` branch (the worker's rolling 7 days of counts-only cycle stats, oldest first)
