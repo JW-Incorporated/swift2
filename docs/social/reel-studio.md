@@ -40,7 +40,8 @@ should call it on each draft.
 - `scenes`: name to `{ scene, ...options }`; the options are in
   `scene-options.mjs`. A scene that shows a story or a clue names the `era` it is
   shown under. If the archive files it under another, or its title opens with
-  another album, `crossEra` must say why that is meant, in a sentence.
+  another album, `crossEra` must say why that is meant, in a sentence. The page
+  is then filmed with its date but without the era word beside it.
 - `shots`: what is on screen, with no gaps or overlaps. `in` is seconds into the
   film; `sync: { mark, beat }` puts a moment of the film (a tap, a result) on a
   beat instead. `speed` is a number or a ramp `[[beat, speed], ...]`. `cam` is a

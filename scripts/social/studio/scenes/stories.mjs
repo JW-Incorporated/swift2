@@ -13,8 +13,9 @@ import {
 
 export const STORY_SCENES = {
   /** One story card alone in its era's colours, drifting up. Spots: `card`, `photo`. */
-  'story-card': ({ era, item, drift = 46, seconds = 1.8, scale = 3 }) => ({
+  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3 }) => ({
     path: cardPath(item, era),
+    dateOnly: Boolean(crossEra),
     scale,
     photo: `${cardOf(item)} img`,
     css: `${BARE} [data-ll-topbar], .sticky { visibility: hidden !important } [data-ll-item]:not([data-ll-item="${item}"]) { visibility: hidden !important }`,
@@ -38,11 +39,12 @@ export const STORY_SCENES = {
   }),
 
   /** A story card is tapped and opens into its own page. */
-  'story-open': ({ era, item, seconds = 1.2, read = 110, pause = 0.25 }) => ({
+  'story-open': ({ era, item, crossEra, seconds = 1.2, read = 110, pause = 0.25 }) => ({
     path: cardPath(item, era),
     ends: { item },
+    dateOnly: Boolean(crossEra),
     photo: `${cardOf(item)} img`,
-    css: `${BARE} ${SHEET_BARE}`,
+    css: `${BARE} ${SHEET_BARE} ${crossEra ? '[data-ll-topbar] { visibility: hidden !important }' : ''}`,
     prepare: async (page) => {
       await hideLyrics(page);
       await warm(page, { distance: 4500, top: 0 });
@@ -60,8 +62,18 @@ export const STORY_SCENES = {
   }),
 
   /** One story's own page, sliding from `start`. Its round buttons stay off camera. */
-  'story-page': ({ item, start = 0, distance = 120, seconds = 2.4, ease = 'sine', scale }) => ({
+  'story-page': ({
+    item,
+    crossEra,
+    start = 0,
+    distance = 120,
+    seconds = 2.4,
+    ease = 'sine',
+    scale,
+  }) => ({
     path: itemPath(item),
+    dateOnly: Boolean(crossEra),
+    ends: { item },
     scale,
     photo: '[role="dialog"] img',
     css: SHEET_BARE,

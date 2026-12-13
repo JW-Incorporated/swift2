@@ -14,6 +14,8 @@ export const ERA_NAMES = Object.freeze({
   ttpd: 'The Tortured Poets Department',
   tloas: 'The Life of a Showgirl',
 });
+/** Every way the site prints an era in front of a date: "1989 · August 21, 2017". */
+export const ERA_LABELS = Object.freeze([...Object.values(ERA_NAMES), 'Debut', 'TTPD', 'Showgirl']);
 export const ERAS = Object.freeze([
   'debut',
   'fearless',

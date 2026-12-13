@@ -10,6 +10,9 @@ import { SAFE } from './camera.mjs';
 import { fittingBitrate, validateReel } from './encode.mjs';
 import { deadline, patiently, toolbox, within } from './limits.mjs';
 import { openOutput, outputName } from './output.mjs';
+import { installPageKit } from './page-kit.mjs';
+import { sceneFor } from './scenes.mjs';
+import { ERA_LABELS } from './vocabulary.mjs';
 import { arrivalFault, expectedTitle, pageFault, photoFault } from './page-check.mjs';
 import { checkedArchive, filmKey, inTurn, renderReel } from './render-reel.mjs';
 import { watchFrames } from './watch.mjs';
@@ -220,6 +223,46 @@ describe('what is really on the page', () => {
     expect(shows(photo(200, { naturalWidth: 1 }))).toMatch(/did not load/);
     expect(shows(photo(200, { complete: false }))).toMatch(/did not load/);
     expect(shows()).toMatch(/no photo/);
+  });
+
+  it('cuts a date line down to its date, whatever the era, and leaves other words alone', () => {
+    const line = (...texts: string[]) => ({
+      childNodes: texts.map((data) => ({ nodeType: 3, data })),
+    });
+    const said = (el: { childNodes: { data: string }[] }) =>
+      el.childNodes.map((n) => n.data).join('');
+    const lines = [
+      line('1989', ' · ', 'August 21, 2017'),
+      line('The Tortured Poets Department · April 2024'),
+      line('1989', ' won Album of the Year'),
+      line('By · Theo 2017'),
+    ];
+    const owner = { prototype: {} };
+    page({ querySelectorAll: () => lines, body: {} });
+    vi.stubGlobal('Element', owner);
+    vi.stubGlobal(
+      'MutationObserver',
+      class {
+        observe() {}
+      },
+    );
+    const view = {} as { studio: { redated: number; dateOnly: (n: readonly string[]) => void } };
+    vi.stubGlobal('window', view);
+    installPageKit();
+    const { studio } = view;
+    studio.dateOnly(ERA_LABELS);
+    expect(lines.map(said)).toEqual([
+      'August 21, 2017',
+      'April 2024',
+      '1989 won Album of the Year',
+      'By · Theo 2017',
+    ]);
+    expect(studio.redated).toBe(2);
+    for (const scene of ['story-page', 'story-open', 'story-card', 'decode'])
+      for (const crossEra of [undefined, 'The archive files it elsewhere.'])
+        expect(
+          sceneFor({ scene, era: 'red', item: 'vault-1989-a', clue: 'clue-a', crossEra }).dateOnly,
+        ).toBe(Boolean(crossEra));
   });
 
   it('wants a film that moves to end where it was going', () => {

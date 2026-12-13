@@ -641,8 +641,8 @@
       "at": 28.8,
       "len": 1.7,
       "lines": ["which is", "*yours?*"],
-      "size": 205,
-      "y": 720,
+      "size": 180,
+      "y": 815,
       "align": "center",
       "accent": "#ffd166"
     },

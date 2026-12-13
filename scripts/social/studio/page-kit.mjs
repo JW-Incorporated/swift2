@@ -50,6 +50,26 @@ export function installPageKit() {
     `look:${el.querySelector('h3')?.textContent.trim()}`;
 
   window.studio = {
+    /** Lines that lost their era word to dateOnly(). */
+    redated: 0,
+    /** Cuts "1989 · August 21, 2017" down to its date, now and when a page opens later. */
+    dateOnly(names) {
+      const sweep = () => {
+        for (const line of document.querySelectorAll('span, p, div')) {
+          const nodes = [...line.childNodes].filter((node) => node.nodeType === 3);
+          const [name, ...rest] = nodes
+            .map((node) => node.data)
+            .join('')
+            .split(' · ');
+          if (!names.includes(name.trim()) || !/\d{4}/.test(rest[0] ?? '')) continue;
+          nodes[0].data = rest.join(' · ');
+          for (const node of nodes.slice(1)) node.data = '';
+          this.redated += 1;
+        }
+      };
+      sweep();
+      new MutationObserver(sweep).observe(document.body, { childList: true, subtree: true });
+    },
     /** Takes every card off the page that is not in `ids`, and every link or search row that names one of `titles`, now and when one mounts later. The rail skips a card with no date. */
     only({ ids, titles }) {
       const fit = new Set(ids);
