@@ -2808,7 +2808,7 @@ export default {
       day: 14,
       category: 'sighting',
       slug: 'a-wordless-snl-cameo-then-dinner-at-nobu',
-      title: 'A wordless SNL cameo, then dinner at Nobu',
+      title: 'A surprise SNL cameo to introduce Ice Spice',
       snippet:
         'She popped onscreen to introduce her friend Ice Spice, the musical guest, during the season 49 premiere — the same show on which Travis made a cameo of his own.',
       sourceUrl: 'https://www.yahoo.com/entertainment/taylor-swift-makes-surprise-snl-044328927.html',

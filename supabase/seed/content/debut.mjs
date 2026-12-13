@@ -854,12 +854,16 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'She told the story herself on Ellen that November: "He broke up with me over the phone in 25 seconds when I was 18" — then, after checking the call log, revised the count to 27. The composure was the point of the bit: "When I find that person that is right for me... I\'m not even going to remember the boy who broke up with me over the phone."\n\nFearless arrived that same month carrying "Forever & Always," written about watching the relationship fade — and she also told Us Weekly he\'d left for Camilla Belle ("That\'s why we broke up — because he met her"). A decade on, she recanted the takedown on the same couch, calling it "the most rebellious thing" she did as a teenager; the two eventually landed back at friendship.',
+          'She told the story herself on Ellen that November: "He broke up with me over the phone in 25 seconds when I was 18" — then, after checking the call log, revised the count to 27. The composure was the point of the bit: "When I find that person that is right for me... I\'m not even going to remember the boy who broke up with me over the phone."\n\nFearless arrived that same month carrying "Forever & Always," written about watching the relationship fade — and she also said he\'d left for Camilla Belle ("That\'s why we broke up — because he met her"). A decade on, she recanted the takedown on the same couch, naming it as the most rebellious thing she did as a teenager ("That was too much. I was 18"); the two eventually landed back at friendship.',
         sources: [
           { outlet: 'Just Jared', url: 'https://www.justjared.com/2008/11/06/joe-jonas-taylor-swift-phone-call-dump/' },
           {
-            outlet: 'Yahoo Entertainment',
-            url: 'https://www.yahoo.com/entertainment/taylor-swift-joe-jonas-ups-175948631.html',
+            outlet: 'Bustle',
+            url: 'https://www.bustle.com/articles/173309-camilla-belle-taylor-swifts-history-goes-all-the-way-back-to-that-joe-jonas-breakup',
+          },
+          {
+            outlet: 'E! News',
+            url: 'https://www.eonline.com/news/1041558/taylor-swift-s-most-rebellious-act-involves-ex-joe-jonas-but-it-s-not-what-you-think',
           },
         ],
         // Photo-enrichment pass (2026-07-18, #762): added a freely licensed

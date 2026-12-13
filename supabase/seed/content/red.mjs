@@ -1454,12 +1454,12 @@ export default {
       category: 'relationship',
       title: 'The Conor Kennedy summer quietly ends',
       snippet:
-        'Us Weekly broke it on October 25: the Hyannis Port romance had "quietly parted ways a while ago" — a source blamed distance and the wall-to-wall Red promo schedule, not drama.',
+        'The news broke on October 25: the Hyannis Port romance had "quietly parted ways a while ago" — a friend blamed distance and the wall-to-wall Red promo schedule, not drama.',
       sourceUrl: 'https://www.eonline.com/news/357246/taylor-swift-and-conor-kennedy-breakup-anatomy-of-a-split',
       thumbnailUrl: null,
       moment: {
         context:
-          'The split was reported three days after Red\'s release, ending a roughly three-month romance that began when the two were first spotted together in Mount Kisco, New York on July 31.\n\nThe summer had folded her deep into the family — Cape Cod stays around the Kennedy compound, a visit to the grave of Conor\'s mother, and open enthusiasm from grandmother Ethel Kennedy (the same Ethel whose 1940s photo inspired "Starlight"). The ending, by all accounts, was undramatic: a source told Us Weekly "They quietly parted ways a while ago. It was just a distance thing. No hard feelings. They\'re fine," as her promotional calendar ran without a break through the end of the year.',
+          'The split was reported three days after Red\'s release, ending a roughly three-month romance that began when the two were first spotted together in Mount Kisco, New York on July 31.\n\nThe summer had folded her deep into the family — Cape Cod stays around the Kennedy compound, a visit to the grave of Conor\'s mother, and open enthusiasm from grandmother Ethel Kennedy (the same Ethel whose 1940s photo inspired "Starlight"). The ending, by all accounts, was undramatic: a friend was quoted as saying, "They quietly parted ways a while ago. It was just a distance thing. No hard feelings. They\'re fine," as her promotional calendar ran without a break through the end of the year.',
         sources: [
           {
             outlet: 'E! News',

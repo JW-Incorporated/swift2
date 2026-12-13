@@ -4986,14 +4986,14 @@ export default {
       month: 6,
       category: 'music',
       confidence: 'reputable_reporting',
-      title: 'The TS13 whispers begin: a late studio night and a "record in the works"',
+      title: 'The TS13 whispers begin: a late studio night and a trail of Easter eggs',
       snippet:
         'Fans and outlets have started reading the tea leaves on album No. 13. The signs so far: Taylor was spotted at NYC\'s Electric Lady Studios for a marathon overnight session in mid-June, and the Easter eggs fans have been assembling ever since. No title, no date, nothing official — just signs, and a fandom that reads everything.',
       sourceUrl: 'https://www.yahoo.com/entertainment/music/articles/evidence-taylor-swift-next-album-185356681.html',
       thumbnailUrl: null,
       moment: {
         context:
-          'Nothing here is announced — file it under fans-doing-what-fans-do. The most concrete thread is a working one: Taylor was spotted at Electric Lady Studios in New York for a roughly 12-hour overnight session in mid-June, which fans read as real recording rather than a quick drop-in. (Reports naming specific collaborators weren\'t backed by the outlets checked this week, so we\'re leaving names out.)\n\nCosmopolitan and Elite Daily rounded up the easter-egg layer the internet had already assembled: an "A13" sign in the Eras docuseries finale where an "A12" once teased album 12, opal earrings with 13 stones, and the docuseries framing Life of a Showgirl as her biggest "to date." Read together, the fan case is that TS13 is on the way; read honestly, none of it is a plan Taylor or her team have confirmed.\n\nWorth keeping the tiers straight: a studio sighting is a documented fact, and the number-13 numerology is pure fan reading. It\'s the kind of rumor that resolves the day an album is announced — and quietly fades if the signs go dark.',
+          'Nothing here is announced — file it under fans-doing-what-fans-do. The most concrete thread is a working one: Taylor was spotted at Electric Lady Studios in New York for a nine-hour overnight session on June 15, which fans read as real recording rather than a quick drop-in. (Reports naming specific collaborators weren\'t backed by the outlets checked this week, so we\'re leaving names out.)\n\nCosmopolitan and Elite Daily rounded up the easter-egg layer the internet had already assembled: an "A13" sign in the Eras docuseries finale where an "A12" once teased album 12, opal earrings with 13 stones, and the docuseries framing Life of a Showgirl as her biggest "to date." Read together, the fan case is that TS13 is on the way; read honestly, none of it is a plan Taylor or her team have confirmed.\n\nWorth keeping the tiers straight: a studio sighting is a documented fact, and the number-13 numerology is pure fan reading. It\'s the kind of rumor that resolves the day an album is announced — and quietly fades if the signs go dark.',
         sources: [
           {
             outlet: 'Cosmopolitan (via Yahoo)',
@@ -5084,7 +5084,7 @@ export default {
         rumors: [
           {
             claim:
-              'Entertainment outlets rounded up a fan case that TS13 is imminent: Taylor was spotted at New York\'s Electric Lady Studios for a roughly 12-hour overnight session in mid-June 2026, and fans point to an "A13" sign in the Eras docuseries finale (where an "A12" once teased album 12) and opal earrings with 13 stones as Easter eggs. Nothing has been confirmed by Taylor or her team.',
+              'Entertainment outlets rounded up a fan case that TS13 is imminent: Taylor was spotted at New York\'s Electric Lady Studios for an overnight session in mid-June 2026, and fans point to an "A13" sign in the Eras docuseries finale (where an "A12" once teased album 12) and opal earrings with 13 stones as Easter eggs. Nothing has been confirmed by Taylor or her team.',
             reportedBy: 'Cosmopolitan (via Yahoo)',
             reportedOn: '2026-07-21',
             status: 'unconfirmed',
@@ -6270,7 +6270,7 @@ export default {
       category: 'relationship',
       relatedIds: [
         'moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden',
-        'moment:vault-tloas-watermarked-invitations-and-a-copyright-takedown',
+        'moment:vault-tloas-watermarked-invitations-and-a-post-that-came-down',
       ],
       title: 'How the wedding raffle worked: guests earned their tickets',
       snippet:
@@ -6279,13 +6279,13 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'The July 3 reception ran a raffle, and it had a catch: you couldn\'t just collect a ticket, you had to earn one. Retired NFL tight end Rob Gronkowski, a guest, laid out the mechanics in a People exclusive at the end of July — attendees played games through the celebration to win tickets. "You had to play the games in order to get the raffle tickets," he said, and "It wasn\'t no hand-me-outs, you had to earn the raffle tickets, and that\'s what made it so much fun." Gronkowski said he threw himself in hoping to win something for his longtime girlfriend, Camille Kostek.\n\nThe prizes ran from the wearable to the drivable: designer handbags and watches on one end, a 1970 Chevrolet Chevelle on the other. One winning ticket surfaced in public: Jackie Tranquill, married to Chiefs linebacker Drue Tranquill, shared a photo of a Chanel handbag — reported around $6,700 — beside her winning ticket, which carried the couple\'s "T&T" wedding logo and the word "winner." It was a small, telling detail about the day\'s tone: even the giveaways were built to be played for rather than handed out.\n\nA later interview added a complementary detail: there was a no-gifts rule. Asked whether he had brought the newlyweds a present, Gronkowski told NBC Sports, "Didn\'t get him anything. You weren\'t supposed to get them gifts, so it\'s a good thing I didn\'t." It fit the reception\'s whole logic — nothing was expected at the door, and the prizes worth taking home were the ones guests played for.\n\nThe rule had a second half, and it surfaced in November. The couple had asked guests to give to charity in lieu of gifts, and on Nov. 11 the Hancock County Humane Foundation, a small cat rescue in New Cumberland, West Virginia, thanked one of them: Mike Simon, Travis\'s agent since the 2013 NFL Draft, and his wife Lisa had chosen the foundation for their wedding-gift donation. "The amazing bride and groom asked for donations to charities in lieu of gifts and Mike and Lisa chose us!!" the rescue wrote, posting a photo of the four of them. The foundation has spent more than 30 years finding homes for stray and unwanted cats and kittens.',
+          'The July 3 reception ran a raffle, and it had a catch: you couldn\'t just collect a ticket, you had to earn one. Retired NFL tight end Rob Gronkowski, a guest, laid out the mechanics to People at the end of July — attendees played games through the celebration to win tickets. "You had to play the games in order to get the raffle tickets," he said, and "It wasn\'t no hand-me-outs, you had to earn the raffle tickets, and that\'s what made it so much fun." Gronkowski said he threw himself in hoping to win something for his longtime girlfriend, Camille Kostek.\n\nThe prizes ran from the wearable to the drivable: designer handbags and watches on one end, a 1970 Chevrolet Chevelle on the other. One winning ticket surfaced in public: Jackie Tranquill, married to Chiefs linebacker Drue Tranquill, shared a photo of a Chanel handbag — reported around $6,700 — beside her winning ticket, which carried the couple\'s "T&T" wedding logo and the word "winner." It was a small, telling detail about the day\'s tone: even the giveaways were built to be played for rather than handed out.\n\nA later interview added a complementary detail: there was a no-gifts rule. Asked whether he had brought the newlyweds a present, Gronkowski told NBC\'s Eddie Scheidler, "Didn\'t get him anything. You weren\'t supposed to get them gifts, so it\'s a good thing I didn\'t." It fit the reception\'s whole logic — nothing was expected at the door, and the prizes worth taking home were the ones guests played for.\n\nThe rule had a second half, and it surfaced in November. The couple had asked guests to give to charity in lieu of gifts, and on Nov. 11 the Hancock County Humane Foundation, a small cat rescue in New Cumberland, West Virginia, thanked one of them: Mike Simon, Travis\'s agent since the 2013 NFL Draft, and his wife Lisa had chosen the foundation for their wedding-gift donation. "The amazing bride and groom asked for donations to charities in lieu of gifts and Mike and Lisa chose us!!" the rescue wrote, posting a photo of the four of them. The foundation has spent more than 30 years finding homes for stray and unwanted cats and kittens.',
         sources: [
           {
-            outlet: 'Yahoo Entertainment',
+            outlet: 'Entertainment Weekly (via Yahoo)',
             url: 'https://www.yahoo.com/entertainment/celebrity/articles/rob-gronkowski-explains-raffles-worked-165208547.html',
             source_title: 'Rob Gronkowski explains how raffles worked at Taylor Swift and Travis Kelce\'s wedding',
-            publisher: 'Yahoo Entertainment (via People)',
+            publisher: 'Entertainment Weekly',
             source_type: 'reputable_press',
             accessed_at: '2026-08-02',
             reliability_score: 3,
@@ -6404,16 +6404,16 @@ export default {
       // if it were. Consistent with the no-photo call above: the leaked
       // material itself is never reproduced or linked.
       // 2026-12-12: the copyright-complaint half rested on In Touch Weekly alone and
-      // went out with that citation (docs/decisions.md, refused outlets). The title
-      // is unchanged so the story keeps its id.
-      title: 'Watermarked invitations and a copyright takedown',
+      // went out with that citation (docs/decisions.md, refused outlets), and the
+      // headline followed it. NBC New York settles that the invitation was digital.
+      title: 'Watermarked invitations, and a post that came down',
       snippet:
-        'The couple\'s leak-control ran deep: each invitation reportedly carried a unique per-guest watermark, and when a guest posted one to Instagram, it came down. Why it came down has never been established.',
+        'The couple\'s leak-control ran deep: each digital invitation carried its guests\' names as a watermark, and when a guest posted one to Instagram, the post was later deleted. Why it came down has never been established.',
       sourceUrl: 'https://www.nbcnewyork.com/entertainment/entertainment-news/inside-taylor-swift-travis-kelces-high-security-wedding-invite/6528526/',
       thumbnailUrl: "https://www.billboard.com/wp-content/uploads/2024/04/Taylor-Swift-and-Travis-Kelce-coachella-2024-billboard-1548.jpg?w=1024",
       moment: {
         context:
-          'One of the more striking things about the July 3 wedding was how little of it leaked — Jason Kelce, among others, marveled that no real photos got out. Part of the reason was engineered into the paper. Each physical invitation carried its own unique watermark keyed to the guest\'s name, reportedly so any leaked image could be traced straight back to whoever leaked it: a personalized tripwire built into the stationery.\n\nIt was tested almost immediately. A guest briefly posted a photo of an invitation to Instagram on July 6 and then the post came down; screenshots had already circulated in the minutes it was up. Why it came down has never been established: neither Instagram, Taylor nor the couple has said.',
+          'One of the more striking things about the July 3 wedding was how little of it leaked — Jason Kelce, among others, marveled that no real photos got out. Part of the reason was engineered into the invitation. It was digital, sent by text, and each copy carried its guests\' names as a watermark in the background, guest Jonathan Thomas said on the podcast "The Compound & Friends": "So if you took a screenshot, shared it, everybody would know who it was."\n\nIt was tested almost immediately. Within days a guest shared the invitation in an Instagram post that was later deleted, and a fan account reposted it on X before that came down too. Why the posts came down has never been established: neither Instagram nor the couple has said.',
         sources: [
           {
             outlet: 'NBC New York',
@@ -6422,10 +6422,10 @@ export default {
             accessed_at: '2026-12-12',
           },
           {
-            outlet: 'AOL / "Real"',
+            outlet: 'Reality Tea (via AOL)',
             url: 'https://www.aol.com/articles/first-look-taylor-swift-real-063110000.html',
             source_title: 'First Look at Taylor Swift\'s Watermarked Wedding Invitation',
-            publisher: 'AOL',
+            publisher: 'Reality Tea',
             source_type: 'reputable_press',
             accessed_at: '2026-08-02',
             reliability_score: 3,
@@ -9881,12 +9881,12 @@ export default {
       ],
       title: "First sighting since the wedding: pink Markarian, at a friend's big day",
       snippet:
-        'Eight days after their own Madison Square Garden wedding, Taylor and Travis showed up as guests at Kansas City teammate JuJu Smith-Schuster\'s wedding — Taylor in a pink Markarian gown, both of them visibly wearing their new rings.',
+        'A week after their own Madison Square Garden wedding, Taylor and Travis showed up as guests at Kansas City teammate JuJu Smith-Schuster\'s wedding — Taylor in a pink Markarian gown, both of them visibly wearing their new rings.',
       sourceUrl: 'https://www.marieclaire.com/fashion/celebrity-style/taylor-swift-markarian-floral-gown-wedding-dress-travis-kelce/',
       thumbnailUrl: 'https://imagez.tmz.com/image/43/16by9/2026/07/11/435b7e695e334893923e269c987b46f6_xl.jpg',
       moment: {
         context:
-          'Eight days after their July 3 wedding at Madison Square Garden, Taylor and Travis made their first public appearance as a married couple — not at a press event or a project of their own, but as guests at former Kansas City teammate JuJu Smith-Schuster\'s wedding to Laura Kruk, held July 10 at the Ritz-Carlton in Laguna Niguel, California.\n\nTaylor wore Markarian\'s strapless "Laila" gown — a $4,115 pink floral-brocade ball gown from the New York label (founded by designer Alexandra O\'Neill), its corset bodice flaring into a voluminous skirt — with her usual red lipstick, a Cartier Love bracelet, a pair of (already sold-out) Larkspur & Hawk "Posy" drop earrings and tortoiseshell Crap Eyewear sunglasses; Travis wore a double-breasted black suit. The couple were photographed holding hands on the way in — the first clear public look at both of their wedding bands, Taylor\'s set alongside her 10-carat old-mine-cut Kindred Lubeck engagement ring; the bands\' own designer and specifics went undisclosed. Smith-Schuster was Travis\'s teammate — alongside Patrick Mahomes — through the Chiefs\' Super Bowl LVII run and stayed close with the couple afterward; he and Kruk were among the roughly 1,000 guests at Taylor and Travis\'s own Madison Square Garden wedding a week earlier, making this something of a return trip.\n\nThe newlyweds came as guests and nothing more — no toast, reading or performance — photographed cheering from the crowd and in group shots with the couple; fellow Chiefs alumni Patrick and Brittany Mahomes were there as well. Smith-Schuster, who caught six passes in the Chiefs\' Super Bowl LVII comeback and shared three non-consecutive Kansas City seasons with Kelce (2022, 2024 and 2025), had by then moved on — he signed with the New York Giants in June 2026. Taylor and Travis had spent the days right after their own wedding privately in Montana, which makes this California trip their first photographed outing as a married couple.',
+          'A week after their July 3 wedding at Madison Square Garden, Taylor and Travis made their first public appearance as a married couple — not at a press event or a project of their own, but as guests at former Kansas City teammate JuJu Smith-Schuster\'s wedding to Laura Kruk, held July 10 at the Ritz-Carlton in Laguna Niguel, California.\n\nTaylor wore Markarian\'s strapless "Laila" gown — a $4,115 pink floral-brocade ball gown from the New York label (founded by designer Alexandra O\'Neill), its corset bodice flaring into a voluminous skirt — with her usual red lipstick, a Cartier Love bracelet, a pair of (already sold-out) Larkspur & Hawk "Posy" drop earrings and tortoiseshell Crap Eyewear sunglasses; Travis wore a dark suit. The couple were photographed holding hands on the way in — the first clear public look at both of their wedding bands, Taylor\'s set alongside her 10-carat old-mine-cut Kindred Lubeck engagement ring; the bands\' own designer and specifics went undisclosed. Smith-Schuster was Travis\'s teammate — alongside Patrick Mahomes — through the Chiefs\' Super Bowl LVII run and stayed close with the couple afterward; he and Kruk were among the roughly 1,000 guests at Taylor and Travis\'s own Madison Square Garden wedding a week earlier, making this something of a return trip.\n\nThe newlyweds came as guests and nothing more — no toast, reading or performance — photographed cheering from the crowd and in group shots with the couple; fellow Chiefs alumni Patrick and Brittany Mahomes were there as well. Smith-Schuster, who caught six passes in the Chiefs\' Super Bowl LVII comeback and shared three non-consecutive Kansas City seasons with Kelce (2022, 2024 and 2025), had by then moved on — he signed with the New York Giants in June 2026. Taylor and Travis had spent the days right after their own wedding privately in Montana, which makes this California trip their first photographed outing as a married couple.',
         sources: [
           {
             outlet: 'Billboard',
@@ -9907,6 +9907,16 @@ export default {
             publisher: 'Marie Claire',
             source_type: 'reputable_press',
             accessed_at: '2026-07-23',
+            reliability_score: 4,
+          },
+          {
+            outlet: 'People (via AOL)',
+            url: 'https://www.aol.com/articles/inside-juju-smith-schuster-laura-181952735.html',
+            source_title:
+              "Inside JuJu Smith-Schuster and Laura Kruk's Wedding, Attended by Taylor Swift, Travis Kelce, Patrick Mahomes and More",
+            publisher: 'People',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-12',
             reliability_score: 4,
           },
           {
@@ -9935,7 +9945,7 @@ export default {
             focalPoint: '50% 22%',
             credit: 'TMZ.com',
             caption:
-              "Taylor in the pink Markarian gown and Travis in a black suit, arriving at JuJu Smith-Schuster's wedding.",
+              "Taylor in the pink Markarian gown and Travis in a dark suit, arriving at JuJu Smith-Schuster's wedding.",
             kind: 'primary',
           },
           {
@@ -13629,7 +13639,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'Forty-one days after marrying Travis Kelce at Madison Square Garden, Taylor made her first solo public appearance as a newlywed — a night out in London on Aug. 12, 2026. The clothes did the talking: a lilac floral minidress, the “Mini Isabelle” by the New York label Delphine (designer Tanya Taylor), worn with metallic-gold Aquazzura “Love Struck” sandals, a crystal-ombré Christian Louboutin clutch and a Cartier Santos watch.\n\nThe bigger story for fans was the hair. Taylor debuted a noticeably shorter cut — the long lengths of the Eras and Showgirl years trimmed to roughly shoulder-length and worn sleek and straight, with her signature blunt bangs kept — a change E! News was first to flag. Coming weeks after a wedding the couple has otherwise kept almost entirely to themselves, the outing read less like a red-carpet statement than a newlywed easing back into public view on her own terms, and within a day the head-to-toe change had been logged everywhere from Marie Claire to People and Page Six.',
+          'Forty-one days after marrying Travis Kelce at Madison Square Garden, Taylor made her first solo public appearance as a newlywed — a night out in London on Aug. 12, 2026. The clothes did the talking: a lilac floral minidress, the “Mini Isabelle” by the New York label Delphine (designer Tanya Taylor), worn with metallic-gold Aquazzura “Love Struck” sandals, a crystal-ombré Christian Louboutin clutch and a Cartier Santos watch.\n\nThe bigger story for fans was the hair. Taylor debuted a noticeably shorter cut — the long lengths of the Eras and Showgirl years trimmed to roughly shoulder-length and worn sleek and straight, with her signature blunt bangs kept — a change E! News was first to flag. Coming weeks after a wedding the couple has otherwise kept almost entirely to themselves, the outing read less like a red-carpet statement than a newlywed easing back into public view on her own terms, and within a day the head-to-toe change had been logged everywhere from Marie Claire to People.',
         sources: [
           {
             outlet: 'Marie Claire',

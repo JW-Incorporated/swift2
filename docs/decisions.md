@@ -300,7 +300,7 @@ Both hits are false alarms. The second costs a whole story.
 
 **Where the line is.** Only the shared list is enforced. New York Post, Reality Tea, Just Jared and Deuxmoi are not on it, and stories citing them are unchanged. The gate does not read a story's title, summary or body text, and it does not look at where a photo is hosted (27 photos are served from a refused outlet's site).
 
-**Known limits.** A refused outlet's article republished under Yahoo's or AOL's own name cannot be recognised by the gate; two such sources were found by reading the page and removed. Three titles still name a detail that went with the tabloid, because a title change renames the story: "A wordless SNL cameo, then dinner at Nobu", "Watermarked invitations and a copyright takedown" and "The TS13 whispers begin: a late studio night and a \"record in the works\"".
+**Known limits.** A refused outlet's article republished under Yahoo's or AOL's own name cannot be recognised by the gate; three such sources were found by reading the page and removed. Three headlines named a detail that went with the tabloid and were rewritten to what the remaining sources say (the SNL cameo, the watermarked invitations, the TS13 whispers); each story keeps its slug, and its old id was already an alias in the ledger, so every old link still opens. Five other stories named a refused outlet in their text: four no longer do, and the fifth (the Elizabeth Taylor song, which says a detail traces to Daily Mail reporting) waits on the owner.
 
 **Reversal.** Revert the PR. To bring a withdrawn story back, restore its row and its alias and remove its two `gone` lines in the same change.
 
