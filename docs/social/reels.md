@@ -101,6 +101,14 @@ The rehearsal settles it.
 
 Tree clears his own photo drafts. Nobody has decided that he may do so for reels, so `tree-approve-gate.mjs` refuses them, also when `reel` is an allowed kind. That leaves the owner's own approval in Discord, but its message does not show the video. So either the owner lets Tree approve reels (remove that refusal), or the Discord message has to learn to show one. Today the switches are off and Tree cannot approve; the owner's own check mark on a draft counts as soon as `reel` is an allowed kind.
 
+**Proposal, built and switched off** (`REEL_PLAN_ACCEPTED` in `scripts/social/lib/reel-approval.mjs`):
+
+1. Each reel gets a message in the existing approval channel with the video itself, its length, its platforms and the whole caption. The file is checked against the hash in the draft first. If Discord does not keep all of it, the run is red. ✅ approves, a reply or ❌ rejects, as for photos.
+2. The owner approves the first five. A reel counts when it has been posted and its record carries his valid signature, once however many platforms it went to. `stamp-tree-auto.mjs` counts them, because it holds the key that proves a signature.
+3. After that Tree's workflow may approve reels too. The judge is then required, with no exception when its key is missing, and all draft checks stay.
+
+If he accepts: set the constant to `true`. If not: drop the branch `feature/reel-approval`.
+
 ## Switching on
 
 In this order. Each step alone posts nothing until the last one.

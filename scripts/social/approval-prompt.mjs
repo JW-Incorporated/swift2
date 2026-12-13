@@ -40,6 +40,8 @@ import { loadVideoLibrary } from './lib/video-library.mjs';
 import { DISCORD_MESSAGE_HARD_CAP } from './lib/approval-text.mjs';
 import { suppressPreviews } from '../community/discord-delivery.mjs';
 import { buildPostMessage, groupPosts } from './lib/approval-post.mjs';
+import { isReelItem } from './lib/reel-item.mjs';
+import { REEL_PLAN_ACCEPTED, buildReelMessage, reelForm } from './lib/reel-approval.mjs';
 import { runMain } from '../lib/cli.mjs';
 
 export { DISCORD_MESSAGE_HARD_CAP };
@@ -70,7 +72,7 @@ export const TREE_AVATAR_URL = `${MEDIA_BASE_URL}/social/tree-avatar.png`;
  * index: a video draft (#7318) embeds its poster still and gets a
  * "VIDEO, N s" line linking the .mp4 (lib/approval-post.mjs).
  */
-export function buildApprovalPrompt(pr, drafts, { now = new Date(), headSha, repo, facebookCrosspost = false, videos = [] } = {}) {
+export function buildApprovalPrompt(pr, drafts, { now = new Date(), headSha, repo, facebookCrosspost = false, videos = [], reelPlan = REEL_PLAN_ACCEPTED } = {}) {
   if (!headSha) {
     throw new Error('buildApprovalPrompt: headSha is required — every brief message must carry a verifiable ref: line (RULINGS-SOCIAL-2.md B1)');
   }
@@ -81,7 +83,8 @@ export function buildApprovalPrompt(pr, drafts, { now = new Date(), headSha, rep
   const skipped = [];
   for (const post of groupPosts(drafts)) {
     try {
-      messages.push(buildPostMessage(post, pr, { now, headSha, repo, facebookCrosspost, videos }));
+      if (reelPlan && post.length === 1 && isReelItem(post[0])) messages.push(buildReelMessage(post[0], pr, { headSha }));
+      else messages.push(buildPostMessage(post, pr, { now, headSha, repo, facebookCrosspost, videos }));
     } catch (err) {
       const files = post.map((d) => String(d?.file ?? '').slice(0, 120));
       skipped.push({ files, error: String(err?.message ?? err) });
@@ -104,7 +107,7 @@ export function buildApprovalPrompt(pr, drafts, { now = new Date(), headSha, rep
  */
 export async function sendApprovalPrompt(
   messages,
-  { webhook = process.env.SOCIAL_APPROVAL_WEBHOOK_URL, fetchImpl = fetch } = {},
+  { webhook = process.env.SOCIAL_APPROVAL_WEBHOOK_URL, fetchImpl = fetch, download } = {},
 ) {
   if (!webhook) return { status: 'unconfigured', delivered: [], failed: [], embedsSent: 0, embedsAccepted: 0 };
 
@@ -114,7 +117,7 @@ export async function sendApprovalPrompt(
   let embedsAccepted = 0;
 
   for (let m = 0; m < messages.length; m += 1) {
-    const { content, embeds = [], flags } = messages[m];
+    const { content, embeds = [], flags, reel } = messages[m];
     try {
       if (content.length > DISCORD_MESSAGE_HARD_CAP) {
         throw new Error(`approval message is ${content.length} characters, over Discord's ${DISCORD_MESSAGE_HARD_CAP} limit — refusing to send (it must be truncated, never chunked)`);
@@ -132,12 +135,12 @@ export async function sendApprovalPrompt(
       if (body.content.length > DISCORD_MESSAGE_HARD_CAP) body.content = content;
       const response = await fetchImpl(`${webhook}?wait=true`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(body),
+        ...(reel ? { body: await reelForm(body, reel, { download }) } : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
       });
       if (!response.ok) throw new Error(`Discord approval-channel delivery failed with HTTP ${response.status}`);
       const payload = await response.json();
       if (!payload?.id) throw new Error('Discord approval-channel delivery returned no message id');
+      if (reel && payload.attachments?.[0]?.size !== reel.video.bytes) throw new Error('Discord did not keep the whole video, so the owner cannot judge this reel from the message');
       if (embeds.length) {
         embedsSent += embeds.length;
         const acceptedCount = Array.isArray(payload.embeds) ? payload.embeds.length : 0;

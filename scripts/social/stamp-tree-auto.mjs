@@ -23,11 +23,13 @@
 // Usage: SOCIAL_APPROVAL_KEY=… node scripts/social/stamp-tree-auto.mjs \
 //          --pr <number> [--message <audit text>] <social/queue/file.json …>
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkJudge } from './lib/judge-rubric.mjs';
 import { mediaReader } from './lib/media-file.mjs';
+import { treeReelRefusal } from './lib/reel-approval.mjs';
+import { isReelItem } from './lib/reel-item.mjs';
 import { TREE_AUTO_BY, TREE_AUTO_KIND, approvalStatus, contentHash, mediaDigest, signApproval } from './lib/queue.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -60,6 +62,12 @@ export function runCheckDrafts(relPaths, { root = ROOT, spawnImpl = spawnSync, e
   return { ok: result.status === 0 && !result.error, output };
 }
 
+/** The records of social/posted in main's checkout. An unreadable one throws: the count must not be a guess. */
+function readPosted(root) {
+  const dir = path.join(root, 'social', 'posted');
+  return readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(path.join(dir, f), 'utf8')));
+}
+
 /**
  * @param {string[]} files - social/queue/*.json paths (basename is what counts).
  * @param {{ pr: number, at: string, message: string, key: string, judgeKey?: string, root?: string,
@@ -69,7 +77,7 @@ export function runCheckDrafts(relPaths, { root = ROOT, spawnImpl = spawnSync, e
  */
 export function stampTreeAuto(
   files,
-  { pr, at, message = '', key, judgeKey = '', root = ROOT, checkDraftsImpl = runCheckDrafts, readFileImpl = readFileSync, writeFileImpl = writeFileSync, readMediaImpl } = {},
+  { pr, at, message = '', key, judgeKey = '', root = ROOT, checkDraftsImpl = runCheckDrafts, readFileImpl = readFileSync, writeFileImpl = writeFileSync, readMediaImpl, reelPlan } = {},
 ) {
   const refuse = (reason) => ({ ok: false, reason: `refused — ${reason}; nothing stamped`, stamped: [] });
   if (!key) return refuse('no SOCIAL_APPROVAL_KEY available to sign with');
@@ -108,6 +116,11 @@ export function stampTreeAuto(
       return refuse(`${relPath} is scheduled more than 48h after the stamp time (${item.scheduledAt}) — a tree-auto stamp must not outlive the 48h window`);
     }
     items.push(item);
+  }
+
+  if (items.some(isReelItem)) {
+    const why = treeReelRefusal({ posted: readPosted(root), key, judgeKey, accepted: reelPlan });
+    if (why) return refuse(why);
   }
 
   // Enforced HERE, in the parent, because the child's env is scrubbed of SOCIAL_JUDGE_KEY.
