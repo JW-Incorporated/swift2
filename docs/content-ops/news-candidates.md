@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 109
+Stories: 105
+
+## Travis Kelce Responds to Podcast Clip on Taylor Swift Pregnancy Speculation
+
+- first seen: 2026-12-13 12:56 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce has addressed a podcast clip that sparked rumors about Taylor Swift's potential pregnancy. The comments come amid ongoing discussions about their relationship status.
+- sources:
+  - [unverified] Power 106 — https://www.power106.com/2026/12/13/travis-kelce-reacts-to-podcast-clip-amid-taylor-swift-pregnancy-rumors/
 
 ## Horoscope Indicates Taylor Swift's Voice Will Influence
 
@@ -877,43 +885,3 @@ Stories: 109
 - summary: Taylor Swift made a surprise appearance that generated excitement among fans, particularly regarding her choice of an ‘Easter egg’ dress. This event comes amidst ongoing speculation about her personal life.
 - sources:
   - [unverified] Page Six — https://pagesix.com/2026/12/10/entertainment/taylor-swift-makes-surprise-appearance-amid-pregnancy-rumors-in-ultimate-easter-egg-dress/
-
-## Discussion Sparks Around Taylor Swift Pregnancy Speculation
-
-- first seen: 2026-12-10 12:25 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A recent article discusses the phenomenon of speculating about Taylor Swift's potential pregnancy, highlighting how such discussions are perceived in the public sphere. The topic has garnered attention from fans and media alike.
-- sources:
-  - [unverified] Slate — https://slate.com/life/2026/12/taylor-swift-pregnant-speculation.html
-
-## Taylor Swift Performs on the TODAY Show Plaza
-
-- first seen: 2026-12-10 12:25 UTC | category: tour | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift gave an impressive performance at the TODAY Show Plaza, captivating the audience with her talent.
-- sources:
-  - [established] Today — https://www.today.com/popculture/music/taylor-swift-performs-today-show-plaza-2010-rcna612615
-
-## Taylor Swift Wears $5K Prada Micro Minidress with Embellished Bib
-
-- first seen: 2026-12-10 12:25 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted in a high-end Prada micro minidress valued at $5,000, featuring an embellished bib. The outfit highlights her fashion choices and style.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-5k-prada-micro-052722374.html
-
-## Taylor Swift and Others Win at Global Player Awards 2026
-
-- first seen: 2026-12-10 12:25 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift, along with Alex Warren and Sienna Spiro, achieved significant recognition at the Global Player Awards 2026. Details of the awards and categories have not been disclosed.
-- sources:
-  - [established] Music Week — https://www.musicweek.com/media/read/taylor-swift-alex-warren-and-sienna-spiro-win-big-at-global-player-awards-2026/095708
-
-## Randy Newman Issues Warning to Travis Kelce Over Taylor Swift Song
-
-- first seen: 2026-12-10 12:25 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Randy Newman humorously cautioned Travis Kelce following his involvement with a Taylor Swift song. The comment was highlighted in a recent article by Yahoo.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/randy-newman-funny-warning-travis-110438791.html
