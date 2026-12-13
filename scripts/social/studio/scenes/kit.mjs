@@ -45,5 +45,16 @@ export const centreOf = (locator) =>
 /** A story's card on an era page. */
 export const cardOf = (item) => `[data-ll-item="${item}"]`;
 
+/** That card once it is on the page. The site shows only some of an era's stories as cards, so a missing one is named at once. */
+export async function shownCard(page, item) {
+  const card = page.locator(cardOf(item));
+  await card.waitFor({ state: 'attached', timeout: 5000 }).catch((err) => {
+    throw new Error(`${item} has no card on its era's page: show it with "story-page"`, {
+      cause: err,
+    });
+  });
+  return card;
+}
+
 /** A button whose name holds `words`, matched as plain text. */
 export const buttonWith = (page, words) => page.getByRole('button', { name: words }).first();

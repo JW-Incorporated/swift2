@@ -9,6 +9,7 @@ import {
   hideLyrics,
   centreOf,
   cardOf,
+  shownCard,
 } from './kit.mjs';
 
 export const STORY_SCENES = {
@@ -21,7 +22,7 @@ export const STORY_SCENES = {
     css: `${BARE} [data-ll-topbar], .sticky { visibility: hidden !important } [data-ll-item]:not([data-ll-item="${item}"]) { visibility: hidden !important }`,
     prepare: async (page) => {
       await hideLyrics(page);
-      const card = page.locator(cardOf(item));
+      const card = await shownCard(page, item);
       for (let pass = 0; pass < 3; pass++) {
         await centreOf(card);
         await page.waitForTimeout(600);
@@ -48,7 +49,7 @@ export const STORY_SCENES = {
     prepare: async (page) => {
       await hideLyrics(page);
       await warm(page, { distance: 4500, top: 0 });
-      await centreOf(page.locator(cardOf(item)));
+      await centreOf(await shownCard(page, item));
       await page.waitForTimeout(700);
     },
     play: async (d) => {
