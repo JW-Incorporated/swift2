@@ -14,6 +14,7 @@ import { screenTopic } from './clown-blocklist';
 import { composeFallback, docToRetrievedItem } from './clown-fallback';
 import { buildClownDocs } from './clown-index';
 import { CONTENT } from './content';
+import { STORY_GONE } from './story-ledger.generated';
 
 /**
  * What Clownbot says about EVERY vault story: from a stored `knowledge_doc` row and from the
@@ -187,5 +188,18 @@ describe('a rumor note', () => {
       expect(answerLine(item)).toContain(`: ${about}. `);
       expect(card(item)).toContain('>A rumor about “');
     }
+  });
+});
+
+describe('a story taken down for good', () => {
+  const row = (id: string): KnowledgeDoc =>
+    mapKnowledgeDoc(buildMomentDoc({ ...MADE_UP[2]!, id, rumors: [] }, 'lover', []) as unknown as Row);
+
+  it('is never told from a row the sync left behind, under any of its names', async () => {
+    const names = Object.keys(STORY_GONE);
+    expect(names.length).toBeGreaterThan(0);
+    const client = { search: async () => [...names.map(row), row(MADE_UP[2]!.id)] } as unknown as KnowledgeDataSource;
+    const { items } = await toolSearch(client, 'anything');
+    expect(items.map((item) => item.id)).toEqual([`moment:${MADE_UP[2]!.id}`]);
   });
 });
