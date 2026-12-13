@@ -634,15 +634,32 @@ Rules that must survive edits:
 
 ---
 
-### 7b. Findable pages (`/era/<id>`)
+### 7b. Findable pages (`/era/<id>`, `/story/<slug>`)
 
-Spec: `docs/specs/2026-12-12-findable-pages.md`. Decision: `docs/decisions.md`
-2026-12-12. Each era has a real page a search engine can index and a person
-can share: `app/era/[eraId]/page.tsx` renders `components/findable/EraPage.tsx`
-from `eraPageModel` (`lib/longlive/findable.ts`). Story pages
-(`/story/<slug>`) follow in the next slice.
+Spec: `docs/specs/2026-12-12-findable-pages.md`. Decisions: `docs/decisions.md`
+2026-12-12 and 2026-12-13. Each era and each curated moment has a real page a
+search engine can index and a person can share. `app/era/[eraId]/page.tsx`
+renders `components/findable/EraPage.tsx` from `eraPageModel`
+(`lib/longlive/findable.ts`); `app/story/[slug]/page.tsx` renders
+`StoryPage.tsx` from `storyPageModel` (`lib/longlive/story.ts`).
 
 Rules that must survive edits:
+
+- **A story page answers its slug only.** `findStory(name)` is the one place
+  that says what a name does: the slug renders, an id or a ledger alias
+  redirects (308) to the slug, a covered moment redirects to its section of
+  the covering story, a withdrawn name renders `StoryGone` (the proxy makes
+  the status 410), anything else is a router 404. Do not add a second lookup.
+- **`coveredBy` removes a page, never a moment.** The covered moment is printed
+  in full under "More from this story" and is still its own card in the
+  reader. Lists on these pages show the covering story only.
+- **The indexing floor is `isIndexableStory`** (a source and 250 characters).
+  Below it a page is `noindex, follow` and out of the sitemap; nothing else on
+  these pages sets `noindex`.
+- **The share button shares `/story/<slug>`** for a curated moment
+  (`buildShareUrl`); a live news item keeps `?item=<uuid>`.
+- **`story-ledger.generated.ts` is written by `sync:content`** from the
+  ledger's `gone` entries, so the proxy never imports the vault.
 
 - **Server components only, no client state.** The page must read the same
   with JavaScript off. The only client code on it is the shared `SiteFooter`.
@@ -653,8 +670,9 @@ Rules that must survive edits:
 - **Unknown ids are router 404s** (`dynamicParams = false`). Never fall back
   to `getEra()`, which returns the current era for any string.
 - **Links into the reader use its existing deep links** (`/?era=`,
-  `/?item=<slug or id>`, `/?guide=`). Nothing redirects, and those query URLs
-  keep `/` as their canonical.
+  `/?item=<slug>`, `/?guide=`, `/?lens=`). Nothing redirects, and those query
+  URLs keep `/` as their canonical. Links between findable pages go to the
+  pages (`/era/<id>`, `/story/<slug>`), never to a query URL.
 - **A sub-confirmed moment keeps its "Unconfirmed"/"Debunked" qualifier** on
   the page, as on the feed card. `era.lyric` is not printed.
 - **The crawl path from `/`** is the era row in `HomeFooter`, shown on the
@@ -667,8 +685,9 @@ Rules that must survive edits:
   the old name in the ledger (`npm run stamp:moments` does it), and never
   reuse a retired name. `npm run check:story-urls` and `validate:content`
   hold this in CI (spec §3.2, §4.3).
-- **Sitemap `lastmod` only where true.** Era pages carry none until moments
-  record the day they went live (`publishedOn`, spec §6.4).
+- **Sitemap `lastmod` only where true.** A story carries its `publishedOn`
+  when it has one, an era page the newest among its stories, and a page with
+  neither carries none (spec §6.4). Never the deploy time.
 - **Which moments an era page leads with** is `lib/longlive/era-page-moments.ts`:
   one per calendar day, every milestone or defining day, spare places to the
   notable days that fill the widest gaps, and on the current era the four

@@ -125,7 +125,7 @@ The first draft filled a ledger from a scheduled PR. That left a hole: a story p
 **The ledger** is one committed file, `supabase/seed/story-ledger.mjs` (literals only):
 
 - `aliases`: `old name → live slug`. An old name is a pre-backfill id, or a slug that was renamed or merged away. (One of the 408 with frozen keys cannot be merged into a story that already existed: keep both rows or use `gone`.) Served as a 308 from `/story/<old name>`; resolved by `?item=`.
-- `gone`: `slug → { on, reason }` for a story withdrawn for good. Served as a 410 page that says so and links to its era page.
+- `gone`: `slug → { on, reason, era? }` for a story withdrawn for good. Served as a 410 page that says so, with the date and the reason, and links to its era page when the entry names one (`era` must be an era id). The page is a route like any other; the 410 status is set by `apps/web/proxy.ts`, which reads the withdrawn names from a small generated module (§7).
 
 **Rules checked on the ledger alone** (in `validate:content`, so in the required `build` check on content-only and code PRs alike):
 
@@ -146,12 +146,11 @@ So a story can be renamed (add an alias), merged into another (add an alias) or 
 
 The vault often holds two or three write-ups of one event: an album's release as a timeline milestone and again as a feature, an awards night and the dress worn to it. A list generated on 2026-12-12 has 118 pairs at most three days apart that share a day or much of their wording: 12 that read as the same story, 84 same-day pairs with overlapping text, 22 same-day pairs that are both notable or better. Left alone, the first group would become competing pages for one search.
 
-- A moment can name the story that covers it: `coveredBy: '<slug>'` on its seed row. The target must exist and must not itself be covered.
-- A covered moment has no page of its own. `/story/<its slug>` answers 308 to the covering story; it is not in the sitemap; lists show the covering story only. The covering story's page prints the covered moments in full under "More from this story", with their sources, so nothing is lost and the one page is the richer for it.
-- Nothing is deleted. In the reader the covered moment is still its own card and `?item=<its slug>` still opens it.
-- If `coveredBy` is later removed, the redirect becomes a page again. No state is a 404.
-- **Before 2b launches**, an editorial pass goes through the generated list and marks the pairs that are one story. It is a content task, filed as an issue with the list attached, and it gates the launch of story pages; the 12 likely-same pairs and every same-day pair of milestone or defining moments must each be marked or deliberately left. Afterwards the same script runs as a report in the content engine; it never fails a build, so it cannot stop daily publishing.
-- Era pages already apply the simplest form of this: one moment per calendar day (§5.1). 2b makes them honour `coveredBy` as well.
+- A moment can name the story that covers it: `coveredBy: '<slug>'` on its seed row. The target must be a live slug, not the row itself, and not itself covered (`scripts/lib/covered-by.mjs`, in `validate:content`).
+- A covered moment has no page of its own. `/story/<its slug>` answers 308 to the covering story, at the section that prints it (`/story/<cover>#<its slug>`); it is not in the sitemap; lists show the covering story only. The covering story's page prints the covered moments in full under "More from this story", with their sources, so nothing is lost and the one page is the richer for it.
+- Nothing is deleted. In the reader the covered moment is still its own card and `?item=<its slug>` still opens it. If `coveredBy` is later removed, the redirect becomes a page again. No state is a 404.
+- **The editorial pass (2026-12-13).** Of the 12 likely-same pairs, four are marked: the Rascal Flatts diary entry, "marjorie" for her grandmother, Travis on the record in WSJ. Magazine, and the Schiaparelli gown at the 2024 Grammys. The other eight are deliberately left as two stories: each half tells a different part (an album and its cover shoot, a show and the outfit worn to it). Every same-day pair of milestone or defining moments is left too, the timeline entry and the feature each being linked from different places. Two are worth an editor's second look: `tloas-debut-chart` with `showgirl-four-million-week`, and `tloas-album` with `showgirl-release-day`. Two write-ups that disagreed on a fact were corrected against their sources in a content PR of their own. The content engine's `duplicate-content` checker goes on filing "consider merging" tickets; it never fails a build.
+- Era pages apply the simplest form of this, one moment per calendar day (§5.1), and honour `coveredBy` in both of their lists.
 
 ## 5. What each page shows
 
@@ -166,21 +165,21 @@ Pages must be worth indexing on their own: real text, dates, sources, and links 
   - One moment per calendar day: the milestone, else the `defining` one, else the better-sourced.
   - Every milestone or `defining` day is shown. Below twelve, spare places go to the `notable` days that fill the widest gaps in the era's timeline, so the list covers the whole era and not its first months. Above sixteen the most crowded days go first; the first and last always stay.
   - On the current era the four newest qualifying days are always shown, so this week's story appears without anyone editing the page.
-  - Each has its date (`<time datetime>`), headline and summary. A sub-confirmed moment carries "Unconfirmed" or "Debunked" (`docs/decisions.md` 2026-07-19). Headlines link to `/?item=<slug or id>`; 2b repoints them to `/story/<slug>` and adds the full list of the era's stories.
+  - Each has its date (`<time datetime>`), headline and summary. A sub-confirmed moment carries "Unconfirmed" or "Debunked" (`docs/decisions.md` 2026-07-19). Headlines link to `/story/<slug>`.
 - The track guide: every song with its sourced one-line note, numbered as on the album. Where the album's numbering has a track with no guide row (Fearless 16 and Red 20, alternate takes on the Taylor's Version albums), the page says so, so the count and the last number never disagree unexplained.
-- The era before and after, and a grid of all twelve eras.
+- "All N stories of the <era> era": every story of the era, oldest first, each a date and a headline linking to its page (`EraStories`). This is the crawl path to every story. Then the era before and after, and a grid of all twelve eras.
 - The shared site footer, with the fan-site disclaimer and legal links.
 - Not shown: `era.lyric`. An indexed text page stays on the cautious side of the lyrics rule (`docs/decisions.md` 2026-07-09).
 
-### 5.2 Story page (slice 2b)
+### 5.2 Story page (built)
 
-- Headline as `<h1>`, date, era (linked to `/era/<id>`), byline persona, tags.
+- Headline as `<h1>`, date, era (linked to `/era/<id>`), byline persona, tags. The title tag is the headline with the year, and "Taylor Swift" when the headline does not already say "Taylor".
 - Summary and the full body. The "Reported — not confirmed" / "Rumor — unconfirmed" / "Debunked" banner for a sub-confirmed moment, naming the first source's outlet, and "What's rumored" kept separate from the confirmed text, exactly as `MomentDetail` does.
 - Sources as a list of links to the publishers.
 - Media: the moment's own photos with credit lines where known, each with alt text; the official video as the existing click-to-play facade. A moment whose only image is the era-art stand-in shows no photo block.
 - "More from this story": the moments it covers (§4.4).
 - Related stories (resolved `relatedIds`, thread membership), the previous and next story in the era by date, and the era page.
-- A button to open the same moment in the experience: `/?item=<slug>`.
+- A button to open the same moment in the experience: `/?item=<slug>`. Not shown, and still in the reader: the embedded social post, shop links and clue cards. Each loads a third party or needs the reader around it.
 
 ## 6. Search and sharing plumbing
 
@@ -196,7 +195,7 @@ Era page: `CollectionPage` (`about` a `MusicAlbum` by Taylor Swift, `isPartOf` t
 
 ### 6.3 Share images
 
-The era page uses the existing 1200×630 card at `/api/og?era=<id>` (allowed in `robots.txt`, cached a day at the CDN). A story page uses the moment's own real photo when it has one, else `/api/og?item=<id>`: the same resolver as the `?item=` unfurl, so words and picture cannot disagree.
+The era page uses the existing 1200×630 card at `/api/og?era=<id>` (allowed in `robots.txt`, cached a day at the CDN). A story page uses the moment's own real photo when it has one, else `/api/og?item=<slug>`: the same resolver as the `?item=` unfurl, so words and picture cannot disagree.
 
 ### 6.4 Sitemap, with honest `lastmod`
 
@@ -218,14 +217,14 @@ The era page uses the existing 1200×630 card at `/api/og?era=<id>` (allowed in 
 
 ### 6.6 `?item=` and `?era=` keep opening the same thing
 
-Nothing redirects. `/?era=<id>` opens the reader on that era; `/?item=<id, slug or alias>` opens that moment; live `?item=<uuid>` behaves as before. Links already shared, push notifications and posted social links are untouched, and after 2a an old id keeps working through a headline edit (§3.3).
+Nothing redirects. `/?era=<id>` opens the reader on that era; `/?item=<id, slug or alias>` opens that moment; live `?item=<uuid>` behaves as before. Links already shared, push notifications and posted social links are untouched, and after 2a an old id keeps working through a headline edit (§3.3). Since 2b the preview of a `?item=` link names the moment by its slug (`og:url` is `/?item=<slug>`, the card `/api/og?item=<slug>`), whichever name the link used. It does not point at the story page: the link opens the reader, and the preview says so.
 
 ## 7. Rendering, caching, build time, cost
 
 - **Rendered per request, like every page on the site.** The CSP uses a per-request nonce (`apps/web/proxy.ts`, `docs/decisions.md` 2026-09-02) and the root layout reads it with `headers()`, so no page here can be static HTML. Production confirms it: `/support` is served `private, no-store`.
 - **No I/O in the render.** Era and story pages read baked seed data already in the server bundle. No database, no network, no model call.
-- **Build time: unchanged.** No page is prerendered; 12 or 850 pages cost the same build. Unknown ids are 404s at the router (`dynamicParams = false` with `generateStaticParams` over the known ids).
-- **Measured on a local production build (2026-12-12):** an era page is about 145 KB of HTML, rendered in 15–20 ms, with about 210 KB of JavaScript. The homepage is 734 KB of HTML and about 2.3 MB of JavaScript.
+- **Build time: unchanged.** No page is prerendered; 12 or 850 pages cost the same build. Unknown ids are 404s at the router (`dynamicParams = false` with `generateStaticParams` over the known ids). For stories the known names are every slug, id, alias and withdrawn name (about 1,690): the page answers a slug, and `permanentRedirect`s any other name to it. A withdrawn name renders the "no longer here" page and the proxy rewrites the response to 410, since a page cannot set that status itself. The proxy reads the names from `story-ledger.generated.ts`, written by `sync:content` from the ledger, so it never loads the vault.
+- **Measured on a local production build (2026-12-12):** an era page is about 145 KB of HTML, rendered in 15–20 ms, with about 210 KB of JavaScript. The homepage is 734 KB of HTML and about 2.3 MB of JavaScript. With 2b (2026-12-13): a story page averages 52 KB of HTML; an era page with its full story list is about 205 KB for a 98-story era; the build lists 1,693 routes in 1.4 s and takes the same 19 s.
 - **Requests per view.** One function invocation for the page. The page's own links do not prefetch (`prefetch={false}` on all of them): every route is dynamic, so each prefetch would be another invocation for a visitor who may never click. A reader who scrolls to the foot triggers the shared footer's prefetch of the two legal pages (4 small requests, measured), as on every other page of the site. A crawler triggers none.
 - **Cost.** If a crawler fetched all ~850 pages every day, that adds about 25,000 invocations a month to today's roughly 45,000. A human view costs 1, or 5 if they reach the footer. The plan's allowance is not written down in `docs/deploy.md`; check the Vercel usage page before 2b ships. Share images are CDN-cached for a day.
 - **Considered and not done: static generation.** It needs a CSP without a nonce for these routes, which reverses a settled security decision for a speed gain nobody has measured a need for.
@@ -235,7 +234,7 @@ Nothing redirects. `/?era=<id>` opens the reader on that era; `/?item=<id, slug 
 The app is a shell around the shared reader; it does not load `www.longlivets.com` pages.
 
 - Today no `apple-app-site-association` or `assetlinks.json` is served, so no web link opens the app. The app's link resolver hands any site path it does not know to the system browser (`apps/mobile/lib/destination-resolver.ts`). `/era/red` tapped inside the app opens the web page.
-- Slice 1 adds no `/era/` link to the shared UI. In 2b the share button shares the `/story/` address from the app too: it is the address a recipient can open.
+- Slice 1 adds no `/era/` link to the shared UI. Since 2b the share button shares `/story/<slug>` for a curated moment, from the app too (`buildShareUrl`): it is the address a recipient can open. A live news item, which has no slug, keeps `?item=<uuid>`.
 - **Before universal links ship** (`docs/one-ui/x4-universal-links.md`): the Android intent filter claims every path. Map `/era/<id>` → `/?era=<id>` and `/story/<slug>` → `/?item=<slug>` in the resolver (the reader already resolves both), or leave those paths out of the filter.
 
 ## 9. Social posts
@@ -243,7 +242,7 @@ The app is a shell around the shared reader; it does not load `www.longlivets.co
 Posts can only link to the homepage or a `?item=` link today.
 
 - **First, in 2a: the fact reference must understand the new links.** The social judge checks a caption against the site's own text for the linked moment, found by `scripts/social/lib/site-item-reference.mjs`. It recognises only `?item=vault-…` and returns empty text for anything else, so a caption linking a slug or a `/story/` address would be judged with no reference at all. 2a teaches it `?item=<id, slug or alias>` and `/story/<slug or alias>`, with tests for each form, and adds `siteItemReference`, which says what a link leads to: `found`, `live` (a news uuid), `unknown` or `none`. What to do with `unknown` (fail the draft in `check-drafts`, or tell the judge) changes a gate on posting, so 2a leaves the judge's prompt as it is and the social desk decides. No send path, queue file or approval is touched.
-- Only after that may a post link to `https://www.longlivets.com/story/<slug>`. The slug is on the seed row, so a plain-node script builds the link without importing app code. `scripts/social/new-on-site.mjs` switches from the predicted id to the row's slug in 2b.
+- Only after that may a post link to `https://www.longlivets.com/story/<slug>`. The slug is on the seed row, so a plain-node script builds the link without importing app code. Since 2b `scripts/social/new-on-site.mjs` reads the row's slug instead of predicting an id: each feed row carries `slug`, `deepLink` (`/?item=<slug>`, the form the drafters and `validate:social` accept today) and `storyLink` (the story page), which nothing reads until the desk's rule below lands.
 - The drafter prompts and `validate:social` gain one rule: a post about a vault moment links to its story page. That change belongs to the social desk.
 - A post about a live item keeps `?item=<uuid>` until slice 3, or links to the story page once the item is promoted.
 
@@ -277,17 +276,19 @@ Slice 2a, all met:
 - [x] `check:story-urls` fails a change that drops or reuses a published slug **or strands a published id**, and passes one that adds a row with no slug.
 - [x] The stamper runs in the vault publish job, skips claimed eras, dates new rows and loads under plain node; a run with nothing to stamp changes no file. `site-item-reference` resolves id, slug, alias and `/story/` links.
 
-Slice 2b (#6306):
+Slice 2b (#6306), all met:
 
-- [ ] The editorial pass of §4.4 is done.
-- [ ] `/story/<slug>` renders every curated moment per §5.2; an alias 308s; a covered moment 308s to its story; `gone` is a 410; unknown slugs 404.
-- [ ] Titles and descriptions are unique across all era and story pages; the sitemap count equals eras + indexable stories + the fixed pages.
-- [ ] Era pages list every story in the era; story pages link to neighbours, related stories and the era.
-- [ ] Share, address bar and unfurl write the slug; an existing `?item=` link still opens the same moment, checked in a browser at phone and desktop widths.
+- [x] The editorial pass of §4.4 is done.
+- [x] `/story/<slug>` renders every curated moment per §5.2 (829 pages; 4 more are covered); an alias 308s; a covered moment 308s to its story; `gone` is a 410; unknown slugs 404. Swept over HTTP on a production build, the 410 with rehearsal entries that are not committed.
+- [x] Titles and descriptions are unique across all era and story pages; the sitemap count equals eras + indexable stories + the fixed pages (12 + 817 + 3; 12 stories sit under the §4.1 floor, and the suite prints the count).
+- [x] Era pages list every story in the era; story pages link to neighbours, related stories and the era.
+- [x] Share and unfurl write the slug; an existing `?item=` link still opens the same moment, checked in a browser at phone and desktop widths. (The reader never writes the address bar: it reads `?item=` once and clears it.)
 
-## 12. Files (slice 1)
+## 12. Files
 
-The route is `apps/web/app/era/[eraId]/page.tsx`. `apps/web/lib/longlive/findable.ts` says which pages exist and what they are called, `era-page-moments.ts` picks the moments, `findable-paths.ts` holds the URL shapes for client code. The markup is in `apps/web/components/findable/` (`EraPage`, `EraIndex`, `JsonLd`, `HomeFooter`). Also touched: `apps/web/app/sitemap.ts`, `packages/ui/src/reader/legal/SiteFooter.tsx` (an optional `children` row; the app passes none), `apps/web/components/longlive/LongLive.tsx` (the footer slot), and `packages/experience/src/eras.ts` with its frozen parity copy (the evermore intro's damaged dash, repaired). `MAP.md` lists them.
+**Slice 2b.** The route is `apps/web/app/story/[slug]/page.tsx`; `apps/web/lib/longlive/story.ts` decides what each name answers (`findStory`) and builds the page's meta, model and structured data. Markup: `components/findable/` `StoryPage`, `StoryBody`, `StoryGone`, `EraStories`, `shared`. Seed to page: `scripts/lib/covered-by.mjs`, `sync-longlive-content.mjs` (`coveredBy`, `story-ledger.generated.ts`), `apps/web/proxy.ts` (410). Link writers: `packages/experience/src/share-copy.ts`, `apps/web/lib/longlive/share-target.ts`, `scripts/social/new-on-site.mjs`.
+
+**Slice 1.** The route is `apps/web/app/era/[eraId]/page.tsx`. `apps/web/lib/longlive/findable.ts` says which pages exist and what they are called, `era-page-moments.ts` picks the moments, `findable-paths.ts` holds the URL shapes for client code. The markup is in `apps/web/components/findable/` (`EraPage`, `EraIndex`, `JsonLd`, `HomeFooter`). Also touched: `apps/web/app/sitemap.ts`, `packages/ui/src/reader/legal/SiteFooter.tsx` (an optional `children` row; the app passes none), `apps/web/components/longlive/LongLive.tsx` (the footer slot), and `packages/experience/src/eras.ts` with its frozen parity copy (the evermore intro's damaged dash, repaired). `MAP.md` lists them.
 
 **Slice 2a.** Names: `scripts/lib/story-slug.mjs` (the rule), `seed-moments.mjs` (loads a seed tree with every name), `story-ledger-rules.mjs` (the rules of §3.2 and §4.3), `seed-at-ref.mjs`, `seed-row-writer.mjs`. Entry points: `scripts/check-story-urls.mjs`, `scripts/stamp-moments.mjs`. Data: `supabase/seed/story-ledger.mjs`, `scripts/lib/moment-legacy-keys.mjs`, `scripts/story-names.before.json`.
 

@@ -71,6 +71,8 @@ export const WORKFLOW_FILE = '.github/workflows/auto-merge-content.yml';
 export const EXCLUDED = {
   'apps/web/lib/longlive/content-vault.generated.ts':
     'OS-014: no longer committed to git (gitignored, build-time-only) — cannot appear in a PR diff.',
+  'apps/web/lib/longlive/story-ledger.generated.ts':
+    'OS-014: no longer committed to git (gitignored, build-time-only) — cannot appear in a PR diff.',
   'apps/web/lib/longlive/tracks.generated.ts':
     'OS-014: no longer committed to git (gitignored, build-time-only) — cannot appear in a PR diff.',
   'apps/web/lib/longlive/theories.generated.ts':

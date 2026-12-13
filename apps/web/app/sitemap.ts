@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { CURRENT_ERA_ID, contentGeneratedAt } from '@swift2/experience';
 import { CANONICAL_ORIGIN } from '@/lib/canonical-origin';
-import { eraPath, findablePaths } from '@/lib/longlive/findable';
+import { eraPath, findableEntries } from '@/lib/longlive/findable';
 import { legalSitemapEntries } from '@/lib/longlive/legal';
 import '@/lib/longlive/vault-wiring';
 
@@ -11,9 +11,11 @@ import '@/lib/longlive/vault-wiring';
 // (docs/specs/2026-12-12-findable-pages.md):
 //
 // - `/`, the experience.
-// - `/era/<id>` for each era (#7225), from `findablePaths()`: the same list
-//   the route itself is generated from, so the sitemap and the routes cannot
-//   drift apart.
+// - `/era/<id>` for each era (#7225) and `/story/<slug>` for each indexable
+//   story (#6306), from `findableEntries()`: the same lists the routes are
+//   generated from, so the sitemap and the routes cannot drift apart. A story
+//   below the indexing floor, a covered one, an alias and a withdrawn name are
+//   never listed.
 // - `/desk`, `/support`, and the legal pages once counsel has approved them
 //   (#800). While they are drafts they render `noindex`, and listing a
 //   `noindex` URL here would be a contradictory signal.
@@ -24,10 +26,11 @@ import '@/lib/longlive/vault-wiring';
 // `lastModified` is only stated where it is true. `/` carries the content
 // build stamp (`CONTENT_GENERATED_AT`, written once by prebuild), because the
 // experience really does change with every content build; with no stamp (dev,
-// tests) it is omitted rather than guessed. Era pages and the static pages
-// carry none: the stamp is the deploy time, not the time that page last
-// changed, and a `lastmod` that moves on every deploy teaches a crawler to
-// ignore the field. The spec has the plan for real per-page dates.
+// tests) it is omitted rather than guessed. A story carries the day it went
+// live (`publishedOn`) when that is on record, and an era the newest such day
+// among its stories. The static pages carry none: the stamp is the deploy
+// time, not the time that page last changed, and a `lastmod` that moves on
+// every deploy teaches a crawler to ignore the field.
 export default function sitemap(): MetadataRoute.Sitemap {
   const stamp = contentGeneratedAt();
   return [
@@ -37,10 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily',
       priority: 1,
     },
-    ...findablePaths().map((path) => ({
+    ...findableEntries().map(({ path, lastModified }) => ({
       url: `${CANONICAL_ORIGIN}${path}`,
+      lastModified: lastModified ? new Date(`${lastModified}T00:00:00Z`) : undefined,
       changeFrequency: path === eraPath(CURRENT_ERA_ID) ? ('daily' as const) : ('monthly' as const),
-      priority: 0.8,
+      priority: path.startsWith('/era/') ? 0.8 : 0.6,
     })),
     ...['desk', 'support'].map((path) => ({
       url: `${CANONICAL_ORIGIN}/${path}`,

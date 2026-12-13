@@ -6,7 +6,7 @@ import { namedMoments } from './seed-moments.mjs';
 import { storyHistoryErrors, storyNameErrors } from './story-ledger-rules.mjs';
 
 type Row = { title: string; slug?: string };
-type Gone = Record<string, { on: string; reason: string }>;
+type Gone = Record<string, { on: string; reason: string; era?: string }>;
 
 function tree(rows: Row[], aliases: Record<string, string> = {}, gone: Gone = {}) {
   const files = [{ file: 'red.mjs', eraSlug: 'red', eraId: 'red', items: rows }];
@@ -28,6 +28,15 @@ const messages = (errors: { name: string; message: string }[]) =>
   errors.map((e) => `${e.name}: ${e.message}`).join('\n');
 
 describe('a `gone` entry', () => {
+  it('may name the era its 410 page links back to, and only a real one', () => {
+    const gone = (era: string) => tree([BASE[0]], {}, { 'the-scarf': { ...on, era } });
+    expect(storyNameErrors(gone('red'))).toEqual([]);
+    expect(storyNameErrors(tree([BASE[0]], {}, { 'the-scarf': on }))).toEqual([]);
+    expect(storyNameErrors(gone('crimson')).map((e) => e.message)).toEqual([
+      'era "crimson" is not an era id',
+    ]);
+  });
+
   it('cannot drop the old id of a story whose slug still opens it', () => {
     const head = tree(
       [BASE[0], { slug: 'the-scarf', title: 'The scarf, retold' }],

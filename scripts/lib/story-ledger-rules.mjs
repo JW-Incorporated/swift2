@@ -22,6 +22,7 @@ export function storyNameErrors({ moments, ledger, videoSlugs = [] }) {
   const where = (m) => `${m.file}[${m.index}]`;
   const byId = new Map(moments.map((m) => [m.id, m]));
   const videos = new Set(videoSlugs);
+  const eras = new Set(moments.map((m) => m.eraId));
   const bySlug = new Map();
 
   for (const m of moments) {
@@ -89,6 +90,9 @@ export function storyNameErrors({ moments, ledger, videoSlugs = [] }) {
     if (!DAY_RE.test(String(entry?.on ?? '')) || !String(entry?.reason ?? '').trim()) {
       err(at, "needs `on: 'YYYY-MM-DD'` and a `reason`");
     }
+    // Optional: the era the 410 page links back to.
+    if (entry?.era !== undefined && !eras.has(entry.era))
+      err(at, `era "${entry.era}" is not an era id`);
     if (byId.has(name))
       err(
         at,
@@ -195,8 +199,8 @@ export function storyHistoryErrors(base, head, { storedKeys = legacyKeysOf } = {
       name: m.slug,
       message:
         `"${m.slug}" was made an alias of "${target}", a story that already existed. Other systems hold stored keys for "${m.slug}" ` +
-        "(scripts/lib/moment-legacy-keys.mjs) and would read them as that story's. Keep both rows, " +
-        'or withdraw the story with `gone`',
+        "(scripts/lib/moment-legacy-keys.mjs) and would read them as that story's. Keep both rows " +
+        '(mark one `coveredBy` the other, so one page carries both), or withdraw the story with `gone`',
     });
   }
   for (const name of Object.keys(base.ledger.gone)) {

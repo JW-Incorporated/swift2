@@ -124,6 +124,7 @@ export async function applyStamp(plan, seedRoot = SEED_ROOT) {
   const tmp = mkdtempSync(path.join(os.tmpdir(), 'stamp-moments-'));
   const writes = [];
   const skipped = [];
+  let probes = 0;
   try {
     const rows = [
       ...plan.slugs.map((s) => ({ file: s.file, index: s.index, fields: { slug: s.slug } })),
@@ -153,16 +154,37 @@ export async function applyStamp(plan, seedRoot = SEED_ROOT) {
           }
         });
       if (edits.length === 0) continue;
-      const next = writeRowFields(source, edits);
-      const probe = path.join(tmp, file);
-      writeFileSync(probe, next);
       const before = (await importItems(real)).items;
-      const after = (await importItems(probe)).items;
-      const kept =
-        sameRowsExcept(before, after, ['slug', 'publishedOn']) &&
-        edits.every((e) => Object.entries(e.fields).every(([k, v]) => after[e.index][k] === v));
-      if (!kept)
-        throw new Error(`${file}: stamping would change something else; nothing was written`);
+      // The text these edits give, if importing it proves nothing else changed.
+      const proved = async (list) => {
+        const next = writeRowFields(source, list);
+        const probe = path.join(tmp, `${(probes += 1)}-${file}`);
+        writeFileSync(probe, next);
+        const after = (await importItems(probe)).items;
+        const kept =
+          sameRowsExcept(before, after, ['slug', 'publishedOn']) &&
+          list.every((e) => Object.entries(e.fields).every(([k, v]) => after[e.index][k] === v));
+        return kept ? next : null;
+      };
+      let next = await proved(edits);
+      if (next === null) {
+        // A row the writer placed wrongly (a `title:` line inside its own
+        // template literal, say): find it, name it, and stamp the others.
+        const good = [];
+        for (const e of edits) {
+          if ((await proved([e])) !== null) good.push(e);
+          else
+            skipped.push({
+              file,
+              ...e,
+              reason: 'writing it would change something else in the row',
+            });
+        }
+        if (good.length === 0) continue;
+        next = await proved(good);
+        if (next === null)
+          throw new Error(`${file}: stamping would change something else; nothing was written`);
+      }
       writes.push([real, next]);
     }
     if (plan.aliases.length > 0) {

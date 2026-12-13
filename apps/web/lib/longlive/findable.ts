@@ -2,8 +2,16 @@ import { ERAS, type Era, type TrackNote } from '@swift2/experience';
 import { CANONICAL_ORIGIN } from '../canonical-origin';
 import { contentForEra } from './content';
 import { eraPageMoments, type EraPageMoment } from './era-page-moments';
-import { eraPath } from './findable-paths';
+import { eraPath, storyPath } from './findable-paths';
 import { clampOnWord, resolveShareTarget } from './share-target';
+import {
+  coverOf,
+  isIndexableStory,
+  newestPublishedOn,
+  stories,
+  storiesForEra,
+  storyKey,
+} from './story';
 import { tracksForEra } from './tracks';
 import './vault-wiring';
 
@@ -12,7 +20,7 @@ import './vault-wiring';
 // called. The route, the sitemap and the uniqueness tests all read from here,
 // so a page cannot be listed without existing or exist without being listed.
 
-export { eraExperiencePath, eraPath } from './findable-paths';
+export { eraExperiencePath, eraPath, storyExperiencePath, storyPath } from './findable-paths';
 export { eraPageMoments, type EraPageMoment } from './era-page-moments';
 
 /** Strict lookup: `getEra` falls back to the current era, which would turn a typo into a page. */
@@ -66,6 +74,16 @@ export interface EraPageModel {
   /** Album track numbers below the highest one that have no guide row (an alternate take, say). */
   trackGaps: number[];
   moments: EraPageMoment[];
+  /** Every story of the era that has its own page, oldest first. */
+  stories: EraPageStory[];
+}
+
+export interface EraPageStory {
+  /** The story's slug: its page is `/story/<key>`. */
+  key: string;
+  date: string;
+  dateLabel: string;
+  title: string;
 }
 
 function trackGaps(tracks: TrackNote[]): number[] {
@@ -87,13 +105,43 @@ export function eraPageModel(era: Era): EraPageModel {
     momentCount: items.length,
     tracks,
     trackGaps: trackGaps(tracks),
-    moments: eraPageMoments(items, { current: era.isCurrent }),
+    // A moment another story covers has no page of its own, so it is never the one shown (§4.4).
+    moments: eraPageMoments(
+      items.filter((item) => !coverOf(item)),
+      { current: era.isCurrent },
+    ),
+    stories: storiesForEra(era.id).map((item) => ({
+      key: storyKey(item),
+      date: item.date,
+      dateLabel: item.dateLabel,
+      title: item.title,
+    })),
   };
+}
+
+export interface FindableEntry {
+  path: string;
+  /** YYYY-MM-DD, only where it is true: the day a story went live (§6.4). */
+  lastModified?: string;
+}
+
+/**
+ * Every indexable page this module owns, in sitemap order: the eras, then
+ * every story above the §4.1 floor. An era carries the newest day one of its
+ * stories went live; a story with no `publishedOn` carries no date.
+ */
+export function findableEntries(): FindableEntry[] {
+  return [
+    ...ERAS.map((era) => ({ path: eraPath(era.id), lastModified: newestPublishedOn(era.id) })),
+    ...stories()
+      .filter(isIndexableStory)
+      .map((item) => ({ path: storyPath(storyKey(item)), lastModified: item.publishedOn })),
+  ];
 }
 
 /** Every indexable path this module owns, in sitemap order. */
 export function findablePaths(): string[] {
-  return ERAS.map((era) => eraPath(era.id));
+  return findableEntries().map((entry) => entry.path);
 }
 
 /** schema.org data for an era page: the page itself, its breadcrumb trail and the album it is about. */

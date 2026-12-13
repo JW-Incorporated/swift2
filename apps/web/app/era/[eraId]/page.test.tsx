@@ -117,6 +117,22 @@ describe('era page markup (what a crawler or a no-JavaScript browser gets)', () 
     expect(html).toMatch(/<a [^>]*href="\/"/);
   });
 
+  it('links to every story of the era, oldest first, each by its own page', () => {
+    for (const era of ERAS) {
+      const { stories } = eraPageModel(era);
+      const html = pageHtml(era.id);
+      const list = html.slice(
+        html.indexOf('id="stories-heading"'),
+        html.indexOf('Neighbouring eras'),
+      );
+      expect(list, era.id).toContain(`All ${stories.length} stories of the`);
+      expect([...list.matchAll(/href="\/story\/([^"]+)"/g)].map((m) => m[1])).toEqual(
+        stories.map((s) => s.key),
+      );
+      expect(list.match(/<time dateTime="\d{4}-\d{2}-\d{2}">/g)).toHaveLength(stories.length);
+    }
+  });
+
   it('has no neighbour link past either end of her career', () => {
     expect(pageHtml(ERAS[0]!.id)).not.toContain('The era before');
     expect(pageHtml(ERAS[ERAS.length - 1]!.id)).not.toContain('The era after');
@@ -127,8 +143,9 @@ describe('era page markup (what a crawler or a no-JavaScript browser gets)', () 
     const html = pageHtml('fearless');
     for (const moment of model.moments) {
       expect(html).toContain(`<time dateTime="${moment.date}">`);
-      expect(html).toContain(`href="/?item=${encodeURIComponent(moment.key)}"`);
+      expect(html).toContain(`href="/story/${moment.key}"`);
     }
+    expect(html).not.toContain('href="/?item=');
     expect(html).toContain(renderToStaticMarkup(<>{model.tracks[0]!.note}</>));
     expect(html).toContain('href="/?guide=fearless"');
   });

@@ -3588,6 +3588,7 @@ export default {
       // Migrated 2026-07-19 from apps/web/lib/longlive/content.ts (RAW —
       // consolidation stage 2a): text unchanged; legacy id kept as slug.
       slug: "evermore-marjorie",
+      coveredBy: 'marjorie-sung-back-by-her-grandmothers-own-voice',
       year: 2020,
       month: 12,
       day: 11,

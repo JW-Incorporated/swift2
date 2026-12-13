@@ -88,7 +88,8 @@ export function resolveShareTarget(params: ShareParams): ShareTarget | null {
   const item = itemId ? getContentItemByIdOrSlug(itemId) : undefined;
   if (item) {
     const era = getEra(item.eraId);
-    return target(`item=${enc(item.id)}`, { kicker: `${era.name} · ${item.dateLabel}`, title: item.title, subtitle: item.summary });
+    // The slug is the moment's permanent name; its id changes with the headline (spec §3.1).
+    return target(`item=${enc(item.slug ?? item.id)}`, { kicker: `${era.name} · ${item.dateLabel}`, title: item.title, subtitle: item.summary });
   }
 
   const track = song ? resolveTrackKey(song) : null;

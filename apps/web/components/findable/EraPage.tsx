@@ -7,77 +7,47 @@ import {
   eraPath,
   eraPhrase,
   indefiniteArticle,
+  storyPath,
   type EraPageModel,
 } from '@/lib/longlive/findable';
 import { EraIndex } from './EraIndex';
+import { EraStories } from './EraStories';
+import {
+  NeighbourLinks,
+  Qualifier,
+  SiteHeader,
+  SkipLink,
+  buttonLink,
+  eyebrow,
+  navLink,
+  sectionHeading,
+  textLink,
+} from './shared';
 
 // The server-rendered page for one era (docs/specs/2026-12-12-findable-pages.md).
 // Everything here is plain HTML styled with the era's own theme tokens: no
 // client state, so it reads the same with JavaScript off. The reader's hero
-// (packages/ui EraSection) is the visual reference; the links into `/?era=`,
-// `/?item=` and `/?guide=` are the reader's existing deep links. No link here
-// prefetches: every route is rendered per request (nonce CSP), so a prefetch
-// is a function call spent on a visitor who may never click.
+// (packages/ui EraSection) is the visual reference; the links into `/?era=`
+// and `/?guide=` are the reader's existing deep links, and each moment links
+// to its own story page.
 
-const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--era-ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--era-bg)]';
-const textLink = `rounded-sm underline decoration-[color:var(--era-line)] underline-offset-4 transition-colors hover:decoration-[color:var(--era-accent)] ${focusRing}`;
-const eyebrow =
-  'text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--era-accent-text)]';
-const sectionHeading = 'font-era text-3xl font-semibold leading-tight tracking-tight sm:text-4xl';
 const listFormat = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
-
-function Qualifier({ label }: { label: string }) {
-  return (
-    <span className="ml-3 inline-flex rounded-full border border-dashed border-[color:var(--era-accent-text)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[color:var(--era-accent-text)]">
-      {label}
-    </span>
-  );
-}
 
 export function EraPage({ model }: { model: EraPageModel }) {
   const { era, position, total, previous, next, momentCount, tracks, trackGaps, moments } = model;
+  const neighbour = (other?: typeof era) =>
+    other && { href: eraPath(other.id), title: other.name, detail: other.yearLabel };
   const phrase = eraPhrase(era);
   const experience = eraExperiencePath(era.id);
 
   return (
     <div className="era-shell font-sans" style={eraStyle(era)}>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-[color:var(--era-ink)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[color:var(--era-bg)]"
-      >
-        Skip to content
-      </a>
-
-      <header className="relative z-10 border-b border-[color:var(--era-line)]">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-          <Link
-            href="/"
-            prefetch={false}
-            className={`rounded-md font-era text-lg font-semibold tracking-tight transition-opacity hover:opacity-70 md:text-xl ${focusRing}`}
-          >
-            Long Live
-          </Link>
-          <nav
-            aria-label="Site"
-            className="flex items-center gap-5 text-sm text-[color:var(--era-ink-soft)]"
-          >
-            <a
-              href="#all-eras"
-              className={`rounded-sm py-2 transition-colors hover:text-[color:var(--era-ink)] ${focusRing}`}
-            >
-              All eras
-            </a>
-            <Link
-              href="/"
-              prefetch={false}
-              className={`rounded-sm py-2 transition-colors hover:text-[color:var(--era-ink)] ${focusRing}`}
-            >
-              The time machine
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <SkipLink />
+      <SiteHeader>
+        <a href="#all-eras" className={navLink}>
+          All eras
+        </a>
+      </SiteHeader>
 
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <article>
@@ -130,11 +100,7 @@ export function EraPage({ model }: { model: EraPageModel }) {
               </p>
 
               <div className="mt-8 flex flex-col items-center gap-4">
-                <Link
-                  href={experience}
-                  prefetch={false}
-                  className={`inline-flex min-h-12 items-center justify-center rounded-full bg-[color:var(--era-accent)] px-7 py-3 text-base font-semibold text-[color:var(--era-accent-fg)] transition-opacity hover:opacity-90 ${focusRing}`}
-                >
+                <Link href={experience} prefetch={false} className={buttonLink}>
                   Step into the {phrase}
                 </Link>
                 <p className="text-sm text-[color:var(--era-ink-soft)]">
@@ -169,11 +135,7 @@ export function EraPage({ model }: { model: EraPageModel }) {
                       {moment.qualifier ? <Qualifier label={moment.qualifier} /> : null}
                     </p>
                     <h3 className="mt-2 font-era text-xl font-semibold leading-snug sm:text-2xl">
-                      <Link
-                        href={`/?item=${encodeURIComponent(moment.key)}`}
-                        prefetch={false}
-                        className={textLink}
-                      >
+                      <Link href={storyPath(moment.key)} prefetch={false} className={textLink}>
                         {moment.title}
                       </Link>
                     </h3>
@@ -233,42 +195,15 @@ export function EraPage({ model }: { model: EraPageModel }) {
           )}
         </article>
 
-        <nav aria-label="Neighbouring eras" className="border-t border-[color:var(--era-line)]">
-          <div className="mx-auto grid max-w-5xl gap-3 px-4 py-8 sm:grid-cols-2">
-            {previous ? (
-              <Link
-                href={eraPath(previous.id)}
-                prefetch={false}
-                className={`era-card rounded-2xl border p-5 ${focusRing}`}
-              >
-                <span className="block text-xs uppercase tracking-widest text-[color:var(--era-ink-soft)]">
-                  &larr; The era before
-                </span>
-                <span className="mt-1 block font-era text-xl font-semibold">{previous.name}</span>
-                <span className="block text-sm text-[color:var(--era-ink-soft)]">
-                  {previous.yearLabel}
-                </span>
-              </Link>
-            ) : (
-              <span className="hidden sm:block" />
-            )}
-            {next ? (
-              <Link
-                href={eraPath(next.id)}
-                prefetch={false}
-                className={`era-card rounded-2xl border p-5 sm:text-right ${focusRing}`}
-              >
-                <span className="block text-xs uppercase tracking-widest text-[color:var(--era-ink-soft)]">
-                  The era after &rarr;
-                </span>
-                <span className="mt-1 block font-era text-xl font-semibold">{next.name}</span>
-                <span className="block text-sm text-[color:var(--era-ink-soft)]">
-                  {next.yearLabel}
-                </span>
-              </Link>
-            ) : null}
-          </div>
-        </nav>
+        <EraStories era={era} stories={model.stories} />
+
+        <NeighbourLinks
+          label="Neighbouring eras"
+          before="The era before"
+          after="The era after"
+          previous={neighbour(previous)}
+          next={neighbour(next)}
+        />
 
         <section
           id="all-eras"

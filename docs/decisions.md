@@ -100,6 +100,20 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-13 — Story pages: one page answers a slug, the proxy sets 410, shared links and previews write the slug
+
+**Decision (Claude, reversible in code; the addresses become expensive to change once they are indexed and shared).** Slice 2b of findable pages (spec `docs/specs/2026-12-12-findable-pages.md` §4.4, §5.2, §6, §7). It builds on the two entries of 2026-12-12 and changes neither.
+
+- **`/story/<slug>` is the only address that renders a story.** Every other name a story has had (its id, a ledger alias) answers 308 to the slug from the page itself (`permanentRedirect`), and every known name is a static param with `dynamicParams = false`, so an unknown name is a 404 at the router. Chosen over a redirect table in `next.config.mjs` (about 860 rules that would have to be regenerated and kept in step with the ledger) and over redirecting in the proxy (the proxy would have to load the whole vault on every request).
+- **A covered moment has no page.** `coveredBy: '<slug>'` on a seed row sends its address to the covering story, at the section that prints it in full. Four pairs are marked; the spec records which pairs were left as two stories and why. The field travels with the item (`ContentItem.coveredBy`, schema fingerprint 9), so the reader is free to use it later; today only the pages do.
+- **410 comes from the proxy.** A page cannot set an arbitrary status. `apps/web/proxy.ts` rewrites the response for a withdrawn name to 410 while the route renders the "no longer here" page with its date, reason and era link. The proxy reads the names from `apps/web/lib/longlive/story-ledger.generated.ts`, a second output of `sync:content` (gitignored, kept out of content auto-merge like the vault file). The ledger has no withdrawn story yet; the path was proved on a production build with entries that were not committed.
+- **The share button shares the story page; a `?item=` link still opens the reader.** `buildShareUrl` returns `/story/<slug>` for a curated moment, on the website and in the app. Nothing redirects from `?item=` (2026-12-12): its preview keeps `/` as canonical and now names the moment by slug in `og:url` and the card address. A covered moment is shared by its own address, which lands on its section of the covering page.
+- **The indexing floor is in code, not in a list.** A story with a source and 250 characters of summary plus body is indexable; 12 are below it today and are served `noindex, follow` and left out of the sitemap, and the suite prints the count on every run.
+- **`new-on-site.mjs` writes the slug but not yet the story link into `deepLink`.** The drafters and `validate:social` accept `?item=` links only; switching what they link to changes a posting gate, which belongs to the social desk. The feed carries the story address beside it as `storyLink`, unused.
+- **A debunked rumour is dimmed to 0.85, not 0.75.** The old value put its soft text below 4.5:1 on the reputation, folklore and TTPD themes, in the reader as well as on the new pages.
+
+**Why.** The owner's 2026-12-12 go-ahead: every era and every story gets its own indexable, shareable page. **Not checked:** the Vercel plan's function allowance (spec §7). A crawler fetching every page daily adds about 25,000 invocations a month.
+
 ## 2026-12-12 — Story names: no era in a slug, CI holds every published id, a stamper so nobody has to remember
 
 **Decision (Claude, reversible in code; the slugs themselves become expensive to change once story pages are indexed).** Slice 2a of findable pages (spec `docs/specs/2026-12-12-findable-pages.md` §3 and §4.3). It refines the "Findable pages" entry of the same day; where they differ, this one stands.
