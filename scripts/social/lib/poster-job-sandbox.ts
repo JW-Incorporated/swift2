@@ -11,7 +11,7 @@ import { ROOT } from '../../lib/generated-content.mjs';
 import { GH_STUB, git, sandbox, wf } from './rolling-sandbox';
 import { REEL_BYTES } from './reel-test-item.ts';
 
-type Step = { name?: string; id?: string; if?: string; uses?: string; run?: string; env?: Record<string, string> };
+type Step = { name?: string; id?: string; if?: string; uses?: string; run?: string; env?: Record<string, string>; 'continue-on-error'?: boolean };
 type Job = { env: Record<string, string>; jobs: { post: { steps: Step[] } } };
 /** What the stub poster does: files written (text) or removed (null), then the real reel lane with a scripted platform. */
 export type Plan = {
@@ -19,6 +19,7 @@ export type Plan = {
   reel?: { publish: 'ok' | 'refused' | 'unclear' | 'killed'; settle?: 'live' | 'absent' };
   exit?: number;
   cancelled?: boolean;
+  alertsBreak?: boolean;
 };
 
 const REAL = ['scripts/social/rolling-view.mjs', 'scripts/social/lib/rolling-view.mjs', 'scripts/lib/cli.mjs'];
@@ -26,7 +27,17 @@ const at = (file: string) => JSON.stringify(pathToFileURL(path.join(ROOT, file))
 const STUBS: Record<string, string> = {
   'scripts/social/guard-image-reuse.mjs': '',
   'scripts/social/freeze-reader.mjs': '',
+  // Only an older workflow calls this one directly (POSTER_BASE_WORKFLOW).
   'scripts/watchdog/upsert-alert.sh': '#!/usr/bin/env bash\necho "alert $2" >> "$GH_STUB_LOG"\n',
+  'scripts/watchdog/freeze-read-alert.mjs': `
+import fs from 'node:fs';
+if (JSON.parse(fs.readFileSync(process.env.STUB_PLAN, 'utf8')).alertsBreak) process.exit(1);
+`,
+  'scripts/watchdog/post-failure-alert.mjs': `
+import fs from 'node:fs';
+if (JSON.parse(fs.readFileSync(process.env.STUB_PLAN, 'utf8')).alertsBreak) throw new Error('broken');
+if (process.env.POST_OUTCOME === 'failure') fs.appendFileSync(process.env.GH_STUB_LOG, 'alert Watchdog: a social post permanently failed\\n');
+`,
   'scripts/social/post-queue.mjs': `
 import fs from 'node:fs';
 const plan = JSON.parse(fs.readFileSync(process.env.STUB_PLAN, 'utf8'));
@@ -130,7 +141,7 @@ export function posterJob(workflow = wf) {
       Object.assign(fileEnv, pairs(files.GITHUB_ENV));
       const result = step.id === 'post' && plan.cancelled ? 'cancelled' : r.status === 0 ? 'success' : 'failure';
       if (step.id) steps[step.id] = { outputs: pairs(files.GITHUB_OUTPUT), outcome: result, conclusion: result };
-      if (result !== 'success') status = result;
+      if (result !== 'success' && !step['continue-on-error']) status = result;
       ran.push({ name, env, code: r.status ?? -1, out: `${r.stdout}${r.stderr}` });
     }
     return { status, ran, work, names: ran.map((r) => r.name), out: ran.map((r) => r.out).join('\n') };

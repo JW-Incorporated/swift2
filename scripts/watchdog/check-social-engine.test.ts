@@ -30,7 +30,7 @@ describe('switched off, silence is normal', () => {
     waiting: [waiting('a', 200)],
     troubles: [trouble('b', 'tiktok', 3, 5)],
     records: Array.from({ length: 6 }, (_, i) => ({ mediaKind: 'reel', platform: 'instagram', postId: `p${i}-instagram`, reach: 0, status: { reach: 'ok' } })),
-    health: health({ checkedAt: iso(500) }),
+    health: health({ checkedAt: iso(500), metaToken: { endsAt: null, dataEndsAt: null, readAt: iso(3) } }),
   };
   it('alarms about all of it when reels are on', () => {
     expect(titles(worst).sort()).toEqual([TITLES.quiet, TITLES.failing('tiktok'), TITLES.unseen('instagram'), TITLES.unread].sort());
@@ -68,7 +68,7 @@ describe('nothing published for two days although reels were due', () => {
   it('gives a fresh switch-on two days, also when the snapshot has not seen it yet', () => {
     expect(titles({ waiting: [waiting('a', 300)], health: health({ reelsOnSince: iso(20) }) })).toEqual([]);
     expect(titles({ waiting: [waiting('a', 300)], health: health({ reelsOnSince: null, checkedAt: iso(3) }) })).toEqual([]);
-    expect(titles({ waiting: [waiting('a', 300)], health: null })).toEqual([]);
+    expect(titles({ waiting: [waiting('a', 300)], health: null })).not.toContain(TITLES.quiet);
     expect(titles({ waiting: [waiting('a', 300)], health: health({ reelsOnSince: null, checkedAt: iso(60) }) })).toEqual([TITLES.quiet]);
   });
 });
@@ -176,7 +176,7 @@ describe('numbers that no longer come in', () => {
     expect(titles({ published: [published('new', 'tiktok', ago(20))] })).toEqual([]);
   });
   it('alarms when the whole snapshot stopped', () => {
-    expect(titles({ ...posts(() => all('ok')), health: health({ checkedAt: iso(80) }) })).toEqual([TITLES.unread]);
+    expect(titles({ ...posts(() => all('ok')), health: health({ checkedAt: iso(80) }) })).toEqual([TITLES.tokenUnread, TITLES.unread]);
   });
 });
 
@@ -191,6 +191,20 @@ describe('the key', () => {
   it('is silent about a key without an end, or one nobody could read', () => {
     expect(token(null)).toEqual([]);
     expect(titles({ health: health({ metaToken: null }) })).toEqual([]);
+  });
+  it('alarms when its end was not read for three days, also with reels off', () => {
+    const readAt = (hours: number) => health({ metaToken: { endsAt: iso(-60 * 24), dataEndsAt: null, readAt: iso(hours) } });
+    expect(titles({ env: {}, health: null })).toEqual([TITLES.tokenUnread]);
+    expect(titles({ env: {}, health: health({ checkedAt: iso(73) }) })).toEqual([TITLES.tokenUnread]);
+    expect(titles({ env: {}, health: health({ checkedAt: iso(71) }) })).toEqual([]);
+    expect(titles({ env: {}, health: readAt(73) })).toEqual([TITLES.tokenUnread]);
+    expect(titles({ env: {}, health: readAt(71) })).toEqual([]);
+  });
+  it('gives the job that writes it three days for its first time', () => {
+    const at = (now: string) => findProblems({ reels: { published: [], troubles: [], waiting: [] }, records: [], health: null, env: {}, params: PARAMS, now: new Date(now) } as never).map((p) => p.title);
+    expect(at('2026-12-14T14:35:00Z')).toEqual([]);
+    expect(at('2026-12-17T11:59:00Z')).toEqual([]);
+    expect(at('2026-12-17T12:01:00Z')).toEqual([TITLES.tokenUnread]);
   });
 });
 

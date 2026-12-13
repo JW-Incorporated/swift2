@@ -250,6 +250,25 @@ describe('post-queue: a failed X post is reported, never swallowed', () => {
     expect(outcomes[0].error).toContain('403');
   });
 
+  it('lists what failed for the alert, an empty list when nothing did, and nothing while frozen', async () => {
+    const list = path.join(root, 'problems.json');
+    process.env.SOCIAL_POSTER_PROBLEMS = list;
+    process.env.SOCIAL_FREEZE = 'true';
+    await runPoster();
+    await expect(readFile(list, 'utf-8')).rejects.toThrow(/ENOENT/);
+    delete process.env.SOCIAL_FREEZE;
+    await runPoster();
+    expect(JSON.parse(await readFile(list, 'utf-8'))).toEqual([]);
+
+    process.env.X_ACCESS_TOKEN = 'EAABsecretvalue';
+    stubFetch({ ok: false, status: 403, body: { title: 'Malformed access token EAABsecretvalue' } });
+    await seedQueueItem('a-x.json', xItem({ attempts: 2, body: 'the whole caption' }));
+    await runPoster();
+    const text = await readFile(list, 'utf-8');
+    expect(JSON.parse(text)).toEqual([{ kind: 'failed', file: 'a-x.json', platform: 'x', reason: expect.stringContaining('403') }]);
+    expect(text).not.toMatch(/EAABsecretvalue|the whole caption/);
+  });
+
   it('names the item, the platform and the API error in the run report', async () => {
     stubFetch({
       ok: false,

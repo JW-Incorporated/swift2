@@ -37,6 +37,10 @@ const FAILURE_LIFE_HOURS = 14 * 24;
 const GIVEN_UP_LIFE_HOURS = 7 * 24;
 export const UNSEEN_POSTS = 5;
 export const TOKEN_DAYS = 10;
+/** growth-snapshot.yml reads the key's end every day. Three missed days are a fault. */
+const TOKEN_READ_HOURS = 72;
+/** The first run that can write the health file. A file that is missing is no fault until 72 hours after this. */
+const FIRST_READ = Date.parse('2026-12-14T12:00:00Z');
 
 const NAMES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
 export const TITLES = {
@@ -44,10 +48,11 @@ export const TITLES = {
   failing: (p) => `Watchdog: reels keep failing on ${NAMES[p]}`,
   unseen: (p) => `Watchdog: the last ${UNSEEN_POSTS} reels on ${NAMES[p]} reached nobody`,
   token: 'Watchdog: the Instagram and Facebook access key ends soon',
+  tokenUnread: 'Watchdog: nobody knows when the Instagram and Facebook access key ends',
   unread: 'Watchdog: the numbers of our reels are not being read',
   mix: 'Watchdog: the file with the reel mix is damaged',
 };
-export const ALL_TITLES = [TITLES.quiet, TITLES.token, TITLES.unread, TITLES.mix, ...REEL_TARGETS.flatMap((p) => [TITLES.failing(p), TITLES.unseen(p)])];
+export const ALL_TITLES = [TITLES.quiet, TITLES.token, TITLES.tokenUnread,TITLES.unread, TITLES.mix, ...REEL_TARGETS.flatMap((p) => [TITLES.failing(p), TITLES.unseen(p)])];
 
 const ms = (iso) => Date.parse(iso ?? '');
 const newest = (list, at) => list.reduce((max, x) => Math.max(max, ms(x[at]) || 0), 0);
@@ -130,6 +135,19 @@ function tokenEnding(health, now) {
   };
 }
 
+/**
+ * Without a fresh date `tokenEnding` would stay silent for ever. `readAt` is when the
+ * key was last read; `checkedAt` only says that the numbers of the reels were stored.
+ */
+function tokenUnread(health, now) {
+  const read = ms(health?.metaToken?.readAt) || ms(health?.checkedAt) || 0;
+  if (now - Math.max(read, FIRST_READ) <= TOKEN_READ_HOURS * HOUR_MS) return null;
+  return {
+    title: TITLES.tokenUnread,
+    body: `The end date of the access key for Instagram and Facebook ${read ? `was last read on ${day(read)}` : 'has never been read'}. It should be read every day. Until then nobody gets a warning before the key ends and posting stops there.\n\nAsk Claude Code to look at the newest run of growth-snapshot.yml, and whether its pull request was merged. This alert closes itself when the date is read again.`,
+  };
+}
+
 function unread(state, now) {
   const found = unreadNumbers({ ...state, now });
   return found.length ? {
@@ -146,7 +164,7 @@ const damagedMix = {
 /** Pure. The problems that hold now, at most one per title. */
 export function findProblems({ reels, records, health, mixDamaged = false, env, params, now }) {
   const at = now.getTime();
-  const problems = [tokenEnding(health, at)];
+  const problems = [tokenEnding(health, at), tokenUnread(health, at)];
   if (reelsRun(env, params)) {
     const state = { ...reels, records, health };
     const failing = new Map(REEL_TARGETS.map((p) => [p, failingOn(p, state, at)]).filter(([, problem]) => problem));

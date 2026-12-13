@@ -92,19 +92,13 @@
 # case — most 30-minute runs post something else fine) stays invisible to
 # it. The "Alert on a permanent post failure" step below closes that gap
 # directly, posting to #longlive-marjorie via scripts/watchdog/upsert-alert.sh
-# (falling back to email while `social`'s environment still lacks
-# DISCORD_MARJORIE_WEBHOOK_URL — see that step's own comment). This one
-# covers FAILURES only, independent of the deleted success email above:
-# `steps.post.outcome == 'failure'`, not a written SOCIAL_POSTER_NOTIFY
-# payload.
+# (falling back to email). This one covers FAILURES only, independent of the
+# deleted success email above.
 #
-# KNOWN GAP (Codex review, PR #4201): this step only ever calls `... open`,
-# never `close` — nothing here resolves the alert on a later successful run,
-# so a second, independent post failure after the first only comments on
-# the still-open issue (NOTIFY=0, no fresh Discord post) until someone or
-# something closes it. Per the spec, that's meant to be a Marjorie-ops
-# routine (M2, not built yet) actually handling and closing the alert, not
-# a second automated close call from here — tracked, not silently accepted.
+# CLOSED GAP (2026-12-13): the step only ever opened the alert, so issue #5622
+# stayed open for seven weeks and every later failure was a silent comment on
+# it. Now scripts/watchdog/post-failure-alert.mjs announces each new failure
+# once and closes the alert after a run without one.
 #
 # NOT chained via workflow_run off social-approval-poll (considered and
 # reverted, 2026-09-11, Tree Overhaul Wave 2 S2, Codex adversarial review
@@ -350,6 +344,7 @@ jobs:
           SOCIAL_CAROUSEL_ENABLED: ${{ vars.SOCIAL_CAROUSEL_ENABLED }}
           SOCIAL_POSTER_REPORT: ${{ runner.temp }}/social-poster-report.md
           SOCIAL_POSTER_NOTIFY: ${{ runner.temp }}/social-poster-notify.json
+          SOCIAL_POSTER_PROBLEMS: ${{ runner.temp }}/social-poster-problems.json
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_KEY_SECRET: ${{ secrets.X_API_KEY_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
@@ -726,44 +721,46 @@ jobs:
           pr-body-file: ${{ env.body_file }}
           no-changes-message: "No queue changes to fold back into main."
 
-      # Routed through upsert-alert.sh (Marjorie Overhaul C3), not a direct
-      # send-mail.py call: `post` runs under `environment: social`, not
-      # `ops`, so the Discord leg inside upsert-alert.sh finds
-      # DISCORD_MARJORIE_WEBHOOK_URL empty, fails to post, and falls through
-      # to send-mail.py automatically (no ALERT_ALSO_MAIL — this alert never
-      # went through that dual-send path). MARJORIE_EMAIL/GMAIL_APP_PASSWORD
-      # stay here so that fallback keeps working (HUMAN-ACTIONS: add the
-      # Discord webhook to the `social` environment too, so this reaches
-      # #longlive-marjorie like every other alert instead of relying on the
-      # fallback). `if: always()` — this must fire even if the fold-back step
-      # above fails to push/open its PR; alert delivery must not depend on
-      # git succeeding. `steps.post.outcome` is the exact same signal the
-      # fold-back step already uses for POST_OUTCOME / the PR's
-      # "⛔ A POST FAILED" title suffix, so there is no second definition of
-      # "did this run fail" to keep in sync.
+      # Announces each new failure once and closes the alert after a run without
+      # one. A frozen or skipped run does not get here, and a crashed one never
+      # closes it. Goes through upsert-alert.sh: Discord, with MARJORIE_EMAIL and
+      # GMAIL_APP_PASSWORD as its fallback. `if: always()` — this must fire even
+      # if the fold-back step above fails to push/open its PR. `continue-on-error`:
+      # an alert that breaks must not turn a run red that posted well.
       - name: Alert on a permanent post failure
-        if: always() && steps.post.outcome == 'failure'
+        if: always() && (steps.post.outcome == 'success' || steps.post.outcome == 'failure')
+        continue-on-error: true
+        timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
           MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          REPORT_FILE: ${{ runner.temp }}/social-poster-report.md
+          POST_OUTCOME: ${{ steps.post.outcome }}
+          SOCIAL_POSTER_PROBLEMS: ${{ runner.temp }}/social-poster-problems.json
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          BODY_FILE="$RUNNER_TEMP/social-poster-failure-body.md"
-          if [ -s "$REPORT_FILE" ]; then
-            cp "$REPORT_FILE" "$BODY_FILE"
-          else
-            echo "A post permanently failed but produced no report (the poster step crashed before reporting)." > "$BODY_FILE"
-          fi
-          {
-            echo ""
-            echo "Run log: $RUN_URL"
-          } >> "$BODY_FILE"
-          scripts/watchdog/upsert-alert.sh open "Watchdog: a social post permanently failed" "$BODY_FILE"
+        run: node scripts/watchdog/post-failure-alert.mjs
+
+      # Asks the freeze reader started above, so no token is handed over here.
+      # Opens nothing while all three kinds of post are switched off.
+      - name: Alert when the emergency stop cannot be read
+        if: always() && (steps.post.outcome == 'success' || steps.post.outcome == 'failure')
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
+          SOCIAL_CAROUSEL_ENABLED: ${{ vars.SOCIAL_CAROUSEL_ENABLED }}
+          SOCIAL_STORIES_ENABLED: ${{ vars.SOCIAL_STORIES_ENABLED }}
+          FREEZE_READER_DIR: ${{ runner.temp }}/freeze-reader
+        run: node scripts/watchdog/freeze-read-alert.mjs
 
       - name: Fail the run when the image guard held an item
         if: always() && steps.imageguard.outputs.held == 'true'
