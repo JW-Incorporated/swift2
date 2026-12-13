@@ -1,5 +1,5 @@
-// The page that is open right now: whose card it is, its address, and the process behind it. With
-// the address anybody on this PC could answer for the person, so only this user may read the file.
+// The page that is open right now: whose card it is, and its address. With the
+// address anybody on this PC could answer for the person, so only this user may read the file.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { userInfo } from 'node:os';
@@ -17,7 +17,7 @@ export function noteOpened(home, { postId, url }, protect = onlyMine) {
   // Closed to others while it is still empty.
   writeFileSync(file, '', { mode: 0o600 });
   protect(file);
-  writeFileSync(file, JSON.stringify({ postId, url, pid: process.pid }));
+  writeFileSync(file, JSON.stringify({ postId, url }));
 }
 
 /** The address of the page of this card when it still answers, or null: the process may be gone, or its port be another program's. */

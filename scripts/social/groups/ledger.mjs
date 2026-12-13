@@ -1,4 +1,4 @@
-// What was offered, posted, skipped, removed or warned about, one JSON line each. It stays on the
+// What was offered, posted, removed or warned about, one JSON line each. It stays on the
 // PC of the person who posts and out of this public repo. Without a ledger that can be trusted no
 // limit can be checked, so anything odd about it stops everything:
 //   - each line carries the fingerprint of the line before it, so an edited line shows
@@ -11,8 +11,8 @@ import { homedir } from 'node:os';
 import path from 'node:path';
 import { locked } from './lock.mjs';
 
-export const EVENTS = ['started', 'offered', 'seen', 'pressing', 'posted', 'pending', 'skipped', 'unused', 'unanswered', 'unseen', 'removed', 'warning', 'cleared', 'resumed'];
-const NEEDS_POST = new Set(['offered', 'seen', 'pressing', 'posted', 'pending', 'skipped', 'unused', 'unanswered', 'unseen']);
+export const EVENTS = ['started', 'offered', 'seen', 'pressing', 'posted', 'pending', 'unused', 'unanswered', 'unseen', 'removed', 'warning', 'cleared', 'resumed'];
+const NEEDS_POST = new Set(['offered', 'seen', 'pressing', 'posted', 'pending', 'unused', 'unanswered', 'unseen']);
 const NEEDS_GROUP = new Set(['offered', 'removed', 'resumed']);
 
 export const dataDir = (env = process.env) => env.GROUP_POSTS_DIR || path.join(homedir(), '.longlive', 'groups');
@@ -109,13 +109,13 @@ export const startLedger = (dir, at, { again = false } = {}) => locked(dir, () =
 /**
  * Every card that is or may be on Facebook, by day. A card without an answer counts as posted,
  * because an unclear one must never lead to a second post; "unanswered" changes nothing about that.
- * Three words give its place back: "skipped", when nobody was about to press Post, "unused", when
- * a person says that nothing went out after all, and "unseen", when its page was never on a screen.
+ * Two words give its place back: "unused", when a person says that nothing went out, and "unseen",
+ * when its page was never on a screen.
  */
 export function usedPosts(events) {
   const has = (postId, name) => events.some((event) => event.postId === postId && event.event === name);
   return events
     .filter(({ event }) => event === 'offered')
-    .filter(({ postId }) => ['posted', 'pending'].some((name) => has(postId, name)) || !(has(postId, 'unused') || has(postId, 'unseen') || (has(postId, 'skipped') && !has(postId, 'pressing'))))
+    .filter(({ postId }) => ['posted', 'pending'].some((name) => has(postId, name)) || !(has(postId, 'unused') || has(postId, 'unseen')))
     .sort((a, b) => a.day.localeCompare(b.day));
 }

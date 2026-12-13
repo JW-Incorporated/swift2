@@ -30,7 +30,7 @@ export const cardLines = (post, group) => [
   'Post it today or skip it. Skipping is fine, and skip it when something sad is going on in the group.',
   'Post from your own profile. Change any word that does not sound like you, but not the facts. How you feel about it is yours to add.',
   `If someone asks whether you work on a fan site, say yes${post.namesSite ? '' : ', without its name'}.`,
-  'Afterwards tell Claude: posted, waiting for an admin, skipped, removed, or any warning from Facebook.',
+  'Afterwards tell Claude: posted, waiting for an admin, not posted, removed, or any warning from Facebook.',
 ];
 
 /** The messages of one card, in order, ready for routedPost(CARD_ROUTE, ...). */

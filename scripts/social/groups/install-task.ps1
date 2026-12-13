@@ -58,7 +58,7 @@ if ($Remove) {
   Stop-Page
   if (-not $WithoutTask -and (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue)) { Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false }
   if (Test-Path -LiteralPath $shortcut) { Remove-Item -LiteralPath $shortcut -Force }
-  Remove-Own @('code', 'code.new', 'code.old', 'data', 'data.new', 'data.old', 'data.updated', 'opened.json', 'health.json', 'log.txt')
+  Remove-Own @('code', 'code.new', 'code.old', 'data', 'data.new', 'data.old', 'data.updated', 'opened.json', 'health.json', 'health.json.lock', 'log.txt')
   if ((Test-Path -LiteralPath $Root) -and -not (Get-ChildItem -LiteralPath $Root -Force)) { Remove-Item -LiteralPath $Root }
   return
 }

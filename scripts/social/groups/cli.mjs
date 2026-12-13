@@ -8,7 +8,7 @@
 //   card [--page]                                          today's card, or the reasons for none; --page: shown by ./daily.mjs
 //   recheck [--card ID]                                    may the card be posted now? exit 1 = no
 //   record pressing --actor person [--card ID]             checks again, then notes that Post is about to be pressed
-//   record pending|posted|skipped [--card ID]              for the last card, on whatever day it is noted
+//   record pending|posted [--card ID]                      for the last card, on whatever day it is noted
 //   record unused|unanswered [--card ID]                   a person says nothing went out / nobody said anything
 //   record seen|unseen [--card ID]                         the page of the card was on the screen / it never was
 //   record removed|resumed --group ID                      a group removed a post / a person has looked
@@ -32,9 +32,13 @@ import { cardOf, MAY_PRESS, recheck } from './recheck.mjs';
 import { groupById, loadGroups } from './registry.mjs';
 import { switchReasons } from './switches.mjs';
 
-const FOR_A_CARD = new Set(['seen', 'unseen', 'pressing', 'pending', 'posted', 'skipped', 'unused', 'unanswered']);
+const FOR_A_CARD = new Set(['seen', 'unseen', 'pressing', 'pending', 'posted', 'unused', 'unanswered']);
 
 export const loadStories = async () => new Map((await loadArchive(SEED_ROOT, PHOTO_LOOKS)).map((story) => [story.slug, story]));
+
+/** Two refusals that ./daily.mjs has to know. ./limits.mjs says the first one in the same words. */
+export const HAS_CARD = 'has its card already';
+export const NO_PIECE = 'a group is due, but no piece could be built';
 
 const cardPath = (dir, day, extension) => path.join(cardsDir(dir), `${day}.${extension}`);
 
@@ -109,14 +113,20 @@ export async function run(args, { env = process.env, now = Date.now(), log = con
     const events = readLedger(dir);
     const stopped = stopReasons(events, now);
     if (stopped.length) return refuse(log, stopped);
-    if (existsSync(cardPath(dir, today, 'json'))) return refuse(log, [`${today} has its card already: ${cardPath(dir, today, 'md')}`]);
-    const { post, refused } = pickCard({ day: today, now, events, stories: await stories(), groups, pieces });
-    if (!post) return refuse(log, refused.map(({ group, piece, reasons }) => `${[group, piece].filter(Boolean).join(' / ')}: ${reasons.join('; ')}`));
+    const hasCard = `${today} ${HAS_CARD}: ${cardPath(dir, today, 'md')}`;
+    if (existsSync(cardPath(dir, today, 'json'))) return refuse(log, [hasCard]);
+    const { post, refused, due } = pickCard({ day: today, now, events, stories: await stories(), groups, pieces });
+    if (!post) return refuse(log, [...(due.length ? [NO_PIECE] : []), ...refused.map(({ group, piece, reasons }) => `${[group, piece].filter(Boolean).join(' / ')}: ${reasons.join('; ')}`)]);
     const { file, ...card } = cardOf(post, groupById(post.groupId, groups));
     const offered = { ...offeredEvent(post, at), ...(args.includes('--page') && { page: true }) };
     mkdirSync(cardsDir(dir), { recursive: true });
     // 'wx' fails when today has a card, so two runs at once cannot both offer one.
-    writeFileSync(cardPath(dir, today, 'json'), JSON.stringify({ route: CARD_ROUTE, offered, card }, null, 2), { flag: 'wx' });
+    try {
+      writeFileSync(cardPath(dir, today, 'json'), JSON.stringify({ route: CARD_ROUTE, offered, card }, null, 2), { flag: 'wx' });
+    } catch (error) {
+      if (error.code === 'EEXIST') return refuse(log, [hasCard]);
+      throw error;
+    }
     record(dir, offered);
     writeFileSync(cardPath(dir, today, 'md'), file);
     log(`${file}\nSaved as ${cardPath(dir, today, 'md')}. Not sent: no sender is connected to ${CARD_ROUTE} yet.`);

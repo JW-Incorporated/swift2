@@ -14,7 +14,7 @@ Facebook has no API for groups, so a person posts. This tool does everything bef
 | `card` | Today's card, or the reasons for none. `--page` marks one that the page shows |
 | `recheck` | Asks everything again. Exit code 1 means no |
 | `record pressing --actor person` | Asks everything again, then notes that Post is about to be pressed |
-| `record posted`, `pending`, `skipped` | What happened to the card. `pending` means it waits for an admin. Belongs to the last card, also after midnight; `--card ID` names another |
+| `record posted`, `pending` | What happened to the card. `pending` means it waits for an admin. Belongs to the last card, also after midnight; `--card ID` names another |
 | `record unused`, `unanswered` | A person says nothing went out after all, which frees the card. Nobody answered, which does not |
 | `record seen`, `unseen` | Written by the page: the card was on the screen, or it never was, which frees it |
 | `record removed --group ID`, `resumed --group ID` | A group removed a post. A person has looked |
@@ -44,7 +44,7 @@ This repo is public. The names, addresses and rules of the real groups, every pl
 | The ledger is missing, empty, cut off or edited | `ledger.mjs` |
 | The card, its steps or its messages are not letter by letter what the builder makes now | `recheck.mjs` |
 
-A card without an answer counts as posted. `skipped`, before anyone was about to press Post, gives its place back, and so do `unused`, when a person says that nothing went out, and `unseen`, when its page was never on a screen.
+A card without an answer counts as posted. `unused`, when a person says that nothing went out, gives its place back, and so does `unseen`, when its page was never on a screen.
 
 **Posts are text only.** The photos in our archive belong to agencies and photographers, and a credit line is not permission to post them in a group.
 
@@ -60,7 +60,7 @@ Everything is in `~/.longlive/group-page`:
 |---|---|
 | `code` | A clone with the tool. It stays at the commit it was installed from and changes only when the installer is run again |
 | `data` | A clone with nothing but `supabase/seed`, brought to `origin/main` before each card and each copy of the text. When that fails, a copy younger than two days is used, an older one is not |
-| `opened.json` | Address and process of the page that is open. Only this Windows user may read it |
+| `opened.json` | The address of the page that is open. Only this Windows user may read it |
 | `health.json`, `log.txt` | The last good start, trouble that nobody has been told about, and the log |
 
 - **The archive is data, not our code.** Its files are `.mjs` and reach main without a person, so they never run in the tool. `seed-away.mjs` hands them to a second node process that may read their folder and nothing else: no other file, no writing, no program, none of our environment, 60 seconds. In there each file gets an empty world without process, fetch or node's modules (`seed-child.mjs`). JSON comes back, and its shape is checked. One odd file means no card.
@@ -70,7 +70,7 @@ Everything is in `~/.longlive/group-page`:
 - **No card is lost.** A later start on the same day opens the live page again, or a new one when its process is gone. The page reports `seen` before it shows the text. A card without `seen` becomes `unseen` and is free again. One that was seen and got no answer becomes `unanswered`, counts as posted, and the next page asks.
 - **It does not push in.** One card a day. While the screen is locked or an app is full screen it waits, and after 10 pm in New York it makes no card.
 - **It ends by itself**, ten minutes after the answer or an hour after midnight in New York. A page without a card ends after half an hour without use.
-- **Trouble is told.** A first failure is noted, because the next start may work. A second one, or more than two days without a good start, is shown in plain words, and the next page that works shows it too, until somebody has seen it. A broken sign-in to GitHub reads as that and not as a switch that is off.
+- **Trouble is told.** A first failure is noted, because the next start may work. A second one, or more than two days without a good start, is shown in plain words, and the next page that works shows it too, until somebody has seen it. A broken sign-in to GitHub reads as that and not as a switch that is off. When a group was due on five days in a row and no text could be made, the page says that too.
 
 **Setting it up, and updating the tool:** `powershell -ExecutionPolicy Bypass -File scripts/social/groups/install-task.ps1`. It can be run again at any time, also after a run that broke off. With `-Remove` it takes away the task, the shortcut and the folder without a word, and keeps `~/.longlive/groups` with the ledger and the list of groups.
 

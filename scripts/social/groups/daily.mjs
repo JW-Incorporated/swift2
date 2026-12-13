@@ -12,7 +12,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { isMain } from '../../lib/is-main.mjs';
 import { updateCheckout } from './checkout.mjs';
-import { run, savedCard } from './cli.mjs';
+import { HAS_CARD, NO_PIECE, run, savedCard } from './cli.mjs';
 import { addDays, dayOf } from './days.mjs';
 import { openHealth } from './health.mjs';
 import { dataDir, readLedger } from './ledger.mjs';
@@ -24,6 +24,8 @@ import { storiesAway } from './seed-away.mjs';
 import { FROZEN, OFF, UNREAD } from './switches.mjs';
 
 const WAIT_MS = 5 * 60_000;
+/** How often to look for the page of another start that was faster, five times a second. */
+const LOOKS = 50;
 /** The New York hour after which no card is made any more: too little of the day is left. */
 const LAST_HOUR = 22;
 
@@ -78,7 +80,7 @@ export async function daily({ home, asked = false, env = process.env, now = Date
   };
   const groupList = () => world.groups ?? loadGroups(dir);
   const show = async (what) => {
-    const page = await serveCard({ dir, day: today, command, refresh, now, log, onSeen: () => { if (what.notice) health.seen(); }, ...what, ...serve });
+    const page = await serveCard({ dir, day: today, command, refresh, now, log, onSeen: () => { if (what.notice) health.seen(); if (what.none === 'dry') health.noTextOver(); }, ...what, ...serve });
     try {
       if (what.post) noteOpened(home, { postId: what.post.postId, url: page.url }, protect);
       if (what.none !== 'trouble') health.good();
@@ -88,6 +90,16 @@ export async function daily({ home, asked = false, env = process.env, now = Date
       throw error;
     }
     return page.done;
+  };
+
+  /** Another start was faster with the card of today. Its page comes up in a moment, and it opens it. */
+  const otherShows = async () => {
+    for (let look = 0; look < LOOKS; look += 1) {
+      const offer = offerToday();
+      if (offer && await livePage(home, offer.postId)) return true;
+      await sleep(200);
+    }
+    return false;
   };
 
   const work = async () => {
@@ -109,17 +121,20 @@ export async function daily({ home, asked = false, env = process.env, now = Date
       if (broken) throw broken;
       const unread = Object.values(UNREAD).find((reason) => lines.includes(`- ${reason}`));
       if (unread) throw new Error(unread);
-      if (code !== 0) {
+      if (lines.some((line) => line.includes(HAS_CARD)) && await otherShows()) return 'another start shows the card of today';
+      if (code === 0) health.noTextOver();
+      else {
         word = `no card: ${lines.join(' ')}`;
         none = 'none';
         if ([FROZEN, OFF].some((reason) => lines.includes(`- ${reason}`))) none = 'off';
         else if (stopReasons(readLedger(dir), now()).length) none = 'stopped';
+        else if (lines.includes(`- ${NO_PIECE}`) && health.noText()) none = 'dry';
       }
     }
     const offer = offerToday();
     if (offer && CLOSED.has(stateOf(readLedger(dir), offer))) word = 'the card of today has its answer';
     else if (offer && !late) word = null;
-    if (word && !mustShow) {
+    if (word && !mustShow && none !== 'dry') {
       health.good();
       return word;
     }
@@ -135,7 +150,7 @@ export async function daily({ home, asked = false, env = process.env, now = Date
     health.failed(error.message);
     // The first failure is only noted, because the next start may work. The second one is shown.
     let groups = [];
-    // The list itself may be what is broken. Then older cards go by their short names.
+    // The list itself may be what is broken. Then the page does without the names.
     try { groups = groupList(); } catch { /* noted above */ }
     if (mustShow && await free()) await show({ groups, none: 'trouble', notice: openHealth(home, now).notice });
     throw error;

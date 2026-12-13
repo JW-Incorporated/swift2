@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -5,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { stampPath, updateCheckout } from './checkout.mjs';
 import { type Loose, DAY, group, NOW, offered } from './fixtures.test-helper';
 import { usedPosts } from './ledger.mjs';
+import { noteOpened, openedPath } from './opened.mjs';
 import { esc, pageHtml } from './page.mjs';
 import { commandFor, stateOf } from './page-server.mjs';
 
@@ -72,7 +74,7 @@ describe('the page', () => {
     expect(page()).toMatch(/If you do nothing, nothing is posted/);
     expect(page()).toMatch(/&quot;Not today&quot; keeps the text and the group free/);
     expect(page('open', { rulesRead: 'part' })).toMatch(/We have not seen all of them/);
-    for (const state of ['posted', 'pending', 'unused', 'skipped', 'removed', 'warning']) expect(page(state)).toMatch(/You can close this page/);
+    for (const state of ['posted', 'pending', 'unused', 'removed', 'warning']) expect(page(state)).toMatch(/You can close this page/);
   });
   it('asks to look at the group before the copy', () => {
     const heads = [...page().matchAll(/<h2>(\d\. [^<]*)/g)].map(([, head]) => head);
@@ -87,8 +89,19 @@ describe('the page', () => {
     expect(named).toHaveLength(5);
     for (const tag of named) expect(tag).toContain(`: ${esc(nasty)}, Tuesday, December 15"`);
   });
+  it('says first what the matter is today, and then what was wrong before', () => {
+    const html = pageHtml({ today: { post: null, none: 'off' }, day: DAY, older: [], name: String, notice: 'old trouble', nonce: 'n' } as Loose);
+    expect(html.indexOf('There was a problem')).toBeGreaterThan(html.indexOf('Nothing has to be posted'));
+  });
   it('says in plain words why there is no card', () => {
     const none = (why: string) => pageHtml({ today: { post: null, none: why }, day: DAY, older: [], name: String, nonce: 'n' } as Loose);
-    for (const [why, words] of [['none', /You do not have to do anything/], ['off', /switched off/], ['stopped', /paused/], ['late', /Too late/], ['trouble', /Tell Claude/]] as const) expect(none(why)).toMatch(words);
+    for (const [why, words] of [['none', /You do not have to do anything/], ['dry', /Please tell Claude/], ['off', /switched off/], ['stopped', /paused/], ['late', /Too late/], ['trouble', /Tell Claude/]] as const) expect(none(why)).toMatch(words);
+  });
+  it.runIf(process.platform === 'win32')('keeps the address of the page to this user', () => {
+    const home = mkdtempSync(path.join(tmpdir(), 'group-page-'));
+    noteOpened(home, { postId: 'x', url: 'http://127.0.0.1:1/secret' });
+    const rights = execFileSync('icacls.exe', [openedPath(home)], { encoding: 'utf8' }).match(/:\([^\r\n]*/g);
+    expect(rights).toEqual([':(F)']);
+    expect(readFileSync(openedPath(home), 'utf8')).toContain('secret');
   });
 });

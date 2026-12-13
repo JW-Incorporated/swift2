@@ -12,8 +12,8 @@ import { groupById } from './registry.mjs';
 const HOUR_MS = 3_600_000;
 /** How far back the page asks about cards, and lets a removal be reported. */
 const LOOK_BACK_DAYS = 14;
-const ANSWERS = ['posted', 'pending', 'skipped', 'unused', 'unanswered', 'unseen', 'pressing'];
-export const CLOSED = new Set(['posted', 'pending', 'skipped', 'unused', 'removed', 'warning']);
+const ANSWERS = ['posted', 'pending', 'unused', 'unanswered', 'unseen', 'pressing'];
+export const CLOSED = new Set(['posted', 'pending', 'unused', 'removed', 'warning']);
 const wasCopied = (events, offer) => events.some(({ event, postId }) => event === 'pressing' && postId === offer.postId);
 
 /** What became of a card: the last word about it, or about its group since it went out. */
@@ -71,7 +71,7 @@ export async function serveCard({ dir, day, post = null, none = null, notice = n
   const page = (nonce) => {
     const { events, offers, state } = look();
     const older = offers.filter(({ postId }) => postId !== post?.postId).map((offer) => ({ offer, state: stateOf(events, offer) })).filter(({ state: was }) => ['open', 'pressing', 'unanswered', 'pending', 'posted'].includes(was));
-    return pageHtml({ today: { post, state, none }, group, day, notice, older, name: (id) => groupById(id, groups)?.name ?? id, nonce });
+    return pageHtml({ today: { post, state, none }, group, day, notice, older, name: (id) => groupById(id, groups)?.name ?? 'a group whose name cannot be read now', nonce });
   };
 
   async function handle(req) {

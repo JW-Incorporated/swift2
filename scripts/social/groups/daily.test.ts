@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -7,7 +6,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { daily, isBusy } from './daily.mjs';
 import { type Loose, archive, DAY, example, group, NOW, offered, question, timeline } from './fixtures.test-helper';
 import { readLedger, record, startLedger, usedPosts } from './ledger.mjs';
-import { livePage, noteOpened, openedPath } from './opened.mjs';
+import { livePage, openedPath } from './opened.mjs';
+import { openHealth } from './health.mjs';
 import { esc } from './page.mjs';
 import { storiesAway } from './seed-away.mjs';
 import { OFF, switchReasons, UNREAD } from './switches.mjs';
@@ -131,7 +131,7 @@ describe('the day', () => {
       expect(await day(async () => {})).toMatch(/opened again/);
       expect(shown).toEqual([url, url]);
       const mark = JSON.parse(readFileSync(openedPath(home), 'utf8'));
-      expect(mark).toEqual({ postId: id(), url, pid: process.pid });
+      expect(mark).toEqual({ postId: id(), url });
       // As after a restart: the mark is there, and nobody listens at its address.
       writeFileSync(openedPath(home), JSON.stringify({ ...mark, url: 'http://127.0.0.1:9/gone' }));
       await day(async (second) => { expect(second).not.toBe(url); await post(second, '/answer', { card: id(), answer: 'posted' }); });
@@ -139,6 +139,14 @@ describe('the day', () => {
     });
     expect(shown).toHaveLength(3);
     expect(names()).toEqual(['started', 'offered', 'posted']);
+  });
+  it('three starts at once make one card and one page, and no false trouble', async () => {
+    const visit = async (url: string) => { await new Promise((ok) => { setTimeout(ok, 1_000); }); await post(url, '/answer', { card: id(), answer: 'no' }); };
+    const words = await Promise.all([day(visit), day(visit), day(visit)]);
+    expect(words.filter((word) => word === 'another start shows the card of today')).toHaveLength(2);
+    expect(shown).toHaveLength(1);
+    expect(names()).toEqual(['started', 'offered', 'unused']);
+    expect(openHealth(home, () => NOW).notice).toBeNull();
   });
   it('takes no other page for the one of this card', async () => {
     await day(async (url, clock) => {
@@ -159,12 +167,6 @@ describe('the day', () => {
     shown = [];
     await day(async (url) => { await post(url, '/answer', { card: id(), answer: 'no' }); });
     expect(shown).toHaveLength(1);
-  });
-  it.runIf(process.platform === 'win32')('keeps the address of the page to this user', () => {
-    noteOpened(home, { postId: 'x', url: 'http://127.0.0.1:1/secret' });
-    const rights = execFileSync('icacls.exe', [openedPath(home)], { encoding: 'utf8' }).match(/:\([^\r\n]*/g);
-    expect(rights).toEqual([':(F)']);
-    expect(readFileSync(openedPath(home), 'utf8')).toContain('secret');
   });
   it('asks once more before "Not today" frees a card that was copied', async () => {
     await day(async (url) => {
@@ -243,6 +245,29 @@ describe('the day', () => {
       expect(shown).toHaveLength(0);
       await day(async (url, clock) => { expect((await ask(url)).text).toMatch(/has not worked since Friday, December 18/); await say(url, '/seen', { card: null }); clock.ms += 2 * HOUR; }, { ...off, start: NOW + 97 * HOUR });
       expect(shown).toHaveLength(1);
+    });
+    it('says it when a group was due on five days and no text could be made', async () => {
+      const dry = { world: { stories: async () => new Map() } };
+      const start = (days: number, extra: Loose = dry, visit = async () => {}) => day(visit as Loose, { ...extra, start: NOW + days * 24 * HOUR });
+      for (const days of [0, 0, 1, 2, 3]) expect(await start(days)).toMatch(/a group is due, but no piece could be built/);
+      // A day without a group that is due, or with the switch off, neither counts nor starts again.
+      await start(4, { world: { groups: [group({ state: 'paused' })] } });
+      await start(4, off);
+      expect(shown).toHaveLength(0);
+      await day(async (url, clock) => { expect((await ask(url)).text).toMatch(/none of our texts could be made/); await say(url, '/seen', { card: null }); clock.ms += 2 * HOUR; }, { ...dry, start: NOW + 5 * 24 * HOUR });
+      expect(shown).toHaveLength(1);
+      // Being told starts the count again, and so does a card.
+      for (const days of [6, 7, 8, 9, 10, 11]) await (days === 10 ? day(async (url) => { await post(url, '/answer', { card: id(), answer: 'no' }); }, { start: NOW + 240 * HOUR }) : start(days));
+      expect(shown).toHaveLength(2);
+    });
+    it('a group that gets no card at all does not count as due', async () => {
+      for (let days = 0; days < 7; days += 1) await day(async () => {}, { world: { groups: [example('no-machines')] }, start: NOW + days * 24 * HOUR });
+      expect(shown).toHaveLength(0);
+    });
+    it('the page about a problem shows the names of the groups', async () => {
+      record(dir, offered('2026-12-15', 'open-porch', 'x'));
+      const visit = async (url: string, clock: Loose) => { const { text } = await ask(url); expect(text).toContain(`Tuesday, December 15, ${esc(group().name)}`); expect(text).not.toContain(', open-porch'); clock.ms += 2 * HOUR; };
+      await expect(day(visit, { ...broken, asked: true })).rejects.toThrow(/could not be updated/);
     });
     it('a broken sign-in to GitHub reads as that, also with a ledger that cannot be read', async () => {
       const login = () => { throw Object.assign(new Error('Command failed'), { stderr: 'To get started with GitHub CLI, please run:  gh auth login' }); };

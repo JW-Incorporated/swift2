@@ -51,14 +51,15 @@ ${button(card, 'warning', 'Facebook gave me a warning', { about, sure: 'All post
 
 const DONE = {
   posted: 'Thank you, it is noted as posted.', pending: 'Noted. Do not post it again. The next page will ask if it is up.',
-  skipped: 'This one was skipped. There is nothing more to do today.', unused: 'No problem. Nothing is posted, and the text is kept for another day.',
+  unused: 'No problem. Nothing is posted, and the text is kept for another day.',
   removed: 'Noted. This group gets no more posts for now. Tell Claude about it, and what the group said.',
   warning: 'Noted. Everything stops for at least three days. Do not post anything else today. When Facebook looks normal again, tell Claude.',
 };
 
 /** Why there is no card, for a person who asked for the page, or who has to be told about a problem. */
 const NO_CARD = {
-  none: ['Nothing to post today', 'No group is due for a post today. You do not have to do anything.'],
+  none: ['Nothing to post today', 'There is no post for a group today. You do not have to do anything.'],
+  dry: ['No text fits any more', 'On the last five days with a group due for a post, none of our texts could be made. Something in our stories may have changed, or the texts are used up. Please tell Claude.'],
   off: ['Group posts are switched off', 'Nothing has to be posted until they are switched on again.'],
   stopped: ['Group posts are paused', 'There was a warning from Facebook, or our notes had to be started again. Please post nothing in a group. When Facebook looks normal, tell Claude.'],
   late: ['Too late for a post today', 'Not enough of the day is left. The next post comes at 9:00 on a day when one is due.'],
@@ -103,9 +104,12 @@ function olderPart(older, name) {
 export function pageHtml({ today, group, day, older, name, nonce, notice = null }) {
   const { post } = today;
   const [head, words] = post ? [`Today's post for ${group.name}`] : NO_CARD[today.none];
+  const trouble = notice ? `<section class="notice"><h2>${today.none === 'trouble' ? 'What is wrong' : 'There was a problem. It works again now'}</h2><p>${esc(notice)}</p></section>` : '';
+  // Without a card the page first says what the matter is today, and then what was wrong before.
+  const last = !post && today.none !== 'trouble';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Long Live group post</title><style nonce="${nonce}">${CSS}</style></head><body data-card="${esc(post?.postId ?? '')}"><main>
 <h1>${esc(head)}</h1><p class="soft">${esc(dayName(day))}</p><p id="say" role="status" aria-live="polite"></p>
-${notice ? `<section class="notice"><h2>${today.none === 'trouble' ? 'What is wrong' : 'There was a problem. It works again now'}</h2><p>${esc(notice)}</p></section>` : ''}
-${post ? todayPart(today, group) : `<section><p>${esc(words)}</p><p>You can close this page.</p></section>`}${olderPart(older, name)}</main><script nonce="${nonce}">${SCRIPT}</script></body></html>`;
+${last ? '' : trouble}
+${post ? todayPart(today, group) : `<section><p>${esc(words)}</p><p>You can close this page.</p></section>`}${last ? trouble : ''}${olderPart(older, name)}</main><script nonce="${nonce}">${SCRIPT}</script></body></html>`;
 }
