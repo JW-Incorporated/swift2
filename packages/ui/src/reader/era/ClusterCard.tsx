@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { formatFullDate } from '@swift2/experience';
+import { formatFullDate, qualifiedHeadline } from '@swift2/experience';
 import { MomentCard } from './MomentCard';
 import type { ContentItem, Era } from '@swift2/experience';
 import type { CardTier } from '@swift2/experience';
@@ -70,7 +70,7 @@ export function ClusterCard({
           <p className="mt-2 text-sm leading-relaxed text-[color:var(--era-ink-soft)]">
             {items
               .slice(0, 3)
-              .map((it) => it.title)
+              .map((it) => qualifiedHeadline(it))
               .join(', ')}
             {items.length > 3 ? `, and ${items.length - 3} more` : ''}
           </p>

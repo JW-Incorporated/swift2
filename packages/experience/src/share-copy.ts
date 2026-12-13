@@ -9,8 +9,8 @@
  * these strings. Pure and framework-free: no React, no DOM, no `navigator`.
  */
 
+import { confidenceLabel, qualifiedHeadline } from './confidence-copy';
 import { truncate } from './format';
-import { isSubConfirmed } from './types';
 import type { ContentItem, Era, EraId, LensId, TrackNote } from './types';
 
 export interface ShareCopy {
@@ -66,10 +66,12 @@ export function momentShareCopy(
   item: Pick<ContentItem, 'title' | 'summary' | 'dateLabel' | 'confidence'>,
   era: Pick<Era, 'name'>,
 ): ShareCopy {
-  const qualifier =
-    item.confidence && isSubConfirmed(item.confidence) ? ' [reported — not confirmed]' : '';
+  // The moment's own label, so a debunked claim is not sent out as "reported".
+  const label = confidenceLabel(item.confidence);
+  const qualifier = label ? ` [${label.toLowerCase()}]` : '';
   return {
-    title: `${item.title} — ${era.name} · Long Live`,
+    // The title is all some share targets show, so the qualifier leads it too.
+    title: `${qualifiedHeadline(item)} — ${era.name} · Long Live`,
     text: `${item.title} (${era.name}, ${item.dateLabel})${qualifier} — ${truncate(item.summary, SHARE_SUMMARY_MAX)}`,
   };
 }

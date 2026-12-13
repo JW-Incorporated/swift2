@@ -1,4 +1,5 @@
 import type { EggNode, LensId, Motif, MotifId } from './types';
+import { qualifiedHeadline } from './confidence-copy';
 import { getEra } from './eras';
 import { contentForThreadIn } from './threads';
 import type { ReaderCorpus } from './corpus';
@@ -224,11 +225,13 @@ export function threadPointsIn(corpus: ReaderCorpus, id: LensId): ThreadPoint[] 
       ]);
     case 'the-proposal':
       // Derived (stage 3, 2026-07-19): markers come from the tagged moments
-      // themselves — the same source the thread page renders from.
+      // themselves — the same source the thread page renders from. The label is
+      // all a crossing dot, its tooltip and the era feed's thread card print, so
+      // a sub-confirmed moment carries its qualifier in it.
       return contentForThreadIn(corpus, 'the-proposal').map((item) => ({
         date: item.date,
         eraId: item.eraId,
-        label: item.title,
+        label: qualifiedHeadline(item),
       }));
     default:
       return [];

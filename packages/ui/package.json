@@ -14,6 +14,7 @@
     "./reader/shell/ReaderShell": "./src/reader/shell/ReaderShell.tsx",
     "./reader/shell/TopBar": "./src/reader/shell/TopBar.tsx",
     "./reader/shell/TimelineScrubber": "./src/reader/shell/TimelineScrubber.tsx",
+    "./reader/shell/ScrubberPreview": "./src/reader/shell/ScrubberPreview.tsx",
     "./reader/shell/BottomNav": "./src/reader/shell/BottomNav.tsx",
     "./reader/shell/EraSelector": "./src/reader/shell/EraSelector.tsx",
     "./reader/shell/EraGrid": "./src/reader/shell/EraGrid.tsx",

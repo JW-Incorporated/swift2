@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { Qualifier } from '@swift2/ui/reader/moment/ConfidenceBanner';
 
 // Pieces the era and story pages share (docs/specs/2026-12-12-findable-pages.md).
 // Plain HTML styled with the era's theme tokens, so each page reads the same
@@ -17,21 +18,9 @@ export const sectionHeading =
 export const navLink = `rounded-sm py-2 transition-colors hover:text-[color:var(--era-ink)] ${focusRing}`;
 export const buttonLink = `inline-flex min-h-12 items-center justify-center rounded-full bg-[color:var(--era-accent)] px-7 py-3 text-base font-semibold text-[color:var(--era-accent-fg)] transition-opacity hover:opacity-90 ${focusRing}`;
 
-/**
- * "Unconfirmed" / "Debunked" beside a sub-confirmed moment (docs/decisions.md 2026-07-19). It goes
- * wherever such a headline is printed away from its own page: a list row, a card, a related link.
- * `data-qualifier` is what `labels.test.tsx` looks for beside every one of them.
- */
-export function Qualifier({ label }: { label: string }) {
-  return (
-    <span
-      data-qualifier={label}
-      className="ml-3 inline-flex rounded-full border border-dashed border-[color:var(--era-accent-text)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[color:var(--era-accent-text)]"
-    >
-      {label}
-    </span>
-  );
-}
+// "Unconfirmed" / "Debunked" beside a sub-confirmed headline. One component for these pages and
+// for the reader, so it lives with the reader's own chip.
+export { Qualifier };
 
 export function SkipLink() {
   return (

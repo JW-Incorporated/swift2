@@ -12,6 +12,7 @@ import {
   Waypoints,
 } from 'lucide-react';
 import {
+  confidenceQualifier,
   getEra,
   hasDisplayablePhoto,
   primaryImageRef,
@@ -22,6 +23,7 @@ import {
 import { useHost } from '../../host/context';
 import { useReader } from '../../snapshot/context';
 import { cn } from '../lib/utils';
+import { QualifierFor } from '../moment/ConfidenceBanner';
 
 const TYPE_ICON: Record<SearchDocType, typeof Search> = {
   era: Compass,
@@ -60,6 +62,7 @@ export const ResultRow = memo(function ResultRow({
   const item = doc.target.kind === 'moment' ? q.getContentItem(doc.target.itemId) : undefined;
   const thumb =
     item && !thumbFailed && hasDisplayablePhoto(item) ? primaryImageRef(item) : undefined;
+  const qualified = confidenceQualifier(item?.confidence) !== undefined;
   const meta = [doc.eraId ? getEra(doc.eraId).shortName : null, item?.dateLabel]
     .filter(Boolean)
     .join(' · ');
@@ -78,7 +81,16 @@ export const ResultRow = memo(function ResultRow({
     >
       <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--era-accent)]" aria-hidden />
       <span className="min-w-0 flex-1">
-        <span className="line-clamp-2 text-sm font-medium">{doc.title}</span>
+        {/* The qualifier leads, so the clamp can never cut it off; a row that has one gets a
+            third line, so a narrow or zoomed row still shows the headline after it. Its words
+            are in ink: the accent falls below 4.5:1 on the highlighted row in four eras. */}
+        <span className={cn('text-sm font-medium', qualified ? 'line-clamp-3' : 'line-clamp-2')}>
+          <QualifierFor
+            confidence={item?.confidence}
+            className="ml-0 mr-2 align-[1px] text-[color:var(--era-ink)]"
+          />
+          {doc.title}
+        </span>
         {meta && (
           <span className="block truncate text-[11px] font-medium uppercase tracking-wider text-[color:var(--era-ink-soft)]">
             {meta}
@@ -89,7 +101,8 @@ export const ResultRow = memo(function ResultRow({
         </span>
       </span>
       {thumb && (
-        <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-[color:var(--era-surface-2)]">
+        // Below 20em (a phone at 200% zoom) the picture goes, so the words keep the row.
+        <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-[color:var(--era-surface-2)] max-[20em]:hidden">
           <Image
             src={thumb.url}
             alt=""

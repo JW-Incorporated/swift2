@@ -49,6 +49,20 @@ describe('momentShareCopy', () => {
       'The wedding gown (The Life of a Showgirl, July 3, 2026) [reported — not confirmed] — A custom Dior commission, per reporting.',
     );
   });
+
+  it('leads the title with the qualifier, since some share targets show the title alone', () => {
+    const moment = { title: 'The wedding gown', summary: 'S.', dateLabel: 'July 3, 2026' };
+    const era = { name: 'The Life of a Showgirl' };
+    expect(momentShareCopy({ ...moment, confidence: 'reputable_reporting' }, era).title).toBe(
+      'Unconfirmed: The wedding gown — The Life of a Showgirl · Long Live',
+    );
+    expect(momentShareCopy({ ...moment, confidence: 'disproven' }, era).title).toBe(
+      'Debunked: The wedding gown — The Life of a Showgirl · Long Live',
+    );
+    expect(momentShareCopy({ ...moment, confidence: 'official' }, era).title).toBe(
+      'The wedding gown — The Life of a Showgirl · Long Live',
+    );
+  });
 });
 
 describe('trackShareCopy', () => {

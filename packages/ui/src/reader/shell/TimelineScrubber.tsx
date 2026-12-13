@@ -5,8 +5,8 @@ import type React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getEra } from '@swift2/experience';
 import { useReader } from '../../snapshot/context';
-import { truncate } from '@swift2/experience';
 import { useAppActions, useAppState } from '../store';
+import { ScrubberPreview } from './ScrubberPreview';
 import { measureChromeHeight, measureChromeBottom } from '../lib/chrome-offset';
 import { cn } from '../lib/utils';
 import {
@@ -842,20 +842,7 @@ export function TimelineScrubber() {
                   borderColor: 'var(--era-line)',
                 }}
               >
-                <div
-                  className="text-[10px] font-semibold uppercase tracking-wider"
-                  style={{ color: 'var(--era-accent)' }}
-                >
-                  {nearestItem.dateLabel}
-                </div>
-                <div className="mt-0.5 text-[12px] font-medium leading-snug text-[color:var(--era-ink)]">
-                  {nearestItem.title}
-                </div>
-                {nearestItem.summary && (
-                  <p className="mt-1 text-[11px] leading-snug text-[color:var(--era-ink-soft)]">
-                    {truncate(nearestItem.summary, 140)}
-                  </p>
-                )}
+                <ScrubberPreview item={nearestItem} />
               </div>
             </>
           )}

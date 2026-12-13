@@ -32,11 +32,32 @@ export function sourceTierFrom(sources) {
   return best ?? 'established';
 }
 
+/**
+ * What a moment's own `confidence` makes its status, for the values below the
+ * confirmed tier (`isSubConfirmed`, packages/experience/src/types.ts). The same
+ * mapping as `mapConfidence` in apps/web/lib/longlive/clown-index.ts, which
+ * answers when the database does not; knowledge-rows.test.ts holds the two
+ * together. A value missing here is confirmed-tier.
+ */
+export const MOMENT_STATUS_BY_CONFIDENCE = {
+  reputable_reporting: 'reported',
+  strong_fan_consensus: 'rumor',
+  plausible: 'rumor',
+  clowning: 'rumor',
+  joke_meme: 'rumor',
+  disproven: 'debunked',
+};
+
 /** One `moment:*` knowledge_doc row from a normalized content-vault item (addItem()'s output). */
 export function buildMomentDoc(item, eraId, lexicon) {
   const text = item.body.join('\n\n');
   const hasOpenRumor =
     Array.isArray(item.rumors) && item.rumors.some((r) => !RESOLVED_RUMOR_STATUSES.has(r?.status));
+  // The story's own tier and nothing else: Clownbot leads its answer with this
+  // status. An open rumor note is about the rumor, and `open` records it.
+  const status = Object.hasOwn(MOMENT_STATUS_BY_CONFIDENCE, item.confidence ?? '')
+    ? MOMENT_STATUS_BY_CONFIDENCE[item.confidence]
+    : 'confirmed';
   return {
     id: `moment:${item.id}`,
     kind: 'moment',
@@ -46,7 +67,7 @@ export function buildMomentDoc(item, eraId, lexicon) {
     date: item.date,
     recency_date: item.date,
     open: hasOpenRumor,
-    status: hasOpenRumor ? 'reported' : 'confirmed',
+    status,
     source_tier: sourceTierFrom(item.sources),
     sources: item.sources ?? [],
     era_id: eraId,

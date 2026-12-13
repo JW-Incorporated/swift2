@@ -7,6 +7,7 @@ import { EraPage } from '@/components/findable/EraPage';
 import { EraStories } from '@/components/findable/EraStories';
 import { StoryPage } from '@/components/findable/StoryPage';
 import { CONTENT } from '@/lib/longlive/content';
+import { text, unlabelled } from '@/lib/label-walk';
 import { eraPageModel } from '@/lib/longlive/findable';
 import { ogCardLayout } from '@/lib/longlive/og-card';
 import { resolveShareTarget } from '@/lib/longlive/share-target';
@@ -27,9 +28,9 @@ import { generateMetadata } from './page';
 // A story below the confirmed tier must say so wherever its headline is printed, not only on its
 // own page under its chip: a result list, a shared link and a list row are all read without the
 // page (docs/decisions.md 2026-07-19). These tests walk every such story in the vault and every
-// place a headline is printed, so a new story, or a new place, cannot go out unlabelled.
+// place a headline is printed, so a new story, or a new place, cannot go out unlabelled. The
+// reader's own places (search, rails, threads, the share sheet) are in labels-reader.test.tsx.
 
-const text = (value: string) => renderToStaticMarkup(<>{value}</>);
 const render = (node: React.ReactNode) =>
   renderToStaticMarkup(<TestHostProvider>{node}</TestHostProvider>);
 const storyHtml = (model: ReturnType<typeof storyPageModel>) => render(<StoryPage model={model} />);
@@ -41,26 +42,6 @@ const SUB_CONFIRMED = CONTENT.filter((item) => confidenceQualifier(item.confiden
 const CONFIRMED = stories().filter((item) => !confidenceQualifier(item.confidence));
 const MARKED = /^(Unconfirmed|Debunked): /;
 const LABELLED = /^(Reported — not confirmed|Rumor — unconfirmed|Debunked|Joke \/ meme)/;
-
-/**
- * Every place `html` prints `title` away from the story's own page, and is missing the qualifier.
- * A headline there sits in a list row or in a card that is one link; the qualifier must sit in
- * the same row or card.
- */
-function unlabelled(html: string, title: string, qualifier: string): string[] {
-  const needle = text(title);
-  const missing: string[] = [];
-  for (let at = html.indexOf(needle); at !== -1; at = html.indexOf(needle, at + 1)) {
-    const inRow = html.lastIndexOf('<li', at) > html.lastIndexOf('</li>', at);
-    const start = html.lastIndexOf(inRow ? '<li' : '<a ', at);
-    const end = html.indexOf(inRow ? '</li>' : '</a>', at);
-    const block = start === -1 || end === -1 ? '' : html.slice(start, end);
-    if (!block.includes(`data-qualifier="${qualifier}"`)) {
-      missing.push(html.slice(Math.max(0, at - 80), at + needle.length + 20));
-    }
-  }
-  return missing;
-}
 
 describe('a sub-confirmed story is labelled wherever its headline is printed', () => {
   it('has such stories in the vault to check, each with a page or a covering page', () => {

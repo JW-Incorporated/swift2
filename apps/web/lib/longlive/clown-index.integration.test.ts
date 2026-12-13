@@ -5,6 +5,7 @@ import { THEORIES_RAW } from './theories.generated';
 import { LORE } from './clownbot-lore';
 import { screenTopic } from './clown-blocklist';
 import { buildClownDocs, type ClownDoc } from './clown-index';
+import { isSubConfirmed } from '@swift2/experience';
 import type { EraId } from '@swift2/experience';
 
 /**
@@ -84,8 +85,8 @@ describe('clown-index — integration (real corpus, real blocklist, no mocking)'
   /**
    * The universal side of the same rule: walk every admitted doc, and for
    * every one marked `'confirmed'`, check its own real source record
-   * genuinely says confirmed (or, for a Vault moment, that moments are
-   * confirmed by design — dated, sourced records of things that happened).
+   * genuinely says confirmed (for a Vault moment: that the vault does not
+   * mark it below the confirmed tier with its own `confidence`).
    * No hardcoded id list — this re-derives "genuinely confirmed" from the
    * same real corpora the index was built from.
    */
@@ -103,7 +104,11 @@ describe('clown-index — integration (real corpus, real blocklist, no mocking)'
 
 /** Re-derives "did the real source genuinely say confirmed" independent of clown-index.ts's own mapping. */
 function sourceGenuinelyConfirmed(doc: ClownDoc): boolean {
-  if (doc.kind === 'moment') return true; // Vault moments are confirmed by design (see clown-index.ts).
+  if (doc.kind === 'moment') {
+    // A Vault moment is confirmed unless the vault itself marks it below the confirmed tier.
+    const moment = CONTENT.find((item) => `moment:${item.id}` === doc.id);
+    return moment !== undefined && !(moment.confidence && isSubConfirmed(moment.confidence));
+  }
 
   if (doc.kind === 'lore') {
     const id = doc.id.slice('lore:'.length);
