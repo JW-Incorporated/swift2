@@ -115,13 +115,19 @@ describe('the owner\'s ✅ on a reel', () => {
     ['on a message for the whole PR that has a video', { target: '*', files: video() }],
     ['on a message without a video, like a photo\'s', { files: [] }],
     ['on a message for several items', { target: `${FILE},social/queue/other.json` }],
-    ['on a message whose video came out smaller', { files: video(reelItem(), { size: 3 }) }],
-    ['on a message with another video', { files: video(reelItem(), { filename: 'twelve-worlds-000000000000.mp4' }) }],
     ['on a message with two files', { files: [...video(), ...video()] }],
   ])('%s does nothing, and he is told why', async (_n, message) => {
     const result = await poll(reelItem(), [{ marks: ok, ...message }]);
     refused(result);
     expect(result.said).toContain('the one that holds its video');
+  });
+  it.each<[string, Message]>([
+    ['size', { files: video(reelItem(), { size: 3 }) }],
+    ['name', { files: video(reelItem(), { filename: 'twelve-worlds-000000000000.mp4' }) }],
+  ])('on its own message does nothing when the file has another %s, and he is told that and how to get a new one', async (_n, message) => {
+    const result = await poll(reelItem(), [{ marks: ok, ...message }]);
+    refused(result);
+    expect(result.said).toMatch(/Discord may have changed the file[\s\S]*re-runs the last social-approval-notify run/);
   });
   it('counts on a good message when a broken one could not be deleted, and the stamp names the good one', async () => {
     const broken = { id: '444444444444444444', files: video(reelItem(), { size: 3 }), minute: 5 };

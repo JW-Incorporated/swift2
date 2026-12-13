@@ -17,7 +17,7 @@ describe('approval-policy-check', () => {
     expect(run(line()).code).toBe(0);
   });
   it.each([
-    ['REEL_PLAN_ACCEPTED', true],
+    ['REEL_PLAN_ACCEPTED', !IN_CODE.REEL_PLAN_ACCEPTED],
     ['OWNER_APPROVES_FIRST', 1],
     ['REEL_APPROVERS', ['discord:11111111111111111']],
     ['SOCIAL_APPROVERS', [...IN_CODE.SOCIAL_APPROVERS, 'discord:11111111111111111']],

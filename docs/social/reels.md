@@ -86,6 +86,8 @@ As an asset of one GitHub release, `social-reels`. Not in git and not in Git LFS
 
 `social-reel-rehearsal.yml` (by hand, `main` only) does the same with the real keys. With `upload` it sends the video to every platform up to the last step: Instagram containers that are never published (one for each way below, with a line that says which way works), a Facebook upload that is never finished, a TikTok dry run. It also proves that the freeze can be read live.
 
+What a rehearsal with `upload` leaves behind: the containers and the unfinished upload at Meta, which are never published, and one copy of the video at Zernio, at an address that nobody is told but that is not protected. Zernio drops it after 7 days (`docs/social/tiktok.md`). The video in the release, the draft branch and the run's log are public anyway, because the repo is.
+
 ## Two things worth knowing
 
 **How Instagram gets the video.** Two ways are built; the second is tried when the first fails.
@@ -104,12 +106,12 @@ Tree clears his own photo drafts. Nobody has decided that he may do so for reels
 **The plan, built and switched off** (`REEL_PLAN_ACCEPTED` in `scripts/social/lib/reel-policy.mjs`):
 
 1. Each reel gets its own message in the existing approval channel, with the video itself, its length and platforms, from when and until when it can go out, the whole caption, and links to the stories it is made from. The file is checked against the hash in the draft before it is sent. If Discord does not keep all of it, the message is deleted and the run is red.
-2. Only a ✅ on that message counts. Not one on a message for the whole PR, for several items, or without the right video. The poll looks at the file on the message each time (its name, which holds part of the hash, and its size), so a broken message that could not be deleted cannot approve anything. The signature names the message and the hash of the video. A ✅ after the reel expired does nothing. When a ✅ does not count, the channel says why.
+2. Only a ✅ on that message counts. Not one on a message for the whole PR, for several items, or without the right video. The poll looks at the file on the message each time (its name, which holds part of the hash, and its size), so a broken message that could not be deleted cannot approve anything. The signature names the message and the hash of the video. A ✅ after the reel expired does nothing. When a ✅ does not count, the channel says why. If it says the file was changed, the reel needs a new message: re-run the last `social-approval-notify` run of the PR, or wait for the daily digest (due 18:07 UTC, often hours late).
 3. Only the founder who takes the decisions counts (`REEL_APPROVERS`, one Discord id). His ❌ or reply rejects a reel on any message. On a reel's own message the other founder's ✅, ❌, ✏️ or reply does nothing. For photos both still count.
 4. He approves the first five. A reel counts when it has been posted and its record carries that signature, once however many platforms it went to. `stamp-tree-auto.mjs` counts them, because it holds the key that proves a signature. Until then Tree's workflow ends without an error and says it is the owner's turn.
 5. After that Tree's workflow may approve reels too. The judge is then required, with no exception when its key is missing, and all draft checks stay.
 
-If he accepts: set the constant to `true` and write it in `docs/decisions.md`. If not: leave it.
+If he accepts: do steps 1, 3, 4 and 5 under "Switching on". If not: leave it.
 
 **What this cannot do**
 

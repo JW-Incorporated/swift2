@@ -1084,7 +1084,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
 
       // Listening axis: classify every target over the union of its messages.
       const reelVideos = new Map(); // message id -> the hash of the reel video it holds
-      const misplaced = new Set(); // reels with the owner's ✅ on a message without their video
+      const misplaced = new Map(); // reel -> why the owner's ✅ does not count where he put it
       const unresolved = new Set(); // targets with a message whose reactions couldn't be read — could carry a ❌ we can't see
       for (const [key, targetRefs] of groupTargets(refs)) {
         const entries = [];
@@ -1121,7 +1121,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
         const counted = isReel ? reelEntries(entries, itemAt) : entries;
         for (const e of isReel ? counted : []) {
           if (e.video) reelVideos.set(e.message.id, e.video);
-          if (e.ignored) misplaced.add(key);
+          if (e.ignored) misplaced.set(key, e.ignored);
         }
         classified.set(key, classifyTarget(counted, { kind: key === '*' ? 'pr' : 'post' }));
       }
@@ -1384,7 +1384,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
         if (isReelItem(item) && (own?.action === 'approve' || header?.action === 'approve' || misplaced.has(relPath))) {
           const at = new Date().toISOString();
           const anyVideo = reelApprovalProblem(item, { v: 5, by: REEL_APPROVERS[0], at, video: item.video?.sha256 });
-          const why = anyVideo ?? (own?.action === 'approve' ? null : reelApprovalProblem(item, { v: 5, by: REEL_APPROVERS[0], at }));
+          const why = anyVideo ?? (own?.action === 'approve' ? null : misplaced.get(relPath) ?? reelApprovalProblem(item, { v: 5, by: REEL_APPROVERS[0], at }));
           if (why) {
             problems.push({ path: relPath, why });
             continue;

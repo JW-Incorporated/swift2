@@ -41,18 +41,22 @@ export function videoOnMessage(message, item) {
   return files[0].filename === reelAssetName(item) && files[0].size === item.video.bytes ? item.video.sha256 : null;
 }
 
+const ELSEWHERE = 'a reel is approved only with a ✅ on its own message, the one that holds its video';
+const CHANGED = 'the video file on its message does not have the name or size of this reel, so your ✅ there does not count. Discord may have changed the file. The reel needs a new message: the daily digest sends one, or it comes at once when somebody re-runs the last social-approval-notify run of this PR (GitHub, Actions, "Re-run all jobs"). If the new one is refused too, Discord always changes it and the check in lib/reel-approval.mjs needs a look';
+
 /**
  * The entries of classifyTarget (lib/feedback.mjs) as they count for a reel. Two things are dropped before
  * classifying: what others than REEL_APPROVERS did (classifying names one approver, and somebody else's earlier
  * ✅ would hide his), and every ✅ and ✏️ on a message that is for several items or does not hold this video.
- * His ❌ or reply counts on any message. `itemAt(sha)` = the draft as it was when the message was sent.
+ * His ❌ or reply counts on any message. `ignored` = why his ✅ here does not count, for the notice. `itemAt(sha)` = the draft as it was when the message was sent.
  */
 export function reelEntries(entries, itemAt) {
   const his = (id) => REEL_APPROVERS.includes(id);
   return entries.map((e) => {
     const video = e.multi ? null : videoOnMessage(e.message, itemAt(e.sha));
     const reactions = Object.fromEntries(Object.entries(e.reactions ?? {}).map(([k, ids]) => [k, ids.filter(his)]));
-    const ignored = !video && Boolean(reactions.approvedBy?.length);
+    const own = !e.multi && e.message?.attachments?.length === 1;
+    const ignored = !video && reactions.approvedBy?.length ? (own ? CHANGED : ELSEWHERE) : null;
     return { ...e, video, ignored, reactions: video ? reactions : { ...reactions, approvedBy: [], editedBy: [] }, replies: (e.replies ?? []).filter((r) => his(r.authorId)) };
   });
 }
