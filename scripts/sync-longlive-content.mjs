@@ -315,7 +315,9 @@ const IMAGE_KINDS = new Set(['primary', 'reference', 'archival']);
  * may also carry an explicit `caption`/`kind` — unknown kinds default to
  * 'archival' so a stand-in never silently reads as the real photo). De-dupes
  * by url; when a photo repeats the thumbnail url its credit/caption are
- * merged into the primary instead of being dropped. Returns undefined (field
+ * merged into the primary instead of being dropped, and if the seed marks that
+ * same picture `reference` it stays a reference photo: a stand-in is never the
+ * moment's real photo because it is also the thumbnail. Returns undefined (field
  * omitted) when there is no imagery at all — the engine's build() then falls
  * back to era art. Exported for unit tests.
  */
@@ -335,6 +337,7 @@ export function imagesFrom(thumbnailUrl, photos) {
       existing.credit ??= credit;
       existing.caption ??= caption;
       existing.focalPoint ??= focalPoint;
+      if (p.kind === 'reference') existing.kind = 'reference';
     } else {
       byUrl.set(p.url, {
         url: p.url,

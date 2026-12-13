@@ -495,7 +495,7 @@ export default {
         photos: [
           {
             url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Taylor_Swift_-_Fearless_Tour_-_Los_Angeles.jpg/500px-Taylor_Swift_-_Fearless_Tour_-_Los_Angeles.jpg',
-            credit: 'Wikimedia Commons',
+            credit: 'Yae Steadly / Wikimedia Commons (CC BY-SA 2.0)',
             caption: 'For reference — Taylor performing on the Fearless Tour stage in Los Angeles; not the specific band-uniform reveal described here.',
             kind: 'reference',
           },
