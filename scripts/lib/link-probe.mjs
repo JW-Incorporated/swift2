@@ -3,7 +3,8 @@
 // Verdicts: ok | redirect (lands elsewhere but alive) | dead (404/410, redirect
 // to the site root, DNS gone, YouTube video removed) | soft-404 (200 with a
 // "not found" page) | sold-out (product mode) | blocked (401/403 / challenge
-// page — needs a real browser, never filed as dead) | suspect | unverified
+// page / "restricted in your area" page — needs a real browser or another
+// country, never filed as dead) | suspect | unverified
 // (the runner's network failed after retries — evidence about the RUNNER, not
 // the link; #3469).
 /* global AbortSignal */
@@ -18,6 +19,8 @@ const SOFT_404_TITLE = /\b(page|file|article|product)?\s*(could\s*)?not\s*(be\s*
 const SOFT_404_BODY = /\bhttp\s*410\b|\bpage\s+not\s+found\b|\bno longer (?:available|exists)\b/i;
 const SOLD_OUT = /\bout of stock\b|\bsold out\b|https?:\/\/schema\.org\/OutOfStock|["']OutOfStock["']/i;
 const CHALLENGE = /captcha|cf-chl|just a moment|access denied|verify you are human|px-captcha|are you a robot/i;
+// Title only, and only at its start: a "not found" page or a story that mentions regions is not a geo-block.
+const GEO_BLOCK_TITLE = /^\s*(?:(?:this|the)\s+)?(?:(?:access|content|page|site|website|article|service)\s+)?(?:(?:is|has been)\s+)?(?:restricted|blocked|unavailable|not available) (?:in|from|for) your (?:area|region|country|location)\b/i;
 const bare = (u) => u.replace(/^https?:\/\/(?:www\.)?/, '').replace(/\/$/, '');
 
 async function readBody(res) {
@@ -75,6 +78,8 @@ async function checkOnce(url, { product = false } = {}) {
     if (status >= 200 && status < 300) {
       const title = (body.match(/<title[^>]*>([^<]*)/i) || [])[1] || '';
       if (CHALLENGE.test(title) || (body.length < 6000 && CHALLENGE.test(body))) return { url, status, verdict: 'blocked', reason: 'challenge page' };
+      // Before the site-root rule: the outlet may send the visitor to a notice at the root of another host.
+      if (GEO_BLOCK_TITLE.test(title)) return { url, status, verdict: 'blocked', reason: `geo-blocked: ${title.trim().slice(0, 80)}` };
       if (product && SOLD_OUT.test(body)) return { url, status, verdict: 'sold-out' };
       if (SOFT_404_TITLE.test(title) || SOFT_404_BODY.test(body.slice(0, 4000))) return { url, status, verdict: 'soft-404', reason: title.trim().slice(0, 80) };
       const from = new URL(url);

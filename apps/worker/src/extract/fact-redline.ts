@@ -24,7 +24,7 @@ function plainNews(text: string): string {
 
 /** The redline category a stored fact hits, or null. */
 export function factRedline(fact: { claim?: string; attribution?: string }): string | null {
-  return screenTopic(plainNews(fact.claim ?? '')) ?? screenTopic(fact.attribution ?? '');
+  return screenTopic(plainNews(String(fact.claim ?? ''))) ?? screenTopic(String(fact.attribution ?? ''));
 }
 
 /** For a row about to be shown: its facts are served with it. */
