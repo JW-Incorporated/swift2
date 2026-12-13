@@ -3,7 +3,7 @@ import type {} from '@testing-library/jest-dom/vitest';
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { THREADS } from '@swift2/experience';
-import { dismissTopOverlayFromNativeBack, pushBackEntry } from '@/lib/longlive/useBackDismiss';
+import { dismissTopOverlayFromNativeBack, pushBackEntry, waitForBackStackIdle } from '@/lib/longlive/useBackDismiss';
 import { SearchOverlay } from './SearchOverlay';
 import { renderWithReader } from '@/lib/longlive/render-with-reader';
 import { AppProvider, useAppActions, useAppState } from '@/lib/longlive/store';
@@ -12,8 +12,18 @@ import { TestHostProvider } from '@/lib/test-host';
 const settle = () => act(async () => void (await new Promise((r) => setTimeout(r, 60))));
 const llId = () => (window.history.state as { llId?: number } | null)?.llId;
 // Real history traversal: jsdom fires popstate for history.back(), exactly the browser/PWA back gesture.
+// Waits for that pop and any buried-entry skip it chains, not for a fixed delay a loaded runner can outlast.
 const webBack = async () => {
-  act(() => window.history.back());
+  await act(async () => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const popped = new Promise((r) => window.addEventListener('popstate', r, { once: true }));
+    const stuck = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('history.back() fired no popstate within 10s')), 10_000);
+    });
+    window.history.back();
+    await Promise.race([popped, stuck]).finally(() => clearTimeout(timer));
+    await waitForBackStackIdle();
+  });
   await settle();
 };
 

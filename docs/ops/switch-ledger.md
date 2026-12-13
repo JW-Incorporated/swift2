@@ -9,3 +9,4 @@ these to `true`; only the owner may lift them.
 | UTC time | Variable | Change | Reason |
 |---|---|---|---|
 | 2026-10-18T19:44:37.255Z | COMMUNITY_SCAN_ENABLED | true -> false | founder 2026-10-18: retire hot_thread daily scan |
+| 2026-12-13T01:43:01.651Z | COMMUNITY_CRAWL_ENABLED | true -> false | paused until there is an audience (owner decision in chat 2026-12-12, decisions.md 2026-12-12) |
