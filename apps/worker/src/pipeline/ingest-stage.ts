@@ -1,10 +1,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { dropCuratedVideos } from '../sources/curated-videos';
+import { runStats } from '../run-stats';
+import { normalizeItems, toStorable } from '../sources/normalize-items';
 import { getAdapter } from '../sources/registry';
 import { filterRelevantItems } from '../sources/relevance';
 import { resolveGoogleNewsItem } from '../sources/resolve-google-news';
-import { SourceSetupError, type SourceAdapter } from '../sources/types';
-import { daysDown, deadSourceKey, stripNul, validTimestamp, withDeadline } from './source-health';
+import { SourceSetupError, type NewsSourceRow, type SourceAdapter } from '../sources/types';
+import { daysDown, deadSourceKey, reasonOf, validTimestamp, withDeadline } from './source-health';
 
 export interface CycleOptions {
   primary?: boolean;
@@ -29,6 +31,28 @@ function isMissingErrorStateColumn(error: { message: string; code?: string }): b
     /consecutive_failures|last_ok_at/.test(error.message) &&
     (error.code === '42703' || error.code === 'PGRST204' || /does not exist|schema cache/i.test(error.message))
   );
+}
+
+/** Fetches one source and shapes its items into news_raw_item rows. Anything it throws is this source's failure. */
+async function rowsFrom(adapter: SourceAdapter, source: NewsSourceRow, primary: boolean) {
+  const fetched = normalizeItems(await withDeadline(adapter.fetch(source)), toStorable);
+  const relevant = dropCuratedVideos(filterRelevantItems(source.config, fetched));
+  const items = source.sourceType === 'google_news' && !primary
+    ? await Promise.all(relevant.map((item) => resolveGoogleNewsItem(item)))
+    : relevant;
+  return items.map((item) => ({
+    source_id: source.id,
+    external_id: item.externalId,
+    url: item.url,
+    title: item.title,
+    snippet: item.snippet ?? '',
+    author: item.author ?? null,
+    published_at: validTimestamp(item.publishedAt),
+    image_url: item.imageUrl ?? null,
+    publisher: item.publisher ?? null,
+    publisher_url: item.publisherUrl ?? null,
+    resolved_tier: 'resolvedTier' in item ? item.resolvedTier : null,
+  }));
 }
 
 interface IngestResult {
@@ -77,20 +101,18 @@ export async function runIngestStage(
       );
       continue;
     }
-    let fetched: Awaited<ReturnType<SourceAdapter['fetch']>>;
+    const adapterSource: NewsSourceRow = {
+      id: source.id,
+      name: source.name,
+      sourceType: source.source_type,
+      config: source.config ?? {},
+    };
+    let rows: Awaited<ReturnType<typeof rowsFrom>>;
+    const malformedBefore = runStats.itemsMalformed;
     try {
-      fetched = await withDeadline(
-        adapter.fetch({
-          id: source.id,
-          name: source.name,
-          sourceType: source.source_type,
-          config: source.config ?? {},
-        }),
-      );
+      rows = await rowsFrom(adapter, adapterSource, options.primary === true);
     } catch (fetchError) {
-      // One line: a multi-line parser message would be cut off in the ::warning annotation.
-      const reason = (fetchError as Error).message.replace(/\s+/g, ' ').slice(0, 300);
-      const message = `ingest failed for "${source.name}": ${reason}`;
+      const message = `ingest failed for "${source.name}": ${reasonOf(fetchError)}`;
       const newFailures = (source.consecutive_failures ?? 0) + 1;
       // One source is never the cycle's fault, however it fails and for however
       // long: only a setup fault (our config or database) or a majority of
@@ -119,34 +141,26 @@ export async function runIngestStage(
       failedFetches++;
       continue;
     }
+    const malformed = runStats.itemsMalformed - malformedBefore;
+    if (malformed > 0) {
+      // Counted in the cycle stats too, but not a source failure: the source still works.
+      console.warn(`::warning title=source-items-dropped::${malformed} malformed item(s) from "${source.name}" dropped`);
+    }
+    // From here on a failure is our database's, so it fails the run.
     try {
-      const relevant = dropCuratedVideos(filterRelevantItems(source.config ?? {}, fetched));
-      if (relevant.length > 0) {
-        const items = source.source_type === 'google_news' && !options.primary
-          ? await Promise.all(relevant.map((item) => resolveGoogleNewsItem(item)))
-          : relevant;
-        const rows = items.map((item) => ({
-          source_id: source.id,
-          external_id: stripNul(item.externalId),
-          url: stripNul(item.url),
-          title: stripNul(item.title),
-          snippet: stripNul(item.snippet ?? ''),
-          author: item.author ? stripNul(item.author) : null,
-          published_at: validTimestamp(item.publishedAt),
-          image_url: item.imageUrl ?? null,
-          publisher: item.publisher ?? null,
-          publisher_url: item.publisherUrl ?? null,
-          resolved_tier: 'resolvedTier' in item ? item.resolvedTier : null,
-        }));
+      let stored = true;
+      if (rows.length > 0) {
         const { error: upsertError } = await db
           .from('news_raw_item')
           .upsert(rows, { onConflict: 'source_id,external_id', ignoreDuplicates: true });
         if (upsertError) {
+          stored = false;
           result.errors.push(`raw_item upsert failed for "${source.name}": ${upsertError.message}`);
         } else {
           result.itemsIngested += rows.length;
         }
       }
+      if (stored) await adapter.onStored?.(adapterSource);
       result.sourcesPolled++;
       const nowIso = new Date().toISOString();
       await db
@@ -158,7 +172,7 @@ export async function runIngestStage(
         )
         .eq('id', source.id);
     } catch (stageError) {
-      result.errors.push(`ingest failed for "${source.name}": ${(stageError as Error).message}`);
+      result.errors.push(`ingest failed for "${source.name}": ${reasonOf(stageError)}`);
     }
   }
   if (selected.length > 0 && failedFetches * 2 > selected.length) {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { parseFeed, readPublisher, USER_AGENT } from './rss';
+import { fetchFeed, parseFeed, readPublisher, USER_AGENT } from './rss';
 import { YOUTUBE_FEED_RETRY_DELAYS_MS } from './retry';
 
 const parserOptions = vi.hoisted(() => ({ seen: [] as unknown[] }));
@@ -7,6 +7,9 @@ vi.mock('rss-parser', () => ({
   default: class {
     constructor(options: unknown) {
       parserOptions.seen.push(options);
+    }
+    parseURL() {
+      return Promise.resolve({ items: [] });
     }
   },
 }));
@@ -103,10 +106,15 @@ describe('parseFeed retry policy', () => {
     expect(parse).toHaveBeenCalledTimes(3);
   });
 
-  it('constructs the parser with the identifying User-Agent header', () => {
+  it('gives each request the identifying User-Agent header and its own abort signal', async () => {
+    await fetchFeed('https://example.com/a.xml');
+    await fetchFeed('https://example.com/b.xml');
     expect(USER_AGENT).toMatch(/Swift2KnowledgeEngine/);
-    expect(parserOptions.seen).toHaveLength(1);
-    expect(parserOptions.seen[0]).toMatchObject({ headers: { 'User-Agent': USER_AGENT } });
+    const seen = parserOptions.seen as { headers: unknown; requestOptions: { signal: unknown } }[];
+    expect(seen).toHaveLength(2);
+    expect(seen[0]).toMatchObject({ timeout: 10_000, headers: { 'User-Agent': USER_AGENT } });
+    expect(seen[0]!.requestOptions.signal).toBeInstanceOf(AbortSignal);
+    expect(seen[1]!.requestOptions.signal).not.toBe(seen[0]!.requestOptions.signal);
   });
 });
 

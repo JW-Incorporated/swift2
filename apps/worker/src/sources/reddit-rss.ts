@@ -42,7 +42,9 @@
 import Parser from 'rss-parser';
 import type { NormalizedNewsItem } from '@swift2/shared/news';
 import { SOURCE_FETCH_TIMEOUT_MS, SourceSetupError, type NewsSourceRow, type SourceAdapter } from './types';
+import { asText } from '../clean-text';
 import { hashHandle } from './hash-handle';
+import { normalizeItems } from './normalize-items';
 
 const USER_AGENT =
   'Swift2KnowledgeEngine/1.0 (+https://longlivets.com; contact via github.com/JW-Incorporated/swift2/issues)';
@@ -78,21 +80,20 @@ export async function fetchSubredditRss(
   }
   const xml = await res.text();
   const feed = await parser.parseString(xml);
-  return (feed.items ?? [])
-    .slice(0, MAX_ITEMS_PER_SOURCE)
-    .map((item): NormalizedNewsItem | null => {
-      if (!item.link || !item.title) return null;
-      const rawAuthor = item.creator ?? item.author;
-      return {
-        externalId: item.guid ?? item.link,
-        url: item.link,
-        title: item.title,
-        snippet: '', // deliberately empty — see module header
-        author: rawAuthor ? hashHandle(rawAuthor) : undefined,
-        publishedAt: item.isoDate,
-      };
-    })
-    .filter((i): i is NormalizedNewsItem => i !== null);
+  return normalizeItems((feed.items ?? []).slice(0, MAX_ITEMS_PER_SOURCE), (item): NormalizedNewsItem | null => {
+    const link = asText(item.link);
+    const title = asText(item.title);
+    if (!link || !title) return null;
+    const rawAuthor = asText(item.creator) ?? asText(item.author);
+    return {
+      externalId: asText(item.guid) ?? link,
+      url: link,
+      title,
+      snippet: '', // deliberately empty — see module header
+      author: rawAuthor ? hashHandle(rawAuthor) : undefined,
+      publishedAt: item.isoDate,
+    };
+  });
 }
 
 export interface RedditComment {
@@ -153,7 +154,7 @@ export async function fetchPostComments(
     .map((item): RedditComment | null => {
       const body = (item.contentSnippet ?? '').trim();
       if (!body) return null;
-      const rawAuthor = item.creator ?? item.author;
+      const rawAuthor = asText(item.creator) ?? asText(item.author);
       return {
         id: item.id,
         author: rawAuthor ? hashHandle(rawAuthor) : undefined,

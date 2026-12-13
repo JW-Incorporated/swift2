@@ -26,4 +26,6 @@ export const SOURCE_FETCH_TIMEOUT_MS = 15_000;
 export interface SourceAdapter {
   /** Fetch and normalize this source's current items. Title/snippet/link/metadata only. */
   fetch(source: NewsSourceRow): Promise<NormalizedNewsItem[]>;
+  /** Called once the items of the last fetch are stored, for an adapter that remembers what it has seen. */
+  onStored?(source: NewsSourceRow): Promise<void>;
 }

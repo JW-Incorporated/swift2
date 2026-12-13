@@ -31,11 +31,18 @@ export async function withDeadline<T>(work: Promise<T>, ms = SOURCE_DEADLINE_MS)
   }
 }
 
-// Postgres rejects a whole batch over one NUL byte or one unreadable date.
-export function stripNul(text: string): string {
-  return text.replaceAll('\u0000', '');
+/** A one-line reason from anything thrown; a multi-line message would be cut off in the ::warning annotation. */
+export function reasonOf(thrown: unknown): string {
+  let text: string | undefined;
+  try {
+    text = thrown instanceof Error ? thrown.message : typeof thrown === 'string' ? thrown : JSON.stringify(thrown);
+  } catch {
+    // not serializable
+  }
+  return (text || 'unknown error').replace(/\s+/g, ' ').slice(0, 300);
 }
 
+// Postgres rejects a whole batch over one unreadable date.
 export function validTimestamp(value: string | undefined): string | null {
   const at = value ? Date.parse(value) : NaN;
   return Number.isNaN(at) ? null : new Date(at).toISOString();

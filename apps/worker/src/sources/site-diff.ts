@@ -119,6 +119,16 @@ function defaultStore(): SiteDiffSnapshotStore {
   return cachedStore;
 }
 
+/** Page hash of the last fetch per source, saved only once its item is stored, so a failed write is retried next cycle. */
+const pendingHashes = new Map<string, string>();
+
+export async function commitSiteDiff(sourceId: string, store: SiteDiffSnapshotStore): Promise<void> {
+  const hash = pendingHashes.get(sourceId);
+  if (hash === undefined) return;
+  await store.setHash(sourceId, hash);
+  pendingHashes.delete(sourceId);
+}
+
 /**
  * Core fetch-and-diff logic, DB/store injected so it's unit-testable without
  * a real Supabase connection (same shape as tumblr.ts's fetchTumblrTag /
@@ -143,7 +153,7 @@ export async function fetchSiteDiff(
   const hash = hashHtml(html);
 
   const previousHash = await store.getHash(source.id);
-  await store.setHash(source.id, hash);
+  pendingHashes.set(source.id, hash);
 
   if (previousHash === undefined) {
     // First-ever poll of this source: nothing to diff against yet. Still
@@ -198,6 +208,9 @@ export function siteHasCountdown(html: string, nowMs: number = Date.now()): bool
 export const siteDiffAdapter: SourceAdapter = {
   async fetch(source: NewsSourceRow): Promise<NormalizedNewsItem[]> {
     return fetchSiteDiff(source, defaultStore());
+  },
+  async onStored(source: NewsSourceRow): Promise<void> {
+    await commitSiteDiff(source.id, defaultStore());
   },
 };
 

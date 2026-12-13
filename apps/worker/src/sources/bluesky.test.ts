@@ -53,11 +53,12 @@ describe('fetchBlueskyPosts', () => {
           { author: { handle: 'x.bsky.social' }, record: { text: 'no uri' } },
           { uri: 'at://did:plc:x/app.bsky.feed.post/1', record: { text: 'no author' } },
           { uri: 'at://did:plc:x/app.bsky.feed.post/2', author: { handle: 'y.bsky.social' } },
+          { uri: 'at://did:plc:x/app.bsky.feed.post/3', author: { handle: 'y.bsky.social' }, record: { text: 'whole' } },
         ],
       }),
     );
     const items = await fetchBlueskyPosts('clowning', fetchImpl);
-    expect(items).toEqual([]);
+    expect(items.map((i) => i.title)).toEqual(['whole']);
   });
 
   it('throws on a non-2xx response so the source is recorded as failing — real 403 observed 2026-08-24', async () => {

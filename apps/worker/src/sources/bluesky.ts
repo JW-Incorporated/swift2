@@ -19,6 +19,7 @@
 import type { NormalizedNewsItem } from '@swift2/shared/news';
 import { SOURCE_FETCH_TIMEOUT_MS, SourceSetupError, type NewsSourceRow, type SourceAdapter } from './types';
 import { hashHandle } from './hash-handle';
+import { normalizeItems } from './normalize-items';
 
 const SEARCH_URL = 'https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts';
 const MAX_ITEMS_PER_SOURCE = 30;
@@ -69,10 +70,7 @@ export async function fetchBlueskyPosts(
   }
   const body = (await res.json()) as BlueskySearchResponse;
   if (!Array.isArray(body.posts)) throw new Error(`bluesky searchPosts for "${query}" returned no posts array`);
-  return body.posts
-    .slice(0, MAX_ITEMS_PER_SOURCE)
-    .map(normalizePost)
-    .filter((i): i is NormalizedNewsItem => i !== null);
+  return normalizeItems(body.posts.slice(0, MAX_ITEMS_PER_SOURCE), normalizePost);
 }
 
 export const blueskyAdapter: SourceAdapter = {

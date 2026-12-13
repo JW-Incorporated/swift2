@@ -21,6 +21,7 @@
 import type { NormalizedNewsItem } from '@swift2/shared/news';
 import { SOURCE_FETCH_TIMEOUT_MS, SourceSetupError, type NewsSourceRow, type SourceAdapter } from './types';
 import { hashHandle } from './hash-handle';
+import { normalizeItems } from './normalize-items';
 
 const MAX_ITEMS_PER_SOURCE = 30;
 const TITLE_MAX = 80;
@@ -60,10 +61,7 @@ export async function fetchTumblrTag(
   }
   const body = (await res.json()) as { response?: TumblrPost[] };
   if (!Array.isArray(body.response)) throw new Error(`tumblr tagged fetch for "${tag}" returned no post array`);
-  return body.response
-    .slice(0, MAX_ITEMS_PER_SOURCE)
-    .map(normalizePost)
-    .filter((i): i is NormalizedNewsItem => i !== null);
+  return normalizeItems(body.response.slice(0, MAX_ITEMS_PER_SOURCE), normalizePost);
 }
 
 export async function fetchTumblrBlogPosts(
@@ -79,10 +77,7 @@ export async function fetchTumblrBlogPosts(
   const body = (await res.json()) as { response?: { posts?: TumblrPost[] } };
   const posts = body.response?.posts;
   if (!Array.isArray(posts)) throw new Error(`tumblr blog "${blogIdentifier}" returned no post array`);
-  return posts
-    .slice(0, MAX_ITEMS_PER_SOURCE)
-    .map(normalizePost)
-    .filter((i): i is NormalizedNewsItem => i !== null);
+  return normalizeItems(posts.slice(0, MAX_ITEMS_PER_SOURCE), normalizePost);
 }
 
 export const tumblrAdapter: SourceAdapter = {
