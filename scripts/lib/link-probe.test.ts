@@ -41,6 +41,22 @@ describe('link probe verdicts (#4324)', () => {
     await expect(check('https://press.example.net/b')).resolves.toMatchObject({ verdict: 'blocked' });
   });
 
+  it.each(['Access Restricted in Your Area | Bangor Daily News', 'This content is not available in your region', 'Unavailable in your country'])('reports a geo-block as blocked, also at a site root: %s', async (title) => {
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => html(title, 'x'.repeat(9000), 200, 'https://cipa.example.net/')));
+    await expect(check('https://www.example.net/2026/story')).resolves.toMatchObject({ verdict: 'blocked', reason: expect.stringContaining('geo-blocked') });
+  });
+
+  it.each([
+    ['a home page that mentions regions', 'Example Daily News', 'Some videos are not available in your region', 'https://press.example.net/', 'dead'],
+    ['a home page on another host', 'Example Daily News', 'home', 'https://news.example.org/', 'dead'],
+    ['a not-found page that mentions regions', 'Page Not Found', 'It may be restricted in your area', 'https://press.example.net/story', 'soft-404'],
+    ['a not-found title that ends in a region', 'Page not found or not available in your region', 'x', 'https://press.example.net/story', 'soft-404'],
+    ['a live story about regions', 'Why the film is not available in your country', 'x', 'https://press.example.net/story', 'ok'],
+  ])('does not take %s for a geo-block', async (_name, title, body, url, verdict) => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(html(title, body, 200, url)));
+    await expect(check('https://press.example.net/story')).resolves.toMatchObject({ verdict });
+  });
+
   it('flags sold-out only in product mode', async () => {
     const page = () => html('Tee', 'This item is sold out');
     vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => page()));

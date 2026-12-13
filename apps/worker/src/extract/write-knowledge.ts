@@ -20,6 +20,7 @@ import {
   FAN_SIGNAL_EXPIRY_DAYS,
   LIVE_THEORY_EXPIRY_DAYS,
 } from './expiry';
+import { factsAreClean } from './fact-redline';
 import { isMissingSignificanceColumn } from './daily-text-cap';
 import type { SignificanceVerdictRecord } from './significance-prompt';
 import { findTheoryMatch } from './theory-match';
@@ -230,7 +231,7 @@ export async function writeCurrentItem(
     summary: item.summary,
     detail: item.detail,
     imageUrl,
-    redlineOk: screen.ok,
+    redlineOk: screen.ok && factsAreClean(v2?.facts),
     ...(v2 ? { facts: v2.facts, sources: sources.map((s) => ({ name: s.outletName, url: s.url })) } : {}),
   });
   const held = v2?.holdReason ?? (quality.ok ? undefined : quality.reason);
@@ -327,11 +328,13 @@ export async function mergeNewFactsIntoOriginal(
   input: MergeIntoOriginalInput,
 ): Promise<{ redlineOk: boolean; holdReason?: string; targetWasHeld?: true; released?: true }> {
   const { data: current, error: readError } = await db.from('current_item')
-    .select('redline_ok, quality_hold_reason, retracted_at')
+    .select('redline_ok, quality_hold_reason, retracted_at, facts')
     .eq('id', originalId)
     .maybeSingle();
   if (readError) throw new Error(`mergeNewFactsIntoOriginal read failed: ${readError.message}`);
-  const state = current as { redline_ok?: boolean; quality_hold_reason?: string | null; retracted_at?: string | null } | null;
+  const state = current as { redline_ok?: boolean; quality_hold_reason?: string | null; retracted_at?: string | null; facts?: unknown[] | null } | null;
+  // Facts stay on the row unless the rewrite replaces them, so a merge that shows the row shows them too.
+  const storedFacts = state?.facts;
   const existingHold = state?.quality_hold_reason ?? null;
   const targetWasHeld = state?.redline_ok === false;
   const sources = unionSources(original.sources, input.duplicateSources);
@@ -356,7 +359,7 @@ export async function mergeNewFactsIntoOriginal(
     summary: rewriteSummary,
     detail: rewriteDetail,
     imageUrl: imageUrl ?? undefined,
-    redlineOk: rewriteScreen.ok,
+    redlineOk: rewriteScreen.ok && factsAreClean(input.mergedFacts ?? storedFacts),
     ...(hasRewrite && input.mergedFacts
       ? { facts: input.mergedFacts, sources: sources.map((s) => ({ name: s.outletName, url: s.url })) }
       : {}),
@@ -383,7 +386,7 @@ export async function mergeNewFactsIntoOriginal(
         summary,
         detail,
         imageUrl: imageUrl ?? undefined,
-        redlineOk: screen.ok,
+        redlineOk: screen.ok && factsAreClean(storedFacts),
       });
 
   const facts: Record<string, unknown> = {

@@ -1,4 +1,5 @@
 import { sameClaim } from './dedupe-shortlist';
+import { factRedline } from './fact-redline';
 import type { ExtractedFact } from './types';
 import type { ClusterSource } from './write-knowledge';
 
@@ -15,7 +16,7 @@ function stripId(fact: ExtractedFact): Omit<ExtractedFact, 'id'> {
 
 /** v2 merge: no prose is touched. The duplicate's facts that the original does
  * not already state (exact normalized claim or token Jaccard >= 0.8) are
- * appended to the original's facts (ids re-issued f1..fN), and sources are
+ * appended to the original's facts (ids re-issued f1..fN; an older fact that hits a redline is dropped), and sources are
  * unioned deduped by URL and by outlet. The caller re-runs the writer once
  * from `mergedFacts`. */
 export function mergeFactLists(
@@ -24,7 +25,7 @@ export function mergeFactLists(
   originalSources: readonly ClusterSource[],
   newSources: readonly ClusterSource[],
 ): MergedFactsResult {
-  const kept: Omit<ExtractedFact, 'id'>[] = originalFacts.map(stripId);
+  const kept: Omit<ExtractedFact, 'id'>[] = originalFacts.filter((fact) => !factRedline(fact)).map(stripId);
   const added: Omit<ExtractedFact, 'id'>[] = [];
   for (const fact of newFacts) {
     const rest = stripId(fact);
