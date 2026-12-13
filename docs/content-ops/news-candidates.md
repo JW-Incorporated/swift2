@@ -27,6 +27,14 @@ so far".
 
 Stories: 100
 
+## Kobe Bryant's 2019 Praise for Taylor Swift Resurfaces on Her Birthday
+
+- first seen: 2026-12-13 21:56 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A 2019 viral moment where Kobe Bryant praised Taylor Swift for embodying the 'Mamba Mentality' is making headlines again as it coincides with her 37th birthday. The acknowledgment highlights the impact of her persona in the entertainment industry.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/lifestyle/celebrities/2026/12/13/kobe-bryant-saw-the-mamba-mentality-in-taylor-swift-his-viral-praise-from-2019-resurfaces-on-her-37th-birthday.html
+
 ## BuzzFeed Explores Which Taylor Swift Album You Would Be
 
 - first seen: 2026-12-13 20:56 UTC | category: music | importance: 3
@@ -168,11 +176,12 @@ Stories: 100
 ## Taylor Swift's Attendance at Chiefs Game and Birthday Plans
 
 - first seen: 2026-12-13 11:56 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Reports suggest Taylor Swift may be in Cincinnati for the Chiefs game. Additionally, there are details about her birthday plans. No official confirmation of her attendance has been made yet.
 - sources:
   - [unverified] Diario AS — https://en.as.com/nfl/is-taylor-swift-in-cincinnati-for-the-chiefs-game-today-what-we-know-about-the-singers-birthday-plans-f202612-n/
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/13/will-taylor-swift-be-at-the-chiefs-vs-bengals-game-what-we-know-about-her-attendance-today.html
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-vs-bengals-175521027.html
 
 ## Swifties Call for Shutdown of Taylor Swift Snark Subreddit
 
@@ -234,9 +243,10 @@ Stories: 100
 ## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
 
 - first seen: 2026-12-13 05:37 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Travis Kelce's recent two-word comment on Instagram has led to speculation regarding Taylor Swift's potential pregnancy. Details remain unclear as fans discuss the implications of his remark.
 - sources:
+  - [established] Fox News — https://www.foxnews.com/outkick-sports/travis-kelce-scores-crucial-touchdown-taylor-swift-birthday-pregnancy-rumors-persist
   - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/music/news/did-travis-kelce-hint-at-taylor-swifts-pregnancy-nfl-stars-two-word-instagram-comment-on-a-podcast-clip-has-fans-divided/articleshow/136692323.cms
   - [unverified] WKYC — https://www.wkyc.com/video/entertainment/music/rock-hall/clevelands-rock-roll-hall-of-fame-celebrates-taylor-swifts-birthday/95-d3fbe58c-16eb-4269-b961-e6301e9af188
 
@@ -839,11 +849,3 @@ Stories: 100
 - summary: At the Academy Women's Luncheon, Taylor Swift and Jessica Alba showcased stylish black ensembles, highlighting their fashion sense at the event.
 - sources:
   - [unverified] HOLA — https://www.hola.com/us/celebrities/20261210940239/taylor-swift-jessica-alba-black-looks-academy-womens-luncheon-photos/
-
-## Clues Suggest Taylor Swift May Be Pregnant
-
-- first seen: 2026-12-10 21:25 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Reports suggest signs of an alleged pregnancy for Taylor Swift, including a size increase and ceasing her blonde hair dye. Additionally, she has been spotted knitting a baby blanket.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/10/the-definitive-clues-pointing-to-taylor-swift-s-alleged-pregnancy-she-s-gone-up-to-size-4-stopped-dyeing-her-hair-blonde-and-is-knitting-baby-blanket.html
