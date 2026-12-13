@@ -41,25 +41,38 @@ export function n4(input, now) {
   return res('N4', 'News', level, `News worker: newest cycle is ${ageText(hours)} old${late}; ${recent.length - failed} of the last ${recent.length} ${plural(recent.length, 'cycle', 'cycles')} ran ok${errs}`);
 }
 
+/** "name 5d, other 12d": the sources the newest cycle reported as down over 48h (-1 = never seen working). */
+function deadSourceText(map) {
+  if (!map || typeof map !== 'object') return '';
+  return Object.entries(map)
+    .map(([k, v]) => [k.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 60), num(v)])
+    .filter(([k]) => k)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([k, d]) => (d < 0 ? `${k} (no success on record)` : `${k} ${d}d`))
+    .join(', ');
+}
+
 export function n5(input) {
   const cycles = readCycles(input);
   if (!cycles?.length) return unknown('N5', 'Sources');
   const newest = cycles[cycles.length - 1].stats.sourcesPolled;
   if (typeof newest !== 'number' || !Number.isFinite(newest)) return unknown('N5', 'Sources');
+  const dead = deadSourceText(cycles[cycles.length - 1].stats.deadSources);
+  const down = dead ? `; no success in over 48h: ${dead}` : '';
   const lastTwo = cycles.slice(-T.N5_ZERO_RED_CYCLES);
   if (lastTwo.length === T.N5_ZERO_RED_CYCLES && lastTwo.every((c) => c.stats.sourcesPolled === 0)) {
     return res('N5', 'News', 'red', `News sources: 0 polled in each of the newest ${T.N5_ZERO_RED_CYCLES} cycles`);
   }
   if (cycles.length < T.N5_MIN_CYCLES) {
-    return res('N5', 'News', 'green', `News sources: ${newest} polled in the newest cycle; baseline still filling (${cycles.length} of ${T.N5_MIN_CYCLES} cycles)`);
+    return res('N5', 'News', dead ? 'yellow' : 'green', `News sources: ${newest} polled in the newest cycle; baseline still filling (${cycles.length} of ${T.N5_MIN_CYCLES} cycles)${down}`);
   }
   const earlier = cycles.slice(0, -1).map((c) => c.stats.sourcesPolled).filter((v) => typeof v === 'number' && Number.isFinite(v));
   const base = earlier.length ? median(earlier) : newest;
   const warned = cycles.slice(-T.N5_RECENT).filter((c) => num(c.stats.sourceWarnings) > 0).length;
   const drop = base >= T.N5_MIN_MEDIAN && newest < T.N5_DROP_SHARE * base;
-  const level = drop || warned >= T.N5_WARNINGS_YELLOW ? 'yellow' : 'green';
+  const level = dead || drop || warned >= T.N5_WARNINGS_YELLOW ? 'yellow' : 'green';
   const warns = warned >= T.N5_WARNINGS_YELLOW ? `; ${warned} of the last ${T.N5_RECENT} cycles had source warnings` : '';
-  return res('N5', 'News', level, `News sources: ${newest} polled in the newest cycle (median ${base} over ${earlier.length} earlier cycles)${warns}`);
+  return res('N5', 'News', level, `News sources: ${newest} polled in the newest cycle (median ${base} over ${earlier.length} earlier cycles)${warns}${down}`);
 }
 
 const sumOf = (cycles, key) => cycles.reduce((s, c) => s + num(c.stats[key]), 0);

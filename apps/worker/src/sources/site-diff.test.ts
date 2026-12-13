@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { detectCountdownTarget, fetchSiteDiff, hashHtml, siteHasCountdown, type SiteDiffSnapshotStore } from './site-diff';
+import { commitSiteDiff, detectCountdownTarget, fetchSiteDiff, hashHtml, siteHasCountdown, type SiteDiffSnapshotStore } from './site-diff';
 import type { NewsSourceRow } from './types';
 
 function textResponse(body: string, ok = true, status = 200): Response {
@@ -80,6 +80,7 @@ describe('fetchSiteDiff', () => {
     const fetchImpl = vi.fn().mockResolvedValueOnce(textResponse('<html>hello</html>'));
     const items = await fetchSiteDiff(SOURCE, store, fetchImpl);
     expect(items).toEqual([]);
+    await commitSiteDiff(SOURCE.id, store);
     expect(store.hash).toBe(hashHtml('<html>hello</html>'));
   });
 
@@ -120,11 +121,16 @@ describe('fetchSiteDiff', () => {
     expect(items[0]!.countdownTargetAt).toBe(new Date(future).toISOString());
   });
 
-  it('always persists the new hash, even when no item is emitted', async () => {
+  it('reports the same change again until it is committed, then goes quiet', async () => {
     const store = fakeStore(hashHtml('<html>old</html>'));
-    const fetchImpl = vi.fn().mockResolvedValueOnce(textResponse('<html>same as old but hashed differently? no.</html>'));
-    await fetchSiteDiff(SOURCE, store, fetchImpl);
-    expect(store.hash).toBe(hashHtml('<html>same as old but hashed differently? no.</html>'));
+    const fetchImpl = vi.fn(async () => textResponse('<html>new merch</html>'));
+    const first = await fetchSiteDiff(SOURCE, store, fetchImpl);
+    const retried = await fetchSiteDiff(SOURCE, store, fetchImpl);
+    expect(retried).toHaveLength(1);
+    expect(retried[0]!.externalId).toBe(first[0]!.externalId);
+    await commitSiteDiff(SOURCE.id, store);
+    expect(store.hash).toBe(hashHtml('<html>new merch</html>'));
+    expect(await fetchSiteDiff(SOURCE, store, fetchImpl)).toEqual([]);
   });
 
   it('throws when config.url is missing', async () => {

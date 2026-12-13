@@ -28,3 +28,12 @@ describe('ci.yml build-content lane', () => {
     expect(steps.some((s) => s.run === 'npx eslint supabase')).toBe(true);
   });
 });
+
+describe('ci.yml dependency-downgrade guard', () => {
+  it('judges a push against the main it replaced and a pull request against live main', () => {
+    const steps: { name?: string; run?: string; env?: Record<string, string> }[] = ci.jobs['build-full'].steps;
+    const guard = steps.find((s) => s.run?.includes('check:no-downgrade'));
+    expect(guard?.env?.DOWNGRADE_BASE).toBe("${{ github.event_name == 'push' && github.event.before || 'main' }}");
+    expect(guard?.run).toContain('git fetch --no-tags --depth=1 origin "$DOWNGRADE_BASE"');
+  });
+});
