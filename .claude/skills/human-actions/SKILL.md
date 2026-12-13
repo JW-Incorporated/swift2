@@ -62,8 +62,11 @@ under its heading, next to `ha filed`:
 <!-- ha verify: <kind> <args> -->
 ```
 
-Kinds (fixed set, no shell): `secret-exists <NAME>` · `variable-equals <NAME>
-<VALUE>` · `pr-merged <N>` · `issue-closed <N>` · `workflow-green <file.yml>`.
+Kinds (fixed set, no shell): `secret-exists <NAME>` (repo secret) or
+`secret-exists <NAME> <environment>` · `variable-equals <NAME> <VALUE>` ·
+`pr-merged <N>` · `pr-closed <N> [N…]` (each merged or closed) ·
+`issue-closed <N>` · `workflow-green <file.yml>` (latest real run on main; add
+` pull_request_target` for a workflow that only runs on that event).
 `scripts/human-actions/auto-close.mjs` runs hourly (marjorie-status.yml job
 `autoclose`); when the check passes it closes the item through the rolling close
 PR with the ledger note `auto-closed: <check> passed <date>` — no owner reply
