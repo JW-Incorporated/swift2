@@ -467,5 +467,67 @@
   "https://i.guim.co.uk/img/media/23e35ad4f38a7f35a890c78d9be910a7561ffa3c/266_0_1292_1034/master/1292.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=a8dd2ca9652858f5b9aee5a363b441f9": {
     "ok": false,
     "why": "A Guardian logo covers the corner"
+  },
+  "https://i.ytimg.com/vi/D1Xr-JFLxik/hqdefault.jpg": {
+    "ok": false,
+    "why": "Only 480 by 360 pixels"
+  },
+  "https://upload.wikimedia.org/wikipedia/en/8/82/Taylor_Swift_-_Beautiful_Ghosts.png": {
+    "ok": false,
+    "why": "The single cover at only 300 by 300 pixels"
+  },
+  "https://i.ytimg.com/vi/trIjpVH8h88/maxresdefault.jpg": {
+    "ok": false,
+    "why": "Vevo logo, and Taylor is not in it"
+  },
+  "https://akns-images.eonline.com/eol_images/Entire_Site/2014823/rs_634x1024-140923101708-634.Taylor-Swift-Olivia-Benson-JR-92314.jpg": {
+    "ok": true,
+    "why": "Taylor on the street with the kitten on her arm",
+    "stories": [
+      "carrying-kitten-olivia-benson-down-the-street-without-a-cat-carrier"
+    ]
+  },
+  "https://www.thewrap.com/wp-content/uploads/2026/09/taylor-swift-mariska-hargitay-emmys.jpg": {
+    "ok": false,
+    "why": "NBC and Peacock logos"
+  },
+  "https://www.justjared.com/wp-content/uploads/2026/09/taylor-swift-instagram-story-01.jpg": {
+    "ok": false,
+    "why": "A phone screenshot full of text"
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/AndrewLloydWebber3_%28cropped%29.png/960px-AndrewLloydWebber3_%28cropped%29.png": {
+    "ok": false,
+    "why": "Andrew Lloyd Webber alone; Taylor is not in it",
+    "stories": [
+      "showgirl-andrew-lloyd-webber-ophelia-praise"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg/1280px-John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg": {
+    "ok": false,
+    "why": "A painting; Taylor is not in it",
+    "stories": [
+      "showgirl-andrew-lloyd-webber-ophelia-praise"
+    ]
+  },
+  "https://assets1.cbsnewsstatic.com/hub/i/r/2026/07/04/dcbf1e43-644d-45c1-9fd7-712be991cd59/thumbnail/620x403/8012c5092c88e86e560c7d3b3cb2ca54/gettyimages-2283939355.jpg": {
+    "ok": true,
+    "why": "The screen outside Madison Square Garden says \"JUST&T MARRIED!\" that night",
+    "stories": [
+      "msg-wedding"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Phil_Collins_-_Royal_Albert_Hall_-_Wednesday_7th_June_2017_PhilCollinsRAH070617-20_%2835255872705%29.jpg/1280px-Phil_Collins_-_Royal_Albert_Hall_-_Wednesday_7th_June_2017_PhilCollinsRAH070617-20_%2835255872705%29.jpg": {
+    "ok": false,
+    "why": "Phil Collins in 2017; Taylor is not in it",
+    "stories": [
+      "phil-collins-white-horse-blown-away"
+    ]
+  },
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Phil_Collins%2C_2025_for_%22Eras%22.jpg/960px-Phil_Collins%2C_2025_for_%22Eras%22.jpg": {
+    "ok": false,
+    "why": "Phil Collins alone; Taylor is not in it",
+    "stories": [
+      "phil-collins-white-horse-blown-away"
+    ]
   }
 }

@@ -31,18 +31,20 @@ export function createEngine({ archive, vocabulary, live = [], clues = [], threa
     const { score, parts, main, others } = scorePair(older, newer, links, context);
     if (!main) return null;
     const sentence = sentenceFor(main, older, newer);
-    const pair = { older, newer, score, parts, link: main, others, sentence };
+    const headlineNames = [...mentionsOf(newer).values()].filter(({ field }) => field === 'title').map(({ name }) => name);
+    const pair = { older, newer, score, parts, link: main, others, sentence, headlineNames };
     const used = recentUse(older, posts);
     const waiting = recentUse(newer, posts.filter(({ queued }) => queued));
     if (older.hold) return { ...pair, refused: `the older story is held: ${older.hold}` };
     if (newer.hold) return { ...pair, refused: `the new story is held: ${newer.hold}` };
     if (used) return { ...pair, refused: `the older story is in a post of the last 60 days or in the queue (${used})` };
     if (waiting) return { ...pair, refused: `the new story is in the queue already (${waiting})` };
-    const bare = [['older', older], ['new', newer]].find(([, { photo }]) => !photo);
-    if (bare) return { ...pair, refused: `the ${bare[0]} story has no photo we may use` };
     if (score < BAR) return { ...pair, refused: `below the bar (${score} of ${BAR})` };
     const problems = factGate({ sentence, link: main, older, newer });
-    return problems.length ? { ...pair, refused: `fact gate: ${problems.join('; ')}` } : { ...pair, refused: null };
+    if (problems.length) return { ...pair, refused: `fact gate: ${problems.join('; ')}` };
+    const bare = [['older', older], ['new', newer]].find(([, { photo }]) => !photo);
+    if (bare) return { ...pair, refused: `the ${bare[0]} story has no photo we may use` };
+    return { ...pair, refused: null };
   }
 
   /** `{ pairs, refused }` for one new story, each best first. */
@@ -56,7 +58,8 @@ export function createEngine({ archive, vocabulary, live = [], clues = [], threa
 
 /**
  * The best set over many new stories: no older story twice, no name twice, and one pair for
- * one piece of news (the live item and the vault story of the same event are one).
+ * one piece of news (the live item and the vault story of the same event are one, and so are two
+ * headlines about one awards night).
  */
 export function pickSet(pairs, limit = Infinity) {
   const picked = [];
@@ -74,6 +77,7 @@ export function pickSet(pairs, limit = Infinity) {
   return picked;
 }
 
-/** Two pairs tell the same news when their new stories are days apart and their older ones share the event. */
+/** Two pairs tell the same news when their new stories are days apart, and their headlines share a name or their older stories the event. */
 const sameNews = (a, b) =>
-  Math.abs(daysBetween(a.newer.date, b.newer.date)) <= SAME_EVENT_DAYS && Math.abs(daysBetween(a.older.date, b.older.date)) <= SAME_EVENT_DAYS;
+  Math.abs(daysBetween(a.newer.date, b.newer.date)) <= SAME_EVENT_DAYS &&
+  (Math.abs(daysBetween(a.older.date, b.older.date)) <= SAME_EVENT_DAYS || a.headlineNames.some((name) => b.headlineNames.includes(name)));

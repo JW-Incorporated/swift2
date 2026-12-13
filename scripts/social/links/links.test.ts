@@ -1,36 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine, pickSet } from './engine.mjs';
-import { factGate } from './fact-gate.mjs';
+import { live, vault, type Fields } from './fixtures/stories';
 import { statedYears } from './links.mjs';
-import { recentUse } from './recent-use.mjs';
-import { BAR } from './score.mjs';
-import { liveStory, loadArchive, vaultStory } from './stories.mjs';
 import { gapLabel, quotable } from './text.mjs';
-import { blockedTopic } from './topics.mjs';
-import { buildVocabulary, loadSongs, mentions } from './vocabulary.mjs';
+import { buildVocabulary, mentions } from './vocabulary.mjs';
 
 const vocabulary = buildVocabulary(['Our Song', 'Clean', 'All Too Well', 'White Horse']);
-
-type Fields = Record<string, unknown>;
-const vault = (slug: string, date: string, title: string, { snippet = '', context = '', ...rest }: Fields = {}) => {
-  const [year, month, day] = date.split('-').map(Number);
-  return vaultStory({
-    id: `vault-${slug}`,
-    slug,
-    eraId: 'x',
-    item: {
-      year, month, day, title, snippet, category: 'music',
-      moment: { context, sources: [{ outlet: 'AP', url: 'https://apnews.com/a' }], photos: [{ url: 'https://img.example/p.jpg', credit: 'AP' }] },
-      ...rest,
-    },
-  });
-};
-const live = (fields: Fields = {}) =>
-  liveStory({
-    id: 'live-1', observedOn: '2026-11-08', headline: 'Taylor seen with Karlie Kloss at Arrowhead', summary: '', detail: '', status: 'reported',
-    confidence: 'reputable_reporting', redlineOk: true, entities: ['Karlie Kloss'], mediaKind: 'image', imageUrl: 'https://img.example/n.jpg',
-    sources: [{ name: 'People', url: 'https://people.com/a' }], ...fields,
-  });
 
 const meets = vault('meets-kloss', '2013-11-13', "Meets Karlie Kloss at the Victoria's Secret Fashion Show");
 const engineWith = (archive: unknown[], options: Fields = {}) => createEngine({ archive, vocabulary, ...options });
@@ -44,7 +19,7 @@ describe('finding a pair', () => {
     const { pair } = only([meets], live());
     expect(pair.link).toMatchObject({ type: 'person', name: 'Karlie Kloss', evidence: { old: { field: 'title' }, new: { field: 'title' } } });
     expect(pair.sentence).toBe(
-      'The first Karlie Kloss story in our archive is “Meets Karlie Kloss at the Victoria’s Secret Fashion Show” (November 13, 2013); about 13 years later comes “Taylor seen with Karlie Kloss at Arrowhead” (reported November 8, 2026).',
+      'The first Karlie Kloss story in our archive is “Meets Karlie Kloss at the Victoria’s Secret Fashion Show” (November 13, 2013); about 13 years later comes “Taylor seen with Karlie Kloss at Arrowhead” (reported by People, November 8, 2026).',
     );
   });
 
@@ -102,90 +77,33 @@ describe('finding a pair', () => {
     const engine = engineWith([meets, vault('trip', '2014-03-06', 'On the road with Karlie Kloss')]);
     expect(pickSet([live(), again].flatMap((story) => engine.pairsFor(story).pairs))).toHaveLength(1);
   });
-});
 
-describe('stories that may not be used', () => {
-  it.each([
-    ['a rumour', live({ status: 'rumor' }), 'unconfirmed (rumor)'],
-    ['a row the redline check did not clear', live({ redlineOk: false }), 'withdrawn or not cleared'],
-    ['a retracted row', live({ retractedAt: '2026-11-09' }), 'withdrawn or not cleared'],
-    ['a story only a gossip outlet stands behind', live({ sources: [{ name: 'TMZ', url: 'https://www.tmz.com/a' }] }), 'only refused outlets as sources'],
-    ['an unconfirmed vault story', vault('u', '2026-08-09', 'A dinner with Karlie Kloss', { confidence: 'plausible' }), 'unconfirmed (plausible)'],
-    ['a story told by another', vault('c', '2026-08-09', 'A dinner with Karlie Kloss', { coveredBy: 'x' }), 'told by another story (x)'],
-  ])('holds %s', (_name, story, reason) => {
-    expect(story.hold).toBe(reason);
-    expect(only([meets], story).pair).toBeUndefined();
+  it('picks one pair for one awards night, whatever the two headlines are about', () => {
+    const archive = [vault('song', '2007-12-22', '"Our Song" hits number one'), vault('award', '2009-11-11', 'Entertainer of the Year at the CMAs', { significance: 'defining' })];
+    const sings = live({ id: 'a', observedOn: '2026-11-18', headline: 'Taylor sings "Our Song" at the CMAs' });
+    const gives = live({ id: 'b', observedOn: '2026-11-19', headline: 'Taylor returns to the CMAs after 17 years to give an award' });
+    const engine = engineWith(archive);
+    const pairs = [sings, gives].flatMap((story) => engine.pairsFor(story).pairs);
+    expect(new Set(pairs.map(({ older }: { older: { id: string } }) => older.id)).size).toBe(2);
+    expect(pickSet(pairs)).toHaveLength(1);
   });
 
-  it('drops a photo a refused outlet supplied or is credited with', () => {
-    expect(live({ imageUrl: 'https://imagez.tmz.com/x.jpg' }).photo).toBeNull();
-    const credited = vault('p', '2014-01-01', 'A walk', { moment: { sources: [{ outlet: 'AP', url: 'https://apnews.com/a' }], photos: [{ url: 'https://img.example/p.jpg', credit: 'via Us Weekly' }] } });
-    expect(credited.photo).toBeNull();
-  });
-
-  it('marks a picture our credit says is of another night', () => {
-    const photoOf = (credit: string) => vault('p', '2014-01-01', 'A walk', { moment: { sources: [{ outlet: 'AP', url: 'https://apnews.com/a' }], photos: [{ url: 'https://img.example/p.jpg', credit }] } }).photo;
-    expect(photoOf('Wikimedia Commons (archival, era context; not the tour)').standIn).toBe(true);
-    expect(photoOf('Kevin Mazur/Getty Images').standIn).toBe(false);
-  });
-
-  it.each([
-    ['A quiet dinner with Harry Styles', 'music', 'past relationship'],
-    ['The call with Kanye West', 'music', 'feud'],
-    ['A fan died at the show', 'tour', 'grief or violence'],
-    ['The lawsuit is thrown out', 'business', 'legal dispute'],
-    ['An endorsement before the election', 'business', 'politics'],
-    ['A selfie with Prince William and Prince George', 'tour', 'children'],
-    ['Taylor and Travis marry', 'relationship', null],
-  ])('%s -> %s', (title, category, reason) => {
-    expect(blockedTopic({ title, lead: '', category })).toBe(reason);
-  });
-
-  it('refuses an older story we posted lately, by link, campaign or words', () => {
-    const post = { item: null, campaign: 'a', words: new Set<string>() };
-    expect(recentUse(meets, [{ ...post, item: 'meets-kloss' }])).toBe('a');
-    expect(recentUse(meets, [{ ...post, campaign: 'then-now:meets-kloss' }])).toBe('then-now:meets-kloss');
-    expect(recentUse(meets, [{ ...post, words: new Set(['karlie', 'kloss', 'victoria', 'secret', 'fashion']) }])).toBe('a');
-    expect(recentUse(meets, [{ ...post, words: new Set(['karlie', 'kloss']) }])).toBeNull();
-    expect(only([meets], live(), { posts: [{ ...post, item: 'meets-kloss' }] }).refused.refused).toMatch(/posted in the last 60 days/);
-  });
-});
-
-describe('the fact gate', () => {
-  const { pair } = only([meets], live());
-  const check = (sentence: string) => factGate({ ...pair, sentence });
-
-  it('passes the engine’s own sentence', () => expect(check(pair.sentence)).toEqual([]));
-
-  it.each([
-    ['a changed date', 'November 13, 2013', 'November 14, 2013'],
-    ['a live date told as an event date', 'reported November 8', 'November 8'],
-    ['a changed distance', 'about 13 years', 'about 15 years'],
-    ['a name neither story has', 'later comes', 'later, with Gigi Hadid, comes'],
-    ['a number neither story has', 'later comes', 'and 40 parties later comes'],
-    ['a number written as a word', 'later comes', 'and twelve parties later comes'],
-    ['an order nobody counted', 'later comes', 'later she is back for the first time:'],
-    ['a record nobody sourced', 'later comes', 'later comes the most watched:'],
-    ['an altered headline', 'Meets Karlie Kloss at', 'Befriends Karlie Kloss at'],
-  ])('refuses %s', (_name, from, to) => {
-    expect(pair.sentence).toContain(from);
-    expect(check(pair.sentence.replace(from, to))).not.toEqual([]);
-  });
-
-  it('refuses "the first ... in our archive" when the count does not say so', () => {
-    const link = { ...pair.link, standing: { first: false, last: false } };
-    expect(factGate({ ...pair, link })).not.toEqual([]);
+  it('follows a clue only to the story the clue note is about, not to another about the same album', () => {
+    const radio = vault('radio', '2022-10-21', 'A six-night Midnights takeover');
+    const clip = vault('clip', '2023-01-27', 'The Lavender Haze video', { snippet: 'She released it at midnight.' });
+    const clue = { title: 'The trailer', confirmed: true, plant: { date: '2022-10-20', eraId: 'midnights', what: 'A trailer on Thursday night showed Midnights visuals.' }, payoff: { date: '2023-01-27', eraId: 'midnights', what: 'She released the Lavender Haze video.' } };
+    expect(engineWith([radio], { clues: [clue] }).pairsFor(clip)).toEqual({ pairs: [], refused: [] });
   });
 });
 
 describe('reading names and dates', () => {
   const found = (title: string) => [...mentions({ title, lead: '', body: '' }, vocabulary).keys()];
 
-  it('takes a short song title only in quotes or at the head of a headline', () => {
-    expect(found('Our Song becomes her first No. 1')).toEqual(['Our Song']);
+  it('takes a short song title only in quotes', () => {
+    expect(found('Our Song becomes her first No. 1')).toEqual([]);
     expect(found("She sang a bit of 'Our Song'")).toEqual(['Our Song']);
     expect(found('Clean lines and a red lip')).toEqual([]);
-    expect(found('Clean, and the storm')).toEqual(['Clean']);
+    expect(found('Clean, and the storm')).toEqual([]);
   });
 
   it('reads the longest name, not a shorter one inside it', () => {
@@ -205,19 +123,5 @@ describe('reading names and dates', () => {
 
   it('sets quotes inside a headline as single quotes', () => {
     expect(quotable('The "Blank Space" castle, and Taylor\'s view.')).toBe('The ‘Blank Space’ castle, and Taylor’s view');
-  });
-});
-
-describe('the real archive', () => {
-  it('gives only pairs above the bar whose sentence passes the gate, and no held story', async () => {
-    const [archive, songs] = await Promise.all([loadArchive(undefined), loadSongs()]);
-    const engine = createEngine({ archive, vocabulary: buildVocabulary(songs) });
-    const pairs = archive.filter(({ date }) => date.year >= 2026).flatMap((story) => engine.pairsFor(story).pairs);
-    expect(pairs.length).toBeGreaterThan(0);
-    for (const pair of pairs) {
-      expect(pair.score).toBeGreaterThanOrEqual(BAR);
-      expect([pair.older.hold, pair.newer.hold]).toEqual([null, null]);
-      expect(factGate(pair)).toEqual([]);
-    }
   });
 });
