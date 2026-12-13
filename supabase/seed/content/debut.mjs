@@ -854,12 +854,16 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'She told the story herself on Ellen that November: "He broke up with me over the phone in 25 seconds when I was 18" — then, after checking the call log, revised the count to 27. The composure was the point of the bit: "When I find that person that is right for me... I\'m not even going to remember the boy who broke up with me over the phone."\n\nFearless arrived that same month carrying "Forever & Always," written about watching the relationship fade — and she also told Us Weekly he\'d left for Camilla Belle ("That\'s why we broke up — because he met her"). A decade on, she recanted the takedown on the same couch, calling it "the most rebellious thing" she did as a teenager; the two eventually landed back at friendship.',
+          'She told the story herself on Ellen that November: "He broke up with me over the phone in 25 seconds when I was 18" — then, after checking the call log, revised the count to 27. The composure was the point of the bit: "When I find that person that is right for me... I\'m not even going to remember the boy who broke up with me over the phone."\n\nFearless arrived that same month carrying "Forever & Always," written about watching the relationship fade — and she also said he\'d left for Camilla Belle ("That\'s why we broke up — because he met her"). A decade on, she recanted the takedown on the same couch, naming it as the most rebellious thing she did as a teenager ("That was too much. I was 18"); the two eventually landed back at friendship.',
         sources: [
           { outlet: 'Just Jared', url: 'https://www.justjared.com/2008/11/06/joe-jonas-taylor-swift-phone-call-dump/' },
           {
-            outlet: 'Yahoo Entertainment',
-            url: 'https://www.yahoo.com/entertainment/taylor-swift-joe-jonas-ups-175948631.html',
+            outlet: 'Bustle',
+            url: 'https://www.bustle.com/articles/173309-camilla-belle-taylor-swifts-history-goes-all-the-way-back-to-that-joe-jonas-breakup',
+          },
+          {
+            outlet: 'E! News',
+            url: 'https://www.eonline.com/news/1041558/taylor-swift-s-most-rebellious-act-involves-ex-joe-jonas-but-it-s-not-what-you-think',
           },
         ],
         // Photo-enrichment pass (2026-07-18, #762): added a freely licensed
@@ -1491,21 +1495,6 @@ export default {
             sourceTier: 'tabloid',
             // Lifecycle re-checks: 2026-08-14 kept live (anniversary ahead, Aug 7
             // restock signal); 2026-10-22 still unannounced; 2026-11-12 faded.
-            lastCheckedOn: '2026-11-12',
-          },
-          {
-            // Rumor Desk 2026-08-09: a more concrete signal than the earlier
-            // easter-egg reads — an inventory-restock flag — but sourced to a
-            // fan-run tracking bot and a tabloid write-up, not to Taylor. Same
-            // forward-looking debut-re-record question, fresh data point.
-            claim:
-              'A fan-run inventory bot ("Taylor Swift Store Updates") flagged ~250,000 vinyl records restocked in Taylor\'s webstore warehouse — with per-unit weights suggesting multi-LP sets — which fans and tabloids read as a sign the finished re-recording of her 2006 debut could arrive around its 20th anniversary on Oct 24, 2026. A Target listing briefly showed SEO text for a "Taylor Swift 20" set.',
-            reportedBy: 'Radar Online (Alex West), via AOL',
-            reportedOn: '2026-08-07',
-            status: 'faded',
-            url: 'https://www.aol.com/articles/taylor-swift-allegedly-restocks-250-200000000.html',
-            note: 'Sourced to a fan-bot and a tabloid write-up; Taylor and her team said nothing. The re-recording is on record as finished (May 2025 letter). Faded 2026-11-12: the Oct 24 anniversary passed with a website tribute and no release, and none followed. Reported August 2026, never confirmed or denied. No location.',
-            sourceTier: 'tabloid',
             lastCheckedOn: '2026-11-12',
           },
           {

@@ -613,7 +613,6 @@ export default {
     'vault-tloas-back-at-arrowhead-with-caitlin-clark-nine-days-after-her-alb': 'arrowhead-caitlin-clark-october',
     'vault-tloas-the-black-dog-still-nobody-knows-what-the-songs-about-she-sa': 'black-dog-still-nobody-knows',
     'vault-tloas-stevie-knicks-courtside-the-garden-three-weeks-before-the-we': 'stevie-knicks-nba-finals-game-4',
-    'vault-tloas-a-tented-lawn-in-rhode-island-two-weeks-before-the-wedding': 'watch-hill-bachelorette-weekend',
     'vault-tloas-the-ts13-whispers-begin-a-late-studio-night-and-a-record-in-': 'showgirl-ts13-whispers',
     'vault-tloas-taylor-and-travis-marry-at-madison-square-garden': 'msg-wedding',
     'vault-tloas-childrens-mercy-patients-design-a-tribute-wedding-gown-for-t': 'showgirl-childrens-mercy-tribute-gown',
@@ -842,8 +841,16 @@ export default {
     'vault-ttpd-a-rare-public-reunion-in-philadelphia': 'a-rare-public-reunion-in-philadelphia',
     'vault-ttpd-a-sequined-gucci-set-for-a-masters-buyback-dinner-with-selen': 'a-sequined-gucci-set-for-a-masters-buyback-dinner-with-selena-gomez',
     'vault-ttpd-a-crystal-embellished-area-tracksuit-at-the-stanley-cup-fina': 'a-crystal-embellished-area-tracksuit-at-the-stanley-cup-final',
-    'vault-ttpd-a-quiet-fourth-of-july-at-montanas-yellowstone-club': 'a-quiet-fourth-of-july-at-montanas-yellowstone-club',
     'vault-ttpd-first-public-outing-since-the-engagement-at-a-college-footba': 'first-public-outing-since-the-engagement-at-a-college-football-game',
   },
-  gone: {},
+  // Withdrawn 2026-12-12: both stories came from a gossip tabloid and nothing
+  // established ever stood them up (docs/decisions.md 2026-12-12, "The vault
+  // drops gossip outlets"). A withdrawn story's slug and its old id both stay
+  // here for good.
+  gone: {
+    'watch-hill-bachelorette-weekend': { on: '2026-12-12', reason: 'It rested on a gossip report that no established outlet stood behind.', era: 'tloas' },
+    'vault-tloas-a-tented-lawn-in-rhode-island-two-weeks-before-the-wedding': { on: '2026-12-12', reason: 'It rested on a gossip report that no established outlet stood behind.', era: 'tloas' },
+    'a-quiet-fourth-of-july-at-montanas-yellowstone-club': { on: '2026-12-12', reason: 'It rested on a gossip report that no established outlet stood behind.', era: 'ttpd' },
+    'vault-ttpd-a-quiet-fourth-of-july-at-montanas-yellowstone-club': { on: '2026-12-12', reason: 'It rested on a gossip report that no established outlet stood behind.', era: 'ttpd' },
+  },
 };

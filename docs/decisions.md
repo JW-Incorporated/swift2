@@ -286,6 +286,28 @@ Both hits are false alarms. The second costs a whole story.
 
 ---
 
+## 2026-12-12 — The vault drops gossip outlets: no refused outlet as a row link, source, rumour or photo credit
+
+**Why.** The entry below left curated vault content untouched. The owner's rule is that a gossip tabloid is never a source, and on 2026-12-12 the vault broke it in three places: 43 stories cited a refused outlet (13 as the story's own link), 14 rumour entries rested on one, and 26 photo credits named one.
+
+**Decision (Claude, reversible; applies the owner's rule).**
+
+- **The gate.** `npm run validate:content` fails when a seed row uses an outlet on `packages/shared/src/refused-outlets.ts` as its `sourceUrl`, as a source (`url`, `outlet` or `publisher`), in a rumour (`reportedBy`, `url`, `claim`, `note`, or its resolution), or in a photo credit. `scripts/lib/refused-outlet-gate.mjs` imports the shared list and holds no names of its own. A copy carried by Yahoo or AOL counts when its label names the outlet ("Us Weekly (via AOL)").
+- **Stories.** 41 stories lost the citation. Every detail that only the tabloid carried went with it. Where the tabloid was the story's own link, the link now points at a page read on 2026-12-12.
+- **Withdrawn.** Two private-life stories had nothing established behind them: the Watch Hill tent weekend and the Yellowstone Club Fourth of July. Both rows are deleted and their slugs and old ids are in the ledger's `gone` list (`supabase/seed/story-ledger.mjs`).
+- **Rumours.** 12 entries are removed because no established outlet reported the claim independently; a site repeating the tabloid's report does not count. One is kept, re-sourced to The Irish Times (Paul McCartney at the reception). One more went with a withdrawn story.
+- **Photo credits.** The 26 credits stay: what to do with each photo is the owner's call. They are listed in `REFUSED_CREDIT_LEGACY` (20 lines), which can only shrink, and a new credit of that kind fails the build.
+
+**Where the line is.** Only the shared list is enforced. New York Post, Reality Tea, Just Jared and Deuxmoi are not on it, and stories citing them are unchanged. The gate does not read a story's title, summary or body text, and it does not look at where a photo is hosted (27 photos are served from a refused outlet's site).
+
+**Links by another road (added in review, same day).** The shared list now reads three more kinds of link as the outlet's own, for the seed gate and for the news worker alike: a copy kept by an archive or cache whose address names the page (`web.archive.org/web/.../https://www.tmz.com/...`, archive.ph and its sister sites, Google's cache), a link written without `https://`, and Page Six under the New York Post's address (`nypost.com/pagesix/`; the rest of the Post is unchanged). An archive's short link (`archive.ph/AbCdE`) names no page and cannot be read. "Mail on Sunday" joins the Daily Mail's names. "Radar" alone does not join Radar Online's: it would also refuse "Under the Radar", a music magazine.
+
+**Known limits.** A refused outlet's article republished under Yahoo's or AOL's own name cannot be recognised by the gate; three such sources were found by reading the page and removed. Three headlines named a detail that went with the tabloid and were rewritten to what the remaining sources say (the SNL cameo, the watermarked invitations, the TS13 whispers); each story keeps its slug, and its old id was already an alias in the ledger, so every old link still opens. Five other stories named a refused outlet in their text: four no longer do, and the fifth (the Elizabeth Taylor song, which says a detail traces to Daily Mail reporting) waits on the owner.
+
+**Reversal.** Revert the PR. To bring a withdrawn story back, restore its row and its alias and remove its two `gone` lines in the same change.
+
+---
+
 ## 2026-12-12 — Gossip outlets are never a news source: one refused list, applied when loading and when serving
 
 **Why.** The owner's rule is no gossip-site sourcing. The code only kept those outlets out of the `established` list, so they still counted as unverified sources: they could be one of the two hosts that clear the floor, their text reached the writer, and merges added them to the card. On 2026-12-12 three live items credited Page Six or Us Weekly.

@@ -41,7 +41,7 @@ B. SOURCE NEW CLAIMS -- THE MAIN EVENT THIS RUN. Read `content.hot-thin-topic` f
    gh api repos/JW-Incorporated/swift2/contents/docs/content-ops/news-candidates.md?ref=news-digest --jq .content | base64 -d
    Add them as `rumors` entries with claim, reportedBy, reportedOn, status 'unconfirmed', url, sourceTier (official|established|tabloid|social), lastCheckedOn, and locationSpecificity when a location is involved. AIM FOR BREADTH: spread across several moments and eras rather than piling more onto the wedding page, which already has 7.
 
-STILL REFUSED: claims with no truth value ('X joked he wasn't invited' can never resolve, so the lifecycle can never retire it), third parties' private lives, anything unattributable, anything hitting a redline.
+STILL REFUSED: any claim whose reporter is on packages/shared/src/refused-outlets.ts (TMZ, Page Six, Daily Mail, Us Weekly and the rest) or a site repeating that outlet's report, since validate:content fails it; claims with no truth value ('X joked he wasn't invited' can never resolve, so the lifecycle can never retire it), third parties' private lives, anything unattributable, anything hitting a redline.
 
 IF A SOURCE WILL NOT FETCH, retry with a browser User-Agent before calling it unverifiable -- many outlets 403 default fetchers while serving browsers fine:
   curl -sL --max-time 25 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36' '<url>'
