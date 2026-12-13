@@ -6,13 +6,11 @@ import {
   evaluate,
 } from './routine-vault-run-check.mjs';
 
-type RunExtra = { event?: string; headBranch?: string; url?: string };
+type RunExtra = { noop?: boolean; url?: string };
 
 const run = (createdAt: string, conclusion: string | undefined, extra: RunExtra = {}) => ({
   createdAt,
   conclusion,
-  event: 'schedule',
-  headBranch: 'main',
   url: `https://github.com/JW-Incorporated/swift2/actions/runs/${createdAt}`,
   ...extra,
 });
@@ -20,8 +18,8 @@ const run = (createdAt: string, conclusion: string | undefined, extra: RunExtra 
 const NOW = '2026-09-12T18:00:00Z';
 
 describe('evaluate', () => {
-  it('reports no-data (an alarm, not a silent pass) when there is no scheduled run at all', () => {
-    const result = evaluate({ runs: [run('2026-09-10T00:00:00Z', 'success', { event: 'workflow_dispatch' })], now: NOW });
+  it('reports no-data (an alarm, not a silent pass) when the only run is a no-op backup cron', () => {
+    const result = evaluate({ runs: [run('2026-09-10T00:00:00Z', 'success', { noop: true })], now: NOW });
     expect(result.status).toBe('no-data');
   });
 
@@ -30,13 +28,13 @@ describe('evaluate', () => {
     expect(result.status).toBe('no-data');
   });
 
-  it('reports missed-schedule when the newest scheduled run is too old', () => {
+  it('reports missed-schedule when the newest daily run is too old', () => {
     const result = evaluate({
       runs: [run('2026-09-10T16:07:00Z', 'success')],
       now: NOW, // 2026-09-10T16:07 -> 2026-09-12T18:00 is well over 26h (~49h)
     });
     expect(result.status).toBe('missed-schedule');
-    expect(result.reason).toContain('16:07 UTC cron appears to have been skipped');
+    expect(result.reason).toContain('appear to have been missed');
   });
 
   it('treats exactly the 26h boundary as still within the grace window', () => {
@@ -123,7 +121,7 @@ describe('evaluate', () => {
     expect(result.status).toBe('healthy');
   });
 
-  it('reports failing when any of the last LOOKBACK scheduled runs failed', () => {
+  it('reports failing when any of the last LOOKBACK daily runs failed', () => {
     const result = evaluate({
       runs: [
         run('2026-09-12T16:07:00Z', 'success'),
@@ -136,7 +134,7 @@ describe('evaluate', () => {
     });
     expect(result.status).toBe('failing');
     expect(result.failures?.length).toBe(4);
-    expect(result.reason).toContain('4 of the last 5 scheduled run(s)');
+    expect(result.reason).toContain('4 of the last 5 daily run(s)');
   });
 
   it('ignores failures older than LOOKBACK', () => {
@@ -150,7 +148,7 @@ describe('evaluate', () => {
     expect(result.status).toBe('healthy');
   });
 
-  it('reports pending, not healthy, when the newest scheduled run has no conclusion yet', () => {
+  it('reports pending, not healthy, when the newest daily run has no conclusion yet', () => {
     const result = evaluate({
       runs: [run('2026-09-12T16:07:00Z', undefined)],
       now: NOW,
@@ -181,14 +179,13 @@ describe('evaluate', () => {
     expect(result.status).toBe('failing');
   });
 
-  it('never confuses a workflow_dispatch run with a scheduled one for cadence purposes', () => {
-    // Only a workflow_dispatch success recently; the last SCHEDULED run is
-    // older than the grace window, so this must alarm on the missed
-    // schedule rather than being fooled into "healthy" by the dispatch run.
+  it('never reads a no-op backup cron as a day of work', () => {
+    // The late cron went green without working; the last run that did the
+    // work is older than the grace window, so this must alarm.
     const result = evaluate({
       runs: [
-        run('2026-09-12T00:00:00Z', 'success', { event: 'workflow_dispatch' }),
-        run('2026-09-10T16:07:00Z', 'failure', { event: 'schedule' }),
+        run('2026-09-12T00:00:00Z', 'success', { noop: true }),
+        run('2026-09-10T16:07:00Z', 'failure'),
       ],
       now: NOW,
     });

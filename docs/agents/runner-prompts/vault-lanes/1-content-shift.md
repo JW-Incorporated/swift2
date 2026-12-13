@@ -17,14 +17,16 @@ appears to point at it. Duplicate articles have shipped that way before. Read
 every comment on a ticket before acting; a later comment may correct the
 original filing.
 
-Check current-tier promotions first when authorized database access is available.
-If it is unavailable, follow the charter's "Unavailable current-tier access"
-rule: log `current-tier unavailable` with a short access/error category, never
-credential values or raw provider responses, and continue the GitHub intake
-priorities in this lane. This is a source-level skip, not a failed lane
-or an empty current-tier queue. Leave those rows unprocessed for a later
-authorized run; do not search credential files, acquire new database access, or
-claim/write promotions for unprocessed rows.
+Check current-tier promotions first: run
+`node scripts/vault/current-tier-candidates.mjs`. It reads the site's public live
+feed, so it needs no database access and no credentials. Follow the charter's
+"Current-tier promotion" for what to do with each line, and copy its first line
+(`current-tier: source=public-feed …`) into the lane's yield record reasons.
+If the command exits 1, follow the
+charter's "Unavailable current-tier access" rule: log `current-tier unavailable`
+with its one-line reason and continue the GitHub intake priorities. That is a
+source-level skip, not a failed lane or an empty queue. Never search credential
+files or acquire database access.
 
 ## Verify before you write, including against the ticket
 

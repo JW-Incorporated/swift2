@@ -7,6 +7,23 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — The Vault Run reads live items from the public feed and starts from the home clock
+
+**Decision (Claude, reversible).**
+- **Promotion reads the public feed.** Content Shift's first queue source is now `scripts/vault/current-tier-candidates.mjs`, which reads `/vault/live/tloas`. The charter's bar is unchanged (reported or confirmed, official or established source, heat 0.5 or more).
+- **"Already promoted" is judged from the repo.** An item whose source link the vault already cites is not offered again. The run cannot set `promoted_to`, which needs a database write, so a promoted story's live card stays up until it expires.
+- **The home clock starts the run** at the first tick at or after 16:07 UTC. GitHub's cron stays as the backup.
+- **One run a day.** The `guard` job (`scripts/vault/run-guard.mjs`) skips the cron when a run did the work in the last 23 hours, and skips a clock start when a run did it earlier the same UTC day. A failed run does not count, so the late cron doubles as one retry. A run started by a person always goes ahead.
+- **The cadence watchdog follows the work, not the cron.** It now reads every run on `main` and ignores the ones the guard turned into no-ops.
+
+**Why.** The run had no database access, so it reported "current-tier unavailable" nearly every day and live items never reached the vault. GitHub started the cron a median 7 hours late, some days after midnight UTC.
+
+**Alternatives.** Give the run a database key (a new secret, refused). Remove the cron, as the daily draft did (loses the backup when the clock is down). Keep both without a guard, as the daily draft first did (two paid agent sessions a day, and the publish job drops a second run's work when the first PR already merged).
+
+**Reversal.** Remove the clock row and the `guard` job; the cron runs as before.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.

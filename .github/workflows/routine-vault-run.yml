@@ -30,11 +30,21 @@
 # research legwork (WebSearch/WebFetch/curl) that benefits from subagent
 # fan-out within a lane, per the plan's own "Session length is the real
 # constraint" risk note.
+#
+# Two starters, one run a day. The home clock (scripts/ops/clock-table.json, run
+# from bot-chat-poll.yml's 5-minute poll and watchdog.yml's backup) dispatches it
+# at the first tick at or after 16:07 UTC, because GitHub's cron started it a
+# median 7 hours late. The cron below stays as the backup, and the `guard` job
+# (scripts/vault/run-guard.mjs) skips whichever start finds the day already done.
+# `run-name` keeps cron starts out of the clock's own last-run check, so a late
+# no-op cron never delays the next day's run. The clock dispatches on
+# GITHUB_TOKEN, so the actor is github-actions[bot] and allowed_bots must name it.
 name: routine-vault-run
+run-name: "routine-vault-run${{ github.event_name == 'schedule' && ' (backup cron)' || '' }}"
 
 on:
   schedule:
-    - cron: "7 16 * * *" # same cadence as the claude.ai trigger (UTC)
+    - cron: "7 16 * * *" # backup for the home clock (UTC)
   workflow_dispatch:
 
 # One run at a time: a dispatch during the scheduled run (or the reverse) would
@@ -53,7 +63,32 @@ permissions:
   id-token: write  # claude-code-action@v1 OIDC bootstrap fix, kanban t_81bec452
 
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run: ${{ steps.guard.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Skip if another run already did this day
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          ACTOR: ${{ github.triggering_actor }}
+          RUN_ID: ${{ github.run_id }}
+        run: node scripts/vault/run-guard.mjs
+
   judgment:
+    needs: guard
+    if: needs.guard.outputs.run == 'true'
     uses: ./.github/workflows/routine-template.yml
     with:
       routine_name: "The Vault Run (judgment)"
@@ -64,6 +99,7 @@ jobs:
       timeout_minutes: 60
       max_turns: 100
       checkout_token_secret: SOCIAL_POSTER_PAT
+      allowed_bots: github-actions
       usage_artifact_suffix: judgment
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -71,9 +107,9 @@ jobs:
       SOCIAL_POSTER_PAT: ${{ secrets.SOCIAL_POSTER_PAT }}
 
   craft:
-    needs: judgment
+    needs: [guard, judgment]
     # A failed judgment job must not starve the craft lanes: run unless cancelled.
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.guard.outputs.run == 'true' }}
     uses: ./.github/workflows/routine-template.yml
     with:
       routine_name: "The Vault Run (craft)"
@@ -84,6 +120,7 @@ jobs:
       timeout_minutes: 60
       max_turns: 100
       checkout_token_secret: SOCIAL_POSTER_PAT
+      allowed_bots: github-actions
       usage_artifact_suffix: craft
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -91,8 +128,8 @@ jobs:
       SOCIAL_POSTER_PAT: ${{ secrets.SOCIAL_POSTER_PAT }}
 
   publish:
-    needs: [judgment, craft]
-    if: ${{ !cancelled() }}
+    needs: [guard, judgment, craft]
+    if: ${{ !cancelled() && needs.guard.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     concurrency:
