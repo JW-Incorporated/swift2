@@ -221,11 +221,10 @@ describe('what is really on the page', () => {
     };
     expect(shows(photo(200))).toBeNull();
     expect(shows(photo(4000, { naturalWidth: 0 }), photo(200))).toBeNull();
-    expect(shows(photo(4000), photo(200, { naturalWidth: 0 }))).toBe(
-      'a photo did not load: photo-200',
-    );
-    expect(shows(photo(200, { naturalWidth: 1 }))).toMatch(/did not load/);
-    expect(shows(photo(200, { complete: false }))).toMatch(/did not load/);
+    expect(shows(photo(4000), photo(200, { naturalWidth: 0 }))).toEqual({ src: 'photo-200' });
+    const dead = { src: 'photo-200' };
+    expect(shows(photo(200, { naturalWidth: 1 }))).toEqual(dead);
+    expect(shows(photo(200, { complete: false }))).toEqual(dead);
     expect(shows()).toMatch(/no photo/);
   });
 
@@ -411,7 +410,7 @@ describe('content gate', () => {
     expect(auditFilms(used, seen({ text: 'Fan theory (unconfirmed)' }))[0]).toMatch(
       /unsettled story/,
     );
-    expect(auditFilms(used, seen({ text: 'the lawsuit' }))[0]).toMatch(/a sensitive topic/);
+    expect(auditFilms(used, seen({ text: 'the lawsuit' }))[0]).toMatch(/legal dispute/);
     expect(
       auditFilms(
         used,

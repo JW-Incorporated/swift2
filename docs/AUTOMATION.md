@@ -64,6 +64,9 @@ Instant per-tier stops: repo variable `SOCIAL_FREEZE` halts all posting;
 is narrower: unless it is exactly `true`, the poster sends a video item's
 poster still as a photo instead of the video
 ([`social/pipeline.md`](social/pipeline.md), #7318).
+`GROUP_POSTS_ENABLED` is the switch of the Facebook group cards: unless it is
+exactly `true`, no card is made and the daily Windows task `Long Live Group Post Page`
+shows no post ([`social/group-posts.md`](social/group-posts.md)).
 
 ### Paused lanes
 
@@ -185,6 +188,7 @@ deterministic detector for a desk that supplies the judgment.
 | [`growth-snapshot.yml`](../.github/workflows/growth-snapshot.yml) | daily 11:05 | no | commits `social/metrics/*.json` for the brief's Growth bullet | header |
 | [`social-video-render.yml`](../.github/workflows/social-video-render.yml) | Sun 09:14, or manual with item ids | no | opens one PR (branch `social/video-render`, not auto-merged) adding library videos, their poster stills (Git LFS) and `social/library/videos.json` entries; **posts nothing** | header + [`social/pipeline.md`](social/pipeline.md) § Video; main only, ids reach the script through `env:` and a strict pattern; retire when video posting is switched off for good |
 | [`social-reel-planner.yml`](../.github/workflows/social-reel-planner.yml) | daily 08:52, or manual (`plan_only` by default) | no | makes at most two reels a run and hands them over as an artifact; one auto-merging PR with `social/reels/ledger.json`; **posts and queues nothing** | header + [`social/reel-planner.md`](social/reel-planner.md); off until the repo variable `SOCIAL_REEL_PLANNER_ENABLED` is `true` |
+| [`social-tiktok-rehearsal.yml`](../.github/workflows/social-tiktok-rehearsal.yml) | **MANUAL** | no | nothing: checks the Zernio key and the TikTok account, uploads a test clip and runs the service's dry run; **cannot post** | header + [`social/tiktok.md`](social/tiktok.md); main only, no inputs; retire once the poster posts to TikTok regularly |
 | [`social-audit.yml`](../.github/workflows/social-audit.yml) | **MANUAL** | no | opens/refreshes one "IG media audit" issue (recommends, cannot delete) | header |
 | [`social-delete-media.yml`](../.github/workflows/social-delete-media.yml) | **MANUAL** | no | **deletes live IG/FB posts** | header — ⚠️ agents are forbidden to run this |
 | [`remove-x-site-screens.yml`](../.github/workflows/remove-x-site-screens.yml) | **MANUAL** | no | deletes two specific X posts | header — one-time cleanup, see [REC-5](automation/review-2026-08-31.md#rec-5) |

@@ -3,9 +3,9 @@
 // touch its topic. Nothing is assumed fine: a story that is not found, or
 // whose standing cannot be shown, is refused.
 import { claimFindings } from './claims.mjs';
-import { unsettled } from './standing.mjs';
+import { storyFault } from './standing.mjs';
 import { blockedTopic, politicalSource } from './topics.mjs';
-import { homeEra } from './vocabulary.mjs';
+import { PRIVATE_LENSES, homeEra } from './vocabulary.mjs';
 
 /** Scenes that show a story's whole page, with the rumours filed under it. */
 const WHOLE_PAGE = new Set(['story-open', 'story-page']);
@@ -38,17 +38,35 @@ export function openingAlbum(title) {
   return null;
 }
 
-function eraFindings({ era, crossEra }, story) {
-  if (crossEra) return [];
+/**
+ * The stories that may be told under an era that is not their own, or whose headline names another album, and
+ * the one era each may appear under. Nothing outside this list may cross, whatever a timeline says.
+ */
+export const CROSS_ERA = Object.freeze({
+  // August 2017 is filed under 1989, the era it closed; both stories are the start of reputation.
+  'vault-1989-the-snake-video-that-announced-reputation': 'reputation',
+  'vault-1989-the-look-what-you-made-me-do-video-shatters-youtubes-24-hour': 'reputation',
+  // The spring 2019 ME! video is filed under reputation; it is the first Lover single.
+  'vault-reputation-seven-pastel-outfit-changes-in-the-me-video': 'lover',
+  // Filed right, but the headline opens with another album: only the photo is shown.
+  'vault-evermore-folklore-makes-her-the-first-woman-to-win-album-of-the-year-': 'evermore',
+  'vault-midnights-1989-taylors-version-announced-at-the-final-us-show-on-the-d': 'midnights',
+});
+
+function eraFindings({ era, crossEra, item }, story) {
+  if (crossEra)
+    return Object.hasOwn(CROSS_ERA, item) && CROSS_ERA[item] === era
+      ? []
+      : [`may not be shown under ${era}: "crossEra" works only for the stories in CROSS_ERA`];
   const opening = openingAlbum(story.title);
   const found = [];
   if (story.eraId !== era) found.push(`is filed under ${story.eraId}, shown under ${era}`);
   if (opening && opening !== era) found.push(`opens with the ${opening} album, shown under ${era}`);
-  return found.map((why) => `${why}; if that is meant, say why in "crossEra"`);
+  return found;
 }
 
 function topicFindings(words, sources) {
-  const hit = blockedTopic(words);
+  const hit = blockedTopic(words, { song: true });
   if (hit) return [`touches ${hit.topic}: "${hit.match[0].trim()}"`];
   return politicalSource(sources) ? ['is filed under politics by its own sources'] : [];
 }
@@ -58,10 +76,9 @@ function clueFindings(options, clue) {
   const found = [];
   if (clue.confirmed !== true) found.push('is a clue nobody confirmed');
   if (!clue.sources?.length) found.push('has no source');
-  if (!options.crossEra && ![clue.plant.eraId, clue.payoff.eraId].includes(options.era))
-    found.push(
-      `runs from ${clue.plant.eraId} to ${clue.payoff.eraId}, shown under ${options.era}; if that is meant, say why in "crossEra"`,
-    );
+  if (options.crossEra) found.push('may not cross eras: CROSS_ERA names stories only');
+  else if (![clue.plant.eraId, clue.payoff.eraId].includes(options.era))
+    found.push(`runs from ${clue.plant.eraId} to ${clue.payoff.eraId}, shown under ${options.era}`);
   return [
     ...found,
     ...topicFindings(`${clue.title}. ${clue.plant.what} ${clue.payoff.what}`, clue.sources),
@@ -78,15 +95,14 @@ const dotFindings = (dot) =>
 function sceneFindings(options, archive) {
   if (options.item !== undefined) {
     const story = archive.stories.get(options.item);
-    const open = unsettled(story, { wholePage: WHOLE_PAGE.has(options.scene) });
-    if (!story) return [`${options.item} ${open}`];
+    const fault = storyFault(story, { wholePage: WHOLE_PAGE.has(options.scene) });
+    if (!story) return [`${options.item} ${fault}`];
     const found = [
-      ...(open ? [open] : []),
+      ...(fault ? [fault] : []),
       ...(homeEra(options.item) === story.eraId
         ? []
         : [`has an id that does not name its era, ${story.eraId}`]),
       ...eraFindings(options, story),
-      ...topicFindings(`${story.title}. ${story.summary}`, story.sources),
     ];
     return found.map((why) => `${options.item} ${why}`);
   }
@@ -98,6 +114,9 @@ function sceneFindings(options, archive) {
     const dots = archive.trails.get(options.trail);
     return dots ? dots.flatMap(dotFindings) : [`"${options.trail}" is not a trail`];
   }
+  if (PRIVATE_LENSES.some((lens) => options.path?.includes(`lens=${lens}`)))
+    return [`opens ${options.path}, a thread about her private life`];
+  if (options.query !== undefined) return topicFindings(options.query);
   if (options.trail !== undefined && !archive.trails.has(options.trail))
     return [`"${options.trail}" is not a trail`];
   return (options.taps ?? []).flatMap((label) =>
@@ -111,8 +130,9 @@ export function storyFindings(reel, archive) {
   for (const [name, options] of Object.entries(reel.scenes))
     found.push(...sceneFindings(options, archive).map((why) => `scene "${name}": ${why}`));
   for (const { lines } of reel.text) {
-    const hit = blockedTopic(lines.join(' ').replaceAll('*', ''));
-    if (hit) found.push(`text "${lines.join(' ')}" touches ${hit.topic}`);
+    const line = lines.join(' ').replaceAll('*', '');
+    const hit = blockedTopic(line);
+    if (hit) found.push(`text "${line}" touches ${hit.topic}`);
   }
   return [...found, ...claimFindings(reel, archive)];
 }

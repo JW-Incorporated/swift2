@@ -42,6 +42,9 @@ export const LENS_NAMES = Object.freeze({
 });
 export const LENSES = Object.freeze(Object.keys(LENS_NAMES));
 
+/** Threads that are about her private life; no reel opens one. */
+export const PRIVATE_LENSES = Object.freeze(['the-proposal', 'love-story']);
+
 /** The era a vault story is filed under, read from its id; null for any other id. */
 export const homeEra = (item) =>
   ERAS.find((era) => String(item).startsWith(`vault-${era}-`)) ?? null;

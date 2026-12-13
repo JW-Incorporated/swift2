@@ -87,6 +87,26 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Why.** The owner's 2026-12-12 go-ahead: every era and every story gets its own indexable, shareable page. **Not checked:** the Vercel plan's function allowance (spec §7). A crawler fetching every page daily adds about 25,000 invocations a month.
 
+## 2026-12-13 — TikTok becomes a channel: policy and crisis stop for @long.live.taylor2
+
+**Decision.** TikTok is an outlet for our finished videos (owner, 2026-12-13: he created and connected the account for this). This is the entry `docs/agents/tree.md` invariant 7 requires before a channel may be used. The rules below and the way we connect are Claude's, reversible. The code is `scripts/social/lib/platforms-tiktok.mjs`; nothing calls it yet, and Tree still plans no TikTok (invariant 5) until the poster step lands.
+
+**Channel policy.**
+- **What goes there:** our own rendered videos only, under the same guardrails, judge and signed approval as every other post. Original music from our own code, no trending sounds. The owner picks the first video.
+- **How:** Zernio's official connection, one video per call, public at once. The code posts only to the exact username `long.live.taylor2` with that name in its TikTok address too, and refuses on any doubt, because the same Zernio workspace holds another brand.
+- **How many:** Zernio's ceiling is 15 videos in 24 hours. Past it the service would publish the extra video later by itself, so the code counts and refuses. Our own daily number is set with the poster step.
+- **Labelled "Promotional content" (`brand_organic`).** TikTok requires disclosure of content that promotes your own brand, and these videos show off our site. `none` is for a video that does not.
+- **Comments and messages:** the owner answers them in the TikTok app. No agent replies (invariant 11). Comments are on, as are duets and stitches. The reply notifier does not read TikTok yet, so until it does nobody is told about a new comment.
+
+**Crisis stop.**
+- **`SOCIAL_FREEZE` stops it**, like every other outlet: the connector refuses a real post while it is set. Any agent may set it; only the owner lifts it. It checks at the start and again right before the post. The workflow that posts must pass the variable to the step, and a live read of it (`isFrozen`) to catch a freeze set during the upload.
+- **A video that is already public can only be deleted in the TikTok app**, by the owner. Zernio has no call for it on TikTok. A post Zernio still holds is deleted in Zernio's dashboard.
+- **When it is unclear whether a video went out, nothing is sent again** until someone has looked at the profile.
+
+**Why.** Short video is what platforms show to people who do not follow us yet. **Alternatives considered:** TikTok's own API (needs an app audit; until then posts are private); posting by hand (the plan is automated); label `none` (no label, but not accurate, and TikTok may remove or restrict undisclosed promotion). **Known limit:** the code uses Zernio's API v1, which gets fixes until 2027-03-07. **Reversal:** remove the key from the `social` environment; nothing else depends on it.
+
+---
+
 ## 2026-12-12 — The homepage "Updated" line counts curated moments by the day they went live
 
 **Decision (owner asked for it, reversible).** "Updated N ago · N new this week" now covers both lanes: live items and the current era's curated moments. A moment carries `publishedOn` (YYYY-MM-DD, UTC), the day it went live, and counts by that date, never by its event date.

@@ -5,6 +5,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { patiently } from './limits.mjs';
 import { ERAS } from './vocabulary.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -20,13 +21,21 @@ const localJson = async (name) => {
   }
 };
 
-const siteJson = (baseUrl, fetchImpl) => async (name) => {
-  const response = await fetchImpl(new URL(`/content/${name}`, baseUrl), {
-    signal: globalThis.AbortSignal.timeout(FETCH_TIMEOUT_MS),
-  });
-  if (!response.ok)
-    throw new Error(`the site's content bundle answered ${response.status} for ${name}`);
-  return response.json();
+const siteJson = (baseUrl, fetchImpl, wait) => async (name) => {
+  const answer = await patiently(async () => {
+    const response = await fetchImpl(new URL(`/content/${name}`, baseUrl), {
+      signal: globalThis.AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+    const data = response.ok ? await response.json() : null;
+    return {
+      status: () => response.status,
+      headers: () => ({ 'retry-after': response.headers?.get('retry-after') }),
+      data,
+    };
+  }, wait);
+  if (!answer.data)
+    throw new Error(`the site's content bundle answered ${answer.status()} for ${name}`);
+  return answer.data;
 };
 
 async function readPublished(readJson) {
@@ -42,8 +51,8 @@ async function readPublished(readJson) {
 }
 
 /** `{ stories, theories }` as the live site publishes them now. */
-export const loadPublished = (baseUrl, { fetchImpl = globalThis.fetch } = {}) =>
-  readPublished(siteJson(baseUrl, fetchImpl));
+export const loadPublished = (baseUrl, { fetchImpl = globalThis.fetch, wait } = {}) =>
+  readPublished(siteJson(baseUrl, fetchImpl, wait));
 
 /** `{ stories, theories, clues, trails, dots, looks }`: Maps by story id, clue id, trail name, Clue Web label and look name, and the theories as a list. */
 export async function loadArchive() {
