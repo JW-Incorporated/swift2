@@ -23,6 +23,12 @@ export default {
       // event date. Drives the homepage's "Updated … · N new this week".
       // validate:content requires it for events from 2026-12-16 on.
       // publishedOn: '2026-12-16',
+      // coveredBy (OPTIONAL): the slug of another moment that tells the same
+      // story. This one then has no /story/ page of its own: its address goes
+      // to that story's page, which prints it in full under "More from this
+      // story". It stays its own card in the reader. An editor's call, for
+      // two write-ups of one event; leave it out when in doubt.
+      // coveredBy: 'the-other-moments-slug',
       category: 'fashion',
       // significance (OPTIONAL): 'defining' | 'notable' | omit (routine, the
       // default). An explicit judgment call, not inferred from how many

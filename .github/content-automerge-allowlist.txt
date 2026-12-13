@@ -248,6 +248,7 @@ packages/
 # them (they are EXCLUDED, not allowlisted, in check-automerge-allowlist.mjs;
 # an entry cannot be both).
 !apps/web/lib/longlive/content-vault.generated.ts
+!apps/web/lib/longlive/story-ledger.generated.ts
 !apps/web/lib/longlive/tracks.generated.ts
 !apps/web/lib/longlive/theories.generated.ts
 !apps/web/lib/longlive/videos.generated.ts

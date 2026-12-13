@@ -57,7 +57,7 @@ describe('schema fingerprint guard', () => {
     // If this fails: schema.ts, validation-contract.ts or the installed zod
     // version changed. Bump SCHEMA_FINGERPRINT in warm-cache.ts (so cached
     // bundles re-validate once after the OTA) AND update this pin.
-    expect([SCHEMA_FINGERPRINT, sha]).toEqual(['schema-fp-8', '8a28b8bb1929a273d23b0c88dc17817658e18629b419f42cac96842a139f5263']);
+    expect([SCHEMA_FINGERPRINT, sha]).toEqual(['schema-fp-9', '1c2734e657310d15dde83c962cbd13c627fffd0df7c56e5c63f6d3b86c7d7cc3']);
   });
 });
 

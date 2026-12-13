@@ -24,6 +24,18 @@ describe('newMoments (pure diff)', () => {
     expect(out.map((m: { significance: string }) => m.significance)).toEqual(['defining', 'routine', 'routine']);
   });
 
+  it('links a stamped row by its slug, which a headline edit does not change, and names its story page', () => {
+    const [stamped] = newMoments([{ eraSlug: 'the-life-of-a-showgirl', current: [withMedia('A headline that may change', { slug: 'the-story' })], baseline: [] }]);
+    expect(stamped).toMatchObject({
+      id: 'vault-tloas-a-headline-that-may-change',
+      slug: 'the-story',
+      deepLink: 'https://longlivets.com/?item=the-story',
+      storyLink: 'https://www.longlivets.com/story/the-story',
+    });
+    // A row the stamper has not reached keeps its id link and claims no page.
+    expect(out[0]).toMatchObject({ slug: null, storyLink: null });
+  });
+
   it('counts a moment that only gained media inside the window', () => {
     expect(out.find((m: { title: string }) => m.title === 'Was bare')).toBeTruthy();
   });

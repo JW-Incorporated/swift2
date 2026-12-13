@@ -47,8 +47,9 @@ export function RumorSection({ rumors }: { rumors: RumorNote[] }) {
             style={{
               borderColor: 'var(--era-line)',
               backgroundColor: 'var(--era-surface)',
-              // A debunked rumor stays on record but visibly recedes.
-              opacity: r.status === 'debunked' ? 0.75 : undefined,
+              // A debunked rumor stays on record but visibly recedes. 0.85 is the lowest step that keeps its
+              // soft text at 4.5:1 on every era theme (0.75 fell to 4.1 on reputation, folklore and TTPD).
+              opacity: r.status === 'debunked' ? 0.85 : undefined,
             }}
           >
             <div className="flex flex-wrap items-center gap-2">

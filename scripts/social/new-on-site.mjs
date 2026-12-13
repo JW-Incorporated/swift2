@@ -35,6 +35,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 export const WINDOW_DAYS = 7;
 export const KEEP_DAYS = 14;
 export const SITE = 'https://longlivets.com';
+/** Story pages live on the canonical host (docs/specs/2026-12-12-findable-pages.md §3.1). */
+export const STORY_SITE = 'https://www.longlivets.com';
 const DAY_MS = 86_400_000;
 const CONTENT_DIR = 'supabase/seed/content';
 const FILE_RE = /^new-on-site-(\d{4}-\d{2}-\d{2})\.json$/;
@@ -64,6 +66,9 @@ export function newMoments(eras) {
     const ids = momentIds(eraSlug, current);
     for (const [i, item] of (current ?? []).entries()) {
       const id = ids[i];
+      // The row's own slug is its permanent name: a link built from it survives a headline edit,
+      // which changes the id (spec §3.3, §9). A row the stamper has not reached yet has only its id.
+      const slug = typeof item.slug === 'string' && item.slug ? item.slug : null;
       const media = primaryMedia(item);
       if (!media) continue;
       if (before.has(id) && primaryMedia(before.get(id))) continue;
@@ -76,7 +81,10 @@ export function newMoments(eras) {
         day: item.day ?? null,
         category: item.category ?? null,
         significance: item.significance ?? 'routine',
-        deepLink: `${SITE}/?item=${id}`,
+        slug,
+        deepLink: `${SITE}/?item=${slug ?? id}`,
+        // The story's own page. Whether a post links here or to `deepLink` is the social desk's rule.
+        storyLink: slug ? `${STORY_SITE}/story/${slug}` : null,
         mediaKind: media.kind,
         media: media.ref,
       });

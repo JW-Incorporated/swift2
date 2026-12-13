@@ -63,9 +63,12 @@ export function sharePayloadForTarget(
   data: SharePayloadData,
 ): WebSharePayload {
   let copy: ShareCopy;
+  let shared = target;
   if (target.kind === 'item') {
     const item = data.getContentItem(target.itemId);
     copy = item ? momentShareCopy(item, getEra(item.eraId)) : siteShareCopy();
+    // A curated moment carries its slug, and is shared by its own story page.
+    if (item?.slug) shared = { ...target, slug: item.slug };
   } else if (target.kind === 'era') {
     const era = getEra(target.eraId);
     copy = {
@@ -95,7 +98,7 @@ export function sharePayloadForTarget(
   } else {
     copy = siteShareCopy();
   }
-  return { ...copy, url: buildShareUrl(target, baseUrl) };
+  return { ...copy, url: buildShareUrl(shared, baseUrl) };
 }
 
 export async function shareTarget(

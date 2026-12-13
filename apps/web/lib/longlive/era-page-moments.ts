@@ -1,4 +1,8 @@
-import { isSubConfirmed, type ContentItem } from '@swift2/experience';
+import {
+  confidenceQualifier,
+  type ConfidenceQualifier,
+  type ContentItem,
+} from '@swift2/experience';
 
 // Which moments an era page leads with (docs/specs/2026-12-12-findable-pages.md
 // §5.1). Pure: it takes the era's moments and returns the handful to show.
@@ -11,7 +15,7 @@ export interface EraPageMoment {
   title: string;
   summary: string;
   /** "Unconfirmed" / "Debunked" for a sub-confirmed moment; a rumour never reads as fact. */
-  qualifier?: 'Unconfirmed' | 'Debunked';
+  qualifier?: ConfidenceQualifier;
 }
 
 /** How many moments a page aims for: spare places up to this go to "notable" days. */
@@ -140,9 +144,8 @@ export function eraPageMoments(
       title: item.title,
       summary: item.summary,
     };
-    if (item.confidence && isSubConfirmed(item.confidence)) {
-      moment.qualifier = item.confidence === 'disproven' ? 'Debunked' : 'Unconfirmed';
-    }
+    const qualifier = confidenceQualifier(item.confidence);
+    if (qualifier) moment.qualifier = qualifier;
     return moment;
   });
 }

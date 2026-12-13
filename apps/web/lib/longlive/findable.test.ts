@@ -80,7 +80,13 @@ describe('findable pages: sitemap completeness', () => {
   const urls = sitemap().map((entry) => entry.url);
 
   it('lists every findable path exactly once, and one per era', () => {
-    expect(findablePaths()).toEqual(ERAS.map((era) => eraPath(era.id)));
+    // The eras come first; the story pages after them are checked in story.test.ts.
+    expect(findablePaths().slice(0, ERAS.length)).toEqual(ERAS.map((era) => eraPath(era.id)));
+    expect(
+      findablePaths()
+        .slice(ERAS.length)
+        .every((path) => path.startsWith('/story/')),
+    ).toBe(true);
     for (const path of findablePaths()) {
       expect(urls.filter((url) => url === `${CANONICAL_ORIGIN}${path}`)).toHaveLength(1);
     }

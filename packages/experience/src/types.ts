@@ -531,6 +531,12 @@ export interface ContentItem {
    */
   publishedOn?: string;
   /**
+   * Slug of the story whose page carries this moment (spec
+   * docs/specs/2026-12-12-findable-pages.md §4.4): another write-up of the
+   * same event. Site pages only; the reader shows the moment as its own card.
+   */
+  coveredBy?: string;
+  /**
    * Shoppable products worn in this moment (fashion moments, mostly) — the
    * exact garments with direct retailer product pages. Rendered as the
    * "Shop the look" block in MomentDetail, always linked through

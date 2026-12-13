@@ -9,7 +9,9 @@ describe('resolveShareTarget', () => {
   it('resolves a bundled item by id and by slug with its own title and summary', () => {
     const item = CONTENT.find((c) => c.slug && c.summary)!;
     const byId = resolveShareTarget({ item: item.id });
-    expect(byId?.param).toBe(`item=${encodeURIComponent(item.id)}`);
+    // Written with the slug, the moment's permanent name, whichever name the link carried.
+    expect(byId?.param).toBe(`item=${encodeURIComponent(item.slug!)}`);
+    expect(byId?.path).toBe(`/?item=${encodeURIComponent(item.slug!)}`);
     expect(byId?.title).toBe(clampOnWord(item.title, 100));
     expect(byId?.description).toBe(clampOnWord(item.summary, 160));
     expect(byId?.card.subtitle).toBe(item.summary);

@@ -11,3 +11,13 @@ export function eraPath(eraId: string): string {
 export function eraExperiencePath(eraId: string): string {
   return `/?era=${eraId}`;
 }
+
+/** A story's own page. `slug` is the moment's permanent name (spec §3). */
+export function storyPath(slug: string): string {
+  return `/story/${slug}`;
+}
+
+/** The same moment inside the full experience (the reader's existing deep link). */
+export function storyExperiencePath(slug: string): string {
+  return `/?item=${encodeURIComponent(slug)}`;
+}

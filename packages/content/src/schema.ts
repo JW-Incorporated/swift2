@@ -241,6 +241,7 @@ export const contentItemSchema = z.object({
     .optional(),
   pullQuote: z.string().optional(),
   publishedOn: z.string().optional(),
+  coveredBy: z.string().optional(),
   products: z.array(productSchema).optional(),
 });
 export type ContentItem = z.infer<typeof contentItemSchema>;
