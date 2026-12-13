@@ -68,6 +68,25 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — The Vault Run reads live items from the public feed and starts from the home clock
+
+**Decision (Claude, reversible).**
+- **Promotion reads the public feed.** Content Shift's first queue source is now `scripts/vault/current-tier-candidates.mjs`, which reads `/vault/live/tloas`. The charter's bar is unchanged (reported or confirmed, official or established source, heat 0.5 or more).
+- **The repo records what was dealt with.** Every item the run promotes, finds already covered or rejects gets a line in `supabase/seed/live-items-reviewed.txt` and is never offered again. A link the vault already cites does not hide an item, because one article often carries several stories; it is shown with the closest moments instead. The rest rotate, so each one comes up. The run cannot set `promoted_to`, which needs a database write, so a promoted story's live card stays up until it expires.
+- **The home clock starts the run** at the first tick at or after 16:07 UTC. GitHub's cron stays as the backup.
+- **One run a day.** A day runs from 16:07 to 16:07 UTC, and every start belongs to the day it was created in. The `guard` job (`scripts/vault/run-guard.mjs`) skips a clock or cron start when a run already finished that day, so the late cron doubles as one retry. A run started by a person always goes ahead.
+- **A run's colour does not say whether the day was done.** The publish job's `vault-day-done` step does: it succeeds when this run's agents pushed commits that reached a pull request, or when both agent sessions finished, even with nothing to publish. A gate failure afterwards does not undo it. An agent that was paused, failed or cut off by a usage cap has not finished; a capped session stays green, so `session-outcome.mjs` reports it as `limited` through the template's `session` output.
+- **An unreadable run history skips the start.** A second paid run is the costlier mistake, and the other starter comes later in the day.
+- **The cadence watchdog has two signals.** A day that no run finished, judged 22 hours in, and a red run, even when its day was done. It ignores starts the guard turned away.
+
+**Why.** The run had no database access, so it reported "current-tier unavailable" nearly every day and live items never reached the vault. GitHub started the cron a median 7 hours late, some days after midnight UTC.
+
+**Alternatives.** Give the run a database key (a new secret, refused). Remove the cron, as the daily draft did (loses the backup when the clock is down). Keep both without a guard, as the daily draft first did (two paid agent sessions a day, and the publish job drops a second run's work when the first PR already merged).
+
+**Reversal.** Remove the clock row and the `guard` job; the cron runs as before.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.
