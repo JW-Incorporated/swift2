@@ -224,8 +224,10 @@ export async function postTikTokVideo(
 
 /**
  * Reads one post's numbers: `{ postId, publicUrl, status, views, likes, comments,
- * shares, averageWatchSeconds, updatedAt }`. `status` is synced, pending or
- * unavailable; a number TikTok has not reported is null, never 0 by guess.
+ * shares, averageWatchSeconds, reach, saves, follows, profileViews, heldAt3s,
+ * updatedAt }`. `status` is synced, pending or unavailable; a number TikTok has
+ * not reported is null, never 0 by guess. `heldAt3s` is the share still watching
+ * at 3 seconds, 0 to 1.
  */
 export async function readTikTokStats({ postId } = {}, deps = {}) {
   const client = createZernioClient(deps);
@@ -236,12 +238,15 @@ export async function readTikTokStats({ postId } = {}, deps = {}) {
   if (![200, 202].includes(answer.status) || !answer.json) throw client.fail('STATS_FAILED', `The numbers could not be read: ${client.describe(answer)}.`);
   const entries = Array.isArray(answer.json.platformAnalytics) ? answer.json.platformAnalytics : [];
   if (entries.length === 0 && answer.status === 202) {
-    return { postId, publicUrl: null, status: 'pending', views: null, likes: null, comments: null, shares: null, averageWatchSeconds: null, updatedAt: null };
+    return { postId, publicUrl: null, status: 'pending', views: null, likes: null, comments: null, shares: null, averageWatchSeconds: null, reach: null, saves: null, follows: null, profileViews: null, heldAt3s: null, updatedAt: null };
   }
   const entry = ourEntry({ platforms: entries }, account._id);
   if (!entry) throw client.fail('WRONG_POST', `Post ${postId} is not a single TikTok post on @${TIKTOK_USERNAME}.`);
   const numbers = entry.syncStatus === 'synced' ? (entry.analytics ?? {}) : {};
   const read = (name) => (Number.isFinite(numbers[name]) ? numbers[name] : null);
+  // These arrive 24 to 48 hours after the post and read 0 until then. A video that
+  // was seen has a reach, so without one none of them has arrived.
+  const late = (name) => (read('reach') ? read(name) : null);
   return {
     postId,
     publicUrl: entry.platformPostUrl ?? null,
@@ -252,6 +257,11 @@ export async function readTikTokStats({ postId } = {}, deps = {}) {
     shares: read('shares'),
     // Documented as 0 when the connection does not report it, in milliseconds.
     averageWatchSeconds: read('igReelsAvgWatchTime') ? read('igReelsAvgWatchTime') / 1000 : null,
+    reach: late('reach'),
+    saves: late('saves'),
+    follows: late('follows'),
+    profileViews: late('profileViews'),
+    heldAt3s: Number.isFinite(numbers.retentionCurve?.['3']) ? numbers.retentionCurve['3'] : null,
     updatedAt: numbers.lastUpdated ?? null,
   };
 }

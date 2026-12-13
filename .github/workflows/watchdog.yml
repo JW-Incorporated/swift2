@@ -1222,6 +1222,24 @@ jobs:
             echo "::warning::check-facebook-crosspost.mjs exited $STATUS - cross-post health is unverified, not clear."
           fi
 
+      # Reel engine alarm (docs/social/results.md): silence although reels were
+      # due, one platform failing, reach 0, the Meta token's end, numbers not
+      # read. One title per problem; it opens and closes them itself through
+      # upsert-alert.sh. While reels are off only the token can alarm. A check
+      # that cannot run touches no alert and fails this step.
+      - name: Reel engine alarm
+        if: (!cancelled()) && ((github.event_name != 'schedule' && inputs.hourly != true) || github.event.schedule == '35 14 * * *')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
+          SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/watchdog/check-social-engine.mjs --alerts
+
       # docs/social/RULINGS-SOCIAL.md A6 — "a watchdog that reddens and emails when an
       # OPEN [BLOCKING] human action is older than 24h." Tonight's near-miss
       # (#56, the freeze, filed but not executed until a session caught it
