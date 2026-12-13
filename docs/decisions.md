@@ -123,6 +123,26 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-12 — The status page sees a lost source group and a silent feed; the Republic Records feed is retired
+
+**Decision (Claude, reversible).** The news worker publishes three more counts in its cycle stats (`apps/worker/src/pipeline/source-silence.ts`), and check N5 reads them.
+
+- **Red:** no source in a key group (Google News, YouTube, press feeds) has worked for 24 hours, in 2 cycles in a row. Silent sources are left out, so an idle channel cannot hide an outage of the others. One failing source still never fails the cycle (the "One failing source" entry above).
+- **Yellow, no time limit:** nothing in a whole group has had anything new for 3 cycles in a row, and at least one of its sources answered. If it lasts, the page's own rule turns it red after 7 days of yellow.
+- **Yellow for 6 days, then only named:** a single feed answers but publishes nothing. Its newest item is older than 3 times the longest gap between its own listed items, and at least 10 days old (2 for the Google News search), or it lists no items. A feed that stopped for good must not keep the page yellow while its group still works. A feed already silent for 60 days is only named from the start.
+
+**Republic Records retired.** Its site is now a shop whose News blog has no posts, and it offers no other feed. It is disabled the way the Universal feed was (`20261212110000_news_source_retire_republic.sql`).
+
+**Why.** A feed that answers 200 counts as a success, so an empty or frozen feed looked healthy.
+
+**Measured on the live feeds, 2026-12-12.** Besides Republic Records, one of the other 23 is flagged: the American Music Awards channel (199 days; it uploads in one burst around the show). Billboard's tag feed (40 days) is not flagged, because it has had gaps of up to 114 days: the rule cannot see a feed that was always thin.
+
+**Alternatives.** A fixed number of days for every feed (wrong for either the daily shows or the tag feeds); a yearly calendar of shows (upkeep).
+
+**Reversal.** Revert the PR; thresholds are the `N5_*` constants in `scripts/ops/pipeline-health/thresholds.mjs`. To bring the Republic feed back, set `is_enabled` on its row; the migration never resets it.
+
+---
+
 ## 2026-12-04 — Same-day news posts as an extra, not by displacing a planned post (#7433)
 
 **Decision (owner, option A).** A platform may post 1 planned post plus at most 1 news post per UTC day. A news item is marked `extraSlot: "news"` (legal only on a `calendar` item whose campaign starts `heartbeat:event-news:`, both halves of a pair or neither). The poster keeps two separate daily budgets (`MAX_POSTS_PER_PLATFORM_PER_DAY` for planned, `MAX_NEWS_POSTS_PER_PLATFORM_PER_DAY` for news), a run still posts one item or one pair, 48h staleness and the signed approval are unchanged, and the marker is part of the signed content hash so a stamp cannot be moved onto or off a news item. `check-drafts` enforces matching halves, one news extra per platform per UTC day and 120 minutes of spacing. The daily drafter inputs list a news pair under `beats[].newsExtras`, never `filled`, so it does not fill the planned beat.

@@ -93,7 +93,7 @@ async function main() {
     for (const r of bad) console.log(`  [${r.verdict}] ${r.status || '-'}  ${r.url}${r.reason ? `  (${r.reason})` : ''}${r.files ? `  <- ${r.files[0]}` : ''}`);
     if (delisted.length) console.log(`\n${delisted.length} sold-out-delisted link(s): product already inStock:false, expected (not counted as dead).`);
     const review = bad.length - dead.length - delisted.length;
-    console.log(dead.length ? `\n${dead.length} dead link(s); ${review} more need review.` : `\nno dead links (${review} need review: blocked/unverified/suspect).`);
+    console.log(dead.length ? `\n${review} need review: blocked/unverified/suspect.\n${dead.length} dead link(s):\n${dead.map((r) => `  ${r.url}  <- ${r.files?.[0] ?? r.productId}`).join('\n')}` : `\nno dead links (${review} need review: blocked/unverified/suspect).`);
   }
   return flag('--fail-on-dead') && dead.length ? 1 : 0;
 }
