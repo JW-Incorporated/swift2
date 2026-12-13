@@ -11,8 +11,8 @@ import { homedir } from 'node:os';
 import path from 'node:path';
 import { locked } from './lock.mjs';
 
-export const EVENTS = ['started', 'offered', 'pressing', 'posted', 'pending', 'skipped', 'unused', 'unanswered', 'removed', 'warning', 'cleared', 'resumed'];
-const NEEDS_POST = new Set(['offered', 'pressing', 'posted', 'pending', 'skipped', 'unused', 'unanswered']);
+export const EVENTS = ['started', 'offered', 'seen', 'pressing', 'posted', 'pending', 'skipped', 'unused', 'unanswered', 'unseen', 'removed', 'warning', 'cleared', 'resumed'];
+const NEEDS_POST = new Set(['offered', 'seen', 'pressing', 'posted', 'pending', 'skipped', 'unused', 'unanswered', 'unseen']);
 const NEEDS_GROUP = new Set(['offered', 'removed', 'resumed']);
 
 export const dataDir = (env = process.env) => env.GROUP_POSTS_DIR || path.join(homedir(), '.longlive', 'groups');
@@ -78,7 +78,10 @@ export function record(dir, event) {
     const before = events.filter(({ postId }) => postId && postId === event.postId).map((old) => old.event);
     if (NEEDS_POST.has(event.event) && event.event !== 'offered' && !before.includes('offered')) throw new Error(`no card was offered as ${event.postId}`);
     // Asked here, inside the lock: two presses at once must not both get a yes.
-    if (event.event === 'pressing' && before.length > 1) throw new Error(`this card is already marked "${before.at(-1)}"; never press twice`);
+    const answered = before.filter((name) => !['offered', 'seen'].includes(name));
+    if (event.event === 'pressing' && answered.length) throw new Error(`this card is already marked "${answered.at(-1)}"; never press twice`);
+    if (event.event === 'seen' && before.includes('unseen')) throw new Error('this card was given back, because nobody had seen it');
+    if (event.event === 'unseen' && before.length > 1) throw new Error(`this card is already marked "${before.at(-1)}", so somebody saw it`);
     append(dir, JSON.parse(JSON.stringify(event)), events.length, last);
   });
 }
@@ -106,13 +109,13 @@ export const startLedger = (dir, at, { again = false } = {}) => locked(dir, () =
 /**
  * Every card that is or may be on Facebook, by day. A card without an answer counts as posted,
  * because an unclear one must never lead to a second post; "unanswered" changes nothing about that.
- * Two words give its place back: "skipped", when nobody was about to press Post, and "unused", when
- * a person says that nothing went out after all.
+ * Three words give its place back: "skipped", when nobody was about to press Post, "unused", when
+ * a person says that nothing went out after all, and "unseen", when its page was never on a screen.
  */
 export function usedPosts(events) {
   const has = (postId, name) => events.some((event) => event.postId === postId && event.event === name);
   return events
     .filter(({ event }) => event === 'offered')
-    .filter(({ postId }) => ['posted', 'pending'].some((name) => has(postId, name)) || !(has(postId, 'unused') || (has(postId, 'skipped') && !has(postId, 'pressing'))))
+    .filter(({ postId }) => ['posted', 'pending'].some((name) => has(postId, name)) || !(has(postId, 'unused') || has(postId, 'unseen') || (has(postId, 'skipped') && !has(postId, 'pressing'))))
     .sort((a, b) => a.day.localeCompare(b.day));
 }

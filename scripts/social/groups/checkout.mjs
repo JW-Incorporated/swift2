@@ -1,7 +1,6 @@
-// The copy of this repo that the daily page runs from. It is its own clone, so no other session
-// can change its branch, and it is brought to origin/main before anything in it is used. A copy
-// that could not be updated for two days is not used: a story may have been withdrawn since.
-// daily.mjs loads this file before the update, so it imports nothing from this repo.
+// The archive that the daily page reads: a clone of its own with nothing but `supabase/seed`, so no
+// other session can change its branch. It is brought to origin/main before anything in it is used. A
+// copy that could not be updated for two days is not used: a story may have been withdrawn since.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 

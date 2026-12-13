@@ -5,11 +5,12 @@
 //   plan [--from YYYY-MM-DD] [--days 14] [--out plan.md]   what would come; writes no ledger
 //   check                                                  which pieces no longer hold in today's archive
 //   init [--again]                                         start the ledger; --again when the old one is lost
-//   card                                                   today's card, or the reasons for none
+//   card [--page]                                          today's card, or the reasons for none; --page: shown by ./daily.mjs
 //   recheck [--card ID]                                    may the card be posted now? exit 1 = no
 //   record pressing --actor person [--card ID]             checks again, then notes that Post is about to be pressed
 //   record pending|posted|skipped [--card ID]              for the last card, on whatever day it is noted
 //   record unused|unanswered [--card ID]                   a person says nothing went out / nobody said anything
+//   record seen|unseen [--card ID]                         the page of the card was on the screen / it never was
 //   record removed|resumed --group ID                      a group removed a post / a person has looked
 //   record warning [--group ID] --note "..."               Facebook warned: stop for 72 hours at least
 //   record cleared                                         a person has looked at the warning
@@ -31,7 +32,7 @@ import { cardOf, MAY_PRESS, recheck } from './recheck.mjs';
 import { groupById, loadGroups } from './registry.mjs';
 import { switchReasons } from './switches.mjs';
 
-const FOR_A_CARD = new Set(['pressing', 'pending', 'posted', 'skipped', 'unused', 'unanswered']);
+const FOR_A_CARD = new Set(['seen', 'unseen', 'pressing', 'pending', 'posted', 'skipped', 'unused', 'unanswered']);
 
 export const loadStories = async () => new Map((await loadArchive(SEED_ROOT, PHOTO_LOOKS)).map((story) => [story.slug, story]));
 
@@ -112,7 +113,7 @@ export async function run(args, { env = process.env, now = Date.now(), log = con
     const { post, refused } = pickCard({ day: today, now, events, stories: await stories(), groups, pieces });
     if (!post) return refuse(log, refused.map(({ group, piece, reasons }) => `${[group, piece].filter(Boolean).join(' / ')}: ${reasons.join('; ')}`));
     const { file, ...card } = cardOf(post, groupById(post.groupId, groups));
-    const offered = offeredEvent(post, at);
+    const offered = { ...offeredEvent(post, at), ...(args.includes('--page') && { page: true }) };
     mkdirSync(cardsDir(dir), { recursive: true });
     // 'wx' fails when today has a card, so two runs at once cannot both offer one.
     writeFileSync(cardPath(dir, today, 'json'), JSON.stringify({ route: CARD_ROUTE, offered, card }, null, 2), { flag: 'wx' });

@@ -1,17 +1,30 @@
 #!/usr/bin/env node
-// Once a day, started by a hidden Windows task (./install-task.ps1): brings its own copy of the
-// repo up to date, and when a card is due, opens the page for it. Nothing due: nothing happens.
-// Needs no node_modules. Only ./checkout.mjs may be imported up here: everything else is loaded
-// after the update, so old code never runs on new stories. The log is beside the copy.
+// Started every day by a hidden Windows task, and with --asked by the shortcut "Long Live group
+// post" (both from ./install-task.ps1). When a card is due it opens the page for it. Nothing due: a
+// start by the task ends without a trace, the shortcut always shows something.
+//
+// This code stays as it was installed. Only the archive in the folder beside it is updated, and
+// that is read without running it here (./seed-away.mjs). Needs no node_modules.
 import { execFileSync, spawn } from 'node:child_process';
-import { appendFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { fileURLToPath } from 'node:url';
+import { isMain } from '../../lib/is-main.mjs';
 import { updateCheckout } from './checkout.mjs';
+import { run, savedCard } from './cli.mjs';
+import { addDays, dayOf } from './days.mjs';
+import { openHealth } from './health.mjs';
+import { dataDir, readLedger } from './ledger.mjs';
+import { stopReasons } from './limits.mjs';
+import { livePage, noteOpened } from './opened.mjs';
+import { CLOSED, serveCard, stateOf } from './page-server.mjs';
+import { loadGroups } from './registry.mjs';
+import { storiesAway } from './seed-away.mjs';
+import { FROZEN, OFF, UNREAD } from './switches.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const WAIT_MS = 5 * 60_000;
-/** The New York hour after which no page opens any more: too little of the day is left. */
+/** The New York hour after which no card is made any more: too little of the day is left. */
 const LAST_HOUR = 22;
 
 const hourInNewYork = (now) => Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date(now)));
@@ -24,62 +37,125 @@ export function isBusy(ask = () => execFileSync('powershell.exe', ['-NoProfile',
 }
 
 /** The address goes through Explorer, which opens the default browser outside this task. */
-const openBrowser = (url) => spawn('explorer.exe', [url], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref();
-const sleep = (ms) => new Promise((done) => { setTimeout(done, ms); });
+const openBrowser = (log) => (url) => spawn('explorer.exe', [url], { detached: true, stdio: 'ignore' }).on('error', (error) => log(`the browser did not open: ${error.message}`)).unref();
 
-/** The day's work. Everything that touches the world can be passed in. Gives one line for the log. */
-export async function daily({ env = process.env, now = Date.now, refresh, busy = isBusy, open = openBrowser, wait = () => sleep(WAIT_MS), world = {}, serve = {} }) {
-  const [{ run, savedCard }, { addDays, dayOf }, ledger, { serveCard, stateOf }, { loadGroups }] = await Promise.all([import('./cli.mjs'), import('./days.mjs'), import('./ledger.mjs'), import('./page-server.mjs'), import('./registry.mjs')]);
-  const dir = ledger.dataDir(env);
+/**
+ * One start. Everything that touches the world can be passed in. Gives one line for the log, and
+ * throws when the tool did not work, after it has noted that and, if it is time, has said so.
+ */
+export async function daily({ home, asked = false, env = process.env, now = Date.now, log = () => {}, refresh = () => {}, busy = isBusy, open = openBrowser(log), wait = () => sleep(WAIT_MS), protect, world = {}, serve = {} }) {
+  const dir = dataDir(env);
+  const today = dayOf(now());
+  const health = openHealth(home, now);
+  /** Somebody asked, or there is something to say that nobody was told today. */
+  const mustShow = asked || (health.notice !== null && !health.toldToday);
+
   const command = async (args) => {
     const lines = [];
     try {
       return { code: await run(args, { env, now: now(), log: (line) => lines.push(...String(line).split('\n')), ...world }), lines };
     } catch (error) {
-      return { code: 1, lines: [`- ${error.message}`] };
+      return { code: 1, lines: [`- ${error.message}`], broken: error };
     }
   };
-  const offers = () => ledger.readLedger(dir).filter(({ event }) => event === 'offered');
+  const offers = () => readLedger(dir).filter(({ event }) => event === 'offered');
+  const offerToday = () => offers().find(({ day }) => day === today);
+  /** A card whose page was never on a screen is free again. Any other silence counts as posted. */
   const noteSilence = async (before) => {
-    const events = ledger.readLedger(dir);
-    for (const offer of offers()) if (offer.day < before && ['open', 'pressing'].includes(stateOf(events, offer))) await command(['record', 'unanswered', '--card', offer.postId]);
+    const events = readLedger(dir);
+    for (const offer of offers()) {
+      if (offer.day >= before || !['open', 'pressing'].includes(stateOf(events, offer))) continue;
+      const unseen = offer.page && !events.some(({ event, postId }) => postId === offer.postId && ['seen', 'pressing'].includes(event));
+      await command(['record', unseen ? 'unseen' : 'unanswered', '--card', offer.postId]);
+    }
+  };
+  const free = async () => {
+    while (!asked && busy()) {
+      await wait();
+      if (dayOf(now()) !== today) return false;
+    }
+    return true;
+  };
+  const groupList = () => world.groups ?? loadGroups(dir);
+  const show = async (what) => {
+    const page = await serveCard({ dir, day: today, command, refresh, now, log, onSeen: () => { if (what.notice) health.seen(); }, ...what, ...serve });
+    try {
+      if (what.post) noteOpened(home, { postId: what.post.postId, url: page.url }, protect);
+      if (what.none !== 'trouble') health.good();
+      open(page.url);
+    } catch (error) {
+      page.close('it could not be opened');
+      throw error;
+    }
+    return page.done;
   };
 
-  const today = dayOf(now());
-  await noteSilence(today);
-  while (busy()) {
-    await wait();
-    if (dayOf(now()) !== today) return 'the day was over before the screen was free';
-  }
-  if (hourInNewYork(now()) >= LAST_HOUR) return 'too late for a card today';
-  const offerToday = () => offers().find(({ day }) => day === today);
-  if (!offerToday()) {
-    const { code, lines } = await command(['card']);
-    if (code !== 0) return `no card: ${lines.join(' ')}`;
-  }
-  const offer = offerToday();
-  if (stateOf(ledger.readLedger(dir), offer) !== 'open') return 'the card of today has its answer';
-  const { post } = savedCard(dir, offer);
-  // Written before the browser opens, and 'wx' fails when it is there: never a second page for one card.
+  const work = async () => {
+    const before = offerToday();
+    const live = before && await livePage(home, before.postId);
+    if (live && (asked || !CLOSED.has(stateOf(readLedger(dir), before)))) {
+      open(live);
+      return 'the page of today was opened again';
+    }
+    await refresh();
+    await noteSilence(today);
+    if (!await free()) return 'the day was over before the screen was free';
+
+    const late = hourInNewYork(now()) >= LAST_HOUR;
+    let none = late ? 'late' : null;
+    let word = 'too late for a card today';
+    if (!offerToday() && !late) {
+      const { code, lines, broken } = await command(['card', '--page']);
+      if (broken) throw broken;
+      const unread = Object.values(UNREAD).find((reason) => lines.includes(`- ${reason}`));
+      if (unread) throw new Error(unread);
+      if (code !== 0) {
+        word = `no card: ${lines.join(' ')}`;
+        none = 'none';
+        if ([FROZEN, OFF].some((reason) => lines.includes(`- ${reason}`))) none = 'off';
+        else if (stopReasons(readLedger(dir), now()).length) none = 'stopped';
+      }
+    }
+    const offer = offerToday();
+    if (offer && CLOSED.has(stateOf(readLedger(dir), offer))) word = 'the card of today has its answer';
+    else if (offer && !late) word = null;
+    if (word && !mustShow) {
+      health.good();
+      return word;
+    }
+    const why = await show({ groups: groupList(), notice: health.notice, ...(offer ? { post: savedCard(dir, offer).post } : { none }) });
+    await noteSilence(addDays(today, 1));
+    return `the page was shown${offer ? '' : ` without a card (${word})`}, and closed: ${why}`;
+  };
+
   try {
-    writeFileSync(path.join(ledger.cardsDir(dir), `${today}.opened`), new Date(now()).toISOString(), { flag: 'wx' });
-  } catch {
-    return 'the page of today was opened before';
+    return await work();
+  } catch (error) {
+    log(`it did not work: ${error.message}`);
+    health.failed(error.message);
+    // The first failure is only noted, because the next start may work. The second one is shown.
+    let groups = [];
+    // The list itself may be what is broken. Then older cards go by their short names.
+    try { groups = groupList(); } catch { /* noted above */ }
+    if (mustShow && await free()) await show({ groups, none: 'trouble', notice: openHealth(home, now).notice });
+    throw error;
   }
-  const { url, done } = await serveCard({ dir, post, groups: world.groups ?? loadGroups(dir), command, refresh, now, ...serve });
-  open(url);
-  const why = await done;
-  await noteSilence(addDays(today, 1));
-  return `the page was shown, and closed: ${why}`;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const log = (line) => appendFileSync(`${ROOT}.log`, `${new Date().toISOString()} ${line}\n`);
+if (isMain(import.meta.url, process.argv[1])) {
+  // <home>/code is the clone this file runs from, <home>/data the one that is updated.
+  const home = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
+  const data = path.join(home, 'data');
+  const log = (line) => appendFileSync(path.join(home, 'log.txt'), `${new Date().toISOString()} ${line}\n`);
+  const stories = () => storiesAway(path.join(data, 'supabase', 'seed'));
   try {
-    log(updateCheckout(ROOT));
-    log(await daily({ refresh: () => log(updateCheckout(ROOT)) }));
+    if (process.argv.includes('--check')) {
+      updateCheckout(data);
+      process.stdout.write(`${(await stories()).size} stories can be read.\n`);
+    } else log(await daily({ home, asked: process.argv.includes('--asked'), log, refresh: () => log(updateCheckout(data)), world: { stories } }));
   } catch (error) {
-    log(`nothing shown: ${error.message}`);
+    log(`failed: ${error.message}`);
+    if (process.argv.includes('--check')) process.stderr.write(`${error.message}\n`);
     process.exitCode = 1;
   }
 }

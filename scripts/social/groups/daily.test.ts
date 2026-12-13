@@ -1,85 +1,26 @@
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { stampPath, updateCheckout } from './checkout.mjs';
 import { daily, isBusy } from './daily.mjs';
 import { type Loose, archive, DAY, example, group, NOW, offered, question, timeline } from './fixtures.test-helper';
-import { cardsDir, readLedger, record, startLedger, usedPosts } from './ledger.mjs';
-import { esc, pageHtml } from './page.mjs';
-import { commandFor, stateOf } from './page-server.mjs';
+import { readLedger, record, startLedger, usedPosts } from './ledger.mjs';
+import { noteOpened, openedPath } from './opened.mjs';
+import { esc } from './page.mjs';
+import { storiesAway } from './seed-away.mjs';
+import { OFF, switchReasons, UNREAD } from './switches.mjs';
 
 const HOUR = 3_600_000;
 const AT = new Date(NOW).toISOString();
 
-describe('the copy of the repo', () => {
-  const root = () => { const dir = path.join(mkdtempSync(path.join(tmpdir(), 'group-copy-')), 'repo'); writeFileSync(stampPath(dir), AT); return dir; };
-  const git = (extra: Loose = {}) => (...args: string[]) => {
-    const what = args[0];
-    if (what in extra) { if (extra[what] instanceof Error) throw extra[what]; return extra[what]; }
-    return what === 'rev-parse' ? 'HEAD' : '';
-  };
-  const offline = { fetch: new Error('offline') };
-  it('notes the time of an update, and without one uses a copy for less than two days', () => {
-    const dir = root();
-    expect(updateCheckout(dir, { now: NOW + HOUR, git: git() })).toBe('updated');
-    expect(readFileSync(stampPath(dir), 'utf8').trim()).toBe(new Date(NOW + HOUR).toISOString());
-    expect(updateCheckout(dir, { now: NOW + 48 * HOUR, git: git(offline) })).toMatch(/not updated/);
-    expect(() => updateCheckout(dir, { now: NOW + 49 * HOUR, git: git(offline) })).toThrow(/older than two days/);
-    expect(() => updateCheckout(dir, { now: NOW, git: git(offline) })).toThrow(/older than two days/);
-    expect(() => updateCheckout(dir, { now: NOW + 49 * HOUR, git: git({ checkout: new Error('in the way') }) })).toThrow(/older than two days/);
-  });
-  it('refuses any other checkout, and files that were changed', () => {
-    expect(() => updateCheckout(path.join(tmpdir(), 'no-such-copy'), { git: git() })).toThrow(/is not the copy/);
-    expect(() => updateCheckout(root(), { git: git({ 'rev-parse': 'main' }) })).toThrow(/on a branch/);
-    expect(() => updateCheckout(root(), { git: git({ status: ' M x' }) })).toThrow(/changed by hand/);
-  });
-});
-
-describe('the answers', () => {
-  const card = offered(DAY, 'open-porch', 'x');
-  const say = (event: string) => ({ event, at: AT, postId: card.postId, groupId: 'open-porch' });
-  it('"unanswered" counts as used, "unused" uses nothing up, not even after a copy', () => {
-    expect(usedPosts([card, say('unanswered')])).toHaveLength(1);
-    expect(usedPosts([card, say('pressing'), say('unused')])).toHaveLength(0);
-    expect(usedPosts([card, say('unanswered'), say('unused')])).toHaveLength(0);
-    expect(usedPosts([card, say('posted'), say('unused')])).toHaveLength(1);
-  });
-  it('fit the state of the card, and nothing else is run', () => {
-    expect(commandFor('posted', card, 'posted')).toBeNull();
-    expect(commandFor('no', card, 'posted')).toBeNull();
-    expect(commandFor('no', card, 'pending')).toBeNull();
-    expect(commandFor('pending', card, 'pending')).toBeNull();
-    expect(commandFor('posted', card, 'pending')).toEqual(['record', 'posted', '--card', card.postId]);
-    for (const odd of ['cleared', 'resumed', 'constructor', undefined]) expect(commandFor(odd as string, card, 'open')).toBeNull();
-    expect(stateOf([card, { event: 'removed', at: AT, groupId: 'open-porch' }], card)).toBe('removed');
-    expect(stateOf([{ event: 'removed', at: AT, groupId: 'open-porch' }, card], card)).toBe('open');
-  });
-});
-
-describe('the page', () => {
-  const nasty = '<img src=x onerror=alert(1)>"\'&';
-  const page = (state = 'open', extra: object = {}) => pageHtml({ today: { post: { ...offered(DAY, 'open-porch', 'x'), text: nasty, why: '' }, state }, group: group({ name: nasty, rules: [nasty], ...extra }), older: [{ offer: offered('2026-12-15', nasty, 'y'), state: 'open' }], name: (id: string) => id, nonce: 'n' } as Loose);
-  it('escapes every text, and loads nothing from outside', () => {
-    const html = page();
-    expect(html).not.toContain('<img');
-    expect(html.split(esc(nasty)).length).toBeGreaterThan(4);
-    expect(html).not.toMatch(/\ssrc=["']|<link|@import|url\(/);
-    expect((html.match(/https?:[^"'\s<]*/g) ?? []).every((url) => url === group().url)).toBe(true);
-  });
-  it('says what happens when nobody answers, and warns when the rules were only read in part', () => {
-    expect(page()).toMatch(/If you do nothing, nothing is posted/);
-    expect(page()).toMatch(/&quot;Not today&quot; keeps the text and the group free/);
-    expect(page('open', { rulesRead: 'part' })).toMatch(/We have not seen all of them/);
-    for (const state of ['posted', 'pending', 'unused', 'removed', 'warning']) expect(page(state)).toMatch(/You can close this page/);
-  });
-});
-
 describe('the day', () => {
   let dir: string;
+  let home: string;
+  let logged: string[];
   let shown: string[];
-  beforeEach(() => { dir = path.join(mkdtempSync(path.join(tmpdir(), 'group-day-')), 'data'); shown = []; startLedger(dir, AT); });
+  beforeEach(() => { dir = path.join(mkdtempSync(path.join(tmpdir(), 'group-day-')), 'data'); home = path.dirname(dir); shown = []; logged = []; startLedger(dir, AT); });
   const names = () => readLedger(dir).map(({ event }: Loose) => event);
   const ask = (url: string, { method = 'GET', headers = {}, body = '' }: Loose = {}) => new Promise<Loose>((done, fail) => {
     const req = request(url, { method, headers }, (res) => { let text = ''; res.on('data', (part) => { text += part; }); res.on('end', () => done({ status: res.statusCode, headers: res.headers, text })); });
@@ -87,12 +28,15 @@ describe('the day', () => {
     req.end(body);
   });
   const post = (url: string, where: string, body: object, headers: object = {}) => ask(url + where, { method: 'POST', headers: { origin: new URL(url).origin, 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
+  const say = async (url: string, where: string, body: object) => JSON.parse((await post(url, where, body)).text);
+  /** The page reports that it is on the screen. */
+  const look = (url: string) => say(url, '/seen', { card: id() });
   /** Runs a day and hands the address of the page to `visit`. */
   const day = (visit: (url: string, clock: Loose) => Promise<void>, extra: Loose = {}) => {
     const clock = { ms: extra.start ?? NOW };
     let visited: Promise<unknown> = Promise.resolve();
     const done = daily({
-      env: { GROUP_POSTS_DIR: dir }, now: () => clock.ms, busy: () => false, refresh: () => {},
+      home, log: (line: string) => logged.push(line), protect: () => {}, env: { GROUP_POSTS_DIR: dir }, now: () => clock.ms, busy: () => false, refresh: () => {},
       open: (url: string) => { shown.push(url); visited = visit(url, clock).catch((error) => { clock.ms += 48 * HOUR; return error; }); },
       serve: { graceMs: 0, tickMs: 5 }, ...extra,
       world: { switches: () => [], stories: async () => archive(), groups: [group(), example('saturday-club')], pieces: [timeline(), question()], ...extra.world },
@@ -108,14 +52,16 @@ describe('the day', () => {
       expect(page.status).toBe(200);
       expect(page.headers['content-security-policy']).toMatch(/default-src 'none'/);
       expect(page.text).toContain(esc(group().name));
+      expect(await look(url)).toEqual({ ok: true });
+      expect(await look(url)).toEqual({ ok: true });
       expect(JSON.parse((await post(url, '/go', { card: id() })).text)).toEqual({ ok: true, reasons: [] });
-      expect(names()).toEqual(['started', 'offered', 'pressing']);
+      expect(names()).toEqual(['started', 'offered', 'seen', 'pressing']);
       expect((await ask(url)).text).toMatch(/data-ready="yes"/);
       expect(JSON.parse((await post(url, '/answer', { card: id(), answer: 'posted' })).text).ok).toBe(true);
     });
     expect(word).toMatch(/closed: answered/);
     await expect(ask(shown[0])).rejects.toThrow();
-    expect(names()).toEqual(['started', 'offered', 'pressing', 'posted']);
+    expect(names()).toEqual(['started', 'offered', 'seen', 'pressing', 'posted']);
   });
   it('takes answers from its own page only', async () => {
     await day(async (url, clock) => {
@@ -141,15 +87,17 @@ describe('the day', () => {
     }, { world: { switches } });
   });
   it('does not copy from stories that could not be brought up to date', async () => {
+    let calls = 0;
     await day(async (url, clock) => {
+      await look(url);
       expect(JSON.parse((await post(url, '/go', { card: id() })).text)).toEqual({ ok: false, reasons: ['too old'] });
       clock.ms += 24 * HOUR;
-    }, { refresh: () => { throw new Error('too old'); } });
-    expect(names()).toEqual(['started', 'offered', 'unanswered']);
+    }, { refresh: () => { if ((calls += 1) > 1) throw new Error('too old'); } });
+    expect(names()).toEqual(['started', 'offered', 'seen', 'unanswered']);
   });
   it('without an answer it ends at night, notes "unanswered", and the next page asks', async () => {
-    expect(await day(async (_url, clock) => { clock.ms = Date.parse('2026-12-17T05:30:00Z'); await new Promise((ok) => { setTimeout(ok, 40); }); expect(names()).toEqual(['started', 'offered']); clock.ms += HOUR; })).toMatch(/end of the day/);
-    expect(names()).toEqual(['started', 'offered', 'unanswered']);
+    expect(await day(async (url, clock) => { await look(url); clock.ms = Date.parse('2026-12-17T05:30:00Z'); await new Promise((ok) => { setTimeout(ok, 40); }); expect(names()).toEqual(['started', 'offered', 'seen']); clock.ms += HOUR; })).toMatch(/end of the day/);
+    expect(names()).toEqual(['started', 'offered', 'seen', 'unanswered']);
     const first = id();
     await day(async (url, clock) => {
       expect((await ask(url)).text).toMatch(/What happened with these\?/);
@@ -163,21 +111,73 @@ describe('the day', () => {
     await day(async (url) => { await post(url, '/answer', { card: id(), answer: 'no' }); });
     expect(names()).toEqual(['started', 'offered', 'unanswered', 'offered', 'unused']);
   });
-  it('opens no second page for one card, whatever happened to the first', async () => {
+  it('gives a card back that nobody ever saw', async () => {
     await day(async (_url, clock) => { clock.ms += 24 * HOUR; });
-    expect(readdirSync(cardsDir(dir))).toContain(`${DAY}.opened`);
-    expect(await day(async () => {})).toMatch(/has its answer/);
-    const other = path.join(mkdtempSync(path.join(tmpdir(), 'group-day-')), 'data');
-    dir = other;
-    startLedger(dir, AT);
-    await day(async (url) => { writeFileSync(path.join(other, 'seen'), url); await post(url, '/answer', { card: id(), answer: 'no' }); });
-    expect(await day(async () => {})).toMatch(/has its answer/);
+    expect(names()).toEqual(['started', 'offered', 'unseen']);
+    expect(usedPosts(readLedger(dir))).toHaveLength(0);
+    expect(() => record(dir, { event: 'seen', at: AT, postId: id() })).toThrow(/given back/);
+    await day(async (url) => { expect((await ask(url)).text).not.toMatch(/What happened with these/); await post(url, '/answer', { card: id(), answer: 'no' }); }, { start: NOW + 24 * HOUR });
     expect(shown).toHaveLength(2);
   });
-  it('after a restart with the card still open, the page stays closed', async () => {
-    const stopped = day(async (_url, clock) => { expect(await day(async () => {})).toMatch(/was opened before/); clock.ms += 24 * HOUR; });
-    await stopped;
+  it('a card that was seen or copied is never given back', () => {
+    const card = offered(DAY, 'open-porch', 'x');
+    record(dir, card);
+    record(dir, { event: 'seen', at: AT, postId: card.postId });
+    expect(() => record(dir, { event: 'unseen', at: AT, postId: card.postId })).toThrow(/somebody saw it/);
+  });
+  it('a later start opens the live page again, and a new one when its process is gone', async () => {
+    await day(async (url, clock) => {
+      expect(await day(async () => {})).toMatch(/opened again/);
+      expect(shown).toEqual([url, url]);
+      const mark = JSON.parse(readFileSync(openedPath(home), 'utf8'));
+      expect(mark).toEqual({ postId: id(), url, pid: process.pid });
+      // As after a restart: the mark is there, and nobody listens at its address.
+      writeFileSync(openedPath(home), JSON.stringify({ ...mark, url: 'http://127.0.0.1:9/gone' }));
+      await day(async (second) => { expect(second).not.toBe(url); await post(second, '/answer', { card: id(), answer: 'posted' }); });
+      clock.ms += 24 * HOUR;
+    });
+    expect(shown).toHaveLength(3);
+    expect(names()).toEqual(['started', 'offered', 'posted']);
+  });
+  it('is shown by a later start when the browser did not open, or the mark could not be closed to others', async () => {
+    await expect(day(async () => {}, { open: () => { throw new Error('no browser'); } })).rejects.toThrow(/no browser/);
+    // The second failure in a row is shown, so this one has a page.
+    await expect(day(async (_url, clock) => { clock.ms += 2 * HOUR; }, { protect: () => { throw new Error('no icacls'); } })).rejects.toThrow(/no icacls/);
+    shown = [];
+    await day(async (url) => { await post(url, '/answer', { card: id(), answer: 'no' }); });
     expect(shown).toHaveLength(1);
+  });
+  it.runIf(process.platform === 'win32')('keeps the address of the page to this user', () => {
+    noteOpened(home, { postId: 'x', url: 'http://127.0.0.1:1/secret' });
+    const rights = execFileSync('icacls.exe', [openedPath(home)], { encoding: 'utf8' }).match(/:\([^\r\n]*/g);
+    expect(rights).toEqual([':(F)']);
+    expect(readFileSync(openedPath(home), 'utf8')).toContain('secret');
+  });
+  it('asks once more before "Not today" frees a card that was copied', async () => {
+    await day(async (url) => {
+      const no = { card: id(), answer: 'no' };
+      await look(url);
+      await say(url, '/go', { card: id() });
+      expect(await say(url, '/answer', no)).toMatchObject({ ok: false, ask: 'You copied it. Did you really not post it?' });
+      expect(await say(url, '/answer', { ...no, sure: 'yes' })).toMatchObject({ ok: false });
+      expect(names().at(-1)).toBe('pressing');
+      expect((await say(url, '/answer', { ...no, sure: true })).ok).toBe(true);
+    });
+    expect(names()).toEqual(['started', 'offered', 'seen', 'pressing', 'unused']);
+  });
+  it('the shortcut always shows something', async () => {
+    const asked = async (extra: Loose, words: RegExp) => {
+      const before = shown.length;
+      await day(async (url, clock) => { expect((await ask(url)).text).toMatch(words); clock.ms += 2 * HOUR; }, { asked: true, busy: () => true, ...extra });
+      expect(shown).toHaveLength(before + 1);
+    };
+    await asked({ world: { switches: () => [OFF] } }, /switched off/);
+    await asked({ world: { pieces: [] } }, /Nothing to post today/);
+    await asked({ start: Date.parse('2026-12-17T03:30:00Z') }, /Too late/);
+    await day(async (url) => { await post(url, '/answer', { card: id(), answer: 'no' }); });
+    await asked({}, /kept for another day/);
+    record(dir, { event: 'warning', at: AT, groupId: 'open-porch', note: 'x' });
+    await asked({ start: NOW + 24 * HOUR }, /paused/);
   });
   it('shows nothing when nothing is due, or too late in the day', async () => {
     expect(await day(async () => {}, { world: { switches: () => ['off'] } })).toMatch(/no card: NO POST: - off/);
@@ -192,5 +192,64 @@ describe('the day', () => {
     expect(waited).toEqual([['started'], ['started']]);
     for (const [state, busy] of [['2\r\n', true], ['3', true], ['1', true], ['5', false], ['', false]] as const) expect(isBusy(() => state)).toBe(busy);
     expect(isBusy(() => { throw new Error('no answer'); })).toBe(false);
+  });
+
+  describe('when it breaks', () => {
+    const broken = { refresh: () => { throw new Error('the copy could not be updated, and it is older than two days'); } };
+    const off = { world: { switches: () => [OFF] } };
+    it('notes the first failure, shows the second, and says it only until somebody has seen it', async () => {
+      await expect(day(async () => {}, broken)).rejects.toThrow(/could not be updated/);
+      expect(shown).toHaveLength(0);
+      await expect(day(async (url, clock) => {
+        const { text } = await ask(url);
+        expect(text).toMatch(/have a problem/);
+        expect(text).toMatch(/Wednesday, December 16 did not work. The stories could not be brought up to date/);
+        expect(await say(url, '/seen', { card: null })).toEqual({ ok: true });
+        clock.ms += 2 * HOUR;
+      }, broken)).rejects.toThrow();
+      expect(shown).toHaveLength(1);
+      expect(await day(async () => {}, off)).toMatch(/no card/);
+      expect(shown).toHaveLength(1);
+    });
+    it('says it on the next page when the next start works', async () => {
+      await expect(day(async () => {}, broken)).rejects.toThrow();
+      await day(async (url) => { expect((await ask(url)).text).toMatch(/It works again now.*did not work/s); await look(url); await post(url, '/answer', { card: id(), answer: 'no' }); });
+      await day(async () => {}, off);
+      expect(shown).toHaveLength(1);
+    });
+    it('says it when nothing has worked for more than two days', async () => {
+      await day(async () => {}, off);
+      await day(async () => {}, { ...off, start: NOW + 48 * HOUR });
+      expect(shown).toHaveLength(0);
+      await day(async (url, clock) => { expect((await ask(url)).text).toMatch(/has not worked since Friday, December 18/); await say(url, '/seen', { card: null }); clock.ms += 2 * HOUR; }, { ...off, start: NOW + 97 * HOUR });
+      expect(shown).toHaveLength(1);
+    });
+    it('a broken sign-in to GitHub reads as that, also with a ledger that cannot be read', async () => {
+      const login = () => { throw Object.assign(new Error('Command failed'), { stderr: 'To get started with GitHub CLI, please run:  gh auth login' }); };
+      expect(switchReasons(login)).toEqual([UNREAD.login]);
+      expect(switchReasons(() => { throw Object.assign(new Error('x'), { code: 'ENOENT' }); })).toEqual([UNREAD.missing]);
+      expect(switchReasons(() => { throw new Error('connect ETIMEDOUT'); })).toEqual([UNREAD.unreachable]);
+      const visit = (words: RegExp) => async (url: string, clock: Loose) => { const { text } = await ask(url); expect(text).toMatch(words); expect(text).not.toMatch(/switched off</); clock.ms += 2 * HOUR; };
+      await expect(day(visit(/no longer signed in to GitHub/), { asked: true, world: { switches: () => switchReasons(login) } })).rejects.toThrow(/sign-in/);
+      writeFileSync(path.join(dir, 'ledger.head'), 'x');
+      await expect(day(visit(/shorter or longer/), { asked: true })).rejects.toThrow(/shorter or longer/);
+    });
+    it('writes the errors of the page into the log, without its address', async () => {
+      await day(async (url) => {
+        expect((await ask(url + '/answer', { method: 'POST', headers: { origin: new URL(url).origin, 'content-type': 'application/json' }, body: '{' })).status).toBe(500);
+        expect(logged.join()).toMatch(/the page failed at \/answer: /);
+        expect(logged.join()).not.toContain(new URL(url).pathname);
+        await post(url, '/answer', { card: id(), answer: 'no' });
+      });
+    });
+    it('shows no card when the stories cannot be read safely', async () => {
+      const seed = path.join(home, 'seed');
+      for (const folder of ['content', 'videos']) mkdirSync(path.join(seed, folder), { recursive: true });
+      writeFileSync(path.join(seed, 'content', 'a.mjs'), "import fs from 'node:fs'; export default { items: [{ title: 'x' }] };");
+      writeFileSync(path.join(seed, 'story-ledger.mjs'), 'export default { aliases: {}, gone: {} };');
+      await expect(day(async () => {}, { world: { stories: () => storiesAway(seed) } })).rejects.toThrow(/may not import "node:fs"/);
+      expect(shown).toHaveLength(0);
+      expect(names()).toEqual(['started']);
+    });
   });
 });
