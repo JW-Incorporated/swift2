@@ -4,10 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 const sendNotificationMock = vi.fn();
 const setVapidDetailsMock = vi.fn();
 vi.mock('web-push', () => ({
-  default: {
-    setVapidDetails: (...args: unknown[]) => setVapidDetailsMock(...args),
-    sendNotification: (...args: unknown[]) => sendNotificationMock(...args),
-  },
+  setVapidDetails: (...args: unknown[]) => setVapidDetailsMock(...args),
+  sendNotification: (...args: unknown[]) => sendNotificationMock(...args),
 }));
 
 const VALID_SUB = JSON.stringify({

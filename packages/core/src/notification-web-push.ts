@@ -14,7 +14,7 @@
 // (`{endpoint, keys: {p256dh, auth}}`) the browser's Push API returns from
 // `pushManager.subscribe()`. No new device-identity schema needed (see
 // the Phase 6 migration's header comment for the full reasoning).
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 
 export interface WebPushSubscriptionJSON {
   endpoint: string;

@@ -20,11 +20,11 @@
 // founder's own generation + secret-storage step (or a review of this
 // dev-generated pair before promoting it).
 
-import webpush from 'web-push';
+import { generateVAPIDKeys } from 'web-push';
 import { runMain } from './lib/cli.mjs';
 
 function main() {
-  const keys = webpush.generateVAPIDKeys();
+  const keys = generateVAPIDKeys();
 
   console.log('VAPID keypair generated:\n');
   console.log(`VAPID_PUBLIC_KEY=${keys.publicKey}`);
