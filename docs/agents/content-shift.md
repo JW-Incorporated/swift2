@@ -121,16 +121,17 @@ apply to every item authored from the remaining queues.
      image or clip before committing it.
 4. Validate: `npm run validate:content` zero errors + `node --check` per
    edited file + full test suite.
-5. **Codex review, no self-rebuttal** (same rule as Austin) — **but
-   DEGRADABLE, amended 2026-07-19.** If the Codex companion is not available
-   in this environment, label the PR `needs-human-review`, say so in the PR
-   body, and **continue to step 6**. Codex being unreachable must never stop
-   the work from shipping to review.
+5. **Independent review, no self-rebuttal** (same rule as Austin: a
+   fresh-context Claude agent on a different model than yours, `reviews.md`;
+   it replaced Codex, owner 2026-12-12). Run it whenever this environment can
+   start an agent. Only if it cannot, label the PR `needs-human-review`, say
+   so in the PR body, and **continue to step 6**: a missing reviewer must
+   never discard the work (amended 2026-07-19).
 
    *Why this changed:* the previous wording ("mandatory") had no escape
    hatch, and because the charter outranks the runtime prompt, it overrode
-   the prompt's degrade path. Codex is in fact unreachable from the cloud
-   environment — every photo-enrichment PR carries `needs-human-review` for
+   the prompt's degrade path. Codex was unreachable from the cloud
+   environment — every photo-enrichment PR carried `needs-human-review` for
    exactly this reason. So the shift could research and author an item, hit
    this step, and abort with the work discarded. Combined with the ledger
    comment sitting at step 7 (after the PR), an abort here left NO trace
