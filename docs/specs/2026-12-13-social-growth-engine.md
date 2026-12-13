@@ -58,9 +58,18 @@ The same engine can later fill "Echoes" on the site's story pages.
 | Instagram reels, carousels, stories | Official API, existing poster | Reel sending is built and switched off. Carousels and stories to build |
 | Facebook Page | Official API | Photo cross-post fixed, live proof due 2026-12-13 22:00 UTC. Then reels |
 | X | Official API | Video sending built and off. Lowest priority |
-| TikTok | Account needed (owner). First by signed-in browser or draft upload; the official posting API needs an app audit for public posts | To build |
+| TikTok | @long.live.taylor2, through the Zernio API, which posts through its own approved TikTok connection (details below) | Account connected 2026-12-13. Needs our own key (HUMAN-ACTIONS #187) and the poster step |
 | YouTube Shorts | Same master. Account and API audit needed | After TikTok |
 | Facebook groups | Section 6 | To build |
+
+**TikTok through Zernio** (docs.zernio.com/platforms/tiktok). Presign and upload the video, send the post once as a dry run, then for real with an idempotency key fixed per piece, then read the post until it has a public address. Rules for the build:
+
+- Before every post, look the account up and require the username `long.live.taylor2`. The same workspace holds another brand.
+- Only our own key, limited to the Long Live profile if Zernio allows it. It lives in the `social` environment and is never shared with another project.
+- Videos are public at once, there is no private test, so the judge and the signed approval come first. At most 15 in 24 hours.
+- No trending sounds: our own music only, which is our rule anyway.
+- The free plan holds two accounts and both are used. Do not connect Instagram, Facebook or X there: that starts charges, and they have their own routes.
+- The first video is the owner's choice.
 
 ## 6. Facebook groups
 
@@ -91,7 +100,7 @@ First targets, for 30 days after the first reel: a median reel reach above 100 o
 4. **Spread.** TikTok, then groups from the registry, then Shorts.
 5. **Tune.** The weekly review moves the mix. Echoes on the site.
 
-**What needs the owner**: judge the look once and create the TikTok account. He has agreed to group posts from his own profile (2026-12-13). Everything else runs without him.
+**What needs the owner**: judge the look once, pick the first TikTok video and create the Zernio key (HUMAN-ACTIONS #187). He has agreed to group posts from his own profile (2026-12-13). Everything else runs without him.
 
 ## 10. Touch set
 
