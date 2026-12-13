@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 99
+
+## Analysis of Taylor Swift's Birth Chart for Upcoming Year
+
+- first seen: 2026-12-13 17:51 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article explores insights from Taylor Swift's birth chart and its implications for her future in the upcoming year. The analysis draws on astrological perspectives and may highlight potential influences on her career and personal life.
+- sources:
+  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-birth-chart-says-150202568.html
 
 ## Taylor Swift's Golden Globe nomination faces scrutiny following report
 
@@ -830,20 +838,3 @@ Stories: 100
 - sources:
   - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74663341/taylor-swift-surprise-appearance-society-of-composers-and-lyricists-prada-bib-dress-photos/
   - [unverified] InStyle — https://news.google.com/rss/articles/CBMirgFBVV95cUxQMEc0Z0N4OERTeEFNb1BLcWVnZ2JlRXItc05Vb2FTVzJFSDVMQ3J3QXZxQkRJaHhlcUlUeHpMY1lYLTdxMEx2MUZPa0RIWXlYaXFVR2kzRm9RbFJiVV9hejY0M0NwbzNGbjZvNEg2N2V3Rl9iZVY0ZjFZVWpXc0poZGZKQTB5cWtyNF95Um54WjZRMFp2bTZhRkVkTmhOWlVQelNRU25hNW1FR2l4MGc?oc=5
-
-## Travis Kelce Shares Insights on Taylor Swift's Comments During Chiefs Games
-
-- first seen: 2026-12-10 17:25 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce discusses Taylor Swift's remarks while supporting him at Chiefs games, offering fans a glimpse into their shared moments during the games.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-taylor-swift-124500342.html
-
-## Taylor Swift Appears in Little Black Dress for the Third Time This Week
-
-- first seen: 2026-12-10 17:25 UTC | category: fashion | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift made her third unexpected appearance this week, showcasing yet another little black dress, as reported by Cosmopolitan.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74679287/taylor-swift-black-dresses-easter-egg/
-  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-makes-her-third-162138580.html
