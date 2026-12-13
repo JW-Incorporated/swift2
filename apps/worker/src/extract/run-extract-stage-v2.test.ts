@@ -285,11 +285,12 @@ describe('runExtractStage two-pass writer', () => {
     expect(row).toMatchObject({ summary: LEAD, redline_ok: true, writing_score: 4 });
   });
 
-  it('holds when the writing gate fails twice, counted as v2Held with the reason', async () => {
+  it('holds when the writing gate fails every draft, counted as v2Held with the reason', async () => {
     mocks.writePost.mockResolvedValue(draft('Too short a lead.'));
     const { row, result } = await run();
-    expect(mocks.writePost).toHaveBeenCalledTimes(2);
-    expect(mocks.judgeWriting).not.toHaveBeenCalled();
+    expect(mocks.writePost).toHaveBeenCalledTimes(3);
+    // The second draft is scored only so the extra rewrite hears the judge; its pass cannot lift the gate's hold.
+    expect(mocks.judgeWriting).toHaveBeenCalledOnce();
     expect(row).toMatchObject({ redline_ok: false, quality_hold_reason: 'writing_quality:lead_length' });
     expect(result.v2Held).toBe(1);
     expect(result.heldPassReasons).toEqual({ 'writing_quality:lead_length': 1 });
@@ -297,20 +298,32 @@ describe('runExtractStage two-pass writer', () => {
     expect(mocks.storyMarks.count).toBe(1);
   });
 
-  it('holds with the lowest judge dimension when the judge fails after the one rewrite', async () => {
+  it('holds with the lowest judge dimension when the judge fails every draft', async () => {
     mocks.judgeWriting.mockResolvedValue(FAIL);
     const { row } = await run();
-    expect(mocks.writePost).toHaveBeenCalledTimes(2);
+    expect(mocks.writePost).toHaveBeenCalledTimes(3);
     expect(mocks.writePost.mock.calls[1]?.[1].rewriteReasons?.[0]).toContain('grounding scored 2/5');
     expect(row).toMatchObject({ redline_ok: false, quality_hold_reason: 'writing_quality:grounding' });
   });
 
-  it('allows only one rewrite in total across the gate and the judge', async () => {
+  it('a mechanical fault does not cost the story its judged rewrite', async () => {
+    mocks.writePost.mockResolvedValueOnce(draft('Too short a lead.')).mockResolvedValue(draft());
+    mocks.judgeWriting.mockResolvedValueOnce(FAIL);
+    const { row, result } = await run();
+    expect(mocks.writePost).toHaveBeenCalledTimes(3);
+    const last = mocks.writePost.mock.calls[2]![1];
+    expect(last.rewriteReasons).toEqual([expect.stringContaining('grounding scored 2/5'), expect.stringMatching(/^do not bring back an earlier fault: lead_length/)]);
+    expect(last.previousDraft).toMatchObject({ lead: expect.any(String), body: expect.any(String) });
+    expect(row).toMatchObject({ redline_ok: true });
+    expect([result.writingRetries, result.writingRetryPassed]).toEqual([1, 1]);
+  });
+
+  it('never writes more than three drafts across the gate and the judge', async () => {
     mocks.writePost.mockResolvedValueOnce(draft('Too short a lead.')).mockResolvedValue(draft());
     mocks.judgeWriting.mockResolvedValue(FAIL);
     const { row } = await run();
-    expect(mocks.writePost).toHaveBeenCalledTimes(2);
-    expect(mocks.judgeWriting).toHaveBeenCalledOnce();
+    expect(mocks.writePost).toHaveBeenCalledTimes(3);
+    expect(mocks.judgeWriting).toHaveBeenCalledTimes(2);
     expect(row).toMatchObject({ quality_hold_reason: 'writing_quality:grounding' });
   });
 

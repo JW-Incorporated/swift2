@@ -52,6 +52,27 @@ describe('review round 1', () => {
     expect(evaluateCurrentItemWriting({ ...GOOD, citations: [0] }, { legacy: true })).toEqual({ ok: true });
   });
 
+  it.each([
+    'E! News counts this as her sixth nomination.', 'The nod is her sixth, E! News reports.', 'OK! Magazine spoke to the director.',
+    'Former Jeopardy! Masters winners joined her.', 'A Jeopardy! host read the clue.', 'Yahoo! Entertainment has the clip.',
+    'Entries include Behemoth! and Wildwood.',
+  ])('keeps a name with its own mark in one sentence: %s', (text) => {
+    expect(splitSentences(text)).toEqual([text]);
+  });
+
+  it('still splits real sentence ends on ! and ?', () => {
+    expect(splitSentences('What a night! Taylor won. Is it true? Fans think so.')).toHaveLength(4);
+    expect(splitSentences('What a night! News of the win spread.')).toHaveLength(2);
+    expect(splitSentences('It reached the USA! Fans cheered. Who knew? Taylor did.')).toHaveLength(4);
+    expect(splitSentences('It is from the single "Cleveland!" Yahoo has more.')).toHaveLength(2);
+    expect(splitSentences('It was on E! News at seven. Then came OK! Magazine.')).toHaveLength(2);
+  });
+
+  it('does not count the mark in a name as exclamation hype', () => {
+    expect(findAiTells('E! News says Behemoth! is nominated too.')).toEqual([]);
+    expect(findAiTells('What a night!! Taylor won.')).toContain('exclamation-stacked hype');
+  });
+
   it('splits sentences on curly quotes and respects abbreviations', () => {
     expect(splitSentences('He said it was done.” Next came the show.')).toEqual([
       'He said it was done.”',

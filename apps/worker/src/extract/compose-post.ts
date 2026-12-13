@@ -8,13 +8,20 @@
 import { evaluateCurrentItemWriting, factGrounding, isAdvisoryDraftReason, type DraftCheckHit } from '@swift2/shared';
 import { leadFlags } from '@swift2/shared/current-item-lead';
 import type { ContextPack } from './context-pack';
-import { JUDGE_DIMENSIONS, JUDGE_MIN_SCORES, type JudgeDimension } from './judge-prompt';
+import { JUDGE_DIMENSIONS, type JudgeDimension } from './judge-prompt';
 import { judgeWriting } from './judge-client';
 import type { ExtractedFact } from './types';
 import type { ExtractUsageStore } from './usage-store';
+import { gateFeedback, judgeFeedback } from './writing-feedback';
 import { writePost, type WriterAttempt, type WriterCitation, type WriterParagraph } from './writer-client';
 
 type Failure = { hold: string; reasons: string[] };
+
+/** A rejected draft of this story and everything it must fix (writing-retry.ts). */
+export interface PreviousDraft {
+  reasons: readonly string[];
+  draft?: { lead: string; body: string };
+}
 
 export interface ComposeInput {
   headline: string;
@@ -26,8 +33,8 @@ export interface ComposeInput {
   sources: readonly { outletName: string; url: string }[];
   /** Tuning harness only: override the writer model. */
   writerModel?: string;
-  /** Why an earlier compose of this story was rejected (headline-retry.ts). The first draft is then the rewrite, so there is exactly one. */
-  previousReasons?: readonly string[];
+  /** An earlier compose of this story was rejected (writing-retry.ts). The first draft is then the rewrite, so there is exactly one. */
+  previous?: PreviousDraft;
 }
 
 /** What the last attempt produced, for the shadow-mode report. */
@@ -47,6 +54,8 @@ export interface ComposeTrace {
   advisoryAfterRewrite?: string[];
   /** The rewrite of an advisory-only draft did not publish, so the original draft was judged instead. */
   fellBackToOriginal?: boolean;
+  /** What the first draft was sent back for. */
+  firstRejection?: readonly string[];
   rewrites: number;
   /** judgeAll only: the rejected attempt had no usable lead and sentences to score. */
   unjudgeable?: boolean;
@@ -65,6 +74,8 @@ export interface ComposeDeps {
   noRewrite?: boolean;
   /** Tuning harness only: also judge a draft the writing gate rejected; the hold outcome is unchanged. */
   judgeAll?: boolean;
+  /** Live cycle only: a draft held by the gate is judged too, so the extra rewrite hears both. The hold outcome is unchanged. */
+  judgeHeld?: boolean;
   /** Opt in to the fresh-draft checks. Only the hourly live cycle sets it (v2-stage `composeForStory`, `rewriteMergedForStory`); backfill, shadow and the harness leave it unset, so the checks stay off there. */
   draftChecks?: boolean;
   /** Tests only: the environment the NEWS_WRITER_DRAFT_CHECKS switch is read from. */
@@ -78,20 +89,6 @@ export function draftChecksEnabled(env: NodeJS.ProcessEnv = process.env): boolea
   return !OFF_WORDS.has((env.NEWS_WRITER_DRAFT_CHECKS ?? '').trim().toLowerCase());
 }
 
-const DRAFT_FIX: Record<string, string> = {
-  stock_closer: 'a stock line that could end any story; cut it and end on a stated fact',
-  process_text: 'the post describes how the news was gathered; cut that sentence, readers only get the news',
-  hedge_said_to: 'a hedge on a fact the FACTS state; state it plainly',
-};
-
-/** Rewrite feedback: a draft-check reason also names the matched text and the fix. */
-function feedback(reasons: readonly string[], hits: readonly DraftCheckHit[] = []): string[] {
-  return reasons.map((reason) => {
-    const hit = hits.find((h) => h.reason === reason);
-    return hit ? `${reason}: "${hit.match}" is ${DRAFT_FIX[reason.split(':')[0]!]}` : reason;
-  });
-}
-
 function lowestDimension(scores: Record<JudgeDimension, number>): JudgeDimension {
   return JUDGE_DIMENSIONS.reduce((lowest, d) => (scores[d] < scores[lowest] ? d : lowest), JUDGE_DIMENSIONS[0]);
 }
@@ -99,14 +96,16 @@ function lowestDimension(scores: Record<JudgeDimension, number>): JudgeDimension
 export async function composePost(deps: ComposeDeps, input: ComposeInput): Promise<ComposeResult> {
   const write = deps.write ?? writePost;
   const judge = deps.judgeFn ?? judgeWriting;
-  let rewriteReasons: readonly string[] | undefined = input.previousReasons;
+  let rewriteReasons: readonly string[] | undefined = input.previous?.reasons;
   const trace: ComposeTrace = { rewrites: 0 };
   const sources = input.sources.map((s) => ({ name: s.outletName, url: s.url }));
   const { factAttributions, factClaims } = factGrounding(input.facts);
   const factLines = input.facts.map((f) => `[${f.id}] ${f.claim} (${f.attribution}, ${f.confidence})`);
+  // Not on the extra rewrite itself (nothing follows it), nor when an advisory-only original is about to be judged instead.
+  const judgeHeld = deps.judgeHeld === true && !input.previous;
   const draft = deps.draftChecks === true && draftChecksEnabled(deps.env);
 
-  /** Harness only (judgeAll): score a draft the gate or validation rejected; the hold outcome is unchanged. */
+  /** Score a draft the gate or validation rejected; the hold outcome is unchanged. */
   const scoreAnyway = async (lead: string, body: string, citations: WriterParagraph['sentences']): Promise<void> => {
     const scored = await judge(deps.judge, {
       observedOn: input.observedOn,
@@ -148,9 +147,7 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
     return {
       failure: {
         hold: `writing_quality:${lowestDimension(verdict.scores)}`,
-        reasons: JUDGE_DIMENSIONS
-          .filter((d) => verdict.scores[d] < JUDGE_MIN_SCORES[d])
-          .map((d) => `${d} scored ${verdict.scores[d]}/5: ${verdict.reasons[d] || 'no reason given'}`),
+        reasons: judgeFeedback(verdict.scores, verdict.reasons),
       },
     };
   };
@@ -174,6 +171,7 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
       context: input.context,
       ...(input.writerModel ? { model: input.writerModel } : {}),
       ...(rewriteReasons ? { rewriteReasons } : {}),
+      ...(input.previous?.draft ? { previousDraft: input.previous.draft } : {}),
     });
     if (written.status === 'deferred') return original ? fallBackTo(original) : { status: 'hold', reason: 'writer_deferred', trace };
 
@@ -182,7 +180,7 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
       const { lead, body, citations, paragraphs } = written.attempt ?? {};
       Object.assign(trace, { lead, body, citations, paragraphs, gateReasons: written.reasons, judgeScores: undefined, judgeReasons: undefined, unjudgeable: undefined });
       recordLeadFlags(lead);
-      if (deps.judgeAll) {
+      if (deps.judgeAll || (judgeHeld && isRewrite && !original)) {
         const sentences = (paragraphs ?? []).flatMap((p) => p.sentences);
         if (lead && sentences.length > 0) {
           const known = new Set([...input.facts.map((f) => f.id), ...input.context.items.map((i) => i.id)]);
@@ -213,9 +211,9 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
       if (isRewrite && advisory.length > 0) trace.advisoryAfterRewrite = advisory;
       if (blocking.length > 0) {
         trace.gateReasons = all;
-        if (deps.judgeAll) await scoreAnyway(lead, body, paragraphs.flatMap((p) => p.sentences));
+        if (deps.judgeAll || (judgeHeld && isRewrite && !original)) await scoreAnyway(lead, body, paragraphs.flatMap((p) => p.sentences));
         if (!isRewrite && advisory.length === all.length) original = written.draft;
-        failure = { hold: `writing_quality:${blocking[0]}`, reasons: feedback(blocking, gate.ok ? [] : gate.draftHits) };
+        failure = { hold: `writing_quality:${blocking[0]}`, reasons: gateFeedback(blocking, { headline: input.headline, lead }, gate.ok ? [] : gate.draftHits) };
       } else {
         if (all.length > 0) trace.gateReasons = all;
         const judged = await judgeDraft(written.draft);
@@ -227,6 +225,7 @@ export async function composePost(deps: ComposeDeps, input: ComposeInput): Promi
     if (original && isRewrite) return fallBackTo(original);
     if (isRewrite || deps.noRewrite) return { status: 'hold', reason: failure.hold, trace };
     rewriteReasons = failure.reasons;
+    trace.firstRejection = failure.reasons;
     trace.rewrites = 1;
   }
 }

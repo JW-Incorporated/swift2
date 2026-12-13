@@ -81,6 +81,8 @@ const ABBREVIATIONS = new Set([
   'p.m', 'a.m', 'e.g', 'i.e', 'vol',
 ]);
 
+/** "E! News", "OK! Magazine", "Jeopardy! Masters": a capitalised name with its own mark, then the noun that completes it. */
+const MARKED_NAME = /(?<![\p{L}\p{N}'’])(?:[A-Z]{1,4}|[A-Z]\p{Ll}+)[!?](?=\s+(?:News|Magazine|Weekly|Online|Tonight|TV|Radio|Network|Entertainment|Sports|Finance|Masters)\b)/gu;
 const SENTENCE_BREAK = /([.!?])(["'”’)\]]?)\s+(?=["'“‘([]?[A-Z0-9])/g;
 
 /**
@@ -92,7 +94,9 @@ const SENTENCE_BREAK = /([.!?])(["'”’)\]]?)\s+(?=["'“‘([]?[A-Z0-9])/g;
 export function splitSentences(text: string): string[] {
   const out: string[] = [];
   let start = 0;
+  const inName = new Set([...text.matchAll(MARKED_NAME)].map((name) => name.index + name[0].length - 1));
   for (const match of text.matchAll(SENTENCE_BREAK)) {
+    if (inName.has(match.index)) continue;
     if (match[1] === '.') {
       const token = /(?:^|[\s(])([A-Za-z]+(?:\.[A-Za-z]+)*)$/.exec(text.slice(0, match.index))?.[1];
       if (token && ABBREVIATIONS.has(token)) continue;
@@ -155,7 +159,7 @@ export function findAiTells(text: string): string[] {
   const found = AI_TELL_PATTERNS.filter(({ re }) => re.test(text)).map(({ phrase }) => phrase);
   if (
     !found.includes(EXCLAMATION_PHRASE)
-    && splitSentences(text).some((sentence) => (sentence.match(/!/g) ?? []).length >= 2)
+    && splitSentences(text).some((sentence) => (sentence.replace(MARKED_NAME, '').match(/!/g) ?? []).length >= 2)
   ) {
     found.push(EXCLAMATION_PHRASE);
   }

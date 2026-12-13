@@ -17,9 +17,9 @@ export interface ExtractStageResult {
   heldRecovered: number;
   heldRecoveryRedirected: number;
   heldRecoveryKept: Record<string, number>;
-  /** Drafts held only for their headline that got their one retry, and those that passed it. */
-  headlineRetries: number;
-  headlineRetryPassed: number;
+  /** Drafts held only for their writing that got their one extra rewrite, and those that passed it. */
+  writingRetries: number;
+  writingRetryPassed: number;
   dedupeDiscarded: number;
   dedupeHeld: number;
   attachedToVideo: number;
@@ -85,8 +85,8 @@ export function emptyResult(): ExtractStageResult {
     heldRecovered: 0,
     heldRecoveryRedirected: 0,
     heldRecoveryKept: {},
-    headlineRetries: 0,
-    headlineRetryPassed: 0,
+    writingRetries: 0,
+    writingRetryPassed: 0,
     dedupeDiscarded: 0,
     dedupeHeld: 0,
     attachedToVideo: 0,

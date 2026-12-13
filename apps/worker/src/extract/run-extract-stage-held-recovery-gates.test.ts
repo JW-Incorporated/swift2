@@ -96,7 +96,7 @@ describe('runExtractStage: a story recovered from a held match still meets every
       expect(mocks.write).toHaveBeenCalledTimes(3);
       expect(mocks.write.mock.calls[2]![1].rewriteReasons).toEqual([expect.stringContaining("repeats the headline's words")]);
       expect(visible()[0]).toMatchObject({ summary: LEAD });
-      expect([result.headlineRetries, result.headlineRetryPassed, result.extracted]).toEqual([1, 1, 1]);
+      expect([result.writingRetries, result.writingRetryPassed, result.extracted]).toEqual([1, 1, 1]);
     });
 
     it('stays held after that one draft and is not tried again', async () => {
@@ -104,7 +104,7 @@ describe('runExtractStage: a story recovered from a held match still meets every
       const result = await runExtractStage(fakeDb());
       expect(mocks.write).toHaveBeenCalledTimes(3);
       expect(mocks.rows[1]).toMatchObject({ redline_ok: false, quality_hold_reason: 'writing_quality:headline_lead_overlap' });
-      expect(result.headlineRetryPassed).toBe(0);
+      expect(result.writingRetryPassed).toBe(0);
       expect(mocks.attempts).not.toHaveBeenCalled();
       expect(mocks.storyPatches.some((patch) => patch.extracted_at)).toBe(true);
     });

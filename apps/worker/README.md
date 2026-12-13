@@ -101,9 +101,10 @@ npm run news --workspace @swift2/worker
   `significance_verdict.recoveries`; a pass is not counted). An error after the judgement counts as a `v2_attempts` try. Logs: `news-worker: held_recovery action=<kept|matched_other|stand_alone|published> ...`;
   counters `heldRecovered`, `heldRecoveryRedirected`, `heldRecoveryKept` (by reason); a kept story's outcome is
   `merged` with detail `held_kept:<reason>`.
-  A draft held only for its headline gets one more try
-  (`src/extract/headline-retry.ts`): `news-worker: headline_retry ...`, counters
-  `headlineRetries` and `headlineRetryPassed`.
+  A draft held only for its writing gets one extra rewrite with every fault fed back
+  (`src/extract/writing-retry.ts`): `news-worker: writing_retry ...`, counters `writingRetries` and
+  `writingRetryPassed`. `news-worker: writing_hold ...` logs each rejected draft's scores, reasons and a lead
+  excerpt (`text=withheld` when the redline screen trips).
 - Story-grouping rule v2 (`packages/shared/src/news/cluster-v2.ts`, switch in
   `src/pipeline/cluster-v2-shadow.ts`, docs/decisions.md 2026-12-02):
   `NEWS_CLUSTER_V2` = `shadow` (default when unset; an unknown value is shadow
