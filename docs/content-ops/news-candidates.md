@@ -240,16 +240,6 @@ Stories: 100
 - sources:
   - [unverified] Yahoo — https://shopping.yahoo.com/home-garden/home-decor/articles/forget-minimalism-taylor-swift-dusty-050000317.html
 
-## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
-
-- first seen: 2026-12-13 05:37 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 3
-- summary: Travis Kelce's recent two-word comment on Instagram has led to speculation regarding Taylor Swift's potential pregnancy. Details remain unclear as fans discuss the implications of his remark.
-- sources:
-  - [established] Fox News — https://www.foxnews.com/outkick-sports/travis-kelce-scores-crucial-touchdown-taylor-swift-birthday-pregnancy-rumors-persist
-  - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/music/news/did-travis-kelce-hint-at-taylor-swifts-pregnancy-nfl-stars-two-word-instagram-comment-on-a-podcast-clip-has-fans-divided/articleshow/136692323.cms
-  - [unverified] WKYC — https://www.wkyc.com/video/entertainment/music/rock-hall/clevelands-rock-roll-hall-of-fame-celebrates-taylor-swifts-birthday/95-d3fbe58c-16eb-4269-b961-e6301e9af188
-
 ## Bengals-Chiefs Game Information
 
 - first seen: 2026-12-13 05:37 UTC | category: sighting | importance: 3
@@ -257,6 +247,17 @@ Stories: 100
 - summary: The Cincinnati Enquirer provides details on the channel for the Bengals-Chiefs game and the playing status of Tee Higgins.
 - sources:
   - [unverified] Cincinnati Enquirer — https://www.cincinnati.com/story/sports/nfl/bengals/2026/12/13/bengals-vs-chiefs-tv-streaming-tee-higgins-taylor-swift/93189884007/
+
+## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
+
+- first seen: 2026-12-13 05:37 UTC | category: relationship | importance: 6
+- verification_status: corroborated | source_count: 4
+- summary: Travis Kelce's recent two-word comment on Instagram has led to speculation regarding Taylor Swift's potential pregnancy. Details remain unclear as fans discuss the implications of his remark.
+- sources:
+  - [established] Fox News — https://www.foxnews.com/outkick-sports/travis-kelce-scores-crucial-touchdown-taylor-swift-birthday-pregnancy-rumors-persist
+  - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/music/news/did-travis-kelce-hint-at-taylor-swifts-pregnancy-nfl-stars-two-word-instagram-comment-on-a-podcast-clip-has-fans-divided/articleshow/136692323.cms
+  - [unverified] WKYC — https://www.wkyc.com/video/entertainment/music/rock-hall/clevelands-rock-roll-hall-of-fame-celebrates-taylor-swifts-birthday/95-d3fbe58c-16eb-4269-b961-e6301e9af188
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-scores-touchdown-taylor-215500819.html
 
 ## Mckenna Grace Enthusiastically Supports Taylor Swift at Event
 
