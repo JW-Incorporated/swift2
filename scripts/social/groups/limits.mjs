@@ -15,6 +15,8 @@ const WARNING_STOP_MS = 72 * HOUR_MS;
 const SATURDAY_FROM = 8;
 const SATURDAY_UNTIL = 22;
 const WEEK = 7;
+/** Days between our first posts in two groups: hellos on days in a row look like a campaign. */
+const FIRST_POST_GAP_DAYS = 3;
 /** The site is named rarely: after this many posts in a group without it, and once in so many days in all. */
 const POSTS_BEFORE_SITE = 3;
 const SITE_REST_DAYS = 28;
@@ -50,7 +52,7 @@ function openTrouble(group, groups, events) {
   return reasons;
 }
 
-/** A group: its state, the age of its rules, open trouble, and the weekly and daily limits. */
+/** A group: its state, the age of its rules, open trouble, the weekly and daily limits, and the days between two first posts. */
 export function groupReasons(group, day, events, groups) {
   const reasons = [];
   if (group.state !== 'active') reasons.push(`${group.name} is ${group.state}${group.pausedBecause ? `: ${group.pausedBecause}` : ''}`);
@@ -62,6 +64,10 @@ export function groupReasons(group, day, events, groups) {
   if (used.some((post) => post.day === day)) reasons.push(`one group post a day: ${day} has its card already`);
   const gap = Math.max(WEEK, group.everyDays);
   if (used.some((post) => post.groupId === group.id && Math.abs(daysApart(post.day, day)) < gap)) reasons.push(`${group.name} has a post less than ${gap} days away`);
+  if (!used.some((post) => post.groupId === group.id)) {
+    const firsts = used.filter((post, index) => used.findIndex(({ groupId }) => groupId === post.groupId) === index);
+    if (firsts.some((post) => Math.abs(daysApart(post.day, day)) < FIRST_POST_GAP_DAYS)) reasons.push(`our first post in another group is less than ${FIRST_POST_GAP_DAYS} days away`);
+  }
   return reasons;
 }
 

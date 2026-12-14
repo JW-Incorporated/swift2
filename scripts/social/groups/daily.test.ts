@@ -108,7 +108,7 @@ describe('the day', () => {
     }, { start: NOW + 24 * HOUR });
   });
   it('notes silence also when the PC was switched off', async () => {
-    record(dir, offered('2026-12-15', 'open-porch', 'x'));
+    record(dir, offered('2026-12-13', 'open-porch', 'x'));
     await day(async (url) => { await post(url, '/answer', { card: id(), answer: 'no' }); });
     expect(names()).toEqual(['started', 'offered', 'unanswered', 'offered', 'unused']);
   });

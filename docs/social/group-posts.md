@@ -48,7 +48,7 @@ This repo is public. The names, addresses and rules of the real groups, every pl
 | The group is paused or closed, talks in another or an unchecked language, or its rules were read more than 30 days ago | `limits.mjs`, `build.mjs` |
 | The group bans AI text, or may ban it. Our facts are written by a model as much as our sentences are, so it gets no card at all | `build.mjs` |
 | A removal, a post that waits for approval or a question without an answer, in this group or in one with the same `sharedAdmin` | `limits.mjs` |
-| More than one card a day in all, or one a week per group | `limits.mjs` |
+| More than one card a day in all, or one a week per group. A first post in a group less than three days from our first post in another | `limits.mjs` |
 | The same piece twice on a day or within 28 days, the same words ever, or prose close to an earlier post | `limits.mjs`, `text-rules.mjs` |
 | The site is named where the group does not allow it, where its rules were read only in part, before three posts there without it, within 28 days of the last time, or in words that are not on our list. "Saturdays only" means 08:00 to 22:00 UTC, when it is Saturday from the US West Coast to Central Europe | `limits.mjs`, `text-rules.mjs` |
 | A source story is held, withdrawn, or its body does not say what we quote. A number, name, title or "first/most/only" that is not in the quotes | `facts.mjs` |

@@ -1,7 +1,7 @@
 // Pieces without a story behind them: hellos, plain questions, and the one that names the site.
 // ./pieces.mjs has the shape and the rules of writing one.
 const TITLE = 'a title of hers, and only an opinion about it';
-const OWN = { first: 'our first post', folklore: TITLE, evermore: TITLE, reputation: TITLE, 1989: TITLE, cruel: TITLE, summer: TITLE, nothing: TITLE, blank: TITLE, space: TITLE };
+const OWN = { first: 'our first post', folklore: TITLE, evermore: TITLE, reputation: TITLE, 1989: TITLE, cruel: TITLE, enchanted: TITLE, summer: TITLE, nothing: TITLE, blank: TITLE, space: TITLE };
 const plainOnes = (type, why) => ([id, ...opens]) => ({ id, type, why, facts: [], own: OWN, wordings: opens.map((open) => ({ open })) });
 
 /** The first post in a group, and only that one. Each is used once. */
@@ -13,6 +13,8 @@ const HELLOS = [
   ['hello-best-bridge', "hey everyone, new to this group so here's an easy one to argue about. what's her best bridge? my pick is Cruel Summer"],
   ['hello-made-you-a-fan', 'hi! first post here, which song made you a fan?'],
   ['hello-underrated', 'new to the group and already have a question, which Taylor song deserves way more love?'],
+  ['hello-first-album', 'hi, new here. which Taylor album did you start with?'],
+  ['hello-live-song', "new to this group 👋 if she could only play one song live, what should it be? I'd pick Enchanted"],
 ];
 
 const QUESTIONS = [

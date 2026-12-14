@@ -107,7 +107,7 @@ describe('the plan', () => {
     .filter(({ post }: Loose) => post).map(({ day, post }: Loose) => [day.slice(5), post.groupId, post.pieceId]);
   it('gives one card a day at most, says hello in each group first, and then nothing when nothing is left', () => {
     const second = { ...hello(), id: 'hello-2', own: { first: 'our first post' }, wordings: [{ open: 'hey all, first post here. which song should be a single?' }] };
-    expect(plan([group(), example('saturday-club'), example('no-machines')], [question(), hello(), second])).toEqual([['12-14', 'open-porch', 'hello'], ['12-15', 'saturday-club', 'hello-2'], ['12-21', 'open-porch', 'cruel']]);
+    expect(plan([group(), example('saturday-club'), example('no-machines')], [question(), hello(), second])).toEqual([['12-14', 'open-porch', 'hello'], ['12-17', 'saturday-club', 'hello-2'], ['12-21', 'open-porch', 'cruel']]);
   });
   it('waits for Saturday to name the site, and puts a plain question after a fact', () => {
     expect(plan([example('saturday-club')], [question(), aboutSite()], threeOld('saturday-club'))).toEqual([['12-19', 'saturday-club', 'site'], ['12-26', 'saturday-club', 'cruel']]);
@@ -130,6 +130,10 @@ describe('the card and the steps', () => {
     for (const part of [group().url, 'First post.', 'Rules read 2026-12-13', 'Text only, no photo', 'This is our first post here']) expect(messages[0].content).toContain(part);
     expect(messages[1].content).toBe(`\`\`\`\n${made().text}\n\`\`\``);
     expect(cardFile(made(), example('half-read'))).toMatch(/only in part/);
+  });
+  it('tells the person to say yes when asked about a fan site, and without its name where the post does not name it', () => {
+    expect(cardFile(made(), group())).toContain('If someone asks whether you work on a fan site, say yes, without its name.\n');
+    expect(cardFile(withSite, group())).toContain('If someone asks whether you work on a fan site, say yes.\n');
   });
   it('leaves the press, the check before it and the look at the mood of the group to a person', () => {
     const { steps } = stepsFor(made(), group());

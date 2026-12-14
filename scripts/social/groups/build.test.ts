@@ -92,6 +92,16 @@ describe('the limits', () => {
     expect(why({ events: [offered('2026-12-09', 'open-porch', 'other')] })).toBe('');
     expect(why({ group: group({ everyDays: 14 }), events: [offered('2026-12-09', 'open-porch', 'other')] })).toMatch(/less than 14 days/);
   });
+  it('keeps three days between our first posts in two groups, and holds up no other post', () => {
+    const first = (day: string, extra: object = {}) => why({ first: true, piece: hello(), events: [offered(day, 'half-read', 'other')], ...extra });
+    expect(first('2026-12-14')).toMatch(/first post in another group is less than 3 days away/);
+    expect(first('2026-12-13')).toBe('');
+    // A later post in a group that had its hello long ago is no first post, and does not count as one.
+    expect(why({ first: true, piece: hello(), events: [...threeOld('half-read'), offered('2026-12-14', 'half-read', 'other')] })).toBe('');
+    expect(why({ events: [offered('2026-12-14', 'new-group', 'other')] })).toBe('');
+    const card = offered('2026-12-14', 'half-read', 'other');
+    expect(first('2026-12-14', { events: [card, answer('unused', card)] })).toBe('');
+  });
   it('a card without an answer counts as posted; only an unpressed skip gives the day back', () => {
     const card = offered(DAY, 'other', 'other');
     expect(why({ events: [card, answer('unused', card)] })).toBe('');
@@ -235,8 +245,8 @@ describe('the pieces', () => {
   it.each(PIECES.map((piece: Loose) => [piece.id, piece]))('%s passes the word rules in every wording', (_id, piece: Loose) => {
     for (const { open } of piece.wordings) expect(textProblems(open.replace(/\{years:[\w-]+\}/, '19'), { first: piece.type === 'hello' })).toEqual([]);
   });
-  it('hold a hello for more groups than we are in, and two wordings of every question', () => {
-    expect(PIECES.filter(({ type }: Loose) => type === 'hello').length).toBeGreaterThan(5);
+  it('hold plenty of hellos, because each is used once, and two wordings of every question', () => {
+    expect(PIECES.filter(({ type }: Loose) => type === 'hello').length).toBeGreaterThanOrEqual(9);
     for (const { type, wordings } of PIECES as Loose[]) if (type !== 'hello') expect(wordings.length).toBeGreaterThanOrEqual(2);
   });
 });
