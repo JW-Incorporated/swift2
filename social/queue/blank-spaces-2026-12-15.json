@@ -1,12 +1,17 @@
 {
   "mediaKind": "reel",
   "reelId": "blank-spaces-2026-12-15",
-  "targets": ["instagram", "facebook"],
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
   "timing": "evergreen",
   "scheduledAt": "2026-12-15T20:00:00Z",
   "title": "Blank Spaces teaser",
   "body": "i love that blank space came out while she was dating nobody. the papers had a whole character made up for her, so she played that girl for laughs and took her to no. 1 for seven weeks 🖤\n\nshake it off and bad blood live in that same solo chapter. mean lives in an earlier one, two grammys and all.\n\ni could scroll her blank spaces for hours. they're on longlivets.com, with the songs that live in them.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #blankspace #1989",
-  "media": ["/social/library/reels/blank-spaces-2026-12-15.jpg"],
+  "media": [
+    "/social/library/reels/blank-spaces-2026-12-15.jpg"
+  ],
   "video": {
     "sha256": "4cef340c722a2bb5308a7a3a6241f0f8e9e2aec259f828d9fddf7097f9a4b5e1",
     "bytes": 3708238,
@@ -35,10 +40,31 @@
   "why": "The teaser of the Blank Spaces series, asked for by the owner and made by hand under his exception (scripts/social/lib/owner-only-reels.mjs), so only his own tick approves it. 'Dating nobody' stands on her own words in Rolling Stone, September 2014, and on the single-2013 chapter of the site.",
   "critique": {
     "v": 1,
-    "scores": { "onStrategy": 4, "onVoice": 4, "specific": 5, "mediaEarnsItsPlace": 5, "notEmbarrassed": 4 },
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
     "total": 22,
     "rationale": "Opens on what a fan would love about the song, then dates and numbers from the stories: seven weeks at No. 1, two Grammys for Mean. The film shows the real Blank Spaces page. Weak spot: its last line asks to send it to a friend.",
-    "rulesChecked": ["L003", "L002"],
-    "revision": 1
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 2,
+        "notEmbarrassed": 3
+      },
+      "at": "2026-12-14T17:08:24.789Z",
+      "bodyHash": "sha256:ba382e59cf30d5bd416a48b67144956a7f043781e9d685464cfdcac8255279c3",
+      "sig": "39f4164ecb49b9185eb5b6b3b93e29c905598889cbf01b39ba8603f9c3ba529e"
+    }
   }
 }
