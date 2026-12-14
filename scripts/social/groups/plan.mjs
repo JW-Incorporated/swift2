@@ -1,9 +1,9 @@
 // Which card comes next. At most one a day, and none when nothing fits: an empty day is fine.
 // The choice only ranks what the builder allows; it can loosen nothing.
-import { buildPost, canCarrySiteLine, lastPostDaysAgo, offeredEvent } from './build.mjs';
+import { buildPost, isAboutSite, isFirstPost, lastPostDaysAgo, offeredEvent } from './build.mjs';
 import { addDays, daysApart, isSaturday } from './days.mjs';
 import { usedPosts } from './ledger.mjs';
-import { groupReasons, siteReasons } from './limits.mjs';
+import { groupReasons, siteReasons, siteRestReasons } from './limits.mjs';
 import { inSeason, PIECES, pieceById } from './pieces.mjs';
 import { POST_LANGUAGE } from './registry.mjs';
 
@@ -23,26 +23,17 @@ function keepFree(group, day, { events, groups, pieces }) {
     if (!on || used.has(id)) return false;
     const date = sameDayNext(on, day);
     const ahead = daysApart(day, date);
-    const takers = groups.filter((other) => isDue(other, date, events, groups) && !waitsForSaturday(other, date, events));
+    const takers = groups.filter((other) => isDue(other, date, events, groups) && !isFirstPost(other, events) && !waitsForSaturday(other, date, events));
     return ahead > 0 && ahead <= HOLD_DAYS && takers.length === 1 && takers[0].id === group.id;
   });
 }
 
-/** Promotion is welcome there on Saturdays, so once we have given something, the next post waits for one. */
+/** Promotion is welcome there on Saturdays, so when it is time to name the site again, the next post waits for one. */
 const waitsForSaturday = (group, day, events) =>
-  group.site === 'saturdays' && !isSaturday(day) && usedPosts(events).findLast(({ groupId }) => groupId === group.id)?.namesSite === false;
+  group.site === 'saturdays' && !isSaturday(day) && siteRestReasons(group, day, events).length === 0;
 
-function rank(piece, group, day, { events, pieces, site }) {
-  const used = usedPosts(events);
-  const typeOf = (post) => pieceById(post?.pieceId, pieces)?.type;
-  let score = 0;
-  if (piece.on) score += 100;
-  if (piece.season) score += 20;
-  if (site && canCarrySiteLine(piece)) score += 40;
-  if (typeOf(used.at(-1)) === piece.type) score -= 10;
-  if (typeOf(used.findLast(({ groupId }) => groupId === group.id)) === piece.type) score -= 10;
-  return score;
-}
+/** A dated piece first, then the site when it may be named, then a season. After a post with a fact comes a plain question. */
+const rank = (piece, last) => (piece.on ? 100 : 0) + (isAboutSite(piece) ? 60 : 0) + (piece.season ? 20 : 0) - (piece.facts.length && last?.facts.length ? 30 : 0);
 
 /** `{ post, refused, due }` for one day: the best post any group may have, or null, the reasons, and the groups that could have had one. */
 export function pickCard({ day, now, events, stories, groups, pieces = PIECES }) {
@@ -57,13 +48,14 @@ export function pickCard({ day, now, events, stories, groups, pieces = PIECES })
     if (keepFree(group, day, world)) { refused.push({ group: group.id, reasons: ['kept free for a dated piece'] }); continue; }
     if (isDue(group, day, events, groups)) due.push(group.id);
     const site = siteReasons(group, day, events, now).length === 0;
+    const last = pieceById(usedPosts(events).at(-1)?.pieceId, pieces);
     const ranked = pieces
       .filter((piece) => inSeason(piece, day))
-      .map((piece) => ({ piece, score: rank(piece, group, day, { events, pieces, site }) }))
+      .map((piece) => ({ piece, score: rank(piece, last) }))
       .sort((a, b) => b.score - a.score);
     for (const { piece } of ranked) {
       for (const wording of piece.wordings.keys()) {
-        const { post, reasons } = buildPost({ group, groups, piece, wording, day, now, events, stories, site: site && canCarrySiteLine(piece) });
+        const { post, reasons } = buildPost({ group, groups, piece, wording, day, now, events, stories, site: site && isAboutSite(piece) });
         if (post) return { post, refused, due };
         refused.push({ group: group.id, piece: piece.id, reasons });
       }

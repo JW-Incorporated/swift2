@@ -24,7 +24,7 @@ import { loadArchive } from '../links/stories.mjs';
 import { buildPost, offeredEvent } from './build.mjs';
 import { cardFile, CARD_ROUTE } from './card.mjs';
 import { dayOf, weekday } from './days.mjs';
-import { cardsDir, dataDir, readLedger, record, startLedger } from './ledger.mjs';
+import { cardsDir, dataDir, ledgerPath, readLedger, record, startLedger } from './ledger.mjs';
 import { stopReasons } from './limits.mjs';
 import { PIECES } from './pieces.mjs';
 import { pickCard, planDays } from './plan.mjs';
@@ -72,7 +72,8 @@ export function checkPieces(stories, pieces = PIECES) {
   return pieces.flatMap((piece) => piece.wordings.map((_words, wording) => {
     const day = `2026-${piece.on ?? piece.season?.[0] ?? '06-15'}`;
     const group = { id: 'any', name: 'any group', state: 'active', rulesReadOn: day, rulesRead: 'full', site: 'no-rule-found', aiText: 'no-rule-found', language: 'en', everyDays: 7 };
-    const { reasons } = buildPost({ group, groups: [group], piece, wording, day, now: Date.parse(`${day}T17:00:00Z`), events: [], stories });
+    const events = piece.type === 'hello' ? [] : [1, 2, 3].map((n) => ({ event: 'offered', postId: `old-${n}`, groupId: 'any', pieceId: 'old', day: `2025-01-0${n}`, namesSite: false }));
+    const { reasons } = buildPost({ group, groups: [group], piece, wording, day, now: Date.parse(`${day}T17:00:00Z`), events, stories, site: piece.type === 'site' });
     return { id: piece.id, wording, reasons };
   })).filter(({ reasons }) => reasons.length);
 }
@@ -101,7 +102,7 @@ export async function run(args, { env = process.env, now = Date.now(), log = con
   const lastLook = async (events, offer) => recheck({ card: savedCard(dir, offer), now, events, stories: await stories(), switches: switches(), groups, pieces });
 
   if (command === 'plan') {
-    const text = planText(planDays({ from: value('--from') ?? today, days: Number(value('--days') ?? 14), stories: await stories(), groups, pieces }), groups);
+    const text = planText(planDays({ from: value('--from') ?? today, days: Number(value('--days') ?? 14), events: existsSync(ledgerPath(dir)) ? readLedger(dir) : [], stories: await stories(), groups, pieces }), groups);
     if (value('--out')) writeFileSync(value('--out'), text);
     else log(text);
     return 0;

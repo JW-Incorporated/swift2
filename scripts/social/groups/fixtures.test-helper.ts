@@ -26,19 +26,18 @@ export const exampleList = (): Loose => JSON.parse(readFileSync(new URL('./group
 export const example = (id: string, extra: object = {}): Loose => ({ ...exampleList().groups.find((one: Loose) => one.id === id), ...extra });
 export const group = (extra: object = {}): Loose => example('open-porch', extra);
 
-export const timeline = (extra: object = {}): Loose => ({
-  id: 'announcements', type: 'timeline', dates: 'year', why: 'People remember it.',
+export const hello = (): Loose => ({ id: 'hello', type: 'hello', why: 'First post.', facts: [], wordings: [{ open: "new here 👋 what's your favorite era?" }, { open: 'hi, new here! which song is yours?' }] });
+export const aboutSite = (): Loose => ({ id: 'site', type: 'site', why: 'Ideas.', facts: [], wordings: [{ open: 'what has to be on there?' }] });
+
+export const news = (extra: object = {}): Loose => ({
+  id: 'announcements', type: 'question', why: 'People remember it.',
   facts: [
     { story: 'red-hangout', quote: 'Red announced from her living room' },
     { story: 'midnights-vmas', quote: 'Midnights came up in the middle of a speech' },
   ],
-  rows: [
-    { story: 'red-hangout', say: 'Red, from her living room' },
-    { story: 'midnights-vmas', say: 'Midnights, in the middle of a speech at the VMAs' },
-  ],
   wordings: [
-    { open: 'Some of the ways she has told everyone:', close: 'Which one was the best?' },
-    { open: 'Album news through the years.', close: 'Where were you for your favorite?' },
+    { open: 'Red from her living room or Midnights in the middle of a speech, which one was better?' },
+    { open: 'is there a better way to announce an album than a speech?' },
   ],
   ...extra,
 });
@@ -47,8 +46,8 @@ export const question = (extra: object = {}): Loose => ({
   id: 'cruel', type: 'question', why: 'No wrong answer.',
   facts: [{ story: 'cruel-summer', quote: 'It took Cruel Summer four years to get to No. 1' }],
   wordings: [
-    { open: 'Cruel Summer needed four years to get to No. 1.\n\nWhich album track should be next?' },
-    { open: 'Four years for Cruel Summer. There is hope for every deep cut.' },
+    { open: 'Cruel Summer needed four years to get to #1. which album track should be next?' },
+    { open: 'is Cruel Summer still the best song of the summer?' },
   ],
   ...extra,
 });
@@ -56,5 +55,7 @@ export const question = (extra: object = {}): Loose => ({
 export const offered = (day: string, groupId: string, pieceId: string, extra: object = {}): Loose => ({
   event: 'offered', at: `${day}T17:00:00.000Z`, postId: `${day}-${groupId}-${pieceId}`, day, groupId, pieceId, wording: 0, prose: '', namesSite: false, ...extra,
 });
+/** Three old posts in this group, so the next one is not our first there, and it may name the site. */
+export const threeOld = (groupId: string): Loose[] => ['01', '02', '03'].map((day) => offered(`2026-01-${day}`, groupId, 'old'));
 
 export const answer = (event: string, of: Loose, extra: object = {}): Loose => ({ event, at: of.at, postId: of.postId, groupId: of.groupId, ...extra });

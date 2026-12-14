@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { daily, isBusy } from './daily.mjs';
-import { type Loose, archive, DAY, example, group, NOW, offered, question, timeline } from './fixtures.test-helper';
+import { type Loose, archive, DAY, example, group, hello, NOW, offered, question } from './fixtures.test-helper';
 import { readLedger, record, startLedger, usedPosts } from './ledger.mjs';
 import { livePage, openedPath } from './opened.mjs';
 import { openHealth } from './health.mjs';
@@ -39,7 +39,7 @@ describe('the day', () => {
       home, log: (line: string) => logged.push(line), protect: () => {}, env: { GROUP_POSTS_DIR: dir }, now: () => clock.ms, busy: () => false, refresh: () => {},
       open: (url: string) => { shown.push(url); visited = visit(url, clock).catch((error) => { clock.ms += 48 * HOUR; return error; }); },
       serve: { graceMs: 0, tickMs: 5 }, ...extra,
-      world: { switches: () => [], stories: async () => archive(), groups: [group(), example('saturday-club')], pieces: [timeline(), question()], ...extra.world },
+      world: { switches: () => [], stories: async () => archive(), groups: [group(), example('saturday-club')], pieces: [hello(), question()], ...extra.world },
     } as Loose);
     // What went wrong in the visit counts first, also when the day itself is meant to fail.
     return done.finally(async () => { const error = await visited; if (error) throw new Error('the visit failed', { cause: error }); });
@@ -247,7 +247,7 @@ describe('the day', () => {
       expect(shown).toHaveLength(1);
     });
     it('says it when a group was due on five days and no text could be made', async () => {
-      const dry = { world: { stories: async () => new Map() } };
+      const dry = { world: { pieces: [question({ facts: [] })] } };
       const start = (days: number, extra: Loose = dry, visit = async () => {}) => day(visit as Loose, { ...extra, start: NOW + days * 24 * HOUR });
       for (const days of [0, 0, 1, 2, 3]) expect(await start(days)).toMatch(/a group is due, but no piece could be built/);
       // A day without a group that is due, or with the switch off, neither counts nor starts again.

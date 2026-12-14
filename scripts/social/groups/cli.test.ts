@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { buildPost, offeredEvent } from './build.mjs';
 import { cardFile, cardMessages } from './card.mjs';
 import { run } from './cli.mjs';
-import { type Loose, archive, DAY, example, exampleList, group, NOW, offered, question, timeline } from './fixtures.test-helper';
+import { type Loose, aboutSite, archive, DAY, example, exampleList, group, hello, NOW, offered, question, threeOld } from './fixtures.test-helper';
 import { cardsDir, headPath, ledgerPath, markPath, readLedger, record, startLedger } from './ledger.mjs';
 import { locked, lockPath } from './lock.mjs';
 import { pickCard, planDays } from './plan.mjs';
@@ -59,7 +59,7 @@ describe('the list of groups', () => {
 
 describe('the last check before Post', () => {
   const groups = [group()];
-  const pieces = [timeline()];
+  const pieces = [hello()];
   const post = buildPost({ group: groups[0], groups, piece: pieces[0], day: DAY, now: NOW, events: [], stories: archive() } as Loose).post!;
   const event = offeredEvent(post, AT);
   const card = copy(cardOf(post, groups[0]));
@@ -93,28 +93,32 @@ describe('the last check before Post', () => {
 });
 
 describe('the plan', () => {
-  const groups = [group(), example('saturday-club'), example('no-machines')];
-  const pieces = [timeline(), question(), timeline({ id: 'more', wordings: [{ open: 'News, the short version.', close: 'What is your pick?' }, { open: 'A list.' }] })];
-  it('gives one card a day at most, then nothing, and waits for Saturday to name the site', () => {
-    const plan = planDays({ from: '2026-12-14', days: 13, stories: archive(), groups, pieces } as Loose);
-    const cards = plan.filter(({ post }: Loose) => post).map(({ day, post }: Loose) => [day, post.groupId, post.namesSite]);
-    expect(cards).toEqual([['2026-12-14', 'open-porch', false], ['2026-12-15', 'saturday-club', false], ['2026-12-21', 'open-porch', true]]);
+  const plain = question({ id: 'plain', facts: [], wordings: [{ open: 'which bridge is the best?' }] });
+  const plan = (groups: Loose[], pieces: Loose[], events: Loose[] = []) => planDays({ from: '2026-12-14', days: 13, events, stories: archive(), groups, pieces } as Loose)
+    .filter(({ post }: Loose) => post).map(({ day, post }: Loose) => [day.slice(5), post.groupId, post.pieceId]);
+  it('gives one card a day at most, says hello in each group first, and then nothing when nothing is left', () => {
+    const second = { ...hello(), id: 'hello-2', wordings: [{ open: 'hey all, first post here. which song should be a single?' }] };
+    expect(plan([group(), example('saturday-club'), example('no-machines')], [question(), hello(), second])).toEqual([['12-14', 'open-porch', 'hello'], ['12-15', 'saturday-club', 'hello-2'], ['12-21', 'open-porch', 'cruel']]);
+  });
+  it('waits for Saturday to name the site, and puts a plain question after a fact', () => {
+    expect(plan([example('saturday-club')], [question(), aboutSite()], threeOld('saturday-club'))).toEqual([['12-19', 'saturday-club', 'site'], ['12-26', 'saturday-club', 'cruel']]);
+    expect(plan([example('half-read')], [question(), question({ id: 'more' }), plain], threeOld('half-read'))).toEqual([['12-14', 'half-read', 'cruel'], ['12-21', 'half-read', 'plain']]);
   });
   it('keeps the only free group for a dated piece', () => {
-    const dated = question({ on: '12-18', wordings: [{ open: 'Cruel Summer again today.' }, { open: 'Cruel Summer it is.' }] });
-    const pick = (day: string) => pickCard({ day, now: Date.parse(`${day}T17:00:00Z`), events: [], stories: archive(), groups: [group(), example('no-machines')], pieces: [timeline(), dated] } as Loose).post;
+    const dated = question({ on: '12-18', wordings: [{ open: 'Cruel Summer again today?' }] });
+    const pick = (day: string) => pickCard({ day, now: Date.parse(`${day}T17:00:00Z`), events: threeOld('open-porch'), stories: archive(), groups: [group(), example('no-machines')], pieces: [plain, dated] } as Loose).post;
     expect(pick('2026-12-16')).toBeNull();
     expect(pick('2026-12-18')!.pieceId).toBe('cruel');
   });
 });
 
 describe('the card and the steps', () => {
-  const made = (extra: object = {}) => buildPost({ group: group(), groups: [group()], piece: timeline(), day: DAY, now: NOW, events: [], stories: archive(), ...extra } as Loose).post!;
-  const withSite = made({ site: true, events: [offered('2026-12-01', 'open-porch', 'other')] });
+  const made = (extra: object = {}) => buildPost({ group: group(), groups: [group()], piece: hello(), day: DAY, now: NOW, events: [], stories: archive(), ...extra } as Loose).post!;
+  const withSite = made({ site: true, piece: aboutSite(), events: threeOld('open-porch') });
   it('has the link, the reason, the rule and the text alone to copy, and no photo', () => {
     const messages = cardMessages(made(), group());
     expect(messages).toHaveLength(2);
-    for (const part of [group().url, 'People remember it.', 'Rules read 2026-12-13', 'Text only, no photo']) expect(messages[0].content).toContain(part);
+    for (const part of [group().url, 'First post.', 'Rules read 2026-12-13', 'Text only, no photo', 'This is our first post here']) expect(messages[0].content).toContain(part);
     expect(messages[1].content).toBe(`\`\`\`\n${made().text}\n\`\`\``);
     expect(cardFile(made(), example('half-read'))).toMatch(/only in part/);
   });
@@ -131,6 +135,7 @@ describe('the card and the steps', () => {
     expect(JSON.stringify(stepsFor(withSite, group()).steps)).toMatch(/take it away with its X/);
     expect(JSON.stringify(stepsFor(made(), group()).steps)).not.toMatch(/take it away with its X/);
     expect(cardFile(withSite, group())).toMatch(/link preview/);
+    expect(cardFile(withSite, group())).not.toMatch(/our first post here/);
   });
   it('stops at other rules, at a post that waits for an admin, and at any dialog it does not know', () => {
     const { stopSigns } = stepsFor(made(), group());
@@ -211,7 +216,7 @@ describe('two runs at once', () => {
 describe('the commands', () => {
   let dir: string;
   let said: string[];
-  const world = { groups: [group()], pieces: [timeline(), question()] };
+  const world = { groups: [group()], pieces: [hello(), question()] };
   const call = (args: string[], extra: object = {}) => run(args, { env: { GROUP_POSTS_DIR: dir }, now: NOW, log: (line: string) => said.push(line), switches: () => [], stories: async () => archive(), ...world, ...extra } as Loose);
   const events = () => readLedger(dir).map(({ event }: Loose) => event);
   beforeEach(() => { dir = path.join(mkdtempSync(path.join(tmpdir(), 'group-posts-')), 'data'); said = []; });
@@ -262,7 +267,7 @@ describe('the commands', () => {
     await call(['init']);
     await call(['card']);
     const file = path.join(cardsDir(dir), `${DAY}.md`);
-    writeFileSync(file, readFileSync(file, 'utf8').replace('Which one was the best?', 'See the site?'));
+    writeFileSync(file, readFileSync(file, 'utf8').replace('favorite era?', 'See the site?'));
     expect(await call(['recheck'])).toBe(1);
     expect(said.at(-1)).toMatch(/\(file\)/);
   });

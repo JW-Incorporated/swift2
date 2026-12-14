@@ -15,6 +15,9 @@ const WARNING_STOP_MS = 72 * HOUR_MS;
 const SATURDAY_FROM = 8;
 const SATURDAY_UNTIL = 22;
 const WEEK = 7;
+/** The site is named rarely: after this many posts in a group without it, and once in so many days in all. */
+const POSTS_BEFORE_SITE = 3;
+const SITE_REST_DAYS = 28;
 /** The same piece may come back in another group after this many days, in other words. */
 export const PIECE_REST_DAYS = 28;
 
@@ -72,10 +75,19 @@ export function pieceReasons(piece, wording, day, events) {
   return reasons;
 }
 
+/** Is it time to name the site again? Rarely, whatever the group allows. */
+export function siteRestReasons(group, day, events) {
+  const used = usedPosts(events);
+  const mine = used.filter(({ groupId }) => groupId === group.id);
+  const reasons = [];
+  if (mine.length - 1 - mine.findLastIndex((post) => post.namesSite) < POSTS_BEFORE_SITE) reasons.push(`${group.name} gets ${POSTS_BEFORE_SITE} posts without the site first`);
+  if (used.some((post) => post.namesSite && Math.abs(daysApart(post.day, day)) < SITE_REST_DAYS)) reasons.push(`a post named the site less than ${SITE_REST_DAYS} days ago`);
+  return reasons;
+}
+
 /**
  * May this post name the site, at this moment? The group's rule first. On top of it, in every
- * group: only when its rules were read in full, never in our first post there, and never twice
- * in a row. A Saturday has fixed hours, see SATURDAY_FROM.
+ * group: only when its rules were read in full, and only rarely (siteRestReasons). A Saturday has fixed hours, see SATURDAY_FROM.
  */
 export function siteReasons(group, day, events, now) {
   const reasons = [];
@@ -86,8 +98,5 @@ export function siteReasons(group, day, events, now) {
     if (!(group.permission?.state === 'granted' && daysApart(group.permission.on, day) >= 0)) reasons.push(`${group.name} wants the admin's permission first, and we do not have it`);
   } else if (group.site !== 'no-rule-found') reasons.push(`${group.name} does not allow promotion`);
   if (group.rulesRead !== 'full') reasons.push(`the rules of ${group.name} were read only in part`);
-  const last = usedPosts(events).findLast(({ groupId }) => groupId === group.id);
-  if (!last) reasons.push('our first post in a group never names the site');
-  else if (last.namesSite) reasons.push(`our last post in ${group.name} named the site`);
-  return reasons;
+  return [...reasons, ...siteRestReasons(group, day, events)];
 }

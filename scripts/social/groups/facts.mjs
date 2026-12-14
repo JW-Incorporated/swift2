@@ -16,7 +16,7 @@ const NUMBERS = new Set('two three four five six seven eight nine ten eleven twe
 const CLAIMS = new Set('first last only ever record most biggest smallest youngest oldest longest shortest fastest highest'.split(' '));
 /** Capital letters that name nobody: words a sentence of ours may open with, and names every fan knows. */
 const COMMON = new Set(
-  `a about after album all and answers are as at be before best but cities did does everyone for from good grammys happy hard he how if imagine important in is it later meanwhile new no not of on one or people post quick real recorded she singing so some somebody somewhere songs still tell that the then there they those to try was we were what when where which who whose write writing you
+  `a about after album all and answers are as at be before best but cities did does everyone for from good grammys happy hard he how i i'm i'd if imagine important in is it later meanwhile new no not of on one or people post quick real recorded she singing so some somebody somewhere songs still tell that the then there they those to try was we were what when where which who whose write writing you
   taylor swift swiftie swifties eras tour tv grammy cmas vmas christmas ${MONTHS.join(' ').toLowerCase()}`.split(/\s+/),
 );
 

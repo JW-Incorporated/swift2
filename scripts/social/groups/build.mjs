@@ -12,18 +12,14 @@ import { inSeason } from './pieces.mjs';
 import { POST_LANGUAGE } from './registry.mjs';
 import { sameWords, SITE_LINES, textProblems } from './text-rules.mjs';
 
-const MONTH = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' });
 const iso = ({ year, month, day }) => [year, month, day ?? 1].map((part) => String(part).padStart(2, '0')).join('-');
 
 export const postIdOf = (day, group, piece) => `${day}-${group.id}-${piece.id}`;
-/** A piece made of dated lines can say where the dates come from. A plain question has no use for the site. */
-export const canCarrySiteLine = ({ type }) => type === 'timeline' || type === 'then-now';
+/** Only a piece that is about the site names it, and it never goes out without the name. */
+export const isAboutSite = ({ type }) => type === 'site';
 
-function rowLine({ story: slug, say, label }, dates, stories) {
-  const { date } = stories.get(slug);
-  if (dates === 'none') return `${label}: ${say}`;
-  return `${dates === 'month' ? `${MONTH.format(new Date(iso(date)))} ` : ''}${date.year}: ${say}`;
-}
+/** Nothing of ours is or may be in this group yet. */
+export const isFirstPost = (group, events) => !usedPosts(events).some(({ groupId }) => groupId === group.id);
 
 /** {years:slug} becomes the whole years between that story and the day of the post. */
 function fill(text, day, stories) {
@@ -36,16 +32,8 @@ function fill(text, day, stories) {
 }
 
 function factProblems(piece, wording, stories) {
-  const problems = [];
-  const prose = [wording.open, wording.close].filter(Boolean).join('\n\n').replace(/\{years:[\w-]+\}/g, 'some');
-  const tell = (missing, where) => missing.length && problems.push(`not in its sources (${where}): ${missing.join(', ')}`);
-  tell(unproved(prose, evidenceFor(piece.facts, stories), piece.own), 'text');
-  for (const line of piece.rows ?? []) {
-    const facts = piece.facts.filter(({ story }) => story === line.story);
-    const text = [line.label, line.say].filter(Boolean).join(' | ');
-    tell(facts.length ? unproved(text, evidenceFor(facts, stories), piece.own) : [line.story], 'line');
-  }
-  return problems;
+  const missing = unproved(wording.open.replace(/\{years:[\w-]+\}/g, 'some'), evidenceFor(piece.facts, stories), piece.own);
+  return missing.length ? [`not in its sources: ${missing.join(', ')}`] : [];
 }
 
 /**
@@ -63,21 +51,22 @@ export function buildPost({ group, groups, piece, wording = 0, day, now, events,
   reasons.push(...sources);
   if (sources.length) return { post: null, reasons };
 
-  if (site) reasons.push(...siteReasons(group, day, events, now), ...(canCarrySiteLine(piece) ? [] : [`"${piece.id}" has no place for the site`]));
+  if (site) reasons.push(...siteReasons(group, day, events, now));
+  if (site !== isAboutSite(piece)) reasons.push(`"${piece.id}" is ${site ? 'not ' : ''}about the site`);
   const words = piece.wordings[wording];
   if (!words) return { post: null, reasons: [...reasons, `"${piece.id}" has no wording ${wording}`] };
   reasons.push(...factProblems(piece, words, stories));
 
   const before = usedPosts(events);
   const siteLine = site ? SITE_LINES[before.filter((post) => post.namesSite).length % SITE_LINES.length] : null;
-  const rows = (piece.rows ?? []).map((row) => rowLine(row, piece.dates, stories)).join('\n');
-  const [open, close] = [words.open, words.close ?? ''].map((part) => fill(part, day, stories));
-  const text = [open, rows, siteLine, close].filter(Boolean).join('\n\n');
-  const prose = [open, close].filter(Boolean).join('\n\n');
+  const first = isFirstPost(group, events);
+  const written = fill(words.open, day, stories);
+  // Names are written with capitals for the fact check; the post is typed the way people type in a group.
+  const [prose, text] = [written, [siteLine, written].filter(Boolean).join(' ')].map((part) => part.toLowerCase());
 
-  reasons.push(...textProblems(text, { siteLine }).map((problem) => `the text ${problem}`));
+  reasons.push(...textProblems(text, { siteLine: siteLine?.toLowerCase(), first }).map((problem) => `the text ${problem}`));
   if (sameWords(prose, before.map((post) => post.prose))) reasons.push('the wording is too close to an earlier post');
-  const post = { postId: postIdOf(day, group, piece), day, groupId: group.id, pieceId: piece.id, why: piece.why, wording, text, prose, namesSite: site };
+  const post = { postId: postIdOf(day, group, piece), day, groupId: group.id, pieceId: piece.id, why: piece.why, wording, text, prose, namesSite: site, first };
   return { post: reasons.length ? null : post, reasons };
 }
 

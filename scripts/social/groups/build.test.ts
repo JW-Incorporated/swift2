@@ -1,54 +1,61 @@
 import { describe, expect, it } from 'vitest';
 import { buildPost } from './build.mjs';
-import { type Loose, answer, archive, DAY, example, exampleList, group, NOW, offered, question, timeline } from './fixtures.test-helper';
+import { type Loose, aboutSite, answer, archive, DAY, example, exampleList, group, hello, news, NOW, offered, question, threeOld } from './fixtures.test-helper';
 import { PIECES } from './pieces.mjs';
 import { namesSite, SITE_LINES, textProblems } from './text-rules.mjs';
 
 const at = (day: string, time = '17:00') => Date.parse(`${day}T${time}:00Z`);
 const build = (extra: Loose = {}) => {
   const { groups = exampleList().groups } = extra;
-  return buildPost({ group: group(), piece: timeline(), day: DAY, now: extra.day ? at(extra.day) : NOW, events: [], stories: archive(), ...extra, groups } as Loose);
+  const before = extra.first ? [] : groups.flatMap(({ id }: Loose) => threeOld(id));
+  return buildPost({ group: group(), piece: extra.site ? aboutSite() : news(), day: DAY, now: extra.day ? at(extra.day) : NOW, stories: archive(), ...extra, events: [...before, ...(extra.events ?? [])], groups } as Loose);
 };
 const why = (extra: Loose = {}) => {
   const { post, reasons } = build(extra);
   expect(post === null).toBe(reasons.length > 0);
   return reasons.join(' | ');
 };
-/** An earlier post without the site, so the next one may name it. */
-const gaveFirst = [offered('2026-12-01', 'open-porch', 'other')];
-const gaveIn = (id: string) => [offered('2026-12-01', id, 'other')];
 
 describe('a post that is allowed', () => {
-  it('is put together from the stories, with their dates, and is text only', () => {
+  it('is one short line in small letters, and is text only', () => {
     const { post, reasons } = build();
     expect(reasons).toEqual([]);
-    expect(post!.text).toBe('Some of the ways she has told everyone:\n\n2012: Red, from her living room\n2022: Midnights, in the middle of a speech at the VMAs\n\nWhich one was the best?');
+    expect(post!.text).toBe('red from her living room or midnights in the middle of a speech, which one was better?');
     // The stories have an approved photo with a credit, and it still goes nowhere.
     expect(JSON.stringify(post)).not.toMatch(/agency|photo|attach/i);
   });
   it('names the site in our fixed words only, above the question', () => {
-    const { post } = build({ site: true, events: gaveFirst });
-    expect(SITE_LINES.filter((line: string) => post!.text.includes(line))).toHaveLength(1);
-    expect(post!.text.indexOf('longlivets.com')).toBeLessThan(post!.text.indexOf('Which one'));
+    const { post } = build({ site: true });
+    expect(SITE_LINES.filter((line: string) => post!.text.includes(line.toLowerCase()))).toHaveLength(1);
+    expect(post!.text.indexOf('longlivets.com')).toBeLessThan(post!.text.indexOf('what has'));
+    expect(why({ piece: aboutSite() })).toMatch(/is about the site/);
+    expect(why({ piece: news(), site: true })).toMatch(/is not about the site/);
   });
-  it('may end without a question', () => expect(why({ piece: question(), wording: 1 })).toBe(''));
+  it('says hello in our first post in a group, and in no other', () => {
+    expect(build({ first: true, piece: hello() }).post).toMatchObject({ first: true, text: "new here 👋 what's your favorite era?" });
+    expect(why({ first: true })).toMatch(/our first in this group and does not say hello/);
+    expect(why({ piece: hello() })).toMatch(/only our first post in a group does/);
+    // A card that a person took back leaves the hello for the next one.
+    const card = offered('2026-12-01', 'open-porch', 'other');
+    expect(why({ first: true, piece: hello(), events: [card, answer('unused', card)] })).toBe('');
+  });
 });
 
 describe('the rules of the group', () => {
   it('names the site only where the group lets us', () => {
-    expect(why({ group: group({ site: 'never' }), site: true, events: gaveFirst })).toMatch(/does not allow promotion/);
-    expect(why({ group: group({ site: 'something else' }), site: true, events: gaveFirst })).toMatch(/does not allow promotion/);
-    expect(why({ group: example('half-read'), site: true, events: gaveIn('half-read') })).toMatch(/read only in part/);
+    expect(why({ group: group({ site: 'never' }), site: true })).toMatch(/does not allow promotion/);
+    expect(why({ group: group({ site: 'something else' }), site: true })).toMatch(/does not allow promotion/);
+    expect(why({ group: example('half-read'), site: true })).toMatch(/read only in part/);
   });
   it('wants the admin to have said yes, on this day or before', () => {
-    const asks = (permission: object) => why({ group: example('lake-readers', { permission }), site: true, events: gaveIn('lake-readers') });
+    const asks = (permission: object) => why({ group: example('lake-readers', { permission }), site: true });
     expect(asks({ state: 'none' })).toMatch(/admin's permission/);
     expect(asks({ state: 'refused', on: '2026-12-15' })).toMatch(/admin's permission/);
     expect(asks({ state: 'granted', on: '2026-12-17' })).toMatch(/admin's permission/);
     expect(asks({ state: 'granted', on: '2026-12-15' })).toBe('');
   });
   it('a Saturday post keeps to the hours when it is Saturday from the West Coast to Central Europe', () => {
-    const sat = (day: string, now: number) => why({ group: example('saturday-club'), site: true, events: gaveIn('saturday-club'), day, now });
+    const sat = (day: string, now: number) => why({ group: example('saturday-club'), site: true, day, now });
     expect(sat('2026-12-19', at('2026-12-19'))).toBe('');
     expect(sat('2026-12-16', NOW)).toMatch(/Saturdays only/);
     // Friday evening in New York is Saturday in UTC, and Saturday evening there is Sunday.
@@ -60,9 +67,12 @@ describe('the rules of the group', () => {
     expect(sat('2026-12-18', at('2026-12-19'))).toMatch(/Saturdays only/);
     for (const weekday of ['2026-12-18', '2026-12-20']) expect(sat(weekday, at(weekday))).toMatch(/Saturdays only/);
   });
-  it('never names the site in our first post, or twice in a row', () => {
-    expect(why({ site: true })).toMatch(/first post in a group never/);
-    expect(why({ site: true, events: [offered('2026-12-01', 'open-porch', 'other', { namesSite: true })] })).toMatch(/last post .* named the site/);
+  it('names the site rarely: after three posts without it, and once in 28 days in all', () => {
+    const named = (day: string, id: string) => offered(day, id, 'other', { namesSite: true });
+    expect(why({ site: true, first: true, events: [offered('2026-11-01', 'open-porch', 'a'), offered('2026-11-08', 'open-porch', 'b')] })).toMatch(/gets 3 posts without the site first/);
+    expect(why({ site: true, events: [named('2026-11-01', 'open-porch')] })).toMatch(/gets 3 posts without the site first/);
+    expect(why({ site: true, events: [named('2026-11-19', 'half-read')] })).toMatch(/less than 28 days ago/);
+    expect(why({ site: true, events: [named('2026-11-18', 'half-read')] })).toBe('');
   });
   it.each(['banned', 'unclear'])('AI text %s: no card at all', (aiText) => expect(why({ group: group({ aiText }) })).toMatch(/bans AI text, or may ban it/));
   it('refuses a paused or closed group, another or an unknown language, and rules read too long ago or not yet', () => {
@@ -92,7 +102,7 @@ describe('the limits', () => {
     expect(why({ wording: 1, events: [offered('2026-12-01', 'other', 'announcements')] })).toMatch(/less than 28 days/);
     expect(why({ events: [offered('2026-11-01', 'other', 'announcements')] })).toMatch(/in these words before/);
     expect(why({ wording: 1, events: [offered('2026-11-01', 'other', 'announcements')] })).toBe('');
-    expect(why({ events: [offered('2026-11-01', 'other', 'other', { prose: 'Some of the ways she has told everyone: things. Which one was the best?' })] })).toMatch(/too close to an earlier post/);
+    expect(why({ events: [offered('2026-11-01', 'other', 'other', { prose: 'red from her living room or midnights in the middle of a speech' })] })).toMatch(/too close to an earlier post/);
   });
   it('a warning stops all for 72 hours, and until a person has cleared it', () => {
     const warning = (hours: number) => ({ event: 'warning', at: new Date(NOW - hours * 3_600_000).toISOString() });
@@ -136,7 +146,7 @@ describe('two groups with one admin', () => {
 });
 
 describe('the facts', () => {
-  const says = (open: string, extra: object = {}) => why({ piece: question({ wordings: [{ open: `${open}\n\nWhich one is yours?` }], ...extra }) });
+  const says = (open: string, extra: object = {}) => why({ piece: question({ wordings: [{ open: `${open} which one is yours?` }], ...extra }) });
   it('refuses a story that is held, gone, or does not say the quote', () => {
     const stories = archive();
     stories.get('midnights-vmas').hold = 'unconfirmed (rumor)';
@@ -148,7 +158,7 @@ describe('the facts', () => {
     expect(why({ stories: corrected })).toMatch(/does not say/);
   });
   it('believes the body of a story, not its headline or its lead', () => {
-    const piece = timeline({ facts: [{ story: 'red-hangout', quote: 'Red announced from her kitchen' }, timeline().facts[1]] });
+    const piece = news({ facts: [{ story: 'red-hangout', quote: 'Red announced from her kitchen' }, news().facts[1]] });
     expect(why({ piece })).toMatch(/does not say "Red announced from her kitchen"/);
     const stories = archive();
     stories.get('red-hangout').lead = 'Red announced from her kitchen';
@@ -157,7 +167,7 @@ describe('the facts', () => {
     expect(says('Cruel Summer hits Nashville.')).toMatch(/not in its sources/);
     const named = archive();
     named.get('cruel-summer').title = 'Cruel Summer in Nashville';
-    expect(why({ stories: named, piece: question({ wordings: [{ open: 'Cruel Summer in Nashville.' }] }) })).toMatch(/not in its sources .*Nashville/);
+    expect(why({ stories: named, piece: question({ wordings: [{ open: 'Cruel Summer in Nashville.' }] }) })).toMatch(/not in its sources.*Nashville/);
   });
   it.each([
     ['Cruel Summer needed five years.', 'five'],
@@ -166,14 +176,10 @@ describe('the facts', () => {
     ['Cruel Summer and Madonna.', 'Madonna'],
     ['Cruel Summer and "August Nights" again.', '"August Nights"'],
   ])('refuses "%s"', (text, missing) => {
-    expect(says(text)).toMatch(new RegExp(`not in its sources .*${missing}`));
-  });
-  it('checks each line against its own story, not against its neighbour', () => {
-    const rows = [{ story: 'red-hangout', say: 'Midnights, from her living room' }];
-    expect(why({ piece: timeline({ rows }) })).toMatch(/\(line\): Midnights/);
+    expect(says(text)).toMatch(new RegExp(`not in its sources.*${missing}`));
   });
   it('counts years only on the day itself', () => {
-    const piece = question({ on: '10-23', wordings: [{ open: 'Cruel Summer hit No. 1 {years:cruel-summer} years ago today.' }] });
+    const piece = question({ on: '10-23', wordings: [{ open: 'Cruel Summer hit No. 1 {years:cruel-summer} years ago today. who remembers?' }] });
     expect(build({ piece, day: '2026-10-23', group: group({ rulesReadOn: '2026-10-20' }) }).post!.text).toContain('3 years ago today');
     expect(why({ piece })).toMatch(/out of season/);
   });
@@ -181,10 +187,19 @@ describe('the facts', () => {
 
 describe('the words', () => {
   it('stop the post', () => {
-    expect(why({ piece: question({ wordings: [{ open: 'Cruel Summer again. My favorite.' }], own: { my: 'for this test' } }) })).toMatch(/the text speaks for the person who posts/);
+    expect(why({ piece: question({ wordings: [{ open: 'Cruel Summer again. my sister loves it. do you?' }] }) })).toMatch(/the text says more about the person who posts/);
   });
   it.each([
-    ['I cried at this. Did you?', /speaks for the person/],
+    ['i cried at this. did you?', /more about the person/],
+    ['i was in tampa for this one. were you?', /more about the person/],
+    ["i'm going with lover, my mom too. you?", /more about the person/],
+    ['saw her in tampa and wow. did you?', /makes up a life/],
+    ['longtime fan, what is your favorite?', /makes up a life/],
+    ['just a random fan asking, which era?', /hides who is posting/],
+    ['new here 👋 which era?', /says hello/],
+    ['best bridge is getaway car.', /exactly one question/],
+    ['which era? and which song?', /exactly one question/],
+    ['2012: red\n2022: midnights\nwhich one?', /a list/],
     ['Still not over this one.', /a feeling or a life/],
     ['Still thinking about that night.', /a feeling or a life/],
     ['She wrote it while the rest of us were in school.', /a feeling or a life/],
@@ -204,10 +219,11 @@ describe('the words', () => {
   ])('refuses "%s"', (text, reason) => {
     expect(textProblems(text).join(' | ')).toMatch(reason);
   });
-  it('knows song titles, and lets a post end without a question', () => {
+  it('knows song titles, a #1 and a light opinion', () => {
     expect(namesSite('Is Long Live the best closer?')).toBe(false);
     expect(textProblems('Is "I Can See You" the best vault track?')).toEqual([]);
-    expect(textProblems('Our Song was a talent show song.')).toEqual([]);
+    expect(textProblems("still can't believe cruel summer took 4 years to hit #1. what's next?")).toEqual([]);
+    expect(textProblems("ok which christmas song is the best one? i'm going with christmas tree farm")).toEqual([]);
   });
   it('refuses other words for the site than our own', () => {
     expect(textProblems('See longlivets.com, the best site. Which one?', { siteLine: 'See longlivets.com, the best site.' }).join()).toMatch(/not on the list/);
@@ -215,16 +231,11 @@ describe('the words', () => {
 });
 
 describe('the pieces', () => {
-  it.each(PIECES.map((piece: Loose) => [piece.id, piece]))('%s has two wordings that pass the word rules, and a source for every line', (_id, piece: Loose) => {
-    expect(piece.wordings.length).toBeGreaterThanOrEqual(2);
-    const sources = new Set(piece.facts.map(({ story }: Loose) => story));
-    for (const { story } of piece.rows ?? []) expect(sources).toContain(story);
-    const said = (text?: string) => text?.replace(/\{years:[\w-]+\}/, '19');
-    const lines = (piece.rows ?? []).map(({ label, say }: Loose) => `${label ?? ''}: ${say}`).join('\n');
-    for (const { open, close } of piece.wordings) expect(textProblems([said(open), lines, close].filter(Boolean).join('\n\n'))).toEqual([]);
+  it.each(PIECES.map((piece: Loose) => [piece.id, piece]))('%s passes the word rules in every wording', (_id, piece: Loose) => {
+    for (const { open } of piece.wordings) expect(textProblems(open.replace(/\{years:[\w-]+\}/, '19'), { first: piece.type === 'hello' })).toEqual([]);
   });
-  it('do not all end in a question', () => {
-    const ends = PIECES.flatMap((piece: Loose) => piece.wordings.map(({ open, close }: Loose) => (close ?? open).trim().endsWith('?')));
-    expect(ends.filter((asks: boolean) => !asks).length).toBeGreaterThan(ends.length / 3);
+  it('hold a hello for more groups than we are in, and two wordings of every question', () => {
+    expect(PIECES.filter(({ type }: Loose) => type === 'hello').length).toBeGreaterThan(5);
+    for (const { type, wordings } of PIECES as Loose[]) if (type !== 'hello') expect(wordings.length).toBeGreaterThanOrEqual(2);
   });
 });
