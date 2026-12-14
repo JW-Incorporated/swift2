@@ -19412,6 +19412,10 @@ export default {
       // read directly. The rollingstone.com and variety.com URLs in the ticket
       // redirect to a pay-per-crawl gateway and were not fetched.
       slug: 'showgirl-randy-newman-take-me-back-largo',
+      relatedIds: [
+        'moment:vault-tloas-every-new-generation-born-creates-randy-newman-fans-like-me-',
+        'moment:vault-tloas-taylor-unpacks-the-double-meanings-of-i-knew-it-i-knew-you-a',
+      ],
       year: 2026,
       month: 12,
       day: 8,
@@ -19661,6 +19665,10 @@ export default {
       // describe the outfit. The ticket said "around Dec 10"; Variety's
       // Dec. 10 report says Wednesday night, which is Dec. 9.
       slug: 'showgirl-randy-newman-scl-lifetime-achievement-introduction',
+      relatedIds: [
+        'moment:vault-tloas-randy-newman-debuts-a-song-about-taylor-at-a-secret-largo-sh',
+        'moment:vault-tloas-taylor-unpacks-the-double-meanings-of-i-knew-it-i-knew-you-a',
+      ],
       year: 2026,
       month: 12,
       day: 9,
