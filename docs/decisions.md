@@ -13,7 +13,7 @@ Format: date, decision, why, alternatives considered, who approved.
 
 - **The plan of earlier today stays:** he approves the first five reels, three carousels and five stories on the message that shows them; after that Tree's workflow may.
 - **Music:** only our own. No synth-pop. A bank of tracks in the four styles he liked replaces the first ones when it is ready. Instagram's library holds none of her songs for our account (searched the same day).
-- **Blank Spaces becomes a series:** one reel per chapter of that timeline, three a week, each approved by him alone.
+- **Blank Spaces becomes a series:** one reel per chapter of that timeline, three a week. Each has to be written out in `scripts/social/lib/owner-only-reels.mjs`, and what is listed there only he can approve.
 - **Facebook groups:** the group-post lane stays off.
 
 Going back: the switches, in reverse order.

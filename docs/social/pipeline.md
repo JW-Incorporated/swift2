@@ -94,7 +94,7 @@ switched off: [`reels.md`](reels.md).** A posted reel is not a photo post: it
 does not use the photo slot, count in a pair or get the Facebook cross-post below.
 
 **Carousels of archive stories (2026-12-13) use the same path with a slot of their
-own, and are switched off too: [`carousels.md`](carousels.md). So do daily stories,
+own: [`carousels.md`](carousels.md). So do daily stories,
 gone after 24 hours: [`stories.md`](stories.md).**
 
 **Silent library video (owner decision 2026-12-02, `docs/decisions.md`, issue #7318): allowed
