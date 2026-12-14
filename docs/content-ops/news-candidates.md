@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 99
+
+## Taylor Swift Posts Rare Photo for Her 37th Birthday
+
+- first seen: 2026-12-14 04:46 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: On her 37th birthday, Taylor Swift shared a rare photo, marking the occasion with her fans. The post reflects a personal moment from the singer's special day.
+- sources:
+  - [unverified] KarloBag.eu — https://karlobag.eu/en/entertainment/taylor-swift-shares-rare-childhood-photo-for-her-37th-birthday-and-thanks-fans-f-2boon/
+
+## Kolossal Arts Explores Taylor Swift's Friendship Bracelets
+
+- first seen: 2026-12-14 04:46 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Kolossal Arts discusses the trend of friendship bracelets inspired by Taylor Swift and their cultural significance. The article highlights various artistic interpretations and their popularity among fans.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/kolossal-arts-taylor-swift-friendship-043000475.html
 
 ## Taylor Swift Marks 37th Birthday with Special Celebration
 
@@ -827,35 +843,3 @@ Stories: 101
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-taylor-swift-pregnancy-084325930.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/bring-taylor-swift-veteran-espn-044011073.html
   - [unverified] Українські Національні Новини (УНН) — https://unn.ua/en/news/travis-kelce-mysteriously-reacted-to-rumors-of-taylor-swifts-pregnancy-interest-is-growing
-
-## Claire Kittle Shares Encounter with Julia Roberts at Taylor Swift's Wedding
-
-- first seen: 2026-12-11 04:19 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Claire Kittle discusses her experience when Julia Roberts approached her at Taylor Swift's wedding. The interaction highlights a moment between the actress and Kittle during the wedding festivities.
-- sources:
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/claire-kittle-reveals-what-happened-when-julia-roberts-approached-her-at-taylor-swift-s-wedding
-
-## Taylor Swift's Cleopatra-Inspired Winged Eyeliner
-
-- first seen: 2026-12-11 04:19 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: The Zoe Report highlights Taylor Swift's recent makeup look featuring winged eyeliner that draws inspiration from Cleopatra. This artistic choice showcases a bold beauty trend.
-- sources:
-  - [unverified] The Zoe Report — https://www.thezoereport.com/culture/taylor-swift-winged-eyeliner
-
-## Claire Kittle Reflects on Memorable Moment with Julia Roberts at Swift-Kelce Wedding
-
-- first seen: 2026-12-11 04:19 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Claire Kittle shares a cherished memory involving Julia Roberts during the wedding of Taylor Swift and Travis Kelce.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/claire-kittle-recalls-moment-she-033953537.html
-
-## Taylor Swift Wears $5,000 Prada Dress Amid Pregnancy Rumors
-
-- first seen: 2026-12-11 04:19 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift recently attended the 2026 Society of Composers and Lyricists Holiday Dinner wearing a $5,000 Prada bib dress, sparking renewed buzz among fans regarding pregnancy rumors. Discussions about the implications of these rumors also emerged in various media outlets.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-billowy-dress-fans-183349257.html
