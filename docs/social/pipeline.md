@@ -308,6 +308,15 @@ Read-only, fix them AND regenerate the access token — an existing token keeps
 the scope it was minted with.** That is a founder action (credential
 surface), never an agent's.
 
+**Who hears of a failure (since 2026-12-13).** After each run the poster lists
+what failed, and `scripts/watchdog/post-failure-alert.mjs` posts every new
+failure once in the owner's channel, with the piece and the reason. If neither
+Discord nor mail takes it, the next run says it again. The issue
+"Watchdog: a social post permanently failed" remembers what was said. It closes
+itself after a run without a failure, but not while a stuck piece is still in
+the queue, and never because of a run that was frozen, skipped or crashed.
+Closing the issue does not mean the piece went out: a failed piece stays unsent.
+
 **It was never X-only.** The twelfth item in `social/failed/` is
 `2026-07-27-all-too-well-scarf-metaphor-ig.json` — a real Instagram post
 (the Red "scarf is a metaphor" deep cut), killed just as silently by Meta

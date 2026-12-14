@@ -18,7 +18,7 @@ function runUpsert(
   action: 'open' | 'close',
   title: string,
   body: string,
-  { existing = true }: { existing?: boolean } = {},
+  { existing = true, ifOpen = '' }: { existing?: boolean; ifOpen?: string } = {},
 ) {
   const dir = mkdtempSync(path.join(tmpdir(), 'upsert-alert-test-'));
   const bin = path.join(dir, 'bin');
@@ -64,6 +64,7 @@ function runUpsert(
       GH_TOKEN: 'test-token',
       REPO: 'o/r',
       GH_RETRY_SLEEPS: '0 0',
+      ALERT_IF_OPEN: ifOpen,
     },
   });
 
@@ -135,5 +136,16 @@ describe('upsert-alert.sh open', () => {
     expect(r.posted).toBe(body);
     expect(r.posted).not.toContain(MARK);
     expect(r.postedArgs).toContain(`--subject ${TITLE}`);
+  });
+
+  it.each([
+    ['', { comments: true, posts: false }],
+    ['skip', { comments: false, posts: false }],
+    ['announce', { comments: true, posts: true }],
+  ])('on an alert that is already open, ALERT_IF_OPEN="%s"', (ifOpen, { comments, posts }) => {
+    const r = runUpsert('open', 'Watchdog: a social post permanently failed', 'news\n', { ifOpen });
+    expect(r.status).toBe(0);
+    expect(r.gh.includes('issue comment 42')).toBe(comments);
+    expect(r.posted).toBe(posts ? 'news\n' : '');
   });
 });

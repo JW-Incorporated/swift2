@@ -19,6 +19,7 @@ import { mkdtemp, mkdir, writeFile, readFile, readdir, rm } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { contentHash, signApproval } from './lib/queue.mjs';
+import { blockingProblems } from './lib/run-report.mjs';
 
 // docs/social/RULINGS-SOCIAL-2.md B1: production's SOCIAL_APPROVERS (lib/approvers.mjs)
 // is intentionally EMPTY until the owner's real Discord user id is pinned
@@ -27,6 +28,11 @@ import { contentHash, signApproval } from './lib/queue.mjs';
 // every fixture below is stamped as approved by.
 const VALID_APPROVER = 'discord:100000000000000001';
 vi.mock('./lib/approvers.mjs', () => ({ SOCIAL_APPROVERS: [VALID_APPROVER] }));
+// The real one, except where a test breaks it for one call.
+vi.mock('./lib/run-report.mjs', async (original) => {
+  const real = await original<typeof import('./lib/run-report.mjs')>();
+  return { ...real, blockingProblems: vi.fn(real.blockingProblems) };
+});
 
 const TEST_SIGNING_KEY = 'test-signing-key-do-not-use-in-prod';
 
@@ -248,6 +254,25 @@ describe('post-queue: a failed X post is reported, never swallowed', () => {
     expect(outcomes).toHaveLength(1);
     expect(outcomes[0]).toMatchObject({ kind: 'failed', platform: 'x', attempts: 3 });
     expect(outcomes[0].error).toContain('403');
+  });
+
+  it('lists what failed for the alert, an empty list when nothing did, and nothing while frozen', async () => {
+    const list = path.join(root, 'problems.json');
+    process.env.SOCIAL_POSTER_PROBLEMS = list;
+    process.env.SOCIAL_FREEZE = 'true';
+    await runPoster();
+    await expect(readFile(list, 'utf-8')).rejects.toThrow(/ENOENT/);
+    delete process.env.SOCIAL_FREEZE;
+    await runPoster();
+    expect(JSON.parse(await readFile(list, 'utf-8'))).toEqual([]);
+
+    process.env.X_ACCESS_TOKEN = 'EAABsecretvalue';
+    stubFetch({ ok: false, status: 403, body: { title: 'Malformed access token EAABsecretvalue' } });
+    await seedQueueItem('a-x.json', xItem({ attempts: 2, body: 'the whole caption' }));
+    await runPoster();
+    const text = await readFile(list, 'utf-8');
+    expect(JSON.parse(text)).toEqual([{ kind: 'failed', file: 'a-x.json', platform: 'x', reason: expect.stringContaining('403') }]);
+    expect(text).not.toMatch(/EAABsecretvalue|the whole caption/);
   });
 
   it('names the item, the platform and the API error in the run report', async () => {
@@ -1163,6 +1188,27 @@ describe('post-queue: SOCIAL_POSTER_NOTIFY (founder success-email payload)', () 
     const payload = JSON.parse(await readFile(notifyPath, 'utf-8'));
     expect(payload.subject).toContain('1 post went live');
     expect(payload.body).toContain('https://x.com/longlivetscom/status/2086959658460230140');
+  });
+
+  it('comes also when the list for the alert breaks', async () => {
+    const notifyPath = path.join(root, 'notify.json');
+    process.env.SOCIAL_POSTER_NOTIFY = notifyPath;
+    process.env.SOCIAL_POSTER_PROBLEMS = path.join(root, 'problems.json');
+    vi.mocked(blockingProblems).mockImplementationOnce(() => { throw new Error('broken'); });
+    stubFetch({ ok: true, status: 200, body: { data: { id: '1' } } });
+    await seedQueueItem('a-x.json', xItem());
+    await runPoster();
+    expect(JSON.parse(await readFile(notifyPath, 'utf-8')).subject).toContain('1 post went live');
+  });
+
+  it('a broken list for the alert does not hide a failure from the exit code', async () => {
+    process.env.SOCIAL_POSTER_PROBLEMS = path.join(root, 'problems.json');
+    stubFetch({ ok: false, status: 403, body: { title: 'Forbidden' } });
+    await seedQueueItem('a-x.json', xItem({ attempts: 2 }));
+    vi.mocked(blockingProblems).mockImplementationOnce(() => { throw new Error('broken'); });
+    await runPoster();
+    expect(process.exitCode).toBe(1);
+    await expect(readFile(process.env.SOCIAL_POSTER_PROBLEMS, 'utf-8')).rejects.toThrow(/ENOENT/);
   });
 
   it('writes nothing when the env var is unset', async () => {

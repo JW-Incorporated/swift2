@@ -160,28 +160,22 @@ describe('social-poster.yml — social-ledger direct-push dedupe (issue #2040)',
     expect(wf).toContain("if: steps.freeze.outputs.frozen != 'true'");
   });
 
-  it('hands the video kill switch to the post step, and to no other step (#7318)', () => {
-    const line = '          SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}';
-    expect(wf.split(line).length - 1).toBe(1);
-    expect(wf.split('SOCIAL_VIDEO_ENABLED').length - 1).toBe(2);
-    const postAt = wf.indexOf('- name: Post due queue items');
-    const nextStepAt = wf.indexOf('\n      - name:', postAt + 1);
-    const at = wf.indexOf(line);
-    expect(at).toBeGreaterThan(postAt);
-    expect(at).toBeLessThan(nextStepAt);
+  const POST = 'Post due queue items';
+  const FREEZE_ALERT = 'Alert when the emergency stop cannot be read';
+  it.each([
+    ['SOCIAL_VIDEO_ENABLED', [POST, FREEZE_ALERT]],
+    ['SOCIAL_CAROUSEL_ENABLED', [POST, FREEZE_ALERT]],
+    ['SOCIAL_STORIES_ENABLED', [POST, FREEZE_ALERT]],
+  ])('hands the switch %s to exactly these steps (#7318): %j', (name, names) => {
+    const holders = wf.split('\n      - name: ').slice(1).filter((s) => s.includes(name));
+    expect(holders.map((s) => s.split('\n')[0])).toEqual(names);
+    expect(holders.every((s) => s.includes(`          ${name}: \${{ vars.${name} }}\n`))).toBe(true);
+    expect(wf.split(name).length - 1).toBe(2 * names.length); // and nowhere outside them
+  });
+
+  it('counts anything but exactly "true" as off', () => {
     // The poster treats anything but exactly "true" as off, so an unset variable (empty string) is off.
     expect(read('scripts/social/post-queue.mjs')).toContain("process.env.SOCIAL_VIDEO_ENABLED === 'true'");
-  });
-});
-
-describe('social-poster.yml — the carousel switch', () => {
-  it('reaches the post step and no other', () => {
-    const wf = read('.github/workflows/social-poster.yml');
-    const step = wf.slice(wf.indexOf('- name: Post due queue items'), wf.indexOf('\n      - name:', wf.indexOf('- name: Post due queue items') + 1));
-    expect(step).toContain('          SOCIAL_CAROUSEL_ENABLED: ${{ vars.SOCIAL_CAROUSEL_ENABLED }}');
-    expect(wf.split('SOCIAL_CAROUSEL_ENABLED').length - 1).toBe(2);
-    expect(step).toContain('          SOCIAL_STORIES_ENABLED: ${{ vars.SOCIAL_STORIES_ENABLED }}');
-    expect(wf.split('SOCIAL_STORIES_ENABLED').length - 1).toBe(2);
   });
 });
 
@@ -190,7 +184,7 @@ describe('social-poster.yml — what a reel needs', () => {
   const step = (name: string) => wf.slice(wf.indexOf(`- name: ${name}`), wf.indexOf('\n      - name:', wf.indexOf(`- name: ${name}`) + 1));
   it('stops a hung post step within the hour, and leaves the job time to save the records', () => {
     const limits = [...wf.matchAll(/^( *)timeout-minutes: (\d+)$/gm)].map(([, indent, m]) => [indent.length, Number(m)]);
-    expect(limits).toEqual([[4, 75], [8, 45]]);
+    expect(limits).toEqual([[4, 75], [8, 45], [8, 5], [8, 5]]); // the job, the post step, the two alerts
     expect(step('Post due queue items')).toContain('timeout-minutes: 45');
   });
   it('keeps the broad token out of the post step: only the freeze reader gets it', () => {
@@ -216,20 +210,24 @@ describe('social-poster.yml — permanent-failure alert (Marjorie Overhaul C3, r
     expect(wf).not.toContain('Notify founder of successful posts');
   });
 
-  it('routes the permanent-failure alert through the shared upsert-alert.sh path, not a new send path', () => {
-    const postAt = wf.indexOf('id: post');
-    const failAt = wf.indexOf('- name: Alert on a permanent post failure', postAt);
-    expect(failAt).toBeGreaterThan(postAt);
-    const failSection = wf.slice(failAt);
-    expect(failSection).toContain("if: always() && steps.post.outcome == 'failure'");
-    expect(failSection).toContain(
-      'scripts/watchdog/upsert-alert.sh open "Watchdog: a social post permanently failed"',
-    );
-    // `post` runs under environment: social, not ops -- upsert-alert.sh's
-    // Discord leg finds DISCORD_MARJORIE_WEBHOOK_URL empty here and falls
-    // back to send-mail.py, so these two must stay until HA closes the gap.
-    expect(failSection).toContain('MARJORIE_EMAIL');
-    expect(failSection).toContain('GMAIL_APP_PASSWORD');
+  it.each([
+    ['Alert on a permanent post failure', 'scripts/watchdog/post-failure-alert.mjs'],
+    ['Alert when the emergency stop cannot be read', 'scripts/watchdog/freeze-read-alert.mjs'],
+  ])('"%s" runs after every run that reached the post step, and can reach Discord and mail', (name, script) => {
+    const at = wf.indexOf(`- name: ${name}`);
+    expect(at).toBeGreaterThan(wf.indexOf('id: post'));
+    const step = wf.slice(at, wf.indexOf('\n      - name:', at + 1));
+    expect(step).toContain("if: always() && (steps.post.outcome == 'success' || steps.post.outcome == 'failure')");
+    expect(step).toContain(`run: node ${script}`);
+    expect(step).toContain('DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}');
+    expect(step).toContain('MARJORIE_EMAIL');
+    expect(step).toContain('GMAIL_APP_PASSWORD');
+    expect(step).not.toContain('SOCIAL_POSTER_PAT');
+    expect(step).toContain('        continue-on-error: true\n');
+  });
+
+  it('gives the poster and the alert the same list of problems', () => {
+    expect(wf.split('SOCIAL_POSTER_PROBLEMS: ${{ runner.temp }}/social-poster-problems.json').length - 1).toBe(2);
   });
 });
 
