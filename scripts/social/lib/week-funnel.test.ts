@@ -89,6 +89,11 @@ describe('the weekly block', () => {
     expect(lines.filter((l) => l.startsWith('**'))).toHaveLength(2);
   });
 
+  it('does not count a closed draft as approved, even when its item carries an approval', () => {
+    const { block } = setUp({ drafts: [{ ref: 'reel-closed', state: 'CLOSED', item: reel('closed', approval) }] });
+    expect(block()).toContain('Reels: 1 made, 1 passed the judge, 0 approved, 0 posted');
+  });
+
   it('gives no link to a story, which is gone after a day', () => {
     const { block } = setUp({ posted: [out(story('2026-12-10'), 'instagram')] });
     expect(block({ env: ALL })).toContain('- Posted: "The Red Tour opens" on Instagram');
