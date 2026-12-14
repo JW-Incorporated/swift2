@@ -79,9 +79,10 @@ function anniversaryFault(words, date, on) {
     : `${date} is ${years} years before ${on}`;
 }
 
-/** "This week": every story shown is from the seven days up to `to`. */
+/** "This week", or "week to December 6": every story shown is from the seven days up to `to`. */
 function weekFault(words, to, shown, archive) {
-  if (words.join(' ') !== 'week') return 'it does not say week';
+  const [week, upTo, ...day] = words;
+  if (week !== 'week' || (upTo && !(upTo === 'to' && saysDate(day, to)))) return `it does not say week, or the week to ${to}`;
   if (shown.length === 0) return 'the reel shows no story';
   const late = shown.find((id) => {
     const days = distance(archive.stories.get(id)?.date ?? '1900-01-01', to, 'days');

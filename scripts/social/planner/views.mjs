@@ -12,6 +12,8 @@ const CROSS_ERA = 'The archive files this story under the era it happened in; th
 const SMALL = 600;
 /** Seconds one look at a photo may last. */
 const LONG = 2.2;
+/** How much larger a photo of a calm piece gets in a second: felt more than seen. */
+const DRIFT = 0.015;
 
 /**
  * The views of one piece. `story` may be missing (a clue with no picture of its own), `clue` and
@@ -28,6 +30,9 @@ export function viewsFor(cut, { look, looksAt = {}, story = null, clue = null, t
     return { photo, seen: looksAt[photo.url] };
   };
   const drawn = (options) => film({ scene: 'drawn', ...room, ...options });
+  /** The slow way in from `from`, in a piece that is calm. */
+  const drifting = (from, len) => [from, Number((from * (1 + DRIFT * cut.seconds(len))).toFixed(3))];
+  const standing = (len) => Number(cut.seconds(len).toFixed(2));
 
   const views = {
     /** A photo edge to edge, pulling out of a detail or closing in on it. */
@@ -37,6 +42,10 @@ export function viewsFor(cut, { look, looksAt = {}, story = null, clue = null, t
       if (burst) cut.reel.butterflies = { at: cut.at, x: 0.5, y: 0.42, count: 44, seconds: Number(Math.min(4, cut.seconds(len) + 0.8).toFixed(1)) };
       const look1 = { kind: 'close', ...shown, photo: photo.url };
       const focus = at ?? seen.focus;
+      if (cut.reel.calm) {
+        const [near, nearer] = drifting(1.02, len);
+        return void cut.shot(drawn({ ...look1, focus, from: near, to: nearer, calm: standing(len) }), len, { enter });
+      }
       // A photo that stands for long is cut once: the second half comes in on her face, or lets go of it.
       const whole = cut.seconds(len) <= LONG;
       const first = whole ? len : Math.ceil(len / 2);
@@ -50,11 +59,11 @@ export function viewsFor(cut, { look, looksAt = {}, story = null, clue = null, t
       const { photo, seen } = photoOf(of);
       cut.shot(drawn({ kind: 'print', ...shown, photo: photo.url, credit: photo.credit, focus: at ?? seen.focus, ratio: seen.ratio, tilt, push: 0.12 }), len, { enter });
     },
-    /** A story of the week in one look: its photo, who says so or its day, its whole headline with the telling words lit up. */
-    card(len, enter, { of = 0, near = true } = {}) {
+    /** A story of the week in one look: its photo, who says so or its day, its whole headline with the telling words in colour. */
+    card(len, enter, { of = 0 } = {}) {
       const { photo, seen } = photoOf(of);
-      const [from, to] = photo.flat ? [1, 1.06] : near ? [1.02, 1.3] : [1.3, 1.02];
-      cut.shot(drawn({ kind: 'card', ...shown, photo: photo.url, focus: seen.focus, from, to, ...wrap(story.title, { width: 340, height: 190, most: 38 }), label: labelOf(story), mark: telling(story.title) }), len, { enter, kick: 0.02 });
+      const [from, to] = drifting(photo.flat ? 1 : 1.02, len);
+      cut.shot(drawn({ kind: 'card', ...shown, photo: photo.url, focus: seen.focus, from, to, ...wrap(story.title, { width: 346, height: 230, most: 42 }), label: labelOf(story), mark: telling(story.title), calm: standing(len) }), len, { enter });
     },
     /** The story's own page on the site: its picture, its date, its headline. */
     page(len, enter) {
@@ -63,6 +72,10 @@ export function viewsFor(cut, { look, looksAt = {}, story = null, clue = null, t
     },
     /** The art of an era, from near to whole. */
     tile(len, enter, { era = look.id, from = 1.9 } = {}) {
+      if (cut.reel.calm) {
+        const [near, nearer] = drifting(1.08, len);
+        return void cut.shot(film({ scene: 'era-tile', era, label: false }), len, { speed: 0, grade: 1.5, enter, cam: [{ b: 0, spot: 'tile', fill: 'middle', zoom: near }, { b: len, spot: 'tile', fill: 'middle', zoom: nearer, ease: 'linear' }] });
+      }
       cut.shot(film({ scene: 'era-tile', era, label: false }), len, { speed: 0, grade: 1.5, kick: 0.03, enter, cam: [{ b: 0, spot: 'tile', zoom: from }, { b: len, spot: 'tile', zoom: 1.1, ease: 'out' }] });
     },
     /** The clue itself, drawn: it makes its move. */

@@ -85,8 +85,8 @@ export function loud(piece) {
   return words.map((w, i) => (marks[i] ? `*${w.replace(/[.,!?]$/, '')}*${/[.,!?]$/.exec(w)?.[0] ?? ''}` : w)).join(' ');
 }
 
-/** The largest setting of a piece inside `width` and `height`: `{ lines, size }`, at most three lines. */
-export function setType(piece, { face = 'serif', height = 420, most = 190, least = 84 } = {}) {
+/** The largest setting of a piece inside `width` and `height`: `{ lines, size }`, at most three lines, or with `stacked` one word on each. */
+export function setType(piece, { face = 'serif', height = 420, most = 190, least = 84, stacked = false } = {}) {
   const words = held(piece).split(' ');
   let best = null;
   const consider = (lines) => {
@@ -98,8 +98,8 @@ export function setType(piece, { face = 'serif', height = 420, most = 190, least
     if (!best || score > best.score) best = { lines, size, score };
   };
   const join = (a, b) => words.slice(a, b).join(' ');
-  consider([join(0)]);
-  for (let i = 1; i < words.length; i++) {
+  consider(stacked ? words : [join(0)]);
+  for (let i = 1; i < words.length && !stacked; i++) {
     consider([join(0, i), join(i)]);
     for (let j = i + 1; j < words.length; j++) consider([join(0, i), join(i, j), join(j)]);
   }

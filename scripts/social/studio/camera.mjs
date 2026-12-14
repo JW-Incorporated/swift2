@@ -47,7 +47,8 @@ function coverUnder({ x = 0.5, y = 0.4, ...key }, spot) {
 
 /**
  * A camera key that names a film's spot becomes plain numbers. `fill: "cover"` fills the frame with it,
- * keeping its bottom left corner, where titles sit; `"width"` fits it across. `zoom` then multiplies.
+ * keeping its bottom left corner, where titles sit; `"middle"` fills it too and keeps
+ * its middle; `"width"` fits it across. `zoom` then multiplies.
  * `"none"` only centres it, and `zoom` is the camera's own. `"under"` covers the frame under two lines of words
  * with it: `x`, `y` are the place in the picture to look at, 0 to 1, and as much of it as fits stays in view.
  */
@@ -65,6 +66,8 @@ export function aimCamera(cam, film) {
     const zoom =
       (key.fill === 'width' ? 1 / spot.w : Math.max(1 / spot.w, 1 / spot.h)) * (key.zoom ?? 1);
     const seen = 1 / zoom;
+    if (key.fill === 'middle')
+      return { ...key, zoom, x: spot.x + spot.w / 2, y: spot.y + spot.h / 2 };
     return {
       ...key,
       zoom,

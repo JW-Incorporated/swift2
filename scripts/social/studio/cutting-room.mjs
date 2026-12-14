@@ -107,6 +107,7 @@ async function layOut({ state, films, frame, swarm }) {
     el.style.zIndex = depth;
     el.style.transform = `translate(${layer.shiftX}px,${layer.shiftY}px) scale(${layer.scale})`;
     el.style.clipPath = layer.clip;
+    el.style.opacity = layer.opacity;
     const [glow, cam, shade] = el.children;
     glow.style.display = layer.framed ? 'block' : 'none';
     cam.className = layer.framed ? 'cam framed' : 'cam';

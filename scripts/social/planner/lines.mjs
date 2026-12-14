@@ -4,7 +4,9 @@
 export const LINES = {
   // on this day
   'years-ago': '{years} years ago today',
-  // this week
+  // this week. The house title of every round-up, word for word as the owner gave it (2026-12-14)
+  'week-title': 'Taylor Weekly News Roundup',
+  'week-date': 'the week to {until}',
   'outlet-says': '{outlet} reports',
   // clue file
   'n-days-later': '{days} days later',
@@ -16,6 +18,7 @@ export const LINES = {
 
 /** The same thing said in different ways, so two pieces in a row do not share their words. Each is a frame of its own, `<pool>-<n>`. */
 const WAYS = {
+  // No longer said: a round-up has its title. Kept, because `sameWays` counts the pools, and without it every other piece would be worded anew.
   week: ['this week in Taylor', 'your week in Taylor', 'a week of Taylor'],
   inside: ['the whole story is here', 'there is more inside', 'with dates and sources', 'go read the rest', 'all of it is in here'],
   enter: ['step into {era}', 'take me back to {era}', 'come with me to {era}', 'open up {era}', 'straight into {era}'],
