@@ -1,4 +1,4 @@
-// How a reel or a carousel gets approved: the owner on the message that holds its
+// How a reel, a carousel or a daily story gets approved: the owner on the message that holds its
 // video or pictures, the first ones of each format himself, after that Tree as well. A plan he has not answered yet;
 // lib/reel-policy.mjs holds the switch. docs/social/reels.md.
 import { DISCORD_MESSAGE_HARD_CAP, buildRefUrl, escapeFences, neutralizeRefLikeLines } from './approval-text.mjs';
@@ -10,6 +10,7 @@ import { downloadSlides } from './carousel-pictures.mjs';
 import { REEL_TARGETS, SHOWN, hasOwnLane, reelAssetName, reelDeadline, validateReelItem } from './reel-item.mjs';
 import { OWNER_APPROVES_FIRST, REEL_APPROVERS, REEL_PLAN_ACCEPTED } from './reel-policy.mjs';
 import { downloadReel } from './reel-store.mjs';
+import { validateStoryItem } from './story-item.mjs';
 
 /** What differs between the formats. `files` = what the owner gets to see, as Discord must hold it; no name twice. A new format needs an entry here and in SHOWN. */
 const FORMATS = {
@@ -29,6 +30,15 @@ const FORMATS = {
     files: (item) => item.slides.map((s, i) => ({ name: slidePictureName(item, i), size: s.bytes })),
     load: (item, ref, download = downloadSlides) => download(item, { ref }),
   },
+  story: {
+    idOf: (item) => item.pieceId,
+    validate: validateStoryItem,
+    size: () => 'one still, gone after 24 hours',
+    type: 'image/jpeg',
+    files: (item) => [{ name: slidePictureName(item, 0), size: item.slides[0].bytes }],
+    load: (item, ref, download = downloadSlides) => download(item, { ref }),
+    times: (from, until) => `Planned for ${from}. Approve it at least 2 hours before ${until}: stamp, tests and sending need that time, and after it the story is never sent.\nThe words on the still (a story has no caption):`,
+  },
 };
 
 const EMBED_MAX = 4096; // Discord's limit for the text under the caption
@@ -38,7 +48,7 @@ const TARGET_LISTS = (function lists(left) {
   return left.flatMap((t) => [[t], ...lists(left.filter((o) => o !== t)).map((rest) => [t, ...rest])]);
 })(REEL_TARGETS);
 
-/** Is this posted record a reel or a carousel the owner approved himself, on the message with its files? Proven by his signature. */
+/** Is this posted record a piece the owner approved himself, on the message with its files? Proven by his signature. */
 export function ownerApproved(record, key) {
   if (!key || !hasOwnLane(record) || record.approval?.v !== 5) return false;
   const { platform, ...rest } = record;
@@ -56,7 +66,7 @@ export function treeReelRefusal({ kind = 'reel', claims = false, posted, key, ju
   if (claims) return { wait: true, reason: 'waiting for the owner: it backs a big claim with quotes, and only he may approve that' };
   const pieces = new Set(posted.filter((r) => r.mediaKind === kind && ownerApproved(r, key)).map(FORMATS[kind].idOf));
   if (pieces.size >= OWNER_APPROVES_FIRST[kind]) return null;
-  return { wait: true, reason: `waiting for the owner: he approves the first ${OWNER_APPROVES_FIRST[kind]} ${kind}s himself with a ✅ in Discord, and ${pieces.size} of them have been posted` };
+  return { wait: true, reason: `waiting for the owner: he approves the first ${OWNER_APPROVES_FIRST[kind]} ${kind === 'story' ? 'stories' : `${kind}s`} himself with a ✅ in Discord, and ${pieces.size} of them have been posted` };
 }
 
 /**
@@ -78,10 +88,10 @@ export function shownOnMessage(message, item) {
 }
 
 const elsewhere = (noun, field) => `a ${noun} is approved only with a ✅ on its own message, the one that holds its ${field}`;
-const changedFile = (noun, field) => `the ${field === 'video' ? 'video file' : 'pictures'} on its message ${field === 'video' ? 'does' : 'do'} not have the name or size of this ${noun}, so your ✅ there does not count. Discord may have changed the file. The ${noun} needs a new message: the daily digest sends one, or it comes at once when somebody starts social-approval-notify for this PR (GitHub, Actions, "Run workflow", the PR number). If the new one is refused too, Discord always changes it and the check in lib/reel-approval.mjs needs a look`;
+const changedFile = (noun, field) => `the ${field === 'video' ? 'video file' : field} on its message ${field === 'pictures' ? 'do' : 'does'} not have the name or size of this ${noun}, so your ✅ there does not count. Discord may have changed the file. The ${noun} needs a new message: the daily digest sends one, or it comes at once when somebody starts social-approval-notify for this PR (GitHub, Actions, "Run workflow", the PR number). If the new one is refused too, Discord always changes it and the check in lib/reel-approval.mjs needs a look`;
 
 /**
- * The entries of classifyTarget (lib/feedback.mjs) as they count for a reel or a carousel. Two things are dropped
+ * The entries of classifyTarget (lib/feedback.mjs) as they count for a reel, a carousel or a story. Two things are dropped
  * before classifying: what others than REEL_APPROVERS did (classifying names one approver, and somebody else's earlier
  * ✅ would hide his), and every ✅ and ✏️ on a message that is for several items or does not hold exactly its files.
  * His ❌ or reply counts on any message. `ignored` = why his ✅ here does not count, for the notice. `itemAt(sha)` = the draft as it was when the message was sent.
@@ -111,7 +121,7 @@ export function buildReelMessage(draft, pr, { headSha }) {
   const when = (ms) => `<t:${Math.floor(ms / 1000)}:f>`; // Discord shows it in the reader's own time
   const content = [
     `${noun.toUpperCase()}, ${format.size(item)}, for ${item.targets.join(', ')}`,
-    `Goes out in the first free slot from ${when(Date.parse(item.scheduledAt))}. Valid until ${when(reelDeadline(item))}; after that it is never posted.`,
+    (format.times ?? ((from, until) => `Goes out in the first free slot from ${from}. Valid until ${until}; after that it is never posted.`))(when(Date.parse(item.scheduledAt)), when(reelDeadline(item))),
     '```', plain(item.body), '```',
   ].join('\n');
   // What he cannot read in full he cannot approve, so it is refused and not cut.
@@ -120,7 +130,7 @@ export function buildReelMessage(draft, pr, { headSha }) {
   const needed = [
     // Whether these quotes prove the claim is his call, so he sees them all.
     ...(item.claims ?? []).map((c) => plain(`Claim "${c.word}", backed by: ${c.quotes.map((q) => `"${q}"`).join(', ')}`)),
-    `Made from: ${item.sources.map(link).join(', ')}`,
+    item.sources.length ? `Made from: ${item.sources.map(link).join(', ')}` : 'Made from: no story, only fixed words.',
   ].join('\n');
   if (needed.length > EMBED_MAX) throw new Error('the source stories and claims do not fit in one message');
   const alts = item.altText?.length ? `\n\nAlt texts:\n${item.altText.map((t, i) => `${i + 1}. ${plain(t)}`).join('\n')}` : '';
