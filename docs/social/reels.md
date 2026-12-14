@@ -1,6 +1,6 @@
 # Reels: from a finished file to a published post
 
-**State: built, the switches are off, and Tree cannot approve a reel.** Nothing here posts until the steps in [`switching-on.md`](switching-on.md) are done. A reel is our own render of the site, 5 to 20 seconds, with music our own code made. Owner decision and rules: `docs/decisions.md` 2026-12-13, guardrails: `docs/social/guardrails.md`.
+**State: built.** Allowed by the owner since 2026-12-14 (`docs/decisions.md`); the repo variables in [`switching-on.md`](switching-on.md) say whether it runs. The owner approves the first five reels; after that Tree's workflow may. A reel is our own render of the site, 5 to 20 seconds, with music our own code made. Owner decision and rules: `docs/decisions.md` 2026-12-13, guardrails: `docs/social/guardrails.md`.
 
 This is not the older silent library video (`mediaKind: "video"`, `pipeline.md` § Video). That kind is unchanged and still cannot be queued.
 
@@ -8,7 +8,7 @@ This is not the older silent library video (`mediaKind: "video"`, `pipeline.md` 
 
 1. **Store it.** `node scripts/social/store-reel.mjs add --id <id> --video <file.mp4> --poster <file.jpg>` checks the file, uploads the video, copies the poster to `apps/web/public/social/library/reels/<id>.jpg` and prints the fields for the queue item. From then on the file is public.
 2. **Queue it.** One file, `social/queue/<id>.json`, on a `tree/draft/*` branch with the poster. No video file goes into the PR; the approve gate refuses one.
-3. **Judge.** `social-draft-judge.yml` downloads the video, checks its hash and bounds, and shows the judge 12 evenly spaced frames, the caption, the on-screen text and the whole text of every source story. The code checks that all of it is there (12 frames that are not blank, the caption, the on-screen text, a full text for every story). If not, the judge is not asked, there is no score, and without a score there is no approval. What the judge says about completeness can only lower the score. A reel is never rewritten: its words are in the video.
+3. **Judge.** `social-draft-judge.yml` downloads the video, checks its hash and bounds, and shows the judge 12 evenly spaced frames, the caption, the on-screen text and the whole text of every source story. The code checks that all of it is there (12 frames that are not blank, the caption, the on-screen text, a full text for every story). For a reel that only the owner may approve it also gets the chapters of Blank Spaces it names and the checked quote behind it, from main and never from the draft (`lib/owner-only-proof.mjs`). If any of it is missing, the judge is not asked, there is no score, and without a score there is no approval. What the judge says about completeness can only lower the score. The film is never changed. A planner's reel gets one new caption when the judge refuses the first (`captions.md`); any other reel needs a new draft.
 4. **Approve.** See below: the owner first, later Tree. The signature covers the video's hash, the poster, the caption, the platforms, the dates, the on-screen text and the sources.
 5. **Post.** The poster's reel lane (`scripts/social/lib/reel-lane.mjs`) downloads the video, compares its hash with the signed one, and sends those bytes.
 

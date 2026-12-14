@@ -1,6 +1,6 @@
 # Switching on reels, carousels and daily stories
 
-**The one list.** What each part does is in its own file: [`reels.md`](reels.md), [`carousels.md`](carousels.md), [`stories.md`](stories.md), [`reel-planner.md`](reel-planner.md), [`format-planner.md`](format-planner.md). Today everything here is off, and photo posts run as before.
+**The one list.** What each part does is in its own file: [`reels.md`](reels.md), [`carousels.md`](carousels.md), [`stories.md`](stories.md), [`reel-planner.md`](reel-planner.md), [`format-planner.md`](format-planner.md). Steps 1 to 4 were done on 2026-12-14; `docs/ops/switch-ledger.md` shows when each switch of 5 to 7 was set. Photo posts run as before.
 
 Go from top to bottom. Nothing is posted before step 5, and then only what the owner approved. Each planner comes after whatever takes its pieces; switched on too early it makes nothing and the watchdog says so.
 

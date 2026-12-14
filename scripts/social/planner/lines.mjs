@@ -4,7 +4,9 @@
 export const LINES = {
   // on this day
   'years-ago': '{years} years ago today',
-  // this week
+  // this week. The house title of every round-up, word for word as the owner gave it (2026-12-14)
+  'week-title': 'Taylor Weekly News Roundup',
+  'week-date': 'the week to {until}',
   'outlet-says': '{outlet} reports',
   // clue file
   'n-days-later': '{days} days later',
@@ -16,27 +18,33 @@ export const LINES = {
 
 /** The same thing said in different ways, so two pieces in a row do not share their words. Each is a frame of its own, `<pool>-<n>`. */
 const WAYS = {
+  // No longer said: a round-up has its title. Kept, because `sameWays` counts the pools, and without it every other piece would be worded anew.
   week: ['this week in Taylor', 'your week in Taylor', 'a week of Taylor'],
   inside: ['the whole story is here', 'there is more inside', 'with dates and sources', 'go read the rest', 'all of it is in here'],
-  enter: ['step into {era}', 'take me back to {era}', 'come with me to {era}', 'open up {era}', 'straight into {era}'],
-  hero: ['the {era} era', 'all of {era}', 'welcome to {era}', 'back in {era}', '{era}, the whole page'],
-  name: ['step into {era}', 'team {era}', 'this is {era}', 'here is {era}'],
-  proof: ['it has receipts', 'dates, photos, sources', 'and it keeps going', 'all with sources', 'look at all this', 'bring a blanket'],
-  open: ['tap any story', 'get the full story', 'go inside', 'read the whole thing', 'start anywhere', 'pick a story and go'],
-  word: ['what would you search?', 'what would you type?', 'try your own word', 'your turn to type', 'which word is yours?'],
-  era: ['what’s your favorite?', 'is this your era?', 'what do you miss most?', 'would you go back?', 'where do you start?', 'who is still here?'],
-  or: ['{era} or {other}?', 'you have to pick: {era} or {other}?', '{era} against {other}', 'choose: {era} or {other}'],
-  change: ['everything changes', 'watch this', 'new colors', 'all of it'],
+  // The words over the first picture of a site cut. `thing` is what that picture shows, in the words of its headline.
+  thing: ['justice for {thing}', 'bring back {thing}', 'would you wear {thing}?', 'i would steal {thing}', 'defend {thing} with me'],
+  enter: ['{era} people, explain yourselves', 'say something bad about {era}', 'your {era} song, go', 'who skipped {era}? be honest', 'is {era} underrated?'],
+  hero: ['{era} slander ends here', 'still defending {era}', 'the case for {era}', '{era} did not miss', 'we take {era} seriously'],
+  name: ['team {era}', 'the case for {era}', '{era} would like a word', 'in this corner: {era}'],
+  proof: ['which would you steal?', 'somebody rank these', 'keep just the best', 'you forgot about this', 'you zoomed in, right?', 'now pick a favorite'],
+  open: ['the good part is inside', 'there is a story to this', 'now read the small print', 'it gets better inside', 'the details, though', 'this is why we read'],
+  word: ['what do i type next?', 'give me a harder word', 'your word, go', 'what would you type?', 'which word breaks it?'],
+  era: ['what did i skip?', 'too much or not enough?', 'now tell me i am wrong', 'did i get it right?', 'what would you add?'],
+  or: ['{era} or {other}?', 'you have to pick: {era} or {other}?', 'you can only keep {era} or {other}', 'delete {era} or {other}?'],
+  change: ['now the other side', 'changing sides', 'wait, hear them out', 'the other side speaks'],
   side: ['pick a side', 'so, which is it?', 'choose carefully', 'where do you stand?', 'defend your pick'],
-  look: ['look up “{query}”', 'type “{query}”', 'search for “{query}”', 'try “{query}”'],
-  guess: ['guess the word', 'what do these share?', 'what is the word?'],
-  theme: ['{theme}, era by era', '{theme} through the eras', '{theme}, all the way'],
-  wins: ['which era wins?', 'where would you stop?', 'which era is yours?', 'whose closet is best?'],
-  dots: ['trace every clue', 'every dot is a clue', 'this is the clue map', 'here are the clues'],
-  follow: ['follow the line', 'see where it goes', 'from clue to clue', 'now follow a line'],
-  plants: ['she plants', 'spot the clue', 'it starts small', 'look closely'],
-  decode: ['you decode', 'and there it is', 'and here too', 'now look here'],
-  lost: ['go get lost', 'where would you start?', 'bring snacks', 'which clue got you?'],
+  look: ['do not search “{query}”', 'never type “{query}” at night', 'i only typed “{query}”', 'go on, type “{query}”'],
+  // Pays off at once: the next picture types the word.
+  guess: ['guess what i typed', 'guess the word i typed', 'what did i search for?'],
+  theme: ['rank {theme}, i dare you', 'we need to rank {theme}', '{theme}: pick a winner'],
+  wins: ['which era wins?', 'so who wins?', 'which would you defend?', 'what did i skip?'],
+  dots: ['somebody mapped her clues', 'every dot is a clue', 'the red string, but tidy', 'this is what clowning built'],
+  // The dot tapped here is one that came true (site-cut.mjs `WEBS`).
+  follow: ['this dot came true', 'follow the line', 'see where it goes', 'now tap this dot'],
+  // Both clues shown here are confirmed ones.
+  plants: ['you scrolled past this', 'she hid it right here', 'did you catch this?', 'spot it before i do'],
+  decode: ['and it came true', 'so it was a clue', 'and this is what it meant', 'told you'],
+  lost: ['which did you call?', 'which clue got you?', 'what are we missing now?', 'who saw it coming?'],
 };
 for (const [pool, ways] of Object.entries(WAYS)) ways.forEach((words, i) => { LINES[`${pool}-${i}`] = words; });
 
@@ -47,6 +55,17 @@ export const turnOf = (what, question, count) => (spin(question, what) >>> 8) % 
 export const wayOf = (pool, question = 0) => `${pool}-${turnOf(pool, question, WAYS[pool].length)}`;
 /** How many pools two pieces would say in the same words. */
 export const sameWays = (a, b) => Object.keys(WAYS).filter((pool) => wayOf(pool, a) === wayOf(pool, b)).length;
+
+/** A piece of clothing or a look, as a headline names it: "a custom Etro gown". */
+const THING = /^(?:(?:a|an|the|her) )?((?:(?!(?:and|for|at|on|in|with|to|from|of|as|that|by|is|are|becomes?|leads?|wears?)\b)[^\s,:;—–“”"]+ ){1,4}?(?:gowns?|dress|corset|suit|bodysuit|jumpsuit|pantsuit|catsuit|minidress|cape|skirt|shorts|boots|bob|braid|ponytail|cardigan|leotard|romper|blazer|jacket))(?![\p{L}-])/iu;
+/** The thing a story is about, from the very start of its headline, or null. No figure and nobody's possessive: those would need a record of their own. */
+export function thingOf(title) {
+  const said = THING.exec(title)?.[1];
+  if (!said || /\d|[’']/.test(said) || said.split(' ').length > 4 || said.length > 30) return null;
+  // Without an article the capital may be a name's or only the sentence's: "High-waisted shorts" yes, "Jessica Jones shorts" no.
+  if (/^(?:an?|the|her) /i.test(title)) return `the ${said}`;
+  return /\p{Lu}/u.test(said.slice(1)) ? null : `the ${said[0].toLowerCase()}${said.slice(1)}`;
+}
 
 /** What a run through the eras may be about; each is a lens of the site. */
 export const THEMES = { 'her looks': 'fashion', 'the re-recordings': 'taylors-version' };

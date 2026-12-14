@@ -1,4 +1,6 @@
 param(
+  # Daily, the others weekly. scripts/social/groups/install-task.ps1 gives the list of this PC,
+  # so run that one; alone, this script goes back to these three.
   [string[]]$TopGroupSlugs = @(
     'taylor-swifts-vault',
     'kulto-ni-taylor-swift',
@@ -7,8 +9,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if (($TopGroupSlugs | Select-Object -Unique).Count -ne 3) {
-  throw 'TopGroupSlugs must contain exactly three unique checklist slugs.'
+if (-not $TopGroupSlugs -or @($TopGroupSlugs | Select-Object -Unique).Count -ne $TopGroupSlugs.Count) {
+  throw 'TopGroupSlugs must contain unique checklist slugs.'
 }
 
 . (Join-Path $env:USERPROFILE 'bin\hidden\HiddenTask.ps1')
@@ -22,7 +24,7 @@ function Register-FacebookExportTask($Name, $Cadence, $Trigger, $Description) {
   Register-ScheduledTask -TaskName $Name -Action $action -Trigger $Trigger -Settings $settings -Principal $principal -Description $Description -Force | Out-Null
 }
 
-Register-FacebookExportTask 'Long Live Daily Facebook Export' 'daily' (New-ScheduledTaskTrigger -Daily -At '11:00 PM') 'Collect the configured top three Facebook groups daily.'
-Register-FacebookExportTask 'Long Live Weekly Facebook Export' 'weekly' (New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At '11:30 PM') 'Collect all Facebook groups except the configured top three weekly.'
+Register-FacebookExportTask 'Long Live Daily Facebook Export' 'daily' (New-ScheduledTaskTrigger -Daily -At '5:00 AM') 'Collect the configured Facebook groups daily, before the comments page is made.'
+Register-FacebookExportTask 'Long Live Weekly Facebook Export' 'weekly' (New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At '11:30 PM') 'Collect all other Facebook groups weekly.'
 
-Write-Output "Registered daily top-three and weekly-rest Facebook exports. Top three: $topGroups"
+Write-Output "Registered the daily Facebook export at 5:00 and the weekly one for the rest. Daily: $topGroups"

@@ -5,6 +5,7 @@
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { seriesTrack } from '../lib/blank-spaces-series.mjs';
 import { DRAFT_PREFIX, draftBranches, draftItem, madeByRuns, readItems, runGh } from '../lib/piece-memory.mjs';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
@@ -64,7 +65,7 @@ export const entryFromId = (id, date, counts = true) => ({ id, date: /\d{4}-\d\d
 
 /** The entry of a queue item or a record of one. */
 export const entryFromItem = (item, counts = true) => ({
-  ...item.madeWith, id: item.reelId, date: item.scheduledAt.slice(0, 10), kind: kindOf(item.reelId), counts,
+  ...(seriesTrack(item.reelId) && { track: seriesTrack(item.reelId) }), ...item.madeWith, id: item.reelId, date: item.scheduledAt.slice(0, 10), kind: kindOf(item.reelId), counts,
   stories: (item.sources ?? []).filter((id) => !id.startsWith('clue-')), caption: hashOf(item.body ?? ''),
 });
 
@@ -119,6 +120,12 @@ export function memory(entries, date) {
     wordsRested: (kind, part, index) => !near(REST_DAYS.words).some((e) => e.kind === kind && e[part] === index),
     /** How a caption signs off, whatever the kind. */
     signRested: (sign) => !near(REST_DAYS.sign).some((e) => e.sign === sign),
+    /** Pieces between this one and the nearest that plays `mood`, before or after it. 1 is the next one; never used is Infinity. */
+    moodGap: (mood) => {
+      const plays = (e) => e.mood === mood || Boolean(e.track?.startsWith(`${mood}.`));
+      const [before, after] = [[...recent].reverse().findIndex(plays), later.findIndex(plays)];
+      return Math.min(before < 0 ? Infinity : before + 1, after < 0 ? Infinity : after + 1);
+    },
     /** How long ago, in pieces, something was last used; never used sorts first. */
     lastUse: (test) => recent.findLastIndex(test),
   };

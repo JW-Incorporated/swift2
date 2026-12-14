@@ -86,6 +86,8 @@ describe('camera', () => {
       zoom: 1.25,
       x: 0.5,
     });
+    const middle = aimCamera([{ b: 0, spot: 'card', fill: 'middle' }], spotted)[0];
+    expect([middle.zoom, middle.x, middle.y]).toEqual([2.5, 0.5, 0.4]);
     expect(() => aimCamera([{ b: 0, spot: 'face' }], spotted)).toThrow(/it has card/);
   });
 });

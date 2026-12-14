@@ -100,6 +100,8 @@ export async function openStage(
     bypassCSP: true,
     serviceWorkers: 'block',
     hasTouch: true,
+    // The site prints a day by the clock of whoever looks: west of Greenwich January 1, 2006 reads 2005.
+    timezoneId: 'UTC',
   });
   const lost = new Map();
   await cacheNetwork(context, cacheDir, { lost });

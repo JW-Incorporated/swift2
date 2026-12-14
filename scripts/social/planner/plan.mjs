@@ -11,7 +11,7 @@ import { sameWays } from './lines.mjs';
 import { REST_DAYS, entryOf, familyOf, memory, reelIdOf } from './memory.mjs';
 import { STARTING_WEEK } from './mix.mjs';
 import { ERA_IDS } from './material.mjs';
-import { LOOP_COUNT } from './music.mjs';
+import { LOOP_COUNT, bankMoods } from './music.mjs';
 import { CLUE_SCRIPTS } from './written/clues.mjs';
 
 const DAY_MS = 86_400_000;
@@ -36,6 +36,11 @@ export function filledIn(entry, { material }) {
 const number = (...parts) => Number.parseInt(createHash('sha256').update(parts.join('|')).digest('hex').slice(0, 8), 16);
 /** Sorted by longest unused, ties settled by the piece's own name. */
 const byRest = (list, lastUse, salt) => [...list].sort((a, b) => lastUse(a) - lastUse(b) || number(salt, a) - number(salt, b));
+
+/** The bank's pieces for a format, the one that was away the longest first. Never one a neighbour plays. */
+export const bankFor = (kind, past, salt) =>
+  bankMoods(kind).map((mood) => ({ mood, gap: past.moodGap(mood) })).filter(({ gap }) => gap > 1)
+    .sort((a, b) => (a.gap === b.gap ? number(salt, a.mood) - number(salt, b.mood) : b.gap - a.gap)).map(({ mood }) => mood);
 
 /** The ways to make a candidate, best first: structures, then the order of their beats, then moods, each the longest unused that may come back. */
 function choicesFor(candidate, past) {
@@ -65,8 +70,10 @@ function choicesFor(candidate, past) {
   const said = kind === 'site-cut' ? past.around(2, (e) => e.structure === candidate.structures[0] && Number.isInteger(e.question)).map((e) => aboutOf(e.structure, e.question)) : [];
   const echo = (q) => spoken.reduce((sum, other) => sum + sameWays(q, other), 0) + 10 * said.filter((way) => way === aboutOf(candidate.structures[0], q)).length;
   const askedAs = questions.reduce((best, q) => (echo(q) < echo(best) ? q : best));
-  return shapes.flatMap(({ structure, order }) => moods.slice(0, 2).flatMap((mood) => {
-    const tune = [...tunes].sort((a, b) => number(salt, mood, a.key, a.loop) - number(salt, mood, b.key, b.loop)).find((t) => past.tuneRested(mood, t.key, t.loop));
+  // The bank first. The music the planner writes itself is for a bank that has nothing rested that fits.
+  const music = [...bankFor(kind, past, salt).slice(0, 3), ...moods.slice(0, 2)];
+  return shapes.flatMap(({ structure, order }) => music.flatMap((mood) => {
+    const tune = mood.startsWith('bank.') ? {} : [...tunes].sort((a, b) => number(salt, mood, a.key, a.loop) - number(salt, mood, b.key, b.loop)).find((t) => past.tuneRested(mood, t.key, t.loop));
     return tune ? [{ structure, order, mood, ...tune, seed: 1 + (number(salt, 'seed') % 99_991), question: askedAs, feeling: pick('feeling', feelingsFor(kind).length), ask: pick('ask', asksFor(candidate).length), sign }] : [];
   }));
 }
@@ -114,6 +121,7 @@ export async function pieceFor(candidate, entries, world) {
   if (candidate.kind === 'week') {
     [ready] = FORMATS.week.candidates({ vault: ready.stories.filter((s) => !s.outlet), live: ready.stories.filter((s) => s.outlet) }, candidate.date);
     if (!ready) return { why: 'too few of its stories can be shown' };
+    ready = { ...ready, stories: FORMATS.week.chosen(ready.stories) };
   }
   const why = [];
   for (const choice of choicesFor(ready, past)) {

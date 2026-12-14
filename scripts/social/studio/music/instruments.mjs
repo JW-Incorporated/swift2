@@ -148,7 +148,7 @@ export function band(seed) {
     },
 
     /** Electric piano: two-operator FM with a bell that fades before the tone. */
-    keys(bus, at, length, notes, { gain = 1, bell = 1, strum = 0.008 } = {}) {
+    keys(bus, at, length, notes, { gain = 1, bell = 1, strum = 0.008, tremolo = 0.12 } = {}) {
       for (const [n, midi] of notes.entries()) {
         const f = hz(midi);
         play(
@@ -156,7 +156,7 @@ export function band(seed) {
           at + n * strum,
           length + 0.3,
           (t) => {
-            const wobble = 1 + 0.12 * Math.sin(TAU * 4.6 * t);
+            const wobble = 1 + tremolo * Math.sin(TAU * 4.6 * t);
             const tone = Math.sin(TAU * f * t + Math.sin(TAU * f * t) * 1.5 * Math.exp(-t / 0.5));
             const ping = Math.sin(
               TAU * f * t + Math.sin(TAU * f * 14 * t) * 0.35 * bell * Math.exp(-t / 0.08),

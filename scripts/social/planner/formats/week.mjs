@@ -1,13 +1,14 @@
-// This week in Taylor: three to five stories. It opens on the strongest one in the words of its own
-// headline, then shows each story once as a card: its photo, its whole headline, the telling words lit up.
+// This week in Taylor: three or four stories, told calmly (owner, 2026-12-13). It opens on the house title over the photo
+// of the strongest one, then shows each story once as a card: its photo drifts, its whole headline stands still.
 // Confirmed stories from the vault, and reported ones only with the outlet named on the card.
-import { entrance, fillCut, startCut } from '../cut.mjs';
+import { FADE, fillCut, startCut } from '../cut.mjs';
 import { hook, mainClause } from '../headline.mjs';
-import { line, wayOf } from '../lines.mjs';
+import { fill, line } from '../lines.mjs';
 import { ERAS } from '../../../../packages/experience/src/eras.ts';
 import { lookOf, oncePerEvent } from '../material.mjs';
 import { happy, misread } from '../topics.mjs';
-import { clean, phrases, readingTime, shown } from '../words.mjs';
+import { REEL_SECONDS } from '../../studio/schema.mjs';
+import { dayLabel, readingTime } from '../words.mjs';
 import { viewsFor } from '../views.mjs';
 import { mayPrint } from '../words-gate.mjs';
 
@@ -15,12 +16,14 @@ export const KIND = 'week';
 /** Lower than it looks: an item of the feed never gets the points a vault story has for being notable. */
 export const BAR = -15;
 const LEAST = 3;
-const MOST = 5;
+/** Stories a film may have, and how many are kept ready in case a photo does not load. */
+const MOST = 4;
+const READY = 5;
 const DAY_MS = 86_400_000;
-/** Seconds one card stands, a short headline and a long one. */
-const CARD = [2, 2.4];
+/** Seconds of a card that belong to its coming and going (drawn.mjs `card`, `FADE`). */
+const TURN = 0.5;
 /** The address, alone: a round-up has said what it had to say. */
-const END_SECONDS = 2;
+const END_SECONDS = 1.6;
 const at = ({ year, month, day }) => Date.UTC(year, month - 1, day);
 const names = (story) => new Set((story.title.match(/\p{Lu}[\p{L}’']{3,}/gu) ?? []).filter((w) => !['Taylor', 'Swift', 'Knew', 'With'].includes(w)));
 
@@ -52,7 +55,7 @@ export function candidates({ vault, live }, date) {
   const opener = own.find(canOpen);
   // Somebody else's news that names her: one at most, and it comes last.
   const guest = told.filter((s) => !hers(s)).sort(byWorth).slice(0, 1);
-  const best = [...new Set([opener, ...own])].slice(0, MOST - guest.length);
+  const best = [...new Set([opener, ...own])].slice(0, READY - guest.length);
   if (!opener || best.length + guest.length < LEAST) return [];
   return [{ kind: KIND, key: `${KIND}-${date}`, timing: 'dated', date, stories: [...best, ...guest], score: 100, structures: ['straight-in', 'answer-last', 'day-by-day'] }];
 }
@@ -71,37 +74,73 @@ function ordered(stories, structure) {
 }
 
 const beatsOf = (seconds, perBeat) => Math.ceil(seconds / perBeat - 0.05);
-const cardBeats = ({ title }, perBeat) => beatsOf(clean(title).split(' ').length > 10 ? CARD[1] : CARD[0], perBeat);
-/** What it opens on, in as many pieces as a viewer takes in at a glance. */
-const spoken = ({ title }) => phrases(hook(title)).map(shown);
-const hookBeats = ([first], perBeat) => beatsOf(Math.max(1.5, spoken(first).reduce((sum, piece) => sum + readingTime(piece), 0)), perBeat);
+/** Seconds a card wants: its headline read twice. */
+const wanted = ({ title }) => 2 * readingTime(title) + TURN;
+const sum = (list, of) => list.reduce((total, one) => total + of(one), 0);
+/** The title card: long enough to read it twice. It is there from the first frame. */
+const TITLE_SECONDS = 2 * readingTime(fill('week-title'));
 
-export function build({ stories, date, key }, { structure, track, question = 0 }, looksAt) {
+/** Every choice of `n` out of `list`, its first ones first. */
+const choices = (n, list) => (n === 0 ? [[]] : list.flatMap((one, i) => choices(n - 1, list.slice(i + 1)).map((rest) => [one, ...rest])));
+
+/**
+ * The stories a film has time for, the opener always among them: four, or the three that matter most, when every
+ * headline can be read twice; else the three with the least to read. A film may run `REEL_SECONDS.max` and no longer.
+ */
+export function chosen([opener, ...others]) {
+  const sets = [MOST, LEAST].flatMap((n) => choices(n - 1, others)).map((rest) => [opener, ...rest]);
+  const seconds = (set) => TITLE_SECONDS + sum(set, wanted) + END_SECONDS;
+  return sets.find((set) => seconds(set) <= REEL_SECONDS.max) ?? sets.filter((set) => set.length === LEAST).reduce((a, b) => (seconds(b) < seconds(a) ? b : a));
+}
+
+/** Whole beats for each card, shared out by what there is to read on it. */
+function cardBeats(order, beats) {
+  const due = order.map((story) => (wanted(story) / sum(order, wanted)) * beats);
+  const lens = due.map(Math.floor);
+  const byRest = due.map((_, i) => i).sort((a, b) => due[b] - lens[b] - (due[a] - lens[a]));
+  for (const i of byRest.slice(0, beats - sum(lens, Number))) lens[i] += 1;
+  return lens;
+}
+
+const addressOf = ({ url }) => url.split('?')[0];
+/** The photo a story's card shows: its first, or another usable one when the title has that. */
+const besides = ({ photos }, title) => Math.max(0, photos.findIndex((photo, i) => addressOf(photo) !== addressOf(title) && (i === 0 || !photo.flat)));
+/** The opener's photo for the title: the first one that the fewest cards would have to show again. */
+export function titlePhoto(opener, stories) {
+  const again = (title) => stories.filter((story) => addressOf(story.photos[besides(story, title)]) === addressOf(title)).length;
+  return opener.photos.filter(({ flat }) => !flat).reduce((best, photo) => (again(photo) < again(best) ? photo : best));
+}
+
+export function build({ stories, date, key }, { structure, track }, looksAt) {
   const [year, month, day] = date.split('-').map(Number);
   const [opener] = stories;
   const order = ordered(stories, structure);
   const look = lookOf('tloas');
   const facts = { stories: order, date: { year, month, day } };
-  const cut = startCut({ id: key, title: 'This week in Taylor', track, look, backdrop: look.bg, facts });
-  // The opening showed its first photo; its card shows another when there is one.
-  const second = (story) => (story === opener && story.photos[1] && !story.photos[1].flat ? 1 : 0);
+  const cut = startCut({ id: key, title: 'This week in Taylor', track, look, backdrop: look.bg, facts, calm: true });
+  const title = titlePhoto(opener, order);
   const viewOf = (story) => viewsFor(cut, { look: lookOf(story.eraId), looksAt, story: story.outlet ? { ...story, id: undefined, eraId: undefined } : story });
 
-  // The track comes in whole bars. What is over goes to the opening and the address first, so no card stands long.
-  const spare = cut.left() - beatsNeeded({ stories }, cut.perBeat);
+  const [opening, end] = [TITLE_SECONDS, END_SECONDS].map((seconds) => beatsOf(seconds, cut.perBeat));
+  const lens = cardBeats(order, cut.left() - opening - end);
+  order.forEach(({ title }, i) => { if (lens[i] * cut.perBeat - TURN < readingTime(title)) throw new Error(`"${title}" cannot be read in ${lens[i]} beats`); });
   fillCut(cut, [
-    { least: hookBeats(stories, cut.perBeat) + Math.min(1, spare), go(len) {
-      cut.tell(spoken(opener), { story: opener.id, field: 'hook' }, { at: 0, len, hard: true, most: 180 });
-      cut.say(...line(wayOf('week', question)), { at: 0, len, zone: { y: 262, height: 80 }, face: 'plain', most: 64, least: 64, hard: true });
-      viewOf(opener)('close', len, { type: 'cut' }, { from: 1.9, to: 1.3 });
+    { least: opening, go(len) {
+      cut.say(...line('week-title'), { at: 0, len, zone: { y: 580, height: 800 }, most: 240, stacked: true, hard: true, scrim: 'down' });
+      const until = dayLabel(facts.date);
+      const [words, from] = line('week-date', { until });
+      cut.say(words.replace(until, `*${until}*`), from, { at: 0, len, zone: { y: 1386, height: 84 }, face: 'plain', most: 80, least: 64, hard: true });
+      viewOf(opener)('close', len, { type: 'cut' }, { of: opener.photos.indexOf(title) });
     } },
-    ...order.map((story, i) => ({ least: cardBeats(story, cut.perBeat), grow: true, go: (len) => viewOf(story)('card', len, entrance(i * 2 + question), { near: i % 2 === 0, of: second(story) }) })),
-    { least: beatsOf(END_SECONDS, cut.perBeat) + (spare > 1 ? 1 : 0), go(len) {
-      cut.address({ at: cut.at, len, middle: true });
-      viewsFor(cut, { look })('tile', len, entrance(4 + question), { from: 2.2 });
+    ...order.map((story, i) => ({ least: lens[i], go: (len) => viewOf(story)('card', len, FADE, { of: besides(story, title) }) })),
+    { least: end, go(len) {
+      cut.address({ at: cut.at, len });
+      viewsFor(cut, { look })('tile', len, FADE);
     } },
   ]);
   return { ...cut.done({ beat: 1 }), facts };
 }
 
-export const beatsNeeded = ({ stories }, perBeat) => hookBeats(stories, perBeat) + stories.reduce((sum, s) => sum + cardBeats(s, perBeat), 0) + beatsOf(END_SECONDS, perBeat);
+/** Every headline read twice, or as many whole bars as a film may have. */
+export const beatsNeeded = ({ stories }, perBeat) =>
+  Math.min(beatsOf(TITLE_SECONDS + sum(stories, wanted) + END_SECONDS, perBeat), Math.floor(REEL_SECONDS.max / perBeat / 4 + 1e-9) * 4);

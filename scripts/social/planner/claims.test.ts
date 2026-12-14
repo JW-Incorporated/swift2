@@ -26,6 +26,9 @@ describe('what stands behind a date or number in our own lines', () => {
     expect(find('this week in Taylor', says, ['vault-debut-b'])).toEqual([]);
     expect(find('this week in Taylor', says, ['vault-debut-b', 'vault-debut-c']).join()).toMatch(/vault-debut-c is not from that week/);
     expect(find('this week in Taylor', says).join()).toMatch(/shows no story/);
+    const until = (day: string) => find(`the week to ${day}`, [{ says: `week to ${day}`, weekTo: '2026-12-20' }], ['vault-debut-b']);
+    expect(until('December 20')).toEqual([]);
+    expect(until('December 19').join()).toMatch(/does not say week, or the week to 2026-12-20/);
   });
 
   it('the days between a clue and its payoff are counted, and its figures are its own', () => {

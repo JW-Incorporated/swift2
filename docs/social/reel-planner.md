@@ -1,6 +1,6 @@
 # The reel planner
 
-Plans and makes the short videos by itself, from the site's own data. Code: `scripts/social/planner/**`, on top of the reel studio (`reel-studio.md`). No LLM. It posts nothing, queues nothing and approves nothing.
+Plans and makes the short videos by itself, from the site's own data. Code: `scripts/social/planner/**`, on top of the reel studio (`reel-studio.md`). No LLM; only the caption is written by a model, later, when the reel becomes a draft (`captions.md`). It posts nothing, queues nothing and approves nothing.
 
 ```
 node scripts/social/planner/dry-run.mjs [--days 14] [--why]      the plan, to read
@@ -14,7 +14,7 @@ Both need the content bundle (`npm run sync:content`).
 | Format | Made from | Ways to tell it | When |
 |---|---|---|---|
 | On this day | One vault story with a script in `written/on-this-day.mjs` | As its script says | Its own date |
-| This week in Taylor | Three to five stories of the last seven days that have a real photo and that a fan is happy about | `straight-in`, `answer-last`, `day-by-day` | Sunday, made that day, or Monday when Sunday brought none |
+| This week in Taylor | Three or four stories of the last seven days that have a real photo and that a fan is happy about | `straight-in`, `answer-last`, `day-by-day` | Sunday, made that day, or Monday when Sunday brought none |
 | Clue file | One confirmed pair with a script in `written/clues.mjs` | As its script says | Once a week |
 | Site cut | The site itself | `era`, `versus`, `search`, `theme`, `web` | Fills what is left |
 
@@ -38,17 +38,28 @@ A queue item carries `madeWith`: mood, tune, structure, order, eras and wording.
 
 The rest periods are in `memory.mjs`: a story 45 days (14 before its own anniversary, 27 for a clue), an era in a site cut 9 days and in a clue 13, a site-cut subject 56, a tune 42, a caption line 60, a clue or an anniversary 300. Two neighbouring pieces never share an opening or a mood, and two neighbouring site cuts are never told the same way. An id or a caption is never used again at all, because the posting side recognises a piece by them. A long id loses its middle, never its year. The same data, memory and first day always give the same plan.
 
-Music is our own: eight moods, seven keys, three chord loops, and a melody seed per piece (`music.mjs`).
+Music is our own: nine moods, seven keys, three chord loops, and a melody seed per piece (`music.mjs`). Pieces of the music bank (`reel-studio.md`) come first, each only in the formats its entry names: the one unused longest is next, never one that the piece before or after it plays, and what a hand-made series reel played counts too. When none may come back yet, a mood of our own plays.
+
+## The round-up is calm
+
+The owner's rule (13 and 14 December 2026): it is there to be read. It opens on the house title, exactly "Taylor Weekly News Roundup", with the week's date small below it. Its timeline carries `calm: true`, and then:
+
+- words stand dead still from the moment they are in until they go, with the telling ones in colour from the start;
+- photos drift one way at one speed, and one card fades into the next. The schema refuses a kick, a flash or any other entrance;
+- each card gets its share of the film by the length of its headline. Four stories when each headline can be read twice in 20 seconds, else three. When those three are long too, they get less than two readings, never less than one;
+- the music is a piece of the bank listed for `week`, or the mood `slow-morning`: picked guitar, felt piano and a pad at 72 beats a minute, no drums.
+
+The checks for a frozen picture and for movement in the first second hold frames a second apart against each other, because a drift is too slow to see from one frame to the next.
 
 ## Words
 
 A line on screen is one of three things, and `words-gate.mjs` refuses anything else:
 
-- **A line someone wrote** (`written/*.mjs`), for clues and dates. Each stands on a quote from the record, and a number or name in it must be in the record too. `seal` is a hash of what was read: when the title, the date or a field it stands on changes, the script is out of use. `node scripts/social/planner/written.mjs` lists those, with the seal to set after reading the script against its source again.
+- **A line someone wrote** (`written/*.mjs`), for clues and dates. Each stands on a quote from the record, and a number or name in it must be in the record too. `seal` is a hash of what was read: when the title, the date or a field it stands on changes, the script is out of use. `node scripts/social/planner/review-written.mjs` lists those, with the seal to set after reading the script against its source again.
 - **A fixed line** (`lines.mjs`) without any fact. A fact is a slot, worked out again by the gate.
-- **The opening of a round-up** (`hook` in `headline.mjs`), which nobody can write in advance: the strongest story of the week in its own headline's words. It drops an opening "At the gala," and the end at a stop or before "that", and never where a "not", a doubt or the source of the claim would go with it. A title that swears or reads as something else out of context ("Elizabeth Taylor", `misread` in `topics.mjs`) never opens. Every story is also a card with its whole headline, and the telling words of it light up.
+- **The short form of a headline** (`hook` in `headline.mjs`). A round-up no longer prints it, but only a story that has one may open it. It drops an opening "At the gala," and the end at a stop or before "that", and never where a "not", a doubt or the source of the claim would go with it. A title that swears or reads as something else out of context ("Elizabeth Taylor", `misread` in `topics.mjs`) never opens. Every story is also a card with its whole headline, and the telling words of it are in colour.
 
-A caption is a feeling without any fact in it, the story as a fan would say it, and a question (`captions.mjs`). The story is the `told` line of the script, held to the record like the lines on screen, or for a round-up the whole headline of every story it shows, with "(via <outlet>)" after a reported one. Every caption says that fans made this, in one of nine ways of two to five words, and half of them also name the site. The end card says "made by fans" under the address. Three hashtags at most. Anything else is refused, whoever wrote it.
+The caption made here is a stand-in that never goes out; `captions.md` says who writes the real one. It is a feeling without any fact in it, the story as a fan would say it, and a question (`captions.mjs`). The story is the `told` line of the script, held to the record like the lines on screen, or for a round-up the whole headline of every story it shows, with "(via <outlet>)" after a reported one. Every caption says that fans made this, in one of nine ways of two to five words, and half of them also name the site. The end card says "made by fans" under the address. Three hashtags at most. Anything else is refused, whoever wrote it.
 
 A story known only from the live feed is used only in "This week", and only with "<outlet> reports" on its card. It is left out when its headline has a number, because the studio cannot look that number up.
 
@@ -80,7 +91,7 @@ The watchdog looks once a day while the switch is on (`scripts/watchdog/check-re
 
 ## Adding to it
 
-- **A clue or a date:** a script in `written/`. Hook first, payoff last, three to five lines of two to five words, a question of its own, and `told` for the caption. Run `written.mjs` for the seal. A drawn thing may show only what the clue's own note says.
+- **A clue or a date:** a script in `written/`. Hook first, payoff last, three to five lines of two to five words, a question of its own, and `told` for the caption. Run `review-written.mjs` for the seal. A drawn thing may show only what the clue's own note says.
 - The dates are written up to 17 March 2027, and there are eleven clues, one a week. After that both formats stop by themselves until someone writes more; the watchdog says so a month ahead.
 - A date's script has a `day`. The test and the watchdog read it.
 - **A way to tell a format:** a structure in its file, with its own opening in `OPENINGS`.

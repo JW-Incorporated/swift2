@@ -1,0 +1,55 @@
+# The captions of automatic reels and carousels
+
+The planners choose, draw and check by code. The caption is the one thing a model writes. Code: `scripts/social/captions/**`. It runs in the job `words` of `social-format-planner.yml`, after a piece is made and before it becomes a draft. It posts nothing, approves nothing and scores nothing: the judge and the approval stay as they are.
+
+The planners still put a stand-in caption of fixed lines into each piece, so that a piece is whole and its memory works. It can never go out: `place.mjs put` refuses a reel or a carousel without the note `captionBy`, whose hash has to fit the words. A daily story has no caption and passes as it is.
+
+## How a caption is made
+
+1. **What the model gets** (`brief.mjs`): what kind of post it is, the text of the piece's own stories or clue, the words on screen, the last twelve captions, and the voice with good and bad examples (`WRITER_SYSTEM` in `write.mjs`). It has no tools.
+2. **What it gives:** three captions of one to three short lines, the best first. Each line names the passage of a story it stands on, copied, or nothing when it is only an opinion. For a site cut the model also gets the headlines in the order the film shows them.
+3. **The gate** (`gate.mjs`, code) takes the first that passes. Refused are:
+   - a line about somebody, or with a number, that names no passage; a passage that is not in a story, or that the line does not use;
+   - a place, a time or company ("on a plane", "in her kitchen") in a line about her that no story has;
+   - a caption of a site cut that touches neither an era it shows nor a headline on its cards;
+   - more than one opening on "i", or more than one "i'm" or "and i", in any five captions in a row;
+   - a number, a name, a rank ("first", "biggest") or a "never" about her that no story of the piece says, and a number beside another story's name;
+   - quoted words that are in no story, because they could be lyrics;
+   - a past, a family or a ticket for the account ("i cried", "my sister");
+   - news that is only reported, told without who reports it;
+   - stock phrases, the planner's own old lines, and the words, opening or last line of a caption of the last 60 days;
+   - the topics we leave alone, and everything `check-drafts.mjs` refuses in a caption. A carousel also meets its own fact check.
+4. **Code adds the last line:** that fans made it, and the tags.
+
+When nothing passes, the model is told why and tries again, **three calls at most, once a day for each piece**. Then the piece **waits**: it gets no draft, the other pieces go on, and the run ends red with the reason in the summary of `words`. A reel is tried again after the next run of the reel planner, for four days, if its time is not over. A carousel is made again by the next run. When the model cannot be reached the same happens, and that does not count as the piece's tries of the day. Any other error in this step makes the captions wait, with the reason; stories always go on.
+
+## When the judge refuses it
+
+A planner's reel or carousel gets **one** new caption for the same pictures, written with the judge's reasons, two calls at most (`after-judge.mjs`). This is the rewrite step that `social-draft-judge.yml` already has: the same run judges again, its bot commits to the draft branch as before, and no second judge run is needed. The bar does not move. A second refusal ends the draft as it always did. Nothing is written again when the judge refused the pictures, and `captionBy.afterJudge` keeps it to once: the rewrite deletes `critique`, so that note is the only record of the rewrite. A caption somebody edited on the PR (its `captionBy.bodyHash` no longer matches the body) or an item that carries an `approval` is never rewritten; `rewrite-drafts.mjs` then leaves it as it is. The rewrite step has only the Claude token and no `GH_TOKEN`, so it cannot list the open drafts: it avoids the captions of main (posted and queued) but not those of other open drafts. Giving it that would need a new token in that step, which was left out on purpose.
+
+The judge reads a clue film's clue from `supabase/seed/lenses/clue-pairs.mjs` on main (`lib/clue-source.mjs`), confirmed clues only.
+
+## What it costs
+
+- The model is Opus 5.5 with the judge's key. In a test over the same eight pieces its captions passed the judge six times, those of Sonnet 5.5 twice. With the final prompt it was 14 of 20 planned pieces, against none with the fixed lines (local runs, without the video frames), and 17 of 20 after the one rewrite, so about one piece in seven still ends refused.
+- One call costs about $0.05 at list price. Five pieces a week with one to two calls each are **about $1 to $2 a month**. It is paid out of the Claude subscription, so the real price is room under its limit.
+- **Hard cap: 12 calls a day**, all pieces and runs together, 12,000 tokens of input each. At the cap that is about $0.60 a day and $18 a month. Each run leaves the number of its calls and the pieces they were for in the name of an artifact (`caption-calls.<attempt>.<n>.<marks>`). If these cannot be read, nobody calls.
+- **The true upper bound is 24 a day:** when the first token is at its limit, `callClaude` asks once more with the backup token, and that counts as one call here. At worst that is about $1.20 a day and $36 a month.
+- **Not in this count:** the calls after a refusal, two for each draft in its whole life; a run that was cancelled or cut off before it could leave its artifact; and a run of an earlier day that somebody starts again by hand. A cancelled run opens no drafts either: the next run makes or finds the pieces again.
+
+## What the gate cannot catch
+
+Left to the judge, who has the stories, and to whoever approves:
+
+- A sentence that uses the right words in a wrong way ("snuck a cobra into the film" for a film that was shot in secret), or a wrong verb on a right passage ("she hated writing it").
+- A claim hidden in an opinion, or made without one of the listed words ("nobody noticed").
+- A lyric, or a twist on one, without quotation marks. No lyric is kept in this repo, so code has nothing to compare with; it only stops the ones that sound like a memory or a fact without a passage.
+- A joke that falls flat.
+
+## Changing it
+
+- **The voice:** the examples in `WRITER_SYSTEM`. Write new ones; do not copy a caption that went out.
+- **A phrase that comes back too often:** one more entry in `STOCK` in `gate.mjs`.
+- **Off:** set `MAX_CALLS_PER_DAY` to 0. Then reels and carousels wait and stories go on. Back to the fixed lines: revert the change (decision log, 2026-12-14).
+
+Tests: `npx vitest run scripts/social/captions scripts/social/formats`.

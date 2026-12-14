@@ -29,6 +29,7 @@ import { QUOTE_MAX, captionOf, namesOf } from './captions.mjs';
 import { carouselBriefs, dayStories, FACTS, loadPool, namesOtherEra, pairsFor, storiesOf, storyBriefs } from './choose.mjs';
 import { branchOf } from './history.mjs';
 import { STATE_PREFIX, makeDue, placesDue, stateName } from './make.mjs';
+import { withCaption } from '../captions/write.mjs';
 import { putPiece, reelsToOpen } from './place.mjs';
 import { THEMES } from './themes.mjs';
 import { WEEK, opensInTime } from './week.mjs';
@@ -332,8 +333,17 @@ describe('opening a draft', () => {
     const root = folder();
     return putPiece({ dir, id, root, params, items, now: Date.parse('2027-01-06T10:00:00Z'), archive: pool.archive, ...over } as never).then((pr) => ({ pr, root }));
   };
+  /** As the job `words` leaves them. */
+  const written = (out: string, made: unknown) => {
+    for (const item of made as { pieceId: string; body: string; mediaKind: string }[]) if (item.mediaKind === 'carousel') writeFileSync(join(out, item.pieceId, 'item.json'), JSON.stringify(withCaption(item, { body: item.body, calls: 1 } as never)));
+  };
+  it('refuses a carousel or a reel that still has the stand-in caption of its planner', async () => {
+    const { out, made } = await make();
+    await expect(put(out, (made.at(-1) as unknown as { pieceId: string }).pieceId)).rejects.toThrow('stand-in caption');
+  });
   it('puts one item and its pictures into the checkout, on a branch the judge takes', async () => {
     const { out, made } = await make();
+    written(out, made);
     for (const { pieceId, media } of made as unknown as { pieceId: string; media: string[] }[]) {
       const { pr, root } = await put(out, pieceId);
       expect(pr.paths.split(' ')).toEqual([`social/queue/${pieceId}.json`, ...media.map((m) => `apps/web/public${m}`)]);
@@ -369,7 +379,7 @@ describe('opening a draft', () => {
       writeFileSync(join(dir, `${id}.mp4`), video);
       writeFileSync(join(dir, `${id}.jpg`), 'poster');
       const base = reelItem();
-      writeFileSync(join(dir, `${id}.json`), JSON.stringify({ ...base, reelId: id, targets: ['instagram'], body: `${base.body} ${i}`, media: [`/social/library/reels/${id}.jpg`], scheduledAt: '2026-12-16T20:00:00Z', video: { ...base.video, sha256: createHash('sha256').update(video).digest('hex') } }));
+      writeFileSync(join(dir, `${id}.json`), JSON.stringify(withCaption({ ...base, reelId: id, targets: ['instagram'], media: [`/social/library/reels/${id}.jpg`], scheduledAt: '2026-12-16T20:00:00Z', video: { ...base.video, sha256: createHash('sha256').update(video).digest('hex') } }, { body: `${base.body} ${i}`, calls: 1 } as never)));
     }
     return dir;
   };
@@ -407,7 +417,9 @@ describe('social-format-planner.yml', () => {
   it('is off without its switch, and a rehearsal opens nothing', () => {
     for (const job of [jobs.make, jobs.reels]) expect(job.if).toMatch(/^vars\.SOCIAL_FORMAT_PLANNER_ENABLED == 'true' && /);
     expect(jobs.open.if).toContain("inputs.mode != 'rehearse'");
-    expect(jobs.open.needs).toEqual(['make', 'reels']);
+    expect(jobs.words.needs).toEqual(['make', 'reels']);
+    expect(jobs.words.if).toContain("inputs.mode != 'rehearse'");
+    expect(jobs.open.needs).toBe('words');
     expect(jobs.reels.if).toContain("workflow_run.conclusion == 'success'");
     expect(jobs.reels.if).toContain("endsWith(github.event.workflow_run.display_title, '(make)')");
   });
@@ -422,6 +434,21 @@ describe('social-format-planner.yml', () => {
     expect(steps[at('playwright install')].if).toContain('due');
     expect(JSON.stringify([jobs.make, jobs.reels])).not.toContain('secrets.');
     expect(jobs.make.permissions).toEqual({ contents: 'read', actions: 'read', issues: 'read', 'pull-requests': 'read' });
+  });
+  it('the job that has the key of the model can write nothing, writes alone, and counts its calls even when it fails', () => {
+    const { words, open } = jobs;
+    expect(words.permissions).toEqual({ contents: 'read', actions: 'read', 'pull-requests': 'read' });
+    expect(words.concurrency).toEqual({ group: 'social-caption-writer', 'cancel-in-progress': false });
+    const secrets = (job: object) => [...new Set(JSON.stringify(job).match(/secrets\.\w+/g))].sort();
+    expect(secrets(words)).toEqual(['secrets.CLAUDE_CODE_OAUTH_TOKEN', 'secrets.CLAUDE_CODE_OAUTH_TOKEN_BACKUP']);
+    expect(secrets(open)).toEqual(['secrets.SOCIAL_POSTER_PAT']);
+    const count = words.steps.find((s: { name?: string }) => s.name === 'Count the calls of this run');
+    expect(count.if).toMatch(/^always\(\)/);
+    expect(count.with.name).toMatch(/^caption-calls\./);
+    // Only the pieces with a caption are opened, and one that waits makes the run red after them.
+    expect(open.strategy.matrix.id).toContain('needs.words.outputs.ids');
+    expect(jobs.waiting).toMatchObject({ needs: 'words', permissions: {} });
+    expect(jobs.waiting.steps[0].run).toContain('exit 1');
   });
   it('opens drafts that are not armed, and never approves, posts or merges', () => {
     expect(jobs.open.steps.find((s: { uses?: string }) => s.uses?.includes('commit-and-pr')).with['auto-merge']).toBe('false');

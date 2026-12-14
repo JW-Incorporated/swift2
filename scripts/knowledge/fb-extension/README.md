@@ -43,7 +43,8 @@ restarts.
   slots after 20 scrolls). Then `LLFB.collectComments` (from `comments.js`). A small status box
   shows progress.
 - Before capture, every visible timestamp link is focused and hover-triggered so Facebook resolves
-  lazy `href="/"` values. Nested post anchors are the fallback. Every resulting URL is canonical
+  lazy `href="/"` values. Since December 2026 the time is drawn without text, so that link is
+  found by its place: the first wordless `/?...` link after the author. Never a click. Nested post anchors are the fallback. Every resulting URL is canonical
   `https://www.facebook.com/groups/<group>/posts/<post>/` with tracking removed; reaction and
   comment counts ride in schema-v2 units and into `engagement_lead`.
 - The manifest injects only on `/groups/*` for feeds and the redirect-safe `/*/allactivity*` path

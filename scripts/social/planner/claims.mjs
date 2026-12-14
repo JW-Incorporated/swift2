@@ -25,8 +25,8 @@ function frameClaims({ frame, slots }, facts) {
   const [story] = facts.stories;
   const on = facts.date && dayOf(facts.date);
   const clue = facts.clue?.id;
-  if (frame.startsWith('week-')) return [{ says: 'week', weekTo: on }];
   switch (frame) {
+    case 'week-date': return [{ says: `week to ${slots.until}`, weekTo: on }];
     case 'years-ago': return [{ says: `${slots.years} years ago today`, story: story.id, on }];
     case 'n-days-later': return [{ says: `${slots.days} days`, clue, at: 'gap' }];
     case 'one-day-later': return [{ says: 'one day', clue, at: 'gap' }];

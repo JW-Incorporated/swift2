@@ -7,6 +7,70 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-14 — Fan groups: a daily page of comments instead of our own posts
+
+**Decision (owner, 2026-12-14; reversible).** We stop writing group posts. Every morning a local page shows popular posts by others with two comments to choose from, and the owner posts them himself. Guardrail 6 stands: nothing types or sends on Facebook.
+
+- The daily export moves from the evening to 5:00, so posts are hours old and not half a day. It opens the groups that may get comments, from the list on the owner's PC, and the others weekly. That is about two page loads a day more.
+- Local models screen the posts. Claude then writes the comments, once a day through the owner's own subscription, from the words of the chosen posts without names of members, addresses or group names. Local models alone were tried first, and wrote too stiffly.
+
+**Alternatives considered:** a second, short collection in the morning (five more page loads a day and a second way to do the same); only local models (nothing leaves the house, but most comments were flat or confused). Details: `docs/social/group-comments.md`.
+
+---
+
+## 2026-12-14 — A model writes the captions of automatic reels and carousels
+
+**Decision (the owner asked in chat for captions that a person would write; the form is Claude's, reversible).** The planners had no LLM at all. Now the caption of each automatic reel and carousel comes from a short model call in `social-format-planner.yml`. Choosing, drawing, the words on screen, the label, the tags and every check stay code. A daily story has no caption and does not change.
+
+- **Why:** the judge refused the first automatic reel for stock text, and it was right. With fixed lines nearly every piece would have been refused: of 20 planned pieces the judge's own prompt passed none with the old captions and 14 with the new ones, 17 after the one rewrite (local runs, without the video frames).
+- **Nothing is loosened.** The judge, its threshold and the approval are as they were. Code holds each caption to the piece's own stories first (`docs/social/captions.md`). After three tries without a good one the piece waits; stock text can no longer become a draft.
+- **One more try after a refusal.** The judge's reasons go into one new caption for the same pictures, and the same run judges again. A second refusal ends the draft as before.
+- **The judge can read clues.** It knew only stories, so it could score no clue film. It now gets the confirmed clue's own text from main; its rubric does not change.
+- **On screen:** the fixed lines that said nothing ("start anywhere") are replaced by teases, and a site cut opens on the thing its first picture shows.
+- **Cost:** about $0.05 a call at list price, $1 to $2 a month for five pieces a week. At most 12 calls a day, 24 if each one also needs the backup token, and two for a refused draft. It uses the Claude subscription and the judge's existing key.
+
+Alternatives not taken: more and better fixed lines (they cannot hold a detail, and repeat); a model that also chooses or draws (no need); the cheaper Sonnet (the judge passed two of its eight test captions, six of eight by Opus).
+
+Going back: revert the change; the planners still make their fixed captions. Only stopping the calls: `MAX_CALLS_PER_DAY` to 0, and reels and carousels wait.
+
+---
+
+## 2026-12-14 — Approved music lives on the reel release, listed in git by name and hash
+
+**Decision (the owner asked for a bank of our own approved pieces; where it lives is Claude's proposal, reversible).** `scripts/social/studio/music/bank.json` lists each piece with its size and sha256. The files are assets of the `social-reels` release, next to the reels. The planner takes turns with them; a different file under the same name is refused.
+
+- **A file is uploaded before it is listed,** because the planner uses whatever is listed. The release is public, so uploading a piece publishes it. The first three are there: gentle piano, sunny strum, moody guitar beat.
+- **The Blank Spaces reels play these** instead of the studio's own tracks.
+
+Alternatives not taken: files in git (a few MB each time, forever in its history), and a private store (one more secret for every render).
+
+---
+
+## 2026-12-14 — Reels: the Blank Spaces exception covers a series, one written-out reel at a time
+
+**Decision (the owner asked for a series about the thread's chapters and set the order; the form is Claude's, reversible).** The exception below now also holds for `blank-spaces-<chapter>`, one reel for each entry in `scripts/social/lib/blank-spaces-series.mjs`. The same limits apply: written-out words, stories and music, a listed file hash, only the owner may approve, and the planner cannot use it.
+
+- **A partner's name and small portrait may be on screen,** only for the one chapter the reel opens and only on the site's own card. The big photos are always of her.
+- **Never why it ended, who was at fault, or whom a song is about,** unless she or he said so in public and the source is stored. `rel-kennedy` and `single-2016` are left out.
+- **Three a week, never two days running,** inside the week's five. The calendar is data; nothing queues it.
+
+Alternative not taken: one general exception for the whole thread. A new chapter or word would then reach a film without anyone reading it.
+
+---
+
+## 2026-12-14 — Reels, carousels and stories go live on their schedule
+
+**Decision (the owner, in chat, 2026-12-14: the weekly round-up is "good to go", the Blank Spaces teaser is "really good", four of six music samples are "great", and "have all of these posted automatically, on whatever our schedule is").** The three kinds are allowed, and the lanes and planners are switched on in the order of `docs/social/switching-on.md`.
+
+- **The plan of earlier today stays:** he approves the first five reels, three carousels and five stories on the message that shows them; after that Tree's workflow may.
+- **Music:** only our own. No synth-pop. A bank of tracks in the four styles he liked replaces the first ones when it is ready. Instagram's library holds none of her songs for our account (searched the same day).
+- **Blank Spaces becomes a series:** one reel per chapter of that timeline, three a week. Each has to be written out in `scripts/social/lib/owner-only-reels.mjs`, and what is listed there only he can approve.
+- **Facebook groups:** the group-post lane stays off.
+
+Going back: the switches, in reverse order.
+
+---
+
 ## 2026-12-14 — The owner accepts the approval plan for reels, carousels and stories
 
 **Decision (the owner, in chat, 2026-12-14: "yes, but I want you to make approving easy for me by showing me them directly").** `REEL_PLAN_ACCEPTED` is `true`. The owner approves the first five reels, three carousels and five stories himself; after that Tree's workflow may approve that format.
@@ -17,6 +81,17 @@ Format: date, decision, why, alternatives considered, who approved.
 ```text
 approval-values: {"REEL_PLAN_ACCEPTED":true,"OWNER_APPROVES_FIRST":{"reel":5,"carousel":3,"story":5},"REEL_APPROVERS":["discord:338508192755482626"],"SOCIAL_APPROVERS":["discord:338508192755482626","discord:1421545239650238555"]}
 ```
+
+---
+
+## 2026-12-14 — Reels: one named exception to "never her private life", for the owner alone
+
+**Decision (the owner named the Blank Spaces thread as his first feature reel; the form is Claude's, reversible).** The rule stays for every reel. The timeline `blank-spaces` may say that she was single when "Blank Space" came out and show two solo chapters of that thread, in exactly the words, stories and music listed in `scripts/social/lib/owner-only-reels.mjs`. It names no partner. That she was single is her own word: Rolling Stone, September 2014, quoted by Refinery29 on the 8th (the address is in that file).
+
+- **Only the owner may approve it,** also once Tree may approve others. His yes to it does not count towards Tree's turn.
+- **The planner cannot use it:** it renders only with a flag that the planner never passes.
+
+Alternative not taken: loosening the topic rules for solo periods in general. Nobody reads the automatic reels before they are made.
 
 ---
 

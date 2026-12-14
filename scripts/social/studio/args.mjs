@@ -2,7 +2,17 @@
 import path from 'node:path';
 import { siteOrigin } from './vocabulary.mjs';
 
-const FLAGS = ['reel', 'out-dir', 'as', 'cache-dir', 'refilm', 'proof', 'workers', 'base-url'];
+const FLAGS = [
+  'reel',
+  'out-dir',
+  'as',
+  'cache-dir',
+  'refilm',
+  'proof',
+  'workers',
+  'base-url',
+  'by-hand',
+];
 
 export function parseArgs(argv) {
   const out = {};
@@ -13,8 +23,8 @@ export function parseArgs(argv) {
     if (!FLAGS.includes(name)) throw new Error(`unknown flag --${name}`);
     out[name] = argv[i + 1];
   }
-  if (!out.reel || !out['out-dir'])
-    throw new Error('--reel <file.json> and --out-dir <dir> are required');
+  if (!(out.reel || out['by-hand']) || !out['out-dir'])
+    throw new Error('--reel <file.json> or --by-hand <id>, and --out-dir <dir>, are required');
   if (out.refilm && !out['cache-dir'])
     throw new Error('--refilm only means something with --cache-dir');
   const whole = (name, fallback, low, high) => {
@@ -24,7 +34,7 @@ export function parseArgs(argv) {
     return value;
   };
   return {
-    reelFile: path.resolve(out.reel),
+    reelFile: out.reel && path.resolve(out.reel),
     outDir: path.resolve(out['out-dir']),
     as: out.as,
     cacheDir: out['cache-dir'] ? path.resolve(out['cache-dir']) : undefined,
@@ -32,5 +42,6 @@ export function parseArgs(argv) {
     proof: whole('proof', 0, 0, 10),
     workers: whole('workers', 2, 1, 4),
     baseUrl: siteOrigin(out['base-url']),
+    byHand: out['by-hand'],
   };
 }

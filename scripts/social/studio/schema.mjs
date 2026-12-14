@@ -19,7 +19,7 @@ const ink = text(/^\d{1,3},\d{1,3},\d{1,3}$/, 'three numbers such as 12,24,34');
 const beat = number(0, 64);
 const beats = number(0.05, 64);
 const ease = oneOf(['linear', 'in', 'out', 'inOut', 'sine']);
-const spot = oneOf(['card', 'photo', 'tile']);
+const spot = oneOf(['card', 'photo', 'tile', 'block']);
 const part = number(0, 1);
 
 const cameraKey = object(
@@ -31,7 +31,7 @@ const cameraKey = object(
     tilt: number(-45, 45),
     ease,
     spot,
-    fill: oneOf(['cover', 'width']),
+    fill: oneOf(['cover', 'width', 'middle', 'none', 'under']),
   },
 );
 const enter = object(
@@ -86,11 +86,20 @@ const calendarDay = text(/^\d{4}-\d{2}-\d{2}$/, 'a day such as 2026-12-22');
 /** Where a date, number or distance in the words comes from. */
 const claim = either((value) => {
   const says = text(/^[^<>*]{1,40}$/, 'the words it stands behind');
-  if (value?.count !== undefined) return object({ says, count: oneOf(['eras']) });
+  if (value?.count !== undefined) return object({ says, count: oneOf(['eras', 'solo']) });
+  if (value?.song !== undefined)
+    return object({ says, chapter: story, song: text(/^[^<>*]{1,60}$/, 'a song') });
   if (value?.clue !== undefined)
     return object({ says, clue: story, at: oneOf(['plant', 'payoff', 'words', 'gap']) });
   if (value?.weekTo !== undefined) return object({ says, weekTo: calendarDay });
   if (value?.on !== undefined) return object({ says, story, on: calendarDay });
+  if (value?.fact !== undefined)
+    return object({
+      says,
+      chapter: story,
+      fact: oneOf(['months', 'years', 'songs', 'albums', 'itself']),
+    });
+  if (value?.chapter !== undefined) return object({ says, story, chapter: story });
   if (value?.from !== undefined)
     return object({
       says,
@@ -108,7 +117,7 @@ const words = object(
     lines: list(
       text(/^(?=.*[\p{L}\p{N}])[^<>{}\\\p{C}]{1,28}$/u, '1 to 28 plain characters'),
       1,
-      3,
+      4,
     ),
   },
   {
@@ -123,6 +132,7 @@ const words = object(
     step: number(0, 1),
     fade: number(0.01, 2),
     hard: flag,
+    still: flag,
     plate: flag,
     claims: list(claim, 1, 4),
   },
@@ -142,6 +152,7 @@ const timeline = object(
     seed: whole(1, MAX_SEED),
     beats: whole(4, 64),
     backdrop: hex,
+    calm: flag,
     butterflies: object(
       { at: beat },
       { x: part, y: part, count: whole(1, 80), seconds: number(0.5, 8) },
@@ -150,6 +161,19 @@ const timeline = object(
 );
 
 const near = (a, b) => Math.abs(a - b) < 1e-6;
+
+/** How much larger a picture of a calm reel may get in a second. */
+const CALM_PUSH = 0.02;
+/** A camera of a calm reel may push in slowly on one spot, at one speed, and do nothing else. */
+const drifts = (cam, perBeat) =>
+  cam.every((key, i) => {
+    if (key.x !== undefined || key.y !== undefined || key.tilt) return false;
+    if (i === 0) return true;
+    const before = cam[i - 1];
+    const grows = (key.zoom ?? 1) / (before.zoom ?? 1) - 1;
+    const same = key.spot === before.spot && key.fill === before.fill && key.ease === 'linear';
+    return same && grows >= 0 && grows <= CALM_PUSH * (key.b - before.b) * perBeat;
+  });
 
 /** Checks that need the whole timeline: names that meet, beats that fit. */
 function wholeFindings(reel) {
@@ -162,6 +186,14 @@ function wholeFindings(reel) {
     found.push(
       `the reel runs ${seconds.toFixed(1)} s, must be ${REEL_SECONDS.min} to ${REEL_SECONDS.max} s`,
     );
+
+  if (reel.calm)
+    for (const [i, { kick, enter, cam = [] }] of reel.shots.entries()) {
+      if (kick || enter?.flash || (enter && !['cut', 'fade'].includes(enter.type)))
+        found.push(`shots[${i}] kicks, flashes or enters by more than a fade in a calm reel`);
+      if (!drifts(cam, beatSeconds(track)))
+        found.push(`shots[${i}] moves its camera by more than a slow push in a calm reel`);
+    }
 
   const used = new Set();
   let at = 0;

@@ -1,0 +1,355 @@
+{
+  "id": "blank-spaces",
+  "title": "Her blank spaces were never empty",
+  "track": "bank.moody-guitar-beat.24",
+  "backdrop": "#000000",
+  "scenes": {
+    "stare": {
+      "scene": "story-card",
+      "era": "1989",
+      "item": "vault-1989-blank-space-and-the-joke-half-the-audience-missed",
+      "drift": 6,
+      "seconds": 4,
+      "scale": 6,
+      "alone": true
+    },
+    "chapter": {
+      "scene": "chapter",
+      "chapter": "single-2013",
+      "song": "Blank Space",
+      "wait": 2.1,
+      "seconds": 1.5,
+      "scale": 6,
+      "zoom": 1.5,
+      "top": 240,
+      "rest": 222
+    },
+    "grammys": {
+      "scene": "story-card",
+      "era": "speak-now",
+      "item": "vault-speak-now-mean-wins-two-grammys-the-same-night",
+      "drift": 6,
+      "seconds": 3,
+      "scale": 6,
+      "alone": true
+    },
+    "portrait": {
+      "scene": "story-card",
+      "era": "1989",
+      "item": "vault-1989-1989-becomes-her-third-million-copy-opening-week",
+      "drift": 6,
+      "seconds": 3,
+      "scale": 6,
+      "alone": true
+    }
+  },
+  "shots": [
+    {
+      "scene": "stare",
+      "at": 0,
+      "len": 3,
+      "in": 0,
+      "speed": 1,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 2.6,
+          "x": 0.513,
+          "y": 0.378
+        },
+        {
+          "b": 3,
+          "zoom": 2.8,
+          "x": 0.513,
+          "y": 0.378,
+          "ease": "linear"
+        }
+      ],
+      "grade": 1.25
+    },
+    {
+      "scene": "stare",
+      "at": 3,
+      "len": 3,
+      "in": 0,
+      "speed": 1,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 3.4,
+          "x": 0.513,
+          "y": 0.378
+        },
+        {
+          "b": 3,
+          "zoom": 3.6,
+          "x": 0.513,
+          "y": 0.378,
+          "ease": "linear"
+        }
+      ],
+      "enter": {
+        "type": "punch",
+        "len": 0.5,
+        "amount": 0.2
+      },
+      "grade": 1.25
+    },
+    {
+      "scene": "chapter",
+      "at": 6,
+      "len": 8,
+      "sync": {
+        "mark": "tap",
+        "beat": 10
+      },
+      "speed": 1,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.36
+        },
+        {
+          "b": 2,
+          "spot": "block",
+          "fill": "none",
+          "zoom": 3
+        },
+        {
+          "b": 4.3,
+          "spot": "block",
+          "fill": "none",
+          "zoom": 3,
+          "ease": "linear"
+        },
+        {
+          "b": 5.4,
+          "zoom": 1
+        }
+      ],
+      "grade": 1.7
+    },
+    {
+      "scene": "grammys",
+      "at": 14,
+      "len": 4,
+      "in": 0,
+      "speed": 1,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 2.4,
+          "x": 0.48,
+          "y": 0.4755
+        },
+        {
+          "b": 4,
+          "zoom": 2.55,
+          "x": 0.48,
+          "y": 0.4755,
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "scene": "portrait",
+      "at": 18,
+      "len": 3,
+      "in": 0,
+      "speed": 1,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 2.6,
+          "x": 0.42,
+          "y": 0.2957
+        },
+        {
+          "b": 3,
+          "zoom": 2.75,
+          "x": 0.42,
+          "y": 0.2957,
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "scene": "stare",
+      "at": 21,
+      "len": 3,
+      "in": 0,
+      "speed": 1,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 2.8,
+          "x": 0.513,
+          "y": 0.378
+        },
+        {
+          "b": 3,
+          "zoom": 2.6,
+          "x": 0.513,
+          "y": 0.378,
+          "ease": "linear"
+        }
+      ],
+      "grade": 1.25
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "len": 3,
+      "lines": ["When Blank Space", "dropped, she was", "dating ______"],
+      "size": 104,
+      "y": 250,
+      "scrim": "up",
+      "ink": "0,0,0",
+      "hard": true,
+      "still": true,
+      "accent": "#ff4d5e"
+    },
+    {
+      "at": 3,
+      "len": 3,
+      "lines": ["When Blank Space", "dropped, she was", "dating *nobody.*"],
+      "size": 104,
+      "y": 250,
+      "scrim": "up",
+      "ink": "0,0,0",
+      "hard": true,
+      "still": true,
+      "accent": "#ff4d5e",
+      "claims": [
+        {
+          "says": "dating nobody",
+          "story": "vault-1989-blank-space-and-the-joke-half-the-audience-missed",
+          "chapter": "single-2013"
+        }
+      ]
+    },
+    {
+      "at": 6,
+      "len": 3,
+      "lines": ["We call that", "a *blank* *space.*"],
+      "size": 122,
+      "y": 270,
+      "still": true,
+      "hard": true,
+      "accent": "#ff4d5e",
+      "scrim": "up",
+      "ink": "10,10,15"
+    },
+    {
+      "at": 9,
+      "len": 5,
+      "lines": ["Tap it. The", "*songs* fall out."],
+      "size": 122,
+      "y": 270,
+      "still": true,
+      "hard": true,
+      "accent": "#ff4d5e",
+      "scrim": "up",
+      "ink": "10,10,15"
+    },
+    {
+      "at": 14,
+      "len": 4,
+      "lines": ["An older blank space:", "*two* *Grammys.*"],
+      "size": 92,
+      "y": 250,
+      "still": true,
+      "claims": [
+        {
+          "says": "An older blank space",
+          "story": "vault-speak-now-mean-wins-two-grammys-the-same-night",
+          "chapter": "single-2011"
+        },
+        {
+          "says": "two Grammys",
+          "story": "vault-speak-now-mean-wins-two-grammys-the-same-night",
+          "field": "title"
+        }
+      ],
+      "hard": true,
+      "accent": "#ff4d5e",
+      "scrim": "up",
+      "ink": "0,0,0"
+    },
+    {
+      "at": 14,
+      "len": 4,
+      "lines": ["2011 – 2012, for Mean"],
+      "size": 66,
+      "y": 500,
+      "face": "plain",
+      "still": true,
+      "hard": true,
+      "color": "#d8d8de",
+      "claims": [
+        {
+          "says": "2011 – 2012",
+          "story": "vault-speak-now-mean-wins-two-grammys-the-same-night",
+          "chapter": "single-2011"
+        }
+      ]
+    },
+    {
+      "at": 18,
+      "len": 3,
+      "lines": ["*Eight* blank spaces", "on her timeline."],
+      "size": 100,
+      "claims": [{ "says": "Eight blank spaces", "count": "solo" }],
+      "y": 250,
+      "still": true,
+      "hard": true,
+      "accent": "#ff4d5e",
+      "scrim": "up",
+      "ink": "0,0,0"
+    },
+    {
+      "at": 21,
+      "len": 3,
+      "lines": ["*Teardrops* on My Guitar", "is in another one."],
+      "size": 80,
+      "claims": [
+        { "says": "another one", "chapter": "single-early", "song": "Teardrops on My Guitar" }
+      ],
+      "y": 258,
+      "scrim": "up",
+      "ink": "0,0,0",
+      "hard": true,
+      "still": true,
+      "accent": "#ff4d5e"
+    },
+    {
+      "at": 18,
+      "len": 6,
+      "lines": ["longlivets.com"],
+      "size": 66,
+      "y": 512,
+      "face": "plain",
+      "still": true,
+      "hard": true,
+      "color": "#d8d8de"
+    },
+    {
+      "at": 18,
+      "len": 6,
+      "lines": ["made by fans"],
+      "size": 64,
+      "y": 580,
+      "face": "plain",
+      "still": true,
+      "hard": true,
+      "color": "#d8d8de"
+    }
+  ],
+  "poster": {
+    "beat": 1,
+    "top": 100
+  }
+}
