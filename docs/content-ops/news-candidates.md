@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 104
+Stories: 102
+
+## Taylor Swift Celebrates 37th Birthday with Close Friends
+
+- first seen: 2026-12-14 18:26 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift gathered with friends for a cozy celebration of her 37th birthday, featuring a starry dinner. The event showcased her close relationships with her inner circle.
+- sources:
+  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74696119/taylor-swift-37th-birthday-dinner-nyc-friend-group-photos/
 
 ## Taylor Swift's Ice Blue Eyeliner Featured in Allure Photos
 
@@ -861,27 +869,3 @@ Stories: 104
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-fans-birthday-surprise-announcement-theories-1236403800/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-fans-believe-big-214718539.html
-
-## Speculation on Taylor Swift's Potential Pregnancy
-
-- first seen: 2026-12-11 18:22 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Paula Froelich discusses the possibility of Taylor Swift announcing a pregnancy, drawing a comparison to Lady Gaga. The conversation centers around the implications of such news.
-- sources:
-  - [unverified] Paula Froelich: Uncensored — https://thescoopwithpaulafroelich.substack.com/p/taylor-swift-likely-to-pull-a-gaga
-
-## Taylor Swift Celebrates Her 37th Birthday with Photos
-
-- first seen: 2026-12-11 18:22 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift recently celebrated her 37th birthday, and photos capturing the event have been shared. The post highlights her milestone as an award-winning pop star.
-- sources:
-  - [established] UPI — https://www.upi.com/Entertainment_News/Photos/Award-winning-pop-star-Taylor-Swift-turns-37/12300/
-
-## Michigan's Trending Google Searches Revealed for 2026
-
-- first seen: 2026-12-11 18:22 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A report by the Detroit Free Press indicates the top Google search trends in Michigan for 2026, including songs and sports jerseys. This data reflects the interests and culture of the state during that period.
-- sources:
-  - [unverified] Detroit Free Press — https://www.freep.com/story/news/local/michigan/2026/12/11/tigers-mcgonigle-taylor-swift-bad-bunny-michigan-searches-2026/93174188007/
