@@ -25,6 +25,7 @@ const FIELDS = new Set(['title', 'lead', 'what', 'label', 'connection']);
  */
 const SLOTS = {
   year: (facts, value) => facts.stories.some(({ date }) => String(date.year) === value),
+  until: (facts, value) => dayLabel(facts.date) === value,
   day: (facts, value) => facts.stories.some(({ date }) => date.day && dayLabel(date) === value),
   years: (facts, value) => facts.stories.some(({ date }) => date.month === facts.date.month && date.day === facts.date.day && String(facts.date.year - date.year) === value),
   outlet: (facts, value) => facts.stories.some(({ outlet }) => outlet === value),

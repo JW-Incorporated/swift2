@@ -29,7 +29,8 @@ export function cameraAt(cam, beat) {
 
 /**
  * A camera key that names a film's spot becomes plain numbers. `fill: "cover"` fills the frame with it,
- * keeping its bottom left corner, where titles sit; `"width"` fits it across. `zoom` then multiplies.
+ * keeping its bottom left corner, where titles sit; `"middle"` fills it too and keeps
+ * its middle; `"width"` fits it across. `zoom` then multiplies.
  */
 export function aimCamera(cam, film) {
   return (cam ?? []).map((key) => {
@@ -42,6 +43,8 @@ export function aimCamera(cam, film) {
     const zoom =
       (key.fill === 'width' ? 1 / spot.w : Math.max(1 / spot.w, 1 / spot.h)) * (key.zoom ?? 1);
     const seen = 1 / zoom;
+    if (key.fill === 'middle')
+      return { ...key, zoom, x: spot.x + spot.w / 2, y: spot.y + spot.h / 2 };
     return {
       ...key,
       zoom,

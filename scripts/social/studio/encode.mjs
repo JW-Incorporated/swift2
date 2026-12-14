@@ -108,7 +108,7 @@ export async function cutPoster(tools, { still, top = 180, file }) {
 }
 
 /** Findings for the three finished files, the video watched from end to end. */
-export async function checkFiles(tools, { master, file, poster, frames, workDir }) {
+export async function checkFiles(tools, { master, file, poster, frames, calm, workDir }) {
   const bytes = (await stat(file)).size;
   const { streams } = await tools.probe(poster);
   const found = [
@@ -124,6 +124,7 @@ export async function checkFiles(tools, { master, file, poster, frames, workDir 
     for (const why of await watchVideo(tools, video, path.join(workDir, 'watched.gray'), {
       fps: FRAME.fps,
       frames,
+      calm,
     }))
       found.push(name + why);
   return found;

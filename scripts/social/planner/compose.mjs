@@ -15,7 +15,7 @@ export const FORMATS = { [onThisDay.KIND]: onThisDay, [week.KIND]: week, [clueFi
 /** Moods that suit each format, in no order; the plan picks by what was used last. */
 export const MOODS_FOR = {
   'on-this-day': ['late-train', 'lantern', 'music-box', 'porchlight', 'mirrorball', 'neon-drive'],
-  week: ['front-row', 'daylight', 'mirrorball', 'neon-drive'],
+  week: ['slow-morning'],
   clue: ['neon-drive', 'late-train', 'lantern', 'music-box'],
   'site-cut': ['mirrorball', 'daylight', 'front-row', 'porchlight', 'neon-drive', 'late-train'],
 };

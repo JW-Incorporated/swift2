@@ -55,6 +55,7 @@ function enterStyle(enter, beat, incoming) {
   const span = axis === 'shiftY' ? FRAME.height : FRAME.width;
   if (enter.type === 'whip')
     return { [axis]: incoming ? side * span * (1 - go) : -side * span * go };
+  if (enter.type === 'fade') return incoming ? { opacity: ease('inOut', u) } : {};
   if (!incoming) return enter.type === 'punch' ? { scale: 1 + go * 0.25 } : {};
   if (enter.type === 'punch') return { scale: 1 + (enter.amount ?? 0.35) * (1 - go) };
   if (enter.type === 'drop')
@@ -158,6 +159,7 @@ function layerAt(reel, films, shot, index, { beat, filmBeat }, incoming, enter, 
     shiftY: entry.shiftY ?? 0,
     scale: (entry.scale ?? 1) * (1 + kick),
     clip: entry.clip ?? 'none',
+    opacity: entry.opacity ?? 1,
     dim:
       typeof shot.dim === 'object'
         ? lerp(shot.dim.from, shot.dim.to, ease('inOut', local / shot.len))
@@ -167,10 +169,21 @@ function layerAt(reel, films, shot, index, { beat, filmBeat }, incoming, enter, 
 
 /** Beats a scrim has to itself, so words never land on a page still showing through. */
 const GROUND_LEAD = 0.3;
+/** Beats the words of a calm reel take to come and to go. */
+const CALM_FADE = 0.4;
 
-function textAt(item, i, beat) {
+/** Words that come softly and then stand dead still. What opens the film is there from the first frame, what ends it stays to the last. */
+function calmText(item, i, local, last) {
+  const come = item.at === 0 ? 1 : clamp(local / CALM_FADE, 0, 1);
+  const go = last ? 1 : clamp((item.len - local) / CALM_FADE, 0, 1);
+  const parts = Array(item.lines.join(' ').split(/\s+/).length).fill(1);
+  return { id: i, opacity: Math.min(come, go), scrim: 1, parts, drift: 1 };
+}
+
+function textAt(item, i, beat, { calm, beats }) {
   const local = beat - item.at;
   if (local < 0 || local >= item.len) return null;
+  if (calm) return calmText(item, i, local, item.at + item.len >= beats - 1e-6);
   const out = clamp((item.len - local) / (item.fade ?? 0.2), 0, 1);
   const words = item.lines.join('\n').split(/\s+/).length;
   const spoken = local - (item.scrim && !item.hard ? GROUND_LEAD : 0);
@@ -205,7 +218,7 @@ export function stateAt(reel, films, seconds, filmSeconds = seconds) {
   const flash = shot.enter?.flash ?? (shot.enter?.type === 'flash' ? 0.85 : 0);
   return {
     layers,
-    texts: (reel.text ?? []).map((item, n) => textAt(item, n, beat)).filter(Boolean),
+    texts: (reel.text ?? []).map((item, n) => textAt(item, n, beat, reel)).filter(Boolean),
     flash: {
       color: shot.enter?.color ?? '#fff',
       opacity: flash * Math.exp(-(since * reel.perBeat) / 0.07),

@@ -50,7 +50,7 @@ export const homeEra = (item) =>
   ERAS.find((era) => String(item).startsWith(`vault-${era}-`)) ?? null;
 
 /** How a shot may arrive. */
-export const ENTERS = Object.freeze(['cut', 'punch', 'whip', 'iris', 'slash', 'flash', 'drop']);
+export const ENTERS = Object.freeze(['cut', 'punch', 'whip', 'iris', 'slash', 'flash', 'drop', 'fade']);
 
 const SITE = 'https://www.longlivets.com';
 
