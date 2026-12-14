@@ -566,6 +566,39 @@ Rule 6a still makes them legible in the traffic grouping (they arrive as named
 rows rather than as "other"); closing the scorecard half is a `scripts/` change,
 noted on #6521 for Marjorie.
 
+**Rule 6b — a post about a curated site story links that story's OWN page, not
+`/?item=`** (added 2026-12-14, Tree, answering Marjorie's ask
+[#7749](https://github.com/JW-Incorporated/swift2/issues/7749); the hand-off is
+`docs/specs/2026-12-12-findable-pages.md` §9). Since 2026-12-13 every curated
+moment has a real address of its own — `https://www.longlivets.com/story/<slug>`
+— a server-rendered page with its own canonical, its own card and its own
+sitemap entry. `/?item=` serves the reader shell, whose canonical is `/`: a
+click there lands the reader on the moment all the same, but search engines are
+told the page is the homepage, so the link teaches them nothing.
+
+- **Link the story page whenever the subject is a curated moment**, with the
+  UTM tags Rule 6/6a already require, appended the same way.
+- **Use the link the inputs hand you — never build a slug by hand.**
+  `scripts/social/new-on-site.mjs` writes `storyLink` on every row of the daily
+  `social/inbox/new-on-site-<date>.json` sheet, and every calendar beat whose
+  subject is a site moment carries its link written out. A guessed slug is a
+  404; an id is not a slug.
+- **`/?item=` is still correct for a LIVE news story** — a live item has no
+  slug, so its `storyLink` is `null` — and stays so until the item is promoted
+  into the vault. `/?era=`, `/?lens=` and `/?mode=mood` are untouched by this
+  rule.
+
+*Why:* in the week to 2026-12-14 the site drew 26 visitors against 36 the week
+before and exactly **1** search pageview, because until 12-13 the whole site was
+one address (plan [#7748](https://github.com/JW-Incorporated/swift2/issues/7748)).
+The era and story pages ([#7653](https://github.com/JW-Incorporated/swift2/pull/7653),
+[#7680](https://github.com/JW-Incorporated/swift2/pull/7680)) changed that, and
+seven `/story/` pages already took 1-2 visitors each on their first day. Social
+is the only inbound link this site has that we control; pointing it at a page
+search can index is free and compounds. The judge can read a `/story/` link as
+of slice 2a (`scripts/social/lib/site-item-reference.mjs` resolves id, slug,
+alias and `/story/`), so nothing about caption checking changes.
+
 **Rule 7 — mind X's real length limit, and it's weighted, not raw characters.**
 X counts any autolinked URL (including a bare domain like
 `longlivets.com/?utm=...`) as exactly **23** characters regardless of its real

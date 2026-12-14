@@ -99,6 +99,26 @@ else. `heartbeat:event-news:golden-globes-best-song-2026-12-07` is tagged
 this week's first ask of Marjorie; until a checker exists, read this rule off the
 campaign value rather than off what the post is about.
 
+### Rule E — a site-story beat links the story's own page (strategy §1(e) Rule 6b, ask [#7749](https://github.com/JW-Incorporated/swift2/issues/7749))
+
+Every curated moment has had its own address since 12-13 (PR
+[#7680](https://github.com/JW-Incorporated/swift2/pull/7680)):
+**`https://www.longlivets.com/story/<slug>`**, a real page search can index.
+`/?item=` opens the same moment in the reader, but its canonical is `/`, so a
+click there is worth nothing to search. So:
+
+- **Every beat below whose subject is a site moment now names a `/story/` link.
+  Paste it exactly as written** — it is checked against the seed's own `slug`
+  field. **Never build a slug yourself**: a guessed one is a 404, and an `id` is
+  not a slug. When a beat's subject comes off a `new-on-site` sheet instead, the
+  row's own **`storyLink`** is the link.
+- **`/?item=` is still right for a LIVE news story** (no slug, so `storyLink` is
+  `null`), and `/?era=`, `/?lens=`, `/?mode=mood` are unchanged.
+- `tree-daily-draft.md`'s "every post lands somewhere" line lists only
+  `/?era=`, `/?item=` and `/?lens=`; it was written before story pages existed.
+  Rule 6b and this rule govern a curated moment until that prompt line is
+  updated, which is not this desk's file to edit.
+
 ---
 
 ## Ledger
@@ -118,7 +138,7 @@ campaign value rather than off what the post is about.
 | **🗂️ The open site-moment queue — six moments, in Rule 0's order** | Computed this run from every `new-on-site` sheet 11-23 → 12-07 against `social/posted/` + `social/queue/`. **Placed below:** the Sherry Lansing Leadership Award *speech* (notable, 12-04) → **12-15**; five nods for the 2027 Grammys (11-23) → **12-16** fallback; her first Chiefs road game in almost three years, at SoFi (12-05) → **12-18**; Big Machine opening for business with a fifteen-year-old on the roster (11-25) → **12-19** fallback. **Unplaced, with reasons:** the 2026 AMAs — eight nominations, the most of anyone, and no wins (11-26) — is a mixed story twelve days old and is the first subject for any freed beat; **Drake ending her three-year run as the UK's most-streamed Spotify artist (12-06) is deliberately not planned** — a fan account does not need to post that she was overtaken, and the Wrapped story it is adjacent to already shipped on 12-05. **Covered in substance, do NOT draft again** even though their ids never appear in a posted file: the Julia Roberts / Hollywood Reporter interview (used by the 12-03 and 12-07 launch beats), the CMA-stage return (11-21 pair), the iHeartRadio speech (12-06), the Critics Choice nod (12-06), Gracie Abrams (12-04). |
 | **💄 Rule 0a breakout — style & screen moments, with the date of the appearance** | Owed by Rule 0a whether or not the sheets carry them (they mostly cannot). **(1) Toy Story 5 FYC screening, black ruffled high-low Alaïa minidress, Dec 5-6** ([intake #7522](https://github.com/JW-Incorporated/swift2/issues/7522), open) — the newest, and **placed as 12-09's fallback**, but on the *interview* half of that intake, not the dress: where "I Knew It, I Knew You" came from, in her own words to Julia Roberts. **(2) THR Women in Entertainment Gala, Dec 2 — multiple pink looks, a subtle new haircut, a new manicure** ([intake #7422](https://github.com/JW-Incorporated/swift2/issues/7422)). **Named and deliberately not planned as a beat, and this is the honest reason:** we hold no photograph of any of it. A look post illustrated with an unrelated concert photo is exactly the `mediaEarnsItsPlace` failure I measured at 3.33 last fortnight, and the fix that landed this morning (#7516) ranks photos by the beat's words — which makes a beat about a dress we cannot show *worse*, not better, because nothing in the library's vocabulary matches it. The Dec 2 gala reaches the feed through her **speech** (12-15) instead, which a press or concert photograph can honestly carry. **(3) TV/long-form interviews, Dec 3 — TODAY on the future of touring ([#7443](https://github.com/JW-Incorporated/swift2/issues/7443)), GMA on wedding, music and AI ([#7442](https://github.com/JW-Incorporated/swift2/issues/7442)).** Not planned, and not for lack of noticing: both arrived as fast-lane intents and **both were declined on the specificity floor** this week because their only fact is a video title nobody has watched (`social/inbox/closed/`, 12-02 and 12-06). A beat built on a title would embellish. That is this week's second ask of Marjorie. |
 | 🧪 **Labelled experiment, 1-in-4 budget** | **None placed in this window, on purpose** — and this is the one place a reader should expect one. 02b closed this morning as outcome 2, whose pre-committed consequence is that this desk opens **no further caption-lever experiment** (hook shape, hour, hashtags) until Instagram reach reads non-zero once; 03 is the single sanctioned exception and it is dormant on a posting-path change outside this desk's rights. Spending a slot on a fourth caption-lever arm would be spending it against a rule this desk wrote three weeks ago. The 1-in-4 budget resumes the run that can honestly place an arm. |
-| **Standby subject — one per week, era-agnostic** (§2 "No dark day") | Week of 12-07: **a new insect species named after her, `Swiftiephylus taylorae`** ([intake #7040](https://github.com/JW-Incorporated/swift2/issues/7040), Science News Explores, Nov 20) — carried unspent from last week, because the week had no dark day; **feel first:** the pure absurd joy of a scientist naming a bug after her. Week of 12-14: **the Toy Story 5 director on how they landed her for the end-credits song** ([intake #7490](https://github.com/JW-Incorporated/swift2/issues/7490), Variety, Dec 4) — **feel first:** what it is like to hear that the people making the thing *asked for her*. Dedup note: 12-09's fallback is **her** account of writing the song; this is **Andrew Stanton's** account of asking for it — if 12-09 ships, keep the standby to the asking and never retell the writing. Both carry **no era note** (they draw the general pool), campaign family `heartbeat`, and link rule: search the site for an `/?item=` for the moment, else the relevant `/?era=` page, **never a bare domain**. One per week: once spent, the next undraftable day is a real gap and is flagged as one. |
+| **Standby subject — one per week, era-agnostic** (§2 "No dark day") | Week of 12-07: **a new insect species named after her, `Swiftiephylus taylorae`** ([intake #7040](https://github.com/JW-Incorporated/swift2/issues/7040), Science News Explores, Nov 20) — carried unspent from last week, because the week had no dark day; **feel first:** the pure absurd joy of a scientist naming a bug after her. Week of 12-14: **the Toy Story 5 director on how they landed her for the end-credits song** ([intake #7490](https://github.com/JW-Incorporated/swift2/issues/7490), Variety, Dec 4) — **feel first:** what it is like to hear that the people making the thing *asked for her*. Dedup note: 12-09's fallback is **her** account of writing the song; this is **Andrew Stanton's** account of asking for it — if 12-09 ships, keep the standby to the asking and never retell the writing. Both carry **no era note** (they draw the general pool), campaign family `heartbeat`, and link rule (Rule E): the moment's own `storyLink` off the newest `new-on-site` sheet if it is on one, else the relevant `/?era=` page — **never a bare domain, and never a slug you built yourself**. One per week: once spent, the next undraftable day is a real gap and is flagged as one. |
 | Openers — computed from the real posted bodies, 11-24 → 12-07 | **34 distinct 6-word openers across 34 items — a clean sweep**, against a ≥12-per-14-days target ✅, and the third week running it is backed by shipped items rather than dark days. First-word tally: `the` ×4, `i` ×4, `a` ×3, `so` ×2, `nobody` ×2, `omg` ×2, `still` ×2, `i'm` ×2, all others ×1. **Off the menu this fortnight, on top of the code gates:** opening on the definite or indefinite article (`the`/`a` carry 7 of 34 and remain the largest repetition), **`omg` and `still`** (2 of 34 each — new this fortnight and the exact shape `okay`/`ok` had before it reached 4 of 22 and earned a hard ban; if either reaches 4 in a 14-day window the next run bans it in `strategy-params.json` rather than in prose, which is the stated threshold so nobody has to re-litigate it), any bare date-stamp or *"<n> years ago"* opener, opening on a quoted song title, any first sentence whose subject is a fact rather than a feeling, and any X opener sharing the IG opener's first three words (Rule C). |
 | Media mix, last 14 days | **34 photo / 34 media-carrying = 100%**, target ≥70% ✅. Zero era tiles, zero undeclared media, zero `site-screen` posts, zero text-only X posts, zero video. The gate is holding. |
 | **📸 Photo supply — and the fix that landed this morning** | **376 in the library, 156 never-used and Instagram-sized**, plus **177 never-used that sit outside Instagram's 0.8–1.91 aspect window and can never ship** (from 392 / 169 / 176 last week; the library total fell because #7116 keeps clearing out video stills the checker always refused). `concert-photo-sourcing`'s last run: **success** (2026-12-07T22:06Z), and it has run clean every day this week. **Still exhausted: `the-life-of-a-showgirl` (0 of 0) and `tortured-poets` (1 of 1)** — both under §2's ≥3 floor, so **neither may be named on any beat**, which still bites because nearly every current-news subject wants a Showgirl photograph. Tracked on [#7073](https://github.com/JW-Incorporated/swift2/issues/7073) and [#6644](https://github.com/JW-Incorporated/swift2/issues/6644), both open. **Nameable eras (≥3 never-used):** `midnights` 30 · `speak-now` 18 · `1989` 13 · `red` 11 · `reputation` 8 · `debut` 7 · `evermore` 7 · `fearless` 7 · `lover` 6 · `folklore` 5. **Exactly three eras are named below** — `1989` (12-12), `debut` (12-13, 12-19) and `reputation` (12-20). |
@@ -325,8 +345,8 @@ campaign value rather than off what the post is about.
 - **`22:00Z`** · mint `campaign` =
   **`heartbeat:site-moment:sherry-lansing-speech:2026-12-15`**
 - **`utm_campaign` = `heartbeat`** (Rule D).
-- **Link:**
-  `/?item=vault-tloas-viewed-as-quite-suspicious-taylors-sherry-lansing-leadership`.
+- **Link:** `https://www.longlivets.com/story/showgirl-sherry-lansing-award-speech`
+  (Rule E — the story's own page, not `/?item=`).
 - **Rule 0 subject, the newest open `notable` site moment (12-04 sheet).** She
   received the 2026 Sherry Lansing Leadership Award at The Hollywood Reporter's
   Women in Entertainment Gala on **Dec 2** and spoke about how women leaders get
@@ -355,7 +375,8 @@ campaign value rather than off what the post is about.
   `heartbeat:site-moment:fifth-straight-aoty-nod:2026-12-16`**, built on
   new-on-site moment
   `vault-tloas-five-nods-for-the-2027-grammys-and-a-fifth-straight-album-up`.
-  **Link** `/?item=vault-tloas-five-nods-for-the-2027-grammys-and-a-fifth-straight-album-up`.
+  **Link** `https://www.longlivets.com/story/showgirl-2027-grammy-nominations`
+  (Rule E).
 - **Feel first:** the disbelief of watching somebody do a once-in-a-career thing
   for the fifth time and still get up for it. First sentence is that, in first
   person — not the number.
@@ -395,8 +416,8 @@ campaign value rather than off what the post is about.
 - **`22:00Z`** · mint `campaign` =
   **`heartbeat:site-moment:sofi-road-game:2026-12-18`**
 - **`utm_campaign` = `heartbeat`** (Rule D).
-- **Link:**
-  `/?item=vault-tloas-taylors-first-chiefs-road-game-in-almost-three-years-at-sofi`.
+- **Link:** `https://www.longlivets.com/story/showgirl-chiefs-rams-sofi-first-road-game`
+  (Rule E).
 - **Rule 0 subject** (12-05 sheet; [intake
   #7452](https://github.com/JW-Incorporated/swift2/issues/7452)). She went to the
   Chiefs–Rams game at SoFi Stadium with Dakota Johnson, MGK and Alana Haim —
@@ -419,7 +440,7 @@ campaign value rather than off what the post is about.
 - **Named fallback — mint `campaign` =
   `heartbeat:site-moment:big-machine-opens:2026-12-19`**, built on new-on-site
   moment `vault-debut-big-machine-opens-for-business-with-a-15-year-old-on-the-ros`.
-  **Link** `/?item=vault-debut-big-machine-opens-for-business-with-a-15-year-old-on-the-ros`.
+  **Link** `https://www.longlivets.com/story/big-machine-opens-2005` (Rule E).
 - **Era: `debut`** (7 never-used ✅) — earned: the subject is a brand-new
   Nashville label opening its doors with a fifteen-year-old on the roster.
 - **Feel first:** the vertigo of a beginning you can now see the whole shape of —
