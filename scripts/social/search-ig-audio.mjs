@@ -21,9 +21,10 @@ export async function searchAudio(query, { token, user, fetchImpl = fetch }) {
   return body.data;
 }
 
-export async function main(queries, { env = process.env, fetchImpl = fetch, log = console.log } = {}) {
+export async function main(words, { env = process.env, fetchImpl = fetch, log = console.log } = {}) {
   const { IG_ACCESS_TOKEN: token, IG_BUSINESS_ACCOUNT_ID: user } = env;
   if (!token || !user) throw new Error('IG_ACCESS_TOKEN and IG_BUSINESS_ACCOUNT_ID are needed');
+  const queries = words.map((w) => w.trim()).filter(Boolean);
   if (!queries.length) throw new Error('say what to search for');
   let failed = 0;
   for (const query of queries) {

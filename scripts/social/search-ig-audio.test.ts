@@ -18,7 +18,7 @@ async function run(queries: string[], reply: ReturnType<typeof answer>) {
 
 describe('search-ig-audio', () => {
   it('lists songs with a read and nothing else', async () => {
-    const { code, text, calls } = await run(['Taylor Swift'], answer(200, { data: [{ audio_id: '1', title: 'A', display_artist: 'B', duration_in_ms: 61000 }] }));
+    const { code, text, calls } = await run([' Taylor Swift', ' '], answer(200, { data: [{ audio_id: '1', title: 'A', display_artist: 'B', duration_in_ms: 61000 }] }));
     expect(code).toBe(0);
     expect(text).toContain('A | B | 61 s | id 1');
     expect(calls).toHaveLength(1);
