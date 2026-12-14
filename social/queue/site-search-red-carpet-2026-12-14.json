@@ -1,0 +1,53 @@
+{
+  "mediaKind": "reel",
+  "reelId": "site-search-red-carpet-2026-12-14",
+  "format": "site-cut",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-14T20:00:00Z",
+  "title": "Site cut: site search red carpet",
+  "body": "come wander around with me for a minute ✨\n\ni typed “red carpet” and it kept going.\n\nwhat did you open first?\n\nfan project, made with love #swiftie #taylorswift",
+  "media": [
+    "/social/library/reels/site-search-red-carpet-2026-12-14.jpg"
+  ],
+  "video": {
+    "sha256": "cd2a55a3d0baa978deb0d6cf2bf9aea9db7251fc6db9edce62686da6ebabc693",
+    "bytes": 7917658,
+    "durationSec": 12.8,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "what do these share?",
+    "type “red carpet”",
+    "read the whole thing",
+    "what would you type?",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-1989-a-blunt-bob-with-bangs-replaces-the-signature-curls-at-the-2",
+    "vault-reputation-an-800-hour-atelier-versace-gown-for-her-first-red-carpet-in",
+    "vault-ttpd-2024-vmas-red-carpet-a-tartan-dior-corset-and-cape"
+  ],
+  "campaign": "reel:site-cut",
+  "why": "Made by the reel planner: site-cut, told as \"search: found, type, looks\".",
+  "madeWith": {
+    "structure": "search",
+    "order": "found, type, looks",
+    "opening": "deal",
+    "mood": "front-row",
+    "track": "front-row.0.0.25869.32",
+    "feeling": 2,
+    "ask": 5,
+    "sign": 61,
+    "question": 901,
+    "eras": [
+      "midnights"
+    ]
+  },
+  "madeBy": "planner"
+}
