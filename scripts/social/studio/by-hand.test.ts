@@ -90,6 +90,28 @@ describe('covers nothing but what is written out', () => {
   });
 });
 
+it('says "nobody" on her own words, published while the chapter ran', () => {
+  const { proof, lifted } = OWNER_ONLY_REELS['blank-spaces'];
+  const { start, end } = archive.chapters.get('single-2013') as { start: string; end: string };
+  expect(lifted.some((line) => line.includes(proof.says))).toBe(true);
+  expect(proof.url).toMatch(/^https:/);
+  expect(proof.date > start && proof.date < end).toBe(true);
+  expect(check(changed((r) => void (r.text[1].claims[0].says = 'nobody')))).toMatch(/has no proof/);
+});
+
+it('prints the years of a chapter only as they are, and lets it back no other number', () => {
+  const years = (says: string) =>
+    check(
+      changed((r) => {
+        const line = r.text.find(({ lines }: { lines: string[] }) => lines[0].startsWith('2011'));
+        line.lines = [says];
+        line.claims[0].says = says;
+      }),
+    );
+  expect(years('2011 – 2013')).toMatch(/single-2011 runs from 2011 to 2012/);
+  expect(years('three Grammys')).toMatch(/single-2011 runs from 2011 to 2012/);
+});
+
 describe('the planner', () => {
   it('cannot pass the hand-made reel, whole or under another name', () => {
     expect(check(timeline(), {})).toMatch(/renders only with --by-hand/);

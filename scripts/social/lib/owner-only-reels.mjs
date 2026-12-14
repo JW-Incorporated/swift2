@@ -7,7 +7,8 @@
 /**
  * By timeline id. `track`: its music. `stories`: the only stories it shows, each with the phrase of its record
  * that may stay unread by the topic rules, or null. `chapters`: the only solo chapters of "Blank Spaces" it
- * names or opens. `texts`: every word it adds, in order; `lifted`: the ones that speak of her private life. `films`: sha256 of each finished file
+ * names or opens. `texts`: every word it adds, in order; `lifted`: the ones that speak of her private life. `proof`: her own
+ * words behind what is lifted. `films`: sha256 of each finished file
  * that may be queued; a new render adds its own.
  */
 export const OWNER_ONLY_REELS = Object.freeze({
@@ -25,14 +26,22 @@ export const OWNER_ONLY_REELS = Object.freeze({
       'When Blank Space dropped, she was dating nobody.',
       'We call that a blank space.',
       'Tap it. The songs fall out.',
-      'Another one: two Grammys.',
+      'This blank space: two Grammys.',
+      '2011 – 2012, for Mean',
       'Blank never meant empty.',
       'Send this to your single friend.',
       'longlivets.com',
       'made by fans',
     ],
     lifted: ['When Blank Space dropped, she was dating ______', 'When Blank Space dropped, she was dating nobody.'],
-    films: ['f7b771a861caeec448e6198cfe853404eb81af4a234f2f6a4415179ed5221d5d'],
+    proof: {
+      says: 'dating nobody',
+      quote: "I just don't date",
+      by: 'Taylor Swift in Rolling Stone, two months before the single: no date in a year and a half',
+      date: '2014-09-08',
+      url: 'https://www.refinery29.com/en-us/2014/09/74127/taylor-swift-rolling-stone',
+    },
+    films: ['f7b771a861caeec448e6198cfe853404eb81af4a234f2f6a4415179ed5221d5d', '41fd736df7eded09430238bbed4a157ec7938a75b58aec8a233925dc795b202f'],
   },
 });
 

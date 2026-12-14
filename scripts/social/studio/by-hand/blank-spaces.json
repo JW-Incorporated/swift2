@@ -16,10 +16,12 @@
     "chapter": {
       "scene": "solo-chapter",
       "chapter": "single-2013",
-      "wait": 2.2,
-      "seconds": 1.6,
-      "scale": 5,
-      "song": "Blank Space"
+      "song": "Blank Space",
+      "wait": 2.1,
+      "seconds": 1.8,
+      "scale": 6,
+      "zoom": 1.6,
+      "top": 240
     },
     "grammys": {
       "scene": "story-card",
@@ -95,7 +97,7 @@
     {
       "scene": "chapter",
       "at": 8,
-      "len": 12,
+      "len": 11,
       "sync": {
         "mark": "tap",
         "beat": 13
@@ -104,43 +106,43 @@
       "cam": [
         {
           "b": 0,
-          "zoom": 1.08,
-          "x": 0.4,
-          "y": 0.49
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.36
         },
         {
           "b": 2.5,
-          "zoom": 1.6,
-          "x": 0.33,
-          "y": 0.4766
+          "zoom": 3,
+          "x": 0.4,
+          "y": 0.348
         },
         {
-          "b": 5.3,
-          "zoom": 1.6,
-          "x": 0.33,
-          "y": 0.4766,
+          "b": 5.4,
+          "zoom": 3,
+          "x": 0.4,
+          "y": 0.348,
           "ease": "linear"
         },
         {
-          "b": 8,
-          "zoom": 1.22,
-          "x": 0.48,
-          "y": 0.58
+          "b": 7,
+          "zoom": 1.25,
+          "x": 0.5035,
+          "y": 0.59
         },
         {
-          "b": 12,
-          "zoom": 1.22,
-          "x": 0.48,
-          "y": 0.58,
+          "b": 11,
+          "zoom": 1.25,
+          "x": 0.5035,
+          "y": 0.59,
           "ease": "linear"
         }
       ],
-      "grade": 1.3
+      "grade": 1.7
     },
     {
       "scene": "grammys",
-      "at": 20,
-      "len": 4,
+      "at": 19,
+      "len": 5,
       "in": 0,
       "speed": 1,
       "cam": [
@@ -239,7 +241,7 @@
     },
     {
       "at": 8,
-      "len": 5,
+      "len": 4,
       "lines": ["We call that", "a *blank* *space.*"],
       "size": 122,
       "y": 270,
@@ -250,7 +252,7 @@
       "ink": "10,10,15"
     },
     {
-      "at": 13,
+      "at": 12,
       "len": 7,
       "lines": ["Tap it. The", "*songs* fall out."],
       "size": 122,
@@ -262,15 +264,15 @@
       "ink": "10,10,15"
     },
     {
-      "at": 20,
-      "len": 4,
-      "lines": ["Another one:", "*two* *Grammys.*"],
-      "size": 122,
-      "y": 270,
+      "at": 19,
+      "len": 5,
+      "lines": ["This blank space:", "*two* *Grammys.*"],
+      "size": 112,
+      "y": 250,
       "still": true,
       "claims": [
         {
-          "says": "Another one",
+          "says": "This blank space",
           "story": "vault-speak-now-mean-wins-two-grammys-the-same-night",
           "chapter": "single-2011"
         },
@@ -284,6 +286,24 @@
       "accent": "#ff4d5e",
       "scrim": "up",
       "ink": "0,0,0"
+    },
+    {
+      "at": 19,
+      "len": 5,
+      "lines": ["2011 – 2012, for Mean"],
+      "size": 66,
+      "y": 500,
+      "face": "plain",
+      "still": true,
+      "hard": true,
+      "color": "#d8d8de",
+      "claims": [
+        {
+          "says": "2011 – 2012",
+          "story": "vault-speak-now-mean-wins-two-grammys-the-same-night",
+          "chapter": "single-2011"
+        }
+      ]
     },
     {
       "at": 24,

@@ -32,6 +32,11 @@ export function byHandFindings(reel) {
     for (const { chapter } of claims)
       if (chapter !== undefined && !allowed.chapters.includes(chapter))
         found.push(`a claim names ${chapter}`);
+  // What is said of her private life stands on her own published words, and on nothing the timeline brings along.
+  for (const item of reel.text)
+    if (allowed.lifted.includes(lineOf(item)))
+      for (const { says } of item.claims ?? [])
+        if (says !== allowed.proof.says) found.push(`"${says}" has no proof`);
   const said = reel.text.map(lineOf);
   if (JSON.stringify(said) !== JSON.stringify(allowed.texts))
     found.push('its words are not the ones written out for it');

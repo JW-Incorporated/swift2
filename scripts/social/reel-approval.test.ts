@@ -124,7 +124,7 @@ describe('a reel made by hand under an exception (lib/owner-only-reels.mjs)', ()
   const disguises: [string, Record<string, unknown>][] = [
     ['under its own name', { reelId: id }],
     ['with a date behind its name', { reelId: `${id}-20261215` }],
-    ['renamed, with the same file', { video: { ...reelItem().video, sha256: films[0] } }],
+    ...films.map((sha256, i): [string, Record<string, unknown>] => [`renamed, with the file of version ${i + 1}`, { video: { ...reelItem().video, sha256 } }]),
     ['renamed, with its words', { onScreenText: lifted[0].toUpperCase().split(', ') }],
     ['renamed, with its story', { sources: [Object.keys(stories)[0]] }],
   ];

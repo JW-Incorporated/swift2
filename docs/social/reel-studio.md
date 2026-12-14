@@ -96,7 +96,8 @@ and addresses, so a person still looks at the finished reel.
 Her private life stays closed to every reel. One timeline has an exception, because
 the owner asked for it: `blank-spaces`, about the Blank Spaces thread. It is
 written out in `scripts/social/lib/owner-only-reels.mjs`: its three stories, its
-two solo chapters, its music and every word it adds. Anything else is refused.
+two solo chapters, its music, every word it adds, and the published interview
+behind "dating nobody". Anything else is refused.
 
 ```
 node scripts/social/studio/render-reel.mjs --reel scripts/social/studio/by-hand/blank-spaces.json --by-hand blank-spaces --out-dir <dir>
