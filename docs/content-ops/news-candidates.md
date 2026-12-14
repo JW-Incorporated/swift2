@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 98
 
 ## Taylor Swift Shares Birthday Message with Holiday Wish and Childhood Photo
 
@@ -834,30 +834,3 @@ Stories: 101
 - summary: Taylor Swift's recent appearance has been described as 'polarizing,' leading to ongoing speculation about a possible pregnancy. The focus remains on her fashion choices and public perception.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-look-dubbed-polarizing-013833804.html
-
-## Alexis Ohanian Addresses Hate Comments on Reddit Targeting Taylor Swift
-
-- first seen: 2026-12-11 02:19 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Alexis Ohanian, co-founder of Reddit, has responded to negative comments aimed at Taylor Swift that appeared on the platform. His remarks come amid ongoing discussions about online harassment and platform responsibility.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/reddit-co-founder-alexis-ohanian-002403249.html
-
-## Taylor Swift Secures Wedding Dress Ahead of Awards Season
-
-- first seen: 2026-12-11 02:19 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is reportedly keeping her wedding dress stored securely until an important moment during the upcoming awards season.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/lifestyle/celebrities/2026/12/11/taylor-swift-keeps-her-wedding-dress-under-lock-and-key-until-this-crucial-awards-season-moment.html
-
-## Max Strus Comments on Taylor Swift's Viral Moment During Pregnancy Rumors
-
-- first seen: 2026-12-11 02:19 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 4
-- summary: Max Strus shares his thoughts on the recent viral moment involving Taylor Swift, which has sparked pregnancy rumors. The situation has garnered significant attention across social media platforms.
-- sources:
-  - [unverified] New York Post — https://nypost.com/2026/12/11/sports/inside-taylor-swifts-night-at-chiefs-game-according-to-max-strus/
-  - [established] USA Today — https://www.usatoday.com/story/sports/nba/clippers/2026/12/11/taylor-swift-max-strus-chiefs-rams-sofi/93195900007/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-2-word-reaction-120407695.html
-  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/max-strus-reacts-viral-taylor-015917196.html
