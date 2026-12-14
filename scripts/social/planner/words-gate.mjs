@@ -2,7 +2,7 @@
 // run of the source story's own words, unbroken and in order, or one of our fixed lines with every
 // slot worked out again from the source. So no name, number, date or claim can come in from
 // outside, whoever wrote it: a template, a person or a model.
-import { LINES, THEMES, fill } from './lines.mjs';
+import { LINES, THEMES, fill, thingOf } from './lines.mjs';
 import { counts, tokens } from '../studio/claims.mjs';
 import { hook } from './headline.mjs';
 import { clean, curly, dayLabel } from './words.mjs';
@@ -33,6 +33,7 @@ const SLOTS = {
   era: (facts, value) => (facts.eras ?? []).includes(value),
   other: (facts, value) => (facts.eras ?? []).includes(value),
   query: (facts, value) => facts.query === value && facts.stories.every(({ title, lead, body }) => bare(`${title} ${lead} ${body}`).includes(bare(value))),
+  thing: (facts, value) => facts.stories.some(({ title }) => thingOf(title) === value),
   told: (facts, value) => facts.script?.told === value,
   theme: (facts, value) => facts.theme === value && Object.hasOwn(THEMES, value),
 };

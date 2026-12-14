@@ -7,6 +7,21 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-14 — A model writes the captions of automatic reels and carousels
+
+**Decision (the owner asked in chat for captions that a person would write; the form is Claude's, reversible).** The planners had no LLM at all. Now the caption of each automatic reel and carousel comes from a short model call in `social-format-planner.yml`. Choosing, drawing, the words on screen, the label, the tags and every check stay code. A daily story has no caption and does not change.
+
+- **Why:** the judge refused the first automatic reel for stock text, and it was right. With fixed lines nearly every piece would have been refused: of 20 planned pieces the judge's own prompt passed none with the old captions and 14 with the new ones (one local run, without the video frames).
+- **Nothing is loosened.** The judge, its threshold and the approval are as they were. Code holds each caption to the piece's own stories first (`docs/social/captions.md`). After three tries without a good one the piece waits; stock text can no longer become a draft.
+- **On screen:** the fixed lines that said nothing ("start anywhere") are replaced by teases, and a site cut opens on the thing its first picture shows.
+- **Cost:** about $0.04 a call at list price, $1 to $2 a month for five pieces a week. At most 12 calls a day. It uses the Claude subscription and the judge's existing key.
+
+Alternatives not taken: more and better fixed lines (they cannot hold a detail, and repeat); a model that also chooses or draws (no need); the cheaper Sonnet (the judge passed two of its eight test captions, six of eight by Opus).
+
+Going back: revert the change; the planners still make their fixed captions. Only stopping the calls: `MAX_CALLS_PER_DAY` to 0, and reels and carousels wait.
+
+---
+
 ## 2026-12-14 — Reels, carousels and stories go live on their schedule
 
 **Decision (the owner, in chat, 2026-12-14: the weekly round-up is "good to go", the Blank Spaces teaser is "really good", four of six music samples are "great", and "have all of these posted automatically, on whatever our schedule is").** The three kinds are allowed, and the lanes and planners are switched on in the order of `docs/social/switching-on.md`.

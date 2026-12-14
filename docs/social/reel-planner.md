@@ -1,6 +1,6 @@
 # The reel planner
 
-Plans and makes the short videos by itself, from the site's own data. Code: `scripts/social/planner/**`, on top of the reel studio (`reel-studio.md`). No LLM. It posts nothing, queues nothing and approves nothing.
+Plans and makes the short videos by itself, from the site's own data. Code: `scripts/social/planner/**`, on top of the reel studio (`reel-studio.md`). No LLM; only the caption is written by a model, later, when the reel becomes a draft (`captions.md`). It posts nothing, queues nothing and approves nothing.
 
 ```
 node scripts/social/planner/dry-run.mjs [--days 14] [--why]      the plan, to read
@@ -59,7 +59,7 @@ A line on screen is one of three things, and `words-gate.mjs` refuses anything e
 - **A fixed line** (`lines.mjs`) without any fact. A fact is a slot, worked out again by the gate.
 - **The short form of a headline** (`hook` in `headline.mjs`). A round-up no longer prints it, but only a story that has one may open it. It drops an opening "At the gala," and the end at a stop or before "that", and never where a "not", a doubt or the source of the claim would go with it. A title that swears or reads as something else out of context ("Elizabeth Taylor", `misread` in `topics.mjs`) never opens. Every story is also a card with its whole headline, and the telling words of it are in colour.
 
-A caption is a feeling without any fact in it, the story as a fan would say it, and a question (`captions.mjs`). The story is the `told` line of the script, held to the record like the lines on screen, or for a round-up the whole headline of every story it shows, with "(via <outlet>)" after a reported one. Every caption says that fans made this, in one of nine ways of two to five words, and half of them also name the site. The end card says "made by fans" under the address. Three hashtags at most. Anything else is refused, whoever wrote it.
+The caption made here is a stand-in that never goes out; `captions.md` says who writes the real one. It is a feeling without any fact in it, the story as a fan would say it, and a question (`captions.mjs`). The story is the `told` line of the script, held to the record like the lines on screen, or for a round-up the whole headline of every story it shows, with "(via <outlet>)" after a reported one. Every caption says that fans made this, in one of nine ways of two to five words, and half of them also name the site. The end card says "made by fans" under the address. Three hashtags at most. Anything else is refused, whoever wrote it.
 
 A story known only from the live feed is used only in "This week", and only with "<outlet> reports" on its card. It is left out when its headline has a number, because the studio cannot look that number up.
 

@@ -1,11 +1,14 @@
 # Daily stories and the weekly carousel that choose themselves, and the drafts of both planners.
-# No LLM. Posts nothing, approves nothing, merges nothing.
+# Posts nothing, approves nothing, merges nothing. One thing here is written by a model: the caption of a reel or a
+# carousel (job `words`, docs/social/captions.md). Choosing, drawing and every check are code.
 #
 # WHAT IT DOES. Twice a day, the second time only for what the first left open, scripts/social/formats/make.mjs chooses a story for tomorrow and the day
 # after, when it is time for it, and once a week a carousel, from the site's archive; draws and checks them. Each piece then
 # becomes ONE draft PR on a tree/draft/ branch, where the judge and the owner's approval take over.
 # When the reel planner has finished, its reels become drafts the same way (job `reels`): only then
 # is a reel's video put into the store, which is public.
+# A piece whose caption passed no check WAITS: it gets no draft, the run ends red and says why, and the next run
+# tries again. A story has no caption and never waits.
 #
 # SAFE TO REPEAT. The cron and the home clock (scripts/ops/clock-table.json) both start it. Runs wait
 # for each other, and what has a draft PR, open or closed, is not made again. Whether anything is due
@@ -132,22 +135,116 @@ jobs:
       - name: Write the content bundle the checks read
         run: npm run sync:content --silent
 
-      - name: Read the reels of that run
+      # The runs of the last four days as well: a reel that still waits for its caption has no draft yet.
+      # What had a draft, open or closed, is left out by place.mjs.
+      - name: Read the reels that have no draft yet
         id: reels
         run: |
           set -euo pipefail
-          NAMES=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[].name')
-          if ! grep -qx "reels-$RUN_ID" <<< "$NAMES"; then
-            echo "That run made no reel." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "reels-$RUN_ID" --dir "$RUNNER_TEMP/pieces"
+          mkdir -p "$RUNNER_TEMP/pieces"
+          SINCE=$(date -u -d '4 days ago' +%F)
+          RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/social-reel-planner.yml/runs?branch=main&status=success&per_page=50&created=%3E%3D$SINCE" \
+            --jq '.workflow_runs[] | select((.head_repository.full_name | ascii_downcase) == (env.GITHUB_REPOSITORY | ascii_downcase)) | select(.display_title | endswith("(make)")) | .id')
+          for RUN in $( { echo "$RUNS"; echo "$RUN_ID"; } | sort -un); do
+            NAMES=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts" --jq '.artifacts[] | select(.expired | not) | .name')
+            if grep -qx "reels-$RUN" <<< "$NAMES"; then
+              gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --name "reels-$RUN" --dir "$RUNNER_TEMP/pieces"
+            fi
+          done
           node scripts/social/formats/place.mjs reels --dir "$RUNNER_TEMP/pieces" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Hand the reels over
+        if: steps.reels.outputs.ids && steps.reels.outputs.ids != '[]'
+        uses: actions/upload-artifact@v7
+        with:
+          name: formats
+          path: ${{ runner.temp }}/pieces
+          retention-days: 7
+          overwrite: true
+
+  # The caption of each reel and carousel. Has the model's key and nothing that can write to this repo; one at a
+  # time over all runs, so that the day's calls are counted right.
+  words:
+    needs: [make, reels]
+    if: ${{ !cancelled() && inputs.mode != 'rehearse' && (needs.make.outputs.ids || needs.reels.outputs.ids || '[]') != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: social-caption-writer
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: read # today's calls are counted by the artifacts of today's runs
+      pull-requests: read # the captions of recent drafts
+    outputs:
+      ids: ${{ steps.write.outputs.ids }}
+      waiting: ${{ steps.write.outputs.waiting }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IDS: ${{ needs.make.outputs.ids || needs.reels.outputs.ids || '[]' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-repo
+        with:
+          npm-ci: 'true'
+
+      - name: Write the content bundle the checks read
+        run: npm run sync:content --silent
+
+      - name: Fetch the pieces
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name formats --dir "$RUNNER_TEMP/pieces"
+
+      - name: Does any of them need a caption?
+        id: look
+        run: node scripts/social/captions/cli.mjs --dir "$RUNNER_TEMP/pieces" --ids "$IDS" --look
+
+      # Without it the pieces with a caption wait, and the stories still go on.
+      - name: Install Claude Code
+        if: steps.look.outputs.needed == 'true'
+        continue-on-error: true
+        run: |
+          CLAUDE_CODE_VERSION="2.1.300"
+          for attempt in 1 2 3; do
+            timeout --foreground --kill-after=10 120 bash -c "curl -fsSL https://claude.ai/install.sh | bash -s -- $CLAUDE_CODE_VERSION" && break
+            if [ "$attempt" -eq 3 ]; then
+              echo "Failed to install Claude Code after 3 attempts"
+              exit 1
+            fi
+            sleep 5
+          done
+          "$HOME/.local/bin/claude" --version
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Write the captions
+        id: write
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLAUDE_CODE_OAUTH_TOKEN_BACKUP: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_BACKUP }}
+        run: |
+          set -euo pipefail
+          node scripts/social/captions/cli.mjs --dir "$RUNNER_TEMP/pieces" --ids "$IDS" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # The NAME is the count (captions/cli.mjs, callsToday).
+      - name: Count the calls of this run
+        if: always() && steps.write.outputs.calls
+        uses: actions/upload-artifact@v7
+        with:
+          name: caption-calls.${{ github.run_attempt }}.${{ steps.write.outputs.calls }}
+          path: scripts/social/captions/write.mjs
+          retention-days: 3
+
+      - name: Hand the pieces over
+        uses: actions/upload-artifact@v7
+        with:
+          name: captioned
+          path: ${{ runner.temp }}/pieces
+          retention-days: 7
+          overwrite: true
 
   # A job of its own, so the token that can push is never near the browser.
   open:
-    needs: [make, reels]
-    if: ${{ !cancelled() && inputs.mode != 'rehearse' && (needs.make.outputs.ids || needs.reels.outputs.ids || '[]') != '[]' }}
+    needs: words
+    if: ${{ !cancelled() && inputs.mode != 'rehearse' && (needs.words.outputs.ids || '[]') != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -158,7 +255,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        id: ${{ fromJSON(needs.make.outputs.ids || needs.reels.outputs.ids || '[]') }}
+        id: ${{ fromJSON(needs.words.outputs.ids || '[]') }}
     env:
       GH_TOKEN: ${{ github.token }}
       ID: ${{ matrix.id }}
@@ -173,10 +270,7 @@ jobs:
         run: npm run sync:content --silent
 
       - name: Fetch the pieces
-        env:
-          RUN_ID: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || github.run_id }}
-          NAME: ${{ github.event_name == 'workflow_run' && format('reels-{0}', github.event.workflow_run.id) || 'formats' }}
-        run: gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$NAME" --dir "$RUNNER_TEMP/pieces"
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name captioned --dir "$RUNNER_TEMP/pieces"
 
       - name: ffprobe, which checks a reel before it is stored
         if: github.event_name == 'workflow_run'
@@ -209,3 +303,18 @@ jobs:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
           BRANCH: ${{ steps.put.outputs.branch }}
         run: gh pr edit "$BRANCH" --repo "$GITHUB_REPOSITORY" --add-label social-draft
+
+  # Red on purpose, and only after the others were opened: an empty place has to be seen.
+  waiting:
+    needs: words
+    if: ${{ !cancelled() && needs.words.outputs.waiting }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Name the pieces that wait for a caption
+        env:
+          WAITING: ${{ needs.words.outputs.waiting }}
+        run: |
+          echo "::error::No caption passed the checks for: $WAITING. They have no draft, and the next run tries again. Why: the summary of the job words."
+          exit 1

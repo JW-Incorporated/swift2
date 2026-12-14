@@ -63,9 +63,10 @@ export function draftItem({ number, id, repo, gh = runGh }) {
  * The artifacts a workflow's runs of the last days left, newest run first: `{ name, date }`.
  * `prefix` is the start of the names that count. Only runs of this repo's main are believed: a workflow on a branch can
  * name its artifacts as it likes. A run that does not say where it ran is not believed either.
+ * `running` takes the runs that have not ended as well, for whoever counts instead of remembering.
  * Throws when there are more than MOST_RUNS, or when GitHub does not give all of them: a missing one could mean a repeat.
  */
-export function madeByRuns({ workflow, prefix, repo, days = 14, now = Date.now(), gh = runGh }) {
+export function madeByRuns({ workflow, prefix, repo, days = 14, now = Date.now(), running = false, gh = runGh }) {
   const since = new Date(now - days * DAY_MS).toISOString().slice(0, 10);
   const runs = new Map();
   for (let page = 1, count = null; ; page += 1) {
@@ -81,7 +82,7 @@ export function madeByRuns({ workflow, prefix, repo, days = 14, now = Date.now()
   }
   const onMain = (run) => run.head_branch === 'main' && run.head_repository?.full_name?.toLowerCase() === repo.toLowerCase();
   // A run in which every job was skipped holds nothing, so it is not asked.
-  return [...runs.values()].filter((run) => run.status === 'completed' && run.conclusion !== 'skipped' && onMain(run)).flatMap(({ id, created_at: at }) => {
+  return [...runs.values()].filter((run) => (running || run.status === 'completed') && run.conclusion !== 'skipped' && onMain(run)).flatMap(({ id, created_at: at }) => {
     const { artifacts } = JSON.parse(gh(['api', `repos/${repo}/actions/runs/${id}/artifacts?per_page=100`]));
     return artifacts.filter(({ name }) => name.startsWith(prefix)).map(({ name }) => ({ name, date: at.slice(0, 10) }));
   });

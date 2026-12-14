@@ -23,7 +23,7 @@ export const END_LINES = [
 ];
 export const END_NOTE = 'These stories, with their sources, are in our archive.';
 
-const ALWAYS_NAMED = new Set(['taylor', 'swift', 'taylor swift', 'swiftie', 'swifties', 'i', "i'm", "i'd", "i've", "i'll"]);
+export const ALWAYS_NAMED = new Set(['taylor', 'swift', 'taylor swift', 'swiftie', 'swifties', 'i', "i'm", "i'd", "i've", "i'll"]);
 /** From the seed: the site's own list (eras.ts) has types that only exist after `sync:content`, which the poster does not run. A test keeps the two equal. */
 export const ERA_NAMES = new Map(eras.map((era) => [eraIdOf(era.slug), era.album]));
 
@@ -65,9 +65,9 @@ export function factSlideIssues(slide, story) {
   ].filter(Boolean);
 }
 
-/** A number beside a name or another number must share one story with it: "17 songs in Tokyo" mixes two. `n` = the number of stories. */
-function mixedUp(text, stories, archive, n) {
-  const told = stories.map((s) => ({ numbers: new Set(numbersIn(toldBy(s))), words: new Set(wordsOf(toldBy(s)).map((w) => w.replace(/'s$/, ''))) }));
+/** A number beside a name or another number must share one story with it: "17 songs in Tokyo" mixes two. `texts` = what each story says, `n` = the number of stories. */
+export function mixedUp(text, texts, archive, n) {
+  const told = texts.map((t) => ({ numbers: new Set(numbersIn(t)), words: new Set(wordsOf(t).map((w) => w.replace(/'s$/, ''))) }));
   return String(text ?? '').split(/[.,;:!?]+\s|\n|—| (?:and|then|to|while|but) /i).find((part) => {
     const numbers = numbersIn(part).filter((x) => x !== String(n));
     const names = namesIn(part, archive).filter((x) => !ALWAYS_NAMED.has(x));
@@ -109,7 +109,7 @@ export function carouselFactIssues(item, archive) {
     const blocked = blockedTopic({ title: text, lead: '' });
     if (blocked) issues.push(`${where}: ${blocked}`);
     for (const n of numbersIn(text)) if (!numbers.has(n)) issues.push(`${where}: the number ${n} is in none of the stories`);
-    const mixed = mixedUp(text, stories, archive, factSlides(item).length);
+    const mixed = mixedUp(text, stories.map(toldBy), archive, factSlides(item).length);
     if (mixed) issues.push(`${where}: "${mixed.trim()}" puts together what no single story says`);
     for (const name of namesIn(text, archive)) if (!name.split(' ').every((w) => words.has(w)) && !ALWAYS_NAMED.has(name)) issues.push(`${where}: the name "${name}" is in none of the stories`);
   }

@@ -3,7 +3,7 @@
 // other, a search, a theme through the eras, the web of clues.
 import { openingAlbum } from '../../studio/stories.mjs';
 import { HELD, RUN_UP, entrance, fillCut, startCut } from '../cut.mjs';
-import { line, THEMES, wayOf } from '../lines.mjs';
+import { line, THEMES, thingOf, wayOf } from '../lines.mjs';
 import { ERA_IDS, lookOf } from '../material.mjs';
 import { happy } from '../topics.mjs';
 import { viewsFor } from '../views.mjs';
@@ -139,13 +139,15 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
   const play = (beats, end) => fillCut(cut, [...order.split(', ').map((name) => beats[name]), end].filter(Boolean));
   /** The first words of a video, over whatever it opens on. */
   const hook = (pool, values) => [...line(way(pool), values)];
+  /** Over the photo of a story: what that photo shows, when its headline names it, else the pool's own line. */
+  const hookOn = (story, pool, values) => { const thing = thingOf(story.title); return thing ? hook('thing', { thing }) : hook(pool, values); };
 
   if (structure === 'era') {
     const [era] = eras;
     const world1 = { era: look.name };
     play({
       face: { least: 5, go: (len) => {
-        cut.say(...hook('enter', world1), { at: 0, len, hard: true, most: 190 });
+        cut.say(...hookOn(stories[0], 'enter', world1), { at: 0, len: len - 2, hard: true, most: 190 });
         // Her face first, then the world behind it.
         view(stories[0], 'close', len - 2, { type: 'cut' }, { from: 1.7, to: 1.2 });
         cut.shot(world(era), 2, { speed: 0, grade: 1.5, kick: 0.04, enter: entrance(1), cam: TILE(1.9, 2) });
@@ -157,7 +159,7 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
       } },
       looks: { least: 6, grow: true, go: (len) => {
         const opens = cut.at === 0;
-        cut.say(...(opens ? hook('enter', world1) : line(way('proof'))), { at: cut.at, len: opens ? 3 : 2, ...low, ...(opens ? { hard: true, face: 'serif', most: 190 } : {}) });
+        cut.say(...(opens ? hookOn(stories[1], 'enter', world1) : line(way('proof'))), { at: cut.at, len: opens ? 3 : 2, ...low, ...(opens ? { hard: true, face: 'serif', most: 190 } : {}) });
         looks(stories.slice(1), len, question);
       } },
       story: opening(stories[0], way('open')),
@@ -228,7 +230,7 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
   } else if (structure === 'theme') {
     const half = { least: 6, grow: true };
     const titled = (list, n) => (len) => {
-      if (cut.at === 0) cut.say(...hook('theme', { theme }), { at: 0, len: 4, hard: true, most: 180 });
+      if (cut.at === 0) cut.say(...hookOn(list[0], 'theme', { theme }), { at: 0, len: 4, hard: true, most: 180 });
       looks(list, len, question + n);
     };
     const two = [stories.slice(0, 2), stories.slice(2, 4)];
