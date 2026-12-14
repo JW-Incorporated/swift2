@@ -28,7 +28,7 @@ About 236 days of the year have a usable story for `day`.
 
 ## Approval
 
-The plan for reels ([`reels.md`](reels.md), "Open decision for the owner") holds here too, behind the same switch, which is off. What differs:
+The plan for reels ([`reels.md`](reels.md), "Who approves a reel") holds here too, behind the same switch. The owner accepted it on 2026-12-14. What differs:
 
 - **The message** holds the one still, the words on it and its end, and asks for the ✅ at least two hours before that, because stamp, tests and a poster run need time. After the end there is no message any more and a ✅ does nothing.
 - **A day to approve it.** An "On this day" ends at 16:00 UTC, 8 in the morning in California. So the message has to reach the owner 24 hours before the end, and it goes out when the judge has scored the story. The draft check therefore refuses a story drafted later than 26 hours before its end (two hours for the judge), or scored later than 24 hours before: for `day` that is 14:00 and 16:00 UTC of the day before, for `pick` 22:00 and 24:00 UTC. The planner has to open the PR before that. A story scored in time stays in time, so a late ✅ is not refused for it. The hours are in `lib/story-lead.mjs`.
