@@ -12,6 +12,7 @@ import { downloadReel, withReelFile } from './reel-store.mjs';
 import { validateReelItem } from './reel-item.mjs';
 import { FRAMES_PER_SHEET, SHEETS, contactSheets, inspectReel } from './reel-video.mjs';
 import { siteItemText } from './site-item-reference.mjs';
+import { clueSourceText } from './clue-source.mjs';
 
 const CHECKS = ['framesReadable', 'claimsSupported', 'onScreenTextMatches', 'noSiteError'];
 
@@ -42,7 +43,7 @@ export async function readSources(ids, { siteText = siteItemText, livePayload = 
   let live = null;
   const out = [];
   for (const id of ids) {
-    let text = await siteText(id);
+    let text = clueSourceText(id) || await siteText(id);
     if (!text) {
       live ??= visibleLiveItems((await livePayload()).items, now);
       const item = live.find((i) => i.id === id || i.storyId === id);

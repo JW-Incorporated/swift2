@@ -1,10 +1,7 @@
 // Lines written by hand (written/*.mjs), held to their sources. Every line stands on a quote from the
 // record; a figure or a name in it must be in the record too; and a seal over what was read puts a
-// script out of use when its source changes. This prints the scripts that are out of use, each with the
-// seal to set once someone has read it against its source again:
-//   node scripts/social/planner/written.mjs
+// script out of use when its source changes. review-written.mjs prints those.
 import { createHash } from 'node:crypto';
-import { pathToFileURL } from 'node:url';
 import { counts, tokens } from '../studio/claims.mjs';
 import { clean, curly } from './words.mjs';
 import { CLUE_SCRIPTS } from './written/clues.mjs';
@@ -101,10 +98,3 @@ export const reviewScripts = ({ clues, vault }) =>
       return source ? { id, findings: scriptFindings(script, source), seal: sealOf(script, source) } : { id, findings: ['its source is gone'], seal: null };
     }),
   );
-
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const { loadMaterial } = await import('./material.mjs');
-  const out = reviewScripts(await loadMaterial()).filter(({ findings }) => findings.length);
-  for (const { id, findings, seal } of out) console.log(`${id}\n  ${findings.join('\n  ')}\n  seal now: ${seal}`);
-  console.log(`${out.length} scripts are out of use`);
-}

@@ -21,6 +21,8 @@ import { REEL_ID_RE, reelDeadline } from '../lib/reel-item.mjs';
 import { loadStrategyParams } from '../lib/strategy-params.mjs';
 import { add } from '../store-reel.mjs';
 import { draftBranches, readItems } from '../lib/piece-memory.mjs';
+import { needsCaption } from '../captions/brief.mjs';
+import { unwritten } from '../captions/write.mjs';
 import { branchOf, historyOf } from './history.mjs';
 import { roomFor } from './week.mjs';
 
@@ -61,6 +63,8 @@ export async function putPiece({ dir, id, root, params, items, openers = [], now
   const { item, from } = readPiece(dir, id);
   const kind = item.mediaKind;
   if (!mayOpen(kind, params, env)) throw new Error(`a ${kind} may not become a draft yet`);
+  const noWords = needsCaption(item) && unwritten(item);
+  if (noWords) throw new Error(`${id}: ${noWords}`);
   const queueFile = path.join('social', 'queue', `${id}.json`);
   if (kind === 'reel') {
     const sha = createHash('sha256').update(readFileSync(path.join(from, `${id}.mp4`))).digest('hex');

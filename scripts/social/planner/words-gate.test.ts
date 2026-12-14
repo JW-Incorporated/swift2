@@ -23,7 +23,8 @@ describe('words on screen', () => {
     ['a story that is not in the piece', [told('Our Song', 'title', 'vault-red-x')], /not in this piece/],
     ['a free sentence with no source', [{ text: 'she wrote it in ten minutes' }], /names no source/],
     ['a made-up frame', [{ text: 'huge news', frame: 'huge' }], /no line we know/],
-    ['a frame whose words were changed', [{ ...own('proof-0'), text: 'it has every receipt' }], /is not "it has receipts"/],
+    ['a frame whose words were changed', [{ ...own('proof-0'), text: 'which would she steal?' }], /is not "which would you steal\?"/],
+    ['a thing that no headline of the piece names', [own('thing-0', { thing: 'the plaid corset' })], /thing "the plaid corset" does not follow/],
   ])('refuses %s', (_name, said, why) => {
     expect(gateScreen(said, facts).join('\n')).toMatch(why);
   });

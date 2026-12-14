@@ -229,7 +229,8 @@ jobs:
           node scripts/social/judge-drafts.mjs --pass 1 --summary "$RUNNER_TEMP/judge-summary.md" \
             --judged-out "$RUNNER_TEMP/judged.json" --reasons-out "$RUNNER_TEMP/judge-reasons.json" "${FILES[@]}"
 
-      # One rewrite pass, given the judge's written reasons (#6890). Claude token
+      # One rewrite pass, given the judge's written reasons (#6890). A planner's reel or carousel gets a new caption for
+      # the same pictures (scripts/social/captions/after-judge.mjs); other reels, carousels and stories none. Claude token
       # only, no signing key: this step writes `body` + `critique.rewrite` and
       # removes the stale judge record, and can never write a judge record.
       - name: Rewrite the captions the judge refused (once)
