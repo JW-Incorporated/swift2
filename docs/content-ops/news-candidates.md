@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 101
 
 ## Taylor Swift Marks 37th Birthday with Childhood Photo and Message for Fans
 
@@ -856,19 +856,3 @@ Stories: 103
 - summary: An opinion piece discusses Taylor Swift's right to wear a sweater, emphasizing that celebrities share the same freedoms in fashion choices as everyone else. The article highlights the normalcy of personal style in the public eye.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-same-wear-sweater-090337382.html
-
-## Taylor Swift's Living Room Combines Red and Wood for Timeless Style
-
-- first seen: 2026-12-11 09:29 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift features a unique living room design that skillfully combines red and wood elements. The design is highlighted as an example of timeless decor in a world of changing trends.
-- sources:
-  - [unverified] Yahoo — https://shopping.yahoo.com/home-garden/home-decor/articles/taylor-swifts-anti-trend-living-070000749.html
-
-## Travis Kelce and Taylor Swift praised for Ohio mansion dispute resolution
-
-- first seen: 2026-12-11 09:29 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce and Taylor Swift are receiving praise for their approach in resolving a dispute regarding an Ohio mansion. Their handling of the situation has garnered positive attention in the media.
-- sources:
-  - [unverified] Akron Beacon Journal — https://www.beaconjournal.com/story/news/2026/12/11/taylor-swift-travis-kelce-bratenahl-ohio-home-plans-praise-neighbors/93176187007/
