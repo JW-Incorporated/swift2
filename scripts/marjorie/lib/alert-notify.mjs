@@ -63,6 +63,7 @@ export const HANDLER_CLASS = new Map([
   ['fb-export-due', 'human-action'],
   ['knowledge-stale', 'redispatch'],
   ['lane-quiet', 'redispatch'],
+  ['format-planner', 'redispatch'],
   ['reel-planner', 'redispatch'],
 ]);
 

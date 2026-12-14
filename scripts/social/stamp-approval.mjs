@@ -22,6 +22,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { contentHash, signApproval } from './lib/queue.mjs';
+import { unprovenJudge } from './lib/made-by.mjs';
 import { hasOwnLane, reelApprovalProblem, shownStamp } from './lib/reel-item.mjs';
 
 /**
@@ -37,7 +38,7 @@ import { hasOwnLane, reelApprovalProblem, shownStamp } from './lib/reel-item.mjs
  */
 export function stampFiles(
   files,
-  { by, at, pr, message, sha, key, shown, root = process.cwd(), readFileImpl = readFileSync, writeFileImpl = writeFileSync } = {},
+  { by, at, pr, message, sha, key, judgeKey = '', shown, root = process.cwd(), readFileImpl = readFileSync, writeFileImpl = writeFileSync } = {},
 ) {
   if (!SOCIAL_APPROVERS.includes(by)) {
     return {
@@ -60,7 +61,7 @@ export function stampFiles(
     const raw = readFileImpl(absPath, 'utf8');
     const item = JSON.parse(raw);
     const reel = hasOwnLane(item) ? shownStamp(item, shown ?? null) : null;
-    const problem = reel && reelApprovalProblem(item, { ...reel, by, at });
+    const problem = reel && (reelApprovalProblem(item, { ...reel, by, at }) ?? unprovenJudge(item, { key: judgeKey, file: path.basename(file) }));
     if (problem) return { ok: false, reason: `refused — ${problem}; ${relPath} not stamped`, stamped };
     const approvalWithoutSig = { v: 3, ...reel, by, at, pr, sha, message, contentHash: contentHash(item) };
     const approval = { ...approvalWithoutSig, sig: signApproval(approvalWithoutSig, key) };

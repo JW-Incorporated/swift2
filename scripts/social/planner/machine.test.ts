@@ -115,6 +115,15 @@ describe('the alarm', () => {
     expect(problems({ made: [], ledger: row('2026-12-18T10:00:00Z', 'false -> true') })).toBe('');
     expect(problems({ made: [], ledger: [row('2026-12-10T10:00:00Z', '(unset) -> true'), row('2026-12-18T10:00:00Z', '(unset) -> true', 'OTHER_ENABLED')].join('\n') })).toMatch(/No reel/);
   });
+  it('says in plain words that nothing takes its reels, and does not also complain that none was made', () => {
+    const said = problems({ made: [], nobody: 'no reel can become a draft now: SOCIAL_VIDEO_ENABLED is off' });
+    expect(said).toMatch(/switched on, but nothing takes its reels.*SOCIAL_VIDEO_ENABLED is off.*switching-on\.md/);
+    expect(said).not.toMatch(/No reel was made/);
+    expect(read('scripts/watchdog/check-reel-planner.mjs')).toContain('nobody: noReceiver()');
+  });
+  it('counts the four days anew when whoever takes the reels was switched on', () => {
+    for (const name of ['SOCIAL_FORMAT_PLANNER_ENABLED', 'SOCIAL_VIDEO_ENABLED']) expect(problems({ made: [], ledger: `| 2026-12-18T10:00:00Z | ${name} | (unset) -> true | x |` })).toBe('');
+  });
   it('speaks when fewer than thirty days of scripts are left', () => {
     const used = Object.keys(CLUE_SCRIPTS).slice(0, -4).map((id) => ({ id: `${id}-2026`, date: '2026-12-01' }));
     expect(cluesLeft(used, now)).toBe(4);

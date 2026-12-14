@@ -120,6 +120,7 @@ describe('isFounderFacing', () => {
       'knowledge-stale',
       'workflow-failed-last-2-runs',
       'lane-quiet',
+      'format-planner',
       'reel-planner',
     ];
     for (const key of keys) expect(HANDLER_CLASS.get(key)).toBeTruthy();

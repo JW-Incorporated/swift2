@@ -7,7 +7,7 @@
 | Kind | Words | Planned for, sent until |
 |---|---|---|
 | `day`, "On this day" | Headline, date and summary of an archive story that happened on this very day of an earlier year, copied. Only stories a carousel may use | 08:00 to 12:00 UTC, sent until 16:00 UTC |
-| `pick`, "This or that" | One of the questions in `PICK_LINES` and the names of two eras. Readers answer with a reply | 08:00 to 20:00 UTC, sent until midnight UTC |
+| `pick`, "This or that" | A question, plain (`PICK_LINES`) or with a song or a thing of both eras (`questionsFor` in `lib/story-picks.mjs`), and the names of the two eras. Readers answer with a reply | 08:00 to 20:00 UTC, sent until midnight UTC |
 
 **Why these hours.** 08:00 UTC is midnight in California (1 am in summer). Before that it is still the day before in America, and an "on this day" that goes out late shows a stale date for most of the next day there (16:00 UTC is 11 am to noon in New York). `validateStoryItem` refuses other hours, and `STORY_HOURS` in `lib/story-item.mjs` is the one place that holds all three limits per kind. The poster runs around the clock, about every 30 minutes (checked 2026-12-13: 400 runs in 8 days, every hour of every day). After a busy run or a retry a story can still go out later than planned, but never after its end: the lane (before it starts), the outlet (again right before the publish) and the poster all read it from the signed `expiresAt`. A story that is over is retired unsent, and one whose answer was lost is `unconfirmed` and never sent again. The day it belongs to (one a day, the week, the look-back) stays the UTC day of `scheduledAt`.
 
@@ -38,7 +38,7 @@ The plan for reels ([`reels.md`](reels.md), "Open decision for the owner") holds
 
 - One a day, `stories.maxPerPlatformPerWeek` (now 5, never over 7) from Monday to Sunday, UTC. A story counts for the day it is for, also when it was settled after midnight.
 - Last in a run, after photo, reel and carousel, one piece per run. On a busy day a story can miss its day; then it is never sent.
-- `SOCIAL_STORIES_ENABLED` exactly `"true"`, and `story` in `media.allowedKinds`.
+- `SOCIAL_STORIES_ENABLED` exactly `"true"`, and `story` in `media.allowedKinds`. Order: [`switching-on.md`](switching-on.md).
 - An approved story that missed its day becomes a `failed` record, and the run reports it. Do not queue stories while the switch is off.
 - A story nobody approved is taken out of the queue when its day is over, without a record or an alarm. The run log has one line.
 

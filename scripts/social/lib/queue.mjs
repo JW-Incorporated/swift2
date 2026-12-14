@@ -13,6 +13,7 @@ import { VIDEO_PREFIX, posterOf } from './video-item.mjs';
 import { REEL_POSTER_PREFIX, SHOWN, hasOwnLane, isReelItem, reelApprovalProblem, reelSignedFields } from './reel-item.mjs';
 import { CAROUSEL_PREFIX, carouselSignedFields, isCarouselItem } from './carousel-item.mjs';
 import { isStoryItem, STORY_PREFIX } from './story-item.mjs';
+import { madeBySignedFields, plannerMade } from './made-by.mjs';
 
 /** The live site origin queued media paths are resolved against — the
  * single export both post-queue.mjs (publishing) and approval-prompt.mjs
@@ -560,6 +561,7 @@ export function contentHashPayload(item) {
     ...(isReelItem(item) ? { reel: reelSignedFields(item) } : {}),
     ...(isCarouselItem(item) ? { carousel: carouselSignedFields(item) } : {}),
     ...(isStoryItem(item) ? { story: carouselSignedFields(item) } : {}),
+    ...(plannerMade(item) ? madeBySignedFields(item) : {}),
   };
 }
 

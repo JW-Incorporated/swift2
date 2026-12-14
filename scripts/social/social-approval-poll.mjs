@@ -82,6 +82,7 @@ import { appendRows, capReason, classifyTarget, groupTargets, isoWeek, pillarOf 
 import { approvalStatus, isV4Stamp } from './lib/queue.mjs';
 import { reelEntries } from './lib/reel-approval.mjs';
 import { hasOwnLane, reelApprovalProblem, shownStamp } from './lib/reel-item.mjs';
+import { unprovenJudge } from './lib/made-by.mjs';
 import { REEL_APPROVERS } from './lib/reel-policy.mjs';
 import { isQueueJson, makeGitState, parseJson, short, stampHealth } from './lib/stamp-health.mjs';
 import { confirmRejection } from './lib/reject-confirm.mjs';
@@ -1331,7 +1332,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
           continue;
         }
 
-        const result = stampFiles([key], { by: c.approver, at: nowIso, pr, message: anchor.messageId, shown: shownOn.get(anchor.messageId), sha: headSha, key: approvalKey });
+        const result = stampFiles([key], { by: c.approver, at: nowIso, pr, message: anchor.messageId, shown: shownOn.get(anchor.messageId), sha: headSha, key: approvalKey, judgeKey: process.env.SOCIAL_JUDGE_KEY });
         if (!result.ok) {
           console.error(`::error::social-approval-poll: ${result.reason}`);
           writeFileSync(absPath, raw);
@@ -1383,7 +1384,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
         const own = classified.get(relPath);
         if (hasOwnLane(item) && (own?.action === 'approve' || header?.action === 'approve' || misplaced.has(relPath))) {
           const at = new Date().toISOString();
-          const always = reelApprovalProblem(item, { ...shownStamp(item), by: REEL_APPROVERS[0], at });
+          const always = reelApprovalProblem(item, { ...shownStamp(item), by: REEL_APPROVERS[0], at }) ?? unprovenJudge(item, { key: process.env.SOCIAL_JUDGE_KEY, file: path.basename(relPath) });
           const why = always ?? (own?.action === 'approve' ? null : misplaced.get(relPath) ?? reelApprovalProblem(item, { v: 5, by: REEL_APPROVERS[0], at }));
           if (why) {
             problems.push({ path: relPath, why });
@@ -1434,7 +1435,7 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
         }
         const allStamped = [];
         for (const { by, message, files } of groups.values()) {
-          const result = stampFiles(files, { by, at: nowIso, pr, message, shown: shownOn.get(message), sha: headSha, key: approvalKey });
+          const result = stampFiles(files, { by, at: nowIso, pr, message, shown: shownOn.get(message), sha: headSha, key: approvalKey, judgeKey: process.env.SOCIAL_JUDGE_KEY });
           if (!result.ok) {
             console.error(`::error::social-approval-poll: ${result.reason}`);
             continue;

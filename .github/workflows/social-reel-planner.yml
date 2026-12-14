@@ -17,7 +17,9 @@
 # second one. That is decided before anything is installed.
 #
 # OFF unless the repo variable SOCIAL_REEL_PLANNER_ENABLED is exactly `true`, for
-# the cron, the clock and `make` by hand alike. Two modes by hand need no switch:
+# the cron, the clock and `make` by hand alike. Even then it makes nothing while no
+# reel could become a draft (planner/receiver.mjs): the piece would be lost. What to
+# switch on, in which order: docs/social/switching-on.md. Two modes by hand need no switch:
 # `plan` prints the plan and makes nothing; `rehearse` makes one piece and only
 # uploads it, and is not remembered. `rehearse` also runs on a branch, so a change can be filmed before
 # it is merged: the job only reads and knows no secret. This repo is public, so anyone with a GitHub
@@ -76,6 +78,9 @@ jobs:
       MODE: ${{ inputs.mode || 'make' }}
       KIND: ${{ inputs.kind || 'any' }}
       DAY: ${{ inputs.mode == 'rehearse' && inputs.date || '' }}
+      # Who takes a finished reel: without both, nothing is filmed.
+      SOCIAL_FORMAT_PLANNER_ENABLED: ${{ vars.SOCIAL_FORMAT_PLANNER_ENABLED }}
+      SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-repo

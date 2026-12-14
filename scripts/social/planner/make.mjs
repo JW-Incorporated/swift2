@@ -4,7 +4,7 @@
 //   node scripts/social/planner/make.mjs --out <dir> [--work <dir>] [--today 2026-12-14] [--ahead 1]
 //     [--most 1] [--minutes 40] [--feed file.json] [--memory file.json|none] [--kind clue] [--look] [--must]
 //   --look: only say whether something is due, and write `due` for the workflow
-//   --must: making nothing is an error, for a rehearsal
+//   --must: a rehearsal. Making nothing is an error, and nobody has to be there to take the piece (receiver.mjs)
 import { createHash } from 'node:crypto';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -20,6 +20,7 @@ import { addDays, dayFrom, limits } from './due.mjs';
 import { readMemory, reelIdOf } from './memory.mjs';
 import { makePlan } from './plan.mjs';
 import { readMix } from './mix.mjs';
+import { noReceiver } from './receiver.mjs';
 import { queueItem } from './record.mjs';
 import { offScreen } from './topics.mjs';
 import { loadWorld, newsOrNone, readFeed } from './world.mjs';
@@ -101,6 +102,12 @@ async function main() {
     minutes: { type: 'string', default: '40' }, feed: { type: 'string' }, memory: { type: 'string' }, kind: { type: 'string' }, look: { type: 'boolean', default: false }, must: { type: 'boolean', default: false },
   } });
   if (!values.out && !values.look) throw new Error('--out <dir> is required');
+  const nobody = values.must ? null : noReceiver();
+  if (nobody) {
+    console.log(`Nothing is made: ${nobody}.`);
+    if (values.look && process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'due=false\n');
+    return;
+  }
   const started = Date.now();
   const today = dayFrom(values.today);
   const last = addDays(today, Number(values.ahead));

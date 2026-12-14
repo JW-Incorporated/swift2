@@ -5,6 +5,7 @@
 //
 // Leaf module: lib/queue.mjs imports it for the signed payload, so nothing here
 // may import the queue.
+import { plannerJudgeProblem } from './made-by.mjs';
 import { REEL_APPROVERS, REEL_PLAN_ACCEPTED } from './reel-policy.mjs';
 import { VIDEO_BOUNDS } from './video-library.mjs';
 
@@ -86,6 +87,8 @@ export function reelApprovalProblem(item, { v, by, at, ...approval }) {
     if (!REEL_APPROVERS.includes(by)) return `approved by "${by}", who cannot approve a ${noun}`;
     if (approval[field] !== hash(item)) return `the ${field} on the approved message ${field === 'video' ? 'is' : 'are'} not the ${field} of this ${noun}`;
   }
+  const unjudged = plannerJudgeProblem(item);
+  if (unjudged) return `a ${noun} made by the planner needs the independent judge: ${unjudged}`;
   return Date.parse(at) >= reelDeadline(item) ? `approved after the ${noun} had expired` : null;
 }
 

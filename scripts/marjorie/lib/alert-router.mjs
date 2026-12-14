@@ -113,6 +113,7 @@ const EXACT_TITLES = new Map([
   ['Watchdog: news pipeline holding every new item', 'news-pipeline-holding'],
   ['Watchdog: Facebook Page cross-post keeps failing', 'facebook-crosspost-failing'],
   ['Watchdog: the reel planner needs a look', 'reel-planner'],
+  ['Watchdog: the reel planner check itself fails', 'reel-planner'],
   // scripts/watchdog/check-social-engine.mjs; its own test fails when a title there has no row here.
   ['Watchdog: the reel engine check itself fails', 'reel-engine'],
   ['Watchdog: no reel published for 2 days although reels were due', 'reel-engine'],
@@ -126,6 +127,8 @@ const EXACT_TITLES = new Map([
   ]),
   ['Watchdog: we posted about a withdrawn or corrected story', 'withdrawn-story-posted'],
   ['Watchdog: the check for withdrawn stories itself fails', 'withdrawn-story-posted'],
+  ['Watchdog: the format planner needs a look', 'format-planner'],
+  ['Watchdog: the format planner check itself fails', 'format-planner'],
 ]);
 
 // The two dynamic rows (`${WF}`/`${LANE}` interpolated by watchdog.yml).

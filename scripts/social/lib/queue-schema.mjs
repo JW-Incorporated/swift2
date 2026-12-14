@@ -31,6 +31,7 @@ import { validateVideoItem } from './video-item.mjs';
 import { hasOwnLane, isReelItem, validateReelItem } from './reel-item.mjs';
 import { validateCarouselItem } from './carousel-item.mjs';
 import { isStoryItem, validateStoryItem } from './story-item.mjs';
+import { madeByIssues } from './made-by.mjs';
 
 /** Platforms the poster can actually publish to (post-queue.mjs's postOne). */
 export const PLATFORMS = ['x', 'instagram'];
@@ -404,6 +405,9 @@ export function isPlausibleCritiqueTotal(value) {
  * afterward — a permanent per-target deadlock, not a security hole.
  */
 export function findCritiqueIssues(item, { activeLessonIds = [] } = {}) {
+  // Before the exemption below: not even an approved photo may carry it.
+  const planned = madeByIssues(item);
+  if (planned) return planned;
   // A v4 tree-auto stamp is Tree approving its own draft — no human has
   // looked, so it must NEVER buy the "already approved" exemption: a tree-auto
   // draft still has to clear the full critique rubric like any unstamped one.

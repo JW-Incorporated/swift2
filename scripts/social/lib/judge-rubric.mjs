@@ -158,6 +158,7 @@ export function judgeEnforcement({ argv = [], env = {}, postedCount = 0 } = {}) 
   const key = env.SOCIAL_JUDGE_KEY ?? '';
   return {
     key,
+    approvePath,
     requireJudge: approvePath && key !== '',
     warning: approvePath && key === '' ? '::warning::judge not enforced: SOCIAL_JUDGE_KEY missing' : null,
     error: approvePath && postedCount === 0 ? 'check-drafts: social/posted/ is empty or unreadable on the approval path; refusing to run the history gates without history (failing closed).' : null,
