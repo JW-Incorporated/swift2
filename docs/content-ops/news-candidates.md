@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 97
 
 ## Taylor Swift Showcases 'Fairy Dust' Nails for the Holidays
 
@@ -199,15 +199,6 @@ Stories: 101
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74693972/all-the-celebs-at-taylor-swifts-birthday-nyc/
 
-## Taylor Swift Celebrates 37th Birthday in Ice-Blue Minidress
-
-- first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was seen wearing an ice-blue minidress while celebrating her 37th birthday with friends including Karlie Kloss and Lena Dunham.
-- sources:
-  - [unverified] E! News — https://news.google.com/rss/articles/CBMiqgFBVV95cUxOLWdhenhwVDNpTWM4S2ZhSTJwRGx0QUpmLUtLM3Y4Ulc0WHpfSDVfRjdqZDBDMzBaZ3FoRHl4Wi1VYmhtZXpadU1Lb0tIUU5nMkxOOFNuVGpOZnZiVHFPQ0VmUUtuSTdsSjhhY2pVZ0MxMTRoSTRKQ1puNUhnNmYwMTFHQWNGSmdoall5bERmUktJREtObkhnUG9rcC02WGg3d25ac3VIRWFNQQ?oc=5
-  - [established] People — https://people.com/taylor-swift-steps-out-in-ice-blue-minidress-for-37th-birthday-celebrates-in-nyc-12377449
-
 ## Taylor Swift Celebrates 37th Birthday in Ice Blue Prada Minidress
 
 - first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
@@ -217,6 +208,15 @@ Stories: 101
   - [unverified] Extra — https://extratv.com/2026/12/14/taylor-swift-celebrates-her-37th-birthday-with-her-a-list-girl-squad/
   - [unverified] Town & Country Magazine — https://www.townandcountrymag.com/leisure/arts-and-culture/a74696198/taylor-swift-37th-birthday-earrings/
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-celebrates-her-37th-124229553.html
+
+## Taylor Swift Celebrates 37th Birthday in Ice-Blue Minidress
+
+- first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was seen wearing an ice-blue minidress while celebrating her 37th birthday with friends including Karlie Kloss and Lena Dunham.
+- sources:
+  - [unverified] E! News — https://news.google.com/rss/articles/CBMiqgFBVV95cUxOLWdhenhwVDNpTWM4S2ZhSTJwRGx0QUpmLUtLM3Y4Ulc0WHpfSDVfRjdqZDBDMzBaZ3FoRHl4Wi1VYmhtZXpadU1Lb0tIUU5nMkxOOFNuVGpOZnZiVHFPQ0VmUUtuSTdsSjhhY2pVZ0MxMTRoSTRKQ1puNUhnNmYwMTFHQWNGSmdoall5bERmUktJREtObkhnUG9rcC02WGg3d25ac3VIRWFNQQ?oc=5
+  - [established] People — https://people.com/taylor-swift-steps-out-in-ice-blue-minidress-for-37th-birthday-celebrates-in-nyc-12377449
 
 ## Taylor Swift’s $1,995 Boots and Affordable Alternatives Found
 
@@ -831,35 +831,3 @@ Stories: 101
 - summary: Fashion critics have responded to Taylor Swift's bib mini dress, describing it as 'ill-fitting' and 'wrinkly' during a holiday dinner event. Opinions on her choice of outfit have sparked discussions in the fashion community.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/fashion-critics-react-taylor-swifts-135337501.html
-
-## Taylor Swift Spotted at Brittany Mahomes' Holiday Party
-
-- first seen: 2026-12-11 22:21 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen attending Brittany Mahomes' Chiefs holiday party, with new photos and videos shared from the event. The gathering included notable attendees and showcased festive moments.
-- sources:
-  - [unverified] Bleacher Report — https://bleacherreport.com/articles/25544184-taylor-swift-attends-brittany-mahomes-chiefs-holiday-party-new-photos-video
-
-## Taylor Swift Shows Excitement Over Gift at Chiefs’ WAGs Exchange
-
-- first seen: 2026-12-11 22:21 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Footage from a recent Chiefs’ WAGs white elephant exchange features Taylor Swift expressing joy over a received gift. The moment highlights her playful side during the event.
-- sources:
-  - [established] People — https://people.com/taylor-swift-is-adorably-excited-about-her-gift-in-footage-from-chiefs-wags-white-elephant-exchange-12367933
-
-## Claire Kittle Shares Excitement Meeting Taylor Swift
-
-- first seen: 2026-12-11 22:21 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Claire Kittle, wife of NFL player George Kittle, expressed her amazement after meeting Taylor Swift for the first time. This encounter highlights Swift's influence and the excitement she generates among fans and athletes alike.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/interviews/articles/george-kittle-wife-claire-reveals-215926546.html
-
-## Taylor Swift Attends Chiefs WAGs Christmas Party with Brittany Mahomes
-
-- first seen: 2026-12-11 22:21 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted at the Chiefs WAGs Christmas Party alongside pregnant Brittany Mahomes, drawing attention to their appearance together. The event featured notable figures from the Chiefs community.
-- sources:
-  - [unverified] E! News — https://www.eonline.com/news/1438779/taylor-swift-attends-brittany-mahomes-chiefs-wags-christmas-party-photos
