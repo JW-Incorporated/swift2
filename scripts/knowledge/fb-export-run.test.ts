@@ -28,12 +28,12 @@ const group = { slug: 'group-a', label: 'Group A', groupId: '123' };
 
 describe('Facebook cadence selection', () => {
   const groups = ['a', 'b', 'c', 'd', 'e'].map((slug) => ({ slug }));
-  it('runs the configured top three daily and every other group weekly', () => {
+  it('runs the configured groups daily and every other group weekly', () => {
     expect(selectCadenceGroups(groups, 'daily', ['a', 'c', 'e']).map((g) => g.slug)).toEqual(['a', 'c', 'e']);
     expect(selectCadenceGroups(groups, 'weekly', ['a', 'c', 'e']).map((g) => g.slug)).toEqual(['b', 'd']);
   });
-  it('refuses anything but exactly three configured slugs', () => {
-    expect(() => selectCadenceGroups(groups, 'daily', ['a', 'b'])).toThrow(/exactly three/);
+  it('refuses no slug and an unknown slug', () => {
+    for (const slugs of [[], ['a', 'nobody']]) expect(() => selectCadenceGroups(groups, 'daily', slugs)).toThrow(/configured group slugs/);
   });
 });
 

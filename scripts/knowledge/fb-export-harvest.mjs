@@ -68,7 +68,9 @@ export function buildHarvestedHtml(title, units) {
       const commentCount = Number.isInteger(unit.commentCount)
         ? `<span data-llfb-comments>${unit.commentCount} comments</span>`
         : '';
-      return `<div role="article" data-posinset="${unit.position}">${permalink}${reactionCount}${commentCount}${unit.html}</div>`;
+      // For ./fb-lively-posts.mjs; the parser of the export does not read it.
+      const posted = typeof unit.ownTimestamp === 'string' ? ` data-llfb-posted="${escapeHtml(unit.ownTimestamp)}"` : '';
+      return `<div role="article" data-posinset="${unit.position}"${posted}>${permalink}${reactionCount}${commentCount}${unit.html}</div>`;
     })
     .join('\n');
   return `<!doctype html>\n<html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title></head><body>\n${articles}\n</body></html>\n`;

@@ -732,6 +732,21 @@
     return null;
   }
 
+  // Live shape since December 2026: the time is drawn without text or label, so timestampLinks
+  // cannot know it. It is the first link after the author that shows no words, and it goes to
+  // "/?..." until it is hovered. Only that one: a link further down can belong to a shared post.
+  function blankTimeLink(region, before) {
+    const author = findAuthor(region, before)?.el;
+    if (!author) return null;
+    const first = [...region.scope.querySelectorAll('a[href]')].find((a) =>
+      region.inRegion(a) && follows(author, a) && (!before || follows(a, before)) && !squash(a.textContent) && !a.getAttribute('aria-label'),
+    );
+    return first?.getAttribute('href').startsWith('/?') ? first : null;
+  }
+
+  const hoverTries = new WeakMap();
+  const MAX_HOVER_TRIES = 3;
+
   // Facebook leaves live timestamp hrefs as "/" until interaction. Focus and hover every visible
   // post timestamp, then yield once so React can replace the lazy href before capture reads it.
   async function resolveVisiblePermalinks(doc, win) {
@@ -743,7 +758,12 @@
     for (const unit of units.filter(visible)) {
       const region = postRegion(unit);
       const message = [...region.scope.querySelectorAll(MESSAGE_SELECTOR)].find(region.inRegion);
-      for (const anchor of timestampLinks(region, message)) {
+      const blank = blankTimeLink(region, message);
+      const tries = blank ? (hoverTries.get(blank) ?? 0) : 0;
+      if (blank) hoverTries.set(blank, tries + 1);
+      const links = timestampLinks(region, message);
+      if (blank && tries < MAX_HOVER_TRIES && !links.includes(blank)) links.push(blank);
+      for (const anchor of links) {
         anchor.focus?.({ preventScroll: true });
         for (const type of ['pointerover', 'mouseover', 'mouseenter'])
           anchor.dispatchEvent(new win.MouseEvent(type, { bubbles: true }));
