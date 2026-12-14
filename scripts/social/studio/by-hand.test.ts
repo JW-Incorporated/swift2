@@ -116,6 +116,8 @@ const claimOf = (reel: Reel, match: object) =>
 
 it('never calls a single stretch a blank space: that is the name of the whole map', () => {
   const said = Object.values(OWNER_ONLY_REELS).flatMap(({ texts }) => texts);
+  const titles = [timeline(), ...Object.values(SERIES)].map(({ title }) => title);
+  expect(titles.filter((title) => /blank space/i.test(title))).toEqual([]);
   expect(said.filter((line) => /blank space/i.test(line))).toEqual([
     'Blank Spaces, named after the song.',
   ]);
@@ -168,6 +170,44 @@ it('stands every line about her private life on a count, or on a story listed fo
       ),
     ),
   ).toMatch(/"Two years" has no proof/);
+});
+
+it('refuses a line about her private life that lost its claims', () => {
+  const { lifted, bare } = OWNER_ONLY_REELS['blank-spaces'];
+  const counted = lifted.filter((line) => !bare.includes(line));
+  expect(counted).toHaveLength(4);
+  for (const line of counted)
+    expect(
+      check(
+        changed((r) => {
+          const at = r.text.find(({ lines }: Reel) => lines.join(' ').replaceAll('*', '') === line);
+          delete at.claims;
+        }),
+      ),
+    ).toContain(`"${line}" has no claim behind it`);
+});
+
+it('opens, stops and lists only where the exception says', () => {
+  for (const [scene, key, why] of [
+    ['joe', 'first', 'stops at'],
+    ['rows', 'from', 'lists the chapters from'],
+  ] as const)
+    for (const id of ['rel-jonas', 'rel-kennedy', 'single-2016'])
+      expect(check(changed((r) => void (r.scenes[scene][key] = id)))).toContain(
+        `scene "${scene}" ${why} ${id}`,
+      );
+});
+
+it('counts calendar months as the label on the site does, from both ends', () => {
+  const his = archive.chapters.get('rel-hiddleston') as object;
+  const moved = (dates: object) => {
+    const chapters = new Map(archive.chapters).set('rel-hiddleston', { ...his, ...dates } as never);
+    return reelFindings(timeline(), { ...archive, chapters }, { byHand: true }).join();
+  };
+  expect(moved({})).toBe('');
+  expect(moved({ start: '2016-06-30', end: '2016-09-01' })).toBe('');
+  expect(moved({ start: '2016-05-31' })).toMatch(/rel-hiddleston has 4 months/);
+  expect(moved({ end: '2016-08-31' })).toMatch(/rel-hiddleston has 2 months/);
 });
 
 describe('the planner', () => {

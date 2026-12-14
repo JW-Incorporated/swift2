@@ -38,7 +38,10 @@ export function byHandFindings(reel) {
         found.push(`a claim names ${chapter}`);
   // What is said of her private life is counted from the chapters of the site, and from nothing the timeline brings along.
   for (const item of reel.text) {
-    if (!allowed.lifted.includes(lineOf(item))) continue;
+    const line = lineOf(item);
+    if (!allowed.lifted.includes(line)) continue;
+    if (!item.claims?.length && !allowed.bare.includes(line))
+      found.push(`"${line}" has no claim behind it`);
     for (const { says, story, fact, count } of item.claims ?? [])
       if (!fact && !count && !Object.hasOwn(allowed.stories, story))
         found.push(`"${says}" has no proof`);

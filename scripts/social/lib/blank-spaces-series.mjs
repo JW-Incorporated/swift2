@@ -55,7 +55,7 @@ export const HIDDLESTON_SOURCES = [
  * `turn`, `crumb`: the words, each `{ lines, size?, claims? }`. `next`: the chapter the crumb speaks of, the one
  * that follows on the bar.
  * `sources`: what stands behind the dates of a chapter the site gives no source for.
- * `films`: sha256 of each finished file that may be queued; a new render adds its own.
+ * `films`: sha256 of each finished file that may be queued; a new render adds its own. `retired`: those that may not any more.
  */
 export const SERIES = Object.freeze({
   'blank-spaces-rel-gyllenhaal': {
@@ -96,7 +96,8 @@ export const SERIES = Object.freeze({
         { name: 'Entertainment Tonight', url: 'https://www.etonline.com/taylor-swifts-dating-history-a-timeline-of-her-most-famous-relationships-207470', says: 'the dates' },
       ],
     },
-    films: ['34916d053a53fca3f40824f078442806b9714ca0ba0634069e4c846e18b6d2de', '9fb96c05b6b79ecfdb2f3bcf9a4c8b5f298d308d6f2f603949446a258154c349', '44463ea85a034e8554f6c316de687632b70dcfeb16a1ddee76e0927cd369fa81', '21fda29a5a5456aa4156747fd5807532b53f0c1c3855ea559bd664c636e5a0b5'],
+    films: ['34916d053a53fca3f40824f078442806b9714ca0ba0634069e4c846e18b6d2de'],
+    retired: ['9fb96c05b6b79ecfdb2f3bcf9a4c8b5f298d308d6f2f603949446a258154c349', '44463ea85a034e8554f6c316de687632b70dcfeb16a1ddee76e0927cd369fa81', '21fda29a5a5456aa4156747fd5807532b53f0c1c3855ea559bd664c636e5a0b5'],
   },
   'blank-spaces-rel-harris': {
     title: 'The song with the fake name',
@@ -144,7 +145,8 @@ export const SERIES = Object.freeze({
         { name: 'CBS News', url: 'https://www.cbsnews.com/news/calvin-harris-confirms-taylor-swift-split', says: 'he confirmed the end himself on June 2, 2016' },
       ],
     },
-    films: ['336294e84dbb363d49a6a55a10c601d03da3d995898fb85d9e3a13a89cfc0894', '1ecd67be365219494b09358311222da299683f63307c386de8bd819f0b82e9d7', '5d912c2acf735dca43734390d0c126396d615e4e717f57f33e53368e983007a2', '7729496316e96a18a62d66a7ac38a8622bd1c2d53a855b7937d4590db3b59916'],
+    films: ['336294e84dbb363d49a6a55a10c601d03da3d995898fb85d9e3a13a89cfc0894'],
+    retired: ['1ecd67be365219494b09358311222da299683f63307c386de8bd819f0b82e9d7', '5d912c2acf735dca43734390d0c126396d615e4e717f57f33e53368e983007a2', '7729496316e96a18a62d66a7ac38a8622bd1c2d53a855b7937d4590db3b59916'],
   },
   'blank-spaces-rel-alwyn': {
     title: 'The one that does not fit on the screen',
@@ -195,7 +197,8 @@ export const SERIES = Object.freeze({
         { name: 'Entertainment Tonight', url: 'https://www.etonline.com/joe-alwyn-breaks-his-silence-on-taylor-swift-breakup-i-have-made-peace-with-that-227482', says: 'his own words to The Times: over six and a half years; the end reported on April 8, 2023' },
       ],
     },
-    films: ['6a10c4d2ea447105bec6582ff5defda6a169e2421a7c58e9d43e4ff125d8090d', '029d27bed935dd7107d20a1786cf649ef2533f0de22c82bd037c164cf5de0ff3', 'd1fd1fd49fefbcdb9016f3086346998bd7e4893f4d015cd4a643723eae0a4384', 'a4bd8294b8bbdb8b5f0a8b83cb1a4496a0b62662c9829aa721862b2471674253'],
+    films: ['6a10c4d2ea447105bec6582ff5defda6a169e2421a7c58e9d43e4ff125d8090d'],
+    retired: ['029d27bed935dd7107d20a1786cf649ef2533f0de22c82bd037c164cf5de0ff3', 'd1fd1fd49fefbcdb9016f3086346998bd7e4893f4d015cd4a643723eae0a4384', 'a4bd8294b8bbdb8b5f0a8b83cb1a4496a0b62662c9829aa721862b2471674253'],
   },
 });
 
@@ -222,7 +225,7 @@ const wordsOf = ({ hook, bar, card, turn, crumb }) => [
 ];
 
 /** The exception of one series reel, in the form of lib/owner-only-reels.mjs. */
-export const seriesException = ({ chapter, next, name, track, seed, photos, hook, sources, films, ...words }) => ({
+export const seriesException = ({ chapter, next, name, track, seed, photos, hook, sources, films, retired, ...words }) => ({
   track,
   seed,
   tells: [...new Set([...hook, words.bar, words.card, words.turn, words.crumb].flatMap(({ claims = [] }) => claims.flatMap(({ story }) => story ?? [])))],
@@ -233,6 +236,8 @@ export const seriesException = ({ chapter, next, name, track, seed, photos, hook
   sources,
   texts: wordsOf({ hook, ...words }),
   lifted: [plain(words.bar.lines)],
+  bare: [plain(words.bar.lines)],
   hook: hook.map(({ lines }) => plain(lines)).join(' '),
   films,
+  retired,
 });
