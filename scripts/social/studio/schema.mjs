@@ -91,6 +91,7 @@ const claim = either((value) => {
     return object({ says, clue: story, at: oneOf(['plant', 'payoff', 'words', 'gap']) });
   if (value?.weekTo !== undefined) return object({ says, weekTo: calendarDay });
   if (value?.on !== undefined) return object({ says, story, on: calendarDay });
+  if (value?.chapter !== undefined) return object({ says, story, chapter: story });
   if (value?.from !== undefined)
     return object({
       says,
@@ -123,6 +124,7 @@ const words = object(
     step: number(0, 1),
     fade: number(0.01, 2),
     hard: flag,
+    still: flag,
     plate: flag,
     claims: list(claim, 1, 4),
   },

@@ -2,8 +2,8 @@
 // is easy to see. scripts/watchdog/approval-policy-check.mjs compares them, and
 // SOCIAL_APPROVERS, with docs/decisions.md every day.
 
-/** The owner's answer to the plan in docs/social/reels.md, for every format below. False: none of them can be approved by anyone. */
-export const REEL_PLAN_ACCEPTED = false;
+/** The owner's answer to the plan in docs/social/reels.md, for every format below: yes, 2026-12-14. False: none of them can be approved by anyone. */
+export const REEL_PLAN_ACCEPTED = true;
 /** So many of each format the owner approves himself before Tree may. Counted apart: his yes to reels says nothing about carousels. */
 export const OWNER_APPROVES_FIRST = { reel: 5, carousel: 3, story: 5 };
 /**

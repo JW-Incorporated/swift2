@@ -1,0 +1,64 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "extraSlot": "news",
+  "mediaKind": "photo",
+  "photoId": "fearless-inglewood-2023-2-ig45",
+  "media": [
+    "/social/library/photos/taylor-fearless-inglewood-2023-2-ig45.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_Fearless_Set_Era_(53108836472).jpg",
+  "altText": [
+    "Taylor Swift in a gold fringed mini dress singing into a microphone during the Fearless set of the Eras Tour, Inglewood 2023, lit by a single spotlight."
+  ],
+  "scheduledAt": "2026-12-14T14:30:00Z",
+  "campaign": "heartbeat:event-news:taylor-37th-birthday-wish-2026-12-14",
+  "body": "i'm so soft over the fact that Taylor spent her own 37th birthday thinking about us 🥹\n\nshe posted a throwback on her Story and wrote: \"Thank you so much for the birthday wishes!! I love you guys – happy holidays – my wish is that someone makes you feel as special as you've made me feel today.\"\n\nand because the universe clearly loves a 13, Travis scored his 107th career touchdown that same Sunday and locked in his 13th straight season with 50+ catches. on December 13!! the Chiefs posted \"Something about the number 13.\" and honestly, yes.\n\nhappy birthday Taylor, we love you right back.\n\n📷 Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\nlonglivets.com/?utm_source=instagram&utm_medium=social&utm_campaign=news",
+  "why": "Event: Taylor's 37th-birthday Instagram Story (Sun Dec 13 2026), a childhood throwback photo captioned \"Thank you so much for the birthday wishes!! I love you guys – happy holidays – my wish is that someone makes you feel as special as you've made me feel today.\"; same day Travis Kelce scored his 107th career TD and hit a 13th consecutive 50+ reception season, which the Chiefs marked with \"Something about the number 13. Congratulations, @tkelce.\" (intake #7759). Sources: HELLO! (hellomagazine.com/us/940644, fetched), Yahoo/Daily Mail 37th-birthday coverage. Photo is eventPhoto (2023 Eras Tour), credited in caption. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "Gush-first reaction to her birthday message with her exact words, then the dated 107th-TD and 13-on-the-13th detail that makes the day click. The credited 2023 Eras Tour photo supports the post without being its argument.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-14T13:21:38.708Z",
+      "bodyHash": "sha256:3e013b7465336fdcbe6ae40577ff74a28f30a812eb714a5f11f411a5c1c38958",
+      "sig": "eff78230fd921ffa3fbf980f8cfbf8c81f75a53b9b285e62648b7fb1f961e09f"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-14T13:22:30.793Z",
+    "pr": 7760,
+    "message": "social-tree-approve run 49296065579",
+    "contentHash": "sha256:f29f888a736a419d19d2e5f84377e702e5d4cce955909239fa892e714447c5e2",
+    "mediaDigest": "sha256:862c2e6d8ecbe2a7462c7c4639e0b66793b40a8e55646701f1109d5448f1d461",
+    "sig": "hmac-sha256:dddda1b0c9386060e18a0c85f5cca93f5276f061030a9c1ff7a9afb9998d8ed5"
+  },
+  "postedAt": "2026-12-14T14:46:33.119Z",
+  "platformPostId": "17901512094684178",
+  "url": "https://www.instagram.com/longlivetscom/",
+  "facebookPostId": "1165693196635001_122127615363407187",
+  "facebookUrl": "https://www.facebook.com/1165693196635001_122127615363407187"
+}

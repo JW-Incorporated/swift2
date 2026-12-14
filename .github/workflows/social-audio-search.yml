@@ -1,0 +1,40 @@
+# Asks Instagram which songs of its licensed music library our account may use
+# on a reel (scripts/social/search-ig-audio.mjs). Read only: it posts nothing.
+#
+# Manual only. RETIRE WHEN the question is answered and reels pick songs themselves.
+name: social-audio-search
+
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: "Search words, separated by commas"
+        type: string
+        default: "Taylor Swift, Cruel Summer, Cardigan, The Fate of Ophelia"
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: social
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: npm ci --ignore-scripts --silent
+      - name: Search
+        env:
+          QUERIES: ${{ inputs.queries }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          IFS=',' read -ra words <<< "$QUERIES"
+          node scripts/social/search-ig-audio.mjs "${words[@]}"

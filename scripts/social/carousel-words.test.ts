@@ -17,6 +17,7 @@ import { loadArchive } from './links/stories.mjs';
 import { contentHash, mediaUrlFor } from './lib/queue.mjs';
 import { mergeParams } from './lib/strategy-params.mjs';
 import { evaluateGate } from './tree-approve-gate.mjs';
+import { treeReelRefusal } from './lib/reel-approval.mjs';
 
 const issues = (item: unknown, change: (a: ReturnType<typeof archive>) => unknown = () => {}) => {
   const a = archive();
@@ -220,10 +221,11 @@ describe('the draft gates', () => {
     expect(gate({ mediaKind: 'photo', claims: [] })).toContain('only the owner may approve that');
     expect(gate({ mediaKind: 'photo' })).not.toContain('only the owner may approve that');
   });
-  it('Tree may not approve a carousel, and its slides come from the LFS host', () => {
+  it('the first carousels are the owner\'s, and its slides come from the LFS host', () => {
     const q = 'social/queue/carousel-first-nights.json';
     const result = evaluateGate({ actor: 'x', pr: {}, commitAuthors: [], changes: [{ path: q, status: 'A', mode: '100644', size: 10 }], drafts: { [q]: carouselItem() } } as never);
-    expect(result.problems.join('\n')).toContain('a carousel is not approved');
+    expect(result.problems.join('\n')).not.toContain('a carousel is not approved');
+    expect(treeReelRefusal({ kind: 'carousel', posted: [], key: 'k', judgeKey: 'j' } as never)).toEqual({ wait: true, reason: expect.stringContaining('he approves the first 3 carousels') });
     expect(mediaUrlFor(carouselItem().media[0])).toContain('media.githubusercontent.com');
   });
 });

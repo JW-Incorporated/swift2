@@ -194,7 +194,7 @@ function textAt(item, i, beat, { calm, beats }) {
     parts: Array.from({ length: words }, (_, n) =>
       item.hard ? 1 : snappy((spoken - n * (item.step ?? 0)) / 0.45),
     ),
-    drift: 1 + 0.02 * local,
+    drift: item.still ? 1 : 1 + 0.02 * local,
   };
 }
 

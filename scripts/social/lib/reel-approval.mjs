@@ -8,6 +8,7 @@ import { MEDIA_BASE_URL, approvalStatus } from './queue.mjs';
 import { slidePictureName, validateCarouselItem } from './carousel-item.mjs';
 import { downloadSlides } from './carousel-pictures.mjs';
 import { REEL_TARGETS, SHOWN, hasOwnLane, reelAssetName, reelDeadline, validateReelItem } from './reel-item.mjs';
+import { ownerOnlyReel } from './owner-only-reels.mjs';
 import { OWNER_APPROVES_FIRST, REEL_APPROVERS, REEL_PLAN_ACCEPTED } from './reel-policy.mjs';
 import { downloadReel } from './reel-store.mjs';
 import { validateStoryItem } from './story-item.mjs';
@@ -60,11 +61,13 @@ export function ownerApproved(record, key) {
  * Null when Tree may approve a piece of this `kind` now, else `{ reason, wait }`; `wait` = nothing is wrong, it is
  * the owner's turn. `posted` are the records of social/posted on main. A piece on three platforms counts once, and only for its own format.
  */
-export function treeReelRefusal({ kind = 'reel', claims = false, posted, key, judgeKey }) {
+export function treeReelRefusal({ kind = 'reel', claims = false, ownerOnly = false, posted, key, judgeKey }) {
   if (!REEL_PLAN_ACCEPTED) return { wait: false, reason: `a ${kind} is not approved by this workflow; nobody has decided yet that it may be` };
   if (!judgeKey) return { wait: false, reason: `a ${kind} needs the independent judge, and SOCIAL_JUDGE_KEY is missing` };
   if (claims) return { wait: true, reason: 'waiting for the owner: it backs a big claim with quotes, and only he may approve that' };
-  const pieces = new Set(posted.filter((r) => r.mediaKind === kind && ownerApproved(r, key)).map(FORMATS[kind].idOf));
+  if (ownerOnly) return { wait: true, reason: `waiting for the owner: this ${kind} was made by hand under an exception, and only he may approve it` };
+  // His yes to a hand-made exception says nothing about what the planner makes, so it does not bring Tree's turn closer.
+  const pieces = new Set(posted.filter((r) => r.mediaKind === kind && !ownerOnlyReel(r) && ownerApproved(r, key)).map(FORMATS[kind].idOf));
   if (pieces.size >= OWNER_APPROVES_FIRST[kind]) return null;
   return { wait: true, reason: `waiting for the owner: he approves the first ${OWNER_APPROVES_FIRST[kind]} ${kind === 'story' ? 'stories' : `${kind}s`} himself with a ✅ in Discord, and ${pieces.size} of them have been posted` };
 }

@@ -93,6 +93,27 @@ The live site does not publish the Clue Web's data, so clues, trails and looks a
 checked against this checkout only: pull before rendering. The checks read words
 and addresses, so a person still looks at the finished reel.
 
+## A reel made by hand
+
+Her private life stays closed to every reel. One timeline has an exception, because
+the owner asked for it: `blank-spaces`, about the Blank Spaces thread. It is
+written out in `scripts/social/lib/owner-only-reels.mjs`: its three stories, its
+two solo chapters, its music, every word it adds, and the published interview
+behind "dating nobody". Anything else is refused.
+
+```
+node scripts/social/studio/render-reel.mjs --reel scripts/social/studio/by-hand/blank-spaces.json --by-hand blank-spaces --out-dir <dir>
+```
+
+- Without `--by-hand` it is refused. The planner never passes it, and without it
+  no reel may film a solo chapter or name one in a claim.
+- The timeline and its music are in `studio/by-hand/`, not in `reels/`.
+- No partner is named. The scene hides every chapter but the solo ones; the bar
+  still shows the others as coloured stretches without a name.
+- Only the owner may approve it, however many reels he has approved, and his yes to
+  it does not count towards Tree's turn. The draft is known by its id, its file's
+  hash, its words and its story. **A new render has a new hash: add it to `films`.**
+
 ## Not wired up
 
 A reel has sound and is 1080x1920. The video library accepts silent files only,
