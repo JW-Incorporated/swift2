@@ -27,6 +27,22 @@ so far".
 
 Stories: 104
 
+## Taylor Swift Celebrates 37th Birthday in Baby Blue Dress
+
+- first seen: 2026-12-14 16:31 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift was spotted wearing a baby blue dress for her 37th birthday celebration, which coincided with rumors about her potential pregnancy.
+- sources:
+  - [unverified] TMZ — https://news.google.com/rss/articles/CBMimAFBVV95cUxNLXRIT2NUTEo4TkVnWXo5eXc3M21FeGI5ei0zdThQQ2pQWExtdzl4LTQyb2ZtWG1LaVZDalMzSXhRSE84UnJHaXFHSEY0cWdlaUh2Znh5aVpCT2d1LUczcW13bHdDUmRYZmEyRmhITHBReWRzVFFLdXRwWTk5M3l4RFltdE5DQWRqTEd3cmZnZkJEXzB2bnpESg?oc=5
+
+## Taylor Swift Holds Birthday Squad Meeting
+
+- first seen: 2026-12-14 16:31 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: For her birthday, Taylor Swift organized a gathering with her close friends, often referred to as her 'squad'. This event reflects her strong connections with her inner circle.
+- sources:
+  - [established] The Cut — https://www.thecut.com/article/taylor-swift-37-birthday-dinner.html
+
 ## Taylor Swift Not Present in Brittany Mahomes' Christmas Party Video
 
 - first seen: 2026-12-14 15:33 UTC | category: relationship | importance: 5
@@ -74,6 +90,7 @@ Stories: 104
 - summary: Fans speculate that the dress Taylor Swift wore for her birthday may contain clues regarding her plans for 2027, following recent rumors. The connection between her outfit and future announcements has captured the attention of fans.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74695137/taylor-swift-blue-birthday-dress-debut-tv-easter-egg/
+  - [unverified] ELLE — https://news.google.com/rss/articles/CBMisgFBVV95cUxQMnQ3TWNndjFQU3BYYmdCcHY2UGdOODZuVk42Wm9kZk9VbDlYSXpYa2M5QlZ3b3pRRFF2RW0xa2ltMFQybS1reUozcEZKclI4bkNjWmRxa1VlMjFnZWUtTzNyc0J6dVVud1ZKRFlmTVBpdXNNNmkxY21GUklvdml1WGx3Z3ZMbnpROWkwNEtBZnIyQjNveVRPQkY4cDFmN2xLdkZHR2VxWW9sMHZURENPY0tB?oc=5
 
 ## Taylor Swift Celebrates 37th Birthday in Ice Blue Prada Minidress
 
@@ -262,7 +279,7 @@ Stories: 104
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/14/travis-kelce-ruins-taylor-swift-s-birthday-party-while-the-singer-hangs-out-with-sabrina-carpenter-and-gigi-hadid.html
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318539561.html
   - [unverified] The Mercury News — https://www.mercurynews.com/2026/12/14/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/travis-kelce-comments-viral-clip-135016481.html
+  - [established] USA Today — https://www.usatoday.com/videos/entertainment/2026/12/14/travis-kelce-responds-to-taylor-swift-pregnancy-rumors/93228140007/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/chiefs-taylor-swift-nod-travis-013426689.html
 
 ## Taylor Swift Celebrates Birthday at Chiefs Game with Special Gift
@@ -867,19 +884,3 @@ Stories: 104
 - sources:
   - [established] The Kansas City Star — https://www.kansascity.com/news/local/article318499954.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-gets-festive-mcqueen-180149691.html
-
-## Tom Hanks Mocks Ryan Fitzpatrick at Swift-Kelce Wedding
-
-- first seen: 2026-12-11 16:26 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: At the wedding of Taylor Swift and Travis Kelce, Tom Hanks made a humorous remark directed at Ryan Fitzpatrick. The event garnered attention as a notable celebrity gathering.
-- sources:
-  - [established] Billboard — https://www.billboard.com/culture/lifestyle/ryan-fitzpatrick-tom-hanks-hat-taylor-swift-kelce-wedding-1236403458/
-
-## Claire Kittle Describes Meaningful First Meeting with Taylor Swift
-
-- first seen: 2026-12-11 16:26 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: In an exclusive interview, Claire Kittle shared her experience of meeting Taylor Swift for the first time, highlighting the thought-provoking questions the singer asked that left an impression on her.
-- sources:
-  - [established] People — https://people.com/claire-kittle-recalls-taylor-swift-asking-questions-that-matter-the-first-time-they-met-exclusive-12364874
