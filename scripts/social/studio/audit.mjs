@@ -55,8 +55,8 @@ export function auditFilms(used, films, archive) {
   return [...found];
 }
 
-/** Findings for the words a reel adds: short, inside the safe area, long enough on screen to read. */
-export function auditText(reel, { perBeat, safe }) {
+/** Findings for the words a reel adds: short, inside the safe area, long enough on screen to read. `lifted`: what its exception lets a hand-made reel say. */
+export function auditText(reel, { perBeat, safe, lifted = [] }) {
   const found = [];
   for (const item of reel.text ?? []) {
     const line = item.lines.join(' ').replaceAll('*', '');
@@ -73,7 +73,8 @@ export function auditText(reel, { perBeat, safe }) {
     const seconds = (item.len - (item.step ?? 0) * (words - 1)) * perBeat;
     if (seconds < 0.25 + words * 0.11)
       found.push(`"${line}" is whole for only ${seconds.toFixed(2)} s`);
-    if (rumorMark(line) || blockedTopic(line)) found.push(`"${line}" uses a word social may not`);
+    if (rumorMark(line) || (!lifted.includes(line) && blockedTopic(line)))
+      found.push(`"${line}" uses a word social may not`);
   }
   return found;
 }

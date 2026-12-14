@@ -14,6 +14,7 @@
 //   --proof <n>         no video: n frames a second on one contact sheet, <id>-proof.png
 //   --workers <n>       pages drawing side by side, 1 to 4 (default 2)
 //   --base-url <url>    https://www.longlivets.com (default) or a build on localhost
+//   --by-hand <id>      this is the hand-made reel of that id (lib/owner-only-reels.mjs); only the owner may approve it
 //
 // Needs `npm run sync:content` once, Playwright's chromium, and ffmpeg and ffprobe on PATH.
 import { chromium } from '@playwright/test';
@@ -24,6 +25,7 @@ import path from 'node:path';
 import { runMain } from '../../lib/cli.mjs';
 import { isMain } from '../../lib/is-main.mjs';
 import { parseArgs } from './args.mjs';
+import { exceptionFor, excusedArchive, openTrack } from './by-hand.mjs';
 import { loadArchive, loadPublished } from './archive.mjs';
 import { auditFilms } from './audit.mjs';
 import { reelFindings } from './check-reel.mjs';
@@ -60,12 +62,15 @@ const refuse = (what, findings) => {
 /** The archive with the live site's stories in it, once the timeline passes against both. */
 export async function checkedArchive(
   reel,
-  { baseUrl, load = loadArchive, loadLive = loadPublished },
+  { baseUrl, byHand = false, load = loadArchive, loadLive = loadPublished },
 ) {
   const local = await load();
   const live = { ...local, ...(await loadLive(baseUrl)) };
-  refuse(`reel "${reel.id}"`, [...reelFindings(reel, local), ...reelFindings(reel, live)]);
-  return live;
+  refuse(`reel "${reel.id}"`, [
+    ...reelFindings(reel, local, { byHand }),
+    ...reelFindings(reel, live, { byHand }),
+  ]);
+  return byHand ? excusedArchive(reel.id, live) : live;
 }
 
 /** Runs `jobs` on `crews` side by side. After a failure no new one starts, and the first error is thrown once all have stopped. */
@@ -243,6 +248,7 @@ export async function renderReel({
   workers,
   proof,
   closed,
+  byHand,
 }) {
   const clock = deadline();
   const tools = toolbox(clock);
@@ -253,9 +259,19 @@ export async function renderReel({
   const workDir = await mkdtemp(path.join(os.tmpdir(), WORK_PREFIX));
   let browser;
   try {
+    if (byHand !== undefined) {
+      if (!exceptionFor(byHand) || idIn(json, reelFile) !== byHand)
+        throw new Error(
+          `--by-hand ${byHand}: this timeline is not the hand-made reel of that name`,
+        );
+      await openTrack(byHand);
+    }
     const reel = parseTimeline(json);
     await tools.ready();
-    const archive = { ...(await checkedArchive(reel, { baseUrl })), closed };
+    const archive = {
+      ...(await checkedArchive(reel, { baseUrl, byHand: byHand !== undefined })),
+      closed,
+    };
     browser = await openBrowser();
     const made = await within(
       clock.left(),

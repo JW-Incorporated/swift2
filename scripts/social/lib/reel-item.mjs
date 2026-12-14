@@ -6,6 +6,7 @@
 // Leaf module: lib/queue.mjs imports it for the signed payload, so nothing here
 // may import the queue.
 import { plannerJudgeProblem } from './made-by.mjs';
+import { ownerOnlyReel } from './owner-only-reels.mjs';
 import { REEL_APPROVERS, REEL_PLAN_ACCEPTED } from './reel-policy.mjs';
 import { VIDEO_BOUNDS } from './video-library.mjs';
 
@@ -82,6 +83,7 @@ export function reelApprovalProblem(item, { v, by, at, ...approval }) {
   const { field, hash } = SHOWN[noun];
   if (!REEL_PLAN_ACCEPTED) return `no ${noun} can be approved yet: the owner has not accepted the plan (REEL_PLAN_ACCEPTED)`;
   if (v === 4 && item.claims !== undefined) return 'it backs a big claim with quotes (`claims`); only the owner may approve that';
+  if (v === 4 && ownerOnlyReel(item)) return 'it was made by hand under an exception (lib/owner-only-reels.mjs); only the owner may approve that';
   if (v !== 4) {
     if (v !== 5 || !approval[field]) return `a ${noun} is approved only with a ✅ on its own message, the one that holds its ${field}`;
     if (!REEL_APPROVERS.includes(by)) return `approved by "${by}", who cannot approve a ${noun}`;

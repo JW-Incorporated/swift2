@@ -1,4 +1,4 @@
-/* global scrollBy */
+/* global scrollBy, Image */
 // One story: its card, the card opening, its own page.
 import {
   itemPath,
@@ -11,21 +11,43 @@ import {
   cardOf,
   shownCard,
 } from './kit.mjs';
+import { originalImageUrl } from '../page-check.mjs';
+
+/** Black behind the photo, and nothing of the card over or under it. */
+const photoAlone = (item) =>
+  ` html, body, body *:not(img) { background: #000 !important; border-color: transparent !important; box-shadow: none !important } ${cardOf(item)} *:not(img):not(:has(img)) { visibility: hidden !important }`;
+
+/** The card carries a small copy of its photo; a photo that fills the frame is shown at its own size. Runs in the page. */
+async function ownSize(img, src) {
+  const whole = new Image();
+  whole.referrerPolicy = 'no-referrer';
+  whole.src = src;
+  await whole.decode();
+  if (whole.naturalWidth <= img.naturalWidth) return;
+  img.referrerPolicy = 'no-referrer';
+  img.removeAttribute('srcset');
+  img.src = src;
+  await img.decode();
+}
 
 export const STORY_SCENES = {
-  /** One story card alone in its era's colours, drifting up. Spots: `card`, `photo`. */
-  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3 }) => ({
+  /** One story card alone in its era's colours, drifting up; with `alone` only its photo, on black. Spots: `card`, `photo`. */
+  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3, alone = false }) => ({
     path: cardPath(item, era),
     dateOnly: Boolean(crossEra),
     scale,
     photo: `${cardOf(item)} img`,
-    css: `${BARE} [data-ll-topbar], .sticky { visibility: hidden !important } [data-ll-item]:not([data-ll-item="${item}"]) { visibility: hidden !important }`,
+    css: `${BARE} [data-ll-topbar], .sticky { visibility: hidden !important } [data-ll-item]:not([data-ll-item="${item}"]) { visibility: hidden !important }${alone ? photoAlone(item) : ''}`,
     prepare: async (page) => {
       await hideLyrics(page);
       const card = await shownCard(page, item);
       for (let pass = 0; pass < 3; pass++) {
         await centreOf(card);
         await page.waitForTimeout(600);
+      }
+      if (alone) {
+        const img = card.locator('img').first();
+        await img.evaluate(ownSize, originalImageUrl(await img.evaluate((el) => el.currentSrc)));
       }
       await page.evaluate((y) => scrollBy({ top: -y / 2, behavior: 'instant' }), drift);
       await page.waitForTimeout(300);
