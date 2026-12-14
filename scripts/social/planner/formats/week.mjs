@@ -118,10 +118,10 @@ export function build({ stories, date, key }, { structure, track }, looksAt) {
   order.forEach(({ title }, i) => { if (lens[i] * cut.perBeat - TURN < readingTime(title)) throw new Error(`"${title}" cannot be read in ${lens[i]} beats`); });
   fillCut(cut, [
     { least: opening, go(len) {
-      cut.say(...line('week-title'), { at: 0, len, zone: { y: 850, height: 510 }, hard: true, scrim: 'down' });
+      cut.say(...line('week-title'), { at: 0, len, zone: { y: 580, height: 800 }, most: 240, stacked: true, hard: true, scrim: 'down' });
       const until = dayLabel(facts.date);
       const [words, from] = line('week-date', { until });
-      cut.say(words.replace(until, `*${until}*`), from, { at: 0, len, zone: { y: 1390, height: 70 }, face: 'plain', most: 64, least: 64, hard: true });
+      cut.say(words.replace(until, `*${until}*`), from, { at: 0, len, zone: { y: 1386, height: 84 }, face: 'plain', most: 80, least: 64, hard: true });
       viewOf(opener)('close', len, { type: 'cut' });
     } },
     ...order.map((story, i) => ({ least: lens[i], go: (len) => viewOf(story)('card', len, FADE, { of: second(story) }) })),

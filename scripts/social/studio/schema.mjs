@@ -31,7 +31,7 @@ const cameraKey = object(
     tilt: number(-45, 45),
     ease,
     spot,
-    fill: oneOf(['cover', 'width']),
+    fill: oneOf(['cover', 'width', 'middle']),
   },
 );
 const enter = object(
@@ -108,7 +108,7 @@ const words = object(
     lines: list(
       text(/^(?=.*[\p{L}\p{N}])[^<>{}\\\p{C}]{1,28}$/u, '1 to 28 plain characters'),
       1,
-      3,
+      4,
     ),
   },
   {

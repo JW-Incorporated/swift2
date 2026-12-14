@@ -40,11 +40,11 @@ describe('a calm film', () => {
     const [title, week] = reel.text;
     expect(title.lines.join(' ').replaceAll('*', '')).toBe('Taylor Weekly News Roundup');
     expect(week.lines.join(' ').replaceAll('*', '')).toBe('the week to December 20');
-    expect(title).toMatchObject({ at: 0, len: cards[0].at });
+    expect(title).toMatchObject({ at: 0, len: cards[0].at, lines: ['Taylor', 'Weekly', 'News', '*Roundup*'] });
     expect(title.len * cut.perBeat).toBeGreaterThan(2 * readingTime('Taylor Weekly News Roundup'));
     // A card is drawn on a page 432 px wide.
     const others = [...reel.text.slice(1).map((t: Loose) => t.size), ...cards.map((s: Loose) => reel.scenes[s.scene].size * 2.5)];
-    expect(title.size).toBeGreaterThan(Math.max(...others));
+    expect(title.size).toBeGreaterThan(Math.max(...others) * 1.5);
   });
 
   it('keeps every word and the ground under it in one place, from the moment it is in until it goes', () => {

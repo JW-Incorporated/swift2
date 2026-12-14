@@ -43,7 +43,7 @@ export function viewsFor(cut, { look, looksAt = {}, story = null, clue = null, t
       const look1 = { kind: 'close', ...shown, photo: photo.url };
       const focus = at ?? seen.focus;
       if (cut.reel.calm) {
-        const [near, nearer] = drifting(1.2, len);
+        const [near, nearer] = drifting(1.02, len);
         return void cut.shot(drawn({ ...look1, focus, from: near, to: nearer, calm: standing(len) }), len, { enter });
       }
       // A photo that stands for long is cut once: the second half comes in on her face, or lets go of it.
@@ -63,7 +63,7 @@ export function viewsFor(cut, { look, looksAt = {}, story = null, clue = null, t
     card(len, enter, { of = 0 } = {}) {
       const { photo, seen } = photoOf(of);
       const [from, to] = drifting(photo.flat ? 1 : 1.02, len);
-      cut.shot(drawn({ kind: 'card', ...shown, photo: photo.url, focus: seen.focus, from, to, ...wrap(story.title, { width: 340, height: 190, most: 38 }), label: labelOf(story), mark: telling(story.title), calm: standing(len) }), len, { enter });
+      cut.shot(drawn({ kind: 'card', ...shown, photo: photo.url, focus: seen.focus, from, to, ...wrap(story.title, { width: 346, height: 230, most: 42 }), label: labelOf(story), mark: telling(story.title), calm: standing(len) }), len, { enter });
     },
     /** The story's own page on the site: its picture, its date, its headline. */
     page(len, enter) {
@@ -73,8 +73,8 @@ export function viewsFor(cut, { look, looksAt = {}, story = null, clue = null, t
     /** The art of an era, from near to whole. */
     tile(len, enter, { era = look.id, from = 1.9 } = {}) {
       if (cut.reel.calm) {
-        const [near, nearer] = drifting(1.35, len);
-        return void cut.shot(film({ scene: 'era-tile', era, label: false }), len, { speed: 0, grade: 1.5, enter, cam: [{ b: 0, spot: 'tile', zoom: near }, { b: len, spot: 'tile', zoom: nearer, ease: 'linear' }] });
+        const [near, nearer] = drifting(1.08, len);
+        return void cut.shot(film({ scene: 'era-tile', era, label: false }), len, { speed: 0, grade: 1.5, enter, cam: [{ b: 0, spot: 'tile', fill: 'middle', zoom: near }, { b: len, spot: 'tile', fill: 'middle', zoom: nearer, ease: 'linear' }] });
       }
       cut.shot(film({ scene: 'era-tile', era, label: false }), len, { speed: 0, grade: 1.5, kick: 0.03, enter, cam: [{ b: 0, spot: 'tile', zoom: from }, { b: len, spot: 'tile', zoom: 1.1, ease: 'out' }] });
     },

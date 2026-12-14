@@ -59,7 +59,7 @@ export function installDrawn() {
     /** The photo alone, edge to edge, moving: a close look at what matters in it. With `calm` it only drifts, at one speed, in the part above the words, so no face ends up behind them. */
     close(root, { photo, item, accent, bg, focus = [0.5, 0.4], from = 1.5, to = 1.15, seconds = 2, calm }) {
       el(root, `inset:0;background:${bg}`);
-      const img = picture(calm ? el(root, 'left:0;top:0;width:100%;height:350px;overflow:hidden') : root, `left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${focus[0] * 100}% ${focus[1] * 100}%;transform-origin:${focus[0] * 100}% ${Math.min(0.5, focus[1]) * 100}%`, photo);
+      const img = picture(calm ? el(root, 'left:0;top:0;width:100%;height:240px;overflow:hidden') : root, `left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${focus[0] * 100}% ${focus[1] * 100}%;transform-origin:${focus[0] * 100}% ${Math.min(0.5, focus[1]) * 100}%`, photo);
       img.dataset.llItem = item;
       el(root, `inset:0;background:linear-gradient(transparent 38%,${bg} 88%)`);
       const edge = el(root, `left:0;bottom:0;width:100%;height:60%;background:radial-gradient(ellipse at 50% 110%,${accent},transparent 62%);opacity:.3`);
@@ -73,11 +73,11 @@ export function installDrawn() {
      */
     card(root, { photo, item, accent, bg, focus = [0.5, 0.4], from = 1, to = 1.3, lines, size, label, mark, calm }) {
       el(root, `inset:0;background:${bg}`);
-      const frame = el(root, `left:0;top:0;width:100%;height:350px;overflow:hidden`);
+      const frame = el(root, `left:0;top:0;width:100%;height:310px;overflow:hidden`);
       const img = picture(frame, `left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${focus[0] * 100}% ${focus[1] * 100}%;transform-origin:${focus[0] * 100}% ${focus[1] * 100}%`, photo);
       if (item) img.dataset.llItem = item;
-      el(root, `left:0;top:210px;width:100%;height:141px;background:linear-gradient(transparent,${bg})`);
-      const block = el(root, 'left:28px;top:352px;width:352px');
+      el(root, `left:0;top:170px;width:100%;height:141px;background:linear-gradient(transparent,${bg})`);
+      const block = el(root, 'left:28px;top:312px;width:352px');
       text(block, `position:relative;display:inline-block;padding:5px 10px 6px;background:${accent};color:#0b0b10;font:800 21px/1 Plain;letter-spacing:-.02em;border-radius:4px;margin-bottom:12px`, label);
       let n = 0;
       for (const said of lines) {

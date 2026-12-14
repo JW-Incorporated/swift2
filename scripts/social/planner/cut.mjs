@@ -45,9 +45,9 @@ export function startCut({ id, title, track, look, backdrop = '#07070b', facts, 
       return cut;
     },
     /** A line on screen. `from` is `{ story, field }` for words of a story, `{ frame, slots }` for ours, `{ written, line }` for a script's. */
-    say(piece, from, { at, len, zone = 'low', face = 'serif', most = 190, least, hard = false, ...style }) {
+    say(piece, from, { at, len, zone = 'low', face = 'serif', most = 190, least, stacked, hard = false, ...style }) {
       const { y, height } = typeof zone === 'string' ? ZONES[zone] : zone;
-      const { lines, size } = setType(loud(piece), { face, height, most, least });
+      const { lines, size } = setType(loud(piece), { face, height, most, least, stacked });
       const top = zone === 'middle' ? y + Math.round((height - lines.length * size) / 2) : y;
       reel.text.push({ at, len, lines, size, y: top, accent: look.accent, ...(face === 'serif' ? {} : { face }), ...(hard ? { hard: true } : { step: 0.08, fade: 0.12 }), ...(style.scrim ? { ink: inkOf(look.bg) } : {}), ...style });
       const plain = piece.replaceAll('*', '');
