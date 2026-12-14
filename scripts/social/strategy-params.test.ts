@@ -33,7 +33,7 @@ describe('the committed social/strategy-params.json', () => {
     expect(validateStrategyParams(raw)).toEqual([]);
   });
 
-  it('loads to the same thresholds the checker hard-coded before S2 (plus card)', () => {
+  it('loads to the same thresholds the checker hard-coded before S2 (plus card, and the three kinds of 2026-12-14)', () => {
     const p = loadStrategyParams(ROOT);
     expect(p.openers).toEqual({
       wordWindow: 6,
@@ -51,7 +51,7 @@ describe('the committed social/strategy-params.json', () => {
     expect(p.crossPost).toEqual({ similarityThreshold: 0.8, pairedLookingFloor: 0.15 });
     expect(p.xLength.warnAt).toBe(270);
     // `reel` comes in with the owner's yes (docs/social/reels.md); the photo kinds stay as they were.
-    expect(p.media.allowedKinds.filter((k) => k !== 'reel')).toEqual(['photo', 'site-screen', 'card']);
+    expect(p.media.allowedKinds.filter((k) => k !== 'reel')).toEqual(['photo', 'site-screen', 'card', 'reel', 'carousel', 'story']);
   });
 });
 
