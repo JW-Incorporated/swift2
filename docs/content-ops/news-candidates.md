@@ -27,6 +27,38 @@ so far".
 
 Stories: 102
 
+## Taylor Swift Celebrates Birthday with Minidress and Diamond Earrings
+
+- first seen: 2026-12-14 19:26 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift showcased a festive birthday minidress paired with $23,000 De Beers diamond earrings, highlighting her glamorous style for the occasion.
+- sources:
+  - [established] People — https://people.com/taylor-swift-birthday-diamond-jewelry-details-12377850
+
+## Taylor Swift Shows New Eyeliner Style at Birthday Dinner
+
+- first seen: 2026-12-14 19:26 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: At her recent birthday dinner, Taylor Swift, 37, showcased a fresh look with icy blue eyeliner hues. This marks a notable upgrade in her makeup style.
+- sources:
+  - [established] WWD — Taylor Swift tag — https://wwd.com/pop-culture/celebrity-news/taylor-swift-blue-eyeliner-birthday-dinner-1239497125/
+
+## Taylor Swift Marks Her 37th Birthday with Dinner in NYC
+
+- first seen: 2026-12-14 19:26 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift celebrated her 37th birthday with a festive dinner in New York City, as reported by NBC New York. The gathering highlights her continued presence in the public eye as she marks this personal milestone.
+- sources:
+  - [unverified] NBC New York — https://www.nbcnewyork.com/entertainment/entertainment-news/taylor-swift-celebrates-37th-birthday-dinner-new-york-city/6584728/
+
+## Taylor Swift pays tribute to Massachusetts singer with Parkinson’s
+
+- first seen: 2026-12-14 19:26 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has shared an emotional tribute to a beloved singer from Massachusetts who is currently battling Parkinson’s disease. The tribute highlights the significance of their relationship and the impact the singer has had.
+- sources:
+  - [unverified] MassLive.com — https://www.masslive.com/entertainment/2026/12/taylor-swift-shares-emotional-tribute-to-beloved-mass-singer-battling-parkinsons.html
+
 ## Taylor Swift Celebrates 37th Birthday with Close Friends
 
 - first seen: 2026-12-14 18:26 UTC | category: relationship | importance: 5
@@ -144,10 +176,11 @@ Stories: 102
 ## Taylor Swift Celebrates 37th Birthday in Ice Blue Prada Minidress
 
 - first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift was seen celebrating her 37th birthday wearing an ice blue Prada minidress, joined by a group of friends at a star-studded event.
 - sources:
   - [unverified] Extra — https://extratv.com/2026/12/14/taylor-swift-celebrates-her-37th-birthday-with-her-a-list-girl-squad/
+  - [unverified] Town & Country Magazine — https://www.townandcountrymag.com/leisure/arts-and-culture/a74696198/taylor-swift-37th-birthday-earrings/
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-celebrates-her-37th-124229553.html
 
 ## Taylor Swift’s $1,995 Boots and Affordable Alternatives Found
@@ -835,37 +868,3 @@ Stories: 102
 - summary: Travis Kelce shared his thoughts on Taylor Swift's star-studded group of friends who attended the Chiefs game, showcasing the connection between the two in a public setting.
 - sources:
   - [unverified] E! News — https://www.eonline.com/news/1438772/travis-kelce-reacts-to-taylor-swift-max-strus-viral-chiefs-suite-photo
-
-## Taylor Swift Attends Christmas Party in McQueen Dress
-
-- first seen: 2026-12-11 19:21 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen wearing a festive McQueen little black dress at Brittany Mahomes' Christmas party for Chiefs WAGs.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/11/entertainment/taylor-swift-celebrates-white-elephant-win-in-sweet-video-from-brittany-mahomes-annual-chiefs-wags-holiday-party/
-  - [unverified] Yahoo — https://news.google.com/rss/articles/CBMipAFBVV95cUxQaTc4REVIODBWbmlUTklmbV9OQTBaaUR5NVZ0UUVwNmhvcDVzM1pKcFJmX2V4M2M5MTQ1V09hMXdteUNwdEdDVmgyRUdTRFlLLTNTRFZ3QkJ1endQSXNUS3h3Rmp3OV9nanlHdFQzMDcybk8tVmJ4bWdaY1BPSGdEWTNXOEM4M3VsSHZydEdWSUd4aXpKdC1WdWJ5cFgxSmlBSVZ0Xw?oc=5
-
-## Travis Kelce Addresses Taylor Swift Pregnancy Rumors
-
-- first seen: 2026-12-11 19:21 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce has publicly responded to the ongoing speculation regarding Taylor Swift's pregnancy. This statement comes amid heightened interest in their relationship.
-- sources:
-  - [unverified] HOT 97 — https://www.hot97.com/news/travis-kelce-breaks-silence-on-taylor-swift-pregnancy-speculation/
-
-## Illinois Girl Gains Attention for National Anthem Cover
-
-- first seen: 2026-12-11 19:21 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A girl from suburban Illinois has gone viral for her performance of the national anthem, with some claiming she is better than Taylor Swift. The performance has drawn significant media attention.
-- sources:
-  - [unverified] NBC 5 Chicago — https://www.nbcchicago.com/news/local/better-than-taylor-swift-suburban-illinois-girl-goes-viral-for-national-anthem-performance/4028296/
-
-## Fans Anticipate Surprise Announcement on Taylor Swift's Birthday
-
-- first seen: 2026-12-11 19:21 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift fans are speculating about a potential surprise announcement coinciding with her birthday, as discussed in a Billboard article.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-fans-birthday-surprise-announcement-theories-1236403800/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-fans-believe-big-214718539.html
