@@ -2,21 +2,9 @@
 
 <!-- ha-format: 2 -->
 
-> **7 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **6 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
-
-## #187 🟢 [UPGRADE] Let the poster see the emergency stop (~1 min)
-<!-- ha filed=2026-12-13 -->
-<!-- ha verify: workflow-green social-reel-rehearsal.yml -->
-
-**Why:** Right before a reel goes out, the poster checks the emergency stop live. Its GitHub key may not read it, so every reel would refuse to post. Photo posts are not affected.
-**Steps:**
-1. Open https://github.com/settings/personal-access-tokens and click `swift2-social-poster`, then Edit.
-2. Under Repository permissions, set "Variables" to "Read-only". Change nothing else, and do not click Regenerate.
-3. Click Update. The key itself stays the same, so there is nothing to copy.
-4. Reply `done` here.
-**Worked if:** the next reel rehearsal run ends green.
 
 ## #150 🟢 [UPGRADE] Replace the Awin API token so the merch sync runs again (~5 min)
 <!-- ha filed=2026-11-11 -->
