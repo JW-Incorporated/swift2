@@ -2,6 +2,7 @@
 // than the pixels: is each one settled, is it under its own era, may social
 // touch its topic. Nothing is assumed fine: a story that is not found, or
 // whose standing cannot be shown, is refused.
+import { byHandFindings, chapterFault, exceptionFor, lineOf } from './by-hand.mjs';
 import { claimFindings } from './claims.mjs';
 import { storyFault } from './standing.mjs';
 import { blockedTopic, politicalSource } from './topics.mjs';
@@ -92,7 +93,9 @@ const dotFindings = (dot) =>
       ? topicFindings(`${dot.label}. ${dot.detail}`, dot.sources)
       : [`shows "${dot.label}", which nobody confirmed`];
 
-function sceneFindings(options, archive) {
+const SHUT = 'is from a thread about her private life, open only to a reel made by hand';
+
+function sceneFindings(options, archive, byHand) {
   if (options.item !== undefined) {
     const story = archive.stories.get(options.item);
     const fault = storyFault(story, { wholePage: WHOLE_PAGE.has(options.scene) });
@@ -114,8 +117,14 @@ function sceneFindings(options, archive) {
     const dots = archive.trails.get(options.trail);
     return dots ? dots.flatMap(dotFindings) : [`"${options.trail}" is not a trail`];
   }
-  if (PRIVATE_LENSES.some((lens) => options.path?.includes(`lens=${lens}`)))
-    return [`opens ${options.path}, a thread about her private life`];
+  if (options.scene === 'solo-chapter') {
+    const fault = byHand ? chapterFault(archive.chapters?.get(options.chapter)) : SHUT;
+    return fault ? [`${options.chapter} ${fault}`] : [];
+  }
+  if (
+    PRIVATE_LENSES.some((lens) => options.lens === lens || options.path?.includes(`lens=${lens}`))
+  )
+    return [`opens ${options.path ?? options.lens}, a thread about her private life`];
   if (options.query !== undefined) return topicFindings(options.query);
   if (options.trail !== undefined && !archive.trails.has(options.trail))
     return [`"${options.trail}" is not a trail`];
@@ -124,14 +133,20 @@ function sceneFindings(options, archive) {
   );
 }
 
-/** Findings for every story, clue and claim in a timeline that already passed the schema. */
-export function storyFindings(reel, archive) {
-  const found = [];
+/**
+ * Findings for every story, clue and claim in a timeline that already passed the schema. `byHand` opens the
+ * exception written for this one reel; without it a hand-made reel is refused whole.
+ */
+export function storyFindings(reel, archive, { byHand = false } = {}) {
+  const exception = exceptionFor(reel.id);
+  if (exception && !byHand) return [`"${reel.id}" is made by hand and renders only with --by-hand`];
+  if (byHand && !exception) return [`there is no reel "${reel.id}" made by hand`];
+  const found = byHand ? byHandFindings(reel) : [];
   for (const [name, options] of Object.entries(reel.scenes))
-    found.push(...sceneFindings(options, archive).map((why) => `scene "${name}": ${why}`));
-  for (const { lines } of reel.text) {
-    const line = lines.join(' ').replaceAll('*', '');
-    const hit = blockedTopic(line);
+    found.push(...sceneFindings(options, archive, byHand).map((why) => `scene "${name}": ${why}`));
+  for (const item of reel.text) {
+    const line = lineOf(item);
+    const hit = exception?.lifted.includes(line) ? null : blockedTopic(line);
     if (hit) found.push(`text "${line}" touches ${hit.topic}`);
   }
   return [...found, ...claimFindings(reel, archive)];

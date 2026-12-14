@@ -1,5 +1,6 @@
 // Every date, number and distance a reel prints is tied to the record it comes
 // from and worked out again here. A number nobody stands behind is refused.
+import { chapterFault } from './by-hand.mjs';
 import { unsettled } from './standing.mjs';
 import { ERAS } from './vocabulary.mjs';
 
@@ -89,6 +90,16 @@ function weekFault(words, to, shown, archive) {
   return late ? `${late} is not from that week` : null;
 }
 
+/** She was on her own when the story happened: its day lies inside a solo chapter the archive has sources for. */
+function soloFault(id, { date }, archive) {
+  const chapter = archive.chapters?.get(id);
+  const fault = chapterFault(chapter);
+  if (fault) return `${id} ${fault}`;
+  return date >= chapter.start && date < chapter.end
+    ? null
+    : `${date} is not between ${chapter.start} and ${chapter.end}`;
+}
+
 function claimFault(claim, archive, shown) {
   const words = tokens(claim.says);
   if (claim.count) return numberIn(words) === ERAS.length ? null : `there are ${ERAS.length} eras`;
@@ -103,7 +114,8 @@ function claimFault(claim, archive, shown) {
         : `the clue ran ${real} days`;
     }
     if (claim.at === 'words')
-      return indexOfWords(tokens(`${clue.title} ${clue.plant.what} ${clue.payoff.what}`), words) >= 0
+      return indexOfWords(tokens(`${clue.title} ${clue.plant.what} ${clue.payoff.what}`), words) >=
+        0
         ? null
         : 'the clue does not say that';
     const { date } = clue[claim.at];
@@ -125,6 +137,7 @@ function claimFault(claim, archive, shown) {
   }
   const [story] = records;
   if (claim.on) return anniversaryFault(words, story.date, claim.on);
+  if (claim.chapter) return soloFault(claim.chapter, story, archive);
   if (claim.field === 'date')
     return saysDate(words, story.date) ? null : `the story is dated ${story.date}`;
   return indexOfWords(tokens([story[claim.field]].flat().join(' ')), words) >= 0

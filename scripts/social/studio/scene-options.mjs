@@ -28,7 +28,7 @@ export const OPTIONS = {
   'era-tile': [{ era }, { scale, label: flag }],
   'story-card': [
     { era, item: id },
-    { crossEra: reason, drift: px, seconds, scale },
+    { crossEra: reason, drift: px, seconds, scale, alone: flag },
   ],
   'story-open': [
     { era, item: id },
@@ -51,6 +51,7 @@ export const OPTIONS = {
     { era, clue: id },
     { crossEra: reason, seconds, scale, top: px },
   ],
+  'solo-chapter': [{ chapter: id }, { seconds, wait: seconds, scale, top: px }],
   search: [
     { query: text(/^[A-Za-z0-9 '-]{2,30}$/, 'a short search') },
     { era, seconds, perKey: number(0.02, 0.5) },

@@ -12,14 +12,18 @@ import {
   shownCard,
 } from './kit.mjs';
 
+/** Black behind the photo, and nothing of the card over or under it. */
+const photoAlone = (item) =>
+  ` html, body, body *:not(img) { background: #000 !important; border-color: transparent !important; box-shadow: none !important } ${cardOf(item)} *:not(img):not(:has(img)) { visibility: hidden !important }`;
+
 export const STORY_SCENES = {
-  /** One story card alone in its era's colours, drifting up. Spots: `card`, `photo`. */
-  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3 }) => ({
+  /** One story card alone in its era's colours, drifting up; with `alone` only its photo, on black. Spots: `card`, `photo`. */
+  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3, alone = false }) => ({
     path: cardPath(item, era),
     dateOnly: Boolean(crossEra),
     scale,
     photo: `${cardOf(item)} img`,
-    css: `${BARE} [data-ll-topbar], .sticky { visibility: hidden !important } [data-ll-item]:not([data-ll-item="${item}"]) { visibility: hidden !important }`,
+    css: `${BARE} [data-ll-topbar], .sticky { visibility: hidden !important } [data-ll-item]:not([data-ll-item="${item}"]) { visibility: hidden !important }${alone ? photoAlone(item) : ''}`,
     prepare: async (page) => {
       await hideLyrics(page);
       const card = await shownCard(page, item);

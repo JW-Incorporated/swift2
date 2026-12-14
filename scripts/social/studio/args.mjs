@@ -2,7 +2,17 @@
 import path from 'node:path';
 import { siteOrigin } from './vocabulary.mjs';
 
-const FLAGS = ['reel', 'out-dir', 'as', 'cache-dir', 'refilm', 'proof', 'workers', 'base-url'];
+const FLAGS = [
+  'reel',
+  'out-dir',
+  'as',
+  'cache-dir',
+  'refilm',
+  'proof',
+  'workers',
+  'base-url',
+  'by-hand',
+];
 
 export function parseArgs(argv) {
   const out = {};
@@ -32,5 +42,6 @@ export function parseArgs(argv) {
     proof: whole('proof', 0, 0, 10),
     workers: whole('workers', 2, 1, 4),
     baseUrl: siteOrigin(out['base-url']),
+    byHand: out['by-hand'],
   };
 }

@@ -54,7 +54,7 @@ async function readPublished(readJson) {
 export const loadPublished = (baseUrl, { fetchImpl = globalThis.fetch, wait } = {}) =>
   readPublished(siteJson(baseUrl, fetchImpl, wait));
 
-/** `{ stories, theories, clues, trails, dots, looks }`: Maps by story id, clue id, trail name, Clue Web label and look name, and the theories as a list. */
+/** `{ stories, theories, clues, trails, dots, looks, chapters }`: Maps by story id, clue id, trail name, Clue Web label, look name and solo chapter id, and the theories as a list. */
 export async function loadArchive() {
   const published = await readPublished(localJson);
   const lens = await import('../../../packages/experience/src/lenses.generated.ts').catch((err) => {
@@ -72,5 +72,6 @@ export async function loadArchive() {
     ),
     looks: new Map(lens.RUNWAY_LOOKS.map((look) => [look.name, look])),
     dots: new Map(lens.EGG_NODES.map((dot) => [dot.label, dot])),
+    chapters: new Map(lens.SINGLE_PERIODS.map((chapter) => [chapter.id, chapter])),
   };
 }

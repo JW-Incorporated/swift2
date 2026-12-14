@@ -1,0 +1,338 @@
+{
+  "id": "blank-spaces",
+  "title": "Her blank spaces were never empty",
+  "track": "neon-drive.0.0.1989.32",
+  "backdrop": "#000000",
+  "scenes": {
+    "stare": {
+      "scene": "story-card",
+      "era": "1989",
+      "item": "vault-1989-blank-space-and-the-joke-half-the-audience-missed",
+      "drift": 6,
+      "seconds": 4,
+      "scale": 6,
+      "alone": true
+    },
+    "chapter": {
+      "scene": "solo-chapter",
+      "chapter": "single-2013",
+      "wait": 2.2,
+      "seconds": 2.8,
+      "scale": 5
+    },
+    "grammys": {
+      "scene": "story-card",
+      "era": "speak-now",
+      "item": "vault-speak-now-mean-wins-two-grammys-the-same-night",
+      "drift": 6,
+      "seconds": 3,
+      "scale": 6,
+      "alone": true
+    },
+    "portrait": {
+      "scene": "story-card",
+      "era": "1989",
+      "item": "vault-1989-1989-becomes-her-third-million-copy-opening-week",
+      "drift": 6,
+      "seconds": 3,
+      "scale": 6,
+      "alone": true
+    }
+  },
+  "shots": [
+    {
+      "scene": "stare",
+      "at": 0,
+      "len": 5,
+      "in": 0,
+      "speed": 1,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 2.3,
+          "x": 0.513,
+          "y": 0.399
+        },
+        {
+          "b": 5,
+          "zoom": 2.5,
+          "x": 0.513,
+          "y": 0.399,
+          "ease": "linear"
+        }
+      ],
+      "grade": 1.25
+    },
+    {
+      "scene": "stare",
+      "at": 5,
+      "len": 4,
+      "in": 0,
+      "speed": 1,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 3.4,
+          "x": 0.513,
+          "y": 0.392
+        },
+        {
+          "b": 4,
+          "zoom": 3.65,
+          "x": 0.513,
+          "y": 0.392,
+          "ease": "linear"
+        }
+      ],
+      "enter": {
+        "type": "punch",
+        "len": 0.5,
+        "amount": 0.2
+      },
+      "grade": 1.25
+    },
+    {
+      "scene": "chapter",
+      "at": 9,
+      "len": 10,
+      "sync": {
+        "mark": "tap",
+        "beat": 14
+      },
+      "speed": 1,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 1.08,
+          "x": 0.4,
+          "y": 0.49
+        },
+        {
+          "b": 3,
+          "zoom": 1.6,
+          "x": 0.33,
+          "y": 0.4766
+        },
+        {
+          "b": 5.5,
+          "zoom": 1.64,
+          "x": 0.33,
+          "y": 0.4766,
+          "ease": "linear"
+        },
+        {
+          "b": 7,
+          "zoom": 1.25,
+          "x": 0.49,
+          "y": 0.719
+        },
+        {
+          "b": 10,
+          "zoom": 1.3,
+          "x": 0.49,
+          "y": 0.719,
+          "ease": "linear"
+        }
+      ],
+      "grade": 1.3
+    },
+    {
+      "scene": "grammys",
+      "at": 19,
+      "len": 5,
+      "in": 0,
+      "speed": 1,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 2.4,
+          "x": 0.48,
+          "y": 0.4755
+        },
+        {
+          "b": 5,
+          "zoom": 2.55,
+          "x": 0.48,
+          "y": 0.4755,
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "scene": "portrait",
+      "at": 24,
+      "len": 4,
+      "in": 0,
+      "speed": 1,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 2.6,
+          "x": 0.42,
+          "y": 0.2957
+        },
+        {
+          "b": 4,
+          "zoom": 2.75,
+          "x": 0.42,
+          "y": 0.2957,
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "scene": "stare",
+      "at": 28,
+      "len": 4,
+      "in": 0,
+      "speed": 1,
+      "cam": [
+        {
+          "b": 0,
+          "zoom": 2.5,
+          "x": 0.513,
+          "y": 0.399
+        },
+        {
+          "b": 4,
+          "zoom": 2.3,
+          "x": 0.513,
+          "y": 0.399,
+          "ease": "linear"
+        }
+      ],
+      "grade": 1.25
+    }
+  ],
+  "text": [
+    {
+      "at": 0,
+      "len": 5,
+      "lines": ["Blank Space came out.", "She was dating ______"],
+      "size": 84,
+      "y": 300,
+      "scrim": "up",
+      "ink": "0,0,0",
+      "hard": true,
+      "still": true,
+      "accent": "#ff4d5e"
+    },
+    {
+      "at": 5,
+      "len": 4,
+      "lines": ["Blank Space came out.", "She was dating *nobody.*"],
+      "size": 84,
+      "y": 300,
+      "scrim": "up",
+      "ink": "0,0,0",
+      "hard": true,
+      "still": true,
+      "accent": "#ff4d5e",
+      "claims": [
+        {
+          "says": "dating nobody",
+          "story": "vault-1989-blank-space-and-the-joke-half-the-audience-missed",
+          "chapter": "single-2013"
+        }
+      ]
+    },
+    {
+      "at": 9,
+      "len": 5,
+      "lines": ["We call that", "a *blank* *space.*"],
+      "size": 122,
+      "y": 270,
+      "still": true,
+      "hard": true,
+      "accent": "#ff4d5e",
+      "scrim": "up",
+      "ink": "10,10,15"
+    },
+    {
+      "at": 14,
+      "len": 5,
+      "lines": ["Tap it. The", "*songs* fall out."],
+      "size": 122,
+      "y": 270,
+      "still": true,
+      "hard": true,
+      "accent": "#ff4d5e",
+      "scrim": "up",
+      "ink": "10,10,15"
+    },
+    {
+      "at": 19,
+      "len": 5,
+      "lines": ["In another, *Mean*", "won two Grammys."],
+      "size": 100,
+      "y": 270,
+      "still": true,
+      "claims": [
+        {
+          "says": "In another",
+          "story": "vault-speak-now-mean-wins-two-grammys-the-same-night",
+          "chapter": "single-2011"
+        },
+        {
+          "says": "two Grammys",
+          "story": "vault-speak-now-mean-wins-two-grammys-the-same-night",
+          "field": "title"
+        }
+      ],
+      "hard": true,
+      "accent": "#ff4d5e",
+      "scrim": "up",
+      "ink": "0,0,0"
+    },
+    {
+      "at": 24,
+      "len": 4,
+      "lines": ["Blank never", "meant *empty.*"],
+      "size": 120,
+      "y": 250,
+      "still": true,
+      "hard": true,
+      "accent": "#ff4d5e",
+      "scrim": "up",
+      "ink": "0,0,0"
+    },
+    {
+      "at": 28,
+      "len": 4,
+      "lines": ["Send this to your", "*single* friend."],
+      "size": 112,
+      "y": 258,
+      "scrim": "up",
+      "ink": "0,0,0",
+      "hard": true,
+      "still": true,
+      "accent": "#ff4d5e"
+    },
+    {
+      "at": 24,
+      "len": 8,
+      "lines": ["longlivets.com"],
+      "size": 66,
+      "y": 512,
+      "face": "plain",
+      "still": true,
+      "hard": true,
+      "color": "#d8d8de"
+    },
+    {
+      "at": 24,
+      "len": 8,
+      "lines": ["made by fans"],
+      "size": 64,
+      "y": 580,
+      "face": "plain",
+      "still": true,
+      "hard": true,
+      "color": "#d8d8de"
+    }
+  ],
+  "poster": {
+    "beat": 2,
+    "top": 100
+  }
+}

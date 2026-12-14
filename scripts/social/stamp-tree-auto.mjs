@@ -29,6 +29,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkJudge } from './lib/judge-rubric.mjs';
 import { mediaReader } from './lib/media-file.mjs';
+import { ownerOnlyReel } from './lib/owner-only-reels.mjs';
 import { treeReelRefusal } from './lib/reel-approval.mjs';
 import { hasOwnLane, reelApprovalProblem } from './lib/reel-item.mjs';
 import { TREE_AUTO_BY, TREE_AUTO_KIND, approvalStatus, contentHash, mediaDigest, signApproval } from './lib/queue.mjs';
@@ -121,7 +122,7 @@ export function stampTreeAuto(
 
   const pieces = items.filter(hasOwnLane);
   for (const kind of new Set(pieces.map((item) => item.mediaKind))) {
-    const why = treeReelRefusal({ kind, claims: pieces.some((item) => item.mediaKind === kind && item.claims !== undefined), posted: readPosted(root), key, judgeKey });
+    const why = treeReelRefusal({ kind, claims: pieces.some((item) => item.mediaKind === kind && item.claims !== undefined), ownerOnly: pieces.some((item) => item.mediaKind === kind && ownerOnlyReel(item)), posted: readPosted(root), key, judgeKey });
     if (why?.wait) return { ok: false, pending: true, reason: `${why.reason}; nothing stamped`, stamped: [] };
     if (why) return refuse(why.reason);
     const expired = pieces.map((item) => reelApprovalProblem(item, { v: 4, at })).find(Boolean);

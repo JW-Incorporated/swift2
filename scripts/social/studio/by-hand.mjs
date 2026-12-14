@@ -1,0 +1,68 @@
+// The way in for a reel made by hand (lib/owner-only-reels.mjs). It opens only for a render started with
+// --by-hand, which the planner never does, and only for the stories, chapters and words written out there.
+import { OWNER_ONLY_REELS } from '../lib/owner-only-reels.mjs';
+import { trusted, rumorMark } from './standing.mjs';
+
+/** What the studio knows of this reel's exception, or null. */
+export const exceptionFor = (id) =>
+  Object.hasOwn(OWNER_ONLY_REELS, id) ? OWNER_ONLY_REELS[id] : null;
+
+/** Makes the reel's music known. Its moods live with the planner, so they are loaded only here. */
+export async function openTrack(id) {
+  const { addTrack } = await import('../planner/music.mjs');
+  addTrack(exceptionFor(id).track);
+}
+
+export const lineOf = ({ lines }) => lines.join(' ').replaceAll('*', '');
+
+/** Scenes a hand-made reel may use: a card of a listed story and a listed chapter, nothing that roams. */
+const SCENES = new Set(['story-card', 'solo-chapter']);
+
+/** Where a timeline is not, word for word, the reel the exception was written for. */
+export function byHandFindings(reel) {
+  const allowed = exceptionFor(reel.id);
+  const found = [];
+  if (reel.track !== allowed.track || reel.seed !== undefined)
+    found.push(`plays ${reel.track}, not ${allowed.track}`);
+  for (const [name, options] of Object.entries(reel.scenes)) {
+    if (!SCENES.has(options.scene)) found.push(`scene "${name}" is a ${options.scene}`);
+    if (options.item !== undefined && !Object.hasOwn(allowed.stories, options.item))
+      found.push(`scene "${name}" shows ${options.item}`);
+    if (options.chapter !== undefined && !allowed.chapters.includes(options.chapter))
+      found.push(`scene "${name}" opens ${options.chapter}`);
+  }
+  for (const { claims = [] } of reel.text)
+    for (const { chapter } of claims)
+      if (chapter !== undefined && !allowed.chapters.includes(chapter))
+        found.push(`a claim names ${chapter}`);
+  const said = reel.text.map(lineOf);
+  if (JSON.stringify(said) !== JSON.stringify(allowed.texts))
+    found.push('its words are not the ones written out for it');
+  return found.map((why) => `the exception for "${reel.id}" does not cover it: ${why}`);
+}
+
+/**
+ * The archive as this reel may read it: the one phrase taken out of the one record. Every rule still reads the
+ * rest, so anything else that is wrong with a story, or is added to it later, stops the film.
+ */
+export function excusedArchive(id, archive) {
+  const stories = new Map(archive.stories);
+  for (const [item, phrase] of Object.entries(exceptionFor(id).stories)) {
+    const story = stories.get(item);
+    if (phrase && story)
+      stories.set(item, {
+        ...story,
+        body: [story.body ?? []].flat().map((part) => part.replace(phrase, '')),
+      });
+  }
+  return { ...archive, stories };
+}
+
+/** Why a solo chapter may not be shown as fact, or null. */
+export function chapterFault(chapter) {
+  if (!chapter) return 'is not a solo chapter in the archive';
+  if (!chapter.end) return 'has not ended';
+  if (!chapter.sources?.some(trusted)) return 'has no official or established source';
+  const mark = rumorMark(`${chapter.note} · ${chapter.context ?? ''}`);
+  return mark ? `says "${mark[0]}"` : null;
+}
