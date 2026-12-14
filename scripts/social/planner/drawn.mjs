@@ -56,10 +56,10 @@ export function installDrawn() {
       };
     },
 
-    /** The photo alone, edge to edge, moving: a close look at what matters in it. With `calm` it only drifts, at one speed. */
+    /** The photo alone, edge to edge, moving: a close look at what matters in it. With `calm` it only drifts, at one speed, in the part above the words, so no face ends up behind them. */
     close(root, { photo, item, accent, bg, focus = [0.5, 0.4], from = 1.5, to = 1.15, seconds = 2, calm }) {
       el(root, `inset:0;background:${bg}`);
-      const img = picture(root, `left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${focus[0] * 100}% ${focus[1] * 100}%;transform-origin:${focus[0] * 100}% ${Math.min(0.5, focus[1]) * 100}%`, photo);
+      const img = picture(calm ? el(root, 'left:0;top:0;width:100%;height:350px;overflow:hidden') : root, `left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${focus[0] * 100}% ${focus[1] * 100}%;transform-origin:${focus[0] * 100}% ${Math.min(0.5, focus[1]) * 100}%`, photo);
       img.dataset.llItem = item;
       el(root, `inset:0;background:linear-gradient(transparent 38%,${bg} 88%)`);
       const edge = el(root, `left:0;bottom:0;width:100%;height:60%;background:radial-gradient(ellipse at 50% 110%,${accent},transparent 62%);opacity:.3`);
