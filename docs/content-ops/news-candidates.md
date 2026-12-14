@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 102
+
+## Taylor Swift Attends CMA Awards After 13-Year Hiatus
+
+- first seen: 2026-12-14 07:47 UTC | category: sighting | importance: 8
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift makes her return to the Country Music Association Awards after an absence of 13 years. This appearance marks a significant moment in her career as she reconnects with the country music community.
+- sources:
+  - [unverified] The Miami Hurricane — https://themiamihurricane.com/2026/12/13/taylor-swift-returns-to-the-cma-awards-after-13-years/
+
+## Taylor Swift Marks 37th Birthday in Shimmering Blue Dress
+
+- first seen: 2026-12-14 07:47 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is celebrated her 37th birthday wearing a shimmering blue minidress paired with a statement white coat.
+- sources:
+  - [unverified] HELLO! — https://www.hellomagazine.com/us/940648/taylor-swift-is-glowing-in-flowing-blue-dress-as-she-steps-out-for-her-37th-birthday-party/
+
+## Blake Lively Responds to Taylor Swift's Public Incident Amid Rumors
+
+- first seen: 2026-12-14 07:47 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Blake Lively has reacted to the recent public incident involving Taylor Swift, amid speculation regarding her involvement. The situation has garnered attention due to the nature of the rumors surrounding their relationship.
+- sources:
+  - [unverified] Heatworld — https://heatworld.com/celebrity/news/blake-livelys-surprising-reaction-to-taylor-swifts-public-humiliation-and-the-rumours-she-was-behind-it/
 
 ## Taylor Swift Shares Rare Childhood Photo for 37th Birthday
 
