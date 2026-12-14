@@ -39,8 +39,8 @@ const story = { era: oneOf(ERAS), item: text(ITEM_ID_RE, 'a story id') };
 const crossEra = text(/^[^<>{}\\]{20,240}$/, 'a reason in 20 to 240 characters');
 const KINDS = {
   print: [{ photo, focus: spot, ratio: number(0.2, 5) }, { credit: either((v) => (v === null ? () => [] : words)), label: words, tilt, push: part, ...story, crossEra }],
-  close: [{ photo, focus: spot, from: number(1, 4), to: number(1, 4) }, { ...story, crossEra }],
-  card: [{ photo, focus: spot, from: number(1, 4), to: number(1, 4), lines: list(words, 1, 8), size: whole(20, 40), label: words, mark: tuple(whole(0, 40), whole(1, 41)) }, { ...story }],
+  close: [{ photo, focus: spot, from: number(1, 4), to: number(1, 4) }, { calm: number(0.5, 20), ...story, crossEra }],
+  card: [{ photo, focus: spot, from: number(1, 4), to: number(1, 4), lines: list(words, 1, 8), size: whole(20, 40), label: words, mark: tuple(whole(0, 40), whole(1, 41)) }, { calm: number(0.5, 20), ...story }],
   deal: [{ photos: list(photo, 2, 5), focus: list(spot, 2, 5), every: number(0.1, 1) }],
   gap: [{ start: words, end: words, days: whole(1, 9999), count: number(0.3, 4) }],
   ...Object.fromEntries(['door', 'button', 'countdown', 'letters', 'neon', 'blackout', 'butterflies', 'palms', 'briefcase'].map((kind) => [kind, [{}, { label: text(/^[A-Z0-9a-z.:\n ]{1,24}$/, 'a short label'), count: whole(1, 13) }]])),

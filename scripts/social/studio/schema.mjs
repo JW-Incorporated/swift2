@@ -142,6 +142,7 @@ const timeline = object(
     seed: whole(1, MAX_SEED),
     beats: whole(4, 64),
     backdrop: hex,
+    calm: flag,
     butterflies: object(
       { at: beat },
       { x: part, y: part, count: whole(1, 80), seconds: number(0.5, 8) },
@@ -162,6 +163,11 @@ function wholeFindings(reel) {
     found.push(
       `the reel runs ${seconds.toFixed(1)} s, must be ${REEL_SECONDS.min} to ${REEL_SECONDS.max} s`,
     );
+
+  if (reel.calm)
+    for (const [i, { kick, enter }] of reel.shots.entries())
+      if (kick || enter?.flash || (enter && !['cut', 'fade'].includes(enter.type)))
+        found.push(`shots[${i}] kicks, flashes or enters by more than a fade in a calm reel`);
 
   const used = new Set();
   let at = 0;

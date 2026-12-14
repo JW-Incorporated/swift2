@@ -26,8 +26,12 @@ const change = (a, b) => {
   return sum / PIXELS;
 };
 
-/** Findings for raw grey frames of SMALL size, one after another. */
-export function watchFrames(gray, { fps, frames }) {
+/**
+ * Findings for raw grey frames of SMALL size, one after another. A `calm` reel moves too little to tell from one
+ * frame to the next, so a frame of it is held against the one a second before; the limit is the same.
+ */
+export function watchFrames(gray, { fps, frames, calm = false }) {
+  const apart = calm ? fps : 1;
   const count = Math.floor(gray.length / PIXELS);
   if (count !== frames) return [`the video has ${count} frames, the cut has ${frames}`];
   const frame = (i) => gray.subarray(i * PIXELS, (i + 1) * PIXELS);
@@ -48,7 +52,7 @@ export function watchFrames(gray, { fps, frames }) {
     }
   };
   stretches('blank', LONGEST.blank, (i) => spread(frame(i)) < FLAT, 0);
-  stretches('still', LONGEST.still, (i) => i > 0 && change(frame(i), frame(i - 1)) < STILL, 1);
+  stretches('still', LONGEST.still, (i) => i >= apart && change(frame(i), frame(i - apart)) < STILL, apart);
   return found;
 }
 

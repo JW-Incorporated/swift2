@@ -15,6 +15,8 @@ const run = promisify(execFile);
 const LOUD = Object.freeze({ least: -17, most: -11 });
 /** Mean change between frames a fifth of a second apart, 0 to 255, over the first second. */
 const LEAST_MOTION = 2.5;
+/** A calm piece opens on a photo that only drifts: it has to move, and no more. */
+const LEAST_CALM_MOTION = 0.2;
 /** Words only an error page or a wall shows. */
 const NOT_THE_SITE = /\b(?:404|page (?:could )?not (?:be )?found|application error|something went wrong|internal server error|checking your browser|access denied|too many requests)\b/i;
 
@@ -57,7 +59,8 @@ export async function checkVideo({ reel, file, cacheDir }) {
   if (!(loud >= LOUD.least && loud <= LOUD.most)) findings.push(`it plays at ${loud} LUFS, wanted ${LOUD.least} to ${LOUD.most}`);
   const frames = await smallFrames(file, 1.1);
   const moved = frames.slice(1).reduce((sum, frame, i) => sum + motion(frames[i], frame), 0) / Math.max(1, frames.length - 1);
-  if (!(moved >= LEAST_MOTION)) findings.push(`the first second hardly moves (${moved.toFixed(1)}, ${LEAST_MOTION} at least)`);
+  const least = reel.calm ? LEAST_CALM_MOTION : LEAST_MOTION;
+  if (!(moved >= least)) findings.push(`the first second hardly moves (${moved.toFixed(1)}, ${least} at least)`);
   const films = {};
   for (const [name, options] of Object.entries(reel.scenes)) films[name] = JSON.parse(await readFile(path.join(cacheDir, 'films', filmKey(options), 'scene.json'), 'utf8').catch(() => '{}'));
   findings.push(...filmFaults(reel, films));

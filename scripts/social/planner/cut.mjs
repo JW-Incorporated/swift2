@@ -17,10 +17,10 @@ export const HELD = { zoom: 0.8, x: 0.5, y: 1.55 };
 /** A backdrop colour as the dark ground behind words, so a scrim keeps the era's tint and is not plain black. */
 const inkOf = (hex) => [1, 3, 5].map((i) => Math.round(Number.parseInt(hex.slice(i, i + 2), 16) * 0.7)).join(',');
 
-export function startCut({ id, title, track, look, backdrop = '#07070b', facts }) {
+export function startCut({ id, title, track, look, backdrop = '#07070b', facts, calm = false }) {
   const { beats, framesPerBeat } = addTrack(track);
   const perBeat = beatSeconds({ framesPerBeat });
-  const reel = { id, title, track, backdrop, scenes: {}, shots: [], text: [], poster: { beat: 1, top: 180 } };
+  const reel = { id, title, track, backdrop, ...(calm ? { calm } : {}), scenes: {}, shots: [], text: [], poster: { beat: 1, top: 180 } };
   const said = [];
   const cut = {
     reel, said, beats, perBeat, look,
@@ -56,10 +56,10 @@ export function startCut({ id, title, track, look, backdrop = '#07070b', facts }
       said.push({ text: plain, ...from });
       return cut;
     },
-    /** The end card: the address, and under it that fans made this. `middle` is for a screen without a phone in it. */
+    /** The end card: the address, and under it that fans made this. `middle` is for a screen without a phone in it; in a calm piece it stands on a dark ground of its own, below the picture. */
     address({ at, len, middle = false }) {
-      const y = middle ? 820 : 290;
-      cut.say(...line('site'), { at, len, zone: { y, height: 130 }, face: 'plain', most: 116, hard: true });
+      const y = calm ? 1130 : middle ? 820 : 290;
+      cut.say(...line('site'), { at, len, zone: { y, height: 130 }, face: 'plain', most: 116, hard: true, ...(calm ? { scrim: 'down' } : {}) });
       return cut.say(...line('fan-made'), { at, len, zone: { y: y + 138, height: 80 }, face: 'plain', most: 64, least: 64, hard: true });
     },
     /** Several pieces one after another inside `len` beats, each with time for its words. */
@@ -103,4 +103,6 @@ const ENTRANCES = [
   { type: 'whip', len: 0.5, from: 'right' }, { type: 'punch', len: 0.5, amount: 0.5, flash: 0.35 }, { type: 'slash', len: 0.5 },
   { type: 'whip', len: 0.5, from: 'bottom' }, { type: 'iris', len: 0.7, y: 0.36 }, { type: 'whip', len: 0.5, from: 'left' },
 ];
+/** The only way in a calm piece. */
+export const FADE = Object.freeze({ type: 'fade', len: 0.6 });
 export const entrance = (n) => ENTRANCES[((n % ENTRANCES.length) + ENTRANCES.length) % ENTRANCES.length];

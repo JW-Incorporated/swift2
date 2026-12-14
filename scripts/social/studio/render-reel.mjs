@@ -185,7 +185,7 @@ async function make(browser, reel, output, options) {
   await cutPoster(tools, { still, top: reel.poster.top, file: poster });
   refuse(
     `the finished "${reel.id}"`,
-    await checkFiles(tools, { master, file, poster, frames: cut.frames, workDir }),
+    await checkFiles(tools, { master, file, poster, frames: cut.frames, calm: reel.calm, workDir }),
   );
   return {
     seconds: cut.seconds,

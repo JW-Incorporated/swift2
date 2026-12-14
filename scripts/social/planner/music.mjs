@@ -1,4 +1,4 @@
-// Music for planned reels: eight moods, each a small score that takes a key, a chord loop, a tune
+// Music for planned reels: nine moods, each a small score that takes a key, a chord loop, a tune
 // seed and a length. No two pieces need share a track, and every one is still our own code playing
 // our own notes: no samples, no model, nothing of hers. The studio masters and measures them.
 //
@@ -25,6 +25,12 @@ const LOOPS = {
     [[0, 'min7'], [8, 'maj7'], [3, 'maj'], [10, 'sus']],
     [[0, 'min'], [5, 'min7'], [8, 'maj7'], [7, 'min7']],
     [[0, 'min7'], [3, 'maj7'], [5, 'min'], [8, 'maj']],
+  ],
+  // No sevenths: folded into one octave they rub against the root, and a quiet piece has nothing to hide that behind.
+  still: [
+    [[0, 'add9'], [9, 'min'], [5, 'add9'], [7, 'sus']],
+    [[5, 'maj'], [0, 'add9'], [9, 'min'], [7, 'maj']],
+    [[0, 'maj'], [5, 'add9'], [2, 'min'], [7, 'sus']],
   ],
 };
 const QUALITY = {
@@ -59,7 +65,7 @@ function ending({ b, bus, beat, hits }, end, chord, root, { lead = 'saws' } = {}
   for (const [i, n] of chord.entries()) b.chime(bus.sparkle, beat(end + 0.5 + i / 4), n + 24, { gain: 0.4, pan: i / 2 - 0.75 });
 }
 
-/** Each mood plays bars 0 .. bars-2 and leaves the last to `ending`. `lift` is the bar where it opens up. */
+/** Each mood plays bars 0 .. bars-2 and leaves the last to `ending`, or to its own `close` when it has one. `lift` is the bar where it opens up. */
 const MOODS = {
   mirrorball: {
     feel: 'bright', framesPerBeat: 15, duckDepth: 0.6, room: 1.5, loop: 'bright',
@@ -182,6 +188,27 @@ const MOODS = {
       if (gap) b.riser(bus.fx, at(1), beat(3), { gain: 0.45 });
     },
   },
+  // For reading along: no drums, nothing that ducks, trembles, rises or drops, and a last chord that is the first one again, so it loops.
+  'slow-morning': {
+    feel: 'calm', framesPerBeat: 25, duckDepth: 0, room: 2.8, loop: 'still',
+    bar({ b, bus, beat }, bar, { chord, root, lift, tune }) {
+      const at = (x) => beat(bar * 4 + x);
+      const open = bar >= lift;
+      b.pad(bus.music, at(0), beat(3.8), chord, { gain: open ? 0.26 : 0.2, from: 500, to: open ? 1500 : 1000, attack: 0.9, release: 1 });
+      b.keys(bus.keys, at(0), beat(3.4), chord, { gain: 0.26, bell: 0.4, tremolo: 0 });
+      // The chord walked up and down in soft eighths, the one steady thing to lean on.
+      for (const [i, n] of [0, 1, 2, 3, 2, 1, 2, 1].entries()) b.piano(bus.keys, at(i / 2), chord[n] + 12, { gain: i % 4 ? 0.34 : 0.42, soft: 0.6, seconds: 2, pan: i % 2 ? 0.3 : -0.3 });
+      b.bass(bus.bass, at(0), beat(3.2), root + 12, { gain: 0.26, cutoff: 260, grit: 0.12 });
+      // The tune speaks for a bar and then leaves one to its echo, but for its answer at the end.
+      for (const [x, n] of tune(bar)) if (bar % 2 === 0 || x >= bar * 4 + 2) b.piano(bus.keys, beat(x), n + 12, { gain: open ? 0.62 : 0.5, soft: 0.7, pan: x % 1 ? 0.25 : -0.25 });
+    },
+    close({ b, bus, beat }, end, chord, root) {
+      b.pad(bus.music, beat(end), beat(2.4), chord, { gain: 0.5, from: 1000, to: 450, attack: 0.9, release: 1.2 });
+      b.keys(bus.keys, beat(end), beat(3.6), chord, { gain: 0.6, bell: 0.4, tremolo: 0 });
+      b.bass(bus.bass, beat(end), beat(2.8), root + 12, { gain: 0.4, cutoff: 260, grit: 0.12 });
+      b.piano(bus.keys, beat(end + 1), chord[2] + 12, { gain: 0.45, soft: 0.8 });
+    },
+  },
 };
 
 export const MOOD_NAMES = Object.freeze(Object.keys(MOODS));
@@ -207,8 +234,9 @@ export function addTrack(name) {
       const chords = LOOPS[score.loop][loop].map((chord) => voiced(Number(key), chord, 57));
       const roots = LOOPS[score.loop][loop].map((chord) => low(Number(key), chord));
       const tune = tuneFor(rng(Number(seed) * 7919 + 13), chords);
-      stage.b.impact(stage.bus.fx, 0, { gain: 0.45, seconds: 1.4 });
+      if (!score.close) stage.b.impact(stage.bus.fx, 0, { gain: 0.45, seconds: 1.4 });
       for (const bar of range(bars - 1)) score.bar(stage, bar, { chord: chords[bar % 4], root: roots[bar % 4], lift, tune });
+      if (score.close) return score.close(stage, Number(beats) - 4, chords[0], roots[0]);
       stage.b.impact(stage.bus.fx, stage.beat(lift * 4), { gain: 0.5 });
       ending(stage, Number(beats) - 4, [...chords[0], chords[0][0] + 12], roots[0], score);
     },

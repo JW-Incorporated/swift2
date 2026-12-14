@@ -114,6 +114,7 @@ export async function pieceFor(candidate, entries, world) {
   if (candidate.kind === 'week') {
     [ready] = FORMATS.week.candidates({ vault: ready.stories.filter((s) => !s.outlet), live: ready.stories.filter((s) => s.outlet) }, candidate.date);
     if (!ready) return { why: 'too few of its stories can be shown' };
+    ready = { ...ready, stories: FORMATS.week.chosen(ready.stories) };
   }
   const why = [];
   for (const choice of choicesFor(ready, past)) {
