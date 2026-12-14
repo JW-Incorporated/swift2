@@ -30,7 +30,7 @@ const inWeek = (history, date, test) => history.pieces.filter((p) => p.counts &&
 
 /** Places left. `params` is social/strategy-params.json, which the sender obeys; the lower number counts. */
 export function roomFor(kind, date, history, params) {
-  const most = Math.min(WEEK[kind], params?.[{ carousel: 'carousels', story: 'stories' }[kind]]?.maxPerPlatformPerWeek ?? Infinity);
+  const most = Math.min(WEEK[kind], params?.[{ reel: 'reels', carousel: 'carousels', story: 'stories' }[kind]]?.maxPerPlatformPerWeek ?? Infinity);
   return most - inWeek(history, date, (p) => p.kind === kind);
 }
 export const roomForPick = (date, history) => WEEK.pick - inWeek(history, date, (p) => Boolean(p.pair));

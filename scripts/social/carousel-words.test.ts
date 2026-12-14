@@ -190,6 +190,14 @@ describe('the draft gates', () => {
   it('refuse an alt text that is not derived from its slide', async () => {
     expect((await check(carouselItem({ critique, altText: ['x', ...carouselItem().altText.slice(1)] }))).join('\n')).toContain('slide 1: the alt text must be');
   });
+  it('"No. 1" and a dash are held together while drawing, and nowhere else', () => {
+    const title = 'Fearless spends 11 weeks at No. 1 — a record for the whole decade';
+    const item = withSlide(1, { title, note: 'It was No. 12 - then no. 1 again' });
+    const html = pageFor(item.slides, 1);
+    expect(html).toContain('at No.&nbsp;1&nbsp;— a record');
+    expect(html).toContain('was No.&nbsp;12&nbsp;- then no.&nbsp;1');
+    expect(item.slides[1].title).toBe(title);
+  });
   it('refuse a withdrawn story, a second copy, and a caption some photo already has', async () => {
     expect((await check(undefined, { archive: archive().slice(1) })).join('\n')).toContain('not in the archive');
     expect((await check(undefined, { allFailed: [{ file: 'old.json', data: carouselItem({ body: 'else' }) }] })).join('\n')).toContain('goes out once');

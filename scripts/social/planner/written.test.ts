@@ -6,7 +6,7 @@ import * as clueFile from './formats/clue-file.mjs';
 import { glimpse, hook, shortLine, telling } from './headline.mjs';
 import { happy } from './topics.mjs';
 import { markFolded, opensOnHers } from './material.mjs';
-import { curly } from './words.mjs';
+import { curly, setType, wrap } from './words.mjs';
 import { chooseStories } from './formats/site-cut.mjs';
 import { scriptFindings, scriptFor, sealOf } from './written.mjs';
 import { CLUE_SCRIPTS } from './written/clues.mjs';
@@ -188,5 +188,24 @@ describe('what the site can show', () => {
   it('opens a duel on a look she wore, and tells an evening once', () => {
     const pool = [story('vault-red-a', 'A tour opens', '2013-03-13'), story('vault-red-b', 'A tour breaks a record', '2013-03-13'), story('vault-red-c', 'A red gown', '2013-01-13', { category: 'fashion' })];
     expect(chooseStories({ pool, needs: 4, eras: ['red'], structures: ['versus'] }, () => true).map(({ id }: { id: string }) => id)).toEqual(['vault-red-c', 'vault-red-a']);
+  });
+});
+
+describe('a line on a reel card', () => {
+  const broken = /(?:\bNo\*?\.\*?$)|(?:^[—–-] )/;
+  it('never ends on "No." and never starts with a lone dash, at any width, and keeps the words', () => {
+    const text = 'Fearless spends 11 weeks at No. 1 — a record';
+    for (let width = 150; width <= 400; width += 10) {
+      const { lines } = wrap(text, { width, height: 400, most: 38 })!;
+      expect(lines.filter((l: string) => broken.test(l)), `${width}`).toEqual([]);
+      expect(lines.join(' ')).toBe(text);
+    }
+    for (const piece of ['her first *No.* *1*', 'at No. *1* — again', 'it hit No. *12* here']) {
+      for (const height of [200, 300, 420]) {
+        const { lines } = setType(piece, { height, least: 20 });
+        expect(lines.filter((l: string) => broken.test(l))).toEqual([]);
+        expect(lines.join(' ')).toBe(piece);
+      }
+    }
   });
 });

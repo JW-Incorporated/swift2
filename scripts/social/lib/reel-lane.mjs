@@ -14,6 +14,7 @@ import { scrub } from './reply-sources.mjs';
 
 export const REEL_MAX_ATTEMPTS = 3;
 export const REEL_HARD_DAILY_MAX = 2; // strategy-params can ask for 1 or 2, never more
+export const REEL_HARD_WEEKLY_MAX = 7;
 export const SETTLE_AFTER_MINUTES = 10;
 export const GIVE_UP_SETTLING_HOURS = 48;
 /** No outlet is started later than this after the run began, so that a slow one cannot eat the next run. */
@@ -37,7 +38,7 @@ export const REEL_FORMAT = {
   enabled: reelsEnabled,
   off: 'reels are switched off (SOCIAL_VIDEO_ENABLED and media.allowedKinds in social/strategy-params.json must both allow them). Left in the queue.',
   perDay: reelDailyCap,
-  perWeek: () => Infinity,
+  perWeek: (params) => Math.min(Math.max(0, params.reels.maxPerPlatformPerWeek), REEL_HARD_WEEKLY_MAX),
   /** The approved bytes. A throw with code CHANGED is final; any other one means: try again later. */
   load: downloadReel,
   withFile: withReelFile,

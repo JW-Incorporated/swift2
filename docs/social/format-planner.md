@@ -4,7 +4,7 @@
 
 ## The week
 
-One table, `WEEK` in `scripts/social/formats/week.mjs`, from Monday to Sunday, UTC: at most 4 reels, 1 carousel and 5 stories, and at most 2 of those stories are questions. Where `social/strategy-params.json` allows fewer, the lower number counts. Photos are not in it; Tree drafts those himself. The measured mix of [`results.md`](results.md) divides the reels among their own formats and says nothing about carousels or stories, so it is not used here.
+One table, `WEEK` in `scripts/social/formats/week.mjs`, from Monday to Sunday, UTC: at most 4 reels, 1 carousel and 5 stories, and at most 2 of those stories are questions. Where `social/strategy-params.json` allows fewer, the lower number counts, and the poster holds to that file too. Photos are not in it; Tree drafts those himself. The measured mix of [`results.md`](results.md) divides the reels among their own formats and says nothing about carousels or stories, so it is not used here.
 
 **Fewer good ones beat more dull ones.** With today's archive a week has two to five stories, and many days have none. That is meant so.
 

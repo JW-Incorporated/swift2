@@ -130,6 +130,17 @@ describe('#4169: SOCIAL_FREEZE reaches every weekly-brief.mjs step', () => {
   });
 });
 
+describe('the block on reels, swipe posts and stories', () => {
+  it('the brief gets the switches and a token, and the final records of the ledger first', () => {
+    const job = readWorkflow('.github/workflows/routine-tree-weekly-plan.yml').split(/^ {2}send-brief:/m)[1];
+    const send = job.split('- name: Send the weekly brief to #longlive-tree')[1].split('- name:')[0];
+    for (const name of ['VIDEO', 'CAROUSEL', 'STORIES']) expect(send).toContain(`SOCIAL_${name}_ENABLED: \${{ vars.SOCIAL_${name}_ENABLED }}`);
+    expect(send).toContain('GH_TOKEN:');
+    expect(job.indexOf('FETCH_HEAD social/posted social/failed')).toBeGreaterThan(-1);
+    expect(job.indexOf('FETCH_HEAD social/posted social/failed')).toBeLessThan(job.indexOf('- name: Send the weekly brief'));
+  });
+});
+
 describe('#6328: the event-status sensor runs where it can actually run', () => {
   // The bug: step 0.6 of the prompt told the agent to run event-status.mjs
   // itself, which it never could — the sensor imports @swift2/core and .ts

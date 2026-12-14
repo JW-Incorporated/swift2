@@ -39,6 +39,10 @@ describe('the history', () => {
     expect(pick.pieces[0]).toMatchObject({ kind: 'story', date: '2026-12-16', pair: ['red', '1989'], counts: true });
     expect(roomForPick(DAY, pick)).toBe(1);
   });
+  it('the lower number of strategy-params counts for reels too', () => {
+    const room = (reels: object) => roomFor('reel', DAY, { pieces: [] } as never, { reels } as never);
+    expect([room({ maxPerPlatformPerWeek: 2 }), room({ maxPerPlatformPerWeek: 7 }), room({})]).toEqual([2, 4, 4]);
+  });
   it('tells the judge\'s refusal from the owner\'s', () => {
     const [first] = JUDGE_DIMENSIONS;
     const low = carousel(scores(5));
