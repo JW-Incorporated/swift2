@@ -117,7 +117,7 @@ function sceneFindings(options, archive, byHand) {
     const dots = archive.trails.get(options.trail);
     return dots ? dots.flatMap(dotFindings) : [`"${options.trail}" is not a trail`];
   }
-  if (options.scene === 'solo-chapter') {
+  if (options.scene === 'chapter') {
     const fault = byHand ? chapterFault(archive.chapters?.get(options.chapter)) : SHUT;
     return fault ? [`${options.chapter} ${fault}`] : [];
   }

@@ -54,12 +54,13 @@ async function readPublished(readJson) {
 export const loadPublished = (baseUrl, { fetchImpl = globalThis.fetch, wait } = {}) =>
   readPublished(siteJson(baseUrl, fetchImpl, wait));
 
-/** `{ stories, theories, clues, trails, dots, looks, chapters }`: Maps by story id, clue id, trail name, Clue Web label, look name and solo chapter id, and the theories as a list. */
+/** `{ stories, theories, clues, trails, dots, looks, chapters, eras }`: Maps by story id, clue id, trail name, Clue Web label, look name and "Blank Spaces" chapter id, and the theories and eras as lists. */
 export async function loadArchive() {
   const published = await readPublished(localJson);
   const lens = await import('../../../packages/experience/src/lenses.generated.ts').catch((err) => {
     throw new Error('the lens data is not here: run "npm run sync:content" first', { cause: err });
   });
+  const { ERAS: eras } = await import('../../../packages/experience/src/eras.ts');
   const dots = new Map(lens.EGG_NODES.map((dot) => [dot.id, dot]));
   return {
     ...published,
@@ -72,6 +73,9 @@ export async function loadArchive() {
     ),
     looks: new Map(lens.RUNWAY_LOOKS.map((look) => [look.name, look])),
     dots: new Map(lens.EGG_NODES.map((dot) => [dot.label, dot])),
-    chapters: new Map(lens.SINGLE_PERIODS.map((chapter) => [chapter.id, chapter])),
+    chapters: new Map(
+      [...lens.SINGLE_PERIODS, ...lens.RELATIONSHIPS].map((chapter) => [chapter.id, chapter]),
+    ),
+    eras,
   };
 }

@@ -19,7 +19,7 @@ const ink = text(/^\d{1,3},\d{1,3},\d{1,3}$/, 'three numbers such as 12,24,34');
 const beat = number(0, 64);
 const beats = number(0.05, 64);
 const ease = oneOf(['linear', 'in', 'out', 'inOut', 'sine']);
-const spot = oneOf(['card', 'photo', 'tile']);
+const spot = oneOf(['card', 'photo', 'tile', 'block']);
 const part = number(0, 1);
 
 const cameraKey = object(
@@ -31,7 +31,7 @@ const cameraKey = object(
     tilt: number(-45, 45),
     ease,
     spot,
-    fill: oneOf(['cover', 'width', 'middle']),
+    fill: oneOf(['cover', 'width', 'middle', 'none', 'under']),
   },
 );
 const enter = object(
@@ -91,6 +91,12 @@ const claim = either((value) => {
     return object({ says, clue: story, at: oneOf(['plant', 'payoff', 'words', 'gap']) });
   if (value?.weekTo !== undefined) return object({ says, weekTo: calendarDay });
   if (value?.on !== undefined) return object({ says, story, on: calendarDay });
+  if (value?.fact !== undefined)
+    return object({
+      says,
+      chapter: story,
+      fact: oneOf(['months', 'years', 'songs', 'albums', 'itself']),
+    });
   if (value?.chapter !== undefined) return object({ says, story, chapter: story });
   if (value?.from !== undefined)
     return object({

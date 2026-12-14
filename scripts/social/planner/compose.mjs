@@ -7,7 +7,7 @@ import * as clueFile from './formats/clue-file.mjs';
 import * as onThisDay from './formats/on-this-day.mjs';
 import * as siteCut from './formats/site-cut.mjs';
 import * as week from './formats/week.mjs';
-import { moodFrames, trackName } from './music.mjs';
+import { moodFrames, mostBeats, trackName } from './music.mjs';
 import { drawnFindings } from './scenes.mjs';
 import { gateScreen, pictureFaults } from './words-gate.mjs';
 
@@ -26,7 +26,8 @@ export function trackFor(candidate, structure, { mood, key, loop, seed, order })
   const perBeat = moodFrames(mood) / 30;
   const need = FORMATS[candidate.kind].beatsNeeded(candidate, perBeat, structure, order);
   const beats = Math.ceil(Math.max(need, REEL_SECONDS.min / perBeat) / 4) * 4;
-  return beats * perBeat > REEL_SECONDS.max || beats > 64 ? null : trackName({ mood, key, loop, seed, beats });
+  if (beats * perBeat > REEL_SECONDS.max || beats > mostBeats(mood)) return null;
+  return trackName({ mood, key, loop, seed, beats });
 }
 
 /** `{ reel, said, facts, caption }` or throws with every reason it may not be made. */

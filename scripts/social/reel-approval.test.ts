@@ -9,7 +9,8 @@ import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { buildJudgeRecord } from './lib/judge-rubric.mjs';
 import { contentHash, signApproval } from './lib/queue.mjs';
 import { ownerApproved, treeReelRefusal } from './lib/reel-approval.mjs';
-import { OWNER_ONLY_REELS } from './lib/owner-only-reels.mjs';
+import { SERIES } from './lib/blank-spaces-series.mjs';
+import { OWNER_ONLY_REELS, ownerOnlyReel } from './lib/owner-only-reels.mjs';
 import { judgedContent, reelApprovalProblem, reelAssetName, reelDeadline } from './lib/reel-item.mjs';
 import { filterAlreadyStamped, makeGitState } from './lib/stamp-health.mjs';
 import { makeFakeGit } from './lib/fake-git.test-helper';
@@ -148,6 +149,14 @@ describe('a reel made by hand under an exception (lib/owner-only-reels.mjs)', ()
       expect(stamp(reelItem(change))).toMatchObject({ ok: false, pending: true, stamped: [], reason: expect.stringContaining('made by hand under an exception') });
       expect(readFileSync(path.join(root, FILE), 'utf8')).not.toContain('approval');
     } finally { rmSync(root, { recursive: true, force: true }); }
+  });
+
+  it.each(Object.keys(SERIES))('holds for the series too: %s', (own) => {
+    const { hook, films: files } = OWNER_ONLY_REELS[own as keyof typeof OWNER_ONLY_REELS] as unknown as { hook: string; films: string[] };
+    for (const change of [{ reelId: own }, { reelId: `${own}-20261223` }, { onScreenText: [hook.toUpperCase()] }, ...files.map((sha256) => ({ video: { ...reelItem().video, sha256 } }))]) {
+      expect(ownerOnlyReel(reelItem(change) as never)).toBe(own);
+      expect(as(true, reelItem(change))).toContain('only the owner may approve');
+    }
   });
 
   it('does not bring Tree\'s turn closer when the owner approves it', () => {
