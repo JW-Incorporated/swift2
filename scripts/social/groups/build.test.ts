@@ -196,6 +196,7 @@ describe('the words', () => {
     ['saw her in tampa and wow. did you?', /makes up a life/],
     ['longtime fan, what is your favorite?', /makes up a life/],
     ['just a random fan asking, which era?', /hides who is posting/],
+    ['which song makes you think of your mom?', /touches family/],
     ['new here 👋 which era?', /says hello/],
     ['best bridge is getaway car.', /exactly one question/],
     ['which era? and which song?', /exactly one question/],

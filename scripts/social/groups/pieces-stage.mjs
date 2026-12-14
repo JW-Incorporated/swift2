@@ -41,7 +41,7 @@ export const STAGE_PIECES = [
       { story: 'gelsenkirchen-swiftkirchen', quote: "a great idea to temporarily rename Gelsenkirchen to 'Swiftkirchen'" },
     ],
     wordings: [
-      { open: 'Gelsenkirchen really became Swiftkirchen for the eras tour because one fan asked 😂 what did your city do?' },
+      { open: 'what did your city do for the eras tour? nothing beats Gelsenkirchen turning into Swiftkirchen' },
       { open: 'Swiftkirchen is still the best eras tour city name. what would yours be?' },
     ],
   },
@@ -51,7 +51,7 @@ export const STAGE_PIECES = [
       { story: 'a-surprise-jetblue-concert-for-travelers-at-jfk', quote: "concert series at JFK Airport, the pop-up show happened past security, in the terminal's Marketplace" },
     ],
     wordings: [
-      { open: 'she once did a pop up show at JFK for people waiting on their flights. would you have missed yours?' },
+      { open: 'would you miss your flight for a Taylor pop up show? because that was a real choice at JFK once' },
       { open: "imagine you're waiting at JFK and Taylor just starts playing. are you getting on that plane?" },
     ],
   },
@@ -62,8 +62,8 @@ export const STAGE_PIECES = [
     ],
     own: { ttpd: "the fans' short name for The Tortured Poets Department" },
     wordings: [
-      { open: 'there are actual bugs named after Lover, Fearless and TTPD now. which album got robbed?' },
-      { open: "there's a real bug named after Taylor now 😂 which song should get the next one?" },
+      { open: 'which album should get its own bug next? Lover, Fearless and TTPD already have one 😂' },
+      { open: 'if you found a new bug, which Taylor song would you name it after?' },
     ],
   },
   {
@@ -73,8 +73,8 @@ export const STAGE_PIECES = [
       { story: 'acm-2007-hi-im-taylor', quote: 'she walked up, offered McGraw her hand and said "Hi, I\'m Taylor"; he shook it and hugged her' },
     ],
     wordings: [
-      { open: "she sang Tim McGraw right in front of Tim McGraw before they'd even met. what's the bravest thing she's done on stage?" },
-      { open: '17 years old, singing Tim McGraw with Tim McGraw in the front row. could you have done it?' },
+      { open: "what's the bravest thing she's done on stage? I'm going with singing Tim McGraw to Tim McGraw before they'd even met" },
+      { open: 'could you sing Tim McGraw right in front of Tim McGraw at 17?' },
     ],
   },
   {

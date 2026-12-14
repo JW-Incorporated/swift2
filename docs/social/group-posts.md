@@ -4,11 +4,23 @@ Code: `scripts/social/groups/`. Plan: `docs/specs/2026-12-13-social-growth-engin
 
 Facebook has no API for groups, so a person posts. This tool does everything before that press: it picks a group and a piece, checks them against that group's rules, our limits and the sources, and writes one card a day at most. It opens no Facebook page and sends nothing.
 
+## What a post sounds like
+
+Like a person typing in a group: one or two short casual lines in small letters, 180 characters at most, with one easy question that anyone can answer. No lists, no headings, no facts told as a lesson, hardly any emoji. Example: "ok which taylor christmas song is the best one? i'm going with christmas tree farm".
+
+- **The first post in a group is a hello with a question**, and no other post says "new here". "First" means that the ledger has no used card for that group. The card tells the person to take those words out when they have posted there before.
+- **Light opinions are fine**, because a real person reads, edits and posts every one: "i'm going with", "i'd pick", "my pick", "i can't decide" (`OPINION` in `text-rules.mjs` is the whole list). Any other "I", "me" or "my" is refused, so no text makes up a show, years as a fan, a family or a memory.
+- **Never hide who is posting.** No "just a random fan", and the card says to answer yes when somebody asks about a fan site.
+- **Nothing about family.** A question about somebody's mother can hurt.
+- **The site is named rarely**: in a piece of its own that says openly that we made it, after three posts in that group without it, and once in 28 days over all groups. The rules of the group come first.
+
+These are word patterns. They catch the usual ways to get it wrong, not every one, so the person's own look still counts.
+
 ## What runs
 
 | Command (`node scripts/social/groups/cli.mjs ...`) | What it does |
 |---|---|
-| `plan --days 14 --out plan.md` | A sample plan. Writes no ledger, needs no switch |
+| `plan --days 14 --out plan.md` | A sample plan that goes on from the ledger, if there is one. Writes nothing into it, needs no switch |
 | `check` | Builds every wording of every piece against today's archive and names the ones that no longer hold. Needs no list of groups |
 | `init` | Starts the ledger, once |
 | `card` | Today's card, or the reasons for none. `--page` marks one that the page shows |
@@ -38,9 +50,9 @@ This repo is public. The names, addresses and rules of the real groups, every pl
 | A removal, a post that waits for approval or a question without an answer, in this group or in one with the same `sharedAdmin` | `limits.mjs` |
 | More than one card a day in all, or one a week per group | `limits.mjs` |
 | The same piece twice on a day or within 28 days, the same words ever, or prose close to an earlier post | `limits.mjs`, `text-rules.mjs` |
-| The site is named where the group does not allow it, where its rules were read only in part, in our first post there, twice in a row, or in words that are not on our list. "Saturdays only" means 08:00 to 22:00 UTC, when it is Saturday from the US West Coast to Central Europe | `limits.mjs`, `text-rules.mjs` |
+| The site is named where the group does not allow it, where its rules were read only in part, before three posts there without it, within 28 days of the last time, or in words that are not on our list. "Saturdays only" means 08:00 to 22:00 UTC, when it is Saturday from the US West Coast to Central Europe | `limits.mjs`, `text-rules.mjs` |
 | A source story is held, withdrawn, or its body does not say what we quote. A number, name, title or "first/most/only" that is not in the quotes | `facts.mjs` |
-| A blocked topic, brand talk, bait, an order, a fake question, an "I" or "we", or a feeling that nobody told us about | `text-rules.mjs`, `../links/topics.mjs` |
+| A blocked topic, family, brand talk, bait, an order, a fake question, more or less than one question, a list, a "we", an "I" that is more than a light opinion, a made-up life, or "new here" in any post but the first | `text-rules.mjs`, `../links/topics.mjs` |
 | The ledger is missing, empty, cut off or edited | `ledger.mjs` |
 | The card, its steps or its messages are not letter by letter what the builder makes now | `recheck.mjs` |
 
@@ -79,7 +91,7 @@ After a removal or a warning, a person has to tell Claude when it is sorted out 
 ## Adding to it
 
 - **A group or a rule:** read the group's own page in full, put the rules in our own words into the local `groups.json`, and set `rulesReadOn`. When some rules were only seen in short, `rulesRead` is `part`. Name no admin or member there either.
-- **A piece:** the shape and the rules of writing one are at the top of `pieces.mjs`. Quote the body of a story, never its headline or lead. Run `check` afterwards. It reads words, not meaning, so read the post as a member would.
+- **A piece:** the shape and the rules of writing one are at the top of `pieces.mjs`. Quote the body of a story, never its headline or lead. Run `check` afterwards. It reads words, not meaning, and finds names by their capitals, so write those; the post goes out in small letters. Then read it as a suspicious admin would: would a fan type this?
 - **The site's permission:** `permission` becomes `asked` with the day, then `granted` or `refused` with the day.
 
 ## Not there yet

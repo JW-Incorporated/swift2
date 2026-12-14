@@ -77,7 +77,7 @@ There is no API: Meta closed it in 2024. The only route is a signed-in browser o
 The risk is real: if Facebook flags the profile, that can reach the linked Page and stop our Page posts as well. The browser runs on the owner's PC, where the poster workflow cannot reach, so the group tool itself must check `SOCIAL_FREEZE` and the approval of the piece right before each post, and refuse when it cannot read either.
 
 - **A registry of groups with their exact rules in code**: links allowed or not, promotion days, topics, post approval, wording. A post that breaks a rule of that group cannot be built for it.
-- **Value first.** The post stands on its own: a Then / Now pair, a quiz, a timeline. The site is named only where the rules allow it, as our own fan-made site.
+- **Value first.** The post stands on its own: a short, casual question, the way a fan types it (changed 2026-12-14, `docs/decisions.md`). The site is named rarely, and only where the rules allow it, as our own fan-made site.
 - **Pacing to start**: one post per group per week, one group post a day in all, never the same piece in two groups on one day, fresh wording each time. For the first two weeks the owner presses Post.
 - **Full stop** on any Facebook warning, for 72 hours and until a person has cleared it; a group that removes a post is paused until a person looks.
 - **Answers matter.** Replies to our posts go to the owner's panel with a draft.

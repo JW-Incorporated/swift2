@@ -7,6 +7,18 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-14 — Group posts sound like a person: short questions, light opinions, no invented life
+
+**Decision (prompted by the owner, who read the first group post and rejected it; reversible).** A Facebook group post is one or two casual lines with one easy question, and the first one in a group is a hello. Lists, timelines and facts told as a lesson are gone. This replaces "a Then / Now pair, a quiz, a timeline" in section 6 of the social growth plan.
+
+- **"I" is allowed for light opinions only** ("i'm going with ..."). The owner reads, edits and posts each one from his own profile. A biography, an experience, a pretended identity or a denied link to the site stays out.
+- **The site is named less:** after three posts in a group without it, and once in 28 days in all.
+- **Unchanged:** facts come from the archive, each group's rules, the limits, no card for a group that bans AI text. `GROUP_POSTS_ENABLED` stays off.
+
+**Why.** The old rules banned every "I" and every feeling, so each post read as a trivia card, which nobody writes as a first post. **Alternatives considered:** the owner writes every post himself (more work each day than he asked for); opinions without limits (the tool would make up a life for a real person). Details: `docs/social/group-posts.md`.
+
+---
+
 ## 2026-12-13 — Daily stories: one a day, late means never, and doubt is never a second send
 
 **Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A daily story is one drawn still for one UTC day, sent by the reel lane after everything else, with its own switch (`SOCIAL_STORIES_ENABLED`).

@@ -26,25 +26,12 @@ export const SONG_PIECES = [
     ],
   },
   {
-    id: 'our-song-birthday', type: 'question', on: '12-22', why: 'It is the anniversary of the chart to the day.',
-    facts: [
-      { story: 'debut-our-song', quote: 'A song she originally wrote for a high-school talent show became a record-setting number one' },
-      { story: 'our-song-talent-show', quote: 'a talent-show number she wrote alone as a ninth-grader' },
-      { story: 'our-song-talent-show', quote: 'it jumped from No. 6 to No. 1 on Hot Country Songs' },
-    ],
-    own: { our: THE_SONG },
-    wordings: [
-      { open: 'Taylor was #1 on the country chart with Our Song {years:debut-our-song} years ago this week. where is it in your debut ranking?' },
-      { open: 'she wrote Our Song for a school talent show and it went to #1. what else from debut deserves more love?' },
-    ],
-  },
-  {
     id: 'written-so-fast', type: 'question', why: 'Everyone has a favorite bridge.',
     facts: [
       { story: 'the-getaway-car-bridge-written-in-under-30-seconds-on-camera', quote: 'Taylor wrote and produced Getaway Car with Jack Antonoff, and its bridge came together in under 30 seconds during a studio session she happened to be recording on her phone' },
     ],
     wordings: [
-      { open: "the Getaway Car bridge took her under 30 seconds to write. is there a bridge that's even better?" },
+      { open: "the Getaway Car bridge is unreal, and it took her under 30 seconds. is there a better one?" },
       { open: "best bridge she's ever written? I'm going with Getaway Car" },
     ],
   },
@@ -55,7 +42,7 @@ export const SONG_PIECES = [
     ],
     own: { outside: THE_SONG },
     wordings: [
-      { open: 'she was 12 when she wrote The Outside. 12! which debut song do you still play?' },
+      { open: "debut doesn't get enough love. which song on it do you still play?" },
       { open: "The Outside is so good for something she wrote at 12. what's the most underrated song on debut?" },
     ],
   },
@@ -68,17 +55,6 @@ export const SONG_PIECES = [
     wordings: [
       { open: "ok which Taylor Christmas song is the best one? I'm going with Christmas Tree Farm" },
       { open: "what's the Taylor Christmas song you play the most?" },
-    ],
-  },
-  {
-    id: 'the-best-day', type: 'question', season: ['12-14', '12-26'], why: 'A sweet true story, and an easy question.',
-    facts: [
-      { story: 'the-best-day-a-secret-christmas-gift-for-her-mom', quote: "without her mother knowing, then unveiled it on Christmas Eve alongside a home video she'd edited herself from family footage" },
-    ],
-    own: { day: THE_SONG },
-    wordings: [
-      { open: 'she recorded The Best Day in secret as a Christmas surprise for her mom 😭 which Taylor song makes you think of your mom?' },
-      { open: 'has anyone ever topped The Best Day as a Christmas present?' },
     ],
   },
   {

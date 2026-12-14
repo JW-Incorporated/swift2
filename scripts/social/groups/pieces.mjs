@@ -13,7 +13,8 @@
 //
 // It goes out under a real person's name. A light opinion is fine ("I'm going with ..."), because
 // that person reads and edits every post. Never a life: no show attended, no years as a fan, no
-// family, no memory. A fact only as something to talk about, never as a list or a lesson.
+// family, no memory. A fact only as something to talk about, never as a list or
+// a lesson, and never as the opening line: that reads like a trivia page. Nothing about family.
 // Read it as a suspicious admin would. If nobody would type it, it is not finished.
 import { CHAT_PIECES } from './pieces-chat.mjs';
 import { SONG_PIECES } from './pieces-songs.mjs';

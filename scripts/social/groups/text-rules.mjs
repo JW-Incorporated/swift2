@@ -14,7 +14,7 @@ export const OVERLAP_MAX = 0.2;
 /** One or two short lines. */
 const MAX_LENGTH = 180;
 /** All that "I", "me" and "my" may say: a light opinion about the music. Anything else could be a made-up life. */
-const OPINION = /\b(?:i'm (?:going with|torn between|team)|i'd (?:pick|go with|say)|i can't (?:pick|choose|decide)|i (?:pick|vote|think)|my (?:vote|pick)|for me)\b/gi;
+const OPINION = /\b(?:i'm (?:going with|torn between|team)|i'd (?:pick|go with|say)|i can't (?:pick|choose|decide)|i (?:pick|think)|my pick|for me)\b/gi;
 /** For the first post in a group only. */
 const HELLO = /\bnew (?:here|to (?:this|the) group)\b|\bfirst post here\b|\bjust joined\b|👋/iu;
 
@@ -25,6 +25,7 @@ export const namesSite = (text) => SITE.test(text) || LINK.test(text);
 
 const RULES = [
   ['makes up a life for the person who posts', /(?:^|[.!?,]\s*|\b(?:and|but|also) )(?:been (?:a|to)|saw|went|cried|grew up|met|drove|flew|waited|remember(?:ing)?|got (?:to|tickets|into)|had tickets|just (?:got|saw|heard|finished|started))\b|\b(?:long ?time|lifelong|day one|huge|big|new) (?:fan|swiftie)\b|\bfan (?:since|for)\b/im],
+  ['touches family, and somebody there may have lost theirs', /\b(?:mom|mum|mother|dad|father|parents?|grand(?:ma|pa|mother|father)|family|passed away)s?\b/i],
   ['hides who is posting', /\b(?:just a (?:random )?(?:fan|swiftie)|random (?:fan|swiftie)|not (?:affiliated|connected|promoting|selling)|no connection)\b/i],
   ['claims a feeling or a life for the person who posts', /\b(?:we|us|our(?! song\b)|ours)\b|\b(?:still|so) (?:not over|thinking|crying|happy|obsessed|sad)\b|\b(?:can't (?:stop|get over)|obsessed|crying|sobbing|my favou?rite)\b/i],
   ['tells people what to do', /\b(?:tell (?:us|me)|(?:write|post|share|drop|put) your|let (?:us|me) know|before you open|in the comments)\b/i],

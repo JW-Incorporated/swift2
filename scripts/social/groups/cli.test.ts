@@ -86,9 +86,18 @@ describe('the last check before Post', () => {
     expect(changed((one) => { one.messages[1].content += '.'; })).toMatch(/\(messages\)/);
     expect(changed((one) => { one.file += '.'; })).toMatch(/\(file\)/);
     expect(changed((one) => { one.stopSigns.pop(); })).toMatch(/\(stopSigns\)/);
+    // A piece with a story: another year changes its text, another body takes its source away.
+    const piece = question({ on: '12-16', wordings: [{ open: 'Cruel Summer was #1 {years:cruel-summer} years ago today. what should be next?' }] });
     const stories = archive();
-    stories.get('red-hangout').date.year = 2013;
-    expect(check({ stories })).toMatch(/not what the builder makes now/);
+    stories.get('cruel-summer').date = { year: 2023, month: 12, day: 16 };
+    const old = threeOld('open-porch');
+    const dated = buildPost({ group: groups[0], groups, piece, day: DAY, now: NOW, events: old, stories } as Loose).post!;
+    const look = () => check({ card: copy(cardOf(dated, groups[0])), events: [...old, offeredEvent(dated, AT)], stories, pieces: [piece] });
+    expect(look()).toBe('');
+    stories.get('cruel-summer').date.year = 2022;
+    expect(look()).toMatch(/not what the builder makes now \(post\)/);
+    stories.get('cruel-summer').body = 'It took a while.';
+    expect(look()).toMatch(/does not say/);
   });
 });
 
@@ -97,7 +106,7 @@ describe('the plan', () => {
   const plan = (groups: Loose[], pieces: Loose[], events: Loose[] = []) => planDays({ from: '2026-12-14', days: 13, events, stories: archive(), groups, pieces } as Loose)
     .filter(({ post }: Loose) => post).map(({ day, post }: Loose) => [day.slice(5), post.groupId, post.pieceId]);
   it('gives one card a day at most, says hello in each group first, and then nothing when nothing is left', () => {
-    const second = { ...hello(), id: 'hello-2', wordings: [{ open: 'hey all, first post here. which song should be a single?' }] };
+    const second = { ...hello(), id: 'hello-2', own: { first: 'our first post' }, wordings: [{ open: 'hey all, first post here. which song should be a single?' }] };
     expect(plan([group(), example('saturday-club'), example('no-machines')], [question(), hello(), second])).toEqual([['12-14', 'open-porch', 'hello'], ['12-15', 'saturday-club', 'hello-2'], ['12-21', 'open-porch', 'cruel']]);
   });
   it('waits for Saturday to name the site, and puts a plain question after a fact', () => {
