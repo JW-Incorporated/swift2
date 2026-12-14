@@ -12,12 +12,14 @@ import { rewriteItem } from '../rewrite-drafts.mjs';
 import { validateDir } from '../validate-queue.mjs';
 import { carouselFactIssues } from '../lib/carousel-facts.mjs';
 import { readSources } from '../lib/reel-judge.mjs';
+import { clueSourceText } from '../lib/clue-source.mjs';
+import { loadArchive as loadStudioArchive } from '../studio/archive.mjs';
 import { reelItem } from '../lib/reel-test-item.ts';
 import { carouselBriefs, loadPool } from '../formats/choose.mjs';
 import { buildCarousel } from '../carousel/build.mjs';
 import { briefOf, signOff } from './brief.mjs';
 import { CALLS_PREFIX, callsName, callsToday, markOf, run as runCli, writeAll } from './cli.mjs';
-import { rewriteAfterJudge } from './after-judge.mjs';
+import { mayRewrite, rewriteAfterJudge } from './after-judge.mjs';
 import { recentCaptions } from './recent.mjs';
 import { captionFaults } from './gate.mjs';
 import { MAX_CALLS_PER_DAY, MAX_TRIES, budgetOf, unwritten, withCaption, writeCaption, writerMessage } from './write.mjs';
@@ -295,6 +297,17 @@ it('the note names the words it was written for', () => {
   expect(item.captionBy).toMatchObject({ tries: 2, bodyHash: expect.stringMatching(/^sha256:/) });
 });
 
+describe('the clues of the writer and of the judge', () => {
+  it('agree on every confirmed clue', async () => {
+    const confirmed = [...((await loadStudioArchive()) as unknown as { clues: Map<string, { id: string; title: string; confirmed?: boolean; plant: { what: string }; payoff: { what: string }; connection?: string }> }).clues.values()].filter((c) => c.confirmed === true);
+    expect(confirmed.length).toBeGreaterThan(0);
+    for (const clue of confirmed) {
+      const text = clueSourceText(clue.id);
+      for (const part of [clue.title, clue.plant.what, clue.payoff.what, clue.connection]) if (part) expect(text, clue.id).toContain(part);
+    }
+  });
+});
+
 describe('after a refusal of the judge', () => {
   const judge = { scores: { onVoice: 3, specific: 4, formula: 4, notEmbarrassed: 4 } };
   const refused = (over: object = {}) => ({ ...withCaption({ ...reelItem(), madeBy: 'planner' } as never, { body: 'the old words', calls: 1 }), critique: { judge }, ...over });
@@ -336,8 +349,29 @@ describe('after a refusal of the judge', () => {
     const never = vi.fn();
     expect((await again(refused({ captionBy: undefined }), never)).outcome.reason).toContain('not rewritten here');
     expect((await again(refused({ madeBy: undefined }), never)).outcome.reason).toContain('not rewritten here');
-    expect((await again({ ...refused(), captionBy: { afterJudge: {} } }, never)).outcome.reason).toContain('once');
+    expect((await again((() => { const r = refused(); return { ...r, captionBy: { ...r.captionBy, afterJudge: {} } }; })(), never)).outcome.reason).toContain('once');
     expect(never).not.toHaveBeenCalled();
+  });
+  it('leaves a caption that a person edited as it is, in the whole rewrite step', async () => {
+    const never = vi.fn();
+    const edited = refused({ body: 'words from a person' });
+    for (const item of [edited, { ...edited, mediaKind: 'carousel' }]) {
+      const r = await again(item, never);
+      expect(r.outcome.status).toBe('skipped');
+      expect(r.item).toBe(item);
+    }
+    expect(never).not.toHaveBeenCalled();
+    expect(mayRewrite(refused() as never)).toBe(true);
+    expect(mayRewrite(edited as never)).toBe(false);
+  });
+  it('leaves an item that carries an approval as it is, in the whole rewrite step', async () => {
+    const never = vi.fn();
+    const approved = refused({ approval: { by: 'fixture' } });
+    const r = await again(approved, never);
+    expect(r.outcome.status).toBe('skipped');
+    expect(r.item).toBe(approved);
+    expect(never).not.toHaveBeenCalled();
+    expect(mayRewrite(approved as never)).toBe(false);
   });
 });
 

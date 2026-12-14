@@ -12,7 +12,7 @@ import { plannerMade } from '../lib/made-by.mjs';
 import { readItems } from '../lib/piece-memory.mjs';
 import { loadArchive } from '../links/stories.mjs';
 import { briefOf, needsCaption } from './brief.mjs';
-import { budgetOf, withCaption, writeCaption } from './write.mjs';
+import { budgetOf, unwritten, withCaption, writeCaption } from './write.mjs';
 import { recentCaptions } from './recent.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -21,8 +21,8 @@ export const TRIES = 2;
 /** What is wrong with the pictures themselves (reel-judge.mjs): no caption mends that. */
 const NOT_THE_WORDS = /^(?:framesReadable|onScreenTextMatches|noSiteError) failed/;
 
-/** Is this the kind of piece whose caption a model wrote? Only then may it be written again. */
-export const mayRewrite = (item) => plannerMade(item) && needsCaption(item) && Boolean(item.captionBy);
+/** Is this the kind of piece whose caption a model wrote, and still the model's own words, with no approval on it? Only then may it be written again. */
+export const mayRewrite = (item) => plannerMade(item) && needsCaption(item) && Boolean(item.captionBy) && unwritten(item) === null && !item.approval;
 
 /** The archive, the recent captions and the rules' records, from this checkout: main, and never the draft. */
 async function surroundings(now) {
