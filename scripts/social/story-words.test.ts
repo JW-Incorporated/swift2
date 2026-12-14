@@ -16,6 +16,7 @@ import { loadStrategyParams, mergeParams } from './lib/strategy-params.mjs';
 import { imageMediaOf } from './lib/video-library.mjs';
 import { storyPage } from './story/page.mjs';
 import { evaluateGate } from './tree-approve-gate.mjs';
+import { treeReelRefusal } from './lib/reel-approval.mjs';
 
 const issues = (item: Story, options: object = {}) => storyIssues(item, { archive: archive(), ...options } as never).join('\n');
 const withSlide = (item: Story, change: object): Story => { const slide = { ...item.slides[0], ...change }; return { ...item, slides: [slide], body: storyWords(slide) as string }; };
@@ -133,9 +134,10 @@ describe('the draft gates and the judge', () => {
     expect(judged.outcome.status).toBe('ok');
     expect(claude).toHaveBeenCalledTimes(1);
   });
-  it('Tree may not approve a story, and the committed settings keep stories off', async () => {
+  it('the first stories are the owner\'s, and the committed settings keep stories off', async () => {
     const q = 'social/queue/story-2027-03-13.json';
-    expect(evaluateGate({ actor: 'x', pr: {}, commitAuthors: [], changes: [{ path: q, status: 'A', mode: '100644', size: 10 }], drafts: { [q]: await story() } } as never).problems.join('\n')).toContain('a story is not approved');
+    expect(evaluateGate({ actor: 'x', pr: {}, commitAuthors: [], changes: [{ path: q, status: 'A', mode: '100644', size: 10 }], drafts: { [q]: await story() } } as never).problems.join('\n')).not.toContain('a story is not approved');
+    expect(treeReelRefusal({ kind: 'story', posted: [], key: 'k', judgeKey: 'j' } as never)).toEqual({ wait: true, reason: expect.stringContaining('he approves the first 5 stories') });
     const real = loadStrategyParams(path.resolve(import.meta.dirname, '../..'));
     expect([real.media.allowedKinds.includes('story'), real.stories.maxPerPlatformPerWeek]).toEqual([false, 5]);
     expect(AT.slice(0, 10)).toBe('2027-03-13');

@@ -72,6 +72,5 @@ It sees a **withdrawn** archive story for every kind of post. It sees a **correc
 ## Open
 
 - Whether the era art may stand behind the words (the image rule).
-- Who approves a carousel: the same open decision as for reels, see "Approval".
 - Whether Discord keeps the name and size of every picture. The approval depends on both; if not, the ✅ does not count and the channel says so.
 - Only a live post can prove: that Meta accepts a first piece with our token, how Instagram crops the cover in the profile grid, and that the Page list shows the caption exactly as sent, which the search after a lost answer relies on.
