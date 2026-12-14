@@ -63,7 +63,7 @@ export function installDrawn() {
       img.dataset.llItem = item;
       el(root, `inset:0;background:linear-gradient(transparent 38%,${bg} 88%)`);
       const edge = el(root, `left:0;bottom:0;width:100%;height:60%;background:radial-gradient(ellipse at 50% 110%,${accent},transparent 62%);opacity:.3`);
-      if (calm) return (t) => { img.style.transform = `scale(${from + (to - from) * clamp(t / seconds)})`; };
+      if (calm) return (t) => { img.style.transform = `scale(${from + (to - from) * (t / calm)})`; };
       return (t) => { const u = clamp(t / seconds); img.style.transform = `scale(${from + (to - from) * (0.45 * u + 0.55 * out(u))})`; edge.style.opacity = 0.22 + 0.12 * Math.sin(t * 3); };
     },
 
@@ -71,7 +71,7 @@ export function installDrawn() {
      * One story of the week: the photo drifts, its headline stands still under it with the telling words in colour. `calm` is
      * how many seconds the words stand; they come once the last card's are gone. Nothing of the photo reaches behind them.
      */
-    card(root, { photo, item, accent, bg, focus = [0.5, 0.4], from = 1, to = 1.3, seconds = 2, lines, size, label, mark, calm }) {
+    card(root, { photo, item, accent, bg, focus = [0.5, 0.4], from = 1, to = 1.3, lines, size, label, mark, calm }) {
       el(root, `inset:0;background:${bg}`);
       const frame = el(root, `left:0;top:0;width:100%;height:350px;overflow:hidden`);
       const img = picture(frame, `left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${focus[0] * 100}% ${focus[1] * 100}%;transform-origin:${focus[0] * 100}% ${focus[1] * 100}%`, photo);
@@ -91,7 +91,7 @@ export function installDrawn() {
         }
       }
       return (t) => {
-        img.style.transform = `scale(${from + (to - from) * clamp(t / seconds)})`;
+        img.style.transform = `scale(${from + (to - from) * (t / calm)})`;
         block.style.opacity = clamp((t - 0.2) / 0.3) * (1 - clamp((t - calm) / 0.2));
       };
     },

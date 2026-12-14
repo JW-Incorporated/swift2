@@ -36,6 +36,17 @@ const cut: Loose = resolveReel(reel, films);
 const cards = cut.shots.filter((s: Loose) => reel.scenes[s.scene].kind === 'card');
 
 describe('a calm film', () => {
+  it('opens on the house title, word for word and larger than any other words, for two readings before the first story', () => {
+    const [title, week] = reel.text;
+    expect(title.lines.join(' ').replaceAll('*', '')).toBe('Taylor Weekly News Roundup');
+    expect(week.lines.join(' ').replaceAll('*', '')).toBe('the week to December 20');
+    expect(title).toMatchObject({ at: 0, len: cards[0].at });
+    expect(title.len * cut.perBeat).toBeGreaterThan(2 * readingTime('Taylor Weekly News Roundup'));
+    // A card is drawn on a page 432 px wide.
+    const others = [...reel.text.slice(1).map((t: Loose) => t.size), ...cards.map((s: Loose) => reel.scenes[s.scene].size * 2.5)];
+    expect(title.size).toBeGreaterThan(Math.max(...others));
+  });
+
   it('keeps every word and the ground under it in one place, from the moment it is in until it goes', () => {
     for (const item of reel.text) {
       const shot = cut.shots.find((s: Loose) => item.at >= s.at && item.at < s.at + s.len);
@@ -66,7 +77,7 @@ describe('a calm film', () => {
 
   it('is refused with a kick, a flash or a whip in it', () => {
     expect(timelineFindings(reel)).toEqual([]);
-    const { calm: _calm, ...lively } = reel;
+    const lively = JSON.parse(JSON.stringify({ ...reel, calm: undefined }));
     for (const extra of [{ kick: 0.02 }, { enter: { type: 'whip' } }, { enter: { type: 'fade', flash: 0.2 } }]) {
       const shots = reel.shots.map((s: Loose, i: number) => (i === 1 ? { ...s, ...extra } : s));
       expect(timelineFindings({ ...reel, shots }).join(), JSON.stringify(extra)).toMatch(/in a calm reel/);
@@ -76,7 +87,9 @@ describe('a calm film', () => {
 });
 
 it('draws a card whose photo drifts at one speed over words that do not change', () => {
-  const options = reel.scenes[cards[0].scene];
+  // As the studio hands it over: how long the film is, the picture is not told.
+  const { seconds: _length, ...options } = reel.scenes[cards[0].scene];
+  expect(_length).toBeGreaterThan(options.calm);
   const { window } = new JSDOM('', { runScripts: 'outside-only' });
   const { document } = window;
   window.eval(`(${installDrawn})()`);
@@ -130,7 +143,7 @@ describe('its music', () => {
   }, 60_000);
 
   it('has no drum, no drop and no riser in it, and another tune with another seed', () => {
-    expect(new Set(played(name(0, 0, 5)).map((note) => note.split(' ')[0]))).toEqual(new Set(['pad', 'keys', 'bass', 'piano']));
+    expect(new Set(played(name(0, 0, 5)).map((note) => note.split(' ')[0]))).toEqual(new Set(['pad', 'keys', 'bass', 'piano', 'pluck']));
     expect(new Set(Array.from({ length: 12 }, (_, seed) => played(name(0, 0, seed + 1)).join())).size).toBe(12);
     expect(played(name(0, 0, 5))).toEqual(played(name(0, 0, 5)));
   });

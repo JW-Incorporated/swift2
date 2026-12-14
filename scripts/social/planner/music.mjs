@@ -188,17 +188,19 @@ const MOODS = {
       if (gap) b.riser(bus.fx, at(1), beat(3), { gain: 0.45 });
     },
   },
-  // For reading along: no drums, nothing that ducks, trembles, rises or drops, and a last chord that is the first one again, so it loops.
+  // For reading along, in a quiet folk room: a picked guitar, a felt piano, a warm pad. No drums, nothing that ducks, trembles,
+  // rises or drops, and a last chord that is the first one again, so it loops.
   'slow-morning': {
     feel: 'calm', framesPerBeat: 25, duckDepth: 0, room: 2.8, loop: 'still',
     bar({ b, bus, beat }, bar, { chord, root, lift, tune }) {
       const at = (x) => beat(bar * 4 + x);
       const open = bar >= lift;
       b.pad(bus.music, at(0), beat(3.8), chord, { gain: open ? 0.26 : 0.2, from: 500, to: open ? 1500 : 1000, attack: 0.9, release: 1 });
-      b.keys(bus.keys, at(0), beat(3.4), chord, { gain: 0.26, bell: 0.4, tremolo: 0 });
-      // The chord walked up and down in soft eighths, the one steady thing to lean on.
-      for (const [i, n] of [0, 1, 2, 3, 2, 1, 2, 1].entries()) b.piano(bus.keys, at(i / 2), chord[n] + 12, { gain: i % 4 ? 0.34 : 0.42, soft: 0.6, seconds: 2, pan: i % 2 ? 0.3 : -0.3 });
-      b.bass(bus.bass, at(0), beat(3.2), root + 12, { gain: 0.26, cutoff: 260, grit: 0.12 });
+      b.keys(bus.keys, at(0), beat(3.4), chord, { gain: 0.16, bell: 0.3, tremolo: 0 });
+      // Thumb and fingers: the low string on the beat, the chord picked between, the one steady thing to lean on.
+      const picked = [root + 12, chord[1], chord[0], chord[2], root + 19, chord[3], chord[1], chord[2]];
+      for (const [i, n] of picked.entries()) b.pluck(bus.keys, at(i / 2), n, { gain: i % 4 ? 0.3 : 0.4, bright: 0.35, decay: 0.997, seconds: 2.6, pan: i % 2 ? 0.35 : -0.25 });
+      b.bass(bus.bass, at(0), beat(3.2), root + 12, { gain: 0.2, cutoff: 260, grit: 0.12 });
       // The tune speaks for a bar and then leaves one to its echo, but for its answer at the end.
       for (const [x, n] of tune(bar)) if (bar % 2 === 0 || x >= bar * 4 + 2) b.piano(bus.keys, beat(x), n + 12, { gain: open ? 0.62 : 0.5, soft: 0.7, pan: x % 1 ? 0.25 : -0.25 });
     },
@@ -206,6 +208,8 @@ const MOODS = {
       b.pad(bus.music, beat(end), beat(2.4), chord, { gain: 0.5, from: 1000, to: 450, attack: 0.9, release: 1.2 });
       b.keys(bus.keys, beat(end), beat(3.6), chord, { gain: 0.6, bell: 0.4, tremolo: 0 });
       b.bass(bus.bass, beat(end), beat(2.8), root + 12, { gain: 0.4, cutoff: 260, grit: 0.12 });
+      // The hand runs up the chord once and lets it ring.
+      for (const [i, n] of [root + 12, ...chord].entries()) b.pluck(bus.keys, beat(end + i / 2), n, { gain: 0.36, bright: 0.35, decay: 0.998, seconds: 3, pan: i / 4 - 0.4 });
       b.piano(bus.keys, beat(end + 1), chord[2] + 12, { gain: 0.45, soft: 0.8 });
     },
   },

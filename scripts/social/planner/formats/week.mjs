@@ -1,14 +1,14 @@
-// This week in Taylor: three or four stories, told calmly (owner, 2026-12-13). It opens on the strongest one in
-// the words of its own headline, then shows each story once as a card: its photo drifts, its whole headline stands still.
+// This week in Taylor: three or four stories, told calmly (owner, 2026-12-13). It opens on the house title over the photo
+// of the strongest one, then shows each story once as a card: its photo drifts, its whole headline stands still.
 // Confirmed stories from the vault, and reported ones only with the outlet named on the card.
 import { FADE, fillCut, startCut } from '../cut.mjs';
 import { hook, mainClause } from '../headline.mjs';
-import { line, wayOf } from '../lines.mjs';
+import { fill, line } from '../lines.mjs';
 import { ERAS } from '../../../../packages/experience/src/eras.ts';
 import { lookOf, oncePerEvent } from '../material.mjs';
 import { happy, misread } from '../topics.mjs';
 import { REEL_SECONDS } from '../../studio/schema.mjs';
-import { phrases, readingTime, shown } from '../words.mjs';
+import { dayLabel, readingTime } from '../words.mjs';
 import { viewsFor } from '../views.mjs';
 import { mayPrint } from '../words-gate.mjs';
 
@@ -22,7 +22,6 @@ const READY = 5;
 const DAY_MS = 86_400_000;
 /** Seconds of a card that belong to its coming and going (drawn.mjs `card`, `FADE`). */
 const TURN = 0.5;
-const OPENING_SECONDS = 2.3;
 /** The address, alone: a round-up has said what it had to say. */
 const END_SECONDS = 1.6;
 const at = ({ year, month, day }) => Date.UTC(year, month - 1, day);
@@ -78,9 +77,8 @@ const beatsOf = (seconds, perBeat) => Math.ceil(seconds / perBeat - 0.05);
 /** Seconds a card wants: its headline read twice. */
 const wanted = ({ title }) => 2 * readingTime(title) + TURN;
 const sum = (list, of) => list.reduce((total, one) => total + of(one), 0);
-/** What it opens on, in as many pieces as a viewer takes in at a glance. */
-const spoken = ({ title }) => phrases(hook(title)).map(shown);
-const hookSeconds = (first) => Math.max(OPENING_SECONDS, sum(spoken(first), readingTime) + 0.3);
+/** The title card: long enough to read it twice. It is there from the first frame. */
+const TITLE_SECONDS = 2 * readingTime(fill('week-title'));
 
 /** Every choice of `n` out of `list`, its first ones first. */
 const choices = (n, list) => (n === 0 ? [[]] : list.flatMap((one, i) => choices(n - 1, list.slice(i + 1)).map((rest) => [one, ...rest])));
@@ -91,7 +89,7 @@ const choices = (n, list) => (n === 0 ? [[]] : list.flatMap((one, i) => choices(
  */
 export function chosen([opener, ...others]) {
   const sets = [MOST, LEAST].flatMap((n) => choices(n - 1, others)).map((rest) => [opener, ...rest]);
-  const seconds = (set) => hookSeconds(opener) + sum(set, wanted) + END_SECONDS;
+  const seconds = (set) => TITLE_SECONDS + sum(set, wanted) + END_SECONDS;
   return sets.find((set) => seconds(set) <= REEL_SECONDS.max) ?? sets.filter((set) => set.length === LEAST).reduce((a, b) => (seconds(b) < seconds(a) ? b : a));
 }
 
@@ -104,7 +102,7 @@ function cardBeats(order, beats) {
   return lens;
 }
 
-export function build({ stories, date, key }, { structure, track, question = 0 }, looksAt) {
+export function build({ stories, date, key }, { structure, track }, looksAt) {
   const [year, month, day] = date.split('-').map(Number);
   const [opener] = stories;
   const order = ordered(stories, structure);
@@ -115,14 +113,15 @@ export function build({ stories, date, key }, { structure, track, question = 0 }
   const second = (story) => (story === opener && story.photos[1] && !story.photos[1].flat ? 1 : 0);
   const viewOf = (story) => viewsFor(cut, { look: lookOf(story.eraId), looksAt, story: story.outlet ? { ...story, id: undefined, eraId: undefined } : story });
 
-  const [opening, end] = [hookSeconds(opener), END_SECONDS].map((seconds) => beatsOf(seconds, cut.perBeat));
+  const [opening, end] = [TITLE_SECONDS, END_SECONDS].map((seconds) => beatsOf(seconds, cut.perBeat));
   const lens = cardBeats(order, cut.left() - opening - end);
   order.forEach(({ title }, i) => { if (lens[i] * cut.perBeat - TURN < readingTime(title)) throw new Error(`"${title}" cannot be read in ${lens[i]} beats`); });
   fillCut(cut, [
     { least: opening, go(len) {
-      // The line of the week stands through the opening, and the dark ground of all its words with it.
-      cut.say(...line(wayOf('week', question)), { at: 0, len, zone: { y: 1100, height: 80 }, face: 'plain', most: 64, least: 64, hard: true, scrim: 'down' });
-      cut.tell(spoken(opener), { story: opener.id, field: 'hook' }, { at: 0, len, hard: true, most: 150, zone: { y: 1190, height: 280 } });
+      cut.say(...line('week-title'), { at: 0, len, zone: { y: 850, height: 510 }, hard: true, scrim: 'down' });
+      const until = dayLabel(facts.date);
+      const [words, from] = line('week-date', { until });
+      cut.say(words.replace(until, `*${until}*`), from, { at: 0, len, zone: { y: 1390, height: 70 }, face: 'plain', most: 64, least: 64, hard: true });
       viewOf(opener)('close', len, { type: 'cut' });
     } },
     ...order.map((story, i) => ({ least: lens[i], go: (len) => viewOf(story)('card', len, FADE, { of: second(story) }) })),
@@ -136,4 +135,4 @@ export function build({ stories, date, key }, { structure, track, question = 0 }
 
 /** Every headline read twice, or as many whole bars as a film may have. */
 export const beatsNeeded = ({ stories }, perBeat) =>
-  Math.min(beatsOf(hookSeconds(stories[0]) + sum(stories, wanted) + END_SECONDS, perBeat), Math.floor(REEL_SECONDS.max / perBeat / 4 + 1e-9) * 4);
+  Math.min(beatsOf(TITLE_SECONDS + sum(stories, wanted) + END_SECONDS, perBeat), Math.floor(REEL_SECONDS.max / perBeat / 4 + 1e-9) * 4);
