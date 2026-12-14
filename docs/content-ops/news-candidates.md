@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 101
+
+## Taylor Swift Showcases 'Fairy Dust' Nails for the Holidays
+
+- first seen: 2026-12-14 22:16 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's latest holiday manicure, dubbed 'Fairy Dust' nails, has been highlighted by Good Housekeeping as a dreamy option for the season. The style trends in holiday nail art are drawing attention.
+- sources:
+  - [unverified] Good Housekeeping — https://www.goodhousekeeping.com/what-to-buy/a74699733/taylor-swift-fairy-dust-nails/
+
+## Gigi Hadid Wears Red Leather Boots at Taylor Swift's Birthday Party
+
+- first seen: 2026-12-14 22:16 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Gigi Hadid showcased a holiday-inspired outfit featuring festive red leather boots while attending Taylor Swift's birthday party. Her look adds a stylish touch to the festive season.
+- sources:
+  - [established] WWD — https://wwd.com/footwear-news/shoe-trends/gigi-hadid-red-leather-boots-taylor-swift-birthday-party-1239496963/
 
 ## Taylor Swift's Birthday Party Inspires Christmas Outfit Ideas
 
@@ -78,10 +94,11 @@ Stories: 99
 ## Taylor Swift Celebrates 37th Birthday with Close Friends
 
 - first seen: 2026-12-14 18:26 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift gathered with friends for a cozy celebration of her 37th birthday, featuring a starry dinner. The event showcased her close relationships with her inner circle.
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-spends-37th-birthday-karlie-kloss-og-squad-1236406027/
+  - [established] Elle — https://www.elle.com/culture/celebrities/a74698712/taylor-swift-37th-birthday-dinner-celeb-guests-friendship-history-explained/
   - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74696119/taylor-swift-37th-birthday-dinner-nyc-friend-group-photos/
 
 ## Taylor Swift's Birthday Outfit Features Affordable and Luxury Pieces
