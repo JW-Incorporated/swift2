@@ -27,6 +27,14 @@ so far".
 
 Stories: 102
 
+## Taylor Swift’s $1,995 Boots and Affordable Alternatives Found
+
+- first seen: 2026-12-14 12:36 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: InStyle highlights Taylor Swift's $1,995 boots that elongate her legs, along with seven similar style options available at lower prices starting from $45.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-knee-high-boots-get-the-look-12364746
+
 ## Taylor Swift Celebrates 37th Birthday with Throwback Photo
 
 - first seen: 2026-12-14 11:36 UTC | category: sighting | importance: 5
@@ -855,12 +863,3 @@ Stories: 102
 - summary: Taylor Swift recently honored renowned composer Randy Newman with the Society of Composers & Lyricists Award. This recognition highlights Newman's contributions to the field of music and songwriting.
 - sources:
   - [established] People — https://people.com/taylor-swift-honors-randy-newman-society-of-composers-and-lyricists-lifetime-achievement-award-12365174
-
-## Taylor Swift Praises Carly Simon’s Impact
-
-- first seen: 2026-12-11 12:26 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift expresses admiration for Carly Simon, calling her a ‘magical human being’. The statement highlights Swift's respect for Simon's contributions to music.
-- sources:
-  - [unverified] PinkNews — https://www.thepinknews.com/2026/12/11/carly-simon-parkinsons-2022/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swift-hails-carly-simon-120000469.html
