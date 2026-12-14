@@ -117,9 +117,16 @@ function sceneFindings(options, archive, byHand) {
     const dots = archive.trails.get(options.trail);
     return dots ? dots.flatMap(dotFindings) : [`"${options.trail}" is not a trail`];
   }
-  if (options.scene === 'chapter') {
-    const fault = byHand ? chapterFault(archive.chapters?.get(options.chapter)) : SHUT;
-    return fault ? [`${options.chapter} ${fault}`] : [];
+  if (options.scene === 'chapter')
+    return [options.chapter, options.first].flatMap((id) => {
+      const fault = byHand ? id && chapterFault(archive.chapters?.get(id)) : id && SHUT;
+      return fault ? [`${id} ${fault}`] : [];
+    });
+  if (options.scene === 'chapter-rows') {
+    if (!byHand) return [`${options.from} ${SHUT}`];
+    return archive.chapters?.has(options.from)
+      ? []
+      : [`${options.from} is not a chapter in the archive`];
   }
   if (
     PRIVATE_LENSES.some((lens) => options.lens === lens || options.path?.includes(`lens=${lens}`))
@@ -144,9 +151,11 @@ export function storyFindings(reel, archive, { byHand = false } = {}) {
   const found = byHand ? byHandFindings(reel) : [];
   if (
     !byHand &&
-    reel.text.some(({ claims }) => claims?.some(({ chapter }) => chapter !== undefined))
+    reel.text.some(({ claims }) =>
+      claims?.some(({ chapter, count }) => chapter !== undefined || (count ?? 'eras') !== 'eras'),
+    )
   )
-    found.push(`a claim names a chapter, which ${SHUT}`);
+    found.push(`a claim names a chapter or counts them, which ${SHUT}`);
   for (const [name, options] of Object.entries(reel.scenes))
     found.push(...sceneFindings(options, archive, byHand).map((why) => `scene "${name}": ${why}`));
   for (const item of reel.text) {

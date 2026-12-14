@@ -10,7 +10,7 @@ export const exceptionFor = (id) =>
 export const lineOf = ({ lines }) => lines.join(' ').replaceAll('*', '');
 
 /** Scenes a hand-made reel may use: a card of a listed story and a listed chapter, nothing that roams. */
-const SCENES = new Set(['story-card', 'chapter']);
+const SCENES = new Set(['story-card', 'chapter', 'chapter-rows']);
 
 /** Where a timeline is not, word for word, the reel the exception was written for. */
 export function byHandFindings(reel) {
@@ -27,20 +27,21 @@ export function byHandFindings(reel) {
       !(allowed.opens ?? allowed.chapters).includes(options.chapter)
     )
       found.push(`scene "${name}" opens ${options.chapter}`);
+    if (options.first !== undefined && !allowed.chapters.includes(options.first))
+      found.push(`scene "${name}" stops at ${options.first}`);
+    if (options.scene === 'chapter-rows' && options.from !== allowed.rows)
+      found.push(`scene "${name}" lists the chapters from ${options.from}`);
   }
   for (const { claims = [] } of reel.text)
     for (const { chapter } of claims)
       if (chapter !== undefined && !allowed.chapters.includes(chapter))
         found.push(`a claim names ${chapter}`);
-  // What is said of her private life stands on her own published words, and on nothing the timeline brings along.
+  // What is said of her private life is counted from the chapters of the site, and from nothing the timeline brings along.
   for (const item of reel.text) {
-    const line = lineOf(item);
-    if (!allowed.lifted.includes(line)) continue;
-    const claims = item.claims ?? [];
-    if (line.includes(allowed.proof.says) && claims.length === 0)
-      found.push(`"${line}" has no claim behind it`);
-    for (const { says } of claims)
-      if (says !== allowed.proof.says) found.push(`"${says}" has no proof`);
+    if (!allowed.lifted.includes(lineOf(item))) continue;
+    for (const { says, story, fact, count } of item.claims ?? [])
+      if (!fact && !count && !Object.hasOwn(allowed.stories, story))
+        found.push(`"${says}" has no proof`);
   }
   const said = reel.text.map(lineOf);
   if (JSON.stringify(said) !== JSON.stringify(allowed.texts))
@@ -51,7 +52,7 @@ export function byHandFindings(reel) {
 /**
  * The archive as this reel may read it: the one phrase taken out of the one record. Every rule still reads the
  * rest, so anything else that is wrong with a story, or is added to it later, stops the film. A chapter the site
- * gives no source for has those of the exception, and `name` is the one name the films may show.
+ * gives no source for has those of the exception, and `name` is the one name the films may show, or a list of them.
  */
 export function excusedArchive(id, archive) {
   const { stories: phrases, sources = {}, name } = exceptionFor(id);

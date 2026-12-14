@@ -53,8 +53,18 @@ export const OPTIONS = {
   ],
   chapter: [
     { chapter: id, song: text(/^[\w'’(), ]{2,60}$/, 'a song title') },
-    { seconds, wait: seconds, scale, top: px, rest: px, zoom: number(1, 2.5) },
+    {
+      first: id,
+      pause: seconds,
+      seconds,
+      wait: seconds,
+      scale,
+      top: px,
+      rest: px,
+      zoom: number(1, 2.5),
+    },
   ],
+  'chapter-rows': [{ from: id }, { seconds, scale, top: px, zoom: number(0.5, 2) }],
   search: [
     { query: text(/^[A-Za-z0-9 '-]{2,30}$/, 'a short search') },
     { era, seconds, perKey: number(0.02, 0.5) },

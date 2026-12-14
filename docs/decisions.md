@@ -7,6 +7,19 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-14 — Reels: "Blank Spaces" is the whole map, not the gaps in it
+
+**Decision (the owner, after seeing two versions of the teaser; the form is Claude's, reversible).** The page is named after her song. It shows whom she dated, when, for how long, how long she was single, and which songs belong to which time. The reels were about the single stretches and missed that, so the teaser and the series are made again.
+
+- **The teaser shows the whole map to scale,** with the lengths of two relationships side by side on the bar, one card of each kind, and the counts. It names four partners, which goes beyond "one chapter each" in guardrail 4. It may not be queued before the owner has changed that line.
+- **Each reel of the series** shows who, when, how long to scale, and the songs the site files there. The bar has the same size in all of them. The end names the length of the next stretch on the bar, and asks nothing.
+- **No single stretch is called a blank space,** and a test holds the words to it.
+- **Unchanged:** written-out words, only the owner may approve, never why something ended or whom a song is about, and `rel-kennedy` is neither named nor opened.
+
+This replaces what the two entries below say of the teaser: that it names no partner, and the words about being single when the song came out.
+
+---
+
 ## 2026-12-14 — Fan groups: a daily page of comments instead of our own posts
 
 **Decision (owner, 2026-12-14; reversible).** We stop writing group posts. Every morning a local page shows popular posts by others with two comments to choose from, and the owner posts them himself. Guardrail 6 stands: nothing types or sends on Facebook.

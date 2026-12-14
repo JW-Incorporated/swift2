@@ -47,24 +47,39 @@ describe('covers nothing but what is written out', () => {
     [
       'another story',
       (r) =>
-        void (r.scenes.grammys.item =
+        void (r.scenes.stare.item =
           'vault-speak-now-speak-now-sells-over-a-million-copies-in-a-single-week'),
-      /does not cover it: scene "grammys" shows/,
+      /does not cover it: scene "stare" shows/,
     ],
     [
       'another chapter',
-      (r) => void (r.scenes.chapter.chapter = 'single-2023'),
-      /does not cover it: scene "chapter" opens single-2023/,
+      (r) => void (r.scenes.solo.chapter = 'single-2023'),
+      /does not cover it: scene "solo" opens single-2023/,
+    ],
+    [
+      'a chapter it only names',
+      (r) => void (r.scenes.joe.chapter = 'rel-hiddleston'),
+      /scene "joe" opens rel-hiddleston/,
+    ],
+    [
+      'another stop on the bar',
+      (r) => void (r.scenes.joe.first = 'rel-kennedy'),
+      /scene "joe" stops at rel-kennedy/,
+    ],
+    [
+      'more of the list',
+      (r) => void (r.scenes.rows.from = 'rel-kennedy'),
+      /scene "rows" lists the chapters from rel-kennedy/,
     ],
     [
       'another chapter in a claim',
-      (r) => void (r.text[4].claims[0].chapter = 'single-2016'),
+      (r) => void (r.text[1].claims[0].chapter = 'single-2016'),
       /a claim names single-2016/,
     ],
     [
       'another scene',
-      (r) => void (r.scenes.chapter = { scene: 'search', query: 'snake' }),
-      /scene "chapter" is a search/,
+      (r) => void (r.scenes.joe = { scene: 'search', query: 'snake' }),
+      /scene "joe" is a search/,
     ],
     ['other music', (r) => void (r.track = 'shed'), /plays shed/],
   ])('not %s', (_name, change, why) => expect(check(changed(change))).toMatch(why));
@@ -94,72 +109,65 @@ describe('covers nothing but what is written out', () => {
   });
 });
 
-it('says "nobody" on her own words, published while the chapter ran', () => {
-  const { proof, lifted } = OWNER_ONLY_REELS['blank-spaces'];
+const claimOf = (reel: Reel, match: object) =>
+  reel.text
+    .flatMap(({ claims = [] }: Reel) => claims)
+    .find((claim: Reel) => Object.entries(match).every(([key, value]) => claim[key] === value));
+
+it('never calls a single stretch a blank space: that is the name of the whole map', () => {
+  const said = Object.values(OWNER_ONLY_REELS).flatMap(({ texts }) => texts);
+  expect(said.filter((line) => /blank space/i.test(line))).toEqual([
+    'Blank Spaces, named after the song.',
+  ]);
+  expect(said.filter((line) => line.includes('?'))).toEqual([]);
+});
+
+it('counts relationships, single stretches and songs on the timeline of the site', async () => {
+  const { RELATIONSHIPS, SINGLE_PERIODS } =
+    await import('../../../packages/experience/src/lenses.generated.ts');
+  const songs = [...RELATIONSHIPS, ...SINGLE_PERIODS].flatMap((chapter) => chapter.songs);
+  expect([RELATIONSHIPS.length, SINGLE_PERIODS.length, songs.length]).toEqual([10, 8, 39]);
+  expect(new Set(songs.map(({ title }) => title)).size).toBe(39);
+  const fewer = new Map(archive.chapters);
+  fewer.delete('rel-jonas');
+  const found = reelFindings(timeline(), { ...archive, chapters: fewer }, { byHand: true }).join();
+  expect(found).toMatch(/there are 9 relationships/);
+  expect(found).toMatch(/there are 37 songs/);
+  const says = (count: string, words: string) =>
+    check(changed((r) => void (claimOf(r, { count }).says = words)));
+  expect(says('solo', '8 single')).toMatch(/there are 8 single stretches/);
+  expect(says('solo', '10 relationships')).toMatch(/there are 8 single stretches/);
+});
+
+it('gives the lengths of the two chapters it compares as the site does', () => {
+  const longer = (id: string, end: string) => {
+    const chapter = archive.chapters.get(id) as object;
+    const chapters = new Map(archive.chapters).set(id, { ...chapter, end } as never);
+    return reelFindings(timeline(), { ...archive, chapters }, { byHand: true }).join();
+  };
+  expect(longer('rel-hiddleston', '2016-10-06')).toMatch(/rel-hiddleston has 4 months/);
+  expect(longer('rel-alwyn', '2022-04-08')).toMatch(/rel-alwyn has 5 years/);
+  expect(longer('single-2013', '2016-03-01')).toMatch(/single-2013 has 3 years/);
+});
+
+it('says "1989 came out" of a stretch in which it did', () => {
   const { start, end } = archive.chapters.get('single-2013') as { start: string; end: string };
-  expect(lifted.some((line) => line.includes(proof.says))).toBe(true);
-  expect(proof.url).toMatch(/^https:/);
-  expect(proof.date > start && proof.date < end).toBe(true);
-  expect(check(changed((r) => void (r.text[1].claims[0].says = 'nobody')))).toMatch(/has no proof/);
-  expect(check(changed((r) => void (r.text[1].claims = [])))).toMatch(/claims must be a list/);
-  expect(check(changed((r) => void delete r.text[1].claims))).toMatch(/has no claim behind it/);
+  const { start: out } = archive.eras.find(({ id }: Reel) => id === '1989') as { start: string };
+  expect(out > start && out < end).toBe(true);
 });
 
-it('prints the years of a chapter only as they are, and lets it back no other number', () => {
-  const years = (says: string) =>
-    check(
-      changed((r) => {
-        const line = r.text.find(({ lines }: { lines: string[] }) => lines[0].startsWith('2011'));
-        line.lines = [says];
-        line.claims[0].says = says;
-      }),
-    );
-  expect(years('2011 – 2013')).toMatch(/single-2011 runs from 2011 to 2012/);
-  expect(years('three Grammys')).toMatch(/single-2011 runs from 2011 to 2012/);
-});
-
-it('counts the blank spaces on the timeline of the site, and lets the line say nothing else', async () => {
-  const { SINGLE_PERIODS } = await import('../../../packages/experience/src/lenses.generated.ts');
-  expect(SINGLE_PERIODS).toHaveLength(8);
-  const line = timeline().text.find(({ claims }: Reel) => claims?.[0].count === 'solo');
-  expect(line.lines.join(' ')).toBe('*Eight* blank spaces on her timeline.');
-  const says = (words: string) =>
-    check(
-      changed((r) => {
-        const it = r.text.find(({ claims }: Reel) => claims?.[0].count === 'solo');
-        it.lines = [words];
-        it.claims[0].says = words;
-      }),
-    );
-  expect(says('nine blank spaces')).toMatch(/there are 8 blank spaces/);
-  expect(says('eight breakups')).toMatch(/there are 8 blank spaces/);
-});
-
-it('says "another one" only of the solo chapter its song is filed in', () => {
-  const claim = (change: object) =>
-    check(
-      changed((r) => {
-        const it = r.text.find(({ claims }: Reel) => claims?.[0].song);
-        Object.assign(it.claims[0], change);
-      }),
-    );
-  expect(claim({})).toBe('');
-  expect(claim({ chapter: 'single-2013' })).toMatch(
-    /Teardrops on My Guitar is not filed in single-2013/,
+it('stands every line about her private life on a count, or on a story listed for it', () => {
+  expect(check(changed((r) => void (claimOf(r, { fact: 'calendar' }).fact = 'itself')))).not.toBe(
+    '',
   );
-  expect(claim({ chapter: 'single-2008' })).toMatch(
-    /single-2008 has no official or established source/,
-  );
-  expect(claim({ chapter: 'rel-alwyn' })).toMatch(/rel-alwyn/);
-  expect(claim({ song: 'Our Song' })).toMatch(/the text does not name Our Song/);
-  expect(claim({ says: 'one' })).toMatch(/only "another one"/);
-});
-
-it('names the oldest chapter without opening it', () => {
-  const open = (chapter: string) =>
-    check(changed((r) => void (r.scenes.chapter.chapter = chapter)));
-  expect(open('single-2013')).toBe('');
-  expect(open('single-early')).toMatch(/opens single-early/);
+  const other = { says: 'Two years', story: 'vault-red-x', field: 'title' };
+  expect(
+    check(
+      changed(
+        (r) => void (r.text.find((t: Reel) => t.lines[1] === '*1989* came out.').claims[0] = other),
+      ),
+    ),
+  ).toMatch(/"Two years" has no proof/);
 });
 
 describe('the planner', () => {
@@ -179,7 +187,9 @@ describe('the planner', () => {
         changed((r) =>
           Object.assign(r, {
             id: 'planned',
-            scenes: { ...r.scenes, chapter: r.scenes[scene] },
+            scenes: Object.fromEntries(
+              Object.keys(r.scenes).map((name) => [name, r.scenes[scene]]),
+            ),
             text: [text],
           }),
         ),
@@ -189,12 +199,20 @@ describe('the planner', () => {
     const claims = [
       {
         says: 'Another one',
-        story: 'vault-speak-now-mean-wins-two-grammys-the-same-night',
         chapter: 'single-2011',
+        fact: 'itself',
       },
     ];
-    expect(only('grammys', { ...harmless, claims })).toMatch(/a claim names a chapter/);
-    expect(only('chapter', harmless)).toMatch(/open only to a reel made by hand/);
+    expect(only('stare', { ...harmless, claims })).toMatch(/a claim names a chapter/);
+    const counted = {
+      ...harmless,
+      lines: ['39 songs'],
+      claims: [{ says: '39 songs', count: 'songs' }],
+    };
+    expect(only('stare', counted)).toMatch(/a claim names a chapter or counts them/);
+    expect(only('solo', harmless)).toMatch(/single-2013 .*open only to a reel made by hand/);
+    expect(only('joe', harmless)).toMatch(/rel-hiddleston .*open only to a reel made by hand/);
+    expect(only('rows', harmless)).toMatch(/rel-harris .*open only to a reel made by hand/);
     expect(only('stare', harmless)).toMatch(/scene "stare": .*touches/);
   });
 

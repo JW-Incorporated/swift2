@@ -3,15 +3,16 @@
 // Everything such a reel may show is written out here, so it cannot grow without a change to this file.
 //
 // Leaf module: lib/reel-item.mjs reads it for the approval and studio/by-hand.mjs for the film.
-import { SERIES, TEASER_TRACK, seriesException } from './blank-spaces-series.mjs';
+import { HIDDLESTON_SOURCES, SERIES, TEASER_TRACK, seriesException } from './blank-spaces-series.mjs';
 
 /**
  * By timeline id. `track`: its music. `stories`: the only stories it shows, each with the phrase of its record
- * that may stay unread by the topic rules, or null. `chapters`: the only solo chapters of "Blank Spaces" it
- * names or opens, `opens`: those of them it opens. `texts`: every word it adds, in order; `lifted`: the ones that speak of her private life. `proof`: her own
- * words behind what is lifted. `films`: sha256 of each finished file
- * that may be queued; a new render adds its own. The rest of the "Blank Spaces" series has its data in
- * blank-spaces-series.mjs. Those also have `name`, the one person the site's card may name, `hook`, the words that give one away, and `tells`, the stories its words stand on.
+ * that may stay unread by the topic rules, or null. `tells`: those its words stand on. `chapters`: the only chapters
+ * of "Blank Spaces" it names, `opens`: those of them it opens, `rows`: where the site's list may begin. `name`: who
+ * the site may name in the film. `sources`: what stands behind a chapter the site gives no source for. `texts`: every
+ * word it adds, in order; `lifted`: the ones that speak of her private life. `hook`: the words that give one away.
+ * `films`: sha256 of each finished file that may be queued; a new render adds its own. The rest of the series has
+ * its data in blank-spaces-series.mjs.
  */
 export const OWNER_ONLY_REELS = Object.freeze({
   'blank-spaces': {
@@ -19,32 +20,37 @@ export const OWNER_ONLY_REELS = Object.freeze({
     stories: {
       // The word is about a caricature in the papers: "once she stopped feeling attacked by it".
       'vault-1989-blank-space-and-the-joke-half-the-audience-missed': 'stopped feeling attacked by it',
-      'vault-speak-now-mean-wins-two-grammys-the-same-night': null,
       'vault-1989-1989-becomes-her-third-million-copy-opening-week': null,
     },
-    chapters: ['single-2011', 'single-2013', 'single-early'],
-    opens: ['single-2013'],
+    tells: ['vault-1989-1989-becomes-her-third-million-copy-opening-week'],
+    chapters: ['rel-hiddleston', 'rel-alwyn', 'single-2013'],
+    opens: ['rel-alwyn', 'single-2013'],
+    rows: 'rel-harris',
+    name: ['Calvin Harris', 'Tom Hiddleston', 'Joe Alwyn', 'Travis Kelce'],
+    sources: {
+      'rel-hiddleston': HIDDLESTON_SOURCES,
+      'rel-alwyn': SERIES['blank-spaces-rel-alwyn'].sources['rel-alwyn'],
+    },
     texts: [
-      'When Blank Space dropped, she was dating ______',
-      'When Blank Space dropped, she was dating nobody.',
-      'We call that a blank space.',
+      'Taylor’s dating history, to scale.',
+      'Tom Hiddleston: three months.',
+      'Joe Alwyn: six years.',
       'Tap it. The songs fall out.',
-      'An older blank space: two Grammys.',
-      '2011 – 2012, for Mean',
-      'Eight blank spaces on her timeline.',
-      'Teardrops on My Guitar is in another one.',
+      'Two years single: 1989 came out.',
+      '10 relationships, 8 single stretches.',
+      '39 songs, each in its place',
+      'Blank Spaces, named after the song.',
       'longlivets.com',
       'made by fans',
     ],
-    lifted: ['When Blank Space dropped, she was dating ______', 'When Blank Space dropped, she was dating nobody.'],
-    proof: {
-      says: 'dating nobody',
-      quote: "I just don't date",
-      by: 'Taylor Swift in Rolling Stone, two months before the single: no date in a year and a half',
-      date: '2014-09-08',
-      url: 'https://www.refinery29.com/en-us/2014/09/74127/taylor-swift-rolling-stone',
-    },
-    films: ['f7b771a861caeec448e6198cfe853404eb81af4a234f2f6a4415179ed5221d5d', '41fd736df7eded09430238bbed4a157ec7938a75b58aec8a233925dc795b202f', 'b5162faa11a61f218db5164fecaf68f10d0059b0f433433b769c0a87b730bd75', 'e7f71af4b78626c7e9f5dc7ca6bf995e4afe12725887c6ba015f59211821dae4', '4cef340c722a2bb5308a7a3a6241f0f8e9e2aec259f828d9fddf7097f9a4b5e1', '16c94d7a02a631cfcf0116b6cca98fc0d5fbffc0a6618a5accd323729f2653fb'],
+    lifted: [
+      'Taylor’s dating history, to scale.',
+      'Tom Hiddleston: three months.',
+      'Joe Alwyn: six years.',
+      'Two years single: 1989 came out.',
+      '10 relationships, 8 single stretches.',
+    ],
+    films: ['f7b771a861caeec448e6198cfe853404eb81af4a234f2f6a4415179ed5221d5d', '41fd736df7eded09430238bbed4a157ec7938a75b58aec8a233925dc795b202f', 'b5162faa11a61f218db5164fecaf68f10d0059b0f433433b769c0a87b730bd75', 'e7f71af4b78626c7e9f5dc7ca6bf995e4afe12725887c6ba015f59211821dae4', '4cef340c722a2bb5308a7a3a6241f0f8e9e2aec259f828d9fddf7097f9a4b5e1', '16c94d7a02a631cfcf0116b6cca98fc0d5fbffc0a6618a5accd323729f2653fb', 'b2337bbda8014f420a13b12672d2765da5ae2113251f333f7232254f795c6e5d'],
   },
   ...Object.fromEntries(Object.entries(SERIES).map(([id, reel]) => [id, seriesException(reel)])),
 });
