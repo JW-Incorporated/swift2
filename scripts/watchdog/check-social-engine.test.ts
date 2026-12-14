@@ -16,7 +16,7 @@ const iso = (hours: number) => new Date(ago(hours)).toISOString();
 
 const waiting = (reelId: string, dueHoursAgo: number, over = {}) => ({ reelId, scheduledAt: iso(dueHoursAgo), approvedAt: iso(dueHoursAgo + 5), targets: ['instagram', 'facebook'], ...over });
 const trouble = (reelId: string, platform: string, tries: number, hoursAgo: number, over = {}) => ({ reelId, platform, tries, at: iso(hoursAgo), scheduledAt: iso(hoursAgo + 10), reason: 'refused', ...over });
-const health = (over = {}) => ({ checkedAt: iso(3), reelsOnSince: iso(30 * 24), metaToken: { endsAt: null, dataEndsAt: null }, ...over });
+const health = (over = {}) => ({ checkedAt: iso(3), reelsOnSince: iso(30 * 24), metaToken: { endsAt: null, dataEndsAt: null, readAt: iso(3) }, ...over });
 
 function titles({ env = ON as object, params = PARAMS, records = [] as unknown[], ...over }: Record<string, unknown> & { env?: object; params?: object; records?: unknown[] } = {}) {
   const { health: h = health(), ...reels } = over;
@@ -44,7 +44,7 @@ describe('switched off, silence is normal', () => {
     expect(titles({ ...worst, ...off })).toEqual([]);
   });
   it('still warns about the key, which photos need too', () => {
-    expect(titles({ env: {}, health: health({ metaToken: { endsAt: iso(-5 * 24), dataEndsAt: null } }) })).toEqual([TITLES.token]);
+    expect(titles({ env: {}, health: health({ metaToken: { endsAt: iso(-5 * 24), dataEndsAt: null, readAt: iso(3) } }) })).toEqual([TITLES.token]);
   });
 });
 
@@ -68,7 +68,7 @@ describe('nothing published for two days although reels were due', () => {
   it('gives a fresh switch-on two days, also when the snapshot has not seen it yet', () => {
     expect(titles({ waiting: [waiting('a', 300)], health: health({ reelsOnSince: iso(20) }) })).toEqual([]);
     expect(titles({ waiting: [waiting('a', 300)], health: health({ reelsOnSince: null, checkedAt: iso(3) }) })).toEqual([]);
-    expect(titles({ waiting: [waiting('a', 300)], health: null })).toEqual([]);
+    expect(titles({ waiting: [waiting('a', 300)], health: null })).not.toContain(TITLES.quiet);
     expect(titles({ waiting: [waiting('a', 300)], health: health({ reelsOnSince: null, checkedAt: iso(60) }) })).toEqual([TITLES.quiet]);
   });
 });
@@ -181,16 +181,30 @@ describe('numbers that no longer come in', () => {
 });
 
 describe('the key', () => {
-  const token = (endsAt: string | null, dataEndsAt: string | null = null) => titles({ health: health({ metaToken: { endsAt, dataEndsAt } }) });
+  const token = (endsAt: string | null, dataEndsAt: string | null = null) => titles({ health: health({ metaToken: { endsAt, dataEndsAt, readAt: iso(3) } }) });
   it('warns ten days ahead of either date, and once it is over', () => {
     expect(token(iso(-11 * 24))).toEqual([]);
     expect(token(iso(-9 * 24))).toEqual([TITLES.token]);
     expect(token(null, iso(-2 * 24))).toEqual([TITLES.token]);
     expect(token(iso(24))).toEqual([TITLES.token]);
   });
-  it('is silent about a key without an end, or one nobody could read', () => {
+  it('is silent about a key that was read and has no end', () => {
     expect(token(null)).toEqual([]);
-    expect(titles({ health: health({ metaToken: null }) })).toEqual([]);
+  });
+  it('is not silent when nobody could read the key, however fresh the rest is', () => {
+    expect(titles({ env: {}, health: health({ checkedAt: iso(1), metaToken: null }) })).toEqual([TITLES.tokenUnread]);
+  });
+  it('alarms when its end was not read for three days, also with reels off', () => {
+    const readAt = (hours: number) => health({ metaToken: { endsAt: iso(-60 * 24), dataEndsAt: null, readAt: iso(hours) } });
+    expect(titles({ env: {}, health: null })).toEqual([TITLES.tokenUnread]);
+    expect(titles({ env: {}, health: readAt(73) })).toEqual([TITLES.tokenUnread]);
+    expect(titles({ env: {}, health: readAt(71) })).toEqual([]);
+  });
+  it('gives the job that writes it three days for its first time', () => {
+    const at = (now: string) => findProblems({ reels: { published: [], troubles: [], waiting: [] }, records: [], health: null, env: {}, params: PARAMS, now: new Date(now) } as never).map((p) => p.title);
+    expect(at('2026-12-14T14:35:00Z')).toEqual([]);
+    expect(at('2026-12-17T11:59:00Z')).toEqual([]);
+    expect(at('2026-12-17T12:01:00Z')).toEqual([TITLES.tokenUnread]);
   });
 });
 

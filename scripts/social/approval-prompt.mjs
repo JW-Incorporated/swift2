@@ -40,7 +40,8 @@ import { loadVideoLibrary } from './lib/video-library.mjs';
 import { DISCORD_MESSAGE_HARD_CAP } from './lib/approval-text.mjs';
 import { suppressPreviews } from '../community/discord-delivery.mjs';
 import { buildPostMessage, groupPosts } from './lib/approval-post.mjs';
-import { hasOwnLane } from './lib/reel-item.mjs';
+import { hasOwnLane, reelDeadline } from './lib/reel-item.mjs';
+import { lateStory } from './lib/story-lead.mjs';
 import { buildReelMessage, keptWhole, reelForm } from './lib/reel-approval.mjs';
 import { REEL_PLAN_ACCEPTED } from './lib/reel-policy.mjs';
 import { hasCurrentJudgeRecord } from './judge-target.mjs';
@@ -86,9 +87,12 @@ export function buildApprovalPrompt(pr, drafts, { now = new Date(), headSha, rep
   // A reel or a carousel is never part of another post, and it has no message at all while nobody may approve it. It also
   // waits for the judge, whose scores are a commit of their own: a ✅ from before that commit would not count.
   const allReels = drafts.filter(hasOwnLane);
-  const reels = allReels.filter(hasCurrentJudgeRecord);
-  if (reels.length < allReels.length) console.log(`approval-prompt: ${allReels.length - reels.length} reel(s) or carousel(s) get their message after the judge.`);
-  if (reels.length && !REEL_PLAN_ACCEPTED) console.log(`approval-prompt: ${reels.length} reel(s) or carousel(s) get no message; the owner has not accepted the plan for them (docs/social/reels.md).`);
+  const judged = allReels.filter(hasCurrentJudgeRecord);
+  if (judged.length < allReels.length) console.log(`approval-prompt: ${allReels.length - judged.length} reel(s), carousel(s) or stories get their message after the judge.`);
+  // A ✅ on one of these would be worth nothing. withheld-notice.mjs names the late ones.
+  const reels = judged.filter((d) => now.getTime() < reelDeadline(d) && !lateStory(d, now.getTime()));
+  if (reels.length < judged.length) console.log(`approval-prompt: ${judged.length - reels.length} piece(s) get no message; they are over, or came too late to be approved.`);
+  if (reels.length && !REEL_PLAN_ACCEPTED) console.log(`approval-prompt: ${reels.length} reel(s), carousel(s) or stories get no message; the owner has not accepted the plan for them (docs/social/reels.md).`);
   for (const post of [...groupPosts(drafts.filter((d) => !hasOwnLane(d))), ...(REEL_PLAN_ACCEPTED ? reels.map((d) => [d]) : [])]) {
     try {
       if (hasOwnLane(post[0])) messages.push(buildReelMessage(post[0], pr, { headSha }));

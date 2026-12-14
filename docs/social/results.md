@@ -110,11 +110,12 @@ One title per problem. It opens once and closes itself, by the same route as the
 | Failing, per platform | three tries failed there since the last success. Seen when a piece is given up, so on the third try of one piece |
 | Reached nobody, per platform | the last five reels, each at least 72 hours old, have a real 0. A number that is missing, still to come or old is not a 0. On TikTok this looks at views, because its reach reads 0 until it is ready |
 | Access key ends soon | 10 days before the Meta key or its data access ends, or after |
+| Nobody knows when the key ends | the key's end date was not read for 72 hours, or `health.json` is missing. Not before 2026-12-17, so that the snapshot had its first chance |
 | Numbers not read | the snapshot has not landed for 72 hours; the last run got no number at all from a platform; a platform was not read for 4 days (a lost key); or a number we had, or need, is gone |
 | Mix file damaged | `mix.json` cannot be read |
 | The check itself fails | opened by the workflow step, also when the script does not even start |
 
-- **While reels are off, or `SOCIAL_FREEZE` is set, only the key can alarm, and the check itself;** photos need it too. Other open reel alerts close.
+- **While reels are off, or `SOCIAL_FREEZE` is set, only the two key alerts can open, and the check itself;** photos need it too. Other open reel alerts close.
 - After switching on, silence counts only from that moment.
 - If one failing platform explains the silence, only that alert opens.
 - TikTok's key has no end date that we can read.

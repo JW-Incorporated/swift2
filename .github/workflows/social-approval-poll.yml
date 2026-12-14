@@ -162,7 +162,7 @@ jobs:
             the durable, authoritative copy every reader overlays.
           no-changes-message: "No feedback ledger changes to fold back into main."
 
-  # Says which reels and carousels wait without a message. On its own, so that it can neither delay a stamp nor turn the
+  # Says which reels, carousels and stories wait without a message. On its own, so that it can neither delay a stamp nor turn the
   # poll red; a failure is a warning on the run and is tried again by the next one.
   withheld:
     runs-on: ubuntu-latest
@@ -178,7 +178,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Say which reels and carousels wait without a message
+      - name: Read the poster's newest records
+        run: node scripts/social/rolling-view.mjs social-poster/state-rolling
+      - name: Say which reels, carousels and stories wait without a message, or went nowhere after the yes
         env:
           GH_TOKEN: ${{ github.token }}
           SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}

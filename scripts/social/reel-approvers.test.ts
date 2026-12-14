@@ -13,6 +13,7 @@ import { carouselItem } from './lib/carousel-test-item.ts';
 import { reelAssetName, reelDeadline } from './lib/reel-item.mjs';
 import { REEL_APPROVERS } from './lib/reel-policy.mjs';
 import { reelItem } from './lib/reel-test-item.ts';
+import { story, type Story } from './lib/story-test-item.ts';
 // @ts-expect-error — plain .mjs module, no type declarations
 import { run } from './social-approval-poll.mjs';
 import { stampFiles } from './stamp-approval.mjs';
@@ -257,5 +258,24 @@ describe('a carousel', () => {
     expect(approvalStatus(signed(item, OWNER), { approvers: SOCIAL_APPROVERS, key: KEY }).ok).toBe(false);
     plan.accepted = false;
     refused(await poll(item, [{ marks, files: pictures }]));
+  });
+});
+
+describe('a story', () => {
+  const still = (item: Story) => ({ filename: slidePictureName(item, 0), size: item.slides[0].bytes });
+  const marks = { '✅': [OWNER] };
+  it('is approved by the owner on the message with its still, and not on any other', async () => {
+    const item = await story();
+    const { item: stamped, merged } = await poll(item, [{ marks, files: [still(item)] }]);
+    expect(stamped.approval).toMatchObject({ v: 5, kind: 'story-still', by: OWNER, still: item.slides[0].sha256 });
+    expect(merged).toBe(1);
+    const other = await poll(item, [{ marks, files: [{ ...still(item), filename: 'x.jpg' }] }]);
+    refused(other);
+    expect(other.said).toContain('the still on its message does not have');
+    refused(await poll(item, [{ marks: { '✅': [OTHER] }, files: [still(item)] }]));
+  });
+  it('is not approved after its end', async () => {
+    const item = await story('day', { scheduledAt: '2026-03-13T09:00:00.000Z' });
+    refused(await poll(item, [{ marks, files: [still(item)] }]));
   });
 });

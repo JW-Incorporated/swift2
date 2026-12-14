@@ -1,5 +1,6 @@
 // A reel or a carousel without a message is named once, with the reason and the next step. GitHub and Discord are fakes.
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
@@ -16,7 +17,7 @@ const reel = (over: object = {}) => ({ mediaKind: 'reel', reelId: 'r1', body: 'c
 const scored = (item: object, score: number) => ({ ...item, critique: { judge: { bodyHash: bodyHash(judgedContent(item as never)), scores: { onVoice: 5, specific: 5, formula: score, notEmbarrassed: 5 } } } });
 type Comment = { user: { login: string }; body: string };
 
-async function run({ items = { r1: reel() } as Record<string, object>, age = WAIT_MINUTES + 1, ref = 'tree/draft/r1', comments = [] as Comment[], status = 204, planAccepted = true, webhook = 'https://discord.test/hook' as string | undefined, failComment = false, broken = false } = {}) {
+async function run({ items = { r1: reel() } as Record<string, object>, age = WAIT_MINUTES + 1, ref = 'tree/draft/r1', comments = [] as Comment[], status = 204, planAccepted = true, webhook = 'https://discord.test/hook' as string | undefined, failComment = false, broken = false, root = undefined as string | undefined } = {}) {
   const order: string[] = [];
   const lines: { content: string; allowed_mentions: object }[] = [];
   const bodies: string[] = [];
@@ -31,7 +32,7 @@ async function run({ items = { r1: reel() } as Record<string, object>, age = WAI
   };
   for (const [n, item] of Object.entries(items)) routes[`repos/${REPO}/contents/social/queue/${n}.json?ref=${SHA}`] = { content: Buffer.from(JSON.stringify(item)).toString('base64') };
   const res = await tellWithheld({
-    repo: REPO, webhook, now: NOW, planAccepted, log: (l: string) => logs.push(l),
+    repo: REPO, webhook, now: NOW, planAccepted, root, log: (l: string) => logs.push(l),
     ghApi: (p: string) => { if (!(p in routes)) throw new Error(`HTTP 404 ${p}`); return routes[p]; },
     gh: (args: string[]) => { if (args[0] === 'api') { order.push(`removed ${args.at(-1)}`); return ''; } order.push('comment'); if (failComment) throw new Error('HTTP 502'); bodies.push(args.at(-1)!); return 'https://github.com/o/r/pull/7#issuecomment-55\n'; },
     fetchImpl: (async (_u: string, init: { body: string }) => { order.push('channel'); lines.push(JSON.parse(init.body)); return { ok: status < 300, status }; }) as never,
@@ -96,7 +97,6 @@ describe('a reel that gets no message', () => {
   });
   it.each([
     ['a reel that passed', { r1: scored(reel(), 5) }],
-    ['an approved reel', { r1: reel({ approval: { v: 5 } }) }],
     ['a photo', { r1: { platform: 'instagram', body: 'caption' } }],
   ])('says nothing about %s', async (_name, items) => {
     expect((await run({ items })).order).toEqual([]);
@@ -106,11 +106,58 @@ describe('a reel that gets no message', () => {
   });
 });
 
+describe('an approved piece that went nowhere', () => {
+  const approved = (over: object = {}) => reel({ approval: { v: 5, pr: 7 }, targets: ['instagram', 'facebook'], timing: 'dated', scheduledAt: ago(600), expiresAt: ago(-600), ...over });
+  const checkout = (files: Record<string, object>) => {
+    const root = mkdtempSync(join(tmpdir(), 'unsent-'));
+    for (const dir of ['queue', 'posted', 'failed']) mkdirSync(join(root, 'social', dir), { recursive: true });
+    for (const [file, item] of Object.entries(files)) writeFileSync(join(root, 'social', file), JSON.stringify(item));
+    return root;
+  };
+  const none = { p1: { platform: 'instagram', body: 'caption' } };
+  const failed = (over: object = {}) => approved({ platform: 'facebook', failedAt: ago(60), lastError: 'stale: retired unposted', ...over });
+
+  it('an open PR is named once after the wait, and at once when the time ran out', async () => {
+    expect((await run({ items: { r1: approved() }, age: WAIT_MINUTES - 1 })).order).toEqual([]);
+    const r = await run({ items: { r1: approved() } });
+    expect(r.order).toEqual(['comment', 'channel']);
+    expect(r.lines[0].content).toMatch(/^Not posted `r1` in PR #7: it was approved, but its PR is not merged/);
+    const over = { items: { r1: approved({ expiresAt: ago(1) }) }, age: 5 };
+    expect((await run(over)).bodies[0]).toContain('not merged in time');
+    expect((await run({ ...over, comments: [{ user: { login: 'github-actions[bot]' }, body: r.bodies[0] }] })).order).toEqual([]);
+  });
+  it('one given up on a platform is named on the PR that brought it, once', async () => {
+    const root = checkout({ 'failed/r1--facebook.json': failed() });
+    const r = await run({ items: none, root });
+    expect(r.order).toEqual(['comment', 'channel']);
+    expect(r.lines[0].content).toContain('not sent on facebook: stale: retired unposted');
+    expect((await run({ items: none, root, comments: [{ user: { login: 'github-actions[bot]' }, body: r.bodies[0] }] })).order).toEqual([]);
+  });
+  it('one that nobody could confirm is not called unsent', async () => {
+    const r = await run({ items: none, root: checkout({ 'failed/r1--facebook.json': failed({ unconfirmed: true }) }) });
+    expect(r.lines[0].content).toContain('nobody can tell whether it is live on facebook');
+  });
+  it('one left in the queue after its time is named, unless every platform has its record', async () => {
+    const late = { 'queue/r1.json': approved({ expiresAt: ago(WAIT_MINUTES + 1) }) };
+    expect((await run({ items: none, root: checkout(late) })).lines[0].content).toContain('still in the queue');
+    const settled = { ...late, 'posted/r1--instagram.json': approved({ platform: 'instagram' }), 'posted/r1--facebook.json': approved({ platform: 'facebook' }) };
+    expect((await run({ items: none, root: checkout(settled) })).order).toEqual([]);
+  });
+  it.each([
+    ['an old failure', { 'failed/r1--facebook.json': failed({ failedAt: '2026-11-01T00:00:00Z' }) }],
+    ['a photo', { 'failed/p.json': { platform: 'x', body: 'b', approval: { v: 4, pr: 7 }, failedAt: ago(60) } }],
+    ['one that is still due', { 'queue/r1.json': approved() }],
+  ])('says nothing about %s', async (_name, files) => {
+    expect((await run({ items: none, root: checkout(files) })).order).toEqual([]);
+  });
+});
+
 describe('the workflows', () => {
   const wf = (name: string) => parse(readFileSync(join(ROOT, '.github', 'workflows', name), 'utf8'));
   it('the notice runs beside the poll, from main, and can neither delay it nor turn it red', () => {
     const { poll, withheld } = wf('social-approval-poll.yml').jobs;
     expect(withheld.steps.at(-1).run).toContain('withheld-notice.mjs');
+    expect(withheld.steps.at(-2).run).toContain(`${wf('social-poster.yml').jobs.post?.env?.STATE_BRANCH_PREFIX ?? wf('social-poster.yml').env.STATE_BRANCH_PREFIX}rolling`);
     expect(withheld.steps[0].with.ref).toBe('main');
     expect(withheld['continue-on-error']).toBe(true);
     expect([withheld.needs, poll.needs]).toEqual([undefined, undefined]);

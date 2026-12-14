@@ -12,20 +12,43 @@ import path from 'node:path';
 import { isSocialFrozen } from './breaking.mjs';
 
 const READ_MS = 20_000;
+const PAGE_SIZE = 30; // the most GitHub gives for variables
 const ANSWER_MS = 30_000;
 const LOOK_EVERY_MS = 250;
 const ASK_RE = /^[0-9a-f-]{36}\.ask$/;
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** The one read. Throws unless GitHub gives a clear value. */
+/**
+ * After a 404: was the variable deleted, or may this token not see it? Only a
+ * complete list of the repo's variables without it proves the first. Else throws.
+ */
+async function proveDeleted(get) {
+  const names = new Set();
+  for (let page = 1; ; page += 1) {
+    const res = await get(`?per_page=${PAGE_SIZE}&page=${page}`);
+    if (!res.ok) throw new Error(`GitHub answered 404, and ${res.status} for the list of variables`);
+    const { total_count: total, variables } = await res.json();
+    if (!Number.isInteger(total) || !Array.isArray(variables)) throw new Error('GitHub answered 404, and gave no list of variables');
+    for (const v of variables) names.add(String(v.name).toUpperCase());
+    if (names.has('SOCIAL_FREEZE')) throw new Error('GitHub answered 404, but the variable is in the list');
+    if (!variables.length) throw new Error('GitHub answered 404, and the list of variables is empty or incomplete');
+    if (names.size >= total) return;
+  }
+}
+
+/** The one read. Throws unless GitHub gives a clear value or the variable is proven gone. */
 export async function readFreeze({ token, repo }) {
   if (!token || !repo) throw new Error('the token or the repo name is missing');
-  const res = await fetch(`https://api.github.com/repos/${repo}/actions/variables/SOCIAL_FREEZE`, {
+  const get = (rest) => fetch(`https://api.github.com/repos/${repo}/actions/variables${rest}`, {
     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
     redirect: 'error',
     signal: globalThis.AbortSignal.timeout(READ_MS),
   });
-  // A 404 can also mean "this token may not see it", so it is not read as "not frozen".
+  const res = await get('/SOCIAL_FREEZE');
+  if (res.status === 404) {
+    await proveDeleted(get);
+    return false;
+  }
   if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
   const { name, value } = await res.json();
   if (name !== 'SOCIAL_FREEZE' || typeof value !== 'string') throw new Error('GitHub gave no value');

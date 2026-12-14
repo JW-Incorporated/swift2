@@ -29,7 +29,7 @@ on:
     # watchdog.yml's header note) and not already used by any other
     # workflow's cron (checked against every `cron:` in .github/workflows/).
     - cron: "7 18 * * *"
-  # One PR at its current head. social-draft-judge.yml starts it for a reel or a carousel, whose message only
+  # One PR at its current head. social-draft-judge.yml starts it for a reel, a carousel or a story, whose message only
   # counts for the commit that holds the judge's scores. A re-run of an older run cannot do this:
   # it would name the old commit again.
   workflow_dispatch:
@@ -118,7 +118,7 @@ jobs:
             gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/$f?ref=$SHA" \
               | jq --arg file "$f" \
                 '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason, extraSlot, reelId, pieceId, targets, timing, expiresAt, video, onScreenText, slides, sources, claims}' \
-              | jq 'if .mediaKind == "reel" or .mediaKind == "carousel" then with_entries(select(.value != null)) else del(.reelId, .pieceId, .targets, .timing, .expiresAt, .video, .onScreenText, .slides, .sources, .claims) end' \
+              | jq 'if .mediaKind == "reel" or .mediaKind == "carousel" or .mediaKind == "story" then with_entries(select(.value != null)) else del(.reelId, .pieceId, .targets, .timing, .expiresAt, .video, .onScreenText, .slides, .sources, .claims) end' \
               >> /tmp/drafts.json
           done <<<"$QUEUE_FILES"
           echo "]" >> /tmp/drafts.json
@@ -227,7 +227,7 @@ jobs:
               gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/$f?ref=$SHA" \
                 | jq --arg file "$f" \
                   '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason, extraSlot, reelId, pieceId, targets, timing, expiresAt, video, onScreenText, slides, sources, claims}' \
-                | jq 'if .mediaKind == "reel" or .mediaKind == "carousel" then with_entries(select(.value != null)) else del(.reelId, .pieceId, .targets, .timing, .expiresAt, .video, .onScreenText, .slides, .sources, .claims) end' \
+                | jq 'if .mediaKind == "reel" or .mediaKind == "carousel" or .mediaKind == "story" then with_entries(select(.value != null)) else del(.reelId, .pieceId, .targets, .timing, .expiresAt, .video, .onScreenText, .slides, .sources, .claims) end' \
                 >> /tmp/digest-drafts.json
             done <<<"$QUEUE_FILES"
             echo "]" >> /tmp/digest-drafts.json

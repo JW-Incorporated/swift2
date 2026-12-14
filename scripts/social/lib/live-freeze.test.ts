@@ -52,10 +52,39 @@ describe('the read itself', () => {
   });
   it.each([
     ['no right to see it', () => new Response('', { status: 403 })],
-    ['not found, which may also mean no right', () => new Response('', { status: 404 })],
     ['an answer without a value', () => Response.json({})],
   ])('%s is never "not frozen"', async (_n, res) => {
     answer(res());
     await expect(read()).rejects.toThrow();
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  describe('when the variable is not found', () => {
+    const vars = (names: string[], total = names.length) => Response.json({ total_count: total, variables: names.map((name) => ({ name, value: 'x' })) });
+    const many = Array.from({ length: 30 }, (_, i) => `V${i}`);
+    /** 404 for the variable itself, then these pages of the list. */
+    const pages = (...list: Response[]) => {
+      const next = [new Response('', { status: 404 }), ...list];
+      vi.stubGlobal('fetch', vi.fn(async () => next.shift() ?? vars([], 99)));
+    };
+    it('is not frozen once the whole list is read and it is not in it', async () => {
+      pages(vars(many, 31), vars(['LAST'], 31));
+      expect(await read()).toBe(false);
+      expect(fetch).toHaveBeenLastCalledWith('https://api.github.com/repos/o/r/actions/variables?per_page=30&page=2', expect.objectContaining({ redirect: 'error', headers: expect.objectContaining({ Authorization: 'Bearer t' }) }));
+    });
+    it.each([
+      ['the list is refused', () => [new Response('', { status: 403 })]],
+      ['the list is not found either', () => [new Response('', { status: 404 })]],
+      ['the second page is refused', () => [vars(many, 31), new Response('', { status: 500 })]],
+      ['the list is empty, which a token without the right may also get', () => [vars([])]],
+      ['the list ends too early', () => [vars(many, 31), vars([], 31)]],
+      ['the list has no total', () => [Response.json({ variables: [] })]],
+      ['the list is empty of everything', () => [Response.json({})]],
+      ['the name is in the list', () => [vars(['A', 'SOCIAL_FREEZE'])]],
+      ['the name is on the second page', () => [vars(many, 31), vars(['SOCIAL_FREEZE'], 31)]],
+    ])('throws when %s', async (_n, list) => {
+      pages(...list());
+      await expect(read()).rejects.toThrow(/404/);
+    });
   });
 });
