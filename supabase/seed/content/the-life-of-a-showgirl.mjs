@@ -19688,6 +19688,131 @@ export default {
         ],
       },
     },
+    {
+      // Content Shift, Vault Run 2026-12-14 (intakes #7637 and #7675). The
+      // Late Night upload is oEmbed-verified (200, author "Late Night with
+      // Seth Meyers") and Billboard was read directly. Left out: his wife's
+      // name and the joke about her look (a private individual), and the
+      // People "six-plus hours" quote, which this run did not read.
+      slug: 'showgirl-ryan-fitzpatrick-top-hat-tom-hanks',
+      year: 2026,
+      month: 12,
+      day: 10,
+      publishedOn: '2026-12-14',
+      category: 'relationship',
+      relatedIds: ['moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden'],
+      title: 'Ryan Fitzpatrick wore a top hat to Taylor\'s wedding, and Tom Hanks told him it was "reserved for the groom"',
+      snippet:
+        'On Late Night, the former quarterback said the paparazzi called him a leprechaun outside Madison Square Garden. Then Tom Hanks walked up, and it wasn\'t to talk football.',
+      sourceUrl: 'https://www.youtube.com/watch?v=YpPwAkfZW5U',
+      thumbnailUrl: null,
+      // oEmbed verified 2026-12-14: HTTP 200, title as below, author_name
+      // "Late Night with Seth Meyers" (allowlisted channel).
+      video: {
+        youtubeId: 'YpPwAkfZW5U',
+        title: "Ryan Fitzpatrick and Vince Wilfork Talk Men vs. Food and Ryan's Faux Pas at Taylor Swift's Wedding",
+      },
+      moment: {
+        context:
+          'Five months on, the wedding guests are still mostly keeping quiet, but former NFL quarterback Ryan Fitzpatrick had one more story. On Late Night with Seth Meyers on Thursday, Dec. 10, Meyers held up a photo of him arriving at Madison Square Garden in July in a black suit, a green tie and a top hat. Neither man said the bride\'s or groom\'s name. "The celebrity wedding," Fitzpatrick said.\n\nDid the hat get compliments? "The paparazzi said I looked like a leprechaun," he said. Inside, he spotted Tom Hanks and Rita Wilson coming toward him, and thought Hanks knew who he was. "So he comes up and I\'m like, \'Yeah, I played for nine teams, I was a journeyman,\'" he remembered. Hanks had another subject: "Hey, uh, that top hat? That\'s a huge faux pas at a wedding. That\'s reserved for the groom." Then Hanks moved on. Fitzpatrick still isn\'t sure Hanks knew who he was, but he\'s sure Hanks didn\'t like the hat. He had first told the story on his "Fitz & Whit" podcast in August; on Late Night it got a bigger room.',
+        sources: [
+          {
+            outlet: 'Late Night with Seth Meyers (YouTube)',
+            url: 'https://www.youtube.com/watch?v=YpPwAkfZW5U',
+            source_title: "Ryan Fitzpatrick and Vince Wilfork Talk Men vs. Food and Ryan's Faux Pas at Taylor Swift's Wedding",
+            publisher: 'NBC (Late Night with Seth Meyers official YouTube channel)',
+            source_type: 'official',
+            accessed_at: '2026-12-14',
+            reliability_score: 5,
+            notes: 'The interview itself, oEmbed-verified on the show\'s channel (published Dec. 11, 2026).',
+          },
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/culture/lifestyle/ryan-fitzpatrick-tom-hanks-hat-taylor-swift-kelce-wedding-1236403458/',
+            source_title: 'Ryan Fitzpatrick Got a Stern Talking to From Tom Hanks About His Unfortunate Sartorial Choice at Taylor Swift/Travis Kelce Wedding',
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-14',
+            reliability_score: 4,
+            notes:
+              'By Gil Kaufman, Dec. 11, 2026; read directly. Primary for the Thursday Dec. 10 airing, the photo Meyers held up and the outfit, the "leprechaun" line, every Hanks and Fitzpatrick quote, Hanks moving on, and the guests mostly keeping quiet.',
+          },
+          {
+            outlet: 'BroBible',
+            url: 'https://brobible.com/sports/article/tom-hanks-dunked-on-ryan-fitzpatrick-taylor-swift-wedding/',
+            source_title: 'Ryan Fitzpatrick Recalls Getting His Ego Smashed At Taylor Swift\'s Wedding When Tom Hanks Dunked On His Outfit',
+            publisher: 'BroBible',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-14',
+            reliability_score: 3,
+            notes:
+              'By Cass Anderson, Aug. 21, 2026; read directly. Independently reports the same Hanks top-hat exchange from his earlier telling on the "Fitz & Whit" podcast, which is where the August date comes from.',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-14 (intake #7759; resolves #7597,
+      // which asked whether she would be at this game). Billboard and HELLO!
+      // were both read directly. Her Story expired and can't be embedded, so
+      // the visual is a dated reference photo of Travis, same pattern as the
+      // guest-anecdote pages. Left out: HELLO!'s 107th-touchdown and
+      // tight-end ranking (one outlet only), any reason given for her
+      // skipping away games (security is a redline), and the pregnancy chatter
+      // around the day.
+      slug: 'showgirl-37th-birthday-instagram-story-kelce-13th-season',
+      year: 2026,
+      month: 12,
+      day: 13,
+      publishedOn: '2026-12-14',
+      category: 'relationship',
+      title: '"My wish is that someone makes you feel as special as you\'ve made me feel today": Taylor turns 37',
+      snippet:
+        'Taylor thanked fans on her Instagram Story with a toddler photo of herself. She wasn\'t at the Chiefs game in Cincinnati, where Travis reached 50 catches for the 13th straight season, on the 13th.',
+      sourceUrl: 'https://www.billboard.com/music/pop/taylor-swift-celebrates-37th-birthday-throwback-pic-message-1236405823/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Taylor turned 37 on Sunday, Dec. 13, and the one thing she posted was an Instagram Story: a throwback photo of herself as a toddler in pink, with wild blonde curls. "Thank you so much for the birthday wishes!!" she wrote. "I love you guys — Happy Holidays — my wish is that someone makes you feel as special as you\'ve made me feel today."\n\nFans had spent the run-up hunting for a birthday surprise, and nothing came. She also wasn\'t at Paycor Stadium in Cincinnati, where the Chiefs lost 30-20 to the Bengals. Travis had a good day anyway: seven catches for 100 yards and a touchdown. That made it 13 straight seasons with at least 50 catches, reached on the 13th. The Chiefs noticed. "Something about the number 13. Congratulations, @tkelce," they posted.',
+        // Downloaded and viewed 2026-12-14: HTTP 200, image/jpeg, 960px.
+        // Commons "Travis Kelce KC Chiefs 2023 season (cropped).jpg", already
+        // used on midnights.mjs: Travis from behind in his No. 87 jersey on
+        // the field. No free image of the day exists.
+        photos: [
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Travis_Kelce_KC_Chiefs_2023_season_%28cropped%29.jpg/960px-Travis_Kelce_KC_Chiefs_2023_season_%28cropped%29.jpg',
+            credit: 'Accedie, CC BY-SA 4.0, via Wikimedia Commons',
+            caption: 'Reference image: Travis Kelce in his No. 87 Chiefs jersey during the 2023 season, not from the Dec. 13, 2026 game.',
+            kind: 'reference',
+            focalPoint: '50% 50%',
+          },
+        ],
+        sources: [
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/pop/taylor-swift-celebrates-37th-birthday-throwback-pic-message-1236405823/',
+            source_title: 'Taylor Swift Celebrates 37th Birthday With an Adorable Throwback Pic and Sweet Message to Swifties: \'I Love You Guys\'',
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-14',
+            reliability_score: 4,
+            notes:
+              'By Gil Kaufman, Dec. 14, 2026; read directly. Primary for the full Story caption, the toddler photo, fans\' birthday-surprise theories not panning out, her absence from Paycor Stadium, the 30-20 loss, Travis\'s seven catches for 100 yards and a touchdown, and the 13 straight 50-catch seasons.',
+          },
+          {
+            outlet: 'HELLO!',
+            url: 'https://www.hellomagazine.com/us/940644/taylor-swift-shares-emotional-message-with-fans-on-37th-birthday-as-her-husband-travis-kelce-makes-history/',
+            source_title: 'Taylor Swift shares emotional message with fans on 37th birthday as her husband Travis Kelce makes history',
+            publisher: 'HELLO!',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-14',
+            reliability_score: 3,
+            notes:
+              'By Katie Fitzpatrick, Dec. 14, 2026; read directly. Independently confirms the Story, photo and caption, the 13th straight 50-catch season, and primary for the Chiefs\' "Something about the number 13" post.',
+          },
+        ],
+      },
+    },
     // NOTE (2026-09-06, t_187359e9 — founder escalation): a
     // 'florida-orchestra-taylor-swift-symphony-era-mahaffey' moment dated
     // 2026-09-12 was authored here on 2026-09-06 (PR #3910/#3906) — SIX DAYS
