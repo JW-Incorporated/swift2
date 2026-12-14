@@ -132,6 +132,9 @@ describe('rewrite gate parity with checkDraft', () => {
     'checkSchema', 'checkCampaignPair', 'checkSimultaneousPair', 'checkFastLaneDisplacement',
     'checkNewsExtra', 'checkMedia', 'checkPhotoReuse', 'checkVideoReuse', 'checkExperiment',
     'checkCritique', 'checkJudge', 'checkImageReuse',
+    'checkCarouselDraft', // nor is a carousel: its words are drawn on the slides
+    'checkStoryDraft', // nor is a daily story, for the same reason
+    'checkReelDraft', // a reel is never rewritten (its words are in the video), see rewriteItem
   ];
 
   it('knows every check function checkDraft calls', () => {

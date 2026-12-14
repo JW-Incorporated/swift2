@@ -17,17 +17,20 @@
 // is neither stamped nor refused: the CLI exits 0 with `pending=true` in
 // GITHUB_OUTPUT (the workflow then skips every later step) because
 // social-draft-judge.yml dispatches approval itself once the draft clears
-// (docs/decisions.md 2026-12-02). Every other outcome that is not a stamp
+// (docs/decisions.md 2026-12-02). A reel ends the same way while the owner still
+// approves the first ones himself (docs/social/reels.md). Every other outcome that is not a stamp
 // exits 1.
 //
 // Usage: SOCIAL_APPROVAL_KEY=… node scripts/social/stamp-tree-auto.mjs \
 //          --pr <number> [--message <audit text>] <social/queue/file.json …>
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkJudge } from './lib/judge-rubric.mjs';
 import { mediaReader } from './lib/media-file.mjs';
+import { treeReelRefusal } from './lib/reel-approval.mjs';
+import { hasOwnLane, reelApprovalProblem } from './lib/reel-item.mjs';
 import { TREE_AUTO_BY, TREE_AUTO_KIND, approvalStatus, contentHash, mediaDigest, signApproval } from './lib/queue.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -60,12 +63,18 @@ export function runCheckDrafts(relPaths, { root = ROOT, spawnImpl = spawnSync, e
   return { ok: result.status === 0 && !result.error, output };
 }
 
+/** The records of social/posted in main's checkout. An unreadable one throws: the count must not be a guess. */
+function readPosted(root) {
+  const dir = path.join(root, 'social', 'posted');
+  return readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(path.join(dir, f), 'utf8')));
+}
+
 /**
  * @param {string[]} files - social/queue/*.json paths (basename is what counts).
  * @param {{ pr: number, at: string, message: string, key: string, judgeKey?: string, root?: string,
  *   checkDraftsImpl?: Function, readFileImpl?: Function, writeFileImpl?: Function }} opts
  * @returns {{ ok: boolean, pending?: boolean, reason?: string, stamped: string[] }} `pending` (never with `ok`) =
- *   judge enforced and no file carries a failing record, but at least one has not been scored yet.
+ *   judge enforced and no file carries a failing record, but at least one has not been scored yet; or a reel while it is the owner's turn.
  */
 export function stampTreeAuto(
   files,
@@ -108,6 +117,15 @@ export function stampTreeAuto(
       return refuse(`${relPath} is scheduled more than 48h after the stamp time (${item.scheduledAt}) — a tree-auto stamp must not outlive the 48h window`);
     }
     items.push(item);
+  }
+
+  const pieces = items.filter(hasOwnLane);
+  for (const kind of new Set(pieces.map((item) => item.mediaKind))) {
+    const why = treeReelRefusal({ kind, claims: pieces.some((item) => item.mediaKind === kind && item.claims !== undefined), posted: readPosted(root), key, judgeKey });
+    if (why?.wait) return { ok: false, pending: true, reason: `${why.reason}; nothing stamped`, stamped: [] };
+    if (why) return refuse(why.reason);
+    const expired = pieces.map((item) => reelApprovalProblem(item, { v: 4, at })).find(Boolean);
+    if (expired) return refuse(expired);
   }
 
   // Enforced HERE, in the parent, because the child's env is scrubbed of SOCIAL_JUDGE_KEY.

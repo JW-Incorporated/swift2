@@ -10,6 +10,10 @@
 
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { VIDEO_PREFIX, posterOf } from './video-item.mjs';
+import { REEL_POSTER_PREFIX, SHOWN, hasOwnLane, isReelItem, reelApprovalProblem, reelSignedFields } from './reel-item.mjs';
+import { CAROUSEL_PREFIX, carouselSignedFields, isCarouselItem } from './carousel-item.mjs';
+import { isStoryItem, STORY_PREFIX } from './story-item.mjs';
+import { madeBySignedFields, plannerMade } from './made-by.mjs';
 
 /** The live site origin queued media paths are resolved against — the
  * single export both post-queue.mjs (publishing) and approval-prompt.mjs
@@ -30,7 +34,7 @@ export const PHOTO_MEDIA_BASE_URL = 'https://media.githubusercontent.com/media/J
 
 /** The public URL a platform should fetch `p` (a /social/... path) from. */
 export function mediaUrlFor(p, mediaBaseUrl = MEDIA_BASE_URL) {
-  return p.startsWith('/social/library/photos/') || p.startsWith(VIDEO_PREFIX) ? `${PHOTO_MEDIA_BASE_URL}${p}` : `${mediaBaseUrl}${p}`;
+  return ['/social/library/photos/', VIDEO_PREFIX, REEL_POSTER_PREFIX, CAROUSEL_PREFIX, STORY_PREFIX].some((prefix) => p.startsWith(prefix)) ? `${PHOTO_MEDIA_BASE_URL}${p}` : `${mediaBaseUrl}${p}`;
 }
 
 /** Every file a post can send: `media`, plus a video item's poster still (its fallback photo). */
@@ -553,6 +557,11 @@ export function contentHashPayload(item) {
     scheduledAt: item?.scheduledAt,
     campaign: item?.campaign ?? null,
     ...(isNewsExtra(item) ? { extraSlot: NEWS_EXTRA_SLOT } : {}),
+    // Only a reel, a carousel or a story carries its key, so no other item's hash changes.
+    ...(isReelItem(item) ? { reel: reelSignedFields(item) } : {}),
+    ...(isCarouselItem(item) ? { carousel: carouselSignedFields(item) } : {}),
+    ...(isStoryItem(item) ? { story: carouselSignedFields(item) } : {}),
+    ...(plannerMade(item) ? madeBySignedFields(item) : {}),
   };
 }
 
@@ -573,6 +582,7 @@ export function contentHash(item) {
  */
 export function approvalSigPayload(a) {
   if (a.v === 4) return `${a.v}|${a.kind}|${a.by}|${a.at}|${a.pr}|${a.contentHash}|${a.mediaDigest}`;
+  if (a.v === 5) return `${a.v}|${a.kind}|${a.by}|${a.at}|${a.pr}|${a.sha}|${a.message}|${a[Object.values(SHOWN).find((s) => s.stamp === a.kind)?.field ?? 'video']}|${a.contentHash}`;
   if (a.v === 3) return `${a.v}|${a.by}|${a.at}|${a.pr}|${a.sha}|${a.contentHash}`;
   return `${a.v}|${a.by}|${a.at}|${a.pr}|${a.contentHash}`;
 }
@@ -586,6 +596,9 @@ const HEAD_SHA_RE = /^[0-9a-f]{40}$/;
  * be mistaken for (or counted as) the owner's own approval. */
 export const TREE_AUTO_KIND = 'tree-auto';
 export const TREE_AUTO_BY = 'tree:auto';
+
+// Schema v5 (2026-12-13): the owner's ✅ on a reel, a carousel or a story. Like v3, and it also signs which Discord message
+// he reacted on and the hash of every file on it (SHOWN in lib/reel-item.mjs). The only ✅ those three accept.
 
 /**
  * `sha256:<hex>` over the BYTES of every media file a draft names, in order
@@ -626,7 +639,7 @@ export function isV4Stamp(item) {
  * signed payload, so a verified signature is what makes it trustworthy. */
 export function stampedSha(item) {
   const a = item?.approval;
-  if (a?.v !== 3 || typeof a.sha !== 'string' || !HEAD_SHA_RE.test(a.sha)) return null;
+  if ((a?.v !== 3 && a?.v !== 5) || typeof a.sha !== 'string' || !HEAD_SHA_RE.test(a.sha)) return null;
   return a.sha;
 }
 
@@ -709,6 +722,7 @@ export function approvalStatus(item, options = {}) {
         approval.by === TREE_AUTO_BY &&
         typeof approval.mediaDigest === 'string' &&
         approval.mediaDigest.startsWith('sha256:')) ||
+      (approval.v === 5 && hasOwnLane(item) && approval.kind === SHOWN[item.mediaKind].stamp && typeof approval[SHOWN[item.mediaKind].field] === 'string' && typeof approval.sha === 'string' && HEAD_SHA_RE.test(approval.sha)) ||
       (approval.v === 3 && typeof approval.sha === 'string' && HEAD_SHA_RE.test(approval.sha))) &&
     typeof approval.by === 'string' &&
     approval.by.trim() !== '' &&
@@ -732,6 +746,8 @@ export function approvalStatus(item, options = {}) {
   if (!treeAuto && (!Array.isArray(approvers) || !approvers.includes(approval.by))) {
     return { ok: false, reason: `approved by "${approval.by}", who is not in SOCIAL_APPROVERS` };
   }
+  const reelProblem = hasOwnLane(item) ? reelApprovalProblem(item, approval) : null;
+  if (reelProblem) return { ok: false, reason: reelProblem };
   if (approval.contentHash !== contentHash(item)) {
     return {
       ok: false,

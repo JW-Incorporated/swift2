@@ -29,9 +29,12 @@
 // DATA, fetched by the workflow via the GitHub API, never by checking out
 // that branch's code.
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { chunkForDiscord, neutralizeMentions, DISCORD_MESSAGE_LIMIT, suppressPreviews } from '../community/discord-delivery.mjs';
 import { TREE_WEBHOOK_USERNAME, TREE_AVATAR_URL } from './approval-prompt.mjs';
-import { buildScorecard, renderScorecard } from './weekly-scorecard.mjs';
+import { loadStrategyParams } from './lib/strategy-params.mjs';
+import { weekBlock } from './lib/week-funnel.mjs';
+import { buildScorecard, fetchLedgerRows, renderScorecard } from './weekly-scorecard.mjs';
 import { runMain } from '../lib/cli.mjs';
 
 const WEDNESDAY_CUTOFF_NOTE =
@@ -356,7 +359,9 @@ async function main() {
     throw new Error('Usage: weekly-brief.mjs --pr <number> --pr-url <url> --head-sha <sha> --plan <path-to-plan.json>');
   }
 
-  const scorecard = renderScorecard(buildScorecard());
+  const root = fileURLToPath(new URL('../../', import.meta.url));
+  const week = weekBlock({ root, params: loadStrategyParams(root), feedback: fetchLedgerRows() });
+  const scorecard = [week, renderScorecard(buildScorecard())].filter(Boolean).join('\n\n');
   const loopLines = await readLoopLines(flag('loop'));
   const messages = buildWeeklyBrief(plan, scorecard, { headSha, pr: { number: Number(prNumber), url: prUrl }, loopLines });
   const result = await sendWeeklyBrief(messages);

@@ -22,6 +22,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { contentHash, signApproval } from './lib/queue.mjs';
+import { unprovenJudge } from './lib/made-by.mjs';
+import { hasOwnLane, reelApprovalProblem, shownStamp } from './lib/reel-item.mjs';
 
 /**
  * @param {string[]} files - social/queue/**.json relative (or basename)
@@ -31,11 +33,12 @@ import { contentHash, signApproval } from './lib/queue.mjs';
  *   writeFileImpl?: Function }} opts — `message` is audit-only (the Discord
  *   message the reaction sat on); `sha` is the head commit the caller
  *   validated this content at, and is what the poll later diffs against.
+ *   `video` (reels only) is the hash of the video that message holds.
  * @returns {{ ok: boolean, reason?: string, stamped: string[] }}
  */
 export function stampFiles(
   files,
-  { by, at, pr, message, sha, key, root = process.cwd(), readFileImpl = readFileSync, writeFileImpl = writeFileSync } = {},
+  { by, at, pr, message, sha, key, judgeKey = '', shown, root = process.cwd(), readFileImpl = readFileSync, writeFileImpl = writeFileSync } = {},
 ) {
   if (!SOCIAL_APPROVERS.includes(by)) {
     return {
@@ -57,7 +60,10 @@ export function stampFiles(
     const absPath = path.join(root, relPath);
     const raw = readFileImpl(absPath, 'utf8');
     const item = JSON.parse(raw);
-    const approvalWithoutSig = { v: 3, by, at, pr, sha, message, contentHash: contentHash(item) };
+    const reel = hasOwnLane(item) ? shownStamp(item, shown ?? null) : null;
+    const problem = reel && (reelApprovalProblem(item, { ...reel, by, at }) ?? unprovenJudge(item, { key: judgeKey, file: path.basename(file) }));
+    if (problem) return { ok: false, reason: `refused — ${problem}; ${relPath} not stamped`, stamped };
+    const approvalWithoutSig = { v: 3, ...reel, by, at, pr, sha, message, contentHash: contentHash(item) };
     const approval = { ...approvalWithoutSig, sig: signApproval(approvalWithoutSig, key) };
     const stampedItem = { ...item, approval };
     writeFileImpl(absPath, JSON.stringify(stampedItem, null, 2) + '\n');

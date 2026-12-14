@@ -50,7 +50,8 @@ describe('the committed social/strategy-params.json', () => {
     expect(p.pairing.simultaneousWindowMinutes).toBe(5);
     expect(p.crossPost).toEqual({ similarityThreshold: 0.8, pairedLookingFloor: 0.15 });
     expect(p.xLength.warnAt).toBe(270);
-    expect(p.media.allowedKinds).toEqual(['photo', 'site-screen', 'card']);
+    // `reel` comes in with the owner's yes (docs/social/reels.md); the photo kinds stay as they were.
+    expect(p.media.allowedKinds.filter((k) => k !== 'reel')).toEqual(['photo', 'site-screen', 'card']);
   });
 });
 

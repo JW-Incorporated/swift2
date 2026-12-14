@@ -59,7 +59,7 @@ TikTok requires commercial content to be disclosed and counts content "that prom
 
 ## Numbers
 
-`readTikTokStats` gives views, likes, comments, shares and average watch time, after the same account check. A number not reported yet is `null`. Average watch time needs an account connected through TikTok's business app, which the docs say every new connection is. Zernio also offers the share still watching at each second and the completion rate; nothing reads them yet.
+`readTikTokStats` gives views, likes, comments, shares, average watch time, reach, saves, follows, profile visits and the share still watching after 3 seconds, after the same account check. A number not reported yet is `null`. TikTok sends the last five 24 to 48 hours after posting and they read 0 until then, so they stay `null` until reach is above 0. Average watch time needs an account connected through TikTok's business app, which the docs say every new connection is. The daily snapshot stores them: [`results.md`](results.md).
 
 ## The key and the rehearsal
 

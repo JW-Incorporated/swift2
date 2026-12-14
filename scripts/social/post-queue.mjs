@@ -73,6 +73,11 @@
 // `fallback: "poster"` and `fallbackReason` either way. Retries, the attempts
 // counter, social/failed/ and the `ambiguous` rule are otherwise unchanged.
 //
+// Reels are not handled here: an approved `mediaKind: "reel"` item goes to
+// lib/reel-lane.mjs, which has its own slot, records and rules. Carousels go to
+// lib/carousel-lane.mjs in the same way, after the reels, and daily stories to
+// lib/story-lane.mjs, last.
+//
 // Environment overrides (all for tests only, never set in the workflow):
 //   SOCIAL_ROOT             — repo root to read social/** from.
 //   SOCIAL_POSTER_REPORT    — file to write the markdown report to.
@@ -111,9 +116,18 @@ import { postVideoToX, postVideoToInstagram } from './lib/platforms-video.mjs';
 import { makeGraph, scrub } from './lib/reply-sources.mjs';
 import { asPosterItem, isVideoItem } from './lib/video-item.mjs';
 import { mediaReader } from './lib/media-file.mjs';
+import { hasOwnLane, isReelItem, validateReelItem } from './lib/reel-item.mjs';
+import { isCarouselItem, validateCarouselItem } from './lib/carousel-item.mjs';
+import { isOver, isStoryItem, validateStoryItem } from './lib/story-item.mjs';
+import { runReelLane } from './lib/reel-lane.mjs';
+import { REEL_STATE_DIR } from './lib/reel-ledger.mjs';
+import { reelAdapters } from './lib/platforms-reel.mjs';
+import { liveFreeze } from './lib/live-freeze.mjs';
+import { loadStrategyParams } from './lib/strategy-params.mjs';
 import { mediaUrlsReachable } from './lib/preflight.mjs';
 import {
   OUTCOME,
+  blockingProblems,
   hasBlockingFailure,
   summarizeRun,
   formatReportMarkdown,
@@ -123,6 +137,12 @@ import {
 import { runMain } from '../lib/cli.mjs';
 
 const MAX_ATTEMPTS = 3;
+
+/** Every secret the post step holds (social-poster.yml). */
+const SECRET_NAMES = ['X_API_KEY', 'X_API_KEY_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_TOKEN_SECRET', 'IG_ACCESS_TOKEN', 'IG_BUSINESS_ACCOUNT_ID', 'FB_PAGE_ID', 'ZERNIO_API_KEY', 'SOCIAL_APPROVAL_KEY'];
+
+/** What a posted record says about the Page while the cross-post is still running. */
+const FACEBOOK_INTERRUPTED = 'the run stopped before the Page answered; the photo may or may not be there';
 
 function resolveRoot() {
   return process.env.SOCIAL_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -277,6 +297,18 @@ async function publishReport(outcomes, { abortReason } = {}) {
     );
   }
 
+  // Read by scripts/watchdog/post-failure-alert.mjs. No file means: the run did not get this far.
+  // It ends up in a public issue, and a platform's answer can repeat the key it was sent.
+  if (process.env.SOCIAL_POSTER_PROBLEMS) {
+    try {
+      const clean = (text) => sanitizeLastError(SECRET_NAMES.reduce((t, name) => scrub(t, process.env[name]), text), 300);
+      const problems = blockingProblems(outcomes, { abortReason }).map((p) => ({ ...p, reason: clean(p.reason) }));
+      await writeFile(process.env.SOCIAL_POSTER_PROBLEMS, JSON.stringify(problems));
+    } catch (err) {
+      console.error(`social-poster: could not write the list of problems: ${err.message ?? err}`);
+    }
+  }
+
   // Founder success-email payload (2026-08-25, docs/decisions.md same date):
   // an email on every post that actually went out, separate from the
   // failure-surfacing this file already does. Written only when the
@@ -337,6 +369,8 @@ export async function main() {
   // never be "due" AND never be "stale," making it permanently invisible to
   // everything below (see isValidScheduledAt's docstring in lib/queue.mjs).
   const validQueued = [];
+  const reels = [];
+  const drawn = { carousel: [], story: [] };
   for (const entry of queued) {
     if (!isValidScheduledAt(entry.data)) {
       const failureReason = `Invalid or missing "scheduledAt" (${JSON.stringify(entry.data.scheduledAt)}) — this item could never become due or stale, so it would have sat unprocessed forever.`;
@@ -361,8 +395,15 @@ export async function main() {
     const readMedia = mediaReader(root);
     const approval = approvalStatus(entry.data, { approvers: SOCIAL_APPROVERS, key: process.env.SOCIAL_APPROVAL_KEY ?? '', readMedia });
     if (!approval.ok) {
-      if (isStaleDue(entry.data, now)) {
-        const failureReason = `Unapproved for >48h past scheduledAt — ${approval.reason}`;
+      const over = isStoryItem(entry.data) && isOver(entry.data, now);
+      if (over && !entry.data.approval) {
+        // Nobody wanted it and its day is gone: no failure, so no record and no alarm.
+        await rm(entry.full);
+        console.log(`social-poster: ${entry.file} was not approved and its day is over — removed from the queue, not sent.`);
+        continue;
+      }
+      if (over || isStaleDue(entry.data, now)) {
+        const failureReason = `Unapproved ${over ? 'when its day ended' : 'for >48h past scheduledAt'} — ${approval.reason}`;
         await moveToFailed(failedDir, entry, {
           ...entry.data,
           failureReason,
@@ -389,12 +430,74 @@ export async function main() {
       continue;
     }
 
-    validQueued.push(entry);
+    if (isCarouselItem(entry.data) || isStoryItem(entry.data)) {
+      const kind = entry.data.mediaKind;
+      const findings = (kind === 'story' ? validateStoryItem : validateCarouselItem)(entry.data, { file: entry.file });
+      if (!findings.length) drawn[kind].push(entry);
+      else {
+        const failureReason = `This ${kind} cannot be posted: ${findings.join(' ')}`;
+        await moveToFailed(failedDir, entry, { ...entry.data, failureReason, lastAttemptAt: now.toISOString() });
+        outcomes.push({ kind: OUTCOME.FAILED, file: entry.file, platform: DRAWN[kind].plural, error: failureReason });
+      }
+      continue;
+    }
+    if (!isReelItem(entry.data)) {
+      validQueued.push(entry);
+      continue;
+    }
+    // One bad item must not stop the reels behind it, so its shape is checked here, alone.
+    const findings = validateReelItem(entry.data, { file: entry.file });
+    if (!findings.length) reels.push(entry);
+    else {
+      const failureReason = `This reel cannot be posted: ${findings.join(' ')}`;
+      await moveToFailed(failedDir, entry, { ...entry.data, failureReason, lastAttemptAt: now.toISOString() });
+      outcomes.push({ kind: OUTCOME.FAILED, file: entry.file, platform: 'reels', error: failureReason });
+    }
   }
+
+  const { abortReason } = await postPhotos({ validQueued, outcomes, now, postedDir, failedDir });
+
+  // Reels after the photos, in their own lane with their own slot (lib/reel-lane.mjs).
+  // Nothing that goes wrong there may hide what the photo part did.
+  const photoPosted = outcomes.some((o) => o.kind === OUTCOME.POSTED);
+  let reelSent = true; // unless the lane says otherwise
+  try {
+    reelSent = await runReelLane({ root, queued: reels, now, params: loadStrategyParams(root), outcomes, adapters: reelAdapters(), isFrozen: liveFreeze(), photoPosted });
+  } catch (err) {
+    console.error(`social-poster: the reel lane stopped: ${sanitizeLastError(err)}`);
+    outcomes.push({ kind: OUTCOME.FAILED, file: 'reel lane', platform: 'reels', error: `the reel lane stopped: ${sanitizeLastError(err)}` });
+  }
+  const carouselSent = await postDrawn('carousel', { root, queued: drawn.carousel, now, outcomes, busy: photoPosted || reelSent });
+  await postDrawn('story', { root, queued: drawn.story, now, outcomes, busy: photoPosted || reelSent || carouselSent });
+  return finish(outcomes, { abortReason });
+}
+
+/** The lanes of the drawn pieces, loaded only when there is work for them. */
+const DRAWN = {
+  carousel: { plural: 'carousels', load: async () => ({ format: (await import('./lib/carousel-lane.mjs')).carouselFormat(), adapters: (await import('./lib/platforms-carousel.mjs')).carouselAdapters() }) },
+  story: { plural: 'stories', load: async () => ({ format: (await import('./lib/story-lane.mjs')).storyFormat(), adapters: (await import('./lib/platforms-story.mjs')).storyAdapters() }) },
+};
+
+/** After photos and reels. Without such a piece in the queue or left open by an earlier run it does nothing and loads nothing. Returns true when it sent one. */
+async function postDrawn(kind, { root, queued, now, outcomes, busy }) {
+  const left = await readdir(path.join(root, 'social', REEL_STATE_DIR)).catch(() => []);
+  if (!queued.length && !left.some((f) => f.startsWith(`${kind}-`))) return false;
+  try {
+    return await runReelLane({ root, queued, now, params: loadStrategyParams(root), outcomes, isFrozen: liveFreeze(), photoPosted: busy, ...(await DRAWN[kind].load()) });
+  } catch (err) {
+    const error = `the ${kind} lane stopped: ${sanitizeLastError(err)}`;
+    console.error(`social-poster: ${error}`);
+    outcomes.push({ kind: OUTCOME.FAILED, file: `${kind} lane`, platform: DRAWN[kind].plural, error });
+    return true;
+  }
+}
+
+/** The photo part of a run. Returns `{ abortReason }` when due work could not be attempted at all. */
+async function postPhotos({ validQueued, outcomes, now, postedDir, failedDir }) {
 
   // `required` — fail closed. See readJsonDir's docstring and issue #2031:
   // this read IS the dedupe source of truth, so it must never degrade to [].
-  const allPosted = await readJsonDir(postedDir, { required: true });
+  const allPosted = (await readJsonDir(postedDir, { required: true })).filter((p) => !hasOwnLane(p.data));
   const allPostedData = allPosted.map((p) => p.data);
   const postedToday = countPostedToday(allPostedData, now);
   const newsPostedToday = countNewsPostedToday(allPostedData, now);
@@ -413,7 +516,7 @@ export async function main() {
 
   if (due.length === 0) {
     console.log('social-poster: nothing due this run.');
-    return finish(outcomes);
+    return {};
   }
 
   // Abort the WHOLE run, before touching any item, if a platform with due
@@ -433,7 +536,7 @@ export async function main() {
     console.error(
       `social-poster: ABORTING this run — required credentials are missing for a platform with due items:\n${credIssues.map((c) => `  - ${c}`).join('\n')}\nNo items were touched; nothing was attempted or retried.`,
     );
-    return finish(outcomes, { abortReason });
+    return { abortReason };
   }
 
   const recentIg = recentInstagramPosts(allPostedData);
@@ -649,7 +752,6 @@ export async function main() {
           throw err;
         }
       }
-      const { result: facebook, error: facebookError } = await crosspostToFacebook(photoItem);
       // Approval provenance is now the `approval` object already on
       // `item` (docs/social/RULINGS-SOCIAL-2.md B1) — it rode in via the `...item`
       // spread below, written once by social-approval-poll.yml reacting to
@@ -658,17 +760,24 @@ export async function main() {
       // whose response never carries merged_by) is deleted; nothing in
       // this file talks to GitHub's API any more, so posting has no
       // network dependency beyond the platforms themselves.
+      const base = { ...item, postedAt: now.toISOString(), platformPostId: result.id, url: result.url, ...(fallback ?? {}) };
+      const writePosted = (record) => writeFile(path.join(postedDir, entry.file), JSON.stringify(record, null, 2) + '\n');
+      // The record goes to disk BEFORE the Facebook step: a run killed during
+      // the cross-post used to lose the proof that Instagram succeeded, so the
+      // next run would post it again.
+      const willCrosspost = item.platform === 'instagram' && Boolean(process.env.FB_PAGE_ID);
+      await writePosted(willCrosspost ? { ...base, facebookError: FACEBOOK_INTERRUPTED } : base);
+      await rm(entry.full);
+      const { result: facebook, error: facebookError } = await crosspostToFacebook(photoItem);
       const posted = {
-        ...item,
-        postedAt: now.toISOString(),
-        platformPostId: result.id,
-        url: result.url,
-        ...(fallback ?? {}),
+        ...base,
         ...(facebook ? { facebookPostId: facebook.id, facebookUrl: facebook.url } : {}),
         ...(facebookError ? { facebookError: sanitizeLastError(facebookError) } : {}),
       };
-      await writeFile(path.join(postedDir, entry.file), JSON.stringify(posted, null, 2) + '\n');
-      await rm(entry.full);
+      // Never thrown: the post is live, and the catch below would queue it again.
+      if (willCrosspost) {
+        await writePosted(posted).catch((err) => console.error(`social-poster: could not add the Facebook result to ${entry.file}: ${err.message ?? err}`));
+      }
       console.log(`social-poster: posted ${entry.file} -> ${result.url}`);
       outcomes.push({
         kind: OUTCOME.POSTED,
@@ -724,8 +833,7 @@ export async function main() {
       }
     }
   }
-
-  return finish(outcomes);
+  return {};
 }
 
 // Only auto-run as a CLI; tests import `main` and drive it directly.

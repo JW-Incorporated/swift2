@@ -6,11 +6,13 @@
 // the model selects and writes instead of searching. I/O lives in
 // ../prepare-draft-inputs.mjs.
 import { keywordsOf, textMatches } from '../../marjorie/lib/growth-coverage.mjs';
+import { hasOwnLane } from './reel-item.mjs';
 import { parseLessons } from './lessons.mjs';
 import { liveNewsSection } from './live-news.mjs';
 import { isNewsExtra } from './queue.mjs';
 import { assignBeatPhotos, buildPhotoLedger, eraAvailability } from './photo-ledger.mjs';
 import { refusedToday } from './rescue-marker.mjs';
+import { isStoryItem } from './story-item.mjs';
 
 export const DAY_MS = 86_400_000;
 /** Step 3 of the prompt: at this many queued/open items the calendar has runway — skip calendar drafting. */
@@ -110,7 +112,7 @@ function groupedForDay(items, day, news) {
   const byCampaign = new Map();
   for (const { ref, data } of items) {
     if (typeof data?.scheduledAt !== 'string' || data.scheduledAt.slice(0, 10) !== day) continue;
-    if (isNewsExtra(data) !== news) continue;
+    if (isNewsExtra(data) !== news || hasOwnLane(data)) continue; // a reel or a carousel never fills a photo beat
     const key = data.campaign ?? ref;
     if (!byCampaign.has(key)) byCampaign.set(key, { campaign: data.campaign ?? null, platforms: [], where: ref });
     byCampaign.get(key).platforms.push(data.platform);
@@ -165,7 +167,7 @@ export function recentRejections(closedPrs, nowMs, days = 14) {
  * booking announcement landed inside `hours`), so the two halves never list it twice.
  */
 export function uncoveredEvents(intakeIssues, socialItems, nowMs, { hours = EVENT_WINDOW_HOURS, scheduled = [] } = {}) {
-  const coveredBy = (text) => socialItems.some(({ data }) => textMatches(`${data?.body ?? ''} ${data?.campaign ?? ''} ${data?.why ?? ''}`, keywordsOf(text)));
+  const coveredBy = (text) => socialItems.some(({ data }) => !isStoryItem(data) && textMatches(`${data?.body ?? ''} ${data?.campaign ?? ''} ${data?.why ?? ''}`, keywordsOf(text)));
   const events = (intakeIssues ?? [])
     .filter((i) => /^intake:/i.test(i.title ?? '') && Date.parse(i.createdAt) >= nowMs - hours * 3_600_000)
     .map((issue) => ({

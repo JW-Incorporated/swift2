@@ -9,7 +9,7 @@
 // content. A checkout that does hold the real bytes of a video (up to 8MB) is
 // hashed in chunks rather than read whole.
 import { createHash } from 'node:crypto';
-import { closeSync, openSync, readFileSync, readSync, statSync } from 'node:fs';
+import { closeSync, openSync, readFileSync, readSync, realpathSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 export const CHUNK_HASH_OVER_BYTES = 1024 * 1024;
@@ -17,12 +17,17 @@ export const CHUNK_HASH_OVER_BYTES = 1024 * 1024;
 /**
  * `readMedia` for `mediaDigest`, rooted at `<root>/apps/web/public`: a Buffer
  * for a small file, `{ sha256 }` for a file over CHUNK_HASH_OVER_BYTES, null
- * when the file cannot be read. Both shapes digest identically.
+ * when the file cannot be read or is not under apps/web/public/social. Both shapes digest identically.
  */
 export function mediaReader(root, { chunkOverBytes = CHUNK_HASH_OVER_BYTES } = {}) {
   return (media) => {
+    const folder = path.join(root, 'apps', 'web', 'public', 'social');
     const full = path.join(root, 'apps', 'web', 'public', media);
+    const inside = (base, file) => file.startsWith(base + path.sep);
+    // The path comes from the item, and this runs before anything else about it is checked.
+    if (!inside(folder, full)) return null;
     try {
+      if (!inside(realpathSync(folder), realpathSync(full))) return null; // a link out of the folder
       if (statSync(full).size <= chunkOverBytes) return readFileSync(full);
       const hash = createHash('sha256');
       const chunk = Buffer.allocUnsafe(1024 * 1024);

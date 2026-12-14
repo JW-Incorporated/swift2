@@ -88,7 +88,16 @@ repo secrets `IG_ACCESS_TOKEN`, `IG_BUSINESS_ACCOUNT_ID`. X posts can carry
 images too (as of 2026-08-11, WS1+WS5 — up to 4, uploaded via the v1.1 media
 endpoint in `scripts/social/lib/platforms.mjs`).
 
-**Video (owner decision 2026-12-02, `docs/decisions.md`, issue #7318): allowed
+**Reels (2026-12-13) are a separate path: one item for Instagram, Facebook and
+TikTok, with our own music, its own daily slot and its own records. Built and
+switched off: [`reels.md`](reels.md).** A posted reel is not a photo post: it
+does not use the photo slot, count in a pair or get the Facebook cross-post below.
+
+**Carousels of archive stories (2026-12-13) use the same path with a slot of their
+own, and are switched off too: [`carousels.md`](carousels.md). So do daily stories,
+gone after 24 hours: [`stories.md`](stories.md).**
+
+**Silent library video (owner decision 2026-12-02, `docs/decisions.md`, issue #7318): allowed
 on Instagram and X; the poster can send one, nothing can queue one yet.** The rules: only our own silent render of
 the live site, never downloaded or re-uploaded official or broadcast footage
 and never music; a video is a library asset
@@ -210,6 +219,11 @@ image. The same-picture guard and the posted-image ledger read a video item by
 its poster, and the Discord approval brief shows the poster under a
 "VIDEO, N s" line that links the `.mp4`.
 
+**The Instagram record is written before the Facebook step (2026-12-13).** Until
+the Page answers, the record says in `facebookError` that the run stopped there,
+so a run killed at that moment cannot post to Instagram again. The ledger is
+pushed for a cancelled post step too.
+
 **Facebook Page cross-posting (2026-07-17):** every Instagram post also
 posts to the linked Facebook Page's own feed as a genuinely separate post —
 the Graph API has no "also share to Facebook" flag for automated posts, so
@@ -293,6 +307,15 @@ Usage page shows whether the monthly post cap was hit. If permissions were
 Read-only, fix them AND regenerate the access token — an existing token keeps
 the scope it was minted with.** That is a founder action (credential
 surface), never an agent's.
+
+**Who hears of a failure (since 2026-12-13).** After each run the poster lists
+what failed, and `scripts/watchdog/post-failure-alert.mjs` posts every new
+failure once in the owner's channel, with the piece and the reason. If neither
+Discord nor mail takes it, the next run says it again. The issue
+"Watchdog: a social post permanently failed" remembers what was said. It closes
+itself after a run without a failure, but not while a stuck piece is still in
+the queue, and never because of a run that was frozen, skipped or crashed.
+Closing the issue does not mean the piece went out: a failed piece stays unsent.
 
 **It was never X-only.** The twelfth item in `social/failed/` is
 `2026-07-27-all-too-well-scarf-metaphor-ig.json` — a real Instagram post

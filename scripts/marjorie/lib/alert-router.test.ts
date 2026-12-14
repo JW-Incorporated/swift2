@@ -43,6 +43,10 @@ describe('matchAlertTitle', () => {
     ['Watchdog: knowledge engine current-tier data is stale', 'knowledge-stale'],
     ['Watchdog: news pipeline holding every new item', 'news-pipeline-holding'],
     ['Watchdog: Facebook Page cross-post keeps failing', 'facebook-crosspost-failing'],
+    ['Watchdog: the format planner needs a look', 'format-planner'],
+    ['Watchdog: the reel planner needs a look', 'reel-planner'],
+    ['Watchdog: the format planner check itself fails', 'format-planner'],
+    ['Watchdog: the reel planner check itself fails', 'reel-planner'],
   ];
 
   it.each(cases)('matches %s -> %s', (title, key) => {
@@ -77,6 +81,7 @@ describe('matchAlertTitle', () => {
       'Watchdog: push dispatch heartbeat unknown',
       'Watchdog: nothing posted to social in over 48h',
       'Watchdog: social posting-gap check could not run',
+      'Watchdog: who may approve a social post was changed',
     ]);
 
     // Static titles only: `[^"$]` drops the two interpolated (`${WF}`,

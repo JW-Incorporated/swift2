@@ -28,6 +28,10 @@ import { SOCIAL_APPROVERS } from './approvers.mjs';
 import { approvalStatus, NEWS_EXTRA_SLOT } from './queue.mjs';
 import { creditsMatch, isBlockedPhotoEntry } from './photo-library.mjs';
 import { validateVideoItem } from './video-item.mjs';
+import { hasOwnLane, isReelItem, validateReelItem } from './reel-item.mjs';
+import { validateCarouselItem } from './carousel-item.mjs';
+import { isStoryItem, validateStoryItem } from './story-item.mjs';
+import { madeByIssues } from './made-by.mjs';
 
 /** Platforms the poster can actually publish to (post-queue.mjs's postOne). */
 export const PLATFORMS = ['x', 'instagram'];
@@ -401,6 +405,9 @@ export function isPlausibleCritiqueTotal(value) {
  * afterward — a permanent per-target deadlock, not a security hole.
  */
 export function findCritiqueIssues(item, { activeLessonIds = [] } = {}) {
+  // Before the exemption below: not even an approved photo may carry it.
+  const planned = madeByIssues(item);
+  if (planned) return planned;
   // A v4 tree-auto stamp is Tree approving its own draft — no human has
   // looked, so it must NEVER buy the "already approved" exemption: a tree-auto
   // draft still has to clear the full critique rubric like any unstamped one.
@@ -501,11 +508,16 @@ export function findCritiqueIssues(item, { activeLessonIds = [] } = {}) {
  * check-drafts.mjs's complementary draft-time gate; this one only answers
  * "can the platform API accept this at all".
  */
-export function validateQueueItem(item, { activeLessonIds = [] } = {}) {
+export function validateQueueItem(item, { activeLessonIds = [], file } = {}) {
   const findings = [];
 
   if (item === null || typeof item !== 'object' || Array.isArray(item)) {
     return ['not a JSON object'];
+  }
+  // A reel, a carousel and a story have shapes of their own: several targets, no platform.
+  if (hasOwnLane(item)) {
+    const status = item.approval === undefined ? { ok: true } : approvalStatus(item, { approvers: SOCIAL_APPROVERS });
+    return [...(isReelItem(item) ? validateReelItem : isStoryItem(item) ? validateStoryItem : validateCarouselItem)(item, { file }), ...findCritiqueIssues(item, { activeLessonIds }), ...(status.ok ? [] : [`approval: ${status.reason}`])];
   }
 
   // --- platform -----------------------------------------------------------

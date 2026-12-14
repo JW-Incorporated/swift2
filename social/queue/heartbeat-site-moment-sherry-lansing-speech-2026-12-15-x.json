@@ -1,0 +1,58 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "evermore-inglewood-2023-4-ig191",
+  "media": [
+    "/social/library/photos/taylor-evermore-inglewood-2023-4-ig191.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_Evermore_Era_Set_(53109827795).jpg",
+  "altText": [
+    "Taylor Swift in a mustard-yellow dress, seen large on the stadium screen above a blue forest-lit stage, during the evermore set of the Eras Tour, Inglewood 2023."
+  ],
+  "scheduledAt": "2026-12-15T22:00:00Z",
+  "campaign": "heartbeat:site-moment:sherry-lansing-speech:2026-12-15",
+  "body": "i sat up straighter reading this one!! Taylor took the Sherry Lansing Leadership Award on Dec. 2 and said it plainly: \"a woman experiencing extended success is still viewed as quite suspicious\" 💗\n\nhttps://www.longlivets.com/story/showgirl-sherry-lansing-award-speech?utm_source=x&utm_medium=social&utm_campaign=heartbeat",
+  "why": "Calendar 2026-12-15 beat: site moment, the Sherry Lansing Leadership Award speech (the speech, not the award; announcement shipped 11-24). Facts all from the linked story showgirl-sherry-lansing-award-speech (supabase/seed/content/the-life-of-a-showgirl.mjs; The Hollywood Reporter, Lexy Perez, Dec. 2, 2026; Billboard, Katie Atkinson, Dec. 2, 2026): award accepted Dec. 2, 2026 at THR's Women in Entertainment gala; quote verbatim off that record. Intake #7421 is the sourcing record. Photo is the precomputed beat pick (evermore set, Eras Tour Inglewood 2023), viewed via fetch-photo: Taylor on the screen, matches alt; it is not from the gala and the caption claims nothing about it. No share hook forced: a speech quote has no honest one. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Fills the 12-15 site-moment slot with the speech itself: a first-person feeling, then her exact line, the award and the date. The photo is a real credited shot of Taylor but not from the gala, so it supports rather than carries the post.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1,
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-14T11:05:56.008Z",
+      "bodyHash": "sha256:7f772f791e0e47763040bcc48fb1161fcfb32029aad3a12107a87dc5eabc4b03",
+      "sig": "49298d147e04623dc4af7e1d910a45860a3e891095edf18028094c492d7a78e7"
+    }
+  },
+  "approval": {
+    "v": 4,
+    "kind": "tree-auto",
+    "by": "tree:auto",
+    "at": "2026-12-14T11:06:51.566Z",
+    "pr": 7754,
+    "message": "social-tree-approve run 49271850842",
+    "contentHash": "sha256:c0f2fed05146f17eeaeb96d31492bf7ac145adf39e63ed09643baa48b08d9ecf",
+    "mediaDigest": "sha256:da1b388ab5e59904aa46c94a40e8477734450af7e8c7ce84d696f36611cf9bd0",
+    "sig": "hmac-sha256:6b8b4a3b16b255652ec0788967806933d3fc0b385b18886f5287ee8b74303c9c"
+  }
+}

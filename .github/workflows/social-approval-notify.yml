@@ -29,14 +29,26 @@ on:
     # watchdog.yml's header note) and not already used by any other
     # workflow's cron (checked against every `cron:` in .github/workflows/).
     - cron: "7 18 * * *"
+  # One PR at its current head. social-draft-judge.yml starts it for a reel, a carousel or a story, whose message only
+  # counts for the commit that holds the judge's scores. A re-run of an older run cannot do this:
+  # it would name the old commit again.
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Number of the open PR to send the approval message for"
+        type: string
+        required: true
 
 permissions:
   pull-requests: write
   contents: read
 
 concurrency:
-  group: social-approval-notify-${{ github.event.pull_request.number || 'digest' }}
-  cancel-in-progress: true
+  # A run sends one message per post and must get to the end: cancelled halfway it would leave a part of
+  # the set. Two groups, because a waiting run is replaced by the next one in its group, and a push must
+  # never replace the message the judge asked for. A message sent twice is harmless.
+  group: social-approval-notify-${{ github.event_name }}-${{ github.event.pull_request.number || inputs.pr || 'digest' }}
+  cancel-in-progress: false
 
 jobs:
   notify-new:
@@ -105,7 +117,8 @@ jobs:
             first=0
             gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/$f?ref=$SHA" \
               | jq --arg file "$f" \
-                '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason}' \
+                '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason, extraSlot, reelId, pieceId, targets, timing, expiresAt, video, onScreenText, slides, sources, claims}' \
+              | jq 'if .mediaKind == "reel" or .mediaKind == "carousel" or .mediaKind == "story" then with_entries(select(.value != null)) else del(.reelId, .pieceId, .targets, .timing, .expiresAt, .video, .onScreenText, .slides, .sources, .claims) end' \
               >> /tmp/drafts.json
           done <<<"$QUEUE_FILES"
           echo "]" >> /tmp/drafts.json
@@ -155,7 +168,7 @@ jobs:
             --facebook-crosspost "${{ secrets.FB_PAGE_ID != '' }}"
 
   digest:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -169,6 +182,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          ONLY_PR: ${{ inputs.pr }}
         run: |
           set -euo pipefail
           # Only PRs targeting main, open, that touch social/queue/** — the
@@ -176,6 +190,10 @@ jobs:
           # declines. `gh pr list` alone can't filter by changed path, so
           # each candidate's files are checked individually below.
           OPEN=$(gh pr list --repo "$REPO" --base main --state open --limit 200 --json number,url,headRefOid,headRefName --jq '.[] | [.number, .url, .headRefOid, .headRefName] | @tsv')
+          if [ -n "$ONLY_PR" ]; then
+            OPEN=$(awk -F '\t' -v pr="$ONLY_PR" '$1 == pr' <<<"$OPEN")
+            [ -n "$OPEN" ] || { echo "::error::no open PR with that number against main" >&2; exit 1; }
+          fi
           echo "$OPEN" > /tmp/open-prs.tsv
           # `hashFiles()` only sees paths under GITHUB_WORKSPACE, not /tmp —
           # a step output is what actually gates the next step correctly.
@@ -208,7 +226,8 @@ jobs:
               first=0
               gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/$f?ref=$SHA" \
                 | jq --arg file "$f" \
-                  '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason}' \
+                  '{file: $file, platform, body, scheduledAt, campaign, mediaCredit, media, mediaKind, altText, why, lane, approval, critique, singlePlatformReason, extraSlot, reelId, pieceId, targets, timing, expiresAt, video, onScreenText, slides, sources, claims}' \
+                | jq 'if .mediaKind == "reel" or .mediaKind == "carousel" or .mediaKind == "story" then with_entries(select(.value != null)) else del(.reelId, .pieceId, .targets, .timing, .expiresAt, .video, .onScreenText, .slides, .sources, .claims) end' \
                 >> /tmp/digest-drafts.json
             done <<<"$QUEUE_FILES"
             echo "]" >> /tmp/digest-drafts.json
@@ -218,7 +237,7 @@ jobs:
             # poll job's next merge pass). A drifted stamp is re-briefed
             # here too — this digest is the only fresh brief a PR whose
             # drift touched no social/queue/** path (image bytes) ever gets.
-            FILTER_OUT=$(node scripts/social/filter-already-stamped.mjs /tmp/digest-drafts.json --pr "$PR" --head "$SHA")
+            FILTER_OUT=$(node scripts/social/filter-already-stamped.mjs /tmp/digest-drafts.json --pr "$PR" --head "$SHA" --head-ref "$HEAD_REF")
             echo "$FILTER_OUT"
             if printf '%s' "$FILTER_OUT" | grep -q 'already-stamped: all drafts filtered'; then
               continue
@@ -238,7 +257,7 @@ jobs:
       # stale-draft sweep, scripts/social/retire-stale-drafts.mjs) is an
       # explained housekeeping close, not a silent one.
       - name: Flag social-draft PRs closed unmerged with no reject reason
-        if: always()
+        if: always() && github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

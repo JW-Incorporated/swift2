@@ -7,6 +7,92 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-14 — The owner accepts the approval plan for reels, carousels and stories
+
+**Decision (the owner, in chat, 2026-12-14: "yes, but I want you to make approving easy for me by showing me them directly").** `REEL_PLAN_ACCEPTED` is `true`. The owner approves the first five reels, three carousels and five stories himself; after that Tree's workflow may approve that format.
+
+- **Shown directly.** The message to approve holds the video or the pictures themselves, with the whole caption. He never has to open a PR or a link to judge a piece. A ✅ on anything else does not count.
+- **This alone sends nothing.** The kinds (`media.allowedKinds`), the lanes and the planners are still off. They follow `docs/social/switching-on.md`, and the owner's yes to the look and the music of the reels is still open.
+
+```text
+approval-values: {"REEL_PLAN_ACCEPTED":true,"OWNER_APPROVES_FIRST":{"reel":5,"carousel":3,"story":5},"REEL_APPROVERS":["discord:338508192755482626"],"SOCIAL_APPROVERS":["discord:338508192755482626","discord:1421545239650238555"]}
+```
+
+---
+
+## 2026-12-13 — Daily stories: one a day, late means never, and doubt is never a second send
+
+**Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A daily story is one drawn still for one UTC day, sent by the reel lane after everything else, with its own switch (`SOCIAL_STORIES_ENABLED`).
+
+- **Never late.** "On this day" is planned for 08:00 to 12:00 UTC and ends at 16:00 UTC; "this or that" is planned for 08:00 to 20:00 UTC and ends at midnight UTC. That holds also when it was approved and only had to wait. The hours are chosen so that Americans see it on the right day.
+- **Doubt is never a second send, and never "posted".** A story has no caption to look for, so a story made since the planned time counts as ours, with a note that says so. If nobody can say until the day is over, it is recorded as "could not be confirmed" and raises the poster's failure alert. A lost story costs less than a double one.
+- **Instagram only to start.** Instagram may copy stories to the Facebook Page by itself; Meta's documentation does not say. The first live story shows it.
+- **A day to approve it.** A story is refused when it is drafted later than 26 hours before its end, or judged later than 24 hours before, so that the owner's message is there a whole day earlier.
+- **Open, for the owner:** whether he accepts the approval plan below. Five a week need five approvals.
+
+Details: `docs/social/stories.md`.
+
+---
+
+## 2026-12-13 — Carousels and stories: the reel's approval plan, counted per format (proposed, switched off)
+
+**Decision (the owner's coordinator, reversible; the owner has not accepted the plan).** The plan for reels below also holds for carousels, and for daily stories once they are built: the owner approves only on a message that shows exactly what will be posted, and the first ones of each format he approves himself. **Five reels, three carousels, five stories**, counted apart, because with one shared count five reels would open carousels he never saw. One constant, `REEL_PLAN_ACCEPTED`, still switches all of it, and it is `false`. Details: `docs/social/reels.md`, `docs/social/carousels.md`.
+
+- **A carousel's stamp signs the message and the hash of every picture,** in order.
+- **A carousel that backs a big claim with quotes is always the owner's,** also after the first three.
+
+```text
+approval-values: {"REEL_PLAN_ACCEPTED":false,"OWNER_APPROVES_FIRST":{"reel":5,"carousel":3,"story":5},"REEL_APPROVERS":["discord:338508192755482626"],"SOCIAL_APPROVERS":["discord:338508192755482626","discord:1421545239650238555"]}
+```
+
+---
+
+## 2026-12-13 — Reels: how one would be approved (proposed, switched off), and the values the watchdog guards
+
+**Decision (Claude, reversible; the owner has not accepted the plan).** A reel can be approved only with the owner's ✅ on its own Discord message, the one that holds its video. The first five he approves himself; after that Tree's workflow may too. Until he accepts, `REEL_PLAN_ACCEPTED` is `false` and no reel can be approved by anyone. Details: `docs/social/reels.md`.
+
+- **A stamp of its own (v5).** It signs the message and the hash of the video on it, so a posted record shows how it was approved. Photos keep their stamps.
+- **One founder only.** Photos still accept both ids.
+- **The line below is read by a machine:** `scripts/watchdog/approval-policy-check.mjs` compares it with the code every day, and a test does so in every PR. Changing a value means a new entry with a new line.
+
+```text
+approval-values: {"REEL_PLAN_ACCEPTED":false,"OWNER_APPROVES_FIRST":5,"REEL_APPROVERS":["discord:338508192755482626"],"SOCIAL_APPROVERS":["discord:338508192755482626","discord:1421545239650238555"]}
+```
+
+**What this does not do.** These are constants, so any merged PR can change them, for photos as for reels. The check makes that loud within a day; it does not prevent it, and a PR that also edits the line above is not caught. **Alternatives considered:** a required review on these files (rejected: one for the whole repo is more than this needs).
+
+---
+
+## 2026-12-13 — Carousels: drawn slides in Git LFS, words copied from the archive, the reel lane sends them
+
+**Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A carousel is 5 to 8 typographic slides. A fact slide copies a confirmed archive story word for word, and that is checked again right before sending. The reel lane sends it, with its own switch (`SOCIAL_CAROUSEL_ENABLED`), record names and weekly limit; a photo or a reel in the same run always goes first.
+
+- **Slides are in Git LFS, unlike reels.** About 80 MB a year, on the host every photo post already uses. An LFS object cannot be deleted alone, which was the reason against it for 4 GB a year of video.
+- **The era art is a backdrop here.** The ban of 2026-08-12 is on a bare era tile as the whole picture. It stays.
+- **A handled withdrawal is written in `social/withdrawn-handled.json`,** because posted records are append-only.
+- **Open, for the owner:** who approves a carousel, as for reels.
+
+Details: `docs/social/carousels.md`.
+
+---
+
+## 2026-12-13 — Reels: the video lives in a GitHub release, and the record key is piece + platform
+
+**Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A finished reel is an asset of the release `social-reels`, deleted 30 days after upload. The queue item holds its SHA-256, which the approval signs and the poster checks before it sends the bytes.
+
+- **One item, several platforms.** A reel has `targets` and no `platform`, so the pair rule of 2026-09-10 does not touch it. Every platform has its own record file, written once when the outcome is final. What is still open (a retry, an unclear publish) is kept in `social/reel-state/` on the `social-ledger` branch only, because records on `main` are append-only. The queue file holds no outcomes, because the rolling state PR can bring back an older copy of it.
+- **Own slot.** One a day per platform, in `social/strategy-params.json`; the code refuses more than two.
+- **Waiting.** News keeps the 48-hour rule. A dated piece ends on its date. Any other piece may wait 14 days for a slot, so its signed approval also lives that long. The photo rule of 48 hours is unchanged.
+- **Unclear is never resent.** The platform is asked first; if it cannot say, a person looks.
+- **TikTok stays in the poster job,** in a run of its own of at most 9 minutes. A second job would write the same ledger at the same time.
+- **The broad token is not in the poster's environment.** A separate process reads `SOCIAL_FREEZE` with it and answers yes or no. The checkout still keeps it on the runner's disk for the pushes.
+- **Two switches, both off:** `SOCIAL_VIDEO_ENABLED` and `reel` in `media.allowedKinds`.
+- **Open, for the owner:** who approves a reel. Tree's approval workflow refuses them until he decides.
+
+**Why a release.** Free, public, no limit on downloads, and a file can be deleted. **Alternatives considered:** Git LFS as for photos (an object can only be removed by GitHub support or by deleting the repo, so 4 GB a year would stay for good); Vercel Blob or Supabase storage (a new secret in the poster, and a bill); plain git (worst of all). **Cost:** none; about 400 MB is kept at any time at 10 videos of 8 MB a week. Full behaviour: `docs/social/reels.md`.
+
+---
+
 ## 2026-12-13 — Social growth engine: video first, more formats, more places (amends 2026-12-02 and 2026-08-11)
 
 **Decision (owner).** Build fully automated social content at a set weekly volume: short videos that show off the site, posts that link old stories to new ones, the newest and the archive stories, on Instagram, Facebook and TikTok, and posts in popular Facebook groups. Plan: `docs/specs/2026-12-13-social-growth-engine.md`.
@@ -86,6 +172,24 @@ Format: date, decision, why, alternatives considered, who approved.
 - **A debunked rumour is dimmed to 0.85, not 0.75.** The old value put its soft text below 4.5:1 on the reputation, folklore and TTPD themes, in the reader as well as on the new pages.
 
 **Why.** The owner's 2026-12-12 go-ahead: every era and every story gets its own indexable, shareable page. **Not checked:** the Vercel plan's function allowance (spec §7). A crawler fetching every page daily adds about 25,000 invocations a month.
+
+## 2026-12-13 — Stories and carousels choose themselves, and one workflow opens all planner drafts
+
+**Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** `social-format-planner.yml` chooses a daily story and a weekly carousel without a language model, and opens one draft PR per piece, also for the reels of the reel planner. At most 4 reels, 1 carousel and 5 stories a week. It is off, and opens nothing before the owner accepts the plan in `docs/social/reels.md`.
+
+**Why one PR per piece, opened the day before.** One refused piece must not hold back another. Opened earlier, the daily clean-up would close a draft before its approval time is over; later, the owner has less than a day.
+
+**Why not a question on every empty day.** A first version did that: 40 of 51 stories were nearly the same question. Now at most two a week, and an empty day stays empty.
+
+**Why no ledger.** The names of the draft branches, also of closed PRs, already say what was made and refused. A list on `main` would need a PR of its own every day.
+
+## 2026-12-13 — A piece the planner made needs no self-critique, but always the judge
+
+**Decision (Claude, reversible; not the owner's).** A reel, a carousel or a daily story may come without Tree's self-critique if it says openly that a script made it: `madeBy: "planner"`. Then the record of the independent judge, on exactly this content and with every score at the bar, is required in the draft check on the way to an approval, for every stamp (Tree's and the owner's), for the merge and for the post. A missing `SOCIAL_JUDGE_KEY` refuses it too.
+
+**Why.** The critique asks the drafter to score its own work. A script has no opinion, so the scores would be invented, and an invented score is worse than none. The judge reads the piece either way.
+
+**How it holds.** `scripts/social/lib/made-by.mjs`. The judge's signature is checked where a stamp is written, so `social-approval-poll.yml` now gets the judge's key as well. The approval signs the field and the judge's record, and every later reader of an approval asks for the record again. A planner's piece that carries scores of its own is refused. **Photos do not change:** the critique rule stays, and a photo with the field is refused.
 
 ## 2026-12-13 — TikTok becomes a channel: policy and crisis stop for @long.live.taylor2
 

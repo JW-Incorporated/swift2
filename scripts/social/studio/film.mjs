@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { LIMITS, within } from './limits.mjs';
+import { LoadError, settled } from './loads.mjs';
 import { arrivalFault, deadPhoto, photoFault } from './page-check.mjs';
 import { STAGE, openStage } from './stage.mjs';
 import { ERA_LABELS } from './vocabulary.mjs';
@@ -111,6 +112,14 @@ function createDirector(stage, recorder) {
   return director;
 }
 
+/** The error for a dead photo. One whose host says it is not there, or not for us, will not come at a second try either. */
+export function deadPhotoError(src, { lost, item }) {
+  const message = deadPhoto(src, { lost, item });
+  return /^it answered 4(?!08|29)/.test(lost.get(src) ?? '')
+    ? new Error(message)
+    : new LoadError(message);
+}
+
 /** Films `scene` into `dir`, or returns the film already there. */
 export async function filmScene(
   browser,
@@ -136,8 +145,7 @@ export async function filmScene(
       const next = Math.round((count * 1000) / STAGE.fps);
       const broken = await stage.step(next - clock);
       clock = next;
-      if (broken.length)
-        throw new Error(deadPhoto(broken[0], { lost: stage.lost, item: scene.item }));
+      if (broken.length) throw deadPhotoError(broken[0], { lost: stage.lost, item: scene.item });
       await stage.shoot(path.join(dir, frameName(count - 1)));
       if (count % AUDIT_EVERY === 1)
         audit.push({
@@ -157,13 +165,13 @@ export async function filmScene(
     });
     if (scene.dateOnly)
       await stage.page.evaluate((names) => window.studio.dateOnly(names), ERA_LABELS);
-    await scene.prepare?.(stage.page);
-    await stage.page.evaluate(() => window.studio.settle());
+    await scene.prepare?.(stage.page, stage);
+    await settled(stage.page);
     const photo = scene.photo ? await stage.page.evaluate(photoFault, scene.photo) : null;
     if (photo)
-      throw new Error(
-        photo.src ? deadPhoto(photo.src, { lost: stage.lost, item: scene.item }) : photo,
-      );
+      throw photo.src
+        ? deadPhotoError(photo.src, { lost: stage.lost, item: scene.item })
+        : new Error(photo);
     await stage.freeze();
     await scene.play(createDirector(stage, recorder));
     if (scene.ends) {

@@ -24,7 +24,8 @@ import { nightBus } from './scores/night-bus.mjs';
 import { shed } from './scores/shed.mjs';
 import { transposed } from './vary.mjs';
 
-export const TRACKS = Object.freeze({
+/** Open on purpose: the planner adds its own tracks (planner/music.mjs). */
+export const TRACKS = {
   glasshouse: {
     title: 'Glasshouse',
     mood: 'bright, fast, joyful',
@@ -64,7 +65,7 @@ export const TRACKS = Object.freeze({
     room: 2.8,
     marks: { hook: 0, drop: 8, build: 14, bloom: 16, end: 20 },
   },
-});
+};
 
 /** Seconds per beat at a given video rate. */
 export const beatSeconds = (track, fps = 30) => track.framesPerBeat / fps;

@@ -19,7 +19,7 @@ picking a winner.
   schedules. The old Claude desk-routine fleet has **0 enabled triggers** as
   of 2026-09-06; its work is retired or superseded by Actions callers such as
   the four quality-and-integrity workflows listed below.
-- **Manual-only: 12 workflows**, `workflow_dispatch` and nothing else, badged
+- **Manual-only: 14 workflows**, `workflow_dispatch` and nothing else, badged
   **MANUAL** below. They never fire by themselves and are **not** counted as
   scheduled routines; most sit behind a typed confirmation because they spend
   money, call a vision model, or delete something live. Indexed anyway,
@@ -153,7 +153,7 @@ check** → Vercel production deploy → latest `db-migrate.yml` run on `main`
 checks → Karen CIE ticket-filing freshness (`STALE_DAYS=9`) → `scripts/ops/normalize-desk-labels.mjs --apply` (keeps only the newest `desk:*` label on any open issue carrying 2+, so re-routes never read as `ambiguous`) → work-ownership →
 Karen post-repair confirmation → news-worker rotation confirmation →
 content-lane liveness (`vault/`, 36h) → Facebook export freshness →
-knowledge-engine freshness. Those two confirmations are expired scaffolding
+knowledge-engine freshness. The reel engine alarm (`check-social-engine.mjs`, `docs/social/results.md`) runs after the Facebook cross-post alarm; it also says so when nobody has read the Meta key's end date for three days. Two more alarms sit in `social-poster.yml` itself: failed posts (`post-failure-alert.mjs`) and an emergency stop that cannot be read (`freeze-read-alert.mjs`). Those two confirmations are expired scaffolding
 still firing daily — see [the review](automation/review-2026-08-31.md#rec-5).
 
 ### Founder communications (1)
@@ -178,15 +178,19 @@ displace one of those, not add a third.
 These three are the clearest illustration of the two-tier model: each is the
 deterministic detector for a desk that supplies the judgment.
 
-### Social (5 automatic + 3 manual)
+### Social (6 automatic + 3 manual)
 
 | Workflow | Trigger | LLM | Mutates | Docs |
 |---|---|---|---|---|
 | [`social-poster.yml`](../.github/workflows/social-poster.yml) | **every 30 min** | no | **posts live to X, Instagram, Facebook**; commits queue state | header (the `social-ledger` dedupe design) + [`agents/growth.md`](agents/growth.md) |
 | [`social-draft-judge.yml`](../.github/workflows/social-draft-judge.yml) | a `tree/draft/*` PR touching `social/queue/` (`pull_request_target`), or a dispatch on main with `pr` | yes (judge + one rewrite) | commits signed `critique.judge` records to the draft branch, comments scores, dispatches `social-tree-approve.yml` on a clean pass | header + [`social/pipeline.md`](social/pipeline.md) § How the independent judge starts; both entry points pass the `resolve` job (`scripts/social/judge-target.mjs`) |
 | [`social-judge-sweep.yml`](../.github/workflows/social-judge-sweep.yml) | **every 15 min** (clock-dispatched) | no | dispatches `social-draft-judge.yml` with `pr` for open drafts nobody judged, at most 3 per sweep; first adds the `social-draft` label to any Tree draft with queue files that lacks it (#7394) | header; exists because GitHub stopped starting `pull_request_target` runs here (#7355) |
-| [`growth-snapshot.yml`](../.github/workflows/growth-snapshot.yml) | daily 11:05 | no | commits `social/metrics/*.json` for the brief's Growth bullet | header |
+| [`growth-snapshot.yml`](../.github/workflows/growth-snapshot.yml) | daily 11:05 | no | commits `social/metrics/**`: followers for the brief's Growth bullet, the numbers of each post, and the reel mix and health files | header; `docs/social/results.md` |
 | [`social-video-render.yml`](../.github/workflows/social-video-render.yml) | Sun 09:14, or manual with item ids | no | opens one PR (branch `social/video-render`, not auto-merged) adding library videos, their poster stills (Git LFS) and `social/library/videos.json` entries; **posts nothing** | header + [`social/pipeline.md`](social/pipeline.md) § Video; main only, ids reach the script through `env:` and a strict pattern; retire when video posting is switched off for good |
+| [`social-reel-planner.yml`](../.github/workflows/social-reel-planner.yml) | daily 08:52 and by the home clock, or manual (`plan` by default; `rehearse` makes one reel and only uploads it) | no | makes at most one reel a day and four a week and hands it over as the artifact `reels-<run id>`; **posts and queues nothing** | header + [`social/reel-planner.md`](social/reel-planner.md); off until the repo variable `SOCIAL_REEL_PLANNER_ENABLED` is `true`, and makes nothing while no reel may become a draft ([`social/switching-on.md`](social/switching-on.md)) |
+| [`social-reel-rehearsal.yml`](../.github/workflows/social-reel-rehearsal.yml) | **MANUAL** | no | **posts nothing**; runs one reel through its whole path, with `upload` also up to the last step before publishing on each platform | header + [`social/reels.md`](social/reels.md) § Rehearsal; main only; retire when reels are switched off for good |
+| [`social-audio-search.yml`](../.github/workflows/social-audio-search.yml) | **MANUAL** | no | **posts nothing**; asks Instagram which songs of its licensed library our account may put on a reel | header; main only; retire when the question is answered |
+| [`social-format-planner.yml`](../.github/workflows/social-format-planner.yml) | daily 09:17 and again 11:47, and the home clock; after each `social-reel-planner` run; or manual (`rehearse` by default: only uploads the pictures) | no | one draft PR per daily story, carousel or reel (`tree/draft/*`, not armed); a reel's video goes into the public store; **posts and approves nothing** | header + [`social/format-planner.md`](social/format-planner.md); off until the repo variable `SOCIAL_FORMAT_PLANNER_ENABLED` is `true` and the owner accepted the plan |
 | [`social-tiktok-rehearsal.yml`](../.github/workflows/social-tiktok-rehearsal.yml) | **MANUAL** | no | nothing: checks the Zernio key and the TikTok account, uploads a test clip and runs the service's dry run; **cannot post** | header + [`social/tiktok.md`](social/tiktok.md); main only, no inputs; retire once the poster posts to TikTok regularly |
 | [`social-audit.yml`](../.github/workflows/social-audit.yml) | **MANUAL** | no | opens/refreshes one "IG media audit" issue (recommends, cannot delete) | header |
 | [`social-delete-media.yml`](../.github/workflows/social-delete-media.yml) | **MANUAL** | no | **deletes live IG/FB posts** | header — ⚠️ agents are forbidden to run this |

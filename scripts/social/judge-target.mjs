@@ -26,6 +26,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DRAFT_LABEL } from './lib/draft-prs.mjs';
 import { bodyHash } from './lib/judge-rubric.mjs';
+import { judgedContent } from './lib/reel-item.mjs';
 import { TREE_COMMIT_AUTHORS, TREE_PR_AUTHORS, buildMeta, ghApiJson, isTreeDraftRef, normalizePrNumber } from './tree-approve-gate.mjs';
 
 export const JUDGE_WORKFLOW = 'social-draft-judge.yml';
@@ -42,7 +43,7 @@ export function isMachineryCommit({ email, subject }) {
   return email === MACHINERY_EMAIL && MACHINERY_SUBJECT_RE.test(String(subject ?? ''));
 }
 
-const QUEUE_RE = /^social\/queue\/[A-Za-z0-9][A-Za-z0-9._-]*\.json$/;
+export const QUEUE_RE = /^social\/queue\/[A-Za-z0-9][A-Za-z0-9._-]*\.json$/;
 
 /**
  * May the judge run on this PR? Never ok on doubt: any failed requirement is `ok: false` with a
@@ -81,7 +82,7 @@ export function resolveTarget({ repo, pr, event = '', actor = '', ghApi = ghApiJ
   return { ok: true, reason: 'eligible', pr: n, headRef: m.headRef, headSha: m.headSha };
 }
 
-function listPages(ghApi, base, maxPages = 30) {
+export function listPages(ghApi, base, maxPages = 30) {
   const rows = [];
   for (let page = 1; page <= maxPages; page += 1) {
     const batch = ghApi(`${base}${base.includes('?') ? '&' : '?'}per_page=100&page=${page}`);
@@ -95,10 +96,10 @@ function listPages(ghApi, base, maxPages = 30) {
 /** True when the draft carries a judge record for its CURRENT body (the bodyHash judge-drafts.mjs writes). */
 export function hasCurrentJudgeRecord(item) {
   const judge = item?.critique?.judge;
-  return Boolean(judge) && typeof judge === 'object' && judge.bodyHash === bodyHash(item?.body);
+  return Boolean(judge) && typeof judge === 'object' && judge.bodyHash === bodyHash(judgedContent(item));
 }
 
-function readQueueItem(ghApi, repo, file, sha) {
+export function readQueueItem(ghApi, repo, file, sha) {
   try {
     const res = ghApi(`repos/${repo}/contents/${file}?ref=${sha}`);
     return JSON.parse(Buffer.from(String(res?.content ?? ''), 'base64').toString('utf8'));

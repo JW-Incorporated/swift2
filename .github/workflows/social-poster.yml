@@ -92,19 +92,13 @@
 # case — most 30-minute runs post something else fine) stays invisible to
 # it. The "Alert on a permanent post failure" step below closes that gap
 # directly, posting to #longlive-marjorie via scripts/watchdog/upsert-alert.sh
-# (falling back to email while `social`'s environment still lacks
-# DISCORD_MARJORIE_WEBHOOK_URL — see that step's own comment). This one
-# covers FAILURES only, independent of the deleted success email above:
-# `steps.post.outcome == 'failure'`, not a written SOCIAL_POSTER_NOTIFY
-# payload.
+# (falling back to email). This one covers FAILURES only, independent of the
+# deleted success email above.
 #
-# KNOWN GAP (Codex review, PR #4201): this step only ever calls `... open`,
-# never `close` — nothing here resolves the alert on a later successful run,
-# so a second, independent post failure after the first only comments on
-# the still-open issue (NOTIFY=0, no fresh Discord post) until someone or
-# something closes it. Per the spec, that's meant to be a Marjorie-ops
-# routine (M2, not built yet) actually handling and closing the alert, not
-# a second automated close call from here — tracked, not silently accepted.
+# CLOSED GAP (2026-12-13): the step only ever opened the alert, so issue #5622
+# stayed open for seven weeks and every later failure was a silent comment on
+# it. Now scripts/watchdog/post-failure-alert.mjs announces each new failure
+# once and closes the alert after a run without one.
 #
 # NOT chained via workflow_run off social-approval-poll (considered and
 # reverted, 2026-09-11, Tree Overhaul Wave 2 S2, Codex adversarial review
@@ -163,6 +157,7 @@ jobs:
     # restricted to `main` by a custom deployment-branch policy — no
     # `pull_request` workflow run on a branch can ever read it.
     environment: social
+    timeout-minutes: 75
     steps:
       # SOCIAL_FREEZE first, before anything at all (2026-08-12, PR #2039
       # review): while a founder holds the freeze, runs must be GREEN no-ops —
@@ -275,7 +270,9 @@ jobs:
             # overlay from the ledger for this dir this run" instead of
             # failing the whole step (and the run) closed.
             PATHS=""
-            for d in social/posted social/failed social/feedback; do
+            # social/reel-state exists on this branch only (reels still being sent
+            # or settled, docs/social/reels.md) and is never folded into main.
+            for d in social/posted social/failed social/feedback social/reel-state; do
               if git cat-file -e "FETCH_HEAD:$d" 2>/dev/null; then
                 PATHS="$PATHS $d"
               fi
@@ -316,17 +313,39 @@ jobs:
           IMAGE_GUARD_HOLD_DIR: ${{ runner.temp }}/image-guard-held
         run: node scripts/social/guard-image-reuse.mjs
 
+      # Answers the reel lane's question "is SOCIAL_FREEZE set right now?". The
+      # job token may not read variables (403), and the token that may is broad, so
+      # only this small process uses it: the post step does not get it in its
+      # environment. That is not full isolation. The checkout above keeps the same
+      # token on the runner's disk, because the three `git push` calls below have no
+      # other credentials (persist-credentials: false would break them), so code in
+      # the post step that went looking for it could still find it there.
+      - name: Start the freeze reader
+        if: steps.freeze.outputs.frozen != 'true'
+        env:
+          FREEZE_READER_DIR: ${{ runner.temp }}/freeze-reader
+          FREEZE_READ_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+        run: |
+          mkdir -p "$FREEZE_READER_DIR"
+          nohup node scripts/social/freeze-reader.mjs > "$RUNNER_TEMP/freeze-reader.log" 2>&1 &
+
       # Exits non-zero when a post permanently failed (2026-08-11) — see the
       # "Failure surfacing" note in the header. Writes its run report to
       # $SOCIAL_POSTER_REPORT, which the commit step below puts in the PR.
       - name: Post due queue items
         id: post
         if: steps.freeze.outputs.frozen != 'true'
+        # A hung call may not hold the poster for hours. The reel lane starts no
+        # platform after 15 minutes, and the slowest one needs less than 30.
+        timeout-minutes: 45
         env:
           SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
           SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
+          SOCIAL_CAROUSEL_ENABLED: ${{ vars.SOCIAL_CAROUSEL_ENABLED }}
+          SOCIAL_STORIES_ENABLED: ${{ vars.SOCIAL_STORIES_ENABLED }}
           SOCIAL_POSTER_REPORT: ${{ runner.temp }}/social-poster-report.md
           SOCIAL_POSTER_NOTIFY: ${{ runner.temp }}/social-poster-notify.json
+          SOCIAL_POSTER_PROBLEMS: ${{ runner.temp }}/social-poster-problems.json
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_KEY_SECRET: ${{ secrets.X_API_KEY_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
@@ -334,6 +353,10 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          # TikTok, for reels only (docs/social/reels.md). Empty until the owner adds it.
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          # Where the reel lane asks the reader above. A path, not a token.
+          FREEZE_READER_DIR: ${{ runner.temp }}/freeze-reader
           SOCIAL_APPROVAL_KEY: ${{ secrets.SOCIAL_APPROVAL_KEY }}
         # No GH_TOKEN here any more (docs/social/RULINGS-SOCIAL.md A2): the poster is now
         # the sole approval-enforcement point and reads only the `approval`
@@ -373,7 +396,7 @@ jobs:
       # push fails loudly (not silently) in the one case that would matter —
       # some out-of-band, non-fast-forward edit to social-ledger itself.
       - name: Push ledger update directly to social-ledger (no PR, no merge gate)
-        if: always() && (steps.post.conclusion == 'success' || steps.post.conclusion == 'failure')
+        if: always() && (steps.post.conclusion == 'success' || steps.post.conclusion == 'failure' || steps.post.conclusion == 'cancelled')
         run: |
           set -euo pipefail
           # `git commit-tree` needs a committer identity like any other commit
@@ -399,7 +422,18 @@ jobs:
           # poll.mjs's own pushLedgerRows already persists feedback rows the
           # moment it resolves them, independent of this workflow ever running.
           git add social/queue social/posted social/failed social/feedback
-          if git diff --cached --quiet -- social/queue social/posted social/failed; then
+          # The open reels as a tree id, here and on the ledger. Not staged in the
+          # real index: the fold-back below must never carry them into main.
+          SCRATCH_INDEX_DIR=$(mktemp -d)
+          stage_reel_state() {
+            GIT_INDEX_FILE="$1" git rm -r -f -q --cached --ignore-unmatch -- social/reel-state
+            if [ -n "$(ls -A social/reel-state 2>/dev/null)" ]; then GIT_INDEX_FILE="$1" git add social/reel-state; fi
+          }
+          GIT_INDEX_FILE="$SCRATCH_INDEX_DIR/reels" git read-tree --empty
+          stage_reel_state "$SCRATCH_INDEX_DIR/reels"
+          REELS_NOW=$(GIT_INDEX_FILE="$SCRATCH_INDEX_DIR/reels" git ls-files -s)
+          REELS_BEFORE=$(git ls-tree -r "origin/$LEDGER_BRANCH" -- social/reel-state 2>/dev/null | sed 's/ blob / /; s/\t/ 0\t/' || true)
+          if git diff --cached --quiet -- social/queue social/posted social/failed && [ "$REELS_NOW" = "$REELS_BEFORE" ]; then
             echo "No queue/ledger changes this run — social-ledger unchanged."
             exit 0
           fi
@@ -426,7 +460,6 @@ jobs:
           # fold-back PR step below still needs — exactly as-is. Bounded so a
           # genuinely stuck branch (e.g. protected out from under us) still
           # fails the run loudly rather than looping forever.
-          SCRATCH_INDEX_DIR=$(mktemp -d)
           ATTEMPT=1
           MAX_ATTEMPTS=5
           while true; do
@@ -440,13 +473,16 @@ jobs:
             if git rev-parse --verify --quiet "origin/$LEDGER_BRANCH" >/dev/null 2>&1; then
               GIT_INDEX_FILE="$SCRATCH_INDEX_DIR/index" git read-tree "origin/$LEDGER_BRANCH"
               GIT_INDEX_FILE="$SCRATCH_INDEX_DIR/index" git add social/queue social/posted social/failed
+              stage_reel_state "$SCRATCH_INDEX_DIR/index"
               NEW_TREE=$(GIT_INDEX_FILE="$SCRATCH_INDEX_DIR/index" git write-tree)
               NEW_COMMIT=$(git commit-tree "$NEW_TREE" -p "origin/$LEDGER_BRANCH" -m "social-poster: ledger update $(date -u +%Y-%m-%dT%H:%M:%SZ)")
             else
               # First push ever: no tip to preserve — this checkout's own
               # staged tree (main + this run's queue/posted/failed/feedback)
               # seeds the branch, exactly as before.
-              NEW_TREE=$(git write-tree)
+              cp "$(git rev-parse --git-path index)" "$SCRATCH_INDEX_DIR/index"
+              stage_reel_state "$SCRATCH_INDEX_DIR/index"
+              NEW_TREE=$(GIT_INDEX_FILE="$SCRATCH_INDEX_DIR/index" git write-tree)
               NEW_COMMIT=$(git commit-tree "$NEW_TREE" -m "social-poster: ledger update $(date -u +%Y-%m-%dT%H:%M:%SZ) (first push)")
             fi
             if git push origin "$NEW_COMMIT:refs/heads/$LEDGER_BRANCH"; then
@@ -515,7 +551,7 @@ jobs:
       # push is aborted (nothing pushed, no fallback) and the run fails with
       # an ::error:: naming the ids.
       - name: Prepare fold-back PR metadata
-        if: always() && (steps.post.conclusion == 'success' || steps.post.conclusion == 'failure')
+        if: always() && (steps.post.conclusion == 'success' || steps.post.conclusion == 'failure' || steps.post.conclusion == 'cancelled')
         env:
           REPORT_FILE: ${{ runner.temp }}/social-poster-report.md
           POST_OUTCOME: ${{ steps.post.outcome }}
@@ -549,7 +585,7 @@ jobs:
       # append-only rows conflict under merge-tree.
       - name: Fold ledger back into main (via PR — visibility only, not correctness-critical)
         id: rolling
-        if: always() && (steps.post.conclusion == 'success' || steps.post.conclusion == 'failure')
+        if: always() && (steps.post.conclusion == 'success' || steps.post.conclusion == 'failure' || steps.post.conclusion == 'cancelled')
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
         run: |
@@ -686,44 +722,46 @@ jobs:
           pr-body-file: ${{ env.body_file }}
           no-changes-message: "No queue changes to fold back into main."
 
-      # Routed through upsert-alert.sh (Marjorie Overhaul C3), not a direct
-      # send-mail.py call: `post` runs under `environment: social`, not
-      # `ops`, so the Discord leg inside upsert-alert.sh finds
-      # DISCORD_MARJORIE_WEBHOOK_URL empty, fails to post, and falls through
-      # to send-mail.py automatically (no ALERT_ALSO_MAIL — this alert never
-      # went through that dual-send path). MARJORIE_EMAIL/GMAIL_APP_PASSWORD
-      # stay here so that fallback keeps working (HUMAN-ACTIONS: add the
-      # Discord webhook to the `social` environment too, so this reaches
-      # #longlive-marjorie like every other alert instead of relying on the
-      # fallback). `if: always()` — this must fire even if the fold-back step
-      # above fails to push/open its PR; alert delivery must not depend on
-      # git succeeding. `steps.post.outcome` is the exact same signal the
-      # fold-back step already uses for POST_OUTCOME / the PR's
-      # "⛔ A POST FAILED" title suffix, so there is no second definition of
-      # "did this run fail" to keep in sync.
+      # Announces each new failure once and closes the alert after a run without
+      # one. A frozen or skipped run does not get here, and a crashed one never
+      # closes it. Goes through upsert-alert.sh: Discord, with MARJORIE_EMAIL and
+      # GMAIL_APP_PASSWORD as its fallback. `if: always()` — this must fire even
+      # if the fold-back step above fails to push/open its PR. `continue-on-error`:
+      # an alert that breaks must not turn a run red that posted well.
       - name: Alert on a permanent post failure
-        if: always() && steps.post.outcome == 'failure'
+        if: always() && (steps.post.outcome == 'success' || steps.post.outcome == 'failure')
+        continue-on-error: true
+        timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
           MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          REPORT_FILE: ${{ runner.temp }}/social-poster-report.md
+          POST_OUTCOME: ${{ steps.post.outcome }}
+          SOCIAL_POSTER_PROBLEMS: ${{ runner.temp }}/social-poster-problems.json
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          BODY_FILE="$RUNNER_TEMP/social-poster-failure-body.md"
-          if [ -s "$REPORT_FILE" ]; then
-            cp "$REPORT_FILE" "$BODY_FILE"
-          else
-            echo "A post permanently failed but produced no report (the poster step crashed before reporting)." > "$BODY_FILE"
-          fi
-          {
-            echo ""
-            echo "Run log: $RUN_URL"
-          } >> "$BODY_FILE"
-          scripts/watchdog/upsert-alert.sh open "Watchdog: a social post permanently failed" "$BODY_FILE"
+        run: node scripts/watchdog/post-failure-alert.mjs
+
+      # Asks the freeze reader started above, so no token is handed over here.
+      # Opens nothing while all three kinds of post are switched off.
+      - name: Alert when the emergency stop cannot be read
+        if: always() && (steps.post.outcome == 'success' || steps.post.outcome == 'failure')
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DISCORD_MARJORIE_WEBHOOK_URL: ${{ secrets.DISCORD_MARJORIE_WEBHOOK_URL }}
+          MARJORIE_EMAIL: ${{ vars.MARJORIE_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
+          SOCIAL_CAROUSEL_ENABLED: ${{ vars.SOCIAL_CAROUSEL_ENABLED }}
+          SOCIAL_STORIES_ENABLED: ${{ vars.SOCIAL_STORIES_ENABLED }}
+          FREEZE_READER_DIR: ${{ runner.temp }}/freeze-reader
+        run: node scripts/watchdog/freeze-read-alert.mjs
 
       - name: Fail the run when the image guard held an item
         if: always() && steps.imageguard.outputs.held == 'true'

@@ -18,7 +18,7 @@ import path from 'node:path';
 
 // `video` (#7318) is a kind the file may list, and is in neither the defaults
 // nor the committed file: until it is listed, check-drafts refuses it.
-export const KNOWN_MEDIA_KINDS = ['photo', 'site-screen', 'card', 'video'];
+export const KNOWN_MEDIA_KINDS = ['photo', 'site-screen', 'card', 'video', 'reel', 'carousel', 'story'];
 export const PHOTO_REUSE_SCOPES = ['other-campaigns', 'none'];
 
 export const DEFAULT_PARAMS = Object.freeze({
@@ -35,6 +35,9 @@ export const DEFAULT_PARAMS = Object.freeze({
   crossPost: { similarityThreshold: 0.8, pairedLookingFloor: 0.15 },
   xLength: { warnAt: 270 },
   lessons: { autoCodify: false },
+  reels: { maxPerPlatformPerDay: 1, maxPerPlatformPerWeek: 4 },
+  carousels: { maxPerPlatformPerWeek: 1 },
+  stories: { maxPerPlatformPerWeek: 5 },
 });
 
 const X_HARD_LIMIT = 280;
@@ -69,6 +72,10 @@ const FIELD_OK = {
   crossPost: { similarityThreshold: isFraction, pairedLookingFloor: isFraction },
   xLength: { warnAt: (v) => isPosInt(v) && v <= X_HARD_LIMIT },
   lessons: { autoCodify: (v) => typeof v === 'boolean' },
+  // The ceilings of 2 and 7 are also enforced by the poster itself (lib/reel-lane.mjs).
+  reels: { maxPerPlatformPerDay: (v) => v === 1 || v === 2, maxPerPlatformPerWeek: (v) => isPosInt(v) && v <= 7 },
+  carousels: { maxPerPlatformPerWeek: (v) => v === 1 || v === 2 }, // the same ceiling in lib/carousel-lane.mjs
+  stories: { maxPerPlatformPerWeek: (v) => isPosInt(v) && v <= 7 }, // the same ceiling in lib/story-lane.mjs
 };
 
 /** Per-field merge of `raw` over DEFAULT_PARAMS; invalid fields keep the default. */

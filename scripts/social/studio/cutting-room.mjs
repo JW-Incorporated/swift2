@@ -9,6 +9,7 @@ import sharp from 'sharp';
 import { createRequire } from 'node:module';
 import { frameName } from './film.mjs';
 import { FRAME, SAFE } from './camera.mjs';
+import { decoded, fontsOf, onceMore } from './loads.mjs';
 import { movement, stateAt } from './timeline.mjs';
 
 const require = createRequire(import.meta.url);
@@ -128,8 +129,7 @@ async function layOut({ state, films, frame, swarm }) {
       const show = (picture) => {
         if (picture.dataset.src !== src) {
           picture.dataset.src = src;
-          picture.src = src;
-          waits.push(picture.decode());
+          waits.push(window.decoded(picture, src));
         }
       };
       show(img);
@@ -195,11 +195,23 @@ async function layOut({ state, films, frame, swarm }) {
   await Promise.all(waits);
 }
 
+/** The table, with its fonts and what layOut() needs. */
+async function openTable(browser, tableFile) {
+  const page = await browser.newPage({
+    viewport: { width: FRAME.width, height: FRAME.height },
+    deviceScaleFactor: 1,
+  });
+  await onceMore(async () => {
+    await page.goto(pathToFileURL(tableFile).href);
+    await fontsOf(page, ['Display', 'Plain']);
+  }, 'the table');
+  await page.evaluate(`window.decoded = ${decoded}`);
+  return page;
+}
+
 /** Lines that run past the safe area, measured in the real type. */
 export async function overlongLines(browser, tableFile) {
-  const page = await browser.newPage({ viewport: { width: FRAME.width, height: FRAME.height } });
-  await page.goto(pathToFileURL(tableFile).href);
-  await page.evaluate(() => Promise.all([...document.fonts].map((f) => f.load())));
+  const page = await openTable(browser, tableFile);
   const found = await page.evaluate(
     ({ left, right }) =>
       [...document.querySelectorAll('.text .line')].flatMap((line) => {
@@ -224,12 +236,7 @@ export async function cutFrames(
   films,
   { tableFile, outDir, next, name = frameName, blur = true },
 ) {
-  const page = await browser.newPage({
-    viewport: { width: FRAME.width, height: FRAME.height },
-    deviceScaleFactor: 1,
-  });
-  await page.goto(pathToFileURL(tableFile).href);
-  await page.evaluate(() => Promise.all([...document.fonts].map((f) => f.load())));
+  const page = await openTable(browser, tableFile);
   const session = await page.context().newCDPSession(page);
   const urls = Object.fromEntries(
     Object.entries(films).map(([id, film]) => [id, pathToFileURL(film.dir).href]),

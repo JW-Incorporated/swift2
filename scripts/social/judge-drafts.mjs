@@ -57,6 +57,11 @@ import {
   verifyJudgeSig,
 } from './lib/judge-rubric.mjs';
 import { siteItemTextForBody } from './lib/site-item-reference.mjs';
+import { isReelItem, judgedContent } from './lib/reel-item.mjs';
+import { judgeReel } from './lib/reel-judge.mjs';
+import { isCarouselItem } from './lib/carousel-item.mjs';
+import { isStoryItem } from './lib/story-item.mjs';
+import { plannerMade } from './lib/made-by.mjs';
 
 const MODEL_PATTERN = /^[a-z0-9.-]+$/;
 
@@ -90,7 +95,7 @@ export async function judgeCaption({ platform, body, why }, { claude = callClaud
 /** True only for a judge record whose signature verifies for this file, body and model; any other record (including one the drafter wrote) is ignored and re-judged. */
 export function alreadyJudged(item, model = JUDGE_MODEL, { key = '', file = '' } = {}) {
   const judge = item?.critique?.judge;
-  return Boolean(judge) && judge.model === model && judge.bodyHash === bodyHash(item.body) && verifyJudgeSig(judge, file, key);
+  return Boolean(judge) && judge.model === model && judge.bodyHash === bodyHash(judgedContent(item)) && verifyJudgeSig(judge, file, key);
 }
 
 /**
@@ -103,7 +108,7 @@ export function alreadyJudged(item, model = JUDGE_MODEL, { key = '', file = '' }
  */
 export function judgedThisRun(item, model = JUDGE_MODEL) {
   const judge = item?.critique?.judge;
-  return Boolean(judge) && judge.model === model && judge.bodyHash === bodyHash(item.body);
+  return Boolean(judge) && judge.model === model && judge.bodyHash === bodyHash(judgedContent(item));
 }
 
 /** Adds `sig` to an existing judge record; null when there is nothing to sign or no key. */
@@ -113,14 +118,19 @@ export function signItem(item, file, key) {
 }
 
 /** Judges one parsed draft; returns `{ item, outcome }` where item has `critique.judge` set on success. */
-export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () => new Date(), key = '', file = '', siteItemLookup } = {}) {
-  if (item?.critique === null || typeof item?.critique !== 'object' || typeof item.body !== 'string') {
+export async function judgeItem(item, { claude, model = JUDGE_MODEL, now = () => new Date(), key = '', file = '', siteItemLookup, reelJudge = judgeReel, carouselJudge, storyJudge, root } = {}) {
+  const own = plannerMade(item) && item.critique === undefined;
+  if ((!own && (item?.critique === null || typeof item?.critique !== 'object')) || typeof item.body !== 'string') {
     return { item, outcome: { status: 'invalid', reason: 'draft has no critique object or body' } };
   }
   if (alreadyJudged(item, model, { key, file })) return { item, outcome: { status: 'skipped', reason: 'already judged' } };
-  const result = await judgeCaption(item, { claude, model, now, siteItemLookup });
+  let result;
+  if (isReelItem(item)) result = await reelJudge(item, { claude, model, now });
+  else if (isCarouselItem(item)) result = await (carouselJudge ?? (await import('./lib/carousel-judge.mjs')).judgeCarousel)(item, { claude, model, now, root });
+  else if (isStoryItem(item)) result = await (storyJudge ?? (await import('./lib/story-judge.mjs')).judgeStory)(item, { claude, model, now, root });
+  else result = await judgeCaption(item, { claude, model, now, siteItemLookup });
   if (result.status !== 'ok') return { item, outcome: result };
-  const judge = buildJudgeRecord({ model, scores: result.scores, body: item.body, at: now().toISOString() });
+  const judge = buildJudgeRecord({ model, scores: result.scores, body: judgedContent(item), at: now().toISOString() });
   return { item: { ...item, critique: { ...item.critique, judge } }, outcome: result };
 }
 
@@ -186,7 +196,7 @@ async function main() {
     const item = JSON.parse(readFileSync(file, 'utf8'));
     const { item: judged, outcome } = already.has(path.resolve(file)) && judgedThisRun(item, model)
       ? { item, outcome: { status: 'skipped', reason: 'already judged in this run' } }
-      : await judgeItem(item, { model });
+      : await judgeItem(item, { model, root: path.resolve(path.dirname(file), '..', '..') });
     if (outcome.status === 'ok') {
       writeFileSync(file, `${JSON.stringify(judged, null, 2)}\n`);
       judgedFiles.push(file);

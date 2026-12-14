@@ -286,6 +286,11 @@ jobs:
             if git cat-file -e FETCH_HEAD:social/feedback 2>/dev/null; then
               git archive FETCH_HEAD social/feedback | tar -x
             fi
+            # What reels, swipe posts and stories became reaches main later. These records are final, so adding them is safe.
+            git ls-tree -r --name-only FETCH_HEAD social/posted social/failed | { grep -E -- '--[a-z]+\.json$' || true; } | while IFS= read -r FILE; do
+              mkdir -p "$(dirname "$FILE")"
+              git show "FETCH_HEAD:$FILE" > "$FILE"
+            done
           fi
 
       # DATA ONLY (HIGH 1): the plan PR's own calendar.brief.json, fetched
@@ -368,6 +373,11 @@ jobs:
         env:
           SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
           SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
+          # For the block on reels, swipe posts and stories (scripts/social/lib/week-funnel.mjs): reads only.
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOCIAL_VIDEO_ENABLED: ${{ vars.SOCIAL_VIDEO_ENABLED }}
+          SOCIAL_CAROUSEL_ENABLED: ${{ vars.SOCIAL_CAROUSEL_ENABLED }}
+          SOCIAL_STORIES_ENABLED: ${{ vars.SOCIAL_STORIES_ENABLED }}
           PR_NUMBER: ${{ steps.find_pr.outputs.number }}
           PR_URL: ${{ steps.find_pr.outputs.url }}
           HEAD_SHA_OUT: ${{ steps.find_pr.outputs.head_sha }}

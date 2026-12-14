@@ -1,0 +1,60 @@
+# The format planner: stories and carousels that choose themselves
+
+**State: built, off.** Twice a day it looks for a story ([`stories.md`](stories.md)) for tomorrow, once a week it chooses a carousel ([`carousels.md`](carousels.md)), draws them, checks them, and opens one draft PR for each. It also opens the drafts for the reels that the reel planner ([`reel-planner.md`](reel-planner.md)) made. From there every piece takes the usual way: the judge scores it, the owner gets his message, his ✅ merges it, the poster sends it. No language model is involved; the same archive, history and day always give the same pieces.
+
+## The week
+
+One table, `WEEK` in `scripts/social/formats/week.mjs`, from Monday to Sunday, UTC: at most 4 reels, 1 carousel and 5 stories, and at most 2 of those stories are questions. Where `social/strategy-params.json` allows fewer, the lower number counts, and the poster holds to that file too. Photos are not in it; Tree drafts those himself. The measured mix of [`results.md`](results.md) divides the reels among their own formats and says nothing about carousels or stories, so it is not used here.
+
+**Fewer good ones beat more dull ones.** With today's archive a week has two to five stories, and many days have none. That is meant so.
+
+## What it chooses
+
+- **A story, "On this day",** when the archive has one for that date that is worth it: an interest of 20 or more by the reel planner's ranking, not shown in the last 60 days in any format, and not held back by the link engine, the studio or the one list of unwanted topics, `planner/topics.mjs` (quarrels, losses, illness and so on). The best one wins.
+- **"This or that",** only on Wednesday and Sunday, when that day has no such story. The two eras did not meet for 30 days, and neither was in the last pair. The question names a song or a thing of both, like "The scarf or the seagulls?" (`lib/story-picks.mjs`; at least 20 questions per pair). No question comes twice, and within ten weeks no song, no thing and no frame ("You may keep one: …") comes more than twice. A test holds every song to the track lists and every thing to a story of the archive.
+- **A carousel,** for Thursday, or for Friday when there was no draft for Thursday. A refused one is not replaced in the same week. Each of the 20 themes in `themes.mjs` is a question to the archive. The one unused the longest comes first, and none comes back within ten weeks. A carousel has at most eight slides including the cover and the end, so it tells five or six stories: one of each era first, oldest to newest. A theme with fewer than five good stories is left out and named in the log; today that happens to seven. There is no guitar theme, because the archive has no such stories.
+- **No wrong era.** The archive files stories by date, so "Red (Taylor's Version) opens at No. 1" lies under evermore. A carousel leaves out a story whose headline names the album of another era. Only the theme about tour outfits keeps them, because those were worn on one tour.
+- **The words.** Headlines, summaries and dates are copied from the archive. A caption is made of fixed lines without a name, a number or a big claim, and something from one of the carousel's own stories: its headline when that has at most 45 characters, or else its thing, like "the crystal bodysuit" (`THINGS` in `captions.mjs`, copied from the headlines). So no `claims` are needed and Tree may take over later. A test runs every theme with many captions through the real draft check.
+
+A summary over 170 characters is cut to its first sentence, and when the words do not fit a slide it is drawn again with the headlines alone.
+
+## Memory
+
+There is no list of its own on `main`. Like the reel planner it reads what exists anyway (`lib/piece-memory.mjs`): the items in `social/queue`, `posted` and `failed`, and all draft PRs with the label `social-draft`, open or closed. The branch says what a draft is about (`tree/draft/story-<day>[-<era>-vs-<era>]`, `tree/draft/carousel-<theme>-<day>`, `tree/draft/reel-<id>`). Its queue item, which GitHub keeps after the PR is closed, says which stories it told; those rest too. When GitHub does not answer, nothing is made.
+
+| A draft that was | keeps its place in the week | its day | its theme rests | its stories rest |
+|---|---|---|---|---|
+| refused by the owner | no; a carousel yes | stays empty | 10 weeks | 60 days |
+| scored too low by the judge | yes | stays empty | 2 weeks, then other words | 60 days, but not for the same theme |
+| closed by the 48-hour clean-up | yes | stays empty | 10 weeks | 60 days |
+
+## One PR per piece
+
+When a draft may be opened is computed, not guessed (`opensInTime` in `week.mjs`). Not earlier than 49 hours before its approval loses its use, or the daily clean-up (`retire-stale-drafts.mjs`) would close it before that; and not later than 26 hours before, so that the judge and the owner have their time (`lib/story-lead.mjs`). For a story that moment is its end, for a carousel its planned time. With the runs at 09:17 and 11:47 UTC that is the day before; the limit for an "On this day" is 14:00. The second run only fills what the first left open. A run that comes too late leaves the day out and says so to the watchdog. The PR comes from the account behind `SOCIAL_POSTER_PAT`, on a `tree/draft/` branch, and is never armed. **Do not merge it by hand: that kills the draft.**
+
+Every piece says `madeBy: "planner"`. It has no self-critique, because a script has no opinion of its work; in exchange the judge's signed record is required everywhere (`lib/made-by.mjs`).
+
+**Reels.** When a real run of `social-reel-planner`, named "(make)", ends well, the job `reels` reads its artifact (`reels-<run id>`: `<id>.mp4`, `<id>.jpg`, `<id>.json`). After all checks the video goes into the store with `store-reel.mjs`. That file is public from then on, so it happens only when the steps in [`switching-on.md`](switching-on.md) are done.
+
+## Switching on
+
+1. Rehearse: start `social-format-planner.yml` by hand. `rehearse` is the default and needs no switch. It makes two stories of the coming week and a carousel and uploads them as the run's artifact `formats-rehearsal`; nothing is opened. Look at every picture at phone size. **This repo is public: anyone with a GitHub login can download that artifact.**
+2. Then the order in [`switching-on.md`](switching-on.md). `SOCIAL_FORMAT_PLANNER_ENABLED` comes after the owner's yes, the kinds and the lanes of the poster, and before `SOCIAL_REEL_PLANNER_ENABLED`. Nothing is made for a lane that is off: the owner would approve a piece that then runs out of time in the queue.
+
+The cron (09:17 and 11:47 UTC) and the home clock (two rows) both start it. Runs wait for each other, and a later one finds the drafts of the one before. What is due is decided before a browser is installed.
+
+## When it goes quiet
+
+`scripts/watchdog/check-format-planner.mjs` looks once a day and opens "Watchdog: the format planner needs a look" when
+
+- the last run that makes pieces, or the last one that opens reels, failed, or one of them failed more than once in two days. A run is also red when a piece was tried and its place stayed empty, although the others were made and go on;
+- a story or the week's carousel was lost because the run came after the limit (said for two days);
+- nothing started it for two days, or it was started and no run did anything;
+- there was no story draft for 5 days, or no carousel draft for 9, counted from the day that lane was switched on;
+- fewer than two themes could be used today. Resting ones and ones with too few stories do not count.
+
+It knows this from the name of a small artifact that every real run leaves, like `formats-state.story-on.carousel-off.themes-9`; with `.missed` when something was lost. A skipped run leaves none. While the switch is off it says nothing. When the check itself cannot run it opens "Watchdog: the format planner check itself fails".
+
+## Adding a theme
+
+One line in `themes.mjs`: categories, a pattern for the headline, a cover and three caption lines. Run `npx vitest run scripts/social/formats`; it fails when the words are not allowed.

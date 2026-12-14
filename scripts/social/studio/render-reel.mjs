@@ -31,6 +31,7 @@ import { cutFrames, overlongLines, tableHtml } from './cutting-room.mjs';
 import { checkFiles, cutPoster, encodeReel } from './encode.mjs';
 import { filmScene, frameName } from './film.mjs';
 import { LIMITS, deadline, toolbox, within } from './limits.mjs';
+import { onceMore } from './loads.mjs';
 import { toWav } from './music/dsp.mjs';
 import { faults, listen } from './music/listen.mjs';
 import { renderTrack } from './music/tracks.mjs';
@@ -88,14 +89,16 @@ async function filmAll(browser, reel, { cacheDir, baseUrl, refilm, archive, cloc
     Object.entries(reel.scenes).map(([id, options]) => async () => {
       const dir = path.join(cacheDir, 'films', filmKey(options));
       const started = Date.now();
-      const meta = await filmScene(browser, sceneFor(options), {
-        dir,
-        baseUrl,
-        archive,
-        cacheDir: path.join(cacheDir, 'network'),
-        refilm: refilm.includes('all') || refilm.includes(id),
-        limit: Math.min(LIMITS.scene, clock.left()),
-      }).catch((err) => {
+      const film = () =>
+        filmScene(browser, sceneFor(options), {
+          dir,
+          baseUrl,
+          archive,
+          cacheDir: path.join(cacheDir, 'network'),
+          refilm: refilm.includes('all') || refilm.includes(id),
+          limit: Math.min(LIMITS.scene, clock.left()),
+        });
+      const meta = await onceMore(film, `scene "${id}"`).catch((err) => {
         throw new Error(`scene "${id}": ${err.message}`, { cause: err });
       });
       films[id] = { ...meta, dir };
@@ -213,6 +216,23 @@ const idIn = (json, file) => {
   }
 };
 
+/** How the error begins when no browser starts: the machine's fault, not the reel's. */
+export const NO_BROWSER = 'the browser did not start';
+
+/** A browser, at the second try if need be. */
+export async function openBrowser(launch = () => chromium.launch({ timeout: LIMITS.browser })) {
+  try {
+    return await launch();
+  } catch {
+    return await launch().catch((err) => {
+      throw new Error(
+        `${NO_BROWSER}, tried twice. Is Playwright's chromium installed, and does it start on this machine at all? ${err.message.split('\n')[0]}`,
+        { cause: err },
+      );
+    });
+  }
+}
+
 export async function renderReel({
   reelFile,
   outDir,
@@ -222,6 +242,7 @@ export async function renderReel({
   refilm,
   workers,
   proof,
+  closed,
 }) {
   const clock = deadline();
   const tools = toolbox(clock);
@@ -234,8 +255,8 @@ export async function renderReel({
   try {
     const reel = parseTimeline(json);
     await tools.ready();
-    const archive = await checkedArchive(reel, { baseUrl });
-    browser = await chromium.launch({ timeout: LIMITS.browser });
+    const archive = { ...(await checkedArchive(reel, { baseUrl })), closed };
+    browser = await openBrowser();
     const made = await within(
       clock.left(),
       'the render',

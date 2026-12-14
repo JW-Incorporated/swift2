@@ -120,6 +120,8 @@ describe('isFounderFacing', () => {
       'knowledge-stale',
       'workflow-failed-last-2-runs',
       'lane-quiet',
+      'format-planner',
+      'reel-planner',
     ];
     for (const key of keys) expect(HANDLER_CLASS.get(key)).toBeTruthy();
     expect(HANDLER_CLASS.size).toBe(keys.length);
@@ -250,6 +252,8 @@ describe('wiring', () => {
         // Not in the handler table -- it predates no row and gets the
         // unknown-title default. Loud on purpose until someone classifies it.
         'Watchdog: news-worker knowledge-extract degraded for 24h',
+        // A founder decision was changed in the code: for a founder to look at.
+        'Watchdog: who may approve a social post was changed',
       ].sort(),
     );
   });

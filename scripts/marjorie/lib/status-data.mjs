@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { listIssuesByLabels } from './issues-rest.mjs';
+import { isStoryItem } from '../../social/lib/story-item.mjs';
 import { fetchFeedback, fetchPrFiles } from './status-fans-data.mjs';
 import { readRecap } from './status-fans.mjs';
 import { readPingState } from './status-ping.mjs';
@@ -66,6 +67,7 @@ export function readPosted(root, now) {
     if (!file.endsWith('.json') || file.startsWith('pipeline-test')) continue;
     try {
       const row = JSON.parse(readFileSync(path.join(dir, file), 'utf8'));
+      if (isStoryItem(row)) continue; // its link is dead after a day
       const at = Date.parse(row.postedAt);
       if (Number.isFinite(at) && at >= cutoff && at <= now) rows.push({ platform: row.platform, postedAt: row.postedAt, url: row.url || '' });
     } catch { /* an unreadable file is not a post */ }

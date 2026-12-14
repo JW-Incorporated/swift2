@@ -81,12 +81,16 @@ const shot = either((value) => {
   );
 });
 
+const calendarDay = text(/^\d{4}-\d{2}-\d{2}$/, 'a day such as 2026-12-22');
+
 /** Where a date, number or distance in the words comes from. */
 const claim = either((value) => {
   const says = text(/^[^<>*]{1,40}$/, 'the words it stands behind');
   if (value?.count !== undefined) return object({ says, count: oneOf(['eras']) });
   if (value?.clue !== undefined)
-    return object({ says, clue: story, at: oneOf(['plant', 'payoff']) });
+    return object({ says, clue: story, at: oneOf(['plant', 'payoff', 'words', 'gap']) });
+  if (value?.weekTo !== undefined) return object({ says, weekTo: calendarDay });
+  if (value?.on !== undefined) return object({ says, story, on: calendarDay });
   if (value?.from !== undefined)
     return object({
       says,
@@ -128,7 +132,7 @@ const timeline = object(
   {
     id,
     title: text(/^[^<>{}\\\p{C}]{3,80}$/u, '3 to 80 plain characters'),
-    track: oneOf(Object.keys(TRACKS)),
+    track: (value, where) => oneOf(Object.keys(TRACKS))(value, where),
     scenes: map(VIDEO_ID_RE, sceneOptions, 1, 80),
     shots: list(shot, 2, 60),
     text: list(words, 1, 30),

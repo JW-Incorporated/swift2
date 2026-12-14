@@ -14,6 +14,8 @@ import { aggregateLatency, aggregateVerdicts, snowflakeTimestampMs } from './lib
 import { buildLadderStanding, renderLadderStanding } from './lib/ladder-standing.mjs';
 import { buildEngagementSummary, renderEngagement, readPostMetrics } from './lib/post-metrics.mjs';
 import { buildPerformanceReport, isoWeekWindow, renderPerformanceReport } from './lib/scorecard-report.mjs';
+import { reelCard, reelLines, tiktokPosts } from './lib/reel-scorecard.mjs';
+import { isStoryItem } from './lib/story-item.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const POSTED_DIR = path.join(ROOT, 'social', 'posted');
@@ -39,7 +41,7 @@ function readJsonDir(dir) {
 }
 
 export function fetchPosted(dir = POSTED_DIR) {
-  return readJsonDir(dir);
+  return readJsonDir(dir).filter((p) => !isStoryItem(p)); // gone after a day, so not a post of the week
 }
 
 export function fetchFailed(dir = path.join(ROOT, 'social', 'failed')) {
@@ -128,7 +130,7 @@ function rowsInWindow(rows, now, windowHours) {
  * a non-zero failed/ count as an incident, not a style miss), founder
  * verdicts over 7 days, and brief-to-verdict latency over 7 days.
  */
-export function buildScorecard({ now = Date.now(), postedDir, failedDir, metricsDir, feedbackDir, postsMetricsDir = POSTS_METRICS_DIR } = {}) {
+export function buildScorecard({ now = Date.now(), postedDir, failedDir, metricsDir, feedbackDir, postsMetricsDir = POSTS_METRICS_DIR, reelsRoot = ROOT } = {}) {
   const posted = fetchPosted(postedDir);
   const failed = fetchFailed(failedDir);
   const series = fetchMetricsSeries(metricsDir);
@@ -155,7 +157,9 @@ export function buildScorecard({ now = Date.now(), postedDir, failedDir, metrics
   // scorecard's 7-day window, so it reads the full, unwindowed ledger.
   const ladderStanding = buildLadderStanding(allLedgerRows, now);
 
-  return { posts, failedCount: failedRecent.length, deltas, weekAgoDate, verdicts, latency, redditLatency, expiredWhilePending: expired, redditRepliesDone: repliesDone, ladderStanding, postEngagement };
+  const reels = reelCard(reelsRoot, now);
+
+  return { posts, failedCount: failedRecent.length, deltas, weekAgoDate, verdicts, latency, redditLatency, expiredWhilePending: expired, redditRepliesDone: repliesDone, ladderStanding, postEngagement, reels };
 }
 
 // Tree Overhaul S8 (docs/plans/tree-overhaul PLAN.md, S6+S8 task, "S8 —
@@ -392,7 +396,7 @@ function formatDuration(ms) {
 export function renderScorecard(card) {
   const lines = [];
   lines.push(
-    `**Posts this week:** X ${card.posts.x} · IG ${card.posts.instagram} · FB ${card.posts.facebook} (${card.posts.total} total)`
+    `**Posts this week:** X ${card.posts.x} · IG ${card.posts.instagram} · FB ${card.posts.facebook}${tiktokPosts(card.posts)} (${card.posts.total} total)`
   );
   lines.push(
     card.deltas
@@ -436,6 +440,7 @@ export function renderScorecard(card) {
   );
   lines.push(renderLadderStanding(card.ladderStanding));
   lines.push(renderEngagement(card.postEngagement)); // Tree Overhaul T3
+  lines.push(...reelLines(card.reels));
   return lines.join('\n');
 }
 
@@ -463,11 +468,23 @@ export function runScorecard({ week, now = Date.now(), dirs = {} } = {}) {
   return { card, performance };
 }
 
+/** Every folder a scorecard reads, under one root. */
+export const dirsOf = (root) => ({
+  postedDir: path.join(root, 'social', 'posted'),
+  failedDir: path.join(root, 'social', 'failed'),
+  metricsDir: path.join(root, 'social', 'metrics'),
+  feedbackDir: path.join(root, 'social', 'feedback'),
+  postsMetricsDir: path.join(root, 'social', 'metrics', 'posts'),
+  reelsRoot: root,
+});
+
 function main(argv) {
   const weekIdx = argv.indexOf('--week');
   const week = weekIdx >= 0 ? argv[weekIdx + 1] : undefined;
   if (weekIdx >= 0 && (!week || week.startsWith('--'))) throw new Error('--week needs a value like 2026-W40');
-  const { card, performance } = runScorecard({ week });
+  // `--root <folder>` reads another tree than this repo; the tests use it.
+  const rootIdx = argv.indexOf('--root');
+  const { card, performance } = runScorecard({ week, dirs: rootIdx >= 0 ? dirsOf(path.resolve(argv[rootIdx + 1])) : {} });
   if (argv.includes('--json')) process.stdout.write(JSON.stringify({ scorecard: card, performance }, null, 2) + '\n');
   else process.stdout.write(renderScorecard(card) + '\n\n' + renderPerformanceReport(performance) + '\n');
 }

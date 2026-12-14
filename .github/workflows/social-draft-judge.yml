@@ -206,6 +206,17 @@ jobs:
           done
           echo "count=$(wc -l < "$RUNNER_TEMP/files.txt" | tr -d ' ')" >> "$GITHUB_OUTPUT"
 
+      # Only a reel needs these: the judge looks at frames of the video (lib/reel-judge.mjs).
+      - name: ffmpeg and ffprobe, when a reel is in the draft
+        if: steps.pin.outputs.count != '0'
+        run: |
+          set -euo pipefail
+          mapfile -t FILES < "$RUNNER_TEMP/files.txt"
+          if grep -Eq '"mediaKind": *"reel"' "${FILES[@]}" && ! { command -v ffmpeg && command -v ffprobe; } >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          fi
+
       - name: Judge the captions
         id: judge
         if: steps.pin.outputs.count != '0'
@@ -308,6 +319,18 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
         run: gh workflow run social-tree-approve.yml --repo "$REPO" --ref main -f pr="$PR"
+
+      # The message to the owner about a reel, a carousel or a story counts only for the commit it names, and that has to be this one.
+      - name: Send the owner the message of a judged reel, carousel or story
+        if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+        run: |
+          set -euo pipefail
+          mapfile -t FILES < "$RUNNER_TEMP/files.txt"
+          if grep -Eq '"mediaKind": *"(reel|carousel|story)"' "${FILES[@]}"; then
+            gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"
+          fi
 
       # A refusal, not a failure: every earlier step succeeded (a judge/rewrite/sign/push error or a
       # missing token fails its step, so this step never runs) and the last judge pass that ran

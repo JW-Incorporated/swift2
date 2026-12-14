@@ -1,4 +1,4 @@
-/* global scrollY, window */
+/* global scrollY */
 // The eras, their menu and the tools beside them.
 import { STAGE } from '../stage.mjs';
 import {
@@ -12,6 +12,7 @@ import {
   centreOf,
   buttonWith,
 } from './kit.mjs';
+import { settled } from '../loads.mjs';
 
 export const ERA_SCENES = {
   /** One era's opening screen, drifting. */
@@ -76,7 +77,7 @@ export const ERA_SCENES = {
         el.scrollTo({ top: el.scrollHeight, behavior: 'instant' });
       });
       await page.waitForTimeout(700);
-      await page.evaluate(() => window.studio.settle());
+      await settled(page);
       await dialog.evaluate((el) => {
         el.scrollTo({ top: 0, behavior: 'instant' });
       });
@@ -94,7 +95,7 @@ export const ERA_SCENES = {
     path: eraPath('tloas'),
     scale,
     photo: '.era-tile img',
-    css: `.era-tile > div:last-of-type { ${label ? 'bottom: 24% !important; transform: scale(1.3); transform-origin: 0 100%' : 'display: none !important'} } .era-tile > span { display: none !important }`,
+    css: `.era-tile > div:last-of-type { ${label ? 'bottom: 24% !important; transform: scale(1.3); transform-origin: 0 100%' : 'display: none !important'} } .era-tile > span { display: none !important }${label ? '' : ' .era-tile, .era-tile > * { border-radius: 0 !important }'}`,
     prepare: async (page) => {
       await page
         .getByRole('button', { name: /open the eras menu/ })
@@ -173,7 +174,7 @@ export const ERA_SCENES = {
       if (button) await buttonWith(page, button).click();
       await page.waitForTimeout(900);
       if (!button) await warm(page, { distance: distance + 800, top: start });
-      await page.evaluate(() => window.studio.settle());
+      await settled(page);
     },
     play: async (d) => {
       const scroller = button ? d.page.getByRole('dialog').first() : null;
