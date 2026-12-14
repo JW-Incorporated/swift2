@@ -114,16 +114,26 @@ export const SERIES = Object.freeze({
           { says: 'One song', chapter: 'rel-harris', fact: 'songs' },
         ],
       },
-      { lines: ['She signed it with', 'a *fake* *name.*'], size: 100 },
+      {
+        lines: ['She signed it with', 'a *fake* *name.*'],
+        size: 100,
+        // "under the name Nils Sjöberg ... She picked the pseudonym"
+        claims: [{ says: 'name', story: 'vault-1989-nils-sj-berg-unmasked-she-secretly-wrote-calvin-harriss-bigg', field: 'body' }],
+      },
     ],
     bar: { lines: ['Tap the', 'big *blue* block.'] },
     card: { lines: ['Yes. *That* song.'], size: 104 },
-    turn: { lines: ['Songwriter:', '*Nils* *Sjöberg.*'] },
+    turn: {
+      lines: ['Songwriter:', '*Nils* *Sjöberg.*'],
+      claims: [
+        { says: 'Songwriter', story: 'vault-1989-nils-sj-berg-unmasked-she-secretly-wrote-calvin-harriss-bigg', field: 'summary' },
+        { says: 'Nils Sjöberg', story: 'vault-1989-nils-sj-berg-unmasked-she-secretly-wrote-calvin-harriss-bigg', field: 'title' },
+      ],
+    },
     crumb: [{ lines: ['Next: the *shortest*', 'stretch on the bar.'], size: 96 }, { lines: ['Guess', '*who.*'] }],
     sources: {
       'rel-harris': [
         { name: 'CBS News', url: 'https://www.cbsnews.com/news/calvin-harris-confirms-taylor-swift-split', says: 'he confirmed the end himself on June 2, 2016' },
-        { name: 'Rolling Stone', url: 'https://www.rollingstone.com/music/music-news/calvin-harris-taylor-swift-song-co-write-questions-we-still-have-86428/', says: 'her representative and he both confirmed the pen name in July 2016' },
       ],
     },
     films: ['1ecd67be365219494b09358311222da299683f63307c386de8bd819f0b82e9d7', '5d912c2acf735dca43734390d0c126396d615e4e717f57f33e53368e983007a2', '7729496316e96a18a62d66a7ac38a8622bd1c2d53a855b7937d4590db3b59916'],
@@ -213,6 +223,7 @@ const wordsOf = ({ hook, bar, card, turn, crumb }) => [
 export const seriesException = ({ chapter, next, name, track, seed, photos, hook, sources, films, ...words }) => ({
   track,
   seed,
+  tells: [...new Set([...hook, words.bar, words.card, words.turn, ...words.crumb].flatMap(({ claims = [] }) => claims.flatMap(({ story }) => story ?? [])))],
   stories: Object.fromEntries(Object.values(photos).flat().map(({ item }) => [item, null])),
   chapters: [chapter, next],
   opens: [chapter],

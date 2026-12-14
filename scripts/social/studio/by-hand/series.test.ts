@@ -65,6 +65,15 @@ it('counts months, years, songs and albums itself', () => {
   expect(found.join()).toMatch(/15 months/);
 });
 
+it('says the fake name on a story of the archive that calls it one', () => {
+  const { hook, turn } = SERIES['blank-spaces-rel-harris'];
+  const stands = [hook[1]!, turn].flatMap(({ claims }) => claims.map((claim) => (claim as { story: string }).story));
+  expect(new Set(stands).size).toBe(1);
+  const story = archive.stories.get(stands[0]!) as unknown as { body: string | string[] };
+  expect([story.body].flat().join(' ')).toMatch(/under the name Nils Sjöberg[\s\S]*pseudonym/);
+  expect(check('blank-spaces-rel-harris', (r) => void (r.text.find((t: Reel) => t.lines[0] === 'Songwriter:').claims[1].field = 'summary'))).toMatch(/does not say that/);
+});
+
 it('never opens the two chapters the owner left out, and no reel plays what the one before it played', () => {
   const chapters = SERIES_ORDER.map(({ chapter }) => chapter);
   expect(new Set(chapters).size).toBe(16);

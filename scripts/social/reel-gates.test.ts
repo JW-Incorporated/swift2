@@ -12,6 +12,8 @@ import { contentHash, contentHashPayload, mediaDigest, mediaUrlFor } from './lib
 import { mediaReader } from './lib/media-file.mjs';
 import { judgedContent, validateReelItem } from './lib/reel-item.mjs';
 import { clueSourceText } from './lib/clue-source.mjs';
+import { SERIES } from './lib/blank-spaces-series.mjs';
+import { ownerOnlyProof } from './lib/owner-only-proof.mjs';
 import { judgeReel, readSources, reelEvidence } from './lib/reel-judge.mjs';
 import { mergeParams, validateStrategyParams } from './lib/strategy-params.mjs';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
@@ -170,6 +172,14 @@ describe('the judge', () => {
     expect(clueSourceText('clue-x', [{ id: 'clue-x', title: 'A door', confirmed: false, plant: { what: 'a' }, payoff: { what: 'b' } }] as never)).toBe('');
     for (const id of ['long', 'stub']) await expect(readSources([id], readers as never)).rejects.toThrow(/whole story/);
     await expect(readSources(['gone'], readers as never)).rejects.toThrow(/withdrawn/);
+  });
+
+  it('reads the chapters and the checked words behind a hand-made reel, and nothing more for any other', async () => {
+    const parts = { download: async () => REEL_BYTES, inspect: async () => ({ findings: [], video: { ...sound().video } }), sheetsOf: async () => [Buffer.from('a'), Buffer.from('b')], sources: async () => 'the stories' };
+    const read = async (change = {}) => (await reelEvidence(sound(change), parts as never)).sourceText;
+    expect(await read()).toBe('the stories');
+    expect(await read({ reelId: 'blank-spaces-2026-12-15' })).toMatch(/^the stories\n\n[\s\S]*single-2013[^\n]*she was single, 2013-01-07 to 2015-03-01\n[^\n]*Shake It Off, Blank Space, Bad Blood[\s\S]*CHECKED SOURCE for "dating nobody": "I just don't date"/);
+    for (const [reelId, { name }] of Object.entries(SERIES)) expect(ownerOnlyProof(sound({ reelId }) as never)).toMatch(new RegExp(`with ${name}, [\\s\\S]*Sources: `));
   });
 
   it('a score does not survive a new video, new on-screen text or a new caption', async () => {
