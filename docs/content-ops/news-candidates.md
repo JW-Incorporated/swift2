@@ -27,6 +27,22 @@ so far".
 
 Stories: 99
 
+## Taylor Swift's Birthday Party Inspires Christmas Outfit Ideas
+
+- first seen: 2026-12-14 21:21 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Vogue covers Taylor Swift's recent birthday party, highlighting the festive fashion inspiration it provides for Christmas outfits.
+- sources:
+  - [established] Vogue — https://www.vogue.com/article/taylor-swift-starry-birthday-party-outfits
+
+## Oscars Shortlist Predictions Include Taylor Swift and Saoirse Ronan
+
+- first seen: 2026-12-14 21:21 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The Academy will reveal its Oscar shortlist on December 15, with contenders including Taylor Swift and Saoirse Ronan expected to compete for nominations. Critics groups have already begun awarding prizes this season.
+- sources:
+  - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/awards/oscars-shortlist-predictions-2027-odyssey-la-bola-negra-1236974028/
+
 ## Taylor Swift Celebrates Birthday with Minidress and Diamond Earrings
 
 - first seen: 2026-12-14 19:26 UTC | category: fashion | importance: 6
@@ -830,19 +846,3 @@ Stories: 99
 - summary: Taylor Swift was spotted at the Chiefs WAGs Christmas Party alongside pregnant Brittany Mahomes, drawing attention to their appearance together. The event featured notable figures from the Chiefs community.
 - sources:
   - [unverified] E! News — https://www.eonline.com/news/1438779/taylor-swift-attends-brittany-mahomes-chiefs-wags-christmas-party-photos
-
-## Taylor Swift Qualifies for Oscar Music Category
-
-- first seen: 2026-12-11 21:21 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is among the artists who have qualified in the Oscar music races, alongside Lady Gaga and John Williams. The complete list of qualifiers has been shared by TheWrap.
-- sources:
-  - [established] TheWrap — https://www.thewrap.com/industry-news/awards/oscar-music-races-complete-lists/
-
-## Taylor Swift's Bejeweled Alexander McQueen Minidress Showcases Holiday Style
-
-- first seen: 2026-12-11 21:21 UTC | category: fashion | importance: 6
-- verification_status: single_source | source_count: 0
-- summary: In a recent feature, Taylor Swift's holiday style is highlighted through her bejeweled Alexander McQueen minidress. This outfit offers a glimpse into her fashion choices for the festive season.
-- sources:
-  - [established] ELLE — https://www.elle.com/culture/celebrities/a74679400/taylor-swift-alexander-mcqueen-dress-chiefs-wags-christmas-party/
