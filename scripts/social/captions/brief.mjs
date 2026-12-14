@@ -34,7 +34,7 @@ function yearsAgo(text, day) {
 }
 
 /** Says what is fan-made. After a line about a gown, "this is fan-made" would be about the gown. */
-const LABELS = { reel: ['fan-made video', 'a video made by fans', 'unofficial, fan-made video', 'just a fan-made video'], carousel: ['fan-made post', 'a post made by fans', 'unofficial, fan-made post', 'put together by fans', 'just a fan-made post'] };
+const LABELS = { reel: ['fan-made video', 'a video made by fans', 'unofficial, fan-made video', 'just a fan-made video'], carousel: ['fan-made post', 'a post made by fans', 'unofficial, fan-made post', 'just a fan-made post'] };
 const TAGS = ['#taylorswift #swifties', '#swiftie #taylorswift', '#taylorswift', '#swifties #taylorswift'];
 
 /** The last line of a caption, made by code and fixed by the piece's name: that fans made it, and the tags. */

@@ -31,10 +31,10 @@ The judge reads a clue film's clue from `supabase/seed/lenses/clue-pairs.mjs` on
 
 ## What it costs
 
-- The model is Opus 5.5 with the judge's key. In a test over the same eight pieces its captions passed the judge six times, those of Sonnet 5.5 twice. With the final prompt it was 14 of 20 planned pieces, against none with the fixed lines (one local run, without the video frames), so about one piece in three is still refused.
-- One call costs about $0.04 at list price. Five pieces a week with one to two calls each are **about $1 to $2 a month**. It is paid out of the Claude subscription, so the real price is room under its limit.
-- **Hard cap: 12 calls a day**, all pieces and runs together, 12,000 tokens of input each. At the cap that is about $0.50 a day and $15 a month. Each run leaves the number of its calls and the pieces they were for in the name of an artifact (`caption-calls.<attempt>.<n>.<marks>`). If these cannot be read, nobody calls.
-- **The true upper bound is 24 a day:** when the first token is at its limit, `callClaude` asks once more with the backup token, and that counts as one call here.
+- The model is Opus 5.5 with the judge's key. In a test over the same eight pieces its captions passed the judge six times, those of Sonnet 5.5 twice. With the final prompt it was 14 of 20 planned pieces, against none with the fixed lines (local runs, without the video frames), and 17 of 20 after the one rewrite, so about one piece in seven still ends refused.
+- One call costs about $0.05 at list price. Five pieces a week with one to two calls each are **about $1 to $2 a month**. It is paid out of the Claude subscription, so the real price is room under its limit.
+- **Hard cap: 12 calls a day**, all pieces and runs together, 12,000 tokens of input each. At the cap that is about $0.60 a day and $18 a month. Each run leaves the number of its calls and the pieces they were for in the name of an artifact (`caption-calls.<attempt>.<n>.<marks>`). If these cannot be read, nobody calls.
+- **The true upper bound is 24 a day:** when the first token is at its limit, `callClaude` asks once more with the backup token, and that counts as one call here. At worst that is about $1.20 a day and $36 a month.
 - **Not in this count:** the calls after a refusal, two for each draft in its whole life; a run that was cancelled or cut off before it could leave its artifact; and a run of an earlier day that somebody starts again by hand. A cancelled run opens no drafts either: the next run makes or finds the pieces again.
 
 ## What the gate cannot catch

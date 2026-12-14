@@ -11,12 +11,12 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Decision (the owner asked in chat for captions that a person would write; the form is Claude's, reversible).** The planners had no LLM at all. Now the caption of each automatic reel and carousel comes from a short model call in `social-format-planner.yml`. Choosing, drawing, the words on screen, the label, the tags and every check stay code. A daily story has no caption and does not change.
 
-- **Why:** the judge refused the first automatic reel for stock text, and it was right. With fixed lines nearly every piece would have been refused: of 20 planned pieces the judge's own prompt passed none with the old captions and 14 with the new ones (one local run, without the video frames).
+- **Why:** the judge refused the first automatic reel for stock text, and it was right. With fixed lines nearly every piece would have been refused: of 20 planned pieces the judge's own prompt passed none with the old captions and 14 with the new ones, 17 after the one rewrite (local runs, without the video frames).
 - **Nothing is loosened.** The judge, its threshold and the approval are as they were. Code holds each caption to the piece's own stories first (`docs/social/captions.md`). After three tries without a good one the piece waits; stock text can no longer become a draft.
 - **One more try after a refusal.** The judge's reasons go into one new caption for the same pictures, and the same run judges again. A second refusal ends the draft as before.
 - **The judge can read clues.** It knew only stories, so it could score no clue film. It now gets the confirmed clue's own text from main; its rubric does not change.
 - **On screen:** the fixed lines that said nothing ("start anywhere") are replaced by teases, and a site cut opens on the thing its first picture shows.
-- **Cost:** about $0.04 a call at list price, $1 to $2 a month for five pieces a week. At most 12 calls a day, 24 if each one also needs the backup token, and two for a refused draft. It uses the Claude subscription and the judge's existing key.
+- **Cost:** about $0.05 a call at list price, $1 to $2 a month for five pieces a week. At most 12 calls a day, 24 if each one also needs the backup token, and two for a refused draft. It uses the Claude subscription and the judge's existing key.
 
 Alternatives not taken: more and better fixed lines (they cannot hold a detail, and repeat); a model that also chooses or draws (no need); the cheaper Sonnet (the judge passed two of its eight test captions, six of eight by Opus).
 
