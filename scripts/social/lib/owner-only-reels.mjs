@@ -12,7 +12,7 @@ import { SERIES, TEASER_TRACK, seriesException } from './blank-spaces-series.mjs
  * words behind what is lifted. `films`: sha256 of each finished file
  * that may be queued; a new render adds its own. The rest of the "Blank Spaces" series has its data in
  * blank-spaces-series.mjs. Those also have `name`, the one person the site's card may name, `opens`, the one
- * chapter they may open, and `hook`, the words that give one away.
+ * chapter they may open, `hook`, the words that give one away, and `tells`, the stories its words stand on.
  */
 export const OWNER_ONLY_REELS = Object.freeze({
   'blank-spaces': {
@@ -53,16 +53,19 @@ const flat = (text) => String(text).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' 
 
 /**
  * The id of the hand-made reel this queue item is, or null. Its name can be chosen freely when it is queued, so
- * the finished file, its lifted words, and a story only it may tell give it away as well.
+ * the finished file, its lifted words, and its stories give it away as well: one that its words stand on or that
+ * is excused only for it, or two of those it shows. One shown picture alone proves nothing, any reel may use it.
+ * Too wide is the safe side: the owner is asked himself.
  */
 export function ownerOnlyReel(item) {
   if (item?.mediaKind !== 'reel') return null;
   const said = flat([item.onScreenText ?? []].flat().join(' '));
   const sources = [item.sources ?? []].flat();
   const named = ([id]) => item.reelId === id || String(item.reelId).startsWith(`${id}-`);
-  const shown = ([, { stories, lifted, hook, films }]) => {
-    const own = Object.keys(stories).filter((story) => stories[story]);
-    return films.includes(item.video?.sha256) || [...lifted, hook ?? []].flat().some((line) => said.includes(flat(line))) || own.some((story) => sources.includes(story));
+  const shown = ([, { stories, tells = [], lifted, hook, films }]) => {
+    const uses = Object.keys(stories).filter((story) => sources.includes(story));
+    const told = uses.some((story) => stories[story]) || tells.some((story) => sources.includes(story)) || uses.length > 1;
+    return films.includes(item.video?.sha256) || [...lifted, hook ?? []].flat().some((line) => said.includes(flat(line))) || told;
   };
   // The longest name first: every reel of the series begins with the teaser's.
   const reels = Object.entries(OWNER_ONLY_REELS).sort(([a], [b]) => b.length - a.length);

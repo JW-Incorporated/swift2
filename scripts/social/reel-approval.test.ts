@@ -159,6 +159,16 @@ describe('a reel made by hand under an exception (lib/owner-only-reels.mjs)', ()
     }
   });
 
+  it.each(Object.keys(SERIES))('knows %s by its stories alone', (own) => {
+    const { stories, tells } = OWNER_ONLY_REELS[own as keyof typeof OWNER_ONLY_REELS] as unknown as { stories: object; tells: string[] };
+    const told = (...sources: string[]) => ownerOnlyReel(reelItem({ sources }) as never);
+    const shown = Object.keys(stories);
+    for (const story of tells) expect(told('another-story', story)).toBe(own);
+    expect(told('another-story', shown[0]!, shown.at(-1)!)).toBe(own);
+    // One picture alone proves nothing: an ordinary reel may show it too.
+    for (const story of shown.filter((id) => !tells.includes(id))) expect(told('another-story', story)).toBeNull();
+  });
+
   it('does not bring Tree\'s turn closer when the owner approves it', () => {
     expect(ownerApproved(postedReel(id), KEY)).toBe(true);
     expect(treeReelRefusal({ posted: [...five.slice(0, 4), postedReel(id)], key: KEY, judgeKey: 'j' } as never)?.reason).toContain('4 of them');

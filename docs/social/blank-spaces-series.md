@@ -28,7 +28,8 @@ people can answer. 12 to 16 seconds. Photo, colour and music change every time.
   without print on it. The render refuses a smaller one.
 - `rel-kennedy` and `single-2016` are left out.
 - Every word, photo, chapter and track is written out in the entry; anything else is
-  refused. Only the owner may approve one. A new render has a new hash: add it to
+  refused. Only the owner may approve one. It is known by its name, its file, its hook, a
+  story its words stand on, or two of the stories it shows. A new render has a new hash: add it to
   `films`.
 - Music is a piece of the bank (`reel-studio.md`), never the one the reel before played.
 
