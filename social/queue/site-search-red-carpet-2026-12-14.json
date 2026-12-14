@@ -49,5 +49,19 @@
       "midnights"
     ]
   },
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 2,
+        "specific": 3,
+        "formula": 2,
+        "notEmbarrassed": 3
+      },
+      "at": "2026-12-14T15:56:29.436Z",
+      "bodyHash": "sha256:eaa064bad7974f5208f4cf4a4a6ec80e2a480f93e1ed63cd66a99adc99aa8ad6",
+      "sig": "c42691299b4f394ace939bea20777650e3395693d61f561928e35b09e0509cdc"
+    }
+  }
 }
