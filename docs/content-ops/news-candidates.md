@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 103
+
+## Taylor Swift's Birthday Dress Sparks Rumors About 2027 Plans
+
+- first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Fans speculate that the dress Taylor Swift wore for her birthday may contain clues regarding her plans for 2027, following recent rumors. The connection between her outfit and future announcements has captured the attention of fans.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74695137/taylor-swift-blue-birthday-dress-debut-tv-easter-egg/
+
+## Taylor Swift Celebrates 37th Birthday in Ice Blue Prada Minidress
+
+- first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen celebrating her 37th birthday wearing an ice blue Prada minidress, joined by a group of friends at a star-studded event.
+- sources:
+  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-celebrates-her-37th-124229553.html
+
+## Celebrities Attend Taylor Swift's Birthday Celebration in NYC
+
+- first seen: 2026-12-14 13:36 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A range of celebrities were seen attending Taylor Swift's birthday party in New York City, as reported by Cosmopolitan. The event drew notable figures from various entertainment spheres.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74693972/all-the-celebs-at-taylor-swifts-birthday-nyc/
+
+## Taylor Swift Celebrates 37th Birthday in Ice-Blue Minidress
+
+- first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was seen wearing an ice-blue minidress while celebrating her 37th birthday with friends including Karlie Kloss and Lena Dunham.
+- sources:
+  - [established] People — https://people.com/taylor-swift-steps-out-in-ice-blue-minidress-for-37th-birthday-celebrates-in-nyc-12377449
 
 ## Taylor Swift’s $1,995 Boots and Affordable Alternatives Found
 
@@ -70,9 +102,10 @@ Stories: 102
 ## Taylor Swift Marks 37th Birthday with Childhood Photo and Message for Fans
 
 - first seen: 2026-12-14 08:41 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift celebrated her 37th birthday by sharing a rare childhood photo and expressing her hopes for her fans. The celebration is also set to take place this weekend at the Cleveland Rock & Roll Hall of Fame.
 - sources:
+  - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-celebrates-37th-birthday-throwback-pic-message-1236405823/
   - [unverified] JubileeCast — https://www.jubileecast.com/articles/41851/20261214/taylor-swift-celebrates-37th-birthday-with-rare-childhood-photo-and-a-message-to-fans.htm
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-celebrates-37th-birthday-010531120.html
 
@@ -183,10 +216,12 @@ Stories: 102
 ## Chiefs Acknowledge Taylor Swift After Kelce's Milestone
 
 - first seen: 2026-12-14 01:46 UTC | category: relationship | importance: 4
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 4
 - summary: The Kansas City Chiefs recognized Taylor Swift in a recent mention following Travis Kelce's career milestone. The acknowledgment highlights the intersection of sports and celebrity culture.
 - sources:
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/14/travis-kelce-ruins-taylor-swift-s-birthday-party-while-the-singer-hangs-out-with-sabrina-carpenter-and-gigi-hadid.html
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318539561.html
+  - [unverified] The Mercury News — https://www.mercurynews.com/2026/12/14/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/chiefs-taylor-swift-nod-travis-013426689.html
 
 ## Taylor Swift Celebrates Birthday at Chiefs Game with Special Gift
@@ -839,27 +874,3 @@ Stories: 102
 - summary: Taylor Swift has been spotted in a series of black dresses, leading fans to search for potential Easter eggs related to her music. This trend has caught the attention of the public and sparked discussions online.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-black-dress-streak-134314973.html
-
-## Colin Farrell Thanks Taylor Swift for Song Licensing for Documentary
-
-- first seen: 2026-12-11 13:26 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: Colin Farrell expressed gratitude to Taylor Swift for licensing a song for his documentary 'Slightest Touch.' The collaboration highlights Swift's support for fellow artists.
-- sources:
-  - [established] Billboard — https://www.billboard.com/culture/tv-film/colin-farrell-praise-taylor-swift-did-solid-licensing-song-1236403319/
-
-## Taylor Swift Wears $5,000 'Bib' Dress Amid Baby Rumors with Travis Kelce
-
-- first seen: 2026-12-11 13:26 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted in a $5,000 'bib' dress, which has sparked baby rumors involving Travis Kelce. The dress has drawn significant attention from fans and media alike.
-- sources:
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swifts-5000-bib-dress-teases-travis-kelce-baby-rumors
-
-## Taylor Swift Presents Randy Newman with Music Award
-
-- first seen: 2026-12-11 13:26 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift recently honored renowned composer Randy Newman with the Society of Composers & Lyricists Award. This recognition highlights Newman's contributions to the field of music and songwriting.
-- sources:
-  - [established] People — https://people.com/taylor-swift-honors-randy-newman-society-of-composers-and-lyricists-lifetime-achievement-award-12365174
