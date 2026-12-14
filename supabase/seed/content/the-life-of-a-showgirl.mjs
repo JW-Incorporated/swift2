@@ -4502,6 +4502,21 @@ export default {
               "A Deuxmoi blind item, lowest tier, self-flagged unconfirmed. No location. Resolves on an official tour announcement; fades if silent. Re-checked 2026-10-24, 2026-11-18: no tour announced. Re-checked 2026-12-04: still none. Taylor told THR (Dec. 2) she has \"no ideas\" yet for following the Eras Tour, which neither confirms nor debunks a 2027 start. Still live.",
           },
           {
+            // Rumor Desk 2026-12-14 (news digest). Yahoo read directly; it
+            // quotes HITS's "Hits List." Same item as the re-recording entry on
+            // reputation.mjs. Pregnancy framing in the piece is a redline and
+            // is not carried.
+            claim:
+              'Music-industry trade HITS Daily Double reported that "insiders say" Taylor is planning a tour for 2028.',
+            reportedBy: 'HITS Daily Double (via Yahoo, Kevin Harrish)',
+            reportedOn: '2026-12-14',
+            status: 'unconfirmed',
+            url: 'https://www.yahoo.com/entertainment/music/new-albums/articles/album-coming-early-next-taylor-140442398.html',
+            sourceTier: 'tabloid',
+            lastCheckedOn: '2026-12-14',
+            note: 'Anonymous-insider trade report, later than the Deuxmoi 2027 tip above and not compatible with it. Resolves on an official tour announcement; fades if silent. Taylor told THR (Dec. 2) she has "no ideas" yet for following the Eras Tour. No location.',
+          },
+          {
             // Rumor Desk 2026-08-25: a fresh data point on the same "when does
             // she tour again" question — UK festival speculation for 2027. Held
             // at REGION level per the location matrix: an unannounced future
