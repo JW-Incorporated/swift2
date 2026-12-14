@@ -6,6 +6,7 @@
 // the score, never vouch for something that is missing.
 import { callClaude } from '../../lib/claude-call.mjs';
 import { JUDGE_DIMENSIONS, JUDGE_MODEL, JUDGE_SCHEMA, JUDGE_SYSTEM_PROMPT, parseJudgeOutput } from './judge-rubric.mjs';
+import { ownerOnlyProof } from './owner-only-proof.mjs';
 import { fetchPublicLivePayload, visibleLiveItems } from './live-news-public.mjs';
 import { downloadReel, withReelFile } from './reel-store.mjs';
 import { validateReelItem } from './reel-item.mjs';
@@ -65,7 +66,7 @@ export async function reelEvidence(item, { download = downloadReel, inspect = in
     return sheetsOf(file, video.durationSec);
   });
   if (sheets.length !== SHEETS || sheets.some((s) => !s?.length)) throw new Error('the frames could not be read');
-  return { bytes, sheets, sourceText: await sources(item.sources) };
+  return { bytes, sheets, sourceText: [await sources(item.sources), ownerOnlyProof(item)].filter(Boolean).join('\n\n') };
 }
 
 const strip = (value) => String(value ?? '').replace(/<\/?(?:caption|reference)>/gi, '');

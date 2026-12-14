@@ -1,0 +1,32 @@
+// What stands behind a reel of owner-only-reels.mjs beyond its stories, as text for the independent judge. Such a
+// reel speaks of chapters of "Blank Spaces", and a chapter is no story, so `sources` cannot name it. All of this is
+// read from the checkout the judge runs in (main), never from the draft, and it is evidence only: the judge still
+// decides whether a claim is backed.
+import { RELATIONSHIPS } from '../../../supabase/seed/lenses/relationships.mjs';
+import { SINGLE_PERIODS } from '../../../supabase/seed/lenses/single-periods.mjs';
+import { OWNER_ONLY_REELS, ownerOnlyReel } from './owner-only-reels.mjs';
+
+const CHAPTERS = new Map([...SINGLE_PERIODS, ...RELATIONSHIPS].map((chapter) => [chapter.id, chapter]));
+
+function chapterText(id, extra = []) {
+  const { name, start, end, songs, note, context, sources } = CHAPTERS.get(id);
+  const from = (sources ?? extra).map((s) => [`${s.name}, ${s.url}`, s.says].filter(Boolean).join(': '));
+  return [
+    `CHAPTER ${id} of the site's "Blank Spaces" timeline: ${name ? `with ${name}` : 'she was single'}, ${start} to ${end ?? 'today'}`,
+    `Songs the site files in it: ${songs.map((song) => song.title).join(', ') || 'none'}`,
+    note && `Note: ${note}`,
+    context && `Context: ${context}`,
+    from.length > 0 && `Sources: ${from.join(' | ')}`,
+  ].filter(Boolean).join('\n');
+}
+
+/** The chapters this reel may name and her own words behind what it says, or '' for every other reel. */
+export function ownerOnlyProof(item) {
+  const reel = OWNER_ONLY_REELS[ownerOnlyReel(item)];
+  if (!reel) return '';
+  const { proof, chapters, sources = {} } = reel;
+  return [
+    ...chapters.map((id) => chapterText(id, sources[id])),
+    proof && `CHECKED SOURCE for "${proof.says}": "${proof.quote}" (${proof.by}; ${proof.date}; ${proof.url})`,
+  ].filter(Boolean).join('\n\n');
+}
