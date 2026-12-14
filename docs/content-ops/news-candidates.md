@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 102
+
+## Taylor Swift dons $120 necklace for her 37th birthday dinner in NYC
+
+- first seen: 2026-12-14 10:36 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was spotted wearing a $120 necklace during her 37th birthday dinner in New York. The fashionable choice was highlighted by Something About Rocks.
+- sources:
+  - [unverified] Something About Rocks — https://somethingaboutrocks.com/taylor-swift-wears-120-necklace-to-37th-birthday-party-dinner-in-new-york/
+
+## Polymarket Speculates on Taylor Swift's Potential Pregnancy by 2027
+
+- first seen: 2026-12-14 10:36 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A new speculation from Polymarket discusses the possibility of Taylor Swift being pregnant by June 30, 2027.
+- sources:
+  - [unverified] Polymarket — https://polymarket.com/event/taylor-swift-pregnant-in-2025/taylor-swift-pregnant-by-june-30-2027
 
 ## Taylor Swift Marks 37th Birthday with Childhood Photo and Message for Fans
 
@@ -848,11 +864,3 @@ Stories: 101
 - summary: A feature on Taylor Swift's home decor highlights her use of red, wood, and art, showcasing her distinct anti-trend design choices. The article explores how her personal style translates into her living space.
 - sources:
   - [unverified] Homes and Gardens — https://www.homesandgardens.com/celebrity-homes/taylor-swift-anti-trend-living-room
-
-## Opinion: Taylor Swift's Right to Wear a Sweater
-
-- first seen: 2026-12-11 10:26 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An opinion piece discusses Taylor Swift's right to wear a sweater, emphasizing that celebrities share the same freedoms in fashion choices as everyone else. The article highlights the normalcy of personal style in the public eye.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-same-wear-sweater-090337382.html
