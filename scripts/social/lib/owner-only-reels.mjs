@@ -3,7 +3,7 @@
 // Everything such a reel may show is written out here, so it cannot grow without a change to this file.
 //
 // Leaf module: lib/reel-item.mjs reads it for the approval and studio/by-hand.mjs for the film.
-import { SERIES, seriesException } from './blank-spaces-series.mjs';
+import { SERIES, TEASER_TRACK, seriesException } from './blank-spaces-series.mjs';
 
 /**
  * By timeline id. `track`: its music. `stories`: the only stories it shows, each with the phrase of its record
@@ -16,7 +16,7 @@ import { SERIES, seriesException } from './blank-spaces-series.mjs';
  */
 export const OWNER_ONLY_REELS = Object.freeze({
   'blank-spaces': {
-    track: 'blank-spaces',
+    track: TEASER_TRACK,
     stories: {
       // The word is about a caricature in the papers: "once she stopped feeling attacked by it".
       'vault-1989-blank-space-and-the-joke-half-the-audience-missed': 'stopped feeling attacked by it',
@@ -44,7 +44,7 @@ export const OWNER_ONLY_REELS = Object.freeze({
       date: '2014-09-08',
       url: 'https://www.refinery29.com/en-us/2014/09/74127/taylor-swift-rolling-stone',
     },
-    films: ['f7b771a861caeec448e6198cfe853404eb81af4a234f2f6a4415179ed5221d5d', '41fd736df7eded09430238bbed4a157ec7938a75b58aec8a233925dc795b202f', 'b5162faa11a61f218db5164fecaf68f10d0059b0f433433b769c0a87b730bd75', 'e7f71af4b78626c7e9f5dc7ca6bf995e4afe12725887c6ba015f59211821dae4'],
+    films: ['f7b771a861caeec448e6198cfe853404eb81af4a234f2f6a4415179ed5221d5d', '41fd736df7eded09430238bbed4a157ec7938a75b58aec8a233925dc795b202f', 'b5162faa11a61f218db5164fecaf68f10d0059b0f433433b769c0a87b730bd75', 'e7f71af4b78626c7e9f5dc7ca6bf995e4afe12725887c6ba015f59211821dae4', '4cef340c722a2bb5308a7a3a6241f0f8e9e2aec259f828d9fddf7097f9a4b5e1'],
   },
   ...Object.fromEntries(Object.entries(SERIES).map(([id, reel]) => [id, seriesException(reel)])),
 });

@@ -30,6 +30,7 @@ people can answer. 12 to 16 seconds. Photo, colour and music change every time.
 - Every word, photo, chapter and track is written out in the entry; anything else is
   refused. Only the owner may approve one. A new render has a new hash: add it to
   `films`.
+- Music is a piece of the bank (`reel-studio.md`), never the one the reel before played.
 
 ## Hook photos the archive lacks
 

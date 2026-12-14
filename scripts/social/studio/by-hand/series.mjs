@@ -6,14 +6,16 @@ import { TRACKS, beatSeconds } from '../music/tracks.mjs';
 
 /** The beats it cuts on, by the length of the track: the second thought, the bar, the tap, the turn, the crumb. */
 const CUTS = {
-  24: { second: 2.5, bar: 5, tap: 7.5, turn: 13, crumb: 18, last: 21 },
+  20: { second: 2, bar: 4, tap: 6, turn: 11, crumb: 15, last: 18 },
+  24: { second: 3, bar: 5, tap: 8, turn: 13, crumb: 18, last: 21 },
+  28: { second: 3, bar: 6, tap: 9, turn: 15, crumb: 21, last: 25 },
   32: { second: 4, bar: 8, tap: 12, turn: 20, crumb: 26, last: 29 },
 };
-/** The same for a piece of any other length, to the half beat. */
+/** The same for a piece of any other length. */
 export const cutsFor = (beats) =>
   CUTS[beats] ??
   Object.fromEntries(
-    Object.entries(CUTS[32]).map(([name, at]) => [name, Math.round((at / 32) * beats * 2) / 2]),
+    Object.entries(CUTS[32]).map(([name, at]) => [name, Math.round((at / 32) * beats)]),
   );
 /** Seconds of the scene before the tap is marked: the finger on its way, and the press. */
 const REACH = 1.13;

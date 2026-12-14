@@ -5,8 +5,9 @@ import { SERIES } from '../lib/blank-spaces-series.mjs';
 import { OWNER_ONLY_REELS } from '../lib/owner-only-reels.mjs';
 import { makePiece } from '../planner/make.mjs';
 import { loadArchive } from './archive.mjs';
-import { chapterFault, excusedArchive, openTrack } from './by-hand.mjs';
+import { chapterFault, excusedArchive } from './by-hand.mjs';
 import { reelFindings } from './check-reel.mjs';
+import { addBankTrack } from './music/bank.mjs';
 import { renderReel } from './render-reel.mjs';
 
 const FILE = 'scripts/social/studio/by-hand/blank-spaces.json';
@@ -14,7 +15,7 @@ const timeline = () => JSON.parse(readFileSync(FILE, 'utf8'));
 type Reel = ReturnType<typeof timeline>;
 let archive: Awaited<ReturnType<typeof loadArchive>>;
 beforeAll(async () => {
-  await openTrack('blank-spaces');
+  addBankTrack(timeline().track);
   archive = await loadArchive();
 }, 60_000);
 const check = (reel: Reel, options: { byHand?: boolean } = { byHand: true }) =>
@@ -65,7 +66,7 @@ describe('covers nothing but what is written out', () => {
       (r) => void (r.scenes.chapter = { scene: 'search', query: 'snake' }),
       /scene "chapter" is a search/,
     ],
-    ['other music', (r) => void (r.track = 'glasshouse'), /plays glasshouse/],
+    ['other music', (r) => void (r.track = 'shed'), /plays shed/],
   ])('not %s', (_name, change, why) => expect(check(changed(change))).toMatch(why));
 
   it('excuses one phrase of one story, and no other word in it', () => {

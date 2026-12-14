@@ -11,7 +11,8 @@ Format: date, decision, why, alternatives considered, who approved.
 
 **Decision (the owner asked for a bank of our own approved pieces; where it lives is Claude's proposal, reversible).** `scripts/social/studio/music/bank.json` lists each piece with its size and sha256. The files are assets of the `social-reels` release, next to the reels. The planner takes turns with them; a different file under the same name is refused.
 
-- **The list is empty until the files are uploaded,** because the planner uses whatever is listed. The release is public, so uploading a piece publishes it.
+- **A file is uploaded before it is listed,** because the planner uses whatever is listed. The release is public, so uploading a piece publishes it. The first three are there: gentle piano, sunny strum, moody guitar beat.
+- **The Blank Spaces reels play these** instead of the studio's own tracks.
 
 Alternatives not taken: files in git (a few MB each time, forever in its history), and a private store (one more secret for every render).
 

@@ -26,7 +26,7 @@ import path from 'node:path';
 import { runMain } from '../../lib/cli.mjs';
 import { isMain } from '../../lib/is-main.mjs';
 import { parseArgs } from './args.mjs';
-import { exceptionFor, excusedArchive, openTrack } from './by-hand.mjs';
+import { exceptionFor, excusedArchive } from './by-hand.mjs';
 import { seriesReel } from './by-hand/series.mjs';
 import { loadArchive, loadPublished } from './archive.mjs';
 import { auditFilms } from './audit.mjs';
@@ -281,7 +281,6 @@ export async function renderReel({
         throw new Error(
           `--by-hand ${byHand}: this timeline is not the hand-made reel of that name`,
         );
-      await openTrack(byHand);
     }
     openBank(json);
     const reel = parseTimeline(json);

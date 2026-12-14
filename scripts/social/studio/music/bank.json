@@ -1,1 +1,45 @@
-[]
+[
+  {
+    "name": "gentle-piano",
+    "title": "Gentle piano",
+    "feel": "calm, piano",
+    "kinds": [
+      "week"
+    ],
+    "bpm": 75,
+    "start": 0.45,
+    "bar": 2.03,
+    "seconds": 20,
+    "bytes": 802638,
+    "sha256": "0894ede7dad369f2b545d98fa2fc005cf9f95eeed1b75459917e322887c90fd0"
+  },
+  {
+    "name": "sunny-strum",
+    "title": "Sunny strum",
+    "feel": "warm, strummed",
+    "kinds": [
+      "on-this-day",
+      "site-cut"
+    ],
+    "bpm": 105,
+    "start": 0.03,
+    "seconds": 20,
+    "bytes": 802636,
+    "sha256": "c7345fae214269fcb86ce816e694a1a016cc3bc1c57a9c1a899141b807d56f8c"
+  },
+  {
+    "name": "moody-guitar-beat",
+    "title": "Moody guitar beat",
+    "feel": "dark, guitar",
+    "kinds": [
+      "clue",
+      "site-cut"
+    ],
+    "bpm": 89.95,
+    "start": 0.02,
+    "bar": 0.68,
+    "seconds": 20,
+    "bytes": 802637,
+    "sha256": "ed77456a229431d65e3949bda395a42a6273b668c352e1a13aa5c2821f71de2d"
+  }
+]

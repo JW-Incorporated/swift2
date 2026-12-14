@@ -1,7 +1,7 @@
 {
   "id": "blank-spaces",
   "title": "Her blank spaces were never empty",
-  "track": "blank-spaces",
+  "track": "bank.moody-guitar-beat.24",
   "backdrop": "#000000",
   "scenes": {
     "stare": {
@@ -18,7 +18,7 @@
       "chapter": "single-2013",
       "song": "Blank Space",
       "wait": 2.1,
-      "seconds": 1.8,
+      "seconds": 1.5,
       "scale": 6,
       "zoom": 1.5,
       "top": 240,
@@ -47,7 +47,7 @@
     {
       "scene": "stare",
       "at": 0,
-      "len": 4,
+      "len": 3,
       "in": 0,
       "speed": 1,
       "cam": [
@@ -58,7 +58,7 @@
           "y": 0.378
         },
         {
-          "b": 4,
+          "b": 3,
           "zoom": 2.8,
           "x": 0.513,
           "y": 0.378,
@@ -69,8 +69,8 @@
     },
     {
       "scene": "stare",
-      "at": 4,
-      "len": 4,
+      "at": 3,
+      "len": 3,
       "in": 0,
       "speed": 1,
       "cam": [
@@ -81,7 +81,7 @@
           "y": 0.378
         },
         {
-          "b": 4,
+          "b": 3,
           "zoom": 3.6,
           "x": 0.513,
           "y": 0.378,
@@ -97,11 +97,11 @@
     },
     {
       "scene": "chapter",
-      "at": 8,
-      "len": 11,
+      "at": 6,
+      "len": 8,
       "sync": {
         "mark": "tap",
-        "beat": 13
+        "beat": 10
       },
       "speed": 1,
       "cam": [
@@ -112,20 +112,20 @@
           "y": 0.36
         },
         {
-          "b": 2.5,
+          "b": 2,
           "spot": "block",
           "fill": "none",
           "zoom": 3
         },
         {
-          "b": 5.4,
+          "b": 4.3,
           "spot": "block",
           "fill": "none",
           "zoom": 3,
           "ease": "linear"
         },
         {
-          "b": 6.8,
+          "b": 5.4,
           "zoom": 1
         }
       ],
@@ -133,8 +133,8 @@
     },
     {
       "scene": "grammys",
-      "at": 19,
-      "len": 5,
+      "at": 14,
+      "len": 4,
       "in": 0,
       "speed": 1,
       "cam": [
@@ -145,7 +145,7 @@
           "y": 0.4755
         },
         {
-          "b": 5,
+          "b": 4,
           "zoom": 2.55,
           "x": 0.48,
           "y": 0.4755,
@@ -155,8 +155,8 @@
     },
     {
       "scene": "portrait",
-      "at": 24,
-      "len": 4,
+      "at": 18,
+      "len": 3,
       "in": 0,
       "speed": 1,
       "cam": [
@@ -167,7 +167,7 @@
           "y": 0.2957
         },
         {
-          "b": 4,
+          "b": 3,
           "zoom": 2.75,
           "x": 0.42,
           "y": 0.2957,
@@ -177,8 +177,8 @@
     },
     {
       "scene": "stare",
-      "at": 28,
-      "len": 4,
+      "at": 21,
+      "len": 3,
       "in": 0,
       "speed": 1,
       "cam": [
@@ -189,7 +189,7 @@
           "y": 0.378
         },
         {
-          "b": 4,
+          "b": 3,
           "zoom": 2.6,
           "x": 0.513,
           "y": 0.378,
@@ -202,7 +202,7 @@
   "text": [
     {
       "at": 0,
-      "len": 4,
+      "len": 3,
       "lines": ["When Blank Space", "dropped, she was", "dating ______"],
       "size": 104,
       "y": 250,
@@ -213,8 +213,8 @@
       "accent": "#ff4d5e"
     },
     {
-      "at": 4,
-      "len": 4,
+      "at": 3,
+      "len": 3,
       "lines": ["When Blank Space", "dropped, she was", "dating *nobody.*"],
       "size": 104,
       "y": 250,
@@ -232,8 +232,8 @@
       ]
     },
     {
-      "at": 8,
-      "len": 4,
+      "at": 6,
+      "len": 3,
       "lines": ["We call that", "a *blank* *space.*"],
       "size": 122,
       "y": 270,
@@ -244,8 +244,8 @@
       "ink": "10,10,15"
     },
     {
-      "at": 12,
-      "len": 7,
+      "at": 9,
+      "len": 5,
       "lines": ["Tap it. The", "*songs* fall out."],
       "size": 122,
       "y": 270,
@@ -256,8 +256,8 @@
       "ink": "10,10,15"
     },
     {
-      "at": 19,
-      "len": 5,
+      "at": 14,
+      "len": 4,
       "lines": ["This blank space:", "*two* *Grammys.*"],
       "size": 112,
       "y": 250,
@@ -280,8 +280,8 @@
       "ink": "0,0,0"
     },
     {
-      "at": 19,
-      "len": 5,
+      "at": 14,
+      "len": 4,
       "lines": ["2011 – 2012, for Mean"],
       "size": 66,
       "y": 500,
@@ -298,8 +298,8 @@
       ]
     },
     {
-      "at": 24,
-      "len": 4,
+      "at": 18,
+      "len": 3,
       "lines": ["Blank never", "meant *empty.*"],
       "size": 120,
       "y": 250,
@@ -310,8 +310,8 @@
       "ink": "0,0,0"
     },
     {
-      "at": 28,
-      "len": 4,
+      "at": 21,
+      "len": 3,
       "lines": ["Send this to your", "*single* friend."],
       "size": 112,
       "y": 258,
@@ -322,8 +322,8 @@
       "accent": "#ff4d5e"
     },
     {
-      "at": 24,
-      "len": 8,
+      "at": 18,
+      "len": 6,
       "lines": ["longlivets.com"],
       "size": 66,
       "y": 512,
@@ -333,8 +333,8 @@
       "color": "#d8d8de"
     },
     {
-      "at": 24,
-      "len": 8,
+      "at": 18,
+      "len": 6,
       "lines": ["made by fans"],
       "size": 64,
       "y": 580,
@@ -345,7 +345,7 @@
     }
   ],
   "poster": {
-    "beat": 2,
+    "beat": 1,
     "top": 100
   }
 }

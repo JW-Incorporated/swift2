@@ -4,8 +4,9 @@
 //
 // A track's name is its whole recipe, `bank.<name>.<beats>`, so a timeline that names it can be rendered again.
 // `add-to-bank.mjs` writes an entry:
-//   { name, title, feel, kinds, bpm, start, seconds, bytes, sha256 }
-// `kinds`: the planner's formats it suits. `start`: the second its first beat falls on.
+//   { name, title, feel, kinds, bpm, start, bar?, seconds, bytes, sha256 }
+// `kinds`: the planner's formats it suits. `start`: the second its first beat falls on. `bar`: the second its
+// first whole bar falls on, where a reel begins that is short enough to.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { readFile, rm, writeFile } from 'node:fs/promises';
@@ -84,6 +85,9 @@ export function channels(pcm) {
 export const bankFaults = (heard) =>
   faults(heard).filter((fault) => !/^(no shape|hits sit)/.test(fault));
 
+/** The second a reel of that many seconds begins on: the first whole bar, or the first beat when that leaves too little. */
+export const beginsAt = ({ start, bar = start, seconds: all }, seconds) => (bar + seconds <= all ? bar : start);
+
 /** The piece cut to the length its name says, at the studio's loudness, with an end: what renderTrack gives. */
 export async function renderBankTrack(full, { tools, workDir, beats: wanted, ...where }) {
   const { bank: entry, framesPerBeat, beats, marks } = addBankTrack(full);
@@ -91,21 +95,24 @@ export async function renderBankTrack(full, { tools, workDir, beats: wanted, ...
   const seconds = (wanted ?? beats) * beat;
   const [file, raw] = ['bank.mp3', 'bank.f32'].map((name) => path.join(workDir, name));
   await writeFile(file, await bankBytes(entry, where));
-  const cut = ['-ss', String(entry.start), '-t', String(seconds)];
+  const cut = ['-ss', String(beginsAt(entry, seconds)), '-t', String(seconds)];
   await tools.ffmpeg(['-i', file, ...cut, '-f', 'f32le', '-ar', String(SR), '-ac', '2', raw]);
   const bus = channels(await readFile(raw));
   await Promise.all([file, raw].map((name) => rm(name, { force: true })));
-  return { ...finished(bus), seconds, beat, marks };
+  return { ...finished(bus, 4 * beat), seconds, beat, marks };
 }
 
-/** -14 LUFS where the peaks allow it, and the last second fades. */
-export function finished(bus) {
+/** -14 LUFS where the peaks allow it, and an end: the last bar is struck, rings and is gone by the last frame. */
+export function finished(bus, bar) {
   let peak = 1e-6;
   for (const x of [bus.l, bus.r]) for (const v of x) peak = Math.max(peak, Math.abs(v));
   const gain = Math.min(10 ** ((-14 - loudness(bus)) / 20), 0.88 / peak);
   const size = bus.l.length;
+  const tail = Math.max(0.5, bar - 0.15) * SR;
+  const soft = 0.004 * SR;
   for (const x of [bus.l, bus.r])
-    for (let i = 0; i < size; i++) x[i] *= gain * Math.min(1, (size - i) / SR);
+    for (let i = 0; i < size; i++)
+      x[i] *= gain * Math.min(1, i / soft) * Math.sin((Math.PI / 2) * Math.min(1, (size - 1 - i) / tail));
   return { bus, lufs: loudness(bus) };
 }
 

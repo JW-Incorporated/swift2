@@ -37,7 +37,10 @@ describe('the plan', () => {
     const entries = pieces.map((p: Loose) => p.entry);
     const main = entries.filter((e: Loose) => e.kind !== 'clue').flatMap((e: Loose) => e.stories);
     expect(new Set(main).size).toBe(main.length);
-    for (const part of ['id', 'track']) expect(new Set(entries.map((e: Loose) => e[part])).size).toBe(entries.length);
+    expect(new Set(entries.map((e: Loose) => e.id)).size).toBe(entries.length);
+    // An approved piece of the bank comes back, never right away; a tune of the studio does not.
+    const tunes = pieces.map((p: Loose) => p.reel.track).filter((track: string) => !track.startsWith('bank.'));
+    expect(new Set(tunes).size).toBe(tunes.length);
     entries.slice(1).forEach((e: Loose, i: number) => { expect(e.opening).not.toBe(entries[i].opening); expect(e.mood).not.toBe(entries[i].mood); });
   });
 

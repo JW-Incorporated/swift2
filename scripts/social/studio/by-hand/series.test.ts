@@ -1,6 +1,7 @@
 // The "Blank Spaces" series: what its exception opens, what stays shut, and its calendar.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { SERIES, SERIES_ORDER, seriesSchedule } from '../../lib/blank-spaces-series.mjs';
+import { SERIES, SERIES_ORDER, seriesSchedule, seriesTrack } from '../../lib/blank-spaces-series.mjs';
+import { OWNER_ONLY_REELS } from '../../lib/owner-only-reels.mjs';
 import { loadArchive } from '../archive.mjs';
 import { reelFindings } from '../check-reel.mjs';
 import { enlarged, photoSizes } from '../scenes/stories.mjs';
@@ -36,7 +37,7 @@ describe.each(ids)('%s', (id) => {
 });
 
 it('does not cover another track', () => {
-  expect(check('blank-spaces-rel-harris', (r) => void (r.track = 'night-bus'))).toMatch(/plays night-bus/);
+  expect(check('blank-spaces-rel-alwyn', (r) => void (r.track = 'shed'))).toMatch(/plays shed/);
 });
 
 describe('a photo under the hook', () => {
@@ -64,13 +65,22 @@ it('counts months, years, songs and albums itself', () => {
   expect(found.join()).toMatch(/15 months/);
 });
 
-it('never opens the two chapters the owner left out, and no two reels share their music', () => {
+it('never opens the two chapters the owner left out, and no reel plays what the one before it played', () => {
   const chapters = SERIES_ORDER.map(({ chapter }) => chapter);
   expect(new Set(chapters).size).toBe(16);
   expect(chapters).not.toContain('rel-kennedy');
   expect(chapters).not.toContain('single-2016');
   expect(SERIES_ORDER.map(({ id }) => id)).toEqual(expect.arrayContaining(ids));
-  expect(new Set(Object.values(SERIES).map(({ track, seed }) => `${track} ${seed}`)).size).toBe(ids.length);
+  const ready = SERIES_ORDER.filter(({ id }) => Object.hasOwn(OWNER_ONLY_REELS, id));
+  const pieces = ready.map(({ id }) => OWNER_ONLY_REELS[id as keyof typeof OWNER_ONLY_REELS].track.split('.')[1]);
+  pieces.slice(1).forEach((piece, n) => expect(piece).not.toBe(pieces[n]));
+});
+
+it('knows what a queued reel of the series plays, by its name', () => {
+  expect(seriesTrack('blank-spaces-2026-12-21')).toBe(OWNER_ONLY_REELS['blank-spaces'].track);
+  expect(seriesTrack('blank-spaces-rel-harris-v3')).toBe(SERIES['blank-spaces-rel-harris'].track);
+  expect(seriesTrack('blank-spaces-single-2010')).toBeUndefined();
+  expect(seriesTrack('site-search-1989-2026-12-14')).toBeUndefined();
 });
 
 it('runs three a week from the teaser on, never two days running', () => {

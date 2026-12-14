@@ -57,8 +57,7 @@ export const SERIES = Object.freeze({
     name: 'Jake Gyllenhaal',
     song: 'All Too Well (10 Minute Version)',
     zoom: 1.5,
-    track: 'shed',
-    seed: 19,
+    track: 'bank.gentle-piano.20',
     accent: '#f0c948',
     ink: '52,8,14',
     photos: {
@@ -90,7 +89,7 @@ export const SERIES = Object.freeze({
         { name: 'Entertainment Tonight', url: 'https://www.etonline.com/taylor-swifts-dating-history-a-timeline-of-her-most-famous-relationships-207470', says: 'the dates' },
       ],
     },
-    films: ['9fb96c05b6b79ecfdb2f3bcf9a4c8b5f298d308d6f2f603949446a258154c349', '44463ea85a034e8554f6c316de687632b70dcfeb16a1ddee76e0927cd369fa81'],
+    films: ['9fb96c05b6b79ecfdb2f3bcf9a4c8b5f298d308d6f2f603949446a258154c349', '44463ea85a034e8554f6c316de687632b70dcfeb16a1ddee76e0927cd369fa81', '21fda29a5a5456aa4156747fd5807532b53f0c1c3855ea559bd664c636e5a0b5'],
   },
   'blank-spaces-rel-harris': {
     title: 'The song with the fake name',
@@ -99,8 +98,7 @@ export const SERIES = Object.freeze({
     name: 'Calvin Harris',
     song: 'This Is What You Came For',
     zoom: 1.9,
-    track: 'glasshouse',
-    seed: 19,
+    track: 'bank.sunny-strum.28',
     accent: '#7fd4f7',
     ink: '4,34,56',
     photos: {
@@ -128,7 +126,7 @@ export const SERIES = Object.freeze({
         { name: 'Rolling Stone', url: 'https://www.rollingstone.com/music/music-news/calvin-harris-taylor-swift-song-co-write-questions-we-still-have-86428/', says: 'her representative and he both confirmed the pen name in July 2016' },
       ],
     },
-    films: ['1ecd67be365219494b09358311222da299683f63307c386de8bd819f0b82e9d7', '5d912c2acf735dca43734390d0c126396d615e4e717f57f33e53368e983007a2'],
+    films: ['1ecd67be365219494b09358311222da299683f63307c386de8bd819f0b82e9d7', '5d912c2acf735dca43734390d0c126396d615e4e717f57f33e53368e983007a2', '7729496316e96a18a62d66a7ac38a8622bd1c2d53a855b7937d4590db3b59916'],
   },
   'blank-spaces-rel-alwyn': {
     title: 'The one that does not fit on the screen',
@@ -137,8 +135,7 @@ export const SERIES = Object.freeze({
     name: 'Joe Alwyn',
     song: 'Sweet Nothing',
     zoom: 1.3,
-    track: 'night-bus',
-    seed: 16,
+    track: 'bank.moody-guitar-beat.24',
     grade: 1.15,
     accent: '#c9b8ff',
     ink: '22,20,34',
@@ -186,13 +183,20 @@ export const SERIES = Object.freeze({
         { name: 'Yahoo Entertainment', url: 'https://www.yahoo.com/entertainment/music/articles/taylor-swift-dating-history-jake-172100349.html', says: 'where it ends, December 2012' },
       ],
     },
-    films: ['029d27bed935dd7107d20a1786cf649ef2533f0de22c82bd037c164cf5de0ff3', 'd1fd1fd49fefbcdb9016f3086346998bd7e4893f4d015cd4a643723eae0a4384'],
+    films: ['029d27bed935dd7107d20a1786cf649ef2533f0de22c82bd037c164cf5de0ff3', 'd1fd1fd49fefbcdb9016f3086346998bd7e4893f4d015cd4a643723eae0a4384', 'a4bd8294b8bbdb8b5f0a8b83cb1a4496a0b62662c9829aa721862b2471674253'],
   },
 });
 
-/** The track of a series reel by the name it is queued under, which may have a date behind it. For the planner's memory. */
-export const seriesTrack = (reelId) =>
-  Object.entries(SERIES).find(([id]) => reelId === id || String(reelId).startsWith(`${id}-`))?.[1].track;
+/** What the teaser plays; the rest of it is in owner-only-reels.mjs. */
+export const TEASER_TRACK = 'bank.moody-guitar-beat.24';
+
+/** The track of the teaser or a series reel by the name it is queued under, which may have a date behind it. For the planner's memory. */
+export const seriesTrack = (reelId) => {
+  // The longest name first: every reel of the series begins with the teaser's.
+  const ids = SERIES_ORDER.map(({ id }) => id).sort((a, b) => b.length - a.length);
+  const id = ids.find((name) => reelId === name || String(reelId).startsWith(`${name}-`));
+  return id === 'blank-spaces' ? TEASER_TRACK : SERIES[id]?.track;
+};
 
 /** On every last picture: where this is, and who made it. */
 export const SERIES_FOOT = ['longlivets.com', 'made by fans'];

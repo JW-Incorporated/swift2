@@ -72,10 +72,12 @@ the GitHub release that also keeps the reels (`social-reels`), as
 that differ from the list are refused.
 
 ```
-node scripts/social/studio/music/add-to-bank.mjs --file <piece.mp3> --name <name> --bpm <n> --kinds week,clue,on-this-day,site-cut --out-dir <dir>
+node scripts/social/studio/music/add-to-bank.mjs --file <piece.mp3> --name <name> --bpm <n> --kinds week,clue,on-this-day,site-cut [--bar <seconds>] --out-dir <dir>
 ```
 
-This measures the piece, writes its entry and leaves a copy under the right name in
+A reel begins on `--bar`, the piece's first clear bar, when its length still fits, and
+else on the first beat; a bar that is not on a beat is refused. The last bar is struck
+and fades out. The command measures the piece, writes its entry and leaves a copy under the right name in
 `<dir>`. It uploads nothing. **Upload first, then merge the entry**: the planner uses
 what is listed. The release is public, so an uploaded piece can be downloaded by anyone.
 
@@ -129,7 +131,7 @@ node scripts/social/studio/render-reel.mjs --reel scripts/social/studio/by-hand/
 
 - Without `--by-hand` it is refused. The planner never passes it, and without it
   no reel may film a chapter of that thread or name one in a claim.
-- The timeline and its music are in `studio/by-hand/`, not in `reels/`.
+- The timeline is in `studio/by-hand/`, not in `reels/`. Its music is a piece of the bank.
 - No partner is named in the teaser. The `chapter` scene hides every chapter but the
   one it opens; the bar still shows the others as coloured stretches without a name.
   It refuses to film a card whose words leave the safe area.

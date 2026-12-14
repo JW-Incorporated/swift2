@@ -1,17 +1,11 @@
 // The way in for a reel made by hand (lib/owner-only-reels.mjs). It opens only for a render started with
 // --by-hand, which the planner never does, and only for the stories, chapters and words written out there.
 import { OWNER_ONLY_REELS } from '../lib/owner-only-reels.mjs';
-import { SERIES } from '../lib/blank-spaces-series.mjs';
 import { trusted, rumorMark } from './standing.mjs';
 
 /** What the studio knows of this reel's exception, or null. */
 export const exceptionFor = (id) =>
   Object.hasOwn(OWNER_ONLY_REELS, id) ? OWNER_ONLY_REELS[id] : null;
-
-/** Makes the reel's own music known; no other timeline can name it. The series plays the studio's own tracks. */
-export const openTrack = async (id) => {
-  if (!Object.hasOwn(SERIES, id)) await import(`./by-hand/${id}-music.mjs`);
-};
 
 export const lineOf = ({ lines }) => lines.join(' ').replaceAll('*', '');
 

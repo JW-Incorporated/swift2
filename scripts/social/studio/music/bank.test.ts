@@ -3,13 +3,13 @@ import { createHash } from 'node:crypto';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { memory } from '../../planner/memory.mjs';
 import { bankMoods, mostBeats, trackName } from '../../planner/music.mjs';
 import { bankFor } from '../../planner/plan.mjs';
 import { cutsFor } from '../by-hand/series.mjs';
 import { entryFor } from './add-to-bank.mjs';
-import { BANK, addBankTrack, bankAsset, bankBeats, bankBytes, bankUrl, finished, firstBeat } from './bank.mjs';
+import { BANK, addBankTrack, bankAsset, bankBeats, beginsAt, bankBytes, bankUrl, finished, firstBeat } from './bank.mjs';
 import { SR, loudness } from './dsp.mjs';
 import { TRACKS } from './tracks.mjs';
 
@@ -20,14 +20,15 @@ const piece = (name: string, kinds: string[], more = {}) => ({
   bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), ...more,
 });
 const listed = [...BANK];
+beforeEach(() => void BANK.splice(0));
 afterEach(() => {
   BANK.splice(0, BANK.length, ...listed);
   for (const name of Object.keys(TRACKS)) if (name.startsWith('bank.')) delete TRACKS[name as keyof typeof TRACKS];
 });
 
 it('lists only whole entries, each name once', () => {
-  expect(new Set(BANK.map(({ name }: { name: string }) => name)).size).toBe(BANK.length);
-  for (const entry of BANK) {
+  expect(new Set(listed.map(({ name }) => name)).size).toBe(listed.length);
+  for (const entry of listed) {
     expect(entry.name).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     expect(entry.sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(entry.kinds.length).toBeGreaterThan(0);
@@ -47,7 +48,7 @@ describe('a track of the bank', () => {
   it('gives a series reel its cuts at any length', () => {
     for (const beats of [16, 20, 28, 40]) {
       const cuts = [0, ...Object.values(cutsFor(beats)), beats];
-      expect(cuts.every((at) => Number.isInteger(at * 2))).toBe(true);
+      expect(cuts.every(Number.isInteger)).toBe(true);
       expect(cuts.slice(1).every((at, n) => at - cuts[n] >= 1)).toBe(true);
     }
   });
@@ -84,9 +85,18 @@ const knocks = (bpm: number, start: number, seconds = 20) => {
   return bus;
 };
 
+it('begins on a whole bar when the reel is short enough, else on the first beat', () => {
+  const entry = piece('porch', ['week'], { start: 0.45, bar: 2.03 });
+  expect(beginsAt(entry, 16)).toBe(2.03);
+  expect(beginsAt(entry, 19.2)).toBe(0.45);
+  expect(beginsAt(piece('attic', ['week']), 16)).toBe(0.03);
+});
+
 it('finds the first beat, levels the piece and fades its end', () => {
   expect(firstBeat(knocks(90, 0.3), 90)).toBeCloseTo(0.3, 1);
-  const { bus } = finished(knocks(90, 0.1));
+  const { bus } = finished(knocks(90, 0.1), 2.667);
+  const loudest = (from: number) => bus.l.slice(from * SR, (from + 0.6) * SR).reduce((most, v) => Math.max(most, v), 0);
+  expect(loudest(19.3)).toBeLessThan(loudest(17) / 2);
   expect(Math.abs(bus.l.at(-1) ?? 1)).toBeLessThan(0.001);
   expect(bus.l.reduce((most, v) => Math.max(most, Math.abs(v)), 0)).toBeLessThanOrEqual(0.881);
   expect(loudness(bus)).toBeLessThan(-12);
@@ -96,6 +106,8 @@ it('does not list a piece without a proper name, tempo or format', () => {
   const given = { bytes, bus: knocks(90, 0.1), title: 'Porch', feel: 'warm' };
   expect(() => entryFor({ ...given, name: 'My Porch', kinds: [], bpm: 400 })).toThrow(/--name.*--bpm.*--kinds/);
   expect(() => entryFor({ ...given, name: 'porch', kinds: ['advert'], bpm: 90 })).toThrow(/--kinds is some of/);
+  // Half a beat beside the first one.
+  expect(() => entryFor({ ...given, name: 'porch', kinds: ['week'], bpm: 90, bar: 0.43 })).toThrow(/not on a beat/);
 });
 
 describe("the planner's turns", () => {
