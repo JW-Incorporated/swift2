@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 103
+
+## Taylor Swift Wears $10K Prada Dress for Birthday Celebration in NYC
+
+- first seen: 2026-12-14 15:31 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift celebrated her birthday in New York City while wearing a Prada micro minidress valued at $10,000. The choice of outfit highlights her fashion sense on this special occasion.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-celebrates-birthday-10k-074919841.html
+
+## Taylor Swift Reflects on Birthday and Inspirations for 'Christmas Tree Farm'
+
+- first seen: 2026-12-14 15:31 UTC | category: music | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift shares her birthday wish and discusses the childhood experiences that inspired her song 'Christmas Tree Farm'. The article highlights her personal connections to the music she creates.
+- sources:
+  - [unverified] Indie Boulevard Magazine — https://indieboulevard.com/2026/12/14/taylor-swifts-37th-birthday-wish-and-the-childhood-behind-christmas-tree-farm/
 
 ## Taylor Swift reportedly plans new album release for early next year
 
@@ -859,11 +875,3 @@ Stories: 102
 - summary: In an exclusive interview, Claire Kittle shared her experience of meeting Taylor Swift for the first time, highlighting the thought-provoking questions the singer asked that left an impression on her.
 - sources:
   - [established] People — https://people.com/claire-kittle-recalls-taylor-swift-asking-questions-that-matter-the-first-time-they-met-exclusive-12364874
-
-## Taylor Swift's Right to Wear a Sweater Discussed in Opinion Piece
-
-- first seen: 2026-12-11 15:26 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: An opinion article in USA Today argues that Taylor Swift should have the same freedom to wear a sweater as anyone else. The piece reflects on celebrity fashion choices and public perceptions.
-- sources:
-  - [established] USA Today — https://www.usatoday.com/story/opinion/columnist/2026/12/11/taylor-swift-pregnant-sweater-sexism/93178514007/
