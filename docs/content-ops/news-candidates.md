@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 102
+
+## Taylor Swift reportedly plans new album release for early next year
+
+- first seen: 2026-12-14 14:31 UTC | category: release | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: According to a report, Taylor Swift is set to release a new album early next year, despite ongoing rumors surrounding her pregnancy. Details about the album have yet to be confirmed.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/album-coming-early-next-taylor-140442398.html
+
+## Travis Kelce's Career Milestone Coincides with Taylor Swift's Birthday
+
+- first seen: 2026-12-14 14:31 UTC | category: relationship | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: The Kansas City Chiefs acknowledged Travis Kelce's 13th career milestone on the same day as Taylor Swift's birthday, creating a noteworthy connection between the athlete and the pop star. This coincidence highlights their public association.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/chiefs-celebrate-travis-kelce-13-season-record-swift-bday-1236405828/
 
 ## Taylor Swift's Birthday Dress Sparks Rumors About 2027 Plans
 
@@ -216,12 +232,13 @@ Stories: 103
 ## Chiefs Acknowledge Taylor Swift After Kelce's Milestone
 
 - first seen: 2026-12-14 01:46 UTC | category: relationship | importance: 4
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: The Kansas City Chiefs recognized Taylor Swift in a recent mention following Travis Kelce's career milestone. The acknowledgment highlights the intersection of sports and celebrity culture.
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/14/travis-kelce-ruins-taylor-swift-s-birthday-party-while-the-singer-hangs-out-with-sabrina-carpenter-and-gigi-hadid.html
   - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318539561.html
   - [unverified] The Mercury News — https://www.mercurynews.com/2026/12/14/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/travis-kelce-comments-viral-clip-135016481.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/chiefs-taylor-swift-nod-travis-013426689.html
 
 ## Taylor Swift Celebrates Birthday at Chiefs Game with Special Gift
@@ -850,27 +867,3 @@ Stories: 103
 - summary: An opinion article in USA Today argues that Taylor Swift should have the same freedom to wear a sweater as anyone else. The piece reflects on celebrity fashion choices and public perceptions.
 - sources:
   - [established] USA Today — https://www.usatoday.com/story/opinion/columnist/2026/12/11/taylor-swift-pregnant-sweater-sexism/93178514007/
-
-## Travis Kelce Addresses Taylor Swift Pregnancy Rumors on Podcast
-
-- first seen: 2026-12-11 14:26 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce spoke about the pregnancy rumors involving Taylor Swift during a podcast segment. His comments were in response to discussions about the speculations circulating online.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74675432/travis-kelce-comments-taylor-swift-pregnancy-instagram-comment/
-
-## Taylor Swift Includes Bow in Recent Outfit, Sparking Easter Egg Speculation
-
-- first seen: 2026-12-11 14:26 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen incorporating a bow into her outfit, leading to speculation about potential Easter eggs related to her work. Fans continue to analyze her fashion choices for hidden meanings.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74675895/taylor-swift-bow-easter-eggs/
-
-## Fans Notice Taylor Swift's Black Dress Trend
-
-- first seen: 2026-12-11 14:26 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift has been spotted in a series of black dresses, leading fans to search for potential Easter eggs related to her music. This trend has caught the attention of the public and sparked discussions online.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-black-dress-streak-134314973.html
