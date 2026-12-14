@@ -14,7 +14,7 @@ Both need the content bundle (`npm run sync:content`).
 | Format | Made from | Ways to tell it | When |
 |---|---|---|---|
 | On this day | One vault story with a script in `written/on-this-day.mjs` | As its script says | Its own date |
-| This week in Taylor | Two to four stories of the last seven days that have a real photo and that a fan is happy about | `countdown`, `straight-in`, `front-page` | Sunday, made that day, or Monday when Sunday brought none |
+| This week in Taylor | Three to five stories of the last seven days that have a real photo and that a fan is happy about | `straight-in`, `answer-last`, `day-by-day` | Sunday, made that day, or Monday when Sunday brought none |
 | Clue file | One confirmed pair with a script in `written/clues.mjs` | As its script says | Once a week |
 | Site cut | The site itself | `era`, `versus`, `search`, `theme`, `web` | Fills what is left |
 
@@ -46,18 +46,17 @@ A line on screen is one of three things, and `words-gate.mjs` refuses anything e
 
 - **A line someone wrote** (`written/*.mjs`), for clues and dates. Each stands on a quote from the record, and a number or name in it must be in the record too. `seal` is a hash of what was read: when the title, the date or a field it stands on changes, the script is out of use. `node scripts/social/planner/written.mjs` lists those, with the seal to set after reading the script against its source again.
 - **A fixed line** (`lines.mjs`) without any fact. A fact is a slot, worked out again by the gate.
-- **Two to four words from a headline**, also `headline.mjs`: "a surprise song", over the photo of a story whose page follows. Whole from its "a" or "her" to a border in the sentence, or nothing.
-- **A short line from a headline** (`headline.mjs`), for the week's news, which nobody can write in advance. It only drops the end, at a stop or before a phrase that can go, and never where a number, a "not" or the source of the claim would go with it. When no line results, the video shows the story's photo and then its page with the whole headline.
+- **The opening of a round-up** (`hook` in `headline.mjs`), which nobody can write in advance: the strongest story of the week in its own headline's words. It drops an opening "At the gala," and the end at a stop or before "that", and never where a "not", a doubt or the source of the claim would go with it. A title that swears or reads as something else out of context ("Elizabeth Taylor", `misread` in `topics.mjs`) never opens. Every story is also a card with its whole headline, and the telling words of it light up.
 
-A caption is a feeling without any fact in it, the story as a fan would say it, and a question (`captions.mjs`). The story is the `told` line of the script, held to the record like the lines on screen, or for a round-up the glimpses of its headlines. Every caption says that fans made this, in one of nine ways of two to five words, and half of them also name the site. The end card says "made by fans" under the address. Three hashtags at most. Anything else is refused, whoever wrote it.
+A caption is a feeling without any fact in it, the story as a fan would say it, and a question (`captions.mjs`). The story is the `told` line of the script, held to the record like the lines on screen, or for a round-up the whole headline of every story it shows, with "(via <outlet>)" after a reported one. Every caption says that fans made this, in one of nine ways of two to five words, and half of them also name the site. The end card says "made by fans" under the address. Three hashtags at most. Anything else is refused, whoever wrote it.
 
-A story known only from the live feed is used only in "This week", and only with "<outlet> reports" on screen. It is left out when its headline has a number, because the studio cannot look that number up.
+A story known only from the live feed is used only in "This week", and only with "<outlet> reports" on its card. It is left out when its headline has a number, because the studio cannot look that number up.
 
 ## Which stories
 
 The studio's `storyFault` decides whether a story may be shown, as a card or as a whole page. On top of that `topics.mjs` leaves out, in every format and for live items too: old quarrels (named people anywhere in the record, words like "feud" or "answers a critic" in the title or lead), death, tributes, health and crime, stories of heartbreak, and unhappy news such as losses, ticket anger or emissions. A song or album title is a name and is not held against a story. While filming, the same stories are taken off the page, so none shows up in a search list or on an era page.
 
-With fewer than two stories left there is no round-up. When the live feed does not answer, only the round-up waits; everything else is made. A logo, poster or sleeve never fills the screen: that story goes straight to its page.
+With fewer than three stories left, or none of her own to open on, there is no round-up that week and its place is free for another format. News about somebody else who mentions her comes last, one at most. A headline that begins with a title in quotes is hers when that title is in the archive's track lists or an album, or when it names her. When the live feed does not answer, only the round-up waits; everything else is made. A logo, poster or sleeve never fills the screen: that story gets a card and never opens.
 
 The TTPD and Showgirl era pages are not filmed as a front door, because they open on stories the studio refuses.
 
@@ -67,7 +66,7 @@ Before filming: the studio's schema, stories, claims and text checks, then the w
 
 ## Handing over
 
-Each piece comes out as `<id>.mp4`, `<id>.jpg` and `<id>.json`. The JSON is a reel queue item. `record.mjs` is the only file that knows that format. It carries `format`, so the results can tell the formats apart. It has no `critique` and no approval: Tree adds the first, his workflow the second. A round-up may be posted for four days: its timing is `dated`, because an item with the timing `news` ends after 48 hours.
+Each piece comes out as `<id>.mp4`, `<id>.jpg` and `<id>.json`. The JSON is a reel queue item. Its `onScreenText` holds every word of the film, those in our own pictures too, such as a credit. `record.mjs` is the only file that knows that format. It carries `format`, so the results can tell the formats apart. It has no `critique` and no approval: Tree adds the first, his workflow the second. A round-up may be posted for four days: its timing is `dated`, because an item with the timing `news` ends after 48 hours.
 
 A real run leaves them as the artifact `reels-<run id>`. `social-format-planner.yml` picks it up when the run is over and opens the draft PR.
 

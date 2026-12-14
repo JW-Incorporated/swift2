@@ -23,6 +23,13 @@ const SOUR = /\b(?:emissions?|carbon|private jets?|zero wins|goes? 0-for|0-for-\
 const DOWN = /\b(?:ends? (?:taylor|her|its)|los(?:es?|ing|t)|beat(?:s|en)?|over taylor|overt(?:akes?|ook)|falls|fell|slid(?:es?)?|slips?|drops? (?:from|to|out)|dethron\w*|snub\w*|miss(?:es|ed)|critici\w+|slams?|mocks?|jab|questions|behind|no longer|walks? back|rejects?|0 for|cancel\w*|shut out|wouldn[’']t|backlash|too [“"]?poor|boo(?:s|ed)|flops?|protest|leaks?|double standard|death|attack)\b/i;
 const DOWN_LEAD = /\b(?:taylor (?:was |came |in )?second|runner-up|hasn[’']t topped|lost to)\b/i;
 
+/** Song titles that are no words to open a film on: they swear, name somebody else, or sound like bad news to who does not know the song. */
+const SWEARS = /(?<!\p{L})(?:slut\p{L}*|shit\p{L}*|bullshit|fuck\p{L}*|bitch\p{L}*|whore\p{L}*|asshole\p{L}*|damn|goddamn)(?!\p{L})/iu;
+const SOMEBODY_ELSE = /\b(?:Elizabeth Taylor|Clara Bow|Tim McGraw)\b|[“"‘'](?:Dear John|Peter|Robin|Cassandra|Betty|Dorothea|Marjorie|Ronan)[”"’']/i;
+const SOUNDS_BAD = /[“"‘'](?:Wood|Cancelled!?|Guilty as Sin\??|Fresh Out the Slammer|Death by a Thousand Cuts|no body, no crime|High Infidelity|Down Bad|I Did Something Bad|Bad Blood)[”"’']/i;
+/** True for an opening that a stranger would take for something else. The story may still be a card, where its whole headline explains it. */
+export const misread = (text) => [SWEARS, SOMEBODY_ELSE, SOUNDS_BAD].some((list) => list.test(text));
+
 /** A quoted title is a name and tells no story: “Heartbreak Prince” may be named. */
 const unquoted = (text) => String(text ?? '').replace(/[“"][^”"]+[”"]/g, ' ').replace(/\bHeartbreak (?:Prince|Is the National Anthem)\b/gi, ' ');
 

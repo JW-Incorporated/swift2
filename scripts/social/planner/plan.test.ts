@@ -53,6 +53,8 @@ describe('the plan', () => {
     expect(slots.filter((s) => s.kind === 'week')).toEqual([expect.objectContaining({ date: '2026-12-20', waiting: true }), expect.objectContaining({ date: '2026-12-27', waiting: true })]);
     const sunday = await plan({ from: '2026-12-20', today: '2026-12-20', days: 1 });
     expect(sunday.slots.some((s) => s.kind === 'week')).toBe(false);
+    // Its place is not lost: another format gets the day.
+    expect(sunday.slots.map((s) => [s.date, Boolean(s.piece)])).toEqual([['2026-12-20', true]]);
   });
 
   it('makes nothing for a day that has its piece', async () => {

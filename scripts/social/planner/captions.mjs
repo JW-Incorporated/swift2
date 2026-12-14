@@ -5,7 +5,7 @@
 import { checkOpeners, checkVoice } from '../check-drafts.mjs';
 import { checkVoiceStyle } from '../lib/voice-gates.mjs';
 import { turnOf } from './lines.mjs';
-import { bannedIn, gateCaption, glimpsesOf } from './words-gate.mjs';
+import { bannedIn, gateCaption } from './words-gate.mjs';
 
 const FEELINGS = {
   'on-this-day': [
@@ -116,7 +116,9 @@ const ASKS = {
   web: ['which clue got you the worst?', 'which clue would you follow first?', 'which clue would you show a friend?', 'which dot would you tap?', 'which line surprised you?'],
 };
 const TOLD = '{told}';
-const GAVE = ['this week gave us {glimpses}.', 'on the list: {glimpses}.', 'your recap: {glimpses}.'];
+/** A round-up lists every headline it shows, whole, so the caption is clear to somebody who never plays the video. */
+const GAVE = ['this week:', 'on the list:', 'your recap:', 'the week in headlines:'];
+const VIA = '(via {outlet})';
 /** Where the rest is. The profile links the site, so half of the captions leave it out. */
 const SITE = [
   'every story with its sources is at longlivets.com',
@@ -135,7 +137,7 @@ const TAGS = ['#taylorswift #swifties', '#swiftie #taylorswift', '#taylorswift #
 export const SIGNS = SITE.length * 2 * LABELS.length;
 export const signed = (sign) => ({ site: sign % 2 ? null : SITE[(sign / 2) % SITE.length], label: LABELS[sign % LABELS.length], tags: TAGS[sign % TAGS.length] });
 /** Labels of their own, apart from the frames that slots are filled in. */
-export const CAPTION_FRAMES = [...Object.values(FEELINGS).flat(), ...Object.values(ABOUT).flat(), ...Object.values(ASKS).flat(), TOLD, ...GAVE, ...SITE, ...LABELS, ...TAGS];
+export const CAPTION_FRAMES = [...Object.values(FEELINGS).flat(), ...Object.values(ABOUT).flat(), ...Object.values(ASKS).flat(), TOLD, ...GAVE, VIA, ...SITE, ...LABELS, ...TAGS];
 export const feelingsFor = (kind) => FEELINGS[kind];
 export const asksFor = ({ kind, structures }) => ASKS[kind] ?? [...ASKS[structures[0]], ...ASKS.any];
 
@@ -149,8 +151,8 @@ export function writeCaption({ candidate, feeling, ask, sign = 0, question = 0, 
   const middle = [];
   if (facts.script) middle.push([own(TOLD, { told: facts.script.told })]);
   else if (kind === 'week') {
-    const glimpses = glimpsesOf(facts.stories);
-    if (glimpses) middle.push([own(GAVE[turnOf('gave', question, GAVE.length)], { glimpses })]);
+    middle.push([own(GAVE[turnOf('gave', question, GAVE.length)])]);
+    for (const { id, title, outlet } of facts.stories) middle.push([{ text: title, story: id, field: 'title' }, ...(outlet ? [own(VIA, { outlet })] : [])]);
   } else {
     const [era, other] = facts.eras;
     const about = ABOUT[structures[0]];

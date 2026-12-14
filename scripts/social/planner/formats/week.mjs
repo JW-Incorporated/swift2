@@ -1,139 +1,107 @@
-// This week in Taylor: two to four stories, each as its real photo or its own page on the site, with
-// one short line. Confirmed stories from the vault, and reported ones only with the outlet named.
+// This week in Taylor: three to five stories. It opens on the strongest one in the words of its own
+// headline, then shows each story once as a card: its photo, its whole headline, the telling words lit up.
+// Confirmed stories from the vault, and reported ones only with the outlet named on the card.
 import { entrance, fillCut, startCut } from '../cut.mjs';
-import { glimpse, shortLine } from '../headline.mjs';
+import { hook, mainClause } from '../headline.mjs';
 import { line, wayOf } from '../lines.mjs';
+import { ERAS } from '../../../../packages/experience/src/eras.ts';
 import { lookOf, oncePerEvent } from '../material.mjs';
-import { happy } from '../topics.mjs';
-import { clean, readingTime } from '../words.mjs';
+import { happy, misread } from '../topics.mjs';
+import { clean, phrases, readingTime, shown } from '../words.mjs';
 import { viewsFor } from '../views.mjs';
+import { mayPrint } from '../words-gate.mjs';
 
 export const KIND = 'week';
-export const BAR = 0;
-const LEAST = 2;
-const MOST = 4;
+/** Lower than it looks: an item of the feed never gets the points a vault story has for being notable. */
+export const BAR = -15;
+const LEAST = 3;
+const MOST = 5;
 const DAY_MS = 86_400_000;
-/** A round-up whose pictures are mostly the same era art is no round-up. */
-const MOST_WITHOUT_PHOTO = 1;
-const END = 5;
-/** How long a photo stands alone before its page. */
-const PHOTO_SECONDS = 1.1;
-/** Longest a page stands: past this it is a slide and not a film. */
-const PAGE_SECONDS = 2.9;
+/** Seconds one card stands, a short headline and a long one. */
+const CARD = [2, 2.4];
+/** The address, alone: a round-up has said what it had to say. */
+const END_SECONDS = 2;
 const at = ({ year, month, day }) => Date.UTC(year, month - 1, day);
 const names = (story) => new Set((story.title.match(/\p{Lu}[\p{L}’']{3,}/gu) ?? []).filter((w) => !['Taylor', 'Swift', 'Knew', 'With'].includes(w)));
 
 /** The same news told by the vault and by the feed: one is enough, and the vault's is the better told. */
 const sameNews = (a, b) => [...names(a)].filter((w) => names(b).has(w)).length >= 2;
 
-/**
- * How a story can be shown: `photo` (its real photo, our line), `page` (its own page, which prints the
- * whole headline), `art` (the era's art, our line), or null when it has neither a picture nor a line.
- */
-export function showing(story) {
-  const said = shortLine(story.title);
-  const filmed = !story.outlet && !story.pageHold && !story.standIn;
-  if (story.photos.length && !story.photos[0].flat && said) return 'photo';
-  if (filmed && story.photos.length) return 'page';
-  return said && !story.outlet ? 'art' : null;
+/** Albums whose name at the head of a headline can only be the album; "Red" and "Lover" may be a carpet or a friend. */
+const ALBUMS = ERAS.map(({ name }) => name).filter((name) => name.length > 5);
+
+/** Its headline is about her or her work, and not about somebody who mentions her. A title in quotes may be anybody's, so it has to be one of hers (material.mjs) or stand next to her name. */
+export function hers({ title, outlet, opensOnHers }) {
+  const told = mainClause(title);
+  return Boolean(opensOnHers) || /^[“‘].*(?<!\p{L})Taylor(?!\p{L})/u.test(told)
+    || /^(?:Taylor(?!\p{L})|[^,]{1,40} (?:and|&) Taylor(?!\p{L}))/u.test(told)
+    || ALBUMS.some((name) => told.startsWith(name))
+    || Boolean(outlet && told.startsWith(outlet) && /\bTaylor\b/.test(told));
 }
 
-/** The seven days up to `date`. One candidate, or none when fewer than two stories can be shown well. */
+const canOpen = (story) => hers(story) && !story.outlet && story.photos.length > 0 && !story.photos[0].flat && Boolean(hook(story.title)) && !misread(hook(story.title));
+const byWorth = (a, b) => b.interest - a.interest || (a.id < b.id ? -1 : 1);
+
+/** The seven days up to `date`. One candidate, or none: with fewer than three stories, or none to open on, the week has no round-up. */
 export function candidates({ vault, live }, date) {
   const end = Date.parse(date);
-  const fresh = (s) => !s.hold && s.date?.day && at(s.date) <= end && at(s.date) > end - 7 * DAY_MS && s.interest >= BAR && happy(s) && showing(s);
+  const fresh = (s) => !s.hold && s.date?.day && at(s.date) <= end && at(s.date) > end - 7 * DAY_MS && s.interest >= BAR && happy(s) && s.photos.length > 0 && mayPrint(s);
   const told = oncePerEvent(vault.filter(fresh));
-  for (const story of live.filter(fresh).sort((a, b) => b.interest - a.interest)) if (!told.some((other) => sameNews(other, story))) told.push(story);
-  const byWorth = told.sort((a, b) => b.interest - a.interest || (a.id < b.id ? -1 : 1));
-  const plain = byWorth.filter((s) => showing(s) === 'art').slice(0, MOST_WITHOUT_PHOTO);
-  const best = byWorth.filter((s) => showing(s) !== 'art' || plain.includes(s)).slice(0, MOST);
-  if (best.length < LEAST) return [];
-  const structures = [...(best.filter((s) => s.photos.length).length >= 3 ? ['countdown'] : []), 'straight-in', 'front-page'];
-  return [{ kind: KIND, key: `${KIND}-${date}`, timing: 'dated', date, stories: best, score: 100, structures }];
+  for (const story of live.filter(fresh).sort(byWorth)) if (!told.some((other) => sameNews(other, story))) told.push(story);
+  const own = told.filter(hers).sort(byWorth);
+  const opener = own.find(canOpen);
+  // Somebody else's news that names her: one at most, and it comes last.
+  const guest = told.filter((s) => !hers(s)).sort(byWorth).slice(0, 1);
+  const best = [...new Set([opener, ...own])].slice(0, MOST - guest.length);
+  if (!opener || best.length + guest.length < LEAST) return [];
+  return [{ kind: KIND, key: `${KIND}-${date}`, timing: 'dated', date, stories: [...best, ...guest], score: 100, structures: ['straight-in', 'answer-last', 'day-by-day'] }];
 }
 
-export const OPENINGS = { countdown: 'deal', 'straight-in': 'story-first', 'front-page': 'front-page' };
-/** A round-up about Taylor opens on news she makes herself, not on a guest's, when there is any. */
-const herFirst = (stories) => {
-  const own = stories.find((s) => !s.outlet && s.photos.length && !s.photos[0].flat && /(?:^|, )Taylor (?!Swift[’'])/.test(clean(s.title)));
-  const first = own ?? stories.find((s) => s.photos.length && !s.photos[0].flat);
-  return first ? [first, ...stories.filter((s) => s !== first)] : stories;
-};
+export const OPENINGS = { 'straight-in': 'headline', 'answer-last': 'headline', 'day-by-day': 'headline' };
 
-/** Beats to see a story and read what is said: more where the page's whole headline is the text. */
-const beatsOf = (story, perBeat) => {
-  const page = showing(story) === 'page';
-  // A headline on a page is read in one sweep, faster than lines that come and go.
-  const read = page ? PHOTO_SECONDS + Math.min(PAGE_SECONDS, 0.5 + 0.17 * story.title.split(' ').length) : readingTime(shortLine(story.title)) + 0.5 + (story.outlet ? 0.8 : 0);
-  return Math.max(4, Math.ceil(read / perBeat));
-};
+/** The cards in the order they come. The first story of a candidate is the one it opens on. */
+function ordered(stories, structure) {
+  const own = stories.filter(hers);
+  const told = {
+    'straight-in': own,
+    'answer-last': [...own.slice(1), own[0]],
+    'day-by-day': [...own].sort((a, b) => at(a.date) - at(b.date)),
+  }[structure];
+  return [...told, ...stories.filter((s) => !hers(s))];
+}
+
+const beatsOf = (seconds, perBeat) => Math.ceil(seconds / perBeat - 0.05);
+const cardBeats = ({ title }, perBeat) => beatsOf(clean(title).split(' ').length > 10 ? CARD[1] : CARD[0], perBeat);
+/** What it opens on, in as many pieces as a viewer takes in at a glance. */
+const spoken = ({ title }) => phrases(hook(title)).map(shown);
+const hookBeats = ([first], perBeat) => beatsOf(Math.max(1.5, spoken(first).reduce((sum, piece) => sum + readingTime(piece), 0)), perBeat);
 
 export function build({ stories, date, key }, { structure, track, question = 0 }, looksAt) {
   const [year, month, day] = date.split('-').map(Number);
-  // The biggest comes last when counting down, and first when going straight in.
-  const order = structure === 'countdown' ? [...stories].reverse() : herFirst(stories);
+  const [opener] = stories;
+  const order = ordered(stories, structure);
   const look = lookOf('tloas');
   const facts = { stories: order, date: { year, month, day } };
   const cut = startCut({ id: key, title: 'This week in Taylor', track, look, backdrop: look.bg, facts });
-  let poster = 1.5;
+  // The opening showed its first photo; its card shows another when there is one.
+  const second = (story) => (story === opener && story.photos[1] && !story.photos[1].flat ? 1 : 0);
+  const viewOf = (story) => viewsFor(cut, { look: lookOf(story.eraId), looksAt, story: story.outlet ? { ...story, id: undefined, eraId: undefined } : story });
 
-  const tell = (story, i) => ({
-    least: beatsOf(story, cut.perBeat), grow: true,
-    go(len) {
-      const view = viewsFor(cut, { look: lookOf(story.eraId), looksAt, story: story.outlet ? { ...story, id: undefined, eraId: undefined } : story });
-      const how = showing(story);
-      const enter = i === 0 && structure === 'straight-in' ? { type: 'cut' } : entrance(i * 2 + question);
-      const start = cut.at;
-      if (how === 'page') {
-        // The photo with what it is about, then the page, which tells it itself. Without a person to see, or words of its own, the page alone.
-        const words = glimpse(story.title);
-        if (start > 0 && (story.photos[0].flat || !words)) return void view('headline', len, enter);
-        const photo = Math.max(2, Math.ceil(PHOTO_SECONDS / cut.perBeat));
-        cut.say(...(start === 0 ? line(wayOf('week', question)) : [words, { story: story.id, field: 'glimpse' }]), { at: start, len: photo, most: 180, ...(start === 0 ? { hard: true } : {}) });
-        view('close', photo, enter, { from: 1.9, to: 1.3 });
-        view('headline', len - photo, { type: 'whip', len: 0.5, from: 'bottom' });
-        return;
-      }
-      const opens = i === 0 && structure === 'straight-in';
-      const first = opens || story.outlet ? Math.min(2, len / 2) : 0;
-      if (opens) cut.say(...line(wayOf('week', question)), { at: 0, len: first, hard: true, most: 180 });
-      else if (story.outlet) cut.say(...line('outlet-says', { outlet: story.outlet }), { at: start, len: first, most: 130 });
-      cut.say(shortLine(story.title), { story: story.id, field: 'short' }, { at: start + first, len: len - first, most: 160 });
-      poster = start + first + 1.2;
-      if (how === 'art') return void view('tile', len, enter, { from: 2.4 });
-      const focus = looksAt[story.photos[0].url].focus;
-      const half = Math.ceil(len / 2);
-      view('close', half, enter, { at: focus, from: 2.1, to: 1.35 });
-      // Seen twice, never the same way: another photo, the whole of this one, or its page.
-      const turn = { type: 'punch', len: 0.45, amount: 0.4, flash: 0.25 };
-      view('close', len - half, turn, story.photos[1] ? { of: 1, from: 1.5, to: 1.15 } : { at: [focus[0], 0.5], from: 1.02, to: 1.16 });
-    },
-  });
-
-  const opening = {
-    countdown: { least: 4, go(len) {
-      const pictured = order.filter((s) => s.photos.length);
-      cut.scene('deal', { scene: 'drawn', kind: 'deal', photos: pictured.map((s) => s.photos[0].url), focus: pictured.map((s) => looksAt[s.photos[0].url].focus), every: Number((cut.perBeat / 2).toFixed(3)), bg: look.bg, art: look.art, accent: look.accent });
-      cut.say(...line(wayOf('week', question)), { at: 0, len, hard: true, most: 180 });
-      cut.shot('deal', len, { kick: 0.03 });
-    } },
-    'front-page': { least: 4, go(len) {
-      cut.say(...line(wayOf('week', question)), { at: 0, len, hard: true, most: 180 });
-      viewsFor(cut, { look })('tile', len, { type: 'cut' }, { from: 2.6 });
-    } },
-  }[structure];
-
+  // The track comes in whole bars. What is over goes to the opening and the address first, so no card stands long.
+  const spare = cut.left() - beatsNeeded({ stories }, cut.perBeat);
   fillCut(cut, [
-    ...(opening ? [opening] : []),
-    ...order.map(tell),
-    { least: END, go(len) {
-      cut.say(...line(wayOf('scream', question)), { at: cut.at, len: len - 2, zone: 'high', most: 150 });
-      cut.address({ at: cut.at + len - 2, len: 2 });
-      const top = order.find((s) => !s.outlet && !s.pageHold && !s.standIn && s.photos.length);
-      viewsFor(cut, { look: lookOf(top?.eraId ?? 'tloas'), story: top })('held', len, entrance(4));
+    { least: hookBeats(stories, cut.perBeat) + Math.min(1, spare), go(len) {
+      cut.tell(spoken(opener), { story: opener.id, field: 'hook' }, { at: 0, len, hard: true, most: 180 });
+      cut.say(...line(wayOf('week', question)), { at: 0, len, zone: { y: 262, height: 80 }, face: 'plain', most: 64, least: 64, hard: true });
+      viewOf(opener)('close', len, { type: 'cut' }, { from: 1.9, to: 1.3 });
+    } },
+    ...order.map((story, i) => ({ least: cardBeats(story, cut.perBeat), grow: true, go: (len) => viewOf(story)('card', len, entrance(i * 2 + question), { near: i % 2 === 0, of: second(story) }) })),
+    { least: beatsOf(END_SECONDS, cut.perBeat) + (spare > 1 ? 1 : 0), go(len) {
+      cut.address({ at: cut.at, len, middle: true });
+      viewsFor(cut, { look })('tile', len, entrance(4 + question), { from: 2.2 });
     } },
   ]);
-  return { ...cut.done({ beat: poster }), facts };
+  return { ...cut.done({ beat: 1 }), facts };
 }
 
-export const beatsNeeded = ({ stories }, perBeat, structure) => stories.reduce((sum, s) => sum + beatsOf(s, perBeat), 0) + (structure === 'straight-in' ? 0 : 4) + END;
+export const beatsNeeded = ({ stories }, perBeat) => hookBeats(stories, perBeat) + stories.reduce((sum, s) => sum + cardBeats(s, perBeat), 0) + beatsOf(END_SECONDS, perBeat);
