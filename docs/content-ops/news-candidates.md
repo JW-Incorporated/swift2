@@ -25,7 +25,16 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 103
+
+## Taylor Swift Marks 37th Birthday with Childhood Photo and Message for Fans
+
+- first seen: 2026-12-14 08:41 UTC | category: music | importance: 6
+- verification_status: corroborated | source_count: 2
+- summary: Taylor Swift celebrated her 37th birthday by sharing a rare childhood photo and expressing her hopes for her fans. The celebration is also set to take place this weekend at the Cleveland Rock & Roll Hall of Fame.
+- sources:
+  - [unverified] JubileeCast — https://www.jubileecast.com/articles/41851/20261214/taylor-swift-celebrates-37th-birthday-with-rare-childhood-photo-and-a-message-to-fans.htm
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-celebrates-37th-birthday-010531120.html
 
 ## Taylor Swift Attends CMA Awards After 13-Year Hiatus
 
