@@ -32,7 +32,8 @@ export function fromItem(item) {
   };
 }
 
-function fromBranch({ ref, date }) {
+/** What the name of a planner's draft branch says, or null for any other branch. */
+export function fromBranch({ ref, date }) {
   const [story, carousel, reel] = [STORY_RE, CAROUSEL_RE, REEL_RE].map((re) => re.exec(ref));
   if (story) return { kind: 'story', id: `story-${story[1]}`, date: story[1], stories: [], ...(story[2] ? { pair: [story[2], story[3]] } : {}) };
   if (carousel) return { kind: 'carousel', id: carouselId(carousel[1], carousel[2]), date: carousel[2], stories: [], theme: carousel[1] };
@@ -40,7 +41,7 @@ function fromBranch({ ref, date }) {
 }
 
 /** Did the judge score it below the bar? Its record has to be signed, as in rescue-refused-draft.mjs. */
-const judgedDown = (item) => {
+export const scoredTooLow = (item) => {
   const judge = item?.critique?.judge;
   return Boolean(judge?.sig) && JUDGE_DIMENSIONS.some((d) => Number.isInteger(judge.scores?.[d]) && judge.scores[d] < JUDGE_MIN_SCORE);
 };
@@ -67,7 +68,7 @@ export function historyOf({ items, branches, reels = [], today, readDraft = () =
     const item = recent ? readDraft({ number: pr.number, id: named.id }) : null;
     const closed = pr.state === 'CLOSED';
     const cleaned = closed && recent && tidied(pr);
-    pieces.set(`${named.kind} ${named.id}`, { ...named, ...(item ? fromItem(item) : {}), counts: !closed || cleaned, ...(judgedDown(item) && (!closed || cleaned) ? { judgedDown: true } : {}) });
+    pieces.set(`${named.kind} ${named.id}`, { ...named, ...(item ? fromItem(item) : {}), counts: !closed || cleaned, ...(scoredTooLow(item) && (!closed || cleaned) ? { judgedDown: true } : {}) });
   }
   const made = reels.map(({ id, date, stories }) => ({ kind: 'made', id, date, counts: false, stories }));
   return { pieces: [...pieces.values(), ...made] };

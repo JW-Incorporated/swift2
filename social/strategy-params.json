@@ -69,7 +69,8 @@
   },
   "reels": {
     "maxPerPlatformPerDay": 1,
-    "why": "2026-12-13: reels have their own slot beside the photo posts, one per platform per day to start, two at the very most (docs/decisions.md 2026-12-13). Nothing is sent while `reel` is missing from media.allowedKinds or SOCIAL_VIDEO_ENABLED is off."
+    "maxPerPlatformPerWeek": 4,
+    "why": "2026-12-13: reels have their own slot beside the photo posts, one per platform per day to start, two at the very most (docs/decisions.md 2026-12-13), and four a week (Monday to Sunday, UTC), which the planner and the poster both obey. Nothing is sent while `reel` is missing from media.allowedKinds or SOCIAL_VIDEO_ENABLED is off."
   },
   "carousels": {
     "maxPerPlatformPerWeek": 1,

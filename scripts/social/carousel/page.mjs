@@ -23,8 +23,8 @@ const FOCUS = { debut: '62% 60%', fearless: '70% 30%', 'speak-now': '58% 55%', r
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /** Straight quotes are for code; on a poster they look like a mistake. */
 const curly = (text) => String(text).replace(/(^|[\s([—–-])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s([—–“-])'(?=\S)/g, '$1‘').replace(/'/g, '’');
-/** A dash stays with the word before it, and a word with a hyphen stays whole. */
-export const words = (text) => esc(curly(text)).replace(/ — /g, '&nbsp;— ').replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, (w) => `<span class="whole">${w}</span>`).replace(/ ([^\s<>]{1,9})$/, '&nbsp;$1');
+/** Only while drawing: a dash stays with the word before it, "No. 1" stays together, and a word with a hyphen stays whole. */
+export const words = (text) => esc(curly(text)).replace(/ ([—–-]) /g, '&nbsp;$1 ').replace(/\b(No\.) (?=\d)/gi, '$1&nbsp;').replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, (w) => `<span class="whole">${w}</span>`).replace(/ ([^\s<>]{1,9})$/, '&nbsp;$1');
 
 /** Slides of one era after another show other parts of the same picture: [size, focus]. */
 const erasOf = (slides) => [...new Set(slides.filter((s) => s.story).map((s) => s.eraId))];

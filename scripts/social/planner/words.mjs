@@ -8,6 +8,8 @@ const WIDTHS = JSON.parse(readFileSync(new URL('./type-widths.json', import.meta
 const NBSP = '\u00a0';
 /** "No. 1" and "13 years" are read as one word. */
 const tied = (text) => text.replace(/\b(No\.|Dr\.|Mr\.|St\.) (?=\S)/g, `$1${NBSP}`);
+/** For lines that are drawn: no line starts with a lone dash, and "No. *1*" holds together where a word is marked. */
+const held = (text) => tied(text).replace(/ (?=[—–-] )/g, NBSP).replace(/\b(No\*?\.\*?) (?=\*?\d)/g, `$1${NBSP}`);
 const TRACKING = { serif: -0.025, italic: -0.025, plain: -0.045 };
 /** Text swells a little while it stands (timeline.mjs `drift`), so a line is never set to the very edge. */
 const LINE = (SAFE.right - SAFE.left) * 0.93;
@@ -85,7 +87,7 @@ export function loud(piece) {
 
 /** The largest setting of a piece inside `width` and `height`: `{ lines, size }`, at most three lines. */
 export function setType(piece, { face = 'serif', height = 420, most = 190, least = 84 } = {}) {
-  const words = tied(piece).split(' ');
+  const words = held(piece).split(' ');
   let best = null;
   const consider = (lines) => {
     const widest = Math.max(...lines.map((line) => widthOf(line, face, 1)));
@@ -109,12 +111,12 @@ export function setType(piece, { face = 'serif', height = 420, most = 190, least
 export function wrap(text, { width, height, most }) {
   for (let size = most; ; size -= 1) {
     const lines = [];
-    for (const word of curly(text).split(' ')) {
+    for (const word of held(curly(text)).split(' ')) {
       const longer = lines.length ? `${lines.at(-1)} ${word}` : word;
       if (lines.length && widthOf(longer, 'serif', size) <= width) lines[lines.length - 1] = longer;
       else lines.push(word);
     }
-    if (lines.length * size * 1.14 <= height && lines.every((one) => widthOf(one, 'serif', size) <= width)) return { lines, size };
+    if (lines.length * size * 1.14 <= height && lines.every((one) => widthOf(one, 'serif', size) <= width)) return { lines: lines.map((line) => line.replaceAll(NBSP, ' ')), size };
   }
 }
 

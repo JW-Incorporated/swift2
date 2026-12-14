@@ -162,8 +162,33 @@ describe('slots and order', () => {
 
   it('never goes over two a day even when the parameter says more', async () => {
     for (const id of ['p-one', 'p-two', 'p-three']) await queue(piece(id));
-    for (let i = 0; i < 4; i += 1) await run({ params: { ...params(), reels: { maxPerPlatformPerDay: 50 } } });
+    for (let i = 0; i < 4; i += 1) await run({ params: { ...params(), reels: { maxPerPlatformPerDay: 50, maxPerPlatformPerWeek: 50 } } });
     expect(sentTo).toHaveLength(2);
+  });
+
+  it('sends the weekly number per platform and no more; the next one waits for Monday', async () => {
+    const monday = Date.parse('2026-12-14T12:00:00Z');
+    const week = { ...params(), reels: { maxPerPlatformPerDay: 1, maxPerPlatformPerWeek: 4 } };
+    const on = (days: number) => ({ now: new Date(monday + days * 24 * HOUR), clock: () => monday + days * 24 * HOUR, params: week });
+    for (const id of ['p1', 'p2', 'p3', 'p4', 'p5', 'p6']) await queue(piece(id, { scheduledAt: new Date(monday).toISOString() }));
+    for (const [day, sent] of [[0, 1], [1, 2], [2, 3], [3, 4], [4, 4], [6, 4], [7, 5]]) {
+      await run(on(day));
+      expect(sentTo).toHaveLength(sent);
+    }
+    expect((await names('queue')).length).toBe(1);
+    expect(new Set(await postedIds()).size).toBe(5);
+  });
+
+  it('a dated reel over the weekly number ends at its own deadline, unsent', async () => {
+    const monday = Date.parse('2026-12-14T12:00:00Z');
+    const at = (hours: number) => ({ now: new Date(monday + hours * HOUR), clock: () => monday + hours * HOUR, params: { ...params(), reels: { maxPerPlatformPerDay: 1, maxPerPlatformPerWeek: 1 } } });
+    await queue(piece('first', { scheduledAt: new Date(monday).toISOString() }));
+    await run(at(0));
+    await queue(piece('dated', { timing: 'dated', scheduledAt: new Date(monday).toISOString(), expiresAt: new Date(monday + 48 * HOUR).toISOString() }));
+    expect(await run(at(24))).toEqual([]);
+    expect(await names('queue')).toEqual(['dated.json']);
+    expect(await run(at(48))).toEqual([expect.objectContaining({ kind: 'failed', error: expect.stringContaining('stale') })]);
+    expect(sentTo).toHaveLength(1);
   });
 
   it('an unclear reel uses up the day, because it may be live', async () => {
