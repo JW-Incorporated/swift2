@@ -28,7 +28,7 @@ export const OPTIONS = {
   'era-tile': [{ era }, { scale, label: flag }],
   'story-card': [
     { era, item: id },
-    { crossEra: reason, drift: px, seconds, scale, alone: flag },
+    { crossEra: reason, drift: px, seconds, scale, alone: flag, middle: flag },
   ],
   'story-open': [
     { era, item: id },
@@ -51,9 +51,9 @@ export const OPTIONS = {
     { era, clue: id },
     { crossEra: reason, seconds, scale, top: px },
   ],
-  'solo-chapter': [
-    { chapter: id, song: text(/^[\w' ]{2,40}$/, 'a song title') },
-    { seconds, wait: seconds, scale, top: px, zoom: number(1, 2.5) },
+  chapter: [
+    { chapter: id, song: text(/^[\w'’(), ]{2,60}$/, 'a song title') },
+    { seconds, wait: seconds, scale, top: px, rest: px, zoom: number(1, 2.5) },
   ],
   search: [
     { query: text(/^[A-Za-z0-9 '-]{2,30}$/, 'a short search') },

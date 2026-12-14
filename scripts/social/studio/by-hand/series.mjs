@@ -1,0 +1,151 @@
+// The one film of the "Blank Spaces" series: from the data of a chapter (lib/blank-spaces-series.mjs) to a
+// timeline. It places the words and adds none: by-hand.mjs holds every one of them to that file.
+import { SERIES, SERIES_FOOT } from '../../lib/blank-spaces-series.mjs';
+import { TRACKS, beatSeconds } from '../music/tracks.mjs';
+
+/** The beats it cuts on, by the length of the track: the second thought, the bar, the tap, the turn, the crumb. */
+const CUTS = {
+  24: { second: 2.5, bar: 5, tap: 7.5, turn: 13, crumb: 18, last: 21 },
+  32: { second: 4, bar: 8, tap: 12, turn: 20, crumb: 26, last: 29 },
+};
+/** Seconds of the scene before the tap is marked: the finger on its way, and the press. */
+const REACH = 0.73;
+
+/** A picture of her that fills the frame and drifts a little. */
+const picture = ({ era, item, crossEra }, seconds) => ({
+  scene: 'story-card',
+  era,
+  item,
+  crossEra,
+  drift: 6,
+  seconds,
+  scale: 6,
+  alone: true,
+  middle: true,
+});
+const drift = ({ x, y, zoom = 1 }, len, [from, to]) =>
+  [from, to].map((by, n) => ({
+    b: n * len,
+    spot: 'photo',
+    fill: 'under',
+    x,
+    y,
+    zoom: zoom * by,
+    ...(n && { ease: 'linear' }),
+  }));
+
+/** The timeline of a series reel. Throws for one that is planned and not written yet. */
+export function seriesReel(id) {
+  if (!Object.hasOwn(SERIES, id)) throw new Error(`there is no reel "${id}" in the series yet`);
+  const reel = SERIES[id];
+  const { photos, accent, ink } = reel;
+  const track = TRACKS[reel.track];
+  const beat = beatSeconds(track);
+  const cut = { ...CUTS[track.beats], end: track.beats };
+  const slices = [photos.turn].flat();
+  const last = photos.crumb ?? photos.hook;
+
+  const line = ({ lines, size = 112, claims }, at, end, more = {}) => ({
+    at,
+    len: end - at,
+    lines,
+    size,
+    y: 250,
+    scrim: 'up',
+    ink,
+    hard: true,
+    still: true,
+    accent,
+    ...(claims && { claims }),
+    ...more,
+  });
+  const foot = (words, y) =>
+    line({ lines: [words], size: 66 }, cut.crumb, cut.end, {
+      y,
+      face: 'plain',
+      color: '#e4e4ea',
+      scrim: undefined,
+      ink: undefined,
+    });
+  const hooks = reel.hook.length === 2 ? [0, cut.second, cut.bar] : [0, cut.bar];
+  const long = (from, to) => (to - from) * beat + 0.4;
+
+  const timeline = {
+    id,
+    title: reel.title,
+    track: reel.track,
+    seed: reel.seed,
+    backdrop: '#000000',
+    scenes: {
+      hook: picture(photos.hook, Math.max(long(0, cut.bar), long(cut.crumb, cut.end))),
+      chapter: {
+        scene: 'chapter',
+        chapter: reel.chapter,
+        song: reel.song,
+        wait: (cut.tap - cut.bar) * beat - REACH + 0.1,
+        seconds: (cut.turn - cut.tap) * beat - 0.9,
+        scale: 6,
+        zoom: reel.zoom,
+      },
+      ...Object.fromEntries(
+        slices.map((photo, n) => [`turn${n}`, picture(photo, long(cut.turn, cut.crumb))]),
+      ),
+      ...(photos.crumb && { last: picture(photos.crumb, long(cut.crumb, cut.end)) }),
+    },
+    shots: [
+      {
+        scene: 'hook',
+        at: 0,
+        len: cut.second,
+        in: 0,
+        cam: drift(photos.hook, cut.second, [1, 1.05]),
+      },
+      {
+        scene: 'hook',
+        at: cut.second,
+        len: cut.bar - cut.second,
+        in: 0,
+        cam: drift(photos.hook, cut.bar - cut.second, [1.25, 1.31]),
+        enter: { type: 'punch', len: 0.5, amount: 0.2 },
+      },
+      {
+        scene: 'chapter',
+        at: cut.bar,
+        len: cut.turn - cut.bar,
+        sync: { mark: 'tap', beat: cut.tap },
+        cam: [
+          { b: 0, spot: 'tile', fill: 'none', zoom: 1.02 },
+          { b: (cut.tap - cut.bar) * 0.6, spot: 'block', fill: 'none', zoom: 4 },
+          { b: cut.tap - cut.bar + 0.3, spot: 'block', fill: 'none', zoom: 4, ease: 'linear' },
+          { b: cut.tap - cut.bar + 0.3 + 0.7 / beat, zoom: 1 },
+        ],
+        grade: reel.grade ?? 1.5,
+      },
+      // Several pictures go by one a beat, and the last one stays.
+      ...slices.map((photo, n) => {
+        const at = cut.turn + n;
+        const len = n < slices.length - 1 ? 1 : cut.crumb - at;
+        return { scene: `turn${n}`, at, len, in: 0, cam: drift(photo, len, [1, 1 + len * 0.015]) };
+      }),
+      {
+        scene: photos.crumb ? 'last' : 'hook',
+        at: cut.crumb,
+        len: cut.end - cut.crumb,
+        in: 0,
+        cam: drift(last, cut.end - cut.crumb, [1.1, 1.02]),
+      },
+    ],
+    text: [
+      ...reel.hook.map((words, n) => line(words, hooks[n], hooks[n + 1])),
+      line(reel.bar, cut.bar, cut.tap + 1),
+      line(reel.card, cut.tap + 1, cut.turn),
+      line(reel.turn, cut.turn, cut.crumb),
+      line(reel.crumb[0], cut.crumb, cut.last),
+      line(reel.crumb[1], cut.last, cut.end),
+      foot(SERIES_FOOT[0], 506),
+      foot(SERIES_FOOT[1], 578),
+    ],
+    poster: { beat: 1, top: 100 },
+  };
+  return JSON.parse(JSON.stringify(timeline));
+}

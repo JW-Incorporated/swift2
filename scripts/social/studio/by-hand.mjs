@@ -1,31 +1,37 @@
 // The way in for a reel made by hand (lib/owner-only-reels.mjs). It opens only for a render started with
 // --by-hand, which the planner never does, and only for the stories, chapters and words written out there.
 import { OWNER_ONLY_REELS } from '../lib/owner-only-reels.mjs';
+import { SERIES } from '../lib/blank-spaces-series.mjs';
 import { trusted, rumorMark } from './standing.mjs';
 
 /** What the studio knows of this reel's exception, or null. */
 export const exceptionFor = (id) =>
   Object.hasOwn(OWNER_ONLY_REELS, id) ? OWNER_ONLY_REELS[id] : null;
 
-/** Makes the reel's own music known; no other timeline can name it. */
-export const openTrack = (id) => import(`./by-hand/${id}-music.mjs`);
+/** Makes the reel's own music known; no other timeline can name it. The series plays the studio's own tracks. */
+export const openTrack = async (id) => {
+  if (!Object.hasOwn(SERIES, id)) await import(`./by-hand/${id}-music.mjs`);
+};
 
 export const lineOf = ({ lines }) => lines.join(' ').replaceAll('*', '');
 
 /** Scenes a hand-made reel may use: a card of a listed story and a listed chapter, nothing that roams. */
-const SCENES = new Set(['story-card', 'solo-chapter']);
+const SCENES = new Set(['story-card', 'chapter']);
 
 /** Where a timeline is not, word for word, the reel the exception was written for. */
 export function byHandFindings(reel) {
   const allowed = exceptionFor(reel.id);
   const found = [];
-  if (reel.track !== allowed.track || reel.seed !== undefined)
-    found.push(`plays ${reel.track}, not ${allowed.track}`);
+  const tune = ({ track, seed }) => [track, seed ?? 'as written'].join(', ');
+  if (tune(reel) !== tune(allowed)) found.push(`plays ${tune(reel)}, not ${tune(allowed)}`);
   for (const [name, options] of Object.entries(reel.scenes)) {
     if (!SCENES.has(options.scene)) found.push(`scene "${name}" is a ${options.scene}`);
     if (options.item !== undefined && !Object.hasOwn(allowed.stories, options.item))
       found.push(`scene "${name}" shows ${options.item}`);
-    if (options.chapter !== undefined && !allowed.chapters.includes(options.chapter))
+    if (
+      options.chapter !== undefined &&
+      !(allowed.opens ?? allowed.chapters).includes(options.chapter)
+    )
       found.push(`scene "${name}" opens ${options.chapter}`);
   }
   for (const { claims = [] } of reel.text)
@@ -33,10 +39,15 @@ export function byHandFindings(reel) {
       if (chapter !== undefined && !allowed.chapters.includes(chapter))
         found.push(`a claim names ${chapter}`);
   // What is said of her private life stands on her own published words, and on nothing the timeline brings along.
-  for (const item of reel.text)
-    if (allowed.lifted.includes(lineOf(item)))
-      for (const { says } of item.claims ?? [])
-        if (says !== allowed.proof.says) found.push(`"${says}" has no proof`);
+  for (const item of reel.text) {
+    const line = lineOf(item);
+    if (!allowed.lifted.includes(line)) continue;
+    const claims = item.claims ?? [];
+    if (line.includes(allowed.proof.says) && claims.length === 0)
+      found.push(`"${line}" has no claim behind it`);
+    for (const { says } of claims)
+      if (says !== allowed.proof.says) found.push(`"${says}" has no proof`);
+  }
   const said = reel.text.map(lineOf);
   if (JSON.stringify(said) !== JSON.stringify(allowed.texts))
     found.push('its words are not the ones written out for it');
@@ -45,11 +56,13 @@ export function byHandFindings(reel) {
 
 /**
  * The archive as this reel may read it: the one phrase taken out of the one record. Every rule still reads the
- * rest, so anything else that is wrong with a story, or is added to it later, stops the film.
+ * rest, so anything else that is wrong with a story, or is added to it later, stops the film. A chapter the site
+ * gives no source for has those of the exception, and `name` is the one name the films may show.
  */
 export function excusedArchive(id, archive) {
+  const { stories: phrases, sources = {}, name } = exceptionFor(id);
   const stories = new Map(archive.stories);
-  for (const [item, phrase] of Object.entries(exceptionFor(id).stories)) {
+  for (const [item, phrase] of Object.entries(phrases)) {
     const story = stories.get(item);
     if (phrase && story)
       stories.set(item, {
@@ -57,12 +70,17 @@ export function excusedArchive(id, archive) {
         body: [story.body ?? []].flat().map((part) => part.replace(phrase, '')),
       });
   }
-  return { ...archive, stories };
+  const chapters = new Map(archive.chapters);
+  for (const [key, theirs] of Object.entries(sources)) {
+    const chapter = chapters.get(key);
+    if (chapter && !chapter.sources) chapters.set(key, { ...chapter, sources: theirs });
+  }
+  return { ...archive, stories, chapters, name };
 }
 
-/** Why a solo chapter may not be shown as fact, or null. */
+/** Why a chapter of "Blank Spaces" may not be shown as fact, or null. */
 export function chapterFault(chapter) {
-  if (!chapter) return 'is not a solo chapter in the archive';
+  if (!chapter) return 'is not a chapter in the archive';
   if (!chapter.end) return 'has not ended';
   if (!chapter.sources?.some(trusted)) return 'has no official or established source';
   const mark = rumorMark(`${chapter.note} · ${chapter.context ?? ''}`);

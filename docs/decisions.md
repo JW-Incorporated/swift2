@@ -7,6 +7,18 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-14 — Reels: the Blank Spaces exception covers a series, one written-out reel at a time
+
+**Decision (the owner asked for a series about the thread's chapters and set the order; the form is Claude's, reversible).** The exception below now also holds for `blank-spaces-<chapter>`, one reel for each entry in `scripts/social/lib/blank-spaces-series.mjs`. The same limits apply: written-out words, stories and music, a listed file hash, only the owner may approve, and the planner cannot use it.
+
+- **A partner's name and small portrait may be on screen,** only for the one chapter the reel opens and only on the site's own card. The big photos are always of her.
+- **Never why it ended, who was at fault, or whom a song is about,** unless she or he said so in public and the source is stored. `rel-kennedy` and `single-2016` are left out.
+- **Three a week, never two days running,** inside the week's five. The calendar is data; nothing queues it.
+
+Alternative not taken: one general exception for the whole thread. A new chapter or word would then reach a film without anyone reading it.
+
+---
+
 ## 2026-12-14 — Reels: one named exception to "never her private life", for the owner alone
 
 **Decision (the owner named the Blank Spaces thread as his first feature reel; the form is Claude's, reversible).** The rule stays for every reel. The timeline `blank-spaces` may say that she was single when "Blank Space" came out and show two solo chapters of that thread, in exactly the words, stories and music listed in `scripts/social/lib/owner-only-reels.mjs`. It names no partner. That she was single is her own word: Rolling Stone, September 2014, quoted by Refinery29 on the 8th (the address is in that file).

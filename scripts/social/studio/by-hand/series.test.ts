@@ -1,0 +1,64 @@
+// The "Blank Spaces" series: what its exception opens, what stays shut, and its calendar.
+import { beforeAll, describe, expect, it } from 'vitest';
+import { SERIES, SERIES_ORDER, seriesSchedule } from '../../lib/blank-spaces-series.mjs';
+import { loadArchive } from '../archive.mjs';
+import { reelFindings } from '../check-reel.mjs';
+import { seriesReel } from './series.mjs';
+
+const ids = Object.keys(SERIES);
+let archive: Awaited<ReturnType<typeof loadArchive>>;
+beforeAll(async () => {
+  archive = await loadArchive();
+}, 60_000);
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Reel = any;
+const check = (id: string, change: (reel: Reel) => void = () => {}, byHand = true) => {
+  const reel = structuredClone(seriesReel(id)) as Reel;
+  change(reel);
+  return reelFindings(reel, archive, { byHand }).join(' | ');
+};
+
+describe.each(ids)('%s', (id) => {
+  it('passes every check, and only by hand', () => {
+    expect(check(id)).toBe('');
+    expect(check(id, undefined, false)).toMatch(/renders only with --by-hand/);
+    expect(check(id, (r) => void (r.id = 'planned'), false)).toMatch(/open only to a reel made by hand/);
+  });
+
+  it.each<[string, (reel: Reel) => void, RegExp]>([
+    ['another word', (r) => void (r.text[0].lines = ['Hello']), /its words are not/],
+    ['another chapter', (r) => void (r.scenes.chapter.chapter = 'rel-kennedy'), /opens rel-kennedy/],
+    ['the chapter the crumb speaks of', (r) => void (r.scenes.chapter.chapter = SERIES[id as keyof typeof SERIES].next), /scene "chapter" opens/],
+    ['another photo', (r) => void (r.scenes.hook.item = 'vault-1989-1989-becomes-her-third-million-copy-opening-week'), /scene "hook" shows/],
+    ['another seed', (r) => void (r.seed = 3), /plays /],
+  ])('does not cover %s', (_name, change, why) => expect(check(id, change)).toMatch(why));
+});
+
+it('does not cover another track', () => {
+  expect(check('blank-spaces-rel-harris', (r) => void (r.track = 'night-bus'))).toMatch(/plays night-bus/);
+});
+
+it('counts months, years, songs and albums itself', () => {
+  const months = archive.chapters.get('rel-harris') as { end: string };
+  const longer = new Map(archive.chapters).set('rel-harris', { ...months, end: '2016-09-01' } as never);
+  const found = reelFindings(seriesReel('blank-spaces-rel-harris'), { ...archive, chapters: longer }, { byHand: true });
+  expect(found.join()).toMatch(/15 months/);
+});
+
+it('never opens the two chapters the owner left out, and no two reels share their music', () => {
+  const chapters = SERIES_ORDER.map(({ chapter }) => chapter);
+  expect(new Set(chapters).size).toBe(16);
+  expect(chapters).not.toContain('rel-kennedy');
+  expect(chapters).not.toContain('single-2016');
+  expect(SERIES_ORDER.map(({ id }) => id)).toEqual(expect.arrayContaining(ids));
+  expect(new Set(Object.values(SERIES).map(({ track, seed }) => `${track} ${seed}`)).size).toBe(ids.length);
+});
+
+it('runs three a week from the teaser on, never two days running', () => {
+  const plan = seriesSchedule('2026-12-19');
+  expect(plan[0]).toEqual({ id: 'blank-spaces', chapter: 'single-2013', day: '2026-12-21' });
+  expect(plan).toHaveLength(16);
+  const days = plan.map(({ day }) => Date.parse(day) / 86_400_000);
+  days.slice(1).forEach((day, i) => expect(day - days[i]).toBeGreaterThanOrEqual(2));
+  days.slice(3).forEach((day, i) => expect(day - days[i]).toBe(7));
+});

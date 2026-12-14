@@ -27,9 +27,29 @@ export function cameraAt(cam, beat) {
   };
 }
 
+/** Where a picture begins under two lines of words on a scrim, and where the eye rests in it: parts of the frame. */
+const [UNDER, EYE] = [0.28, 0.6];
+
+function coverUnder({ x = 0.5, y = 0.4, ...key }, spot) {
+  const zoom = Math.max(1 / spot.w, (1 - UNDER) / spot.h) * (key.zoom ?? 1);
+  const inside = (at, low, high) => clamp(at, low, Math.max(low, high));
+  return {
+    ...key,
+    zoom,
+    x: inside(spot.x + x * spot.w, spot.x + 0.5 / zoom, spot.x + spot.w - 0.5 / zoom),
+    y: inside(
+      spot.y + y * spot.h - (EYE - 0.5) / zoom,
+      spot.y + (0.5 - UNDER) / zoom,
+      spot.y + spot.h - 0.5 / zoom,
+    ),
+  };
+}
+
 /**
  * A camera key that names a film's spot becomes plain numbers. `fill: "cover"` fills the frame with it,
  * keeping its bottom left corner, where titles sit; `"width"` fits it across. `zoom` then multiplies.
+ * `"none"` only centres it, and `zoom` is the camera's own. `"under"` covers the frame under two lines of words
+ * with it: `x`, `y` are the place in the picture to look at, 0 to 1, and as much of it as fits stays in view.
  */
 export function aimCamera(cam, film) {
   return (cam ?? []).map((key) => {
@@ -39,6 +59,9 @@ export function aimCamera(cam, film) {
       throw new Error(
         `no spot "${key.spot}" in this film; it has ${Object.keys(film?.spots ?? {}).join(', ') || 'none'}`,
       );
+    if (key.fill === 'none')
+      return { ...key, zoom: key.zoom ?? 1, x: spot.x + spot.w / 2, y: spot.y + spot.h / 2 };
+    if (key.fill === 'under') return coverUnder(key, spot);
     const zoom =
       (key.fill === 'width' ? 1 / spot.w : Math.max(1 / spot.w, 1 / spot.h)) * (key.zoom ?? 1);
     const seen = 1 / zoom;

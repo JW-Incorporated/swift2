@@ -14,14 +14,15 @@
       "alone": true
     },
     "chapter": {
-      "scene": "solo-chapter",
+      "scene": "chapter",
       "chapter": "single-2013",
       "song": "Blank Space",
       "wait": 2.1,
       "seconds": 1.8,
       "scale": 6,
-      "zoom": 1.6,
-      "top": 240
+      "zoom": 1.5,
+      "top": 240,
+      "rest": 255
     },
     "grammys": {
       "scene": "story-card",
@@ -112,29 +113,20 @@
         },
         {
           "b": 2.5,
-          "zoom": 3,
-          "x": 0.4,
-          "y": 0.348
+          "spot": "block",
+          "fill": "none",
+          "zoom": 3
         },
         {
           "b": 5.4,
+          "spot": "block",
+          "fill": "none",
           "zoom": 3,
-          "x": 0.4,
-          "y": 0.348,
           "ease": "linear"
         },
         {
-          "b": 7,
-          "zoom": 1.25,
-          "x": 0.5035,
-          "y": 0.59
-        },
-        {
-          "b": 11,
-          "zoom": 1.25,
-          "x": 0.5035,
-          "y": 0.59,
-          "ease": "linear"
+          "b": 6.8,
+          "zoom": 1
         }
       ],
       "grade": 1.7

@@ -31,8 +31,8 @@ async function ownSize(img, src) {
 }
 
 export const STORY_SCENES = {
-  /** One story card alone in its era's colours, drifting up; with `alone` only its photo, on black. Spots: `card`, `photo`. */
-  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3, alone = false }) => ({
+  /** One story card alone in its era's colours, drifting up; with `alone` only its photo, on black, and with `middle` that photo in the middle of the page, however long its card is. Spots: `card`, `photo`. */
+  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3, alone = false, middle = false }) => ({
     path: cardPath(item, era),
     dateOnly: Boolean(crossEra),
     scale,
@@ -42,7 +42,7 @@ export const STORY_SCENES = {
       await hideLyrics(page);
       const card = await shownCard(page, item);
       for (let pass = 0; pass < 3; pass++) {
-        await centreOf(card);
+        await centreOf(middle ? card.locator('img').first() : card);
         await page.waitForTimeout(600);
       }
       if (alone) {

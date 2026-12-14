@@ -14,7 +14,8 @@
 //   --proof <n>         no video: n frames a second on one contact sheet, <id>-proof.png
 //   --workers <n>       pages drawing side by side, 1 to 4 (default 2)
 //   --base-url <url>    https://www.longlivets.com (default) or a build on localhost
-//   --by-hand <id>      this is the hand-made reel of that id (lib/owner-only-reels.mjs); only the owner may approve it
+//   --by-hand <id>      the hand-made reel of that id (lib/owner-only-reels.mjs); only the owner may approve it.
+//                       It needs --reel only when it is not in lib/blank-spaces-series.mjs
 //
 // Needs `npm run sync:content` once, Playwright's chromium, and ffmpeg and ffprobe on PATH.
 import { chromium } from '@playwright/test';
@@ -26,6 +27,7 @@ import { runMain } from '../../lib/cli.mjs';
 import { isMain } from '../../lib/is-main.mjs';
 import { parseArgs } from './args.mjs';
 import { exceptionFor, excusedArchive, openTrack } from './by-hand.mjs';
+import { seriesReel } from './by-hand/series.mjs';
 import { loadArchive, loadPublished } from './archive.mjs';
 import { auditFilms } from './audit.mjs';
 import { reelFindings } from './check-reel.mjs';
@@ -252,15 +254,15 @@ export async function renderReel({
 }) {
   const clock = deadline();
   const tools = toolbox(clock);
-  const json = await readFile(reelFile, 'utf8');
-  const name = outputName(as, idIn(json, reelFile));
+  const json = reelFile ? await readFile(reelFile, 'utf8') : JSON.stringify(seriesReel(byHand));
+  const name = outputName(as, idIn(json, reelFile ?? byHand));
   const output = await openOutput(outDir, name, { proof: proof > 0 });
   await sweepOldWork();
   const workDir = await mkdtemp(path.join(os.tmpdir(), WORK_PREFIX));
   let browser;
   try {
     if (byHand !== undefined) {
-      if (!exceptionFor(byHand) || idIn(json, reelFile) !== byHand)
+      if (!exceptionFor(byHand) || idIn(json, reelFile ?? byHand) !== byHand)
         throw new Error(
           `--by-hand ${byHand}: this timeline is not the hand-made reel of that name`,
         );

@@ -1,6 +1,7 @@
 // The one exception to "never her private life": what it opens, and for whom.
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { SERIES } from '../lib/blank-spaces-series.mjs';
 import { OWNER_ONLY_REELS } from '../lib/owner-only-reels.mjs';
 import { makePiece } from '../planner/make.mjs';
 import { loadArchive } from './archive.mjs';
@@ -24,8 +25,8 @@ const changed = (change: (reel: Reel) => void) => {
   return reel;
 };
 
-it('is exactly one reel', () => {
-  expect(Object.keys(OWNER_ONLY_REELS)).toEqual(['blank-spaces']);
+it('is the teaser and its series, and no other reel', () => {
+  expect(Object.keys(OWNER_ONLY_REELS)).toEqual(['blank-spaces', ...Object.keys(SERIES)]);
   expect(check(timeline())).toBe('');
 });
 
@@ -86,7 +87,7 @@ describe('covers nothing but what is written out', () => {
     expect(chapterFault({ ...good, sources: [] })).toMatch(/source/);
     expect(chapterFault({ ...good, note: 'Reportedly single.' })).toMatch(/Reportedly/);
     const gone = { ...archive, chapters: new Map() };
-    expect(reelFindings(timeline(), gone, { byHand: true }).join()).toContain('not a solo chapter');
+    expect(reelFindings(timeline(), gone, { byHand: true }).join()).toContain('not a chapter in the archive');
   });
 });
 
@@ -97,6 +98,8 @@ it('says "nobody" on her own words, published while the chapter ran', () => {
   expect(proof.url).toMatch(/^https:/);
   expect(proof.date > start && proof.date < end).toBe(true);
   expect(check(changed((r) => void (r.text[1].claims[0].says = 'nobody')))).toMatch(/has no proof/);
+  expect(check(changed((r) => void (r.text[1].claims = [])))).toMatch(/claims must be a list/);
+  expect(check(changed((r) => void delete r.text[1].claims))).toMatch(/has no claim behind it/);
 });
 
 it('prints the years of a chapter only as they are, and lets it back no other number', () => {
