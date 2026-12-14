@@ -329,6 +329,34 @@ describe('schema v2 permalink and owner-activity fixtures', () => {
     expect(parsed.engagementLeads.filter((lead: Any) => lead.url)).toHaveLength(4);
   });
 
+  // An invented post in the live shape; `own` is its time link, and the last link is the time of a shared post.
+  const blankTimes = (own: string, message = '<div data-ad-rendering-role="story_message">Invented question</div>') => {
+    const dom = new JSDOM(`<div role="feed"><div aria-posinset="1">
+      <div data-ad-rendering-role="profile_name"><a href="/groups/101/user/7/?__cft__=x">Member</a></div>${own}${message}
+      <a class="shared" href="/?__cft__=x"><span></span></a>
+      <div data-ad-rendering-role="like_button"></div><div data-ad-rendering-role="comment_button"></div></div></div>`, { url: 'https://www.facebook.com/groups/101' });
+    const hovered: string[] = [];
+    for (const link of dom.window.document.querySelectorAll('a')) link.addEventListener('mouseover', () => { hovered.push(link.className); });
+    const core = loadCore();
+    return { hovered, hover: () => core.resolveVisiblePermalinks(dom.window.document, dom.window) };
+  };
+  it('finds the blank time link right after the author', async () => {
+    const { hovered, hover } = blankTimes('<a class="time" href="/?__cft__=x"><span></span></a>');
+    await hover();
+    expect(hovered).toEqual(['time']);
+  });
+  it('leaves the blank link of a shared post alone, with and without words above it', async () => {
+    for (const { hovered, hover } of [blankTimes(''), blankTimes('<a class="time" href="/groups/101/posts/1001/"><span></span></a>', '')]) {
+      await hover();
+      expect(hovered).toEqual([]);
+    }
+  });
+  it('stops after three tries when Facebook never fills in the address', async () => {
+    const { hovered, hover } = blankTimes('<a class="time" href="/?__cft__=x"><span></span></a>');
+    for (let tick = 0; tick < 6; tick += 1) await hover();
+    expect(hovered).toEqual(['time', 'time', 'time']);
+  });
+
   it('passes stable DOM ids through ingest for timestamp-less same-text posts', async () => {
     const dom = new JSDOM(`<div role="feed">
       <div aria-posinset="1" data-post-id="post-111"><a aria-label="Member">Member</a>

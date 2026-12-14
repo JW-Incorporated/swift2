@@ -51,6 +51,12 @@ function isAnotherEngagement({ title, lead, body }) {
   return told.length > 0 && (told.some(namesSomeone) || !TRAVIS.test(`${title} ${lead} ${body}`));
 }
 
+/** The first of the site's own topic gates that `text` trips, or null. */
+export function sharedGate(text) {
+  const subject = folded(text);
+  return Object.entries(SHARED_GATES).find(([, gate]) => (gate.output ?? gate.input ?? []).some((pattern) => pattern.test(subject)))?.[0] ?? null;
+}
+
 /** Why this story may not be used, or null. `body` and `photoText` are read for names only. */
 export function blockedTopic({ title, lead, category, body = '', photoText = '' }) {
   const text = plain(`${title}. ${lead}`);
@@ -62,10 +68,7 @@ export function blockedTopic({ title, lead, category, body = '', photoText = '' 
   const inPassing = plain(`${body} ${photoText}`);
   if (PAST.test(inPassing)) return 'past relationship, named in the body or a photo';
   if (FEUD.test(inPassing)) return 'feud, named in the body or a photo';
-  const subject = folded(text);
-  for (const [reason, gate] of Object.entries(SHARED_GATES))
-    if ((gate.output ?? gate.input ?? []).some((pattern) => pattern.test(subject))) return reason;
-  return null;
+  return sharedGate(text);
 }
 
 const QUOTED = /"[^"]*"|'[^']*'(?!\p{L})/gu;

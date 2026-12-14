@@ -65,8 +65,10 @@ is narrower: unless it is exactly `true`, the poster sends a video item's
 poster still as a photo instead of the video
 ([`social/pipeline.md`](social/pipeline.md), #7318).
 `GROUP_POSTS_ENABLED` is the switch of the Facebook group cards: unless it is
-exactly `true`, no card is made and the daily Windows task `Long Live Group Post Page`
-shows no post ([`social/group-posts.md`](social/group-posts.md)).
+exactly `true`, no card is made ([`social/group-posts.md`](social/group-posts.md)).
+The daily Windows task `Long Live Facebook Comments Page` makes a page with comments
+for posts by others, which a person posts; `SOCIAL_FREEZE` stops it too
+([`social/group-comments.md`](social/group-comments.md)).
 
 ### Paused lanes
 

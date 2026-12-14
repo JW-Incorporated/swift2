@@ -7,6 +7,17 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-14 — Fan groups: a daily page of comments instead of our own posts
+
+**Decision (owner, 2026-12-14; reversible).** We stop writing group posts. Every morning a local page shows popular posts by others with two comments to choose from, and the owner posts them himself. Guardrail 6 stands: nothing types or sends on Facebook.
+
+- The daily export moves from the evening to 5:00, so posts are hours old and not half a day. It opens the groups that may get comments, from the list on the owner's PC, and the others weekly. That is about two page loads a day more.
+- Local models screen the posts. Claude then writes the comments, once a day through the owner's own subscription, from the words of the chosen posts without names of members, addresses or group names. Local models alone were tried first, and wrote too stiffly.
+
+**Alternatives considered:** a second, short collection in the morning (five more page loads a day and a second way to do the same); only local models (nothing leaves the house, but most comments were flat or confused). Details: `docs/social/group-comments.md`.
+
+---
+
 ## 2026-12-14 — A model writes the captions of automatic reels and carousels
 
 **Decision (the owner asked in chat for captions that a person would write; the form is Claude's, reversible).** The planners had no LLM at all. Now the caption of each automatic reel and carousel comes from a short model call in `social-format-planner.yml`. Choosing, drawing, the words on screen, the label, the tags and every check stay code. A daily story has no caption and does not change.

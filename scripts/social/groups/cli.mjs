@@ -5,7 +5,7 @@
 //   plan [--from YYYY-MM-DD] [--days 14] [--out plan.md]   what would come; writes no ledger
 //   check                                                  which pieces no longer hold in today's archive
 //   init [--again]                                         start the ledger; --again when the old one is lost
-//   card [--page]                                          today's card, or the reasons for none; --page: shown by ./daily.mjs
+//   card [--page]                                          today's card, or the reasons for none; --page: a page shows it
 //   recheck [--card ID]                                    may the card be posted now? exit 1 = no
 //   record pressing --actor person [--card ID]             checks again, then notes that Post is about to be pressed
 //   record pending|posted [--card ID]                      for the last card, on whatever day it is noted
@@ -36,7 +36,7 @@ const FOR_A_CARD = new Set(['seen', 'unseen', 'pressing', 'pending', 'posted', '
 
 export const loadStories = async () => new Map((await loadArchive(SEED_ROOT, PHOTO_LOOKS)).map((story) => [story.slug, story]));
 
-/** Two refusals that ./daily.mjs has to know. ./limits.mjs says the first one in the same words. */
+/** Two refusals that a page has to know. ./limits.mjs says the first one in the same words. */
 export const HAS_CARD = 'has its card already';
 export const NO_PIECE = 'a group is due, but no piece could be built';
 

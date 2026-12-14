@@ -20,6 +20,7 @@ import { runMain } from '../lib/cli.mjs';
 import { failureReason, redactReason } from '../lib/failure-reason.mjs';
 import { FB_GROUPS_CHECKLIST } from './fb-groups-checklist.mjs';
 import { extensionCollect } from './fb-export-launch.mjs';
+import { keepLivelyPosts, noteForPage } from './fb-lively-posts.mjs';
 import { runActivityIfDue, runActivityPass } from './fb-activity-pass.mjs';
 import {
   checkCheckout,
@@ -48,8 +49,8 @@ const REPO_ROOT = resolve(import.meta.dirname, '..', '..');
 const INGEST_ENV_ARG = '--env-file-if-exists=apps/worker/.env';
 export function selectCadenceGroups(groups, cadence, topGroupSlugs) {
   const top = new Set(topGroupSlugs);
-  if (top.size !== 3 || [...top].some((slug) => !groups.some((group) => group.slug === slug)))
-    throw new Error('--top-groups must name exactly three configured group slugs');
+  if (!top.size || [...top].some((slug) => !groups.some((group) => group.slug === slug)))
+    throw new Error('--top-groups must name configured group slugs');
   return groups.filter((group) => (cadence === 'daily' ? top.has(group.slug) : !top.has(group.slug)));
 }
 
@@ -580,6 +581,14 @@ export async function runExport(options = {}) {
       }
       continue;
     }
+    // For the local comments page. It may never cost the export anything, and only a code is told.
+    if (!dryRun && options.keepPosts) {
+      try {
+        await options.keepPosts({ group, filePath: gate.filePath, collectedAt: new Date(gate.collectedAt ?? now) });
+      } catch (error) {
+        console.error(`comments page: the posts of ${item.slug} were not kept (${error?.code ?? error?.name ?? 'error'})`);
+      }
+    }
     const ingested = await (options.ingest ?? ingestOne)({
       groupSlug: item.slug,
       filePath: gate.filePath,
@@ -793,7 +802,16 @@ async function main() {
     groups,
     ledgerScope: cadence,
     activity: true,
+    keepPosts: keepLivelyPosts,
   });
+  if (!dryRun && cadence !== 'weekly') {
+    // The summary of a run that collected nothing says why (a wrong checkout, missing keys).
+    try {
+      noteForPage({ checklist: FB_GROUPS_CHECKLIST, results: result.results, stopped: result.results.length ? null : result.summary.split('\n')[0] });
+    } catch (error) {
+      console.error(`comments page: the result was not noted (${error?.code ?? error?.name ?? 'error'})`);
+    }
+  }
   console.log(result.summary);
   if (!result.ok) return 1;
 }
