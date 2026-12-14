@@ -19703,7 +19703,7 @@ export default {
       relatedIds: ['moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden'],
       title: 'Ryan Fitzpatrick wore a top hat to Taylor\'s wedding, and Tom Hanks told him it was "reserved for the groom"',
       snippet:
-        'On Late Night, the former quarterback said the paparazzi called him a leprechaun outside Madison Square Garden. Then Tom Hanks walked up, and it wasn\'t to talk football.',
+        'On Late Night, the former quarterback said the paparazzi called him a leprechaun outside Madison Square Garden. Then Tom Hanks walked up with a note about the hat.',
       sourceUrl: 'https://www.youtube.com/watch?v=YpPwAkfZW5U',
       thumbnailUrl: null,
       // oEmbed verified 2026-12-14: HTTP 200, title as below, author_name
