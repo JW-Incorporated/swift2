@@ -1,6 +1,6 @@
 # Reels: from a finished file to a published post
 
-**State: built, the switches are off, and Tree cannot approve a reel.** Nothing here posts until the steps in [`switching-on.md`](switching-on.md) are done. A reel is our own render of the site, 5 to 20 seconds, with music our own code made. Owner decision and rules: `docs/decisions.md` 2026-12-13, guardrails: `docs/social/guardrails.md`.
+**State: built.** Allowed by the owner since 2026-12-14 (`docs/decisions.md`); the repo variables in [`switching-on.md`](switching-on.md) say whether it runs. The owner approves the first five reels; after that Tree's workflow may. A reel is our own render of the site, 5 to 20 seconds, with music our own code made. Owner decision and rules: `docs/decisions.md` 2026-12-13, guardrails: `docs/social/guardrails.md`.
 
 This is not the older silent library video (`mediaKind: "video"`, `pipeline.md` § Video). That kind is unchanged and still cannot be queued.
 

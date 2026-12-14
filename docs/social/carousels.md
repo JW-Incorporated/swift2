@@ -1,6 +1,6 @@
 # Carousels: from archive stories to a published post
 
-**State: built, the switches are off, and Tree cannot approve a carousel.** One a week to start: 5 to 8 drawn slides, 1080x1350, for Instagram and Facebook. The rules of sending are the reel lane's, so read [`reels.md`](reels.md) for the records, the retries and the live freeze. This file says only what differs. Daily stories (24-hour posts) are in [`stories.md`](stories.md).
+**State: built.** Allowed by the owner since 2026-12-14 (`docs/decisions.md`); the repo variables in [`switching-on.md`](switching-on.md) say whether it runs. The owner approves the first three carousels; after that Tree's workflow may. One a week to start: 5 to 8 drawn slides, 1080x1350, for Instagram and Facebook. The rules of sending are the reel lane's, so read [`reels.md`](reels.md) for the records, the retries and the live freeze. This file says only what differs. Daily stories (24-hour posts) are in [`stories.md`](stories.md).
 
 ## What it looks like
 

@@ -1,9 +1,9 @@
 {
   "_readme": "Tree's taste thresholds, read by scripts/social/check-drafts.mjs (and lib/photo-reuse.mjs, lib/lessons.mjs callers) via scripts/social/lib/strategy-params.mjs. Tree owns this file: edit it by PR, put the evidence for the change in that section's `why`, report it in the weekly plan; Marjorie's weekly Fable review keeps, reverts or adjusts it. Lands without a founder merge. NOT here, and not switchable from here: the founder-owned guardrails in docs/social/guardrails.md (credit, rights, platform limits, the approval stamp). A missing or invalid field falls back to the built-in default, which equals the pre-2026-10-01 behaviour. `mediaKind: \"card\"` also needs lib/queue-schema.mjs to list it (posting-path PR) before a card draft clears validate-queue.",
   "media": {
-    "allowedKinds": ["photo", "site-screen", "card"],
+    "allowedKinds": ["photo", "site-screen", "card", "reel", "carousel", "story"],
     "requireImageOnX": true,
-    "why": "2026-10-01 S2 baseline, equal to the prior hard-coded gate plus `card` (owner: Tree decides cards/pictures/other; a card is a committed PNG rendered from /api/share-card, credited \"Long Live\", never lyrics)."
+    "why": "2026-12-14: `reel`, `carousel` and `story` added after the owner's yes to the reels, their music and the approval plan (docs/decisions.md). 2026-10-01 S2 baseline, equal to the prior hard-coded gate plus `card` (owner: Tree decides cards/pictures/other; a card is a committed PNG rendered from /api/share-card, credited \"Long Live\", never lyrics)."
   },
   "siteScreen": {
     "allowedCampaignPrefixes": ["launch:"],

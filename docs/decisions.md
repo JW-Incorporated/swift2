@@ -7,6 +7,19 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-14 — Reels, carousels and stories go live on their schedule
+
+**Decision (the owner, in chat, 2026-12-14: the weekly round-up is "good to go", the Blank Spaces teaser is "really good", four of six music samples are "great", and "have all of these posted automatically, on whatever our schedule is").** The three kinds are allowed, and the lanes and planners are switched on in the order of `docs/social/switching-on.md`.
+
+- **The plan of earlier today stays:** he approves the first five reels, three carousels and five stories on the message that shows them; after that Tree's workflow may.
+- **Music:** only our own. No synth-pop. A bank of tracks in the four styles he liked replaces the first ones when it is ready. Instagram's library holds none of her songs for our account (searched the same day).
+- **Blank Spaces becomes a series:** one reel per chapter of that timeline, three a week. Each has to be written out in `scripts/social/lib/owner-only-reels.mjs`, and what is listed there only he can approve.
+- **Facebook groups:** the group-post lane stays off.
+
+Going back: the switches, in reverse order.
+
+---
+
 ## 2026-12-14 — The owner accepts the approval plan for reels, carousels and stories
 
 **Decision (the owner, in chat, 2026-12-14: "yes, but I want you to make approving easy for me by showing me them directly").** `REEL_PLAN_ACCEPTED` is `true`. The owner approves the first five reels, three carousels and five stories himself; after that Tree's workflow may approve that format.

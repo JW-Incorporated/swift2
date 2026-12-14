@@ -1,6 +1,6 @@
 # The format planner: stories and carousels that choose themselves
 
-**State: built, off.** Twice a day it looks for a story ([`stories.md`](stories.md)) for tomorrow, once a week it chooses a carousel ([`carousels.md`](carousels.md)), draws them, checks them, and opens one draft PR for each. It also opens the drafts for the reels that the reel planner ([`reel-planner.md`](reel-planner.md)) made. From there every piece takes the usual way: the judge scores it, the owner gets his message, his ✅ merges it, the poster sends it. No language model is involved; the same archive, history and day always give the same pieces.
+**State: built; on while `SOCIAL_FORMAT_PLANNER_ENABLED` is `true`.** Twice a day it looks for a story ([`stories.md`](stories.md)) for tomorrow, once a week it chooses a carousel ([`carousels.md`](carousels.md)), draws them, checks them, and opens one draft PR for each. It also opens the drafts for the reels that the reel planner ([`reel-planner.md`](reel-planner.md)) made. From there every piece takes the usual way: the judge scores it, the owner gets his message, his ✅ merges it, the poster sends it. No language model is involved; the same archive, history and day always give the same pieces.
 
 ## The week
 

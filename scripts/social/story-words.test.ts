@@ -134,12 +134,12 @@ describe('the draft gates and the judge', () => {
     expect(judged.outcome.status).toBe('ok');
     expect(claude).toHaveBeenCalledTimes(1);
   });
-  it('the first stories are the owner\'s, and the committed settings keep stories off', async () => {
+  it('the first stories are the owner\'s, and the committed settings allow stories', async () => {
     const q = 'social/queue/story-2027-03-13.json';
     expect(evaluateGate({ actor: 'x', pr: {}, commitAuthors: [], changes: [{ path: q, status: 'A', mode: '100644', size: 10 }], drafts: { [q]: await story() } } as never).problems.join('\n')).not.toContain('a story is not approved');
     expect(treeReelRefusal({ kind: 'story', posted: [], key: 'k', judgeKey: 'j' } as never)).toEqual({ wait: true, reason: expect.stringContaining('he approves the first 5 stories') });
     const real = loadStrategyParams(path.resolve(import.meta.dirname, '../..'));
-    expect([real.media.allowedKinds.includes('story'), real.stories.maxPerPlatformPerWeek]).toEqual([false, 5]);
+    expect([real.media.allowedKinds.includes('story'), real.stories.maxPerPlatformPerWeek]).toEqual([true, 5]);
     expect(AT.slice(0, 10)).toBe('2027-03-13');
   });
 });
