@@ -5,20 +5,19 @@
 // Usage: node scripts/social/search-ig-audio.mjs "Taylor Swift" "Cruel Summer"
 import { GRAPH_VERSION } from './lib/platforms.mjs';
 
-const FIELDS = 'audio_id,title,display_artist,duration_in_ms,is_ads_eligible';
 /** Workflow logs are public and lines that start with :: are commands there. */
 const plain = (value) => String(value ?? '?').replace(/\s+/g, ' ').replaceAll('::', ': :').slice(0, 120);
 
 export async function searchAudio(query, { token, user, fetchImpl = fetch }) {
-  const params = new globalThis.URLSearchParams({ audio_type: 'music', user_id: user, search_query: query, fields: FIELDS });
+  const params = new globalThis.URLSearchParams({ audio_type: 'music', user_id: user, search_query: query });
   const res = await fetchImpl(`https://graph.facebook.com/${GRAPH_VERSION}/ig_audio?${params}`, {
     headers: { Authorization: `Bearer ${token}` },
     signal: globalThis.AbortSignal.timeout(30_000),
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok || body.error) throw new Error(`Instagram answered ${res.status}: ${plain(body.error?.message)} (code ${plain(body.error?.code)})`);
-  if (!Array.isArray(body.data)) throw new Error('Instagram answered without a list');
-  return body.data;
+  if (!Array.isArray(body.audio)) throw new Error('Instagram answered without a list');
+  return body.audio;
 }
 
 export async function main(words, { env = process.env, fetchImpl = fetch, log = console.log } = {}) {
