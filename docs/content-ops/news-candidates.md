@@ -27,6 +27,30 @@ so far".
 
 Stories: 104
 
+## Taylor Swift's Ice Blue Eyeliner Featured in Allure Photos
+
+- first seen: 2026-12-14 17:31 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Allure highlights Taylor Swift's striking ice blue eyeliner in a recent feature, showcasing her makeup look with accompanying photos.
+- sources:
+  - [established] Allure — https://www.allure.com/story/taylor-swift-baby-blue-eyeliner
+
+## Taylor Swift's Birthday Outfit Features Affordable and Luxury Pieces
+
+- first seen: 2026-12-14 17:31 UTC | category: fashion | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift showcased her birthday fashion by wearing a $120 necklace paired with a $10,000 Prada dress, blending both affordable and high-end styles. Her outfit maintains a striking balance between luxury and accessibility.
+- sources:
+  - [unverified] Marie Claire — https://www.marieclaire.com/fashion/celebrity-style/taylor-swift-2026-birthday-party-prada-dress/
+
+## Taylor Swift Matches Aquazzura Shoes with Birthday Dress
+
+- first seen: 2026-12-14 17:31 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 0
+- summary: Taylor Swift has paired Aquazzura shoes with her icy blue Prada birthday dress. The combination highlights her fashion sense and attention to detail.
+- sources:
+  - [established] WWD — https://wwd.com/footwear-news/shoe-trends/taylor-swift-birthday-aquazzura-shoes-1239496569/
+
 ## Taylor Swift Celebrates 37th Birthday in Baby Blue Dress
 
 - first seen: 2026-12-14 16:31 UTC | category: fashion | importance: 5
@@ -92,14 +116,6 @@ Stories: 104
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74695137/taylor-swift-blue-birthday-dress-debut-tv-easter-egg/
   - [unverified] ELLE — https://news.google.com/rss/articles/CBMisgFBVV95cUxQMnQ3TWNndjFQU3BYYmdCcHY2UGdOODZuVk42Wm9kZk9VbDlYSXpYa2M5QlZ3b3pRRFF2RW0xa2ltMFQybS1reUozcEZKclI4bkNjWmRxa1VlMjFnZWUtTzNyc0J6dVVud1ZKRFlmTVBpdXNNNmkxY21GUklvdml1WGx3Z3ZMbnpROWkwNEtBZnIyQjNveVRPQkY4cDFmN2xLdkZHR2VxWW9sMHZURENPY0tB?oc=5
 
-## Taylor Swift Celebrates 37th Birthday in Ice Blue Prada Minidress
-
-- first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen celebrating her 37th birthday wearing an ice blue Prada minidress, joined by a group of friends at a star-studded event.
-- sources:
-  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-celebrates-her-37th-124229553.html
-
 ## Celebrities Attend Taylor Swift's Birthday Celebration in NYC
 
 - first seen: 2026-12-14 13:36 UTC | category: sighting | importance: 5
@@ -114,7 +130,17 @@ Stories: 104
 - verification_status: single_source | source_count: 1
 - summary: Taylor Swift was seen wearing an ice-blue minidress while celebrating her 37th birthday with friends including Karlie Kloss and Lena Dunham.
 - sources:
+  - [unverified] E! News — https://news.google.com/rss/articles/CBMiqgFBVV95cUxOLWdhenhwVDNpTWM4S2ZhSTJwRGx0QUpmLUtLM3Y4Ulc0WHpfSDVfRjdqZDBDMzBaZ3FoRHl4Wi1VYmhtZXpadU1Lb0tIUU5nMkxOOFNuVGpOZnZiVHFPQ0VmUUtuSTdsSjhhY2pVZ0MxMTRoSTRKQ1puNUhnNmYwMTFHQWNGSmdoall5bERmUktJREtObkhnUG9rcC02WGg3d25ac3VIRWFNQQ?oc=5
   - [established] People — https://people.com/taylor-swift-steps-out-in-ice-blue-minidress-for-37th-birthday-celebrates-in-nyc-12377449
+
+## Taylor Swift Celebrates 37th Birthday in Ice Blue Prada Minidress
+
+- first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: Taylor Swift was seen celebrating her 37th birthday wearing an ice blue Prada minidress, joined by a group of friends at a star-studded event.
+- sources:
+  - [unverified] Extra — https://extratv.com/2026/12/14/taylor-swift-celebrates-her-37th-birthday-with-her-a-list-girl-squad/
+  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-celebrates-her-37th-124229553.html
 
 ## Taylor Swift’s $1,995 Boots and Affordable Alternatives Found
 
@@ -859,28 +885,3 @@ Stories: 104
 - summary: A report by the Detroit Free Press indicates the top Google search trends in Michigan for 2026, including songs and sports jerseys. This data reflects the interests and culture of the state during that period.
 - sources:
   - [unverified] Detroit Free Press — https://www.freep.com/story/news/local/michigan/2026/12/11/tigers-mcgonigle-taylor-swift-bad-bunny-michigan-searches-2026/93174188007/
-
-## Travis Kelce Responds to Taylor Swift Pregnancy Rumors on Podcast
-
-- first seen: 2026-12-11 17:26 UTC | category: relationship | importance: 7
-- verification_status: single_source | source_count: 1
-- summary: Travis Kelce addressed the ongoing pregnancy rumors surrounding Taylor Swift during a podcast discussion, subtly acknowledging the speculation. The commentary adds to the intrigue surrounding their relationship.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-pregnancy-rumors-travis-kelce-reacts-post-1236403601/
-
-## Taylor Swift Breaks Long-Standing Chart Record Held by Don McLean
-
-- first seen: 2026-12-11 17:26 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: This article reflects on the moment when Taylor Swift surpassed a chart record that had been held by Don McLean for nearly 50 years.
-- sources:
-  - [unverified] American Songwriter — https://americansongwriter.com/remembering-when-taylor-swift-broke-a-chart-record-that-don-mclean-held-for-nearly-50-years/
-
-## Taylor Swift Sends Flowers to Don McLean After ‘All Too Well’
-
-- first seen: 2026-12-11 17:26 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift showed her appreciation for Don McLean by sending him flowers following the release of her song ‘All Too Well’. This gesture highlights her connection to fellow artists.
-- sources:
-  - [established] The Kansas City Star — https://www.kansascity.com/news/local/article318499954.html
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-gets-festive-mcqueen-180149691.html
