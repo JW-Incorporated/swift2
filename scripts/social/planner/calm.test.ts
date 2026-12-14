@@ -10,7 +10,7 @@ import { timelineFindings } from '../studio/schema.mjs';
 import { resolveReel, stateAt } from '../studio/timeline.mjs';
 import { installDrawn } from './drawn.mjs';
 import { makeWorld, story } from './fixture';
-import { beatsNeeded, chosen } from './formats/week.mjs';
+import { beatsNeeded, build, chosen } from './formats/week.mjs';
 import { addTrack, trackName } from './music.mjs';
 import { makePlan } from './plan.mjs';
 import { readingTime } from './words.mjs';
@@ -75,15 +75,35 @@ describe('a calm film', () => {
     expect(halfway.layers.map((l: Loose) => Number(l.opacity.toFixed(6)))).toEqual([1, 0.5]);
   });
 
-  it('is refused with a kick, a flash or a whip in it', () => {
+  it('is refused with a kick, a flash, a whip, a shake or a lively camera in it', () => {
     expect(timelineFindings(reel)).toEqual([]);
     const lively = JSON.parse(JSON.stringify({ ...reel, calm: undefined }));
-    for (const extra of [{ kick: 0.02 }, { enter: { type: 'whip' } }, { enter: { type: 'fade', flash: 0.2 } }]) {
+    const push = (to: Loose) => ({ cam: [{ b: 0, zoom: 1.1 }, { b: 3, zoom: 1.13, ease: 'linear', ...to }] });
+    const withShot = (extra: Loose) => timelineFindings({ ...reel, shots: reel.shots.map((s: Loose, i: number) => (i === 1 ? { ...s, ...extra } : s)) }).join();
+    expect(withShot(push({}))).toBe('');
+    expect(withShot({ shake: 0.1 })).toMatch(/shake/);
+    for (const extra of [push({ zoom: 1.4 }), push({ zoom: 1 }), push({ ease: 'out' }), push({ tilt: 2 }), push({ x: 0.4 }), { kick: 0.02 }, { enter: { type: 'whip' } }, { enter: { type: 'fade', flash: 0.2 } }]) {
       const shots = reel.shots.map((s: Loose, i: number) => (i === 1 ? { ...s, ...extra } : s));
       expect(timelineFindings({ ...reel, shots }).join(), JSON.stringify(extra)).toMatch(/in a calm reel/);
       expect(timelineFindings({ ...lively, shots }).join()).not.toMatch(/calm/);
     }
   });
+});
+
+it('never shows the photo of the title again on a card, when there is another', () => {
+  const told = (id: string, ...photos: [string, boolean?][]) => ({ ...story(`vault-tloas-${id}`, `Taylor sings ${id} tonight`, '2026-12-18'), photos: photos.map(([name, flat]) => ({ url: `https://example.org/${name}`, credit: 'A Photographer', flat })) });
+  const shownBy = (...stories: Loose[]) => {
+    const looksAt = Object.fromEntries(stories.flatMap(({ photos }) => photos.map(({ url }: Loose) => [url, { width: 1200, height: 900, ratio: 1.33, focus: [0.5, 0.3] }])));
+    const { scenes } = build({ stories, date: SUNDAY, key: 'week-x' } as Loose, { structure: 'straight-in', track: trackName({ mood: 'slow-morning', key: 0, loop: 0, seed: 5, beats: 16 }) }, looksAt).reel as Loose;
+    return Object.values(scenes as Loose).flatMap(({ kind, photo }: Loose) => (['close', 'card'].includes(kind) ? [photo.split('/').at(-1)] : []));
+  };
+  const [own, other] = [told('b', ['b1']), told('c', ['c1'])];
+  expect(shownBy(told('a', ['a1'], ['a2']), own, other)).toEqual(['a1', 'a2', 'b1', 'c1']);
+  // The same picture in another size, under another story: that card takes its second, or else the title does.
+  expect(shownBy(told('a', ['a1'], ['a2']), told('b', ['a1?w=9'], ['b2']), other)).toEqual(['a1', 'a2', 'b2', 'c1']);
+  expect(shownBy(told('a', ['a1'], ['a2']), told('b', ['a1?w=9']), other)).toEqual(['a2', 'a1', 'a1?w=9', 'c1']);
+  // A logo never fills in for a photo.
+  expect(shownBy(told('a', ['a1'], ['logo', true]), own, other)).toEqual(['a1', 'a1', 'b1', 'c1']);
 });
 
 it('draws a card whose photo drifts at one speed over words that do not change', () => {

@@ -53,7 +53,8 @@ it, or null.
   glow. `tiles` draws a wall of films, `crop`ped to a spot. `enter` is one of
   `cut`, `punch`, `whip`, `iris`, `slash`, `flash`, `drop`, `fade`.
 - `calm: true`: words fade in and stand still, and only `cut` and `fade` are
-  allowed, without `kick` or `flash` (the weekly round-up).
+  allowed, without `kick` or `flash`, and a camera only as one slow push-in (the
+  weekly round-up).
 - `text`: `lines`, `size`, `y`, `*loud*` words, `scrim: "up" | "down"` to keep
   page text from showing behind it. Any date, number or distance needs an entry
   in `claims`, which is worked out again from the archive:

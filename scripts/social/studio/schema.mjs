@@ -154,6 +154,19 @@ const timeline = object(
 
 const near = (a, b) => Math.abs(a - b) < 1e-6;
 
+/** How much larger a picture of a calm reel may get in a second. */
+const CALM_PUSH = 0.02;
+/** A camera of a calm reel may push in slowly on one spot, at one speed, and do nothing else. */
+const drifts = (cam, perBeat) =>
+  cam.every((key, i) => {
+    if (key.x !== undefined || key.y !== undefined || key.tilt) return false;
+    if (i === 0) return true;
+    const before = cam[i - 1];
+    const grows = (key.zoom ?? 1) / (before.zoom ?? 1) - 1;
+    const same = key.spot === before.spot && key.fill === before.fill && key.ease === 'linear';
+    return same && grows >= 0 && grows <= CALM_PUSH * (key.b - before.b) * perBeat;
+  });
+
 /** Checks that need the whole timeline: names that meet, beats that fit. */
 function wholeFindings(reel) {
   const found = [];
@@ -167,9 +180,12 @@ function wholeFindings(reel) {
     );
 
   if (reel.calm)
-    for (const [i, { kick, enter }] of reel.shots.entries())
+    for (const [i, { kick, enter, cam = [] }] of reel.shots.entries()) {
       if (kick || enter?.flash || (enter && !['cut', 'fade'].includes(enter.type)))
         found.push(`shots[${i}] kicks, flashes or enters by more than a fade in a calm reel`);
+      if (!drifts(cam, beatSeconds(track)))
+        found.push(`shots[${i}] moves its camera by more than a slow push in a calm reel`);
+    }
 
   const used = new Set();
   let at = 0;

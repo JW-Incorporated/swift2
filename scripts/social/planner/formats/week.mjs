@@ -102,6 +102,15 @@ function cardBeats(order, beats) {
   return lens;
 }
 
+const addressOf = ({ url }) => url.split('?')[0];
+/** The photo a story's card shows: its first, or another usable one when the title has that. */
+const besides = ({ photos }, title) => Math.max(0, photos.findIndex((photo, i) => addressOf(photo) !== addressOf(title) && (i === 0 || !photo.flat)));
+/** The opener's photo for the title: the first one that the fewest cards would have to show again. */
+export function titlePhoto(opener, stories) {
+  const again = (title) => stories.filter((story) => addressOf(story.photos[besides(story, title)]) === addressOf(title)).length;
+  return opener.photos.filter(({ flat }) => !flat).reduce((best, photo) => (again(photo) < again(best) ? photo : best));
+}
+
 export function build({ stories, date, key }, { structure, track }, looksAt) {
   const [year, month, day] = date.split('-').map(Number);
   const [opener] = stories;
@@ -109,8 +118,7 @@ export function build({ stories, date, key }, { structure, track }, looksAt) {
   const look = lookOf('tloas');
   const facts = { stories: order, date: { year, month, day } };
   const cut = startCut({ id: key, title: 'This week in Taylor', track, look, backdrop: look.bg, facts, calm: true });
-  // The opening showed its first photo; its card shows another when there is one.
-  const second = (story) => (story === opener && story.photos[1] && !story.photos[1].flat ? 1 : 0);
+  const title = titlePhoto(opener, order);
   const viewOf = (story) => viewsFor(cut, { look: lookOf(story.eraId), looksAt, story: story.outlet ? { ...story, id: undefined, eraId: undefined } : story });
 
   const [opening, end] = [TITLE_SECONDS, END_SECONDS].map((seconds) => beatsOf(seconds, cut.perBeat));
@@ -122,9 +130,9 @@ export function build({ stories, date, key }, { structure, track }, looksAt) {
       const until = dayLabel(facts.date);
       const [words, from] = line('week-date', { until });
       cut.say(words.replace(until, `*${until}*`), from, { at: 0, len, zone: { y: 1386, height: 84 }, face: 'plain', most: 80, least: 64, hard: true });
-      viewOf(opener)('close', len, { type: 'cut' });
+      viewOf(opener)('close', len, { type: 'cut' }, { of: opener.photos.indexOf(title) });
     } },
-    ...order.map((story, i) => ({ least: lens[i], go: (len) => viewOf(story)('card', len, FADE, { of: second(story) }) })),
+    ...order.map((story, i) => ({ least: lens[i], go: (len) => viewOf(story)('card', len, FADE, { of: besides(story, title) }) })),
     { least: end, go(len) {
       cut.address({ at: cut.at, len });
       viewsFor(cut, { look })('tile', len, FADE);
