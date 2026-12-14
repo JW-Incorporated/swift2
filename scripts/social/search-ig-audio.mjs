@@ -10,7 +10,7 @@ const FIELDS = 'audio_id,title,display_artist,duration_in_ms,is_ads_eligible';
 const plain = (value) => String(value ?? '?').replace(/\s+/g, ' ').replaceAll('::', ': :').slice(0, 120);
 
 export async function searchAudio(query, { token, user, fetchImpl = fetch }) {
-  const params = new URLSearchParams({ audio_type: 'music', user_id: user, search_query: query, fields: FIELDS });
+  const params = new globalThis.URLSearchParams({ audio_type: 'music', user_id: user, search_query: query, fields: FIELDS });
   const res = await fetchImpl(`https://graph.facebook.com/${GRAPH_VERSION}/ig_audio?${params}`, {
     headers: { Authorization: `Bearer ${token}` },
     signal: globalThis.AbortSignal.timeout(30_000),
