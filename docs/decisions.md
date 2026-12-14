@@ -24,6 +24,29 @@ Going back: revert the change; the planners still make their fixed captions. Onl
 
 ---
 
+## 2026-12-14 — Approved music lives on the reel release, listed in git by name and hash
+
+**Decision (the owner asked for a bank of our own approved pieces; where it lives is Claude's proposal, reversible).** `scripts/social/studio/music/bank.json` lists each piece with its size and sha256. The files are assets of the `social-reels` release, next to the reels. The planner takes turns with them; a different file under the same name is refused.
+
+- **A file is uploaded before it is listed,** because the planner uses whatever is listed. The release is public, so uploading a piece publishes it. The first three are there: gentle piano, sunny strum, moody guitar beat.
+- **The Blank Spaces reels play these** instead of the studio's own tracks.
+
+Alternatives not taken: files in git (a few MB each time, forever in its history), and a private store (one more secret for every render).
+
+---
+
+## 2026-12-14 — Reels: the Blank Spaces exception covers a series, one written-out reel at a time
+
+**Decision (the owner asked for a series about the thread's chapters and set the order; the form is Claude's, reversible).** The exception below now also holds for `blank-spaces-<chapter>`, one reel for each entry in `scripts/social/lib/blank-spaces-series.mjs`. The same limits apply: written-out words, stories and music, a listed file hash, only the owner may approve, and the planner cannot use it.
+
+- **A partner's name and small portrait may be on screen,** only for the one chapter the reel opens and only on the site's own card. The big photos are always of her.
+- **Never why it ended, who was at fault, or whom a song is about,** unless she or he said so in public and the source is stored. `rel-kennedy` and `single-2016` are left out.
+- **Three a week, never two days running,** inside the week's five. The calendar is data; nothing queues it.
+
+Alternative not taken: one general exception for the whole thread. A new chapter or word would then reach a film without anyone reading it.
+
+---
+
 ## 2026-12-14 — Reels, carousels and stories go live on their schedule
 
 **Decision (the owner, in chat, 2026-12-14: the weekly round-up is "good to go", the Blank Spaces teaser is "really good", four of six music samples are "great", and "have all of these posted automatically, on whatever our schedule is").** The three kinds are allowed, and the lanes and planners are switched on in the order of `docs/social/switching-on.md`.

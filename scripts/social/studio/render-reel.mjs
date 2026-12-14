@@ -14,7 +14,8 @@
 //   --proof <n>         no video: n frames a second on one contact sheet, <id>-proof.png
 //   --workers <n>       pages drawing side by side, 1 to 4 (default 2)
 //   --base-url <url>    https://www.longlivets.com (default) or a build on localhost
-//   --by-hand <id>      this is the hand-made reel of that id (lib/owner-only-reels.mjs); only the owner may approve it
+//   --by-hand <id>      the hand-made reel of that id (lib/owner-only-reels.mjs); only the owner may approve it.
+//                       It needs --reel only when it is not in lib/blank-spaces-series.mjs
 //
 // Needs `npm run sync:content` once, Playwright's chromium, and ffmpeg and ffprobe on PATH.
 import { chromium } from '@playwright/test';
@@ -25,7 +26,8 @@ import path from 'node:path';
 import { runMain } from '../../lib/cli.mjs';
 import { isMain } from '../../lib/is-main.mjs';
 import { parseArgs } from './args.mjs';
-import { exceptionFor, excusedArchive, openTrack } from './by-hand.mjs';
+import { exceptionFor, excusedArchive } from './by-hand.mjs';
+import { seriesReel } from './by-hand/series.mjs';
 import { loadArchive, loadPublished } from './archive.mjs';
 import { auditFilms } from './audit.mjs';
 import { reelFindings } from './check-reel.mjs';
@@ -34,6 +36,7 @@ import { checkFiles, cutPoster, encodeReel } from './encode.mjs';
 import { filmScene, frameName } from './film.mjs';
 import { LIMITS, deadline, toolbox, within } from './limits.mjs';
 import { onceMore } from './loads.mjs';
+import { addBankTrack, bankFaults, inBank, renderBankTrack } from './music/bank.mjs';
 import { toWav } from './music/dsp.mjs';
 import { faults, listen } from './music/listen.mjs';
 import { renderTrack } from './music/tracks.mjs';
@@ -117,10 +120,13 @@ async function filmAll(browser, reel, { cacheDir, baseUrl, refilm, archive, cloc
   return films;
 }
 
-async function makeSound(reel, file) {
-  const track = renderTrack(reel.track, reel.seed);
+async function makeSound(reel, file, { tools, workDir }) {
+  const own = !inBank(reel.track);
+  const track = own
+    ? renderTrack(reel.track, reel.seed)
+    : await renderBankTrack(reel.track, { tools, workDir, beats: reel.beats });
   const heard = listen(track);
-  const wrong = faults(heard);
+  const wrong = (own ? faults : bankFaults)(heard);
   if (wrong.length) throw new Error(`track "${reel.track}" is not fit to use: ${wrong.join('; ')}`);
   await writeFile(file, toWav(track.bus));
   return heard;
@@ -181,7 +187,7 @@ async function make(browser, reel, output, options) {
   }
 
   const wav = path.join(workDir, 'sound.wav');
-  const heard = await makeSound(reel, wav);
+  const heard = await makeSound(reel, wav, options);
   await drawFrames(browser, cut, films, { tableFile, dir, count: cut.frames, workers });
   const [master, file, poster] = ['-master.mp4', '.mp4', '.jpg'].map(output.staged);
   const sizes = await encodeReel(tools, { frames: dir, wav, master, file, seconds: cut.seconds });
@@ -221,6 +227,17 @@ const idIn = (json, file) => {
   }
 };
 
+/** A timeline may name a piece of the music bank; the studio has to know it before it can read the timeline. */
+function openBank(json) {
+  let track;
+  try {
+    ({ track } = JSON.parse(json));
+  } catch {
+    return; // parseTimeline says what is wrong with it.
+  }
+  if (inBank(track)) addBankTrack(track);
+}
+
 /** How the error begins when no browser starts: the machine's fault, not the reel's. */
 export const NO_BROWSER = 'the browser did not start';
 
@@ -252,20 +269,20 @@ export async function renderReel({
 }) {
   const clock = deadline();
   const tools = toolbox(clock);
-  const json = await readFile(reelFile, 'utf8');
-  const name = outputName(as, idIn(json, reelFile));
+  const json = reelFile ? await readFile(reelFile, 'utf8') : JSON.stringify(seriesReel(byHand));
+  const name = outputName(as, idIn(json, reelFile ?? byHand));
   const output = await openOutput(outDir, name, { proof: proof > 0 });
   await sweepOldWork();
   const workDir = await mkdtemp(path.join(os.tmpdir(), WORK_PREFIX));
   let browser;
   try {
     if (byHand !== undefined) {
-      if (!exceptionFor(byHand) || idIn(json, reelFile) !== byHand)
+      if (!exceptionFor(byHand) || idIn(json, reelFile ?? byHand) !== byHand)
         throw new Error(
           `--by-hand ${byHand}: this timeline is not the hand-made reel of that name`,
         );
-      await openTrack(byHand);
     }
+    openBank(json);
     const reel = parseTimeline(json);
     await tools.ready();
     const archive = {

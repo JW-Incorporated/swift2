@@ -104,8 +104,37 @@ function soloFault(id, { date }, archive, words) {
     : `${date} is not between ${chapter.start} and ${chapter.end}`;
 }
 
+/** What can be counted about a chapter of "Blank Spaces", from the site's own dates, songs and eras. */
+const CHAPTER_FACTS = {
+  months: { unit: /^months?$/, count: ({ start, end }) => distance(start, end, 'months') },
+  years: { unit: /^years?$/, count: ({ start, end }) => distance(start, end, 'years') },
+  songs: { unit: /^songs?$/, count: ({ songs }) => songs.length },
+  // Each era is one new album; her re-recordings are not eras.
+  albums: {
+    unit: /^albums?$/,
+    count: ({ start, end }, { eras }) =>
+      eras.filter((era) => era.start >= start && era.start <= end).length,
+  },
+};
+
+/** A number said of a chapter, counted again. "This one" is no number: it points at the chapter. */
+function chapterFact({ chapter: id, fact }, words, archive) {
+  const chapter = archive.chapters?.get(id);
+  const fault = chapterFault(chapter);
+  if (fault) return `${id} ${fault}`;
+  if (fact === 'itself')
+    return words.join(' ') === 'this one' ? null : 'only "this one" points at a chapter';
+  const { unit, count } = CHAPTER_FACTS[fact];
+  if (!unit.test(words.at(-1))) return `it does not say ${fact}`;
+  const real = count(chapter, archive);
+  return numberIn(words) === real && words.filter(counts).length <= (counts(words.at(-1)) ? 2 : 1)
+    ? null
+    : `${id} has ${real} ${fact}`;
+}
+
 function claimFault(claim, archive, shown) {
   const words = tokens(claim.says);
+  if (claim.fact) return chapterFact(claim, words, archive);
   if (claim.count) return numberIn(words) === ERAS.length ? null : `there are ${ERAS.length} eras`;
   if (claim.clue) {
     const clue = archive.clues.get(claim.clue);
@@ -118,8 +147,7 @@ function claimFault(claim, archive, shown) {
         : `the clue ran ${real} days`;
     }
     if (claim.at === 'words')
-      return indexOfWords(tokens(`${clue.title} ${clue.plant.what} ${clue.payoff.what}`), words) >=
-        0
+      return indexOfWords(tokens(`${clue.title} ${clue.plant.what} ${clue.payoff.what}`), words) >= 0
         ? null
         : 'the clue does not say that';
     const { date } = clue[claim.at];

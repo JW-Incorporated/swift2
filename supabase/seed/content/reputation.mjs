@@ -117,6 +117,23 @@ export default {
             lastCheckedOn: '2026-12-10',
           },
           {
+            // Rumor Desk 2026-12-14 (news digest). Yahoo article read directly;
+            // it quotes HITS's "Hits List" item. HITS does not name the album,
+            // so this sits beside the reputation entry above rather than
+            // resolving it. The pregnancy framing in the Yahoo piece is a
+            // redline and is not carried. The same item's 2028-tour line is
+            // filed on the next-tour moment in the-life-of-a-showgirl.mjs.
+            claim:
+              'Music-industry trade HITS Daily Double reported that Taylor is working on her next re-recording, writing that "insiders say a new (TV) album is coming early next year." It did not say which album; debut and reputation are the two of her first six albums not yet re-recorded.',
+            reportedBy: 'HITS Daily Double (via Yahoo, Kevin Harrish)',
+            reportedOn: '2026-12-14',
+            status: 'unconfirmed',
+            url: 'https://www.yahoo.com/entertainment/music/new-albums/articles/album-coming-early-next-taylor-140442398.html',
+            note: 'Anonymous-insider trade report with a stated window. Resolves on an announced Taylor\'s Version release, either album; fades if early 2027 passes with none. Yahoo itself notes she bought back her masters in May 2025, which removed the main reason for re-recording. No location.',
+            sourceTier: 'tabloid',
+            lastCheckedOn: '2026-12-14',
+          },
+          {
             claim:
               'Among the specific songs fans theorized could land on a reputation re-recording, the most persistent was "This Is What You Came For" — the 2016 Calvin Harris/Rihanna hit Taylor secretly co-wrote as "Nils Sjöberg" — alongside the Zayn duet "I Don\'t Wanna Live Forever," with fans reading her acoustic Eras Tour surprise-song performances of both as tea leaves.',
             reportedBy: 'Capital FM',

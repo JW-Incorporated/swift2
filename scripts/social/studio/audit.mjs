@@ -21,7 +21,8 @@ const around = (text, match) =>
 
 /**
  * Findings for the used seconds of every film: `used` is timeline.mjs usedFilm(). With an archive, every story
- * seen on screen is looked up too, so one the timeline never named cannot slip in.
+ * seen on screen is looked up too, so one the timeline never named cannot slip in. `archive.name` is the one
+ * name a reel made by hand may show (by-hand.mjs).
  */
 export function auditFilms(used, films, archive) {
   const found = new Set();
@@ -29,7 +30,8 @@ export function auditFilms(used, films, archive) {
   for (const [scene, spans] of Object.entries(used)) {
     for (const look of films[scene].audit) {
       if (!spans.some(([from, to]) => look.at >= from - 0.21 && look.at <= to + 0.21)) continue;
-      const topic = blockedTopic(look.text, { song: true });
+      const read = archive?.name ? look.text.replaceAll(archive.name, ' ') : look.text;
+      const topic = blockedTopic(read, { song: true });
       for (const [why, match] of [
         ['an unsettled story', rumorMark(look.text)],
         ['a cookie banner', BANNER.exec(look.text)],
@@ -37,7 +39,7 @@ export function auditFilms(used, films, archive) {
       ])
         if (match)
           found.add(
-            `scene "${scene}" shows ${why} at ${look.at.toFixed(1)} s: "${around(look.text, match)}"`,
+            `scene "${scene}" shows ${why} at ${look.at.toFixed(1)} s: "${around(match.input, match)}"`,
           );
       for (const id of archive ? (look.items ?? []) : []) {
         const why = cardFault(id, archive);

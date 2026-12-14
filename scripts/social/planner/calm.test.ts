@@ -11,7 +11,7 @@ import { resolveReel, stateAt } from '../studio/timeline.mjs';
 import { installDrawn } from './drawn.mjs';
 import { makeWorld, story } from './fixture';
 import { beatsNeeded, build, chosen } from './formats/week.mjs';
-import { addTrack, trackName } from './music.mjs';
+import { bankMoods, addTrack, trackName } from './music.mjs';
 import { makePlan } from './plan.mjs';
 import { readingTime } from './words.mjs';
 
@@ -156,10 +156,11 @@ describe('its music', () => {
     return notes;
   };
 
-  it('is fit to publish, at 72 beats a minute and 20 seconds at most', () => {
-    expect(addTrack(reel.track)).toMatchObject({ title: 'slow-morning', framesPerBeat: 25 });
+  it('is a calm piece of the bank or slow-morning, fit to publish, and 20 seconds at most', () => {
+    expect([...bankMoods('week'), 'slow-morning']).toContain(reel.track.split('.').slice(0, reel.track.startsWith('bank.') ? 2 : 1).join('.'));
+    expect(addTrack(name(0, 0, 1))).toMatchObject({ title: 'slow-morning', framesPerBeat: 25 });
     expect(cut.seconds).toBeLessThanOrEqual(20);
-    for (const track of [reel.track, name(-5, 0, 7), name(0, 1, 481), name(6, 2, 1989, 16), name(4, 1, 35303)]) expect(faults(listen(renderTrack(track))), track).toEqual([]);
+    for (const track of [name(-5, 0, 7), name(0, 1, 481), name(6, 2, 1989, 16), name(4, 1, 35303)]) expect(faults(listen(renderTrack(track))), track).toEqual([]);
   }, 60_000);
 
   it('has no drum, no drop and no riser in it, and another tune with another seed', () => {

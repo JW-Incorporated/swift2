@@ -38,7 +38,7 @@ A queue item carries `madeWith`: mood, tune, structure, order, eras and wording.
 
 The rest periods are in `memory.mjs`: a story 45 days (14 before its own anniversary, 27 for a clue), an era in a site cut 9 days and in a clue 13, a site-cut subject 56, a tune 42, a caption line 60, a clue or an anniversary 300. Two neighbouring pieces never share an opening or a mood, and two neighbouring site cuts are never told the same way. An id or a caption is never used again at all, because the posting side recognises a piece by them. A long id loses its middle, never its year. The same data, memory and first day always give the same plan.
 
-Music is our own: nine moods, seven keys, three chord loops, and a melody seed per piece (`music.mjs`).
+Music is our own: nine moods, seven keys, three chord loops, and a melody seed per piece (`music.mjs`). Pieces of the music bank (`reel-studio.md`) come first, each only in the formats its entry names: the one unused longest is next, never one that the piece before or after it plays, and what a hand-made series reel played counts too. When none may come back yet, a mood of our own plays.
 
 ## The round-up is calm
 
@@ -47,7 +47,7 @@ The owner's rule (13 and 14 December 2026): it is there to be read. It opens on 
 - words stand dead still from the moment they are in until they go, with the telling ones in colour from the start;
 - photos drift one way at one speed, and one card fades into the next. The schema refuses a kick, a flash or any other entrance;
 - each card gets its share of the film by the length of its headline. Four stories when each headline can be read twice in 20 seconds, else three. When those three are long too, they get less than two readings, never less than one;
-- the music is the mood `slow-morning`: picked guitar, felt piano and a pad at 72 beats a minute, no drums.
+- the music is a piece of the bank listed for `week`, or the mood `slow-morning`: picked guitar, felt piano and a pad at 72 beats a minute, no drums.
 
 The checks for a frozen picture and for movement in the first second hold frames a second apart against each other, because a drift is too slow to see from one frame to the next.
 
