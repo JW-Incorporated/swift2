@@ -315,7 +315,9 @@
       "len": 3,
       "lines": ["*Teardrops* on My Guitar", "is in another one."],
       "size": 80,
-      "claims": [{ "says": "another one", "chapter": "single-early", "song": "Teardrops on My Guitar" }],
+      "claims": [
+        { "says": "another one", "chapter": "single-early", "song": "Teardrops on My Guitar" }
+      ],
       "y": 258,
       "scrim": "up",
       "ink": "0,0,0",

@@ -88,7 +88,9 @@ describe('covers nothing but what is written out', () => {
     expect(chapterFault({ ...good, sources: [] })).toMatch(/source/);
     expect(chapterFault({ ...good, note: 'Reportedly single.' })).toMatch(/Reportedly/);
     const gone = { ...archive, chapters: new Map() };
-    expect(reelFindings(timeline(), gone, { byHand: true }).join()).toContain('not a chapter in the archive');
+    expect(reelFindings(timeline(), gone, { byHand: true }).join()).toContain(
+      'not a chapter in the archive',
+    );
   });
 });
 
@@ -142,8 +144,12 @@ it('says "another one" only of the solo chapter its song is filed in', () => {
       }),
     );
   expect(claim({})).toBe('');
-  expect(claim({ chapter: 'single-2013' })).toMatch(/Teardrops on My Guitar is not filed in single-2013/);
-  expect(claim({ chapter: 'single-2008' })).toMatch(/single-2008 has no official or established source/);
+  expect(claim({ chapter: 'single-2013' })).toMatch(
+    /Teardrops on My Guitar is not filed in single-2013/,
+  );
+  expect(claim({ chapter: 'single-2008' })).toMatch(
+    /single-2008 has no official or established source/,
+  );
   expect(claim({ chapter: 'rel-alwyn' })).toMatch(/rel-alwyn/);
   expect(claim({ song: 'Our Song' })).toMatch(/the text does not name Our Song/);
   expect(claim({ says: 'one' })).toMatch(/only "another one"/);

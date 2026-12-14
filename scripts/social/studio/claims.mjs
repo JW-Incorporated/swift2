@@ -82,7 +82,8 @@ function anniversaryFault(words, date, on) {
 /** "This week", or "week to December 6": every story shown is from the seven days up to `to`. */
 function weekFault(words, to, shown, archive) {
   const [week, upTo, ...day] = words;
-  if (week !== 'week' || (upTo && !(upTo === 'to' && saysDate(day, to)))) return `it does not say week, or the week to ${to}`;
+  if (week !== 'week' || (upTo && !(upTo === 'to' && saysDate(day, to))))
+    return `it does not say week, or the week to ${to}`;
   if (shown.length === 0) return 'the reel shows no story';
   const late = shown.find((id) => {
     const days = distance(archive.stories.get(id)?.date ?? '1900-01-01', to, 'days');
@@ -120,7 +121,9 @@ const CHAPTER_FACTS = {
 /** "Eight blank spaces": the chapters of the thread in which she was on her own. Those with somebody have a name. */
 function soloCount(words, { chapters }) {
   const real = [...(chapters?.values() ?? [])].filter(({ name }) => !name).length;
-  return numberIn(words) === real && words.filter(counts).length === 1 && words.slice(1).join(' ') === 'blank spaces'
+  return numberIn(words) === real &&
+    words.filter(counts).length === 1 &&
+    words.slice(1).join(' ') === 'blank spaces'
     ? null
     : `there are ${real} blank spaces`;
 }
@@ -130,7 +133,8 @@ function songFault({ chapter: id, song }, words, archive, said) {
   const chapter = archive.chapters?.get(id);
   const fault = chapterFault(chapter);
   if (fault) return `${id} ${fault}`;
-  if (words.join(' ') !== 'another one') return 'only "another one" points at the chapter of a song';
+  if (words.join(' ') !== 'another one')
+    return 'only "another one" points at the chapter of a song';
   if (indexOfWords(said, tokens(song)) < 0) return `the text does not name ${song}`;
   if (chapter.name) return `${id} is not a blank space`;
   return chapter.songs.some(({ title }) => title === song) ? null : `${song} is not filed in ${id}`;
@@ -168,7 +172,8 @@ function claimFault(claim, archive, shown, said) {
         : `the clue ran ${real} days`;
     }
     if (claim.at === 'words')
-      return indexOfWords(tokens(`${clue.title} ${clue.plant.what} ${clue.payoff.what}`), words) >= 0
+      return indexOfWords(tokens(`${clue.title} ${clue.plant.what} ${clue.payoff.what}`), words) >=
+        0
         ? null
         : 'the clue does not say that';
     const { date } = clue[claim.at];

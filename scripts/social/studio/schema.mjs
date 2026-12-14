@@ -87,7 +87,8 @@ const calendarDay = text(/^\d{4}-\d{2}-\d{2}$/, 'a day such as 2026-12-22');
 const claim = either((value) => {
   const says = text(/^[^<>*]{1,40}$/, 'the words it stands behind');
   if (value?.count !== undefined) return object({ says, count: oneOf(['eras', 'solo']) });
-  if (value?.song !== undefined) return object({ says, chapter: story, song: text(/^[^<>*]{1,60}$/, 'a song') });
+  if (value?.song !== undefined)
+    return object({ says, chapter: story, song: text(/^[^<>*]{1,60}$/, 'a song') });
   if (value?.clue !== undefined)
     return object({ says, clue: story, at: oneOf(['plant', 'payoff', 'words', 'gap']) });
   if (value?.weekTo !== undefined) return object({ says, weekTo: calendarDay });
