@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 104
+
+## Taylor Swift Not Present in Brittany Mahomes' Christmas Party Video
+
+- first seen: 2026-12-14 15:33 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's absence from a Christmas party video featuring Brittany Mahomes has attracted attention. Observers have noted her lack of participation in the holiday gathering shown in the footage.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-absence-brittany-mahomes-114929397.html
 
 ## Taylor Swift Wears $10K Prada Dress for Birthday Celebration in NYC
 
