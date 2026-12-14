@@ -36,7 +36,7 @@ The pictures are Git LFS files under `apps/web/public/social/library/carousels/<
 
 ## Approval
 
-The plan for reels ([`reels.md`](reels.md), "Open decision for the owner") holds here too, behind the same switch, which is off. What differs:
+The plan for reels ([`reels.md`](reels.md), "Who approves a reel") holds here too, behind the same switch. The owner accepted it on 2026-12-14. What differs:
 
 - **The message** comes after the judge and holds every picture as a file, in order, read from the commit the message names and checked against the hashes in the draft. With it: the whole caption, when it can go out and until when, every bound claim with its quotes, links to the stories, and the alt texts if there is room. A caption, claims or stories that do not fit are refused, not cut.
 - **The ✅** counts when the message holds exactly these pictures, in this order, by name (it holds part of the hash) and size. The stamp signs the message and the hash of every picture.
