@@ -1,6 +1,6 @@
 # Reel studio
 
-Short reels cut from the real site, set to music the studio writes itself.
+Short reels cut from the real site, set to music of our own.
 Code: `scripts/social/studio/**`. It posts nothing and adds nothing to the
 video library; the output is a file for a person to judge.
 
@@ -33,7 +33,8 @@ it, or null.
 
 - `track`: `glasshouse` (bright, 120 bpm), `night-bus` (skipping, 129 bpm) or
   `shed` (dark then open, 90 bpm). Each track's `marks` in `music/tracks.mjs`
-  name the beats worth cutting on.
+  name the beats worth cutting on. Or a piece of the music bank (below) by name and
+  length: `bank.<name>.<beats>`.
 - `seed` (optional, 1 to 999999): a new piece in the track's mood. It changes the
   key, chords, melody, drums, bass and where the drop falls, never the tempo or
   length. The same seed gives the same samples. Read its beats with
@@ -62,6 +63,22 @@ it, or null.
   `{ says, from, to, unit }` for the time between two stories,
   `{ says, clue, at }` (`plant` or `payoff`) or `{ says, count: "eras" }`.
 
+## The music bank
+
+Finished pieces of our own that the owner approved by ear. Git holds the list only,
+`studio/music/bank.json`: name, tempo, formats, size and sha256. The files belong on
+the GitHub release that also keeps the reels (`social-reels`), as
+`music-<name>-<hash>.mp3`; `REEL_MUSIC_DIR=<dir>` uses a local folder instead. Bytes
+that differ from the list are refused.
+
+```
+node scripts/social/studio/music/add-to-bank.mjs --file <piece.mp3> --name <name> --bpm <n> --kinds week,clue,on-this-day,site-cut --out-dir <dir>
+```
+
+This measures the piece, writes its entry and leaves a copy under the right name in
+`<dir>`. It uploads nothing. **Upload first, then merge the entry**: the planner uses
+what is listed. The release is public, so an uploaded piece can be downloaded by anyone.
+
 ## What stops a render
 
 - **A story that is not settled.** Every story id, clue, trail and claim is looked
@@ -86,6 +103,9 @@ it, or null.
   Fonts and frames also have a time limit and are named (`loads.mjs`). When only a
   load failed, the scene is filmed once more. A scene loads its own fonts only: the
   stand-ins of the site's fonts need Arial, which a GitHub runner does not have.
+- **A soft hook photo**: a `story-card` scene with `sharp: 1.4` refuses a photo that has
+  to be enlarged more than that to fill the frame under the words (about 770x990 px at
+  least). A small copy of a Wikimedia file is first replaced by a larger copy of it.
 - **A bad file**: blank for over 0.3 s or still for over 1.2 s anywhere, a track
   that clips or misses its loudness, text that is too small, too brief or outside
   the safe area, or a file outside `VIDEO_BOUNDS`.

@@ -36,6 +36,7 @@ import { checkFiles, cutPoster, encodeReel } from './encode.mjs';
 import { filmScene, frameName } from './film.mjs';
 import { LIMITS, deadline, toolbox, within } from './limits.mjs';
 import { onceMore } from './loads.mjs';
+import { addBankTrack, bankFaults, inBank, renderBankTrack } from './music/bank.mjs';
 import { toWav } from './music/dsp.mjs';
 import { faults, listen } from './music/listen.mjs';
 import { renderTrack } from './music/tracks.mjs';
@@ -119,10 +120,13 @@ async function filmAll(browser, reel, { cacheDir, baseUrl, refilm, archive, cloc
   return films;
 }
 
-async function makeSound(reel, file) {
-  const track = renderTrack(reel.track, reel.seed);
+async function makeSound(reel, file, { tools, workDir }) {
+  const own = !inBank(reel.track);
+  const track = own
+    ? renderTrack(reel.track, reel.seed)
+    : await renderBankTrack(reel.track, { tools, workDir, beats: reel.beats });
   const heard = listen(track);
-  const wrong = faults(heard);
+  const wrong = (own ? faults : bankFaults)(heard);
   if (wrong.length) throw new Error(`track "${reel.track}" is not fit to use: ${wrong.join('; ')}`);
   await writeFile(file, toWav(track.bus));
   return heard;
@@ -183,7 +187,7 @@ async function make(browser, reel, output, options) {
   }
 
   const wav = path.join(workDir, 'sound.wav');
-  const heard = await makeSound(reel, wav);
+  const heard = await makeSound(reel, wav, options);
   await drawFrames(browser, cut, films, { tableFile, dir, count: cut.frames, workers });
   const [master, file, poster] = ['-master.mp4', '.mp4', '.jpg'].map(output.staged);
   const sizes = await encodeReel(tools, { frames: dir, wav, master, file, seconds: cut.seconds });
@@ -222,6 +226,17 @@ const idIn = (json, file) => {
     return path.basename(file, '.json');
   }
 };
+
+/** A timeline may name a piece of the music bank; the studio has to know it before it can read the timeline. */
+function openBank(json) {
+  let track;
+  try {
+    ({ track } = JSON.parse(json));
+  } catch {
+    return; // parseTimeline says what is wrong with it.
+  }
+  if (inBank(track)) addBankTrack(track);
+}
 
 /** How the error begins when no browser starts: the machine's fault, not the reel's. */
 export const NO_BROWSER = 'the browser did not start';
@@ -268,6 +283,7 @@ export async function renderReel({
         );
       await openTrack(byHand);
     }
+    openBank(json);
     const reel = parseTimeline(json);
     await tools.ready();
     const archive = {

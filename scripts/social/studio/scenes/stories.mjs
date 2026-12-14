@@ -11,28 +11,45 @@ import {
   cardOf,
   shownCard,
 } from './kit.mjs';
+import { FRAME, UNDER_WORDS } from '../camera.mjs';
 import { originalImageUrl } from '../page-check.mjs';
+
+/** How much a photo of this size is enlarged to fill the frame under two lines of words. */
+export const enlarged = (width, height) =>
+  Math.max(FRAME.width / width, (FRAME.height * (1 - UNDER_WORDS)) / height);
 
 /** Black behind the photo, and nothing of the card over or under it. */
 const photoAlone = (item) =>
   ` html, body, body *:not(img) { background: #000 !important; border-color: transparent !important; box-shadow: none !important } ${cardOf(item)} *:not(img):not(:has(img)) { visibility: hidden !important }`;
 
+/** The addresses of one photo, largest first. The site often links a small copy of a Wikimedia file that is large itself; no larger copy is made than the file, so each is only tried. */
+export function photoSizes(url) {
+  const small = /^(https:\/\/upload\.wikimedia\.org\/.+\/thumb\/.+\/)(\d+)(px-[^/]+)$/.exec(url);
+  if (!small) return [url];
+  const [, start, width, end] = small;
+  const larger = [1920, 1280].filter((size) => size > Number(width));
+  return [...larger.map((size) => `${start}${size}${end}`), url];
+}
+
 /** The card carries a small copy of its photo; a photo that fills the frame is shown at its own size. Runs in the page. */
-async function ownSize(img, src) {
+async function ownSize(img, sizes) {
   const whole = new Image();
   whole.referrerPolicy = 'no-referrer';
+  const tries = [...sizes];
   // A photo of another site sometimes fails to load once.
-  for (let left = 2; ; left--) {
-    whole.src = src;
+  for (let left = 2; ; ) {
+    whole.src = tries[0];
     try {
       await whole.decode();
       break;
     } catch (error) {
-      if (!left) throw error;
-      await new Promise((done) => setTimeout(done, 1500));
+      if (tries.length > 1) tries.shift();
+      else if (!left--) throw error;
+      else await new Promise((done) => setTimeout(done, 1500));
       whole.removeAttribute('src');
     }
   }
+  const src = tries[0];
   if (whole.naturalWidth <= img.naturalWidth) return;
   img.referrerPolicy = 'no-referrer';
   img.removeAttribute('srcset');
@@ -41,8 +58,8 @@ async function ownSize(img, src) {
 }
 
 export const STORY_SCENES = {
-  /** One story card alone in its era's colours, drifting up; with `alone` only its photo, on black, and with `middle` that photo in the middle of the page, however long its card is. Spots: `card`, `photo`. */
-  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3, alone = false, middle = false }) => ({
+  /** One story card alone in its era's colours, drifting up; with `alone` only its photo, on black, and with `middle` that photo in the middle of the page, however long its card is. `sharp` is the most a photo under two lines of words may be enlarged. Spots: `card`, `photo`. */
+  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3, alone = false, middle = false, sharp }) => ({
     path: cardPath(item, era),
     dateOnly: Boolean(crossEra),
     scale,
@@ -57,7 +74,12 @@ export const STORY_SCENES = {
       }
       if (alone) {
         const img = card.locator('img').first();
-        await img.evaluate(ownSize, originalImageUrl(await img.evaluate((el) => el.currentSrc)));
+        await img.evaluate(ownSize, photoSizes(originalImageUrl(await img.evaluate((el) => el.currentSrc))));
+        const size = await img.evaluate((el) => [el.naturalWidth, el.naturalHeight]);
+        if (sharp && enlarged(...size) > sharp)
+          throw new Error(
+            `the photo of ${item} is ${size.join('x')}: at full screen it is enlarged ${enlarged(...size).toFixed(2)} times, ${sharp} at most`,
+          );
       }
       await page.evaluate((y) => scrollBy({ top: -y / 2, behavior: 'instant' }), drift);
       await page.waitForTimeout(300);

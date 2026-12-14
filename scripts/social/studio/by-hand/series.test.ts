@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { SERIES, SERIES_ORDER, seriesSchedule } from '../../lib/blank-spaces-series.mjs';
 import { loadArchive } from '../archive.mjs';
 import { reelFindings } from '../check-reel.mjs';
+import { enlarged, photoSizes } from '../scenes/stories.mjs';
 import { seriesReel } from './series.mjs';
 
 const ids = Object.keys(SERIES);
@@ -36,6 +37,24 @@ describe.each(ids)('%s', (id) => {
 
 it('does not cover another track', () => {
   expect(check('blank-spaces-rel-harris', (r) => void (r.track = 'night-bus'))).toMatch(/plays night-bus/);
+});
+
+describe('a photo under the hook', () => {
+  it('may be enlarged 1.4 times in every reel of the series', () => {
+    for (const id of ids) expect(seriesReel(id).scenes.hook.sharp).toBe(1.4);
+    expect(enlarged(1080, 1920)).toBe(1);
+    expect(enlarged(617, 600)).toBeGreaterThan(1.4);
+    expect(enlarged(800, 1240)).toBeLessThan(1.4);
+    expect(enlarged(1296, 730)).toBeGreaterThan(1.4);
+  });
+
+  it('is looked for at a larger size only where the site links a small copy of a Wikimedia file', () => {
+    const wiki = 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/A_(b).jpg/';
+    expect(photoSizes(`${wiki}500px-A_(b).jpg`)).toEqual([1920, 1280, 500].map((px) => `${wiki}${px}px-A_(b).jpg`));
+    expect(photoSizes(`${wiki}1280px-A_(b).jpg`)).toHaveLength(2);
+    for (const url of ['https://upload.wikimedia.org/wikipedia/commons/f/fd/A.jpg', 'https://example.com/thumb/a/500px-A.jpg'])
+      expect(photoSizes(url)).toEqual([url]);
+  });
 });
 
 it('counts months, years, songs and albums itself', () => {

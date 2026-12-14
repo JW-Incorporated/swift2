@@ -1,6 +1,7 @@
 // The one film of the "Blank Spaces" series: from the data of a chapter (lib/blank-spaces-series.mjs) to a
 // timeline. It places the words and adds none: by-hand.mjs holds every one of them to that file.
 import { SERIES, SERIES_FOOT } from '../../lib/blank-spaces-series.mjs';
+import { addBankTrack, inBank } from '../music/bank.mjs';
 import { TRACKS, beatSeconds } from '../music/tracks.mjs';
 
 /** The beats it cuts on, by the length of the track: the second thought, the bar, the tap, the turn, the crumb. */
@@ -8,8 +9,18 @@ const CUTS = {
   24: { second: 2.5, bar: 5, tap: 7.5, turn: 13, crumb: 18, last: 21 },
   32: { second: 4, bar: 8, tap: 12, turn: 20, crumb: 26, last: 29 },
 };
+/** The same for a piece of any other length, to the half beat. */
+export const cutsFor = (beats) =>
+  CUTS[beats] ??
+  Object.fromEntries(
+    Object.entries(CUTS[32]).map(([name, at]) => [name, Math.round((at / 32) * beats * 2) / 2]),
+  );
 /** Seconds of the scene before the tap is marked: the finger on its way, and the press. */
-const REACH = 0.73;
+const REACH = 1.13;
+/** How much a hook photo may be enlarged before it looks soft on a phone. */
+const MOST_ENLARGED = 1.4;
+/** Where the open card may begin, in page px: under one line of words, or under two. */
+const REST = { 1: 170, 2: 222 };
 
 /** A picture of her that fills the frame and drifts a little. */
 const picture = ({ era, item, crossEra }, seconds) => ({
@@ -39,9 +50,9 @@ export function seriesReel(id) {
   if (!Object.hasOwn(SERIES, id)) throw new Error(`there is no reel "${id}" in the series yet`);
   const reel = SERIES[id];
   const { photos, accent, ink } = reel;
-  const track = TRACKS[reel.track];
+  const track = inBank(reel.track) ? addBankTrack(reel.track) : TRACKS[reel.track];
   const beat = beatSeconds(track);
-  const cut = { ...CUTS[track.beats], end: track.beats };
+  const cut = { ...cutsFor(track.beats), end: track.beats };
   const slices = [photos.turn].flat();
   const last = photos.crumb ?? photos.hook;
 
@@ -77,7 +88,10 @@ export function seriesReel(id) {
     seed: reel.seed,
     backdrop: '#000000',
     scenes: {
-      hook: picture(photos.hook, Math.max(long(0, cut.bar), long(cut.crumb, cut.end))),
+      hook: {
+        ...picture(photos.hook, Math.max(long(0, cut.bar), long(cut.crumb, cut.end))),
+        sharp: MOST_ENLARGED,
+      },
       chapter: {
         scene: 'chapter',
         chapter: reel.chapter,
@@ -86,6 +100,7 @@ export function seriesReel(id) {
         seconds: (cut.turn - cut.tap) * beat - 0.9,
         scale: 6,
         zoom: reel.zoom,
+        rest: REST[reel.card.lines.length],
       },
       ...Object.fromEntries(
         slices.map((photo, n) => [`turn${n}`, picture(photo, long(cut.turn, cut.crumb))]),

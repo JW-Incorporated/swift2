@@ -7,6 +7,16 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-14 — Approved music lives on the reel release, listed in git by name and hash
+
+**Decision (the owner asked for a bank of our own approved pieces; where it lives is Claude's proposal, reversible).** `scripts/social/studio/music/bank.json` lists each piece with its size and sha256. The files are assets of the `social-reels` release, next to the reels. The planner takes turns with them; a different file under the same name is refused.
+
+- **The list is empty until the files are uploaded,** because the planner uses whatever is listed. The release is public, so uploading a piece publishes it.
+
+Alternatives not taken: files in git (a few MB each time, forever in its history), and a private store (one more secret for every render).
+
+---
+
 ## 2026-12-14 — Reels: the Blank Spaces exception covers a series, one written-out reel at a time
 
 **Decision (the owner asked for a series about the thread's chapters and set the order; the form is Claude's, reversible).** The exception below now also holds for `blank-spaces-<chapter>`, one reel for each entry in `scripts/social/lib/blank-spaces-series.mjs`. The same limits apply: written-out words, stories and music, a listed file hash, only the owner may approve, and the planner cannot use it.

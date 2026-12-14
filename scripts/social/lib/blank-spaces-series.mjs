@@ -62,10 +62,10 @@ export const SERIES = Object.freeze({
     accent: '#f0c948',
     ink: '52,8,14',
     photos: {
-      hook: { era: 'speak-now', item: 'vault-speak-now-billboards-youngest-ever-woman-of-the-year', x: 0.5, y: 0.3 },
-      turn: { era: 'midnights', item: 'vault-midnights-six-for-six-at-the-amas-and-past-40-career-wins', x: 0.52, y: 0.2 },
+      hook: { era: 'speak-now', item: 'vault-speak-now-the-speak-now-world-tour-opens-in-singapore', x: 0.5, y: 0.15 },
+      turn: { era: 'evermore', item: 'vault-evermore-spotted-leaving-the-vmas-in-a-midnights-teasing-star-romper', x: 0.5, y: 0.2 },
       // The answer to the crumb, for who looks closely.
-      crumb: { era: 'speak-now', item: 'vault-speak-now-speak-now-sells-over-a-million-copies-in-a-single-week', x: 0.45, y: 0.5, zoom: 1.5 },
+      crumb: { era: 'speak-now', item: 'vault-speak-now-speak-now-sells-over-a-million-copies-in-a-single-week', x: 0.45, y: 0.5, zoom: 1.25 },
     },
     hook: [
       { lines: ['*3* *months* on', 'the timeline.'], claims: [{ says: '3 months', chapter: 'rel-gyllenhaal', fact: 'months' }] },
@@ -75,7 +75,7 @@ export const SERIES = Object.freeze({
       },
     ],
     bar: { lines: ['Blink and', 'you *miss* *it.*'] },
-    card: { lines: ['Filed here by *fans.*'], size: 92 },
+    card: { lines: ['*Three* songs, though.'], size: 92, claims: [{ says: 'Three songs', chapter: 'rel-gyllenhaal', fact: 'songs' }] },
     turn: {
       lines: ['10:13. And it', 'went to *No.* *1.*'],
       claims: [
@@ -90,7 +90,7 @@ export const SERIES = Object.freeze({
         { name: 'Entertainment Tonight', url: 'https://www.etonline.com/taylor-swifts-dating-history-a-timeline-of-her-most-famous-relationships-207470', says: 'the dates' },
       ],
     },
-    films: ['9fb96c05b6b79ecfdb2f3bcf9a4c8b5f298d308d6f2f603949446a258154c349'],
+    films: ['9fb96c05b6b79ecfdb2f3bcf9a4c8b5f298d308d6f2f603949446a258154c349', '44463ea85a034e8554f6c316de687632b70dcfeb16a1ddee76e0927cd369fa81'],
   },
   'blank-spaces-rel-harris': {
     title: 'The song with the fake name',
@@ -104,9 +104,9 @@ export const SERIES = Object.freeze({
     accent: '#7fd4f7',
     ink: '4,34,56',
     photos: {
-      hook: { era: '1989', item: 'vault-1989-a-silver-snakeskin-louis-vuitton-mini-co-chairing-the-2016-m', x: 0.5, y: 0.35 },
-      turn: { era: '1989', item: 'vault-1989-a-red-bandeau-top-and-a-thigh-slit-magenta-maxi-skirt-at-the', x: 0.5, y: 0.2 },
-      crumb: { era: '1989', item: 'vault-1989-pulls-her-entire-catalog-from-spotify', x: 0.5, y: 0.3 },
+      hook: { era: '1989', item: 'vault-1989-pulls-her-entire-catalog-from-spotify', x: 0.5, y: 0.3 },
+      turn: { era: 'red', item: 'vault-red-welcome-to-new-york-with-the-proceeds-going-to-the-citys-sch', x: 0.5, y: 0.3 },
+      crumb: { era: '1989', item: 'vault-1989-the-1989-world-tour-closes-in-melbourne-85-shows-250-7-milli', x: 0.52, y: 0.4 },
     },
     hook: [
       {
@@ -128,7 +128,7 @@ export const SERIES = Object.freeze({
         { name: 'Rolling Stone', url: 'https://www.rollingstone.com/music/music-news/calvin-harris-taylor-swift-song-co-write-questions-we-still-have-86428/', says: 'her representative and he both confirmed the pen name in July 2016' },
       ],
     },
-    films: ['1ecd67be365219494b09358311222da299683f63307c386de8bd819f0b82e9d7'],
+    films: ['1ecd67be365219494b09358311222da299683f63307c386de8bd819f0b82e9d7', '5d912c2acf735dca43734390d0c126396d615e4e717f57f33e53368e983007a2'],
   },
   'blank-spaces-rel-alwyn': {
     title: 'The one that does not fit on the screen',
@@ -186,9 +186,13 @@ export const SERIES = Object.freeze({
         { name: 'Yahoo Entertainment', url: 'https://www.yahoo.com/entertainment/music/articles/taylor-swift-dating-history-jake-172100349.html', says: 'where it ends, December 2012' },
       ],
     },
-    films: ['029d27bed935dd7107d20a1786cf649ef2533f0de22c82bd037c164cf5de0ff3'],
+    films: ['029d27bed935dd7107d20a1786cf649ef2533f0de22c82bd037c164cf5de0ff3', 'd1fd1fd49fefbcdb9016f3086346998bd7e4893f4d015cd4a643723eae0a4384'],
   },
 });
+
+/** The track of a series reel by the name it is queued under, which may have a date behind it. For the planner's memory. */
+export const seriesTrack = (reelId) =>
+  Object.entries(SERIES).find(([id]) => reelId === id || String(reelId).startsWith(`${id}-`))?.[1].track;
 
 /** On every last picture: where this is, and who made it. */
 export const SERIES_FOOT = ['longlivets.com', 'made by fans'];

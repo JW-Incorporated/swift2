@@ -28,10 +28,11 @@ export function cameraAt(cam, beat) {
 }
 
 /** Where a picture begins under two lines of words on a scrim, and where the eye rests in it: parts of the frame. */
-const [UNDER, EYE] = [0.28, 0.6];
+export const UNDER_WORDS = 0.28;
+const EYE = 0.6;
 
 function coverUnder({ x = 0.5, y = 0.4, ...key }, spot) {
-  const zoom = Math.max(1 / spot.w, (1 - UNDER) / spot.h) * (key.zoom ?? 1);
+  const zoom = Math.max(1 / spot.w, (1 - UNDER_WORDS) / spot.h) * (key.zoom ?? 1);
   const inside = (at, low, high) => clamp(at, low, Math.max(low, high));
   return {
     ...key,
@@ -39,7 +40,7 @@ function coverUnder({ x = 0.5, y = 0.4, ...key }, spot) {
     x: inside(spot.x + x * spot.w, spot.x + 0.5 / zoom, spot.x + spot.w - 0.5 / zoom),
     y: inside(
       spot.y + y * spot.h - (EYE - 0.5) / zoom,
-      spot.y + (0.5 - UNDER) / zoom,
+      spot.y + (0.5 - UNDER_WORDS) / zoom,
       spot.y + spot.h - 0.5 / zoom,
     ),
   };

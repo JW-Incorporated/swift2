@@ -5,6 +5,7 @@
 // A track's name is its whole recipe, "mood.key.loop.seed.beats", so a timeline that names it can
 // always be rendered again.
 import { rng } from '../studio/music/dsp.mjs';
+import { BANK, addBankTrack, bankBeats, bankFrames, inBank } from '../studio/music/bank.mjs';
 import { TRACKS } from '../studio/music/tracks.mjs';
 
 const range = (n, from = 0) => Array.from({ length: n }, (_, i) => i + from);
@@ -216,16 +217,22 @@ const MOODS = {
 };
 
 export const MOOD_NAMES = Object.freeze(Object.keys(MOODS));
-export const moodFeel = (mood) => MOODS[mood].feel;
+/** A piece of the bank is a mood of its own, `bank.<name>`, with nothing to choose but its length. */
+const bankEntry = (mood) => BANK.find(({ name }) => mood === `bank.${name}`);
+export const bankMoods = (kind) => BANK.filter(({ kinds }) => kinds.includes(kind)).map(({ name }) => `bank.${name}`);
+export const moodFeel = (mood) => (bankEntry(mood) ?? MOODS[mood]).feel;
 export const LOOP_COUNT = 3;
-export const moodFrames = (mood) => MOODS[mood].framesPerBeat;
+export const moodFrames = (mood) => (inBank(mood) ? bankFrames(bankEntry(mood)) : MOODS[mood].framesPerBeat);
 
 const NAME = /^([a-z-]+)\.(-?\d+)\.(\d)\.(\d+)\.(\d+)$/;
-export const trackName = ({ mood, key, loop, seed, beats }) => `${mood}.${key}.${loop}.${seed}.${beats}`;
+/** A piece of the bank is as long as it is. */
+export const mostBeats = (mood) => (inBank(mood) ? bankBeats(bankEntry(mood)) : 64);
+export const trackName = ({ mood, key, loop, seed, beats }) => inBank(mood) ? `${mood}.${beats}` : `${mood}.${key}.${loop}.${seed}.${beats}`;
 
 /** Makes the named track known to the studio and returns its `{ beats, framesPerBeat, marks }`. */
 export function addTrack(name) {
   if (TRACKS[name]) return TRACKS[name];
+  if (inBank(name)) return addBankTrack(name);
   const [, mood, key, loop, seed, beats] = NAME.exec(name) ?? [];
   const score = MOODS[mood];
   if (!score || !LOOPS[score.loop][loop] || beats % 4 || beats < 16 || Math.abs(key) > 6) throw new Error(`no such track: ${name}`);
