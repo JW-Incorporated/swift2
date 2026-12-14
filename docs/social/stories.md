@@ -1,6 +1,6 @@
 # Daily stories: one still, one day
 
-**State: built, the switches are off, and nobody can approve a story yet.** A story is one drawn still of 1080x1920 for Instagram that disappears after 24 hours. It looks like a carousel slide and is sent by the same lane, so read [`carousels.md`](carousels.md) and [`reels.md`](reels.md) first. This file says what differs.
+**State: built.** Allowed by the owner since 2026-12-14 (`docs/decisions.md`); the repo variables in [`switching-on.md`](switching-on.md) say whether it runs. The owner approves the first five stories; after that Tree's workflow may. A story is one drawn still of 1080x1920 for Instagram that disappears after 24 hours. It looks like a carousel slide and is sent by the same lane, so read [`carousels.md`](carousels.md) and [`reels.md`](reels.md) first. This file says what differs.
 
 ## The two kinds
 

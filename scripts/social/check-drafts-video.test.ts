@@ -56,7 +56,7 @@ describe('a video draft today: refused twice over', () => {
 
   it('is refused because social/strategy-params.json does not allow the kind yet', async () => {
     const findings = await checkMedia('v-ig.json', draft, []);
-    expect(findings).toContainEqual(expect.stringMatching(/^media: mediaKind "video" is not currently allowed — social\/strategy-params\.json media\.allowedKinds is \["photo","site-screen","card"(,"reel")?\]\.$/));
+    expect(findings).toContainEqual(expect.stringMatching(/^media: mediaKind "video" is not currently allowed — social\/strategy-params\.json media\.allowedKinds is \["photo","site-screen","card","reel","carousel","story"\]\.$/));
   });
 
   it('stays refused by the library when the params allow the kind, and by the params when the library holds the video', async () => {
