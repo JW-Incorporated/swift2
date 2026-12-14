@@ -205,12 +205,12 @@ const MOODS = {
       for (const [x, n] of tune(bar)) if (bar % 2 === 0 || x >= bar * 4 + 2) b.piano(bus.keys, beat(x), n + 12, { gain: open ? 0.62 : 0.5, soft: 0.7, pan: x % 1 ? 0.25 : -0.25 });
     },
     close({ b, bus, beat }, end, chord, root) {
-      b.pad(bus.music, beat(end), beat(2.4), chord, { gain: 0.5, from: 1000, to: 450, attack: 0.9, release: 1.2 });
-      b.keys(bus.keys, beat(end), beat(3.6), chord, { gain: 0.6, bell: 0.4, tremolo: 0 });
-      b.bass(bus.bass, beat(end), beat(2.8), root + 12, { gain: 0.4, cutoff: 260, grit: 0.12 });
+      b.pad(bus.music, beat(end), beat(2.4), chord, { gain: 0.34, from: 1000, to: 450, attack: 0.9, release: 1.2 });
+      b.keys(bus.keys, beat(end), beat(3.6), chord, { gain: 0.36, bell: 0.4, tremolo: 0 });
+      b.bass(bus.bass, beat(end), beat(2.8), root + 12, { gain: 0.24, cutoff: 260, grit: 0.12 });
       // The hand runs up the chord once and lets it ring.
-      for (const [i, n] of [root + 12, ...chord].entries()) b.pluck(bus.keys, beat(end + i / 2), n, { gain: 0.36, bright: 0.35, decay: 0.998, seconds: 3, pan: i / 4 - 0.4 });
-      b.piano(bus.keys, beat(end + 1), chord[2] + 12, { gain: 0.45, soft: 0.8 });
+      for (const [i, n] of [root + 12, ...chord].entries()) b.pluck(bus.keys, beat(end + i / 2), n, { gain: 0.28, bright: 0.35, decay: 0.998, seconds: 3, pan: i / 4 - 0.4 });
+      b.piano(bus.keys, beat(end + 1), chord[2] + 12, { gain: 0.34, soft: 0.8 });
     },
   },
 };
