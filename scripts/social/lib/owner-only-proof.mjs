@@ -8,8 +8,10 @@ import { OWNER_ONLY_REELS, ownerOnlyReel } from './owner-only-reels.mjs';
 
 const CHAPTERS = new Map([...SINGLE_PERIODS, ...RELATIONSHIPS].map((chapter) => [chapter.id, chapter]));
 
-function chapterText(id, extra = []) {
-  const { name, start, end, songs, note, context, sources } = CHAPTERS.get(id);
+export function chapterText(id, extra = []) {
+  const chapter = CHAPTERS.get(id);
+  if (!chapter) throw new Error(`"${id}" is not a chapter of "Blank Spaces", so the judge cannot be shown what stands behind it`);
+  const { name, start, end, songs, note, context, sources } = chapter;
   const from = (sources ?? extra).map((s) => [`${s.name}, ${s.url}`, s.says].filter(Boolean).join(': '));
   return [
     `CHAPTER ${id} of the site's "Blank Spaces" timeline: ${name ? `with ${name}` : 'she was single'}, ${start} to ${end ?? 'today'}`,
@@ -26,6 +28,7 @@ export function ownerOnlyProof(item) {
   if (!reel) return '';
   const { proof, chapters, sources = {} } = reel;
   return [
+    `The site's "Blank Spaces" timeline has ${CHAPTERS.size} chapters. In ${SINGLE_PERIODS.length} of them she was single: the blank spaces.`,
     ...chapters.map((id) => chapterText(id, sources[id])),
     proof && `CHECKED SOURCE for "${proof.says}": "${proof.quote}" (${proof.by}; ${proof.date}; ${proof.url})`,
   ].filter(Boolean).join('\n\n');

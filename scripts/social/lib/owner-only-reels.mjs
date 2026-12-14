@@ -8,11 +8,10 @@ import { SERIES, TEASER_TRACK, seriesException } from './blank-spaces-series.mjs
 /**
  * By timeline id. `track`: its music. `stories`: the only stories it shows, each with the phrase of its record
  * that may stay unread by the topic rules, or null. `chapters`: the only solo chapters of "Blank Spaces" it
- * names or opens. `texts`: every word it adds, in order; `lifted`: the ones that speak of her private life. `proof`: her own
+ * names or opens, `opens`: those of them it opens. `texts`: every word it adds, in order; `lifted`: the ones that speak of her private life. `proof`: her own
  * words behind what is lifted. `films`: sha256 of each finished file
  * that may be queued; a new render adds its own. The rest of the "Blank Spaces" series has its data in
- * blank-spaces-series.mjs. Those also have `name`, the one person the site's card may name, `opens`, the one
- * chapter they may open, `hook`, the words that give one away, and `tells`, the stories its words stand on.
+ * blank-spaces-series.mjs. Those also have `name`, the one person the site's card may name, `hook`, the words that give one away, and `tells`, the stories its words stand on.
  */
 export const OWNER_ONLY_REELS = Object.freeze({
   'blank-spaces': {
@@ -23,16 +22,17 @@ export const OWNER_ONLY_REELS = Object.freeze({
       'vault-speak-now-mean-wins-two-grammys-the-same-night': null,
       'vault-1989-1989-becomes-her-third-million-copy-opening-week': null,
     },
-    chapters: ['single-2011', 'single-2013'],
+    chapters: ['single-2011', 'single-2013', 'single-early'],
+    opens: ['single-2013'],
     texts: [
       'When Blank Space dropped, she was dating ______',
       'When Blank Space dropped, she was dating nobody.',
       'We call that a blank space.',
       'Tap it. The songs fall out.',
-      'This blank space: two Grammys.',
+      'An older blank space: two Grammys.',
       '2011 – 2012, for Mean',
-      'Blank never meant empty.',
-      'Send this to your single friend.',
+      'Eight blank spaces on her timeline.',
+      'Teardrops on My Guitar is in another one.',
       'longlivets.com',
       'made by fans',
     ],
@@ -44,7 +44,7 @@ export const OWNER_ONLY_REELS = Object.freeze({
       date: '2014-09-08',
       url: 'https://www.refinery29.com/en-us/2014/09/74127/taylor-swift-rolling-stone',
     },
-    films: ['f7b771a861caeec448e6198cfe853404eb81af4a234f2f6a4415179ed5221d5d', '41fd736df7eded09430238bbed4a157ec7938a75b58aec8a233925dc795b202f', 'b5162faa11a61f218db5164fecaf68f10d0059b0f433433b769c0a87b730bd75', 'e7f71af4b78626c7e9f5dc7ca6bf995e4afe12725887c6ba015f59211821dae4', '4cef340c722a2bb5308a7a3a6241f0f8e9e2aec259f828d9fddf7097f9a4b5e1'],
+    films: ['f7b771a861caeec448e6198cfe853404eb81af4a234f2f6a4415179ed5221d5d', '41fd736df7eded09430238bbed4a157ec7938a75b58aec8a233925dc795b202f', 'b5162faa11a61f218db5164fecaf68f10d0059b0f433433b769c0a87b730bd75', 'e7f71af4b78626c7e9f5dc7ca6bf995e4afe12725887c6ba015f59211821dae4', '4cef340c722a2bb5308a7a3a6241f0f8e9e2aec259f828d9fddf7097f9a4b5e1', '16c94d7a02a631cfcf0116b6cca98fc0d5fbffc0a6618a5accd323729f2653fb'],
   },
   ...Object.fromEntries(Object.entries(SERIES).map(([id, reel]) => [id, seriesException(reel)])),
 });
