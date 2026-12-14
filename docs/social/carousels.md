@@ -36,7 +36,7 @@ The pictures are Git LFS files under `apps/web/public/social/library/carousels/<
 
 ## Approval
 
-The plan for reels ([`reels.md`](reels.md), "Open decision for the owner") holds here too, behind the same switch, which is off. What differs:
+The plan for reels ([`reels.md`](reels.md), "Who approves a reel") holds here too, behind the same switch. The owner accepted it on 2026-12-14. What differs:
 
 - **The message** comes after the judge and holds every picture as a file, in order, read from the commit the message names and checked against the hashes in the draft. With it: the whole caption, when it can go out and until when, every bound claim with its quotes, links to the stories, and the alt texts if there is room. A caption, claims or stories that do not fit are refused, not cut.
 - **The ✅** counts when the message holds exactly these pictures, in this order, by name (it holds part of the hash) and size. The stamp signs the message and the hash of every picture.
@@ -72,6 +72,5 @@ It sees a **withdrawn** archive story for every kind of post. It sees a **correc
 ## Open
 
 - Whether the era art may stand behind the words (the image rule).
-- Who approves a carousel: the same open decision as for reels, see "Approval".
 - Whether Discord keeps the name and size of every picture. The approval depends on both; if not, the ✅ does not count and the channel says so.
 - Only a live post can prove: that Meta accepts a first piece with our token, how Instagram crops the cover in the profile grid, and that the Page list shows the caption exactly as sent, which the search after a lost answer relies on.
