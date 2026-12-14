@@ -114,8 +114,7 @@ function claimFault(claim, archive, shown) {
         : `the clue ran ${real} days`;
     }
     if (claim.at === 'words')
-      return indexOfWords(tokens(`${clue.title} ${clue.plant.what} ${clue.payoff.what}`), words) >=
-        0
+      return indexOfWords(tokens(`${clue.title} ${clue.plant.what} ${clue.payoff.what}`), words) >= 0
         ? null
         : 'the clue does not say that';
     const { date } = clue[claim.at];

@@ -110,10 +110,7 @@ const openTopic = (title) => {
 export const unfitTitles = (archive) =>
   new Map(
     [
-      ...[...archive.stories.values()].map((story) => [
-        story.title,
-        cardStoryFault(story, archive),
-      ]),
+      ...[...archive.stories.values()].map((story) => [story.title, cardStoryFault(story, archive)]),
       ...archive.theories.map((theory) => [
         theory.title,
         openTheory(theory) ?? openTopic(theory.title),

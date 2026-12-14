@@ -7,11 +7,8 @@ import { trusted, rumorMark } from './standing.mjs';
 export const exceptionFor = (id) =>
   Object.hasOwn(OWNER_ONLY_REELS, id) ? OWNER_ONLY_REELS[id] : null;
 
-/** Makes the reel's music known. Its moods live with the planner, so they are loaded only here. */
-export async function openTrack(id) {
-  const { addTrack } = await import('../planner/music.mjs');
-  addTrack(exceptionFor(id).track);
-}
+/** Makes the reel's own music known; no other timeline can name it. */
+export const openTrack = (id) => import(`./by-hand/${id}-music.mjs`);
 
 export const lineOf = ({ lines }) => lines.join(' ').replaceAll('*', '');
 

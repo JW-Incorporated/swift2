@@ -142,6 +142,11 @@ export function storyFindings(reel, archive, { byHand = false } = {}) {
   if (exception && !byHand) return [`"${reel.id}" is made by hand and renders only with --by-hand`];
   if (byHand && !exception) return [`there is no reel "${reel.id}" made by hand`];
   const found = byHand ? byHandFindings(reel) : [];
+  if (
+    !byHand &&
+    reel.text.some(({ claims }) => claims?.some(({ chapter }) => chapter !== undefined))
+  )
+    found.push(`a claim names a chapter, which ${SHUT}`);
   for (const [name, options] of Object.entries(reel.scenes))
     found.push(...sceneFindings(options, archive, byHand).map((why) => `scene "${name}": ${why}`));
   for (const item of reel.text) {

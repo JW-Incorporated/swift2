@@ -11,7 +11,7 @@
  */
 export const OWNER_ONLY_REELS = Object.freeze({
   'blank-spaces': {
-    track: 'neon-drive.0.0.1989.32',
+    track: 'blank-spaces',
     stories: {
       // The word is about a caricature in the papers: "once she stopped feeling attacked by it".
       'vault-1989-blank-space-and-the-joke-half-the-audience-missed': 'stopped feeling attacked by it',
@@ -20,17 +20,17 @@ export const OWNER_ONLY_REELS = Object.freeze({
     },
     chapters: ['single-2011', 'single-2013'],
     texts: [
-      'Blank Space came out. She was dating ______',
-      'Blank Space came out. She was dating nobody.',
+      'When Blank Space dropped, she was dating ______',
+      'When Blank Space dropped, she was dating nobody.',
       'We call that a blank space.',
       'Tap it. The songs fall out.',
-      'In another, Mean won two Grammys.',
+      'Another one: two Grammys.',
       'Blank never meant empty.',
       'Send this to your single friend.',
       'longlivets.com',
       'made by fans',
     ],
-    lifted: ['Blank Space came out. She was dating ______', 'Blank Space came out. She was dating nobody.'],
+    lifted: ['When Blank Space dropped, she was dating ______', 'When Blank Space dropped, she was dating nobody.'],
   },
 });
 

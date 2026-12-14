@@ -39,7 +39,15 @@ function onlySolo({ band, note }) {
 
 export const SOLO_SCENES = {
   /** The bar of "Blank Spaces", a finger on one blank stretch, and that chapter opening with its songs. No name is on the page. */
-  'solo-chapter': ({ chapter, seconds = 2.4, wait = 2, scale = 4, top = 330 }) => {
+  'solo-chapter': ({
+    chapter,
+    song,
+    seconds = 2.4,
+    wait = 2,
+    scale = 4,
+    top = 330,
+    down = 150,
+  }) => {
     let place;
     return {
       path: lensPath('love-story'),
@@ -69,6 +77,15 @@ export const SOLO_SCENES = {
         const box = await slider.boundingBox();
         await d.tap([box.x + box.width * place.part, box.y + box.height / 2], 'tap', 0.6);
         await d.lift(0.15);
+        // The site stops on the chapter's heading; its songs are below it.
+        await d.hold(0.5);
+        await d.scroll(down, 0.6);
+        // The words stand still while they are read; only the finger moves, and it points without pressing.
+        await d.hold(0.6);
+        const chip = await d.page
+          .getByRole('button', { name: `Open song: ${song}`, exact: true })
+          .boundingBox();
+        await d.moveTo([chip.x + chip.width * 0.6, chip.y + chip.height + 14], 0.9);
         await d.hold(seconds);
         const open = d.page.locator('button[aria-expanded="true"]');
         const heading = (await open.innerText()).replace(/\s+/g, ' ');

@@ -1,7 +1,7 @@
 {
   "id": "blank-spaces",
   "title": "Her blank spaces were never empty",
-  "track": "neon-drive.0.0.1989.32",
+  "track": "blank-spaces",
   "backdrop": "#000000",
   "scenes": {
     "stare": {
@@ -17,8 +17,9 @@
       "scene": "solo-chapter",
       "chapter": "single-2013",
       "wait": 2.2,
-      "seconds": 2.8,
-      "scale": 5
+      "seconds": 1.6,
+      "scale": 5,
+      "song": "Blank Space"
     },
     "grammys": {
       "scene": "story-card",
@@ -43,21 +44,21 @@
     {
       "scene": "stare",
       "at": 0,
-      "len": 5,
+      "len": 4,
       "in": 0,
       "speed": 1,
       "cam": [
         {
           "b": 0,
-          "zoom": 2.3,
+          "zoom": 2.6,
           "x": 0.513,
-          "y": 0.399
+          "y": 0.378
         },
         {
-          "b": 5,
-          "zoom": 2.5,
+          "b": 4,
+          "zoom": 2.8,
           "x": 0.513,
-          "y": 0.399,
+          "y": 0.378,
           "ease": "linear"
         }
       ],
@@ -65,7 +66,7 @@
     },
     {
       "scene": "stare",
-      "at": 5,
+      "at": 4,
       "len": 4,
       "in": 0,
       "speed": 1,
@@ -74,13 +75,13 @@
           "b": 0,
           "zoom": 3.4,
           "x": 0.513,
-          "y": 0.392
+          "y": 0.378
         },
         {
           "b": 4,
-          "zoom": 3.65,
+          "zoom": 3.6,
           "x": 0.513,
-          "y": 0.392,
+          "y": 0.378,
           "ease": "linear"
         }
       ],
@@ -93,11 +94,11 @@
     },
     {
       "scene": "chapter",
-      "at": 9,
-      "len": 10,
+      "at": 8,
+      "len": 12,
       "sync": {
         "mark": "tap",
-        "beat": 14
+        "beat": 13
       },
       "speed": 1,
       "cam": [
@@ -108,29 +109,29 @@
           "y": 0.49
         },
         {
-          "b": 3,
+          "b": 2.5,
           "zoom": 1.6,
           "x": 0.33,
           "y": 0.4766
         },
         {
-          "b": 5.5,
-          "zoom": 1.64,
+          "b": 5.3,
+          "zoom": 1.6,
           "x": 0.33,
           "y": 0.4766,
           "ease": "linear"
         },
         {
-          "b": 7,
-          "zoom": 1.25,
-          "x": 0.49,
-          "y": 0.719
+          "b": 8,
+          "zoom": 1.22,
+          "x": 0.48,
+          "y": 0.58
         },
         {
-          "b": 10,
-          "zoom": 1.3,
-          "x": 0.49,
-          "y": 0.719,
+          "b": 12,
+          "zoom": 1.22,
+          "x": 0.48,
+          "y": 0.58,
           "ease": "linear"
         }
       ],
@@ -138,8 +139,8 @@
     },
     {
       "scene": "grammys",
-      "at": 19,
-      "len": 5,
+      "at": 20,
+      "len": 4,
       "in": 0,
       "speed": 1,
       "cam": [
@@ -189,15 +190,15 @@
       "cam": [
         {
           "b": 0,
-          "zoom": 2.5,
+          "zoom": 2.8,
           "x": 0.513,
-          "y": 0.399
+          "y": 0.378
         },
         {
           "b": 4,
-          "zoom": 2.3,
+          "zoom": 2.6,
           "x": 0.513,
-          "y": 0.399,
+          "y": 0.378,
           "ease": "linear"
         }
       ],
@@ -207,10 +208,10 @@
   "text": [
     {
       "at": 0,
-      "len": 5,
-      "lines": ["Blank Space came out.", "She was dating ______"],
-      "size": 84,
-      "y": 300,
+      "len": 4,
+      "lines": ["When Blank Space", "dropped, she was", "dating ______"],
+      "size": 104,
+      "y": 250,
       "scrim": "up",
       "ink": "0,0,0",
       "hard": true,
@@ -218,11 +219,11 @@
       "accent": "#ff4d5e"
     },
     {
-      "at": 5,
+      "at": 4,
       "len": 4,
-      "lines": ["Blank Space came out.", "She was dating *nobody.*"],
-      "size": 84,
-      "y": 300,
+      "lines": ["When Blank Space", "dropped, she was", "dating *nobody.*"],
+      "size": 104,
+      "y": 250,
       "scrim": "up",
       "ink": "0,0,0",
       "hard": true,
@@ -237,7 +238,7 @@
       ]
     },
     {
-      "at": 9,
+      "at": 8,
       "len": 5,
       "lines": ["We call that", "a *blank* *space.*"],
       "size": 122,
@@ -249,8 +250,8 @@
       "ink": "10,10,15"
     },
     {
-      "at": 14,
-      "len": 5,
+      "at": 13,
+      "len": 7,
       "lines": ["Tap it. The", "*songs* fall out."],
       "size": 122,
       "y": 270,
@@ -261,15 +262,15 @@
       "ink": "10,10,15"
     },
     {
-      "at": 19,
-      "len": 5,
-      "lines": ["In another, *Mean*", "won two Grammys."],
-      "size": 100,
+      "at": 20,
+      "len": 4,
+      "lines": ["Another one:", "*two* *Grammys.*"],
+      "size": 122,
       "y": 270,
       "still": true,
       "claims": [
         {
-          "says": "In another",
+          "says": "Another one",
           "story": "vault-speak-now-mean-wins-two-grammys-the-same-night",
           "chapter": "single-2011"
         },
