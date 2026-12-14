@@ -89,8 +89,8 @@ images too (as of 2026-08-11, WS1+WS5 — up to 4, uploaded via the v1.1 media
 endpoint in `scripts/social/lib/platforms.mjs`).
 
 **Reels (2026-12-13) are a separate path: one item for Instagram, Facebook and
-TikTok, with our own music, its own daily slot and its own records. Built and
-switched off: [`reels.md`](reels.md).** A posted reel is not a photo post: it
+TikTok, with our own music, its own daily slot and its own records. Its
+switches: [`switching-on.md`](switching-on.md); its rules: [`reels.md`](reels.md).** A posted reel is not a photo post: it
 does not use the photo slot, count in a pair or get the Facebook cross-post below.
 
 **Carousels of archive stories (2026-12-13) use the same path with a slot of their
