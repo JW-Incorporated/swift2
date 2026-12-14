@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 99
 
 ## Taylor Swift Celebrates Birthday with Minidress and Diamond Earrings
 
@@ -62,10 +62,20 @@ Stories: 102
 ## Taylor Swift Celebrates 37th Birthday with Close Friends
 
 - first seen: 2026-12-14 18:26 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift gathered with friends for a cozy celebration of her 37th birthday, featuring a starry dinner. The event showcased her close relationships with her inner circle.
 - sources:
+  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-spends-37th-birthday-karlie-kloss-og-squad-1236406027/
   - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74696119/taylor-swift-37th-birthday-dinner-nyc-friend-group-photos/
+
+## Taylor Swift's Birthday Outfit Features Affordable and Luxury Pieces
+
+- first seen: 2026-12-14 17:31 UTC | category: fashion | importance: 7
+- verification_status: corroborated | source_count: 2
+- summary: Taylor Swift showcased her birthday fashion by wearing a $120 necklace paired with a $10,000 Prada dress, blending both affordable and high-end styles. Her outfit maintains a striking balance between luxury and accessibility.
+- sources:
+  - [unverified] Marie Claire — https://www.marieclaire.com/fashion/celebrity-style/taylor-swift-2026-birthday-party-prada-dress/
+  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-without-kelce-baby-bump-prada-dress-celeb-packed-birthday-outing
 
 ## Taylor Swift's Ice Blue Eyeliner Featured in Allure Photos
 
@@ -74,14 +84,6 @@ Stories: 102
 - summary: Allure highlights Taylor Swift's striking ice blue eyeliner in a recent feature, showcasing her makeup look with accompanying photos.
 - sources:
   - [established] Allure — https://www.allure.com/story/taylor-swift-baby-blue-eyeliner
-
-## Taylor Swift's Birthday Outfit Features Affordable and Luxury Pieces
-
-- first seen: 2026-12-14 17:31 UTC | category: fashion | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift showcased her birthday fashion by wearing a $120 necklace paired with a $10,000 Prada dress, blending both affordable and high-end styles. Her outfit maintains a striking balance between luxury and accessibility.
-- sources:
-  - [unverified] Marie Claire — https://www.marieclaire.com/fashion/celebrity-style/taylor-swift-2026-birthday-party-prada-dress/
 
 ## Taylor Swift Matches Aquazzura Shoes with Birthday Dress
 
@@ -844,27 +846,3 @@ Stories: 102
 - summary: In a recent feature, Taylor Swift's holiday style is highlighted through her bejeweled Alexander McQueen minidress. This outfit offers a glimpse into her fashion choices for the festive season.
 - sources:
   - [established] ELLE — https://www.elle.com/culture/celebrities/a74679400/taylor-swift-alexander-mcqueen-dress-chiefs-wags-christmas-party/
-
-## Colin Farrell Discusses Taylor Swift's Music in "The Slightest Touch"
-
-- first seen: 2026-12-11 20:21 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Colin Farrell spoke about Taylor Swift permitting the use of her music in his project, "The Slightest Touch". This collaboration highlights the intersection of Swift's music and film.
-- sources:
-  - [established] Late Night with Seth Meyers — YouTube channel — https://www.youtube.com/shorts/4l6gE1UOXbo
-
-## Taylor Swift Wears Embroidered LBD at Chiefs WAGs Christmas Party
-
-- first seen: 2026-12-11 20:21 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift made a striking appearance in an embroidered little black dress at the Kansas City Chiefs WAGs Christmas Party. The look showcases her sense of style during the holiday season.
-- sources:
-  - [unverified] AOL.com — https://www.aol.com/articles/taylor-swift-stuns-embroidered-lbd-193724000.html
-
-## Travis Kelce Comments on Taylor Swift’s Friends at Chiefs Game
-
-- first seen: 2026-12-11 20:21 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce shared his thoughts on Taylor Swift's star-studded group of friends who attended the Chiefs game, showcasing the connection between the two in a public setting.
-- sources:
-  - [unverified] E! News — https://www.eonline.com/news/1438772/travis-kelce-reacts-to-taylor-swift-max-strus-viral-chiefs-suite-photo
