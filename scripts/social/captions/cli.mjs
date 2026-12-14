@@ -5,7 +5,9 @@
 //   node scripts/social/captions/cli.mjs --dir <pieces> --ids '["a","b"]' --look   only says whether a caption is needed
 //   node scripts/social/captions/cli.mjs --dir <pieces> --ids '["a","b"]'          writes them
 // `--dir` holds `<id>/item.json`, or `<id>.json` for a reel. Writes to GITHUB_OUTPUT: `needed`; `ids`, the pieces that
-// may become drafts now; `waiting`, those that may not yet; `calls`, after every call, for the artifact that counts them.
+// may become drafts now; `waiting`, those that may not yet; `calls`, before every call, for the artifact that counts them.
+// Whatever goes wrong here, a piece without a caption goes on: only captions wait.
+import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,80 +19,105 @@ import { carouselFactIssues } from '../lib/carousel-facts.mjs';
 import { isCarouselItem } from '../lib/carousel-item.mjs';
 import { draftBranches, draftItem, madeByRuns, readItems, runGh } from '../lib/piece-memory.mjs';
 import { loadArchive } from '../links/stories.mjs';
-import { fromBranch } from '../formats/history.mjs';
 import { briefOf, needsCaption } from './brief.mjs';
+import { recentCaptions } from './recent.mjs';
 import { MAX_CALLS_PER_DAY, WRITER_MODEL, budgetOf, unwritten, withCaption, writeCaption } from './write.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const WORKFLOW = 'social-format-planner.yml';
-/** The artifact a run leaves for every lot of calls: `caption-calls.<attempt>.<n>`. Its name is the count. */
+/** The artifact a run leaves for its calls: `caption-calls.<attempt>.<calls>.<marks>`. Its name says it all. */
 export const CALLS_PREFIX = 'caption-calls.';
-const DAY_MS = 86_400_000;
-const RECENT_DAYS = 60;
-const DRAFT_DAYS = 14;
-
-const callsIn = (names) => names.reduce((sum, name) => {
-  const n = /^caption-calls\.\d+\.(\d+)$/.exec(name)?.[1];
-  if (!n) throw new Error(`cannot read the count in "${name}"`);
-  return sum + Number(n);
-}, 0);
+/** A piece in that name: short, because a name has an end, and the same in every run. */
+export const markOf = (id) => createHash('sha256').update(id).digest('hex').slice(0, 8);
+/** The part of the name that this run knows: how often it asked, and for which pieces the model answered. */
+export const callsName = (calls, marks) => [calls, [...marks].join('_')].filter((part) => part !== '').join('.');
 
 /**
- * Calls the runs that started on this day used, also those still running and earlier attempts of this very run. The
- * workflow lets one job at a time write. Throws when GitHub does not say: nobody calls without a count.
+ * `{ calls, tried }`: the calls that the runs which started on this day used, also those still running and earlier
+ * attempts of this very run, and the marks of the pieces they were for. The workflow lets one job at a time write.
+ * Throws when GitHub does not say: nobody calls without a count.
  */
-export const callsToday = ({ today, repo, gh = runGh }) =>
-  callsIn(madeByRuns({ workflow: WORKFLOW, prefix: CALLS_PREFIX, repo, days: 0, now: Date.parse(today), running: true, gh }).filter(({ date }) => date === today).map(({ name }) => name));
-
-/** Captions of the last weeks, newest first: what went out, what waits in the queue, and the open or closed drafts of the planners. */
-export function recentCaptions({ items, branches, readDraft, now }) {
-  const since = (days) => now - days * DAY_MS;
-  const when = (data) => Date.parse(data.postedAt ?? data.scheduledAt);
-  const kept = Object.values(items).flat().map(({ data }) => data).filter((data) => typeof data.body === 'string' && data.mediaKind !== 'story' && when(data) >= since(RECENT_DAYS));
-  const known = new Set(kept.map((data) => data.reelId ?? data.pieceId));
-  const drafts = branches.filter(({ date }) => Date.parse(date) >= since(DRAFT_DAYS)).flatMap((pr) => {
-    const named = fromBranch(pr);
-    if (!named || named.kind === 'story' || known.has(named.id)) return [];
-    return readDraft({ number: pr.number, id: named.id }) ?? [];
-  });
-  return [...new Set([...drafts, ...kept].sort((a, b) => when(b) - when(a)).map(({ body }) => body))];
+export function callsToday({ today, repo, gh = runGh }) {
+  const tried = new Set();
+  let calls = 0;
+  for (const { name, date } of madeByRuns({ workflow: WORKFLOW, prefix: CALLS_PREFIX, repo, days: 0, now: Date.parse(today), running: true, gh })) {
+    if (date !== today) continue;
+    const [, n, marks] = /^caption-calls\.\d+\.(\d+)(?:\.([0-9a-f_]+))?$/.exec(name) ?? [];
+    if (!n) throw new Error(`cannot read the count in "${name}"`);
+    calls += Number(n);
+    for (const mark of marks?.split('_') ?? []) tried.add(mark);
+  }
+  return { calls, tried };
 }
 
 const fileOf = (dir, id) => [path.join(dir, id, 'item.json'), path.join(dir, `${id}.json`)].find(existsSync);
+const readPiece = (dir, id) => JSON.parse(readFileSync(fileOf(dir, id), 'utf8'));
 
 /**
  * Writes the caption of every piece that needs one. `{ ready, waiting }`: the ids that may go on, and `{ id, why }` of
- * the others. One piece's trouble never stops the next; a story passes as it is.
+ * the others. One piece's trouble never stops the next; a story passes as it is. `blocked` is the reason when nothing
+ * may be written at all, `tried` the marks of the pieces that had their tries today.
  */
-export async function writeAll({ dir, ids, budget, recent, log = console.log, checkFor = () => undefined, brief = briefOf, ...rest }) {
+export async function writeAll({ dir, ids, budget, recent = [], tried = new Set(), blocked = null, log = console.log, checkFor = () => undefined, brief = briefOf, onAnswer = () => {}, ...rest }) {
   const ready = [];
   const waiting = [];
-  const said = [...(recent ?? [])];
-  for (const id of ids) {
-    const file = fileOf(dir, id);
-    const item = JSON.parse(readFileSync(file, 'utf8'));
-    if (!needsCaption(item) || !unwritten(item)) {
-      ready.push(id);
-      continue;
-    }
-    const answer = !recent
-      ? { status: 'waits', why: 'today\'s calls or the recent captions could not be read', calls: 0 }
-      : await brief(item, rest).then((b) => writeCaption(b, { ...rest, budget, recent: said, check: checkFor(item), name: id })).catch((err) => ({ status: 'waits', why: err.message, calls: 0 }));
-    if (answer.status !== 'ok') {
-      waiting.push({ id, why: answer.why });
-      log(`WAITS ${id}: ${answer.why}`);
-      continue;
-    }
-    writeFileSync(file, `${JSON.stringify(withCaption(item, answer, { model: rest.model }), null, 2)}\n`);
+  const said = [...recent];
+  const write = async (id) => {
+    const item = readPiece(dir, id);
+    if (!needsCaption(item) || !unwritten(item)) return null;
+    if (blocked) throw new Error(blocked);
+    if (tried.has(markOf(id))) throw new Error('it had its tries today; the next ones are tomorrow');
+    const answer = await writeCaption(await brief(item, rest), { ...rest, budget, recent: said, check: checkFor(item), name: id, onAnswer: () => onAnswer(id) });
+    if (answer.status !== 'ok') throw new Error(answer.why);
+    writeFileSync(fileOf(dir, id), `${JSON.stringify(withCaption(item, answer, { model: rest.model }), null, 2)}\n`);
     said.unshift(answer.body);
-    ready.push(id);
-    log(`wrote ${id} in ${answer.calls} ${answer.calls === 1 ? 'call' : 'calls'}, on "${answer.quote}":\n${answer.body.replace(/^/gm, '    ')}`);
+    return answer;
+  };
+  for (const id of ids) {
+    try {
+      const answer = await write(id);
+      ready.push(id);
+      if (answer) log(`wrote ${id} in ${answer.calls} ${answer.calls === 1 ? 'call' : 'calls'}, on "${answer.from}":\n${answer.body.replace(/^/gm, '    ')}`);
+    } catch (err) {
+      waiting.push({ id, why: err.message });
+      log(`WAITS ${id}: ${err.message}`);
+    }
   }
   return { ready, waiting };
 }
 
 /** A carousel's caption meets its facts again when it is opened, so it is held to them here, while it can still be changed. */
 const carouselCheck = (archive) => (item) => (isCarouselItem(item) ? async (body) => carouselFactIssues({ ...item, body }, archive) : undefined);
+
+/** Everything a caption is written with. Throws when any of it cannot be read. */
+async function gather(now) {
+  const repo = process.env.GITHUB_REPOSITORY;
+  const items = readItems(ROOT);
+  const { calls, tried } = callsToday({ today: new Date(now).toISOString().slice(0, 10), repo });
+  const archive = await loadArchive();
+  return {
+    tried, archive, budget: budgetOf(calls), checkFor: carouselCheck(archive), posted: items.posted.map(({ data }) => data), openers: await recentPostedOpeners(),
+    recent: recentCaptions({ items, branches: draftBranches(), now, readDraft: (draft) => draftItem({ ...draft, repo }) }),
+  };
+}
+
+/** The run: without its surroundings every caption waits, and the pieces that need none still go on. */
+export async function run({ dir, ids, now = Date.now(), tell, gatherAll = gather, log = console.log, ...rest }) {
+  const marks = new Set();
+  let used;
+  try {
+    used = await gatherAll(now);
+  } catch (err) {
+    used = { budget: budgetOf(MAX_CALLS_PER_DAY), blocked: `no caption is written in this run: ${err.message}` };
+  }
+  const { budget } = used;
+  const count = () => tell('calls', callsName(budget.used, marks));
+  const { ready, waiting } = await writeAll({ model: WRITER_MODEL, ...used, ...rest, dir, ids, now, log, onCall: count, onAnswer: (id) => { marks.add(markOf(id)); count(); } });
+  tell('ids', JSON.stringify(ready));
+  tell('waiting', waiting.map(({ id }) => id).join(' '));
+  log(`${budget.used} calls, ${budget.left()} left today; ${ready.length} may go on, ${waiting.length} wait`);
+  return { ready, waiting };
+}
 
 async function main() {
   const { values } = parseArgs({ options: { dir: { type: 'string' }, ids: { type: 'string' }, look: { type: 'boolean', default: false } } });
@@ -99,30 +126,12 @@ async function main() {
   const ids = JSON.parse(values.ids);
   const tell = (name, value) => process.env.GITHUB_OUTPUT && appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);
   if (values.look) {
-    const needed = ids.some((id) => { const item = JSON.parse(readFileSync(fileOf(dir, id), 'utf8')); return needsCaption(item) && Boolean(unwritten(item)); });
+    const needed = ids.some((id) => { try { const item = readPiece(dir, id); return needsCaption(item) && Boolean(unwritten(item)); } catch { return false; } });
     console.log(needed ? 'A caption has to be written.' : 'Nothing here needs a caption.');
     tell('needed', needed);
     return 0;
   }
-  const now = Date.now();
-  const repo = process.env.GITHUB_REPOSITORY;
-  const items = readItems(ROOT);
-  let budget = budgetOf(MAX_CALLS_PER_DAY);
-  let recent = null;
-  try {
-    budget = budgetOf(callsToday({ today: new Date(now).toISOString().slice(0, 10), repo }));
-    recent = recentCaptions({ items, branches: draftBranches(), now, readDraft: (draft) => draftItem({ ...draft, repo }) });
-  } catch (err) {
-    console.error(`no caption is written in this run: ${err.message}`);
-  }
-  const archive = await loadArchive();
-  const { ready, waiting } = await writeAll({
-    dir, ids, budget, recent, archive, model: WRITER_MODEL, now, posted: items.posted.map(({ data }) => data), openers: await recentPostedOpeners(), checkFor: carouselCheck(archive),
-    onCall: () => tell('calls', budget.used),
-  });
-  tell('ids', JSON.stringify(ready));
-  tell('waiting', waiting.map(({ id }) => id).join(' '));
-  console.log(`${budget.used} calls, ${budget.left()} left today; ${ready.length} may go on, ${waiting.length} wait`);
+  await run({ dir, ids, tell });
   return 0;
 }
 

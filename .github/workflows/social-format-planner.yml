@@ -166,7 +166,7 @@ jobs:
   # time over all runs, so that the day's calls are counted right.
   words:
     needs: [make, reels]
-    if: ${{ !cancelled() && inputs.mode != 'rehearse' && (needs.make.outputs.ids || needs.reels.outputs.ids || '[]') != '[]' }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && inputs.mode != 'rehearse' && (needs.make.outputs.ids || needs.reels.outputs.ids || '[]') != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:
@@ -198,7 +198,7 @@ jobs:
         id: look
         run: node scripts/social/captions/cli.mjs --dir "$RUNNER_TEMP/pieces" --ids "$IDS" --look
 
-      # Without it the pieces with a caption wait, and the stories still go on.
+      # Without it the pieces with a caption wait, and the stories still go on. cli.mjs does the same with any error of its own.
       - name: Install Claude Code
         if: steps.look.outputs.needed == 'true'
         continue-on-error: true
@@ -224,7 +224,7 @@ jobs:
           set -euo pipefail
           node scripts/social/captions/cli.mjs --dir "$RUNNER_TEMP/pieces" --ids "$IDS" | tee -a "$GITHUB_STEP_SUMMARY"
 
-      # The NAME is the count (captions/cli.mjs, callsToday).
+      # The NAME is the count, and says which pieces had their tries today (captions/cli.mjs, callsToday).
       - name: Count the calls of this run
         if: always() && steps.write.outputs.calls
         uses: actions/upload-artifact@v7

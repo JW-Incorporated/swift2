@@ -259,9 +259,9 @@ export function build({ stories, date, key, eras, query, theme, web, opened, str
       second: decode(opened[1], 2, way('decode')),
     }, ending(cut.scene('trail', { scene: 'trail', trail: web.trail, distance: 620, seconds: cut.film(6, 1.1) }), way('lost')));
   }
-  // Only what is really on screen counts as a source, and as used.
-  const shown = new Set(Object.values(cut.reel.scenes).map(({ item }) => item));
-  if (structure !== 'web') facts.stories = stories.filter(({ id }) => shown.has(id));
+  // Only what is really on screen counts as a source, and as used; in the order it is shown, for the caption.
+  const shown = [...new Set(Object.values(cut.reel.scenes).map(({ item }) => item))];
+  if (structure !== 'web') facts.stories = shown.flatMap((id) => stories.find((s) => s.id === id) ?? []);
   return { ...cut.done({ beat: 1.6 }), facts };
 }
 

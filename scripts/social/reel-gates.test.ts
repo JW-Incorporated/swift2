@@ -11,6 +11,7 @@ import { buildJudgeRecord, checkJudge } from './lib/judge-rubric.mjs';
 import { contentHash, contentHashPayload, mediaDigest, mediaUrlFor } from './lib/queue.mjs';
 import { mediaReader } from './lib/media-file.mjs';
 import { judgedContent, validateReelItem } from './lib/reel-item.mjs';
+import { clueSourceText } from './lib/clue-source.mjs';
 import { judgeReel, readSources, reelEvidence } from './lib/reel-judge.mjs';
 import { mergeParams, validateStrategyParams } from './lib/strategy-params.mjs';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
@@ -163,6 +164,10 @@ describe('the judge', () => {
   it('reads curated and live stories, and refuses one that is gone', async () => {
     const readers = { siteText: async (id: string) => (id === 'old' ? `Title: old ${'x'.repeat(40)}` : id === 'long' ? 'x'.repeat(20_001) : id === 'stub' ? 'Title: stub' : ''), livePayload: async () => ({ items: [{ id: 'l1', storyId: 's1', headline: 'live one', status: 'reported', redlineOk: true }] }) };
     expect(await readSources(['old', 's1'], readers as never)).toMatch(/Title: old[\s\S]*live one\nStatus: reported/);
+    // A clue film names its clue, which is no story of the vault; a theory nobody confirmed stays unreadable.
+    expect(await readSources(['clue-seven-palm-trees'], readers as never)).toMatch(/^STORY clue-seven-palm-trees:\nTitle: [\s\S]*palm trees[\s\S]*What it turned out to be/);
+    await expect(readSources(['clue-nobody-knows'], readers as never)).rejects.toThrow(/not on the site/);
+    expect(clueSourceText('clue-x', [{ id: 'clue-x', title: 'A door', confirmed: false, plant: { what: 'a' }, payoff: { what: 'b' } }] as never)).toBe('');
     for (const id of ['long', 'stub']) await expect(readSources([id], readers as never)).rejects.toThrow(/whole story/);
     await expect(readSources(['gone'], readers as never)).rejects.toThrow(/withdrawn/);
   });

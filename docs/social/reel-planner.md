@@ -55,7 +55,7 @@ The checks for a frozen picture and for movement in the first second hold frames
 
 A line on screen is one of three things, and `words-gate.mjs` refuses anything else:
 
-- **A line someone wrote** (`written/*.mjs`), for clues and dates. Each stands on a quote from the record, and a number or name in it must be in the record too. `seal` is a hash of what was read: when the title, the date or a field it stands on changes, the script is out of use. `node scripts/social/planner/written.mjs` lists those, with the seal to set after reading the script against its source again.
+- **A line someone wrote** (`written/*.mjs`), for clues and dates. Each stands on a quote from the record, and a number or name in it must be in the record too. `seal` is a hash of what was read: when the title, the date or a field it stands on changes, the script is out of use. `node scripts/social/planner/review-written.mjs` lists those, with the seal to set after reading the script against its source again.
 - **A fixed line** (`lines.mjs`) without any fact. A fact is a slot, worked out again by the gate.
 - **The short form of a headline** (`hook` in `headline.mjs`). A round-up no longer prints it, but only a story that has one may open it. It drops an opening "At the gala," and the end at a stop or before "that", and never where a "not", a doubt or the source of the claim would go with it. A title that swears or reads as something else out of context ("Elizabeth Taylor", `misread` in `topics.mjs`) never opens. Every story is also a card with its whole headline, and the telling words of it are in colour.
 
@@ -91,7 +91,7 @@ The watchdog looks once a day while the switch is on (`scripts/watchdog/check-re
 
 ## Adding to it
 
-- **A clue or a date:** a script in `written/`. Hook first, payoff last, three to five lines of two to five words, a question of its own, and `told` for the caption. Run `written.mjs` for the seal. A drawn thing may show only what the clue's own note says.
+- **A clue or a date:** a script in `written/`. Hook first, payoff last, three to five lines of two to five words, a question of its own, and `told` for the caption. Run `review-written.mjs` for the seal. A drawn thing may show only what the clue's own note says.
 - The dates are written up to 17 March 2027, and there are eleven clues, one a week. After that both formats stop by themselves until someone writes more; the watchdog says so a month ahead.
 - A date's script has a `day`. The test and the watchdog read it.
 - **A way to tell a format:** a structure in its file, with its own opening in `OPENINGS`.

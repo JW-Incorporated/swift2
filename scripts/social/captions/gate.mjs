@@ -1,6 +1,6 @@
 // The code gate on a caption that a model wrote (docs/social/captions.md). The model's own word counts for nothing:
-// every figure, name, date and big claim has to be in one of the piece's stories, the detail it stands on has to be
-// quoted from there, and stock phrases, made-up memories, lyrics and repeats are refused. The judge comes after this.
+// every figure, name, date and big claim has to be in one of the piece's stories, every line that states something has
+// to name the passage it stands on, and stock phrases, made-up memories, lyrics and repeats are refused. The judge comes after this.
 import { ngramOverlap } from '../../../packages/shared/src/voice/style-checks.ts';
 import { checkOpeners, checkVoice, isWarningFinding } from '../check-drafts.mjs';
 import { ALWAYS_NAMED, mixedUp } from '../lib/carousel-facts.mjs';
@@ -24,10 +24,12 @@ const STOCK = [
 ];
 /** The account is a fan and no person: it has opinions and no past, no family and no diary. */
 const BIOGRAPHY = [
-  /\b(?:i|we) (?:was|were|went|saw|bought|cried|screamed|got|found|watched|made|typed|searched|spent|lost|woke|wore|drove|paid|stood|sang|grew|met|had (?:a|the|my|tickets)|remember|used to)\b/i,
+  /\b(?:i|we) (?:was|were|went|saw|bought|cried|screamed|got|found|watched|made|typed|searched|spent|lost|woke|wore|drove|paid|stood|sang|grew|met|knew|had (?:a|the|my|tickets)|remember|used to)\b/i,
   /\bmy (?:mom|mum|mother|dad|father|sister|brother|friends?|best friend|boss|boyfriend|girlfriend|husband|wife|kids?|daughter|son|teacher|therapist|prom|wedding|school|job|ex|ticket|seat|childhood|birthday)\b/i,
   /\bwhen i (?:was|first|heard|saw)\b|\byears? old\b.*\bi\b/i,
 ];
+/** "I Knew It, I Knew You" is a song: with a capital, and in a story. */
+const inTitle = (hit, { sources }) => /^I \p{Lu}/u.test(hit) && sources.some((s) => s.text.includes(hit));
 /** Claims about a record or a rank. "everyone" and "nobody" are how a fan talks; these are facts. */
 const RANKS = new Set(['biggest', 'largest', 'highest', 'greatest', 'longest', 'youngest', 'oldest', 'fastest', 'first', 'last', 'only', 'most', 'record', 'all time', 'unprecedented', 'sold out', 'history', 'no one else']);
 /** A "never" about her is a fact as well. */
@@ -39,23 +41,64 @@ const COMMON = new Set('taylor swift taylors with from that this they them their
 /** The words of a quote that carry something: a figure, or a word that is not in every second story. */
 const telling = (text) => [...new Set([...numbersIn(text), ...wordsOf(text).map((w) => w.replace(/'s$/, '')).filter((w) => w.length > 3 && !COMMON.has(w))])];
 
-/** Is the quote in its story, and does the caption really use it? */
-function detailFaults(text, { story, quote }, sources) {
-  const source = sources.find(({ id }) => id === story);
-  if (!source) return [`it stands on the story "${story}", which is not in this piece`];
-  if (wordsOf(quote).length < 2 || !within(quote, source.text)) return [`the quote "${quote}" is not in the story it names, word for word`];
-  const said = new Set([...numbersIn(text), ...wordsOf(text).map((w) => w.replace(/'s$/, ''))]);
-  return telling(quote).some((w) => said.has(w)) ? [] : [`nothing of the quote "${quote}" is in the caption: name the detail itself`];
+/** A word without its ending, so that "wore boots" finds "wearing a boot". */
+const stem = (word) => word.replace(/'s$/, '').replace(/(?:ings?|ed|es|s|ly)$/, '');
+const stemsOf = (text) => new Set(wordsOf(text).map(stem));
+const told = (word, stems) => stems.has(stem(word)) || (stem(word).length > 3 && [...stems].some((s) => s.length > 3 && (s.startsWith(stem(word)) || stem(word).startsWith(s))));
+/** Does the line use something of these words? */
+const uses = (line, words) => { const said = stemsOf(line); return telling(words).some((w) => told(w, said)); };
+
+/** A line about somebody or with a figure states something, and has to say where it stands. */
+const STATES = /\b(?:she|taylor|he|they|fans)(?:'s|'d|'re)?\b/i;
+/** Who speaks of himself, or of what could be, states nothing. */
+const IDLE = /\b(?:i|i'\w+|we|you|if|would|could|should|might|imagine|want|need|let|please)\b/i;
+/** "on a plane", "in her kitchen": where, when and with whom is what a model makes up most easily. */
+const AROUND = /\b(?:on|in|at|with|from|inside|under|during|after|before|into|by|near|for) (?:(?:a|an|the|her|his|their|some|one) )?([\p{L}'-]+)/giu;
+const LOOSE = new Set('it that this them him her me us you all fun real purpose there here everyone everybody nobody everything anything nothing once ever now good sure love'.split(' '));
+
+/**
+ * Where each line stands. `from` is a passage of one of the stories, word for word, or empty for a line that is only
+ * an opinion. What is left to the judge: a wrong verb ("she hated it"), and an opinion that hides a claim.
+ */
+function lineFaults(lines, sources) {
+  const all = sources.map((s) => s.text).join('\n');
+  const stems = stemsOf(all);
+  const found = [];
+  for (const { text, from } of lines) {
+    if (from) {
+      if (wordsOf(from).length < 2 || !sources.some((s) => within(from, s.text))) found.push(`the passage "${from}" is in none of the stories, word for word`);
+      else if (!uses(text, from)) found.push(`nothing of the passage "${from}" is in the line "${text}"`);
+    } else if (STATES.test(text) || numbersIn(text).length) found.push(`the line "${text}" states something and names no passage it stands on`);
+    for (const clause of text.split(/[.,!?:]|\b(?:and|but|so|because) (?=i\b|you\b|we\b)/i)) {
+      if (!STATES.test(clause) || IDLE.test(clause)) continue;
+      for (const [said, word] of clause.matchAll(AROUND)) if (!LOOSE.has(word.toLowerCase()) && !told(word.toLowerCase(), stems)) found.push(`"${said}" is in none of the stories`);
+    }
+  }
+  if (!lines.some(({ from }) => from)) found.push('no line stands on a detail of the stories');
+  return found;
 }
+
+/** A site cut is a film about something: its caption has to touch an era it shows or a headline on its cards. */
+const filmFaults = (text, film) => (!film || uses(text, [...film.eras, ...film.headlines].join(' ')) ? [] : ['it has nothing to do with what the film shows: take the detail from one of its headlines']);
+
+/** "i'd", "i want", "i need": a fan starts like that now and then, and not every time. */
+const OPENS_ON_I = /^[^\p{L}]*i(?:'\w+)?\b/iu;
+/** At most one in so many captions in a row. */
+export const I_EVERY = 5;
+const lately = (re) => (recent) => recent.slice(0, I_EVERY - 1).some((body) => re.test(body));
+export const iIsSpent = lately(OPENS_ON_I);
+/** "... and i'm framing it": the same habit, moved to the end of the line. */
+const AND_I = /\bi['’]m\b|\band i\b/iu;
+export const andIIsSpent = lately(AND_I);
 
 function factFaults(text, { sources, outlets }, archive) {
   const texts = sources.map((s) => s.text);
   const all = texts.join('\n');
   const [numbers, words, claims] = [new Set(numbersIn(all)), new Set(wordsOf(all).map((w) => w.replace(/'s$/, ''))), new Set(claimsIn(all))];
   // Who reports a story stands on the card before it, and no story has to repeat it.
-  const told = outlets.reduce((rest, name) => rest.replace(new RegExp(escapeRe(name), 'gi'), 'they'), text);
-  const names = namesIn(told, archive).filter((name) => !ALWAYS_NAMED.has(name));
-  const mixed = mixedUp(told, texts, archive, -1);
+  const ours = outlets.reduce((rest, name) => rest.replace(new RegExp(escapeRe(name), 'gi'), 'they'), text);
+  const names = namesIn(ours, archive).filter((name) => !ALWAYS_NAMED.has(name));
+  const mixed = mixedUp(ours, texts, archive, -1);
   return [
     ...numbersIn(text).filter((n) => !numbers.has(n)).map((n) => `the number "${n}" is in none of the stories`),
     ...names.filter((name) => !name.split(' ').every((w) => words.has(w))).map((name) => `the name "${name}" is in none of the stories`),
@@ -73,7 +116,7 @@ function reportedFaults(text, sources, outlets) {
   const reported = sources.filter((s) => s.reported);
   const used = reported.some((s) => telling(text).some((w) => wordsOf(s.text).includes(w) && !sources.some((o) => !o.reported && wordsOf(o.text).includes(w))));
   const says = /\b(?:report(?:s|ed|edly)?|says|according)\b/i.test(text) || outlets.some((name) => within(name, text));
-  return used && !says ? ['it tells something that was only reported as if it were settled: name who reports it, or take another story'] : [];
+  return used && !says ? ['it tells something that was only reported as if it were settled: name the outlet in passing ("via vogue"), or take another story'] : [];
 }
 
 const opening = (text) => wordsOf(text).slice(0, 3).join(' ');
@@ -85,6 +128,8 @@ function echoFaults(text, recent) {
   if (ngramOverlap(text, texts, 3) >= 0.25) found.push('it repeats a recent caption: say it in other words');
   if (texts.some((t) => opening(t) === opening(text))) found.push(`it opens like a recent caption: "${opening(text)}"`);
   if (ngramOverlap(lastLine(text), recent.map(lastLine), 3) >= 0.5) found.push('its last line is the last line of a recent caption');
+  if (OPENS_ON_I.test(text) && iIsSpent(recent)) found.push(`it opens on "i", and one of the last ${I_EVERY - 1} captions did too: begin another way`);
+  if (AND_I.test(text) && andIIsSpent(recent)) found.push(`it says "i'm" or "and i", and one of the last ${I_EVERY - 1} captions did too: say what the thing is, not what you do about it`);
   const stock = CAPTION_FRAMES.filter((frame) => !frame.includes('{'));
   if (ngramOverlap(text, stock, 4) >= 0.15) found.push('it uses a stock line of the planner');
   return found;
@@ -104,20 +149,21 @@ function shapeFaults(lines) {
 }
 
 /**
- * What is wrong with `{ lines, story, quote }`; `[]` when it may go to the judge. `recent` are the bodies of recent
- * captions, `posted` the records of social/posted for the house's voice rules.
+ * What is wrong with `{ lines }`, each `{ text, from }`; `[]` when it may go to the judge. `recent` are the bodies of
+ * recent captions, newest first, `posted` the records of social/posted for the house's voice rules.
  */
-export async function captionFaults({ lines, story, quote }, { brief, archive, recent = [], posted = [], openers = [], now = Date.now(), name = 'caption' }) {
-  const shape = shapeFaults(lines);
-  const text = lines.join('\n');
+export async function captionFaults({ lines }, { brief, archive, recent = [], posted = [], openers = [], now = Date.now(), name = 'caption' }) {
+  const shape = shapeFaults(lines.map((l) => l.text));
+  const text = lines.map((l) => l.text).join('\n');
   if (shape.length) return shape;
   const draft = { platform: 'instagram', body: text, campaign: `caption:${name}` };
   const topic = blockedTopic({ title: text, lead: '' }) ?? unwanted({ title: text, summary: '' });
   return [
-    ...detailFaults(text, { story, quote }, brief.sources),
+    ...lineFaults(lines, brief.sources),
+    ...filmFaults(text, brief.film),
     ...factFaults(text, brief, archive),
     ...STOCK.flatMap((re) => re.exec(text) ?? []).slice(0, 2).map((hit) => `stock phrase: "${hit}"`),
-    ...BIOGRAPHY.flatMap((re) => re.exec(text)?.[0] ?? []).slice(0, 1).map((hit) => `"${hit}" invents a life for the account: an opinion, no memory`),
+    ...BIOGRAPHY.flatMap((re) => re.exec(text)?.[0] ?? []).filter((hit) => !inTitle(hit, brief)).slice(0, 1).map((hit) => `"${hit}" invents a life for the account: an opinion, no memory`),
     ...(topic ? [`it touches what we leave alone: ${topic}`] : []),
     ...bannedIn(text),
     ...echoFaults(text, recent),

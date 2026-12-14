@@ -3,6 +3,7 @@
 import { dateLabel } from '../links/text.mjs';
 import { readSources } from '../lib/reel-judge.mjs';
 import { isCarouselItem, slideLines } from '../lib/carousel-item.mjs';
+import { ERA_NAMES } from '../lib/carousel-facts.mjs';
 import { isReelItem } from '../lib/reel-item.mjs';
 
 /** Only these have a caption. The words of a daily story are drawn on it. */
@@ -17,19 +18,12 @@ const SHOWN = {
   carousel: 'a swipe post, one story per slide',
 };
 const CUTS = {
+  era: 'a quick film about one era: its looks, its page and its stories',
+  search: 'a quick film of somebody typing a word into our fan archive, and what it finds',
+  theme: 'a quick film that runs through the eras by one theme',
   versus: 'a quick film that sets two eras against each other and asks the viewer to pick',
   web: 'a quick film about clues that turned out to be true',
 };
-
-const clueText = ({ title, plant, payoff, connection }) =>
-  [`Title: ${title}`, `Clue (${plant.dateLabel}): ${plant.what}`, `What it turned out to be (${payoff.dateLabel}): ${payoff.what}`, connection && `Connection: ${connection}`].filter(Boolean).join('\n');
-/** The judge's reader knows no clues, so their text comes from the lens data. */
-async function clueById(id) {
-  const { CLUE_PAIRS } = await import('../../../packages/experience/src/lenses.generated.ts');
-  const clue = CLUE_PAIRS.find((c) => c.id === id);
-  if (clue?.confirmed !== true) throw new Error(`${id} is not a confirmed clue`);
-  return clueText(clue);
-}
 
 /** "Variety reports" on a card names who reported the story of the next card. */
 const outletsOf = (lines) => lines.flatMap((line) => /^(.{2,40}) reports$/.exec(line)?.[1] ?? []);
@@ -50,11 +44,18 @@ export function signOff(item) {
   return `${labels[turn % labels.length]} ${TAGS[turn % TAGS.length]}`;
 }
 
+const titleOf = ({ text }) => /^Title: (.+)$/m.exec(text)?.[1] ?? '';
 /**
- * `{ shown, screen, sources, outlets, end }`. `sources` are `{ id, text, reported }`. Throws when a story cannot be
+ * What a site cut is about, or null for any other piece: the eras it sets out, and the headlines on its cards in the
+ * order they are shown (record.mjs keeps that order in `sources`). Its caption has to touch one of these.
+ */
+const filmOf = (item, sources) => (item.format === 'site-cut' ? { eras: (item.madeWith?.eras ?? []).map((era) => ERA_NAMES.get(era) ?? era), headlines: sources.map(titleOf).filter(Boolean) } : null);
+
+/**
+ * `{ shown, film, screen, sources, outlets, end }`. `sources` are `{ id, text, reported }`. Throws when a story cannot be
  * read: nothing is written about a story nobody can look up.
  */
-export async function briefOf(item, { archive, read = readSources, clue = clueById } = {}) {
+export async function briefOf(item, { archive, read = readSources } = {}) {
   if (isCarouselItem(item)) {
     const byId = new Map(archive.map((s) => [s.id, s]));
     const sources = item.sources.map((id) => {
@@ -67,9 +68,9 @@ export async function briefOf(item, { archive, read = readSources, clue = clueBy
   const day = item.scheduledAt.slice(0, 10);
   const sources = [];
   for (const id of item.sources) {
-    const text = id.startsWith('clue-') ? await clue(id) : (await read([id])).replace(/^STORY [^\n]*\n/, '');
+    const text = (await read([id])).replace(/^STORY [^\n]*\n/, '');
     const status = /^Status: (.+)$/m.exec(text)?.[1];
     sources.push({ id, reported: status !== undefined && status !== 'confirmed', text: [text, item.format === 'on-this-day' && yearsAgo(text, day)].filter(Boolean).join('\n') });
   }
-  return { shown: (item.format === 'site-cut' && CUTS[item.madeWith?.structure]) || (SHOWN[item.format] ?? 'a short film'), screen: item.onScreenText, sources, outlets: outletsOf(item.onScreenText), end: signOff(item) };
+  return { shown: (item.format === 'site-cut' && CUTS[item.madeWith?.structure]) || (SHOWN[item.format] ?? 'a short film'), film: filmOf(item, sources), screen: item.onScreenText, sources, outlets: outletsOf(item.onScreenText), end: signOff(item) };
 }

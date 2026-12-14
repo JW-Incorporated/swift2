@@ -49,6 +49,7 @@ import {
 import { PLATFORM_RULES } from './lib/queue-schema.mjs';
 import { loadStrategyParams } from './lib/strategy-params.mjs';
 import { checkVoiceStyle } from './lib/voice-gates.mjs';
+import { mayRewrite, rewriteAfterJudge } from './captions/after-judge.mjs';
 
 const MODEL_PATTERN = /^[a-z0-9.-]+$/;
 const URL_RE = /https?:\/\/[^\s)]+/g;
@@ -167,6 +168,8 @@ export async function rewriteItem(item, { reasons = {}, claude = callClaude, mod
   if (item?.critique === null || typeof item?.critique !== 'object' || typeof item.body !== 'string') {
     return { item, outcome: { status: 'skipped', reason: 'draft has no critique object or body' } };
   }
+  // A planner's piece whose caption a model wrote gets a new one by the same writer; its pictures stay (docs/social/captions.md).
+  if (mayRewrite(item)) return rewriteAfterJudge(item, { reasons, claude, now });
   if (item.mediaKind === 'reel') {
     return { item, outcome: { status: 'skipped', reason: 'a reel is not rewritten here; new words on a video need a new draft' } };
   }

@@ -3,17 +3,26 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import { parse } from 'yaml';
+import { ROOT } from '../../lib/generated-content.mjs';
 import { loadArchive } from '../links/stories.mjs';
+import { madeByIssues } from '../lib/made-by.mjs';
+import { judgeItem } from '../judge-drafts.mjs';
+import { rewriteItem } from '../rewrite-drafts.mjs';
+import { validateDir } from '../validate-queue.mjs';
 import { carouselFactIssues } from '../lib/carousel-facts.mjs';
+import { readSources } from '../lib/reel-judge.mjs';
 import { reelItem } from '../lib/reel-test-item.ts';
 import { carouselBriefs, loadPool } from '../formats/choose.mjs';
 import { buildCarousel } from '../carousel/build.mjs';
 import { briefOf, signOff } from './brief.mjs';
-import { callsToday, recentCaptions, writeAll } from './cli.mjs';
+import { CALLS_PREFIX, callsName, callsToday, markOf, run as runCli, writeAll } from './cli.mjs';
+import { rewriteAfterJudge } from './after-judge.mjs';
+import { recentCaptions } from './recent.mjs';
 import { captionFaults } from './gate.mjs';
 import { MAX_CALLS_PER_DAY, MAX_TRIES, budgetOf, unwritten, withCaption, writeCaption, writerMessage } from './write.mjs';
 
-type Caption = { lines: string[]; story: string; quote: string };
+type Caption = { lines: { text: string; from: string }[] };
 const archive = await loadArchive();
 const GOWN = 'vault-x-gown';
 const brief = {
@@ -26,14 +35,18 @@ const brief = {
   outlets: ['Vogue'],
   end: 'fan-made video #taylorswift',
 };
-const good: Caption = { lines: ['800 hours of beading for one gown', 'i would never sit down in it. not once'], story: GOWN, quote: 'took more than 800 hours to bead' };
+const BEADS = 'took more than 800 hours to bead';
+/** Lines with the passage each stands on: the first on `from`, the others on nothing. */
+const caption = (texts: string[], from = BEADS): Caption => ({ lines: texts.map((text, i) => ({ text, from: i ? '' : from })) });
+const good = caption(['800 hours of beading for one gown', 'i would never sit down in it. not once']);
+const text = ({ lines }: Caption) => lines.map((l) => l.text).join('\n');
 const ctx = { brief, archive, recent: [], posted: [] };
-const faults = (over: Partial<Caption>, more: object = {}) => captionFaults({ ...good, ...over }, { ...ctx, ...more } as never);
-const says = async (lines: string[], over: Partial<Caption> = {}) => (await faults({ lines, ...over })).join('\n');
+const faults = (c: Caption, more: object = {}) => captionFaults(c as never, { ...ctx, ...more } as never);
+const says = async (texts: string[], from?: string, more: object = {}) => (await faults(caption(texts, from), more)).join('\n');
 
 describe('the gate on a written caption', () => {
   it('passes a short line that stands on a detail of its story', async () => {
-    expect(await faults({})).toEqual([]);
+    expect(await faults(good)).toEqual([]);
   });
 
   it.each([
@@ -55,33 +68,79 @@ describe('the gate on a written caption', () => {
   });
 
   it('refuses a detail that is not in the story, or that the caption leaves out', async () => {
-    expect(await says(good.lines, { quote: 'took 800 long hours' })).toMatch(/word for word/);
-    expect(await says(good.lines, { story: 'vault-other' })).toMatch(/not in this piece/);
-    expect(await says(['a silver gown and i want it', 'on me. at the supermarket'], { quote: 'solid black cap toes' })).toMatch(/name the detail itself/);
+    expect(await says(['800 hours of beading for one gown', 'i would never sit down in it'], 'took 800 long hours')).toMatch(/word for word/);
+    expect(await says(['a silver gown and i want it', 'on me. at the supermarket'], 'solid black cap toes')).toMatch(/nothing of the passage/);
+    expect(await says(['give me a gown like that', 'on me. at the supermarket'], '')).toMatch(/no line stands on a detail/);
+  });
+
+  it('refuses an invented fact that holds no number, no name and no quotation mark', async () => {
+    const song = { ...brief, sources: [{ id: 'vault-song', reported: false, text: 'Title: The song from the school show\nSummary: She had written it alone for her talent show in ninth grade.' }] };
+    const on = (lines: object[]) => faults({ lines } as never, { brief: song }).then((f) => f.join('\n'));
+    const first = { text: 'a talent show song. at that age i can barely spell', from: 'for her talent show' };
+    expect(await on([first, { text: 'she wrote it on a plane', from: '' }])).toMatch(/states something and names no passage/);
+    expect(await on([first, { text: 'she wrote it on a plane', from: 'had written it alone' }])).toMatch(/"on a plane" is in none of the stories/);
+    expect(await on([first, { text: 'she wrote it in her kitchen', from: 'had written it alone' }])).toMatch(/"in her kitchen"/);
+    expect(await on([first, { text: 'she wrote that in ninth grade. alone', from: 'had written it alone' }])).toBe('');
+  });
+
+  it('refuses a twist on a lyric without quotation marks where code can see it', async () => {
+    // Two twists on a song TITLE; no lyric is kept in this repo, so code cannot compare with one (docs/social/captions.md).
+    expect(await says(['800 hours of beading for one gown', 'i knew you were trouble for a zipper'])).toMatch(/invents a life/);
+    expect(await says(['800 hours of beading for one gown', 'and she shakes it off in the gown'])).toMatch(/names no passage/);
+  });
+
+  it('knows a song title that begins with "I" from a memory', async () => {
+    const song = { ...brief, sources: [{ id: 'x', reported: false, text: 'Title: The scene that became I Knew You Well, Jessie' }] };
+    expect(await says(['one scene became I Knew You Well', 'give that scene a trophy'], 'The scene that became', { brief: song })).toBe('');
+    expect(await says(['one scene became a song and i knew it', 'give that scene a trophy'], 'The scene that became', { brief: song })).toMatch(/invents a life/);
+  });
+
+  it('lets one caption in five begin on "i"', async () => {
+    const mine = ["i'd sit on the floor for 800 hours of beading", 'and the gown gets the chair'];
+    const others = ['the boots did it', 'bring back the cabin', 'green shoes people, report in', 'half a song and a piano'];
+    expect(await says(mine, BEADS, { recent: [...others, 'i want the other boots'] })).toBe('');
+    expect(await says(mine, BEADS, { recent: ['the boots did it', "\u{1F921} i'd wear the other boots", ...others] })).toMatch(/it opens on "i"/);
+    expect(writerMessage(brief as never, { recent: ['i need those boots'] } as never)).toContain('none of yours may begin with "i"');
+    expect(writerMessage(brief as never, { recent: others } as never)).not.toContain('none of yours may begin');
+  });
+
+  it('lets one caption in five say "i\'m" or "and i"', async () => {
+    const mine = ['800 hours of beading for one gown', "and i'm framing the zipper"];
+    const others = ['the boots did it', 'bring back the cabin', 'green shoes people, report in', 'half a song and a piano'];
+    expect(await says(mine, BEADS, { recent: [...others, "the cabin stays and i'm moving in"] })).toBe('');
+    expect(await says(mine, BEADS, { recent: ["the cabin stays and i'm moving in", ...others] })).toMatch(/it says "i'm"/);
+    expect(writerMessage(brief as never, { recent: ['the cabin stays and i will too'] } as never)).toContain('Let the thing itself be the joke');
+  });
+
+  it('a caption of a site cut has to touch what the film shows', async () => {
+    const film = (headline: string) => ({ brief: { ...brief, film: { eras: ['reputation'], headlines: [headline] } } });
+    const lines = ['800 hours of beading for one gown', 'and nobody may sit down in it'];
+    expect(await says(lines, BEADS, film('A silver Balmain gown at the gala'))).toBe('');
+    expect(await says(lines, BEADS, film('Our Song becomes her first No. 1'))).toMatch(/nothing to do with what the film shows/);
   });
 
   it('tells reported news only with whoever reports it', async () => {
-    const towel = { story: 'live-x', quote: 'a tea towel with 13 tiny umbrellas' };
+    const towel = 'a tea towel with 13 tiny umbrellas';
     expect(await says(['a tea towel with 13 tiny umbrellas', 'i need this in my kitchen'], towel)).toMatch(/only reported/);
-    expect(await says(['vogue says there will be a tea towel with 13 tiny umbrellas', 'i need this in my kitchen'], towel)).toBe('');
+    expect(await says(['a tea towel with 13 tiny umbrellas, via vogue', 'i need this in my kitchen'], towel)).toBe('');
   });
 
   it('refuses the words of a recent caption', async () => {
-    const recent = [`${good.lines.join('\n')}\n\nfan-made video #swifties`];
-    expect((await faults({}, { recent })).join()).toMatch(/recent caption/);
-    expect((await faults({ lines: ['800 hours of patience went into that gown', 'mine runs out at a zipper'] }, { recent })).join()).toMatch(/opens like/);
-    expect(await faults({ lines: ['someone beaded this gown for 800 hours', 'and i give up on a loose button'] }, { recent })).toEqual([]);
+    const recent = [`${text(good)}\n\nfan-made video #swifties`];
+    expect((await faults(good, { recent })).join()).toMatch(/recent caption/);
+    expect(await says(['800 hours of patience went into that gown', 'mine runs out at a zipper'], BEADS, { recent })).toMatch(/opens like/);
+    expect(await says(['someone beaded this gown for 800 hours', 'and i give up on a loose button'], BEADS, { recent })).toBe('');
   });
 });
 
 const answer = (...captions: Caption[]) => ({ status: 'ok', data: { captions } });
-const bad: Caption = { ...good, lines: ['come wander around with me for a minute', 'the 800 hours gown'] };
+const bad = caption(['come wander around with me for a minute', 'the 800 hours gown'], '');
 const write = (claude: unknown, over: object = {}) => writeCaption(brief as never, { ...ctx, budget: budgetOf(0), claude, ...over } as never) as Promise<{ status: string; body?: string; why?: string; calls: number }>;
 
 describe('writing', () => {
   it('takes the first caption that passes and adds the label and the tags itself', async () => {
     const claude = vi.fn().mockResolvedValue(answer(bad, good));
-    expect(await write(claude)).toMatchObject({ status: 'ok', calls: 1, body: `${good.lines.join('\n')}\n\nfan-made video #taylorswift` });
+    expect(await write(claude)).toMatchObject({ status: 'ok', calls: 1, body: `${text(good)}\n\nfan-made video #taylorswift` });
   });
 
   it('tells the model what was wrong, and gives up after three tries with the reason', async () => {
@@ -123,13 +182,14 @@ describe('writing', () => {
 
 describe('what it reads', () => {
   it('a clue reel has the clue told, an anniversary its years, and unconfirmed news its mark', async () => {
-    const read = async ([id]: string[]) => `STORY ${id}:\nTitle: t\nDate: 2006-12-22\nStatus: reported\nSummary: s`;
+    const siteText = async (id: string) => (id === 'live-a' ? 'Title: t\nDate: 2006-12-22\nStatus: reported\nSummary: s' : '');
+    const read = (ids: string[]) => readSources(ids, { siteText, livePayload: async () => ({ items: [] }) } as never);
     const reel = reelItem({ format: 'on-this-day', scheduledAt: '2026-12-22T17:00:00Z', sources: ['live-a', 'clue-seven-palm-trees'], onScreenText: ['Vogue reports', 'a title'] });
     const b = await briefOf(reel as never, { read } as never) as unknown as typeof brief;
     expect(b.sources[0]).toMatchObject({ reported: true, text: expect.stringContaining('20 years ago today') });
     expect(b.sources[1].text).toMatch(/palm trees/i);
     expect(b.outlets).toEqual(['Vogue']);
-    await expect(briefOf({ ...reel, sources: ['clue-nobody-knows'] } as never, { read } as never)).rejects.toThrow('not a confirmed clue');
+    await expect(briefOf({ ...reel, sources: ['clue-nobody-knows'] } as never, { read } as never)).rejects.toThrow('not on the site');
   });
 
   it('the label always says that fans made it, and holds no claim a carousel would have to prove', async () => {
@@ -148,9 +208,10 @@ describe('what it reads', () => {
       { id: 1, status: 'completed', created_at: '2026-12-14T09:17:00Z', head_branch: 'main', head_repository: { full_name: 'o/r' } },
       { id: 2, status: 'in_progress', created_at: '2026-12-14T10:00:00Z', head_branch: 'main', head_repository: { full_name: 'o/r' } },
     ];
-    const names: Record<string, string[]> = { 1: ['caption-calls.1.3', 'formats'], 2: ['caption-calls.1.2', 'caption-calls.2.1'] };
+    const [a, b] = [markOf('reel-a'), markOf('reel-b')];
+    const names: Record<string, string[]> = { 1: [`caption-calls.1.${callsName(3, new Set([a, b]))}`, 'formats'], 2: ['caption-calls.1.2', `caption-calls.2.${callsName(1, new Set([b]))}`] };
     const gh = (args: string[]) => JSON.stringify(/runs\/(\d)\//.test(args[1]) ? { artifacts: names[/runs\/(\d)\//.exec(args[1])![1]].map((name) => ({ name })) } : { total_count: 2, workflow_runs: runs });
-    expect(callsToday({ today: '2026-12-14', repo: 'o/r', gh } as never)).toBe(6);
+    expect(callsToday({ today: '2026-12-14', repo: 'o/r', gh } as never)).toEqual({ calls: 6, tried: new Set([a, b]) });
     names[1] = ['caption-calls.odd'];
     expect(() => callsToday({ today: '2026-12-14', repo: 'o/r', gh } as never)).toThrow('cannot read the count');
   });
@@ -177,7 +238,7 @@ describe('a run', () => {
 
   it('writes each caption into its file, with a note for exactly these words and nothing that approves', async () => {
     const dir = folder();
-    const other: Caption = { lines: ['plain black toes on boots full of mirrors', 'respect. somebody thought about the stairs'], story: GOWN, quote: 'solid black cap toes' };
+    const other = caption(['plain black toes on those boots', 'respect. practical to the end'], 'solid black cap toes');
     const claude = vi.fn().mockResolvedValueOnce(answer(good)).mockResolvedValue(answer(good, other));
     expect(await run(dir, claude)).toEqual({ ready: ['story-1', 'a', 'b'], waiting: [] });
     const [a, b] = [read(dir, 'a'), read(dir, 'b')];
@@ -199,9 +260,32 @@ describe('a run', () => {
     expect(unwritten(read(dir, 'b'))).toMatch(/stand-in/);
   });
 
-  it('without a count of today or the recent captions nobody is asked', async () => {
+  it('a piece has one set of tries a day, and the others still get theirs', async () => {
+    const claude = vi.fn().mockResolvedValue(answer(good));
+    const r = await run(folder(), claude, { tried: new Set([markOf('a')]) });
+    expect(r.ready).toEqual(['story-1', 'b']);
+    expect(r.waiting).toEqual([{ id: 'a', why: expect.stringContaining('tries today') }]);
+    expect(claude).toHaveBeenCalledTimes(1);
+  });
+
+  const whole = async (dir: string, over: object) => {
+    const told: Record<string, string> = {};
+    await runCli({ dir, ids: ['story-1', 'a', 'b'], tell: (name: string, value: string) => { told[name] = String(value); }, log: () => {}, brief: async () => brief, gatherAll: async () => ({ budget: budgetOf(0), recent: [], archive, posted: [] }), ...over } as never);
+    return told;
+  };
+  it('counts every call before it is made, and marks a piece only when the model answered', async () => {
+    const dir = folder();
+    expect(await whole(dir, { claude: vi.fn().mockResolvedValue(answer(bad)) })).toMatchObject({ calls: `6.${markOf('a')}_${markOf('b')}`, ids: '["story-1"]', waiting: 'a b' });
+    expect(await whole(folder(), { claude: vi.fn().mockResolvedValue({ status: 'unavailable', reason: 'limit' }) })).toMatchObject({ calls: '2', waiting: 'a b' });
+  });
+  it('whatever breaks around it, the captions wait with the reason and the story goes on', async () => {
     const claude = vi.fn();
-    expect((await run(folder(), claude, { recent: null })).ready).toEqual(['story-1']);
+    const log = vi.fn();
+    expect(await whole(folder(), { claude, log, gatherAll: async () => { throw new Error('GitHub is down'); } })).toEqual({ ids: '["story-1"]', waiting: 'a b' });
+    expect(log.mock.calls.flat().join()).toContain('GitHub is down');
+    const dir = folder();
+    writeFileSync(join(dir, 'a.json'), '{ broken');
+    expect(await whole(dir, { claude: vi.fn().mockResolvedValue(answer(good)) })).toMatchObject({ ids: '["story-1","b"]', waiting: 'a' });
     expect(claude).not.toHaveBeenCalled();
   });
 });
@@ -209,4 +293,76 @@ describe('a run', () => {
 it('the note names the words it was written for', () => {
   const item = withCaption(reelItem() as never, { body: 'x', calls: 2 }) as { captionBy: object };
   expect(item.captionBy).toMatchObject({ tries: 2, bodyHash: expect.stringMatching(/^sha256:/) });
+});
+
+describe('after a refusal of the judge', () => {
+  const judge = { scores: { onVoice: 3, specific: 4, formula: 4, notEmbarrassed: 4 } };
+  const refused = (over: object = {}) => ({ ...withCaption({ ...reelItem(), madeBy: 'planner' } as never, { body: 'the old words', calls: 1 }), critique: { judge }, ...over });
+  const again = (item: object, claude: unknown, reasons: object = { onVoice: 'a narrator talks' }) =>
+    rewriteItem(item as never, { claude, reasons, now: () => new Date('2026-12-14T10:00:00Z') } as never) as unknown as Promise<{ item: Record<string, never>; outcome: { status: string; reason?: string } }>;
+  const direct = (item: object, claude: unknown, reasons: object = { onVoice: 'a narrator talks' }) =>
+    rewriteAfterJudge(item as never, { claude, reasons, around: async () => ({ archive, recent: [], posted: [], openers: [] }), brief: async () => brief } as never) as unknown as Promise<{ item: { body: string; critique?: object; captionBy: { afterJudge: object; bodyHash: string }; video: object }; outcome: { status: string; reason?: string } }>;
+
+  it('writes one new caption with the judge\'s reasons, keeps the film, and leaves no old score', async () => {
+    const claude = vi.fn().mockResolvedValue(answer(good));
+    const before = refused();
+    const { item, outcome } = await direct(before, claude);
+    expect(outcome.status).toBe('ok');
+    expect(claude.mock.calls[0][0].user).toMatch(/<judge>[\s\S]*the old words[\s\S]*onVoice 3 of 5: a narrator talks/);
+    expect(item.body).toContain(good.lines[0].text);
+    expect(unwritten(item as never)).toBeNull();
+    expect(item.critique).toBeUndefined();
+    expect(madeByIssues(item as never)).toEqual([]);
+    expect(item.video).toEqual((before as unknown as { video: object }).video);
+    const reelJudge = vi.fn().mockResolvedValue({ status: 'ok', scores: judge.scores, reasons: {} });
+    const pass2 = await judgeItem(item as never, { reelJudge } as never) as unknown as { item: { critique: { judge: object } }; outcome: { status: string } };
+    expect(reelJudge).toHaveBeenCalledTimes(1);
+    expect(pass2.outcome.status).toBe('ok');
+    const second = await direct(pass2.item, claude);
+    expect(second.outcome).toMatchObject({ status: 'skipped', reason: expect.stringContaining('once') });
+    expect(claude).toHaveBeenCalledTimes(1);
+  });
+  it('keeps the old caption after two bad tries, and asks nobody when the pictures were refused', async () => {
+    const claude = vi.fn().mockResolvedValue(answer(bad));
+    const before = refused();
+    const r = await direct(before, claude);
+    expect(claude).toHaveBeenCalledTimes(2);
+    expect(r).toMatchObject({ outcome: { status: 'rejected' }, item: { body: 'the old words' } });
+    const never = vi.fn();
+    expect((await direct(before, never, { onVoice: 'noSiteError failed: a login wall' })).outcome.reason).toContain('pictures');
+    expect(never).not.toHaveBeenCalled();
+  });
+  it('the rewrite step of the judge takes only a planner\'s piece with a written caption this way', async () => {
+    const never = vi.fn();
+    expect((await again(refused({ captionBy: undefined }), never)).outcome.reason).toContain('not rewritten here');
+    expect((await again(refused({ madeBy: undefined }), never)).outcome.reason).toContain('not rewritten here');
+    expect((await again({ ...refused(), captionBy: { afterJudge: {} } }, never)).outcome.reason).toContain('once');
+    expect(never).not.toHaveBeenCalled();
+  });
+});
+
+it('validate:social takes an item with the note of its caption', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'queue-'));
+  writeFileSync(join(dir, 'twelve-worlds.json'), JSON.stringify(withCaption({ ...reelItem(), madeBy: 'planner' } as never, { body: 'the boots did it', calls: 1 }, { more: { afterJudge: { failed: ['onVoice'] } } } as never)));
+  expect(await validateDir(dir)).toMatchObject({ checked: 1, failures: [] });
+});
+
+it('the workflow hands over what this script wrote, under the names that it reads back', () => {
+  const { jobs } = parse(readFileSync(join(ROOT, '.github/workflows/social-format-planner.yml'), 'utf8'));
+  type Step = { name?: string; run?: string; uses?: string; if?: string; with?: Record<string, string> };
+  const steps = (job: string) => jobs[job].steps as Step[];
+  const uploads = (job: string) => steps(job).filter((s) => s.uses?.startsWith('actions/upload-artifact')).map((s) => s.with!.name);
+  const fetches = (job: string) => steps(job).map((s) => /--name (\S+) --dir "\$RUNNER_TEMP\/pieces"$/m.exec(s.run ?? '')?.[1]).filter(Boolean);
+  expect(uploads('reels')).toEqual(['formats']);
+  expect(uploads('make').join()).toContain("'formats'");
+  expect(fetches('words')).toEqual(['formats']);
+  expect(fetches('open')).toEqual(['captioned']);
+  expect(uploads('words')).toEqual([`${CALLS_PREFIX}\${{ github.run_attempt }}.\${{ steps.write.outputs.calls }}`, 'captioned']);
+  const at = (part: string) => steps('words').findIndex((s) => s.name?.startsWith(part));
+  expect(at('Write the captions')).toBeLessThan(at('Count the calls'));
+  expect(steps('words')[at('Hand the pieces over')].if).toBeUndefined();
+  expect(jobs.words.if).toContain("github.ref == 'refs/heads/main'");
+  expect(jobs.words.outputs).toEqual({ ids: '${{ steps.write.outputs.ids }}', waiting: '${{ steps.write.outputs.waiting }}' });
+  expect(jobs.waiting.if).toContain('needs.words.outputs.waiting');
+  expect(jobs.waiting.steps[0].env.WAITING).toBe('${{ needs.words.outputs.waiting }}');
 });
