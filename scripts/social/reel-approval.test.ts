@@ -9,7 +9,8 @@ import { SOCIAL_APPROVERS } from './lib/approvers.mjs';
 import { buildJudgeRecord } from './lib/judge-rubric.mjs';
 import { contentHash, signApproval } from './lib/queue.mjs';
 import { ownerApproved, treeReelRefusal } from './lib/reel-approval.mjs';
-import { judgedContent, reelAssetName, reelDeadline } from './lib/reel-item.mjs';
+import { OWNER_ONLY_REELS } from './lib/owner-only-reels.mjs';
+import { judgedContent, reelApprovalProblem, reelAssetName, reelDeadline } from './lib/reel-item.mjs';
 import { filterAlreadyStamped, makeGitState } from './lib/stamp-health.mjs';
 import { makeFakeGit } from './lib/fake-git.test-helper';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
@@ -112,6 +113,46 @@ describe('in Tree\'s workflow', () => {
     expect(gate().ok).toBe(false);
     plan.accepted = true;
     expect(gate()).toMatchObject({ ok: true, queueFiles: [FILE] });
+  });
+});
+
+describe('a reel made by hand under an exception (lib/owner-only-reels.mjs)', () => {
+  const [[id, { stories, lifted, films }]] = Object.entries(OWNER_ONLY_REELS);
+  const as = (tree: boolean, item: Record<string, unknown>) => reelApprovalProblem(item as never, tree
+    ? { v: 4, by: 'tree:auto', at: new Date().toISOString() } as never
+    : { v: 5, by: SOCIAL_APPROVERS[0], at: new Date().toISOString(), video: (item.video as { sha256: string }).sha256 } as never);
+  const disguises: [string, Record<string, unknown>][] = [
+    ['under its own name', { reelId: id }],
+    ['with a date behind its name', { reelId: `${id}-20261215` }],
+    ['renamed, with the same file', { video: { ...reelItem().video, sha256: films[0] } }],
+    ['renamed, with its words', { onScreenText: lifted[0].toUpperCase().split(', ') }],
+    ['renamed, with its story', { sources: [Object.keys(stories)[0]] }],
+  ];
+
+  it.each(disguises)('never counts with a stamp of Tree, only with the owner\'s: %s', (_n, change) => {
+    expect(as(true, reelItem())).toBeNull();
+    expect(as(true, reelItem(change))).toContain('only the owner may approve');
+    expect(as(false, reelItem(change))).toBeNull();
+  });
+
+  it.each(disguises)('is left to the owner by Tree\'s workflow after five approved reels: %s', (_n, change) => {
+    const root = mkdtempSync(path.join(tmpdir(), 'owner-only-'));
+    try {
+      for (const d of ['queue', 'posted']) mkdirSync(path.join(root, 'social', d), { recursive: true });
+      five.forEach((r) => writeFileSync(path.join(root, `social/posted/${r.reelId}--instagram.json`), JSON.stringify(r)));
+      const stamp = (item: object) => {
+        writeFileSync(path.join(root, FILE), JSON.stringify(item));
+        return stampTreeAuto([FILE], { pr: 9, at: new Date().toISOString(), key: KEY, judgeKey: 'j', root, checkDraftsImpl: () => ({ ok: true, output: '' }), readMediaImpl: () => Buffer.from('p') } as never);
+      };
+      expect(stamp(reelItem()).reason).toContain('waiting for the judge');
+      expect(stamp(reelItem(change))).toMatchObject({ ok: false, pending: true, stamped: [], reason: expect.stringContaining('made by hand under an exception') });
+      expect(readFileSync(path.join(root, FILE), 'utf8')).not.toContain('approval');
+    } finally { rmSync(root, { recursive: true, force: true }); }
+  });
+
+  it('does not bring Tree\'s turn closer when the owner approves it', () => {
+    expect(ownerApproved(postedReel(id), KEY)).toBe(true);
+    expect(treeReelRefusal({ posted: [...five.slice(0, 4), postedReel(id)], key: KEY, judgeKey: 'j' } as never)?.reason).toContain('4 of them');
   });
 });
 

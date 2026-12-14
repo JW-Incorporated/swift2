@@ -7,7 +7,8 @@
 /**
  * By timeline id. `track`: its music. `stories`: the only stories it shows, each with the phrase of its record
  * that may stay unread by the topic rules, or null. `chapters`: the only solo chapters of "Blank Spaces" it
- * names or opens. `texts`: every word it adds, in order; `lifted`: the ones that speak of her private life.
+ * names or opens. `texts`: every word it adds, in order; `lifted`: the ones that speak of her private life. `films`: sha256 of each finished file
+ * that may be queued; a new render adds its own.
  */
 export const OWNER_ONLY_REELS = Object.freeze({
   'blank-spaces': {
@@ -31,6 +32,7 @@ export const OWNER_ONLY_REELS = Object.freeze({
       'made by fans',
     ],
     lifted: ['When Blank Space dropped, she was dating ______', 'When Blank Space dropped, she was dating nobody.'],
+    films: ['f7b771a861caeec448e6198cfe853404eb81af4a234f2f6a4415179ed5221d5d'],
   },
 });
 
@@ -38,15 +40,15 @@ const flat = (text) => String(text).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' 
 
 /**
  * The id of the hand-made reel this queue item is, or null. Its name can be chosen freely when it is queued, so
- * its lifted words, and a story only it may tell, give it away as well.
+ * the finished file, its lifted words, and a story only it may tell give it away as well.
  */
 export function ownerOnlyReel(item) {
   if (item?.mediaKind !== 'reel') return null;
   const said = flat([item.onScreenText ?? []].flat().join(' '));
   const sources = [item.sources ?? []].flat();
-  for (const [id, { stories, lifted }] of Object.entries(OWNER_ONLY_REELS)) {
+  for (const [id, { stories, lifted, films }] of Object.entries(OWNER_ONLY_REELS)) {
     const own = Object.keys(stories).filter((story) => stories[story]);
-    if (item.reelId === id || String(item.reelId).startsWith(`${id}-`) || lifted.some((line) => said.includes(flat(line))) || own.some((story) => sources.includes(story))) return id;
+    if (films.includes(item.video?.sha256) || item.reelId === id || String(item.reelId).startsWith(`${id}-`) || lifted.some((line) => said.includes(flat(line))) || own.some((story) => sources.includes(story))) return id;
   }
   return null;
 }

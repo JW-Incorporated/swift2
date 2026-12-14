@@ -7,6 +7,17 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-14 — Reels: one named exception to "never her private life", for the owner alone
+
+**Decision (the owner named the Blank Spaces thread as his first feature reel; the form is Claude's, reversible).** The rule stays for every reel. The timeline `blank-spaces` may say that she was single when "Blank Space" came out and show two solo chapters of that thread, in exactly the words, stories and music listed in `scripts/social/lib/owner-only-reels.mjs`. It names no partner.
+
+- **Only the owner may approve it,** also once Tree may approve others. His yes to it does not count towards Tree's turn.
+- **The planner cannot use it:** it renders only with a flag that the planner never passes.
+
+Alternative not taken: loosening the topic rules for solo periods in general. Nobody reads the automatic reels before they are made.
+
+---
+
 ## 2026-12-13 — Daily stories: one a day, late means never, and doubt is never a second send
 
 **Decision (Claude, reversible; carries out the owner's social growth decision of the same date).** A daily story is one drawn still for one UTC day, sent by the reel lane after everything else, with its own switch (`SOCIAL_STORIES_ENABLED`).
