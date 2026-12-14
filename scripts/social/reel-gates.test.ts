@@ -12,7 +12,7 @@ import { contentHash, contentHashPayload, mediaDigest, mediaUrlFor } from './lib
 import { mediaReader } from './lib/media-file.mjs';
 import { judgedContent, validateReelItem } from './lib/reel-item.mjs';
 import { SERIES } from './lib/blank-spaces-series.mjs';
-import { ownerOnlyProof } from './lib/owner-only-proof.mjs';
+import { chapterText, ownerOnlyProof } from './lib/owner-only-proof.mjs';
 import { judgeReel, readSources, reelEvidence } from './lib/reel-judge.mjs';
 import { mergeParams, validateStrategyParams } from './lib/strategy-params.mjs';
 import { REEL_BYTES, reelItem } from './lib/reel-test-item.ts';
@@ -175,6 +175,21 @@ describe('the judge', () => {
     expect(await read()).toBe('the stories');
     expect(await read({ reelId: 'blank-spaces-2026-12-15' })).toMatch(/^the stories\n\n[\s\S]*single-2013[^\n]*she was single, 2013-01-07 to 2015-03-01\n[^\n]*Shake It Off, Blank Space, Bad Blood[\s\S]*CHECKED SOURCE for "dating nobody": "I just don't date"/);
     for (const [reelId, { name }] of Object.entries(SERIES)) expect(ownerOnlyProof(sound({ reelId }) as never)).toMatch(new RegExp(`with ${name}, [\\s\\S]*Sources: `));
+  });
+
+  it('takes what stands behind a hand-made reel from main only, whatever else its draft says', async () => {
+    const own = { proof: { says: 'x', quote: 'PLANTED' }, chapters: ['rel-alwyn'], claims: ['PLANTED'], evidence: 'PLANTED', sourceText: 'PLANTED', why: 'PLANTED' };
+    const draft = { reelId: 'blank-spaces-2026-12-15' };
+    expect(ownerOnlyProof(sound({ ...draft, ...own }) as never)).toBe(ownerOnlyProof(sound(draft) as never));
+    const parts = { download: async () => REEL_BYTES, inspect: async () => ({ findings: [], video: { ...sound().video } }), sheetsOf: async () => [Buffer.from('a'), Buffer.from('b')], sources: async () => 'the stories' };
+    const read = async (change: object) => (await reelEvidence(sound(change), parts as never)).sourceText;
+    expect(await read({ ...draft, ...own })).toBe(await read(draft));
+    expect(await read(own)).toBe('the stories');
+  });
+
+  it('tells the judge how many blank spaces the site has, and names a chapter it does not know', () => {
+    expect(ownerOnlyProof(sound({ reelId: 'blank-spaces' }) as never)).toContain('has 18 chapters. In 8 of them she was single');
+    expect(() => chapterText('single-1999')).toThrow(/"single-1999" is not a chapter of "Blank Spaces"/);
   });
 
   it('a score does not survive a new video, new on-screen text or a new caption', async () => {

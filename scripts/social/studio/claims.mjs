@@ -117,6 +117,25 @@ const CHAPTER_FACTS = {
   },
 };
 
+/** "Eight blank spaces": the chapters of the thread in which she was on her own. Those with somebody have a name. */
+function soloCount(words, { chapters }) {
+  const real = [...(chapters?.values() ?? [])].filter(({ name }) => !name).length;
+  return numberIn(words) === real && words.filter(counts).length === 1 && words.slice(1).join(' ') === 'blank spaces'
+    ? null
+    : `there are ${real} blank spaces`;
+}
+
+/** "Another one", said of a song: the site files it in this solo chapter. */
+function songFault({ chapter: id, song }, words, archive, said) {
+  const chapter = archive.chapters?.get(id);
+  const fault = chapterFault(chapter);
+  if (fault) return `${id} ${fault}`;
+  if (words.join(' ') !== 'another one') return 'only "another one" points at the chapter of a song';
+  if (indexOfWords(said, tokens(song)) < 0) return `the text does not name ${song}`;
+  if (chapter.name) return `${id} is not a blank space`;
+  return chapter.songs.some(({ title }) => title === song) ? null : `${song} is not filed in ${id}`;
+}
+
 /** A number said of a chapter, counted again. "This one" is no number: it points at the chapter. */
 function chapterFact({ chapter: id, fact }, words, archive) {
   const chapter = archive.chapters?.get(id);
@@ -132,9 +151,11 @@ function chapterFact({ chapter: id, fact }, words, archive) {
     : `${id} has ${real} ${fact}`;
 }
 
-function claimFault(claim, archive, shown) {
+function claimFault(claim, archive, shown, said) {
   const words = tokens(claim.says);
   if (claim.fact) return chapterFact(claim, words, archive);
+  if (claim.song) return songFault(claim, words, archive, said);
+  if (claim.count === 'solo') return soloCount(words, archive);
   if (claim.count) return numberIn(words) === ERAS.length ? null : `there are ${ERAS.length} eras`;
   if (claim.clue) {
     const clue = archive.clues.get(claim.clue);
@@ -188,7 +209,7 @@ export function claimFindings(reel, archive) {
     for (const claim of claims) {
       const part = tokens(claim.says);
       const at = indexOfWords(words, part);
-      const fault = at < 0 ? 'the text does not say it' : claimFault(claim, archive, shown);
+      const fault = at < 0 ? 'the text does not say it' : claimFault(claim, archive, shown, words);
       if (fault) found.push(`text "${said}" claims "${claim.says}", but ${fault}`);
       else part.forEach((_, n) => backed.add(at + n));
     }

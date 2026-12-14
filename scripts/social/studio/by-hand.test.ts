@@ -116,6 +116,46 @@ it('prints the years of a chapter only as they are, and lets it back no other nu
   expect(years('three Grammys')).toMatch(/single-2011 runs from 2011 to 2012/);
 });
 
+it('counts the blank spaces on the timeline of the site, and lets the line say nothing else', async () => {
+  const { SINGLE_PERIODS } = await import('../../../packages/experience/src/lenses.generated.ts');
+  expect(SINGLE_PERIODS).toHaveLength(8);
+  const line = timeline().text.find(({ claims }: Reel) => claims?.[0].count === 'solo');
+  expect(line.lines.join(' ')).toBe('*Eight* blank spaces on her timeline.');
+  const says = (words: string) =>
+    check(
+      changed((r) => {
+        const it = r.text.find(({ claims }: Reel) => claims?.[0].count === 'solo');
+        it.lines = [words];
+        it.claims[0].says = words;
+      }),
+    );
+  expect(says('nine blank spaces')).toMatch(/there are 8 blank spaces/);
+  expect(says('eight breakups')).toMatch(/there are 8 blank spaces/);
+});
+
+it('says "another one" only of the solo chapter its song is filed in', () => {
+  const claim = (change: object) =>
+    check(
+      changed((r) => {
+        const it = r.text.find(({ claims }: Reel) => claims?.[0].song);
+        Object.assign(it.claims[0], change);
+      }),
+    );
+  expect(claim({})).toBe('');
+  expect(claim({ chapter: 'single-2013' })).toMatch(/Teardrops on My Guitar is not filed in single-2013/);
+  expect(claim({ chapter: 'single-2008' })).toMatch(/single-2008 has no official or established source/);
+  expect(claim({ chapter: 'rel-alwyn' })).toMatch(/rel-alwyn/);
+  expect(claim({ song: 'Our Song' })).toMatch(/the text does not name Our Song/);
+  expect(claim({ says: 'one' })).toMatch(/only "another one"/);
+});
+
+it('names the oldest chapter without opening it', () => {
+  const open = (chapter: string) =>
+    check(changed((r) => void (r.scenes.chapter.chapter = chapter)));
+  expect(open('single-2013')).toBe('');
+  expect(open('single-early')).toMatch(/opens single-early/);
+});
+
 describe('the planner', () => {
   it('cannot pass the hand-made reel, whole or under another name', () => {
     expect(check(timeline(), {})).toMatch(/renders only with --by-hand/);

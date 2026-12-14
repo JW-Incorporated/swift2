@@ -258,13 +258,13 @@
     {
       "at": 14,
       "len": 4,
-      "lines": ["This blank space:", "*two* *Grammys.*"],
-      "size": 112,
+      "lines": ["An older blank space:", "*two* *Grammys.*"],
+      "size": 92,
       "y": 250,
       "still": true,
       "claims": [
         {
-          "says": "This blank space",
+          "says": "An older blank space",
           "story": "vault-speak-now-mean-wins-two-grammys-the-same-night",
           "chapter": "single-2011"
         },
@@ -300,8 +300,9 @@
     {
       "at": 18,
       "len": 3,
-      "lines": ["Blank never", "meant *empty.*"],
-      "size": 120,
+      "lines": ["*Eight* blank spaces", "on her timeline."],
+      "size": 100,
+      "claims": [{ "says": "Eight blank spaces", "count": "solo" }],
       "y": 250,
       "still": true,
       "hard": true,
@@ -312,8 +313,9 @@
     {
       "at": 21,
       "len": 3,
-      "lines": ["Send this to your", "*single* friend."],
-      "size": 112,
+      "lines": ["*Teardrops* on My Guitar", "is in another one."],
+      "size": 80,
+      "claims": [{ "says": "another one", "chapter": "single-early", "song": "Teardrops on My Guitar" }],
       "y": 258,
       "scrim": "up",
       "ink": "0,0,0",

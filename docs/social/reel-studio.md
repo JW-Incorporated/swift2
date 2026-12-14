@@ -61,7 +61,9 @@ it, or null.
   in `claims`, which is worked out again from the archive:
   `{ says, story, field }` (`date`, `title`, `summary` or `body`),
   `{ says, from, to, unit }` for the time between two stories,
-  `{ says, clue, at }` (`plant` or `payoff`) or `{ says, count: "eras" }`.
+  `{ says, clue, at }` (`plant` or `payoff`) `{ says, count: "eras" }` or, for the solo chapters of
+  "Blank Spaces", `{ says, count: "solo" }`, and `{ says, chapter, song }` for "another
+  one": the song named in the line is filed in that solo chapter.
 
 ## The music bank
 
