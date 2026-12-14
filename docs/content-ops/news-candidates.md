@@ -27,6 +27,22 @@ so far".
 
 Stories: 102
 
+## Taylor Swift Celebrates 37th Birthday with Throwback Photo
+
+- first seen: 2026-12-14 11:36 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift shares her biggest birthday wish on her 37th birthday and showcases a throwback photo with golden curls. The celebrations are taking place this weekend at Cleveland's Rock & Roll Hall of Fame.
+- sources:
+  - [established] People — https://people.com/taylor-swift-shares-childhood-photo-of-herself-as-she-celebrates-her-37th-birthday-12377428
+
+## Rumors Surrounding Taylor Swift's Pregnancy Intensify
+
+- first seen: 2026-12-14 11:36 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Recent discussions have sparked intense rumors about Taylor Swift's potential pregnancy, with some fans expressing disappointment. The situation has drawn considerable attention and commentary from various sources.
+- sources:
+  - [established] The Independent — https://www.independent.co.uk/life-style/taylor-swift-pregnant-travis-kelce-lily-allen-hailey-bieber-b3102215.html
+
 ## Taylor Swift dons $120 necklace for her 37th birthday dinner in NYC
 
 - first seen: 2026-12-14 10:36 UTC | category: fashion | importance: 5
@@ -386,20 +402,6 @@ Stories: 102
 - sources:
   - [unverified] Newser — https://www.newser.com/story/401513/op-ed-its-ok-to-speculate-on-taylor-swift-with-rules.html
 
-## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
-
-- first seen: 2026-12-13 05:37 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 6
-- summary: Travis Kelce's recent two-word comment on Instagram has led to speculation regarding Taylor Swift's potential pregnancy. Details remain unclear as fans discuss the implications of his remark.
-- sources:
-  - [established] Fox News — https://www.foxnews.com/outkick-sports/travis-kelce-scores-crucial-touchdown-taylor-swift-birthday-pregnancy-rumors-persist
-  - [unverified] Headline Surfer — http://www.headlinesurfer.com/content/pregnancy-rumors-swirling-around-taylor-swift-travis-kelce-comment-he-made-podcast-clip
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/13/travis-kelce-delivers-blunt-quote-after-losing-to-the-bengals-and-not-shouting-out-taylor-swift-on-tv-on-her-birthday.html
-  - [unverified] New York Post — https://news.google.com/rss/articles/CBMinwFBVV95cUxNNFp2cElHWlIzb0pCbUNyMGkyeFFGWFpKNVlNamhnZ2l4UURBbk9Idy0xUUhVS1lreDNkRDFqcnRjSEtzTlVNbVNxcWpkOW5Ub2tlQUV0Rmo3MHF3cnV1bHB1QzVvWlpZemRLMERqM0FiSnFCamRxdmhOQVp6WmNWQWZTRi0tTDlWbDdISUJrR3haZGJLc1ZRZ1pTbHVSdjA?oc=5
-  - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/music/news/did-travis-kelce-hint-at-taylor-swifts-pregnancy-nfl-stars-two-word-instagram-comment-on-a-podcast-clip-has-fans-divided/articleshow/136692323.cms
-  - [unverified] WKYC — https://www.wkyc.com/video/entertainment/music/rock-hall/clevelands-rock-roll-hall-of-fame-celebrates-taylor-swifts-birthday/95-d3fbe58c-16eb-4269-b961-e6301e9af188
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-scores-touchdown-taylor-215500819.html
-
 ## Taylor Swift's Bedroom Design Emphasizes Comfort and Aesthetic Appeal
 
 - first seen: 2026-12-13 05:37 UTC | category: fashion | importance: 5
@@ -407,6 +409,20 @@ Stories: 102
 - summary: Taylor Swift's bedroom is designed with dusty rose and cream tones, reflecting a style that focuses on comfort and neuroaesthetic principles. This design choice showcases her unique taste in home decor.
 - sources:
   - [unverified] Yahoo — https://shopping.yahoo.com/home-garden/home-decor/articles/forget-minimalism-taylor-swift-dusty-050000317.html
+
+## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
+
+- first seen: 2026-12-13 05:37 UTC | category: relationship | importance: 6
+- verification_status: corroborated | source_count: 6
+- summary: Travis Kelce's recent two-word comment on Instagram has led to speculation regarding Taylor Swift's potential pregnancy. Details remain unclear as fans discuss the implications of his remark.
+- sources:
+  - [established] Fox News — https://www.foxnews.com/outkick-sports/travis-kelce-scores-crucial-touchdown-taylor-swift-birthday-pregnancy-rumors-persist
+  - [unverified] Headline Surfer — https://www.headlinesurfer.com/content/pregnancy-rumors-swirling-around-taylor-swift-travis-kelce-comment-he-made-podcast-clip
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/13/travis-kelce-delivers-blunt-quote-after-losing-to-the-bengals-and-not-shouting-out-taylor-swift-on-tv-on-her-birthday.html
+  - [unverified] New York Post — https://news.google.com/rss/articles/CBMinwFBVV95cUxNNFp2cElHWlIzb0pCbUNyMGkyeFFGWFpKNVlNamhnZ2l4UURBbk9Idy0xUUhVS1lreDNkRDFqcnRjSEtzTlVNbVNxcWpkOW5Ub2tlQUV0Rmo3MHF3cnV1bHB1QzVvWlpZemRLMERqM0FiSnFCamRxdmhOQVp6WmNWQWZTRi0tTDlWbDdISUJrR3haZGJLc1ZRZ1pTbHVSdjA?oc=5
+  - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/music/news/did-travis-kelce-hint-at-taylor-swifts-pregnancy-nfl-stars-two-word-instagram-comment-on-a-podcast-clip-has-fans-divided/articleshow/136692323.cms
+  - [unverified] WKYC — https://www.wkyc.com/video/entertainment/music/rock-hall/clevelands-rock-roll-hall-of-fame-celebrates-taylor-swifts-birthday/95-d3fbe58c-16eb-4269-b961-e6301e9af188
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-scores-touchdown-taylor-215500819.html
 
 ## Bengals-Chiefs Game Information
 
@@ -848,19 +864,3 @@ Stories: 102
 - sources:
   - [unverified] PinkNews — https://www.thepinknews.com/2026/12/11/carly-simon-parkinsons-2022/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swift-hails-carly-simon-120000469.html
-
-## NJ.com Ranks All 262 Taylor Swift Songs for 2026
-
-- first seen: 2026-12-11 11:26 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A recent article by NJ.com presents a ranking of all 262 songs by Taylor Swift, poised for the year 2026. The list highlights the diverse discography of the artist.
-- sources:
-  - [unverified] NJ.com — https://www.nj.com/entertainment/2026/12/all-262-taylor-swift-songs-ranked-for-2026.html
-
-## Taylor Swift's Unique Style Showcased in Home Design
-
-- first seen: 2026-12-11 11:26 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A feature on Taylor Swift's home decor highlights her use of red, wood, and art, showcasing her distinct anti-trend design choices. The article explores how her personal style translates into her living space.
-- sources:
-  - [unverified] Homes and Gardens — https://www.homesandgardens.com/celebrity-homes/taylor-swift-anti-trend-living-room
