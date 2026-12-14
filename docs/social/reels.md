@@ -9,7 +9,7 @@ This is not the older silent library video (`mediaKind: "video"`, `pipeline.md` 
 1. **Store it.** `node scripts/social/store-reel.mjs add --id <id> --video <file.mp4> --poster <file.jpg>` checks the file, uploads the video, copies the poster to `apps/web/public/social/library/reels/<id>.jpg` and prints the fields for the queue item. From then on the file is public.
 2. **Queue it.** One file, `social/queue/<id>.json`, on a `tree/draft/*` branch with the poster. No video file goes into the PR; the approve gate refuses one.
 3. **Judge.** `social-draft-judge.yml` downloads the video, checks its hash and bounds, and shows the judge 12 evenly spaced frames, the caption, the on-screen text and the whole text of every source story. The code checks that all of it is there (12 frames that are not blank, the caption, the on-screen text, a full text for every story). If not, the judge is not asked, there is no score, and without a score there is no approval. What the judge says about completeness can only lower the score. A reel is never rewritten: its words are in the video.
-4. **Approve.** Open decision, see below. `social-tree-approve.yml` refuses every reel today. The signature covers the video's hash, the poster, the caption, the platforms, the dates, the on-screen text and the sources.
+4. **Approve.** See below: the owner first, later Tree. The signature covers the video's hash, the poster, the caption, the platforms, the dates, the on-screen text and the sources.
 5. **Post.** The poster's reel lane (`scripts/social/lib/reel-lane.mjs`) downloads the video, compares its hash with the signed one, and sends those bytes.
 
 ## The queue item
@@ -102,11 +102,11 @@ The rehearsal settles it.
 
 **When the freeze cannot be read**, every reel, carousel and story waits. While `SOCIAL_VIDEO_ENABLED`, `SOCIAL_CAROUSEL_ENABLED` or `SOCIAL_STORIES_ENABLED` is on, each poster run therefore tries it three times, also with nothing due, and `scripts/watchdog/freeze-read-alert.mjs` opens one alert that closes itself. It asks the same reader, so no further step gets the token.
 
-## Open decision for the owner: who approves a reel
+## Who approves a reel (accepted by the owner, 2026-12-14)
 
-Tree clears his own photo drafts. Nobody has decided that he may do so for reels, and the message the owner gets for a photo does not show a video. So until the owner accepts the plan below, **no reel can be approved by anyone, on any path**: it gets no message, Tree's workflow refuses it, and a signature on one is refused when it is written, when it is merged and when it is posted.
+Tree clears his own photo drafts. For reels the owner accepted the plan below on 2026-12-14. If it is ever taken back, **no reel can be approved by anyone, on any path**: it gets no message, Tree's workflow refuses it, and a signature on one is refused when it is written, when it is merged and when it is posted.
 
-**The plan, built and switched off** (`REEL_PLAN_ACCEPTED` in `scripts/social/lib/reel-policy.mjs`). It holds for carousels too, with their pictures in place of the video ([`carousels.md`](carousels.md)):
+**The plan** (`REEL_PLAN_ACCEPTED` in `scripts/social/lib/reel-policy.mjs`). It holds for carousels too, with their pictures in place of the video ([`carousels.md`](carousels.md)):
 
 1. When the judge has passed it, each reel gets its own message in the existing approval channel, with the video itself, its length and platforms, from when and until when it can go out, the whole caption, and links to the stories it is made from. The file is checked against the hash in the draft before it is sent. If Discord does not keep all of it, the message is deleted and the run is red. A reel that still has no message 90 minutes after its last commit, because the scores failed, the judge never ran or the judge does not take its branch, is named once in the channel and on the PR, with the reason and the next step (`scripts/social/withheld-notice.mjs`, run beside each poll). An approved piece of any of the three kinds that went nowhere is named once as well: its PR is still open 90 minutes after the stamp or at its end, a platform gave it up, or its time passed in the queue.
 2. Only a ✅ on that message counts. Not one on a message for the whole PR, for several items, or without the right video. The poll looks at the file on the message each time (its name, which holds part of the hash, and its size), so a broken message that could not be deleted cannot approve anything. The signature names the message and the hash of the video. A ✅ after the reel expired does nothing. When a ✅ does not count, the channel says why. If it says the file was changed, the reel needs a new message: `gh workflow run social-approval-notify.yml -f pr=<number>`, or wait for the daily digest (due 18:07 UTC, often hours late). Re-running an old run does not help, because it names the old commit.
@@ -114,7 +114,7 @@ Tree clears his own photo drafts. Nobody has decided that he may do so for reels
 4. He approves the first five reels. Each format is counted apart (`OWNER_APPROVES_FIRST`: five reels, three carousels, five stories). A reel counts when it has been posted and its record carries that signature, once however many platforms it went to. `stamp-tree-auto.mjs` counts them, because it holds the key that proves a signature. Until then Tree's workflow ends without an error and says it is the owner's turn.
 5. After that Tree's workflow may approve reels too. The judge is then required, with no exception when its key is missing, and all draft checks stay.
 
-If he accepts: go on with [`switching-on.md`](switching-on.md). If not: leave it.
+What is left to switch on: [`switching-on.md`](switching-on.md).
 
 **What this cannot do**
 

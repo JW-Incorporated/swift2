@@ -7,6 +7,19 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-14 — The owner accepts the approval plan for reels, carousels and stories
+
+**Decision (the owner, in chat, 2026-12-14: "yes, but I want you to make approving easy for me by showing me them directly").** `REEL_PLAN_ACCEPTED` is `true`. The owner approves the first five reels, three carousels and five stories himself; after that Tree's workflow may approve that format.
+
+- **Shown directly.** The message to approve holds the video or the pictures themselves, with the whole caption. He never has to open a PR or a link to judge a piece. A ✅ on anything else does not count.
+- **This alone sends nothing.** The kinds (`media.allowedKinds`), the lanes and the planners are still off. They follow `docs/social/switching-on.md`, and the owner's yes to the look and the music of the reels is still open.
+
+```text
+approval-values: {"REEL_PLAN_ACCEPTED":true,"OWNER_APPROVES_FIRST":{"reel":5,"carousel":3,"story":5},"REEL_APPROVERS":["discord:338508192755482626"],"SOCIAL_APPROVERS":["discord:338508192755482626","discord:1421545239650238555"]}
+```
+
+---
+
 ## 2026-12-14 — Reels: one named exception to "never her private life", for the owner alone
 
 **Decision (the owner named the Blank Spaces thread as his first feature reel; the form is Claude's, reversible).** The rule stays for every reel. The timeline `blank-spaces` may say that she was single when "Blank Space" came out and show two solo chapters of that thread, in exactly the words, stories and music listed in `scripts/social/lib/owner-only-reels.mjs`. It names no partner. That she was single is her own word: Rolling Stone, September 2014, quoted by Refinery29 on the 8th (the address is in that file).
