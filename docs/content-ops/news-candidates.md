@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 101
+
+## Taylor Swift Shares Birthday Message with Holiday Wish and Childhood Photo
+
+- first seen: 2026-12-14 01:46 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent birthday message, Taylor Swift expressed her holiday wish and shared a charming childhood photo. The post reflects her gratitude as she celebrates her special day.
+- sources:
+  - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-reveals-her-holiday-wish-shares-adorable-childhood-photo-in-gratitude-filled-birthday-message
+
+## Chiefs Acknowledge Taylor Swift After Kelce's Milestone
+
+- first seen: 2026-12-14 01:46 UTC | category: relationship | importance: 4
+- verification_status: rumor | source_count: 1
+- summary: The Kansas City Chiefs recognized Taylor Swift in a recent mention following Travis Kelce's career milestone. The acknowledgment highlights the intersection of sports and celebrity culture.
+- sources:
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/chiefs-taylor-swift-nod-travis-013426689.html
+
+## Taylor Swift Celebrates 37th Birthday with Chiefs Fans at Power & Light
+
+- first seen: 2026-12-14 01:46 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift celebrated her 37th birthday alongside Chiefs fans at the Power & Light District, highlighting the intersection of her fanbase with local sports enthusiasm.
+- sources:
+  - [unverified] FOX4KC.com — https://fox4kc.com/sports/chiefs/chiefs-fans-and-swifties-celebrate-taylor-swifts-37th-birthday-at-power-light/
 
 ## Taylor Swift Celebrates Birthday at Chiefs Game with Special Gift
 
@@ -248,6 +272,20 @@ Stories: 100
 - sources:
   - [unverified] Newser — https://www.newser.com/story/401513/op-ed-its-ok-to-speculate-on-taylor-swift-with-rules.html
 
+## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
+
+- first seen: 2026-12-13 05:37 UTC | category: relationship | importance: 6
+- verification_status: corroborated | source_count: 6
+- summary: Travis Kelce's recent two-word comment on Instagram has led to speculation regarding Taylor Swift's potential pregnancy. Details remain unclear as fans discuss the implications of his remark.
+- sources:
+  - [established] Fox News — https://www.foxnews.com/outkick-sports/travis-kelce-scores-crucial-touchdown-taylor-swift-birthday-pregnancy-rumors-persist
+  - [unverified] Headline Surfer — http://www.headlinesurfer.com/content/pregnancy-rumors-swirling-around-taylor-swift-travis-kelce-comment-he-made-podcast-clip
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/13/travis-kelce-delivers-blunt-quote-after-losing-to-the-bengals-and-not-shouting-out-taylor-swift-on-tv-on-her-birthday.html
+  - [unverified] New York Post — https://news.google.com/rss/articles/CBMinwFBVV95cUxNNFp2cElHWlIzb0pCbUNyMGkyeFFGWFpKNVlNamhnZ2l4UURBbk9Idy0xUUhVS1lreDNkRDFqcnRjSEtzTlVNbVNxcWpkOW5Ub2tlQUV0Rmo3MHF3cnV1bHB1QzVvWlpZemRLMERqM0FiSnFCamRxdmhOQVp6WmNWQWZTRi0tTDlWbDdISUJrR3haZGJLc1ZRZ1pTbHVSdjA?oc=5
+  - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/music/news/did-travis-kelce-hint-at-taylor-swifts-pregnancy-nfl-stars-two-word-instagram-comment-on-a-podcast-clip-has-fans-divided/articleshow/136692323.cms
+  - [unverified] WKYC — https://www.wkyc.com/video/entertainment/music/rock-hall/clevelands-rock-roll-hall-of-fame-celebrates-taylor-swifts-birthday/95-d3fbe58c-16eb-4269-b961-e6301e9af188
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-scores-touchdown-taylor-215500819.html
+
 ## Taylor Swift's Bedroom Design Emphasizes Comfort and Aesthetic Appeal
 
 - first seen: 2026-12-13 05:37 UTC | category: fashion | importance: 5
@@ -263,20 +301,6 @@ Stories: 100
 - summary: The Cincinnati Enquirer provides details on the channel for the Bengals-Chiefs game and the playing status of Tee Higgins.
 - sources:
   - [unverified] Cincinnati Enquirer — https://www.cincinnati.com/story/sports/nfl/bengals/2026/12/13/bengals-vs-chiefs-tv-streaming-tee-higgins-taylor-swift/93189884007/
-
-## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
-
-- first seen: 2026-12-13 05:37 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 6
-- summary: Travis Kelce's recent two-word comment on Instagram has led to speculation regarding Taylor Swift's potential pregnancy. Details remain unclear as fans discuss the implications of his remark.
-- sources:
-  - [established] Fox News — https://www.foxnews.com/outkick-sports/travis-kelce-scores-crucial-touchdown-taylor-swift-birthday-pregnancy-rumors-persist
-  - [unverified] Headline Surfer — http://www.headlinesurfer.com/content/pregnancy-rumors-swirling-around-taylor-swift-travis-kelce-comment-he-made-podcast-clip
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/13/travis-kelce-delivers-blunt-quote-after-losing-to-the-bengals-and-not-shouting-out-taylor-swift-on-tv-on-her-birthday.html
-  - [unverified] New York Post — https://news.google.com/rss/articles/CBMinwFBVV95cUxNNFp2cElHWlIzb0pCbUNyMGkyeFFGWFpKNVlNamhnZ2l4UURBbk9Idy0xUUhVS1lreDNkRDFqcnRjSEtzTlVNbVNxcWpkOW5Ub2tlQUV0Rmo3MHF3cnV1bHB1QzVvWlpZemRLMERqM0FiSnFCamRxdmhOQVp6WmNWQWZTRi0tTDlWbDdISUJrR3haZGJLc1ZRZ1pTbHVSdjA?oc=5
-  - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/music/news/did-travis-kelce-hint-at-taylor-swifts-pregnancy-nfl-stars-two-word-instagram-comment-on-a-podcast-clip-has-fans-divided/articleshow/136692323.cms
-  - [unverified] WKYC — https://www.wkyc.com/video/entertainment/music/rock-hall/clevelands-rock-roll-hall-of-fame-celebrates-taylor-swifts-birthday/95-d3fbe58c-16eb-4269-b961-e6301e9af188
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-scores-touchdown-taylor-215500819.html
 
 ## Mckenna Grace Enthusiastically Supports Taylor Swift at Event
 
@@ -837,19 +861,3 @@ Stories: 100
   - [established] USA Today — https://www.usatoday.com/story/sports/nba/clippers/2026/12/11/taylor-swift-max-strus-chiefs-rams-sofi/93195900007/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-2-word-reaction-120407695.html
   - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/max-strus-reacts-viral-taylor-015917196.html
-
-## Taylor Swift Honors Carly Simon With Tribute During Health Struggles
-
-- first seen: 2026-12-11 01:21 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift paid tribute to Carly Simon, who is currently battling Parkinson’s disease. The emotional gesture highlights Swift's admiration for the iconic singer-songwriter.
-- sources:
-  - [unverified] IMDb — https://www.imdb.com/news/ni66149770/?ref_=nwc_art_perm
-
-## Taylor Swift Sparks Pregnancy Rumors with Recent Appearance
-
-- first seen: 2026-12-11 01:21 UTC | category: sighting | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's latest public appearance has led to increased speculation about a potential pregnancy. Fans and media outlets are discussing the signs and implications of her recent look.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/videos/taylor-swifts-latest-appearance-pregnancy-133235884.html
