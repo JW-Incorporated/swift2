@@ -26,6 +26,7 @@ This is not the older silent library video (`mediaKind: "video"`, `pipeline.md` 
 | `media` | Exactly the poster |
 | `video` | `sha256`, `bytes`, `durationSec`, `width`, `height` |
 | `onScreenText` | Every line shown, in order |
+| `format` | One of the formats in [`results.md`](results.md). Optional, but without it the piece teaches the mix nothing |
 | `sources` | Ids of the site stories it is made from. They stay in each posted record |
 | `critique` | As for photos |
 
