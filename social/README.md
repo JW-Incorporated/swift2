@@ -404,4 +404,4 @@ Manual-only (`workflow_dispatch`), never scheduled. Lists every post actually li
 
 ## The crisis stop
 
-Set the repo variable `SOCIAL_FREEZE` to `true` (Settings → Secrets and variables → Actions → Variables) and the very next run — at most 30 minutes — does nothing at all, queue untouched. Unset it (or set to empty) to resume.
+Set the repo variable `SOCIAL_FREEZE` to `true` (Settings → Secrets and variables → Actions → Variables) and the very next run — at most 30 minutes — does nothing at all, queue untouched. Unset it (or set to empty) to resume. It must be the **repository** variable, the one `scripts/ops/set-switch.mjs` sets. One set on the `social` environment or the organisation is seen when a run starts, but not by the check right before a reel, carousel or story goes out.

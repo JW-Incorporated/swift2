@@ -80,6 +80,16 @@ export function hasBlockingFailure(outcomes) {
   return outcomes.some((o) => o.kind === OUTCOME.FAILED || isStuck(o));
 }
 
+/** What makes this run red, for scripts/watchdog/post-failure-alert.mjs. Empty exactly when nothing does. */
+export function blockingProblems(outcomes, { abortReason } = {}) {
+  return [
+    ...(abortReason ? [{ kind: 'aborted', file: 'all posts', reason: abortReason }] : []),
+    ...outcomes
+      .filter((o) => hasBlockingFailure([o]))
+      .map((o) => ({ kind: isStuck(o) ? 'stuck' : o.unclear ? 'unclear' : 'failed', file: o.file, platform: o.platform, reason: String(o.error) })),
+  ];
+}
+
 /** Groups outcomes by kind, preserving input order within each group. */
 export function groupOutcomes(outcomes) {
   const groups = { posted: [], retrying: [], failed: [], skipped: [], waiting: [], unapproved: [] };

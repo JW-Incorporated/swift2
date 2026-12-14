@@ -30,6 +30,11 @@
 # A `close` body is prefixed with the resolved marker here, so a caller only
 # writes the plain status line -- see RESOLVED_MARK below.
 #
+# ALERT_IF_OPEN says what an `open` does when the issue is already open:
+#   comment (default)  comment, no Discord line
+#   skip               nothing, for a caller that runs every 30 minutes
+#   announce           comment AND a Discord line, for a caller that knows it is news
+#
 # Requires env: GH_TOKEN, REPO (every calling step already sets these).
 # Email requires MARJORIE_EMAIL / GMAIL_APP_PASSWORD -- skips quietly if
 # unset, same behavior as send-mail.py itself.
@@ -91,6 +96,11 @@ if [ "$ACTION" = "close" ]; then
   fi
 elif [ "$ACTION" = "open" ]; then
   if [ -n "$EXISTING_NUM" ]; then
+    if [ "${ALERT_IF_OPEN:-}" = "skip" ]; then
+      echo "watchdog-alert #$EXISTING_NUM ($TITLE) is already open -- nothing added"
+      exit 0
+    fi
+    if [ "${ALERT_IF_OPEN:-}" = "announce" ]; then NOTIFY=1; fi
     gh_retry gh issue comment "$EXISTING_NUM" --repo "$REPO" --body-file "$BODY_FILE"
     ISSUE_URL="$EXISTING_URL"
     echo "commented on existing watchdog-alert #$EXISTING_NUM ($TITLE)"

@@ -127,6 +127,7 @@ import { loadStrategyParams } from './lib/strategy-params.mjs';
 import { mediaUrlsReachable } from './lib/preflight.mjs';
 import {
   OUTCOME,
+  blockingProblems,
   hasBlockingFailure,
   summarizeRun,
   formatReportMarkdown,
@@ -136,6 +137,9 @@ import {
 import { runMain } from '../lib/cli.mjs';
 
 const MAX_ATTEMPTS = 3;
+
+/** Every secret the post step holds (social-poster.yml). */
+const SECRET_NAMES = ['X_API_KEY', 'X_API_KEY_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_TOKEN_SECRET', 'IG_ACCESS_TOKEN', 'IG_BUSINESS_ACCOUNT_ID', 'FB_PAGE_ID', 'ZERNIO_API_KEY', 'SOCIAL_APPROVAL_KEY'];
 
 /** What a posted record says about the Page while the cross-post is still running. */
 const FACEBOOK_INTERRUPTED = 'the run stopped before the Page answered; the photo may or may not be there';
@@ -291,6 +295,18 @@ async function publishReport(outcomes, { abortReason } = {}) {
     await writeFile(process.env.SOCIAL_POSTER_REPORT, markdown).catch((err) =>
       console.error(`social-poster: could not write report file: ${err.message ?? err}`),
     );
+  }
+
+  // Read by scripts/watchdog/post-failure-alert.mjs. No file means: the run did not get this far.
+  // It ends up in a public issue, and a platform's answer can repeat the key it was sent.
+  if (process.env.SOCIAL_POSTER_PROBLEMS) {
+    try {
+      const clean = (text) => sanitizeLastError(SECRET_NAMES.reduce((t, name) => scrub(t, process.env[name]), text), 300);
+      const problems = blockingProblems(outcomes, { abortReason }).map((p) => ({ ...p, reason: clean(p.reason) }));
+      await writeFile(process.env.SOCIAL_POSTER_PROBLEMS, JSON.stringify(problems));
+    } catch (err) {
+      console.error(`social-poster: could not write the list of problems: ${err.message ?? err}`);
+    }
   }
 
   // Founder success-email payload (2026-08-25, docs/decisions.md same date):

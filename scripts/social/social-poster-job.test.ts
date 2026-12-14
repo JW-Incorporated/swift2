@@ -65,6 +65,14 @@ describe.skipIf(!hasBash)('the poster job, executed: photos', () => {
     expect(job.show('main', 'social/posted/a.json')).toContain('interrupted');
   }, 120_000);
 
+  it('alerts that break neither turn a good run red nor stop each other', () => {
+    job = posterJob();
+    const { status, ran } = job.run({ files: photo('a'), alertsBreak: true });
+    expect(ran.slice(-2).map((r) => [r.name, r.code])).toEqual([['Alert on a permanent post failure', 1], ['Alert when the emergency stop cannot be read', 1]]);
+    expect(status).toBe('success');
+    expect(job.history('social-ledger')[0]).toEqual([LEDGER, ...posted('a')]);
+  }, 60_000);
+
   it('only three steps see the broad token, and the post step is not one of them', () => {
     job = posterJob();
     const { ran } = job.run({ files: photo('a') });
