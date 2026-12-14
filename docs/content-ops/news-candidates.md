@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 101
+
+## Taylor Swift Marks 37th Birthday with Special Celebration
+
+- first seen: 2026-12-14 03:46 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift recently celebrated her 37th birthday, sharing a special wish with fans. The occasion highlights her continued presence in the music industry and her connection with supporters.
+- sources:
+  - [unverified] HELLO! — https://www.hellomagazine.com/us/940644/taylor-swift-shares-emotional-message-with-fans-on-37th-birthday-as-her-husband-travis-kelce-makes-history/
+
+## Taylor Swift Shares Rare Childhood Photo for Her 37th Birthday
+
+- first seen: 2026-12-14 03:46 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: On the occasion of her 37th birthday, Taylor Swift shared a rare childhood photo of herself. The post showcases a nostalgic moment from her early life, celebrating her birthday with fans.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/13/entertainment/taylor-swift-posts-adorable-rare-childhood-photo-of-herself-for-37th-birthday/
+
+## Taylor Swift Shares Throwback Photo Celebrating 37th Birthday
+
+- first seen: 2026-12-14 03:46 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift celebrated her 37th birthday by posting a throwback photo featuring her golden shoulder-length curls. Fans are speculating about a possible surprise announcement related to her special day.
+- sources:
+  - [unverified] InStyle — https://www.instyle.com/taylor-swift-celebrates-37th-birthday-throwback-childhood-photo-12376412
+
+## Taylor Swift Attends Brittany Mahomes' Christmas Party Amid Pregnancy Speculation
+
+- first seen: 2026-12-14 03:46 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen reacting at Brittany Mahomes' Christmas party, which has led to rumors about her potential pregnancy. The video of her reaction has generated significant online attention.
+- sources:
+  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5068168790225-taylor-swift-sparks-frenzy-with-her-reaction-at-brittany-mahomes-christmas-party-amid-pregnancy-rumors-video
 
 ## Taylor Swift Shares Birthday Message with Holiday Wish and Childhood Photo
 
@@ -35,14 +67,6 @@ Stories: 98
 - sources:
   - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-reveals-her-holiday-wish-shares-adorable-childhood-photo-in-gratitude-filled-birthday-message
 
-## Chiefs Acknowledge Taylor Swift After Kelce's Milestone
-
-- first seen: 2026-12-14 01:46 UTC | category: relationship | importance: 4
-- verification_status: rumor | source_count: 1
-- summary: The Kansas City Chiefs recognized Taylor Swift in a recent mention following Travis Kelce's career milestone. The acknowledgment highlights the intersection of sports and celebrity culture.
-- sources:
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/chiefs-taylor-swift-nod-travis-013426689.html
-
 ## Taylor Swift Celebrates 37th Birthday with Chiefs Fans at Power & Light
 
 - first seen: 2026-12-14 01:46 UTC | category: sighting | importance: 5
@@ -50,6 +74,15 @@ Stories: 98
 - summary: Taylor Swift celebrated her 37th birthday alongside Chiefs fans at the Power & Light District, highlighting the intersection of her fanbase with local sports enthusiasm.
 - sources:
   - [unverified] FOX4KC.com — https://fox4kc.com/sports/chiefs/chiefs-fans-and-swifties-celebrate-taylor-swifts-37th-birthday-at-power-light/
+
+## Chiefs Acknowledge Taylor Swift After Kelce's Milestone
+
+- first seen: 2026-12-14 01:46 UTC | category: relationship | importance: 4
+- verification_status: corroborated | source_count: 2
+- summary: The Kansas City Chiefs recognized Taylor Swift in a recent mention following Travis Kelce's career milestone. The acknowledgment highlights the intersection of sports and celebrity culture.
+- sources:
+  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318539561.html
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/chiefs-taylor-swift-nod-travis-013426689.html
 
 ## Taylor Swift Celebrates Birthday at Chiefs Game with Special Gift
 
@@ -826,11 +859,3 @@ Stories: 98
 - summary: Taylor Swift recently attended the 2026 Society of Composers and Lyricists Holiday Dinner wearing a $5,000 Prada bib dress, sparking renewed buzz among fans regarding pregnancy rumors. Discussions about the implications of these rumors also emerged in various media outlets.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-billowy-dress-fans-183349257.html
-
-## Taylor Swift's New Look Sparks Pregnancy Speculation
-
-- first seen: 2026-12-11 03:19 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's recent appearance has been described as 'polarizing,' leading to ongoing speculation about a possible pregnancy. The focus remains on her fashion choices and public perception.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-look-dubbed-polarizing-013833804.html
