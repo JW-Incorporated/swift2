@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 100
+
+## Taylor Swift Shares Rare Childhood Photo for 37th Birthday
+
+- first seen: 2026-12-14 05:55 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has posted a rare childhood photo of herself as part of her 37th birthday celebrations. The photo showcases her golden shoulder-length curls, and she is set to celebrate her birthday this weekend at the Rock & Roll Hall of Fame in Cleveland.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-posts-adorable-rare-021851861.html
+
+## Taylor Swift Shares Message Following Chiefs' Loss to Bengals
+
+- first seen: 2026-12-14 05:55 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift sent a message after the Chiefs' loss against the Bengals, coinciding with significant personal news. The details surrounding the personal news were not specified in the snippet.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-sends-message-chiefs-052802445.html
 
 ## Taylor Swift Posts Rare Photo for Her 37th Birthday
 
@@ -831,15 +847,3 @@ Stories: 99
 - summary: A report suggests Taylor Swift plans to release wedding photos of Travis Kelce as part of a public relations strategy. This move is anticipated to generate significant media attention.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/report-taylor-swift-plots-pr-035043403.html
-
-## ESPN Host Suggests Travis Kelce Leverage Taylor Swift for MNF Talks
-
-- first seen: 2026-12-11 05:19 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 5
-- summary: An ESPN host proposed that Travis Kelce could use his wife Taylor Swift's influence in negotiations regarding Monday Night Football, amid speculation about replacing Troy Aikman.
-- sources:
-  - [unverified] Akron Beacon Journal — https://www.aol.com/articles/travis-kelce-taylor-swift-praised-091907000.html
-  - [unverified] HELLO! — https://www.hellomagazine.com/us/940454/travis-kelce-responds-to-taylor-swift-pregnancy-rumours/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-taylor-swift-pregnancy-084325930.html
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/bring-taylor-swift-veteran-espn-044011073.html
-  - [unverified] Українські Національні Новини (УНН) — https://unn.ua/en/news/travis-kelce-mysteriously-reacted-to-rumors-of-taylor-swifts-pregnancy-interest-is-growing
