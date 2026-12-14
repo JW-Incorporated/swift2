@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 99
 
 ## Taylor Swift Shares Rare Childhood Photo for 37th Birthday
 
@@ -839,11 +839,3 @@ Stories: 100
 - summary: Travis Kelce and Taylor Swift are receiving praise for their approach in resolving a dispute regarding an Ohio mansion. Their handling of the situation has garnered positive attention in the media.
 - sources:
   - [unverified] Akron Beacon Journal — https://www.beaconjournal.com/story/news/2026/12/11/taylor-swift-travis-kelce-bratenahl-ohio-home-plans-praise-neighbors/93176187007/
-
-## Taylor Swift to Release Travis Kelce Wedding Photos
-
-- first seen: 2026-12-11 06:14 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: A report suggests Taylor Swift plans to release wedding photos of Travis Kelce as part of a public relations strategy. This move is anticipated to generate significant media attention.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/report-taylor-swift-plots-pr-035043403.html
