@@ -21,8 +21,18 @@ const photoAlone = (item) =>
 async function ownSize(img, src) {
   const whole = new Image();
   whole.referrerPolicy = 'no-referrer';
-  whole.src = src;
-  await whole.decode();
+  // A photo of another site sometimes fails to load once.
+  for (let left = 2; ; left--) {
+    whole.src = src;
+    try {
+      await whole.decode();
+      break;
+    } catch (error) {
+      if (!left) throw error;
+      await new Promise((done) => setTimeout(done, 1500));
+      whole.removeAttribute('src');
+    }
+  }
   if (whole.naturalWidth <= img.naturalWidth) return;
   img.referrerPolicy = 'no-referrer';
   img.removeAttribute('srcset');

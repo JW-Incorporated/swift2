@@ -132,13 +132,14 @@ export const CHAPTER_SCENES = {
             `the card's words leave the safe area at the ${out.map((side) => `${side} (${Math.round(at[side])}, not ${BOX[side]})`).join(' and ')}: change "zoom" or "rest"`,
           );
         // The words stand still while they are read; only the finger moves, beside them, and it never presses.
-        const chip = await card.getByText(song, { exact: true }).boundingBox();
+        const beside = async (words) => {
+          const { x, y, width, height } = await words.boundingBox();
+          return [Math.min(STAGE.width - 24, x + width + 26), y + height / 2];
+        };
         await d.moveTo([STAGE.width - 24, BOX.bottom + 60], 0.1);
-        await d.moveTo(
-          [Math.min(STAGE.width - 24, chip.x + chip.width + 26), chip.y + chip.height / 2],
-          seconds,
-          'sine',
-        );
+        // First past the name and the dates, then down to the song.
+        await d.moveTo([STAGE.width - 40, (await card.boundingBox()).y + 50], seconds * 0.45, 'sine');
+        await d.moveTo(await beside(card.getByText(song, { exact: true })), seconds * 0.55, 'sine');
         await d.hold(0.6);
       },
     };

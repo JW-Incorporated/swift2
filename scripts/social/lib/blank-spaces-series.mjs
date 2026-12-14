@@ -90,7 +90,7 @@ export const SERIES = Object.freeze({
         { name: 'Entertainment Tonight', url: 'https://www.etonline.com/taylor-swifts-dating-history-a-timeline-of-her-most-famous-relationships-207470', says: 'the dates' },
       ],
     },
-    films: [],
+    films: ['9fb96c05b6b79ecfdb2f3bcf9a4c8b5f298d308d6f2f603949446a258154c349'],
   },
   'blank-spaces-rel-harris': {
     title: 'The song with the fake name',
@@ -128,7 +128,7 @@ export const SERIES = Object.freeze({
         { name: 'Rolling Stone', url: 'https://www.rollingstone.com/music/music-news/calvin-harris-taylor-swift-song-co-write-questions-we-still-have-86428/', says: 'her representative and he both confirmed the pen name in July 2016' },
       ],
     },
-    films: [],
+    films: ['1ecd67be365219494b09358311222da299683f63307c386de8bd819f0b82e9d7'],
   },
   'blank-spaces-rel-alwyn': {
     title: 'The one that does not fit on the screen',
@@ -186,7 +186,7 @@ export const SERIES = Object.freeze({
         { name: 'Yahoo Entertainment', url: 'https://www.yahoo.com/entertainment/music/articles/taylor-swift-dating-history-jake-172100349.html', says: 'where it ends, December 2012' },
       ],
     },
-    films: [],
+    films: ['029d27bed935dd7107d20a1786cf649ef2533f0de22c82bd037c164cf5de0ff3'],
   },
 });
 

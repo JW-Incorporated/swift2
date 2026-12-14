@@ -44,7 +44,7 @@ export const OWNER_ONLY_REELS = Object.freeze({
       date: '2014-09-08',
       url: 'https://www.refinery29.com/en-us/2014/09/74127/taylor-swift-rolling-stone',
     },
-    films: ['f7b771a861caeec448e6198cfe853404eb81af4a234f2f6a4415179ed5221d5d', '41fd736df7eded09430238bbed4a157ec7938a75b58aec8a233925dc795b202f'],
+    films: ['f7b771a861caeec448e6198cfe853404eb81af4a234f2f6a4415179ed5221d5d', '41fd736df7eded09430238bbed4a157ec7938a75b58aec8a233925dc795b202f', 'b5162faa11a61f218db5164fecaf68f10d0059b0f433433b769c0a87b730bd75'],
   },
   ...Object.fromEntries(Object.entries(SERIES).map(([id, reel]) => [id, seriesException(reel)])),
 });
