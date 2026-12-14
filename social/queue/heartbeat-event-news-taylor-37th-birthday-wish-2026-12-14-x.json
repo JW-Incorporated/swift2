@@ -1,0 +1,36 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "extraSlot": "news",
+  "mediaKind": "photo",
+  "photoId": "fearless-inglewood-2023-2-ig45",
+  "media": [
+    "/social/library/photos/taylor-fearless-inglewood-2023-2-ig45.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_Fearless_Set_Era_(53108836472).jpg",
+  "altText": [
+    "Taylor Swift in a gold fringed mini dress singing into a microphone during the Fearless set of the Eras Tour, Inglewood 2023, lit by a single spotlight."
+  ],
+  "scheduledAt": "2026-12-14T14:30:00Z",
+  "campaign": "heartbeat:event-news:taylor-37th-birthday-wish-2026-12-14",
+  "body": "her birthday wish was for US 🥹 Taylor turned 37 and told fans \"my wish is that someone makes you feel as special as you've made me feel today.\" then Travis hit his 13th straight 50-catch season ON the 13th. this number follows her everywhere!! https://www.longlivets.com/?utm_source=x&utm_medium=social&utm_campaign=news",
+  "why": "Event: Taylor's 37th-birthday Instagram Story (Sun Dec 13 2026), a childhood throwback photo captioned \"Thank you so much for the birthday wishes!! I love you guys – happy holidays – my wish is that someone makes you feel as special as you've made me feel today.\"; same day Travis Kelce scored his 107th career TD and hit a 13th consecutive 50+ reception season, which the Chiefs marked with \"Something about the number 13. Congratulations, @tkelce.\" (intake #7759). Sources: HELLO! (hellomagazine.com/us/940644, fetched), Yahoo/Daily Mail 37th-birthday coverage. Photo is eventPhoto (2023 Eras Tour), credited on IG. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "A warm fan reaction to her own birthday message, carried by her exact words and the dated 13-on-the-13th milestone. The photo is a real credited shot of Taylor from 2023, so it supports the post without being the point.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
