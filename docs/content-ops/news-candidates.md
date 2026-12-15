@@ -27,6 +27,14 @@ so far".
 
 Stories: 94
 
+## Taylor Swift Adds Bow to Birthday Outfit, Sparking Easter Egg Speculation
+
+- first seen: 2026-12-15 13:17 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's birthday outfit featured another bow, leading to speculation among fans about its potential significance as an Easter egg. The detail caught the attention of media outlets, prompting discussions on its meaning.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74707607/taylor-swift-easter-egg-bow/
+
 ## Taylor Swift's Wedding and Hollywood Megadeal Highlight Year in Culture
 
 - first seen: 2026-12-15 11:56 UTC | category: business | importance: 5
@@ -794,11 +802,3 @@ Stories: 94
 - summary: Travis Kelce made a two-word comment that has caught the attention of Taylor Swift fans. This has led to discussions and speculations within the fan community.
 - sources:
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/travis-kelces-instagram-comment-fuels-taylor-swift-pregnancy-speculation
-
-## Taylor Swift Brings Humor to 2027 Grammy Nominations
-
-- first seen: 2026-12-12 13:11 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is noted for injecting humor into the announcement of the 2027 Grammy nominations. Her lighthearted approach has garnered attention and highlighted her personality within the awards scene.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/slideshows/taylor-swift-brings-humor-2027-114200317.html
