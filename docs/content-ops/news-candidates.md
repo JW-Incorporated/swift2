@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 93
+Stories: 92
 
 ## Notable Pop Culture Highlights of 2026 Discussed
 
@@ -787,15 +787,3 @@ Stories: 93
 - summary: Reports indicate that Taylor Swift fans are speculating about a potential pregnancy announcement. This comes amidst ongoing interest in Swift's personal life and relationships.
 - sources:
   - [unverified] Reuters Connect — https://www.reutersconnect.com/item/news-of-the-week-taylor-swift-fans-convinced-pregnancy-announcement-on-the-way/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX09XU0hCQzEyMTYyMjQ
-
-## Max Strus discusses his unexpected position at Travis Kelce's suite with Taylor Swift
-
-- first seen: 2026-12-12 06:27 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 5
-- summary: Max Strus shares the story behind his unintentional placement behind Taylor Swift at Travis Kelce's suite during an event, revealing the circumstances that led to his unexpected proximity to the pop star.
-- sources:
-  - [established] CNN — https://edition.cnn.com/2026/12/12/entertainment/travis-kelce-taylor-swift-pregnancy-rumors
-  - [unverified] New York Daily News — https://www.nydailynews.com/2026/12/12/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/
-  - [unverified] New York Post — https://nypost.com/2026/12/12/sports/travis-kelces-cryptic-response-to-video-discussing-taylor-swifts-pregnancy-rumors/
-  - [unverified] PinkNews — https://www.thepinknews.com/2026/12/12/taylor-swift-pregnancy-2026/
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nba/articles/max-strus-explains-accidentally-became-045458767.html
