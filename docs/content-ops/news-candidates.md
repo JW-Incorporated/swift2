@@ -27,6 +27,14 @@ so far".
 
 Stories: 92
 
+## Taylor Swift's Birthday Dress Inspires Winter Fashion Trends
+
+- first seen: 2026-12-15 05:09 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift's recent birthday dress has sparked new ideas for winter neutrals, with inspired styles available starting at $32. The icy design is influencing seasonal fashion choices.
+- sources:
+  - [established] People — https://people.com/taylor-swift-blue-birthday-dress-december-2026-12266346
+
 ## Taylor Swift Stuns in $10K Dress at 37th Birthday Celebration
 
 - first seen: 2026-12-15 03:06 UTC | category: fashion | importance: 7
@@ -783,11 +791,3 @@ Stories: 92
   - [unverified] New York Post — https://nypost.com/2026/12/12/sports/travis-kelces-cryptic-response-to-video-discussing-taylor-swifts-pregnancy-rumors/
   - [unverified] PinkNews — https://www.thepinknews.com/2026/12/12/taylor-swift-pregnancy-2026/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nba/articles/max-strus-explains-accidentally-became-045458767.html
-
-## Taylor Swift Stuns in Minidress at Chiefs' WAGS Christmas Party
-
-- first seen: 2026-12-12 04:21 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen wearing a form-fitting minidress at the Chiefs' WAGS Christmas party. The appearance highlights her fashionable style during public events.
-- sources:
-  - [unverified] HELLO! — https://www.hellomagazine.com/fashion/940511/taylor-swift-rocks-form-fitting-minidress-for-chiefs-wags-christmas-party/
