@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 95
+Stories: 94
+
+## Taylor Swift's Wedding and Hollywood Megadeal Highlight Year in Culture
+
+- first seen: 2026-12-15 11:56 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: NBC News highlights a year in culture that includes Taylor Swift's wedding and a significant Hollywood megadeal. This overview covers key events that shaped the cultural landscape over the past year.
+- sources:
+  - [established] NBC News — https://www.nbcnews.com/pop-culture/pop-culture-news/year-in-culture-2026-top-moments-rcna611380
 
 ## Classic Christmas Songs Remain Popular Year After Year
 
@@ -794,20 +802,3 @@ Stories: 95
 - summary: Taylor Swift is noted for injecting humor into the announcement of the 2027 Grammy nominations. Her lighthearted approach has garnered attention and highlighted her personality within the awards scene.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/slideshows/taylor-swift-brings-humor-2027-114200317.html
-
-## Taylor Swift's Iconic Boot Moments Over the Years
-
-- first seen: 2026-12-12 11:11 UTC | category: fashion | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: A collection of 13 memorable photos showcasing Taylor Swift's stylish boot choices throughout the years. This article highlights her fashion evolution and the significance of boots in her wardrobe.
-- sources:
-  - [established] WWD — https://wwd.com/footwear-news/shoe-trends/gallery/13-taylor-swift-boot-moments-through-the-years-cowboy-boots-christian-louboutins-photos-1239485456/
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/13-taylor-swift-boot-moments-103002361.html
-
-## Taylor Swift's Evolving Boot Style: From Western to Urban Glamour
-
-- first seen: 2026-12-12 11:11 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: An article explores the evolution of Taylor Swift's boot style, highlighting changes from western influences to urban glamour. It analyzes her fashion choices over time and their impact on her overall aesthetic.
-- sources:
-  - [established] WWD — https://wwd.com/footwear-news/shoe-trends/taylor-swift-boot-style-cowboy-country-christian-louboutin-1239491705/
