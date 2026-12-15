@@ -60,7 +60,7 @@ queue item is never the bare family:
 | Thread cycle | `thread:<lensId>:<angle>` | `thread:hidden-clues:origin-story:2026-08` | **1 paired beat per thread per month (6/mo)** |
 | Blank Spaces relationship timeline | `timeline:love-story:<chapter>` | `timeline:love-story:early-solo-years:2026-09-17` | **1 evening campaign beat every calendar week, permanent minimum** |
 | Mood beat | `mood:<format>` | `mood:chip-poll:2026-09` | 2-3 slots per month |
-| **News beat** | `news:<event-slug>` | `news:patient-zero-cover-reveal-2026-10-03` | **≥1 reserved day per calendar week, ≤2 posted per rolling 7 days** |
+| **News beat** | `news:<event-slug>` | `news:patient-zero-cover-reveal-2026-10-03` | **≥1 reserved day per calendar week; floor ≥3 moments reaching both platforms inside 48h; no weekly post ceiling — one planned + at most one news extra per platform per UTC day, enforced in code (2026-12-15)** |
 | Daily heartbeat | `heartbeat:<pillar>` | `heartbeat:on-this-day:red-announcement` | everything left (~60-70%) |
 | Human reach | *(no queue item — a GitHub issue)* | — | 0 slots, ~15 min/week of Joey |
 
@@ -719,10 +719,12 @@ instead of the planned subject. Four rules make it work:
   only beats a previous day's run may fill. That is deliberate cover: the 10-28
   dark day was two consecutive run failures on a day no earlier run could have
   drafted ahead.
-- **The ceiling is untouched.** ≤3 news posts per rolling 7 days, ≤2 of them
-  ordinary. More landing days raise the chance of reaching the ≥3 floor; they
-  cannot raise the ceiling, so this is not a route to becoming a news
-  aggregator.
+- **~~The ceiling is untouched.~~ Rewritten 2026-12-15** — there is no weekly
+  post ceiling any more, only the per-platform-per-UTC-day cap in code (one
+  planned post plus at most one news extra). See the Cap paragraph in §1(e2).
+  More landing days still only raise the chance of reaching the ≥3 floor; the
+  guard against becoming a news aggregator is now that **the planned beat is
+  never displaced**, which is structural rather than numeric.
 
 *Evidence (week to 2026-11-08).* The week of 11-02 carried **three** news
 reserves — 11-05, 11-07, 11-08 — and shipped **zero** `news:` pairs against
@@ -746,12 +748,43 @@ same-day **event** run would not displace an arc day or a hero — a runner prom
 and not Tree's to edit, which is why it was asked of Marjorie. Step 5 then
 carried all four rungs. (History: the yield order was withdrawn 2026-12-04, #7433; step 5 now schedules an extra post.)
 
-**Cap — ≤2 ordinary news posts per rolling 7 days** (raised to a ≤3 total
-ceiling for major moments, 2026-10-18 — see the next paragraph). News is the one campaign that can
-arrive unplanned, so it gets the same bounded shape as the T6 fast lane: the
-rotation it preempts is what teaches new followers the product, and a week of
-pure reaction posting is how a fan account becomes a news aggregator nobody
-needs.
+**Cap — the code's own limit, which is one news extra per platform per UTC day
+(rewritten 2026-12-15, Tree; replaces "≤2 ordinary / ≤3 total per rolling 7
+days", 2026-10-18).** News is the one campaign that can arrive unplanned, and
+the ≤2/≤3 numbers existed for one stated reason: *"the rotation it preempts is
+what teaches new followers the product, and a week of pure reaction posting is
+how a fan account becomes a news aggregator nobody needs."* **That reason was
+about preemption, and preemption no longer happens.** Since the owner's
+2026-12-04 decision ([#7433](https://github.com/JW-Incorporated/swift2/issues/7433))
+an off-reserve moment goes out as an **extra** post (`extraSlot: "news"`),
+120 minutes clear of the planned beat, and `check-drafts.mjs` enforces one
+planned plus at most one extra per platform per UTC day. A news post therefore
+cannot take a rotation slot, so a numeric weekly ceiling on top of the per-day
+cap is protecting something that is already structurally protected.
+
+- **The evidence, and it is why this changed now.** The week 12-08 → 12-14
+  shipped **six** moments to both platforms inside 48h, all six as extras,
+  against a ceiling of three. **Nothing planned was displaced, nothing crossed
+  midnight, nothing failed** (13 pairs / 26 items, 0 failed), every planned beat
+  shipped on its own day, and the §1(e2) floor was met twice over. A ceiling
+  that was exceeded by 100% in the week with the best delivery and the cleanest
+  gates on record is not measuring the risk it was written for.
+- **What actually bounds news now, and it is a quality gate rather than a
+  count:** every news item still clears `timely` ≥4 as a hard independent floor,
+  `total` ≥21 of 30, the independent judge's four floors and `check-drafts`; and
+  the aggregator risk is answered by the thing the ceiling could never reach —
+  **the planned beat is never displaced**, so the rotation that teaches the
+  product runs at full rate whatever the news does.
+- **The floor is unchanged and is still the number that matters:** ≥3 moments a
+  week reach both platforms inside 48h (below). The allowance is meant to be
+  spent, not held.
+- **What reverses this.** A week in which news extras crowd the planned beats
+  out of the feed as a *reader* experiences it — a grid that reads as a news
+  wire rather than a fan page — or any week where an extra causes a planned beat
+  to miss its own day. Either one and the weekly plan says so and a numeric
+  ceiling comes back, stated in `social/strategy-params.json` rather than in
+  prose so it is enforceable. Until then the per-day cap in
+  `scripts/social/lib/queue.mjs` is the ceiling, and it is already code.
 
 **Major moments — the site's front page is the trigger (added 2026-10-18,
 answering Marjorie's ask [#6084](https://github.com/JW-Incorporated/swift2/issues/6084)).**
@@ -771,9 +804,12 @@ have carried 12 events even on a perfect week. So, from this plan on:
   appearance announcement. `significance: "defining"` or `"notable"` on the
   moment makes it major outright; **`routine` is not evidence of anything and
   never disqualifies a moment** (corrected 2026-10-25 — see "Why 1 of 15"
-  below). The ceiling stays **≤3 news posts per rolling 7 days, of which ≤2 may
-  be ordinary**; a third in one week must be major. The anti-aggregator reason
-  the ≤2 was written still holds for everything that is not major.
+  below). ~~The ceiling stays ≤3 news posts per rolling 7 days, of which ≤2 may
+  be ordinary; a third in one week must be major.~~ **Withdrawn 2026-12-15** —
+  see the Cap paragraph above: the per-day extra-post cap in
+  `scripts/social/lib/queue.mjs` is the only ceiling now, and the major/ordinary
+  distinction no longer rations anything. It is kept as a *subject* test (a
+  major moment is still what a reserve day prefers), not as a budget.
 - **~~Every calendar leaves somewhere for one to land.~~ Withdrawn 2026-12-04
   (owner decision, #7433).** The ≥2-displaceable-beats floor (a `heartbeat:` or
   `mood:` beat per rolling 7 days, on top of the news reserve) existed to give
@@ -820,9 +856,10 @@ Both are major only on the usual terms: **confirmed and sourced** from the intak
 record or the Vault (invariant 13), **dated inside 48h**, not covered by a
 shipped or queued post, the #36 blocklist applying in full, and the six-dimension
 rubric cleared with `timely` ≥4 — a week-old look is not news and does not get a
-news slot. Nothing about the ceiling moves (≤3 news posts per rolling 7 days, ≤2
-ordinary); this changes **what may fill** the reserve and the same-day extra
-post, not how many there are. Fashion also has a home of its own in the rotation
+news slot. Nothing about the cap moves (one planned post plus at most one
+news extra per platform per UTC day, in code — the weekly ≤3/≤2 ceiling was
+withdrawn 2026-12-15); this changes **what may fill** the reserve and the
+same-day extra post, not how many there are. Fashion also has a home of its own in the rotation
 — The Runway thread, §1(b) — and a 48h look belongs here instead, because a
 thread hero is a monthly commitment and a hairstyle has a weekend.
 
@@ -882,9 +919,10 @@ Therefore:
 - **A reserve day counts toward the ≥2 landing-slack requirement**, and counts
   ahead of any planned beat: swapping a reserve's named subject for an
   arriving major moment costs nothing. (The ≥2-displaceable-beats floor is
-  withdrawn, 2026-12-04.) The ≤3-per-rolling-7-days ceiling
-  (≤2 ordinary) still bounds what actually posts — three reserves raise the
-  chances of landing the floor, never the ceiling.
+  withdrawn, 2026-12-04.) ~~The ≤3-per-rolling-7-days ceiling (≤2 ordinary) still
+  bounds what actually posts.~~ **Withdrawn 2026-12-15** — the per-day extra-post
+  cap in code is the bound now, so extra reserves raise the chances of landing
+  the floor at no cost at all.
 - **The coverage matcher is not this desk's to fix.** It is filed to Marjorie;
   the three-reserve rule is what makes the floor reachable without it.
 
@@ -1219,12 +1257,31 @@ header comment.
 
 ### What is out of scope
 
-- **Reels, Stories, TikTok, Threads, YouTube Shorts: not automatable today.**
-  The pipeline posts a single image plus text. Growth-plan §6's "3-5 Reels/week"
-  cannot be executed by any agent here and must not be planned into a slot.
-  Reels/Stories are **founder-manual and optional**; if a founder wants them
-  back on the roadmap it's a product ticket for video posting, not a calendar
-  entry.
+- **Reels, carousels, daily stories and TikTok: LIVE since 2026-12-14, and not
+  this desk's to plan (rewritten 2026-12-15, Tree — the paragraph this replaces
+  said they "cannot be executed by any agent here", which stopped being true
+  overnight).** The owner switched them on (`docs/decisions.md` 2026-12-14,
+  [#7769](https://github.com/JW-Incorporated/swift2/pull/7769); the switches are
+  ledgered in `docs/ops/switch-ledger.md`) and `social/strategy-params.json`'s
+  `media.allowedKinds` now carries `reel`, `carousel` and `story`, with caps
+  beside the photo lane's (`reels` 4/week, `carousels` 1/week, `stories`
+  5/week). **They belong to `social-format-planner.yml` and
+  `social-reel-planner.yml`, which choose, film, caption and judge each piece
+  and open one draft PR per piece — *"the calendar is data; nothing queues it"*
+  (decision 2026-12-14).** So the rule for this desk is unchanged in effect and
+  entirely changed in reason: **never plan one into a calendar slot, never draft
+  one, never count one as a beat** — not because the pipeline cannot post them,
+  but because another lane owns them and double-planning would produce two
+  pieces where the owner approved one. The owner clears the first 5 reels, 3
+  carousels and 5 stories himself; Tree's workflow may clear that format
+  afterwards. Growth-plan §6's "3-5 Reels/week" is now that lane's number, not
+  an unmet ask of this one. **This matters to the weekly plan in exactly one
+  way:** the reel lane is the only inventory Instagram serves to people who do
+  not follow the account, so the monthly review reads its numbers (§3,
+  Experiment 03) rather than placing an arm of its own.
+- **Threads and YouTube Shorts stay out of scope**, unchanged: nothing posts to
+  either, they are founder-manual and optional, and wanting them back is a
+  product ticket, not a calendar entry.
 - **Replies, DMs and comments stay human forever** (growth charter rail 4).
 - **A new channel needs its own `docs/decisions.md` entry** with a channel
   policy and a crisis-stop rule (rail 3).
@@ -1476,7 +1533,7 @@ against that old curve is fiction. Reset below.
 | Distinct opener patterns | last 14 days of posted bodies | Target ≥ 12 distinct in 14 days. This is the metric that would have caught the current failure on day 3 |
 | Media mix | queue items' `media` + `mediaKind` | Target (2026-08-12), **computed over media-carrying posts only** (text-only X posts are banned since 2026-10-30; any one found is a gate failure, not a ladder rung): **≥70% `photo`** (a real photograph of Taylor), the rest `site-screen` on launch/thread posts. Separately: **every Instagram post carries media by definition, so the IG grid alone should read ≥70% photo tiles.** Era-art is 0% by construction (checker-banned); ANY era-art or undeclared media shipping is a broken gate, not a style miss |
 | Campaign mix | `campaign` prefixes | Roughly 1 launch arc, **6 thread beats** (one per thread, §1(b) as of 2026-10-09), 4-5 news reserves, 4-5 timeline beats, 2-3 mood, rest heartbeat, per month |
-| **News throughput** (added 2026-10-25, Tree, answering ask [#6310](https://github.com/JW-Incorporated/swift2/issues/6310)) | `social/posted/` `news:`/`heartbeat:event-news:` pairs vs the week's `social/inbox/new-on-site-*.json` moments | **Floor ≥3 moments reaching both platforms inside 48h** per week (§1(e2)), against the ≤3-pair ceiling. Report it as `<shipped> of <site-fronted moments>, <n> inside 48h` and name every miss with its reason. The week to 2026-10-25 was **1 of 15** |
+| **News throughput** (added 2026-10-25, Tree, answering ask [#6310](https://github.com/JW-Incorporated/swift2/issues/6310)) | `social/posted/` `news:`/`heartbeat:event-news:` pairs vs the week's `social/inbox/new-on-site-*.json` moments | **Floor ≥3 moments reaching both platforms inside 48h** per week (§1(e2)); there is no ceiling to report against since 2026-12-15, only the per-day cap in code. Report it as `<shipped> of <site-fronted moments>, <n> inside 48h` and name every miss with its reason. The week to 2026-10-25 was **1 of 15** |
 | **Photo supply** (added 2026-10-15, Tree) | `social/photo-library.json` vs `social/posted/` + `gh run list --workflow=concert-photo-sourcing.yml` | Three lines, reported as-is: **library total**, **never-used count**, and **the last `concert-photo-sourcing` run's conclusion**. A red engine is a headline, not a footnote — it lands zero photos, and the §2 intake floor (≥50 never-used entries/week under 3,000) is unreachable while one subreddit 403 is a total stop |
 
 **Engagement proxy** (since no reach data exists): **followers gained per post
@@ -1647,7 +1704,8 @@ which was already running when the arms were assigned on 11-23.
 [#7229](https://github.com/JW-Incorporated/swift2/issues/7229)); CLOSED
 2026-12-07 as outcome 2 — the hour is not the lever (ask
 [#7509](https://github.com/JW-Incorporated/swift2/issues/7509), the readout
-written below the design).** The hypothesis,
+written below the design); **CONFIRMED 2026-12-15** against its own falsifier —
+see the last paragraph of the readout.** The hypothesis,
 the metric and the four pre-committed outcomes above carry over **unchanged** —
 they are reused rather than rewritten precisely because no data has been seen
 against them. What changes is the delivery:
@@ -1749,7 +1807,23 @@ re-opens the hour question and moves the default slot — the close is falsifiab
 by exactly one number, and the run that reads `social/metrics/posts/2026-12/` for
 that post owes this paragraph an answer either way.
 
-### Experiment 03 — video against stills (DESIGNED, DORMANT until video is switched on)
+**ANSWERED 2026-12-15 — the close is confirmed, and this experiment is finished
+for good.** `launch:news-surface:day4` posted `2026-12-07T16:31Z`; its metrics
+row was fetched `2026-12-14T02:23Z` and reads **`reach 0, views 0`**
+(`social/metrics/posts/2026-12/`). Non-zero was the whole of outcome 1 and the
+only thing that would have re-opened the hour; it is zero, so **outcome 2
+stands: the hour is not the lever.** Two further notes, so nobody re-derives
+them. First, the broader number got broader: **all 21 December Instagram posts
+with a metrics row read `reach 0, views 0`**, across `16:00Z`, `17:00Z` and
+`22:00Z`. Second, that arm's lag was **32 minutes**, outside 02b's own
+30-minute discard window, so under the pre-committed instrument check it is
+discarded as unreadable and only one variant survives — which is the
+fewer-than-2-survivors branch, and that branch and outcome 2 prescribe the same
+action. The conclusion therefore survives either reading, which is the strongest
+form this close could have taken. **No future run owes this section anything;
+the default slot stays `22:00Z` permanently and 02/02b are not re-opened.**
+
+### Experiment 03 — video against stills (DESIGNED; SUPERSEDED BY THE REEL LANE 2026-12-15 — not this desk's to run)
 
 **Opened 2026-12-07, Tree, answering Marjorie's ask
 [#7509](https://github.com/JW-Incorporated/swift2/issues/7509); carried in her
@@ -1772,18 +1846,34 @@ experiments stay closed until reach reads non-zero once; a change of surface is
 exempt, and video is the only surface available to us.** Nothing else about the
 stop rule moves, and this exemption is spent on exactly one experiment.
 
-**Dormant, and what wakes it.** Video posting is an owner decision
-(2026-12-02, `docs/decisions.md`, issue
-[#7318](https://github.com/JW-Incorporated/swift2/issues/7318)) that is **not
-built yet**, and hard invariant 5 is explicit that until the daily inputs offer a
-video for a beat, this desk plans and drafts none: the library is empty,
-`check-drafts.mjs` refuses every `mediaKind: "video"` draft, and
-`social/strategy-params.json`'s `media.allowedKinds` cannot carry `"video"`
-before `scripts/social/lib/queue-schema.mjs` lists it (a posting-path change
-outside this desk's rights). **So no arm day is placed in any calendar now, and
-no video beat is planned.** The first weekly run whose inputs actually offer a
-video for a beat places the arms and says so in its plan; until then this design
-sits here and costs nothing.
+**SUPERSEDED 2026-12-15 — video arrived, and it arrived in a different lane than
+this design assumed.** The owner switched reels, carousels and daily stories on
+2026-12-14 (`docs/decisions.md`; `SOCIAL_VIDEO_ENABLED`,
+`SOCIAL_CAROUSEL_ENABLED`, `SOCIAL_STORIES_ENABLED`,
+`SOCIAL_FORMAT_PLANNER_ENABLED` and `SOCIAL_REEL_PLANNER_ENABLED` all `true` in
+`docs/ops/switch-ledger.md`), and `social/strategy-params.json`'s
+`media.allowedKinds` now carries `reel`, `carousel` and `story`. But they are
+**chosen, filmed, captioned and judged by `social-format-planner.yml` and
+`social-reel-planner.yml`**, each opening its own draft PR — *"the calendar is
+data; nothing queues it"* (decision 2026-12-14). So the thing 03 was designed to
+measure is about to be measured, at 4 reels + 1 carousel + 5 stories a week,
+which is a larger and cleaner sample than three calendar arm-days could ever
+have produced — and this desk cannot assign its arms, because it does not choose
+the pieces.
+
+**So 03 does not wake, and nothing replaces it here.** No video beat is planned
+in `social/calendar.md`, no arm day is placed, and the photo lane keeps running
+exactly as it does. **What this desk does instead is read the result**: the
+monthly review (§3 below) reports the reel lane's Instagram reach and views
+against the photo lane's, on the same 0-vs-non-zero reading this design
+specified, starting with the December review on 2026-12-28. The four
+pre-committed outcomes below are kept verbatim as the *reading* of that
+comparison, because they are the part of this design that still does work — the
+arms and the draft-ahead mechanics below are now history and are kept only so
+the reasoning is auditable. **The surface exemption is therefore spent without
+this desk ever spending a slot on it**, which is the best possible outcome of
+the carve-out: the caption-lever stop rule stays closed, and the surface test
+happens anyway.
 
 - **Arms.** The first six video-eligible beats after switch-on, alternating
   **variant-first**: three drafted as video (`mediaKind: "video"`), three drafted
