@@ -214,7 +214,14 @@ jobs:
           if [ -n "${INPUT_PR:-}" ]; then
             PR_JSON=$(gh pr view "$INPUT_PR" --repo "$REPO" --json number,url,headRefOid,headRefName,body)
           else
-            PR_JSON=$(gh pr list --repo "$REPO" --search "head:tree/plan/ sort:created-desc" --state open --limit 1 --json number,url,headRefOid,headRefName,body,updatedAt --jq '.[0]')
+            # --state all, not --state open (#7792): the agent job arms
+            # auto-merge on the plan PR, so by the time send-brief starts the
+            # PR is routinely already MERGED (7789: opened 07:27Z, merged
+            # 07:31Z, send-brief started 07:32Z and found nothing). The
+            # head-branch check and the 1h updatedAt freshness check below are
+            # what keep this from briefing an arbitrary or stale PR -- the
+            # open-ness of the PR never was.
+            PR_JSON=$(gh pr list --repo "$REPO" --search "head:tree/plan/ sort:created-desc" --state all --limit 1 --json number,url,headRefOid,headRefName,body,updatedAt --jq '.[0]')
           fi
           if [ -z "$PR_JSON" ] || [ "$PR_JSON" = "null" ]; then
             echo "::error::send-brief: could not find the plan PR to send a brief for (pr input: '${INPUT_PR:-}')"
@@ -236,7 +243,7 @@ jobs:
             NOW_EPOCH=$(date -u +%s)
             AGE_SECONDS=$((NOW_EPOCH - UPDATED_EPOCH))
             if [ "$AGE_SECONDS" -gt 3600 ]; then
-              echo "::error::send-brief: the most recently created open tree/plan/ PR (#$PR_NUMBER_FOUND) was last updated ${AGE_SECONDS}s ago (>1h) -- this run's agent job may not have actually touched a plan PR this time; refusing to re-brief what looks like a stale PR."
+              echo "::error::send-brief: the most recently created tree/plan/ PR (#$PR_NUMBER_FOUND) was last updated ${AGE_SECONDS}s ago (>1h) -- this run's agent job may not have actually touched a plan PR this time; refusing to re-brief what looks like a stale PR."
               exit 1
             fi
           fi
