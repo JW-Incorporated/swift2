@@ -9,7 +9,7 @@
   "timing": "evergreen",
   "scheduledAt": "2026-12-16T20:00:00Z",
   "title": "Site cut: site era speak now",
-  "body": "cream lace and a banjo for Mean is my entire personality now\nnine costume changes on the speak now tour and this one wins easily\n\nunofficial, fan-made video #taylorswift",
+  "body": "shorts at both jingle balls. in december. legend behavior\nla is easy. z100 at madison square garden is the one i salute\n\nunofficial, fan-made video #taylorswift",
   "media": [
     "/social/library/reels/site-era-speak-now-2026-12-16.jpg"
   ],
@@ -52,9 +52,30 @@
   },
   "captionBy": {
     "model": "claude-opus-5-5",
-    "at": "2026-12-15T05:53:21.183Z",
+    "at": "2026-12-15T05:56:09.037Z",
     "tries": 1,
-    "bodyHash": "sha256:a2041a9ff462e121a0c7b2023b7723ab258c1024aa1d774e0d259f41ddeae7a2"
+    "bodyHash": "sha256:750203a11eaa821d8e36776113bfdfb6e46d15a8dd1d0447088a306b87255219",
+    "afterJudge": {
+      "fromBodyHash": "sha256:a2041a9ff462e121a0c7b2023b7723ab258c1024aa1d774e0d259f41ddeae7a2",
+      "failed": [
+        "specific",
+        "notEmbarrassed"
+      ]
+    }
   },
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 3,
+        "notEmbarrassed": 3
+      },
+      "at": "2026-12-15T05:56:26.652Z",
+      "bodyHash": "sha256:d8ec35be043936ae364bb55283d3cfd5b0e2c211eff7c2a3a594bb6eed38f74e",
+      "sig": "5c39e441344cc3b08af67022767aa9fedbcdb8ee3b34f0ad20423d7233ace671"
+    }
+  }
 }
