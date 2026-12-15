@@ -25,7 +25,39 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 103
+
+## Taylor Swift Makes 2027 Oscars Shortlist for Academy Award Consideration
+
+- first seen: 2026-12-15 23:08 UTC | category: music | importance: 8
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has been shortlisted for the 2027 Oscars, bringing her closer to potential Academy Award recognition. This marks a significant milestone in her career as she vies for an prestigious award in the film industry.
+- sources:
+  - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16371983/Oscars-2027-shortlists-Taylor-Swift-nominees.html
+
+## Taylor Swift's Song for Toy Story 5 Boosts Oscar Nomination Prospects
+
+- first seen: 2026-12-15 23:08 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's involvement with a song for Toy Story 5 is seen as potentially enhancing her chances for an Oscar nomination. The recognition could reflect her continued influence in the music and film industries.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swifts-song-toy-story-194844197.html
+
+## Taylor Swift's Birthday Outfit Sparks Mixed Reactions Among Fans
+
+- first seen: 2026-12-15 23:08 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Fans are split on the meaning behind Taylor Swift's birthday look, with some speculating it could hint at a new music release or a personal milestone. The outfit has generated significant discussion online regarding its implications.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/taylor-swifts-birthday-look-baby-new-music/
+
+## Travis Kelce Remains Silent on Comment Related to Taylor Swift Pregnancy Rumors
+
+- first seen: 2026-12-15 23:08 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce has sparked speculation regarding Taylor Swift's potential pregnancy due to his silence on a viral comment. The lack of response from Kelce has fueled ongoing rumors among fans and media.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-fuels-taylor-swift-224500310.html
 
 ## Oscar Shortlists Include Taylor Swift Among Other Films
 
@@ -62,14 +94,6 @@ Stories: 99
 - sources:
   - [established] People — https://people.com/taylor-swift-makes-2027-oscars-shortlist-best-original-song-12378385
 
-## Taylor Swift Facing Another Lawsuit Over Trademark Issues
-
-- first seen: 2026-12-15 20:14 UTC | category: business | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: A new lawsuit has been filed against Taylor Swift by a rival claiming trademark infringement over her recent posts. The lawsuit adds to the ongoing legal challenges Swift faces related to the 'Showgirl' trademark.
-- sources:
-  - [unverified] Bloomberg Law News — https://news.bloomberglaw.com/california-brief/taylor-swift-sued-again-by-showgirl-trademark-rival-over-posts
-
 ## Taylor Swift's 'La Bola Negra' Makes Oscar Shortlist for Original Song
 
 - first seen: 2026-12-15 20:14 UTC | category: music | importance: 7
@@ -85,6 +109,15 @@ Stories: 99
 - summary: Jason Isbell's presence at Taylor Swift's birthday dinner has led fans to speculate about potential meanings related to her upcoming projects, particularly TS13. The fan theories have generated significant buzz online.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74711613/taylor-swift-jason-isbell-collaboration-rumors/
+
+## Taylor Swift Facing Another Lawsuit Over Trademark Issues
+
+- first seen: 2026-12-15 20:14 UTC | category: business | importance: 7
+- verification_status: corroborated | source_count: 2
+- summary: A new lawsuit has been filed against Taylor Swift by a rival claiming trademark infringement over her recent posts. The lawsuit adds to the ongoing legal challenges Swift faces related to the 'Showgirl' trademark.
+- sources:
+  - [established] Billboard — https://www.billboard.com/pro/taylor-swift-life-of-a-showgirl-trademark-feud-new-lawsuit/
+  - [unverified] Bloomberg Law News — https://news.bloomberglaw.com/california-brief/taylor-swift-sued-again-by-showgirl-trademark-rival-over-posts
 
 ## Showgirl Files Lawsuit Against Taylor Swift
 
@@ -185,10 +218,11 @@ Stories: 99
 ## Details from Taylor Swift's 37th Birthday Dinner with Guests
 
 - first seen: 2026-12-15 08:00 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift celebrated her 37th birthday with a dinner that featured two unexpected guests. The event highlights the singer's circle and social interactions as she marked the occasion.
 - sources:
   - [unverified] ELLE Australia — https://www.elle.com.au/culture/celebrity/taylor-swift-birthday-dinner-guests/
+  - [unverified] Red Carpet Fashion Awards — https://www.redcarpet-fashionawards.com/2026/12/15/what-taylor-swift-and-her-celebrity-friends-wore-to-her-37th-birthday-dinner/
 
 ## Notable Pop Culture Highlights of 2026 Discussed
 
