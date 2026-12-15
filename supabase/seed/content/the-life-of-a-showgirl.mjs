@@ -19836,6 +19836,128 @@ export default {
         ],
       },
     },
+    {
+      // Content Shift, Vault Run 2026-12-15 (intake #7638). Billboard was read
+      // directly and embeds this episode; the upload is oEmbed-verified (200,
+      // author "New Heights", allowlisted). Left out: the Yahoo/Cosmopolitan
+      // rehashes of the same cycle, which this run did not read.
+      slug: 'showgirl-travis-kelce-taylor-yells-at-refs-new-heights',
+      year: 2026,
+      month: 12,
+      day: 9,
+      publishedOn: '2026-12-15',
+      category: 'relationship',
+      relatedIds: ['moment:vault-tloas-taylor-returns-to-arrowhead-for-the-chiefs-season-opener-wit'],
+      title: '"That wasn\'t a f—king hold!": Travis says Taylor yells at the refs now',
+      snippet:
+        'On New Heights with guest 50 Cent, Travis said Taylor went from not knowing what a first down was to disputing calls from the stands.',
+      sourceUrl: 'https://www.youtube.com/watch?v=60epN3cyKr4',
+      thumbnailUrl: null,
+      // oEmbed verified 2026-12-15: HTTP 200, title as below, author_name
+      // "New Heights" (allowlisted channel). The same id Billboard embeds.
+      video: {
+        youtubeId: '60epN3cyKr4',
+        title: 'Air Kenny, Sending a Nude and Ruining 50 Cent’s Good Guy Act | 215',
+      },
+      moment: {
+        context:
+          'On the New Heights episode posted Wednesday, Dec. 9, Travis told guest 50 Cent how far Taylor has come as a football fan. "My wife had no idea what a first down was when we first started talking," he said, laughing. "I was fortunate that she was a quick learner in figuring out the game."\n\nNow, he said, "she knows everything," and she takes the calls personally. "[If] she feels like we\'re getting shafted by the refs, she\'s like, \'That wasn\'t a f—king hold! That was a catch! I don\'t know what they\'re watching.\'" It\'s the next chapter of a running story. When Tom Cruise was on the show in September, Travis said she used to think the two teams "were basically out there boxing each other on the field." Now she spots the flags coming in herself.',
+        sources: [
+          {
+            outlet: 'New Heights (YouTube)',
+            url: 'https://www.youtube.com/watch?v=60epN3cyKr4',
+            source_title: 'Air Kenny, Sending a Nude and Ruining 50 Cent’s Good Guy Act | 215',
+            publisher: 'New Heights official YouTube channel',
+            source_type: 'official',
+            accessed_at: '2026-12-15',
+            reliability_score: 5,
+            notes: 'The episode itself, oEmbed-verified on the show\'s channel; the same video Billboard embeds in its write-up.',
+          },
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/music-news/travis-kelce-taylor-swift-yells-refs-chiefs-games-1236400151/',
+            source_title: 'Travis Kelce Says Taylor Swift Yells at Refs During Chiefs Games: \'She\'s Like, \'That Wasn\'t a F–king Hold!\'',
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-15',
+            reliability_score: 4,
+            notes:
+              'By Hannah Dailey, Dec. 9, 2026; read directly. Primary for the Wednesday Dec. 9 posting, guest 50 Cent, every Kelce quote, and the earlier Tom Cruise-episode "boxing" line.',
+          },
+          {
+            outlet: 'Sports Illustrated',
+            url: 'https://www.si.com/onsi/athlete-lifestyle/travis-kelce-reveals-what-taylor-swift-really-says-while-watching-chiefs-games',
+            source_title: 'Travis Kelce Reveals What Taylor Swift Really Says While Watching Chiefs Games',
+            publisher: 'Sports Illustrated',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-15',
+            reliability_score: 4,
+            notes:
+              'By Maggie MacKenzie, Dec. 10, 2026; read directly. Independently confirms the Wednesday Dec. 9 episode, the 50 Cent conversation, the first-down quote and the "hold" / "that was a catch" quote.',
+          },
+        ],
+      },
+    },
+    {
+      // Content Shift, Vault Run 2026-12-15 (intake #7795). Harper's Bazaar
+      // and Billboard were both read directly. The restaurant is a documented
+      // past event she has left (L2, privacy-redlines.md). Left out: a
+      // longtime friend who is a private individual, the jewelry prices and
+      // eyeliner (People/WWD, not read this run), and all pregnancy chatter
+      // around the day (Never-OK). Every photo of the night is agency-owned,
+      // so the visual is a dated Commons reference photo of Karlie Kloss.
+      slug: 'showgirl-37th-birthday-dinner-waverly-inn-og-squad',
+      year: 2026,
+      month: 12,
+      day: 13,
+      publishedOn: '2026-12-15',
+      category: 'sighting',
+      title: 'The squad, reunited: Taylor\'s 37th birthday dinner in the West Village',
+      snippet:
+        'Karlie Kloss, Gigi Hadid, Cara Delevingne and Lena Dunham joined Taylor at the Waverly Inn on her birthday, with Sabrina Carpenter and Jack Antonoff at the table too.',
+      sourceUrl: 'https://www.harpersbazaar.com/celebrity/latest/a74696119/taylor-swift-37th-birthday-dinner-nyc-friend-group-photos/',
+      thumbnailUrl: null,
+      moment: {
+        context:
+          'Taylor spent the evening of her 37th birthday, Sunday, Dec. 13, at dinner with friends at the Waverly Inn in New York\'s West Village, and the guest list read like 2014. Cara Delevingne, Gigi Hadid and Lena Dunham were there, and so was Karlie Kloss, with her husband Joshua Kushner. Kloss had already turned up at the wedding at Madison Square Garden and at a Chiefs game with Taylor in November, after years of rumors about a rift. Newer friends came too: Jack Antonoff, Sabrina Carpenter and podcaster Owen Thiele.\n\nTaylor wore a pale-blue Prada minidress with teal beading at the hem, a baby-blue diamond necklace, metallic Aquazzura mules and long De Beers diamond earrings, under an ivory bouclé Sentaler wrap coat. Carpenter matched her in her own blue minidress and long coat. It was Taylor\'s first night out in New York since a run of Los Angeles industry events for the "I Knew It, I Knew You" Oscar campaign.',
+        // Downloaded and viewed 2026-12-15: HTTP 200, image/jpeg, 960px.
+        // Commons "Karlie Kloss (47541292642) (cropped).jpg" (Erik Drost,
+        // April 2019): Kloss, head and shoulders, in a black top.
+        photos: [
+          {
+            url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Karlie_Kloss_%2847541292642%29_%28cropped%29.jpg/960px-Karlie_Kloss_%2847541292642%29_%28cropped%29.jpg',
+            credit: 'Erik Drost, CC BY 2.0, via Wikimedia Commons',
+            caption: 'Reference image: Karlie Kloss in April 2019, not from the Dec. 13, 2026 birthday dinner.',
+            kind: 'reference',
+            focalPoint: '50% 25%',
+          },
+        ],
+        sources: [
+          {
+            outlet: "Harper's Bazaar",
+            url: 'https://www.harpersbazaar.com/celebrity/latest/a74696119/taylor-swift-37th-birthday-dinner-nyc-friend-group-photos/',
+            source_title: 'Taylor Swift Reunites With Her Posse for an Intimate, Starry 37th Birthday Dinner',
+            publisher: "Harper's Bazaar",
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-15',
+            reliability_score: 4,
+            notes:
+              'By Rosa Sanchez, Dec. 14, 2026; read directly. Primary for the Sunday Dec. 13 dinner at the Waverly Inn in the West Village, the guest list, Kloss\'s earlier surprise appearance at the MSG wedding, and every outfit detail (Prada dress with teal beading, necklace, Aquazzura mules, De Beers earrings, Sentaler coat, Carpenter\'s matching blue look).',
+          },
+          {
+            outlet: 'Billboard',
+            url: 'https://www.billboard.com/music/music-news/taylor-swift-spends-37th-birthday-karlie-kloss-og-squad-1236406027/',
+            source_title: "Taylor Swift Reunites With Karlie Kloss & More O.G. 'Squad' Members for 37th Birthday Dinner in NYC",
+            publisher: 'Billboard',
+            source_type: 'reputable_press',
+            accessed_at: '2026-12-15',
+            reliability_score: 4,
+            notes:
+              'By Hannah Dailey, Dec. 14, 2026; read directly. Independently confirms the Waverly Inn dinner and guests, and primary for the November Chiefs-game reunion with Kloss after the rumored rift, the "squad" circa 2014 framing, and this being her first NYC outing since the Los Angeles industry events.',
+          },
+        ],
+      },
+    },
     // NOTE (2026-09-06, t_187359e9 — founder escalation): a
     // 'florida-orchestra-taylor-swift-symphony-era-mahaffey' moment dated
     // 2026-09-12 was authored here on 2026-09-06 (PR #3910/#3906) — SIX DAYS
