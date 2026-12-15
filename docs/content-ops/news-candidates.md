@@ -27,13 +27,22 @@ so far".
 
 Stories: 99
 
+## Oscar Shortlists Include Taylor Swift Among Other Films
+
+- first seen: 2026-12-15 22:08 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: The Oscar shortlists have been announced, featuring notable entries such as Taylor Swift alongside titles like 'Digger' and 'Dune: Part Three'. The announcement highlights significant films in contention for the awards.
+- sources:
+  - [unverified] U.S. News & World Report — https://www.usnews.com/news/entertainment/articles/2026-12-15/oscar-shortlists-feature-digger-dune-part-three-taylor-swift-and-a-lot-of-the-odyssey
+
 ## Taylor Swift and 'The Odyssey' Recognized in Oscar Shortlists
 
 - first seen: 2026-12-15 21:13 UTC | category: music | importance: 7
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift's work has been acknowledged alongside 'The Odyssey' in the latest Oscar shortlists, as reported by The New York Times. This recognition highlights her contribution to the music and film industry.
 - sources:
   - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/15/movies/oscar-shortlist-odyssey-taylor-swift.html
+  - [unverified] WTOP News — https://wtop.com/national/2026/12/oscar-shortlists-feature-digger-dune-part-three-taylor-swift-and-a-lot-of-the-odyssey/
 
 ## 2027 Oscars Song Shortlist Includes Taylor Swift and Others
 
@@ -836,11 +845,3 @@ Stories: 99
 - summary: Taylor Swift made a notable appearance at Brittany Mahomes' Christmas party, attracting attention amid ongoing pregnancy rumors. The event highlighted her presence and engagement in social settings.
 - sources:
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-steals--show-brittany-mahomes-christmas-party-amid-pregnancy-rumors
-
-## Discussion Highlights Jay-Z's Power Compared to Taylor Swift
-
-- first seen: 2026-12-12 21:37 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A professor discusses the differences in power dynamics between Jay-Z and Taylor Swift, suggesting that fans may be conflating fame with actual control within the music industry.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/professor-says-jay-z-more-211551281.html
