@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 94
+Stories: 95
+
+## Showgirl Files Lawsuit Against Taylor Swift
+
+- first seen: 2026-12-15 19:13 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: A Las Vegas showgirl has filed a new lawsuit against Taylor Swift. The details of the lawsuit have not been disclosed in the report.
+- sources:
+  - [established] Reuters — https://www.reuters.com/legal/litigation/las-vegas-showgirl-files-new-lawsuit-against-taylor-swift-2026-12-15/
 
 ## Taylor Swift Discusses Handling Criticism
 
