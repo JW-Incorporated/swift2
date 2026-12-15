@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 93
+Stories: 95
+
+## Celebrities Including Taylor Swift Seen at Restaurants
+
+- first seen: 2026-12-15 09:56 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift and Oprah were recently spotted dining at various restaurants, highlighting the presence of celebrities in the dining scene this week. The sightings have garnered attention from fans and media alike.
+- sources:
+  - [unverified] Centre Daily Times — https://www.centredaily.com/entertainment/article318560207.html
+
+## Taylor Swift Seen Dining Out with Other Celebrities
+
+- first seen: 2026-12-15 09:56 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was spotted at a restaurant this week along with fellow celebrity Oprah. This occasion highlights the common practice of celebrities dining out publicly.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/story/food/dining/restaurants/2026/12/15/taylor-swift-oprah-among-celebrities-seen-at-us-restaurants-this-week/93231867007/
 
 ## Details from Taylor Swift's 37th Birthday Dinner with Guests
 
