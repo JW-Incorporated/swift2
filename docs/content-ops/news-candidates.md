@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 93
+Stories: 92
+
+## Taylor Swift Stuns in $10K Dress at 37th Birthday Celebration
+
+- first seen: 2026-12-15 03:06 UTC | category: fashion | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift showcased a stunning $10,000 blue dress at her star-studded 37th birthday bash, celebrating with friends and celebrities. The event highlighted Swift's style and presence in the entertainment industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-wows-10k-blue-180922179.html
 
 ## Taylor Swift Showcases 'Fairy Dust' Nails for the Holidays
 
@@ -783,19 +791,3 @@ Stories: 93
 - summary: Taylor Swift was seen wearing a form-fitting minidress at the Chiefs' WAGS Christmas party. The appearance highlights her fashionable style during public events.
 - sources:
   - [unverified] HELLO! — https://www.hellomagazine.com/fashion/940511/taylor-swift-rocks-form-fitting-minidress-for-chiefs-wags-christmas-party/
-
-## Taylor Swift's Prada Dress Inspires Holiday Party Outfit Ideas
-
-- first seen: 2026-12-12 02:16 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen wearing a Prada dress that has been highlighted as an ideal choice for holiday parties. The outfit is expected to inspire many fans looking for stylish festive attire.
-- sources:
-  - [unverified] Grazia — https://graziamagazine.com/us/articles/taylor-swift-prada-bib-dress-randy-newman/
-
-## Taylor Swift Seen in Minidress at Brittany Mahomes' Christmas Party
-
-- first seen: 2026-12-12 02:16 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted wearing a form-fitting minidress while attending Brittany Mahomes' Christmas party. The sighting showcases Swift's fashion choice for the festive occasion.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-attends-brittany-mahomes-005845467.html
