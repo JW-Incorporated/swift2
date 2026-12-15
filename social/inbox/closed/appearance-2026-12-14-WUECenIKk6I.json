@@ -5,7 +5,7 @@
   "lane": "appearance",
   "createdAt": "2026-12-14T04:34:17.343Z",
   "deadline": "2026-12-16T04:34:17.343Z",
-  "status": "open",
+  "status": "declined",
   "facts": {
     "channelName": "The Tonight Show Starring Jimmy Fallon",
     "videoTitle": "#TaylorSwift talks about growing up on a Christmas tree farm! 🎄 #FallonFlashback",
@@ -17,5 +17,6 @@
   "links": {
     "pr": null,
     "issue": 7737
-  }
+  },
+  "declinedReason": "Tagged #FallonFlashback, an archive clip rather than a new appearance, so it fails the timely floor (needs 4)."
 }
