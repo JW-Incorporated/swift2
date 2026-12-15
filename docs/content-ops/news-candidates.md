@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 94
+Stories: 93
 
 ## Taylor Swift Showcases 'Fairy Dust' Nails for the Holidays
 
@@ -799,11 +799,3 @@ Stories: 94
 - summary: Taylor Swift was spotted wearing a form-fitting minidress while attending Brittany Mahomes' Christmas party. The sighting showcases Swift's fashion choice for the festive occasion.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-attends-brittany-mahomes-005845467.html
-
-## Taylor Swift Spotted at Brittany Mahomes' Christmas Party
-
-- first seen: 2026-12-12 01:16 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 0
-- summary: Taylor Swift was seen attending Brittany Mahomes' WAG Christmas party, which has sparked rumors about her possible pregnancy. The appearance at the event has caught the attention of fans and media alike.
-- sources:
-  - [unverified] TMZ — https://news.google.com/rss/articles/CBMihgFBVV95cUxNbXVpRGxCdV9UN3ZQV0VBZUE2WGRxNlRFSVpGZXFkTGoyYVU0WFloMFFBTkhvN1RJekMyOEs4OHNGdkxzT3g0RVQ0SjhpMFozR0hfT2NLQm03dHVreVBIaHpqOUVsR1NEQTFCTUZsWlF3TGN2NXVGRTNRQ1U1MjhaMXQtbm1pQQ?oc=5
