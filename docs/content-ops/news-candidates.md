@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 97
+Stories: 94
 
 ## Taylor Swift Showcases 'Fairy Dust' Nails for the Holidays
 
@@ -807,27 +807,3 @@ Stories: 97
 - summary: Taylor Swift was seen attending Brittany Mahomes' WAG Christmas party, which has sparked rumors about her possible pregnancy. The appearance at the event has caught the attention of fans and media alike.
 - sources:
   - [unverified] TMZ — https://news.google.com/rss/articles/CBMihgFBVV95cUxNbXVpRGxCdV9UN3ZQV0VBZUE2WGRxNlRFSVpGZXFkTGoyYVU0WFloMFFBTkhvN1RJekMyOEs4OHNGdkxzT3g0RVQ0SjhpMFozR0hfT2NLQm03dHVreVBIaHpqOUVsR1NEQTFCTUZsWlF3TGN2NXVGRTNRQ1U1MjhaMXQtbm1pQQ?oc=5
-
-## Taylor Swift and Selena Gomez Sport Sleek Neckline Dresses for Winter
-
-- first seen: 2026-12-11 23:16 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift and Selena Gomez were spotted wearing stylish dresses featuring an ultra-sleek neckline, perfect for winter weddings. The fashion choice highlights seasonal trends in formal attire.
-- sources:
-  - [established] People — https://people.com/taylor-swift-selena-gomez-high-neck-dress-amazon-december-2026-12266271
-
-## Travis Kelce Discusses Taylor Swift's Pregnancy Rumors
-
-- first seen: 2026-12-11 23:16 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce has shared his thoughts regarding rumors about Taylor Swift's pregnancy. The comments come amidst ongoing public interest in their relationship and personal lives.
-- sources:
-  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235104271/travis-kelce-addresses-taylor-swift-pregnancy-rumors/
-
-## Critics Weigh In on Taylor Swift's Dress at Holiday Dinner Event
-
-- first seen: 2026-12-11 23:16 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Fashion critics have responded to Taylor Swift's bib mini dress, describing it as 'ill-fitting' and 'wrinkly' during a holiday dinner event. Opinions on her choice of outfit have sparked discussions in the fashion community.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/fashion-critics-react-taylor-swifts-135337501.html
