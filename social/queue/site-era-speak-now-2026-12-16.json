@@ -1,0 +1,60 @@
+{
+  "mediaKind": "reel",
+  "reelId": "site-era-speak-now-2026-12-16",
+  "format": "site-cut",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-16T20:00:00Z",
+  "title": "Site cut: site era speak now",
+  "body": "cream lace and a banjo for Mean is my entire personality now\nnine costume changes on the speak now tour and this one wins easily\n\nunofficial, fan-made video #taylorswift",
+  "media": [
+    "/social/library/reels/site-era-speak-now-2026-12-16.jpg"
+  ],
+  "video": {
+    "sha256": "fb3c3a5d797a16777d0d2d3bdd50f05070778e5c633a96f4edf0efa60b159672",
+    "bytes": 7965129,
+    "durationSec": 16,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "bring back the high-waisted shorts",
+    "you zoomed in, right?",
+    "still defending Speak Now",
+    "the details, though",
+    "did i get it right?",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-speak-now-high-waisted-shorts-become-a-recurring-signature",
+    "vault-speak-now-the-speak-now-world-tour-opens-in-singapore",
+    "vault-speak-now-billboards-youngest-ever-woman-of-the-year"
+  ],
+  "campaign": "reel:site-cut",
+  "why": "Made by the reel planner: site-cut, told as \"era: face, looks, hero, story\".",
+  "madeWith": {
+    "structure": "era",
+    "order": "face, looks, hero, story",
+    "opening": "era-face",
+    "mood": "bank.sunny-strum",
+    "track": "bank.sunny-strum.28",
+    "feeling": 15,
+    "ask": 6,
+    "sign": 77,
+    "question": 958,
+    "eras": [
+      "speak-now"
+    ]
+  },
+  "captionBy": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-15T05:53:21.183Z",
+    "tries": 1,
+    "bodyHash": "sha256:a2041a9ff462e121a0c7b2023b7723ab258c1024aa1d774e0d259f41ddeae7a2"
+  },
+  "madeBy": "planner"
+}
