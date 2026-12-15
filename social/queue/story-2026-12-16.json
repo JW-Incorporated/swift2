@@ -1,0 +1,36 @@
+{
+  "mediaKind": "story",
+  "pieceId": "story-2026-12-16",
+  "targets": [
+    "instagram"
+  ],
+  "timing": "dated",
+  "scheduledAt": "2026-12-16T08:00:00.000Z",
+  "expiresAt": "2026-12-17T00:00:00.000Z",
+  "body": "This or that. Draw one right now: the banjo or the bathtub? Speak Now or The Life of a Showgirl. Reply with your pick",
+  "why": "The format planner found no story for this day and asks a question.",
+  "media": [
+    "/social/library/stories/story-2026-12-16.jpg"
+  ],
+  "altText": [
+    "Slide in the colors of the Speak Now era. It reads: This or that. Draw one right now: the banjo or the bathtub? Speak Now or The Life of a Showgirl. Reply with your pick"
+  ],
+  "slides": [
+    {
+      "kind": "pick",
+      "label": "This or that",
+      "eraId": "speak-now",
+      "otherEraId": "tloas",
+      "title": "Draw one right now: the banjo or the bathtub?",
+      "options": [
+        "Speak Now",
+        "The Life of a Showgirl"
+      ],
+      "note": "Reply with your pick",
+      "sha256": "870a30e9053679ca1681340d57bb9e6b746d097302b7e8b99dd65edf1c23ae04",
+      "bytes": 339563
+    }
+  ],
+  "sources": [],
+  "madeBy": "planner"
+}
