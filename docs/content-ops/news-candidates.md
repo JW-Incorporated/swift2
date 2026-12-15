@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 95
+Stories: 96
+
+## Gretchen Wilson Commends Taylor Swift's Poise and Grace
+
+- first seen: 2026-12-15 16:13 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Gretchen Wilson has publicly praised Taylor Swift for her poise and grace, highlighting the positive attributes of the pop star. This commendation reflects Swift's impact and reputation in the music industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/news/videos/gretchen-wilson-praises-taylor-swifts-154114684.html
+
+## Taylor Swift and Oprah Seen Dining at Local Restaurants
+
+- first seen: 2026-12-15 16:13 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: This week, Taylor Swift and Oprah were among the celebrities spotted at various restaurants, highlighting their public appearances. Details on the specific locations or occasions were not provided in the report.
+- sources:
+  - [unverified] Belleville News-Democrat — https://www.bnd.com/entertainment/article318560207.html
 
 ## Taylor Swift Featured in Discussion of Travis Kelce's Career Achievement
 
@@ -802,11 +818,3 @@ Stories: 95
 - summary: A birthday celebration for Taylor Swift is taking place this weekend at the Rock & Roll Hall of Fame in Cleveland. Fans can look forward to an exciting event honoring the artist.
 - sources:
   - [unverified] WKYC — https://www.wkyc.com/article/entertainment/music/rock-hall/taylor-swift-cleveland-rock-and-roll-hall-of-fame-birthday-celebration/95-9ff0db2e-63b9-4846-8430-0f1fb0c4040d
-
-## Taylor Swift Discussed in Context of Narcissistic Abuse
-
-- first seen: 2026-12-12 16:11 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A Psychology Today article explores the insights Taylor Swift provides regarding narcissistic abuse. The piece analyzes her perspective and its relevance to mental health discussions.
-- sources:
-  - [unverified] Psychology Today — https://www.psychologytoday.com/us/blog/the-mental-mosaic/202612/patient-zero-what-taylor-swift-gets-right-about-narcissistic-abuse
