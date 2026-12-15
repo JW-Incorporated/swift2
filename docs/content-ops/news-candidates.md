@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 92
+Stories: 94
+
+## Taylor Swift Discusses Handling Criticism
+
+- first seen: 2026-12-15 18:13 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent discussion, Taylor Swift shared her thoughts on managing criticism, emphasizing that developing thicker skin is not the best approach. Her insights offer a perspective on emotional resilience and dealing with public scrutiny.
+- sources:
+  - [unverified] Inc.com — https://www.inc.com/colleen-batchelder/taylor-swift-criticism-thicker-skin/91451350
+
+## Details of Taylor Swift's $10,000 Prada Birthday Dress Revealed
+
+- first seen: 2026-12-15 18:13 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article discusses the specifics behind Taylor Swift's $10,000 Prada dress she wore for her birthday. Insights into the design and details of the dress are shared.
+- sources:
+  - [unverified] Holler Country — https://holler.country/news/breaking/behind-the-details-of-taylor-swifts-10000-prada-birthday-dress
 
 ## Gretchen Wilson Commends Taylor Swift's Poise and Grace
 
@@ -43,14 +59,6 @@ Stories: 92
 - sources:
   - [unverified] Belleville News-Democrat — https://www.bnd.com/entertainment/article318560207.html
 
-## Taylor Swift Featured in Discussion of Travis Kelce's Career Achievement
-
-- first seen: 2026-12-15 15:13 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is highlighted as a significant topic in conversations surrounding Travis Kelce's latest career milestone. This connection has garnered attention within the sports community and beyond.
-- sources:
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-becomes-talking-point-135225661.html
-
 ## Gigi Hadid Seen with Card from Taylor Swift's Birthday Party
 
 - first seen: 2026-12-15 15:13 UTC | category: sighting | importance: 5
@@ -58,6 +66,14 @@ Stories: 92
 - summary: Gigi Hadid was observed carrying a hand-drawn card that originated from Taylor Swift's birthday celebration.
 - sources:
   - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74707344/gigi-hadid-taylor-swift-birthday-card/
+
+## Taylor Swift Featured in Discussion of Travis Kelce's Career Achievement
+
+- first seen: 2026-12-15 15:13 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is highlighted as a significant topic in conversations surrounding Travis Kelce's latest career milestone. This connection has garnered attention within the sports community and beyond.
+- sources:
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-becomes-talking-point-135225661.html
 
 ## Taylor Swift Adds Bow to Birthday Outfit, Sparking Easter Egg Speculation
 
