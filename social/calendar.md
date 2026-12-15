@@ -6,9 +6,14 @@ these slots into `social/queue/`. Nothing else may edit this file — the drafte
 reading its own assignment and then rewriting it is exactly the loop this
 replaces.
 
-Strategy: `docs/marketing/social-strategy.md`. **Covers 2026-12-07 → 2026-12-20.**
-Written by Tree's weekly run of 2026-12-07 (a Monday, on schedule). Not the last
-run of December — the monthly review lands on **2026-12-28**.
+Strategy: `docs/marketing/social-strategy.md`. **Covers 2026-12-15 → 2026-12-28.**
+Written by Tree's weekly run of **2026-12-15, a Tuesday — one day late, because
+the Monday 12-14 run never fired at all** (no `routine-tree-weekly-plan` run
+exists between 12-07T23:25Z and 12-15T07:08Z). Nothing went dark: the 12-07
+calendar covered through 12-20 and all seven of its remaining beats shipped. That
+is the 14-day window doing the exact job it exists for, and it is the only reason
+a missed Monday cost nothing. Not the last run of December — the monthly review
+lands on **2026-12-28**.
 
 **This file ships alone** (strategy §2, "How the calendar ships — one PR, exactly
 two files"). Its PR touches only `social/calendar.md` and
@@ -17,9 +22,13 @@ never merged, and cost the account eight dark days.
 
 **No photo table, by design (W8, 2026-09-30).** The daily pre-compute
 (`scripts/social/prepare-draft-inputs.mjs`) hands each beat a never-used,
-Instagram-sized photo from the full ledger. An era is named below **only** where
-the subject is genuinely era-themed and that era has ≥3 never-used photos;
-everywhere else the pre-compute picks.
+Instagram-sized photo from the full ledger, ranked by how many words of the
+beat's own heading and section text appear in the candidate's `altText` (#7516).
+So the headings and bodies below deliberately carry the library's own vocabulary
+— era names, venues, `concert`, `acoustic`, years — **and a drafter rewriting a
+heading changes which photograph it gets. Leave them alone.** An era is named
+below **only** where the subject is genuinely era-themed and that era has ≥3
+never-used photos; everywhere else the pre-compute picks.
 
 **Text-only X posts are BANNED** (owner, 2026-10-30; hard-gated by
 `check-drafts.mjs`). Every beat is one IG + X pair on ONE image. No image, no
@@ -27,32 +36,30 @@ post — pick a different subject or skip the slot.
 
 ---
 
-## 🕐 Read this before you draft anything — three things changed on 2026-12-07
+## 🕐 Read this before you draft anything — two things changed on 2026-12-15
 
-1. **Experiment 02b is CLOSED, so there are no variant days and no draft-ahead
-   beats in this window.** Every beat below is **`22:00Z`** and is drafted by
-   **its own day's 11:00Z run**. The close landed in strategy §3 this morning
-   (PR [#7511](https://github.com/JW-Incorporated/swift2/pull/7511), answering
-   Marjorie's ask [#7509](https://github.com/JW-Incorporated/swift2/issues/7509))
-   as **outcome 2**: eight consecutive on-time December Instagram posts across
-   three different hours — `16:00Z`, `17:00Z`, `22:00Z` — all read `reach 0,
-   views 0`, so the hour is not the lever. Do not reinstate a `16:00Z` arm, do
-   not write an `experiment` object on anything in this window, and do not
-   draft a beat a day early.
-2. **The photo pick now reads your beat's own words** (PR
-   [#7516](https://github.com/JW-Incorporated/swift2/pull/7516), merged
-   2026-12-07, answering this desk's ask #7244). `assignBeatPhotos` ranks
-   candidates by how many words of the beat's heading and section text appear in
-   a photo's own `altText`, between the calendar's era hint and the old
-   era/id order. So the headings and bodies below are written with the library's
-   own vocabulary in them — era names, venue names, `concert`, `acoustic`,
-   years — **on purpose**, and a drafter rewriting a heading changes which
-   photograph it gets. Leave them alone.
-3. **The cascade breaker held, and it is the reason this week shipped 10 pairs.**
-   Both halves of it stay binding: **never two planned items on one UTC day**
-   (one news extra is allowed, ≥120 min apart, §1(e2)), and **a day that already
-   shows a planned post in `social/posted/` is NOT drafted** — the spilled item
-   is that day's post, recorded as covered-by-spill in the run's PR body.
+1. **Reels, carousels and daily stories are LIVE, and not one of them is yours.**
+   The owner switched them on 2026-12-14 (`docs/decisions.md`, #7769;
+   `SOCIAL_VIDEO_ENABLED` / `SOCIAL_CAROUSEL_ENABLED` / `SOCIAL_STORIES_ENABLED`
+   all `true` in `docs/ops/switch-ledger.md`), and `media.allowedKinds` in
+   `social/strategy-params.json` now lists `reel`, `carousel` and `story`. They
+   are chosen, written, drawn and judged by **`social-format-planner.yml` and
+   `social-reel-planner.yml`**, each opening its own draft PR — *"the calendar is
+   data; nothing queues it"* (decision 2026-12-14). **So: never plan one here,
+   never draft one, and never count one as a beat.** Every slot below is still
+   one IG + X photo pair, because the photo lane is the lane this file owns. The
+   caps live beside yours in `strategy-params.json` (`reels` 4/week, `carousels`
+   1/week, `stories` 5/week) purely so nobody has to go looking.
+2. **Experiment 02b's falsifier has been answered, and the close is now
+   confirmed rather than merely un-falsified.** The 12-07 ledger left exactly one
+   number outstanding: `launch:news-surface:day4`, the last `16:00Z` variant arm,
+   posted `12-07T16:31Z`. Its metrics row landed on 12-14T02:23Z and reads
+   **`reach 0, views 0`** (`social/metrics/posts/2026-12/`). Non-zero there was
+   the single condition that re-opened the hour; it is zero, so **outcome 2
+   stands: the hour is not the lever.** Every one of the **21** December
+   Instagram posts with a metrics row reads `reach 0, views 0`, across `16:00Z`,
+   `17:00Z` and `22:00Z` alike. Do not reinstate a `16:00Z` arm and do not write
+   an `experiment` object on anything in this window.
 
 ### Rule A — the feeling opens, the detail follows (strategy §1(e) Rule 5)
 
@@ -61,6 +68,20 @@ number, no quote, no outlet name, no song title in quotes. The one concrete,
 sourced detail arrives in sentence two or later. Rule 5's eight hook shapes are
 shapes for the *detail*, never for the first sentence. A bare date-stamp bolted
 to the front of a real feeling is still a Rule A failure.
+
+**It broke once this fortnight, and it is worth naming because it broke in the
+one slot that had the most room to be good.** 12-14's Runway hero
+(`thread:fashion:single-best-item:2026-12-hero-etro-grammys`) opens on
+Instagram with *"March 14, 2021, and the purple…"* — a bare date-stamp, in the
+first three words, on a beat whose own calendar entry said in so many words
+*"first sentence is the covetousness, in first person"* and whose ledger listed
+*"any bare date-stamp"* off the menu. Nothing caught it: no checker enforces Rule
+A, the independent judge passed the caption, and the date is genuinely the
+detail that makes the post. It is a single miss out of 26 items and the fix is
+one sentence of re-ordering, not a new mechanism — so it is carried as a
+direction on every beat below rather than minted into a lesson (it is this
+desk's own read of its own output, not founder feedback, and inventing a rule
+from it would be inventing feedback).
 
 ### Rule B — news off a reserve is an extra post (strategy §1(e2), 2026-12-04, #7433)
 
@@ -71,8 +92,10 @@ named fallback is the no-news branch. **Every other planned beat is drafted as
 planned and is never displaced for news.** News that arrives off a reserve goes
 out as an extra post from the same-day event run (`extraSlot: "news"`, one per
 platform per UTC day on top of the planned post, 120 minutes from any other
-item). It worked three times this week — 12-04, 12-06 and 12-07 each carried a
-planned pair and a news extra, and nothing crossed midnight.
+item). **It carried the whole fortnight:** six of the thirteen pairs shipped
+12-08 → 12-14 were news extras (MFA 12-08, Patient Zero/Australia 12-09, Academy
+luncheon 12-10, Carly Simon 12-11, Randy Newman 12-12, her birthday wish 12-14)
+and **not one planned beat was displaced and not one item crossed midnight.**
 
 The gates do not move: a news draft still clears `timely` ≥4, `total` ≥21, the
 judge's four floors and `check-drafts`. Two failed passes and the day takes its
@@ -84,34 +107,37 @@ planned subject — the branch, not a preference.
 > different sentence** — not the Instagram opener with different punctuation.
 > Different first three words, minimum.
 
-**It held on all ten pairs this week**, a third consecutive clean fortnight on
-this rule (strategy §2's sibling rule, PR #7101). No checker enforces it yet —
+**It held on all thirteen pairs this fortnight**, a fourth consecutive clean
+fortnight (strategy §2's sibling rule, PR #7101). No checker enforces it yet —
 ask [#6539](https://github.com/JW-Incorporated/swift2/issues/6539) is open since
 11-02 — so the beat text stays the enforcement. Restate it in every pair's `why`.
 
 ### Rule D — the link's `utm_campaign` is the campaign family, pasted (Rule 6a)
 
 Take the item's own `campaign`, cut at the first `:`, paste that and nothing
-else. `heartbeat:event-news:golden-globes-best-song-2026-12-07` is tagged
+else. `heartbeat:event-news:randy-newman-scl-award-2026-12-12` is tagged
 **`heartbeat`**. The only `utm_campaign = news` in this window is on a beat whose
 `campaign` itself begins `news:` — i.e. a reserve day that actually took news.
-**This went wrong twice this week** (12-06 and 12-07's news extras), which is
-this week's first ask of Marjorie; until a checker exists, read this rule off the
-campaign value rather than off what the post is about.
+**Clean on all 26 items this fortnight**, after going wrong twice the week
+before; until a checker exists, read this rule off the campaign value rather
+than off what the post is about.
 
-### Rule E — a site-story beat links the story's own page (strategy §1(e) Rule 6b, ask [#7749](https://github.com/JW-Incorporated/swift2/issues/7749))
+### Rule E — a site-story beat links the story's own page (strategy §1(e) Rule 6b; closes ask [#7749](https://github.com/JW-Incorporated/swift2/issues/7749))
 
 Every curated moment has had its own address since 12-13 (PR
 [#7680](https://github.com/JW-Incorporated/swift2/pull/7680)):
 **`https://www.longlivets.com/story/<slug>`**, a real page search can index.
 `/?item=` opens the same moment in the reader, but its canonical is `/`, so a
-click there is worth nothing to search. So:
+click there is worth nothing to search. Landed as PR
+[#7752](https://github.com/JW-Incorporated/swift2/pull/7752) and shipped on
+12-15's queued pair; carried here permanently. So:
 
-- **Every beat below whose subject is a site moment now names a `/story/` link.
-  Paste it exactly as written** — it is checked against the seed's own `slug`
-  field. **Never build a slug yourself**: a guessed one is a 404, and an `id` is
-  not a slug. When a beat's subject comes off a `new-on-site` sheet instead, the
-  row's own **`storyLink`** is the link.
+- **Every beat below whose subject is a site moment names a `/story/` link.
+  Paste it exactly as written** — each one below was fetched over HTTPS on
+  2026-12-15 and returned `200`. **Never build a slug yourself**: a guessed one
+  is a 404, and an `id` is not a slug. When a beat's subject comes off a
+  `new-on-site` sheet instead, the row's own **`storyLink`** is the link (every
+  row on the 12-15 sheet carries one).
 - **`/?item=` is still right for a LIVE news story** (no slug, so `storyLink` is
   `null`), and `/?era=`, `/?lens=`, `/?mode=mood` are unchanged.
 - `tree-daily-draft.md`'s "every post lands somewhere" line lists only
@@ -125,265 +151,80 @@ click there is worth nothing to search. So:
 
 | State | Value |
 |---|---|
-| **Posting rate, week to 12-07** | **10 pairs / 20 items, 0 failed** — the account's best week, and a third consecutive full-rate one. **Zero dark days.** Seven planned beats (12-01 → 12-07) plus three news extras (12-04 Gracie Abrams, 12-06 Critics Choice, 12-07 Golden Globes). |
-| **🟢 Delivery: the cascade is broken, measured not assumed** | Every one of the 20 items posted **inside 32 minutes of its own `scheduledAt`**, median 21 min, worst 32 min (12-07 `16:00Z` → `16:31Z`), and **not one crossed midnight** — against eight consecutive beats that did, 11-21 → 11-28. The `22:00Z` move gave four poster attempts inside the item's own UTC day and the cascade breaker stopped a spilled day eating the next one. This is the one thing this desk set out to fix last fortnight and it is fixed. |
-| **Reach, and what the fix bought** | **Nothing.** 7 December Instagram posts have metrics rows (`social/metrics/posts/2026-12/`, fetched 12-06T19:07Z) and **all 7 read `reach 0, views 0, saves 0, shares 0, likes 0`** — at `16:00Z`, `17:00Z` and `22:00Z` alike. Followers **IG 4 · X 1 · FB 11**, flat a **tenth** week. Perfect delivery, perfect gates, zero reach: the problem is distribution, which is growth-plan §6 and Marjorie's, not a caption this desk can write. |
-| **🧪 Experiment 02b — CLOSED 2026-12-07 as outcome 2. Do not re-open it here.** | Full readout in strategy §3 (PR [#7511](https://github.com/JW-Incorporated/swift2/pull/7511)); it is a *result*, not a third post-mortem of its own instrument. Arms that ran: variant `16:00Z` 12-04 (lag 22m) and 12-07 (lag 32m); control `22:00Z` 12-03 (12m) and 12-05 (16m); 12-02 dropped out exactly as the clean-day precondition says and shipped as an ordinary `22:00Z` beat. **The one condition that re-opens it, and it is unanswered:** the close is falsifiable by a single number — 12-07's `16:00Z` pair reading non-zero while the on-time `22:00Z` controls stay at 0. **It has no metrics row yet** (it posted at `16:31Z` today; the last fetch was 12-06T19:07Z), so the close stands un-falsified rather than confirmed, and **the 12-14 run owes that paragraph an answer either way** — read `social/metrics/posts/2026-12/` for `launch:news-surface:day4` and say the number out loud. Note for that run: 12-07's lag is **32 minutes**, outside 02b's own 30-minute discard window, so under the pre-committed filter that arm is discarded and only one variant survives — which is the *unreadable* branch, and the unreadable branch and outcome 2 prescribe the same action. Either way the hour stays at `22:00Z`. |
-| **🧪 Experiment 03 (video vs stills) — DESIGNED, DORMANT, and no arm is placed here** | Strategy §3. It wakes the first weekly run whose inputs actually offer a video for a beat; today the library is empty, `queue-schema.mjs` does not list `mediaKind: "video"` and `check-drafts.mjs` refuses every video draft, so **no video beat is planned and planning one would be a planning bug** (invariant 5, owner decision 2026-12-02 / #7318). Nothing to do but wait. |
+| **Posting rate, 12-08 → 12-14** | **13 pairs / 26 items, 0 failed** — the account's best week on record, beating last week's 10, and a fourth consecutive full-rate one. **Zero dark days.** Seven planned beats plus six news extras. Scorecard: **X 13 · IG 13 · FB 3 (29 total)**, failed **0**. |
+| **🟢 Delivery: still fixed, second week of evidence** | Every planned beat shipped on its own day and nothing crossed midnight. The cascade breaker and the `22:00Z` slot are now two weeks clean between them; this stops being reported as news next week and becomes the baseline. |
+| **🔴 Reach, and the end of the hour question** | **Still nothing, and now conclusively not about the hour.** **21** December Instagram posts have metrics rows (`social/metrics/posts/2026-12/`, fetched 12-14T02:23Z) and **every one reads `reach 0, views 0`** — `16:00Z`, `17:00Z` and `22:00Z` alike. Follower change over the scorecard's 7 days: **IG +0 · X +0 · FB +0**, flat an **eleventh** week. Fable's own growth rewrite the same day measured it from the other end: 26 visitors against 36 the week before, 26 pageviews from our links against 33, search 1 pageview (PR [#7750](https://github.com/JW-Incorporated/swift2/pull/7750)). Thirteen pairs, perfect delivery, zero accounts reached. **The problem is distribution, it is growth-plan §6's, and no caption in this file fixes it.** |
+| **🎬 Reels, carousels, stories — live since 12-14, and NOT this file's** | Switched on by the owner (`docs/decisions.md` 2026-12-14, #7769): `SOCIAL_VIDEO_ENABLED`, `SOCIAL_CAROUSEL_ENABLED`, `SOCIAL_STORIES_ENABLED`, `SOCIAL_FORMAT_PLANNER_ENABLED`, `SOCIAL_REEL_PLANNER_ENABLED` all `true` (`docs/ops/switch-ledger.md`), with `reel`/`carousel`/`story` added to `media.allowedKinds`. The planners choose and film them; each opens its own draft PR; the owner clears the first 5 reels / 3 carousels / 5 stories himself and Tree's workflow may clear them after that. **This calendar plans none of them and counts none of them.** Two consequences worth stating once: (1) strategy §2's "What is out of scope" still says reels and TikTok "cannot be executed by any agent here", which is now false and is corrected this week in a separate strategy PR; (2) **Experiment 03 (video vs stills) is no longer this desk's to run** — the reel lane is about to produce exactly the comparison 03 was designed to make, with a bigger sample than a calendar beat could give it, so 03 stays dormant here and the 12-28 monthly review reads the reel lane's numbers instead of placing an arm. |
+| **🧪 Experiment 02b — CLOSED, and now CONFIRMED. Do not re-open it here.** | The 12-07 ledger left the close falsifiable by one number and the 12-14 run owed the answer. It is answered: `launch:news-surface:day4` (`16:00Z`, posted `16:31Z`) reads **`reach 0, views 0`**. Non-zero was outcome 1 and would have re-opened the hour; zero is outcome 2 and the hour stays at `22:00Z` permanently. Noted for the record: that arm's 32-minute lag is outside 02b's own 30-minute discard window, so under the pre-committed filter it is discarded as unreadable — and the unreadable branch and outcome 2 prescribe the same action, so the conclusion survives either reading. **This paragraph closes the experiment for good; no future run owes it anything.** |
 | Cycle month | **2026-12** (`monthNumber` = 4). Windows: Decode 12-01→05 · Clue Web 12-06→10 · Runway 12-11→15 · Blank Spaces 12-16→20 · Taylor's Version 12-21→25 · End Game 12-26→31. |
-| **Thread cycle state** (`angle = ANGLES[(4 + threadIndex) % 5]`) | **Decode `quiz-poll` — SHIPPED 12-01** (`thread:hidden-clues:quiz-poll:2026-12-hero`). **Clue Web `origin-story` → 12-10**, the window's last day. **Runway `single-best-item` → 12-14.** **Blank Spaces `interactive-challenge` → 12-17.** Taylor's Version `behind-the-data` and End Game `quiz-poll` fall in windows that open after this calendar ends — the **12-14 and 12-21 runs** place them, and a December cycle that ends 4-of-6 is a broken promise, so place them. No make-good is owed this month: no hero has lost a window. |
-| **Blank Spaces timeline — permanent weekly minimum, and the order is restored this run** | Week of 12-07: **12-12** = `single-2013`. Week of 12-14: **12-20** = `rel-hiddleston`. Shipped so far, in order: early solo years (09-17) → Joe Jonas 2008 (10-01) → Fearless solo 2008 (10-22) → Back to December / Lautner (10-29) → John Mayer (11-04) → Jake Gyllenhaal (11-20) → Harry Styles (11-27) → **Calvin Harris (12-04)**. **Three chapters were skipped and this run is not pretending otherwise:** `single-2010`, `single-2011`/`single-2012` and **`single-2013`** all sit *earlier* in the lens's own order than Calvin Harris, so 12-12 goes back and takes `single-2013` rather than running further forward. **`rel-kennedy` (Conor Kennedy, 2012) is deliberately skipped on social and will stay skipped** — he is a private individual rather than a public performer, which the #36 blocklist covers, and the site carrying a chapter is not the same exposure as a post about it. Remaining order after this window: `single-2016` → `rel-alwyn` → `single-2023` → `rel-kelce`, with `single-2010`/`single-2011`/`single-2012` available as catch-ups. Take chapters in the lens's own order, name the chapter in each item's `why`, verify every person, date and quote against the Vault first. Confirmed-only; no rumor-stage relationship claim, ever. |
-| **📰 News reserves — THREE this window, up from one a week** | **12-09** (week of 12-07) and **12-16 + 12-19** (week of 12-14). The launch arc's last beat is 12-11, which frees the week of 12-14 completely, so the cut I flagged last week is reversed rather than re-flagged: three reserves instead of two. Each carries a named fallback and **the fallback is ALWAYS drafted** (PR #6321). Never drafted a day early, never carries an `experiment` object. |
-| **🗞️ News throughput, week to 12-07 — the §1(e2) floor is MET, for the first time** | **3 moments reached both platforms inside 48h** against a floor of ≥3: Gracie Abrams crediting Taylor for surprise songs (12-04, event Dec 2-3), the Critics Choice Best Song nomination (12-06, Dec 5), the Golden Globe Best Original Song nomination (12-07, Dec 7). Ceiling is ≤3 per rolling 7 days, so the week is at the ceiling as well as the floor. Reported as **3 of 13 site-fronted moments, 3 inside 48h**. The extra-post mechanism (#7433) is what did it: no reserve had to be spent and nothing planned was displaced. |
-| **🗂️ The open site-moment queue — six moments, in Rule 0's order** | Computed this run from every `new-on-site` sheet 11-23 → 12-07 against `social/posted/` + `social/queue/`. **Placed below:** the Sherry Lansing Leadership Award *speech* (notable, 12-04) → **12-15**; five nods for the 2027 Grammys (11-23) → **12-16** fallback; her first Chiefs road game in almost three years, at SoFi (12-05) → **12-18**; Big Machine opening for business with a fifteen-year-old on the roster (11-25) → **12-19** fallback. **Unplaced, with reasons:** the 2026 AMAs — eight nominations, the most of anyone, and no wins (11-26) — is a mixed story twelve days old and is the first subject for any freed beat; **Drake ending her three-year run as the UK's most-streamed Spotify artist (12-06) is deliberately not planned** — a fan account does not need to post that she was overtaken, and the Wrapped story it is adjacent to already shipped on 12-05. **Covered in substance, do NOT draft again** even though their ids never appear in a posted file: the Julia Roberts / Hollywood Reporter interview (used by the 12-03 and 12-07 launch beats), the CMA-stage return (11-21 pair), the iHeartRadio speech (12-06), the Critics Choice nod (12-06), Gracie Abrams (12-04). |
-| **💄 Rule 0a breakout — style & screen moments, with the date of the appearance** | Owed by Rule 0a whether or not the sheets carry them (they mostly cannot). **(1) Toy Story 5 FYC screening, black ruffled high-low Alaïa minidress, Dec 5-6** ([intake #7522](https://github.com/JW-Incorporated/swift2/issues/7522), open) — the newest, and **placed as 12-09's fallback**, but on the *interview* half of that intake, not the dress: where "I Knew It, I Knew You" came from, in her own words to Julia Roberts. **(2) THR Women in Entertainment Gala, Dec 2 — multiple pink looks, a subtle new haircut, a new manicure** ([intake #7422](https://github.com/JW-Incorporated/swift2/issues/7422)). **Named and deliberately not planned as a beat, and this is the honest reason:** we hold no photograph of any of it. A look post illustrated with an unrelated concert photo is exactly the `mediaEarnsItsPlace` failure I measured at 3.33 last fortnight, and the fix that landed this morning (#7516) ranks photos by the beat's words — which makes a beat about a dress we cannot show *worse*, not better, because nothing in the library's vocabulary matches it. The Dec 2 gala reaches the feed through her **speech** (12-15) instead, which a press or concert photograph can honestly carry. **(3) TV/long-form interviews, Dec 3 — TODAY on the future of touring ([#7443](https://github.com/JW-Incorporated/swift2/issues/7443)), GMA on wedding, music and AI ([#7442](https://github.com/JW-Incorporated/swift2/issues/7442)).** Not planned, and not for lack of noticing: both arrived as fast-lane intents and **both were declined on the specificity floor** this week because their only fact is a video title nobody has watched (`social/inbox/closed/`, 12-02 and 12-06). A beat built on a title would embellish. That is this week's second ask of Marjorie. |
-| 🧪 **Labelled experiment, 1-in-4 budget** | **None placed in this window, on purpose** — and this is the one place a reader should expect one. 02b closed this morning as outcome 2, whose pre-committed consequence is that this desk opens **no further caption-lever experiment** (hook shape, hour, hashtags) until Instagram reach reads non-zero once; 03 is the single sanctioned exception and it is dormant on a posting-path change outside this desk's rights. Spending a slot on a fourth caption-lever arm would be spending it against a rule this desk wrote three weeks ago. The 1-in-4 budget resumes the run that can honestly place an arm. |
-| **Standby subject — one per week, era-agnostic** (§2 "No dark day") | Week of 12-07: **a new insect species named after her, `Swiftiephylus taylorae`** ([intake #7040](https://github.com/JW-Incorporated/swift2/issues/7040), Science News Explores, Nov 20) — carried unspent from last week, because the week had no dark day; **feel first:** the pure absurd joy of a scientist naming a bug after her. Week of 12-14: **the Toy Story 5 director on how they landed her for the end-credits song** ([intake #7490](https://github.com/JW-Incorporated/swift2/issues/7490), Variety, Dec 4) — **feel first:** what it is like to hear that the people making the thing *asked for her*. Dedup note: 12-09's fallback is **her** account of writing the song; this is **Andrew Stanton's** account of asking for it — if 12-09 ships, keep the standby to the asking and never retell the writing. Both carry **no era note** (they draw the general pool), campaign family `heartbeat`, and link rule (Rule E): the moment's own `storyLink` off the newest `new-on-site` sheet if it is on one, else the relevant `/?era=` page — **never a bare domain, and never a slug you built yourself**. One per week: once spent, the next undraftable day is a real gap and is flagged as one. |
-| Openers — computed from the real posted bodies, 11-24 → 12-07 | **34 distinct 6-word openers across 34 items — a clean sweep**, against a ≥12-per-14-days target ✅, and the third week running it is backed by shipped items rather than dark days. First-word tally: `the` ×4, `i` ×4, `a` ×3, `so` ×2, `nobody` ×2, `omg` ×2, `still` ×2, `i'm` ×2, all others ×1. **Off the menu this fortnight, on top of the code gates:** opening on the definite or indefinite article (`the`/`a` carry 7 of 34 and remain the largest repetition), **`omg` and `still`** (2 of 34 each — new this fortnight and the exact shape `okay`/`ok` had before it reached 4 of 22 and earned a hard ban; if either reaches 4 in a 14-day window the next run bans it in `strategy-params.json` rather than in prose, which is the stated threshold so nobody has to re-litigate it), any bare date-stamp or *"<n> years ago"* opener, opening on a quoted song title, any first sentence whose subject is a fact rather than a feeling, and any X opener sharing the IG opener's first three words (Rule C). |
-| Media mix, last 14 days | **34 photo / 34 media-carrying = 100%**, target ≥70% ✅. Zero era tiles, zero undeclared media, zero `site-screen` posts, zero text-only X posts, zero video. The gate is holding. |
-| **📸 Photo supply — and the fix that landed this morning** | **376 in the library, 156 never-used and Instagram-sized**, plus **177 never-used that sit outside Instagram's 0.8–1.91 aspect window and can never ship** (from 392 / 169 / 176 last week; the library total fell because #7116 keeps clearing out video stills the checker always refused). `concert-photo-sourcing`'s last run: **success** (2026-12-07T22:06Z), and it has run clean every day this week. **Still exhausted: `the-life-of-a-showgirl` (0 of 0) and `tortured-poets` (1 of 1)** — both under §2's ≥3 floor, so **neither may be named on any beat**, which still bites because nearly every current-news subject wants a Showgirl photograph. Tracked on [#7073](https://github.com/JW-Incorporated/swift2/issues/7073) and [#6644](https://github.com/JW-Incorporated/swift2/issues/6644), both open. **Nameable eras (≥3 never-used):** `midnights` 30 · `speak-now` 18 · `1989` 13 · `red` 11 · `reputation` 8 · `debut` 7 · `evermore` 7 · `fearless` 7 · `lover` 6 · `folklore` 5. **Exactly three eras are named below** — `1989` (12-12), `debut` (12-13, 12-19) and `reputation` (12-20). |
-| **✅ `mediaEarnsItsPlace` — last week's ask landed** | Ask #7244 → **PR [#7516](https://github.com/JW-Incorporated/swift2/pull/7516), merged 2026-12-07.** `assignBeatPhotos` now ranks never-used candidates by how many words of the beat's own heading and section text appear in the candidate's `altText`, between the era hint and the old era/id order; on the live calendar it moved 4 of 14 beats onto a photo that names their subject. Two consequences for this file: the headings below deliberately carry library vocabulary (era names, venues, `concert`, `acoustic`, years), and **the 12-28 monthly review owes the number** — whether the dimension moves off 3.33 across December's items. |
-| Fast lane | **0 drafted, 12 declined, 1 expired** this week scoped by `createdAt` ≥ 2026-11-30, and **`social/inbox/` is now completely empty** (332 files in `closed/` lifetime). Ten of the twelve declines were the same back-catalogue vinyl blanket — *"listed in stock at its regular price: it would read the same next month, so timely scores 2, under the fast lane's hard floor of 4"* — which is the gate working, not a drafting gap. **The other two are a real gap and are named in the Rule 0a breakout above:** the GMA and TODAY appearance intents, declined because their only fact is an unwatched video title. Expiry is the normal outcome and is reported as a number, not as failures. |
-| Reddit non-promo contributions | **0 / 20**, unmoved for a seventh week; the scorecard records no Reddit prompts resolved. Blocked on [#6089](https://github.com/JW-Incorporated/swift2/issues/6089) — **50 days unclaimed**, outside Austin's auto-build scope because the fix lives in `scripts/community/**`, now carried to the owner as HUMAN-ACTIONS **#160** by Marjorie's own chase (12-03, PR #7372). **I am not asking for the same click a second time** — it is in her plan and on her card. Until the threshold is genuinely met and modmail-checked, **every Reddit task stays a zero-link contribution** (growth-plan §7). |
-| IG Insights | **Not asked for again, same decision, sixth month.** The trigger in §3 is a trailing-7-day median IG reach of ≥10; the trailing 7 days are **0 across every measured post**. A top-3-by-reach paste would rank three zeros, and spending one of three founder minutes on it would be spending it to learn nothing. |
-| Founder tasks | **None filed this week** — the seventh, and deliberately. The two things that genuinely need the owner are both already in front of him: the Facebook Page posting setting ([#5820](https://github.com/JW-Incorporated/swift2/issues/5820) / HUMAN-ACTIONS #138) and the awareness-lane decision (HUMAN-ACTIONS #160). Asking for the same click from two desks in one week is how the whole lane gets ignored (invariant 15: ~15 min/week). |
-| Crisis stop | **Not active.** No founder "stop posting" outstanding anywhere Tree can see — no status-page comment, no issue, no PR comment. *(`gh variable list` still returns `403 Resource not accessible by integration` to this runner's token, so `SOCIAL_FREEZE` could not be read directly; inferred from `docs/ops/switch-ledger.md` carrying no freeze row and from the poster having shipped 20 items this week, which a freeze would have stopped.)* |
+| **Thread cycle state** (`angle = ANGLES[(4 + threadIndex) % 5]`) | **Decode `quiz-poll` — SHIPPED 12-01.** **Clue Web `origin-story` — SHIPPED 12-10.** **Runway `single-best-item` — SHIPPED 12-14** (the Etro Grammys look). **Blank Spaces `interactive-challenge` → 12-17.** **Taylor's Version `behind-the-data` → 12-22.** **End Game `quiz-poll` → 12-27.** All three remaining heroes are placed below on the first comfortable day of their own window, not its last — **this is the run that decides whether December closes 6 of 6 or breaks §1(b)'s one promise**, and the three dates are the whole margin. January's cycle (`monthNumber` = 5) is the 12-28 run's to open. |
+| **Blank Spaces timeline — permanent weekly minimum** | Week of 12-15: **12-21** = `rel-hiddleston`. Week of 12-22: **12-26** = `single-2010`. Shipped so far, in order: early solo years (09-17) → Joe Jonas 2008 (10-01) → Fearless solo 2008 (10-22) → Back to December / Lautner (10-29) → John Mayer (11-04) → Jake Gyllenhaal (11-20) → Harry Styles (11-27) → Calvin Harris (12-04) → **single-2013 (12-12)**. **`single-2016` is deliberately NOT taken next, and this is the reason:** it is the stretch immediately after `rel-hiddleston`, so running it seven days behind 12-21 would be writing the aftermath of the chapter we just posted — which is the one thing this lens may never do (*"never why it ended, who was at fault, or whom a song is about"*, the same ground the owner's 2026-12-14 reel exception also carves `single-2016` out of). So 12-26 takes the oldest clean catch-up instead: **`single-2010`**, the solo writing of *Speak Now*, which is about authorship and nothing else. Remaining order afterwards: `single-2011`/`single-2012`, then `single-2016` → `rel-alwyn` → `single-2023` → `rel-kelce`. **`rel-kennedy` (Conor Kennedy, 2012) stays permanently skipped on social** — a private individual, #36 blocklist. Take chapters in the lens's own order, name the chapter in each item's `why`, verify every person, date and quote against the Vault first. Confirmed-only; no rumour-stage relationship claim, ever. |
+| **🚀 Launch arc — `launch:story-pages`, four beats, 12-16 / 12-18 / 12-20 / 12-24** | The fortnight's one new campaign. **Trigger:** PR [#7680](https://github.com/JW-Incorporated/swift2/pull/7680) "Give every story its own page", merged **2026-12-13** — every curated moment now answers at its own indexable, shareable address, the share button returns it, and each page carries its sources and where to read next. A fan can notice this without being told (she sends a friend one moment and it opens as a page, not as the whole site), so it clears §1(a)'s trigger test. **Day 0 is 12-16, ≥24h after live ✅. The day-0 gate is one the 11:00Z run can clear by itself** (§1(a), 2026-11-09): fetch the anchor moment's own `/story/<slug>` over HTTPS and confirm `200` plus its headline in the body — five such pages were fetched on 2026-12-15 and all returned `200`. No physical-device check anywhere in the arc. **Why this one and why now:** Fable's growth rewrite the same week marked story pages as Bet 1 shipped and turned the bet from *build it* to *get it read* ([#7750](https://github.com/JW-Incorporated/swift2/pull/7750)), and the one number on this account that is not zero is pageviews from our own links (26 last week). An arc that hands fans a link worth sending is the only lever in this file that points at the measured problem rather than at the caption. **Arc backlog behind it, unchanged:** pinch-zoom photo viewer (#831 — still blocked behind a physical-device gate, no card closed), photos + focal program (#762), shoppable Runway looks, the rumour tier. |
+| **🗞️ News throughput, 12-08 → 12-14 — the §1(e2) floor is MET, and doubled** | **Six moments reached both platforms inside 48h** against a floor of ≥3: MFA Eras-collection demand (12-08), Patient Zero topping Australia's year-end search (12-09), the Academy Women's Luncheon surprise (12-10), her Carly Simon video tribute on GMA (12-11), presenting Randy Newman his SCL lifetime award (12-12), her 37th-birthday wish (12-14). All six went out as `extraSlot: "news"` extras, so **no reserve was spent and nothing planned was displaced**. The ≤3-per-rolling-7-days ceiling in §1(e2) was written for a world where news competed with planned beats for the same slot; the extra-post mechanism removed that competition on 2026-12-04 and the lane has now run at double the ceiling for a week with zero cost to anything else. **That is a strategy question, not a drafting one, and it is raised in this week's strategy PR rather than quietly ignored here.** |
+| **🗂️ The open site-moment queue — Rule 0's order, computed this run** | From every `new-on-site` sheet 11-23 → 12-15 against `social/posted/` + `social/queue/`. **Placed below:** the Oscar Best Original Song qualification ([intake #7634](https://github.com/JW-Incorporated/swift2/issues/7634), Dec 11) → **12-19** fallback; her first Chiefs road game in almost three years, at SoFi (12-05 sheet) → **12-23** fallback; *Christmas Tree Farm* → **12-25**; five nods for the 2027 Grammys (11-23) → **12-28** fallback. **Unplaced and available, newest first:** Taylor at No. 23 on Forbes' 2026 Most Powerful Women (`vault-tloas-taylor-is-no-23-on-forbes-2026-list-of-the-worlds-most-power`); *Patient Zero* reaching No. 10 on Pop Airplay to tie Rihanna's record 30 top 10s (`vault-tloas-patient-zero-climbs-to-no-10-on-pop-airplay-tying-rihannas-r`); Randy Newman debuting a song about her at a secret Largo show with her in the room (`vault-tloas-randy-newman-debuts-a-song-about-taylor-at-a-secret-largo-sh` — a **different** story from 12-12's SCL award post, do not merge them); Big Machine opening for business with a fifteen-year-old on the roster (11-25); the 2026 AMAs, eight nominations and no wins (11-26). **Deliberately not planned, with reasons:** the TS13 whispers (`…-the-ts13-whispers-begin-…`) — rumour-stage, and a fan account repeating a whisper as a post is the thing guardrail 4 exists to stop; the watermarked wedding invitation and its takedown, and Ryan Fitzpatrick's top-hat anecdote — both are other people talking about her private wedding, which is #36 ground however widely it is reported; Drake overtaking her as the UK's most-streamed Spotify artist — a fan account does not need to post that she was overtaken. **Covered in substance, do NOT draft again:** the Toy Story 5 awards Q&A (12-09's beat), the Academy Women's Luncheon (12-10 extra), the SCL/Randy Newman award (12-12 extra), her 37th-birthday Instagram story (12-14 extra), the Golden Globe nomination (12-07 extra). |
+| **💄 Rule 0a breakout — style & screen moments** | **(1) TV and long-form appearances, and the honest state of them.** Marjorie's ask [#7751](https://github.com/JW-Incorporated/swift2/issues/7751) is that Taylor's own talk-show appearances reach the feed within 48h, because two of three stayed site-only. **The side door is the bottleneck, not the calendar, and the evidence is this week's three declines** (`social/inbox/closed/`, 12-09 / 12-10 / 12-13): a TODAY roundup of Golden Globe nominations that is not an appearance at all, Jesse Eisenberg's Kimmel interview that merely mentions her, and a third party telling a wedding anecdote on Seth Meyers. Each was declined because its only fact is an unwatched video title. The two intents still open (`appearance-2026-12-14-*`, deadline 12-16T04:34Z) are the same shape: one is a **`#FallonFlashback`**, an archive clip of an old appearance rather than a new one. **So the fix that is inside this desk is a subject, not a gate:** 12-25 takes *Christmas Tree Farm* — the exact childhood the Fallon clip is about, on a sourced site story with a page of its own, on the one day of the year it means the most. The gate itself (a title-only intent cannot clear the specificity floor) lives in `scripts/appearance-discovery/**`, outside this desk's mutation rights, and is this week's ask of Marjorie. **(2) The THR Women in Entertainment gala looks, Dec 2** ([intake #7422](https://github.com/JW-Incorporated/swift2/issues/7422)) — still not planned, same reason as last week and it has not changed: we hold no photograph of any of it, and #7516's word-matching photo picker makes a beat about a dress we cannot show *worse*, not better. The gala reaches the feed through her **speech** instead, which ships today. |
+| 🧪 **Labelled experiment, 1-in-4 budget** | **None placed, for the third fortnight, and this is now a closed question rather than a recurring judgement call.** 02b's pre-committed consequence on closing as outcome 2 was that this desk opens **no further caption-lever experiment** (hook shape, hour, hashtags) until Instagram reach reads non-zero once; 12-07's falsifier has now come back zero, so that consequence is live rather than provisional. Experiment 03 was the one sanctioned exception and the reel lane has taken it over (see the reels row above). Spending a slot on a fourth caption-lever arm would be spending it against this desk's own rule with twenty-one consecutive zeros as the evidence for keeping it. The 1-in-4 budget resumes the first run that can honestly place an arm. |
+| **Standby subject — one per week, era-agnostic** (§2 "No dark day") | Week of 12-15: **Billboard's Top Artist of 2026 — her record fifth year-end crown** (`vault-tloas-top-artist-of-2026-taylors-record-fifth-year-end-crown`, 12-15 sheet, Nov 30); **feel first:** the ordinary astonishment of watching somebody do the biggest thing there is for the fifth time and still turn up for it. Week of 12-22: **Colin Farrell thanking her for licensing a song to his documentary** (`vault-tloas-colin-farrell-thanks-taylor-for-licensing-a-song-to-his-docu`, 12-15 sheet); **feel first:** the quiet generosity of saying yes to somebody else's small film when you did not have to. Both carry **no era note** (general pool), campaign family `heartbeat`, and link by Rule E — the moment's own `storyLink` off the 12-15 sheet. One per week: once spent, the next undraftable day is a real gap and is flagged as one. |
+| Openers — computed from the real posted bodies, 12-01 → 12-14 | **46 distinct 6-word openers across 46 items — a clean sweep**, against a ≥12-per-14-days target ✅, and the fourth week running it is backed by shipped items rather than dark days. First-word tally across both platforms: `my` ×5, `the` ×4, `taylor` ×4, `i'm` ×4, `a` ×3, `i` ×3, `omg` ×2, `still` ×2, everything else ×1. **Instagram alone** (the surface the hard gate watches): `the` ×4, `my` ×4, `taylor` ×2, `a` ×2, `i'm` ×2, `still` ×2. **Off the menu this fortnight, on top of the code gates:** opening on `my` or on the definite or indefinite article (`my`/`the`/`a` carry 12 of 46 and 10 of 23 Instagram items — comfortably the largest repetition and the shape the first-word cap exists to catch); **`omg` and `still`**, carried forward from last fortnight at 2 of 46 each (if either reaches 4 inside a 14-day window the next run bans it in `strategy-params.json` rather than in prose — that is the stated threshold, so nobody re-litigates it); any bare date-stamp or *"<n> years ago"* opener **(this is the one that broke on 12-14 — see Rule A)**; opening on a quoted song title; any first sentence whose subject is a fact rather than a feeling; and any X opener sharing the IG opener's first three words (Rule C). |
+| Media mix, last 14 days | **46 photo / 46 media-carrying = 100%**, target ≥70% ✅. Zero era tiles, zero undeclared media, zero `site-screen` posts, zero text-only X posts, zero video in the photo lane. The gate is holding. |
+| **📸 Photo supply — tightening, and worth watching** | **376 in the library, 143 never-used and Instagram-sized** (from 376 / 156 last week — **13 spent, nothing added**), plus **177 never-used that sit outside Instagram's 0.8–1.91 aspect window and can never ship**. **Still exhausted: `the-life-of-a-showgirl` (0 of 0) and `tortured-poets` (1 of 1)** — both under §2's ≥3 floor, so **neither may be named on any beat**, which still bites because nearly every current-news subject wants a Showgirl photograph. Tracked on [#7073](https://github.com/JW-Incorporated/swift2/issues/7073) and [#6644](https://github.com/JW-Incorporated/swift2/issues/6644), both open. **Nameable eras (≥3 never-used):** `midnights` 30 · `speak-now` 18 · `1989` 12 · `red` 11 · `reputation` 8 · `lover` 6 · `debut` 5 · `evermore` 5 · `folklore` 5 · `fearless` 4. **`fearless` is one spend from falling under the floor** — do not name it this fortnight. **Exactly three eras are named below:** `reputation` (12-21), `lover` (12-25) and `speak-now` (12-26). |
+| **Fast lane** | **0 drafted, 3 declined, 0 expired** this week scoped by `createdAt` ≥ 2026-12-08, with 2 intents still open and expiring 12-16T04:34Z. All three declines are the same root cause and it is a real gap, not the gate working: an appearance intent whose only fact is an unwatched YouTube video title, twice for clips that are not her appearance at all. Named in the Rule 0a breakout above and raised with Marjorie. Expiry is the normal outcome and is reported as a number, not as failures. |
+| Reddit non-promo contributions | **0 / 20**, unmoved for an eighth week; the scorecard records no Reddit prompts resolved. Blocked on [#6089](https://github.com/JW-Incorporated/swift2/issues/6089), carried to the owner as HUMAN-ACTIONS **#160** by Marjorie's own chase. **I am not asking for the same click a third time** — it is on her card. Until the threshold is genuinely met and modmail-checked, **every Reddit task stays a zero-link contribution** (growth-plan §7). |
+| IG Insights | **Not asked for again, same decision, seventh month.** The trigger in §3 is a trailing-7-day median IG reach of ≥10; the trailing 7 days are **0 across all 21 measured December posts**. A top-3-by-reach paste would rank three zeros. |
+| Founder tasks | **None filed this week** — the eighth, and deliberately. The owner's queue already holds the Facebook Page posting setting ([#5820](https://github.com/JW-Incorporated/swift2/issues/5820) / HUMAN-ACTIONS #138), the awareness-lane decision (HUMAN-ACTIONS #160) and, new this week, approving the first 5 reels / 3 carousels / 5 stories on the message that shows them (`docs/decisions.md` 2026-12-14). That last one is both the most valuable thing he can do for this account right now and already arranged, in Discord, by a lane that is not this one. Adding a fourth ask would spend the ~15 min/week budget (invariant 15) on noise. |
+| Crisis stop | **Not active.** No founder "stop posting" outstanding anywhere Tree can see — no status-page comment, no issue, no PR comment. *(`gh variable list` still returns `403 Resource not accessible by integration` to this runner's token, so `SOCIAL_FREEZE` could not be read directly; inferred from `docs/ops/switch-ledger.md` carrying no freeze row — it does carry five 12-14 rows switching formats **on** — and from the poster having shipped 26 items this week, which a freeze would have stopped.)* |
 | Social event mode | **`normal`** — the `prepare` job's sensor returns `{"mode":"normal","kind":null,"id":null,"windingDown":false,"blendTier":null,"reservedBeats":0}`, `considered: 2`, and `events.uncovered[]` is empty. No live countdown and no live theory, so **no beats are reserved for event coverage** and the 14 days below are ordinary rotation. |
-| **🗓️ `SCHEDULED EVENT` lines — none this window, checked again** (issue [#7012](https://github.com/JW-Incorporated/swift2/issues/7012)) | I read all 20 intake issues filed 11-28 → 12-07 for a pre-announced, dated event landing between 12-07 and 12-20. **There is not one** — every one of them is a past event. The Critics Choice and Golden Globe ceremonies are January/February 2027, the 2027 Grammys are February, the MFA Boston exhibit opens April 2027. **The one this ledger has carried as undateable for three weeks is now resolved and can stop being carried:** THR's Women in Entertainment gala happened on **2026-12-02** — she received the Sherry Lansing Leadership Award and gave the speech, which is on the 12-04 `new-on-site` sheet and is 12-15's beat below. **Her birthday on 12-13 is still NOT written as a `SCHEDULED EVENT`**: the format requires a sourcing intake issue and it is not a performance, release, premiere, awards show or announcement. It is a planned beat instead. |
-| Lessons ledger | **Unchanged by this run, and computed rather than eyeballed.** No `social/feedback/2026-W49.jsonl` or `W50.jsonl` exists (newest is `W43`) and `rejections` in the pre-compute is `[]`, so there are **zero `edit`/`reject` rows to attribute** — no new rules, no increments, no reactivations. The 12 fast-lane declines are this desk's own gate decisions, not founder feedback, so none of them mints a rule; the one that points at a real drafting gap is an ask of Marjorie instead. `findCodifiableRules` returns `[]` (`lessons.autoCodify` is `false`; L003 carries `Codify: #6890`). `findRetirableRules` returns `[]`: **L002 has now reached 8 weeks quiet** (last fired 2026-10-06) but only **8 weekly-plan briefs** have opened in that window against the required 10, so it stays active for two more weeks. |
+| **🗓️ `SCHEDULED EVENT` lines — none this window, checked again** (issue [#7012](https://github.com/JW-Incorporated/swift2/issues/7012)) | I read every intake issue filed 12-01 → 12-15 for a pre-announced, dated event landing between 12-15 and 12-28. **There is not one** — every one of them is a past event. **The nearest dated future event is now sourced and should stop being hunted for each week:** Oscar nominations are **expected 2027-01-21** ([intake #7634](https://github.com/JW-Incorporated/swift2/issues/7634), TheWrap), outside this window, so **the first weekly run of January writes its `SCHEDULED EVENT` line, not this one.** The Critics Choice and Golden Globe ceremonies are January/February 2027, the 2027 Grammys are February, the MFA Boston exhibit opens April 2027. |
+| Lessons ledger | **Unchanged by this run, and computed rather than eyeballed.** No `social/feedback/2026-W50.jsonl` or `W51.jsonl` exists (newest is `W43`) and `rejections` in the pre-compute is `[]`, so there are **zero `edit`/`reject` rows to attribute** — no new rules, no increments, no reactivations. The three fast-lane declines and the 12-14 Rule A miss are this desk's own reads of its own output, not founder feedback, so none of them mints a rule. `findCodifiableRules` returns `[]` (`lessons.autoCodify` is `false`; L003 carries `Codify: #6890`). `findRetirableRules` returns `[]`, and **this is the last week it will:** L002 is now **10 weeks quiet** (last fired 2026-10-06) against **9 weekly-plan briefs** opened in that window, one short of the required 10 — **this PR is the tenth**, so the 12-21 run retires it on arithmetic alone. Stated here so that run does not have to re-derive it. |
 
 ---
 
-## 2026-12-07 (Mon) — ✅ SPENT · Tree run day
+## 2026-12-15 (Tue) — ✅ COVERED BY QUEUE · Tree run day · the Sherry Lansing Leadership Award speech
 
-- **Already shipped today, both halves of both pairs:**
-  `launch-news-surface-day4-2026-12-07-{ig,x}` at `16:00Z` (posted `16:31Z`) and
-  the news extra `heartbeat:event-news:golden-globes-best-song-2026-12-07` at
-  `18:00Z` (posted `18:01Z`).
-- **Do not draft anything for this date.** Both the planned slot and the day's
-  one news extra are spent on both platforms; a third item would be a cap
-  violation and `check-drafts.mjs` would refuse it.
-- The `16:00Z` pair is Experiment 02b's last variant arm. **It has no metrics
-  row yet** — the 12-14 run reads it and answers the ledger's falsifiability
-  paragraph.
-
-## 2026-12-08 (Tue) — ✅ COVERED BY QUEUE · December Mood beat
-
-- **Already drafted and merged on `main`:**
-  `social/queue/mood-chip-spotlight-2026-12-08-{ig,x}.json`, campaign
-  `mood:chip-spotlight:2026-12`, **`22:00Z`**, on the starter chip *"3am and the
-  group chat's asleep"* with an `evermore` Inglewood concert photograph.
-- **Do not plan or draft over this date.** A queued pair is committed work; a
-  second planned campaign on the same day would trip the per-platform daily cap
-  and one of the two would be skipped — which is how the eight-beat November
-  cascade started.
-- **This is December's whole Mood allowance.** §1(d) allows 2-3 slots in one
-  week once a month; one is what this month gets, because the fortnight owes
-  four thread heroes, two timeline chapters, three reserves and a birthday.
+- **Already drafted, approved and merged on `main`:**
+  `social/queue/heartbeat-site-moment-sherry-lansing-speech-2026-12-15-{ig,x}.json`,
+  campaign `heartbeat:site-moment:sherry-lansing-speech:2026-12-15`, **`22:00Z`**,
+  carrying a signed v4 `tree-auto` stamp from `social-tree-approve` (PR #7754).
+- **Do not plan or draft over this date.** A queued, stamped pair is committed
+  work; a second planned campaign today would trip the per-platform daily cap and
+  one of the two would be skipped — which is how the eight-beat November cascade
+  started.
+- It is also the first shipped post to carry a Rule E `/story/` link
+  (`/story/showgirl-sherry-lansing-award-speech`). Read it before drafting 12-16:
+  the arc below is about exactly that address.
 - A beat is covered **only** by a queue file merged on `main` that you can `ls`.
   An open `tree/draft/*` PR covers nothing (it cost two dark days on 11-14/15).
 
-## 2026-12-09 (Wed) — 📰 NEWS RESERVE #1 (week of 12-07)
+## 2026-12-16 (Wed) — 🚀 `launch:story-pages` DAY 0 — the announce
 
-- **`22:00Z` · `news:<event-slug>`** *(utm_campaign `news` — the one legitimate
-  use of it in this window, Rule D)*, **or the named fallback below**
-  *(utm_campaign `heartbeat`)*. No `experiment` object. Never drafted a day early.
-- **🔴 ALWAYS DRAFT SOMETHING HERE.** A reserve is an assigned slot with two
-  possible subjects, never a gap held open for a run that may not fire.
-- **Named fallback — mint `campaign` =
-  `heartbeat:site-moment:i-knew-it-origin:2026-12-09`**, `utm_campaign` =
-  **`heartbeat`**, built on [intake
-  #7522](https://github.com/JW-Incorporated/swift2/issues/7522): the Julia
-  Roberts sit-down in which she described **the moment that inspired "I Knew It,
-  I Knew You"**, given in the same press window as her surprise Toy Story 5
-  screening appearance.
-- **Link:** search the site for an `/?item=` for this moment and use it if one
-  exists; otherwise **`/?era=tloas`**. **Never a bare domain**, and do not invent
-  an `/?item=` id.
-- **This is the song the account has already posted about twice this week** —
-  the Critics Choice nod (12-06) and the Golden Globe nod (12-07). So this beat
-  is **not** another nomination post: it is where the song *came from*, which
-  neither of those touched. If you cannot source her own account of it off the
-  intake record, drop to the week's standby rather than restating a nomination.
-- **No era named** — `tloas` is exhausted (0 never-used) and §2 forbids naming
-  it; the pre-compute picks from the general pool.
-- **Feel first:** the particular ache of learning that a song you already love
-  came out of a specific real moment. First sentence is that, in first person,
-  and it does not name the song.
-- **Then the detail:** what she actually said, quoted or paraphrased exactly off
-  the record, with the interviewer and outlet named after it.
-- **X half: written FIRST, as its own post, Rule C applies.**
-
-## 2026-12-10 (Thu) — Clue Web thread hero, December · the easter-eggs lens · window 12-06→10, LAST DAY
-
-- **`22:00Z`** · mint `campaign` = **`thread:easter-eggs:origin-story:2026-12-hero`**
-- **`utm_campaign` = `thread`** (Rule D). **Link:** `/?lens=easter-eggs`.
-- **Angle `origin-story`** (December's angle for Clue Web, computed in the
-  ledger): where the practice itself *started* — the first time she hid
-  something on purpose and a fan found it. Tell one origin, not the history of
-  the lens.
-- **🔴 This is the window's last day and nothing displaces it.** Since
-  2026-12-04 news off a reserve is an extra post, so a moment landing today does
-  **not** take this beat — it goes out alongside it. If the hero itself cannot
-  be drafted, Clue Web's December hero is gone: the window closes and 12-11 →
-  12-15 belong to Runway. Say so loudly in the PR body if that happens, because
-  it would be the month's first lost hero and would earn a make-good.
-- **Feel first:** the thrill of the first time you realised she was doing it on
-  purpose. First sentence is that, in first person — never a count.
-- **Then the detail:** the origin itself, verified off the live lens, with the
-  date in sentence two or later.
-- **No era named** — cross-era lens, and the pre-compute now also reads this
-  beat's own words, so let it.
-- **X half: written FIRST, as its own post, Rule C applies** — a different origin
-  or a different facet of the same one, never the same sentence shortened.
-
-## 2026-12-11 (Fri) — 🚀 `launch:news-surface` DAY +8 — the arc's last beat
-
-- **`22:00Z`** · mint `campaign` = **`launch:news-surface:day8`** ·
-  **`utm_campaign` = `launch`**.
-- **✅ Day +4 shipped** (`launch:news-surface:day4`, posted 12-07T16:31Z), so
-  this beat is unblocked. Days 0, +2 and +4 all shipped on their own days —
-  the first arc this account has delivered complete since `launch:shop-the-look`
-  closed at 3 of 4.
-- **Day +8's job is the payoff, not the pitch.** Day 0 was *it exists*, +2 *you
-  can search it*, +4 *what it's like to use*; +8 is **one real story the surface
-  caught this week that you would have missed otherwise** — pick it off the site
-  that day and link straight to it with `/?item=<that story's id>`.
-- **No optional +14 post.** §1(a) allows one only if real replies or DMs exist to
-  quote with permission, and this account has had zero comments on 20 posts. The
-  arc closes complete at four of four; do not add a fifth to round it out.
-- **Feel first:** the small loyalty of a thing that kept being right. First
-  sentence is that.
-- **Then the detail:** the story, named, with its outlet — off the site's own
-  source link, never from memory.
-- **Media:** photo tile. **No era named.**
-- **X half: written FIRST, as its own post, Rule C applies.**
-
-## 2026-12-12 (Sat) — Blank Spaces timeline · `single-2013`, the 1989 solo years · week of 12-07 minimum
-
-- **`22:00Z`** · mint `campaign` =
-  **`timeline:love-story:single-2013-reset:2026-12-12`**
-- **`utm_campaign` = `timeline`** (Rule D). **Link:** `/?lens=love-story`.
-- **Chapter: `single-2013`** (2013-01-07 → 2015-03-01) — **a solo chapter, which
-  is the point.** This run goes *back* in the lens's own order rather than
-  forward, because three single periods were skipped and this is the strongest
-  of them: she carried Red around the world, moved from Nashville to Manhattan,
-  and presented 1989 as her first official pop album, un-partnered the whole
-  way. **"Shake It Off" opened the era at No. 1 and "Blank Space" then replaced
-  it at the top, making her the first woman to succeed herself on the Hot 100**
-  — verify that and every date against the Vault's own chapter record before a
-  word of it reaches copy.
-- **Era: `1989`** (13 never-used, well over §2's floor of 3) — genuinely earned,
-  the chapter *is* the 1989 reset.
-- **Feel first:** what it feels like to watch somebody rebuild themselves from
-  the ground up on purpose and make it look like fun. First sentence is that, in
-  first person — not a chart position, not a date, not `the`/`a`.
-- **Then the detail:** one confirmed, dated fact — the Hot 100 succession, or the
-  move to New York, told as one thing and not three.
-- **Nothing about who she was or was not seeing.** This is a *solo* chapter and
-  the absence of a relationship is not a subject; the reset is.
-- **Not displaced by news** (Rule B, since 2026-12-04). A moment landing today
-  goes out as an extra post and this chapter is drafted as planned.
-- **X half: written FIRST, as its own post, Rule C applies.**
-
-## 2026-12-13 (Sun) — 🎂 Her birthday · the one fixed beat of the fortnight
-
-- **`22:00Z`** · mint `campaign` = **`heartbeat:on-this-day:birthday-2026:2026-12-13`**
-- **`utm_campaign` = `heartbeat`** (Rule D).
-- **Link:** search the Vault for a moment dated **December 13** and link
-  `/?item=<that moment's id>` if one exists; **fall back to `/?era=debut`** if it
-  does not. **Never a bare domain.** Do not invent an `/?item=` id.
-- **Era: `debut`** (7 never-used ✅) — her birthday is the one day where the
-  beginning is the right place to point.
-- **Why this beat is fixed:** it is the one date in the fan calendar that needs
-  no sourcing and cannot move, it is the single biggest day of the fortnight on
-  every Swiftie feed, and an account that posts daily and misses her birthday has
-  failed at the only job it has. A displaced birthday cannot be made good the
-  next day.
-- **Feel first:** plain, unironic love. First sentence is a fan being glad she
-  was born, in first person, with no cleverness in it at all. This is the one
-  beat of the fortnight where warmth beats craft and a hook shape would be a
-  mistake.
-- **Then the detail:** one concrete, sourced thing — verify the year and anything
-  else off the moment record before it reaches copy, and **do not state an age
-  unless the record gives you the year**. No wishes on her behalf, no claims
-  about what she is doing today, nothing about her private life or her family.
-- **X half: written FIRST, as its own post, Rule C applies.** Two different
-  sentences of the same plain feeling, not one feeling and one joke.
-
-## 2026-12-14 (Mon) — The Runway thread hero, December · the fashion lens · window 12-11→15
-
-- **`22:00Z`** · mint `campaign` =
-  **`thread:fashion:single-best-item:2026-12-hero`**
-- **`utm_campaign` = `thread`** (Rule D). **Link:** `/?lens=fashion`.
-- **Angle `single-best-item`** (December's angle for Runway, computed in the
-  ledger): **one look from the lens, told whole.** The thread is the byline, not
-  the subject — do not describe the lens, do not count its entries, do not
-  survey an era. One garment, one night, one story.
-- **Placed on the window's first available day, not its last**, because 12-11,
-  12-12 and 12-13 are committed and a hero on its closing day is a hero one
-  failure away from being dropped. If it slips, 12-15 is its only remaining day.
-- **Pick the look off the live lens**, and prefer one whose own entry carries a
-  verified designer, event and date — a Runway post whose facts come from memory
-  is the one kind of post this lens cannot survive.
-- **Era:** name it **only** if the chosen look belongs to an era with ≥3
-  never-used photos (`midnights` 30 · `speak-now` 18 · `1989` 13 · `red` 11 ·
-  `reputation` 8 · `debut` 7 · `evermore` 7 · `fearless` 7 · `lover` 6 ·
-  `folklore` 5). **Never name `tloas` or `tortured-poets`** — both exhausted.
-- **Feel first:** the specific covetousness of a look you still think about
-  years later. First sentence is that, in first person.
-- **Then the detail:** the garment, the designer, the night and the date, off
-  the lens entry, exactly or not at all.
-- **Tile:** a Taylor photograph from the look's era leads. A
-  `/social/library/` screenshot of the lens may ride slide 2 **only** if the
-  library actually holds one of the fashion lens — do not invent a path.
-- **X half: written FIRST, as its own post, Rule C applies** — a different facet
-  of the same look, never the caption shortened.
-
-## 2026-12-15 (Tue) — Site moment: the Sherry Lansing Leadership Award speech
-
-- **`22:00Z`** · mint `campaign` =
-  **`heartbeat:site-moment:sherry-lansing-speech:2026-12-15`**
-- **`utm_campaign` = `heartbeat`** (Rule D).
-- **Link:** `https://www.longlivets.com/story/showgirl-sherry-lansing-award-speech`
-  (Rule E — the story's own page, not `/?item=`).
-- **Rule 0 subject, the newest open `notable` site moment (12-04 sheet).** She
-  received the 2026 Sherry Lansing Leadership Award at The Hollywood Reporter's
-  Women in Entertainment Gala on **Dec 2** and spoke about how women leaders get
-  looked at — the phrase on the record is *"viewed as quite suspicious"*.
-  [Intake #7421](https://github.com/JW-Incorporated/swift2/issues/7421) is the
-  sourcing record; the award *announcement* shipped on 11-24, so **this beat is
-  the speech, never the award**.
-- **The quote is the detail, not the opener** (Rule A). A caption that opens on
-  a quotation mark scores `onVoice` 3.
-- **Feel first:** the straight-backed pride of hearing her name the thing out
-  loud instead of smoothing it over. First sentence is that, in first person.
-- **Then the detail:** what she actually said, quoted exactly off the moment
-  record, with the award and the gala named after it. **No commentary of our
-  own about women in business, no politics, no editorialising** — her words,
-  the room, the date, and a fan's feeling about it. Nothing else.
-- **No era named** — `tloas` is exhausted; the pre-compute picks, and it now
-  reads this beat's own words.
-- **X half: written FIRST, as its own post, Rule C applies.**
-
-## 2026-12-16 (Wed) — 📰 NEWS RESERVE #2 (week of 12-14)
-
-- **`22:00Z` · `news:<event-slug>`** *(utm_campaign `news`)*, **or the named
-  fallback below** *(utm_campaign `heartbeat`)*. No `experiment` object. Never
-  drafted a day early. **🔴 ALWAYS DRAFT SOMETHING HERE.**
-- **Named fallback — mint `campaign` =
-  `heartbeat:site-moment:fifth-straight-aoty-nod:2026-12-16`**, built on
-  new-on-site moment
-  `vault-tloas-five-nods-for-the-2027-grammys-and-a-fifth-straight-album-up`.
-  **Link** `https://www.longlivets.com/story/showgirl-2027-grammy-nominations`
-  (Rule E).
-- **Feel first:** the disbelief of watching somebody do a once-in-a-career thing
-  for the fifth time and still get up for it. First sentence is that, in first
-  person — not the number.
-- **Then the detail:** how many nods and which categories, off the moment record
-  exactly. **The ceremony is in 2027 and has not happened** — write nothing that
-  implies a result, and never predict one.
-- **No era named** — `tloas` is exhausted; general pool.
+- **`22:00Z`** · mint `campaign` = **`launch:story-pages:day0`**
+- **`utm_campaign` = `launch`** (Rule D).
+- **🔴 DAY-0 GATE, and you must clear it before you write a word** (§1(a)):
+  fetch the anchor moment's own `https://www.longlivets.com/story/<slug>` over
+  HTTPS and confirm **`200`** and that the moment's own headline appears in the
+  body. If it does not, this beat does not ship and the day takes the week's
+  standby subject with the failure named in the PR body. No screenshot of a page
+  nobody loaded.
+- **What shipped, in one line a fan cares about:** every single moment on Long
+  Live now has **its own page at its own address** — so you can send somebody
+  one moment instead of the whole site, and it opens as that moment, with where
+  the facts came from and what to read next. ([PR
+  #7680](https://github.com/JW-Incorporated/swift2/pull/7680), live 12-13.)
+- **Not "we shipped a thing" — "here is the thing you can now do."** The post is
+  about sending one moment to one person, not about pages.
+- **Anchor moment: pick a genuinely good one and link its page** — the 12-15
+  sheet's rows all carry a `storyLink`; `showgirl-billboard-top-artist-2026-year-end`
+  and `christmas-tree-farm-single` are both live and both `200`. **Do not use
+  12-25's subject here** — that beat needs it.
+- **Feel first:** the specific itch of having found something and wanting to send
+  it to exactly one person. First sentence is that, in first person.
+- **Then the detail:** the anchor moment, named concretely, and the fact that it
+  has an address of its own now.
+- **Media:** a Taylor photograph leads, as always. An Instagram carousel may ride
+  a `/social/library/` screenshot of a real story page on slide 2 **only if the
+  library actually holds one** — do not invent a path, and **never** put a
+  screenshot on the X half (§1(a): X `site-screen` is permanently prohibited).
+- **No era named** — the pre-compute picks, and it reads this beat's own words.
 - **X half: written FIRST, as its own post, Rule C applies.**
 
 ## 2026-12-17 (Thu) — Blank Spaces thread hero, December · the love-story lens · window 12-16→20
@@ -395,11 +236,11 @@ click there is worth nothing to search. So:
   in the ledger): *"open it and find the one where ___ — reply with what you
   got."* The ask has to be answerable in under a minute on a phone, and the
   answer has to actually exist in the lens.
-- **🔴 This is a DIFFERENT beat from the timeline minimum, and the two are three
-  days apart** (12-12 and 12-20 are `timeline:love-story:*` chapters). So this
-  one is about the **lens as a thing to use**, never a chapter retold: the
-  challenge, the invitation, the reply. If you find yourself narrating a
-  relationship here, you are writing 12-20's post.
+- **🔴 This is a DIFFERENT beat from the timeline minimum, and they are four days
+  apart** (12-21 and 12-26 are `timeline:love-story:*` chapters). So this one is
+  about the **lens as a thing to use**, never a chapter retold: the challenge,
+  the invitation, the reply. If you find yourself narrating a relationship here,
+  you are writing 12-21's post.
 - **Feel first:** the pull of wanting to go check something immediately. First
   sentence is that, in first person.
 - **Then the detail:** the challenge itself, concrete, with a verified answer
@@ -411,56 +252,93 @@ click there is worth nothing to search. So:
   challenge the two halves ask for **different** things, never the same question
   twice. An X poll is allowed here if the platform offers one.
 
-## 2026-12-18 (Fri) — Site moment: her first Chiefs road game in almost three years, at SoFi
+## 2026-12-18 (Fri) — 🚀 `launch:story-pages` DAY +2 — the how-to
 
-- **`22:00Z`** · mint `campaign` =
-  **`heartbeat:site-moment:sofi-road-game:2026-12-18`**
-- **`utm_campaign` = `heartbeat`** (Rule D).
-- **Link:** `https://www.longlivets.com/story/showgirl-chiefs-rams-sofi-first-road-game`
-  (Rule E).
-- **Rule 0 subject** (12-05 sheet; [intake
-  #7452](https://github.com/JW-Incorporated/swift2/issues/7452)). She went to the
-  Chiefs–Rams game at SoFi Stadium with Dakota Johnson, MGK and Alana Haim —
-  her first road game in almost three years.
-- **This is the light one in a heavy fortnight**, and it should read like it: a
-  friend group in a box at a football game. **Feel first:** the ordinary delight
-  of her just going out with her friends. First sentence is that, in first
-  person.
-- **Then the detail:** the stadium, the match-up and who she was with, off the
-  moment record exactly — and **nothing at all about her marriage, her family,
-  or anything a camera caught that the record does not state as fact.**
+- **`22:00Z`** · mint `campaign` = **`launch:story-pages:day2`**
+- **`utm_campaign` = `launch`** (Rule D).
+- **Literally where to tap. Assume the reader has never found it.** Open a
+  moment on longlivets.com → the share button → it hands you that moment's own
+  `/story/` address (`buildShareUrl`, decision 2026-12-13). Three steps, in
+  order, in plain words, with no repo vocabulary anywhere in the caption.
+- **🔴 Verify the tap-path yourself before writing it** — load a moment and
+  confirm the share action actually returns a `/story/` address. A how-to for a
+  path nobody walked is how a broken feature gets a caption.
+- **Both halves pair, despite §1(a)'s table.** The arc table was written when
+  `+2` was an Instagram-only slot; §2's pairing rule and
+  `strategy-params.json`'s `pairing.requireBothPlatforms` govern now, and the
+  previous arc shipped all four beats as pairs. The X half is a different
+  sentence about the same three taps, not the caption shortened.
+- **Feel first:** the small satisfaction of finally knowing where the thing is.
+  First sentence is that, in first person — not an instruction.
+- **Media:** Taylor photograph leads; the tap-path screens may ride later
+  Instagram slides only if the library holds them. Never on X.
+- **No era named** — the pre-compute picks.
+- **X half: written FIRST, as its own post, Rule C applies.**
+
+## 2026-12-19 (Sat) — 📰 NEWS RESERVE #1 (week of 12-15)
+
+- **`22:00Z` · `news:<event-slug>`** *(utm_campaign `news` — the only legitimate
+  use of it in this window, Rule D)*, **or the named fallback below**
+  *(utm_campaign `heartbeat`)*. No `experiment` object. Never drafted a day early.
+- **🔴 ALWAYS DRAFT SOMETHING HERE.** A reserve is an assigned slot with two
+  possible subjects, never a gap held open for a run that may not fire.
+- **Named fallback — mint `campaign` =
+  `heartbeat:site-moment:oscar-song-qualifies:2026-12-19`**, `utm_campaign` =
+  **`heartbeat`**, built on [intake
+  #7634](https://github.com/JW-Incorporated/swift2/issues/7634): *"I Knew It, I
+  Knew You"* is on the Academy's published list of songs that **qualified** for
+  the 2027 Best Original Song race (TheWrap, Dec 11). **This is the half of
+  Marjorie's ask [#7751](https://github.com/JW-Incorporated/swift2/issues/7751)
+  this desk can actually place.**
+- **🔴 NEVER call it a nomination, and never predict one** (owner decision
+  2026-12-13, `docs/decisions.md`; the news worker holds a draft that says
+  "nominated" here, and so does this desk). Qualified, eligible, shortlisted —
+  her song is on the list, the nominations are expected **Jan. 21** and have not
+  happened. Write nothing that implies a result.
+- **Link:** search the Vault for this moment's own story page and paste its
+  `/story/<slug>` if one exists (`i-knew-it-i-knew-you-oscar-buzz` is live and
+  `200`, and may be the right page — check that it is actually about the
+  qualification before using it). If no page covers it, the live news row's
+  `/?item=` is correct (Rule E).
+- **Feel first:** the held breath of watching a song you love get taken
+  seriously by the one room that had not weighed in yet. First sentence is that,
+  in first person — not the award's name.
 - **No era named** — `tloas` is exhausted; general pool.
 - **X half: written FIRST, as its own post, Rule C applies.**
 
-## 2026-12-19 (Sat) — 📰 NEWS RESERVE #3 (week of 12-14)
+## 2026-12-20 (Sun) — 🚀 `launch:story-pages` DAY +4 — the example
 
-- **`22:00Z` · `news:<event-slug>`** *(utm_campaign `news`)*, **or the named
-  fallback below** *(utm_campaign `heartbeat`)*. No `experiment` object. Never
-  drafted a day early. **🔴 ALWAYS DRAFT SOMETHING HERE.**
-- **Named fallback — mint `campaign` =
-  `heartbeat:site-moment:big-machine-opens:2026-12-19`**, built on new-on-site
-  moment `vault-debut-big-machine-opens-for-business-with-a-15-year-old-on-the-ros`.
-  **Link** `https://www.longlivets.com/story/big-machine-opens-2005` (Rule E).
-- **Era: `debut`** (7 never-used ✅) — earned: the subject is a brand-new
-  Nashville label opening its doors with a fifteen-year-old on the roster.
-- **Feel first:** the vertigo of a beginning you can now see the whole shape of —
-  somebody took a chance on a fifteen-year-old and everything since came out of
-  that room. First sentence is that, in first person.
-- **Then the detail:** who opened what, when, and her age — off the moment
-  record, exactly or not at all. **This moment's own media is a video and this
-  pipeline posts one image**, so the pre-compute's never-used photograph is the
-  image, exactly as on any other beat. A video-media moment is a fine *subject*;
-  it is never the media (invariant 5).
+- **`22:00Z`** · mint `campaign` = **`launch:story-pages:day4`**
+- **`utm_campaign` = `launch`** (Rule D).
+- **One real result the feature produced — the proof it is good.** Take one
+  story page and show what is actually on it: the moment, where every fact came
+  from, and the "keep reading" that points at the next one. §1(a) calls this
+  slot "example output" and it is the arc's strongest beat, because it is the
+  only one where the product does the talking.
+- **A DIFFERENT moment from 12-16's anchor and from 12-25's.** Good candidates,
+  all `200` on 2026-12-15:
+  `showgirl-billboard-top-artist-2026-year-end`,
+  `showgirl-colin-farrell-slightest-touch-song-license`,
+  `showgirl-sherry-lansing-award-speech`. **Paste the slug exactly; never build
+  one.**
+- **Feel first:** the relief of reading something about her where you can see
+  exactly where it came from. First sentence is that, in first person.
+- **Then the detail:** the moment itself, concretely, off its own page — and
+  nothing about pages as a concept.
+- **Media:** Taylor photograph leads; the page itself may ride Instagram slide 2
+  only if the library holds a screenshot of it. Never on X.
+- **No era named** — the pre-compute picks.
 - **X half: written FIRST, as its own post, Rule C applies.**
 
-## 2026-12-20 (Sun) — Blank Spaces timeline · `rel-hiddleston`, the 2016 summer · week of 12-14 minimum
+## 2026-12-21 (Mon) — Blank Spaces timeline · `rel-hiddleston`, the 2016 summer · week of 12-15 minimum
 
 - **`22:00Z`** · mint `campaign` =
-  **`timeline:love-story:hiddleston-2016:2026-12-20`**
+  **`timeline:love-story:hiddleston-2016:2026-12-21`**
 - **`utm_campaign` = `timeline`** (Rule D). **Link:** `/?lens=love-story`.
 - **Chapter: `rel-hiddleston`** (2016-06-15 → 2016-09-06) — the next chapter
-  forward from Calvin Harris in the lens's own order. The lens's own note is the
-  brief: *the summer when "Getaway Car" and reputation were already loading.*
+  forward from Calvin Harris and `single-2013` in the lens's own order. The
+  lens's own note is the brief: *the summer when "Getaway Car" and reputation
+  were already loading.*
 - **Era: `reputation`** (8 never-used ✅). The lens tags this chapter `1989` and
   `reputation` both; `reputation` is the one the story is pointing at.
 - **🔴 The subject is the song and the turn, not the relationship.** Confirmed
@@ -479,6 +357,181 @@ click there is worth nothing to search. So:
   extra post.
 - **X half: written FIRST, as its own post, Rule C applies.**
 
+## 2026-12-22 (Tue) — Taylor's Version thread hero, December · the taylors-version lens · window 12-21→25
+
+- **`22:00Z`** · mint `campaign` =
+  **`thread:taylors-version:behind-the-data:2026-12-hero`**
+- **`utm_campaign` = `thread`** (Rule D). **Link:** `/?lens=taylors-version`.
+- **Angle `behind-the-data`** (December's angle for Taylor's Version, computed
+  in the ledger): one number off the lens that only makes sense once somebody
+  explains it. The number is the hook; the thread is the byline, not the
+  subject. **Do not survey the lens and do not count its entries.**
+- **🔴 Pick the number off the live lens and verify it there** — a
+  behind-the-data post whose figure came from memory is the single worst thing
+  this angle can produce, and the angle has no cover if the number is wrong.
+  One number, stated once, sourced in the lens.
+- **Feel first:** the small jolt of a number landing differently once you know
+  what is behind it. First sentence is that, in first person — **not the
+  number**, which is the detail (Rule A).
+- **Era:** name it **only** if the chosen entry belongs to an era with ≥3
+  never-used photos (`midnights` 30 · `speak-now` 18 · `1989` 12 · `red` 11 ·
+  `reputation` 8 · `lover` 6 · `debut` 5 · `evermore` 5 · `folklore` 5).
+  **Never name `tloas`, `tortured-poets` or `fearless`** — the first two are
+  exhausted and `fearless` is one spend off the floor. If the entry you want is
+  a *Fearless (Taylor's Version)* one, that is fine as a **subject** — just do
+  not name the era, and let the pre-compute pick.
+- **Tile:** a Taylor photograph leads. A `/social/library/` screenshot of the
+  lens may ride Instagram slide 2 **only** if the library actually holds one —
+  do not invent a path.
+- **X half: written FIRST, as its own post, Rule C applies** — a different facet
+  of the same number, never the caption shortened.
+
+## 2026-12-23 (Wed) — 📰 NEWS RESERVE #2 (week of 12-22)
+
+- **`22:00Z` · `news:<event-slug>`** *(utm_campaign `news`)*, **or the named
+  fallback below** *(utm_campaign `heartbeat`)*. No `experiment` object. Never
+  drafted a day early. **🔴 ALWAYS DRAFT SOMETHING HERE.**
+- **Named fallback — mint `campaign` =
+  `heartbeat:site-moment:sofi-road-game:2026-12-23`**, built on the 12-05
+  `new-on-site` sheet ([intake
+  #7452](https://github.com/JW-Incorporated/swift2/issues/7452)). **Link**
+  `https://www.longlivets.com/story/showgirl-chiefs-rams-sofi-first-road-game`
+  (Rule E; fetched 2026-12-15, `200`).
+- She went to the Chiefs–Rams game at SoFi Stadium with Dakota Johnson, MGK and
+  Alana Haim — **her first road game in almost three years.** Carried over from
+  12-18, where the launch arc took the slot.
+- **This is the light one in a heavy fortnight**, and it should read like it: a
+  friend group in a box at a football game. **Feel first:** the ordinary delight
+  of her just going out with her friends. First sentence is that, in first
+  person.
+- **Then the detail:** the stadium, the match-up and who she was with, off the
+  moment record exactly — and **nothing at all about her marriage, her family,
+  or anything a camera caught that the record does not state as fact.**
+- **No era named** — `tloas` is exhausted; general pool.
+- **X half: written FIRST, as its own post, Rule C applies.**
+
+## 2026-12-24 (Thu) — 🚀 `launch:story-pages` DAY +8 — the callback
+
+- **`22:00Z`** · mint `campaign` = **`launch:story-pages:day8`**
+- **`utm_campaign` = `launch`** (Rule D).
+- **Tie it to a fan use-case and invite a reply** (§1(a)): *which moment did you
+  send somebody?* The arc's X-led beat — write the X half first and let it
+  carry the ask, with the Instagram sibling as its own post rather than an echo.
+- **🔴 Do not quote or screenshot a reply.** §1(a)'s optional +14 beat is the
+  only slot that may do that, it needs real replies and the creator's
+  permission, and this account has had neither. If no replies arrive, the arc
+  closes complete at four and nothing is owed.
+- **Feel first:** the pleasure of having one moment you keep handing to people.
+  First sentence is that, in first person, and it is about *her*, not about us.
+- **Then the detail:** one named moment, with its own page, as the example of
+  what you would send.
+- **Media:** a real credited Taylor photograph on both halves (§1(a): the
+  callback takes a photo, never a screenshot).
+- **No era named** — the pre-compute picks.
+- **X half: written FIRST, as its own post, Rule C applies.**
+
+## 2026-12-25 (Fri) — 🎄 Christmas Day · *Christmas Tree Farm*, from the girl who literally grew up on one
+
+- **`22:00Z`** · mint `campaign` =
+  **`heartbeat:site-moment:christmas-tree-farm:2026-12-25`**
+- **`utm_campaign` = `heartbeat`** (Rule D).
+- **Link:** `https://www.longlivets.com/story/christmas-tree-farm-single`
+  (Rule E; fetched 2026-12-15, `200`).
+- **The one fixed beat of this fortnight, and the warmest slot of the year.**
+  The holiday single out **Dec. 6, 2019**, written days earlier, with a
+  self-directed video cut entirely from real Taylor-family home movies shot at
+  the Pennsylvania tree farm where she grew up — sledding, Santa visits, a young
+  Taylor unwrapping her first guitar on Christmas morning. Every fact in the
+  moment record (`supabase/seed/content/lover.mjs`,
+  `christmas-tree-farm-single`); sourced to Billboard and the song's own record.
+- **This is also the honest answer to Marjorie's ask
+  [#7751](https://github.com/JW-Incorporated/swift2/issues/7751)** — the Fallon
+  `#FallonFlashback` clip that prompted it is Taylor talking about growing up on
+  that exact farm. The clip itself is an unwatched archive title and cannot
+  carry a post; the moment behind it is sourced, dated, on the site and has a
+  page of its own, and it lands on the one day it means the most. **Do not cite
+  the YouTube clip as a source** — cite the moment record.
+- **Era: `lover`** (6 never-used ✅) — earned: a Lover-era standalone single.
+- **Feel first:** the specific ache of a Christmas song by somebody who actually
+  had that Christmas. First sentence is that, in first person — **no date, no
+  chart position, and not the song title in quotes** (Rule A; this is precisely
+  the shape 12-14 got wrong).
+- **Then the detail:** the home movies and the farm, off the moment record
+  exactly. **Nothing about her family as people**, nothing about where anyone
+  lives now — the video is the subject, the childhood is the feeling.
+- **X half: written FIRST, as its own post, Rule C applies.**
+
+## 2026-12-26 (Sat) — Blank Spaces timeline · `single-2010`, writing *Speak Now* alone · week of 12-22 minimum
+
+- **`22:00Z`** · mint `campaign` =
+  **`timeline:love-story:single-2010:2026-12-26`**
+- **`utm_campaign` = `timeline`** (Rule D). **Link:** `/?lens=love-story`.
+- **Chapter: `single-2010`** (2010-02-01 → 2010-10-01) — a catch-up, taken
+  deliberately out of forward order. The lens's own note is the brief: *wrote all
+  of Speak Now solo — a deliberate statement of authorship after whispers that
+  others wrote her hits.* Songs on the entry: *"Mine"*, *"Speak Now"*.
+- **Why this chapter and not `single-2016`:** `single-2016` is the stretch
+  straight after 12-21's chapter, so taking it five days later would be writing
+  that relationship's aftermath — which this lens may never do. `single-2010` is
+  about authorship and nothing else, and it is the oldest unposted chapter.
+- **Era: `speak-now`** (18 never-used ✅) — earned, and the deepest supply in the
+  library.
+- **🔴 The subject is the writing, not a relationship** — this is a *single*
+  chapter, so there is no second person in it at all. Every standard-edition
+  song on that album carries her sole writing credit; that is the whole post.
+  Verify every date and credit against the Vault first.
+- **Feel first:** the quiet nerve of answering people who doubted you by just
+  doing the work alone. First sentence is that, in first person.
+- **Then the detail:** one confirmed fact off the lens entry — the sole credit,
+  or one of the two songs named — exactly or not at all.
+- **Not displaced by news** (Rule B).
+- **X half: written FIRST, as its own post, Rule C applies.**
+
+## 2026-12-27 (Sun) — End Game thread hero, December · the the-proposal lens · window 12-26→31
+
+- **`22:00Z`** · mint `campaign` =
+  **`thread:the-proposal:quiz-poll:2026-12-hero`**
+- **`utm_campaign` = `thread`** (Rule D). **Link:** `/?lens=the-proposal`.
+- **Angle `quiz-poll`** (December's angle for End Game, computed in the ledger)
+  — and **this beat closes the December cycle at 6 of 6.** One question with a
+  real, checkable answer that lives in the lens, asked so a fan can answer it
+  from memory and then go check. Not a trivia dump; one question.
+- **🔴 Confirmed-only, and this lens needs saying twice.** The-proposal lens
+  touches an engagement and a wedding, so: no rumour, no private-life detail, no
+  third-party anecdote about the day, nothing a camera caught that the record
+  does not state as fact, nothing on the #36 blocklist. If the only interesting
+  question you can find needs one of those, pick a duller question.
+- **Feel first:** the fun of being asked something you are weirdly sure you know.
+  First sentence is that, in first person.
+- **Then the detail:** the question, singular, with its answer verified in the
+  lens before you write it.
+- **No era named** — cross-era lens, and `tloas` is exhausted anyway.
+- **X half: written FIRST, as its own post, Rule C applies** — the two halves ask
+  **different** questions. An X poll is allowed here if the platform offers one.
+
+## 2026-12-28 (Mon) — 📰 NEWS RESERVE #3 (week of 12-22) · Tree run day · 🗓️ MONTHLY REVIEW
+
+- **`22:00Z` · `news:<event-slug>`** *(utm_campaign `news`)*, **or the named
+  fallback below** *(utm_campaign `heartbeat`)*. No `experiment` object. Never
+  drafted a day early. **🔴 ALWAYS DRAFT SOMETHING HERE.**
+- **Named fallback — mint `campaign` =
+  `heartbeat:site-moment:fifth-straight-aoty-nod:2026-12-28`**, built on the
+  11-23 sheet's five-nods moment. **Link**
+  `https://www.longlivets.com/story/showgirl-2027-grammy-nominations` (Rule E;
+  fetched 2026-12-15, `200`). Carried over from 12-16, where the arc took the
+  slot.
+- **Feel first:** the disbelief of watching somebody do a once-in-a-career thing
+  for the fifth time and still get up for it. First sentence is that, in first
+  person — not the number.
+- **Then the detail:** how many nods and which categories, off the moment record
+  exactly. **The ceremony is in February 2027 and has not happened** — write
+  nothing that implies a result, and never predict one.
+- **No era named** — `tloas` is exhausted; general pool.
+- **X half: written FIRST, as its own post, Rule C applies.**
+- **This is also the weekly run day and the last Tree run of December**, so that
+  run appends `## Review — December 2026` below and comments the same summary on
+  the pinned `📋 Long Live — Status` issue.
+
 ---
 
 ## Review sections
@@ -486,40 +539,36 @@ click there is worth nothing to search. So:
 **Next monthly review:** the last Tree run of **December** (2026-12-28). It
 appends `## Review — December 2026` here per strategy §3 and comments the same
 summary on the pinned `📋 Long Live — Status` issue. **What it owes an answer
-on:** whether `mediaEarnsItsPlace` moved off 3.33 after #7516 landed; whether the
-complete four-beat `launch:news-surface` arc moved pageviews from our own links,
-which is the one number that is not zero; and the December thread cycle's final
-score out of six.
+on:** the December thread cycle's final score out of six (three of the six are
+placed in this window and all three have to land); whether `mediaEarnsItsPlace`
+moved off 3.33 across December's items now that #7516 ranks photos by the beat's
+own words; whether the complete four-beat `launch:story-pages` arc moved
+pageviews from our own links, which is the one number on this account that is
+not zero; and **the reel lane's first numbers** — reels, carousels and stories
+went live on 12-14, they are the only inventory Instagram serves to people who
+do not follow us, and the December review is the first honest place to read them.
 
-**What the 12-14 run owes, specifically.** Read
-`social/metrics/posts/2026-12/` for `launch:news-surface:day4` (posted
-2026-12-07T16:31Z) and answer the 02b close's falsifiability paragraph out loud:
-non-zero reach on that `16:00Z` pair while the on-time `22:00Z` controls stay at
-0 is outcome 1 and re-opens the hour; anything else and the close stands. Also
-place Taylor's Version (`behind-the-data`, window 12-21→25) and End Game
-(`quiz-poll`, window 12-26→31) — a December cycle that stops at four of six
-threads breaks the one promise §1(b) exists to keep.
+**What this plan is betting.** Last fortnight bet that the remaining problem was
+delivery and resolved cleanly against itself: delivery is now perfect two weeks
+running and reach is zero on all twenty-one measured December posts, at three
+different hours, with the last open falsifier answered this week. So there is
+nothing left in this file to point at reach, and this plan does not pretend
+otherwise. **It bets the one thing it still controls: that a fan who arrives
+should find something worth sending to one other person.** Four arc beats on the
+story pages that just shipped — the only lever here aimed at the one measured
+number that is not zero — three thread heroes so December closes six of six, two
+timeline chapters with the order repaired rather than rushed, three news
+reserves, and a Christmas beat that is genuinely about her childhood rather than
+about us. No experiment, no new mechanism, no new rule.
 
-**What this plan is betting.** Last fortnight bet that the account's remaining
-problem was delivery, and pointed every lever in the strategy at it. **That bet
-resolved, cleanly and against itself.** Delivery is now perfect — 20 of 20 items
-inside 32 minutes of their own scheduled time, nothing across midnight, zero
-failures, 34 of 34 distinct openers, 100% real photographs, the news floor met
-for the first time, a launch arc delivered complete — and reach is **0 on every
-single measured post, at three different hours**. There is nothing left in this
-file to point at reach. So this plan bets the only thing still unspent: **that
-the calendar's job for the rest of December is to be genuinely good rather than
-genuinely clever.** No experiment, no new mechanism, no new rule. Four thread
-heroes so all six get taught, two timeline chapters with the skipped order
-repaired, three news reserves so a moment always has somewhere to land, and
-every discretionary beat spent on something that actually happened to her in the
-last two weeks. If reach is still zero on 2026-12-28 with that, the answer is
-growth-plan §6's outward-reach engine and this desk should say so and stop
-proposing alternatives.
-
-**The honest ceiling, stated once.** Twenty posts this week, zero accounts
-reached, four Instagram followers, flat ten weeks. Nothing in this file fixes
-that and no caption can. The calendar's job in the meantime is to be worth
+**The honest ceiling, stated once.** Twenty-six posts in a week, zero accounts
+reached, followers flat an eleventh week, 26 site visitors. Nothing in this file
+fixes that and no caption can. What changed this week is that something else
+might: reels, carousels and stories went live on 12-14 and they are the first
+inventory this account has ever had that a non-follower can be served. They are
+not planned here and not counted here, and that is correct — but it means the
+next real movement on this account, if it comes, will come from that lane and
+not from this one. This calendar's job in the meantime is unchanged: be worth
 finding when someone finally arrives.
 
 ---

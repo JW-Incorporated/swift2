@@ -1,32 +1,74 @@
 {
-  "weekOf": "2026-12-07",
-  "whatChangedAndWhy": "Delivery is fixed and it bought nothing: all 20 items shipped inside 32 minutes of their scheduled time with zero failures, and all 7 December Instagram posts with metrics read reach 0 at three different hours — so Experiment 02b closed this morning as outcome 2, the hour is not the lever, and this fortnight places no experiment at all (strategy PR #7511, answering ask #7509). Two real wins: the news floor of 3 moments inside 48h was met for the first time via the new extra-post slot, and last week's mediaEarnsItsPlace ask landed as PR #7516, which now ranks each beat's photo by the words in the beat's own heading — so this calendar's headings deliberately carry library vocabulary, and I am making that a written strategy rule in its own PR (tree/strategy/2026-W50-1) so the next run does not rewrite a heading and silently change the picture. The lessons ledger is unchanged: zero edit/reject rows exist to attribute, findCodifiableRules returns nothing (autoCodify is false), and L002 has reached 8 weeks quiet but only 8 of the required 10 briefs, so it stays active two more weeks.",
+  "weekOf": "2026-12-15",
+  "whatChangedAndWhy": "Two things changed and one question closed. (1) Reels, carousels and daily stories went live on 12-14 by your decision, and none of them is this desk's: the planners choose, film and judge them, each on its own draft PR, so the calendar plans none and counts none. That makes strategy §2's \"What is out of scope\" wrong where it says reels and TikTok \"cannot be executed by any agent here\", so I am correcting that section myself in a separate strategy PR, along with the note that Experiment 03 (video against stills) is no longer mine to run — the reel lane will answer it with a bigger sample than a calendar beat ever could. (2) Experiment 02b's one open falsifier came back: the 12-07 16:00Z arm reads reach 0, so the close is confirmed rather than merely un-falsified and the hour is settled permanently at 22:00Z. I also raise one real strategy question in that PR rather than deciding it quietly: §1(e2)'s ceiling of 3 news moments per rolling 7 days was written when news competed with planned beats for the same slot, and the extra-post mechanism removed that competition — we ran six inside 48h this week at zero cost to anything planned, double the ceiling. The lessons ledger is unchanged and computed rather than eyeballed: zero edit/reject rows exist to attribute, findCodifiableRules returns nothing (autoCodify is false), and findRetirableRules returns nothing only because L002 is 10 weeks quiet against 9 briefs — this PR is the tenth, so next week retires it on arithmetic.",
   "calendar": [
-    { "day": 1, "text": "12-07 (Mon) — SPENT. The launch arc's day +4 pair shipped at 16:00Z and the Golden Globes news extra at 18:00Z; both the planned slot and the day's one news extra are used, so nothing is drafted for today." },
-    { "day": 2, "text": "12-08 (Tue) — COVERED BY QUEUE. December's Mood beat is already drafted and merged (mood:chip-spotlight, the '3am and the group chat's asleep' chip); planning a second campaign on it would trip the daily cap and skip one of the two." },
-    { "day": 3, "text": "12-09 (Wed) — NEWS RESERVE #1. Fallback: where 'I Knew It, I Knew You' came from, in her own words to Julia Roberts (intake #7522) — the song has had two nomination posts this week and zero about its origin." },
-    { "day": 4, "text": "12-10 (Thu) — Clue Web thread hero, angle origin-story, and the LAST day of its window: the first time she hid something on purpose and a fan found it. If it slips, December's Clue Web hero is gone." },
-    { "day": 5, "text": "12-11 (Fri) — launch:news-surface DAY +8, the arc's payoff beat: one real story the news surface caught this week that a fan would otherwise have missed. Day +4 shipped, so it is unblocked, and the arc closes complete at four of four — the first complete arc since shop-the-look." },
-    { "day": 6, "text": "12-12 (Sat) — Blank Spaces timeline, chapter single-2013: the 1989 reset, Red around the world then Nashville to Manhattan, un-partnered the whole way. This goes BACK in the lens's order on purpose, because three solo chapters were skipped before Calvin Harris." },
-    { "day": 7, "text": "12-13 (Sun) — Her birthday. The one fixed beat of the fortnight, plain unironic love in the first sentence, no hook shape at all: an account that posts daily and misses her birthday has failed at the only job it has." },
-    { "day": 8, "text": "12-14 (Mon) — The Runway thread hero, angle single-best-item: one look from the fashion lens told whole. Placed on its window's first free day rather than its last, so a single failure cannot drop it." },
-    { "day": 9, "text": "12-15 (Tue) — The Sherry Lansing Leadership Award speech she gave at the THR gala on Dec 2, where she named out loud how women leaders get looked at. The newest open notable site moment, and the route by which that gala reaches the feed at all." },
-    { "day": 10, "text": "12-16 (Wed) — NEWS RESERVE #2. Fallback: five nods for the 2027 Grammys and a fifth straight Album of the Year nomination — a once-in-a-career thing happening for the fifth time." },
-    { "day": 11, "text": "12-17 (Thu) — Blank Spaces thread hero, angle interactive-challenge: open the lens and find the one where ___, reply with what you got. Deliberately about the lens as a thing to use, never a chapter retold, because 12-12 and 12-20 are the chapters." },
-    { "day": 12, "text": "12-18 (Fri) — Her first Chiefs road game in almost three years, at SoFi with Dakota Johnson, MGK and Alana Haim. The light one in a heavy fortnight: a friend group in a box at a football game, and nothing beyond what the record states." },
-    { "day": 13, "text": "12-19 (Sat) — NEWS RESERVE #3. Fallback: Big Machine opening for business with a fifteen-year-old on the roster — somebody took a chance and everything since came out of that room. Era note debut, 7 never-used photos." },
-    { "day": 14, "text": "12-20 (Sun) — Blank Spaces timeline, chapter rel-hiddleston: the 2016 summer when 'Getaway Car' and reputation were already loading. The subject is the song and the turn, not the relationship." }
+    {
+      "day": 1,
+      "text": "12-15 (Tue) — COVERED BY QUEUE. The Sherry Lansing Leadership Award speech is already drafted, stamped and merged for 22:00Z; it is also the first shipped post to carry a /story/ link, which is what this fortnight's arc is about."
+    },
+    {
+      "day": 2,
+      "text": "12-16 (Wed) — launch:story-pages DAY 0. Every moment on the site now has its own page at its own address (PR #7680, live 12-13), so you can send somebody one moment instead of the whole site. The day-0 gate is fetching that page and checking it returns 200."
+    },
+    {
+      "day": 3,
+      "text": "12-17 (Thu) — Blank Spaces thread hero, angle interactive-challenge: open the lens and find the one where ___, reply with what you got. Deliberately about the lens as a thing to use, never a chapter retold, because 12-21 and 12-26 are the chapters."
+    },
+    {
+      "day": 4,
+      "text": "12-18 (Fri) — launch:story-pages DAY +2, the how-to: literally where to tap to get one moment's own link. Three steps, verified by actually walking them, with no repo words in the caption."
+    },
+    {
+      "day": 5,
+      "text": "12-19 (Sat) — NEWS RESERVE #1. Fallback: 'I Knew It, I Knew You' is on the Academy's published list of songs that qualified for the 2027 Best Original Song race (intake #7634). Never called a nomination — nominations are expected Jan. 21."
+    },
+    {
+      "day": 6,
+      "text": "12-20 (Sun) — launch:story-pages DAY +4, the example: one real story page showing what is actually on it, where every fact came from and what to read next. The arc's strongest beat, because the product does the talking."
+    },
+    {
+      "day": 7,
+      "text": "12-21 (Mon) — Blank Spaces timeline, chapter rel-hiddleston: the 2016 summer when 'Getaway Car' and reputation were already loading. The subject is the song and the turn, not the relationship."
+    },
+    {
+      "day": 8,
+      "text": "12-22 (Tue) — Taylor's Version thread hero, angle behind-the-data: one number off the lens that only makes sense once somebody explains it, verified in the lens before it is written."
+    },
+    {
+      "day": 9,
+      "text": "12-23 (Wed) — NEWS RESERVE #2. Fallback: her first Chiefs road game in almost three years, at SoFi with Dakota Johnson, MGK and Alana Haim — the light one in a heavy fortnight. Carried from 12-18, where the arc took the slot."
+    },
+    {
+      "day": 10,
+      "text": "12-24 (Thu) — launch:story-pages DAY +8, the callback on X: which moment did you send somebody? If no replies arrive the arc closes complete at four and nothing is owed."
+    },
+    {
+      "day": 11,
+      "text": "12-25 (Fri) — Christmas Day: 'Christmas Tree Farm', the 2019 single whose video is cut from real Taylor-family home movies shot on the Pennsylvania farm she grew up on. The warmest slot of the year, on the one day it means the most."
+    },
+    {
+      "day": 12,
+      "text": "12-26 (Sat) — Blank Spaces timeline, chapter single-2010: writing all of Speak Now alone, after whispers that other people wrote her hits. Taken out of forward order on purpose, because the chapter that comes next would be writing 12-21's aftermath."
+    },
+    {
+      "day": 13,
+      "text": "12-27 (Sun) — End Game thread hero, angle quiz-poll. This beat closes the December cycle at six threads of six, which is the one promise the thread rotation exists to keep."
+    },
+    {
+      "day": 14,
+      "text": "12-28 (Mon) — NEWS RESERVE #3 and the monthly review. Fallback: five nods for the 2027 Grammys and a fifth straight Album of the Year nomination, carried from 12-16 where the arc took the slot."
+    }
   ],
   "proposals": [],
   "questions": [],
   "needsFromMarjorie": [
     {
-      "ask": "Add a utm_campaign-family check to check-drafts.mjs so a link's utm_campaign must equal the text before the first colon in the item's own campaign",
-      "why": "Rule 6a has been published since 2026-11-01 and nothing enforces it: 2 of this week's 10 pairs (12-06 critics-choice, 12-07 golden-globes) embedded utm_campaign=news on a heartbeat:event-news: campaign, so their site visits land in the news bucket of utm-visit:<family> while weekly-scorecard.mjs counts them under heartbeat — the traffic counter and the scorecard now disagree about the same two pairs, which is the exact unmeasurability #6521 was filed to end."
+      "ask": "Make the appearance side door reject a YouTube intent whose only fact is the video title, and whose title does not name Taylor as the person appearing",
+      "why": "All three fast-lane declines this week (social/inbox/closed/, 12-09, 12-10, 12-13) were appearance intents with nothing but an unwatched video title, and two were not her appearance at all — a TODAY nominations roundup and Jesse Eisenberg on Kimmel; the two still open include a #FallonFlashback archive clip. It is why your ask #7751 could not be met as asked, and the filter lives in scripts/appearance-discovery/**, outside this desk's rights."
     },
     {
-      "ask": "Make the appearance-discovery side door enrich a YouTube intent with verified content before writing it to social/inbox, or not write one at all",
-      "why": "2 of this week's 12 fast-lane declines were the GMA and TODAY appearance intents (social/inbox/closed/, 12-02 and 12-06), both declined because their only fact is an unwatched video title — 'any caption beyond restating it would embellish, so it cannot clear specific/notEmbarrassed 4'. They are structurally undraftable by construction, so every one of them costs a drafting pass to refuse and two real screen moments from Dec 3 reached neither platform."
+      "ask": "Add the opener-pattern count to scripts/social/weekly-scorecard.mjs so the weekly report does not have to compute it by hand",
+      "why": "Both docs/agents/tree.md's weekly report format and this run's prompt say the scorecard supplies the distinct opener-pattern count over the last 14 days, and it does not — grep finds no 'opener' anywhere in weekly-scorecard.mjs, so every week I recompute it off social/posted/ myself, which is exactly the hand-derived number the scorecard exists to replace."
     }
   ]
 }
