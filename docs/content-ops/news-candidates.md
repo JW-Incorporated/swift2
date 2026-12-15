@@ -27,6 +27,14 @@ so far".
 
 Stories: 95
 
+## Classic Christmas Songs Remain Popular Year After Year
+
+- first seen: 2026-12-15 10:56 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The article discusses how traditional Christmas songs like 'Last Christmas' continue to dominate holiday playlists, with fewer new tracks gaining similar prominence. It highlights the consistency of seasonal music preferences.
+- sources:
+  - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/15/arts/music/why-no-new-holiday-song-hits.html
+
 ## Celebrities Including Taylor Swift Seen at Restaurants
 
 - first seen: 2026-12-15 09:56 UTC | category: sighting | importance: 5
@@ -230,15 +238,6 @@ Stories: 95
 - sources:
   - [established] Billboard — https://www.billboard.com/music/music-news/chiefs-celebrate-travis-kelce-13-season-record-swift-bday-1236405828/
 
-## Taylor Swift's Birthday Dress Sparks Rumors About 2027 Plans
-
-- first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Fans speculate that the dress Taylor Swift wore for her birthday may contain clues regarding her plans for 2027, following recent rumors. The connection between her outfit and future announcements has captured the attention of fans.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74695137/taylor-swift-blue-birthday-dress-debut-tv-easter-egg/
-  - [unverified] ELLE — https://news.google.com/rss/articles/CBMisgFBVV95cUxQMnQ3TWNndjFQU3BYYmdCcHY2UGdOODZuVk42Wm9kZk9VbDlYSXpYa2M5QlZ3b3pRRFF2RW0xa2ltMFQybS1reUozcEZKclI4bkNjWmRxa1VlMjFnZWUtTzNyc0J6dVVud1ZKRFlmTVBpdXNNNmkxY21GUklvdml1WGx3Z3ZMbnpROWkwNEtBZnIyQjNveVRPQkY4cDFmN2xLdkZHR2VxWW9sMHZURENPY0tB?oc=5
-
 ## Celebrities Attend Taylor Swift's Birthday Celebration in NYC
 
 - first seen: 2026-12-14 13:36 UTC | category: sighting | importance: 5
@@ -265,6 +264,15 @@ Stories: 95
 - sources:
   - [unverified] E! News — https://news.google.com/rss/articles/CBMiqgFBVV95cUxOLWdhenhwVDNpTWM4S2ZhSTJwRGx0QUpmLUtLM3Y4Ulc0WHpfSDVfRjdqZDBDMzBaZ3FoRHl4Wi1VYmhtZXpadU1Lb0tIUU5nMkxOOFNuVGpOZnZiVHFPQ0VmUUtuSTdsSjhhY2pVZ0MxMTRoSTRKQ1puNUhnNmYwMTFHQWNGSmdoall5bERmUktJREtObkhnUG9rcC02WGg3d25ac3VIRWFNQQ?oc=5
   - [established] People — https://people.com/taylor-swift-steps-out-in-ice-blue-minidress-for-37th-birthday-celebrates-in-nyc-12377449
+
+## Taylor Swift's Birthday Dress Sparks Rumors About 2027 Plans
+
+- first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: Fans speculate that the dress Taylor Swift wore for her birthday may contain clues regarding her plans for 2027, following recent rumors. The connection between her outfit and future announcements has captured the attention of fans.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74695137/taylor-swift-blue-birthday-dress-debut-tv-easter-egg/
+  - [unverified] ELLE India — https://elle.in/fashion/taylor-swifts-birthday-dress-is-an-easter-egg-12910260
 
 ## Taylor Swift’s $1,995 Boots and Affordable Alternatives Found
 
@@ -803,11 +811,3 @@ Stories: 95
 - summary: An article explores the evolution of Taylor Swift's boot style, highlighting changes from western influences to urban glamour. It analyzes her fashion choices over time and their impact on her overall aesthetic.
 - sources:
   - [established] WWD — https://wwd.com/footwear-news/shoe-trends/taylor-swift-boot-style-cowboy-country-christian-louboutin-1239491705/
-
-## Fans Speculate on Possible Pregnancy Announcement by Taylor Swift
-
-- first seen: 2026-12-12 10:11 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Reports indicate that Taylor Swift fans are speculating about a potential pregnancy announcement. This comes amidst ongoing interest in Swift's personal life and relationships.
-- sources:
-  - [unverified] Reuters Connect — https://www.reutersconnect.com/item/news-of-the-week-taylor-swift-fans-convinced-pregnancy-announcement-on-the-way/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX09XU0hCQzEyMTYyMjQ
