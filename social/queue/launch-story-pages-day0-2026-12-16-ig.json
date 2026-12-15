@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-16T22:00:00Z",
   "campaign": "launch:story-pages:day0",
-  "body": "you know that itch when you find the perfect little moment and there's exactly ONE person who needs to see it? i finally get to scratch it 🥹\n\nevery moment on Long Live has its own page at its own address now. send it and it opens right on that moment, with where the facts came from and what to read next.\n\nthe first one i'm sending: Taylor finished 2026 at No. 1 on Billboard's year-end Top Artists chart for a record fifth time, with The Life of a Showgirl at No. 2 among albums.\n\nwho's getting your first one?\n\n📷 Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=instagram&utm_medium=social&utm_campaign=launch",
+  "body": "the first link i'm sending everyone from the new Long Live pages is this one: Taylor ended 2026 at No. 1 on Billboard's year-end Top Artists chart for a record fifth time, and The Life of a Showgirl sat at No. 2 on the albums list 🥹\n\nfive times. i keep reading that number back to myself.\n\nevery moment on the site lives on its own page now, so when this lands in my group chat it opens right on her, with the sources sitting underneath and more to read after. no more \"scroll down, no, further, keep going\" voice notes from me 💛\n\n📷 Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=instagram&utm_medium=social&utm_campaign=launch",
   "why": "Calendar 2026-12-16 beat: launch:story-pages day 0, the announce (story pages shipped in PR #7680, live 12-13). Day-0 gate cleared this run: https://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end returned 200 and its headline \"Top Artist of 2026: Taylor's record fifth year-end crown\" is in the page body. Chart facts all from that linked story (supabase/seed/content/the-life-of-a-showgirl.mjs; Complex, Alex Ocho, Dec. 1, 2026): No. 1 on Billboard's 2026 year-end Top Artists chart for a record fifth time, The Life of a Showgirl No. 2 among albums. Photo is the precomputed beat pick (Fearless set, Eras Tour Inglewood 2023), viewed via fetch-photo; not from the chart story and the caption claims nothing about it. No library story-page screenshot used (none confirmed), so no carousel. Pre-flight judge score was manual (L003).",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-15T11:06:21.790Z",
+      "fromBodyHash": "sha256:ef22f4e38d263e9decd9034970de5d8b3b28bcbbc8beaf84b03fe314ae928a33",
+      "changes": "I fixed the three dimensions that failed and kept the facts, photo credit and link the same.\n\n- **formula (scored 2):** I cut the \"you know that itch...?\" question at the start and the \"who's getting your first one?\" line at the end, which read as a tag-a-friend call to action. The caption now opens with a statement, ends on a small joke, and has no em dashes.\n- **onVoice (scored 3):** The feature description read like release notes (\"its own address\"). Now it's framed as my own group-chat habit: the link \"opens right on her,\" with the sources underneath and more to read after. I also added a gush line about the record fifth time so the feeling leads.\n- **notEmbarrassed (scored 3):** The Billboard moment now carries the post and the site feature sits second, so it no longer reads like an ad for the feature.\n- **specific (passed at 4):** The No. 1 year-end Top Artists for a record fifth time and The Life of a Showgirl at No. 2 among albums are still there, word for word in substance.\n- **Difference from the X caption:** I avoided its opener and its phrasing (\"ahh,\" \"text your bestie,\" \"no scrolling, no hunting\")."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-15T11:06:53.158Z",
+      "bodyHash": "sha256:2fbc9d221e82f70109ee097a88c524d08136888ef152b4f6ceae12c3755618be",
+      "sig": "d1245fab965c09ffacf6414132d712a4c7130e477fcfd2a28915d27810b23c2d"
+    }
   }
 }

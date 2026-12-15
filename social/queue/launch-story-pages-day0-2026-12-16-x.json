@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-16T22:00:00Z",
   "campaign": "launch:story-pages:day0",
-  "body": "ahh you can text your bestie a single Long Live story now and it lands right there, no scrolling, no hunting. mine is going out tonight: Taylor topping Billboard's year-end artist chart for a RECORD fifth time 🥹\n\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=x&utm_medium=social&utm_campaign=launch",
+  "body": "my bestie is getting one Long Live story texted to her tonight and it's this: Taylor on top of Billboard's year-end artist chart for a RECORD fifth time 🥹 one tap and she's right on it, and i get to hear the screaming through the phone\n\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=x&utm_medium=social&utm_campaign=launch",
   "why": "Calendar 2026-12-16 beat: launch:story-pages day 0, the announce (story pages shipped in PR #7680, live 12-13). Day-0 gate cleared this run: https://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end returned 200 and its headline \"Top Artist of 2026: Taylor's record fifth year-end crown\" is in the page body. Chart facts all from that linked story (supabase/seed/content/the-life-of-a-showgirl.mjs; Complex, Alex Ocho, Dec. 1, 2026): No. 1 on Billboard's 2026 year-end Top Artists chart for a record fifth time. Photo is the precomputed beat pick (Fearless set, Eras Tour Inglewood 2023), viewed via fetch-photo: Taylor in frame, matches alt; not from the chart story and the caption claims nothing about it. Launch posts are exempt from the share-hook pass. Pre-flight judge score was manual (L003).",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-15T11:06:43.674Z",
+      "fromBodyHash": "sha256:c2a32fae43a16ab5c4075cc0f8c9137e7274bc2751b61e72c5200a074981a12f",
+      "changes": "I cut the product-copy line (\"lands right there, no scrolling, no hunting\") that pulled onVoice down to 3. The share feature now comes through as a fan moment: texting one story to my bestie, \"one tap and she's right on it,\" then hearing her scream through the phone. I rebuilt the sentences so they share fewer words with the Instagram sibling, which should clear the 80% similarity check. I dropped the phrasing the two captions shared (\"No. 1\", \"group chat\", \"opens right on her\", \"five times\"). The facts are the same (a record fifth time on top of Billboard's year-end artist chart, sending a single Long Live story) and the link is unchanged. It has one emoji and no em dashes, and at about 265 weighted characters it fits the 280 limit."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 3,
+        "specific": 4,
+        "formula": 4,
+        "notEmbarrassed": 3
+      },
+      "at": "2026-12-15T11:07:02.068Z",
+      "bodyHash": "sha256:7e7ec419f68e3c211e0f6d44558e859e515f646a66d13702c93c6fa912424af5",
+      "sig": "11f0426450711f60da6b692a5e58c5ea5105436596fb14902597813358894212"
+    }
   }
 }
