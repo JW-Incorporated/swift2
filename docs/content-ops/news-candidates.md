@@ -25,14 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 99
+
+## Taylor Swift and 'The Odyssey' Recognized in Oscar Shortlists
+
+- first seen: 2026-12-15 21:13 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift's work has been acknowledged alongside 'The Odyssey' in the latest Oscar shortlists, as reported by The New York Times. This recognition highlights her contribution to the music and film industry.
+- sources:
+  - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/15/movies/oscar-shortlist-odyssey-taylor-swift.html
 
 ## 2027 Oscars Song Shortlist Includes Taylor Swift and Others
 
 - first seen: 2026-12-15 20:14 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: The shortlist for the Best Original Song at the 2027 Oscars has been revealed, featuring Taylor Swift alongside artists like Damon Albarn, Charli XCX, and Noah Kahan. The announcement highlights the diverse musical talent being recognized this year.
 - sources:
+  - [established] ABC News — https://abcnews.com/GMA/Culture/taylor-swift-noah-kahan-lady-gaga-make-oscar-shortlist/story?id=138950688
   - [unverified] Consequence of Sound — https://consequence.net/2026/12/2027-oscars-shortlist-song-taylor-swift-damon-albarn/
   - [established] The Independent — https://www.independent.co.uk/arts-entertainment/films/news/taylor-swift-oscars-shortlist-toy-story-b3103353.html
 
