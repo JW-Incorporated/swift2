@@ -25,7 +25,48 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 95
+Stories: 98
+
+## 2027 Oscars Song Shortlist Includes Taylor Swift and Others
+
+- first seen: 2026-12-15 20:14 UTC | category: music | importance: 7
+- verification_status: corroborated | source_count: 2
+- summary: The shortlist for the Best Original Song at the 2027 Oscars has been revealed, featuring Taylor Swift alongside artists like Damon Albarn, Charli XCX, and Noah Kahan. The announcement highlights the diverse musical talent being recognized this year.
+- sources:
+  - [unverified] Consequence of Sound — https://consequence.net/2026/12/2027-oscars-shortlist-song-taylor-swift-damon-albarn/
+  - [established] The Independent — https://www.independent.co.uk/arts-entertainment/films/news/taylor-swift-oscars-shortlist-toy-story-b3103353.html
+
+## Taylor Swift's 'I Knew It, I Knew You' Nominated for 2027 Oscars
+
+- first seen: 2026-12-15 20:14 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift's song 'I Knew It, I Knew You' has been shortlisted for the Best Original Song category at the 2027 Oscars according to People.com. This recognition highlights her ongoing influence in the music industry.
+- sources:
+  - [established] People — https://people.com/taylor-swift-makes-2027-oscars-shortlist-best-original-song-12378385
+
+## Taylor Swift Facing Another Lawsuit Over Trademark Issues
+
+- first seen: 2026-12-15 20:14 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: A new lawsuit has been filed against Taylor Swift by a rival claiming trademark infringement over her recent posts. The lawsuit adds to the ongoing legal challenges Swift faces related to the 'Showgirl' trademark.
+- sources:
+  - [unverified] Bloomberg Law News — https://news.bloomberglaw.com/california-brief/taylor-swift-sued-again-by-showgirl-trademark-rival-over-posts
+
+## Taylor Swift's 'La Bola Negra' Makes Oscar Shortlist for Original Song
+
+- first seen: 2026-12-15 20:14 UTC | category: music | importance: 7
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift's song 'La Bola Negra' has been included in the shortlist for the Oscar for Best Original Song, according to Deadline. This recognition highlights Swift's impact and contribution to music in film.
+- sources:
+  - [established] Deadline — Taylor Swift tag — https://deadline.com/2026/12/taylor-swift-la-bola-negra-eisenberg-oscar-original-song-1237250964/
+
+## Jason Isbell Joins Taylor Swift's Birthday Dinner, Sparking TS13 Theories
+
+- first seen: 2026-12-15 20:14 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Jason Isbell's presence at Taylor Swift's birthday dinner has led fans to speculate about potential meanings related to her upcoming projects, particularly TS13. The fan theories have generated significant buzz online.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74711613/taylor-swift-jason-isbell-collaboration-rumors/
 
 ## Showgirl Files Lawsuit Against Taylor Swift
 
@@ -794,19 +835,3 @@ Stories: 95
 - summary: A professor discusses the differences in power dynamics between Jay-Z and Taylor Swift, suggesting that fans may be conflating fame with actual control within the music industry.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/professor-says-jay-z-more-211551281.html
-
-## Taylor Swift Faces Pregnancy Rumors Amid Past Warnings
-
-- first seen: 2026-12-12 20:07 UTC | category: relationship | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift is at the center of pregnancy rumors, which have intensified recently. This situation comes to light alongside her previous caution against invasive speculation regarding her personal life.
-- sources:
-  - [established] Fox News — https://www.foxnews.com/entertainment/taylor-swift-pregnancy-rumors-heat-past-warning-against-invasive-speculation-resurfaces
-
-## Taylor Swift Surprised with Gift at Chiefs Christmas Party
-
-- first seen: 2026-12-12 20:07 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift attended a Chiefs Christmas party where she received an unexpected present, bringing joy to the event.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-lights-she-receives-180036182.html
