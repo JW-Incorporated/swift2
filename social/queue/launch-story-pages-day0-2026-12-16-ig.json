@@ -1,0 +1,35 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "fearless-inglewood-2023-3-ig45",
+  "media": [
+    "/social/library/photos/taylor-fearless-inglewood-2023-3-ig45.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_Fearless_Set_Era_(53109405681).jpg",
+  "altText": [
+    "Taylor Swift in a shimmering gold fringed dress, microphone in hand, performing the Fearless set of the Eras Tour in Inglewood, 2023."
+  ],
+  "scheduledAt": "2026-12-16T22:00:00Z",
+  "campaign": "launch:story-pages:day0",
+  "body": "you know that itch when you find the perfect little moment and there's exactly ONE person who needs to see it? i finally get to scratch it 🥹\n\nevery moment on Long Live has its own page at its own address now. send it and it opens right on that moment, with where the facts came from and what to read next.\n\nthe first one i'm sending: Taylor finished 2026 at No. 1 on Billboard's year-end Top Artists chart for a record fifth time, with The Life of a Showgirl at No. 2 among albums.\n\nwho's getting your first one?\n\n📷 Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=instagram&utm_medium=social&utm_campaign=launch",
+  "why": "Calendar 2026-12-16 beat: launch:story-pages day 0, the announce (story pages shipped in PR #7680, live 12-13). Day-0 gate cleared this run: https://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end returned 200 and its headline \"Top Artist of 2026: Taylor's record fifth year-end crown\" is in the page body. Chart facts all from that linked story (supabase/seed/content/the-life-of-a-showgirl.mjs; Complex, Alex Ocho, Dec. 1, 2026): No. 1 on Billboard's 2026 year-end Top Artists chart for a record fifth time, The Life of a Showgirl No. 2 among albums. Photo is the precomputed beat pick (Fearless set, Eras Tour Inglewood 2023), viewed via fetch-photo; not from the chart story and the caption claims nothing about it. No library story-page screenshot used (none confirmed), so no carousel. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Opens on the feeling the beat asks for (one moment, one person), then says plainly what the new page does and anchors it on a sourced chart record. The photo is a real credited Taylor shot that supports rather than carries the post.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}

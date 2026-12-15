@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "fearless-inglewood-2023-3-ig45",
+  "media": [
+    "/social/library/photos/taylor-fearless-inglewood-2023-3-ig45.jpg"
+  ],
+  "mediaCredit": "Paolo Villanueva (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_The_Eras_Tour_Fearless_Set_Era_(53109405681).jpg",
+  "altText": [
+    "Taylor Swift in a shimmering gold fringed dress, microphone in hand, performing the Fearless set of the Eras Tour in Inglewood, 2023."
+  ],
+  "scheduledAt": "2026-12-16T22:00:00Z",
+  "campaign": "launch:story-pages:day0",
+  "body": "ahh you can text your bestie a single Long Live story now and it lands right there, no scrolling, no hunting. mine is going out tonight: Taylor topping Billboard's year-end artist chart for a RECORD fifth time 🥹\n\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=x&utm_medium=social&utm_campaign=launch",
+  "why": "Calendar 2026-12-16 beat: launch:story-pages day 0, the announce (story pages shipped in PR #7680, live 12-13). Day-0 gate cleared this run: https://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end returned 200 and its headline \"Top Artist of 2026: Taylor's record fifth year-end crown\" is in the page body. Chart facts all from that linked story (supabase/seed/content/the-life-of-a-showgirl.mjs; Complex, Alex Ocho, Dec. 1, 2026): No. 1 on Billboard's 2026 year-end Top Artists chart for a record fifth time. Photo is the precomputed beat pick (Fearless set, Eras Tour Inglewood 2023), viewed via fetch-photo: Taylor in frame, matches alt; not from the chart story and the caption claims nothing about it. Launch posts are exempt from the share-hook pass. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "Executes the day-0 launch beat as the thing you can now do: send one moment to one person, anchored on a checkable fact (record fifth year-end Top Artist crown). The photo is a real credited Taylor shot that supports rather than carries the post.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
