@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 94
+Stories: 95
+
+## Taylor Swift Featured in Discussion of Travis Kelce's Career Achievement
+
+- first seen: 2026-12-15 15:13 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is highlighted as a significant topic in conversations surrounding Travis Kelce's latest career milestone. This connection has garnered attention within the sports community and beyond.
+- sources:
+  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-becomes-talking-point-135225661.html
+
+## Gigi Hadid Seen with Card from Taylor Swift's Birthday Party
+
+- first seen: 2026-12-15 15:13 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Gigi Hadid was observed carrying a hand-drawn card that originated from Taylor Swift's birthday celebration.
+- sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74707344/gigi-hadid-taylor-swift-birthday-card/
 
 ## Taylor Swift Adds Bow to Birthday Outfit, Sparking Easter Egg Speculation
 
@@ -33,7 +49,7 @@ Stories: 94
 - verification_status: rumor | source_count: 1
 - summary: Taylor Swift's birthday outfit featured another bow, leading to speculation among fans about its potential significance as an Easter egg. The detail caught the attention of media outlets, prompting discussions on its meaning.
 - sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74707607/taylor-swift-easter-egg-bow/
+  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-incorporated-another-bow-131445444.html
 
 ## Taylor Swift's Wedding and Hollywood Megadeal Highlight Year in Culture
 
@@ -173,6 +189,14 @@ Stories: 94
   - [established] Elle — https://www.elle.com/culture/celebrities/a74698712/taylor-swift-37th-birthday-dinner-celeb-guests-friendship-history-explained/
   - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74696119/taylor-swift-37th-birthday-dinner-nyc-friend-group-photos/
 
+## Taylor Swift's Ice Blue Eyeliner Featured in Allure Photos
+
+- first seen: 2026-12-14 17:31 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Allure highlights Taylor Swift's striking ice blue eyeliner in a recent feature, showcasing her makeup look with accompanying photos.
+- sources:
+  - [established] Allure — https://www.allure.com/story/taylor-swift-baby-blue-eyeliner
+
 ## Taylor Swift's Birthday Outfit Features Affordable and Luxury Pieces
 
 - first seen: 2026-12-14 17:31 UTC | category: fashion | importance: 7
@@ -181,14 +205,6 @@ Stories: 94
 - sources:
   - [unverified] Marie Claire — https://www.marieclaire.com/fashion/celebrity-style/taylor-swift-2026-birthday-party-prada-dress/
   - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-without-kelce-baby-bump-prada-dress-celeb-packed-birthday-outing
-
-## Taylor Swift's Ice Blue Eyeliner Featured in Allure Photos
-
-- first seen: 2026-12-14 17:31 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Allure highlights Taylor Swift's striking ice blue eyeliner in a recent feature, showcasing her makeup look with accompanying photos.
-- sources:
-  - [established] Allure — https://www.allure.com/story/taylor-swift-baby-blue-eyeliner
 
 ## Taylor Swift Matches Aquazzura Shoes with Birthday Dress
 
@@ -794,11 +810,3 @@ Stories: 94
 - summary: A Psychology Today article explores the insights Taylor Swift provides regarding narcissistic abuse. The piece analyzes her perspective and its relevance to mental health discussions.
 - sources:
   - [unverified] Psychology Today — https://www.psychologytoday.com/us/blog/the-mental-mosaic/202612/patient-zero-what-taylor-swift-gets-right-about-narcissistic-abuse
-
-## Travis Kelce's Brief Remark Sparks Interest Among Taylor Swift Fans
-
-- first seen: 2026-12-12 15:11 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce made a two-word comment that has caught the attention of Taylor Swift fans. This has led to discussions and speculations within the fan community.
-- sources:
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/travis-kelces-instagram-comment-fuels-taylor-swift-pregnancy-speculation
