@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 92
+Stories: 93
+
+## Details from Taylor Swift's 37th Birthday Dinner with Guests
+
+- first seen: 2026-12-15 08:00 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift celebrated her 37th birthday with a dinner that featured two unexpected guests. The event highlights the singer's circle and social interactions as she marked the occasion.
+- sources:
+  - [unverified] ELLE Australia — https://www.elle.com.au/culture/celebrity/taylor-swift-birthday-dinner-guests/
 
 ## Notable Pop Culture Highlights of 2026 Discussed
 
