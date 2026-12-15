@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 96
+Stories: 92
 
 ## Gretchen Wilson Commends Taylor Swift's Poise and Grace
 
@@ -786,35 +786,3 @@ Stories: 96
 - summary: Taylor Swift attended a Chiefs Christmas party where she received an unexpected present, bringing joy to the event.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-lights-she-receives-180036182.html
-
-## Taylor Swift Could Win First Golden Globe After Five Nominations
-
-- first seen: 2026-12-12 17:11 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is nominated for her first Golden Globe after five previous nods. This potential award signifies her recognition in the film and television music sphere.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-could-finally-win-154643137.html
-
-## Taylor Swift Wears Little Black Dress at Holiday Party
-
-- first seen: 2026-12-12 17:11 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift showcased her love for little black dresses at Brittany Mahomes’s holiday party, continuing her stylish trend. The appearance highlights Swift's fashion choices during festive events.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-continues-her-streak-154530852.html
-
-## Taylor Swift Attends Chiefs WAGs Party in McQueen Dress
-
-- first seen: 2026-12-12 17:11 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was spotted at the Chiefs WAGs party wearing a $4,400 dress by Alexander McQueen. The event showcases her fashion choices and presence in the NFL community.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-wears-4-400-151929192.html
-
-## Taylor Swift's Birthday Celebration Scheduled at Rock & Roll Hall of Fame
-
-- first seen: 2026-12-12 17:11 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A birthday celebration for Taylor Swift is taking place this weekend at the Rock & Roll Hall of Fame in Cleveland. Fans can look forward to an exciting event honoring the artist.
-- sources:
-  - [unverified] WKYC — https://www.wkyc.com/article/entertainment/music/rock-hall/taylor-swift-cleveland-rock-and-roll-hall-of-fame-birthday-celebration/95-9ff0db2e-63b9-4846-8430-0f1fb0c4040d
