@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 107
+Stories: 109
+
+## Taylor Swift Appears on 2027 Oscars Song Shortlist
+
+- first seen: 2026-12-16 02:08 UTC | category: music | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is featured on the shortlist for the 2027 Oscars songs alongside Damon Albarn, as reported by Yahoo.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/movies/articles/taylor-swift-damon-albarn-headline-003937945.html
+
+## Taylor Swift advances in Oscar race for ‘Toy Story 5’ song
+
+- first seen: 2026-12-16 02:08 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has made a significant move towards potentially winning her first Oscar with her song for ‘Toy Story 5’. The news highlights her expanding influence in the film industry.
+- sources:
+  - [unverified] Page Six — https://pagesix.com/2026/12/15/entertainment/taylor-swift-takes-major-step-toward-winning-her-first-oscar-for-toy-story-5-song/
 
 ## Taylor Swift Hit with Second Lawsuit Over 'Life of a Showgirl'
 
