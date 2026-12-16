@@ -1,0 +1,35 @@
+{
+  "platform": "instagram",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "fearless-tour-2009-4",
+  "media": [
+    "/social/library/photos/taylor-fearless-tour-2009-4.jpg"
+  ],
+  "mediaCredit": "calmdownlove (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg",
+  "altText": [
+    "Wide view of Taylor Swift performing on a brightly lit stage in front of a large video wall during a 2009 Fearless-era concert."
+  ],
+  "scheduledAt": "2026-12-17T22:00:00Z",
+  "campaign": "thread:love-story:interactive-challenge:2026-12-hero",
+  "body": "i can never just glance at Blank Spaces, i always end up going back through all of it, so now you have to do it too 💛\n\nyour mission: open the lens and find the romance that began on a film set.\n\nthen find the one song pinned to it. tiny hint, it's the Fearless era, same as this photo.\n\nput the song title in the comments. no googling!! the answer is right there in the lens and it takes under a minute\n\n📷 calmdownlove (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/?lens=love-story&utm_source=instagram&utm_medium=social&utm_campaign=thread",
+  "why": "Calendar 2026-12-17 beat: Blank Spaces thread hero, December, angle interactive-challenge, link /?lens=love-story, utm_campaign=thread. A different ask from the X half (calendar Rule C). Verified answer exists in the lens (supabase/seed/lenses/relationships.mjs, entry rel-lautner): its note reads 'A fall romance that began on a film set', era fearless, one song listed: Back to December. The 'Fearless era' hint is from that entry's eraIds and the photo's own alt/eraTags (Fearless Tour 2009). Caption names no person and states no relationship fact beyond the hint. Confirmed-only: lens entries are publicly confirmed; nothing on the #36 blocklist. Photo viewed via fetch-photo: Taylor center stage with guitar, matches alt. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 4,
+      "notEmbarrassed": 4
+    },
+    "total": 21,
+    "rationale": "A one-minute treasure hunt through the lens with a real answer (the film-set romance, one song pinned to it) and a hint that only works because the photo is from that same era. Warm and first-person, a lens to use rather than a chapter retold.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
