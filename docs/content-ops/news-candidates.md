@@ -27,6 +27,14 @@ so far".
 
 Stories: 108
 
+## Taylor Swift Stuns in Holiday Party Look Featuring Subtle Bow
+
+- first seen: 2026-12-16 22:19 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: At a recent holiday party, Taylor Swift showcased a fashionable bejeweled look with a subtle bow, sparking rumors among fans regarding Easter eggs in her style choices.
+- sources:
+  - [established] Elle — https://www.elle.com/culture/celebrities/a74724490/taylor-swift-alexander-mcqueen-dress-bow-bag-meaning-chiefs-wags-christmas-party/
+
 ## Travis Kelce Discusses Fatherhood Aspirations Amid Taylor Swift Rumors
 
 - first seen: 2026-12-16 21:23 UTC | category: relationship | importance: 6
@@ -94,10 +102,11 @@ Stories: 108
 ## Taylor Swift Attends Holiday Party with Brittany Mahomes and Other WAGs
 
 - first seen: 2026-12-16 19:25 UTC | category: sighting | importance: 5
-- verification_status: single_source | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift was spotted attending her first holiday party as a wife alongside Brittany Mahomes and other Chiefs WAGs. The gathering showcased a festive atmosphere among friends.
 - sources:
   - [established] People — https://people.com/taylor-swift-blends-in-with-brittany-mahomes-chiefs-wags-in-new-holiday-party-photos-12386253
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-stuns-little-black-213249884.html
 
 ## Travis Kelce Shares Parenting Trick Inspired by His Father
 
@@ -910,11 +919,3 @@ Stories: 108
 - summary: Travis Kelce marked Taylor Swift's birthday with a notable Chiefs record that featured a unique numerology connection. The celebration has drawn attention to their relationship and its intertwining with sports milestones.
 - sources:
   - [unverified] شبكة تواصل الإخبارية — https://twaslnews1.twaslnews.com/9491306/
-
-## Kobe Bryant's 2019 Praise for Taylor Swift Resurfaces on Her Birthday
-
-- first seen: 2026-12-13 21:56 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A 2019 viral moment where Kobe Bryant praised Taylor Swift for embodying the 'Mamba Mentality' is making headlines again as it coincides with her 37th birthday. The acknowledgment highlights the impact of her persona in the entertainment industry.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/lifestyle/celebrities/2026/12/13/kobe-bryant-saw-the-mamba-mentality-in-taylor-swift-his-viral-praise-from-2019-resurfaces-on-her-37th-birthday.html
