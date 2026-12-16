@@ -12948,7 +12948,7 @@ export default {
             source_title: 'Travis Kelce, Taylor Swift Make First Appearance Since Training Camp',
             publisher: 'heavy.com',
             source_type: 'reputable_press',
-            accessed_at: '2026-09-27',
+            accessed_at: '2026-12-16',
             reliability_score: 2,
           },
           {
@@ -12969,10 +12969,10 @@ export default {
             reportedOn: '2026-08-09',
             status: 'faded',
             url: 'https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-taylor-swift-make-first-appearance-training-camp/',
-            note: 'Deuxmoi tip + unverified social photos via heavy.com/Yahoo; no established outlet confirmed it (social tier). Region-coarsened. Faded 2026-09-27: reported Aug 9, rechecked 09-22 and 09-27 (day 49, past the 45-day quiet window) — still no confirmation or denial. The separately confirmed mid-September 1587 Prime date nights are distinct, later events that never corroborated this tip.',
+            note: 'Deuxmoi tip + unverified social photos via heavy.com/Yahoo; no established outlet confirmed it (social tier). Region-coarsened. Faded 2026-09-27, past the 45-day quiet window. The later, confirmed 1587 Prime date nights are distinct events that never corroborated it. Rechecked 2026-12-16: heavy.com live, still no confirmation or denial.',
             sourceTier: 'social',
             locationSpecificity: 'region',
-            lastCheckedOn: '2026-09-27',
+            lastCheckedOn: '2026-12-16',
           },
         ],
         photos: [
@@ -14559,7 +14559,7 @@ export default {
       thumbnailUrl: null,
       moment: {
         context:
-          'With Travis Kelce away at Chiefs training camp — about seven weeks after the couple’s July wedding — Taylor was reported to have slipped out for a Friday-night catch-up with Dakota Johnson, a friend of more than a decade, somewhere in Los Angeles on Aug. 21, 2026. Fans framed it as her first proper girls’ night since becoming a newlywed.\n\nThe sourcing is thin and worth naming plainly. The report originated with the gossip account Deuxmoi and was picked up as a “report” by outlets including Just Jared and InStyle — all of them tracing back to that single blind item rather than confirming it independently. Neither Taylor nor Dakota appears in any photograph from the night, and neither has said a word about it. It is an easy-to-believe item that fits what is already known — the two have been close for years, and Taylor’s husband is in-season and out of town — without any of that making it confirmed. If a named outlet or either camp verifies the outing, the Rumor Desk can promote it; if it stays a lone social tip, it fades.',
+          'With Travis Kelce away at Chiefs training camp — about seven weeks after the couple’s July wedding — Taylor was reported to have slipped out for a Friday-night catch-up with Dakota Johnson, a friend of more than a decade, somewhere in Los Angeles on Aug. 21, 2026. Fans framed it as her first proper girls’ night since becoming a newlywed.\n\nThe sourcing is thin and worth naming plainly. The report originated with the gossip account Deuxmoi and was picked up as a “report” by outlets including Just Jared and InStyle — all of them tracing back to that single blind item rather than confirming it independently. Neither Taylor nor Dakota appears in any photograph from the night, and neither has said a word about it. It is an easy-to-believe item that fits what is already known — the two have been close for years, and Taylor’s husband is in-season and out of town — without any of that making it confirmed. It has since faded: reported in August, never confirmed or denied by a named outlet or either camp.',
         sources: [
           {
             outlet: 'Just Jared',
@@ -14567,7 +14567,7 @@ export default {
             source_title: 'Taylor Swift Keeps Low Profile for Night Out with Dakota Johnson at L.A. Hotspot (Report)',
             publisher: 'Just Jared',
             source_type: 'reputable_press',
-            accessed_at: '2026-09-23',
+            accessed_at: '2026-12-16',
             reliability_score: 2,
           },
           {
@@ -14588,10 +14588,10 @@ export default {
             reportedOn: '2026-08-21',
             status: 'faded',
             url: 'https://www.justjared.com/2026/08/23/taylor-swift-keeps-low-profile-for-night-out-with-dakota-johnson-at-l-a-hotspot-report/',
-            note: 'Deuxmoi blind item re-reported by outlets (Just Jared, InStyle) tracing to the same tip, not independent confirmation (social tier). Region-coarsened; venue and security detail dropped per redlines. Faded 2026-10-26: reported in August, never confirmed or denied. Two months on there is still no photo of either woman and no comment from either camp.',
+            note: 'Deuxmoi blind item re-reported by Just Jared and InStyle, all tracing to the same tip (social tier). Region-coarsened; venue and security detail dropped per redlines. Faded 2026-10-26: never confirmed or denied, no photo, no comment from either camp. Rechecked 2026-12-16: Just Jared live; a fresh search found only re-reports of the tip.',
             sourceTier: 'social',
             locationSpecificity: 'region',
-            lastCheckedOn: '2026-10-26',
+            lastCheckedOn: '2026-12-16',
           },
         ],
         // Photo pass #762 (2026-08-30): no photo of the rumored night exists —
