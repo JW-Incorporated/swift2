@@ -276,11 +276,12 @@ Stories: 109
 ## Details from Taylor Swift's 37th Birthday Dinner with Guests
 
 - first seen: 2026-12-15 08:00 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift celebrated her 37th birthday with a dinner that featured two unexpected guests. The event highlights the singer's circle and social interactions as she marked the occasion.
 - sources:
   - [unverified] ELLE Australia — https://www.elle.com.au/culture/celebrity/taylor-swift-birthday-dinner-guests/
   - [unverified] Red Carpet Fashion Awards — https://www.redcarpet-fashionawards.com/2026/12/15/what-taylor-swift-and-her-celebrity-friends-wore-to-her-37th-birthday-dinner/
+  - [unverified] Whiskey Riff — https://www.whiskeyriff.com/2026/12/15/jason-isbell-attended-taylor-swifts-birthday-dinner-swifties-think-hes-producing-her-next-album/
 
 ## Notable Pop Culture Highlights of 2026 Discussed
 
