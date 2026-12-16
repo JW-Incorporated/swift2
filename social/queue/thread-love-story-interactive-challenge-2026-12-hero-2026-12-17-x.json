@@ -1,0 +1,35 @@
+{
+  "platform": "x",
+  "lane": "calendar",
+  "mediaKind": "photo",
+  "photoId": "fearless-tour-2009-4",
+  "media": [
+    "/social/library/photos/taylor-fearless-tour-2009-4.jpg"
+  ],
+  "mediaCredit": "calmdownlove (CC BY 2.0), via Wikimedia Commons",
+  "mediaSource": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_during_Fearless_Tour_concert_in_Portland.jpg",
+  "altText": [
+    "Wide view of Taylor Swift performing on a brightly lit stage in front of a large video wall during a 2009 Fearless-era concert."
+  ],
+  "scheduledAt": "2026-12-17T22:00:00Z",
+  "campaign": "thread:love-story:interactive-challenge:2026-12-hero",
+  "body": "exactly one card in Blank Spaces has zero songs on it. a whole summer romance that barely left a lyrical trace, and i did NOT guess which one 😭\n\nopen the lens, find it, and tell me if you got there faster than i did\n\nhttps://www.longlivets.com/?lens=love-story&utm_source=x&utm_medium=social&utm_campaign=thread",
+  "why": "Calendar 2026-12-17 beat: Blank Spaces thread hero, December, angle interactive-challenge, link /?lens=love-story, utm_campaign=thread. Redraft of refused PR #7816 (judge: specific 3, thin detail): now carries a concrete, checkable lens fact. Source supabase/seed/lenses/relationships.mjs: of the ten entries, exactly one (rel-kennedy) has songs: [] and its note reads 'A summer romance near the Kennedy family compound in Hyannis Port — barely left a lyrical trace.' Caption names no person. Confirmed-only (the lens covers publicly confirmed relationships), nothing on the #36 blocklist. Different ask from the IG half (Rule C). Photo is the precomputed beat pick, viewed via fetch-photo: Taylor with guitar center stage, Fearless Tour 2009, matches alt; caption claims nothing about it. Pre-flight judge score was manual (L003).",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 5,
+      "onVoice": 4,
+      "specific": 4,
+      "mediaEarnsItsPlace": 3,
+      "notEmbarrassed": 4
+    },
+    "total": 20,
+    "rationale": "A one-minute ask with a real, surprising answer in the lens: the single chapter with no songs at all. First-person and a little sheepish, which is how a fan actually shares a find.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
