@@ -4645,6 +4645,12 @@
       "sha256": "30fc27ac609281a41febe53c0c451b5472140c8276aee3706326bca93606d97b",
       "reason": "Looks like a soft, low-res TV broadcast screenshot, not a real photo",
       "date": "2026-12-05"
+    },
+    {
+      "id": "press-40753ecbc40f",
+      "sha256": "1432a90522a0060909482288898fce78a14a03e0c7d9d3e088f26b3dc331e992",
+      "reason": "Collage of two photos; other people take up much of the frame.",
+      "date": "2026-12-16"
     }
   ]
 }
