@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 105
+Stories: 104
 
 ## Taylor Swift Involved in Second Lawsuit Over 'Showgirl' Legal Issues
 
@@ -885,11 +885,3 @@ Stories: 105
 - sources:
   - [unverified] Facebook — https://www.facebook.com/PhilippineSTAR/posts/happy-birthday-taylor-swift-award-winning-and-most-streamed-artist-in-the-philip/1734454548718417/
   - [established] People — https://people.com/taylor-swift-fashion-best-outfits-2026-12266282
-
-## 37 Iconic Moments of Taylor Swift for Her 37th Birthday
-
-- first seen: 2026-12-13 10:01 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: TMZ highlights 37 iconic moments of Taylor Swift as she celebrates her 37th birthday, showcasing her memorable style and presence.
-- sources:
-  - [unverified] TMZ — https://www.tmz.com/2026/12/13/taylor-swift-iconic-pictures-for-her-birthday/
