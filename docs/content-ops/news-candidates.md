@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 103
+Stories: 105
+
+## Performer Files Lawsuit Against Taylor Swift Over Album Title
+
+- first seen: 2026-12-16 00:08 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A Las Vegas performer, known for the column 'Confessions of a Showgirl', has filed a lawsuit against Taylor Swift concerning the name of her album. The specifics of the allegations and claims are yet to be disclosed.
+- sources:
+  - [unverified] MyNewsLA.com — https://mynewsla.com/hollywood/2026/12/15/vegas-performer-extends-lawsuit-vs-taylor-swift-over-showgirl-title/
+
+## Oscars 2027 shortlist reveals films that did not advance
+
+- first seen: 2026-12-16 00:08 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: The Oscars 2027 shortlist includes several films that failed to make the cut, while 'We Were Here' advances in the selection process. This announcement highlights the competitive nature of the Oscars and the films vying for recognition.
+- sources:
+  - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/oscars-2027-shortlist-indias-ramayana-gondhal-angh-fail-to-make-cut-we-were-here-advances-with-the-odyssey-digger-dune-part-three-taylor-swift/articleshow/136771321.cms
 
 ## Taylor Swift Makes 2027 Oscars Shortlist for Academy Award Consideration
 
@@ -79,11 +95,12 @@ Stories: 103
 ## 2027 Oscars Song Shortlist Includes Taylor Swift and Others
 
 - first seen: 2026-12-15 20:14 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 3
+- verification_status: corroborated | source_count: 4
 - summary: The shortlist for the Best Original Song at the 2027 Oscars has been revealed, featuring Taylor Swift alongside artists like Damon Albarn, Charli XCX, and Noah Kahan. The announcement highlights the diverse musical talent being recognized this year.
 - sources:
   - [established] ABC News — https://abcnews.com/GMA/Culture/taylor-swift-noah-kahan-lady-gaga-make-oscar-shortlist/story?id=138950688
   - [unverified] Consequence of Sound — https://consequence.net/2026/12/2027-oscars-shortlist-song-taylor-swift-damon-albarn/
+  - [unverified] Good Morning America — https://www.goodmorningamerica.com/culture/story/taylor-swift-noah-kahan-lady-gaga-make-oscar-shortlist-138950688
   - [established] The Independent — https://www.independent.co.uk/arts-entertainment/films/news/taylor-swift-oscars-shortlist-toy-story-b3103353.html
 
 ## Taylor Swift's 'I Knew It, I Knew You' Nominated for 2027 Oscars
@@ -170,9 +187,10 @@ Stories: 103
 ## Taylor Swift Featured in Discussion of Travis Kelce's Career Achievement
 
 - first seen: 2026-12-15 15:13 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Taylor Swift is highlighted as a significant topic in conversations surrounding Travis Kelce's latest career milestone. This connection has garnered attention within the sports community and beyond.
 - sources:
+  - [unverified] TheDailyNewsOnline.com — https://www.thedailynewsonline.com/news/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/article_2e41b924-d005-4aec-a7e0-5fb36e9a458e.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-becomes-talking-point-135225661.html
 
 ## Taylor Swift Adds Bow to Birthday Outfit, Sparking Easter Egg Speculation
