@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 109
+Stories: 108
+
+## Lawsuit Against Taylor Swift Over 'Showgirl' Title Extended
+
+- first seen: 2026-12-16 04:03 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A Las Vegas performer has extended their lawsuit against Taylor Swift regarding the use of the 'Showgirl' title. The case highlights ongoing legal disputes in the entertainment industry.
+- sources:
+  - [unverified] MyNewsLA.com — https://mynewsla.com/life/2026/12/15/vegas-performer-extends-lawsuit-vs-taylor-swift-over-showgirl-title-2/
 
 ## Taylor Swift Appears on 2027 Oscars Song Shortlist
 
@@ -51,14 +59,6 @@ Stories: 109
 - sources:
   - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/15/taylor-swift-maren-wade-second-lawsuit-copyright-infringement/93253115007/
 
-## Taylor Swift Faces New Lawsuit During Pregnancy Rumors
-
-- first seen: 2026-12-16 01:08 UTC | category: business | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is reportedly facing a new lawsuit as rumors about her pregnancy circulate. Details regarding the lawsuit have not been disclosed in the news item.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-slapped-lawsuit-amid-001649713.html
-
 ## Taylor Swift and Others Make Oscar Shortlist for Best Original Song
 
 - first seen: 2026-12-16 01:08 UTC | category: music | importance: 7
@@ -66,6 +66,14 @@ Stories: 109
 - summary: Taylor Swift, Noah Kahan, and Lady Gaga have been nominated for the Oscar shortlist in the category of best original song. This recognition highlights their contributions to film music.
 - sources:
   - [unverified] Rural Radio Network — https://ruralradio.com/rrn/abc_news/taylor-swift-noah-kahan-lady-gaga-make-oscar-short-list-for-best-original-song-abcid3a091d05/
+
+## Taylor Swift Faces New Lawsuit During Pregnancy Rumors
+
+- first seen: 2026-12-16 01:08 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is reportedly facing a new lawsuit as rumors about her pregnancy circulate. Details regarding the lawsuit have not been disclosed in the news item.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-slapped-lawsuit-amid-001649713.html
 
 ## Performer Files Lawsuit Against Taylor Swift Over Album Title
 
@@ -135,11 +143,12 @@ Stories: 109
 ## 2027 Oscars Song Shortlist Includes Taylor Swift and Others
 
 - first seen: 2026-12-15 20:14 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 4
+- verification_status: corroborated | source_count: 5
 - summary: The shortlist for the Best Original Song at the 2027 Oscars has been revealed, featuring Taylor Swift alongside artists like Damon Albarn, Charli XCX, and Noah Kahan. The announcement highlights the diverse musical talent being recognized this year.
 - sources:
   - [established] ABC News — https://abcnews.com/GMA/Culture/taylor-swift-noah-kahan-lady-gaga-make-oscar-shortlist/story?id=138950688
   - [unverified] Consequence of Sound — https://consequence.net/2026/12/2027-oscars-shortlist-song-taylor-swift-damon-albarn/
+  - [unverified] Everett Post — https://www.everettpost.com/entertainment/taylor-swift-noah-kahan-lady-gaga-make-oscar-short-list-for-best-original-song/
   - [unverified] Good Morning America — https://www.goodmorningamerica.com/culture/story/taylor-swift-noah-kahan-lady-gaga-make-oscar-shortlist-138950688
   - [established] The Independent — https://www.independent.co.uk/arts-entertainment/films/news/taylor-swift-oscars-shortlist-toy-story-b3103353.html
 
@@ -914,19 +923,3 @@ Stories: 109
 - summary: The Cincinnati Enquirer provides details on the channel for the Bengals-Chiefs game and the playing status of Tee Higgins.
 - sources:
   - [unverified] Cincinnati Enquirer — https://www.cincinnati.com/story/sports/nfl/bengals/2026/12/13/bengals-vs-chiefs-tv-streaming-tee-higgins-taylor-swift/93189884007/
-
-## Mckenna Grace Enthusiastically Supports Taylor Swift at Event
-
-- first seen: 2026-12-13 03:37 UTC | category: relationship | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: At The Hollywood Reporter's Women in Entertainment gala, actress Mckenna Grace expressed her admiration for Taylor Swift, declaring herself a huge fan. This showcase of fandom highlights the influence of Swift in the entertainment industry.
-- sources:
-  - [established] The Hollywood Reporter — YouTube channel — https://www.youtube.com/shorts/a3L4F29aLj4
-
-## Joan Cusack Commends Taylor Swift for Toy Story 5 Support
-
-- first seen: 2026-12-13 03:37 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Joan Cusack has expressed her appreciation for Taylor Swift's support of Toy Story 5, acknowledging her contribution of an original song for the film.
-- sources:
-  - [established] The Hollywood Reporter — YouTube channel — https://www.youtube.com/shorts/ff_oatJ-EmY
