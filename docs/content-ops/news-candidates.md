@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 101
+
+## Taylor Swift Faces Second Lawsuit
+
+- first seen: 2026-12-16 16:48 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is reportedly facing a second lawsuit, according to local news sources. Details about the lawsuit's nature or implications were not disclosed in the report.
+- sources:
+  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5073953014486-taylor-swift-slapped-with-shocking-second-lawsuit
+
+## New Developments in Taylor Swift's 'Showgirl' Trademark Battle
+
+- first seen: 2026-12-16 16:48 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Recent updates have emerged regarding Taylor Swift's ongoing trademark battle over the term 'Showgirl'. The situation is evolving, with further legal implications for the singer.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-showgirl-trademark-battle-152918603.html
 
 ## Taylor Swift May Pursue Major Role Similar to James Bond
 
@@ -142,11 +158,13 @@ Stories: 99
 ## Taylor Swift and Others Make Oscar Shortlist for Best Original Song
 
 - first seen: 2026-12-16 01:08 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 4
 - summary: Taylor Swift, Noah Kahan, and Lady Gaga have been nominated for the Oscar shortlist in the category of best original song. This recognition highlights their contributions to film music.
 - sources:
   - [unverified] Castanet — https://www.castanet.net/news/Entertainment/641305/Charli-xcx-and-John-Cale-freaking-out-as-Oscars-shortlist-nod-puts-them-in-race-with-Taylor-Swift-and-Lady-Gaga
   - [unverified] Rural Radio Network — https://ruralradio.com/rrn/abc_news/taylor-swift-noah-kahan-lady-gaga-make-oscar-short-list-for-best-original-song-abcid3a091d05/
+  - [unverified] The Early Registration — https://theearlyregistration.com/2026/12/16/taylor-swift-charli-xcx-lady-gaga-and-doechii-make-the-oscars-song-shortlist/
+  - [unverified] WSB-TV — https://www.wsbtv.com/news/trending/2027-oscars-taylor-swift-lady-gaga-make-cut-best-original-song-12-shortlists-named/DAJLXFWX3NBFPBWACPAEEHYWMU/
 
 ## Performer Files Lawsuit Against Taylor Swift Over Album Title
 
