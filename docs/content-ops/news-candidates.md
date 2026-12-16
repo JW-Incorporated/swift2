@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 107
+Stories: 106
 
 ## Taylor Swift Involved in Second Lawsuit Over 'Showgirl' Legal Issues
 
@@ -901,11 +901,3 @@ Stories: 107
 - summary: A collection of 13 standout moments showcasing Taylor Swift's fashion choices with Jimmy Choo shoes has been compiled. The article highlights her stylish footwear selections in various settings.
 - sources:
   - [established] WWD — https://wwd.com/footwear-news/shoe-trends/gallery/taylor-swift-best-jimmy-choo-shoe-moments-photos-1239492087/
-
-## Op-Ed Discusses Speculation Guidelines for Taylor Swift Fans
-
-- first seen: 2026-12-13 08:36 UTC | category: business | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An op-ed article explores the acceptable boundaries for speculation regarding Taylor Swift. It outlines the rules fans and media should consider when discussing her personal and professional life.
-- sources:
-  - [unverified] Newser — https://www.newser.com/story/401513/op-ed-its-ok-to-speculate-on-taylor-swift-with-rules.html
