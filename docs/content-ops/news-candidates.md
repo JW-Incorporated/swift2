@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 100
+Stories: 99
+
+## Taylor Swift May Pursue Major Role Similar to James Bond
+
+- first seen: 2026-12-16 15:48 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: According to a source, Taylor Swift is rumored to be considering a significant role that could align with the iconic James Bond franchise. No further details about the potential project have been disclosed.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/articles/taylor-swift-could-enter-her-145736112.html
+
+## Travis Kelce Addresses Controversy, Remains Silent on Taylor Swift Pregnancy Rumors
+
+- first seen: 2026-12-16 15:48 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Travis Kelce has addressed one controversy but is not providing any confirmation regarding rumors of Taylor Swift's pregnancy. The situation continues to attract attention amid their relationship.
+- sources:
+  - [unverified] Heavy.com — https://heavy.com/sports/nfl/kansas-city-chiefs/travis-kelce-reid-taylor-swift-pregnant/
+
+## Taylor Swift Makes Announcement Following Birthday Celebration
+
+- first seen: 2026-12-16 15:48 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent announcement has garnered significant attention, coinciding with the days following her birthday party. The details of the announcement have not been disclosed in the current news item.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-announcement-draws-attention-000332739.html
 
 ## Taylor Swift Wears $4K Alexander McQueen Off-The-Shoulder Dress
 
@@ -107,14 +131,6 @@ Stories: 100
 - sources:
   - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/15/taylor-swift-maren-wade-second-lawsuit-copyright-infringement/93253115007/
 
-## Taylor Swift and Others Make Oscar Shortlist for Best Original Song
-
-- first seen: 2026-12-16 01:08 UTC | category: music | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift, Noah Kahan, and Lady Gaga have been nominated for the Oscar shortlist in the category of best original song. This recognition highlights their contributions to film music.
-- sources:
-  - [unverified] Rural Radio Network — https://ruralradio.com/rrn/abc_news/taylor-swift-noah-kahan-lady-gaga-make-oscar-short-list-for-best-original-song-abcid3a091d05/
-
 ## Taylor Swift Faces New Lawsuit During Pregnancy Rumors
 
 - first seen: 2026-12-16 01:08 UTC | category: business | importance: 6
@@ -122,6 +138,15 @@ Stories: 100
 - summary: Taylor Swift is reportedly facing a new lawsuit as rumors about her pregnancy circulate. Details regarding the lawsuit have not been disclosed in the news item.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-slapped-lawsuit-amid-001649713.html
+
+## Taylor Swift and Others Make Oscar Shortlist for Best Original Song
+
+- first seen: 2026-12-16 01:08 UTC | category: music | importance: 7
+- verification_status: corroborated | source_count: 2
+- summary: Taylor Swift, Noah Kahan, and Lady Gaga have been nominated for the Oscar shortlist in the category of best original song. This recognition highlights their contributions to film music.
+- sources:
+  - [unverified] Castanet — https://www.castanet.net/news/Entertainment/641305/Charli-xcx-and-John-Cale-freaking-out-as-Oscars-shortlist-nod-puts-them-in-race-with-Taylor-Swift-and-Lady-Gaga
+  - [unverified] Rural Radio Network — https://ruralradio.com/rrn/abc_news/taylor-swift-noah-kahan-lady-gaga-make-oscar-short-list-for-best-original-song-abcid3a091d05/
 
 ## Performer Files Lawsuit Against Taylor Swift Over Album Title
 
@@ -182,9 +207,10 @@ Stories: 100
 ## Taylor Swift and 'The Odyssey' Recognized in Oscar Shortlists
 
 - first seen: 2026-12-15 21:13 UTC | category: music | importance: 7
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift's work has been acknowledged alongside 'The Odyssey' in the latest Oscar shortlists, as reported by The New York Times. This recognition highlights her contribution to the music and film industry.
 - sources:
+  - [unverified] NBC4 WCMH-TV — https://www.nbc4i.com/entertainment-news/ap-entertainment/ap-oscar-shortlists-feature-digger-dune-part-three-taylor-swift-and-a-lot-of-the-odyssey/
   - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/2026/12/15/movies/oscar-shortlist-odyssey-taylor-swift.html
   - [unverified] WTOP News — https://wtop.com/national/2026/12/oscar-shortlists-feature-digger-dune-part-three-taylor-swift-and-a-lot-of-the-odyssey/
 
@@ -817,36 +843,3 @@ Stories: 100
 - summary: Taylor Swift's nomination for a Golden Globe has come under scrutiny following an early report, prompting discussions around the circumstances of her nomination.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swifts-golden-globe-nomination-160853541.html
-
-## Miley Cyrus’ Wedding Features Unforeseen Link to Taylor Swift
-
-- first seen: 2026-12-13 14:56 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Miley Cyrus’ recent wedding reportedly included a connection to Taylor Swift that surprised many. Details on this intriguing link were shared in a Yahoo article.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/miley-cyrus-wedding-had-one-134205654.html
-
-## Brittany Mahomes Ignores Taylor Swift in New Video Amid Pregnancy Speculation
-
-- first seen: 2026-12-13 14:56 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent video, Brittany Mahomes does not acknowledge Taylor Swift, leading to speculation about her relationship with the pop star amid rumors regarding her pregnancy. The video has sparked conversations about both celebrities.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/13/brittany-mahomes-avoids-taylor-swift-in-her-latest-video-amid-pregnancy-rumors.html
-
-## Taylor Swift's Most Iconic Moments of the Year Highlighted
-
-- first seen: 2026-12-13 14:56 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Girls' Life Magazine features a list of Taylor Swift's 13 most iconic moments from this year, showcasing significant events and achievements in her career.
-- sources:
-  - [unverified] Girls' Life Magazine — https://girlslife.com/trending/334300/13-of-taylor-swifts-most-iconic-moments-this-year/
-
-## Taylor Swift Celebrates Her 37th Birthday Reflecting on Her Career
-
-- first seen: 2026-12-13 14:56 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift marks her 37th birthday by looking back at her musical evolution across different eras. Her journey highlights significant moments in her career and contributions to the music industry.
-- sources:
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/nfl/kansas-city-chiefs/article318536746.html
-  - [established] USA Today — https://www.usatoday.com/picture-gallery/entertainment/2026/12/13/taylor-swift-through-the-years-from-country-star-to-pop-icon/93143282007/
