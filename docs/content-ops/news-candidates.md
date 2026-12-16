@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 108
+Stories: 107
+
+## Taylor Swift Involved in Second Lawsuit Over 'Showgirl' Legal Issues
+
+- first seen: 2026-12-16 06:04 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is facing a second lawsuit related to her ongoing legal battle concerning 'Showgirl'. The case adds another layer to her existing legal challenges.
+- sources:
+  - [unverified] Law Commentary — https://www.lawcommentary.com/articles/taylor-swift-showgirl-second-lawsuit-copyright
+
+## Taylor Swift's 'The Odyssey' Receives Oscar Shortlist Recognition
+
+- first seen: 2026-12-16 06:04 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's project 'The Odyssey' has been included in the Oscar shortlists, marking a significant achievement in her career.
+- sources:
+  - [unverified] The Seattle Times — https://www.seattletimes.com/entertainment/the-odyssey-taylor-swift-have-a-good-day-with-oscar-shortlists/
 
 ## Lawsuit Against Taylor Swift Over 'Showgirl' Title Extended
 
@@ -893,33 +909,3 @@ Stories: 108
 - summary: An op-ed article explores the acceptable boundaries for speculation regarding Taylor Swift. It outlines the rules fans and media should consider when discussing her personal and professional life.
 - sources:
   - [unverified] Newser — https://www.newser.com/story/401513/op-ed-its-ok-to-speculate-on-taylor-swift-with-rules.html
-
-## Taylor Swift's Bedroom Design Emphasizes Comfort and Aesthetic Appeal
-
-- first seen: 2026-12-13 05:37 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's bedroom is designed with dusty rose and cream tones, reflecting a style that focuses on comfort and neuroaesthetic principles. This design choice showcases her unique taste in home decor.
-- sources:
-  - [unverified] Yahoo — https://shopping.yahoo.com/home-garden/home-decor/articles/forget-minimalism-taylor-swift-dusty-050000317.html
-
-## Travis Kelce's Instagram Comment Sparks Pregnancy Rumors About Taylor Swift
-
-- first seen: 2026-12-13 05:37 UTC | category: relationship | importance: 6
-- verification_status: corroborated | source_count: 6
-- summary: Travis Kelce's recent two-word comment on Instagram has led to speculation regarding Taylor Swift's potential pregnancy. Details remain unclear as fans discuss the implications of his remark.
-- sources:
-  - [established] Fox News — https://www.foxnews.com/outkick-sports/travis-kelce-scores-crucial-touchdown-taylor-swift-birthday-pregnancy-rumors-persist
-  - [unverified] Headline Surfer — https://www.headlinesurfer.com/content/pregnancy-rumors-swirling-around-taylor-swift-travis-kelce-comment-he-made-podcast-clip
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/13/travis-kelce-delivers-blunt-quote-after-losing-to-the-bengals-and-not-shouting-out-taylor-swift-on-tv-on-her-birthday.html
-  - [unverified] New York Post — https://news.google.com/rss/articles/CBMinwFBVV95cUxNNFp2cElHWlIzb0pCbUNyMGkyeFFGWFpKNVlNamhnZ2l4UURBbk9Idy0xUUhVS1lreDNkRDFqcnRjSEtzTlVNbVNxcWpkOW5Ub2tlQUV0Rmo3MHF3cnV1bHB1QzVvWlpZemRLMERqM0FiSnFCamRxdmhOQVp6WmNWQWZTRi0tTDlWbDdISUJrR3haZGJLc1ZRZ1pTbHVSdjA?oc=5
-  - [unverified] The Times of India — https://timesofindia.indiatimes.com/entertainment/english/music/news/did-travis-kelce-hint-at-taylor-swifts-pregnancy-nfl-stars-two-word-instagram-comment-on-a-podcast-clip-has-fans-divided/articleshow/136692323.cms
-  - [unverified] WKYC — https://www.wkyc.com/video/entertainment/music/rock-hall/clevelands-rock-roll-hall-of-fame-celebrates-taylor-swifts-birthday/95-d3fbe58c-16eb-4269-b961-e6301e9af188
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/travis-kelce-scores-touchdown-taylor-215500819.html
-
-## Bengals-Chiefs Game Information
-
-- first seen: 2026-12-13 05:37 UTC | category: sighting | importance: 3
-- verification_status: rumor | source_count: 1
-- summary: The Cincinnati Enquirer provides details on the channel for the Bengals-Chiefs game and the playing status of Tee Higgins.
-- sources:
-  - [unverified] Cincinnati Enquirer — https://www.cincinnati.com/story/sports/nfl/bengals/2026/12/13/bengals-vs-chiefs-tv-streaming-tee-higgins-taylor-swift/93189884007/
