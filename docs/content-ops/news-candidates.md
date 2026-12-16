@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 108
+Stories: 109
+
+## Travis Kelce Discusses Future Parenting Plans Amid Rumors
+
+- first seen: 2026-12-16 23:18 UTC | category: relationship | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, Travis Kelce shared his thoughts on parenting as rumors of Taylor Swift's pregnancy circulate. The discussion sparked interest among fans following their relationship.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/travis-kelce-reveals-parenting-plans-173407261.html
 
 ## Taylor Swift Stuns in Holiday Party Look Featuring Subtle Bow
 
@@ -102,10 +110,11 @@ Stories: 108
 ## Taylor Swift Attends Holiday Party with Brittany Mahomes and Other WAGs
 
 - first seen: 2026-12-16 19:25 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Taylor Swift was spotted attending her first holiday party as a wife alongside Brittany Mahomes and other Chiefs WAGs. The gathering showcased a festive atmosphere among friends.
 - sources:
   - [established] People — https://people.com/taylor-swift-blends-in-with-brittany-mahomes-chiefs-wags-in-new-holiday-party-photos-12386253
+  - [established] The Kansas City Star — https://www.kansascity.com/news/local/article318589432.html
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-stuns-little-black-213249884.html
 
 ## Travis Kelce Shares Parenting Trick Inspired by His Father
