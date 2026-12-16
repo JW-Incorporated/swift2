@@ -1,0 +1,125 @@
+{
+  "mediaKind": "carousel",
+  "pieceId": "carousel-record-book-2026-12-17",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-17T17:00:00.000Z",
+  "body": "eleven non-consecutive weeks means Fearless left No. 1 and walked right back in\ni respect an album that won't take the hint\n\nunofficial, fan-made post #taylorswift",
+  "campaign": "carousel:record-book",
+  "why": "The format planner chose the theme \"record-book\", unused the longest.",
+  "media": [
+    "/social/library/carousels/carousel-record-book-2026-12-17/1.jpg",
+    "/social/library/carousels/carousel-record-book-2026-12-17/2.jpg",
+    "/social/library/carousels/carousel-record-book-2026-12-17/3.jpg",
+    "/social/library/carousels/carousel-record-book-2026-12-17/4.jpg",
+    "/social/library/carousels/carousel-record-book-2026-12-17/5.jpg",
+    "/social/library/carousels/carousel-record-book-2026-12-17/6.jpg",
+    "/social/library/carousels/carousel-record-book-2026-12-17/7.jpg",
+    "/social/library/carousels/carousel-record-book-2026-12-17/8.jpg"
+  ],
+  "altText": [
+    "Slide in the colors of the Fearless era. It reads: The record book",
+    "Slide in the colors of the Fearless era. It reads: March 14, 2009. Fearless spends 11 weeks at No. 1 — a record for the whole decade. Eleven non-consecutive weeks atop the Billboard 200: the longest run for a female country album, and for any album released in the 2000s.",
+    "Slide in the colors of the 1989 era. It reads: August 27, 2017. The Look What You Made Me Do video shatters YouTube's 24-hour record. Premiered at the VMAs on August 27, 2017, then racked up 43.2 million views in a day — past Psy, past Adele — averaging 30,000 views a minute.",
+    "Slide in the colors of the reputation era. It reads: May 8, 2018. reputation Stadium Tour opens to a record crowd. 59,157 fans at University of Phoenix Stadium — breaking the venue's attendance record, set by One Direction in 2014, by 2,633 seats.",
+    "Slide in the colors of the Lover era. It reads: November 24, 2019. Artist of the Decade, and a record 29 AMA wins. Named Artist of the Decade, then broke Michael Jackson's all-time AMA wins record in the same night.",
+    "Slide in the colors of the Midnights era. It reads: September 12, 2023. A record-tying 9 VMA wins in one night. Nine Moonmen, tying a record untouched since Peter Gabriel's 1987 sweep — including all four top categories in one night.",
+    "Slide in the colors of The Tortured Poets Department era. It reads: April 19, 2024. Tortured Poets breaks Spotify's single-day record. 300+ million streams on release day alone, plus 'Fortnight' becoming the most-streamed song Spotify had ever seen in a single day.",
+    "Slide in the colors of The Tortured Poets Department era. It reads: Which one should we tell next?. These stories, with their sources, are in our archive."
+  ],
+  "slides": [
+    {
+      "kind": "cover",
+      "eraId": "fearless",
+      "title": "The record book",
+      "sha256": "8118eede417eae9dad7165b944c440ee2ff920cc93212153538fd64e9966cd55",
+      "bytes": 201630
+    },
+    {
+      "kind": "fact",
+      "eraId": "fearless",
+      "story": "vault-fearless-fearless-spends-11-weeks-at-no-1-a-record-for-the-whole-deca",
+      "kicker": "March 14, 2009",
+      "title": "Fearless spends 11 weeks at No. 1 — a record for the whole decade",
+      "note": "Eleven non-consecutive weeks atop the Billboard 200: the longest run for a female country album, and for any album released in the 2000s.",
+      "sha256": "2bdfe4a8c9e3d93fd679a1ab3ea702c445a9bdf76623eb8c1a68a4a025ad089c",
+      "bytes": 269750
+    },
+    {
+      "kind": "fact",
+      "eraId": "1989",
+      "story": "vault-1989-the-look-what-you-made-me-do-video-shatters-youtubes-24-hour",
+      "kicker": "August 27, 2017",
+      "title": "The Look What You Made Me Do video shatters YouTube's 24-hour record",
+      "note": "Premiered at the VMAs on August 27, 2017, then racked up 43.2 million views in a day — past Psy, past Adele — averaging 30,000 views a minute.",
+      "sha256": "6519cf5154d7d2b7a24c82cf1fd77b29a85522e11faf3e82f9736d3b426940c0",
+      "bytes": 172708
+    },
+    {
+      "kind": "fact",
+      "eraId": "reputation",
+      "story": "vault-reputation-reputation-stadium-tour-opens-to-a-record-crowd",
+      "kicker": "May 8, 2018",
+      "title": "reputation Stadium Tour opens to a record crowd",
+      "note": "59,157 fans at University of Phoenix Stadium — breaking the venue's attendance record, set by One Direction in 2014, by 2,633 seats.",
+      "sha256": "0e403750c833057dfbb8a54ee7c0d94497a083437aed6425d8df060aa663389f",
+      "bytes": 250955
+    },
+    {
+      "kind": "fact",
+      "eraId": "lover",
+      "story": "vault-lover-artist-of-the-decade-and-a-record-29-ama-wins",
+      "kicker": "November 24, 2019",
+      "title": "Artist of the Decade, and a record 29 AMA wins",
+      "note": "Named Artist of the Decade, then broke Michael Jackson's all-time AMA wins record in the same night.",
+      "sha256": "56525d4fd2dbb4b33a39a2372958f8abeaec560211673695c0e9ed9fa94d16cb",
+      "bytes": 203551
+    },
+    {
+      "kind": "fact",
+      "eraId": "midnights",
+      "story": "vault-midnights-a-record-tying-9-vma-wins-in-one-night",
+      "kicker": "September 12, 2023",
+      "title": "A record-tying 9 VMA wins in one night",
+      "note": "Nine Moonmen, tying a record untouched since Peter Gabriel's 1987 sweep — including all four top categories in one night.",
+      "sha256": "daafdfabf5850166d17d4f0bc59ff0a5565879a95f6098b7d5e87f01e8701531",
+      "bytes": 201223
+    },
+    {
+      "kind": "fact",
+      "eraId": "ttpd",
+      "story": "vault-ttpd-tortured-poets-breaks-spotifys-single-day-record",
+      "kicker": "April 19, 2024",
+      "title": "Tortured Poets breaks Spotify's single-day record",
+      "note": "300+ million streams on release day alone, plus 'Fortnight' becoming the most-streamed song Spotify had ever seen in a single day.",
+      "sha256": "9a1a404576cf7cf0d47becb74ea945e54d92d5cac512f9b517f9d7bc81c34f3c",
+      "bytes": 209083
+    },
+    {
+      "kind": "end",
+      "eraId": "ttpd",
+      "note": "These stories, with their sources, are in our archive.",
+      "title": "Which one should we tell next?",
+      "sha256": "f5f19e283c4c2991c26ae5c67a1b8c0165cded8b7be5bbd3e6eccaf1c9cbbe19",
+      "bytes": 133813
+    }
+  ],
+  "sources": [
+    "vault-fearless-fearless-spends-11-weeks-at-no-1-a-record-for-the-whole-deca",
+    "vault-1989-the-look-what-you-made-me-do-video-shatters-youtubes-24-hour",
+    "vault-reputation-reputation-stadium-tour-opens-to-a-record-crowd",
+    "vault-lover-artist-of-the-decade-and-a-record-29-ama-wins",
+    "vault-midnights-a-record-tying-9-vma-wins-in-one-night",
+    "vault-ttpd-tortured-poets-breaks-spotifys-single-day-record"
+  ],
+  "madeBy": "planner",
+  "captionBy": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-16T04:22:33.282Z",
+    "tries": 1,
+    "bodyHash": "sha256:99a378d73d32c2fa9c434da177c3cae137d28321abe3ac2de658d927cc82e5a6"
+  }
+}
