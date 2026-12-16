@@ -177,3 +177,29 @@ describe('#6328: the event-status sensor runs where it can actually run', () => 
     expect(prompt).not.toMatch(/Run `node scripts\/social\/event-status\.mjs`/);
   });
 });
+
+describe('#7792: send-brief finds the plan PR even after auto-merge landed it', () => {
+  // The bug: the agent job arms auto-merge on the plan PR, so the PR is
+  // routinely merged before send-brief even starts (7789 merged at 07:31Z,
+  // send-brief started 07:32Z). `--state open` found nothing and the step
+  // exited 1, so no brief went out. The head-branch and 1h freshness checks
+  // are the real guards here, so widening the state is safe.
+  const findStep = readWorkflow('.github/workflows/routine-tree-weekly-plan.yml')
+    .split('- name: Find the plan PR this run just opened or amended')[1]
+    .split(/^ {6}- (?:name|uses):/m)[0];
+
+  it('the fallback lookup searches --state all, never --state open', () => {
+    expect(findStep).toMatch(/gh pr list[^\n]*--state all/);
+    expect(findStep).not.toMatch(/gh pr list[^\n]*--state open/);
+  });
+
+  it('still refuses a head branch outside tree/plan/', () => {
+    expect(findStep).toMatch(/tree\/plan\/\*\) ;;/);
+    expect(findStep).toMatch(/is not tree\/plan\/\* -- refusing/);
+  });
+
+  it('still refuses a PR last updated over 1h ago', () => {
+    expect(findStep).toMatch(/AGE_SECONDS=\$\(\(NOW_EPOCH - UPDATED_EPOCH\)\)/);
+    expect(findStep).toMatch(/\[ "\$AGE_SECONDS" -gt 3600 \]/);
+  });
+});
