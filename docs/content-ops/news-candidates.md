@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 104
+Stories: 101
 
 ## Taylor Swift Involved in Second Lawsuit Over 'Showgirl' Legal Issues
 
@@ -860,28 +860,3 @@ Stories: 104
   - [unverified] Diario AS — https://en.as.com/nfl/is-taylor-swift-in-cincinnati-for-the-chiefs-game-today-what-we-know-about-the-singers-birthday-plans-f202612-n/
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/13/will-taylor-swift-be-at-the-chiefs-vs-bengals-game-what-we-know-about-her-attendance-today.html
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-vs-bengals-175521027.html
-
-## Swifties Call for Shutdown of Taylor Swift Snark Subreddit
-
-- first seen: 2026-12-13 11:01 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Fans of Taylor Swift are advocating for Reddit to take action against a subreddit that mocks the singer. The discussion highlights the tensions within the fandom and their request for a more supportive online environment.
-- sources:
-  - [unverified] Mashable — https://mashable.com/life/taylor-swift-reddit-snark-commmunity-ban
-
-## Taylor Swift Featured in Today's Famous Birthdays List
-
-- first seen: 2026-12-13 11:01 UTC | category: sighting | importance: 2
-- verification_status: rumor | source_count: 1
-- summary: On December 13, 2026, Taylor Swift is listed among notable celebrities celebrating their birthdays, including Jamie Foxx, according to Cleveland.com.
-- sources:
-  - [unverified] Cleveland.com — https://www.cleveland.com/entertainment/2026/12/todays-famous-birthdays-list-for-december-13-2026-includes-celebrities-taylor-swift-jamie-foxx.html
-
-## Taylor Swift Celebrates 37th Birthday Today
-
-- first seen: 2026-12-13 11:01 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Taylor Swift, an award-winning and highly-streamed artist in the Philippines, turns 37 today. Fans celebrate her special day across social media platforms.
-- sources:
-  - [unverified] Facebook — https://www.facebook.com/PhilippineSTAR/posts/happy-birthday-taylor-swift-award-winning-and-most-streamed-artist-in-the-philip/1734454548718417/
-  - [established] People — https://people.com/taylor-swift-fashion-best-outfits-2026-12266282
