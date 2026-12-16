@@ -25,7 +25,49 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 104
+
+## Taylor Swift Faces Copyright Allegations in 'Showgirl' Lawsuit
+
+- first seen: 2026-12-16 17:48 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: A report details that Taylor Swift has been accused of threatening copyright action to suppress a lawsuit related to 'Showgirl.' The legal dispute is currently generating attention amid ongoing discussions about copyright issues in the music industry.
+- sources:
+  - [unverified] Complex — https://www.complex.com/pop-culture/a/bernadette-giacomazzo/taylor-swift-second-showgirl-lawsuit
+
+## Canadian Outerwear Brand Gains Popularity with Celebrities
+
+- first seen: 2026-12-16 17:48 UTC | category: fashion | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: A Canadian outerwear brand has become a go-to choice for celebrities like Taylor Swift and Emily Blunt, solidifying its status in the fashion industry. The brand's appeal among high-profile figures highlights its rising influence in celebrity fashion.
+- sources:
+  - [established] Variety — Taylor Swift tag — https://variety.com/2026/shopping/news/taylor-swift-white-coat-birthday-shop-online-1236976649/
+
+## 2027 SCL Awards Nominees Announced
+
+- first seen: 2026-12-16 17:48 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The Society of Composers & Lyricists has revealed the nominees for its eighth annual SCL Awards, scheduled for February. The nominations include various categories in film and TV, highlighting outstanding original scores.
+- sources:
+  - [established] Deadline — Taylor Swift tag — https://deadline.com/2026/12/scl-awards-2027-nominations-list-1237252158/
+
+## Taylor Swift Nominated for Society of Composers & Lyricists Awards
+
+- first seen: 2026-12-16 17:48 UTC | category: music | importance: 7
+- verification_status: corroborated | source_count: 3
+- summary: Taylor Swift, alongside Guitarricadelafuente and Ludwig Göransson, has received nominations for the Society of Composers & Lyricists Awards. This recognition highlights her contributions to music composition and songwriting.
+- sources:
+  - [established] Billboard — https://www.billboard.com/music/awards/scl-awards-2027-nominees-list-taylor-swift-ludwig-goransson-1236407864/
+  - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/film-tv-music-news/scl-awards-2027-nominations-1236778313/
+  - [established] Variety — https://variety.com/2026/artisans/news/society-of-composers-lyricists-awards-nominations-2027-1236976555/
+
+## Kylie Kelce's Gift Inspires New Pregnancy Speculation Around Taylor Swift
+
+- first seen: 2026-12-16 17:48 UTC | category: relationship | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Kylie Kelce received a Christmas gift from Jason and Travis, which has led to renewed speculation regarding Taylor Swift's potential pregnancy. The connection appears to have caught the attention of fans and media alike.
+- sources:
+  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/16/kylie-kelce-s-christmas-gift-from-jason-and-travis-sparks-fresh-taylor-swift-pregnancy-speculation-video.html
 
 ## Taylor Swift Faces Second Lawsuit
 
@@ -845,19 +887,3 @@ Stories: 101
 - summary: In a recent discussion, Taylor Swift, alongside other notable figures, shared insights relevant to investors in Tesla and SpaceX. The focus was on the larger implications for the market and innovation.
 - sources:
   - [established] Barron's — https://www.barrons.com/articles/jesus-taylor-swift-elon-musk-tesla-spacex-stock-899d2ebd
-
-## Analysis of Taylor Swift's Birth Chart for Upcoming Year
-
-- first seen: 2026-12-13 17:51 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: An article explores insights from Taylor Swift's birth chart and its implications for her future in the upcoming year. The analysis draws on astrological perspectives and may highlight potential influences on her career and personal life.
-- sources:
-  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-birth-chart-says-150202568.html
-
-## Taylor Swift's Golden Globe nomination faces scrutiny following report
-
-- first seen: 2026-12-13 16:51 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's nomination for a Golden Globe has come under scrutiny following an early report, prompting discussions around the circumstances of her nomination.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swifts-golden-globe-nomination-160853541.html
