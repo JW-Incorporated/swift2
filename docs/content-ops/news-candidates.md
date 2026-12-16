@@ -25,7 +25,47 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 104
+Stories: 105
+
+## Second Lawsuit Filed Against Taylor Swift by Vegas Performer
+
+- first seen: 2026-12-16 19:25 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A performer based in Las Vegas has filed a second lawsuit against Taylor Swift, as reported by the Las Vegas Review-Journal. Details of the suit have yet to be disclosed publicly.
+- sources:
+  - [unverified] Las Vegas Review-Journal — https://neon.reviewjournal.com/music/vegas-performer-files-second-lawsuit-against-taylor-swift-3348254/
+
+## Taylor Swift's 'Showgirl' Legal Drama Continues
+
+- first seen: 2026-12-16 19:25 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: The legal disputes surrounding Taylor Swift's 'Showgirl' project have resurfaced, bringing renewed attention to the matter. Details on the ongoing legal situation remain unclear.
+- sources:
+  - [unverified] www.businessinsurance.com — https://www.businessinsurance.com/taylor-swifts-showgirl-legal-drama-gets-an-encore/
+
+## Taylor Swift Attends Holiday Party with Brittany Mahomes and Other WAGs
+
+- first seen: 2026-12-16 19:25 UTC | category: sighting | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift was spotted attending her first holiday party as a wife alongside Brittany Mahomes and other Chiefs WAGs. The gathering showcased a festive atmosphere among friends.
+- sources:
+  - [established] People — https://people.com/taylor-swift-blends-in-with-brittany-mahomes-chiefs-wags-in-new-holiday-party-photos-12386253
+
+## Travis Kelce Shares Parenting Trick Inspired by His Father
+
+- first seen: 2026-12-16 19:25 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Travis Kelce discusses a parenting trick described as ‘absolutely electric’ that he intends to adopt from his dad. The revelation comes in a recent interview featured by Entertainment Weekly.
+- sources:
+  - [established] Entertainment Weekly — https://ew.com/travis-kelce-reveals-parenting-technique-plans-to-steal-from-dad-12386108
+
+## Taylor Swift Receives Prestigious Award Alongside Oscar Winners
+
+- first seen: 2026-12-16 19:25 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has been honored with a new award that places her alongside winners of the Academy Awards, highlighting her achievements in the music industry.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-latest-awards-honor-185021080.html
 
 ## Taylor Swift Faces Copyright Allegations in 'Showgirl' Lawsuit
 
@@ -43,14 +83,6 @@ Stories: 104
 - sources:
   - [established] Variety — Taylor Swift tag — https://variety.com/2026/shopping/news/taylor-swift-white-coat-birthday-shop-online-1236976649/
 
-## 2027 SCL Awards Nominees Announced
-
-- first seen: 2026-12-16 17:48 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The Society of Composers & Lyricists has revealed the nominees for its eighth annual SCL Awards, scheduled for February. The nominations include various categories in film and TV, highlighting outstanding original scores.
-- sources:
-  - [established] Deadline — Taylor Swift tag — https://deadline.com/2026/12/scl-awards-2027-nominations-list-1237252158/
-
 ## Taylor Swift Nominated for Society of Composers & Lyricists Awards
 
 - first seen: 2026-12-16 17:48 UTC | category: music | importance: 7
@@ -60,6 +92,14 @@ Stories: 104
   - [established] Billboard — https://www.billboard.com/music/awards/scl-awards-2027-nominees-list-taylor-swift-ludwig-goransson-1236407864/
   - [established] The Hollywood Reporter — https://www.hollywoodreporter.com/music/film-tv-music-news/scl-awards-2027-nominations-1236778313/
   - [established] Variety — https://variety.com/2026/artisans/news/society-of-composers-lyricists-awards-nominations-2027-1236976555/
+
+## 2027 SCL Awards Nominees Announced
+
+- first seen: 2026-12-16 17:48 UTC | category: music | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The Society of Composers & Lyricists has revealed the nominees for its eighth annual SCL Awards, scheduled for February. The nominations include various categories in film and TV, highlighting outstanding original scores.
+- sources:
+  - [established] Deadline — Taylor Swift tag — https://deadline.com/2026/12/scl-awards-2027-nominations-list-1237252158/
 
 ## Kylie Kelce's Gift Inspires New Pregnancy Speculation Around Taylor Swift
 
@@ -855,35 +895,3 @@ Stories: 104
 - summary: Recent reports suggest Taylor Swift's pregnancy has been confirmed, coinciding with news about her career plans for 2027. Fans are eager to see how these developments will impact her future projects.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-pregnancy-confirmation-comes-192431700.html
-
-## Taylor Swift Reflects on Childhood Experiences at Christmas Tree Farm
-
-- first seen: 2026-12-13 18:56 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: In a recent flashback segment, Taylor Swift discusses her memories of growing up on a Christmas tree farm, sharing insights from her childhood.
-- sources:
-  - [established] The Tonight Show Starring Jimmy Fallon — YouTube channel — https://www.youtube.com/shorts/WUECenIKk6I
-
-## Taylor Swift Discusses Award Show Dance Inspirations
-
-- first seen: 2026-12-13 18:56 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift reveals her creative inspirations for dancing at award shows, highlighting the joy and connection she feels during performances. This insight showcases her passion for the art of performance.
-- sources:
-  - [established] Late Night with Seth Meyers — YouTube channel — https://www.youtube.com/shorts/HnwWtqCui9k
-
-## Taylor Swift Celebrates 34th Birthday in Clio Peppiatt Minidress
-
-- first seen: 2026-12-13 18:56 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift celebrated her 34th birthday wearing a rhinestone minidress by designer Clio Peppiatt. She completed her look with crystal-trimmed platforms, showcasing her stylish fashion choices.
-- sources:
-  - [unverified] Grazia — https://graziamagazine.com/us/articles/for-her-34th-birthday-taylor-swift-wore-a-rhinestone-minidress-by-clio-peppiatt-she-paired-it-with-crystal-trimmed-platforms/
-
-## Taylor Swift Addresses Tesla and SpaceX Investors
-
-- first seen: 2026-12-13 18:56 UTC | category: business | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: In a recent discussion, Taylor Swift, alongside other notable figures, shared insights relevant to investors in Tesla and SpaceX. The focus was on the larger implications for the market and innovation.
-- sources:
-  - [established] Barron's — https://www.barrons.com/articles/jesus-taylor-swift-elon-musk-tesla-spacex-stock-899d2ebd
