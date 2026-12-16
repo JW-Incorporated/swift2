@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-17T22:00:00Z",
   "campaign": "thread:love-story:interactive-challenge:2026-12-hero",
-  "body": "i can never just glance at Blank Spaces, i always end up going back through all of it, so now you have to do it too 💛\n\nyour mission: open the lens and find the romance that began on a film set.\n\nthen find the one song pinned to it. tiny hint, it's the Fearless era, same as this photo.\n\nput the song title in the comments. no googling!! the answer is right there in the lens and it takes under a minute\n\n📷 calmdownlove (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/?lens=love-story&utm_source=instagram&utm_medium=social&utm_campaign=thread",
+  "body": "Blank Spaces ate my whole evening again 💛 i opened the love-story lens meaning to take one quick look and ended up stuck on the romance that started on a film set. a whole love story that began on a movie set, and the lens pins exactly one song to it. one!! i keep scrolling back up just to stare at that single entry.\n\nand then this photo, sparkly Fearless-era taylor (the photo's era, not the song's), and i'm gone all over again 🥹\n\nthe song is sitting right there in the lens if you want to go find it with me\n\n📷 calmdownlove (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/?lens=love-story&utm_source=instagram&utm_medium=social&utm_campaign=thread",
   "why": "Calendar 2026-12-17 beat: Blank Spaces thread hero, December, angle interactive-challenge, link /?lens=love-story, utm_campaign=thread. A different ask from the X half (calendar Rule C). Verified answer exists in the lens (supabase/seed/lenses/relationships.mjs, entry rel-lautner): its note reads 'A fall romance that began on a film set', era fearless, one song listed: Back to December. The 'Fearless era' hint is from that entry's eraIds and the photo's own alt/eraTags (Fearless Tour 2009). Caption names no person and states no relationship fact beyond the hint. Confirmed-only: lens entries are publicly confirmed; nothing on the #36 blocklist. Photo viewed via fetch-photo: Taylor center stage with guitar, matches alt. Pre-flight judge score was manual (L003).",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-16T11:09:07.024Z",
+      "fromBodyHash": "sha256:eb0c7dbdc6b9d45565ba1ae80b675edd0c71cabc01757a569d7c4bf1401788fa",
+      "changes": "I changed the caption from a game-host quiz (\"your mission\", \"put the song title in the comments\", \"no googling!!\") into a first-person fan reaction, which fixes onVoice and removes the comment call to action the judge counted as a formula frame. The post is now built around one detail the lens backs up: a romance that started on a film set has exactly one song pinned to it. That detail is the point of the post now, not a quiz clue. I also fixed the confusing Fearless hint by saying clearly that Fearless is the photo's era, not the song's, so fans have nothing to correct in the comments. I didn't name the song, because that would add a fact the original caption doesn't contain. The photo credit and the link are the same, the caption opens differently from the X version, and it stays well under the 2200-character limit with two emoji and no em dashes."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 3,
+        "specific": 3,
+        "formula": 3,
+        "notEmbarrassed": 3
+      },
+      "at": "2026-12-16T11:09:30.020Z",
+      "bodyHash": "sha256:afac6d1138f09d7a417bac44f36302d74f0a8d985531bbd4acb3f369addfec44",
+      "sig": "aa2d199b4502f9d539e99e4e732708af680c35d4f59526a856199bad6b520d1c"
+    }
   }
 }

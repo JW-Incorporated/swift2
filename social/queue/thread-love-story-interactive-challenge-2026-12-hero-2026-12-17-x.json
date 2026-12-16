@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-17T22:00:00Z",
   "campaign": "thread:love-story:interactive-challenge:2026-12-hero",
-  "body": "my new favorite one-minute game, and you're playing it with me 👀 open Blank Spaces and find the relationship with the MOST songs listed next to it. guess first, then check, then reply with your guess and if you were right. i was SO sure of mine\n\nhttps://www.longlivets.com/?lens=love-story&utm_source=x&utm_medium=social&utm_campaign=thread",
+  "body": "the Blank Spaces love-story lens is my new favorite one-minute game 🫣 guess which relationship has the most songs listed next to it, then scroll and count. i was SO sure of mine before i even opened it, hand on heart\n\nhttps://www.longlivets.com/?lens=love-story&utm_source=x&utm_medium=social&utm_campaign=thread",
   "why": "Calendar 2026-12-17 beat: Blank Spaces thread hero, December, angle interactive-challenge, link /?lens=love-story, utm_campaign=thread. The X and IG halves ask different questions (calendar Rule C). Verified answer exists in the lens (supabase/seed/lenses/relationships.mjs, the love-story lens's data): Joe Alwyn has the most songs listed, six (Call It What You Want, Lover, cardigan, exile, champagne problems, Sweet Nothing); next highest is three. Caption states no relationship fact itself, only the challenge. Confirmed-only: the lens covers publicly confirmed relationships; nothing on the #36 blocklist. Photo is the precomputed beat pick (Fearless Tour 2009), viewed via fetch-photo: Taylor center stage with guitar, matches alt; caption claims nothing about it. Pre-flight judge score was manual (L003).",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 2
+    "revision": 2,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-16T11:09:20.457Z",
+      "fromBodyHash": "sha256:d2c047bf2060f427f7bb7fd58b3fc9c3582ba6af2edc6af731704f09ece2ec00",
+      "changes": "I rewrote the caption to fix all four dimensions that scored 3.\n\n- **Voice (onVoice):** It used to be a list of steps (\"guess first, then check, then reply\"). Now it's a fan talking about her own new favorite game, and \"i was SO sure of mine... hand on heart\" carries the feeling.\n- **Specific detail (specific):** I named the love-story lens, which comes from the existing link, and kept \"most songs listed next to it\" as the detail you can check. I added no new facts, songs or numbers.\n- **Stock frames (formula):** I cut the \"reply with your guess and if you were right\" call to action, which the judge counted as a stock frame. There's no em dash, question lead or closing one-liner.\n- **Account owner (notEmbarrassed):** The focus is now on playing the game rather than on the exes. That makes it a warmer, more personal post.\n\nThe opening words are different from the original, and none of the banned openers are used. The wording and sentence structure stay clearly different from the Instagram version. The link is unchanged, and the post comes to roughly 250 weighted characters, under the 280 limit."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 3,
+        "formula": 3,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-16T11:09:39.610Z",
+      "bodyHash": "sha256:0dd24203728ec088eab0f62a0e41696c31b6d6d517ecb2f08a0bb1e8461743f7",
+      "sig": "62558c3eab8c8fca6732f0da89d773a9a2ec63fa75b775a2af5cfec4b0f2663b"
+    }
   }
 }
