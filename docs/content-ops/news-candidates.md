@@ -27,6 +27,14 @@ so far".
 
 Stories: 100
 
+## Taylor Swift Encounters New Lawsuit Amid Travis Kelce's Game Loss
+
+- first seen: 2026-12-16 13:53 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is reportedly facing a significant challenge with a second lawsuit while her boyfriend, Travis Kelce, deals with a defeat against the Cincinnati Bengals.
+- sources:
+  - [unverified] NDTV Sports — https://sports.ndtv.com/us/nfl/taylor-swift-faces-a-major-hurdle-with-second-lawsuit-as-travis-kelce-deals-with-loss-against-cincinnati-bengals-12472648
+
 ## Taylor Swift and Meghan Markle Inspire Winter Outerwear Trends
 
 - first seen: 2026-12-16 12:53 UTC | category: fashion | importance: 5
@@ -842,11 +850,3 @@ Stories: 100
 - summary: As Taylor Swift celebrates her 37th birthday, a compilation of seven key highlights from her past year showcases her achievements and milestones. This retrospective looks at what has been arguably one of her best years yet.
 - sources:
   - [established] Billboard — https://www.billboard.com/lists/taylor-swift-birthday-2026-highlights/
-
-## Travis Kelce Responds to Podcast Clip on Taylor Swift Pregnancy Speculation
-
-- first seen: 2026-12-13 12:56 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce has addressed a podcast clip that sparked rumors about Taylor Swift's potential pregnancy. The comments come amid ongoing discussions about their relationship status.
-- sources:
-  - [unverified] Power 106 — https://www.power106.com/2026/12/13/travis-kelce-reacts-to-podcast-clip-amid-taylor-swift-pregnancy-rumors/
