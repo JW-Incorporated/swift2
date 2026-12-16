@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 101
+Stories: 100
+
+## Taylor Swift and Meghan Markle Inspire Winter Outerwear Trends
+
+- first seen: 2026-12-16 12:53 UTC | category: fashion | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift and Meghan Markle's influence on winter outerwear trends is highlighted in a recent article. The piece explores how their styles can enhance holiday party outfits.
+- sources:
+  - [established] People — https://people.com/taylor-swift-meghan-markle-white-coat-styles-amazon-december-2026-12379657
+
+## Taylor Swift Faces Second Lawsuit Over Song Use in Trademark Case
+
+- first seen: 2026-12-16 12:53 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is embroiled in a second lawsuit as a Las Vegas performer challenges the use of her songs in TikTok and Instagram posts, claiming they don't infringe copyright. The court will decide on this copyright dispute.
+- sources:
+  - [unverified] Music Business Worldwide — https://www.musicbusinessworldwide.com/taylor-swift-sued-for-second-time-as-las-vegas-performer-in-showgirl-trademark-fight-asks-court-to-rule-her-tiktok-and-instagram-posts-using-swifts-songs-dont-infringe-copyright/
 
 ## Taylor Swift Involved in Second Lawsuit Over 'Showgirl' Legal Issues
 
@@ -834,29 +850,3 @@ Stories: 101
 - summary: Travis Kelce has addressed a podcast clip that sparked rumors about Taylor Swift's potential pregnancy. The comments come amid ongoing discussions about their relationship status.
 - sources:
   - [unverified] Power 106 — https://www.power106.com/2026/12/13/travis-kelce-reacts-to-podcast-clip-amid-taylor-swift-pregnancy-rumors/
-
-## Horoscope Indicates Taylor Swift's Voice Will Influence
-
-- first seen: 2026-12-13 11:56 UTC | category: music | importance: 2
-- verification_status: single_source | source_count: 0
-- summary: A horoscope for December 13, 2026, suggests that Taylor Swift's voice will hold significant weight, as reported by The Mercury News.
-- sources:
-  - [unverified] The Mercury News — https://www.mercurynews.com/2026/12/13/horoscopes-december-13-2026-taylor-swift-your-voice-will-carry-weight/
-
-## Review Highlights Taylor Swift's Exceptional Stage Presence
-
-- first seen: 2026-12-13 11:56 UTC | category: tour | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A new YouTube review emphasizes Taylor Swift's remarkable stage presence during her performances, describing it as 'unreal.' The video showcases her ability to engage with the audience effectively.
-- sources:
-  - [unverified] Howl.Link — https://t.co/3zdRr95rn6
-
-## Taylor Swift's Attendance at Chiefs Game and Birthday Plans
-
-- first seen: 2026-12-13 11:56 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 3
-- summary: Reports suggest Taylor Swift may be in Cincinnati for the Chiefs game. Additionally, there are details about her birthday plans. No official confirmation of her attendance has been made yet.
-- sources:
-  - [unverified] Diario AS — https://en.as.com/nfl/is-taylor-swift-in-cincinnati-for-the-chiefs-game-today-what-we-know-about-the-singers-birthday-plans-f202612-n/
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/13/will-taylor-swift-be-at-the-chiefs-vs-bengals-game-what-we-know-about-her-attendance-today.html
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/taylor-swift-chiefs-vs-bengals-175521027.html
