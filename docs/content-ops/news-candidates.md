@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 105
+Stories: 107
+
+## Taylor Swift Hit with Second Lawsuit Over 'Life of a Showgirl'
+
+- first seen: 2026-12-16 01:08 UTC | category: business | importance: 6
+- verification_status: single_source | source_count: 1
+- summary: Taylor Swift is facing a second lawsuit from a woman claiming rights related to 'Life of a Showgirl'. Details of the claims have not been disclosed in the brief report.
+- sources:
+  - [established] USA Today — https://www.usatoday.com/story/entertainment/music/2026/12/15/taylor-swift-maren-wade-second-lawsuit-copyright-infringement/93253115007/
+
+## Taylor Swift Faces New Lawsuit During Pregnancy Rumors
+
+- first seen: 2026-12-16 01:08 UTC | category: business | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift is reportedly facing a new lawsuit as rumors about her pregnancy circulate. Details regarding the lawsuit have not been disclosed in the news item.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-slapped-lawsuit-amid-001649713.html
+
+## Taylor Swift and Others Make Oscar Shortlist for Best Original Song
+
+- first seen: 2026-12-16 01:08 UTC | category: music | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift, Noah Kahan, and Lady Gaga have been nominated for the Oscar shortlist in the category of best original song. This recognition highlights their contributions to film music.
+- sources:
+  - [unverified] Rural Radio Network — https://ruralradio.com/rrn/abc_news/taylor-swift-noah-kahan-lady-gaga-make-oscar-short-list-for-best-original-song-abcid3a091d05/
 
 ## Performer Files Lawsuit Against Taylor Swift Over Album Title
 
@@ -889,11 +913,3 @@ Stories: 105
 - summary: Joan Cusack has expressed her appreciation for Taylor Swift's support of Toy Story 5, acknowledging her contribution of an original song for the film.
 - sources:
   - [established] The Hollywood Reporter — YouTube channel — https://www.youtube.com/shorts/ff_oatJ-EmY
-
-## Taylor Swift Shines at Brittany Mahomes' Christmas Party
-
-- first seen: 2026-12-13 00:37 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift made a notable appearance at Brittany Mahomes' Christmas party, attracting attention amid ongoing pregnancy rumors. The event highlighted her presence and engagement in social settings.
-- sources:
-  - [unverified] Sports Illustrated — https://www.si.com/onsi/athlete-lifestyle/taylor-swift-steals--show-brittany-mahomes-christmas-party-amid-pregnancy-rumors
