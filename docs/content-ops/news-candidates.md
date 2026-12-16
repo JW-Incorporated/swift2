@@ -27,6 +27,14 @@ so far".
 
 Stories: 100
 
+## Taylor Swift Wears $4K Alexander McQueen Off-The-Shoulder Dress
+
+- first seen: 2026-12-16 14:48 UTC | category: fashion | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen wearing a $4,000 Alexander McQueen micro minidress that features an off-the-shoulder design. The outfit highlights her fashion sense and continues to draw attention from fans and media.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-4k-alexander-mcqueen-140041278.html
+
 ## Taylor Swift Encounters New Lawsuit Amid Travis Kelce's Game Loss
 
 - first seen: 2026-12-16 13:53 UTC | category: business | importance: 5
@@ -842,11 +850,3 @@ Stories: 100
 - sources:
   - [established] The Kansas City Star — https://www.kansascity.com/sports/nfl/kansas-city-chiefs/article318536746.html
   - [established] USA Today — https://www.usatoday.com/picture-gallery/entertainment/2026/12/13/taylor-swift-through-the-years-from-country-star-to-pop-icon/93143282007/
-
-## Taylor Swift's 37th Birthday Highlights Significant Past Year
-
-- first seen: 2026-12-13 13:56 UTC | category: music | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: As Taylor Swift celebrates her 37th birthday, a compilation of seven key highlights from her past year showcases her achievements and milestones. This retrospective looks at what has been arguably one of her best years yet.
-- sources:
-  - [established] Billboard — https://www.billboard.com/lists/taylor-swift-birthday-2026-highlights/
