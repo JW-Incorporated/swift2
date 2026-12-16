@@ -7,6 +7,14 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-16 — The owner approves the Blank Spaces films, and the teaser may name several partners
+
+**Decision (the owner, in chat, 2026-12-16: "I like all the music now, and all the videos, and all the comments. let's go ahead with all. please spin up as much as you can").** The teaser (the whole map, to scale), the reels on Gyllenhaal, Harris and Alwyn, their captions and the proposed order of the series are approved. Guardrail 4 now reads "one chapter each, and the teaser the whole timeline with several names". Every other limit of the exception stays, and each reel is still approved by the owner's own tick on its message.
+
+Going back: the old line of guardrail 4, and the teaser waits.
+
+---
+
 ## 2026-12-14 — Reels: "Blank Spaces" is the whole map, not the gaps in it
 
 **Decision (the owner, after seeing two versions of the teaser; the form is Claude's, reversible).** The page is named after her song. It shows whom she dated, when, for how long, how long she was single, and which songs belong to which time. The reels were about the single stretches and missed that, so the teaser and the series are made again.
