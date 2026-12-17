@@ -89,6 +89,10 @@ export function ownerOnlyFault(item) {
   const id = ownerOnlyReel(item);
   if (!id) return null;
   if (Object.values(OWNER_ONLY_REELS).some(({ retired }) => retired.includes(item.video?.sha256))) return 'video.sha256: this version was retired (lib/owner-only-reels.mjs) and may not be queued.';
+  // A chapter that has not ended is counted to the day of the render: its words stop being true on a later day.
+  const { until } = OWNER_ONLY_REELS[id];
+  const day = String(item.scheduledAt ?? item.postedAt ?? '').slice(0, 10);
+  if (until && (!day || day > until)) return `scheduledAt: ${id} counts a chapter that has not ended, and its words are true only up to ${until}; render it again for a later day.`;
   const gap = ONE_GAP.exec([item.title, item.body, ...[item.onScreenText ?? []].flat()].join('\n'));
   return gap && `"${gap[0]}": "Blank Spaces" is the name of the whole map, never of a single stretch.`;
 }

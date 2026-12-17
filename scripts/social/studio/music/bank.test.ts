@@ -9,7 +9,9 @@ import { bankMoods, mostBeats, trackName } from '../../planner/music.mjs';
 import { bankFor } from '../../planner/plan.mjs';
 import { cutsFor } from '../by-hand/series.mjs';
 import { entryFor } from './add-to-bank.mjs';
-import { BANK, addBankTrack, bankAsset, bankBeats, beginsAt, bankBytes, bankUrl, finished, firstBeat } from './bank.mjs';
+import { BANK, addBankTrack, bankAsset, bankBeats, bankFaults, beginsAt, bankBytes, bankUrl, finished, firstBeat, renderBankTrack } from './bank.mjs';
+import { listen } from './listen.mjs';
+import { FRAME } from '../camera.mjs';
 import { SR, loudness } from './dsp.mjs';
 import { TRACKS } from './tracks.mjs';
 
@@ -100,6 +102,47 @@ it('finds the first beat, levels the piece and fades its end', () => {
   expect(Math.abs(bus.l.at(-1) ?? 1)).toBeLessThan(0.001);
   expect(bus.l.reduce((most, v) => Math.max(most, Math.abs(v)), 0)).toBeLessThanOrEqual(0.881);
   expect(loudness(bus)).toBeLessThan(-12);
+});
+
+it('brings a quiet piece with sharp peaks up to the loudness the studio wants, without clipping', () => {
+  // A soft bed under hard knocks: -20 LUFS or so with its peaks already at the ceiling, like the quietest pieces listed.
+  const quiet = knocks(85, 0.02);
+  for (const x of [quiet.l, quiet.r]) for (let i = 0; i < x.length; i++) x[i] *= 0.88 / 0.55;
+  expect(loudness(quiet)).toBeLessThan(-17);
+  const { bus, lufs } = finished(quiet, (4 * 60) / 85);
+  expect(lufs).toBeGreaterThan(-14.5);
+  expect(lufs).toBeLessThan(-13.5);
+  expect(bus.l.reduce((most, v) => Math.max(most, Math.abs(v)), 0)).toBeLessThanOrEqual(0.881);
+  const heard = listen({ bus, seconds: 20, beat: 60 / 85 });
+  expect(bankFaults(heard).filter((fault) => /^(loudness|\d+ clipped|peak |crest)/.test(fault))).toEqual([]);
+});
+
+it('cuts the sound to whole frames, as long as the picture the cut makes', async () => {
+  const fake = (bpm: number) => piece('porch', ['clue'], { bpm, seconds: 40 });
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'bank-frames-'));
+  // ffmpeg as far as a cut needs it: `-t` seconds of sound, at the asked rate, as 32-bit floats.
+  const tools = {
+    ffmpeg: async (args: string[]) => {
+      const seconds = Number(args[args.indexOf('-t') + 1]);
+      const out = Buffer.alloc(Math.round(seconds * SR) * 8);
+      for (let i = 0; i < out.length / 4; i++) out.writeFloatLE(0.2 * Math.sin(i / 7), i * 4);
+      writeFileSync(args.at(-1) as string, out);
+    },
+  };
+  try {
+    writeFileSync(path.join(dir, bankAsset(fake(85.01))), bytes);
+    for (const [bpm, beats] of [[85.01, 24], [67.98, 20], [70, 16], [89.95, 28]] as const) {
+      BANK.splice(0, BANK.length, fake(bpm));
+      for (const name of Object.keys(TRACKS)) if (name.startsWith('bank.')) delete TRACKS[name as keyof typeof TRACKS];
+      const { framesPerBeat } = addBankTrack(`bank.porch.${beats}`);
+      const frames = Math.round(beats * framesPerBeat);
+      const { bus, seconds } = await renderBankTrack(`bank.porch.${beats}`, { tools, workDir: dir, dir });
+      expect(seconds * FRAME.fps).toBeCloseTo(frames, 6);
+      expect(bus.l.length).toBe((frames * SR) / FRAME.fps);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 it('does not list a piece without a proper name, tempo or format', () => {

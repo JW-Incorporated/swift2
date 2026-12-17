@@ -12,7 +12,15 @@ import {
   shownCard,
 } from './kit.mjs';
 import { FRAME, UNDER_WORDS } from '../camera.mjs';
+import { readFileSync } from 'node:fs';
 import { originalImageUrl } from '../page-check.mjs';
+
+/** Where the site serves a photo of our own library, by its id; it throws for one the library does not hold. */
+export function libraryPhoto(id, library = JSON.parse(readFileSync(new URL('../../../../social/photo-library.json', import.meta.url), 'utf8'))) {
+  const entry = library.photos.find((photo) => photo.id === id);
+  if (!entry) throw new Error(`the photo library holds no photo "${id}"`);
+  return entry;
+}
 
 /** How much a photo of this size is enlarged to fill the frame under two lines of words. */
 export const enlarged = (width, height) =>
@@ -57,9 +65,23 @@ async function ownSize(img, sizes) {
   await img.decode();
 }
 
+/** The card shows another of the story's photos, whatever its size. Runs in the page. */
+async function shownAs(img, [src]) {
+  img.removeAttribute('srcset');
+  img.src = src;
+  await img.decode();
+}
+
+/** The photo and every box around it take its own shape, so nothing of it is cut away. Runs in the page. */
+function uncut(img) {
+  for (let el = img; el && !el.matches('[data-ll-item]'); el = el.parentElement)
+    Object.assign(el.style, { height: 'auto', maxHeight: 'none', aspectRatio: 'auto', overflow: 'visible' });
+  Object.assign(img.style, { objectFit: 'fill', width: '100%' });
+}
+
 export const STORY_SCENES = {
-  /** One story card alone in its era's colours, drifting up; with `alone` only its photo, on black, and with `middle` that photo in the middle of the page, however long its card is. `sharp` is the most a photo under two lines of words may be enlarged. Spots: `card`, `photo`. */
-  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3, alone = false, middle = false, sharp }) => ({
+  /** One story card alone in its era's colours, drifting up; with `alone` only its photo, on black, and with `middle` that photo in the middle of the page, however long its card is. `picture`: in place of the card's own photo, another photo of the same story, by its id in our photo library. `whole`: the photo is shown uncut, where the card crops it to its own shape. `sharp` is the most a photo under two lines of words may be enlarged. Spots: `card`, `photo`. */
+  'story-card': ({ era, item, crossEra, drift = 46, seconds = 1.8, scale = 3, alone = false, middle = false, picture, whole = false, sharp }) => ({
     path: cardPath(item, era),
     dateOnly: Boolean(crossEra),
     scale,
@@ -74,7 +96,11 @@ export const STORY_SCENES = {
       }
       if (alone) {
         const img = card.locator('img').first();
-        await img.evaluate(ownSize, photoSizes(originalImageUrl(await img.evaluate((el) => el.currentSrc))));
+        const sizes = picture
+          ? [libraryPhoto(picture).mediaPath]
+          : photoSizes(originalImageUrl(await img.evaluate((el) => el.currentSrc)));
+        await img.evaluate(picture ? shownAs : ownSize, sizes);
+        if (whole) await img.evaluate(uncut);
         const size = await img.evaluate((el) => [el.naturalWidth, el.naturalHeight]);
         if (sharp && enlarged(...size) > sharp)
           throw new Error(
