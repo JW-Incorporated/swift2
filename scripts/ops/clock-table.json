@@ -20,5 +20,6 @@
   { "workflow": "tidewatch-shadow-report.yml", "minGapMinutes": 1380, "notBeforeUtc": "15:07", "runName": "tidewatch-shadow-report (full)", "inputs": { "alert": "false" } },
   { "workflow": "social-reel-planner.yml", "minGapMinutes": 1200, "notBeforeUtc": "08:40", "runName": "social-reel-planner (make)", "inputs": { "mode": "make" } },
   { "workflow": "social-format-planner.yml", "minGapMinutes": 1200, "notBeforeUtc": "09:00", "runName": "social-format-planner (make)", "inputs": { "mode": "make" } },
-  { "workflow": "social-format-planner.yml", "minGapMinutes": 1200, "notBeforeUtc": "11:30", "runName": "social-format-planner (second)", "inputs": { "mode": "second" } }
+  { "workflow": "social-format-planner.yml", "minGapMinutes": 1200, "notBeforeUtc": "11:30", "runName": "social-format-planner (second)", "inputs": { "mode": "second" } },
+  { "workflow": "social-series-drafts.yml", "minGapMinutes": 55 }
 ]

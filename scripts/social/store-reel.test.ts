@@ -43,7 +43,7 @@ describe('clean-up', () => {
     });
     return { gh, deleted };
   }
-  const folders = { 'main:social/queue': ['on-main.json'], 'refs/pull/7/head:social/queue': ['on-draft.json'], 'refs/pull/8/head:social/queue': ['on-feature.json'], 'social-ledger:social/reel-state': ['open-state--tiktok.json'] };
+  const folders = { 'main:social/queue': ['on-main.json'], 'refs/pull/7/head:social/queue': ['on-draft.json'], 'refs/pull/8/head:social/queue': ['on-feature.json'], 'social-ledger:social/reel-state': ['open-state--tiktok.json'], 'main:social/scheduled': ['later-series.json', 'later-series.jpg'] };
 
   it('deletes nothing when a PR head cannot be found, which is not the same as a PR without a queue', () => {
     const { gh, deleted } = fakeGh(folders);
@@ -57,7 +57,7 @@ describe('clean-up', () => {
   it('deletes an old video only when no queued, drafted or open piece needs it', () => {
     writeFileSync(path.join(root, 'social/queue/local.json'), '{}');
     const { gh, deleted } = fakeGh(folders);
-    expect([...neededIds({ gh: gh as never, root })].sort()).toEqual(['local', 'on-draft', 'on-feature', 'on-main', 'open-state']);
+    expect([...neededIds({ gh: gh as never, root })].sort()).toEqual(['later-series', 'local', 'on-draft', 'on-feature', 'on-main', 'open-state']);
     prune({ gh: gh as never, root, log: () => {} });
     expect(deleted).toEqual([`gone-${'a'.repeat(12)}.mp4`]);
   });
