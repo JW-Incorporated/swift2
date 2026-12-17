@@ -128,5 +128,19 @@
     "tries": 1,
     "bodyHash": "sha256:7adc05c4d2dff984b181ee68556e674613b6df1d3fcdb02962f2285ed997bfa0"
   },
-  "madeBy": "planner"
+  "madeBy": "planner",
+  "critique": {
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 5,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-17T15:49:40.868Z",
+      "bodyHash": "sha256:ba149a8868886f3c08f660132e1dee8f1131c230c5a7d04b7a6fcac25db736e7",
+      "sig": "f63b8106fd94ae9f8f229e0e80eb6ecea9f809383b8b21a9ed73d685ad483c6c"
+    }
+  }
 }
