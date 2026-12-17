@@ -1,0 +1,138 @@
+# Opens the draft PR of each "Blank Spaces" series reel on time, without a person (docs/social/blank-spaces-series.md).
+# Posts nothing, approves nothing, merges nothing.
+#
+# WHAT IT DOES. A series reel waits on main in social/scheduled/<id>.json (its finished queue item) and <id>.jpg
+# (its poster); the film is already in the reel store. That folder is inert: the poster, the judge and the approval
+# never read it. scripts/social/series-drafts.mjs `due` names each one whose slot (`scheduledAt`) is 30 hours or less
+# away and that never had a draft PR. For each, `put` copies it to social/queue/ and the library, refusing a film
+# the series does not list or has retired; check-drafts and rehearse-reel (download, hash, ffprobe, no outlet is
+# contacted) must pass; then ONE tree/draft/reel-<id> PR is opened with the label social-draft, exactly like one
+# opened by hand. From there the judge, the Discord message and the owner's own tick take over: a series reel is
+# owner-only (lib/owner-only-reels.mjs), so no stamp of Tree's counts for it.
+#
+# SAFE TO REPEAT. A reel that had a draft PR, open, merged or closed, is never opened again, and the push of an
+# existing branch fails. Runs wait for each other.
+#
+# OFF under SOCIAL_FREEZE, and with nothing in social/scheduled/. RED when a waiting reel is broken or was missed
+# (its slot passed 12 hours ago without a draft): give it a new scheduledAt, or delete it.
+#
+# RETIRE WHEN the series is over: delete social/scheduled/ and this file.
+name: social-series-drafts
+
+on:
+  schedule:
+    - cron: '13 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: social-series-drafts
+  cancel-in-progress: false
+
+jobs:
+  due:
+    if: github.ref == 'refs/heads/main' && (vars.SOCIAL_FREEZE == '' || vars.SOCIAL_FREEZE == 'false' || vars.SOCIAL_FREEZE == '0')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read # the drafts there were
+    outputs:
+      ids: ${{ steps.due.outputs.ids }}
+      bad: ${{ steps.due.outputs.bad }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-repo
+        with:
+          npm-ci: 'true'
+      - name: Which drafts open now?
+        id: due
+        run: |
+          set -euo pipefail
+          node scripts/social/series-drafts.mjs due | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # The PR must be opened by a real account, or GitHub starts no required check and the judge takes none.
+  open:
+    needs: due
+    if: ${{ needs.due.outputs.ids != '' && needs.due.outputs.ids != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        id: ${{ fromJSON(needs.due.outputs.ids) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ID: ${{ matrix.id }}
+      SOCIAL_FREEZE: ${{ vars.SOCIAL_FREEZE }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-repo
+        with:
+          token: ${{ secrets.SOCIAL_POSTER_PAT }}
+          npm-ci: 'true'
+
+      - name: Write the content bundle the checks read
+        run: npm run sync:content --silent
+
+      - name: The poster, from LFS, and ffmpeg
+        run: |
+          set -euo pipefail
+          [[ "$ID" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "::error::not a reel id" >&2; exit 1; }
+          git lfs install --local
+          git lfs pull --include "social/scheduled/$ID.jpg"
+          if ! { command -v ffmpeg && command -v ffprobe; } >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          fi
+
+      - name: Put the reel into the checkout
+        id: put
+        run: node scripts/social/series-drafts.mjs put --id "$ID"
+
+      - name: Draft checks
+        run: node scripts/social/check-drafts.mjs "social/queue/$ID.json"
+
+      - name: Rehearse it (nothing is sent anywhere)
+        run: node scripts/social/rehearse-reel.mjs "social/queue/$ID.json"
+
+      - name: Open its draft PR
+        uses: ./.github/actions/commit-and-pr
+        with:
+          token: ${{ secrets.SOCIAL_POSTER_PAT }}
+          paths: ${{ steps.put.outputs.paths }}
+          branch: ${{ steps.put.outputs.branch }}
+          commit-message: ${{ steps.put.outputs.title }}
+          pr-title: ${{ steps.put.outputs.title }}
+          pr-body: ${{ steps.put.outputs.body }}
+          auto-merge: 'false'
+
+      - name: Label it as a draft
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
+          BRANCH: ${{ steps.put.outputs.branch }}
+        run: gh pr edit "$BRANCH" --repo "$GITHUB_REPOSITORY" --add-label social-draft
+
+  # Red on purpose: a reel of the series that cannot open has to be seen.
+  bad:
+    needs: due
+    if: ${{ needs.due.outputs.bad != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Name them
+        env:
+          BAD: ${{ needs.due.outputs.bad }}
+        run: |
+          echo "::error::These series reels cannot open: $BAD. Why: the summary of the job due."
+          exit 1

@@ -90,3 +90,32 @@ planner does not call it yet. An id without an entry in `SERIES` cannot be rende
 | 14 | rel-styles | | 4 |
 | 15 | single-2013 | | the old teaser |
 | 16 | single-early | | 12 |
+
+## Drafts that open on time
+
+Nobody has to open a series draft by hand. Each finished reel waits on main in
+`social/scheduled/<id>.json` (its queue item, without approval or judge record) and
+`<id>.jpg` (its poster, in LFS), with its film already in the reel store. That folder is
+inert: the poster, the judge and the approval never read it, and `store-reel.mjs prune`
+keeps its films.
+
+```
+node scripts/social/series-drafts.mjs stage --item <item.json> --video <film.mp4> --poster <poster.jpg>
+```
+
+checks the item and its film (the sha256 must be in the reel's `films`, and not retired),
+uploads the film, and writes the two files, which go to main through an ordinary PR.
+
+`social-series-drafts.yml` (hourly, and on the home clock) opens each one **30 hours before
+its `scheduledAt`**, through `series-drafts.mjs put`, `check-drafts` and `rehearse-reel`,
+as one `tree/draft/reel-<id>` PR labelled `social-draft`. From there it is a hand-opened
+draft: the judge, the message, and only the owner's own tick. It never opens one that had
+a draft before, open, merged or closed, nor under `SOCIAL_FREEZE`; it is red for one whose
+film the series does not list, or whose slot passed 12 hours ago without a draft.
+
+Why 30 hours: the poster waits for `scheduledAt` and then takes the next free reel slot
+(one a day, `reels.maxPerPlatformPerWeek` a week, the earliest `scheduledAt` first); an
+evergreen reel stays postable for 14 days after it. A draft without the owner's tick is
+closed 48 hours after it opened (`retire-stale-drafts.mjs`), and the approval message must
+stay among the channel's last 100. So the owner has a day before the slot, and 18 hours
+after it, to tick. Delete `social/scheduled/` when the series is over.
