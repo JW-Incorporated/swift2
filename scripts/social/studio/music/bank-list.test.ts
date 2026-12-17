@@ -52,4 +52,27 @@ describe('the approved bank', () => {
       expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
     }
   });
+
+  it('skips a piece that only a hand-made reel played, which is recorded by its track', () => {
+    for (const kind of KINDS) {
+      const [first] = bankFor(kind, memory([], day(5)), 's');
+      const byHand = { id: 'h', date: day(4), kind: 'by-hand', track: `${first}.28`, stories: [] };
+      const next = bankFor(kind, memory([byHand], day(5)), 's');
+      expect(next).not.toContain(first);
+      expect(next.length).toBe(bankMoods(kind).length - 1);
+      const ahead = { ...byHand, date: day(6) };
+      expect(bankFor(kind, memory([ahead], day(5)), 's')).not.toContain(first);
+    }
+  });
+
+  it('keeps a mixed run of on-this-day and site-cut, which share pieces, off its neighbours', () => {
+    const made: { id: string; date: string; kind: string; mood: string; stories: never[] }[] = [];
+    for (let n = 0; n < 40; n++) {
+      const kind = n % 3 === 0 ? 'on-this-day' : 'site-cut';
+      const mood = bankFor(kind, memory(made, day(n)), `${kind}${n}`)[0] ?? 'own';
+      made.push({ id: `r${n}`, date: day(n), kind, mood, stories: [] });
+    }
+    made.slice(1).forEach(({ mood }, n) => expect(mood).not.toBe(made[n].mood));
+    expect(made.some(({ mood }) => mood === 'own')).toBe(false);
+  });
 });
