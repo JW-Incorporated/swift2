@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 109
+Stories: 105
 
 ## Trending Manicure Styles Inspired by Celebrities Including Taylor Swift
 
@@ -62,9 +62,10 @@ Stories: 109
 ## Taylor Swift Attends Chiefs Christmas Party with Brittany Mahomes
 
 - first seen: 2026-12-17 01:13 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Brittany Mahomes posted a picture with Taylor Swift during the Chiefs wives and girlfriends’ Christmas party, highlighting their friendship. The event showcases connections among NFL families and friends.
 - sources:
+  - [unverified] New York Post — https://nypost.com/2026/12/16/sports/taylor-swift-placement-holiday-party-photos-pregnancy-rumors/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/brittany-mahomes-shares-picture-taylor-003500400.html
 
 ## Travis Kelce Discusses Future Parenting Plans Amid Rumors
@@ -892,35 +893,3 @@ Stories: 109
 - summary: Kolossal Arts discusses the trend of friendship bracelets inspired by Taylor Swift and their cultural significance. The article highlights various artistic interpretations and their popularity among fans.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/kolossal-arts-taylor-swift-friendship-043000475.html
-
-## Taylor Swift Marks 37th Birthday with Special Celebration
-
-- first seen: 2026-12-14 03:46 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift recently celebrated her 37th birthday, sharing a special wish with fans. The occasion highlights her continued presence in the music industry and her connection with supporters.
-- sources:
-  - [unverified] HELLO! — https://www.hellomagazine.com/us/940644/taylor-swift-shares-emotional-message-with-fans-on-37th-birthday-as-her-husband-travis-kelce-makes-history/
-
-## Taylor Swift Shares Rare Childhood Photo for Her 37th Birthday
-
-- first seen: 2026-12-14 03:46 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: On the occasion of her 37th birthday, Taylor Swift shared a rare childhood photo of herself. The post showcases a nostalgic moment from her early life, celebrating her birthday with fans.
-- sources:
-  - [unverified] Page Six — https://pagesix.com/2026/12/13/entertainment/taylor-swift-posts-adorable-rare-childhood-photo-of-herself-for-37th-birthday/
-
-## Taylor Swift Shares Throwback Photo Celebrating 37th Birthday
-
-- first seen: 2026-12-14 03:46 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift celebrated her 37th birthday by posting a throwback photo featuring her golden shoulder-length curls. Fans are speculating about a possible surprise announcement related to her special day.
-- sources:
-  - [unverified] InStyle — https://www.instyle.com/taylor-swift-celebrates-37th-birthday-throwback-childhood-photo-12376412
-
-## Taylor Swift Attends Brittany Mahomes' Christmas Party Amid Pregnancy Speculation
-
-- first seen: 2026-12-14 03:46 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift was seen reacting at Brittany Mahomes' Christmas party, which has led to rumors about her potential pregnancy. The video of her reaction has generated significant online attention.
-- sources:
-  - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5068168790225-taylor-swift-sparks-frenzy-with-her-reaction-at-brittany-mahomes-christmas-party-amid-pregnancy-rumors-video
