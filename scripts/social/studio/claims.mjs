@@ -140,8 +140,10 @@ function mapCount(words, { count: what }, { chapters }) {
 
 /** A number said of a chapter, counted again. "This one" is no number: it points at the chapter. */
 function chapterFact({ chapter: id, fact }, words, archive) {
-  const chapter = archive.chapters?.get(id);
-  const fault = chapterFault(chapter);
+  const known = archive.chapters?.get(id);
+  const fault = chapterFault(known, { open: true });
+  // One that has not ended is counted to the day the film is made.
+  const chapter = known && { ...known, end: known.end ?? archive.today ?? new Date().toISOString().slice(0, 10) };
   if (fault) return `${id} ${fault}`;
   if (fact === 'itself')
     return words.join(' ') === 'this one' ? null : 'only "this one" points at a chapter';

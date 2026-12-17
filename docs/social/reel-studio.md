@@ -114,6 +114,9 @@ what is listed. The release is public, so an uploaded piece can be downloaded by
 - **A soft hook photo**: a `story-card` scene with `sharp: 1.4` refuses a photo that has
   to be enlarged more than that to fill the frame under the words (about 770x990 px at
   least). A small copy of a Wikimedia file is first replaced by a larger copy of it.
+  `picture: <library id>` shows another photo of the story from `social/photo-library.json`
+  in place of its card's own; a reel made by hand needs that id in its exception's
+  `pictures`. `whole: true` shows a tall photo uncut, where the card would crop it.
 - **A bad file**: blank for over 0.3 s or still for over 1.2 s anywhere, a track
   that clips or misses its loudness, text that is too small, too brief or outside
   the safe area, or a file outside `VIDEO_BOUNDS`.

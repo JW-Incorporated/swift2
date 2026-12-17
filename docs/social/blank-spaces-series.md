@@ -38,6 +38,9 @@ stretch has the same shape: how long, and what she made or released in it.
 - No lyrics. Warm or funny, never mean.
 - The hook photo is sharp at full screen (enlarged 1.4 times at most), from that time,
   without print on it. The render refuses a smaller one.
+- `rel-mayer` gets no reel (2026-12-16): neither of them has said in their own words that
+  they dated, and the press only reports it. The single stretch after it is shown without
+  a length, because its start is his end.
 - `rel-kennedy` and `single-2016` get no reel. Kennedy is not named either; his stretch
   is on the bar without a name and he is one of the ten.
 - `single-2023` is not called single: the site's own note on those months names a
@@ -47,49 +50,65 @@ stretch has the same shape: how long, and what she made or released in it.
   the line with his name, a story its words stand on, or two of the stories it shows. A
   new render has a new hash: add it to `films`.
 - Music is a piece of the bank (`reel-studio.md`), never the one the reel before played.
+- The open card shows only its songs (2026-12-16, review): its head, with his name and
+  picture, the length, what the site calls it ("months solo") and any line of what came
+  after, is hidden, because no claim of ours stands behind those words. The render refuses a
+  card that shows any other word (`cardFault`, `scenes/chapter.mjs`).
+- `rel-kelce` has not ended. Its length is counted to the day of the render ("3 years so
+  far"), and no word on screen may call it over: `forever`, `always`, `ended`, `finished`,
+  `for good` and the like are refused in a reel that opens a chapter with no end.
+- `single-2010` has no length on screen: what came out in it, and that Gyllenhaal is next.
+- **The caption of a single stretch** (2026-12-16, after single-2008 and single-2011 failed
+  the judge twice as a narrator listing facts): write it around ONE concrete detail a fan
+  feels, one song from the card and one moment from a stored story of those months, in the
+  first person. No "the site files", "in those months" or "the bar shows", and no list of
+  tour facts. The length may appear once, in passing, and must agree with the film.
+- A story's other photo is shown by its library id (`picture`), never by changing the
+  story's card. A tall photo may be shown whole (`whole: true`), so the card's crop does
+  not cut off her face; a wide one is not, since the card would leave a gap under it.
 
 ## Hook photos the archive lacks
 
 Checked on 2026-12-14: every photo of a story that may be shown, up to six months
 around the chapter, at its largest size.
 
-- **None of her:** rel-jonas, rel-hiddleston.
-- **Only with print on it, or a stage from afar:** single-2008, rel-lautner, rel-mayer.
+- **None of her:** rel-hiddleston. (rel-jonas: the 2008 VMAs press photo, added to
+  "Fearless arrives" as its second picture, 2026-12-16.)
+- **Only with print on it, or a stage from afar:** single-2008 (the 2008 AMAs press photo
+  is being added), rel-lautner (the 2009 VMAs gown, print behind her, shown whole).
 - **Only from afar, or from months before:** single-2012, rel-styles.
 
 These need a photo added to the archive before their reel is made.
 
 ## Order and calendar
 
-**This order is a proposal; the owner set the one before it.** The old order jumped around
-the map. This one reads along the bar where it can, so that the end of one reel ("Next on
-the bar") is the next reel: first the pairs with a finished film, from the short stretch to
-the long one, then the rest from 2008 on. The end is true in any order, because it speaks
-of the bar and not of the calendar.
+The order is the owner's (2026-12-16). It reads along the bar where it can, so that the end
+of one reel ("Next on the bar") is often the next reel; the end is true in any order,
+because it speaks of the bar and not of the calendar. rel-mayer has no reel.
 
 Three a week, Monday, Wednesday and Friday, so never two days running, and inside the
-week's five reels. `seriesSchedule(from)` gives the days; it queues nothing, and the
-planner does not call it yet. An id without an entry in `SERIES` cannot be rendered.
+week's five reels, from the teaser on Friday 18 December. `seriesSchedule('2026-12-18')`
+gives exactly these days; it queues nothing. A chapter without a passed film keeps its
+day empty: nothing moves up. An id without an entry in `SERIES` cannot be rendered.
 
-| # | Chapter | Ready | Before |
+| # | Chapter | Day | Ready |
 |---|---|---|---|
-| 0 | the whole map (teaser) | yes | 0 |
-| 1 | rel-gyllenhaal | yes | 1 |
-| 2 | single-2011 | | 10 |
-| 3 | rel-harris | yes | 3 |
-| 4 | rel-hiddleston | | 9 |
-| 5 | rel-alwyn | yes | 6 |
-| 6 | single-2023 | | 14 |
-| 7 | rel-kelce | | 15 |
-| 8 | rel-jonas | | 13 |
-| 9 | single-2008 | | 5 |
-| 10 | rel-lautner | | 11 |
-| 11 | rel-mayer | | 8 |
-| 12 | single-2010 | | 2 |
-| 13 | single-2012 | | 7 |
-| 14 | rel-styles | | 4 |
-| 15 | single-2013 | | the old teaser |
-| 16 | single-early | | 12 |
+| 0 | the whole map (teaser) | Fri 18 Dec | yes |
+| 1 | rel-gyllenhaal | Mon 21 Dec | yes |
+| 2 | single-2011 | Wed 23 Dec | yes |
+| 3 | rel-harris | Fri 25 Dec | yes |
+| 4 | rel-hiddleston | Mon 28 Dec | no: its film failed the judge; the day stays free |
+| 5 | rel-alwyn | Wed 30 Dec | yes |
+| 6 | single-2023 | Fri 1 Jan | yes |
+| 7 | rel-kelce | Mon 4 Jan | yes (posted by 2027-09-23 at the latest) |
+| 8 | rel-jonas | Wed 6 Jan | yes |
+| 9 | single-2008 | Fri 8 Jan | no: its film failed the judge; the day stays free |
+| 10 | rel-lautner | Mon 11 Jan | no: its film failed the judge; the day stays free |
+| 11 | single-2010 | Wed 13 Jan | yes |
+| 12 | single-2012 | Fri 15 Jan |  |
+| 13 | rel-styles | Mon 18 Jan |  |
+| 14 | single-2013 | Wed 20 Jan |  |
+| 15 | single-early | Fri 22 Jan |  |
 
 ## Drafts that open on time
 
