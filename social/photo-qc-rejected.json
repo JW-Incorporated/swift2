@@ -4651,6 +4651,12 @@
       "sha256": "1432a90522a0060909482288898fce78a14a03e0c7d9d3e088f26b3dc331e992",
       "reason": "Collage of two photos; other people take up much of the frame.",
       "date": "2026-12-16"
+    },
+    {
+      "id": "wikimedia-135085572",
+      "sha256": "ad7d4ac400d222446199f91d5dc3b9776a02e571459362f58cbf6686fa2bbd0a",
+      "reason": "Stadium panorama; crowd dominant, performer only tiny/on screen",
+      "date": "2026-12-17"
     }
   ]
 }
