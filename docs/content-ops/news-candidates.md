@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 99
+Stories: 98
 
 ## Rumors Arise Regarding Taylor Swift and Jason Isbell
 
@@ -38,9 +38,10 @@ Stories: 99
 ## New Taylor Swift Book Features Hidden Easter Eggs
 
 - first seen: 2026-12-17 18:22 UTC | category: music | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: A new book styled like 'Where’s Waldo?' includes numerous Easter eggs related to Taylor Swift. Fans of her work can enjoy the challenge of finding these hidden details throughout the book.
 - sources:
+  - [established] Billboard — https://www.billboard.com/culture/product-recommendations/taylor-swift-wheres-waldo-book-search-and-find-buy-online-1236408136/
   - [unverified] K-Jewel 99.3 FM — https://www.kjwl.com/2026/12/17/the-easter-eggs-are-everywhere-in-this-taylor-swift-wheres-waldo-style-book/
   - [unverified] Yahoo — https://shopping.yahoo.com/gift-ideas/articles/easter-eggs-everywhere-taylor-swift-175004882.html
 
@@ -834,13 +835,3 @@ Stories: 99
 - summary: Taylor Swift has shared an emotional tribute to a beloved singer from Massachusetts who is currently battling Parkinson’s disease. The tribute highlights the significance of their relationship and the impact the singer has had.
 - sources:
   - [unverified] MassLive.com — https://www.masslive.com/entertainment/2026/12/taylor-swift-shares-emotional-tribute-to-beloved-mass-singer-battling-parkinsons.html
-
-## Taylor Swift Celebrates 37th Birthday with Close Friends
-
-- first seen: 2026-12-14 18:26 UTC | category: relationship | importance: 5
-- verification_status: corroborated | source_count: 3
-- summary: Taylor Swift gathered with friends for a cozy celebration of her 37th birthday, featuring a starry dinner. The event showcased her close relationships with her inner circle.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/taylor-swift-spends-37th-birthday-karlie-kloss-og-squad-1236406027/
-  - [established] Elle — https://www.elle.com/culture/celebrities/a74698712/taylor-swift-37th-birthday-dinner-celeb-guests-friendship-history-explained/
-  - [established] Harper's Bazaar — https://www.harpersbazaar.com/celebrity/latest/a74696119/taylor-swift-37th-birthday-dinner-nyc-friend-group-photos/
