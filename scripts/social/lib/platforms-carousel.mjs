@@ -14,7 +14,8 @@ import { GRAPH_VERSION, parseResponse, publishContainer, publishFetch } from './
 import { graphGet, graphPost, igAuth, listSince, missingOf, pageToken, settleContainer, settled } from './platforms-reel.mjs';
 import { definiteAnswerOrAmbiguous } from './platforms-video.mjs';
 import { mediaUrlFor } from './queue.mjs';
-import { sameCaption } from './reel-item.mjs';
+import { tagCaptionLinks } from './caption-links.mjs';
+import { captionMatches } from './reel-item.mjs';
 import { scrub } from './reply-sources.mjs';
 
 const GRAPH = `https://graph.facebook.com/${GRAPH_VERSION}`;
@@ -36,7 +37,7 @@ export const instagram = {
   async find(ctx) {
     const { token, user } = igAuth(ctx);
     const data = await listSince(`${user}/media?fields=id,caption,permalink,media_type,timestamp`, (m) => m.timestamp, ctx.item, token, 'Instagram');
-    const hit = data.find((m) => m.media_type === 'CAROUSEL_ALBUM' && sameCaption(m.caption, ctx.item.body));
+    const hit = data.find((m) => m.media_type === 'CAROUSEL_ALBUM' && captionMatches(m.caption, ctx.item.body, 'instagram'));
     return hit ? { state: 'live', id: hit.id, url: hit.permalink ?? null } : { state: 'absent' };
   },
   async prepare(ctx) {
@@ -44,7 +45,7 @@ export const instagram = {
     const ready = (id) => waitForContainerReady(GRAPH, token, id, ctx.sleep ? { sleep: ctx.sleep } : {});
     const children = await uploadSlides(ctx.item, (url, alt, what) => graphPost(`${user}/media`, token, { image_url: url, is_carousel_item: true, alt_text: alt }, `Instagram ${what}`));
     for (const id of children) await ready(id);
-    const { id } = await graphPost(`${user}/media`, token, { media_type: 'CAROUSEL', children, caption: ctx.item.body }, 'Instagram carousel container');
+    const { id } = await graphPost(`${user}/media`, token, { media_type: 'CAROUSEL', children, caption: tagCaptionLinks(ctx.item.body, 'instagram') }, 'Instagram carousel container');
     if (!id) throw new Error('Instagram returned no carousel container id');
     await ready(id);
     return { containerId: id };
@@ -76,7 +77,7 @@ export const facebook = {
   missing: missingOf(['IG_ACCESS_TOKEN', 'FB_PAGE_ID']),
   async find(ctx) {
     const data = await listSince(`${ctx.env.FB_PAGE_ID}/published_posts?fields=id,message,permalink_url,created_time`, (p) => p.created_time, ctx.item, await pageToken(ctx), 'the Page');
-    const hit = data.find((p) => sameCaption(p.message, ctx.item.body));
+    const hit = data.find((p) => captionMatches(p.message, ctx.item.body, 'facebook'));
     return hit ? { state: 'live', id: hit.id, url: hit.permalink_url ?? `https://www.facebook.com/${hit.id}` } : { state: 'absent' };
   },
   async prepare(ctx) {
@@ -84,7 +85,7 @@ export const facebook = {
     return { photoIds: await uploadSlides(ctx.item, (url, alt, what) => graphPost(`${ctx.env.FB_PAGE_ID}/photos`, token, { url, published: false, alt_text_custom: alt }, `Facebook ${what}`)) };
   },
   async publish(ctx, { photoIds }) {
-    const { id } = await publishOnPage(ctx, 'feed', { message: ctx.item.body, attached_media: photoIds.map((id) => ({ media_fbid: id })) }, 'post with several photos', (json) => json.id);
+    const { id } = await publishOnPage(ctx, 'feed', { message: tagCaptionLinks(ctx.item.body, 'facebook'), attached_media: photoIds.map((id) => ({ media_fbid: id })) }, 'post with several photos', (json) => json.id);
     return { id, url: `https://www.facebook.com/${id}` };
   },
   settle: (ctx) => settled(() => facebook.find(ctx)),

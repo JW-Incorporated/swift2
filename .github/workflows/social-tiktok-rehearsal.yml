@@ -4,7 +4,10 @@
 # scripts/social/rehearse-tiktok.mjs. The uploaded clip is never attached to a
 # post; Zernio drops unused uploads after 7 days.
 #
-# Manual only. Run it after the key or the TikTok connection changes. The logs
+# By hand after the key or the TikTok connection changes, and once by itself on
+# 2026-12-21, the day before reels start to go to TikTok (lib/tiktok-rollout.mjs),
+# so a broken key or connection shows a day early. The date repeats each year; it
+# never posts, so a late run costs one dry run. The logs
 # are public: the connector hides the key, signed addresses and the account id.
 # What it proves and what only a real post can: docs/social/tiktok.md.
 #
@@ -13,6 +16,8 @@ name: social-tiktok-rehearsal
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "41 14 21 12 *"
 
 permissions:
   contents: read

@@ -4,11 +4,12 @@
  * Vercel's per-campaign breakdown needs a paid tier (HTTP 402), so the site
  * counts the visits itself: one `usage_daily` row per `(scope, day)` — the
  * existing table + `increment_usage_daily` RPC (no migration, no new secret) —
- * with scope `utm-visit:<family>`. Campaign family + day only: no IP, no user
- * id, no per-visitor row. Families are the closed set Tree uses (the first
+ * with scope `utm-visit:<family>:<source>` (before 2026-12-17 it was
+ * `utm-visit:<family>`, which the reader still counts with an unknown source).
+ * Campaign family, channel and day only: no IP, no user id, no per-visitor row. Families are the closed set Tree uses (the first
  * `:` segment of `utm_campaign`, `scripts/social/lib/scorecard-report.mjs`
- * KNOWN_FAMILIES); anything else lands in `other`, so a crafted URL cannot
- * mint unbounded rows. Pageview-grain (a visit = one document load), not
+ * KNOWN_FAMILIES); the channel is `utm_source` from CAMPAIGN_SOURCES. Anything
+ * else lands in `other`, so a crafted URL cannot mint unbounded rows. Pageview-grain (a visit = one document load), not
  * unique visitors. Crawlers/link-unfurlers and prefetches are not counted.
  *
  * Best-effort: at most one RPC per scope per second per server instance, so a
@@ -18,7 +19,8 @@
  * Reader: `scripts/marjorie/lib/growth-campaign-visits.mjs`. Fire-and-forget:
  * a failure of any kind is swallowed and never touches the page response.
  */
-export const CAMPAIGN_FAMILIES = ['launch', 'thread', 'timeline', 'mood', 'heartbeat'] as const;
+export const CAMPAIGN_FAMILIES = ['launch', 'thread', 'timeline', 'mood', 'heartbeat', 'news', 'reel', 'carousel', 'bio'] as const;
+export const CAMPAIGN_SOURCES = ['instagram', 'x', 'facebook', 'tiktok', 'threads', 'youtube', 'reddit', 'other'] as const;
 export const CAMPAIGN_SCOPE_PREFIX = 'utm-visit:';
 
 const NON_HUMAN = /bot|crawl|spider|preview|unfurl|facebookexternalhit|meta-externalagent|slurp|discord|telegram|whatsapp|linkedin|embedly|headless/i;
@@ -35,7 +37,9 @@ export function campaignVisitScope(method: string, url: URL, headers: Headers): 
   if (NON_HUMAN.test(headers.get('user-agent') ?? '')) return null;
   const head = campaign.toLowerCase().split(':')[0];
   const family = (CAMPAIGN_FAMILIES as readonly string[]).includes(head) ? head : 'other';
-  return `${CAMPAIGN_SCOPE_PREFIX}${family}`;
+  const named = url.searchParams.get('utm_source')?.toLowerCase() ?? '';
+  const source = (CAMPAIGN_SOURCES as readonly string[]).includes(named) ? named : 'other';
+  return `${CAMPAIGN_SCOPE_PREFIX}${family}:${source}`;
 }
 
 const THROTTLE_MS = 1000;

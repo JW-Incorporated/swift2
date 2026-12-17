@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { familyOf } from '../../../scripts/social/lib/scorecard-report.mjs';
-import { CAMPAIGN_FAMILIES, campaignVisitScope, recordCampaignVisit, resetCampaignVisitState } from './campaign-visit';
+import { CAMPAIGN_FAMILIES, CAMPAIGN_SOURCES, campaignVisitScope, recordCampaignVisit, resetCampaignVisitState } from './campaign-visit';
 
 const scope = (qs: string, headers: Record<string, string> = {}, method = 'GET', path = '/') =>
   campaignVisitScope(method, new URL(`https://longlivets.com${path}?${qs}`), new Headers(headers));
@@ -18,12 +18,23 @@ describe('campaignVisitScope', () => {
   });
 
   it('maps a social arrival to its campaign family', () => {
-    expect(scope('utm_source=x&utm_medium=social&utm_campaign=thread:love-story:quiz')).toBe('utm-visit:thread');
-    expect(scope('utm_medium=Social&utm_campaign=MOOD')).toBe('utm-visit:mood');
+    expect(scope('utm_source=x&utm_medium=social&utm_campaign=thread:love-story:quiz')).toBe('utm-visit:thread:x');
+    expect(scope('utm_medium=Social&utm_campaign=MOOD')).toBe('utm-visit:mood:other');
   });
 
   it('buckets unknown campaigns into other so crafted URLs cannot mint rows', () => {
-    expect(scope('utm_medium=social&utm_campaign=zzz-random-123')).toBe('utm-visit:other');
+    expect(scope('utm_medium=social&utm_campaign=zzz-random-123')).toBe('utm-visit:other:other');
+  });
+
+  it('records the channel from a closed list of sources', () => {
+    expect(CAMPAIGN_SOURCES).toEqual(['instagram', 'x', 'facebook', 'tiktok', 'threads', 'youtube', 'reddit', 'other']);
+    for (const s of CAMPAIGN_SOURCES) expect(scope(`utm_source=${s}&utm_medium=social&utm_campaign=reel`)).toBe(`utm-visit:reel:${s}`);
+    expect(scope('utm_source=Instagram&utm_medium=social&utm_campaign=bio')).toBe('utm-visit:bio:instagram');
+    expect(scope('utm_source=evil-site-123&utm_medium=social&utm_campaign=news')).toBe('utm-visit:news:other');
+  });
+
+  it('knows the current campaign families', () => {
+    for (const f of ['news', 'reel', 'carousel', 'bio']) expect(scope(`utm_source=facebook&utm_medium=social&utm_campaign=${f}:x`)).toBe(`utm-visit:${f}:facebook`);
   });
 
   it('ignores non-social, untagged, non-GET, api/embed, prefetch and crawler requests', () => {

@@ -56,7 +56,7 @@ Not needed until reels run on Facebook. It means replacing the key that also pos
 
 ### Visits to the site per piece: not measured
 
-The site counts visits by kind of campaign, not by piece (`apps/web/lib/campaign-visit.ts`), and Vercel's own report by campaign needs a paid plan. Two things are missing: a tag per piece in the caption link, and a counter that stores it for a limited list of pieces. Links in Instagram and TikTok captions cannot be clicked either, so the count would stay small. The summary says it is not measured.
+The site counts visits by kind of campaign and by channel, not by piece (`apps/web/lib/campaign-visit.ts`, scope `utm-visit:<family>:<source>`; older rows are `utm-visit:<family>` and read as channel `unknown`). The posters tag every site link with the outlet it is sent to (`scripts/social/lib/caption-links.mjs`). Vercel's own report by campaign needs a paid plan. Two things are missing: a tag per piece in the caption link, and a counter that stores it for a limited list of pieces. Links in Instagram and TikTok captions cannot be clicked either, so the count would stay small. The summary says it is not measured.
 
 ## The summary
 
