@@ -77,11 +77,13 @@ that differ from the list are refused.
 node scripts/social/studio/music/add-to-bank.mjs --file <piece.mp3> --name <name> --bpm <n> --kinds week,clue,on-this-day,site-cut [--family <family>] [--bar <seconds>] --out-dir <dir>
 ```
 
-Each entry also names its `family` (calm round-up, cosy indie-folk, warm country-pop, dark dramatic pop) and the `cuts` the maker suggested (fade start and end for a 12 s and a 15 s reel). The formats follow the family: calm round-up is `week`; indie-folk and country-pop are `on-this-day` and `site-cut`; dark dramatic pop is `clue` and `site-cut`. Eighteen pieces are listed, 3 to 5 per family. A reel gets the listed piece for its format that has been away longest, never the one the reel before or after it plays.
+Each entry also names its `family` (calm round-up, cosy indie-folk, warm country-pop, dark dramatic pop) and the `cuts` the maker suggested (fade start and end for a 12 s and a 15 s reel). The formats follow the family: calm round-up is `week`; indie-folk and country-pop are `on-this-day` and `site-cut`; dark dramatic pop is `clue` and `site-cut`. Eighteen pieces are listed, 3 to 5 per family. `piano-and-cello` begins on its second bar (`bar` 3.56): its first bars are low piano alone, and a cut from there is refused as dull. A reel gets the listed piece for its format that has been away longest, never the one the reel before or after it plays.
 
 A reel begins on `--bar`, the piece's first clear bar, when its length still fits, and
 else on the first beat; a bar that is not on a beat is refused. The last bar is struck
-and fades out. The command measures the piece, writes its entry and leaves a copy under the right name in
+and fades out. The cut lasts whole frames, as many as the picture has. It is played at
+-14 LUFS: a quiet piece with sharp peaks gets there through a lookahead limiter that holds
+its peaks 1 dB under full scale. The listed bytes are never changed. The command measures the piece, writes its entry and leaves a copy under the right name in
 `<dir>`. It uploads nothing. **Upload first, then merge the entry**: the planner uses
 what is listed. The release is public, so an uploaded piece can be downloaded by anyone.
 

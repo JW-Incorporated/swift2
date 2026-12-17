@@ -25,6 +25,16 @@ describe('the approved bank', () => {
     expect(BANK.length).toBe(18);
   });
 
+  it('begins each piece on a beat, and piano-and-cello after its low piano opening', () => {
+    for (const { name, start, bar = start, bpm } of BANK) {
+      const beats = (bar - start) / (60 / bpm);
+      expect(Math.abs(beats - Math.round(beats)) * (60 / bpm), name).toBeLessThanOrEqual(0.04);
+    }
+    // From its first beat its cuts measure -33 dB of presence, under the -32 the studio refuses as dull; from bar 2, -27 to -23.
+    const cello = BANK.find(({ name }) => name === 'piano-and-cello')!;
+    expect((cello.bar - cello.start) * (cello.bpm / 60)).toBeCloseTo(4, 1);
+  });
+
   it('gives every format at least four pieces that are long enough for a reel', () => {
     for (const kind of KINDS) {
       const own = BANK.filter(({ kinds }) => kinds.includes(kind));
