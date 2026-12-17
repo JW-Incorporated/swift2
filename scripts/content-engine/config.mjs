@@ -139,6 +139,7 @@ export const CONFIG = {
     'fashionsizzle.com', // Dedicated fashion-ID blog; cited 4x corpus-wide.
     'bostonglobe-prod.cdn.arcpublishing.com', // The Boston Globe's own dedicated Arc Publishing tenant subdomain (not the shared cloudfront-us-east-1 host above) — bostonglobe.com is already cited corpus-wide with source_type: 'reputable_press' (2026-08-30, #762 photo pass).
     'hips.hearstapps.com', // Hearst Magazines' own image host (Harper's Bazaar, ELLE, Cosmopolitan).
+    'images.bauerhosting.com', // Bauer Media's own image host (Grazia UK, Empire, Closer); reviewed 2026-12-16 for the 2008 AMAs press photo.
     'www.hola.com', // HOLA!, the parent title of Hello! (images.hellomagazine.com above).
     'hermes.media.static.aol.com', // AOL's own article images. Not on the worker's list: the address does not say who supplied the picture, so a person must check it.
     'cdn1.thecomeback.com', // Image host of Awful Announcing, the sports-media news site.
