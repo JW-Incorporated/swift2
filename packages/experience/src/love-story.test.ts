@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { allocateHitRanges, durationLabel, mergedTimeline, monthsBetween, previousRelationship, soloLeadIn } from './love-story';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { allocateHitRanges, durationLabel, mergedTimeline, monthsBetween, previousRelationship, soloLeadIn, yearOf } from './love-story';
 import { RELATIONSHIPS, SINGLE_PERIODS } from './lenses';
 import type { Relationship, SinglePeriod } from './types';
 
@@ -142,6 +142,40 @@ describe('soloLeadIn', () => {
     const first: SinglePeriod = { id: 's0', start: '2006-01-01', end: '2008-01-01', eraIds: ['debut'], note: '' };
     const timeline = mergedTimeline(rels, [first, ...singles]);
     expect(soloLeadIn(first, timeline)).toMatch(/^She was 16/);
+  });
+});
+
+// #7774: date-only ISO strings parse as UTC midnight; reading them with local
+// getters made US visitors see years/months one too low.
+describe.each(['UTC', 'America/Los_Angeles', 'Asia/Tokyo'])('date math under TZ=%s', (tz) => {
+  const originalTz = process.env.TZ;
+  beforeAll(() => {
+    process.env.TZ = tz;
+  });
+  afterAll(() => {
+    if (originalTz === undefined) delete process.env.TZ;
+    else process.env.TZ = originalTz;
+  });
+
+  it('reads the calendar year of a month-start date as written', () => {
+    expect(yearOf('2011-01-01')).toBe(2011);
+    expect(yearOf('2016-12-31')).toBe(2016);
+  });
+
+  it('counts whole months across a month-start boundary', () => {
+    expect(monthsBetween('2011-01-01', '2011-06-15')).toBe(5);
+    expect(durationLabel('2011-01-01', '2012-01-01')).toBe('1y');
+  });
+
+  it('keeps an open end counting up to now', () => {
+    const now = new Date();
+    const expected = (now.getUTCFullYear() - 2011) * 12 + now.getUTCMonth();
+    expect(monthsBetween('2011-01-01', null)).toBe(expected);
+  });
+
+  it('computes her age on the first solo period', () => {
+    const first: SinglePeriod = { id: 's0', start: '2006-01-01', end: '2008-01-01', eraIds: ['debut'], note: '' };
+    expect(soloLeadIn(first, mergedTimeline(rels, [first, ...singles]))).toMatch(/^She was 16/);
   });
 });
 
