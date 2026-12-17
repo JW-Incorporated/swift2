@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 109
+Stories: 107
 
 ## Travis Kelce Discusses Future Parenting Plans Amid Rumors
 
@@ -912,19 +912,3 @@ Stories: 109
   - [unverified] The Mercury News — https://www.mercurynews.com/2026/12/14/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/
   - [established] USA Today — https://www.usatoday.com/videos/entertainment/2026/12/14/travis-kelce-responds-to-taylor-swift-pregnancy-rumors/93228140007/
   - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/chiefs-taylor-swift-nod-travis-013426689.html
-
-## Taylor Swift Celebrates Birthday at Chiefs Game with Special Gift
-
-- first seen: 2026-12-13 23:56 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: At the Chiefs game, Taylor Swift received a unique birthday gift, enhancing her celebration. The occasion was highlighted by her presence at the game, where Travis Kelce played.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/news/travis-kelce-scores-touchdown-on-taylor-swift-birthday
-
-## Travis Kelce Celebrates Taylor Swift's Birthday with Special Chiefs Record
-
-- first seen: 2026-12-13 23:56 UTC | category: relationship | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: Travis Kelce marked Taylor Swift's birthday with a notable Chiefs record that featured a unique numerology connection. The celebration has drawn attention to their relationship and its intertwining with sports milestones.
-- sources:
-  - [unverified] شبكة تواصل الإخبارية — https://twaslnews1.twaslnews.com/9491306/
