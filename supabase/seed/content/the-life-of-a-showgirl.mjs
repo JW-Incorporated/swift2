@@ -11343,6 +11343,7 @@ export default {
         'moment:vault-tloas-four-songs-in-the-adult-contemporary-top-10-a-first-in-the-c',
         'moment:vault-tloas-i-knew-it-i-knew-you-enters-the-oscar-conversation-not-a-nom',
         'moment:vault-tloas-a-record-16th-no-1-i-knew-it-i-knew-you-tops-adult-pop-airpl',
+        'moment:vault-tloas-patient-zero-climbs-to-no-10-on-pop-airplay-tying-rihannas-r',
       ],
       year: 2026,
       month: 7,
@@ -18776,7 +18777,7 @@ export default {
       // no venue or home detail from the shoot or the interview setting.
       slug: 'showgirl-julia-roberts-thr-interview',
       significance: 'notable',
-      relatedIds: ['moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden'],
+      relatedIds: ['moment:vault-tloas-taylor-and-travis-marry-at-madison-square-garden', 'moment:vault-tloas-julia-roberts-at-the-wedding-youre-the-only-one-i-really-car'],
       year: 2026,
       month: 12,
       day: 2,
@@ -19619,6 +19620,7 @@ export default {
       day: 27,
       publishedOn: '2026-12-13',
       category: 'music',
+      relatedIds: ['moment:vault-tloas-one-shy-of-rihanna-i-knew-it-i-knew-you-takes-her-29th-pop-a'],
       title: '"Patient Zero" climbs to No. 10 on Pop Airplay, tying Rihanna\'s record 30 top 10s',
       snippet:
         'Taylor\'s 30th Pop Airplay top 10 matched Rihanna for the most in the chart\'s history. The two are also level on total entries, 52 each, and she still holds the record for No. 1s.',
@@ -19847,6 +19849,7 @@ export default {
       day: 10,
       publishedOn: '2026-12-17',
       category: 'relationship',
+      relatedIds: ['moment:vault-tloas-julia-roberts-interviews-taylor-no-eras-encore-plans-ai-guar'],
       title: 'Julia Roberts at the wedding: "You\'re the only one I really cared to meet here tonight"',
       snippet:
         'Claire Kittle says Julia Roberts, a longtime 49ers fan, went looking for George Kittle at Taylor and Travis\'s wedding. With no phones allowed, the number swap took a pen and paper.',
