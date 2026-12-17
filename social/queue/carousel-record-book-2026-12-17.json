@@ -127,13 +127,13 @@
       "model": "claude-opus-5-5",
       "scores": {
         "onVoice": 4,
-        "specific": 5,
+        "specific": 1,
         "formula": 4,
-        "notEmbarrassed": 4
+        "notEmbarrassed": 3
       },
-      "at": "2026-12-17T00:23:01.856Z",
+      "at": "2026-12-17T16:48:39.059Z",
       "bodyHash": "sha256:39355a7cecf7a07e6955b60025c587aa5c897ec8da9c9e52b033ac282e20ad0d",
-      "sig": "18f5566d7097c6437d1aafda333ff1f26b52a21306065af650170532cf7f0398"
+      "sig": "76d82d9525baf1a5ad74f979d8deac17af524a222463c304d7e342b3bc398685"
     }
   },
   "approval": {
