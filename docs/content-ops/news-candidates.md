@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 94
+Stories: 95
+
+## Frisco King Stars Discuss What Connects Swift and Sheridan
+
+- first seen: 2026-12-17 23:16 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: In a recent interview, the stars of Frisco King shared insights into the commonalities between Taylor Swift and Taylor Sheridan. The conversation revealed their artistic connections and influences.
+- sources:
+  - [unverified] Latin Times — https://www.latintimes.com/frisco-king-stars-taylor-sheridan-swifties-602977
 
 ## Taylor Swift's Birthday Guest List Hints at New Album
 
