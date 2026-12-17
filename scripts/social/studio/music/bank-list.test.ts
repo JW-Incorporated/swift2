@@ -22,8 +22,17 @@ describe('the approved bank', () => {
   it('names a family for every piece, and has 3 to 5 in each of the four', () => {
     for (const { family } of BANK) expect(FAMILIES).toContain(family);
     for (const family of FAMILIES) expect(BANK.filter((e) => e.family === family).length).toBeGreaterThanOrEqual(3);
-    // piano-and-cello is left out: its cut is refused as dull (nothing above 2.5 kHz), and no real round-up fits its bars.
-    expect(BANK.length).toBe(17);
+    expect(BANK.length).toBe(18);
+  });
+
+  it('begins each piece on a beat, and piano-and-cello after its low piano opening', () => {
+    for (const { name, start, bar = start, bpm } of BANK) {
+      const beats = (bar - start) / (60 / bpm);
+      expect(Math.abs(beats - Math.round(beats)) * (60 / bpm), name).toBeLessThanOrEqual(0.04);
+    }
+    // From its first beat its cuts measure -33 dB of presence, under the -32 the studio refuses as dull; from bar 2, -27 to -23.
+    const cello = BANK.find(({ name }) => name === 'piano-and-cello')!;
+    expect((cello.bar - cello.start) * (cello.bpm / 60)).toBeCloseTo(4, 1);
   });
 
   it('gives every format at least four pieces that are long enough for a reel', () => {
