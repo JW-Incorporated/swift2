@@ -360,22 +360,28 @@ posts without a ✅ once an Opus peer review passes. Facebook GROUP comments are
    (`failedPeerChecks`). A model error or timeout fails the step, so nothing is dispatched. The rewrite pass,
    the two-runs-per-draft cap and "a changed body is judged again" are unchanged; a signed record from before
    the review is judged again.
-2. **Heads-up, then approval.** A clean sweep dispatches `social-approval-notify.yml` first (the message now
-   opens with "passed peer review, posts at <time>; reply or ❌ to stop it"; `filterAlreadyStamped` keeps a
-   peer-review stamped draft so the heads-up is not lost to the stamp), then `social-tree-approve.yml`.
+2. **Approval.** A clean sweep dispatches `social-tree-approve.yml`. (A piece that waits for the owner himself, a
+   claim or a hand-made exception, gets his approval message from `social-approval-notify.yml` instead.)
 3. **Stamp** (`stamp-tree-auto.mjs`, main-only `social` environment). With `SOCIAL_JUDGE_KEY` set it requires a
    passing review on every file, re-runs the deterministic duplicate check against main as it is now, refuses
    under `SOCIAL_FREEZE`, keeps the 48h-ahead, allowed-files and check-drafts refusals, and mints
    `{ v: 4, kind: 'peer-review', by: 'judge:peer-review', verdict: verdictHash(critique.judge), … }`, HMAC-signed
    with `SOCIAL_APPROVAL_KEY` (`approvalSigPayload` appends `verdict` for this kind only; `tree-auto` stamps
    verify as before). The workflow merges it. A claim backed by quotes and an owner-only exception reel still
-   wait for the owner; the "owner approves the first N" count does not apply to a peer-review stamp.
+   wait for the owner; the "owner approves the first N" count does not apply to a peer-review stamp. Right before
+   the merge the workflow sends the heads-up (`peer-heads-up.mjs`: "passed peer review, posts at <time>; reply or ❌
+   to stop it", bound to the stamp commit) and merges only when Discord took every message; anything else fails the
+   run, and the stamp is removed.
 4. **Poster** (`approvalStatus` in `lib/queue.mjs`): checks the signature, that `verdict` is the hash of the
-   judge record on the item, and that its review passes. Caps and staleness are unchanged.
+   judge record on the item, and that its review passes. It also holds a peer-review item until
+   `PEER_REVIEW_HOLD_MINUTES` (60) after the signed `approval.at`, whatever its `scheduledAt`: the veto window. The poll
+   runs every 14+ minutes from the 5-minute clock (`clock-table.json`), with a 4-an-hour cron as backup, so a reply in
+   roughly the first 45 minutes is a reject row before the poster may send. Caps and staleness are unchanged.
 5. **Veto.** A reply or ❌ before the merge: the poll's existing reject path removes the file from the PR
    branch, which makes the approve run close the PR. After the merge: the poll writes the same `reject` row to
-   the feedback ledger on `social-ledger`, and the poster (`lib/peer-veto.mjs`) drops a peer-review item with a
-   reject row for its PR and file, quietly, before it can post.
+   the feedback ledger on `social-ledger` (a reply to the whole PR message writes a `*` row for every file), and the
+   poster (`lib/peer-veto.mjs`) drops a peer-review item with a reject row for its PR and file, quietly, before it
+   can post. An unreadable feedback ledger or a torn line is a warning.
 6. **Held back.** A refused draft gets one line in the approval channel, "held back: <check>, <why>"
    (`withheld-notice.mjs --held`, from the judge run, before the rescue closes the PR).
 

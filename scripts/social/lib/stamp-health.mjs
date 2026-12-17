@@ -14,7 +14,7 @@
 // Plumbing only (`git show`, `git diff`): never checks anything out, never
 // disturbs whatever branch the caller has or hasn't checked out.
 import { pollOwnFieldChange } from './feedback.mjs';
-import { PEER_REVIEW_KIND, approvalStatus, isV4Stamp, stampedSha } from './queue.mjs';
+import { approvalStatus, isV4Stamp, stampedSha } from './queue.mjs';
 import { isTreeDraftRef } from './tree-draft-ref.mjs';
 
 /** approvalStatus, except a v4 (tree-auto) stamp is judged keyless: its signature and media digest are the
@@ -186,9 +186,8 @@ export function stampHealth(gitState, relPath, item, head, statusOptions) {
 export function filterAlreadyStamped(drafts, { head, gitState, approvers, headRef }) {
   const statusOptions = { approvers, headRef };
   // A valid tree-auto (v4) stamp on a tree/draft/* branch needs no second brief; an invalid one, or one on any
-  // other branch, is KEPT (briefed) so a human sees it. A peer-review stamp is kept too: its heads-up message, with the
-  // veto, is still due when the stamp lands first (docs/decisions.md 2026-12-17).
-  const honoured = (d) => isV4Stamp(d) && d.approval.kind !== PEER_REVIEW_KIND && isTreeDraftRef(headRef) && statusOf(d, statusOptions).ok;
+  // other branch, is KEPT (briefed) so a human sees it.
+  const honoured = (d) => isV4Stamp(d) && isTreeDraftRef(headRef) && statusOf(d, statusOptions).ok;
   if (!head || !gitState) return drafts.filter((d) => (isV4Stamp(d) ? !honoured(d) : !statusOf(d, statusOptions).ok));
   return drafts.filter((d) => (isV4Stamp(d) ? !honoured(d) : !stampHealth(gitState, d.file, d, head, statusOptions).ok));
 }

@@ -17,7 +17,7 @@ import {
   peerReviewPassed,
   verdictHash,
 } from './peer-review.mjs';
-import { isPeerReviewStamp, readRejectRows, vetoStatus } from './peer-veto.mjs';
+import { PEER_REVIEW_HOLD_MINUTES, isPeerReviewStamp, peerReviewHeld, readRejectRows, vetoStatus } from './peer-veto.mjs';
 import { headsUpLine } from './approval-post.mjs';
 
 const NOW = Date.parse('2026-12-17T12:00:00Z');
@@ -29,7 +29,7 @@ const judgeWith = (review: unknown, scores = { onVoice: 4, specific: 4, formula:
 
 describe('findDuplicate — deterministic, before any model', () => {
   it('holds a draft with the same source item, the same media file or film, or a near-identical caption', () => {
-    expect(findDuplicate(draft({ body: 'look https://www.longlivets.com/?item=vault-1 💜' }), { posted: [posted({ body: 'x ?item=vault-1' })], now: NOW }).hit).toMatch(/same source "vault-1" as posted old:folklore/);
+    expect(findDuplicate(draft({ body: 'look https://www.longlivets.com/?item=vault-1 💜' }), { posted: [posted({ body: 'x ?item=vault-1' })], now: NOW }).hit).toMatch(/same source "vault-1" as posted instagram post of 2026-12-07/);
     expect(findDuplicate(draft({ media: ['/social/cards/folklore-4.png'] }), { posted: [posted()], now: NOW }).hit).toMatch(/same file as posted/);
     expect(findDuplicate(draft({ mediaKind: 'reel', video: { sha256: 'a'.repeat(64) } }), { posted: [posted({ video: { sha256: 'a'.repeat(64) } })], now: NOW }).hit).toMatch(/same film/);
     expect(findDuplicate(draft({ body: 'Folklore turned FOUR, and the cardigan still fits!!' }), { posted: [posted()], now: NOW }).hit).toMatch(/caption near-identical/);
@@ -37,7 +37,7 @@ describe('findDuplicate — deterministic, before any model', () => {
 
   it('checks the queue and the other open draft PRs too, but never a post against its own other half', () => {
     const queued = [{ name: 'other-pr-ig', item: draft({ campaign: 'someone-else' }) }];
-    expect(findDuplicate(draft(), { queued, now: NOW, name: 'mine-ig' }).hit).toMatch(/as queued someone-else/);
+    expect(findDuplicate(draft(), { queued, now: NOW, name: 'mine-ig' }).hit).toMatch(/as queued other-pr-ig/);
     const pair = [{ name: 'mine-x', item: draft({ platform: 'x' }) }];
     expect(findDuplicate(draft(), { queued: pair, now: NOW, name: 'mine-ig' }).hit).toBeNull();
     expect(findDuplicate(draft(), { queued: [{ name: 'mine-ig', item: draft() }], now: NOW, name: 'mine-ig' }).hit).toBeNull();
@@ -143,5 +143,33 @@ describe('the heads-up line and the veto', () => {
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
+  });
+});
+
+describe('the veto ledger never fails silently', () => {
+  it('warns when social/feedback is missing or a line is torn', () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'peer-veto-warn-'));
+    try {
+      const warned: string[] = [];
+      expect(readRejectRows(root, { warn: (m: string) => void warned.push(m) })).toEqual([]);
+      expect(warned).toEqual([expect.stringMatching(/^::warning::peer-veto: social\/feedback is missing/)]);
+      mkdirSync(path.join(root, 'social', 'feedback'), { recursive: true });
+      writeFileSync(path.join(root, 'social', 'feedback', 'w.jsonl'), '{"action":"reject","pr":1,"file":"*"}\n{torn\n');
+      warned.length = 0;
+      expect(readRejectRows(root, { warn: (m: string) => void warned.push(m) })).toHaveLength(1);
+      expect(warned).toEqual([expect.stringMatching(/skipped 1 feedback line/)]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it(`holds a peer-review item for ${PEER_REVIEW_HOLD_MINUTES} minutes after its stamp, and nothing else`, () => {
+    const at = '2026-12-17T12:00:00Z';
+    const item = { approval: { v: 4, kind: 'peer-review', at, pr: 1 } };
+    expect(PEER_REVIEW_HOLD_MINUTES).toBe(60);
+    expect(peerReviewHeld(item, new Date(Date.parse(at) + 59 * 60_000))).toBe(true);
+    expect(peerReviewHeld(item, new Date(Date.parse(at) + 60 * 60_000))).toBe(false);
+    expect(peerReviewHeld({ approval: { ...item.approval, at: 'garbage' } }, new Date())).toBe(true);
+    expect(peerReviewHeld({ approval: { ...item.approval, kind: 'tree-auto' } }, new Date(Date.parse(at)))).toBe(false);
   });
 });

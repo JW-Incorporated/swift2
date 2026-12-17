@@ -9,7 +9,7 @@ import { runCli, stampTreeAuto } from './stamp-tree-auto.mjs';
 import { JUDGE_MODEL, buildJudgeRecord, checkJudge, signJudge } from './lib/judge-rubric.mjs';
 import { verdictHash } from './lib/peer-review.mjs';
 import { PEER_REVIEW_BY, PEER_REVIEW_KIND, approvalStatus, signApproval } from './lib/queue.mjs';
-import { filterAlreadyStamped } from './lib/stamp-health.mjs';
+import { parsePeerReview } from './lib/peer-review.mjs';
 
 const KEY = 'approval-key';
 const JKEY = 'judge-key';
@@ -79,9 +79,13 @@ describe('the poster accepts a peer-review stamp and nothing forged', () => {
     expect(approvalStatus({ ...item, approval: { ...item.approval, by: 'tree:auto' } }, { approvers: [], key: KEY, readMedia }).reason).toBe('malformed approval record');
   });
 
-  it('the notifier keeps a peer-review stamped draft, so its heads-up still goes out', () => {
-    const item = minted();
-    expect(filterAlreadyStamped([{ file: `social/queue/${FILE}`, ...item }], { head: null, gitState: null, approvers: [], headRef: 'tree/draft/x' } as never)).toHaveLength(1);
+  it('names a duplicate in public without any campaign name, and keeps every model reason short', () => {
+    const dup = { ...OLD, campaign: 'secret-plan-name', media: ITEM.media, postedAt: '2026-12-16T00:00:00Z' };
+    const { r } = stamp(reviewed(), { readPostedImpl: () => [dup] });
+    expect(r.reason).not.toContain('secret-plan-name');
+    const long = 'x'.repeat(400);
+    const parsed = parsePeerReview({ sameAsPast: false, engaging: 2, swiftieVoice: 4, speaksAsTaylor: false, engaging_reason: long, sameAsPast_reason: long, swiftieVoice_reason: long });
+    for (const note of Object.values(parsed?.notes ?? {})) expect(String(note).length).toBeLessThanOrEqual(120);
   });
 });
 
@@ -90,7 +94,7 @@ describe('held, never passed', () => {
     const dup = { ...OLD, campaign: 'other', media: ITEM.media, postedAt: '2026-12-16T00:00:00Z' };
     const { r, checkDraftsImpl } = stamp(reviewed(), { readPostedImpl: () => [dup] });
     expect(r.ok).toBe(false);
-    expect(r.reason).toMatch(/is a duplicate: same file as posted other/);
+    expect(r.reason).toMatch(/is a duplicate: same file as posted x post of 2026-12-16/);
     expect(checkDraftsImpl).not.toHaveBeenCalled();
   });
 
@@ -99,7 +103,7 @@ describe('held, never passed', () => {
     const peer = { posted: [{ ...OLD, media: ITEM.media }], queued: [], name: 'x' };
     const { item } = await judgeItem({ ...ITEM, critique: { v: 1 } }, { claude, now: () => new Date(AT), peer, siteItemLookup: () => '' } as never);
     expect(claude).toHaveBeenCalledTimes(1); // the four scores only
-    expect(checkJudge(item, { required: true, requireReview: true })).toContain('peer review: duplicate failed — same file as posted old.');
+    expect(checkJudge(item, { required: true, requireReview: true })).toContain('peer review: duplicate failed — same file as posted x post of 2026-12-10.');
     expect(stamp(reviewed((item.critique as { judge: { review: unknown } }).judge.review)).r.ok).toBe(false);
   });
 

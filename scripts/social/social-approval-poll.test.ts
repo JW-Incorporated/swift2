@@ -1938,6 +1938,22 @@ describe('v4 tree-auto stamps — the poll stays out of social-tree-approve.yml\
     expect(impl.mock.calls.some(([, init]) => init?.method === 'PUT')).toBe(true);
   });
 
+  it('a reply to the whole PR message of a MERGED peer-review draft writes a `*` veto row that covers every file', async () => {
+    const judge = { model: 'claude-opus-5-5', scores: { onVoice: 4, specific: 4, formula: 4, notEmbarrassed: 4 }, at: '2026-09-10T00:00:00Z', bodyHash: 'sha256:x', review: { v: 1, duplicateHit: null, sameAsPast: false, engaging: 4, voice: 4, speaksAsTaylor: false, notes: {} } };
+    const item = { ...BASE_ITEM, critique: { judge } };
+    const stamped = { ...item, approval: treeAutoStamp(item, { kind: 'peer-review', by: 'judge:peer-review', verdict: 'sha256:v' }) };
+    const okPut = { ok: true, status: 204, json: async () => ({}), text: async () => '' };
+    const { impl: baseImpl } = makeFetchImplByMessage([refMessage({ id: MESSAGE_ID, sha: HEAD_SHA, file: '*' }), replyMessage({ id: 'reply-1', parentId: MESSAGE_ID, content: 'none of these' })], { [MESSAGE_ID]: {} });
+    const impl = vi.fn(async (url: string, init?: RequestInit) => (init?.method === 'PUT' ? okPut : baseImpl(url, init)));
+    const { impl: fetchImpl } = withPostCapture(impl);
+    const { impl: execGit } = makeFakeGit({ trees: { [HEAD_SHA]: { [REL_FILE]: JSON.stringify(stamped, null, 2) + '\n' } } });
+
+    await run({ execGh: nonOpenExecGh('MERGED'), execGit, fetchImpl, sleepImpl: vi.fn(() => Promise.resolve()) });
+
+    expect(readAllLedgerRows()).toEqual([expect.objectContaining({ action: 'reject', pr: PR_NUMBER, file: '*', reason: 'none of these' })]);
+    expect(vetoStatus(stamped, path.basename(REL_FILE), readRejectRows(root))).toMatchObject({ ok: false });
+  });
+
   it('the same reply on a MERGED tree-auto draft writes nothing (only a peer-review stamp can be vetoed after the merge)', async () => {
     const stampedText = JSON.stringify({ ...BASE_ITEM, approval: treeAutoStamp(BASE_ITEM) }, null, 2) + '\n';
     const { impl: baseImpl } = makeFetchImplByMessage([refMessage({ id: MESSAGE_ID, sha: HEAD_SHA, file: REL_FILE }), replyMessage({ id: 'reply-1', parentId: MESSAGE_ID, content: 'not this one' })], { [MESSAGE_ID]: {} });

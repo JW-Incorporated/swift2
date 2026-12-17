@@ -23,7 +23,8 @@ export const ENGAGING_MIN = 4;
 export const VOICE_MIN = 4;
 const JUDGE_FLOOR = 4; // JUDGE_MIN_SCORE in judge-rubric.mjs; duplicated to keep this file import-free (pinned by a test)
 export const PEER_CHECKS = ['duplicate', 'engaging', 'voice'];
-const NOTE_MAX = 160;
+// Every note and duplicate reason ends up in a public PR comment and the channel: short, and no campaign names.
+const NOTE_MAX = 120;
 
 const oneLine = (text) => {
   const s = String(text ?? '').replace(/\s+/g, ' ').trim();
@@ -84,7 +85,11 @@ export function mediaKeys(item) {
 
 /** The other half of the same post (same campaign, another platform) is never a duplicate of it. */
 const samePost = (a, b) => Boolean(a?.campaign) && a.campaign === b?.campaign && a.platform !== b?.platform;
-const labelOf = (entry) => String(entry.item?.campaign ?? entry.name ?? 'another post');
+/** How a match is named in public: a posted record by platform and date, a queued one by its file id; never its campaign. */
+const labelOf = (entry) =>
+  entry.kind === 'posted'
+    ? `${String(entry.item?.platform ?? 'a')} post of ${String(entry.item?.postedAt ?? '').slice(0, 10) || 'an unknown day'}`
+    : String(entry.name ?? 'another draft');
 
 /**
  * Deterministic duplicate check. `posted`: records of social/posted (with `postedAt`); `queued`:
@@ -93,7 +98,7 @@ const labelOf = (entry) => String(entry.item?.campaign ?? entry.name ?? 'another
  */
 export function findDuplicate(item, { posted = [], queued = [], now = Date.now(), name = '' } = {}) {
   const since = now - DUPLICATE_LOOKBACK_DAYS * 86_400_000;
-  const recent = posted.filter((p) => Date.parse(p?.postedAt ?? '') >= since).map((p) => ({ item: p, name: p.campaign, kind: 'posted' }));
+  const recent = posted.filter((p) => Date.parse(p?.postedAt ?? '') >= since).map((p) => ({ item: p, kind: 'posted' }));
   const others = queued.filter((q) => q?.item && q.name !== name).map((q) => ({ ...q, kind: 'queued' }));
   const pool = [...recent, ...others].filter((e) => !samePost(item, e.item));
   const ids = sourceIds(item);

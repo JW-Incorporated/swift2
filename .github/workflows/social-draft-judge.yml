@@ -72,9 +72,10 @@
 # peer checks of scripts/social/lib/peer-review.mjs (not a duplicate, engaging, Swiftie voice), the
 # duplicate check deterministic first against the poster's posted records (rolling view laid over
 # main), main's queue and the other open draft PRs (judge-target.mjs others). A judge or review
-# error fails the step, so nothing is dispatched (held, never passed). A clean sweep sends the
-# heads-up message first (social-approval-notify.yml: "passed peer review, posts at ...; reply or
-# ❌ to stop it") and then social-tree-approve.yml, which mints the peer-review stamp and merges. A
+# error fails the step, so nothing is dispatched (held, never passed). A clean sweep dispatches
+# social-tree-approve.yml, which mints the peer-review stamp, sends the heads-up ("passed peer
+# review, posts at ...; reply or ❌ to stop it", scripts/social/peer-heads-up.mjs) and merges only
+# once Discord took it. A
 # refusal posts one "held back: <check>" line in the approval channel (withheld-notice.mjs --held).
 #
 # workflow_dispatch + calibrate_models runs scripts/social/calibrate-judge.mjs
@@ -339,13 +340,19 @@ jobs:
             gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/judge-comment.md" || true
           fi
 
-      # The heads-up (with the veto) names the commit that holds the passed review, so it is this one, and it is
-      # started BEFORE the approval: the PR must still be open when the message is built.
-      - name: Send the owner the heads-up of a draft that passed peer review
+      # No heads-up from here: social-tree-approve.yml sends it itself and merges only once it is delivered. Only a
+      # piece that still waits for the owner himself (a claim, a hand-made exception reel) gets his approval
+      # message here, for this commit, because the approval run stamps nothing for it.
+      - name: Send the owner the message of a piece only he may approve
         if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_POSTER_PAT }}
-        run: gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"
+        run: |
+          set -euo pipefail
+          mapfile -t FILES < "$RUNNER_TEMP/files.txt"
+          if node scripts/social/peer-heads-up.mjs --owner-waits "${FILES[@]}" | grep -q '^owner-waits=true$'; then
+            gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"
+          fi
 
       - name: Dispatch social-tree-approve once every score and the peer review clear
         if: steps.push.outputs.pushed == 'true' && (steps.judge.outputs.all_pass == 'true' || steps.judge2.outputs.all_pass == 'true')

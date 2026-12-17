@@ -1173,6 +1173,11 @@ export async function run({ execGh = gh, execGit = git, fetchImpl = fetch, sleep
             await postToChannel(fetchImpl, webhookUrl, `PR #${pr} was merged before approval (by an automation merge) — that draft cannot be approved and will be retired by the poster; the drafting routine re-queues it.`);
           }
         }
+        // A reply to the whole message of a PR merged by a peer-review stamp vetoes every file in it (lib/peer-veto.mjs reads `*`).
+        if (prView.state === 'MERGED' && header?.action === 'reject' && prQueueFiles.some((f) => isPeerReviewStamp(parseJson(gitState.show(prView.headRefOid, f))))) {
+          prLedgerRows.push(rejectRow(pr, '*', header, null, runResolvedAt));
+          await confirmReject(header);
+        }
         if (prView.state === 'CLOSED' && header?.action === 'reject') {
           prLedgerRows.push(rejectRow(pr, '*', header, null, runResolvedAt));
           prLedgerRows.push(...perDraftRejectRows(pr, header, prQueueFiles, gitState, prView.headRefOid, runResolvedAt));

@@ -39,6 +39,14 @@ const signed = (item: Story) => {
 };
 
 describe('the message of a story', () => {
+  it('after a passed peer review it is a heads-up: no "approve it" line, only when it goes out and when it is too late', async () => {
+    const base = judged(await story());
+    const judge = (base.critique as { judge: object }).judge;
+    const item = { ...base, critique: { ...(base.critique as object), judge: { ...judge, review: { v: 1, duplicateHit: null, sameAsPast: false, engaging: 5, voice: 5, speaksAsTaylor: false, notes: {} } } } } as Story;
+    const unix = (iso: string) => Date.parse(iso) / 1000;
+    expect(build(item)[0].content).toBe(`passed peer review, posts at <t:${unix('2027-03-13T09:00:00Z')}:f>; reply or ❌ to stop it\nSTORY, one still, gone after 24 hours, for instagram\nPlanned for <t:${unix('2027-03-13T09:00:00Z')}:f>. After <t:${unix('2027-03-13T16:00:00Z')}:f> it is never sent.\nThe words on the still (a story has no caption):\n\`\`\`\n${item.body}\n\`\`\``);
+  });
+
   it('shows the one still, its words, and until when an approval helps', async () => {
     const item = judged(await story());
     const messages = build(item);
@@ -110,11 +118,11 @@ it('its stamp signs the still', async () => {
   expect(approvalSigPayload(approval)).toContain(`|${approval.still}|`);
 });
 
-it('the judge sends its message too: the heads-up goes out for every draft that passed, a story included', () => {
-  const wf = readFileSync('.github/workflows/social-draft-judge.yml', 'utf8');
-  const step = wf.slice(wf.indexOf('- name: Send the owner the heads-up'));
-  expect(step.slice(0, step.indexOf('\n      - name:', 1))).toContain('gh workflow run social-approval-notify.yml');
-  expect(step.slice(0, step.indexOf('\n      - name:', 1))).not.toContain('mediaKind');
+it('its heads-up is sent by the approval run before the merge, a story included (no mediaKind filter)', () => {
+  const wf = readFileSync('.github/workflows/social-tree-approve.yml', 'utf8');
+  const step = wf.slice(wf.indexOf('- name: Send the heads-up with the veto'), wf.indexOf('- name: Squash-merge'));
+  expect(step).toContain('node scripts/social/peer-heads-up.mjs');
+  expect(step).not.toContain('mediaKind');
 });
 
 const hasJq = (() => { try { execFileSync('jq', ['--version']); return true; } catch { return false; } })();

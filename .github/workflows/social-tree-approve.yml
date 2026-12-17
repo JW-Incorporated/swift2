@@ -243,6 +243,21 @@ jobs:
           node scripts/social/tree-approve-gate.mjs gate --pr "$PR" --actor "$ACTOR" \
             --meta "$RUNNER_TEMP/meta2.json" --base "$MERGE_BASE" --head "$STAMP_SHA" --out "$RUNNER_TEMP/gate2"
 
+      # The heads-up with the veto (scripts/social/peer-heads-up.mjs), for the stamp commit, confirmed delivered
+      # BEFORE the merge: no message, no merge. A failure here fails the run, and the step below removes the stamp.
+      - name: Send the heads-up with the veto (a draft without one is held, never merged)
+        id: headsup
+        if: steps.stamp.outputs.pending != 'true'
+        env:
+          STAMP_SHA: ${{ steps.commit.outputs.stamp_sha }}
+          LFS_MEDIA_REF: ${{ steps.commit.outputs.stamp_sha }}
+          SOCIAL_APPROVAL_WEBHOOK_URL: ${{ secrets.DISCORD_SOCIAL_CHANNEL_WEBHOOK_URL }}
+        run: |
+          set -euo pipefail
+          mapfile -t QUEUE < "$RUNNER_TEMP/gate/queue-files.txt"
+          node scripts/social/peer-heads-up.mjs --pr "$PR" --head "$STAMP_SHA" --repo "$REPO" \
+            --facebook-crosspost "${{ secrets.FB_PAGE_ID != '' }}" "${QUEUE[@]}"
+
       - name: Squash-merge (pinned to the stamp commit)
         id: merge
         if: steps.stamp.outputs.pending != 'true'
