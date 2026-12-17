@@ -1,0 +1,57 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-map-2026-12-18",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2026-12-18T20:00:00Z",
+  "title": "Blank Spaces, the whole map",
+  "body": "i love seeing taylor's whole dating history to scale. tom hiddleston's three months are this tiny blue sliver, and joe alwyn's six years, a little further on, take up almost a third of the bar 😭\n\nmy favorite part is where the songs sit. lover, cardigan and sweet nothing are all in joe's six years. and the two years she was single before calvin harris have shake it off, blank space AND bad blood. she was busy 🖤\n\nit's all on longlivets.com, and of course the page is called blank spaces, after the song.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #blankspace #1989",
+  "media": [
+    "/social/library/reels/blank-spaces-map-2026-12-18.jpg"
+  ],
+  "video": {
+    "sha256": "b2337bbda8014f420a13b12672d2765da5ae2113251f333f7232254f795c6e5d",
+    "bytes": 2812137,
+    "durationSec": 16.009,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "Taylor’s dating history, to scale.",
+    "Tom Hiddleston: three months.",
+    "Joe Alwyn: six years.",
+    "Tap it. The songs fall out.",
+    "Two years single: 1989 came out.",
+    "10 relationships, 8 single stretches.",
+    "39 songs, each in its place",
+    "Blank Spaces, named after the song.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-1989-blank-space-and-the-joke-half-the-audience-missed",
+    "vault-1989-1989-becomes-her-third-million-copy-opening-week"
+  ],
+  "campaign": "reel:blank-spaces",
+  "why": "The teaser of the Blank Spaces series, asked for by the owner and made by hand under his exception (scripts/social/lib/owner-only-reels.mjs), so only his own tick approves it. It shows the whole map: who, when, how long, and the songs the site files there. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on one find you can see: three months next to six years on the same bar. Every length, count and song is on the real page it shows. Weak spot: names of past partners are a touchy subject, so it gives dates and songs only and says nothing of why anything ended.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
