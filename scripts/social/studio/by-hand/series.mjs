@@ -6,10 +6,10 @@ import { TRACKS, beatSeconds } from '../music/tracks.mjs';
 
 /** The beats it cuts on, by the length of the track: the second thought, the bar, the tap, the turn, the crumb. */
 const CUTS = {
-  20: { second: 2, bar: 4, tap: 6, turn: 11, crumb: 15, last: 18 },
-  24: { second: 3, bar: 5, tap: 8, turn: 13, crumb: 18, last: 21 },
-  28: { second: 3, bar: 6, tap: 9, turn: 15, crumb: 21, last: 25 },
-  32: { second: 4, bar: 8, tap: 12, turn: 20, crumb: 26, last: 29 },
+  20: { second: 2, bar: 4, tap: 6, turn: 11, crumb: 15 },
+  24: { second: 3, bar: 5, tap: 8, turn: 13, crumb: 18 },
+  28: { second: 3, bar: 6, tap: 9, turn: 15, crumb: 21 },
+  32: { second: 4, bar: 8, tap: 12, turn: 20, crumb: 26 },
 };
 /** The same for a piece of any other length. */
 export const cutsFor = (beats) =>
@@ -17,6 +17,8 @@ export const cutsFor = (beats) =>
   Object.fromEntries(
     Object.entries(CUTS[32]).map(([name, at]) => [name, Math.round((at / 32) * beats)]),
   );
+/** How large the bar is shown before the tap, page and camera together: the same in every film, so that the stretches compare. */
+const BAR = 5.2;
 /** Seconds of the scene before the tap is marked: the finger on its way, and the press. */
 const REACH = 1.13;
 /** How much a hook photo may be enlarged before it looks soft on a phone. */
@@ -132,8 +134,14 @@ export function seriesReel(id) {
         sync: { mark: 'tap', beat: cut.tap },
         cam: [
           { b: 0, spot: 'tile', fill: 'none', zoom: 1.02 },
-          { b: (cut.tap - cut.bar) * 0.6, spot: 'block', fill: 'none', zoom: 4 },
-          { b: cut.tap - cut.bar + 0.3, spot: 'block', fill: 'none', zoom: 4, ease: 'linear' },
+          { b: (cut.tap - cut.bar) * 0.6, spot: 'block', fill: 'none', zoom: BAR / reel.zoom },
+          {
+            b: cut.tap - cut.bar + 0.3,
+            spot: 'block',
+            fill: 'none',
+            zoom: BAR / reel.zoom,
+            ease: 'linear',
+          },
           { b: cut.tap - cut.bar + 0.3 + 0.7 / beat, zoom: 1 },
         ],
         grade: reel.grade ?? 1.5,
@@ -157,8 +165,7 @@ export function seriesReel(id) {
       line(reel.bar, cut.bar, cut.tap + 1),
       line(reel.card, cut.tap + 1, cut.turn),
       line(reel.turn, cut.turn, cut.crumb),
-      line(reel.crumb[0], cut.crumb, cut.last),
-      line(reel.crumb[1], cut.last, cut.end),
+      line(reel.crumb, cut.crumb, cut.end),
       foot(SERIES_FOOT[0], 506),
       foot(SERIES_FOOT[1], 578),
     ],

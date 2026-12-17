@@ -1,9 +1,13 @@
 # The Blank Spaces series
 
-One reel for each chapter of the Blank Spaces thread, asked for by the owner on
-2026-12-14. It starts with the teaser `blank-spaces`. All of its data is in
-`scripts/social/lib/blank-spaces-series.mjs`; `studio/by-hand/series.mjs` turns one
-entry into a timeline.
+"Blank Spaces" is the site's map of her relationships, named after her song: who, when,
+how long, how long she was single, and which songs belong to which time. The series shows
+that map. **It is never about the gaps, and a single stretch is never called a blank
+space.** The owner asked for the series and corrected its meaning on 2026-12-14.
+
+It starts with the teaser `blank-spaces`, the whole map. Then comes one reel for each
+chapter. The data is in `scripts/social/lib/blank-spaces-series.mjs`;
+`studio/by-hand/series.mjs` turns one entry into a timeline.
 
 ```
 node scripts/social/studio/render-reel.mjs --by-hand blank-spaces-rel-harris --out-dir <dir>
@@ -11,26 +15,37 @@ node scripts/social/studio/render-reel.mjs --by-hand blank-spaces-rel-harris --o
 
 ## The shape
 
-Two lines of hook on a photo of her, the bar and a finger on this chapter, its card
-on the real site, the turn, and a crumb: what the next reel is about and a question
-people can answer. 12 to 16 seconds. Photo, colour and music change every time.
+| Part | What it says |
+|---|---|
+| Hook, on a photo of her | The most surprising true thing about this chapter: a length, a number, a song |
+| The bar | Who, to scale. The bar has the same size in every film, so the lengths compare |
+| The card on the site | Name, years, length and the songs filed there |
+| The turn, on a photo of her | What became of that work |
+| The end | The length of the next stretch on the bar, longlivets.com, made by fans |
+
+12 to 16 seconds. Photo, colour and music change every time. A reel about a single
+stretch has the same shape: how long, and what she made or released in it.
 
 ## Rules
 
 - Facts only, from the site's data and archive. The studio counts months, years, songs
   and albums itself. A chapter without a source on the site needs one in its entry.
 - Never why something ended, who was at fault, or whom a song is about, unless she or
-  he said so in public and the source is stored here.
-- The big photos are always of her. His name and small portrait appear only where the
-  site's own card shows them, and no other name may be on screen.
+  he said so in public and the source is stored here. Say where the site files a song.
+- The big photos are always of her. His name may stand over the bar and on the site's
+  card, his small portrait only on the card. No other name may be on screen.
+- The end asks nothing: no question, no call to share or tag, no slogan.
 - No lyrics. Warm or funny, never mean.
 - The hook photo is sharp at full screen (enlarged 1.4 times at most), from that time,
   without print on it. The render refuses a smaller one.
-- `rel-kennedy` and `single-2016` are left out.
+- `rel-kennedy` and `single-2016` get no reel. Kennedy is not named either; his stretch
+  is on the bar without a name and he is one of the ten.
+- `single-2023` is not called single: the site's own note on those months names a
+  reported romance. Say the length and the songs.
 - Every word, photo, chapter and track is written out in the entry; anything else is
-  refused. Only the owner may approve one. It is known by its name, its file, its hook, a
-  story its words stand on, or two of the stories it shows. A new render has a new hash: add it to
-  `films`.
+  refused. Only the owner may approve one. It is known by its name, its file, its hook,
+  the line with his name, a story its words stand on, or two of the stories it shows. A
+  new render has a new hash: add it to `films`.
 - Music is a piece of the bank (`reel-studio.md`), never the one the reel before played.
 
 ## Hook photos the archive lacks
@@ -46,25 +61,32 @@ These need a photo added to the archive before their reel is made.
 
 ## Order and calendar
 
+**This order is a proposal; the owner set the one before it.** The old order jumped around
+the map. This one reads along the bar where it can, so that the end of one reel ("Next on
+the bar") is the next reel: first the pairs with a finished film, from the short stretch to
+the long one, then the rest from 2008 on. The end is true in any order, because it speaks
+of the bar and not of the calendar.
+
 Three a week, Monday, Wednesday and Friday, so never two days running, and inside the
 week's five reels. `seriesSchedule(from)` gives the days; it queues nothing, and the
 planner does not call it yet. An id without an entry in `SERIES` cannot be rendered.
 
-| # | Chapter | Ready |
-|---|---|---|
-| 0 | single-2013 (teaser) | yes |
-| 1 | rel-gyllenhaal | yes |
-| 2 | single-2010 | |
-| 3 | rel-harris | yes |
-| 4 | rel-styles | |
-| 5 | single-2008 | |
-| 6 | rel-alwyn | yes |
-| 7 | single-2012 | |
-| 8 | rel-mayer | |
-| 9 | rel-hiddleston | |
-| 10 | single-2011 | |
-| 11 | rel-lautner | |
-| 12 | single-early | |
-| 13 | rel-jonas | |
-| 14 | single-2023 | |
-| 15 | rel-kelce | |
+| # | Chapter | Ready | Before |
+|---|---|---|---|
+| 0 | the whole map (teaser) | yes | 0 |
+| 1 | rel-gyllenhaal | yes | 1 |
+| 2 | single-2011 | | 10 |
+| 3 | rel-harris | yes | 3 |
+| 4 | rel-hiddleston | | 9 |
+| 5 | rel-alwyn | yes | 6 |
+| 6 | single-2023 | | 14 |
+| 7 | rel-kelce | | 15 |
+| 8 | rel-jonas | | 13 |
+| 9 | single-2008 | | 5 |
+| 10 | rel-lautner | | 11 |
+| 11 | rel-mayer | | 8 |
+| 12 | single-2010 | | 2 |
+| 13 | single-2012 | | 7 |
+| 14 | rel-styles | | 4 |
+| 15 | single-2013 | | the old teaser |
+| 16 | single-early | | 12 |
