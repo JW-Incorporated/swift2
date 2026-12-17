@@ -1,0 +1,55 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-single-2010-2027-01-13",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2027-01-13T20:00:00Z",
+  "title": "Before Speak Now",
+  "body": "i love this little stretch of taylor's timeline. it's right before speak now came out, and mine and speak now are both filed in it 💜\n\nshe wrote every song on that album by herself. and mine leaked, so it went out twelve days early, which i had totally forgotten!!\n\nthe next chapter on the bar comes right after it, on the blank spaces page at longlivets.com.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #speaknow #speaknowtaylorsversion",
+  "media": [
+    "/social/library/reels/blank-spaces-single-2010-2027-01-13.jpg"
+  ],
+  "video": {
+    "sha256": "64fd9d6e9c0c03a637b9ece12d5b3f32c93cc88530b33788e61684fa02ab5f2b",
+    "bytes": 4107199,
+    "durationSec": 16,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "Two songs here, both hers alone.",
+    "Before Speak Now, to scale.",
+    "Filed here: Mine and Speak Now.",
+    "Mine leaked, so it shipped 12 days early.",
+    "Next on the bar: three months.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-fearless-mine-leaks-so-the-label-ships-it-12-days-early",
+    "vault-speak-now-long-live-a-love-song-to-her-band",
+    "vault-speak-now-the-speak-now-world-tour-opens-in-singapore"
+  ],
+  "campaign": "reel:blank-spaces-single-2010",
+  "why": "One chapter of the Blank Spaces series, made by hand under the owner's exception, so only his own tick approves it. The songs the site files there, and the next chapter on the bar. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the most surprising number of this chapter, then the stretch, to scale, on the real page. The songs the site files there, and the next chapter on the bar. Weak spot: its start is the end of a relationship only the press reported, so the film says no length of it.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
