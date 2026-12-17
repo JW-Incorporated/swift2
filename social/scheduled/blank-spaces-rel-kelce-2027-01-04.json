@@ -1,0 +1,56 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-rel-kelce-2027-01-04",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2027-01-04T20:00:00Z",
+  "title": "Three years so far",
+  "body": "travis kelce's stretch is the last one on taylor's timeline and the only one still going. three years and counting, and i love watching it get longer 🏈\n\nthree songs are filed there so far, and so high school is the one i always look for. two whole new albums came out inside it too, the tortured poets department and the life of a showgirl.\n\nthe whole bar is to scale on the blank spaces page at longlivets.com.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #showgirl #ttpd",
+  "media": [
+    "/social/library/reels/blank-spaces-rel-kelce-2027-01-04.jpg"
+  ],
+  "video": {
+    "sha256": "164f66c5afdc0cc42ad34263d535901ca8514c02774d9687a67cbe1fdb195882",
+    "bytes": 4494320,
+    "durationSec": 16,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "3 years on the bar, and counting.",
+    "Travis Kelce, to scale.",
+    "Three songs so far.",
+    "Two new albums in it so far.",
+    "The bar stops here, for now.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-ttpd-show-100-at-anfield-and-the-news-the-tour-will-end",
+    "vault-ttpd-the-first-tour-ever-to-gross-2-billion",
+    "vault-tloas-a-record-setting-debut",
+    "vault-tloas-all-58-of-taylors-music-videos-land-on-spotify-eras-play-pau"
+  ],
+  "campaign": "reel:blank-spaces-rel-kelce",
+  "why": "One chapter of the Blank Spaces series, made by hand under the owner's exception, so only his own tick approves it. Who, since when, how long so far to scale, and the three songs the site files there. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the most surprising number of this chapter, then who and how long so far, to scale, on the real page. Who, since when, how long so far to scale, and the three songs the site files there. Weak spot: the chapter has not ended, so the length is counted to the day the film was made and nothing says it is finished.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
