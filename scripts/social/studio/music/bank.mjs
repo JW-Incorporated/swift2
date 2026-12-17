@@ -15,7 +15,7 @@ import { readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { REEL_RELEASE_TAG, REEL_REPO } from '../../lib/reel-store.mjs';
 import { FRAME } from '../camera.mjs';
-import { SR, loudness } from './dsp.mjs';
+import { SR, limit, loudness } from './dsp.mjs';
 import { faults } from './listen.mjs';
 import { TRACKS } from './tracks.mjs';
 
@@ -90,31 +90,55 @@ export const bankFaults = (heard) =>
 /** The second a reel of that many seconds begins on: the first whole bar, or the first beat when that leaves too little. */
 export const beginsAt = ({ start, bar = start, seconds: all }, seconds) => (bar + seconds <= all ? bar : start);
 
+/**
+ * Seconds of whole frames for that many beats, rounded as the cut rounds them (timeline.mjs): sound that ends
+ * inside the last frame makes ffmpeg's -shortest drop that frame.
+ */
+export const wholeFrames = (beats, beat) => Math.round(beats * beat * FRAME.fps) / FRAME.fps;
+
+/** Exactly `seconds` of sound: silence after a piece that ran out, nothing past the end. */
+export function sized(bus, seconds) {
+  const size = Math.round(seconds * SR);
+  const to = (x) => (x.length === size ? x : Float64Array.from({ length: size }, (_, i) => x[i] ?? 0));
+  return { l: to(bus.l), r: to(bus.r) };
+}
+
 /** The piece cut to the length its name says, at the studio's loudness, with an end: what renderTrack gives. */
 export async function renderBankTrack(full, { tools, workDir, beats: wanted, ...where }) {
   const { bank: entry, framesPerBeat, beats, marks } = addBankTrack(full);
   const beat = framesPerBeat / FRAME.fps;
-  const seconds = (wanted ?? beats) * beat;
+  const seconds = wholeFrames(wanted ?? beats, beat);
   const [file, raw] = ['bank.mp3', 'bank.f32'].map((name) => path.join(workDir, name));
   await writeFile(file, await bankBytes(entry, where));
   const cut = ['-ss', String(beginsAt(entry, seconds)), '-t', String(seconds)];
   await tools.ffmpeg(['-i', file, ...cut, '-f', 'f32le', '-ar', String(SR), '-ac', '2', raw]);
-  const bus = channels(await readFile(raw));
+  const bus = sized(channels(await readFile(raw)), seconds);
   await Promise.all([file, raw].map((name) => rm(name, { force: true })));
   return { ...finished(bus, 4 * beat), seconds, beat, marks };
 }
 
-/** -14 LUFS where the peaks allow it, and an end: the last bar is struck, rings and is gone by the last frame. */
+/** The loudness a reel plays at, and the sample peak it may reach: 1 dB of room for the codec. */
+export const LEVEL = Object.freeze({ lufs: -14, peak: 0.88 });
+
+/**
+ * -14 LUFS under the peak, then an end: the last bar is struck, rings and is gone by the last frame. A quiet piece
+ * with sharp peaks reaches it only when those peaks are held down, so a lookahead limiter takes them; the level is
+ * measured again after each pass, as the limiter lowers it. The fade comes last, so nothing lifts its tail.
+ */
 export function finished(bus, bar) {
-  let peak = 1e-6;
-  for (const x of [bus.l, bus.r]) for (const v of x) peak = Math.max(peak, Math.abs(v));
-  const gain = Math.min(10 ** ((-14 - loudness(bus)) / 20), 0.88 / peak);
   const size = bus.l.length;
   const tail = Math.max(0.5, bar - 0.15) * SR;
   const soft = 0.004 * SR;
+  for (let pass = 0; pass < 6; pass++) {
+    const lufs = loudness(bus);
+    if (pass && Math.abs(lufs - LEVEL.lufs) < 0.1) break;
+    const gain = 10 ** ((LEVEL.lufs - lufs) / 20);
+    for (const x of [bus.l, bus.r]) for (let i = 0; i < size; i++) x[i] *= gain;
+    limit(bus, LEVEL.peak);
+  }
   for (const x of [bus.l, bus.r])
     for (let i = 0; i < size; i++)
-      x[i] *= gain * Math.min(1, i / soft) * Math.sin((Math.PI / 2) * Math.min(1, (size - 1 - i) / tail));
+      x[i] *= Math.min(1, i / soft) * Math.sin((Math.PI / 2) * Math.min(1, (size - 1 - i) / tail));
   return { bus, lufs: loudness(bus) };
 }
 

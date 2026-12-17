@@ -8,10 +8,19 @@ function toMs(iso: string): number {
   return new Date(iso).getTime();
 }
 
+/**
+ * Timeline dates are date-only ISO strings, which `new Date()` parses as UTC
+ * midnight — so every calendar read here uses the UTC getters. Local getters
+ * shift `2011-01-01` to Dec 31 2010 for any visitor west of Greenwich.
+ */
+export function yearOf(iso: string): number {
+  return new Date(iso).getUTCFullYear();
+}
+
 export function monthsBetween(start: string, end: string | null): number {
   const s = new Date(start);
   const e = end ? new Date(end) : new Date();
-  return Math.max(0, (e.getFullYear() - s.getFullYear()) * 12 + (e.getMonth() - s.getMonth()));
+  return Math.max(0, (e.getUTCFullYear() - s.getUTCFullYear()) * 12 + (e.getUTCMonth() - s.getUTCMonth()));
 }
 
 export function durationLabel(start: string, end: string | null): string {
@@ -25,9 +34,9 @@ export function durationLabel(start: string, end: string | null): string {
 function ageAt(iso: string): number {
   const b = new Date(TAYLOR_BIRTH);
   const d = new Date(iso);
-  let age = d.getFullYear() - b.getFullYear();
-  const m = d.getMonth() - b.getMonth();
-  if (m < 0 || (m === 0 && d.getDate() < b.getDate())) age--;
+  let age = d.getUTCFullYear() - b.getUTCFullYear();
+  const m = d.getUTCMonth() - b.getUTCMonth();
+  if (m < 0 || (m === 0 && d.getUTCDate() < b.getUTCDate())) age--;
   return age;
 }
 

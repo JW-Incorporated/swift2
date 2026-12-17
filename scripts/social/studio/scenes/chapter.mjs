@@ -15,7 +15,7 @@ const GAP = 460;
 const MOST_SONGS = 1.9;
 
 /** Runs in the page: leaves the bar and, once it is open, one chapter with its years and its songs, as large as `zoom` makes them. */
-function onlyChapter({ band, nth, zoom, box, gap }) {
+export function onlyChapter({ band, nth, zoom, box, gap }) {
   const hide = (el) => el?.setAttribute('data-studio-hide', '');
   const section = document.querySelector(band);
   const thread = section.parentElement;
@@ -42,12 +42,9 @@ function onlyChapter({ band, nth, zoom, box, gap }) {
     const row = list.children[nth];
     // The open chapter says its name and years again, so its row in the list can go.
     hide(row.querySelector('button[aria-expanded]'));
-    for (const el of row.querySelectorAll('.era-card [aria-label="Close"]')) {
-      hide(el);
-      hide(el.parentElement.querySelector('.lucide-star')?.parentElement);
-      // The room the button needed.
-      el.nextElementSibling.style.paddingRight = 0;
-    }
+    // Its head is the site's own words, which no claim of ours stands behind: his name and picture, the
+    // length and what it is called ("months solo"), a line of what came after. Only the songs are shown.
+    for (const el of row.querySelectorAll('.era-card [aria-label="Close"]')) hide(el.parentElement);
     for (const part of row.querySelectorAll('.era-card section'))
       if (part.querySelector('h3')?.textContent.trim() !== 'The Songs') hide(part);
     // What follows the songs: the stories filed in those years, and the eras.
@@ -56,6 +53,15 @@ function onlyChapter({ band, nth, zoom, box, gap }) {
   };
   sweep();
   new MutationObserver(sweep).observe(list, { childList: true, subtree: true });
+}
+
+/** Why the words an open card shows are more than its songs, or null. `text` is what it shows, as the page renders it. */
+export function cardFault(text, songs) {
+  const flat = (words) => ` ${words.replace(/\s+/g, ' ').trim().toLowerCase()} `;
+  let rest = flat(text);
+  for (const words of ['The Songs', ...songs]) rest = rest.replace(flat(words), ' ');
+  rest = rest.trim();
+  return rest ? `the card shows "${rest}", which only its songs may: no claim stands behind the site's own words` : null;
 }
 
 /** Runs in the page: how far the words of `card` reach. With `fit` the songs first grow until they fill `fit.width` by `fit.height`. */
@@ -199,6 +205,8 @@ export const CHAPTER_SCENES = {
         const spare = BOX.bottom - rest - (full.bottom - opened.y);
         await d.scroll(opened.y - rest - Math.max(0, spare / 2), 0.6);
         await d.spot('card', card);
+        const shows = cardFault(await card.evaluate((el) => el.innerText), await card.locator('.era-chip').allInnerTexts());
+        if (shows) throw new Error(shows);
         const at = await card.evaluate(reach);
         const out = ['left', 'top'].filter((side) => at[side] < BOX[side] - 1);
         out.push(...['right', 'bottom'].filter((side) => at[side] > BOX[side] + 1));

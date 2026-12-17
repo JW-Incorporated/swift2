@@ -1,0 +1,53 @@
+{
+  "mediaKind": "reel",
+  "reelId": "blank-spaces-rel-jonas-2027-01-06",
+  "targets": [
+    "instagram",
+    "facebook"
+  ],
+  "timing": "evergreen",
+  "scheduledAt": "2027-01-06T20:00:00Z",
+  "title": "Three months, two songs",
+  "body": "the way i loved you might be my favorite fearless song, so i love that it sits right here 💛\n\nthis is joe jonas's stretch on taylor's timeline: three months in the summer and fall of 2008, so tiny next to everything after it. forever & always is filed in it too, and both songs ended up on fearless, which debuted at no. 1 that november.\n\nseeing it all to scale on longlivets.com honestly made me go back and play the whole album again.\n\nmade by fans, for fans. not affiliated with Taylor Swift.\n\n#taylorswift #swifties #fearless #fearlesstaylorsversion",
+  "media": [
+    "/social/library/reels/blank-spaces-rel-jonas-2027-01-06.jpg"
+  ],
+  "video": {
+    "sha256": "a8d2d0f2ddebc093632dce07d25ac4cb2fbcc46d57ea77431a06084864ec2816",
+    "bytes": 5824211,
+    "durationSec": 16,
+    "width": 1080,
+    "height": 1920
+  },
+  "onScreenText": [
+    "3 months, that summer and fall.",
+    "Joe Jonas, to scale.",
+    "Two songs filed here.",
+    "Both on Fearless, a No. 1 debut.",
+    "Next on the bar: 11 months single.",
+    "longlivets.com",
+    "made by fans"
+  ],
+  "sources": [
+    "vault-fearless-fearless-arrives-and-debuts-at-no-1-on-the-billboard-200"
+  ],
+  "campaign": "reel:blank-spaces-rel-jonas",
+  "why": "One chapter of the Blank Spaces series, made by hand under the owner's exception, so only his own tick approves it. Who, when, how long to scale, and the two songs the site files there. Lengths and counts are worked out from the site's data.",
+  "critique": {
+    "v": 1,
+    "scores": {
+      "onStrategy": 4,
+      "onVoice": 4,
+      "specific": 5,
+      "mediaEarnsItsPlace": 5,
+      "notEmbarrassed": 4
+    },
+    "total": 22,
+    "rationale": "Opens on the most surprising number of this chapter, then who and how long, to scale, on the real page. Who, when, how long to scale, and the two songs the site files there. Weak spot: a past partner is named, so it gives dates and songs only and says nothing of why it ended.",
+    "rulesChecked": [
+      "L003",
+      "L002"
+    ],
+    "revision": 1
+  }
+}
