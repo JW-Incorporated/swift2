@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 104
+Stories: 98
 
 ## Travis Kelce Shares Thoughts on Fatherhood Amid Taylor Swift Pregnancy Speculation
 
@@ -159,9 +159,10 @@ Stories: 104
 ## Taylor Swift Attends Chiefs Christmas Party with Brittany Mahomes
 
 - first seen: 2026-12-17 01:13 UTC | category: sighting | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: Brittany Mahomes posted a picture with Taylor Swift during the Chiefs wives and girlfriends’ Christmas party, highlighting their friendship. The event showcases connections among NFL families and friends.
 - sources:
+  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74730801/taylor-swift-easter-egg-bows/
   - [unverified] New York Post — https://nypost.com/2026/12/16/sports/taylor-swift-placement-holiday-party-photos-pregnancy-rumors/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/brittany-mahomes-shares-picture-taylor-003500400.html
 
@@ -832,55 +833,3 @@ Stories: 104
 - summary: Taylor Swift shares her birthday wish and discusses the childhood experiences that inspired her song 'Christmas Tree Farm'. The article highlights her personal connections to the music she creates.
 - sources:
   - [unverified] Indie Boulevard Magazine — https://indieboulevard.com/2026/12/14/taylor-swifts-37th-birthday-wish-and-the-childhood-behind-christmas-tree-farm/
-
-## Taylor Swift reportedly plans new album release for early next year
-
-- first seen: 2026-12-14 14:31 UTC | category: release | importance: 7
-- verification_status: rumor | source_count: 1
-- summary: According to a report, Taylor Swift is set to release a new album early next year, despite ongoing rumors surrounding her pregnancy. Details about the album have yet to be confirmed.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/album-coming-early-next-taylor-140442398.html
-
-## Travis Kelce's Career Milestone Coincides with Taylor Swift's Birthday
-
-- first seen: 2026-12-14 14:31 UTC | category: relationship | importance: 6
-- verification_status: single_source | source_count: 1
-- summary: The Kansas City Chiefs acknowledged Travis Kelce's 13th career milestone on the same day as Taylor Swift's birthday, creating a noteworthy connection between the athlete and the pop star. This coincidence highlights their public association.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/music-news/chiefs-celebrate-travis-kelce-13-season-record-swift-bday-1236405828/
-
-## Celebrities Attend Taylor Swift's Birthday Celebration in NYC
-
-- first seen: 2026-12-14 13:36 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: A range of celebrities were seen attending Taylor Swift's birthday party in New York City, as reported by Cosmopolitan. The event drew notable figures from various entertainment spheres.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74693972/all-the-celebs-at-taylor-swifts-birthday-nyc/
-
-## Taylor Swift Celebrates 37th Birthday in Ice Blue Prada Minidress
-
-- first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
-- verification_status: corroborated | source_count: 3
-- summary: Taylor Swift was seen celebrating her 37th birthday wearing an ice blue Prada minidress, joined by a group of friends at a star-studded event.
-- sources:
-  - [unverified] Extra — https://extratv.com/2026/12/14/taylor-swift-celebrates-her-37th-birthday-with-her-a-list-girl-squad/
-  - [unverified] Town & Country Magazine — https://www.townandcountrymag.com/leisure/arts-and-culture/a74696198/taylor-swift-37th-birthday-earrings/
-  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/taylor-swift-celebrates-her-37th-124229553.html
-
-## Taylor Swift Celebrates 37th Birthday in Ice-Blue Minidress
-
-- first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Taylor Swift was seen wearing an ice-blue minidress while celebrating her 37th birthday with friends including Karlie Kloss and Lena Dunham.
-- sources:
-  - [unverified] E! News — https://news.google.com/rss/articles/CBMiqgFBVV95cUxOLWdhenhwVDNpTWM4S2ZhSTJwRGx0QUpmLUtLM3Y4Ulc0WHpfSDVfRjdqZDBDMzBaZ3FoRHl4Wi1VYmhtZXpadU1Lb0tIUU5nMkxOOFNuVGpOZnZiVHFPQ0VmUUtuSTdsSjhhY2pVZ0MxMTRoSTRKQ1puNUhnNmYwMTFHQWNGSmdoall5bERmUktJREtObkhnUG9rcC02WGg3d25ac3VIRWFNQQ?oc=5
-  - [established] People — https://people.com/taylor-swift-steps-out-in-ice-blue-minidress-for-37th-birthday-celebrates-in-nyc-12377449
-
-## Taylor Swift's Birthday Dress Sparks Rumors About 2027 Plans
-
-- first seen: 2026-12-14 13:36 UTC | category: fashion | importance: 5
-- verification_status: corroborated | source_count: 2
-- summary: Fans speculate that the dress Taylor Swift wore for her birthday may contain clues regarding her plans for 2027, following recent rumors. The connection between her outfit and future announcements has captured the attention of fans.
-- sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74695137/taylor-swift-blue-birthday-dress-debut-tv-easter-egg/
-  - [unverified] ELLE India — https://elle.in/fashion/taylor-swifts-birthday-dress-is-an-easter-egg-12910260
