@@ -27,6 +27,14 @@ so far".
 
 Stories: 102
 
+## Taylor Swift Receives Positive Update During Chiefs' Playoff Journey
+
+- first seen: 2026-12-17 09:28 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift has received exciting news as the Kansas City Chiefs make a push in the playoffs. Details about the nature of the news were not disclosed.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/taylor-swift-gets-exciting-news-080255000.html
+
 ## Reevaluation Needed for Taylor Swift's 24-Hour Holiday Merch Drops
 
 - first seen: 2026-12-17 08:28 UTC | category: business | importance: 5
@@ -859,13 +867,3 @@ Stories: 102
 - summary: A new speculation from Polymarket discusses the possibility of Taylor Swift being pregnant by June 30, 2027.
 - sources:
   - [unverified] Polymarket — https://polymarket.com/event/taylor-swift-pregnant-in-2025/taylor-swift-pregnant-by-june-30-2027
-
-## Taylor Swift Marks 37th Birthday with Childhood Photo and Message for Fans
-
-- first seen: 2026-12-14 08:41 UTC | category: music | importance: 6
-- verification_status: corroborated | source_count: 3
-- summary: Taylor Swift celebrated her 37th birthday by sharing a rare childhood photo and expressing her hopes for her fans. The celebration is also set to take place this weekend at the Cleveland Rock & Roll Hall of Fame.
-- sources:
-  - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-celebrates-37th-birthday-throwback-pic-message-1236405823/
-  - [unverified] JubileeCast — https://www.jubileecast.com/articles/41851/20261214/taylor-swift-celebrates-37th-birthday-with-rare-childhood-photo-and-a-message-to-fans.htm
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-celebrates-37th-birthday-010531120.html
