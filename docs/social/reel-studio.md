@@ -61,9 +61,9 @@ it, or null.
   in `claims`, which is worked out again from the archive:
   `{ says, story, field }` (`date`, `title`, `summary` or `body`),
   `{ says, from, to, unit }` for the time between two stories,
-  `{ says, clue, at }` (`plant` or `payoff`) `{ says, count: "eras" }` or, for the solo chapters of
-  "Blank Spaces", `{ says, count: "solo" }`, and `{ says, chapter, song }` for "another
-  one": the song named in the line is filed in that solo chapter.
+  `{ says, clue, at }` (`plant` or `payoff`) or `{ says, count: "eras" }`. Only a reel made by
+  hand may use the ones of "Blank Spaces": `count` as `"relationships"`, `"solo"`
+  (single stretches) or `"songs"`, and `{ says, chapter, fact }` for one chapter.
 
 ## The music bank
 
@@ -74,8 +74,10 @@ the GitHub release that also keeps the reels (`social-reels`), as
 that differ from the list are refused.
 
 ```
-node scripts/social/studio/music/add-to-bank.mjs --file <piece.mp3> --name <name> --bpm <n> --kinds week,clue,on-this-day,site-cut [--bar <seconds>] --out-dir <dir>
+node scripts/social/studio/music/add-to-bank.mjs --file <piece.mp3> --name <name> --bpm <n> --kinds week,clue,on-this-day,site-cut [--family <family>] [--bar <seconds>] --out-dir <dir>
 ```
+
+Each entry also names its `family` (calm round-up, cosy indie-folk, warm country-pop, dark dramatic pop) and the `cuts` the maker suggested (fade start and end for a 12 s and a 15 s reel). The formats follow the family: calm round-up is `week`; indie-folk and country-pop are `on-this-day` and `site-cut`; dark dramatic pop is `clue` and `site-cut`. Eighteen pieces are listed, 3 to 5 per family. A reel gets the listed piece for its format that has been away longest, never the one the reel before or after it plays.
 
 A reel begins on `--bar`, the piece's first clear bar, when its length still fits, and
 else on the first beat; a bar that is not on a beat is refused. The last bar is struck
@@ -123,9 +125,9 @@ and addresses, so a person still looks at the finished reel.
 Her private life stays closed to every reel. The Blank Spaces thread has an
 exception, because the owner asked for it: the teaser `blank-spaces`, described
 here, and its series (`blank-spaces-series.md`), under the same rules. The teaser is
-written out in `scripts/social/lib/owner-only-reels.mjs`: its three stories, its
-two solo chapters, its music, every word it adds, and the published interview
-behind "dating nobody". Anything else is refused.
+written out in `scripts/social/lib/owner-only-reels.mjs`: its stories, the chapters
+it names and opens, where the site's list may begin, the names the site may show,
+the sources behind them, its music and every word it adds. Anything else is refused.
 
 ```
 node scripts/social/studio/render-reel.mjs --reel scripts/social/studio/by-hand/blank-spaces.json --by-hand blank-spaces --out-dir <dir>
@@ -134,9 +136,13 @@ node scripts/social/studio/render-reel.mjs --reel scripts/social/studio/by-hand/
 - Without `--by-hand` it is refused. The planner never passes it, and without it
   no reel may film a chapter of that thread or name one in a claim.
 - The timeline is in `studio/by-hand/`, not in `reels/`. Its music is a piece of the bank.
-- No partner is named in the teaser. The `chapter` scene hides every chapter but the
-  one it opens; the bar still shows the others as coloured stretches without a name.
-  It refuses to film a card whose words leave the safe area.
+- "Blank Spaces" is the name of the whole map, after her song: who, when, how long,
+  and the songs filed there. Never call a single stretch a blank space.
+- The `chapter` scene hides every chapter but the one it opens; the bar still shows
+  the others as coloured stretches without a name. With `first` the finger rests
+  under another stretch before it taps. `chapter-rows` shows the site's own list from
+  one chapter to the last. Both refuse to film words that leave the safe area, and a
+  name that is not written out stops the render.
 - Only the owner may approve it, however many reels he has approved, and his yes to
   it does not count towards Tree's turn. The draft is known by its id, its file's
   hash, its words and its story. **A new render has a new hash: add it to `films`.**

@@ -178,7 +178,7 @@ describe('the judge', () => {
     const parts = { download: async () => REEL_BYTES, inspect: async () => ({ findings: [], video: { ...sound().video } }), sheetsOf: async () => [Buffer.from('a'), Buffer.from('b')], sources: async () => 'the stories' };
     const read = async (change = {}) => (await reelEvidence(sound(change), parts as never)).sourceText;
     expect(await read()).toBe('the stories');
-    expect(await read({ reelId: 'blank-spaces-2026-12-15' })).toMatch(/^the stories\n\n[\s\S]*single-2013[^\n]*she was single, 2013-01-07 to 2015-03-01\n[^\n]*Shake It Off, Blank Space, Bad Blood[\s\S]*CHECKED SOURCE for "dating nobody": "I just don't date"/);
+    expect(await read({ reelId: 'blank-spaces-2026-12-15' })).toMatch(/^the stories\n\n[\s\S]*single-2013[^\n]*she was single, 2013-01-07 to 2015-03-01\n[^\n]*Shake It Off, Blank Space, Bad Blood/);
     for (const [reelId, { name }] of Object.entries(SERIES)) expect(ownerOnlyProof(sound({ reelId }) as never)).toMatch(new RegExp(`with ${name}, [\\s\\S]*Sources: `));
   });
 
@@ -192,8 +192,8 @@ describe('the judge', () => {
     expect(await read(own)).toBe('the stories');
   });
 
-  it('tells the judge how many blank spaces the site has, and names a chapter it does not know', () => {
-    expect(ownerOnlyProof(sound({ reelId: 'blank-spaces' }) as never)).toContain('has 18 chapters. In 8 of them she was single');
+  it('tells the judge what the map holds, and names a chapter it does not know', () => {
+    expect(ownerOnlyProof(sound({ reelId: 'blank-spaces' }) as never)).toMatch(/10 relationships, 8 single stretches and 39 songs[\s\S]*The list the film shows: Calvin Harris 2015-03-01 to 2016-06-01; Tom Hiddleston[\s\S]*Travis Kelce 2023-09-24 to today\n[\s\S]*Sources: CBS News/);
     expect(() => chapterText('single-1999')).toThrow(/"single-1999" is not a chapter of "Blank Spaces"/);
   });
 

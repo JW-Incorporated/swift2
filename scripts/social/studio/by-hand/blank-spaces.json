@@ -1,6 +1,6 @@
 {
   "id": "blank-spaces",
-  "title": "Her blank spaces were never empty",
+  "title": "Her dating history, to scale",
   "track": "bank.moody-guitar-beat.24",
   "backdrop": "#000000",
   "scenes": {
@@ -13,34 +13,37 @@
       "scale": 6,
       "alone": true
     },
-    "chapter": {
+    "joe": {
+      "scene": "chapter",
+      "chapter": "rel-alwyn",
+      "song": "Sweet Nothing",
+      "first": "rel-hiddleston",
+      "pause": 1.2,
+      "wait": 1.3,
+      "seconds": 1.6,
+      "scale": 6,
+      "zoom": 1.15,
+      "top": 240,
+      "rest": 222
+    },
+    "solo": {
       "scene": "chapter",
       "chapter": "single-2013",
       "song": "Blank Space",
-      "wait": 2.1,
+      "wait": 0.3,
       "seconds": 1.5,
       "scale": 6,
       "zoom": 1.5,
       "top": 240,
       "rest": 222
     },
-    "grammys": {
-      "scene": "story-card",
-      "era": "speak-now",
-      "item": "vault-speak-now-mean-wins-two-grammys-the-same-night",
-      "drift": 6,
-      "seconds": 3,
+    "rows": {
+      "scene": "chapter-rows",
+      "from": "rel-harris",
+      "seconds": 2.0,
       "scale": 6,
-      "alone": true
-    },
-    "portrait": {
-      "scene": "story-card",
-      "era": "1989",
-      "item": "vault-1989-1989-becomes-her-third-million-copy-opening-week",
-      "drift": 6,
-      "seconds": 3,
-      "scale": 6,
-      "alone": true
+      "top": 234,
+      "zoom": 0.99
     }
   },
   "shots": [
@@ -48,8 +51,8 @@
       "scene": "stare",
       "at": 0,
       "len": 3,
-      "in": 0,
       "speed": 1,
+      "in": 0,
       "cam": [
         {
           "b": 0,
@@ -68,119 +71,104 @@
       "grade": 1.25
     },
     {
-      "scene": "stare",
+      "scene": "joe",
       "at": 3,
-      "len": 3,
-      "in": 0,
+      "len": 10,
+      "sync": {
+        "mark": "tap",
+        "beat": 9
+      },
       "speed": 1,
       "cam": [
         {
           "b": 0,
-          "zoom": 3.4,
-          "x": 0.513,
-          "y": 0.378
+          "spot": "tile",
+          "fill": "none",
+          "zoom": 1.02
+        },
+        {
+          "b": 1.3,
+          "spot": "first",
+          "fill": "none",
+          "zoom": 3.4
         },
         {
           "b": 3,
-          "zoom": 3.6,
-          "x": 0.513,
-          "y": 0.378,
+          "spot": "first",
+          "fill": "none",
+          "zoom": 3.4,
           "ease": "linear"
+        },
+        {
+          "b": 4,
+          "spot": "block",
+          "fill": "none",
+          "zoom": 3.4
+        },
+        {
+          "b": 6.2,
+          "spot": "block",
+          "fill": "none",
+          "zoom": 3.4,
+          "ease": "linear"
+        },
+        {
+          "b": 7.2,
+          "zoom": 1
         }
       ],
-      "enter": {
-        "type": "punch",
-        "len": 0.5,
-        "amount": 0.2
-      },
-      "grade": 1.25
+      "grade": 1.15
     },
     {
-      "scene": "chapter",
-      "at": 6,
-      "len": 8,
+      "scene": "solo",
+      "at": 13,
+      "len": 4,
       "sync": {
         "mark": "tap",
-        "beat": 10
+        "beat": 14.3
       },
       "speed": 1,
       "cam": [
         {
           "b": 0,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.36
-        },
-        {
-          "b": 2,
           "spot": "block",
           "fill": "none",
           "zoom": 3
         },
         {
-          "b": 4.3,
+          "b": 1.5,
           "spot": "block",
           "fill": "none",
           "zoom": 3,
           "ease": "linear"
         },
         {
-          "b": 5.4,
+          "b": 2.4,
           "zoom": 1
         }
       ],
       "grade": 1.7
     },
     {
-      "scene": "grammys",
-      "at": 14,
+      "scene": "rows",
+      "at": 17,
       "len": 4,
-      "in": 0,
       "speed": 1,
+      "in": 0,
       "cam": [
         {
           "b": 0,
-          "zoom": 2.4,
-          "x": 0.48,
-          "y": 0.4755
-        },
-        {
-          "b": 4,
-          "zoom": 2.55,
-          "x": 0.48,
-          "y": 0.4755,
-          "ease": "linear"
+          "zoom": 1
         }
-      ]
-    },
-    {
-      "scene": "portrait",
-      "at": 18,
-      "len": 3,
-      "in": 0,
-      "speed": 1,
-      "cam": [
-        {
-          "b": 0,
-          "zoom": 2.6,
-          "x": 0.42,
-          "y": 0.2957
-        },
-        {
-          "b": 3,
-          "zoom": 2.75,
-          "x": 0.42,
-          "y": 0.2957,
-          "ease": "linear"
-        }
-      ]
+      ],
+      "grade": 1.4
     },
     {
       "scene": "stare",
       "at": 21,
       "len": 3,
-      "in": 0,
       "speed": 1,
+      "in": 0,
       "cam": [
         {
           "b": 0,
@@ -203,145 +191,157 @@
     {
       "at": 0,
       "len": 3,
-      "lines": ["When Blank Space", "dropped, she was", "dating ______"],
+      "lines": ["Taylor’s dating", "history, *to* *scale.*"],
       "size": 104,
-      "y": 250,
-      "scrim": "up",
-      "ink": "0,0,0",
-      "hard": true,
-      "still": true,
-      "accent": "#ff4d5e"
-    },
-    {
-      "at": 3,
-      "len": 3,
-      "lines": ["When Blank Space", "dropped, she was", "dating *nobody.*"],
-      "size": 104,
-      "y": 250,
       "scrim": "up",
       "ink": "0,0,0",
       "hard": true,
       "still": true,
       "accent": "#ff4d5e",
+      "y": 250
+    },
+    {
+      "at": 3,
+      "len": 3.5,
+      "lines": ["Tom Hiddleston:", "*three* months."],
+      "size": 112,
+      "scrim": "up",
+      "ink": "10,10,15",
+      "hard": true,
+      "still": true,
+      "accent": "#ff4d5e",
+      "y": 250,
       "claims": [
         {
-          "says": "dating nobody",
-          "story": "vault-1989-blank-space-and-the-joke-half-the-audience-missed",
-          "chapter": "single-2013"
+          "says": "three months",
+          "chapter": "rel-hiddleston",
+          "fact": "calendar"
         }
       ]
     },
     {
-      "at": 6,
-      "len": 3,
-      "lines": ["We call that", "a *blank* *space.*"],
-      "size": 122,
-      "y": 270,
-      "still": true,
-      "hard": true,
-      "accent": "#ff4d5e",
+      "at": 6.5,
+      "len": 2.5,
+      "lines": ["Joe Alwyn:", "*six* years."],
+      "size": 112,
       "scrim": "up",
-      "ink": "10,10,15"
+      "ink": "10,10,15",
+      "hard": true,
+      "still": true,
+      "accent": "#ff4d5e",
+      "y": 250,
+      "claims": [
+        {
+          "says": "six years",
+          "chapter": "rel-alwyn",
+          "fact": "years"
+        }
+      ]
     },
     {
       "at": 9,
-      "len": 5,
+      "len": 4,
       "lines": ["Tap it. The", "*songs* fall out."],
-      "size": 122,
-      "y": 270,
-      "still": true,
-      "hard": true,
-      "accent": "#ff4d5e",
+      "size": 112,
       "scrim": "up",
-      "ink": "10,10,15"
+      "ink": "10,10,15",
+      "hard": true,
+      "still": true,
+      "accent": "#ff4d5e",
+      "y": 250
     },
     {
-      "at": 14,
+      "at": 13,
       "len": 4,
-      "lines": ["An older blank space:", "*two* *Grammys.*"],
-      "size": 92,
-      "y": 250,
+      "lines": ["*Two* years single:", "*1989* came out."],
+      "size": 104,
+      "scrim": "up",
+      "ink": "10,10,15",
+      "hard": true,
       "still": true,
+      "accent": "#ff4d5e",
+      "y": 250,
       "claims": [
         {
-          "says": "An older blank space",
-          "story": "vault-speak-now-mean-wins-two-grammys-the-same-night",
-          "chapter": "single-2011"
+          "says": "Two years",
+          "chapter": "single-2013",
+          "fact": "years"
         },
         {
-          "says": "two Grammys",
-          "story": "vault-speak-now-mean-wins-two-grammys-the-same-night",
+          "says": "1989",
+          "story": "vault-1989-1989-becomes-her-third-million-copy-opening-week",
           "field": "title"
         }
-      ],
-      "hard": true,
-      "accent": "#ff4d5e",
-      "scrim": "up",
-      "ink": "0,0,0"
+      ]
     },
     {
-      "at": 14,
+      "at": 17,
       "len": 4,
-      "lines": ["2011 – 2012, for Mean"],
-      "size": 66,
-      "y": 500,
+      "lines": ["*10* relationships,", "*8* single stretches."],
+      "size": 96,
+      "scrim": "up",
+      "ink": "10,10,15",
+      "hard": true,
+      "still": true,
+      "accent": "#ff4d5e",
+      "y": 250,
+      "claims": [
+        {
+          "says": "10 relationships",
+          "count": "relationships"
+        },
+        {
+          "says": "8 single stretches",
+          "count": "solo"
+        }
+      ]
+    },
+    {
+      "at": 17,
+      "len": 4,
+      "lines": ["39 songs, each in its place"],
+      "size": 64,
+      "y": 472,
       "face": "plain",
       "still": true,
       "hard": true,
       "color": "#d8d8de",
       "claims": [
         {
-          "says": "2011 – 2012",
-          "story": "vault-speak-now-mean-wins-two-grammys-the-same-night",
-          "chapter": "single-2011"
+          "says": "39 songs",
+          "count": "songs"
         }
       ]
     },
     {
-      "at": 18,
-      "len": 3,
-      "lines": ["*Eight* blank spaces", "on her timeline."],
-      "size": 100,
-      "claims": [{ "says": "Eight blank spaces", "count": "solo" }],
-      "y": 250,
-      "still": true,
-      "hard": true,
-      "accent": "#ff4d5e",
-      "scrim": "up",
-      "ink": "0,0,0"
-    },
-    {
       "at": 21,
       "len": 3,
-      "lines": ["*Teardrops* on My Guitar", "is in another one."],
-      "size": 80,
-      "claims": [
-        { "says": "another one", "chapter": "single-early", "song": "Teardrops on My Guitar" }
-      ],
-      "y": 258,
+      "lines": ["*Blank* *Spaces,*", "named after the song."],
+      "size": 92,
       "scrim": "up",
       "ink": "0,0,0",
       "hard": true,
       "still": true,
-      "accent": "#ff4d5e"
+      "accent": "#ff4d5e",
+      "y": 250
     },
     {
-      "at": 18,
-      "len": 6,
+      "at": 21,
+      "len": 3,
       "lines": ["longlivets.com"],
-      "size": 66,
-      "y": 512,
+      "size": 64,
+      "y": 506,
       "face": "plain",
       "still": true,
       "hard": true,
       "color": "#d8d8de"
     },
     {
-      "at": 18,
-      "len": 6,
+      "at": 21,
+      "len": 3,
       "lines": ["made by fans"],
       "size": 64,
-      "y": 580,
+      "y": 576,
       "face": "plain",
       "still": true,
       "hard": true,
