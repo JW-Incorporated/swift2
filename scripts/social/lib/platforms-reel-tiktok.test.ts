@@ -47,6 +47,14 @@ describe('tiktok, through the real connector', () => {
     expect(create.body?.tiktokSettings).toMatchObject({ commercialContentType: 'brand_organic', privacy_level: 'PUBLIC_TO_EVERYONE' });
   });
 
+  it('tags the site link in the caption as coming from TikTok', async () => {
+    const linked = { ...item, body: 'every era, mapped: https://www.longlivets.com/blank-spaces?utm_campaign=reel. fan-made 🧡' };
+    const { ctx, fake } = world();
+    await adapter.publish({ ...ctx, item: linked } as never, await adapter.prepare(ctx as never));
+    const [create] = fake.sent('create');
+    expect(create.body?.content).toBe('every era, mapped: https://www.longlivets.com/blank-spaces?utm_campaign=reel&utm_source=tiktok&utm_medium=social. fan-made 🧡');
+  });
+
   it('rehearses without creating a post', async () => {
     const { ctx, keys, fake } = world();
     await adapter.rehearse(ctx as never);
