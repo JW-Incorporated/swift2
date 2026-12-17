@@ -25,7 +25,23 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 102
+Stories: 104
+
+## Taylor Swift praises 'The 2 Johnnies' in €10m Dalkey property
+
+- first seen: 2026-12-17 10:28 UTC | category: business | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: In a recent statement, Taylor Swift referred to 'The 2 Johnnies' as 'fierce sexy' while discussing her €10m property in Dalkey. The remarks highlight her interest in local culture alongside her real estate investments.
+- sources:
+  - [established] The Irish Times — https://www.irishtimes.com/culture/tv-radio/2026/12/17/taylor-swift-the-2-johnnies-are-fierce-sexy-star-says-in-her-10m-dalkey-property/
+
+## Taylor Swift's Wedding Among Key Moments of the Year
+
+- first seen: 2026-12-17 10:28 UTC | category: relationship | importance: 5
+- verification_status: single_source | source_count: 1
+- summary: The article highlights significant events of the year, including Taylor Swift's wedding, as part of a broader discussion by Times Opinion contributors. It reflects on the impactful ideas and cultural moments that shaped 2023.
+- sources:
+  - [established] NYT — Taylor Swift spotlight — https://www.nytimes.com/interactive/2026/12/17/opinion/list-of-lists.html
 
 ## Taylor Swift Receives Positive Update During Chiefs' Playoff Journey
 
