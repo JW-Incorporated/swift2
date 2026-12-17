@@ -421,6 +421,8 @@ export const SERIES = Object.freeze({
     crumb: { lines: ['Next on the bar:', '*two* songs.'], size: 106, claims: [{ says: 'two songs', chapter: 'rel-jonas', fact: 'songs' }] },
     sources: { 'rel-jonas': JONAS_SOURCES },
     films: ['37ffc0b56037a83a0bb647867142eb8236c8f75bae57224480acfc38ef169a36'],
+    retired: [],
+  },
   'blank-spaces-single-2023': {
     title: 'Five months, three songs',
     chapter: 'single-2023',
