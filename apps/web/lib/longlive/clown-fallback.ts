@@ -115,9 +115,15 @@ function formatSources(sources: ItemSource[]): string {
  * formatting this composer uses — never a re-implementation that could
  * silently drift from what real fallback text actually looks like. */
 export function formatItem(item: RetrievedItem): string {
-  const prefix = STATUS_PREFIX[item.status];
+  const prefix = item.live && item.status === 'reported' ? liveReportedPrefix(item.sources) : STATUS_PREFIX[item.status];
   const attribution = item.sources.length > 0 ? `${formatSources(item.sources)}, ${item.date}` : item.date;
   return `${prefix}: ${item.headline}. ${item.detail} (${attribution})`;
+}
+
+/** A live item's `reported` only means an outlet published it (often on the record), so it
+ * names who reported it rather than casting doubt. `rumor` keeps its hedge. */
+function liveReportedPrefix(sources: ItemSource[]): string {
+  return sources.length > 0 ? `Reported by ${formatSources(sources)}` : 'Reported';
 }
 
 /** `ClownDoc` -> `RetrievedItem`. `status` maps straight across — it is the
