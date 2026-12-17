@@ -1,14 +1,15 @@
 // A daily run meets slow servers and dead photos; it retries, then names what failed.
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { loadPublished } from './archive.mjs';
 import { deadPhoto } from './page-check.mjs';
 import { LIMITS } from './limits.mjs';
 import { shownCard } from './scenes/kit.mjs';
-import { STAGE_CSS, cacheNetwork } from './stage.mjs';
+import { STAGE_CSS, cacheNetwork, ownPhoto } from './stage.mjs';
 
 const folders: string[] = [];
 afterEach(async () => {
@@ -131,5 +132,51 @@ describe('a photo', () => {
       throw new Error('gone');
     });
     expect(route.fetch).toHaveBeenCalledTimes(5);
+  });
+});
+
+describe('a photo of our own library', () => {
+  const site = 'https://www.longlivets.com';
+  const mediaPath = '/social/library/photos/site-test.jpg';
+  // The sha256 of the bytes "our photo", fixed here so no checkout or LFS pointer can stand in for it.
+  const library = { photos: [{ id: 'site-test', mediaPath, sha256: 'a7696a409b31c5da946b24a07815ff629dab6426056c3285f1572e30744d5702' }] };
+  const checkout = () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'studio-own-'));
+    folders.push(dir);
+    mkdirSync(path.join(dir, 'social/library/photos'), { recursive: true });
+    writeFileSync(path.join(dir, mediaPath), 'our photo');
+    return pathToFileURL(`${dir}/`);
+  };
+
+  it('is read from this checkout when it holds the bytes the library lists', async () => {
+    expect(String(await ownPhoto(`${site}${mediaPath}`, library, checkout()))).toBe('our photo');
+  });
+
+  it('is left to the site when the bytes differ, the library has no such photo, it is not one, or it is not ours', async () => {
+    const root = checkout();
+    writeFileSync(new URL(`.${mediaPath}`, root), 'version https://git-lfs.github.com/spec/v1');
+    expect(await ownPhoto(`${site}${mediaPath}`, library, root)).toBeNull();
+    expect(await ownPhoto(`${site}/social/library/photos/none.jpg`, library, checkout())).toBeNull();
+    expect(await ownPhoto(`${site}/_next/static/a.jpg`, library, checkout())).toBeNull();
+    expect(await ownPhoto(`https://upload.wikimedia.org${mediaPath}`, library, checkout())).toBeNull();
+  });
+
+  it('is what the stage serves in place of the site, without asking it', async () => {
+    let handler: (route: object) => Promise<void> = async () => {};
+    const root = checkout();
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'studio-test-'));
+    folders.push(dir);
+    await cacheNetwork({ route: async (_: RegExp, run: typeof handler) => void (handler = run) }, dir, {
+      own: (url: string) => ownPhoto(url, library, root),
+    });
+    const route = {
+      request: () => ({ method: () => 'GET', url: () => `${site}${mediaPath}`, resourceType: () => 'image' }),
+      fetch: vi.fn(),
+      fulfill: vi.fn(async () => {}),
+      abort: vi.fn(async () => {}),
+    };
+    await handler(route);
+    expect(route.fetch).not.toHaveBeenCalled();
+    expect(route.fulfill).toHaveBeenCalledWith({ status: 200, headers: { 'content-type': 'image/jpeg' }, body: Buffer.from('our photo') });
   });
 });

@@ -61,11 +61,13 @@ describe('another photo of a story', () => {
     for (const { photos } of Object.values(SERIES))
       for (const { item, picture } of Object.values(photos).flat() as { item: string; picture?: string }[]) {
         if (!picture) continue;
-        const own = moments.find((m: { id: string }) => m.id === item).item.moment.photos as { url: string; kind?: string }[];
-        const card = own.find(({ kind }) => kind === 'primary') ?? own[0];
+        const story = moments.find((m: { id: string }) => m.id === item).item;
+        const own = story.moment.photos as { url: string; kind?: string }[];
+        // The card shows the story's thumbnail when it has one, else its first or primary photo.
+        const card = story.thumbnailUrl ?? (own.find(({ kind }) => kind === 'primary') ?? own[0])!.url;
         const { source } = libraryPhoto(picture);
         expect(own.map(({ url }) => url)).toContain(source);
-        expect(source).not.toBe(card!.url);
+        expect(source).not.toBe(card);
       }
   }, 60_000);
 
@@ -177,6 +179,19 @@ it('runs three a week from the teaser on, never two days running', () => {
   const days = plan.map(({ day }) => Date.parse(day) / 86_400_000);
   days.slice(1).forEach((day, i) => expect(day - days[i]).toBeGreaterThanOrEqual(2));
   days.slice(3).forEach((day, i) => expect(day - days[i]).toBe(7));
+});
+
+it('says no length of Harry Styles, nor of the stretch before him, while the sources disagree on when he began', () => {
+  for (const id of ['blank-spaces-single-2012', 'blank-spaces-rel-styles']) {
+    const reel = SERIES[id as keyof typeof SERIES] as Reel;
+    const said = [...reel.hook, reel.bar, reel.card, reel.turn, reel.crumb];
+    const own = said.flatMap(({ claims = [] }: Reel) => claims).filter((claim: Reel) => claim.chapter === id.replace('blank-spaces-', ''));
+    expect(said.flatMap(({ claims = [] }: Reel) => claims).length).toBeGreaterThan(2);
+    expect(own.filter(({ fact }: Reel) => fact === 'months' || fact === 'years')).toEqual([]);
+    expect(JSON.stringify(reel.sources)).toMatch(/October 2012/);
+  }
+  const before = SERIES['blank-spaces-single-2012' as keyof typeof SERIES] as Reel;
+  expect([...before.hook, before.bar, before.card, before.turn].flatMap(({ lines }: Reel) => lines).join(' ')).not.toMatch(/single|solo/i);
 });
 
 it('gives the days of the plan, from the teaser on Friday 18 December, as the doc lists them', () => {
