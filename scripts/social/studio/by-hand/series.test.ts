@@ -58,6 +58,16 @@ describe('a photo under the hook', () => {
   });
 });
 
+it('shows every stretch at one size, and speaks last of the one that follows it on the bar', () => {
+  const size = (id: string) => {
+    const { shots, scenes } = seriesReel(id) as Reel;
+    return shots.find(({ scene }: Reel) => scene === 'chapter').cam[1].zoom * scenes.chapter.zoom;
+  };
+  for (const id of ids) expect(size(id)).toBeCloseTo(size(ids[0]!));
+  const bar = [...archive.chapters.values()].sort((a, b) => a.start.localeCompare(b.start)).map(({ id }) => id);
+  for (const { chapter, next } of Object.values(SERIES)) expect(bar[bar.indexOf(chapter) + 1]).toBe(next);
+});
+
 it('counts months, years, songs and albums itself', () => {
   const months = archive.chapters.get('rel-harris') as { end: string };
   const longer = new Map(archive.chapters).set('rel-harris', { ...months, end: '2016-09-01' } as never);
@@ -76,7 +86,8 @@ it('says the fake name on a story of the archive that calls it one', () => {
 
 it('never opens the two chapters the owner left out, and no reel plays what the one before it played', () => {
   const chapters = SERIES_ORDER.map(({ chapter }) => chapter);
-  expect(new Set(chapters).size).toBe(16);
+  expect(chapters[0]).toBeNull();
+  expect(new Set(chapters).size).toBe(17);
   expect(chapters).not.toContain('rel-kennedy');
   expect(chapters).not.toContain('single-2016');
   expect(SERIES_ORDER.map(({ id }) => id)).toEqual(expect.arrayContaining(ids));
@@ -94,8 +105,8 @@ it('knows what a queued reel of the series plays, by its name', () => {
 
 it('runs three a week from the teaser on, never two days running', () => {
   const plan = seriesSchedule('2026-12-19');
-  expect(plan[0]).toEqual({ id: 'blank-spaces', chapter: 'single-2013', day: '2026-12-21' });
-  expect(plan).toHaveLength(16);
+  expect(plan[0]).toEqual({ id: 'blank-spaces', chapter: null, day: '2026-12-21' });
+  expect(plan).toHaveLength(17);
   const days = plan.map(({ day }) => Date.parse(day) / 86_400_000);
   days.slice(1).forEach((day, i) => expect(day - days[i]).toBeGreaterThanOrEqual(2));
   days.slice(3).forEach((day, i) => expect(day - days[i]).toBe(7));

@@ -6,7 +6,7 @@
 // Leaf module: lib/queue.mjs imports it for the signed payload, so nothing here
 // may import the queue.
 import { plannerJudgeProblem } from './made-by.mjs';
-import { ownerOnlyReel } from './owner-only-reels.mjs';
+import { ownerOnlyFault, ownerOnlyReel } from './owner-only-reels.mjs';
 import { REEL_APPROVERS, REEL_PLAN_ACCEPTED } from './reel-policy.mjs';
 import { VIDEO_BOUNDS } from './video-library.mjs';
 
@@ -84,6 +84,8 @@ export function reelApprovalProblem(item, { v, by, at, ...approval }) {
   if (!REEL_PLAN_ACCEPTED) return `no ${noun} can be approved yet: the owner has not accepted the plan (REEL_PLAN_ACCEPTED)`;
   if (v === 4 && item.claims !== undefined) return 'it backs a big claim with quotes (`claims`); only the owner may approve that';
   if (v === 4 && ownerOnlyReel(item)) return 'it was made by hand under an exception (lib/owner-only-reels.mjs); only the owner may approve that';
+  const unfit = ownerOnlyFault(item);
+  if (unfit) return unfit;
   if (v !== 4) {
     if (v !== 5 || !approval[field]) return `a ${noun} is approved only with a ✅ on its own message, the one that holds its ${field}`;
     if (!REEL_APPROVERS.includes(by)) return `approved by "${by}", who cannot approve a ${noun}`;
@@ -132,5 +134,7 @@ export function validateReelItem(item, { file } = {}) {
   need(Number.isInteger(v.bytes) && v.bytes > 0 && v.bytes <= VIDEO_BOUNDS.maxBytes, `video.bytes: required, at most ${VIDEO_BOUNDS.maxBytes} (8 MB).`);
   need(VIDEO_BOUNDS.sizes.some(([w, h]) => w === v.width && h === v.height), `video.width/height: must be ${VIDEO_BOUNDS.sizes.map((s) => s.join('x')).join(' or ')}.`);
   need(v.durationSec >= VIDEO_BOUNDS.minDurationSec && v.durationSec <= VIDEO_BOUNDS.maxDurationSec, `video.durationSec: must be ${VIDEO_BOUNDS.minDurationSec} to ${VIDEO_BOUNDS.maxDurationSec}.`);
+  const unfit = ownerOnlyFault(item);
+  need(!unfit, unfit);
   return findings;
 }

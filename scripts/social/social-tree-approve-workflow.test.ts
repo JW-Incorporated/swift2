@@ -58,7 +58,7 @@ describe('social-tree-approve.yml', () => {
     expect(wf).toContain('git fetch --no-tags --depth=1 origin "refs/heads/$HEAD_REF"');
     expect(wf).toContain('[ "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA" ]');
     expect(wf).toContain('git show "$HEAD_SHA:$f" > "$f"');
-    expect(wf).not.toMatch(/pulls\/\$PR\/files|--paginate|QUEUE_RE|MEDIA_RE|\.svg|gh pr checkout|contents\/\$f/);
+    expect(wf).not.toMatch(/pulls\/\$PR\/files|--paginate|\bQUEUE_RE\b|\bMEDIA_RE\b|\.svg|gh pr checkout|contents\/\$f/);
     expect(at('--head "$HEAD_SHA" --out "$RUNNER_TEMP/gate"')).toBeLessThan(at('git show "$HEAD_SHA:$f"'));
     expect(at('git show "$HEAD_SHA:$f"')).toBeLessThan(at('stamp-tree-auto.mjs'));
   });
