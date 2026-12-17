@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 98
+Stories: 96
+
+## Taylor Swift Spotted With Brittany Mahomes
+
+- first seen: 2026-12-17 15:33 UTC | category: sighting | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift was seen posing with Brittany Mahomes, sparking reactions from fans and followers on social media. The sighting has caught the attention of many who are excited about the unexpected duo.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-posing-brittany-mahomes-143225125.html
 
 ## Travis Kelce Shares Thoughts on Fatherhood Amid Taylor Swift Pregnancy Speculation
 
@@ -162,9 +170,9 @@ Stories: 98
 - verification_status: corroborated | source_count: 3
 - summary: Brittany Mahomes posted a picture with Taylor Swift during the Chiefs wives and girlfriends’ Christmas party, highlighting their friendship. The event showcases connections among NFL families and friends.
 - sources:
-  - [unverified] Cosmopolitan — https://www.cosmopolitan.com/entertainment/celebs/a74730801/taylor-swift-easter-egg-bows/
   - [unverified] New York Post — https://nypost.com/2026/12/16/sports/taylor-swift-placement-holiday-party-photos-pregnancy-rumors/
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/brittany-mahomes-shares-picture-taylor-003500400.html
+  - [unverified] Yahoo News Singapore — https://sg.news.yahoo.com/pic-taylor-swift-brittany-mahomes-125755781.html
 
 ## Travis Kelce Discusses Future Parenting Plans Amid Rumors
 
@@ -309,10 +317,11 @@ Stories: 98
 ## Kylie Kelce's Gift Inspires New Pregnancy Speculation Around Taylor Swift
 
 - first seen: 2026-12-16 17:48 UTC | category: relationship | importance: 6
-- verification_status: rumor | source_count: 1
+- verification_status: corroborated | source_count: 2
 - summary: Kylie Kelce received a Christmas gift from Jason and Travis, which has led to renewed speculation regarding Taylor Swift's potential pregnancy. The connection appears to have caught the attention of fans and media alike.
 - sources:
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/16/kylie-kelce-s-christmas-gift-from-jason-and-travis-sparks-fresh-taylor-swift-pregnancy-speculation-video.html
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-poses-festive-little-192142700.html
 
 ## Taylor Swift Faces Second Lawsuit
 
@@ -809,27 +818,3 @@ Stories: 98
 - summary: For her birthday, Taylor Swift organized a gathering with her close friends, often referred to as her 'squad'. This event reflects her strong connections with her inner circle.
 - sources:
   - [established] The Cut — https://www.thecut.com/article/taylor-swift-37-birthday-dinner.html
-
-## Taylor Swift Not Present in Brittany Mahomes' Christmas Party Video
-
-- first seen: 2026-12-14 15:33 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's absence from a Christmas party video featuring Brittany Mahomes has attracted attention. Observers have noted her lack of participation in the holiday gathering shown in the footage.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-absence-brittany-mahomes-114929397.html
-
-## Taylor Swift Wears $10K Prada Dress for Birthday Celebration in NYC
-
-- first seen: 2026-12-14 15:31 UTC | category: fashion | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift celebrated her birthday in New York City while wearing a Prada micro minidress valued at $10,000. The choice of outfit highlights her fashion sense on this special occasion.
-- sources:
-  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-celebrates-birthday-10k-074919841.html
-
-## Taylor Swift Reflects on Birthday and Inspirations for 'Christmas Tree Farm'
-
-- first seen: 2026-12-14 15:31 UTC | category: music | importance: 6
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift shares her birthday wish and discusses the childhood experiences that inspired her song 'Christmas Tree Farm'. The article highlights her personal connections to the music she creates.
-- sources:
-  - [unverified] Indie Boulevard Magazine — https://indieboulevard.com/2026/12/14/taylor-swifts-37th-birthday-wish-and-the-childhood-behind-christmas-tree-farm/
