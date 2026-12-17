@@ -37,6 +37,25 @@ async function writeWhole(file, data) {
   await rename(part, file).catch(() => {});
 }
 
+const PUBLIC = new URL('../../../apps/web/public/', import.meta.url);
+const LIBRARY_PHOTO = /^\/social\/library\/photos\/[^/]+$/;
+
+/**
+ * A photo of our own library as this checkout holds it, or null. The site serves only what is merged, so a photo
+ * added on a branch is read from here; the bytes must be the ones the library lists, never an LFS pointer or a stand-in.
+ */
+let LIBRARY;
+export async function ownPhoto(url, library) {
+  const { pathname } = new URL(url);
+  if (!LIBRARY_PHOTO.test(pathname)) return null;
+  library ??= await (LIBRARY ??= readFile(new URL('../../../social/photo-library.json', import.meta.url), 'utf8').then(JSON.parse));
+  const entry = library.photos.find(({ mediaPath }) => mediaPath === pathname);
+  const file = new URL(`.${pathname}`, PUBLIC);
+  if (!entry || !existsSync(file)) return null;
+  const body = await readFile(file);
+  return createHash('sha256').update(body).digest('hex') === entry.sha256 ? body : null;
+}
+
 /**
  * Serves every GET from a folder after the first request, so filming a scene ten times asks the live site once.
  * A photo has its own time limit and one more try; a dead one goes into `lost`, its address to the reason.
@@ -47,6 +66,11 @@ export async function cacheNetwork(context, dir, { lost = new Map(), wait } = {}
     const request = route.request();
     if (request.method() !== 'GET') return route.abort();
     const photo = request.resourceType() === 'image';
+    const own = photo && (await ownPhoto(request.url()));
+    if (own)
+      return route
+        .fulfill({ status: 200, headers: { 'content-type': /\.png$/i.test(request.url()) ? 'image/png' : 'image/jpeg' }, body: own })
+        .catch(() => {});
     const key = path.join(dir, createHash('sha1').update(request.url()).digest('hex'));
     if (existsSync(`${key}.json`)) {
       const { status, headers } = JSON.parse(await readFile(`${key}.json`, 'utf8'));

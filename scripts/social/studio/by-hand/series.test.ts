@@ -48,11 +48,13 @@ describe('another photo of a story', () => {
     for (const { photos } of Object.values(SERIES))
       for (const { item, picture } of Object.values(photos).flat() as { item: string; picture?: string }[]) {
         if (!picture) continue;
-        const own = moments.find((m: { id: string }) => m.id === item).item.moment.photos as { url: string; kind?: string }[];
-        const card = own.find(({ kind }) => kind === 'primary') ?? own[0];
+        const story = moments.find((m: { id: string }) => m.id === item).item;
+        const own = story.moment.photos as { url: string; kind?: string }[];
+        // The card shows the story's thumbnail when it has one, else its first or primary photo.
+        const card = story.thumbnailUrl ?? (own.find(({ kind }) => kind === 'primary') ?? own[0])!.url;
         const { source } = libraryPhoto(picture);
         expect(own.map(({ url }) => url)).toContain(source);
-        expect(source).not.toBe(card!.url);
+        expect(source).not.toBe(card);
       }
   }, 60_000);
 

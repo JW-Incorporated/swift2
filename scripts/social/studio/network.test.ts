@@ -1,4 +1,5 @@
 // A daily run meets slow servers and dead photos; it retries, then names what failed.
+import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import os from 'node:os';
@@ -8,7 +9,7 @@ import { loadPublished } from './archive.mjs';
 import { deadPhoto } from './page-check.mjs';
 import { LIMITS } from './limits.mjs';
 import { shownCard } from './scenes/kit.mjs';
-import { STAGE_CSS, cacheNetwork } from './stage.mjs';
+import { STAGE_CSS, cacheNetwork, ownPhoto } from './stage.mjs';
 
 const folders: string[] = [];
 afterEach(async () => {
@@ -131,5 +132,25 @@ describe('a photo', () => {
       throw new Error('gone');
     });
     expect(route.fetch).toHaveBeenCalledTimes(5);
+  });
+});
+
+describe('a photo of our own library', () => {
+  const site = 'https://www.longlivets.com';
+  const library = JSON.parse(readFileSync(path.resolve('social/photo-library.json'), 'utf8'));
+  const stored = library.photos.find(({ id }: { id: string }) => id === 'site-red-18949c493a');
+
+  it('is read from this checkout when it holds the bytes the library lists', async () => {
+    // Whatever this checkout holds (a runner may hold only the LFS pointer), listed with its own hash.
+    const file = readFileSync(path.resolve('apps/web/public', `.${stored.mediaPath}`));
+    const listed = { photos: [{ ...stored, sha256: createHash('sha256').update(file).digest('hex') }] };
+    expect((await ownPhoto(`${site}${stored.mediaPath}`, listed))?.equals(file)).toBe(true);
+  });
+
+  it('is left to the site when the bytes differ, the library has no such photo, or it is not one', async () => {
+    const other = { photos: [{ ...stored, sha256: 'f'.repeat(64) }] };
+    expect(await ownPhoto(`${site}${stored.mediaPath}`, other)).toBeNull();
+    expect(await ownPhoto(`${site}/social/library/photos/none.jpg`, library)).toBeNull();
+    expect(await ownPhoto(`${site}/_next/static/a.jpg`, library)).toBeNull();
   });
 });

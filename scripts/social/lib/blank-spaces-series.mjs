@@ -43,6 +43,31 @@ export const HIDDLESTON_SOURCES = [
   { name: 'TIME', url: 'https://time.com/4481115/taylor-swift-tom-hiddleston-break-up/', says: 'three months; public in June 2016' },
 ];
 
+/** Behind his dates: the reel before his and his own speak of them. */
+const HARRIS_SOURCES = [
+  { name: 'CBS News', url: 'https://www.cbsnews.com/news/calvin-harris-confirms-taylor-swift-split', says: 'he confirmed the end himself on June 2, 2016' },
+];
+
+/**
+ * Behind Harry Styles's chapter, and the end of the one before it. They agree on the end, January 2013, and not on
+ * the start: late 2012, or October 2012, before the site's December. So no film says how long it was, or how long
+ * the stretch before it.
+ */
+const STYLES_SOURCES = [
+  { name: 'TODAY', url: 'https://www.today.com/popculture/taylor-swift-harry-styles-relationship-timeline-rcna122164', says: 'dated from late 2012 until early 2013; the Virgin Islands breakup in January 2013' },
+  { name: 'Entertainment Tonight', url: 'https://www.etonline.com/taylor-swifts-dating-history-a-timeline-of-her-most-famous-relationships-207470', says: 'from October 2012 to January 2013, earlier than the site has it' },
+];
+
+/** Behind the chapter after the early years; the film says only how many songs the site files there. */
+const JONAS_SOURCES = [
+  { name: 'Entertainment Tonight', url: 'https://www.etonline.com/taylor-swifts-dating-history-a-timeline-of-her-most-famous-relationships-207470', says: 'a few months in the summer of 2008' },
+];
+
+const RED_WEEK = 'vault-red-red-sells-1-2-million-copies-the-biggest-week-in-a-decade';
+const WEEK_1989 = 'vault-1989-1989-becomes-her-third-million-copy-opening-week';
+const RED_TOUR_OPENS = 'vault-red-the-red-tour-opens-with-ed-sheeran-in-omaha';
+const TOUR_1989_OPENS = 'vault-1989-the-1989-world-tour-opens-with-two-sold-out-nights-in-tokyo';
+
 /**
  * One entry per finished reel, by id.
  *
@@ -140,9 +165,7 @@ export const SERIES = Object.freeze({
     crumb: { lines: ['Next on the bar:', '*three* months.'], size: 106, claims: [{ says: 'three months', chapter: 'rel-hiddleston', fact: 'calendar' }] },
     sources: {
       'rel-hiddleston': HIDDLESTON_SOURCES,
-      'rel-harris': [
-        { name: 'CBS News', url: 'https://www.cbsnews.com/news/calvin-harris-confirms-taylor-swift-split', says: 'he confirmed the end himself on June 2, 2016' },
-      ],
+      'rel-harris': HARRIS_SOURCES,
     },
     films: ['336294e84dbb363d49a6a55a10c601d03da3d995898fb85d9e3a13a89cfc0894'],
     retired: ['1ecd67be365219494b09358311222da299683f63307c386de8bd819f0b82e9d7', '5d912c2acf735dca43734390d0c126396d615e4e717f57f33e53368e983007a2', '7729496316e96a18a62d66a7ac38a8622bd1c2d53a855b7937d4590db3b59916'],
@@ -198,6 +221,152 @@ export const SERIES = Object.freeze({
     },
     films: ['6a10c4d2ea447105bec6582ff5defda6a169e2421a7c58e9d43e4ff125d8090d'],
     retired: ['029d27bed935dd7107d20a1786cf649ef2533f0de22c82bd037c164cf5de0ff3', 'd1fd1fd49fefbcdb9016f3086346998bd7e4893f4d015cd4a643723eae0a4384', 'a4bd8294b8bbdb8b5f0a8b83cb1a4496a0b62662c9829aa721862b2471674253'],
+  },
+  // No length, and never called single: the sources disagree on when the stretch after it began (STYLES_SOURCES).
+  'blank-spaces-single-2012': {
+    title: 'Red came out right here',
+    chapter: 'single-2012',
+    next: 'rel-styles',
+    song: '22',
+    // At more, the tap on this thin stretch lands nearer the middle of the one after it.
+    zoom: 1.2,
+    track: 'bank.sunny-strum.24',
+    accent: '#ff6b78',
+    ink: '58,6,16',
+    photos: {
+      hook: { era: 'red', item: 'vault-red-taking-over-times-square-on-good-morning-america-one-day-aft', picture: 'site-red-18949c493a', x: 0.5, y: 0.18 },
+      turn: { era: 'red', item: RED_TOUR_OPENS, picture: 'site-red-307b4a2e29', x: 0.45, y: 0.3 },
+      crumb: { era: 'red', item: 'vault-red-the-circus-themed-grammy-opener', x: 0.5, y: 0.3 },
+    },
+    hook: [
+      { lines: ['*Red* came out', '*right* *here.*'] },
+      {
+        lines: ['*1.2* *million* copies', 'in a *week.*'],
+        claims: [
+          { says: '1.2 million copies', story: RED_WEEK, field: 'title' },
+          { says: 'week', story: RED_WEEK, field: 'title' },
+        ],
+      },
+    ],
+    bar: { lines: ['The Red rollout,', '*to* *scale.*'] },
+    card: { lines: ['*Two* songs filed here.'], size: 92, claims: [{ says: 'Two songs', chapter: 'single-2012', fact: 'songs' }] },
+    // "each night she ends the song by handing that hat to one pre-chosen fan"
+    turn: {
+      lines: ['*22* on Eras:', 'her *hat*, for *one* fan.'],
+      size: 98,
+      claims: [
+        { says: '22', story: 'vault-red-the-22-video-her-actual-friends-an-actual-party', field: 'body' },
+        { says: 'one', story: 'vault-red-the-22-video-her-actual-friends-an-actual-party', field: 'body' },
+      ],
+    },
+    crumb: { lines: ['Next on the bar:', '*three* songs.'], size: 106, claims: [{ says: 'three songs', chapter: 'rel-styles', fact: 'songs' }] },
+    sources: {
+      'single-2012': [
+        { name: 'CBS News', url: 'https://www.cbsnews.com/news/report-taylor-swift-and-conor-kennedy-split/', says: 'the end of the summer romance before it, reported on October 25, 2012' },
+        ...STYLES_SOURCES,
+      ],
+      'rel-styles': STYLES_SOURCES,
+    },
+    films: [],
+    retired: [],
+  },
+  // His card and songs, without a length (STYLES_SOURCES).
+  'blank-spaces-rel-styles': {
+    title: 'Three songs, all on 1989',
+    chapter: 'rel-styles',
+    next: 'single-2013',
+    name: 'Harry Styles',
+    song: 'Style',
+    zoom: 1.5,
+    track: 'bank.gentle-piano.16',
+    accent: '#f5a3c7',
+    ink: '46,8,30',
+    photos: {
+      hook: { era: 'red', item: RED_TOUR_OPENS, picture: 'site-red-0589bbc8a9', x: 0.5, y: 0.3 },
+      turn: { era: '1989', item: TOUR_1989_OPENS, x: 0.5, y: 0.35 },
+      crumb: { era: 'red', item: 'vault-red-carrying-kitten-olivia-benson-down-the-street-instead-of-usi', x: 0.5, y: 0.3 },
+    },
+    hook: [
+      {
+        lines: ['*Three* songs,', 'all on *1989.*'],
+        claims: [
+          { says: 'Three songs', chapter: 'rel-styles', fact: 'songs' },
+          { says: '1989', story: WEEK_1989, field: 'title' },
+        ],
+      },
+    ],
+    bar: { lines: ['Harry Styles,', '*to* *scale.*'] },
+    card: { lines: ['*Style* is filed here.'], size: 92 },
+    turn: {
+      lines: ['*1989* sold *1.287*', '*million* in a *week.*'],
+      size: 104,
+      claims: [
+        { says: '1989', story: WEEK_1989, field: 'title' },
+        { says: '1.287 million', story: WEEK_1989, field: 'summary' },
+        { says: 'week', story: WEEK_1989, field: 'title' },
+      ],
+    },
+    crumb: { lines: ['Next on the bar:', '*two* *years* single.'], size: 106, claims: [{ says: 'two years', chapter: 'single-2013', fact: 'years' }] },
+    sources: { 'rel-styles': STYLES_SOURCES },
+    films: [],
+    retired: [],
+  },
+  'blank-spaces-single-2013': {
+    title: 'The song the map is named after',
+    chapter: 'single-2013',
+    next: 'rel-harris',
+    song: 'Blank Space',
+    zoom: 1.5,
+    track: 'bank.moody-guitar-beat.20',
+    accent: '#8fd3ff',
+    ink: '6,28,48',
+    photos: {
+      hook: { era: 'red', item: 'vault-red-the-red-tour-closes-as-the-highest-grossing-country-tour-of-', picture: 'site-red-824fe58d4e', x: 0.5, y: 0.25 },
+      turn: { era: '1989', item: TOUR_1989_OPENS, picture: 'site-1989-64c3043463', x: 0.5, y: 0.3 },
+      crumb: { era: '1989', item: 'vault-1989-kobe-bryant-raises-a-banner-for-her-at-staples-center', x: 0.5, y: 0.4 },
+    },
+    hook: [
+      { lines: ['*Two* *years*', 'single.'], claims: [{ says: 'Two years', chapter: 'single-2013', fact: 'years' }] },
+      { lines: ['And the song the map', 'is *named* *after.*'] },
+    ],
+    bar: { lines: ['Single,', '*to* *scale.*'] },
+    card: { lines: ['*Three* songs filed here.'], size: 92, claims: [{ says: 'Three songs', chapter: 'single-2013', fact: 'songs' }] },
+    // "knocked "Shake It Off" out of No. 1 in its third week"
+    turn: {
+      lines: ['It took *No.* *1*', 'from *Shake* *It* *Off.*'],
+      claims: [{ says: 'No. 1', story: 'vault-1989-blank-space-and-the-joke-half-the-audience-missed', field: 'body' }],
+    },
+    crumb: { lines: ['Next on the bar:', '*15* *months.*'], size: 106, claims: [{ says: '15 months', chapter: 'rel-harris', fact: 'months' }] },
+    sources: { 'rel-harris': HARRIS_SOURCES },
+    films: [],
+    retired: [],
+  },
+  'blank-spaces-single-early': {
+    title: 'Before any name',
+    chapter: 'single-early',
+    next: 'rel-jonas',
+    song: 'Our Song',
+    zoom: 1.5,
+    track: 'bank.gentle-piano.20',
+    accent: '#8fe0a8',
+    ink: '6,36,22',
+    photos: {
+      hook: { era: 'debut', item: 'vault-debut-hi-im-taylor-sung-at-tim-mcgraw-then-said-to-him', x: 0.45, y: 0.3 },
+      turn: { era: 'debut', item: 'vault-debut-our-song-becomes-her-first-no-1', picture: 'site-debut-16b3c96e38', x: 0.45, y: 0.3 },
+      crumb: { era: 'debut', item: 'vault-debut-an-all-day-meet-and-greet-marathon-at-cma-fests-fan-fair', x: 0.5, y: 0.35 },
+    },
+    hook: [
+      { lines: ['The bar opens', 'with *30* *months.*'], claims: [{ says: '30 months', chapter: 'single-early', fact: 'months' }] },
+      { lines: ['Her *first* *No.* *1*', 'is in them.'], claims: [{ says: 'first No. 1', story: 'vault-debut-our-song-becomes-her-first-no-1', field: 'title' }] },
+    ],
+    bar: { lines: ['Before any name,', '*to* *scale.*'] },
+    card: { lines: ['*Three* songs filed here.'], size: 92, claims: [{ says: 'Three songs', chapter: 'single-early', fact: 'songs' }] },
+    // "she sang "Tim McGraw" at the 42nd ACM Awards with the song's namesake sitting in the front row"
+    turn: { lines: ['She sang *Tim* *McGraw*', 'to *Tim* *McGraw.*'], size: 100 },
+    crumb: { lines: ['Next on the bar:', '*two* songs.'], size: 106, claims: [{ says: 'two songs', chapter: 'rel-jonas', fact: 'songs' }] },
+    sources: { 'rel-jonas': JONAS_SOURCES },
+    films: [],
+    retired: [],
   },
 });
 
