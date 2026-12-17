@@ -25,7 +25,31 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 95
+Stories: 94
+
+## Taylor Swift's Birthday Guest List Hints at New Album
+
+- first seen: 2026-12-17 22:16 UTC | category: release | importance: 6
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's recent birthday celebrations featured a guest list that has sparked speculation about a new album. The event has led fans to wonder if clues regarding upcoming music were included.
+- sources:
+  - [unverified] SheKnows — https://www.sheknows.com/entertainment/articles/1235105399/taylor-swift-2027-album-country/
+
+## Taylor Swift's 'I Knew It, I Knew You' in 2027 Oscar Consideration
+
+- first seen: 2026-12-17 22:16 UTC | category: music | importance: 8
+- verification_status: rumor | source_count: 1
+- summary: Taylor Swift's song 'I Knew It, I Knew You' is being considered for the 2027 Academy Awards.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/music/new-albums/articles/knew-knew-puts-taylor-swift-215611000.html
+
+## Taylor Swift's former L.A. home sells for $6.9 million
+
+- first seen: 2026-12-17 22:16 UTC | category: business | importance: 7
+- verification_status: rumor | source_count: 1
+- summary: The Los Angeles home where Taylor Swift lived while writing her album '1989' has been sold for $6.9 million. This sale highlights the property's connection to the iconic album.
+- sources:
+  - [unverified] Mansion Global — https://www.mansionglobal.com/articles/the-l-a-home-where-taylor-swift-lived-while-writing-1989-just-sold-for-6-9-million-4b08d146
 
 ## Taylor Swift Seen Partying with Chiefs WAGs
 
@@ -780,35 +804,3 @@ Stories: 95
 - summary: Taylor Swift showcased a stunning $10,000 blue dress at her star-studded 37th birthday bash, celebrating with friends and celebrities. The event highlighted Swift's style and presence in the entertainment industry.
 - sources:
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-wows-10k-blue-180922179.html
-
-## Taylor Swift Showcases 'Fairy Dust' Nails for the Holidays
-
-- first seen: 2026-12-14 22:16 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift's latest holiday manicure, dubbed 'Fairy Dust' nails, has been highlighted by Good Housekeeping as a dreamy option for the season. The style trends in holiday nail art are drawing attention.
-- sources:
-  - [unverified] Good Housekeeping — https://www.goodhousekeeping.com/what-to-buy/a74699733/taylor-swift-fairy-dust-nails/
-
-## Gigi Hadid Wears Red Leather Boots at Taylor Swift's Birthday Party
-
-- first seen: 2026-12-14 22:16 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Gigi Hadid showcased a holiday-inspired outfit featuring festive red leather boots while attending Taylor Swift's birthday party. Her look adds a stylish touch to the festive season.
-- sources:
-  - [established] WWD — https://wwd.com/footwear-news/shoe-trends/gigi-hadid-red-leather-boots-taylor-swift-birthday-party-1239496963/
-
-## Taylor Swift's Birthday Party Inspires Christmas Outfit Ideas
-
-- first seen: 2026-12-14 21:21 UTC | category: fashion | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: Vogue covers Taylor Swift's recent birthday party, highlighting the festive fashion inspiration it provides for Christmas outfits.
-- sources:
-  - [established] Vogue — https://www.vogue.com/article/taylor-swift-starry-birthday-party-outfits
-
-## Oscars Shortlist Predictions Include Taylor Swift and Saoirse Ronan
-
-- first seen: 2026-12-14 21:21 UTC | category: music | importance: 5
-- verification_status: single_source | source_count: 1
-- summary: The Academy will reveal its Oscar shortlist on December 15, with contenders including Taylor Swift and Saoirse Ronan expected to compete for nominations. Critics groups have already begun awarding prizes this season.
-- sources:
-  - [established] Variety — Taylor Swift tag — https://variety.com/2026/film/awards/oscars-shortlist-predictions-2027-odyssey-la-bola-negra-1236974028/
