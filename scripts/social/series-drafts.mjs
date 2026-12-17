@@ -30,6 +30,7 @@ import { REEL_ID_RE, isReelItem, reelPosterPath, validateReelItem } from './lib/
 import { REEL_REPO } from './lib/reel-store.mjs';
 import { SCHEDULED_DIR, add } from './store-reel.mjs';
 import { MAX_MEDIA_BYTES } from './tree-approve-gate.mjs';
+import { plannedTargets } from './lib/tiktok-rollout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const HOUR_MS = 3_600_000;
@@ -116,12 +117,15 @@ export function plan({ root, now = Date.now(), gh = runGh, env = process.env }) 
   return { frozen: false, rows };
 }
 
+/** The queue item a waiting reel opens as: its targets follow TikTok's start by date (lib/tiktok-rollout.mjs), set here so the judge and the stamp see them. */
+export const openedItem = (item) => ({ ...item, targets: plannedTargets(item.targets, item.scheduledAt) });
+
 /** Puts one waiting reel into `root`: social/queue/<id>.json and its poster. Returns what the PR needs. */
 export function putDraft({ root, id, env = process.env }) {
   if (isFrozen(env)) throw new Error('SOCIAL_FREEZE is set: nothing is opened');
   if (!REEL_ID_RE.test(id ?? '')) throw new Error(`"${id}" is not a reel id`);
   const from = path.join(root, SCHEDULED_DIR, `${id}.json`);
-  const item = JSON.parse(readFileSync(from, 'utf8'));
+  const item = openedItem(JSON.parse(readFileSync(from, 'utf8')));
   const fault = seriesFault(item, `${id}.json`) ?? posterFault(path.join(root, SCHEDULED_DIR, `${id}.jpg`));
   if (fault) throw new Error(`${id}: ${fault}`);
   const queueFile = path.posix.join('social', 'queue', `${id}.json`);
@@ -181,7 +185,7 @@ export function branchFault({ id, item, posterSha, compare, queueText, posterTex
 /** Reads what branchFault needs from GitHub and git, and throws with its answer. */
 function sameBranch({ root, id, ref, gh = runGh, git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }) }) {
   if (!REEL_ID_RE.test(id ?? '')) throw new Error(`"${id}" is not a reel id`);
-  const item = JSON.parse(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.json`), 'utf8'));
+  const item = openedItem(JSON.parse(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.json`), 'utf8')));
   const compare = JSON.parse(gh(['api', `repos/${process.env.GITHUB_REPOSITORY || REEL_REPO}/compare/main...${branchOf(item)}`]));
   const posterSha = createHash('sha256').update(readFileSync(path.join(root, SCHEDULED_DIR, `${id}.jpg`))).digest('hex');
   const show = (file) => { try { return git(['show', `${ref}:${file}`]); } catch { return ''; } };

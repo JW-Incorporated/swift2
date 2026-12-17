@@ -11,6 +11,7 @@ import { openReelLedger, pieceOf } from './reel-ledger.mjs';
 import { downloadReel, withReelFile } from './reel-store.mjs';
 import { OUTCOME } from './run-report.mjs';
 import { scrub } from './reply-sources.mjs';
+import { TIKTOK_EVERY_REEL_FROM, TIKTOK_FIRST_DAY, mayGoToTikTok } from './tiktok-rollout.mjs';
 
 export const REEL_MAX_ATTEMPTS = 3;
 export const REEL_HARD_DAILY_MAX = 2; // strategy-params can ask for 1 or 2, never more
@@ -55,7 +56,7 @@ const weekOf = (at) => {
  * Pushes to `outcomes`; a thrown error is one outlet's outcome, never the run's.
  * Returns true when it started to send a piece, so that a later lane waits.
  */
-export async function runReelLane({ root, queued, now = new Date(), env = process.env, params, outcomes, adapters, isFrozen = freezeUnread, photoPosted = false, format = REEL_FORMAT, clock = Date.now, sleep, log = console.log }) {
+export async function runReelLane({ root, queued, now = new Date(), env = process.env, params, outcomes, adapters, isFrozen = freezeUnread, photoPosted = false, format = REEL_FORMAT, tiktokMay = mayGoToTikTok, clock = Date.now, sleep, log = console.log }) {
   const { noun, idOf } = format;
   const ledger = await openReelLedger({ root, now, required: queued.length > 0, owns: format.owns, idOf });
   const clean = (err) => scrub(scrub(err?.message ?? err, env.IG_ACCESS_TOKEN), env.ZERNIO_API_KEY);
@@ -108,13 +109,20 @@ export async function runReelLane({ root, queued, now = new Date(), env = proces
     return days.filter(([r, at]) => r.platform === platform && idOf(r) !== id && within(format.oneDay ? r.scheduledAt : at)).length;
   };
   let sent = false;
+  // TikTok's start by date (lib/tiktok-rollout.mjs). A piece it holds back goes without TikTok and leaves no TikTok record.
+  const tiktokOf = (records) => [...records.values()].filter((r) => r.platform === SLOW);
+  const tiktokHeld = (item) =>
+    item.targets.includes(SLOW) && !ledger.isDone(item, SLOW) && !ledger.stateOf(item, SLOW) &&
+    !tiktokMay({ now, others: [...tiktokOf(ledger.posted), ...tiktokOf(ledger.failed), ...tiktokOf(ledger.open)].filter((r) => idOf(r) !== idOf(item)).length });
 
   for (const { full, data: item } of [...queued].sort((a, b) => compareReels(a.data, b.data))) {
     const recordOf = (platform) => ledger.stateOf(item, platform);
+    const held = tiktokHeld(item);
+    if (held) log(`social-poster: ${noun} ${idOf(item)} goes without TikTok: TikTok gets one reel from ${TIKTOK_FIRST_DAY} and every reel from ${TIKTOK_EVERY_REEL_FROM}.`);
     const finishIfDone = async () => {
-      if (item.targets.every((t) => ledger.isDone(item, t))) await rm(full, { force: true });
+      if (item.targets.every((t) => ledger.isDone(item, t) || (held && t === SLOW))) await rm(full, { force: true });
     };
-    const open = item.targets.filter((t) => !ledger.isDone(item, t) && recordOf(t)?.state !== 'unclear');
+    const open = item.targets.filter((t) => !ledger.isDone(item, t) && recordOf(t)?.state !== 'unclear' && !(held && t === SLOW));
     const overdueHours = hoursOverdue(item, now);
 
     if (now.getTime() >= reelDeadline(item)) {

@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { API, KEY, UPLOAD_URL, account, fakeZernio, post, tempVideo } from './lib/fake-zernio.test-helper';
 import { TIKTOK_TIME } from './lib/platforms-tiktok.mjs';
+import { TIKTOK_FIRST_DAY } from './lib/tiktok-rollout.mjs';
 import { rehearsalFetch, rehearseTikTok } from './rehearse-tiktok.mjs';
 
 describe('rehearseTikTok', () => {
@@ -47,8 +48,10 @@ describe('rehearseTikTok', () => {
 describe('social-tiktok-rehearsal.yml', () => {
   const text = readFileSync(new URL('../../.github/workflows/social-tiktok-rehearsal.yml', import.meta.url), 'utf8');
   const workflow = parse(text);
-  it('starts by hand only, on main only, with no inputs', () => {
-    expect(workflow.on).toEqual({ workflow_dispatch: null });
+  it('starts by hand or once on the day before TikTok starts, on main only, with no inputs', () => {
+    expect(workflow.on).toEqual({ workflow_dispatch: null, schedule: [{ cron: '41 14 21 12 *' }] });
+    const dayBefore = new Date(Date.parse(`${TIKTOK_FIRST_DAY}T00:00:00Z`) - 86_400_000);
+    expect(workflow.on.schedule[0].cron.split(' ').slice(2, 4)).toEqual([String(dayBefore.getUTCDate()), String(dayBefore.getUTCMonth() + 1)]);
     expect(workflow.jobs.rehearse.if).toBe("github.ref == 'refs/heads/main'");
     expect(workflow.jobs.rehearse.environment).toBe('social');
     // The script ends within its own limit, so the job is never cut off without a message.

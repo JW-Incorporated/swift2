@@ -6,6 +6,7 @@
 import { oauth1Header } from './oauth1.mjs';
 import { waitForContainerReady } from './ig-container.mjs';
 import { mediaUrlFor } from './queue.mjs';
+import { tagCaptionLinks } from './caption-links.mjs';
 
 export const GRAPH_VERSION = 'v25.0';
 
@@ -189,7 +190,7 @@ export async function postToX(item, creds, mediaBaseUrl) {
 
   for (const mediaPath of item.media ?? []) assertStillImage(mediaPath, 'X image upload');
 
-  const payload = { text: item.body };
+  const payload = { text: tagCaptionLinks(item.body, 'x') };
   if (item.media?.length) {
     const mediaIds = [];
     for (const [i, mediaPath] of item.media.entries()) {
@@ -266,7 +267,7 @@ export async function postToInstagram(item, creds, mediaBaseUrl, options = {}) {
   const awaitReady = (id) => waitForContainerReady(graphRoot, creds.accessToken, id, options);
 
   if (item.media.length === 1) {
-    const containerId = await createImageContainer(base, creds.accessToken, mediaUrlFor(item.media[0], mediaBaseUrl), item.body, false, item.altText?.[0]);
+    const containerId = await createImageContainer(base, creds.accessToken, mediaUrlFor(item.media[0], mediaBaseUrl), tagCaptionLinks(item.body, 'instagram'), false, item.altText?.[0]);
     await awaitReady(containerId);
     return publishContainer(base, creds.accessToken, containerId);
   }
@@ -288,7 +289,7 @@ export async function postToInstagram(item, creds, mediaBaseUrl, options = {}) {
     body: JSON.stringify({
       media_type: 'CAROUSEL',
       children: childIds,
-      caption: item.body,
+      caption: tagCaptionLinks(item.body, 'instagram'),
       access_token: creds.accessToken,
     }),
   });
@@ -366,7 +367,7 @@ export async function postToFacebookPage(item, creds, mediaBaseUrl) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       url: mediaUrlFor(item.media[0], mediaBaseUrl),
-      caption: item.body,
+      caption: tagCaptionLinks(item.body, 'facebook'),
       access_token: creds.accessToken,
       // docs/social/RULINGS-SOCIAL.md A3/B2 — same alt text as the Instagram post this
       // cross-posts from (image 1 only — the cross-post is always a
