@@ -2,9 +2,33 @@
 
 <!-- ha-format: 2 -->
 
-> **8 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
+> **10 open.** Closed items are in `HUMAN-ACTIONS-DONE.md` — you never need it.
 > To close one: reply `done` (or `skip <why>`) to its card in the project's human-action channel.
 > Anything else you reply is forwarded to a thread on the card.
+
+## #191 🟢 [UPGRADE] Tell us what Instagram's Account Status screen says (~2 min)
+<!-- ha filed=2026-12-17 -->
+
+**Why:** Fable's traffic plan: our Instagram posts reach almost no one. If Instagram has stopped recommending the account, more posting won't help, and this screen is the only place that shows it.
+
+**Steps:**
+1. In the Instagram app on the Long Live account: Profile → ☰ menu → Settings and activity → Account Status.
+2. Screenshot it and send it in chat, or say whether it shows "You can be recommended" for each item.
+
+**Worked if:** we know whether the account can be recommended to non-followers.
+
+## #190 🟢 [UPGRADE] Paste three tracking links into our bios (~5 min)
+<!-- ha filed=2026-12-17 -->
+
+**Why:** Instagram and TikTok captions can't hold clickable links, so the bio link is how those visitors reach the site. A tagged link lets the weekly numbers show which channel sent each visit.
+
+**Steps:**
+1. Instagram app, Long Live account: Edit profile → Links → set the link to `https://www.longlivets.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio`
+2. TikTok app, @long.live.taylor2: Edit profile → Website → `https://www.longlivets.com/?utm_source=tiktok&utm_medium=social&utm_campaign=bio`
+3. If TikTok shows no Website field: Settings and privacy → Account → Switch to Business account, then repeat step 2.
+4. Facebook Page: Edit Page info → Website → `https://www.longlivets.com/?utm_source=facebook&utm_medium=social&utm_campaign=bio`
+
+**Worked if:** tapping each profile's link opens longlivets.com with that link's tag in the address bar.
 
 ## #189 🟡 [DECIDE] #7535 has had no activity for 4 days (~2 min)
 <!-- ha filed=2026-12-15 -->
