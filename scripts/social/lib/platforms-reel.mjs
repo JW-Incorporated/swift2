@@ -18,7 +18,7 @@ import { GRAPH_VERSION, parseResponse, publishContainer, publishFetch } from './
 import { definiteAnswerOrAmbiguous } from './platforms-video.mjs';
 import { waitForContainerReady } from './ig-container.mjs';
 import { mediaUrlFor } from './queue.mjs';
-import { sameCaption } from './reel-item.mjs';
+import { captionMatches, tagCaptionLinks } from './caption-links.mjs';
 import { downloadReel, reelDirectUrl, withReelFile } from './reel-store.mjs';
 import { makeGraph, scrub } from './reply-sources.mjs';
 
@@ -113,7 +113,7 @@ export const instagram = {
   async find(ctx) {
     const { token, user } = igAuth(ctx);
     const data = await listSince(`${user}/media?fields=id,caption,permalink,media_product_type,timestamp`, (m) => m.timestamp, ctx.item, token, 'Instagram');
-    const hit = data.find((m) => m.media_product_type === 'REELS' && sameCaption(m.caption, ctx.item.body));
+    const hit = data.find((m) => m.media_product_type === 'REELS' && captionMatches(m.caption, ctx.item.body, 'instagram'));
     return hit ? { state: 'live', id: hit.id, url: hit.permalink ?? null } : { state: 'absent' };
   },
   /**
@@ -124,7 +124,7 @@ export const instagram = {
   async prepareBy(route, ctx) {
     const { token, user } = igAuth(ctx);
     const source = route === 'upload' ? { upload_type: 'resumable' } : { video_url: await reelDirectUrl(ctx.item) };
-    const body = { media_type: 'REELS', ...source, caption: ctx.item.body, cover_url: ctx.coverUrl ?? mediaUrlFor(ctx.item.media[0]), share_to_feed: true };
+    const body = { media_type: 'REELS', ...source, caption: tagCaptionLinks(ctx.item.body, 'instagram'), cover_url: ctx.coverUrl ?? mediaUrlFor(ctx.item.media[0]), share_to_feed: true };
     const { id, uri } = await graphPost(`${user}/media`, token, body, 'Instagram reel container');
     if (!id) throw new Error('Instagram returned no reel container id');
     if (route === 'upload') await ruploadBytes(uri, token, ctx.bytes);
@@ -168,7 +168,7 @@ export const facebook = {
   missing: missingOf(['IG_ACCESS_TOKEN', 'FB_PAGE_ID']),
   async find(ctx) {
     const data = await listSince(`${ctx.env.FB_PAGE_ID}/video_reels?fields=id,description,status,created_time`, (v) => v.created_time, ctx.item, await pageToken(ctx), 'the Page');
-    const hits = data.filter((v) => sameCaption(v.description, ctx.item.body)).map((v) => ({ id: v.id, state: facebookVideoState(v.status) }));
+    const hits = data.filter((v) => captionMatches(v.description, ctx.item.body, 'facebook')).map((v) => ({ id: v.id, state: facebookVideoState(v.status) }));
     const live = hits.find((h) => h.state === 'live');
     if (live) return { state: 'live', id: live.id, url: fbUrl(live.id) };
     const open = hits.find((h) => h.state === 'unknown');
@@ -188,7 +188,7 @@ export const facebook = {
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ upload_phase: 'finish', video_id: videoId, video_state: 'PUBLISHED', description: ctx.item.body }),
+        body: JSON.stringify({ upload_phase: 'finish', video_id: videoId, video_state: 'PUBLISHED', description: tagCaptionLinks(ctx.item.body, 'facebook') }),
         signal: globalThis.AbortSignal.timeout(READ_MS),
       },
       'Facebook reel finish',

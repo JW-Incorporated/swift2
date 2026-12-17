@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error untyped mjs
-import { fetchCampaignVisits, summarizeCampaignVisits } from './lib/growth-campaign-visits.mjs';
+import { fetchCampaignVisits, summarizeCampaignVisits, summarizeVisitSources } from './lib/growth-campaign-visits.mjs';
 // @ts-expect-error untyped mjs
 import { socialSummary } from './lib/growth-data.mjs';
 
@@ -20,6 +20,26 @@ describe('first-party campaign visits (#4719)', () => {
       { scope: 'utm-visit:mood', call_count: 1 }, { scope: 'clown-chat:u1', call_count: 99 }, { scope: 'utm-visit:bad', call_count: 'x' },
     ]);
     expect(rows).toEqual([{ campaign: 'thread', pageviews: 7, visitors: null }, { campaign: 'mood', pageviews: 1, visitors: null }]);
+  });
+
+  it('reads the channel scope and the old family-only scope together', () => {
+    const rows = [
+      { scope: 'utm-visit:thread:instagram', call_count: 3 }, { scope: 'utm-visit:thread:facebook', call_count: 2 },
+      { scope: 'utm-visit:thread', call_count: 4 }, { scope: 'utm-visit:bio:instagram', call_count: 1 }, { scope: 'clown-chat:u1', call_count: 9 },
+    ];
+    expect(summarizeCampaignVisits(rows)).toEqual([{ campaign: 'thread', pageviews: 9, visitors: null }, { campaign: 'bio', pageviews: 1, visitors: null }]);
+    expect(summarizeVisitSources(rows)).toEqual([{ source: 'instagram', pageviews: 4 }, { source: 'unknown', pageviews: 4 }, { source: 'facebook', pageviews: 2 }]);
+  });
+
+  it('returns visits by channel from the read, and socialSummary passes them on', async () => {
+    const out = await fetchCampaignVisits(fakeDb({ data: [{ scope: 'utm-visit:reel:facebook', call_count: 2 }] }).db, win);
+    expect(out.bySource).toEqual([{ source: 'facebook', pageviews: 2 }]);
+    expect((await fetchCampaignVisits(null, win)).bySource).toBeNull();
+    const w = { startMs: Date.parse('2026-10-03T00:00:00Z'), endMs: Date.parse('2026-10-10T00:00:00Z') };
+    const got = socialSummary([], [], { traffic: null, trafficNote: 'n' }, w, out);
+    expect(got.visitsBySource).toEqual([{ source: 'facebook', pageviews: 2 }]);
+    expect(got.byCampaign.reel).toMatchObject({ pageviews: 2 });
+    expect(socialSummary([], [], { traffic: null, trafficNote: 'n' }, w, null).visitsBySource).toBeNull();
   });
 
   it('queries exactly the 7 UTC days of the window', async () => {
