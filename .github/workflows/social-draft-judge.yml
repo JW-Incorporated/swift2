@@ -350,7 +350,9 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t FILES < "$RUNNER_TEMP/files.txt"
-          if node scripts/social/peer-heads-up.mjs --owner-waits "${FILES[@]}" | grep -q '^owner-waits=true$'; then
+          # Capture first: a crash must fail this step, never read as "nothing waits for the owner".
+          WAITS="$(node scripts/social/peer-heads-up.mjs --owner-waits "${FILES[@]}")"
+          if grep -q '^owner-waits=true$' <<<"$WAITS"; then
             gh workflow run social-approval-notify.yml --repo "$REPO" --ref main -f pr="$PR"
           fi
 
