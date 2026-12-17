@@ -26,12 +26,12 @@ const campaignOf = (item) => (typeof item?.campaign === 'string' && item.campaig
 const LFS_MEDIA_BASE = 'https://media.githubusercontent.com/media';
 
 /**
- * Refs to try on GitHub's public LFS media endpoint: the caller's `ref` (a draft
- * PR's head commit: its new pictures are not on main yet), LFS_MEDIA_REF (the
- * same, set by a workflow), the run commit, then `main`.
+ * Refs to try on GitHub's public LFS media endpoint: LFS_MEDIA_REF (a draft PR's
+ * head commit, set by the workflows that read a draft before merge: its new
+ * pictures are not on main yet), the run commit, then `main`.
  */
-function lfsRefs(ref, env = process.env) {
-  return [...new Set([ref, env.LFS_MEDIA_REF, env.GITHUB_SHA, 'main'].filter(Boolean))];
+function lfsRefs(env = process.env) {
+  return [...new Set([env.LFS_MEDIA_REF, env.GITHUB_SHA, 'main'].filter(Boolean))];
 }
 
 const short = (ref) => (/^[0-9a-f]{40}$/.test(ref) ? ref.slice(0, 7) : ref);
@@ -42,10 +42,10 @@ const short = (ref) => (/^[0-9a-f]{40}$/.test(ref) ? ref.slice(0, 7) : ref);
  * verified against the pointer's sha256 oid and size; a mismatch is never accepted.
  * Returns `{ bytes }`, or `{ tried }` (one line per ref) when no ref yields verified bytes.
  */
-async function fetchLfsObject(mediaPath, pointer, { ref, fetchImpl, attempts, retryDelayMs }) {
+async function fetchLfsObject(mediaPath, pointer, { fetchImpl, attempts, retryDelayMs }) {
   const repo = process.env.GITHUB_REPOSITORY || 'JW-Incorporated/swift2';
   const tried = [];
-  for (const r of lfsRefs(ref)) {
+  for (const r of lfsRefs()) {
     const url = `${LFS_MEDIA_BASE}/${repo}/${r}/apps/web/public${mediaPath}`;
     let outcome = 'no answer';
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
@@ -77,12 +77,11 @@ async function fetchLfsObject(mediaPath, pointer, { ref, fetchImpl, attempts, re
  * same public object the poster itself posts from (mediaUrlFor). Library photos
  * are LFS objects, so that URL serves the pointer text: the pointer is then
  * resolved through GitHub's LFS media endpoint and sha256-verified against its
- * oid. `ref` (optional): the commit the media is committed at, first ref tried
- * (a draft's pictures are only on its PR head). `fallback` (optional, async
+ * oid, trying LFS_MEDIA_REF first (a draft's pictures are only on its PR head). `fallback` (optional, async
  * path => Buffer|null) is tried last. Throws on failure (callers fail closed),
  * naming the cause.
  */
-export async function resolveImageBytes(mediaPath, { root, ref, fetchImpl = globalThis.fetch, fallback, attempts = 3, retryDelayMs = 1500 } = {}) {
+export async function resolveImageBytes(mediaPath, { root, fetchImpl = globalThis.fetch, fallback, attempts = 3, retryDelayMs = 1500 } = {}) {
   let local;
   try {
     local = await readFile(path.join(root, 'apps', 'web', 'public', mediaPath));
@@ -111,7 +110,7 @@ export async function resolveImageBytes(mediaPath, { root, ref, fetchImpl = glob
     if (attempt < attempts) await new Promise((resolve) => setTimeout(resolve, retryDelayMs * attempt));
   }
   if (pointer) {
-    const { bytes, tried } = await fetchLfsObject(mediaPath, pointer, { ref, fetchImpl, attempts, retryDelayMs });
+    const { bytes, tried } = await fetchLfsObject(mediaPath, pointer, { fetchImpl, attempts, retryDelayMs });
     if (bytes) return bytes;
     cause = `it is a Git LFS pointer (sha256 ${pointer.oid.slice(0, 12)}…), not a picture, and GitHub's LFS media endpoint gave no matching picture (${tried.join('; ')})`;
   }

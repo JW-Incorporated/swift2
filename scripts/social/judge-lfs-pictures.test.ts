@@ -3,10 +3,12 @@
 // yet. It must fetch the real picture at the PR head (sha256-checked against
 // the pointer) or refuse naming the pointer as the cause (PRs #7788, #7811).
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { parse } from 'yaml';
 import { judgeItem } from './judge-drafts.mjs';
 import { resolveImageBytes } from './lib/image-ledger.mjs';
 import { judgeStory, storyEvidence } from './lib/story-judge.mjs';
@@ -51,9 +53,10 @@ describe('the judge reads LFS pictures of a draft from its PR head', () => {
     await rm(root, { recursive: true, force: true });
   });
 
-  it('fetches the picture at the given ref first and checks it against the pointer', async () => {
+  it('fetches the picture at LFS_MEDIA_REF first and checks it against the pointer', async () => {
+    vi.stubEnv('LFS_MEDIA_REF', HEAD);
     const { impl, urls } = mediaEndpoint(real);
-    const bytes = await resolveImageBytes(item.media[0], { root, ref: HEAD, fetchImpl: impl, retryDelayMs: 1 });
+    const bytes = await resolveImageBytes(item.media[0], { root, fetchImpl: impl, retryDelayMs: 1 });
     expect(bytes.equals(real)).toBe(true);
     expect(urls).toHaveLength(1);
     expect(urls[0]).toContain(`/${HEAD}/apps/web/public/social/library/stories/`);
@@ -70,12 +73,13 @@ describe('the judge reads LFS pictures of a draft from its PR head', () => {
   });
 
   it('refuses bytes whose size or sha256 differ from the pointer (the type and size checks stay)', async () => {
+    vi.stubEnv('LFS_MEDIA_REF', HEAD);
     const other = Buffer.concat([real, Buffer.from('x')]);
     const { impl } = mediaEndpoint(other);
-    await expect(resolveImageBytes(item.media[0], { root, ref: HEAD, fetchImpl: impl, retryDelayMs: 1 })).rejects.toThrow(/served \d+ bytes, the pointer says \d+/);
+    await expect(resolveImageBytes(item.media[0], { root, fetchImpl: impl, retryDelayMs: 1 })).rejects.toThrow(/served \d+ bytes, the pointer says \d+/);
     const same = Buffer.from(real);
     same[same.length - 3] ^= 0xff;
-    await expect(resolveImageBytes(item.media[0], { root, ref: HEAD, fetchImpl: mediaEndpoint(same).impl, retryDelayMs: 1 })).rejects.toThrow('sha256 differs');
+    await expect(resolveImageBytes(item.media[0], { root, fetchImpl: mediaEndpoint(same).impl, retryDelayMs: 1 })).rejects.toThrow('sha256 differs');
   });
 
   const judge = (claude: ReturnType<typeof vi.fn>) =>
@@ -105,11 +109,17 @@ describe('the judge reads LFS pictures of a draft from its PR head', () => {
   });
 });
 
-describe('every workflow that reads a draft\'s pictures before merge names the PR head', () => {
-  const wf = (name: string) => readFile(path.resolve(import.meta.dirname, '../../.github/workflows', name), 'utf8');
+describe('every step that reads a draft\'s pictures before merge has LFS_MEDIA_REF = the PR head', () => {
+  type Step = { run?: string; env?: Record<string, string> };
+  type Job = { env?: Record<string, string>; steps?: Step[] };
+  const stepsRunning = (name: string, script: string) => {
+    const wf = parse(readFileSync(path.resolve(import.meta.dirname, '../../.github/workflows', name), 'utf8')) as { jobs: Record<string, Job> };
+    return Object.values(wf.jobs).flatMap((job) => (job.steps ?? []).filter((s) => s.run?.includes(`node scripts/social/${script}`)).map((s) => ({ ...job.env, ...s.env }).LFS_MEDIA_REF));
+  };
   it.each([
-    ['social-draft-judge.yml', 'LFS_MEDIA_REF: ${{ needs.resolve.outputs.head_sha }}'],
-    ['social-tree-approve.yml', 'LFS_MEDIA_REF: ${{ steps.pin.outputs.head_sha }}'],
-    ['auto-merge-content.yml', 'LFS_MEDIA_REF: ${{ github.event.pull_request.head.sha }}'],
-  ])('%s', async (name, line) => expect(await wf(name)).toContain(line));
+    ['social-draft-judge.yml', 'judge-drafts.mjs --pass', 2, '${{ needs.resolve.outputs.head_sha }}'],
+    ['social-draft-judge.yml', 'rewrite-drafts.mjs', 1, '${{ needs.resolve.outputs.head_sha }}'],
+    ['social-tree-approve.yml', 'stamp-tree-auto.mjs', 1, '${{ steps.pin.outputs.head_sha }}'],
+    ['auto-merge-content.yml', 'check-drafts.mjs', 1, '${{ github.event.pull_request.head.sha }}'],
+  ])('%s: the steps running %s', (name, script, count, ref) => expect(stepsRunning(name, script)).toEqual(Array(count).fill(ref)));
 });
