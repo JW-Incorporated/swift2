@@ -301,6 +301,10 @@ jobs:
 
       - name: Run draft quality checks
         if: steps.files.outputs.has_drafts == 'true'
+        env:
+          # The raw API above serves a Git LFS picture as its pointer; lib/image-ledger.mjs fetches the
+          # picture itself, sha256-checked, at the PR head (it is not on main yet). Data only.
+          LFS_MEDIA_REF: ${{ github.event.pull_request.head.sha }}
         run: node scripts/social/check-drafts.mjs --manifest /tmp/queue-files.json
 
   # ── guard-code (P0 fix #1972, 2026-08-12) ────────────────────────────────
