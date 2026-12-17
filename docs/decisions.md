@@ -7,6 +7,27 @@ Format: date, decision, why, alternatives considered, who approved.
 
 ---
 
+## 2026-12-17 — Thursday learning loop: measured weekly, Fable decides social changes alone, inside bounds in code
+
+**Decision (the owner, in chat, 2026-12-17): "I want it measured weekly, and I want some sort of learning feedback loop via fable weekly, ideally on Thursdays." He approved Fable's design the same day.**
+
+`routine-fable-thursday-learning.yml`, Thursdays 14:07 UTC. Freshness comes from Actions, judgment from the routine.
+
+- **Measured.** A plain job writes `social/metrics/weekly/<week>.json` (`scripts/social/learning/collect.mjs`): site visits from social by channel (the first-party counter; a total until it records the channel), site visitors, pageviews, referrers and search pageviews (`growth-data.mjs`), per piece reach, views, watch, 3-second share, shares, saves and follows (`growth-snapshot.yml`'s records), followers per channel, the pipeline (made, passed, approved, posted: `week-funnel.mjs`), and group counts pushed from the PC. `null` is not measured, never zero; a PC that sent nothing shows "no data". A second plain job posts the numbers, and an optional "best 3 / worst 3", to Tree's channel through the weekly brief's webhook. It needs only the numbers, so it goes out when Fable fails.
+- **Fable decides alone**, at most 3 changes a week, each with the number it should move and a check date; "no signal yet" is a valid answer. It may change lessons, strategy-params taste and counts under ceilings, per-channel piece counts, hook and topic priorities, one experiment, and file up to 3 build tickets. It may nudge one reel slot only while Sunday's mix rule says "not enough data"; `mix.json` stays with the Sunday step and `growth-strategy.md` with the Sunday review (one writer per file).
+- **It may not touch** `docs/social/guardrails.md` or its checks, switches, spend, channels or accounts, replies and DMs, groups beyond advice, owner-only reels, the approval stamp or the veto window, site code, or its own bounds.
+- **The bounds live in code** (`scripts/social/learning/bounds.mjs`), never in the prompt. A plain job checks every decision there and writes only `social/lessons.md`, `social/strategy-params.json` and `social/learning/**`, as one auto-merging PR. Over a cap, the whole file is refused: code never picks.
+- **What replaces the owner's yes/no:** his vetoes (each one a lesson, quoted word for word), the Opus reviewer's rejections, a blind Fable re-judge of up to 10 posted pieces (each disagreement with the Opus judge becomes a lesson and a line of one calibration ticket), and audience numbers once a format has 5 pieces with 50 views each.
+- **Monday Tree** treats Thursday's decisions as binding. **Sunday Marjorie** stays the whole-business review and stops tuning social. (Her review runs on Opus, `claude-opus-5-5`; older docs called it Fable.)
+- **Schedule.** The first run, Thursday 2026-12-31, is report-only: no PR, no ticket. Apply is allowed from 2027-01-07. Both dates are constants in `bounds.mjs`.
+- **Model.** `claude-fable-5-2`, switchable to the proven `claude-fable-5` on a manual run; $12 cap, read-only tools, no write token.
+
+Alternatives: keeping the owner's ✅/❌ as the learning signal (he no longer approves posts, 2026-12-17 entry below); letting Sunday's review tune social too (two writers per file, and one deep run a week cannot both run the business and judge every post). Approved by: the owner.
+
+Going back: delete the workflow; the files it wrote are ordinary repo files that Tree and Marjorie can edit as before.
+
+---
+
 ## 2026-12-17 — Posts go out automatically, gated by an Opus peer review
 
 **Decision (the owner, in chat, 2026-12-17, final): "I want to eliminate the approval loop and just have posts go out automatically, but I want to add a peer-review via opus to ensure that posts are: 1. not duplicates, 2. engaging content, 3. have the 'voice of a swifty'".**
