@@ -25,7 +25,15 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 104
+Stories: 102
+
+## Reevaluation Needed for Taylor Swift's 24-Hour Holiday Merch Drops
+
+- first seen: 2026-12-17 08:28 UTC | category: business | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: An article from The Straits Times discusses the need to reconsider Taylor Swift's 24-hour holiday merchandise drops. It highlights potential issues related to the merchandising strategy.
+- sources:
+  - [unverified] The Straits Times — https://www.straitstimes.com/life/entertainment/taylor-swifts-24-hour-holiday-merch-drops-need-a-rethink
 
 ## Taylor Swift Shows Off Micro Minidress Styled with Aquazzura Heels
 
@@ -861,27 +869,3 @@ Stories: 104
   - [established] Billboard — https://www.billboard.com/music/pop/taylor-swift-celebrates-37th-birthday-throwback-pic-message-1236405823/
   - [unverified] JubileeCast — https://www.jubileecast.com/articles/41851/20261214/taylor-swift-celebrates-37th-birthday-with-rare-childhood-photo-and-a-message-to-fans.htm
   - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/articles/taylor-swift-celebrates-37th-birthday-010531120.html
-
-## Taylor Swift Attends CMA Awards After 13-Year Hiatus
-
-- first seen: 2026-12-14 07:47 UTC | category: sighting | importance: 8
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift makes her return to the Country Music Association Awards after an absence of 13 years. This appearance marks a significant moment in her career as she reconnects with the country music community.
-- sources:
-  - [unverified] The Miami Hurricane — https://themiamihurricane.com/2026/12/13/taylor-swift-returns-to-the-cma-awards-after-13-years/
-
-## Taylor Swift Marks 37th Birthday in Shimmering Blue Dress
-
-- first seen: 2026-12-14 07:47 UTC | category: fashion | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift is celebrated her 37th birthday wearing a shimmering blue minidress paired with a statement white coat.
-- sources:
-  - [unverified] HELLO! — https://www.hellomagazine.com/us/940648/taylor-swift-is-glowing-in-flowing-blue-dress-as-she-steps-out-for-her-37th-birthday-party/
-
-## Blake Lively Responds to Taylor Swift's Public Incident Amid Rumors
-
-- first seen: 2026-12-14 07:47 UTC | category: relationship | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Blake Lively has reacted to the recent public incident involving Taylor Swift, amid speculation regarding her involvement. The situation has garnered attention due to the nature of the rumors surrounding their relationship.
-- sources:
-  - [unverified] Heatworld — https://heatworld.com/celebrity/news/blake-livelys-surprising-reaction-to-taylor-swifts-public-humiliation-and-the-rumours-she-was-behind-it/
