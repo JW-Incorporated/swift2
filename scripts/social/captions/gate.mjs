@@ -23,6 +23,8 @@ const STOCK = [
   /what did you open|where would you start|how many tabs|who (?:else )?remembers|where were you|which (?:one|look|era|story) is your(?:s| fav)|what(?:'s| is) your fav|thoughts\?|agree\?|let me know|in the comments|comment below|drop (?:your|a)|tag (?:a|your|the)|share this|send this|save this|link in bio|swipe|follow (?:us|for)|check out|dive in|dig in/i,
   /(?:that'?s|this is) (?:the whole|what|why|how) \w+ (?:is|was|means)|the rest is history|and the rest|a reminder that|here'?s (?:the|your) reminder|let that sink in|say it with me|read that again/i,
 ];
+/** A line about the post itself ("the word i love most on the Fearless slide", "in this video"): talk about the thing. */
+const META = /\b(?:this|that) (?:video|film|reel|clip|post|carousel|edit)\b|\b(?:the|this|that|each|every|first|last|next)(?: [\w'-]+)? slides?\b|\bon (?:the )?screen\b|\bin (?:the|this) (?:video|reel|clip|post)\b/i;
 /** The account is a fan and no person: it has opinions and no past, no family and no diary. */
 const BIOGRAPHY = [
   /\b(?:i|we) (?:was|were|went|saw|bought|cried|screamed|got|found|watched|made|typed|searched|spent|lost|woke|wore|drove|paid|stood|sang|grew|met|knew|had (?:a|the|my|tickets)|remember|used to)\b/i,
@@ -187,6 +189,7 @@ export async function captionFaults({ lines }, { brief, archive, recent = [], po
     ...seenFaults(lines, brief),
     ...factFaults(text, brief, archive),
     ...STOCK.flatMap((re) => re.exec(text) ?? []).slice(0, 2).map((hit) => `stock phrase: "${hit}"`),
+    ...[META.exec(text)?.[0]].filter(Boolean).map((hit) => `"${hit}" talks about the post itself: say something about the thing it shows`),
     ...BIOGRAPHY.flatMap((re) => re.exec(text)?.[0] ?? []).filter((hit) => !inTitle(hit, brief)).slice(0, 1).map((hit) => `"${hit}" invents a life for the account: an opinion, no memory`),
     ...(topic ? [`it touches what we leave alone: ${topic}`] : []),
     ...bannedIn(text),

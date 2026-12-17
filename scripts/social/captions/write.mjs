@@ -54,6 +54,7 @@ NEVER:
 - lyrics, or a twist on one, with or without quotation marks. Song and album titles are fine.
 - speaking as Taylor; love life, health, politics, old quarrels.
 - "not just X", "it isn't X, it's Y", a wise closing line, "the way she...", "not me ...ing", "iconic", "rent free", "hits different", "i can't stop thinking about", "core memory", "fight me", "prove it", "doing a lot of work", "no questions", "tag a friend".
+- lines about the post itself: "in this video", "this reel", "on the Fearless slide", "the word i love most on the slide", "on screen". The viewer is looking at it already; talk about the thing it shows.
 - hashtags, links, the name of the site, "swipe", "link in bio", long dashes. The label that fans made this and the tags are added later.
 - news that a story calls reported, told as settled: then name the outlet in passing ("via vogue"), never "reportedly" and never "vogue says". Better take another story.
 

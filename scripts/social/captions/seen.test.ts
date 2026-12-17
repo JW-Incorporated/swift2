@@ -23,14 +23,14 @@ const read = async ([id]: string[]) => `STORY ${id}:\n${TEXTS[id]}`;
 /** The film of PR #7785 as it was cut: her photo, the page it opens, the photo and the card of another story, the end. */
 const FILM = [
   { at: 0, until: 2, shows: 'a photo, edge to edge', stories: [SHORTS], words: ['bring back the high-waisted shorts'] },
-  { at: 2, until: 5, shows: 'the photo of a story, edge to edge', stories: [TOUR], picture: 'Performing on the tour in a ball gown on a staircase.', words: ['you zoomed in, right?'] },
+  { at: 2, until: 5, shows: 'the photo of a story, edge to edge', stories: [TOUR], picture: 'Performing on the tour in a ball gown on a staircase.', words: ['zoom in on the details'] },
   { at: 5, until: 6, shows: 'the card of a story: its headline', stories: [TOUR] },
   { at: 6, until: 9, shows: 'the page of a story, opening', stories: [SHORTS], words: ['the details, though'] },
-  { at: 9, until: 12, shows: 'the page of an era', words: ['did i get it right?', 'longlivets.com', 'made by fans'] },
+  { at: 9, until: 12, shows: 'the page of an era', words: ['the whole era, in order', 'longlivets.com', 'made by fans'] },
 ];
 const cut = (over: object = {}) => ({
   mediaKind: 'reel', reelId: 'site-era-speak-now-2026-12-16', format: 'site-cut', scheduledAt: '2026-12-16T20:00:00Z', madeWith: { structure: 'era', eras: ['speak-now'] },
-  onScreenText: ['bring back the high-waisted shorts', 'you zoomed in, right?', 'the details, though', 'did i get it right?', 'longlivets.com', 'made by fans'],
+  onScreenText: ['bring back the high-waisted shorts', 'zoom in on the details', 'the details, though', 'the whole era, in order', 'longlivets.com', 'made by fans'],
   sources: [TOUR, SHORTS], film: FILM, ...over,
 });
 const briefFor = (item: object) => briefOf(item as never, { read } as never) as Promise<Loose>;
@@ -53,7 +53,7 @@ describe('what the viewer sees', () => {
   });
 
   it('the planner\'s own words and the era\'s name on screen are no detail', async () => {
-    const frame = lines(['you zoomed in on speak now and so did i', 'She played Mean on a banjo in a cream lace dress']);
+    const frame = lines(['zoom in on speak now, the whole era in order', 'She played Mean on a banjo in a cream lace dress']);
     expect(await faultsOf(cut(), frame)).toMatch(/never sees/);
   });
 
@@ -86,6 +86,12 @@ describe('what the viewer sees', () => {
     expect(await say(lines(['13 wooden buttons and every one of them a choice', 'had 13 wooden buttons']))).toMatch(/never sees/);
     expect(await say(lines(['the moss green sweater is the whole season', 'the moss green sweater']))).not.toMatch(/never sees/);
   });
+});
+
+it('refuses a line about the post itself, and keeps the music video of a song', async () => {
+  for (const meta of ['the word i love most on the Fearless slide is non-consecutive', 'high-waisted shorts in this video are the whole point', 'the shorts on screen are a whole mood'])
+    expect(await faultsOf(cut(), lines([meta, 'Both Jingle Balls that December saw the shorts again']))).toMatch(/talks about the post itself/);
+  expect(await faultsOf(cut(), lines(['high-waisted shorts at both jingle balls, in december', 'Both Jingle Balls that December saw the shorts again']))).not.toMatch(/post itself/);
 });
 
 describe('the shots of a planned reel', () => {
