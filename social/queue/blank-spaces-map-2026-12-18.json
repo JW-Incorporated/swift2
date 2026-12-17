@@ -65,5 +65,17 @@
       "bodyHash": "sha256:740165aa7722223c4c8a6a24c29b33ce31d5ee6bf92d67939729c8e8d1540b94",
       "sig": "409a38f01daf09563304dc4d5eca5cb3dbc268ab971564eb9c0e2afd7d3c3fcb"
     }
+  },
+  "approval": {
+    "v": 5,
+    "kind": "reel-video",
+    "video": "b2337bbda8014f420a13b12672d2765da5ae2113251f333f7232254f795c6e5d",
+    "by": "discord:338508192755482626",
+    "at": "2026-12-17T16:47:10.184Z",
+    "pr": 7830,
+    "sha": "cdc8063bb7d9a88dc4bfb76a2f449f9758769963",
+    "message": "1582914536296677449",
+    "contentHash": "sha256:f09195430af9764e1800471913a6c3c3794e2913f3e8abf80aa95c26681ad4de",
+    "sig": "hmac-sha256:b32d03aee837c266ecb447241ce4e92ecf96e71e32533b113fd94724fbea7611"
   }
 }
