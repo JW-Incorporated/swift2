@@ -42,6 +42,18 @@ it('does not cover another track', () => {
   expect(check('blank-spaces-rel-alwyn', (r) => void (r.track = 'shed'))).toMatch(/plays shed/);
 });
 
+describe('a tall photo shown whole', () => {
+  it('reaches the scene where the series asks for it, and nowhere else', () => {
+    expect(seriesReel('blank-spaces-rel-jonas').scenes.hook.whole).toBe(true);
+    expect(seriesReel('blank-spaces-rel-lautner').scenes.hook.whole).toBe(true);
+    expect(seriesReel('blank-spaces-rel-kelce').scenes.hook.whole).toBeUndefined();
+  });
+
+  it('is a yes or a no', () => {
+    expect(check('blank-spaces-rel-jonas', (r) => void (r.scenes.hook.whole = 'yes'))).toMatch(/whole is "yes", must be true or false/);
+  });
+});
+
 describe('another photo of a story', () => {
   it('is one of its own photos in our library, never the one its card shows', async () => {
     const { moments } = await loadTree('supabase/seed');

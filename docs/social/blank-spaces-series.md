@@ -50,14 +50,23 @@ stretch has the same shape: how long, and what she made or released in it.
   the line with his name, a story its words stand on, or two of the stories it shows. A
   new render has a new hash: add it to `films`.
 - Music is a piece of the bank (`reel-studio.md`), never the one the reel before played.
+- `rel-kelce` has not ended. Its length is counted to the day of the render ("3 years so
+  far"), and no word on screen may call it over: `forever`, `always`, `ended`, `finished`,
+  `for good` and the like are refused in a reel that opens a chapter with no end.
+- `single-2010` has no length on screen: what came out in it, and that Gyllenhaal is next.
+- A story's other photo is shown by its library id (`picture`), never by changing the
+  story's card. A tall photo may be shown whole (`whole: true`), so the card's crop does
+  not cut off her face; a wide one is not, since the card would leave a gap under it.
 
 ## Hook photos the archive lacks
 
 Checked on 2026-12-14: every photo of a story that may be shown, up to six months
 around the chapter, at its largest size.
 
-- **None of her:** rel-jonas, rel-hiddleston.
-- **Only with print on it, or a stage from afar:** single-2008, rel-lautner, rel-mayer.
+- **None of her:** rel-hiddleston. (rel-jonas: the 2008 VMAs press photo, added to
+  "Fearless arrives" as its second picture, 2026-12-16.)
+- **Only with print on it, or a stage from afar:** single-2008 (the 2008 AMAs press photo
+  is being added), rel-lautner (the 2009 VMAs gown, print behind her, shown whole).
 - **Only from afar, or from months before:** single-2012, rel-styles.
 
 These need a photo added to the archive before their reel is made.
@@ -82,12 +91,12 @@ planner does not call it yet. An id without an entry in `SERIES` cannot be rende
 | 3 | rel-harris | yes | 3 |
 | 4 | rel-hiddleston | | 9 |
 | 5 | rel-alwyn | yes | 6 |
-| 6 | single-2023 | | 14 |
-| 7 | rel-kelce | | 15 |
-| 8 | rel-jonas | | 13 |
+| 6 | single-2023 | yes | 14 |
+| 7 | rel-kelce | yes | 15 |
+| 8 | rel-jonas | yes | 13 |
 | 9 | single-2008 | | 5 |
 | 10 | rel-lautner | | 11 |
-| 11 | single-2010 | | 2 |
+| 11 | single-2010 | yes | 2 |
 | 12 | single-2012 | | 7 |
 | 13 | rel-styles | | 4 |
 | 14 | single-2013 | | the old teaser |

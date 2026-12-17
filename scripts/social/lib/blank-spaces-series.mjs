@@ -68,7 +68,7 @@ const LAUTNER_SOURCES = [
  * at. `zoom`: how large the site is shown, so that the open card still fits the safe area. `track`, `seed`: its
  * music. `accent`, `ink`: the era's colour and the dark ground behind the words. `grade`: how much brighter
  * than on the page the site is shown, 1.5 without it.
- * `photos`: pictures of her, by story, with where the camera looks; `picture` names another photo of that story in our library, shown in place of the card's own. `hook` (two lines of thought), `bar`, `card`,
+ * `photos`: pictures of her, by story, with where the camera looks; `picture` names another photo of that story in our library, shown in place of the card's own; `whole` shows the photo uncut, where the card crops it. `hook` (two lines of thought), `bar`, `card`,
  * `turn`, `crumb`: the words, each `{ lines, size?, claims? }`. `next`: the chapter the crumb speaks of, the one
  * that follows on the bar; null where that one has no reel, or this is the last on the bar, and the crumb speaks of the bar.
  * `sources`: what stands behind the dates of a chapter the site gives no source for.
@@ -255,7 +255,7 @@ export const SERIES = Object.freeze({
       hook: { era: 'ttpd', item: 'vault-ttpd-show-100-at-anfield-and-the-news-the-tour-will-end', x: 0.5, y: 0.3 },
       turn: [
         { era: 'ttpd', item: 'vault-ttpd-the-first-tour-ever-to-gross-2-billion' },
-        { era: 'tloas', item: 'vault-tloas-the-life-of-a-showgirl-released', x: 0.56, y: 0.12 },
+        { era: 'tloas', item: 'vault-tloas-a-record-setting-debut', x: 0.4, y: 0.4 },
       ],
       crumb: { era: 'tloas', item: 'vault-tloas-all-58-of-taylors-music-videos-land-on-spotify-eras-play-pau', x: 0.5, y: 0.3 },
     },
@@ -269,7 +269,7 @@ export const SERIES = Object.freeze({
         { name: 'WSJ. Magazine', url: 'https://www.wsj.com/style/travis-kelce-interview-taylor-swift-chiefs-9d7943ac', says: 'his own words, November 2023: they are together' },
         { name: 'TODAY', url: 'https://www.today.com/popculture/travis-kelce-dating-taylor-swift-wsj-magazine-rcna125990', says: 'the same interview' },
       ] },
-    films: [],
+    films: ['224e10e4914332b38e9d5b767a8418448e7a70a7f3e0eee6d2e1c81213d3122b'],
     retired: [],
   },
   'blank-spaces-single-2008': {
@@ -312,19 +312,14 @@ export const SERIES = Object.freeze({
     accent: '#e9d9a8',
     ink: '40,20,20',
     photos: {
-      hook: { era: 'fearless', item: 'vault-fearless-a-silver-sequined-gown-worn-into-an-interruption-no-one-saw-', x: 0.48, y: 0.09, zoom: 1.25 },
-      turn: { era: 'speak-now', item: 'vault-speak-now-mean-answers-a-critic', x: 0.5, y: 0.3 },
+      hook: { era: 'fearless', item: 'vault-fearless-a-silver-sequined-gown-worn-into-an-interruption-no-one-saw-', whole: true, x: 0.48, y: 0.12, zoom: 1.5 },
+      turn: { era: 'speak-now', item: 'vault-speak-now-her-first-entertainer-of-the-year-at-the-acms', x: 0.55, y: 0.3 },
     },
     hook: [{ lines: ['*3* *months*', 'in the fall.'], claims: [{ says: '3 months', chapter: 'rel-lautner', fact: 'months' }] }],
     bar: { lines: ['Taylor Lautner,', '*to* *scale.*'] },
     card: { lines: ['*One* song filed here.'], size: 92, claims: [{ says: 'One song', chapter: 'rel-lautner', fact: 'songs' }] },
     turn: {
-      lines: ['On *Speak* *Now*:', 'a *million* in a *week.*'],
-      size: 92,
-      claims: [
-        { says: 'million', story: 'vault-speak-now-speak-now-sells-over-a-million-copies-in-a-single-week', field: 'title' },
-        { says: 'week', story: 'vault-speak-now-speak-now-sells-over-a-million-copies-in-a-single-week', field: 'title' },
-      ],
+      lines: ['It ended up', 'on *Speak* *Now.*'],
     },
     // "Speak Now arrives, no co-writers allowed": the site's story of the album.
     crumb: { lines: ['Every song on it,', 'written *alone.*'], size: 106 },
@@ -359,7 +354,7 @@ export const SERIES = Object.freeze({
       'single-2010': SERIES_SOURCES_GYLLENHAAL,
       'rel-gyllenhaal': SERIES_SOURCES_GYLLENHAAL,
     },
-    films: [],
+    films: ['0a01a83fa27ce9a3fda9bfac10dc5b9eec8a7b35176dd12e24ac4f3a1a125361'],
     retired: [],
   },
   'blank-spaces-rel-jonas': {
@@ -374,8 +369,8 @@ export const SERIES = Object.freeze({
     ink: '40,10,30',
     photos: {
       // The card keeps the album cover; the film shows the red-carpet photo of the same story.
-      hook: { era: 'fearless', item: 'vault-fearless-fearless-arrives-and-debuts-at-no-1-on-the-billboard-200', picture: 'site-fearless-748fe470f5', x: 0.5, y: 0.17, zoom: 1.6 },
-      turn: { era: 'debut', item: 'vault-debut-an-all-day-meet-and-greet-marathon-at-cma-fests-fan-fair', x: 0.5, y: 0.35 },
+      hook: { era: 'fearless', item: 'vault-fearless-fearless-arrives-and-debuts-at-no-1-on-the-billboard-200', picture: 'site-fearless-748fe470f5', whole: true, x: 0.5, y: 0.17, zoom: 1.5 },
+      turn: { era: 'fearless', item: 'vault-fearless-fearless-arrives-and-debuts-at-no-1-on-the-billboard-200', x: 0.5, y: 0.3 },
     },
     hook: [{ lines: ['*3* *months*', 'in the summer.'], claims: [{ says: '3 months', chapter: 'rel-jonas', fact: 'months' }] }],
     bar: { lines: ['Joe Jonas,', '*to* *scale.*'] },
@@ -387,7 +382,7 @@ export const SERIES = Object.freeze({
     // As the site's own card counts it: October to September.
     crumb: { lines: ['Next on the bar:', '*11* months single.'], size: 106, claims: [{ says: '11 months', chapter: 'single-2008', fact: 'calendar' }] },
     sources: { 'rel-jonas': JONAS_SOURCES, 'single-2008': [...JONAS_SOURCES, ...LAUTNER_SOURCES] },
-    films: [],
+    films: ['7689d355541ebddd107541e41ad39c4500b2ab14195c60428a7916ce3b2df5dc'],
     retired: [],
   },
 });

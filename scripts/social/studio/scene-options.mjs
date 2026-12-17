@@ -28,7 +28,7 @@ export const OPTIONS = {
   'era-tile': [{ era }, { scale, label: flag }],
   'story-card': [
     { era, item: id },
-    { crossEra: reason, drift: px, seconds, scale, alone: flag, middle: flag, picture: id, sharp: number(1, 3) },
+    { crossEra: reason, drift: px, seconds, scale, alone: flag, middle: flag, picture: id, whole: flag, sharp: number(1, 3) },
   ],
   'story-open': [
     { era, item: id },
