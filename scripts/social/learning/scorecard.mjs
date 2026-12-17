@@ -23,9 +23,10 @@ function sum(pieces, key) {
 export function renderScorecard(w) {
   const lines = [`**Thursday numbers, ${w.week}** (${w.window.start.slice(0, 10)} to ${w.window.end.slice(0, 10)}, before the end day)`];
   const v = w.visits;
-  const split = v.byChannel ? ` (${Object.entries(v.byChannel).sort((a, b) => b[1] - a[1]).map(([c, x]) => `${CHANNEL_NAMES[c] ?? c} ${x}`).join(', ')})` : '';
+  const hasSplit = v.byChannel && Object.keys(v.byChannel).length > 0;
+  const split = hasSplit ? ` (${Object.entries(v.byChannel).sort((a, b) => b[1] - a[1]).map(([c, x]) => `${CHANNEL_NAMES[c] ?? c} ${x}`).join(', ')})` : '';
   lines.push(`Site visits from social: **${n(v.total)}**${split}`);
-  if (!v.byChannel && v.total !== null) lines.push('- not split by channel yet');
+  if (!hasSplit && v.total !== null) lines.push('- not split by channel yet');
   if (v.total === null && v.note) lines.push(`- ${plain(v.note, 160)}`);
   const s = w.site;
   if (s.visitors === null && s.pageviews === null) lines.push(`Site: not measured (${plain(s.note, 120)})`);

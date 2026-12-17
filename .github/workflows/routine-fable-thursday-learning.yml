@@ -22,7 +22,9 @@
 #             grant; check-routine-workflows.mjs) cannot be lowered for this job alone.
 #             So the run denies the tools that write to GitHub (`gh issue`/`gh pr`
 #             writes, `gh api`, `curl`) in disallowed_tools, and the prompt forbids
-#             filing. Tickets are filed only by apply, inside its cap of 3.
+#             filing. Best effort and unproven: the template passes disallowed_tools as
+#             one quoted string, and a determined agent can still reach GH_TOKEN. Same
+#             exposure as the sibling routines. Tickets are filed only by apply (cap 3).
 #   apply     plain, checkout pinned to main: checks the decisions against the bounds
 #             kept in code (never in the prompt), writes only social/lessons.md,
 #             social/strategy-params.json and social/learning/**, opens one
