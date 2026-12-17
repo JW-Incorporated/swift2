@@ -25,7 +25,32 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 96
+Stories: 99
+
+## Rumors Arise Regarding Taylor Swift and Jason Isbell
+
+- first seen: 2026-12-17 18:22 UTC | category: relationship | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: A news piece discusses emerging rumors about Taylor Swift and Jason Isbell, but details are limited. The nature of these rumors remains unspecified, leaving fans curious about any potential connection.
+- sources:
+  - [unverified] - Saving Country Music — https://savingcountrymusic.com/on-these-taylor-swift-jason-isbell-rumors/?utm_source=rss&utm_medium=rss&utm_campaign=on-these-taylor-swift-jason-isbell-rumors
+
+## New Taylor Swift Book Features Hidden Easter Eggs
+
+- first seen: 2026-12-17 18:22 UTC | category: music | importance: 5
+- verification_status: corroborated | source_count: 2
+- summary: A new book styled like 'Where’s Waldo?' includes numerous Easter eggs related to Taylor Swift. Fans of her work can enjoy the challenge of finding these hidden details throughout the book.
+- sources:
+  - [unverified] K-Jewel 99.3 FM — https://www.kjwl.com/2026/12/17/the-easter-eggs-are-everywhere-in-this-taylor-swift-wheres-waldo-style-book/
+  - [unverified] Yahoo — https://shopping.yahoo.com/gift-ideas/articles/easter-eggs-everywhere-taylor-swift-175004882.html
+
+## Taylor Swift and Brittany Mahomes Share Similar Detail at Party
+
+- first seen: 2026-12-17 18:22 UTC | category: fashion | importance: 5
+- verification_status: rumor | source_count: 1
+- summary: At a recent Chiefs Christmas Party, Taylor Swift and Brittany Mahomes were noted for having one small detail in common. The event drew attention for their fashion choices.
+- sources:
+  - [unverified] Yahoo — https://www.yahoo.com/entertainment/celebrity/fashion/articles/taylor-swift-brittany-mahomes-had-174546349.html
 
 ## Taylor Swift’s Odds for Oscars Nomination Discussed
 
@@ -102,11 +127,12 @@ Stories: 96
 ## Taylor Swift's Former Mansion Sells for $6.9 Million
 
 - first seen: 2026-12-17 12:33 UTC | category: business | importance: 5
-- verification_status: corroborated | source_count: 2
+- verification_status: corroborated | source_count: 3
 - summary: A mansion in Beverly Hills where Taylor Swift recorded an iconic album has been sold for $6.9 million. The property holds significance in her music career.
 - sources:
   - [unverified] Daily Mail — https://www.dailymail.com/tvshowbiz/article-16375807/taylor-swift-former-beverly-hills-mansion-iconic-album-sold.html
   - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/17/taylor-swift-s-former-mansion-where-she-recorded-her-iconic-1989-album-sells-in-record-time-for-6-9-million.html
+  - [unverified] Yahoo Lifestyle Canada — https://ca.style.yahoo.com/karlie-kloss-shows-off-maroon-173612188.html
 
 ## Taylor Swift Confirms Pregnancy Through Unexpected Announcement
 
