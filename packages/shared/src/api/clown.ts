@@ -68,6 +68,8 @@ export interface ClownRetrievedItem {
   status: ClownItemStatus;
   date: string;
   sources: ClownItemSource[];
+  /** A live news item, not a vault story: its `reported` only means an outlet published it. */
+  live?: true;
 }
 
 export interface ClownAnswer {
@@ -107,6 +109,7 @@ export function isClownRetrievedItem(value: unknown): value is ClownRetrievedIte
     typeof value.detail === 'string' &&
     typeof value.date === 'string' &&
     (CLOWN_ITEM_STATUSES as readonly unknown[]).includes(value.status) &&
+    (value.live === undefined || value.live === true) &&
     Array.isArray(value.sources) &&
     value.sources.every(isClownItemSource)
   );
