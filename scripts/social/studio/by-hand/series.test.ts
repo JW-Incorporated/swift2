@@ -31,7 +31,7 @@ describe.each(ids)('%s', (id) => {
   it.each<[string, (reel: Reel) => void, RegExp]>([
     ['another word', (r) => void (r.text[0].lines = ['Hello']), /its words are not/],
     ['another chapter', (r) => void (r.scenes.chapter.chapter = 'rel-kennedy'), /opens rel-kennedy/],
-    ['the chapter the crumb speaks of', (r) => void (r.scenes.chapter.chapter = SERIES[id as keyof typeof SERIES].next), /scene "chapter" opens/],
+    ['the chapter the crumb speaks of', (r) => void (r.scenes.chapter.chapter = SERIES[id as keyof typeof SERIES].next ?? 'rel-mayer'), /scene "chapter" opens/],
     ['another photo', (r) => void (r.scenes.hook.item = 'vault-1989-1989-becomes-her-third-million-copy-opening-week'), /scene "hook" shows/],
     ['another seed', (r) => void (r.seed = 3), /plays /],
     ['another photo of the story', (r) => void (r.scenes.hook.picture = 'site-fearless-7ce5a7e000'), /shows the photo site-fearless-7ce5a7e000/],
@@ -87,7 +87,11 @@ it('shows every stretch at one size, and speaks last of the one that follows it 
   };
   for (const id of ids) expect(size(id)).toBeCloseTo(size(ids[0]!));
   const bar = [...archive.chapters.values()].sort((a, b) => a.start.localeCompare(b.start)).map(({ id }) => id);
-  for (const { chapter, next } of Object.values(SERIES)) expect(bar[bar.indexOf(chapter) + 1]).toBe(next);
+  const made = new Set(SERIES_ORDER.map(({ chapter }) => chapter));
+  for (const { chapter, next } of Object.values(SERIES)) {
+    const after = bar[bar.indexOf(chapter) + 1];
+    expect(next).toBe(after && made.has(after) ? after : null);
+  }
 });
 
 it('counts months, years, songs and albums itself', () => {
@@ -95,6 +99,16 @@ it('counts months, years, songs and albums itself', () => {
   const longer = new Map(archive.chapters).set('rel-harris', { ...months, end: '2016-09-01' } as never);
   const found = reelFindings(seriesReel('blank-spaces-rel-harris'), { ...archive, chapters: longer }, { byHand: true });
   expect(found.join()).toMatch(/15 months/);
+});
+
+it('counts a chapter that has not ended to the day, and never as if it had', () => {
+  const later = { ...archive, today: '2027-09-24' } as never;
+  expect(reelFindings(seriesReel('blank-spaces-rel-kelce'), later, { byHand: true }).join()).toMatch(/rel-kelce has 4 years/);
+  const before = { ...archive, today: '2026-09-23' } as never;
+  expect(reelFindings(seriesReel('blank-spaces-rel-kelce'), before, { byHand: true }).join()).toMatch(/rel-kelce has 2 years/);
+  for (const words of ['Together forever.', 'It ended well.', 'For good, now.'])
+    expect(check('blank-spaces-rel-kelce', (r) => void (r.text.at(-3).lines = [words]))).toMatch(/of a chapter that has not ended/);
+  expect(check('blank-spaces-rel-harris', (r) => void (r.text.at(-3).lines = ['It ended well.']))).not.toMatch(/has not ended/);
 });
 
 it('says the fake name on a story of the archive that calls it one', () => {
@@ -122,7 +136,8 @@ it('never opens the two chapters the owner left out, and no reel plays what the 
 it('knows what a queued reel of the series plays, by its name', () => {
   expect(seriesTrack('blank-spaces-2026-12-21')).toBe(OWNER_ONLY_REELS['blank-spaces'].track);
   expect(seriesTrack('blank-spaces-rel-harris-v3')).toBe(SERIES['blank-spaces-rel-harris'].track);
-  expect(seriesTrack('blank-spaces-single-2010')).toBeUndefined();
+  const planned = SERIES_ORDER.find(({ id }) => id !== 'blank-spaces' && !Object.hasOwn(SERIES, id));
+  if (planned) expect(seriesTrack(planned.id)).toBeUndefined();
   expect(seriesTrack('site-search-1989-2026-12-14')).toBeUndefined();
 });
 

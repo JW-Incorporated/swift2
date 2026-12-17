@@ -43,6 +43,24 @@ export const HIDDLESTON_SOURCES = [
   { name: 'TIME', url: 'https://time.com/4481115/taylor-swift-tom-hiddleston-break-up/', says: 'three months; public in June 2016' },
 ];
 
+/** Behind Jake Gyllenhaal's dates, which the site gives no source for. */
+const SERIES_SOURCES_GYLLENHAAL = [
+  { name: 'CBS News', url: 'https://www.cbsnews.com/news/taylor-swift-and-jake-gyllenhaal-split-report', says: 'the split, reported in the first days of January 2011' },
+  { name: 'Entertainment Tonight', url: 'https://www.etonline.com/taylor-swifts-dating-history-a-timeline-of-her-most-famous-relationships-207470', says: 'the dates' },
+];
+
+/** Behind Joe Jonas's dates: she spoke of him herself at the time. */
+const JONAS_SOURCES = [
+  { name: 'People', url: 'https://uk.news.yahoo.com/taylor-swift-joe-jonas-relationship-180157645.html', says: 'July to October 2008' },
+  { name: 'W Magazine', url: 'https://www.wmagazine.com/story/taylor-swift-joe-jonas-ellen', says: 'she spoke of it herself on Ellen in 2008' },
+];
+
+/** Behind Taylor Lautner's dates: his own words of their time together. Never what they say of how it ended. */
+const LAUTNER_SOURCES = [
+  { name: 'People', url: 'https://ca.news.yahoo.com/taylor-lautner-says-ex-taylor-213326895.html', says: 'his own words, December 2023, of their time together; they dated in the fall of 2009' },
+  { name: 'Yahoo Entertainment', url: 'https://www.yahoo.com/entertainment/taylor-swift-taylor-lautner-relationship-130738009.html', says: 'Us Weekly: a three-month romance, over in late December 2009' },
+];
+
 /**
  * One entry per finished reel, by id.
  *
@@ -52,7 +70,7 @@ export const HIDDLESTON_SOURCES = [
  * than on the page the site is shown, 1.5 without it.
  * `photos`: pictures of her, by story, with where the camera looks; `picture` names another photo of that story in our library, shown in place of the card's own. `hook` (two lines of thought), `bar`, `card`,
  * `turn`, `crumb`: the words, each `{ lines, size?, claims? }`. `next`: the chapter the crumb speaks of, the one
- * that follows on the bar.
+ * that follows on the bar; null where that one has no reel, or this is the last on the bar, and the crumb speaks of the bar.
  * `sources`: what stands behind the dates of a chapter the site gives no source for.
  * `films`: sha256 of each finished file that may be queued; a new render adds its own. `retired`: those that may not any more.
  */
@@ -89,12 +107,7 @@ export const SERIES = Object.freeze({
       ],
     },
     crumb: { lines: ['Next on the bar:', '*18* *months* single.'], size: 106, claims: [{ says: '18 months', chapter: 'single-2011', fact: 'months' }] },
-    sources: {
-      'rel-gyllenhaal': [
-        { name: 'CBS News', url: 'https://www.cbsnews.com/news/taylor-swift-and-jake-gyllenhaal-split-report', says: 'the split, reported in the first days of January 2011' },
-        { name: 'Entertainment Tonight', url: 'https://www.etonline.com/taylor-swifts-dating-history-a-timeline-of-her-most-famous-relationships-207470', says: 'the dates' },
-      ],
-    },
+    sources: { 'rel-gyllenhaal': SERIES_SOURCES_GYLLENHAAL },
     films: ['34916d053a53fca3f40824f078442806b9714ca0ba0634069e4c846e18b6d2de'],
     retired: ['9fb96c05b6b79ecfdb2f3bcf9a4c8b5f298d308d6f2f603949446a258154c349', '44463ea85a034e8554f6c316de687632b70dcfeb16a1ddee76e0927cd369fa81', '21fda29a5a5456aa4156747fd5807532b53f0c1c3855ea559bd664c636e5a0b5'],
   },
@@ -199,6 +212,184 @@ export const SERIES = Object.freeze({
     films: ['6a10c4d2ea447105bec6582ff5defda6a169e2421a7c58e9d43e4ff125d8090d'],
     retired: ['029d27bed935dd7107d20a1786cf649ef2533f0de22c82bd037c164cf5de0ff3', 'd1fd1fd49fefbcdb9016f3086346998bd7e4893f4d015cd4a643723eae0a4384', 'a4bd8294b8bbdb8b5f0a8b83cb1a4496a0b62662c9829aa721862b2471674253'],
   },
+  'blank-spaces-single-2023': {
+    title: 'Five months, three songs',
+    chapter: 'single-2023',
+    next: 'rel-kelce',
+    song: 'So Long, London',
+    zoom: 1.5,
+    track: 'bank.gentle-piano.20',
+    accent: '#a9c1ee',
+    ink: '12,18,40',
+    photos: {
+      hook: { era: 'midnights', item: 'vault-midnights-a-black-versace-gown-with-gold-buttons-at-the-2023-vmas', x: 0.5, y: 0.25 },
+      turn: { era: 'ttpd', item: 'vault-ttpd-a-new-crystal-bodysuit-and-a-dress-covered-in-lyrics', x: 0.5, y: 0.3 },
+      crumb: { era: 'midnights', item: 'vault-midnights-billionaire-status-from-the-music-alone', x: 0.5, y: 0.3 },
+    },
+    // "three weeks into the Eras Tour": the site's own context of these months.
+    hook: [{ lines: ['The Eras Tour', 'was *already* on.'] }],
+    // The site's own note on these months names a reported romance, so they are not called single.
+    bar: { lines: ['*5* *months*,', '*to* *scale.*'], claims: [{ says: '5 months', chapter: 'single-2023', fact: 'months' }] },
+    card: { lines: ['*Three* songs filed here.'], size: 86, claims: [{ says: 'Three songs', chapter: 'single-2023', fact: 'songs' }] },
+    turn: { lines: ['Then *The* *Tortured*', '*Poets* *Department.*'], size: 100 },
+    crumb: { lines: ['Next on the bar:', '*3* *years* so far.'], size: 106, claims: [{ says: '3 years', chapter: 'rel-kelce', fact: 'years' }] },
+    sources: { 'rel-kelce': [
+        { name: 'Associated Press', url: 'https://www.boston.com/culture/celebs/2023/09/24/taylor-swift-turns-out-to-see-travis-kelce-kansas-city-chiefs-play-chicago-bears/', says: 'September 24, 2023: at his game, with his mother' },
+        { name: 'WSJ. Magazine', url: 'https://www.wsj.com/style/travis-kelce-interview-taylor-swift-chiefs-9d7943ac', says: 'his own words, November 2023: they are together' },
+        { name: 'TODAY', url: 'https://www.today.com/popculture/travis-kelce-dating-taylor-swift-wsj-magazine-rcna125990', says: 'the same interview' },
+      ] },
+    films: ['8c7d2b89e27fb5c0292f8380804947e75af830d2bdb0c8979e0c171c76409678'],
+    retired: [],
+  },
+  'blank-spaces-rel-kelce': {
+    title: 'Three years so far',
+    chapter: 'rel-kelce',
+    next: null,
+    name: 'Travis Kelce',
+    song: 'So High School',
+    zoom: 1.2,
+    track: 'bank.sunny-strum.28',
+    accent: '#ffa15c',
+    ink: '44,16,4',
+    photos: {
+      hook: { era: 'ttpd', item: 'vault-ttpd-show-100-at-anfield-and-the-news-the-tour-will-end', x: 0.5, y: 0.3 },
+      turn: [
+        { era: 'ttpd', item: 'vault-ttpd-the-first-tour-ever-to-gross-2-billion' },
+        { era: 'tloas', item: 'vault-tloas-the-life-of-a-showgirl-released', x: 0.56, y: 0.12 },
+      ],
+      crumb: { era: 'tloas', item: 'vault-tloas-all-58-of-taylors-music-videos-land-on-spotify-eras-play-pau', x: 0.5, y: 0.3 },
+    },
+    hook: [{ lines: ['*3* *years* on the bar,', 'and *counting.*'], size: 100, claims: [{ says: '3 years', chapter: 'rel-kelce', fact: 'years' }] }],
+    bar: { lines: ['Travis Kelce,', '*to* *scale.*'] },
+    card: { lines: ['*Three* songs so far.'], size: 92, claims: [{ says: 'Three songs', chapter: 'rel-kelce', fact: 'songs' }] },
+    turn: { lines: ['*Two* new albums', 'in it so far.'], size: 106, claims: [{ says: 'Two new albums', chapter: 'rel-kelce', fact: 'albums' }] },
+    crumb: { lines: ['The bar stops here,', 'for *now.*'], size: 104 },
+    sources: { 'rel-kelce': [
+        { name: 'Associated Press', url: 'https://www.boston.com/culture/celebs/2023/09/24/taylor-swift-turns-out-to-see-travis-kelce-kansas-city-chiefs-play-chicago-bears/', says: 'September 24, 2023: at his game, with his mother' },
+        { name: 'WSJ. Magazine', url: 'https://www.wsj.com/style/travis-kelce-interview-taylor-swift-chiefs-9d7943ac', says: 'his own words, November 2023: they are together' },
+        { name: 'TODAY', url: 'https://www.today.com/popculture/travis-kelce-dating-taylor-swift-wsj-magazine-rcna125990', says: 'the same interview' },
+      ] },
+    films: [],
+    retired: [],
+  },
+  'blank-spaces-single-2008': {
+    title: 'Eleven months on her own',
+    chapter: 'single-2008',
+    next: 'rel-lautner',
+    song: 'You Belong with Me',
+    zoom: 1.5,
+    track: 'bank.gentle-piano.20',
+    accent: '#f2cd6b',
+    ink: '46,30,6',
+    photos: {
+      hook: { era: 'fearless', item: 'vault-fearless-madison-square-garden-sold-out-in-about-a-minute', x: 0.22, y: 0.8, zoom: 1.4 },
+      turn: { era: 'fearless', item: 'vault-fearless-the-best-selling-album-in-america-for-all-of-2009', x: 0.5, y: 0.35 },
+    },
+    // As the site's own card counts it: October to September.
+    hook: [{ lines: ['*11* *months*', 'on her own.'], claims: [{ says: '11 months', chapter: 'single-2008', fact: 'calendar' }] }],
+    bar: { lines: ['On her own,', '*to* *scale.*'] },
+    card: { lines: ['*Two* songs filed here.'], size: 92, claims: [{ says: 'Two songs', chapter: 'single-2008', fact: 'songs' }] },
+    turn: {
+      lines: ['*Fearless:* *11*', 'weeks at *No.* *1.*'],
+      claims: [
+        { says: '11 weeks', story: 'vault-fearless-fearless-spends-11-weeks-at-no-1-a-record-for-the-whole-deca', field: 'title' },
+        { says: 'No. 1', story: 'vault-fearless-fearless-spends-11-weeks-at-no-1-a-record-for-the-whole-deca', field: 'title' },
+      ],
+    },
+    crumb: { lines: ['Next on the bar:', '*three* months.'], size: 106, claims: [{ says: 'three months', chapter: 'rel-lautner', fact: 'months' }] },
+    sources: { 'single-2008': [...JONAS_SOURCES, ...LAUTNER_SOURCES], 'rel-lautner': LAUTNER_SOURCES },
+    films: [],
+    retired: [],
+  },
+  'blank-spaces-rel-lautner': {
+    title: 'Three months, one song',
+    chapter: 'rel-lautner',
+    next: null,
+    name: 'Taylor Lautner',
+    song: 'Back to December',
+    zoom: 1.5,
+    track: 'bank.sunny-strum.28',
+    accent: '#e9d9a8',
+    ink: '40,20,20',
+    photos: {
+      hook: { era: 'fearless', item: 'vault-fearless-a-silver-sequined-gown-worn-into-an-interruption-no-one-saw-', x: 0.48, y: 0.09, zoom: 1.25 },
+      turn: { era: 'speak-now', item: 'vault-speak-now-mean-answers-a-critic', x: 0.5, y: 0.3 },
+    },
+    hook: [{ lines: ['*3* *months*', 'in the fall.'], claims: [{ says: '3 months', chapter: 'rel-lautner', fact: 'months' }] }],
+    bar: { lines: ['Taylor Lautner,', '*to* *scale.*'] },
+    card: { lines: ['*One* song filed here.'], size: 92, claims: [{ says: 'One song', chapter: 'rel-lautner', fact: 'songs' }] },
+    turn: {
+      lines: ['On *Speak* *Now*:', 'a *million* in a *week.*'],
+      size: 92,
+      claims: [
+        { says: 'million', story: 'vault-speak-now-speak-now-sells-over-a-million-copies-in-a-single-week', field: 'title' },
+        { says: 'week', story: 'vault-speak-now-speak-now-sells-over-a-million-copies-in-a-single-week', field: 'title' },
+      ],
+    },
+    // "Speak Now arrives, no co-writers allowed": the site's story of the album.
+    crumb: { lines: ['Every song on it,', 'written *alone.*'], size: 106 },
+    sources: { 'rel-lautner': LAUTNER_SOURCES },
+    films: [],
+    retired: [],
+  },
+  // Its start is the end of a relationship that only the press reported, so no length is said of it.
+  'blank-spaces-single-2010': {
+    title: 'Before Speak Now',
+    chapter: 'single-2010',
+    next: 'rel-gyllenhaal',
+    song: 'Mine',
+    zoom: 1.5,
+    track: 'bank.moody-guitar-beat.24',
+    accent: '#c992e0',
+    ink: '32,8,44',
+    photos: {
+      hook: { era: 'speak-now', item: 'vault-speak-now-long-live-a-love-song-to-her-band', x: 0.5, y: 0.3 },
+      turn: { era: 'speak-now', item: 'vault-speak-now-the-speak-now-world-tour-opens-in-singapore', x: 0.5, y: 0.2 },
+    },
+    hook: [{ lines: ['*Two* songs here,', 'both *hers* *alone.*'], claims: [{ says: 'Two songs', chapter: 'single-2010', fact: 'songs' }] }],
+    bar: { lines: ['Before *Speak* *Now*,', '*to* *scale.*'], size: 100 },
+    card: { lines: ['Filed here: *Mine*', 'and *Speak* *Now.*'], size: 96 },
+    turn: {
+      lines: ['*Mine* leaked, so it', 'shipped *12* *days* early.'],
+      size: 88,
+      claims: [{ says: '12 days', story: 'vault-fearless-mine-leaks-so-the-label-ships-it-12-days-early', field: 'title' }],
+    },
+    crumb: { lines: ['Next on the bar:', '*three* months.'], size: 106, claims: [{ says: 'three months', chapter: 'rel-gyllenhaal', fact: 'months' }] },
+    sources: {
+      'single-2010': SERIES_SOURCES_GYLLENHAAL,
+      'rel-gyllenhaal': SERIES_SOURCES_GYLLENHAAL,
+    },
+    films: [],
+    retired: [],
+  },
+  'blank-spaces-rel-jonas': {
+    title: 'Three months, two songs',
+    chapter: 'rel-jonas',
+    next: 'single-2008',
+    name: 'Joe Jonas',
+    song: 'The Way I Loved You',
+    zoom: 1.5,
+    track: 'bank.moody-guitar-beat.24',
+    accent: '#ffd88a',
+    ink: '40,10,30',
+    photos: {
+      // The card keeps the album cover; the film shows the red-carpet photo of the same story.
+      hook: { era: 'fearless', item: 'vault-fearless-fearless-arrives-and-debuts-at-no-1-on-the-billboard-200', picture: 'site-fearless-748fe470f5', x: 0.5, y: 0.17, zoom: 1.6 },
+      turn: { era: 'debut', item: 'vault-debut-an-all-day-meet-and-greet-marathon-at-cma-fests-fan-fair', x: 0.5, y: 0.35 },
+    },
+    hook: [{ lines: ['*3* *months*', 'in the summer.'], claims: [{ says: '3 months', chapter: 'rel-jonas', fact: 'months' }] }],
+    bar: { lines: ['Joe Jonas,', '*to* *scale.*'] },
+    card: { lines: ['*Two* songs filed here.'], size: 92, claims: [{ says: 'Two songs', chapter: 'rel-jonas', fact: 'songs' }] },
+    turn: {
+      lines: ['Both on *Fearless*,', 'a *No.* *1* debut.'],
+      claims: [{ says: 'No. 1', story: 'vault-fearless-fearless-arrives-and-debuts-at-no-1-on-the-billboard-200', field: 'title' }],
+    },
+    // As the site's own card counts it: October to September.
+    crumb: { lines: ['Next on the bar:', '*11* months single.'], size: 106, claims: [{ says: '11 months', chapter: 'single-2008', fact: 'calendar' }] },
+    sources: { 'rel-jonas': JONAS_SOURCES, 'single-2008': [...JONAS_SOURCES, ...LAUTNER_SOURCES] },
+    films: [],
+    retired: [],
+  },
 });
 
 /** What the teaser plays; the rest of it is in owner-only-reels.mjs. */
@@ -230,7 +421,7 @@ export const seriesException = ({ chapter, next, name, track, seed, photos, hook
   tells: [...new Set([...hook, words.bar, words.card, words.turn, words.crumb].flatMap(({ claims = [] }) => claims.flatMap(({ story }) => story ?? [])))],
   stories: Object.fromEntries(Object.values(photos).flat().map(({ item }) => [item, null])),
   pictures: Object.fromEntries(Object.values(photos).flat().flatMap(({ item, picture }) => (picture ? [[item, [picture]]] : []))),
-  chapters: [chapter, next],
+  chapters: [chapter, ...(next ? [next] : [])],
   opens: [chapter],
   name,
   sources,
