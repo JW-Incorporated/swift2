@@ -159,6 +159,8 @@ jobs:
       - name: Mint the tree-auto stamp (main's check-drafts first, credentials scrubbed; writes nothing if it fails)
         id: stamp
         env:
+          # The draft's new LFS pictures are only on its head (lib/image-ledger.mjs, data only).
+          LFS_MEDIA_REF: ${{ steps.pin.outputs.head_sha }}
           SOCIAL_APPROVAL_KEY: ${{ secrets.SOCIAL_APPROVAL_KEY }}
           SOCIAL_JUDGE_KEY: ${{ secrets.SOCIAL_JUDGE_KEY }}
         run: |

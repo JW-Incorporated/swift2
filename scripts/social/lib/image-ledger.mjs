@@ -25,37 +25,50 @@ const campaignOf = (item) => (typeof item?.campaign === 'string' && item.campaig
 
 const LFS_MEDIA_BASE = 'https://media.githubusercontent.com/media';
 
-/** Refs to try on GitHub's public LFS media endpoint: the PR/run commit first, then `main`. */
+/**
+ * Refs to try on GitHub's public LFS media endpoint: LFS_MEDIA_REF (a draft PR's
+ * head commit, set by the workflows that read a draft before merge: its new
+ * pictures are not on main yet), the run commit, then `main`.
+ */
 function lfsRefs(env = process.env) {
   return [...new Set([env.LFS_MEDIA_REF, env.GITHUB_SHA, 'main'].filter(Boolean))];
 }
 
+const short = (ref) => (/^[0-9a-f]{40}$/.test(ref) ? ref.slice(0, 7) : ref);
+
 /**
  * Real bytes of an LFS-pointer media path from the public media endpoint
  * (the site serves the pointer text itself, not the object). The download is
- * verified against the pointer's sha256 oid; a mismatch is never accepted.
- * Returns null when no ref yields verified bytes.
+ * verified against the pointer's sha256 oid and size; a mismatch is never accepted.
+ * Returns `{ bytes }`, or `{ tried }` (one line per ref) when no ref yields verified bytes.
  */
 async function fetchLfsObject(mediaPath, pointer, { fetchImpl, attempts, retryDelayMs }) {
   const repo = process.env.GITHUB_REPOSITORY || 'JW-Incorporated/swift2';
-  for (const ref of lfsRefs()) {
-    const url = `${LFS_MEDIA_BASE}/${repo}/${ref}/apps/web/public${mediaPath}`;
+  const tried = [];
+  for (const r of lfsRefs()) {
+    const url = `${LFS_MEDIA_BASE}/${repo}/${r}/apps/web/public${mediaPath}`;
+    let outcome = 'no answer';
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
       try {
         const res = await fetchImpl(url, { signal: globalThis.AbortSignal.timeout(30000) });
         if (res.ok) {
           const buf = Buffer.from(await res.arrayBuffer());
-          if (!isLfsPointerBuffer(buf) && createHash('sha256').update(buf).digest('hex') === pointer.oid) return buf;
+          if (isLfsPointerBuffer(buf)) outcome = 'served the pointer again';
+          else if (pointer.size !== null && buf.length !== pointer.size) outcome = `served ${buf.length} bytes, the pointer says ${pointer.size}`;
+          else if (createHash('sha256').update(buf).digest('hex') !== pointer.oid) outcome = 'served other bytes (sha256 differs)';
+          else return { bytes: buf };
           break; // wrong object for this ref: try the next ref, do not retry
         }
+        outcome = `HTTP ${res.status}`;
         if (res.status === 404) break;
-      } catch {
-        // transient network error: retry with backoff
+      } catch (err) {
+        outcome = `network error (${err?.message ?? err})`;
       }
       if (attempt < attempts) await new Promise((resolve) => setTimeout(resolve, retryDelayMs * attempt));
     }
+    tried.push(`${short(r)}: ${outcome}`);
   }
-  return null;
+  return { tried };
 }
 
 /**
@@ -64,8 +77,9 @@ async function fetchLfsObject(mediaPath, pointer, { fetchImpl, attempts, retryDe
  * same public object the poster itself posts from (mediaUrlFor). Library photos
  * are LFS objects, so that URL serves the pointer text: the pointer is then
  * resolved through GitHub's LFS media endpoint and sha256-verified against its
- * oid. `fallback` (optional, async path => Buffer|null) is tried last. Throws
- * on failure (callers fail closed).
+ * oid, trying LFS_MEDIA_REF first (a draft's pictures are only on its PR head). `fallback` (optional, async
+ * path => Buffer|null) is tried last. Throws on failure (callers fail closed),
+ * naming the cause.
  */
 export async function resolveImageBytes(mediaPath, { root, fetchImpl = globalThis.fetch, fallback, attempts = 3, retryDelayMs = 1500 } = {}) {
   let local;
@@ -76,6 +90,7 @@ export async function resolveImageBytes(mediaPath, { root, fetchImpl = globalThi
   }
   if (local && !isLfsPointerBuffer(local)) return local;
   let pointer = local ? parseLfsPointer(local) : null;
+  let cause = local ? 'the checkout holds a Git LFS pointer that cannot be parsed, not a picture' : 'it is not in the checkout';
   for (let attempt = 1; attempt <= attempts && !pointer; attempt += 1) {
     try {
       const res = await fetchImpl(mediaUrlFor(mediaPath), { signal: globalThis.AbortSignal.timeout(30000) });
@@ -85,19 +100,23 @@ export async function resolveImageBytes(mediaPath, { root, fetchImpl = globalThi
         pointer = parseLfsPointer(buf);
         if (pointer) break;
       }
-      if (res.status === 404) break; // definitive: the object is not there, retrying will not help
+      if (res.status === 404) {
+        cause += ` and ${mediaUrlFor(mediaPath)} answered HTTP 404`;
+        break; // definitive: the object is not there, retrying will not help
+      }
     } catch {
       // transient network error: retry with backoff, then fall through to the fallback
     }
     if (attempt < attempts) await new Promise((resolve) => setTimeout(resolve, retryDelayMs * attempt));
   }
   if (pointer) {
-    const real = await fetchLfsObject(mediaPath, pointer, { fetchImpl, attempts, retryDelayMs });
-    if (real) return real;
+    const { bytes, tried } = await fetchLfsObject(mediaPath, pointer, { fetchImpl, attempts, retryDelayMs });
+    if (bytes) return bytes;
+    cause = `it is a Git LFS pointer (sha256 ${pointer.oid.slice(0, 12)}…), not a picture, and GitHub's LFS media endpoint gave no matching picture (${tried.join('; ')})`;
   }
   const fromFallback = fallback ? await fallback(mediaPath) : null;
   if (fromFallback) return fromFallback;
-  throw new Error(`could not read the bytes of ${mediaPath}`);
+  throw new Error(`could not read the bytes of ${mediaPath}: ${cause}`);
 }
 
 /** Fingerprint of a media path, or `null` when its bytes cannot be read/decoded. */
