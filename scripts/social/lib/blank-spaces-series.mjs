@@ -223,6 +223,7 @@ export const SERIES = Object.freeze({
     retired: ['029d27bed935dd7107d20a1786cf649ef2533f0de22c82bd037c164cf5de0ff3', 'd1fd1fd49fefbcdb9016f3086346998bd7e4893f4d015cd4a643723eae0a4384', 'a4bd8294b8bbdb8b5f0a8b83cb1a4496a0b62662c9829aa721862b2471674253'],
   },
   // No length, and never called single: the sources disagree on when the stretch after it began (STYLES_SOURCES).
+  // Held: the site's own card for this stretch reads "2 months solo", a length and a word the sources do not support. No film is listed until it does not.
   'blank-spaces-single-2012': {
     title: 'Red came out right here',
     chapter: 'single-2012',
@@ -235,8 +236,8 @@ export const SERIES = Object.freeze({
     ink: '58,6,16',
     photos: {
       hook: { era: 'red', item: 'vault-red-taking-over-times-square-on-good-morning-america-one-day-aft', picture: 'site-red-18949c493a', x: 0.5, y: 0.3 },
-      turn: { era: 'red', item: RED_TOUR_OPENS, picture: 'site-red-307b4a2e29', x: 0.45, y: 0.3 },
-      crumb: { era: 'red', item: 'vault-red-the-circus-themed-grammy-opener', x: 0.5, y: 0.3 },
+      turn: { era: 'red', item: 'vault-red-the-circus-themed-grammy-opener', x: 0.5, y: 0.3 },
+      crumb: { era: 'red', item: RED_TOUR_OPENS, picture: 'site-red-307b4a2e29', x: 0.45, y: 0.3 },
     },
     hook: [
       { lines: ['*Red* came out', '*right* *here.*'] },
@@ -250,15 +251,8 @@ export const SERIES = Object.freeze({
     ],
     bar: { lines: ['The Red rollout,', '*to* *scale.*'] },
     card: { lines: ['*Two* songs filed here.'], size: 92, claims: [{ says: 'Two songs', chapter: 'single-2012', fact: 'songs' }] },
-    // "Thirteen of the 17 songs came from Red"
-    turn: {
-      lines: ['*Red* *Tour* opener:', '*13* of *17* from Red.'],
-      size: 98,
-      claims: [
-        { says: '13', story: RED_TOUR_OPENS, field: 'body' },
-        { says: '17', story: RED_TOUR_OPENS, field: 'summary' },
-      ],
-    },
+    // "Opening the Grammys with a ringmaster's flourish". No story Harry Styles's reel shows carries these words, so the two reels are told apart by what they stand on.
+    turn: { lines: ['The *Grammys*:', 'she *opened* them.'], size: 104 },
     crumb: { lines: ['Next on the bar:', '*three* songs.'], size: 106, claims: [{ says: 'three songs', chapter: 'rel-styles', fact: 'songs' }] },
     sources: {
       'single-2012': [
@@ -267,10 +261,11 @@ export const SERIES = Object.freeze({
       ],
       'rel-styles': STYLES_SOURCES,
     },
-    films: ['d97e2c1bf6db855e9932351363e92f6fff08a6987f1eb8755acb5ba0b9454660'],
+    films: [],
     retired: [],
   },
   // His card and songs, without a length (STYLES_SOURCES).
+  // Held: the site's own card for this chapter shows a length ("1mo") no stored source supports. No film is listed until it does not.
   'blank-spaces-rel-styles': {
     title: 'Three songs, all on 1989',
     chapter: 'rel-styles',
@@ -308,7 +303,7 @@ export const SERIES = Object.freeze({
     },
     crumb: { lines: ['Next on the bar:', '*two* *years* single.'], size: 106, claims: [{ says: 'two years', chapter: 'single-2013', fact: 'years' }] },
     sources: { 'rel-styles': STYLES_SOURCES },
-    films: ['ec891237e57297657cb7fbe9b7a339ead20dcd19dbe6b704c1765322d991f972'],
+    films: [],
     retired: [],
   },
   'blank-spaces-single-2013': {
@@ -321,8 +316,8 @@ export const SERIES = Object.freeze({
     accent: '#8fd3ff',
     ink: '6,28,48',
     photos: {
-      hook: { era: 'red', item: 'vault-red-the-red-tour-closes-as-the-highest-grossing-country-tour-of-', picture: 'site-red-824fe58d4e', x: 0.4, y: 0.05 },
-      turn: { era: '1989', item: TOUR_1989_OPENS, picture: 'site-1989-64c3043463', x: 0.62, y: 0.1 },
+      hook: { era: '1989', item: 'vault-1989-pulls-her-entire-catalog-from-spotify', x: 0.5, y: 0.3 },
+      turn: { era: 'red', item: 'vault-red-welcome-to-new-york-with-the-proceeds-going-to-the-citys-sch', x: 0.5, y: 0.3 },
       crumb: { era: '1989', item: 'vault-1989-kobe-bryant-raises-a-banner-for-her-at-staples-center', x: 0.5, y: 0.4 },
     },
     hook: [
@@ -339,7 +334,7 @@ export const SERIES = Object.freeze({
     },
     crumb: { lines: ['Next on the bar:', '*15* *months.*'], size: 106, claims: [{ says: '15 months', chapter: 'rel-harris', fact: 'months' }] },
     sources: { 'rel-harris': HARRIS_SOURCES },
-    films: [],
+    films: ['9bc25a823cc51135328f6b96061d3ca6f196e8bd3ec55e843279faf252210754'],
     retired: [],
   },
   'blank-spaces-single-early': {
@@ -366,7 +361,7 @@ export const SERIES = Object.freeze({
     turn: { lines: ['She sang *Tim* *McGraw*', 'to *Tim* *McGraw.*'], size: 86 },
     crumb: { lines: ['Next on the bar:', '*two* songs.'], size: 106, claims: [{ says: 'two songs', chapter: 'rel-jonas', fact: 'songs' }] },
     sources: { 'rel-jonas': JONAS_SOURCES },
-    films: [],
+    films: ['37ffc0b56037a83a0bb647867142eb8236c8f75bae57224480acfc38ef169a36'],
     retired: [],
   },
 });
