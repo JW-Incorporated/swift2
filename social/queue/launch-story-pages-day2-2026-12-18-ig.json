@@ -13,7 +13,7 @@
   ],
   "scheduledAt": "2026-12-18T22:00:00Z",
   "campaign": "launch:story-pages:day2",
-  "body": "my group chat has suffered through SO many \"ok scroll down, past the red one, no, keep going\" texts from me 😭 so i'm weirdly emotional that i finally found this.\n\nwhere to tap, for anyone else who never spotted it:\n1. pick an era and open whichever moment you love\n2. hit the share button\n3. copy what it gives you\n\nyour friend opens it straight onto that one moment, nothing to dig for.\n\nfirst thing i sent with it: Taylor closing out 2026 as Billboard's year-end No. 1 Top Artist, a record FIFTH time!!\n\n📷 Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=instagram&utm_medium=social&utm_campaign=launch",
+  "body": "my group chat has suffered through SO many \"scroll down, past the red one, no, keep going\" texts from me 😭 so yes, i'm weirdly emotional that i finally found the share button.\n\nfor anyone else who never spotted it: pick an era, open whichever moment you love, hit share and copy what it gives you. your friend lands right on that one moment, nothing to dig for.\n\nfirst thing i sent with it was Taylor closing out 2026 as Billboard's year-end No. 1 Top Artist, a record FIFTH time!! 🩷\n\n📷 Paolo Villanueva (CC BY 2.0), via Wikimedia Commons\n\nthe story i sent:\nhttps://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end?utm_source=instagram&utm_medium=social&utm_campaign=launch",
   "why": "Calendar 2026-12-18 beat: launch:story-pages DAY +2, the how-to, utm_campaign=launch. Tap-path verified this run: the share button on a curated moment calls buildShareUrl (packages/experience/src/share-copy.ts storyUrl → /story/<slug>), per docs/decisions.md 2026-12-13 'The share button shares the story page'; live news items get no /story/ page, so the caption says 'story in an era'. The linked page https://www.longlivets.com/story/showgirl-billboard-top-artist-2026-year-end returned 200 this run, title 'Top Artist of 2026: Taylor's record fifth year-end crown', description 'November 30, 2026: Taylor finished 2026 at No. 1 on the year-end Top Artists chart for a record fifth time' (the fact the caption's last line states). Photo: precomputed beat pick (ig45 variant), viewed via fetch-photo: Taylor in the pale-blue folklore gown singing, matches alt. Different sentence from the X half (Rule C). Pre-flight judge score was manual (L003).",
   "critique": {
     "v": 1,
@@ -30,6 +30,24 @@
       "L003",
       "L002"
     ],
-    "revision": 1
+    "revision": 1,
+    "rewrite": {
+      "model": "claude-opus-5-5",
+      "at": "2026-12-17T11:09:19.314Z",
+      "fromBodyHash": "sha256:0f7648b60d360b679e830199564204e4409748ef2269f1c5ebd1a8198c4a12e2",
+      "changes": "I fixed one of the two things the judge flagged, the how-to steps that read like a feature launch. The other, the long tracking URL, is still there exactly as it was.\n\n- **Steps:** I turned the numbered list into one casual sentence (\"pick an era, open whichever moment you love, hit share and copy what it gives you\"), so it sounds like a fan telling friends instead of an instruction sheet.\n- **URL:** It stays word for word because the rules say I can't drop or change links. Instagram also won't make it tappable. All I could do was put a short, personal label in front of it (\"the story i sent:\") so it looks less like a stray paste. A judge could still mark this down for the same reason as before. The only real fix is to move the link to your bio or a story link sticker, and you'd need to decide that.\n- **Everything else:** I removed the \"ok\" at the start of the quoted text, kept the group-chat opening and the Billboard fifth-time detail word for word, and kept the photo credit. I added one heart emoji, which makes two emoji besides the camera in the photo credit. There are no new facts, no question opener, no em dashes and no call to tag a friend. The wording and sentence structure are still clearly different from the X version."
+    },
+    "judge": {
+      "model": "claude-opus-5-5",
+      "scores": {
+        "onVoice": 4,
+        "specific": 4,
+        "formula": 5,
+        "notEmbarrassed": 4
+      },
+      "at": "2026-12-17T11:09:41.366Z",
+      "bodyHash": "sha256:df10e906dbd5c80ebb68acf2fcd93eacd95aaf53be59c32eb52cea5448959eb8",
+      "sig": "37ca9dd1dd5fd3e12f10c4c1ba37bdbad0401567ce7cd1a35859783312b2ea26"
+    }
   }
 }
