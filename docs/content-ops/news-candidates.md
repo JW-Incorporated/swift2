@@ -25,7 +25,7 @@ headlines. Group these yourself before judging corroboration — do not read
 `verification_status: rumor` as "this is a rumor", it mostly means "one outlet
 so far".
 
-Stories: 109
+Stories: 106
 
 ## Taylor Swift's Former Mansion Sold for $6.9 Million
 
@@ -900,31 +900,3 @@ Stories: 109
 - summary: Taylor Swift was seen reacting at Brittany Mahomes' Christmas party, which has led to rumors about her potential pregnancy. The video of her reaction has generated significant online attention.
 - sources:
   - [unverified] NewsBreak: Local News & Alerts — https://www.newsbreak.com/total-pro-sports-313944020/5068168790225-taylor-swift-sparks-frenzy-with-her-reaction-at-brittany-mahomes-christmas-party-amid-pregnancy-rumors-video
-
-## Taylor Swift Shares Birthday Message with Holiday Wish and Childhood Photo
-
-- first seen: 2026-12-14 01:46 UTC | category: music | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: In a recent birthday message, Taylor Swift expressed her holiday wish and shared a charming childhood photo. The post reflects her gratitude as she celebrates her special day.
-- sources:
-  - [unverified] Parade Magazine — https://parade.com/news/taylor-swift-reveals-her-holiday-wish-shares-adorable-childhood-photo-in-gratitude-filled-birthday-message
-
-## Taylor Swift Celebrates 37th Birthday with Chiefs Fans at Power & Light
-
-- first seen: 2026-12-14 01:46 UTC | category: sighting | importance: 5
-- verification_status: rumor | source_count: 1
-- summary: Taylor Swift celebrated her 37th birthday alongside Chiefs fans at the Power & Light District, highlighting the intersection of her fanbase with local sports enthusiasm.
-- sources:
-  - [unverified] FOX4KC.com — https://fox4kc.com/sports/chiefs/chiefs-fans-and-swifties-celebrate-taylor-swifts-37th-birthday-at-power-light/
-
-## Chiefs Acknowledge Taylor Swift After Kelce's Milestone
-
-- first seen: 2026-12-14 01:46 UTC | category: relationship | importance: 4
-- verification_status: corroborated | source_count: 5
-- summary: The Kansas City Chiefs recognized Taylor Swift in a recent mention following Travis Kelce's career milestone. The acknowledgment highlights the intersection of sports and celebrity culture.
-- sources:
-  - [unverified] MARCA — https://www.marca.com/en/nfl/kansas-city-chiefs/2026/12/14/travis-kelce-ruins-taylor-swift-s-birthday-party-while-the-singer-hangs-out-with-sabrina-carpenter-and-gigi-hadid.html
-  - [established] The Kansas City Star — https://www.kansascity.com/sports/spt-columns-blogs/for-petes-sake/article318539561.html
-  - [unverified] The Mercury News — https://www.mercurynews.com/2026/12/14/travis-kelce-comments-on-instagram-post-about-taylor-swift-pregnancy-rumors/
-  - [established] USA Today — https://www.usatoday.com/videos/entertainment/2026/12/14/travis-kelce-responds-to-taylor-swift-pregnancy-rumors/93228140007/
-  - [unverified] Yahoo Sports — https://sports.yahoo.com/nfl/articles/chiefs-taylor-swift-nod-travis-013426689.html
